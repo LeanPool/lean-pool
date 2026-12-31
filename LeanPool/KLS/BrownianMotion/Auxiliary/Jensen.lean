@@ -71,7 +71,7 @@ lemma ofReal_condExp_norm_ae_le_eLpNormEssSup (hf : AEStronglyMeasurable f μ) :
   swap; · simp [condExp_of_not_le hm]
   by_cases h : eLpNormEssSup f μ = ∞
   · simp [h]
-  have hf' : MemLp f ∞ μ := by rw [memLp_iff, eLpNorm_exponent_top hf]; exact Ne.lt_top h
+  have hf' : MemLp f ∞ μ := (memLp_exponent_top hf).2 (Ne.lt_top h)
   have : (‖f ·‖) ≤ᵐ[μ] fun _ ↦ (eLpNormEssSup f μ).toReal := by
     filter_upwards [eNorm_ae_le_eLpNormEssSup f μ] with ω hω
     exact (ofReal_le_iff_le_toReal h).1 (by simpa)
@@ -82,7 +82,7 @@ lemma ofReal_condExp_norm_ae_le_eLpNormEssSup (hf : AEStronglyMeasurable f μ) :
 omit [IsFiniteMeasure μ] in
 lemma MemLp.condExp' {p : ℝ≥0∞} (hp : 1 ≤ p) (hf : MemLp f p μ) :
     MemLp μ[f|m] p μ :=
-  (eLpNorm_condExp_le_eLpNorm f hp).trans_lt hf.eLpNorm_lt_top
+  hf.condExp hp
 
 /-- If a function `f` is bounded almost everywhere by `R`, then so is its conditional
 expectation. -/
@@ -128,7 +128,7 @@ lemma Integrable.uniformIntegrable_condExp' {ι : Type*} {g : Ω → E}
     exact (eLpNorm_condExp_le_eLpNorm g le_rfl).trans h
   set C : ℝ≥0 := δ⁻¹.toNNReal * (eLpNorm g 1 μ).toNNReal with hC
   have hCpos : 0 < C := _root_.mul_pos (toNNReal_pos (ENNReal.inv_ne_zero.2 hδ_top.ne)
-    (inv_ne_top.2 hδ.ne')) (toNNReal_pos hne hg.ne)
+    (inv_ne_top.2 hδ.ne')) (toNNReal_pos hne hg.eLpNorm_lt_top.ne)
   have : ∀ n, μ {x : Ω | C ≤ ‖(μ[g|ℱ n]) x‖₊} ≤ δ := by
     intro n
     have : C ^ ENNReal.toReal 1 * μ {x | ENNReal.ofNNReal C ≤ ‖μ[g|ℱ n] x‖₊} ≤
@@ -143,7 +143,7 @@ lemma Integrable.uniformIntegrable_condExp' {ι : Type*} {g : Ω → E}
     simp_rw [coe_le_coe] at this
     refine this.trans ?_
     rw [ENNReal.div_le_iff_le_mul (.inl (coe_ne_zero.2 hCpos.ne')) (.inl coe_lt_top.ne),
-      hC, ← toNNReal_mul, coe_toNNReal (mul_ne_top (inv_ne_top.2 hδ.ne') hg.ne),
+      hC, ← toNNReal_mul, coe_toNNReal (mul_ne_top (inv_ne_top.2 hδ.ne') hg.eLpNorm_lt_top.ne),
       ← mul_assoc, ENNReal.mul_inv_cancel hδ.ne' hδ_top.ne, one_mul, rpow_one]
     exact eLpNorm_condExp_le_eLpNorm g (le_refl 1)
   refine ⟨C,

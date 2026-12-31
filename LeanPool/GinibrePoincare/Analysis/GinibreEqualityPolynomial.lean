@@ -72,8 +72,7 @@ theorem ginibreEquality_homogeneous_one_expansion {n : ℕ}
     rw [MvPolynomial.coeff_C_mul, MvPolynomial.coeff_X, ite_eq_right, mul_zero]
     intro h
     apply hd
-    rw [← h]
-    simp
+    simp only [h, Finsupp.degree_single]
 
 /-- Symmetry forces all degree-one coefficients to agree. -/
 theorem ginibreEquality_symmetric_linear_coeff {n : ℕ}
@@ -144,7 +143,8 @@ theorem ginibreEquality_affine_homogeneous_part {n : ℕ}
     subst d
     simp at hd
   have hcoeff : P.coeff d ≠ 0 := by
-    simpa [MvPolynomial.coeff_sub, MvPolynomial.coeff_C, hd0, Ne.symm hd0] using hd
+    simpa only [AddMonoidAlgebra.coeff_sub_apply, MvPolynomial.coeff_C_of_ne_zero hd0,
+      sub_zero] using hd
   have hle : d.degree ≤ 1 :=
     (MvPolynomial.le_totalDegree (MvPolynomial.mem_support_iff.mpr hcoeff)).trans hdegree
   have hpos : d.degree ≠ 0 := by

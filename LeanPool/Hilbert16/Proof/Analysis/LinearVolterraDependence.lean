@@ -143,7 +143,7 @@ theorem linearVolterraDependence
   have hc (t : I) : c t = t := projIcc_val _ t
   have hccont : Continuous c := continuous_projIcc
   have hAc : Continuous (fun z : U × I ↦ A z.1 z.2) :=
-    hA.comp_continuous (continuous_subtype_val.prodMap continuous_subtype_val)
+    hA.comp_continuous (continuous_subtypeVal.prodMap continuous_subtypeVal)
       (fun z ↦ ⟨z.1.property, z.2.property⟩)
   let a : U → H := fun x ↦ ⟨fun t ↦ A x t,
     hAc.comp (continuous_const.prodMk continuous_id)⟩
@@ -208,7 +208,7 @@ theorem linearVolterraDependence
   have hJcont : ContinuousOn (fun z : F × ℝ ↦ J z.1 z.2) (U ×ˢ I) := by
     apply continuousOn_iff_continuous_domRestrict.mpr
     let r : ↥(U ×ˢ I) → U × I := fun z ↦
-      (⟨z.1.1, z.2.1⟩, ⟨z.1.2, z.2.2⟩)
+      (⟨z.val.1, z.property.1⟩, ⟨z.val.2, z.property.2⟩)
     have hr : Continuous r := by dsimp [r]; fun_prop
     exact hJoint.comp hr
   have hseg (t : I) : uIcc (0 : ℝ) t ⊆ I :=

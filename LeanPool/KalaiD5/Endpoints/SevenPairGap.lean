@@ -71,7 +71,7 @@ private theorem facet_basics :
     PolytopeSet (F : Set E) ∧ (F : Set E).Nonempty ∧ (F : Set E) ≠ X ∧
       finrank ℝ (vectorSpan ℝ (F : Set E)) = 4 := by
   have hFne : (F : Set E).Nonempty := by
-    rw [nonempty_iff_ne_empty, Ne, ← Face.rank_eq_zero_iff, hF]; omega
+    rw [← ne_empty_iff_nonempty, Ne, ← Face.rank_eq_zero_iff, hF]; omega
   have hrk := Face.rank_eq_finrank_vectorSpan_add_one F hFne
   refine ⟨F.isFaceOf.polytopeSet hX, hFne, fun h ↦ ?_, by omega⟩
   rw [h, ← direction_affineSpan, hfull, AffineSubspace.direction_top, finrank_top, h5] at hrk

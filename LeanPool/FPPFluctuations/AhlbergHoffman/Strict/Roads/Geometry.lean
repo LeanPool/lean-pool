@@ -35,21 +35,21 @@ def directionB (g : RoadGeometry f) : Plane :=
   g.frame.symm (Pi.single 1 1) + (g.s : ℝ) • g.frame.symm (Pi.single 0 1)
 
 theorem face_form_endpoints (f : FlatFace μ) : f.h f.a = 1 ∧ f.h f.b = 1 := by
-  have ha : f.a ∈ {x | μ.1 x ≤ 1 ∧ f.h x = 1} := by
+  have ha : f.a ∈ {x | μ.val x ≤ 1 ∧ f.h x = 1} := by
     rw [f.contact_eq]
     exact left_mem_segment ℝ _ _
-  have hb : f.b ∈ {x | μ.1 x ≤ 1 ∧ f.h x = 1} := by
+  have hb : f.b ∈ {x | μ.val x ≤ 1 ∧ f.h x = 1} := by
     rw [f.contact_eq]
     exact right_mem_segment ℝ _ _
   exact ⟨ha.2, hb.2⟩
 
 theorem norm_eq_form_of_in_cone {x : Plane}
-    (hx : ∃ α β : ℝ, 0 ≤ α ∧ 0 ≤ β ∧ x = α • f.a + β • f.b) : μ.1 x = f.h x := by
+    (hx : ∃ α β : ℝ, 0 ≤ α ∧ 0 ≤ β ∧ x = α • f.a + β • f.b) : μ.val x = f.h x := by
   obtain ⟨α, β, hα, hβ, rfl⟩ := hx
   have hh := face_form_endpoints f
   apply le_antisymm ?_ (f.dominated _)
   calc
-    _ ≤ μ.1 (α • f.a) + μ.1 (β • f.b) := map_add_le_add _ _ _
+    _ ≤ μ.val (α • f.a) + μ.val (β • f.b) := map_add_le_add _ _ _
     _ = α + β := by
       rw [map_smul_eq_mul, map_smul_eq_mul, Real.norm_of_nonneg hα,
         Real.norm_of_nonneg hβ, f.norm_a, f.norm_b, mul_one, mul_one]
@@ -65,11 +65,11 @@ theorem in_cone_add_smul {x y : Plane}
   refine ⟨α + s * γ, β + s * δ, by positivity, by positivity, ?_⟩
   module
 
-theorem norm_directionA (g : RoadGeometry f) : μ.1 (directionA g) = f.h (directionA g) :=
+theorem norm_directionA (g : RoadGeometry f) : μ.val (directionA g) = f.h (directionA g) :=
   norm_eq_form_of_in_cone (in_cone_add_smul (g.in_cone 0) (g.in_cone 1)
     (by exact_mod_cast g.s_pos.le))
 
-theorem norm_directionB (g : RoadGeometry f) : μ.1 (directionB g) = f.h (directionB g) :=
+theorem norm_directionB (g : RoadGeometry f) : μ.val (directionB g) = f.h (directionB g) :=
   norm_eq_form_of_in_cone (in_cone_add_smul (g.in_cone 1) (g.in_cone 0)
     (by exact_mod_cast g.s_pos.le))
 

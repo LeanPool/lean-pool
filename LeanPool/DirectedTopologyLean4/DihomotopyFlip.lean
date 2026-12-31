@@ -133,10 +133,10 @@ lemma hcomp'_apply (F : Dihomotopy p₀.toDirectedMap q₀.toDirectedMap)
   (h : (F.evalAtRight 1).toDirectedMap = (G.evalAtRight 0).toDirectedMap) (t₁ t₂ : I) :
     (hcomp' F G h) (t₁, t₂) =
     if h : (t₂ : ℝ) ≤ 1/2 then
-      F.evalAtLeft t₁ ⟨2 * t₂, (unitInterval.mul_pos_mem_iff two_pos).2 ⟨t₂.2.1, h⟩⟩
+      F.evalAtLeft t₁ ⟨2 * t₂, (unitInterval.mul_pos_mem_iff two_pos).2 ⟨t₂.property.1, h⟩⟩
     else
       G.evalAtLeft t₁ ⟨2 * t₂ - 1,
-        unitInterval.two_mul_sub_one_mem_iff.2 ⟨(not_le.1 h).le, t₂.2.2⟩⟩ := by
+        unitInterval.two_mul_sub_one_mem_iff.2 ⟨(not_le.1 h).le, t₂.property.2⟩⟩ := by
   unfold hcomp'
   rw [cast_apply, flip_apply, trans_apply]
   split_ifs

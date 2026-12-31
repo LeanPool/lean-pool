@@ -66,7 +66,7 @@ lemma hex_lin_apply (u w p : Fin 2 → ℝ) : hexLin u w p = p 0 • u + p 1 •
   fin_cases i <;> simp [hexLin, Matrix.mulVec, dotProduct, Fin.sum_univ_two] <;> ring
 
 lemma hex_det_lin (u w : Fin 2 → ℝ) : LinearMap.det (hexLin u w) = det2 u w := by
-  rw [hexLin, LinearMap.det_toLin', Matrix.det_fin_two_of, det2]
+  rw [hexLin, Matrix.toLin'_apply', Matrix.det_mulVecLin, Matrix.det_fin_two_of, det2]
   ring
 
 /-- Additions of numerals in `ℤ/6ℤ`. -/

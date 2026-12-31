@@ -167,12 +167,12 @@ theorem exists_uniform_ordered_pmf {n m : ℕ} (S : Set (Fin (m + 2)))
     letI : Finite B := finite_admissible S c L R p
     letI : Fintype A := Fintype.ofFinite A
     letI : Fintype B := Fintype.ofFinite B
-    let T : Set (A × B) := {z | ∀ i t, z.1.1 i t ≤ z.2.1 i t}
+    let T : Set (A × B) := {z | ∀ i t, z.1.val i t ≤ z.2.val i t}
     letI : Fintype T := Fintype.ofFinite T
     ∃ q : PMF T,
-      (∀ x : A, ∑ z with z.1.1 = x, q z =
+      (∀ x : A, ∑ z with z.val.1 = x, q z =
         ENNReal.ofReal (Fintype.card A : ℝ)⁻¹) ∧
-      (∀ y : B, ∑ z with z.1.2 = y, q z =
+      (∀ y : B, ∑ z with z.val.2 = y, q z =
         ENNReal.ofReal (Fintype.card B : ℝ)⁻¹) := by
   classical
   let A := {x : Heights n m // Admissible S b l r p x}
@@ -181,7 +181,7 @@ theorem exists_uniform_ordered_pmf {n m : ℕ} (S : Set (Fin (m + 2)))
   let : Finite B := finite_admissible S c L R p
   let : Fintype A := Fintype.ofFinite A
   let : Fintype B := Fintype.ofFinite B
-  let T : Set (A × B) := {z | ∀ i t, z.1.1 i t ≤ z.2.1 i t}
+  let T : Set (A × B) := {z | ∀ i t, z.1.val i t ≤ z.2.val i t}
   let : Fintype T := Fintype.ofFinite T
   -- Convert each nonnegative real mass to an extended nonnegative weight.
   obtain ⟨mass, hm, hsum, hfirst, hsecond⟩ :=

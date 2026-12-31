@@ -722,10 +722,9 @@ theorem isIncreasingProcess_measureProcess_intensityMeasure [SFinite ν]
 
 /-- A process in $`\mathcal V^+`$ is at least `K` at the times after its first passage at `K`. -/
 private theorem le_of_hittingAfter_Ici_le {X : ℝ≥0 → Ω → ℝ} (hX : IsIncreasingProcess ℱ X)
-    {K : ℝ} {ω : Ω} {i : ℝ≥0} (h : hittingAfter X (Ici K) 0 ω ≤ i) : K ≤ X i ω := by
+    {K : ℝ} {ω : Ω} {i : ℝ≥0} (h : Function.hittingAfter (X · ω) (Ici K) 0 ≤ i) : K ≤ X i ω := by
   classical
-  rw [hittingAfter_def] at h
-  dsimp only at h
+  rw [Function.hittingAfter_def] at h
   by_cases hex : ∃ j, 0 ≤ j ∧ X j ω ∈ Ici K
   · rw [ite_eq_left hex, WithTop.coe_le_coe] at h
     obtain ⟨j₀, hj₀⟩ := hex
@@ -741,11 +740,11 @@ private theorem le_of_hittingAfter_Ici_le {X : ℝ≥0 → Ω → ℝ} (hX : IsI
 /-- The first passage of a process in $`\mathcal V^+`$ at a level is a stopping time: it is at
 most `i` exactly when the process is at least the level at time `i`. -/
 private theorem isStoppingTime_hittingAfter_Ici {X : ℝ≥0 → Ω → ℝ} (hX : IsIncreasingProcess ℱ X)
-    (K : ℝ) : IsStoppingTime ℱ (hittingAfter X (Ici K) 0) := by
+    (K : ℝ) : IsStoppingTime ℱ (fun ω => Function.hittingAfter (X · ω) (Ici K) 0) := by
   intro i
-  have e : {ω | hittingAfter X (Ici K) 0 ω ≤ i} = {ω | K ≤ X i ω} := by
+  have e : {ω | Function.hittingAfter (X · ω) (Ici K) 0 ≤ i} = {ω | K ≤ X i ω} := by
     ext ω
-    exact ⟨le_of_hittingAfter_Ici_le hX, fun h => hittingAfter_le_of_mem zero_le h⟩
+    exact ⟨le_of_hittingAfter_Ici_le hX, fun h => Function.hittingAfter_le_of_mem zero_le h⟩
   rw [e]
   let _ : MeasurableSpace Ω := ℱ i
   exact measurableSet_le measurable_const (hX.stronglyAdapted i).measurable
@@ -753,7 +752,7 @@ private theorem isStoppingTime_hittingAfter_Ici {X : ℝ≥0 → Ω → ℝ} (hX
 /-- The first passages at the levels `n` localise a process in $`\mathcal V^+`$. -/
 private theorem isLocalizingSequence_hittingAfter {X : ℝ≥0 → Ω → ℝ}
     (hX : IsIncreasingProcess ℱ X) :
-    IsLocalizingSequence ℱ (fun n : ℕ => hittingAfter X (Ici (n : ℝ)) 0) P where
+    IsLocalizingSequence ℱ (fun (n : ℕ) ω => Function.hittingAfter (X · ω) (Ici (n : ℝ)) 0) P where
   isStoppingTime n := isStoppingTime_hittingAfter_Ici hX n
   tendsto_top := ae_of_all _ fun ω => by
     refine (WithTop.tendsto_nhds_top_iff _).2 fun t => ?_
@@ -764,7 +763,7 @@ private theorem isLocalizingSequence_hittingAfter {X : ℝ≥0 → Ω → ℝ}
     have h2 : (n : ℝ) ≤ k := by exact_mod_cast hk
     linarith
   mono := ae_of_all _ fun ω i j hij =>
-    hittingAfter_apply_anti X 0 ω (Ici_subset_Ici.2 (by exact_mod_cast hij))
+    Function.hittingAfter_set_antitone (X · ω) 0 (Ici_subset_Ici.2 (by exact_mod_cast hij))
 
 /-- Stopped at its first passage at `K ≥ 0`, the compensator is at most `K`: it has no jumps. -/
 private theorem stoppedProcess_measureProcess_intensityMeasure_le [SFinite ν]
@@ -772,13 +771,14 @@ private theorem stoppedProcess_measureProcess_intensityMeasure_le [SFinite ν]
     (hA : MeasurableSet A) (hψ : ∀ ω t, intensityMeasure ν ψ ω (Iic t ×ˢ A) ≠ ∞) {K : ℝ}
     (hK : 0 ≤ K) (t : ℝ≥0) (ω : Ω) :
     stoppedProcess (measureProcess (intensityMeasure ν ψ) A)
-      (hittingAfter (measureProcess (intensityMeasure ν ψ) A) (Ici K) 0) t ω ≤ K := by
+      (fun ω => Function.hittingAfter (measureProcess (intensityMeasure ν ψ) A · ω) (Ici K) 0)
+      t ω ≤ K := by
   set Λ := measureProcess (intensityMeasure ν ψ) A
   have hΛ := isIncreasingProcess_measureProcess_intensityMeasure hψm hA hψ
-  have key (s : ℝ≥0) (hs : hittingAfter Λ (Ici K) 0 ω = s) : Λ s ω ≤ K := by
+  have key (s : ℝ≥0) (hs : Function.hittingAfter (Λ · ω) (Ici K) 0 = s) : Λ s ω ≤ K := by
     have hlt (u : ℝ≥0) (hu : u < s) : Λ u ω < K := by
-      have := notMem_of_lt_hittingAfter (u := Λ) (s := Ici K) (n := 0) (ω := ω) (k := u)
-        (by rw [hs]; exact_mod_cast hu) zero_le
+      have := Function.notMem_of_lt_hittingAfter (f := (Λ · ω)) (A := Ici K) (t₀ := 0) (t := u)
+        zero_le (by rw [hs]; exact_mod_cast hu)
       simpa using this
     have hle : intensityMeasure ν ψ ω (Iic s ×ˢ A) ≤ ENNReal.ofReal K :=
       measure_Iic_prod_le_of_forall_lt (fun u => intensityMeasure_singleton_prod ω u A)
@@ -786,15 +786,15 @@ private theorem stoppedProcess_measureProcess_intensityMeasure_le [SFinite ν]
           rw [← ENNReal.ofReal_toReal (hψ ω u)]
           exact ENNReal.ofReal_le_ofReal (hlt u hu).le
     exact ENNReal.toReal_le_of_le_ofReal hK hle
-  rcases le_total (t : WithTop ℝ≥0) (hittingAfter Λ (Ici K) 0 ω) with h | h
-  · rw [stoppedProcess_eq_of_le h]
-    cases hσ : hittingAfter Λ (Ici K) 0 ω with
-    | top => exact (not_le.1 ((hittingAfter_eq_top_iff.1 hσ) t zero_le)).le
+  rcases le_total (t : WithTop ℝ≥0) (Function.hittingAfter (Λ · ω) (Ici K) 0) with h | h
+  · rw [stoppedProcess_eq_of_le (τ := fun ω => Function.hittingAfter (Λ · ω) (Ici K) 0) h]
+    cases hσ : Function.hittingAfter (Λ · ω) (Ici K) 0 with
+    | top => exact (not_le.1 ((Function.hittingAfter_eq_top_iff.1 hσ) t zero_le)).le
     | coe s =>
       rw [hσ] at h
       exact (hΛ.monotone ω (WithTop.coe_le_coe.1 h)).trans (key s hσ)
-  · rw [stoppedProcess_eq_of_ge h]
-    cases hσ : hittingAfter Λ (Ici K) 0 ω with
+  · rw [stoppedProcess_eq_of_ge (τ := fun ω => Function.hittingAfter (Λ · ω) (Ici K) 0) h]
+    cases hσ : Function.hittingAfter (Λ · ω) (Ici K) 0 with
     | top =>
       rw [hσ] at h
       exact absurd h (WithTop.not_top_le_coe t)
@@ -805,7 +805,8 @@ private theorem isIntegrableIncreasingProcess_stoppedProcess_intensityMeasure [I
     [SFinite ν] (hψm : Measurable[ℱ.predictable.prod (inferInstance : MeasurableSpace E)] ψ)
     (hA : MeasurableSet A) (hψ : ∀ ω t, intensityMeasure ν ψ ω (Iic t ×ˢ A) ≠ ∞) (n : ℕ) :
     IsIntegrableIncreasingProcess ℱ (stoppedProcess (measureProcess (intensityMeasure ν ψ) A)
-      (hittingAfter (measureProcess (intensityMeasure ν ψ) A) (Ici (n : ℝ)) 0)) P := by
+      (fun ω => Function.hittingAfter (measureProcess (intensityMeasure ν ψ) A · ω)
+        (Ici (n : ℝ)) 0)) P := by
   have hΛ := isIncreasingProcess_measureProcess_intensityMeasure hψm hA hψ
   refine ⟨hΛ.stoppedProcess (isStoppingTime_hittingAfter_Ici hΛ n), ?_⟩
   calc _ ≤ ∫⁻ _, ENNReal.ofReal n ∂P := lintegral_mono fun ω => iSup_le fun t =>

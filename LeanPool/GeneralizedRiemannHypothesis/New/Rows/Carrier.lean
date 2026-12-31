@@ -71,7 +71,7 @@ lemma explicit_matching_of_sum {s t} (V : Space E b t) {𝔪} (U : Space E n s) 
   modKernel V ((stdSpace ..).sum U) a (β * β') 𝔪 Ψ (renameRowsCols .inr id P) x (.sum ((1, h),
   g)) ∂V.quotMeasure) : κ' * (κ / card (GL b 𝔫.ResRing)) * stdClassSum (Kf ..) (stdClassSum (Kf ..)
   fun h ↦ Ξ h * K (fun x ↦ χ x.toCols₂.det * ∑ k : GL b 𝔫.ResRing, f ((x.toCols₂⁻¹ * x.toCols₁).map
-  (factor φ) * k.1)) h ·) = ∫ x, F x * modKernel V U a β' 𝔫 f P x g ∂V.quotMeasure := by
+  (factor φ) * k.val)) h ·) = ∫ x, F x * modKernel V U a β' 𝔫 f P x g ∂V.quotMeasure := by
   simp_rw [modKernel, ← modDatum_factor φ, ← modKernel.eq_1, @classSum_comm (Gf E n), mul_classSum]
   let Ψ y := χ (toRows₁ y).det * f (y.toRows₂.map (factor φ))
   have d P h := (fun c ↦ And.intro ((isRapid_modKernel V ((stdSpace ..).sum U) a (β * β') hχ.1 (Ψ :=
@@ -79,7 +79,7 @@ lemma explicit_matching_of_sum {s t} (V : Space E b t) {𝔪} (U : Space E n s) 
     χ.apply_eq_zero_iff]⟩) P h).integrable c) fun x : Kf E b ↦ V.integral_comp_mul_right x
     (pairThetaKer ..).theta_rat_mul c) (by fun_prop [modKernel])
   specialize hK _ (∑ i : GL b 𝔫.ResRing, (χ (𝔪.reductionK₀ (liftMod i)).det)⁻¹ •
-    (Ψ <| · * (𝔪.reductionK₀ (liftMod i)).1)) ((funext (fromRows_toRows · ▸ by
+    (Ψ <| · * (𝔪.reductionK₀ (liftMod i)).val)) ((funext (fromRows_toRows · ▸ by
     simp only [inv_inv, Equiv.coe_refl, submatrix_id_id, toRows₁_fromRows, toRows₂_fromRows,
       Finset.sum_apply, GeneralLinearGroup.val_det_apply, Pi.smul_apply, fromRows_mul, det_mul,
       map_mul, Matrix.map_mul, Modulus.factor_reductionK₀, reductionK₀_liftMod, smul_eq_mul,
@@ -88,7 +88,7 @@ lemma explicit_matching_of_sum {s t} (V : Space E b t) {𝔪} (U : Space E n s) 
       ← Finset.mul_sum, mul_eq_mul_left_iff, Ψ]
     use (em _).imp_left fun h ↦ Finset.sum_equiv (.mulLeft (.map (factor φ) (-.mk'' _ h)⁻¹))
       (by simp) (by simp [Matrix.map_neg]))).subst
-    (partner_block _ _ (∑ g : GL b 𝔫.ResRing, (f <| ·.map (factor φ) * g.1))))
+    (partner_block _ _ (∑ g : GL b 𝔫.ResRing, (f <| ·.map (factor φ) * g.val))))
   simp_all only [← hF, implies_true, inv_inv, Equiv.coe_refl, submatrix_id_id, Finset.sum_apply,
     Matrix.map_mul, Matrix.mul_assoc, GeneralLinearGroup.val_det_apply, modKernel_mul_Kf_left,
     ↓hχ.apply_det, Subtype.forall, Prod.forall, mul_assoc, mul_left_comm κ', ← mul_classSum,
@@ -107,7 +107,7 @@ that at level H with datum `columnDatum`(x′′_e)·1[x′′ is 1 off e]·F(x�
 lemma stdClassSum_rowStabilizer_eq {r c S} [Fintype r] [CommRing S] {s α β γ χ P g} {W : Space E _
   s} (hα : IsTameFor 𝔪 α γ χ) (hP : ∀ u, realPairWeil (s := s) (s' := 1) γ 0 (1, u) (polyVector _
   P) = polyVector _ P) (φ : 𝔪.ResRing →+* S) (w : Matrix c b S) (e : r ↪ b) {F : Matrix b n _ → ℂ}
-  (hF : ∀ A ∈ rowStabilizer φ w e, ∀ y, F (A.1 * y) = F y) : stdClassSum
+  (hF : ∀ A ∈ rowStabilizer φ w e, ∀ y, F (A.val * y) = F y) : stdClassSum
   (𝔪.levelOfSubgroup (rowStabilizer φ w e)) (modKernelI W α β 𝔪 (fun x ↦ columnDatum χ φ w e
   (x.toCols₂.submatrix id e) * ite (FixesColsOff e x.toCols₂) (F x.toCols₁) 0) P g) = stdClassSum
   (Kf E b) (modKernelI W α β 𝔪 (fun x ↦ χ x.toCols₂.det * F (x.toCols₂⁻¹ * x.toCols₁)) P g) := by
@@ -121,7 +121,7 @@ lemma stdClassSum_rowStabilizer_eq {r c S} [Fintype r] [CommRing S] {s α β γ 
   · rintro _ ⟨δ, rfl⟩ h; refine .trans ?_ ((pairThetaKer ..).swap.theta_rat_mul _ ⟨δ, rfl⟩ h)
     nth_rw 1 [modKernelI, modKernel, modDatum, ← hP (ratEmbed _ δ).1, ← pairWeil_integrated_right
       (ha := hα.2.choose_spec.1), ← pairTheta_mul]; simp [modDatum, pairTheta, embFin, Prod.mul_def]
-  on_goal 1 => rintro _ ⟨k, m, rfl : k.1 = _⟩ h
+  on_goal 1 => rintro _ ⟨k, m, rfl : k.val = _⟩ h
   all_goals
     simp only [columnDatum_mul_ite_eq _ _ w e hF, ↓modKernel_mul_Kf_right, hα.apply_det,
       ← modKernelBilin_apply, ← LinearMap.sum_apply, ← map_sum]
@@ -170,7 +170,7 @@ lemma explicit_matching {E} [Field E] [CMType E] [WeilData E] {n m a b p l} [Fin
     change ∀ f g, thetaIntegral .. = _ at hL; specialize hκ x
       ((L · ∘L .flip (integrated _) _) ∘ (g * ⟨·, 1⟩)) (c • ⟨⟨(∫ x, modKernelBilin V' W α α 𝔪 x g
       Ψ · ∂V'.quotMeasure), by simp [integral_add, map_add, (isRapid_modKernel V' W α α
-      o (hP.2 · · |>.elim (by grind [invFirstRows_mul_firstCols σ ·])) _ g).integrable
+      o (hP.supp_right · · |>.elim (by grind [invFirstRows_mul_firstCols σ ·])) _ g).integrable
       (by fun_prop [modKernel])]⟩, by simp⟩) (by simp [← hL, ← pairWeil_integrated _ _ α 1,
       thetaIntegral_pairWeil, mul_assoc]) (fun x Q h ↦ (hL .. ▸ hc _ _ hP _).trans
       (by simp [modKernel, modDatum, ← h, ← pairWeil_integrated_right α α, ← pairTheta_mul])) η

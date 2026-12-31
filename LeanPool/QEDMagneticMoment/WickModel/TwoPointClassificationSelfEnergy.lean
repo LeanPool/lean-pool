@@ -46,24 +46,24 @@ variable {nf : ℕ} (C : Contraction nf 0 gauge2)
 
 /-- Without external photons, the photon field of vertex `0` is contracted with that of
 vertex `1`. -/
-theorem snd_inr_ps2_zero : C.1.2 (.inr (ps2 0)) = .inr (ps2 1) := by
-  rcases h : C.1.2 (.inr (ps2 0)) with i | s
+theorem snd_inr_ps2_zero : C.val.2 (.inr (ps2 0)) = .inr (ps2 1) := by
+  rcases h : C.val.2 (.inr (ps2 0)) with i | s
   · exact i.elim0
   · rcases ps2_eq_or 0 1 (by decide) s with rfl | rfl
-    · exact absurd h (C.2 _).2
+    · exact absurd h (C.property _).2
     · rfl
 
 /-- Without external photons, the photon field of vertex `1` is contracted with that of
 vertex `0`. -/
-theorem snd_inr_ps2_one : C.1.2 (.inr (ps2 1)) = .inr (ps2 0) := by
-  rw [← snd_inr_ps2_zero C, (C.2 _).1]
+theorem snd_inr_ps2_one : C.val.2 (.inr (ps2 1)) = .inr (ps2 0) := by
+  rw [← snd_inr_ps2_zero C, (C.property _).1]
 
 /-- The internal photon line of two gauge vertices without external photons. -/
 def photonLine2 : PhotonLine C := ⟨ps2 0, ps2 1, snd_inr_ps2_zero C, by simp⟩
 
 /-- The photon line is indexed by the photon field of vertex `0`. -/
 @[simp]
-theorem photonLine2_val : (photonLine2 C).1 = ps2 0 := rfl
+theorem photonLine2_val : (photonLine2 C).val = ps2 0 := rfl
 
 /-- The head of the photon line is the photon field of vertex `1`. -/
 @[simp]
@@ -72,7 +72,7 @@ theorem head_photonLine2 : (photonLine2 C).head = ps2 1 :=
 
 /-- The photon line runs from vertex `0` to vertex `1`. -/
 theorem ends_photonLine2 : Line.ends (.inr (photonLine2 C) : Line C) = (0, 1) := by
-  change ((photonLine2 C).1.1, (photonLine2 C).head.1) = (0, 1)
+  change ((photonLine2 C).val.1, (photonLine2 C).head.1) = (0, 1)
   rw [head_photonLine2]
   rfl
 
@@ -102,8 +102,8 @@ and `Ψ_b`
 with the external `Ψ_bar(y)`. The photon fields of `a` and `b` are then contracted with each
 other. -/
 def IsSelfEnergyLoop (C : Contraction 1 0 gauge2) (a b : Fin 2) : Prop :=
-  a ≠ b ∧ C.1.1 (.inl 0) = .inr (fv2 a) ∧ C.1.1 (.inr (fv2 a)) = .inr (fv2 b) ∧
-    C.1.1 (.inr (fv2 b)) = .inl 0
+  a ≠ b ∧ C.val.1 (.inl 0) = .inr (fv2 a) ∧ C.val.1 (.inr (fv2 a)) = .inr (fv2 b) ∧
+    C.val.1 (.inr (fv2 b)) = .inl 0
 
 namespace IsSelfEnergyLoop
 
@@ -112,11 +112,11 @@ variable {C : Contraction 1 0 gauge2} {a b : Fin 2}
 /-- The two vertices of the loop are distinct. -/
 theorem ne (hC : IsSelfEnergyLoop C a b) : a ≠ b := hC.1
 /-- The external `Ψ(x)` is contracted with the `Ψ_bar` of `a`. -/
-theorem psi_out (hC : IsSelfEnergyLoop C a b) : C.1.1 (.inl 0) = .inr (fv2 a) := hC.2.1
+theorem psi_out (hC : IsSelfEnergyLoop C a b) : C.val.1 (.inl 0) = .inr (fv2 a) := hC.2.1
 /-- The `Ψ` of `a` is contracted with the `Ψ_bar` of `b`. -/
-theorem psi_a (hC : IsSelfEnergyLoop C a b) : C.1.1 (.inr (fv2 a)) = .inr (fv2 b) := hC.2.2.1
+theorem psi_a (hC : IsSelfEnergyLoop C a b) : C.val.1 (.inr (fv2 a)) = .inr (fv2 b) := hC.2.2.1
 /-- The `Ψ` of `b` is contracted with the external `Ψ_bar(y)`. -/
-theorem psi_b (hC : IsSelfEnergyLoop C a b) : C.1.1 (.inr (fv2 b)) = .inl 0 := hC.2.2.2
+theorem psi_b (hC : IsSelfEnergyLoop C a b) : C.val.1 (.inr (fv2 b)) = .inl 0 := hC.2.2.2
 
 /-- The internal fermion line, from `b` to `a`. -/
 def fermionLine (hC : IsSelfEnergyLoop C a b) : FermionLine C :=
@@ -124,7 +124,7 @@ def fermionLine (hC : IsSelfEnergyLoop C a b) : FermionLine C :=
 
 /-- The fermion line is indexed by the `Ψ` of `a`. -/
 @[simp]
-theorem fermionLine_val (hC : IsSelfEnergyLoop C a b) : hC.fermionLine.1 = fv2 a := rfl
+theorem fermionLine_val (hC : IsSelfEnergyLoop C a b) : hC.fermionLine.val = fv2 a := rfl
 
 /-- The fermion line starts at `b`. -/
 @[simp]
@@ -134,7 +134,7 @@ theorem tail_fermionLine (hC : IsSelfEnergyLoop C a b) : hC.fermionLine.tail = f
 /-- The fermion line runs from `b` to `a`. -/
 theorem ends_fermionLine (hC : IsSelfEnergyLoop C a b) :
     Line.ends (.inl hC.fermionLine : Line C) = (b, a) := by
-  change (hC.fermionLine.tail.1, hC.fermionLine.1.1) = (b, a)
+  change (hC.fermionLine.tail.val, hC.fermionLine.val.val) = (b, a)
   rw [tail_fermionLine]
   rfl
 
@@ -197,10 +197,10 @@ theorem isLoopLine_iff (hC : IsSelfEnergyLoop C a b) (g : Line C) :
 that the loop preserves is the all-electron one. -/
 theorem eq_electronFlavoring (hC : IsSelfEnergyLoop C a b) {φ : Flavoring gauge2}
     (hφ : Preserves C φ) : φ = electronFlavoring gauge2 := by
-  have ha : φ.1 (fv2 a) = 0 := by
+  have ha : φ.val (fv2 a) = 0 := by
     have := hφ (.inl 0)
     rwa [hC.psi_out] at this
-  have hb : φ.1 (fv2 b) = 0 := by
+  have hb : φ.val (fv2 b) = 0 := by
     have := hφ (.inr (fv2 a))
     rw [hC.psi_a] at this
     exact this.trans ha
@@ -215,14 +215,14 @@ theorem externalMomentum_zero (hC : IsSelfEnergyLoop C a b) (pOut pIn : Fin 1 �
     (kIn : Fin 0 → Fin 4 → ℝ) :
     externalMomentum C pOut pIn kIn 0 =
       (if b = 0 then pIn 0 else 0) - (if a = 0 then pOut 0 else 0) := by
-  have h1 : (∃ t : Wick.FermionVertex gauge2, t.1 = 0 ∧ C.1.1 (.inr t) = .inl 0) ↔ b = 0 := by
+  have h1 : (∃ t : Wick.FermionVertex gauge2, t.val = 0 ∧ C.val.1 (.inr t) = .inl 0) ↔ b = 0 := by
     constructor
     · rintro ⟨t, ht, h⟩
-      rw [Sum.inr_injective (C.1.1.injective (h.trans hC.psi_b.symm))] at ht
+      rw [Sum.inr_injective (C.val.1.injective (h.trans hC.psi_b.symm))] at ht
       exact ht
     · rintro rfl
       exact ⟨fv2 0, rfl, hC.psi_b⟩
-  have h2 : (∃ t : Wick.FermionVertex gauge2, t.1 = 0 ∧ C.1.1 (.inl 0) = .inr t) ↔ a = 0 := by
+  have h2 : (∃ t : Wick.FermionVertex gauge2, t.val = 0 ∧ C.val.1 (.inl 0) = .inr t) ↔ a = 0 := by
     constructor
     · rintro ⟨t, ht, h⟩
       rw [hC.psi_out, Sum.inr.injEq] at h
@@ -349,10 +349,10 @@ two vertices (the photon line is the only other line), which forces the open fer
 `Ψ_bar(y) → b → a → Ψ(x)`. -/
 theorem IsOnePI.exists_isSelfEnergyLoop {C : Contraction 1 0 gauge2} (hC : IsOnePI C) :
     ∃ a b, IsSelfEnergyLoop C a b := by
-  obtain ⟨a, ha⟩ : ∃ a, C.1.1 (.inl 0) = .inr (fv2 a) := by
-    rcases h : C.1.1 (.inl 0) with i | t
+  obtain ⟨a, ha⟩ : ∃ a, C.val.1 (.inl 0) = .inr (fv2 a) := by
+    rcases h : C.val.1 (.inl 0) with i | t
     · exact absurd h (hC.1.1 0 i)
-    · exact ⟨t.1, by rw [fv2_val_eq]⟩
+    · exact ⟨t.val, by rw [fv2_val_eq]⟩
   obtain ⟨b, hab⟩ : ∃ b, a ≠ b := ⟨a + 1, by omega⟩
   obtain ⟨f₁, f₂, hne, h₁, h₂⟩ := hC.exists_crosses_ne (v := 0) (w := 1) (by decide)
   obtain ⟨⟨t, ht⟩, hcross⟩ : ∃ f : FermionLine C, Line.Crosses (.inl f : Line C) 0 := by
@@ -361,30 +361,30 @@ theorem IsOnePI.exists_isSelfEnergyLoop {C : Contraction 1 0 gauge2} (hC : IsOne
     rcases f₂ with f₂ | g₂
     · exact ⟨f₂, h₂⟩
     exact absurd (congrArg Sum.inr ((eq_photonLine2 C g₁).trans (eq_photonLine2 C g₂).symm)) hne
-  obtain ⟨s, hs⟩ : ∃ s, C.1.1 (.inr t) = .inr s := by
-    rcases h : C.1.1 (.inr t) with i | s
+  obtain ⟨s, hs⟩ : ∃ s, C.val.1 (.inr t) = .inr s := by
+    rcases h : C.val.1 (.inr t) with i | s
     · rw [h] at ht
       exact absurd ht Bool.false_ne_true
     · exact ⟨s, rfl⟩
   have hst : s ≠ t := by
     intro h
     apply hcross.1
-    change (FermionLine.tail ⟨t, ht⟩).1 = t.1
+    change (FermionLine.tail ⟨t, ht⟩).val = t.val
     rw [FermionLine.tail_eq hs, h]
   have hsa : s ≠ fv2 a := by
     rintro rfl
-    exact Sum.inr_ne_inl (C.1.1.injective (hs.trans ha.symm))
+    exact Sum.inr_ne_inl (C.val.1.injective (hs.trans ha.symm))
   have hsb : s = fv2 b := (fv2_eq_or a b hab s).resolve_left hsa
   have hta : t = fv2 a :=
     (fv2_eq_or a b hab t).resolve_right fun h => hst (hsb.trans h.symm)
   subst hsb hta
   refine ⟨a, b, hab, ha, hs, ?_⟩
-  rcases h : C.1.1 (.inr (fv2 b)) with i | u
+  rcases h : C.val.1 (.inr (fv2 b)) with i | u
   · rw [Subsingleton.elim i 0]
   · exfalso
     rcases fv2_eq_or a b hab u with rfl | rfl
-    · exact Sum.inr_ne_inl (C.1.1.injective (h.trans ha.symm))
-    · exact hab (fv2_injective (Sum.inr_injective (C.1.1.injective (hs.trans h.symm))))
+    · exact Sum.inr_ne_inl (C.val.1.injective (h.trans ha.symm))
+    · exact hab (fv2_injective (Sum.inr_injective (C.val.1.injective (hs.trans h.symm))))
 
 /-- The 1PI contractions of two gauge vertices with one external fermion pair are exactly the
 self-energy loops. -/

@@ -111,23 +111,23 @@ theorem address_sizes (m : ℕ) (hm : 0 < m)
       (_ : ∀ h, Nonempty (R h)) (K : ℕ), ∀ h,
       2 ^ h ≤ Fintype.card (Labels V I (Aux k W I R) h) ∧
       Fintype.card (Labels V I (Aux k W I R) h) < 2 ^ (h + 1) ∧
-      ∀ P : VPlane k V, Fintype.card (Labels P.1 I (Aux k W I R) h) ≤ 2 ^ (h / m + K) := by
+      ∀ P : VPlane k V, Fintype.card (Labels P.val I (Aux k W I R) h) ≤ 2 ^ (h / m + K) := by
   obtain ⟨K, hK⟩ := sizes (Fintype.card k) _ _ m Fintype.one_lt_card hm hv
   choose r c hc hl hu hd using hK
   refine ⟨fun h => Fin (r h), fun h => Fin (c h), inferInstance, inferInstance,
     fun h => ⟨⟨0, hc h⟩⟩, K, fun h => ?_⟩
   simp only [card_labels, Fintype.card_fin]
-  exact ⟨hl h, hu h, fun P => by rw [P.2]; exact hd h⟩
+  exact ⟨hl h, hu h, fun P => by rw [P.property]; exact hd h⟩
 
 omit [Fintype k] [Fintype V] in
 open scoped Classical in
 /-- The second factor is the fixed capacity of a hop along this plane. -/
 theorem plane_partition {J : Type} (I R : J → Type) (P : VPlane k V) :
-    ∃ (D : Submodule k V) (f : ∀ j, Labels V I R j ≃ (I j → D) × Labels P.1 I R j),
-      ∀ g ∈ motion I R P.1, ∀ j x, (f j (g j x)).1 = (f j x).1 := by
-  obtain ⟨D, hD⟩ := P.1.exists_isCompl
-  let e := (D.prodEquivOfIsCompl P.1 hD.symm).symm
-  let f (j : J) : Labels V I R j ≃ (I j → D) × Labels P.1 I R j :=
+    ∃ (D : Submodule k V) (f : ∀ j, Labels V I R j ≃ (I j → D) × Labels P.val I R j),
+      ∀ g ∈ motion I R P.val, ∀ j x, (f j (g j x)).1 = (f j x).1 := by
+  obtain ⟨D, hD⟩ := P.val.exists_isCompl
+  let e := (D.prodEquivOfIsCompl P.val hD.symm).symm
+  let f (j : J) : Labels V I R j ≃ (I j → D) × Labels P.val I R j :=
     { toFun := fun x => (fun i => (e (x.1 i)).1, (fun i => (e (x.1 i)).2), x.2)
       invFun := fun y => (fun i => e.symm (y.1 i, y.2.1 i), y.2.2)
       left_inv := by intro x; simp

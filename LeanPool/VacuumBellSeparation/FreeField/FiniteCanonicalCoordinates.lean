@@ -35,7 +35,7 @@ noncomputable def finiteSourceCoordinates : (ι → ℝ) →ₗ[ℝ] TimeZeroSou
 
 omit [FiniteDimensional ℝ ↥S] [DecidableEq ι] in
 theorem finiteSourceCoordinates_mem (x : ι → ℝ) : finiteSourceCoordinates hm S b x ∈ S :=
-  (b.equivFun.symm x).2
+  (b.equivFun.symm x).property
 
 omit [FiniteDimensional ℝ ↥S] [DecidableEq ι] in
 theorem range_finiteSourceCoordinates :
@@ -46,24 +46,24 @@ theorem range_finiteSourceCoordinates :
     exact finiteSourceCoordinates_mem hm S b x
   · intro hu
     refine ⟨b.equivFun (⟨u, hu⟩ : FiniteSourceSpace hm S), ?_⟩
-    exact congrArg (fun z : FiniteSourceSpace hm S => z.1)
+    exact congrArg (fun z : FiniteSourceSpace hm S => z.val)
       (b.equivFun.symm_apply_apply (⟨u, hu⟩ : FiniteSourceSpace hm S))
 
 /-- Finite source covariance matrix given by `fun i j => timeZeroFourierCovariance m (b i).1 (b
 j).1`. -/
 noncomputable def finiteSourceCovarianceMatrix : Matrix ι ι ℝ :=
-  fun i j => timeZeroFourierCovariance m (b i).1 (b j).1
+  fun i j => timeZeroFourierCovariance m (b i).val (b j).val
 
 /-- Finite source symplectic matrix given by `fun i j => timeZeroSymplectic (b i).1 (b j).1`. -/
 noncomputable def finiteSourceSymplecticMatrix : Matrix ι ι ℝ :=
-  fun i j => timeZeroSymplectic (b i).1 (b j).1
+  fun i j => timeZeroSymplectic (b i).val (b j).val
 
 omit [FiniteDimensional ℝ ↥S] [DecidableEq ι] in
 theorem finiteSourceCoordinates_covariance (x y : ι → ℝ) :
     timeZeroFourierCovariance m (finiteSourceCoordinates hm S b x)
       (finiteSourceCoordinates hm S b y) =
         x ⬝ᵥ (finiteSourceCovarianceMatrix hm S b *ᵥ y) := by
-  change timeZeroFourierCovariance m (b.equivFun.symm x).1 (b.equivFun.symm y).1 = _
+  change timeZeroFourierCovariance m (b.equivFun.symm x).val (b.equivFun.symm y).val = _
   rw [← finiteSourceSpace_inner hm S, b.equivFun_symm_apply, b.equivFun_symm_apply]
   simp only [sum_inner, inner_sum, real_inner_smul_left, real_inner_smul_right,
     finiteSourceSpace_inner, finiteSourceCovarianceMatrix, dotProduct, Matrix.mulVec,
@@ -80,7 +80,7 @@ theorem finiteSourceCoordinates_symplectic (x y : ι → ℝ) :
     timeZeroSymplectic (finiteSourceCoordinates hm S b x)
       (finiteSourceCoordinates hm S b y) =
         x ⬝ᵥ (finiteSourceSymplecticMatrix hm S b *ᵥ y) := by
-  change timeZeroSymplectic (b.equivFun.symm x).1 (b.equivFun.symm y).1 = _
+  change timeZeroSymplectic (b.equivFun.symm x).val (b.equivFun.symm y).val = _
   rw [← finiteSourceCommutation_symplectic hm S,
     b.equivFun_symm_apply, b.equivFun_symm_apply]
   simp only [map_sum, map_smul, sum_inner, inner_sum,

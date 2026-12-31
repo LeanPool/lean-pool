@@ -136,15 +136,15 @@ theorem regRecAlpha_envFinal {ν : Measure (ℕ × RingSpace d β)} (hν : CycGo
 
 /-- Driven picture: `α` of the driven final record is `drivenRegenAlpha`, for a coincidence-free
 driving path. -/
-theorem regRecAlpha_drivenFinal_cut (X : CycPath d) (hX : X.1.fn ∈ CycCF β.toNNReal) (t : ℝ≥0)
-    (h0 : X.1.fn 0 = 0) :
+theorem regRecAlpha_drivenFinal_cut (X : CycPath d) (hX : X.val.fn ∈ CycCF β.toNNReal) (t : ℝ≥0)
+    (h0 : X.val.fn 0 = 0) :
     regRecAlpha ((regPlan d β).drivenFinal (J := Unit) (fun _ _ => ()) (fun _ => X)) t =
-      drivenRegenAlpha β.toNNReal X.1.fn t := by
+      drivenRegenAlpha β.toNNReal X.val.fn t := by
   rw [drivenFinal_cut]
-  have h := (regPlan d β).regRecAlpha_cycFinal (drivenCutRule β X) rfl (cutTau β.toNNReal X.1.fn)
+  have h := (regPlan d β).regRecAlpha_cycFinal (drivenCutRule β X) rfl (cutTau β.toNNReal X.val.fn)
     (fun k hk => (regen_cut_E X hX k hk).1) t
   rw [h, ← cutTimes_eq_partialSums]
-  have hc : cutTimes β.toNNReal X.1.fn = drivenSigma β.toNNReal X.1.fn :=
+  have hc : cutTimes β.toNNReal X.val.fn = drivenSigma β.toNNReal X.val.fn :=
     funext fun k => (cutTimes_eq_drivenSigma h0 k).1
   rw [hc]
   rfl
@@ -158,15 +158,15 @@ theorem regen_cut_pair_ae {Ω' : Type*} [MeasurableSpace Ω'] {Pd : Measure Ω'}
         (fun j => srwPath Ñ j)),
         regRecAlphaProc ((regPlan d β).drivenFinal (J := Unit) (fun _ _ => ())
           (fun j => srwPath Ñ j))) =
-        (fun t => drivenRegenFrom β.toNNReal (srwPath Ñ ()).1.fn t,
-          fun t => (drivenRegenAlpha β.toNNReal (srwPath Ñ ()).1.fn t : ℝ)) := by
+        (fun t => drivenRegenFrom β.toNNReal (srwPath Ñ ()).val.fn t,
+          fun t => (drivenRegenAlpha β.toNNReal (srwPath Ñ ()).val.fn t : ℝ)) := by
   have hb : 0 < β.toNNReal := Real.toNNReal_pos.2 Fact.out
   have hWd : IsPoissonPointProcess (fun Ñ : Measure ((Dir d × Unit) × ℝ) => Ñ)
       (drvIntensity d Unit) (Pd.map fun ω => drvUnit (N₀ ω)) := (isPPP_drvUnit hN₀).isPPPLaw_map
   have hcf := ae_canonical_mem_cycCF (N := fun Ñ : Measure ((Dir d × Unit) × ℝ) =>
     subProcess (fun Ñ => Ñ) () Ñ) (subProcess_ppp (ι := Unit) hWd ()) β.toNNReal hb
   filter_upwards [regen_cut_ae (β := β) hN₀, hcf] with Ñ h1 h2
-  have h0 : (srwPath Ñ ()).1.fn 0 = 0 := (walkPath_isDriving _).zero
+  have h0 : (srwPath Ñ ()).val.fn 0 = 0 := (walkPath_isDriving _).zero
   refine Prod.ext h1 (funext fun t => ?_)
   exact congrArg (fun x : ℝ≥0 => (x : ℝ))
     (regRecAlpha_drivenFinal_cut (srwPath Ñ ()) h2 t h0)
@@ -194,13 +194,13 @@ theorem regen_pair_law_env_cut_map {Ω Ω' : Type*} [MeasurableSpace Ω] [Measur
   have hΦ : Measurable fun ρ : CycRec ℕ d => (regRecProc ρ, regRecAlphaProc ρ) :=
     measurable_regRecProc.prodMk measurable_regRecAlphaProc
   have hB : Measurable fun Ñ : Measure ((Dir d × Unit) × ℝ) =>
-      T (fun t => drivenRegenFrom β.toNNReal (srwPath Ñ ()).1.fn t,
-        fun t => (drivenRegenAlpha β.toNNReal (srwPath Ñ ()).1.fn t : ℝ)) := by
+      T (fun t => drivenRegenFrom β.toNNReal (srwPath Ñ ()).val.fn t,
+        fun t => (drivenRegenAlpha β.toNNReal (srwPath Ñ ()).val.fn t : ℝ)) := by
     refine hT.comp (Measurable.prodMk ?_ ?_)
     · exact measurable_pi_iff.2 fun t => measurable_drivenRegenFrom_at hb
-        (X := fun Ñ => (srwPath Ñ ()).1) (measurable_srwPath ()) t
+        (X := fun Ñ => (srwPath Ñ ()).val) (measurable_srwPath ()) t
     · exact measurable_pi_iff.2 fun t =>
-        (measurable_drivenRegenAlpha_at hb (X := fun Ñ => (srwPath Ñ ()).1)
+        (measurable_drivenRegenAlpha_at hb (X := fun Ñ => (srwPath Ñ ()).val)
           (measurable_srwPath ()) t).coe_nnreal_real
   have key := law_transfer (jx := fun _ _ => ()) () (regPlan d β) (fun _ => measurable_const)
     hK_regPlan hN hNd (ae_cycGood hN) (Φ := T ∘ fun ρ => (regRecProc ρ, regRecAlphaProc ρ))
@@ -231,10 +231,10 @@ theorem regen_pair_law_env_cut_map {Ω Ω' : Type*} [MeasurableSpace Ω] [Measur
       exact (regRecAlpha_envFinal h2 t).symm
   rw [e1, ← key]
   refine Measure.map_congr (Filter.Eventually.of_forall fun ω => ?_)
-  have hc : (srwPath (drvUnit (N₀ ω)) ()).1.fn = canonical d N₀ ω :=
+  have hc : (srwPath (drvUnit (N₀ ω)) ()).val.fn = canonical d N₀ ω :=
     funext (srwPath_drvUnit_fn (N₀ ω))
-  change T (fun t => drivenRegenFrom β.toNNReal (srwPath (drvUnit (N₀ ω)) ()).1.fn t,
-      fun t => (drivenRegenAlpha β.toNNReal (srwPath (drvUnit (N₀ ω)) ()).1.fn t : ℝ)) = _
+  change T (fun t => drivenRegenFrom β.toNNReal (srwPath (drvUnit (N₀ ω)) ()).val.fn t,
+      fun t => (drivenRegenAlpha β.toNNReal (srwPath (drvUnit (N₀ ω)) ()).val.fn t : ℝ)) = _
   rw [hc]
 
 end ElboimSly.Cyclic

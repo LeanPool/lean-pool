@@ -122,21 +122,21 @@ theorem exists_unitCubeDirichletContinuousKLowScaleIntegralBound
         (w : H10Function (openCubeSet (originCube d 0))),
         CubeDirichletDivergenceProblem (originCube d 0) w h →
           (∫⁻ t in Set.Ioo (0 : ℝ) A⁻¹,
-              continuousKSeminormIntegrand s.1
+              continuousKSeminormIntegrand s.val
                 (unitCubeGradientEuclideanL2Field w) t) ≤
-            (ENNReal.ofReal A) ^ (2 * s.1) *
+            (ENNReal.ofReal A) ^ (2 * s.val) *
               ∫⁻ u in Set.Ioo (0 : ℝ) 1,
-                continuousKSeminormIntegrand s.1 h u := by
+                continuousKSeminormIntegrand s.val h u := by
   rcases exists_unitCubeDirichletContinuousKFunctional_rescaled d with
     ⟨A, honeA, hpoint⟩
   have hA : 0 < A := zero_lt_one.trans_le honeA
   refine ⟨A, honeA, ?_⟩
   intro s h w hproblem
   let out : UnitCubeEuclideanL2Field d := unitCubeGradientEuclideanL2Field w
-  let c : ℝ≥0∞ := (ENNReal.ofReal A) ^ (2 * s.1)
+  let c : ℝ≥0∞ := (ENNReal.ofReal A) ^ (2 * s.val)
   have hintegrand : ∀ t ∈ Set.Ioo (0 : ℝ) A⁻¹,
-      continuousKSeminormIntegrand s.1 out t ≤
-        c * (ENNReal.ofReal A * continuousKSeminormIntegrand s.1 h (A * t)) := by
+      continuousKSeminormIntegrand s.val out t ≤
+        c * (ENNReal.ofReal A * continuousKSeminormIntegrand s.val h (A * t)) := by
     intro t ht
     have htOpen : t ∈ Set.Ioo (0 : ℝ) 1 :=
       ⟨ht.1, ht.2.trans_le (inv_le_one_of_one_le₀ honeA)⟩
@@ -158,50 +158,50 @@ theorem exists_unitCubeDirichletContinuousKLowScaleIntegralBound
         ENNReal.ofReal (continuousKFunctional kt out ^ 2) ≤
           ENNReal.ofReal (continuousKFunctional ku h ^ 2) :=
       ENNReal.ofReal_le_ofReal hKsq
-    rw [continuousKSeminormIntegrand_eq_of_mem s.1 out htOpen,
-      continuousKSeminormIntegrand_eq_of_mem s.1 h hAtOpen]
+    rw [continuousKSeminormIntegrand_eq_of_mem s.val out htOpen,
+      continuousKSeminormIntegrand_eq_of_mem s.val h hAtOpen]
     change
-      ENNReal.ofReal (Real.rpow t (-2 * s.1)) *
+      ENNReal.ofReal (Real.rpow t (-2 * s.val)) *
           ENNReal.ofReal (continuousKFunctional kt out ^ 2) * ENNReal.ofReal t⁻¹ ≤
         c * (ENNReal.ofReal A *
-          (ENNReal.ofReal (Real.rpow (A * t) (-2 * s.1)) *
+          (ENNReal.ofReal (Real.rpow (A * t) (-2 * s.val)) *
             ENNReal.ofReal (continuousKFunctional ku h ^ 2) *
               ENNReal.ofReal (A * t)⁻¹))
     calc
-      ENNReal.ofReal (Real.rpow t (-2 * s.1)) *
+      ENNReal.ofReal (Real.rpow t (-2 * s.val)) *
           ENNReal.ofReal (continuousKFunctional kt out ^ 2) * ENNReal.ofReal t⁻¹ =
-        (ENNReal.ofReal (Real.rpow t (-2 * s.1)) * ENNReal.ofReal t⁻¹) *
+        (ENNReal.ofReal (Real.rpow t (-2 * s.val)) * ENNReal.ofReal t⁻¹) *
           ENNReal.ofReal (continuousKFunctional kt out ^ 2) := by
             ring
       _ = (c * ENNReal.ofReal A *
-          (ENNReal.ofReal (Real.rpow (A * t) (-2 * s.1)) *
+          (ENNReal.ofReal (Real.rpow (A * t) (-2 * s.val)) *
             ENNReal.ofReal (A * t)⁻¹)) *
           ENNReal.ofReal (continuousKFunctional kt out ^ 2) := by
         rw [continuousKWeight_rescale hA ht.1]
       _ ≤ (c * ENNReal.ofReal A *
-          (ENNReal.ofReal (Real.rpow (A * t) (-2 * s.1)) *
+          (ENNReal.ofReal (Real.rpow (A * t) (-2 * s.val)) *
             ENNReal.ofReal (A * t)⁻¹)) *
           ENNReal.ofReal (continuousKFunctional ku h ^ 2) := by
         simpa only [mul_comm] using
           (mul_le_mul_left hKsqOfReal
             (c * ENNReal.ofReal A *
-              (ENNReal.ofReal (Real.rpow (A * t) (-2 * s.1)) *
+              (ENNReal.ofReal (Real.rpow (A * t) (-2 * s.val)) *
                 ENNReal.ofReal (A * t)⁻¹)))
       _ = c * (ENNReal.ofReal A *
-          (ENNReal.ofReal (Real.rpow (A * t) (-2 * s.1)) *
+          (ENNReal.ofReal (Real.rpow (A * t) (-2 * s.val)) *
             ENNReal.ofReal (continuousKFunctional ku h ^ 2) *
               ENNReal.ofReal (A * t)⁻¹)) := by
         ring
   have hchange :
-      (∫⁻ u in Set.Ioo (0 : ℝ) 1, continuousKSeminormIntegrand s.1 h u) =
+      (∫⁻ u in Set.Ioo (0 : ℝ) 1, continuousKSeminormIntegrand s.val h u) =
         ∫⁻ t in Set.Ioo (0 : ℝ) A⁻¹,
-          ENNReal.ofReal A * continuousKSeminormIntegrand s.1 h (A * t) := by
+          ENNReal.ofReal A * continuousKSeminormIntegrand s.val h (A * t) := by
     have hraw := MeasureTheory.lintegral_image_eq_lintegral_abs_deriv_mul
       (s := Set.Ioo (0 : ℝ) A⁻¹) (f := fun t : ℝ => A * t)
       (f' := fun _ : ℝ => A) measurableSet_Ioo
       (fun x _ => (hasDerivAt_const_mul A).hasDerivWithinAt)
       (fun _ _ _ _ hxy => mul_left_cancel₀ hA.ne' hxy)
-      (continuousKSeminormIntegrand s.1 h)
+      (continuousKSeminormIntegrand s.val h)
     have himage : (fun t : ℝ => A * t) '' Set.Ioo (0 : ℝ) A⁻¹ =
         Set.Ioo (0 : ℝ) 1 := by
       simpa only [mul_zero, mul_inv_cancel₀ hA.ne'] using
@@ -210,22 +210,22 @@ theorem exists_unitCubeDirichletContinuousKLowScaleIntegralBound
     simpa only [abs_of_pos hA] using hraw
   calc
     (∫⁻ t in Set.Ioo (0 : ℝ) A⁻¹,
-        continuousKSeminormIntegrand s.1
+        continuousKSeminormIntegrand s.val
           (unitCubeGradientEuclideanL2Field w) t) =
         ∫⁻ t in Set.Ioo (0 : ℝ) A⁻¹,
-          continuousKSeminormIntegrand s.1 out t := rfl
+          continuousKSeminormIntegrand s.val out t := rfl
     _ ≤ ∫⁻ t in Set.Ioo (0 : ℝ) A⁻¹,
-          c * (ENNReal.ofReal A * continuousKSeminormIntegrand s.1 h (A * t)) :=
+          c * (ENNReal.ofReal A * continuousKSeminormIntegrand s.val h (A * t)) :=
       setLIntegral_mono' measurableSet_Ioo hintegrand
     _ = c * ∫⁻ t in Set.Ioo (0 : ℝ) A⁻¹,
-          ENNReal.ofReal A * continuousKSeminormIntegrand s.1 h (A * t) := by
+          ENNReal.ofReal A * continuousKSeminormIntegrand s.val h (A * t) := by
       rw [lintegral_const_mul' _ _
         (ne_of_lt (ENNReal.rpow_lt_top_of_nonneg
           (mul_nonneg (by norm_num) (FractionalOrder.pos s).le)
             ENNReal.ofReal_ne_top))]
-    _ = (ENNReal.ofReal A) ^ (2 * s.1) *
+    _ = (ENNReal.ofReal A) ^ (2 * s.val) *
         ∫⁻ u in Set.Ioo (0 : ℝ) 1,
-          continuousKSeminormIntegrand s.1 h u := by
+          continuousKSeminormIntegrand s.val h u := by
       rw [hchange]
 
 end

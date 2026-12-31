@@ -43,7 +43,7 @@ variable {d : ℕ} {β : ℝ} [Fact (0 < β)]
 
 /-- The driving path of a point process, as a `CPath`. -/
 noncomputable def drivePath (N₀ : Measure (Dir d × ℝ)) : CPath (Fin d → ℤ) :=
-  (drivingCycPath (walkPath_isDriving N₀)).1
+  (drivingCycPath (walkPath_isDriving N₀)).val
 
 theorem measurable_drivePath : Measurable (drivePath (d := d)) :=
   (CPath.measurable_iff _).2 ⟨measurable_const, fun s => measurable_walk d (s : ℝ)⟩
@@ -52,7 +52,7 @@ theorem measurable_drivePath : Measurable (drivePath (d := d)) :=
 def restrictIic (b : ℝ≥0) (f : ℝ≥0 → Fin d → ℤ) : Set.Iic b → Fin d → ℤ := fun s => f s
 
 theorem measurable_restrictIic (b : ℝ≥0) : Measurable (restrictIic (d := d) b) :=
-  measurable_pi_iff.2 fun s => measurable_pi_apply s.1
+  measurable_pi_iff.2 fun s => measurable_pi_apply s.val
 
 theorem cycStopped_of_le (ν : Measure (RingSpace d β)) {s : ℝ≥0} (hs : s ≤ β.toNNReal) :
     cycStopped ν s = ElboimSly.cycWalk ν 0 0 (s : ℝ) := by
@@ -115,9 +115,9 @@ theorem law_short_core {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω
       (fun p : ℝ≥0∞ × (ℝ≥0 → Fin d → ℤ) => restrictIic β.toNNReal p.2) (cycPairM (ν ω)) := by
     filter_upwards [hgood] with ω hω
     funext s
-    change ElboimSly.cycWalk (ν ω) 0 0 (s.1 : ℝ) = (cycPairM (ν ω)).2 s.1
+    change ElboimSly.cycWalk (ν ω) 0 0 (s.val : ℝ) = (cycPairM (ν ω)).2 s.val
     rw [cycPairM_eq hω]
-    exact (cycStopped_of_le _ s.2).symm
+    exact (cycStopped_of_le _ s.property).symm
   have hD : ∀ᵐ ω ∂Pd,
       (fun p : ℝ≥0∞ × (ℝ≥0 → Fin d → ℤ) => restrictIic β.toNNReal p.2)
         (drivenPair β.toNNReal (canonical d N₀ ω)) =
@@ -125,10 +125,10 @@ theorem law_short_core {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω
     filter_upwards [ae_canonical_drivenWalk_eq hN₀ β.toNNReal hb] with ω hω
     obtain ⟨ht, hx⟩ := hω
     funext s
-    change drivenStopped β.toNNReal (canonical d N₀ ω) s.1 = canonical d N₀ ω s.1
+    change drivenStopped β.toNNReal (canonical d N₀ ω) s.val = canonical d N₀ ω s.val
     unfold drivenStopped
-    rw [min_eq_left ((ENNReal.coe_le_coe.2 s.2).trans ht), ENNReal.toNNReal_coe]
-    exact hx s.1 s.2
+    rw [min_eq_left ((ENNReal.coe_le_coe.2 s.property).trans ht), ENNReal.toNNReal_coe]
+    exact hx s.val s.property
   exact (Measure.map_congr hE).trans (h2.symm.trans (Measure.map_congr hD))
 
 /-- Invariance in law for the cyclic walk: the law of `(W_{v,q}(s) - v)_{s ∈ [0,b]}` does
@@ -143,11 +143,11 @@ theorem law_cycWalk_invariant {Ω : Type*} [MeasurableSpace Ω] {Pe : Measure Ω
     fun x a => measurable_pi_iff.2 fun _ => (measurable_trajProc x a).comp hν.measurable
   have hshift := law_trajProc_shift hν q (fun _ : Unit => v) (fun _ => 0)
   have hlat := law_trajProc_lattice hν (LatticeAut.translate v) (fun _ : Unit => 0) (fun _ => 0)
-  let Ψ : (Unit → ℝ≥0 → Fin d → ℤ) → Set.Iic b → Fin d → ℤ := fun f s => f () s.1 - v
+  let Ψ : (Unit → ℝ≥0 → Fin d → ℤ) → Set.Iic b → Fin d → ℤ := fun f s => f () s.val - v
   have hΨ : Measurable Ψ := measurable_pi_iff.2 fun s => by
-    change Measurable fun f : (Unit → ℝ≥0 → Fin d → ℤ) => f () s.1 - v
+    change Measurable fun f : (Unit → ℝ≥0 → Fin d → ℤ) => f () s.val - v
     exact (measurable_of_countable (fun x : Fin d → ℤ => x - v)).comp
-      ((measurable_pi_apply s.1).comp (measurable_pi_apply ()))
+      ((measurable_pi_apply s.val).comp (measurable_pi_apply ()))
   let Θ : (Unit → ℝ≥0 → Fin d → ℤ) → Unit → ℝ≥0 → Fin d → ℤ := fun f k s => f k s + v
   have hΘ : Measurable Θ := measurable_pi_iff.2 fun k => measurable_pi_iff.2 fun s => by
     change Measurable fun f : (Unit → ℝ≥0 → Fin d → ℤ) => f k s + v
@@ -167,13 +167,13 @@ theorem law_cycWalk_invariant {Ω : Type*} [MeasurableSpace Ω] {Pe : Measure Ω
       (Ψ ∘ fun ω (_ : Unit) => trajProc (ν ω) v q) ω := by
     filter_upwards [hgood] with ω hω
     funext s
-    change ElboimSly.cycWalk (ν ω) v q (s.1 : ℝ) - v = trajProc (ν ω) v q s.1 - v
+    change ElboimSly.cycWalk (ν ω) v q (s.val : ℝ) - v = trajProc (ν ω) v q s.val - v
     rw [cycWalk_eq_trajProc hω]
   have hR : ∀ᵐ ω ∂Pe, (Ψ ∘ Θ ∘ fun ω (_ : Unit) => trajProc (ν ω) 0 0) ω =
       restrictIic b (fun s : ℝ≥0 => ElboimSly.cycWalk (ν ω) 0 0 (s : ℝ)) := by
     filter_upwards [hgood] with ω hω
     funext s
-    change trajProc (ν ω) 0 0 s.1 + v - v = ElboimSly.cycWalk (ν ω) 0 0 (s.1 : ℝ)
+    change trajProc (ν ω) 0 0 s.val + v - v = ElboimSly.cycWalk (ν ω) 0 0 (s.val : ℝ)
     rw [cycWalk_eq_trajProc hω, add_sub_cancel_right]
   exact (Measure.map_congr hL).trans (e3.trans (Measure.map_congr hR))
 

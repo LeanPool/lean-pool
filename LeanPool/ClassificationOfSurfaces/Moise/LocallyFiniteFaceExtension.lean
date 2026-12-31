@@ -35,13 +35,13 @@ variable {S : Type*} [TopologicalSpace S] {K : LocallyFiniteTriangleComplex S}
 /-- The inverse standard-face chart takes cyclic side `i` into the corresponding native side. -/
 theorem facePlaneHomeomorph_symm_mem_faceSide (f : K.Face) (i : ZMod 3)
     (p : StandardFaceBoundary)
-    (hp : p.1 ∈ standardTriangleCircle.edgeSegment i) :
+    (hp : p.val ∈ standardTriangleCircle.edgeSegment i) :
     (K.facePlaneHomeomorph f).symm
-        ⟨p.1, standardFaceBoundary_mem_region p⟩ ∈ K.faceSide f i := by
+        ⟨p.val, standardFaceBoundary_mem_region p⟩ ∈ K.faceSide f i := by
   rw [← K.facePlaneHomeomorph_image_edge f i] at hp
   obtain ⟨x, hx, hxp⟩ := hp
   have heq : (K.facePlaneHomeomorph f).symm
-      ⟨p.1, standardFaceBoundary_mem_region p⟩ = x := by
+      ⟨p.val, standardFaceBoundary_mem_region p⟩ = x := by
     apply (K.facePlaneHomeomorph f).injective
     rw [(K.facePlaneHomeomorph f).apply_symm_apply]
     exact Subtype.ext hxp.symm
@@ -52,11 +52,11 @@ noncomputable def faceBoundarySupportPoint (f : K.Face)
     (p : StandardFaceBoundary) : K.support :=
   faceToSupport (K := K) f
     ((K.facePlaneHomeomorph f).symm
-      ⟨p.1, standardFaceBoundary_mem_region p⟩)
+      ⟨p.val, standardFaceBoundary_mem_region p⟩)
 
 theorem faceBoundarySupportPoint_mem_edge (f : K.Face) (i : ZMod 3)
     (p : StandardFaceBoundary)
-    (hp : p.1 ∈ standardTriangleCircle.edgeSegment i) :
+    (hp : p.val ∈ standardTriangleCircle.edgeSegment i) :
     K.faceBoundarySupportPoint f p ∈ edgeInSupport (K := K) (K.faceEdge f i) := by
   rw [edgeInSupport_eq_preimage (K := K)]
   exact K.faceMap_mem_edgeCarrier_of_mem_faceSide f i _
@@ -65,9 +65,9 @@ theorem faceBoundarySupportPoint_mem_edge (f : K.Face) (i : ZMod 3)
 theorem faceBoundarySupportPoint_mem_oneSkeleton (f : K.Face)
     (p : StandardFaceBoundary) :
     K.faceBoundarySupportPoint f p ∈ oneSkeletonInSupport (K := K) := by
-  have hpCarrier : p.1 ∈ standardTriangleCircle.carrier := by
+  have hpCarrier : p.val ∈ standardTriangleCircle.carrier := by
     rw [standardTriangleCircle_carrier]
-    simpa only [standardFaceRegion, standardTrianglePlaneComplex_support] using p.2
+    simpa only [standardFaceRegion, standardTrianglePlaneComplex_support] using p.property
   obtain ⟨i, hi⟩ := Set.mem_iUnion.mp hpCarrier
   exact Set.mem_iUnion.mpr
     ⟨K.faceEdge f i, K.faceBoundarySupportPoint_mem_edge f i p hi⟩
@@ -83,7 +83,7 @@ theorem continuous_faceBoundarySupportPoint (f : K.Face) :
   apply Continuous.subtype_mk
   exact (K.faceMap_continuous f).comp
     ((K.facePlaneHomeomorph f).symm.continuous.comp
-      (Continuous.subtype_mk continuous_subtype_val _))
+      (Continuous.subtype_mk continuous_subtypeVal _))
 
 theorem continuous_faceBoundaryLift (f : K.Face) :
     Continuous (K.faceBoundaryLift f) := by
@@ -95,15 +95,15 @@ theorem injective_faceBoundaryLift (f : K.Face) :
   intro p q hpq
   have hmap : K.faceMap f
       ((K.facePlaneHomeomorph f).symm
-        ⟨p.1, standardFaceBoundary_mem_region p⟩) =
+        ⟨p.val, standardFaceBoundary_mem_region p⟩) =
       K.faceMap f
         ((K.facePlaneHomeomorph f).symm
-          ⟨q.1, standardFaceBoundary_mem_region q⟩) :=
-    congrArg (fun z : oneSkeletonInSupport (K := K) ↦ (z.1 : K.support).1) hpq
+          ⟨q.val, standardFaceBoundary_mem_region q⟩) :=
+    congrArg (fun z : oneSkeletonInSupport (K := K) ↦ (z.val : K.support).val) hpq
   have hface := K.faceMap_injective f hmap
   have hstandard := (K.facePlaneHomeomorph f).symm.injective hface
   apply Subtype.ext
-  exact congrArg (fun z : standardFaceRegion ↦ z.1) hstandard
+  exact congrArg (fun z : standardFaceRegion ↦ z.val) hstandard
 
 /-- The global graph replacement expressed on one standard face frontier. -/
 noncomputable def faceBoundaryMap (f : K.Face) (p : Plane) : Plane := by
@@ -113,9 +113,9 @@ noncomputable def faceBoundaryMap (f : K.Face) (p : Plane) : Plane := by
   else 0
 
 @[simp] theorem faceBoundaryMap_apply (f : K.Face) (p : StandardFaceBoundary) :
-    K.faceBoundaryMap (G := G) f p.1 =
+    K.faceBoundaryMap (G := G) f p.val =
       G.graphReplacementMap (K.faceBoundaryLift f p) := by
-  simp only [faceBoundaryMap, p.2, ↓reduceDIte, Subtype.coe_eta]
+  simp only [faceBoundaryMap, p.property, ↓reduceDIte, Subtype.coe_eta]
 
 theorem continuousOn_faceBoundaryMap (f : K.Face) :
     ContinuousOn (K.faceBoundaryMap (G := G) f)
@@ -141,12 +141,12 @@ theorem faceBoundaryMap_injectiveOn (f : K.Face) :
 /-- The globally oriented affine parameter on a standard side lies on the face frontier. -/
 theorem faceEdgeSourcePoint_mem_frontier (f : K.Face) (i : ZMod 3)
     (r : Set.Icc (0 : ℝ) 1) :
-    K.faceEdgeSourcePoint f i r.1 ∈ frontier standardFaceRegion := by
-  have hpEdge : K.faceEdgeSourcePoint f i r.1 ∈
+    K.faceEdgeSourcePoint f i r.val ∈ frontier standardFaceRegion := by
+  have hpEdge : K.faceEdgeSourcePoint f i r.val ∈
       standardTriangleCircle.edgeSegment i := by
     rw [← IntrinsicTwoComplex.standard_cellCarrier_faceStandardEdge i]
-    exact K.faceEdgeSourcePoint_mem_standardEdge f i r.2
-  have hpCarrier : K.faceEdgeSourcePoint f i r.1 ∈
+    exact K.faceEdgeSourcePoint_mem_standardEdge f i r.property
+  have hpCarrier : K.faceEdgeSourcePoint f i r.val ∈
       standardTriangleCircle.carrier :=
     Set.mem_iUnion.mpr ⟨i, hpEdge⟩
   rw [standardTriangleCircle_carrier] at hpCarrier
@@ -157,22 +157,22 @@ source path of the corresponding abstract edge. -/
 theorem faceBoundarySupportPoint_sourcePoint (f : K.Face) (i : ZMod 3)
     (r : Set.Icc (0 : ℝ) 1) :
     K.faceBoundarySupportPoint f
-        ⟨K.faceEdgeSourcePoint f i r.1,
+        ⟨K.faceEdgeSourcePoint f i r.val,
           K.faceEdgeSourcePoint_mem_frontier f i r⟩ =
       edgePathInSupport (K := K) (K.faceEdge f i) r := by
   apply Subtype.ext
   change K.faceMap f
       ((K.facePlaneHomeomorph f).symm
-        ⟨K.faceEdgeSourcePoint f i r.1,
+        ⟨K.faceEdgeSourcePoint f i r.val,
           standardFaceBoundary_mem_region
-            ⟨K.faceEdgeSourcePoint f i r.1,
+            ⟨K.faceEdgeSourcePoint f i r.val,
               K.faceEdgeSourcePoint_mem_frontier f i r⟩⟩) =
     K.edgePath (K.faceEdge f i) r
   have hinv :
       (K.facePlaneHomeomorph f).symm
-          ⟨K.faceEdgeSourcePoint f i r.1,
+          ⟨K.faceEdgeSourcePoint f i r.val,
             standardFaceBoundary_mem_region
-              ⟨K.faceEdgeSourcePoint f i r.1,
+              ⟨K.faceEdgeSourcePoint f i r.val,
                 K.faceEdgeSourcePoint_mem_frontier f i r⟩⟩ =
         K.edgeSimplexInFace f (K.faceEdge f i)
           (K.faceEdge_subset_faceVertices f i)
@@ -188,19 +188,19 @@ theorem faceBoundarySupportPoint_sourcePoint (f : K.Face) (i : ZMod 3)
 path with the identical unit-interval parameter. -/
 theorem faceBoundaryMap_sourcePoint (f : K.Face) (i : ZMod 3)
     (r : Set.Icc (0 : ℝ) 1) :
-    K.faceBoundaryMap (G := G) f (K.faceEdgeSourcePoint f i r.1) =
+    K.faceBoundaryMap (G := G) f (K.faceEdgeSourcePoint f i r.val) =
       (G.replacementArc (K.faceEdge f i)).completePath r := by
   let p : StandardFaceBoundary :=
-    ⟨K.faceEdgeSourcePoint f i r.1,
+    ⟨K.faceEdgeSourcePoint f i r.val,
       K.faceEdgeSourcePoint_mem_frontier f i r⟩
-  have hpEdge : p.1 ∈ standardTriangleCircle.edgeSegment i := by
+  have hpEdge : p.val ∈ standardTriangleCircle.edgeSegment i := by
     rw [← IntrinsicTwoComplex.standard_cellCarrier_faceStandardEdge i]
-    exact K.faceEdgeSourcePoint_mem_standardEdge f i r.2
-  change K.faceBoundaryMap (G := G) f p.1 = _
+    exact K.faceEdgeSourcePoint_mem_standardEdge f i r.property
+  change K.faceBoundaryMap (G := G) f p.val = _
   rw [K.faceBoundaryMap_apply (G := G) f p]
   rw [G.graphReplacementMap_eq (K.faceEdge f i) (K.faceBoundaryLift f p)
     (K.faceBoundarySupportPoint_mem_edge f i p hpEdge)]
-  have hlift : (K.faceBoundaryLift f p).1 =
+  have hlift : (K.faceBoundaryLift f p).val =
       edgePathInSupport (K := K) (K.faceEdge f i) r := by
     exact K.faceBoundarySupportPoint_sourcePoint f i r
   convert replacementEdgeMap_edgePath G (K.faceEdge f i) r using 1
@@ -230,15 +230,15 @@ theorem faceBoundaryMap_image_frontier (f : K.Face) :
     obtain ⟨i, hi⟩ := Set.mem_iUnion.mp hy
     rw [← G.range_replacementEdgeMap (K.faceEdge f i)] at hi
     obtain ⟨q, rfl⟩ := hi
-    have hqEdge : q.1.1 ∈ K.edgeCarrier (K.faceEdge f i) := by
-      have hq : q.1 ∈ Subtype.val ⁻¹' K.edgeCarrier (K.faceEdge f i) := by
+    have hqEdge : q.val.val ∈ K.edgeCarrier (K.faceEdge f i) := by
+      have hq : q.val ∈ Subtype.val ⁻¹' K.edgeCarrier (K.faceEdge f i) := by
         rw [← edgeInSupport_eq_preimage (K := K) (K.faceEdge f i)]
-        exact q.2
+        exact q.property
       exact hq
     obtain ⟨z, hz⟩ := hqEdge
     let x : K.ClosedFace f := K.edgeSimplexInFace f (K.faceEdge f i)
       (K.faceEdge_subset_faceVertices f i) z
-    let p : Plane := (K.facePlaneHomeomorph f x).1
+    let p : Plane := (K.facePlaneHomeomorph f x).val
     have hxSide : x ∈ K.faceSide f i := by
       intro v hv
       exact K.edgeSimplexInFace_supported f (K.faceEdge f i)
@@ -253,11 +253,11 @@ theorem faceBoundaryMap_image_frontier (f : K.Face) :
       simpa only [standardFaceRegion, standardTrianglePlaneComplex_support] using hpCarrier
     refine ⟨p, hpFrontier, ?_⟩
     let p' : StandardFaceBoundary := ⟨p, hpFrontier⟩
-    have hlift : (K.faceBoundaryLift f p').1 = q.1 := by
+    have hlift : (K.faceBoundaryLift f p').val = q.val := by
       apply Subtype.ext
       change K.faceMap f
           ((K.facePlaneHomeomorph f).symm
-            ⟨p, standardFaceBoundary_mem_region p'⟩) = q.1.1
+            ⟨p, standardFaceBoundary_mem_region p'⟩) = q.val.val
       have hinv : (K.facePlaneHomeomorph f).symm
           ⟨p, standardFaceBoundary_mem_region p'⟩ = x := by
         apply (K.facePlaneHomeomorph f).injective
@@ -356,7 +356,7 @@ noncomputable def faceEdgeSecondBoundaryVertex (f : K.Face) (i : ZMod 3) :
       standardTriangleVertex (K.faceEdgeSecondIndex f i) := rfl
 
 theorem standardFaceEdgeFace_val_eq_boundaryEndpoints (f : K.Face) (i : ZMod 3) :
-    (IntrinsicTwoComplex.standardFaceEdgeFace i).1 =
+    (IntrinsicTwoComplex.standardFaceEdgeFace i).val =
       {K.faceEdgeFirstBoundaryVertex f i,
         K.faceEdgeSecondBoundaryVertex f i} := by
   change IntrinsicTwoComplex.faceStandardEdge i =
@@ -380,14 +380,14 @@ theorem standardFaceEdge_endpoint_order (f : K.Face) (i : ZMod 3) :
         K.faceEdgeFirstBoundaryVertex f i) := by
   let T := standardTrianglePlaneComplex.oneSkeleton
   let j := IntrinsicTwoComplex.standardFaceEdgeIndex i
-  have hfirst : T.edgeFirst j ∈ (T.edgeAt j).1 := by
+  have hfirst : T.edgeFirst j ∈ (T.edgeAt j).val := by
     rw [T.edgeAt_eq]
     simp only [Finset.mem_insert, Finset.mem_singleton, true_or]
-  have hsecond : T.edgeSecond j ∈ (T.edgeAt j).1 := by
+  have hsecond : T.edgeSecond j ∈ (T.edgeAt j).val := by
     rw [T.edgeAt_eq]
     simp only [Finset.mem_insert, Finset.mem_singleton, or_true]
-  have hedge : (T.edgeAt j).1 =
-      (IntrinsicTwoComplex.standardFaceEdgeFace i).1 :=
+  have hedge : (T.edgeAt j).val =
+      (IntrinsicTwoComplex.standardFaceEdgeFace i).val :=
     congrArg Subtype.val (IntrinsicTwoComplex.standardFaceEdgeAt_eq i)
   rw [hedge, K.standardFaceEdgeFace_val_eq_boundaryEndpoints f i] at hfirst hsecond
   simp only [Finset.mem_insert, Finset.mem_singleton] at hfirst hsecond
@@ -491,8 +491,8 @@ theorem faceBoundarySubdivision_parameter_side_standard
   let T := standardTrianglePlaneComplex.oneSkeleton
   let point := K.faceBreakpointPoint (G := G) f
   let j := IntrinsicTwoComplex.standardFaceEdgeIndex i
-  have hbCarrier : point ⟨i, b⟩ ∈ T.cellCarrier (T.edgeAt j).1 := by
-    rw [show (T.edgeAt j).1 = IntrinsicTwoComplex.faceStandardEdge i from
+  have hbCarrier : point ⟨i, b⟩ ∈ T.cellCarrier (T.edgeAt j).val := by
+    rw [show (T.edgeAt j).val = IntrinsicTwoComplex.faceStandardEdge i from
       congrArg Subtype.val (IntrinsicTwoComplex.standardFaceEdgeAt_eq i)]
     rw [standardTrianglePlaneComplex.oneSkeleton_cellCarrier]
     exact K.faceBreakpointPoint_mem_standardEdge (G := G) f ⟨i, b⟩

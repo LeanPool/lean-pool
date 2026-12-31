@@ -42,14 +42,14 @@ theorem exists_annular_family {V : Set ℂ} (hV : IsOpen V) (hVc : IsConnected V
   obtain ⟨p, ⟨e⟩⟩ := Finite.exists_equiv_fin ι
   set K' : ℕ → Set ℂ := fun n => if h : n < p then K (e.symm ⟨n, h⟩) else ∅ with hK'
   have e1 : ∀ n (h : n < p), K' n = K (e.symm ⟨n, h⟩) := fun n h => dite_eq_left h
-  have e2 : ∀ j, K' (e j) = K j := fun j => by rw [e1 _ (e j).2]; simp
+  have e2 : ∀ j, K' (e j) = K j := fun j => by rw [e1 _ (e j).isLt]; simp
   have hun : ⋃ j ∈ Iio p, K' j = ⋃ j, K j :=
     by
     ext x
     simp only [mem_iUnion, mem_Iio, exists_prop]
     constructor
     · rintro ⟨n, h, hx⟩; exact ⟨_, e1 n h ▸ hx⟩
-    · rintro ⟨j, hx⟩; exact ⟨e j, (e j).2, (e2 j).symm ▸ hx⟩
+    · rintro ⟨j, hx⟩; exact ⟨e j, (e j).isLt, (e2 j).symm ▸ hx⟩
   obtain ⟨P, h, A⟩ :=
     CoverFacts.exists_family Uz.planeUnif
       (extRiemann (Unif.riemannMapping Uz.planeUnif schoenflies)) hV hVc hVb (p := p) (K :=
@@ -59,7 +59,7 @@ theorem exists_annular_family {V : Set ℂ} (hV : IsOpen V) (hVc : IsConnected V
         rw [e1 n h, e1 m h']
         exact hKd _ _ fun h0 => hnm (by simpa using h0))
       (fun n h => e1 n h ▸ hKV _)
-  have Ai := A (e i) (e i).2
+  have Ai := A (e i) (e i).isLt
   rw [hun, e2] at Ai
   exact
     ⟨_, _,

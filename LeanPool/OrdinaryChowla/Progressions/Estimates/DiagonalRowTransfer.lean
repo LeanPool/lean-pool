@@ -579,7 +579,7 @@ theorem quadratic_original_error_bound {d u e N : ℝ} (hd : 0 ≤ d) (hu : 0 �
       (4 * d ^ 2 * Real.exp (-(e + 12 * u + 40))))) +
         12 * Real.exp (-(e + 4 * u + 40)) + 2 / N) ≤ Real.exp (-e) := by
   have hp (n : ℕ) : d ^ n ≤ Real.exp ((n : ℝ) * u) := by
-    rw [Real.exp_nat_mul]
+    rw [Real.exp_natCast_mul]
     exact pow_le_pow_left₀ hd hdu n
   have h2 : d ^ 2 + 1 ≤ 2 * Real.exp (2 * u) := by
     have hh := hp 2
@@ -589,7 +589,7 @@ theorem quadratic_original_error_bound {d u e N : ℝ} (hd : 0 ≤ d) (hu : 0 �
     calc
       _ ≤ (2 * Real.exp (2 * u)) ^ 2 := pow_le_pow_left₀ (by positivity) h2 2
       _ = 4 * Real.exp (4 * u) := by
-        rw [mul_pow, ← Real.exp_nat_mul]
+        rw [mul_pow, ← Real.exp_natCast_mul]
         norm_num
         ring_nf
   have hcoef : 4 * d ^ 8 * (d ^ 2 + 1) ^ 2 ≤ 16 * Real.exp (12 * u) := by

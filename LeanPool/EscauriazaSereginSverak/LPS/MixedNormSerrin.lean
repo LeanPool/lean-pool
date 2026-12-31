@@ -115,7 +115,7 @@ theorem lps_finite_branch_slice_memLp_ae
   have hlin : (∫⁻ x : Vec3,
       ‖vec3EuclideanNorm (u (x, t))‖ₑ ^ s ∂volume) < ⊤ := by
     exact lt_of_le_of_lt (le_of_eq (lintegral_congr_ae hcongr)) hfin
-  rw [memLp_iff,
+  rw [memLp_iff_eLpNorm_of_ne_zero hp0,
     eLpNorm_eq_lintegral_rpow_eNorm_toReal hp0 hptop hmeas]
   rw [show (ENNReal.ofReal s).toReal = s from
     ENNReal.toReal_ofReal (le_of_lt (lt_trans (by norm_num) hs))]

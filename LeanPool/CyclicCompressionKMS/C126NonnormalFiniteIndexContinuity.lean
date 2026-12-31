@@ -54,7 +54,7 @@ theorem continuous_inducedMatrix (hK : IsOpen (K : Set G)) (VD : K →* Matrix.u
     simpa only [Set.preimage, Set.mem_ofPred_eq, Set.mem_singleton_iff, eq_comm] using
       (isClopen_discrete ({x.1} : Set (G ⧸ K))).preimage hq
   have hm : Continuous (fun g : G => (VD (cocycle K g y.1) : Sq D)) :=
-    (continuous_subtype_val.comp hVD).comp (continuous_cocycle K hK y.1)
+    (continuous_subtypeVal.comp hVD).comp (continuous_cocycle K hK y.1)
   have hw : Continuous (fun g : G => (VD (cocycle K g y.1) : Sq D) x.2 y.2) :=
     (continuous_apply y.2).comp ((continuous_apply x.2).comp hm)
   have hcont : Continuous (fun g : G =>
@@ -80,7 +80,7 @@ theorem continuous_globalAction (hK : IsOpen (K : Set G)) {A : Type} [Fintype A]
     (U : G →* Matrix.unitaryGroup A ℂ) (hU : Continuous U) :
     Continuous (globalAction K VD U) := by
   have hM := continuous_inducedMatrix K hK VD hVD
-  have hA : Continuous (fun g : G => (U g : Sq A)) := continuous_subtype_val.comp hU
+  have hA : Continuous (fun g : G => (U g : Sq A)) := continuous_subtypeVal.comp hU
   apply continuous_pi
   intro x
   apply continuous_pi

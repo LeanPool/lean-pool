@@ -78,7 +78,7 @@ theorem rationalOverQbar_of_comap {d0 d1 : ℕ} {U : Submodule ℂ (E d0 d1)}
       rw [← h]; change (eqv d0 d1) ((eqv d0 d1).symm u) ∈ U; rw [LinearEquiv.apply_symm_apply];
         exact hu
     have h2 := Submodule.apply_mem_span_image_of_mem_span (eqv d0 d1).toLinearMap h1
-    rw [LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply] at h2
+    rw [LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply] at h2
     refine span_mono ?_ h2
     rintro _ ⟨a, ha, rfl⟩
     have haU : (eqv d0 d1) a ∈ U := by

@@ -131,8 +131,8 @@ private theorem fixedPoints_card (p n : ℕ) (π : Equiv.Perm (Fin n)) :
     (Fintype.card_subtype _).symm
   have e : {g : colourSpace n p // π • g = g} ≃
       {f : Fin n → Fin p // f ∘ ⇑π = f} :=
-    { toFun := fun g => ⟨g.1, (fixed_iff_comp_eq π g.1).mp g.2⟩
-      invFun := fun f => ⟨f.1, (fixed_iff_comp_eq π f.1).mpr f.2⟩
+    { toFun := fun g => ⟨g.val, (fixed_iff_comp_eq π g.val).mp g.property⟩
+      invFun := fun f => ⟨f.val, (fixed_iff_comp_eq π f.val).mpr f.property⟩
       left_inv := fun g => rfl
       right_inv := fun f => rfl }
   have h2 : Fintype.card {g : colourSpace n p // π • g = g} =

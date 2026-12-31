@@ -63,7 +63,8 @@ theorem baseProjection_eq_zeroLocus_comap
     (hhom : (MvPolynomial.vanishingIdeal k W).IsHomogeneous
       (orderDecomposition (k := k) (n := n))) :
     {y : Fin n → k | ∃ ξ : Fin n → k, Sum.elim y ξ ∈ W} =
-      MvPolynomial.zeroLocus k ((MvPolynomial.vanishingIdeal k W).comap baseLift) := by
+      MvPolynomial.zeroLocus k ((MvPolynomial.vanishingIdeal k W).comap
+        (baseLift (k := k) (n := n)).toRingHom) := by
   ext y
   constructor
   · rintro ⟨ξ, hξ⟩ f hf
@@ -95,7 +96,8 @@ theorem smoothConormalClosure_minimalPrime_subset_of_isFibreConical
       ∀ g ∈ MvPolynomial.vanishingIdeal k W,
         poissonBracket f g ∈ MvPolynomial.vanishingIdeal k W)
     (P : Ideal (MvPolynomial (Fin n) k))
-    (hP : P ∈ ((MvPolynomial.vanishingIdeal k W).comap baseLift).minimalPrimes) :
+    (hP : P ∈ ((MvPolynomial.vanishingIdeal k W).comap
+      (baseLift (k := k) (n := n)).toRingHom).minimalPrimes) :
     MvPolynomial.zeroLocus k
         (MvPolynomial.vanishingIdeal k
           (restrictedEquationConormalLocus P {y | SmoothAffinePoint P y})) ⊆ W := by

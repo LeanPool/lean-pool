@@ -75,7 +75,7 @@ the proved measurability lives, and restricted to the mesoscopic cell:
 * the passage from `cu_K` to `z + cu_n` is
   `LocalizationFluctuationJointRestrict.measurable_toHilbertBlockL2OfBlockField_of_subset`;
 * the sample carrier changes from `ShellSeq d` to `CutoffSample d` along
-  `measurable_subtype_coe`.
+  `measurable_subtypeVal`.
 
 **No measurable selection occurs**: the corrector families `wD`, `wN` are
 arbitrary families of weak solutions of `e.def.w`, exactly as in
@@ -545,7 +545,7 @@ theorem measurable_toHilbertBlockL2OfBlockField_meshCellBackground [NeZero d]
     ((Annealed.sigmaBar M n : ℝ))⁻¹ n (n + (h : ℤ)) e e' e e' wD wN hwD hwN hbig
   have hrestr := measurable_toHilbertBlockL2OfBlockField_of_subset hTS hbig hclass
   have hval : Measurable (Subtype.val : CutoffSample d → ShellSeq d) :=
-    measurable_subtype_coe
+    measurable_subtypeVal
   have hcarrier := hrestr.comp hval
   have hcongr : (fun omega : CutoffSample d =>
       toHilbertBlockL2OfBlockField (memBlockL2_blockField (hpot omega) (hflux omega)))

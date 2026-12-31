@@ -39,7 +39,7 @@ theorem infra_75s_stage_card {S : SystemShape.{u}} {μ : Cardinal.{u}} (hμinf :
   let κ : Cardinal.{u} := ⨆ v : S.Vertex, #(M v)
   have hsup : κ < μ := by
     rcases isEmpty_or_nonempty S.Vertex with hv | hv
-    · simpa [κ, ciSup_of_empty, hv] using (aleph0_pos.trans_le hμinf)
+    · simpa [κ, iSup_of_empty, hv] using (aleph0_pos.trans_le hμinf)
     · obtain ⟨v0, hv0⟩ := exists_eq_ciSup_of_finite (f := fun v : S.Vertex => #(M v))
       exact (show κ = #(M v0) from hv0.symm) ▸ hM v0
   have hsum : #(Σ v : S.Vertex, M v) ≤ #S.Vertex * κ := by
@@ -48,7 +48,7 @@ theorem infra_75s_stage_card {S : SystemShape.{u}} {μ : Cardinal.{u}} (hμinf :
         (fun v => le_ciSup (f := fun w : S.Vertex => #(M w))
           (Set.finite_range _).bddAbove v)).trans ?_
     exact (sum_const' (ι := S.Vertex) κ).le
-  exact hsum.trans_lt (mul_lt_of_lt hμinf ((lt_aleph0_of_finite _).trans_le hμinf) hsup)
+  exact hsum.trans_lt (mul_lt_of_lt hμinf ((mk_lt_aleph0 _).trans_le hμinf) hsup)
 
 /-- Equal occurrences at one vertex have equal entries. -/
 theorem infra_75s_occ_snd {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}

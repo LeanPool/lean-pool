@@ -80,7 +80,7 @@ theorem IsSimpleGraph.ne_of_isLink {G : Graph α β} (hG : IsSimpleGraph G)
 
 theorem graphDrawingVertexSet_eq_singleton {S : Type w} [TopologicalSpace S]
     {G : Graph α β} (Γ : GraphDrawing G S) {v : α} (hv : v ∈ V(G)) :
-    graphDrawingVertexSet Γ v = {(Γ.iso.vertexEquiv ⟨v, hv⟩).1} := by
+    graphDrawingVertexSet Γ v = {(Γ.iso.vertexEquiv ⟨v, hv⟩).val} := by
   ext x
   simp [graphDrawingVertexSet, hv, eq_comm]
 
@@ -102,7 +102,7 @@ theorem graphDrawingVertexSet_inj {S : Type w} [TopologicalSpace S]
 
 theorem graphDrawingEdgeSet_eq {S : Type w} [TopologicalSpace S]
     {G : Graph α β} (Γ : GraphDrawing G S) {e : β} (he : e ∈ E(G)) :
-    graphDrawingEdgeSet Γ e = (Γ.iso.edgeEquiv ⟨e, he⟩).1 := by
+    graphDrawingEdgeSet Γ e = (Γ.iso.edgeEquiv ⟨e, he⟩).val := by
   ext x
   simp [graphDrawingEdgeSet, he]
 
@@ -110,7 +110,7 @@ theorem graphDrawingEdgeSet_nonempty {S : Type w} [TopologicalSpace S]
     {G : Graph α β} (Γ : GraphDrawing G S) {e : β} (he : e ∈ E(G)) :
     (graphDrawingEdgeSet Γ e).Nonempty := by
   rw [graphDrawingEdgeSet_eq Γ he]
-  have hmem : (Γ.iso.edgeEquiv ⟨e, he⟩).1 ∈ Γ.drawing.E := (Γ.iso.edgeEquiv ⟨e, he⟩).2
+  have hmem : (Γ.iso.edgeEquiv ⟨e, he⟩).val ∈ Γ.drawing.E := (Γ.iso.edgeEquiv ⟨e, he⟩).property
   rcases hmem with ⟨hnonempty, _, _⟩
   exact hnonempty
 
@@ -122,8 +122,8 @@ theorem graphDrawingVertexSet_subset_closure_edge {S : Type w} [TopologicalSpace
   have he : e ∈ E(G) := hl.edge_mem
   rw [graphDrawingVertexSet_eq_singleton Γ hu, graphDrawingEdgeSet_eq Γ he, singleton_subset_iff]
   have hlink := (Γ.iso.isLink_iff ⟨e, he⟩ ⟨u, hu⟩ ⟨v, hv⟩).mp hl
-  have hmem : (Γ.iso.vertexEquiv ⟨u, hu⟩).1 ∈
-      ({(Γ.iso.vertexEquiv ⟨u, hu⟩).1, (Γ.iso.vertexEquiv ⟨v, hv⟩).1} : Set S) :=
+  have hmem : (Γ.iso.vertexEquiv ⟨u, hu⟩).val ∈
+      ({(Γ.iso.vertexEquiv ⟨u, hu⟩).val, (Γ.iso.vertexEquiv ⟨v, hv⟩).val} : Set S) :=
     mem_insert _ _
   rw [← hlink.2.2.2] at hmem
   exact hmem.1
@@ -144,9 +144,9 @@ theorem mem_vertexSet_of_graphDrawingVertexSet_subset_subgraphU {S : Type w} [To
     {G P : Graph α β} (Γ : GraphDrawing G S) (hPG : P ≤ G) {v : α} (hv : v ∈ V(G))
     (hsub : graphDrawingVertexSet Γ v ⊆ graphDrawingSubgraphU Γ P) :
     v ∈ V(P) := by
-  let x := (Γ.iso.vertexEquiv ⟨v, hv⟩).1
+  let x := (Γ.iso.vertexEquiv ⟨v, hv⟩).val
   have hx_v : x ∈ graphDrawingVertexSet Γ v := ⟨hv, rfl⟩
-  have hx_V : x ∈ Γ.drawing.V := (Γ.iso.vertexEquiv ⟨v, hv⟩).2
+  have hx_V : x ∈ Γ.drawing.V := (Γ.iso.vertexEquiv ⟨v, hv⟩).property
   rcases hsub hx_v with hx_vert | hx_edge
   · obtain ⟨u, huP, hxu⟩ := mem_iUnion₂.mp hx_vert
     exact (graphDrawingVertexSet_inj Γ hx_v hxu) ▸ huP
@@ -158,7 +158,7 @@ theorem mem_vertexSet_of_graphDrawingVertexSet_subset_subgraphU {S : Type w} [To
     have heG : e ∈ E(G) := habG.edge_mem
     rw [graphDrawingEdgeSet_eq Γ heG] at hxe
     have hlink := (Γ.iso.isLink_iff ⟨e, heG⟩ ⟨a, haG⟩ ⟨b, hbG⟩).mp habG
-    have hx_inter : x ∈ closure (Γ.iso.edgeEquiv ⟨e, heG⟩).1 ∩ Γ.drawing.V := ⟨hxe, hx_V⟩
+    have hx_inter : x ∈ closure (Γ.iso.edgeEquiv ⟨e, heG⟩).val ∩ Γ.drawing.V := ⟨hxe, hx_V⟩
     rw [hlink.2.2.2] at hx_inter
     rcases hx_inter with hx_a | hx_b
     · have hva : v = a := graphDrawingVertexSet_inj Γ hx_v ⟨haG, hx_a.symm⟩
@@ -329,7 +329,7 @@ theorem exists_prominence_middle_of_mem_wall_of_not_mem_bar₀
     (hreg : IsRegularPresentation P_pres) {v : α} (hv : v ∈ V(N.G))
     (hv_wall : graphDrawingVertexSet P_pres.Γ v ⊆ wall P_pres) (hv_not_bar₀ : v ∉ N.Ω₀.bar) :
     ∃ P₁ : Graph α β, IsProminence P_pres P₁ ∧ v ∈ pathInternalVerts N.G P₁ := by
-  let x := (P_pres.Γ.iso.vertexEquiv ⟨v, hv⟩).1
+  let x := (P_pres.Γ.iso.vertexEquiv ⟨v, hv⟩).val
   have hxv : x ∈ graphDrawingVertexSet P_pres.Γ v := ⟨hv, rfl⟩
   have hwall_sub := hreg.wall_subset (hv_wall hxv)
   rcases hwall_sub with hx_bd₀ | hx_prom
@@ -801,7 +801,7 @@ theorem theorem_11_3_proof {N : Neighborhood α β} {P_pres : Presentation N}
           · exact hv₁_not_bar₀ ha₂_bar
           · exact hv₁₂ rfl
           · exact hv₁_not_bar₀ hb₂_bar
-        let x₃ := (P_pres.Γ.iso.vertexEquiv ⟨v₃, hl₂.right_mem⟩).1
+        let x₃ := (P_pres.Γ.iso.vertexEquiv ⟨v₃, hl₂.right_mem⟩).val
         have hx₃ : x₃ ∈ graphDrawingVertexSet P_pres.Γ v₃ := ⟨hl₂.right_mem, rfl⟩
         obtain ⟨u, hu_ends, hx₃_u⟩ :=
           theorem_11_1_proof hreg hP₁L₁ hP₂L₂ hL₁₂ ⟨hv₃_L₁ hx₃, hv₃_L₂ hx₃⟩
@@ -1144,7 +1144,7 @@ theorem theorem_11_4_proof {S S₀ : Society α β} {N_star : Neighborhood α β
     rcases P_hit.eq_empty_or_nonempty with h_empty | ⟨P₀, hP₀⟩
     · rw [h_empty, ncard_empty]
       exact Nat.zero_le _
-    · have hex_z : ∀ P : P_hit, ∃ z ∈ Z, z ∈ V(P.1) := by
+    · have hex_z : ∀ P : P_hit, ∃ z ∈ Z, z ∈ V(P.val) := by
         rintro ⟨P, _, hnot_disj⟩
         obtain ⟨z, hzP, hzZ⟩ := not_disjoint_iff.mp hnot_disj
         exact ⟨z, hzZ, hzP⟩
@@ -1163,7 +1163,7 @@ theorem theorem_11_4_proof {S S₀ : Society α β} {N_star : Neighborhood α β
         exact disjoint_left.mp hdisj₁₂ (hz_V ⟨P₁, hP₁⟩) (heq ▸ hz_V ⟨P₂, hP₂⟩)
       exact ncard_le_ncard_of_injOn g hmaps hinj hZ_fin
   -- For each `P ∈ P_set₀`, choose a subpath `P' ≤ P` in `G₀` from `A` to `B`.
-  have hex_sub : ∀ P : P_set₀, ∃ P' ≤ P.1, ∃ x ∈ A, ∃ y ∈ B, S₀.IsOmegaPathWithEnds P' x y := by
+  have hex_sub : ∀ P : P_set₀, ∃ P' ≤ P.val, ∃ x ∈ A, ∃ y ∈ B, S₀.IsOmegaPathWithEnds P' x y := by
     rintro ⟨P, hP_in, hPZ⟩
     obtain ⟨u, huA, v, hvB, hP_omega⟩ := hends_P_set P hP_in
     exact hclaim P u (Or.inr huA) v (Or.inr hvB) hP_omega.1 hPZ
@@ -1552,7 +1552,7 @@ theorem composition_of_regular_park (S : Society α β) (hsimple : IsSimpleGraph
   have hV_Gstar_union_G₂ : V(N_star.G) ∪ V(N₂.G) = V(H₂.G) := by
     refine subset_antisymm (union_subset hGstar_le_H₂.vertexSet_mono hN₂_le_H₂.vertexSet_mono) ?_
     intro v hvH₂
-    let x := (P_pres.Γ.iso.vertexEquiv ⟨v, hvH₂⟩).1
+    let x := (P_pres.Γ.iso.vertexEquiv ⟨v, hvH₂⟩).val
     have hxv : graphDrawingVertexSet P_pres.Γ v = {x} := graphDrawingVertexSet_eq_singleton
       P_pres.Γ hvH₂
     by_cases hx_wd : x ∈ wallDisc P_pres
@@ -1561,7 +1561,7 @@ theorem composition_of_regular_park (S : Society α β) (hsimple : IsSimpleGraph
       exact ⟨hvH₂, by rw [hxv, singleton_subset_iff]; exact hx_wd⟩
     · right
       change v ∈ outerParkVerts P_pres
-      have hx_V : x ∈ P_pres.Γ.drawing.V := (P_pres.Γ.iso.vertexEquiv ⟨v, hvH₂⟩).2
+      have hx_V : x ∈ P_pres.Γ.drawing.V := (P_pres.Γ.iso.vertexEquiv ⟨v, hvH₂⟩).property
       have hx_U : x ∈ P_pres.Γ.drawing.U := P_pres.Γ.drawing.V_subset_U hx_V
       have hx_Δ : x ∈ P_pres.Δ := (P_pres.U_subset hx_U).1
       exact ⟨hvH₂, by rw [hxv, singleton_subset_iff]; exact Or.inr ⟨hx_Δ, hx_wd⟩⟩

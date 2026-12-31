@@ -305,13 +305,13 @@ theorem step3
       rcases hσ with rfl | rfl
       · rw [ite_eq_left rfl]
         exact mass_bound (φ := fun x : MΩ => φ x)
-          (hc.continuous.comp continuous_subtype_val).aestronglyMeasurable (fun x => hφ' x)
-          (hpK.measurableSet.preimage measurable_subtype_coe).compl
+          (hc.continuous.comp continuous_subtypeVal).aestronglyMeasurable (fun x => hφ' x)
+          (hpK.measurableSet.preimage measurable_subtypeVal).compl
           (fun x hx => hz (hU (Or.inl (not_not.mp hx)))) hap hε
       · rw [ite_eq_right (by norm_num : (-1 : ℝ) ≠ 1)]
         exact mass_bound (φ := fun x : MΩ => φ x)
-          (hc.continuous.comp continuous_subtype_val).aestronglyMeasurable (fun x => hφ' x)
-          (hmK.measurableSet.preimage measurable_subtype_coe).compl
+          (hc.continuous.comp continuous_subtypeVal).aestronglyMeasurable (fun x => hφ' x)
+          (hmK.measurableSet.preimage measurable_subtypeVal).compl
           (fun x hx => hz (hU (Or.inr (not_not.mp hx)))) hcm' hε
     refine iterated_upper ?_ (hbound.trans_lt hrer)
     intro ℓ hℓ htℓ i hi

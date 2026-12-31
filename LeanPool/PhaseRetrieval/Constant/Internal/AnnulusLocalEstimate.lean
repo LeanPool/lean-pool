@@ -35,12 +35,12 @@ namespace FockSPR
 
 /-- `(r * fourier 1 t)^n = r^n * fourier n t`. -/
 private lemma mul_fourier_pow (r : ℝ) (t : AddCircle T) (n : ℕ) :
-    ((↑r : ℂ) * (fourier 1 t : ℂ)) ^ n =
-    (↑r : ℂ) ^ n * fourier (n : ℤ) t := by
+    ((↑r : ℂ) * (AddCircle.fourier 1 t : ℂ)) ^ n =
+    (↑r : ℂ) ^ n * AddCircle.fourier (n : ℤ) t := by
   induction n with
   | zero => simp
   | succ n ih =>
-    rw [pow_succ, ih]; push_cast [Nat.cast_succ]; rw [fourier_add]; ring
+    rw [pow_succ, ih]; push_cast [Nat.cast_succ]; rw [AddCircle.fourier_add]; ring
 
 /-- Frequency blocks are pairwise disjoint. -/
 private lemma freqBlock_pairwiseDisjoint :
@@ -125,9 +125,9 @@ private lemma activeFreqSet_pos {D j n : ℕ} (hn : n ∈ activeFreqSet D j) :
     This is a mechanical reindexing of the `Fin D` sum into a `Finset ℕ` sum. -/
 private lemma localPoly_eq_fourierSum {D : ℕ} (_hD : 1 ≤ D) (a : Fin D → ℂ)
     (j : ℕ) (r : ℝ) :
-    (fun t : AddCircle T => localPoly a 5 j (↑r * (fourier 1 t : ℂ))) =
+    (fun t : AddCircle T => localPoly a 5 j (↑r * (AddCircle.fourier 1 t : ℂ))) =
     fun t => ∑ n ∈ activeFreqSet D j,
-      localFourierCoeff a j r n * fourier (n : ℤ) t := by
+      localFourierCoeff a j r n * AddCircle.fourier (n : ℤ) t := by
   ext t
   -- Unfold localPoly and blockPoly
   unfold localPoly blockPoly
@@ -136,9 +136,9 @@ private lemma localPoly_eq_fourierSum {D : ℕ} (_hD : 1 ≤ D) (a : Fin D → �
   -- Factor out fourier from each term
   simp_rw [show ∀ (k : Fin D) (ℓ : ℕ),
     (if (k.val + 1) ∈ freqBlock ℓ then
-      a k * ((↑r : ℂ) ^ (k.val + 1) * fourier ((k.val + 1 : ℕ) : ℤ) t) else 0) =
+      a k * ((↑r : ℂ) ^ (k.val + 1) * AddCircle.fourier ((k.val + 1 : ℕ) : ℤ) t) else 0) =
     (if (k.val + 1) ∈ freqBlock ℓ then
-      a k * (↑r : ℂ) ^ (k.val + 1) else 0) * fourier ((k.val + 1 : ℕ) : ℤ) t
+      a k * (↑r : ℂ) ^ (k.val + 1) else 0) * AddCircle.fourier ((k.val + 1 : ℕ) : ℤ) t
     from fun k ℓ => by split_ifs <;> ring]
   simp_rw [← Finset.sum_mul, sum_ite_mem_biUnion]
   -- Now: ∑ k : Fin D, (if (k+1) ∈ E then a k * r^(k+1) else 0) * fourier(k+1) t
@@ -157,7 +157,7 @@ private lemma localPoly_eq_fourierSum {D : ℕ} (_hD : 1 ≤ D) (a : Fin D → �
       · rfl]
   -- Step 2: Reindex from Fin D to activeFreqSet via Icc 1 D
   set f : ℕ → ℂ := fun n =>
-    localFourierCoeff a j r n * fourier (n : ℤ) t
+    localFourierCoeff a j r n * AddCircle.fourier (n : ℤ) t
   change ∑ k : Fin D, f (k.val + 1) = ∑ n ∈ activeFreqSet D j, f n
   -- Convert Fin D sum to Icc 1 D sum
   conv_lhs =>
@@ -187,7 +187,7 @@ private lemma localPoly_eq_fourierSum {D : ℕ} (_hD : 1 ≤ D) (a : Fin D → �
       ⟨by nlinarith [sq_nonneg ℓ, show 1 ≤ ℓ by omega], hn_le⟩
   · -- f(n) = 0 for n ∉ activeFreqSet
     intro n hn hn_not
-    change localFourierCoeff a j r n * fourier (n : ℤ) t = 0
+    change localFourierCoeff a j r n * AddCircle.fourier (n : ℤ) t = 0
     simp only [localFourierCoeff]
     rw [dite_eq_right]
     · simp
@@ -234,12 +234,12 @@ private lemma activeFreqSet_card_le {D : ℕ} (_hD : 1 ≤ D) {j : ℕ} (hj : j 
 /-- Case 1 (j ≤ 817): Apply `local_circle_estimate` with `L ≤ 17985`. -/
 private lemma annulus_low_freq {D : ℕ} (hD : 1 ≤ D) (a : Fin D → ℂ)
     (j : ℕ) (hj : j ≤ 817) {r : ℝ} (_hr : 0 ≤ r) :
-    circleNormSq (fun t => localPoly a 5 j (↑r * (fourier 1 t : ℂ))) ≤
+    circleNormSq (fun t => localPoly a 5 j (↑r * (AddCircle.fourier 1 t : ℂ))) ≤
       1620 ^ 2 *
         (∫ t : AddCircle T,
-          (rho (localPoly a 5 j (↑r * (fourier 1 t : ℂ)))) ^ 2
+          (rho (localPoly a 5 j (↑r * (AddCircle.fourier 1 t : ℂ)))) ^ 2
           ∂AddCircle.haarAddCircle) := by
-  set P := fun t : AddCircle T => localPoly a 5 j (↑r * (fourier 1 t : ℂ))
+  set P := fun t : AddCircle T => localPoly a 5 j (↑r * (AddCircle.fourier 1 t : ℂ))
   set E := activeFreqSet D j
   set b := localFourierCoeff a j r
   set L := E.card
@@ -265,7 +265,7 @@ private lemma annulus_low_freq {D : ℕ} (hD : 1 ≤ D) (a : Fin D → ℂ)
     have hP_zero : P = fun _ => 0 := by
       show P = fun _ => 0
       conv_lhs => rw [show P = fun t =>
-        localPoly a 5 j (↑r * (fourier 1 t : ℂ)) from rfl, hP_eq]
+        localPoly a 5 j (↑r * (AddCircle.fourier 1 t : ℂ)) from rfl, hP_eq]
       ext t
       show ∑ n ∈ activeFreqSet D j, _ = 0
       rw [show activeFreqSet D j = E from rfl, hE_empty]
@@ -316,9 +316,9 @@ private lemma localFourierCoeff_zero_outside {D : ℕ} (a : Fin D → ℂ)
 private lemma fourierSum_extend_to_Icc {D : ℕ} (a : Fin D → ℂ) (j : ℕ)
     (r : ℝ) (hj6 : 6 ≤ j) (t : AddCircle T) :
     ∑ n ∈ activeFreqSet D j,
-      localFourierCoeff a j r n * fourier (n : ℤ) t =
+      localFourierCoeff a j r n * AddCircle.fourier (n : ℤ) t =
     ∑ n ∈ Finset.Icc ((j - 5) ^ 2) ((j + 6) ^ 2 - 1),
-      localFourierCoeff a j r n * fourier (n : ℤ) t := by
+      localFourierCoeff a j r n * AddCircle.fourier (n : ℤ) t := by
   apply Finset.sum_subset (activeFreqSet_subset_Icc hj6)
   intro n _ hn_not
   simp [localFourierCoeff_zero_outside a j r hn_not]
@@ -353,13 +353,13 @@ private lemma freq_range_eq (j : ℕ) (hj : 5 ≤ j) :
     `1342 * L^2 ≤ N^2` is verified via monotonicity and the numerical check at j = 818. -/
 private lemma annulus_high_freq {D : ℕ} (hD : 1 ≤ D) (a : Fin D → ℂ)
     (j : ℕ) (hj : 818 ≤ j) {r : ℝ} (_hr : 0 ≤ r) :
-    circleNormSq (fun t => localPoly a 5 j (↑r * (fourier 1 t : ℂ))) ≤
+    circleNormSq (fun t => localPoly a 5 j (↑r * (AddCircle.fourier 1 t : ℂ))) ≤
       1620 ^ 2 *
         (∫ t : AddCircle T,
-          (rho (localPoly a 5 j (↑r * (fourier 1 t : ℂ)))) ^ 2
+          (rho (localPoly a 5 j (↑r * (AddCircle.fourier 1 t : ℂ)))) ^ 2
           ∂AddCircle.haarAddCircle) := by
   set P := fun t : AddCircle T =>
-    localPoly a 5 j (↑r * (fourier 1 t : ℂ))
+    localPoly a 5 j (↑r * (AddCircle.fourier 1 t : ℂ))
   -- Parameters for high_freq_band_estimate
   set N := (j - 5) ^ 2
   set L := 11 * (2 * j + 1)
@@ -375,7 +375,7 @@ private lemma annulus_high_freq {D : ℕ} (hD : 1 ≤ D) (a : Fin D → ℂ)
     high_freq_NL_condition j hj
   -- Express P as a high-frequency Fourier sum
   have hP_eq : P = fun t =>
-      ∑ m : Fin L, b m * fourier ((N + m.val : ℕ) : ℤ) t := by
+      ∑ m : Fin L, b m * AddCircle.fourier ((N + m.val : ℕ) : ℤ) t := by
     ext t
     -- P(t) = ∑ n ∈ activeFreqSet, localFourierCoeff * fourier n t
     have h1 := localPoly_eq_fourierSum hD a j r
@@ -386,10 +386,10 @@ private lemma annulus_high_freq {D : ℕ} (hD : 1 ≤ D) (a : Fin D → ℂ)
         (j - 5) ^ 2 + (11 * (2 * j + 1)) - 1 :=
       freq_range_eq j hj5
     change P t = ∑ m : Fin L,
-      b m * fourier ((N + m.val : ℕ) : ℤ) t
+      b m * AddCircle.fourier ((N + m.val : ℕ) : ℤ) t
     -- P t = localPoly ... = ∑ activeFreqSet = ∑ Icc = ∑ Fin L
     have hPt : P t = ∑ n ∈ activeFreqSet D j,
-        localFourierCoeff a j r n * fourier (n : ℤ) t :=
+        localFourierCoeff a j r n * AddCircle.fourier (n : ℤ) t :=
       congr_fun h1 t
     rw [hPt, h2, hrange]
     exact sum_Icc_eq_sum_Fin N L hL_pos _
@@ -408,10 +408,10 @@ private lemma annulus_high_freq {D : ℕ} (hD : 1 ≤ D) (a : Fin D → ℂ)
 theorem annulus_local_estimate {D : ℕ} (hD : 1 ≤ D) (a : Fin D → ℂ)
     (j : ℕ) {r : ℝ} (hr_nn : 0 ≤ r) (_hr_lo : (j : ℝ) ≤ r)
     (_hr_hi : r ≤ (j : ℝ) + 1) :
-    circleNormSq (fun t => localPoly a 5 j (↑r * (fourier 1 t : ℂ))) ≤
+    circleNormSq (fun t => localPoly a 5 j (↑r * (AddCircle.fourier 1 t : ℂ))) ≤
       1620 ^ 2 *
         (∫ t : AddCircle T,
-          (rho (localPoly a 5 j (↑r * (fourier 1 t : ℂ)))) ^ 2
+          (rho (localPoly a 5 j (↑r * (AddCircle.fourier 1 t : ℂ)))) ^ 2
           ∂AddCircle.haarAddCircle) := by
   by_cases hj : j ≤ 817
   · exact annulus_low_freq hD a j hj hr_nn

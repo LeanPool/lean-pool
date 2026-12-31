@@ -45,7 +45,7 @@ theorem infra_12_2_act_fewer {K : AbstractElementaryClass.{u}} (D : MinimalData 
           ExactBoundaryLiftingAt D m L' μ) := by
   classical
   let P := Σ m : Fin (n + 1), {L' : Set (Finset (Fin m)) // Admissible m L'}
-  choose T hT hlift using fun p : P => ih p.1.1 p.1.2 (L := p.2.1) p.2.2
+  choose T hT hlift using fun p : P => ih p.1.val p.1.isLt (L := p.2.val) p.2.property
   have key : ∀ s : Finset P, EligibleSubclass Set.univ (⋂ p ∈ s, T p) := by
     intro s
     refine Finset.induction_on s ?_ ?_

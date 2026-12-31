@@ -374,21 +374,7 @@ private theorem ccrMomentBound_four_profile_bound
         t * ‖siteToPlane z‖ / Real.sqrt L := by
       dsimp [tw]
       ring
-    have hfun : (fun z => φ z * Real.exp (tw * ‖siteToPlane z‖)) =
-        (fun z => φ z * Real.exp (t * ‖siteToPlane z‖ / Real.sqrt L)) := by
-      funext z
-      rw [hexp z]
-    have hsum : (∑ z ∈ A, φ z * Real.exp (tw * ‖siteToPlane z‖)) =
-        (∑ z ∈ A, φ z * Real.exp (t * ‖siteToPlane z‖ / Real.sqrt L)) := by
-      apply Finset.sum_congr rfl
-      intro z hz
-      rw [hexp z]
-    have hnorm : finiteLpNorm A p
-        (fun z => φ z * Real.exp (tw * ‖siteToPlane z‖)) =
-        finiteLpNorm A p
-          (fun z => φ z * Real.exp (t * ‖siteToPlane z‖ / Real.sqrt L)) := by
-      rw [hfun]
-    rw [hsum, hnorm]
+    simp_rw [hexp]
   have htwSq : tw ^ 2 = t ^ 2 / (L : ℝ) := by
     apply (eq_div_iff (ne_of_gt hLpos)).2
     exact htw2
@@ -401,11 +387,8 @@ private theorem ccrMomentBound_four_profile_bound
       field_simp [ne_of_gt hLpos, ht0]
     rw [hbase, Real.mul_rpow (by positivity) (by positivity)]
   have hqleH : q ≤ H := by
-    dsimp [H]
-    have hq0 : 0 ≤ q := (lt_trans zero_lt_one hq1).le
-    calc
-      q = 1 * q := by ring
-      _ ≤ p * q := mul_le_mul_of_nonneg_right (le_of_lt hp1) hq0
+    simpa only [one_mul, H] using
+      mul_le_mul_of_nonneg_right hp1.le (show 0 ≤ q by linarith)
   calc
     |∫ ω, (profileP2Fun β 0 L φ (fun _ => 1) ω -
         ∫ ω', profileP2Fun β 0 L φ (fun _ => 1) ω' ∂disorderLaw) ^ 4 ∂disorderLaw|
@@ -419,12 +402,8 @@ private theorem ccrMomentBound_four_profile_bound
           _ ≤ _ := by
             have hscale : 0 ≤ Real.exp lam * (left * right) :=
               mul_nonneg (Real.exp_nonneg _) (mul_nonneg hleftpos hrightpos)
-            have hmul := mul_le_mul_of_nonneg_left hcoeff hscale
-            calc
-              _ ≤ Real.exp lam * (left * right) *
-                  ((Abar + Abar ^ 2 * EQ) * H * y ^ 2 / (1 - xpos)) := hmul
-              _ = Real.exp lam * (left * right) *
-                  (Abar + Abar ^ 2 * EQ) * H * y ^ 2 / (1 - xpos) := by ring
+            simpa only [div_eq_mul_inv, mul_assoc] using
+              mul_le_mul_of_nonneg_left hcoeff hscale
     _ ≤ C * xpos ^ 2 / (1 - xpos) *
           (∑ z ∈ A, φ z * Real.exp (t * ‖siteToPlane z‖ / Real.sqrt L)) *
           finiteLpNorm A p
@@ -435,18 +414,10 @@ private theorem ccrMomentBound_four_profile_bound
           (fun z => φ z * Real.exp (t * ‖siteToPlane z‖ / Real.sqrt L))
         let T : ℝ := ((L : ℝ) / t ^ 2) ^ ((3 : ℝ) / q)
         let E : ℝ := Real.exp lam * (cB * Real.exp (cB * t ^ 2)) * S * N ^ 3 * T
-        have hS : 0 ≤ S := by
-          dsimp [S]
-          apply Finset.sum_nonneg
-          intro z hz
-          exact mul_nonneg (hφ z) (Real.exp_nonneg _)
-        have hN : 0 ≤ N := by
-          dsimp [N]
-          exact finiteLpNorm_nonneg A p _
-        have hT : 0 ≤ T := by
-          dsimp [T]
-          exact Real.rpow_nonneg
-            (div_nonneg (by exact_mod_cast (Nat.zero_le L)) (sq_pos_of_pos ht).le) _
+        have hS : 0 ≤ S :=
+          Finset.sum_nonneg fun z _ => mul_nonneg (hφ z) (Real.exp_nonneg _)
+        have hN : 0 ≤ N := finiteLpNorm_nonneg A p _
+        have hT : 0 ≤ T := Real.rpow_nonneg (by positivity) _
         have hE : 0 ≤ E := by
           dsimp [E]
           positivity
@@ -458,24 +429,11 @@ private theorem ccrMomentBound_four_profile_bound
         have hcoeffPH : q * cColl ^ ((3 : ℝ) / q) *
             (Abar + Abar ^ 2 * EQ) * H ≤
             cColl ^ 3 * (Abar + Abar ^ 2 * EQ) * H ^ 2 := by
-          calc
-            _ = (q * cColl ^ ((3 : ℝ) / q) *
-                (Abar + Abar ^ 2 * EQ)) * H := by ring
-            _ ≤ (cColl ^ 3 * (Abar + Abar ^ 2 * EQ) * H) * H :=
-              mul_le_mul_of_nonneg_right hcoeffP hHpos.le
-            _ = cColl ^ 3 * (Abar + Abar ^ 2 * EQ) * H ^ 2 := by ring
+          convert mul_le_mul_of_nonneg_right hcoeffP hHpos.le using 1
+          ring
         have hyDen : 0 ≤ y ^ 2 / (1 - xpos) := div_nonneg (sq_nonneg y) hxden.le
-        have hcoeffFinal : q * cColl ^ ((3 : ℝ) / q) *
-            (Abar + Abar ^ 2 * EQ) * H * (y ^ 2 / (1 - xpos)) ≤
-            cColl ^ 3 * (Abar + Abar ^ 2 * EQ) * H ^ 2 * (y ^ 2 / (1 - xpos)) := by
-          calc
-            _ = (q * cColl ^ ((3 : ℝ) / q) * (Abar + Abar ^ 2 * EQ) * H) *
-                (y ^ 2 / (1 - xpos)) := by ring
-            _ ≤ (cColl ^ 3 * (Abar + Abar ^ 2 * EQ) * H ^ 2) *
-                (y ^ 2 / (1 - xpos)) :=
-              mul_le_mul_of_nonneg_right hcoeffPH hyDen
-            _ = _ := by ring
-        have hscaled := mul_le_mul_of_nonneg_left hcoeffFinal hE
+        have hscaled :=
+          mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hcoeffPH hyDen) hE
         have hstart : Real.exp lam * (left * right) * (Abar + Abar ^ 2 * EQ) *
             H * y ^ 2 / (1 - xpos) =
             E * (q * cColl ^ ((3 : ℝ) / q) * (Abar + Abar ^ 2 * EQ) *
@@ -509,6 +467,119 @@ private theorem ccrMomentBound_four_profile_bound
       rw [hhalf, hnat, hreal]
       rw [← Real.rpow_natCast]
       rfl
+
+private theorem ccrMomentBound_four_run_coefficients
+    {A0 Abar EQ H cQval K sig den xpos : ℝ}
+    (hA0le : A0 ≤ Abar / den) (hA0nonneg : 0 ≤ A0)
+    (hAbarone : 1 ≤ Abar) (hEQone : 1 ≤ EQ) (hKone : 1 ≤ K)
+    (hHone : 1 ≤ H) (hHpos : 0 < H) (hsigmaNonneg : 0 ≤ sig)
+    (hden : 0 < den) (hdenLeOne : den ≤ 1) (hcQeq : cQval = EQ * H)
+    (hA0run : (A0 * sig) * cQval ≤ xpos) (hxpos : 0 ≤ xpos) (hxlt : xpos < 1) :
+    let y := K * sig / den
+    A0 * sig ^ 2 ≤ Abar * H * y ^ 2 / (1 - xpos) ∧
+      A0 ^ 2 * cQval * sig ^ 2 / (1 - (A0 * sig) * cQval) ≤
+        Abar ^ 2 * EQ * H * y ^ 2 / (1 - xpos) := by
+  intro y
+  have hxden : 0 < 1 - xpos := sub_pos.mpr hxlt
+  have hdenCompare : 1 - xpos ≤ 1 - (A0 * sig) * cQval :=
+    sub_le_sub_left hA0run 1
+  have hdenRun : 0 < 1 - (A0 * sig) * cQval :=
+    lt_of_lt_of_le hxden hdenCompare
+  have hypos : 0 ≤ y := by
+    dsimp [y]
+    exact div_nonneg (mul_nonneg (zero_le_one.trans hKone) hsigmaNonneg) hden.le
+  have hyPow : sig ^ 2 / den ≤ y ^ 2 := by
+    rw [div_le_iff₀ hden]
+    dsimp [y]
+    have hbase : sig ^ 2 * den ≤ K ^ 2 * sig ^ 2 := by
+      have hkSq : 1 ≤ K ^ 2 := one_le_pow₀ hKone
+      calc
+        sig ^ 2 * den ≤ sig ^ 2 * K ^ 2 :=
+          mul_le_mul_of_nonneg_left (hdenLeOne.trans hkSq) (sq_nonneg sig)
+        _ = K ^ 2 * sig ^ 2 := by ring
+    have hrhs : (K * sig / den) ^ 2 * den = K ^ 2 * sig ^ 2 / den := by
+      rw [div_pow]
+      field_simp [ne_of_gt hden]
+    rw [hrhs]
+    exact (le_div_iff₀ hden).2 hbase
+  have hAfirst : A0 * sig ^ 2 ≤ Abar * H * y ^ 2 / (1 - xpos) := by
+    have hfirst0 : A0 * sig ^ 2 ≤ Abar * (sig ^ 2 / den) := by
+      calc
+        A0 * sig ^ 2 ≤ (Abar / den) * sig ^ 2 :=
+          mul_le_mul_of_nonneg_right hA0le (sq_nonneg sig)
+        _ = Abar * (sig ^ 2 / den) := by ring
+    have hdenLeOne' : 1 - xpos ≤ 1 := sub_le_self 1 hxpos
+    have hinv : 1 ≤ 1 / (1 - xpos) := (one_le_div₀ hxden).2 hdenLeOne'
+    calc
+      _ ≤ Abar * (sig ^ 2 / den) := hfirst0
+      _ ≤ Abar * y ^ 2 :=
+        mul_le_mul_of_nonneg_left hyPow (zero_le_one.trans hAbarone)
+      _ ≤ Abar * H * y ^ 2 := by
+        have hAY : 0 ≤ Abar * y ^ 2 :=
+          mul_nonneg (zero_le_one.trans hAbarone) (sq_nonneg y)
+        calc
+          Abar * y ^ 2 = (Abar * y ^ 2) * 1 := by ring
+          _ ≤ (Abar * y ^ 2) * H := mul_le_mul_of_nonneg_left hHone hAY
+          _ = Abar * H * y ^ 2 := by ring
+      _ ≤ Abar * H * y ^ 2 / (1 - xpos) := by
+        have hAHY : 0 ≤ Abar * H * y ^ 2 :=
+          mul_nonneg (mul_nonneg (zero_le_one.trans hAbarone) hHpos.le) (sq_nonneg y)
+        calc
+          Abar * H * y ^ 2 = (Abar * H * y ^ 2) * 1 := by ring
+          _ ≤ (Abar * H * y ^ 2) * (1 / (1 - xpos)) :=
+            mul_le_mul_of_nonneg_left hinv hAHY
+          _ = Abar * H * y ^ 2 / (1 - xpos) := by
+            simp only [div_eq_mul_inv, one_mul]
+  have hAsecond : A0 ^ 2 * cQval * sig ^ 2 / (1 - (A0 * sig) * cQval) ≤
+      Abar ^ 2 * EQ * H * y ^ 2 / (1 - xpos) := by
+    have hA0sq : A0 ^ 2 ≤ (Abar / den) ^ 2 :=
+      pow_le_pow_left₀ (by positivity) hA0le 2
+    have hnum : A0 ^ 2 * cQval * sig ^ 2 ≤
+        (Abar / den) ^ 2 * (EQ * H) * sig ^ 2 := by
+      rw [hcQeq]
+      exact mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_right hA0sq
+          (mul_nonneg (zero_le_one.trans hEQone) hHpos.le)) (sq_nonneg sig)
+    have hnum' : A0 ^ 2 * cQval * sig ^ 2 ≤
+        Abar ^ 2 * EQ * H * sig ^ 2 / den ^ 2 := by
+      calc
+        _ ≤ (Abar / den) ^ 2 * (EQ * H) * sig ^ 2 := hnum
+        _ = Abar ^ 2 * EQ * H * sig ^ 2 / den ^ 2 := by
+          field_simp [ne_of_gt hden]
+    have hdenRel : 1 - xpos ≤ 1 - (A0 * sig) * cQval := sub_le_sub_left hA0run 1
+    have hnumNonneg : 0 ≤ Abar ^ 2 * EQ * H * sig ^ 2 / den ^ 2 := by positivity
+    calc
+      _ ≤ (Abar ^ 2 * EQ * H * sig ^ 2 / den ^ 2) /
+          (1 - (A0 * sig) * cQval) :=
+            div_le_div_of_nonneg_right hnum' (le_of_lt hdenRun)
+      _ ≤ (Abar ^ 2 * EQ * H * sig ^ 2 / den ^ 2) / (1 - xpos) :=
+        div_le_div_of_nonneg_left hnumNonneg hxden hdenRel
+      _ = Abar ^ 2 * EQ * (H * sig ^ 2 / den ^ 2) / (1 - xpos) := by ring
+      _ ≤ Abar ^ 2 * EQ * H * y ^ 2 / (1 - xpos) := by
+        apply div_le_div_of_nonneg_right _ hxden.le
+        have hcomp : H * sig ^ 2 / den ^ 2 ≤ H * y ^ 2 := by
+          have hkSq : 1 ≤ K ^ 2 := one_le_pow₀ hKone
+          have hbase : sig ^ 2 / den ^ 2 ≤ K ^ 2 * (sig ^ 2 / den ^ 2) :=
+            by
+              simpa only [one_mul] using
+                (mul_le_mul_of_nonneg_right hkSq
+                  (div_nonneg (sq_nonneg sig) (sq_nonneg den)))
+          have hySq : y ^ 2 = K ^ 2 * (sig ^ 2 / den ^ 2) := by
+            dsimp [y]
+            rw [div_pow]
+            field_simp [ne_of_gt hden]
+          calc
+            H * sig ^ 2 / den ^ 2 = H * (sig ^ 2 / den ^ 2) := by ring
+            _ ≤ H * (K ^ 2 * (sig ^ 2 / den ^ 2)) :=
+              mul_le_mul_of_nonneg_left hbase hHpos.le
+            _ = H * y ^ 2 := by rw [← hySq]
+        calc
+          _ = Abar ^ 2 * EQ * (H * sig ^ 2 / den ^ 2) := by ring
+          _ ≤ Abar ^ 2 * EQ * (H * y ^ 2) :=
+            mul_le_mul_of_nonneg_left hcomp
+              (mul_nonneg (sq_nonneg Abar) (zero_le_one.trans hEQone))
+          _ = Abar ^ 2 * EQ * H * y ^ 2 := by ring
+  exact ⟨hAfirst, hAsecond⟩
 
 private theorem ccrMomentBound_four_word_run_assembly
     (hW : WordRunsBound (4 : ℕ))
@@ -627,11 +698,14 @@ private theorem ccrMomentBound_four_word_run_assembly
             (finiteLpNorm A p fun z => φ z * Real.exp (t * ‖siteToPlane z‖ / √(↑L : ℝ))) ^ ((4 : ℕ)
               - (1 : ℕ)) *
           ((↑L : ℝ) / t ^ (2 : ℕ)) ^ (((↑(4 : ℕ) : ℝ) - (1 : ℝ)) / q) := by
-  intro Bgauss t ht EU EQ Abar K Cbase hEU hEQone hAbarone hKone lam C β L hσD p q hpq φ A hφ hA
+  intro Bgauss t ht EU EQ Abar K Cbase _hEU hEQone hAbarone hKone lam C β L hσD p q hpq φ A hφ hA
     sig D den tw lamw H y xpos hLpos htw2 hsigmaNonneg hsigLeOne hden hdenLeOne hsigDltOne hp1
     hq1 hHone hHpos hlamw hlamwL hxpos hxlt s W u v cU cQval left right G A0 hGpos hcUpos
-    hcQpos hleftpos hrightpos hWpos hleftBound hrightBound hu hv hUbound hQbound
+    _hcQpos hleftpos hrightpos hWpos hleftBound hrightBound hu hv hUbound hQbound
   classical
+  have hEU : 0 ≤ EU := mul_nonneg (zero_le_one.trans hcI) (Real.exp_nonneg _)
+  have hcQpos : 0 ≤ cQval :=
+    mul_nonneg (mul_nonneg (zero_le_one.trans hcQ) (Real.exp_nonneg _)) hHpos.le
   have hcUle : cU ≤ (1 + EU) / den := by
     have hfrac : sig * D / den ≤ 1 / den :=
       div_le_div_of_nonneg_right (le_of_lt hsigDltOne) hden.le
@@ -673,7 +747,6 @@ private theorem ccrMomentBound_four_word_run_assembly
     change cQ * Real.exp (cQ * tw ^ 2 * (L : ℝ)) * (p * q) =
       cQ * Real.exp (cQ * t ^ 2) * (p * q)
     rw [hQarg]
-  have hcQeq' : cQval = EQ * (p * q) := by simpa only [H] using hcQeq
   have hA0run : (A0 * sig) * cQval ≤ xpos := by
     calc
       (A0 * sig) * cQval = (A0 * sig) * (EQ * H) := by rw [hcQeq]
@@ -697,117 +770,13 @@ private theorem ccrMomentBound_four_word_run_assembly
         (∏ j, |replicaPartitionDisorderMoment β (J j)|) *
           ccr25FiniteWordPairing s L lamw β J
             (fun I => hattedReplicaBoundaryVector L I A φ) collisionIndicator) =
-        ∑ n ∈ Finset.range L, F n := by
-    apply Finset.sum_congr rfl
-    intro n hn
-    change
-      (∑ J ∈ ccr25AdmissibleWords 4 n,
-        (∏ j, |replicaPartitionDisorderMoment β (J j)|) *
-          ccr25FiniteWordPairing (configBox 4 A L) L lamw β J
-            (fun I => hattedReplicaBoundaryVector L I A φ) collisionIndicator) =
-        ccr25GaussianFiniteWordRun s L lamw β u v n
-    rfl
+        ∑ n ∈ Finset.range L, F n := rfl
   have hMomentBound := ccrMomentBoundFour_geometricRunSum β lam lamw hlamw L φ A hφ hA
     left right A0 sig cQval hW F hFnonneg hRun hFiniteEq hlamwL
   have hxden : 0 < 1 - xpos := sub_pos.mpr hxlt
-  have hdenCompare : 1 - xpos ≤ 1 - (A0 * sig) * cQval :=
-    sub_le_sub_left hA0run 1
-  have hdenRun : 0 < 1 - (A0 * sig) * cQval :=
-    lt_of_lt_of_le hxden hdenCompare
-  have hypos : 0 ≤ y := by
-    dsimp [y]
-    exact div_nonneg (mul_nonneg (zero_le_one.trans hKone) hsigmaNonneg) hden.le
-  have hyPow : sig ^ 2 / den ≤ y ^ 2 := by
-    rw [div_le_iff₀ hden]
-    dsimp [y]
-    have hbase : sig ^ 2 * den ≤ K ^ 2 * sig ^ 2 := by
-      have hkSq : 1 ≤ K ^ 2 := one_le_pow₀ hKone
-      calc
-        sig ^ 2 * den ≤ sig ^ 2 * K ^ 2 :=
-          mul_le_mul_of_nonneg_left (hdenLeOne.trans hkSq) (sq_nonneg sig)
-        _ = K ^ 2 * sig ^ 2 := by ring
-    have hrhs : (K * sig / den) ^ 2 * den = K ^ 2 * sig ^ 2 / den := by
-      rw [div_pow]
-      field_simp [ne_of_gt hden]
-    rw [hrhs]
-    exact (le_div_iff₀ hden).2 hbase
-  have hAfirst : A0 * sig ^ 2 ≤ Abar * H * y ^ 2 / (1 - xpos) := by
-    have hfirst0 : A0 * sig ^ 2 ≤ Abar * (sig ^ 2 / den) := by
-      calc
-        A0 * sig ^ 2 ≤ (Abar / den) * sig ^ 2 :=
-          mul_le_mul_of_nonneg_right hA0le (sq_nonneg sig)
-        _ = Abar * (sig ^ 2 / den) := by ring
-    have hdenLeOne' : 1 - xpos ≤ 1 := sub_le_self 1 hxpos
-    have hinv : 1 ≤ 1 / (1 - xpos) := (one_le_div₀ hxden).2 hdenLeOne'
-    calc
-      _ ≤ Abar * (sig ^ 2 / den) := hfirst0
-      _ ≤ Abar * y ^ 2 :=
-        mul_le_mul_of_nonneg_left hyPow (zero_le_one.trans hAbarone)
-      _ ≤ Abar * H * y ^ 2 := by
-        have hAY : 0 ≤ Abar * y ^ 2 :=
-          mul_nonneg (zero_le_one.trans hAbarone) (sq_nonneg y)
-        calc
-          Abar * y ^ 2 = (Abar * y ^ 2) * 1 := by ring
-          _ ≤ (Abar * y ^ 2) * H := mul_le_mul_of_nonneg_left hHone hAY
-          _ = Abar * H * y ^ 2 := by ring
-      _ ≤ Abar * H * y ^ 2 / (1 - xpos) := by
-        have hAHY : 0 ≤ Abar * H * y ^ 2 :=
-          mul_nonneg (mul_nonneg (zero_le_one.trans hAbarone) hHpos.le) (sq_nonneg y)
-        calc
-          Abar * H * y ^ 2 = (Abar * H * y ^ 2) * 1 := by ring
-          _ ≤ (Abar * H * y ^ 2) * (1 / (1 - xpos)) :=
-            mul_le_mul_of_nonneg_left hinv hAHY
-          _ = Abar * H * y ^ 2 / (1 - xpos) := by
-            simp only [div_eq_mul_inv, one_mul]
-  have hAsecond : A0 ^ 2 * cQval * sig ^ 2 / (1 - (A0 * sig) * cQval) ≤
-      Abar ^ 2 * EQ * H * y ^ 2 / (1 - xpos) := by
-    have hA0sq : A0 ^ 2 ≤ (Abar / den) ^ 2 :=
-      pow_le_pow_left₀ (by positivity) hA0le 2
-    have hnum : A0 ^ 2 * cQval * sig ^ 2 ≤
-        (Abar / den) ^ 2 * (EQ * H) * sig ^ 2 := by
-      rw [hcQeq]
-      exact mul_le_mul_of_nonneg_right
-        (mul_le_mul_of_nonneg_right hA0sq
-          (mul_nonneg (zero_le_one.trans hEQone) hHpos.le)) (sq_nonneg sig)
-    have hnum' : A0 ^ 2 * cQval * sig ^ 2 ≤
-        Abar ^ 2 * EQ * H * sig ^ 2 / den ^ 2 := by
-      calc
-        _ ≤ (Abar / den) ^ 2 * (EQ * H) * sig ^ 2 := hnum
-        _ = Abar ^ 2 * EQ * H * sig ^ 2 / den ^ 2 := by
-          field_simp [ne_of_gt hden]
-    have hdenRel : 1 - xpos ≤ 1 - (A0 * sig) * cQval := sub_le_sub_left hA0run 1
-    have hnumNonneg : 0 ≤ Abar ^ 2 * EQ * H * sig ^ 2 / den ^ 2 := by positivity
-    calc
-      _ ≤ (Abar ^ 2 * EQ * H * sig ^ 2 / den ^ 2) /
-          (1 - (A0 * sig) * cQval) :=
-            div_le_div_of_nonneg_right hnum' (le_of_lt hdenRun)
-      _ ≤ (Abar ^ 2 * EQ * H * sig ^ 2 / den ^ 2) / (1 - xpos) :=
-        div_le_div_of_nonneg_left hnumNonneg hxden hdenRel
-      _ = Abar ^ 2 * EQ * (H * sig ^ 2 / den ^ 2) / (1 - xpos) := by ring
-      _ ≤ Abar ^ 2 * EQ * H * y ^ 2 / (1 - xpos) := by
-        apply div_le_div_of_nonneg_right _ hxden.le
-        have hcomp : H * sig ^ 2 / den ^ 2 ≤ H * y ^ 2 := by
-          have hkSq : 1 ≤ K ^ 2 := one_le_pow₀ hKone
-          have hbase : sig ^ 2 / den ^ 2 ≤ K ^ 2 * (sig ^ 2 / den ^ 2) :=
-            by
-              simpa only [one_mul] using
-                (mul_le_mul_of_nonneg_right hkSq
-                  (div_nonneg (sq_nonneg sig) (sq_nonneg den)))
-          have hySq : y ^ 2 = K ^ 2 * (sig ^ 2 / den ^ 2) := by
-            dsimp [y]
-            rw [div_pow]
-            field_simp [ne_of_gt hden]
-          calc
-            H * sig ^ 2 / den ^ 2 = H * (sig ^ 2 / den ^ 2) := by ring
-            _ ≤ H * (K ^ 2 * (sig ^ 2 / den ^ 2)) :=
-              mul_le_mul_of_nonneg_left hbase hHpos.le
-            _ = H * y ^ 2 := by rw [← hySq]
-        calc
-          _ = Abar ^ 2 * EQ * (H * sig ^ 2 / den ^ 2) := by ring
-          _ ≤ Abar ^ 2 * EQ * (H * y ^ 2) :=
-            mul_le_mul_of_nonneg_left hcomp
-              (mul_nonneg (sq_nonneg Abar) (zero_le_one.trans hEQone))
-          _ = Abar ^ 2 * EQ * H * y ^ 2 := by ring
+  obtain ⟨hAfirst, hAsecond⟩ :=
+    ccrMomentBound_four_run_coefficients hA0le hA0nonneg hAbarone hEQone hKone hHone hHpos
+      hsigmaNonneg hden hdenLeOne hcQeq hA0run hxpos hxlt
   exact ccrMomentBound_four_profile_bound cB hcB cI cQ cColl hcColl t ht hEQone hAbarone lam β L p
       q φ A hφ hLpos htw2 hp1 hq1 hHpos hleftpos hrightpos hMomentBound hxden hAfirst hAsecond
 

@@ -62,15 +62,15 @@ theorem machineRationalVectorSubEntryCode_mem_FP :
 @[simp] theorem machineRationalVectorSubEntryCode_encode {d : ℕ}
     (x y : Fin d → ℚ) (i : Fin d) :
     machineRationalVectorSubEntryCode
-        (pair (List.replicate i.1 true)
+        (pair (List.replicate i.val true)
           (pair (rationalFiniteVectorCode x)
             (rationalFiniteVectorCode y))) =
       rationalEntryBinaryCode (rationalVectorSub x y i) := by
   rw [machineRationalVectorSubEntryCode]
   simp only [machinePairFirst_pair, machinePairSecond_pair,
     rationalFiniteVectorCode]
-  rw [machineListIndex_binaryListCode (k := i.1),
-    machineListIndex_binaryListCode (k := i.1)]
+  rw [machineListIndex_binaryListCode (k := i.val),
+    machineListIndex_binaryListCode (k := i.val)]
   · simp only [← rawRatBinaryCode_rawRatOfRat,
       machineRawRatNegCode_encode, machineRawRatAddCode_encode,
       machineNormalizeRawRatEntryCode_encode]
@@ -500,7 +500,7 @@ theorem machineRationalVectorSubStep_semantics {d : ℕ}
         (binaryListCode rationalEntryBinaryCode
           (rationalVectorSubPrefix x y k).reverse)).take
         (machineRationalVectorSubInputBound word).length) _ _ = _
-  rw [show finUnaryCode i = List.replicate i.1 true by rfl,
+  rw [show finUnaryCode i = List.replicate i.val true by rfl,
     machineRationalVectorSubEntryCode_encode]
   rw [List.take_of_length_le hcandPair, hreverse]
   rfl

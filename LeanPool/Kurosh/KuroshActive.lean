@@ -47,7 +47,7 @@ def KuroshActiveComponent {ι : Type v} (G : ι → Type u)
     KuroshActiveComponentIndex G H → Type (max (u + 1) (v + 1)) :=
   Sum.elim
     (fun a => ULift.{max (u + 1) (v + 1)}
-      (treeVertexStabilizer G H a.1))
+      (treeVertexStabilizer G H a.val))
     (fun _ => ULift.{max (u + 1) (v + 1)} (KuroshFreePart G H))
 
 instance kuroshActiveComponentGroup {ι : Type v} (G : ι → Type u)
@@ -57,7 +57,7 @@ instance kuroshActiveComponentGroup {ι : Type v} (G : ι → Type u)
   cases q using Sum.casesOn with
   | inl q =>
       change Group (ULift.{max (u + 1) (v + 1)}
-        (treeVertexStabilizer G H q.1))
+        (treeVertexStabilizer G H q.val))
       infer_instance
   | inr q =>
       change Group (ULift.{max (u + 1) (v + 1)} (KuroshFreePart G H))
@@ -114,27 +114,27 @@ noncomputable def activeVertexComponentToTree {ι : Type v}
     KuroshActiveComponent G H (Sum.inl j) →*
       TreeKuroshProduct G H :=
   { toFun := fun x => Monoid.CoprodI.of
-      (show TreeKuroshComponent G H (Sum.inl j.1) from ULift.up x.down)
+      (show TreeKuroshComponent G H (Sum.inl j.val) from ULift.up x.down)
     map_one' := by
       change Monoid.CoprodI.of
-        (show TreeKuroshComponent G H (Sum.inl j.1) from
-          ULift.up (1 : treeVertexStabilizer G H j.1)) = 1
+        (show TreeKuroshComponent G H (Sum.inl j.val) from
+          ULift.up (1 : treeVertexStabilizer G H j.val)) = 1
       exact (Monoid.CoprodI.of :
-        TreeKuroshComponent G H (Sum.inl j.1) →*
+        TreeKuroshComponent G H (Sum.inl j.val) →*
           TreeKuroshProduct G H).map_one
     map_mul' := by
       intro x y
       change Monoid.CoprodI.of
-          (show TreeKuroshComponent G H (Sum.inl j.1) from
+          (show TreeKuroshComponent G H (Sum.inl j.val) from
             ULift.up (x.down * y.down)) =
         Monoid.CoprodI.of
-            (show TreeKuroshComponent G H (Sum.inl j.1) from
+            (show TreeKuroshComponent G H (Sum.inl j.val) from
               ULift.up x.down) *
           Monoid.CoprodI.of
-            (show TreeKuroshComponent G H (Sum.inl j.1) from
+            (show TreeKuroshComponent G H (Sum.inl j.val) from
               ULift.up y.down)
       rw [← (Monoid.CoprodI.of :
-        TreeKuroshComponent G H (Sum.inl j.1) →*
+        TreeKuroshComponent G H (Sum.inl j.val) →*
           TreeKuroshProduct G H).map_mul]
       rfl }
 
@@ -287,20 +287,20 @@ theorem Internal.treeProductToActive_comp_activeProductToTree {ι : Type v}
   | inl j =>
       have hinner : activeVertexComponentToTree G H j x =
           Monoid.CoprodI.of
-            (show TreeKuroshComponent G H (Sum.inl j.1) from
+            (show TreeKuroshComponent G H (Sum.inl j.val) from
               ULift.up x.down) := by
         rfl
       change (Monoid.CoprodI.lift (treeComponentToActive G H))
           ((activeVertexComponentToTree G H j) x) =
         Monoid.CoprodI.of x
       rw [hinner, Monoid.CoprodI.lift_of]
-      change treeVertexComponentToActive G H j.1
-          (show TreeKuroshComponent G H (Sum.inl j.1) from
+      change treeVertexComponentToActive G H j.val
+          (show TreeKuroshComponent G H (Sum.inl j.val) from
             ULift.up x.down) = Monoid.CoprodI.of x
       unfold treeVertexComponentToActive
-      rw [dite_eq_right j.2]
+      rw [dite_eq_right j.property]
       dsimp
-      have hj : (⟨j.1, j.2⟩ : KuroshActiveVertexIndex G H) = j :=
+      have hj : (⟨j.val, j.property⟩ : KuroshActiveVertexIndex G H) = j :=
         Subtype.ext rfl
       cases hj
       rfl
@@ -341,10 +341,10 @@ theorem kurosh_active_vertex_intersection {ι : Type v}
     (G : ι → Type u) [∀ i, Group (G i)] (H : Subgroup (FreeProduct G))
     (j : KuroshActiveVertexIndex G H) :
     ∃ (i : ι) (g : FreeProduct G),
-      treeVertexStabilizer G H j.1 = intersectionFactorInH H i g := by
-  rcases Internal.treeVertexStabilizer_central_or_factor G H j.1 with h | h
+      treeVertexStabilizer G H j.val = intersectionFactorInH H i g := by
+  rcases Internal.treeVertexStabilizer_central_or_factor G H j.val with h | h
   · rcases h with ⟨g, _, hbot⟩
-    exact (j.2 (hbot.trans rfl)).elim
+    exact (j.property (hbot.trans rfl)).elim
   · rcases h with ⟨i, g, _, heq⟩
     exact ⟨i, g, heq⟩
 

@@ -34,15 +34,15 @@ variable {Ω E F : Type*} [mΩ : MeasurableSpace Ω] [MeasurableSpace F]
 
 theorem step78_freeze_le2 (Hs : {m : MeasurableSpace Ω // m ≤ mΩ}) {P : Measure Ω}
     {x : Ω → E} (hc : (range x).Countable)
-    (hx : ∀ e, MeasurableSet[Hs.1] {ω | x ω = e}) {Y : Ω → F} (ν : Measure F) (M : Set Ω)
-    (hind : ∀ A, MeasurableSet[Hs.1] A → ∀ Γ, MeasurableSet Γ →
+    (hx : ∀ e, MeasurableSet[Hs.val] {ω | x ω = e}) {Y : Ω → F} (ν : Measure F) (M : Set Ω)
+    (hind : ∀ A, MeasurableSet[Hs.val] A → ∀ Γ, MeasurableSet Γ →
       P (A ∩ M ∩ Y ⁻¹' Γ) = P (A ∩ M) * ν Γ)
-    {S : E → Set F} (hS : ∀ e, MeasurableSet (S e)) {G : Set Ω} (hG : MeasurableSet[Hs.1] G)
+    {S : E → Set F} (hS : ∀ e, MeasurableSet (S e)) {G : Set Ω} (hG : MeasurableSet[Hs.val] G)
     (hGM : G ⊆ M) {ε : ℝ≥0∞} (hε : ∀ ω ∈ G, ν (S (x ω)) ≤ ε) :
     P (G ∩ {ω | Y ω ∈ S (x ω)}) ≤ ε * P G := by
   have : Countable (range x) := hc.to_subtype
-  have hGm : MeasurableSet[mΩ] G := Hs.2 _ hG
-  have hxm : ∀ e, MeasurableSet[mΩ] {ω | x ω = e} := fun e => Hs.2 _ (hx e)
+  have hGm : MeasurableSet[mΩ] G := Hs.property _ hG
+  have hxm : ∀ e, MeasurableSet[mΩ] {ω | x ω = e} := fun e => Hs.property _ (hx e)
   have hdisj : Pairwise (Function.onFun Disjoint fun e : range x => G ∩ {ω | x ω = e}) := by
     intro e e' hne
     refine Set.disjoint_left.2 fun ω h1 h2 => hne ?_
@@ -59,7 +59,7 @@ theorem step78_freeze_le2 (Hs : {m : MeasurableSpace Ω // m ≤ mΩ}) {P : Meas
   have hterm : ∀ e : range x, P ((G ∩ {ω | x ω = e}) ∩ Y ⁻¹' S e) ≤
       ε * P (G ∩ {ω | x ω = e}) := by
     intro e
-    have hA : MeasurableSet[Hs.1] (G ∩ {ω | x ω = e}) := hG.inter (hx e)
+    have hA : MeasurableSet[Hs.val] (G ∩ {ω | x ω = e}) := hG.inter (hx e)
     have hAM : G ∩ {ω | x ω = e} ∩ M = G ∩ {ω | x ω = e} :=
       inter_eq_left.2 (inter_subset_left.trans hGM)
     have h0 := hind _ hA (S e) (hS e)

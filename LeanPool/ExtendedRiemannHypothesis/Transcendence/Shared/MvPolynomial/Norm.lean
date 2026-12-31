@@ -90,7 +90,11 @@ namespace L1Aux
 def addNorm : AddGroupSeminorm (MvPolynomial σ R) where
   toFun p := ∑ d ∈ p.support, v (coeff d p) * radiusWeight r d
   map_zero' := by simp
-  neg' p := by simp [map_neg_eq_map]
+  neg' p := by
+    rw [support_neg]
+    refine Finset.sum_congr rfl fun d _ => ?_
+    change v (-(coeff d p)) * radiusWeight r d = _
+    rw [map_neg_eq_map]
   add_le' p q := by
     classical
     let s := p.support ∪ q.support
@@ -307,7 +311,7 @@ lemma eval_le_l1 {x : σ → R} {r : σ → ℝ≥0}
 
 lemma l1_bind₁_le {x : σ → MvPolynomial τ R} {r : σ → ℝ≥0} {r' : τ → ℝ≥0}
     (hx : ∀ i, l1 v r' (x i) ≤ r i) (p : MvPolynomial σ R) :
-    l1 v r' (bind₁ x p) ≤ l1 v r p :=
+    l1 v r' (aeval x p) ≤ l1 v r p :=
   eval₂Hom_le_l1 (φ := C) (fun _ => (l1_C ..).le) hx p
 
 lemma l1_le_of_radiusWeight_le (v : F) {r : σ → ℝ≥0} {A : ℝ} {p : MvPolynomial σ R}
@@ -417,12 +421,12 @@ lemma norm_eval_le_pow {x : σ → R} (hB : 1 ≤ B) (hx : ∀ i, ‖x i‖ ≤ 
 
 lemma norm_bind₁_le {x : σ → MvPolynomial τ R}
     (hx : ∀ i, ‖x i‖ ≤ 1) (p : MvPolynomial σ R) :
-    ‖bind₁ x p‖ ≤ ‖p‖ :=
+    ‖aeval x p‖ ≤ ‖p‖ :=
   norm_eval₂Hom_le (φ := C) (fun _ => (norm_C _).le) hx p
 
 lemma norm_bind₁_le_pow {x : σ → MvPolynomial τ R}
     (hB : 1 ≤ B) (hx : ∀ i, ‖x i‖ ≤ B) (p : MvPolynomial σ R) :
-    ‖bind₁ x p‖ ≤ ‖p‖ * B ^ p.totalDegree :=
+    ‖aeval x p‖ ≤ ‖p‖ * B ^ p.totalDegree :=
   norm_eval₂Hom_le_pow (φ := C) (fun _ => (norm_C _).le) hB hx p
 
 end MvPolynomial

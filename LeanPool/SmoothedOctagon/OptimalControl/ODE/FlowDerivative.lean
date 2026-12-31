@@ -106,7 +106,7 @@ private theorem norm_flow_sub_le_exp (hf : IsBoundedC1System f U M L)
     ‖flow f u s r x' - flow f u s r x‖ ≤ Real.exp (L * (b - a)) * ‖x' - x‖ :=
   (norm_flow_sub_flow_le hf.isLipschitzSystem hu hs hr x' x).trans
     (mul_le_mul_of_nonneg_right (Real.exp_le_exp.2 (mul_le_mul_of_nonneg_left
-      (abs_sub_le_iff.2 ⟨by linarith [hs.1, hr.2], by linarith [hs.2, hr.1]⟩) L.2))
+      (abs_sub_le_iff.2 ⟨by linarith [hs.1, hr.2], by linarith [hs.2, hr.1]⟩) L.val_nonneg))
       (norm_nonneg _))
 
 /-- The affine system `z' = B z + v` driven by `(B, v)` in a product of closed balls. -/
@@ -280,7 +280,7 @@ theorem hasFDerivAt_flow (hf : IsBoundedC1System f U M L) (hu : IsControlOn u U 
   calc ‖flow f u s t (x + h) - flow f u s t x - stateTransition (lin f u s x) s t h‖
       ≤ Real.exp (L * |t - s|) * (Rb * |t - s|) := key
     _ ≤ C₀ * (Rb * (b - a + 1)) :=
-        mul_le_mul (Real.exp_le_exp.2 (mul_le_mul_of_nonneg_left hts L.2))
+        mul_le_mul (Real.exp_le_exp.2 (mul_le_mul_of_nonneg_left hts L.val_nonneg))
           (mul_le_mul_of_nonneg_left (by linarith) hRb0) (by positivity) hC₀.le
     _ = ε * ‖h‖ := by
         rw [hRb, hε'def]
@@ -299,7 +299,7 @@ theorem continuousOn_fderiv_flow (hf : IsBoundedC1System f U M L) (hu : IsContro
   intro ε hε
   have hab : a ≤ b := hs.1.trans hs.2
   set C := Real.exp (L * (b - a)) with hCdef
-  have hC1 : 1 ≤ C := Real.one_le_exp (mul_nonneg L.2 (by linarith))
+  have hC1 : 1 ≤ C := Real.one_le_exp (mul_nonneg L.val_nonneg (by linarith))
   have hC0 : 0 < C := by linarith
   set C₁ := C * (L * C) with hC₁def
   have hC₁0 : 0 ≤ C₁ := by positivity
@@ -334,7 +334,7 @@ theorem continuousOn_fderiv_flow (hf : IsBoundedC1System f U M L) (hu : IsContro
       calc ‖x' - flow f u s s' x‖ = ‖(x' - x) + (x - flow f u s s' x)‖ := by abel_nf
         _ ≤ ‖x' - x‖ + ‖x - flow f u s s' x‖ := norm_add_le _ _
         _ ≤ ‖x' - x‖ + M * |s' - s| := by rw [abs_sub_comm]; gcongr
-    have hM : (0 : ℝ) ≤ M := M.2
+    have hM : (0 : ℝ) ≤ M := M.val_nonneg
     calc ‖flow f u s' r x' - flow f u s' r (flow f u s s' x)‖
         ≤ C * ‖x' - flow f u s s' x‖ := h1
       _ ≤ C * (‖x' - x‖ + M * |s' - s|) := by gcongr
@@ -350,7 +350,7 @@ theorem continuousOn_fderiv_flow (hf : IsBoundedC1System f U M L) (hu : IsContro
     rw [dist_eq_norm, Real.coe_toNNReal _ (by positivity), Real.dist_eq] at h
     refine h.trans (mul_le_mul_of_nonneg_right ?_ (abs_nonneg _))
     rw [hC₁def]
-    nlinarith [L.2]
+    nlinarith [L.val_nonneg]
   have T2 := norm_stateTransition_sub_stateTransition_le hBm hBK hAm hAK hη hs' ht
   have T3 : ‖stateTransition (lin f u s x) s' t - stateTransition (lin f u s x) s t‖ ≤
       C₁ * |s' - s| := by

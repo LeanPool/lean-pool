@@ -243,21 +243,17 @@ private theorem main_step_unlabelled {b : Bool} (h2 : 2 * nB ≤ NB)
 
 /-- **One step of the full procedure, with the label invariant when `b` holds** (stages
 14j-5d and 14j-6a): `main_step` for `b = false` and `main_step_lab` for `b = true`. -/
-theorem main_step_gen {b : Bool} (hT : ThrSpec thr kf ℓf cT) (h2 : 2 * nB ≤ NB)
-    {I : HInstData Ty.unit} (hI : HInstValid ssDV I) (hd : MiniDom n₀ nB NB I)
-    {C : ℕ → Option ℕ → ℕ} (hC : ∀ a b, a ≤ b → C a none ≤ C b none)
-    (hsub : MainSubB thr b n₀ nB NB I C)
-    (hbL : LabInvIf b I) :
-    ∃ (ans : AnswerData Ty.unit) (ch : List (ℕ × Option ℕ)) (F a b : ℕ),
-      RunsWithin ssCtx (mainBody thr Ty.denote) (mainBody thr Ty.denote I) ans
-        ((ch.map fun x => C x.1 x.2).sum + a * C (I.winSize / kf I.n₀) none +
-          b * C (I.winSize / 2) none + mainWork kf ℓf cT (NB * NB) I) ∧
-      I.inst.OK ssDV ans ∧ (∀ c : CosetData Ty.unit, ans = some c → c.2.gens.length ≤ NB * NB) ∧
-      ChildList I.winSize F (casePred (mainCase kf ℓf I) I.winSize (I.inst.degree - I.n)) ch ∧
-      F ≤ caseF (mainCase kf ℓf I) I.n I.inst.degree (kf I.n₀)
-        (m4J ssCtx.O I.n (I.inst.degree, I.inst.2.2.2.gens, ())) ∧
-      a ≤ caseA (mainCase kf ℓf I) I.n I.inst.degree I.winSize (kf I.n₀) ∧
-      b ≤ caseB (mainCase kf ℓf I) I.winSize (NB * NB) := by
+theorem main_step_gen {b : Bool} (hT : ThrSpec thr kf ℓf cT) (h2 : 2 * nB ≤ NB) {I : HInstData
+    Ty.unit} (hI : HInstValid ssDV I) (hd : MiniDom n₀ nB NB I) {C : ℕ → Option ℕ → ℕ} (hC : ∀ a
+    b, a ≤ b → C a none ≤ C b none) (hsub : MainSubB thr b n₀ nB NB I C) (hbL : LabInvIf b I) : ∃
+    (ans : AnswerData Ty.unit) (ch : List (ℕ × Option ℕ)) (F a b : ℕ), RunsWithin ssCtx (mainBody
+    thr Ty.denote) (mainBody thr Ty.denote I) ans ((ch.map fun x => C x.1 x.2).sum + a * C
+    (I.winSize / kf I.n₀) none + b * C (I.winSize / 2) none + mainWork kf ℓf cT (NB * NB) I) ∧
+    I.inst.OK ssDV ans ∧ (∀ c : CosetData Ty.unit, ans = some c → c.2.gens.length ≤ NB * NB) ∧
+    ChildList I.winSize F (casePred (mainCase kf ℓf I) I.winSize (I.inst.degree - I.n)) ch ∧ F ≤
+    caseF (mainCase kf ℓf I) I.n I.inst.degree (kf I.n₀) (m4J ssCtx.O I.n (I.inst.degree,
+    I.inst.2.2.2.gens, ())) ∧ a ≤ caseA (mainCase kf ℓf I) I.n I.inst.degree I.winSize (kf I.n₀) ∧
+    b ≤ caseB (mainCase kf ℓf I) I.winSize (NB * NB) := by
   obtain ⟨⟨xy, w, σd, N, gs, d⟩, n₀', n, lab⟩ := I
   cases d
   have hv : InstData.Valid (D := Ty.unit) (xy, w, σd, N, gs, ()) ssDV := hI.valid
@@ -266,11 +262,9 @@ theorem main_step_gen {b : Bool} (hT : ThrSpec thr kf ℓf cT) (h2 : 2 * nB ≤ 
   have hn : n ≤ nB := hd.n_le
   have hN : N ≤ NB := hd.degree_le
   have hgl : gs.length ≤ NB * NB := hd.gens_le
-  have ht : RunsWithin ssCtx (mainBody thr Ty.denote)
-      (Main.fixedTestProg (S := groupSig Ty.unit)
-        (((xy, w, σd, N, gs, ()), n₀', n, lab) : HInstData Ty.unit))
-      (GensData.fixesB gs w) (fixedTestCost w.1.length gs.length) :=
-    RunsWithin.fixedTestProg _
+  have ht : RunsWithin ssCtx (mainBody thr Ty.denote) (Main.fixedTestProg (S := groupSig Ty.unit)
+    (((xy, w, σd, N, gs, ()), n₀', n, lab) : HInstData Ty.unit)) (GensData.fixesB gs w)
+    (fixedTestCost w.1.length gs.length) := RunsWithin.fixedTestProg _
   cases hfx : GensData.fixesB gs w with
   | true =>
     rw [hfx] at ht
@@ -299,9 +293,8 @@ theorem main_step_gen {b : Bool} (hT : ThrSpec thr kf ℓf cT) (h2 : 2 * nB ≤ 
       have hnN : n ≤ N := hI.le
       have hNN : N * N ≤ NB * NB := Nat.mul_le_mul hN hN
       have hI' := HInstValid.normLab hI
-      have hd' : MiniDom n₀ nB NB
-          (((xy, w, σd, N, gs, ()), n₀', n, some (normLabD n L)) : HInstData Ty.unit) :=
-        ⟨hd.n₀, hd.n_le, hd.degree_le, hd.gens_le⟩
+      have hd' : MiniDom n₀ nB NB (((xy, w, σd, N, gs, ()), n₀', n, some (normLabD n L)) :
+        HInstData Ty.unit) := ⟨hd.n₀, hd.n_le, hd.degree_le, hd.gens_le⟩
       have hsub' : MainSubB thr b n₀ nB NB
           (((xy, w, σd, N, gs, ()), n₀', n, some (normLabD n L)) : HInstData Ty.unit) C := hsub
       have hbL' := LabInvIf.normLab hbL
@@ -367,10 +360,9 @@ theorem main_step_gen {b : Bool} (hT : ThrSpec thr kf ℓf cT) (h2 : 2 * nB ≤ 
         · have hdegs := degreeModel_spec (cap := N - n - 2) (d := ())
             (fun op x _ hx => ssOracle_meets op x hx) hB ⟨hgs, trivial⟩ hgl le_top hb hnN (by omega)
           by_cases hgi : m4Deg ssCtx.O n (N, gs, ()) = N - n - 2
-          · have halt : alternatingGroup (Fin (N - n)) ≤
-                (baseHom (GensData.denote N gs) n hI.base_inv).range :=
-              (giantModel_iff (d := ()) (fun op x _ hx => ssOracle_meets op x hx) hB ⟨hgs, trivial⟩
-                hgl le_top hb hnN).1 (beq_iff_eq.2 hgi)
+          · have halt : alternatingGroup (Fin (N - n)) ≤ (baseHom (GensData.denote N gs) n
+              hI.base_inv).range := (giantModel_iff (d := ()) (fun op x _ hx => ssOracle_meets op
+              x hx) hB ⟨hgs, trivial⟩ hgl le_top hb hnN).1 (beq_iff_eq.2 hgi)
             cases h5 : m5OkD (kf n₀') (N - n) with
             | true =>
               obtain ⟨hk5, h2k, h12⟩ := m5OkD_iff.1 h5
@@ -1020,10 +1012,10 @@ theorem mainSolve_ss {thr : ThrProg Ty.unit} {kf ℓf cT : ℕ → ℕ} (hT : Th
       rw [hden]
       exact hinv
     · intro g _ u hu
-      have hu' : u.val < N := u.2
+      have hu' : u.val < N := u.isLt
       exact absurd (show N ≤ u.val from hu) (by omega)
     · intro g _ hg
-      exact Equiv.ext fun j => hg j j.2
+      exact Equiv.ext fun j => hg j j.isLt
     · intro L hL
       cases hL
   have hd : MiniDom N N (2 * N)

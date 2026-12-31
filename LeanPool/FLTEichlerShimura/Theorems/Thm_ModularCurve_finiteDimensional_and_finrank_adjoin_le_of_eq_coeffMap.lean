@@ -116,7 +116,7 @@ theorem coeffMap_mem {x : LaurentSeries K₀} (hx : x ∈ qExpFunctionFieldC K�
   exact hle hx
 
 def iota : qExpFunctionFieldC K₀ Γ →+* qExpFunctionFieldC K Γ where
-  toFun y := ⟨coeffMap φ y, coeffMap_mem φ Γ y.2⟩
+  toFun y := ⟨coeffMap φ y, coeffMap_mem φ Γ y.property⟩
   map_one' := Subtype.ext (map_one _)
   map_mul' _ _ := Subtype.ext (map_mul _ _ _)
   map_zero' := Subtype.ext (map_zero _)
@@ -248,7 +248,7 @@ theorem linearIndependent_iota {ι : Type*} [Finite ι] (v : ι → E₀)
     :=
     by
     intro i
-    exact (IntermediateField.mem_adjoin_simple_iff (F := K) (α := x) (c i : E)).mp (c i).2
+    exact (IntermediateField.mem_adjoin_simple_iff (F := K) (α := x) (c i : E)).mp (c i).property
   choose r s hrs using hrep
   let s' : ι → K[X] := fun i => if Polynomial.aeval (x : E) (s i) = 0 then 1 else s i
   have hs' : ∀ i, Polynomial.aeval (x : E) (s' i) ≠ 0 := by

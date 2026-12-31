@@ -188,7 +188,7 @@ omit [ChartedSpace (ComplexModel n) M] [IsComplexManifold n M] in
 theorem measurableSet_inter_preimage {A : Opens (ComplexModel n)} {f : ComplexModel n → M}
     (hf : ContinuousOn f A) {s : Set M} (hs : MeasurableSet s) :
     MeasurableSet ((A : Set (ComplexModel n)) ∩ f ⁻¹' s) := by
-  have hemb := MeasurableEmbedding.subtype_coe A.isOpen.measurableSet
+  have hemb := MeasurableEmbedding.subtypeVal A.isOpen.measurableSet
   have hmeas : Measurable ((A : Set (ComplexModel n)).domRestrict f) :=
     (continuousOn_iff_continuous_domRestrict.mp hf).measurable
   have h := hemb.measurableSet_image.2 (hmeas hs)

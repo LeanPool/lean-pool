@@ -55,14 +55,14 @@ private noncomputable def canonical_phi43_rep
     {κ : Phi43.Kappa}
     (Z : Model (phi43RegularityStructure κ) parabolicSemigroup)
     (x y : ParabolicSpace) : Phi43.G :=
-  Classical.choose (Z.gamma x y).2
+  Classical.choose (Z.gamma x y).property
 
 private theorem canonical_phi43_rep_spec
     {κ : Phi43.Kappa}
     (Z : Model (phi43RegularityStructure κ) parabolicSemigroup)
     (x y : ParabolicSpace) :
     Phi43.phi43StructureGroupElement (canonical_phi43_rep Z x y) = ↑(Z.gamma x y) := by
-  exact Classical.choose_spec (Z.gamma x y).2
+  exact Classical.choose_spec (Z.gamma x y).property
 
 private theorem canonicalModels_relevant_parameters
     (N : ℕ) (κ : Phi43.Kappa)
@@ -180,7 +180,7 @@ theorem canonicalModels_agree_below_gamma_of_weighted_growth
       .psiCube (by simp) x
     rw [phi43AbstractIntegration_source_single .psiCube (by simp)] at h
     exact h
-  have hk : κ.1 < (1 : ℝ) / 16 := by simpa [kappa₀] using kappa_lt_kappa₀ κ
+  have hk : κ.val < (1 : ℝ) / 16 := by simpa [kappa₀] using kappa_lt_kappa₀ κ
   have hpsiX (i : Fin 3) (x : ParabolicSpace) :
       Z.pi x (Pi.single (.psiX i) 1) = Z'.pi x (Pi.single (.psiX i) 1) := by
     apply model_pi_eq_of_weighted_common_action κ ρ p B B' Z Z' hρ hPi hPi'

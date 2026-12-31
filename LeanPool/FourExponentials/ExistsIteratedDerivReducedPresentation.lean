@@ -176,7 +176,7 @@ theorem reduce_presentation (x₁ x₂ y₁ y₂ ω ω₁ : ℂ) (Q : Polynomial
   · -- the length: `C₀^(deg Q + c₄ Z') c₄^(c₄ X') Y'^(c₄ Z) ≤ c^(c X') Y'^(c Z)`
     obtain ⟨hsx, hsy⟩ := monomial_mul_degrees (P i
         j k) μ ν (hPx i j k) (hPy i j k)
-    have hν : (ν : ℕ) + c₄ * Z' ≤ Q.natDegree + c₄ * Z' := by have := ν.2; omega
+    have hν : (ν : ℕ) + c₄ * Z' ≤ Q.natDegree + c₄ * Z' := by have := ν.isLt; omega
     have hmul := Transcendence.length_mul_le
       (C (X ^ (μ : ℕ)) * X ^ (ν : ℕ)) (P i j k)
     rw [length_monomial, one_mul] at hmul
@@ -202,8 +202,8 @@ theorem reduce_presentation (x₁ x₂ y₁ y₂ ω ω₁ : ℂ) (Q : Polynomial
       (C (X ^ (μ : ℕ)) * X ^ (ν : ℕ)) (P i j k)
     rw [length_monomial, one_mul] at hmul
     refine ((h3 _ _ _ _ (hmul.trans (hPl i j k)) hsx hsy).2 r).trans ?_
-    have hμ : (μ : ℕ) ≤ M := μ.2.le
-    have hν : (ν : ℕ) ≤ Q.natDegree := ν.2.le
+    have hμ : (μ : ℕ) ≤ M := μ.isLt.le
+    have hν : (ν : ℕ) ≤ Q.natDegree := ν.isLt.le
     have h1 : C₀ * ((ν : ℕ) + c₄ * Z') ≤ C₀ * Q.natDegree * Z' + C₀ * c₄ * Z' := by
       have e1 : C₀ * (ν : ℕ) ≤ C₀ * Q.natDegree * Z' :=
         (Nat.mul_le_mul_left C₀ hν).trans (Nat.le_mul_of_pos_right _ hZ'1)

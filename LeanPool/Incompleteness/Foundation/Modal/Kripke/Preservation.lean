@@ -231,7 +231,7 @@ section «lp_section_4»
 def _root_.LO.Modal.Kripke.Frame.PointGenerated (F : Kripke.Frame) (r : F.World) :
     Kripke.RootedFrame where
   World := { w | w = r ∨ r ≺ w }
-  Rel x y := x.1 ≺ y.1
+  Rel x y := x.val ≺ y.val
   world_nonempty := ⟨r, by tauto⟩
   root := ⟨r, by tauto⟩
   root_rooted := by
@@ -250,7 +250,7 @@ lemma rel_transitive (F_trans : IsTrans F.World F.Rel) : IsTrans (F↾r).World (
   exact ⟨fun _ _ _ hxy hyz => F_trans.trans _ _ _ hxy hyz⟩
 
 lemma rel_irreflexive (F_irrefl : Std.Irrefl F.Rel) : Std.Irrefl (F↾r).Rel :=
-  ⟨fun x h => F_irrefl.irrefl x.1 h⟩
+  ⟨fun x h => F_irrefl.irrefl x.val h⟩
 
 lemma rel_universal (F_refl : Std.Refl F.Rel) (F_eucl : Euclidean F.Rel) : Universal (F↾r).Rel := by
   have F_symm := symm_of_refl_eucl F_refl.refl F_eucl;
@@ -284,7 +284,7 @@ def _root_.LO.Modal.Kripke.Model.PointGenerated (M : Kripke.Model) (r : M.World)
   letI rF := M.toFrame↾r;
   {
     toFrame := rF.toFrame
-    Val := fun w a => M.Val w.1 a
+    Val := fun w a => M.Val w.val a
     root := rF |>.root
     root_rooted := rF.root_rooted
   }
@@ -298,13 +298,13 @@ variable {M : Kripke.Model}
 
 /-- Imported declaration from the Incompleteness formalization. -/
 def bisimulationOfTrans (M_trans : IsTrans M.World M.Rel) (r : M.World) : (M↾r).toModel ⇄ M where
-  toRel x y := x.1 = y
+  toRel x y := x.val = y
   atomic := by
     rintro x y a rfl;
     simp [Model.PointGenerated];
   forth := by
     rintro x₁ y₁ x₂ rfl Rx₂y₁;
-    exact ⟨y₁.1, by simp, Rx₂y₁⟩;
+    exact ⟨y₁.val, by simp, Rx₂y₁⟩;
   back := by
     rintro ⟨x₁, (rfl | hx₁)⟩ x₂ y₂ rfl Rx₂y₂;
     · exact ⟨⟨y₂, by right; exact Rx₂y₂⟩, by simp, Rx₂y₂⟩;

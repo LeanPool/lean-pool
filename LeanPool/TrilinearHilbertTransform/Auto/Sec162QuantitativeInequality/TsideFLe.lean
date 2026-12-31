@@ -698,7 +698,7 @@ theorem leaf_final_hME :
   have! hprod : 4 * (((Mp * V : ℕ) : ℝ) * R) * Ee ≤
       (288 * Real.exp (4 * (k : ℝ) ^ cc) * Real.sqrt δ * R) ^ 2 := by
     have! hE4 : Real.exp (4 * (k : ℝ) ^ cc) = E1 ^ 4 := by
-      rw [hE1, ← Real.exp_nat_mul]; norm_num
+      rw [hE1, ← Real.exp_natCast_mul]; norm_num
     have! hsδ : Real.sqrt δ ^ 2 = δ := Real.sq_sqrt hδ.le
     rw [hE4, mul_pow, mul_pow, mul_pow, hsδ]
     set! m := (((Mp * V : ℕ) : ℝ)) with hm
@@ -854,7 +854,7 @@ theorem leaf_final_hQeMV :
   have! hcb2 : 2 * (cb + 2) ≤ 2 * E1 := by linarith only [hcbE, hE14, hcbexp, hE1]
   have! hBG : 1 ≤ B ^ 6 * G := one_le_mul_of_one_le_of_one_le (one_le_pow₀ hBB1) hG1
   have! hE3 : Real.exp (3 * (k : ℝ) ^ cc) = E1 ^ 3 := by
-    rw [hE1, ← Real.exp_nat_mul]; norm_num
+    rw [hE1, ← Real.exp_natCast_mul]; norm_num
   have! hA2 : S.Dstar⁻¹ * MV * (16 * fourErrC κ 3 + 324 * threeErrC κ 3 1 *
       (2 * (cb + 2) + Real.sqrt TT)) ≤ 5 * (16 * fourErrC κ 3 + 648 * threeErrC κ 3 1 +
         324 * threeErrC κ 3 1 * Real.sqrt cT) * Real.exp (3 * (k : ℝ) ^ cc) * B ^ 6 * G *

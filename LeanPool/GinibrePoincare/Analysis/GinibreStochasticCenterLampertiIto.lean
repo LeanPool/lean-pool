@@ -69,8 +69,8 @@ theorem ginibreBrownianMaximalProcess_local_center_Lamperti_identity
       (ginibreBrownianHamiltonianStoppedProcess n α z B R T t ω) ≤ C) :
     let X := ginibreBrownianHamiltonianStoppedProcess n α z B R T
     let θ := fun ω => min (ginibreBrownianHamiltonianBoundedStop n α z B R T ω)
-      (hittingBtwn (fun s ω => C-ginibreCenterSquared n (X s ω))
-        {x : ℝ | C-2*δ ≤ ‖x‖} 0 T ω)
+      (Function.hittingBtwn (fun s => C-ginibreCenterSquared n (X s ω))
+        {x : ℝ | C-2*δ ≤ ‖x‖} 0 T)
     ∀ᵐ ω ∂P, ∀ t ≤ θ ω,
       (ginibreSquareRootCenter n) (X t ω)-(ginibreSquareRootCenter n) z =
         Real.sqrt (2*(α : ℝ)/(n : ℝ))*β t ω+
@@ -80,8 +80,8 @@ theorem ginibreBrownianMaximalProcess_local_center_Lamperti_identity
   let X := ginibreBrownianHamiltonianStoppedProcess n α z B R T
   let c := Real.sqrt (2*(α : ℝ)/(n : ℝ))
   let θ := fun ω => min (ginibreBrownianHamiltonianBoundedStop n α z B R T ω)
-    (hittingBtwn (fun s ω => C-ginibreCenterSquared n (X s ω))
-      {x : ℝ | C-2*δ ≤ ‖x‖} 0 T ω)
+    (Function.hittingBtwn (fun s => C-ginibreCenterSquared n (X s ω))
+      {x : ℝ | C-2*δ ≤ ‖x‖} 0 T)
   have hθσ (ω : Ω) : θ ω ≤ ginibreBrownianHamiltonianBoundedStop n α z B R T ω := min_le_left _ _
   have hlow (ω : Ω) (t : ℝ≥0) (ht : t ≤ θ ω) : δ < ginibreCenterSquared n (X t ω) := by
     have hh := ginibreCenterSquared_ge_until_small_hitting X C (2*δ) T t ω hBound

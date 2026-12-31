@@ -290,9 +290,9 @@ theorem supportArchimedeanClasses_coeff_zero_convexQuotientSplitRingEquiv_finite
     (ArchimedeanClass.mk ''
       ((convexQuotientSplitRingEquiv
         (FiniteArchimedeanClass.tailSubmodule K
-          {c : FiniteArchimedeanClass G | c.1 ∈ T₀})
+          {c : FiniteArchimedeanClass G | c.val ∈ T₀})
         x).coeff 0).support).Finite := by
-  let T : Set (FiniteArchimedeanClass G) := {c | c.1 ∈ T₀}
+  let T : Set (FiniteArchimedeanClass G) := {c | c.val ∈ T₀}
   let P := FiniteArchimedeanClass.tailSubmodule K T
   let inner := (convexQuotientSplitRingEquiv P x).coeff 0
   let inc : P →+o G :=
@@ -313,7 +313,7 @@ theorem supportArchimedeanClasses_coeff_zero_convexQuotientSplitRingEquiv_finite
       simpa only [submoduleOrderEmbedding_apply] using hpne
     rcases hxclasses ⟨p, hpx, rfl⟩ with hpT₀ | hpT₁
     · obtain ⟨a, haT₀, hpa⟩ := hT₀gt _ hpT₀
-      have hpP : (p : G) ∈ P := p.2
+      have hpP : (p : G) ∈ P := p.property
       have ha0 : a ≠ ⊤ := fun ha ↦ by
         obtain ⟨b, -, hab⟩ := hT₀gt a haT₀
         exact (not_lt_of_ge le_top) (ha ▸ hab)
@@ -432,7 +432,7 @@ theorem boundedOuterCoefficientInclusion_coeff
     (x : CardSuppLTField (G := G ⧸ P)
       (R := CardSuppLTField (G := P) (R := R) (κ := κ)) (κ := κ))
     (q : G ⧸ P) :
-    (boundedOuterCoefficientInclusion P x).coeff q = (x.1.coeff q : R⟦P⟧) := by
+    (boundedOuterCoefficientInclusion P x).coeff q = (x.val.coeff q : R⟦P⟧) := by
   change
     (coefficientMapRingHom
       ((cardSuppLTSubfield P R κ).subtype :
@@ -460,7 +460,7 @@ def boundedConvexQuotientSplit (P : Submodule K G) [P.toAddSubgroup.IsConvex]
     CardSuppLTField (G := G ⧸ P)
       (R := CardSuppLTField (G := P) (R := R) (κ := κ)) (κ := κ) := by
   let y := convexQuotientSplitRingEquiv P (x : R⟦G⟧)
-  have hy := cardSupp_convexQuotientSplitRingEquiv_lt P (x : R⟦G⟧) x.2
+  have hy := cardSupp_convexQuotientSplitRingEquiv_lt P (x : R⟦G⟧) x.property
   let f : G ⧸ P → CardSuppLTField (G := P) (R := R) (κ := κ) :=
     fun q ↦ ⟨y.coeff q, hy.2 q⟩
   let z : (CardSuppLTField (G := P) (R := R) (κ := κ))⟦G ⧸ P⟧ :=
@@ -534,10 +534,10 @@ def boundedConvexQuotientUnsplit (P : Submodule K G) [P.toAddSubgroup.IsConvex]
           (x : (CardSuppLTField (G := P) (R := R) (κ := κ))⟦G ⧸ P⟧).support :=
         support_coefficientMapRingHom _ Subtype.val_injective _
       rw [HahnSeries.cardSupp_congr hsupport]
-      exact x.2
+      exact x.property
     · intro q
       rw [boundedOuterCoefficientInclusion_coeff]
-      exact (x.1.coeff q).2⟩
+      exact (x.val.coeff q).property⟩
 
 /-- Cardinal-bounded Hahn series split as bounded outer Hahn series with bounded inner Hahn
 coefficients along a convex subspace. -/
@@ -590,7 +590,7 @@ the convex subspace. -/
 theorem coe_coeff_zero_boundedConvexQuotientSplit
     (P : Submodule K G) [P.toAddSubgroup.IsConvex]
     (x : CardSuppLTField (G := G) (R := R) (κ := κ)) :
-    (((boundedConvexQuotientSplit P x).1.coeff 0 :
+    (((boundedConvexQuotientSplit P x).val.coeff 0 :
       CardSuppLTField (G := P) (R := R) (κ := κ)) : R⟦P⟧) =
       HahnSeries.restrictDomain (submoduleOrderEmbedding P) (x : R⟦G⟧) := by
   have h := congrArg (fun z : (R⟦P⟧)⟦G ⧸ P⟧ ↦ z.coeff 0)
@@ -624,7 +624,7 @@ theorem mem_cardSuppLTTruncationIntegerPart_boundedConvexQuotientSplitRingEquiv_
           cardSuppLTTruncationIntegerPart (G := P) (R := R) (κ := κ) Z
   rw [mem_cardSuppLTTruncationIntegerPart, boundedConvexQuotientSplitRingEquiv_apply]
   let y := boundedConvexQuotientSplit P x
-  have hcoeff (q : G ⧸ P) : ((y.1.coeff q :
+  have hcoeff (q : G ⧸ P) : ((y.val.coeff q :
       CardSuppLTField (G := P) (R := R) (κ := κ)) : R⟦P⟧) =
       (convexQuotientSplitRingEquiv P (x : R⟦G⟧)).coeff q := by
     have h := congrArg (fun z : (R⟦P⟧)⟦G ⧸ P⟧ ↦ z.coeff q)
@@ -654,12 +654,12 @@ theorem mem_cardSuppLTTruncationIntegerPart_boundedConvexQuotientSplitRingEquiv_
           Set.Iic 0 ∧
         (((boundedConvexQuotientSplit P x :
           CardSuppLTField (G := G ⧸ P)
-            (R := CardSuppLTField (G := P) (R := R) (κ := κ)) (κ := κ)).1.coeff 0 :
+            (R := CardSuppLTField (G := P) (R := R) (κ := κ)) (κ := κ)).val.coeff 0 :
               CardSuppLTField (G := P) (R := R) (κ := κ)) : R⟦P⟧).support ⊆
             Set.Iic 0 ∧
           (((boundedConvexQuotientSplit P x :
             CardSuppLTField (G := G ⧸ P)
-              (R := CardSuppLTField (G := P) (R := R) (κ := κ)) (κ := κ)).1.coeff 0 :
+              (R := CardSuppLTField (G := P) (R := R) (κ := κ)) (κ := κ)).val.coeff 0 :
                 CardSuppLTField (G := P) (R := R) (κ := κ)) : R⟦P⟧).coeff 0 ∈ Z
   rw [hsupport, hcoeff 0]
   change
@@ -697,7 +697,7 @@ theorem coe_cardSuppLTTruncationIntegerPartConvexQuotientSplitRingEquiv
           CardSuppLTField (G := G ⧸ P)
             (R := CardSuppLTField (G := P) (R := R) (κ := κ)) (κ := κ)) :
               (CardSuppLTField (G := P) (R := R) (κ := κ))⟦G ⧸ P⟧) =
-      (boundedConvexQuotientSplit P x.1 :
+      (boundedConvexQuotientSplit P x.val :
         (CardSuppLTField (G := P) (R := R) (κ := κ))⟦G ⧸ P⟧) :=
   (rfl)
 
@@ -710,7 +710,7 @@ theorem support_cardSuppLTTruncationIntegerPartConvexQuotientSplitRingEquiv
       (CardSuppLTField (G := P) (R := R) (κ := κ))⟦G ⧸ P⟧).support) =
       (convexQuotientSplitRingEquiv P (x : R⟦G⟧)).support := by
   rw [coe_cardSuppLTTruncationIntegerPartConvexQuotientSplitRingEquiv]
-  exact support_boundedConvexQuotientSplit P x.1
+  exact support_boundedConvexQuotientSplit P x.val
 
 end Bounded
 

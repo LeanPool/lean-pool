@@ -207,53 +207,41 @@ selected before the law.  All hypotheses except the three caps (`hcaps`) are
 either hcore data, grid/window geometry, or the two smallness clauses; the
 caps are the exact remaining analytic obligations of the small-contrast
 iteration. -/
-theorem exists_hatted_one_step_of_profile_caps (d : ℕ) [NeZero d] :
-    ∃ Cpre : ℝ, 1 ≤ Cpre ∧
+theorem exists_hatted_one_step_of_profile_caps (d : ℕ) [NeZero d] : ∃ Cpre : ℝ, 1 ≤ Cpre ∧
       ∀ {P : Measure (CoeffSpace d)} [IsProbabilityMeasure P],
       ∀ (_hstat : HCPoly.Frozen.IsStationaryLaw P),
-      ∀ {gdag : ℝ} {Edag : BlockMat d} {Psidag : ℝ → ℝ} {Kdag : ℝ}
-        {Sdag : CoeffSpace d → ℝ},
-      ∀ (_hdag : HCPoly.Frozen.CoarseEllipticityDagger
-          P gdag Edag Psidag Kdag Sdag),
+      ∀ {gdag : ℝ} {Edag : BlockMat d} {Psidag : ℝ → ℝ} {Kdag : ℝ} {Sdag : CoeffSpace d → ℝ},
+      ∀ (_hdag : HCPoly.Frozen.CoarseEllipticityDagger P gdag Edag Psidag Kdag Sdag),
       ∀ {l : ℤ} {m0 q : Mat d},
-      ∀ (_hm0 : m0.PosDef) (_hqeq : q = roundedGrid l m0)
-        (hgrid : IsRoundedGrid l q),
+      ∀ (_hm0 : m0.PosDef) (_hqeq : q = roundedGrid l m0) (hgrid : IsRoundedGrid l q),
       ∀ {s t : ℤ},
       ∀ (_hls : l ≤ s) (H : ℕ) (_ht : t = s + (H : ℤ)),
       ∀ (_hblocks : ∀ k : ℤ, l ≤ k → k ≤ t →
         HasFiniteAdaptedMean P q k ∧ BlockPosDef (adaptedMean P q k)),
       ∀ {S SStar K : Mat d},
       ∀ (_hS : S.PosDef) (_hStar : SStar.PosDef),
-      ∀ (_hform : toFullBlockMat (adaptedMean P q t) =
-        schurBlock S SStar K),
+      ∀ (_hform : toFullBlockMat (adaptedMean P q t) = schurBlock S SStar K),
       ∀ (_hsmall : 6 * (blockContrast (adaptedMean P q t) - 1) ≤ 1),
-      ∀ (_hdrop : (d : ℝ) *
-        (adaptedHattedContrast P q s - adaptedHattedContrast P q t) ≤ 1),
+      ∀ (_hdrop : (d : ℝ) * (adaptedHattedContrast P q s - adaptedHattedContrast P q t) ≤ 1),
       ∀ {eta L W Z : ℝ},
       ∀ (_heta : 0 < eta) (_hL : 0 ≤ L) (_hW : 0 ≤ W),
-      ∀ (_habsorb :
-        Cpre * eta + (3 / 2 : ℝ) * Cpre * (3 : ℝ) ^ (-(H : ℝ)) ≤ 1 / 2),
+      ∀ (_habsorb : Cpre * eta + (3 / 2 : ℝ) * Cpre * (3 : ℝ) ^ (-(H : ℝ)) ≤ 1 / 2),
       ∀ (_hcaps : ∀ e : Vec d, e ⬝ᵥ e = 1 →
         let h0 := Response.responseSkew K
         let hh0 := Response.is_skew_mat_response_skew K
         let p := Response.centeredResponseLoadP S SStar K e
         let r := Response.centeredResponseLoadQ S SStar K e
         let hq := Recurrence.posDef_of_isRoundedGrid hgrid
-        let Xm := Response.profilePrimalCenter P hq t
-          (fun a ↦ a.subSkew h0 hh0) p r
-        let Xp := Response.profileAdjointCenter P hq t
-          (fun a ↦ a.subSkew h0 hh0) p r
-        Response.profilePrimalHattedEarlierRow P q h0 s Xm.1 Xm.2 ≤
-            ENNReal.ofReal L ∧
-          Response.profileAdjointHattedEarlierRow P q h0 s Xp.1 Xp.2 ≤
-            ENNReal.ofReal L ∧
+        let Xm := Response.profilePrimalCenter P hq t (fun a ↦ a.subSkew h0 hh0) p r
+        let Xp := Response.profileAdjointCenter P hq t (fun a ↦ a.subSkew h0 hh0) p r
+        Response.profilePrimalHattedEarlierRow P q h0 s Xm.1 Xm.2 ≤ ENNReal.ofReal L ∧
+          Response.profileAdjointHattedEarlierRow P q h0 s Xp.1 Xp.2 ≤ ENNReal.ofReal L ∧
           Response.profilePrimalWeakQuantity P m0 hq t
               (fun a ↦ a.subSkew h0 hh0) p r ≤ ENNReal.ofReal W ∧
           Response.profileAdjointWeakQuantity P m0 hq t
               (fun a ↦ a.subSkew h0 hh0) p r ≤ ENNReal.ofReal W ∧
           (1 / 2 : ℝ) *
-              |vecDot
-                (fun i ↦ ∫ a, averageGradient (Response.adaptedDomain hq t)
+              |vecDot (fun i ↦ ∫ a, averageGradient (Response.adaptedDomain hq t)
                   ((a.subSkew h0 hh0).coeffOn (Response.adaptedDomain hq t))
                   (Response.centeredResponseOptimizer (Response.adaptedDomain hq t)
                     (a.subSkew h0 hh0) p r) i ∂P)
@@ -262,22 +250,16 @@ theorem exists_hatted_one_step_of_profile_caps (d : ℕ) [NeZero d] :
                   (Response.centeredResponseOptimizer (Response.adaptedDomain hq t)
                     (a.subSkew h0 hh0) p r) i ∂P)| ≤ Z ∧
           (1 / 2 : ℝ) *
-              |vecDot
-                (fun i ↦ ∫ a, averageGradient (Response.adaptedDomain hq t)
-                  ((a.subSkew h0 hh0).transpose.coeffOn
-                    (Response.adaptedDomain hq t))
+              |vecDot (fun i ↦ ∫ a, averageGradient (Response.adaptedDomain hq t)
+                  ((a.subSkew h0 hh0).transpose.coeffOn (Response.adaptedDomain hq t))
                   (Response.centeredAdjointOptimizer (Response.adaptedDomain hq t)
                     (a.subSkew h0 hh0) p r) i ∂P)
                 (fun i ↦ ∫ a, averageFlux (Response.adaptedDomain hq t)
-                  ((a.subSkew h0 hh0).transpose.coeffOn
-                    (Response.adaptedDomain hq t))
+                  ((a.subSkew h0 hh0).transpose.coeffOn (Response.adaptedDomain hq t))
                   (Response.centeredAdjointOptimizer (Response.adaptedDomain hq t)
                     (a.subSkew h0 hh0) p r) i ∂P)| ≤ Z),
-      adaptedHattedContrast P q t - 1 ≤
-        4 * Cpre * ((3 / 2 + 1 / (4 * eta)) *
-            (16 * (d : ℝ) *
-              (adaptedHattedContrast P q s -
-                adaptedHattedContrast P q t)) + L + W) + 2 * Z := by
+      adaptedHattedContrast P q t - 1 ≤ 4 * Cpre * ((3 / 2 + 1 / (4 * eta)) * (16 * (d : ℝ) *
+              (adaptedHattedContrast P q s - adaptedHattedContrast P q t)) + L + W) + 2 * Z := by
   classical
   obtain ⟨Cpre, hCpre, hfamilies⟩ :=
     Response.FixedGrid.exists_pre_young_response_families_of_dagger_fixed_grid d
@@ -298,8 +280,7 @@ theorem exists_hatted_one_step_of_profile_caps (d : ℕ) [NeZero d] :
   let loadQ : Vec d → Vec d := Response.centeredResponseLoadQ S SStar K
   let sample : CoeffSpace d → CoeffSpace d := fun a ↦ a.subSkew h0 hh0
   let expo : ℝ := (3 : ℝ) ^ (-(H : ℝ))
-  let drop : ℝ :=
-    adaptedHattedContrast P q s - adaptedHattedContrast P q t
+  let drop : ℝ := adaptedHattedContrast P q s - adaptedHattedContrast P q t
   let D : ℝ := 16 * (d : ℝ) * drop
   -- the eight carrier functions of the reabsorbed compact estimate
   let tauMinus : Vec d → ℝ := fun e ↦
@@ -308,20 +289,14 @@ theorem exists_hatted_one_step_of_profile_caps (d : ℕ) [NeZero d] :
     Response.profileAdjointResponseDefect P hq h0 hh0 s t (loadP e) (loadQ e)
   let EJMinus : Vec d → ℝ := fun e ↦
     ∫ a, responseJ U ((sample a).coeffOn U) (loadP e) (loadQ e) ∂P
-  let EJPlus : Vec d → ℝ := fun e ↦
-    ∫ a, responseJ U ((sample a).transpose.coeffOn U)
+  let EJPlus : Vec d → ℝ := fun e ↦ ∫ a, responseJ U ((sample a).transpose.coeffOn U)
       (loadP e) (loadQ e) ∂P
-  let centerMinus : Vec d → ℝ := fun e ↦
-    (1 / 2 : ℝ) *
-      |vecDot
-        (fun i ↦ ∫ a, averageGradient U ((sample a).coeffOn U)
-          (Response.centeredResponseOptimizer U (sample a) (loadP e) (loadQ e))
-            i ∂P)
+  let centerMinus : Vec d → ℝ := fun e ↦ (1 / 2 : ℝ) *
+      |vecDot (fun i ↦ ∫ a, averageGradient U ((sample a).coeffOn U)
+          (Response.centeredResponseOptimizer U (sample a) (loadP e) (loadQ e)) i ∂P)
         (fun i ↦ ∫ a, averageFlux U ((sample a).coeffOn U)
-          (Response.centeredResponseOptimizer U (sample a) (loadP e) (loadQ e))
-            i ∂P)|
-  let centerPlus : Vec d → ℝ := fun e ↦
-    (1 / 2 : ℝ) *
+          (Response.centeredResponseOptimizer U (sample a) (loadP e) (loadQ e)) i ∂P)|
+  let centerPlus : Vec d → ℝ := fun e ↦ (1 / 2 : ℝ) *
       |vecDot
         (fun i ↦ ∫ a, averageGradient U ((sample a).transpose.coeffOn U)
           (Response.centeredAdjointOptimizer U (sample a) (loadP e) (loadQ e))
@@ -383,9 +358,7 @@ theorem exists_hatted_one_step_of_profile_caps (d : ℕ) [NeZero d] :
     exact calibratedProfileDefects_le_of_smallDrop hstat hgrid hls hst
       hints hintt hS hStar hform hsmall hdrop e he
   -- the energy identities at the calibrated loads
-  obtain ⟨henergyMinus, henergyPlus⟩ :=
-    calibrated_response_energy_bounds
-      d hintt hq hh0
+  obtain ⟨henergyMinus, henergyPlus⟩ := calibrated_response_energy_bounds d hintt hq hh0
   have hupper := centered_response_sup_le_of_reabsorbed_compact_preYoung
     (P := P) U (S := S) (SStar := SStar) (K := K)
     (C := Cpre) (expo := expo) (eta := eta) (D := D) (L := L) (W := W)
@@ -433,9 +406,7 @@ theorem exists_hatted_one_step_of_profile_caps (d : ℕ) [NeZero d] :
     adaptedHattedContrast P q t - 1 ≤ _ := hlower
     _ ≤ 4 * Cpre * ((3 / 2 + 1 / (4 * eta)) * D + L + W) + 2 * Z :=
       hupper
-    _ = 4 * Cpre * ((3 / 2 + 1 / (4 * eta)) *
-          (16 * (d : ℝ) *
-            (adaptedHattedContrast P q s -
+    _ = 4 * Cpre * ((3 / 2 + 1 / (4 * eta)) * (16 * (d : ℝ) * (adaptedHattedContrast P q s -
               adaptedHattedContrast P q t)) + L + W) + 2 * Z := by
       dsimp only [D, drop]
 

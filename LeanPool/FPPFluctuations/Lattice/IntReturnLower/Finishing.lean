@@ -41,14 +41,14 @@ theorem int_return_pin_lower_tail
     (L : {h : ℚ // 0 < h} → ProbabilityMeasure intEpiSpace)
     (Ldisc : ℕ → {h : ℚ // 0 < h} → ProbabilityMeasure intEpiSpace)
     (hmap : ∀ j h, (Ldisc j h : Measure intEpiSpace) =
-      P.map (intNaturalEpi μ (n j) (t j) (hq j) (intDuration h.1 (n j))))
+      P.map (intNaturalEpi μ (n j) (t j) (hq j) (intDuration h.val (n j))))
     (hlim : ∀ h, Tendsto (fun j => Ldisc j h) atTop (𝓝 (L h)))
     (h : {h : ℚ // 0 < h}) (γ v₀ lam r : ℝ)
     (hγ : |γ| ≤ 1) (hlam : 0 < lam) (hr : 0 < r)
     (hs : ∀ᵐ E ∂(L h : Measure intEpiSpace),
       ∀ x y z : ℝ, intEpiReach E x y z → γ * (y - x) ≤ z) :
     Tendsto (fun j =>
-      let N := intDuration h.1 (n j)
+      let N := intDuration h.val (n j)
       let q := scaleR μ (n j) (t j)
       let p := symmSecant μ (t j) (q ^ 2 / n j) + γ / q
       P {ω | ∃ i a : ℤ, (i, a) ∈ intPinBox (n j) N μ (t j) r v₀ ∧

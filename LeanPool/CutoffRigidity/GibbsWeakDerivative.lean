@@ -266,7 +266,7 @@ theorem weighted_cutoff_gibbsLp_memLp
 theorem weighted_cutoff_sq (v cutoff value : ℝ) :
     ((Real.exp (v / 2) * cutoff) * value) ^ 2 = Real.exp v * (cutoff * value) ^ 2 := by
   have hexp : Real.exp (v / 2) ^ 2 = Real.exp v := by
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     congr 1
     ring
   simp only [mul_pow, hexp, mul_assoc]

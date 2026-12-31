@@ -75,9 +75,9 @@ theorem infra_14_2_su_ls_closure (K : AbstractElementaryClass.{u}) {ι : Type} [
   let T : ℕ → Set E := fun k => Nat.rec seed (fun _ T' => next T') k
   have hTsucc : ∀ k, T (k + 1) = next (T k) := fun k => rfl
   have hslice : ∀ (T' : Set E) j, #(slice T' j) ≤ #T' := fun T' j =>
-    mk_le_of_injective (f := fun a : slice T' j => (⟨⟨j, a.1⟩, a.2⟩ : T'))
+    mk_le_of_injective (f := fun a : slice T' j => (⟨⟨j, a.val⟩, a.property⟩ : T'))
       (fun a b hab => by
-        have := congrArg (fun x : T' => x.1) hab
+        have := congrArg (fun x : T' => x.val) hab
         exact Subtype.ext (eq_of_heq (Sigma.mk.inj this).2))
   have hrng : ∀ T' : Set E, #T' ≤ χ → #(rng T') ≤ χ := by
     intro T' hT'
@@ -87,7 +87,7 @@ theorem infra_14_2_su_ls_closure (K : AbstractElementaryClass.{u}) {ι : Type} [
         simp only [Model.card] at this
         exact this.trans ((add_le_add ((hslice T' j).trans hT') hls).trans (add_eq_self hχ).le)
     refine (mk_le_of_surjective (f := fun p : Σ j, Set.range (Hf T' j) =>
-      (⟨⟨p.1, p.2.1⟩, p.2.2⟩ : rng T')) ?_).trans (su_card_sigma (fun j =>
+      (⟨⟨p.1, p.2.val⟩, p.2.property⟩ : rng T')) ?_).trans (su_card_sigma (fun j =>
         Set.range (Hf T' j)) hχ hr)
     rintro ⟨⟨j, a⟩, ha⟩
     exact ⟨⟨j, a, ha⟩, rfl⟩
@@ -100,7 +100,7 @@ theorem infra_14_2_su_ls_closure (K : AbstractElementaryClass.{u}) {ι : Type} [
       refine su_card_union hχ (su_card_union hχ ih (hrng _ ih)) ?_
       refine (mk_biUnion_le _ _).trans ?_
       refine (mul_le_mul' (hrng _ ih) (ciSup_le' fun x => ?_)).trans (mul_eq_self hχ).le
-      exact ((lt_aleph0_iff_set_finite.2 (hR x.1)).le).trans hχ
+      exact ((mk_set_lt_aleph0_iff.2 (hR x.val)).le).trans hχ
   have hmono : ∀ k j, Set.range (Hf (T k) j) ⊆ Set.range (Hf (T (k + 1)) j) := by
     rintro k j _ ⟨y, rfl⟩
     have hmem : (⟨j, Hf (T k) j y⟩ : E) ∈ T (k + 1) := by
@@ -128,7 +128,7 @@ theorem infra_14_2_su_ls_closure (K : AbstractElementaryClass.{u}) {ι : Type} [
       simp only [Model.card]; exact (mk_range_eq _ (i j).injective).symm
     rw [this, hrange j]
     refine (mk_le_of_surjective (f := fun p : Σ k, Set.range (Hf (T k) j) =>
-      (⟨p.2.1, Set.mem_iUnion.2 ⟨p.1, p.2.2⟩⟩ : ↥(⋃ k, Set.range (Hf (T k) j)))) ?_).trans
+      (⟨p.2.val, Set.mem_iUnion.2 ⟨p.1, p.2.property⟩⟩ : ↥(⋃ k, Set.range (Hf (T k) j)))) ?_).trans
       (su_card_sigma_countable (fun k => Set.range (Hf (T k) j)) hχ fun k => ?_)
     · rintro ⟨a, ha⟩
       obtain ⟨k, hk⟩ := Set.mem_iUnion.1 ha

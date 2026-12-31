@@ -653,7 +653,7 @@ private theorem cubeEuclideanWspKernel_convexApproxSmoothField_eq_scaled_average
           (convexApproxKernelMeasure (unitConvexApproxKernel (d := d)))) :
     cubeEuclideanWspKernel s p
         (cubeEuclideanWspConvexApproxSmoothField F x0 r ε) xy =
-      ((1 - ε) ^ (s.1 + (d : ℝ) / p.exponent.toReal)) •
+      ((1 - ε) ^ (s.val + (d : ℝ) / p.exponent.toReal)) •
         diagonalConvexApproxAverage (unitConvexApproxKernel (d := d))
           (cubeEuclideanWspKernel s p F.toField) x0 r ε xy := by
   let ν := convexApproxKernelMeasure (unitConvexApproxKernel (d := d))
@@ -692,7 +692,7 @@ private theorem cubeEuclideanWspKernel_convexApproxSmoothField_eq_scaled_average
     simpa only [Pi.sub_apply] using! (hint i).1.sub (hint i).2
   rw [show cubeEuclideanWspConvexApproxSmoothField F x0 r ε = S by rfl,
     cubeEuclideanWspKernel_apply, hS]
-  change (euclideanDist xy.1 xy.2 ^ (-(s.1 + (d : ℝ) / p.exponent.toReal))) •
+  change (euclideanDist xy.1 xy.2 ^ (-(s.val + (d : ℝ) / p.exponent.toReal))) •
       (HilbertVec.ofVecL d) (∫ z, F.toField
         (convexApproxSample x0 z r ε xy.1) - F.toField
           (convexApproxSample x0 z r ε xy.2) ∂ν) = _
@@ -800,7 +800,7 @@ private theorem ae_cubeEuclideanWspKernel_convexApproxSmoothField_eq_scaled_aver
     cubeEuclideanWspKernel s p
         (cubeEuclideanWspConvexApproxSmoothField F x0 r ε) =ᵐ[
           Gagliardo.gagliardoCubeMeasure Q]
-      ((1 - ε) ^ (s.1 + (d : ℝ) / p.exponent.toReal)) •
+      ((1 - ε) ^ (s.val + (d : ℝ) / p.exponent.toReal)) •
         diagonalConvexApproxAverage (unitConvexApproxKernel (d := d))
           (cubeEuclideanWspKernel s p F.toField) x0 r ε := by
   filter_upwards [ae_mem_openCubeProduct_gagliardoCubeMeasure Q,
@@ -813,13 +813,13 @@ private theorem tendsto_fractional_diagonal_scale_one {d : ℕ}
     (s : FractionalOrder) (p : FiniteLpExponent) :
     Filter.Tendsto
       (fun n : ℕ => (1 - unitConvexApproxScale n) ^
-        (s.1 + (d : ℝ) / p.exponent.toReal))
+        (s.val + (d : ℝ) / p.exponent.toReal))
       Filter.atTop (nhds 1) := by
   have hbase : Filter.Tendsto (fun n : ℕ => 1 - unitConvexApproxScale n)
       Filter.atTop (nhds 1) := by
     simpa using tendsto_const_nhds.sub tendsto_unitConvexApproxScale_zero
   have hpow := (Real.continuousAt_rpow_const 1
-      (s.1 + (d : ℝ) / p.exponent.toReal) (Or.inl one_ne_zero)).tendsto.comp hbase
+      (s.val + (d : ℝ) / p.exponent.toReal) (Or.inl one_ne_zero)).tendsto.comp hbase
   simpa using! hpow
 
 private theorem tendsto_cubeEuclideanWspESeminorm_convexApproxSmoothField_sub_zero
@@ -834,7 +834,7 @@ private theorem tendsto_cubeEuclideanWspESeminorm_convexApproxSmoothField_sub_ze
   let μ := Gagliardo.gagliardoCubeMeasure Q
   let K := cubeEuclideanWspKernel s p F.toField
   let c : ℕ → ℝ := fun n => (1 - unitConvexApproxScale n) ^
-    (s.1 + (d : ℝ) / p.exponent.toReal)
+    (s.val + (d : ℝ) / p.exponent.toReal)
   have haverage : Filter.Tendsto
       (fun n : ℕ => eLpNorm (fun xy => diagonalConvexApproxAverage
         (unitConvexApproxKernel (d := d)) K x0 r (unitConvexApproxScale n) xy - K xy)

@@ -189,10 +189,10 @@ theorem exists_closedCurve_union_path (φ : C(Circle, S)) (z₀ : Circle) {y : S
     (γ : Path (φ z₀) y) :
     ∃ φ' : C(Circle, S), range φ' = range φ ∪ range γ := by
   let p₀ : Path (φ z₀) (φ z₀) :=
-    { toFun := fun t => φ (z₀ * Circle.exp (2 * Real.pi * t.1))
+    { toFun := fun t => φ (z₀ * Circle.exp (2 * Real.pi * t.val))
       continuous_toFun :=
         φ.continuous.comp (continuous_const.mul
-          (Circle.exp.continuous.comp (continuous_const.mul continuous_subtype_val)))
+          (Circle.exp.continuous.comp (continuous_const.mul continuous_subtypeVal)))
       source' := by simp
       target' := by simp [Circle.exp_two_pi] }
   have hran₀ : range p₀ = range φ := by

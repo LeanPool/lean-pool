@@ -61,14 +61,16 @@ theorem infra_12_3_active (K : AbstractElementaryClass.{u}) [CategoricalUnbounde
         X.UniformAt μ → Y.UniformAt μ →
         ∀ h : PrescribedBoundaryIso K X Y, h.IsPointed PX PY →
         ∀ {α : Type u} (occ : α → Σ s : {s : Finset (Fin n) // s ≠ Finset.univ},
-            (X.vertex s.1).carrier),
+            (X.vertex s.val).carrier),
           #α < μ →
           ∀ (σ : Cardinal.{u}) (hσ : #α ≤ σ) (_hσinf : aleph0 ≤ σ)
             (hX : SD.t σ ≤ Model.card (X.vertex Finset.univ))
             (hY : SD.t σ ≤ Model.card (Y.vertex Finset.univ)),
             SD.same hσ (X.inK Finset.univ) (Y.inK Finset.univ) hX hY
               (fun i => X.le (Finset.subset_univ _) (occ i).2)
-              (fun i => Y.le (Finset.subset_univ _) (h.onFace (occ i).1.1 (occ i).1.2 (occ i).2))
+              (fun i =>
+                Y.le (Finset.subset_univ _)
+                  (h.onFace (occ i).1.val (occ i).1.property (occ i).2))
                 := by
   cases hL with
   | nil =>
@@ -80,7 +82,7 @@ theorem infra_12_3_active (K : AbstractElementaryClass.{u}) [CategoricalUnbounde
     obtain ⟨θ, hθ⟩ := infra_12_3_act_lower K D hD hD0 hls0 SD hL₀ hQ hup
     refine ⟨{μ | μ ∈ T ∧ θ ≤ μ}, hT.tail θ,
       fun μ hμ hlift X Y PX PY hX hY h hh α occ hα σ hσ hσinf hXc hYc => ?_⟩
-    · by_cases hu : ∃ i, Fin.last _ ∈ (occ i).1.1
+    · by_cases hu : ∃ i, Fin.last _ ∈ (occ i).1.val
       · exact hTμ μ hμ.1 hlift X Y PX PY hX hY h hh occ hα hu σ hσ hσinf hXc hYc
       · exact hθ μ hμ.2 X Y PX PY hX hY h hh occ (fun i hi => hu ⟨i, hi⟩) σ hσ hσinf hXc hYc
 

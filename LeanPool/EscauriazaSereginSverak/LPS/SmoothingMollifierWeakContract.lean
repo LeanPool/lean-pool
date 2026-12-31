@@ -88,7 +88,7 @@ theorem lps_sobolevNormSq_convolution_weak_le
   have hconvMem : MemLp
       (convolution κ (D α) (ContinuousLinearMap.lsmul ℝ ℝ) volume)
       2 volume := by
-    rw [memLp_iff]
+    rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num)]
     exact hnorm.trans_lt hmem.eLpNorm_lt_top
   rw [lps_wordDeriv_convolution_weak_family hκ hκc hD α hlen]
   exact lps_integral_sq_le_of_eLpNorm_le hconvMem hmem hnorm

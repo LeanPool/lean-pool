@@ -46,70 +46,70 @@ theorem ncard_spokes_le (hrad : PreRad (PaintingOrDrawing.drawing Γ) Γ') (hS :
   classical
   by_cases hemp : Γ'.E = ∅
   · simp [hemp]
-  obtain ⟨s₀, hs₀⟩ := nonempty_iff_ne_empty.mpr hemp
+  obtain ⟨s₀, hs₀⟩ := ne_empty_iff_nonempty.mp hemp
   obtain ⟨y₀, -⟩ := hs₀.1
   have hne : Nonempty S := ⟨y₀⟩
   obtain ⟨γ, hγ⟩ := exists_edgePar (radialUnion hrad)
   let H := radialUnion hrad
-  let Half := Σ y : Γ.V, halfEdges H γ y.1
-  have hspoke : ∀ s : Γ'.E, ∃ p : Half, p.2.1.1 = s.1 := fun s => by
-    obtain ⟨x, φ, h, -⟩ := spoke_half_unique hrad hS s.2 hγ
+  let Half := Σ y : Γ.V, halfEdges H γ y.val
+  have hspoke : ∀ s : Γ'.E, ∃ p : Half, p.2.val.1 = s.val := fun s => by
+    obtain ⟨x, φ, h, -⟩ := spoke_half_unique hrad hS s.property hγ
     exact ⟨⟨x, φ⟩, h⟩
   choose p hp using hspoke
   have hpinj : Function.Injective p := fun s t h => Subtype.ext (by rw [← hp, ← hp, h])
-  have hsec : ∀ y : Γ.V, 2 ≤ Nat.card (halfEdges H γ y.1) →
-      ∃ next ρ P W Q τ, IsSectors H γ y.1 next ρ P W Q τ := fun y h2 =>
+  have hsec : ∀ y : Γ.V, 2 ≤ Nat.card (halfEdges H γ y.val) →
+      ∃ next ρ P W Q τ, IsSectors H γ y.val next ρ P W Q τ := fun y h2 =>
     exists_sectors hS _ hγ
-      (by rw [show H.V = Γ'.V from radialUnion_V hrad]; exact radial_V hrad y.2) h2
-  let succ : ∀ y : Γ.V, halfEdges H γ y.1 → halfEdges H γ y.1 := fun y =>
-    if h : 2 ≤ Nat.card (halfEdges H γ y.1) then (hsec y h).choose else id
-  have hsucc : ∀ y (h : 2 ≤ Nat.card (halfEdges H γ y.1)),
-      ∃ ρ P W Q τ, IsSectors H γ y.1 (succ y) ρ P W Q τ := fun y h => by
+      (by rw [show H.V = Γ'.V from radialUnion_V hrad]; exact radial_V hrad y.property) h2
+  let succ : ∀ y : Γ.V, halfEdges H γ y.val → halfEdges H γ y.val := fun y =>
+    if h : 2 ≤ Nat.card (halfEdges H γ y.val) then (hsec y h).choose else id
+  have hsucc : ∀ y (h : 2 ≤ Nat.card (halfEdges H γ y.val)),
+      ∃ ρ P W Q τ, IsSectors H γ y.val (succ y) ρ P W Q τ := fun y h => by
     simp only [succ, h, dite_true]
     exact (hsec y h).choose_spec
   let Φ : Half → S ⊕ (Set S × Bool) := fun q =>
-    if 2 ≤ Nat.card (halfEdges H γ q.1.1) then Sum.inr (succ q.1 q.2).1 else Sum.inl q.1.1
+    if 2 ≤ Nat.card (halfEdges H γ q.1.val) then Sum.inr (succ q.1 q.2).val else Sum.inl q.1.val
   have hinj : Function.Injective Φ := by
     rintro ⟨y, a⟩ ⟨z, b⟩ hst
-    by_cases hs : 2 ≤ Nat.card (halfEdges H γ y.1) <;> by_cases ht : 2 ≤ Nat.card
-      (halfEdges H γ z.1)
+    by_cases hs : 2 ≤ Nat.card (halfEdges H γ y.val) <;> by_cases ht : 2 ≤ Nat.card
+      (halfEdges H γ z.val)
     · simp only [Φ, hs, ht, ite_true, Sum.inr.injEq] at hst
       have hvx : y = z := by
-        have h₁ := (succ y a).2.2
-        have h₂ := (succ z b).2.2
+        have h₁ := (succ y a).property.2
+        have h₂ := (succ z b).property.2
         rw [hst] at h₁
         exact Subtype.ext (h₁.symm.trans h₂)
       subst hvx
       obtain ⟨ρ, P, W, Q, τ, hc⟩ := hsucc y hs
       have := hc.corners.inj (Subtype.ext hst)
       rw [this]
-    · have h₁ : Φ ⟨y, a⟩ = Sum.inr (succ y a).1 := ite_eq_left_iff.mpr fun h => absurd hs h
-      have h₂ : Φ ⟨z, b⟩ = Sum.inl z.1 := ite_eq_right_iff.mpr fun h => absurd h ht
+    · have h₁ : Φ ⟨y, a⟩ = Sum.inr (succ y a).val := ite_eq_left_iff.mpr fun h => absurd hs h
+      have h₂ : Φ ⟨z, b⟩ = Sum.inl z.val := ite_eq_right_iff.mpr fun h => absurd h ht
       rw [h₁, h₂] at hst
       cases hst
-    · have h₁ : Φ ⟨y, a⟩ = Sum.inl y.1 := ite_eq_right_iff.mpr fun h => absurd h hs
-      have h₂ : Φ ⟨z, b⟩ = Sum.inr (succ z b).1 := ite_eq_left_iff.mpr fun h => absurd ht h
+    · have h₁ : Φ ⟨y, a⟩ = Sum.inl y.val := ite_eq_right_iff.mpr fun h => absurd h hs
+      have h₂ : Φ ⟨z, b⟩ = Sum.inr (succ z b).val := ite_eq_left_iff.mpr fun h => absurd ht h
       rw [h₁, h₂] at hst
       cases hst
     · simp only [Φ, hs, ht, ite_false, Sum.inl.injEq] at hst
       have hvx : y = z := Subtype.ext hst
       subst hvx
-      have hfin : Finite (halfEdges H γ y.1) := finite_halfEdges H γ y.1
-      have : Subsingleton (halfEdges H γ y.1) := by
+      have hfin : Finite (halfEdges H γ y.val) := finite_halfEdges H γ y.val
+      have : Subsingleton (halfEdges H γ y.val) := by
         rw [← Finite.card_le_one_iff_subsingleton]
         omega
       rw [Subsingleton.elim a b]
   let T : Set (S ⊕ (Set S × Bool)) := Sum.inl '' Γ.V ∪ Sum.inr '' (Γ.E ×ˢ univ)
   have hmaps : ∀ s, Φ (p s) ∈ T := by
     intro s
-    by_cases h : 2 ≤ Nat.card (halfEdges H γ (p s).1.1)
+    by_cases h : 2 ≤ Nat.card (halfEdges H γ (p s).1.val)
     · simp only [Φ, h, ite_true]
-      refine Or.inr ⟨(succ (p s).1 (p s).2).1, ⟨?_, mem_univ _⟩, rfl⟩
+      refine Or.inr ⟨(succ (p s).1 (p s).2).val, ⟨?_, mem_univ _⟩, rfl⟩
       obtain ⟨ρ, P, W, Q, τ, hc⟩ := hsucc _ h
       refine (edge_cases hrad (succ (p s).1 (p s).2)).resolve_right fun h' => ?_
-      exact corner_has_edge hrad hS hγ (p s).1.2 hc (p s).2 (by rw [hp]; exact s.2) h'
+      exact corner_has_edge hrad hS hγ (p s).1.property hc (p s).2 (by rw [hp]; exact s.property) h'
     · simp only [Φ, h, ite_false]
-      exact Or.inl ⟨_, (p s).1.2, rfl⟩
+      exact Or.inl ⟨_, (p s).1.property, rfl⟩
   have hVf : Γ.V.Finite := Γ.finite_V
   have hEf : Γ.E.Finite := Γ.finite_edges
   have hEf' : Γ'.E.Finite := Γ'.finite_edges
@@ -161,7 +161,7 @@ theorem exists_spoke_bound_painting (hT : (PaintingOrDrawing.painting Γ).IsTwoC
     · have hU : IsClosed Γ.U := Cell.isClosed_U Γ fun r hr => (hP' r hr).1
       have hd := Cell.isClosedDisc_closure he
       obtain ⟨a, ha⟩ : (discBd (closure e)).Nonempty :=
-        hd.isOArc_discBd.elim fun f => ⟨(f (Classical.arbitrary _)).1, (f _).2⟩
+        hd.isOArc_discBd.elim fun f => ⟨(f (Classical.arbitrary _)).val, (f _).property⟩
       have hcl : closure e ⊆ Γ.U := closure_minimal (fun x hx => (he.2.1 hx).1) hU
       have haU : a ∈ Γ.U := hcl (discBd_subset _ ha)
       have hsub : Γ.V ⊆ {a} := by rw [hV]; exact empty_subset _

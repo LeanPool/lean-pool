@@ -43,10 +43,10 @@ private theorem pressure_measurable_step_version (W A a h B c t : ℝ) (j j' : �
     let e : I × J → Pt 1 × Pt 1 := fun z =>
       (pt t ((z.1.val + h * j) * W), pt (t + a) ((z.2.val + h * j) * W))
     have he : Continuous e := (continuous_pressure_endpoints W h t a j).comp
-      (continuous_subtype_val.comp continuous_fst |>.prodMk
-        (continuous_subtype_val.comp continuous_snd))
-    refine ⟨fun f => ⨅ p : S, (f (e p.1) - a) / A,
-      Measurable.iInf (fun p => ((show Measurable (fun f : Pt 1 × Pt 1 → ℝ => f (e p.1))
+      (continuous_subtypeVal.comp continuous_fst |>.prodMk
+        (continuous_subtypeVal.comp continuous_snd))
+    refine ⟨fun f => ⨅ p : S, (f (e p.val) - a) / A,
+      Measurable.iInf (fun p => ((show Measurable (fun f : Pt 1 × Pt 1 → ℝ => f (e p.val))
         from measurable_pi_apply _).sub_const a).div_const A), ?_⟩
     intro f hf
     rw [pressureStep, ite_eq_left hcut]
@@ -73,7 +73,7 @@ theorem exists_pressure_slab_versions (X : Setting.{u} 1) {m M W A a h B c R : �
     ∃ (color : Fin k → Fin b) (Y : Fin k → ℤ → ℤ → X.Ω → ℝ),
       (∀ i j j', Measurable (Y i j j')) ∧
       (∀ (d : Fin b) (js : Fin (k + 1) → ℤ),
-        iIndepFun (fun i : {i // color i = d} => Y i.1 (js i.1.castSucc) (js i.1.succ)) X.P) ∧
+        iIndepFun (fun i : {i // color i = d} => Y i.val (js i.val.castSucc) (js i.val.succ)) X.P) ∧
       ∀ᵐ ω ∂X.P, ∀ i j j', Y i j j' ω =
         pressureStep (fun p => X.passTime ω p.1 p.2) W A a h B c ((i : ℝ) * a) j j' := by
   have ha₀ : 0 < a := zero_lt_one.trans_le ha
@@ -84,8 +84,8 @@ theorem exists_pressure_slab_versions (X : Setting.{u} 1) {m M W A a h B c R : �
   let Y (i : Fin k) (j j' : ℤ) (ω : X.Ω) := F i j j' (V i ω)
   refine ⟨color, Y, fun i j j' => (hFm i j j').comp (hVm i), ?_, ?_⟩
   · intro d js
-    exact (hi d).comp (fun i => F i.1 (js i.1.castSucc) (js i.1.succ))
-      (fun i => hFm i.1 _ _)
+    exact (hi d).comp (fun i => F i.val (js i.val.castSucc) (js i.val.succ))
+      (fun i => hFm i.val _ _)
   · filter_upwards [hV] with ω hω
     intro i j j'
     have hM : 0 ≤ M := hm.le.trans ((hρ ω 0).1.trans (hρ ω 0).2)
@@ -113,12 +113,12 @@ theorem exists_pressure_slab_versions (X : Setting.{u} 1) {m M W A a h B c R : �
       change t - R * a ≤ t + a ∧ t + a ≤ t + a + R * a
       exact ⟨by linarith only [hRa, ha], by linarith only [hRa]⟩
     have hx : x.val + h * j ∈ pressureCell h j := by
-      have hl := x.2.1
-      have hu := x.2.2
+      have hl := x.property.1
+      have hu := x.property.2
       constructor <;> linarith only [hl, hu]
     have hy : y.val + h * j ∈ pressureCell h j' := by
-      have hl := y.2.1
-      have hu := y.2.2
+      have hl := y.property.1
+      have hu := y.property.2
       change h * ((j' - j : ℤ) : ℝ) - h / 2 ≤ y.val at hl
       change y.val ≤ h * ((j' - j : ℤ) : ℝ) + h / 2 at hu
       push_cast at hl hu

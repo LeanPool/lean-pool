@@ -107,7 +107,7 @@ namespace SeveralComplexVariables
 private noncomputable def clampIcc01 (t : ℝ) : ℝ := Set.projIcc 0 1 zero_le_one t
 
 /-- Clamping to `[0, 1]` is continuous. -/
-private theorem continuous_clampIcc01 : Continuous clampIcc01 := continuous_subtype_val.comp
+private theorem continuous_clampIcc01 : Continuous clampIcc01 := continuous_subtypeVal.comp
   continuous_projIcc
 
 /-- The clamp of any real lies in `[0, 1]`. -/

@@ -37,7 +37,7 @@ lemma exists_detecting_points_cocycles {N E} [NeZero N] [Field E] [EmbeddedNumbe
   l E O e) (placesDividing E l) ∅ (QuotSpan (l ^ n : O)), (∀ g ∈ s, z g = 0) → z = 0 := by
   set M := N * l ^ 2 with hM
   let r (g : cycloGalGroup M) :=
-    {g.1 with commutes' := (h · ⟨_, cycCharMod_eq_one_of_dvd ⟨_, hM⟩ g.2⟩)}
+    AlgEquiv.ofCommutes g.val.toRingEquiv (h · ⟨_, cycCharMod_eq_one_of_dvd ⟨_, hM⟩ g.property⟩)
   let f := cycCharMod (Γ := Gal(Ω/E)) Ω M
   have : 2 < M := by nlinarith [pos N, (Fact.out : 1 < l)]
   obtain ⟨⟨i, j⟩, _⟩ := index_pow_at_places_le M (placesDividing (cycloField M) l),
@@ -74,7 +74,7 @@ lemma exists_detecting_points_cocycles {N E} [NeZero N] [Field E] [EmbeddedNumbe
       (m (r x) y).trans (congrArg _ (by
         simpa [cycPowDirichlet, tateTwist, -map_inv] using!
           (cycPowDirichlet_smul_eq_self (O := O) (ψ := 1)
-            (cycCharMod_eq_one_of_dvd (one_mul M).dvd x⁻¹.2) congr($h y)).1))
+            (cycCharMod_eq_one_of_dvd (one_mul M).dvd x⁻¹.property) congr($h y)).1))
     erw [← div_mul_cancel g, A ⟨(g / _).restrictScalars _, f.div_mem_ker_iff.2 _⟩,
       t (invFun f (f g)), congrFun ((@H _ _ (z <| r ·)
         (c.comp_continuous (continuous_of_equivariant_emb 1)) (A · <| r ·) congr($h ∘ r)
@@ -116,13 +116,14 @@ private lemma exists_odd_cocycle_components {N l e n : ℕ} {E O : Type} [NeZero
     ∃ (s : (ZMod N)ˣ → Gal(Ω/ℚ)) (b : Gal(Ω/ℚ) → Gal(Ω/ℚ) → Gal(Ω/E)),
       ∀ x ∈ shaOdd l E O e n,
         let z (ψ : DirichletCharacter O N) (g : Gal(Ω/ℚ)) : QuotSpan (l ^ n : O) :=
-          ∑ u, (cycPowDirichlet l e ψ (s u)).1 • x (b (s u) g) ()
+          ∑ u, (cycPowDirichlet l e ψ (s u)).val • x (b (s u) g) ()
         (∀ ψ, z ψ ∈ component l e ψ _) ∧
           ((∀ ψ, cycPowDirichlet l e ψ cmConj = -1 → z ψ = 0) →
              ∀ g, (4 * φ N) • x g () = 0) := by
   let ι := MulSemiringAction.toAlgAut Gal(Ω/E) ℚ Ω
   obtain ⟨⟨j, -⟩, hN, hE⟩ := isClosedEmbedding_galois_restrict ι, (fun g k ↦
-      ⟨⟨_, g.2, g.3, (h · ⟨g, k⟩)⟩, rfl⟩ : _ ≤ ι.range), (by tauto : cycChar Ω l = (cycChar Ω
+      ⟨.ofCommutes g.toRingEquiv (h · ⟨g, k⟩), rfl⟩ : _ ≤ ι.range), (by
+          tauto : cycChar Ω l = (cycChar Ω
     l).comp ι ∧ ∀ g, ι (conjGal g) = cmConj * ι g * cmConj)
   choose S hs using cycCharMod_surjective N
   let s := (S · / S 1)
@@ -131,8 +132,8 @@ private lemma exists_odd_cocycle_components {N l e n : ℕ} {E O : Type} [NeZero
   intro x m
   have a := mem_selmerModule_iff.1 m.2
   have hA u g k w (e : ι (b u g * k) = ι w := by simp [*]) : x (b u g) = x w - x k := by
-    simp [*, ← j.1.2 e]
-  let T (ψ : DirichletCharacter O N) u g := (cycPowDirichlet l e ψ u).1 • x (b u g) ()
+    simp [*, ← j.toIsEmbedding.injective e]
+  let T (ψ : DirichletCharacter O N) u g := (cycPowDirichlet l e ψ u).val • x (b u g) ()
   let z ψ := ∑ t, T ψ (s t)
   have hZ ψ : z ψ ∈ component l e ψ _ := ⟨_root_.sum_mem fun _ _ ↦ .comp (m.2.2.comp_continuous
     (by
@@ -153,12 +154,12 @@ private lemma exists_odd_cocycle_components {N l e n : ℕ} {E O : Type} [NeZero
       ⟨(e u).symm.subst (conj_mem_decompGroup_smul i), by simp [*]⟩⟩
     simp [z, T, *, fun t ↦ hA t g (w t) (w (t * cmConj))]⟩
   have evaluation (ψ : DirichletCharacter O N) :
-      z ψ = fun g ↦ ∑ t, (cycPowDirichlet l e ψ (s t)).1 • x (b (s t) g) () := by
+      z ψ = fun g ↦ ∑ t, (cycPowDirichlet l e ψ (s t)).val • x (b (s t) g) () := by
     funext g
     simp only [z, T, Finset.sum_apply]
   refine ⟨?_, ?_⟩
   · intro ψ
-    change (fun g ↦ ∑ t, (cycPowDirichlet l e ψ (s t)).1 • x (b (s t) g) ()) ∈ component l e ψ n
+    change (fun g ↦ ∑ t, (cycPowDirichlet l e ψ (s t)).val • x (b (s t) g) ()) ∈ component l e ψ n
     rw [← evaluation ψ]
     exact hZ ψ
   intro zeroComponents g

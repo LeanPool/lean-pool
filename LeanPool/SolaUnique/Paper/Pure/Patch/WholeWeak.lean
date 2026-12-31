@@ -109,7 +109,7 @@ theorem lem_patch.whole_weak {n : ℕ} (p : ℝ) (hp : 2 < p) (hpn : p < n) (P :
   have hN := separationNbhd_spec P Ω K hsep.compact hsep.disjoint
   have hDm : ∀ i, MeasurableSet (D i) := fun i =>
     Ω.isOpen.measurableSet.inter
-      ((MeasurableEmbedding.subtype_coe hcarrier).measurableSet_image'
+      ((MeasurableEmbedding.subtypeVal hcarrier).measurableSet_image'
         ((hN.2.1 i).measurableSet))
   have hDd : Pairwise (Disjoint on D) := by
     intro i l hil
@@ -119,7 +119,7 @@ theorem lem_patch.whole_weak {n : ℕ} (p : ℝ) (hp : 2 < p) (hpn : p < n) (P :
     have heq : z = y := Subtype.ext hz'
     exact Set.disjoint_left.mp (hN.2.2 hil) hy (heq ▸ hz)
   have he : MeasurableEmbedding e := by
-    have hh := MeasurableEmbedding.subtype_coe hcarrier
+    have hh := MeasurableEmbedding.subtypeVal hcarrier
     refine ⟨Set.inclusion_injective _, measurable_inclusion _, ?_⟩
     intro s hs
     have heq : e '' s = (Subtype.val : Z → X) ⁻¹' (Subtype.val '' s) := by
@@ -130,9 +130,9 @@ theorem lem_patch.whole_weak {n : ℕ} (p : ℝ) (hp : 2 < p) (hpn : p < n) (P :
       · rintro ⟨z, hz, hz'⟩
         exact ⟨z, hz, Subtype.ext hz'⟩
     rw [heq]
-    exact measurable_subtype_coe (hh.measurableSet_image' hs)
+    exact measurable_subtypeVal (hh.measurableSet_image' hs)
   have hΨ : Measurable ψ := by
-    have h := (MeasurableEmbedding.subtype_coe hZ.isClosed.measurableSet).measurable_extend
+    have h := (MeasurableEmbedding.subtypeVal hZ.isClosed.measurableSet).measurable_extend
       φ.continuous.measurable (measurable_const (a := (0 : ℝ)))
     convert h using 1
     ext x
@@ -142,7 +142,7 @@ theorem lem_patch.whole_weak {n : ℕ} (p : ℝ) (hp : 2 < p) (hpn : p < n) (P :
     · rw [Function.extend_apply' _ _]
       · simp [ψ, hx]
       · rintro ⟨y, rfl⟩
-        exact hx y.2
+        exact hx y.property
   obtain ⟨C, hC⟩ := (isCompact_range φ.continuous).isBounded.exists_norm_le
   have hφC : ∀ x, ‖φ x‖ ≤ C := fun x => hC _ (mem_range_self x)
   have hψC : ∀ x, ‖ψ x‖ ≤ max C 0 := by
@@ -158,17 +158,17 @@ theorem lem_patch.whole_weak {n : ℕ} (p : ℝ) (hp : 2 < p) (hpn : p < n) (P :
   have hleft (j : ℕ) :
       (∫ᵛ x : Z, φ x ∂<•((μ.comap (Subtype.val : Z → X)).withDensityᵥ
         (fun x => f ι j (x : X)))) = ∫ x, ψ x * f ι j x ∂μ := by
-    have hmap := (MeasurableEmbedding.subtype_coe hZ.isClosed.measurableSet).map_comap μ
+    have hmap := (MeasurableEmbedding.subtypeVal hZ.isClosed.measurableSet).map_comap μ
     rw [Subtype.range_coe, hμ] at hmap
     have hj : Integrable (fun x : Z => f ι j (x : X)) (μ.comap Subtype.val) :=
-      (MeasurableEmbedding.subtype_coe hZ.isClosed.measurableSet).integrable_map_iff.mp
+      (MeasurableEmbedding.subtypeVal hZ.isClosed.measurableSet).integrable_map_iff.mp
         (by rw [hmap]; exact hfin j)
     rw [integral_density hj φ.continuous.measurable ⟨C, hφC⟩]
     calc
       _ = ∫ x, ψ x * f ι j x ∂(μ.comap (Subtype.val : Z → X)).map Subtype.val := by
-        rw [(MeasurableEmbedding.subtype_coe hZ.isClosed.measurableSet).integral_map]
+        rw [(MeasurableEmbedding.subtypeVal hZ.isClosed.measurableSet).integral_map]
         apply integral_congr_ae
-        exact Eventually.of_forall fun x => by simp [ψ, x.2]
+        exact Eventually.of_forall fun x => by simp [ψ, x.property]
       _ = _ := by rw [hmap]
   have hright :
       (∫ᵛ x : Z, φ x ∂<•((separatedCombination P Ω lam).map e)) =

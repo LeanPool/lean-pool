@@ -447,7 +447,7 @@ theorem w1SigmaBnd_p35 (h : localFanP3 V E FF) : ∀ u ∈ V, (EEP3 u E).ncard �
     simpa [Function.iterate_succ] using congrFun hdih.2.2.2.2.2 d
   intro v hv
   have hEEsoe : EEP3 v E = Fan.setOfEdge v V E := UNI_E_IMP_EE_EQ_SET_OF_EDGE hfan.1 v
-  obtain ⟨u0, hu0⟩ := Set.nonempty_iff_ne_empty.mpr (w1NoIso_p35 h v hv)
+  obtain ⟨u0, hu0⟩ := Set.ne_empty_iff_nonempty.mp (w1NoIso_p35 h v hv)
   have hu0soe : u0 ∈ Fan.setOfEdge v V E := hEEsoe ▸ hu0
   by_cases hcA : EEP3 v E ⊆ {u0}
   · exact (Set.ncard_le_ncard hcA (Set.finite_singleton u0)).trans (by simp)
@@ -490,7 +490,7 @@ theorem w1TwoLe_p35 (h : localFanP3 V E FF) : ∀ u ∈ V, 2 ≤ (EEP3 u E).ncar
     rw [← hbelt, Set.ncard_coe_finset, hninj.injOn.ncard_image] at hun
     exact (Set.ncard_eq_zero (hfinFF.subset Set.inter_subset_left)).mp (by omega)
   intro v hv
-  obtain ⟨u0, hu0⟩ := Set.nonempty_iff_ne_empty.mpr (hnoIso v hv)
+  obtain ⟨u0, hu0⟩ := Set.ne_empty_iff_nonempty.mp (hnoIso v hv)
   set Sv := {d : V3 × V3 | d ∈ (↑H.darts : Set (V3 × V3)) ∧ d.1 = v}
   set Tv := {d : V3 × V3 | d ∈ FF ∧ d.1 = v}
   have hcardSv : Sv.ncard = (EEP3 v E).ncard := by

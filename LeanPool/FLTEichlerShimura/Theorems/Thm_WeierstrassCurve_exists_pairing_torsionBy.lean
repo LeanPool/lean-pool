@@ -91,7 +91,7 @@ theorem WeilPairing.exists_pairing_torsionBy_of_laws {F K : Type*} [Field F] [Fi
       (∀ P, (∀ Q, e P Q = 1) → P = 0) := by
   set V := Submodule.torsionBy ℤ (W⁄K).Point n
   have hmem : ∀ P : V, (n : ℤ) • (P : (W⁄K).Point) = 0 := fun P =>
-    (Submodule.mem_torsionBy_iff _ _).mp P.2
+    (Submodule.mem_torsionBy_iff _ _).mp P.property
   refine ⟨fun P Q => e₀ P Q, ?_, ?_, ?_, ?_, ?_⟩
   · intro P P' Q
     exact haddL _ _ _ (hmem P) (hmem P') (hmem Q)

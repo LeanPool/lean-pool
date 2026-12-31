@@ -38,7 +38,7 @@ section
 as a test-operator output. -/
 def finiteRadiusQuadraticHilbertMaxNNNorm
     (lam : ℝ) (s : Finset densePositiveRadii) (f : L0Infinity) (x : ℝ) : NNReal :=
-  s.sup fun ε ↦ ‖quadraticHilbertTrunc lam ε.1.1 f x‖₊
+  s.sup fun ε ↦ ‖quadraticHilbertTrunc lam ε.val.val f x‖₊
 
 /-- The finite sharp-truncation maximum as a complex-valued test operator.
 Its values lie on the nonnegative real axis. -/
@@ -65,20 +65,20 @@ theorem finiteRadiusQuadraticHilbertMaxNNNorm_add_le
   apply Finset.sup_le
   intro ε hε
   calc
-    ‖quadraticHilbertTrunc lam ε.1.1 (L0Infinity.add f g) x‖₊ =
-        ‖quadraticHilbertTrunc lam ε.1.1 f x +
-          quadraticHilbertTrunc lam ε.1.1 g x‖₊ := by
+    ‖quadraticHilbertTrunc lam ε.val.val (L0Infinity.add f g) x‖₊ =
+        ‖quadraticHilbertTrunc lam ε.val.val f x +
+          quadraticHilbertTrunc lam ε.val.val g x‖₊ := by
       apply congrArg nnNorm
       simpa only [quadraticHilbertTruncTestOperator] using
-        quadraticHilbertTrunc_add lam ε.1.2 f g x
-    _ ≤ ‖quadraticHilbertTrunc lam ε.1.1 f x‖₊ +
-        ‖quadraticHilbertTrunc lam ε.1.1 g x‖₊ := nnNorm_add_le _ _
-    _ ≤ (s.sup fun δ ↦ ‖quadraticHilbertTrunc lam δ.1.1 f x‖₊) +
-        s.sup fun δ ↦ ‖quadraticHilbertTrunc lam δ.1.1 g x‖₊ := add_le_add
+        quadraticHilbertTrunc_add lam ε.val.property f g x
+    _ ≤ ‖quadraticHilbertTrunc lam ε.val.val f x‖₊ +
+        ‖quadraticHilbertTrunc lam ε.val.val g x‖₊ := nnNorm_add_le _ _
+    _ ≤ (s.sup fun δ ↦ ‖quadraticHilbertTrunc lam δ.val.val f x‖₊) +
+        s.sup fun δ ↦ ‖quadraticHilbertTrunc lam δ.val.val g x‖₊ := add_le_add
       (Finset.le_sup (s := s)
-        (f := fun δ ↦ ‖quadraticHilbertTrunc lam δ.1.1 f x‖₊) hε)
+        (f := fun δ ↦ ‖quadraticHilbertTrunc lam δ.val.val f x‖₊) hε)
       (Finset.le_sup (s := s)
-        (f := fun δ ↦ ‖quadraticHilbertTrunc lam δ.1.1 g x‖₊) hε)
+        (f := fun δ ↦ ‖quadraticHilbertTrunc lam δ.val.val g x‖₊) hε)
 
 /-- Complex homogeneity of the finite-radius maximum. -/
 theorem finiteRadiusQuadraticHilbertMaxNNNorm_smul
@@ -90,21 +90,21 @@ theorem finiteRadiusQuadraticHilbertMaxNNNorm_smul
   unfold finiteRadiusQuadraticHilbertMaxNNNorm
   calc
     (s.sup fun ε ↦
-        ‖quadraticHilbertTrunc lam ε.1.1 (L0Infinity.smul c f) x‖₊) =
-        s.sup fun ε ↦ ‖c * quadraticHilbertTrunc lam ε.1.1 f x‖₊ := by
+        ‖quadraticHilbertTrunc lam ε.val.val (L0Infinity.smul c f) x‖₊) =
+        s.sup fun ε ↦ ‖c * quadraticHilbertTrunc lam ε.val.val f x‖₊ := by
       apply Finset.sup_congr rfl
       intro ε hε
       apply congrArg nnNorm
       simpa only [quadraticHilbertTruncTestOperator] using
-        quadraticHilbertTrunc_smul lam ε.1.2 c f x
-    _ = s.sup fun ε ↦ ‖c‖₊ * ‖quadraticHilbertTrunc lam ε.1.1 f x‖₊ := by
+        quadraticHilbertTrunc_smul lam ε.val.property c f x
+    _ = s.sup fun ε ↦ ‖c‖₊ * ‖quadraticHilbertTrunc lam ε.val.val f x‖₊ := by
       congr 1
       funext ε
       rw [nnNorm_mul]
     _ = ‖c‖₊ * (s.sup fun ε ↦
-        ‖quadraticHilbertTrunc lam ε.1.1 f x‖₊) :=
+        ‖quadraticHilbertTrunc lam ε.val.val f x‖₊) :=
       (NNReal.mul_finset_sup ‖c‖₊ s
-        (fun ε ↦ ‖quadraticHilbertTrunc lam ε.1.1 f x‖₊)).symm
+        (fun ε ↦ ‖quadraticHilbertTrunc lam ε.val.val f x‖₊)).symm
 
 /-- Every finite-radius maximal quadratic truncation is a genuine sublinear
 operator on the project's bounded compact-support test-function space. -/
@@ -125,12 +125,12 @@ operator. -/
 theorem quadraticHilbertTrunc_enorm_le_finiteRadiusTestOperator
     (lam : ℝ) (s : Finset densePositiveRadii) {ε : densePositiveRadii}
     (hε : ε ∈ s) (f : L0Infinity) (x : ℝ) :
-    ‖quadraticHilbertTrunc lam ε.1.1 f x‖ₑ ≤
+    ‖quadraticHilbertTrunc lam ε.val.val f x‖ₑ ≤
       ENNReal.ofReal ‖finiteRadiusQuadraticHilbertMaxTestOperator lam s f x‖ := by
   rw [norm_finiteRadiusQuadraticHilbertMaxTestOperator,
     ENNReal.ofReal_coe_nnreal]
   exact_mod_cast Finset.le_sup (s := s)
-    (f := fun δ ↦ ‖quadraticHilbertTrunc lam δ.1.1 f x‖₊) hε
+    (f := fun δ ↦ ‖quadraticHilbertTrunc lam δ.val.val f x‖₊) hε
 
 
 end

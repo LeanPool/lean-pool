@@ -85,8 +85,9 @@ private lemma clamp_value_apply (T : ℝ≥0) (hBmeas : ∀ u, Measurable (B u))
   rw [Finsupp.support_filter, Finset.mem_filter] at ha
   rw [Finsupp.single_apply]
   by_cases h : (a.1, a.2 ⊓ T) = p
-  · simp only [ite_eq_left h, Finsupp.filter_apply_pos (fun q ↦ q.1 ≤ T) V.value ha.2]
-  · simp only [ite_eq_right h, Pi.zero_apply]
+  · rw [ite_eq_left h.symm, ite_eq_left h,
+      Finsupp.filter_apply_pos (fun q ↦ q.1 ≤ T) V.value ha.2]
+  · rw [ite_eq_right (Ne.symm h), ite_eq_right h, Pi.zero_apply]
 
 /-- **The `[0,T]` clamp of a simple process.** -/
 noncomputable def clampSP (T : ℝ≥0) (hBmeas : ∀ u, Measurable (B u))

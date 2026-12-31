@@ -189,7 +189,7 @@ theorem restrictedPointSpectrum_restrict (A : E →ₗ[𝕜] E)
   constructor
   · intro hlam
     obtain ⟨x, -, hx0, hxEig⟩ := mem_restrictedPointSpectrum_iff.mp hlam
-    refine mem_restrictedPointSpectrum x.2 (fun hx => hx0 (Subtype.ext hx)) ?_
+    refine mem_restrictedPointSpectrum x.property (fun hx => hx0 (Subtype.ext hx)) ?_
     -- `LinearMap.coe_restrict_apply` and `Submodule.coe_smul` are both `rfl`, but `rw`
     -- cannot match them here: `hU : IsInvariant A U` is only definitionally the hypothesis
     -- `LinearMap.restrict` is stated with.  `exact` checks up to defeq.

@@ -237,8 +237,8 @@ theorem summable_boundaryConvolution_shift_and_tsum_le
   have hdiagonal : Summable diagonal :=
     Summable.of_nonneg_of_le hdiag0 hdiagLe hdiagMajor
   let sigmaTerm : (Σ n : ℕ, {p // p ∈ Finset.antidiagonal n}) → ℝ :=
-    fun i ↦ term i.2.1
-  have hsigma0 : ∀ i, 0 ≤ sigmaTerm i := fun i ↦ hterm0 i.2.1
+    fun i ↦ term i.2.val
+  have hsigma0 : ∀ i, 0 ≤ sigmaTerm i := fun i ↦ hterm0 i.2.val
   have hsigmaOuter : Summable (fun n : ℕ ↦
       ∑' p : {p // p ∈ Finset.antidiagonal n}, sigmaTerm ⟨n, p⟩) := by
     refine hdiagonal.congr ?_

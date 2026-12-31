@@ -52,7 +52,7 @@ def inclusion : ErdosSpace → ℓ²(ℕ, ℝ) := Subtype.val
 @[simp] theorem inclusion_zero : inclusion 0 = 0 := rfl
 
 /-- The exact norm metric agrees with the ambient Hilbert-space metric. -/
-theorem isometry_inclusion : Isometry inclusion := isometry_subtype_coe
+theorem isometry_inclusion : Isometry inclusion := isometry_subtypeVal
 
 /-- Each coordinate is a continuous real-valued function. -/
 theorem continuous_coordinate (n : ℕ) : Continuous (fun x ↦ inclusion x n) :=

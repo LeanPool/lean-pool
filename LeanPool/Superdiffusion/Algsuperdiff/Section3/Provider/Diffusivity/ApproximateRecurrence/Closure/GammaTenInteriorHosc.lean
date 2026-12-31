@@ -286,7 +286,7 @@ theorem exists_gamma0_depthRoot_closureDirichlet (d : â„•) [NeZero d] (hd : 2 â‰
     (by omega) hhcap hK10 e e he he (0 : Vec d) (closureDirichletAlong M n h K e) hsol i
   simp only [hcancel] at hep
   refine le_of_add_le_of_nonneg_right ?_ hep
-  exact mul_nonneg (inv_nonneg.2 (Annealed.sigmaBar M n).2.le)
+  exact mul_nonneg (inv_nonneg.2 (Annealed.sigmaBar M n).property.le)
     (mul_nonneg (Real.rpow_nonneg (by norm_num) _)
       (Real.rpow_nonneg (integral_nonneg fun omega =>
         Real.rpow_nonneg (shellDerivNormSum_nonneg _ _ _ _) _) _))

@@ -133,18 +133,18 @@ theorem ncard_isomorphic_mul_w (n : ℕ) (hn : 0 < n)
   set S : Set (IntermediateField K (SeparableClosure K)) :=
     {M ∈ sigma K n | Nonempty (↥L ≃ₐ[K] ↥M)} with hSdef
   -- a chosen isomorphism onto each member of the class
-  have e : ∀ M : ↥S, ↥L ≃ₐ[K] ↥M.1 := fun M => Classical.choice (Set.mem_sep_iff.mp M.2).2
+  have e : ∀ M : ↥S, ↥L ≃ₐ[K] ↥M.val := fun M => Classical.choice (Set.mem_sep_iff.mp M.property).2
   -- the bijection: (member of the class, automorphism) ↦ embedding
   set F : ↥S × (↥L ≃ₐ[K] ↥L) → (↥L →ₐ[K] SeparableClosure K) :=
-    fun p => (p.1.1.val.comp (e p.1).toAlgHom).comp p.2.toAlgHom with hFdef
+    fun p => (p.1.val.val.comp (e p.1).toAlgHom).comp p.2.toAlgHom with hFdef
   have hFapply : ∀ (M : ↥S) (g : ↥L ≃ₐ[K] ↥L) (y : ↥L),
       F (M, g) y = ((e M) (g y) : SeparableClosure K) := fun M g y => rfl
   -- the range of `F (M, g)` recovers `M`
-  have hFrange : ∀ (M : ↥S) (g : ↥L ≃ₐ[K] ↥L), (F (M, g)).fieldRange = M.1 := by
+  have hFrange : ∀ (M : ↥S) (g : ↥L ≃ₐ[K] ↥L), (F (M, g)).fieldRange = M.val := by
     intro M g
     apply le_antisymm
     · rintro z ⟨y, rfl⟩
-      exact ((e M) (g y)).2
+      exact ((e M) (g y)).property
     · intro z hz
       refine ⟨g.symm ((e M).symm ⟨z, hz⟩), ?_⟩
       change F (M, g) (g.symm ((e M).symm ⟨z, hz⟩)) = z

@@ -374,7 +374,7 @@ half-plane, with its Euclidean topology, is an open embedding. -/
 theorem isOpenEmbedding_ofUpper : IsOpenEmbedding ofUpper := by
   refine .of_continuous_injective_isOpenMap ?_ ?_ ?_
   · exact continuous_iff_continuousAt.2 fun q ↦
-      (continuousAt_ofPlane q.property).comp continuous_subtype_val.continuousAt
+      (continuousAt_ofPlane q.property).comp continuous_subtypeVal.continuousAt
   · intro a b h
     exact Subtype.ext (by simpa using congrArg toPlane h)
   · intro U hU
@@ -685,7 +685,7 @@ theorem baireSpace : BaireSpace Niemytzki := by
     · exact ⟨u, hu, lt_of_le_of_ne u.snd_nonneg (Ne.symm h)⟩
   have hU' : U ∈ comap toPlane (𝓝 v.toPlane) := nhds_of_pos hv ▸ hU.mem_nhds hvU
   obtain ⟨t, ht, hts⟩ := mem_comap.1 hU'
-  refine ⟨Subtype.val ⁻¹' interior t, isOpen_interior.preimage continuous_subtype_val,
+  refine ⟨Subtype.val ⁻¹' interior t, isOpen_interior.preimage continuous_subtypeVal,
     ⟨⟨v.toPlane, v.snd_nonneg⟩, mem_interior_iff_mem_nhds.2 ht⟩, fun p hp ↦ hts ?_⟩
   exact interior_subset (s := t) hp
 

@@ -655,7 +655,7 @@ theorem intObstruction_one_pattern {Arc : ι → ι → Bool} (hT : IsTournament
   · rw [Finset.eq_empty_iff_forall_notMem] at hempty
     exact Or.inl fun j hj hjh ↦ hT.arc_of_not_arc (Ne.symm hjh)
       (Bool.eq_false_iff.2 fun hx ↦ hempty j (Finset.mem_filter.mpr ⟨hj, hx⟩))
-  · obtain ⟨a, hamem⟩ := Finset.nonempty_iff_ne_empty.mpr hempty
+  · obtain ⟨a, hamem⟩ := Finset.ne_empty_iff_nonempty.mp hempty
     obtain ⟨haS, hah⟩ := Finset.mem_filter.1 hamem
     have hahne : a ≠ h := hT.ne_of_arc hah
     refine Or.inr ⟨a, haS, hahne, hah, fun j hj hjh hja ↦ ?_⟩

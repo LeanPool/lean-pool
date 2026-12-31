@@ -77,18 +77,18 @@ theorem opStep (T : Endofunctor DomainObj.{w}) (D E : DomainObj.{w})
     (hj : IsStrict j) (hk : IsStrict k)
     (Φ : ApproximableMap (strictFun D.sys E.sys) (strictFun (T.obj D).sys (T.obj E).sys))
     (hΦ : ∀ f : StrictMap D.sys E.sys,
-      (toStrictMap (Φ.toElementMap (toStrictFilter f))).1 = T.map (X := D) (Y := E) f.1)
+      (toStrictMap (Φ.toElementMap (toStrictFilter f))).val = T.map (X := D) (Y := E) f.val)
     (x : (strictFun D.sys E.sys).Element) :
-    (toStrictMap (((homOp T D E j k hj hk).comp Φ).toElementMap x)).1
-      = k.comp ((T.map (X := D) (Y := E) (toStrictMap x).1).comp j) := by
+    (toStrictMap (((homOp T D E j k hj hk).comp Φ).toElementMap x)).val
+      = k.comp ((T.map (X := D) (Y := E) (toStrictMap x).val).comp j) := by
   set h := toStrictMap x with hh
   have hx : toStrictFilter h = x := toStrictFilter_toStrictMap x
   have hφ : Φ.toElementMap x
       = toStrictFilter (toStrictMap (Φ.toElementMap (toStrictFilter h))) := by
     rw [← hx]; exact (toStrictFilter_toStrictMap _).symm
   rw [toElementMap_comp, hφ, homOp_apply_filter, toStrictMap_toStrictFilter]
-  change k.comp ((toStrictMap (Φ.toElementMap (toStrictFilter h))).1.comp j)
-      = k.comp ((T.map (X := D) (Y := E) h.1).comp j)
+  change k.comp ((toStrictMap (Φ.toElementMap (toStrictFilter h))).val.comp j)
+      = k.comp ((T.map (X := D) (Y := E) h.val).comp j)
   rw [hΦ h]
 
 /-- The strict map represented by `⊥` of the strict function space relates `X` to
@@ -97,7 +97,7 @@ theorem opStep (T : Endofunctor DomainObj.{w}) (D E : DomainObj.{w})
 (least) strict map. -/
 theorem botStrict_rel {α β : Type*} {V₀ : NeighborhoodSystem α} {V₁ : NeighborhoodSystem β}
     {X : Set α} {Y : Set β} :
-    (toStrictMap (strictFun V₀ V₁).bot).1.rel X Y ↔ V₀.mem X ∧ Y = V₁.master := by
+    (toStrictMap (strictFun V₀ V₁).bot).val.rel X Y ↔ V₀.mem X ∧ Y = V₁.master := by
   rw [toStrictMap_rel, NeighborhoodSystem.mem_bot, strictFun_master]
   constructor
   · intro h
@@ -143,9 +143,9 @@ theorem trianglelefteq_of_isInitial
   let Opg := (homOp T E Dalg.carrier isoE.inv isoD.hom hv hi).comp ΦED
   let Opk := (homOp T E E isoE.inv isoE.hom hv hu).comp ΦEE
   -- the approximant chains.
-  let H : ℕ → ApproximableMap Dalg.carrier.sys E.sys := fun n => (toStrictMap (Oph.iterElem n)).1
-  let G : ℕ → ApproximableMap E.sys Dalg.carrier.sys := fun n => (toStrictMap (Opg.iterElem n)).1
-  let K : ℕ → ApproximableMap E.sys E.sys := fun n => (toStrictMap (Opk.iterElem n)).1
+  let H : ℕ → ApproximableMap Dalg.carrier.sys E.sys := fun n => (toStrictMap (Oph.iterElem n)).val
+  let G : ℕ → ApproximableMap E.sys Dalg.carrier.sys := fun n => (toStrictMap (Opg.iterElem n)).val
+  let K : ℕ → ApproximableMap E.sys E.sys := fun n => (toStrictMap (Opk.iterElem n)).val
   -- `iterElem 0 = ⊥`.
   have iterElem_zero : ∀ {γ : Type w} {V : NeighborhoodSystem γ} (f : ApproximableMap V V),
       f.iterElem 0 = V.bot := by
@@ -156,19 +156,19 @@ theorem trianglelefteq_of_isInitial
   have H_succ : ∀ n, H (n + 1)
       = isoE.hom.comp ((T.map (X := Dalg.carrier) (Y := E) (H n)).comp isoD.inv) := by
     intro n
-    change (toStrictMap (Oph.iterElem (n + 1))).1 = _
+    change (toStrictMap (Oph.iterElem (n + 1))).val = _
     rw [iterElem_succ]
     exact opStep T Dalg.carrier E isoD.inv isoE.hom hj hu ΦDE hΦDE (Oph.iterElem n)
   have G_succ : ∀ n, G (n + 1)
       = isoD.hom.comp ((T.map (X := E) (Y := Dalg.carrier) (G n)).comp isoE.inv) := by
     intro n
-    change (toStrictMap (Opg.iterElem (n + 1))).1 = _
+    change (toStrictMap (Opg.iterElem (n + 1))).val = _
     rw [iterElem_succ]
     exact opStep T E Dalg.carrier isoE.inv isoD.hom hv hi ΦED hΦED (Opg.iterElem n)
   have K_succ : ∀ n, K (n + 1)
       = isoE.hom.comp ((T.map (X := E) (Y := E) (K n)).comp isoE.inv) := by
     intro n
-    change (toStrictMap (Opk.iterElem (n + 1))).1 = _
+    change (toStrictMap (Opk.iterElem (n + 1))).val = _
     rw [iterElem_succ]
     exact opStep T E E isoE.inv isoE.hom hv hu ΦEE hΦEE (Opk.iterElem n)
   -- monotonicity of the chains.
@@ -202,15 +202,15 @@ theorem trianglelefteq_of_isInitial
       intro X Z
       have hH0 : ∀ {P Q}, (H 0).rel P Q ↔ Dalg.carrier.sys.mem P ∧ Q = E.sys.master := by
         intro P Q
-        change (toStrictMap (Oph.iterElem 0)).1.rel P Q ↔ _
+        change (toStrictMap (Oph.iterElem 0)).val.rel P Q ↔ _
         rw [iterElem_zero]; exact botStrict_rel
       have hG0 : ∀ {P Q}, (G 0).rel P Q ↔ E.sys.mem P ∧ Q = Dalg.carrier.sys.master := by
         intro P Q
-        change (toStrictMap (Opg.iterElem 0)).1.rel P Q ↔ _
+        change (toStrictMap (Opg.iterElem 0)).val.rel P Q ↔ _
         rw [iterElem_zero]; exact botStrict_rel
       have hK0 : ∀ {P Q}, (K 0).rel P Q ↔ E.sys.mem P ∧ Q = E.sys.master := by
         intro P Q
-        change (toStrictMap (Opk.iterElem 0)).1.rel P Q ↔ _
+        change (toStrictMap (Opk.iterElem 0)).val.rel P Q ↔ _
         rw [iterElem_zero]; exact botStrict_rel
       constructor
       · simp_all only [Subtype.forall, comp_rel, ↓existsAndEq, and_true, and_self, implies_true]
@@ -222,26 +222,26 @@ theorem trianglelefteq_of_isInitial
     | succ n ih =>
       rw [H_succ n, G_succ n, key, K_succ n, hTcomp (H n) (G n), ih]
   -- the fixed-point maps and their `⊔`-decomposition.
-  let hh := (toStrictMap Oph.fixElement).1
-  let gg := (toStrictMap Opg.fixElement).1
-  let kk := (toStrictMap Opk.fixElement).1
+  let hh := (toStrictMap Oph.fixElement).val
+  let gg := (toStrictMap Opg.fixElement).val
+  let kk := (toStrictMap Opk.fixElement).val
   have H_fix_rel : ∀ X Y, hh.rel X Y ↔ ∃ n, (H n).rel X Y := by
     intro X Y
-    change (toStrictMap Oph.fixElement).1.rel X Y ↔ _
+    change (toStrictMap Oph.fixElement).val.rel X Y ↔ _
     rw [toStrictMap_rel, Oph.fixElement_eq_iSupDirected, NeighborhoodSystem.mem_iSupDirected]
     constructor
     · rintro ⟨n, hn⟩; exact ⟨n, hn⟩
     · rintro ⟨n, hn⟩; exact ⟨n, hn⟩
   have G_fix_rel : ∀ X Y, gg.rel X Y ↔ ∃ n, (G n).rel X Y := by
     intro X Y
-    change (toStrictMap Opg.fixElement).1.rel X Y ↔ _
+    change (toStrictMap Opg.fixElement).val.rel X Y ↔ _
     rw [toStrictMap_rel, Opg.fixElement_eq_iSupDirected, NeighborhoodSystem.mem_iSupDirected]
     constructor
     · rintro ⟨n, hn⟩; exact ⟨n, hn⟩
     · rintro ⟨n, hn⟩; exact ⟨n, hn⟩
   have K_fix_rel : ∀ X Y, kk.rel X Y ↔ ∃ n, (K n).rel X Y := by
     intro X Y
-    change (toStrictMap Opk.fixElement).1.rel X Y ↔ _
+    change (toStrictMap Opk.fixElement).val.rel X Y ↔ _
     rw [toStrictMap_rel, Opk.fixElement_eq_iSupDirected, NeighborhoodSystem.mem_iSupDirected]
     constructor
     · rintro ⟨n, hn⟩; exact ⟨n, hn⟩
@@ -270,13 +270,13 @@ theorem trianglelefteq_of_isInitial
   -- `k ⊑ I_E`, because `I_E` is a fixed point of `k ↦ u ∘ T(k) ∘ v`.
   have hk_le : kk ≤ idMap E.sys := by
     have hstepeq : (toStrictMap (Opk.toElementMap
-        (toStrictFilter (⟨idMap E.sys, isStrict_idMap⟩ : StrictMap E.sys E.sys)))).1
+        (toStrictFilter (⟨idMap E.sys, isStrict_idMap⟩ : StrictMap E.sys E.sys)))).val
           = idMap E.sys := by
       have hs := opStep T E E isoE.inv isoE.hom hv hu ΦEE hΦEE
         (toStrictFilter (⟨idMap E.sys, isStrict_idMap⟩ : StrictMap E.sys E.sys))
       have hmapid : T.map (X := E) (Y := E) (idMap E.sys) = idMap (T.obj E).sys := T.map_id E
       rw [hs, show (toStrictMap (toStrictFilter
-          (⟨idMap E.sys, isStrict_idMap⟩ : StrictMap E.sys E.sys))).1 = idMap E.sys from
+          (⟨idMap E.sys, isStrict_idMap⟩ : StrictMap E.sys E.sys))).val = idMap E.sys from
           congrArg Subtype.val (toStrictMap_toStrictFilter _),
         hmapid, idMap_comp, huv]
     have hfp : Opk.toElementMap (toStrictFilter (⟨idMap E.sys,
@@ -295,7 +295,7 @@ theorem trianglelefteq_of_isInitial
       toStrictFilter (⟨idMap E.sys, isStrict_idMap⟩ : StrictMap E.sys E.sys) :=
       fixElement_le_of_toElementMap_le Opk (le_of_eq hfp)
     have hmono := toStrictMap_mono hle
-    change (toStrictMap Opk.fixElement).1 ≤ idMap E.sys
+    change (toStrictMap Opk.fixElement).val ≤ idMap E.sys
     refine le_of_le_of_eq hmono ?_
     exact congrArg Subtype.val (toStrictMap_toStrictFilter _)
   -- `h` and `g` are algebra homomorphisms.

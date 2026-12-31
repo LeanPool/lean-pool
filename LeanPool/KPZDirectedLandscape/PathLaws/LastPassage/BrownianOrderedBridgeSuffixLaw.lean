@@ -58,14 +58,14 @@ private theorem ordered_timeChange_iff {n : ℕ} {a b : ℝ} (h : a < b)
   constructor
   · intro hX u
     -- Pull a physical time back to its unit-clock coordinate.
-    let v : Icc (0 : ℝ) 1 := ⟨(u.1 - a) / (b - a),
-      div_nonneg (sub_nonneg.mpr u.2.1) (sub_pos.mpr h).le,
-      (div_le_one (sub_pos.mpr h)).mpr (sub_le_sub_right u.2.2 a)⟩
+    let v : Icc (0 : ℝ) 1 := ⟨(u.val - a) / (b - a),
+      div_nonneg (sub_nonneg.mpr u.property.1) (sub_pos.mpr h).le,
+      (div_le_one (sub_pos.mpr h)).mpr (sub_le_sub_right u.property.2 a)⟩
     have hv : BrownianBridgeGibbs.bridgeUnitTime h v = u := by
       apply Subtype.ext
-      change a + (b - a) * ((u.1 - a) / (b - a)) = u.1
+      change a + (b - a) * ((u.val - a) / (b - a)) = u.val
       rw [mul_div_cancel₀ _ (sub_pos.mpr h).ne']
-      exact add_sub_cancel a u.1
+      exact add_sub_cancel a u.val
     simpa only [BrownianBridgeGibbs.bridgeTimeChange, ContinuousMap.comp_apply, hv] using hX v
   · -- Each unit-clock time maps into the physical interval.
     intro hX u
@@ -193,16 +193,16 @@ starting vector, by `measurable_orderedBridgeRestricted_start`. -/
 theorem measurable_orderedBrownianBridgeKernel_start {n : ℕ} (T : ℝ≥0)
     (hT : (0 : ℝ) < T) (y : {y : Fin n → ℝ // StrictMono y}) :
     Measurable (fun x : {x : Fin n → ℝ // StrictMono x} =>
-      orderedBrownianBridgeKernel T hT x.1 y) := by
+      orderedBrownianBridgeKernel T hT x.val y) := by
   have hm : Measurable (fun x : {x : Fin n → ℝ // StrictMono x} =>
-      orderedBridgeRestricted T hT x.1 y.1) :=
-    (measurable_orderedBridgeRestricted_start T hT y.1).comp measurable_subtype_coe
+      orderedBridgeRestricted T hT x.val y.val) :=
+    (measurable_orderedBridgeRestricted_start T hT y.val).comp measurable_subtypeVal
   -- Both the survival mass and the restricted law depend measurably on the start.
   apply Measure.measurable_of_measurable_coe
   intro E hE
   change Measurable (fun x : {x : Fin n → ℝ // StrictMono x} =>
-    (orderedBridgeRestricted T hT x.1 y.1 univ)⁻¹ *
-      orderedBridgeRestricted T hT x.1 y.1 E)
+    (orderedBridgeRestricted T hT x.val y.val univ)⁻¹ *
+      orderedBridgeRestricted T hT x.val y.val E)
   exact ((Measure.measurable_coe MeasurableSet.univ).comp hm).inv.mul
     ((Measure.measurable_coe hE).comp hm)
 
@@ -291,22 +291,22 @@ theorem measurable_orderedBrownianBridgeKernel_start_lintegral {n : ℕ} (T : �
     (F : (Fin n → ℝ) × (Fin n → C(Icc (0 : ℝ) 1, ℝ)) → ℝ≥0∞)
     (hF : Measurable F) :
     Measurable (fun x : {x : Fin n → ℝ // StrictMono x} =>
-      ∫⁻ X, F (x.1, fun i => BrownianBridgeGibbs.bridgeTimeChange hT (X i))
-        ∂orderedBrownianBridgeKernel T hT x.1 y) := by
+      ∫⁻ X, F (x.val, fun i => BrownianBridgeGibbs.bridgeTimeChange hT (X i))
+        ∂orderedBrownianBridgeKernel T hT x.val y) := by
   let K : Kernel {x : Fin n → ℝ // StrictMono x}
       (Fin n → C(Icc (0 : ℝ) (T : ℝ), ℝ)) :=
-    ⟨fun x => orderedBrownianBridgeKernel T hT x.1 y,
+    ⟨fun x => orderedBrownianBridgeKernel T hT x.val y,
       measurable_orderedBrownianBridgeKernel_start T hT y⟩
   have : IsMarkovKernel K := ⟨fun x =>
-    (orderedBrownianBridgeKernel_isMarkov T hT x.1 x.2).isProbabilityMeasure y⟩
+    (orderedBrownianBridgeKernel_isMarkov T hT x.val x.property).isProbabilityMeasure y⟩
   have hU : Measurable (fun X : Fin n → C(Icc (0 : ℝ) (T : ℝ), ℝ) =>
       fun i => BrownianBridgeGibbs.bridgeTimeChange hT (X i)) :=
     .of_eval fun i => (BrownianBridgeGibbs.continuous_bridgeTimeChange hT).measurable.comp
       (measurable_pi_apply i)
   have hG : Measurable (fun p : {x : Fin n → ℝ // StrictMono x} ×
       (Fin n → C(Icc (0 : ℝ) (T : ℝ), ℝ)) =>
-      F (p.1.1, fun i => BrownianBridgeGibbs.bridgeTimeChange hT (p.2 i))) :=
-    hF.comp ((measurable_subtype_coe.comp measurable_fst).prodMk (hU.comp measurable_snd))
+      F (p.1.val, fun i => BrownianBridgeGibbs.bridgeTimeChange hT (p.2 i))) :=
+    hF.comp ((measurable_subtypeVal.comp measurable_fst).prodMk (hU.comp measurable_snd))
   -- Integrate the jointly measurable test against the measurable law.
   exact hG.lintegral_kernel_prod_right' (κ := K)
 
@@ -324,11 +324,11 @@ theorem lintegral_orderedBridgeRestricted_cut_suffix {n : ℕ} (T s : ℝ≥0)
     (∫⁻ X, F (fun i => X i ⟨s, s.coe_nonneg, hs.le⟩,
       fun i => BrownianBridgeGibbs.bridgeTimeChange (show (s : ℝ) < T from hs)
         (BrownianBridgeGibbs.bridgeSuffix (c := s) (X i)))
-      ∂orderedBridgeRestricted T hT x y.1) =
+      ∂orderedBridgeRestricted T hT x y.val) =
     ∫⁻ z : {z : Fin n → ℝ // StrictMono z},
-      ∫⁻ X, F (z.1, fun i => BrownianBridgeGibbs.bridgeTimeChange hq (X i))
-        ∂orderedBrownianBridgeKernel (T - s) hq z.1 y
-      ∂(((orderedBridgeRestricted T hT x y.1).map
+      ∫⁻ X, F (z.val, fun i => BrownianBridgeGibbs.bridgeTimeChange hq (X i))
+        ∂orderedBrownianBridgeKernel (T - s) hq z.val y
+      ∂(((orderedBridgeRestricted T hT x y.val).map
         (fun X => fun i => X i ⟨s, s.coe_nonneg, hs.le⟩)).comap Subtype.val) := by
   classical
   intro hq
@@ -341,12 +341,12 @@ theorem lintegral_orderedBridgeRestricted_cut_suffix {n : ℕ} (T s : ℝ≥0)
     fun i => p i ⟨s, s.coe_nonneg, le_rfl⟩
   let P := fun X : Fin n → C(Icc (0 : ℝ) (T : ℝ), ℝ) =>
     fun i => prefixPath hs.le (X i)
-  let M := Measure.pi fun i => (brownianBridgeLaw hT (x i) (y.1 i) standardWienerPathLaw :
+  let M := Measure.pi fun i => (brownianBridgeLaw hT (x i) (y.val i) standardWienerPathLaw :
     Measure C(Icc (0 : ℝ) (T : ℝ), ℝ)).map (prefixPath hs.le)
-  let w := fun p => productSuffixKernel hs y.1 p B
-  let g := fun z : C => ∫⁻ X, F (z.1, fun i =>
+  let w := fun p => productSuffixKernel hs y.val p B
+  let g := fun z : C => ∫⁻ X, F (z.val, fun i =>
     BrownianBridgeGibbs.bridgeTimeChange hq (X i))
-      ∂orderedBrownianBridgeKernel (T - s) hq z.1 y
+      ∂orderedBrownianBridgeKernel (T - s) hq z.val y
   let G := Function.extend (Subtype.val : C → Fin n → ℝ) g (fun _ => 0)
   have hC : MeasurableSet C := by
     change MeasurableSet {z : Fin n → ℝ | ∀ i j, i < j → z i < z j}
@@ -359,22 +359,22 @@ theorem lintegral_orderedBridgeRestricted_cut_suffix {n : ℕ} (T s : ℝ≥0)
     (ContinuousMap.measurable_eval _).comp (measurable_pi_apply i)
   have hP : Measurable P := .of_eval fun i =>
     (BrownianBridgeGibbs.measurable_prefixPath hs.le).comp (measurable_pi_apply i)
-  have hw : Measurable w := (productSuffixKernel hs y.1).measurable_coe hB
+  have hw : Measurable w := (productSuffixKernel hs y.val).measurable_coe hB
   have hg : Measurable g := measurable_orderedBrownianBridgeKernel_start_lintegral _ hq y F hF
-  have hG : Measurable G := (MeasurableEmbedding.subtype_coe hC).measurable_extend hg
+  have hG : Measurable G := (MeasurableEmbedding.subtypeVal hC).measurable_extend hg
     measurable_const
   have hF' : Measurable (fun v : (Fin n → C(Icc (0 : ℝ) (s : ℝ), ℝ)) ×
       (Fin n → C(Icc (0 : ℝ) 1, ℝ)) => F (e v.1, v.2)) :=
     hF.comp ((he.comp measurable_fst).prodMk measurable_snd)
   -- Split the restricted whole bridge into prefix and suffix survival.
-  have hsplit := lintegral_orderedBridgeRestricted_prefix_suffix T s hT hs x y.1 _ hF'
-  change (∫⁻ X, F (e (P X), _) ∂orderedBridgeRestricted T hT x y.1) = _ at hsplit
-  change (∫⁻ X, F (e (P X), _) ∂orderedBridgeRestricted T hT x y.1) = _
+  have hsplit := lintegral_orderedBridgeRestricted_prefix_suffix T s hT hs x y.val _ hF'
+  change (∫⁻ X, F (e (P X), _) ∂orderedBridgeRestricted T hT x y.val) = _ at hsplit
+  change (∫⁻ X, F (e (P X), _) ∂orderedBridgeRestricted T hT x y.val) = _
   rw [hsplit]
   -- On surviving prefixes, the cut is ordered and the suffix identity applies.
   have hinner : ∀ᵐ p ∂M.restrict A,
       (∫⁻ q in B, F (e p, fun i => BrownianBridgeGibbs.bridgeTimeChange
-        (show (s : ℝ) < T from hs) (q i)) ∂productSuffixKernel hs y.1 p) = w p * G (e p) := by
+        (show (s : ℝ) < T from hs) (q i)) ∂productSuffixKernel hs y.val p) = w p * G (e p) := by
     filter_upwards [ae_restrict_mem (μ := M) hA] with p hp
     have hz : StrictMono (e p) := hp ⟨s, s.coe_nonneg, le_rfl⟩
     have hval : G (e p) = g ⟨e p, hz⟩ :=
@@ -388,7 +388,8 @@ theorem lintegral_orderedBridgeRestricted_cut_suffix {n : ℕ} (T s : ℝ≥0)
       .of_eval fun i => (BrownianBridgeGibbs.continuous_bridgeTimeChange _).measurable.comp
         (measurable_pi_apply i)
     have hFp : Measurable (fun q => F (e p, q)) := hF.comp (measurable_const.prodMk measurable_id)
-    rw [← lintegral_map hFp hU, map_restrict_productSuffixKernel_eq_ordered hs y.1 y.2 p hz,
+    rw [← lintegral_map hFp hU,
+        map_restrict_productSuffixKernel_eq_ordered hs y.val y.property p hz,
       lintegral_smul_measure, lintegral_map hFp hV, hval]
     rfl
   calc
@@ -396,15 +397,16 @@ theorem lintegral_orderedBridgeRestricted_cut_suffix {n : ℕ} (T s : ℝ≥0)
     _ = ∫⁻ p, G (e p) ∂(M.restrict A).withDensity w := by
       symm
       exact lintegral_withDensity_eq_lintegral_mul _ hw (hG.comp he)
-    _ = ∫⁻ p, G (e p) ∂(orderedBridgeRestricted T hT x y.1).map P := by
-      rw [map_orderedBridgeRestricted_prefix T s hT hs x y.1]
-    _ = ∫⁻ z, G z ∂(orderedBridgeRestricted T hT x y.1).map (e ∘ P) :=
+    _ = ∫⁻ p, G (e p) ∂(orderedBridgeRestricted T hT x y.val).map P := by
+      rw [map_orderedBridgeRestricted_prefix T s hT hs x y.val]
+    _ = ∫⁻ z, G z ∂(orderedBridgeRestricted T hT x y.val).map (e ∘ P) :=
       (lintegral_map hG he).symm.trans (by rw [Measure.map_map he hP])
-    _ = ∫⁻ z : C, g z ∂(((orderedBridgeRestricted T hT x y.1).map (e ∘ P)).comap Subtype.val) := by
-      have hsupport : ∀ᵐ z ∂(orderedBridgeRestricted T hT x y.1).map (e ∘ P), z ∈ C := by
+    _ = ∫⁻ z : C, g z ∂(((orderedBridgeRestricted T hT x y.val).map (e ∘
+        P)).comap Subtype.val) := by
+      have hsupport : ∀ᵐ z ∂(orderedBridgeRestricted T hT x y.val).map (e ∘ P), z ∈ C := by
         apply (ae_map_iff (he.comp hP).aemeasurable hC).2
         filter_upwards [ae_restrict_mem (μ := Measure.pi fun i =>
-          (brownianBridgeLaw hT (x i) (y.1 i) standardWienerPathLaw :
+          (brownianBridgeLaw hT (x i) (y.val i) standardWienerPathLaw :
             Measure C(Icc (0 : ℝ) (T : ℝ), ℝ))) measurableSet_ordered_paths] with X hX
         exact hX ⟨s, s.coe_nonneg, hs.le⟩
       conv_lhs => rw [← Measure.restrict_eq_self_of_ae_mem hsupport]
@@ -430,12 +432,12 @@ theorem orderedBrownianBridgeKernel_cut_suffix {n : ℕ} (T s : ℝ≥0)
         (BrownianBridgeGibbs.bridgeSuffix (c := s) (X i)))
       ∂orderedBrownianBridgeKernel T hT x y) =
     ∫⁻ z : {z : Fin n → ℝ // StrictMono z},
-      ∫⁻ X, F (z.1, fun i => BrownianBridgeGibbs.bridgeTimeChange hq (X i))
-        ∂orderedBrownianBridgeKernel (T - s) hq z.1 y
+      ∫⁻ X, F (z.val, fun i => BrownianBridgeGibbs.bridgeTimeChange hq (X i))
+        ∂orderedBrownianBridgeKernel (T - s) hq z.val y
       ∂(((volume.withDensity (fun z : Fin n → ℝ => ENNReal.ofReal
         (Matrix.det (fun i j => gaussianPDFReal (x i) s (z j)) *
-          Matrix.det (fun i j => gaussianPDFReal (z i) (T - s) (y.1 j)) /
-          Matrix.det (fun i j => gaussianPDFReal (x i) T (y.1 j))))).restrict
+          Matrix.det (fun i j => gaussianPDFReal (z i) (T - s) (y.val j)) /
+          Matrix.det (fun i j => gaussianPDFReal (x i) T (y.val j))))).restrict
             {z | StrictMono z}).comap Subtype.val) := by
   intro hq
   let e := fun X : Fin n → C(Icc (0 : ℝ) (T : ℝ), ℝ) =>
@@ -444,13 +446,13 @@ theorem orderedBrownianBridgeKernel_cut_suffix {n : ℕ} (T s : ℝ≥0)
     (ContinuousMap.measurable_eval _).comp (measurable_pi_apply i)
   -- Replace the determinant density by the exact normalized interior law.
   rw [← (orderedBrownianBridgeKernel_interior_density T s hT hs hsT x hx y).1]
-  change (∫⁻ X, F (e X, _) ∂((orderedBridgeRestricted T hT x y.1 univ)⁻¹ •
-      orderedBridgeRestricted T hT x y.1)) =
+  change (∫⁻ X, F (e X, _) ∂((orderedBridgeRestricted T hT x y.val univ)⁻¹ •
+      orderedBridgeRestricted T hT x y.val)) =
     ∫⁻ z : {z : Fin n → ℝ // StrictMono z},
-      ∫⁻ X, F (z.1, fun i => BrownianBridgeGibbs.bridgeTimeChange hq (X i))
-        ∂orderedBrownianBridgeKernel (T - s) hq z.1 y
-      ∂((((orderedBridgeRestricted T hT x y.1 univ)⁻¹ •
-        orderedBridgeRestricted T hT x y.1).map e).comap Subtype.val)
+      ∫⁻ X, F (z.val, fun i => BrownianBridgeGibbs.bridgeTimeChange hq (X i))
+        ∂orderedBrownianBridgeKernel (T - s) hq z.val y
+      ∂((((orderedBridgeRestricted T hT x y.val univ)⁻¹ •
+        orderedBridgeRestricted T hT x y.val).map e).comap Subtype.val)
   -- Move the common normalization through the marginal and its comap.
   rw [Measure.map_smul (hf := he.aemeasurable), Measure.comap_smul,
     lintegral_smul_measure, lintegral_smul_measure]

@@ -60,28 +60,28 @@ def SegData.trimmed {hn : ((8 * p : ℕ) : ZMod p) = 0} {E : D.Quads h P} {t₀ 
   proj_src := fun _ _ h1 => Z.proj_src h1
   proj_tgt := fun _ _ h1 => Z.proj_tgt T H h1
   lift_card := Z.lift_card
-  start := fun ℓ => D.hs ℓ.1.1
+  start := fun ℓ => D.hs ℓ.val.1
   slen := fun ℓ => Z.N ℓ
-  slen_pos := fun ℓ => Z.N_pos ℓ ℓ.2
+  slen_pos := fun ℓ => Z.N_pos ℓ ℓ.property
   seg := fun ℓ i => Z.cls ℓ i
-  seg_start := fun ℓ => Z.src_zero ℓ.2
-  chain := fun ℓ i hi => (Z.sTgt_cls T H ℓ.2 (by omega)).trans (Z.tgt_src ℓ ℓ.2 i hi)
-  trim := fun ℓ i h1 hi j => Z.src_ne ℓ.2 hi h1 j
+  seg_start := fun ℓ => Z.src_zero ℓ.property
+  chain := fun ℓ i hi => (Z.sTgt_cls T H ℓ.property (by omega)).trans (Z.tgt_src ℓ ℓ.property i hi)
+  trim := fun ℓ i h1 hi j => Z.src_ne ℓ.property hi h1 j
   ends := fun ℓ Y h1 =>
-    Z.tgt_last ℓ.2
+    Z.tgt_last ℓ.property
       (by
-        have := Z.N_pos ℓ ℓ.2
-        rwa [Z.sTgt_cls T H ℓ.2 (by omega)] at h1)
+        have := Z.N_pos ℓ ℓ.property
+        rwa [Z.sTgt_cls T H ℓ.property (by omega)] at h1)
   piece := fun ℓ i => if i < Z.N ℓ then Ioo (Z.c ℓ i) (Z.d ℓ i) else ∅
   piece_meas := fun ℓ i => by split_ifs <;> measurability
   piece_sub := fun ℓ i => by
     split_ifs with hi
     · intro y hy
-      have h1 := Z.le_c ℓ ℓ.2 i hi
-      have h2 := Z.d_le ℓ ℓ.2 i hi
-      have h3 := Z.trim ℓ ℓ.2
+      have h1 := Z.le_c ℓ ℓ.property i hi
+      have h2 := Z.d_le ℓ ℓ.property i hi
+      have h3 := Z.trim ℓ ℓ.property
       have h4 : y ∈ Ioo 0 (Z.b ℓ) := ⟨by linarith [h3.a_pos, hy.1], by linarith [hy.2]⟩
-      exact ⟨Z.L_sub ℓ.2, ⟨h4.1, h4.2.trans h3.b_lt⟩, h3.dom y h4⟩
+      exact ⟨Z.L_sub ℓ.property, ⟨h4.1, h4.2.trans h3.b_lt⟩, h3.dom y h4⟩
     · exact empty_subset _
   piece_disj := by
     -- the segments are in order
@@ -95,20 +95,20 @@ def SegData.trimmed {hn : ((8 * p : ℕ) : ZMod p) = 0} {E : D.Quads h P} {t₀ 
     intro ℓ i j hi hj hij
     simp only [hi, hj, ite_true]
     rcases lt_or_gt_of_ne hij with h1 | h1
-    · exact disjoint_left.2 fun y hy hy' => by linarith [key ℓ ℓ.2 i j h1 hj, hy.2, hy'.1]
-    · exact disjoint_left.2 fun y hy hy' => by linarith [key ℓ ℓ.2 j i h1 hi, hy.1, hy'.2]
+    · exact disjoint_left.2 fun y hy hy' => by linarith [key ℓ ℓ.property i j h1 hj, hy.2, hy'.1]
+    · exact disjoint_left.2 fun y hy hy' => by linarith [key ℓ ℓ.property j i h1 hi, hy.1, hy'.2]
   end_metric := fun Y A hA =>
     by
     obtain ⟨ρ, h1, h2, h3⟩ := Z.end_metric T H hF hdet Tu Y A hA
     refine ⟨ρ, h1, h2, fun ℓ i hi hY h4 => ?_⟩
     simp only [hi, ite_true]
-    exact h3 ℓ ℓ.2 i hi hY h4
+    exact h3 ℓ ℓ.property i hi hY h4
   test_metric := fun s α hs =>
     by
     obtain ⟨ρ, h1, h2, h3⟩ := Z.test_metric T H hF hdet Tu hs
     refine ⟨ρ, h1, h2, fun ℓ i hi hY => ?_⟩
     simp only [hi, ite_true]
-    exact h3 ℓ ℓ.2 i hi hY
+    exact h3 ℓ ℓ.property i hi hY
 
 end
 

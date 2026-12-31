@@ -236,7 +236,7 @@ theorem ouSemigroup_eq_resample (hp : IsProbWeights p) (t : ℝ) (F : (∀ i, Ω
   conv_rhs => rw [← sum_hoeffding hp F]
   rw [map_sum, ouSemigroup_apply]
   refine sum_congr rfl fun S _ => ?_
-  rw [resample_hoeffding hp, univ_inter, ← Real.exp_nat_mul]
+  rw [resample_hoeffding hp, univ_inter, ← Real.exp_natCast_mul]
   congr 2
   ring
 
@@ -299,7 +299,7 @@ theorem continuous_ouSemigroup (hp : IsProbWeights p) (F : (∀ i, Ω i) → ℝ
 /-- `E[π_S F] = 0` for `S ≠ ∅`. -/
 theorem expect_hoeffding_eq_zero (hp : IsProbWeights p) {S : Finset ι} (hS : S ≠ ∅)
     (F : (∀ i, Ω i) → ℝ) : expect p (hoeffding p S F) = 0 := by
-  obtain ⟨a, ha⟩ := nonempty_iff_ne_empty.2 hS
+  obtain ⟨a, ha⟩ := ne_empty_iff_nonempty.mp hS
   rw [← expect_condOut hp {a}, condOut_hoeffding_of_mem hp ha]
   simp [expect]
 
@@ -311,7 +311,7 @@ private theorem ouSemigroup_apply_eq_expect_add (t : ℝ) (F : (∀ i, Ω i) →
 
 private theorem cast_card_pos_of_mem_erase_empty {S : Finset ι} (hS : S ∈ univ.erase ∅) :
     (0 : ℝ) < #S :=
-  Nat.cast_pos.2 (card_pos.2 (nonempty_iff_ne_empty.2 (ne_of_mem_erase hS)))
+  Nat.cast_pos.2 (card_pos.2 (ne_empty_iff_nonempty.mp (ne_of_mem_erase hS)))
 
 /-- `P_t F → E[F]` as `t → ∞`. -/
 theorem tendsto_ouSemigroup (F : (∀ i, Ω i) → ℝ) (x : ∀ i, Ω i) :
@@ -358,7 +358,7 @@ theorem ouSemigroup_grad_eq_resample (hp : IsProbWeights p) (a : ι) (t : ℝ)
     have h2 : (#(univ.erase a ∩ S) : ℝ) = #S - 1 := by
       rw [erase_inter, univ_inter, card_erase_of_mem ha, Nat.cast_sub (card_pos.2 ⟨a, ha⟩),
         Nat.cast_one]
-    rw [← Real.exp_nat_mul, ← Real.exp_add, h2]
+    rw [← Real.exp_natCast_mul, ← Real.exp_add, h2]
     congr 1
     ring
   · simp

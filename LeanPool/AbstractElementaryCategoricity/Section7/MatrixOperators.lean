@@ -345,11 +345,11 @@ theorem infra_78_opMatrix_coherent (i k : (Order.succ ρ).ord.ToType) (hik : i �
       (π : Infra78Step κ → κ.ord.ToType → κ.ord.ToType)
       (hπ : ∀ a b, π (infra78StepComp a b) = π b ∘ π a)
       (IHf : ∀ y, y < k → ∀ x, x ≤ y → f (c y).e = π (m x y) ∘ f (c x).e),
-      π (m j0.1 k) ∘ f (c j0.1).e = π (m i k) ∘ f (c i).e := by
+      π (m j0.val k) ∘ f (c j0.val).e = π (m i k) ∘ f (c i).e := by
     intro D f π hπ IHf
-    rcases le_total i j0.1 with h | h
-    · rw [IHf j0.1 j0.2 i h, hC i j0.1 k h j0.2.le, hπ]; rfl
-    · rw [IHf i hik j0.1 h, hC j0.1 i k h hik.le, hπ]; rfl
+    rcases le_total i j0.val with h | h
+    · rw [IHf j0.val j0.property i h, hC i j0.val k h j0.property.le, hπ]; rfl
+    · rw [IHf i hik j0.val h, hC j0.val i k h hik.le, hπ]; rfl
   refine ⟨?_, ?_⟩
   · rw [congrArg Infra78MarkData.g hL]
     exact key (fun e => e.g) (fun a => a.1) (fun _ _ => rfl) (fun y hy x hx => (IH y hy x hx).1)
@@ -405,7 +405,7 @@ theorem infra_78_Slists_card {C : Type u} {cIdx : Type u} (S : Set C) {ρ ℓ : 
     (hρ0 : ρ ≠ 0) (hS : #S ≤ ρ) (hc : #cIdx ≤ ℓ) (hpow : ρ ^ ℓ = ρ) :
     #{d : cIdx → C // Set.range d ⊆ S} ≤ ρ := by
   have hinj : Function.Injective (fun d : {d : cIdx → C // Set.range d ⊆ S} =>
-      fun i => (⟨d.1 i, d.2 ⟨i, rfl⟩⟩ : S)) := by
+      fun i => (⟨d.val i, d.property ⟨i, rfl⟩⟩ : S)) := by
     intro d e h
     apply Subtype.ext
     funext i

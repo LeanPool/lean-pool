@@ -22,6 +22,7 @@ import Mathlib.Tactic.NormNum.DivMod
 import Mathlib.Tactic.NormNum.OfScientific
 import Mathlib.Tactic.NormNum.Pow
 import Mathlib.Tactic.Positivity.Finset
+public import Mathlib.Logic.Embedding.Set
 
 /-!
 Reusable lemmas for counting edges with coordinate-wise constraints relative to a threshold `two`.
@@ -46,19 +47,19 @@ abbrev Big : Type := Set.Ici two
 
 /-- Imported auxiliary declaration for the 2-coloring one-round formalization. -/
 def Pat0000 (e : Edge n) : Prop :=
-  e.1 0 < two ∧ e.1 1 < two ∧ e.1 2 < two ∧ e.1 3 < two
+  e.val 0 < two ∧ e.val 1 < two ∧ e.val 2 < two ∧ e.val 3 < two
 
 /-- Imported auxiliary declaration for the 2-coloring one-round formalization. -/
 def Pat1111 (e : Edge n) : Prop :=
-  two ≤ e.1 0 ∧ two ≤ e.1 1 ∧ two ≤ e.1 2 ∧ two ≤ e.1 3
+  two ≤ e.val 0 ∧ two ≤ e.val 1 ∧ two ≤ e.val 2 ∧ two ≤ e.val 3
 
 /-- Imported auxiliary declaration for the 2-coloring one-round formalization. -/
 def Pat1001 (e : Edge n) : Prop :=
-  two ≤ e.1 0 ∧ e.1 1 < two ∧ e.1 2 < two ∧ two ≤ e.1 3
+  two ≤ e.val 0 ∧ e.val 1 < two ∧ e.val 2 < two ∧ two ≤ e.val 3
 
 /-- Imported auxiliary declaration for the 2-coloring one-round formalization. -/
 def Pat0110 (e : Edge n) : Prop :=
-  e.1 0 < two ∧ two ≤ e.1 1 ∧ two ≤ e.1 2 ∧ e.1 3 < two
+  e.val 0 < two ∧ two ≤ e.val 1 ∧ two ≤ e.val 2 ∧ e.val 3 < two
 
 instance : DecidablePred (Pat0000 (two := two)) := by
   intro e
@@ -81,13 +82,13 @@ instance : DecidablePred (Pat0110 (two := two)) := by
   infer_instance
 
 private lemma big_ne_small {n : Nat} {two : Sym n} (x : Big (two := two)) (y : Small (two := two)) :
-    (x.1 : Sym n) ≠ y.1 := by
+    (x.val : Sym n) ≠ y.val := by
   intro hxy
-  have hx : two ≤ (y.1 : Sym n) := hxy ▸ x.2
-  exact (not_lt_of_ge hx) y.2
+  have hx : two ≤ (y.val : Sym n) := hxy ▸ x.property
+  exact (not_lt_of_ge hx) y.property
 
 private lemma small_ne_big {n : Nat} {two : Sym n} (x : Small (two := two)) (y : Big (two := two)) :
-    (x.1 : Sym n) ≠ y.1 := by
+    (x.val : Sym n) ≠ y.val := by
   intro hxy
   exact big_ne_small (two := two) (x := y) (y := x) hxy.symm
 
@@ -104,7 +105,7 @@ private lemma disjoint_range_big_small {n : Nat} {two : Sym n}
   intro x hx hy
   rcases hx with ⟨i, rfl⟩
   rcases hy with ⟨j, h⟩
-  have h' : (ad i).1 = (bc j).1 := by simpa [bigValEmbedding, smallValEmbedding] using h.symm
+  have h' : (ad i).val = (bc j).val := by simpa [bigValEmbedding, smallValEmbedding] using h.symm
   exact (big_ne_small (two := two) (x := ad i) (y := bc j) h').elim
 
 private lemma disjoint_range_small_big {n : Nat} {two : Sym n}
@@ -114,7 +115,7 @@ private lemma disjoint_range_small_big {n : Nat} {two : Sym n}
   intro x hx hy
   rcases hx with ⟨i, rfl⟩
   rcases hy with ⟨j, h⟩
-  have h' : (bc i).1 = (ad j).1 := by simpa [bigValEmbedding, smallValEmbedding] using h.symm
+  have h' : (bc i).val = (ad j).val := by simpa [bigValEmbedding, smallValEmbedding] using h.symm
   exact (small_ne_big (two := two) (x := bc i) (y := ad j) h').elim
 
 private def outerPos : Fin 2 ↪ Fin 4 where
@@ -165,20 +166,20 @@ private def embedding0110 {n : Nat} (two : Sym n) (ad : Fin 2 ↪ Big (two := tw
 private def tuple1001 {n : Nat} (two : Sym n) (ad : Fin 2 ↪ Big (two := two))
     (bc : Fin 2 ↪ Small (two := two)) : Tuple 4 n :=
   fun i =>
-    match i.1 with
-    | 0 => (ad 0).1
-    | 1 => (bc 0).1
-    | 2 => (bc 1).1
-    | _ => (ad 1).1
+    match i.val with
+    | 0 => (ad 0).val
+    | 1 => (bc 0).val
+    | 2 => (bc 1).val
+    | _ => (ad 1).val
 
 private def tuple0110 {n : Nat} (two : Sym n) (ad : Fin 2 ↪ Big (two := two))
     (bc : Fin 2 ↪ Small (two := two)) : Tuple 4 n :=
   fun i =>
-    match i.1 with
-    | 0 => (bc 0).1
-    | 1 => (ad 0).1
-    | 2 => (ad 1).1
-    | _ => (bc 1).1
+    match i.val with
+    | 0 => (bc 0).val
+    | 1 => (ad 0).val
+    | 2 => (ad 1).val
+    | _ => (bc 1).val
 
 private lemma tuple1001_eq_embedding1001 {n : Nat} {two : Sym n} (ad : Fin 2 ↪ Big (two := two))
     (bc : Fin 2 ↪ Small (two := two)) :
@@ -208,19 +209,19 @@ theorem card_pat0000 :
   classical
   let toEmb : {e : Edge n // Pat0000 (two := two) e} → (Fin 4 ↪ Small (two := two)) :=
     fun e =>
-      (⟨e.1.1, e.1.2⟩ : Fin 4 ↪ Sym n).codRestrict (Set.Iio two) (by
+      (⟨e.val.val, e.val.property⟩ : Fin 4 ↪ Sym n).codRestrict (Set.Iio two) (by
         intro i
         fin_cases i
-        · simpa [Pat0000] using e.2.1
-        · simpa [Pat0000] using e.2.2.1
-        · simpa [Pat0000] using e.2.2.2.1
-        · simpa [Pat0000] using e.2.2.2.2)
+        · simpa [Pat0000] using e.property.1
+        · simpa [Pat0000] using e.property.2.1
+        · simpa [Pat0000] using e.property.2.2.1
+        · simpa [Pat0000] using e.property.2.2.2)
   let ofEmb : (Fin 4 ↪ Small (two := two)) → {e : Edge n // Pat0000 (two := two) e} :=
     fun x =>
-      ⟨⟨fun i => (x i).1, by
+      ⟨⟨fun i => (x i).val, by
           intro i j hij
           exact x.injective (Subtype.ext hij)⟩,
-        ⟨(x 0).2, (x 1).2, (x 2).2, (x 3).2⟩⟩
+        ⟨(x 0).property, (x 1).property, (x 2).property, (x 3).property⟩⟩
   have hEquiv : {e : Edge n // Pat0000 (two := two) e} ≃ (Fin 4 ↪ Small (two := two)) :=
     { toFun := toEmb
       invFun := ofEmb
@@ -244,19 +245,19 @@ theorem card_pat1111 :
   classical
   let toEmb : {e : Edge n // Pat1111 (two := two) e} → (Fin 4 ↪ Big (two := two)) :=
     fun e =>
-      (⟨e.1.1, e.1.2⟩ : Fin 4 ↪ Sym n).codRestrict (Set.Ici two) (by
+      (⟨e.val.val, e.val.property⟩ : Fin 4 ↪ Sym n).codRestrict (Set.Ici two) (by
         intro i
         fin_cases i
-        · simpa [Pat1111] using e.2.1
-        · simpa [Pat1111] using e.2.2.1
-        · simpa [Pat1111] using e.2.2.2.1
-        · simpa [Pat1111] using e.2.2.2.2)
+        · simpa [Pat1111] using e.property.1
+        · simpa [Pat1111] using e.property.2.1
+        · simpa [Pat1111] using e.property.2.2.1
+        · simpa [Pat1111] using e.property.2.2.2)
   let ofEmb : (Fin 4 ↪ Big (two := two)) → {e : Edge n // Pat1111 (two := two) e} :=
     fun x =>
-      ⟨⟨fun i => (x i).1, by
+      ⟨⟨fun i => (x i).val, by
           intro i j hij
           exact x.injective (Subtype.ext hij)⟩,
-        ⟨(x 0).2, (x 1).2, (x 2).2, (x 3).2⟩⟩
+        ⟨(x 0).property, (x 1).property, (x 2).property, (x 3).property⟩⟩
   have hEquiv : {e : Edge n // Pat1111 (two := two) e} ≃ (Fin 4 ↪ Big (two := two)) :=
     { toFun := toEmb
       invFun := ofEmb
@@ -282,24 +283,24 @@ theorem card_pat1001 :
   let toProd : {e : Edge n // Pat1001 (two := two) e} →
       (Fin 2 ↪ Big (two := two)) × (Fin 2 ↪ Small (two := two)) :=
     fun e =>
-      let emb : Fin 4 ↪ Sym n := ⟨e.1.1, e.1.2⟩
+      let emb : Fin 4 ↪ Sym n := ⟨e.val.val, e.val.property⟩
       ( (outerPos.trans emb).codRestrict (Set.Ici two) (by
             intro i
             fin_cases i
-            · simpa [emb, Pat1001] using e.2.1
-            · simpa [emb, Pat1001] using e.2.2.2.2)
+            · simpa [emb, Pat1001] using e.property.1
+            · simpa [emb, Pat1001] using e.property.2.2.2)
       , (innerPos.trans emb).codRestrict (Set.Iio two) (by
             intro i
             fin_cases i
-            · simpa [emb, Pat1001] using e.2.2.1
-            · simpa [emb, Pat1001] using e.2.2.2.1) )
+            · simpa [emb, Pat1001] using e.property.2.1
+            · simpa [emb, Pat1001] using e.property.2.2.1) )
   let ofProd : (Fin 2 ↪ Big (two := two)) × (Fin 2 ↪ Small (two := two)) →
       {e : Edge n // Pat1001 (two := two) e} :=
     fun p =>
       let ad := p.1
       let bc := p.2
       ⟨⟨tuple1001 two ad bc, tuple1001_injective (two := two) ad bc⟩,
-        ⟨(ad 0).2, (bc 0).2, (bc 1).2, (ad 1).2⟩⟩
+        ⟨(ad 0).property, (bc 0).property, (bc 1).property, (ad 1).property⟩⟩
   have hEquiv : {e : Edge n // Pat1001 (two := two) e}
       ≃ (Fin 2 ↪ Big (two := two)) × (Fin 2 ↪ Small (two := two)) :=
     { toFun := toProd
@@ -329,24 +330,24 @@ theorem card_pat0110 :
   let toProd : {e : Edge n // Pat0110 (two := two) e} →
       (Fin 2 ↪ Big (two := two)) × (Fin 2 ↪ Small (two := two)) :=
     fun e =>
-      let emb : Fin 4 ↪ Sym n := ⟨e.1.1, e.1.2⟩
+      let emb : Fin 4 ↪ Sym n := ⟨e.val.val, e.val.property⟩
       ( (innerPos.trans emb).codRestrict (Set.Ici two) (by
             intro i
             fin_cases i
-            · simpa [emb, Pat0110] using e.2.2.1
-            · simpa [emb, Pat0110] using e.2.2.2.1)
+            · simpa [emb, Pat0110] using e.property.2.1
+            · simpa [emb, Pat0110] using e.property.2.2.1)
       , (outerPos.trans emb).codRestrict (Set.Iio two) (by
             intro i
             fin_cases i
-            · simpa [emb, Pat0110] using e.2.1
-            · simpa [emb, Pat0110] using e.2.2.2.2) )
+            · simpa [emb, Pat0110] using e.property.1
+            · simpa [emb, Pat0110] using e.property.2.2.2) )
   let ofProd : (Fin 2 ↪ Big (two := two)) × (Fin 2 ↪ Small (two := two)) →
       {e : Edge n // Pat0110 (two := two) e} :=
     fun p =>
       let ad := p.1
       let bc := p.2
       ⟨⟨tuple0110 two ad bc, tuple0110_injective (two := two) ad bc⟩,
-        ⟨(bc 0).2, (ad 0).2, (ad 1).2, (bc 1).2⟩⟩
+        ⟨(bc 0).property, (ad 0).property, (ad 1).property, (bc 1).property⟩⟩
   have hEquiv : {e : Edge n // Pat0110 (two := two) e}
       ≃ (Fin 2 ↪ Big (two := two)) × (Fin 2 ↪ Small (two := two)) :=
     { toFun := toProd

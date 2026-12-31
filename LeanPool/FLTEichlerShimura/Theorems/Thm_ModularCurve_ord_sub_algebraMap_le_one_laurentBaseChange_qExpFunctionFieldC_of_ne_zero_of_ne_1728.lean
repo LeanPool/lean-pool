@@ -502,7 +502,7 @@ abbrev CF (Γ : Subgroup SL(2, ℤ)) : Type :=
   ↥(laurentBaseChange ℂ (qExpFunctionFieldC ℚ Γ))
 
 def pres (x : CF Γ) : Pres Γ (x : LaurentSeries ℂ) :=
-  Classical.choice (exists_pres hT (x : LaurentSeries ℂ) x.2)
+  Classical.choice (exists_pres hT (x : LaurentSeries ℂ) x.property)
 
 def mu (τ : ℍ) (x : CF Γ) : WithTop ℤ :=
   meromorphicOrderAt (fun z : ℂ => realizeG (Γ := Γ) (x : LaurentSeries ℂ) (ofComplex z)) (τ : ℂ)
@@ -819,8 +819,9 @@ theorem HH_apply_ne_zero (z : ℍ) : (HH : ModularForm (Γ : Subgroup (GL (Fin 2
 
 theorem HH_ne_zero : (HH : ModularForm (Γ : Subgroup (GL (Fin 2) ℝ)) 12) ≠ 0 := by
   intro h
-  have := congrArg (fun f : ModularForm (Γ : Subgroup (GL (Fin 2) ℝ)) 12 => (f : ℍ → ℂ) I) h
-  exact HH_apply_ne_zero (Γ := Γ) I (by simpa using this)
+  have := congrArg
+    (fun f : ModularForm (Γ : Subgroup (GL (Fin 2) ℝ)) 12 => (f : ℍ → ℂ) UpperHalfPlane.I) h
+  exact HH_apply_ne_zero (Γ := Γ) UpperHalfPlane.I (by simpa using this)
 
 theorem GG_div_HH (z : ℍ) :
     (GG : ModularForm (Γ : Subgroup (GL (Fin 2) ℝ)) 12) z / (HH : ModularForm (Γ : Subgroup (GL (Fin
@@ -968,13 +969,13 @@ theorem A_le {Q : AlgebraicCurve.Place ℂ (CF Γ)} (hQ : y ∈ Q.toValuationSub
     (a : CF Γ) ∈ Q.toValuationSubring := by
   have hle : A y ≤ valSubalgebra Q :=
     Algebra.adjoin_le (Set.singleton_subset_iff.mpr ((mem_valSubalgebra).mpr hQ))
-  exact (mem_valSubalgebra).mp (hle a.2)
+  exact (mem_valSubalgebra).mp (hle a.property)
 
 theorem forall_algebraMap_B_mem {Q : AlgebraicCurve.Place ℂ (CF Γ)}
     (hQ : y ∈ Q.toValuationSubring) :
     ∀ b : B y, algebraMap (B y) (CF Γ) b ∈ Q.toValuationSubring := by
   intro b
-  obtain ⟨p, hp, hpb⟩ := (mem_B_iff y).mp b.2
+  obtain ⟨p, hp, hpb⟩ := (mem_B_iff y).mp b.property
   rw [algebraMap_B_apply]
   refine Q.mem_of_eval_monic_eq_zero (P := p.map (algebraMap (A y) (CF Γ))) (hp.map _)
     (fun i => ?_) ?_
@@ -1006,7 +1007,7 @@ theorem isIntegral_of_forall_mem_pt (x : CF Γ) (hx : ∀ τ : ℍ, x ∈ (pt hT
     rw [div_eq_iff (qL_ne_zero hT P.h P.h_ne), P.eq]
   rw [hxeq, ← hy] at hint
   have := AlgebraicCurve.isIntegral_adjoin_intermediateField_mk
-    (laurentBaseChange ℂ (qExpFunctionFieldC ℚ Γ)) y.2 x.2 hint
+    (laurentBaseChange ℂ (qExpFunctionFieldC ℚ Γ)) y.property x.property hint
   simpa using this
 
 open AlgebraicCurve in
@@ -1082,7 +1083,7 @@ theorem mem_of_ord_nonneg (v : AlgebraicCurve.Place ℂ (CF Γ)) {f : CF Γ} (h 
   rw [hu]
   obtain ⟨n, hn⟩ := Int.eq_ofNat_of_zero_le h
   rw [hn, zpow_natCast]
-  exact mul_mem (u : v.toValuationSubring).2 (pow_mem π.2 n)
+  exact mul_mem (u : v.toValuationSubring).property (pow_mem π.property n)
 
 include hT hy hΓ in
 theorem ord_sub_le_one (a : ℂ) (ha₀ : a ≠ 0) (ha₁₇₂₈ : a ≠ 1728) (P : AlgebraicCurve.Place ℂ (CF Γ))

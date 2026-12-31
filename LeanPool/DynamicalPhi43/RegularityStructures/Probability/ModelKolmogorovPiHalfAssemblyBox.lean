@@ -106,7 +106,7 @@ theorem piHalfStmt_of_unitBox (𝒯 : RegularityStructure ι) (γ κbar θ : ℝ
     calc ∫⁻ ω, (Z ω).piNormOn γ S ^ p ∂P
         ≤ ∫⁻ ω, ∑ z ∈ s, ((fun ω => (Z ω).translate (a z)) ω).piNormOn γ (T z) ^ p ∂P :=
           lintegral_mono fun ω => by
-            exact (pow_le_pow_left' (hpt ω) p).trans (ennreal_finset_sup_pow_le_sum _ _ hp)
+            exact (pow_le_pow_left (hpt ω) p).trans (ennreal_finset_sup_pow_le_sum _ _ hp)
       _ = ∑ z ∈ s, ∫⁻ ω, ((fun ω => (Z ω).translate (a z)) ω).piNormOn γ (T z) ^ p ∂P :=
           lintegral_finsetSum' s fun z hz => ((key z hz).1 _ (hmem z)).1.pow_const p
       _ ≤ ∑ z ∈ s, ENNReal.ofReal (KPz z Cbar * C ^ p) :=
@@ -128,7 +128,7 @@ theorem piHalfStmt_of_unitBox (𝒯 : RegularityStructure ι) (γ κbar θ : ℝ
         ≤ ∫⁻ ω, ∑ z ∈ s, ((fun ω => (Z₁ ω).translate (a z)) ω).piDiffNormOn
             ((fun ω => (Z₂ ω).translate (a z)) ω) γ (T z) ^ p ∂P :=
           lintegral_mono fun ω => by
-            exact (pow_le_pow_left' (hpt ω) p).trans (ennreal_finset_sup_pow_le_sum _ _ hp)
+            exact (pow_le_pow_left (hpt ω) p).trans (ennreal_finset_sup_pow_le_sum _ _ hp)
       _ = ∑ z ∈ s, ∫⁻ ω, ((fun ω => (Z₁ ω).translate (a z)) ω).piDiffNormOn
             ((fun ω => (Z₂ ω).translate (a z)) ω) γ (T z) ^ p ∂P :=
           lintegral_finsetSum' s fun z hz => (key z hz).2.1.pow_const p

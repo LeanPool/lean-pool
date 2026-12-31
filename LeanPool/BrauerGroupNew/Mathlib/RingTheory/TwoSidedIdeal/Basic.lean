@@ -33,7 +33,7 @@ section Ring
 variable [Ring R] {I : TwoSidedIdeal R}
 
 instance instModuleMulOppositeSubtypeMemLeanPool : Module Rᵐᵒᵖ I where
-  smul r x := ⟨x.1 * r.unop, I.mul_mem_right _ _ x.2⟩
+  smul r x := ⟨x.val * r.unop, I.mul_mem_right _ _ x.property⟩
   one_smul _ := Subtype.ext <| mul_one _
   mul_smul _ _ _ := Subtype.ext <| (mul_assoc _ _ _).symm
   smul_zero _ := Subtype.ext <| zero_mul _

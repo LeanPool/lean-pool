@@ -55,7 +55,7 @@ def gammaSetN (N : ℕ) : Set (Fin 2 → ℤ) := ({N} : Set ℕ) • gammaSet 1 
 
 /-- Divides out the scalar `N` to recover the underlying primitive gamma-set element. -/
 def gammaSetNMap (N : ℕ) (v : gammaSetN N) : gammaSet 1 1 0 := by
-  have hv2 := v.2
+  have hv2 := v.property
   simp only [gammaSetN, singleton_smul] at hv2
   rw [@mem_smul_set] at hv2
   use hv2.choose
@@ -66,8 +66,8 @@ lemma gammaSet_top_mem (v : Fin 2 → ℤ) : v ∈ gammaSet 1 1 0 ↔ IsCoprime 
   simp only [Fin.isValue, mem_ofPred_eq, ←Int.isCoprime_iff_gcd_eq_one, and_iff_right_iff_imp]
   exact fun _ => Subsingleton.eq_zero (Int.cast ∘ v)
 
-lemma gammaSetN_map_eq (N : ℕ) (v : gammaSetN N) : v.1 = N • gammaSetNMap N v := by
-  have hv2 := v.2
+lemma gammaSetN_map_eq (N : ℕ) (v : gammaSetN N) : v.val = N • gammaSetNMap N v := by
+  have hv2 := v.property
   simp only [gammaSetN, singleton_smul] at hv2
   rw [@mem_smul_set] at hv2
   exact hv2.choose_spec.2.symm
@@ -83,10 +83,10 @@ def gammaSetNEquiv (N : ℕ) (hN : N ≠ 0) : gammaSetN N ≃ gammaSet 1 1 0 whe
   left_inv v := by simp_rw [← gammaSetN_map_eq N v]
   right_inv v := by
     simp only [nsmul_eq_mul]
-    have H : N • v.1 ∈ gammaSetN N := by
+    have H : N • v.val ∈ gammaSetN N := by
       simp only [gammaSetN, singleton_smul, nsmul_eq_mul]
       rw [@mem_smul_set]
-      use v.1
+      use v.val
       simp
     rw [gammaSetN] at H
     simp only [singleton_smul, nsmul_eq_mul] at H
@@ -138,7 +138,7 @@ def GammaSetOneEquiv : (Fin 2 → ℤ) ≃ (Σn : ℕ, gammaSetN n) where
             · exact Int.mul_ediv_cancel' (Int.gcd_dvd_right (v 0) (v 1))
   right_inv v := by
            ext i
-           · have hv2 := v.2.2
+           · have hv2 := v.2.property
              simp only [gammaSetN, singleton_smul, mem_smul_set] at hv2
              obtain ⟨x, hx⟩ := hv2
              simp_rw [← hx.2]
@@ -319,7 +319,7 @@ lemma EQ22 (k : ℕ) (hk : 3 ≤ (k : ℤ)) (z : ℍ) :
 
 lemma EQ2 (k : ℕ) (hk : 3 ≤ (k : ℤ)) (z : ℍ) : ∑' (x : Fin 2 → ℤ),
     1 / (x 0 * (z : ℂ) + x 1) ^ ↑k = (riemannZeta (k)) * ∑' (c : gammaSet 1 1 0),
-    1 / ((c.1 0) * (z : ℂ) + (c.1 1)) ^ k := by
+    1 / ((c.val 0) * (z : ℂ) + (c.val 1)) ^ k := by
   have := EQ22 k hk z
   simp_rw [eisSummand] at this
   simp_all only [Nat.ofNat_le_cast, Fin.isValue, zpow_neg, zpow_natCast, one_div]

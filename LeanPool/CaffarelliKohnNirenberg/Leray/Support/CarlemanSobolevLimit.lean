@@ -191,7 +191,7 @@ theorem spaceTimeMollify_memLp_of_memLp
     {f : Vec3 × ℝ → ℝ} {δ : ℝ} (hδ : 0 < δ)
     (hf : MemLp f (2 : ℝ≥0∞) (volume : Measure (Vec3 × ℝ))) :
     MemLp (spaceTimeMollify f δ hδ) (2 : ℝ≥0∞) (volume : Measure (Vec3 × ℝ)) := by
-  change eLpNorm (spaceTimeMollify f δ hδ) 2 (volume : Measure (Vec3 × ℝ)) < ⊤
+  rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num)]
   exact (spaceTimeMollify_eLpNorm_le hδ hf).trans_lt hf.eLpNorm_lt_top
 
 /-- Global `L²` convergence of mollifications restricts to every measurable subset

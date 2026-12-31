@@ -86,7 +86,7 @@ theorem arc_ray (hΦ : Boettcher c Φ) {q : ℕ} (hq : 0 < q) {τ s₀ : ℝ} (h
     have h4 := hΦ.inj (by change 1 < ‖exp (ζ s) ^ 2 ^ q‖; rw [norm_pow]; exact one_lt_pow₀ h2 (by
       positivity)) (by change 1 < ‖exp (ζ (s + τ))‖; rw [norm_exp]; exact Real.one_lt_exp_iff.2 (hre
       _)) h3
-    rw [← h4, ← exp_nat_mul]; push_cast; rfl
+    rw [← h4, ← exp_natCast_mul]; push_cast; rfl
   obtain ⟨k, hk⟩ := log_unique isPreconnected_Iic ⟨s₀ - τ, self_mem_Iic⟩ (L := fun s => ζ (s + τ))
       (M := fun s => 2 ^ q * ζ s) (by fun_prop) (by fun_prop) hstep
   have hQ : (1 : ℝ) < 2 ^ q := one_lt_pow₀ one_lt_two hq.ne'

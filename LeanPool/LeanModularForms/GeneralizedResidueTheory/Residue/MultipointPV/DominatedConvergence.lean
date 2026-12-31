@@ -130,7 +130,7 @@ private lemma pointwise_ae_limit_off_crossing (S0 : Finset ℂ) (f g_reg : ℂ �
         · by_contra ht_not_in_S0
           apply ht_not_tendsto
           have hγt_not_in_S0 : γ.toFun t ∉ (S0 : Set ℂ) := ht_not_in_S0
-          have hS0_nonempty : S0.Nonempty := Finset.nonempty_iff_ne_empty.mpr hS0_ne
+          have hS0_nonempty : S0.Nonempty := Finset.ne_empty_iff_nonempty.mp hS0_ne
           have hdist_pos : ∀ s ∈ S0, (0 : ℝ) < ‖γ.toFun t - s‖ := by
             intro s hs; simp only [norm_pos_iff, sub_ne_zero]
             intro heq; exact hγt_not_in_S0 (heq ▸ hs)
@@ -488,7 +488,7 @@ lemma dominated_convergence_multipoint_helper
     have hγ_cont := γ.toPiecewiseC1Curve.continuous_toFun
     obtain ⟨Mg, hMg⟩ := continuousOn_image_bounded hγ_cont _hg_cont
     obtain ⟨Mγ', hMγ'⟩ := piecewiseC1Immersion_deriv_bounded γ
-    have hS0_nonempty : S0.Nonempty := Finset.nonempty_iff_ne_empty.mpr hS0_empty
+    have hS0_nonempty : S0.Nonempty := Finset.ne_empty_iff_nonempty.mp hS0_empty
     obtain ⟨Mc, hMc⟩ := residueSimplePole_norm_bound S0 f hS0_nonempty
     obtain ⟨δ, hδ_pos, hδ_sep⟩ := hS0_sep
     rw [hG_eq]; apply Filter.Tendsto.congr'

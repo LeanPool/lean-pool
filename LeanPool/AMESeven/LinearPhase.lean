@@ -139,11 +139,11 @@ theorem graphStateL_firstHalf {n : ℕ} (U : Matrix (Coord n k) (Coord n k) (ZMo
           simp only [firstHalf, Finset.mem_filter, Finset.mem_univ, true_and] at hp
           simp [lift, hp]) (fun c hc' ↦ by
           simp only [firstHalf, Finset.mem_filter, Finset.mem_univ, true_and, not_lt] at hc'
-          have hjk : rightIndex hm ⟨c.1.1 - n / 2, by omega⟩ = c.1 := by
+          have hjk : rightIndex hm ⟨c.1.val - n / 2, by omega⟩ = c.1 := by
             ext
             simp [rightIndex]
             omega
-          have := congrFun hc0 (⟨c.1.1 - n / 2, by omega⟩, c.2)
+          have := congrFun hc0 (⟨c.1.val - n / 2, by omega⟩, c.2)
           simpa [coeff, hjk] using this)
       apply toVec_injective
       funext p
@@ -174,11 +174,11 @@ theorem crossRed_eq_zero_of_cutAvoid {n : ℕ} (U : Matrix (Coord n k) (Coord n 
       simp only [firstHalf, Finset.mem_filter, Finset.mem_univ, true_and] at hp
       simp [lift, hp])
     simp only [firstHalf, Finset.mem_filter, Finset.mem_univ, true_and, not_lt] at hc
-    have hjk : rightIndex hm ⟨c.1.1 - n / 2, by omega⟩ = c.1 := by
+    have hjk : rightIndex hm ⟨c.1.val - n / 2, by omega⟩ = c.1 := by
       ext
       simp [rightIndex]
       omega
-    have := congrFun hc0 (⟨c.1.1 - n / 2, by omega⟩, c.2)
+    have := congrFun hc0 (⟨c.1.val - n / 2, by omega⟩, c.2)
     simp only [coeffL, coeff, hjk, Pi.zero_apply] at this
     exact hcne this
   rw [ite_eq_right hne, mul_zero]

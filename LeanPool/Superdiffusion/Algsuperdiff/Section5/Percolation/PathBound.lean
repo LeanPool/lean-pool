@@ -49,7 +49,7 @@ private theorem cast_card_pathsOfLength_le_exp {d k n : ℕ}
       (3 : ℝ) ^ (d * k) ≤ (Real.exp 2) ^ (d * k) :=
         pow_le_pow_left₀ (by norm_num) hthree _
       _ = Real.exp (((d * k : ℕ) : ℝ) * 2) := by
-        rw [← Real.exp_nat_mul]
+        rw [← Real.exp_natCast_mul]
   have hsecond : ((3 : ℝ) ^ d) ^ n ≤
       Real.exp (((d * n : ℕ) : ℝ) * 2) := by
     rw [← pow_mul]
@@ -57,7 +57,7 @@ private theorem cast_card_pathsOfLength_le_exp {d k n : ℕ}
       (3 : ℝ) ^ (d * n) ≤ (Real.exp 2) ^ (d * n) :=
         pow_le_pow_left₀ (by norm_num) hthree _
       _ = Real.exp (((d * n : ℕ) : ℝ) * 2) := by
-        rw [← Real.exp_nat_mul]
+        rw [← Real.exp_natCast_mul]
   have hk3 : k ≤ 3 ^ k := by
     have h := two_mul_le_three_pow k
     omega
@@ -280,7 +280,7 @@ theorem path_bound (d : ℕ) :
   have htermEq : ∀ m : ℕ, Real.exp (-(R * (N + m))) =
       Real.exp (-(R * N)) * Real.exp (-R) ^ m := by
     intro m
-    rw [← Real.exp_nat_mul, ← Real.exp_add]
+    rw [← Real.exp_natCast_mul, ← Real.exp_add]
     congr 1
     ring
   have hsum : ∑' m : ℕ,

@@ -98,7 +98,7 @@ theorem exists_bounded_native_grid_enumeration
   let : Fintype S := hSfin.fintype
   have hone : (1 : D.RealGroup) ∈ S := by
     constructor
-    · simpa only [coord_one, map_zero, Finsupp.zero_apply, abs_zero] using
+    · simpa only [coord_one, map_zero, zero_apply, abs_zero] using
         fun _ : Fin d => hB
     · change (D.basis.baseChange ℝ).equivFun (0 : ℝ ⊗[ℚ] L) ∈ _
       rw [map_zero]

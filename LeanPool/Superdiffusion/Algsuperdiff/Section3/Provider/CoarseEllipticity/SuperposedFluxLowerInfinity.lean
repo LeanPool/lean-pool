@@ -191,7 +191,7 @@ theorem superposedFlux_lower_branchPayload_infinity [NeZero d]
         (Annealed.sigmaBar M (m - 1) : ℝ) ≤
       Cdet + ∑' n : ℕ, w n * U n omega := by
     refine cutoffLowerEllipticityInv_infinity_mul_forall_le M m hs rfl
-      (Annealed.sigmaBar M (m - 1)).2.le ?_
+      (Annealed.sigmaBar M (m - 1)).property.le ?_
     intro n omega L hL
     have hbase := hdepth omega L hL n
     have hraw0 : 0 ≤ (3 : ℝ) ^ (-2 * s * (n : ℝ)) :=

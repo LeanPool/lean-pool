@@ -135,9 +135,9 @@ theorem sheet_melon_jump_marginal_tight_of_deps
     IsTightMeasureSet (range fun n : ℕ =>
       ((β.map (sheetBrownianJointReadout n)).map (fun q => q.2.2.1 a)).toMeasure) := by
   -- Push forward the common environment and identify its rational coordinate.
-  have hx : (0 : ℝ) < (a.2.1.1 : ℝ) := by exact_mod_cast a.2.1.property
+  have hx : (0 : ℝ) < (a.2.1.val : ℝ) := by exact_mod_cast a.2.1.property
   have ht := brownian_melon_jump_fixed_rank_tight_of_deps β
-    h_brownian_melon_jump_pointwise_summable (a.2.1.1 : ℝ) hx (a.2.2 : ℝ) a.1
+    h_brownian_melon_jump_pointwise_summable (a.2.1.val : ℝ) hx (a.2.2 : ℝ) a.1
   convert ht using 1
   congr 1
   funext n

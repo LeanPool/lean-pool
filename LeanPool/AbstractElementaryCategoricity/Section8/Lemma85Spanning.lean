@@ -86,7 +86,7 @@ theorem infra_85_uncountable_transfer [CategoricalUnbounded K]
       by_contra h
       rw [Set.not_nonempty_iff_eq_empty] at h
       have h0 : sSup (∅ : Set Cardinal.{u}) = μ := h ▸ hlim.1
-      rw [csSup_empty] at h0
+      rw [sSup_empty] at h0
       exact hlim.2.ne (bot_eq_zero'.symm.trans h0)
     obtain ⟨ν, ⟨hν, hle⟩, hlt⟩ := exists_lt_of_lt_csSup hn (hlim.1.symm ▸ hκ)
     exact ⟨ν, hν, hlt, hle⟩

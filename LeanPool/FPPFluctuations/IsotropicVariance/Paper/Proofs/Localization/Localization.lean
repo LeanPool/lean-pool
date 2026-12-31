@@ -52,12 +52,13 @@ lemma le_profileSup {I I' : Set (Pt m)} (D : Pt m → Pt m → ℝ) {M : ℝ}
     (hD : ∀ u ∈ I, ∀ v ∈ I', |D u v - dist u v| ≤ M) {u v : Pt m} (hu : u ∈ I) (hv : v ∈ I') :
     |D u v - dist u v| ≤ ⨆ (u : I) (v : I'), |D u v - dist (u : Pt m) (v : Pt m)| := by
   have hin : ∀ u' : I, BddAbove (range fun v : I' => |D u' v - dist (u' : Pt m) (v : Pt m)|) :=
-    fun u' => ⟨M, by rintro _ ⟨v', rfl⟩; exact hD u' u'.2 v' v'.2⟩
+    fun u' => ⟨M, by rintro _ ⟨v', rfl⟩; exact hD u' u'.property v' v'.property⟩
   refine le_trans ?_ (le_ciSup (f := fun u' : I => ⨆ v : I', |D u' v - dist (u' : Pt m) (v : Pt m)|)
     ⟨max M 0, ?_⟩ ⟨u, hu⟩)
   · exact le_ciSup (f := fun v : I' => |D u v - dist u (v : Pt m)|) (hin ⟨u, hu⟩) ⟨v, hv⟩
   · rintro _ ⟨u', rfl⟩
-    exact Real.iSup_le (fun v' => (hD u' u'.2 v' v'.2).trans (le_max_left _ _)) (le_max_right _ _)
+    exact Real.iSup_le (fun v' => (hD u' u'.property v' v'.property).trans (le_max_left _ _))
+        (le_max_right _ _)
 
 /-! ## Numerical facts -/
 

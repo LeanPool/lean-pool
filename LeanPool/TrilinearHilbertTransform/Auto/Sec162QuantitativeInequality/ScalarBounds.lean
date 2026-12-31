@@ -454,7 +454,7 @@ theorem two_pow_le_of_fuel {n c : ℕ} {k : ℝ} (hk : 1 ≤ k)
   calc (2 : ℝ) ^ n ≤ Real.exp 1 ^ n := pow_le_pow_left₀ (by norm_num) he2 n
     _ = Real.exp n := Real.exp_one_pow n
     _ ≤ Real.exp (c * (Real.log k + 1)) := Real.exp_le_exp.mpr hn
-    _ = Real.exp (Real.log k + 1) ^ c := Real.exp_nat_mul _ _
+    _ = Real.exp (Real.log k + 1) ^ c := Real.exp_natCast_mul _ _
     _ = (k * Real.exp 1) ^ c := by rw [Real.exp_add, Real.exp_log (by linarith)]
     _ ≤ (3 * k) ^ c := pow_le_pow_left₀ (by positivity)
         (by nlinarith only [Real.exp_one_lt_d9, hk]) c
@@ -721,7 +721,7 @@ theorem leaf_final_hlogMV :
       have := Real.exp_one_gt_d9
       have! h8 : (2.7 : ℝ) ^ 2 ≤ Real.exp 1 ^ 2 :=
         pow_le_pow_left₀ (by norm_num) (by linarith only [this]) 2
-      rw [← Real.exp_nat_mul] at h8; norm_num at h8; linarith only [h8]
+      rw [← Real.exp_natCast_mul] at h8; norm_num at h8; linarith only [h8]
     exact h7.le
   have! this := hkcc 1 (by norm_num) (by linarith only [hCb20])
   linarith only [h2, hl6, this, hBB1]
@@ -977,7 +977,7 @@ theorem leaf_final_hlogY :
         rw [Real.log_lt_iff_lt_exp (by norm_num)]
         have! h9 : (2.7 : ℝ) ^ 2 ≤ Real.exp 1 ^ 2 :=
           pow_le_pow_left₀ (by norm_num) (by linarith only [Real.exp_one_gt_d9]) 2
-        rw [← Real.exp_nat_mul] at h9; norm_num at h9; linarith only [h9]
+        rw [← Real.exp_natCast_mul] at h9; norm_num at h9; linarith only [h9]
       exact h8.le
     linarith only [h6, hl6]
   have! h8 : (5 : ℝ) + 2 * (k : ℝ) ^ cc ≤ 7 * (k : ℝ) ^ (2 * cc + 1) := by
@@ -1057,7 +1057,7 @@ theorem leaf_final_hQk :
   clear_value Yn Qk
   clear_value Cjg G0e W
   have! hkX : (k : ℝ) ≤ Real.exp X := by rw [hX]; exact le_exp_one_add_log_sq hk1
-  have! hGX : G = Real.exp X ^ g := by rw [hGdef, ← Real.exp_nat_mul]
+  have! hGX : G = Real.exp X ^ g := by rw [hGdef, ← Real.exp_natCast_mul]
   have! hlY0 : 0 ≤ 1 + Real.log (2 + Yn) := by
     have! this := Real.log_nonneg (show (1 : ℝ) ≤ 2 + Yn by linarith only [hYn0])
     linarith only [this]

@@ -37,7 +37,7 @@ def renormalisedSmoothExtensionModel (N : ℕ) (κ : Kappa) (noise : CanonicalNo
   pi_gamma x y a := by
     simp only [LinearMap.comp_apply, phi43StructureGroupElement,
       LinearMap.GeneralLinearGroup.coe_ofLinearEquiv, phi43StructureGroupEquiv,
-      LinearEquiv.trans_apply, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply,
+      LinearEquiv.trans_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.symm_apply_apply,
       structureGroupLinearEquiv_apply]
     change renormalisedExtensionDistribution N (κ := κ) noise hf c x
       ((hairerCanonicalData (κ := κ) N noise).renormalisedExtensionGamma c x y
@@ -125,7 +125,7 @@ theorem canonicalRenormalisedModel_regPi (N : ℕ) (κ : Kappa)
         ((hairerCanonicalData (κ := κ) N noise).renormalisedExtensionPi c x
           (phi43CoordinateEquiv.symm a)) z := by
   change (if 0 < t then _ else 0) = _
-  simp only [ht, ite_true, LinearEquiv.coe_coe]
+  simp only [ht, ite_true, LinearEquiv.coe_toLinearMap]
 
 end RegularityStructures.Phi43
 

@@ -69,13 +69,13 @@ theorem evalWord_block_ofFn (A : ι → Matrix n n ℂ) (L N : ℕ) (σ : Fin N 
   refine congrArg List.ofFn (funext fun i => congrArg List.ofFn (funext fun j => ?_))
   have hlt : (i : ℕ) * L + j < N * L := by
     calc (i : ℕ) * L + j < (i + 1) * L := by rw [Nat.add_mul, one_mul]; omega
-      _ ≤ N * L := Nat.mul_le_mul_right _ i.2
+      _ ≤ N * L := Nat.mul_le_mul_right _ i.isLt
   have hdiv : (Fin.divNat (⟨i * L + j, hlt⟩ : Fin (N * L))) = i := by
     ext
     rw [Fin.coe_divNat, Fin.val_mk, Nat.add_comm, Nat.add_mul_div_right _ _ (Fin.pos j),
-      Nat.div_eq_of_lt j.2, zero_add]
+      Nat.div_eq_of_lt j.isLt, zero_add]
   have hmod : (Fin.modNat (⟨i * L + j, hlt⟩ : Fin (N * L))) = j := by
-    ext; simp [Fin.modNat, Nat.mod_eq_of_lt j.2]
+    ext; simp [Fin.modNat, Nat.mod_eq_of_lt j.isLt]
   simp [hdiv, hmod]
 
 /-- Blocking `M` blocks of length `L` is blocking `M * L` sites. -/

@@ -99,7 +99,7 @@ theorem regPi_lintegral_enorm_pow_le_core_real {Ω : Type*} [MeasurableSpace Ω]
     _ ≤ ENNReal.ofReal (max 1 (Real.sqrt A) * D) ^ q :=
         Phi43.lintegral_enorm_pow_le_of_moments hYpm hq hA hD0 hint hmom h2m
     _ ≤ _ := by
-        refine pow_le_pow_left' (ENNReal.ofReal_le_ofReal ?_) q
+        refine pow_le_pow_left (ENNReal.ofReal_le_ofReal ?_) q
         rw [mul_assoc]
         exact mul_le_mul_of_nonneg_left
           (mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_exponent_ge ht ht1 hs)

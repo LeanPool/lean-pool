@@ -168,7 +168,7 @@ theorem reduce_endPoly (q : (B ⊗[A] Module.End A N)[X]) (x : B[X] ⊗[A] N) :
       · subst h
         rw [endCoeff_tmul_apply]
         simp
-      · obtain ⟨j, rfl⟩ := Nat.exists_eq_succ_of_ne_zero h
+      · obtain ⟨j, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (Ne.symm h)
         simp
     | add x y hx hy => simp only [map_add, hx, hy]
 

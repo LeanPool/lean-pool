@@ -27,10 +27,10 @@ open Critical2DKPZ.DeltaBose Critical2DKPZ.MomentBounds Polymer
 /-- The undamped contribution of one distinguished collision and its pair renewal run. -/
 def collisionWordUndampedPairRunFactor {h : ℕ} (β : ℝ) (α : CollisionPair h)
     (r : ℕ) (z x : LatticeConfiguration h) : ℝ :=
-  (if z α.1.1 = z α.1.2 ∧ x α.1.1 = x α.1.2 then (1 : ℝ) else 0) *
+  (if z α.val.1 = z α.val.2 ∧ x α.val.1 = x α.val.2 then (1 : ℝ) else 0) *
     sigmaSq β * Collision.spatialRenewal (sigmaSq β) r
-      (x α.1.1 - z α.1.1) *
-    (∏ i : Fin h, if i = α.1.1 ∨ i = α.1.2 then (1 : ℝ) else
+      (x α.val.1 - z α.val.1) *
+    (∏ i : Fin h, if i = α.val.1 ∨ i = α.val.2 then (1 : ℝ) else
       Critical2DKPZ.srwKernel r (x i - z i))
 
 

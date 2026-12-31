@@ -805,8 +805,8 @@ def sum {ι : Type*} (s : Finset ι) {T : ι → (Vec 2 → F) → (Vec 2 → E)
 def sumMem {ι : Type*} (s : Finset ι) {T : ι → (Vec 2 → F) → (Vec 2 → E)} {C : ι → ℝ}
     (A : ∀ i ∈ s, TorusAdj (T i) m R Kc (C i)) :
     TorusAdj (fun ψ x => ∑ i ∈ s, T i ψ x) m R Kc (∑ i ∈ s, C i) :=
-  ((TorusAdj.sum (Finset.univ : Finset s) (T := fun i : s => T i.1) (C := fun i : s => C i.1)
-    (fun i => A i.1 i.2)).mono le_rfl le_rfl (le_of_eq (by
+  ((TorusAdj.sum (Finset.univ : Finset s) (T := fun i : s => T i.val) (C := fun i : s => C i.val)
+    (fun i => A i.val i.property)).mono le_rfl le_rfl (le_of_eq (by
       rw [Finset.sum_coe_sort s C]))).ofOp (by
     funext ψ x
     exact Finset.sum_coe_sort s (fun i => T i ψ x))

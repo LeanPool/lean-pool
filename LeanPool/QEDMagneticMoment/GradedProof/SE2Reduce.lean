@@ -332,7 +332,7 @@ theorem jointEnergyFirstIntegrable_of_classes (hR : ClassInt repR) (hX : ClassIn
       (fun _ _ => Nat.zero_le _) (Finset.mem_univ t)
     have h4 := hg
     unfold gradedOrder at h4
-    have hL := two_mul_loopCount_add_le_sum_order hC.1 hC.2.1 t.1 t.2
+    have hL := two_mul_loopCount_add_le_sum_order hC.1 hC.2.1 t.val t.property
     have hL0 : loopCount C = 0 := by omega
     have key : ∀ (L : ℕ) (G : (Fin L → Fin 4 → ℝ) → ℂ), L = 0 →
         QED.TwoLoop.jointEnergyFirstIntegrable L G := by

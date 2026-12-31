@@ -45,13 +45,13 @@ private theorem locTest_sum_steps {α : Type*} (D : α → α → ℝ)
 
 theorem locTest_mesh_strip_le {μ : PtNorm 1} {B L s Cs R : ℝ} {N : ℤ}
     {p x y : Vertex 1} {ω : Config 1}
-    (hB : 0 ≤ B) (hμ : ∀ w : Pt 1, μ.1 w ≤ B * ‖w‖)
+    (hB : 0 ≤ B) (hμ : ∀ w : Pt 1, μ.val w ≤ B * ‖w‖)
     (hL : 0 ≤ L) (hs : 1 ≤ s) (hR : 1 ≤ R) (hCs : 12 ≤ Cs) (hN : 2 ≤ N)
     (hfree : ∀ u v : Vertex 1, ‖point u - point p‖ ≤ 2 * R →
       ‖point v - point p‖ ≤ 2 * R →
       ∃ γ : (latticeGraph 1).Walk u v, (γ.length : ℝ) ≤ L * (‖point v - point u‖ + s) ∧
         walkCost ω γ = passageTime ω u v ∧
-        (passageTime ω u v : ℝ) ≤ μ.1 (point v - point u) + s)
+        (passageTime ω u v : ℝ) ≤ μ.val (point v - point u) + s)
     {a b : ℝ} (hab : a ≤ b) {n : ℕ} (hn : 0 < n)
     (hball : ∀ t ∈ Set.Icc a b, ‖point (floorVertex (locTestChord x y t)) - point p‖ ≤ 2 * R)
     (hmargin : ∀ t ∈ Set.Icc a b, let u := floorVertex (locTestChord x y t)
@@ -60,7 +60,7 @@ theorem locTest_mesh_strip_le {μ : PtNorm 1} {B L s Cs R : ℝ} {N : ℤ}
     (hss : L * ((b - a) / n * ‖point y - point x‖ + 4 + s) + 2 * R ≤ Cs * R) :
     (squareTime Cs p R N true ω (floorVertex (locTestChord x y a))
       (floorVertex (locTestChord x y b))).toReal ≤
-      (b - a) * μ.1 (point y - point x) + (4 * B + s) * n := by
+      (b - a) * μ.val (point y - point x) + (4 * B + s) * n := by
   let δ : ℝ := (b - a) / n
   let t (i : ℕ) := a + (i : ℝ) * δ
   let g (i : ℕ) := floorVertex (locTestChord x y (t i))
@@ -95,7 +95,7 @@ theorem locTest_mesh_strip_le {μ : PtNorm 1} {B L s Cs R : ℝ} {N : ℤ}
       (locTest_squareTime_strip_finite hCs hR hN (hball' h0) (hball' hi.le) (hg h0) (hg hi.le))
       (locTest_squareTime_strip_finite hCs hR hN (hball' hi.le) (hball' hi) (hg hi.le) (hg hi))
   have hstep {i : ℕ} (hi : i < n) : D (g i) (g (i + 1)) ≤
-      δ * μ.1 (point y - point x) + 4 * B + s := by
+      δ * μ.val (point y - point x) + 4 * B + s := by
     have htd : t (i + 1) - t i = δ := by dsimp [t]; push_cast; ring
     have ht : t i ≤ t (i + 1) := by linarith only [htd, hδ]
     have hdist := locTest_chord_rounded_dist_le x y ht
@@ -112,8 +112,8 @@ theorem locTest_mesh_strip_le {μ : PtNorm 1} {B L s Cs R : ℝ} {N : ℤ}
   have hc' := locTest_sum_steps D g hdiag _ (fun _ => htri) (fun _ => hstep)
   have hta : t 0 = a := by simp [t]
   have htb : t n = b := by dsimp [t]; linarith only [hδn]
-  have hcost' : (n : ℝ) * (δ * μ.1 (point y - point x) + 4 * B + s) =
-      (b - a) * μ.1 (point y - point x) + (4 * B + s) * n := by
+  have hcost' : (n : ℝ) * (δ * μ.val (point y - point x) + 4 * B + s) =
+      (b - a) * μ.val (point y - point x) + (4 * B + s) * n := by
     rw [← hδn]
     ring
   simpa only [D, g, hta, htb, hcost'] using hc'

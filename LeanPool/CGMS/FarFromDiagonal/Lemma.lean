@@ -178,14 +178,14 @@ theorem far91_false_branch {W U : Finset P.V}
   have hKsub : (s.map f) ⊆ U := by
     intro x hx
     obtain ⟨y, -, rfl⟩ := Finset.mem_map.1 hx
-    exact y.2
+    exact y.property
   have hUW : Disjoint U W := by
     rw [Finset.disjoint_left]
     intro v hvU hvW
     rw [hUdef, Finset.mem_filter] at hvU
     exact P.Blue.irrefl (hvU.2 v hvW)
-  exact P.noBlueClique (P.extend_blue_clique hWgood.1 hpush.1 (hUdef ▸ hKsub)
-    (hUW.mono_left hKsub) (by have := hpush.2; omega))
+  exact P.noBlueClique (P.extend_blue_clique hWgood.1 hpush.isClique (hUdef ▸ hKsub)
+    (hUW.mono_left hKsub) (by have := hpush.card_eq; omega))
 
 end NoCliques
 
@@ -395,7 +395,7 @@ private theorem far91_n_pow_gt_choose {l k m n : ℕ}
     nlinarith [mul_le_mul_of_nonneg_left hln (Nat.cast_nonneg m : (0 : ℝ) ≤ m)]
   have hpowerm : Real.exp (γ / 20 * k) ≤ (1 + 1 / 15 : ℝ) ^ m := by
     have := Real.exp_le_exp.mpr hsec
-    rwa [Real.exp_nat_mul, Real.exp_log (by norm_num)] at this
+    rwa [Real.exp_natCast_mul, Real.exp_log (by norm_num)] at this
   exact hnexp_gt.trans_le (mul_le_mul_of_nonneg_left hpowerm (Nat.cast_nonneg n))
 
 end CGMS
@@ -497,8 +497,8 @@ theorem far91_true_branch {W U : Finset P.V}
       intro v hvU hvW
       rw [hUdef, Finset.mem_filter] at hvU
       exact P.Blue.irrefl (hvU.2 v hvW)
-    exact P.noBlueClique (P.extend_blue_clique hWgood.1 hKblue.1 (hUdef ▸ hKsub)
-      (hUW.mono_left hKsub) (by rw [hKblue.2]; omega))
+    exact P.noBlueClique (P.extend_blue_clique hWgood.1 hKblue.isClique (hUdef ▸ hKsub)
+      (hUW.mono_left hKsub) (by rw [hKblue.card_eq]; omega))
 
 end NoCliques
 

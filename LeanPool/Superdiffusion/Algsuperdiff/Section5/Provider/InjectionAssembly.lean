@@ -458,28 +458,19 @@ The scale `n` ranges over all of `ℤ`.  No step below uses a lower bound on it:
 every power of `3` that occurs is a real power, the annealed gauge `σ_n` is
 positive at every integer scale, and the cubes and the two events are defined
 at every `n : ℤ`. -/
-theorem injection_in_L_infty_v2_provider (d : ℕ) (cstar : ℝ) (_hcstar : 0 < cstar)
-    (Creg : ℝ) (_hCreg : 0 < Creg) :
-    ∃ gamma0 C : ℝ, 0 < gamma0 ∧ 0 < C ∧
-      ∀ M : ABKModel d, Disorder.cstar M = cstar → M.gamma ≤ gamma0 →
-      ∀ ep : ℝ, ep ∈ Set.Ioc (0 : ℝ) (1 / 4) →
-      ∀ n : ℤ,
-      ∀ (y : Vec d) (g : Vec d → Vec d),
-      ∀ omega ∈ goodCubeEvent M Creg n y ep ∩
-          largeScaleEvent M n y (C⁻¹ * ep * (Real.sqrt M.gamma)⁻¹),
-      ∀ m : ℤ, n ≤ m →
-      ∀ u v : H1Function (cubeSetAt y n),
-        IsDirichletSolutionAt ((Cutoff.coefficientCutoff M.nu m omega).toCoeffField) y n u g →
-        IsDirichletSolutionAt (fun _ => (Annealed.sigmaBar M n : ℝ) • (1 : Mat d)) y n v g →
-        ENNReal.ofReal ((Annealed.sigmaBar M n : ℝ) * Real.rpow 3 (-(n : ℝ))) *
-              eLpNorm (fun x => u.toFun x - v.toFun x) ⊤ (volume.restrict (cubeSetAt y n)) ≤
-            ENNReal.ofReal (C * ep * Real.rpow 3 ((n : ℝ) / 2)) *
-              holderSeminormOn (cubeSetAt y n) (1 / 2) g ∧
-          (⨅ uRep : Vec d → ℝ, ⨅ _ : IsCubeRepresentative y n u uRep,
-              ENNReal.ofReal ((Annealed.sigmaBar M n : ℝ) * Real.rpow 3 (-(n : ℝ) / 2)) *
-                holderSeminormOn (cubeSetAt y n) (1 / 2) uRep) ≤
-            ENNReal.ofReal (C * Real.rpow 3 ((n : ℝ) / 2)) *
-              holderSeminormOn (cubeSetAt y n) (1 / 2) g := by
+theorem injection_in_L_infty_v2_provider (d : ℕ) (cstar : ℝ) (_hcstar : 0 < cstar) (Creg : ℝ)
+    (_hCreg : 0 < Creg) : ∃ gamma0 C : ℝ, 0 < gamma0 ∧ 0 < C ∧ ∀ M : ABKModel d, Disorder.cstar M
+    = cstar → M.gamma ≤ gamma0 → ∀ ep : ℝ, ep ∈ Set.Ioc (0 : ℝ) (1 / 4) → ∀ n : ℤ, ∀ (y : Vec d)
+    (g : Vec d → Vec d), ∀ omega ∈ goodCubeEvent M Creg n y ep ∩ largeScaleEvent M n y (C⁻¹ * ep *
+    (Real.sqrt M.gamma)⁻¹), ∀ m : ℤ, n ≤ m → ∀ u v : H1Function (cubeSetAt y n),
+    IsDirichletSolutionAt ((Cutoff.coefficientCutoff M.nu m omega).toCoeffField) y n u g →
+    IsDirichletSolutionAt (fun _ => (Annealed.sigmaBar M n : ℝ) • (1 : Mat d)) y n v g →
+    ENNReal.ofReal ((Annealed.sigmaBar M n : ℝ) * Real.rpow 3 (-(n : ℝ))) * eLpNorm (fun x =>
+    u.toFun x - v.toFun x) ⊤ (volume.restrict (cubeSetAt y n)) ≤ ENNReal.ofReal (C * ep *
+    Real.rpow 3 ((n : ℝ) / 2)) * holderSeminormOn (cubeSetAt y n) (1 / 2) g ∧ (⨅ uRep : Vec d → ℝ,
+    ⨅ _ : IsCubeRepresentative y n u uRep, ENNReal.ofReal ((Annealed.sigmaBar M n : ℝ) * Real.rpow
+    3 (-(n : ℝ) / 2)) * holderSeminormOn (cubeSetAt y n) (1 / 2) uRep) ≤ ENNReal.ofReal (C *
+    Real.rpow 3 ((n : ℝ) / 2)) * holderSeminormOn (cubeSetAt y n) (1 / 2) g := by
   by_cases hdim : 2 ≤ d
   swap
   · exact ⟨1, 1, one_pos, one_pos, fun M => absurd M.shellPrefix.dimension hdim⟩
@@ -541,8 +532,7 @@ theorem injection_in_L_infty_v2_provider (d : ℕ) (cstar : ℝ) (_hcstar : 0 < 
       obtain ⟨z1, hz1, -⟩ := hu.1
       obtain ⟨z2, hz2, -⟩ := hw0sol.1
       refine ⟨z1 - z2, fun x => ?_⟩
-      have h1 : (u - w 0).toFun x = u.toFun x - (w 0).toFun x := by
-        rw [H1Function.sub_toFun]
+      have h1 : (u - w 0).toFun x = u.toFun x - (w 0).toFun x := by rw [H1Function.sub_toFun]
       have h2 : ((z1 - z2).toH1Function).toFun x =
           z1.toH1Function.toFun x - z2.toH1Function.toFun x := by
         change (z1.toH1Function - z2.toH1Function).toFun x =
@@ -551,20 +541,16 @@ theorem injection_in_L_infty_v2_provider (d : ℕ) (cstar : ℝ) (_hcstar : 0 < 
       rw [h1, h2, hz1, hz2]
     have hrepU : IsCubeRepresentative y n (u - w 0) fun x => uRep x - wRep 0 x :=
       isCubeRepresentative_sub huRep (hrep 0)
-    have hKtail : (0 : ℝ) ≤ K0 * ep / (1 - ep) :=
-      div_nonneg (mul_nonneg hK00 hep0.le) hd1.le
+    have hKtail : (0 : ℝ) ≤ K0 * ep / (1 - ep) := div_nonneg (mul_nonneg hK00 hep0.le) hd1.le
     have hsupU := sup_le_of_zeroTrace hd hKtail hzeroU hrepU hutailK
-    have hE1 : eLpNorm (fun x => u.toFun x - (w 0).toFun x) ⊤
-        (volume.restrict (cubeSetAt y n)) ≤
+    have hE1 : eLpNorm (fun x => u.toFun x - (w 0).toFun x) ⊤ (volume.restrict (cubeSetAt y n)) ≤
         ENNReal.ofReal (Real.rpow 3 ((n : ℝ) / 2) * (K0 * ep / (1 - ep))) := by
       rw [eLpNorm_top_sub_eq_supNormOn_sub huRep (hrep 0)]
       exact (supNormOn_le_ofReal_iff (mul_nonneg hP.le hKtail)).2 hsupU
     have hE2 := eLpNorm_top_sub_le_of_mem_goodCubeEvent M Creg n y ep hmemG hgne hw0sol hv
-    have hsplit : eLpNorm (fun x => u.toFun x - v.toFun x) ⊤
-        (volume.restrict (cubeSetAt y n)) ≤
+    have hsplit : eLpNorm (fun x => u.toFun x - v.toFun x) ⊤ (volume.restrict (cubeSetAt y n)) ≤
         eLpNorm (fun x => u.toFun x - (w 0).toFun x) ⊤ (volume.restrict (cubeSetAt y n)) +
-          eLpNorm (fun x => (w 0).toFun x - v.toFun x) ⊤
-            (volume.restrict (cubeSetAt y n)) := by
+          eLpNorm (fun x => (w 0).toFun x - v.toFun x) ⊤ (volume.restrict (cubeSetAt y n)) := by
       have hfun : (fun x => u.toFun x - v.toFun x) =
           (fun x => u.toFun x - (w 0).toFun x) + fun x => (w 0).toFun x - v.toFun x := by
         funext x
@@ -576,8 +562,7 @@ theorem injection_in_L_infty_v2_provider (d : ℕ) (cstar : ℝ) (_hcstar : 0 < 
         (Real.rpow 3 ((n : ℝ) / 2) * (K0 * ep / (1 - ep))) +
           ep * Real.rpow 3 ((n : ℝ) / 2) * Kg ≤ C * ep * Real.rpow 3 ((n : ℝ) / 2) * Kg := by
       have hpow : Real.rpow 3 (-(n : ℝ)) * Real.rpow 3 ((n : ℝ) / 2) *
-          Real.rpow 3 ((n : ℝ) / 2) * Real.rpow 3 ((n : ℝ) / 2) =
-          Real.rpow 3 ((n : ℝ) / 2) := by
+          Real.rpow 3 ((n : ℝ) / 2) * Real.rpow 3 ((n : ℝ) / 2) = Real.rpow 3 ((n : ℝ) / 2) := by
         rw [rpow_three_mul, rpow_three_mul, rpow_three_mul]
         congr 1
         ring
@@ -611,13 +596,11 @@ theorem injection_in_L_infty_v2_provider (d : ℕ) (cstar : ℝ) (_hcstar : 0 < 
     calc ENNReal.ofReal ((Annealed.sigmaBar M n : ℝ) * Real.rpow 3 (-(n : ℝ))) *
           eLpNorm (fun x => u.toFun x - v.toFun x) ⊤ (volume.restrict (cubeSetAt y n))
         ≤ ENNReal.ofReal ((Annealed.sigmaBar M n : ℝ) * Real.rpow 3 (-(n : ℝ))) *
-            (eLpNorm (fun x => u.toFun x - (w 0).toFun x) ⊤
-                (volume.restrict (cubeSetAt y n)) +
+            (eLpNorm (fun x => u.toFun x - (w 0).toFun x) ⊤ (volume.restrict (cubeSetAt y n)) +
               eLpNorm (fun x => (w 0).toFun x - v.toFun x) ⊤
                 (volume.restrict (cubeSetAt y n))) := by gcongr
       _ = ENNReal.ofReal ((Annealed.sigmaBar M n : ℝ) * Real.rpow 3 (-(n : ℝ))) *
-            eLpNorm (fun x => u.toFun x - (w 0).toFun x) ⊤
-              (volume.restrict (cubeSetAt y n)) +
+            eLpNorm (fun x => u.toFun x - (w 0).toFun x) ⊤ (volume.restrict (cubeSetAt y n)) +
           ENNReal.ofReal ((Annealed.sigmaBar M n : ℝ) * Real.rpow 3 (-(n : ℝ))) *
             eLpNorm (fun x => (w 0).toFun x - v.toFun x) ⊤
               (volume.restrict (cubeSetAt y n)) := mul_add _ _ _
@@ -640,13 +623,11 @@ theorem injection_in_L_infty_v2_provider (d : ℕ) (cstar : ℝ) (_hcstar : 0 < 
             ENNReal.ofReal_le_ofReal harith1
       _ = ENNReal.ofReal (C * ep * Real.rpow 3 ((n : ℝ) / 2)) *
             holderSeminormOn (cubeSetAt y n) (1 / 2) g := by
-            rw [hgeq, ← ENNReal.ofReal_mul
-              (mul_nonneg (mul_nonneg hCpos.le hep0.le) hP.le)]
+            rw [hgeq, ← ENNReal.ofReal_mul (mul_nonneg (mul_nonneg hCpos.le hep0.le) hP.le)]
   · -- the Hölder estimate
     rw [iInf_isCubeRepresentative_holderSeminormOn huRep, hgeq,
       ← ENNReal.ofReal_mul (mul_nonneg hCpos.le hP.le)]
-    have hb : holderSeminormOn (cubeSetAt y n) (1 / 2) uRep ≤
-        ENNReal.ofReal (K0 / (1 - ep)) :=
+    have hb : holderSeminormOn (cubeSetAt y n) (1 / 2) uRep ≤ ENNReal.ofReal (K0 / (1 - ep)) :=
       (holderSeminormOn_le_ofReal_iff (div_nonneg hK00 hd1.le)).2 huRepK
     have hkey : (Annealed.sigmaBar M n : ℝ) * Real.rpow 3 (-(n : ℝ) / 2) * K0 =
         2 * Creg * Real.rpow 3 ((n : ℝ) / 2) * Kg := by
@@ -674,8 +655,7 @@ theorem injection_in_L_infty_v2_provider (d : ℕ) (cstar : ℝ) (_hcstar : 0 < 
       _ = ENNReal.ofReal ((Annealed.sigmaBar M n : ℝ) * Real.rpow 3 (-(n : ℝ) / 2) *
             (K0 / (1 - ep))) :=
           (ENNReal.ofReal_mul (le_of_lt (mul_pos hSpos (rpow_three_pos _)))).symm
-      _ ≤ ENNReal.ofReal (C * Real.rpow 3 ((n : ℝ) / 2) * Kg) :=
-          ENNReal.ofReal_le_ofReal harith2
+      _ ≤ ENNReal.ofReal (C * Real.rpow 3 ((n : ℝ) / 2) * Kg) := ENNReal.ofReal_le_ofReal harith2
 
 end
 

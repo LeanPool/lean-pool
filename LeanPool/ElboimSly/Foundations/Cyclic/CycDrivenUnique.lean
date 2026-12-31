@@ -57,10 +57,10 @@ theorem IsDriven.fn_eq_of_data {R Q : Set (I × RingSpace d β)} {δ : CycData I
     rw [hl' r' h0 h1]
   have hQ : {x : I × RingSpace d β | ∃ r' : ℝ≥0, 0 < r' ∧ r' < r ∧
       p'.left r' ≠ p'.fn r' ∧ x.1 = δ.copy ∧ x.2.2 = δ.clock β r' ∧
-      x.2.1.1 = s(p'.left r', p'.fn r')} =
+      x.2.1.val = s(p'.left r', p'.fn r')} =
       {x | ∃ r' : ℝ≥0, 0 < r' ∧ r' < r ∧
       p.left r' ≠ p.fn r' ∧ x.1 = δ.copy ∧ x.2.2 = δ.clock β r' ∧
-      x.2.1.1 = s(p.left r', p.fn r')} := by
+      x.2.1.val = s(p.left r', p.fn r')} := by
     ext x
     simp only [mem_ofPred_eq]
     refine exists_congr fun r' => and_congr_right fun h0 => and_congr_right fun h1 => ?_
@@ -72,27 +72,27 @@ theorem IsDriven.fn_eq_of_data {R Q : Set (I × RingSpace d β)} {δ : CycData I
   by_cases hc : ∃ e : Edge d, Edge.Mem w e ∧ (δ.copy, (e, δ.clock β r)) ∈
       (Q ∪ {x : I × RingSpace d β | ∃ r' : ℝ≥0, 0 < r' ∧ r' < r ∧
       p.left r' ≠ p.fn r' ∧ x.1 = δ.copy ∧ x.2.2 = δ.clock β r' ∧
-      x.2.1.1 = s(p.left r', p.fn r')})
+      x.2.1.val = s(p.left r', p.fn r')})
   · -- least edge
     classical
     let S : Set ℕ := {n | ∃ e : Edge d, Edge.Mem w e ∧ (δ.copy, (e, δ.clock β r)) ∈
       (Q ∪ {x : I × RingSpace d β | ∃ r' : ℝ≥0, 0 < r' ∧ r' < r ∧
       p.left r' ≠ p.fn r' ∧ x.1 = δ.copy ∧ x.2.2 = δ.clock β r' ∧
-      x.2.1.1 = s(p.left r', p.fn r')}) ∧ n = edgeEnc e}
+      x.2.1.val = s(p.left r', p.fn r')}) ∧ n = edgeEnc e}
     have hSne : S.Nonempty := by
       obtain ⟨e, he1, he2⟩ := hc
       exact ⟨_, e, he1, he2, rfl⟩
     obtain ⟨e0, he0, he0', hn⟩ : ∃ e0 : Edge d, Edge.Mem w e0 ∧ (δ.copy, (e0, δ.clock β r)) ∈
         (Q ∪ {x : I × RingSpace d β | ∃ r' : ℝ≥0, 0 < r' ∧ r' < r ∧
         p.left r' ≠ p.fn r' ∧ x.1 = δ.copy ∧ x.2.2 = δ.clock β r' ∧
-        x.2.1.1 = s(p.left r', p.fn r')}) ∧ edgeEnc e0 = sInf S := by
+        x.2.1.val = s(p.left r', p.fn r')}) ∧ edgeEnc e0 = sInf S := by
       have := Nat.sInf_mem hSne
       obtain ⟨e, he1, he2, he3⟩ := this
       exact ⟨e, he1, he2, he3.symm⟩
     have hmin : ∀ e' : Edge d, Edge.Mem w e' → (δ.copy, (e', δ.clock β r)) ∈
         (Q ∪ {x : I × RingSpace d β | ∃ r' : ℝ≥0, 0 < r' ∧ r' < r ∧
         p.left r' ≠ p.fn r' ∧ x.1 = δ.copy ∧ x.2.2 = δ.clock β r' ∧
-        x.2.1.1 = s(p.left r', p.fn r')}) → edgeEnc e0 ≤ edgeEnc e' := fun e' h1 h2 => by
+        x.2.1.val = s(p.left r', p.fn r')}) → edgeEnc e0 ≤ edgeEnc e' := fun e' h1 h2 => by
       rw [hn]; exact Nat.sInf_le ⟨e', h1, h2, rfl⟩
     have a1 := d1 e0 he0 he0' hmin
     have a2 := d1' e0 he0 he0' hmin
@@ -100,7 +100,7 @@ theorem IsDriven.fn_eq_of_data {R Q : Set (I × RingSpace d β)} {δ : CycData I
     exact Sym2.congr_right.mp this
   · have hc' := hc
     by_cases hj : (X.left (a + r) ≠ X.fn (a + r) ∧
-        (∀ e : Edge d, e.1 = s(w, w + (X.fn (a + r) - X.left (a + r))) →
+        (∀ e : Edge d, e.val = s(w, w + (X.fn (a + r) - X.left (a + r))) →
           (δ.copy, (e, δ.clock β r)) ∉ (R ∪ {x : I × RingSpace d β | ∃ r' : ℝ≥0, 0 < r' ∧ r' < r ∧
       x.1 = δ.copy ∧ x.2.2 = δ.clock β r' ∧ Edge.Mem (p.left r') x.2.1})))
     · rw [d2 hc hj.1 hj.2, d2' hc hj.1 hj.2]

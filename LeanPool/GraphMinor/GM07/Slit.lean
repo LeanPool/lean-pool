@@ -381,21 +381,21 @@ theorem exists_slit_aux {M : Type} [TopologicalSpace M] (hM : IsSurface M) {L : 
   let K₀ : ℂ → M := J ∘ K
   change (∀ z ∈ B, K₀ z ∉ bd M) at hK₀bd
   have hjK : ∀ z ∈ B, j (K₀ z) = K z := fun z hz => hjJ _ (hKr z hz)
-  let Φ : 𝕀 × ℂ → ℂ := fun q => ((1 - q.1.1 : ℝ) : ℂ) * q.2 + ((q.1.1 : ℝ) : ℂ) * slitMap s q.2
+  let Φ : 𝕀 × ℂ → ℂ := fun q => ((1 - q.1.val : ℝ) : ℂ) * q.2 + ((q.1.val : ℝ) : ℂ) * slitMap s q.2
   have hsl := continuous_slitMap hs0
   have hΦc : Continuous Φ := by
-    have h1 : Continuous fun q : 𝕀 × ℂ => ((q.1.1 : ℝ) : ℂ) := continuous_ofReal.comp
-      (continuous_subtype_val.comp continuous_fst)
-    have h2 : Continuous fun q : 𝕀 × ℂ => ((1 - q.1.1 : ℝ) : ℂ) := continuous_ofReal.comp
+    have h1 : Continuous fun q : 𝕀 × ℂ => ((q.1.val : ℝ) : ℂ) := continuous_ofReal.comp
+      (continuous_subtypeVal.comp continuous_fst)
+    have h2 : Continuous fun q : 𝕀 × ℂ => ((1 - q.1.val : ℝ) : ℂ) := continuous_ofReal.comp
       (by fun_prop)
     exact (h2.mul continuous_snd).add (h1.mul (hsl.comp continuous_snd))
   have hslB : ∀ z ∈ B, slitMap s z ∈ B := fun z hz => by
     have h1 : ‖z‖ ≤ 1 := mem_closedBall_zero_iff.mp hz
     exact mem_closedBall_zero_iff.mpr (norm_slitMap_le hs0 hs1 h1)
   have hΦm : ∀ p, ∀ z ∈ B, Φ (p, z) ∈ B := fun p z hz => by
-    have h1 := (convex_closedBall (0 : ℂ) 1) hz (hslB z hz) (a := 1 - p.1) (b := p.1)
-      (by linarith [p.2.2]) p.2.1 (by ring)
-    have h2 : Φ (p, z) = (1 - p.1) • z + p.1 • slitMap s z := by simp [Φ, Complex.real_smul]
+    have h1 := (convex_closedBall (0 : ℂ) 1) hz (hslB z hz) (a := 1 - p.val) (b := p.val)
+      (by linarith [p.property.2]) p.property.1 (by ring)
+    have h2 : Φ (p, z) = (1 - p.val) • z + p.val • slitMap s z := by simp [Φ, Complex.real_smul]
     rw [h2]
     exact h1
   have hΦid : ∀ p, ∀ z ∈ frontier B, Φ (p, z) = z := fun p z hz => by

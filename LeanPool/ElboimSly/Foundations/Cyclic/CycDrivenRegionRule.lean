@@ -57,7 +57,7 @@ theorem forced_edge {r : ℝ≥0} (_hr : 0 < r) (hrτ : (r : ℝ≥0∞) ≤ dri
     (hq : ((ι, (e, (regionData d ι).clock β r)) : I × RingSpace d β) ∈
       drvQown β (regionData d ι) (drivenCPath hx hβ) r) :
     ∃ k, ForcedAt β.toNNReal (drivenWalk β.toNNReal x) r k ∧
-      e.1 = s(leftVal (drivenWalk β.toNNReal x) (r - k * β.toNNReal),
+      e.val = s(leftVal (drivenWalk β.toNNReal x) (r - k * β.toNNReal),
         drivenWalk β.toNNReal x (r - k * β.toNNReal)) := by
   obtain ⟨-, -, -, -, -, b2, -⟩ := drivenWalk_closing hx hβ hi
   rw [mem_drvQown] at hq
@@ -68,7 +68,7 @@ theorem forced_edge {r : ℝ≥0} (_hr : 0 < r) (hrτ : (r : ℝ≥0∞) ≤ dri
   have hdisc : r' ∈ CDisc (drivenWalk β.toNNReal x) :=
     ((drivenCPath hx hβ).mem_CDisc_iff hr'0).2 hne
   rw [drivenCPath_left hx hβ hr'0] at he
-  have hmem' : leftVal (drivenWalk β.toNNReal x) r ∈ e.1 := hmem
+  have hmem' : leftVal (drivenWalk β.toNNReal x) r ∈ e.val := hmem
   rw [he, Sym2.mem_iff] at hmem'
   rcases hmem' with h | h
   · exact absurd h.symm (b2 r r' k hr'0 hk1 hsh hrτ ∘ Eq.symm)
@@ -83,7 +83,7 @@ omit [MeasurableSpace I] in
 `w(r-) + Δx(r)`, in the form of a known region on the edge `{w(r-), w(r-) + Δx(r)}`. -/
 theorem zmem_imp_not_taken {r : ℝ≥0} (hrx : r ∈ CDisc x)
     (hrτ : (r : ℝ≥0∞) ≤ drivenTreg β.toNNReal x) {e : Edge d}
-    (he : e.1 = s(leftVal (drivenWalk β.toNNReal x) r,
+    (he : e.val = s(leftVal (drivenWalk β.toNNReal x) r,
       leftVal (drivenWalk β.toNNReal x) r + (x r - leftVal x r)))
     (hz : ((ι, (e, (regionData d ι).clock β r)) : I × RingSpace d β) ∈
       drvZown β (regionData d ι) (drivenCPath hx hβ) r) :
@@ -96,7 +96,7 @@ theorem zmem_imp_not_taken {r : ℝ≥0} (hrx : r ∈ CDisc x)
   have hsh := shift_nnreal.1 hshift
   have hsub : r - k * β.toNNReal = r' := by rw [hsh]; simp
   rw [drivenCPath_left hx hβ hr'0] at hmem
-  have hmem' : leftVal (drivenWalk β.toNNReal x) r' ∈ e.1 := hmem
+  have hmem' : leftVal (drivenWalk β.toNNReal x) r' ∈ e.val := hmem
   rw [he, Sym2.mem_iff] at hmem'
   have hk : IsDelayIdx β.toNNReal r k := ⟨hk1, by rw [hsh]; exact le_add_self⟩
   rcases hmem' with h | h
@@ -114,7 +114,7 @@ theorem not_taken_imp_zmem (hno : ∀ k : ℕ, 1 ≤ k → (k : ℝ≥0) * β.to
     {r : ℝ≥0} (hrx : r ∈ CDisc x)
     (hrτ : (r : ℝ≥0∞) ≤ drivenTreg β.toNNReal x)
     (hT : ¬ TakenAt β.toNNReal x (drivenWalk β.toNNReal x) r) :
-    ∃ e : Edge d, e.1 = s(leftVal (drivenWalk β.toNNReal x) r,
+    ∃ e : Edge d, e.val = s(leftVal (drivenWalk β.toNNReal x) r,
       leftVal (drivenWalk β.toNNReal x) r + (x r - leftVal x r)) ∧
     ((ι, (e, (regionData d ι).clock β r)) : I × RingSpace d β) ∈
       drvZown β (regionData d ι) (drivenCPath hx hβ) r := by

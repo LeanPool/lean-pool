@@ -80,6 +80,42 @@ private theorem finOnePolynomialEquiv_pderiv
     rw [hp]
     simp [finOnePolynomialEquiv]
 
+/-- A nonzero radical ideal of a ring isomorphic to `k[X]` contains an element
+whose image, a principal generator, is squarefree. -/
+private theorem exists_mem_squarefree_image
+    {R : Type*} [CommRing R] {k : Type*} [Field k] (e : R ≃+* Polynomial k)
+    (I : Ideal R) (hIrad : I.IsRadical) (hIne : I ≠ ⊥) :
+    ∃ f ∈ I, Squarefree (e f) := by
+  let φ : R →+* Polynomial k := e
+  let ψ : Polynomial k →+* R := e.symm
+  let Q : Ideal (Polynomial k) := I.map φ
+  have hQeq : Q = I.comap ψ := Ideal.map_comap_of_equiv e
+  have hQrad : Q.IsRadical := by
+    rw [hQeq]
+    exact hIrad.comap ψ
+  have hQne : Q ≠ ⊥ := by
+    intro hQ
+    apply hIne
+    exact (Ideal.map_eq_bot_iff_of_injective (f := φ) e.injective).mp hQ
+  let g : Polynomial k := Submodule.IsPrincipal.generator Q
+  have hgQ : g ∈ Q := Submodule.IsPrincipal.generator_mem Q
+  have hspan : Ideal.span ({g} : Set (Polynomial k)) = Q :=
+    Ideal.span_singleton_generator Q
+  have hg0 : g ≠ 0 := by
+    intro hg
+    apply hQne
+    rw [← hspan, hg, Ideal.span_singleton_eq_bot]
+  have hgrad : IsRadical g := by
+    rw [isRadical_iff_span_singleton, hspan]
+    exact hQrad
+  have hgsq : Squarefree g :=
+    (isRadical_iff_squarefree_of_ne_zero hg0).mp hgrad
+  refine ⟨e.symm g, ?_, ?_⟩
+  · rw [hQeq] at hgQ
+    exact hgQ
+  · rw [e.apply_symm_apply]
+    exact hgsq
+
 /-- A radical ambient ideal in one variable which avoids the origin has, at
 each supplied zero, an ambient equation with nonzero differential.  The
 equation is the pullback of a principal generator after identifying the ring
@@ -93,8 +129,6 @@ theorem exists_ambientEquation_differential_ne_zero
     (havoid : ∀ z : Fin 1 → k,
       (∀ f ∈ I, MvPolynomial.eval z f = 0) → z 0 ≠ 0) :
     ∃ f ∈ I, differentialAt y f 0 ≠ 0 := by
-  let e := finOnePolynomialEquiv k
-  let Q : Ideal (Polynomial k) := I.map e
   have hIne : I ≠ ⊥ := by
     intro hI
     have hzero : ∀ f ∈ I,
@@ -105,60 +139,19 @@ theorem exists_ambientEquation_differential_ne_zero
         simpa using hf
       simp [hf0]
     exact (havoid (fun _ ↦ 0) hzero) rfl
-  have hQrad : Q.IsRadical := by
-    have hQeq : Q = I.comap e.symm := by
-      ext q
-      constructor
-      · intro hq
-        obtain ⟨f, hf, hef⟩ :=
-          (Ideal.mem_map_iff_of_surjective e e.surjective).mp hq
-        change e.symm q ∈ I
-        simpa [← hef] using hf
-      · intro hq
-        apply (Ideal.mem_map_iff_of_surjective e e.surjective).mpr
-        exact ⟨e.symm q, hq, by simp⟩
-    rw [hQeq]
-    exact hIrad.comap e.symm
-  have hQne : Q ≠ ⊥ := by
-    intro hQ
-    apply hIne
-    exact (Ideal.map_eq_bot_iff_of_injective e.injective).mp hQ
-  let g : Polynomial k := Submodule.IsPrincipal.generator Q
-  have hgQ : g ∈ Q := Submodule.IsPrincipal.generator_mem Q
-  have hg0 : g ≠ 0 := by
-    intro hg
-    apply hQne
-    rw [← Ideal.span_singleton_generator Q]
-    have hgenerator : Submodule.IsPrincipal.generator Q = 0 := by
-      simpa [g] using hg
-    rw [hgenerator, Ideal.span_singleton_eq_bot]
-  have hgrad : IsRadical g := by
-    rw [isRadical_iff_span_singleton]
-    have hspan : Ideal.span ({g} : Set (Polynomial k)) = Q := by
-      simp [g]
-    rw [hspan]
-    exact hQrad
-  have hgsq : Squarefree g :=
-    (isRadical_iff_squarefree_of_ne_zero hg0).mp hgrad
-  have hgsep : g.Separable :=
+  obtain ⟨f, hfI, hgsq⟩ :=
+    exists_mem_squarefree_image (finOnePolynomialEquiv k).toRingEquiv I hIrad hIne
+  have hgsep : (finOnePolynomialEquiv k f).Separable :=
     PerfectField.separable_iff_squarefree.mpr hgsq
-  let f : MvPolynomial (Fin 1) k := e.symm g
-  have hfI : f ∈ I := by
-    have : e.symm g ∈ I := by
-      obtain ⟨f', hf', hef'⟩ :=
-        (Ideal.mem_map_iff_of_surjective e e.surjective).mp hgQ
-      simpa [← hef'] using hf'
-    exact this
-  have hgeval : Polynomial.eval (y 0) g = 0 := by
-    rw [show g = e f by simp [f, e]]
-    exact (finOnePolynomialEquiv_eval f y).trans (hy f hfI)
-  have hgderiv : Polynomial.eval (y 0) g.derivative ≠ 0 :=
+  have hgeval : Polynomial.eval (y 0) (finOnePolynomialEquiv k f) = 0 :=
+    (finOnePolynomialEquiv_eval f y).trans (hy f hfI)
+  have hgderiv : Polynomial.eval (y 0) (finOnePolynomialEquiv k f).derivative ≠ 0 :=
     hgsep.eval₂_derivative_ne_zero (RingHom.id k) (by simpa using hgeval)
   refine ⟨f, hfI, ?_⟩
   change MvPolynomial.eval y (MvPolynomial.pderiv 0 f) ≠ 0
   rw [← finOnePolynomialEquiv_eval (MvPolynomial.pderiv 0 f) y,
     finOnePolynomialEquiv_pderiv]
-  simpa [f, e] using hgderiv
+  exact hgderiv
 
 /-- In rank one, one ambient equation with nonzero differential spans the
 entire cotangent line. -/

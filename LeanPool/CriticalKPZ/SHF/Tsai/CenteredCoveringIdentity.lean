@@ -114,9 +114,9 @@ theorem alternating_sum_word_support_filter {n m : ℕ}
     (D : CollisionWord n m → ℝ) :
     (∑ S : Finset (Fin n), (-1 : ℝ) ^ (n - S.card) *
       ∑ w : CollisionWord n m,
-        if wordSupport w.1 ⊆ S then D w else 0) =
+        if wordSupport w.val ⊆ S then D w else 0) =
     ∑ w : CollisionWord n m,
-      if wordSupport w.1 = Finset.univ then D w else 0 := by
+      if wordSupport w.val = Finset.univ then D w else 0 := by
   classical
   have hsubsetSum (f : Finset (Fin n) → ℝ) :
       (∑ S : Finset (Fin n), f S) =
@@ -134,36 +134,36 @@ theorem alternating_sum_word_support_filter {n m : ℕ}
   change (∑ S ∈ (Finset.univ : Finset (Finset (Fin n))),
       ∑ w ∈ (Finset.univ : Finset (CollisionWord n m)),
         (-1 : ℝ) ^ (n - S.card) *
-          (if wordSupport w.1 ⊆ S then D w else 0)) =
+          (if wordSupport w.val ⊆ S then D w else 0)) =
     ∑ w : CollisionWord n m,
-      if wordSupport w.1 = Finset.univ then D w else 0
+      if wordSupport w.val = Finset.univ then D w else 0
   rw [Finset.sum_comm]
   apply Finset.sum_congr rfl
   intro w hw
-  have hcoeff := alternating_sum_supersets_eq_univ (wordSupport w.1)
+  have hcoeff := alternating_sum_supersets_eq_univ (wordSupport w.val)
   calc
     (∑ S : Finset (Fin n), (-1 : ℝ) ^ (n - S.card) *
-        (if wordSupport w.1 ⊆ S then D w else 0)) =
+        (if wordSupport w.val ⊆ S then D w else 0)) =
       D w * ∑ S ∈ (Finset.univ : Finset (Fin n)).powerset,
-        if wordSupport w.1 ⊆ S then (-1 : ℝ) ^ (n - S.card) else 0 := by
+        if wordSupport w.val ⊆ S then (-1 : ℝ) ^ (n - S.card) else 0 := by
           rw [hsubsetSum]
           rw [Finset.mul_sum]
           apply Finset.sum_congr rfl
           intro S hS
-          by_cases h : wordSupport w.1 ⊆ S
+          by_cases h : wordSupport w.val ⊆ S
           · simp [h, mul_comm]
           · simp [h]
-    _ = D w * (if wordSupport w.1 = Finset.univ then 1 else 0) := by
+    _ = D w * (if wordSupport w.val = Finset.univ then 1 else 0) := by
       rw [hcoeff]
-    _ = if wordSupport w.1 = Finset.univ then D w else 0 := by
-      by_cases h : wordSupport w.1 = Finset.univ <;> simp [h]
+    _ = if wordSupport w.val = Finset.univ then D w else 0 := by
+      by_cases h : wordSupport w.val = Finset.univ <;> simp [h]
 
 private theorem supportedDiagramSeries_le_momentSeries {n : ℕ} (S : Finset (Fin n))
     (θ t : ℝ) (x y : Configuration n) :
     (∑' m : ℕ, ∑ w : CollisionWord n (m + 1),
-      if wordSupport w.1 ⊆ S then diagramKernel θ (List.ofFn w.1) t x y else 0) ≤
+      if wordSupport w.val ⊆ S then diagramKernel θ (List.ofFn w.val) t x y else 0) ≤
       ∑' m : ℕ, ∑ w : CollisionWord n (m + 1),
-        diagramKernel θ (List.ofFn w.1) t x y := by
+        diagramKernel θ (List.ofFn w.val) t x y := by
   apply tsum_le_tsum
   intro m
   apply Finset.sum_le_sum
@@ -176,8 +176,8 @@ private theorem mixedBlockKernel_eq_supportedDiagramSeries {n : ℕ}
     mixedBlockKernel n θ t S x y =
       ENNReal.ofReal (freeKernel n t x y) +
         ∑' m : ℕ, ∑ w : CollisionWord n (m + 1),
-          if wordSupport w.1 ⊆ S then
-            diagramKernel θ (List.ofFn w.1) t x y else 0 := by
+          if wordSupport w.val ⊆ S then
+            diagramKernel θ (List.ofFn w.val) t x y else 0 := by
   rw [mixedBlockKernel]
   rw [← prod_orderEmbOfFin Sᶜ
     (fun i => ENNReal.ofReal (heatKernel t (y i - x i)))]
@@ -199,27 +199,27 @@ private theorem mixedBlockKernel_toReal_eq_supportedDiagramSeries {n : ℕ}
     (mixedBlockKernel n θ t S x y).toReal =
       freeKernel n t x y +
         ∑' m : ℕ, ∑ w : CollisionWord n (m + 1),
-          if wordSupport w.1 ⊆ S then
-            (diagramKernel θ (List.ofFn w.1) t x y).toReal else 0 := by
+          if wordSupport w.val ⊆ S then
+            (diagramKernel θ (List.ofFn w.val) t x y).toReal else 0 := by
   classical
   let W : ℕ → ℝ≥0∞ := fun m =>
     ∑ w : CollisionWord n (m + 1),
-      if wordSupport w.1 ⊆ S then
-        diagramKernel θ (List.ofFn w.1) t x y else 0
+      if wordSupport w.val ⊆ S then
+        diagramKernel θ (List.ofFn w.val) t x y else 0
   let R : ℕ → ℝ := fun m =>
     ∑ w : CollisionWord n (m + 1),
-      if wordSupport w.1 ⊆ S then
-        (diagramKernel θ (List.ofFn w.1) t x y).toReal else 0
+      if wordSupport w.val ⊆ S then
+        (diagramKernel θ (List.ofFn w.val) t x y).toReal else 0
   have hseries_le : (∑' m : ℕ, W m) ≤ momentKernel n θ t x y := by
     rw [Critical2DKPZ.DeltaBose.momentKernel]
     calc
       (∑' m : ℕ, W m) ≤
           ∑' m : ℕ, ∑ w : CollisionWord n (m + 1),
-            diagramKernel θ (List.ofFn w.1) t x y := by
+            diagramKernel θ (List.ofFn w.val) t x y := by
               exact supportedDiagramSeries_le_momentSeries S θ t x y
       _ ≤ ENNReal.ofReal (freeKernel n t x y) +
           ∑' m : ℕ, ∑ w : CollisionWord n (m + 1),
-            diagramKernel θ (List.ofFn w.1) t x y := by
+            diagramKernel θ (List.ofFn w.val) t x y := by
               exact le_add_of_nonneg_left (by positivity)
   have hmix_ne : mixedBlockKernel n θ t S x y ≠ ⊤ :=
     ne_top_of_le_ne_top hfull (mixedBlockKernel_le_momentKernel S θ ht x y)
@@ -234,27 +234,27 @@ private theorem mixedBlockKernel_toReal_eq_supportedDiagramSeries {n : ℕ}
   have hW_ne (m : ℕ) : W m ≠ ⊤ :=
     ne_top_of_tsum_ne_top hseries_ne m
   have hterm_ne (m : ℕ) (w : CollisionWord n (m + 1)) :
-      (if wordSupport w.1 ⊆ S then
-        diagramKernel θ (List.ofFn w.1) t x y else 0) ≠ ⊤ := by
+      (if wordSupport w.val ⊆ S then
+        diagramKernel θ (List.ofFn w.val) t x y else 0) ≠ ⊤ := by
     apply ne_top_of_le_ne_top (hW_ne m)
-    change (if wordSupport w.1 ⊆ S then
-        diagramKernel θ (List.ofFn w.1) t x y else 0) ≤
+    change (if wordSupport w.val ⊆ S then
+        diagramKernel θ (List.ofFn w.val) t x y else 0) ≤
       ∑ v : CollisionWord n (m + 1),
-        if wordSupport v.1 ⊆ S then
-          diagramKernel θ (List.ofFn v.1) t x y else 0
+        if wordSupport v.val ⊆ S then
+          diagramKernel θ (List.ofFn v.val) t x y else 0
     exact Finset.single_le_sum
       (f := fun v : CollisionWord n (m + 1) =>
-        if wordSupport v.1 ⊆ S then
-          diagramKernel θ (List.ofFn v.1) t x y else 0)
+        if wordSupport v.val ⊆ S then
+          diagramKernel θ (List.ofFn v.val) t x y else 0)
       (by intro v hv; split_ifs <;> positivity) (Finset.mem_univ w)
   have hW_real (m : ℕ) : (W m).toReal = R m := by
     change (∑ w : CollisionWord n (m + 1),
-        if wordSupport w.1 ⊆ S then
-          diagramKernel θ (List.ofFn w.1) t x y else 0).toReal = _
+        if wordSupport w.val ⊆ S then
+          diagramKernel θ (List.ofFn w.val) t x y else 0).toReal = _
     rw [ENNReal.toReal_sum (fun w hw => hterm_ne m w)]
     apply Finset.sum_congr rfl
     intro w hw
-    by_cases h : wordSupport w.1 ⊆ S <;> simp [h]
+    by_cases h : wordSupport w.val ⊆ S <;> simp [h]
   calc
     (mixedBlockKernel n θ t S x y).toReal =
         (ENNReal.ofReal (freeKernel n t x y) + ∑' m : ℕ, W m).toReal := by
@@ -274,10 +274,10 @@ private theorem coveringKernel_le_momentKernel {n : ℕ} (θ t : ℝ)
   rw [coveringKernel, Critical2DKPZ.DeltaBose.momentKernel]
   calc
     (∑' m : ℕ, ∑ w : CollisionWord n (m + 1),
-      if wordSupport w.1 = Finset.univ then
-        diagramKernel θ (List.ofFn w.1) t x y else 0) ≤
+      if wordSupport w.val = Finset.univ then
+        diagramKernel θ (List.ofFn w.val) t x y else 0) ≤
         ∑' m : ℕ, ∑ w : CollisionWord n (m + 1),
-          diagramKernel θ (List.ofFn w.1) t x y := by
+          diagramKernel θ (List.ofFn w.val) t x y := by
             apply tsum_le_tsum
             intro m
             apply Finset.sum_le_sum
@@ -285,51 +285,51 @@ private theorem coveringKernel_le_momentKernel {n : ℕ} (θ t : ℝ)
             split_ifs <;> simp
     _ ≤ ENNReal.ofReal (freeKernel n t x y) +
         ∑' m : ℕ, ∑ w : CollisionWord n (m + 1),
-          diagramKernel θ (List.ofFn w.1) t x y := by
+          diagramKernel θ (List.ofFn w.val) t x y := by
             exact le_add_of_nonneg_left (by positivity)
 
 private theorem coveringKernel_toReal_eq_wordSeries {n : ℕ} (θ t : ℝ)
     (x y : Configuration n) (hcover : coveringKernel n θ t x y ≠ ⊤) :
     (coveringKernel n θ t x y).toReal =
       ∑' m : ℕ, ∑ w : CollisionWord n (m + 1),
-        if wordSupport w.1 = Finset.univ then
-          (diagramKernel θ (List.ofFn w.1) t x y).toReal else 0 := by
+        if wordSupport w.val = Finset.univ then
+          (diagramKernel θ (List.ofFn w.val) t x y).toReal else 0 := by
   classical
   let W : ℕ → ℝ≥0∞ := fun m =>
     ∑ w : CollisionWord n (m + 1),
-      if wordSupport w.1 = Finset.univ then
-        diagramKernel θ (List.ofFn w.1) t x y else 0
+      if wordSupport w.val = Finset.univ then
+        diagramKernel θ (List.ofFn w.val) t x y else 0
   let R : ℕ → ℝ := fun m =>
     ∑ w : CollisionWord n (m + 1),
-      if wordSupport w.1 = Finset.univ then
-        (diagramKernel θ (List.ofFn w.1) t x y).toReal else 0
+      if wordSupport w.val = Finset.univ then
+        (diagramKernel θ (List.ofFn w.val) t x y).toReal else 0
   have hWseries_ne : (∑' m : ℕ, W m) ≠ ⊤ := by
     change coveringKernel n θ t x y ≠ ⊤
     exact hcover
   have hW_ne (m : ℕ) : W m ≠ ⊤ :=
     ne_top_of_tsum_ne_top hWseries_ne m
   have hterm_ne (m : ℕ) (w : CollisionWord n (m + 1)) :
-      (if wordSupport w.1 = Finset.univ then
-        diagramKernel θ (List.ofFn w.1) t x y else 0) ≠ ⊤ := by
+      (if wordSupport w.val = Finset.univ then
+        diagramKernel θ (List.ofFn w.val) t x y else 0) ≠ ⊤ := by
     apply ne_top_of_le_ne_top (hW_ne m)
-    change (if wordSupport w.1 = Finset.univ then
-        diagramKernel θ (List.ofFn w.1) t x y else 0) ≤
+    change (if wordSupport w.val = Finset.univ then
+        diagramKernel θ (List.ofFn w.val) t x y else 0) ≤
       ∑ v : CollisionWord n (m + 1),
-        if wordSupport v.1 = Finset.univ then
-          diagramKernel θ (List.ofFn v.1) t x y else 0
+        if wordSupport v.val = Finset.univ then
+          diagramKernel θ (List.ofFn v.val) t x y else 0
     exact Finset.single_le_sum
       (f := fun v : CollisionWord n (m + 1) =>
-        if wordSupport v.1 = Finset.univ then
-          diagramKernel θ (List.ofFn v.1) t x y else 0)
+        if wordSupport v.val = Finset.univ then
+          diagramKernel θ (List.ofFn v.val) t x y else 0)
       (by intro v hv; split_ifs <;> positivity) (Finset.mem_univ w)
   have hW_real (m : ℕ) : (W m).toReal = R m := by
     change (∑ w : CollisionWord n (m + 1),
-        if wordSupport w.1 = Finset.univ then
-          diagramKernel θ (List.ofFn w.1) t x y else 0).toReal = _
+        if wordSupport w.val = Finset.univ then
+          diagramKernel θ (List.ofFn w.val) t x y else 0).toReal = _
     rw [ENNReal.toReal_sum (fun w hw => hterm_ne m w)]
     apply Finset.sum_congr rfl
     intro w hw
-    by_cases h : wordSupport w.1 = Finset.univ <;> simp [h]
+    by_cases h : wordSupport w.val = Finset.univ <;> simp [h]
   calc
     (coveringKernel n θ t x y).toReal = (∑' m : ℕ, W m).toReal := by
       rfl
@@ -351,24 +351,24 @@ theorem centeredMomentKernel_eq_coveringKernel {n : ℕ} (hn : 1 ≤ n) (hn4 : n
   filter_upwards [hmoment] with xy hfull
   let W : Finset (Fin n) → ℕ → ℝ≥0∞ := fun S m =>
     ∑ w : CollisionWord n (m + 1),
-      if wordSupport w.1 ⊆ S then
-        diagramKernel θ (List.ofFn w.1) t xy.1 xy.2 else 0
+      if wordSupport w.val ⊆ S then
+        diagramKernel θ (List.ofFn w.val) t xy.1 xy.2 else 0
   let R : Finset (Fin n) → ℕ → ℝ := fun S m =>
     ∑ w : CollisionWord n (m + 1),
-      if wordSupport w.1 ⊆ S then
-        (diagramKernel θ (List.ofFn w.1) t xy.1 xy.2).toReal else 0
+      if wordSupport w.val ⊆ S then
+        (diagramKernel θ (List.ofFn w.val) t xy.1 xy.2).toReal else 0
   have hWseries_le (S : Finset (Fin n)) :
       (∑' m : ℕ, W S m) ≤ momentKernel n θ t xy.1 xy.2 := by
     rw [Critical2DKPZ.DeltaBose.momentKernel]
     calc
       (∑' m : ℕ, W S m) ≤
           ∑' m : ℕ, ∑ w : CollisionWord n (m + 1),
-            diagramKernel θ (List.ofFn w.1) t xy.1 xy.2 := by
+            diagramKernel θ (List.ofFn w.val) t xy.1 xy.2 := by
               simpa [W] using supportedDiagramSeries_le_momentSeries
                 S θ t xy.1 xy.2
       _ ≤ ENNReal.ofReal (freeKernel n t xy.1 xy.2) +
           ∑' m : ℕ, ∑ w : CollisionWord n (m + 1),
-            diagramKernel θ (List.ofFn w.1) t xy.1 xy.2 :=
+            diagramKernel θ (List.ofFn w.val) t xy.1 xy.2 :=
               le_add_of_nonneg_left (by positivity)
   have hWseries_ne (S : Finset (Fin n)) : (∑' m : ℕ, W S m) ≠ ⊤ :=
     ne_top_of_le_ne_top hfull (hWseries_le S)
@@ -376,28 +376,28 @@ theorem centeredMomentKernel_eq_coveringKernel {n : ℕ} (hn : 1 ≤ n) (hn4 : n
     have hW_ne (m : ℕ) : W S m ≠ ⊤ :=
       ne_top_of_tsum_ne_top (hWseries_ne S) m
     have hterm_ne (m : ℕ) (w : CollisionWord n (m + 1)) :
-        (if wordSupport w.1 ⊆ S then
-          diagramKernel θ (List.ofFn w.1) t xy.1 xy.2 else 0) ≠ ⊤ := by
+        (if wordSupport w.val ⊆ S then
+          diagramKernel θ (List.ofFn w.val) t xy.1 xy.2 else 0) ≠ ⊤ := by
       apply ne_top_of_le_ne_top (hW_ne m)
-      change (if wordSupport w.1 ⊆ S then
-          diagramKernel θ (List.ofFn w.1) t xy.1 xy.2 else 0) ≤
+      change (if wordSupport w.val ⊆ S then
+          diagramKernel θ (List.ofFn w.val) t xy.1 xy.2 else 0) ≤
         ∑ v : CollisionWord n (m + 1),
-          if wordSupport v.1 ⊆ S then
-            diagramKernel θ (List.ofFn v.1) t xy.1 xy.2 else 0
+          if wordSupport v.val ⊆ S then
+            diagramKernel θ (List.ofFn v.val) t xy.1 xy.2 else 0
       exact Finset.single_le_sum
         (f := fun v : CollisionWord n (m + 1) =>
-          if wordSupport v.1 ⊆ S then
-            diagramKernel θ (List.ofFn v.1) t xy.1 xy.2 else 0)
+          if wordSupport v.val ⊆ S then
+            diagramKernel θ (List.ofFn v.val) t xy.1 xy.2 else 0)
         (by intro v hv; split_ifs <;> positivity) (Finset.mem_univ w)
     have hreal : (fun m : ℕ => (W S m).toReal) = R S := by
       funext m
       change (∑ w : CollisionWord n (m + 1),
-          if wordSupport w.1 ⊆ S then
-            diagramKernel θ (List.ofFn w.1) t xy.1 xy.2 else 0).toReal = _
+          if wordSupport w.val ⊆ S then
+            diagramKernel θ (List.ofFn w.val) t xy.1 xy.2 else 0).toReal = _
       rw [ENNReal.toReal_sum (fun w hw => hterm_ne m w)]
       apply Finset.sum_congr rfl
       intro w hw
-      by_cases h : wordSupport w.1 ⊆ S <;> simp [h]
+      by_cases h : wordSupport w.val ⊆ S <;> simp [h]
     rw [← hreal]
     exact ENNReal.summable_toReal (hWseries_ne S)
   have hsign :
@@ -439,25 +439,25 @@ theorem centeredMomentKernel_eq_coveringKernel {n : ℕ} (hn : 1 ≤ n) (hn4 : n
   have hlength (m : ℕ) :
       (∑ S : Finset (Fin n), (-1 : ℝ) ^ (n - S.card) * R S m) =
         ∑ w : CollisionWord n (m + 1),
-          if wordSupport w.1 = Finset.univ then
-            (diagramKernel θ (List.ofFn w.1) t xy.1 xy.2).toReal else 0 := by
+          if wordSupport w.val = Finset.univ then
+            (diagramKernel θ (List.ofFn w.val) t xy.1 xy.2).toReal else 0 := by
     simpa [R] using alternating_sum_word_support_filter
       (fun w : CollisionWord n (m + 1) =>
-        (diagramKernel θ (List.ofFn w.1) t xy.1 xy.2).toReal)
+        (diagramKernel θ (List.ofFn w.val) t xy.1 xy.2).toReal)
   have hseries :
       (∑' m : ℕ, ∑ S : Finset (Fin n),
         (-1 : ℝ) ^ (n - S.card) * R S m) =
         ∑' m : ℕ, ∑ w : CollisionWord n (m + 1),
-          if wordSupport w.1 = Finset.univ then
-            (diagramKernel θ (List.ofFn w.1) t xy.1 xy.2).toReal else 0 := by
+          if wordSupport w.val = Finset.univ then
+            (diagramKernel θ (List.ofFn w.val) t xy.1 xy.2).toReal else 0 := by
     apply tsum_congr
     intro m
     exact hlength m
   have hcentered :
       centeredMomentKernel n θ t xy.1 xy.2 =
         ∑' m : ℕ, ∑ w : CollisionWord n (m + 1),
-          if wordSupport w.1 = Finset.univ then
-            (diagramKernel θ (List.ofFn w.1) t xy.1 xy.2).toReal else 0 := by
+          if wordSupport w.val = Finset.univ then
+            (diagramKernel θ (List.ofFn w.val) t xy.1 xy.2).toReal else 0 := by
     rw [centeredMomentKernel_eq_sum_mixedBlockKernel n θ ht.le]
     have hblocks :
         (∑ S : Finset (Fin n), (-1 : ℝ) ^ (n - S.card) *

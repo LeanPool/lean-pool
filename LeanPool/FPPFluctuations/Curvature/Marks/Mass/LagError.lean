@@ -35,7 +35,9 @@ private theorem mass_setIntegral_abs_le_of_eLpNorm {Ω : Type*} [MeasurableSpace
   have hu : Measurable u := hf.norm.indicator hE
   have hun (ω : Ω) : 0 ≤ u ω := Set.indicator_nonneg (fun _ _ => abs_nonneg _) _
   have hfn : AEStronglyMeasurable (fun ω => |f ω|) P := hf.norm.aestronglyMeasurable
-  have hLp : MemLp f 2 P := h.trans_lt ENNReal.ofReal_lt_top
+  have hLp : MemLp f 2 P :=
+    (memLp_iff_eLpNorm_of_ne_zero (by norm_num : (2 : ℝ≥0∞) ≠ 0)).2
+      (h.trans_lt ENNReal.ofReal_lt_top)
   have hI : Integrable f P := hLp.integrable (by norm_num)
   have hiu : Integrable u P := hI.abs.indicator hE
   have hmul : u = g • (fun ω => |f ω|) := by
@@ -78,7 +80,8 @@ theorem mass_lag_setIntegral_abs_le {Ω : Type*} [MeasurableSpace Ω] {P : Measu
     have hm := hf.comp (measurable_id.prodMk (measurable_const (a := b)))
     have hl := h b hb
     have hLp : MemLp (fun ω => f (ω, b)) 2 P :=
-      hl.trans_lt ENNReal.ofReal_lt_top
+      (memLp_iff_eLpNorm_of_ne_zero (by norm_num : (2 : ℝ≥0∞) ≠ 0)).2
+        (hl.trans_lt ENNReal.ofReal_lt_top)
     refine ⟨(hLp.integrable (by norm_num)).integrableOn, ?_⟩
     exact mass_setIntegral_abs_le_of_eLpNorm hE hm hM hl
   have hprod := tel_integrable_prod_on_window (P := P.restrict E) hf he

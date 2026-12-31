@@ -735,10 +735,8 @@ theorem insertAroundS_ok {κ : Caps} {s : Core} {L : Loc} {x y z f1x i1 B : Nat}
     (htx : f1x ≤ (s.C.getX x).tag)
     (hlp : x ∈ (s.nodes.getX (s.lpar.getX x)).children)
     (hgy : OrderMaintenance.Proof.TagOK s y (tagY s x f1x i1))
-    (hgz : OrderMaintenance.Proof.TagOK {
-      s with
-      C := s.C.modify y fun C => {
-        C with
+    (hgz : OrderMaintenance.Proof.TagOK { s with
+      C := s.C.modify y fun C => { C with
         tag := tagY s x f1x i1
       }
     } z (tagZ s x f1x i1))
@@ -778,10 +776,8 @@ theorem insertAroundS_ok {κ : Caps} {s : Core} {L : Loc} {x y z f1x i1 B : Nat}
     intro r hr
     apply hF1 <;> rcases hr with rfl | rfl | rfl | rfl <;> decide
   -- the tags
-  set sY : Core := {
-    s with
-    C := s.C.modify y fun C => {
-      C with
+  set sY : Core := { s with
+    C := s.C.modify y fun C => { C with
       tag := ty
     }
   }
@@ -810,8 +806,7 @@ theorem insertAroundS_ok {κ : Caps} {s : Core} {L : Loc} {x y z f1x i1 B : Nat}
     (by simp [evList, Exp.ev, L2, Machine.State.setLocs, h1 "z" (by simp), hLz,
       h1z, tz]) eg'
   set S0 := tagsS s y z ty tz
-  have hS0 : ({
-    sY with
+  have hS0 : ({ sY with
     C := sY.C.modify z fun C => {
       C with
       tag := tz

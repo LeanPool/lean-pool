@@ -48,7 +48,7 @@ in Nielsen & Chuang **Problem 5.1** ([upstream `AxQM/NC/Ch5/Problem5_1.lean`](ht
   `Evolution.unitary` obligation. No entrywise recomputation of `F†F = 1` is needed at the operator
   level — it is inherited from the matrix.
 * **Action proof.** The compact action `qftEvolution_op_apply_quditBasis_matrix` is a direct
-  instance of the general fact `Matrix.toEuclideanCLM_apply_single` — the `ToMathlib`
+  instance of the general fact `Matrix.toEuclideanCLM_apply_single_eq_sum` — the `ToMathlib`
   lemma `toEuclideanCLM M |j⟩ = ∑ₖ Mₖⱼ |k⟩`, i.e. the operator sends a computational-basis vector to
   the matrix column, proved entrywise via `Matrix.ofLp_toEuclideanCLM`. The statements are
   phrased over `(quditBasis _).vec` so that the `(qudit d).space` instances stay consistent.
@@ -83,12 +83,12 @@ theorem qftEvolution_op (d : ℕ) [NeZero d] :
 
 /-- **Action of the QFT on a computational-basis state, compact form:**
 `F|j⟩ = ∑ₖ Fₖⱼ |k⟩` with `Fₖⱼ = qftMatrix d k j`. The `(quditBasis _).vec`-phrased instance of the
-general fact `Matrix.toEuclideanCLM_apply_single` (`toEuclideanCLM M` acting on `|j⟩` is the
+general fact `Matrix.toEuclideanCLM_apply_single_eq_sum` (`toEuclideanCLM M` acting on `|j⟩` is the
 `j`-th column of `M`; here `M = qftMatrix d` and `|i⟩ = quditBasis i`). -/
 theorem qftEvolution_op_apply_quditBasis_matrix (d : ℕ) [NeZero d] (j : Fin d) :
     (qftEvolution d).op (quditBasis j).vec
       = ∑ k : Fin d, (qftMatrix d k j) • (quditBasis k).vec :=
-  Matrix.toEuclideanCLM_apply_single (qftMatrix d) j
+  Matrix.toEuclideanCLM_apply_single_eq_sum (qftMatrix d) j
 
 /-- **Action of the QFT on a computational-basis state** (Nielsen & Chuang eq. 5.2, and eq. 5.79 of
 Problem 5.1): `F|j⟩ = ∑ₖ (1/√d)·e^{2πijk/d} |k⟩`. Unfolds the matrix entry of

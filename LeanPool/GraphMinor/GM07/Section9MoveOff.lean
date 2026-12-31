@@ -55,11 +55,11 @@ theorem edge_closure_subset_lines {S : Type u} [TopologicalSpace S] [T2Space S] 
       rintro L rfl
       exact ⟨u, v, hL⟩
     · obtain ⟨φ⟩ := id hO
-      have hne : (φ 1).1 ≠ (φ (-1)).1 := fun h => by
+      have hne : (φ 1).val ≠ (φ (-1)).val := fun h => by
         have h1 := φ.injective (Subtype.ext h)
         have h2 := congrArg (fun z : Circle => (z : ℂ)) h1
         norm_num at h2
-      obtain ⟨A, B, hA, hB, hu, -⟩ := hO.lines (φ 1).2 (φ (-1)).2 hne
+      obtain ⟨A, B, hA, hB, hu, -⟩ := hO.lines (φ 1).property (φ (-1)).property hne
       refine ⟨{A, B}, (finite_singleton B).insert A, ?_, ?_⟩
       · rintro L (rfl | rfl)
         · exact ⟨_, _, hA⟩
@@ -787,12 +787,12 @@ noncomputable def liftEdgeHomeomorph {S : Type u} {T : Type v}
     {f : S → T} (hf : IsEmbedding f) {C : Set T} {F : Set S} (hFC : f '' F ⊆ C) :
     F ≃ₜ liftEdge f C F :=
   (hf.homeomorphImage F).trans
-    { toFun := fun x => ⟨⟨x.1, hFC x.2⟩, x.2⟩
-      invFun := fun x => ⟨x.1.1, x.2⟩
+    { toFun := fun x => ⟨⟨x.val, hFC x.property⟩, x.property⟩
+      invFun := fun x => ⟨x.val.val, x.property⟩
       left_inv := fun _ => rfl
       right_inv := fun _ => rfl
-      continuous_toFun := (continuous_subtype_val.subtype_mk _).subtype_mk _
-      continuous_invFun := (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _ }
+      continuous_toFun := (continuous_subtypeVal.subtype_mk _).subtype_mk _
+      continuous_invFun := (continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _ }
 
 /-- Homeomorphism between `F' : Set C` and `unliftEdge f C F' : Set S` when `f : S → T` is an
 embedding and `(Subtype.val : C → T) '' F' ⊆ range f`. -/

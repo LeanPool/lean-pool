@@ -164,6 +164,19 @@ def HasAssociatedSphereCutoffTensorFiniteInverseBounds
                 HasReciprocalTensorLowerBound (pf ε pre Ξ) (qf ε pre Ξ) h₀ h₁ k₀ k₁
                   (M / (1 + ‖covectorInChart (CP i) pre Ξ‖))
 
+private theorem norm_split_le {Left Right Whole : Type*}
+    [NormedAddCommGroup Left] [NormedSpace ℝ Left] [NormedAddCommGroup Right] [NormedSpace ℝ Right]
+    [NormedAddCommGroup Whole] [NormedSpace ℝ Whole]
+    (split : Whole ≃L[ℝ] Left × Right) (v : Whole) :
+    ‖v‖ ≤ ‖split.symm.toContinuousLinearMap‖ * (‖(split v).1‖ + ‖(split v).2‖) := by
+  calc
+    ‖v‖ = ‖split.symm (split v)‖ := congrArg norm (split.symm_apply_apply v).symm
+    _ ≤ ‖split.symm.toContinuousLinearMap‖ * ‖split v‖ :=
+      split.symm.toContinuousLinearMap.le_opNorm _
+    _ ≤ _ := mul_le_mul_of_nonneg_left (by
+      simpa only [Prod.norm_def] using max_le_add_of_nonneg (norm_nonneg _) (norm_nonneg _))
+      (norm_nonneg _)
+
 open scoped Classical in
 /-- The original cutoff tensor factors have quantitative inverse bounds on one finite cover. -/
 theorem exists_associatedSphereCutoffTensorSymbol_finite_inverse_bounds
@@ -227,17 +240,8 @@ theorem exists_associatedSphereCutoffTensorSymbol_finite_inverse_bounds
       (t₀ z).mem_source.mpr (htbase.symm ▸ S.mem_baseSet (base z)), mem_univ _,
         FiberBundle.mem_baseSet_trivializationAt _ _ _,
         FiberBundle.mem_baseSet_trivializationAt _ _ _⟩
-  let cover := exists_associatedSphereProductChart_compact_cover S U hU hmemU
-  let N := cover.choose
-  let centers := cover.choose_spec
-  let point := centers.choose
-  let windows := centers.choose_spec
-  let K := windows.choose
-  have proof := windows.choose_spec
-  have hK := proof.1
-  have hKChart := proof.2.1
-  have hKU := proof.2.2.1
-  have hcover := proof.2.2.2
+  obtain ⟨N, point, K, hK, hKChart, hKU, hcover⟩ :=
+    exists_associatedSphereProductChart_compact_cover S U hU hmemU
   let b₀ (i : Fin N) := base (point i)
   let c₀ (i : Fin N) := chartAt X (b₀ i)
   let d₀ (i : Fin N) := chartAt Y (y₀ (point i))
@@ -276,24 +280,14 @@ theorem exists_associatedSphereCutoffTensorSymbol_finite_inverse_bounds
   refine ⟨N, CP, KN, hCP, hKN, hKNsource, hKNcover, ?_⟩
   intro i
   -- Each actual product window retains the original base and sphere frame conditions.
-  let inverse := exists_associatedSphereCutoffTensorSymbol_inverse_bound (ι := ι)
-    S σ τ E E' C hC gB hE kE q hq hEll g h k hInvariant kInvariant hσ hτ
-    J R b c hc θ hθK hθchart hθbase
-    (b₀ i) (c₀ i) (chart_mem_atlas X _) (d₀ i) (chart_mem_atlas Y _)
-    (K i) (hK i) (hKCP i) (eF (point i)) (fF (point i))
-    (Ky i) (hKy i) (hKye i) (hKyf i) (hKfiber i)
-    (eB (point i)) (fB (point i)) (hframe i) (fun z _ ↦ hpartition ((CP i).symm z))
-  let ε₀ := inverse.choose
-  let radiusData := inverse.choose_spec
-  let rad := radiusData.choose
-  let boundData := radiusData.choose_spec
-  let M := boundData.choose
-  have estimates := boundData.choose_spec
-  have hε₀ := estimates.1
-  have hε₀one := estimates.2.1
-  have hrad := estimates.2.2.1
-  have hM := estimates.2.2.2.1
-  have hinverse := estimates.2.2.2.2
+  obtain ⟨ε₀, rad, M, hε₀, hε₀one, hrad, hM, hinverse⟩ :=
+    exists_associatedSphereCutoffTensorSymbol_inverse_bound (ι := ι)
+      S σ τ E E' C hC gB hE kE q hq hEll g h k hInvariant kInvariant hσ hτ
+      J R b c hc θ hθK hθchart hθbase
+      (b₀ i) (c₀ i) (chart_mem_atlas X _) (d₀ i) (chart_mem_atlas Y _)
+      (K i) (hK i) (hKCP i) (eF (point i)) (fF (point i))
+      (Ky i) (hKy i) (hKye i) (hKyf i) (hKfiber i)
+      (eB (point i)) (fB (point i)) (hframe i) (fun z _ ↦ hpartition ((CP i).symm z))
   let op : ℝ := ‖split.symm.toContinuousLinearMap‖
   refine ⟨ε₀, (1 + op) * rad, (1 + op) * M, hε₀, hε₀one,
     mul_pos (by dsimp [op]; positivity) hrad,
@@ -307,13 +301,7 @@ theorem exists_associatedSphereCutoffTensorSymbol_finite_inverse_bounds
   let ξ := (split ν).1
   let η := (split ν).2
   have hsplit : split.symm (ξ, η) = ν := split.symm_apply_apply ν
-  have hnorm : ‖ν‖ ≤ op * (‖ξ‖ + ‖η‖) := by
-    calc
-      ‖ν‖ = ‖split.symm (ξ, η)‖ := congrArg norm hsplit.symm
-      _ ≤ op * ‖(ξ, η)‖ := split.symm.toContinuousLinearMap.le_opNorm _
-      _ ≤ op * (‖ξ‖ + ‖η‖) := mul_le_mul_of_nonneg_left
-        (by simpa only [Prod.norm_def] using
-          (max_le_add_of_nonneg (norm_nonneg ξ) (norm_nonneg η))) (norm_nonneg _)
+  have hnorm : ‖ν‖ ≤ op * (‖ξ‖ + ‖η‖) := norm_split_le split ν
   have hcomparison : rad ≤ ‖ξ‖ + ‖η‖ ∧ M / (1 + (‖ξ‖ + ‖η‖)) ≤
       ((1 + op) * M) / (1 + ‖ν‖) :=
     inverse_coefficient_of_norm_comparison hM (norm_nonneg _) (norm_nonneg _)

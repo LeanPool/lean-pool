@@ -56,7 +56,7 @@ theorem exists_smul_firstEmb (P : Subgroup (Perm (Fin m))) {r : ℕ} (hr : r ≤
     ∃ p ∈ P, ∀ i : Fin r, p (x i) = firstEmb hr i := by
   suffices H : ∀ k ≤ r, ∃ p ∈ P, ∀ i : Fin r, i.val < k → p (x i) = firstEmb hr i by
     obtain ⟨p, hp, hpx⟩ := H r le_rfl
-    exact ⟨p, hp, fun i => hpx i i.2⟩
+    exact ⟨p, hp, fun i => hpx i i.isLt⟩
   intro k hk
   induction k with
   | zero => exact ⟨1, P.one_mem, fun i hi => absurd hi (Nat.not_lt_zero _)⟩
@@ -175,7 +175,7 @@ theorem isInvariant_basePts {G : Subgroup (Perm (Fin N))} {n : ℕ}
     IsInvariant (fixFirst G n j) ((WinData.ofPoints N (basePts (n + j) N)).denote N) := by
   intro g hg u hu
   simp only [WinData.denote_ofPoints, Set.mem_ofPred_eq, mem_basePts] at hu ⊢
-  refine ⟨?_, (g u).2⟩
+  refine ⟨?_, (g u).isLt⟩
   have hbase : n ≤ (g u).val := hinv g hg.1 u (show n ≤ u.val by omega)
   by_contra hlt
   have hfix := hg.2 (g u) ⟨hbase, by omega⟩
@@ -212,7 +212,7 @@ theorem sameOrbit_iff_stabTrans {G : Subgroup (Perm (Fin N))} {n : ℕ}
     rw [mem_basePts] at ha hb
     obtain ⟨p, ⟨g, rfl⟩, hpfix, hpab⟩ :=
       h ⟨a - n, by omega⟩ ⟨b - n, by omega⟩ (by simp; omega) (by simp; omega)
-    refine ⟨by omega, by omega, g.1, ⟨g.2, fun u hu => ?_⟩, ?_⟩
+    refine ⟨by omega, by omega, g.val, ⟨g.property, fun u hu => ?_⟩, ?_⟩
     · have hu' : n ≤ u.val ∧ u.val < n + j := hu
       have e := baseHom_apply (hG := hinv) g ⟨u.val - n, by omega⟩
       rw [hpfix _ (by simp; omega)] at e

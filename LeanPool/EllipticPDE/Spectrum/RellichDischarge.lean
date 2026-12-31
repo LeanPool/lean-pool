@@ -129,7 +129,7 @@ lemma trans_mod {Ω : Set (EuclideanSpace ℝ (Fin d))} (hΩm : MeasurableSet Ω
   -- density: a sequence of test graphs converging to `↑U`
   obtain ⟨uk, huk_mem, huk⟩ := mem_closure_iff_seq_limit.mp
     (show (↑U : H1amb Ω) ∈ closure (↑(Submodule.span ℝ (testGraphSet Ω)) : Set (H1amb Ω)) by
-      rw [← Submodule.topologicalClosure_coe]; exact SetLike.mem_coe.mpr U.2)
+      rw [← Submodule.topologicalClosure_coe]; exact SetLike.mem_coe.mpr U.property)
   have hmem' : ∀ k, ∃ (φ : EuclideanSpace ℝ (Fin d) → ℝ) (h : IsTestFn Ω φ),
       uk k = h.testGraph := by
     intro k

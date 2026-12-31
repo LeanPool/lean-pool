@@ -60,7 +60,7 @@ theorem gridCeil_double_le (L : ℕ) (r : ℝ≥0∞) : gridCeil h (2 * L) r ≤
     · simp
     · have : (L : ℝ≥0) ≠ 0 := by exact_mod_cast hL.ne'
       field_simp
-  refine iInf_le_of_le ⟨2 * i, by have := i.2; omega⟩ (iInf_le_of_le ?_ ?_)
+  refine iInf_le_of_le ⟨2 * i, by have := i.isLt; omega⟩ (iInf_le_of_le ?_ ?_)
   · rw [← e]; exact hi
   · rw [← e]
 

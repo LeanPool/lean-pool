@@ -332,7 +332,7 @@ theorem homogenization_spine_close_of_stepOneDisplayBudget (d : ℕ) [NeZero d] 
   have hreg : M.gamma ≤ (Cib⁻¹) ^ (10 : ℕ) * (Disorder.cstar M) ^ (10 : ℕ) := by
     rw [hcs]
     exact le_trans hgamma (min_le_right _ _)
-  have hsig : (0 : ℝ) < (Annealed.sigmaBar M m : ℝ) := (Annealed.sigmaBar M m).2
+  have hsig : (0 : ℝ) < (Annealed.sigmaBar M m : ℝ) := (Annealed.sigmaBar M m).property
   have hC1 := (hbounds M hreg).2 m
   rw [hcs] at hC1
   obtain ⟨EB, hEB0, hEBm, hEBmom, hlink⟩ :=

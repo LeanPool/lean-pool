@@ -42,7 +42,7 @@ theorem int_limit_point_upper_tail_of_useful_of_inputs
         (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
         (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
         (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
-        StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1})
+        StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1})
     (h_measure_abs_passageTime_sub_gt_le_envelopeB :
       ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
@@ -83,14 +83,14 @@ theorem int_limit_point_upper_tail_of_useful_of_inputs
     (L : {h : ℚ // 0 < h} → ProbabilityMeasure intEpiSpace)
     (Ldisc : ℕ → {h : ℚ // 0 < h} → ProbabilityMeasure intEpiSpace)
     (hmap : ∀ j h, (Ldisc j h : Measure intEpiSpace) =
-      P.map (intNaturalEpi μ (n j) (t j) (hq j) (intDuration h.1 (n j))))
+      P.map (intNaturalEpi μ (n j) (t j) (hq j) (intDuration h.val (n j))))
     (hlim : ∀ h, Tendsto (fun j => Ldisc j h) atTop (𝓝 (L h))) :
-    ∃ C : ℝ, 0 < C ∧ ∀ h : {h : ℚ // 0 < h}, ∀ d : ℝ, |d| ≤ (h.1 : ℝ) →
+    ∃ C : ℝ, 0 < C ∧ ∀ h : {h : ℚ // 0 < h}, ∀ d : ℝ, |d| ≤ (h.val : ℝ) →
       ∀ u : ℝ, 1 ≤ u →
         1 - ENNReal.ofReal (Real.exp (-u)) ≤
           (L h : Measure intEpiSpace)
-            {E | intEpiReach E 0 d ((h.1 : ℝ) +
-              C * u ^ 2 * (intTimeFactor (h.1 : ℝ) + Real.sqrt |d|))} := by
+            {E | intEpiReach E 0 d ((h.val : ℝ) +
+              C * u ^ 2 * (intTimeFactor (h.val : ℝ) + Real.sqrt |d|))} := by
   exact int_limit_point_upper_tail_of_inputs (Adm := @UsefulLaw)
     @h_strictConvex_timeConstant
     (@int_pair_tail_of_useful_of_inputs @h_measure_abs_passageTime_sub_gt_le_envelopeB)
@@ -108,7 +108,7 @@ theorem int_limit_point_integrable_of_useful_of_inputs
         (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
         (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
         (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
-        StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1})
+        StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1})
     (h_measure_abs_passageTime_sub_gt_le_envelopeB :
       ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
@@ -149,7 +149,7 @@ theorem int_limit_point_integrable_of_useful_of_inputs
     (L : {h : ℚ // 0 < h} → ProbabilityMeasure intEpiSpace)
     (Ldisc : ℕ → {h : ℚ // 0 < h} → ProbabilityMeasure intEpiSpace)
     (hmap : ∀ j h, (Ldisc j h : Measure intEpiSpace) =
-      P.map (intNaturalEpi μ (n j) (t j) (hq j) (intDuration h.1 (n j))))
+      P.map (intNaturalEpi μ (n j) (t j) (hq j) (intDuration h.val (n j))))
     (hlim : ∀ h, Tendsto (fun j => Ldisc j h) atTop (𝓝 (L h)))
     (γ : ℝ)
     (hsupport : ∀ h, ∀ᵐ E ∂(L h : Measure intEpiSpace),
@@ -175,7 +175,7 @@ theorem int_measure_windowed_cheap_crossing_of_useful_of_inputs
         (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
         (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
         (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
-        StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1})
+        StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1})
     (h_measure_abs_passageTime_sub_gt_le_envelopeB :
       ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
@@ -225,7 +225,7 @@ theorem int_measure_windowed_caps_of_useful_of_inputs
         (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
         (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
         (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
-        StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1})
+        StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1})
     (h_measure_abs_passageTime_sub_gt_le_envelopeB :
       ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
@@ -281,7 +281,7 @@ theorem int_measure_good_cuts_of_useful_of_inputs
         (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
         (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
         (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
-        StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1})
+        StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1})
     (h_measure_abs_passageTime_sub_gt_le_envelopeB :
       ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)

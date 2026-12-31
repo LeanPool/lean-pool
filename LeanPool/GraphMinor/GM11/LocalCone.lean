@@ -70,22 +70,23 @@ theorem isSimplyConnected_singleton (z : S) : IsSimplyConnectedSet ({z} : Set S)
 /-- A line is simply-connected. -/
 theorem IsLine.isSimplyConnected {L : Set S} (h : IsLine L) : IsSimplyConnectedSet L := by
   obtain ⟨f⟩ := h
-  have hne : L.Nonempty := ⟨(f 0).1, (f 0).2⟩
-  have hc : Continuous fun t : I => (f t).1 := by fun_prop
-  have hrange : L = range fun t : I => (f t).1 := by
+  have hne : L.Nonempty := ⟨(f 0).val, (f 0).property⟩
+  have hc : Continuous fun t : I => (f t).val := by fun_prop
+  have hrange : L = range fun t : I => (f t).val := by
     ext x
     constructor
     · intro hx
       exact ⟨f.symm ⟨x, hx⟩, by simp⟩
     · rintro ⟨t, rfl⟩
-      exact (f t).2
+      exact (f t).property
   have hpc : PathConnectedSpace I :=
     have : ContractibleSpace I := (convex_Icc (0 : ℝ) 1).contractibleSpace ⟨0, by simp⟩
     inferInstance
   refine ⟨hrange ▸ isPathConnected_range hc, fun φ hφ => ?_⟩
   let g : Circle → I := fun z => f.symm ⟨φ z, hφ (mem_range_self z)⟩
   have hg : Continuous g := by fun_prop
-  refine ⟨(f 0).1, (f 0).2, ⟨⟨fun p => (f (g p.1 * σ p.2)).1, by fun_prop⟩, fun p => (f _).2,
+  refine ⟨(f 0).val, (f 0).property, ⟨⟨fun p => (f (g p.1 * σ p.2)).val, by fun_prop⟩,
+      fun p => (f _).property,
     fun x => ?_,
     fun x => ?_⟩⟩
   · simp [g]
@@ -223,7 +224,7 @@ theorem exists_isPolar_of_fan {H : Type*} [Finite H] [Nonempty H] (hS : IsClosed
       apply hΦ
       rw [hc]
       exact hye
-    have : ‖y.1‖ = 1 := mem_sphere_zero_iff_norm.mp hy
+    have : ‖y.val‖ = 1 := mem_sphere_zero_iff_norm.mp hy
     rw [hy₀] at this
     simp [polarCentre] at this
   · rcases hray x hx c hc₀ with ⟨k, h₁, h₂⟩ | ⟨k, t, t', h₁, h₂, h₃, h₄, e₁, e₂⟩
@@ -243,20 +244,20 @@ theorem exists_isPolar_of_sectors (hS : IsClosedSurface S) {Γ : Drawing S} {γ 
   have hR : ∀ k, ρ k ∈ Γ.R := IsCorners.region hcor
   have hPoff : ∀ k x, x ∈ P k → x ∉ Γ.U := fun k x hx => region_subset (hR k)
     (IsSectors.sub hsec k hx)
-  have hspU : ∀ (i : halfEdges Γ γ v) (t : I), spoke γ i.1 t ∈ Γ.U := by
+  have hspU : ∀ (i : halfEdges Γ γ v) (t : I), spoke γ i.val t ∈ Γ.U := by
     intro i t
     rcases eq_or_lt_of_le (unitInterval.nonneg t) with h0 | h0
     · have : t = 0 := Subtype.ext h0.symm
-      rw [this, spoke_zero, i.2.2]
+      rw [this, spoke_zero, i.property.2]
       exact Γ.V_subset_U hv
-    · exact (i.2.1.2.1 (spoke_mem_edge hγ i.2.1 h0)).1
-  have hspV : ∀ (i : halfEdges Γ γ v), spoke γ i.1 0 = v := fun i => by
+    · exact (i.property.1.2.1 (spoke_mem_edge hγ i.property.1 h0)).1
+  have hspV : ∀ (i : halfEdges Γ γ v), spoke γ i.val 0 = v := fun i => by
     rw [spoke_zero]
-    exact i.2.2
-  have hf : IsFan next v (fun i t => spoke γ i.1 t) Q P W τ := by
+    exact i.property.2
+  have hf : IsFan next v (fun i t => spoke γ i.val t) Q P W τ := by
     refine ⟨IsCorners.inj hcor, IsCorners.reach hcor, IsSectors.next_ne hsec,
-      fun k => continuous_spoke hγ k.2.1,
-      fun k => spoke_injective hγ k.2.1, hspV, ?_, IsSectors.disc hsec, IsSectors.bd hsec,
+      fun k => continuous_spoke hγ k.property.1,
+      fun k => spoke_injective hγ k.property.1, hspV, ?_, IsSectors.disc hsec, IsSectors.bd hsec,
       IsSectors.isOpen hsec, IsSectors.mem hsec, IsSectors.pos hsec, IsSectors.left hsec,
         IsSectors.right hsec,
       IsSectors.inside hsec, ?_, fun k i t _ h => hPoff k _ h (hspU i t)⟩
@@ -266,16 +267,17 @@ theorem exists_isPolar_of_sectors (hS : IsClosedSurface S) {Γ : Drawing S} {γ 
       rcases eq_or_lt_of_le (unitInterval.nonneg t') with h0 | h0
       · have ht'0 : t' = 0 := Subtype.ext h0.symm
         rw [ht'0, hspV] at h
-        have hv' : spoke γ i.1 t ∈ Γ.V := by rwa [h]
-        exact (i.2.1.2.1 (spoke_mem_edge hγ i.2.1 htp)).2 hv'
-      · have hne' : i.1 ≠ j.1 := fun e => hij (Subtype.ext e)
-        exact ht.ne (spoke_eq_of_ne hγ i.2.1 j.2.1 hne' htp h0 h).1
+        have hv' : spoke γ i.val t ∈ Γ.V := by rwa [h]
+        exact (i.property.1.2.1 (spoke_mem_edge hγ i.property.1 htp)).2 hv'
+      · have hne' : i.val ≠ j.val := fun e => hij (Subtype.ext e)
+        exact ht.ne (spoke_eq_of_ne hγ i.property.1 j.property.1 hne' htp h0 h).1
     · intro k j hkj
       refine disjoint_left.mpr fun x hx hxQ => hPoff k x hx ?_
       exact IsSectors.inter hsec k j hkj ⟨IsSectors.subQ hsec k hx, hxQ⟩
   refine exists_isPolar_of_fan hS hf (fun k x y hx hy => ?_) fun k t t' h₁ _ h₃ _ => ?_
   · exact ⟨ρ k, Or.inr (hR k), IsSectors.sub hsec k hx, IsSectors.sub hsec k hy⟩
-  · exact ⟨k.1.1, Or.inl (Or.inr k.2.1), spoke_mem_edge hγ k.2.1 h₁, spoke_mem_edge hγ k.2.1 h₃⟩
+  · exact ⟨k.val.1, Or.inl (Or.inr k.property.1), spoke_mem_edge hγ k.property.1 h₁,
+        spoke_mem_edge hγ k.property.1 h₃⟩
 
 omit [T2Space S] in
 /-- Two discs on the two sides of a line through `v` form a fan with two sectors. -/
@@ -553,7 +555,7 @@ theorem isLocalCone [ConnectedSpace S] (hS : IsClosedSurface S) {Γ : Drawing S}
         · exact h.2 rfl
         · obtain ⟨g, hg, hzg⟩ := mem_iUnion₂.mp h
           obtain ⟨b', hb'⟩ := exists_end_eq hγ hg.1 hzV hzg
-          have := congrArg (fun k : halfEdges Γ γ z => k.1.1)
+          have := congrArg (fun k : halfEdges Γ γ z => k.val.1)
             (hss.elim ⟨(g, b'), hg.1, hb'⟩ ⟨(e, b), he, hb⟩)
           exact hg.2 this
       have hin : ∀ y ∈ Z \ T, y ∈ X ∪ Y → y = z ∨ y ∈ e := by
@@ -586,7 +588,7 @@ theorem isLocalCone [ConnectedSpace S] (hS : IsClosedSurface S) {Γ : Drawing S}
             have h₂ : z ∈ closure e ∩ Γ.V := ⟨hzcl, hzV⟩
             rw [hu] at h₁ h₂
             exact h₁.trans h₂.symm
-          have := congrArg (fun k : halfEdges Γ γ z => k.1.2)
+          have := congrArg (fun k : halfEdges Γ γ z => k.val.2)
             (hss.elim ⟨(e, true), he, hend true⟩ ⟨(e, false), he, hend false⟩)
           simp at this
       have heA : e ∈ Γ.A := Or.inl (Or.inr he)

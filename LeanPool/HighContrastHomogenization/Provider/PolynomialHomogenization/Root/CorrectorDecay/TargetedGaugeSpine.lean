@@ -41,7 +41,7 @@ theorem exists_targetedIdentityGaugeJointLimit
         (∀ Q : TriadicCube d,
           (aIdentity.coeffOn Q).toCoeffField =
             (⇑((canonicalIdentityGeometry d g hg).centeredCoeffSpace
-              (1 : Mat d) hI (exactGaugeCoeffSpace a abar hS)).1 :
+              (1 : Mat d) hI (exactGaugeCoeffSpace a abar hS)).val :
                 CoeffField d)) ∧
         ScalarIdentityPowerTail aIdentity (printCertificateOrder g)
           (correctorTargetAmplitude c kappa) kappa x ∧

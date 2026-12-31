@@ -51,8 +51,8 @@ theorem grad_local (u : F) {U : Set X} (ho : IsOpen U) {c : ℝ}
   let g : ℝ → ℝ := fun x => grad u (π x)
   have eg (x : X) : g x = grad u x := by simp only [g,ep]
   have hi : IntegrableOn g unitInterval volume := by
-    apply (unitInterval.measurePreserving_coe.integrable_comp_emb
-      (MeasurableEmbedding.subtype_coe measurableSet_Icc)).mp
+    apply (unitInterval.measurePreserving_subtypeVal.integrable_comp_emb
+      (MeasurableEmbedding.subtypeVal measurableSet_Icc)).mp
     exact ((Lp.memLp (grad u)).integrable (by norm_num)).congr (ae_of_all _ fun x => (eg x).symm)
   have hz : ∀ᵐ x ∂volume, x ∈ V → g x = 0 := by
     apply hv.ae_eq_zero_of_integral_contDiff_smul_eq_zero
@@ -78,7 +78,7 @@ theorem grad_local (u : F) {U : Set X} (ho : IsOpen U) {c : ℝ}
     rw [show unitInterval = Icc (0:ℝ) 1 from rfl,← Measure.restrict_congr_set Ioo_ae_eq_Icc]
     filter_upwards [ae_restrict_mem measurableSet_Ioo,ae_restrict_of_ae hz] with x hx hx'
     exact fun h => hx' ⟨hx,h⟩
-  filter_upwards [unitInterval.measurePreserving_coe.quasiMeasurePreserving.ae hh] with x hx
+  filter_upwards [unitInterval.measurePreserving_subtypeVal.quasiMeasurePreserving.ae hh] with x hx
   simpa only [ep,eg] using hx
 
 theorem injective : Function.Injective form.j := by

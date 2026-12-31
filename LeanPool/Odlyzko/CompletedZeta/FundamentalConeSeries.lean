@@ -60,7 +60,7 @@ private theorem finite_idealSetIntNorm_fiber
         (J : Ideal (𝓞 K)) ∣ I ∧ IsPrincipal (I : Ideal (𝓞 K)) ∧
           absNorm (I : Ideal (𝓞 K)) = n} →
         {I : Ideal (𝓞 K) // absNorm I = n} :=
-    fun I ↦ ⟨I.1.1, I.2.2.2⟩
+    fun I ↦ ⟨I.val.val, I.property.2.2⟩
   have hf : Function.Injective f := fun I I' h ↦ by
     grind
   let : Finite
@@ -107,7 +107,7 @@ theorem principalIdealNormCount_le_idealNormCount
         (J : Ideal (𝓞 K)) ∣ I ∧ IsPrincipal (I : Ideal (𝓞 K)) ∧
           absNorm (I : Ideal (𝓞 K)) = n} →
         {I : Ideal (𝓞 K) // absNorm I = n} :=
-    fun I ↦ ⟨I.1.1, I.2.2.2⟩
+    fun I ↦ ⟨I.val.val, I.property.2.2⟩
   exact Nat.card_le_card_of_injective f fun I I' h ↦ by
     grind
 

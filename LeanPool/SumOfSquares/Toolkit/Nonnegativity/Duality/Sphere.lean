@@ -135,7 +135,7 @@ theorem sphereNorm_add_le (t : ℕ) (g h : MvPolynomial ι ℝ) :
     sphereNorm_eq_of_support_subset (Finset.subset_union_right : h.support ⊆ U),
     ← Finset.sum_add_distrib]
   refine Finset.sum_le_sum fun m _ ↦ ?_
-  rw [AddMonoidAlgebra.coeff_add, Finsupp.add_apply, ← add_mul]
+  rw [AddMonoidAlgebra.coeff_add, add_apply, ← add_mul]
   exact mul_le_mul_of_nonneg_right (abs_add_le _ _) (by positivity)
 
 theorem sphereNorm_C_mul (t : ℕ) (c : ℝ) (g : MvPolynomial ι ℝ) :

@@ -307,10 +307,10 @@ theorem isMinorModel_of_realized_graph_expansion {H G : Graph α β}
   obtain ⟨D, ⟨z, rfl⟩, hD_verts⟩ := hreal.2 v ((hVP v).mpr hv)
   obtain ⟨δ, hδ, hR_eq⟩ := hreal.1
   have hR_adj_to_K : ∀ a b : R.verts,
-      a.1 ∈ ηv v → b.1 ∈ ηv v → R.coe.Adj a b → K.Adj a.1 b.1 := by
+      a.val ∈ ηv v → b.val ∈ ηv v → R.coe.Adj a b → K.Adj a.val b.val := by
     intro a b ha hb hab
     have hR_adj : (realizationOf (PG.deleteEdges (ηe '' PH.G.edgeSet)).G.toHypergraph δ).Adj
-        a.1 b.1 := by
+        a.val b.val := by
       rw [← hR_eq]
       exact hab
     rw [realizationOf_adj] at hR_adj
@@ -327,9 +327,9 @@ theorem isMinorModel_of_realized_graph_expansion {H G : Graph α β}
       exact (not_emptySubgraph_adj hδ_adj).elim
     · rw [hEq, completeSubgraph_adj] at hδ_adj
       obtain ⟨ha_inc, hb_inc, hne⟩ := hδ_adj
-      change G.Inc e' a.1 at ha_inc
-      change G.Inc e' b.1 at hb_inc
-      have hlink : G.IsLink e' a.1 b.1 := by
+      change G.Inc e' a.val at ha_inc
+      change G.Inc e' b.val at hb_inc
+      have hlink : G.IsLink e' a.val b.val := by
         rw [isLink_iff_inc]
         refine ⟨ha_inc, hb_inc, fun w hw ↦ ?_⟩
         rcases Inc.eq_or_eq_or_eq hw ha_inc hb_inc with rfl | rfl | hEq'
@@ -340,7 +340,7 @@ theorem isMinorModel_of_realized_graph_expansion {H G : Graph α β}
       simp only [K, Graph.induce_isLink, Graph.deleteEdges_isLink]
       exact ⟨⟨hlink, fun he' => he'_sdiff.2
         ((show PH.G.edgeSet = E(H) from hPH ▸ rfl).symm ▸ he')⟩, ha, hb⟩
-  have hreach_K : ∀ u : R.verts, R.coe.Reachable z u → Relation.ReflTransGen K.Adj z.1 u.1 := by
+  have hreach_K : ∀ u : R.verts, R.coe.Reachable z u → Relation.ReflTransGen K.Adj z.val u.val := by
     intro u hr
     rw [SimpleGraph.reachable_iff_reflTransGen] at hr
     induction hr with
@@ -350,16 +350,16 @@ theorem isMinorModel_of_realized_graph_expansion {H G : Graph α β}
         rw [SimpleGraph.reachable_iff_reflTransGen]
         exact ha_rel
       have hb_reach : R.coe.Reachable z b := ha_reach.trans (SimpleGraph.Adj.reachable hab)
-      have ha_v : a.1 ∈ ηv v := hD_verts ▸ ⟨a.2, ha_reach⟩
-      have hb_v : b.1 ∈ ηv v := hD_verts ▸ ⟨b.2, hb_reach⟩
+      have ha_v : a.val ∈ ηv v := hD_verts ▸ ⟨a.property, ha_reach⟩
+      have hb_v : b.val ∈ ηv v := hD_verts ▸ ⟨b.property, hb_reach⟩
       exact ih.tail (hR_adj_to_K a b ha_v hb_v hab)
   have hxD : x ∈ (component R z).verts := hD_verts.symm ▸ hx
   have hyD : y ∈ (component R z).verts := hD_verts.symm ▸ hy
   obtain ⟨hxR, hx_reach⟩ := hxD
   obtain ⟨hyR, hy_reach⟩ := hyD
-  have hzx : Relation.ReflTransGen K.Adj z.1 x := hreach_K ⟨x, hxR⟩ hx_reach
-  have hzy : Relation.ReflTransGen K.Adj z.1 y := hreach_K ⟨y, hyR⟩ hy_reach
-  have hxz : Relation.ReflTransGen K.Adj x z.1 := by
+  have hzx : Relation.ReflTransGen K.Adj z.val x := hreach_K ⟨x, hxR⟩ hx_reach
+  have hzy : Relation.ReflTransGen K.Adj z.val y := hreach_K ⟨y, hyR⟩ hy_reach
+  have hxz : Relation.ReflTransGen K.Adj x z.val := by
     clear *- hzx
     induction hzx with
     | refl => exact Relation.ReflTransGen.refl

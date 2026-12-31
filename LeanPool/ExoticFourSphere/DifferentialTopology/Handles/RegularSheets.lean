@@ -103,7 +103,7 @@ lemma IsPathTransport.homotopicOn (h : IsPathTransport U H) (w : HomotopicOn f g
  obtain ⟨v, t⟩ := w
  have m := h.squareLaw (p := fun z => v (z.1.val, p z.2))
     ⟨t.continuousOn.comp_continuous (f := fun z : timeParameter × timeParameter => (z.1.val, p z.2))
-      (continuous_subtype_val.comp continuous_fst |>.prodMk (a.continuous.comp continuous_snd))
+      (continuous_subtypeVal.comp continuous_fst |>.prodMk (a.continuous.comp continuous_snd))
        (fun z => ⟨z.1.prop, a.mapsInto _⟩),
        fun z => t.mapsTo (x := (z.1.val, p z.2)) ⟨z.1.prop, a.mapsInto _⟩
          ⟩

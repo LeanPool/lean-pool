@@ -25,10 +25,9 @@ public import LeanPool.Freely290.GeneratedOneTwoFiveNeighborUpgrades08
 
 namespace Freely290
 
-/-- Look up the coefficient code by its representative index. -/
-def oneTwoFiveNeighborUpgradeRepresentativeCodes : Fin 264 → OneTwoFiveNeighborUpgradeCode :=
+/-- Chunk 0 of the table `oneTwoFiveNeighborUpgradeRepresentativeCodes`. -/
+def oneTwoFiveNeighborUpgradeRepresentativeCodesChunk0 : Fin 132 → OneTwoFiveNeighborUpgradeCode :=
   Fin.append
-    (Fin.append
       (Fin.append
         (Fin.append
           (![oneTwoFiveNeighborUpgradeRepresentative000Code,
@@ -170,8 +169,11 @@ def oneTwoFiveNeighborUpgradeRepresentativeCodes : Fin 264 → OneTwoFiveNeighbo
               oneTwoFiveNeighborUpgradeRepresentative128Code,
               oneTwoFiveNeighborUpgradeRepresentative129Code,
               oneTwoFiveNeighborUpgradeRepresentative130Code,
-              oneTwoFiveNeighborUpgradeRepresentative131Code])))))
-    (Fin.append
+              oneTwoFiveNeighborUpgradeRepresentative131Code]))))
+
+/-- Chunk 1 of the table `oneTwoFiveNeighborUpgradeRepresentativeCodes`. -/
+def oneTwoFiveNeighborUpgradeRepresentativeCodesChunk1 : Fin 132 → OneTwoFiveNeighborUpgradeCode :=
+  Fin.append
       (Fin.append
         (Fin.append
           (![oneTwoFiveNeighborUpgradeRepresentative132Code,
@@ -313,7 +315,12 @@ def oneTwoFiveNeighborUpgradeRepresentativeCodes : Fin 264 → OneTwoFiveNeighbo
               oneTwoFiveNeighborUpgradeRepresentative260Code,
               oneTwoFiveNeighborUpgradeRepresentative261Code,
               oneTwoFiveNeighborUpgradeRepresentative262Code,
-              oneTwoFiveNeighborUpgradeRepresentative263Code])))))
+              oneTwoFiveNeighborUpgradeRepresentative263Code]))))
+
+/-- Look up the coefficient code by its representative index. -/
+def oneTwoFiveNeighborUpgradeRepresentativeCodes : Fin 264 → OneTwoFiveNeighborUpgradeCode :=
+  Fin.append oneTwoFiveNeighborUpgradeRepresentativeCodesChunk0
+    oneTwoFiveNeighborUpgradeRepresentativeCodesChunk1
 
 private theorem oneTwoFiveNeighborUpgradeRepresentativeCasesLeftLeftLeft
     (i : Fin 33) {n : ℕ} (hn : 0 < n) (hs : Squarefree n) :

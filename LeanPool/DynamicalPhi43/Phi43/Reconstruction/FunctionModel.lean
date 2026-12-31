@@ -43,12 +43,12 @@ theorem isSmoothFunctionModelBelow_phi43EnlargedBase (N : ℕ) (κ : Kappa) (noi
     (C : RenormalisationConstants) (a : ParabolicSpace)
     {M' : Model (phi43RegularityStructureF κ) parabolicSemigroup}
     (hC : EnlargedCompat κ ((canonicalRenormalisedModel N κ noise Cg q hg C).translate a) M') :
-    M'.IsSmoothFunctionModelBelow (phi43EnlargedBase N κ noise C a) κ.1 := by
-  have hk : 0 < κ.1 := κ.2.1
+    M'.IsSmoothFunctionModelBelow (phi43EnlargedBase N κ noise C a) κ.val := by
+  have hk : 0 < κ.val := κ.property.1
   have hZ := isSmoothFunctionModelBelow_phi43BaseFunctions N κ noise C hg
     (canonicalRenormalisedModel_isRenormalisedCanonicalModel N κ noise Cg q hg C)
-  have hold : ∀ i : SymbolF, (phi43RegularityStructureF κ).deg i < κ.1 → ∃ τ : Symbol,
-      i = .old τ ∧ homogeneity κ τ < κ.1 := by
+  have hold : ∀ i : SymbolF, (phi43RegularityStructureF κ).deg i < κ.val → ∃ τ : Symbol,
+      i = .old τ ∧ homogeneity κ τ < κ.val := by
     intro i hi
     cases i with
     | planted p =>
@@ -56,7 +56,7 @@ theorem isSmoothFunctionModelBelow_phi43EnlargedBase (N : ℕ) (κ : Kappa) (noi
         exfalso
         have h2 : (phi43RegularityStructureF κ).deg (.planted p) = phi43DegreeF κ (.planted p) :=
           rfl
-        linarith [κ.2.2]
+        linarith [κ.property.2]
     | old τ => exact ⟨τ, rfl, hi⟩
   refine ⟨?_, ?_, ?_, ?_⟩
   · intro x i hi t ht y

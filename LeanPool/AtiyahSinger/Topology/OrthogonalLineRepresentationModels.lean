@@ -60,7 +60,7 @@ def orthogonalLineDeterminantTwist (ρ : FiniteContinuousRepresentation G) :
         rw [map_smul, smul_smul] }
   continuous_action :=
     (Complex.continuous_ofReal.comp
-      (continuous_subtype_val.comp continuous_fst).matrix_det).smul ρ.continuous_action
+      (continuous_subtypeVal.comp continuous_fst).matrix_det).smul ρ.continuous_action
 
 
 private theorem finiteRepresentation_isEquivalent_of_linearEquiv {K : Type*} [Group K]

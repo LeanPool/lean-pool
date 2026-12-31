@@ -63,22 +63,22 @@ theorem integrable_complexTestContour
     (hU : U ⊆ Metric.ball 0 R)
     (hregion : doubleCone (0, (0 : EuclideanSpace ℝ (Fin 3))) R ⊆ Λ '' leftWedge ℓ)
     (u v : SourceTestSpace hm U) {c : ℝ} (hc : 0 ≤ c) (hc2 : c ≤ 1 / 2) :
-    Integrable (complexTestContourIntegrand m ℓ (2 * Real.pi * c) Λ u.1 v.1)
+    Integrable (complexTestContourIntegrand m ℓ (2 * Real.pi * c) Λ u.val v.val)
       (oneParticleMeasure m) := by
-  obtain ⟨F, hF, hFu⟩ := exists_spacetimeSourceL2_of_timeZeroSource_ball hm hR 0 u.1
-    (u.2.1.trans hU) (u.2.2.trans hU)
-  obtain ⟨G, hG, hGv⟩ := exists_spacetimeSourceL2_of_timeZeroSource_ball hm hR 0 v.1
-    (v.2.1.trans hU) (v.2.2.trans hU)
+  obtain ⟨F, hF, hFu⟩ := exists_spacetimeSourceL2_of_timeZeroSource_ball hm hR 0 u.val
+    (u.property.1.trans hU) (u.property.2.trans hU)
+  obtain ⟨G, hG, hGv⟩ := exists_spacetimeSourceL2_of_timeZeroSource_ball hm hR 0 v.val
+    (v.property.1.trans hU) (v.property.2.trans hU)
   obtain ⟨χ, _, haeχ⟩ := timeZero_lorentzWedge_graph_ae hm ℓ Λ hΛ hfuture
-    F u.1 hFu (hF.trans hregion) hc hc2
+    F u.val hFu (hF.trans hregion) hc hc2
   obtain ⟨ψ, _, haeψ⟩ := timeZero_lorentzWedge_graph_ae hm ℓ Λ hΛ hfuture
-    G v.1 hGv (hG.trans hregion) hc hc2
+    G v.val hGv (hG.trans hregion) hc hc2
   have hu := MemLp.ae_eq haeχ (Lp.memLp _)
   have hv := MemLp.ae_eq haeψ (Lp.memLp _)
   let q := fun p => complexifiedSpacetimeMap Λ
     (complexShellBoost m (((2 * Real.pi * c : ℝ) : ℂ) * Complex.I) p)
   have hmem : MemLp (fun p => wedgeContourPhase m ℓ (2 * Real.pi * c) p *
-      (complexSourceWave u.1 (q p) + Complex.I * complexSourceWave v.1 (q p)))
+      (complexSourceWave u.val (q p) + Complex.I * complexSourceWave v.val (q p)))
       2 (oneParticleMeasure m) := by
     convert hu.add (hv.const_smul Complex.I) using 1
     funext p
@@ -88,9 +88,9 @@ theorem integrable_complexTestContour
   apply hi.congr
   exact Filter.Eventually.of_forall fun p => by
     change ‖wedgeContourPhase m ℓ (2 * Real.pi * c) p *
-      (complexSourceWave u.1 (q p) + Complex.I * complexSourceWave v.1 (q p))‖ ^ 2 =
+      (complexSourceWave u.val (q p) + Complex.I * complexSourceWave v.val (q p))‖ ^ 2 =
         Real.exp (-2 * ℓ * dispersion m p * Real.sin (2 * Real.pi * c)) *
-          ‖complexSourceWave u.1 (q p) + Complex.I * complexSourceWave v.1 (q p)‖ ^ 2
+          ‖complexSourceWave u.val (q p) + Complex.I * complexSourceWave v.val (q p)‖ ^ 2
     rw [norm_mul, mul_pow, norm_wedgeContourPhase_sq]
 
 /-- Equation (5.2) for every complexified compact source and genuine
@@ -107,9 +107,9 @@ theorem averaged_complexTestContour_le_sourceWeight
     (hU : U ⊆ Metric.ball 0 R) (u v : SourceTestSpace hm U)
     {c : ℝ} (hc : 0 < c) (hc2 : c ≤ 1 / 2) :
     Integrable (fun a => ∫ p,
-      complexTestContourIntegrand m (ℓ * R) (2 * Real.pi * c) (Λ a) u.1 v.1 p
+      complexTestContourIntegrand m (ℓ * R) (2 * Real.pi * c) (Λ a) u.val v.val p
       ∂oneParticleMeasure m) ν ∧
-    (∫ a, ∫ p, complexTestContourIntegrand m (ℓ * R) (2 * Real.pi * c) (Λ a) u.1 v.1 p
+    (∫ a, ∫ p, complexTestContourIntegrand m (ℓ * R) (2 * Real.pi * c) (Λ a) u.val v.val p
       ∂oneParticleMeasure m ∂ν) ≤
       ‖sourceModularWeight hm U c
         (Gaussian.HilbertComplexification.ofReal (u : SourceHilbert hm U) +
@@ -121,13 +121,13 @@ theorem averaged_complexTestContour_le_sourceWeight
     (Gaussian.HilbertComplexification.ofReal (u : SourceHilbert hm U) +
       Complex.I • Gaussian.HilbertComplexification.ofReal (v : SourceHilbert hm U))‖ ^ 2
   let f := fun a => ∫ p,
-    complexTestContourIntegrand m (ℓ * R) (2 * Real.pi * c) (Λ a) u.1 v.1 p
+    complexTestContourIntegrand m (ℓ * R) (2 * Real.pi * c) (Λ a) u.val v.val p
     ∂oneParticleMeasure m
   have hmeas : StronglyMeasurable f :=
     (continuous_complexTestContourIntegrand Λ hcont m (ℓ * R) (2 * Real.pi * c)
-      u.1 v.1).stronglyMeasurable.integral_prod_right'
+      u.val v.val).stronglyMeasurable.integral_prod_right'
   have hnonneg (a : A) : 0 ≤ f a := integral_nonneg
-    (complexTestContourIntegrand_nonneg m (ℓ * R) (2 * Real.pi * c) (Λ a) u.1 v.1)
+    (complexTestContourIntegrand_nonneg m (ℓ * R) (2 * Real.pi * c) (Λ a) u.val v.val)
   have hle (a : A) : f a ≤ B :=
     complexTest_lorentzContour_le_sourceWeight hm (ℓ * R) (Λ a) (hΛ a) (hfuture a)
       hR hU (doubleCone_subset_transformed_leftWedge (Λ a) hR (hbound a)) u v hc hc2

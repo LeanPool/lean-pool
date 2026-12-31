@@ -29,11 +29,11 @@ def TerminalForcedEnergyStatement : Prop :=
     IsWeakStage lawW PW A.φ₀ A.hφ₀ M (M + A.Jw) A.Jw A.dW A.DW nW kW a A.T₀ A.σw CL Cχ A.χw
       Gw aM →
   ∀ tp : ℝ, aM ≤ tp → tp ≤ a + A.T₀ →
-  ∀ (e₀ : ∀ v : CompIn Gw.comps, TorusHk A.k₀ (ScalarH v.1.root))
-    (F : ∀ v : CompIn Gw.comps, ℝ → TorusHk A.k₀ (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root)))
-    (g U : ∀ v : CompIn Gw.comps, ℝ → TorusHk A.k₀ (ScalarH v.1.root))
-    (W : ∀ v : CompIn Gw.comps, ℝ → TorusHk (A.k₀ + 1) (ScalarH v.1.root))
-    (Y : ∀ v u (_ : Gw.fam.Γ v u), ℝ → TorusHk (A.k₀ + A.Dt - 1) (ScalarH u.1.root)),
+  ∀ (e₀ : ∀ v : CompIn Gw.comps, TorusHk A.k₀ (ScalarH v.val.root))
+    (F : ∀ v : CompIn Gw.comps, ℝ → TorusHk A.k₀ (PiLp 2 (fun _ : Fin 2 => ScalarH v.val.root)))
+    (g U : ∀ v : CompIn Gw.comps, ℝ → TorusHk A.k₀ (ScalarH v.val.root))
+    (W : ∀ v : CompIn Gw.comps, ℝ → TorusHk (A.k₀ + 1) (ScalarH v.val.root))
+    (Y : ∀ v u (_ : Gw.fam.Γ v u), ℝ → TorusHk (A.k₀ + A.Dt - 1) (ScalarH u.val.root)),
     (∀ v, AEStronglyMeasurable (F v) (volume.restrict (Set.Icc tp (a + A.T₀)))) →
     (∀ v, AEStronglyMeasurable (g v) (volume.restrict (Set.Icc tp (a + A.T₀)))) →
     Gw.IsRegSolution PW (A.Kw_ D M nW) (A.Kw_ D M nW) A.φ₀ A.hφ₀ (D.κ M) (streamVel (D.Φ M))

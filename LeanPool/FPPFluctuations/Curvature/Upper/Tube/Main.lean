@@ -37,22 +37,22 @@ namespace FPPCurvature
 open MeasureTheory ProbabilityTheory Filter Set CurvatureVariance FPPLattice
 open scoped NNReal ENNReal Topology
 
-private theorem upper_tube_axis_pos (μ : PtNorm 1) : 0 < μ.1 (pt2 0 1) := by
+private theorem upper_tube_axis_pos (μ : PtNorm 1) : 0 < μ.val (pt2 0 1) := by
   refine lt_of_le_of_ne (apply_nonneg _ _) (Ne.symm ?_)
   intro h
-  have hz := congrArg (fun z : Pt 1 => z.snd (0 : Fin 1)) (μ.2 _ h)
+  have hz := congrArg (fun z : Pt 1 => z.snd (0 : Fin 1)) (μ.property _ h)
   change (1 : ℝ) = 0 at hz
   exact one_ne_zero hz
 
 private theorem upper_tube_orientation (μ : PtNorm 1)
-    (hswap : ∀ a b : ℝ, μ.1 (pt2 a b) = μ.1 (pt2 b a))
-    (hrefl : ∀ a b : ℝ, μ.1 (pt2 a b) = μ.1 (pt2 a (-b)))
+    (hswap : ∀ a b : ℝ, μ.val (pt2 a b) = μ.val (pt2 b a))
+    (hrefl : ∀ a b : ℝ, μ.val (pt2 a b) = μ.val (pt2 a (-b)))
     {t u : ℝ} (ht : |t| ≤ 1) (hu : 0 < u) (σ : ℤ)
-    (hσ : (σ = 0 ∧ |symmSecant μ t u| ≤ 7 / 8 * μ.1 (pt2 0 1)) ∨
-      (7 / 8 * μ.1 (pt2 0 1) < |symmSecant μ t u| ∧ (σ : ℝ) = SignType.sign t)) :
+    (hσ : (σ = 0 ∧ |symmSecant μ t u| ≤ 7 / 8 * μ.val (pt2 0 1)) ∨
+      (7 / 8 * μ.val (pt2 0 1) < |symmSecant μ t u| ∧ (σ : ℝ) = SignType.sign t)) :
     (σ = 0 ∨ σ = 1 ∨ σ = -1) ∧ 0 ≤ (σ : ℝ) * t ∧
       |upperForm μ t (symmSecant μ t u) (point (corVtx σ 0 1))| ≤
-        corVertical μ σ - μ.1 (pt2 0 1) / 8 := by
+        corVertical μ σ - μ.val (pt2 0 1) / 8 := by
   rcases hσ with ⟨rfl, hp⟩ | ⟨hp, hsign⟩
   · have hpoint : point (corVtx 0 0 1) = pt2 0 1 := by
       apply WithLp.ofLp_injective
@@ -126,17 +126,17 @@ private theorem upper_tube_endpoint_r_le (σ : ℤ) {n : ℕ} {t : ℝ}
   nlinarith only [herr, hden]
 
 private theorem upper_tube_reduced_cost_le (μ : PtNorm 1) (n : ℕ) {t p Q b cost K : ℝ}
-    (hb : 0 < b) (hbQ : b ≤ Q) (hp : |p| ≤ μ.1 (pt2 0 1)) {y : ℤ}
+    (hb : 0 < b) (hbQ : b ≤ Q) (hp : |p| ≤ μ.val (pt2 0 1)) {y : ℤ}
     (hy : |(y : ℝ) - n * t| ≤ 1 / 2) (hcost : cost - n * slopeCost μ t ≤ K * Q) :
-    (cost - upperForm μ t p (point (vtx n y))) / Q ≤ K + μ.1 (pt2 0 1) / (2 * b) := by
-  have hcorr : -(p * ((y : ℝ) - n * t)) ≤ μ.1 (pt2 0 1) * (1 / 2) :=
+    (cost - upperForm μ t p (point (vtx n y))) / Q ≤ K + μ.val (pt2 0 1) / (2 * b) := by
+  have hcorr : -(p * ((y : ℝ) - n * t)) ≤ μ.val (pt2 0 1) * (1 / 2) :=
     (neg_le_abs _).trans (by
       rw [abs_mul]
       exact mul_le_mul hp hy (abs_nonneg _) (apply_nonneg _ _))
   have hden : 0 < 2 * b := by positivity
   have hscale := mul_le_mul_of_nonneg_left hbQ
     (div_nonneg (upper_tube_axis_pos μ).le hden.le)
-  have heq : μ.1 (pt2 0 1) / (2 * b) * b = μ.1 (pt2 0 1) * (1 / 2) := by
+  have heq : μ.val (pt2 0 1) / (2 * b) * b = μ.val (pt2 0 1) * (1 / 2) := by
     field_simp [hb.ne']
   rw [heq] at hscale
   apply (div_le_iff₀ (hb.trans_le hbQ)).2
@@ -186,8 +186,8 @@ theorem upper_tube_of_inputs
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F) (μ : PtNorm 1)
     (hμ : IsTimeConstant P μ) (ρ : ℝ) (hρ : 0 < ρ) (hρ' : ρ < 1 / 3) :
     ∃ C₀ : ℝ, 0 < C₀ ∧ ∃ n₀ : ℕ, ∀ n : ℕ, n₀ ≤ n → ∀ t : ℝ, |t| ≤ 1 →
-      ∀ σ : ℤ, ((σ = 0 ∧ |upperSecant μ ρ 1 n t| ≤ 7 / 8 * μ.1 (pt2 0 1)) ∨
-          (7 / 8 * μ.1 (pt2 0 1) < |upperSecant μ ρ 1 n t| ∧ (σ : ℝ) = SignType.sign t)) →
+      ∀ σ : ℤ, ((σ = 0 ∧ |upperSecant μ ρ 1 n t| ≤ 7 / 8 * μ.val (pt2 0 1)) ∨
+          (7 / 8 * μ.val (pt2 0 1) < |upperSecant μ ρ 1 n t| ∧ (σ : ℝ) = SignType.sign t)) →
       (3 / 4 : ℝ≥0∞) ≤ P {ω | ∀ (γ : (latticeGraph 1).Walk 0 (vtx n (round ((n : ℝ) * t)))),
         γ.IsPath → (walkCost ω γ : ℝ≥0∞) = (passageTime ω 0 (vtx n (round ((n : ℝ) * t))) : ℝ≥0∞) →
         ∀ q ∈ γ.support, 0 ≤ corColumn σ q →
@@ -199,7 +199,7 @@ theorem upper_tube_of_inputs
   obtain ⟨C, hC, htail⟩ :=
     h_measure_abs_passageTime_round_sub_gt_le_envelopeB F hF P hP μ hμ ρ hρ hρhalf 1
   obtain ⟨b, M, hb, hM, hscales⟩ := scWidth_envelopeB_bounds μ hρ hρhalf 1
-  let m := μ.1 (pt2 0 1)
+  let m := μ.val (pt2 0 1)
   have hm : 0 < m := upper_tube_axis_pos μ
   obtain ⟨c, hc, hmoment⟩ := upper_local_moments_uniform F hF P hP μ hμ ρ hρ hρhalf
     D 1 (M ^ 2) b (m / 8) hD le_rfl (sq_pos_of_pos hM) hb (by positivity)

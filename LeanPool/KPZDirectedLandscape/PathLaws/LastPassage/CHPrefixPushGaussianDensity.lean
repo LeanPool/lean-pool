@@ -89,7 +89,7 @@ theorem ch_gaussian_prefix_push_density {n : ℕ} (j : Fin n) (δ M : ℝ) (v : 
       simpa only [Finset.mem_Iic] using (Fintype.prod_ite_mem (Finset.Iic j.castSucc) (fun _ => c))
     rw [hpref, Finset.prod_const, Fin.card_Iic]
     dsimp [c]
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     congr 1
     push_cast
     ring

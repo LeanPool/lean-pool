@@ -110,7 +110,7 @@ theorem regStop_scaleR_uniform_lower (μ : PtNorm 1)
 /-- A bound for the supporting slope in terms of the vertical unit norm. -/
 theorem regStop_abs_deriv_le (μ : PtNorm 1) {t : ℝ}
     (hd : DifferentiableAt ℝ (slopeCost μ) t) :
-    |deriv (slopeCost μ) t| ≤ μ.1 (pt2 0 1) := by
+    |deriv (slopeCost μ) t| ≤ μ.val (pt2 0 1) := by
   have hp := reg_deriv_supporting_slope μ hd (t + 1)
   have hm := reg_deriv_supporting_slope μ hd (t - 1)
   have hplus := (abs_le.mp (abs_slopeCost_sub_le μ (t + 1) t)).2

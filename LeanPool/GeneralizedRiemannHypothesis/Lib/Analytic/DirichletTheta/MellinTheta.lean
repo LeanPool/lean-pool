@@ -5,6 +5,7 @@ Authors: Levent Alpöge, Luke Sernau, Anthropic contributors
 -/
 module
 
+public import Mathlib.Analysis.Analytic.Uniqueness
 public import Mathlib.Analysis.Complex.HalfPlane
 public import Mathlib.Topology.Separation.CompletelyRegular
 public import LeanPool.GeneralizedRiemannHypothesis.Lib.Analytic.PolyaVinogradov.PolyaVinogradov
@@ -28,7 +29,7 @@ namespace GRH
 open Complex Filter HurwitzZeta MeasureTheory Real Set ZMod
 
 /-- The function g(x) = x^j e^{−πx²} of a real variable x. -/
-noncomputable def gaussianMonomial (j : Fin 2) x := x ^ j.1 * rexp (-π * x ^ 2)
+noncomputable def gaussianMonomial (j : Fin 2) x := x ^ j.val * rexp (-π * x ^ 2)
 
 /-- The theta series ∑_{n ≥ 1} c(n) g(nt) with coefficients c, where g(x) = x^j e^{−πx²}. -/
 noncomputable def gaussianTheta j (c : ℕ → ℂ) t := ∑' n : ℕ+, c n * gaussianMonomial j (n * t)
@@ -74,7 +75,7 @@ lemma mellin_differentiableOn_and_bounded {D} {f : ℝ → ℂ} (b : ∀ {t}, 0 
     bound [le_total t 1]
 
 lemma norm_gaussianMonomial_le (h : 0 ≤ t) : ‖gaussianMonomial j t‖ ≤ 3 * rexp (-t) ^ 2 := by
-  grw [gaussianMonomial, norm_of_nonneg (by bound), show t ^ j.1 ≤ t + 1 by fin_cases j <;> grind,
+  grw [gaussianMonomial, norm_of_nonneg (by bound), show t ^ j.val ≤ t + 1 by fin_cases j <;> grind,
     add_one_le_exp, ← exp_one_lt_three, ← pi_gt_three]
   simp [sq, ← Real.exp_add]; grind [sq_nonneg (t - 2⁻¹)]
 
@@ -85,7 +86,7 @@ lemma summable_and_norm_gaussianTheta_le (hc : ∀ n, ‖c n‖ ≤ 1) (ht : 0 <
   have H := hasSum_pnat_iff_hasSum_succ.2 ((hasSum_nat_add_iff' 1).2
     ((hasSum_geometric_of_abs_lt_one (by simpa : |rexp (-t) ^ 2| < 1)).mul_left 3))
   refine (fun b ↦ ⟨H.summable.of_norm_bounded b, (tsum_of_norm_bounded H b).trans ?_⟩) fun n ↦ ?_
-  · grw [norm_mul, hc, norm_real, norm_gaussianMonomial_le] <;> simp [← Real.exp_nat_mul, field,
+  · grw [norm_mul, hc, norm_real, norm_gaussianMonomial_le] <;> simp [← Real.exp_natCast_mul, field,
       ht.le]
   simp [t.exp_neg, field, *]; nlinarith [t.add_one_le_exp]
 
@@ -101,11 +102,11 @@ g(nt), g = `gaussianMonomial` j, is Γ_j(s) ∑_{n ≥ 1} c(n) n^{−s}. -/
 lemma mellin_gaussianTheta (hc : ∀ n, ‖c n‖ ≤ 1) (hs : 1 < s.re) :
     mellin (gaussianTheta j c) s = gaussianMellin j s * LSeries c s := by
   rw [gaussianMellin_eq (by bound), LSeries, ← tsum_pnat_eq_tsum_of_eq_zero rfl]
-  convert (mellin_cpow_smul _ s j.1).trans ((mellin_comp_rpow _ _ 2).trans (congrArg _
-    (@hasSum_mellin_pi_mul_sq ℕ+ _ (fun n ↦ c n * n ^ j.1) (·) _ _
+  convert (mellin_cpow_smul _ s j.val).trans ((mellin_comp_rpow _ _ 2).trans (congrArg _
+    (@hasSum_mellin_pi_mul_sq ℕ+ _ (fun n ↦ c n * n ^ j.val) (·) _ _
     (by simp only [add_re, natCast_re]; bound)
     (fun u (h : 0 < u) ↦ (((@summable_and_norm_gaussianTheta_le j c √u hc ?_).1.div_const
-    (√u ^ j.1)).congr ?_).hasSum) ((summable_pnat_iff_summable_nat.2 (summable_nat_rpow_inv.2
+    (√u ^ j.val)).congr ?_).hasSum) ((summable_pnat_iff_summable_nat.2 (summable_nat_rpow_inv.2
     hs)).of_nonneg_of_le ?_ ?_)).tsum_eq.symm)) using 1 <;> simp [← tsum_mul_left, cpow_add,
     rpow_add, field, mellin, gaussianTheta, gaussianMonomial, mul_pow, division_def, mul_assoc,
     mul_left_comm, le_of_lt, ne_of_gt, *]
@@ -113,7 +114,8 @@ lemma mellin_gaussianTheta (hc : ∀ n, ‖c n‖ ≤ 1) (hs : 1 < s.re) :
 omit [NeZero q] in
 /-- If Φ on ℤ/q satisfies Φ(−x) = (−1)^j Φ(x) and Φ(0) = 0, and ∑_{n ∈ ℤ} Φ(n) g(nt) converges
 to S, g = `gaussianMonomial` j, then S = 2 ∑_{n ≥ 1} Φ(n) g(nt). -/
-lemma two_mul_gaussianTheta t {Φ : ZMod q → ℂ} {S} (h : ∀ x, Φ (-x) = (-1) ^ j.1 * Φ x) (h0 : Φ 0 =
+lemma two_mul_gaussianTheta t {Φ : ZMod q → ℂ} {S} (h : ∀ x, Φ (-x) = (-1) ^ j.val *
+    Φ x) (h0 : Φ 0 =
   0) (H : HasSum (fun n : ℤ ↦ Φ n * gaussianMonomial j (n * t)) S) : 2 * gaussianTheta j (Φ ·) t =
   S := by rw [← H.tsum_eq, tsum_int_eq_zero_add_two_mul_tsum_pnat _ H.summable] <;> fin_cases j <;>
   simp [Function.Even, gaussianMonomial, gaussianTheta, *]
@@ -122,7 +124,7 @@ lemma two_mul_gaussianTheta t {Φ : ZMod q → ℂ} {S} (h : ∀ x, Φ (-x) = (-
 a)t) converges to some S, and ∑_{n ∈ ℤ} e^{2πian} g(n/t) converges to i^j t S. -/
 lemma poisson_summation_gaussianMonomial a (ht : 0 < t) : ∃ S,
   HasSum (fun n : ℤ ↦ gaussianMonomial j ((n + a) * t)) S ∧ HasSum (fun n : ℤ ↦ cexp
-  (2 * π * I * a * n) * gaussianMonomial j (n * t⁻¹)) (I ^ j.1 * t * S) := have h := pow_pos ht 2
+  (2 * π * I * a * n) * gaussianMonomial j (n * t⁻¹)) (I ^ j.val * t * S) := have h := pow_pos ht 2
   by fin_cases j <;> [obtain ⟨u, v⟩ := hasSum_int_evenKernel a h, hasSum_int_cosKernel a (inv_pos.2
                 h); obtain ⟨u, v⟩ := (hasSum_int_oddKernel a h).mul_left t, (hasSum_int_sinKernel a
     (inv_pos.2 h)).mul_left (I / t)] <;> refine ⟨_, u.congr_fun ?_, (v.congr_fun ?_).trans_eq
@@ -140,7 +142,7 @@ lemma exists_pos_le_norm_gaussianMellin {K} (hK : IsCompact K) (h : ∀ s ∈ K,
   hK.exists_forall_le' (gaussianMellin_differentiableOn_and_bdd.1.continuousOn.mono h).norm
   fun s k ↦ by simp [gaussianMellin_eq, Gammaℝ_ne_zero_of_re_pos, (h s k).trans_le]
 
-variable (h1 : χ ≠ 1) (hp : χ (-1) = (-1) ^ j.1)
+variable (h1 : χ ≠ 1) (hp : χ (-1) = (-1) ^ j.val)
 
 include h1 hp
 
@@ -162,7 +164,7 @@ lemma gaussianTheta_poisson_summation (ht : 0 < t) :
     (by simp [invDFT_apply, χ.sum_eq_zero_of_ne_one h1]) (((hasSum_sum (s := ⊤) fun a _ ↦
     (h' a).mul_left (χ a)).div_const q).congr_fun fun n ↦ by
     simp_rw [invDFT_apply, ← zsmul_eq_mul', AddChar.map_zsmul_eq_zpow, stdAddChar_apply]
-    simp [toCircle_apply, ← exp_int_mul, Finset.sum_mul, -natCast_val, field]; grind)
+    simp [toCircle_apply, ← Complex.exp_intCast_mul, Finset.sum_mul, -natCast_val, field]; grind)
   simp_all [mul_left_comm, ← Finset.mul_sum, ← a, abs_of_pos, field]
 
 /-- Theta functional equation in absolute value: for j ≤ 1, primitive non-principal χ mod q with

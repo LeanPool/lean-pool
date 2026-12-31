@@ -181,7 +181,7 @@ theorem mlClass_eq_zero_iff (h : D ≤ D') (g : C0 D' 𝒰) (hg : (d0 D' 𝒰 g)
   have hψi : ∀ i, LinSysOn.restrictL D' (𝒰.le_base i) ψ = k i := fun i =>
     congrFun hψ' i
   have hmemφ : (ψ : RS.MeroGermOn X (Set.univ : Set X)) ∈ RS.LinSys D' := by
-    have hψ2 := ψ.2
+    have hψ2 := ψ.property
     rwa [← linSysOn_top_eq_linSys D']
   refine ⟨⟨(ψ : RS.MeroGermOn X (Set.univ : Set X)), hmemφ⟩, fun i x hx => ?_⟩
   change (-(D x : ℤ) : WithTop ℤ) ≤
@@ -192,6 +192,6 @@ theorem mlClass_eq_zero_iff (h : D ≤ D') (g : C0 D' 𝒰) (hg : (d0 D' 𝒰 g)
     ((g i : RS.MeroGermOn X (𝒰.U i : Set X)) -
       ((g i : RS.MeroGermOn X (𝒰.U i : Set X)) - (hc i : RS.MeroGermOn X (𝒰.U i : Set X)))).ord x
   rw [sub_sub_cancel]
-  exact (RS.mem_linSysOn_iff_of_isOpen (𝒰.U i).isOpen).1 (hc i).2 x hx
+  exact (RS.mem_linSysOn_iff_of_isOpen (𝒰.U i).isOpen).1 (hc i).property x hx
 
 end RS.Cech

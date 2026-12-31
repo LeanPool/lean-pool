@@ -183,13 +183,13 @@ def inventoryPerm {ι : Type*} [Fintype ι] {m : ℕ}
 @[simp] theorem inventoryPerm_apply_count
     {ι : Type*} [Fintype ι] {m : ℕ}
     (e : Equiv.Perm ι) (x : InventoryState ι m) (i : ι) :
-    (inventoryPerm e x).1 i = x.1 (e.symm i) :=
+    (inventoryPerm e x).val i = x.val (e.symm i) :=
   rfl
 
 theorem inventoryPerm_apply_image_count
     {ι : Type*} [Fintype ι] {m : ℕ}
     (e : Equiv.Perm ι) (x : InventoryState ι m) (i : ι) :
-    (inventoryPerm e x).1 (e i) = x.1 i := by
+    (inventoryPerm e x).val (e i) = x.val i := by
   simp [inventoryPerm]
 
 /-- Transport an explicitly iterated subtree swap to a named leaf depth. -/
@@ -243,7 +243,7 @@ theorem leafSwap_symm {d L : ℕ} (hdL : d < L) (v : DyadicNode d) :
 @[simp] theorem inventorySwap_apply_image_count
     {d L m : ℕ} (hdL : d < L) (v : DyadicNode d)
     (x : InventoryState (DyadicNode L) m) (w : DyadicNode L) :
-    (inventorySwap hdL v x).1 (leafSwap hdL v w) = x.1 w :=
+    (inventorySwap hdL v x).val (leafSwap hdL v w) = x.val w :=
   inventoryPerm_apply_image_count _ _ _
 
 /-! ## Canonical aggregate counts under a swap -/
@@ -260,7 +260,7 @@ def stateAggregate {L m : ℕ}
 
 theorem stateAggregate_leaf_count {L m : ℕ}
     (x : InventoryState (DyadicNode L) m) (w : DyadicNode L) :
-    (stateAggregate x).count L w = x.1 w :=
+    (stateAggregate x).count L w = x.val w :=
   HierarchicalDynamics.aggregatedInventory_leaf_count x w
 
 /-- The inventory consisting of one item at `w`. -/
@@ -946,8 +946,8 @@ theorem inventoryPerm_move
     (e : Equiv.Perm ι) (x : InventoryState ι m) (deleted arrived : ι) :
     inventoryPerm e (InventoryState.move x deleted arrived) =
       InventoryState.move (inventoryPerm e x) (e deleted) (e arrived) := by
-  by_cases hd : 0 < x.1 deleted
-  · have hd' : 0 < (inventoryPerm e x).1 (e deleted) := by simpa
+  by_cases hd : 0 < x.val deleted
+  · have hd' : 0 < (inventoryPerm e x).val (e deleted) := by simpa
     apply InventoryState.ext
     intro i
     let j := e.symm i
@@ -956,8 +956,8 @@ theorem inventoryPerm_move
       InventoryState.move_apply_of_pos x hd,
       InventoryState.move_apply_of_pos (inventoryPerm e x) hd']
     simp
-  · have hz : x.1 deleted = 0 := by omega
-    have hz' : (inventoryPerm e x).1 (e deleted) = 0 := by simpa
+  · have hz : x.val deleted = 0 := by omega
+    have hz' : (inventoryPerm e x).val (e deleted) = 0 := by simpa
     rw [InventoryState.move_empty x hz,
       InventoryState.move_empty (inventoryPerm e x) hz']
 

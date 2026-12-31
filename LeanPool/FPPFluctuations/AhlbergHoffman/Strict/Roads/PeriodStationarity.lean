@@ -36,11 +36,11 @@ theorem ae_signedPeriod_covariance (h : Plane →L[ℝ] ℝ)
   let := U.sampleMeasurable
   filter_upwards [R.covariance] with q hq
   obtain ⟨k, hv, hc⟩ := hq i z hz
-  have hv' : ∀ j : ℤ, (R.rule q).1.1 (j+k) =
-      (R.rule (inputShift U z q)).1.1 j + z := by
+  have hv' : ∀ j : ℤ, (R.rule q).val.1 (j+k) =
+      (R.rule (inputShift U z q)).val.1 j + z := by
     simpa only [inputShift, privateShift, Shape.shift_apply] using hv
-  have hc' : ∀ t : ℝ, (R.rule q).1.2 (t+k) =
-      (R.rule (inputShift U z q)).1.2 t + i := by
+  have hc' : ∀ t : ℝ, (R.rule q).val.2 (t+k) =
+      (R.rule (inputShift U z q)).val.2 t + i := by
     simpa only [inputShift, privateShift, Shape.shift_apply] using hc
   have hcost := roadPeriodCost_reindex q.1 k z i hv' hc' i
   rw [sub_self, show (i : ℝ)+1-i = 1 by ring] at hcost

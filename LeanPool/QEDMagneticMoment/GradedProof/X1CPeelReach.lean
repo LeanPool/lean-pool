@@ -114,28 +114,28 @@ section OpenLine
 variable {nA N : ℕ} {κ : Fin N → Wick.VertexKind} {C : Contraction 1 nA κ}
 
 /-- The fermion line indexed by the vertex `v` whose `Ψ` is contracted with the `Ψ_bar` of `s`. -/
-def peelFLine {v s : Wick.FermionVertex κ} (h : C.1.1 (.inr v) = .inr s) : FermionLine C :=
+def peelFLine {v s : Wick.FermionVertex κ} (h : C.val.1 (.inr v) = .inr s) : FermionLine C :=
   ⟨v, by rw [h]; rfl⟩
 
 theorem peel_joined_fermion {S : Set (Line C)} {v s : Wick.FermionVertex κ}
-    (h : C.1.1 (.inr v) = .inr s) (hS : (.inl (peelFLine h) : Line C) ∉ S) :
-    Joined C S v.1 s.1 := by
+    (h : C.val.1 (.inr v) = .inr s) (hS : (.inl (peelFLine h) : Line C) ∉ S) :
+    Joined C S v.val s.val := by
   refine ⟨.inl (peelFLine h), hS, .inr ?_⟩
   simp only [Line.ends, tail_eq (peelFLine h) h]
   rfl
 
-theorem peel_fermion_tail (f : FermionLine C) : C.1.1 (.inr f.1) = .inr f.tail := by
-  obtain ⟨s, hs⟩ := Sum.isRight_iff.mp f.2
+theorem peel_fermion_tail (f : FermionLine C) : C.val.1 (.inr f.val) = .inr f.tail := by
+  obtain ⟨s, hs⟩ := Sum.isRight_iff.mp f.property
   rw [hs, tail_eq f hs]
 
 /-- **The out-vertex reaches the in-vertex along the open fermion line.** -/
-theorem peel_reach_out_in {x y : Wick.FermionVertex κ} (hx : C.1.1 (.inl 0) = .inr x)
-    (hy : C.1.1 (.inr y) = .inl 0) {S : Set (Line C)}
+theorem peel_reach_out_in {x y : Wick.FermionVertex κ} (hx : C.val.1 (.inl 0) = .inr x)
+    (hy : C.val.1 (.inr y) = .inl 0) {S : Set (Line C)}
     (hS : ∀ f : FermionLine C, (.inl f : Line C) ∉ S) :
-    ReflTransGen (Joined C S) x.1 y.1 := by
-  have hy' : C.1.1.symm (.inl 0) = .inr y := by rw [← hy, Equiv.symm_apply_apply]
-  have key := peel_orbit C.1.1 (.inl 0)
-    (fun z => z = .inl 0 ∨ ∃ v, z = .inr v ∧ ReflTransGen (Joined C S) x.1 v.1) (.inl rfl) ?_
+    ReflTransGen (Joined C S) x.val y.val := by
+  have hy' : C.val.1.symm (.inl 0) = .inr y := by rw [← hy, Equiv.symm_apply_apply]
+  have key := peel_orbit C.val.1 (.inl 0)
+    (fun z => z = .inl 0 ∨ ∃ v, z = .inr v ∧ ReflTransGen (Joined C S) x.val v.val) (.inl rfl) ?_
   · rw [hy'] at key
     rcases key with h | ⟨v, hv, h⟩
     · exact absurd h Sum.inr_ne_inl
@@ -143,20 +143,20 @@ theorem peel_reach_out_in {x y : Wick.FermionVertex κ} (hx : C.1.1 (.inl 0) = .
   · rintro z (rfl | ⟨v, rfl, hv⟩) hne
     · exact .inr ⟨x, hx, .refl⟩
     · rw [hy'] at hne
-      rcases h : C.1.1 (.inr v) with i | s
-      · exact absurd (C.1.1.injective (h.trans ((congrArg Sum.inl
+      rcases h : C.val.1 (.inr v) with i | s
+      · exact absurd (C.val.1.injective (h.trans ((congrArg Sum.inl
           (Subsingleton.elim i 0)).trans hy.symm))) hne
       · exact .inr ⟨s, rfl, hv.tail (peel_joined_fermion h (hS _))⟩
 
 /-- **The tail side of a fermion bridge holds the in-vertex.** -/
 theorem peel_tail_reach_in (f : FermionLine C) (hf : IsBridge (.inl f : Line C))
-    {y : Wick.FermionVertex κ} (hy : C.1.1 (.inr y) = .inl 0) :
-    ReflTransGen (Joined C {.inl f}) f.tail.1 y.1 := by
-  have hs' : C.1.1.symm (.inr f.tail) = .inr f.1 := by
+    {y : Wick.FermionVertex κ} (hy : C.val.1 (.inr y) = .inl 0) :
+    ReflTransGen (Joined C {.inl f}) f.tail.val y.val := by
+  have hs' : C.val.1.symm (.inr f.tail) = .inr f.val := by
     rw [← peel_fermion_tail f, Equiv.symm_apply_apply]
-  have key := peel_orbit C.1.1 (.inr f.tail)
-    (fun z => ReflTransGen (Joined C {.inl f}) f.tail.1 y.1 ∨
-      ∃ v, z = .inr v ∧ ReflTransGen (Joined C {.inl f}) f.tail.1 v.1)
+  have key := peel_orbit C.val.1 (.inr f.tail)
+    (fun z => ReflTransGen (Joined C {.inl f}) f.tail.val y.val ∨
+      ∃ v, z = .inr v ∧ ReflTransGen (Joined C {.inl f}) f.tail.val v.val)
     (.inr ⟨_, rfl, .refl⟩) ?_
   · rw [hs'] at key
     rcases key with h | ⟨v, hv, h⟩
@@ -166,8 +166,8 @@ theorem peel_tail_reach_in (f : FermionLine C) (hf : IsBridge (.inl f : Line C))
   · rintro z (h | ⟨v, rfl, hv⟩) hne
     · exact .inl h
     · rw [hs'] at hne
-      rcases h : C.1.1 (.inr v) with i | s'
-      · have hvy : v = y := Sum.inr_injective (C.1.1.injective (h.trans ((congrArg Sum.inl
+      rcases h : C.val.1 (.inr v) with i | s'
+      · have hvy : v = y := Sum.inr_injective (C.val.1.injective (h.trans ((congrArg Sum.inl
           (Subsingleton.elim i 0)).trans hy.symm)))
         exact .inl (hvy ▸ hv)
       · refine .inr ⟨s', rfl, hv.tail (peel_joined_fermion h fun hm => hne ?_)⟩
@@ -176,12 +176,12 @@ theorem peel_tail_reach_in (f : FermionLine C) (hf : IsBridge (.inl f : Line C))
 
 /-- **The head side of a fermion bridge holds the out-vertex.** -/
 theorem peel_head_reach_out (f : FermionLine C) (hf : IsBridge (.inl f : Line C))
-    {x : Wick.FermionVertex κ} (hx : C.1.1 (.inl 0) = .inr x) :
-    ReflTransGen (Joined C {.inl f}) f.1.1 x.1 := by
+    {x : Wick.FermionVertex κ} (hx : C.val.1 (.inl 0) = .inr x) :
+    ReflTransGen (Joined C {.inl f}) f.val.val x.val := by
   have hs := peel_fermion_tail f
-  have key := peel_orbit C.1.1.symm (.inr f.1)
-    (fun z => ReflTransGen (Joined C {.inl f}) f.1.1 x.1 ∨
-      ∃ v, z = .inr v ∧ ReflTransGen (Joined C {.inl f}) f.1.1 v.1)
+  have key := peel_orbit C.val.1.symm (.inr f.val)
+    (fun z => ReflTransGen (Joined C {.inl f}) f.val.val x.val ∨
+      ∃ v, z = .inr v ∧ ReflTransGen (Joined C {.inl f}) f.val.val v.val)
     (.inr ⟨_, rfl, .refl⟩) ?_
   · rw [Equiv.symm_symm, hs] at key
     rcases key with h | ⟨v, hv, h⟩
@@ -191,13 +191,13 @@ theorem peel_head_reach_out (f : FermionLine C) (hf : IsBridge (.inl f : Line C)
   · rintro z (h | ⟨v, rfl, hv⟩) hne
     · exact .inl h
     · rw [Equiv.symm_symm, hs] at hne
-      rcases h : C.1.1.symm (.inr v) with i | s'
-      · have h' : C.1.1 (.inl i) = .inr v := by rw [← h, Equiv.apply_symm_apply]
+      rcases h : C.val.1.symm (.inr v) with i | s'
+      · have h' : C.val.1 (.inl i) = .inr v := by rw [← h, Equiv.apply_symm_apply]
         rw [Subsingleton.elim i 0, hx] at h'
         exact .inl (Sum.inr_injective h' ▸ hv)
-      · have h' : C.1.1 (.inr s') = .inr v := by rw [← h, Equiv.apply_symm_apply]
+      · have h' : C.val.1 (.inr s') = .inr v := by rw [← h, Equiv.apply_symm_apply]
         refine .inr ⟨s', rfl, hv.tail (peel_joined_symm (peel_joined_fermion h' fun hm => ?_))⟩
-        have hsf : s' = f.1 := congrArg Subtype.val (Sum.inl_injective
+        have hsf : s' = f.val := congrArg Subtype.val (Sum.inl_injective
           (Set.mem_singleton_iff.1 hm))
         apply hne
         rw [← h', hsf, hs]

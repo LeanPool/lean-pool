@@ -131,7 +131,7 @@ theorem ocRefCorrector_component_sum {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ
     (fun y : Vec 2 => ocRefCorrector α q Λ ζ m ν t y i) = fun y =>
       ∑ k ∈ (ocCutoff_support_finite (α := α) (q := q) (Λ := Λ) (m := m)
         hΛ (t := t)).toFinset,
-        ocCutoff α q Λ m k.1 t * ocPulseCorrector α q Λ ζ m ν k.1 t y i := by
+        ocCutoff α q Λ m k.val t * ocPulseCorrector α q Λ ζ m ν k.val t y i := by
   funext y
   rw [ocRefCorrector_eq_finset_cutoff hΛ ν t]
   simp [Pi.smul_apply, smul_eq_mul]
@@ -144,7 +144,7 @@ theorem ocRefCorrector_component_contDiff {α q : ℝ} {Λ m : ℕ} {ζ : ℝ �
   apply AVenhance.Infra.Classical.GalerkinModeCalculus.contDiff_finset_sum
   intro k hk
   exact contDiff_const.mul
-    (pulseCorrector_component_contDiff k.2 ν t i)
+    (pulseCorrector_component_contDiff k.property ν t i)
 
 theorem ocRefCorrector_component_isZ2Periodic {α q : ℝ} {Λ m : ℕ}
     {ζ : ℝ → ℝ} (hΛ : 1 ≤ Λ) (hm : 1 ≤ m) (ν t : ℝ) (i : Fin 2) :
@@ -155,8 +155,8 @@ theorem ocRefCorrector_component_isZ2Periodic {α q : ℝ} {Λ m : ℕ}
   apply Finset.sum_congr rfl
   intro k hk
   have hper := pulseCorrector_component_isZ2Periodic
-    (α := α) (q := q) (Λ := Λ) (m := m) (ζ := ζ) hΛ hm k.2 ν t i
-  exact congrArg (fun x : ℝ => ocCutoff α q Λ m k.1 t * x) (hper n y)
+    (α := α) (q := q) (Λ := Λ) (m := m) (ζ := ζ) hΛ hm k.property ν t i
+  exact congrArg (fun x : ℝ => ocCutoff α q Λ m k.val t * x) (hper n y)
 
 theorem spaceAvg_spaceGrad_zero_of_periodic {f : Vec 2 → ℝ}
     (hf : ContDiff ℝ 1 f) (hper : IsZ2Periodic f) (j : Fin 2) :

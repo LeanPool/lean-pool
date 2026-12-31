@@ -70,8 +70,8 @@ theorem finite {d n : ℕ} : Finite (PaperMultiIndexUpTo d n) := by
   classical
   let encode (α : PaperMultiIndexUpTo d n) :
       ∀ i : Fin d, Fin (n + 1) := fun i ↦
-    ⟨α.1 i, Nat.lt_succ_iff.mpr
-      ((paperMultiIndex_coord_le_size α.1 i).trans α.2.2)⟩
+    ⟨α.val i, Nat.lt_succ_iff.mpr
+      ((paperMultiIndex_coord_le_size α.val i).trans α.property.2)⟩
   have hinj : Function.Injective encode := by
     intro α β h
     apply Subtype.ext

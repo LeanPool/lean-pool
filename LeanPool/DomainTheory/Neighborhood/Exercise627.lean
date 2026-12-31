@@ -425,7 +425,7 @@ theorem toStrictFilter_toStrictMap (φ : (strictFun V₀ V₁).Element) :
 
 /-- Element-level inclusion `|𝒟 →⊥ ℰ| → |𝒟 → ℰ|`. -/
 def incl (φ : (strictFun V₀ V₁).Element) : (funSpace V₀ V₁).Element :=
-  toFilter (toStrictMap φ).1
+  toFilter (toStrictMap φ).val
 
 /-- Element-level strictification `|𝒟 → ℰ| → |𝒟 →⊥ ℰ|`. -/
 def strct (ψ : (funSpace V₀ V₁).Element) : (strictFun V₀ V₁).Element :=
@@ -437,7 +437,7 @@ theorem incl_mono : Monotone (incl (V₀ := V₀) (V₁ := V₁)) := by
   obtain ⟨⟨L, hL, rfl⟩, hne⟩ := hMmem
   refine ⟨⟨⟨L, hL, rfl⟩, hne⟩, ?_⟩
   intro p hp
-  have hle : (toStrictMap a).1 ≤ (toStrictMap b).1 := (strictFunEquiv V₀ V₁).monotone hab
+  have hle : (toStrictMap a).val ≤ (toStrictMap b).val := (strictFunEquiv V₀ V₁).monotone hab
   exact hle p.1 p.2 (haM p hp)
 
 theorem strct_mono : Monotone (strct (V₀ := V₀) (V₁ := V₁)) := by
@@ -500,15 +500,15 @@ theorem toElementMap_strctMap (ψ : (funSpace V₀ V₁).Element) :
     exact ⟨⟨ψ.sub (hgψ p hp).1, fun f hf => hf p hp⟩, (hgψ p hp).2⟩
 
 theorem strct_incl (φ : (strictFun V₀ V₁).Element) : strct (incl φ) = φ := by
-  change toStrictFilter (strictify (toApproxMap (toFilter (toStrictMap φ).1))) = φ
+  change toStrictFilter (strictify (toApproxMap (toFilter (toStrictMap φ).val))) = φ
   rw [toApproxMap_toFilter,
-    show strictify (toStrictMap φ).1 = toStrictMap φ from
-      Subtype.ext (strictifyMap_of_isStrict (toStrictMap φ).2)]
+    show strictify (toStrictMap φ).val = toStrictMap φ from
+      Subtype.ext (strictifyMap_of_isStrict (toStrictMap φ).property)]
   exact toStrictFilter_toStrictMap φ
 
 theorem incl_strct_le (ψ : (funSpace V₀ V₁).Element) : incl (strct ψ) ≤ ψ := by
   have key : incl (strct ψ) = toFilter (strictifyMap (toApproxMap ψ)) := by
-    change toFilter (toStrictMap (strct ψ)).1 = toFilter (strictifyMap (toApproxMap ψ))
+    change toFilter (toStrictMap (strct ψ)).val = toFilter (strictifyMap (toApproxMap ψ))
     rw [show toStrictMap (strct ψ) = strictify (toApproxMap ψ) from toStrictMap_toStrictFilter _]
     rfl
   rw [key]

@@ -92,8 +92,8 @@ theorem separationNbhd_spec {n : ℕ} (P : Problem)
       exact hxy.elim
     · have hcont : Continuous fun p : ↥(P.carrier Ω) × ↥(P.carrier Ω) =>
           len ((p.1 : Fin n → ℝ) - (p.2 : Fin n → ℝ)) :=
-        A17_continuous_len_sub (continuous_subtype_val.comp continuous_fst)
-          (continuous_subtype_val.comp continuous_snd)
+        A17_continuous_len_sub (continuous_subtypeVal.comp continuous_fst)
+          (continuous_subtypeVal.comp continuous_snd)
       obtain ⟨p, hp, hmin⟩ := ((hK i).prod (hK j)).exists_isMinOn hne hcont.continuousOn
       have hm : 0 < len ((p.1 : Fin n → ℝ) - (p.2 : Fin n → ℝ)) := by
         refine lt_of_le_of_ne (Real.sqrt_nonneg _) fun h0 => ?_
@@ -121,7 +121,7 @@ theorem separationNbhd_spec {n : ℕ} (P : Problem)
     rw [hset]
     refine isOpen_biUnion fun y _ => isOpen_lt ?_ continuous_const
     exact ENNReal.continuous_ofReal.comp
-      (A17_continuous_len_sub continuous_subtype_val continuous_const)
+      (A17_continuous_len_sub continuous_subtypeVal continuous_const)
   · -- disjointness
     intro i j hij
     rw [Function.onFun, Set.disjoint_left]

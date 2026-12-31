@@ -59,8 +59,8 @@ theorem lpNorm_bound_of_eLpNorm
     lpNorm (T g) (ENNReal.ofReal p) volume ≤
       K.toReal * lpNorm g (ENNReal.ofReal p) volume := by
   have hfiniteT : eLpNorm (T g) (ENNReal.ofReal p) volume < ∞ := by
-    exact hbound.trans_lt (ENNReal.mul_lt_top (lt_top_iff_ne_top.mpr hK) hgmem)
-  have hfiniteG : eLpNorm g (ENNReal.ofReal p) volume ≠ ∞ := hgmem.ne
+    exact hbound.trans_lt (ENNReal.mul_lt_top (lt_top_iff_ne_top.mpr hK) hgmem.eLpNorm_lt_top)
+  have hfiniteG : eLpNorm g (ENNReal.ofReal p) volume ≠ ∞ := hgmem.eLpNorm_ne_top
   rw [lpNorm, lpNorm]
   rw [← ENNReal.toReal_mul]
   exact (ENNReal.toReal_le_toReal hfiniteT.ne (ENNReal.mul_ne_top hK hfiniteG)).2 hbound
@@ -162,7 +162,7 @@ def l2ExtensionInput
       hTsub (fun f _hf h₂ => hTmeas f h₂) hweak hstrong hA₁ hp1 hp2
         hfae.measurable_mk hf' hf₂'
     have hT' : MemLp (T f') (ENNReal.ofReal p) volume := by
-      rw [memLp_iff]
+      rw [memLp_iff_eLpNorm_of_ne_zero (ENNReal.ofReal_ne_zero_iff.mpr hp0)]
       exact hbound.trans_lt
         (ENNReal.mul_lt_top (lt_top_iff_ne_top.mpr hK) hf'.eLpNorm_lt_top)
     exact memLp_congr_ae (hcongr hf₂ hf₂' hff') |>.2 hT'
@@ -378,7 +378,7 @@ private lemma pi_norm_le_sum_abs (v : Vec3) :
     apply Finset.sup_le
     intro i hi
     have hnonneg : ∀ j : Fin 3, j ∈ (Finset.univ : Finset (Fin 3)) →
-        0 ≤ ‖v j‖₊ := fun j _hj => (‖v j‖₊).2
+        0 ≤ ‖v j‖₊ := fun j _hj => (‖v j‖₊).val_nonneg
     exact Finset.single_le_sum hnonneg (Finset.mem_univ i)
   exact_mod_cast hs
 

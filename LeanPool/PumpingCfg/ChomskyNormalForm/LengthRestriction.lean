@@ -69,7 +69,7 @@ lemma Wellformed.mem_nonterminal {r : ContextFreeRule T N} (hr : r.Wellformed)
   | terminal => simp at h2
   | nonterminals u _ hu =>
     simp only [Fin.getElem_fin] at i ⊢
-    specialize hu (u[i]'i.2) (u.get_mem i)
+    specialize hu (u[i]'i.isLt) (u.get_mem i)
     aesop
 
 lemma Wellformed.cases {r : ContextFreeRule T N} (hr : r.Wellformed) :
@@ -105,7 +105,7 @@ variable {g : ContextFreeGrammar T}
 abbrev NT' := g.NT ⊕ Σ r : ContextFreeRule T g.NT, Fin (r.output.length - 2)
 
 /-- Computes a cascade of rules generating `r.output` if it only contains nonterminals. For a rule
- r : n -> n₁n₂n₃n₄, generates rules n -> n₁m₂, m₂ -> n₂m₃, and m₃ -> n₃n₄. The type of of NT',
+ r : n -> n₁n₂n₃n₄, generates rules n -> n₁m₂, m₂ -> n₂m₃, and m₃ -> n₃n₄. The type of NT',
  encodes the correspondence between rules and the new nonterminals. -/
 def computeRulesRec (r : ContextFreeRule T g.NT) (i : Fin (r.output.length - 2)) :
     List (ChomskyNormalFormRule T g.NT') :=

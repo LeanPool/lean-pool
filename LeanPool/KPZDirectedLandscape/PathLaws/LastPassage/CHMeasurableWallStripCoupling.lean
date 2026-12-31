@@ -52,8 +52,8 @@ private def stripAvoidance {n : ℕ} {T : ℝ} (w : Icc (0 : ℝ) T → ℝ) : S
   {p | (∀ t ∈ strips T, StrictMono (fun i => p i t)) ∧ ∀ t ∈ strips T, w t < p 0 t}
 
 private theorem strips_compact (T : ℝ) : IsCompact (strips T) :=
-  ((isClosed_le continuous_subtype_val continuous_const).union
-    (isClosed_le continuous_const continuous_subtype_val)).isCompact
+  ((isClosed_le continuous_subtypeVal continuous_const).union
+    (isClosed_le continuous_const continuous_subtypeVal)).isCompact
 
 private theorem measurableSet_stripAvoidance {n : ℕ} {T : ℝ} (hT : 0 < T)
     (w : C(Icc (0 : ℝ) T, ℝ)) : MeasurableSet (stripAvoidance (n := n) w) := by

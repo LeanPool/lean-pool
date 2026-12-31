@@ -35,7 +35,7 @@ theorem isManifoldPoint_of_open_coordinate_model
     {z : M} (hzY : z.val ∈ Y) (hz : IsManifoldPoint (⟨z.val, hzY⟩ : Y)) :
     IsManifoldPoint (⟨e z, (hmem z).mpr hzY⟩ : C) := by
   let A : Set Y := Subtype.val ⁻¹' M
-  have hA : IsOpen A := hM.preimage continuous_subtype_val
+  have hA : IsOpen A := hM.preimage continuous_subtypeVal
   let F : (e ⁻¹' C) ≃ₜ A := {
     toFun := fun w => ⟨⟨w.val.val, (hmem w.val).mp w.property⟩, w.val.property⟩
     invFun := fun w => ⟨⟨w.val.val, w.property⟩, (hmem _).mpr w.val.property⟩
@@ -44,11 +44,11 @@ theorem isManifoldPoint_of_open_coordinate_model
     continuous_toFun := by
       apply Continuous.subtype_mk
       apply Continuous.subtype_mk
-      exact continuous_subtype_val.comp continuous_subtype_val
+      exact continuous_subtypeVal.comp continuous_subtypeVal
     continuous_invFun := by
       apply Continuous.subtype_mk
       apply Continuous.subtype_mk
-      exact continuous_subtype_val.comp continuous_subtype_val }
+      exact continuous_subtypeVal.comp continuous_subtypeVal }
   let w : e ⁻¹' C := ⟨z, (hmem z).mpr hzY⟩
   have hwA : IsManifoldPoint (F w) :=
     (isManifoldPoint_iff_of_isOpenEmbedding hA.isOpenEmbedding_subtypeVal).mp hz

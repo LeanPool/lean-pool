@@ -195,23 +195,23 @@ theorem ms_getD_basePts {j : ℕ} (hj : j < N - n') : (basePts n' N).getD j 0 = 
 theorem ms_reindex_val (i : Fin (msK n' N)) :
     (((WinData.reindex (ms_win_valid n' N) i : _) : Fin N) : ℕ) = n' + i.val := by
   rw [WinData.reindex_val]
-  exact ms_getD_basePts (ms_lt i.2)
+  exact ms_getD_basePts (ms_lt i.isLt)
 
 /-- **The restriction agrees with the base action** on values. -/
 theorem msPsi_val (hinv : IsInvariant G (baseSet n' N)) (g : ↥G) (j : Fin (msK n' N)) :
-    ((msPsi G n' hinv g j : Fin _) : ℕ) = (baseHom G n' hinv g ⟨j.val, ms_lt j.2⟩ : ℕ) := by
+    ((msPsi G n' hinv g j : Fin _) : ℕ) = (baseHom G n' hinv g ⟨j.val, ms_lt j.isLt⟩ : ℕ) := by
   have h1 := congrArg Fin.val (restrictHom_apply (ms_win_inv hinv)
     (WinData.reindex (ms_win_valid n' N)) g j)
-  have h2 := congrArg Fin.val (baseHom_apply (hG := hinv) g ⟨j.val, ms_lt j.2⟩)
-  have hpos : (WinData.reindex (ms_win_valid n' N) j : Fin N) = basePos ⟨j.val, ms_lt j.2⟩ := by
+  have h2 := congrArg Fin.val (baseHom_apply (hG := hinv) g ⟨j.val, ms_lt j.isLt⟩)
+  have hpos : (WinData.reindex (ms_win_valid n' N) j : Fin N) = basePos ⟨j.val, ms_lt j.isLt⟩ := by
     apply Fin.ext
     rw [ms_reindex_val]
     rfl
   rw [hpos, ms_reindex_val] at h1
   have h1' : n' + ((msPsi G n' hinv g j : Fin _) : ℕ) =
-      ((g : Perm (Fin N)) (basePos ⟨j.val, ms_lt j.2⟩) : ℕ) := h1
-  have h2' : n' + (baseHom G n' hinv g ⟨j.val, ms_lt j.2⟩ : ℕ) =
-      ((g : Perm (Fin N)) (basePos ⟨j.val, ms_lt j.2⟩) : ℕ) := h2
+      ((g : Perm (Fin N)) (basePos ⟨j.val, ms_lt j.isLt⟩) : ℕ) := h1
+  have h2' : n' + (baseHom G n' hinv g ⟨j.val, ms_lt j.isLt⟩ : ℕ) =
+      ((g : Perm (Fin N)) (basePos ⟨j.val, ms_lt j.isLt⟩) : ℕ) := h2
   omega
 
 end Bridge
@@ -307,8 +307,8 @@ theorem ms_orbital (hO : MeetsContractOn DV orbitalOps X.O) (hG : GroupValid DV 
         colOf (msK n' N) (orbitalModel X.O n' (N, gs, d)) u' v' ↔
       ∃ g : ↥(GensData.denote N gs), msPsi _ n' hinv g u = u' ∧ msPsi _ n' hinv g v = v' := by
   have hk := msK_eq n' N
-  have hs := orbitalModel_spec (X := X) hO hG hinv hn htr ⟨u.val, ms_lt u.2⟩
-    ⟨v.val, ms_lt v.2⟩ ⟨u'.val, ms_lt u'.2⟩ ⟨v'.val, ms_lt v'.2⟩
+  have hs := orbitalModel_spec (X := X) hO hG hinv hn htr ⟨u.val, ms_lt u.isLt⟩
+    ⟨v.val, ms_lt v.isLt⟩ ⟨u'.val, ms_lt u'.isLt⟩ ⟨v'.val, ms_lt v'.isLt⟩
   have e1 : u.val * msK n' N = u.val * (N - n') := congrArg (u.val * ·) hk
   have e2 : u'.val * msK n' N = u'.val * (N - n') := congrArg (u'.val * ·) hk
   simp only [colOf]
@@ -439,7 +439,7 @@ theorem ms_leaves (hcoh : Coherent.IsCoherent2 (colOf k C))
       have hsub : orbit P (decodeOut k o) ⊆ {decodeOut k o} := by
         rintro _ ⟨g, rfl⟩
         rw [Set.mem_singleton_iff, hdo]
-        exact hfix _ g.2
+        exact hfix _ g.property
       refine (Nat.card_mono (Set.finite_singleton _) hsub).trans ?_
       simp
     refine ⟨Or.inl ⟨_, hdo, ms_isColPart_mono hpart (by omega)⟩, lk_leaves_shape C o ho,

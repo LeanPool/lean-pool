@@ -142,7 +142,7 @@ lemma mul {g h : Orbit F} (hs : 1 ≤ s) (hg : g ∈ A.flag t (k + 1))
   have hz := A.flag_bch hs hg hh (monoIndex k)
   rw [deg_monoIndex] at hz
   have he := C.vanish hz
-  simp only [map_sub, Finsupp.sub_apply, map_add, Finsupp.add_apply, sub_eq_zero] at he
+  simp only [map_sub, sub_apply, map_add, add_apply, sub_eq_zero] at he
   exact he
 
 lemma kernel {g : Orbit F} (hg : g ∈ A.flag t (k + 1)) :

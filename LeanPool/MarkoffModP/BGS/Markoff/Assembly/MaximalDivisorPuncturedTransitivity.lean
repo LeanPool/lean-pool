@@ -59,7 +59,7 @@ theorem puncturedMarkoffTransitiveAt_of_maximalDivisor_frontier
         maximalDivisorCountSum p (d + 1) * d < p)
     (hlarge : ∀ z : NormalizedMarkoffSurface (ZMod p),
       (p : ℝ) ^ (5 / 6 : ℝ) ≤
-          maximalCoordinateRotationOrder z.1 →
+          maximalCoordinateRotationOrder z.val →
       SameNormalizedComponent
         (normalizedSurfaceOfPunctured (puncturedNormalizationEquiv (ZMod p) c)) z) :
     PuncturedMarkoffTransitiveAt p := by
@@ -72,7 +72,7 @@ theorem puncturedMarkoffTransitiveAt_of_maximalDivisor_frontier
     by_contra hcx
     let orderMeasure : PuncturedMarkoffSurface (ZMod p) → ℕ := fun w =>
       maximalCoordinateRotationOrder
-        (normalizedPuncturedPointMaximalDivisors w).1
+        (normalizedPuncturedPointMaximalDivisors w).val
     let orbitFinset := (puncturedGammaOrbit x).toFinite.toFinset
     have hxMem : x ∈ orbitFinset := by
       have hxOrbit : x ∈ puncturedGammaOrbit x :=
@@ -93,12 +93,12 @@ theorem puncturedMarkoffTransitiveAt_of_maximalDivisor_frontier
     have hdPos : 0 < d := by
       have hfirstPos : 0 <
           rotationOrder
-            (normalizedPuncturedPointMaximalDivisors z).1.u1 :=
+            (normalizedPuncturedPointMaximalDivisors z).val.u1 :=
         rotationOrder_pos _
       exact hfirstPos.trans_le <| by
         simpa [d, orderMeasure] using
           rotationOrder_first_le_maximalCoordinateRotationOrder
-            (normalizedPuncturedPointMaximalDivisors z).1
+            (normalizedPuncturedPointMaximalDivisors z).val
     have hnotBaseZ : ¬ SameNormalizedComponent
         (normalizedPuncturedPointMaximalDivisors c)
         (normalizedPuncturedPointMaximalDivisors z) := by
@@ -132,14 +132,14 @@ theorem puncturedMarkoffTransitiveAt_of_maximalDivisor_frontier
       have hwMax := hmax w hw
       have hfirst :
           rotationOrder
-              (normalizedPuncturedPointMaximalDivisors w).1.u1 ≤ d :=
+              (normalizedPuncturedPointMaximalDivisors w).val.u1 ≤ d :=
         (rotationOrder_first_le_maximalCoordinateRotationOrder
-          (normalizedPuncturedPointMaximalDivisors w).1).trans hwMax
+          (normalizedPuncturedPointMaximalDivisors w).val).trans hwMax
       have hsecond :
           rotationOrder
-              (normalizedPuncturedPointMaximalDivisors w).1.u2 ≤ d :=
+              (normalizedPuncturedPointMaximalDivisors w).val.u2 ≤ d :=
         (rotationOrder_second_le_maximalCoordinateRotationOrder
-          (normalizedPuncturedPointMaximalDivisors w).1).trans hwMax
+          (normalizedPuncturedPointMaximalDivisors w).val).trans hwMax
       change w ∈
         puncturedMarkoffPointsWithSmallFirstTwoRotationOrders p (d + 1)
       rw [puncturedMarkoffPointsWithSmallFirstTwoRotationOrders,
@@ -210,9 +210,9 @@ theorem puncturedMarkoffTransitiveAt_of_maximalDivisor_frontier
       exact hg
     have hwMax := hmax w hwComponent
     change maximalCoordinateRotationOrder
-      (normalizedPuncturedPointMaximalDivisors w).1 ≤ d at hwMax
+      (normalizedPuncturedPointMaximalDivisors w).val ≤ d at hwMax
     rw [hwNormalized] at hwMax
-    have hincrease' : d < maximalCoordinateRotationOrder y.1 := by
+    have hincrease' : d < maximalCoordinateRotationOrder y.val := by
       simpa [d, orderMeasure] using hincrease
     exact (not_lt_of_ge hwMax) hincrease'
   intro a b

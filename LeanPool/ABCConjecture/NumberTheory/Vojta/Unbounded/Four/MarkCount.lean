@@ -64,7 +64,7 @@ theorem marks_eq_support {ι : Type} [Fintype ι] [Nonempty ι] (x : ι → F) :
     marks x = ((∑ i, (lineDiv x + divs (x i))).support : Set (Place F)) := by
   ext P
   have h (i) : 0 ≤ (lineDiv x + divs (x i)) P := lineDiv_add_divs_nonneg x i P
-  rw [mem_marks_iff, Finset.mem_coe, Finsupp.mem_support_iff, Finsupp.finsetSum_apply,
+  rw [mem_marks_iff, Finset.mem_coe, Finsupp.mem_support_iff, sum_apply,
     ← (Finset.sum_nonneg fun i _ ↦ h i).lt_iff_ne',
     Finset.sum_pos_iff_of_nonneg (fun i _ ↦ h i)]
   simp [neg_lt_iff_pos_add]

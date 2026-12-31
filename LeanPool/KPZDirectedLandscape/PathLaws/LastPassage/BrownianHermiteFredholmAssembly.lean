@@ -313,13 +313,13 @@ theorem compact_real_hermite_fredholm_expansion (N k n : ℕ)
     · exact (hPb ⟨i, hi⟩ ((c x : ℝ), (c y : ℝ)) ⟨hcin x, hcin y⟩).trans (le_max_left _ _)
     · rw [hP₀ i (Nat.le_of_not_gt hi)]
       exact abs_zero.trans_le (hC₀.trans (le_max_left _ _))
-  have hcm : Continuous (fun x => (c x : ℝ)) := continuous_subtype_val.comp continuous_projIcc
+  have hcm : Continuous (fun x => (c x : ℝ)) := continuous_subtypeVal.comp continuous_projIcc
   -- Use clamped modes and transitions for the compact theorem.
   obtain ⟨R, A, B, hR₀, hA₀, hB₀, hR, hA, hB, hRm, hAm, hBm, hMi, hFi, _, he⟩ :=
     compact_propagation_fredholm_expansion μ N k (fun m => m + 2)
       (fun m x => p m (c x)) (fun m => (hp m).comp continuous_projIcc.measurable)
       (fun m j => (r m j : ℝ)) (fun x => (c x : ℝ))
-      (fun x => continuous_subtype_val.continuousAt.tendsto.comp (hr (c x)))
+      (fun x => continuous_subtypeVal.continuousAt.tendsto.comp (hr (c x)))
       (fun i x y => P i (c x) (c y)) (fun m x => U m (c x)) (fun m x => V m (c x)) q
       (fun i => (hP i).comp ((hcm.comp continuous_fst).prodMk (hcm.comp continuous_snd)))
       (fun m => (hU m).comp hcm) (fun m => (hV m).comp hcm) hq
@@ -381,7 +381,7 @@ theorem brownianChamberEntranceHistoryLaw_hermite_clock_overlap (N k : ℕ)
     (hqK : ∀ l x, |q l x| ≤ K) :
     let s (i : Fin (k + 1)) := Real.log (t i : ℝ) / 2
     let H := fun Y : Fin (k + 1) → BrownianChamber N =>
-      ∏ l : Fin (k + 1), ∏ i : Fin N, q l ((Y l).1 i / Real.sqrt (t l : ℝ))
+      ∏ l : Fin (k + 1), ∏ i : Fin N, q l ((Y l).val i / Real.sqrt (t l : ℝ))
     let u (m : Fin N) := Real.exp ((m.val : ℝ) * (s (Fin.last k) - s 0))
     ∃ B : Fin (k + 1) → Fin N → ℝ → ℝ,
       (∀ m x, B 0 m x = u m * hermiteMode m x) ∧
@@ -426,7 +426,8 @@ theorem brownianChamberEntranceHistoryLaw_hermite_clock_overlap (N k : ℕ)
             have h₀ := Real.exp_pos (-(s l.succ - s l.castSucc))
             have h₁ := Real.exp_lt_one_iff.mpr (neg_neg_of_pos hd)
             nlinarith⟩ := Subtype.ext hr
-      exact congrArg (fun r : {r : ℝ // r ^ 2 < 1} => symmetricGaussianTransition r.1 x z r.2) hr'
+      exact congrArg (fun r : {r : ℝ // r ^ 2 <
+          1} => symmetricGaussianTransition r.val x z r.property) hr'
     have he (z : ℝ) : symmetricGaussianTransitionClock (s l.succ - s l.castSucc) hd z x *
         q l.castSucc z * B l.castSucc m z =
         u m * (symmetricGaussianTransition

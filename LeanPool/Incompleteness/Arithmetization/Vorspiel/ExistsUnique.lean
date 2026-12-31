@@ -7,7 +7,6 @@ module
 
 public import Aesop.BuiltinRules
 public import Mathlib.Basic.ExistsUnique
-import Mathlib.Data.Finset.Attr
 import Mathlib.Basic.IsEmpty.Defs
 import Mathlib.Tactic.Attr.Core
 import Mathlib.Tactic.Bound.Init

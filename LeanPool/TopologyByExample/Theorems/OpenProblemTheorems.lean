@@ -333,7 +333,7 @@ private theorem restrictOrbit {X : Type u} [TopologicalSpace X] [OpenOrbitsSpace
 theorem openOrbitsSpace_of_isClopen {X : Type u} [TopologicalSpace X] [OpenOrbitsSpace X]
     {C : Set X} (hC : IsClopen C) : OpenOrbitsSpace C := by
   refine ⟨fun x ↦ isOpen_iff_mem_nhds.mpr fun y ⟨h, hxy⟩ ↦ ?_⟩
-  have ho := (orbit_clopen (y : X)).isOpen.preimage (continuous_subtype_val (p := (· ∈ C)))
+  have ho := (orbit_clopen (y : X)).isOpen.preimage (continuous_subtypeVal (p := (· ∈ C)))
   refine Filter.mem_of_superset (ho.mem_nhds (x := y) ⟨Homeomorph.refl X, rfl⟩) ?_
   intro z hz
   obtain ⟨k, hk⟩ := restrictOrbit hC y z hz

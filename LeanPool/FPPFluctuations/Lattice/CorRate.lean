@@ -42,7 +42,7 @@ theorem corRate_properties (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1))
     (hgap : ∃ c : ℝ, 0 < c ∧ ∀ (P : Measure (Config 1)) [IsProbabilityMeasure P], IsIIDWeights P F →
       ∀ μ : PtNorm 1, IsTimeConstant P μ → ∀ a b : ℝ,
-        ((minWeight F : ℝ) + c) * (|a| + |b|) ≤ μ.1 (pt2 a b)) (P : Measure (Config 1))
+        ((minWeight F : ℝ) + c) * (|a| + |b|) ≤ μ.val (pt2 a b)) (P : Measure (Config 1))
           [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
     ∃ aMax c : ℝ, 0 < aMax ∧ 0 < c ∧
@@ -60,10 +60,10 @@ theorem corRate_properties (F : Measure ℝ≥0) [IsProbabilityMeasure F]
   obtain ⟨c, hc, hquad⟩ := corRate_exists_quadratic_lower F hW P hP μ hμ hA
   refine ⟨A, c, hA, hc, fun k hk z => ?_⟩
   have hp (a : ℝ) (ha : a < A) :
-      0 < P (corFreeEvent 0 z.1 (μ.1 (point z.1) - a * corRadius k z.1)) := by
-    have hpow : 0 < q ^ (3 * corRadius k z.1 * 1) :=
+      0 < P (corFreeEvent 0 z.val (μ.val (point z.val) - a * corRadius k z.val)) := by
+    have hpow : 0 < q ^ (3 * corRadius k z.val * 1) :=
       pos_iff_ne_zero.mpr (pow_ne_zero _ hq.ne')
-    have h := hpow.trans_le (hprob k hk z.1 a ha 1)
+    have h := hpow.trans_le (hprob k hk z.val a ha 1)
     simpa only [one_nsmul, Nat.cast_one, one_mul] using h
   have hlim (a : ℝ) (ha : a < A) := corRate_finite_limit P hP μ k z a (hp a ha)
   have hmono : MonotoneOn (fun a => (corRate P μ k z a).toReal) (Iio A) := by

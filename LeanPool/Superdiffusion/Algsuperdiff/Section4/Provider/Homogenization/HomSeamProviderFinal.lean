@@ -159,7 +159,7 @@ theorem supClauseProducerAtBudgeted_holds (d : ℕ) (cstar : ℝ) :
     have hdpos : (0 : ℝ) < (d : ℝ) := by linarith only [hdR]
     have hquot : (d : ℝ) / (4 * (d : ℝ)) = 1 / 4 := by field_simp
     have hgt : 1 / 2 - (d : ℝ) / (recutExponent d hd1).exponent.toReal <
-        (recutOrderTop : FractionalOrder).1 := by
+        (recutOrderTop : FractionalOrder).val := by
       rw [recutExponent_toReal, recutOrderTop_val, hquot]
       norm_num
     have hg2 : MemCubeEuclideanFullWsp (originCube d m) recutOrderTop
@@ -167,20 +167,20 @@ theorem supClauseProducerAtBudgeted_holds (d : ℕ) (cstar : ℝ) :
       memCubeEuclideanFullWsp_of_holderHalf hKg0
         (by rw [recutOrderTop_val]; norm_num) hgt hKg
     /- the order pi -/
-    have hs1s : (recutOrderLow (recutOrderBase M hlog)).1 < (recutOrderBase M hlog).1 := by
+    have hs1s : (recutOrderLow (recutOrderBase M hlog)).val < (recutOrderBase M hlog).val := by
       rw [recutOrderLow_val, recutOrderBase_val]
       linarith only [hs]
-    have hss2 : (recutOrderBase M hlog).1 < (recutOrderTop : FractionalOrder).1 := by
+    have hss2 : (recutOrderBase M hlog).val < (recutOrderTop : FractionalOrder).val := by
       rw [recutOrderBase_val, recutOrderTop_val]
       have hq := homS_le_quarter hlog
       linarith only [hq]
     /- the three self-dominatio -/
     have hE1 := parentErrorOne_dominates_self (originCube d m)
       (recutParentScale m (homK M)) (fluxCorrectedCoeffOn M L m (originCube d m) omega)
-      (Annealed.sigmaBar M m).2 (recutOrderLow (recutOrderBase M hlog))
+      (Annealed.sigmaBar M m).property (recutOrderLow (recutOrderBase M hlog))
     have hE2 := parentErrorTwo_dominates_self (originCube d m)
       (recutParentScale m (homK M)) (fluxCorrectedCoeffOn M L m (originCube d m) omega)
-      (Annealed.sigmaBar M m).2 (fractionalOrderHalf (recutOrderLow (recutOrderBase M hlog)))
+      (Annealed.sigmaBar M m).property (fractionalOrderHalf (recutOrderLow (recutOrderBase M hlog)))
     have hDg := overlapSeminorm_dominates_self (originCube d m) recutOrderTop
       (recutExponent d hd1) hg2
     /- THE PRODUCER, at the lane's own da -/
@@ -198,11 +198,11 @@ theorem supClauseProducerAtBudgeted_holds (d : ℕ) (cstar : ℝ) :
       (recutOrderLow (recutOrderBase M hlog)) (recutOrderBase M hlog) recutOrderTop
       hs1s hss2 (recutDepthBandPin hd1 M hlog)
       (fluxCorrectedCoeffOn M L m (originCube d m) omega)
-      ((Annealed.sigmaBar M m : ℝ)) (Annealed.sigmaBar M m).2 g u v
+      ((Annealed.sigmaBar M m : ℝ)) (Annealed.sigmaBar M m).property g u v
       hg2 hu hv hzero
-      (recutPinnedE1Flux M L omega m (homK M) (Annealed.sigmaBar M m).2
+      (recutPinnedE1Flux M L omega m (homK M) (Annealed.sigmaBar M m).property
         (recutOrderBase M hlog))
-      (recutPinnedE2Flux M L omega m (homK M) (Annealed.sigmaBar M m).2
+      (recutPinnedE2Flux M L omega m (homK M) (Annealed.sigmaBar M m).property
         (recutOrderBase M hlog))
       (recutPinnedDg m recutOrderTop (recutExponent d hd1) g)
       (printedLocalEnergy (fluxCorrectedCoeffOn M L m (originCube d m) omega) u)
@@ -210,22 +210,22 @@ theorem supClauseProducerAtBudgeted_holds (d : ℕ) (cstar : ℝ) :
       ((centeredCubeFluxDifferenceL2Field m
         (fluxCorrectedCoeffOn M L m (originCube d m) omega)
         ((Annealed.sigmaBar M m : ℝ)) u v).toField)
-      (recutPinnedE1Flux_nonneg M L omega m (homK M) (Annealed.sigmaBar M m).2
+      (recutPinnedE1Flux_nonneg M L omega m (homK M) (Annealed.sigmaBar M m).property
         (recutOrderBase M hlog))
-      (recutPinnedE2Flux_nonneg M L omega m (homK M) (Annealed.sigmaBar M m).2
+      (recutPinnedE2Flux_nonneg M L omega m (homK M) (Annealed.sigmaBar M m).property
         (recutOrderBase M hlog))
       (recutPinnedDg_nonneg m recutOrderTop (recutExponent d hd1) g)
       (fun R => printedLocalEnergy_nonneg _ _ R) (fun _ => le_rfl)
       hE1 hE2 hDg rfl rfl
     /- transport to the lane's slots: `s₁` up to `s/4`, `Ccg` up to the maximum -/
-    have hle : (recutOrderLow (recutOrderBase M hlog)).1 ≤ homS M / 4 := by
+    have hle : (recutOrderLow (recutOrderBase M hlog)).val ≤ homS M / 4 := by
       rw [recutOrderLow_val, recutOrderBase_val]
       linarith only [hs]
     have hstep1 := hclause.mono_s1 hppos.le
       (fun R => printedLocalEnergy_nonneg _ _ R) hle
     have hstep2 := hstep1.mono_ccg
       (le_max_right (recutPinnedCcgFlux d (recutExponent d hd1)) _) hs hss2
-      (recutPinnedE1Flux_nonneg M L omega m (homK M) (Annealed.sigmaBar M m).2
+      (recutPinnedE1Flux_nonneg M L omega m (homK M) (Annealed.sigmaBar M m).property
         (recutOrderBase M hlog))
       (recutPinnedDg_nonneg m recutOrderTop (recutExponent d hd1) g)
       (fun R => printedLocalEnergy_nonneg _ _ R)

@@ -38,12 +38,12 @@ private noncomputable def potential {a b : ℝ} {N : ℕ}
 
 private noncomputable def topPotential {a b : ℝ} {N : ℕ}
     (ℓ : Fin N → Segment a b) (z : Segment a b) (u : Set.Icc a b) : ℝ :=
-  ∑ i : Fin N, if i.1 = 0 then
+  ∑ i : Fin N, if i.val = 0 then
     Real.exp ((Fin.cons (α := fun _ => Segment a b) z ℓ) i.succ u - z u) else 0
 
 private noncomputable def remainderPotential {a b : ℝ} {N : ℕ}
     (ℓ : Fin N → Segment a b) (u : Set.Icc a b) : ℝ :=
-  ∑ i : Fin N, if i.1 = 0 then 0 else
+  ∑ i : Fin N, if i.val = 0 then 0 else
     Real.exp ((Fin.cons (α := fun _ => Segment a b) (0 : Segment a b) ℓ) i.succ u -
       (Fin.cons (α := fun _ => Segment a b) (0 : Segment a b) ℓ) i.castSucc u)
 
@@ -73,7 +73,7 @@ private theorem continuous_topPotential {a b : ℝ} {N : ℕ} :
       topPotential q.1.1 q.1.2 q.2) := by
   apply continuous_finsetSum
   intro i _
-  by_cases hi : i.1 = 0
+  by_cases hi : i.val = 0
   · simp only [ite_eq_left hi]
     exact (continuous_eval.comp
       (((continuous_apply i.succ).comp (continuous_cons.comp continuous_fst)).prodMk
@@ -110,7 +110,7 @@ theorem exists_top_bridge_disintegration (N : ℕ) {a b : ℝ} (hab : a < b)
     let lower := fun p : Fin (N + 1) → E => fun i : Fin N => p i.succ
     let top := fun p : Fin (N + 1) → E => p 0
     let V₀ := fun (ℓ : Fin N → E) (z : E) (u : Set.Icc a b) =>
-      ∑ i : Fin N, if i.1 = 0 then
+      ∑ i : Fin N, if i.val = 0 then
         Real.exp ((Fin.cons (α := fun _ => E) z ℓ) i.succ u - z u) else 0
     let ρ₀ := fun ℓ z => Real.exp (-(∫ u, V₀ ℓ z u ∂τ))
     let Z₀ := fun ℓ => ∫ z, ρ₀ ℓ z ∂F_i 0

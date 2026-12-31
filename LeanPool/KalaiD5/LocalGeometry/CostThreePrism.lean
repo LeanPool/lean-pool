@@ -111,16 +111,16 @@ theorem PolytopeSet.facetSurplus_le_three_of_charge_eq_two {X : Set E} (hX : Pol
   have hθ := hX.finsum_natCard_rank_three_sub_ncard_ridges h4
   have hsc := hX.finsum_squareCount_faces 4
   have hrhs : ∑ᶠ C : {C : Face X // C.rank = 3 ∧ (extremePoints ℝ (C : Set E)).ncard = 4},
-      (Nat.card {F : Face X // C.1 ≤ F ∧ F.rank = 4} : ℤ) = 2 * squareCount X := by
-    rw [finsum_congr fun C ↦ by rw [natCard_facets_above_eq_two hX h4 C.1 C.2.1]]
+      (Nat.card {F : Face X // C.val ≤ F ∧ F.rank = 4} : ℤ) = 2 * squareCount X := by
+    rw [finsum_congr fun C ↦ by rw [natCard_facets_above_eq_two hX h4 C.val C.property.1]]
     have := Fintype.ofFinite {C : Face X // C.rank = 3 ∧ (extremePoints ℝ (C : Set E)).ncard = 4}
     rw [finsum_eq_sum_of_fintype, Finset.sum_const, Finset.card_univ, ← Nat.card_eq_fintype_card,
       squareCount]
     simp [mul_comm]
   have hnn : 0 ≤ ∑ᶠ K : {K : Face X // K.rank = 4},
       (3 * ((Nat.card {G : Face (K : Set E) // G.rank = 3} : ℤ) -
-        (extremePoints ℝ (K.1 : Set E)).ncard) + squareCount (K.1 : Set E)) :=
-    finsum_nonneg fun K ↦ three_mul_sub_add_squareCount_nonneg hX h4 hn8 hnp K.2
+        (extremePoints ℝ (K.val : Set E)).ncard) + squareCount (K.val : Set E)) :=
+    finsum_nonneg fun K ↦ three_mul_sub_add_squareCount_nonneg hX h4 hn8 hnp K.property
   rw [finsum_add_distrib (Set.toFinite _) (Set.toFinite _), ← mul_finsum, hθ,
     hsc, hrhs] at hnn
   simp only [facetSurplus] at *
@@ -179,7 +179,7 @@ private theorem le_of_combEquiv_prism {Y : Set E} (hY : PolytopeSet Y) (hs : squ
   have := hY.finite_face
   let f : {D : Face (K : Set E) // D.rank = 3 ∧ (extremePoints ℝ (D : Set E)).ncard = 4} →
       {C : Face Y // C.rank = 3 ∧ (extremePoints ℝ (C : Set E)).ncard = 4} :=
-    fun D ↦ ⟨K.ofFace D.1, D.2⟩
+    fun D ↦ ⟨K.ofFace D.val, D.property⟩
   have hf : Function.Injective f := fun D D' h ↦
     Subtype.ext (SetLike.coe_injective (congrArg (fun C ↦ ((Subtype.val C : Face Y) : Set E)) h))
   have hcard : Nat.card {C : Face Y // C.rank = 3 ∧ (extremePoints ℝ (C : Set E)).ncard = 4} ≤
@@ -188,12 +188,12 @@ private theorem le_of_combEquiv_prism {Y : Set E} (hY : PolytopeSet Y) (hs : squ
     unfold squareCount at hs
     omega
   obtain ⟨D, hD⟩ := (hf.bijective_of_nat_card_le hcard).2 ⟨C, hC, hC4⟩
-  have hCD : (C : Set E) = D.1 := by
+  have hCD : (C : Set E) = D.val := by
     rw [← congrArg (fun C ↦ ((Subtype.val C : Face Y) : Set E)) hD]
     rfl
   intro z hz
   rw [← SetLike.mem_coe, hCD] at hz
-  exact D.1.isFaceOf.isExtreme.subset hz
+  exact D.val.isFaceOf.isExtreme.subset hz
 
 /-- With three squares, `Y` has at most one prism facet (the cost three lemma, charge three): two
 prism facets `K ≠ K'` would both contain all three squares, but meet in one of them (F1). -/
@@ -459,15 +459,15 @@ theorem CentralAt.facetSurplus_le_three_of_charge_eq_three {X : Set E} (hX : Pol
   have hθ := hY.finsum_natCard_rank_three_sub_ncard_ridges h4
   have hlow : ∀ K : {K : Face (F : Set E) // K.rank = 4},
       (extremePoints ℝ (K : Set E)).ncard ≤ Nat.card {G : Face (K : Set E) // G.rank = 3} + 1 :=
-    fun K ↦ (K.1.isFaceOf.polytopeSet hY).ncard_extremePoints_le_natCard_facets_add_one
-      (K.1.finrank_vectorSpan_of_rank_eq_add_one (k := 3) K.2)
-      (hY.ncard_extremePoints_facet_le_six h4 h8 hnp K.2)
+    fun K ↦ (K.val.isFaceOf.polytopeSet hY).ncard_extremePoints_le_natCard_facets_add_one
+      (K.val.finrank_vectorSpan_of_rank_eq_add_one (k := 3) K.property)
+      (hY.ncard_extremePoints_facet_le_six h4 h8 hnp K.property)
   have hprism : ∀ K : {K : Face (F : Set E) // K.rank = 4},
       Nat.card {G : Face (K : Set E) // G.rank = 3} < (extremePoints ℝ (K : Set E)).ncard →
       CombEquiv (K : Set E) (simplexModel 2 ×ˢ simplexModel 1) :=
-    fun K hK ↦ (K.1.isFaceOf.polytopeSet hY).combEquiv_prism_of_natCard_facets_lt
-      (K.1.finrank_vectorSpan_of_rank_eq_add_one (k := 3) K.2)
-      (hY.ncard_extremePoints_facet_le_six h4 h8 hnp K.2) hK
+    fun K hK ↦ (K.val.isFaceOf.polytopeSet hY).combEquiv_prism_of_natCard_facets_lt
+      (K.val.finrank_vectorSpan_of_rank_eq_add_one (k := 3) K.property)
+      (hY.ncard_extremePoints_facet_le_six h4 h8 hnp K.property) hK
   by_contra he
   -- `Σ θ = 3 - e < 0`, so some facet `R` is a prism
   obtain ⟨R, hR⟩ : ∃ R : {K : Face (F : Set E) // K.rank = 4},
@@ -493,7 +493,8 @@ theorem CentralAt.facetSurplus_le_three_of_charge_eq_three {X : Set E} (hX : Pol
       omega
     · have : ¬ Nat.card {G : Face (K : Set E) // G.rank = 3} <
           (extremePoints ℝ (K : Set E)).ncard := fun hK ↦
-        hKR (Subtype.ext (PolytopeSet.eq_of_combEquiv_prism hY hs3 K.2 R.2 (hprism K hK) hRp))
+        hKR (Subtype.ext (PolytopeSet.eq_of_combEquiv_prism hY hs3 K.property R.property
+            (hprism K hK) hRp))
       omega
   have hsum := finsum_le_finsum (Set.toFinite _) (Set.toFinite _) hge
   rw [hθ, finsum_eq_single _ R fun K hK ↦ by simp [hK]] at hsum
@@ -513,7 +514,7 @@ theorem CentralAt.facetSurplus_le_three_of_charge_eq_three {X : Set E} (hX : Pol
       ∀ w ∈ extremePoints ℝ (R : Set E), IsEdge (F : Set E) x w := by
     intro x hx w hw
     have hxR : x ∉ (R : Set E) := fun h ↦
-      hx.2 ((Set.ext_iff.1 R.1.isFaceOf.extremePoints_eq x).2 ⟨h, hx.1⟩)
+      hx.2 ((Set.ext_iff.1 R.val.isFaceOf.extremePoints_eq x).2 ⟨h, hx.1⟩)
     have hp' := hpair p hp
     have hq' := hpair q hq
     have hxp : x ∈ extremePoints ℝ (p.1 : Set E) ∪ extremePoints ℝ (p.2 : Set E) := by
@@ -525,10 +526,10 @@ theorem CentralAt.facetSurplus_le_three_of_charge_eq_three {X : Set E} (hX : Pol
     have hp'' := PolytopeSet.isTetraPair_symm hp'
     have hq'' := PolytopeSet.isTetraPair_symm hq'
     rcases hxp with hxp | hxp <;> rcases hxq with hxq | hxq
-    · exact PolytopeSet.isEdge_of_isTetraPair hY R.2 hRp hp' hq' d1 hxp hxq hxR hw
-    · exact PolytopeSet.isEdge_of_isTetraPair hY R.2 hRp hp' hq'' d2 hxp hxq hxR hw
-    · exact PolytopeSet.isEdge_of_isTetraPair hY R.2 hRp hp'' hq' d3 hxp hxq hxR hw
-    · exact PolytopeSet.isEdge_of_isTetraPair hY R.2 hRp hp'' hq'' d4 hxp hxq hxR hw
+    · exact PolytopeSet.isEdge_of_isTetraPair hY R.property hRp hp' hq' d1 hxp hxq hxR hw
+    · exact PolytopeSet.isEdge_of_isTetraPair hY R.property hRp hp' hq'' d2 hxp hxq hxR hw
+    · exact PolytopeSet.isEdge_of_isTetraPair hY R.property hRp hp'' hq' d3 hxp hxq hxR hw
+    · exact PolytopeSet.isEdge_of_isTetraPair hY R.property hRp hp'' hq'' d4 hxp hxq hxR hw
   have := PolytopeSet.twentyone_le_natCard_edges hY h8 hRp hedge
   omega
 

@@ -93,19 +93,19 @@ theorem measurable_gammaPsiTaylor_omega {Ω : Type*} [MeasurableSpace Ω] {P : M
   unfold gammaPsiTaylor
   simpa using this
 
-private theorem kappa_pos3 (κ : Kappa) : 0 < κ.1 := κ.2.1
-private theorem kappa_lt3 (κ : Kappa) : κ.1 < 1 / 16 := κ.2.2
+private theorem kappa_pos3 (κ : Kappa) : 0 < κ.val := κ.property.1
+private theorem kappa_lt3 (κ : Kappa) : κ.val < 1 / 16 := κ.property.2
 
 /-- **`cPsi = -v₁ - ∑ gₖ rₖ` has the moment at the gap exponent `3/2 - κ + κBar`.** -/
 theorem gammaFull_cPsi_lintegral_le (N : ℕ) {ρ : ℝ × (Fin 3 → ℝ) → ℝ} (hρ : IsMollifier ρ)
-    {κ : Kappa} {κbar : ℝ} (hκb0 : 0 ≤ κbar) (hκb : κbar ≤ κ.1 / 2) {q : ℕ} (hq : 1 ≤ q) :
+    {κ : Kappa} {κbar : ℝ} (hκb0 : 0 ≤ κbar) (hκb : κbar ≤ κ.val / 2) {q : ℕ} (hq : 1 ≤ q) :
     ∃ C₀ : ℝ, 0 ≤ C₀ ∧ ∀ {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω}
       {W : (SpaceTime → ℝ) → Ω → ℝ} {ε : ℝ} {ξ : Ω → SpaceTime → ℝ}
       {C : RenormalisationConstants},
       IsWhiteNoise P W → ε ∈ Set.Ioc (0 : ℝ) 1 → IsRegularisedNoise P W ρ ε ξ →
       ∀ x y : ParabolicSpace,
         ∫⁻ ω, ‖(gammaFullParam N κ C (ξ ω) y x).cPsi‖ₑ ^ q ∂P ≤
-          ENNReal.ofReal (C₀ * parabolicSemigroup.scaleDist y x ^ (3 / 2 - κ.1 + κbar)) ^ q := by
+          ENNReal.ofReal (C₀ * parabolicSemigroup.scaleDist y x ^ (3 / 2 - κ.val + κbar)) ^ q := by
   have hk0 := kappa_pos3 κ
   have hk1 := kappa_lt3 κ
   obtain ⟨C1, hC1, h1⟩ := gammaPsiTaylor_gap_lintegral_le N hρ hκb0 hκb hq (κ := κ)
@@ -115,7 +115,7 @@ theorem gammaFull_cPsi_lintegral_le (N : ℕ) {ρ : ℝ × (Fin 3 → ℝ) → �
   have := hW.isProbabilityMeasure
   set d := parabolicSemigroup.scaleDist y x with hd
   have hd0 : 0 ≤ d := parabolicSemigroup.scaleDist_nonneg y x
-  have hdd : ∀ k : Fin 3, d * d ^ (1 / 2 - κ.1 + κbar) = d ^ (3 / 2 - κ.1 + κbar) := fun k => by
+  have hdd : ∀ k : Fin 3, d * d ^ (1 / 2 - κ.val + κbar) = d ^ (3 / 2 - κ.val + κbar) := fun k => by
     rcases hd0.eq_or_lt with h0 | h0
     · rw [← h0, zero_mul, Real.zero_rpow (by linarith)]
     · rw [← Real.rpow_one_add' hd0 (by linarith)]
@@ -132,15 +132,15 @@ theorem gammaFull_cPsi_lintegral_le (N : ℕ) {ρ : ℝ × (Fin 3 → ℝ) → �
     ring
   have hgk : ∀ k : Fin 3, ∫⁻ ω, ‖CanonicalData.relCoord y x k.succ *
       gammaGrad N ξ k (spaceTimeProj x) (spaceTimeProj y) ω‖ₑ ^ q ∂P ≤
-      ENNReal.ofReal (Cg * d ^ (3 / 2 - κ.1 + κbar)) ^ q := fun k => by
+      ENNReal.ofReal (Cg * d ^ (3 / 2 - κ.val + κbar)) ^ q := fun k => by
     refine le_ofReal_pow_mono (lintegral_enorm_pow_const_mul_le _ (hg hW hε hξ k x y)) ?_
     have hr := abs_relCoord_succ_le y x k
-    have hde : 0 ≤ d ^ (1 / 2 - κ.1 + κbar) := Real.rpow_nonneg hd0 _
-    calc |CanonicalData.relCoord y x k.succ| * (Cg * d ^ (1 / 2 - κ.1 + κbar))
-        ≤ d * (Cg * d ^ (1 / 2 - κ.1 + κbar)) :=
+    have hde : 0 ≤ d ^ (1 / 2 - κ.val + κbar) := Real.rpow_nonneg hd0 _
+    calc |CanonicalData.relCoord y x k.succ| * (Cg * d ^ (1 / 2 - κ.val + κbar))
+        ≤ d * (Cg * d ^ (1 / 2 - κ.val + κbar)) :=
           mul_le_mul_of_nonneg_right hr (mul_nonneg hCg hde)
-      _ = Cg * (d * d ^ (1 / 2 - κ.1 + κbar)) := by ring
-      _ = Cg * d ^ (3 / 2 - κ.1 + κbar) := by rw [hdd k]
+      _ = Cg * (d * d ^ (1 / 2 - κ.val + κbar)) := by ring
+      _ = Cg * d ^ (3 / 2 - κ.val + κbar) := by rw [hdd k]
   have hmk : ∀ k : Fin 3, Measurable fun ω => CanonicalData.relCoord y x k.succ *
       gammaGrad N ξ k (spaceTimeProj x) (spaceTimeProj y) ω := fun k =>
     (measurable_gammaGrad_omega N hξ k _ _).const_mul _
@@ -160,19 +160,19 @@ theorem gammaFull_cPsi_lintegral_le (N : ℕ) {ρ : ℝ × (Fin 3 → ℝ) → �
       (mul_nonneg hCg (Real.rpow_nonneg hd0 _))) (mul_nonneg hCg (Real.rpow_nonneg hd0 _)))
   simp_rw [e, eNorm_neg]
   refine le_ofReal_pow_mono hsum ?_
-  generalize d ^ (3 / 2 - κ.1 + κbar) = D
+  generalize d ^ (3 / 2 - κ.val + κbar) = D
   nlinarith [mul_nonneg hC1 (le_refl 0), hC1, hCg]
 
 /-- **`cPsiGrad k = g_k` has the moment at the gap exponent `1/2 - κ + κBar`.** -/
 theorem gammaFull_cPsiGrad_lintegral_le (N : ℕ) {ρ : ℝ × (Fin 3 → ℝ) → ℝ} (hρ : IsMollifier ρ)
-    {κ : Kappa} {κbar : ℝ} (hκb0 : 0 ≤ κbar) (hκb : κbar ≤ κ.1 / 2) {q : ℕ} (hq : 1 ≤ q) :
+    {κ : Kappa} {κbar : ℝ} (hκb0 : 0 ≤ κbar) (hκb : κbar ≤ κ.val / 2) {q : ℕ} (hq : 1 ≤ q) :
     ∃ C₀ : ℝ, 0 ≤ C₀ ∧ ∀ {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω}
       {W : (SpaceTime → ℝ) → Ω → ℝ} {ε : ℝ} {ξ : Ω → SpaceTime → ℝ}
       {C : RenormalisationConstants},
       IsWhiteNoise P W → ε ∈ Set.Ioc (0 : ℝ) 1 → IsRegularisedNoise P W ρ ε ξ →
       ∀ (k : Fin 3) (x y : ParabolicSpace),
         ∫⁻ ω, ‖(gammaFullParam N κ C (ξ ω) y x).cPsiGrad k‖ₑ ^ q ∂P ≤
-          ENNReal.ofReal (C₀ * parabolicSemigroup.scaleDist y x ^ (1 / 2 - κ.1 + κbar)) ^ q := by
+          ENNReal.ofReal (C₀ * parabolicSemigroup.scaleDist y x ^ (1 / 2 - κ.val + κbar)) ^ q := by
   obtain ⟨Cg, hCg, hg⟩ := gammaGrad_gap_lintegral_le N hρ hκb0 hκb hq (κ := κ)
   refine ⟨Cg, hCg, ?_⟩
   intro Ω _ P W ε ξ C hW hε hξ k x y
@@ -181,14 +181,14 @@ theorem gammaFull_cPsiGrad_lintegral_le (N : ℕ) {ρ : ℝ × (Fin 3 → ℝ) �
 
 /-- **`cPsiSq = v₂` has the moment at the gap exponent `1 - 2κ + κBar`.** -/
 theorem gammaFull_cPsiSq_lintegral_le (N : ℕ) {ρ : ℝ × (Fin 3 → ℝ) → ℝ} (hρ : IsMollifier ρ)
-    {κ : Kappa} {κbar : ℝ} (hκb0 : 0 ≤ κbar) (hκb : κbar ≤ κ.1 / 2) {q : ℕ} (hq : 1 ≤ q) :
+    {κ : Kappa} {κbar : ℝ} (hκb0 : 0 ≤ κbar) (hκb : κbar ≤ κ.val / 2) {q : ℕ} (hq : 1 ≤ q) :
     ∃ C₀ : ℝ, 0 ≤ C₀ ∧ ∀ {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω}
       {W : (SpaceTime → ℝ) → Ω → ℝ} {ε : ℝ} {ξ : Ω → SpaceTime → ℝ}
       {C : RenormalisationConstants},
       IsWhiteNoise P W → ε ∈ Set.Ioc (0 : ℝ) 1 → IsRegularisedNoise P W ρ ε ξ →
       (∀ ω, Statements.HasPhi43NoiseGrowth (ξ ω)) → ∀ x y : ParabolicSpace,
         ∫⁻ ω, ‖(gammaFullParam N κ C (ξ ω) y x).cPsiSq‖ₑ ^ q ∂P ≤
-          ENNReal.ofReal (C₀ * parabolicSemigroup.scaleDist y x ^ (1 - 2 * κ.1 + κbar)) ^ q := by
+          ENNReal.ofReal (C₀ * parabolicSemigroup.scaleDist y x ^ (1 - 2 * κ.val + κbar)) ^ q := by
   obtain ⟨Cs, hCs, hs⟩ := gammaWickSq_gap_lintegral_le N hρ hκb0 hκb hq (κ := κ)
   refine ⟨Cs, hCs, ?_⟩
   intro Ω _ P W ε ξ C hW hε hξ hgr x y

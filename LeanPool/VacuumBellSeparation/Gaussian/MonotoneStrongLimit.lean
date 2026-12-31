@@ -94,7 +94,7 @@ theorem cauchySeq_apply_of_antitone_nonneg (A : ℕ → E →L[ℂ] E)
     simpa [Real.dist_eq, abs_of_nonneg hq] using hh
   have hbound := norm_apply_sq_le_norm_mul_inner hD x
   have he : (inner ℂ x ((A N - A n) x)).re = q N - q n := by
-    simp [q]
+    simp [q, inner_sub_right]
   rw [he] at hbound
   have hsq : ‖(A N - A n) x‖ ^ 2 < ε ^ 2 := calc
     _ ≤ ‖A 0‖ * (q N - q n) :=

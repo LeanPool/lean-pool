@@ -56,7 +56,7 @@ theorem gram_det_orthogonal_block
       cases j with
       | inl j =>
         change b.repr (b (Sum.inl j)) (Sum.inl i) = (1 : Matrix α α ℝ) i j
-        simp [Finsupp.single_apply, Matrix.one_apply, eq_comm]
+        simp [Finsupp.single_apply, Matrix.one_apply]
       | inr j =>
         change b.repr (w j) (Sum.inl i) = C i j
         simp [w, C]
@@ -67,7 +67,7 @@ theorem gram_det_orthogonal_block
         simp
       | inr j =>
         change b.repr (w j) (Sum.inr i) = (1 : Matrix β β ℝ) i j
-        simp [w, hz, Finsupp.single_apply, Matrix.one_apply, eq_comm]
+        simp [w, hz, Finsupp.single_apply, Matrix.one_apply]
   have hdet : b.det g = 1 := by
     rw [b.det_apply, hM, Matrix.det_fromBlocks_zero₂₁]
     simp

@@ -45,7 +45,7 @@ theorem lineControl_some (M : CompleteDriver a b Q) (e : M.LegalEdge) :
 
 open Classical in
 theorem legal_target_destination (M : CompleteDriver a b Q) (e : M.LegalEdge) :
-    M.target e.1.1 e.1.2 = some (M.edgeDestination e) := by
+    M.target e.val.1 e.val.2 = some (M.edgeDestination e) := by
   rcases e with ⟨⟨p,c⟩,hc⟩
   cases h : M.table p with
   | inl f =>
@@ -128,7 +128,7 @@ theorem line_target_illegal (M : CompleteDriver a b Q)
 open Classical in
 theorem line_target_edge_iff (M : CompleteDriver a b Q)
     (o : Option M.LegalEdge) (c : Fin a ⊕ Fin b) (e : M.LegalEdge) :
-    M.line.target o c = some (some e) ↔ (M.lineControl o,c) = e.1 := by
+    M.line.target o c = some (some e) ↔ (M.lineControl o,c) = e.val := by
   classical
   by_cases hc : M.allowed (M.lineControl o) c
   · rw [M.line_target_legal o c hc]
@@ -176,12 +176,12 @@ open Classical in
 /-- Lemma 6: adjacency to a legal edge is determined by its source. -/
 theorem line_adj_edge_iff (M : CompleteDriver a b Q)
     (o : Option M.LegalEdge) (e : M.LegalEdge) :
-    M.line.Adj o (some e) ↔ M.lineControl o = e.1.1 := by
+    M.line.Adj o (some e) ↔ M.lineControl o = e.val.1 := by
   constructor
   · rintro ⟨c,hc⟩
     exact congrArg Prod.fst ((M.line_target_edge_iff o c e).mp hc)
   · intro h
-    exact ⟨e.1.2, (M.line_target_edge_iff o e.1.2 e).mpr (Prod.ext h rfl)⟩
+    exact ⟨e.val.2, (M.line_target_edge_iff o e.val.2 e).mpr (Prod.ext h rfl)⟩
 
 open Classical in
 /-- The initial line state has no incoming edges (Lemma 6). -/
@@ -245,7 +245,7 @@ open Classical in
 theorem line_kernel_edge (M : CompleteDriver a b Q)
     (o : Option M.LegalEdge) (e : M.LegalEdge) :
     M.line.kernel o (some e) =
-      if M.lineControl o = e.1.1 then (M.degree e.1.1 : ℝ)⁻¹ else 0 := by
+      if M.lineControl o = e.val.1 then (M.degree e.val.1 : ℝ)⁻¹ else 0 := by
   classical
   rcases e with ⟨⟨p,c⟩,hc⟩
   rw [M.line.kernel_letter_sum, M.line_degree]
@@ -398,7 +398,7 @@ open Classical in
 theorem line_stationary_edge (M : CompleteDriver a b Q)
     [Fintype M.LegalEdge] (w : Option M.LegalEdge → ℝ)
     (hw : w ᵥ* M.line.kernel = w) (e : M.LegalEdge) :
-    w (some e) = M.linePush w e.1.1 / (M.degree e.1.1 : ℝ) := by
+    w (some e) = M.linePush w e.val.1 / (M.degree e.val.1 : ℝ) := by
   classical
   calc
     _ = ∑ o, w o * M.line.kernel o (some e) := (congrFun hw (some e)).symm
@@ -407,22 +407,22 @@ theorem line_stationary_edge (M : CompleteDriver a b Q)
       apply Finset.sum_congr rfl
       intro o _
       rw [M.line_kernel_edge]
-      by_cases h : M.lineControl o = e.1.1 <;> simp [h]
+      by_cases h : M.lineControl o = e.val.1 <;> simp [h]
 
 open Classical in
 theorem edge_in_line_class (M : CompleteDriver a b Q)
     [Finite M.LegalEdge] (C : Set Q) (hC : M.ClosedClass C)
-    (e : M.LegalEdge) (he : e.1.1 ∈ C) :
+    (e : M.LegalEdge) (he : e.val.1 ∈ C) :
     ∃ D, M.line.ClosedClass D ∧ some e ∈ D := by
   let := Fintype.ofFinite M.LegalEdge
   obtain ⟨D,hD,r,hr,hpath⟩ := M.line.exists_reachable_closedClass (some e)
   have hd : M.lineControl (some e) ∈ C :=
-    hC.2.2 _ he _ ⟨e.1.2,M.legal_target_destination e⟩
+    hC.2.2 _ he _ ⟨e.val.2,M.legal_target_destination e⟩
   have hrC := M.closedClass_reaches_mem hC hd (M.line_reaches_project hpath)
   have hproj := M.line_project_closed D hD
   have heq : M.lineControl '' D = C :=
     M.closedClass_eq_of_mem hproj hC ⟨r,hr,rfl⟩ hrC
-  have he' : e.1.1 ∈ M.lineControl '' D := by rw [heq]; exact he
+  have he' : e.val.1 ∈ M.lineControl '' D := by rw [heq]; exact he
   obtain ⟨o,ho,hs⟩ := he'
   exact ⟨D,hD,hD.2.2 o ho (some e) ((M.line_adj_edge_iff o e).mpr hs)⟩
 
@@ -437,7 +437,7 @@ def positiveAlphabetLineWeightStatement : Prop := by
     ∀ π : Fin q → ℝ, ∀ le : Option M.LegalEdge → ℝ,
       M.ComponentWeight π → M.line.ComponentWeight le →
       le none = 0 ∧ ∀ e : M.LegalEdge,
-        le (some e) = π e.1.1 / (M.degree e.1.1 : ℝ)
+        le (some e) = π e.val.1 / (M.degree e.val.1 : ℝ)
 
 open Classical in
 /-- Lemma 6: stationary component weight of a legal edge. -/
@@ -448,7 +448,7 @@ theorem positiveAlphabetLineWeight_holds : positiveAlphabetLineWeightStatement :
   change ∀ (π : Fin q → ℝ) (le : Option M.LegalEdge → ℝ),
     M.ComponentWeight π → M.line.ComponentWeight le →
     le none = 0 ∧ ∀ e : M.LegalEdge,
-      le (some e) = π e.1.1 / (M.degree e.1.1 : ℝ)
+      le (some e) = π e.val.1 / (M.degree e.val.1 : ℝ)
   intro π le hπ hle
   constructor
   · apply hle.2
@@ -471,7 +471,7 @@ theorem positiveAlphabetLineWeight_holds : positiveAlphabetLineWeightStatement :
       have hC : M.ClosedClass C := M.line_project_closed D hD
       have hpush : M.ComponentLaw C (M.linePush w) := M.line_push_law D w hw
       have hstation := M.line_stationary_edge w hw.1.2 e
-      have hs : e.1.1 ∈ C := by
+      have hs : e.val.1 ∈ C := by
         by_contra hn
         have hp := hw.2.1 (some e) heD
         rw [hstation, hpush.2.2 _ hn, zero_div] at hp
@@ -480,9 +480,9 @@ theorem positiveAlphabetLineWeight_holds : positiveAlphabetLineWeightStatement :
         (M.linePush w) (fun p => if p ∈ C then π p else 0) hpush (hπ.1 C hC)
       rw [huniq] at hstation
       change (if some e ∈ D then le (some e) else 0) =
-        (if e.1.1 ∈ C then π e.1.1 else 0) / (M.degree e.1.1 : ℝ) at hstation
+        (if e.val.1 ∈ C then π e.val.1 else 0) / (M.degree e.val.1 : ℝ) at hstation
       rwa [ite_eq_left heD, ite_eq_left hs] at hstation
-    · have hn : ¬ ∃ C, M.ClosedClass C ∧ e.1.1 ∈ C := by
+    · have hn : ¬ ∃ C, M.ClosedClass C ∧ e.val.1 ∈ C := by
         rintro ⟨C,hC,hsrc⟩
         exact he (M.edge_in_line_class C hC e hsrc)
       rw [hle.2 _ he, hπ.2 _ hn, zero_div]

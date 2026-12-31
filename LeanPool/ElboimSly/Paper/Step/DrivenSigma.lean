@@ -96,7 +96,7 @@ theorem drivenSigma_succ_eq_iInf (hb : 0 < b) (hx : IsRegPath x) (n : ℕ) :
     have hT : drivenTreg b (drivenPieces b x n) ≤ (((k - m : ℕ) : ℝ≥0) * b : ℝ≥0) := by
       unfold drivenTreg pathTreg
       exact iInf_le (fun j : {j : ℕ // 1 ≤ j ∧ drivenWalk b (drivenPieces b x n)
-        ((j : ℝ≥0) * b) = 0} => (((j.1 : ℝ≥0) * b : ℝ≥0) : ℝ≥0∞))
+        ((j : ℝ≥0) * b) = 0} => (((j.val : ℝ≥0) * b : ℝ≥0) : ℝ≥0∞))
         ⟨k - m, by omega, hw⟩
     have : drivenSigma b x (n + 1) ≤ (((k : ℝ≥0) * b : ℝ≥0) : ℝ≥0∞) := by
       rw [drivenSigma_succ, hm]

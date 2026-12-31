@@ -203,8 +203,8 @@ theorem not_normalSpace : ¬ NormalSpace Carrier := by
     exact ⟨y, hEU hyE, hy, hyF⟩
   let A : Set Carrier := Subtype.val ⁻¹' closure C
   let B : Set Carrier := Subtype.val ⁻¹' F
-  have hA : IsClosed A := isClosed_closure.preimage continuous_subtype_val
-  have hB : IsClosed B := (isClosed_setOf_map_eq _ _).preimage continuous_subtype_val
+  have hA : IsClosed A := isClosed_closure.preimage continuous_subtypeVal
+  have hB : IsClosed B := (isClosed_setOf_map_eq _ _).preimage continuous_subtypeVal
   have hAB : Disjoint A B := disjoint_left.mpr fun x hxA hxB ↦
     hqX (injOn_map_closure_range hc hxA hqC hxB ▸ x.property)
   obtain ⟨f, hf0, hf1, hf01⟩ := exists_continuous_zero_one_of_isClosed hA hB hAB

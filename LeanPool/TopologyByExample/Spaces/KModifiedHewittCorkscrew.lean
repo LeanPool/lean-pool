@@ -456,7 +456,7 @@ noncomputable def complOriginHomeomorph :
   invFun y := ⟨⟨y.val⟩, fun h ↦ y.property (congrArg Space.toBase h)⟩
   left_inv _ := rfl
   right_inv _ := rfl
-  continuous_toFun := (continuous_toBase.comp continuous_subtype_val).subtype_mk _
+  continuous_toFun := (continuous_toBase.comp continuous_subtypeVal).subtype_mk _
   continuous_invFun := by
     refine continuous_induced_rng.mpr (continuous_def.mpr fun U hU ↦ ?_)
     obtain ⟨V, W, hV, hW, hUeq⟩ := isOpen_iff.mp hU
@@ -502,8 +502,8 @@ private theorem joinedIn_ball_sdiff_seq {r : ℝ} (hr0 : 0 < r) (hr1 : r < 1)
     have hcont : Continuous (fun t : unitInterval ↦ Niemytzki.ofPlane (γfun t)) := by
       refine continuous_iff_continuousAt.mpr fun t ↦ ?_
       have hγ : Continuous γfun :=
-        ((continuous_const.sub continuous_subtype_val).smul continuous_const).add
-          (continuous_subtype_val.smul continuous_const)
+        ((continuous_const.sub continuous_subtypeVal).smul continuous_const).add
+          (continuous_subtypeVal.smul continuous_const)
       exact (Niemytzki.continuousAt_ofPlane (hpos_t t)).comp hγ.continuousAt
     refine ⟨{
       toFun := fun t ↦ Niemytzki.ofPlane (γfun t)
@@ -774,7 +774,7 @@ private theorem exists_pathConnected_nhds_origin {O : Set Space} (hO : IsOpen O)
       { toFun := fun s ↦ γ ⟨s.val * t.val, mul_nonneg s.property.1 t.property.1,
           (mul_le_of_le_one_left t.property.1 s.property.2).trans t.property.2⟩
         continuous_toFun := γ.continuous.comp
-          ((continuous_subtype_val.mul continuous_const).subtype_mk _)
+          ((continuous_subtypeVal.mul continuous_const).subtype_mk _)
         source' := by simp
         target' := by simp }
     exact ⟨γt, fun s ↦ hγ _⟩
@@ -794,13 +794,13 @@ theorem locallyPathConnectedSpace : LocallyPathConnectedSpace Space := by
       complOriginHomeomorph.symm.locallyPathConnectedSpace
     let x' : {z : Space // z ≠ origin} := ⟨x, hx0⟩
     have hO' : Subtype.val ⁻¹' O ∈ 𝓝 x' :=
-      (hO.preimage continuous_subtype_val).mem_nhds hxO
+      (hO.preimage continuous_subtypeVal).mem_nhds hxO
     obtain ⟨V, ⟨hVnhds, hVpc⟩, hVO⟩ :=
       (LocallyPathConnectedSpace.path_connected_basis x').mem_iff.mp hO'
     have hval_open : IsOpenEmbedding (Subtype.val : {z : Space // z ≠ origin} → Space) :=
       isOpen_compl_singleton.isOpenEmbedding_subtypeVal
     refine ⟨Subtype.val '' V, hval_open.isOpenMap.image_mem_nhds hVnhds,
-      hVpc.image continuous_subtype_val, ?_⟩
+      hVpc.image continuous_subtypeVal, ?_⟩
     rintro _ ⟨z, hz, rfl⟩
     exact hOU (hVO hz)
   · push Not at hx0

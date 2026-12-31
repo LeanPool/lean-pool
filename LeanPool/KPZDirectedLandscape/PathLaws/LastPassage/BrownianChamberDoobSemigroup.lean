@@ -26,8 +26,8 @@ kernel, by `brownianChamberDoobKernel_map_eq_killed_tilt` and
 theorem brownianChamberDoobKernel_map_eq_standard_killed_tilt {n : ℕ}
     (t : ℝ≥0) (ht : 0 < t) (x : BrownianChamber n) :
     (brownianChamberDoobKernel t x).map (Subtype.val : BrownianChamber n → (Fin n → ℝ)) =
-      (brownianChamberKernel n t x.1).withDensity (fun y => ENNReal.ofReal
-        ((Matrix.vandermonde y).det / (Matrix.vandermonde x.1).det)) := by
+      (brownianChamberKernel n t x.val).withDensity (fun y => ENNReal.ofReal
+        ((Matrix.vandermonde y).det / (Matrix.vandermonde x.val).det)) := by
   -- Specialize the endpoint tilt to the same standard Wiener law as the killed kernel.
   rw [brownianChamberDoobKernel_map_eq_killed_tilt
     (fun _ => DL.standardWienerPathLaw) (fun _ => DL.standardWienerPathLaw_isBrownian)
@@ -47,17 +47,17 @@ theorem brownianChamberKernel_ae_strictMono {n : ℕ} (t : ℝ≥0) (x : Fin n �
   rw [ae_map_iff he.aemeasurable (measurableSet_brownian_chamber n)]
   filter_upwards [ae_restrict_mem (measurableSet_ordered_paths (n := n) (a := 0) (b := t))] with X
     hX
-  exact hX ⟨t, t.2, le_rfl⟩
+  exact hX ⟨t, t.val_nonneg, le_rfl⟩
 
 /-- The Vandermonde weights in `brownianChamberDoobKernel_map_eq_standard_killed_tilt`
 cancel at a chamber intermediate point. -/
 theorem brownianChamber_vandermonde_ratio_mul {n : ℕ} (x y z : BrownianChamber n) :
-    ENNReal.ofReal ((Matrix.vandermonde y.1).det / (Matrix.vandermonde x.1).det) *
-      ENNReal.ofReal ((Matrix.vandermonde z.1).det / (Matrix.vandermonde y.1).det) =
-    ENNReal.ofReal ((Matrix.vandermonde z.1).det / (Matrix.vandermonde x.1).det) := by
+    ENNReal.ofReal ((Matrix.vandermonde y.val).det / (Matrix.vandermonde x.val).det) *
+      ENNReal.ofReal ((Matrix.vandermonde z.val).det / (Matrix.vandermonde y.val).det) =
+    ENNReal.ofReal ((Matrix.vandermonde z.val).det / (Matrix.vandermonde x.val).det) := by
   -- Cancel the strictly positive middle Vandermonde in the real ratios.
-  have hx := vandermonde_det_pos_of_strictMono x.1 x.2
-  have hy := vandermonde_det_pos_of_strictMono y.1 y.2
+  have hx := vandermonde_det_pos_of_strictMono x.val x.property
+  have hy := vandermonde_det_pos_of_strictMono y.val y.property
   rw [← ENNReal.ofReal_mul (div_nonneg hy.le hx.le)]
   congr 1
   field_simp
@@ -91,12 +91,12 @@ private theorem measurable_vandermonde_ratio {n : ℕ} :
 `brownianChamberDoobKernel_map_eq_standard_killed_tilt`. -/
 theorem brownianChamberDoobKernel_lintegral {n : ℕ} (t : ℝ≥0) (ht : 0 < t)
     (x : BrownianChamber n) (f : (Fin n → ℝ) → ℝ≥0∞) (hf : Measurable f) :
-    ∫⁻ y, f y.1 ∂brownianChamberDoobKernel t x =
+    ∫⁻ y, f y.val ∂brownianChamberDoobKernel t x =
       ∫⁻ y, ENNReal.ofReal ((Matrix.vandermonde y).det /
-        (Matrix.vandermonde x.1).det) * f y ∂brownianChamberKernel n t x.1 := by
+        (Matrix.vandermonde x.val).det) * f y ∂brownianChamberKernel n t x.val := by
   -- Push forward along the chamber embedding and apply the endpoint tilt.
   have hv : Measurable (fun y : Fin n → ℝ => ENNReal.ofReal
-      ((Matrix.vandermonde y).det / (Matrix.vandermonde x.1).det)) := by
+      ((Matrix.vandermonde y).det / (Matrix.vandermonde x.val).det)) := by
     apply Measurable.ennreal_ofReal
     apply Measurable.div_const
     apply Continuous.measurable
@@ -105,7 +105,7 @@ theorem brownianChamberDoobKernel_lintegral {n : ℕ} (t : ℝ≥0) (ht : 0 < t)
     apply continuous_pi; intro j
     change Continuous (fun y : Fin n → ℝ => y i ^ (j : ℕ))
     fun_prop
-  rw [← lintegral_map hf measurable_subtype_coe,
+  rw [← lintegral_map hf measurable_subtypeVal,
     brownianChamberDoobKernel_map_eq_standard_killed_tilt t ht x,
     lintegral_withDensity_eq_lintegral_mul _ hv hf]
   rfl
@@ -117,8 +117,8 @@ nonnegative integrals as the transition at the sum, by
 theorem brownianChamberDoobKernel_lintegral_comp {n : ℕ} (s q : ℝ≥0)
     (hs : 0 < s) (hq : 0 < q) (x : BrownianChamber n)
     (f : (Fin n → ℝ) → ℝ≥0∞) (hf : Measurable f) :
-    ∫⁻ z, f z.1 ∂((brownianChamberDoobKernel q) ∘ₖ (brownianChamberDoobKernel s)) x =
-      ∫⁻ z, f z.1 ∂brownianChamberDoobKernel (s + q) x := by
+    ∫⁻ z, f z.val ∂((brownianChamberDoobKernel q) ∘ₖ (brownianChamberDoobKernel s)) x =
+      ∫⁻ z, f z.val ∂brownianChamberDoobKernel (s + q) x := by
   -- Subprobability gives the finite kernel needed for measurable integration.
   let : IsFiniteKernel (brownianChamberKernel n q) :=
     ⟨⟨1, ENNReal.one_lt_top, brownianChamberKernel_subprobability n q⟩⟩
@@ -130,26 +130,28 @@ theorem brownianChamberDoobKernel_lintegral_comp {n : ℕ} (s q : ℝ≥0)
   have hG : Measurable G := by
     apply Measurable.lintegral_kernel_prod_right
     exact hR.mul (hf.comp measurable_snd)
-  have hRx : Measurable (fun z => R x.1 z) := by
-    exact hR.comp ((measurable_const : Measurable (fun _ : Fin n → ℝ => x.1)).prodMk measurable_id)
+  have hRx : Measurable (fun z => R x.val z) := by
+    exact hR.comp ((measurable_const : Measurable (fun _ : Fin n →
+        ℝ => x.val)).prodMk measurable_id)
   have hinner (y : BrownianChamber n) :
-      ∫⁻ z, f z.1 ∂brownianChamberDoobKernel q y = G y.1 :=
+      ∫⁻ z, f z.val ∂brownianChamberDoobKernel q y = G y.val :=
     brownianChamberDoobKernel_lintegral q hq y f hf
   -- Expand each Doob transition and transfer the outer integral to the killed law.
   calc
-    ∫⁻ z, f z.1 ∂((brownianChamberDoobKernel q) ∘ₖ (brownianChamberDoobKernel s)) x =
-        ∫⁻ y, G y.1 ∂brownianChamberDoobKernel s x := by
-          rw [Kernel.lintegral_comp _ _ _ (show Measurable (fun z : BrownianChamber n => f z.1) from
-            hf.comp measurable_subtype_coe)]
+    ∫⁻ z, f z.val ∂((brownianChamberDoobKernel q) ∘ₖ (brownianChamberDoobKernel s)) x =
+        ∫⁻ y, G y.val ∂brownianChamberDoobKernel s x := by
+          rw [Kernel.lintegral_comp _ _ _ (show Measurable (fun z : BrownianChamber n => f z.val)
+              from
+            hf.comp measurable_subtypeVal)]
           exact lintegral_congr fun y => hinner y
-    _ = ∫⁻ y, R x.1 y * G y ∂brownianChamberKernel n s x.1 :=
+    _ = ∫⁻ y, R x.val y * G y ∂brownianChamberKernel n s x.val :=
         brownianChamberDoobKernel_lintegral s hs x G hG
-    _ = ∫⁻ y, ∫⁻ z, R x.1 z * f z ∂brownianChamberKernel n q y
-        ∂brownianChamberKernel n s x.1 := by
+    _ = ∫⁻ y, ∫⁻ z, R x.val z * f z ∂brownianChamberKernel n q y
+        ∂brownianChamberKernel n s x.val := by
           -- Survival places both endpoints in the chamber, where the weights cancel.
           apply lintegral_congr_ae
-          filter_upwards [brownianChamberKernel_ae_strictMono s x.1] with y hy
-          rw [show R x.1 y * G y = ∫⁻ z, R x.1 y * (R y z * f z)
+          filter_upwards [brownianChamberKernel_ae_strictMono s x.val] with y hy
+          rw [show R x.val y * G y = ∫⁻ z, R x.val y * (R y z * f z)
               ∂brownianChamberKernel n q y by
                 exact (lintegral_const_mul _ ((hR.comp
                   ((measurable_const : Measurable (fun _ : Fin n → ℝ => y)).prodMk
@@ -160,11 +162,11 @@ theorem brownianChamberDoobKernel_lintegral_comp {n : ℕ} (s q : ℝ≥0)
           rw [← mul_assoc]
           congr 1
           exact brownianChamber_vandermonde_ratio_mul x ⟨y, hy⟩ ⟨z, hz⟩
-    _ = ∫⁻ z, R x.1 z * f z ∂brownianChamberKernel n (s + q) x.1 := by
+    _ = ∫⁻ z, R x.val z * f z ∂brownianChamberKernel n (s + q) x.val := by
           -- Reassemble the killed iterated integral with its semigroup law.
           rw [brownianChamberKernel_semigroup, Kernel.lintegral_comp _ _ _ (show Measurable (fun z
-            => R x.1 z * f z) from hRx.mul hf)]
-    _ = ∫⁻ z, f z.1 ∂brownianChamberDoobKernel (s + q) x :=
+            => R x.val z * f z) from hRx.mul hf)]
+    _ = ∫⁻ z, f z.val ∂brownianChamberDoobKernel (s + q) x :=
         (brownianChamberDoobKernel_lintegral (s + q) (add_pos hs hq) x f hf).symm
 
 
@@ -182,21 +184,21 @@ theorem brownianChamberDoobKernel_semigroup (n : ℕ) (s q : ℝ≥0) :
     simpa only [add_zero] using (brownianChamberDoobKernel_comp_zero (n := n) s).2.symm
   -- At positive times, ambient test integrals identify the subtype laws.
   ext x : 1
-  apply (MeasurableEmbedding.subtype_coe (measurableSet_brownian_chamber n)).map_injective
+  apply (MeasurableEmbedding.subtypeVal (measurableSet_brownian_chamber n)).map_injective
   ext A hA
   let f : (Fin n → ℝ) → ℝ≥0∞ := A.indicator 1
   have hf : Measurable f := measurable_const.indicator hA
   calc
     (brownianChamberDoobKernel (s + q) x).map Subtype.val A =
-        ∫⁻ z, f z.1 ∂brownianChamberDoobKernel (s + q) x := by
-          rw [← lintegral_map hf measurable_subtype_coe]
+        ∫⁻ z, f z.val ∂brownianChamberDoobKernel (s + q) x := by
+          rw [← lintegral_map hf measurable_subtypeVal]
           exact (lintegral_indicator_one hA).symm
-    _ = ∫⁻ z, f z.1 ∂((brownianChamberDoobKernel q) ∘ₖ (brownianChamberDoobKernel s)) x :=
+    _ = ∫⁻ z, f z.val ∂((brownianChamberDoobKernel q) ∘ₖ (brownianChamberDoobKernel s)) x :=
         (brownianChamberDoobKernel_lintegral_comp s q (pos_iff_ne_zero.mpr hs)
           (pos_iff_ne_zero.mpr hq) x f hf).symm
     _ = (((brownianChamberDoobKernel q) ∘ₖ (brownianChamberDoobKernel s)) x).map
         Subtype.val A := by
-          rw [← lintegral_map hf measurable_subtype_coe]
+          rw [← lintegral_map hf measurable_subtypeVal]
           exact lintegral_indicator_one hA
 
 end PathLaws

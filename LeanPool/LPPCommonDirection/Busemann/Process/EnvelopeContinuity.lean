@@ -55,24 +55,24 @@ specified signed pair, and allows arbitrary changes of approach side. -/
 theorem signed_envelopes_tendsto
     (g : Quadrant → ℝ) (D : ℕ → SupportTilt g)
     (happrox : ∀ h : SupportTilt g, ∃ a b : ℕ → ℕ,
-      StrictMono (fun n => (D (a n)).1.1) ∧
-      StrictAnti (fun n => (D (b n)).1.1) ∧
-      (∀ n, (D (a n)).1.1 < h.1.1 ∧ h.1.1 < (D (b n)).1.1) ∧
-      Tendsto (fun n => (D (a n)).1) atTop (𝓝 h.1) ∧
-      Tendsto (fun n => (D (b n)).1) atTop (𝓝 h.1)) :
+      StrictMono (fun n => (D (a n)).val.1) ∧
+      StrictAnti (fun n => (D (b n)).val.1) ∧
+      (∀ n, (D (a n)).val.1 < h.val.1 ∧ h.val.1 < (D (b n)).val.1) ∧
+      Tendsto (fun n => (D (a n)).val) atTop (𝓝 h.val) ∧
+      Tendsto (fun n => (D (b n)).val) atTop (𝓝 h.val)) :
     let X : ℕ → Lattice → Fin 2 → ProcessSample → ℝ :=
       fun j x i s => s.2 j x i
     let Q : Set ProcessSample := {s | ∀ j k x,
-      (D j).1.1 ≤ (D k).1.1 →
+      (D j).val.1 ≤ (D k).val.1 →
         X k x 0 s ≤ X j x 0 s ∧ X j x 1 s ≤ X k x 1 s}
     let Eminus : SupportTilt g → Lattice → Fin 2 → ProcessSample → EReal :=
       fun h x i s => if i = 0 then
-        ⨅ j, if (D j).1.1 < h.1.1 then (X j x i s : EReal) else ⊤
-      else ⨆ j, if (D j).1.1 < h.1.1 then (X j x i s : EReal) else ⊥
+        ⨅ j, if (D j).val.1 < h.val.1 then (X j x i s : EReal) else ⊤
+      else ⨆ j, if (D j).val.1 < h.val.1 then (X j x i s : EReal) else ⊥
     let Eplus : SupportTilt g → Lattice → Fin 2 → ProcessSample → EReal :=
       fun h x i s => if i = 0 then
-        ⨆ j, if h.1.1 < (D j).1.1 then (X j x i s : EReal) else ⊥
-      else ⨅ j, if h.1.1 < (D j).1.1 then (X j x i s : EReal) else ⊤
+        ⨆ j, if h.val.1 < (D j).val.1 then (X j x i s : EReal) else ⊥
+      else ⨅ j, if h.val.1 < (D j).val.1 then (X j x i s : EReal) else ⊤
     let eMinus := fun h x i s => (Eminus h x i s).toReal
     let ePlus := fun h x i s => (Eplus h x i s).toReal
     let S : (ℤ → ℝ) → ℤ → ℤ → ℝ := fun f a b =>
@@ -88,12 +88,12 @@ theorem signed_envelopes_tendsto
           S (fun k => ePlus h (y.1, k) 1 s) x.2 y.2
     (∀ s ∈ Q, ∀ h : SupportTilt g, ∀ x y : Lattice,
       ∀ hs : ℕ → SupportTilt g,
-        (∀ n, (hs n).1.1 < h.1.1) → Tendsto hs atTop (𝓝 h) →
+        (∀ n, (hs n).val.1 < h.val.1) → Tendsto hs atTop (𝓝 h) →
           Tendsto (fun n => Rminus (hs n) x y s) atTop (𝓝 (Rminus h x y s)) ∧
           Tendsto (fun n => Rplus (hs n) x y s) atTop (𝓝 (Rminus h x y s))) ∧
     (∀ s ∈ Q, ∀ h : SupportTilt g, ∀ x y : Lattice,
       ∀ hs : ℕ → SupportTilt g,
-        (∀ n, h.1.1 < (hs n).1.1) → Tendsto hs atTop (𝓝 h) →
+        (∀ n, h.val.1 < (hs n).val.1) → Tendsto hs atTop (𝓝 h) →
           Tendsto (fun n => Rminus (hs n) x y s) atTop (𝓝 (Rplus h x y s)) ∧
           Tendsto (fun n => Rplus (hs n) x y s) atTop (𝓝 (Rplus h x y s))) ∧
     (∀ s ∈ Q, ∀ h : SupportTilt g, ∀ x y : Lattice,
@@ -105,16 +105,16 @@ theorem signed_envelopes_tendsto
   let X : ℕ → Lattice → Fin 2 → ProcessSample → ℝ :=
     fun j x i s => s.2 j x i
   let Q : Set ProcessSample := {s | ∀ j k x,
-    (D j).1.1 ≤ (D k).1.1 →
+    (D j).val.1 ≤ (D k).val.1 →
       X k x 0 s ≤ X j x 0 s ∧ X j x 1 s ≤ X k x 1 s}
   let Eminus : SupportTilt g → Lattice → Fin 2 → ProcessSample → EReal :=
     fun h x i s => if i = 0 then
-      ⨅ j, if (D j).1.1 < h.1.1 then (X j x i s : EReal) else ⊤
-    else ⨆ j, if (D j).1.1 < h.1.1 then (X j x i s : EReal) else ⊥
+      ⨅ j, if (D j).val.1 < h.val.1 then (X j x i s : EReal) else ⊤
+    else ⨆ j, if (D j).val.1 < h.val.1 then (X j x i s : EReal) else ⊥
   let Eplus : SupportTilt g → Lattice → Fin 2 → ProcessSample → EReal :=
     fun h x i s => if i = 0 then
-      ⨆ j, if h.1.1 < (D j).1.1 then (X j x i s : EReal) else ⊥
-    else ⨅ j, if h.1.1 < (D j).1.1 then (X j x i s : EReal) else ⊤
+      ⨆ j, if h.val.1 < (D j).val.1 then (X j x i s : EReal) else ⊥
+    else ⨅ j, if h.val.1 < (D j).val.1 then (X j x i s : EReal) else ⊤
   let eMinus := fun h x i s => (Eminus h x i s).toReal
   let ePlus := fun h x i s => (Eplus h x i s).toReal
   let S : (ℤ → ℝ) → ℤ → ℤ → ℝ := fun f a b =>
@@ -131,12 +131,12 @@ theorem signed_envelopes_tendsto
   change
     (∀ s ∈ Q, ∀ h : SupportTilt g, ∀ x y : Lattice,
       ∀ hs : ℕ → SupportTilt g,
-        (∀ n, (hs n).1.1 < h.1.1) → Tendsto hs atTop (𝓝 h) →
+        (∀ n, (hs n).val.1 < h.val.1) → Tendsto hs atTop (𝓝 h) →
           Tendsto (fun n => Rminus (hs n) x y s) atTop (𝓝 (Rminus h x y s)) ∧
           Tendsto (fun n => Rplus (hs n) x y s) atTop (𝓝 (Rminus h x y s))) ∧
     (∀ s ∈ Q, ∀ h : SupportTilt g, ∀ x y : Lattice,
       ∀ hs : ℕ → SupportTilt g,
-        (∀ n, h.1.1 < (hs n).1.1) → Tendsto hs atTop (𝓝 h) →
+        (∀ n, h.val.1 < (hs n).val.1) → Tendsto hs atTop (𝓝 h) →
           Tendsto (fun n => Rminus (hs n) x y s) atTop (𝓝 (Rplus h x y s)) ∧
           Tendsto (fun n => Rplus (hs n) x y s) atTop (𝓝 (Rplus h x y s))) ∧
     (∀ s ∈ Q, ∀ h : SupportTilt g, ∀ x y : Lattice,
@@ -147,7 +147,7 @@ theorem signed_envelopes_tendsto
   obtain ⟨hUnitLower, hUnitUpper⟩ := unit_envelopes_tendsto_of_one_sided g D happrox
   have hLower : ∀ s ∈ Q, ∀ h : SupportTilt g, ∀ x y : Lattice,
       ∀ hs : ℕ → SupportTilt g,
-        (∀ n, (hs n).1.1 < h.1.1) → Tendsto hs atTop (𝓝 h) →
+        (∀ n, (hs n).val.1 < h.val.1) → Tendsto hs atTop (𝓝 h) →
           Tendsto (fun n => Rminus (hs n) x y s) atTop (𝓝 (Rminus h x y s)) ∧
           Tendsto (fun n => Rplus (hs n) x y s) atTop (𝓝 (Rminus h x y s)) := by
     intro s hs h x y v hv hlim
@@ -158,7 +158,7 @@ theorem signed_envelopes_tendsto
         (fun z i => eMinus h z i s) (fun z i => (hu z i).2) x y⟩
   have hUpper : ∀ s ∈ Q, ∀ h : SupportTilt g, ∀ x y : Lattice,
       ∀ hs : ℕ → SupportTilt g,
-        (∀ n, h.1.1 < (hs n).1.1) → Tendsto hs atTop (𝓝 h) →
+        (∀ n, h.val.1 < (hs n).val.1) → Tendsto hs atTop (𝓝 h) →
           Tendsto (fun n => Rminus (hs n) x y s) atTop (𝓝 (Rplus h x y s)) ∧
           Tendsto (fun n => Rplus (hs n) x y s) atTop (𝓝 (Rplus h x y s)) := by
     intro s hs h x y v hv hlim
@@ -170,7 +170,7 @@ theorem signed_envelopes_tendsto
   refine ⟨hLower, hUpper, ?_⟩
   intro s hs h x y hpair v hlim
   -- Equal first coordinates give the same literal guards, even for distinct tilts.
-  have hSame (w : SupportTilt g) (hw : w.1.1 = h.1.1) :
+  have hSame (w : SupportTilt g) (hw : w.val.1 = h.val.1) :
       Rminus w x y s = Rminus h x y s ∧ Rplus w x y s = Rplus h x y s := by
     constructor
     · simp only [Rminus, S, eMinus, Eminus, hw]
@@ -180,15 +180,15 @@ theorem signed_envelopes_tendsto
   have hb : Tendsto (fun n => D (b n)) atTop (𝓝 h) := tendsto_subtype_rng.mpr hlb
   -- These two sequences are local to h and v; neither is a global parameter map.
   let lo : ℕ → SupportTilt g := fun n =>
-    if (v n).1.1 < h.1.1 then v n else D (a n)
+    if (v n).val.1 < h.val.1 then v n else D (a n)
   let hi : ℕ → SupportTilt g := fun n =>
-    if h.1.1 < (v n).1.1 then v n else D (b n)
-  have hloSide (n : ℕ) : (lo n).1.1 < h.1.1 := by
+    if h.val.1 < (v n).val.1 then v n else D (b n)
+  have hloSide (n : ℕ) : (lo n).val.1 < h.val.1 := by
     dsimp only [lo]
     split_ifs with hn
     · exact hn
     · exact (hab n).1
-  have hhiSide (n : ℕ) : h.1.1 < (hi n).1.1 := by
+  have hhiSide (n : ℕ) : h.val.1 < (hi n).val.1 := by
     dsimp only [hi]
     split_ifs with hn
     · exact hn
@@ -202,7 +202,7 @@ theorem signed_envelopes_tendsto
   have hmerge (f : SupportTilt g → ℝ)
       (hflo : Tendsto (fun n => f (lo n)) atTop (𝓝 (Rminus h x y s)))
       (hfhi : Tendsto (fun n => f (hi n)) atTop (𝓝 (Rminus h x y s)))
-      (hfixed : ∀ w : SupportTilt g, w.1.1 = h.1.1 → f w = Rminus h x y s) :
+      (hfixed : ∀ w : SupportTilt g, w.val.1 = h.val.1 → f w = Rminus h x y s) :
       Tendsto (fun n => f (v n)) atTop (𝓝 (Rminus h x y s)) := by
     rw [tendsto_def] at hflo hfhi ⊢
     intro U hU
@@ -210,11 +210,11 @@ theorem signed_envelopes_tendsto
     change f (lo n) ∈ U at hnlo
     change f (hi n) ∈ U at hnhi
     change f (v n) ∈ U
-    by_cases hn : (v n).1.1 < h.1.1
+    by_cases hn : (v n).val.1 < h.val.1
     · simpa only [lo, ite_eq_left hn] using hnlo
-    · by_cases hp : h.1.1 < (v n).1.1
+    · by_cases hp : h.val.1 < (v n).val.1
       · simpa only [hi, ite_eq_left hp] using hnhi
-      · have heq : (v n).1.1 = h.1.1 := le_antisymm (le_of_not_gt hp) (le_of_not_gt hn)
+      · have heq : (v n).val.1 = h.val.1 := le_antisymm (le_of_not_gt hp) (le_of_not_gt hn)
         rw [hfixed (v n) heq]
         exact mem_of_mem_nhds hU
   exact ⟨hmerge (fun w => Rminus w x y s) hLow.1 hHigh.1

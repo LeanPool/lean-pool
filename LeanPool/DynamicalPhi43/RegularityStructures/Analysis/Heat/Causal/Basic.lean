@@ -31,7 +31,7 @@ namespace RegularityStructures
 theorem exists_annBumpC (N : ℕ) :
     ∃ ψ : ParabolicSpace → ℝ, ContDiff ℝ ∞ ψ ∧ (∀ z, 1 < parabolicNorm z → ψ z = 0) ∧
       (∀ z, z.1 ≤ 0 → ψ z = 0) ∧
-      ∀ k : PolyIndex N, ∫ z, evalParabolic (MvPolynomial.monomial k.1 1) z * ψ z = annMoment k :=
+      ∀ k : PolyIndex N, ∫ z, evalParabolic (MvPolynomial.monomial k.val 1) z * ψ z = annMoment k :=
   exists_moment_bump_causal N annMoment
 
 /-- The causal correcting bump `ψ`. -/
@@ -69,7 +69,7 @@ theorem annBumpC_eq_zero_of_nonpos {N : ℕ} {z : ParabolicSpace} (hz : z.1 ≤ 
   (Classical.choose_spec (exists_annBumpC N)).2.2.1 z hz
 
 theorem integral_monomial_mul_annBumpC {N : ℕ} (k : PolyIndex N) :
-    ∫ z, evalParabolic (MvPolynomial.monomial k.1 1) z * annBumpC N z = annMoment k :=
+    ∫ z, evalParabolic (MvPolynomial.monomial k.val 1) z * annBumpC N z = annMoment k :=
   (Classical.choose_spec (exists_annBumpC N)).2.2.2 k
 
 theorem contDiff_annKernel0C (N : ℕ) : ContDiff ℝ ∞ (annKernel0C N) := by

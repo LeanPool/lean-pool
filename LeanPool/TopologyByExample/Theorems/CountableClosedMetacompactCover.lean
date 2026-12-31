@@ -46,7 +46,7 @@ theorem countablyMetacompactSpace_of_countable_closed_cover (C : ℕ → Set X)
       exact (mem_iInter.mp hx i) (mem_iUnion₂.mpr ⟨i, le_rfl, hi⟩)
     let _ := hmeta k
     obtain ⟨G, ho, hFG, hG⟩ := exists_open_supersets_of_countablyMetacompactSpace F
-      (fun n ↦ (hv n).isClosed_compl.preimage continuous_subtype_val)
+      (fun n ↦ (hv n).isClosed_compl.preimage continuous_subtypeVal)
       (fun _ _ h ↦ preimage_mono (compl_subset_compl.mpr (hm h))) hempty
     refine ⟨fun n ↦ (↑) '' (G n)ᶜ, fun n ↦ (hc k).isClosedEmbedding_subtypeVal.isClosedMap
       _ (ho n).isClosed_compl, ?_, ?_⟩

@@ -74,7 +74,7 @@ theorem nl_D_comm {g : (Fin m → ℝ) → ℝ} (hg : ContDiff ℝ ∞ g) (a b :
     fderiv ℝ (fun y => fderiv ℝ g y (Pi.single a 1)) x (Pi.single b 1)
   rw [fderiv_clm_apply hd (differentiableAt_const _), fderiv_clm_apply hd
       (differentiableAt_const _)]
-  simp only [fderiv_fun_const, Pi.zero_apply, ContinuousLinearMap.comp_zero, zero_add,
+  simp only [fderiv_fun_const, ContinuousLinearMap.comp_zero, zero_add,
     ContinuousLinearMap.flip_apply]
   exact hsymm _ _
 

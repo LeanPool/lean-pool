@@ -122,7 +122,7 @@ theorem infra_79_primeness_same_level {P : SingleModelData K} {μ : Cardinal.{u}
       P.scheme.permitted (X := Y) (Y := N) h ∧
       SystemArrow.comp f h = g ∧
       ∀ i, h.onVertex (b i).1 (b i).2 = (b' i).2 := by
-  have hidx : #p.idx ≤ ℵ₀ := (Cardinal.lt_aleph0_of_finite p.idx).le
+  have hidx : #p.idx ≤ ℵ₀ := (Cardinal.mk_lt_aleph0 p.idx).le
   have hYN := infra_612_galois_trans_mid_any (t1 := asTuple f hf b) (t2 := p)
     (t3 := asTuple g hg b') (e12 := Equiv.refl p.idx) (e32 := Equiv.refl p.idx)
     hp.symm hN ℵ₀ le_rfl (P.aleph0_lt hμ) hidx rfl rfl
@@ -320,7 +320,7 @@ theorem infra_79_primeness_mixed (P : SingleModelData K) :
     infra79PrimenessMixedStatement P := by
   intro μ hμ X p hfin Y f hf b hAll hp ν hν N g hg b' _hμν hN
   have hlt : ℵ₀ < μ := P.aleph0_lt hμ
-  have hidx : #p.idx ≤ ℵ₀ := (Cardinal.lt_aleph0_of_finite p.idx).le
+  have hidx : #p.idx ≤ ℵ₀ := (Cardinal.mk_lt_aleph0 p.idx).le
   let t : TupleOver K oneVertexShape P.scheme hμ X := ⟨ν, hν, N, g, hg, p.idx, b'⟩
   obtain ⟨N0, incl0, hincl0, val0, r, _hr, hcomp, hval⟩ :=
     infra_612_exists_level_copy_arrow t (hidx.trans (P.aleph0_le hμ))

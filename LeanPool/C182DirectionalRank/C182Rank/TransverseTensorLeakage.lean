@@ -23,7 +23,7 @@ private theorem tensor_slice {a : ℝ} (ha : 0 < a) (M J d : ℕ) (i : Fin (d + 
         transversePacket a M D r := by
   classical
   let A (j : Fin (d+1) → Fin J) : ℂ := c j * ∏ l, basisWave ha M J (j (i.succAbove l)) (z l)
-  let s (j : Fin J) : ℂ := ∑ k : {k : Fin (d+1) → Fin J // k i = j}, A k.1
+  let s (j : Fin J) : ℂ := ∑ k : {k : Fin (d+1) → Fin J // k i = j}, A k.val
   refine ⟨∑ j, s j • basisCoeff ha M J j,?_⟩
   intro r
   calc
@@ -35,7 +35,7 @@ private theorem tensor_slice {a : ℝ} (ha : 0 < a) (M J d : ℕ) (i : Fin (d + 
       simp only [Fin.insertNth_apply_same,Fin.insertNth_apply_succAbove]
       unfold A
       ring
-    _ = ∑ j : Fin J, ∑ k : {k : Fin (d+1) → Fin J // k i = j}, A k.1 * basisWave ha M J (k.1
+    _ = ∑ j : Fin J, ∑ k : {k : Fin (d+1) → Fin J // k i = j}, A k.val * basisWave ha M J (k.val
         i) r := by
       rw [← Fintype.sum_fiberwise (fun j : Fin (d+1) → Fin J => j i)]
     _ = ∑ j, s j * basisWave ha M J j r := by

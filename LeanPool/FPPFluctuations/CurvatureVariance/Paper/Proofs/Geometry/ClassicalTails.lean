@@ -241,7 +241,7 @@ theorem measure_le_passageTimeReal_le {P : Measure (Config m)} {F : Measure ℝ�
     hp.isTrail.edges_nodup hα hexp z).trans (ENNReal.ofReal_le_ofReal (le_of_eq ?_)))
   have hMn : (∫ x : ℝ≥0, Real.exp (α * x) ∂F) ^ l1Dist 0 x =
       Real.exp ((l1Dist 0 x : ℝ) * Real.log (expMom F α)) := by
-    rw [Real.exp_nat_mul, Real.exp_log hM]
+    rw [Real.exp_natCast_mul, Real.exp_log hM]
     rfl
   rw [hl, hMn, ← Real.exp_add, oneNorm_eq_l1Dist]
   congr 1

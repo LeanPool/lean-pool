@@ -176,11 +176,11 @@ theorem IsFlat.union_line_end {T L : Set S} {x y : S} (hT : IsClosed T) (hf : Is
       exact Subtype.ext h0.symm
     simp [u, hxL, this]
   let sc : unitInterval × unitInterval → unitInterval := fun p => projIcc 0 1 zero_le_one
-    ((1 - p.1.1) * p.2.1)
+    ((1 - p.1.val) * p.2.val)
   have hsc : Continuous sc := continuous_projIcc.comp (by fun_prop)
   intro φ hφ
   let Ψ : Circle × unitInterval → S := fun p => if φ p.1 ∈ L then (f (sc (p.2, u
-    (φ p.1)))).1 else φ p.1
+    (φ p.1)))).val else φ p.1
   have hA : IsClosed ((φ ⁻¹' L) ×ˢ (univ : Set unitInterval)) := (hLc.preimage φ.continuous).prod
     isClosed_univ
   have hB : IsClosed ((φ ⁻¹' T) ×ˢ (univ : Set unitInterval)) := (hT.preimage φ.continuous).prod
@@ -188,9 +188,9 @@ theorem IsFlat.union_line_end {T L : Set S} {x y : S} (hT : IsClosed T) (hf : Is
   have hcA : ContinuousOn Ψ ((φ ⁻¹' L) ×ˢ univ) := by
     have h1 : ContinuousOn (fun p : Circle × unitInterval => u (φ p.1)) ((φ ⁻¹' L) ×ˢ univ) :=
       hu.comp (φ.continuous.comp continuous_fst).continuousOn fun p hp => hp.1
-    have h2 : ContinuousOn (fun p : Circle × unitInterval => (f (sc (p.2, u (φ p.1)))).1)
+    have h2 : ContinuousOn (fun p : Circle × unitInterval => (f (sc (p.2, u (φ p.1)))).val)
       ((φ ⁻¹' L) ×ˢ univ) :=
-      (continuous_subtype_val.comp f.continuous).comp_continuousOn (hsc.comp_continuousOn
+      (continuous_subtypeVal.comp f.continuous).comp_continuousOn (hsc.comp_continuousOn
         (continuous_snd.continuousOn.prodMk h1))
     refine h2.congr fun p hp => ?_
     exact ite_eq_left hp.1

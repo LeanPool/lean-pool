@@ -85,7 +85,7 @@ theorem rank_certification_guard_and_bounds_at_every_mask_of_original_markers
   by_cases hEmpty : S = ∅
   · intro j hj
     exact hLeftBound j hj (by simp only [hEmpty, Finset.notMem_empty, false_implies, implies_true])
-  have hNonempty : S.Nonempty := Finset.nonempty_iff_ne_empty.mpr hEmpty
+  have hNonempty : S.Nonempty := Finset.ne_empty_iff_nonempty.mp hEmpty
   let i := S.max' hNonempty
   let T := S.erase i
   have hi : i ∈ S := Finset.max'_mem S hNonempty

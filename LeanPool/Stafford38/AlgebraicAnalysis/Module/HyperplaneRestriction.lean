@@ -101,7 +101,7 @@ theorem not_mem_support_of_smul_surjective_of_mem
   have hone : (1 : R) ∈ p.asIdeal := by
     have := p.asIdeal.sub_mem hrp hsubp
     simpa using this
-  exact p.2.ne_top ((Ideal.eq_top_iff_one p.asIdeal).mpr hone)
+  exact p.isPrime.ne_top ((Ideal.eq_top_iff_one p.asIdeal).mpr hone)
 
 /-- The support of a finite module with surjective `x`-action avoids `V(x)`. -/
 theorem support_disjoint_zeroLocus_of_smul_surjective

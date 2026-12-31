@@ -64,8 +64,8 @@ theorem codePad1_eq (x : List (Fin m)) (u : Fin m) :
   refine List.map_congr_left fun i _ => ?_
   simp only [pad1]
   split_ifs with h
-  · rw [get_map_val x h, get2_pwTab i.2 (x[i.val]).2]
-  · rw [get2_pwTab i.2 u.2]
+  · rw [get_map_val x h, get2_pwTab i.isLt (x[i.val]).isLt]
+  · rw [get2_pwTab i.isLt u.isLt]
 
 theorem codePad2_eq (x : List (Fin m)) (u v : Fin m) :
     codePad2 (pwTab k m) k x.length (x.map Fin.val).toArray u v = enc (pad2 k x u v) := by
@@ -75,9 +75,9 @@ theorem codePad2_eq (x : List (Fin m)) (u v : Fin m) :
   refine List.map_congr_left fun i _ => ?_
   simp only [pad2]
   split_ifs with h h'
-  · rw [get_map_val x h, get2_pwTab i.2 (x[i.val]).2]
-  · rw [get2_pwTab i.2 u.2]
-  · rw [get2_pwTab i.2 v.2]
+  · rw [get_map_val x h, get2_pwTab i.isLt (x[i.val]).isLt]
+  · rw [get2_pwTab i.isLt u.isLt]
+  · rw [get2_pwTab i.isLt v.isLt]
 
 /-! ### The vertex colouring and its classes -/
 
@@ -238,9 +238,9 @@ theorem cliqueA_iff (c : Array ℕ) (x : List (Fin m)) (u : Fin m) :
   simp only [decide_eq_true_eq]
   constructor
   · intro hall v hv v' hv' w hw w' hw' hne hne'
-    have h1 := hall _ ((hPm _).2 ⟨v, (hmem v).2 hv, v', (hmem v').2 hv', v.2, v'.2,
+    have h1 := hall _ ((hPm _).2 ⟨v, (hmem v).2 hv, v', (hmem v').2 hv', v.isLt, v'.isLt,
       fun h => hne (Fin.ext h), rfl⟩)
-    have h2 := hall _ ((hPm _).2 ⟨w, (hmem w).2 hw, w', (hmem w').2 hw', w.2, w'.2,
+    have h2 := hall _ ((hPm _).2 ⟨w, (hmem w).2 hw, w', (hmem w').2 hw', w.isLt, w'.isLt,
       fun h => hne' (Fin.ext h), rfl⟩)
     exact h1.trans h2.symm
   · intro hcl a ha
@@ -266,7 +266,7 @@ theorem goodA_iff (c : Array ℕ) {t : ℕ} (ht : m ≤ 2 * t) (x : List (Fin m)
     left
     intro u
     rw [← cntA_eq]
-    exact (domA_eq_none.1 hd) u (by rw [length_col1A]; exact u.2)
+    exact (domA_eq_none.1 hd) u (by rw [length_col1A]; exact u.isLt)
   · obtain ⟨hu₀, hdom⟩ := domA_eq_some hd
     rw [length_col1A] at hu₀
     have hdom' : t < (cls1 (toFun (k := k) c) x ⟨u₀, hu₀⟩).card := by
@@ -305,7 +305,7 @@ theorem mem_cands {xd : List ℕ} :
       · exact Or.inl hm
     rcases hm with hm | rfl
     · refine ⟨(digitsOf l m t).attach.map fun d =>
-        ⟨d.1, lt_of_mem_digitsOf hm d.2⟩, by simpa [digitsOf] using hl, ?_⟩
+        ⟨d.val, lt_of_mem_digitsOf hm d.property⟩, by simpa [digitsOf] using hl, ?_⟩
       simp
     · exact ⟨[], hl, by simp [digitsOf]⟩
   · rintro ⟨x, hx, rfl⟩

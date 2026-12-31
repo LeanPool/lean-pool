@@ -125,7 +125,7 @@ theorem aestronglyMeasurable_of_entries {μ : Measure (Vec d)} {F : Vec d → Ma
 
 /-- The pointwise Euclidean matrix norm of the frozen field. -/
 def matrixNormField (h : UnitCubeSkewW2Infinity d) : Vec d → ℝ :=
-  fun x => Ch02.matrixNorm (h.toLInfSkewMatrixFieldOn.1.1 x)
+  fun x => Ch02.matrixNorm (h.toLInfSkewMatrixFieldOn.val.val x)
 
 theorem matrixNormField_nonneg (h : UnitCubeSkewW2Infinity d) (x : Vec d) :
     0 ≤ matrixNormField h x := Ch02.matrixNorm_nonneg _
@@ -134,9 +134,9 @@ theorem aestronglyMeasurable_matrixNormField_carrier (h : UnitCubeSkewW2Infinity
     AEStronglyMeasurable (matrixNormField h)
       (volumeMeasureOn ((cubeDomain (originCube d 0) : Domain d) : Set (Vec d))) := by
   have hent : ∀ i j : Fin d,
-      AEStronglyMeasurable (fun x => h.toLInfSkewMatrixFieldOn.1.1 x i j)
+      AEStronglyMeasurable (fun x => h.toLInfSkewMatrixFieldOn.val.val x i j)
         (volumeMeasureOn ((cubeDomain (originCube d 0) : Domain d) : Set (Vec d))) :=
-    fun i j => (h.toLInfSkewMatrixFieldOn.1.2 i j).aestronglyMeasurable
+    fun i j => (h.toLInfSkewMatrixFieldOn.val.property i j).aestronglyMeasurable
   exact continuous_matrixNorm.comp_aestronglyMeasurable
     (aestronglyMeasurable_of_entries hent)
 
@@ -149,17 +149,17 @@ theorem memLp_matrixNormField_two_carrier (h : UnitCubeSkewW2Infinity d) :
   classical
   let := isFiniteMeasure_valueCarrier d
   have hentry : ∀ i : Fin d, ∀ j : Fin d,
-      MemLp (fun x => |h.toLInfSkewMatrixFieldOn.1.1 x i j|) 2
+      MemLp (fun x => |h.toLInfSkewMatrixFieldOn.val.val x i j|) 2
         (volumeMeasureOn ((cubeDomain (originCube d 0) : Domain d) : Set (Vec d))) :=
-    fun i j => ((h.toLInfSkewMatrixFieldOn.1.2 i j).mono_exponent le_top).abs
+    fun i j => ((h.toLInfSkewMatrixFieldOn.val.property i j).mono_exponent le_top).abs
   have hsum : MemLp (fun x => ∑ i : Fin d, ∑ j : Fin d,
-      |h.toLInfSkewMatrixFieldOn.1.1 x i j|) 2
+      |h.toLInfSkewMatrixFieldOn.val.val x i j|) 2
       (volumeMeasureOn ((cubeDomain (originCube d 0) : Domain d) : Set (Vec d))) :=
     memLp_finsetSum _ fun i _ => memLp_finsetSum _ fun j _ => hentry i j
   refine hsum.of_le (aestronglyMeasurable_matrixNormField_carrier h)
     (Filter.Eventually.of_forall fun x => ?_)
   have hnn : (0 : ℝ) ≤ ∑ i : Fin d, ∑ j : Fin d,
-      |h.toLInfSkewMatrixFieldOn.1.1 x i j| := by positivity
+      |h.toLInfSkewMatrixFieldOn.val.val x i j| := by positivity
   rw [Real.norm_eq_abs, Real.norm_eq_abs, abs_of_nonneg (matrixNormField_nonneg h x),
     abs_of_nonneg hnn]
   exact (Ch02.matrixNorm_le_matNorm _).trans (Ch02.matNorm_le_sum_abs_entries _)

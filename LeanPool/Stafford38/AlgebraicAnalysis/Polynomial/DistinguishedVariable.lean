@@ -52,7 +52,7 @@ theorem sub_pureMonomial_mem_span_X
     simp [hcoeff] at hdiff
   have hmono :
       (MvPolynomial.monomial (Finsupp.single t N) c).coeff m = 0 := by
-    simp [MvPolynomial.coeff_monomial, Ne.symm hmt]
+    simp [MvPolynomial.coeff_monomial, hmt]
   have hmP : m ∈ P.support := by
     apply MvPolynomial.mem_support_iff.mpr
     simpa [hmono] using hdiff

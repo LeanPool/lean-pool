@@ -331,8 +331,8 @@ theorem tot_associator (V W Z : SuperVect) :
               ((x ⊗ₜ y) ⊗ₜ z)))
       rw [TensorProduct.map_tmul, TensorProduct.assoc_tmul,
         TensorProduct.map_tmul, LinearMap.id_apply,
-        LinearMap.id_apply, LinearEquiv.coe_coe,
-        LinearEquiv.coe_coe, totTensor_tmul, totTensor_tmul,
+        LinearMap.id_apply, LinearEquiv.coe_toLinearMap,
+        LinearEquiv.coe_toLinearMap, totTensor_tmul, totTensor_tmul,
         totTensor_tmul, totTensor_tmul]
       change (LinearMap.prodMap
           ((SuperVect.associator V W Z).hom.evenMap)
@@ -455,15 +455,15 @@ theorem trace_map_comp_comm
     intro j
     rw [Matrix.diag_apply, LinearMap.toMatrix_apply,
       Module.Basis.tensorProduct_apply, LinearMap.comp_apply,
-      LinearEquiv.coe_coe, TensorProduct.comm_tmul,
+      LinearEquiv.coe_toLinearMap, TensorProduct.comm_tmul,
       TensorProduct.map_tmul,
       Module.Basis.tensorProduct_repr_tmul_apply, smul_eq_mul]
   rw [Finset.sum_congr rfl fun j _ => hdiag j, Matrix.diag_apply,
     LinearMap.toMatrix_apply, LinearMap.comp_apply]
   conv_rhs => rw [show g (b i) = ∑ j, b.repr (g (b i)) j • b j from
     (b.sum_repr _).symm]
-  simp only [map_sum, map_smul, Finsupp.finsetSum_apply,
-    Finsupp.smul_apply, smul_eq_mul]
+  simp only [map_sum, map_smul, sum_apply,
+    smul_apply, smul_eq_mul]
 
 /-- **The spectator contraction identity**: with a spectator factor
 `U`, a twist `H` on the outer slot and modifications `s`, `t` inside

@@ -404,7 +404,7 @@ theorem unitIntervalL2Extension_memLp (f : Lp ℂ 2 unitIntervalMeasure) :
 theorem circle_lift_ae_congr {f g : ℝ → ℂ} (hfg : f =ᵐ[volume] g) :
     AddCircle.liftIoc (16 : ℝ) (-8) f =ᵐ[AddCircle.haarAddCircle]
       AddCircle.liftIoc (16 : ℝ) (-8) g := by
-  have hp := (measurePreserving_subtype_coe
+  have hp := (measurePreserving_subtypeVal
     (measurableSet_Ioc : MeasurableSet (Set.Ioc (-8 : ℝ) (-8 + 16)))).comp
       (AddCircle.measurePreserving_equivIoc (16 : ℝ) (a := -8))
   have hh := hp.quasiMeasurePreserving.ae_eq_comp (ae_restrict_of_ae hfg)
@@ -533,7 +533,7 @@ theorem unitIntervalGowersSeminorm_toLp {f : ℝ → ℂ} (hf : Measurable f)
     (memLp_congr_ae he).mp (unitIntervalL2Circle_memLp (hfl.toLp f))
   have hm : Measurable F :=
     (hf.indicator measurableSet_Ico).comp
-      (measurable_subtype_coe.comp (AddCircle.measurableEquivIoc (16 : ℝ) (-8)).measurable)
+      (measurable_subtypeVal.comp (AddCircle.measurableEquivIoc (16 : ℝ) (-8)).measurable)
   have heq : unitIntervalL2Circle (hfl.toLp f) = hF.toLp F :=
     (MemLp.toLp_eq_toLp_iff _ _).mpr he
   change l2GowersThreeNorm AddCircle.haarAddCircle
@@ -1815,7 +1815,7 @@ theorem quadraticChartAtom_measurable {d : ℕ} (A : QuadraticChartData d) :
     · fun_prop
   unfold quadraticChartAtom
   apply Measurable.mul
-  · exact (continuous_subtype_val.comp (Real.continuous_fourierChar.comp
+  · exact (continuous_subtypeVal.comp (Real.continuous_fourierChar.comp
       (by fun_prop))).measurable
   · exact Measurable.tsum (fun n => (hc n).measurable)
 

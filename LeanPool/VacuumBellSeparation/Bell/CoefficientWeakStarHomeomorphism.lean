@@ -33,7 +33,7 @@ theorem coefficientPredual_completeSpace (M : VonNeumannAlgebra H) :
 
 @[simp] theorem coefficientPredualDualEquiv_symm_eval (M : VonNeumannAlgebra H)
     (F : StrongDual ℂ (coefficientPredual M)) (f : coefficientPredual M) :
-    f.1 ((coefficientPredualDualEquiv M).symm F) = F f := by
+    f.val ((coefficientPredualDualEquiv M).symm F) = F f := by
   exact congrArg (fun G : StrongDual ℂ (coefficientPredual M) => G f)
     ((coefficientPredualDualEquiv M).apply_symm_apply F)
 
@@ -46,18 +46,19 @@ def coefficientWeakDualHomeomorph (M : VonNeumannAlgebra H) :
   continuous_toFun := by
     apply WeakDual.continuous_of_continuous_eval
     intro f
-    exact WeakBilin.eval_continuous (coefficientPairing M) f
+    exact LinearMap.IsWeak.continuous_eval (WeakBilin.pairing (coefficientPairing M)) f
   continuous_invFun := by
     apply WeakBilin.continuous_of_continuous_eval
     intro f
     change Continuous (fun F : WeakDual ℂ (coefficientPredual M) =>
-      f.1 ((coefficientPredualDualEquiv M).symm (WeakDual.toStrongDual F)))
-    simpa only [coefficientPredualDualEquiv_symm_eval, WeakDual.toStrongDual_apply] using
-      (WeakDual.eval_continuous (𝕜 := ℂ) f)
+      f.val ((coefficientPredualDualEquiv M).symm (WeakDual.toStrongDual F)))
+    simpa only [coefficientPredualDualEquiv_symm_eval, WeakDual.toStrongDual_apply,
+      WeakDual.pairing_apply_apply] using
+      LinearMap.IsWeak.continuous_eval (WeakDual.pairing ℂ (coefficientPredual M)) f
 
 @[simp] theorem coefficientWeakDualHomeomorph_apply (M : VonNeumannAlgebra H)
     (a : CoefficientWeakAlgebra M) (f : coefficientPredual M) :
-    coefficientWeakDualHomeomorph M a f = f.1 a := rfl
+    coefficientWeakDualHomeomorph M a f = f.val a := rfl
 
 @[simp] theorem coefficientWeakDualHomeomorph_symm_apply (M : VonNeumannAlgebra H)
     (F : WeakDual ℂ (coefficientPredual M)) :

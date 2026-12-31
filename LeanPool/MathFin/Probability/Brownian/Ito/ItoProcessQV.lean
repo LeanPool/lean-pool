@@ -92,12 +92,10 @@ private theorem integral_add_three_sq_le {E F G : Ω → ℝ}
 misses `σ²T` by at most `C/n`. -/
 private lemma qv_bound (hB : IsPreBrownianReal B μ) (hBmeas : ∀ t, Measurable (B t)) (T : ℝ≥0)
     {X A : ℝ≥0 → Ω → ℝ} {X₀ : Ω → ℝ} {σ Ca : ℝ} (hCa : 0 ≤ Ca)
-    (hX : ∀ t ω, X t ω = X₀ ω + A t ω + σ * B t ω)
-    (hA_meas : ∀ t, Measurable (A t))
+    (hX : ∀ t ω, X t ω = X₀ ω + A t ω + σ * B t ω) (hA_meas : ∀ t, Measurable (A t))
     (hA_lip : ∀ ⦃s t : ℝ≥0⦄, s ≤ t → ∀ ω, |A t ω - A s ω| ≤ Ca * ((t : ℝ) - s))
     {n : ℕ} (hn : 0 < n) :
-    ∫ ω, (∑ k ∈ Finset.range n,
-        (X (unifPart T n (k + 1)) ω - X (unifPart T n k) ω) ^ 2
+    ∫ ω, (∑ k ∈ Finset.range n, (X (unifPart T n (k + 1)) ω - X (unifPart T n k) ω) ^ 2
           - σ ^ 2 * (T : ℝ)) ^ 2 ∂μ
       ≤ (3 * (Ca ^ 2 * (T : ℝ) ^ 2) ^ 2 + 12 * σ ^ 2 * Ca ^ 2 * (T : ℝ) ^ 3
           + 6 * σ ^ 4 * (T : ℝ) ^ 2) / n := by
@@ -107,8 +105,7 @@ private lemma qv_bound (hB : IsPreBrownianReal B μ) (hBmeas : ∀ t, Measurable
   have hmono : Monotone (unifPart T n) := unifPart_mono T n
   have hs0 : unifPart T n 0 = 0 := unifPart_zero T n
   have hsn : unifPart T n n = T := unifPart_self T hn.ne'
-  have hle : ∀ k, unifPart T n k ≤ unifPart T n (k + 1) := fun k ↦
-    hmono (Nat.le_succ k)
+  have hle : ∀ k, unifPart T n k ≤ unifPart T n (k + 1) := fun k ↦ hmono (Nat.le_succ k)
   have hgapeq : ∀ k, (unifPart T n (k + 1) : ℝ) - unifPart T n k = (T : ℝ) / n :=
     unifPart_succ_sub T n
   -- abbreviations for the three pieces
@@ -124,8 +121,7 @@ private lemma qv_bound (hB : IsPreBrownianReal B μ) (hBmeas : ∀ t, Measurable
       (X (unifPart T n (k + 1)) ω - X (unifPart T n k) ω) ^ 2)
         - σ ^ 2 * (T : ℝ) = E ω + F ω + G ω := by
     intro ω
-    have hterm : ∀ k ∈ Finset.range n,
-        (X (unifPart T n (k + 1)) ω - X (unifPart T n k) ω) ^ 2
+    have hterm : ∀ k ∈ Finset.range n, (X (unifPart T n (k + 1)) ω - X (unifPart T n k) ω) ^ 2
           = (A (unifPart T n (k + 1)) ω - A (unifPart T n k) ω) ^ 2
             + (2 * σ * ((A (unifPart T n (k + 1)) ω - A (unifPart T n k) ω)
                 * (B (unifPart T n (k + 1)) ω - B (unifPart T n k) ω))
@@ -151,15 +147,13 @@ private lemma qv_bound (hB : IsPreBrownianReal B μ) (hBmeas : ∀ t, Measurable
   -- Brownian increment moments
   have hΔB2 : ∀ k : ℕ, MemLp (fun ω ↦
       B (unifPart T n (k + 1)) ω - B (unifPart T n k) ω) 2 μ := fun k ↦
-    (memLp_increment_four hB (unifPart T n k) (unifPart T n (k + 1))).mono_exponent
-      (by norm_num)
+    (memLp_increment_four hB (unifPart T n k) (unifPart T n (k + 1))).mono_exponent (by norm_num)
   have hΔB_int_sq : ∀ k : ℕ, ∫ ω,
       (B (unifPart T n (k + 1)) ω - B (unifPart T n k) ω) ^ 2 ∂μ = (T : ℝ) / n := by
     intro k
     rw [integral_increment_sq (μ := μ) hB (hle k), hgapeq k]
   -- ===== bound for the pure-drift term =====
-  have hE_nonneg : ∀ ω, 0 ≤ E ω := fun ω ↦
-    Finset.sum_nonneg fun k _ ↦ sq_nonneg _
+  have hE_nonneg : ∀ ω, 0 ≤ E ω := fun ω ↦ Finset.sum_nonneg fun k _ ↦ sq_nonneg _
   have hE_bd : ∀ ω, E ω ≤ Ca ^ 2 * (T : ℝ) ^ 2 / n := by
     intro ω
     have hsum : E ω ≤ ∑ _k ∈ Finset.range n, (Ca * ((T : ℝ) / n)) ^ 2 := by
@@ -173,8 +167,7 @@ private lemma qv_bound (hB : IsPreBrownianReal B μ) (hBmeas : ∀ t, Measurable
   have hIE : ∫ ω, (E ω) ^ 2 ∂μ ≤ (Ca ^ 2 * (T : ℝ) ^ 2 / n) ^ 2 := by
     have hpt : ∀ ω, (E ω) ^ 2 ≤ (Ca ^ 2 * (T : ℝ) ^ 2 / n) ^ 2 := fun ω ↦
       pow_le_pow_left₀ (hE_nonneg ω) (hE_bd ω) 2
-    calc ∫ ω, (E ω) ^ 2 ∂μ
-        ≤ ∫ _ω, (Ca ^ 2 * (T : ℝ) ^ 2 / n) ^ 2 ∂μ :=
+    calc ∫ ω, (E ω) ^ 2 ∂μ ≤ ∫ _ω, (Ca ^ 2 * (T : ℝ) ^ 2 / n) ^ 2 ∂μ :=
           integral_mono_of_nonneg (Eventually.of_forall fun ω ↦ sq_nonneg _)
             (integrable_const _) (Eventually.of_forall hpt)
       _ = (Ca ^ 2 * (T : ℝ) ^ 2 / n) ^ 2 := by
@@ -247,8 +240,7 @@ private lemma qv_bound (hB : IsPreBrownianReal B μ) (hBmeas : ∀ t, Measurable
       refine Integrable.const_mul ?_ _
       refine Integrable.const_mul ?_ _
       exact integrable_finsetSum _ fun k _ ↦ (hΔB2 k).integrable_sq
-    calc ∫ ω, (F ω) ^ 2 ∂μ
-        ≤ ∫ ω, 4 * σ ^ 2 * (Ca * ((T : ℝ) / n)) ^ 2
+    calc ∫ ω, (F ω) ^ 2 ∂μ ≤ ∫ ω, 4 * σ ^ 2 * (Ca * ((T : ℝ) / n)) ^ 2
             * ((n : ℝ) * ∑ k ∈ Finset.range n,
               (B (unifPart T n (k + 1)) ω - B (unifPart T n k) ω) ^ 2) ∂μ :=
           integral_mono_of_nonneg (Eventually.of_forall fun ω ↦ sq_nonneg _)
@@ -279,8 +271,7 @@ private lemma qv_bound (hB : IsPreBrownianReal B μ) (hBmeas : ∀ t, Measurable
       exact hG_inner_memLp.const_mul _
     exact this.integrable_sq
   -- ===== assembly =====
-  calc ∫ ω, (∑ k ∈ Finset.range n,
-      (X (unifPart T n (k + 1)) ω - X (unifPart T n k) ω) ^ 2
+  calc ∫ ω, (∑ k ∈ Finset.range n, (X (unifPart T n (k + 1)) ω - X (unifPart T n k) ω) ^ 2
         - σ ^ 2 * (T : ℝ)) ^ 2 ∂μ
       = ∫ ω, (E ω + F ω + G ω) ^ 2 ∂μ :=
         integral_congr_ae (Eventually.of_forall fun ω ↦ by simp only [hsplit])

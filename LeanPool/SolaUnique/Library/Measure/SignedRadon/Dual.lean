@@ -69,7 +69,7 @@ theorem existsUnique_of_dense_tests (A : Submodule ℝ C₀(X, ℝ))
       (∀ f : A, ∫ᵛ x, (f : C₀(X, ℝ)) x ∂<•s = T f) ∧
       s.totalVariation.real Set.univ ≤ M ∧
       ∀ t : SignedMeasure X, (∀ f : A, ∫ᵛ x, (f : C₀(X, ℝ)) x ∂<•t = T f) → t = s := by
-  have hd : DenseRange A.subtype := hA.denseRange_val
+  have hd : DenseRange A.subtype := hA.denseRange_subtypeVal
   have hnorm : ∀ f : A, ‖T f‖ ≤ (M : ℝ) * ‖A.subtype f‖ := fun f => by
     rw [Real.norm_eq_abs]; exact hM f
   let L₀ : StrongDual ℝ C₀(X, ℝ) := LinearMap.extendOfNorm (E := A) T A.subtype

@@ -111,7 +111,7 @@ private theorem finrank_eq_five_of_stackedPrism {F : Face Q} (hF : F.rank = finr
     finrank ℝ E = 5 := by
   obtain ⟨Y, G, w, hs, hM⟩ := hT
   obtain ⟨hd, ev, -⟩ := hs.exists_stackedPrism_labels (p := 3 - h) (by omega) (by omega) hM
-  have := Face.rank_eq_finrank_vectorSpan_add_one F ⟨_, (ev none).2.1⟩
+  have := Face.rank_eq_finrank_vectorSpan_add_one F ⟨_, (ev none).property.1⟩
   omega
 
 /-- `dim E = 5` for a facet `F` of type `F_h°`. -/
@@ -151,8 +151,8 @@ theorem CentralAt.le_fv_five_of_stackedPrism (hQ : PolytopeSet Q)
   obtain ⟨Y, G, w, hs, hM⟩ := hT
   obtain ⟨-, ev, ef, -, -, hinc⟩ :=
     hs.exists_stackedPrism_labels (p := 3 - h) (by omega) (by omega) hM
-  have key := two_mul_card_add_one_le_fv_five_of_meet hQ hc hfull hF h5 (fun k ↦ (ef k).1)
-    (fun k ↦ (ef k).2) (fun a b hab ↦ ef.injective (Subtype.ext hab)) (meetingFacets h) ?_
+  have key := two_mul_card_add_one_le_fv_five_of_meet hQ hc hfull hF h5 (fun k ↦ (ef k).val)
+    (fun k ↦ (ef k).property) (fun a b hab ↦ ef.injective (Subtype.ext hab)) (meetingFacets h) ?_
   · rw [card_meetingFacets hh] at key
     split_ifs at key ⊢ <;> push_cast at key <;> omega
   · intro k hk k' hk'
@@ -179,19 +179,19 @@ theorem CentralAt.le_fv_five_of_combEquiv_polar_stackedPrism
   have hFpoly := F.isFaceOf.polytopeSet hQ
   have hPpoly := hX.polytopeSet_polar h0
   have key := two_mul_card_add_one_le_fv_five_of_meet hQ hc hfull hF h5
-    (fun u ↦ e.symm (ef u).1)
-    (fun u ↦ by rw [Face.rank_orderIso_apply hPpoly hFpoly e.symm]; exact (ef u).2)
+    (fun u ↦ e.symm (ef u).val)
+    (fun u ↦ by rw [Face.rank_orderIso_apply hPpoly hFpoly e.symm]; exact (ef u).property)
     (fun a b hab ↦ ef.injective (Subtype.ext (e.symm.injective hab))) (nonStackedVertices h) ?_
   · have := card_nonStackedVertices_add hh
     omega
   · intro u hu u' hu'
     obtain ⟨k, hk, hk'⟩ := exists_inc_of_mem_nonStackedVertices hh u hu u' hu'
     let B : Face (polar X) :=
-      ⟨{(ev k : Module.Dual ℝ V)}, convex_singleton _, isExtreme_singleton.2 (ev k).2⟩
-    have hB : B.rank = 1 := (Face.rank_eq_one_iff hPpoly B).2 ⟨ev k, (ev k).2, rfl⟩
-    have hBu : B ≤ (ef u).1 := singleton_subset_iff.2 ((hinc k u).2 hk)
-    have hBu' : B ≤ (ef u').1 := singleton_subset_iff.2 ((hinc k u').2 hk')
-    obtain ⟨x, hx⟩ : (e.symm B : Set E).Nonempty := nonempty_iff_ne_empty.2 fun h0 ↦ by
+      ⟨{(ev k : Module.Dual ℝ V)}, convex_singleton _, isExtreme_singleton.2 (ev k).property⟩
+    have hB : B.rank = 1 := (Face.rank_eq_one_iff hPpoly B).2 ⟨ev k, (ev k).property, rfl⟩
+    have hBu : B ≤ (ef u).val := singleton_subset_iff.2 ((hinc k u).2 hk)
+    have hBu' : B ≤ (ef u').val := singleton_subset_iff.2 ((hinc k u').2 hk')
+    obtain ⟨x, hx⟩ : (e.symm B : Set E).Nonempty := ne_empty_iff_nonempty.1 fun h0 ↦ by
       have := (Face.rank_eq_zero_iff _).2 h0
       rw [Face.rank_orderIso_apply hPpoly hFpoly e.symm] at this
       omega

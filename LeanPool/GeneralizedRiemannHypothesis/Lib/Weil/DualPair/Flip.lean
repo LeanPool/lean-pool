@@ -23,13 +23,14 @@ open Matrix Fintype G Int stdLattice MvPolynomial NumberField Sgn _root_.GRH.Std
 attribute [-simp] matToVec_smul
 
 variable {E : Type} [Field E] [CMType E] [WeilData E] {n a : Type}
-  [Fintype n] [Fintype a] {s t t'} {c : (Ô E)ˣ} (hc : star c.1.1 * c = -1) (ht : t' = -t)
+  [Fintype n] [Fintype a] {s t t'} {c : (Ô E)ˣ} (hc : star c.val.val * c = -1) (ht : t' = -t)
   (V : Space E a t) (W : Space E n s)
 
 /-- For a sign t and a unit c of Ô, the idele with component t at every infinite place and
 finite part cα/αBar. -/
 @[simps! -isSimp val] noncomputable def flipIdele (c : (Ô E)ˣ) (t : ℤˣ) :
-    (𝔸 E)ˣ := MulEquiv.prodUnits.symm (t.map (castRingHom _).1, c.map (Ô E).subtype * α * star α⁻¹)
+    (𝔸 E)ˣ := MulEquiv.prodUnits.symm (t.map (castRingHom _).toMonoidHom, c.map (Ô E).subtype * α *
+        star α⁻¹)
 
 attribute [local simp] sum_prod_type Matrix.mul_assoc starCoordEquiv
   pairSign realVac val_flipIdele pairWeil
@@ -76,7 +77,7 @@ noncomputable def flipCoords : _root_.GRH.Std E (.id ℂ) (homSigns t s) (homSig
       Units.coe_map, MonoidHom.coe_ofClass, Subring.subtype_apply, Equiv.prodComm_apply,
       Units.coe_map_inv, star_mul', Equiv.prodComm_symm, Equiv.coe_prodComm,
       ContinuousAddEquiv.coe_mk, AddEquiv.coe_mk, Equiv.coe_fn_mk, Pi.star_apply, star_star, ←
-      mul_assoc, mul_right_comm _ _ (star c.1.1), neg_mul, one_mul, Finset.sum_neg_distrib,
+      mul_assoc, mul_right_comm _ _ (star c.val.val), neg_mul, one_mul, Finset.sum_neg_distrib,
       sum_prod_type, Prod.swap_prod_mk, mul_neg, ← psi₀_star, star_sum, RingHom.id_apply,
       Finset.sum_comm (γ := a)]
     grind [star_mul', star_one, α.mul_inv, star_star, star_mem_Ô]
@@ -84,7 +85,7 @@ noncomputable def flipCoords : _root_.GRH.Std E (.id ℂ) (homSigns t s) (homSig
       Units.coe_map, MonoidHom.coe_ofClass, Subring.subtype_apply, Equiv.prodComm_apply,
       Units.coe_map_inv, star_mul', Equiv.prodComm_symm, Equiv.coe_prodComm,
       ContinuousAddEquiv.coe_mk, AddEquiv.coe_mk, Equiv.coe_fn_mk, Pi.star_apply, star_star, ←
-      mul_assoc, mul_right_comm _ _ (star c.1.1), neg_mul, one_mul, Finset.sum_neg_distrib,
+      mul_assoc, mul_right_comm _ _ (star c.val.val), neg_mul, one_mul, Finset.sum_neg_distrib,
       sum_prod_type, Prod.swap_prod_mk, mul_neg, Finset.sum_comm (γ := a), implies_true]
   · simp_all only [mul_comm, _root_.funext_iff, Pi.neg_apply, intVectors, Prod.forall,
       Equiv.prodComm_apply, Submodule.mem_mk, AddSubmonoid.mem_mk, AddSubsemigroup.mem_mk,
@@ -97,7 +98,8 @@ attribute [local simp] _root_.funext_iff
 /-- Let c be a unit of Ô with cBarc = −1 and t' = −t. The change of coordinates `flipCoords` sends
 an adelic matrix x to u·ε_s x* ε_t, with ε_s, ε_t the standard forms and u the idele (1,
 cα/αBar), 1 at infinity. -/
-lemma flipCoords_apply x : (flipCoords (s := s) hc ht).φ x = matToVec ((flipIdele c 1).1 • (stdForm
+lemma flipCoords_apply x : (flipCoords (s := s) hc ht).φ x =
+    matToVec ((flipIdele c 1).val • (stdForm
   E s * (vecToMat x)ᴴ * stdForm E t)) := by
   simp [flipCoords, stdForm, matToVec, vecToMat, field, Prod.ext_iff, mul_assoc,
     mul_left_comm, mul_comm]
@@ -111,10 +113,10 @@ lemma flipCoords_map_omega {V'} g h f : (flipCoords hc rfl).map ((V.hom W).ω (o
   apply ω_map
   all_goals try solve | simp [↓onHom_mulVec, flipCoords_apply, mat_inv]
   simp only [RingHom.id_apply, pairChar_apply, SubmonoidClass.coe_pow,
-    ContinuousMonoidHom.pow_apply, Circle.coe_pow]
+    _root_.pow_apply, Circle.coe_pow]
   convert weilMultiplier_neg _ (onHom (g, h))⁻¹.mat_neg <;>
     try solve | simp [← adelicAction_Δ, det_onHom]
-  rw [weilMultiplier, finMultiplier, ((saturatingElem _).2.map_of_le_comap
+  rw [weilMultiplier, finMultiplier, ((saturatingElem _).property.map_of_le_comap
     (reindexRingEquiv _ (.prodComm ..)).toRingHom (by tauto)).glMultiplier_transpose]
   focus
     congr 2 with
@@ -128,8 +130,8 @@ lemma flipCoords_map_omega {V'} g h f : (flipCoords hc rfl).map ((V.hom W).ω (o
 cBarαBar/α), c the fixed finite idele with cBarc = −1. -/
 @[simps -isSimp] noncomputable def flipSpace : Space E _ (-t) := ⟨-V.J, .scalar _
   (star (flipIdele Weil.normNegOne 1)) * V.x, by
-  have norm : (Weil.normNegOne (E := E) : Ô E).1 *
-      star (Weil.normNegOne (E := E) : Ô E).1 = -1 :=
+  have norm : (Weil.normNegOne (E := E) : Ô E).val *
+      star (Weil.normNegOne (E := E) : Ô E).val = -1 :=
     (mul_comm ..).trans star_normNegOne_mul_self
   simp [Matrix.map_neg, V.gram_point, stdForm, ← smul_eq_diagonal_mul, ← diagonal_smul,
     Prod.ext_iff, star_one, star_star, mul_assoc, mul_left_comm, mul_comm,
@@ -138,27 +140,28 @@ cBarαBar/α), c the fixed finite idele with cBarc = −1. -/
 /-- Let V' have signs opposite to V and x_{V'} l = (1, conj(cα/αBar))·x_V. For each b some z of
 modulus one has θ^{W,V'}_{b⁻¹υ^{rk W}, a'⁻¹υ^{rk V}}(f^φ)(h, lg) = z θ^{V,W}_{a',b}(f)(g,h)
 for all a', f, g, h, φ being `flipCoords`. -/
-lemma exists_pairTheta_flip V' (l : G E t') (hl : V'.x.1 * l.mat = star (flipIdele c 1).1 • V.x) b :
+lemma exists_pairTheta_flip V' (l : G E t') (hl : V'.x.val * l.mat = star (flipIdele c 1).val • V.x)
+    b :
   ∃ z, ‖z‖ = 1 ∧ ∀ a' f g h g', g'.mat = l.mat * g.mat → pairTheta W V' (b⁻¹ * upsilonU1 ^ card n)
   (a'⁻¹ * upsilonU1 ^ card a) ((flipCoords hc ht).map f) (h, g') =
   z * pairTheta V W a' b f (g, h) :=
   have ⟨z, k, H⟩ := (flipCoords hc ht).exists_theta_omega_map (V.hom W) (W.hom V') (onHom (1, l))
     fun _ ↦ W.mem_ratVectors_hom.2 ∘ .imp' (V.J⁻¹ * ·ᴴ * W.J)
     (by simp_all [← conjTranspose_map_toAdele, V.map_J_inv, W.map_J, flipCoords_apply,
-    ← V'.x.1.mul_assoc, conjTranspose_nonsing_inv, ↓onHom_mulVec]) ∘ V.mem_ratVectors_hom.1
-  ⟨(b⁻¹ * upsilonU1 ^ card n).1 l.det / z, by simpa, by
+    ← V'.x.val.mul_assoc, conjTranspose_nonsing_inv, ↓onHom_mulVec]) ∘ V.mem_ratVectors_hom.1
+  ⟨(b⁻¹ * upsilonU1 ^ card n).val l.det / z, by simpa, by
     cases ht; intros; have : z ≠ 0 := by grind [norm_zero]
     simp [ext_mat (g' := l * .neg _) (by simpa), *, pairTheta, field, flipCoords_map_omega,
     rep_apply_apply, ← onHom.map_mul, mul_pow]⟩
 
 /-- The ℂ-algebra map on polynomials sending the variable X_(τ,i,j) to −s_i t_j X_(τ,j,i):
 transposition with signs. -/
-noncomputable def flipPoly t s := bind₁ fun p :
+noncomputable def flipPoly t s := aeval (R := ℂ) fun p :
     InfinitePlace E × n × a ↦ (homSigns (-t) s p.2 : ℂ) • X (R := ℂ) (p.1, p.2.swap)
 
 lemma realMap_flipCoords_polyVector P : (flipCoords (s := s) hc ht).realMap (polyVector _ P) =
   polyVector _ (flipPoly t' s P) := by
-  ext; simp [realMap, ← aeval_eq_eval, aeval_bind₁, ↓vac_realEquiv, flipPoly]
+  ext; simp [realMap, ← aeval_eq_eval, comp_aeval_apply, ↓vac_realEquiv, flipPoly]
   congr; aesop (add simp [holCoord_eq, flipCoords, mul_comm])
 
 end GRH

@@ -34,7 +34,7 @@ theorem canonicalPi_polynomial_quadratic (N : ℕ) {κ : Kappa} (noise : Canonic
   have hk := phi43QuadraticIndex_mem k
   simp only [phi43QuadraticIndices, Finset.mem_insert, Finset.mem_singleton] at hk
   change (hairerCanonicalData (κ := κ) N noise).localPiBasis x
-    (phi43QuadraticSymbolOfIndex k.1) y = evalParabolic (MvPolynomial.monomial k.1 1) (y - x)
+    (phi43QuadraticSymbolOfIndex k.val) y = evalParabolic (MvPolynomial.monomial k.val 1) (y - x)
   rcases hk with hk | hk | hk | hk | hk | hk | hk | hk | hk | hk | hk
   all_goals rw [hk]
   all_goals

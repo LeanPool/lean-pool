@@ -49,13 +49,6 @@ theorem dite_boole_smul {α β : Type _} [Zero α] [SMulZeroClass β α] (P : Pr
     (dite P (fun x => r • a x) fun _ => 0) = r • dite P (fun x => a x) fun _ => 0 := by
   rw [smul_dite, smul_zero]
 
-theorem star_dite (P : Prop) [Decidable P] {α : Type _} [InvolutiveStar α] (a : P → α)
-    (b : ¬P → α) :
-    star (dite P (fun i => a i) fun i => b i) = dite P (fun i => star (a i)) fun i => star (b i) :=
-  by
-  rw [eq_comm, dite_eq_iff']
-  simp_all
-
 theorem dite_tmul {R N₁ N₂ : Type _} [CommSemiring R] [AddCommGroup N₁] [AddCommGroup N₂]
     [Module R N₁] [Module R N₂] (P : Prop) [Decidable P] (x₁ : P → N₁) (x₂ : N₂) :
     (dite P (fun h => x₁ h) fun _ => 0) ⊗ₜ[R] x₂ = dite P (fun h => x₁ h ⊗ₜ[R] x₂) fun _ => 0 := by

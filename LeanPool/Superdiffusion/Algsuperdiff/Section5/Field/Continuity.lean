@@ -53,29 +53,29 @@ variable {d : ℕ} {gamma : ℝ}
 
 private theorem continuous_shell_entry (j : ShellField d) (i k : Fin d) :
     Continuous fun z : Vec d => j z i k :=
-  (continuous_apply k).comp ((continuous_apply i).comp j.1.1.continuous)
+  (continuous_apply k).comp ((continuous_apply i).comp j.val.1.continuous)
 
 /-- The ascending tail converges uniformly on the origin cube of scale `ell`. -/
 private theorem tendstoUniformlyOn_upperTail (omega : FullSample d gamma) (ell : ℕ)
     (i k : Fin d) :
     TendstoUniformlyOn
       (fun q z => ∑ r ∈ Finset.range q,
-        (omega.1.1 ((ell : ℤ) + 1 + (r : ℤ)) z i k -
-          omega.1.1 ((ell : ℤ) + 1 + (r : ℤ)) 0 i k))
+        (omega.val.val ((ell : ℤ) + 1 + (r : ℤ)) z i k -
+          omega.val.val ((ell : ℤ) + 1 + (r : ℤ)) 0 i k))
       (fun z => ∑' r : ℕ,
-        (omega.1.1 ((ell : ℤ) + 1 + (r : ℤ)) z i k -
-          omega.1.1 ((ell : ℤ) + 1 + (r : ℤ)) 0 i k))
+        (omega.val.val ((ell : ℤ) + 1 + (r : ℤ)) z i k -
+          omega.val.val ((ell : ℤ) + 1 + (r : ℤ)) 0 i k))
       Filter.atTop (openCubeSet (originCube d (ell : ℤ))) := by
   refine tendstoUniformlyOn_tsum_nat
     (u := fun r : ℕ => (d : ℝ) *
-      localCubeDerivNorm (ell : ℤ) (omega.1.1 ((ell : ℤ) + 1 + (r : ℤ))) *
+      localCubeDerivNorm (ell : ℤ) (omega.val.val ((ell : ℤ) + 1 + (r : ℤ))) *
         ((1 / 2 : ℝ) * (3 : ℝ) ^ (ell : ℤ)))
     (((summable_localCubeDerivNorm_ascending omega ell ((ell : ℤ) + 1)).mul_left
       (d : ℝ)).mul_right _) fun r z hz => ?_
   have hbound := abs_entry_sub_le_of_mem_openOriginCube (ell : ℤ)
-    (omega.1.1 ((ell : ℤ) + 1 + (r : ℤ))) hz i k
+    (omega.val.val ((ell : ℤ) + 1 + (r : ℤ))) hz i k
   have hcoef : (0 : ℝ) ≤ (d : ℝ) *
-      localCubeDerivNorm (ell : ℤ) (omega.1.1 ((ell : ℤ) + 1 + (r : ℤ))) :=
+      localCubeDerivNorm (ell : ℤ) (omega.val.val ((ell : ℤ) + 1 + (r : ℤ))) :=
     mul_nonneg (Nat.cast_nonneg d) (localCubeDerivNorm_nonneg _ _)
   rw [Real.norm_eq_abs]
   exact hbound.trans
@@ -85,14 +85,14 @@ private theorem continuousOn_upperTail (omega : FullSample d gamma) (ell : ℕ)
     (i k : Fin d) :
     ContinuousOn
       (fun z : Vec d => ∑' r : ℕ,
-        (omega.1.1 ((ell : ℤ) + 1 + (r : ℤ)) z i k -
-          omega.1.1 ((ell : ℤ) + 1 + (r : ℤ)) 0 i k))
+        (omega.val.val ((ell : ℤ) + 1 + (r : ℤ)) z i k -
+          omega.val.val ((ell : ℤ) + 1 + (r : ℤ)) 0 i k))
       (openCubeSet (originCube d (ell : ℤ))) := by
   refine (tendstoUniformlyOn_upperTail omega ell i k).continuousOn ?_
   refine (Filter.Eventually.of_forall fun q => ?_).frequently
   refine Continuous.continuousOn ?_
   refine continuous_finsetSum (Finset.range q) fun r _ => ?_
-  exact (continuous_shell_entry (omega.1.1 ((ell : ℤ) + 1 + (r : ℤ))) i k).sub
+  exact (continuous_shell_entry (omega.val.val ((ell : ℤ) + 1 + (r : ℤ))) i k).sub
     continuous_const
 
 /-- **Continuity of the normalized field, entrywise.** -/
@@ -103,15 +103,15 @@ theorem continuous_streamField_entry (omega : FullSample d gamma) (i k : Fin d) 
   obtain ⟨ell, hx⟩ := exists_nat_mem_openOriginCube x
   have hsplit : (fun z : Vec d => streamField omega z i k) =
       fun z : Vec d =>
-        (cutoff (ell : ℤ) omega.1 z i k - cutoff (ell : ℤ) omega.1 0 i k) +
-          ∑' r : ℕ, (omega.1.1 ((ell : ℤ) + 1 + (r : ℤ)) z i k -
-            omega.1.1 ((ell : ℤ) + 1 + (r : ℤ)) 0 i k) := by
+        (cutoff (ell : ℤ) omega.val z i k - cutoff (ell : ℤ) omega.val 0 i k) +
+          ∑' r : ℕ, (omega.val.val ((ell : ℤ) + 1 + (r : ℤ)) z i k -
+            omega.val.val ((ell : ℤ) + 1 + (r : ℤ)) 0 i k) := by
     funext z
     exact streamField_eq_cutoff_add_upperTail omega (ell : ℤ) z i k
   have hcont : ContinuousOn (fun z : Vec d => streamField omega z i k)
       (openCubeSet (originCube d (ell : ℤ))) := by
     rw [hsplit]
-    exact (((continuous_cutoff_entry (ell : ℤ) omega.1 i k).sub
+    exact (((continuous_cutoff_entry (ell : ℤ) omega.val i k).sub
       continuous_const).continuousOn).add (continuousOn_upperTail omega ell i k)
   exact (hcont x hx).continuousAt
     ((isOpen_openCubeSet (originCube d (ell : ℤ))).mem_nhds hx)

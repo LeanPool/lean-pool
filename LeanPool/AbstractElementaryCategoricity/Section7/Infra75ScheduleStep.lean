@@ -37,12 +37,12 @@ theorem infra_75_edge_index_small {K : AbstractElementaryClass.{u}} {S : SystemS
     rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
     exact Cardinal.add_lt_of_lt hinf hb hι
   have : Finite S.Vertex := S.vertexFinite
-  have hV : #S.Vertex < μ := (Cardinal.lt_aleph0_of_finite S.Vertex).trans_le hinf
-  let toProd : κ → (bIdx ⊕ ι) × S.Vertex := fun p => ⟨p.1, p.2.1⟩
+  have hV : #S.Vertex < μ := (Cardinal.mk_lt_aleph0 S.Vertex).trans_le hinf
+  let toProd : κ → (bIdx ⊕ ι) × S.Vertex := fun p => ⟨p.1, p.2.val⟩
   have hinj : Function.Injective toProd := by
     intro p q h
     have hk : p.1 = q.1 := congrArg Prod.fst h
-    have hj : p.2.1 = q.2.1 := congrArg Prod.snd h
+    have hj : p.2.val = q.2.val := congrArg Prod.snd h
     cases p with
     | mk k s =>
       cases q with
@@ -82,13 +82,14 @@ theorem infra_75_append_edges {K : AbstractElementaryClass.{u}} {S : SystemShape
     let full := seqJoint b c
     let κ := Σ k : bIdx ⊕ ι, {j : S.Vertex // S.specified (full k).1 j}
     let edgeY : κ → Occurrence K S (W.asSystem hμ Y) :=
-      fun p => ⟨p.2.1, (W.asSystem hμ Y).edge p.2.2 (full p.1).2⟩
+      fun p => ⟨p.2.val, (W.asSystem hμ Y).edge p.2.property (full p.1).2⟩
     let full₂ := seqJoint b₂ c₂
     let hvtx : ∀ k, (full k).1 = (full₂ k).1 :=
       sameGalois_vertex incl hincl incl₂ hincl₂ full full₂ hmatch
     let edgeY₂ : κ → Occurrence K S (W.asSystem hμ Y₂) :=
-      fun p => ⟨p.2.1,
-        (W.asSystem hμ Y₂).edge (show S.specified (full₂ p.1).1 p.2.1 from hvtx p.1 ▸ p.2.2)
+      fun p => ⟨p.2.val,
+        (W.asSystem hμ Y₂).edge
+          (show S.specified (full₂ p.1).1 p.2.val from hvtx p.1 ▸ p.2.property)
           (full₂ p.1).2⟩
     #κ < μ ∧ #(ι ⊕ κ) < μ ∧
       SameGaloisType
@@ -229,7 +230,7 @@ theorem infra_75_occ_le {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
   have : Finite S.Vertex := S.vertexFinite
   by_cases hV : Nonempty S.Vertex
   · have hpos : #S.Vertex ≠ 0 := Cardinal.mk_ne_zero_iff.mpr hV
-    have hle : #S.Vertex ≤ μ := (Cardinal.lt_aleph0_of_finite S.Vertex).le.trans hinf
+    have hle : #S.Vertex ≤ μ := (Cardinal.mk_lt_aleph0 S.Vertex).le.trans hinf
     rw [Cardinal.mul_eq_right hinf hle hpos]
   · have hE : IsEmpty S.Vertex := not_nonempty_iff.mp hV
     have h0 : #S.Vertex = 0 := Cardinal.mk_eq_zero_iff.mpr hE
@@ -336,13 +337,13 @@ theorem infra_75_one_stage {K : AbstractElementaryClass.{u}} {S : SystemShape.{u
     infra_75_append_edges W hinf incl hincl incl₂ hincl₂ b b₂ cB cB₂ hb hcardB hgalB
   let κE := Σ k : bIdx ⊕ ιB, {j : S.Vertex // S.specified (seqJoint b cB k).1 j}
   let edgeY : κE → Occurrence K S (W.asSystem _ Y) :=
-    fun q => ⟨q.2.1, (W.asSystem _ Y).edge q.2.2 (seqJoint b cB q.1).2⟩
+    fun q => ⟨q.2.val, (W.asSystem _ Y).edge q.2.property (seqJoint b cB q.1).2⟩
   let full₂ := seqJoint b₂ cB₂
   let hvtx :=
     sameGalois_vertex incl hincl incl₂ hincl₂ (seqJoint b cB) full₂ hgalB
   let edgeY₂ : κE → Occurrence K S (W.asSystem _ Y₂) :=
-    fun q => ⟨q.2.1,
-      (W.asSystem _ Y₂).edge (show S.specified (full₂ q.1).1 q.2.1 from hvtx q.1 ▸ q.2.2)
+    fun q => ⟨q.2.val,
+      (W.asSystem _ Y₂).edge (show S.specified (full₂ q.1).1 q.2.val from hvtx q.1 ▸ q.2.property)
         (full₂ q.1).2⟩
   have hUse :
       #κE < μ ∧ #(ιB ⊕ κE) < μ ∧

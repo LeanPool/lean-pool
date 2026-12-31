@@ -222,10 +222,10 @@ direction of $S$ in $\Phi$)"). -/
 def DirAgrees (s : Set S) (γs : List S) (e : Set S) (γe : List S) : Prop :=
   ∃ (f : Icc (0 : ℝ) 1 ≃ₜ closure s) (t₁ t₂ : Icc (0 : ℝ) 1),
     t₁ < t₂ ∧ e ⊆ s ∧
-    γs.head? = some (f ⟨0, left_mem_Icc.mpr zero_le_one⟩).1 ∧
-    γs.getLast? = some (f ⟨1, right_mem_Icc.mpr zero_le_one⟩).1 ∧
-    γe.head? = some (f t₁).1 ∧
-    γe.getLast? = some (f t₂).1
+    γs.head? = some (f ⟨0, left_mem_Icc.mpr zero_le_one⟩).val ∧
+    γs.getLast? = some (f ⟨1, right_mem_Icc.mpr zero_le_one⟩).val ∧
+    γe.head? = some (f t₁).val ∧
+    γe.getLast? = some (f t₂).val
 
 /-- A frame `Φ` in `Σ` (Graph Minors XIX, Section 3, page 329): "A *frame $\Phi$ in $\Sigma$*
 consists of a directed drawing in $\Sigma$ (which we also
@@ -340,9 +340,9 @@ theorem isWQO_ofPreorder_iff (α : Type w) [Preorder α] :
 /-- The `Preorder` on the subtype `↑Ω.E` induced by a `QuasiOrder α`. -/
 @[instance_reducible]
 def toSubtypePreorder (Ω : QuasiOrder α) : Preorder Ω.E where
-  le x y := Ω.le x.1 y.1
-  le_refl x := Ω.refl x.1 x.2
-  le_trans x y z h₁ h₂ := Ω.trans x.1 x.2 y.1 y.2 z.1 z.2 h₁ h₂
+  le x y := Ω.le x.val y.val
+  le_refl x := Ω.refl x.val x.property
+  le_trans x y z h₁ h₂ := Ω.trans x.val x.property y.val y.property z.val z.property h₁ h₂
 
 /-- A `QuasiOrder` `Ω` satisfies `Ω.IsWQO` if and only if the induced preorder on `↑Ω.E` satisfies
 `WellQuasiOrderedLE`. -/
@@ -352,7 +352,7 @@ theorem isWQO_iff_wellQuasiOrderedLE (Ω : QuasiOrder α) :
   constructor
   · intro h
     refine ⟨fun f ↦ ?_⟩
-    obtain ⟨i, j, hij, hle⟩ := h (fun n ↦ (f n).1) (fun n ↦ (f n).2)
+    obtain ⟨i, j, hij, hle⟩ := h (fun n ↦ (f n).val) (fun n ↦ (f n).property)
     exact ⟨i, j, hij, hle⟩
   · intro h f hf
     obtain ⟨i, j, hij, hle⟩ := h.wqo (fun n ↦ ⟨f n, hf n⟩)

@@ -341,7 +341,7 @@ theorem realized_residual_jets_zero (hds : SmoothCoefficients d)
       (basePressure a F.data.h W.axis.normalization d) y.1 y.2) z = 0 := by
   rw [(SolenoidalDiagonal.iteratedFDeriv_eventuallyEq
     (realized_residual_germ_zero W Q M hd hbase houter hds henergy ha hz) m).self_of_nhds,
-    iteratedFDeriv_fun_zero, Pi.zero_apply]
+    iteratedFDeriv_fun_zero]
 
 end SchemeRealization
 
@@ -1127,11 +1127,9 @@ theorem stressForce_zero_right (upper : ℝ) (B : ℕ) {z : ProblemStatement.Spa
   have ht0 := htheta.self_of_nhds
   have ha0 := haxial.self_of_nhds
   have htd : SimilarityProfile.partialS theta p = 0 := by
-    simp only [SimilarityProfile.partialS, htheta.fderiv_eq, fderiv_fun_const, Pi.zero_apply,
-        _root_.zero_apply]
+    simp only [SimilarityProfile.partialS, htheta.fderiv_eq, fderiv_fun_const, _root_.zero_apply]
   have had : SimilarityProfile.partialS axial p = 0 := by
-    simp only [SimilarityProfile.partialS, haxial.fderiv_eq, fderiv_fun_const, Pi.zero_apply,
-        _root_.zero_apply]
+    simp only [SimilarityProfile.partialS, haxial.fderiv_eq, fderiv_fun_const, _root_.zero_apply]
   change BaseResidual.stressForce theta axial z = 0
   simp only [BaseResidual.stressForce, SlowResidualMatching.tangentialStressForce,
     LeadingStress.radialDivergence]
@@ -1158,7 +1156,7 @@ theorem stressForce_jets_zero_in_exterior (upper : ℝ) (B m : ℕ) {z : Problem
     iteratedFDeriv ℝ m (stressForce H v upper B) z = 0 := by
   rw [(SolenoidalDiagonal.iteratedFDeriv_eventuallyEq (stressForce_exterior_germ H v upper B ht hX)
       m).self_of_nhds,
-    iteratedFDeriv_fun_zero, Pi.zero_apply]
+    iteratedFDeriv_fun_zero]
 
 theorem stressForce_core_germ (upper : ℝ) (B : ℕ) {z : ProblemStatement.SpaceTime}
     (ht : z.1 < 1) (hX : (cartesianChart F.data.h z).2.1 < NominalConeAssembly.activeLeft W) :
@@ -1171,7 +1169,7 @@ theorem stressForce_jets_zero_in_core (upper : ℝ) (B m : ℕ) {z : ProblemStat
     iteratedFDeriv ℝ m (stressForce H v upper B) z = 0 := by
   rw [(SolenoidalDiagonal.iteratedFDeriv_eventuallyEq (stressForce_core_germ H v upper B ht hX)
       m).self_of_nhds,
-    iteratedFDeriv_fun_zero, Pi.zero_apply]
+    iteratedFDeriv_fun_zero]
 
 /-- The exterior comparison uses the actual coefficient formulas, not a
 separately assumed support or heat-flow conclusion. -/

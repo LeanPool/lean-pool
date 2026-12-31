@@ -178,26 +178,27 @@ private theorem exists_rep_ridge_of_typeD {X : Set E} (hX : PolytopeSet X)
     (h20 : (extremePoints ℝ X).ncard ≤ 20) {G : Face X} (hG : G.rank = 5)
     (hG9 : 9 ≤ (extremePoints ℝ (G : Set E)).ncard) (hu : charge (G : Set E) = 1)
     {F : {F : Face X // F.rank = 5}}
-    (hD : CombEquiv (F.1 : Set E) (simplexModel 2 ×ˢ simplexModel 2)) :
+    (hD : CombEquiv (F.val : Set E) (simplexModel 2 ×ˢ simplexModel 2)) :
     ∃ F' : {F : Face X // F.rank = 5}, (Quotient.mk _ F' : AntipodalPairs X 5) = Quotient.mk _ F ∧
-      (F'.1 : Set E) ≠ G ∧ CombEquiv (F'.1 : Set E) (simplexModel 2 ×ˢ simplexModel 2) ∧
-      ∃ R : Face X, R.rank = 4 ∧ (R : Set E) = (F'.1 : Set E) ∩ G := by
-  have hFp : PolytopeSet (F.1 : Set E) := F.1.isFaceOf.polytopeSet hX
-  have h4F : finrank ℝ (vectorSpan ℝ (F.1 : Set E)) = 4 :=
-    Face.finrank_vectorSpan_of_rank_eq_add_one F.1 (k := 4) F.2
+      (F'.val : Set E) ≠ G ∧ CombEquiv (F'.val : Set E) (simplexModel 2 ×ˢ simplexModel 2) ∧
+      ∃ R : Face X, R.rank = 4 ∧ (R : Set E) = (F'.val : Set E) ∩ G := by
+  have hFp : PolytopeSet (F.val : Set E) := F.val.isFaceOf.polytopeSet hX
+  have h4F : finrank ℝ (vectorSpan ℝ (F.val : Set E)) = 4 :=
+    Face.finrank_vectorSpan_of_rank_eq_add_one F.val (k := 4) F.property
   obtain ⟨-, -, hu0, -⟩ := hD.signature_typeD hFp h4F
-  have hGF : (G : Set E) ≠ F.1 := fun h ↦ by rw [h] at hu; omega
-  have hGF' : (G : Set E) ≠ -(F.1 : Set E) := fun h ↦ by rw [h, charge_neg] at hu; omega
-  obtain ⟨R, hR, hRe | hRe⟩ := hc.exists_ridge_eq_inter_of_combEquiv_D hX hfull h5 h20 F.2 hD hG
+  have hGF : (G : Set E) ≠ F.val := fun h ↦ by rw [h] at hu; omega
+  have hGF' : (G : Set E) ≠ -(F.val : Set E) := fun h ↦ by rw [h, charge_neg] at hu; omega
+  obtain ⟨R, hR, hRe | hRe⟩ :=
+      hc.exists_ridge_eq_inter_of_combEquiv_D hX hfull h5 h20 F.property hD hG
     hGF hGF' (Or.inl hG9)
   · exact ⟨F, rfl, fun h ↦ hGF h.symm, hD, R, hR, hRe⟩
   · let F' : {F : Face X // F.rank = 5} :=
-      ⟨⟨-(F.1 : Set E), hc.isFaceOf_neg F.1.isFaceOf⟩,
-        (Face.rank_eq_of_coe_eq_neg (F := F.1) rfl).trans F.2⟩
+      ⟨⟨-(F.val : Set E), hc.isFaceOf_neg F.val.isFaceOf⟩,
+        (Face.rank_eq_of_coe_eq_neg (F := F.val) rfl).trans F.property⟩
     refine ⟨F', Quotient.sound (Or.inr (neg_neg _).symm), fun h ↦ hGF' h.symm, combEquiv_neg hD,
       ⟨-(R : Set E), hc.isFaceOf_neg R.isFaceOf⟩, ?_, ?_⟩
     · exact (Face.rank_eq_of_coe_eq_neg (F := R) rfl).trans hR
-    · change -(R : Set E) = -(F.1 : Set E) ∩ G
+    · change -(R : Set E) = -(F.val : Set E) ∩ G
       rw [hRe]
       ext x
       simp [Set.mem_neg]
@@ -227,8 +228,8 @@ theorem ncard_typeD_le_two_of_E2 {X : Set E} (hX : PolytopeSet X)
       ∃ (K : {K : Face (G : Set E) // K.rank = 4 ∧
           CombEquiv (K : Set E) (simplexModel 2 ×ˢ simplexModel 1)})
         (F' : {F : Face X // F.rank = 5}),
-        (Quotient.mk _ F' : AntipodalPairs X 5) = π.1 ∧ (F'.1 : Set E) ≠ G ∧
-          (K.1 : Set E) = (F'.1 : Set E) ∩ G := by
+        (Quotient.mk _ F' : AntipodalPairs X 5) = π.val ∧ (F'.val : Set E) ≠ G ∧
+          (K.val : Set E) = (F'.val : Set E) ∩ G := by
     rintro ⟨π, F, rfl, hD⟩
     obtain ⟨F', hF'F, hF'G, hF'D, R, hR, hRe⟩ :=
       exists_rep_ridge_of_typeD hX hfull hc h5 h20 hG hG9 hu hD
@@ -238,24 +239,24 @@ theorem ncard_typeD_le_two_of_E2 {X : Set E} (hX : PolytopeSet X)
   -- the map is injective: a ridge lies in exactly two facets, one of which is `G`
   have hinj : Function.Injective φ := by
     intro π₁ π₂ h
-    let R₀ : Face X := G.ofFace (φ π₁).1
-    have hR₀ : R₀.rank = 3 + 1 := (φ π₁).2.1
-    have hR₀G : R₀ ≤ G := (φ π₁).1.isFaceOf.isExtreme.subset
+    let R₀ : Face X := G.ofFace (φ π₁).val
+    have hR₀ : R₀.rank = 3 + 1 := (φ π₁).property.1
+    have hR₀G : R₀ ≤ G := (φ π₁).val.isFaceOf.isExtreme.subset
     have hR₀F : ∀ π : {π : AntipodalPairs X 5 // IsTypeDPair π}, φ π = φ π₁ →
-        R₀ ≤ (F' π).1 := fun π hπ x hx ↦ by
-      have hx' : x ∈ ((φ π).1 : Set E) := by rw [hπ]; exact hx
+        R₀ ≤ (F' π).val := fun π hπ x hx ↦ by
+      have hx' : x ∈ ((φ π).val : Set E) := by rw [hπ]; exact hx
       rw [hφ π] at hx'
       exact hx'.1
     have hcard := hX.natCard_facets_ge_ridge hX5 R₀ hR₀
     obtain ⟨y, -, hy⟩ := (Nat.card_eq_two_iff' (⟨G, hR₀G, hG.trans (by norm_num)⟩ :
       {F : Face X // R₀ ≤ F ∧ F.rank = 3 + 2})).1 hcard
     have hne : ∀ (π : {π : AntipodalPairs X 5 // IsTypeDPair π}) (hπ : φ π = φ π₁),
-        (⟨(F' π).1, hR₀F π hπ, (F' π).2⟩ : {F : Face X // R₀ ≤ F ∧ F.rank = 3 + 2}) ≠
+        (⟨(F' π).val, hR₀F π hπ, (F' π).property⟩ : {F : Face X // R₀ ≤ F ∧ F.rank = 3 + 2}) ≠
           ⟨G, hR₀G, hG.trans (by norm_num)⟩ := fun π hπ h ↦
-      hF'G π (congrArg (fun K : {F : Face X // R₀ ≤ F ∧ F.rank = 3 + 2} ↦ (K.1 : Set E)) h)
+      hF'G π (congrArg (fun K : {F : Face X // R₀ ≤ F ∧ F.rank = 3 + 2} ↦ (K.val : Set E)) h)
     have h12 := (hy _ (hne π₁ rfl)).trans (hy _ (hne π₂ h.symm)).symm
-    have hF : (F' π₁).1 = (F' π₂).1 :=
-      congrArg (fun K : {F : Face X // R₀ ≤ F ∧ F.rank = 3 + 2} ↦ K.1) h12
+    have hF : (F' π₁).val = (F' π₂).val :=
+      congrArg (fun K : {F : Face X // R₀ ≤ F ∧ F.rank = 3 + 2} ↦ K.val) h12
     exact Subtype.ext (by rw [← hF'π π₁, ← hF'π π₂, Subtype.ext hF])
   have hle := Nat.card_le_card_of_injective φ hinj
   have hS : Nat.card {π : AntipodalPairs X 5 // IsTypeDPair π} =

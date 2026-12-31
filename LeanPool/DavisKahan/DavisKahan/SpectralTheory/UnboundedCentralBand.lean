@@ -360,7 +360,7 @@ theorem re_inner_le_of_reducingRestriction_realSpectrum_subset_Iic
   have hres : IsSelfAdjoint (TauCeti.LinearPMap.reducingRestriction A U hred) :=
     TauCeti.LinearPMap.reducingRestriction_isSelfAdjoint A U hred hA.dense_domain hA
   have hxdom : (⟨(x : H), hx⟩ : U) ∈
-      (TauCeti.LinearPMap.reducingRestriction A U hred).domain := x.2
+      (TauCeti.LinearPMap.reducingRestriction A U hred).domain := x.property
   have hb := re_inner_le_of_realSpectrum_subset_Iic hres h
     (⟨⟨(x : H), hx⟩, hxdom⟩ :
       (TauCeti.LinearPMap.reducingRestriction A U hred).domain)
@@ -378,7 +378,7 @@ theorem le_re_inner_of_reducingRestriction_realSpectrum_subset_Ici
   have hres : IsSelfAdjoint (TauCeti.LinearPMap.reducingRestriction A U hred) :=
     TauCeti.LinearPMap.reducingRestriction_isSelfAdjoint A U hred hA.dense_domain hA
   have hxdom : (⟨(x : H), hx⟩ : U) ∈
-      (TauCeti.LinearPMap.reducingRestriction A U hred).domain := x.2
+      (TauCeti.LinearPMap.reducingRestriction A U hred).domain := x.property
   have hb := le_re_inner_of_realSpectrum_subset_Ici hres h
     (⟨⟨(x : H), hx⟩, hxdom⟩ :
       (TauCeti.LinearPMap.reducingRestriction A U hred).domain)

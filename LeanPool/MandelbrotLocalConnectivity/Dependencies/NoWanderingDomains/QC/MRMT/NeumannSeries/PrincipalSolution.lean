@@ -495,7 +495,8 @@ theorem exists_lp_fixedPoint_beltrami {μ g : ℂ → ℂ} {p : ℝ≥0∞} {C :
   have hμtop : eLpNormEssSup μ volume ≠ ⊤ := hμfin
   -- `μ` is essentially bounded: `MemLp μ ⊤`.
   have hμLinf : MemLp μ ⊤ volume := by
-    rw [MemLp, eLpNorm_exponent_top hμmeas.aestronglyMeasurable]
+    rw [memLp_iff_eLpNorm_of_ne_zero ENNReal.top_ne_zero,
+      eLpNorm_exponent_top hμmeas.aestronglyMeasurable]
     exact lt_of_le_of_ne le_top hμtop
   -- The multiplier preserves `Lᵖ`.
   have hμmul : ∀ {u : ℂ → ℂ}, MemLp u p volume → MemLp (fun z => μ z * u z) p volume :=

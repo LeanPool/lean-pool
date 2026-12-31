@@ -27,16 +27,16 @@ noncomputable section
 full Markoff surface. -/
 theorem subtypeVal_image_puncturedGammaOrbit
     {R : Type*} [CommRing R] (x : PuncturedMarkoffSurface R) :
-    Subtype.val '' puncturedGammaOrbit x = gammaOrbit x.1 := by
+    Subtype.val '' puncturedGammaOrbit x = gammaOrbit x.val := by
   ext y
   constructor
   · rintro ⟨z, hz, rfl⟩
-    change ∃ g : Gamma R, g • x.1 = z.1
+    change ∃ g : Gamma R, g • x.val = z.val
     change ∃ g : Gamma R, g • x = z at hz
     obtain ⟨g, rfl⟩ := hz
     exact ⟨g, rfl⟩
   · intro hy
-    change ∃ g : Gamma R, g • x.1 = y at hy
+    change ∃ g : Gamma R, g • x.val = y at hy
     obtain ⟨g, hgy⟩ := hy
     refine ⟨g • x, ?_, ?_⟩
     · change ∃ h : Gamma R, h • x = g • x
@@ -46,7 +46,7 @@ theorem subtypeVal_image_puncturedGammaOrbit
 /-- Puncturing does not change the cardinality of a nonzero Gamma orbit. -/
 theorem puncturedGammaOrbit_ncard_eq_gammaOrbit_ncard
     {R : Type*} [CommRing R] (x : PuncturedMarkoffSurface R) :
-    (puncturedGammaOrbit x).ncard = (gammaOrbit x.1).ncard := by
+    (puncturedGammaOrbit x).ncard = (gammaOrbit x.val).ncard := by
   rw [← subtypeVal_image_puncturedGammaOrbit x]
   exact (Set.ncard_image_of_injective _ Subtype.val_injective).symm
 
@@ -55,12 +55,12 @@ theorem prime_le_twenty_pow_puncturedGammaOrbit_ncard_cube
     (p : ℕ) [Fact p.Prime] (hpTwo : p ≠ 2) (hpThree : p ≠ 3)
     (x : PuncturedMarkoffSurface (ZMod p)) :
     p ≤ 20 ^ (puncturedGammaOrbit x).ncard ^ 3 := by
-  have hxne : x.1.1 ≠ origin := by
+  have hxne : x.val.val ≠ origin := by
     intro hx
-    apply x.2
+    apply x.property
     apply Subtype.ext
     exact hx
-  have h := prime_le_twenty_pow_gammaOrbit_ncard_cube p hpTwo hpThree x.1 hxne
+  have h := prime_le_twenty_pow_gammaOrbit_ncard_cube p hpTwo hpThree x.val hxne
   rwa [puncturedGammaOrbit_ncard_eq_gammaOrbit_ncard]
 
 /-- The exact exponential opening bound implies a uniform cube-root logarithmic lower bound.

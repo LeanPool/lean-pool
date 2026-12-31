@@ -72,8 +72,8 @@ theorem exists_polynomial_carlsonAssociated_exponent_reduction
     let D := {z : ι → ℂ // z ∈ carlsonRVariableDomain}
     let A := MvPolynomial ι ℂ
     let : Module A (D → ℂ) := Module.compHom _
-      (RingHom.pi (fun z : D => MvPolynomial.eval z.1))
-    let F : ℂ → D → ℂ := fun u z => carlsonRIntegral u b z.1
+      (RingHom.pi (fun z : D => MvPolynomial.eval z.val))
+    let F : ℂ → D → ℂ := fun u z => carlsonRIntegral u b z.val
     let P : Submodule A (D → ℂ) :=
       Submodule.span A (Set.range (fun j : Fin (Fintype.card ι) => F (t - (j : ℕ))))
     let Q := denominatorClosure P
@@ -87,7 +87,7 @@ theorem exists_polynomial_carlsonAssociated_exponent_reduction
       have hsum : ∑ j ∈ Finset.range (Fintype.card ι + 1), C j • F (-a - j) = 0 := by
         ext z
         simp only [Finset.sum_apply, Pi.zero_apply]
-        exact sum_carlsonAssociatedRecurrencePolynomial_mul_rIntegral a hb z.2
+        exact sum_carlsonAssociatedRecurrencePolynomial_mul_rIntegral a hb z.property
       have hmem : ∑ j ∈ (Finset.range (Fintype.card ι + 1)).erase i,
           C j • F (-a - j) ∈ Q := by
         apply Q.sum_mem

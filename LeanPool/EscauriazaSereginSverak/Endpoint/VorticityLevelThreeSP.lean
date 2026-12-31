@@ -486,6 +486,118 @@ private theorem vorticityLevelThree_interiorBoxProperties
     (vorticityBox_isOpen x₀ _ _ t₀).measurableSet
   exact ⟨hsub, hmeas, hWb.subset hsub⟩
 
+/-- Replace the energy in an eventual bound of time slices by the absolute value of a larger
+constant. -/
+private theorem vorticityLevelThree_squareBound_weaken {I : Set ℝ} {B : Set Vec3} {Ch E K : ℝ}
+    (hCh : 0 ≤ Ch) {f : ℕ → Vec3 × ℝ → ℝ}
+    (h : ∀ᶠ n in atTop, ∀ t ∈ I, ∫ x in B, f n (x, t) ^ 2 ≤ Ch * E + 1) (hE : E ≤ K) :
+    ∀ᶠ n in atTop, ∀ t ∈ I, ∫ x in B, f n (x, t) ^ 2 ≤ Ch * |K| + 1 := by
+  filter_upwards [h] with n hn t ht
+  refine (hn t ht).trans ?_
+  gcongr
+  exact hE.trans (le_abs_self K)
+
+/-- The div–curl chain `vorticityChain` started from the radius `47 / 64`, with the radii of the
+smaller balls written out. -/
+private theorem vorticityLevelThree_chain :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (x₀ : Vec3) (t : ℝ) (U w : Fin 3 → Vec3 × ℝ → ℝ)
+      (G Ω1 : Fin 3 → Fin 3 → Vec3 × ℝ → ℝ) (D2 Ω2 : Fin 3 → Fin 3 → Fin 3 → Vec3 × ℝ → ℝ),
+      (∀ i, ContDiff ℝ (⊤ : ℕ∞) (U i)) → (∀ i j, ContDiff ℝ (⊤ : ℕ∞) (G i j)) →
+      (∀ i j k, ContDiff ℝ (⊤ : ℕ∞) (D2 i j k)) → (∀ i, Continuous (w i)) →
+      (∀ i j, Continuous (Ω1 i j)) → (∀ i j k, Continuous (Ω2 i j k)) →
+      (∀ x ∈ vec3Ball x₀ (47 / 64), ∑ i : Fin 3, spatialPartial (U i) i (x, t) = 0) →
+      (∀ x ∈ vec3Ball x₀ (47 / 64), ∀ i k : Fin 3, spatialPartial (U k) i (x, t) -
+        spatialPartial (U i) k (x, t) = vorticityAntisym (fun l => w l (x, t)) i k) →
+      (∀ x ∈ vec3Ball x₀ (47 / 64), ∀ i j : Fin 3,
+        spatialPartial (U i) j (x, t) = G i j (x, t)) →
+      (∀ x ∈ vec3Ball x₀ (47 / 64), ∀ m : Fin 3,
+        ∑ i : Fin 3, spatialPartial (G i m) i (x, t) = 0) →
+      (∀ x ∈ vec3Ball x₀ (47 / 64), ∀ m i k : Fin 3, spatialPartial (G k m) i (x, t) -
+        spatialPartial (G i m) k (x, t) = vorticityAntisym (fun l => Ω1 l m (x, t)) i k) →
+      (∀ x ∈ vec3Ball x₀ (47 / 64), ∀ i j k : Fin 3,
+        spatialPartial (G i j) k (x, t) = D2 i j k (x, t)) →
+      (∀ x ∈ vec3Ball x₀ (47 / 64), ∀ j k : Fin 3,
+        ∑ i : Fin 3, spatialPartial (D2 i j k) i (x, t) = 0) →
+      (∀ x ∈ vec3Ball x₀ (47 / 64), ∀ j k i c : Fin 3, spatialPartial (D2 c j k) i (x, t) -
+        spatialPartial (D2 i j k) c (x, t) = vorticityAntisym (fun l => Ω2 l j k (x, t)) i c) →
+      (∫ x in vec3Ball x₀ (46 / 64), ∑ i : Fin 3, ∑ j : Fin 3, G i j (x, t) ^ 2 ≤
+        C * ∫ x in vec3Ball x₀ (47 / 64),
+          (∑ l : Fin 3, w l (x, t) ^ 2 + ∑ i : Fin 3, U i (x, t) ^ 2)) ∧
+      (∫ x in vec3Ball x₀ (45 / 64), ∑ i : Fin 3, ∑ j : Fin 3, ∑ k : Fin 3,
+          D2 i j k (x, t) ^ 2 ≤
+        C * ∫ x in vec3Ball x₀ (46 / 64), (∑ l : Fin 3, ∑ m : Fin 3, Ω1 l m (x, t) ^ 2 +
+          ∑ i : Fin 3, ∑ j : Fin 3, G i j (x, t) ^ 2)) ∧
+      (∫ x in vec3Ball x₀ (44 / 64), ∑ i : Fin 3, ∑ j : Fin 3, ∑ k : Fin 3, ∑ c : Fin 3,
+          spatialPartial (D2 i j k) c (x, t) ^ 2 ≤
+        C * ∫ x in vec3Ball x₀ (45 / 64), (∑ l : Fin 3, ∑ j : Fin 3, ∑ k : Fin 3,
+          Ω2 l j k (x, t) ^ 2 + ∑ i : Fin 3, ∑ j : Fin 3, ∑ k : Fin 3, D2 i j k (x, t) ^ 2)) ∧
+      (∀ x, vec3EuclideanNorm (x - x₀) ≤ 43 / 64 → ∀ i j : Fin 3,
+        G i j (x, t) ^ 2 ≤ C * ∫ y in vec3Ball x₀ (44 / 64), (G i j (y, t) ^ 2 +
+          ∑ k : Fin 3, D2 i j k (y, t) ^ 2 +
+            ∑ k : Fin 3, ∑ c : Fin 3, spatialPartial (D2 i j k) c (y, t) ^ 2)) := by
+  obtain ⟨C, hC, h⟩ := vorticityChain (ρ := 47 / 64) (by norm_num)
+  have e1 : (47 / 64 : ℝ) - 1 / 64 = 46 / 64 := by norm_num
+  have e2 : (47 / 64 : ℝ) - 2 / 64 = 45 / 64 := by norm_num
+  have e3 : (47 / 64 : ℝ) - 3 / 64 = 44 / 64 := by norm_num
+  have e4 : (47 / 64 : ℝ) - 4 / 64 = 43 / 64 := by norm_num
+  rw [e1, e2, e3, e4] at h
+  exact ⟨C, hC, h⟩
+
+/-- A doubly indexed sum of squares of continuous functions is continuous. -/
+private theorem vorticityLevelThree_continuous_sq_sum_two {f : Fin 3 → Fin 3 → Vec3 × ℝ → ℝ}
+    (hf : ∀ i j, Continuous (f i j)) :
+    Continuous fun z => ∑ i : Fin 3, ∑ j : Fin 3, f i j z ^ 2 :=
+  continuous_finsetSum _ fun i _ => continuous_finsetSum _ fun j _ => (hf i j).pow 2
+
+/-- A triply indexed sum of squares of continuous functions is continuous. -/
+private theorem vorticityLevelThree_continuous_sq_sum_three
+    {f : Fin 3 → Fin 3 → Fin 3 → Vec3 × ℝ → ℝ} (hf : ∀ i j k, Continuous (f i j k)) :
+    Continuous fun z => ∑ i : Fin 3, ∑ j : Fin 3, ∑ k : Fin 3, f i j k z ^ 2 :=
+  continuous_finsetSum _ fun i _ => vorticityLevelThree_continuous_sq_sum_two (hf i)
+
+/-- Passage to the limit in the integrated product bound of the smooth approximations. -/
+private theorem vorticityLevelThree_product_limit {S W : Set (Vec3 × ℝ)} {K : ℝ}
+    (hSb : Bornology.IsBounded S) (hSW : S ⊆ W) (bm : (Vec3 × ℝ → ℝ) → ℕ → Vec3 × ℝ → ℝ)
+    {G Ω1 : Fin 3 → Fin 3 → Vec3 × ℝ → ℝ} {D2 : Fin 3 → Fin 3 → Fin 3 → Vec3 × ℝ → ℝ}
+    (hG : ∀ i j, MemLp (G i j) 2 (volume.restrict W))
+    (hD2 : ∀ i j k, MemLp (D2 i j k) 2 (volume.restrict W))
+    (hΩ1 : ∀ i j, MemLp (Ω1 i j) 2 (volume.restrict W))
+    (hc : ∀ f : Vec3 × ℝ → ℝ, MemLp f 2 (volume.restrict W) → ∀ n, Continuous (bm f n))
+    (hlim : ∀ f : Vec3 × ℝ → ℝ, MemLp f 2 (volume.restrict W) →
+      Tendsto (fun n => eLpNorm (bm f n - f) 2 (volume.restrict S)) atTop (𝓝 0))
+    (hK : ∀ᶠ n in atTop, ∫ z in S, (∑ i : Fin 3, ∑ j : Fin 3, bm (G i j) n z ^ 2) *
+      ((∑ i : Fin 3, ∑ j : Fin 3, ∑ k : Fin 3, bm (D2 i j k) n z ^ 2) +
+        ∑ i : Fin 3, ∑ j : Fin 3, bm (Ω1 i j) n z ^ 2) ≤ K) :
+    Integrable (fun y => (∑ i : Fin 3, ∑ j : Fin 3, G i j y ^ 2) *
+        ((∑ i : Fin 3, ∑ j : Fin 3, ∑ k : Fin 3, D2 i j k y ^ 2) +
+          ∑ i : Fin 3, ∑ j : Fin 3, Ω1 i j y ^ 2)) (volume.restrict S) ∧
+      ∫ y in S, (∑ i : Fin 3, ∑ j : Fin 3, G i j y ^ 2) *
+        ((∑ i : Fin 3, ∑ j : Fin 3, ∑ k : Fin 3, D2 i j k y ^ 2) +
+          ∑ i : Fin 3, ∑ j : Fin 3, Ω1 i j y ^ 2) ≤ K := by
+  let ι := (Fin 3 × Fin 3) ⊕ ((Fin 3 × Fin 3 × Fin 3) ⊕ (Fin 3 × Fin 3))
+  let A : ι → Vec3 × ℝ → ℝ := Sum.elim (fun p => G p.1 p.2)
+    (Sum.elim (fun p => D2 p.1 p.2.1 p.2.2) (fun p => Ω1 p.1 p.2))
+  let an : ι → ℕ → Vec3 × ℝ → ℝ := fun p n => bm (A p) n
+  have hA : ∀ p, MemLp (A p) 2 (volume.restrict W) := by
+    rintro (⟨i, j⟩ | ⟨i, j, k⟩ | ⟨i, j⟩)
+    · exact hG i j
+    · exact hD2 i j k
+    · exact hΩ1 i j
+  exact vorticity_integral_le_of_L2_tendsto (μ := volume.restrict S) (ι := ι)
+    (a := an) (A := A)
+    (fun p n => vorticity_memLp_two_of_continuous_bounded (hc _ (hA p) n) hSb)
+    (fun p => (hA p).mono_measure (Measure.restrict_mono hSW le_rfl))
+    (fun p => hlim _ (hA p))
+    (H := fun v => (∑ i : Fin 3, ∑ j : Fin 3, v (Sum.inl (i, j)) ^ 2) *
+      ((∑ i : Fin 3, ∑ j : Fin 3, ∑ k : Fin 3, v (Sum.inr (Sum.inl (i, j, k))) ^ 2) +
+        ∑ i : Fin 3, ∑ j : Fin 3, v (Sum.inr (Sum.inr (i, j))) ^ 2))
+    (by fun_prop) (fun v => by positivity)
+    (fun n => vorticity_integrableOn_of_continuous_bounded
+      ((vorticityLevelThree_continuous_sq_sum_two fun i j => hc _ (hG i j) n).mul
+        ((vorticityLevelThree_continuous_sq_sum_three fun i j k => hc _ (hD2 i j k) n).add
+          (vorticityLevelThree_continuous_sq_sum_two fun i j => hc _ (hΩ1 i j) n))) hSb)
+    hK
+
 /-- The third-level product bound. -/
 theorem vorticityLevelThree_SP (M Kw K1 K0 K2 K3 : ℝ) (hM : 0 ≤ M) :
     ∃ K : ℝ, 0 ≤ K ∧ ∀ (x₀ : Vec3) (a t₀ : ℝ) (U : Fin 3 → Vec3 × ℝ → ℝ)
@@ -549,7 +661,7 @@ theorem vorticityLevelThree_SP (M Kw K1 K0 K2 K3 : ℝ) (hM : 0 ≤ M) :
             ∑ i : Fin 3, ∑ j : Fin 3, Ω1 i j y ^ 2) ≤ K := by
   obtain ⟨Ch, hCh, hsup⟩ := vorticity_heatSup_bm (r := 47 / 64) (R := 48 / 64) (κ := 1 / 64)
     (by norm_num) (by norm_num) (by norm_num)
-  obtain ⟨Cc, hCc, hchain⟩ := vorticityChain (ρ := 47 / 64) (by norm_num)
+  obtain ⟨Cc, hCc, hchain⟩ := vorticityLevelThree_chain
   set AU : ℝ := 3 * (M ^ 2 * (volume (vec3Ball (0 : Vec3) (47 / 64))).toReal) with hAUdef
   set H4 : ℝ := Cc * (3 * (Ch * |Kw| + 1) + AU) with hH4def
   set H5 : ℝ := Cc * (9 * (Ch * |K1| + 1) + H4) with hH5def
@@ -589,25 +701,16 @@ theorem vorticityLevelThree_SP (M Kw K1 K0 K2 K3 : ℝ) (hM : 0 ≤ M) :
       (vorticity_indicator_bound hWm hM (by filter_upwards [hUb] with z hz using hz i)) z
   -- uniform-in-time bounds of the vorticity and its first derivatives
   have hsw : ∀ᶠ n in atTop, ∀ i : Fin 3, ∀ t ∈ Icc (a + 1 / 64) t₀,
-      ∫ x in vec3Ball x₀ (47 / 64), bm (vorticityCurl G i) n (x, t) ^ 2 ≤ Ch * |Kw| + 1 := by
-    rw [eventually_all]
-    intro i
-    filter_upwards [(hsup x₀ a t₀ (vorticityCurl G i) (F i) (by linarith only [hat]) hta (hw i)
-      (hF i) (hheatw i) ε hεpos hεlim).1] with n hn t ht
-    refine (hn t ht).trans ?_
-    gcongr
-    exact (hKw i).trans (le_abs_self Kw)
+      ∫ x in vec3Ball x₀ (47 / 64), bm (vorticityCurl G i) n (x, t) ^ 2 ≤ Ch * |Kw| + 1 :=
+    eventually_all.2 fun i => vorticityLevelThree_squareBound_weaken hCh
+      (hsup x₀ a t₀ (vorticityCurl G i) (F i) (by linarith only [hat]) hta (hw i)
+        (hF i) (hheatw i) ε hεpos hεlim).1 (hKw i)
   have hsΩ : ∀ᶠ n in atTop, ∀ i m : Fin 3, ∀ t ∈ Icc (a + 1 / 64) t₀,
-      ∫ x in vec3Ball x₀ (47 / 64), bm (Ω1 i m) n (x, t) ^ 2 ≤ Ch * |K1| + 1 := by
-    rw [eventually_all]
-    intro i
-    rw [eventually_all]
-    intro m
-    filter_upwards [(hsup x₀ a t₀ (Ω1 i m) (fun j => F' i j m) (by linarith only [hat]) hta
-      (hΩ1 i m) (fun j => hF' i j m) (hheatΩ i m) ε hεpos hεlim).1] with n hn t ht
-    refine (hn t ht).trans ?_
-    gcongr
-    exact (hK1 i m).trans (le_abs_self K1)
+      ∫ x in vec3Ball x₀ (47 / 64), bm (Ω1 i m) n (x, t) ^ 2 ≤ Ch * |K1| + 1 :=
+    eventually_all.2 fun i => eventually_all.2 fun m =>
+      vorticityLevelThree_squareBound_weaken hCh
+        (hsup x₀ a t₀ (Ω1 i m) (fun j => F' i j m) (by linarith only [hat]) hta
+          (hΩ1 i m) (fun j => hF' i j m) (hheatΩ i m) ε hεpos hεlim).1 (hK1 i m)
   -- helpers on balls
   have hsl : ∀ h : Vec3 × ℝ → ℝ, Continuous h → ∀ t : ℝ, Continuous (fun x : Vec3 => h (x, t)) :=
     fun h hh t => hh.comp (continuous_id.prodMk continuous_const)
@@ -620,48 +723,23 @@ theorem vorticityLevelThree_SP (M Kw K1 K0 K2 K3 : ℝ) (hM : 0 ≤ M) :
   have hc : ∀ f : Vec3 × ℝ → ℝ, MemLp f 2 (volume.restrict W) → ∀ n,
       Continuous (bm f n) := fun f hf n => (hbmS f hf n).continuous
   -- the chain at each time
-  have hchainSlice : ∀ n t, t ∈ Icc (a + 1 / 64) t₀ →
-      (∫ x in vec3Ball x₀ (46 / 64), ∑ i : Fin 3, ∑ j : Fin 3,
-        bm (G i j) n (x, t) ^ 2 ≤ Cc * ∫ x in vec3Ball x₀ (47 / 64),
-          (∑ l : Fin 3, bm (vorticityCurl G l) n (x, t) ^ 2 +
-            ∑ i : Fin 3, bm (U i) n (x, t) ^ 2)) ∧
-      (∫ x in vec3Ball x₀ (45 / 64), ∑ i : Fin 3, ∑ j : Fin 3, ∑ k : Fin 3,
-        bm (D2 i j k) n (x, t) ^ 2 ≤ Cc * ∫ x in vec3Ball x₀ (46 / 64),
-          (∑ l : Fin 3, ∑ m : Fin 3, bm (Ω1 l m) n (x, t) ^ 2 +
-            ∑ i : Fin 3, ∑ j : Fin 3, bm (G i j) n (x, t) ^ 2)) ∧
-      (∫ x in vec3Ball x₀ (44 / 64), ∑ i : Fin 3, ∑ j : Fin 3, ∑ k : Fin 3, ∑ c : Fin 3,
-        spatialPartial (bm (D2 i j k) n) c (x, t) ^ 2 ≤ Cc * ∫ x in vec3Ball x₀ (45 / 64),
-          (∑ l : Fin 3, ∑ j : Fin 3, ∑ k : Fin 3, bm (Ω2 l j k) n (x, t) ^ 2 +
-            ∑ i : Fin 3, ∑ j : Fin 3, ∑ k : Fin 3, bm (D2 i j k) n (x, t) ^ 2)) ∧
-      (∀ x, vec3EuclideanNorm (x - x₀) ≤ 43 / 64 → ∀ i j : Fin 3,
-        bm (G i j) n (x, t) ^ 2 ≤ Cc * ∫ y in vec3Ball x₀ (44 / 64),
-          (bm (G i j) n (y, t) ^ 2 + ∑ k : Fin 3, bm (D2 i j k) n (y, t) ^ 2 +
-            ∑ k : Fin 3, ∑ c : Fin 3, spatialPartial (bm (D2 i j k) n) c (y, t) ^ 2)) := by
-    intro n t ht
-    have hreg : ∀ x ∈ vec3Ball x₀ (47 / 64),
-        (x, t) ∈ vec3Ball x₀ (47 / 64) ×ˢ Ioc (a + 1 / 128) t₀ := fun x hx =>
-      ⟨hx, by linarith only [ht.1], ht.2⟩
-    obtain ⟨c1, c2, c3, c4⟩ := hchain x₀ t (fun i => bm (U i) n)
+  have hreg : ∀ t ∈ Icc (a + 1 / 64) t₀, ∀ x ∈ vec3Ball x₀ (47 / 64),
+      (x, t) ∈ vec3Ball x₀ (47 / 64) ×ˢ Ioc (a + 1 / 128) t₀ := fun t ht x hx =>
+    ⟨hx, by linarith only [ht.1], ht.2⟩
+  have hchainSlice := fun n t (ht : t ∈ Icc (a + 1 / 64) t₀) =>
+    hchain x₀ t (fun i => bm (U i) n)
       (fun i => bm (vorticityCurl G i) n) (fun i j => bm (G i j) n) (fun i j => bm (Ω1 i j) n)
       (fun i j k => bm (D2 i j k) n) (fun i j k => bm (Ω2 i j k) n)
       (fun i => hbmS _ (hU i) n) (fun i j => hbmS _ (hG i j) n)
       (fun i j k => hbmS _ (hD2 i j k) n) (fun i => hc _ (hw i) n) (fun i j => hc _ (hΩ1 i j) n)
       (fun i j k => hc _ (hΩ2 i j k) n)
-      (fun x hx => (hrel n _ (hreg x hx)).1) (fun x hx => (hrel n _ (hreg x hx)).2.1)
-      (fun x hx => (hrel n _ (hreg x hx)).2.2.1) (fun x hx => (hrel n _ (hreg x hx)).2.2.2.1)
-      (fun x hx => (hrel n _ (hreg x hx)).2.2.2.2.1)
-      (fun x hx => (hrel n _ (hreg x hx)).2.2.2.2.2.1)
-      (fun x hx => (hrel n _ (hreg x hx)).2.2.2.2.2.2.1)
-      (fun x hx => (hrel n _ (hreg x hx)).2.2.2.2.2.2.2.1)
-    have e1 : (47 / 64 : ℝ) - 1 / 64 = 46 / 64 := by norm_num
-    have e2 : (47 / 64 : ℝ) - 2 / 64 = 45 / 64 := by norm_num
-    have e3 : (47 / 64 : ℝ) - 3 / 64 = 44 / 64 := by norm_num
-    have e4 : (47 / 64 : ℝ) - 4 / 64 = 43 / 64 := by norm_num
-    rw [e1] at c1 c2
-    rw [e2] at c2 c3
-    rw [e3] at c3 c4
-    rw [e4] at c4
-    exact ⟨c1, c2, c3, c4⟩
+      (fun x hx => (hrel n _ (hreg t ht x hx)).1) (fun x hx => (hrel n _ (hreg t ht x hx)).2.1)
+      (fun x hx => (hrel n _ (hreg t ht x hx)).2.2.1)
+      (fun x hx => (hrel n _ (hreg t ht x hx)).2.2.2.1)
+      (fun x hx => (hrel n _ (hreg t ht x hx)).2.2.2.2.1)
+      (fun x hx => (hrel n _ (hreg t ht x hx)).2.2.2.2.2.1)
+      (fun x hx => (hrel n _ (hreg t ht x hx)).2.2.2.2.2.2.1)
+      (fun x hx => (hrel n _ (hreg t ht x hx)).2.2.2.2.2.2.2.1)
   have hper := vorticityLevelThree_timeSliceBounds x₀ a t₀ M Ch Cc AU H4 H5 Q Kw K1
     hCc hAUdef hH4def hH5def hQdef U G Ω1 D2 Ω2 bm hU hG hD2 hΩ1 hw hc hUn hsw hsΩ hsl hib hmonoB
     hchainSlice
@@ -672,7 +750,7 @@ theorem vorticityLevelThree_SP (M Kw K1 K0 K2 K3 : ℝ) (hM : 0 ≤ M) :
       (hc f hf n) hWb) hf (vorticityBackMollify_tendsto_restrict hWm hWm subset_rfl hf hεlim hεpos)
   have ⟨hevG, hevD, hevΩ⟩ := vorticityLevelThree_eventualSquareBounds bm G D2 Ω2 hG hD2 hΩ2
     hc hWb htend hK0 hK2 hK3
-  -- continuity of the smooth integrands
+  -- the smooth integrands
   set Sf : ℕ → Vec3 × ℝ → ℝ := fun n z => ∑ i : Fin 3, ∑ j : Fin 3, bm (G i j) n z ^ 2
     with hSfdef
   set Df : ℕ → Vec3 × ℝ → ℝ := fun n z => ∑ i : Fin 3, ∑ j : Fin 3, ∑ k : Fin 3,
@@ -683,18 +761,6 @@ theorem vorticityLevelThree_SP (M Kw K1 K0 K2 K3 : ℝ) (hM : 0 ≤ M) :
     bm (Ω2 i j k) n z ^ 2 with hTfdef
   set Ef : ℕ → Vec3 × ℝ → ℝ := fun n z => ∑ i : Fin 3, ∑ j : Fin 3, ∑ k : Fin 3, ∑ c : Fin 3,
     spatialPartial (bm (D2 i j k) n) c z ^ 2 with hEfdef
-  have cSf : ∀ n, Continuous (Sf n) := fun n => continuous_finsetSum _ fun i _ =>
-    continuous_finsetSum _ fun j _ => (hc _ (hG i j) n).pow 2
-  have cDf : ∀ n, Continuous (Df n) := fun n => continuous_finsetSum _ fun i _ =>
-    continuous_finsetSum _ fun j _ => continuous_finsetSum _ fun k _ => (hc _ (hD2 i j k) n).pow 2
-  have cOf : ∀ n, Continuous (Of n) := fun n => continuous_finsetSum _ fun i _ =>
-    continuous_finsetSum _ fun j _ => (hc _ (hΩ1 i j) n).pow 2
-  have cTf : ∀ n, Continuous (Tf n) := fun n => continuous_finsetSum _ fun i _ =>
-    continuous_finsetSum _ fun j _ => continuous_finsetSum _ fun k _ => (hc _ (hΩ2 i j k) n).pow 2
-  have cEf : ∀ n, Continuous (Ef n) := fun n => continuous_finsetSum _ fun i _ =>
-    continuous_finsetSum _ fun j _ => continuous_finsetSum _ fun k _ =>
-      continuous_finsetSum _ fun c _ =>
-        (CKN.spatialPartial_contDiff (hbmS _ (hD2 i j k) n) c).continuous.pow 2
   have hbox : ∀ (f : Vec3 × ℝ → ℝ) (r b : ℝ), Continuous f →
       IntegrableOn f (vec3Ball x₀ r ×ˢ Ioo b t₀) := fun f r b hf =>
     vorticityHeatSmooth_integrableOn_box hf x₀ r b t₀
@@ -719,7 +785,13 @@ theorem vorticityLevelThree_SP (M Kw K1 K0 K2 K3 : ℝ) (hM : 0 ≤ M) :
       by simpa [Sf, Df, Ef] using h2sum,
       by simpa [Ef, Tf, Df] using h3⟩
   have hEv := vorticityLevelThree_integratedProductEstimate hCc hQ Sf Df Of Tf Ef
-    cSf cDf cOf cTf cEf
+    (fun n => vorticityLevelThree_continuous_sq_sum_two fun i j => hc _ (hG i j) n)
+    (fun n => vorticityLevelThree_continuous_sq_sum_three fun i j k => hc _ (hD2 i j k) n)
+    (fun n => vorticityLevelThree_continuous_sq_sum_two fun i j => hc _ (hΩ1 i j) n)
+    (fun n => vorticityLevelThree_continuous_sq_sum_three fun i j k => hc _ (hΩ2 i j k) n)
+    (fun n => continuous_finsetSum _ fun i _ =>
+      vorticityLevelThree_continuous_sq_sum_three fun j k c =>
+        (CKN.spatialPartial_contDiff (hbmS _ (hD2 i j k) n) c).continuous)
     (fun n z => by simp only [Sf]; positivity)
     (fun n z => by simp only [Df]; positivity)
     (fun n z => by simp only [Of]; positivity)
@@ -727,29 +799,8 @@ theorem vorticityLevelThree_SP (M Kw K1 K0 K2 K3 : ℝ) (hM : 0 ≤ M) :
     (fun n z => by simp only [Ef]; positivity)
     hbox hmonoW hperAgg hevG hevD hevΩ
   -- Fatou
-  set W' := (vec3Ball x₀ (43 / 64) ×ˢ Ioo (a + 1 / 32) t₀ : Set (Vec3 × ℝ)) with hW'def
   obtain ⟨hW'W, hW'm, hW'b⟩ := vorticityLevelThree_interiorBoxProperties x₀ a t₀ W hWb hsubW
-  let ι := (Fin 3 × Fin 3) ⊕ ((Fin 3 × Fin 3 × Fin 3) ⊕ (Fin 3 × Fin 3))
-  let A : ι → Vec3 × ℝ → ℝ := Sum.elim (fun p => G p.1 p.2)
-    (Sum.elim (fun p => D2 p.1 p.2.1 p.2.2) (fun p => Ω1 p.1 p.2))
-  let an : ι → ℕ → Vec3 × ℝ → ℝ := fun p n => bm (A p) n
-  have hA : ∀ p, MemLp (A p) 2 (volume.restrict W) := by
-    rintro (⟨i, j⟩ | ⟨i, j, k⟩ | ⟨i, j⟩)
-    · exact hG i j
-    · exact hD2 i j k
-    · exact hΩ1 i j
-  have hfatou := vorticity_integral_le_of_L2_tendsto (μ := volume.restrict W') (ι := ι)
-    (a := an) (A := A)
-    (fun p n => vorticity_memLp_two_of_continuous_bounded (hc _ (hA p) n) hW'b)
-    (fun p => (hA p).mono_measure (Measure.restrict_mono hW'W le_rfl))
-    (fun p => vorticityBackMollify_tendsto_restrict hWm hW'm hW'W (hA p) hεlim hεpos)
-    (H := fun v => (∑ i : Fin 3, ∑ j : Fin 3, v (Sum.inl (i, j)) ^ 2) *
-      ((∑ i : Fin 3, ∑ j : Fin 3, ∑ k : Fin 3, v (Sum.inr (Sum.inl (i, j, k))) ^ 2) +
-        ∑ i : Fin 3, ∑ j : Fin 3, v (Sum.inr (Sum.inr (i, j))) ^ 2))
-    (by fun_prop) (fun v => by positivity)
-    (fun n => vorticity_integrableOn_of_continuous_bounded ((cSf n).mul ((cDf n).add (cOf n)))
-      hW'b)
-    hEv
-  exact hfatou
+  exact vorticityLevelThree_product_limit hW'b hW'W bm hG hD2 hΩ1 hc
+    (fun f hf => vorticityBackMollify_tendsto_restrict hWm hW'm hW'W hf hεlim hεpos) hEv
 
 end ESS

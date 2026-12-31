@@ -169,7 +169,7 @@ def legendreRationalPointEquivFrobeniusFixed (u v : F) :
     ⟨fun P Q h ↦ legendrePointBaseChange_injective u v (congrArg Subtype.val h),
       fun P ↦ by
         obtain ⟨P₀, hP₀⟩ :=
-          exists_baseChange_eq_of_legendrePointFrobenius_eq u v P.1 P.2
+          exists_baseChange_eq_of_legendrePointFrobenius_eq u v P.val P.property
         exact ⟨P₀, Subtype.ext hP₀⟩⟩
 
 /-- Point cardinality is the cardinality of the Frobenius fixed-point subtype. -/
@@ -225,13 +225,13 @@ def legendreHasseWitnessEndomorphism (u v : F)
 def legendreFrobeniusFixedEquivKernel (u v : F) :
     {P : (legendreAffineOverClosure u v).Point // legendrePointFrobenius u v P = P} ≃
       (legendreFrobeniusMinusIdentityHom u v).ker where
-  toFun P := ⟨P.1, by
-    change legendrePointFrobeniusHom u v P.1 - P.1 = 0
-    rw [legendrePointFrobeniusHom_apply, P.2, sub_self]⟩
-  invFun P := ⟨P.1, by
-    have hP := P.2
-    change legendrePointFrobeniusHom u v P.1 - P.1 = 0 at hP
-    exact legendrePointFrobeniusHom_apply u v P.1 ▸ sub_eq_zero.mp hP⟩
+  toFun P := ⟨P.val, by
+    change legendrePointFrobeniusHom u v P.val - P.val = 0
+    rw [legendrePointFrobeniusHom_apply, P.property, sub_self]⟩
+  invFun P := ⟨P.val, by
+    have hP := P.property
+    change legendrePointFrobeniusHom u v P.val - P.val = 0 at hP
+    exact legendrePointFrobeniusHom_apply u v P.val ▸ sub_eq_zero.mp hP⟩
   left_inv P := Subtype.ext rfl
   right_inv P := Subtype.ext rfl
 

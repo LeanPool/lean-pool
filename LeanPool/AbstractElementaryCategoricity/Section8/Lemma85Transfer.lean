@@ -80,16 +80,16 @@ private theorem cofinal_ordinal (I : Type u) [LinearOrder I] [Nonempty I] :
   have hc : IsCofinal s := isCofinal_setOfPred_imp_lt r
   have : Nonempty s := hc.nonempty.to_subtype
   have : NoMaxOrder s := hc.noMaxOrder
-  have : WellFoundedLT s := (InvImage.wf (fun x : s => x.1) (IsWellOrder.wf (r := r))).mono
+  have : WellFoundedLT s := (InvImage.wf (fun x : s => x.val) (IsWellOrder.wf (r := r))).mono
     (fun (a b : s) (hab : a < b) => by
-      rcases trichotomous_of r a.1 b.1 with h | h | h
+      rcases trichotomous_of r a.val b.val with h | h | h
       · exact h
       · exact False.elim (ne_of_lt hab (Subtype.ext h))
-      · exact False.elim ((a.2 _ h).asymm hab))
+      · exact False.elim ((a.property _ h).asymm hab))
   let δ := Ordinal.type (α := s) (· < ·)
   have hδ : 0 < δ := bot_lt_iff_ne_bot.2 (Ordinal.type_ne_zero_of_nonempty _)
   let f : ∀ i : Ordinal.{u}, i < δ → I :=
-    fun i hi => (Ordinal.enum (α := s) (· < ·) ⟨i, hi⟩).1
+    fun i hi => (Ordinal.enum (α := s) (· < ·) ⟨i, hi⟩).val
   refine ⟨δ, hδ, Order.isSuccLimit_iff_of_orderBot.2
     ⟨ne_of_gt hδ, Ordinal.isSuccPrelimit_type_lt⟩, f, ?_, ?_⟩
   · intro i j hi hj hij
@@ -120,9 +120,9 @@ theorem infra_85_mark_at_limit [CategoricalUnbounded K]
   refine ⟨R1 ∩ R2, h1.inter h2, ?_⟩
   rintro μ ⟨hμ1, hμ2⟩ hμ C q hq hfin hstage
   have hqμ : #q.idx < μ :=
-    (Cardinal.lt_aleph0_of_finite _).trans_le (W.eligible_infinite μ hμ)
+    (Cardinal.mk_lt_aleph0 _).trans_le (W.eligible_infinite μ hμ)
   have hqcf : #q.idx < C.δ.cof :=
-    (Cardinal.lt_aleph0_of_finite _).trans_le
+    (Cardinal.mk_lt_aleph0 _).trans_le
       (Ordinal.aleph0_le_cof_iff.2 (Ordinal.one_lt_cof_iff.2 C.hlim.2))
   obtain ⟨i, hi, hfree⟩ := hlocal μ hμ1 hμ C q hq hqμ hqcf
   obtain ⟨e, he⟩ := hstage i hi
@@ -289,7 +289,7 @@ theorem isolated_of_transferred_tuple (hW : IsWorkingPackage W)
     (q := asTuple U.incl U.incl_arrow (seqJoint U.mark d)) (r := asTuple j hj (seqJoint b d'))
     (Equiv.refl _) (Equiv.refl _) rfl rfl
     (WorkingScheme.sum_mk_lt_of_lt (W.eligible_infinite _ C.eligible)
-      ((lt_aleph0_of_finite _).trans_le (W.eligible_infinite _ C.eligible)) hα)
+      ((mk_lt_aleph0 _).trans_le (W.eligible_infinite _ C.eligible)) hα)
     he (hd α d' hα)
 
 theorem dominated_of_transfer (hW : IsWorkingPackage W)
@@ -467,7 +467,7 @@ theorem infra_85_stage_transfer [CategoricalUnbounded K]
   have hlev : M.μ = μ := C.level i
   have : Finite M.bIdx := Finite.of_equiv _ (M.realEq.trans (P.arity _ _)).symm
   have hb : #M.bIdx < M.μ :=
-    (Cardinal.lt_aleph0_of_finite _).trans_le (W.eligible_infinite _ M.hμ)
+    (Cardinal.mk_lt_aleph0 _).trans_le (W.eligible_infinite _ M.hμ)
   have htlen : #α < M.μ := hα.trans_eq hlev.symm
   let p := asTuple M.incl M.incl_arrow (seqJoint M.b t)
   let q := asTuple U.incl U.incl_arrow (seqJoint (U.mark ∘ σ) d)

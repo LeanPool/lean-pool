@@ -384,7 +384,7 @@ theorem affineSpan_polytopeFacet [Nontrivial E] {S : Finset E} {u : E}
         rw [Finsupp.linearCombination_apply, Finsupp.sum, sum_inner] at h1
         have h2 : ∑ s ∈ c.support, ⟪c s • (s : E), u⟫ = ∑ s ∈ c.support, c s := by
           refine Finset.sum_congr rfl fun s _ => ?_
-          rw [inner_smul_left, RCLike.conj_to_real, (mem_tightVertices.mp s.2).2, mul_one]
+          rw [inner_smul_left, RCLike.conj_to_real, (mem_tightVertices.mp s.property).2, mul_one]
         rwa [h2] at h1
       have hw_eq : w = ∑ s ∈ c.support, c s • ((s : E) -ᵥ s₀) := by
         rw [← hc, Finsupp.linearCombination_apply, Finsupp.sum]
@@ -393,7 +393,7 @@ theorem affineSpan_polytopeFacet [Nontrivial E] {S : Finset E} {u : E}
       rw [hw_eq]
       refine Submodule.sum_mem _ fun s _ => Submodule.smul_mem _ _ ?_
       exact vsub_mem_vectorSpan ℝ
-        (hF_eq ▸ subset_convexHull ℝ _ s.2) hs₀_F
+        (hF_eq ▸ subset_convexHull ℝ _ s.property) hs₀_F
   ext x
   constructor
   · intro hx
@@ -436,7 +436,7 @@ theorem card_tightVertices_eq_finrank_of_inGeneralPosition [Nontrivial E]
     push Not at hgt
     obtain ⟨T', hT'sub, hT'card⟩ := Finset.exists_subset_card_eq (Nat.succ_le_of_lt hgt)
     let t : Finset S := T'.attach.map
-      ⟨fun x => ⟨x.1, tightVertices_subset S u (hT'sub x.2)⟩,
+      ⟨fun x => ⟨x.val, tightVertices_subset S u (hT'sub x.property)⟩,
         fun a b hab => Subtype.ext (by simpa using congrArg Subtype.val hab)⟩
     have ht_card : t.card = d + 1 := by
       rw [Finset.card_map, Finset.card_attach, hT'card]
@@ -476,16 +476,16 @@ theorem card_tightVertices_eq_finrank_of_inGeneralPosition [Nontrivial E]
   have hcard_eq : T.card = d := le_antisymm hle hge
   refine ⟨hcard_eq, ?_⟩
   let t : Finset S := T.attach.map
-    ⟨fun x => ⟨x.1, tightVertices_subset S u x.2⟩,
+    ⟨fun x => ⟨x.val, tightVertices_subset S u x.property⟩,
       fun a b hab => Subtype.ext (by simpa using congrArg Subtype.val hab)⟩
   have ht_card : t.card ≤ d + 1 := by
     rw [Finset.card_map, Finset.card_attach, hcard_eq]; omega
   have ht_ind : AffineIndepOn ℝ ((↑) : S → E) (t : Set S) := hgp t ht_card
   let e : T ↪ (t : Set S) :=
-    ⟨fun x => ⟨⟨x.1, tightVertices_subset S u x.2⟩, by
+    ⟨fun x => ⟨⟨x.val, tightVertices_subset S u x.property⟩, by
       simp only [Finset.mem_coe, t, Finset.mem_map, Finset.mem_attach, true_and, Subtype.exists]
-      exact ⟨x.1, x.2, rfl⟩⟩,
-    fun a b hab => Subtype.ext (congrArg (fun z : (t : Set S) => (z.1 : E)) hab)⟩
+      exact ⟨x.val, x.property, rfl⟩⟩,
+    fun a b hab => Subtype.ext (congrArg (fun z : (t : Set S) => (z.val : E)) hab)⟩
   exact ht_ind.affineIndependent.comp_embedding e
 
 /-! ### 4. Radial Facet-Cone Tiling -/
@@ -674,12 +674,12 @@ theorem addHaar_convexHull_eq_sum_facetCone [MeasurableSpace E] [BorelSpace E]
     μ (convexHull ℝ (S : Set E)) = ∑ u ∈ facetNormals S, μ (facetCone S u) := by
   classical
   rw [← iUnion_facetCone_eq h0]
-  have hmeas : ∀ u : facetNormals S, NullMeasurableSet (facetCone S u.1) μ := by
+  have hmeas : ∀ u : facetNormals S, NullMeasurableSet (facetCone S u.val) μ := by
     intro u
-    have hF_eq : polytopeFacet S u.1 = convexHull ℝ (tightVertices S u.1 : Set E) :=
-      polytopeFacet_eq_convexHull_tightVertices (facetNormals_subset_polarBody S u.2)
-    have hcone_eq : facetCone S u.1 =
-      convexHull ℝ (insert (0 : E) (tightVertices S u.1 : Set E)) := by
+    have hF_eq : polytopeFacet S u.val = convexHull ℝ (tightVertices S u.val : Set E) :=
+      polytopeFacet_eq_convexHull_tightVertices (facetNormals_subset_polarBody S u.property)
+    have hcone_eq : facetCone S u.val =
+      convexHull ℝ (insert (0 : E) (tightVertices S u.val : Set E)) := by
       unfold facetCone
       rw [hF_eq]
       apply Set.Subset.antisymm
@@ -693,16 +693,16 @@ theorem addHaar_convexHull_eq_sum_facetCone [MeasurableSpace E] [BorelSpace E]
         rcases Set.mem_insert_iff.mp hx with rfl | hxt
         · exact subset_convexHull ℝ _ (Set.mem_insert 0 _)
         · exact subset_convexHull ℝ _ (Set.mem_insert_of_mem 0 (subset_convexHull ℝ _ hxt))
-    have hcomp : IsCompact (facetCone S u.1) := by
+    have hcomp : IsCompact (facetCone S u.val) := by
       rw [hcone_eq]
-      exact ((tightVertices S u.1).finite_toSet.insert (0 : E)).isCompact_convexHull ℝ
+      exact ((tightVertices S u.val).finite_toSet.insert (0 : E)).isCompact_convexHull ℝ
     exact hcomp.isClosed.measurableSet.nullMeasurableSet
   have hpw : Pairwise (Function.onFun (AEDisjoint μ) (fun u : facetNormals S =>
-    facetCone S u.1)) := by
+    facetCone S u.val)) := by
     intro u₁ u₂ hne
-    exact pairwise_aedisjoint_facetCone μ u₁.2 u₂.2 (fun h => hne (Subtype.ext h))
+    exact pairwise_aedisjoint_facetCone μ u₁.property u₂.property (fun h => hne (Subtype.ext h))
   have hunion : (⋃ u ∈ facetNormals S, facetCone S u) =
-      ⋃ u : facetNormals S, facetCone S u.1 := by
+      ⋃ u : facetNormals S, facetCone S u.val := by
     ext x; simp
   rw [hunion, measure_iUnion₀ hpw hmeas, tsum_fintype, Finset.univ_eq_attach,
     Finset.sum_attach (facetNormals S) (fun u => μ (facetCone S u))]

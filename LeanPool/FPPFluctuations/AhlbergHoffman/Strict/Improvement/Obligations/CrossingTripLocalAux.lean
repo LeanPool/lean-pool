@@ -77,7 +77,7 @@ theorem copyWalk_windowAgree_of_subset {n : ℕ+} (hn : latticeConstant g ≤ n)
     (π : RoadPair P g n) (c : RoadCopy Λ) {A B : ℝ} (hAB : A < B) (I : Set Plane)
     (hI : copyTube g n c A B ⊆ I) (x y : World π.U Λ)
     (htrack : ∀ u : ℝ, ‖g.frame ((1 / (n : ℝ)) • walkPoint (copyWalk π c x) u -
-      (1 / (n : ℝ)) • toPlane c.shift - (copyWalk π c x).1.2 u • copyDirection g c)‖ ≤ (g.s : ℝ) /
+      (1 / (n : ℝ)) • toPlane c.shift - (copyWalk π c x).val.2 u • copyDirection g c)‖ ≤ (g.s : ℝ) /
       1000) :
     ∃ κ : ℤ, WindowAgree (copyWalk π c x) (copyWalk π c (mergeWorld I x y)) x.1
       (mergeWorld I x y).1 A B κ := by
@@ -161,10 +161,12 @@ theorem tripValue_mergeWorld_eq (hn : latticeConstant g ≤ n) (π : RoadPair P 
         (max (i' : ℝ) (copyParameterAt g n cB o + 1) + 1) ⊆ R)
     (x y : World π.U Λ)
     (htrackA : ∀ u : ℝ, ‖g.frame ((1 / (n : ℝ)) • walkPoint (copyWalk π cA x) u -
-      (1 / (n : ℝ)) • toPlane cA.shift - (copyWalk π cA x).1.2 u • copyDirection g cA)‖ ≤ (g.s : ℝ)
+      (1 / (n : ℝ)) • toPlane cA.shift - (copyWalk π cA x).val.2 u • copyDirection g cA)‖ ≤
+          (g.s : ℝ)
       / 1000)
     (htrackB : ∀ u : ℝ, ‖g.frame ((1 / (n : ℝ)) • walkPoint (copyWalk π cB x) u -
-      (1 / (n : ℝ)) • toPlane cB.shift - (copyWalk π cB x).1.2 u • copyDirection g cB)‖ ≤ (g.s : ℝ)
+      (1 / (n : ℝ)) • toPlane cB.shift - (copyWalk π cB x).val.2 u • copyDirection g cB)‖ ≤
+          (g.s : ℝ)
       / 1000) :
     tripValue π cA cB o i i' (mergeWorld R x y) = tripValue π cA cB o i i' x := by
   have hAB : ∀ (t : ℝ) (j : ℤ), min (j : ℝ) (t - 1) - 1 < max (j : ℝ) (t + 1) + 1 := by

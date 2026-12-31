@@ -74,18 +74,17 @@ theorem es4_window3 (hp : Es4Params d β n₀ n t₀)
     Bridge.exists_standardBrownianMotion_of_admitsBMCoupling hc
   -- the cylinder set on path space
   set S : Set (Set.Icc (0 : ℝ≥0) b → Fin d → ℤ) :=
-    {w | ∃ q : qSet a b, ‖w ⟨(q : ℝ≥0), bot_le, (mem_qSet_Icc hab q.2).2⟩‖ < L} with hS
+    {w | ∃ q : qSet a b, ‖w ⟨(q : ℝ≥0), bot_le, (mem_qSet_Icc hab q.property).2⟩‖ < L} with hS
   have hSm : MeasurableSet S := by
     have : S = ⋃ q : qSet a b, {w : Set.Icc (0 : ℝ≥0) b → Fin d → ℤ |
-        ‖w ⟨(q : ℝ≥0), bot_le, (mem_qSet_Icc hab q.2).2⟩‖ < L} := by
+        ‖w ⟨(q : ℝ≥0), bot_le, (mem_qSet_Icc hab q.property).2⟩‖ < L} := by
       ext w; simp [hS]
     rw [this]
     have : Countable (qSet a b) := (qSet_countable a b).to_subtype
     have hm : MeasurableSet {v : Fin d → ℤ | ‖v‖ < L} := (Set.to_countable _).measurableSet
     exact MeasurableSet.iUnion fun q =>
-      (measurable_pi_apply (X :=
-        fun _ : Set.Icc (0 : ℝ≥0) b => Fin d → ℤ) (⟨(q : ℝ≥0), bot_le, (mem_qSet_Icc hab q.2).2⟩ :
-        Set.Icc (0 : ℝ≥0) b)) hm
+      (measurable_pi_apply (X := fun _ : Set.Icc (0 : ℝ≥0) b => Fin d → ℤ)
+        (⟨(q : ℝ≥0), bot_le, (mem_qSet_Icc hab q.property).2⟩ : Set.Icc (0 : ℝ≥0) b)) hm
   set Φ : Ω → Set.Icc (0 : ℝ≥0) b → Fin d → ℤ := fun ω t => avoidWalk N ω ((t : ℝ≥0) : ℝ)
     with hΦ
   have hΦm : AEMeasurable Φ Pr := by
@@ -101,11 +100,11 @@ theorem es4_window3 (hp : Es4Params d β n₀ n t₀)
     · rintro ⟨⟨q, hq⟩, h⟩
       exact ⟨q, hq, h⟩
   rw [hev]
-  have hf : Measurable (fun p : WalkPath d b × C(ℝ≥0, Fin d → ℝ) => p.1.1) :=
-    measurable_subtype_coe.comp measurable_fst
-  have h1 : Pr (Φ ⁻¹' S) = Q ((fun p : WalkPath d b × C(ℝ≥0, Fin d → ℝ) => p.1.1) ⁻¹' S) := by
+  have hf : Measurable (fun p : WalkPath d b × C(ℝ≥0, Fin d → ℝ) => p.1.val) :=
+    measurable_subtypeVal.comp measurable_fst
+  have h1 : Pr (Φ ⁻¹' S) = Q ((fun p : WalkPath d b × C(ℝ≥0, Fin d → ℝ) => p.1.val) ⁻¹' S) := by
     calc Pr (Φ ⁻¹' S) = (Pr.map Φ) S := (Measure.map_apply_of_aemeasurable hΦm hSm).symm
-      _ = (Q.map (fun p : WalkPath d b × C(ℝ≥0, Fin d → ℝ) => p.1.1)) S :=
+      _ = (Q.map (fun p : WalkPath d b × C(ℝ≥0, Fin d → ℝ) => p.1.val)) S :=
         (congrArg (fun m => m S) hlaw).symm
       _ = _ := Measure.map_apply hf hSm
   rw [h1]
@@ -113,11 +112,11 @@ theorem es4_window3 (hp : Es4Params d β n₀ n t₀)
   set Bz := Bridge.zeroMod (Prod.snd : WalkPath d b × C(ℝ≥0, Fin d → ℝ) → _) with hBz
   set G : Set (WalkPath d b × C(ℝ≥0, Fin d → ℝ)) := {p | ENNReal.ofReal ε ≤
     ⨆ t : Set.Icc (0 : ℝ≥0) b,
-      ENNReal.ofReal ‖(fun i => ((p.1.1 t i : ℤ) : ℝ)) - σ • Bz (t : ℝ≥0) p‖} with hG
+      ENNReal.ofReal ‖(fun i => ((p.1.val t i : ℤ) : ℝ)) - σ • Bz (t : ℝ≥0) p‖} with hG
   set K : Set (WalkPath d b × C(ℝ≥0, Fin d → ℝ)) :=
     {p | ⨅ (t : ℝ≥0) (_ : ((2 : ℝ) ^ (ℓ - 1)) ^ 2 ≤ (t : ℝ)),
       ((‖(0 : Fin d → ℝ) + σ • Bz t p‖ : ℝ) : EReal) ≤ ((L + ε : ℝ) : EReal)} with hK
-  have hsub : (fun p : WalkPath d b × C(ℝ≥0, Fin d → ℝ) => p.1.1) ⁻¹' S ⊆ G ∪ K := by
+  have hsub : (fun p : WalkPath d b × C(ℝ≥0, Fin d → ℝ) => p.1.val) ⁻¹' S ⊆ G ∪ K := by
     intro p hp'
     by_cases hg : p ∈ G
     · exact Or.inl hg
@@ -125,19 +124,19 @@ theorem es4_window3 (hp : Es4Params d β n₀ n t₀)
     obtain ⟨⟨q, hq⟩, hqL⟩ := hp'
     have hqab := mem_qSet_Icc hab hq
     have hgt : ∀ t : Set.Icc (0 : ℝ≥0) b,
-        ‖(fun i => ((p.1.1 t i : ℤ) : ℝ)) - σ • Bz (t : ℝ≥0) p‖ < ε := by
+        ‖(fun i => ((p.1.val t i : ℤ) : ℝ)) - σ • Bz (t : ℝ≥0) p‖ < ε := by
       intro t
       have h2 : ⨆ t : Set.Icc (0 : ℝ≥0) b, ENNReal.ofReal
-          ‖(fun i => ((p.1.1 t i : ℤ) : ℝ)) - σ • Bz (t : ℝ≥0) p‖ < ENNReal.ofReal ε :=
+          ‖(fun i => ((p.1.val t i : ℤ) : ℝ)) - σ • Bz (t : ℝ≥0) p‖ < ENNReal.ofReal ε :=
         not_le.1 hg
       have := lt_of_le_of_lt (le_iSup _ t) h2
       exact (ENNReal.ofReal_lt_ofReal_iff hε0).1 this
     have hn := hgt ⟨q, bot_le, hqab.2⟩
     have hqq : ‖σ • Bz q p‖ < L + ε := by
-      have : ‖σ • Bz q p‖ ≤ ‖(fun i => ((p.1.1 ⟨q, bot_le, hqab.2⟩ i : ℤ) : ℝ))‖ +
-          ‖(fun i => ((p.1.1 ⟨q, bot_le, hqab.2⟩ i : ℤ) : ℝ)) - σ • Bz q p‖ := by
-        calc _ = ‖(fun i => ((p.1.1 ⟨q, bot_le, hqab.2⟩ i : ℤ) : ℝ)) -
-              ((fun i => ((p.1.1 ⟨q, bot_le, hqab.2⟩ i : ℤ) : ℝ)) - σ • Bz q p)‖ := by
+      have : ‖σ • Bz q p‖ ≤ ‖(fun i => ((p.1.val ⟨q, bot_le, hqab.2⟩ i : ℤ) : ℝ))‖ +
+          ‖(fun i => ((p.1.val ⟨q, bot_le, hqab.2⟩ i : ℤ) : ℝ)) - σ • Bz q p‖ := by
+        calc _ = ‖(fun i => ((p.1.val ⟨q, bot_le, hqab.2⟩ i : ℤ) : ℝ)) -
+              ((fun i => ((p.1.val ⟨q, bot_le, hqab.2⟩ i : ℤ) : ℝ)) - σ • Bz q p)‖ := by
               rw [sub_sub_cancel]
           _ ≤ _ := norm_sub_le _ _
       rw [avoid_norm_intCast_pi] at this
@@ -162,7 +161,7 @@ theorem es4_window3 (hp : Es4Params d β n₀ n t₀)
     refine hfh.trans (ENNReal.ofReal_le_ofReal ?_)
     gcongr
     all_goals first | exact (ElboimSly.Brownian.Cfar_pos d).le | nlinarith [hσ.1, hs]
-  calc Q ((fun p : WalkPath d b × C(ℝ≥0, Fin d → ℝ) => p.1.1) ⁻¹' S) ≤ Q (G ∪ K) :=
+  calc Q ((fun p : WalkPath d b × C(ℝ≥0, Fin d → ℝ) => p.1.val) ⁻¹' S) ≤ Q (G ∪ K) :=
         measure_mono hsub
     _ ≤ Q G + Q K := measure_union_le _ _
     _ ≤ _ := add_le_add hfail hKb

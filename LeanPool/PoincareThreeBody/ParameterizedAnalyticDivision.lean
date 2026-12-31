@@ -175,15 +175,15 @@ theorem norm_massPartialTerm_restrict_le
     (mul_nonneg (norm_nonneg (p.derivSeries n))
       (pow_nonneg (norm_nonneg x) n))).2
   intro t
-  change ‖massPartialSeries p t.1 n (fun _ ↦ x)‖ ≤ _
+  change ‖massPartialSeries p t.val n (fun _ ↦ x)‖ ≤ _
   calc
-    ‖massPartialSeries p t.1 n (fun _ ↦ x)‖ ≤
-        ‖massPartialSeries p t.1 n‖ * ‖x‖ ^ n := by
-      simpa using (massPartialSeries p t.1 n).le_opNorm (fun _ ↦ x)
+    ‖massPartialSeries p t.val n (fun _ ↦ x)‖ ≤
+        ‖massPartialSeries p t.val n‖ * ‖x‖ ^ n := by
+      simpa using (massPartialSeries p t.val n).le_opNorm (fun _ ↦ x)
     _ ≤ ‖p.derivSeries n‖ * ‖x‖ ^ n := by
       gcongr
       apply norm_massPartialSeries_le p n
-      have ht : (t.1 : ℝ) ∈ Set.uIcc (0 : ℝ) 1 := t.2
+      have ht : (t.val : ℝ) ∈ Set.uIcc (0 : ℝ) 1 := t.property
       rwa [Set.uIcc_of_le zero_le_one] at ht
 
 theorem summable_norm_massPartialTerm_restrict

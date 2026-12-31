@@ -286,26 +286,26 @@ theorem exists_mem_maximalIdeal_sq_eq {P Q : O[X]}
     (hsqf : ∀ x : K, IsIntegral O x → ((P ^ 2 - f * Q ^ 2).map (algebraMap O K)).eval x = 0 →
       ∃ b : K, b ^ 2 = (f.map (algebraMap O K)).eval x)
     (ω : O) (hω : f.eval ω = 0) (w : maximalIdeal O)
-    (hev : ((P ^ 2 - f * Q ^ 2).map (algebraMap O K)).eval (algebraMap O K (ω + w.1)) = 0) :
-    ∃ y ∈ maximalIdeal O, y ^ 2 = f.eval (ω + w.1) := by
-  set x := algebraMap O K (ω + w.1) with hxdef
+    (hev : ((P ^ 2 - f * Q ^ 2).map (algebraMap O K)).eval (algebraMap O K (ω + w.val)) = 0) :
+    ∃ y ∈ maximalIdeal O, y ^ 2 = f.eval (ω + w.val) := by
+  set x := algebraMap O K (ω + w.val) with hxdef
   obtain ⟨b, hbpt⟩ := hsqf x isIntegral_algebraMap hev
-  have hfx : (f.map (algebraMap O K)).eval x = algebraMap O K (f.eval (ω + w.1)) := by
+  have hfx : (f.map (algebraMap O K)).eval x = algebraMap O K (f.eval (ω + w.val)) := by
     rw [hxdef, eval_map_apply]
-  have hbsq : b ^ 2 = algebraMap O K (f.eval (ω + w.1)) := hbpt.trans hfx
+  have hbsq : b ^ 2 = algebraMap O K (f.eval (ω + w.val)) := hbpt.trans hfx
   have hbint : IsIntegral O b :=
     IsIntegral.of_pow (n := 2) (by norm_num) (by rw [hbsq]; exact isIntegral_algebraMap)
   obtain ⟨y, hy⟩ := IsIntegrallyClosed.isIntegral_iff.mp hbint
-  have hysq : y ^ 2 = f.eval (ω + w.1) :=
+  have hysq : y ^ 2 = f.eval (ω + w.val) :=
     IsFractionRing.injective O K (by rw [map_pow, hy, hbsq])
   refine ⟨y, ?_, hysq⟩
   rw [← residue_eq_zero_iff]
   have hcomm : residue O (f.eval ω) = (f.map (residue O)).eval (residue O ω) :=
     (eval_map_apply _ _).symm
-  have hcomm2 : residue O (f.eval (ω + w.1))
-      = (f.map (residue O)).eval (residue O (ω + w.1)) := (eval_map_apply _ _).symm
+  have hcomm2 : residue O (f.eval (ω + w.val))
+      = (f.map (residue O)).eval (residue O (ω + w.val)) := (eval_map_apply _ _).symm
   have hry2 : (residue O y) ^ 2 = 0 := by
-    rw [← map_pow, hysq, hcomm2, map_add, (residue_eq_zero_iff _).mpr w.2, add_zero,
+    rw [← map_pow, hysq, hcomm2, map_add, (residue_eq_zero_iff _).mpr w.property, add_zero,
       ← hcomm, hω, map_zero]
   exact (pow_eq_zero_iff (by norm_num)).mp hry2
 

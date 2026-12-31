@@ -572,7 +572,7 @@ omit [Fintype ι] [DecidableEq ι] in
 them) is uniformly represented. -/
 def EdgeURep (V : UEnv (RealChain × ℝ)) {Dm : ℕ}
     (Q : RealChain → LiftOperatorData ι (fun _ => ℝ) Dm) : Prop :=
-  ∀ (v u : ι) (d : Finset.Icc 2 Dm) (α : DerivativeWord2 (d.1 - 1)) (k : Fin 2),
+  ∀ (v u : ι) (d : Finset.Icc 2 Dm) (α : DerivativeWord2 (d.val - 1)) (k : Fin 2),
     V.IsURep (fun l X z => (((Q l.1).edge v u d).map fun γ => γ.map 1 * γ.coeff α l.2 X z k).sum)
 
 omit [Fintype ι] [DecidableEq ι] in
@@ -729,7 +729,7 @@ theorem liftRegular_of (D : OCData) (m : ℕ) (k : ℤ) {A : RealChain} (hA : A.
     (w : ι) (t : ℝ) (hh n R : ℕ)
     (hcoeff : ∀ hh' ≤ hh, ∀ k' ≤ n, ∀ (m' : ℕ) (α : DerivativeWord2 m') (v : ι),
       ContDiff ℝ (R : WithTop ℕ∞) (fun p : Vec 2 × Vec 2 => Cc hh' k' m' α t p.1 p.2 v w 1))
-    (hedge : ∀ (v u : ι) (d : Finset.Icc 2 Dm) (γ : Constituent d.1 ℝ ℝ),
+    (hedge : ∀ (v u : ι) (d : Finset.Icc 2 Dm) (γ : Constituent d.val ℝ ℝ),
       γ ∈ (familyLiftData D m k A ρ edge).edge v u d → ∀ α c,
         ContDiff ℝ (R : WithTop ℕ∞) (fun p : Vec 2 × Vec 2 => γ.coeff α t p.1 p.2 c)) :
     LiftRegular (familyLiftData D m k A ρ edge) Cc w t hh n R where
@@ -818,7 +818,7 @@ theorem exists_cutoff_lift_data (D : OCData) (m : ℕ) (k : ℤ) {A : RealChain}
     {Cc : ℕ → ℕ → LiftCoeff ι (fun _ => ℝ)}
     (hC : IsLiftSequenceOn Ω (familyLiftData D m k A ρ edge) sX sZ t₀ t₁ N H Cc)
     {R : ℕ} (hsX : R ≤ sX) (hsZ : R ≤ sZ)
-    (hedge : ∀ τ ∈ Icc t₀ t₁, ∀ (v u : ι) (d : Finset.Icc 2 Dm) (γ : Constituent d.1 ℝ ℝ),
+    (hedge : ∀ τ ∈ Icc t₀ t₁, ∀ (v u : ι) (d : Finset.Icc 2 Dm) (γ : Constituent d.val ℝ ℝ),
       γ ∈ (familyLiftData D m k A ρ edge).edge v u d → ∀ α c,
         ContDiffOn ℝ (R : WithTop ℕ∞)
           (fun p : Vec 2 × Vec 2 => γ.coeff α τ p.1 p.2 c) (Ω ×ˢ univ)) :
@@ -859,7 +859,7 @@ theorem exists_cutoff_lift_data (D : OCData) (m : ℕ) (k : ℤ) {A : RealChain}
     have hmem : ({ γ₀ with
         coeff := fun α t X z => γ₀.coeff α (D.cellScaleSq m * t) (lam • X) z
         periodic := fun α t X => γ₀.periodic α (D.cellScaleSq m * t) (lam • X) } :
-          Constituent d.1 ℝ ℝ) ∈ (familyLiftData D m k A ρ edge).edge v u d :=
+          Constituent d.val ℝ ℝ) ∈ (familyLiftData D m k A ρ edge).edge v u d :=
       List.mem_map_of_mem hγ₀
     have hF := hedge τ hτ v u d _ hmem α c
     have htop : ∀ r : ℕ, ((r : ℕ) : WithTop ℕ∞) ≤ ((⊤ : ℕ∞) : WithTop ℕ∞) := fun r => by

@@ -39,7 +39,7 @@ theorem memLp_two_iff_lintegral_enorm_sq {α E : Type*} [MeasurableSpace α]
   have h := eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top (μ := μ) (p := 2) two_ne_zero
     ENNReal.ofNat_ne_top hf
   rw [ENNReal.toReal_ofNat] at h
-  rw [memLp_iff]
+  rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num)]
   exact h
 
 /-- The time slices of the rough forced heat response are square integrable,
@@ -64,7 +64,7 @@ theorem forcedHeat_rough_slice_energy {τ : ℝ} (hτ : 0 < τ)
   filter_upwards [hslice] with t ht
   have hm : AEStronglyMeasurable (fun x : Vec3 => forcedHeat G (x, t)) volume :=
     aestronglyMeasurable_of_eLpNorm_ne_top (ne_top_of_le_ne_top hB ht)
-  refine ⟨memLp_iff.2 (lt_of_le_of_lt ht hB.lt_top), ?_⟩
+  refine ⟨(memLp_iff_eLpNorm_of_ne_zero (by norm_num)).mpr (lt_of_le_of_lt ht hB.lt_top), ?_⟩
   rw [lintegral_enorm_rpow_eq_eLpNorm_rpow (by norm_num) hm, ENNReal.ofReal_ofNat]
   exact ENNReal.rpow_le_rpow ht (by norm_num)
 

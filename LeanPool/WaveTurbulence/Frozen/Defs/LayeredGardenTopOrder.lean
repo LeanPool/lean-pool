@@ -34,7 +34,7 @@ variable {w : ℕ} (LG : LayeredGarden w)
 
 /-- The order of the top tree `𝒯_j^p`: the number of branching nodes of `𝒯_j` in layer `p`. -/
 def topOrder (p : ℕ) (j : Fin w) : ℕ :=
-  (Finset.univ.filter fun b : GBranch LG.garden.tree => b.1.1 = j ∧ LG.layer b.toNode = p).card
+  (Finset.univ.filter fun b : GBranch LG.garden.tree => b.val.1 = j ∧ LG.layer b.toNode = p).card
 
 end LayeredGarden
 end WaveTurbulence

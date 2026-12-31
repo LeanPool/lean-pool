@@ -43,7 +43,7 @@ noncomputable def stoppingScaleLevelBadPart (A : ℕ → ℝ) (f : ℝ → ℂ)
       (fun c ↦ levelAtom A f k (stoppingCenter c) (stoppingLength c) x) c
 
 theorem canonicalLevelBadPart_eq_atom_of_mem (A : ℕ → ℝ) {f : ℝ → ℂ}
-    (c : stoppingCell f) {x : ℝ} (hx : x ∈ c.1.interval (rootLength f)) (k : ℕ) :
+    (c : stoppingCell f) {x : ℝ} (hx : x ∈ c.val.interval (rootLength f)) (k : ℕ) :
     canonicalLevelBadPart A f k x =
       levelAtom A f k (stoppingCenter c) (stoppingLength c) x := by
   classical
@@ -54,7 +54,7 @@ theorem canonicalLevelBadPart_eq_atom_of_mem (A : ℕ → ℝ) {f : ℝ → ℂ}
     (by simpa only [centeredInterval_eq_stoppingInterval] using hx)
 
 theorem stoppingScaleLevelBadPart_eq_atom_of_mem (A : ℕ → ℝ) {f : ℝ → ℂ}
-    (c : stoppingCell f) {x : ℝ} (hx : x ∈ c.1.interval (rootLength f)) (j : ℤ) (k : ℕ) :
+    (c : stoppingCell f) {x : ℝ} (hx : x ∈ c.val.interval (rootLength f)) (j : ℤ) (k : ℕ) :
     stoppingScaleLevelBadPart A f j k x =
       (dyadicAtomScaleClass stoppingLength j).indicator
         (fun c ↦ levelAtom A f k (stoppingCenter c) (stoppingLength c) x) c := by

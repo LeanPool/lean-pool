@@ -178,7 +178,7 @@ private theorem energy_cut {α γ : SignedMeasure ↥(Problem.dirichlet.carrier 
     change ContDiff ℝ ∞ φ ∧ HasCompactSupport φ ∧ tsupport φ ⊆ (Ω : Set (Fin n → ℝ)) at hφ
     obtain ⟨w, hw, hv, -⟩ := exists_zeroTrace_of_smooth_compactSupport Ω p φ hφ.1 hφ.2.1 hφ.2.2
     obtain ⟨C, hC⟩ := hφ.1.continuous.bounded_above_of_compact_support hφ.2.1
-    obtain ⟨hi, hI⟩ := he (fun x => φ x) (hφ.1.continuous.comp continuous_subtype_val)
+    obtain ⟨hi, hI⟩ := he (fun x => φ x) (hφ.1.continuous.comp continuous_subtypeVal)
       ⟨C, fun x => hC x⟩
     obtain ⟨z, hz, -, hLz⟩ := hL (θ * φ) ⟨hθ.mul hφ.1, hφ.2.1.mul_left,
       tsupport_mul_subset_right.trans hφ.2.2⟩
@@ -508,13 +508,13 @@ theorem boundary_flux
   intro ε hε
   obtain ⟨K, hK, htail⟩ := htight ε hε
   obtain ⟨θ, hθ, hc, hs, hb, T, -, hKT, -, hθT⟩ := exists_smooth_cutoff_eq_one Ω.isOpen
-    (hK.image continuous_subtype_val) (by rintro x ⟨y, -, rfl⟩; exact y.2)
+    (hK.image continuous_subtypeVal) (by rintro x ⟨y, -, rfl⟩; exact y.property)
   have he (x : ↥(Problem.dirichlet.carrier Ω)) (hx : x ∈ K) : θ x = 1 :=
     hθT x (hKT (Set.mem_image_of_mem _ hx))
   let S := {x : ↥(Problem.dirichlet.carrier Ω) | (x : Fin n → ℝ) ∈ tsupport θ}
-  have hS : MeasurableSet S := (isClosed_tsupport θ).measurableSet.preimage measurable_subtype_coe
+  have hS : MeasurableSet S := (isClosed_tsupport θ).measurableSet.preimage measurable_subtypeVal
   choose γ hγ using fun j : ℕ => cut_measure (α (j+1)) (fun x => θ x)
-    (hθ.continuous.comp continuous_subtype_val) (fun x => hb x) hK.measurableSet hS he
+    (hθ.continuous.comp continuous_subtypeVal) (fun x => hb x) hK.measurableSet hS he
     (fun x hx => image_eq_zero_of_notMem_tsupport hx)
   have hP (j : ℕ) : IsEnergyMeasure .dirichlet Ω hΩb p (γ j) ∧
       ∃ L, IsEnergyPairing .dirichlet Ω hΩb hΩL p (γ j) L := by

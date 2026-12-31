@@ -79,7 +79,7 @@ lemma push_coeff (b : B) (i n : ℕ) :
     (OreDivision.push D b i).coeff n =
       ∑ k ∈ Finset.range (i + 1),
         if i - k = n then Nat.choose i k • (D^[k]) b else 0 := by
-  simp [push, Finsupp.single_apply]
+  simp [push, Finsupp.single_apply, eq_comm]
 
 lemma push_degree_le (b : B) (i : ℕ) : (OreDivision.push D b i).degree ≤ (i : WithBot ℕ) := by
   rw [Polynomial.degree_le_iff_coeff_zero]
@@ -137,7 +137,7 @@ lemma rightMulMonomial_coeff (p : Polynomial B) (b : B) (j n : ℕ) :
         if i - k + j = n then
           p.coeff i * (Nat.choose i k • (D^[k]) b) else 0 := by
   simp [rightMulMonomial, rightTerm,
-    Finsupp.single_apply, Polynomial.sum_def]
+    Finsupp.single_apply, Polynomial.sum_def, eq_comm]
 
 lemma rightTerm_zero (i : ℕ) (b : B) (j : ℕ) : rightTerm D i 0 b j = 0 := by
   simp [rightTerm]

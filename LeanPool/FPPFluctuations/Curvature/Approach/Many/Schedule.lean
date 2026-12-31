@@ -162,7 +162,7 @@ theorem many_measure_dense_union_le {Ω : Type*} [MeasurableSpace Ω] (P : Measu
           change δ / 2 * j ≤ (U.card : ℝ) at hdense
           linarith only [hdense, hj]
         refine (hE a ha U (Finset.mem_powerset.mp hsub) hUpos).trans (mul_le_mul_right ?_ _)
-        rw [← ENNReal.ofReal_pow (Real.exp_nonneg _), ← Real.exp_nat_mul]
+        rw [← ENNReal.ofReal_pow (Real.exp_nonneg _), ← Real.exp_natCast_mul]
         apply ENNReal.ofReal_le_ofReal (Real.exp_le_exp.mpr ?_)
         have hm : (0 : ℝ) ≤ 4 * Real.log 4 / δ := by rw [hlog4]; positivity
         have hh := mul_le_mul_of_nonneg_right hsteps hm
@@ -179,7 +179,7 @@ theorem many_measure_dense_union_le {Ω : Type*} [MeasurableSpace Ω] (P : Measu
             mul_left_comm, show (2 : ℝ≥0∞) = ENNReal.ofReal (2 : ℝ) by norm_num,
             ← ENNReal.ofReal_pow (by norm_num : (0 : ℝ) ≤ 2), ← ENNReal.ofReal_mul (by positivity)]
           have hpow : (2 : ℝ) ^ j = Real.exp ((j : ℝ) * Real.log 2) := by
-            rw [Real.exp_nat_mul, Real.exp_log (by norm_num : (0 : ℝ) < 2)]
+            rw [Real.exp_natCast_mul, Real.exp_log (by norm_num : (0 : ℝ) < 2)]
           rw [hpow, ← Real.exp_add, hlog4]
           congr 3
           ring

@@ -113,10 +113,10 @@ lemma FolO.flow_speed {m : ℕ} {X : Fin m → ℝ} {O : Fin m → Set ℂ} {q :
     (hz : z ∈ Y.Dm) :
     (Y.flow hκ).speed z =
       ENNReal.ofReal
-        ‖fderiv ℝ g (Y.vp (Y.pos z)) (deriv (q z.1.1.1.1) (SCov.Fol.pt z) * Complex.I)‖ :=
+        ‖fderiv ℝ g (Y.vp (Y.pos z)) (deriv (q z.1.1.val.1) (SCov.Fol.pt z) * Complex.I)‖ :=
   by
     rw [← Y.qq_pos hz]
-    exact indicator_of_mem hz fun z => ENNReal.ofReal (FolO.sp O q g z.1.1.1.1 (SCov.Fol.pt z))
+    exact indicator_of_mem hz fun z => ENNReal.ofReal (FolO.sp O q g z.1.1.val.1 (SCov.Fol.pt z))
 
 /-! ## The domain of the lifted leaves -/
 

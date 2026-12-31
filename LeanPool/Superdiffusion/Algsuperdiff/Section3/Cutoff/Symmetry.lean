@@ -192,18 +192,18 @@ theorem lowerTailGood_translate {omega : ShellSeq d} (z : Vec d)
 
 /-- Real translation restricted to the genuine lower-tail carrier. -/
 def translateCutoffSample (z : Vec d) (omega : CutoffSample d) : CutoffSample d :=
-  ⟨ShellField.translateSequence z omega.1, lowerTailGood_translate z omega.2⟩
+  ⟨ShellField.translateSequence z omega.val, lowerTailGood_translate z omega.property⟩
 
 @[simp]
 theorem translateCutoffSample_val (z : Vec d) (omega : CutoffSample d) :
-    (translateCutoffSample z omega).1 = ShellField.translateSequence z omega.1 :=
+    (translateCutoffSample z omega).val = ShellField.translateSequence z omega.val :=
   rfl
 
 /-- Translation on the lower-tail carrier is measurable. -/
 theorem measurable_translateCutoffSample (z : Vec d) :
     Measurable (translateCutoffSample (d := d) z) := by
   apply Measurable.subtype_mk
-  exact (ShellField.measurable_translateSequence z).comp measurable_subtype_coe
+  exact (ShellField.measurable_translateSequence z).comp measurable_subtypeVal
 
 private theorem translateSequence_add (z w : Vec d) (omega : ShellSeq d) :
     ShellField.translateSequence z (ShellField.translateSequence w omega) =
@@ -224,12 +224,12 @@ private theorem translateCutoffSample_add (z w : Vec d) (omega : CutoffSample d)
     translateCutoffSample z (translateCutoffSample w omega) =
       translateCutoffSample (z + w) omega := by
   apply Subtype.ext
-  exact translateSequence_add z w omega.1
+  exact translateSequence_add z w omega.val
 
 private theorem translateCutoffSample_zero (omega : CutoffSample d) :
     translateCutoffSample 0 omega = omega := by
   apply Subtype.ext
-  exact translateSequence_zero omega.1
+  exact translateSequence_zero omega.val
 
 private theorem translateCutoffSample_right_inverse (z : Vec d) :
     Function.RightInverse (translateCutoffSample (d := d) (-z))
@@ -254,7 +254,7 @@ private theorem translateCutoffSample_preimage_image (z : Vec d)
       rw [translateCutoffSample_right_inverse z x]
       exact hx
     · calc
-        (translateCutoffSample (-z) x).1 = ShellField.translateSequence (-z) x.1 := rfl
+        (translateCutoffSample (-z) x).val = ShellField.translateSequence (-z) x.val := rfl
         _ = ShellField.translateSequence (-z)
             (ShellField.translateSequence z omega) := by rw [← hxval]
         _ = ShellField.translateSequence ((-z) + z) omega :=
@@ -274,11 +274,11 @@ theorem map_translateCutoffSample_cutoffSampleLaw (M : ABKModel d) (z : Vec d) :
       (Measure.comap (Subtype.val : CutoffSample d → ShellSeq d) M.P.toMeasure) u =
         M.P.toMeasure ((Subtype.val : CutoffSample d → ShellSeq d) '' u) := by
     simpa only [CutoffSample, lowerTailGoodSet] using!
-      (comap_subtype_coe_apply (s := lowerTailGoodSet d)
+      (comap_subtypeVal_apply (s := lowerTailGoodSet d)
         (measurableSet_lowerTailGoodSet d) M.P.toMeasure u)
   rw [hcomap]
   have ht_image : MeasurableSet ((Subtype.val : CutoffSample d → ShellSeq d) '' t) :=
-    ((MeasurableEmbedding.subtype_coe (measurableSet_lowerTailGoodSet d)).measurableSet_image).2 ht
+    ((MeasurableEmbedding.subtypeVal (measurableSet_lowerTailGoodSet d)).measurableSet_image).2 ht
   calc
     M.P.toMeasure ((Subtype.val : CutoffSample d → ShellSeq d) ''
         (translateCutoffSample z ⁻¹' t)) =
@@ -308,11 +308,11 @@ theorem lowerTailGood_negate {omega : ShellSeq d} (hgood : LowerTailGood omega) 
 
 /-- Whole-sequence negation restricted to the genuine public cutoff carrier. -/
 def negateCutoffSample (omega : CutoffSample d) : CutoffSample d :=
-  ⟨ShellField.negateSequence omega.1, lowerTailGood_negate omega.2⟩
+  ⟨ShellField.negateSequence omega.val, lowerTailGood_negate omega.property⟩
 
 @[simp]
 theorem negateCutoffSample_val (omega : CutoffSample d) :
-    (negateCutoffSample omega).1 = ShellField.negateSequence omega.1 :=
+    (negateCutoffSample omega).val = ShellField.negateSequence omega.val :=
   rfl
 
 private theorem negateSequence_involutive (omega : ShellSeq d) :
@@ -326,13 +326,13 @@ private theorem negateSequence_involutive (omega : ShellSeq d) :
 theorem negateCutoffSample_involutive (omega : CutoffSample d) :
     negateCutoffSample (negateCutoffSample omega) = omega := by
   apply Subtype.ext
-  exact negateSequence_involutive omega.1
+  exact negateSequence_involutive omega.val
 
 /-- The negation action on the lower-tail carrier is measurable. -/
 theorem measurable_negateCutoffSample :
     Measurable (negateCutoffSample (d := d)) := by
   apply Measurable.subtype_mk
-  exact ShellField.measurable_negateSequence.comp measurable_subtype_coe
+  exact ShellField.measurable_negateSequence.comp measurable_subtypeVal
 
 private theorem negateCutoffSample_preimage_image (t : Set (CutoffSample d)) :
     (Subtype.val : CutoffSample d → ShellSeq d) ''
@@ -348,7 +348,7 @@ private theorem negateCutoffSample_preimage_image (t : Set (CutoffSample d)) :
     · change negateCutoffSample (negateCutoffSample x) ∈ t
       simpa only [negateCutoffSample_involutive] using hx
     · calc
-        (negateCutoffSample x).1 = ShellField.negateSequence x.1 := rfl
+        (negateCutoffSample x).val = ShellField.negateSequence x.val := rfl
         _ = ShellField.negateSequence (ShellField.negateSequence omega) := by
           rw [← hxval]
         _ = omega := negateSequence_involutive omega
@@ -366,11 +366,11 @@ theorem map_negateCutoffSample_cutoffSampleLaw (M : ABKModel d) :
       (Measure.comap (Subtype.val : CutoffSample d → ShellSeq d) M.P.toMeasure) u =
         M.P.toMeasure ((Subtype.val : CutoffSample d → ShellSeq d) '' u) := by
     simpa only [CutoffSample, lowerTailGoodSet] using!
-      (comap_subtype_coe_apply (s := lowerTailGoodSet d)
+      (comap_subtypeVal_apply (s := lowerTailGoodSet d)
         (measurableSet_lowerTailGoodSet d) M.P.toMeasure u)
   rw [hcomap]
   have ht_image : MeasurableSet ((Subtype.val : CutoffSample d → ShellSeq d) '' t) :=
-    ((MeasurableEmbedding.subtype_coe (measurableSet_lowerTailGoodSet d)).measurableSet_image).2 ht
+    ((MeasurableEmbedding.subtypeVal (measurableSet_lowerTailGoodSet d)).measurableSet_image).2 ht
   have hJ3 := congrArg ProbabilityMeasure.toMeasure M.J3.negation
   change Measure.map ShellField.negateSequence M.P.toMeasure = M.P.toMeasure at hJ3
   calc
@@ -397,9 +397,9 @@ theorem cutoff_translateCutoffSample (m : ℤ) (z : Vec d) (omega : CutoffSample
   ext i j
   calc
     cutoff m (translateCutoffSample z omega) x i j =
-        ∑' r : ℕ, (translateCutoffSample z omega).1 (m - (r : ℤ)) x i j :=
+        ∑' r : ℕ, (translateCutoffSample z omega).val (m - (r : ℤ)) x i j :=
       cutoff_apply_entry m (translateCutoffSample z omega) x i j
-    _ = ∑' r : ℕ, omega.1 (m - (r : ℤ)) (x + z) i j := by
+    _ = ∑' r : ℕ, omega.val (m - (r : ℤ)) (x + z) i j := by
       apply tsum_congr
       intro r
       rw [translateCutoffSample_val, ShellField.translateSequence_apply,
@@ -583,19 +583,19 @@ theorem lowerTailGood_rotate {omega : ShellSeq d} (R : Mat d)
 carrier. -/
 def rotateCutoffSample (R : Mat d) (hR : IsSignedPermutationMatrix R)
     (omega : CutoffSample d) : CutoffSample d :=
-  ⟨ShellField.rotateSequence R hR omega.1, lowerTailGood_rotate R hR omega.2⟩
+  ⟨ShellField.rotateSequence R hR omega.val, lowerTailGood_rotate R hR omega.property⟩
 
 @[simp]
 theorem rotateCutoffSample_val (R : Mat d) (hR : IsSignedPermutationMatrix R)
     (omega : CutoffSample d) :
-    (rotateCutoffSample R hR omega).1 = ShellField.rotateSequence R hR omega.1 :=
+    (rotateCutoffSample R hR omega).val = ShellField.rotateSequence R hR omega.val :=
   rfl
 
 /-- Signed-permutation conjugation on the lower-tail carrier is measurable. -/
 theorem measurable_rotateCutoffSample (R : Mat d) (hR : IsSignedPermutationMatrix R) :
     Measurable (rotateCutoffSample (d := d) R hR) := by
   apply Measurable.subtype_mk
-  exact (ShellField.measurable_rotateSequence R hR).comp measurable_subtype_coe
+  exact (ShellField.measurable_rotateSequence R hR).comp measurable_subtypeVal
 
 private theorem matVecMul_one_local (x : Vec d) :
     matVecMul (1 : Mat d) x = x := by
@@ -654,13 +654,13 @@ theorem rotateCutoffSample_rotate_transpose (R : Mat d)
     rotateCutoffSample R hR
         (rotateCutoffSample (matTranspose R) hR.transpose omega) = omega := by
   apply Subtype.ext
-  exact rotateSequence_rotate_transpose R hR omega.1
+  exact rotateSequence_rotate_transpose R hR omega.val
 
 private theorem subtype_val_image_preimage_eq_preimage_image
     {α : Type*} {p : α → Prop}
     (f fInv : Subtype p → Subtype p) (g gInv : α → α)
-    (hval : ∀ x, (f x).1 = g x.1)
-    (hInvVal : ∀ x, (fInv x).1 = gInv x.1)
+    (hval : ∀ x, (f x).val = g x.val)
+    (hInvVal : ∀ x, (fInv x).val = gInv x.val)
     (hfInv : Function.RightInverse fInv f)
     (hgInv : Function.LeftInverse gInv g)
     (t : Set (Subtype p)) :
@@ -706,11 +706,11 @@ theorem map_rotateCutoffSample_cutoffSampleLaw (M : ABKModel d)
       (Measure.comap (Subtype.val : CutoffSample d → ShellSeq d) M.P.toMeasure) u =
         M.P.toMeasure ((Subtype.val : CutoffSample d → ShellSeq d) '' u) := by
     simpa only [CutoffSample, lowerTailGoodSet] using!
-      (comap_subtype_coe_apply (s := lowerTailGoodSet d)
+      (comap_subtypeVal_apply (s := lowerTailGoodSet d)
         (measurableSet_lowerTailGoodSet d) M.P.toMeasure u)
   rw [hcomap]
   have ht_image : MeasurableSet ((Subtype.val : CutoffSample d → ShellSeq d) '' t) :=
-    ((MeasurableEmbedding.subtype_coe (measurableSet_lowerTailGoodSet d)).measurableSet_image).2 ht
+    ((MeasurableEmbedding.subtypeVal (measurableSet_lowerTailGoodSet d)).measurableSet_image).2 ht
   have hJ3 := congrArg ProbabilityMeasure.toMeasure (M.J3.hyperoctahedral R hR)
   change Measure.map (ShellField.rotateSequence R hR) M.P.toMeasure = M.P.toMeasure at hJ3
   calc
@@ -739,16 +739,16 @@ theorem cutoff_rotateCutoffSample (m : ℤ) (R : Mat d)
   ext i j
   calc
     cutoff m (rotateCutoffSample R hR omega) x i j =
-        ∑' r : ℕ, (rotateCutoffSample R hR omega).1 (m - (r : ℤ)) x i j :=
+        ∑' r : ℕ, (rotateCutoffSample R hR omega).val (m - (r : ℤ)) x i j :=
       cutoff_apply_entry m (rotateCutoffSample R hR omega) x i j
     _ = ∑' r : ℕ, s i * s j *
-        omega.1 (m - (r : ℤ)) (matVecMul R x) (σ i) (σ j) := by
+        omega.val (m - (r : ℤ)) (matVecMul R x) (σ i) (σ j) := by
       apply tsum_congr
       intro r
       rw [rotateCutoffSample_val, ShellField.rotateSequence_apply,
         ShellField.rotate_apply, matTranspose_mul_mul_apply hRdef]
     _ = s i * s j *
-        ∑' r : ℕ, omega.1 (m - (r : ℤ)) (matVecMul R x) (σ i) (σ j) := by
+        ∑' r : ℕ, omega.val (m - (r : ℤ)) (matVecMul R x) (σ i) (σ j) := by
       rw [tsum_mul_left]
     _ = s i * s j * cutoff m omega (matVecMul R x) (σ i) (σ j) := by
       rw [cutoff_apply_entry]
@@ -812,16 +812,16 @@ theorem cutoff_negateCutoffSample (m : ℤ) (omega : CutoffSample d) :
   ext i j
   calc
     cutoff m (negateCutoffSample omega) x i j =
-        ∑' r : ℕ, (negateCutoffSample omega).1 (m - (r : ℤ)) x i j :=
+        ∑' r : ℕ, (negateCutoffSample omega).val (m - (r : ℤ)) x i j :=
       cutoff_apply_entry m (negateCutoffSample omega) x i j
-    _ = ∑' r : ℕ, ShellField.negateSequence omega.1 (m - (r : ℤ)) x i j := by rfl
+    _ = ∑' r : ℕ, ShellField.negateSequence omega.val (m - (r : ℤ)) x i j := by rfl
     _ =
-        ∑' r : ℕ, -omega.1 (m - (r : ℤ)) x i j := by
+        ∑' r : ℕ, -omega.val (m - (r : ℤ)) x i j := by
       apply tsum_congr
       intro r
       rw [ShellField.negateSequence_apply, ShellField.negate_apply,
         Matrix.neg_apply]
-    _ = -(∑' r : ℕ, omega.1 (m - (r : ℤ)) x i j) := by
+    _ = -(∑' r : ℕ, omega.val (m - (r : ℤ)) x i j) := by
       rw [tsum_neg]
     _ = -cutoff m omega x i j := by
       rw [cutoff_apply_entry]

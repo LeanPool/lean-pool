@@ -406,7 +406,7 @@ theorem inter_eq_empty_of_mem_omittedPairs (hX : PolytopeSet X)
     (hne h23)
   by_contra h0
   obtain ⟨x, hx₁, hx₂⟩ := hm
-  obtain ⟨y, hy₁, hy₃⟩ := nonempty_iff_ne_empty.2 h0
+  obtain ⟨y, hy₁, hy₃⟩ := ne_empty_iff_nonempty.1 h0
   set V := extremePoints ℝ X
   set A := V \ extremePoints ℝ (G₁ : Set E)
   set B := (V \ extremePoints ℝ (G₂ : Set E)) \ {x} with hB
@@ -466,7 +466,7 @@ private theorem finsum_ncard_extremePoints_ridges_eq_of_seven (hX : PolytopeSet 
         then 1 else 0 := by
     rintro ⟨R, hR⟩
     have hne : (R : Set E).Nonempty := by
-      rw [nonempty_iff_ne_empty, Ne, ← Face.rank_eq_zero_iff, hR]
+      rw [← ne_empty_iff_nonempty, Ne, ← Face.rank_eq_zero_iff, hR]
       omega
     have hdim := Face.rank_eq_finrank_vectorSpan_add_one R hne
     have hlow : finrank ℝ (vectorSpan ℝ (R : Set E)) + 1 ≤ (extremePoints ℝ (R : Set E)).ncard :=

@@ -81,7 +81,7 @@ theorem stepWj_eq {Y : ℝ≥0 → Fin d → ℤ} (hY : Y ∈ StepPath d) (a : �
   exact drivenRegenFrom_causal toNNReal_pos' hx hy hxy (min_le_right _ _)
 
 theorem measurable_stepRegStopped (s : ℝ≥0) :
-    Measurable fun y : {x : ℝ≥0 → Fin d → ℤ // IsRegPath x} => stepRegStopped β s y.1 :=
+    Measurable fun y : {x : ℝ≥0 → Fin d → ℤ // IsRegPath x} => stepRegStopped β s y.val :=
   measurable_pi_iff.2 fun u => measurable_drivenRegenFrom_subtype toNNReal_pos' (min u s)
 
 /-- Independence passes to the subtype lift. -/
@@ -106,7 +106,7 @@ theorem iIndepFun_stepWj (hY : IsSRW P Y) (hYp : ∀ ω, Y ω ∈ StepPath d) (a
   have hreg : ∀ j ω, IsRegPath (stepWin (a + stepPartial s j) (s j) (Y ω)) := fun j ω =>
     (isDrivingPath_stepWin (hYp ω) _ _).toIsRegPath
   have hlift := iIndepFun_subtype_lift (p := IsRegPath) _ hreg hind
-  have hcomp := hlift.comp (fun j y => stepRegStopped β (s j) y.1) (fun j =>
+  have hcomp := hlift.comp (fun j y => stepRegStopped β (s j) y.val) (fun j =>
     measurable_stepRegStopped (β := β) (s j))
   refine hcomp.congr fun j => ?_
   filter_upwards with ω

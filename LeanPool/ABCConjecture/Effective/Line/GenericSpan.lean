@@ -8,6 +8,7 @@ Authors: OpenAI
 module
 
 public import LeanPool.BealConjecture.ABC.Witt.Defs
+public import Mathlib.FieldTheory.Perfect
 
 /-!
 # Identity over the generic base (statement)

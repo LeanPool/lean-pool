@@ -115,7 +115,7 @@ private lemma finIdx_eq_of_card_le (h : F.card ≤ k) : finIdx F t k = t := by
 private lemma finIdx_le (hF : ∀ s ∈ F, s ≤ t) (k : ℕ) : finIdx F t k ≤ t := by
   unfold finIdx
   split_ifs with h
-  · exact hF _ (F.orderIsoOfFin rfl ⟨k, h⟩).2
+  · exact hF _ (F.orderIsoOfFin rfl ⟨k, h⟩).property
   · exact le_rfl
 
 private lemma finIdx_lt_finIdx_iff (hk : k < F.card) (hl : l < F.card) :
@@ -134,7 +134,7 @@ private lemma finIdx_monotone (hF : ∀ s ∈ F, s ≤ t) : Monotone (finIdx F t
 
 private lemma exists_finIdx_eq {s : ι} (hs : s ∈ F) : ∃ k, k < F.card ∧ finIdx F t k = s := by
   obtain ⟨k, hk⟩ := (F.orderIsoOfFin rfl).surjective ⟨s, hs⟩
-  exact ⟨k, k.2, by rw [finIdx, dite_eq_left k.2, Fin.eta, hk]⟩
+  exact ⟨k, k.isLt, by rw [finIdx, dite_eq_left k.isLt, Fin.eta, hk]⟩
 
 /-- Mathlib's `MeasureTheory.upcrossingsBefore_lt_of_exists_upcrossing` with the levels reached
 rather than crossed (after `LeanPool.KLS.BrownianMotion.Auxiliary.Upcrossing`). -/
@@ -142,9 +142,9 @@ private lemma upcrossingsBefore_lt_of_exists_upcrossing' {f : ℕ → Ω → ℝ
     {N₁ N₂ : ℕ} (hN₁ : N ≤ N₁) (hN₁' : f N₁ ω ≤ a) (hN₂ : N₁ ≤ N₂) (hN₂' : b ≤ f N₂ ω) :
     upcrossingsBefore a b f N ω < upcrossingsBefore a b f (N₂ + 1) ω := by
   refine lt_of_lt_of_le (Nat.lt_succ_self _) (le_csSup (upperCrossingTime_lt_bddAbove hab) ?_)
-  rw [Set.mem_ofPred_eq, upperCrossingTime_succ_eq, hittingBtwn_lt_iff _ le_rfl]
+  rw [Set.mem_ofPred_eq, upperCrossingTime_succ_eq, Function.hittingBtwn_lt_iff le_rfl]
   refine ⟨N₂, ⟨?_, Nat.lt_succ_self _⟩, hN₂'⟩
-  rw [lowerCrossingTime, hittingBtwn_le_iff_of_lt _ (Nat.lt_succ_self _)]
+  rw [lowerCrossingTime, Function.hittingBtwn_le_iff_of_lt (Nat.lt_succ_self _)]
   refine ⟨N₁, ⟨le_trans ?_ hN₁, hN₂⟩, hN₁'⟩
   by_cases! hN : 0 < N
   · have : upperCrossingTime a b f N (upcrossingsBefore a b f N ω) ω < N :=
@@ -444,7 +444,7 @@ private theorem Submartingale.ae_tendsto_limitProcess_natCast (hX : Submartingal
     intro s u hsu
     obtain ⟨q, hsq, hqu⟩ := exists_rat_btwn (show (s : ℝ) < u from hsu)
     exact ⟨_, ⟨q, rfl⟩, Real.lt_toNNReal_iff_coe_lt.2 hsq,
-      (Real.toNNReal_lt_iff_lt_coe (s.2.trans hsq.le)).2 hqu⟩
+      (Real.toNNReal_lt_iff_lt_coe (s.val_nonneg.trans hsq.le)).2 hqu⟩
   have hDN : ∀ n : ℕ, (n : ℝ≥0) ∈ D := fun n ↦ ⟨n, by simp⟩
   filter_upwards [hlim, hrc, hX.ae_not_frequently_lt_and_frequently_gt
     (countable_range fun q : ℚ ↦ (q : ℝ).toNNReal) hK] with ω h1 h2 h3
@@ -472,7 +472,7 @@ theorem Submartingale.integrable_limitProcess_of_isRightContinuous (hX : Submart
     Integrable (𝓕.limitProcess X μ) μ := by
   refine memLp_one_iff_integrable.1
     (((hX.comp (Nat.mono_cast (α := ℝ≥0))).memLp_limitProcess
-      (iSup_eLpNorm_natCast_lt_top hbdd)).ae_eq ?_)
+      (iSup_eLpNorm_natCast_lt_top hbdd) one_ne_zero).ae_eq ?_)
   exact (Filtration.limitProcess_ae_eq stronglyMeasurable_limitProcess_natFiltration
     (hX.ae_tendsto_limitProcess_natCast hbdd hrc)).symm
 

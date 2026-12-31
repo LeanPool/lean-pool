@@ -79,7 +79,7 @@ theorem gradientMorreyExponent
 theorem morreyNorm_le_of_cell_bound
     {p q : ℝ} {g : ParabolicPoint → ℝ} {C : ℝ≥0∞}
     (hcell : ∀ z : ParabolicPoint, ∀ r : {r : ℝ // 0 < r},
-      morreyCell p q g z r.1 ≤ C) :
+      morreyCell p q g z r.val ≤ C) :
     morreyNorm p q g ≤ C := by
   unfold morreyNorm
   refine iSup_le fun z => iSup_le fun r => ?_

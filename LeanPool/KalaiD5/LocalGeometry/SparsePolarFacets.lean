@@ -412,7 +412,7 @@ theorem natCard_facets_add_natCard_bipyramids_eq_eleven (hX : PolytopeSet X)
   have hg : toricG2 X = 0 := by
     have htri : ∀ C : {C : Face X // C.rank = 3},
         (((extremePoints ℝ ((C : Face X) : Set E)).ncard : ℤ) - 3) = 0 := fun C ↦ by
-      rw [ncard_extremePoints_eq_three_of_rank_eq_three hX h4 hTZ C.2]
+      rw [ncard_extremePoints_eq_three_of_rank_eq_three hX h4 hTZ C.property]
       norm_num
     rw [toricG2, finsum_eq_zero_of_forall_eq_zero htri, h4, h7, h18]
     norm_num [Nat.choose]
@@ -427,7 +427,7 @@ theorem natCard_facets_add_natCard_bipyramids_eq_eleven (hX : PolytopeSet X)
           Nat.card {K : Face (G : Set E) // K.rank = 2} = 9} := by
     rw [hcnt, hcnt, ← Finset.sum_add_distrib, Nat.card_eq_fintype_card, Fintype.card_eq_sum_ones]
     refine Finset.sum_congr rfl fun R _ ↦ ?_
-    rcases hTZ R.1 R.2 with h | h
+    rcases hTZ R.val R.property with h | h
     · simp [h]
     · simp [h]
   have ha := hX.natCard_tetrahedra_add_two_mul_bipyramids h4 hcap

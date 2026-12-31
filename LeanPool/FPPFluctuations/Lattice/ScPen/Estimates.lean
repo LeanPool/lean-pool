@@ -43,7 +43,7 @@ private theorem sc_pen_width_pos (c : ScStripFrame) (μ : PtNorm 1) : 0 < c.widt
   (scWidth_spec μ (by exact_mod_cast (zero_lt_one.trans_le c.hn)) c.hQ c.t).1
 
 private theorem sc_pen_abs_secant_add_ratio_le (c : ScStripFrame) (μ : PtNorm 1) :
-    |c.secant μ| + c.Q / c.width μ ≤ μ.1 (pt2 0 1) := by
+    |c.secant μ| + c.Q / c.width μ ≤ μ.val (pt2 0 1) := by
   have hn : 0 < (c.n : ℝ) := by exact_mod_cast (zero_lt_one.trans_le c.hn)
   have ⟨hw, hspec⟩ := scWidth_spec μ hn c.hQ c.t
   let u := c.width μ / c.n
@@ -72,8 +72,8 @@ private theorem sc_pen_abs_secant_add_ratio_le (c : ScStripFrame) (μ : PtNorm 1
   rw [← hminus] at hleft
   rw [← hplus] at hright
   rw [hq, ← le_sub_iff_add_le, abs_le]
-  change -(μ.1 (pt2 0 1) - secondDiff μ c.t u / u) ≤ symmSecant μ c.t u ∧
-    symmSecant μ c.t u ≤ μ.1 (pt2 0 1) - secondDiff μ c.t u / u
+  change -(μ.val (pt2 0 1) - secondDiff μ c.t u / u) ≤ symmSecant μ c.t u ∧
+    symmSecant μ c.t u ≤ μ.val (pt2 0 1) - secondDiff μ c.t u / u
   exact ⟨by linarith only [hleft], by linarith only [hright]⟩
 
 private theorem sc_pen_sqrt_pos {lam : ℝ} (hlam : 0 < lam) (s : ℝ) :
@@ -269,7 +269,7 @@ private theorem sc_pen_asymm_estimates {mv δ lam p w d : ℝ} (hlam : 0 < lam)
   simpa only [mul_one] using mul_le_mul_of_nonneg_left
     (sc_pen_abs_div_sqrt_le_one hlam s) hpos.le
 
-theorem sc_penalty_estimates (μ : PtNorm 1) (hS : StrictConvex ℝ {z : Pt 1 | μ.1 z ≤ 1})
+theorem sc_penalty_estimates (μ : PtNorm 1) (hS : StrictConvex ℝ {z : Pt 1 | μ.val z ≤ 1})
     (c : ℕ → ScStripFrame) (ht : ∀ j, |(c j).t| ≤ 2)
     (hu : Tendsto (fun j => (c j).width μ / (c j).n) atTop (𝓝 0))
     (d : ℝ) (hd : Tendsto (fun j => (c j).Q / (c j).width μ) atTop (𝓝 d))
@@ -285,9 +285,9 @@ theorem sc_penalty_estimates (μ : PtNorm 1) (hS : StrictConvex ℝ {z : Pt 1 | 
         ∀ i : Fin 2, StrictConvexOn ℝ univ (φ i) ∧
           (∀ s : ℝ, |s| / 2 ≤ φ i s ∧ HasDerivAt (φ i) (deriv (φ i) s) s ∧
             |deriv (φ i) s| ≤ L ∧
-            |(if i = 0 then p else -p) + wQ * deriv (φ i) s| ≤ μ.1 (pt2 0 1) - κ) ∧
+            |(if i = 0 then p else -p) + wQ * deriv (φ i) s| ≤ μ.val (pt2 0 1) - κ) ∧
           (∀ s r : ℝ, |deriv (φ i) s - deriv (φ i) r| ≤ H * |s - r|) := by
-  let mv := μ.1 (pt2 0 1)
+  let mv := μ.val (pt2 0 1)
   have hw (j : ℕ) := sc_pen_width_pos (c j) μ
   have hratio (j : ℕ) := div_pos (c j).hQ (hw j)
   cases mode with
@@ -331,7 +331,7 @@ theorem sc_penalty_at_zero_tendsto (μ : PtNorm 1) (c : ℕ → ScStripFrame)
     ∀ i : Fin 2, Tendsto (fun j => (c j).penalty μ mode lam i 0) atTop
       (𝓝 (match mode with
         | .symm M => M * lam
-        | .asymm δ => (μ.1 (pt2 0 1) - δ) * lam / d)) := by
+        | .asymm δ => (μ.val (pt2 0 1) - δ) * lam / d)) := by
   intro i
   have hroot : Real.sqrt (lam ^ 2 + (0 : ℝ) ^ 2) = lam := by
     rw [zero_pow (by decide : (2 : ℕ) ≠ 0), add_zero, Real.sqrt_sq hlam.le]
@@ -342,7 +342,7 @@ theorem sc_penalty_at_zero_tendsto (μ : PtNorm 1) (c : ℕ → ScStripFrame)
   | asymm δ =>
       obtain ⟨hδ, hδd⟩ := hmode
       have hdpos : 0 < d := by linarith only [hδ, hδd]
-      let V := (μ.1 (pt2 0 1) - δ) * lam
+      let V := (μ.val (pt2 0 1) - δ) * lam
       have hval (j : ℕ) : (c j).penalty μ (.asymm δ) lam i 0 =
           V / ((c j).Q / (c j).width μ) := by
         simp only [ScStripFrame.penalty, scPenAsym, hroot, mul_zero, sub_zero, V]

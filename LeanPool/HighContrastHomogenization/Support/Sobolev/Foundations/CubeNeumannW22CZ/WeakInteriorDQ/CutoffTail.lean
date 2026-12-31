@@ -127,7 +127,7 @@ theorem IsCompact.exists_lt_one_subset_scaledClosedCubeSet_of_subset_openCubeSet
   by_cases hKempty : K = ∅
   · refine ⟨0, zero_lt_one, ?_⟩
     simp [hKempty]
-  · have hKne : K.Nonempty := Set.nonempty_iff_ne_empty.mpr hKempty
+  · have hKne : K.Nonempty := Set.ne_empty_iff_nonempty.mp hKempty
     let imageDist : Set ℝ := (fun x : Vec d => dist x (cubeCenter Q)) '' K
     have hDistCont : Continuous fun x : Vec d => dist x (cubeCenter Q) :=
       continuous_id.dist continuous_const

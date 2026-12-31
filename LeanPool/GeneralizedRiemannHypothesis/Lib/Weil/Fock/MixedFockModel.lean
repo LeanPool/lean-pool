@@ -37,7 +37,7 @@ Lebesgue measure divided by π^|ι|. -/
 noncomputable def weightedNorm := ∫⁻ y, (1 + ‖y‖ₑ) ^ N * ‖v y‖ₑ ∂realMeasure ι
 
 lemma weightedNorm_zero : weightedNorm 0 v = ‖v‖ₑ := by simpa [weightedNorm] using!
-  v.2.1.eNorm_toL1.symm
+  v.property.1.eNorm_toL1.symm
 
 lemma weightedNorm_smul :
   weightedNorm N (c • v') = ‖c‖ₑ * weightedNorm N v' := by simp [weightedNorm, mul_comm]
@@ -165,7 +165,7 @@ lemma one_add_enorm_mulVec_le {p} [Fintype p] (A : Matrix ι p ℂ) y : 1 + ‖A
     (1 + ‖y‖ₑ) := by grw [eNorm_eq_nnNorm, linfty_opNNNorm_mulVec, mul_one_add, coe_mul]; bound
 
 lemma weightedNorm_realWeil_le u : weightedNorm N (realWeil u v) ≤ ‖realMultiplier u‖ₑ *
-  ((1 + ‖u.1.1‖ₑ) ^ N * weightedNorm N (vacVector : fockSpace ε) *
+  ((1 + ‖u.val.val‖ₑ) ^ N * weightedNorm N (vacVector : fockSpace ε) *
   weightedNorm N v) := by grw [← lintegral_weightedNorm_smul_le fun _ ↦ by grw [mul_right_comm,
   ← mul_pow, ← one_add_enorm_mulVec_le, ← weightedNorm_realHeisOp_le], ← weightedNorm_integral_le,
   ← weightedNorm_smul, realWeil, weilRep]; rfl

@@ -47,7 +47,7 @@ variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 theorem range_bundleKMinusOneRestriction (A : Set X) (hA : IsClosed A) :
     (bundleKMinusOneRestriction A).range = (bundleKMinusOneBoundary A hA).ker := by
   let := hA.isClosedEmbedding_subtypeVal.compactSpace
-  let i : C(A, X) := ⟨Subtype.val, continuous_subtype_val⟩
+  let i : C(A, X) := ⟨Subtype.val, continuous_subtypeVal⟩
   have hid (J : FiniteBundle A) :
       (BundleAutomorphism.identity J).kMinusOneClass = 0 :=
     (BundleAutomorphism.identity J).kMinusOneClass_eq_zero_of_isElementary
@@ -183,14 +183,14 @@ theorem bundleKMinusOneBoundary_natural (A : Set X) (hA : IsClosed A)
     (B : Set Y) (hB : IsClosed B) (f : C(X, Y)) (hf : Set.MapsTo f A B) :
     let fA : C(A, B) :=
       ⟨fun a ↦ ⟨f a, hf a.property⟩,
-        (f.continuous.comp continuous_subtype_val).subtype_mk _⟩
+        (f.continuous.comp continuous_subtypeVal).subtype_mk _⟩
     (relativeKZeroPullback A B f hf).comp (bundleKMinusOneBoundary B hB) =
       (bundleKMinusOneBoundary A hA).comp (bundleKMinusOnePullback fA) := by
   let := hA.isClosedEmbedding_subtypeVal.compactSpace
   let := hB.isClosedEmbedding_subtypeVal.compactSpace
   let fA : C(A, B) :=
     ⟨fun a ↦ ⟨f a, hf a.property⟩,
-      (f.continuous.comp continuous_subtype_val).subtype_mk _⟩
+      (f.continuous.comp continuous_subtypeVal).subtype_mk _⟩
   change (relativeKZeroPullback A B f hf).comp (bundleKMinusOneBoundary B hB) =
     (bundleKMinusOneBoundary A hA).comp (bundleKMinusOnePullback fA)
   -- General pair naturality retains the closed seam even when A is smaller than f⁻¹(B).
@@ -321,8 +321,8 @@ theorem bundleKMinusOneBoundary_natural (A : Set X) (hA : IsClosed A)
   obtain ⟨a, rfl⟩ := bundleAutomorphism_kMinusOneClass_surjective z
   obtain ⟨n, β, hrep⟩ := a.exists_trivial_representative
   let TY := FiniteBundle.trivial Y n
-  let iB : C(B, Y) := ⟨Subtype.val, continuous_subtype_val⟩
-  let iA : C(A, X) := ⟨Subtype.val, continuous_subtype_val⟩
+  let iB : C(B, Y) := ⟨Subtype.val, continuous_subtypeVal⟩
+  let iA : C(A, X) := ⟨Subtype.val, continuous_subtypeVal⟩
   let tB := pullbackTrivialIso iB n
   let α : RelativeTriple TY.Fiber TY.Fiber B := (tB.trans β).trans tB.symm
   let c : BundleAutomorphism B := ⟨TY.restrict B, α⟩
@@ -378,9 +378,9 @@ theorem relativeKZeroPullback_bijective_of_homotopyEquiv
   let := hB.isClosedEmbedding_subtypeVal.compactSpace
   let fA : C(A, B) :=
     ⟨fun a ↦ ⟨f a, hf a.property⟩,
-      (f.continuous.comp continuous_subtype_val).subtype_mk _⟩
-  let iA : C(A, X) := ⟨Subtype.val, continuous_subtype_val⟩
-  let iB : C(B, Y) := ⟨Subtype.val, continuous_subtype_val⟩
+      (f.continuous.comp continuous_subtypeVal).subtype_mk _⟩
+  let iA : C(A, X) := ⟨Subtype.val, continuous_subtypeVal⟩
+  let iB : C(B, Y) := ⟨Subtype.val, continuous_subtypeVal⟩
   -- Absolute homotopy invariance supplies inverse pullbacks without a pair inverse.
   have hK {U : Type _} {V : Type _} [TopologicalSpace U] [TopologicalSpace V]
       [CompactSpace U] [T2Space U] [CompactSpace V] [T2Space V]

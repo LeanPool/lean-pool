@@ -196,12 +196,13 @@ omit [MeasurableSpace H] [BorelSpace H] [MeasurableSpace K] [BorelSpace K]
 explicit inverse. -/
 def splitVectorEquiv {ι : H →ₗᵢ[ℝ] V} {κ : K →ₗᵢ[ℝ] V} (hs : IsVectorGraphSplitting ι κ) :
     (H × K) ≃L[ℝ] V :=
-  ContinuousLinearEquiv.equivOfInverse
+  ContinuousLinearEquiv.ofContinuousLinearMap
     (ι.toContinuousLinearMap ∘L (ContinuousLinearMap.fst ℝ H K)
       + κ.toContinuousLinearMap ∘L (ContinuousLinearMap.snd ℝ H K))
     ((graphProj ι).prod (graphProj κ))
-    (by rintro ⟨y, z⟩; exact Prod.ext (hs.proj_left y z) (hs.proj_right y z))
-    (fun x => hs.split x)
+    (ContinuousLinearMap.ext fun x => hs.split x)
+    (ContinuousLinearMap.ext fun p =>
+      Prod.ext (hs.proj_left p.1 p.2) (hs.proj_right p.1 p.2))
 
 omit [MeasurableSpace H] [BorelSpace H] [MeasurableSpace K] [BorelSpace K]
   [MeasurableSpace V] [BorelSpace V] in

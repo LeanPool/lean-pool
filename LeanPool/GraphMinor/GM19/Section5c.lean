@@ -33,8 +33,8 @@ open Set Topology GraphMinor.Surface
 variable {S S₁ : Type} [TopologicalSpace S] [TopologicalSpace S₁] [T2Space S] [T2Space S₁]
 
 /-- A fixed way to read each cuff as a circle. -/
-noncomputable def cuffPar (hS : IsSurface S₁) (C : cuffs S₁) : Circle ≃ₜ C.1 :=
-  ((cuff_statement S₁ hS).2.2 C.1 C.2).some
+noncomputable def cuffPar (hS : IsSurface S₁) (C : cuffs S₁) : Circle ≃ₜ C.val :=
+  ((cuff_statement S₁ hS).2.2 C.val C.property).some
 
 /-- `l` lists the ends of the open arc `e` of a cuff, in the sense given by `ε`. -/
 def IsArcMarch (hS : IsSurface S₁) (ε : Bool) (e : Set S₁) (l : List S₁) : Prop :=
@@ -70,7 +70,7 @@ theorem IsArcMarch.set_eq {hS : IsSurface S₁} {ε : Bool} {e : Set S₁} {l : 
 
 /-- The shape of an arc-wise component of `bd(Σ₁) \ N`. -/
 theorem arc_shape (hS : IsSurface S₁) {N : Set S₁} (hN : N.Finite)
-    (h2 : ∀ C : cuffs S₁, ∃ p ∈ N ∩ C.1, ∃ q ∈ N ∩ C.1, p ≠ q) {e : Set S₁}
+    (h2 : ∀ C : cuffs S₁, ∃ p ∈ N ∩ C.val, ∃ q ∈ N ∩ C.val, p ≠ q) {e : Set S₁}
     (he : e ∈ arcComponentsIn (bd S₁ \ N)) :
     (tilde e).ncard = 2 ∧ (tilde e).Finite ∧ IsLine (closure e) ∧ lineEnds (closure e) = tilde e
       := by
@@ -91,7 +91,7 @@ def pullFrameV (Φ : Frame S) (K : Drawing S) (ψ : S₁ → S) : Set S₁ := ψ
 structure FrameData (Φ : Frame S) (Γ : Painting S) (K : Drawing S) (ψ : S₁ → S) : Prop where
   pull : PullData Γ K ψ
   fits : Γ.Fits Φ
-  two : ∀ C : cuffs S₁, ∃ p ∈ pullFrameV Φ K ψ ∩ C.1, ∃ q ∈ pullFrameV Φ K ψ ∩ C.1, p ≠ q
+  two : ∀ C : cuffs S₁, ∃ p ∈ pullFrameV Φ K ψ ∩ C.val, ∃ q ∈ pullFrameV Φ K ψ ∩ C.val, p ≠ q
   K_bd : K.U ∩ bd S ⊆ K.V
 
 namespace FrameData
@@ -185,8 +185,8 @@ theorem dirAgrees_pull (flip : Set S₁ → Bool) {e s : Set S₁}
   have hC : C₂ = C₁ := by
     by_contra hne
     obtain ⟨x, hx⟩ := he.1
-    have h₁ : x ∈ C₁.1 := arcOf_subset _ _ _ (hs₁ ▸ hes hx)
-    have h₂ : x ∈ C₂.1 := arcOf_subset _ _ _ (he₂ ▸ hx)
+    have h₁ : x ∈ C₁.val := arcOf_subset _ _ _ (hs₁ ▸ hes hx)
+    have h₂ : x ∈ C₂.val := arcOf_subset _ _ _ (he₂ ▸ hx)
     exact disjoint_left.mp (cuffs_disjoint' hne) h₂ h₁
   subst hC
   obtain ⟨m, h₁, h₂⟩ := exists_shift (cuffPar hS C₂) hab₁ hab₂ hub₁ (by

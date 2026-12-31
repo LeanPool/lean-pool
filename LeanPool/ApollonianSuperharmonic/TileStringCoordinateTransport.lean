@@ -33,14 +33,15 @@ private theorem chart :
         ∀ (C : BandCircle), ∀ (orientation : Bool), ∃ a b : GaussianInt, 0 < a.re * b.im - a.im *
             b.re ∧ a ∈ TilingLattice C ∧ b ∈ TilingLattice C ∧ (∀ w : TilingLattice C, ∃! z : Int
             × Int, (z.1 : GaussianInt) * a + (z.2 : GaussianInt) * b = (w : GaussianInt)) ∧
-            ((C.1.1.1 = 1 ∧ ((orientation = true ∧ a = 1 ∧ b = ⟨0, 1⟩) ∨ (orientation = false ∧ a
-            = ⟨0, 1⟩ ∧ b = -1))) ∨ (1 < C.1.1.1 ∧ ∃ q : Fin 4 → CircleCoordinates,
-            ProperBandQuadruple q ∧ q 0 = C.1.1 ∧ ((a = BandVectors.1 (q 1) (q 0) ∧ b =
+            ((C.val.val.1 = 1 ∧ ((orientation = true ∧ a = 1 ∧ b = ⟨0, 1⟩)
+              ∨ (orientation = false ∧ a
+            = ⟨0, 1⟩ ∧ b = -1))) ∨ (1 < C.val.val.1 ∧ ∃ q : Fin 4 → CircleCoordinates,
+            ProperBandQuadruple q ∧ q 0 = C.val.val ∧ ((a = BandVectors.1 (q 1) (q 0) ∧ b =
             BandVectors.1 (q 2) (q 0)) ∨ (a = BandVectors.1 (q 2) (q 0) ∧ b = BandVectors.1 (q 1)
             (q 0))))) ) := by
   classical
   intro C orientation
-  by_cases hc : C.1.1.1 = 1
+  by_cases hc : C.val.val.1 = 1
   · let a : GaussianInt := if orientation then 1 else ⟨0, 1⟩
     let b : GaussianInt := if orientation then ⟨0, 1⟩ else -1
     have hdet : a.re * b.im - a.im * b.re = 1 := by
@@ -80,10 +81,10 @@ private theorem chart :
           2 * (q 0).2 + 2 * (q 2).2 + 2 * (q 3).2 - (q 1).2), q 0, q 2, q 3]
     have hsuccessor : SemiProperQuadruple successorQuad := by
       simpa [successorQuad] using SemiProperQuadruple.successor hsemi
-    have hdet32 : Int.natAbs (d0.re * b0.im - d0.im * b0.re) = C.1.1.1.natAbs := by
+    have hdet32 : Int.natAbs (d0.re * b0.im - d0.im * b0.re) = C.val.val.1.natAbs := by
       simpa [successorQuad, d0, b0, hqC] using
         (VectorDeterminant successorQuad hsuccessor
-          (by simpa [successorQuad, hqC] using C.2)).2
+          (by simpa [successorQuad, hqC] using C.property)).2
     have hdetneg : d0.re * b0.im - d0.im * b0.re =
         -(a0.re * b0.im - a0.im * b0.re) := by
       have hr := congrArg Zsqrtd.re hsum
@@ -96,10 +97,10 @@ private theorem chart :
     have hdetnz : a0.re * b0.im - a0.im * b0.re ≠ 0 := by
       intro hz
       rw [hdetneg, hz] at hdet32
-      have habs := Int.natAbs_pos.mpr C.2.ne'
+      have habs := Int.natAbs_pos.mpr C.property.ne'
       simp at hdet32
       omega
-    have hcgt : 1 < C.1.1.1 := by have hp := C.2; omega
+    have hcgt : 1 < C.val.val.1 := by have hp := C.property; omega
     by_cases hpositive : 0 < a0.re * b0.im - a0.im * b0.re
     · exact ⟨a0, b0, hpositive, hbasis.1, hbasis.2.1, hbasis.2.2.1,
         Or.inr ⟨hcgt, q, hq, hqC, Or.inl ⟨rfl, rfl⟩⟩⟩
@@ -217,7 +218,7 @@ private theorem adj :
         ∀ (C : BandCircle),
           ∀ (orientation : Bool),
             ∀ (base : ProtoTile),
-              BandPrototile C.1.1 base →
+              BandPrototile C.val.val base →
                 ∀ (a : GaussianInt),
                   ∀ (b : GaussianInt),
                     (0 : ℤ) < a.re * b.im - a.im * b.re →
@@ -225,17 +226,17 @@ private theorem adj :
                           ∃! z : ℤ × ℤ,
                             (↑z.1 : GaussianInt) * a + (↑z.2 : GaussianInt) * b =
                               (↑w : GaussianInt)) →
-                        (C.1.1.1 = (1 : ℤ) ∧
+                        (C.val.val.1 = (1 : ℤ) ∧
                               (orientation = true ∧
                                 a = (1 : GaussianInt) ∧
                                 b = (⟨(0 : ℤ), (1 : ℤ)⟩ : GaussianInt) ∨
                                 orientation = false ∧
                                 a = (⟨(0 : ℤ), (1 : ℤ)⟩ : GaussianInt) ∧
                                 b = (-1 : GaussianInt)) ∨
-                            (1 : ℤ) < C.1.1.1 ∧
+                            (1 : ℤ) < C.val.val.1 ∧
                               ∃ (q : Fin (4 : ℕ) → CircleCoordinates),
                                 ProperBandQuadruple q ∧
-                                q (0 : Fin (4 : ℕ)) = C.1.1 ∧
+                                q (0 : Fin (4 : ℕ)) = C.val.val ∧
                                 (a =
                                 BandVectors.1 (q (1 : Fin (4 : ℕ)))
                                 (q (0 : Fin (4 : ℕ))) ∧
@@ -253,7 +254,7 @@ private theorem adj :
                           let tileAt := fun z : Int × Int =>
                             TileTranslation base (index z);
                           let adjacent := fun T U : ProtoTile =>
-                            if C.1.1.1 = 1 then
+                            if C.val.val.1 = 1 then
                               ∃ v : GaussianInt,
                                 UnitTriangularStep orientation v ∧
                                 TileCentroid U - TileCentroid T = GaussianRealPoint v
@@ -280,7 +281,7 @@ private theorem adj :
   intro C orientation base hbase a b hdet hcoord hsource index tileAt adjacent index_inj family
       tile_mem point_inj index_sub difference x y
   rw [show adjacent (tileAt x) (tileAt y) =
-    (if C.1.1.1 = 1 then ∃ v : GaussianInt, UnitTriangularStep orientation v ∧
+    (if C.val.val.1 = 1 then ∃ v : GaussianInt, UnitTriangularStep orientation v ∧
       TileCentroid (tileAt y) - TileCentroid (tileAt x) = GaussianRealPoint v
     else TileTouching (tileAt x) (tileAt y)) from rfl]
   rcases hsource with ⟨hc, hs⟩ | ⟨hc, q, hq, hqC, hs⟩
@@ -532,7 +533,7 @@ private theorem interior_point :
         let index := fun z : Int × Int => (z.1 : GaussianInt) * a + (z.2 : GaussianInt) * b
         let tileAt := fun z : Int × Int => TileTranslation base (index z)
         let adjacent := fun T U : ProtoTile =>
-          if C.1.1.1 = 1 then
+          if C.val.val.1 = 1 then
             ∃ v : GaussianInt, UnitTriangularStep orientation v ∧
               TileCentroid U - TileCentroid T = GaussianRealPoint v
           else TileTouching T U
@@ -613,7 +614,7 @@ private theorem chain_iff :
         let index := fun z : Int × Int => (z.1 : GaussianInt) * a + (z.2 : GaussianInt) * b
         let tileAt := fun z : Int × Int => TileTranslation base (index z)
         let adjacent := fun T U : ProtoTile =>
-          if C.1.1.1 = 1 then
+          if C.val.val.1 = 1 then
             ∃ v : GaussianInt, UnitTriangularStep orientation v ∧
               TileCentroid U - TileCentroid T = GaussianRealPoint v
           else TileTouching T U
@@ -642,12 +643,12 @@ private theorem mapped_string :
     (by
       classical
       exact
-        ∀ (C : BandCircle), ∀ (orientation : Bool), ∀ (base : ProtoTile), (BandPrototile C.1.1
+        ∀ (C : BandCircle), ∀ (orientation : Bool), ∀ (base : ProtoTile), (BandPrototile C.val.val
             base) → (∀ (a : GaussianInt), ∀ (b : GaussianInt),
         let index := fun z : Int × Int => (z.1 : GaussianInt) * a + (z.2 : GaussianInt) * b
         let tileAt := fun z : Int × Int => TileTranslation base (index z)
         let adjacent := fun T U : ProtoTile =>
-          if C.1.1.1 = 1 then
+          if C.val.val.1 = 1 then
             ∃ v : GaussianInt, UnitTriangularStep orientation v ∧
               TileCentroid U - TileCentroid T = GaussianRealPoint v
           else TileTouching T U
@@ -679,7 +680,7 @@ private theorem mapped_string :
   intro C orientation base hbase a b index tileAt adjacent r s map_interior internal_strip
       physical interior_point head_iff last_iff distinct_iff chain_iff map_family xs
   rw [internal_strip]
-  change (BandPrototile C.1.1 base ∧
+  change (BandPrototile C.val.val base ∧
     (xs.map tileAt).head? = some (tileAt r) ∧
     (xs.map tileAt).getLast? = some (tileAt s) ∧
     (xs.map tileAt).Pairwise (fun T U => T ≠ U) ∧
@@ -732,19 +733,19 @@ end StringCoordinateGeometry
 
 theorem TileStringCoordinateTransport (C : BandCircle) (orientation : Bool)
     (base : ProtoTile)
-    (hbase : BandPrototile C.1.1 base) :
+    (hbase : BandPrototile C.val.val base) :
     ∃ a b : GaussianInt,
       0 < a.re * b.im - a.im * b.re ∧
       a ∈ TilingLattice C ∧ b ∈ TilingLattice C ∧
       (∀ w : TilingLattice C, ∃! z : Int × Int,
         (z.1 : GaussianInt) * a + (z.2 : GaussianInt) * b =
           (w : GaussianInt)) ∧
-      ((C.1.1.1 = 1 ∧
+      ((C.val.val.1 = 1 ∧
           ((orientation = true ∧ a = 1 ∧ b = ⟨0, 1⟩) ∨
             (orientation = false ∧ a = ⟨0, 1⟩ ∧ b = -1))) ∨
-        (1 < C.1.1.1 ∧
+        (1 < C.val.val.1 ∧
           ∃ q : Fin 4 → CircleCoordinates,
-            ProperBandQuadruple q ∧ q 0 = C.1.1 ∧
+            ProperBandQuadruple q ∧ q 0 = C.val.val ∧
               ((a = BandVectors.1 (q 1) (q 0) ∧
                   b = BandVectors.1 (q 2) (q 0)) ∨
                 (a = BandVectors.1 (q 2) (q 0) ∧
@@ -753,7 +754,7 @@ theorem TileStringCoordinateTransport (C : BandCircle) (orientation : Bool)
         TileTranslation base
           ((z.1 : GaussianInt) * a + (z.2 : GaussianInt) * b)
       let tileAdjacent := fun T U : ProtoTile =>
-        if C.1.1.1 = 1 then
+        if C.val.val.1 = 1 then
           ∃ v : GaussianInt,
             UnitTriangularStep orientation v ∧
             TileCentroid U - TileCentroid T = GaussianRealPoint v
@@ -784,11 +785,11 @@ theorem TileStringCoordinateTransport (C : BandCircle) (orientation : Bool)
       a ∈ TilingLattice C ∧ b ∈ TilingLattice C ∧
       (∀ w : TilingLattice C, ∃! z : Int × Int,
         (z.1 : GaussianInt) * a + (z.2 : GaussianInt) * b = (w : GaussianInt)) ∧
-      ((C.1.1.1 = 1 ∧
+      ((C.val.val.1 = 1 ∧
           ((orientation = true ∧ a = 1 ∧ b = ⟨0, 1⟩) ∨
             (orientation = false ∧ a = ⟨0, 1⟩ ∧ b = -1))) ∨
-        (1 < C.1.1.1 ∧ ∃ q : Fin 4 → CircleCoordinates,
-          ProperBandQuadruple q ∧ q 0 = C.1.1 ∧
+        (1 < C.val.val.1 ∧ ∃ q : Fin 4 → CircleCoordinates,
+          ProperBandQuadruple q ∧ q 0 = C.val.val ∧
             ((a = BandVectors.1 (q 1) (q 0) ∧ b = BandVectors.1 (q 2) (q 0)) ∨
               (a = BandVectors.1 (q 2) (q 0) ∧ b = BandVectors.1 (q 1) (q 0))))) :=
                   StringCoordinateGeometry.chart C orientation
@@ -796,7 +797,7 @@ theorem TileStringCoordinateTransport (C : BandCircle) (orientation : Bool)
   let index := fun z : Int × Int => (z.1 : GaussianInt) * a + (z.2 : GaussianInt) * b
   let tileAt := fun z : Int × Int => TileTranslation base (index z)
   let adjacent := fun T U : ProtoTile =>
-    if C.1.1.1 = 1 then
+    if C.val.val.1 = 1 then
       ∃ v : GaussianInt, UnitTriangularStep orientation v ∧
         TileCentroid U - TileCentroid T = GaussianRealPoint v
     else TileTouching T U

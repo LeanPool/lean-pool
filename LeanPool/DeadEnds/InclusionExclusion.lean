@@ -8,6 +8,7 @@ module
 public import LeanPool.DeadEnds.Basic
 import LeanPool.DeadEnds.TailEstimates
 import Mathlib.Algebra.Order.Ring.Star
+import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 import Mathlib.MeasureTheory.Covering.Besicovitch
 import Mathlib.Tactic.Positivity.Finset

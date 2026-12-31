@@ -37,7 +37,7 @@ private theorem hcurv :
             BandPackingSymmetry),
         let q' := BandPackingSymmetryQuadrupleAction g
           ![q 0, q r.succ, q (r + 1).succ, q (r + 2).succ]
-        (q' 0 = BandPackingSymmetryCircleAction g C.1.1) → ((q' 0).1 = C.1.1.1) ) := by
+        (q' 0 = BandPackingSymmetryCircleAction g C.val.val) → ((q' 0).1 = C.val.val.1) ) := by
   classical
   intro C q r g q' hq'0
   rw [hq'0]
@@ -51,11 +51,12 @@ private theorem restore :
             BandPackingSymmetry),
         let q' := BandPackingSymmetryQuadrupleAction g
           ![q 0, q r.succ, q (r + 1).succ, q (r + 2).succ]
-        (q' 0 = BandPackingSymmetryCircleAction g C.1.1) → (∀ (inverse : BandPackingSymmetry), (∀
+        (q' 0 = BandPackingSymmetryCircleAction g C.val.val) → (∀ (inverse :
+          BandPackingSymmetry), (∀
             (C : CircleCoordinates), BandPackingSymmetryCircleAction inverse
             (BandPackingSymmetryCircleAction g C) = C) → (∀ (U : ProtoTile), ∀ (k :
             PartialOdometer), (TileOdometer (q' 0) U k) → (∃ (T : ProtoTile) (h :
-            PartialOdometer), BandPrototile C.1.1 T ∧ TileOdometer C.1.1 T h))) ) := by
+            PartialOdometer), BandPrototile C.val.val T ∧ TileOdometer C.val.val T h))) ) := by
   classical
   intro C q r g q' hq'0 inverse hinverse U k hk
   have ho := (BandPackingSymmetryTileOdometerCovariance
@@ -124,13 +125,15 @@ private theorem parents :
     (by
       classical
       exact
-        ∀ (C : BandCircle), ∀ (n : ℕ), (∀ m < n, ∀ (C : BandCircle), C.1.1.1.toNat = m → ∃ (T :
-            ProtoTile) (h : PartialOdometer), BandPrototile C.1.1 T ∧ TileOdometer C.1.1 T h) →
-            ((C.1.1.1.toNat = n) → (∀ (q : Fin (4 : ℕ) → CircleCoordinates), ∀ (r : Fin (3 : ℕ)),
+        ∀ (C : BandCircle), ∀ (n : ℕ), (∀ m < n, ∀ (C : BandCircle), C.val.val.1.toNat = m → ∃ (T :
+            ProtoTile) (h : PartialOdometer), BandPrototile C.val.val T
+              ∧ TileOdometer C.val.val T h) →
+            ((C.val.val.1.toNat = n) → (∀ (q : Fin (4 : ℕ) → CircleCoordinates), ∀
+              (r : Fin (3 : ℕ)),
                 ∀ (g : BandPackingSymmetry),
         let q' := BandPackingSymmetryQuadrupleAction g
           ![q 0, q r.succ, q (r + 1).succ, q (r + 2).succ]
-        ((q' 0).1 = C.1.1.1) → ((BandOrderedGeneralConfiguration q') → ((∀ (i : Fin 3), 0 < (q'
+        ((q' 0).1 = C.val.val.1) → ((BandOrderedGeneralConfiguration q') → ((∀ (i : Fin 3), 0 < (q'
             i.succ).1) → (∀ i : Fin 3, ∃ U k, BandPrototile (q' i.succ) U ∧ TileOdometer (q'
             i.succ) U k)))))) := by
   classical
@@ -140,7 +143,7 @@ private theorem parents :
       q', cfg.proper.1, i.succ, rfl⟩, hpositive i⟩
   apply ih (q' i.succ).1.toNat ?_ (D i) rfl
   rw [← hn, ← hcurv]
-  exact (Int.toNat_lt_toNat (by simpa [hcurv] using C.2)).2
+  exact (Int.toNat_lt_toNat (by simpa [hcurv] using C.property)).2
     (cfg.proper.2 i)
 
 private theorem placements :
@@ -151,11 +154,11 @@ private theorem placements :
             BandPackingSymmetry),
         let q' := BandPackingSymmetryQuadrupleAction g
           ![q 0, q r.succ, q (r + 1).succ, q (r + 2).succ]
-        ∀ (hcurv : (q' 0).1 = C.1.1.1), ∀ (cfg : BandOrderedGeneralConfiguration q'), ∀
+        ∀ (hcurv : (q' 0).1 = C.val.val.1), ∀ (cfg : BandOrderedGeneralConfiguration q'), ∀
             (hpositive : ∀ (i : Fin 3), 0 < (q' i.succ).1),
         let C' : BandCircle :=
-          ⟨⟨q' 0, Or.inl (by simpa [hcurv] using C.2),
-            q', cfg.proper.1, 0, rfl⟩, by simpa [hcurv] using C.2⟩
+          ⟨⟨q' 0, Or.inl (by simpa [hcurv] using C.property),
+            q', cfg.proper.1, 0, rfl⟩, by simpa [hcurv] using C.property⟩
         ∀ (T : ProtoTile), ∀ (cert : BandOrderedGeneralLayoutCertificate q' cfg C' T), ∀ (U : Fin
             (3 : ℕ) → ProtoTile), ∀ (k : Fin (3 : ℕ) → PartialOdometer), (∀ (i : Fin (3 : ℕ)),
             TileOdometer (q' i.succ) (U i) (k i)) → (∀ (p : Fin (3 : ℕ) → ℝ × ℝ), (∀ (i : Fin (3
@@ -238,10 +241,10 @@ private theorem hTne :
             BandPackingSymmetry),
         let q' := BandPackingSymmetryQuadrupleAction g
           ![q 0, q r.succ, q (r + 1).succ, q (r + 2).succ]
-        ∀ (hcurv : (q' 0).1 = C.1.1.1), ∀ (cfg : BandOrderedGeneralConfiguration q'),
+        ∀ (hcurv : (q' 0).1 = C.val.val.1), ∀ (cfg : BandOrderedGeneralConfiguration q'),
         let C' : BandCircle :=
-          ⟨⟨q' 0, Or.inl (by simpa [hcurv] using C.2),
-            q', cfg.proper.1, 0, rfl⟩, by simpa [hcurv] using C.2⟩
+          ⟨⟨q' 0, Or.inl (by simpa [hcurv] using C.property),
+            q', cfg.proper.1, 0, rfl⟩, by simpa [hcurv] using C.property⟩
         ∀ (T : ProtoTile), ∀ (cert : BandOrderedGeneralLayoutCertificate q' cfg C' T), (∀ (i :
             Fin 3), ∀ (s : Bool), (cert.P i s).cells.Nonempty) → (T.cells.Nonempty) ) := by
   classical
@@ -257,10 +260,10 @@ private theorem hcover :
             BandPackingSymmetry),
         let q' := BandPackingSymmetryQuadrupleAction g
           ![q 0, q r.succ, q (r + 1).succ, q (r + 2).succ]
-        ∀ (hcurv : (q' 0).1 = C.1.1.1), ∀ (cfg : BandOrderedGeneralConfiguration q'),
+        ∀ (hcurv : (q' 0).1 = C.val.val.1), ∀ (cfg : BandOrderedGeneralConfiguration q'),
         let C' : BandCircle :=
-          ⟨⟨q' 0, Or.inl (by simpa [hcurv] using C.2),
-            q', cfg.proper.1, 0, rfl⟩, by simpa [hcurv] using C.2⟩
+          ⟨⟨q' 0, Or.inl (by simpa [hcurv] using C.property),
+            q', cfg.proper.1, 0, rfl⟩, by simpa [hcurv] using C.property⟩
         ∀ (T : ProtoTile), ∀ (cert : BandOrderedGeneralLayoutCertificate q' cfg C' T), ∀ (hs :
             Fin (3 : ℕ) → Bool → PartialOdometer), (∀ (i : Fin 3), ∀ (s : Bool), ((hs i s).domain
             : Set GaussianInt) = FootprintVertices (cert.P i s)) → ((∀ (i : Fin 3), ∀ (s : Bool),
@@ -303,10 +306,10 @@ private theorem offsets :
             BandPackingSymmetry),
         let q' := BandPackingSymmetryQuadrupleAction g
           ![q 0, q r.succ, q (r + 1).succ, q (r + 2).succ]
-        ∀ (hcurv : (q' 0).1 = C.1.1.1), ∀ (cfg : BandOrderedGeneralConfiguration q'),
+        ∀ (hcurv : (q' 0).1 = C.val.val.1), ∀ (cfg : BandOrderedGeneralConfiguration q'),
         let C' : BandCircle :=
-          ⟨⟨q' 0, Or.inl (by simpa [hcurv] using C.2),
-            q', cfg.proper.1, 0, rfl⟩, by simpa [hcurv] using C.2⟩
+          ⟨⟨q' 0, Or.inl (by simpa [hcurv] using C.property),
+            q', cfg.proper.1, 0, rfl⟩, by simpa [hcurv] using C.property⟩
         ∀ (T : ProtoTile), ∀ (cert : BandOrderedGeneralLayoutCertificate q' cfg C' T), ∀ (hs :
             Fin (3 : ℕ) → Bool → PartialOdometer), (∀ (i : Fin 3), ∀ (s : Bool), ((hs i s).domain
             : Set GaussianInt) = FootprintVertices (cert.P i s)) → ((∀ (i : Fin 3), ∀ (s : Bool),
@@ -387,11 +390,12 @@ private theorem hnsub :
         ∀ (q : Fin (4 : ℕ) → CircleCoordinates), ∀ (r : Fin (3 : ℕ)), ∀ (g : BandPackingSymmetry),
         let q' := BandPackingSymmetryQuadrupleAction g
           ![q 0, q r.succ, q (r + 1).succ, q (r + 2).succ]
-        ∀ (hcurv : (q' 0).1 = C.1.1.1), ∀ (cfg : BandOrderedGeneralConfiguration q'), (∀ (i : Fin
+        ∀ (hcurv : (q' 0).1 = C.val.val.1), ∀ (cfg : BandOrderedGeneralConfiguration
+          q'), (∀ (i : Fin
             3), 0 < (q' i.succ).1) → (
         let C' : BandCircle :=
-          ⟨⟨q' 0, Or.inl (by simpa [hcurv] using C.2),
-            q', cfg.proper.1, 0, rfl⟩, by simpa [hcurv] using C.2⟩
+          ⟨⟨q' 0, Or.inl (by simpa [hcurv] using C.property),
+            q', cfg.proper.1, 0, rfl⟩, by simpa [hcurv] using C.property⟩
         ∀ (T : ProtoTile), ∀ (cert : BandOrderedGeneralLayoutCertificate q' cfg C' T), (∀ (i :
             Fin (3 : ℕ)), ∀ (s : Bool), TileOdometer (q' i.succ) (cert.P i s) (hs i s)) → (∀ (i :
             Fin 3), ∀ (s : Bool), TileOdometer (q' i.succ) (cert.P i s) (hn i s)))) := by
@@ -438,17 +442,17 @@ end TileOdometerExistenceGeometry
 
 theorem TileOdometerExists (C : BandCircle) :
     ∃ (T : ProtoTile) (h : PartialOdometer),
-      BandPrototile C.1.1 T ∧ TileOdometer C.1.1 T h := by
+      BandPrototile C.val.val T ∧ TileOdometer C.val.val T h := by
 -- BODY
   classical
-  have existence : ∀ n : Nat, ∀ C : BandCircle, C.1.1.1.toNat = n →
+  have existence : ∀ n : Nat, ∀ C : BandCircle, C.val.val.1.toNat = n →
       ∃ (T : ProtoTile) (h : PartialOdometer),
-        BandPrototile C.1.1 T ∧ TileOdometer C.1.1 T h := by
+        BandPrototile C.val.val T ∧ TileOdometer C.val.val T h := by
     intro n
     induction n using Nat.strong_induction_on with
     | ind n ih =>
       intro C hn
-      by_cases hc : C.1.1.1 = 1
+      by_cases hc : C.val.val.1 = 1
       · obtain ⟨z, hz⟩ := CurvatureOneBandCircleClassification C hc
         let T : ProtoTile := ⟨{0}, 0⟩
         let h := CurvatureOneOdometer z
@@ -474,12 +478,12 @@ theorem TileOdometerExists (C : BandCircle) :
           ![q 0, q r.succ, q (r + 1).succ, q (r + 2).succ]
         change Xor (∃ P : FordFareyParameter, 1 < P.q ∧
           q' = FordRecursiveQuadruple P)
-          (Xor (∃ K : DiamondParameter, 1 < K.1 ∧
+          (Xor (∃ K : DiamondParameter, 1 < K.val ∧
             q' = DiamondRecursiveQuadruple K)
             (Nonempty (BandOrderedGeneralConfiguration q'))) at hregime
-        have hq'0 : q' 0 = BandPackingSymmetryCircleAction g C.1.1 := by
+        have hq'0 : q' 0 = BandPackingSymmetryCircleAction g C.val.val := by
           simp [q', BandPackingSymmetryQuadrupleAction, hq0]
-        have hcurv : (q' 0).1 = C.1.1.1 := TileOdometerExistenceGeometry.hcurv C q r g hq'0
+        have hcurv : (q' 0).1 = C.val.val.1 := TileOdometerExistenceGeometry.hcurv C q r g hq'0
         obtain ⟨inverse, hinverse, _⟩ :=
           BandPackingSymmetryInversePhaseCancellation.2 g
         have restore := TileOdometerExistenceGeometry.restore C q r g hq'0 inverse hinverse
@@ -490,12 +494,12 @@ theorem TileOdometerExists (C : BandCircle) :
             simpa [hP, FordRecursiveQuadruple] using ho
           · rcases hother with ⟨⟨K, _, hK⟩, _⟩ | ⟨⟨cfg⟩, _⟩
             · obtain ⟨h, ho, _⟩ := DiamondTileOdometerRestriction K
-              exact ⟨DiamondTile K.1, h, by simpa [hK] using ho⟩
+              exact ⟨DiamondTile K.val, h, by simpa [hK] using ho⟩
             · have hpositive (i : Fin 3) := TileOdometerExistenceGeometry.hpositive q r g cfg i
               let C' : BandCircle :=
-                ⟨⟨q' 0, Or.inl (by simpa [hcurv] using C.2),
-                  q', cfg.proper.1, 0, rfl⟩, by simpa [hcurv] using C.2⟩
-              obtain ⟨T, hT⟩ := BandPrototileExists C'.1
+                ⟨⟨q' 0, Or.inl (by simpa [hcurv] using C.property),
+                  q', cfg.proper.1, 0, rfl⟩, by simpa [hcurv] using C.property⟩
+              obtain ⟨T, hT⟩ := BandPrototileExists C'.val
               change BandPrototile (q' 0) T at hT
               -- Discharge the smaller layout premises, including line and unit T2.
               have smallT1 (p : Fin 4 → CircleCoordinates) (V : ProtoTile)

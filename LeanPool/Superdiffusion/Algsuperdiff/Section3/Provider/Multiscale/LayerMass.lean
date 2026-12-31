@@ -142,7 +142,7 @@ theorem card_childCubes_filter_index_le (Q : TriadicCube d) (i : Fin d) (c : ℤ
     have hfg : ((f i : ℕ) : ℤ) = ((g i : ℕ) : ℤ) := by omega
     exact Fin.ext (by exact_mod_cast hfg)
   have hinj : Set.InjOn
-      (fun f : Fin d → Fin 3 => fun j : {j : Fin d // j ≠ i} => f j.1)
+      (fun f : Fin d → Fin 3 => fun j : {j : Fin d // j ≠ i} => f j.val)
       (T : Set (Fin d → Fin 3)) := by
     intro f hf g hg hfg
     funext j
@@ -150,7 +150,7 @@ theorem card_childCubes_filter_index_le (Q : TriadicCube d) (i : Fin d) (c : ℤ
     · subst hj; exact hconst f hf g hg
     · exact congrFun hfg ⟨j, hj⟩
   have hcard := Finset.card_le_card_of_injOn
-    (f := fun f : Fin d → Fin 3 => fun j : {j : Fin d // j ≠ i} => f j.1)
+    (f := fun f : Fin d → Fin 3 => fun j : {j : Fin d // j ≠ i} => f j.val)
     (s := T) (t := (Finset.univ : Finset ({j : Fin d // j ≠ i} → Fin 3)))
     (fun f _ => Finset.mem_univ _) hinj
   refine hcard.trans_eq ?_

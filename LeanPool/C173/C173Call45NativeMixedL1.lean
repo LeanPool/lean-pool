@@ -166,7 +166,9 @@ theorem native_mixed_L1_and_mass [IsProbabilityMeasure P] [DecidableEq ι]
   obtain ⟨hr2, hL1⟩ := Call21.vitali_L1_of_L2 hf hb he2 htm
   have hOneTwo : (1 : ℝ≥0∞) ≤ 2 := by norm_num
   have hfi (j : ℕ) : Integrable (f j) P := by
-    have hMem : MemLp (f j) 2 P := (he2 j).trans_lt hb
+    have hMem : MemLp (f j) 2 P := by
+      rw [memLp_iff_eLpNorm_of_pos (by norm_num : (0 : ℝ≥0∞) < 2)]
+      exact (he2 j).trans_lt hb
     exact memLp_one_iff_integrable.mp (hMem.mono_exponent hOneTwo)
   have hri : Integrable r P := memLp_one_iff_integrable.mp (hr2.mono_exponent hOneTwo)
   have hmass (j : ℕ) : P.withDensity (q j) univ = 1 :=

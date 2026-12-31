@@ -34,7 +34,7 @@ private theorem route_arcCost_eq_subcurve (Fr : Frame m M) (γ : RectifiableCurv
     {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
     arcCost Fr γ t = curveCost Fr (γ.subcurve 0 t le_rfl ht.1 ht.2) := by
   let costThrough (u : Icc (0 : ℝ) 1) : ℝ :=
-    curveCost Fr (γ.subcurve 0 u le_rfl u.2.1 u.2.2)
+    curveCost Fr (γ.subcurve 0 u le_rfl u.property.1 u.property.2)
   change costThrough (projIcc 0 1 zero_le_one t) = costThrough ⟨t, ht⟩
   exact congrArg costThrough (projIcc_of_mem zero_le_one ht)
 

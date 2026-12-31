@@ -202,7 +202,7 @@ theorem annulus_bound
     rw [← Real.sqrt_sq hR0', ← Real.sqrt_sq hT0]
     refine Real.sqrt_le_sqrt ?_
     rw [mul_pow, Real.sq_sqrt (div_nonneg ENNReal.toReal_nonneg hFp.le), hT, mul_pow,
-      Real.sq_sqrt (by positivity), ← Real.exp_nat_mul, ← Real.exp_nat_mul]
+      Real.sq_sqrt (by positivity), ← Real.exp_natCast_mul, ← Real.exp_natCast_mul]
     have hc3 : c ^ 3 = c ^ 2 * c := by ring
     calc (G.μ E).toReal / (G.μ (ball x (ε * s))).toReal * Real.exp (((2 : ℕ) : ℝ) * (-u / 4))
         ≤ K1 * K3 * Real.exp (((2 : ℕ) : ℝ) * (-u / 4)) := by gcongr

@@ -29,8 +29,8 @@ variable {E n} [Field E] [CMType E] [Fintype n]
 volume |(∏_j t_j, det m)|_𝔸 divided by the n-th power of `volÔ`. -/
 lemma exists_fundamental_domain_classLattice (t : RealVectors E n) (ht :
   IsUnit t) (m : GL n (𝔸f E)) : ∃ F, MeasurableSet F ∧ volume.real F =
-  (∏ w, ‖∏ j, t j w‖ ^ 2) / genIndex m.1.det / volÔ E ^ Fintype.card n ∧ ∀ x, ∃! l :
-  classLattice m⁻¹ ⊥ (.smulLeft ht.unit), l.1 + x ∈ F := .imp (fun F (And.intro f u) ↦ ⟨f, by
+  (∏ w, ‖∏ j, t j w‖ ^ 2) / genIndex m.val.det / volÔ E ^ Fintype.card n ∧ ∀ x, ∃! l :
+  classLattice m⁻¹ ⊥ (.smulLeft ht.unit), l.val + x ∈ F := .imp (fun F (And.intro f u) ↦ ⟨f, by
   have T z : ∀ w, ∃! y, t * toRealVectors y + z ∈ F ∧ frameTorsionClass m⁻¹ y = w :=
     frameTorsionClass_surjective (g := m⁻¹).forall.2 (Equiv.addRight · |>.existsUnique_congr_right.1
     (by simpa [ExistsUnique, mul_add, ht.mul_right_inj, add_assoc, mem_classLattice,
@@ -53,15 +53,17 @@ c(γ)_i ∈ L_i, and all of L_i arises with the other coordinates of degree ≤ 
 fundamental domains F_i of L_i, each x has a unique γ ∈ Γ with c(xγ) ∈ ∏F_i. -/
 lemma Filling.existsUnique_mul_mem_box {G ι} [Group G] [Finite ι] {V : ι → AddGrpCat} (deg : ι → ℕ)
     (c : G → ∀ i, V i) (inj : c.Injective) (Γ : Subgroup G) (L : ∀ _, AddSubmonoid _) F (hF : ∀ i
-  v, ∃! l : L i, l.1 + v ∈ F i) (hL' : ∀ i, ∀ l ∈ L i, ∃ γ : Γ, c γ i = l ∧ ∀ j ≠ i, deg j ≤ deg i →
+  v, ∃! l : L i, l.val + v ∈ F i) (hL' : ∀ i, ∀ l ∈ L i, ∃ γ : Γ, c γ i = l ∧ ∀ j ≠ i,
+  deg j ≤ deg i →
   c γ j = c 1 j) (hL : ∀ (γ : Γ) i, (∀ j, deg j < deg i → c γ j = c 1 j) → c γ i ∈ L i ∧ ∀ x, c
   (x * γ) i = c γ i + c x i) x : ∃! γ : Γ, c (x * γ) ∈ Set.univ.pi F :=
   let := Fintype.ofFinite ι
   have := by simpa using hL 1
   .imp (fun γ h ↦ ⟨h, (mul_left_surjective γ).forall.2 fun δ _ ↦ by simpa using @inj δ 1 (funext
-    ((measure deg).2.fix fun i ih ↦ have := @(hF _ (c (x * γ) _)).unique _ _ ⟨_, (hL _ _ ih).1⟩ 0
+    ((measure deg).wf.fix fun i ih ↦ have := @(hF _ (c (x * γ) _)).unique _ _ ⟨_, (hL _ _ ih).1⟩ 0
     by simp_all [← (hL _ _ ih).2, mul_assoc]))⟩) (@coe_univ .. ▸ univ.induction_on_max_value deg
-    (by simp) fun a _ _ _ ⟨γ, h⟩ ↦ (hF a (c (x * γ) a)).rec fun l _ ↦ (hL' a _ l.2).imp' (γ * ·)
+    (by simp) fun a _ _ _ ⟨γ, h⟩ ↦ (hF a (c (x * γ) a)).rec fun l _ ↦ (hL' a _ l.property).imp' (γ *
+    ·)
     fun δ o i _ ↦ by erw [← mul_assoc, (hL ..).2] <;> grind [eq_or_ne i a])
 
 /-- For E stably unramified and nonzero reals t_v, the group of vectors (t_v Im Φ_v(s))_v, s an
@@ -70,7 +72,7 @@ volume ∏|t_v|·√|disc E⁺|. -/
 lemma Filling.exists_fundamental_domain_im_skew [StablyUnram E] (t : _ → ℝ) (ht : ∀ v, t v ≠ 0) :
   ∃ F, MeasurableSet F ∧
   volume.real F = (∏ v, |t v|) * √√|NumberField.discr E| ∧ ∀ x, ∃! l : (skewAdjoint (𝓞 E)).map
-  (.mk' (fun s v ↦ t v * (Φ v s.val).im) (by simp [funext_iff, mul_add])), l.1 + x ∈ F := by
+  (.mk' (fun s v ↦ t v * (Φ v s.val).im) (by simp [funext_iff, mul_add])), l.val + x ∈ F := by
   obtain ⟨⟨ι, _, h⟩, f, hf, _⟩ := ‹StablyUnram E›.exists_i_c₀,
     exists_mixedEquiv_maximalReal (E := E)
   have {v} : (Φ v ι.val).re = 0 ∧ |(Φ v ι).im| = 1 := by

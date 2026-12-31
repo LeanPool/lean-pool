@@ -33,27 +33,27 @@ theorem occurrenceFraction_le_one (u : ℝ) : u - (⌊u⌋ : ℤ) ≤ 1 := by
   linarith only [hh]
 
 theorem walkPoint_mem_segment (p : ParametrizedWalk) (u : ℝ) :
-    walkPoint p u ∈ segment ℝ (toPlane (p.1.1 ⌊u⌋)) (toPlane (p.1.1 (⌊u⌋ + 1))) := by
-  have hh := lineMap_mem_segment ℝ (toPlane (p.1.1 ⌊u⌋)) (toPlane (p.1.1 (⌊u⌋ + 1)))
+    walkPoint p u ∈ segment ℝ (toPlane (p.val.1 ⌊u⌋)) (toPlane (p.val.1 (⌊u⌋ + 1))) := by
+  have hh := lineMap_mem_segment ℝ (toPlane (p.val.1 ⌊u⌋)) (toPlane (p.val.1 (⌊u⌋ + 1)))
     (show u - (⌊u⌋ : ℤ) ∈ unitInterval from
       ⟨occurrenceFraction_nonneg u, occurrenceFraction_le_one u⟩)
   simpa only [AffineMap.lineMap_apply_module, walkPoint] using hh
 
 /-- The walk's position at parameter `u`, represented as a metric-graph point. -/
 def walkPointGraph (p : ParametrizedWalk) (u : ℝ) : MetricGraphPoint :=
-  ⟨walkPoint p u, p.1.1 ⌊u⌋, p.1.1 (⌊u⌋ + 1), p.2.1 _, walkPoint_mem_segment p u⟩
+  ⟨walkPoint p u, p.val.1 ⌊u⌋, p.val.1 (⌊u⌋ + 1), p.property.1 _, walkPoint_mem_segment p u⟩
 
 theorem walkPoint_int (p : ParametrizedWalk) (i : ℤ) :
-    walkPoint p i = toPlane (p.1.1 i) := by
+    walkPoint p i = toPlane (p.val.1 i) := by
   simp only [walkPoint, Int.floor_intCast, sub_self, sub_zero, one_smul, zero_smul, add_zero]
 
 theorem walkPointGraph_int (p : ParametrizedWalk) (i : ℤ) :
-    walkPointGraph p i = MetricGraph.vertex (p.1.1 i) := by
+    walkPointGraph p i = MetricGraph.vertex (p.val.1 i) := by
   apply Subtype.ext
   exact walkPoint_int p i
 
 theorem walkPoint_reindex {p q : ParametrizedWalk} (k : ℤ) (z : ℤ × ℤ)
-    (hpq : ∀ j : ℤ, p.1.1 (j + k) = q.1.1 j + z) (u : ℝ) :
+    (hpq : ∀ j : ℤ, p.val.1 (j + k) = q.val.1 j + z) (u : ℝ) :
     walkPoint p (u + k) = walkPoint q u + toPlane z := by
   have hf : u + (k : ℝ) - ((⌊u⌋ + k : ℤ) : ℝ) = u - (⌊u⌋ : ℤ) := by
     push_cast
@@ -64,8 +64,8 @@ theorem walkPoint_reindex {p q : ParametrizedWalk} (k : ℤ) (z : ℤ × ℤ)
   module
 
 theorem cutPoint_translate {p q : ParametrizedWalk} (k i : ℤ) (z : ℤ × ℤ)
-    (hv : ∀ j : ℤ, p.1.1 (j + k) = q.1.1 j + z)
-    (hc : ∀ u : ℝ, p.1.2 (u + k) = q.1.2 u + i) (t : ℝ) :
+    (hv : ∀ j : ℤ, p.val.1 (j + k) = q.val.1 j + z)
+    (hc : ∀ u : ℝ, p.val.2 (u + k) = q.val.2 u + i) (t : ℝ) :
     walkPoint p (cutParameter p (t + i)) = walkPoint q (cutParameter q t) + toPlane z := by
   rw [cutParameter_translate k i hc, walkPoint_reindex k z hv]
 

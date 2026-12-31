@@ -72,7 +72,7 @@ theorem exists_realization {μ ν : Cardinal.{u}} {hμ : μ ∈ A.eligible} {hν
     h.cmp hκ ((A.Theta_mono hwx).trans hθ) hκμ hκν
   obtain ⟨Y₁, X₁, j₁, i₁, h₁, bs, hj₁, hi₁, hh₁, hb, hx⟩ := Cmp.symm hrev hwx c
   obtain ⟨Y₂, f₂, g₁, -, hf₂, hg₁, -, hgf, -, hcov⟩ :=
-    A.common_section hν hκ Y Y₁ Y₁ j₁ j₁ hj₁ hj₁ (Set.range ext) (fun o => o.1) hκν hwκ
+    A.common_section hν hκ Y Y₁ Y₁ j₁ j₁ hj₁ hj₁ (Set.range ext) (fun o => o.val) hκν hwκ
   choose pre hpre using hcov
   let e₂ : α ⊕ β → Occurrence K S (A.asSystem hκ Y₂) := fun k => pre ⟨ext k, k, rfl⟩
   have he₂ : ∀ k, ext k = f₂.occImage (e₂ k) := fun k => hpre ⟨ext k, k, rfl⟩

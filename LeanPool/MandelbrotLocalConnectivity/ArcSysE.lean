@@ -6,6 +6,7 @@ Authors: Kaarel Kurik
 -- Adapted for Lean Pool from Kaarel Kurik’s upstream formalization.
 module
 
+public import Mathlib.Topology.Order.ExtendFrom
 public import LeanPool.MandelbrotLocalConnectivity.ArcSysD
 
 /-! # Arcs and rays, part E

@@ -345,16 +345,16 @@ theorem filled_in {U 𝒦 K : Set ℂ} {h : ℝ} {P : ℂ → ℂ} {D K' : Set �
         (show {C : Set ℂ | C ∈ connectedComponentIn A '' A ∧ C ⊆ K} ⊆ _ from fun C hC =>
           hC.1)).to_subtype
   have hc := fun i : ι =>
-    F.copy i.2.2 (by
-      obtain ⟨u, -, e⟩ := i.2.1
+    F.copy i.property.2 (by
+      obtain ⟨u, -, e⟩ := i.property.1
       rw [← e]
       exact hA.of_isClosed_subset (Bd.closed_comp hA.isClosed) (connectedComponentIn_subset _ _))
       (by
-        obtain ⟨u, hu, e⟩ := i.2.1
+        obtain ⟨u, hu, e⟩ := i.property.1
         rw [← e]
         exact isConnected_connectedComponentIn_iff.2 hu)
-      (by obtain ⟨u, hu, e⟩ := i.2.1; rw [← e]; exact hfull u hu)
-      (by obtain ⟨u, hu, e⟩ := i.2.1; rw [← e]; exact hnt u hu)
+      (by obtain ⟨u, hu, e⟩ := i.property.1; rw [← e]; exact hfull u hu)
+      (by obtain ⟨u, hu, e⟩ := i.property.1; rw [← e]; exact hnt u hu)
   have hU : ⋃ i : ι, K' ∩ ρ ⁻¹' (i : Set ℂ) = K' ∩ ρ ⁻¹' A :=
     by
     refine
@@ -363,7 +363,7 @@ theorem filled_in {U 𝒦 K : Set ℂ} {h : ℝ} {P : ℂ → ℂ} {D K' : Set �
           inter_subset_inter_right _
             (preimage_mono
               (by
-                obtain ⟨u, -, e⟩ := i.2.1
+                obtain ⟨u, -, e⟩ := i.property.1
                 rw [← e]
                 exact connectedComponentIn_subset _ _)))
         fun z hz => ?_
@@ -377,7 +377,7 @@ theorem filled_in {U 𝒦 K : Set ℂ} {h : ℝ} {P : ℂ → ℂ} {D K' : Set �
       hij
         (Subtype.ext
           (by
-            obtain ⟨u, -, e⟩ := i.2.1; obtain ⟨v, -, e'⟩ := j.2.1
+            obtain ⟨u, -, e⟩ := i.property.1; obtain ⟨v, -, e'⟩ := j.property.1
             rw [← e, ← e',
               connectedComponentIn_eq (e ▸ hz.2 : ρ z ∈ connectedComponentIn A u),
               connectedComponentIn_eq (e' ▸ hz'.2 : ρ z ∈ connectedComponentIn A v)]))

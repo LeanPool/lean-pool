@@ -46,10 +46,10 @@ theorem exists_uniform_subseq {E : Set (ℝ × Vec 2)} [WeaklyLocallyCompactSpac
       ∀ K : Set (ℝ × Vec 2), K ⊆ E → IsCompact K →
         TendstoUniformlyOn (fun i p => g (σ i) p) L atTop K := by
   classical
-  let F : ℕ → C(E, ℝ) := fun n => ⟨fun p => g n p.1, (hcont n).domRestrict⟩
-  have hFapp : ∀ n (p : E), F n p = g n p.1 := fun n p => rfl
+  let F : ℕ → C(E, ℝ) := fun n => ⟨fun p => g n p.val, (hcont n).domRestrict⟩
+  have hFapp : ∀ n (p : E), F n p = g n p.val := fun n p => rfl
   have himg : ∀ K : Set E, IsCompact K → IsCompact (Subtype.val '' K) ∧ Subtype.val '' K ⊆ E :=
-    fun K hK => ⟨hK.image continuous_subtype_val, by rintro _ ⟨p, -, rfl⟩; exact p.2⟩
+    fun K hK => ⟨hK.image continuous_subtypeVal, by rintro _ ⟨p, -, rfl⟩; exact p.property⟩
   have hbounded : ∀ K : Set E, IsCompact K → ∃ M : ℝ, ∀ n : ℕ, ∀ x, x ∈ K → ‖F n x‖ ≤ M := by
     intro K hK
     obtain ⟨M, hM⟩ := hbd _ (himg K hK).2 (himg K hK).1
@@ -61,8 +61,8 @@ theorem exists_uniform_subseq {E : Set (ℝ × Vec 2)} [WeaklyLocallyCompactSpac
     intro ε hε
     obtain ⟨δ, hδ, hδ'⟩ := hequi _ (himg K hK).2 (himg K hK).1 ε hε
     refine ⟨δ, hδ, fun x hx n => ?_⟩
-    have hdist : dist x.1.1 x₀.1.1 < δ := by simpa [Subtype.dist_eq] using hx
-    have := hδ' n x₀.1.1 ⟨x₀.1, x₀.2, rfl⟩ x.1.1 ⟨x.1, x.2, rfl⟩ hdist
+    have hdist : dist x.val.val x₀.val.val < δ := by simpa [Subtype.dist_eq] using hx
+    have := hδ' n x₀.val.val ⟨x₀.val, x₀.property, rfl⟩ x.val.val ⟨x.val, x.property, rfl⟩ hdist
     simpa [hFapp, Real.dist_eq, abs_sub_comm] using this
   obtain ⟨φ, L, hφ, hlim⟩ := External.arzelaAscoliDiagonal F hbounded hequicont
   refine ⟨φ, hφ, fun p => if h : p ∈ E then L ⟨p, h⟩ else 0, ?_, ?_⟩
@@ -70,7 +70,7 @@ theorem exists_uniform_subseq {E : Set (ℝ × Vec 2)} [WeaklyLocallyCompactSpac
     have : (E.domRestrict fun p : ℝ × Vec 2 => if h : p ∈ E then L ⟨p, h⟩ else 0) =
         fun p => L p := by
       funext p
-      simp only [Set.domRestrict_apply, p.2, ↓reduceDIte]
+      simp only [Set.domRestrict_apply, p.property, ↓reduceDIte]
     rw [this]
     exact L.continuous
   · intro K hKE hK
@@ -88,14 +88,15 @@ theorem exists_uniform_subseq {E : Set (ℝ × Vec 2)} [WeaklyLocallyCompactSpac
 theorem weaklyLocallyCompact_eReg (ch : IsPipeChart b0 X t₁ T) (hT : 0 < T) :
     WeaklyLocallyCompactSpace (eReg X t₁ T R) := by
   refine ⟨fun x => ?_⟩
-  obtain ⟨η, hη, hK, hKE⟩ := exists_compact_nhds ch hT x.2
-  refine ⟨Subtype.val ⁻¹' {q : ℝ × Vec 2 | dist q x.1 ≤ η ∧ q.1 ≤ t₁}, ?_, ?_⟩
+  obtain ⟨η, hη, hK, hKE⟩ := exists_compact_nhds ch hT x.property
+  refine ⟨Subtype.val ⁻¹' {q : ℝ × Vec 2 | dist q x.val ≤ η ∧ q.1 ≤ t₁}, ?_, ?_⟩
   · rw [Topology.IsEmbedding.subtypeVal.isCompact_iff]
     rwa [Set.image_preimage_eq_of_subset (by simpa using hKE)]
-  · have hnhds : {q : eReg X t₁ T R | dist q.1 x.1 ≤ η} ∈ 𝓝 x := by
-      have : Metric.closedBall x.1 η ∈ 𝓝 x.1 := Metric.closedBall_mem_nhds _ hη
-      exact (continuous_subtype_val.continuousAt).preimage_mem_nhds this
-    refine Filter.mem_of_superset hnhds fun q hq => ⟨hq, ((mem_eReg_iff ch hT q.1).1 q.2).2.1⟩
+  · have hnhds : {q : eReg X t₁ T R | dist q.val x.val ≤ η} ∈ 𝓝 x := by
+      have : Metric.closedBall x.val η ∈ 𝓝 x.val := Metric.closedBall_mem_nhds _ hη
+      exact (continuous_subtypeVal.continuousAt).preimage_mem_nhds this
+    refine Filter.mem_of_superset hnhds fun q hq =>
+      ⟨hq, ((mem_eReg_iff ch hT q.val).1 q.property).2.1⟩
 
 end AVRegularity.Applications.LimitsLocal
 

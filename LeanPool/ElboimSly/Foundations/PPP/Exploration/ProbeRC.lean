@@ -210,7 +210,7 @@ theorem nonempty_ratBetween {r : ℝ≥0∞} (hr : r < h) : Nonempty (RatBetween
 
 omit [MeasurableSpace S] in
 theorem iInter_ratBetween {r : ℝ≥0∞} (hr : r < h) (B : Set S) :
-    ⋂ q : RatBetween h r, (probeRegion R (ratTime q.1) ∩ B) = probeRegion R r ∩ B := by
+    ⋂ q : RatBetween h r, (probeRegion R (ratTime q.val) ∩ B) = probeRegion R r ∩ B := by
   have := nonempty_ratBetween (h := h) hr
   rw [← Set.iInter_inter]
   congr 1
@@ -224,30 +224,30 @@ theorem iInter_ratBetween {r : ℝ≥0∞} (hr : r < h) (B : Set S) :
     exact absurd (hx ⟨q, h0, h1, h2.trans_le (min_le_right _ _)⟩)
       (not_le.2 (h2.trans_le (min_le_left _ _)))
   · intro hx q
-    exact hx.trans q.2.2.1.le
+    exact hx.trans q.property.2.1.le
 
 include hR in
 theorem measure_region_eq_iInf {r : ℝ≥0∞} (hr : r < h) {B : Set S} (hB : MeasurableSet B)
     {ν : Measure S} (hfin : ν (probeRegion R h ∩ B) ≠ ∞) :
-    ν (probeRegion R r ∩ B) = ⨅ q : RatBetween h r, ν (probeRegion R (ratTime q.1) ∩ B) := by
+    ν (probeRegion R r ∩ B) = ⨅ q : RatBetween h r, ν (probeRegion R (ratTime q.val) ∩ B) := by
   have := nonempty_ratBetween (h := h) hr
   rw [← iInter_ratBetween hr B]
   refine Directed.measure_iInter
     (fun q => ((measurableSet_probeRegion hR _).inter hB).nullMeasurableSet)
     ?_ ?_
   · intro q q'
-    refine ⟨⟨min q.1 q'.1, le_min q.2.1 q'.2.1, ?_, ?_⟩, ?_, ?_⟩
-    · rcases le_total q.1 q'.1 with hle | hle
-      · rw [min_eq_left hle]; exact q.2.2.1
-      · rw [min_eq_right hle]; exact q'.2.2.1
-    · rcases le_total q.1 q'.1 with hle | hle
-      · rw [min_eq_left hle]; exact q.2.2.2
-      · rw [min_eq_right hle]; exact q'.2.2.2
+    refine ⟨⟨min q.val q'.val, le_min q.property.1 q'.property.1, ?_, ?_⟩, ?_, ?_⟩
+    · rcases le_total q.val q'.val with hle | hle
+      · rw [min_eq_left hle]; exact q.property.2.1
+      · rw [min_eq_right hle]; exact q'.property.2.1
+    · rcases le_total q.val q'.val with hle | hle
+      · rw [min_eq_left hle]; exact q.property.2.2
+      · rw [min_eq_right hle]; exact q'.property.2.2
     · exact Set.inter_subset_inter_left _ (probeRegion_mono (ratTime_mono (min_le_left _ _)))
     · exact Set.inter_subset_inter_left _ (probeRegion_mono (ratTime_mono (min_le_right _ _)))
   · refine ⟨Classical.choice inferInstance, ne_top_of_le_ne_top hfin (measure_mono ?_)⟩
     exact Set.inter_subset_inter_left _ (probeRegion_mono (Classical.choice inferInstance :
-      RatBetween h r).2.2.2.le)
+      RatBetween h r).property.2.2.le)
 
 end Regular
 
@@ -267,8 +267,8 @@ theorem probeRho_le_iff {r : ℝ≥0∞} (hr : r < h) :
     simp only [Set.inter_univ] at e
     rw [e]
     refine le_iInf fun q => ?_
-    have hlt : probeRho μ R h ν < ratTime q.1 := hρ.trans_lt q.2.2.1
-    obtain ⟨q', _, _, h1, h2⟩ := exists_ratTime_of_probeRho_lt q.2.2.2.le hlt
+    have hlt : probeRho μ R h ν < ratTime q.val := hρ.trans_lt q.property.2.1
+    obtain ⟨q', _, _, h1, h2⟩ := exists_ratTime_of_probeRho_lt q.property.2.2.le hlt
     rw [tau_of_mem μ hν] at h1
     exact h1.trans (measure_mono (probeRegion_mono h2.le))
   · intro h1
@@ -307,7 +307,7 @@ theorem exists_natCast_measure_region {B : Set S} (hB : MeasurableSet B) (hregB 
   rcases lt_or_eq_of_le (probeRho_le_h (μ := μ) (R := R) (h := h) (ν := ν)) with hlt | heq
   · have := nonempty_ratBetween (h := h) hlt
     rw [measure_region_eq_iInf hR hlt hB hregB.lt_top.ne]
-    exact exists_natCast_iInf _ fun q => hregB.natCast_ratTime q.2.2.2
+    exact exists_natCast_iInf _ fun q => hregB.natCast_ratTime q.property.2.2
   · rw [heq]; exact hregB.2
 
 include hR hν hreg in

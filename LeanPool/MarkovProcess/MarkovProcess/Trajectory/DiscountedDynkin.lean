@@ -434,7 +434,7 @@ theorem IsFellerKernelSemigroup.martingale_discountedDynkinProcess
     Martingale (hFeller.discountedDynkinProcess f lam)
       (ContinuousPath.canonicalFiltration (alpha := alpha))
       (IsConservative.continuousProcess P hP x) := by
-  refine ⟨hFeller.adapted_discountedDynkinProcess f lam, fun s t hst ↦ ?_⟩
+  refine ⟨hFeller.adapted_discountedDynkinProcess f lam, fun {s t} hst ↦ ?_⟩
   let c : ℝ := Real.exp (-lam * (s : ℝ))
   let A : ContinuousPath alpha → ℝ := fun omega ↦
     hFeller.discountedDynkinProcess f lam s omega - c * (f : C₀(alpha, ℝ)) (omega s)

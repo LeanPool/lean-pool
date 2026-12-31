@@ -56,16 +56,16 @@ structure ScheideDefectiveReturnData {V E : Type*} [Fintype V] [Fintype E] [Deci
   u1_outside : u1 ∉ TreeSequenceVertexSet T
   v1_is_exit : v1 ∈ ScheideExitVertices T phi
   v1_in_base : v1 ∈ Finset.univ.image C.y
-  f1_color : phi f1 = some d.1
+  f1_color : phi f1 = some d.val
   f1_ends : G.ends f1 = s(v1, u1)
   gammaJ_missing : C.gamma blockIndex ∈ MissingColors G phi v1
   blockIndex_ne : blockIndex ≠ D.gammaIndex d
   alpha0_ne_gamma : D.alpha0 ≠ C.gamma (D.gammaIndex d)
   alpha0_ne_gammaJ : D.alpha0 ≠ C.gamma blockIndex
-  alpha0_ne_delta : D.alpha0 ≠ d.1
+  alpha0_ne_delta : D.alpha0 ≠ d.val
   gamma_ne_gammaJ : C.gamma (D.gammaIndex d) ≠ C.gamma blockIndex
-  gamma_ne_delta : C.gamma (D.gammaIndex d) ≠ d.1
-  gammaJ_ne_delta : C.gamma blockIndex ≠ d.1
+  gamma_ne_delta : C.gamma (D.gammaIndex d) ≠ d.val
+  gammaJ_ne_delta : C.gamma blockIndex ≠ d.val
 
 end GoldbergSeymour
 

@@ -54,9 +54,9 @@ private theorem SimplyConnectedCover.homotopic_of_mem {X : Type*} [TopologicalSp
       target' := by apply Subtype.ext; exact q.target }
   have h :=
     (SimplyConnectedSpace.paths_homotopic p' q').map
-      (⟨Subtype.val, continuous_subtype_val⟩ : ContinuousMap s X)
-  have hp' : p'.map continuous_subtype_val = p := by ext t; rfl
-  have hq' : q'.map continuous_subtype_val = q := by ext t; rfl
+      (⟨Subtype.val, continuous_subtypeVal⟩ : ContinuousMap s X)
+  have hp' : p'.map continuous_subtypeVal = p := by ext t; rfl
+  have hq' : q'.map continuous_subtypeVal = q := by ext t; rfl
   exact hp' ▸ hq' ▸ h
 
 public

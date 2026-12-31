@@ -68,7 +68,7 @@ standard bridge from an explicitly constructed unitary (as a `LinearIsometryEqui
 isometry equivalences). Its action is `L` itself (`Evolution.ofLinearIsometryEquiv_op_apply`). -/
 def Evolution.ofLinearIsometryEquiv (L : S.space ≃ₗᵢ[ℂ] S.space) : Evolution S :=
   letI : CompleteSpace S.space := FiniteDimensional.completeSpace ℂ S.space
-  ⟨↑(Unitary.linearIsometryEquiv.symm L), (Unitary.linearIsometryEquiv.symm L).2⟩
+  ⟨↑(Unitary.linearIsometryEquiv.symm L), (Unitary.linearIsometryEquiv.symm L).property⟩
 
 /-- The evolution `Evolution.ofLinearIsometryEquiv L` acts as `L` on vectors: its underlying
 operator applied to `x` is `L x`. -/
@@ -146,7 +146,7 @@ def Observable.propagator (H : Observable S) (ℏ t₁ t₂ : ℝ) : Evolution S
       rw [smul_smul]; push_cast; ring_nf
     rw [hc, ← selfAdjoint.expUnitary_coe ⟨((-(t₂ - t₁) / ℏ : ℝ) : ℂ) • H.op,
       selfAdjoint.mem_iff.mpr ha⟩]
-    exact (selfAdjoint.expUnitary _).2
+    exact (selfAdjoint.expUnitary _).property
 
 @[simp]
 theorem Observable.propagator_op (H : Observable S) (ℏ t₁ t₂ : ℝ) :

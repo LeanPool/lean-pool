@@ -49,7 +49,7 @@ noncomputable def fractionEmbeddingRangeEquiv :
   RingEquiv.ofBijective (algebraMap A L).rangeRestrict
     ⟨fun x y hxy => IsFractionRing.injective A L (congrArg Subtype.val hxy),
       fun y => by
-        obtain ⟨x, hx⟩ := y.2
+        obtain ⟨x, hx⟩ := y.property
         exact ⟨x, Subtype.ext hx⟩⟩
 
 /-- The image of a maximal ideal inside the embedded copy of `A` in `L`. -/

@@ -73,7 +73,7 @@ lemma _root_.IsCompact.image_auto (h : IsCompact s) f (c : Continuous f := by fu
 /-- The preimage of an open set under a continuous map is open; continuity is found by
 automation unless supplied. -/
 lemma _root_.IsOpen.preimage_of_continuous (h : IsOpen s) (c : Continuous f := by fun_prop) :
-  IsOpen (f ⁻¹' s) := c.1 _ h
+  IsOpen (f ⁻¹' s) := c.isOpen_preimage _ h
 
 /-- The preimage of a closed set under a continuous map is closed; continuity is found by
 automation unless supplied. -/
@@ -149,19 +149,19 @@ lemma signMatrix_mul_self : signMatrix ε * signMatrix ε = 1 := by simp [signMa
 /-- The homomorphism sending a family of units of R to the diagonal matrix in GL_n(R) with these
 entries. -/
 def diagGL : (n → Rˣ) →* GL n R :=
-  (Units.map (diagonalRingHom n R).1).comp MulEquiv.piUnits.symm.toMonoidHom
+  (Units.map (diagonalRingHom n R).toMonoidHom).comp MulEquiv.piUnits.symm.toMonoidHom
 
-@[simp] lemma coe_diagGL (t : n → Rˣ) : (diagGL t).1 = diagonal fun i ↦ ↑(t i) := rfl
+@[simp] lemma coe_diagGL (t : n → Rˣ) : (diagGL t).val = diagonal fun i ↦ ↑(t i) := rfl
 
 /-- The transpose of g, as an element of GL_n(R). -/
-@[simps val] def transposeGL (g : GL n R) : GL n R := by use gᵀ, g⁻¹.1ᵀ <;> simp [← transpose_mul]
+@[simps val] def transposeGL (g : GL n R) : GL n R := by use gᵀ, g⁻¹.valᵀ <;> simp [← transpose_mul]
 
 /-- For distinct indices i, j and a in R, the element 1 + aE_{ij} of GL_n(R), with inverse 1 −
 aE_{ij}. -/
 @[simps val] def transvectionGL {i j : n} (h : i ≠ j) (a : R) : GL n R := by
   use transvection i j a, transvection i j (-a) <;> simp [transvection_mul_transvection_same, h]
 
-@[simp] lemma inv_transpose_val (g : GL n R) : (g.1ᵀ)⁻¹ = g⁻¹.1ᵀ := by
+@[simp] lemma inv_transpose_val (g : GL n R) : (g.valᵀ)⁻¹ = g⁻¹.valᵀ := by
   rw [← val_transposeGL, ← Matrix.coe_units_inv]
   rfl
 
@@ -176,13 +176,13 @@ def intGL n [Fintype n] (O : Subring R) := (GeneralLinearGroup.map (n := n) O.su
 
 lemma mem_intGL {g} : g ∈ intGL n O ↔ (∀ i j, g i j ∈ O) ∧ ∀ i j, g⁻¹ i j ∈ O := ⟨(·.choose_spec
   ▸ by simp [← map_inv]), fun ⟨a, b⟩ ↦ ⟨.mkOfMulEqOne (⟨_, a · ·⟩) (⟨_, b · ·⟩)
-  (map_injective O.subtype_injective (Matrix.map_mul.trans (g.3.trans (by simp)))), rfl⟩⟩
+  (map_injective O.subtype_injective (Matrix.map_mul.trans (g.val_inv.trans (by simp)))), rfl⟩⟩
 
 /-- For a ring homomorphism f: O → S, the homomorphism GL_n(O) → GL_n(S) applying f to each
 entry. -/
 def intGL.map (f : O →+* S) : intGL n O →* GL n S := (GeneralLinearGroup.map f).comp
   (.toHomUnits
-    { toFun := fun k ↦ Matrix.of fun i j ↦ ⟨k.1 i j, (mem_intGL.1 k.2).1 i j⟩
+    { toFun := fun k ↦ Matrix.of fun i j ↦ ⟨k.val i j, (mem_intGL.1 k.property).1 i j⟩
       map_one' := by
         ext i j
         by_cases h : i = j <;> simp [Matrix.one_apply, h]
@@ -194,10 +194,11 @@ def intGL.map (f : O →+* S) : intGL n O →* GL n S := (GeneralLinearGroup.map
 
 variable {f : O →+* S} {k : intGL n O}
 
-@[simp] lemma intGL.map_apply i j : map f k i j = f ⟨_, (mem_intGL.1 k.2).1 i j⟩ := rfl
+@[simp] lemma intGL.map_apply i j : map f k i j = f ⟨_, (mem_intGL.1 k.property).1 i j⟩ := rfl
 
-lemma intGL.map_eq_one : map f k = 1 ↔ ∀ i j, f (⟨_, (mem_intGL.1 k.2).1 i j⟩ - ⟨_, (mem_intGL.1
-  (one_mem _)).1 i j⟩) = 0 := by simp [GeneralLinearGroup.ext_iff, ← (map f).map_one, -map_one]
+lemma intGL.map_eq_one : map f k = 1 ↔ ∀ i j,
+    f (⟨_, (mem_intGL.1 k.property).1 i j⟩ - ⟨_, (mem_intGL.1 (one_mem _)).1 i j⟩) = 0 := by
+  simp [GeneralLinearGroup.ext_iff, ← (map f).map_one, -map_one]
 
 @[simp] lemma mem_span_singleton_iff_exists_mul {a x} : x ∈ O ∙ a ↔ ∃ y ∈ O, x = a * y := by
   simp [Submodule.mem_span_singleton, O.smul_def, mul_comm, eq_comm]
@@ -205,8 +206,8 @@ lemma intGL.map_eq_one : map f k = 1 ↔ ∀ i j, f (⟨_, (mem_intGL.1 k.2).1 i
 /-- The group of matrices in GL_n(O) whose rows e(i) are congruent to those of 1 modulo M; for e
 the identity, the principal congruence subgroup of level M. -/
 def congruenceGL (M : Submodule O R) (e : m → n) := Subgroup.ofDiv
-  {g ∈ intGL n O | ∀ i j, (g.1 - 1) (e i) j ∈ M} ⟨1, by simp⟩ fun g ⟨a, b⟩ k ⟨c, d⟩ ↦ ⟨div_mem a c,
-  fun i j ↦ (congrFun₂ (by simp [sub_mul] : (k.2ᵀ * (_ - _)ᵀ)ᵀ = _) ..).subst
+  {g ∈ intGL n O | ∀ i j, (g.val - 1) (e i) j ∈ M} ⟨1, by simp⟩ fun g ⟨a, b⟩ k ⟨c, d⟩ ↦
+  ⟨div_mem a c, fun i j ↦ (congrFun₂ (by simp [sub_mul] : (k.invᵀ * (_ - _)ᵀ)ᵀ = _) ..).subst
   (M.sum_smul_mem (⟨_, (mem_intGL.1 c).2 · j⟩) fun l _ ↦ sub_mem (b ..) (d ..))⟩
 
 variable [StarRing R] [StarRing S] (J : Matrix n n R) (f : R →+* S)
@@ -217,39 +218,40 @@ lemma map_conjTranspose_mul_mul (hf : ∀ x, f (star x) = star (f x)) (z B : Mat
 lemma gram_mul {c} [Fintype m] (X : Matrix n m R) (J : Matrix n n R) (Y : Matrix m c R) :
     (X * Y)ᴴ * J * (X * Y) = Yᴴ * (Xᴴ * J * X) * Y := by simp [Matrix.mul_assoc]
 
-lemma gram_mul_of_gram_eq {J J' J''} {x y : GL n R} (h : x.1ᴴ * J * x = J') (k : y.1ᴴ * J' * y =
-  J'') : (x * y).1ᴴ * J * (x * y).1 = J'' := k ▸ h ▸ gram_mul ..
+lemma gram_mul_of_gram_eq {J J' J''} {x y : GL n R} (h : x.valᴴ * J * x = J') (k : y.valᴴ * J' * y =
+  J'') : (x * y).valᴴ * J * (x * y).val = J'' := k ▸ h ▸ gram_mul ..
 
-lemma gram_inv_of_gram_eq {J J'} {x : GL n R} (h : x.1ᴴ * J * x = J') : x⁻¹.1ᴴ * J' * x⁻¹ = J :=
+lemma gram_inv_of_gram_eq {J J'} {x : GL n R} (h : x.valᴴ * J * x = J') : x⁻¹.valᴴ * J' * x⁻¹ = J :=
   by simp [← h, ← gram_mul]
 
 /-- The unitary group U(J) of a matrix J over a commutative ring with involution: the g in
 GL_n(R) with gᴴJg = J. -/
 def U : Subgroup (GL n R) :=
-  ⟨⟨⟨{g | _ᴴ * J * g.1 = J}, gram_mul_of_gram_eq⟩, by simp⟩, gram_inv_of_gram_eq⟩
+  ⟨⟨⟨{g | _ᴴ * J * g.val = J}, gram_mul_of_gram_eq⟩, by simp⟩, gram_inv_of_gram_eq⟩
 
 /-- For a vector of signs ε, the unitary group U(J) of the diagonal matrix J=diag(ε). -/
 abbrev USign := U (signMatrix ε)
 
 variable {J} (g : U J) (hf : ∀ x, f (star x) = star (f x))
 
-lemma mem_U {g} : g ∈ U J ↔ g.1ᴴ * J * g = J := .rfl
+lemma mem_U {g} : g ∈ U J ↔ g.valᴴ * J * g = J := .rfl
 
-instance : CoeOut (U J) (Matrix n n R) := ⟨(·.1)⟩
+instance : CoeOut (U J) (Matrix n n R) := ⟨(·.val)⟩
 
 namespace U
 
-lemma form_mul_inv_eq : J * g⁻¹ = g.1.1ᴴ * J := (mul_inv_eq_iff_eq_mul _).2 g.2.symm
+lemma form_mul_inv_eq : J * g⁻¹ = g.val.valᴴ * J := (mul_inv_eq_iff_eq_mul _).2 g.property.symm
 
-lemma coe_inv (hJ : J * J = 1) (g : U J) : g⁻¹ = J * g.1.1ᴴ * J := by grind [form_mul_inv_eq]
+lemma coe_inv (hJ : J * J = 1) (g : U J) : g⁻¹ = J * g.val.valᴴ * J := by grind [form_mul_inv_eq]
 
 /-- For g in the unitary group of the identity matrix over a commutative ring R with involution,
 the matrix of g⁻¹ is the conjugate transpose gᴴ. -/
-lemma inv_val_eq_conjTranspose (g : U (1 : Matrix n n R)) : g⁻¹.1.1 =
+lemma inv_val_eq_conjTranspose (g : U (1 : Matrix n n R)) : g⁻¹.val.val =
   gᴴ := by grind [form_mul_inv_eq]
 
-lemma gram_invariant {a b} (A : Matrix n a R) (B : Matrix n b R) : (g.1.1 * A)ᴴ * J * (g.1.1 * B) =
-  Aᴴ * J * B := by simp [Matrix.mul_assoc, ← form_mul_inv_eq]
+lemma gram_invariant {a b} (A : Matrix n a R) (B : Matrix n b R) :
+    (g.val.val * A)ᴴ * J * (g.val.val * B) = Aᴴ * J * B := by
+  simp [Matrix.mul_assoc, ← form_mul_inv_eq]
 
 lemma form_mulVec_mulVec x y : star (g *ᵥ x) ⬝ᵥ J *ᵥ g *ᵥ y = star x ⬝ᵥ J *ᵥ y := by
   simp [star_mulVec, ↓dotProduct_mulVec, mem_U.1]
@@ -263,24 +265,24 @@ homomorphism U(J) → U(J') applying f to each entry. -/
 def map (hf : ∀ x, f (star x) = star (f x) := by simp) {J J'}
     (h : Matrix.map J f = J' := by simp) : U (n := n) J →* U J' := .codRestrict
   ((GeneralLinearGroup.map f).comp (U J).subtype) _ fun g ↦
-  h ▸ by erw [mem_U, ← map_conjTranspose_mul_mul f hf, g.2]
+  h ▸ by erw [mem_U, ← map_conjTranspose_mul_mul f hf, g.property]
 
 variable {f}
 
 lemma mem_range_map (inj : Injective f) (hJ : IsUnit J) {J'} (h : J.map f = J') {g M}
-  (e : M.map f = ↑g) : ∃ k, k.1.1 = M ∧ map f hf h k = g := ⟨of hJ _
+  (e : M.map f = ↑g) : ∃ k, k.val.val = M ∧ map f hf h k = g := ⟨of hJ _
   (map_injective inj (by grind [map_conjTranspose_mul_mul, mem_U])), rfl, Subtype.ext (ext e)⟩
 
 /-- For x in GL_n(R) with xᴴJx = J', the isomorphism U(J') ≅ U(J), g ↦ x g x⁻¹. -/
-@[simps! apply_coe symm_apply_coe] def conj (x : GL n R) {J J'} (h : x.1ᴴ * J * x = J') :
-  U J' ≃* U J := by use! fun g ↦ ⟨_, gram_mul_of_gram_eq (gram_mul_of_gram_eq h g.2)
+@[simps! apply_coe symm_apply_coe] def conj (x : GL n R) {J J'} (h : x.valᴴ * J * x = J') :
+  U J' ≃* U J := by use! fun g ↦ ⟨_, gram_mul_of_gram_eq (gram_mul_of_gram_eq h g.property)
   (gram_inv_of_gram_eq h)⟩, fun g ↦ ⟨_, gram_mul_of_gram_eq
-  (gram_mul_of_gram_eq (gram_inv_of_gram_eq h) g.2) h⟩ <;> intro <;> simp [mul_assoc]
+  (gram_mul_of_gram_eq (gram_inv_of_gram_eq h) g.property) h⟩ <;> intro <;> simp [mul_assoc]
 
 /-- For J with unit determinant, the determinant as a homomorphism from U(J) to the group of
 elements u of R with uū = 1. -/
-def det (hJ : IsUnit J.det) : U J →* unitary R := .mk' (fun g ↦ ⟨g.1.det, by
-  simpa [unitary, mul_comm, mul_assoc, hJ.mul_eq_left] using congr($(g.2).det)⟩) (by simp)
+def det (hJ : IsUnit J.det) : U J →* unitary R := .mk' (fun g ↦ ⟨g.val.det, by
+  simpa [unitary, mul_comm, mul_assoc, hJ.mul_eq_left] using congr($(g.property).det)⟩) (by simp)
 
 lemma continuous_map [TopologicalSpace R] [TopologicalSpace S] (hf : Continuous f := by fun_prop)
     {h : ∀ x, f (star x) = star (f x)} {J'} {h' : Matrix.map J f = J'} :
@@ -302,18 +304,18 @@ variable {J} [T2Space R]
 
 omit [IsTopologicalRing R] [ContinuousStar R] in
 lemma isClosed_of_entries_eq_one {S : Subgroup (U J)} {p : _ → _ → Prop} (h : ∀ {g}, g ∈ S ↔ ∀ i j,
-  p i j → g.1.1 i j = (1 : Matrix ..) i j) : @IsClosed (U J) _ S := isClosed_of_closure_subset
+  p i j → g.val.val i j = (1 : Matrix ..) i j) : @IsClosed (U J) _ S := isClosed_of_closure_subset
   fun _ ↦ (h.2 fun _ _ e ↦ EqOn.closure (fun _ ↦ (h.1 · _ _ e)) (by fun_prop) (by fun_prop) ·)
 
 /-- For invertible J over a Hausdorff topological commutative ring with continuous involution,
 the map sending an element of U(J) to its matrix is a closed embedding. -/
-lemma U.isClosedEmbedding_mat (hJ : IsUnit J) : IsClosedEmbedding (·.1.1 : U J → _) :=
+lemma U.isClosedEmbedding_mat (hJ : IsUnit J) : IsClosedEmbedding (·.val.val : U J → _) :=
   .of_comp (isEmbedding_graph (f := (op <| J⁻¹ * ·ᴴ * J)) (by fun_prop)) (by
     simpa [← isUnit_iff_isUnit_det, *, ↓comp_def, ← form_mul_inv_eq, mul_assoc] using
       isClosedEmbedding_embedProduct.comp (isClosed_U _).isClosedEmbedding_subtypeVal)
 
 lemma U_one_mem_unitaryGroup (h : U 1) :
-  h.1.1 ∈ unitaryGroup n ℂ := by simp [unitary, star, ← U.inv_val_eq_conjTranspose]
+  h.val.val ∈ unitaryGroup n ℂ := by simp [unitary, star, ← U.inv_val_eq_conjTranspose]
 
 instance : CompactSpace (U (1 : Matrix n n ℂ)) := ⟨(eq_univ_of_forall (by simp [mem_matrix,
   entry_norm_bound_of_unitary, U_one_mem_unitaryGroup])).subst
@@ -424,10 +426,10 @@ variable {A : _} [CommRing A] (R : Subring A) {n : _} [Fintype n] {e : A} (he : 
 
 /-- For all a, b in A there is an idempotent e of the subring R such that ea lies in Rb and (1 −
 e)b lies in Ra. -/
-abbrev IsValuationPair := ∀ a b : A, ∃ e : R, e.1 * e = e ∧ R ∙ a ⊔ R ∙ b ≤ R ∙ (a - e * (a - b))
+abbrev IsValuationPair := ∀ a b : A, ∃ e : R, e.val * e = e ∧ R ∙ a ⊔ R ∙ b ≤ R ∙ (a - e * (a - b))
 
 lemma isValuationPair_valuationSubring {F} [Field F] (O : ValuationSubring F) :
-  IsValuationPair O.1 := (by simp; grind [O.mem_or_inv_mem <| · / ·, O.zero_mem, O.one_mem])
+  IsValuationPair O.toSubring := (by simp; grind [O.mem_or_inv_mem <| · / ·, O.zero_mem, O.one_mem])
 
 lemma IsValuationPair.top : IsValuationPair R →
   @IsValuationPair R _ ⊤ := by simp_all [Subtype.ext_iff, IsValuationPair]

@@ -172,7 +172,7 @@ theorem exists_disc_of_surrounds (hS : IsSurface S) (hc : IsCappedCuff C T j D) 
     hc.isEmbedding.injective
   have : Nonempty S := by
     obtain ⟨φ⟩ := id hF
-    exact ⟨(φ 1).1⟩
+    exact ⟨(φ 1).val⟩
   obtain ⟨hE, -⟩ := isClosedDisc_preimage hcl hΔ hr
   refine hs.2.2 ⟨_, hE, fun y hy => ?_⟩
   have : j y ∈ discBd Δ := hbd ▸ mem_image_of_mem j hy
@@ -345,7 +345,7 @@ theorem discBd_subset_closure_compl [T2Space T] (hman : ∀ x : T, IsManifoldPoi
   obtain ⟨p⟩ := hΔ.isOArc_discBd
   obtain ⟨c, c', hc, hc', hm, hm', hl, hr, hcE, hcb, hcp⟩ := exists_disc_collar hΔ hE hin p
   intro x hx
-  obtain ⟨w, hw⟩ : ∃ w : Circle, (p w).1 = x := ⟨p.symm ⟨x, hx⟩, by simp⟩
+  obtain ⟨w, hw⟩ : ∃ w : Circle, (p w).val = x := ⟨p.symm ⟨x, hx⟩, by simp⟩
   have hnw : ‖(w : ℂ)‖ = 1 := Circle.norm_coe w
   let f : ℝ → ℂ := fun t => (t : ℂ) * w
   have hf : Continuous f := by fun_prop
@@ -809,8 +809,8 @@ theorem exists_two_vertex_disc (hS : IsSurface S) {a b c : ℕ} (habc : 3 ≤ 3 
     push Not at hall
     obtain ⟨φ⟩ := id hO
     have hfin : (j ⁻¹' discBd Δ').Finite := G.finite_V.subset hall
-    refine (isConnected_of_isOArc hO).isPreconnected.infinite_of_nontrivial ⟨φ 1, (φ 1).2,
-      φ (Circle.exp Real.pi), (φ _).2, fun h3 => ?_⟩ hfin
+    refine (isConnected_of_isOArc hO).isPreconnected.infinite_of_nontrivial ⟨φ 1, (φ 1).property,
+      φ (Circle.exp Real.pi), (φ _).property, fun h3 => ?_⟩ hfin
     have h4 : (1 : Circle) = Circle.exp Real.pi := φ.injective (Subtype.ext h3)
     have h5 : ((1 : Circle) : ℂ) = (Circle.exp Real.pi : ℂ) := congrArg _ h4
     rw [Circle.coe_exp, Complex.exp_pi_mul_I, Circle.coe_one] at h5

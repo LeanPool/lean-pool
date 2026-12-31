@@ -34,7 +34,8 @@ variable {C C' D} [Category C] [Category C'] [Category D] {F F'} (c : Comparison
 of N on D that c along N(η) is bijective in every degree holds for 0 and passes along short
 exact sequences (`IsClosedClass`). -/
 lemma Comparison.isClosedClass : IsClosedClass fun N ↦ c.IsBijective (N :=
-  ψ ⋙ N) (whiskerRight η N) := (c.devissage ((whiskeringLeft ..) ψ) ((whiskeringLeft ..).map η)).2
+  ψ ⋙ N) (whiskerRight η N) :=
+      (c.devissage ((whiskeringLeft ..) ψ) ((whiskeringLeft ..).map η)).isClosedClass
 
 /-- For η: ψ' → ψ∘φ and a set-valued functor P on D, the comparison H^n(P∘ψ, F) → H^n(P∘ψ', F')
 induced by c and η is bijective for every n. -/

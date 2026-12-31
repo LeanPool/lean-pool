@@ -34,7 +34,7 @@ private theorem countSupportComplement_eq_card (spec : FrameSpec) (mask : ℕ)
     support.countP (fun i => !(mask.testBit i)) =
       ((supportPatternOfList support (spec.rawSupports_ok support hsupport).2.1
         (spec.rawSupports_ok support hsupport).1
-        (spec.rawSupports_ok support hsupport).2.2).1 ∩ (maskFinset spec mask)ᶜ).card := by
+        (spec.rawSupports_ok support hsupport).2.2).val ∩ (maskFinset spec mask)ᶜ).card := by
   obtain ⟨distinct, inBounds, _⟩ := spec.rawSupports_ok support hsupport
   let indices := support.pmap (fun i hi => (⟨i, hi⟩ : Fin spec.t)) inBounds
   have indicesDistinct : indices.Nodup :=

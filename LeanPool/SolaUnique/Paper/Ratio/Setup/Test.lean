@@ -236,6 +236,37 @@ private theorem bounded_pair_quotient {n : ℕ} {Q' : Opens (Fin n → ℝ)}
       (div_lt_one hS).2 (by dsimp [Sₙ]; linarith [hx.2.1])⟩
   exact ⟨ht, ht_range⟩
 
+private theorem cap_sum_high {u v N : ℝ} (hN : 1 ≤ N) (hu : 1 ≤ u) (hv : 1 ≤ v)
+    (hbad : ¬ (u < 2 * N ∧ v < 2 * N)) :
+    2 * N < u + v ∧ 2 * N < min u (2 * N) + min v (2 * N) := by
+  have hu₁ : 1 ≤ min u (2 * N) := le_min hu (by linarith)
+  have hv₁ : 1 ≤ min v (2 * N) := le_min hv (by linarith)
+  rcases not_and_or.1 hbad with h | h
+  · have hU := le_of_not_gt h
+    have hu' : min u (2 * N) = 2 * N := min_eq_right hU
+    exact ⟨by linarith, by linarith⟩
+  · have hV := le_of_not_gt h
+    have hv' : min v (2 * N) = 2 * N := min_eq_right hV
+    exact ⟨by linarith, by linarith⟩
+
+/-- The derivative of the cutoff is `-1 / N` inside the band `N < s < 2N` and `0` off its closure.
+The value at the corners `N` and `2N` does not matter if the vector `D` vanishes there. -/
+private theorem cutoff_deriv_smul {n : ℕ} {N : ℝ} (hN0 : 0 < N) {s : ℝ} (hs : 0 < s)
+    {D : Fin n → ℝ} (hkn : s ∈ ({N, 2 * N} : Set ℝ) → D = 0) :
+    deriv (evenCutoffN N hN0) s • D = (if N < s ∧ s < 2 * N then -(1 / N) else 0) • D := by
+  by_cases hband : N < s ∧ s < 2 * N
+  · have hdχ : deriv (evenCutoffN N hN0) s = -(1 / N) :=
+      ((evenCutoff_spec N N hN0 hN0).2.2.2.1 s hband.1 (by linarith [hband.2])).deriv
+    rw [ite_eq_left hband, hdχ]
+  · rw [ite_eq_right hband, zero_smul]
+    rcases lt_trichotomy s N with hlt | he | hgt
+    · rw [cutoff_deriv_of_lt N hN0 (by linarith) hlt, zero_smul]
+    · rw [hkn (by simp [he]), smul_zero]
+    · have hge : 2 * N ≤ s := le_of_not_gt fun hlt => hband ⟨hgt, hlt⟩
+      rcases hge.eq_or_lt with he | hgt'
+      · rw [hkn (by simp [← he]), smul_zero]
+      · rw [cutoff_deriv_of_gt N hN0 hgt', zero_smul]
+
 /-- `lem:setup#test`: in the setting `eq:UVS`, the test
 `ψ = η χ_N(S) ℓ(t) Θ(U - V)` lies in `W^{1,p}(Q') ∩ L^∞(Q')`, has compact support in `Q'`, and its
 gradient is `(eq:Dpsi)`. -/
@@ -269,10 +300,7 @@ theorem lem_setup.test {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ)) (p
         MemLp ψ ⊤ (volume.restrict (Q' : Set (Fin n → ℝ))) ∧
         HasCompactSupport ψ ∧ tsupport ψ ⊆ (Q' : Set (Fin n → ℝ)) := by
   dsimp only
-  intro N hN η hη hηc hηQ ℓ hℓ Θ hΘ
-  obtain ⟨Lη, hη⟩ := hη
-  obtain ⟨Lℓ, hℓ⟩ := hℓ
-  obtain ⟨LΘ, hΘ⟩ := hΘ
+  intro N hN η ⟨Lη, hη⟩ hηc hηQ ℓ ⟨Lℓ, hℓ⟩ Θ ⟨LΘ, hΘ⟩
   let μ := volume.restrict (Q' : Set (Fin n → ℝ))
   let _ : IsFiniteMeasure μ := P4_isFiniteMeasure_restrict hset.compact_closure
   have hp1 : 1 ≤ p := by linarith
@@ -371,18 +399,8 @@ theorem lem_setup.test {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ)) (p
     dsimp only [ψext, ψₙ]
     rw [← hℓeq ⟨hx.1.le, hx.2.le⟩]
   have hhigh (x : Fin n → ℝ) (hu : 1 ≤ U x) (hv : 1 ≤ V x)
-      (hbad : ¬ (U x < 2 * N ∧ V x < 2 * N)) : 2 * N < S x ∧ 2 * N < Sₙ x := by
-    have ha₁ : 1 ≤ a x := le_min hu (by linarith)
-    have hd₁ : 1 ≤ d x := le_min hv (by linarith)
-    rcases not_and_or.1 hbad with h | h
-    · have hU := le_of_not_gt h
-      have ha' : a x = 2 * N := min_eq_right hU
-      change 2 * N < U x + V x ∧ 2 * N < a x + d x
-      exact ⟨by linarith, by linarith⟩
-    · have hV := le_of_not_gt h
-      have hd' : d x = 2 * N := min_eq_right hV
-      change 2 * N < U x + V x ∧ 2 * N < a x + d x
-      exact ⟨by linarith, by linarith⟩
+      (hbad : ¬ (U x < 2 * N ∧ V x < 2 * N)) : 2 * N < S x ∧ 2 * N < Sₙ x :=
+    cap_sum_high hN hu hv hbad
   have hχzero (s : ℝ) (hs : 2 * N ≤ s) : χ s = 0 :=
     (evenCutoff_spec N N hN0 hN0).2.2.1 s (by linarith [le_abs_self s])
   have heqψ : ψₙ =ᵐ[μ] ψ := by
@@ -427,22 +445,12 @@ theorem lem_setup.test {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ)) (p
       have hDχ : deriv χ (Sₙ x) • DSₙ x =
           (-(1 / N) * (ratioBand Q' v₁ v₂ cStar N hN).indicator (fun _ => (1 : ℝ)) x) •
             (H₁ x + H₂ x) := by
+        rw [cutoff_deriv_smul hN0 (by rw [hS']; linarith [hx.2.2.1]) hkn, hS', hDS]
         by_cases hband : N < S x ∧ S x < 2 * N
         · have hb : x ∈ ratioBand Q' v₁ v₂ cStar N hN := ⟨hxQ, hband⟩
-          rw [hS', hDS, indicator_of_mem hb]
-          have hdχ : deriv χ (S x) = -(1 / N) :=
-            ((evenCutoff_spec N N hN0 hN0).2.2.2.1 (S x)
-              hband.1 (by linarith [hband.2])).deriv
-          rw [hdχ, mul_one]
+          rw [ite_eq_left hband, indicator_of_mem hb, mul_one]
         · have hb : x ∉ ratioBand Q' v₁ v₂ cStar N hN := fun hm => hband hm.2
-          rw [indicator_of_notMem hb, mul_zero, zero_smul]
-          rcases lt_trichotomy (S x) N with hlt | he | hgt
-          · rw [hS', cutoff_deriv_of_lt N hN0 (by linarith [hx.2.2.1]) hlt, zero_smul]
-          · rw [hkn (by simp [hS', he]), smul_zero]
-          · have hge : 2 * N ≤ S x := le_of_not_gt fun hlt => hband ⟨hgt, hlt⟩
-            rcases hge.eq_or_lt with he | hgt'
-            · rw [hkn (by simp [hS', ← he]), smul_zero]
-            · rw [hS', cutoff_deriv_of_gt N hN0 hgt', zero_smul]
+          rw [ite_eq_right hband, indicator_of_notMem hb, mul_zero]
       dsimp only [Dψₙ, Dψ]
       rw [hDχ, hℓval, hℓder, hDδ, hDt, hS', hδ']
       ext j

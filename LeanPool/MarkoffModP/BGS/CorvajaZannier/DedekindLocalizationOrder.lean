@@ -177,7 +177,7 @@ theorem localizationAtPrime_valuation_eq
       have hs : algebraMap S L s = x := by
         have hdR : (d : R) ≠ 0 := by
           intro hd0
-          exact d.2 (hd0 ▸ q.asIdeal.zero_mem)
+          exact d.property (hd0 ▸ q.asIdeal.zero_mem)
         have hdL : algebraMap R L (d : R) ≠ 0 := by
           simpa only [map_zero] using (IsFractionRing.injective R L).ne hdR
         apply (mul_right_cancel₀ hdL)

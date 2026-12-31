@@ -33,7 +33,7 @@ variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteS
 theorem exists_faithful_mem_normalStateSpace [SeparableSpace H] [Nontrivial H]
     (M : VonNeumannAlgebra H) :
     ∃ ω : NormalStateSpace M,
-      ∀ a : M.toStarSubalgebra, ω.1 (star a * a) = 0 → a = 0 := by
+      ∀ a : M.toStarSubalgebra, ω.val (star a * a) = 0 → a = 0 := by
   obtain ⟨φ, hunit, hn, hf⟩ := exists_faithful_normal_state_of_separable M
   let f : StrongDual ℂ M.toStarSubalgebra :=
     (PositiveContinuousLinearMap.ofClass φ).toContinuousLinearMap
@@ -48,11 +48,11 @@ theorem jointSignedBellCorrelation_all_normal_maximal_iff_exists_faithful
     [SeparableSpace H] [Nontrivial H]
     (A B : VonNeumannAlgebra H) (hcomm : Commuting A B) :
     (∀ ψ : NormalStateSpace (jointAlgebra A B),
-      jointSignedBellCorrelation A B ψ.1 = Real.sqrt 2) ↔
+      jointSignedBellCorrelation A B ψ.val = Real.sqrt 2) ↔
     ∃ ω : NormalStateSpace (jointAlgebra A B),
       (∀ a : (jointAlgebra A B).toStarSubalgebra,
-        ω.1 (star a * a) = 0 → a = 0) ∧
-      jointSignedBellCorrelation A B ω.1 = Real.sqrt 2 := by
+        ω.val (star a * a) = 0 → a = 0) ∧
+      jointSignedBellCorrelation A B ω.val = Real.sqrt 2 := by
   constructor
   · intro h
     obtain ⟨ω, hf⟩ := exists_faithful_mem_normalStateSpace (jointAlgebra A B)
@@ -65,11 +65,11 @@ theorem jointBellCorrelation_all_normal_maximal_iff_exists_faithful
     [SeparableSpace H] [Nontrivial H]
     (A B : VonNeumannAlgebra H) (hcomm : Commuting A B) :
     (∀ ψ : NormalStateSpace (jointAlgebra A B),
-      jointBellCorrelation A B ψ.1 = Real.sqrt 2) ↔
+      jointBellCorrelation A B ψ.val = Real.sqrt 2) ↔
     ∃ ω : NormalStateSpace (jointAlgebra A B),
       (∀ a : (jointAlgebra A B).toStarSubalgebra,
-        ω.1 (star a * a) = 0 → a = 0) ∧
-      jointBellCorrelation A B ω.1 = Real.sqrt 2 := by
+        ω.val (star a * a) = 0 → a = 0) ∧
+      jointBellCorrelation A B ω.val = Real.sqrt 2 := by
   constructor
   · intro h
     obtain ⟨ω, hf⟩ := exists_faithful_mem_normalStateSpace (jointAlgebra A B)

@@ -186,18 +186,14 @@ theorem hasCompactSupport_of_zero_outside_Ico {f : ℝ → ℂ} {a r : ℝ}
 mean-zero bumps on disjoint cells of length `r` are jointly Bessel, with a frequency
 weight vanishing quadratically at the modulation frequency and decaying to fourth
 order away from it. -/
-theorem cell_bump_square_function {ι : Type*} (S : Finset ι) (a : ι → ℝ) {r A c : ℝ}
-    (hr : 0 < r) (hA : 0 ≤ A)
-    (hdisj : (S : Set ι).PairwiseDisjoint (fun i => Set.Ico (a i) (a i + r)))
-    (θ Θ : ι → ℝ → ℂ) (hΘ : ∀ i, ContDiff ℝ 1 (Θ i)) (hθ : ∀ i, ContDiff ℝ 2 (θ i))
-    (hΘd : ∀ i, deriv (Θ i) = θ i)
-    (hΘs : ∀ i y, y ∉ Set.Ico (a i) (a i + r) → Θ i y = 0)
-    (hθ2s : ∀ i y, y ∉ Set.Ico (a i) (a i + r) → deriv (deriv (θ i)) y = 0)
-    (hΘb : ∀ i y, ‖Θ i y‖ ≤ A * r) (hθ2b : ∀ i y, ‖deriv (deriv (θ i)) y‖ ≤ A / r ^ 2)
-    (F : Lp ℂ 2 (volume : Measure ℝ)) :
-    ∑ i ∈ S, r⁻¹ * ‖∫ y, conj ((Real.fourierChar (c * y) : ℂ) * θ i y) * F y‖ ^ 2 ≤
-      2 * A ^ 2 * ∫ ξ, bumpMultiplier (r * (ξ - c)) *
-        ‖(𝓕 F : Lp ℂ 2 (volume : Measure ℝ)) ξ‖ ^ 2 := by
+theorem cell_bump_square_function {ι : Type*} (S : Finset ι) (a : ι → ℝ) {r A c : ℝ} (hr : 0 < r)
+    (hA : 0 ≤ A) (hdisj : (S : Set ι).PairwiseDisjoint (fun i => Set.Ico (a i) (a i + r))) (θ Θ :
+    ι → ℝ → ℂ) (hΘ : ∀ i, ContDiff ℝ 1 (Θ i)) (hθ : ∀ i, ContDiff ℝ 2 (θ i)) (hΘd : ∀ i, deriv (Θ
+    i) = θ i) (hΘs : ∀ i y, y ∉ Set.Ico (a i) (a i + r) → Θ i y = 0) (hθ2s : ∀ i y, y ∉ Set.Ico (a
+    i) (a i + r) → deriv (deriv (θ i)) y = 0) (hΘb : ∀ i y, ‖Θ i y‖ ≤ A * r) (hθ2b : ∀ i y, ‖deriv
+    (deriv (θ i)) y‖ ≤ A / r ^ 2) (F : Lp ℂ 2 (volume : Measure ℝ)) : ∑ i ∈ S, r⁻¹ * ‖∫ y, conj
+    ((Real.fourierChar (c * y) : ℂ) * θ i y) * F y‖ ^ 2 ≤ 2 * A ^ 2 * ∫ ξ, bumpMultiplier (r * (ξ
+    - c)) * ‖(𝓕 F : Lp ℂ 2 (volume : Measure ℝ)) ξ‖ ^ 2 := by
   set Fh : Lp ℂ 2 (volume : Measure ℝ) := 𝓕 F with hFh
   have hπ : 0 < 2 * Real.pi := by positivity
   -- frequency multipliers on the low and high regions
@@ -209,8 +205,7 @@ theorem cell_bump_square_function {ι : Type*} (S : Finset ι) (a : ι → ℝ) 
     measurableSet_le (by fun_prop) measurable_const
   have hmLm : Measurable mL := Measurable.ite hlowm (by fun_prop) measurable_const
   have hmHm : Measurable mH := Measurable.ite hlowm measurable_const (by fun_prop)
-  have hnorm : ∀ ξ : ℝ, ‖(2 * Real.pi * Complex.I * ((ξ : ℂ) - c))‖ =
-      2 * Real.pi * |ξ - c| := by
+  have hnorm : ∀ ξ : ℝ, ‖(2 * Real.pi * Complex.I * ((ξ : ℂ) - c))‖ = 2 * Real.pi * |ξ - c| := by
     intro ξ
     rw [show ((ξ : ℂ) - c) = ((ξ - c : ℝ) : ℂ) by push_cast; ring, norm_mul, norm_mul,
       norm_mul, Complex.norm_I, mul_one, Complex.norm_real, Complex.norm_real,
@@ -253,7 +248,7 @@ theorem cell_bump_square_function {ι : Type*} (S : Finset ι) (a : ι → ℝ) 
     have hθC1 : ContDiff ℝ 1 (θ i) := (hθ i).of_le (by norm_num)
     have hθ2cont : Continuous (deriv (deriv (θ i))) := hθ1.continuous_deriv le_rfl
     have hem : Continuous (fun y : ℝ => (Real.fourierChar (c * y) : ℂ)) :=
-      continuous_subtype_val.comp (Real.continuous_fourierChar.comp (continuous_const.mul
+      continuous_subtypeVal.comp (Real.continuous_fourierChar.comp (continuous_const.mul
         continuous_id))
     set! τ : ℝ → ℂ := fun y => (Real.fourierChar (c * y) : ℂ) * θ i y with hτ
     set! σ : ℝ → ℂ := fun y => (Real.fourierChar (c * y) : ℂ) * Θ i y with hσ
@@ -364,18 +359,15 @@ theorem cell_bump_square_function {ι : Type*} (S : Finset ι) (a : ι → ℝ) 
     rw [← Lp_norm_sq_eq_integral, ← Lp.norm_fourier_eq KH, hFKH, hKhH,
       norm_sq_toLp_mul hmHm hmHb Fh]
   have hFh2i : Integrable (fun ξ => ‖Fh ξ‖ ^ 2) := hFh2.integrable_norm_pow two_ne_zero
-  have hmLi : Integrable (fun ξ => ‖mL ξ‖ ^ 2 * ‖Fh ξ‖ ^ 2) :=
-    hFh2i.bdd_mul (c := (2 * Real.pi / r) ^ 2) (hmLm.norm.pow_const 2).aestronglyMeasurable
-      (Filter.Eventually.of_forall fun ξ => by
+  have hmLi : Integrable (fun ξ => ‖mL ξ‖ ^ 2 * ‖Fh ξ‖ ^ 2) := hFh2i.bdd_mul (c := (2 * Real.pi /
+    r) ^ 2) (hmLm.norm.pow_const 2).aestronglyMeasurable (Filter.Eventually.of_forall fun ξ => by
         rw [Real.norm_of_nonneg (by positivity)]
         exact pow_le_pow_left₀ (norm_nonneg _) (hmLb ξ) 2)
-  have hmHi : Integrable (fun ξ => ‖mH ξ‖ ^ 2 * ‖Fh ξ‖ ^ 2) :=
-    hFh2i.bdd_mul (c := (r ^ 2) ^ 2) (hmHm.norm.pow_const 2).aestronglyMeasurable
-      (Filter.Eventually.of_forall fun ξ => by
+  have hmHi : Integrable (fun ξ => ‖mH ξ‖ ^ 2 * ‖Fh ξ‖ ^ 2) := hFh2i.bdd_mul (c := (r ^ 2) ^ 2)
+    (hmHm.norm.pow_const 2).aestronglyMeasurable (Filter.Eventually.of_forall fun ξ => by
         rw [Real.norm_of_nonneg (by positivity)]
         exact pow_le_pow_left₀ (norm_nonneg _) (hmHb ξ) 2)
-  have hpw : ∀ ξ, r ^ 2 * ‖mL ξ‖ ^ 2 + (r ^ 4)⁻¹ * ‖mH ξ‖ ^ 2 =
-      bumpMultiplier (r * (ξ - c)) := by
+  have hpw : ∀ ξ, r ^ 2 * ‖mL ξ‖ ^ 2 + (r ^ 4)⁻¹ * ‖mH ξ‖ ^ 2 = bumpMultiplier (r * (ξ - c)) := by
     intro ξ
     simp only [hmL, hmH, bumpMultiplier]
     split_ifs with h
@@ -1165,7 +1157,7 @@ theorem slotPairKernel_meanZero_tensor {κ : LocalKernelClass} {a₀ r : ℝ} (h
       rw [← h, ← integral_complex_ofReal]; rfl
     exact_mod_cast h2
   have hEc : ∀ γ : ℝ, Continuous (fun y : ℝ => (Real.fourierChar (γ * y) : ℂ)) := fun γ =>
-    continuous_subtype_val.comp (Real.continuous_fourierChar.comp
+    continuous_subtypeVal.comp (Real.continuous_fourierChar.comp
       (continuous_const.mul continuous_id))
   have hAi : ∀ v, Integrable (A v) := fun v =>
     (hPc.continuous.mul (hEc _)).integrable_of_hasCompactSupport hPcs.mul_right
@@ -1363,7 +1355,7 @@ theorem separated_linear_cell_tensor {κ : LocalKernelClass} {a₀ r : ℝ} (hr 
     simp only [hc', norm_mul, Circle.norm_coe, mul_one]
   have hcs : Summable (fun v => ‖c v‖) := (admissibleKernel_fourier_expansion hr hw).1
   have hEc : ∀ g : ℝ, Continuous (fun y : ℝ => (Real.fourierChar (g * y) : ℂ)) := fun g =>
-    continuous_subtype_val.comp (Real.continuous_fourierChar.comp
+    continuous_subtypeVal.comp (Real.continuous_fourierChar.comp
       (continuous_const.mul continuous_id))
   set! fa : (Fin 2 → ℤ) → ℝ → ℂ := fun v y => classWave κ a₀ r (slotPairFreqA a b r v) y *
     (Real.fourierChar ((-ν) * y) : ℂ) * Ga y with hfa
@@ -1870,7 +1862,7 @@ theorem measurable_waveRowTest (G : RealDyadicGrid) (κ : LocalKernelClass) {ι 
     (cell : ι → ℤ × ℤ) (α ν : ι → ℝ) {ψ : ℝ → ℂ} (hψm : Measurable ψ) (I : ι) : Measurable
         (waveRowTest G κ cell α ν ψ I) := by
   have hc : Continuous (fun y : ℝ => (Real.fourierChar (ν I * y) : ℂ)) :=
-    continuous_subtype_val.comp (Real.continuous_fourierChar.comp
+    continuous_subtypeVal.comp (Real.continuous_fourierChar.comp
       (continuous_const.mul continuous_id))
   have h := (((classWave_props κ (a₀ := dyadicGridLeft G (cell I).1 (cell I).2)
       (dyadicGridLength_pos G (cell I).1)
@@ -2755,10 +2747,10 @@ theorem single_phase_scale_sum (G : RealDyadicGrid) (κ : LocalKernelClass) (J :
   set Nb := Real.sqrt (∫ y in dyadicGridCell G J.1 J.2, ‖Fb y‖ ^ 2)
   have hC := localKernelSupBound_nonneg κ
   have hEc : ∀ g : ℝ, Measurable (fun t : ℝ => (Real.fourierChar (g * t) : ℂ)) := fun g =>
-    (continuous_subtype_val.comp (Real.continuous_fourierChar.comp
+    (continuous_subtypeVal.comp (Real.continuous_fourierChar.comp
       (continuous_const.mul continuous_id))).measurable
   have hEq : ∀ g : ℝ, Measurable (fun t : ℝ => (Real.fourierChar (g * t ^ 2) : ℂ)) := fun g =>
-    (continuous_subtype_val.comp (Real.continuous_fourierChar.comp
+    (continuous_subtypeVal.comp (Real.continuous_fourierChar.comp
       (continuous_const.mul (continuous_pow 2)))).measurable
   -- linear part
   have hlin := linear_phase_scale_sum G κ J id S hSJ w hw hab (fun I => γ I.1)
@@ -3161,10 +3153,10 @@ theorem clump_coefficient_le {Q : ℝ → ℂ} (hQm : Measurable Q) (hQb : ∀ t
   have hζm : Measurable bandCutoff := bandCutoff_spec.1.continuous.measurable
   have hEn : ∀ x : ℝ, ‖(Real.fourierChar x : ℂ)‖ = 1 := fun x => Circle.norm_coe _
   have hEm : ∀ g : ℝ, Measurable (fun u : ℝ => (Real.fourierChar (g * u) : ℂ)) := fun g =>
-    (continuous_subtype_val.comp (Real.continuous_fourierChar.comp
+    (continuous_subtypeVal.comp (Real.continuous_fourierChar.comp
       (continuous_const.mul continuous_id))).measurable
   have hEm' : ∀ g : ℝ, Measurable (fun u : ℝ => (Real.fourierChar (-(g * u)) : ℂ)) := fun g =>
-    (continuous_subtype_val.comp (Real.continuous_fourierChar.comp
+    (continuous_subtypeVal.comp (Real.continuous_fourierChar.comp
       (continuous_const.mul continuous_id).neg)).measurable
   obtain ⟨S, hS⟩ : ∃ S : ℝ → ℂ,
       S = fun t => ∑ c' ∈ R, bc c' * (Real.fourierChar (c' * t) : ℂ) := ⟨_, rfl⟩
@@ -3311,7 +3303,7 @@ theorem norm_fourierChar_sub_le (x y : ℝ) :
 theorem norm_quadPhase (lam γ t : ℝ) : ‖quadPhase lam γ t‖ = 1 := Circle.norm_coe _
 
 theorem measurable_quadPhase (lam γ : ℝ) : Measurable (quadPhase lam γ) :=
-  (continuous_subtype_val.comp (Real.continuous_fourierChar.comp
+  (continuous_subtypeVal.comp (Real.continuous_fourierChar.comp
     ((continuous_const.mul (continuous_pow 2)).add (continuous_const.mul
         continuous_id)))).measurable
 
@@ -3345,7 +3337,7 @@ theorem clump_cell_bound {κ : LocalKernelClass} {a₀ r : ℝ} (hr : 0 < r)
   set Nb := Real.sqrt (r⁻¹ * ∫ y in Set.Ico a₀ (a₀ + r), ‖Fb y‖ ^ 2)
   have hC := localKernelSupBound_nonneg κ
   have hEc : ∀ g : ℝ, Measurable (fun t : ℝ => (Real.fourierChar (g * t) : ℂ)) := fun g =>
-    (continuous_subtype_val.comp (Real.continuous_fourierChar.comp
+    (continuous_subtypeVal.comp (Real.continuous_fourierChar.comp
       (continuous_const.mul continuous_id))).measurable
   have hsum := separatedLocalForm_hasSum hr hw hab c (fun p => quadPhase lam (f p))
     (fun p => measurable_quadPhase _ _) (fun p t => (norm_quadPhase _ _ t).le) hc hQ

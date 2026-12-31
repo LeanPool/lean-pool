@@ -66,8 +66,8 @@ lemma wedge_bound_on (B : U →L[ℝ] V →L[ℝ] W) (a : Alternating E U m) (b 
           · rw [Fin.cons_zero]; exact hv _
           · rw [Fin.cons_succ]; exact hy _
         · exact fun _ => hv _
-      rw [apply_eq_contract, contract_wedge, ContinuousAlternatingMap.add_apply,
-        castDegree_apply, ContinuousAlternatingMap.smul_apply]
+      rw [apply_eq_contract, contract_wedge, add_apply,
+        castDegree_apply, smul_apply]
       apply (norm_add_le ..).trans
       rw [norm_smul, norm_pow, norm_neg, norm_one, one_pow, one_mul]
       refine (add_le_add left right).trans ?_

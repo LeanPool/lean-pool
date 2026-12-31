@@ -392,7 +392,7 @@ theorem mppFiltration_markChange_const_lt :
     rw [← hbot]
     exact hle _ hmem
   rcases MeasurableSpace.measurableSet_bot_iff.1 h with h | h
-  · exact singleton_ne_empty true h
+  · exact (Set.singleton_nonempty true).ne_empty h
   · have : false ∈ ({true} : Set Bool) := h ▸ mem_univ false
     simp at this
 

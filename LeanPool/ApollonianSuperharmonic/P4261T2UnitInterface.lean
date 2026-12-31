@@ -139,7 +139,8 @@ private theorem hcurvSum :
       classical
       exact
         ∀ (q : Fin 4 → CircleCoordinates), (BandOrderedGeneralConfiguration q) → (∀ (D :
-            BandCircle), ∀ (i : Fin 3), (q i.succ = D.1.1) → ((D.1.1.1 = (1 : ℤ)) → (5 < (q 0).1
+            BandCircle), ∀ (i : Fin 3), (q i.succ = D.val.val) → ((D.val.val.1 =
+              (1 : ℤ)) → (5 < (q 0).1
             + (q i.succ).1))) ) := by
   classical
   intro q cfg D i hD hunit
@@ -205,13 +206,15 @@ private theorem hnonadj :
     (by
       classical
       exact
-        ∀ (q : Fin 4 → CircleCoordinates), ∀ (D : BandCircle), ∀ (i : Fin 3), (D.1.1.1 = (1 : ℤ))
+        ∀ (q : Fin 4 → CircleCoordinates), ∀ (D : BandCircle), ∀ (i : Fin 3),
+          (D.val.val.1 = (1 : ℤ))
             → (∀ (orientation : Bool), ∀ (Rminus : ProtoTile), ∀ (Rplus : ProtoTile),
             (TileCentroid Rplus - TileCentroid Rminus = GaussianRealPoint (BandVectors.1 (q 0) (q
             i.succ))) → (
         let w : GaussianInt := BandVectors.1 (q 0) (q i.succ)
         (5 < Zsqrtd.norm w) → ((Function.Injective GaussianRealPoint) → ((∀ (z : GaussianInt),
-            (UnitTriangularStep orientation z) → (Zsqrtd.norm z ≤ 2)) → (¬ (if D.1.1.1 = 1 then ∃
+            (UnitTriangularStep orientation z) → (Zsqrtd.norm z ≤ 2)) → (¬ (if
+              D.val.val.1 = 1 then ∃
             v : GaussianInt, UnitTriangularStep orientation v ∧ TileCentroid Rplus - TileCentroid
             Rminus = GaussianRealPoint v else TileTouching Rminus Rplus)))))) ) := by
   classical
@@ -228,15 +231,15 @@ private theorem htriplePositive :
       classical
       exact
         ∀ (q : Fin 4 → CircleCoordinates), ∀ (cfg : BandOrderedGeneralConfiguration q), ∀ (C :
-            BandCircle), ∀ (D : BandCircle), ∀ (i : Fin 3), (q (0 : Fin (4 : ℕ)) = C.1.1) → ((q
-            i.succ = D.1.1) → (∀ (T : ProtoTile), ∀ (U : ProtoTile),
+            BandCircle), ∀ (D : BandCircle), ∀ (i : Fin 3), (q (0 : Fin (4 : ℕ)) = C.val.val) → ((q
+            i.succ = D.val.val) → (∀ (T : ProtoTile), ∀ (U : ProtoTile),
             (BandOrderedGeneralLayoutCertificate q cfg C T) → ((QuarterTurnSymmetric T) →
             ((TileCentroid U - TileCentroid T = GaussianRealPoint (BandVectors.1 (q i.succ) (q (0
             : Fin (4 : ℕ))))) → (∀ (Rplus : ProtoTile), ∀ (q' : Fin (4 : ℕ) → CircleCoordinates),
-            (q' (0 : Fin (4 : ℕ)) = C.1.1) → ((q' i.succ = D.1.1) → ((TileCentroid Rplus -
+            (q' (0 : Fin (4 : ℕ)) = C.val.val) → ((q' i.succ = D.val.val) → ((TileCentroid Rplus -
             TileCentroid T = (1 / 2 : ℝ) • GaussianRealPoint (BandVectors.1 (q' i.succ) (q' (0 :
             Fin (4 : ℕ))) + BandVectors.1 (q' (0 : Fin (4 : ℕ))) (q' i.succ))) → ((BandPrototile
-            C.1.1 T) → ((BandPrototile C.1.1 U) → ((BandPrototile D.1.1 Rplus) →
+            C.val.val T) → ((BandPrototile C.val.val U) → ((BandPrototile D.val.val Rplus) →
             ((Finset.Nonempty U.cells) → (Nonempty (ExactTileInterfaceTriple T U
             Rplus))))))))))))) ) := by
   classical
@@ -253,7 +256,7 @@ private theorem htriplePositive :
     exact hRplusBand
   have hTplus := (BandOrderedGeneralChildInterfaces q cfg C T cert hsym).2.1
     i Rplus hRplusBand' hcentPlus
-  have htransBand : BandPrototile C.1.1 (TileTranslation T
+  have htransBand : BandPrototile C.val.val (TileTranslation T
       (BandVectors.1 (q i.succ) (q 0))) := by
     exact BandPrototileTranslation _ _ _ hTband
   have htransCent : TileCentroid (TileTranslation T
@@ -273,7 +276,7 @@ private theorem htriplePositive :
       change (TileCentroid (TileTranslation T (BandVectors.1 (q i.succ) (q 0)))).2 -
         (TileCentroid T).2 = (TileCentroid U).2 - (TileCentroid T).2 at hd
       linarith
-  obtain ⟨htransCells, htransAnchor⟩ := BandPrototileCentroidUnique C.1.1
+  obtain ⟨htransCells, htransAnchor⟩ := BandPrototileCentroidUnique C.val.val
     (TileTranslation T (BandVectors.1 (q i.succ) (q 0))) U htransBand hUband
     htransCent'
   obtain ⟨E⟩ := hTplus
@@ -329,12 +332,12 @@ private theorem hFTCells :
           ∀ (C : BandCircle),
             ∀ (D : BandCircle),
               ∀ (i : Fin 3),
-                q (0 : Fin (4 : ℕ)) = C.1.1 →
-                  q i.succ = D.1.1 →
+                q (0 : Fin (4 : ℕ)) = C.val.val →
+                  q i.succ = D.val.val →
                     ∀ (T : ProtoTile),
                       ∀ (U : ProtoTile),
                         ∀ (h : PartialOdometer),
-                          TileOdometer C.1.1 T h →
+                          TileOdometer C.val.val T h →
                             TileCentroid U - TileCentroid T =
                                 GaussianRealPoint
                                 (BandVectors.1 (q i.succ) (q (0 : Fin (4 : ℕ)))) →
@@ -347,8 +350,8 @@ private theorem hFTCells :
                                 centerShift).cells =
                                 Rplus.cells →
                                 ∀ (q' : Fin (4 : ℕ) → CircleCoordinates),
-                                q' (0 : Fin (4 : ℕ)) = C.1.1 →
-                                q' i.succ = D.1.1 →
+                                q' (0 : Fin (4 : ℕ)) = C.val.val →
+                                q' i.succ = D.val.val →
                                 TileCentroid Rminus - TileCentroid T =
                                 (1 / 2 : ℝ) •
                                 GaussianRealPoint
@@ -359,7 +362,7 @@ private theorem hFTCells :
                                 GaussianRealPoint
                                 (BandVectors.1 (q' i.succ) (q' (0 : Fin (4 : ℕ))) +
                                 BandVectors.1 (q' (0 : Fin (4 : ℕ))) (q' i.succ)) →
-                                BandPrototile C.1.1 U →
+                                BandPrototile C.val.val U →
                                 Finset.Nonempty Rplus.cells →
                                 let F : ProtoTile → ProtoTile := fun X =>
                                 TileTranslation (TileHalfTurn X) centerShift
@@ -370,12 +373,12 @@ private theorem hFTCells :
       hcentPlus hUband hRplusNe F
   let hbar := PartialOdometerAffineTranslate
     (PartialOdometerHalfTurn h) centerShift a b
-  have hbarO : TileOdometer C.1.1 (F T) hbar :=
-    TileOdometerAffineTranslation C.1.1 (TileHalfTurn T)
+  have hbarO : TileOdometer C.val.val (F T) hbar :=
+    TileOdometerAffineTranslation C.val.val (TileHalfTurn T)
       (PartialOdometerHalfTurn h) centerShift a b
-      (TileOdometerCentralSymmetry C.1.1 T h hh).1
-  have hFband : BandPrototile C.1.1 (F T) :=
-    TileOdometerBandPrototile C.1.1 (F T) hbar hbarO
+      (TileOdometerCentralSymmetry C.val.val T h hh).1
+  have hFband : BandPrototile C.val.val (F T) :=
+    TileOdometerBandPrototile C.val.val (F T) hbar hbarO
   have hcentBar : TileCentroid (F T) = TileCentroid U := by
     have hcm := hcentMinus
     have hcp := hcentPlus
@@ -441,7 +444,7 @@ private theorem hFTCells :
       have hc' := congrArg Prod.snd hc
       simp only [Prod.snd_sub, GaussianRealPoint] at hc'
       nlinarith
-  obtain ⟨hcells, _⟩ := BandPrototileCentroidUnique C.1.1 (F T) U
+  obtain ⟨hcells, _⟩ := BandPrototileCentroidUnique C.val.val (F T) U
     hFband hUband hcentBar
   exact hcells
 
@@ -749,7 +752,7 @@ private theorem hCpositive :
       exact
         ∀ (q : Fin 4 → CircleCoordinates),
           BandOrderedGeneralConfiguration q →
-            ∀ (C : BandCircle), q (0 : Fin (4 : ℕ)) = C.1.1 → 0 < C.1.1.1
+            ∀ (C : BandCircle), q (0 : Fin (4 : ℕ)) = C.val.val → 0 < C.val.val.1
     ) := by
   classical
   intro q cfg C hC
@@ -766,9 +769,9 @@ private theorem hwalkInOuter :
             (reverseTiles : List ProtoTile), ∀ (functions : List PartialOdometer), ∀
             (reverseFunctions : List PartialOdometer), (∀ T_1 ∈ (List.drop (1 : ℕ)
             tiles).dropLast, ∃ (h_1 : PartialOdometer), (T_1, h_1) ∈ tiles.zip functions ∧
-            AncestorOdometer D.1.1 C.1.1 T_1 T h_1 h) → ((∀ T ∈ (List.drop (1 : ℕ)
+            AncestorOdometer D.val.val C.val.val T_1 T h_1 h) → ((∀ T ∈ (List.drop (1 : ℕ)
             reverseTiles).dropLast, ∃ (h : PartialOdometer), (T, h) ∈ reverseTiles.zip
-            reverseFunctions ∧ AncestorOdometer D.1.1 C.1.1 T U h k) → (∀ (walk : List
+            reverseFunctions ∧ AncestorOdometer D.val.val C.val.val T U h k) → (∀ (walk : List
             GaussianInt), (∀ x ∈ walk, (∃ a ∈ (List.drop (1 : ℕ) tiles).dropLast, x ∈
             FootprintVertices a) ∧ ∃ b ∈ (List.drop (1 : ℕ) reverseTiles).dropLast, x ∈
             FootprintVertices b) → (((h.domain : Set GaussianInt) = FootprintVertices T) →
@@ -799,12 +802,13 @@ private theorem edgeAncestor :
       classical
       exact
         ∀ (C : BandCircle), ∀ (D : BandCircle), ∀ {A : ProtoTile}, ∀ {O : ProtoTile}, ∀
-            {g : PartialOdometer}, ∀ {k₀ : PartialOdometer}, (AncestorOdometer D.1.1 C.1.1 A O g
+            {g : PartialOdometer}, ∀ {k₀ : PartialOdometer}, (AncestorOdometer
+              D.val.val C.val.val A O g
             k₀) → (∀ (e : Finset GaussianInt), (e ∈ FootprintEdges A) → (e ∈ FootprintEdges O)) )
             := by
   classical
   intro C D A O g k₀ hAnc e he
-  have hcells := P4158T1AncestorCells D.1.1 C.1.1 A O hAnc.2.1
+  have hcells := P4158T1AncestorCells D.val.val C.val.val A O hAnc.2.1
   rcases he with ⟨cell, hcell, hshape⟩
   exact ⟨cell, hcells hcell, hshape⟩
 
@@ -817,15 +821,16 @@ private theorem hwalkOuterEdges :
             (reverseTiles : List ProtoTile), ∀ (functions : List PartialOdometer), ∀
             (reverseFunctions : List PartialOdometer), (∀ T_1 ∈ (List.drop (1 : ℕ)
             tiles).dropLast, ∃ (h_1 : PartialOdometer), (T_1, h_1) ∈ tiles.zip functions ∧
-            AncestorOdometer D.1.1 C.1.1 T_1 T h_1 h) → ((∀ T ∈ (List.drop (1 : ℕ)
+            AncestorOdometer D.val.val C.val.val T_1 T h_1 h) → ((∀ T ∈ (List.drop (1 : ℕ)
             reverseTiles).dropLast, ∃ (h : PartialOdometer), (T, h) ∈ reverseTiles.zip
-            reverseFunctions ∧ AncestorOdometer D.1.1 C.1.1 T U h k) → (∀ (walk : List
+            reverseFunctions ∧ AncestorOdometer D.val.val C.val.val T U h k) → (∀ (walk : List
             GaussianInt), (∀ (x : GaussianInt), ∀ (y : GaussianInt), ∀ (l₁ : List GaussianInt), ∀
             (l₂ : List GaussianInt), walk = l₁ ++ x :: y :: l₂ → (∃ a ∈ (List.drop (1 : ℕ)
             tiles).dropLast, {x, y} ∈ FootprintEdges a) ∧ ∃ b ∈ (List.drop (1 : ℕ)
             reverseTiles).dropLast, {x, y} ∈ FootprintEdges b) → ((∀ {A : ProtoTile}, ∀
             {O : ProtoTile}, ∀ {g : PartialOdometer}, ∀ {k₀ : PartialOdometer}, (AncestorOdometer
-            D.1.1 C.1.1 A O g k₀) → (∀ (e : Finset GaussianInt), (e ∈ FootprintEdges A) → (e ∈
+            D.val.val C.val.val A O g k₀) → (∀ (e : Finset GaussianInt), (e ∈
+              FootprintEdges A) → (e ∈
             FootprintEdges O))) → (∀ x y : GaussianInt, ∀ pre post : List GaussianInt, walk = pre
             ++ x :: y :: post → {x, y} ∈ FootprintEdges T ∩ FootprintEdges U)))) ) := by
   classical
@@ -1100,9 +1105,9 @@ private theorem hrestrictions :
             (reverseTiles : List ProtoTile), ∀ (functions : List PartialOdometer), ∀
             (reverseFunctions : List PartialOdometer), (∀ T_1 ∈ (List.drop (1 : ℕ)
             tiles).dropLast, ∃ (h_1 : PartialOdometer), (T_1, h_1) ∈ tiles.zip functions ∧
-            AncestorOdometer D.1.1 C.1.1 T_1 T h_1 h) → ((∀ T ∈ (List.drop (1 : ℕ)
+            AncestorOdometer D.val.val C.val.val T_1 T h_1 h) → ((∀ T ∈ (List.drop (1 : ℕ)
             reverseTiles).dropLast, ∃ (h : PartialOdometer), (T, h) ∈ reverseTiles.zip
-            reverseFunctions ∧ AncestorOdometer D.1.1 C.1.1 T U h k) → (∀ (walk : List
+            reverseFunctions ∧ AncestorOdometer D.val.val C.val.val T U h k) → (∀ (walk : List
             GaussianInt), (∀ (x : GaussianInt), ∀ (y : GaussianInt), ∀ (l₁ : List GaussianInt), ∀
             (l₂ : List GaussianInt), walk = l₁ ++ x :: y :: l₂ → (∃ a ∈ (List.drop (1 : ℕ)
             tiles).dropLast, {x, y} ∈ FootprintEdges a) ∧ ∃ b ∈ (List.drop (1 : ℕ)
@@ -1112,8 +1117,8 @@ private theorem hrestrictions :
             GaussianInt) = {x, y}) → (∀ x y : GaussianInt, ∀ pre post : List GaussianInt, path =
             pre ++ x :: y :: post → ∃ (A B : ProtoTile) (g kA : PartialOdometer), (A, g) ∈
             tiles.zip functions ∧ (B, kA) ∈ reverseTiles.zip reverseFunctions ∧ {x, y} ∈
-            FootprintEdges A ∩ FootprintEdges B ∧ AncestorOdometer D.1.1 C.1.1 A T g h ∧
-            AncestorOdometer D.1.1 C.1.1 B U kA k)))) ) := by
+            FootprintEdges A ∩ FootprintEdges B ∧ AncestorOdometer D.val.val C.val.val A T g h ∧
+            AncestorOdometer D.val.val C.val.val B U kA k)))) ) := by
   classical
   intro C D T U h k tiles reverseTiles functions reverseFunctions hrestrictionsForward
       hrestrictionsBackward walk hwalkEdges path hcovered x y pre post hsplit
@@ -1134,12 +1139,12 @@ end UnitInterfaceGeometry
 theorem P4261T2UnitInterface
     (q : Fin 4 → CircleCoordinates) (cfg : BandOrderedGeneralConfiguration q)
     (C D : BandCircle) (i : Fin 3)
-    (hC : q 0 = C.1.1) (hD : q i.succ = D.1.1)
+    (hC : q 0 = C.val.val) (hD : q i.succ = D.val.val)
     (T U : ProtoTile) (h k : PartialOdometer)
     (cert : BandOrderedGeneralLayoutCertificate q cfg C T)
     (hsym : QuarterTurnSymmetric T)
-    (hh : TileOdometer C.1.1 T h) (hk : TileOdometer C.1.1 U k)
-    (hunit : D.1.1.1 = 1) (p r : Real × Real)
+    (hh : TileOdometer C.val.val T h) (hk : TileOdometer C.val.val U k)
+    (hunit : D.val.val.1 = 1) (p r : Real × Real)
     (hp : PartialOdometerSlope h = some p) (hr : PartialOdometerSlope k = some r)
     (hc : TileCentroid U - TileCentroid T =
       GaussianRealPoint (BandVectors.1 (q i.succ) (q 0)))
@@ -1147,7 +1152,7 @@ theorem P4261T2UnitInterface
     Nonempty (P4261T2LiteralInterface D C T U h k) := by
 -- BODY
   classical
-  have hpositive : 0 < D.1.1.1 := by rw [hunit]; norm_num
+  have hpositive : 0 < D.val.val.1 := by rw [hunit]; norm_num
   have hstrings := OpposingBoundaryOdometerStrings q cfg.proper C D i hC hD T U
     h k hh hk hpositive p r hp hr hc hs
   obtain ⟨orientation, centerShift, base, Rminus, Rplus, tiles, reverseTiles,
@@ -1159,21 +1164,21 @@ theorem P4261T2UnitInterface
     hrestrictionsForward, hrestrictionsBackward⟩ := hstrings
   rcases hboundary with ⟨q', hq', hq0, hqi, _, _, hstring, hcentMinus,
     hcentPlus⟩
-  have hTband : BandPrototile C.1.1 T := TileOdometerBandPrototile _ _ _ hh
-  have hUband : BandPrototile C.1.1 U := TileOdometerBandPrototile _ _ _ hk
-  have hRplusBand : BandPrototile D.1.1 Rplus :=
+  have hTband : BandPrototile C.val.val T := TileOdometerBandPrototile _ _ _ hh
+  have hUband : BandPrototile C.val.val U := TileOdometerBandPrototile _ _ _ hk
+  have hRplusBand : BandPrototile D.val.val Rplus :=
     TileOdometerBandPrototile _ _ _ hOplus
   obtain ⟨_, _, _, _, hRminusNe⟩ :=
-    P4250T1DefinedHalfIntegralSlope D.1.1 Rminus hminus
+    P4250T1DefinedHalfIntegralSlope D.val.val Rminus hminus
       (by rw [hunit]; norm_num) hOminus
   obtain ⟨_, _, _, _, hRplusNe⟩ :=
-    P4250T1DefinedHalfIntegralSlope D.1.1 Rplus hplus
+    P4250T1DefinedHalfIntegralSlope D.val.val Rplus hplus
       (by rw [hunit]; norm_num) hOplus
-  obtain ⟨_, _, _, _, hTNe⟩ := P4250T1DefinedHalfIntegralSlope C.1.1 T h (by
+  obtain ⟨_, _, _, _, hTNe⟩ := P4250T1DefinedHalfIntegralSlope C.val.val T h (by
       have hcpos := cfg.childLarge
       rw [← hC]
       omega) hh
-  obtain ⟨_, _, _, _, hUNe⟩ := P4250T1DefinedHalfIntegralSlope C.1.1 U k (by
+  obtain ⟨_, _, _, _, hUNe⟩ := P4250T1DefinedHalfIntegralSlope C.val.val U k (by
       have hcpos := cfg.childLarge
       rw [← hC]
       omega) hk
@@ -1242,9 +1247,9 @@ theorem P4261T2UnitInterface
       hRminusNeRplus hnonadj tiles reverseTiles hstring hreverse
   have hCpositive := UnitInterfaceGeometry.hCpositive q cfg C hC
   have hdomOuterT : (h.domain : Set GaussianInt) = FootprintVertices T :=
-    PositiveCurvatureTileOdometerDomain C.1.1 T h hCpositive hh
+    PositiveCurvatureTileOdometerDomain C.val.val T h hCpositive hh
   have hdomOuterU : (k.domain : Set GaussianInt) = FootprintVertices U :=
-    PositiveCurvatureTileOdometerDomain C.1.1 U k hCpositive hk
+    PositiveCurvatureTileOdometerDomain C.val.val U k hCpositive hk
   have hwalkInOuter := UnitInterfaceGeometry.hwalkInOuter C D T U h k tiles reverseTiles
       functions reverseFunctions hrestrictionsForward hrestrictionsBackward walk hwalkVertices
       hdomOuterT hdomOuterU

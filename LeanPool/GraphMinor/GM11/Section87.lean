@@ -619,11 +619,11 @@ theorem exists_walk_near [ConnectedSpace S] (hS : IsClosedSurface S)
     exact walk_points_inter_nice_set (S := S) (Γ := Γ) (X := X) (a := a) (b := b) hXn P₁ hP₁e'
       hPv₁
   obtain ⟨f, hf0, hf1⟩ := id hline
-  let ψ : I → S := fun t => (f t).1
-  have hψc : Continuous ψ := continuous_subtype_val.comp f.continuous
+  let ψ : I → S := fun t => (f t).val
+  have hψc : Continuous ψ := continuous_subtypeVal.comp f.continuous
   have hrψ : range ψ = walkPts P₁ := by
     ext y
-    exact ⟨by rintro ⟨t, rfl⟩; exact (f t).2, fun hy => ⟨f.symm ⟨y, hy⟩, by simp [ψ]⟩⟩
+    exact ⟨by rintro ⟨t, rfl⟩; exact (f t).property, fun hy => ⟨f.symm ⟨y, hy⟩, by simp [ψ]⟩⟩
   have hψinj : Function.Injective ψ := fun s t h => f.injective (Subtype.ext h)
   have hψX : ∀ t ∈ Ioo (0 : I) 1, ψ t ∉ X := by
     intro t ht hm

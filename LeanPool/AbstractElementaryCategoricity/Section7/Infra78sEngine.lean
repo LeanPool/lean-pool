@@ -65,7 +65,7 @@ theorem infra_78s_engine {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
   rintro T' hT' μ ⟨ms, mb⟩ hμ X p θ hθ hθμ hp hpν seq
   have hidx : #p.idx < μ := by
     rcases hp with hfin | ⟨hle, -⟩
-    · exact (Cardinal.lt_aleph0_of_finite p.idx).trans_le (hθ.trans hθμ.le)
+    · exact (Cardinal.mk_lt_aleph0 p.idx).trans_le (hθ.trans hθμ.le)
     · exact hle.trans_lt hθμ
   -- "Choose a much larger eligible level κ and a cardinal ρ such that λ < ρ = ρ^λ, ρ^+ < κ."
   -- aec.tex 2946 "Choose a much larger eligible level κ": κ is chosen after `p`, so for a bounded

@@ -3497,11 +3497,13 @@ theorem constructiveParityMatrix_apply_eq_orderedNodeProducts
                   points
                     (Fin.castLE (Nat.succ_le_of_lt hdegree) other)) := by
   classical
+  have hprefix (values : Fin gridCardinality → K) :
+      orderedInterpolationPrefix hdegree values =
+        fun index => values (Fin.castLE (Nat.succ_le_of_lt hdegree) index) := rfl
   simp only [constructiveParityMatrix, LinearMap.toMatrix'_apply,
       constructiveParityLinearMap_apply,
-      Pi.single_apply, orderedInterpolationPolynomial, orderedInterpolationPrefix,
-          Nat.succ_eq_add_one, LinearMap.coe_mk,
-      AddHom.coe_mk, Lagrange.interpolate_apply, MonoidWithZeroHom.map_ite_one_zero,
+      Pi.single_apply, orderedInterpolationPolynomial, hprefix,
+          Nat.succ_eq_add_one, Lagrange.interpolate_apply, MonoidWithZeroHom.map_ite_one_zero,
           Lagrange.basis,
       Lagrange.basisDivisor, orderedInterpolationNode, ite_mul, one_mul, zero_mul, eval_finsetSum,
           sub_right_inj]

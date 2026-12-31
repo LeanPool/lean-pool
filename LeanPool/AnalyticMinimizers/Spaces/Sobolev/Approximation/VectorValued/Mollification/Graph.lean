@@ -37,7 +37,8 @@ omit [CompleteSpace F] in
 theorem memLp_mollifyVector (μ : Mollifier n) {ε : ℝ} (hε : 0 < ε) (hp : p ≠ ∞)
     {f : ℝ^n → F} (hf : MemLp f p volume) :
     MemLp (mollifyVector μ ε f) p volume := by
-  exact (MollifyLp.eLpNorm_mollifyVector_le μ hε hp hf).trans_lt hf.eLpNorm_lt_top
+  exact (memLp_iff_eLpNorm_of_pos (zero_lt_one.trans_le (Fact.out : 1 ≤ p))).2
+    ((MollifyLp.eLpNorm_mollifyVector_le μ hε hp hf).trans_lt hf.eLpNorm_lt_top)
 
 /-- The Sobolev bundle obtained by convolving every derivative coordinate with one mollifier. -/
 def mollify (μ : Mollifier n) {ε : ℝ} (hε : 0 < ε) (hp : p ≠ ∞)

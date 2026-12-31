@@ -11,6 +11,7 @@ public import Mathlib.Analysis.Complex.Periodic
 public import Mathlib.Analysis.Convex.Contractible
 public import Mathlib.Topology.Homotopy.Lifting
 public import LeanPool.MandelbrotLocalConnectivity.FirstStep
+public import Mathlib.Analysis.Calculus.Deriv.Polynomial
 
 /-! # Tools for [Jas26b, Section 15]
 
@@ -351,8 +352,8 @@ theorem exists_branch (P : Polynomial ℂ) {a : ℂ} {R : ℝ} (hR : 0 < R)
   have hGc : ContinuousOn G (ball b R) :=
     by
     rw [continuousOn_iff_continuous_domRestrict]
-    refine (continuous_subtype_val.comp g.continuous).congr fun y => ?_
-    rw [Set.domRestrict_apply, hGe _ y.2]; rfl
+    refine (continuous_subtypeVal.comp g.continuous).congr fun y => ?_
+    rw [Set.domRestrict_apply, hGe _ y.property]; rfl
   have hGa : G b = a := by rw [hGe b hb, hg0]
   have hder : ∀ y ∈ ball b R, HasDerivAt G (P.derivative.eval (G y))⁻¹ y := fun y h =>
     by

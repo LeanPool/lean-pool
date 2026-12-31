@@ -254,7 +254,7 @@ lemma Kof_pos {Y : ℝ} (hY : 0 < Y) : 0 < Kof Y := by
 lemma norm_ser_le {τ : ℍ} (hτ : 1 ≤ τ.im) {z : ℂ} {α : ℝ} (hα0 : 0 ≤ α)
     (hα1 : α ≤ 1 - 1 / N) (hzim : z.im = α * τ.im) (m : ℕ) :
     ‖ser τ z m‖ ≤ (2 * π / Kof 1 + 2 * π / Kof (1 / N)) * rho ^ m := by
-  have hτpos : 0 < τ.im := τ.2
+  have hτpos : 0 < τ.im := τ.coe_im_pos
   have hNpos : (0 : ℝ) < N := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne N)
   have hNinv : 0 < 1 / (N : ℝ) := by positivity
   have hm0 : (0 : ℝ) ≤ m := Nat.cast_nonneg m
@@ -275,7 +275,7 @@ lemma norm_ser_le {τ : ℍ} (hτ : 1 ≤ τ.im) {z : ℂ} {α : ℝ} (hα0 : 0 
   have hIm1' : (m : ℝ) ≤ (z + ((m : ℂ) + 1) * τ).im := by rw [him_add]; nlinarith
   have hA := norm_pi_cot_add_le one_pos hIm1
   have hexpA : Real.exp (-2 * π * (z + ((m : ℂ) + 1) * τ).im) ≤ rho ^ m := by
-    rw [rho, ← Real.exp_nat_mul]
+    rw [rho, ← Real.exp_natCast_mul]
     apply Real.exp_le_exp.mpr
     nlinarith [Real.pi_pos]
   have hA' : ‖π * Complex.cot (π * (z + ((m : ℂ) + 1) * τ)) + π * I‖ ≤ 2 * π / Kof 1 * rho ^ m := by
@@ -292,7 +292,7 @@ lemma norm_ser_le {τ : ℍ} (hτ : 1 ≤ τ.im) {z : ℂ} {α : ℝ} (hα0 : 0 
   have hIm2' : (z - ((m : ℂ) + 1) * τ).im ≤ -m := by rw [him_sub]; nlinarith
   have hB := norm_pi_cot_sub_le hNinv hIm2
   have hexpB : Real.exp (2 * π * (z - ((m : ℂ) + 1) * τ).im) ≤ rho ^ m := by
-    rw [rho, ← Real.exp_nat_mul]
+    rw [rho, ← Real.exp_natCast_mul]
     apply Real.exp_le_exp.mpr
     nlinarith [Real.pi_pos]
   have hB' : ‖π * Complex.cot (π * (z - ((m : ℂ) + 1) * τ)) - π * I‖ ≤
@@ -360,7 +360,7 @@ theorem isBoundedAtImInfty_eisensteinG1 (v : Fin 2 → ℤ) (hv : ¬ ∀ i, (N :
   refine ⟨1 / N * ((2 * π / Kof 1 + 2 * π / Kof (1 / N)) * (1 - rho)⁻¹ +
     max (π + 2 * π / Kof (1 / N)) ‖π * Complex.cot (π * ((v' 1 : ℂ) / N))‖ + 2 * π), 1,
     fun τ hτ => ?_⟩
-  have hτpos : 0 < τ.im := τ.2
+  have hτpos : 0 < τ.im := τ.coe_im_pos
   have hzn : NotLat τ (om τ v' / N) := notLat_of_not_dvd N τ hv'
   have hzim : (om τ v' / N).im = (v' 0 : ℝ) / N * τ.im := by
     simp only [om]
@@ -432,8 +432,8 @@ lemma hasSum_Fterm_row {z : ℂ} (hz : z.im = 0) (m : ℕ+) :
     HasSum (fun k : ℕ+ => Fterm τ z (m, k))
       (π * Complex.cot (π * (z + ((m : ℕ) : ℂ) * τ)) +
         π * Complex.cot (π * (z - ((m : ℕ) : ℂ) * τ))) := by
-  have hτ : 0 < τ.im := τ.2
-  have hmpos : (0 : ℝ) < ((m : ℕ) : ℝ) := by exact_mod_cast m.2
+  have hτ : 0 < τ.im := τ.coe_im_pos
+  have hmpos : (0 : ℝ) < ((m : ℕ) : ℝ) := by exact_mod_cast m.property
   have hw1 : 0 < (z + ((m : ℕ) : ℂ) * τ).im := by
     simp only [add_im, hz, mul_im, natCast_re, coe_im, natCast_im, coe_re, zero_mul, add_zero,
       zero_add, Nat.cast_pos, PNat.pos, mul_pos_iff_of_pos_left]; positivity
@@ -457,13 +457,13 @@ lemma hasSum_Fterm_row {z : ℂ} (hz : z.im = 0) (m : ℕ+) :
   refine h3.congr_fun fun k => ?_
   have e1 : cexp (2 * π * I * (z + ((m : ℕ) : ℂ) * τ)) ^ (k : ℕ) =
       cexp (2 * π * I * ((k : ℕ) : ℂ) * z) * cexp (2 * π * I * τ) ^ ((m : ℕ) * (k : ℕ)) := by
-    rw [← Complex.exp_nat_mul, ← Complex.exp_nat_mul, ← Complex.exp_add]
+    rw [← Complex.exp_natCast_mul, ← Complex.exp_natCast_mul, ← Complex.exp_add]
     congr 1
     push_cast
     ring
   have e2 : cexp (2 * π * I * (((m : ℕ) : ℂ) * τ - z)) ^ (k : ℕ) =
       cexp (-(2 * π * I * ((k : ℕ) : ℂ) * z)) * cexp (2 * π * I * τ) ^ ((m : ℕ) * (k : ℕ)) := by
-    rw [← Complex.exp_nat_mul, ← Complex.exp_nat_mul, ← Complex.exp_add]
+    rw [← Complex.exp_natCast_mul, ← Complex.exp_natCast_mul, ← Complex.exp_add]
     congr 1
     push_cast
     ring
@@ -501,9 +501,9 @@ lemma tsum_regroup {z : ℂ} (hz : z.im = 0) :
       (cexp (2 * π * I * k * z) - cexp (-(2 * π * I * k * z))) * cexp (2 * π * I * τ) ^ (n : ℕ)),
     ← Finset.sum_attach ((n : ℕ)).divisorsAntidiagonal]
   refine Finset.sum_congr rfl fun x _ => ?_
-  have hx : x.1.1 * x.1.2 = n := (Nat.mem_divisorsAntidiagonal.mp x.2).1
-  have e1 : ((sigmaAntidiagonalEquivProd ⟨n, x⟩).1 : ℕ) = x.1.1 := rfl
-  have e2 : ((sigmaAntidiagonalEquivProd ⟨n, x⟩).2 : ℕ) = x.1.2 := rfl
+  have hx : x.val.1 * x.val.2 = n := (Nat.mem_divisorsAntidiagonal.mp x.property).1
+  have e1 : ((sigmaAntidiagonalEquivProd ⟨n, x⟩).1 : ℕ) = x.val.1 := rfl
+  have e2 : ((sigmaAntidiagonalEquivProd ⟨n, x⟩).2 : ℕ) = x.val.2 := rfl
   rw [← hF]
   simp only [Fterm]
   rw [e1, e2, hx]
@@ -520,9 +520,9 @@ lemma summable_regroup {z : ℂ} (hz : z.im = 0) :
       (cexp (2 * π * I * k * z) - cexp (-(2 * π * I * k * z))) * cexp (2 * π * I * τ) ^ (n : ℕ)),
     ← Finset.sum_attach ((n : ℕ)).divisorsAntidiagonal]
   refine Finset.sum_congr rfl fun x _ => ?_
-  have hx : x.1.1 * x.1.2 = n := (Nat.mem_divisorsAntidiagonal.mp x.2).1
-  have e1 : ((sigmaAntidiagonalEquivProd ⟨n, x⟩).1 : ℕ) = x.1.1 := rfl
-  have e2 : ((sigmaAntidiagonalEquivProd ⟨n, x⟩).2 : ℕ) = x.1.2 := rfl
+  have hx : x.val.1 * x.val.2 = n := (Nat.mem_divisorsAntidiagonal.mp x.property).1
+  have e1 : ((sigmaAntidiagonalEquivProd ⟨n, x⟩).1 : ℕ) = x.val.1 := rfl
+  have e2 : ((sigmaAntidiagonalEquivProd ⟨n, x⟩).2 : ℕ) = x.val.2 := rfl
   rw [← hF]
   simp only [Fterm]
   rw [e1, e2, hx]

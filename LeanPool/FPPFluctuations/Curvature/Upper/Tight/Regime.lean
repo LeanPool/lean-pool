@@ -63,8 +63,8 @@ theorem upper_tight_regime (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hd : Tendsto (fun j => envelopeB μ ρ (A j * x j) (n j) ((y j : ℝ) / n j) /
       upperWidth μ ρ (A j * x j) (n j) ((y j : ℝ) / n j)) atTop (𝓝 d))
     (hσ : (σ = 0 ∧ (0 < d ∨ ∀ j, |upperSecant μ ρ (A j * x j) (n j) ((y j : ℝ) / n j)| ≤
-        7 / 8 * μ.1 (pt2 0 1))) ∨
-      (d = 0 ∧ ∀ j, 7 / 8 * μ.1 (pt2 0 1) <
+        7 / 8 * μ.val (pt2 0 1))) ∨
+      (d = 0 ∧ ∀ j, 7 / 8 * μ.val (pt2 0 1) <
         |upperSecant μ ρ (A j * x j) (n j) ((y j : ℝ) / n j)| ∧
         (σ : ℝ) = SignType.sign ((y j : ℝ) / n j)))
     (N : ℕ → ℕ) (h : ℝ) (hh : 0 < h)
@@ -82,7 +82,7 @@ theorem upper_tight_regime (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       ∀ᶠ j in atTop, 1 ≤ Z j ∧ |t j| ≤ 1 ∧ 1 ≤ Λ j ∧ Λ j ≤ 2 ∧
         0 < Q j ∧ 0 < W j ∧ 2 ≤ N j ∧ (N j : ℝ) / (Λ j * n j) ≤ H ∧
         Z j ^ 2 * w j ≤ Q j ^ 2 ∧ cq * Q j ≤ w j ∧ w j ≤ Cw * n j ∧
-        |p j| + Q j / w j ≤ μ.1 (pt2 0 1) ∧
+        |p j| + Q j / w j ≤ μ.val (pt2 0 1) ∧
         UpperTailProfile P μ ρ 1 (x j) (fun s => Z j * max 1 (((s : ℝ) / n j) ^ ((1 - ρ) / 4))) ∧
         ∫⁻ ω, upperLocalShortfall μ σ (n j) (t j) (Q j) (w j) (p j) c (1 / 4) H 0 ω ∂P ≤
           ENNReal.ofReal B := by

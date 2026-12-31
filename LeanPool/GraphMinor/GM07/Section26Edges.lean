@@ -150,9 +150,9 @@ theorem Net.exists_chord (N : Net S) {a b : N.D} (ha : a ∈ bd N.D) (hb : b ∈
       exact e.injective hwz ▸ hw
     · intro hz
       exact h ▸ mem_image_of_mem e hz
-  have hmem : ∀ {c : N.D}, c ∈ bd N.D → (e.symm c).1 ∈ discBd B := fun {c} hc =>
+  have hmem : ∀ {c : N.D}, c ∈ bd N.D → (e.symm c).val ∈ discBd B := fun {c} hc =>
     hbdB ▸ ⟨e.symm c, (he _).mp (by rwa [e.apply_symm_apply]), rfl⟩
-  have hne : (e.symm a).1 ≠ (e.symm b).1 := fun h => hab (e.symm.injective (Subtype.ext h))
+  have hne : (e.symm a).val ≠ (e.symm b).val := fun h => hab (e.symm.injective (Subtype.ext h))
   obtain ⟨F₀, hF₀, hsub, hcap⟩ := Surface.exists_chord (Δ := B) isClosedDisc_closedBall.1 (hmem ha)
     (hmem hb) hne
   obtain ⟨k, hk, hkr, hk0, hk1⟩ := hF₀.exists_arc

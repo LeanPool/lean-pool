@@ -142,7 +142,7 @@ theorem sourceCoeff_one_independent_continuous (edge : ConstituentEdges D h) (η
   rw [funext (sourceCoeff_one_independent edge η t f hf hfast hslow X)]
   apply continuous_finsetSum
   intro d _
-  by_cases hd : d.1 = 2
+  by_cases hd : d.val = 2
   · simp only [ite_eq_left hd]
     apply continuous_finsetSum
     intro q _
@@ -542,7 +542,7 @@ theorem profileCellResponse_rhs_series_time_integral
         unitProfileFourierCoeff (f s) n) x := by
   let R := fun n s => (-(‖profileFourierFrequency n‖ ^ 2) * g s) •
     profileModeResponse g f a s n + unitProfileFourierCoeff (f s) n
-  let T := fun n s => fourier n (x : AddCircle (1 : ℝ)) * R n s
+  let T := fun n s => AddCircle.fourier n (x : AddCircle (1 : ℝ)) * R n s
   let W := profileJetMajorant (M * (C₂ / κ) + C₂) C₀
   have hW : Summable W := profileJetMajorant_summable _ _
   have hfm' : ∀ s ∈ uIcc a b, ∀ y ∈ Icc (0 : ℝ) 1, ‖f s y‖ ≤ C₀ := by
@@ -551,7 +551,7 @@ theorem profileCellResponse_rhs_series_time_integral
     ((profileModeResponse_rhs_memLp_top g f a b hab M hM hgm hgb hfm C₀ hfm'
       n).aestronglyMeasurable).const_mul _
   have hb (n : ℤ) (s : ℝ) (hs : s ∈ Icc a b) : ‖T n s‖ ≤ W n := by
-    simp only [T, norm_mul, fourier_apply, Circle.norm_coe, one_mul]
+    simp only [T, norm_mul, AddCircle.fourier_apply, Circle.norm_coe, one_mul]
     exact profileModeResponse_uniform_rhs_bound g f a b κ M C₂ C₀ hκ hi hg
       (fun s _ => hgb s) hC₂ hC₀ hf hp hj hz n s hs
   have hLp := boundedTimeSeries_memLp (p := ⊤) T W hW a b hm hb
@@ -564,7 +564,8 @@ theorem profileCellResponse_rhs_series_time_integral
   symm
   change (∫ s in a..t, ∑' n, T n s) = _
   rw [boundedTimeSeries_intervalIntegral_tsum T W hW a b hm hb a t ⟨le_rfl, hab⟩ ht ht.1]
-  change (∑' n, ∫ s in a..t, T n s) = ∑' n, fourier n (x : AddCircle (1 : ℝ)) * profileModeResponse
+  change (∑' n, ∫ s in a..t, T n s) = ∑'
+    n, AddCircle.fourier n (x : AddCircle (1 : ℝ)) * profileModeResponse
     g f a t n
   apply tsum_congr
   intro n
@@ -610,7 +611,7 @@ theorem AmbientLiftCoefficientData.applied_fast_word_measurable
   apply orderedDerivative_parameter_measurable _ q
     (fun y => data.applied_measurable m hm α v u ξ X y) _ s hs β z
   intro t
-  exact ((data.box m hm α v u _ (Set.projIcc a b hab t).2).clm_comp
+  exact ((data.box m hm α v u _ (Set.projIcc a b hab t).property).clm_comp
     (ContinuousLinearMap.apply ℝ (h v) ξ)).1 X
 
 end AVRegularity.CycleComparison.Lift
@@ -681,7 +682,7 @@ theorem AmbientLiftCoefficientData.liftApply_clamped_measurable
     measurable_of_all_real_duals _ (fun l => data.measurable m hmn α v u l X z)
   have hword := orderedDerivative_parameter_measurable
     (fun t => g (Set.projIcc a b hab t)) n hgm
-    (fun t => hg _ (Set.projIcc a b hab t).2) m hmn α X
+    (fun t => hg _ (Set.projIcc a b hab t).property) m hmn α X
   have heval : Continuous (fun pair : (h u →L[ℝ] h v) × h u => pair.1 pair.2) :=
     continuous_fst.clm_apply continuous_snd
   exact heval.measurable.comp (hcm.prodMk ((measurable_pi_apply u).comp hword))

@@ -123,12 +123,12 @@ theorem mem_weakConvexHull_iff_exists_projection {F : ConvexFlag}
   have hT : T.Finite := by
     let U : Set F.Point := S ∩ {s | s.base ≤ q.base}
     have hU : U.Finite := hS.inter_of_left _
-    let f : U → RealCoord (F.rank q.base) := fun s ↦ s.1.coord s.2.2
+    let f : U → RealCoord (F.rank q.base) := fun s ↦ s.val.coord s.property.2
     have himage : f '' Set.univ = T := by
       ext v
       constructor
       · rintro ⟨s, -, rfl⟩
-        exact ⟨s.1, s.2.1, s.2.2, rfl⟩
+        exact ⟨s.val, s.property.1, s.property.2, rfl⟩
       · rintro ⟨s, hs, hb, rfl⟩
         exact ⟨⟨s, hs, hb⟩, Set.mem_univ _, rfl⟩
     rw [← himage]

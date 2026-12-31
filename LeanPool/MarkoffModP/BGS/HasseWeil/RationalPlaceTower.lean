@@ -40,24 +40,24 @@ finite place of the intermediate field. -/
 def rationalFinitePlaceUnder
     (Q : FiniteExtensionRationalFinitePlace K L) :
     FiniteExtensionRationalFinitePlace K M := by
-  refine ⟨finitePlaceUnder K M L Q.1, ?_⟩
+  refine ⟨finitePlaceUnder K M L Q.val, ?_⟩
   have hmul :=
-    finiteExtensionPlaceDegree_inl_eq_mul_relativeInertiaDeg K M L Q.1
-  rw [Q.2] at hmul
+    finiteExtensionPlaceDegree_inl_eq_mul_relativeInertiaDeg K M L Q.val
+  rw [Q.property] at hmul
   exact Nat.eq_one_of_dvd_one
-    ⟨finitePlaceRelativeInertiaDeg K M L Q.1, hmul⟩
+    ⟨finitePlaceRelativeInertiaDeg K M L Q.val, hmul⟩
 
 /-- A degree-one place above infinity restricts to a degree-one place above
 infinity in the intermediate field. -/
 def rationalInfinityPlaceUnder
     (Q : FiniteExtensionRationalInfinityPlace K L) :
     FiniteExtensionRationalInfinityPlace K M := by
-  refine ⟨infinityPlaceUnder K M L Q.1, ?_⟩
+  refine ⟨infinityPlaceUnder K M L Q.val, ?_⟩
   have hmul :=
-    finiteExtensionPlaceDegree_inr_eq_mul_relativeInertiaDeg K M L Q.1
-  rw [Q.2] at hmul
+    finiteExtensionPlaceDegree_inr_eq_mul_relativeInertiaDeg K M L Q.val
+  rw [Q.property] at hmul
   exact Nat.eq_one_of_dvd_one
-    ⟨infinityPlaceRelativeInertiaDeg K M L Q.1, hmul⟩
+    ⟨infinityPlaceRelativeInertiaDeg K M L Q.val, hmul⟩
 
 /-- Restriction of an exhaustive degree-one place through an intermediate
 function field. -/
@@ -72,13 +72,13 @@ omit [FiniteDimensional (RatFunc K) M] [Algebra.IsSeparable (RatFunc K) M]
 /-- The relative residue degree of a rational finite place is one. -/
 theorem rationalFinitePlace_relativeInertiaDeg_eq_one
     (Q : FiniteExtensionRationalFinitePlace K L) :
-    finitePlaceRelativeInertiaDeg K M L Q.1 = 1 := by
+    finitePlaceRelativeInertiaDeg K M L Q.val = 1 := by
   have hmul :=
-    finiteExtensionPlaceDegree_inl_eq_mul_relativeInertiaDeg K M L Q.1
-  rw [Q.2] at hmul
+    finiteExtensionPlaceDegree_inl_eq_mul_relativeInertiaDeg K M L Q.val
+  rw [Q.property] at hmul
   exact Nat.eq_one_of_dvd_one
     ⟨finiteExtensionPlaceDegree K M
-      (.inl (finitePlaceUnder K M L Q.1)), by
+      (.inl (finitePlaceUnder K M L Q.val)), by
         simpa only [Nat.mul_comm] using hmul⟩
 
 omit [FiniteDimensional (RatFunc K) M] [Algebra.IsSeparable (RatFunc K) M]
@@ -86,13 +86,13 @@ omit [FiniteDimensional (RatFunc K) M] [Algebra.IsSeparable (RatFunc K) M]
 /-- The relative residue degree of a rational place above infinity is one. -/
 theorem rationalInfinityPlace_relativeInertiaDeg_eq_one
     (Q : FiniteExtensionRationalInfinityPlace K L) :
-    infinityPlaceRelativeInertiaDeg K M L Q.1 = 1 := by
+    infinityPlaceRelativeInertiaDeg K M L Q.val = 1 := by
   have hmul :=
-    finiteExtensionPlaceDegree_inr_eq_mul_relativeInertiaDeg K M L Q.1
-  rw [Q.2] at hmul
+    finiteExtensionPlaceDegree_inr_eq_mul_relativeInertiaDeg K M L Q.val
+  rw [Q.property] at hmul
   exact Nat.eq_one_of_dvd_one
     ⟨finiteExtensionPlaceDegree K M
-      (.inr (infinityPlaceUnder K M L Q.1)), by
+      (.inr (infinityPlaceUnder K M L Q.val)), by
         simpa only [Nat.mul_comm] using hmul⟩
 
 end

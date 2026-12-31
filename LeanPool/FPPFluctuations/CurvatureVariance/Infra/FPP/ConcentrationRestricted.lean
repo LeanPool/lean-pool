@@ -116,7 +116,7 @@ theorem minCost_pathFamily_eq_passageTime {u v : Vertex m} {R : ℕ} (h : l1Dist
       minCost (pathFamily u v R) (pathFamily_nonempty h) ω ≤ walkCost ω q := by
     intro q
     set q' : (latticeGraph m).Walk u v := (q.toPath : (latticeGraph m).Walk u v) with hq'
-    have hq'p : q'.IsPath := q.toPath.2
+    have hq'p : q'.IsPath := q.toPath.property
     have hle : (walkCost ω q' : ℝ) ≤ walkCost ω q :=
       NNReal.coe_le_coe.2 (walkCost_toPath_le ω q)
     by_cases hlen : q'.length ≤ R
@@ -179,7 +179,7 @@ theorem measure_minCost_pathFamily_ne_le {F : Measure ℝ≥0} [IsProbabilityMea
     have hj : ∀ j, P (B j) ≤
         ENNReal.ofReal (Real.exp (-(c * (R + 1))) * Real.exp (-c) ^ j) := fun j => by
       refine (hcheap u (R + 1 + j)).trans (ENNReal.ofReal_le_ofReal (le_of_eq ?_))
-      rw [← Real.exp_nat_mul, ← Real.exp_add]
+      rw [← Real.exp_natCast_mul, ← Real.exp_add]
       congr 1
       push_cast
       ring

@@ -69,7 +69,7 @@ private theorem hu (e : C(Circle, ℂ)) (he : Function.Injective e) : Continuous
   have hψc : Continuous ψ := hψc e he
   let u : Set.range e → ℂ := fun k => (ψ k : ℂ)
   change (Continuous u)
-  exact continuous_subtype_val.comp hψc
+  exact continuous_subtypeVal.comp hψc
 private theorem heUC (e : C(Circle, ℂ)) : UniformContinuous e := by
   classical
   exact CompactSpace.uniformContinuous_of_continuous e.continuous
@@ -259,7 +259,7 @@ private theorem hW_N (e : C(Circle, ℂ)) (eps : ℝ) (S : Set ↑(Set.range ⇑
   let N : Set ℂ := {z | 0 < W z}
   dsimp only [ControlledNeighborhoodConstruction.N] at *
   change (Continuous (fun z : N => W (z : ℂ)))
-  exact hW_cont.comp continuous_subtype_val
+  exact hW_cont.comp continuous_subtypeVal
 private noncomputable abbrev a (e : C(Circle, ℂ)) (eps : ℝ) (S : Set ↑(Set.range ⇑e)) (η : ℝ)
     (hSf : S.Finite) : (N e eps S η hSf) → Set.range e → ℝ := by
   classical
@@ -286,7 +286,7 @@ private theorem ha_cont (e : C(Circle, ℂ)) (eps : ℝ) (S : Set ↑(Set.range 
   dsimp only [ControlledNeighborhoodConstruction.N] at *
   change (Continuous (fun z : N => a z c))
   dsimp [a]
-  exact (hw_cont c).comp continuous_subtype_val |>.div hW_N (fun z => ne_of_gt z.property)
+  exact (hw_cont c).comp continuous_subtypeVal |>.div hW_N (fun z => ne_of_gt z.property)
 private noncomputable abbrev v (e : C(Circle, ℂ)) (he : Function.Injective e) (eps : ℝ) (S : Set
     ↑(Set.range ⇑e)) (η : ℝ) (hSf : S.Finite) : (N e eps S η hSf) → ℂ := by
   classical
@@ -717,7 +717,7 @@ private theorem hphi_circle_close (e : C(Circle, ℂ)) (he : Function.Injective 
   dsimp only [ControlledNeighborhoodConstruction.N] at *
   change (dist (phiVal z) (ψ i) < 2 * δ)
   have h := hphi_near z i hi hwi
-  have hIso : Isometry ((↑) : Circle → ℂ) := isometry_subtype_coe
+  have hIso : Isometry ((↑) : Circle → ℂ) := isometry_subtypeVal
   calc
     dist (phiVal z) (ψ i) = dist ((phiVal z : Circle) : ℂ) ((ψ i : Circle) : ℂ) :=
       (hIso.dist_eq (phiVal z) (ψ i)).symm

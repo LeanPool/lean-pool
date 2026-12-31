@@ -73,12 +73,12 @@ theorem contMDiffOn_frameMap
   -- Reassemble the finite columns; the resulting matrix is the original action on every vector.
   have hsum : ContMDiffOn (IG.prod 𝓘(ℝ, EuclideanSpace ℝ (Fin n)))
       𝓘(ℝ, F →L[ℂ] F) ∞
-      (fun p ↦ ∑ j : Fin r, ContinuousLinearMap.smulRightL ℂ F F
+      (fun p ↦ ∑ j : Fin r, ContinuousLinearMap.smulRightL ℂ ℂ ℂ F F
         (PiLp.proj (𝕜 := ℂ) 2 (fun _ : Fin r ↦ ℂ) j)
         (L p (EuclideanSpace.single j 1))) U := by
     apply contMDiffOn_finsetSum
     intro j _
-    exact ((ContinuousLinearMap.smulRightL ℂ F F
+    exact ((ContinuousLinearMap.smulRightL ℂ ℂ ℂ F F
       (PiLp.proj (𝕜 := ℂ) 2 (fun _ : Fin r ↦ ℂ) j)).restrictScalars ℝ).contMDiff
         |>.comp_contMDiffOn (hcol j)
   apply hsum.congr

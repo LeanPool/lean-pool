@@ -55,7 +55,7 @@ theorem weight_eq_wt (k : Fin 4 →₀ ℕ) : Finsupp.weight parabolicWeight k =
   rw [weight_parabolicWeight]
   rfl
 
-theorem polyDeg_eq_wt {N : ℕ} (k : PolyIndex N) : polyDeg N k = (wt ⇑k.1 : ℝ) := by
+theorem polyDeg_eq_wt {N : ℕ} (k : PolyIndex N) : polyDeg N k = (wt ⇑k.val : ℝ) := by
   simp [polyDeg, weight_eq_wt]
 
 theorem wt_add (k l : Fin 4 → ℕ) : wt (k + l) = wt k + wt l := by
@@ -75,18 +75,18 @@ theorem one_le_multiFactorial (k : Fin 4 → ℕ) : 1 ≤ multiFactorial k :=
 
 /-- A sum over the basis `PolyIndex N` is a sum over the multi-indices of weight `< N`. -/
 theorem sum_polyIndex {N : ℕ} (g : (Fin 4 → ℕ) → ℝ) :
-    ∑ k : PolyIndex N, g ⇑k.1 = ∑ a ∈ taylorIdx N N, g a := by
-  have hinj : Function.Injective fun k : PolyIndex N => (⇑k.1 : Fin 4 → ℕ) := fun a b h =>
+    ∑ k : PolyIndex N, g ⇑k.val = ∑ a ∈ taylorIdx N N, g a := by
+  have hinj : Function.Injective fun k : PolyIndex N => (⇑k.val : Fin 4 → ℕ) := fun a b h =>
     Subtype.ext (Finsupp.ext fun i => congrFun h i)
   rw [← Finset.sum_image (f := g) (s := (Finset.univ : Finset (PolyIndex N)))
-    (g := fun k : PolyIndex N => (⇑k.1 : Fin 4 → ℕ)) (fun a _ b _ h => hinj h)]
+    (g := fun k : PolyIndex N => (⇑k.val : Fin 4 → ℕ)) (fun a _ b _ h => hinj h)]
   congr 1
   ext a
   simp only [Finset.mem_image, Finset.mem_univ, true_and, mem_taylorIdx]
   constructor
   · rintro ⟨k, rfl⟩
-    refine ⟨fun i => coord_lt_of_weight_lt k.2 i, ?_⟩
-    have := k.2
+    refine ⟨fun i => coord_lt_of_weight_lt k.property i, ?_⟩
+    have := k.property
     rw [weight_eq_wt] at this
     exact_mod_cast this
   · rintro ⟨ha, hw⟩

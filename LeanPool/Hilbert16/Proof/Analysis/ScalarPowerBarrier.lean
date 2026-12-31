@@ -30,6 +30,79 @@ open scoped ContDiff
 
 namespace Hilbert16
 
+private theorem scalar_power_bounds_on_confined_segment
+    {E : ℝ → ℝ → ℝ} {r R M c s b : ℝ} {z : ℝ → ℝ}
+    (hs : 0 < s) (hb : b ≤ 1) (hrR : r ≤ R) (hM : 0 ≤ M)
+    (hrate : ∀ x ∈ Icc (0 : ℝ) 1, ∀ y ∈ Icc (0 : ℝ) 1, c ≤ r - E x y)
+    (herror : ∀ x ∈ Icc (0 : ℝ) 1, ∀ y ∈ Icc (0 : ℝ) 1, |E x y| ≤ M * x * y)
+    (hz : ContinuousOn z (Icc s b)) (hzs : z s = 1)
+    (hzode : ∀ y ∈ Ioo s b, HasDerivAt z (z y * (-r + E (z y) y) / y) y)
+    (v : ℝ) (hv : v ∈ Icc s b) (hconf : ∀ y ∈ Icc s v, 0 < z y ∧ z y ≤ 1) :
+    ∀ y ∈ Icc s v, (s / y) ^ (R + M) ≤ z y ∧ z y ≤ (s / y) ^ c := by
+  classical
+  have hypos {y : ℝ} (hy : y ∈ Icc s b) : 0 < y := hs.trans_le hy.1
+  have hratio {y : ℝ} (hy : y ∈ Icc s b) : 0 < s / y := div_pos hs (hypos hy)
+  have hsub : Icc s v ⊆ Icc s b := Icc_subset_Icc_right hv.2
+  have hlogz := (hz.mono hsub).log (fun y hy ↦ (hconf y hy).1.ne')
+  have hlogy : ContinuousOn Real.log (Icc s v) :=
+    continuousOn_id.log (fun y hy ↦ (hypos (hsub hy)).ne')
+  have hd (a y : ℝ) (hy : y ∈ Ioo s v) :
+      HasDerivAt (fun t ↦ Real.log (z t) + a * (Real.log t - Real.log s))
+        ((a - r + E (z y) y) / y) y := by
+    have hz0 := (hconf y ⟨hy.1.le, hy.2.le⟩).1.ne'
+    have hy0 := (hs.trans hy.1).ne'
+    convert ((hzode y ⟨hy.1, hy.2.trans_le hv.2⟩).log hz0).add
+      (((Real.hasDerivAt_log hy0).sub_const (Real.log s)).const_mul a) using 1
+    field_simp
+    ring
+  have hsign (y : ℝ) (hy : y ∈ Ioo s v) :
+      0 ≤ (R + M - r + E (z y) y) / y ∧
+        (c - r + E (z y) y) / y ≤ 0 := by
+    have hyb : y ∈ Icc s b := hsub ⟨hy.1.le, hy.2.le⟩
+    have hyunit : y ∈ Icc (0 : ℝ) 1 := ⟨(hypos hyb).le, hyb.2.trans hb⟩
+    have hzunit : z y ∈ Icc (0 : ℝ) 1 :=
+      ⟨(hconf y ⟨hy.1.le, hy.2.le⟩).1.le, (hconf y ⟨hy.1.le, hy.2.le⟩).2⟩
+    have he := (abs_le.mp (herror (z y) hzunit y hyunit)).1
+    have hmul : M * z y * y ≤ M := by
+      calc
+        M * z y * y ≤ M * 1 * y :=
+          mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hzunit.2 hM) hyunit.1
+        _ ≤ M := by nlinarith [hyunit.2]
+    have hr' := hrate (z y) hzunit y hyunit
+    exact ⟨div_nonneg (by linarith) (hypos hyb).le,
+      div_nonpos_of_nonpos_of_nonneg (by linarith) (hypos hyb).le⟩
+  have hmono : MonotoneOn
+      (fun y ↦ Real.log (z y) + (R + M) * (Real.log y - Real.log s)) (Icc s v) := by
+    apply monotoneOn_of_deriv_nonneg (convex_Icc _ _)
+      (hlogz.add ((hlogy.sub continuousOn_const).const_mul _))
+    · intro y hy
+      exact (hd (R + M) y (by simpa using hy)).differentiableAt.differentiableWithinAt
+    · intro y hy
+      change 0 ≤ deriv (fun t ↦ Real.log (z t) +
+        (R + M) * (Real.log t - Real.log s)) y
+      rw [(hd (R + M) y (by simpa using hy)).deriv]
+      exact (hsign y (by simpa using hy)).1
+  have hanti : AntitoneOn
+      (fun y ↦ Real.log (z y) + c * (Real.log y - Real.log s)) (Icc s v) := by
+    apply antitoneOn_of_deriv_nonpos (convex_Icc _ _)
+      (hlogz.add ((hlogy.sub continuousOn_const).const_mul _))
+    · intro y hy
+      exact (hd c y (by simpa using hy)).differentiableAt.differentiableWithinAt
+    · intro y hy
+      change deriv (fun t ↦ Real.log (z t) + c * (Real.log t - Real.log s)) y ≤ 0
+      rw [(hd c y (by simpa using hy)).deriv]
+      exact (hsign y (by simpa using hy)).2
+  intro y hy
+  have hlo := hmono (left_mem_Icc.mpr hv.1) hy hy.1
+  have hup := hanti (left_mem_Icc.mpr hv.1) hy hy.1
+  simp only [hzs, Real.log_one, sub_self, mul_zero, add_zero] at hlo hup
+  have hzpos := (hconf y hy).1
+  rw [Real.rpow_def_of_pos (hratio (hsub hy)),
+    Real.rpow_def_of_pos (hratio (hsub hy)),
+    ← Real.exp_log hzpos, Real.exp_le_exp, Real.exp_le_exp,
+    Real.log_div hs.ne' (hypos (hsub hy)).ne']
+  constructor <;> nlinarith
+
 /-- An existing normalized orbit stays positive and satisfies two-sided power bounds.
 
 Source: `coord/PROOF_ROUTE.md`, Section 2, item 4; the authorized corrected forward passage
@@ -145,69 +218,7 @@ theorem scalarPowerBarrier
     exact (Real.continuous_exp.comp_continuousOn
       ((hd.log (fun y hy ↦ (hratio hy).ne')).mul_const a)).congr
       (fun y hy ↦ Real.rpow_def_of_pos (hratio hy) a)
-  have hbounds (v : ℝ) (hv : v ∈ Icc s b)
-      (hconf : ∀ y ∈ Icc s v, 0 < z y ∧ z y ≤ 1) :
-      ∀ y ∈ Icc s v, (s / y) ^ (R + M) ≤ z y ∧ z y ≤ (s / y) ^ c := by
-    have hsub : Icc s v ⊆ Icc s b := Icc_subset_Icc_right hv.2
-    have hlogz := (hz.mono hsub).log (fun y hy ↦ (hconf y hy).1.ne')
-    have hlogy : ContinuousOn Real.log (Icc s v) :=
-      continuousOn_id.log (fun y hy ↦ (hypos (hsub hy)).ne')
-    have hd (a y : ℝ) (hy : y ∈ Ioo s v) :
-        HasDerivAt (fun t ↦ Real.log (z t) + a * (Real.log t - Real.log s))
-          ((a - r + E (z y) y) / y) y := by
-      have hz0 := (hconf y ⟨hy.1.le, hy.2.le⟩).1.ne'
-      have hy0 := (hs.1.trans hy.1).ne'
-      convert ((hzode y ⟨hy.1, hy.2.trans_le hv.2⟩).log hz0).add
-        (((Real.hasDerivAt_log hy0).sub_const (Real.log s)).const_mul a) using 1
-      field_simp
-      ring
-    have hsign (y : ℝ) (hy : y ∈ Ioo s v) :
-        0 ≤ (R + M - r + E (z y) y) / y ∧
-          (c - r + E (z y) y) / y ≤ 0 := by
-      have hyb : y ∈ Icc s b := hsub ⟨hy.1.le, hy.2.le⟩
-      have hyunit : y ∈ Icc (0 : ℝ) 1 := ⟨(hypos hyb).le, hyb.2.trans hb.2⟩
-      have hzunit : z y ∈ Icc (0 : ℝ) 1 :=
-        ⟨(hconf y ⟨hy.1.le, hy.2.le⟩).1.le, (hconf y ⟨hy.1.le, hy.2.le⟩).2⟩
-      have he := (abs_le.mp (herror (z y) hzunit y hyunit)).1
-      have hmul : M * z y * y ≤ M := by
-        calc
-          M * z y * y ≤ M * 1 * y :=
-            mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hzunit.2 hM) hyunit.1
-          _ ≤ M := by nlinarith [hyunit.2]
-      have hr' := hrate (z y) hzunit y hyunit
-      exact ⟨div_nonneg (by linarith) (hypos hyb).le,
-        div_nonpos_of_nonpos_of_nonneg (by linarith) (hypos hyb).le⟩
-    have hmono : MonotoneOn
-        (fun y ↦ Real.log (z y) + (R + M) * (Real.log y - Real.log s)) (Icc s v) := by
-      apply monotoneOn_of_deriv_nonneg (convex_Icc _ _)
-        (hlogz.add ((hlogy.sub continuousOn_const).const_mul _))
-      · intro y hy
-        exact (hd (R + M) y (by simpa using hy)).differentiableAt.differentiableWithinAt
-      · intro y hy
-        change 0 ≤ deriv (fun t ↦ Real.log (z t) +
-          (R + M) * (Real.log t - Real.log s)) y
-        rw [(hd (R + M) y (by simpa using hy)).deriv]
-        exact (hsign y (by simpa using hy)).1
-    have hanti : AntitoneOn
-        (fun y ↦ Real.log (z y) + c * (Real.log y - Real.log s)) (Icc s v) := by
-      apply antitoneOn_of_deriv_nonpos (convex_Icc _ _)
-        (hlogz.add ((hlogy.sub continuousOn_const).const_mul _))
-      · intro y hy
-        exact (hd c y (by simpa using hy)).differentiableAt.differentiableWithinAt
-      · intro y hy
-        change deriv (fun t ↦ Real.log (z t) + c * (Real.log t - Real.log s)) y ≤ 0
-        rw [(hd c y (by simpa using hy)).deriv]
-        exact (hsign y (by simpa using hy)).2
-    intro y hy
-    have hlo := hmono (left_mem_Icc.mpr hv.1) hy hy.1
-    have hup := hanti (left_mem_Icc.mpr hv.1) hy hy.1
-    simp only [hzs, Real.log_one, sub_self, mul_zero, add_zero] at hlo hup
-    have hzpos := (hconf y hy).1
-    rw [Real.rpow_def_of_pos (hratio (hsub hy)),
-      Real.rpow_def_of_pos (hratio (hsub hy)),
-      ← Real.exp_log hzpos, Real.exp_le_exp, Real.exp_le_exp,
-      Real.log_div hs.1.ne' (hypos (hsub hy)).ne']
-    constructor <;> nlinarith
+  have hbounds := scalar_power_bounds_on_confined_segment hs.1 hb.2 hrR hM hrate herror hz hzs hzode
   rcases eq_or_lt_of_le hb.1 with hsb | hsb
   · subst b
     constructor

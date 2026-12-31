@@ -243,11 +243,11 @@ theorem window_family_uniform (hP4bF : CellForcedHsFamilyStatement.{w})
 
 /-- A sum over a stage set is a sum over the stage subtype. -/
 theorem sum_stageSet_eq_subtype {I : Type*} [Fintype I] (st : I → ℕ) (k : ℕ) (g : I → ℝ) :
-    ∑ i ∈ stageSet st k, g i = ∑ i : {i // st i = k}, g i.1 :=
+    ∑ i ∈ stageSet st k, g i = ∑ i : {i // st i = k}, g i.val :=
   Finset.sum_subtype (stageSet st k) (fun i => by simp [stageSet]) g
 
 theorem sum_stageSet_eq_subtype_complex {I : Type*} [Fintype I] (st : I → ℕ) (k : ℕ)
-    (g : I → ℂ) : ∑ i ∈ stageSet st k, g i = ∑ i : {i // st i = k}, g i.1 :=
+    (g : I → ℂ) : ∑ i ∈ stageSet st k, g i = ∑ i : {i // st i = k}, g i.val :=
   Finset.sum_subtype (stageSet st k) (fun i => by simp [stageSet]) g
 
 section Frame
@@ -370,24 +370,24 @@ theorem fullField_frame_family {K : ScalarConstants} {g₁ : ℝ}
       (Js / Real.sqrt F.η) F.G F.piece.hGm F.piece.hv V hb θ ht₀.2 ht₀' hL0
       (sqrt_vecDot_le_of_freqCube hθ) (fun t _ => F.piece.hvs t)
       (fun l r hl _ x => hjet l r (by have := hSt k hk; omega) x)
-      (J := {i : B1WIndex ι h Nw m Ks // b1wSt i = k}) (fun i => b1wPosLadder Kf d i.1)
-      (fun i => hJt i.1)
-      (fun i t => cellScalarCLM (b1wScale F.π F.ϖ F.ηg F.letters i.1) (cellRawTrace (Dθ i.1) t))
-      _ _ _ (fun i => (hW i.1).mono (Icc_subset_Icc (hTa.trans ht₀.1) le_rfl)) M' hM'
+      (J := {i : B1WIndex ι h Nw m Ks // b1wSt i = k}) (fun i => b1wPosLadder Kf d i.val)
+      (fun i => hJt i.val)
+      (fun i t => cellScalarCLM (b1wScale F.π F.ϖ F.ηg F.letters i.val) (cellRawTrace (Dθ i.val) t))
+      _ _ _ (fun i => (hW i.val).mono (Icc_subset_Icc (hTa.trans ht₀.1) le_rfl)) M' hM'
       (fun ψ => by
         have hn := hneg' (fun i => if hi : b1wSt i = k then ψ ⟨i, hi⟩ else 0)
         rw [sum_stageSet_eq_subtype_complex, sum_stageSet_eq_subtype] at hn
         have hψ : ∀ x : {i : B1WIndex ι h Nw m Ks // b1wSt i = k},
-            (if hi : b1wSt x.1 = k then ψ ⟨x.1, hi⟩ else 0) = ψ x := fun x => by
+            (if hi : b1wSt x.val = k then ψ ⟨x.val, hi⟩ else 0) = ψ x := fun x => by
           split_ifs with hi
           · rfl
-          · exact absurd x.2 hi
+          · exact absurd x.property hi
         simp only [hψ] at hn
         exact hn)
-      (fun i t => σ t i.1) f hf
+      (fun i t => σ t i.val) f hf
       (by
         filter_upwards [hσ] with r hr
-        refine ⟨?_, fun i z => hr.2 i.1 (Finset.mem_filter.2 ⟨Finset.mem_univ _, i.2⟩) z⟩
+        refine ⟨?_, fun i z => hr.2 i.val (Finset.mem_filter.2 ⟨Finset.mem_univ _, i.property⟩) z⟩
         rw [← sum_stageSet_eq_subtype b1wSt k (fun i => ‖σ r i‖ ^ 2)]
         exact hr.1)
       τ hτ0 t ht htτ
@@ -397,10 +397,10 @@ theorem fullField_frame_family {K : ScalarConstants} {g₁ : ℝ}
       exact hX' ⟨i, hik⟩
     · rw [sum_stageSet_eq_subtype]
       have hX'' : ∀ x : {i : B1WIndex ι h Nw m Ks // b1wSt i = k},
-          (if hi : b1wSt x.1 = k then X' ⟨x.1, hi⟩ else 0) = X' x := fun x => by
+          (if hi : b1wSt x.val = k then X' ⟨x.val, hi⟩ else 0) = X' x := fun x => by
         split_ifs with hi
         · rfl
-        · exact absurd x.2 hi
+        · exact absurd x.property hi
       simp only [hX'']
       refine hX'n.trans ?_
       have hpow := inv_rpow_neg_half_le M (x := Jt + b1wLadderAt Nw s₀ d Ks k) (E := Jt + St)

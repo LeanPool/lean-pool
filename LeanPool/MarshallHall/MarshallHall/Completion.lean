@@ -98,7 +98,7 @@ instance flatGeodesicArborescence {V : Type u} [Quiver V]
   · intro b
     rcases hp : shortestPath r b with (_ | ⟨p, e⟩)
     · exact Or.inl rfl
-    · exact Or.inr ⟨_, ⟨e.1, ⟨e.2, p, hp⟩⟩⟩
+    · exact Or.inr ⟨_, ⟨e.val, ⟨e.property, p, hp⟩⟩⟩
 
 /-- Every action state of every tail of the word maps to a coset in the chosen core. -/
 def coreCondition {H : Subgroup (FreeGroup α)}
@@ -134,14 +134,14 @@ theorem goodCore_path
     (A : Set (LeftCosetQuotient H)) (base : A)
     [MulAction (FreeGroup α) A]
     (word_action : ∀ (w : List (α × Bool)), coreCondition A w →
-      ((FreeGroup.mk w : FreeGroup α) • base : A).1 =
+      ((FreeGroup.mk w : FreeGroup α) • base : A).val =
         (Quotient.mk'' (wordValue w) : LeftCosetQuotient H))
     (w : List (α × Bool)) (hw : coreCondition A w) :
     let O : Set A := MulAction.orbit (FreeGroup α) base
     let baseO : O := ⟨base, MulAction.mem_orbit_self base⟩
     let V := ActionCategory (FreeGroup α) O
     letI : IsFreeGroupoid V := freeActionGroupoidIsFree α O
-    let P := goodSymmetricSubquiver H (fun z : O => (z.1 : A).1)
+    let P := goodSymmetricSubquiver H (fun z : O => (z.val : A).val)
     let r : P := ActionCategory.objEquiv (FreeGroup α) O baseO
     ∃ p : @Path (WideSubquiver.toType
         (Symmetrify (IsFreeGroupoid.Generators V)) P) P.quiver r
@@ -155,7 +155,7 @@ theorem goodCore_path
   let baseO : O := ⟨base, MulAction.mem_orbit_self base⟩
   let V := ActionCategory (FreeGroup α) O
   let : IsFreeGroupoid V := freeActionGroupoidIsFree α O
-  let P := goodSymmetricSubquiver H (fun z : O => (z.1 : A).1)
+  let P := goodSymmetricSubquiver H (fun z : O => (z.val : A).val)
   let r : P := ActionCategory.objEquiv (FreeGroup α) O baseO
   have corePath : ∀ (w : List (α × Bool)), coreCondition A w →
       ∃ p : @Path (WideSubquiver.toType
@@ -203,14 +203,14 @@ theorem goodCore_path
                     _ = (FreeGroup.of a)⁻¹ * FreeGroup.mk w := by
                       simp [signedLetter, wordValue_eq_freeGroup_mk]]
                 simp [smul_smul]⟩
-            have hsO : (sourceO.1 : A).1 =
+            have hsO : (sourceO.val : A).val =
                 (Quotient.mk'' (wordValue w) : LeftCosetQuotient H) := by
-              change ((FreeGroup.mk w : FreeGroup α) • base : A).1 = _
+              change ((FreeGroup.mk w : FreeGroup α) • base : A).val = _
               exact hs
-            have htO : (targetO.1 : A).1 =
+            have htO : (targetO.val : A).val =
                 (Quotient.mk'' (wordValue ((a, false) :: w)) :
                   LeftCosetQuotient H) := by
-              change ((FreeGroup.mk ((a, false) :: w) : FreeGroup α) • base : A).1 = _
+              change ((FreeGroup.mk ((a, false) :: w) : FreeGroup α) • base : A).val = _
               exact ht
             have heP :
                 (Sum.inr e :
@@ -220,9 +220,9 @@ theorem goodCore_path
                     ActionCategory.objEquiv (FreeGroup α) O sourceO)) ∈
                 P (ActionCategory.objEquiv (FreeGroup α) O sourceO)
                   (ActionCategory.objEquiv (FreeGroup α) O targetO) := by
-              change goodGeneratorEdge H (fun z : O => (z.1 : A).1) e
-              change leftMulEquiv H (FreeGroup.of a) (targetO.1 : A).1 =
-                (sourceO.1 : A).1
+              change goodGeneratorEdge H (fun z : O => (z.val : A).val) e
+              change leftMulEquiv H (FreeGroup.of a) (targetO.val : A).val =
+                (sourceO.val : A).val
               rw [htO, hsO, leftMulEquiv_mk]
               simp [wordValue, signedLetter]
             obtain ⟨hp, hhp⟩ := ih htail
@@ -269,14 +269,14 @@ theorem goodCore_path
                     _ = FreeGroup.of a * FreeGroup.mk w := by
                       simp [signedLetter, wordValue_eq_freeGroup_mk]]
                 simp [smul_smul]⟩
-            have hsO : (sourceO.1 : A).1 =
+            have hsO : (sourceO.val : A).val =
                 (Quotient.mk'' (wordValue w) : LeftCosetQuotient H) := by
-              change ((FreeGroup.mk w : FreeGroup α) • base : A).1 = _
+              change ((FreeGroup.mk w : FreeGroup α) • base : A).val = _
               exact hs
-            have htO : (targetO.1 : A).1 =
+            have htO : (targetO.val : A).val =
                 (Quotient.mk'' (wordValue ((a, true) :: w)) :
                   LeftCosetQuotient H) := by
-              change ((FreeGroup.mk ((a, true) :: w) : FreeGroup α) • base : A).1 = _
+              change ((FreeGroup.mk ((a, true) :: w) : FreeGroup α) • base : A).val = _
               exact ht
             have heP :
                 (Sum.inl e :
@@ -286,9 +286,9 @@ theorem goodCore_path
                     ActionCategory.objEquiv (FreeGroup α) O sourceO)) ∈
                 P (ActionCategory.objEquiv (FreeGroup α) O sourceO)
                   (ActionCategory.objEquiv (FreeGroup α) O targetO) := by
-              change goodGeneratorEdge H (fun z : O => (z.1 : A).1) e
-              change leftMulEquiv H (FreeGroup.of a) (sourceO.1 : A).1 =
-                (targetO.1 : A).1
+              change goodGeneratorEdge H (fun z : O => (z.val : A).val) e
+              change leftMulEquiv H (FreeGroup.of a) (sourceO.val : A).val =
+                (targetO.val : A).val
               rw [hsO, htO, leftMulEquiv_mk]
               simp [wordValue, signedLetter]
             obtain ⟨hp, hhp⟩ := ih htail
@@ -312,17 +312,17 @@ theorem goodCore_rootedConnected
     (A : Set (LeftCosetQuotient H)) (base : A)
     [MulAction (FreeGroup α) A]
     (word_action : ∀ (w : List (α × Bool)), coreCondition A w →
-      ((FreeGroup.mk w : FreeGroup α) • base : A).1 =
+      ((FreeGroup.mk w : FreeGroup α) • base : A).val =
         (Quotient.mk'' (wordValue w) : LeftCosetQuotient H))
     (reach : ∀ z : MulAction.orbit (FreeGroup α) base, ∃ w,
       coreCondition A w ∧
         (Quotient.mk'' (wordValue w) : LeftCosetQuotient H) =
-          (z.1 : A).1) :
+          (z.val : A).val) :
     let O : Set A := MulAction.orbit (FreeGroup α) base
     let baseO : O := ⟨base, MulAction.mem_orbit_self base⟩
     let V := ActionCategory (FreeGroup α) O
     letI : IsFreeGroupoid V := freeActionGroupoidIsFree α O
-    let P := goodSymmetricSubquiver H (fun z : O => (z.1 : A).1)
+    let P := goodSymmetricSubquiver H (fun z : O => (z.val : A).val)
     let r : P := ActionCategory.objEquiv (FreeGroup α) O baseO
     @RootedConnected
       (WideSubquiver.toType
@@ -332,15 +332,15 @@ theorem goodCore_rootedConnected
   let baseO : O := ⟨base, MulAction.mem_orbit_self base⟩
   let V := ActionCategory (FreeGroup α) O
   let : IsFreeGroupoid V := freeActionGroupoidIsFree α O
-  let P := goodSymmetricSubquiver H (fun z : O => (z.1 : A).1)
+  let P := goodSymmetricSubquiver H (fun z : O => (z.val : A).val)
   let r : P := ActionCategory.objEquiv (FreeGroup α) O baseO
   constructor
   intro b
   obtain ⟨w, hw, hwz⟩ := reach b.back
   obtain ⟨hp, _⟩ := goodCore_path H A base word_action w hw
-  have hval : ((FreeGroup.mk w : FreeGroup α) • baseO : O).1.1 =
-      b.back.1.1 := by
-    change ((FreeGroup.mk w : FreeGroup α) • base : A).1 = _
+  have hval : ((FreeGroup.mk w : FreeGroup α) • baseO : O).val.val =
+      b.back.val.val := by
+    change ((FreeGroup.mk w : FreeGroup α) • base : A).val = _
     exact (word_action w hw).trans hwz
   have hO : ((FreeGroup.mk w : FreeGroup α) • baseO : O) = b.back := by
     apply Subtype.ext

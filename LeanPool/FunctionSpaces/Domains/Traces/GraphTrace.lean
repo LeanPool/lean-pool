@@ -267,9 +267,10 @@ theorem eLpNorm_traceFun_le {p : ℝ≥0∞} (hp1 : 1 ≤ p) (hp : p ≠ ∞) (L
 theorem memLp_traceFun {p : ℝ≥0∞} (hp1 : 1 ≤ p) (hp : p ≠ ∞) (L j : ℕ) {h : V → ℂ}
     (hh : MemLp h p volume) : MemLp (Ω.traceFun b L j h) p (volume : Measure Ω.hyperplane) := by
   obtain ⟨K, hK, hle⟩ := Ω.eLpNorm_traceFun_le b hp1 hp L
-  exact memLp_iff.2 ((hle j hh).trans_lt
+  refine (memLp_iff_eLpNorm_of_pos (zero_lt_one.trans_le hp1)).2 ?_
+  exact (hle j hh).trans_lt
     (ENNReal.mul_lt_top (ENNReal.mul_lt_top hK.lt_top (ENNReal.dyadicWeight_lt_top _ _))
-      hh.eLpNorm_lt_top))
+      hh.eLpNorm_lt_top)
 
 end Terms
 

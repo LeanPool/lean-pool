@@ -37,18 +37,18 @@ theorem frozen_ansatz_diffusion_flux_decomposition_odd_support
     (diffusionMatrix I hΦ m κ t y).mulVec
         (spaceGrad (I.ansatz hΦ m κ T t) y) =
       (∑ q ∈ (AVenhance.Infra.Section3.xiMK_odd_support_finite I hm t).toFinset,
-        I.xiMK m q.1 t •
-          (correctorFlux I hΦ m κ q.1 t y).mulVec
-            (G I hΦ m T (lIdx β I.Λ m q.1) t y)) +
+        I.xiMK m q.val t •
+          (correctorFlux I hΦ m κ q.val t y).mulVec
+            (G I hΦ m T (lIdx β I.Λ m q.val) t y)) +
       (diffusionMatrix I hΦ m κ t y).mulVec
         (spaceGrad (T t) y -
           ∑ q ∈ (AVenhance.Infra.Section3.xiMK_odd_support_finite I hm t).toFinset,
-            I.xiMK m q.1 t •
-              G I hΦ m T (lIdx β I.Λ m q.1) t y) +
+            I.xiMK m q.val t •
+              G I hΦ m T (lIdx β I.Λ m q.val) t y) +
       (∑ q ∈ (AVenhance.Infra.Section3.xiMK_odd_support_finite I hm t).toFinset,
-        I.xiMK m q.1 t •
+        I.xiMK m q.val t •
           (diffusionMatrix I hΦ m κ t y).mulVec
-            (chiGradG I hΦ m κ T q.1 t y)) +
+            (chiGradG I hΦ m κ T q.val t y)) +
       (diffusionMatrix I hΦ m κ t y).mulVec
         (spaceGrad (I.Hm hΦ m κ T t) y) := by
   have hbase := frozen_ansatz_diffusion_flux_decomposition I hΦ m hm κ T t

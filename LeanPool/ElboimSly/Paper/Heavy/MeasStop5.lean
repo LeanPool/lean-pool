@@ -112,18 +112,18 @@ theorem heavyTauV_le_iff (hw : IsCyclicPath w) (j : ℕ) (V : (Fin d → ℤ) �
   constructor
   · intro h
     have heq : heavyTauV w j V c = ⨅ p : {ι : Fin d → ℤ | 0 < entranceTime w (heavyBlock j ι) ∧
-        entranceTime w (heavyBlock j ι) < ⊤ ∧ V ι ≤ c}, entranceTime w (heavyBlock j p.1) :=
+        entranceTime w (heavyBlock j ι) < ⊤ ∧ V ι ≤ c}, entranceTime w (heavyBlock j p.val) :=
       iInf_subtype'
     have hfin : ⨅ p : {ι : Fin d → ℤ | 0 < entranceTime w (heavyBlock j ι) ∧
         entranceTime w (heavyBlock j ι) < ⊤ ∧ V ι ≤ c},
-        entranceTime w (heavyBlock j p.1) < ⊤ := by
+        entranceTime w (heavyBlock j p.val) < ⊤ := by
       rw [← heq]; exact h.trans_lt ENNReal.ofReal_lt_top
     obtain ⟨p, hp⟩ := iInf_attained_of_finite_sublevel
       (fun p : {ι : Fin d → ℤ | 0 < entranceTime w (heavyBlock j ι) ∧
-        entranceTime w (heavyBlock j ι) < ⊤ ∧ V ι ≤ c} => entranceTime w (heavyBlock j p.1))
+        entranceTime w (heavyBlock j ι) < ⊤ ∧ V ι ≤ c} => entranceTime w (heavyBlock j p.val))
       (fun T' hT' => (entrance_sublevel_finite hw j hT').preimage Subtype.val_injective.injOn)
       hfin
-    refine ⟨p.1, p.2.1, ?_, p.2.2.2⟩
+    refine ⟨p.val, p.property.1, ?_, p.property.2.2⟩
     rw [hp]
     rw [← heq]; exact h
   · rintro ⟨ι, h0, hι, hV⟩

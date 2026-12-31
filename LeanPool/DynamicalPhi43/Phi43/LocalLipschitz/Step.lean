@@ -44,9 +44,22 @@ open RegularityStructures.Potential RegularityStructures.Phi43.Potential
   RegularityStructures.Phi43.LiftBounds RegularityStructures.Inhomogeneity
   RegularityStructures.Phi43.Composition RegularityStructures.Phi43.Restart
 
-/-- **The local Lipschitz step at a restart `s > 0`**, for given enlarged models. -/
-theorem lipschitz_step_of_restartModels (κ : Kappa) (η : NegExponent) (hη₁ : -2 / 3 < (η : ℝ))
-    (hκη : κ.1 < -1 / 2 - η) (N : ℕ) (hN : 3 ≤ N) {L B T s δ : ℝ} (hL : 1 ≤ L) (hB : 1 ≤ B)
+private theorem step_compK'_nonneg (κ : Kappa) (η : NegExponent) (hη₁ : -2 / 3 < (η : ℝ))
+    (hκη : κ.val < -1 / 2 - η) (N : ℕ) (hN : 3 ≤ N) {L B : ℝ}
+    (hL : 0 ≤ stepL N κ L B) (hB : 0 ≤ stepB B) :
+    0 ≤ compK' κ η hη₁ hκη N hN (forcingGc N κ) (stepL N κ L B) (stepB B) :=
+    (diffConst_nonneg κ η (forcingGc_nonneg N κ) (C₀d := fpCd κ η hη₁ hκη N hN)
+      (c := rqC κ N hN) (cd := rqCd κ N hN)
+      (Classical.choose_spec
+        (phi43FixedPointF_window_nearOne_diff κ hη₁ hκη hN (kernelPair_ann N))).1
+      hL hB).trans
+      (le_max_left _ _)
+
+section RestartModels
+
+variable
+    (κ : Kappa) (η : NegExponent) (hη₁ : -2 / 3 < (η : ℝ))
+    (hκη : κ.val < -1 / 2 - η) (N : ℕ) (hN : 3 ≤ N) {L B T s δ : ℝ} (hL : 1 ≤ L) (hB : 1 ≤ B)
     (hs : 0 < s) (hsT : s ≤ T) (hδ : 0 ≤ δ)
     {noise₁ noise₂ : CanonicalNoise} {Cg₁ Cg₂ : ℝ} {q₁ q₂ : ℕ}
     {hg₁ : ∀ k : ℕ, k ≤ 4 → ∀ z : ParabolicSpace,
@@ -83,13 +96,18 @@ theorem lipschitz_step_of_restartModels (κ : Kappa) (η : NegExponent) (hη₁ 
     (hu : IsClassicalSolution (3 * C₁ C - 9 * C₂ C) f u₀ u)
     (hv : IsClassicalSolution (3 * C₁ C' - 9 * C₂ C') g u₀ v)
     (huL : holderBesovENorm η (u s) ≤ ENNReal.ofReal L)
-    (hvL : holderBesovENorm η (v s) ≤ ENNReal.ofReal L) :
+    (hvL : holderBesovENorm η (v s) ≤ ENNReal.ofReal L)
+
+include hL hB hs hsT hδ hZ hZ' hfz hgz hgf hgg hψ hψ' hsize hsize' hdist
+    hC₁ hC₂ hreal₁ hreal₂ hgr₁ hgr₂ hJ₁ hJ₂ hu hv huL hvL in
+/-- **The local Lipschitz step at a restart `s > 0`**, for given enlarged models. -/
+theorem lipschitz_step_of_restartModels :
     ∀ t ∈ Ioc 0 (stepTime κ η hη₁ hκη N hN L B),
       holderBesovENorm η (u (s + t) - v (s + t)) ≤
         ENNReal.ofReal (stepK κ η hη₁ hκη N hN L B) *
           (holderBesovENorm η (u s - v s) + ENNReal.ofReal δ) := by
   intro t ht
-  have hη0 : (η : ℝ) ≤ 0 := η.2.le
+  have hη0 : (η : ℝ) ≤ 0 := η.property.le
   have hB0 : 0 ≤ B := by linarith
   have hB'1 : 1 ≤ stepB B := hB.trans (le_stepB B)
   have hL'1 : 1 ≤ stepL N κ L B := hL.trans (le_stepL N κ hB0)
@@ -110,9 +128,9 @@ theorem lipschitz_step_of_restartModels (κ : Kappa) (η : NegExponent) (hη₁ 
   have e := gamma_add_alpha_add_alpha κ
   rw [e] at hPi₁ hGam₁ hPi₂ hGam₂ hdPi hdGam
   have hgrK₁ : ∃ (C₀ C₀' : ℝ) (ρP ρG : ParabolicSpace → ℝ) (p q : ℝ),
-      M₁.GrowthModel κ.1 C₀ C₀' ρP ρG p q := e ▸ hgr₁
+      M₁.GrowthModel κ.val C₀ C₀' ρP ρG p q := e ▸ hgr₁
   have hgrK₂ : ∃ (C₀ C₀' : ℝ) (ρP ρG : ParabolicSpace → ℝ) (p q : ℝ),
-      M₂.GrowthModel κ.1 C₀ C₀' ρP ρG p q := e ▸ hgr₂
+      M₂.GrowthModel κ.val C₀ C₀' ρP ρG p q := e ▸ hgr₂
   have H₁ := noiseModelHyp_enlarged hC₁ hfz hgf hgrK₁ hPi₁ hB0 hGam₁
   have H₂ := noiseModelHyp_enlarged hC₂ hgz hgg hgrK₂ hPi₂ hB0 hGam₂
   -- forcings
@@ -200,10 +218,10 @@ theorem lipschitz_step_of_restartModels (κ : Kappa) (η : NegExponent) (hη₁ 
   have hg := isSmoothOnSpaceTime_of_noise hgz
   have hws₁ : ∀ x : Fin 3 → ℝ, (u s - P₁) (torusProj x) =
       u s (torusProj x) - phi43PsiAt N κ noise₁ C (s, x) := fun x => by
-    rw [ContinuousMap.sub_apply, hP₁def, psiSlice_apply]
+    rw [sub_apply, hP₁def, psiSlice_apply]
   have hws₂ : ∀ x : Fin 3 → ℝ, (v s - P₂) (torusProj x) =
       v s (torusProj x) - phi43PsiAt N κ noise₂ C' (s, x) := fun x => by
-    rw [ContinuousMap.sub_apply, hP₂def, psiSlice_apply]
+    rw [sub_apply, hP₂def, psiSlice_apply]
   have hmild₁ := classical_eq_heat_add_duhamel_sub_cube hyp₁ hN hη₁ hκη noise₁ Cg₁ q₁ hg₁ C hs hC₁
     hf hfz hu (u s - P₁) hws₁ hBg0 (forcingGc_nonneg N κ) hG₁ U₁ 𝒦₁ h𝒦₁ (hfix₁ hT₀1) t ht
   have hmild₂ := classical_eq_heat_add_duhamel_sub_cube hyp₂ hN hη₁ hκη noise₂ Cg₂ q₂ hg₂ C' hs hC₂
@@ -226,13 +244,8 @@ theorem lipschitz_step_of_restartModels (κ : Kappa) (η : NegExponent) (hη₁ 
   -- the cubic term
   set W : ℝ := (holderBesovENorm η ((u s - P₁) - (v s - P₂))).toReal with hW
   set K' : ℝ := compK' κ η hη₁ hκη N hN (forcingGc N κ) (stepL N κ L B) (stepB B) with hK'
-  have hK'0 : 0 ≤ K' :=
-    (diffConst_nonneg κ η (forcingGc_nonneg N κ) (C₀d := fpCd κ η hη₁ hκη N hN)
-      (c := rqC κ N hN) (cd := rqCd κ N hN)
-      (Classical.choose_spec
-        (phi43FixedPointF_window_nearOne_diff κ hη₁ hκη hN (kernelPair_ann N))).1
-      (by linarith : (0 : ℝ) ≤ stepL N κ L B) (by linarith : (0 : ℝ) ≤ stepB B)).trans
-      (le_max_left _ _)
+  have hK'0 := step_compK'_nonneg κ η hη₁ hκη N hN (zero_le_one.trans hL'1)
+    (zero_le_one.trans hB'1)
   have hGd : holderBesovENorm η (G₁ - G₂) ≤ ENNReal.ofReal (K' * (W + δ)) := by
     refine TimeSlice.holderBesovENorm_le_ofReal_of_abs_le hη0 _
       (mul_nonneg hK'0 (add_nonneg ENNReal.toReal_nonneg hδ)) fun y => ?_
@@ -243,14 +256,14 @@ theorem lipschitz_step_of_restartModels (κ : Kappa) (η : NegExponent) (hη₁ 
     have hG₁y : G₁ (torusProj (torusRep y)) = (𝒦₁ (Model.SlabSpace.cube (phi43ProductF κ)
         (gamma κ + phi43Alpha κ + phi43Alpha κ) (3 * (η : ℝ)) U₁)).val (t, torusRep y)
           (.old .one) := by
-      rw [hG₁def]; simp only [ContinuousMap.sub_apply, ContinuousMap.add_apply]; rw [h1]
+      rw [hG₁def]; simp only [sub_apply, add_apply]; rw [h1]
       exact sub_sub_cancel _ _
     have hG₂y : G₂ (torusProj (torusRep y)) = (𝒦₂ (Model.SlabSpace.cube (phi43ProductF κ)
         (gamma κ + phi43Alpha κ + phi43Alpha κ) (3 * (η : ℝ)) U₂)).val (t, torusRep y)
           (.old .one) := by
-      rw [hG₂def]; simp only [ContinuousMap.sub_apply, ContinuousMap.add_apply]; rw [h2]
+      rw [hG₂def]; simp only [sub_apply, add_apply]; rw [h2]
       exact sub_sub_cancel _ _
-    rw [ContinuousMap.sub_apply, hG₁y, hG₂y]
+    rw [sub_apply, hG₁y, hG₂y]
     exact hD.2 (t, torusRep y) ht
   -- the final estimate
   set X : ℝ := (holderBesovENorm η (u s - v s)).toReal with hX
@@ -294,6 +307,8 @@ theorem lipschitz_step_of_restartModels (κ : Kappa) (η : NegExponent) (hη₁ 
   unfold stepK
   rw [← hK', ← hDY]
   exact this
+
+end RestartModels
 
 end RegularityStructures.Phi43.LocalLipschitz
 

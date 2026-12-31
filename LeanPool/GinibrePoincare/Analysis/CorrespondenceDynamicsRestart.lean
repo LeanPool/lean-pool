@@ -72,7 +72,7 @@ theorem correspondence_ginibre_restart_all_times
   let X : ℝ → Configuration n := fun t => ginibreBrownianMaximalProcess n α z B t.toNNReal ω
   let N := (correspondenceNoiseShift n s (ginibreBrownianFullContinuousNoise n B α ω)).val
   have he : IsGinibreDrivenPath n α N (fun t => X (s+t)) := by
-    have hShift := ginibreDrivenPath_shift n α _ _ hω.2.2.2 s s.property
+    have hShift := ginibreDrivenPath_shift n α _ _ hω.2.2.2 s s.val_nonneg
     refine ⟨hShift.1,?_⟩
     intro t ht
     have heq : N t = ginibreConfigurationBrownianNoise n B α ω (s+t) -
@@ -84,7 +84,7 @@ theorem correspondence_ginibre_restart_all_times
     exact hShift.2 t ht
   have h := ginibreDrivenPath_canonical_global
     (hω.1.comp (continuous_const.add continuous_id))
-    (fun t ht => hω.2.2.1 (s+t) (add_nonneg s.property ht)) he
+    (fun t ht => hω.2.2.1 (s+t) (add_nonneg s.val_nonneg ht)) he
   simpa only [X, N, Function.comp_def, Pi.add_apply, id_eq, add_zero, Real.toNNReal_coe,
     ← NNReal.coe_add] using h
 

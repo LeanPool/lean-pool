@@ -241,7 +241,7 @@ theorem raw_field_eq_fixed_field_of_same_positive_quantile_paths
       simp
     filter_upwards [hNotZero] with s hs
     have hne : (s : ℝ) ≠ 0 := fun hz => hs (Subtype.ext hz)
-    exact lt_of_le_of_ne s.2.1 (Ne.symm hne)
+    exact lt_of_le_of_ne s.property.1 (Ne.symm hne)
   have hPositiveProd : ∀ᵐ a ∂ν, 0 < (a.2 : ℝ) := by
     have h := ae_of_ae_map (μ := ν) (f := Prod.snd)
       measurable_snd.aemeasurable

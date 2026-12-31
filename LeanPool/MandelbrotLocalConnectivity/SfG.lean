@@ -85,9 +85,9 @@ theorem sub (h : Hyp T) {U : Set T} (hU : IsOpen U) : Hyp U :=
   refine ⟨_, hψU, fun y => ?_⟩
   obtain ⟨r, f, hr, ⟨w, hw⟩, h3, h4, h5⟩ := h y
   let O : Set ℂ := Subtype.val '' (r ⁻¹' U)
-  have hO : IsOpen O := isOpen_ball.isOpenMap_subtype_val _ (hU.preimage hr.continuous)
-  have hOD : O ⊆ ball 0 1 := by rintro _ ⟨z, -, rfl⟩; exact z.2
-  have hwO : (w : ℂ) ∈ O := ⟨w, by rw [mem_preimage, hw]; exact y.2, rfl⟩
+  have hO : IsOpen O := isOpen_ball.isOpenMap_subtypeVal _ (hU.preimage hr.continuous)
+  have hOD : O ⊆ ball 0 1 := by rintro _ ⟨z, -, rfl⟩; exact z.property
+  have hwO : (w : ℂ) ∈ O := ⟨w, by rw [mem_preimage, hw]; exact y.property, rfl⟩
   obtain ⟨q, hq0, hq⟩ :=
     exists_dcov hO (nontriv fun z hz => (mem_ball_zero_iff.1 (hOD hz)).le) hwO
   let e : r ⁻¹' U ≃ₜ O := IsEmbedding.subtypeVal.homeomorphImage _
@@ -139,13 +139,13 @@ theorem surj (h : Hyp T) [PathConnectedSpace T] :
   refine ⟨P, f, h1, fun y => ?_, h3, fun z hz => ?_, h4, fun z w e => by rw [← h5, ← h5, e]⟩
   · let γ := PathConnectedSpace.somePath (P w) y
     exact
-      ⟨h1.liftPath γ w γ.source 1,
-        (congrFun (h1.liftPath_lifts γ w γ.source) 1).trans γ.target⟩
+      ⟨h1.liftPath γ.toContinuousMap w γ.source 1,
+        (congrFun (h1.liftPath_lifts γ.toContinuousMap w γ.source) 1).trans γ.target⟩
   · obtain ⟨e, he, hee⟩ := (hψ.comp h1.isLocalHomeomorph) ⟨z, hz⟩
     have k1 : IsOpen (Subtype.val '' e.source) :=
-      isOpen_ball.isOpenMap_subtype_val _ e.open_source
+      isOpen_ball.isOpenMap_subtypeVal _ e.open_source
     refine
-      TauCeti.deriv_ne_zero_of_injOn (h3.mono (by rintro _ ⟨x, -, rfl⟩; exact x.2)) k1 ?_
+      TauCeti.deriv_ne_zero_of_injOn (h3.mono (by rintro _ ⟨x, -, rfl⟩; exact x.property)) k1 ?_
         ⟨⟨z, hz⟩, he, rfl⟩
     rintro _ ⟨x, hx, rfl⟩ _ ⟨y, hy, rfl⟩ hxy
     exact
@@ -173,7 +173,7 @@ end Hyp
 /-- **Faces without homomorphisms to `ℚ` are simply connected.** -/
 theorem Strips.face_simply {T : Type} [TopologicalSpace T] [T2Space T] {N : ℕ}
     (X : Strips T N) (hT : Hyp T) {r : ℕ} (h : HGen r T) (v : X.Face) (hv : ¬v.NT) :
-    SimplyConnectedSpace v.1 := by
+    SimplyConnectedSpace v.val := by
   obtain ⟨ψ, hψ⟩ := hT.loc
   have : LocallyPathConnectedSpace T := hψ.locallyPathConnectedSpace
   exact

@@ -252,7 +252,7 @@ lemma apply_one_one_ne_zero (g : SL(2, ℤ)) (hc : (g 1 0 : ZMod 3) = 0) :
     (g 1 1 : ZMod 3) ≠ 0 := by
   intro hd
   have hdet : (g 0 0 : ℤ) * g 1 1 - g 0 1 * g 1 0 = 1 := by
-    have h2 := g.2
+    have h2 := g.property
     rw [Matrix.det_fin_two] at h2
     exact h2
   have hcast : (g 0 0 : ZMod 3) * (g 1 1 : ZMod 3)
@@ -442,7 +442,7 @@ theorem slash_eq_self_of_mem_Gamma1
     (hT : F ∣[(1 : ℤ)] ModularGroup.T = F) (hU : F ∣[(1 : ℤ)] U₃ = F)
     {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma1 3) :
     F ∣[(1 : ℤ)] γ = F := by
-  rw [slash_eq_chi3_smul F hT hU (Gamma1_in_Gamma0 3 hγ), chi3_eq_one_of_mem_Gamma1 hγ]
+  rw [slash_eq_chi3_smul F hT hU (Gamma1_le_Gamma0 3 hγ), chi3_eq_one_of_mem_Gamma1 hγ]
   simp
 
 end Sweep
@@ -790,7 +790,7 @@ theorem qExpansion_coeff_thetaForm (n : ℕ) :
   rw [coe_thetaForm, hexThetaH_apply]
   convert h using 1
   funext m
-  rw [smul_eq_mul, Function.Periodic.qParam, ← Complex.exp_nat_mul]
+  rw [smul_eq_mul, Function.Periodic.qParam, ← Complex.exp_natCast_mul]
   congr 1
   push_cast
   ring_nf

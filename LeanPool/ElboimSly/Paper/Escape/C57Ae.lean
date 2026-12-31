@@ -104,29 +104,29 @@ theorem c57_ae
   set q := envPath Ñ (δ ω) with hq
   set w := envPath (N ω) (δ ω) with hw
   set Z := regenY P N N' N'' (lamT P N (I + 1)) δ ω with hZ
-  have hqfn : ∀ s, q.1.fn s = envWalk Ñ (δ ω) s := fun s => by
+  have hqfn : ∀ s, q.val.fn s = envWalk Ñ (δ ω) s := fun s => by
     rw [(envPath_len (hgT (δ ω).copy)).2, envWalk_of_good hgT]
-  have hwfn : ∀ s, w.1.fn s = envWalk (N ω) (δ ω) s := fun s => by
+  have hwfn : ∀ s, w.val.fn s = envWalk (N ω) (δ ω) s := fun s => by
     rw [(envPath_len (hgN (δ ω).copy)).2, envWalk_of_good hgN]
   have hpf : planFirst P N N' (lamT P N (I + 1)) δ ω =
-      fun s => q.1.fn s - escPoint n (escJ n) u i := by
+      fun s => q.val.fn s - escPoint n (escJ n) u i := by
     funext s
     simp only [planFirst, hqfn]
     rfl
   have hR : R ⊆ ⋃ m ∈ Finset.range (I + 1), (ent5 n tn u β' i hlog ν m).region β :=
     cycRegionStop_lamT_subset hPfin N hk1' ω
-  have hq0 : q.1.fn 0 = escPoint n (escJ n) u i := envPath_zero (hgT (δ ω).copy)
+  have hq0 : q.val.fn 0 = escPoint n (escJ n) u i := envPath_zero (hgT (δ ω).copy)
   have hpQ : escPoint n (escJ n) u i ∈ escQ (escJ n) u := escPoint_mem_escQ hj4
     (le_trans (Nat.mul_le_mul_left 16 (Nat.mul_le_mul_right _ hi.2)) hIlam)
   have Hb : ∀ r : ℝ≥0, Disjoint (CycEntry.region β
       ((((0 : ℕ), escPoint n (escJ n) u i, (β' : ℝ), false) : CycData ℕ (k + 2)),
-        q.cut (r : ℝ≥0∞))) R → ∀ s : ℝ≥0, s ≤ r → q.1.fn s = w.1.fn s := by
+        q.cut (r : ℝ≥0∞))) R → ∀ s : ℝ≥0, s ≤ r → q.val.fn s = w.val.fn s := by
     intro r hdis s hs
     have := hbω (hfin ω) r (Or.inr hdis) s hs
     rw [hqfn, hwfn]; exact this
-  have Hc : ∀ r : ℝ≥0, (r : ℝ≥0∞) ≤ pathTreg β.toNNReal (fun s => q.1.fn s - escPoint n (escJ
+  have Hc : ∀ r : ℝ≥0, (r : ℝ≥0∞) ≤ pathTreg β.toNNReal (fun s => q.val.fn s - escPoint n (escJ
     n) u i) →
-      Z r = q.1.fn r - escPoint n (escJ n) u i := by
+      Z r = q.val.fn r - escPoint n (escJ n) u i := by
     intro r hr
     have h := hc1 ω (r := r) (by rw [hpf]; exact hr)
     have h' : Z r = planFirst P N N' (lamT P N (I + 1)) δ ω r := h
@@ -155,7 +155,7 @@ theorem c57_ae
   have hew : exitPath (δ ω) (N ω) = w := by
     unfold exitPath
     rw [hng]
-  change ExitJ (escQ (escJ n) u) (escFace (escJ n) u) (S : ℝ≥0∞) (exitPath (δ ω) (N ω)).1
+  change ExitJ (escQ (escJ n) u) (escFace (escJ n) u) (S : ℝ≥0∞) (exitPath (δ ω) (N ω)).val
   rw [hew]
   exact hcore
 

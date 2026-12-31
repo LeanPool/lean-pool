@@ -173,7 +173,7 @@ theorem homogenizationStep_spec (d : ℕ) (M : ABKModel d) (m : ℤ)
       (cutoffSampleLaw M).toMeasure (gammaSigma 1) (gammaSigma (1 / 4))
       (fun i : {p : ℤ × {e : Vec d // Book.Ch02.vecNorm e = 1} //
           (p.1 : ℝ) ≤ (m : ℝ) - homogenizationStepConst d * |Real.log epsilon|} =>
-        Observable.cutoffResponseJ M m i.1.1 i.1.2.1)
+        Observable.cutoffResponseJ M m i.val.1 i.val.2.val)
       (epsilon * (E : ℝ) ^ 2 * M.gamma)
       (epsilon * Real.exp (-(2 * ((E : ℝ)⁻¹) ^ 3 * M.gamma⁻¹))) :=
   (Algsuperdiff.Frozen.Section3.homogenization_step d).choose_spec.2 M m E hE hgammaE
@@ -275,16 +275,16 @@ theorem isCommonEventTwoTermBigOWith_cutoffResponseJ_epsSq
       (cutoffSampleLaw M).toMeasure (gammaSigma 1) (gammaSigma (1 / 4))
       (fun i : {p : ℤ × {e : Vec d // Book.Ch02.vecNorm e = 1} //
           (p.1 : ℝ) ≤ (l : ℝ) - 2 * homogenizationStepConst d * |Real.log epsilon|} =>
-        Observable.cutoffResponseJ M l i.1.1 i.1.2.1)
+        Observable.cutoffResponseJ M l i.val.1 i.val.2.val)
       (epsilon ^ 2 * (E : ℝ) ^ 2 * M.gamma)
       (epsilon ^ 2 * Real.exp (-(2 * ((E : ℝ)⁻¹) ^ 3 * M.gamma⁻¹))) := by
   refine
     isCommonEventTwoTermBigOWith_of_ae_forall_exists_le
       (homogenizationStep_spec d M l E hE hgammaE hstate (epsilon ^ 2)
         (sq_mem_Ioc_of_mem_Ioc hepsilon) hgate)
-      (fun i => Observable.measurable_cutoffResponseJ M l i.1.1 i.1.2.1) ?_
+      (fun i => Observable.measurable_cutoffResponseJ M l i.val.1 i.val.2.val) ?_
   refine Filter.Eventually.of_forall (fun _ i => ?_)
-  exact ⟨⟨i.1, by rw [corridor_sq]; exact i.2⟩, le_rfl⟩
+  exact ⟨⟨i.val, by rw [corridor_sq]; exact i.property⟩, le_rfl⟩
 
 /-! ## 5. Translation of a common-event two-term bound -/
 
@@ -355,7 +355,7 @@ theorem isCommonEventTwoTermBigOWith_cutoffResponseJ_translate_epsSq
       (fun (i : {p : ℤ × {e : Vec d // Book.Ch02.vecNorm e = 1} //
             (p.1 : ℝ) ≤ (l : ℝ) - 2 * homogenizationStepConst d * |Real.log epsilon|})
           (omega : CutoffSample d) =>
-        Observable.cutoffResponseJ M l i.1.1 i.1.2.1 (translateCutoffSample z omega))
+        Observable.cutoffResponseJ M l i.val.1 i.val.2.val (translateCutoffSample z omega))
       (epsilon ^ 2 * (E : ℝ) ^ 2 * M.gamma)
       (epsilon ^ 2 * Real.exp (-(2 * ((E : ℝ)⁻¹) ^ 3 * M.gamma⁻¹))) :=
   isCommonEventTwoTermBigOWith_comp_translateCutoffSample M z

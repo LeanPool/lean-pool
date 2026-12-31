@@ -111,9 +111,9 @@ theorem tendsto_analyticCubeResolvent_comp (mu nu : PositiveShift)
     let Fk : ℕ → ScalarL2 (wholeSpaceCube d outer) := fun k =>
       boundedMeasurableToScalarL2 hU
         ((A.measurable_analyticCubeResolvent mu hf hfD k).comp
-          measurable_subtype_coe) (fun y => hgkBound k y)
+          measurable_subtypeVal) (fun y => hgkBound k y)
     let Fl : ScalarL2 (wholeSpaceCube d outer) :=
-      boundedMeasurableToScalarL2 hU (hg.comp measurable_subtype_coe)
+      boundedMeasurableToScalarL2 hU (hg.comp measurable_subtypeVal)
         (fun y => hgBound y)
     have hpt : ∀ᵐ y ∂volumeMeasureOn (wholeSpaceCube d outer),
         Tendsto (fun k => Fk k y) atTop (nhds (Fl y)) := by
@@ -121,9 +121,9 @@ theorem tendsto_analyticCubeResolvent_comp (mu nu : PositiveShift)
           domainExtension (gk k ∘ Subtype.val) := fun k =>
         boundedMeasurableToScalarL2_coeFn hU
           ((A.measurable_analyticCubeResolvent mu hf hfD k).comp
-            measurable_subtype_coe) (fun y => hgkBound k y)
+            measurable_subtypeVal) (fun y => hgkBound k y)
       have hFl := boundedMeasurableToScalarL2_coeFn hU
-        (hg.comp measurable_subtype_coe) (fun y => hgBound y)
+        (hg.comp measurable_subtypeVal) (fun y => hgBound y)
       filter_upwards [ae_all_iff.2 hFk, hFl,
         ae_restrict_mem hU.isOpen.measurableSet] with y hyk hyl hyU
       rw [hyl, domainExtension_of_mem hyU]
@@ -138,9 +138,9 @@ theorem tendsto_analyticCubeResolvent_comp (mu nu : PositiveShift)
           domainExtension (gk k ∘ Subtype.val) := fun k =>
         boundedMeasurableToScalarL2_coeFn hU
           ((A.measurable_analyticCubeResolvent mu hf hfD k).comp
-            measurable_subtype_coe) (fun y => hgkBound k y)
+            measurable_subtypeVal) (fun y => hgkBound k y)
       have hFl := boundedMeasurableToScalarL2_coeFn hU
-        (hg.comp measurable_subtype_coe) (fun y => hgBound y)
+        (hg.comp measurable_subtypeVal) (fun y => hgBound y)
       filter_upwards [ae_all_iff.2 hFk, hFl,
         ae_restrict_mem hU.isOpen.measurableSet] with y hyk hyl hyU
       intro k

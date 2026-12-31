@@ -26,7 +26,7 @@ namespace SRW
 theorem exp_ten_ge : (20000 : ℝ) ≤ Real.exp 10 := by
   have h := Real.exp_one_gt_d9
   have : Real.exp 10 = Real.exp 1 ^ 10 := by
-    rw [← Real.exp_nat_mul]; norm_num
+    rw [← Real.exp_natCast_mul]; norm_num
   rw [this]
   calc (20000 : ℝ) ≤ (2.7182818283 : ℝ) ^ 10 := by norm_num
     _ ≤ Real.exp 1 ^ 10 := by gcongr
@@ -34,7 +34,7 @@ theorem exp_ten_ge : (20000 : ℝ) ≤ Real.exp 10 := by
 theorem exp_four_le : Real.exp 4 ≤ 55 := by
   have h := Real.exp_one_lt_d9
   have : Real.exp 4 = Real.exp 1 ^ 4 := by
-    rw [← Real.exp_nat_mul]; norm_num
+    rw [← Real.exp_natCast_mul]; norm_num
   rw [this]
   calc Real.exp 1 ^ 4 ≤ (2.7182818286 : ℝ) ^ 4 := by gcongr
     _ ≤ 55 := by norm_num

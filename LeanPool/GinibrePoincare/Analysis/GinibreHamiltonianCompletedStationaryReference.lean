@@ -75,10 +75,10 @@ theorem ginibreHamiltonian_completed_product_killed_action_reverse {Ω : Type*} 
         (ginibreHamiltonianOUCoordinateAssembly n x.1,
           ginibreBrownianFullContinuousNoise n (fun i t y => B i t y.2) α x)
     ((Q.map A).withDensity (fun x => ENNReal.ofReal
-      (ginibreHamiltonianKilledOUActionWeight n α (T : ℝ) R T.property x))).map
-      (fun x => x.comp (ginibreHamiltonianCompactReverseTime (T : ℝ) T.property)) =
+      (ginibreHamiltonianKilledOUActionWeight n α (T : ℝ) R T.val_nonneg x))).map
+      (fun x => x.comp (ginibreHamiltonianCompactReverseTime (T : ℝ) T.val_nonneg)) =
       (Q.map A).withDensity (fun x => ENNReal.ofReal
-        (ginibreHamiltonianKilledOUActionWeight n α (T : ℝ) R T.property x)) := by
+        (ginibreHamiltonianKilledOUActionWeight n α (T : ℝ) R T.val_nonneg x)) := by
   let γ := Measure.pi (fun _ : Fin n × Fin 2 => gaussianReal 0 (1/2))
   let ν := γ.prod P
   let Q := ν.completion

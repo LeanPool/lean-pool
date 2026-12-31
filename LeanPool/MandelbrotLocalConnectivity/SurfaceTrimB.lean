@@ -113,14 +113,15 @@ theorem area_period (hA : ∀ α ∈ A, D.src α = i) (hh : 0 < h i) :
   have key :=
     Walks.end_area (a := 1 / H) (b := b / H) (r := A.card)
       (fun j => (E.lo (e j) + n (e j)) / H) (fun j => (E.hi (e j) + n (e j)) / H)
-      (fun j => by have := E.lt (e j); gcongr) (fun j => by have := hn1 _ (e j).2; gcongr)
-      (fun j => by rw [← add_div]; have := hn2 _ (e j).2; gcongr)
+      (fun j => by have := E.lt (e j); gcongr) (fun j => by have := hn1 _ (e j).property; gcongr)
+      (fun j => by rw [← add_div]; have := hn2 _ (e j).property; gcongr)
       (fun j k hjk =>
         by
         have hne : ((e j : Fin D.m × Bool)) ≠ e k := fun h =>
           hjk (e.injective (Subtype.ext h))
         have hd :=
-          E.disj (e j) (e k) ((hA _ (e j).2).trans (hA _ (e k).2).symm) (n (e k) - n (e j))
+          E.disj (e j) (e k) ((hA _ (e j).property).trans (hA _ (e k).property).symm) (n (e k) - n
+              (e j))
             (.inl hne)
         refine disjoint_left.2 fun x hx hx' => ?_
         have hd' := disjoint_left.1 hd
@@ -134,7 +135,7 @@ theorem area_period (hA : ∀ α ∈ A, D.src α = i) (hh : 0 < h i) :
         refine disjoint_left.2 ?_
         rintro _ ⟨x, hx, rfl⟩ hx'
         rw [mem_Ioo, div_lt_div_iff_of_pos_right hh, div_lt_div_iff_of_pos_right hh] at hx'
-        exact hx _ (e j).2 (n (e j)) ⟨by linarith [hx'.1], by linarith [hx'.2]⟩)
+        exact hx _ (e j).property (n (e j)) ⟨by linarith [hx'.1], by linarith [hx'.2]⟩)
       (by positivity)
   have e1 :
     (fun x => H * x) ⁻¹' (Ico b (b + 1) ∩ {x | infDist x (E.Co A) ≤ H}) =

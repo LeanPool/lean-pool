@@ -121,12 +121,12 @@ theorem pack_A (hn : latticeConstant g ≤ n) (π : RoadPair P g n) (I : Set Pla
     obtain ⟨l3a, l3b⟩ := abs_le.mp s1b
     obtain ⟨l4a, l4b⟩ := abs_le.mp s2b
     have ha₁ : min (tA g n jF i₁) (tA g n jF i₂) - 1 ≤ (copyWalk π (gridRoad g n 0 (false, jF))
-    y).1.2 k₁.1 ∧
-        (copyWalk π (gridRoad g n 0 (false, jF)) y).1.2 k₁.1 <
+    y).val.2 k₁.1 ∧
+        (copyWalk π (gridRoad g n 0 (false, jF)) y).val.2 k₁.1 <
           max (tA g n jF i₁) (tA g n jF i₂) + 2 := ⟨by linarith, by linarith⟩
     have ha₂ : min (tA g n jF i₁) (tA g n jF i₂) - 1 ≤ (copyWalk π (gridRoad g n 0 (false, jF))
-    y).1.2 k₂.1 ∧
-        (copyWalk π (gridRoad g n 0 (false, jF)) y).1.2 k₂.1 <
+    y).val.2 k₂.1 ∧
+        (copyWalk π (gridRoad g n 0 (false, jF)) y).val.2 k₂.1 <
           max (tA g n jF i₁) (tA g n jF i₂) + 2 := ⟨by linarith, by linarith⟩
     refine ⟨agree_signedExcess_level hκA f.h n ha₁ ha₂, agree_signedExcess_level hκA f.h n ha₂ ha₁,
     ?_, ?_⟩
@@ -195,12 +195,12 @@ theorem pack_B (hn : latticeConstant g ≤ n) (π : RoadPair P g n) (I : Set Pla
     obtain ⟨l3a, l3b⟩ := abs_le.mp s1b
     obtain ⟨l4a, l4b⟩ := abs_le.mp s2b
     have hb₁ : min (tB g n iF j₁) (tB g n iF j₂) - 1 ≤ (copyWalk π (gridRoad g n 0 (true, iF))
-    y).1.2 k₁.2 ∧
-        (copyWalk π (gridRoad g n 0 (true, iF)) y).1.2 k₁.2 <
+    y).val.2 k₁.2 ∧
+        (copyWalk π (gridRoad g n 0 (true, iF)) y).val.2 k₁.2 <
           max (tB g n iF j₁) (tB g n iF j₂) + 2 := ⟨by linarith, by linarith⟩
     have hb₂ : min (tB g n iF j₁) (tB g n iF j₂) - 1 ≤ (copyWalk π (gridRoad g n 0 (true, iF))
-    y).1.2 k₂.2 ∧
-        (copyWalk π (gridRoad g n 0 (true, iF)) y).1.2 k₂.2 <
+    y).val.2 k₂.2 ∧
+        (copyWalk π (gridRoad g n 0 (true, iF)) y).val.2 k₂.2 <
           max (tB g n iF j₁) (tB g n iF j₂) + 2 := ⟨by linarith, by linarith⟩
     refine ⟨agree_signedExcess_level hκB f.h n hb₁ hb₂, agree_signedExcess_level hκB f.h n hb₂ hb₁,
     ?_, ?_⟩

@@ -857,6 +857,59 @@ private lemma dobrushinFlow_conclusion_transfer
         rw [Real.norm_of_nonneg (norm_nonneg _)]; exact hdom t ht ω)
   simpa only [hXfe, hXge] using hint_t
 
+/-- Closed-window measurability, Lipschitz control, and an origin bound for a trajectory family. -/
+private lemma dobrushinFlow_trajectory_regularity
+    {d : ℕ} {Ω : Type*} [MeasurableSpace Ω]
+    (gradW : PhysSpace d → PhysSpace d) (L : NNReal) (hL : LipschitzWith L gradW)
+    (μ : ℝ → Measure (PhaseSpace d)) (T : ℝ) (hT : 0 < T)
+    (clampT : ℝ → ℝ) (hclampT_id : ∀ s ∈ Set.Icc (0 : ℝ) T, clampT s = s)
+    (hclampT_mem : ∀ s, clampT s ∈ Set.Icc (0 : ℝ) T)
+    (charX charV : ℝ → PhaseSpace d → PhysSpace d)
+    (hinit : ∀ z ∈ (Set.univ : Set (PhaseSpace d)), charX 0 z = z.1 ∧ charV 0 z = z.2)
+    (hflow_x : ∀ s ∈ Set.Ioo (0 : ℝ) T, ∀ z ∈ (Set.univ : Set (PhaseSpace d)),
+      HasDerivAt (fun s' => charX s' z) (charV s z) s)
+    (hflow_v : ∀ s ∈ Set.Ioo (0 : ℝ) T, ∀ z ∈ (Set.univ : Set (PhaseSpace d)),
+      HasDerivAt (fun s' => charV s' z)
+        (-(convolveFunctionMeasure gradW (spatialMarginal (μ s)) (charX s z))) s)
+    (hcontIcc : ∀ z, ContinuousOn (fun s => (charX s z, charV s z)) (Set.Icc 0 T))
+    (hc_int : ∀ s (x : PhysSpace d),
+      Integrable (fun y => gradW (x - y)) (spatialMarginal (μ (clampT s))))
+    (hprob : ∀ s, IsProbabilityMeasure (spatialMarginal (μ (clampT s))))
+    (proj : Ω → PhaseSpace d) (hproj : Measurable proj)
+    (X : ℝ → Ω → PhaseSpace d)
+    (hX_def : X = fun s ω => (charX (clampT s) (proj ω), charV (clampT s) (proj ω))) :
+    (∀ z : PhaseSpace d, (charX 0 z, charV 0 z) = z) ∧
+    (∀ s ∈ Set.Icc (0 : ℝ) T, Measurable (fun z : PhaseSpace d => (charX s z, charV s z))) ∧
+    (∀ s, Measurable (X s)) ∧
+    (∀ s ∈ Set.Icc (0 : ℝ) T, ∀ z₁ z₂ : PhaseSpace d,
+      dist ((charX s z₁, charV s z₁) : PhaseSpace d) (charX s z₂, charV s z₂) ≤
+        dist z₁ z₂ * Real.exp (((max 1 L : NNReal) : ℝ) * (s - 0))) ∧
+    ∃ Kc : ℝ, 0 ≤ Kc ∧ ∀ s ∈ Set.Icc (0 : ℝ) T, ‖(charX s 0, charV s 0)‖ ≤ Kc := by
+  let : ∀ s, IsProbabilityMeasure (spatialMarginal (μ (clampT s))) := hprob
+  have hderiv_Ioo := dobrushinFlow_deriv_Ioo gradW T clampT hclampT_id μ
+    charX charV hflow_x hflow_v
+  have hinit' : ∀ z : PhaseSpace d, (charX 0 z, charV 0 z) = z := by
+    intro z
+    obtain ⟨hx, hv⟩ := hinit z (Set.mem_univ z)
+    rw [hx, hv]
+  have hmeas_char : ∀ s ∈ Set.Icc (0 : ℝ) T,
+      Measurable (fun z : PhaseSpace d => (charX s z, charV s z)) :=
+    charFlow_measurable_via_gronwall_Ioo gradW L hL
+      (fun s => spatialMarginal (μ (clampT s))) hc_int charX charV T hT.le
+      hinit' hcontIcc hderiv_Ioo
+  have hmeas : ∀ s, Measurable (X s) := by
+    intro s
+    simpa only [hX_def, Function.comp_def] using
+      (hmeas_char (clampT s) (hclampT_mem s)).comp hproj
+  have hlip : ∀ s ∈ Set.Icc (0 : ℝ) T, ∀ z₁ z₂ : PhaseSpace d,
+      dist ((charX s z₁, charV s z₁) : PhaseSpace d) (charX s z₂, charV s z₂) ≤
+      dist z₁ z₂ * Real.exp (((max 1 L : NNReal) : ℝ) * (s - 0)) :=
+    charFlow_lipschitzInZ_via_gronwall_Ioo gradW L hL
+      (fun s => spatialMarginal (μ (clampT s))) hc_int charX charV T hT.le
+      hinit' hcontIcc hderiv_Ioo
+  exact ⟨hinit', hmeas_char, hmeas, hlip,
+    dobrushinFlow_origin_trajectory_bound T charX charV (hcontIcc 0)⟩
+
 /-- **Shared integrated-coupling core for the Dobrushin stability bound.**
 
 Generalizes the body of `dobrushin_uniqueness_On` over an arbitrary base
@@ -987,35 +1040,14 @@ private theorem dobrushin_integrated_flow_bound_On
   -- On [0, T] the clamped field coincides with the genuine field.
   have hb_f_id := dobrushinFlow_clamped_field_id gradW T clampT hclampT_id f b_f hb_f_def
   have hb_g_id := dobrushinFlow_clamped_field_id gradW T clampT hclampT_id g b_g hb_g_def
-  -- Open-window flow ODE in z (HasDerivWithinAt on `Ici s`, `s ∈ Ioo 0 T`).
-  have hderiv_Ioo_f := dobrushinFlow_deriv_Ioo gradW T clampT hclampT_id f
-    charX_f charV_f hflow_f_x hflow_f_v
-  have hderiv_Ioo_g := dobrushinFlow_deriv_Ioo gradW T clampT hclampT_id g
-    charX_g charV_g hflow_g_x hflow_g_v
-  have hinit_f' : ∀ z : PhaseSpace d, (charX_f 0 z, charV_f 0 z) = z := by
-    intro z; obtain ⟨hx, hv⟩ := hinit_f z (Set.mem_univ z); rw [hx, hv]
-  have hinit_g' : ∀ z : PhaseSpace d, (charX_g 0 z, charV_g 0 z) = z := by
-    intro z; obtain ⟨hx, hv⟩ := hinit_g z (Set.mem_univ z); rw [hx, hv]
-  have hmeas_charf : ∀ s ∈ Set.Icc (0 : ℝ) T,
-      Measurable (fun z : PhaseSpace d => (charX_f s z, charV_f s z)) :=
-    charFlow_measurable_via_gronwall_Ioo gradW L hL
-      (fun s => spatialMarginal (f (clampT s))) hfc_int charX_f charV_f T hT.le
-      hinit_f' hcontIcc_f hderiv_Ioo_f
-  have hmeas_charg : ∀ s ∈ Set.Icc (0 : ℝ) T,
-      Measurable (fun z : PhaseSpace d => (charX_g s z, charV_g s z)) :=
-    charFlow_measurable_via_gronwall_Ioo gradW L hL
-      (fun s => spatialMarginal (g (clampT s))) hgc_int charX_g charV_g T hT.le
-      hinit_g' hcontIcc_g hderiv_Ioo_g
-  -- Universal-in-`s` measurability of the clamped flows (clampT s ∈ [0,T]),
-  -- composed with the (measurable) projections to land on `Ω`.
-  have hmeas_f : ∀ s, Measurable (X_f s) := by
-    intro s
-    simpa only [hX_f_def, Function.comp_def] using
-      (hmeas_charf (clampT s) (hclampT_mem s)).comp hproj_f
-  have hmeas_g : ∀ s, Measurable (X_g s) := by
-    intro s
-    simpa only [hX_g_def, Function.comp_def] using
-      (hmeas_charg (clampT s) (hclampT_mem s)).comp hproj_g
+  obtain ⟨hinit_f', hmeas_charf, hmeas_f, hlip_f, K_f, hK_f_nn, hK_f⟩ :=
+    dobrushinFlow_trajectory_regularity gradW L hL f T hT clampT hclampT_id hclampT_mem
+      charX_f charV_f hinit_f hflow_f_x hflow_f_v hcontIcc_f hfc_int hfc_isProb
+      proj_f hproj_f X_f hX_f_def
+  obtain ⟨hinit_g', hmeas_charg, hmeas_g, hlip_g, K_g, hK_g_nn, hK_g⟩ :=
+    dobrushinFlow_trajectory_regularity gradW L hL g T hT clampT hclampT_id hclampT_mem
+      charX_g charV_g hinit_g hflow_g_x hflow_g_v hcontIcc_g hgc_int hgc_isProb
+      proj_g hproj_g X_g hX_g_def
   have hclampT_cont : Continuous clampT :=
     continuous_const.max (continuous_id.min continuous_const)
   -- Per-ω continuity of the clamped trajectories on [0, T].
@@ -1032,22 +1064,6 @@ private theorem dobrushin_integrated_flow_bound_On
   set K : NNReal := max 1 L with hK_def
   have hK_nn : (0 : ℝ) ≤ ((K : NNReal) : ℝ) := K.coe_nonneg
   set EKT : ℝ := Real.exp (((K : NNReal) : ℝ) * T) with hEKT_def
-  have hlip_f : ∀ s ∈ Set.Icc (0 : ℝ) T, ∀ z₁ z₂ : PhaseSpace d,
-      dist ((charX_f s z₁, charV_f s z₁) : PhaseSpace d) (charX_f s z₂, charV_f s z₂) ≤
-      dist z₁ z₂ * Real.exp (((K : NNReal) : ℝ) * (s - 0)) :=
-    charFlow_lipschitzInZ_via_gronwall_Ioo gradW L hL
-      (fun s => spatialMarginal (f (clampT s))) hfc_int charX_f charV_f T hT.le
-      hinit_f' hcontIcc_f hderiv_Ioo_f
-  have hlip_g : ∀ s ∈ Set.Icc (0 : ℝ) T, ∀ z₁ z₂ : PhaseSpace d,
-      dist ((charX_g s z₁, charV_g s z₁) : PhaseSpace d) (charX_g s z₂, charV_g s z₂) ≤
-      dist z₁ z₂ * Real.exp (((K : NNReal) : ℝ) * (s - 0)) :=
-    charFlow_lipschitzInZ_via_gronwall_Ioo gradW L hL
-      (fun s => spatialMarginal (g (clampT s))) hgc_int charX_g charV_g T hT.le
-      hinit_g' hcontIcc_g hderiv_Ioo_g
-  obtain ⟨K_f, hK_f_nn, hK_f⟩ :=
-    dobrushinFlow_origin_trajectory_bound T charX_f charV_f (hcontIcc_f 0)
-  obtain ⟨K_g, hK_g_nn, hK_g⟩ :=
-    dobrushinFlow_origin_trajectory_bound T charX_g charV_g (hcontIcc_g 0)
   have hfnorm : ∀ s ∈ Set.Icc (0 : ℝ) T, ∀ ω : PhaseSpace d,
       ‖(charX_f s ω, charV_f s ω)‖ ≤ EKT * ‖ω‖ + K_f := by
     rw [hEKT_def]

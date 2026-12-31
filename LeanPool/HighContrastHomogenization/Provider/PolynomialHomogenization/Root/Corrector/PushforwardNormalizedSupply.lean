@@ -36,7 +36,7 @@ Three things make the reduction work, and each is worth naming.
   which is **definitionally** `gaugeCoeff a abar hS` — the two sides are the
   same `affineCoefficient` application, so the identification is `rfl` — hence
   almost everywhere
-  `⇑(normalizedSample abar hS a).1`.  This is exactly the identity the *identity*-gauge
+  `⇑(normalizedSample abar hS a).val`.  This is exactly the identity the *identity*-gauge
   demand cannot have.
 * **No smallness on the certificate's `delta` is needed.**  The converter
   returns a *power* tail, and `ScalarIdentityPowerTail.rebase` trades reference
@@ -178,14 +178,14 @@ theorem rootNormalizedSupply_of_blockRow [NeZero d]
   corrector-family hypotheses of the decay, Liouville and C¹ clauses. -/
   have hcoeffAll : ∀ Q : TriadicCube d,
       (aRef.coeffOn Q).toCoeffField =ᵐ[volume]
-        fun y ↦ (normalizedSample abar hS (translateCoeff z a)).1 y := by
+        fun y ↦ (normalizedSample abar hS (translateCoeff z a)).val y := by
     intro Q
     rw [hcoeffRef Q]
     exact (normalizedSample_ae abar hS (translateCoeff z a)).symm
   have hcoeff : ∀ q : ℕ,
       Book.Ch03.publicCoeffField (originCube d (q : ℤ)) aRef
         =ᵐ[volume.restrict (localGradientCube d q)]
-          fun y ↦ (normalizedSample abar hS (translateCoeff z a)).1 y := by
+          fun y ↦ (normalizedSample abar hS (translateCoeff z a)).val y := by
     intro q
     have h1 := Book.Ch03.publicCoeffField_ae_eq_openCubeSet
       (originCube d (q : ℤ)) aRef
@@ -244,7 +244,7 @@ theorem correctorFamilyHole_of_blockRow (d : ℕ) [NeZero d]
         ∀ (a : CoeffSpace d) (x : ℝ), GoodScale abar a x →
           ∀ e : Vec d,
             HasWeakGradientOn Set.univ (Phi e a) (gradPhi e a) ∧
-              IsWeakSolutionOn (fun y => a.1 y) Set.univ
+              IsWeakSolutionOn (fun y => a.val y) Set.univ
                 (fun y => e + gradPhi e a y) :=
   correctorFamilyHole_of_normalizedSupply d GoodScale
     (rootNormalizedSupply_of_blockRow hblock)

@@ -36,7 +36,7 @@ variable {d : ℕ} {β : ℝ} [Fact (0 < β)]
 
 /-- `Γ_n` as a subset of the space of cyclic paths. -/
 def gammaSet (d : ℕ) (β t₀ : ℝ) (n : ℕ) : Set (CycPathSpace d) :=
-  {p | heavyGamma d β t₀ n p.1}
+  {p | heavyGamma d β t₀ n p.val}
 
 theorem measurableSet_gammaSet {t₀ : ℝ} (ht0 : 0 < t₀) {n : ℕ} (hn : 1 ≤ n) :
     MeasurableSet (gammaSet d β t₀ n) := by
@@ -47,11 +47,11 @@ theorem measurableSet_gammaSet {t₀ : ℝ} (ht0 : 0 < t₀) {n : ℕ} (hn : 1 �
     have : (0 : ℝ) < n := by exact_mod_cast hn
     positivity
   have e : gammaSet d β t₀ n = {p : CycPathSpace d |
-      min (cycClosingTime β p.1) (ENNReal.ofReal (indScale t₀ n)) <
-        min (pathTfastCube p.1 n) (min (pathTjumpCube p.1 n)
-          (min (heavyTauPrime d t₀ n p.1) (heavyTauBad d β t₀ n p.1)))} := by
+      min (cycClosingTime β p.val) (ENNReal.ofReal (indScale t₀ n)) <
+        min (pathTfastCube p.val n) (min (pathTjumpCube p.val n)
+          (min (heavyTauPrime d t₀ n p.val) (heavyTauBad d β t₀ n p.val)))} := by
     ext p
-    simp only [gammaSet, heavyGamma, mem_ofPred_eq, p.2, true_and]
+    simp only [gammaSet, heavyGamma, mem_ofPred_eq, p.property, true_and]
   rw [e]
   refine measurableSet_lt ?_ ?_
   · exact (measurable_cycClosingTime_cycPath hβ).min measurable_const
@@ -62,16 +62,16 @@ theorem measurableSet_gammaSet {t₀ : ℝ} (ht0 : 0 < t₀) {n : ℕ} (hn : 1 �
 `ℝ≥0 → ℤᵈ` under restriction. -/
 theorem exists_measurableSet_val {X : Set (CycPathSpace d)} (hX : MeasurableSet X) :
     ∃ S : Set (ℝ≥0 → Fin d → ℤ), MeasurableSet S ∧
-      (fun (p : CycPathSpace d) (s : ℝ≥0) => p.1 (s : ℝ)) ⁻¹' S = X := by
+      (fun (p : CycPathSpace d) (s : ℝ≥0) => p.val (s : ℝ)) ⁻¹' S = X := by
   have : (inferInstance : MeasurableSpace (CycPathSpace d)) =
-      MeasurableSpace.comap (fun (p : CycPathSpace d) (s : ℝ≥0) => p.1 (s : ℝ))
+      MeasurableSpace.comap (fun (p : CycPathSpace d) (s : ℝ≥0) => p.val (s : ℝ))
         MeasurableSpace.pi := by
     unfold MeasurableSpace.pi
     rw [MeasurableSpace.comap_iSup]
     simp only [MeasurableSpace.comap_comp]
     rfl
   have hX' : MeasurableSet[MeasurableSpace.comap
-      (fun (p : CycPathSpace d) (s : ℝ≥0) => p.1 (s : ℝ)) MeasurableSpace.pi] X := by
+      (fun (p : CycPathSpace d) (s : ℝ≥0) => p.val (s : ℝ)) MeasurableSpace.pi] X := by
     rw [← this]; exact hX
   obtain ⟨S, hS, h⟩ := MeasurableSpace.measurableSet_comap.1 hX'
   exact ⟨S, hS, h⟩
@@ -95,7 +95,7 @@ theorem heavyGamma_iid {t₀ : ℝ} (ht0 : 0 < t₀) {n : ℕ} (hn : 1 ≤ n)
     have hcyc := isCyclicPath_cycWalk hg
     have hmem : (⟨fun s : ℝ => cycWalk (cycSlice j (N ω)) 0 0 s, hcyc⟩ : CycPathSpace d) ∈
         gammaSet d β t₀ n ↔ heavyGamma d β t₀ n (heavyPiece (geoSlices N ω) j) := Iff.rfl
-    have hval : (fun (p : CycPathSpace d) (s : ℝ≥0) => p.1 (s : ℝ))
+    have hval : (fun (p : CycPathSpace d) (s : ℝ≥0) => p.val (s : ℝ))
         ⟨fun s :
           ℝ => cycWalk (cycSlice j (N ω)) 0 0 s, hcyc⟩ = trajProc (cycSlice j (N ω)) 0 0 := by
       funext s; exact cycWalk_eq_trajProc hg 0 0 s

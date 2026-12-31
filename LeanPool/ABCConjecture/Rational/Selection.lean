@@ -9,6 +9,7 @@ module
 
 public import LeanPool.ABCConjecture.Rational.ListAux
 public import LeanPool.ABCConjecture.Vanishing.Statement
+import Mathlib.Algebra.Field.ZMod
 public import Mathlib.Combinatorics.Pigeonhole
 
 /-!
@@ -77,7 +78,8 @@ private theorem ratios_distinct {ι : Type*} [Finite ι] {t : ι → Triple}
     (ht : Function.Injective (fun i => (t i).H)) :
     ∀ᶠ p : ℕ in atTop, ∀ [Fact p.Prime],
       (∀ i, ((t i).b : ZMod p) ≠ 0) ∧
-      Function.Injective (fun i => ((t i).a : ZMod p) / (t i).b) := by
+      Function.Injective (fun i =>
+        (((t i).a : ZMod p) / ((t i).b : ZMod p) : ZMod p)) := by
   have h₁ : ∀ᶠ p : ℕ in atTop, ∀ i, (t i).b < p :=
     eventually_all.mpr fun i => eventually_gt_atTop _
   have h₂ : ∀ᶠ p : ℕ in atTop, ∀ i j, (t i).a * (t j).b < p :=

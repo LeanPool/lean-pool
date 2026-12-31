@@ -234,7 +234,7 @@ theorem selected_spectral_le (f g : Finset ι → ℝ) (select : Finset ι → �
   apply Finset.sum_le_sum
   intro S hS
   exact mul_le_mul_of_nonneg_left (influence_le_maxInfluence f
-    (hselect S (Finset.nonempty_iff_ne_empty.mpr (Finset.mem_erase.mp hS).1)))
+    (hselect S (Finset.ne_empty_iff_nonempty.mp (Finset.mem_erase.mp hS).1)))
     (sq_nonneg _)
 
 /-- The first inequality of Proposition 5.3 deduced from the antipodal spectral

@@ -571,9 +571,9 @@ private theorem shell_coefficient_ennreal_le {m : ℕ} {sr pr : ℝ}
       ((2 : ℝ≥0∞) ^ 2 * 3 ^ (3 * m + 2)) ^ pr := by
   have hpr0 : (0 : ℝ) ≤ pr := zero_le_one.trans hpr
   have hone9m : (1 : ℝ≥0∞) ≤ 9 ^ m := by
-    simpa using pow_le_pow_left' (show (1 : ℝ≥0∞) ≤ 9 by norm_num) m
+    simpa using pow_le_pow_left (show (1 : ℝ≥0∞) ≤ 9 by norm_num) m
   have hone3m : (1 : ℝ≥0∞) ≤ 3 ^ m := by
-    simpa using pow_le_pow_left' (show (1 : ℝ≥0∞) ≤ 3 by norm_num) m
+    simpa using pow_le_pow_left (show (1 : ℝ≥0∞) ≤ 3 by norm_num) m
   have hA : (9 : ℝ≥0∞) ^ (sr * pr + (m : ℝ)) ≤ ((9 : ℝ≥0∞) * 9 ^ m) ^ pr := by
     calc (9 : ℝ≥0∞) ^ (sr * pr + (m : ℝ))
         ≤ (9 : ℝ≥0∞) ^ (pr + (m : ℝ)) := by

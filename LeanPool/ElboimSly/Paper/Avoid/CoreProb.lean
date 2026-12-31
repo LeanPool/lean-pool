@@ -38,7 +38,7 @@ theorem histVisited_subset {w : ℝ → Fin d → ℤ} {a T : ℝ} (haT : a ≤ 
   · have hl : (((T - a).toNNReal : ℝ≥0) : ℝ) = T - a := Real.coe_toNNReal _ (by linarith)
     have : (s : ℝ) ≤ T - a := by rw [← hl]; exact_mod_cast hsl
     refine ⟨min (a + s) T, ⟨?_, min_le_right _ _⟩, rfl⟩
-    exact le_min (by linarith [s.2]) haT
+    exact le_min (by linarith [s.val_nonneg]) haT
 
 /-- **The good event has probability `≥ 1 - C β^{-δ/30}`** for a relaxed fixed history. -/
 theorem gamma_prob (hd : 5 ≤ d) :

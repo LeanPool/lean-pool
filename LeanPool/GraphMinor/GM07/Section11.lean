@@ -212,14 +212,14 @@ theorem IsOArc.isArcConnected [T2Space S] {F : Set S} (hF : IsOArc F) :
   obtain ⟨φ⟩ := hF
   have hIcc : IsPathConnected (Icc (0 : ℝ) (2 * Real.pi)) :=
     (convex_Icc (0 : ℝ) (2 * Real.pi)).isPathConnected ⟨0, left_mem_Icc.mpr (by positivity)⟩
-  let g : ℝ → S := fun t => (φ (Circle.exp t)).1
+  let g : ℝ → S := fun t => (φ (Circle.exp t)).val
   have hg : Continuous g :=
-    continuous_subtype_val.comp (φ.continuous.comp Circle.exp.continuous)
+    continuous_subtypeVal.comp (φ.continuous.comp Circle.exp.continuous)
   have himg : g '' Icc 0 (2 * Real.pi) = F := by
     ext x
     constructor
     · rintro ⟨t, _, rfl⟩
-      exact (φ _).2
+      exact (φ _).property
     · intro hxF
       have h2pi : (0 : ℝ) < 2 * Real.pi := mul_pos two_pos Real.pi_pos
       let z : Circle := φ.symm ⟨x, hxF⟩
@@ -234,7 +234,7 @@ theorem IsOArc.isArcConnected [T2Space S] {F : Set S} (hF : IsOArc F) :
           exact Circle.exp_eq_exp.mpr ⟨-toIcoDiv h2pi 0 (Complex.arg z), by push_cast; ring⟩
         exact h2.trans (Circle.exp_arg z)
       refine ⟨t, ht_mem, ?_⟩
-      change (φ (Circle.exp t)).1 = x
+      change (φ (Circle.exp t)).val = x
       rw [hexp, φ.apply_symm_apply]
   have hF_pc : IsPathConnected F := himg ▸ hIcc.image hg
   exact IsPathConnected.isArcConnected hF_pc
@@ -335,7 +335,7 @@ theorem theorem_11_4_proof (hS : IsSurface S) {Z : Set S}
     exact (hB_open_in_Z x hx).choose_spec.2.2 ⟨hyZ, hyC⟩
   have hB_empty : B = ∅ := by
     by_contra hB_ne
-    obtain ⟨b, hbB⟩ := nonempty_iff_ne_empty.mpr hB_ne
+    obtain ⟨b, hbB⟩ := ne_empty_iff_nonempty.mp hB_ne
     obtain ⟨w, hwZ, hwUA, hwUB⟩ := hconn.2 U_A U_B hUA_open hUB_open hZ_sub
       ⟨z₀, hz₀, hA_sub_UA hz₀A⟩ ⟨b, hbB.1, hB_sub_UB hbB⟩
     exact (hZ_UB_sub_B ⟨hwZ, hwUB⟩).2 (hZ_UA_sub_A ⟨hwZ, hwUA⟩)
@@ -495,15 +495,15 @@ theorem exists_maximal_open_flat_arcConnected {Z : Set S}
     · exact isOpen_sUnion fun W hW => (hcP hW).2.1
     · intro φ hφ
       have : Nonempty c := ⟨⟨W₀, hW₀⟩⟩
-      have hdU : Directed (· ⊆ ·) (fun i : c => i.1) := by
+      have hdU : Directed (· ⊆ ·) (fun i : c => i.val) := by
         intro i j
-        rcases hc_chain.total i.2 j.2 with hij | hji
+        rcases hc_chain.total i.property j.property with hij | hji
         · exact ⟨j, hij, Subset.rfl⟩
         · exact ⟨i, Subset.rfl, hji⟩
-      have hcov : range φ ⊆ ⋃ i : c, i.1 := by
+      have hcov : range φ ⊆ ⋃ i : c, i.val := by
         rwa [← sUnion_eq_iUnion]
       obtain ⟨⟨W, hW⟩, hφW⟩ := (isCompact_range φ.continuous).elim_directed_cover
-        (fun i : c => i.1) (fun i => (hcP i.2).2.1) hcov hdU
+        (fun i : c => i.val) (fun i => (hcP i.property).2.1) hcov hdU
       exact (hcP hW).2.2.1 φ hφW
     · intro a ha b hb hne
       obtain ⟨W₁, hW₁, ha₁⟩ := mem_sUnion.mp ha
@@ -544,8 +544,8 @@ theorem isArcConnected_union_closedDisc (hS : IsSurface S) {Y Δ : Set S}
     IsArcConnected (Y ∪ Δ) := by
   have : T2Space S := hS.2.1
   obtain ⟨φ⟩ := hΔ.isOArc_discBd
-  let x₀ : S := (φ 1).1
-  have hx₀_bd : x₀ ∈ discBd Δ := (φ 1).2
+  let x₀ : S := (φ 1).val
+  have hx₀_bd : x₀ ∈ discBd Δ := (φ 1).property
   have hx₀_Y : x₀ ∈ Y := hbd hx₀_bd
   have hx₀_Δ : x₀ ∈ Δ := discBd_subset Δ hx₀_bd
   have hY_pc : IsPathConnected Y := (isArcConnected_iff_isPathConnected ⟨x₀, hx₀_Y⟩).mp hY
@@ -666,15 +666,15 @@ theorem isPlanar_of_isClosed_subset_isOpenDisc (hS : IsSurface S) {Z Y : Set S}
   have : T2Space S := hS.2.1
   obtain ⟨_, ⟨e⟩⟩ := hY
   have hZ_compact : IsCompact Z := hZ.isCompact
-  let inc : Z → Y := fun z => ⟨z.1, hZY z.2⟩
-  have hinc_cont : Continuous inc := Continuous.subtype_mk continuous_subtype_val _
-  let g : Z → EuclideanPlane := fun z => (e.symm (inc z)).1
-  have hg_cont : Continuous g := continuous_subtype_val.comp (e.symm.continuous.comp hinc_cont)
+  let inc : Z → Y := fun z => ⟨z.val, hZY z.property⟩
+  have hinc_cont : Continuous inc := Continuous.subtype_mk continuous_subtypeVal _
+  let g : Z → EuclideanPlane := fun z => (e.symm (inc z)).val
+  have hg_cont : Continuous g := continuous_subtypeVal.comp (e.symm.continuous.comp hinc_cont)
   have hg_lt : ∀ z : Z, ‖g z‖ < 1 := fun z =>
-    mem_ball_zero_iff.mp (e.symm (inc z)).2
+    mem_ball_zero_iff.mp (e.symm (inc z)).property
   have hr_exists : ∃ r : ℝ, 0 < r ∧ r < 1 ∧ ∀ z : Z, ‖g z‖ ≤ r := by
     rcases Z.eq_empty_or_nonempty with rfl | hZ_ne
-    · exact ⟨1 / 2, by norm_num, by norm_num, fun z => False.elim z.2⟩
+    · exact ⟨1 / 2, by norm_num, by norm_num, fun z => False.elim z.property⟩
     · have : Nonempty Z := hZ_ne.to_subtype
       have : CompactSpace Z := isCompact_iff_compactSpace.mp hZ_compact
       obtain ⟨z₀, _, hz₀_max⟩ :=
@@ -685,18 +685,18 @@ theorem isPlanar_of_isClosed_subset_isOpenDisc (hS : IsSurface S) {Z Y : Set S}
       have hle : ‖g z‖ ≤ ‖g z₀‖ := hz₀_max (mem_univ z)
       linarith
   obtain ⟨r, hr0, hr1, hr_bound⟩ := hr_exists
-  have hmem_open : ∀ x : ClosedUnitDisc, r • x.1 ∈ OpenUnitDisc := fun x => by
+  have hmem_open : ∀ x : ClosedUnitDisc, r • x.val ∈ OpenUnitDisc := fun x => by
     rw [OpenUnitDisc, mem_ball_zero_iff, norm_smul, Real.norm_eq_abs, abs_of_pos hr0]
-    exact (mul_le_of_le_one_right hr0.le (mem_closedBall_zero_iff.mp x.2)).trans_lt hr1
-  let scale : ClosedUnitDisc → OpenUnitDisc := fun x => ⟨r • x.1, hmem_open x⟩
+    exact (mul_le_of_le_one_right hr0.le (mem_closedBall_zero_iff.mp x.property)).trans_lt hr1
+  let scale : ClosedUnitDisc → OpenUnitDisc := fun x => ⟨r • x.val, hmem_open x⟩
   have hscale_cont : Continuous scale := by fun_prop
-  let φ : ClosedUnitDisc → S := fun x => (e (scale x)).1
+  let φ : ClosedUnitDisc → S := fun x => (e (scale x)).val
   have hφ_cont : Continuous φ :=
-    continuous_subtype_val.comp (e.continuous.comp hscale_cont)
+    continuous_subtypeVal.comp (e.continuous.comp hscale_cont)
   have hφ_inj : Injective φ := by
     intro x₁ x₂ h
     have h1 := e.injective (Subtype.ext h)
-    have h2 : r • x₁.1 = r • x₂.1 := congrArg Subtype.val h1
+    have h2 : r • x₁.val = r • x₂.val := congrArg Subtype.val h1
     exact Subtype.ext (smul_right_injective EuclideanPlane hr0.ne' h2)
   have : CompactSpace ClosedUnitDisc := isCompact_iff_compactSpace.mp (isCompact_closedBall 0 1)
   have hφ_emb : IsEmbedding φ := (hφ_cont.isClosedEmbedding hφ_inj).isEmbedding
@@ -707,7 +707,7 @@ theorem isPlanar_of_isClosed_subset_isOpenDisc (hS : IsSurface S) {Z Y : Set S}
       abs_of_pos (one_div_pos.mpr hr0), one_div_mul_eq_div, div_le_one hr0]
     exact hr_bound ⟨z, hz⟩
   refine ⟨⟨u, hu_mem⟩, ?_⟩
-  change (e ⟨r • ((1 / r) • g ⟨z, hz⟩), _⟩).1 = z
+  change (e ⟨r • ((1 / r) • g ⟨z, hz⟩), _⟩).val = z
   have hsmul : r • ((1 / r) • g ⟨z, hz⟩) = g ⟨z, hz⟩ := by
     rw [smul_smul, mul_one_div_cancel hr0.ne', one_smul]
   have heq : (⟨r • ((1 / r) • g ⟨z, hz⟩), hmem_open ⟨u, hu_mem⟩⟩ : OpenUnitDisc) =
@@ -741,10 +741,10 @@ theorem isPlanar_of_isSphere_ne_univ (hS_surf : IsSurface S) (hS : IsSphere S)
   let R : ℝ := 1 / ε
   have hR : 0 < R := one_div_pos.mpr hε
   let φ : ClosedUnitDisc → S :=
-    fun x => E.symm (sph ((R : ℂ) * complexPlane.symm x.1))
+    fun x => E.symm (sph ((R : ℂ) * complexPlane.symm x.val))
   have hφ_cont : Continuous φ :=
     E.symm.continuous.comp (isOpenEmbedding_sph.continuous.comp
-      (continuous_const.mul (complexPlane.symm.continuous.comp continuous_subtype_val)))
+      (continuous_const.mul (complexPlane.symm.continuous.comp continuous_subtypeVal)))
   have hφ_inj : Injective φ := by
     intro x₁ x₂ h
     have h1 := isOpenEmbedding_sph.injective (E.symm.injective h)

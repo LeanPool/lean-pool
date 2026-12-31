@@ -123,13 +123,13 @@ theorem sum_fixing_cycleProd (H1 : PermCongrCT) (H2 : SigmaCT)
   calc ∑ π ∈ Finset.univ.filter
         (fun π : Equiv.Perm (Fin n) => f ∘ π = f), cycleProd t π
       = ∑ πh : {π : Equiv.Perm (Fin n) // f ∘ π = f},
-          cycleProd t πh.1 :=
+          cycleProd t πh.val :=
         Finset.sum_subtype _ (fun π => by simp) _
     _ = ∑ σ : ∀ j : Fin N, Equiv.Perm {i : Fin n // f i = j},
           cycleProd t (ofFibrePerms f σ) := by
         rw [← Equiv.sum_comp (fixingEquiv f).symm
           (fun πh : {π : Equiv.Perm (Fin n) // f ∘ π = f} =>
-            cycleProd t πh.1)]
+            cycleProd t πh.val)]
         refine Finset.sum_congr rfl fun σ _ => ?_
         rw [fixingEquiv_symm_apply]
     _ = ∑ σ : ∀ j : Fin N, Equiv.Perm {i : Fin n // f i = j},
@@ -156,11 +156,11 @@ theorem colour_cycleSum (H1 : PermCongrCT) (H2 : SigmaCT)
   rw [sum_colourChar_weight α (cycleProd t)]
   rw [Finset.sum_congr rfl
     (fun (g : {g : Fin n → Fin N // ∀ j, fibreCard g j = α j})
-      (_ : g ∈ Finset.univ) => sum_fixing_cycleProd H1 H2 t g.1)]
+      (_ : g ∈ Finset.univ) => sum_fixing_cycleProd H1 H2 t g.val)]
   rw [Finset.sum_congr rfl
     (fun (g : {g : Fin n → Fin N // ∀ j, fibreCard g j = α j})
       (_ : g ∈ Finset.univ) =>
-      Finset.prod_congr rfl (fun j _ => by rw [g.2 j]))]
+      Finset.prod_congr rfl (fun j _ => by rw [g.property j]))]
   rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
   rw [Finset.prod_mul_distrib, ← mul_assoc]
   congr 1

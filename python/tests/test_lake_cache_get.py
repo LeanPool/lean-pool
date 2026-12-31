@@ -186,7 +186,7 @@ def test_partial_configuration_stops_planning(tmp_path: Path, missing: str) -> N
 @pytest.mark.parametrize(
     ("configuration", "public_check", "expected_status", "expected_calls", "publishes"),
     [
-        ({"ENABLED": ""}, "1", 0, [], False),
+        ({"ENABLED": "yes"}, "1", 1, [], False),
         ({}, "0", 0, ["verify verify-public"], False),
         ({}, "1", 0, ["verify verify-public", "plan"], True),
         ({}, "2", 2, ["verify verify-public"], False),
@@ -206,3 +206,14 @@ def test_publication_plan_checks_readability_before_building(
     assert status == expected_status
     assert calls == expected_calls
     assert ("publish=true\n" in output) == publishes
+
+
+def test_an_unconfigured_run_is_skipped_rather_than_successful() -> None:
+    """Every scheduled run was green for weeks while nothing was published."""
+    jobs = yaml.safe_load(WORKFLOW.read_text())["jobs"]
+    condition = jobs["plan"]["if"]
+    assert "vars.LAKE_CACHE_ENABLED != ''" in condition
+    assert "vars.LAKE_CACHE_ENABLED != 'false'" in condition
+    # On main every other job waits for the plan, directly or through others.
+    waits_for = {name: str(job.get("needs", "")) for name, job in jobs.items()}
+    assert all(needs for name, needs in waits_for.items() if name != "plan")

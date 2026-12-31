@@ -33,15 +33,15 @@ variable {S : Type} [TopologicalSpace S] [T2Space S]
 /-! ### Edges on a cuff -/
 
 omit [T2Space S] in
-theorem exists_edge_on_cuff (Γ : Painting S) (C : cuffs S) (f : Circle ≃ₜ C.1) :
-    ∃ e ∈ Γ.E, e ⊆ C.1 ∧ Painting.IsBorder e := by
+theorem exists_edge_on_cuff (Γ : Painting S) (C : cuffs S) (f : Circle ≃ₜ C.val) :
+    ∃ e ∈ Γ.E, e ⊆ C.val ∧ Painting.IsBorder e := by
   have hpi := Real.pi_pos
   have hinf : (arcOf f 0 1).Infinite := by
     refine (Ioo_infinite (zero_lt_one' ℝ)).image ?_
     refine (cuffPoint_injOn_Icc f (a := 0) (b := 1) (by linarith [Real.pi_gt_three])).mono ?_
     exact Ioo_subset_Icc_self
   obtain ⟨x, hx, hxV⟩ := (hinf.sdiff Γ.finite_V).nonempty
-  have hxC : x ∈ C.1 := arcOf_subset f _ _ hx
+  have hxC : x ∈ C.val := arcOf_subset f _ _ hx
   have hxb : x ∈ bd S := cuff_subset_bd C hxC
   have hm : x ∈ Γ.U \ Γ.V := ⟨Γ.bd_subset hxb, hxV⟩
   have hc : pathComponentIn (Γ.U \ Γ.V) x ∈ Γ.E := Surface.mem_arcComponentsIn_of_mem hm
@@ -51,7 +51,7 @@ theorem exists_edge_on_cuff (Γ : Painting S) (C : cuffs S) (f : Circle ≃ₜ C
   have key : ∀ C' ∈ cuffs S, x ∈ C' → C' = connectedComponentIn (bd S) x := by
     rintro _ ⟨y, -, rfl⟩ hx'
     exact connectedComponentIn_eq hx'
-  rw [key _ C.2 hxC]
+  rw [key _ C.property hxC]
   exact hc.2.2.1.isConnected.isPreconnected.subset_connectedComponentIn hxc
     (Γ.border_edge _ hc hbo).2
 
@@ -93,9 +93,9 @@ theorem edge_arc (Γ : Painting S) {e Θ : Set S} (f : Circle ≃ₜ Θ) (he : e
   have hF : IsOArc Θ := ⟨f⟩
   have hcl : closure e ⊆ Θ := closure_minimal heΘ (IsOArc.isCompact hF).isClosed
   obtain ⟨g, hne, ht⟩ := Γ.exists_line he h2
-  have hL : IsLineWithEnds (closure e) (g 0).1 (g 1).1 := ⟨g, rfl, rfl⟩
-  obtain ⟨a, ha, hax⟩ := exists_angle_in f 0 ⟨(g 0).1, hcl (g 0).2⟩
-  obtain ⟨b, hb, hby⟩ := exists_angle_in f a ⟨(g 1).1, hcl (g 1).2⟩
+  have hL : IsLineWithEnds (closure e) (g 0).val (g 1).val := ⟨g, rfl, rfl⟩
+  obtain ⟨a, ha, hax⟩ := exists_angle_in f 0 ⟨(g 0).val, hcl (g 0).property⟩
+  obtain ⟨b, hb, hby⟩ := exists_angle_in f a ⟨(g 1).val, hcl (g 1).property⟩
   change cuffPoint f a = _ at hax
   change cuffPoint f b = _ at hby
   rw [← hax, ← hby] at hL ht
@@ -134,7 +134,7 @@ theorem edge_arc (Γ : Painting S) {e Θ : Set S} (f : Circle ≃ₜ Θ) (he : e
 the
 circle. -/
 def MovesAlong (h : S ≃ₜ S) {Θ : Set S} (f : Circle ≃ₜ Θ) : Prop :=
-  ∃ ψ : Circle ≃ₜ Circle, PreservesCircleOrientation ψ ∧ ∀ z, h (f z).1 = (f (ψ z)).1
+  ∃ ψ : Circle ≃ₜ Circle, PreservesCircleOrientation ψ ∧ ∀ z, h (f z).val = (f (ψ z)).val
 
 omit [T2Space S] in
 theorem MovesAlong.symm {h : S ≃ₜ S} {Θ : Set S} {f : Circle ≃ₜ Θ} (hm : MovesAlong h f) :
@@ -162,34 +162,35 @@ theorem movesAlong_refl {Θ : Set S} (f : Circle ≃ₜ Θ) : MovesAlong (Homeom
 omit [T2Space S] in
 theorem movesAlong_of_fix {h : S ≃ₜ S} {Θ : Set S} (f : Circle ≃ₜ Θ) (hfix : ∀ x ∈ Θ, h x = x) :
     MovesAlong h f :=
-  ⟨Homeomorph.refl _, ⟨id, continuous_id, strictMono_id, fun _ ↦ rfl⟩, fun z ↦ hfix _ (f z).2⟩
+  ⟨Homeomorph.refl _, ⟨id, continuous_id, strictMono_id, fun _ ↦ rfl⟩,
+      fun z ↦ hfix _ (f z).property⟩
 
 omit [T2Space S] in
 /-- A homeomorphism that moves each cuff along one parametrization has null signature. -/
-theorem hasNullSignature_of_moves {h : S ≃ₜ S} {par : ∀ C : cuffs S, Circle ≃ₜ C.1}
+theorem hasNullSignature_of_moves {h : S ≃ₜ S} {par : ∀ C : cuffs S, Circle ≃ₜ C.val}
     (hm : ∀ C, MovesAlong h (par C)) : HasNullSignature h := by
   intro C φ hC
   obtain ⟨ψ, hψ, he⟩ := hm ⟨C, hC⟩
   let τ : Circle ≃ₜ Circle := φ.trans (par ⟨C, hC⟩).symm
   refine ⟨τ.trans (ψ.trans τ.symm), preserves_conj τ hψ, fun x ↦ ?_⟩
-  have h1 : (φ x).1 = ((par ⟨C, hC⟩) (τ x)).1 := by simp [τ]
+  have h1 : (φ x).val = ((par ⟨C, hC⟩) (τ x)).val := by simp [τ]
   rw [h1, he]
   simp [τ]
 
-variable (par : ∀ C : cuffs S, Circle ≃ₜ C.1)
+variable (par : ∀ C : cuffs S, Circle ≃ₜ C.val)
 
-theorem isClosed_cuff (hS : IsSurface S) (C : cuffs S) : IsClosed C.1 :=
-  (IsOArc.isCompact ((cuff_statement S hS).2.2 C.1 C.2)).isClosed
+theorem isClosed_cuff (hS : IsSurface S) (C : cuffs S) : IsClosed C.val :=
+  (IsOArc.isCompact ((cuff_statement S hS).2.2 C.val C.property)).isClosed
 
 theorem exists_move_one (hS : IsSurface S) (C : cuffs S) {e : Set S} {α θ : ℝ}
     (hθ : θ ∈ Ioo 0 (2 * Real.pi)) (he : e = arcOf (par C) α (α + θ)) :
-    ∃ h : S ≃ₜ S, MovesAlong h (par C) ∧ (∀ C', C' ≠ C → ∀ x ∈ C'.1, h x = x) ∧
+    ∃ h : S ≃ₜ S, MovesAlong h (par C) ∧ (∀ C', C' ≠ C → ∀ x ∈ C'.val, h x = x) ∧
       h '' e = upSide par C := by
   have hpi := Real.pi_pos
   obtain ⟨ψ, hψ, hs⟩ := exists_circle_move (Circle.exp α) hθ
-  have hopen : IsOpen (bd S \ C.1)ᶜ := by
-    refine (?_ : IsClosed (bd S \ C.1)).isOpen_compl
-    have heq : bd S \ C.1 = ⋃ C' ∈ {C' : cuffs S | C' ≠ C}, C'.1 := by
+  have hopen : IsOpen (bd S \ C.val)ᶜ := by
+    refine (?_ : IsClosed (bd S \ C.val)).isOpen_compl
+    have heq : bd S \ C.val = ⋃ C' ∈ {C' : cuffs S | C' ≠ C}, C'.val := by
       ext x
       constructor
       · rintro ⟨hx, hn⟩
@@ -202,7 +203,7 @@ theorem exists_move_one (hS : IsSurface S) (C : cuffs S) {e : Set S} {α θ : �
     rw [heq]
     have : Finite (cuffs S) := (cuff_statement S hS).2.1.to_subtype
     exact (Set.toFinite _).isClosed_biUnion fun C' _ ↦ isClosed_cuff hS C'
-  obtain ⟨h, hh, hfix⟩ := move_cuff S C.1 (bd S \ C.1)ᶜ (par C) ψ hS C.2 hopen
+  obtain ⟨h, hh, hfix⟩ := move_cuff S C.val (bd S \ C.val)ᶜ (par C) ψ hS C.property hopen
     (fun x hx hn ↦ hn.2 hx) hψ
   have hstep : ∀ s ∈ Icc 0 θ, h (cuffPoint (par C) (α + s)) = cuffPoint (par C) (Real.pi * (s / θ))
     := by
@@ -240,13 +241,13 @@ theorem exists_move_one (hS : IsSurface S) (C : cuffs S) {e : Set S} {α θ : �
 /-- All the cuffs at once. -/
 theorem exists_move (hS : IsSurface S) (Γ : Painting S) :
     ∃ h : S ≃ₜ S, (∀ C, MovesAlong h (par C)) ∧
-      ∀ C, ∃ e ∈ Γ.E, e ⊆ C.1 ∧ (tilde e).ncard = 2 ∧ h '' e = upSide par C := by
+      ∀ C, ∃ e ∈ Γ.E, e ⊆ C.val ∧ (tilde e).ncard = 2 ∧ h '' e = upSide par C := by
   have : Finite (cuffs S) := (cuff_statement S hS).2.1.to_subtype
   have := Fintype.ofFinite (cuffs S)
   classical
   have main : ∀ s : Finset (cuffs S), ∃ h : S ≃ₜ S, (∀ C, MovesAlong h (par C)) ∧
-      (∀ C, C ∉ s → ∀ x ∈ C.1, h x = x) ∧
-      ∀ C ∈ s, ∃ e ∈ Γ.E, e ⊆ C.1 ∧ (tilde e).ncard = 2 ∧ h '' e = upSide par C := by
+      (∀ C, C ∉ s → ∀ x ∈ C.val, h x = x) ∧
+      ∀ C ∈ s, ∃ e ∈ Γ.E, e ⊆ C.val ∧ (tilde e).ncard = 2 ∧ h '' e = upSide par C := by
     intro s
     induction s using Finset.induction_on with
     | empty =>

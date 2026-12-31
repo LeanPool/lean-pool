@@ -80,7 +80,7 @@ theorem exists_continuous_tilt_optimizer {u : E → ℝ} {K : Set E} (hK : IsCom
     continuous_of_compact_closed_relation
       {q : K × E | ∀ y ∈ K, u q.1.val + ⟪q.2, y - q.1.val⟫ ≤ u y} hgraph f (fun p => (hP p).2)
       (fun p x hx => Subtype.ext (huniq p x.val x.property hx))
-  have hcP : Continuous P := continuous_subtype_val.comp hfC
+  have hcP : Continuous P := continuous_subtypeVal.comp hfC
   exact ⟨P, hcP, fun p => ⟨(hP p).1, (hP p).2, huniq p⟩⟩
 
 

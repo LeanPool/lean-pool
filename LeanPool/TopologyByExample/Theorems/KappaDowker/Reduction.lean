@@ -66,7 +66,7 @@ theorem exists_card_not_normal_prod {X : Type u} [TopologicalSpace X] [T1Space X
   refine ⟨κ, ?_, ?_⟩
   · by_contra hlt
     push Not at hlt
-    have hfin : A.Finite := lt_aleph0_iff_set_finite.mp (hAκ ▸ hlt)
+    have hfin : A.Finite := mk_set_lt_aleph0_iff.mp (hAκ ▸ hlt)
     have : p ∈ A := by rwa [hfin.isClosed.closure_eq] at hpA
     exact hAp this rfl
   intro Y _ D ⟨hanti, hclosed, hempty, hdowker⟩ _

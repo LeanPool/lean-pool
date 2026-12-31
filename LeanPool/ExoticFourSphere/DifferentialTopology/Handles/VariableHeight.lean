@@ -144,8 +144,8 @@ lemma radialBody_ambientMap (b : RadialBody K i r) (c : Continuous (r ∘ i))
         b.compactRadialBody)
       (s.isClosedEmbedding.isEmbedding.continuous_iff.mpr (by
         rw [show l ∘ p = g from funext q]
-        exact t.continuous.comp continuous_subtype_val))
-      continuous_subtype_val (by
+        exact t.continuous.comp continuous_subtypeVal))
+      continuous_subtypeVal (by
         intro u v
         rw [← s.mem, q, q]
         exact t.mem)

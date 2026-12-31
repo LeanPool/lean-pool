@@ -102,12 +102,12 @@ theorem coordHom_form {V : SuperVect} {k ℓ : ℕ}
     · simp only [LinearMap.comp_apply, LinearMap.inl_apply,
         LinearMap.prodMap_apply, TensorProduct.map_tmul,
         map_zero, LinearMap.coprod_apply, TensorProduct.lift.tmul,
-        add_zero, LinearEquiv.coe_coe]
+        add_zero, LinearEquiv.coe_toLinearMap]
       exact hE u v
     · simp only [LinearMap.comp_apply, LinearMap.inr_apply,
         LinearMap.prodMap_apply, TensorProduct.map_tmul,
         map_zero, LinearMap.coprod_apply, TensorProduct.lift.tmul,
-        zero_add, LinearEquiv.coe_coe]
+        zero_add, LinearEquiv.coe_toLinearMap]
       exact hO u v
   · exact LinearMap.ext fun z => Subsingleton.elim _ _
 

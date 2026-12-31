@@ -39,7 +39,7 @@ namespace LPP.NoThreeGeodesics
 private theorem is_face_directed_of_between_rays
     (μ : Measure ℝ) [IsProbabilityMeasure μ]
     (hμ : NotAPointMass μ) (hmoment : HasAbsoluteMomentAbove μ 2)
-    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.1)
+    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.val)
     (ξ : Direction) (u : Lattice) (π leftRay rightRay : ℕ → Lattice)
     (hπStart : π 0 = u) (hπRay : IsUpRightRay π)
     (hLeftStart : leftRay 0 = u) (hLeftRay : IsUpRightRay leftRay)
@@ -73,10 +73,10 @@ private theorem is_face_directed_of_between_rays
   have hRightOrder := GeodesicGeometry.horizontal_ratio_limits_mono u π rightRay
     hπStart hπRay hRightStart hRightRay (fun n => (hBetween n).2)
   have hRatioBounds :
-      (faceLeft ξ).1.1 ≤
+      (faceLeft ξ).val.1 ≤
           liminf (fun n : ℕ => (((π n).1 - u.1 : ℤ) : ℝ) / (n : ℝ)) atTop ∧
         limsup (fun n : ℕ => (((π n).1 - u.1 : ℤ) : ℝ) / (n : ℝ)) atTop ≤
-          (faceRight ξ).1.1 := by
+          (faceRight ξ).val.1 := by
     constructor
     · have h := hLeftRatio.1
       simpa only using h.trans hLeftOrder.1
@@ -89,7 +89,7 @@ private theorem is_face_directed_of_between_rays
 private theorem exists_plus_selected_ray_event
     (μ : Measure ℝ) [IsProbabilityMeasure μ]
     (hμ : NotAPointMass μ) (hmoment : HasAbsoluteMomentAbove μ 2)
-    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.1)
+    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.val)
     (P : DirectionIndexedBusemannProcess μ g) :
     ∃ E : Set WeightEnvironment, MeasurableSet E ∧ weightLaw μ E = 1 ∧ E ⊆ P.event ∧
       ∀ ω ∈ E, ∀ (ξ : Direction) (tieEast : Bool) (u : Lattice),
@@ -99,10 +99,10 @@ private theorem exists_plus_selected_ray_event
   obtain ⟨Bm, Bp, hAgreement, hClass, hMean, hWithin, hCross, hLimits,
       _hRealization, _hUnique, hGeometry⟩ :=
     GeodesicGeometry.Canonical.exists_canonical_selected_geodesic_events
-      μ hμ hmoment g.1 hShape
+      μ hμ hmoment g.val hShape
   have hCanonicalEquality := P.canonical.2.2 Bm Bp
     ⟨hAgreement, hClass, hMean, hWithin, hCross, hLimits⟩
-  let ι := GeodesicGeometry.directionalTiltIndex μ hμ hmoment g.1 hShape
+  let ι := GeodesicGeometry.directionalTiltIndex μ hμ hmoment g.val hShape
   rcases hGeometry with ⟨hIndex, E₀, _hE₀Meas, _hE₀Full, _hE₀Shift,
     _hSelected, _hShape, hCalibrated⟩
   have hIndexP (ξ : Direction) : ι ξ true = P.tilt ξ := by
@@ -138,16 +138,16 @@ private theorem exists_plus_selected_ray_event
   have hData := hESub ω hω
   have hPω := hOrdSub hData.1
   have hFace (η : Direction) (sign : Bool) : gFace g η =
-      supportFace g.1 (GeodesicGeometry.oneSidedSupportTilt μ g.1 hShape η sign) := by
+      supportFace g.val (GeodesicGeometry.oneSidedSupportTilt μ g.val hShape η sign) := by
     apply Proof.gFace_eq_supportFace μ g hShape
     cases sign with
-    | false => exact (GeodesicGeometry.oneSidedSupportTilt_supports_and_extreme μ g.1 hShape η).1
-    | true => exact (GeodesicGeometry.oneSidedSupportTilt_supports_and_extreme μ g.1 hShape η).2.1
+    | false => exact (GeodesicGeometry.oneSidedSupportTilt_supports_and_extreme μ g.val hShape η).1
+    | true => exact (GeodesicGeometry.oneSidedSupportTilt_supports_and_extreme μ g.val hShape η).2.1
   obtain ⟨left, right, _hCompact, hInterval⟩ :=
     gFace_compact_endpoint_maps μ hμ hmoment g hShape
   -- Extend confinement from dense directions to each tie rule of the plus field.
   have hDirected := GeodesicGeometry.isDirectedInto_signedCocyclePath_of_dense
-    μ g.1 hShape (fun η _ => P.plus η ω)
+    μ g.val hShape (fun η _ => P.plus η ω)
     (fun _ _ => ⟨le_rfl, le_rfl⟩)
     (fun η ζ hηζ z => by
       have hCrossOrder := (hOrder ω hData.1 η).2 ζ (by exact_mod_cast hηζ)
@@ -178,8 +178,8 @@ private theorem exists_plus_selected_ray_event
           exact hFixed.2.1
         rw [← hFace (D n) sign]
         exact hTarget
-      · change (GeodesicGeometry.oneSidedSupportTilt μ g.1 hShape η false).1.1 <
-          (GeodesicGeometry.oneSidedSupportTilt μ g.1 hShape η true).1.1 at hExceptional
+      · change (GeodesicGeometry.oneSidedSupportTilt μ g.val hShape η false).val.1 <
+          (GeodesicGeometry.oneSidedSupportTilt μ g.val hShape η true).val.1 at hExceptional
         rw [oneSidedSupportTilt_val_eq_directionTilt μ g hShape η false,
           oneSidedSupportTilt_val_eq_directionTilt μ g hShape η true] at hExceptional
         exact (lt_irrefl _ hExceptional).elim)
@@ -195,7 +195,7 @@ plus confinement and reflection (Theorem 3.5(f)).
 theorem exists_selected_ray_geometry_event
     (μ : Measure ℝ) [IsProbabilityMeasure μ]
     (hμ : NotAPointMass μ) (hmoment : HasAbsoluteMomentAbove μ 2)
-    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.1)
+    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.val)
     (P : DirectionIndexedBusemannProcess μ g) :
     ∃ E : Set WeightEnvironment,
       MeasurableSet E ∧ weightLaw μ E = 1 ∧
@@ -272,13 +272,13 @@ theorem exists_selected_ray_geometry_event
     cases plus with
     | false => exact ⟨branchField P ξ false ω, hLaws.1, hLaws.2.1⟩
     | true => exact ⟨branchField P ξ true ω, hLaws.2.2.1, hLaws.2.2.2⟩
-  have hField : B.1 = branchField P ξ plus ω := by cases plus <;> rfl
+  have hField : B.val = branchField P ξ plus ω := by cases plus <;> rfl
   rw [← hField] at hπ
   obtain ⟨hStart, hRay, hCal⟩ := (Proof.mem_fieldGeodesics_iff ω B u π).mp hπ
   have hπSemi := Proof.isSemiInfiniteGeodesic_of_isBusemannGeodesic
     ω B u π ⟨hStart, hRay, hCal⟩
   -- Trap the calibrated ray between the two selectors of this same field.
-  have hBetween := calibrated_ray_between_recovering_paths ω B.1 B.2.2 u π hRay hStart hCal
+  have hBetween := calibrated_ray_between_recovering_paths ω B.val B.property.2 u π hRay hStart hCal
   rw [hField] at hBetween
   exact ⟨hπSemi, is_face_directed_of_between_rays μ hμ hmoment g hShape ξ u π
     (selectedCocycleGeodesic (branchField P ξ plus ω) false u)

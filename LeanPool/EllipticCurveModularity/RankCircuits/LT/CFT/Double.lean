@@ -10,6 +10,7 @@ module
 public import LeanPool.EllipticCurveModularity.RankCircuits.LT.Base.Signal
 public import Mathlib.Algebra.QuadraticAlgebra.Basic
 public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
+import Mathlib.Analysis.Calculus.Deriv.Pow
 
 /-! # A doubling result for fields that are not totally complex -/
 

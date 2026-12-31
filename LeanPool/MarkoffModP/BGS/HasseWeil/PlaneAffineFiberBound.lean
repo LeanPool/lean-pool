@@ -40,12 +40,12 @@ def affinePlaneCurvePointEquivSecondCoordinateRoots
     (f : MvPolynomial (Fin 2) K) :
     AffinePlaneCurvePoint f ≃
       Σ x : K, {y : K // (secondCoordinateSpecialization f x).eval y = 0} where
-  toFun z := ⟨z.1.1, ⟨z.1.2, by
+  toFun z := ⟨z.val.1, ⟨z.val.2, by
     rw [secondCoordinateSpecialization_eval]
-    exact z.2⟩⟩
-  invFun z := ⟨(z.1, z.2.1), by
+    exact z.property⟩⟩
+  invFun z := ⟨(z.1, z.2.val), by
     rw [← secondCoordinateSpecialization_eval]
-    exact z.2.2⟩
+    exact z.2.property⟩
   left_inv z := by
     apply Subtype.ext
     rfl
@@ -96,11 +96,11 @@ the coordinate-swapped polynomial. -/
 def affinePlaneCurvePointEquivSwap (f : MvPolynomial (Fin 2) K) :
     AffinePlaneCurvePoint f ≃
       AffinePlaneCurvePoint (swapPlaneCurveCoordinates f) where
-  toFun z := ⟨(z.1.2, z.1.1), by
+  toFun z := ⟨(z.val.2, z.val.1), by
     rw [eval_swapPlaneCurveCoordinates]
-    exact z.2⟩
-  invFun z := ⟨(z.1.2, z.1.1), by
-    have hz := z.2
+    exact z.property⟩
+  invFun z := ⟨(z.val.2, z.val.1), by
+    have hz := z.property
     rw [eval_swapPlaneCurveCoordinates] at hz
     exact hz⟩
   left_inv z := by

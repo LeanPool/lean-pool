@@ -189,7 +189,7 @@ theorem exists_expansion_integral (B : Type*) [CommRing B] [IsDedekindDomain B]
   let j := algebraMap B D
   have hj : Injective j := IsLocalization.injective D P.primeCompl_le_nonZeroDivisors
   let s : D →+* K := IsLocalization.lift (g := r)
-    (fun y : P.primeCompl => isUnit_iff_ne_zero.mpr y.2)
+    (fun y : P.primeCompl => isUnit_iff_ne_zero.mpr y.property)
   have hs (y) : s (j y) = r y := IsLocalization.lift_eq _ _
   obtain ⟨e, g, hg, hC, hX⟩ := exists_expansion_dvr (j.comp (i.comp C)) s
     (fun a => (hs _).trans ((hr _).trans (constantCoeff_C a)))

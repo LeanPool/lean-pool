@@ -44,7 +44,7 @@ theorem int_support_point_connection
     (L : {h : ℚ // 0 < h} → ProbabilityMeasure intEpiSpace)
     (Ldisc : ℕ → {h : ℚ // 0 < h} → ProbabilityMeasure intEpiSpace)
     (hmap : ∀ j h, (Ldisc j h : Measure intEpiSpace) =
-      P.map (intNaturalEpi μ (n j) (t j) (hq j) (intDuration h.1 (n j))))
+      P.map (intNaturalEpi μ (n j) (t j) (hq j) (intDuration h.val (n j))))
     (hlim : ∀ h, Tendsto (fun j => Ldisc j h) atTop (𝓝 (L h)))
     (h : {h : ℚ // 0 < h}) (E : intEpiSpace)
     (hE : E ∈ (L h : Measure intEpiSpace).support)
@@ -52,7 +52,7 @@ theorem int_support_point_connection
     (ε : ℝ) (hε : 0 < ε) :
     ∃ τ : ℚ, 0 < τ ∧ ∃ p : ℝ, 0 < p ∧
       ∀ᶠ j in atTop, ∀ a i : ℤ,
-        let m := intDuration (h.1 + 2 * τ) (n j)
+        let m := intDuration (h.val + 2 * τ) (n j)
         let q := scaleR μ (n j) (t j)
         let w := q ^ 2
         let b := symmSecant μ (t j) (w / n j)

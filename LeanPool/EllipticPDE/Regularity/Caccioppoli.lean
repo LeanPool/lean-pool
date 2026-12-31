@@ -440,7 +440,7 @@ theorem caccioppoli (Op : FullEllipticOp d) {Ω : Set (EuclideanSpace ℝ (Fin d
     by linarith, ?_⟩
   intro u f hu
   set v : H01 Ω := ⟨cutoffMul (isTestFn_mul hζ hζ) (u : H1amb Ω),
-    cutoffMul_mem_H01 (isTestFn_mul hζ hζ) u.2⟩ with hvdef
+    cutoffMul_mem_H01 (isTestFn_mul hζ hζ) u.property⟩ with hvdef
   set E : ℝ := ∑ i : Fin d, ‖mulTest hζ ((u : H1amb Ω) i.succ)‖ ^ 2 with hE
   -- Coordinate values of the test element `ζ² u`.
   have hv0 : (v : H1amb Ω) 0 = mulTest (isTestFn_mul hζ hζ) ((u : H1amb Ω) 0) := by

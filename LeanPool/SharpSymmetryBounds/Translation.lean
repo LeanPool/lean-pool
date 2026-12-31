@@ -52,16 +52,12 @@ lemma lineEquation_degree (z v : ℂ) (hv : v ≠ 0) : (lineEquation z v).totalD
   have h3 := totalDegree_sub_C_le (C (star v) * X 0 - C v * X 1 : BPoly)
     (star v * z - v * star z)
   simp only [totalDegree_C, totalDegree_X, zero_add] at h0 h1
-  have hne : (Finsupp.single (1 : Fin 2) 1 : Exponent) ≠ Finsupp.single 0 1 := by
-    intro h
-    have := congrArg (fun s : Exponent => s 0) h
-    simp at this
-  have hn0 : (0 : Exponent) ≠ Finsupp.single 0 1 := by
+  have hne : (Finsupp.single (0 : Fin 2) 1 : Exponent) ≠ Finsupp.single 1 1 := by
     intro h
     have := congrArg (fun s : Exponent => s 0) h
     simp at this
   have hc : (lineEquation z v).coeff (exponent 1 0) = star v := by
-    simp [lineEquation, exponent, coeff_C_mul, coeff_X, hne, hn0]
+    simp [lineEquation, exponent, coeff_C_mul, coeff_X, hne]
   have hs : exponent 1 0 ∈ (lineEquation z v).support := by
     rw [mem_support_iff, hc]
     exact star_ne_zero.mpr hv

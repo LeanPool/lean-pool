@@ -28,10 +28,10 @@ lemma Space.card_classes_le {E} [Field E] [CMType E] {N}
     [NeZero N] (h : ↑N ∈ differentIdeal ℤ (𝓞 E)) {n} [Fintype n] : .card (StdClasses
     (Kf E n)) ≤ (1 + 2 * shortBasisConst E n N ^ 3) ^ (4 * numInfPlaces E * card n ^ 2) := by
   choose Y l hY using fun g : StdClasses (Kf E n) ↦ exists_short_basis_stdSpace h g.out
-  let A g := g.out⁻¹.1 * (Y g).map (algebraMap ..); let G g := star (Y g) * 1 * Y g
+  let A g := g.out⁻¹.val * (Y g).map (algebraMap ..); let G g := star (Y g) * 1 * Y g
   choose r o hr using exists_rat_near_of_mem_differentIdeal NeZero.out h 0
   let X g := (A g).inv.map r
-  replace o g g' := mul_sub (A _).1 _ ((X g).map (↑)) ▸ (l g').mul (by tauto)
+  replace o g g' := mul_sub (A _).val _ ((X g).map (↑)) ▸ (l g').mul (by tauto)
   refine Set.ncard_univ _ ▸ .trans_eq (ENat.toNat_le_of_le_natCast
     (mod_cast Filling.encard_integral_le (fun g (k, i, j) ↦
     (G g * cond k (X g) 1) i j) (shortBasisConst E n N ^ 3).cast_nonneg (fun g _ (k, i, j)
@@ -51,7 +51,7 @@ lemma Space.card_classes_le {E} [Field E] [CMType E] {N}
         ‖Φ w (r x)‖ ≤ (2 * (numInfPlaces E : ℝ)) ^ 2 * (N : ℝ) := by
       simpa using hr x w
     cases k
-    · suffices ‖∑ t, star (Φ w ((Y g).1 t i)) * Φ w ((Y g).1 t j)‖ ≤
+    · suffices ‖∑ t, star (Φ w ((Y g).val t i)) * Φ w ((Y g).val t j)‖ ≤
           (shortBasisConst E n N : ℝ) ^ 3 by
         simpa [G, Matrix.mul_apply] using this
       grw [norm_sum_le]
@@ -60,7 +60,7 @@ lemma Space.card_classes_le {E} [Field E] [CMType E] {N}
       simp
       ring_nf
       gcongr <;> norm_num [NeZero.one_le]
-    · suffices ‖∑ t, (∑ s, star (Φ w ((Y g).1 s i)) * Φ w ((Y g).1 s t)) *
+    · suffices ‖∑ t, (∑ s, star (Φ w ((Y g).val s i)) * Φ w ((Y g).val s t)) *
           Φ w (r ((A g).inv t j))‖ ≤ (shortBasisConst E n N : ℝ) ^ 3 by
         simpa [X, G, Matrix.mul_apply] using this
       grw [norm_sum_le]

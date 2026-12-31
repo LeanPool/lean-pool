@@ -86,21 +86,21 @@ lemma setCofinality_eq_orderCof (s : Set α) : setCofinality s = Order.cof (↥s
         (Cardinal.mk_image_le.trans_eq hucard)
       · intro x hx
         obtain ⟨z, hz, rfl⟩ := hx
-        exact z.2
+        exact z.property
       · intro x hx
         obtain ⟨z, hz, hle⟩ := hu ⟨x, hx⟩
-        exact ⟨z.1, mem_image_of_mem _ hz, hle⟩
+        exact ⟨z.val, mem_image_of_mem _ hz, hle⟩
     · rw [← hcard]
-      let u : Set (↥s) := {z | z.1 ∈ t}
+      let u : Set (↥s) := {z | z.val ∈ t}
       have huco : IsCofinal u := by
         intro z
-        obtain ⟨y, hy, hle⟩ := hcof z.1 z.2
+        obtain ⟨y, hy, hle⟩ := hcof z.val z.property
         exact ⟨⟨y, ht hy⟩, hy, hle⟩
       have hbij : #u = #t := by
         refine Cardinal.eq.mpr ⟨?_⟩
         exact
-          { toFun := fun z => ⟨z.1.1, z.2⟩
-            invFun := fun y => ⟨⟨y.1, ht y.2⟩, y.2⟩
+          { toFun := fun z => ⟨z.val.val, z.property⟩
+            invFun := fun y => ⟨⟨y.val, ht y.property⟩, y.property⟩
             left_inv := fun z => Subtype.ext (Subtype.ext rfl)
             right_inv := fun y => Subtype.ext rfl }
       exact (Order.cof_le huco).trans_eq hbij
@@ -128,7 +128,7 @@ lemma isRegular_setCofinality {s : Set α} (hne : s.Nonempty)
     (hno : ∀ a ∈ s, ∃ b ∈ s, a < b) : Cardinal.IsRegular (setCofinality s) := by
   have : Nonempty (↥s) := nonempty_subtype.mpr hne
   have : NoMaxOrder (↥s) := ⟨fun a =>
-    let ⟨b, hb, hlt⟩ := hno a.1 a.2
+    let ⟨b, hb, hlt⟩ := hno a.val a.property
     ⟨⟨b, hb⟩, hlt⟩⟩
   simpa [setCofinality_eq_orderCof s] using isRegular_orderCof (α := ↥s)
 
@@ -159,68 +159,69 @@ noncomputable def adjoinGreatest {s t : Set L} {a b : L} (ha : a ∈ s) (hb : b 
     (e : ↥{x | x ∈ s ∧ x < a} ≃o ↥{y | y ∈ t ∧ y < b}) : ↥s ≃o ↥t where
   toFun x :=
     if h : (x : L) = a then ⟨b, hb⟩
-    else ⟨e ⟨x, x.2, lt_of_le_of_ne (hsa x x.2) h⟩, (e ⟨x, x.2, lt_of_le_of_ne (hsa x x.2) h⟩).2.1⟩
+    else ⟨e ⟨x, x.property, lt_of_le_of_ne (hsa x x.property) h⟩,
+      (e ⟨x, x.property, lt_of_le_of_ne (hsa x x.property) h⟩).property.1⟩
   invFun y :=
     if h : (y : L) = b then ⟨a, ha⟩
-    else ⟨e.symm ⟨y, y.2, lt_of_le_of_ne (htb y y.2) h⟩,
-      (e.symm ⟨y, y.2, lt_of_le_of_ne (htb y y.2) h⟩).2.1⟩
+    else ⟨e.symm ⟨y, y.property, lt_of_le_of_ne (htb y y.property) h⟩,
+      (e.symm ⟨y, y.property, lt_of_le_of_ne (htb y y.property) h⟩).property.1⟩
   left_inv x := by
     ext
     by_cases h : (x : L) = a
     · simp [h]
-    · have hx : (x : L) < a := lt_of_le_of_ne (hsa x x.2) h
-      have hne : (e ⟨x, x.2, hx⟩ : L) ≠ b := (e ⟨x, x.2, hx⟩).2.2.ne
+    · have hx : (x : L) < a := lt_of_le_of_ne (hsa x x.property) h
+      have hne : (e ⟨x, x.property, hx⟩ : L) ≠ b := (e ⟨x, x.property, hx⟩).property.2.ne
       simp [h, hne, OrderIso.symm_apply_apply]
   right_inv y := by
     ext
     by_cases h : (y : L) = b
     · simp [h]
-    · have hy : (y : L) < b := lt_of_le_of_ne (htb y y.2) h
-      have hne : (e.symm ⟨y, y.2, hy⟩ : L) ≠ a := (e.symm ⟨y, y.2, hy⟩).2.2.ne
+    · have hy : (y : L) < b := lt_of_le_of_ne (htb y y.property) h
+      have hne : (e.symm ⟨y, y.property, hy⟩ : L) ≠ a := (e.symm ⟨y, y.property, hy⟩).property.2.ne
       simp [h, hne, OrderIso.apply_symm_apply]
   map_rel_iff' {x y} := by
     by_cases hx : (x : L) = a
     · by_cases hy : (y : L) = a
       · have hxy : x = y := Subtype.ext (hx.trans hy.symm)
         simp [hxy]
-      · have hy' : (y : L) < a := lt_of_le_of_ne (hsa y y.2) hy
+      · have hy' : (y : L) < a := lt_of_le_of_ne (hsa y y.property) hy
         constructor
         · intro hle
           rw [← Subtype.coe_le_coe] at hle
           simp only [Set.mem_ofPred_eq, Equiv.coe_fn_mk, hx, ↓reduceDIte, hy, Set.sep_subset,
             Set.coe_inclusion] at hle
-          exact (not_le_of_gt (e ⟨y, y.2, hy'⟩).2.2 hle).elim
+          exact (not_le_of_gt (e ⟨y, y.property, hy'⟩).property.2 hle).elim
         · intro hle
           have hlt : (y : L) < (x : L) := by
             rw [hx]
             exact hy'
           exact (not_le_of_gt hlt (Subtype.coe_le_coe.mpr hle)).elim
     · by_cases hy : (y : L) = a
-      · have hx' : (x : L) < a := lt_of_le_of_ne (hsa x x.2) hx
+      · have hx' : (x : L) < a := lt_of_le_of_ne (hsa x x.property) hx
         constructor
         · intro _
           rw [← Subtype.coe_le_coe, hy]
-          exact hsa x x.2
+          exact hsa x x.property
         · intro _
           rw [← Subtype.coe_le_coe]
           simp only [Set.mem_ofPred_eq, Equiv.coe_fn_mk, hx, ↓reduceDIte, Set.sep_subset,
             Set.coe_inclusion, hy]
-          exact (e ⟨x, x.2, hx'⟩).2.2.le
-      · have hx' : (x : L) < a := lt_of_le_of_ne (hsa x x.2) hx
-        have hy' : (y : L) < a := lt_of_le_of_ne (hsa y y.2) hy
+          exact (e ⟨x, x.property, hx'⟩).property.2.le
+      · have hx' : (x : L) < a := lt_of_le_of_ne (hsa x x.property) hx
+        have hy' : (y : L) < a := lt_of_le_of_ne (hsa y y.property) hy
         constructor
         · intro hle
           rw [← Subtype.coe_le_coe] at hle
-          have hle' : (e ⟨x, x.2, hx'⟩ : L) ≤ e ⟨y, y.2, hy'⟩ := by
+          have hle' : (e ⟨x, x.property, hx'⟩ : L) ≤ e ⟨y, y.property, hy'⟩ := by
             simpa [hx, hy] using hle
-          have hsub : (⟨(x : L), x.2, hx'⟩ : ↥{z | z ∈ s ∧ z < a}) ≤ ⟨y, y.2, hy'⟩ :=
+          have hsub : (⟨(x : L), x.property, hx'⟩ : ↥{z | z ∈ s ∧ z < a}) ≤ ⟨y, y.property, hy'⟩ :=
             (Subtype.coe_le_coe).mp (e.map_rel_iff.mp ((Subtype.coe_le_coe).mpr hle'))
           exact (Subtype.coe_le_coe).mp hsub
         · intro hle
           rw [← Subtype.coe_le_coe]
-          have hsub : (⟨(x : L), x.2, hx'⟩ : ↥{z | z ∈ s ∧ z < a}) ≤ ⟨y, y.2, hy'⟩ :=
+          have hsub : (⟨(x : L), x.property, hx'⟩ : ↥{z | z ∈ s ∧ z < a}) ≤ ⟨y, y.property, hy'⟩ :=
             (Subtype.coe_le_coe).mpr hle
-          have hle' : (e ⟨x, x.2, hx'⟩ : L) ≤ e ⟨y, y.2, hy'⟩ :=
+          have hle' : (e ⟨x, x.property, hx'⟩ : L) ≤ e ⟨y, y.property, hy'⟩ :=
             (Subtype.coe_le_coe).mp (e.map_rel_iff.mpr hsub)
           simpa [hx, hy] using hle'
 
@@ -231,70 +232,71 @@ noncomputable def adjoinLeast {s t : Set L} {a b : L} (ha : a ∈ s) (hb : b ∈
     (e : ↥{x | x ∈ s ∧ a < x} ≃o ↥{y | y ∈ t ∧ b < y}) : ↥s ≃o ↥t where
   toFun x :=
     if h : (x : L) = a then ⟨b, hb⟩
-    else ⟨e ⟨x, x.2, lt_of_le_of_ne (hsa x x.2) (Ne.symm h)⟩,
-      (e ⟨x, x.2, lt_of_le_of_ne (hsa x x.2) (Ne.symm h)⟩).2.1⟩
+    else ⟨e ⟨x, x.property, lt_of_le_of_ne (hsa x x.property) (Ne.symm h)⟩,
+      (e ⟨x, x.property, lt_of_le_of_ne (hsa x x.property) (Ne.symm h)⟩).property.1⟩
   invFun y :=
     if h : (y : L) = b then ⟨a, ha⟩
-    else ⟨e.symm ⟨y, y.2, lt_of_le_of_ne (htb y y.2) (Ne.symm h)⟩,
-      (e.symm ⟨y, y.2, lt_of_le_of_ne (htb y y.2) (Ne.symm h)⟩).2.1⟩
+    else ⟨e.symm ⟨y, y.property, lt_of_le_of_ne (htb y y.property) (Ne.symm h)⟩,
+      (e.symm ⟨y, y.property, lt_of_le_of_ne (htb y y.property) (Ne.symm h)⟩).property.1⟩
   left_inv x := by
     ext
     by_cases h : (x : L) = a
     · simp [h]
-    · have hx : a < (x : L) := lt_of_le_of_ne (hsa x x.2) (Ne.symm h)
-      have hne : (e ⟨x, x.2, hx⟩ : L) ≠ b := Ne.symm (ne_of_lt (e ⟨x, x.2, hx⟩).2.2)
+    · have hx : a < (x : L) := lt_of_le_of_ne (hsa x x.property) (Ne.symm h)
+      have hne : (e ⟨x, x.property, hx⟩ : L) ≠ b :=
+        Ne.symm (ne_of_lt (e ⟨x, x.property, hx⟩).property.2)
       simp [h, hne, OrderIso.symm_apply_apply]
   right_inv y := by
     ext
     by_cases h : (y : L) = b
     · simp [h]
-    · have hy : b < (y : L) := lt_of_le_of_ne (htb y y.2) (Ne.symm h)
-      have hne : (e.symm ⟨y, y.2, hy⟩ : L) ≠ a :=
-        Ne.symm (ne_of_lt (e.symm ⟨y, y.2, hy⟩).2.2)
+    · have hy : b < (y : L) := lt_of_le_of_ne (htb y y.property) (Ne.symm h)
+      have hne : (e.symm ⟨y, y.property, hy⟩ : L) ≠ a :=
+        Ne.symm (ne_of_lt (e.symm ⟨y, y.property, hy⟩).property.2)
       simp [h, hne, OrderIso.apply_symm_apply]
   map_rel_iff' {x y} := by
     by_cases hx : (x : L) = a
     · by_cases hy : (y : L) = a
       · have hxy : x = y := Subtype.ext (hx.trans hy.symm)
         simp [hxy]
-      · have hy' : a < (y : L) := lt_of_le_of_ne (hsa y y.2) (Ne.symm hy)
+      · have hy' : a < (y : L) := lt_of_le_of_ne (hsa y y.property) (Ne.symm hy)
         constructor
         · intro _
           rw [← Subtype.coe_le_coe, hx]
-          exact hsa y y.2
+          exact hsa y y.property
         · intro _
           rw [← Subtype.coe_le_coe]
           simp only [Set.mem_ofPred_eq, Equiv.coe_fn_mk, hx, ↓reduceDIte, hy, Set.sep_subset,
             Set.coe_inclusion]
-          exact (e ⟨y, y.2, hy'⟩).2.2.le
+          exact (e ⟨y, y.property, hy'⟩).property.2.le
     · by_cases hy : (y : L) = a
-      · have hx' : a < (x : L) := lt_of_le_of_ne (hsa x x.2) (Ne.symm hx)
+      · have hx' : a < (x : L) := lt_of_le_of_ne (hsa x x.property) (Ne.symm hx)
         constructor
         · intro hle
           rw [← Subtype.coe_le_coe] at hle
           simp only [Set.mem_ofPred_eq, Equiv.coe_fn_mk, hx, ↓reduceDIte, Set.sep_subset,
             Set.coe_inclusion, hy] at hle
-          exact (not_le_of_gt (e ⟨x, x.2, hx'⟩).2.2 hle).elim
+          exact (not_le_of_gt (e ⟨x, x.property, hx'⟩).property.2 hle).elim
         · intro hle
           have hlt : (y : L) < (x : L) := by
             rw [hy]
             exact hx'
           exact (not_le_of_gt hlt (Subtype.coe_le_coe.mpr hle)).elim
-      · have hx' : a < (x : L) := lt_of_le_of_ne (hsa x x.2) (Ne.symm hx)
-        have hy' : a < (y : L) := lt_of_le_of_ne (hsa y y.2) (Ne.symm hy)
+      · have hx' : a < (x : L) := lt_of_le_of_ne (hsa x x.property) (Ne.symm hx)
+        have hy' : a < (y : L) := lt_of_le_of_ne (hsa y y.property) (Ne.symm hy)
         constructor
         · intro hle
           rw [← Subtype.coe_le_coe] at hle
-          have hle' : (e ⟨x, x.2, hx'⟩ : L) ≤ e ⟨y, y.2, hy'⟩ := by
+          have hle' : (e ⟨x, x.property, hx'⟩ : L) ≤ e ⟨y, y.property, hy'⟩ := by
             simpa [hx, hy] using hle
-          have hsub : (⟨(x : L), x.2, hx'⟩ : ↥{z | z ∈ s ∧ a < z}) ≤ ⟨y, y.2, hy'⟩ :=
+          have hsub : (⟨(x : L), x.property, hx'⟩ : ↥{z | z ∈ s ∧ a < z}) ≤ ⟨y, y.property, hy'⟩ :=
             (Subtype.coe_le_coe).mp (e.map_rel_iff.mp ((Subtype.coe_le_coe).mpr hle'))
           exact (Subtype.coe_le_coe).mp hsub
         · intro hle
           rw [← Subtype.coe_le_coe]
-          have hsub : (⟨(x : L), x.2, hx'⟩ : ↥{z | z ∈ s ∧ a < z}) ≤ ⟨y, y.2, hy'⟩ :=
+          have hsub : (⟨(x : L), x.property, hx'⟩ : ↥{z | z ∈ s ∧ a < z}) ≤ ⟨y, y.property, hy'⟩ :=
             (Subtype.coe_le_coe).mpr hle
-          have hle' : (e ⟨x, x.2, hx'⟩ : L) ≤ e ⟨y, y.2, hy'⟩ :=
+          have hle' : (e ⟨x, x.property, hx'⟩ : L) ≤ e ⟨y, y.property, hy'⟩ :=
             (Subtype.coe_le_coe).mp (e.map_rel_iff.mpr hsub)
           simpa [hx, hy] using hle'
 
@@ -436,9 +438,9 @@ lemma cofinality_downSet {δ : _root_.Ordinal.{u}} {A : Set (HOrder δ)} (hne : 
       obtain ⟨y, hy, hay⟩ := hcof a ha
       exact ⟨y, hy, hle.trans hay⟩
   · obtain ⟨t, ht, hcard, hcof⟩ := exists_setCofinality_witness (downSet A) hdown
-    let pick : ↥t → HOrder δ := fun y => Classical.choose (ht y.2)
+    let pick : ↥t → HOrder δ := fun y => Classical.choose (ht y.property)
     have hpick : ∀ y : ↥t, pick y ∈ A ∧ (y : HOrder δ) ≤ pick y :=
-      fun y => Classical.choose_spec (ht y.2)
+      fun y => Classical.choose_spec (ht y.property)
     refine (HOrder.setCofinality_le (t := Set.range pick) ?_ ?_).trans
       (Cardinal.mk_range_le.trans (le_of_eq hcard))
     · rintro _ ⟨y, rfl⟩
@@ -597,9 +599,9 @@ lemma coinitiality_upSet {δ : _root_.Ordinal.{u}} {A : Set (HOrder δ)} (hne : 
       obtain ⟨y, hy, hay⟩ := hcof a ha
       exact ⟨y, hy, hay.trans hle⟩
   · obtain ⟨t, ht, hcard, hcof⟩ := exists_setCoinitiality_witness (upSet A) hup
-    let pick : ↥t → HOrder δ := fun y => Classical.choose (ht y.2)
+    let pick : ↥t → HOrder δ := fun y => Classical.choose (ht y.property)
     have hpick : ∀ y : ↥t, pick y ∈ A ∧ pick y ≤ (y : HOrder δ) :=
-      fun y => Classical.choose_spec (ht y.2)
+      fun y => Classical.choose_spec (ht y.property)
     refine (HOrder.setCoinitiality_le (t := Set.range pick) ?_ ?_).trans
       (Cardinal.mk_range_le.trans (le_of_eq hcard))
     · rintro _ ⟨y, rfl⟩
@@ -720,8 +722,8 @@ open Classical in
 lemma coe_orderIso_greatest {s : Set L} {t : Set M} {p : L} {q : M}
     (hp : p ∈ s) (hq : q ∈ t) (hs : ∀ x ∈ s, x ≤ p) (ht : ∀ y ∈ t, y ≤ q)
     (e : ↥s ≃o ↥t) : (e ⟨p, hp⟩ : M) = q := by
-  have hle : (e ⟨p, hp⟩ : M) ≤ q := ht _ (e ⟨p, hp⟩).2
-  have hsym : (e.symm ⟨q, hq⟩ : L) ≤ p := hs _ (e.symm ⟨q, hq⟩).2
+  have hle : (e ⟨p, hp⟩ : M) ≤ q := ht _ (e ⟨p, hp⟩).property
+  have hsym : (e.symm ⟨q, hq⟩ : L) ≤ p := hs _ (e.symm ⟨q, hq⟩).property
   have hge : q ≤ (e ⟨p, hp⟩ : M) := by
     have hsub : e.symm ⟨q, hq⟩ ≤ ⟨p, hp⟩ := (Subtype.coe_le_coe).mp hsym
     have hsub' : ⟨q, hq⟩ ≤ e ⟨p, hp⟩ := by
@@ -734,8 +736,8 @@ open Classical in
 lemma coe_orderIso_least {s : Set L} {t : Set M} {p : L} {q : M}
     (hp : p ∈ s) (hq : q ∈ t) (hs : ∀ x ∈ s, p ≤ x) (ht : ∀ y ∈ t, q ≤ y)
     (e : ↥s ≃o ↥t) : (e ⟨p, hp⟩ : M) = q := by
-  have hge : q ≤ (e ⟨p, hp⟩ : M) := ht _ (e ⟨p, hp⟩).2
-  have hsym : p ≤ (e.symm ⟨q, hq⟩ : L) := hs _ (e.symm ⟨q, hq⟩).2
+  have hge : q ≤ (e ⟨p, hp⟩ : M) := ht _ (e ⟨p, hp⟩).property
+  have hsym : p ≤ (e.symm ⟨q, hq⟩ : L) := hs _ (e.symm ⟨q, hq⟩).property
   have hle : (e ⟨p, hp⟩ : M) ≤ q := by
     have hsub : ⟨p, hp⟩ ≤ e.symm ⟨q, hq⟩ := (Subtype.coe_le_coe).mp hsym
     have hsub' : e ⟨p, hp⟩ ≤ ⟨q, hq⟩ := by
@@ -754,23 +756,23 @@ noncomputable def glueAt {s : Set L} {t : Set M} {p : L} {q : M}
   refine StrictMono.orderIsoOfSurjective
     (fun x =>
       if hx : (x : L) ≤ p then
-        ⟨eLo ⟨x, x.2, hx⟩, (eLo ⟨x, x.2, hx⟩).2.1⟩
+        ⟨eLo ⟨x, x.property, hx⟩, (eLo ⟨x, x.property, hx⟩).property.1⟩
       else
-        ⟨eHi ⟨x, x.2, le_of_not_ge hx⟩, (eHi ⟨x, x.2, le_of_not_ge hx⟩).2.1⟩)
+        ⟨eHi ⟨x, x.property, le_of_not_ge hx⟩, (eHi ⟨x, x.property, le_of_not_ge hx⟩).property.1⟩)
     ?_ ?_
   · intro x y hxy
     by_cases hx : (x : L) ≤ p
     · by_cases hy : (y : L) ≤ p
-      · have hlt : (⟨x, x.2, hx⟩ : ↥{z | z ∈ s ∧ z ≤ p}) < ⟨y, y.2, hy⟩ :=
+      · have hlt : (⟨x, x.property, hx⟩ : ↥{z | z ∈ s ∧ z ≤ p}) < ⟨y, y.property, hy⟩ :=
           Subtype.mk_lt_mk.mpr hxy
         rw [← Subtype.coe_lt_coe]
         simpa [hx, hy] using (Subtype.coe_lt_coe).mpr (eLo.lt_iff_lt.mpr hlt)
       · have hpy : p < (y : L) := lt_of_not_ge hy
-        have hxq : (eLo ⟨x, x.2, hx⟩ : M) ≤ q := (eLo ⟨x, x.2, hx⟩).2.2
-        have hpt : (⟨p, hp, le_rfl⟩ : ↥{z | z ∈ s ∧ p ≤ z}) < ⟨y, y.2, le_of_not_ge hy⟩ :=
+        have hxq : (eLo ⟨x, x.property, hx⟩ : M) ≤ q := (eLo ⟨x, x.property, hx⟩).property.2
+        have hpt : (⟨p, hp, le_rfl⟩ : ↥{z | z ∈ s ∧ p ≤ z}) < ⟨y, y.property, le_of_not_ge hy⟩ :=
           Subtype.mk_lt_mk.mpr hpy
-        have hyq : q < (eHi ⟨y, y.2, le_of_not_ge hy⟩ : M) := by
-          have hltE : eHi ⟨p, hp, le_rfl⟩ < eHi ⟨y, y.2, le_of_not_ge hy⟩ :=
+        have hyq : q < (eHi ⟨y, y.property, le_of_not_ge hy⟩ : M) := by
+          have hltE : eHi ⟨p, hp, le_rfl⟩ < eHi ⟨y, y.property, le_of_not_ge hy⟩ :=
             eHi.lt_iff_lt.mpr hpt
           have hcoe := (Subtype.coe_lt_coe).mpr hltE
           simpa [hHi] using hcoe
@@ -778,33 +780,33 @@ noncomputable def glueAt {s : Set L} {t : Set M} {p : L} {q : M}
         simpa [hx, hy] using lt_of_le_of_lt hxq hyq
     · have hy' : ¬ (y : L) ≤ p := fun hy =>
         not_lt_of_ge (hy.trans (le_of_lt (lt_of_not_ge hx))) hxy
-      have hlt : (⟨x, x.2, le_of_not_ge hx⟩ : ↥{z | z ∈ s ∧ p ≤ z}) <
-          ⟨y, y.2, le_of_not_ge hy'⟩ := Subtype.mk_lt_mk.mpr hxy
+      have hlt : (⟨x, x.property, le_of_not_ge hx⟩ : ↥{z | z ∈ s ∧ p ≤ z}) <
+          ⟨y, y.property, le_of_not_ge hy'⟩ := Subtype.mk_lt_mk.mpr hxy
       rw [← Subtype.coe_lt_coe]
       simpa [hx, hy'] using (Subtype.coe_lt_coe).mpr (eHi.lt_iff_lt.mpr hlt)
   · intro y
     by_cases hy : (y : M) ≤ q
-    · let x := eLo.symm ⟨y, y.2, hy⟩
-      refine ⟨⟨x, x.2.1⟩, ?_⟩
-      have hx : (x : L) ≤ p := x.2.2
-      have happ : eLo x = ⟨y, y.2, hy⟩ := eLo.apply_symm_apply _
+    · let x := eLo.symm ⟨y, y.property, hy⟩
+      refine ⟨⟨x, x.property.1⟩, ?_⟩
+      have hx : (x : L) ≤ p := x.property.2
+      have happ : eLo x = ⟨y, y.property, hy⟩ := eLo.apply_symm_apply _
       apply Subtype.ext
       simpa [hx] using congrArg (fun z : ↥{w | w ∈ t ∧ w ≤ q} => (z : M)) happ
-    · let x := eHi.symm ⟨y, y.2, le_of_not_ge hy⟩
-      refine ⟨⟨x, x.2.1⟩, ?_⟩
-      have hxle : p ≤ (x : L) := x.2.2
+    · let x := eHi.symm ⟨y, y.property, le_of_not_ge hy⟩
+      refine ⟨⟨x, x.property.1⟩, ?_⟩
+      have hxle : p ≤ (x : L) := x.property.2
       have hx : ¬ (x : L) ≤ p := by
         intro hle
         have hxeq : (x : L) = p := le_antisymm hle hxle
         have hxsub : x = ⟨p, hp, le_rfl⟩ := Subtype.ext hxeq
-        have happ : eHi x = ⟨y, y.2, le_of_not_ge hy⟩ := eHi.apply_symm_apply _
+        have happ : eHi x = ⟨y, y.property, le_of_not_ge hy⟩ := eHi.apply_symm_apply _
         have hyq : (y : M) = q := by
           have hcoe := congrArg (fun z : ↥{w | w ∈ t ∧ q ≤ w} => (z : M)) happ
           rw [hxsub] at hcoe
           rw [hHi] at hcoe
           exact hcoe.symm
         exact (ne_of_gt (lt_of_not_ge hy)) hyq
-      have happ : eHi x = ⟨y, y.2, le_of_not_ge hy⟩ := eHi.apply_symm_apply _
+      have happ : eHi x = ⟨y, y.property, le_of_not_ge hy⟩ := eHi.apply_symm_apply _
       apply Subtype.ext
       simpa [hx] using congrArg (fun z : ↥{w | w ∈ t ∧ q ≤ w} => (z : M)) happ
 
@@ -846,30 +848,32 @@ open Classical in
 noncomputable def entryIso {ι : Type v} {α β : Type v} [LinearOrder α] [LinearOrder β]
     {xs : ι → α} {ys : ι → β} (h : SameOrderDiagram xs ys) (lower : Set ι) :
     ↥(xs '' lower) ≃o ↥(ys '' lower) where
-  toFun x := ⟨ys (entryPick xs (x : α) x.2), mem_image_of_mem _ (entryPick_mem xs _ x.2).1⟩
-  invFun y := ⟨xs (entryPick ys (y : β) y.2), mem_image_of_mem _ (entryPick_mem ys _ y.2).1⟩
+  toFun x :=
+    ⟨ys (entryPick xs (x : α) x.property), mem_image_of_mem _ (entryPick_mem xs _ x.property).1⟩
+  invFun y :=
+    ⟨xs (entryPick ys (y : β) y.property), mem_image_of_mem _ (entryPick_mem ys _ y.property).1⟩
   left_inv x := by
     ext
     dsimp
-    have hi := entryPick_mem xs (x : α) x.2
-    have hj := entryPick_mem ys (ys (entryPick xs (x : α) x.2))
+    have hi := entryPick_mem xs (x : α) x.property
+    have hj := entryPick_mem ys (ys (entryPick xs (x : α) x.property))
       (mem_image_of_mem _ hi.1)
     rw [(h.1 _ _).mpr hj.2]
     exact hi.2
   right_inv y := by
     ext
     dsimp
-    have hi := entryPick_mem ys (y : β) y.2
-    have hj := entryPick_mem xs (xs (entryPick ys (y : β) y.2))
+    have hi := entryPick_mem ys (y : β) y.property
+    have hj := entryPick_mem xs (xs (entryPick ys (y : β) y.property))
       (mem_image_of_mem _ hi.1)
     rw [(h.1 _ _).mp hj.2]
     exact hi.2
   map_rel_iff' {x y} := by
     dsimp
     rw [← Subtype.coe_le_coe, ← Subtype.coe_le_coe]
-    have hx := (entryPick_mem xs (x : α) x.2).2
-    have hy := (entryPick_mem xs (y : α) y.2).2
-    have hle := diagram_le h (entryPick xs (x : α) x.2) (entryPick xs (y : α) y.2)
+    have hx := (entryPick_mem xs (x : α) x.property).2
+    have hy := (entryPick_mem xs (y : α) y.property).2
+    have hle := diagram_le h (entryPick xs (x : α) x.property) (entryPick xs (y : α) y.property)
     rw [hx, hy] at hle
     exact hle.symm
 
@@ -879,18 +883,18 @@ lemma setCoinitiality_subtype_iso {α β : Type v} [LinearOrder α] [LinearOrder
   by_cases hne : s.Nonempty
   · have hne' : t.Nonempty := by
       obtain ⟨a, ha⟩ := hne
-      exact ⟨e ⟨a, ha⟩, (e ⟨a, ha⟩).2⟩
+      exact ⟨e ⟨a, ha⟩, (e ⟨a, ha⟩).property⟩
     apply le_antisymm
     · obtain ⟨u, hu, hcard, hcof⟩ := exists_setCoinitiality_witness t hne'
-      let f : ↥u → α := fun y => e.symm ⟨y.1, hu y.2⟩
+      let f : ↥u → α := fun y => e.symm ⟨y.val, hu y.property⟩
       refine (HOrder.setCoinitiality_le (t := Set.range f) ?_ ?_).trans
         (Cardinal.mk_range_le.trans (le_of_eq (by
           have htu : #↥u = #u := rfl
           rw [htu, hcard])))
       · rintro _ ⟨y, rfl⟩
-        exact (e.symm ⟨y.1, hu y.2⟩).2
+        exact (e.symm ⟨y.val, hu y.property⟩).property
       · intro x hx
-        obtain ⟨y, hy, hle⟩ := hcof (e ⟨x, hx⟩) (e ⟨x, hx⟩).2
+        obtain ⟨y, hy, hle⟩ := hcof (e ⟨x, hx⟩) (e ⟨x, hx⟩).property
         have hyt : (⟨y, hu hy⟩ : ↥t) ≤ e ⟨x, hx⟩ := by
           rw [← Subtype.coe_le_coe]
           exact hle
@@ -898,13 +902,13 @@ lemma setCoinitiality_subtype_iso {α β : Type v} [LinearOrder α] [LinearOrder
           simpa using e.symm.monotone hyt
         exact ⟨f ⟨y, hy⟩, ⟨⟨y, hy⟩, rfl⟩, (Subtype.coe_le_coe).mpr hsub⟩
     · obtain ⟨u, hu, hcard, hcof⟩ := exists_setCoinitiality_witness s hne
-      let f : ↥u → β := fun y => e ⟨y.1, hu y.2⟩
+      let f : ↥u → β := fun y => e ⟨y.val, hu y.property⟩
       refine (HOrder.setCoinitiality_le (t := Set.range f) ?_ ?_).trans
         (Cardinal.mk_range_le.trans (le_of_eq (by rw [hcard])))
       · rintro _ ⟨y, rfl⟩
-        exact (e ⟨y.1, hu y.2⟩).2
+        exact (e ⟨y.val, hu y.property⟩).property
       · intro z hz
-        obtain ⟨y, hy, hle⟩ := hcof (e.symm ⟨z, hz⟩) (e.symm ⟨z, hz⟩).2
+        obtain ⟨y, hy, hle⟩ := hcof (e.symm ⟨z, hz⟩) (e.symm ⟨z, hz⟩).property
         have hyt : (⟨y, hu hy⟩ : ↥s) ≤ e.symm ⟨z, hz⟩ := by
           rw [← Subtype.coe_le_coe]
           exact hle
@@ -916,7 +920,7 @@ lemma setCoinitiality_subtype_iso {α β : Type v} [LinearOrder α] [LinearOrder
       ext y
       constructor
       · intro hy
-        have hmem := (e.symm ⟨y, hy⟩).2
+        have hmem := (e.symm ⟨y, hy⟩).property
         simp [hempty] at hmem
       · intro hy
         simp [] at hy
@@ -1115,7 +1119,7 @@ noncomputable def belowPortion {δ : _root_.Ordinal.{u}} (hδ : Order.IsSuccLimi
           Set (HOrder δ)).orderIsoOfEq (rightHalf (xs i) p) hxs).trans
         ((iocIso hap hbq).trans ((rightHalf (ys i) q).orderIsoOfEq
           {y | y ∈ strictSlot (ys '' lower) (ys '' upper) ∧ y ≤ q} hys.symm))
-    · have hneA : (xs '' lower).Nonempty := Set.nonempty_iff_ne_empty.mpr hempty
+    · have hneA : (xs '' lower).Nonempty := Set.ne_empty_iff_nonempty.mp hempty
       have hneB : (ys '' lower).Nonempty := by
         obtain ⟨a, ha⟩ := hneA
         obtain ⟨i, hi, rfl⟩ := ha
@@ -1257,7 +1261,7 @@ noncomputable def abovePortion {δ : _root_.Ordinal.{u}} (hδ : Order.IsSuccLimi
           Set (HOrder δ)).orderIsoOfEq (Ico p (xs i)) hxs).trans
         ((icoIso hpb hqc).trans ((Ico q (ys i)).orderIsoOfEq
           {y | y ∈ strictSlot (ys '' lower) (ys '' upper) ∧ q ≤ y} hys.symm))
-    · have hneA : (xs '' upper).Nonempty := Set.nonempty_iff_ne_empty.mpr hempty
+    · have hneA : (xs '' upper).Nonempty := Set.ne_empty_iff_nonempty.mp hempty
       have hneB : (ys '' upper).Nonempty := by
         obtain ⟨a, ha⟩ := hneA
         obtain ⟨i, hi, rfl⟩ := ha
@@ -1478,7 +1482,7 @@ lemma orbitMap_strictMono {δ : _root_.Ordinal.{u}} (hδ : Order.IsSuccLimit δ)
       unfold orbitMap
       rw [dite_eq_left hx, dite_eq_right hy]
       have hmem := (slotIso hδ hcf hι hdiag hocc {k | xs k < y} {k | y < xs k}
-        ⟨y, mem_strictSlot_of_not_entry xs y hy⟩).2
+        ⟨y, mem_strictSlot_of_not_entry xs y hy⟩).property
       have hiLt : xs i < y := by
         rw [hi]
         exact hxy
@@ -1489,7 +1493,7 @@ lemma orbitMap_strictMono {δ : _root_.Ordinal.{u}} (hδ : Order.IsSuccLimit δ)
       unfold orbitMap
       rw [dite_eq_right hx, dite_eq_left hy]
       have hmem := (slotIso hδ hcf hι hdiag hocc {k | xs k < x} {k | x < xs k}
-        ⟨x, mem_strictSlot_of_not_entry xs x hx⟩).2
+        ⟨x, mem_strictSlot_of_not_entry xs x hx⟩).property
       have hjLt : x < xs j := by
         rw [hj]
         exact hxy
@@ -1514,13 +1518,13 @@ lemma orbitMap_strictMono {δ : _root_.Ordinal.{u}} (hδ : Order.IsSuccLimit δ)
           unfold orbitMap
           rw [dite_eq_right hx]
           have hmem := (slotIso hδ hcf hι hdiag hocc {k | xs k < x} {k | x < xs k}
-            ⟨x, mem_strictSlot_of_not_entry xs x hx⟩).2
+            ⟨x, mem_strictSlot_of_not_entry xs x hx⟩).property
           exact hmem.2.2.2 (ys i) (mem_image_of_mem _ hxi)
         have hright : ys i < orbitMap hδ hcf hι xs ys hdiag hocc y := by
           unfold orbitMap
           rw [dite_eq_right hy]
           have hmem := (slotIso hδ hcf hι hdiag hocc {k | xs k < y} {k | y < xs k}
-            ⟨y, mem_strictSlot_of_not_entry xs y hy⟩).2
+            ⟨y, mem_strictSlot_of_not_entry xs y hy⟩).property
           exact hmem.2.2.1 (ys i) (mem_image_of_mem _ hiy)
         exact hleft.trans hright
 
@@ -1547,14 +1551,14 @@ lemma orbitMap_surjective {δ : _root_.Ordinal.{u}} (hδ : Order.IsSuccLimit δ)
     have hxnot : ¬ ∃ i, xs i = (xSub : HOrder δ) := by
       intro h
       obtain ⟨i, hi⟩ := h
-      have hnotL : (xSub : HOrder δ) ∉ xs '' lower := xSub.2.1
-      have hnotU : (xSub : HOrder δ) ∉ xs '' upper := xSub.2.2.1
+      have hnotL : (xSub : HOrder δ) ∉ xs '' lower := xSub.property.1
+      have hnotU : (xSub : HOrder δ) ∉ xs '' upper := xSub.property.2.1
       rcases lt_trichotomy (ys i) z with hlt | heq | hgt
       · exact hnotL (by rw [← hi]; exact mem_image_of_mem _ hlt)
       · exact hz ⟨i, heq⟩
       · exact hnotU (by rw [← hi]; exact mem_image_of_mem _ hgt)
-    have hlow : ∀ a ∈ xs '' lower, a < (xSub : HOrder δ) := xSub.2.2.2.1
-    have hup : ∀ b ∈ xs '' upper, (xSub : HOrder δ) < b := xSub.2.2.2.2
+    have hlow : ∀ a ∈ xs '' lower, a < (xSub : HOrder δ) := xSub.property.2.2.1
+    have hup : ∀ b ∈ xs '' upper, (xSub : HOrder δ) < b := xSub.property.2.2.2
     have hbelow : {i | xs i < (xSub : HOrder δ)} = lower := by
       ext i
       constructor
@@ -1575,7 +1579,7 @@ lemma orbitMap_surjective {δ : _root_.Ordinal.{u}} (hδ : Order.IsSuccLimit δ)
         · exact hgt
       · intro hi
         exact hup (xs i) (mem_image_of_mem _ hi)
-    have hxmem : (xSub : HOrder δ) ∈ strictSlot (xs '' lower) (xs '' upper) := xSub.2
+    have hxmem : (xSub : HOrder δ) ∈ strictSlot (xs '' lower) (xs '' upper) := xSub.property
     have hxeq := slotIso_cast hδ hcf hι hdiag hocc hbelow habove
       (mem_strictSlot_of_not_entry xs (xSub : HOrder δ) hxnot) hxmem
     unfold orbitMap

@@ -67,11 +67,11 @@ theorem CentralAt.pairLift_toricG2_le_pairCharge (hX : PolytopeSet X)
     rw [pairCharge_eq_pairLift, pairLift_mk, pairLift_mk]
     obtain ⟨hG, h4⟩ := CentralAt.polytopeSet_facet hX G
     have h2 := CentralAt.two_mul_ncard_facet_le hX hfull hc h5 G
-    have hv : vertexSurplus (G.1 : Set E) ≤ 4 := by unfold vertexSurplus; omega
+    have hv : vertexSurplus (G.val : Set E) ≤ 4 := by unfold vertexSurplus; omega
     have hu := hG.charge_nonneg_of_finrank_eq_four h4
     have hg := hG.four_mul_toricG2_le_of_nine h4 hv
-    have hnD : ¬ (vertexSurplus (G.1 : Set E) = 4 ∧ charge (G.1 : Set E) = 0) := fun h ↦
-      hD G.1 G.2 ((hG.vertexSurplus_eq_four_and_charge_eq_zero_iff h4).1 h)
+    have hnD : ¬ (vertexSurplus (G.val : Set E) = 4 ∧ charge (G.val : Set E) = 0) := fun h ↦
+      hD G.val G.property ((hG.vertexSurplus_eq_four_and_charge_eq_zero_iff h4).1 h)
     simp only [hnD, ↓reduceIte] at hg
     omega
 
@@ -96,14 +96,14 @@ theorem CentralAt.pairLift_toricG2_add_one_le_pairCharge_of_selectsK4
   have hCR : F.ofFace C₀ ≤ F.ofFace R₀ := hC₀R
   -- the ridge `Y ≤ G` through `C` with five vertices
   obtain ⟨Y, hY, hCY, hYG, -, hY5⟩ := CentralAt.exists_qpMate_of_selectsK4 hX hfull hc h5 h18 hF
-    hA hK4 hR hRF G.2 hRG hGF hC₀ hC₀4 hCR
+    hA hK4 hR hRF G.property hRG hGF hC₀ hC₀4 hCR
   -- clause (b) in the four-polytope `G`, with at most nine vertices
   obtain ⟨hG, h4⟩ := CentralAt.polytopeSet_facet hX G
   have h2 := CentralAt.two_mul_ncard_facet_le hX hfull hc h5 G
-  have hv : vertexSurplus (G.1 : Set E) ≤ 4 := by unfold vertexSurplus; omega
-  let C' : Face (G.1 : Set E) :=
-    ⟨F.ofFace C₀, (F.ofFace C₀).isFaceOf.of_subset G.1.isFaceOf (hCY.trans hYG)⟩
-  let Y' : Face (G.1 : Set E) := ⟨Y, Y.isFaceOf.of_subset G.1.isFaceOf hYG⟩
+  have hv : vertexSurplus (G.val : Set E) ≤ 4 := by unfold vertexSurplus; omega
+  let C' : Face (G.val : Set E) :=
+    ⟨F.ofFace C₀, (F.ofFace C₀).isFaceOf.of_subset G.val.isFaceOf (hCY.trans hYG)⟩
+  let Y' : Face (G.val : Set E) := ⟨Y, Y.isFaceOf.of_subset G.val.isFaceOf hYG⟩
   exact hG.toricG2_add_one_le_charge_of_capped h4 hv (Q := C') (Y := Y') hC₀4 hY hCY hY5
 
 /-- **Packet charge (c)**, `4 A + G ≤ S`: on a
@@ -127,7 +127,7 @@ theorem CentralAt.packet_stress_budget (hX : PolytopeSet X)
     Finset.univ.filter fun ν ↦ IsPrismAdjacent π ν
   have ht : ∀ π ∈ 𝒜.toFinset, (t π).card = 4 := fun π hπ ↦ by
     obtain ⟨F, rfl, hA⟩ := h𝒜 π (Set.mem_toFinset.1 hπ)
-    rw [← (CentralAt.prismNeighbours_of_source hX hfull hc h5 h18 F.2 hA).1,
+    rw [← (CentralAt.prismNeighbours_of_source hX hfull hc h5 h18 F.property hA).1,
       Nat.card_eq_fintype_card, Fintype.card_subtype]
   have hd : ∀ π ∈ 𝒜.toFinset, ∀ π' ∈ 𝒜.toFinset, π ≠ π' → Disjoint (t π) (t π') :=
     fun π hπ π' hπ' hne ↦ by
@@ -149,7 +149,8 @@ theorem CentralAt.packet_stress_budget (hX : PolytopeSet X)
     · obtain ⟨π, hπ, hνπ⟩ := Finset.mem_biUnion.1 hν
       obtain ⟨F, rfl, hA⟩ := h𝒜 π (Set.mem_toFinset.1 hπ)
       have := CentralAt.pairLift_toricG2_add_one_le_pairCharge_of_selectsK4 hX hfull hc h5 h18
-        F.2 hA (CentralAt.selectsK4_of_polygonDefect_lt_six hX hfull hc h5 h18 F.2 hA hV)
+        F.property hA (CentralAt.selectsK4_of_polygonDefect_lt_six hX hfull hc h5 h18 F.property hA
+            hV)
         (Finset.mem_filter.1 hνπ).2
       omega
     · have := CentralAt.pairLift_toricG2_le_pairCharge hX hfull hc h5 h18.le hD ν

@@ -63,16 +63,18 @@ theorem mark₂_data (hK : 𝒦 ⊆ V) (hVU : V ⊆ U) (M : Height.Mark₂ 𝒦 
   have a2 : ∀ z ∈ U \ 𝒦, g z ∈ V \ 𝒦 := fun z hz =>
     ⟨m2 hz.1, fun h => hz.2 (by rw [← hΦ]; exact ⟨g z, h, r hz.1⟩)⟩
   refine
-    ⟨⟨⟨fun x => ⟨Φ x, a1 x x.2⟩, fun x => ⟨g x, a2 x x.2⟩, fun x => Subtype.ext (l x.2.1),
-          fun x => Subtype.ext (r x.2.1)⟩,
+    ⟨⟨⟨fun x => ⟨Φ x, a1 x x.property⟩, fun x => ⟨g x, a2 x x.property⟩,
+        fun x => Subtype.ext (l x.property.1),
+          fun x => Subtype.ext (r x.property.1)⟩,
         ?_, ?_⟩,
-      ⟨fun z => ⟨H (z.1, z.2), hH.maps ⟨z.1.2, z.2.2⟩⟩, ?_⟩, fun x =>
-      Subtype.ext (hH.zero x x.2), fun x => Subtype.ext (hH.one x x.2), N, hN, hKN,
-      fun t x hx => hc t t.2 x ⟨hx, x.2⟩⟩
-  · exact Continuous.subtype_mk (c1.comp_continuous continuous_subtype_val fun x => x.2.1) _
-  · exact Continuous.subtype_mk (c2.comp_continuous continuous_subtype_val fun x => x.2.1) _
+      ⟨fun z => ⟨H (z.1, z.2), hH.maps ⟨z.1.property, z.2.property⟩⟩, ?_⟩, fun x =>
+      Subtype.ext (hH.zero x x.property), fun x => Subtype.ext (hH.one x x.property), N, hN, hKN,
+      fun t x hx => hc t t.property x ⟨hx, x.property⟩⟩
+  · exact Continuous.subtype_mk (c1.comp_continuous continuous_subtypeVal fun x => x.property.1) _
+  · exact Continuous.subtype_mk (c2.comp_continuous continuous_subtypeVal fun x => x.property.1) _
   · exact
-      Continuous.subtype_mk (hH.cont.comp_continuous (by fun_prop) fun z => ⟨z.1.2, z.2.2⟩)
+      Continuous.subtype_mk (hH.cont.comp_continuous (by fun_prop) fun z => ⟨z.1.property,
+          z.2.property⟩)
         _
 
 end MLC.WeightInj

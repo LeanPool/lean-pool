@@ -35,7 +35,7 @@ private def integerPeriodEquiv : ℤ ≃ AddSubgroup.zmultiples (1 : ℝ) := by
     have hc : (k : ℝ) = (l : ℝ) := congrArg Subtype.val h
     exact_mod_cast hc
   · intro x
-    obtain ⟨k, hk⟩ := x.2
+    obtain ⟨k, hk⟩ := x.property
     refine ⟨k, Subtype.ext ?_⟩
     simpa only [zsmul_eq_mul, mul_one] using hk
 

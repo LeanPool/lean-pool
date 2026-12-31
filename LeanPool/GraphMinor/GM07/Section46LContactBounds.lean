@@ -34,9 +34,9 @@ theorem L_edge_contact_bound {S : Type*} [TopologicalSpace S] [T2Space S]
     {μ w : ℕ} (s t : longSeamEdges G J μ w → unitInterval)
     (W : longSeamEdges G J μ w → Set S)
     (hcuts : ∀ e, s e ∈ Ioo 0 1 ∧ t e ∈ Ioo 0 1 ∧ s e < t e ∧
-      W e = {γ e.1 (s e), γ e.1 (t e)})
-    (hleft : ∀ e, (γ e.1 '' Iic (s e) ∩ G.V).ncard = μ + 1)
-    (hright : ∀ e, (γ e.1 '' Ici (t e) ∩ G.V).ncard = μ + 1)
+      W e = {γ e.val (s e), γ e.val (t e)})
+    (hleft : ∀ e, (γ e.val '' Iic (s e) ∩ G.V).ncard = μ + 1)
+    (hright : ∀ e, (γ e.val '' Ici (t e) ∩ G.V).ncard = μ + 1)
     (hU : J'.U = J.U) (hV : J'.V = J.V ∪ ⋃ e, W e)
     (hLE : L.E = forestSeamEdges J' (centralEdges G J μ w γ s t)) :
     ∀ f ∈ L.E, (closure f ∩ G.V).ncard ≤ w + 2 * μ + 1 := by
@@ -51,13 +51,13 @@ theorem L_edge_contact_bound {S : Type*} [TopologicalSpace S] [T2Space S]
     have hc := hcuts e
     rcases he with rfl | rfl | rfl
     · have hIcc : Icc (0 : unitInterval) (s e) = Iic (s e) := by ext x; simp
-      rw [closure_image_Ioo_eq_Icc hγ e.2.1 hc.1.1 (.inr hc.1.2), hIcc, hleft e]
+      rw [closure_image_Ioo_eq_Icc hγ e.property.1 hc.1.1 (.inr hc.1.2), hIcc, hleft e]
       omega
     · exact (hf.2.1 ⟨e, rfl⟩).elim
     · have hIcc : Icc (t e) (1 : unitInterval) = Ici (t e) := by
         ext x
         exact ⟨fun h => h.1, fun h => ⟨h, le_top⟩⟩
-      rw [closure_image_Ioo_eq_Icc hγ e.2.1 hc.2.1.2 (.inl hc.2.1.1), hIcc, hright e]
+      rw [closure_image_Ioo_eq_Icc hγ e.property.1 hc.2.1.2 (.inl hc.2.1.1), hIcc, hright e]
       omega
 
 end GraphMinor.GM07

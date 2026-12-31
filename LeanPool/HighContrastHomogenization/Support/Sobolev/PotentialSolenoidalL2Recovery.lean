@@ -504,12 +504,12 @@ theorem mem_flux_memVectorL2
 noncomputable def toCorrectionFieldData
     {d : ℕ} {U : Set (Vec d)}
     (F : correctionFieldSubmodule U) : CorrectionFieldData U where
-  potential := fun x => (F.1 x).1
-  flux := fun x => (F.1 x).2
-  potential_memL2 := mem_potential_memVectorL2 F.2
-  flux_memL2 := mem_flux_memVectorL2 F.2
-  isPotentialZeroTrace := F.2.2.1
-  isSolenoidalZeroNormalTrace := F.2.2.2
+  potential := fun x => (F.val x).1
+  flux := fun x => (F.val x).2
+  potential_memL2 := mem_potential_memVectorL2 F.property
+  flux_memL2 := mem_flux_memVectorL2 F.property
+  isPotentialZeroTrace := F.property.2.1
+  isSolenoidalZeroNormalTrace := F.property.2.2
 
 @[simp] theorem toCorrectionFieldData_toBlockField
     {d : ℕ} {U : Set (Vec d)}
@@ -531,27 +531,27 @@ noncomputable def correctionFieldSubmoduleToBlockSubmodule
       ((PotentialSolenoidalL2Data.ofSubmoduleClosures
         U).blockPotentialZeroTraceSolenoidalZeroNormalTrace.toSubmodule) where
   toFun := fun F =>
-    ⟨toBlockL2 F.2.1,
+    ⟨toBlockL2 F.property.1,
       by
         let M : PotentialSolenoidalL2Data U := PotentialSolenoidalL2Data.ofSubmoduleClosures U
         exact M.mem_blockPotentialZeroTraceSolenoidalZeroNormalTrace
-          (memVectorL2_fst_of_memBlockL2 (U := U) F.2.1)
-          (memVectorL2_snd_of_memBlockL2 (U := U) F.2.1)
-          F.2.2.1 F.2.2.2⟩
+          (memVectorL2_fst_of_memBlockL2 (U := U) F.property.1)
+          (memVectorL2_snd_of_memBlockL2 (U := U) F.property.1)
+          F.property.2.1 F.property.2.2⟩
   map_add' := by
     intro F G
     apply Subtype.ext
     exact toBlockL2OfComponents_add
-      (memVectorL2_fst_of_memBlockL2 (U := U) F.2.1)
-      (memVectorL2_snd_of_memBlockL2 (U := U) F.2.1)
-      (memVectorL2_fst_of_memBlockL2 (U := U) G.2.1)
-      (memVectorL2_snd_of_memBlockL2 (U := U) G.2.1)
+      (memVectorL2_fst_of_memBlockL2 (U := U) F.property.1)
+      (memVectorL2_snd_of_memBlockL2 (U := U) F.property.1)
+      (memVectorL2_fst_of_memBlockL2 (U := U) G.property.1)
+      (memVectorL2_snd_of_memBlockL2 (U := U) G.property.1)
   map_smul' := by
     intro c F
     apply Subtype.ext
     exact toBlockL2OfComponents_smul c
-      (memVectorL2_fst_of_memBlockL2 (U := U) F.2.1)
-      (memVectorL2_snd_of_memBlockL2 (U := U) F.2.1)
+      (memVectorL2_fst_of_memBlockL2 (U := U) F.property.1)
+      (memVectorL2_snd_of_memBlockL2 (U := U) F.property.1)
 
 theorem correctionToBlock_surjective_of_traceClosure
     {d : ℕ} {U : Set (Vec d)}
@@ -562,11 +562,11 @@ theorem correctionToBlock_surjective_of_traceClosure
   have hpotMem : blockFstCLM (U := U) X ∈ M.potentialZeroTrace := by
     exact
       PotentialSolenoidalL2Data.potentialZeroTrace_mem_of_blockZeroTraceSolenoidal
-        (U := U) X X.2
+        (U := U) X X.property
   have hsolMem : blockSndCLM (U := U) X ∈ M.solenoidalZeroNormalTrace := by
     exact
       PotentialSolenoidalL2Data.mem_solenoidalZeroNormalTrace_of_submoduleClosure
-        (U := U) X X.2
+        (U := U) X X.property
   let F : correctionFieldSubmodule U :=
     ⟨blockField (blockFstCLM (U := U) X) (blockSndCLM (U := U) X),
       memBlockL2_blockField
@@ -825,7 +825,7 @@ the corresponding element of the original block correction subspace. -/
 noncomputable def toBlockCorrectionSubmodule (M : PotentialSolenoidalL2RecoveryData U) :
     M.toMuCorrectionSpaceData.correctionSpace.toSubmodule →
       M.blockPotentialZeroTraceSolenoidalZeroNormalTrace.toSubmodule :=
-  fun X => ⟨hilbertBlockL2ToBlockL2 (U := U) X, X.2⟩
+  fun X => ⟨hilbertBlockL2ToBlockL2 (U := U) X, X.property⟩
 
 theorem toBlockCorrectionSubmodule_add (M : PotentialSolenoidalL2RecoveryData U)
     (X Y : M.toMuCorrectionSpaceData.correctionSpace.toSubmodule) :

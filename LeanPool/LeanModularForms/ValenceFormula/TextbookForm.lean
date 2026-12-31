@@ -321,8 +321,8 @@ private lemma normSq_denom_ge_one (h : SL(2, ℤ)) (z : ℍ) (hz : z ∈ 𝒟)
       (abs_int_cast_eq_one_of_sq_one h_csq_real)]
 
 private lemma inv_c_sq_eq (g : SL(2, ℤ)) :
-    ((g⁻¹ : SL(2, ℤ)).1 1 0) ^ 2 = ((g : Matrix (Fin 2) (Fin 2) ℤ) 1 0) ^ 2 := by
-  have : (g⁻¹ : SL(2, ℤ)).1 1 0 = -((g : Matrix (Fin 2) (Fin 2) ℤ) 1 0) := by
+    ((g⁻¹ : SL(2, ℤ)).val 1 0) ^ 2 = ((g : Matrix (Fin 2) (Fin 2) ℤ) 1 0) ^ 2 := by
+  have : (g⁻¹ : SL(2, ℤ)).val 1 0 = -((g : Matrix (Fin 2) (Fin 2) ℤ) 1 0) := by
     rw [Matrix.SpecialLinearGroup.coe_inv g, Matrix.adjugate_fin_two]
     simp only [Fin.isValue, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
                Matrix.cons_val_fin_one, Matrix.cons_val_one]

@@ -687,13 +687,11 @@ private theorem walkPerm_pairingSub {W : ClosedFragment} {F : EdgeSubset W}
 
 /-- **Half 1**: the sign of the index permutation from oriented to matched
 equals the sign of the out-permutation. -/
-theorem sign_listIndexPerm_oriented_matched (W : ClosedFragment) (F : EdgeSubset
-  W)
+theorem sign_listIndexPerm_oriented_matched (W : ClosedFragment) (F : EdgeSubset W)
     {κ : F.TransitionSystem} (o : κ.Orientation) :
     Perm.sign (listIndexPerm (orientedPairList W F o) (matchedPairList W F o)
       (orientedPairList_nodup W F o) (matchedPairList_nodup' W F o)
-      (fun x => ⟨fun _ => mem_matchedPairList' W F o x,
-                  fun _ => mem_orientedPairList W F o x⟩)
+      (fun x => ⟨fun _ => mem_matchedPairList' W F o x, fun _ => mem_orientedPairList W F o x⟩)
       (by exact len_oriented_eq_matched W F o)) =
     Perm.sign (κ.outPerm o) := by
   -- ═══════ SETUP: BOTH LISTS AS FLAT-MAPPED PAIR BLOCKS ═══════
@@ -702,21 +700,16 @@ theorem sign_listIndexPerm_oriented_matched (W : ClosedFragment) (F : EdgeSubset
   -- and known entries at even and odd positions.
   set O := orientedPairList W F o
   set M := matchedPairList W F o
-  set τ := listIndexPerm O M (orientedPairList_nodup W F o)
-    (matchedPairList_nodup' W F o)
-    (fun x => ⟨fun _ => mem_matchedPairList' W F o x,
-                fun _ => mem_orientedPairList W F o x⟩)
+  set τ := listIndexPerm O M (orientedPairList_nodup W F o) (matchedPairList_nodup' W F o)
+    (fun x => ⟨fun _ => mem_matchedPairList' W F o x, fun _ => mem_orientedPairList W F o x⟩)
     (len_oriented_eq_matched W F o)
   set mB := matchedBase W F o
-  have hO_eq : O = mB.flatMap (fun f => [f, pairingSub f]) :=
-    orientedPairList_eq_flatMap W F o
-  have hM_eq : M = mB.flatMap (fun f => [f, matchSub κ f]) :=
-    matchedPairList_eq_flatMap W F o
+  have hO_eq : O = mB.flatMap (fun f => [f, pairingSub f]) := orientedPairList_eq_flatMap W F o
+  have hM_eq : M = mB.flatMap (fun f => [f, matchSub κ f]) := matchedPairList_eq_flatMap W F o
   have hOlen : O.length = 2 * mB.length := by rw [hO_eq, len_flatMap_pair]
   have hMlen : M.length = 2 * mB.length := by rw [hM_eq, len_flatMap_pair]
   have hOMlen : O.length = M.length := by omega
-  have hτ : ∀ (i : Fin O.length),
-      M[(τ i).val]'(by have := (τ i).isLt; omega) = O[i.val] :=
+  have hτ : ∀ (i : Fin O.length), M[(τ i).val]'(by have := (τ i).isLt; omega) = O[i.val] :=
     listIndexPerm_getElem O M _ _ _ _
   -- Helper: O[2k] and O[2k+1] from flatMap
   have hO_even : ∀ (k : ℕ) (hk : k < mB.length),

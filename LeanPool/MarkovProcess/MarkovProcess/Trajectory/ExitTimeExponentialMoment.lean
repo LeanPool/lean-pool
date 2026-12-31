@@ -174,7 +174,7 @@ private theorem exponentialWeight_le_add_tsum (lam : ℝ) (hlam : 0 ≤ lam) (t0
     exact Real.one_le_exp (mul_nonneg hlam t0.coe_nonneg)
   have hpow : ∀ m : ℕ, ENNReal.ofReal (Real.exp (lam * ((m • t0 : NNReal) : ℝ))) = a ^ m := by
     intro m
-    rw [ha, ← ENNReal.ofReal_pow (Real.exp_pos _).le, ← Real.exp_nat_mul]
+    rw [ha, ← ENNReal.ofReal_pow (Real.exp_pos _).le, ← Real.exp_natCast_mul]
     congr 2
     push_cast [nsmul_eq_mul]
     ring
@@ -457,7 +457,7 @@ private theorem pow_le_mul_exp (lam : ℝ) (hlam : 0 < lam) (p : ℕ) (t : ℝ) 
   have h2 : (lam * t / (p : ℝ)) ^ p ≤ Real.exp (lam * t / (p : ℝ) - 1) ^ p :=
     pow_le_pow_left₀ (by positivity) h1 p
   have h3 : Real.exp (lam * t / (p : ℝ) - 1) ^ p = Real.exp (lam * t) / Real.exp 1 ^ p := by
-    rw [← Real.exp_nat_mul, ← Real.exp_nat_mul, ← Real.exp_sub]
+    rw [← Real.exp_natCast_mul, ← Real.exp_natCast_mul, ← Real.exp_sub]
     congr 1
     field_simp
   rw [h3] at h2

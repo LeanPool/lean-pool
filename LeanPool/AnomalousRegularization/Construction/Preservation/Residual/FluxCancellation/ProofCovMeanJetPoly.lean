@@ -63,7 +63,7 @@ namespace ReindexInput
 /-- Two identities whose sources differ only in the word have the same provenance. -/
 theorem prov_eq (R : ReindexInput P Mn G G') {v' u' v'' u'' : CompIn G'.comps}
     {γ : G'.fam.Γ v' u'} {γ'' : G'.fam.Γ v'' u''} {w : List WordLetter}
-    (hs : (R.W.e v' u' γ).1 = reindexWithWord w (R.W.e v'' u'' γ'').1) :
+    (hs : (R.W.e v' u' γ).val = reindexWithWord w (R.W.e v'' u'' γ'').val) :
     G'.prov v' u' γ = G'.prov v'' u'' γ'' := by
   rw [(R.W.spec v' u' γ).1, (R.W.spec v'' u'' γ'').1, hs, reindexWithWord_prov]
 
@@ -71,7 +71,7 @@ theorem prov_eq (R : ReindexInput P Mn G G') {v' u' v'' u'' : CompIn G'.comps}
 theorem kernelOf_eq (R : ReindexInput P Mn G G') (seedK freshK : ℕ → KernelSpec)
     {v' u' v'' u'' : CompIn G'.comps}
     {γ : G'.fam.Γ v' u'} {γ'' : G'.fam.Γ v'' u''} {w : List WordLetter}
-    (hs : (R.W.e v' u' γ).1 = reindexWithWord w (R.W.e v'' u'' γ'').1) :
+    (hs : (R.W.e v' u' γ).val = reindexWithWord w (R.W.e v'' u'' γ'').val) :
     G'.kernelOf P seedK freshK v' u' γ = G'.kernelOf P seedK freshK v'' u'' γ'' := by
   unfold GenStage.kernelOf
   rw [R.prov_eq hs]
@@ -79,7 +79,7 @@ theorem kernelOf_eq (R : ReindexInput P Mn G G') (seedK freshK : ℕ → KernelS
 /-- Two identities whose sources differ only in the word have the same flux fields. -/
 theorem flux_eq (R : ReindexInput P Mn G G') {v' u' v'' u'' : CompIn G'.comps}
     {γ : G'.fam.Γ v' u'} {γ'' : G'.fam.Γ v'' u''} {w : List WordLetter}
-    (hs : (R.W.e v' u' γ).1 = reindexWithWord w (R.W.e v'' u'' γ'').1) (p : OddSlot)
+    (hs : (R.W.e v' u' γ).val = reindexWithWord w (R.W.e v'' u'' γ'').val) (p : OddSlot)
     (c : StageCtx D b j₀ G'.level p) (d : ℕ) (I : DerivativeWord2 (d - 1)) :
     G'.fam.flux p c v' u' γ d I = G'.fam.flux p c v'' u'' γ'' d I := by
   funext t X z
@@ -89,10 +89,10 @@ theorem flux_eq (R : ReindexInput P Mn G G') {v' u' v'' u'' : CompIn G'.comps}
 /-- **A copy has the same physical coefficient in every word**, up to the casts of the fibres. -/
 theorem physCoeff_cast (R : ReindexInput P Mn G G') {v' u' v'' u'' : CompIn G'.comps}
     {γ : G'.fam.Γ v' u'} {γ'' : G'.fam.Γ v'' u''} {w : List WordLetter}
-    (hs : (R.W.e v' u' γ).1 = reindexWithWord w (R.W.e v'' u'' γ'').1)
-    (hu : u'.1.root = u''.1.root) (hv : v'.1.root = v''.1.root) (d : ℕ) (t : ℝ) (x : Vec 2)
-    (z : PiLp 2 (fun _ : DerivativeWord2 (d - 1) => hr u'.1.root))
-    (z'' : PiLp 2 (fun _ : DerivativeWord2 (d - 1) => hr u''.1.root))
+    (hs : (R.W.e v' u' γ).val = reindexWithWord w (R.W.e v'' u'' γ'').val)
+    (hu : u'.val.root = u''.val.root) (hv : v'.val.root = v''.val.root) (d : ℕ) (t : ℝ) (x : Vec 2)
+    (z : PiLp 2 (fun _ : DerivativeWord2 (d - 1) => hr u'.val.root))
+    (z'' : PiLp 2 (fun _ : DerivativeWord2 (d - 1) => hr u''.val.root))
     (hz : ∀ word, z'' word = cast (congrArg hr hu) (z word)) :
     cast (congrArg (fun r => PiLp 2 (fun _ : Fin 2 => hr r)) hv) (G'.physCoeff v' u' γ d t x z) =
       G'.physCoeff v'' u'' γ'' d t x z'' := by
@@ -142,44 +142,44 @@ fibre. -/
 theorem reindex_term_eq (R : ReindexInput P Mn G G') (seedK freshK : ℕ → KernelSpec)
     (φ₀ : Vec 2 → ℝ) (t : ℝ) (x : Vec 2) (E η : ℝ) {v : Comp}
     {v' v'' c u' : CompIn G'.comps} {γ : G'.fam.Γ v' c} {γ'' : G'.fam.Γ v'' u'}
-    (hs : (R.W.e v' c γ).1 = reindexWithWord (compWord G.level c.1) (R.W.e v'' u' γ'').1)
-    (hE : 0 < E) (hlen : (compWord G.level v'.1).length =
-      (compWord G.level c.1).length + (compWord G.level v''.1).length)
-    (hu : c.1.root = u'.1.root) (hv' : v'.1.root = v.root) (hv'' : v''.1.root = v.root)
-    (Yc : Vec 2 → hr c.1.root) :
-    (E ^ (η * ((compWord G.level v'.1).length : ℝ))) •
+    (hs : (R.W.e v' c γ).val = reindexWithWord (compWord G.level c.val) (R.W.e v'' u' γ'').val)
+    (hE : 0 < E) (hlen : (compWord G.level v'.val).length =
+      (compWord G.level c.val).length + (compWord G.level v''.val).length)
+    (hu : c.val.root = u'.val.root) (hv' : v'.val.root = v.root) (hv'' : v''.val.root = v.root)
+    (Yc : Vec 2 → hr c.val.root) :
+    (E ^ (η * ((compWord G.level v'.val).length : ℝ))) •
       cast (congrArg (fun r => PiLp 2 (fun _ : Fin 2 => hr r)) hv')
-        (∑ d : Finset.Icc 2 Dm, G'.physCoeff v' c γ d.1 t x (WithLp.toLp 2 fun word :
-          DerivativeWord2 (d.1 - 1) =>
+        (∑ d : Finset.Icc 2 Dm, G'.physCoeff v' c γ d.val t x (WithLp.toLp 2 fun word :
+          DerivativeWord2 (d.val - 1) =>
           orderedDerivative word ((G'.kernelOf P seedK freshK v' c γ).applyClassical φ₀ t Yc) x)) =
-    (E ^ (η * ((compWord G.level v''.1).length : ℝ))) •
+    (E ^ (η * ((compWord G.level v''.val).length : ℝ))) •
       cast (congrArg (fun r => PiLp 2 (fun _ : Fin 2 => hr r)) hv'')
-        (∑ d : Finset.Icc 2 Dm, (E ^ (η * ((compWord G.level c.1).length : ℝ))) •
-          G'.physCoeff v'' u' γ'' d.1 t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+        (∑ d : Finset.Icc 2 Dm, (E ^ (η * ((compWord G.level c.val).length : ℝ))) •
+          G'.physCoeff v'' u' γ'' d.val t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
             cast (congrArg hr hu)
               (orderedDerivative word ((G'.kernelOf P seedK freshK v'' u' γ'').applyClassical φ₀ t
                 Yc) x))) := by
-  have hv : v'.1.root = v''.1.root := hv'.trans hv''.symm
+  have hv : v'.val.root = v''.val.root := hv'.trans hv''.symm
   rw [reindex_cast_sum hv', reindex_cast_sum hv'', Finset.smul_sum, Finset.smul_sum]
   refine Finset.sum_congr rfl fun d _ => ?_
   rw [reindex_cast_smul hv'', smul_smul]
-  have hw : E ^ (η * ((compWord G.level v'.1).length : ℝ)) =
-      E ^ (η * ((compWord G.level v''.1).length : ℝ)) *
-        E ^ (η * ((compWord G.level c.1).length : ℝ)) := by
+  have hw : E ^ (η * ((compWord G.level v'.val).length : ℝ)) =
+      E ^ (η * ((compWord G.level v''.val).length : ℝ)) *
+        E ^ (η * ((compWord G.level c.val).length : ℝ)) := by
     rw [hlen, Nat.cast_add, mul_add, Real.rpow_add hE, mul_comm]
   rw [hw]
-  have hpc := R.physCoeff_cast hs hu hv d.1 t x
-    (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+  have hpc := R.physCoeff_cast hs hu hv d.val t x
+    (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
       orderedDerivative word ((G'.kernelOf P seedK freshK v' c γ).applyClassical φ₀ t Yc) x)
-    (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+    (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
       cast (congrArg hr hu)
         (orderedDerivative word ((G'.kernelOf P seedK freshK v'' u' γ'').applyClassical φ₀ t Yc) x))
     (by intro word; simp [R.kernelOf_eq seedK freshK hs])
   have h2 : cast (congrArg (fun r => PiLp 2 (fun _ : Fin 2 => hr r)) hv')
-      (G'.physCoeff v' c γ d.1 t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+      (G'.physCoeff v' c γ d.val t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
         orderedDerivative word ((G'.kernelOf P seedK freshK v' c γ).applyClassical φ₀ t Yc) x)) =
       cast (congrArg (fun r => PiLp 2 (fun _ : Fin 2 => hr r)) hv'')
-        (G'.physCoeff v'' u' γ'' d.1 t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+        (G'.physCoeff v'' u' γ'' d.val t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
           cast (congrArg hr hu)
             (orderedDerivative word
               ((G'.kernelOf P seedK freshK v'' u' γ'').applyClassical φ₀ t Yc) x))) := by
@@ -368,36 +368,36 @@ theorem tgtComp_mem (R : ReindexInput P Mn G G') {s : SuccSource G} (hs : s.Vali
 /-- The old source of a source of the extended stage is the parent of its source component, and
 its word is the word of that component. -/
 theorem src_facts (R : ReindexInput P Mn G G') (v' u' : CompIn G'.comps) (γ : G'.fam.Γ v' u') :
-    (R.W.e v' u' γ).1.oldSrc = compParent G.level u'.1 ∧
-      (R.W.e v' u' γ).1.word = compWord G.level u'.1 := by
-  have hsrc := (R.W.e v' u' γ).2.2.1
-  have hS := rsb_oldSrc_mem _ (R.W.e v' u' γ).2.1
+    (R.W.e v' u' γ).val.oldSrc = compParent G.level u'.val ∧
+      (R.W.e v' u' γ).val.word = compWord G.level u'.val := by
+  have hsrc := (R.W.e v' u' γ).property.2.1
+  have hS := rsb_oldSrc_mem _ (R.W.e v' u' γ).property.1
   have h := Preservation.FullLift.parent_word_succComp R.act.1 _ (R.hold _ hS)
-    (R.W.e v' u' γ).1.word
-  have h' : succComp G.level (R.W.e v' u' γ).1.oldSrc (R.W.e v' u' γ).1.word = u'.1 := hsrc
+    (R.W.e v' u' γ).val.word
+  have h' : succComp G.level (R.W.e v' u' γ).val.oldSrc (R.W.e v' u' γ).val.word = u'.val := hsrc
   rw [h'] at h
   exact ⟨h.1.symm, h.2.symm⟩
 
 /-- The old target of a source of the extended stage is the parent of its target component, and
 the word of that component is the new word of the source. -/
 theorem tgt_facts (R : ReindexInput P Mn G G') (v' u' : CompIn G'.comps) (γ : G'.fam.Γ v' u') :
-    (R.W.e v' u' γ).1.oldTgt = compParent G.level v'.1 ∧
-      (R.W.e v' u' γ).1.newWord = compWord G.level v'.1 := by
-  have htgt := (R.W.e v' u' γ).2.2.2
-  have hT := rsb_oldTgt_mem _ (R.W.e v' u' γ).2.1
+    (R.W.e v' u' γ).val.oldTgt = compParent G.level v'.val ∧
+      (R.W.e v' u' γ).val.newWord = compWord G.level v'.val := by
+  have htgt := (R.W.e v' u' γ).property.2.2
+  have hT := rsb_oldTgt_mem _ (R.W.e v' u' γ).property.1
   have h := Preservation.FullLift.parent_word_succComp R.act.1 _ (R.hold _ hT)
-    (R.W.e v' u' γ).1.newWord
-  have h' : succComp G.level (R.W.e v' u' γ).1.oldTgt (R.W.e v' u' γ).1.newWord = v'.1 := htgt
+    (R.W.e v' u' γ).val.newWord
+  have h' : succComp G.level (R.W.e v' u' γ).val.oldTgt (R.W.e v' u' γ).val.newWord = v'.val := htgt
   rw [h'] at h
   exact ⟨h.1.symm, h.2.symm⟩
 
 /-- Two identities into the same column with the same source are the same element of the sigma
 type. -/
 theorem sigma_ext (R : ReindexInput P Mn G G') {u : CompIn G'.comps} {v' w' : CompIn G'.comps}
-    (γ : G'.fam.Γ v' u) (δ : G'.fam.Γ w' u) (h : (R.W.e v' u γ).1 = (R.W.e w' u δ).1) :
+    (γ : G'.fam.Γ v' u) (δ : G'.fam.Γ w' u) (h : (R.W.e v' u γ).val = (R.W.e w' u δ).val) :
     (⟨v', γ⟩ : Σ v', G'.fam.Γ v' u) = ⟨w', δ⟩ := by
   have hv : v' = w' := Subtype.ext (by
-    rw [← (R.W.e v' u γ).2.2.2, ← (R.W.e w' u δ).2.2.2, h])
+    rw [← (R.W.e v' u γ).property.2.2, ← (R.W.e w' u δ).property.2.2, h])
   subst hv
   have : γ = δ := (R.W.e v' u).injective (Subtype.ext h)
   subst this
@@ -407,13 +407,13 @@ theorem sigma_ext (R : ReindexInput P Mn G G') {u : CompIn G'.comps} {v' w' : Co
 the sources differ in the word only. -/
 def rel (R : ReindexInput P Mn G G') (c u' : CompIn G'.comps)
     (x : Σ v', G'.fam.Γ v' c) (y : Σ v'', G'.fam.Γ v'' u') : Prop :=
-  (R.W.e x.1 c x.2).1 = reindexWithWord (compWord G.level c.1) (R.W.e y.1 u' y.2).1
+  (R.W.e x.1 c x.2).val = reindexWithWord (compWord G.level c.val) (R.W.e y.1 u' y.2).val
 
 /-- The parent and the word of a component of the extended stage. -/
 theorem col_facts (R : ReindexInput P Mn G G') (c : CompIn G'.comps) :
-    compParent G.level c.1 ∈ G.comps ∧
-      compWord G.level c.1 ∈ insert [] (wordsUpTo Mn.A (Mn.J + 1)) := by
-  have hc : c.1 ∈ succExtComps G.level Mn.A Mn.J G.comps := R.act.2.2.1 ▸ c.2
+    compParent G.level c.val ∈ G.comps ∧
+      compWord G.level c.val ∈ insert [] (wordsUpTo Mn.A (Mn.J + 1)) := by
+  have hc : c.val ∈ succExtComps G.level Mn.A Mn.J G.comps := R.act.2.2.1 ▸ c.property
   refine ⟨?_, Preservation.FullLift.readout_word_mem R.act.1 R.hold hc⟩
   rcases InitialValue.mem_succExtComps hc with h | ⟨v, hv, t, hvt⟩
   · rw [(InitialValue.compParent_eq_self R.act.1 (R.hold _ h)).1]
@@ -422,25 +422,25 @@ theorem col_facts (R : ReindexInput P Mn G G') (c : CompIn G'.comps) :
     exact hv
 
 theorem rel_forward (R : ReindexInput P Mn G G') (c u' : CompIn G'.comps)
-    (hcu : u'.1 = compParent G.level c.1) (x : Σ v', G'.fam.Γ v' c) :
+    (hcu : u'.val = compParent G.level c.val) (x : Σ v', G'.fam.Γ v' c) :
     ∃ y : Σ v'', G'.fam.Γ v'' u', R.rel c u' x y ∧
-      compParent G.level y.1.1 = compParent G.level x.1.1 := by
+      compParent G.level y.1.val = compParent G.level x.1.val := by
   obtain ⟨v', γ⟩ := x
-  set s := (R.W.e v' c γ).1 with hsdef
-  have hsv : s.Valid Mn.A Mn.J := (R.W.e v' c γ).2.1
+  set s := (R.W.e v' c γ).val with hsdef
+  have hsv : s.Valid Mn.A Mn.J := (R.W.e v' c γ).property.1
   obtain ⟨hsrc1, hsrc2⟩ := R.src_facts v' c γ
   obtain ⟨htgt1, htgt2⟩ := R.tgt_facts v' c γ
   have hs0 : (reindexWithWord [] s).Valid Mn.A Mn.J :=
     reindexWithWord_valid hsv (Finset.mem_insert_self _ _) (fun _ => by simp)
-  have hsrc0 : (reindexWithWord [] s).srcComp G.level = u'.1 := by
+  have hsrc0 : (reindexWithWord [] s).srcComp G.level = u'.val := by
     unfold SuccSource.srcComp
     rw [reindexWithWord_word, reindexWithWord_oldSrc, hsrc1, hcu]
     simp [succComp]
   have hmem := R.tgtComp_mem hs0
   refine ⟨⟨⟨_, hmem⟩, (R.W.e ⟨_, hmem⟩ u').symm ⟨reindexWithWord [] s, hs0, hsrc0, rfl⟩⟩, ?_, ?_⟩
-  · change s = reindexWithWord (compWord G.level c.1) (((R.W.e _ u') ((R.W.e _ u').symm _)).1)
+  · change s = reindexWithWord (compWord G.level c.val) (((R.W.e _ u') ((R.W.e _ u').symm _)).val)
     rw [Equiv.apply_symm_apply]
-    change s = reindexWithWord (compWord G.level c.1) (reindexWithWord [] s)
+    change s = reindexWithWord (compWord G.level c.val) (reindexWithWord [] s)
     rw [reindexWithWord_reindexWithWord, ← hsrc2, reindexWithWord_self]
   · have h0 := Preservation.FullLift.parent_word_succComp R.act.1 s.oldTgt
       (R.hold _ (rsb_oldTgt_mem s hsv)) (reindexWithWord [] s).newWord
@@ -450,48 +450,48 @@ theorem rel_forward (R : ReindexInput P Mn G G') (c u' : CompIn G'.comps)
     rw [h0.1, ← htgt1]
 
 theorem rel_backward (R : ReindexInput P Mn G G') (c u' : CompIn G'.comps)
-    (hcu : u'.1 = compParent G.level c.1) (hu : u'.1 ∈ G.comps)
-    (hJ : (compWord G.level c.1).length ≤ Mn.J) (y : Σ v'', G'.fam.Γ v'' u') :
+    (hcu : u'.val = compParent G.level c.val) (hu : u'.val ∈ G.comps)
+    (hJ : (compWord G.level c.val).length ≤ Mn.J) (y : Σ v'', G'.fam.Γ v'' u') :
     ∃ x : Σ v', G'.fam.Γ v' c, R.rel c u' x y ∧
-      compParent G.level x.1.1 = compParent G.level y.1.1 := by
+      compParent G.level x.1.val = compParent G.level y.1.val := by
   obtain ⟨v'', γ''⟩ := y
-  set s0 := (R.W.e v'' u' γ'').1 with hs0def
-  have hs0v : s0.Valid Mn.A Mn.J := (R.W.e v'' u' γ'').2.1
-  have hs0src : s0.srcComp G.level = u'.1 := (R.W.e v'' u' γ'').2.2.1
+  set s0 := (R.W.e v'' u' γ'').val with hs0def
+  have hs0v : s0.Valid Mn.A Mn.J := (R.W.e v'' u' γ'').property.1
+  have hs0src : s0.srcComp G.level = u'.val := (R.W.e v'' u' γ'').property.2.1
   have hold0 : s0.word = [] := rsb_word_nil R.act.1 s0 (R.hold _ hu) hs0src
-  have hold1 : s0.oldSrc = u'.1 := by
-    have h : succComp G.level s0.oldSrc s0.word = u'.1 := hs0src
+  have hold1 : s0.oldSrc = u'.val := by
+    have h : succComp G.level s0.oldSrc s0.word = u'.val := hs0src
     rw [hold0] at h
     simpa [succComp] using h
-  have hsv : (reindexWithWord (compWord G.level c.1) s0).Valid Mn.A Mn.J :=
+  have hsv : (reindexWithWord (compWord G.level c.val) s0).Valid Mn.A Mn.J :=
     reindexWithWord_valid hs0v (R.col_facts c).2 (fun _ => hJ)
-  have hsrc : (reindexWithWord (compWord G.level c.1) s0).srcComp G.level = c.1 := by
+  have hsrc : (reindexWithWord (compWord G.level c.val) s0).srcComp G.level = c.val := by
     unfold SuccSource.srcComp
     rw [reindexWithWord_word, reindexWithWord_oldSrc, hold1, hcu]
-    exact Preservation.FullLift.succComp_parent_word G.level c.1
+    exact Preservation.FullLift.succComp_parent_word G.level c.val
   have hmem := R.tgtComp_mem hsv
-  refine ⟨⟨⟨_, hmem⟩, (R.W.e ⟨_, hmem⟩ c).symm ⟨reindexWithWord (compWord G.level c.1) s0, hsv,
+  refine ⟨⟨⟨_, hmem⟩, (R.W.e ⟨_, hmem⟩ c).symm ⟨reindexWithWord (compWord G.level c.val) s0, hsv,
     hsrc, rfl⟩⟩, ?_, ?_⟩
-  · change ((R.W.e _ c) ((R.W.e _ c).symm _)).1 = _
+  · change ((R.W.e _ c) ((R.W.e _ c).symm _)).val = _
     rw [Equiv.apply_symm_apply]
   · obtain ⟨htgt1, -⟩ := R.tgt_facts v'' u' γ''
     have h0 := Preservation.FullLift.parent_word_succComp R.act.1 s0.oldTgt
       (R.hold _ (rsb_oldTgt_mem s0 hs0v))
-      (reindexWithWord (compWord G.level c.1) s0).newWord
-    change compParent G.level ((reindexWithWord (compWord G.level c.1) s0).tgtComp G.level) = _
+      (reindexWithWord (compWord G.level c.val) s0).newWord
+    change compParent G.level ((reindexWithWord (compWord G.level c.val) s0).tgtComp G.level) = _
     unfold SuccSource.tgtComp
     rw [reindexWithWord_oldTgt]
     rw [h0.1, htgt1]
 
 theorem rel_unique_y (R : ReindexInput P Mn G G') (c u' : CompIn G'.comps)
-    (hu : u'.1 ∈ G.comps) (x : Σ v', G'.fam.Γ v' c) (y y' : Σ v'', G'.fam.Γ v'' u')
+    (hu : u'.val ∈ G.comps) (x : Σ v', G'.fam.Γ v' c) (y y' : Σ v'', G'.fam.Γ v'' u')
     (h : R.rel c u' x y) (h' : R.rel c u' x y') : y = y' := by
   have key : ∀ z : Σ v'', G'.fam.Γ v'' u', R.rel c u' x z →
-      (R.W.e z.1 u' z.2).1 = reindexWithWord [] (R.W.e x.1 c x.2).1 := by
+      (R.W.e z.1 u' z.2).val = reindexWithWord [] (R.W.e x.1 c x.2).val := by
     intro z hz
-    have hw : (R.W.e z.1 u' z.2).1.word = [] :=
-      rsb_word_nil R.act.1 _ (R.hold _ hu) (R.W.e z.1 u' z.2).2.2.1
-    have : reindexWithWord [] (R.W.e x.1 c x.2).1 = (R.W.e z.1 u' z.2).1 := by
+    have hw : (R.W.e z.1 u' z.2).val.word = [] :=
+      rsb_word_nil R.act.1 _ (R.hold _ hu) (R.W.e z.1 u' z.2).property.2.1
+    have : reindexWithWord [] (R.W.e x.1 c x.2).val = (R.W.e z.1 u' z.2).val := by
       rw [hz, reindexWithWord_reindexWithWord, ← hw, reindexWithWord_self]
     exact this.symm
   exact R.sigma_ext y.2 y'.2 ((key y h).trans (key y' h').symm)
@@ -502,18 +502,18 @@ theorem rel_unique_x (R : ReindexInput P Mn G G') (c u' : CompIn G'.comps)
   R.sigma_ext x.2 x'.2 (h.trans h'.symm)
 
 theorem rel_weight (R : ReindexInput P Mn G G') (c u' : CompIn G'.comps)
-    (hu : u'.1 ∈ G.comps) (x : Σ v', G'.fam.Γ v' c) (y : Σ v'', G'.fam.Γ v'' u')
+    (hu : u'.val ∈ G.comps) (x : Σ v', G'.fam.Γ v' c) (y : Σ v'', G'.fam.Γ v'' u')
     (h : R.rel c u' x y) :
-    (compWord G.level x.1.1).length =
-      (compWord G.level c.1).length + (compWord G.level y.1.1).length := by
+    (compWord G.level x.1.val).length =
+      (compWord G.level c.val).length + (compWord G.level y.1.val).length := by
   obtain ⟨-, hx2⟩ := R.tgt_facts x.1 c x.2
   obtain ⟨-, hy2⟩ := R.tgt_facts y.1 u' y.2
-  have hw : (R.W.e y.1 u' y.2).1.word = [] :=
-    rsb_word_nil R.act.1 _ (R.hold _ hu) (R.W.e y.1 u' y.2).2.2.1
-  have e1 : (R.W.e x.1 c x.2).1.newWord = compWord G.level c.1 ++ (R.W.e y.1 u'
-    y.2).1.letter?.toList := by
+  have hw : (R.W.e y.1 u' y.2).val.word = [] :=
+    rsb_word_nil R.act.1 _ (R.hold _ hu) (R.W.e y.1 u' y.2).property.2.1
+  have e1 : (R.W.e x.1 c x.2).val.newWord = compWord G.level c.val ++ (R.W.e y.1 u'
+    y.2).val.letter?.toList := by
     rw [h, reindexWithWord_newWord]
-  have e2 : (R.W.e y.1 u' y.2).1.newWord = (R.W.e y.1 u' y.2).1.letter?.toList := by
+  have e2 : (R.W.e y.1 u' y.2).val.newWord = (R.W.e y.1 u' y.2).val.letter?.toList := by
     rw [reindex_newWord_eq, hw, List.nil_append]
   rw [← hx2, ← hy2, e1, e2, List.length_append]
 
@@ -522,16 +522,16 @@ end ReindexInput
 open scoped Classical in
 /-- The readout of a finite sum of fluxes. -/
 theorem reindex_readout_sum {S S' : Finset Comp} (m : ℕ) (E η : ℝ) {κ : Type*} (K : Finset κ)
-    (f : κ → ∀ v' : CompIn S', ℝ → Vec 2 → PiLp 2 (fun _ : Fin 2 => hr v'.1.root))
+    (f : κ → ∀ v' : CompIn S', ℝ → Vec 2 → PiLp 2 (fun _ : Fin 2 => hr v'.val.root))
     (v : CompIn S) (t : ℝ) (x : Vec 2) :
     readoutFlux m E η (fun _ => True) (fun v' s y => ∑ k ∈ K, f k v' s y) v t x =
       ∑ k ∈ K, readoutFlux m E η (fun _ => True) (f k) v t x := by
   unfold readoutFlux
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun v' _ => ?_
-  by_cases h : compParent m v'.1 = v.1
+  by_cases h : compParent m v'.val = v.val
   · simp only [h, and_self, ↓reduceDIte]
-    rw [reindex_cast_sum ((compParent_root m v'.1).symm.trans (congrArg Comp.root h)),
+    rw [reindex_cast_sum ((compParent_root m v'.val).symm.trans (congrArg Comp.root h)),
       Finset.smul_sum]
   · simp [h]
 
@@ -540,20 +540,20 @@ open scoped Classical in
 sigma type of the rows and their identities. -/
 theorem reindex_readout_sigma {S S' : Finset Comp} (m : ℕ) (E η : ℝ)
     (Γ : CompIn S' → Type) [∀ v', Fintype (Γ v')]
-    (g : ∀ v' : CompIn S', Γ v' → ℝ → Vec 2 → PiLp 2 (fun _ : Fin 2 => hr v'.1.root))
+    (g : ∀ v' : CompIn S', Γ v' → ℝ → Vec 2 → PiLp 2 (fun _ : Fin 2 => hr v'.val.root))
     (v : CompIn S) (t : ℝ) (x : Vec 2) :
     readoutFlux m E η (fun _ => True) (fun v' s y => ∑ γ : Γ v', g v' γ s y) v t x =
-      ∑ z : Σ v', Γ v', if h : compParent m z.1.1 = v.1 then
-        (E ^ (η * ((compWord m z.1.1).length : ℝ))) •
+      ∑ z : Σ v', Γ v', if h : compParent m z.1.val = v.val then
+        (E ^ (η * ((compWord m z.1.val).length : ℝ))) •
           cast (congrArg (fun r => PiLp 2 (fun _ : Fin 2 => hr r))
-            ((compParent_root m z.1.1).symm.trans (congrArg Comp.root h))) (g z.1 z.2 t x)
+            ((compParent_root m z.1.val).symm.trans (congrArg Comp.root h))) (g z.1 z.2 t x)
         else 0 := by
   unfold readoutFlux
   rw [Fintype.sum_sigma]
   refine Finset.sum_congr rfl fun v' _ => ?_
-  by_cases h : compParent m v'.1 = v.1
+  by_cases h : compParent m v'.val = v.val
   · simp only [h, and_self, ↓reduceDIte]
-    rw [reindex_cast_sum ((compParent_root m v'.1).symm.trans (congrArg Comp.root h)),
+    rw [reindex_cast_sum ((compParent_root m v'.val).symm.trans (congrArg Comp.root h)),
       Finset.smul_sum]
   · simp [h]
 
@@ -586,64 +586,71 @@ open scoped Classical in
 /-- The omitted flux of the extended family, split over the retained columns. -/
 theorem reindex_omitted_expand (seedK freshK : ℕ → KernelSpec) (φ₀ : Vec 2 → ℝ)
     (G' : GenStage D hr Dm b j₀) (m H J : ℕ)
-    (aY : ℝ → Vec 2 → ∀ v : CompIn (G'.retained m H J).comps, hr v.1.root)
+    (aY : ℝ → Vec 2 → ∀ v : CompIn (G'.retained m H J).comps, hr v.val.root)
     (v' : CompIn G'.comps) (t : ℝ) (x : Vec 2) :
     omittedFluxClassical P seedK freshK φ₀ G' (G'.retained m H J) aY v' t x =
       ∑ c : CompIn (G'.retained m H J).comps,
-        ∑ γ : G'.fam.Γ v' ⟨c.1, (Finset.mem_filter.1 c.2).1⟩, ∑ d : Finset.Icc 2 Dm,
-          G'.physCoeff v' ⟨c.1, (Finset.mem_filter.1 c.2).1⟩ γ d.1 t x
-            (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+        ∑ γ : G'.fam.Γ v' ⟨c.val, (Finset.mem_filter.1 c.property).1⟩, ∑ d : Finset.Icc 2 Dm,
+          G'.physCoeff v' ⟨c.val, (Finset.mem_filter.1 c.property).1⟩ γ d.val t x
+            (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
               orderedDerivative word ((G'.kernelOf P seedK freshK v'
-                ⟨c.1, (Finset.mem_filter.1 c.2).1⟩ γ).applyClassical φ₀ t (fun y => aY t y c)) x)
-                  := by
+                ⟨c.val, (Finset.mem_filter.1 c.property).1⟩ γ).applyClassical φ₀ t
+                (fun y => aY t y c)) x) := by
   unfold omittedFluxClassical
   exact reindex_sum_dite (S := G'.comps) (S₂ := (G'.retained m H J).comps)
-    (Finset.filter_subset _ _) (fun c => ∑ γ : G'.fam.Γ v' ⟨c.1, (Finset.mem_filter.1 c.2).1⟩,
-      ∑ d : Finset.Icc 2 Dm, G'.physCoeff v' ⟨c.1, (Finset.mem_filter.1 c.2).1⟩ γ d.1 t x
-        (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
-          orderedDerivative word ((G'.kernelOf P seedK freshK v'
-            ⟨c.1, (Finset.mem_filter.1 c.2).1⟩ γ).applyClassical φ₀ t (fun y => aY t y c)) x))
+    (Finset.filter_subset _ _) (fun c =>
+      ∑ γ : G'.fam.Γ v' ⟨c.val, (Finset.mem_filter.1 c.property).1⟩,
+        ∑ d : Finset.Icc 2 Dm, G'.physCoeff v' ⟨c.val, (Finset.mem_filter.1 c.property).1⟩ γ d.val
+          t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
+            orderedDerivative word ((G'.kernelOf P seedK freshK v'
+              ⟨c.val, (Finset.mem_filter.1 c.property).1⟩ γ).applyClassical φ₀ t
+              (fun y => aY t y c)) x))
 
 open scoped Classical in
 /-- The readout of the omitted flux as a sum over the retained columns and the identities into
 them. -/
 theorem reindex_lhs_expand (seedK freshK : ℕ → KernelSpec) (φ₀ : Vec 2 → ℝ)
     (G' : GenStage D hr Dm b j₀) (m H J : ℕ) (E η : ℝ)
-    (aY : ℝ → Vec 2 → ∀ v : CompIn (G'.retained m H J).comps, hr v.1.root)
+    (aY : ℝ → Vec 2 → ∀ v : CompIn (G'.retained m H J).comps, hr v.val.root)
     (v : CompIn G.comps) (t : ℝ) (x : Vec 2) :
     readoutFlux m E η (fun _ => True)
         (omittedFluxClassical P seedK freshK φ₀ G' (G'.retained m H J) aY) v t x =
       ∑ c : CompIn (G'.retained m H J).comps,
-        ∑ z : Σ v', G'.fam.Γ v' ⟨c.1, (Finset.mem_filter.1 c.2).1⟩,
-          if h : compParent m z.1.1 = v.1 then
-            (E ^ (η * ((compWord m z.1.1).length : ℝ))) •
+        ∑ z : Σ v', G'.fam.Γ v' ⟨c.val, (Finset.mem_filter.1 c.property).1⟩,
+          if h : compParent m z.1.val = v.val then
+            (E ^ (η * ((compWord m z.1.val).length : ℝ))) •
               cast (congrArg (fun r => PiLp 2 (fun _ : Fin 2 => hr r))
-                ((compParent_root m z.1.1).symm.trans (congrArg Comp.root h)))
-                (∑ d : Finset.Icc 2 Dm, G'.physCoeff z.1 ⟨c.1, (Finset.mem_filter.1 c.2).1⟩ z.2 d.1
+                ((compParent_root m z.1.val).symm.trans (congrArg Comp.root h)))
+                (∑ d : Finset.Icc 2 Dm, G'.physCoeff z.1 ⟨c.val,
+                  (Finset.mem_filter.1 c.property).1⟩ z.2 d.val
                   t x
-                  (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+                  (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
                     orderedDerivative word ((G'.kernelOf P seedK freshK z.1
-                      ⟨c.1, (Finset.mem_filter.1 c.2).1⟩ z.2).applyClassical φ₀ t
+                      ⟨c.val, (Finset.mem_filter.1 c.property).1⟩ z.2).applyClassical φ₀ t
                         (fun y => aY t y c)) x))
           else 0 := by
   have hfun : (omittedFluxClassical P seedK freshK φ₀ G' (G'.retained m H J) aY) =
       fun v' s y => ∑ c : CompIn (G'.retained m H J).comps,
-        ∑ γ : G'.fam.Γ v' ⟨c.1, (Finset.mem_filter.1 c.2).1⟩, ∑ d : Finset.Icc 2 Dm,
-          G'.physCoeff v' ⟨c.1, (Finset.mem_filter.1 c.2).1⟩ γ d.1 s y
-            (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+        ∑ γ : G'.fam.Γ v' ⟨c.val, (Finset.mem_filter.1 c.property).1⟩, ∑ d : Finset.Icc 2 Dm,
+          G'.physCoeff v' ⟨c.val, (Finset.mem_filter.1 c.property).1⟩ γ d.val s y
+            (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
               orderedDerivative word ((G'.kernelOf P seedK freshK v'
-                ⟨c.1, (Finset.mem_filter.1 c.2).1⟩ γ).applyClassical φ₀ s (fun y' => aY s y' c)) y)
+                ⟨c.val, (Finset.mem_filter.1 c.property).1⟩ γ).applyClassical φ₀ s (fun y'
+                  => aY s y' c)) y)
                   :=
     funext fun v' => funext fun s => funext fun y => reindex_omitted_expand seedK freshK φ₀ G' m H
       J aY v' s y
   rw [hfun, reindex_readout_sum]
   refine Finset.sum_congr rfl fun c _ => ?_
-  exact reindex_readout_sigma m E η (fun v' => G'.fam.Γ v' ⟨c.1, (Finset.mem_filter.1 c.2).1⟩)
-    (fun v' γ s y => ∑ d : Finset.Icc 2 Dm, G'.physCoeff v' ⟨c.1, (Finset.mem_filter.1 c.2).1⟩ γ
-      d.1 s y
-      (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+  exact reindex_readout_sigma m E η (fun v' => G'.fam.Γ v' ⟨c.val,
+    (Finset.mem_filter.1 c.property).1⟩)
+    (fun v' γ s y => ∑ d : Finset.Icc 2 Dm, G'.physCoeff v' ⟨c.val,
+      (Finset.mem_filter.1 c.property).1⟩ γ
+      d.val s y
+      (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
         orderedDerivative word ((G'.kernelOf P seedK freshK v'
-          ⟨c.1, (Finset.mem_filter.1 c.2).1⟩ γ).applyClassical φ₀ s (fun y' => aY s y' c)) y)) v t x
+          ⟨c.val, (Finset.mem_filter.1 c.property).1⟩ γ).applyClassical φ₀ s (fun y'
+            => aY s y' c)) y)) v t x
 
 namespace ReindexInput
 
@@ -652,10 +659,10 @@ theorem mem_iff (R : ReindexInput P Mn G G') (a : Comp) :
 
 /-- The parent of a component of the extended stage, as a component of the extended stage. -/
 abbrev parentComp (R : ReindexInput P Mn G G') (c : CompIn G'.comps) : CompIn G'.comps :=
-  ⟨compParent G.level c.1, (R.mem_iff _).2 (Finset.mem_union_left _ (R.col_facts c).1)⟩
+  ⟨compParent G.level c.val, (R.mem_iff _).2 (Finset.mem_union_left _ (R.col_facts c).1)⟩
 
 theorem parentComp_mem (R : ReindexInput P Mn G G') (c : CompIn G'.comps) :
-    (R.parentComp c).1 ∈ G.comps := (R.col_facts c).1
+    (R.parentComp c).val ∈ G.comps := (R.col_facts c).1
 
 end ReindexInput
 
@@ -669,67 +676,70 @@ theorem reindex_rootFlux_expand (R : ReindexInput P Mn G G') (seedK freshK : ℕ
     (φ₀ : Vec 2 → ℝ) (hφs : ContDiff ℝ (⊤ : ℕ∞) φ₀)
     (hφsupp : Function.support φ₀ ⊆ Analysis.Convolution.closedEuclideanUnitBall)
     {S₁ : Finset Comp} (hS₁ : S₁ ⊆ G'.comps) (E η : ℝ) (t : ℝ)
-    (aY : ℝ → Vec 2 → ∀ c : CompIn S₁, hr c.1.root) (hcont : ∀ c, Continuous fun x => aY t x c)
+    (aY : ℝ → Vec 2 → ∀ c : CompIn S₁, hr c.val.root) (hcont : ∀ c, Continuous fun x => aY t x c)
     (hper : ∀ c, IsZ2Periodic fun x => aY t x c)
     (hdiff : ∀ (c : CompIn S₁) (S : KernelSpec),
       ContDiff ℝ (Dm : ℕ∞) (S.applyClassical φ₀ t fun x => aY t x c))
-    (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
+    (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
     (hZ : ∀ u : CompIn G.comps, (fun x => aZ t x u) = fun x => ∑ c : CompIn S₁,
-      if h : compParent G.level c.1 = u.1 then
-        (E ^ (η * ((compWord G.level c.1).length : ℝ))) •
-          cast (congrArg hr ((compParent_root G.level c.1).symm.trans (congrArg Comp.root h)))
+      if h : compParent G.level c.val = u.val then
+        (E ^ (η * ((compWord G.level c.val).length : ℝ))) •
+          cast (congrArg hr ((compParent_root G.level c.val).symm.trans (congrArg Comp.root h)))
             (aY t x c)
       else 0)
     (v'' : CompIn G'.comps) (x : Vec 2) :
     rootFluxOn P seedK freshK φ₀ G G' .kernel aZ v'' t x =
-      ∑ c : CompIn S₁, ∑ γ : G'.fam.Γ v'' (R.parentComp ⟨c.1, hS₁ c.2⟩), ∑ d : Finset.Icc 2 Dm,
-        (E ^ (η * ((compWord G.level c.1).length : ℝ))) •
-          G'.physCoeff v'' (R.parentComp ⟨c.1, hS₁ c.2⟩) γ d.1 t x
-            (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
-              cast (congrArg hr (compParent_root G.level c.1).symm)
+      ∑ c : CompIn S₁, ∑ γ : G'.fam.Γ v'' (R.parentComp ⟨c.val, hS₁ c.property⟩),
+      ∑ d : Finset.Icc 2 Dm,
+        (E ^ (η * ((compWord G.level c.val).length : ℝ))) •
+          G'.physCoeff v'' (R.parentComp ⟨c.val, hS₁ c.property⟩) γ d.val t x
+            (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
+              cast (congrArg hr (compParent_root G.level c.val).symm)
                 (orderedDerivative word ((G'.kernelOf P seedK freshK v''
-                  (R.parentComp ⟨c.1, hS₁ c.2⟩) γ).applyClassical φ₀ t (fun y => aY t y c)) x)) :=
-                    by
+                  (R.parentComp ⟨c.val, hS₁ c.property⟩) γ).applyClassical φ₀ t
+                  (fun y => aY t y c)) x)) := by
   unfold rootFluxOn
   rw [reindex_sum_dite (S := G'.comps) (S₂ := G.comps)
     (fun c hc => (R.mem_iff c).2 (Finset.mem_union_left _ hc))
-    (fun u'' => ∑ γ : G'.fam.Γ v'' ⟨u''.1, (R.mem_iff _).2 (Finset.mem_union_left _ u''.2)⟩,
-      ∑ d : Finset.Icc 2 Dm, G'.physCoeff v'' _ γ d.1 t x (WithLp.toLp 2 fun word : DerivativeWord2
-        (d.1 - 1) =>
+    (fun u'' =>
+      ∑ γ : G'.fam.Γ v'' ⟨u''.val, (R.mem_iff _).2 (Finset.mem_union_left _ u''.property)⟩,
+      ∑ d : Finset.Icc 2 Dm,
+        G'.physCoeff v'' _ γ d.val t x (WithLp.toLp 2 fun word : DerivativeWord2
+        (d.val - 1) =>
         orderedDerivative word (fun y => (G'.kernelOf P seedK freshK v'' _ γ).applyClassical φ₀ t
           (fun y' => aZ t y' u'') y) x))]
-  have hstep : ∀ (u'' : CompIn G.comps) (γ : G'.fam.Γ v'' ⟨u''.1, (R.mem_iff _).2
-    (Finset.mem_union_left _ u''.2)⟩)
+  have hstep : ∀ (u'' : CompIn G.comps) (γ : G'.fam.Γ v'' ⟨u''.val, (R.mem_iff _).2
+    (Finset.mem_union_left _ u''.property)⟩)
       (d : Finset.Icc 2 Dm),
-      G'.physCoeff v'' _ γ d.1 t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+      G'.physCoeff v'' _ γ d.val t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
         orderedDerivative word (fun y => (G'.kernelOf P seedK freshK v'' _ γ).applyClassical φ₀ t
           (fun y' => aZ t y' u'') y) x) =
-      ∑ c : CompIn S₁, if h : compParent G.level c.1 = u''.1 then
-        (E ^ (η * ((compWord G.level c.1).length : ℝ))) •
-          G'.physCoeff v'' _ γ d.1 t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
-            cast (congrArg hr ((compParent_root G.level c.1).symm.trans (congrArg Comp.root h)))
+      ∑ c : CompIn S₁, if h : compParent G.level c.val = u''.val then
+        (E ^ (η * ((compWord G.level c.val).length : ℝ))) •
+          G'.physCoeff v'' _ γ d.val t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
+            cast (congrArg hr ((compParent_root G.level c.val).symm.trans (congrArg Comp.root h)))
               (orderedDerivative word ((G'.kernelOf P seedK freshK v'' _ γ).applyClassical φ₀ t
                 (fun y => aY t y c)) x))
       else 0 := by
     intro u'' γ d
     have key := reindex_kernel_readout_term hφs hφsupp (G'.kernelOf P seedK freshK v'' _ γ) t
-      G.level E η (aY t) hcont hper (j := d.1 - 1)
+      G.level E η (aY t) hcont hper (j := d.val - 1)
       (fun c => (hdiff c _).of_le (by
-        have := (Finset.mem_Icc.1 d.2).2
+        have := (Finset.mem_Icc.1 d.property).2
         exact_mod_cast (Nat.sub_le _ _).trans this))
-      u''.1 (fun x => aZ t x u'') (hZ u'') (G'.physCoeff v'' _ γ d.1 t x) x
+      u''.val (fun x => aZ t x u'') (hZ u'') (G'.physCoeff v'' _ γ d.val t x) x
     exact key
   refine (Finset.sum_congr rfl fun u'' _ => Finset.sum_congr rfl fun γ _ =>
     Finset.sum_congr rfl fun d _ => hstep u'' γ d).trans ?_
   have hcol := reindex_sum_collapse (ι := ↥(Finset.Icc 2 Dm)) (M := PiLp 2 (fun _ : Fin 2 => hr
-    v''.1.root)) (Γ := fun u'' : CompIn G.comps =>
-      G'.fam.Γ v'' ⟨u''.1, (R.mem_iff _).2 (Finset.mem_union_left _ u''.2)⟩)
-    (fun c u => compParent G.level c.1 = u.1)
-    (fun c => ⟨compParent G.level c.1, (R.col_facts ⟨c.1, hS₁ c.2⟩).1⟩) (fun c => rfl)
+    v''.val.root)) (Γ := fun u'' : CompIn G.comps =>
+      G'.fam.Γ v'' ⟨u''.val, (R.mem_iff _).2 (Finset.mem_union_left _ u''.property)⟩)
+    (fun c u => compParent G.level c.val = u.val)
+    (fun c => ⟨compParent G.level c.val, (R.col_facts ⟨c.val, hS₁ c.property⟩).1⟩) (fun c => rfl)
     (fun c u h => Subtype.ext h.symm)
-    (fun u'' γ d c h => (E ^ (η * ((compWord G.level c.1).length : ℝ))) •
-      G'.physCoeff v'' _ γ d.1 t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
-        cast (congrArg hr ((compParent_root G.level c.1).symm.trans (congrArg Comp.root h)))
+    (fun u'' γ d c h => (E ^ (η * ((compWord G.level c.val).length : ℝ))) •
+      G'.physCoeff v'' _ γ d.val t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
+        cast (congrArg hr ((compParent_root G.level c.val).symm.trans (congrArg Comp.root h)))
           (orderedDerivative word ((G'.kernelOf P seedK freshK v'' _ γ).applyClassical φ₀ t
             (fun y => aY t y c)) x)))
   rw [hcol]
@@ -737,7 +747,7 @@ theorem reindex_rootFlux_expand (R : ReindexInput P Mn G G') (seedK freshK : ℕ
 omit [∀ r, CompleteSpace (hr r)] in
 /-- The readout at `(t, x)` only depends on the fluxes at `(t, x)`. -/
 theorem reindex_readout_congr {S S' : Finset Comp} (m : ℕ) (E η : ℝ) (sel : Comp → Prop)
-    (F F' : ∀ v' : CompIn S', ℝ → Vec 2 → PiLp 2 (fun _ : Fin 2 => hr v'.1.root))
+    (F F' : ∀ v' : CompIn S', ℝ → Vec 2 → PiLp 2 (fun _ : Fin 2 => hr v'.val.root))
     (v : CompIn S) (t : ℝ) (x : Vec 2) (h : ∀ v', F v' t x = F' v' t x) :
     readoutFlux m E η sel F v t x = readoutFlux m E η sel F' v t x := by
   unfold readoutFlux
@@ -750,52 +760,54 @@ theorem reindex_rhs_expand (R : ReindexInput P Mn G G') (seedK freshK : ℕ → 
     (φ₀ : Vec 2 → ℝ) (hφs : ContDiff ℝ (⊤ : ℕ∞) φ₀)
     (hφsupp : Function.support φ₀ ⊆ Analysis.Convolution.closedEuclideanUnitBall)
     {S₁ : Finset Comp} (hS₁ : S₁ ⊆ G'.comps) (E η : ℝ) (t : ℝ)
-    (aY : ℝ → Vec 2 → ∀ c : CompIn S₁, hr c.1.root) (hcont : ∀ c, Continuous fun x => aY t x c)
+    (aY : ℝ → Vec 2 → ∀ c : CompIn S₁, hr c.val.root) (hcont : ∀ c, Continuous fun x => aY t x c)
     (hper : ∀ c, IsZ2Periodic fun x => aY t x c)
     (hdiff : ∀ (c : CompIn S₁) (S : KernelSpec),
       ContDiff ℝ (Dm : ℕ∞) (S.applyClassical φ₀ t fun x => aY t x c))
-    (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
+    (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
     (hZ : ∀ u : CompIn G.comps, (fun x => aZ t x u) = fun x => ∑ c : CompIn S₁,
-      if h : compParent G.level c.1 = u.1 then
-        (E ^ (η * ((compWord G.level c.1).length : ℝ))) •
-          cast (congrArg hr ((compParent_root G.level c.1).symm.trans (congrArg Comp.root h)))
+      if h : compParent G.level c.val = u.val then
+        (E ^ (η * ((compWord G.level c.val).length : ℝ))) •
+          cast (congrArg hr ((compParent_root G.level c.val).symm.trans (congrArg Comp.root h)))
             (aY t x c)
       else 0)
     (v : CompIn G.comps) (x : Vec 2) :
     rootReadout P seedK freshK φ₀ G G' .kernel G.level E η aZ v t x =
-      ∑ c : CompIn S₁, ∑ z : Σ v'', G'.fam.Γ v'' (R.parentComp ⟨c.1, hS₁ c.2⟩),
-        if h : compParent G.level z.1.1 = v.1 then
-          (E ^ (η * ((compWord G.level z.1.1).length : ℝ))) •
+      ∑ c : CompIn S₁, ∑ z : Σ v'', G'.fam.Γ v'' (R.parentComp ⟨c.val, hS₁ c.property⟩),
+        if h : compParent G.level z.1.val = v.val then
+          (E ^ (η * ((compWord G.level z.1.val).length : ℝ))) •
             cast (congrArg (fun r => PiLp 2 (fun _ : Fin 2 => hr r))
-              ((compParent_root G.level z.1.1).symm.trans (congrArg Comp.root h)))
-              (∑ d : Finset.Icc 2 Dm, (E ^ (η * ((compWord G.level c.1).length : ℝ))) •
-                G'.physCoeff z.1 (R.parentComp ⟨c.1, hS₁ c.2⟩) z.2 d.1 t x
-                  (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
-                    cast (congrArg hr (compParent_root G.level c.1).symm)
+              ((compParent_root G.level z.1.val).symm.trans (congrArg Comp.root h)))
+              (∑ d : Finset.Icc 2 Dm, (E ^ (η * ((compWord G.level c.val).length : ℝ))) •
+                G'.physCoeff z.1 (R.parentComp ⟨c.val, hS₁ c.property⟩) z.2 d.val t x
+                  (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
+                    cast (congrArg hr (compParent_root G.level c.val).symm)
                       (orderedDerivative word ((G'.kernelOf P seedK freshK z.1
-                        (R.parentComp ⟨c.1, hS₁ c.2⟩) z.2).applyClassical φ₀ t
+                        (R.parentComp ⟨c.val, hS₁ c.property⟩) z.2).applyClassical φ₀ t
                           (fun y => aY t y c)) x)))
         else 0 := by
   unfold rootReadout
   rw [reindex_readout_congr G.level E η (fun _ => True) _
-    (fun v' s y => ∑ c : CompIn S₁, ∑ γ : G'.fam.Γ v' (R.parentComp ⟨c.1, hS₁ c.2⟩),
-      ∑ d : Finset.Icc 2 Dm, (E ^ (η * ((compWord G.level c.1).length : ℝ))) •
-        G'.physCoeff v' (R.parentComp ⟨c.1, hS₁ c.2⟩) γ d.1 s y
-          (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
-            cast (congrArg hr (compParent_root G.level c.1).symm)
+    (fun v' s y => ∑ c : CompIn S₁, ∑ γ : G'.fam.Γ v' (R.parentComp ⟨c.val, hS₁ c.property⟩),
+      ∑ d : Finset.Icc 2 Dm, (E ^ (η * ((compWord G.level c.val).length : ℝ))) •
+        G'.physCoeff v' (R.parentComp ⟨c.val, hS₁ c.property⟩) γ d.val s y
+          (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
+            cast (congrArg hr (compParent_root G.level c.val).symm)
               (orderedDerivative word ((G'.kernelOf P seedK freshK v'
-                (R.parentComp ⟨c.1, hS₁ c.2⟩) γ).applyClassical φ₀ s (fun y' => aY s y' c)) y)))
+                (R.parentComp ⟨c.val, hS₁ c.property⟩) γ).applyClassical φ₀ s
+                (fun y' => aY s y' c)) y)))
     v t x (fun v' => reindex_rootFlux_expand R seedK freshK φ₀ hφs hφsupp hS₁ E η t aY hcont hper
       hdiff aZ hZ v' x), reindex_readout_sum]
   refine Finset.sum_congr rfl fun c _ => ?_
   have := reindex_readout_sigma G.level E η
-    (fun v' => G'.fam.Γ v' (R.parentComp ⟨c.1, hS₁ c.2⟩))
-    (fun v' γ s y => ∑ d : Finset.Icc 2 Dm, (E ^ (η * ((compWord G.level c.1).length : ℝ))) •
-        G'.physCoeff v' (R.parentComp ⟨c.1, hS₁ c.2⟩) γ d.1 s y
-          (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
-            cast (congrArg hr (compParent_root G.level c.1).symm)
+    (fun v' => G'.fam.Γ v' (R.parentComp ⟨c.val, hS₁ c.property⟩))
+    (fun v' γ s y => ∑ d : Finset.Icc 2 Dm, (E ^ (η * ((compWord G.level c.val).length : ℝ))) •
+        G'.physCoeff v' (R.parentComp ⟨c.val, hS₁ c.property⟩) γ d.val s y
+          (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
+            cast (congrArg hr (compParent_root G.level c.val).symm)
               (orderedDerivative word ((G'.kernelOf P seedK freshK v'
-                (R.parentComp ⟨c.1, hS₁ c.2⟩) γ).applyClassical φ₀ s (fun y' => aY s y' c)) y))) v
+                (R.parentComp ⟨c.val, hS₁ c.property⟩) γ).applyClassical φ₀ s
+                (fun y' => aY s y' c)) y))) v
                   t x
   exact this
 
@@ -804,10 +816,10 @@ namespace ReindexInput
 omit [∀ r, CompleteSpace (hr r)] in
 theorem rel_parent (R : ReindexInput P Mn G G') (c u' : CompIn G'.comps)
     (x : Σ v', G'.fam.Γ v' c) (y : Σ v'', G'.fam.Γ v'' u') (h : R.rel c u' x y) :
-    compParent G.level x.1.1 = compParent G.level y.1.1 := by
+    compParent G.level x.1.val = compParent G.level y.1.val := by
   rw [← (R.tgt_facts x.1 c x.2).1, ← (R.tgt_facts y.1 u' y.2).1]
-  have : (R.W.e x.1 c x.2).1.oldTgt = (reindexWithWord (compWord G.level c.1)
-      (R.W.e y.1 u' y.2).1).oldTgt := by rw [h]
+  have : (R.W.e x.1 c x.2).val.oldTgt = (reindexWithWord (compWord G.level c.val)
+      (R.W.e y.1 u' y.2).val).oldTgt := by rw [h]
   rw [this, reindexWithWord_oldTgt]
 
 end ReindexInput
@@ -820,17 +832,17 @@ theorem reindex_readout_eq (R : ReindexInput P Mn G G') (seedK freshK : ℕ → 
     (φ₀ : Vec 2 → ℝ) (hφs : ContDiff ℝ (⊤ : ℕ∞) φ₀)
     (hφsupp : Function.support φ₀ ⊆ Analysis.Convolution.closedEuclideanUnitBall)
     {H J : ℕ} (hJ : J ≤ Mn.J) (E η : ℝ) (hE : 0 < E) (t : ℝ)
-    (aY : ℝ → Vec 2 → ∀ c : CompIn (G'.retained G.level H J).comps, hr c.1.root)
+    (aY : ℝ → Vec 2 → ∀ c : CompIn (G'.retained G.level H J).comps, hr c.val.root)
     (hcont : ∀ c, Continuous fun x => aY t x c)
     (hper : ∀ c, IsZ2Periodic fun x => aY t x c)
     (hdiff : ∀ (c : CompIn (G'.retained G.level H J).comps) (S : KernelSpec),
       ContDiff ℝ (Dm : ℕ∞) (S.applyClassical φ₀ t fun x => aY t x c))
-    (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
+    (aZ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
     (hZ : ∀ u : CompIn G.comps, (fun x => aZ t x u) = fun x => ∑ c : CompIn (G'.retained G.level H
       J).comps,
-      if h : compParent G.level c.1 = u.1 then
-        (E ^ (η * ((compWord G.level c.1).length : ℝ))) •
-          cast (congrArg hr ((compParent_root G.level c.1).symm.trans (congrArg Comp.root h)))
+      if h : compParent G.level c.val = u.val then
+        (E ^ (η * ((compWord G.level c.val).length : ℝ))) •
+          cast (congrArg hr ((compParent_root G.level c.val).symm.trans (congrArg Comp.root h)))
             (aY t x c)
       else 0)
     (v : CompIn G.comps) (x : Vec 2) :
@@ -841,24 +853,26 @@ theorem reindex_readout_eq (R : ReindexInput P Mn G G') (seedK freshK : ℕ → 
   rw [reindex_lhs_expand seedK freshK φ₀ G' G.level H J E η aY v t x,
     reindex_rhs_expand R seedK freshK φ₀ hφs hφsupp hS₁ E η t aY hcont hper hdiff aZ hZ v x]
   refine Finset.sum_congr rfl fun c _ => ?_
-  refine reindex_sum_of_rel _ _ _ _ (R.rel ⟨c.1, hS₁ c.2⟩ (R.parentComp ⟨c.1, hS₁ c.2⟩))
+  let c' : CompIn G'.comps := ⟨c.val, hS₁ c.property⟩
+  refine reindex_sum_of_rel _ _ _ _ (R.rel c' (R.parentComp c'))
     (fun p _ => ?_) (fun q _ => ?_) (fun p _ q _ q' _ h h' => ?_) (fun p _ p' _ q _ h h' => ?_)
     (fun p _ q _ h => ?_)
-  · obtain ⟨q, hq, -⟩ := R.rel_forward ⟨c.1, hS₁ c.2⟩ (R.parentComp ⟨c.1, hS₁ c.2⟩) rfl p
+  · obtain ⟨q, hq, -⟩ := R.rel_forward c' (R.parentComp c') rfl p
     exact ⟨q, Finset.mem_univ _, hq⟩
-  · obtain ⟨p, hp, -⟩ := R.rel_backward ⟨c.1, hS₁ c.2⟩ (R.parentComp ⟨c.1, hS₁ c.2⟩) rfl
-      (R.parentComp_mem _) ((Finset.mem_filter.1 c.2).2.2.trans hJ) q
+  · obtain ⟨p, hp, -⟩ := R.rel_backward c' (R.parentComp c') rfl
+      (R.parentComp_mem _) ((Finset.mem_filter.1 c.property).2.2.trans hJ) q
     exact ⟨p, Finset.mem_univ _, hp⟩
   · exact R.rel_unique_y _ _ (R.parentComp_mem _) p q q' h h'
   · exact R.rel_unique_x _ _ p p' q h h'
-  · by_cases hp : compParent G.level p.1.1 = v.1
-    · have hq : compParent G.level q.1.1 = v.1 := (R.rel_parent _ _ p q h).symm.trans hp
+  · by_cases hp : compParent G.level p.1.val = v.val
+    · have hq : compParent G.level q.1.val = v.val := (R.rel_parent _ _ p q h).symm.trans hp
       simp only [hp, hq, ↓reduceDIte]
       exact reindex_term_eq R seedK freshK φ₀ t x E η h hE
-        (R.rel_weight _ _ (R.parentComp_mem _) p q h) (compParent_root G.level c.1).symm
-        ((compParent_root G.level p.1.1).symm.trans (congrArg Comp.root hp))
-        ((compParent_root G.level q.1.1).symm.trans (congrArg Comp.root hq)) (fun y => aY t y c)
-    · have hq : ¬ compParent G.level q.1.1 = v.1 := fun h' => hp ((R.rel_parent _ _ p q h).trans h')
+        (R.rel_weight _ _ (R.parentComp_mem _) p q h) (compParent_root G.level c.val).symm
+        ((compParent_root G.level p.1.val).symm.trans (congrArg Comp.root hp))
+        ((compParent_root G.level q.1.val).symm.trans (congrArg Comp.root hq)) (fun y => aY t y c)
+    · have hq : ¬ compParent G.level q.1.val = v.val :=
+        fun h' => hp ((R.rel_parent _ _ p q h).trans h')
       simp only [hp, hq, ↓reduceDIte]
 
 end AVRegularity.Construction.Preservation.Residual.FluxCancellation

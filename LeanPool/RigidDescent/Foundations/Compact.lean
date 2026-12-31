@@ -206,7 +206,7 @@ lemma IsCompactObj.shift {K : T} (hK : IsCompactObj K) (n : ℤ) : IsCompactObj 
     rw [e, ha, Preadditive.sum_comp]
     congr 1
     refine Finset.sum_congr rfl fun j _ => ?_
-    rw [Category.assoc, PreservesCoproduct.inv_hom, ι_comp_sigmaComparison]
+    rw [Category.assoc, PreservesCoproduct.iso_inv, ι_comp_sigmaComparison]
   choose b hb using fun j => G.map_surjective ((shiftShiftNeg K n).hom ≫ a j)
   refine ⟨F, b, G.map_injective ?_⟩
   rw [hk, Functor.map_sum, Preadditive.comp_sum]

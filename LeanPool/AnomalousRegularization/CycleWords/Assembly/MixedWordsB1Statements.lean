@@ -130,7 +130,7 @@ def IsWordSlots {ι : Type*} {h : ι → Type*} [∀ i, NormedAddCommGroup (h i)
     [∀ i, NormedSpace ℝ (h i)] {D Nw : ℕ} (letters : Fin Nw → CycleLetter ι h D)
     (κ : Fin (Nw + 1) → ι → ℕ) : Prop :=
   ∀ (j : Fin Nw) x y (o : Finset.Icc 2 D), (letters j).edge x y o ≠ [] →
-    κ j.succ x + o.1 ≤ κ j.castSucc y + 2
+    κ j.succ x + o.val ≤ κ j.castSucc y + 2
 
 /-- The base slots `κ_l = ∑_{i ≥ l} d_i`: descending, and within every reserve of the statement. -/
 def wordBaseSlots {ι : Type*} {h : ι → Type*} [∀ i, NormedAddCommGroup (h i)]

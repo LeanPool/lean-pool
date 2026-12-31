@@ -41,7 +41,7 @@ theorem integral_pathWeight_pow {n : ℕ} (β : ℝ) (a : ℕ) (w : Site)
         Critical2DKPZ.Polymer.finiteExp e (fun _ => (k : ℝ) * β) ((k : ℝ) * d) ω := by
     rw [Critical2DKPZ.Polymer.pathWeight_eq_finiteExp]
     simp only [Critical2DKPZ.Polymer.finiteExp]
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     congr 1
     simp only [e]
     rw [mul_add, Finset.mul_sum]

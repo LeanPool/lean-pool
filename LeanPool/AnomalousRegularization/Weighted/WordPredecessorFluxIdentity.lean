@@ -324,20 +324,20 @@ namespace AVRegularity.Weighted
 variable {σ : Type*}
 
 theorem admissible_letter_source_reserve (κ : σ → ℕ) (D : ℕ) (a b : σ)
-    (o : admissibleOrders κ D a b) : κ a + (o.1 - 1) ≤ κ b + 1 := by
-  have hh := Finset.mem_filter.mp o.2
+    (o : admissibleOrders κ D a b) : κ a + (o.val - 1) ≤ κ b + 1 := by
+  have hh := Finset.mem_filter.mp o.property
   have ho := Finset.mem_Icc.mp hh.1
   omega
 
 /-- The weak derivative index in the source component associated to the letter order and word. -/
 def admissibleLetterSourceIndex (κ : σ → ℕ) (D : ℕ) (a b : σ)
-    (o : admissibleOrders κ D a b) (w : DerivativeWord2 (o.1 - 1)) :
+    (o : admissibleOrders κ D a b) (w : DerivativeWord2 (o.val - 1)) :
     JetIndex2 (κ b + 1) := sourceWordIndex (admissible_letter_source_reserve κ D a b o) w
 
 /-- The constituent degree underlying the admissible letter order. -/
 def admissibleLetterOrder (κ : σ → ℕ) (D : ℕ) (a b : σ)
     (o : admissibleOrders κ D a b) : Finset.Icc 2 D :=
-  ⟨o.1, (Finset.mem_filter.mp o.2).1⟩
+  ⟨o.val, (Finset.mem_filter.mp o.property).1⟩
 
 end AVRegularity.Weighted
 end

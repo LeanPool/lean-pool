@@ -101,7 +101,7 @@ private theorem natCard_twoFaces_facet_eq_of_nine (hX : PolytopeSet X)
     rw [Finset.sum_congr rfl fun R _ ↦ e R, Finset.sum_sub_distrib, hA, hB, hz, hg]
     norm_num
   have key := Finset.sum_eq_zero_iff_of_nonneg (s := Finset.univ)
-    fun (R : {R : Face X // R.rank = 4}) _ ↦ (facet_moment_bounds hX h4 h0 h1 h3 R.1 R.2).1
+    fun (R : {R : Face X // R.rank = 4}) _ ↦ (facet_moment_bounds hX h4 h0 h1 h3 R.val R.property).1
   have h := key.1 (by rw [Finset.sum_add_distrib, hp, hθ]; norm_num) ⟨K, hK⟩ (Finset.mem_univ _)
   rw [prismInd_of_neg hKP] at h
   dsimp only at h

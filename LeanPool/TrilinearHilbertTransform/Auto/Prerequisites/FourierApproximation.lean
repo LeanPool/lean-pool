@@ -75,10 +75,10 @@ theorem fourierCoeffOn_of_hasDerivAt_zeroBoundary
     (hf : ∀ x ∈ Set.uIcc a b, HasDerivAt f (f' x) x)
     (hf' : IntervalIntegrable f' volume a b)
     (hboundary : f b = f a) :
-    fourierCoeffOn hab f n =
+    AddCircle.fourierCoeffOn hab f n =
       -(1 / (-2 * Real.pi * Complex.I * n)) *
-        ((b - a) * fourierCoeffOn hab f' n) := by
-  rw [fourierCoeffOn_of_hasDerivAt hab hn hf hf', hboundary, sub_self, mul_zero, zero_sub]
+        ((b - a) * AddCircle.fourierCoeffOn hab f' n) := by
+  rw [AddCircle.fourierCoeffOn_of_hasDerivAt hab hn hf hf', hboundary, sub_self, mul_zero, zero_sub]
   ring_nf
 
 theorem norm_fourierCoeffOn_of_hasDerivAt_zeroBoundary
@@ -86,8 +86,8 @@ theorem norm_fourierCoeffOn_of_hasDerivAt_zeroBoundary
     (hf : ∀ x ∈ Set.uIcc a b, HasDerivAt f (f' x) x)
     (hf' : IntervalIntegrable f' volume a b)
     (hboundary : f b = f a) :
-    ‖fourierCoeffOn hab f n‖ =
-      ‖1 / (-2 * Real.pi * Complex.I * n)‖ * |b - a| * ‖fourierCoeffOn hab f' n‖ := by
+    ‖AddCircle.fourierCoeffOn hab f n‖ =
+      ‖1 / (-2 * Real.pi * Complex.I * n)‖ * |b - a| * ‖AddCircle.fourierCoeffOn hab f' n‖ := by
   rw [fourierCoeffOn_of_hasDerivAt_zeroBoundary hab hn hf hf' hboundary]
   simp only [norm_neg, norm_mul]
   have hcast : (↑b : ℂ) - ↑a = ↑(b - a) := by push_cast; ring
@@ -97,21 +97,21 @@ theorem norm_fourierCoeffOn_of_hasDerivAt_zeroBoundary
 theorem norm_fourierCoeffOn_le_of_norm_le
     {a b C : ℝ} (hab : a < b) {f : ℝ → ℂ} (n : ℤ)
     (hf : ∀ x ∈ Set.uIoc a b, ‖f x‖ ≤ C) :
-    ‖fourierCoeffOn hab f n‖ ≤ C := by
+    ‖AddCircle.fourierCoeffOn hab f n‖ ≤ C := by
   have hperiod : Fact (0 < b - a) := ⟨by linarith only [hab]⟩
   let : Fact (0 < b - a) := hperiod
-  rw [fourierCoeffOn_eq_integral]
+  rw [AddCircle.fourierCoeffOn_eq_integral]
   have hint : ‖∫ x in a..b,
-      fourier (-n) (x : AddCircle (b - a)) • f x‖ ≤ C * |b - a| := by
+      AddCircle.fourier (-n) (x : AddCircle (b - a)) • f x‖ ≤ C * |b - a| := by
     apply intervalIntegral.norm_integral_le_of_norm_le_const
     intro x hx
-    have hfourier : ‖fourier (-n) (x : AddCircle (b - a))‖ = 1 := Circle.norm_coe _
+    have hfourier : ‖AddCircle.fourier (-n) (x : AddCircle (b - a))‖ = 1 := Circle.norm_coe _
     rw [norm_smul, hfourier, one_mul]
     exact hf x hx
   rw [norm_smul, Real.norm_eq_abs]
   calc
     |1 / (b - a)| * ‖∫ x in a..b,
-        fourier (-n) (x : AddCircle (b - a)) • f x‖ ≤
+        AddCircle.fourier (-n) (x : AddCircle (b - a)) • f x‖ ≤
         |1 / (b - a)| * (C * |b - a|) :=
       mul_le_mul_of_nonneg_left hint (abs_nonneg _)
     _ = C := by
@@ -138,7 +138,7 @@ theorem norm_fourierCoeffOn_le_of_iteratedDeriv_bound
     (hboundary : ∀ r : ℕ, r < N →
       iteratedDeriv r f b = iteratedDeriv r f a)
     (hbound : ∀ x ∈ Set.uIoc a b, ‖iteratedDeriv N f x‖ ≤ C) :
-    ‖fourierCoeffOn hab f n‖ ≤
+    ‖AddCircle.fourierCoeffOn hab f n‖ ≤
       ((2 * Real.pi * |(n : ℝ)|)⁻¹ * |b - a|) ^ N * C := by
   induction N generalizing f with
   | zero =>
@@ -171,7 +171,7 @@ theorem norm_fourierCoeffOn_le_of_iteratedDeriv_bound
           (by exact_mod_cast Nat.succ_le_succ (Nat.zero_le N))).intervalIntegrable a b
       have hzero : f b = f a := by
         simpa using hboundary 0 (by omega)
-      have hstep : ‖fourierCoeffOn hab f n‖ = d * ‖fourierCoeffOn hab g n‖ := by
+      have hstep : ‖AddCircle.fourierCoeffOn hab f n‖ = d * ‖AddCircle.fourierCoeffOn hab g n‖ := by
         dsimp [d]
         rw [show (2 * Real.pi * |(n : ℝ)|)⁻¹ * |b - a| =
             ‖1 / (-2 * Real.pi * Complex.I * n)‖ * |b - a| by
@@ -180,7 +180,7 @@ theorem norm_fourierCoeffOn_le_of_iteratedDeriv_bound
           hab hn hderiv hgint hzero
       rw [hstep]
       calc
-        d * ‖fourierCoeffOn hab g n‖ ≤ d * (d ^ N * C) :=
+        d * ‖AddCircle.fourierCoeffOn hab g n‖ ≤ d * (d ^ N * C) :=
           mul_le_mul_of_nonneg_left hrec hd
         _ = d ^ (N + 1) * C := by ring
 
@@ -200,7 +200,7 @@ theorem norm_fourierCoeff_le_of_periodic_derivative_bound
     (F : UnitAddCircle → ℂ) {n : ℤ} (hn : n ≠ 0) (m : ℕ) {A : ℝ}
     (hf : ContDiff ℝ m (fun x : ℝ => F x))
     (hbound : ∀ x : ℝ, ‖iteratedDeriv m (fun t : ℝ => F t) x‖ ≤ A) :
-    ‖fourierCoeff F n‖ ≤ (2 * Real.pi * |(n : ℝ)|)⁻¹ ^ m * A := by
+    ‖AddCircle.fourierCoeff F n‖ ≤ (2 * Real.pi * |(n : ℝ)|)⁻¹ ^ m * A := by
   have hp : Function.Periodic (fun t : ℝ => F t) 1 := by
     intro t
     change F ((t + 1 : ℝ) : UnitAddCircle) = F (t : UnitAddCircle)
@@ -211,9 +211,9 @@ theorem norm_fourierCoeff_le_of_periodic_derivative_bound
     simpa using periodic_iteratedDeriv hp r 0
   have h := norm_fourierCoeffOn_le_of_iteratedDeriv_bound
     (by norm_num : (0 : ℝ) < 1) hn m hf hb (fun x _ => hbound x)
-  have heq : fourierCoeffOn (by norm_num : (0 : ℝ) < 1) (fun x : ℝ => F x) n =
-      fourierCoeff F n := by
-    rw [fourierCoeffOn_eq_integral, fourierCoeff_eq_intervalIntegral F n 0]
+  have heq : AddCircle.fourierCoeffOn (by norm_num : (0 : ℝ) < 1) (fun x : ℝ => F x) n =
+      AddCircle.fourierCoeff F n := by
+    rw [AddCircle.fourierCoeffOn_eq_integral, AddCircle.fourierCoeff_eq_intervalIntegral F n 0]
     simp
   simpa [heq] using h
 
@@ -232,8 +232,8 @@ theorem mFourierCoeff_eq_coordinate_integral {d : ℕ}
     (n : Fin (d + 1) → ℤ) (i : Fin (d + 1)) :
     UnitAddTorus.mFourierCoeff F n =
       ∫ y : UnitAddTorus (Fin d),
-        (∏ j, fourier (-(n (i.succAbove j))) (y j)) *
-          fourierCoeff (fun t => F (i.insertNth t y)) (n i) := by
+        (∏ j, AddCircle.fourier (-(n (i.succAbove j))) (y j)) *
+          AddCircle.fourierCoeff (fun t => F (i.insertNth t y)) (n i) := by
   let G : UnitAddTorus (Fin (d + 1)) → ℂ :=
     fun x => UnitAddTorus.mFourier (-n) x * F x
   have hG : Continuous G := (UnitAddTorus.mFourier (-n)).continuous.mul hF
@@ -256,13 +256,13 @@ theorem mFourierCoeff_eq_coordinate_integral {d : ℕ}
   apply integral_congr_ae
   filter_upwards [] with y
   simp only [G, UnitAddTorus.mFourier, ContinuousMap.coe_mk, Pi.neg_apply]
-  simp only [fourierCoeff]
+  simp only [AddCircle.fourierCoeff]
   rw [← integral_const_mul]
   apply integral_congr_ae
   filter_upwards [] with t
   rw [i.prod_univ_succAbove]
   simp only [Fin.insertNth_apply_same, Fin.insertNth_apply_succAbove]
-  change _ = _ * (fourier (-(n i)) t * F (i.insertNth t y))
+  change _ = _ * (AddCircle.fourier (-(n i)) t * F (i.insertNth t y))
   ring
 
 /-- The multivariate coefficient inherits the one-dimensional derivative
@@ -278,13 +278,13 @@ theorem norm_mFourierCoeff_le_coordinate {d : ℕ}
     ‖UnitAddTorus.mFourierCoeff F n‖ ≤ (2 * Real.pi * |(n i : ℝ)|)⁻¹ ^ m * A := by
   rw [mFourierCoeff_eq_coordinate_integral F hF n i]
   have h : ∀ y : UnitAddTorus (Fin d),
-      ‖(∏ j, fourier (-(n (i.succAbove j))) (y j)) *
-        fourierCoeff (fun t => F (i.insertNth t y)) (n i)‖ ≤
+      ‖(∏ j, AddCircle.fourier (-(n (i.succAbove j))) (y j)) *
+        AddCircle.fourierCoeff (fun t => F (i.insertNth t y)) (n i)‖ ≤
           (2 * Real.pi * |(n i : ℝ)|)⁻¹ ^ m * A := by
     intro y
     rw [norm_mul, norm_prod]
-    have hnorm : ∏ j : Fin d, ‖fourier (-(n (i.succAbove j))) (y j)‖ = 1 := by
-      simp only [fourier_apply, Circle.norm_coe, Finset.prod_const_one]
+    have hnorm : ∏ j : Fin d, ‖AddCircle.fourier (-(n (i.succAbove j))) (y j)‖ = 1 := by
+      simp only [AddCircle.fourier_apply, Circle.norm_coe, Finset.prod_const_one]
     rw [hnorm, one_mul]
     exact norm_fourierCoeff_le_of_periodic_derivative_bound
       (fun t => F (i.insertNth t y)) hi m (hsmooth y) (hbound y)
@@ -870,7 +870,7 @@ theorem norm_integral_correlation_le {F G K : ℝ → ℂ} (hF1 : Integrable F)
     exact this
   -- Fubini in `(s, ξ)`
   have hch : Continuous (fun z : ℝ × ℝ => (Real.fourierChar (z.1 * z.2) : ℂ)) :=
-    (continuous_subtype_val.comp Real.continuous_fourierChar).comp
+    (continuous_subtypeVal.comp Real.continuous_fourierChar).comp
       (continuous_fst.mul continuous_snd)
   have hΨ : Integrable (Function.uncurry fun (s ξ : ℝ) =>
       K s * (h ξ * (Real.fourierChar (s * ξ) : ℂ))) (volume.prod volume) := by
@@ -986,8 +986,8 @@ theorem torusProjection_eq_iff {n : ℕ} {x y : Fin n → ℝ} :
 theorem mFourier_torusProjection {n : ℕ} (v : Fin n → ℤ) (x : Fin n → ℝ) :
     UnitAddTorus.mFourier v (torusProjection n x) =
       (Real.fourierChar (∑ i, (v i : ℝ) * x i) : ℂ) := by
-  simp only [UnitAddTorus.mFourier, ContinuousMap.coe_mk, torusProjection, fourier_coe_apply,
-    Real.fourierChar_apply]
+  simp only [UnitAddTorus.mFourier, ContinuousMap.coe_mk, torusProjection,
+    AddCircle.fourier_coe_apply, Real.fourierChar_apply]
   rw [← Complex.exp_sum]
   congr 1
   push_cast
@@ -1073,7 +1073,7 @@ theorem periodic_fourier_expansion {d m : ℕ} {A B : ℝ} (hm : d + 1 < m)
     summable_norm_mFourierCoeff hm F hF hsm hbd,
     fun v hv => norm_mFourierCoeff_le_derivative_bound F hF v hv m hsm hbd, fun v => ?_⟩
   · have hev := (ContinuousMap.evalCLM ℂ (torusProjection (d + 1) x)).hasSum hsum
-    simp only [ContinuousMap.evalCLM_apply, ContinuousMap.smul_apply, smul_eq_mul,
+    simp only [ContinuousMap.evalCLM_apply, smul_apply, smul_eq_mul,
       mFourier_torusProjection] at hev
     change HasSum _ (F (torusProjection (d + 1) x)) at hev
     rwa [hFx] at hev

@@ -56,10 +56,10 @@ real-coordinate readout, by `sheetMelonJumpReadout` (DOV E:pi-tt). -/
 theorem sheetMelonJumpReadout_eq_real {n : ℕ}
     (w : Fin (n + 1) → NonnegativePath) (a : SheetJumpIndex)
     (hy : a.2.2 = 0) (hj : a.1 < n)
-    (hg : airySheetPhysicalStart ⟨n + 1, Nat.succ_pos n⟩ (a.2.1.1 : ℝ) ≤
+    (hg : airySheetPhysicalStart ⟨n + 1, Nat.succ_pos n⟩ (a.2.1.val : ℝ) ≤
       rescaledMelonTime ⟨n + 1, Nat.succ_pos n⟩ 0) :
     sheetMelonJumpReadout n w a =
-      sheetMelonRealJump w (a.2.1.1 : ℝ) (by exact_mod_cast a.2.1.property) hg ⟨a.1, hj⟩ := by
+      sheetMelonRealJump w (a.2.1.val : ℝ) (by exact_mod_cast a.2.1.property) hg ⟨a.1, hj⟩ := by
   simp [sheetMelonJumpReadout, sheetMelonRealJump, hj, hg, hy]
 
 private theorem finite_real_jump_suffix {n k : ℕ} (B : SheetBrownianEnvironment)

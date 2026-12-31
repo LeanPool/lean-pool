@@ -200,7 +200,7 @@ theorem exists_phaseOperator_mem (S : Set (Operator (H := H))) (U : algebra S)
   let : NormedAlgebra ℚ (algebra S) := NormedAlgebra.restrictScalars ℚ ℂ (algebra S)
   rw [show ((NormedSpace.exp (phaseVelocity Bs) : algebra S) : Operator (H := H)) =
       NormedSpace.exp (phaseVelocity (Bs : Operator (H := H))) by
-    exact NormedSpace.map_exp (algebra S).subtype continuous_subtype_val (phaseVelocity Bs)]
+    exact NormedSpace.map_exp (algebra S).subtype continuous_subtypeVal (phaseVelocity Bs)]
   convert hexp using 1
   simp [phaseVelocity, Bs]
 

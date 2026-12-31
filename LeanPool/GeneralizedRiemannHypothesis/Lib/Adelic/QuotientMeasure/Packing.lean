@@ -44,7 +44,8 @@ under m are identically distributed. -/
   (fun ⟨b, _⟩ _ ↦ ⟨by fun_prop, by fun_prop, ext_of_lintegral
   _ (by simp +contextual (disch := fun_prop) [lintegral_map, lintegral_withDensity_eq_lintegral_mul,
   *, ← h.lintegral_comp, lintegral_mul_const, lintegral_prod, Function.comp_def,
-  s.lintegral_comp (b.fun_comp (measurable_smul_const _))])⟩) (Classical.epsilon_spec c.1) s.1
+  s.lintegral_comp (b.fun_comp (measurable_smul_const _))])⟩) (Classical.epsilon_spec c.out)
+      s.measurable
 
 variable [Group H] [MulAction H X] [MeasurableInv H] [MeasurableSMul₂ H X] {ν} [@SFinite H _ ν]
   {μ : Measure X} [SFinite μ] [SMulInvariantMeasure H X μ] {β} [IsInvInvariant ν] {S : Subgroup H}
@@ -94,7 +95,7 @@ where βμ is `orbitMeasure` for the chosen cutoff β.
 Known result: Invariant integration on a quotient (Weil's formula), unfolding, unimodularity. -/
 @[to_additive measurePreserving_addOrbitMeasure] lemma measurePreserving_orbitMeasure :
   MeasurePreserving (fun p ↦ p.2 • p.1)
-  ((orbitMeasure ν μ).prod ν) μ := (Classical.epsilon_spec c.1).measurePreserving
+  ((orbitMeasure ν μ).prod ν) μ := (Classical.epsilon_spec c.out).measurePreserving
 
 /-- Let the action of H on X have a cutoff and let the invariant measure μ be positive on
 nonempty open sets. An H-stable property that holds almost everywhere for the quotient

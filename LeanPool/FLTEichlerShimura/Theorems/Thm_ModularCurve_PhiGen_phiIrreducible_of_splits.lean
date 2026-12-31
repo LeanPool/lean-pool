@@ -540,7 +540,7 @@ private theorem eval_map_evalAtJAdj_ne_zero
   rcases Fin.eq_zero_or_eq_succ i with rfl | ⟨b, rfl⟩
   · rw [adjoinEmbedT_apply, ← qEmbedT_jqN K ℓ ζ] at hi
     have hβ : (β : LaurentSeries ℚ) = jqN ℓ := qEmbedT_injective K ℓ hi
-    exact jqN_not_mem_adjoin_jq ℓ hpos (hβ ▸ β.2)
+    exact jqN_not_mem_adjoin_jq ℓ hpos (hβ ▸ β.property)
   · have h0 : (adjoinEmbedT K ℓ β).coeff (-1 : ℤ) = 0 := by
       rw [adjoinEmbedT_apply, qEmbedT_apply]
       refine qExpand_coeff_of_not_dvd _ _ ?_

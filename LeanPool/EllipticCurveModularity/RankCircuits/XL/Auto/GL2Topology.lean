@@ -9,6 +9,7 @@ module
 
 public import LeanPool.EllipticCurveModularity.RankCircuits.XL.Auto.GL2
 public import Mathlib.Topology.Algebra.Group.Matrix
+import Mathlib.Topology.Algebra.Group.Units
 
 /-!
 # Topologies
@@ -53,6 +54,8 @@ instance [IsTopologicalRing R] [T1Space R] [CompactSpace R] :
     CompactSpace (GL2 R) := by
   let : CompactSpace (Matrix (Fin 2) (Fin 2) R) :=
     inferInstanceAs (CompactSpace (Fin 2 → Fin 2 → R))
+  let : T1Space (Matrix (Fin 2) (Fin 2) R) :=
+    inferInstanceAs (T1Space (Fin 2 → Fin 2 → R))
   exact homeomorph.symm.compactSpace
 
 instance [DiscreteTopology R] : DiscreteTopology (GL2 R) :=

@@ -347,7 +347,7 @@ private theorem jqN_mem_of_div_primes {K : Type*} [Field K] [Algebra ℚ K]
     ModularCurve.coeffMap_injective ((algebraMap ℚ K).injective)
   have hval : (f : LaurentSeries ℚ) = jqN d := qExpand_injective N (hemb hf')
   rw [← hval]
-  exact f.2
+  exact f.property
 
 private theorem w1_jqN_mem_adjoin_primeFactors (N : ℕ) [NeZero N] (hN : Squarefree N) :
     ∀ (d : ℕ) [NeZero d], d ∣ N →

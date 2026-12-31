@@ -48,10 +48,10 @@ noncomputable section
 theorem ginibreCenterSquared_gt_before_small_hitting {Ω : Type*} {n : ℕ}
     (X : ℝ≥0 → Ω → Configuration n) (C δ : ℝ) (T t : ℝ≥0) (ω : Ω)
     (hb : ∀ t ω, ginibreCenterSquared n (X t ω) ≤ C)
-    (ht : t < hittingBtwn (fun s ω => C - ginibreCenterSquared n (X s ω))
-      {x : ℝ | C-δ ≤ ‖x‖} 0 T ω) :
+    (ht : t < Function.hittingBtwn (fun s => C - ginibreCenterSquared n (X s ω))
+      {x : ℝ | C-δ ≤ ‖x‖} 0 T) :
     δ < ginibreCenterSquared n (X t ω) := by
-  have hh := notMem_of_lt_hittingBtwn ht (bot_le : (0 : ℝ≥0) ≤ t)
+  have hh := Function.notMem_of_lt_hittingBtwn (bot_le : (0 : ℝ≥0) ≤ t) ht
   change ¬ C-δ ≤ ‖C-ginibreCenterSquared n (X t ω)‖ at hh
   rw [Real.norm_eq_abs, abs_of_nonneg (sub_nonneg.mpr (hb t ω))] at hh
   exact (by linarith [not_le.mp hh])
@@ -62,11 +62,11 @@ theorem ginibreCenterSquared_ge_until_small_hitting {Ω : Type*} {n : ℕ}
     (hb : ∀ t ω, ginibreCenterSquared n (X t ω) ≤ C)
     (hc : Continuous (fun s => ginibreCenterSquared n (X s ω)))
     (h0 : δ ≤ ginibreCenterSquared n (X 0 ω))
-    (ht : t ≤ hittingBtwn (fun s ω => C - ginibreCenterSquared n (X s ω))
-      {x : ℝ | C-δ ≤ ‖x‖} 0 T ω) :
+    (ht : t ≤ Function.hittingBtwn (fun s => C - ginibreCenterSquared n (X s ω))
+      {x : ℝ | C-δ ≤ ‖x‖} 0 T) :
     δ ≤ ginibreCenterSquared n (X t ω) := by
-  let θ := hittingBtwn (fun s ω => C-ginibreCenterSquared n (X s ω))
-      {x : ℝ | C-δ ≤ ‖x‖} 0 T ω
+  let θ := Function.hittingBtwn (fun s => C-ginibreCenterSquared n (X s ω))
+      {x : ℝ | C-δ ≤ ‖x‖} 0 T
   obtain hlt | heq := lt_or_eq_of_le ht
   · exact (ginibreCenterSquared_gt_before_small_hitting X C δ T t ω hb hlt).le
   · by_cases hθ : θ=0

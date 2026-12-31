@@ -96,10 +96,10 @@ theorem measurable_blockEnergyAverage_comp_quantitativeSlice
   have hEnergy :
       @Measurable {a : CoeffField d // QuantitativeEllipticSlice U k a}
         ℝ (QuantitativeEllipticSlice.localMeasurableSpace U k) (borel ℝ)
-        (fun a => blockEnergyAverage U a.1 X) :=
+        (fun a => blockEnergyAverage U a.val X) :=
     measurable_blockEnergyAverage_quantitativeSlice hToL2 X hX
   change Measurable ((fun a : {a : CoeffField d // QuantitativeEllipticSlice U k a} =>
-    blockEnergyAverage U a.1 X) ∘ As)
+    blockEnergyAverage U a.val X) ∘ As)
   exact hEnergy.comp hAs
 
 /-- Open finite-measure wrapper for the fixed-slice composition theorem for
@@ -139,18 +139,18 @@ theorem measurable_blockEnergyAverage_comp_countable_quantitativeSlice_cover
     Measurable fun ω => blockEnergyAverage U (A ω) X := by
   classical
   let f : (k : ℕ) → t k → ℝ :=
-    fun k ω => blockEnergyAverage U (A ω.1) X
+    fun k ω => blockEnergyAverage U (A ω.val) X
   have hfm : ∀ k : ℕ, Measurable (f k) := by
     intro k
-    have hA_sub : IsPointwiseLocalSigmaMeasurableOn (fun ω : t k => A ω.1) U := by
+    have hA_sub : IsPointwiseLocalSigmaMeasurableOn (fun ω : t k => A ω.val) U := by
       simpa [IsPointwiseLocalSigmaMeasurableOn, Function.comp] using!
-        hA.comp measurable_subtype_coe
+        hA.comp measurable_subtypeVal
     have hSlice_sub :
-        ∀ ω : t k, QuantitativeEllipticSlice U k ((fun ω : t k => A ω.1) ω) := by
+        ∀ ω : t k, QuantitativeEllipticSlice U k ((fun ω : t k => A ω.val) ω) := by
       intro ω
-      exact hSlice k ω.1 ω.2
+      exact hSlice k ω.val ω.property
     exact measurable_blockEnergyAverage_comp_quantitativeSlice
-      (hToL2 k) (fun ω : t k => A ω.1) hA_sub hSlice_sub X hX
+      (hToL2 k) (fun ω : t k => A ω.val) hA_sub hSlice_sub X hX
   have hagree :
       ∀ (i j : ℕ) (ω : Ω) (hωi : ω ∈ t i) (hωj : ω ∈ t j),
         f i ⟨ω, hωi⟩ = f j ⟨ω, hωj⟩ := by
@@ -195,7 +195,7 @@ theorem aemeasurable_blockEnergyAverage_comp_countable_quantitativeSlice_cover
     | some k => t k
   let f : (i : Option ℕ) → cover i → ℝ
     | none, _ => 0
-    | some k, ω => blockEnergyAverage U (A ω.1) X
+    | some k, ω => blockEnergyAverage U (A ω.val) X
   have hcover_meas : ∀ i : Option ℕ, MeasurableSet (cover i) := by
     intro i
     cases i with
@@ -209,19 +209,19 @@ theorem aemeasurable_blockEnergyAverage_comp_countable_quantitativeSlice_cover
     | none =>
         exact measurable_const
     | some k =>
-        have hA_sub : IsPointwiseLocalSigmaMeasurableOn (fun ω : cover (some k) => A ω.1) U := by
+        have hA_sub : IsPointwiseLocalSigmaMeasurableOn (fun ω : cover (some k) => A ω.val) U := by
           simpa [IsPointwiseLocalSigmaMeasurableOn, Function.comp, cover] using!
-            hA.comp measurable_subtype_coe
+            hA.comp measurable_subtypeVal
         have hSlice_sub :
             ∀ ω : cover (some k),
-              QuantitativeEllipticSlice U k ((fun ω : cover (some k) => A ω.1) ω) := by
+              QuantitativeEllipticSlice U k ((fun ω : cover (some k) => A ω.val) ω) := by
           intro ω
-          have hω : ω.1 ∈ t k := by
-            exact ω.2
-          exact hSlice k ω.1 hω
+          have hω : ω.val ∈ t k := by
+            exact ω.property
+          exact hSlice k ω.val hω
         simpa [f, cover] using
           measurable_blockEnergyAverage_comp_quantitativeSlice
-            (hToL2 k) (fun ω : cover (some k) => A ω.1) hA_sub hSlice_sub X hX
+            (hToL2 k) (fun ω : cover (some k) => A ω.val) hA_sub hSlice_sub X hX
   have hagree :
       ∀ (i j : Option ℕ) (ω : Ω) (hωi : ω ∈ cover i) (hωj : ω ∈ cover j),
         f i ⟨ω, hωi⟩ = f j ⟨ω, hωj⟩ := by

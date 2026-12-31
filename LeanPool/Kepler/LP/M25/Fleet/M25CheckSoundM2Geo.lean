@@ -760,8 +760,7 @@ theorem mSatRX_ineq118_gen (hmain : lpMainEstimate)
 
 theorem mSatRX_tauB4h_gen (hmain : lpMainEstimate)
     {st0 : LpGeoState} {ps : PathState} {st : LpGeoState} (hpv : PathStateValid st0 ps st)
-    {i : Nat} (hi : i ∈ dartKIdx st.ctx.gdata 4)
-    (hp1 : isPent1Face ps (dk st.ctx.gdata 4 i)
+    {i : Nat} (hi : i ∈ dartKIdx st.ctx.gdata 4) (hp1 : isPent1Face ps (dk st.ctx.gdata 4 i)
       { d := dk st.ctx.gdata 4 i, fi := st.ctx.gdata.faceOf (dk st.ctx.gdata 4 i),
         flen := (st.ctx.gdata.faces.getD (st.ctx.gdata.faceOf (dk st.ctx.gdata 4 i)) []).length,
         nextD := st.ctx.gdata.nextDart (dk st.ctx.gdata 4 i),
@@ -839,13 +838,11 @@ theorem mSatRX_tauB4h_gen (hmain : lpMainEstimate)
       · unfold nextEl; rw [hi2]; rfl
       · unfold nextEl; rw [hi3]; rfl
     have hbeq_idx : ∀ y, @List.idxOf (Nat × Nat) instBEqOfDecidableEq y [(a, b), (b, c), (c, e), (e,
-      a)] =
-        [(a, b), (b, c), (c, e), (e, a)].idxOf y :=
+      a)] = [(a, b), (b, c), (c, e), (e, a)].idxOf y :=
       fun y => congrFun (congrFun (congrArg (@List.idxOf (Nat × Nat)) instBEqProd_eq_dec'.symm) y) _
-    have h4prev : prevEl [(a, b), (b, c), (c, e), (e, a)] (a, b) = (e, a) ∧
-        prevEl [(a, b), (b, c), (c, e), (e, a)] (b, c) = (a, b) ∧
-        prevEl [(a, b), (b, c), (c, e), (e, a)] (c, e) = (b, c) ∧
-        prevEl [(a, b), (b, c), (c, e), (e, a)] (e, a) = (c, e) := by
+    have h4prev : prevEl [(a, b), (b, c), (c, e), (e, a)] (a, b) = (e, a) ∧ prevEl
+        [(a, b), (b, c), (c, e), (e, a)] (b, c) = (a, b) ∧ prevEl [(a, b), (b, c), (c, e), (e, a)]
+        (c, e) = (b, c) ∧ prevEl [(a, b), (b, c), (c, e), (e, a)] (e, a) = (c, e) := by
       refine ⟨?_, ?_, ?_, ?_⟩
       · unfold prevEl; rw [ite_eq_right (by simp), hbeq_idx, ite_eq_left hi0]; rfl
       · unfold prevEl; rw [ite_eq_right (by simp), hbeq_idx, hi1]; rfl
@@ -890,11 +887,9 @@ theorem mSatRX_tauB4h_gen (hmain : lpMainEstimate)
       · exact hc_opp
       · exact hc_prev
       · exact hc_d
-  have hstd : ∀ v w : V3,
-      ({v, w} : Set V3) ∈ ePrimeP2 st.ctx.E ((hypermapOfFanTl st.ctx.V st.ctx.E st.ctx.hfan).face
-        (st.ctx.g d_ex)) →
-      ({v, w} : Set V3) ≠ ({(st.ctx.g d_ex).1, (st.ctx.g d_ex).2} : Set V3) →
-      2 ≤ dist v w ∧ dist v w ≤ 2 * h0 := by
+  have hstd : ∀ v w : V3, ({v, w} : Set V3) ∈ ePrimeP2 st.ctx.E
+      ((hypermapOfFanTl st.ctx.V st.ctx.E st.ctx.hfan).face (st.ctx.g d_ex)) → ({v, w} : Set V3) ≠
+      ({(st.ctx.g d_ex).1, (st.ctx.g d_ex).2} : Set V3) → 2 ≤ dist v w ∧ dist v w ≤ 2 * h0 := by
     intro v w he' hne_ex
     rw [hface_eq] at he'
     rcases he' with ⟨u1, u2, hpair, _, hmem⟩
@@ -911,13 +906,10 @@ theorem mSatRX_tauB4h_gen (hmain : lpMainEstimate)
       · exact dist_comm _ _
     rw [hdist, h2h0]
     exact (hpv.edgeClass_bounds (hmem_L x hx') |>.1 (h3std x hx' hx_ne)).2
-  have hnonedge : ∀ v w : V3, v ≠ w →
-      v ∈ vPrimeP2 st.ctx.V ((hypermapOfFanTl st.ctx.V st.ctx.E st.ctx.hfan).face (st.ctx.g d_ex))
-        →
-      w ∈ vPrimeP2 st.ctx.V ((hypermapOfFanTl st.ctx.V st.ctx.E st.ctx.hfan).face (st.ctx.g d_ex))
-        →
-      {v, w} ∉ ePrimeP2 st.ctx.E ((hypermapOfFanTl st.ctx.V st.ctx.E st.ctx.hfan).face (st.ctx.g
-        d_ex)) →
+  have hnonedge : ∀ v w : V3, v ≠ w → v ∈ vPrimeP2 st.ctx.V
+      ((hypermapOfFanTl st.ctx.V st.ctx.E st.ctx.hfan).face (st.ctx.g d_ex)) → w ∈ vPrimeP2
+      st.ctx.V ((hypermapOfFanTl st.ctx.V st.ctx.E st.ctx.hfan).face (st.ctx.g d_ex)) → {v, w} ∉
+      ePrimeP2 st.ctx.E ((hypermapOfFanTl st.ctx.V st.ctx.E st.ctx.hfan).face (st.ctx.g d_ex)) →
       Real.sqrt 8 ≤ dist v w := by
     intro v w hne hv hw hneE
     rw [hface_eq] at hv hw hneE

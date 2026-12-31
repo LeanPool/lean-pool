@@ -57,7 +57,7 @@ theorem decode_exact (x : Chart) : portTuple (leftPort x) (rightPort x)=x.val :=
 
 theorem quotientPorts_continuous (Γ : Subgroup PGL(2, ℝ)) : Continuous (quotientPorts Γ) := by
   have co (i : Fin 4) : Continuous (fun x : Chart => ((x.val i : ℝ):ℂ)) :=
-    Complex.continuous_ofReal.comp ((continuous_apply i).comp continuous_subtype_val)
+    Complex.continuous_ofReal.comp ((continuous_apply i).comp continuous_subtypeVal)
   have hL : Continuous leftPort := by
     apply Continuous.upperHalfPlaneMk
     simp only [Complex.mk_eq_add_mul_I]

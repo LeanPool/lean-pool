@@ -284,10 +284,7 @@ theorem shiftedHighTopBadScaleMeasure_le_weightedKernel_of_pairBound
         let K : ℝ := quenchedProbeEnvelopeConst d
         let x : ℝ :=
           αbad * ((m - q : ℕ) : ℝ) - t * ((m - n : ℕ) : ℝ)
-        let ell : ℕ :=
-          Nat.ceil
-            ((a * Real.log 3)⁻¹ *
-              (Real.log (max (2 * K) 1) + x * Real.log 3))
+        let ell : ℕ := Nat.ceil ((a * Real.log 3)⁻¹ * (Real.log (max (2 * K) 1) + x * Real.log 3))
         let N0 : ℕ :=
           annealedAlgebraicEntryScale P
             hΓ.toQuantitativeCoarseGrainedEllipticity Centry
@@ -300,10 +297,7 @@ theorem shiftedHighTopBadScaleMeasure_le_weightedKernel_of_pairBound
             (((N0 + n : ℕ) : ℤ))
         let S : Finset (NormalizedProbeIndex d) := Finset.univ
         let tau : ℝ := min σ 2
-        let scale : ℝ :=
-          Cfluct *
-            (3 : ℝ) ^
-              ((-(d : ℝ) / 2) * ((n - ell : ℕ) : ℝ)) *
+        let scale : ℝ := Cfluct * (3 : ℝ) ^ ((-(d : ℝ) / 2) * ((n - ell : ℕ) : ℝ)) *
             hΓ.thetaHat ^ (2 : ℕ)
         let T : ℝ := Real.rpow (3 : ℝ) (-x)
         let lam : ℝ := T / (2 * K * scale)
@@ -328,10 +322,7 @@ theorem shiftedHighTopBadScaleMeasure_le_weightedKernel_of_pairBound
         let b : ℝ := (d : ℝ) / 2
         let L : ℝ :=
           (a * Real.log 3)⁻¹ * Real.log (max (2 * K) 1)
-        let c : ℝ :=
-          min (t - αbad)
-            (min (b - αbad)
-              (min ((t - αbad) * (1 + b / a))
+        let c : ℝ := min (t - αbad) (min (b - αbad) (min ((t - αbad) * (1 + b / a))
                 (b - αbad * (1 + b / a))))
         let τ : ℝ := min σ 2
         let A : ℝ :=
@@ -362,10 +353,7 @@ theorem shiftedHighTopBadScaleMeasure_le_weightedKernel_of_pairBound
   let b : ℝ := (d : ℝ) / 2
   let L : ℝ :=
     (a * Real.log 3)⁻¹ * Real.log (max (2 * K) 1)
-  let c : ℝ :=
-    min (t - αbad)
-      (min (b - αbad)
-        (min ((t - αbad) * (1 + b / a))
+  let c : ℝ := min (t - αbad) (min (b - αbad) (min ((t - αbad) * (1 + b / a))
           (b - αbad * (1 + b / a))))
   let τ : ℝ := min σ 2
   let A : ℝ :=
@@ -407,10 +395,7 @@ theorem shiftedHighTopBadScaleMeasure_le_weightedKernel_of_pairBound
   let n : ℕ := q + j.val
   let x : ℝ :=
     αbad * ((m - q : ℕ) : ℝ) - t * ((m - n : ℕ) : ℝ)
-  let ℓ : ℕ :=
-    Nat.ceil
-      ((a * Real.log 3)⁻¹ *
-        (Real.log (max (2 * K) 1) + x * Real.log 3))
+  let ℓ : ℕ := Nat.ceil ((a * Real.log 3)⁻¹ * (Real.log (max (2 * K) 1) + x * Real.log 3))
   let D : Finset (TriadicCube d) :=
     descendantsAtScale
       (originCube d (((N0 + m : ℕ) : ℤ)))

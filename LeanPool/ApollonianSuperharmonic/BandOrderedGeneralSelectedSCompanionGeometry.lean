@@ -139,6 +139,7 @@ private theorem solve :
 
 end SelectedSCompanionGeometry
 
+open BandOrderedGeneralSelectedContactRow in
 theorem BandOrderedGeneralSelectedSCompanionGeometry :
     ∀ (C : BandCircle), ∀ (D : BandCircle), ∀ (T : ProtoTile), ∀ (N : ProtoTile), ∀ (h :
         PartialOdometer), ∀ (k : PartialOdometer), ∀ (x : GaussianInt), ∀ (bundle :
@@ -307,150 +308,38 @@ theorem BandOrderedGeneralSelectedSCompanionGeometry :
               reflectedSecond))) := by
   intro C D T N h k x bundle placement selectedEdge hx hedge row
 -- BODY
-  let occurrence := SubtileOccurrenceInterpretation placement.layout.P
-    placement.layout.u placement.layout.v
   have solve := SelectedSCompanionGeometry.solve C D T N h k x bundle placement
   generalize hExt : placement.exteriorIndex = ext at row ⊢
   generalize hCentral : placement.centralIndex = central at row ⊢
   cases row <;> dsimp only at ⊢
-  case positiveL1 => exact ⟨fun _ => True.intro, fun _ => True.intro,
-    fun _ => True.intro, fun _ => True.intro⟩
-  case positiveL2 => exact ⟨fun _ => True.intro, fun _ => True.intro,
-    fun _ => True.intro, fun _ => True.intro⟩
-  case positiveL3 => exact ⟨fun _ => True.intro, fun _ => True.intro,
-    fun _ => True.intro, fun _ => True.intro⟩
-  case reflectedL1 => exact ⟨fun _ => True.intro, fun _ => True.intro,
-    fun _ => True.intro, fun _ => True.intro⟩
-  case reflectedL2 => exact ⟨fun _ => True.intro, fun _ => True.intro,
-    fun _ => True.intro, fun _ => True.intro⟩
-  case reflectedL3 => exact ⟨fun _ => True.intro, fun _ => True.intro,
-    fun _ => True.intro, fun _ => True.intro⟩
-  case' positiveS1 presentation =>
-    let rowLit := BandOrderedGeneralSelectedContactRow.positiveS1 presentation
-    let z : P3996T1SRowParameters :=
-      (P3996T1SRowTable bundle.normalizedPresentation bundle.configuration
-        bundle.normalizedCircle bundle.normalizedFixed placement.layout rowLit).get (by rfl)
-    have geometry := solve _ _ rowLit z rfl
-    have blocks := P3996T1PlacementCompanionBlocks C D T N h k x bundle
-      placement _ _ rowLit hExt hCentral z rfl
-    dsimp only at blocks
-  case' positiveS2 presentation =>
-    let rowLit := BandOrderedGeneralSelectedContactRow.positiveS2 presentation
-    let z : P3996T1SRowParameters :=
-      (P3996T1SRowTable bundle.normalizedPresentation bundle.configuration
-        bundle.normalizedCircle bundle.normalizedFixed placement.layout rowLit).get (by rfl)
-    have geometry := solve _ _ rowLit z rfl
-    have blocks := P3996T1PlacementCompanionBlocks C D T N h k x bundle
-      placement _ _ rowLit hExt hCentral z rfl
-    dsimp only at blocks
-  case' positiveS3 presentation =>
-    let rowLit := BandOrderedGeneralSelectedContactRow.positiveS3 presentation
-    let z : P3996T1SRowParameters :=
-      (P3996T1SRowTable bundle.normalizedPresentation bundle.configuration
-        bundle.normalizedCircle bundle.normalizedFixed placement.layout rowLit).get (by rfl)
-    have geometry := solve _ _ rowLit z rfl
-    have blocks := P3996T1PlacementCompanionBlocks C D T N h k x bundle
-      placement _ _ rowLit hExt hCentral z rfl
-    dsimp only at blocks
-  case' positiveS4 presentation =>
-    let rowLit := BandOrderedGeneralSelectedContactRow.positiveS4 presentation
-    let z : P3996T1SRowParameters :=
-      (P3996T1SRowTable bundle.normalizedPresentation bundle.configuration
-        bundle.normalizedCircle bundle.normalizedFixed placement.layout rowLit).get (by rfl)
-    have geometry := solve _ _ rowLit z rfl
-    have blocks := P3996T1PlacementCompanionBlocks C D T N h k x bundle
-      placement _ _ rowLit hExt hCentral z rfl
-    dsimp only at blocks
-  case' positiveS5 presentation =>
-    let rowLit := BandOrderedGeneralSelectedContactRow.positiveS5 presentation
-    let z : P3996T1SRowParameters :=
-      (P3996T1SRowTable bundle.normalizedPresentation bundle.configuration
-        bundle.normalizedCircle bundle.normalizedFixed placement.layout rowLit).get (by rfl)
-    have geometry := solve _ _ rowLit z rfl
-    have blocks := P3996T1PlacementCompanionBlocks C D T N h k x bundle
-      placement _ _ rowLit hExt hCentral z rfl
-    dsimp only at blocks
-  case' positiveS6 presentation =>
-    let rowLit := BandOrderedGeneralSelectedContactRow.positiveS6 presentation
-    let z : P3996T1SRowParameters :=
-      (P3996T1SRowTable bundle.normalizedPresentation bundle.configuration
-        bundle.normalizedCircle bundle.normalizedFixed placement.layout rowLit).get (by rfl)
-    have geometry := solve _ _ rowLit z rfl
-    have blocks := P3996T1PlacementCompanionBlocks C D T N h k x bundle
-      placement _ _ rowLit hExt hCentral z rfl
-    dsimp only at blocks
-  case' reflectedS1 presentation =>
-    let rowLit := BandOrderedGeneralSelectedContactRow.reflectedS1 presentation
-    let z : P3996T1SRowParameters :=
-      (P3996T1SRowTable bundle.normalizedPresentation bundle.configuration
-        bundle.normalizedCircle bundle.normalizedFixed placement.layout rowLit).get (by rfl)
-    have geometry := solve _ _ rowLit z rfl
-    have blocks := P3996T1PlacementCompanionBlocks C D T N h k x bundle
-      placement _ _ rowLit hExt hCentral z rfl
-    dsimp only at blocks
-  case' reflectedS2 presentation =>
-    let rowLit := BandOrderedGeneralSelectedContactRow.reflectedS2 presentation
-    let z : P3996T1SRowParameters :=
-      (P3996T1SRowTable bundle.normalizedPresentation bundle.configuration
-        bundle.normalizedCircle bundle.normalizedFixed placement.layout rowLit).get (by rfl)
-    have geometry := solve _ _ rowLit z rfl
-    have blocks := P3996T1PlacementCompanionBlocks C D T N h k x bundle
-      placement _ _ rowLit hExt hCentral z rfl
-    dsimp only at blocks
-  case' reflectedS3 presentation =>
-    let rowLit := BandOrderedGeneralSelectedContactRow.reflectedS3 presentation
-    let z : P3996T1SRowParameters :=
-      (P3996T1SRowTable bundle.normalizedPresentation bundle.configuration
-        bundle.normalizedCircle bundle.normalizedFixed placement.layout rowLit).get (by rfl)
-    have geometry := solve _ _ rowLit z rfl
-    have blocks := P3996T1PlacementCompanionBlocks C D T N h k x bundle
-      placement _ _ rowLit hExt hCentral z rfl
-    dsimp only at blocks
-  case' reflectedS4 presentation =>
-    let rowLit := BandOrderedGeneralSelectedContactRow.reflectedS4 presentation
-    let z : P3996T1SRowParameters :=
-      (P3996T1SRowTable bundle.normalizedPresentation bundle.configuration
-        bundle.normalizedCircle bundle.normalizedFixed placement.layout rowLit).get (by rfl)
-    have geometry := solve _ _ rowLit z rfl
-    have blocks := P3996T1PlacementCompanionBlocks C D T N h k x bundle
-      placement _ _ rowLit hExt hCentral z rfl
-    dsimp only at blocks
-  case' reflectedS5 presentation =>
-    let rowLit := BandOrderedGeneralSelectedContactRow.reflectedS5 presentation
-    let z : P3996T1SRowParameters :=
-      (P3996T1SRowTable bundle.normalizedPresentation bundle.configuration
-        bundle.normalizedCircle bundle.normalizedFixed placement.layout rowLit).get (by rfl)
-    have geometry := solve _ _ rowLit z rfl
-    have blocks := P3996T1PlacementCompanionBlocks C D T N h k x bundle
-      placement _ _ rowLit hExt hCentral z rfl
-    dsimp only at blocks
-  case' reflectedS6 presentation =>
-    let rowLit := BandOrderedGeneralSelectedContactRow.reflectedS6 presentation
-    let z : P3996T1SRowParameters :=
-      (P3996T1SRowTable bundle.normalizedPresentation bundle.configuration
-        bundle.normalizedCircle bundle.normalizedFixed placement.layout rowLit).get (by rfl)
-    have geometry := solve _ _ rowLit z rfl
-    have blocks := P3996T1PlacementCompanionBlocks C D T N h k x bundle
-      placement _ _ rowLit hExt hCentral z rfl
-    dsimp only at blocks
+  all_goals try exact ⟨fun _ => trivial, fun _ => trivial, fun _ => trivial, fun _ => trivial⟩
+  case' positiveS1 presentation => let rowLit := positiveS1 presentation
+  case' positiveS2 presentation => let rowLit := positiveS2 presentation
+  case' positiveS3 presentation => let rowLit := positiveS3 presentation
+  case' positiveS4 presentation => let rowLit := positiveS4 presentation
+  case' positiveS5 presentation => let rowLit := positiveS5 presentation
+  case' positiveS6 presentation => let rowLit := positiveS6 presentation
+  case' reflectedS1 presentation => let rowLit := reflectedS1 presentation
+  case' reflectedS2 presentation => let rowLit := reflectedS2 presentation
+  case' reflectedS3 presentation => let rowLit := reflectedS3 presentation
+  case' reflectedS4 presentation => let rowLit := reflectedS4 presentation
+  case' reflectedS5 presentation => let rowLit := reflectedS5 presentation
+  case' reflectedS6 presentation => let rowLit := reflectedS6 presentation
   all_goals
-    refine ⟨?_, ?_, ?_, ?_⟩
-    · intro hbranch
-      rw [blocks.1 hbranch]
-      simpa only [z, rowLit, P3996T1SRowTable, Option.get_some, occurrence, zero_add] using
-          geometry
-    · intro hbranch
-      rw [blocks.2.1 hbranch]
-      simpa only [z, rowLit, P3996T1SRowTable, Option.get_some, occurrence, zero_add] using
-          geometry
-    · intro hbranch
-      rw [blocks.2.2.1 hbranch]
-      simpa only [z, rowLit, P3996T1SRowTable, Option.get_some, occurrence, zero_add] using
-          geometry
-    · intro hbranch
-      rw [blocks.2.2.2 hbranch]
-      simpa only [z, rowLit, P3996T1SRowTable, Option.get_some, occurrence, zero_add] using
-          geometry
+    let z := (P3996T1SRowTable bundle.normalizedPresentation bundle.configuration
+      bundle.normalizedCircle bundle.normalizedFixed placement.layout rowLit).get (by rfl)
+    have geometry := solve _ _ rowLit z rfl
+    have blocks := P3996T1PlacementCompanionBlocks C D T N h k x bundle
+      placement _ _ rowLit hExt hCentral z rfl
+    dsimp only at blocks
+    refine ⟨?_, ?_, ?_, ?_⟩ <;> intro hbranch
+    all_goals
+      first
+      | rw [blocks.1 hbranch]
+      | rw [blocks.2.1 hbranch]
+      | rw [blocks.2.2.1 hbranch]
+      | rw [blocks.2.2.2 hbranch]
+      simpa only [z, rowLit, P3996T1SRowTable, Option.get_some, zero_add] using geometry
 
 end ApollonianSuperharmonic
 

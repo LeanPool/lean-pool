@@ -292,7 +292,7 @@ lemma div_le_factorization_F {k n p : ℕ} (hn : 1 ≤ n) (hp : p.Prime) :
   have hfac : (F k n).factorization p = ∑ i ∈ Finset.range k, (n + i).factorization p := by
     unfold F
     rw [Nat.factorization_prod (by intro i _; omega)]
-    rw [Finset.sum_apply']
+    rw [sum_apply]
   have hcount_le : #D ≤ (F k n).factorization p := by
     rw [hfac]
     calc #D = ∑ i ∈ D, 1 := by rw [Finset.sum_const, smul_eq_mul, mul_one]
@@ -336,7 +336,7 @@ lemma L_dvd_F {k n : ℕ} (hn : 1 ≤ n) : L k ∣ F k n := by
   rw [show L k = ∏ q ∈ Nat.primesBelow k, q ^ (k / q) from rfl]
   rw [Nat.factorization_prod (fun q hq => by
     simp_all)]
-  rw [Finset.sum_apply']
+  rw [sum_apply]
   by_cases hp : p ∈ Nat.primesBelow k
   · have hpp : p.Prime := Nat.prime_of_mem_primesBelow hp
     have hsingle : (∑ q ∈ Nat.primesBelow k, (q ^ (k / q)).factorization p)
@@ -344,7 +344,7 @@ lemma L_dvd_F {k n : ℕ} (hn : 1 ≤ n) : L k ∣ F k n := by
       Finset.sum_eq_single p
         (fun q hq hqp => by
           have hqp' : q.Prime := Nat.prime_of_mem_primesBelow hq
-          rw [Nat.Prime.factorization_pow hqp', Finsupp.single_apply, ite_eq_right hqp])
+          rw [Nat.Prime.factorization_pow hqp', Finsupp.single_eq_of_ne' hqp])
         (fun h => absurd hp h)
     rw [hsingle, Nat.Prime.factorization_pow hpp, Finsupp.single_apply, ite_eq_left rfl]
     exact div_le_factorization_F hn hpp
@@ -353,7 +353,7 @@ lemma L_dvd_F {k n : ℕ} (hn : 1 ≤ n) : L k ∣ F k n := by
       intro q hq
       have hqp' : q.Prime := Nat.prime_of_mem_primesBelow hq
       have hne : q ≠ p := by rintro rfl; exact hp hq
-      rw [Nat.Prime.factorization_pow hqp', Finsupp.single_apply, ite_eq_right hne]
+      rw [Nat.Prime.factorization_pow hqp', Finsupp.single_eq_of_ne' hne]
     rw [hzero]; exact Nat.zero_le _
 
 /-- `L k ≤ S k n` (the smooth part): `L ∣ F` and `L`'s primes are exactly the smooth primes, so in
@@ -374,7 +374,7 @@ lemma L_le_smooth {k n : ℕ} (hn : 1 ≤ n) : L k ∣ Ssmooth k n := by
       · unfold Ssmooth
         rw [Nat.factorization_prod (fun q hq => by
           have := (Nat.prime_of_mem_primeFactors (Finset.mem_of_mem_filter _ hq)).pos; positivity)]
-        rw [Finset.sum_apply']
+        rw [sum_apply]
         have hmem : p ∈ (F k n).primeFactors.filter (· < k) := by
           rw [Finset.mem_filter]; exact ⟨hpdvd, hplt⟩
         rw [Finset.sum_eq_single p
@@ -391,12 +391,12 @@ lemma L_le_smooth {k n : ℕ} (hn : 1 ≤ n) : L k ∣ Ssmooth k n := by
       rw [show L k = ∏ q ∈ Nat.primesBelow k, q ^ (k / q) from rfl]
       rw [Nat.factorization_prod (fun q hq => by
         have := (Nat.prime_of_mem_primesBelow hq).pos; positivity)]
-      rw [Finset.sum_apply']
+      rw [sum_apply]
       apply Finset.sum_eq_zero
       intro q hq
       have hqp' : q.Prime := Nat.prime_of_mem_primesBelow hq
       have hne : q ≠ p := by rintro rfl; exact hp hq
-      rw [Nat.Prime.factorization_pow hqp', Finsupp.single_apply, ite_eq_right hne]
+      rw [Nat.Prime.factorization_pow hqp', Finsupp.single_eq_of_ne' hne]
     rw [hzero]; exact Nat.zero_le _
 
 /-! ## `rad (F k n)` factored through the smooth/rough split -/

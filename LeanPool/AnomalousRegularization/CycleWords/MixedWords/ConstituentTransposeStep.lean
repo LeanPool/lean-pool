@@ -564,7 +564,7 @@ theorem letterFluxPointwise (F : AmplitudeIdFrame (ι := ι) (h := h) (D := D) (
     rw [← Finset.sum_coe_sort (admissibleOrders (fun p : Fin (Nw + 1) × ι => F.κ p.1 p.2) D
       (j.succ, x) (j.castSucc, x'))]
     refine Finset.sum_congr rfl fun d _ => ?_
-    have hd := Finset.mem_filter.mp d.2
+    have hd := Finset.mem_filter.mp d.property
     have hs : (j.succ : Fin (Nw + 1)).val = (j.castSucc : Fin (Nw + 1)).val + 1 := by simp
     rw [dite_eq_left_of_eq_true (eq_true hd.1)]
     have hs' : (j.succ : Fin (Nw + 1)).val = ((j.castSucc, x') : Fin (Nw + 1) × ι).1.val + 1 := by

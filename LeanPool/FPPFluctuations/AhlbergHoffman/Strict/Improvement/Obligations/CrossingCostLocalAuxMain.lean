@@ -70,7 +70,7 @@ theorem gCost_ae_ae
       letI := worldMeasurableSpace π.U (Bool × ℤ)
       ∀ᵐ x ∂(worldLaw P π.U (Bool × ℤ)), ∀ u : ℝ,
         ‖g.frame ((1 / (n : ℝ)) • walkPoint (copyWalk π c x) u - (1 / (n : ℝ)) • toPlane c.shift -
-          (copyWalk π c x).1.2 u • copyDirection g c)‖ ≤ (g.s : ℝ) / 1000)
+          (copyWalk π c x).val.2 u • copyDirection g c)‖ ≤ (g.s : ℝ) / 1000)
     (hlink : ∀ k : ℤ,
       letI := worldMeasurableSpace π.U (Bool × ℤ)
       ∀ᵐ x ∂(worldLaw P π.U (Bool × ℤ)), ∀ᵐ y ∂(worldLaw P π.U (Bool × ℤ)),

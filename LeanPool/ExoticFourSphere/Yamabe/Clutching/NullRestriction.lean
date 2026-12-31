@@ -106,12 +106,12 @@ private theorem contraction {X : Type*} [TopologicalSpace X] (s : Set X)
   let d : Set (ℝ × X) := Icc 0 1 ×ˢ s
   let H (z : d) : s := h (⟨z.val.1, z.property.1⟩, ⟨z.val.2, z.property.2⟩)
   have ch : Continuous H :=
-    (map_continuous h).comp ((continuous_subtype_val.fst.subtype_mk _).prodMk
-      (continuous_subtype_val.snd.subtype_mk _))
+    (map_continuous h).comp ((continuous_subtypeVal.fst.subtype_mk _).prodMk
+      (continuous_subtypeVal.snd.subtype_mk _))
   let f (z : ℝ × X) := if hz : z ∈ d then (H ⟨z, hz⟩).val else x₀.val
   refine ⟨x₀.val, x₀.property, f, ?_, ?_, ?_, ?_⟩
   · apply continuousOn_iff_continuous_domRestrict.mpr
-    refine (continuous_subtype_val.comp ch).congr ?_
+    refine (continuous_subtypeVal.comp ch).congr ?_
     intro z
     change (H z).val = f z.val
     dsimp only [f]

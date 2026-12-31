@@ -70,7 +70,7 @@ private instance weaklyLocallyCompactIco : WeaklyLocallyCompactSpace (Set.Ico (0
       exact isCompact_Icc
     have hKnhds : K ∈ 𝓝 x := by
       have hopen : IsOpen { y : Set.Ico (0 : ℝ) 1 | y.val < (x.val + 1) / 2 } :=
-        isOpen_lt continuous_subtype_val continuous_const
+        isOpen_lt continuous_subtypeVal continuous_const
       exact Filter.mem_of_superset (hopen.mem_nhds hxb) fun y (hy : y.val < _) ↦ le_of_lt hy
     exact ⟨K, hKcomp, hKnhds⟩
 
@@ -145,7 +145,7 @@ private theorem exists_upper_bound_on_spike {K : Set UncountableHalfOpenInterval
   have hScomp : IsCompact S := by
     have hcl : IsClosed (({r} : Set (WithTopology ℝ ⊥)) ×ˢ (univ : Set (Set.Ico (0 : ℝ) 1))) :=
       (isClosed_discrete {r}).prod isClosed_univ
-    exact (hK.inter_right hcl).image (continuous_subtype_val.comp continuous_snd)
+    exact (hK.inter_right hcl).image (continuous_subtypeVal.comp continuous_snd)
   rcases S.eq_empty_or_nonempty with hSemp | hSne
   · refine ⟨1 / 2, by norm_num, by norm_num, fun u hu ↦ ?_⟩
     have hmem : u.val ∈ S := ⟨(r, u), ⟨hu, rfl, trivial⟩, rfl⟩
@@ -179,16 +179,16 @@ private def radialPath (r : WithTopology ℝ ⊥) (u : Set.Ico (0 : ℝ) 1) :
           (min_le_right _ _).trans_lt (by nlinarith [t₀.property.1, u.property.2])⟩)
       have hf_cont : Continuous (fun t ↦ (↑(f t) : CompactUncountableStar)) := by
         refine OnePoint.continuous_coe.comp (continuous_const.prodMk (Continuous.subtype_mk ?_ _))
-        exact (((continuous_const.sub continuous_subtype_val).mul continuous_const).add
-          continuous_subtype_val).min continuous_const
+        exact (((continuous_const.sub continuous_subtypeVal).mul continuous_const).add
+          continuous_subtypeVal).min continuous_const
       have hlt_mid : (1 - t₀.val) * u.val + t₀.val <
           (1 + ((1 - t₀.val) * u.val + t₀.val)) / 2 := by
         nlinarith [t₀.property.1, u.property.2]
       have hopen : IsOpen { t : unitInterval | t.val < 1 ∧
           (1 - t.val) * u.val + t.val < (1 + ((1 - t₀.val) * u.val + t₀.val)) / 2 } :=
-        (isOpen_lt continuous_subtype_val continuous_const).inter
-          (isOpen_lt (((continuous_const.sub continuous_subtype_val).mul continuous_const).add
-            continuous_subtype_val) continuous_const)
+        (isOpen_lt continuous_subtypeVal continuous_const).inter
+          (isOpen_lt (((continuous_const.sub continuous_subtypeVal).mul continuous_const).add
+            continuous_subtypeVal) continuous_const)
       refine (hf_cont.continuousAt (x := t₀)).congr ?_
       refine Filter.mem_of_superset (hopen.mem_nhds ⟨ht₀, hlt_mid⟩) fun t ⟨ht1, htmid⟩ ↦ ?_
       change (↑(f t) : CompactUncountableStar) = (if h : t.val < 1 then _ else ∞)
@@ -210,8 +210,8 @@ private def radialPath (r : WithTopology ℝ ⊥) (u : Set.Ico (0 : ℝ) 1) :
       obtain ⟨c, -, hc1, hcK⟩ := exists_upper_bound_on_spike hKc r
       have hopen : IsOpen { t : unitInterval | c < (1 - t.val) * u.val + t.val } :=
         isOpen_lt continuous_const
-          (((continuous_const.sub continuous_subtype_val).mul continuous_const).add
-            continuous_subtype_val)
+          (((continuous_const.sub continuous_subtypeVal).mul continuous_const).add
+            continuous_subtypeVal)
       have ht₀mem : t₀ ∈ { t : unitInterval | c < (1 - t.val) * u.val + t.val } := by
         change c < (1 - t₀.val) * u.val + t₀.val
         rw [ht₀1]; linarith
@@ -291,8 +291,8 @@ theorem arcConnectedSpace : ArcConnectedSpace CompactUncountableStar := by
                 Set.Ico (0 : ℝ) 1))
             continuous_toFun := OnePoint.continuous_coe.comp
               (continuous_const.prodMk (Continuous.subtype_mk
-                (((continuous_const.sub continuous_subtype_val).mul continuous_const).add
-                  (continuous_subtype_val.mul continuous_const)) _))
+                (((continuous_const.sub continuous_subtypeVal).mul continuous_const).add
+                  (continuous_subtypeVal.mul continuous_const)) _))
             source' := congrArg OnePoint.some (Prod.ext rfl (Subtype.ext (by simp)))
             target' := congrArg OnePoint.some (Prod.ext rfl (Subtype.ext (by simp))) }
         refine ⟨seg, fun t₁ t₂ heq ↦ ?_⟩
@@ -426,8 +426,8 @@ private theorem exists_arcConnected_nbhd_infty {U : Set CompactUncountableStar}
                 Set.Ico (0 : ℝ) 1))
             continuous_toFun := OnePoint.continuous_coe.comp
               (continuous_const.prodMk (Continuous.subtype_mk
-                (((continuous_const.sub continuous_subtype_val).mul continuous_const).add
-                  (continuous_subtype_val.mul continuous_const)) _))
+                (((continuous_const.sub continuous_subtypeVal).mul continuous_const).add
+                  (continuous_subtypeVal.mul continuous_const)) _))
             source' := congrArg OnePoint.some (Prod.ext rfl (Subtype.ext (by simp)))
             target' := congrArg OnePoint.some (Prod.ext rfl (Subtype.ext (by simp))) }
         refine lift seg (fun t₁ t₂ heq ↦ ?_) (fun t ↦ ?_)
@@ -482,7 +482,7 @@ private theorem exists_arcConnected_nbhd_coe {p : UncountableHalfOpenIntervals}
   obtain ⟨δ, hδpos, hδsub⟩ := Metric.isOpen_iff.1 hspike_open u hzU
   let W : Set (Set.Ico (0 : ℝ) 1) := { v | |v.val - u.val| < δ }
   have hWo : IsOpen W := isOpen_lt
-    (continuous_abs.comp (continuous_subtype_val.sub continuous_const)) continuous_const
+    (continuous_abs.comp (continuous_subtypeVal.sub continuous_const)) continuous_const
   let V : Set CompactUncountableStar := (↑) '' (({r} : Set (WithTopology ℝ ⊥)) ×ˢ W)
   have hVo : IsOpen V :=
     OnePoint.isOpenEmbedding_coe.isOpenMap _ ((isOpen_discrete {r}).prod hWo)
@@ -532,8 +532,8 @@ private theorem exists_arcConnected_nbhd_coe {p : UncountableHalfOpenIntervals}
         convex_lt_one t.property.1 t.property.2 va.property.2 vb.property.2⟩ :
           Set.Ico (0 : ℝ) 1)), hseg_mem t⟩
       continuous_toFun := (OnePoint.continuous_coe.comp (continuous_const.prodMk
-        (Continuous.subtype_mk (((continuous_const.sub continuous_subtype_val).mul
-          continuous_const).add (continuous_subtype_val.mul continuous_const)) _))).subtype_mk _
+        (Continuous.subtype_mk (((continuous_const.sub continuous_subtypeVal).mul
+          continuous_const).add (continuous_subtypeVal.mul continuous_const)) _))).subtype_mk _
       source' := Subtype.ext (by
         rw [← hqa']; exact congrArg OnePoint.some (Prod.ext rfl (Subtype.ext (by simp))))
       target' := Subtype.ext (by

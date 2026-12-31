@@ -139,13 +139,13 @@ theorem infra_78_highcof_limit {ℓ : Cardinal.{u}} (hℓ : ℵ₀ ≤ ℓ) {i :
     (h : ℓ < Order.cof (Set.Iio i)) : Order.IsSuccLimit i := by
   have hone : (1 : Cardinal) < Order.cof (Set.Iio i) := (one_lt_aleph0.trans_le hℓ).trans h
   refine ⟨fun hmin => ?_, fun b hb => ?_⟩
-  · have : IsEmpty (Set.Iio i) := ⟨fun z => hmin.not_lt z.2⟩
+  · have : IsEmpty (Set.Iio i) := ⟨fun z => hmin.not_lt z.property⟩
     have h0 := Order.cof_le_cardinalMk (α := Set.Iio i)
     rw [Cardinal.mk_eq_zero] at h0
     exact absurd h0 (not_le.2 (hone.trans_le' zero_le_one))
   · have : Nonempty (Set.Iio i) := ⟨⟨b, hb.lt⟩⟩
     have h1 : Order.cof (Set.Iio i) ≤ 1 :=
-      Order.cof_le_one_iff.2 ⟨⟨b, hb.lt⟩, fun z => hb.le_of_lt z.2⟩
+      Order.cof_le_one_iff.2 ⟨⟨b, hb.lt⟩, fun z => hb.le_of_lt z.property⟩
     exact absurd h1 (not_le.2 hone)
 
 /-- No stage of `ρ⁺` (`ρ` infinite) is maximal. -/
@@ -214,7 +214,7 @@ theorem infra_78_rc_pullback (hℓ : ℵ₀ ≤ ℓ) {i : (Order.succ ρ).ord.To
     have hx : Sum.inr (d x) ∈ (infra78RcObj Xb hℓel cand s0 e0 i).e.R := hd ⟨x, rfl⟩
     rw [infra_78_rc_limit hρκ Xb hℓel cand s0 e0 hlim] at hx
     obtain ⟨j0, hj0⟩ := Set.mem_iUnion.1 hx
-    exact ⟨j0.1, j0.2.le, j0.2, hj0⟩
+    exact ⟨j0.val, j0.property.le, j0.property, hj0⟩
   have hcard : #(Sum.inr '' Set.range d : Set (κ.ord.ToType ⊕ κ.ord.ToType)) ≤ ℓ :=
     Cardinal.mk_image_le.trans (Cardinal.mk_range_le.trans hc)
   obtain ⟨j, hj, hdj⟩ := infra_78_bounded_in_earlier_stage S hS hSi hdS hcard hi
@@ -376,12 +376,12 @@ theorem infra_78_isolated_stage_core (hidx : #(uIdx ⊕ cIdx) ≤ σ)
     have hSp : #(infra78Spart (infra78RcObj Xb hℓel (infra78CandS cIdx) s0 e0 j)) ≤ ρ :=
       (Cardinal.mk_preimage_of_injective Sum.inr _ Sum.inr_injective).trans
         (infra_78_rc_card hρκ Xb hℓel (infra78CandS cIdx) s0 e0 hρ h0 j)
-    refine (Cardinal.mk_le_of_injective (f := fun x => (⟨x.1.2, x.2.2⟩ :
+    refine (Cardinal.mk_le_of_injective (f := fun x => (⟨x.val.2, x.property.2⟩ :
       {d : cIdx → μ.ord.ToType // Set.range d ⊆
         infra78Spart (infra78RcObj Xb hℓel (infra78CandS cIdx) s0 e0 j)})) ?_).trans
       (infra_78_Slists_card _ hρ0 hSp hc hpow)
     intro x y h
-    exact Subtype.ext (Prod.ext (x.2.1.trans y.2.1.symm) (congrArg Subtype.val h))
+    exact Subtype.ext (Prod.ext (x.property.1.trans y.property.1.symm) (congrArg Subtype.val h))
   obtain ⟨j, ⟨j', dl⟩, ⟨hj', hdlS⟩, hst⟩ := infra_78_stationary_fixed_list ρ hρ
     (fun j x => x.1 = j ∧ Set.range x.2 ⊆
       infra78Spart (infra78RcObj Xb hℓel (infra78CandS cIdx) s0 e0 j)) hcount hTst F

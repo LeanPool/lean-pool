@@ -144,7 +144,7 @@ theorem ncard_extremePoints_union_eq_five_iff (hX : PolytopeSet X)
 theorem finsum_natCard_edges_mem_facets_sub_three (hX : PolytopeSet X)
     (h4 : finrank ℝ (vectorSpan ℝ X) = 4) (hw : w ∈ extremePoints ℝ X) :
     ∑ᶠ G : {G : Face X // G.rank = 4 ∧ w ∈ (G : Set E)},
-        ((Nat.card {K : Face (G.1 : Set E) // K.rank = 2 ∧ w ∈ (K : Set E)} : ℤ) - 3) =
+        ((Nat.card {K : Face (G.val : Set E) // K.rank = 2 ∧ w ∈ (K : Set E)} : ℤ) - 3) =
       2 * degreeExcess X w - facetExcess X w := by
   have := hX.finite_face
   have := Fintype.ofFinite {G : Face X // G.rank = 4 ∧ w ∈ (G : Set E)}
@@ -175,30 +175,30 @@ theorem natCard_facets_mem_eq_of_cap (hX : PolytopeSet X) (h4 : finrank ℝ (vec
   have hb := hX.finsum_natCard_edges_mem_facets_sub_three h4 hw
   -- each summand is the indicator of `deg_G w = 4`
   have hterm : ∀ G : {G : Face X // G.rank = 4 ∧ w ∈ (G : Set E)},
-      ((Nat.card {K : Face (G.1 : Set E) // K.rank = 2 ∧ w ∈ (K : Set E)} : ℤ) - 3) =
-        if Nat.card {K : Face (G.1 : Set E) // K.rank = 2 ∧ w ∈ (K : Set E)} = 4 then 1
+      ((Nat.card {K : Face (G.val : Set E) // K.rank = 2 ∧ w ∈ (K : Set E)} : ℤ) - 3) =
+        if Nat.card {K : Face (G.val : Set E) // K.rank = 2 ∧ w ∈ (K : Set E)} = 4 then 1
         else 0 := fun G ↦ by
-    have hGp : PolytopeSet (G.1 : Set E) := G.1.isFaceOf.polytopeSet hX
-    have hwG : w ∈ extremePoints ℝ (G.1 : Set E) := by
-      have h : extremePoints ℝ (G.1 : Set E) = (G.1 : Set E) ∩ extremePoints ℝ X :=
-        G.1.isFaceOf.extremePoints_eq
-      rw [h]; exact ⟨G.2.2, hw⟩
+    have hGp : PolytopeSet (G.val : Set E) := G.val.isFaceOf.polytopeSet hX
+    have hwG : w ∈ extremePoints ℝ (G.val : Set E) := by
+      have h : extremePoints ℝ (G.val : Set E) = (G.val : Set E) ∩ extremePoints ℝ X :=
+        G.val.isFaceOf.extremePoints_eq
+      rw [h]; exact ⟨G.property.2, hw⟩
     have hlo := hGp.finrank_le_natCard_edges_mem hwG
-    rw [G.1.finrank_vectorSpan_of_rank_eq_add_one (k := 3) G.2.1] at hlo
+    rw [G.val.finrank_vectorSpan_of_rank_eq_add_one (k := 3) G.property.1] at hlo
     have hhi := hGp.natCard_edges_mem_add_one_le hwG
-    have := hcap G.1 G.2.1
+    have := hcap G.val G.property.1
     split_ifs with h <;> omega
   rw [finsum_eq_sum_of_fintype, Finset.sum_congr rfl fun G _ ↦ hterm G] at hb
   have hQ : (∑ G : {G : Face X // G.rank = 4 ∧ w ∈ (G : Set E)},
-      (if Nat.card {K : Face (G.1 : Set E) // K.rank = 2 ∧ w ∈ (K : Set E)} = 4 then 1 else 0 :
+      (if Nat.card {K : Face (G.val : Set E) // K.rank = 2 ∧ w ∈ (K : Set E)} = 4 then 1 else 0 :
         ℤ)) = Nat.card {G : Face X // G.rank = 4 ∧ w ∈ (G : Set E) ∧
           Nat.card {K : Face (G : Set E) // K.rank = 2 ∧ w ∈ (K : Set E)} = 4} := by
     rw [Finset.sum_boole, ← Finset.card_subtype, Finset.subtype_univ, Finset.card_univ,
       ← Nat.card_eq_fintype_card]
     congr 1
     exact Nat.card_congr
-      { toFun := fun G ↦ ⟨G.1.1, G.1.2.1, G.1.2.2, G.2⟩
-        invFun := fun G ↦ ⟨⟨G.1, G.2.1, G.2.2.1⟩, G.2.2.2⟩
+      { toFun := fun G ↦ ⟨G.val.val, G.val.property.1, G.val.property.2, G.property⟩
+        invFun := fun G ↦ ⟨⟨G.val, G.property.1, G.property.2.1⟩, G.property.2.2⟩
         left_inv := fun _ ↦ rfl
         right_inv := fun _ ↦ rfl }
   rw [hQ] at hb

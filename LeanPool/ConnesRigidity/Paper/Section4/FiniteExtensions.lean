@@ -66,20 +66,20 @@ def lambdaToSubgroup (action : H →* MulAut N) :
   toFun x := ⟨liftLambda action x, by
     apply MonoidHom.mem_ker.mpr
     rfl⟩
-  invFun x := ⟨x.1.left, x.1.right.1⟩
+  invFun x := ⟨x.val.left, x.val.right.1⟩
   left_inv x := by
     apply SemidirectProduct.ext <;> rfl
   right_inv x := by
     apply Subtype.ext
     change
-      (⟨x.1.left, (x.1.right.1, 1)⟩ :
-        PaperKernel.paperGammaCarrier action) = x.1
+      (⟨x.val.left, (x.val.right.1, 1)⟩ :
+        PaperKernel.paperGammaCarrier action) = x.val
     apply SemidirectProduct.ext
     · rfl
     · apply Prod.ext
       · rfl
       · have hx := MonoidHom.mem_ker.mp x.property
-        change x.1.right.2 = 1 at hx
+        change x.val.right.2 = 1 at hx
         exact hx.symm
   map_mul' x y := by
     apply Subtype.ext

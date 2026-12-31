@@ -65,7 +65,7 @@ theorem exists_common_den (s : Finset ℂ) (hs : ∀ z ∈ s, z ∈ GaussianRat)
 /-- `(List.ofFn f).getD i d = f i` for `i : Fin n`. -/
 theorem getD_ofFn {α : Type*} {n : ℕ} (f : Fin n → α) (i : Fin n) (d : α) :
     (List.ofFn f).getD i d = f i := by
-  rw [List.getD_eq_getElem _ _ (by simp [i.2]), List.getElem_ofFn]
+  rw [List.getD_eq_getElem _ _ (by simp [i.isLt]), List.getElem_ofFn]
 
 section Construction
 

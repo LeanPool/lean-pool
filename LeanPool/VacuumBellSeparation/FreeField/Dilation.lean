@@ -42,16 +42,16 @@ namespace VacuumBellSeparation
 /-! ### The dilation of test functions -/
 
 theorem dilate_apply (c : ℝ) (F : RealTestFunction) (y : Spacetime) :
-    (dilate c F).1 y = c ^ 3 * F.1 (c • y) := rfl
+    (dilate c F).val y = c ^ 3 * F.val (c • y) := rfl
 
 /-- `c x ∈ tsupport F` for every `x ∈ tsupport (D_c F)`. -/
 theorem mem_tsupport_dilate {c : ℝ} {F : RealTestFunction} {x : Spacetime}
-    (hx : x ∈ tsupport (dilate c F).1) : c • x ∈ tsupport F.1 := by
-  have h1 : tsupport (dilate c F).1 ⊆ tsupport (fun y : Spacetime => F.1 (c • y)) :=
+    (hx : x ∈ tsupport (dilate c F).val) : c • x ∈ tsupport F.val := by
+  have h1 : tsupport (dilate c F).val ⊆ tsupport (fun y : Spacetime => F.val (c • y)) :=
     tsupport_mul_subset_right
-  have h2 : tsupport (fun y : Spacetime => F.1 (c • y)) ⊆
-      (fun y : Spacetime => c • y) ⁻¹' tsupport F.1 :=
-    tsupport_comp_subset_preimage F.1 (continuous_const_smul c)
+  have h2 : tsupport (fun y : Spacetime => F.val (c • y)) ⊆
+      (fun y : Spacetime => c • y) ⁻¹' tsupport F.val :=
+    tsupport_comp_subset_preimage F.val (continuous_const_smul c)
   exact h2 (h1 hx)
 
 /-! ### Dimension of spacetime and the dispersion relation under dilations -/

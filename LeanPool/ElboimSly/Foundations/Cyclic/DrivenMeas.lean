@@ -373,11 +373,11 @@ theorem pathTreg_le_iff (β : ℝ≥0) (w : ℝ≥0 → Fin d → ℤ) (t : ℝ�
     · refine ⟨Nat.find hK, (Nat.find_spec hK).1, (Nat.find_spec hK).2, ?_⟩
       have h1 : (((Nat.find hK : ℝ≥0) * β : ℝ≥0) : ℝ≥0∞) ≤ pathTreg β w :=
         le_iInf fun k => by
-          have : Nat.find hK ≤ k.1 := Nat.find_min' hK k.2
+          have : Nat.find hK ≤ k.val := Nat.find_min' hK k.property
           exact_mod_cast mul_le_mul_left (by exact_mod_cast this) β
       exact_mod_cast h1.trans h
     · exfalso
-      have : IsEmpty {k : ℕ // 1 ≤ k ∧ w ((k : ℝ≥0) * β) = 0} := ⟨fun k => hK ⟨k.1, k.2⟩⟩
+      have : IsEmpty {k : ℕ // 1 ≤ k ∧ w ((k : ℝ≥0) * β) = 0} := ⟨fun k => hK ⟨k.val, k.property⟩⟩
       unfold pathTreg at h
       rw [iInf_of_empty] at h
       exact absurd h (by simp)

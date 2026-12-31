@@ -51,7 +51,7 @@ theorem stepNextIn_mem {U : Ω → Set ℝ} (hloc : ∀ ω, IsLocIco (U ω)) {R 
     exact WithTop.coe_le_coe.1 this
   rcases hRu.lt_or_eq with hR | hR
   · exact absurd (key u huU hR) (not_le.2 hlt)
-  · obtain ⟨ε, hε, hsub⟩ := (hloc ω).exists_Ico u.2 huU
+  · obtain ⟨ε, hε, hsub⟩ := (hloc ω).exists_Ico u.val_nonneg huU
     obtain ⟨δ, hδ⟩ : ∃ δ : ℝ, δ = min ε ((z : ℝ) - u) / 2 := ⟨_, rfl⟩
     have hzu : (u : ℝ) < z := by exact_mod_cast hlt
     have hδ0 : 0 < δ := by rw [hδ]; exact half_pos (lt_min hε (by linarith))

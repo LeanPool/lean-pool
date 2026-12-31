@@ -77,7 +77,7 @@ theorem exists_finiteDimensional_le_lt_approximationSingularValue
     refine ContinuousLinearMap.le_approximationNumber_of_linearIndependent
       (K ∘L F.subtypeL) n v' hv' ?_
     intro x _ hxnorm
-    obtain ⟨ξ, hξ, hξx⟩ := (Submodule.mem_map).mp x.2
+    obtain ⟨ξ, hξ, hξx⟩ := (Submodule.mem_map).mp x.property
     have hξx' : ((ξ : Z) : H) = ((x : F) : H) := hξx
     have hnormξ : ‖ξ‖ = 1 := by
       calc ‖ξ‖ = ‖((ξ : Z) : H)‖ := rfl
@@ -215,7 +215,7 @@ theorem exists_finiteDimensional_superset_compression_leak
     rw [← hmapeq]
     exact Submodule.map_mono hF₀'F'
   · intro f
-    obtain ⟨x, hxF', hxf⟩ := (Submodule.mem_map).mp f.2
+    obtain ⟨x, hxF', hxf⟩ := (Submodule.mem_map).mp f.property
     have hxJ : inclCLM hFZ f = x := by
       apply Subtype.ext
       exact hxf.symm
@@ -500,12 +500,12 @@ theorem all_kyFan_core_of_formBounds_infinite
       linarith [hnear.1, hnear.2]
   choose Fn hFnfin hFnZ hFnbound using hkey
   set F₀ : Submodule ℂ H :=
-    (Finset.range k).attach.sup (fun p => Fn p.1 p.2) with hF₀_def
-  have : ∀ p : { x // x ∈ Finset.range k }, FiniteDimensional ℂ (Fn p.1 p.2) :=
-    fun p => hFnfin p.1 p.2
+    (Finset.range k).attach.sup (fun p => Fn p.val p.property) with hF₀_def
+  have : ∀ p : { x // x ∈ Finset.range k }, FiniteDimensional ℂ (Fn p.val p.property) :=
+    fun p => hFnfin p.val p.property
   have hF₀fin : FiniteDimensional ℂ F₀ :=
     Submodule.finiteDimensional_finset_sup _ _
-  have hF₀Z : F₀ ≤ Z := Finset.sup_le fun p _ => hFnZ p.1 p.2
+  have hF₀Z : F₀ ≤ Z := Finset.sup_le fun p _ => hFnZ p.val p.property
   have hεp : (0 : ℝ) < κ / (2 * (k : ℝ)) := by positivity
   obtain ⟨F, hFfin, hF₀F, hFZ, hleak₀⟩ :=
     data.exists_finiteDimensional_superset_compression_leak F₀ hF₀Z hεp
@@ -526,7 +526,7 @@ theorem all_kyFan_core_of_formBounds_infinite
     intro n hn
     have hFnF : Fn n hn ≤ F := by
       refine le_trans ?_ hF₀F
-      exact Finset.le_sup (f := fun p : { x // x ∈ Finset.range k } => Fn p.1 p.2)
+      exact Finset.le_sup (f := fun p : { x // x ∈ Finset.range k } => Fn p.val p.property)
         (Finset.mem_attach _ ⟨n, hn⟩)
     exact hFnbound n hn F hFnF hFZ
   have hsumbound : ∑ n ∈ Finset.range k, Real.tan (Real.arcsin

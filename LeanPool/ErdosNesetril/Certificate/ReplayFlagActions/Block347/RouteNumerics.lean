@@ -5295,124 +5295,9 @@ def numericPages : Array (Array (ℕ × ℕ)) := #[points0000, points0032, point
     points19616, points19648]
 
 
-/-- Decode a coordinate page without stepping over each earlier page. -/
-def coordinatePage (q : ℕ) : Array (ℕ × ℕ) :=
-  (if q < 307 then (if q < 153 then (if q < 76 then (if q < 38 then (if q < 19 then (if q < 9
-    then (if q < 4 then (if q < 2 then (if q < 1 then points0000 else points0032) else (if q < 3
-    then points0064 else points0096)) else (if q < 6 then (if q < 5 then points0128 else
-    points0160) else (if q < 7 then points0192 else (if q < 8 then points0224 else
-    points0256)))) else (if q < 14 then (if q < 11 then (if q < 10 then points0288 else
-    points0320) else (if q < 12 then points0352 else (if q < 13 then points0384 else
-    points0416))) else (if q < 16 then (if q < 15 then points0448 else points0480) else (if q <
-    17 then points0512 else (if q < 18 then points0544 else points0576))))) else (if q < 28 then
-    (if q < 23 then (if q < 21 then (if q < 20 then points0608 else points0640) else (if q < 22
-    then points0672 else points0704)) else (if q < 25 then (if q < 24 then points0736 else
-    points0768) else (if q < 26 then points0800 else (if q < 27 then points0832 else
-    points0864)))) else (if q < 33 then (if q < 30 then (if q < 29 then points0896 else
-    points0928) else (if q < 31 then points0960 else (if q < 32 then points0992 else
-    points1024))) else (if q < 35 then (if q < 34 then points1056 else points1088) else (if q <
-    36 then points1120 else (if q < 37 then points1152 else points1184)))))) else (if q < 57
-    then (if q < 47 then (if q < 42 then (if q < 40 then (if q < 39 then points1216 else
-    points1248) else (if q < 41 then points1280 else points1312)) else (if q < 44 then (if q <
-    43 then points1344 else points1376) else (if q < 45 then points1408 else (if q < 46 then
-    points1440 else points1472)))) else (if q < 52 then (if q < 49 then (if q < 48 then
-    points1504 else points1536) else (if q < 50 then points1568 else (if q < 51 then points1600
-    else points1632))) else (if q < 54 then (if q < 53 then points1664 else points1696) else (if
-    q < 55 then points1728 else (if q < 56 then points1760 else points1792))))) else (if q < 66
-    then (if q < 61 then (if q < 59 then (if q < 58 then points1824 else points1856) else (if q
-    < 60 then points1888 else points1920)) else (if q < 63 then (if q < 62 then points1952 else
-    points1984) else (if q < 64 then points2016 else (if q < 65 then points2048 else
-    points2080)))) else (if q < 71 then (if q < 68 then (if q < 67 then points2112 else
-    points2144) else (if q < 69 then points2176 else (if q < 70 then points2208 else
-    points2240))) else (if q < 73 then (if q < 72 then points2272 else points2304) else (if q <
-    74 then points2336 else (if q < 75 then points2368 else points2400))))))) else (if q < 114
-    then (if q < 95 then (if q < 85 then (if q < 80 then (if q < 78 then (if q < 77 then
-    points2432 else points2464) else (if q < 79 then points2496 else points2528)) else (if q <
-    82 then (if q < 81 then points2560 else points2592) else (if q < 83 then points2624 else (if
-    q < 84 then points2656 else points2688)))) else (if q < 90 then (if q < 87 then (if q < 86
-    then points2720 else points2752) else (if q < 88 then points2784 else (if q < 89 then
-    points2816 else points2848))) else (if q < 92 then (if q < 91 then points2880 else
-    points2912) else (if q < 93 then points2944 else (if q < 94 then points2976 else
-    points3008))))) else (if q < 104 then (if q < 99 then (if q < 97 then (if q < 96 then
-    points3040 else points3072) else (if q < 98 then points3104 else points3136)) else (if q <
-    101 then (if q < 100 then points3168 else points3200) else (if q < 102 then points3232 else
-    (if q < 103 then points3264 else points3296)))) else (if q < 109 then (if q < 106 then (if q
-    < 105 then points3328 else points3360) else (if q < 107 then points3392 else (if q < 108
-    then points3424 else points3456))) else (if q < 111 then (if q < 110 then points3488 else
-    points3520) else (if q < 112 then points3552 else (if q < 113 then points3584 else
-    points3616)))))) else (if q < 133 then (if q < 123 then (if q < 118 then (if q < 116 then
-    (if q < 115 then points3648 else points3680) else (if q < 117 then points3712 else
-    points3744)) else (if q < 120 then (if q < 119 then points3776 else points3808) else (if q <
-    121 then points3840 else (if q < 122 then points3872 else points3904)))) else (if q < 128
-    then (if q < 125 then (if q < 124 then points3936 else points3968) else (if q < 126 then
-    points4000 else (if q < 127 then points4032 else points4064))) else (if q < 130 then (if q <
-    129 then points4096 else points4128) else (if q < 131 then points4160 else (if q < 132 then
-    points4192 else points4224))))) else (if q < 143 then (if q < 138 then (if q < 135 then (if
-    q < 134 then points4256 else points4288) else (if q < 136 then points4320 else (if q < 137
-    then points4352 else points4384))) else (if q < 140 then (if q < 139 then points4416 else
-    points4448) else (if q < 141 then points4480 else (if q < 142 then points4512 else
-    points4544)))) else (if q < 148 then (if q < 145 then (if q < 144 then points4576 else
-    points4608) else (if q < 146 then points4640 else (if q < 147 then points4672 else
-    points4704))) else (if q < 150 then (if q < 149 then points4736 else points4768) else (if q
-    < 151 then points4800 else (if q < 152 then points4832 else points4864)))))))) else (if q <
-    230 then (if q < 191 then (if q < 172 then (if q < 162 then (if q < 157 then (if q < 155
-    then (if q < 154 then points4896 else points4928) else (if q < 156 then points4960 else
-    points4992)) else (if q < 159 then (if q < 158 then points5024 else points5056) else (if q <
-    160 then points5088 else (if q < 161 then points5120 else points5152)))) else (if q < 167
-    then (if q < 164 then (if q < 163 then points5184 else points5216) else (if q < 165 then
-    points5248 else (if q < 166 then points5280 else points5312))) else (if q < 169 then (if q <
-    168 then points5344 else points5376) else (if q < 170 then points5408 else (if q < 171 then
-    points5440 else points5472))))) else (if q < 181 then (if q < 176 then (if q < 174 then (if
-    q < 173 then points5504 else points5536) else (if q < 175 then points5568 else points5600))
-    else (if q < 178 then (if q < 177 then points5632 else points5664) else (if q < 179 then
-    points5696 else (if q < 180 then points5728 else points5760)))) else (if q < 186 then (if q
-    < 183 then (if q < 182 then points5792 else points5824) else (if q < 184 then points5856
-    else (if q < 185 then points5888 else points5920))) else (if q < 188 then (if q < 187 then
-    points5952 else points5984) else (if q < 189 then points6016 else (if q < 190 then
-    points6048 else points6080)))))) else (if q < 210 then (if q < 200 then (if q < 195 then (if
-    q < 193 then (if q < 192 then points6112 else points6144) else (if q < 194 then points6176
-    else points6208)) else (if q < 197 then (if q < 196 then points6240 else points6272) else
-    (if q < 198 then points6304 else (if q < 199 then points6336 else points6368)))) else (if q
-    < 205 then (if q < 202 then (if q < 201 then points6400 else points6432) else (if q < 203
-    then points6464 else (if q < 204 then points6496 else points6528))) else (if q < 207 then
-    (if q < 206 then points6560 else points6592) else (if q < 208 then points6624 else (if q <
-    209 then points6656 else points6688))))) else (if q < 220 then (if q < 215 then (if q < 212
-    then (if q < 211 then points6720 else points6752) else (if q < 213 then points6784 else (if
-    q < 214 then points6816 else points6848))) else (if q < 217 then (if q < 216 then points6880
-    else points6912) else (if q < 218 then points6944 else (if q < 219 then points6976 else
-    points7008)))) else (if q < 225 then (if q < 222 then (if q < 221 then points7040 else
-    points7072) else (if q < 223 then points7104 else (if q < 224 then points7136 else
-    points7168))) else (if q < 227 then (if q < 226 then points7200 else points7232) else (if q
-    < 228 then points7264 else (if q < 229 then points7296 else points7328))))))) else (if q <
-    268 then (if q < 249 then (if q < 239 then (if q < 234 then (if q < 232 then (if q < 231
-    then points7360 else points7392) else (if q < 233 then points7424 else points7456)) else (if
-    q < 236 then (if q < 235 then points7488 else points7520) else (if q < 237 then points7552
-    else (if q < 238 then points7584 else points7616)))) else (if q < 244 then (if q < 241 then
-    (if q < 240 then points7648 else points7680) else (if q < 242 then points7712 else (if q <
-    243 then points7744 else points7776))) else (if q < 246 then (if q < 245 then points7808
-    else points7840) else (if q < 247 then points7872 else (if q < 248 then points7904 else
-    points7936))))) else (if q < 258 then (if q < 253 then (if q < 251 then (if q < 250 then
-    points7968 else points8000) else (if q < 252 then points8032 else points8064)) else (if q <
-    255 then (if q < 254 then points8096 else points8128) else (if q < 256 then points8160 else
-    (if q < 257 then points8192 else points8224)))) else (if q < 263 then (if q < 260 then (if q
-    < 259 then points8256 else points8288) else (if q < 261 then points8320 else (if q < 262
-    then points8352 else points8384))) else (if q < 265 then (if q < 264 then points8416 else
-    points8448) else (if q < 266 then points8480 else (if q < 267 then points8512 else
-    points8544)))))) else (if q < 287 then (if q < 277 then (if q < 272 then (if q < 270 then
-    (if q < 269 then points8576 else points8608) else (if q < 271 then points8640 else
-    points8672)) else (if q < 274 then (if q < 273 then points8704 else points8736) else (if q <
-    275 then points8768 else (if q < 276 then points8800 else points8832)))) else (if q < 282
-    then (if q < 279 then (if q < 278 then points8864 else points8896) else (if q < 280 then
-    points8928 else (if q < 281 then points8960 else points8992))) else (if q < 284 then (if q <
-    283 then points9024 else points9056) else (if q < 285 then points9088 else (if q < 286 then
-    points9120 else points9152))))) else (if q < 297 then (if q < 292 then (if q < 289 then (if
-    q < 288 then points9184 else points9216) else (if q < 290 then points9248 else (if q < 291
-    then points9280 else points9312))) else (if q < 294 then (if q < 293 then points9344 else
-    points9376) else (if q < 295 then points9408 else (if q < 296 then points9440 else
-    points9472)))) else (if q < 302 then (if q < 299 then (if q < 298 then points9504 else
-    points9536) else (if q < 300 then points9568 else (if q < 301 then points9600 else
-    points9632))) else (if q < 304 then (if q < 303 then points9664 else points9696) else (if q
-    < 305 then points9728 else (if q < 306 then points9760 else points9792))))))))) else (if q <
+/-- A subtree of the decision tree for coordinatePage. -/
+def coordinatePageChunk0 (q : ℕ) : Array (ℕ × ℕ) :=
+  (if q <
     461 then (if q < 384 then (if q < 345 then (if q < 326 then (if q < 316 then (if q < 311
     then (if q < 309 then (if q < 308 then points9824 else points9856) else (if q < 310 then
     points9888 else points9920)) else (if q < 313 then (if q < 312 then points9952 else
@@ -5533,7 +5418,128 @@ def coordinatePage (q : ℕ) : Array (ℕ × ℕ) :=
     points19360 else points19392) else (if q < 608 then points19424 else (if q < 609 then
     points19456 else points19488))) else (if q < 612 then (if q < 611 then points19520 else
     points19552) else (if q < 613 then points19584 else (if q < 614 then points19616 else
-    points19648))))))))))
+    points19648)))))))))
+
+/-- Decode a coordinate page without stepping over each earlier page. -/
+def coordinatePage (q : ℕ) : Array (ℕ × ℕ) :=
+  (if q < 307 then (if q < 153 then (if q < 76 then (if q < 38 then (if q < 19 then (if q < 9
+    then (if q < 4 then (if q < 2 then (if q < 1 then points0000 else points0032) else (if q < 3
+    then points0064 else points0096)) else (if q < 6 then (if q < 5 then points0128 else
+    points0160) else (if q < 7 then points0192 else (if q < 8 then points0224 else
+    points0256)))) else (if q < 14 then (if q < 11 then (if q < 10 then points0288 else
+    points0320) else (if q < 12 then points0352 else (if q < 13 then points0384 else
+    points0416))) else (if q < 16 then (if q < 15 then points0448 else points0480) else (if q <
+    17 then points0512 else (if q < 18 then points0544 else points0576))))) else (if q < 28 then
+    (if q < 23 then (if q < 21 then (if q < 20 then points0608 else points0640) else (if q < 22
+    then points0672 else points0704)) else (if q < 25 then (if q < 24 then points0736 else
+    points0768) else (if q < 26 then points0800 else (if q < 27 then points0832 else
+    points0864)))) else (if q < 33 then (if q < 30 then (if q < 29 then points0896 else
+    points0928) else (if q < 31 then points0960 else (if q < 32 then points0992 else
+    points1024))) else (if q < 35 then (if q < 34 then points1056 else points1088) else (if q <
+    36 then points1120 else (if q < 37 then points1152 else points1184)))))) else (if q < 57
+    then (if q < 47 then (if q < 42 then (if q < 40 then (if q < 39 then points1216 else
+    points1248) else (if q < 41 then points1280 else points1312)) else (if q < 44 then (if q <
+    43 then points1344 else points1376) else (if q < 45 then points1408 else (if q < 46 then
+    points1440 else points1472)))) else (if q < 52 then (if q < 49 then (if q < 48 then
+    points1504 else points1536) else (if q < 50 then points1568 else (if q < 51 then points1600
+    else points1632))) else (if q < 54 then (if q < 53 then points1664 else points1696) else (if
+    q < 55 then points1728 else (if q < 56 then points1760 else points1792))))) else (if q < 66
+    then (if q < 61 then (if q < 59 then (if q < 58 then points1824 else points1856) else (if q
+    < 60 then points1888 else points1920)) else (if q < 63 then (if q < 62 then points1952 else
+    points1984) else (if q < 64 then points2016 else (if q < 65 then points2048 else
+    points2080)))) else (if q < 71 then (if q < 68 then (if q < 67 then points2112 else
+    points2144) else (if q < 69 then points2176 else (if q < 70 then points2208 else
+    points2240))) else (if q < 73 then (if q < 72 then points2272 else points2304) else (if q <
+    74 then points2336 else (if q < 75 then points2368 else points2400))))))) else (if q < 114
+    then (if q < 95 then (if q < 85 then (if q < 80 then (if q < 78 then (if q < 77 then
+    points2432 else points2464) else (if q < 79 then points2496 else points2528)) else (if q <
+    82 then (if q < 81 then points2560 else points2592) else (if q < 83 then points2624 else (if
+    q < 84 then points2656 else points2688)))) else (if q < 90 then (if q < 87 then (if q < 86
+    then points2720 else points2752) else (if q < 88 then points2784 else (if q < 89 then
+    points2816 else points2848))) else (if q < 92 then (if q < 91 then points2880 else
+    points2912) else (if q < 93 then points2944 else (if q < 94 then points2976 else
+    points3008))))) else (if q < 104 then (if q < 99 then (if q < 97 then (if q < 96 then
+    points3040 else points3072) else (if q < 98 then points3104 else points3136)) else (if q <
+    101 then (if q < 100 then points3168 else points3200) else (if q < 102 then points3232 else
+    (if q < 103 then points3264 else points3296)))) else (if q < 109 then (if q < 106 then (if q
+    < 105 then points3328 else points3360) else (if q < 107 then points3392 else (if q < 108
+    then points3424 else points3456))) else (if q < 111 then (if q < 110 then points3488 else
+    points3520) else (if q < 112 then points3552 else (if q < 113 then points3584 else
+    points3616)))))) else (if q < 133 then (if q < 123 then (if q < 118 then (if q < 116 then
+    (if q < 115 then points3648 else points3680) else (if q < 117 then points3712 else
+    points3744)) else (if q < 120 then (if q < 119 then points3776 else points3808) else (if q <
+    121 then points3840 else (if q < 122 then points3872 else points3904)))) else (if q < 128
+    then (if q < 125 then (if q < 124 then points3936 else points3968) else (if q < 126 then
+    points4000 else (if q < 127 then points4032 else points4064))) else (if q < 130 then (if q <
+    129 then points4096 else points4128) else (if q < 131 then points4160 else (if q < 132 then
+    points4192 else points4224))))) else (if q < 143 then (if q < 138 then (if q < 135 then (if
+    q < 134 then points4256 else points4288) else (if q < 136 then points4320 else (if q < 137
+    then points4352 else points4384))) else (if q < 140 then (if q < 139 then points4416 else
+    points4448) else (if q < 141 then points4480 else (if q < 142 then points4512 else
+    points4544)))) else (if q < 148 then (if q < 145 then (if q < 144 then points4576 else
+    points4608) else (if q < 146 then points4640 else (if q < 147 then points4672 else
+    points4704))) else (if q < 150 then (if q < 149 then points4736 else points4768) else (if q
+    < 151 then points4800 else (if q < 152 then points4832 else points4864)))))))) else (if q <
+    230 then (if q < 191 then (if q < 172 then (if q < 162 then (if q < 157 then (if q < 155
+    then (if q < 154 then points4896 else points4928) else (if q < 156 then points4960 else
+    points4992)) else (if q < 159 then (if q < 158 then points5024 else points5056) else (if q <
+    160 then points5088 else (if q < 161 then points5120 else points5152)))) else (if q < 167
+    then (if q < 164 then (if q < 163 then points5184 else points5216) else (if q < 165 then
+    points5248 else (if q < 166 then points5280 else points5312))) else (if q < 169 then (if q <
+    168 then points5344 else points5376) else (if q < 170 then points5408 else (if q < 171 then
+    points5440 else points5472))))) else (if q < 181 then (if q < 176 then (if q < 174 then (if
+    q < 173 then points5504 else points5536) else (if q < 175 then points5568 else points5600))
+    else (if q < 178 then (if q < 177 then points5632 else points5664) else (if q < 179 then
+    points5696 else (if q < 180 then points5728 else points5760)))) else (if q < 186 then (if q
+    < 183 then (if q < 182 then points5792 else points5824) else (if q < 184 then points5856
+    else (if q < 185 then points5888 else points5920))) else (if q < 188 then (if q < 187 then
+    points5952 else points5984) else (if q < 189 then points6016 else (if q < 190 then
+    points6048 else points6080)))))) else (if q < 210 then (if q < 200 then (if q < 195 then (if
+    q < 193 then (if q < 192 then points6112 else points6144) else (if q < 194 then points6176
+    else points6208)) else (if q < 197 then (if q < 196 then points6240 else points6272) else
+    (if q < 198 then points6304 else (if q < 199 then points6336 else points6368)))) else (if q
+    < 205 then (if q < 202 then (if q < 201 then points6400 else points6432) else (if q < 203
+    then points6464 else (if q < 204 then points6496 else points6528))) else (if q < 207 then
+    (if q < 206 then points6560 else points6592) else (if q < 208 then points6624 else (if q <
+    209 then points6656 else points6688))))) else (if q < 220 then (if q < 215 then (if q < 212
+    then (if q < 211 then points6720 else points6752) else (if q < 213 then points6784 else (if
+    q < 214 then points6816 else points6848))) else (if q < 217 then (if q < 216 then points6880
+    else points6912) else (if q < 218 then points6944 else (if q < 219 then points6976 else
+    points7008)))) else (if q < 225 then (if q < 222 then (if q < 221 then points7040 else
+    points7072) else (if q < 223 then points7104 else (if q < 224 then points7136 else
+    points7168))) else (if q < 227 then (if q < 226 then points7200 else points7232) else (if q
+    < 228 then points7264 else (if q < 229 then points7296 else points7328))))))) else (if q <
+    268 then (if q < 249 then (if q < 239 then (if q < 234 then (if q < 232 then (if q < 231
+    then points7360 else points7392) else (if q < 233 then points7424 else points7456)) else (if
+    q < 236 then (if q < 235 then points7488 else points7520) else (if q < 237 then points7552
+    else (if q < 238 then points7584 else points7616)))) else (if q < 244 then (if q < 241 then
+    (if q < 240 then points7648 else points7680) else (if q < 242 then points7712 else (if q <
+    243 then points7744 else points7776))) else (if q < 246 then (if q < 245 then points7808
+    else points7840) else (if q < 247 then points7872 else (if q < 248 then points7904 else
+    points7936))))) else (if q < 258 then (if q < 253 then (if q < 251 then (if q < 250 then
+    points7968 else points8000) else (if q < 252 then points8032 else points8064)) else (if q <
+    255 then (if q < 254 then points8096 else points8128) else (if q < 256 then points8160 else
+    (if q < 257 then points8192 else points8224)))) else (if q < 263 then (if q < 260 then (if q
+    < 259 then points8256 else points8288) else (if q < 261 then points8320 else (if q < 262
+    then points8352 else points8384))) else (if q < 265 then (if q < 264 then points8416 else
+    points8448) else (if q < 266 then points8480 else (if q < 267 then points8512 else
+    points8544)))))) else (if q < 287 then (if q < 277 then (if q < 272 then (if q < 270 then
+    (if q < 269 then points8576 else points8608) else (if q < 271 then points8640 else
+    points8672)) else (if q < 274 then (if q < 273 then points8704 else points8736) else (if q <
+    275 then points8768 else (if q < 276 then points8800 else points8832)))) else (if q < 282
+    then (if q < 279 then (if q < 278 then points8864 else points8896) else (if q < 280 then
+    points8928 else (if q < 281 then points8960 else points8992))) else (if q < 284 then (if q <
+    283 then points9024 else points9056) else (if q < 285 then points9088 else (if q < 286 then
+    points9120 else points9152))))) else (if q < 297 then (if q < 292 then (if q < 289 then (if
+    q < 288 then points9184 else points9216) else (if q < 290 then points9248 else (if q < 291
+    then points9280 else points9312))) else (if q < 294 then (if q < 293 then points9344 else
+    points9376) else (if q < 295 then points9408 else (if q < 296 then points9440 else
+    points9472)))) else (if q < 302 then (if q < 299 then (if q < 298 then points9504 else
+    points9536) else (if q < 300 then points9568 else (if q < 301 then points9600 else
+    points9632))) else (if q < 304 then (if q < 303 then points9664 else points9696) else (if q
+    < 305 then points9728 else (if q < 306 then points9760 else points9792))))))))) else (
+    coordinatePageChunk0 q
+    ))
 
 theorem coordinatePage_table : (List.range 615).map coordinatePage = numericPages.toList := by
   checked_rfl

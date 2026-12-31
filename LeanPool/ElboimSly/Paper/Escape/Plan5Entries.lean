@@ -44,35 +44,35 @@ omit [Fact (0 < β)] in
 /-- A path position in the block forces the stopping length of the first walk. -/
 theorem stopLen_plan5_zero_le (n : ℕ) (tn : ℝ) (u : EscV k) (β' i : ℕ) (hlog : 1 < Real.log β)
     (ρ : CycRecN ℕ (k + 2) 0) (p : CycPath (k + 2)) (s : ℝ≥0)
-    (hs : p.1.fn s ∈ escBlock (escJ n) u) :
+    (hs : p.val.fn s ∈ escBlock (escJ n) u) :
     (plan5 n β tn u β' i hlog).stopLen 0 ρ p ≤ s := by
   classical
   set P := plan5 n β tn u β' i hlog with hP
-  set a := p.1.cnt s with ha
-  have hjt_le : p.1.jt a ≤ (s : ℝ≥0∞) := (p.1.jt_le_iff a s).2 le_rfl
-  have hjt_lt : (s : ℝ≥0∞) < p.1.jt (a + 1) := by
+  set a := p.val.cnt s with ha
+  have hjt_le : p.val.jt a ≤ (s : ℝ≥0∞) := (p.val.jt_le_iff a s).2 le_rfl
+  have hjt_lt : (s : ℝ≥0∞) < p.val.jt (a + 1) := by
     by_contra h
     rw [not_lt] at h
-    have := (p.1.jt_le_iff (a + 1) s).1 h
+    have := (p.val.jt_le_iff (a + 1) s).1 h
     omega
-  have hfin : p.1.jt a ≠ ⊤ := ne_top_of_le_ne_top ENNReal.coe_ne_top hjt_le
-  set ς : ℝ≥0 := (p.1.jt a).toNNReal with hς
-  have hςeq : (ς : ℝ≥0∞) = p.1.jt a := ENNReal.coe_toNNReal hfin
+  have hfin : p.val.jt a ≠ ⊤ := ne_top_of_le_ne_top ENNReal.coe_ne_top hjt_le
+  set ς : ℝ≥0 := (p.val.jt a).toNNReal with hς
+  have hςeq : (ς : ℝ≥0∞) = p.val.jt a := ENNReal.coe_toNNReal hfin
   have hςs : ς ≤ s := by
     have : (ς : ℝ≥0∞) ≤ s := hςeq ▸ hjt_le
     exact_mod_cast this
-  have hpos : p.1.fn s = p.1.fn ς := by
-    rw [CPath.fn_eq_jv p.1 s, ← ha]; rfl
+  have hpos : p.val.fn s = p.val.fn ς := by
+    rw [CPath.fn_eq_jv p.val s, ← ha]; rfl
   set δ := P.start 0 ρ with hδ
   have hhat : P.hatRec 0 ρ p a = CycRec.snoc ρ (δ, p.cut (ς : ℝ≥0∞)) := by
     unfold CycPlan.hatRec; rw [hςeq]
   have hend : entEnd ((δ, p.cut (ς : ℝ≥0∞)) : CycEntry ℕ (k + 2)) ∈ escBlock (escJ n) u := by
     rw [entEnd_cut, ← hpos]; exact hs
   by_cases ha0 : a = 0
-  · have hjt0 : p.1.jt 0 ≤ 0 := by
-      have := (p.1.jt_le_iff 0 0).2 (Nat.zero_le _)
+  · have hjt0 : p.val.jt 0 ≤ 0 := by
+      have := (p.val.jt_le_iff 0 0).2 (Nat.zero_le _)
       simpa using this
-    have hjt0' : p.1.jt 0 = 0 := le_antisymm hjt0 (zero_le)
+    have hjt0' : p.val.jt 0 = 0 := le_antisymm hjt0 (zero_le)
     have hdl : P.dl 0 (P.hatRec 0 ρ p 0) = 0 := by
       have : P.hatRec 0 ρ p 0 = CycRec.snoc ρ (δ, p.cut (ς : ℝ≥0∞)) := by
         rw [← hhat, ha0]
@@ -83,18 +83,18 @@ theorem stopLen_plan5_zero_le (n : ℕ) (tn : ℝ) (u : EscV k) (β' i : ℕ) (h
       have h2 : entEnd (CycRec.snoc ρ (δ, p.cut (ς : ℝ≥0∞)) (Fin.last 0)) ∈
           escBlock (escJ n) u := by rw [snoc_last']; exact hend
       exact h2
-    have h1lt : (0 : ℝ≥0∞) < p.1.jt (0 + 1) := by
+    have h1lt : (0 : ℝ≥0∞) < p.val.jt (0 + 1) := by
       by_contra h
       rw [not_lt, nonpos_iff_eq_zero] at h
-      have := (p.1.jt_le_iff 1 0).1 (by simpa using h.le)
+      have := (p.val.jt_le_iff 1 0).1 (by simpa using h.le)
       rw [cnt_zero'] at this
       omega
-    refine le_trans (sInf_le (a := p.1.jt 0 + P.dl 0 (P.hatRec 0 ρ p 0)) ?_) ?_
+    refine le_trans (sInf_le (a := p.val.jt 0 + P.dl 0 (P.hatRec 0 ρ p 0)) ?_) ?_
     · refine Or.inr ⟨0, ?_, rfl, ?_⟩
       · rw [hjt0']; exact ENNReal.zero_lt_top
       · rw [hdl, hjt0', add_zero]; exact h1lt
     · rw [hdl, hjt0', add_zero]; exact zero_le
-  · refine le_trans (sInf_le (a := p.1.jt a) ?_) hjt_le
+  · refine le_trans (sInf_le (a := p.val.jt a) ?_) hjt_le
     refine Or.inl ⟨a, Nat.one_le_iff_ne_zero.2 ha0, ?_, ?_, rfl⟩
     · exact lt_of_le_of_lt hjt_le ENNReal.coe_lt_top
     · rw [hhat]
@@ -169,7 +169,7 @@ theorem ent5_data_back :
 omit [Fact (0 < β)] in
 /-- The path of an entry agrees with the full path up to its length. -/
 theorem ent5_fn (m : ℕ) {s : ℝ≥0} (hs : (s : ℝ≥0∞) ≤ (ent5 n tn u β' i hlog ν m).len) :
-    (ent5 n tn u β' i hlog ν m).path.fn s = (pth5 n tn u β' i hlog ν m).1.fn s := by
+    (ent5 n tn u β' i hlog ν m).path.fn s = (pth5 n tn u β' i hlog ν m).val.fn s := by
   rw [ent5_eq]
   unfold CycEntry.path CycPath.cut
   simp only
@@ -180,7 +180,7 @@ theorem ent5_fn (m : ℕ) {s : ℝ≥0} (hs : (s : ℝ≥0∞) ≤ (ent5 n tn u 
 omit [Fact (0 < β)] in
 theorem ent5_left (m : ℕ) {r : ℝ≥0} (hr : 0 < r)
     (hl : (r : ℝ≥0∞) ≤ (ent5 n tn u β' i hlog ν m).len) :
-    (ent5 n tn u β' i hlog ν m).path.left r = (pth5 n tn u β' i hlog ν m).1.left r := by
+    (ent5 n tn u β' i hlog ν m).path.left r = (pth5 n tn u β' i hlog ν m).val.left r := by
   rw [ent5_eq]
   unfold CycEntry.path CycPath.cut
   simp only
@@ -191,10 +191,10 @@ omit [Fact (0 < β)] in
 /-- A left limit of an entry is the value of the full path slightly before. -/
 theorem ent5_left_eventually (m : ℕ) {r : ℝ≥0} (hr : 0 < r)
     (hl : (r : ℝ≥0∞) ≤ (ent5 n tn u β' i hlog ν m).len) :
-    ∀ᶠ s in 𝓝[<] r, (pth5 n tn u β' i hlog ν m).1.fn s =
+    ∀ᶠ s in 𝓝[<] r, (pth5 n tn u β' i hlog ν m).val.fn s =
       (ent5 n tn u β' i hlog ν m).path.left r := by
   rw [ent5_left n tn u β' i hlog ν m hr hl]
-  exact (pth5 n tn u β' i hlog ν m).1.eventually_left hr
+  exact (pth5 n tn u β' i hlog ν m).val.eventually_left hr
 
 omit [Fact (0 < β)] in
 /-- Walk `1` leaves no point of `B` before its stopping length: its left limits lie outside `B`. -/
@@ -205,7 +205,7 @@ theorem ent5_walk1_left {r : ℝ≥0} (hr : 0 < r)
   have : (𝓝[<] r).NeBot := nhdsLT_neBot_of_exists_lt ⟨0, hr⟩
   obtain ⟨s, hs, hsr⟩ := ((ent5_left_eventually n tn u β' i hlog ν 0 hr hl).and
     (self_mem_nhdsWithin (a := r) (s := Iio r))).exists
-  have hsB : (pth5 n tn u β' i hlog ν 0).1.fn s ∈ escBlock (escJ n) u := by rw [hs]; exact hB
+  have hsB : (pth5 n tn u β' i hlog ν 0).val.fn s ∈ escBlock (escJ n) u := by rw [hs]; exact hB
   have h1 := stopLen_plan5_zero_le n tn (β := β) u β' i hlog
     ((plan5 n β tn u β' i hlog).ideal (rule (plan5 n β tn u β' i hlog) ν) 0)
     (pth5 n tn u β' i hlog ν 0) s hsB
@@ -233,7 +233,7 @@ omit [Fact (0 < β)] in
 theorem ent5_not_C2 {m : ℕ} (hm1 : 1 ≤ m) (hm : m ≤ escIstar n (escJ n)) {t : ℝ≥0}
     (ht : (t : ℝ≥0∞) < (ent5 n tn u β' i hlog ν m).len) :
     ¬ (Real.log β ≤ (t : ℝ) ∧
-      ‖(pth5 n tn u β' i hlog ν m).1.fn t - escPoint n (escJ n) u m‖ ≤
+      ‖(pth5 n tn u β' i hlog ν m).val.fn t - escPoint n (escJ n) u m‖ ≤
         2 * Real.sqrt t / Real.log t) := by
   rintro ⟨h1, h2⟩
   refine ent5_not_cond n tn u β' i hlog ν hm1 hm ht (Or.inr (Or.inl ⟨?_, ?_⟩))
@@ -244,7 +244,7 @@ omit [Fact (0 < β)] in
 theorem ent5_not_C4 {m ℓ : ℕ} (hm1 : 1 ≤ m) (hm : m ≤ escIstar n (escJ n)) (hℓ1 : 1 ≤ ℓ)
     (hℓ : ℓ ≤ escIstar n (escJ n)) (hne : ℓ ≠ m) {t : ℝ≥0}
     (ht : (t : ℝ≥0∞) < (ent5 n tn u β' i hlog ν m).len) :
-    (n : ℝ) ^ 17 / 6 < ‖(pth5 n tn u β' i hlog ν m).1.fn t - escPoint n (escJ n) u ℓ‖ := by
+    (n : ℝ) ^ 17 / 6 < ‖(pth5 n tn u β' i hlog ν m).val.fn t - escPoint n (escJ n) u ℓ‖ := by
   by_contra hle
   rw [not_lt] at hle
   refine ent5_not_cond n tn u β' i hlog ν hm1 hm ht (Or.inl (Or.inr (Or.inl ?_)))

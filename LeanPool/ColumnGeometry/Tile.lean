@@ -37,7 +37,7 @@ theorem tile (H : Finset G) (hc : closed H) (S : Finset G)
   | _ S ih =>
     by_cases z : S = ∅
     · exact ⟨∅, by simp, by simp [z]⟩
-    obtain ⟨a, ha⟩ := nonempty_iff_ne_empty.mpr z
+    obtain ⟨a, ha⟩ := ne_empty_iff_nonempty.mp z
     let B := H.image (fun y => a + y)
     have hB : B ⊆ S := by
       intro x hx

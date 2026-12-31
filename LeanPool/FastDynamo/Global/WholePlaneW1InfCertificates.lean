@@ -105,7 +105,7 @@ def boundedC1WholePlaneW1InfCertificate
         rw [hphiDeriv]]
       exact memLp_one_iff_integrable.mp <|
         (ContinuousLinearMap.lsmul ℂ ℂ : ℂ →L[ℂ] ℂ →L[ℂ] ℂ).memLp_of_bilin
-          1 ((∂_{wholePlaneBasis j} phi).memLp 1 volume) hfMem
+          1 ((∂_{wholePlaneBasis j} phi).memLp 1 (by norm_num) volume) hfMem
     have hright : Integrable (fun x : WholePlane ↦
         phi x • fderiv ℝ f x (wholePlaneBasis j)) volume := by
       rw [show (fun x : WholePlane ↦
@@ -115,11 +115,11 @@ def boundedC1WholePlaneW1InfCertificate
         rw [hfDeriv]]
       exact memLp_one_iff_integrable.mp <|
         (ContinuousLinearMap.lsmul ℂ ℂ : ℂ →L[ℂ] ℂ →L[ℂ] ℂ).memLp_of_bilin
-          1 (phi.memLp 1 volume) hdfMem
+          1 (phi.memLp 1 (by norm_num) volume) hdfMem
     have hprod : Integrable (fun x : WholePlane ↦ phi x • f x) volume := by
       exact memLp_one_iff_integrable.mp <|
         (ContinuousLinearMap.lsmul ℂ ℂ : ℂ →L[ℂ] ℂ →L[ℂ] ℂ).memLp_of_bilin
-          1 (phi.memLp 1 volume) hfMem
+          1 (phi.memLp 1 (by norm_num) volume) hfMem
     have hibp := integral_smul_fderiv_eq_neg_fderiv_smul_of_integrable
       (μ := (volume : Measure WholePlane))
       (f := fun x : WholePlane ↦ phi x) (g := f)

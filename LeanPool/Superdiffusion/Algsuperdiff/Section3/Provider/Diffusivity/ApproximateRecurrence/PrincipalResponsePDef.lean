@@ -123,11 +123,11 @@ theorem recurrenceP_eq (sigma : PositiveScalar) (e e' : Vec d) :
 private theorem vecNormSq_inverseSqrtLoad (sigma : PositiveScalar) (x : Vec d) :
     vecNormSq (inverseSqrtLoad sigma x) = (sigma : ℝ)⁻¹ * vecNormSq x := by
   rw [inverseSqrtLoad, vecNormSq_smul, ← Real.sqrt_inv, Real.sq_sqrt
-    (inv_pos.2 sigma.2).le]
+    (inv_pos.2 sigma.property).le]
 
 private theorem vecNormSq_sqrtLoad (sigma : PositiveScalar) (x : Vec d) :
     vecNormSq (sqrtLoad sigma x) = (sigma : ℝ) * vecNormSq x := by
-  rw [sqrtLoad, vecNormSq_smul, Real.sq_sqrt sigma.2.le]
+  rw [sqrtLoad, vecNormSq_smul, Real.sq_sqrt sigma.property.le]
 
 /-- **, right-hand reading.**  The doubled quadratic form of `bfAhom_m` at the
 probe load `P = bfAhom_{m-h}^{-1/2}(e'; e)` collapses to two scalar terms with

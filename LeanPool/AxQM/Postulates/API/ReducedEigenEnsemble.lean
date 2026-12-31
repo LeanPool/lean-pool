@@ -113,7 +113,7 @@ def eigenIndexEquiv (ρ : State S) :
 lands on non-zero-eigenvalue indices. -/
 theorem eigenvalues_eigenIndexEquiv_ne_zero (ρ : State S) (i : Fin ρ.rank) :
     ρ.isDensity.isSymmetric.eigenvalues rfl (ρ.eigenIndexEquiv i).val ≠ 0 :=
-  (ρ.eigenIndexEquiv i).2
+  (ρ.eigenIndexEquiv i).property
 
 /-- **Reindexing a spectral sum onto `Fin (rank ρ)`.** If `f` vanishes at every zero-eigenvalue
 index, then summing `f` over the non-zero-eigenvalue indices (reindexed by `eigenIndexEquiv`) equals

@@ -298,10 +298,10 @@ theorem exists_three_facets_linearIndependent [FiniteDimensional ℝ E] {R : Set
   have := hR.finite_face
   -- A normal `ν F` for each facet `F` through the edge.
   have hν : ∀ F : {F : Face R // F.rank = finrank ℝ E ∧ v ∈ (F : Set E) ∧ w ∈ (F : Set E)},
-      ∃ ν : Module.Dual ℝ E, vectorSpan ℝ (F.1 : Set E) = LinearMap.ker ν := fun F ↦
+      ∃ ν : Module.Dual ℝ E, vectorSpan ℝ (F.val : Set E) = LinearMap.ker ν := fun F ↦
     exists_eq_ker_of_finrank_add_one <| by
-      rw [← Face.rank_eq_finrank_vectorSpan_add_one _ ⟨v, F.2.2.1⟩]
-      exact F.2.1
+      rw [← Face.rank_eq_finrank_vectorSpan_add_one _ ⟨v, F.property.2.1⟩]
+      exact F.property.1
   choose ν hν using hν
   -- By the edge case, the common kernel of the normals lies in `ℝ (w - v)`.
   have hco : (Submodule.span ℝ (Set.range ν)).dualCoannihilator ≤ Submodule.span ℝ {w - v} := by
@@ -324,8 +324,8 @@ theorem exists_three_facets_linearIndependent [FiniteDimensional ℝ E] {R : Set
     rw [Fintype.card_fin, ← finrank_span_eq_card hli, hspan']
     exact hspan
   obtain ⟨e⟩ := Function.Embedding.nonempty_of_card_le hcard
-  refine ⟨fun j ↦ (a (e j)).1, fun j ↦ ν (a (e j)), hli.comp e e.injective, fun j ↦ ?_⟩
-  obtain ⟨hr, hvF, hwF⟩ := (a (e j)).2
+  refine ⟨fun j ↦ (a (e j)).val, fun j ↦ ν (a (e j)), hli.comp e e.injective, fun j ↦ ?_⟩
+  obtain ⟨hr, hvF, hwF⟩ := (a (e j)).property
   exact ⟨hr, hvF, hwF, hν _⟩
 
 end PolytopeSet

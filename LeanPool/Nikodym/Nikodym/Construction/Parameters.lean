@@ -182,9 +182,9 @@ theorem D_mul_Q_sq_pow_two_pow (hn : 1 ≤ n) {i : ℕ} (hi : 1 ≤ i) :
   have hprod :
       (∏ j ∈ Ico 1 i, (Q n q j ^ (n * 2 ^ j)) ^ (2 ^ (i - j))) ≤
         ∏ j ∈ Ico 1 i, q ^ (2 ^ (i - j)) :=
-    prod_le_prod fun j _ ↦ pow_le_pow_left' (Q_pow_le hn j) _
+    prod_le_prod fun j _ ↦ pow_le_pow_left (Q_pow_le hn j) _
   have hQi : (Q n q i ^ (n * 2 ^ i)) ^ 2 ≤ q ^ 2 :=
-    pow_le_pow_left' (Q_pow_le hn i) _
+    pow_le_pow_left (Q_pow_le hn i) _
   have hsum : (∏ j ∈ Ico 1 i, q ^ (2 ^ (i - j))) * q ^ 2 = q ^ (2 ^ i) := by
     rw [prod_pow_eq_pow_sum, ← pow_add, sum_two_pow_gap hi, Nat.sub_add_cancel]
     exact Nat.pow_le_pow_right (by decide : 0 < 2) hi
@@ -218,7 +218,7 @@ theorem D_pow_le (hn : 1 ≤ n) {i : ℕ} (hi : 1 ≤ i) :
   have hprod :
       (∏ j ∈ Ico 1 i, (Q n q j ^ (n * 2 ^ j)) ^ (2 ^ (i - 1 - j))) ≤
         ∏ j ∈ Ico 1 i, q ^ (2 ^ (i - 1 - j)) :=
-    prod_le_prod fun j _ ↦ pow_le_pow_left' (Q_pow_le hn j) _
+    prod_le_prod fun j _ ↦ pow_le_pow_left (Q_pow_le hn j) _
   calc
     D n q i ^ (n * 2 ^ (i - 1)) = _ := hsplit
     _ ≤ ∏ j ∈ Ico 1 i, q ^ (2 ^ (i - 1 - j)) := hprod

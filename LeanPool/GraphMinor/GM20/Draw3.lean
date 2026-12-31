@@ -124,25 +124,18 @@ theorem interp_lt {u A B A' B' : ℝ} (h₀ : 0 ≤ u) (h₁ : u ≤ 1) (hA : A 
 
 /-- A slab for the swap of `t` and `t + 1`, from two curves that stay in the band. -/
 theorem slab_of_band [T2Space (SurfaceModel a b c)] {n : ℕ} (i : Fin n) {l r : ℝ} (hlr : l < r)
-    (hgap : ∀ x ∈ Icc l r, lam l r x < 1 → ∀ y, Clear a b c (x, y))
-    {Su Sv : Set (ℝ × ℝ)}
-    (hu : IsLineWithEnds (qq a b c '' Su) (qq a b c (l, (i : ℕ)))
-      (qq a b c (r, ((i : ℕ) + 1 : ℕ))))
-    (hv : IsLineWithEnds (qq a b c '' Sv) (qq a b c (l, ((i : ℕ) + 1 : ℕ)))
-      (qq a b c (r, (i : ℕ))))
-    (hok : ∀ z ∈ Su ∪ Sv, Ok a b c z ∧ l ≤ z.1 ∧ z.1 ≤ r)
-    (hband : ∀ z ∈ Su ∪ Sv, (1 - lam l r z.1) * ((i : ℕ) : ℝ) + lam l r z.1 * (-5 / 4) ≤ z.2 ∧
-      z.2 ≤ (1 - lam l r z.1) * (((i : ℕ) + 1 : ℕ) : ℝ) + lam l r z.1 * (5 / 4))
-    (hd : Disjoint (qq a b c '' Su) (qq a b c '' Sv))
-    (hul : ∀ z, Ok a b c z → z.1 ≤ l → qq a b c z ∈ qq a b c '' Su →
-      qq a b c z = qq a b c (l, (i : ℕ)))
-    (hur : ∀ z, Ok a b c z → r ≤ z.1 → qq a b c z ∈ qq a b c '' Su →
-      qq a b c z = qq a b c (r, ((i : ℕ) + 1 : ℕ)))
-    (hvl : ∀ z, Ok a b c z → z.1 ≤ l → qq a b c z ∈ qq a b c '' Sv →
-      qq a b c z = qq a b c (l, ((i : ℕ) + 1 : ℕ)))
-    (hvr : ∀ z, Ok a b c z → r ≤ z.1 → qq a b c z ∈ qq a b c '' Sv →
-      qq a b c z = qq a b c (r, (i : ℕ))) :
-    Slab a b c (n + 1) l r (Equiv.swap i.castSucc i.succ) := by
+    (hgap : ∀ x ∈ Icc l r, lam l r x < 1 → ∀ y, Clear a b c (x, y)) {Su Sv : Set (ℝ × ℝ)} (hu :
+    IsLineWithEnds (qq a b c '' Su) (qq a b c (l, (i : ℕ))) (qq a b c (r, ((i : ℕ) + 1 : ℕ)))) (hv
+    : IsLineWithEnds (qq a b c '' Sv) (qq a b c (l, ((i : ℕ) + 1 : ℕ))) (qq a b c (r, (i : ℕ))))
+    (hok : ∀ z ∈ Su ∪ Sv, Ok a b c z ∧ l ≤ z.1 ∧ z.1 ≤ r) (hband : ∀ z ∈ Su ∪ Sv, (1 - lam l r
+    z.1) * ((i : ℕ) : ℝ) + lam l r z.1 * (-5 / 4) ≤ z.2 ∧ z.2 ≤ (1 - lam l r z.1) * (((i : ℕ) + 1
+    : ℕ) : ℝ) + lam l r z.1 * (5 / 4)) (hd : Disjoint (qq a b c '' Su) (qq a b c '' Sv)) (hul : ∀
+    z, Ok a b c z → z.1 ≤ l → qq a b c z ∈ qq a b c '' Su → qq a b c z = qq a b c (l, (i : ℕ)))
+    (hur : ∀ z, Ok a b c z → r ≤ z.1 → qq a b c z ∈ qq a b c '' Su → qq a b c z = qq a b c (r, ((i
+    : ℕ) + 1 : ℕ))) (hvl : ∀ z, Ok a b c z → z.1 ≤ l → qq a b c z ∈ qq a b c '' Sv → qq a b c z =
+    qq a b c (l, ((i : ℕ) + 1 : ℕ))) (hvr : ∀ z, Ok a b c z → r ≤ z.1 → qq a b c z ∈ qq a b c ''
+    Sv → qq a b c z = qq a b c (r, (i : ℕ))) : Slab a b c (n + 1) l r (Equiv.swap i.castSucc
+    i.succ) := by
   classical
   set t : ℕ := (i : ℕ) with ht
   have hcont : ∀ p : ℕ, ContinuousOn (yy l r t p) (Icc l r) := fun p ↦ by
@@ -213,10 +206,9 @@ theorem slab_of_band [T2Space (SurfaceModel a b c)] {n : ℕ} (i : Fin n) {l r :
         (by have := gg_gt (show t + 1 < p by omega); linarith)
       simp only [yy] at *
       linarith
-  have hGdisj : ∀ (S : Set (ℝ × ℝ)), S ⊆ Su ∪ Sv → ∀ p : ℕ, p ≠ t → p ≠ t + 1 →
-      Disjoint (qq a b c '' S) (qq a b c '' G p) := fun S hS p h₁ h₂ ↦
-    disjoint_of_below (fun z hz ↦ (hok z (hS hz)).1) (hGclear p h₁ h₂)
-      ((hband' p h₁ h₂).mono_left hS)
+  have hGdisj : ∀ (S : Set (ℝ × ℝ)), S ⊆ Su ∪ Sv → ∀ p : ℕ, p ≠ t → p ≠ t + 1 → Disjoint (qq a b c
+    '' S) (qq a b c '' G p) := fun S hS p h₁ h₂ ↦ disjoint_of_below (fun z hz ↦ (hok z (hS hz)).1)
+    (hGclear p h₁ h₂) ((hband' p h₁ h₂).mono_left hS)
   have hGzone : ∀ p : ℕ, p ≠ t → p ≠ t + 1 → qq a b c '' G p ⊆ Zone a b c l r := by
     rintro p h₁ h₂ _ ⟨_, ⟨x, hx, rfl⟩, rfl⟩
     exact ⟨_, ⟨(hgen p h₁ h₂ x hx).ok, hx.1, hx.2⟩, rfl⟩
@@ -235,8 +227,7 @@ theorem slab_of_band [T2Space (SurfaceModel a b c)] {n : ℕ} (i : Fin n) {l r :
     if p = i.castSucc then qq a b c '' Su else if p = i.succ then qq a b c '' Sv
     else qq a b c '' G p
   have hP₁ : P i.castSucc = qq a b c '' Su := ite_eq_left rfl
-  have hP₂ : P i.succ = qq a b c '' Sv := by
-    simp [P, hne.symm]
+  have hP₂ : P i.succ = qq a b c '' Sv := by simp [P, hne.symm]
   have hP₃ : ∀ {p}, p ≠ i.castSucc → p ≠ i.succ → P p = qq a b c '' G p := fun h₁ h₂ ↦ by
     simp only [P]
     rw [ite_eq_right h₁, ite_eq_right h₂]

@@ -49,7 +49,7 @@ theorem kineticEnergy_conserved (t : Icc (0 : ℝ) T) :
   have h := eq_initial_add_integral T hT (0 : C(Icc (0 : ℝ) T,ℝ))
     (fun r => ‖(U.velocity (projIcc 0 T hT r)).toLp‖^2)
     (fun s => U.kineticEnergy_hasDerivWithinAt s) t
-  simpa only [map_zero,ContinuousMap.zero_apply,add_zero,
+  simpa only [map_zero,zero_apply,add_zero,
     projIcc_of_mem hT t.property,projIcc_of_mem hT (show (0 : ℝ) ∈ Icc 0 T from ⟨le_rfl,hT⟩)] using
         h
 

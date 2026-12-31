@@ -179,7 +179,7 @@ theorem measurable_cubeEuclideanWspKernel (s : FractionalOrder) (q : FiniteLpExp
     {G : Vec d → Vec d} (hG : Measurable G) :
     Measurable (cubeEuclideanWspKernel s q G) := by
   have h₁ : Measurable (fun z : Vec d × Vec d =>
-      euclideanDist z.1 z.2 ^ (-(s.1 + (d : ℝ) / q.exponent.toReal))) :=
+      euclideanDist z.1 z.2 ^ (-(s.val + (d : ℝ) / q.exponent.toReal))) :=
     measurable_euclideanDist_pair.pow measurable_const
   have h₂ : Measurable (fun z : Vec d × Vec d => G z.1 - G z.2) :=
     (hG.comp measurable_fst).sub (hG.comp measurable_snd)

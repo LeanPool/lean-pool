@@ -397,7 +397,7 @@ namespace UnboundedCompressionTrialData
 subspace. -/
 def subspaceOut (Z : Submodule 𝕜 H)
     (z : ScalarTransport.submodule (e := e) Z) : Z :=
-  ⟨ScalarTransport.out (e := e) (z : ScalarTransport e H), z.2⟩
+  ⟨ScalarTransport.out (e := e) (z : ScalarTransport e H), z.property⟩
 
 /-- **Transport an unbounded Ritz-compression bundle across an isomorphism of
 `RCLike` fields.**
@@ -494,7 +494,7 @@ def compressionDomainOut (D : UnboundedCompressionTrialData Z)
   change ScalarTransport.out (e := e)
       (W.symm (z : ScalarTransport.submodule (e := e) Z)) ∈ D.compression.domain
   exact (ScalarTransport.mem_pmap_domain_iff (e := e)
-    (A := D.compression) (W.symm (z : ScalarTransport.submodule (e := e) Z))).mp z.2
+    (A := D.compression) (W.symm (z : ScalarTransport.submodule (e := e) Z))).mp z.property
 
 /-- The ambient action attached to transported trial data is exactly the
 transport of the original ambient action. -/
@@ -504,7 +504,7 @@ theorem scalarTransport_action (D : UnboundedCompressionTrialData Z)
       ScalarTransport.of (e := e) (D.action (compressionDomainOut (e := e) D z)) := by
   let W := ScalarTransport.submoduleSubtypeEquiv (e := e) Z
   change W (ScalarTransport.pmap (e := e) D.compression
-        ⟨W.symm (z : ScalarTransport.submodule (e := e) Z), z.2⟩) +
+        ⟨W.symm (z : ScalarTransport.submodule (e := e) Z), z.property⟩) +
       ScalarTransport.clm (e := e) D.residual
         (W.symm (z : ScalarTransport.submodule (e := e) Z)) = _
   rfl

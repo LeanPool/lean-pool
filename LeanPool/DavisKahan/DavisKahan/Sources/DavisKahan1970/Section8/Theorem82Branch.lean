@@ -114,7 +114,7 @@ theorem spectrumIn_of_eqOn {A B : H →L[ℂ] H} {P : Submodule ℂ H} {s : Set 
     intro u
     apply Subtype.ext
     change B (u : H) = A (u : H)
-    exact (heq (u : H) u.2).symm
+    exact (heq (u : H) u.property).symm
   rw [restrictedSpectrum_eq_restrictionSpectrum B P hinv, hres,
     ← restrictedSpectrum_eq_restrictionSpectrum A P h.1]
   exact h.2

@@ -37,7 +37,7 @@ theorem low_rank (d : Derivation C F F)
     E).injective
   obtain ⟨T,basis⟩ := C179Ax.BasisChoice.any_basis C E
   have cardLT : #T<((Fintype.card I+1:ℕ):Cardinal) := basis.1.cardinalMk_le_trdeg.trans_lt low
-  have : Finite T := Cardinal.lt_aleph0_iff_finite.mp (cardLT.trans Cardinal.natCast_lt_aleph0)
+  have : Finite T := Cardinal.mk_lt_aleph0_iff.mp (cardLT.trans Cardinal.natCast_lt_aleph0)
   let _ : Fintype T := Fintype.ofFinite T
   have cap : Fintype.card T≤Fintype.card I := by
     have : Fintype.card T<Fintype.card I+1 := by simpa using cardLT

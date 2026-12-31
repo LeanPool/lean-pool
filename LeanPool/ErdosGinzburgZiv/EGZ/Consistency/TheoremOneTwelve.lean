@@ -69,19 +69,19 @@ structure SupportHullFaceFlagAdapter {d : ℕ} (P : RationalPolytope d)
   outputFace : {q : model.flag.Point // q ∈ model.proper} → P.Face
   physical_mem_output_relInterior : ∀
       (q : {q : model.flag.Point // q ∈ model.proper}),
-    model.physical q.1 q.2 ∈ (outputFace q).relInterior
+    model.physical q.val q.property ∈ (outputFace q).relInterior
   integral_output_span : ∀
       (q : {q : model.flag.Point // q ∈ model.proper}),
-    q.1.IsIntegral →
-      model.physical q.1 q.2 ∈
+    q.val.IsIntegral →
+      model.physical q.val q.property ∈
         affineIntSpan (Function.support w ∩ (outputFace q).carrier)
   /-- Lift a physical affine functional to a linear function at the top flag node. -/
   topFunctional : (RealCoord d →ᵃ[ℝ] ℝ) → model.flag.LinearFunction
   topFunctional_base : ∀ xi, (topFunctional xi).base = ⊤
   topFunctional_eval : ∀ xi
       (q : {q : model.flag.Point // q ∈ model.proper})
-      (hq : (topFunctional xi).EvaluableAt q.1),
-    (topFunctional xi).eval q.1 hq = xi (model.physical q.1 q.2)
+      (hq : (topFunctional xi).EvaluableAt q.val),
+    (topFunctional xi).eval q.val hq = xi (model.physical q.val q.property)
 
 namespace SupportHullFaceFlagAdapter
 
@@ -133,13 +133,13 @@ noncomputable def canonicalSupportHullFaceFlagAdapter
     exact RationalPolytope.ofFiniteConvexHull_subset S hfinite hSne hrational
       hsupport P.convex
   have pmem (q : {q : M.flag.Point // q ∈ M.proper}) :
-      M.physical q.1 q.2 ∈ P.carrier :=
+      M.physical q.val q.property ∈ P.carrier :=
     hQP (M.properEquiv q).property
   let out (q : {q : M.flag.Point // q ∈ M.proper}) : P.Face :=
     Classical.choose
       (RationalPolytope.Face.exists_isLeastFaceAt P (pmem q))
   have hout (q : {q : M.flag.Point // q ∈ M.proper}) :
-      RationalPolytope.Face.IsLeastFaceAt P (M.physical q.1 q.2) (out q) :=
+      RationalPolytope.Face.IsLeastFaceAt P (M.physical q.val q.property) (out q) :=
     Classical.choose_spec
       (RationalPolytope.Face.exists_isLeastFaceAt P (pmem q))
   refine {
@@ -188,25 +188,25 @@ noncomputable def canonicalSupportHullFaceFlagAdapter
   · intro q
     exact (hout q).mem_relInterior
   · intro q hqint
-    have hleastQ : RationalPolytope.Face.IsLeastFaceAt Q q.1.val q.1.base := by
-      exact q.2
-    have hphys : M.physical q.1 q.2 = q.1.val := rfl
-    have hleastP : RationalPolytope.Face.IsLeastFaceAt P q.1.val (out q) := by
+    have hleastQ : RationalPolytope.Face.IsLeastFaceAt Q q.val.val q.val.base := by
+      exact q.property
+    have hphys : M.physical q.val q.property = q.val.val := rfl
+    have hleastP : RationalPolytope.Face.IsLeastFaceAt P q.val.val (out q) := by
       simpa [hphys] using hout q
-    have hqQ : q.1.val ∈ Q.carrier :=
-      q.1.base.subset_polytope hleastQ.1
+    have hqQ : q.val.val ∈ Q.carrier :=
+      q.val.base.subset_polytope hleastQ.1
     let R : Q.Face := (out q).restrict hQP
-      ⟨q.1.val, hqQ, hleastP.1⟩
-    have hbaseR : q.1.base ≤ R := by
+      ⟨q.val.val, hqQ, hleastP.1⟩
+    have hbaseR : q.val.base ≤ R := by
       apply hleastQ.2 R
       exact ⟨hqQ, hleastP.1⟩
-    change q.1.val ∈ affineIntSpan
+    change q.val.val ∈ affineIntSpan
       (Function.support w ∩ (out q).carrier)
-    change q.1.val ∈ affineIntSpan
-      (q.1.base.generatorFinset : Set (RealCoord d)) at hqint
+    change q.val.val ∈ affineIntSpan
+      (q.val.base.generatorFinset : Set (RealCoord d)) at hqint
     apply affineIntSpan_mono _ hqint
     intro x hx
-    have hxmem : x ∈ q.1.base.generatorFinset := by simpa using hx
+    have hxmem : x ∈ q.val.base.generatorFinset := by simpa using hx
     have hxparts := Finset.mem_filter.mp hxmem
     have hxR : x ∈ R.carrier := hbaseR hxparts.2
     refine ⟨?_, ?_⟩
@@ -215,7 +215,7 @@ noncomputable def canonicalSupportHullFaceFlagAdapter
       simpa [S] using hxgen
     · exact hxR.2
   · intro xi q hq
-    change xi q.1.val = xi q.1.val
+    change xi q.val.val = xi q.val.val
     rfl
 
 private theorem support_sum_eq_totalWeight {d n : ℕ}
@@ -227,7 +227,7 @@ private theorem support_sum_eq_totalWeight {d n : ℕ}
   have htotal : (∑ i, w (e i)) = totalWeight w := by
     calc
       (∑ i, w (e i)) = ∑ x : Function.support w, w x :=
-        e.sum_comp (fun x : Function.support w ↦ w x.1)
+        e.sum_comp (fun x : Function.support w ↦ w x.val)
       _ = ∑ᶠ x : Function.support w, w x :=
         (finsum_eq_sum_of_fintype _).symm
       _ = ∑ᶠ x ∈ Function.support w, w x :=
@@ -240,7 +240,7 @@ private theorem support_sum_ite_eq_upperHalfspaceWeight {d n : ℕ}
     (w : RealCoord d → NNReal) (hfinite : (Function.support w).Finite)
     (e : Fin n ≃ Function.support w) (q : RealCoord d)
     (xi : RealCoord d →ᵃ[ℝ] ℝ) :
-    (∑ i, if xi q ≤ xi (e i).1 then (w (e i) : ℝ) else 0) =
+    (∑ i, if xi q ≤ xi (e i).val then (w (e i) : ℝ) else 0) =
       (upperHalfspaceWeight w q xi : ℝ) := by
   classical
   let _ : Fintype (Function.support w) := hfinite.fintype
@@ -252,7 +252,7 @@ private theorem support_sum_ite_eq_upperHalfspaceWeight {d n : ℕ}
   have hupper : (∑ i, g (e i)) = upperHalfspaceWeight w q xi := by
     calc
       (∑ i, g (e i)) = ∑ x : Function.support w, g x :=
-        e.sum_comp (fun x : Function.support w ↦ g x.1)
+        e.sum_comp (fun x : Function.support w ↦ g x.val)
       _ = ∑ᶠ x : Function.support w, g x :=
         (finsum_eq_sum_of_fintype _).symm
       _ = ∑ᶠ x ∈ Function.support w, g x :=
@@ -264,11 +264,11 @@ private theorem support_sum_ite_eq_upperHalfspaceWeight {d n : ℕ}
       _ = ∑ᶠ x, g x := finsum_mem_univ g
       _ = upperHalfspaceWeight w q xi := rfl
   calc
-    (∑ i, if xi q ≤ xi (e i).1 then (w (e i) : ℝ) else 0) =
+    (∑ i, if xi q ≤ xi (e i).val then (w (e i) : ℝ) else 0) =
         ∑ i, ((g (e i) : NNReal) : ℝ) := by
       apply Fintype.sum_congr
       intro i
-      by_cases h : xi q ≤ xi (e i).1 <;> simp [g, h]
+      by_cases h : xi q ≤ xi (e i).val <;> simp [g, h]
     _ = (upperHalfspaceWeight w q xi : ℝ) := by
       exact_mod_cast hupper
 
@@ -291,12 +291,12 @@ theorem polytopeCenterpointConclusion_of_supportHullFaceFlagAdapter
     (Fintype.equivFin (Function.support w)).symm
   let points (i : Fin (Fintype.card (Function.support w))) :
       A.model.flag.Point :=
-    A.model.lift (e i).1 (A.support_mem_working (e i).2)
+    A.model.lift (e i).val (A.support_mem_working (e i).property)
   let weight (i : Fin (Fintype.card (Function.support w))) : ℝ :=
     (w (e i) : ℝ)
   have hproper : ∀ i, points i ∈ A.model.proper := by
     intro i
-    exact A.model.lift_proper (e i).1 (A.support_mem_working (e i).2)
+    exact A.model.lift_proper (e i).val (A.support_mem_working (e i).property)
   have hpoints_injective : Function.Injective points := by
     intro i j hij
     have hsub :
@@ -307,25 +307,25 @@ theorem polytopeCenterpointConclusion_of_supportHullFaceFlagAdapter
     apply e.injective
     apply Subtype.ext
     calc
-      (e i).1 = A.model.physical (points i) (hproper i) := by
+      (e i).val = A.model.physical (points i) (hproper i) := by
         symm
-        exact A.model.physical_lift (e i).1
-          (A.support_mem_working (e i).2)
+        exact A.model.physical_lift (e i).val
+          (A.support_mem_working (e i).property)
       _ = A.model.physical (points j) (hproper j) :=
         congrArg Subtype.val hphys
-      _ = (e j).1 := by
-        exact A.model.physical_lift (e j).1
-          (A.support_mem_working (e j).2)
+      _ = (e j).val := by
+        exact A.model.physical_lift (e j).val
+          (A.support_mem_working (e j).property)
   have hintegral : ∀ i, (points i).IsIntegral := by
     intro i
-    exact A.supportLift_integral (e i).1 (e i).2
-      (A.support_mem_working (e i).2)
+    exact A.supportLift_integral (e i).val (e i).property
+      (A.support_mem_working (e i).property)
   have hweight : ∀ i, 0 ≤ weight i := by
     intro i
     exact NNReal.zero_le_coe
   have hweight_pos : ∀ i, 0 < weight i := by
     intro i
-    exact_mod_cast (pos_iff_ne_zero.mpr (e i).2)
+    exact_mod_cast (pos_iff_ne_zero.mpr (e i).property)
   have htotal_pos : 0 < ∑ i, weight i := by
     obtain ⟨x, hx⟩ := Function.support_nonempty_iff.mpr hnonzero
     let i := e.symm ⟨x, hx⟩
@@ -353,36 +353,36 @@ theorem polytopeCenterpointConclusion_of_supportHullFaceFlagAdapter
           Finset.univ.filter (fun i ↦
               ∃ hi : flagXi.EvaluableAt (points i),
                 flagXi.eval q hqeval ≤ flagXi.eval (points i) hi) =
-            Finset.univ.filter (fun i ↦ xi qphysical ≤ xi (e i).1) := by
+            Finset.univ.filter (fun i ↦ xi qphysical ≤ xi (e i).val) := by
         ext i
         simp only [Finset.mem_filter, Finset.mem_univ, true_and]
         have hcenterEval : flagXi.eval q hqeval = xi qphysical := by
           exact A.topFunctional_eval xi qproper hqeval
         constructor
         · rintro ⟨hi, hle⟩
-          have hinputEval : flagXi.eval (points i) hi = xi (e i).1 := by
+          have hinputEval : flagXi.eval (points i) hi = xi (e i).val := by
             calc
               flagXi.eval (points i) hi =
                   xi (A.model.physical (points i) (hproper i)) :=
                 A.topFunctional_eval xi ⟨points i, hproper i⟩ hi
-              _ = xi (e i).1 := by
-                rw [show A.model.physical (points i) (hproper i) = (e i).1 by
-                  exact A.model.physical_lift (e i).1
-                    (A.support_mem_working (e i).2)]
+              _ = xi (e i).val := by
+                rw [show A.model.physical (points i) (hproper i) = (e i).val by
+                  exact A.model.physical_lift (e i).val
+                    (A.support_mem_working (e i).property)]
           simpa [hcenterEval, hinputEval] using hle
         · intro hle
           let hi : flagXi.EvaluableAt (points i) :=
             A.topFunctional_evaluable xi (points i)
           refine ⟨hi, ?_⟩
-          have hinputEval : flagXi.eval (points i) hi = xi (e i).1 := by
+          have hinputEval : flagXi.eval (points i) hi = xi (e i).val := by
             calc
               flagXi.eval (points i) hi =
                   xi (A.model.physical (points i) (hproper i)) :=
                 A.topFunctional_eval xi ⟨points i, hproper i⟩ hi
-              _ = xi (e i).1 := by
-                rw [show A.model.physical (points i) (hproper i) = (e i).1 by
-                  exact A.model.physical_lift (e i).1
-                    (A.support_mem_working (e i).2)]
+              _ = xi (e i).val := by
+                rw [show A.model.physical (points i) (hproper i) = (e i).val by
+                  exact A.model.physical_lift (e i).val
+                    (A.support_mem_working (e i).property)]
           simpa [hcenterEval, hinputEval] using hle
       unfold ConvexFlag.upperWeight
       rw [hfilter, Finset.sum_filter]

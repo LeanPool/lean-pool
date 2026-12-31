@@ -114,7 +114,7 @@ theorem exp_room (C : ℕ) :
     have hrt : exp r ≤ exp t := exp_le_exp.mpr hr
     linarith only [hrt, hd, mul_le_mul_of_nonneg_left (add_one_le_exp C) (exp_pos t).le]
   apply (exp_le_exp.mpr (pow_le_pow_left₀ (by positivity) he C)).trans
-  rw [← exp_nat_mul]
+  rw [← exp_natCast_mul]
   have hl : exp (exp t) = log H := by
     unfold t triple
     rw [exp_log hlog', exp_log hlog]

@@ -130,7 +130,7 @@ lemma stepP (hS : Schottky) : ∃ Λ : ℝ, 1 ≤ Λ ∧ ∀ (g : ℂ → ℂ) (
   have hmc : (m : ℂ) ≠ 0 := by exact_mod_cast hm0.ne'
   -- the `m`-th root of `g` omits `0` and `1`
   have hpow : ∀ z ∈ ball a ρ, exp (l z / m) ^ m = g z := fun z hz => by
-    rw [← exp_nat_mul, mul_div_cancel₀ _ hmc, hle z hz]
+    rw [← exp_natCast_mul, mul_div_cancel₀ _ hmc, hle z hz]
   have hnorm : ∀ z ∈ ball a ρ, Real.log ‖g z‖ = m * Real.log ‖exp (l z / m)‖ := fun z hz => by
     rw [← hpow z hz, norm_pow, Real.log_pow]
   have ha := mem_ball_self (x := a) hρ
@@ -1754,7 +1754,7 @@ lemma branch (hc : IsCycle c n 0 0) {R : ℝ} (hR : 0 < R)
     have hw2 : g 0 = w ^ 2 + c := by
       rw [hg0, show n - j = n - (j + 1) + 1 by omega, Function.iterate_succ_apply']; rfl
     have hsq : ∀ z ∈ ball (0 : ℂ) R, exp (l z / 2) ^ 2 = g z - c := fun z hz => by
-      rw [← hle z hz, ← exp_nat_mul]; congr 1; push_cast; ring
+      rw [← hle z hz, ← exp_natCast_mul]; congr 1; push_cast; ring
     have h00 : (0 : ℂ) ∈ ball (0 : ℂ) R := mem_ball_self hR
     have hs0 : exp (l 0 / 2) = w ∨ exp (l 0 / 2) = -w := by
       refine sq_eq_sq_iff_eq_or_eq_neg.1 ?_; rw [hsq 0 h00, hw2]; ring

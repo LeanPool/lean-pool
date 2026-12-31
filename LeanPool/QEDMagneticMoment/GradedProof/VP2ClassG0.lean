@@ -96,8 +96,8 @@ theorem g0_ends : (Line.ends (.inl g0l0 : Line repG0)) = (1, 0) ∧
 theorem g0_tails : g0l0.tail = fvK kindsGC 1 ∧ g0l1.tail = fvK kindsGC 0 := by decide +kernel
 
 theorem g0_ext (v : Fin 2) :
-    ((∃ a : Wick.PhotonSlot kindsGC, a.1 = v ∧ repG0.1.2 (.inl 0) = .inr a) ↔ v = 0) ∧
-    ((∃ a : Wick.PhotonSlot kindsGC, a.1 = v ∧ repG0.1.2 (.inl 1) = .inr a) ↔ v = 1) := by
+    ((∃ a : Wick.PhotonSlot kindsGC, a.1 = v ∧ repG0.val.2 (.inl 0) = .inr a) ↔ v = 0) ∧
+    ((∃ a : Wick.PhotonSlot kindsGC, a.1 = v ∧ repG0.val.2 (.inl 1) = .inr a) ↔ v = 1) := by
   revert v
   decide +kernel
 
@@ -122,12 +122,12 @@ theorem g0_isConserved (k ℓ : Fin 4 → ℝ) :
 
 theorem g0_cond (α β : Wick.FermionVertex kindsGC → Fin 4) (lor : Wick.PhotonSlot kindsGC → Fin 4)
     (μ ν : Fin 4) :
-    ((∀ (i : Fin 0) t, repG0.1.1 (.inl i) = .inr t → α t = (![] : Fin 0 → Fin 4) i) ∧
-        (∀ t (i : Fin 0), repG0.1.1 (.inr t) = .inl i → β t = (![] : Fin 0 → Fin 4) i) ∧
-        (∀ j a, repG0.1.2 (.inl j) = .inr a → lor a = ![μ, ν] j)) ↔
+    ((∀ (i : Fin 0) t, repG0.val.1 (.inl i) = .inr t → α t = (![] : Fin 0 → Fin 4) i) ∧
+        (∀ t (i : Fin 0), repG0.val.1 (.inr t) = .inl i → β t = (![] : Fin 0 → Fin 4) i) ∧
+        (∀ j a, repG0.val.2 (.inl j) = .inr a → lor a = ![μ, ν] j)) ↔
       (lor (psK kindsGC 0 0) = μ ∧ lor (psK kindsGC 1 0) = ν) := by
-  have h0 : ∀ a, repG0.1.2 (.inl 0) = .inr a ↔ a = psK kindsGC 0 0 := by decide +kernel
-  have h1 : ∀ a, repG0.1.2 (.inl 1) = .inr a ↔ a = psK kindsGC 1 0 := by decide +kernel
+  have h0 : ∀ a, repG0.val.2 (.inl 0) = .inr a ↔ a = psK kindsGC 0 0 := by decide +kernel
+  have h1 : ∀ a, repG0.val.2 (.inl 1) = .inr a ↔ a = psK kindsGC 1 0 := by decide +kernel
   simp only [Fin.forall_fin_two, h0, h1, forall_eq, IsEmpty.forall_iff, true_and,
     Matrix.cons_val_zero, Matrix.cons_val_one, implies_true]
 
@@ -167,7 +167,8 @@ theorem g0_amplitude (P : Params) {F : Type} (Φ : Lepton.Flavors F) (D : Counte
     refine Finset.sum_congr rfl fun α _ => ?_
     rw [Finset.mul_sum, Finset.mul_sum]
     refine Finset.sum_congr rfl fun β _ => ?_
-    simp only [show g0l0.1 = fvK kindsGC 0 from rfl, show g0l1.1 = fvK kindsGC 1 from rfl, psK, fvK]
+    simp only [show g0l0.val = fvK kindsGC 0 from rfl, show g0l1.val = fvK kindsGC 1 from rfl, psK,
+        fvK]
     push_cast
     ring
   · have n : psK kindsGC 1 0 ≠ psK kindsGC 0 0 := by decide
@@ -234,8 +235,8 @@ theorem g1_ends : (Line.ends (.inl g1l0 : Line repG1)) = (1, 0) ∧
 theorem g1_tails : g1l0.tail = fvK kindsGC 1 ∧ g1l1.tail = fvK kindsGC 0 := by decide +kernel
 
 theorem g1_ext (v : Fin 2) :
-    ((∃ a : Wick.PhotonSlot kindsGC, a.1 = v ∧ repG1.1.2 (.inl 0) = .inr a) ↔ v = 1) ∧
-    ((∃ a : Wick.PhotonSlot kindsGC, a.1 = v ∧ repG1.1.2 (.inl 1) = .inr a) ↔ v = 0) := by
+    ((∃ a : Wick.PhotonSlot kindsGC, a.1 = v ∧ repG1.val.2 (.inl 0) = .inr a) ↔ v = 1) ∧
+    ((∃ a : Wick.PhotonSlot kindsGC, a.1 = v ∧ repG1.val.2 (.inl 1) = .inr a) ↔ v = 0) := by
   revert v
   decide +kernel
 
@@ -261,12 +262,12 @@ theorem g1_isConserved (k ℓ : Fin 4 → ℝ) :
 
 theorem g1_cond (α β : Wick.FermionVertex kindsGC → Fin 4) (lor : Wick.PhotonSlot kindsGC → Fin 4)
     (μ ν : Fin 4) :
-    ((∀ (i : Fin 0) t, repG1.1.1 (.inl i) = .inr t → α t = (![] : Fin 0 → Fin 4) i) ∧
-        (∀ t (i : Fin 0), repG1.1.1 (.inr t) = .inl i → β t = (![] : Fin 0 → Fin 4) i) ∧
-        (∀ j a, repG1.1.2 (.inl j) = .inr a → lor a = ![μ, ν] j)) ↔
+    ((∀ (i : Fin 0) t, repG1.val.1 (.inl i) = .inr t → α t = (![] : Fin 0 → Fin 4) i) ∧
+        (∀ t (i : Fin 0), repG1.val.1 (.inr t) = .inl i → β t = (![] : Fin 0 → Fin 4) i) ∧
+        (∀ j a, repG1.val.2 (.inl j) = .inr a → lor a = ![μ, ν] j)) ↔
       (lor (psK kindsGC 1 0) = μ ∧ lor (psK kindsGC 0 0) = ν) := by
-  have h0 : ∀ a, repG1.1.2 (.inl 0) = .inr a ↔ a = psK kindsGC 1 0 := by decide +kernel
-  have h1 : ∀ a, repG1.1.2 (.inl 1) = .inr a ↔ a = psK kindsGC 0 0 := by decide +kernel
+  have h0 : ∀ a, repG1.val.2 (.inl 0) = .inr a ↔ a = psK kindsGC 1 0 := by decide +kernel
+  have h1 : ∀ a, repG1.val.2 (.inl 1) = .inr a ↔ a = psK kindsGC 0 0 := by decide +kernel
   simp only [Fin.forall_fin_two, h0, h1, forall_eq, IsEmpty.forall_iff, true_and,
     Matrix.cons_val_zero, Matrix.cons_val_one, implies_true]
 
@@ -306,7 +307,8 @@ theorem g1_amplitude (P : Params) {F : Type} (Φ : Lepton.Flavors F) (D : Counte
     refine Finset.sum_congr rfl fun α _ => ?_
     rw [Finset.mul_sum, Finset.mul_sum]
     refine Finset.sum_congr rfl fun β _ => ?_
-    simp only [show g1l0.1 = fvK kindsGC 0 from rfl, show g1l1.1 = fvK kindsGC 1 from rfl, psK, fvK]
+    simp only [show g1l0.val = fvK kindsGC 0 from rfl, show g1l1.val = fvK kindsGC 1 from rfl, psK,
+        fvK]
     push_cast
     ring
   · have n : psK kindsGC 0 0 ≠ psK kindsGC 1 0 := by decide

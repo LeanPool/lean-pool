@@ -45,20 +45,21 @@ theorem exists_disc_boundary_extension
   have ha' : MapsTo a' (discBd E) (sphere 0 1) := fun z hz => c'.bd ▸ mem_image_of_mem a' hz
   have hfbd : MapsTo f (discBd D) (discBd E) := fun z hz => himage ▸ mem_image_of_mem f hz
   let F : sphere (0 : ℂ) 1 → sphere (0 : ℂ) 1 :=
-    fun z => ⟨a' (f (b z)), ha' (hfbd (hb z.2))⟩
+    fun z => ⟨a' (f (b z)), ha' (hfbd (hb z.property))⟩
   have hFc : Continuous F := by
     refine Continuous.subtype_mk ?_ _
     exact (c'.hc.comp (hf.comp (c.gc.mono sphere_subset_closedBall) hb)
       (fun z hz => Surface.discBd_subset E (hfbd (hb hz)))).comp_continuous
-        continuous_subtype_val (fun z => z.2)
+        continuous_subtypeVal (fun z => z.property)
   have hFi : Function.Injective F := by
     intro z w hzw
     have h₁ : a' (f (b z)) = a' (f (b w)) := congrArg Subtype.val hzw
     have h₂ : f (b z) = f (b w) := c'.gh.injOn
-      (Surface.discBd_subset E (hfbd (hb z.2)))
-      (Surface.discBd_subset E (hfbd (hb w.2))) h₁
-    have h₃ : b z = b w := hi (hb z.2) (hb w.2) h₂
-    exact Subtype.ext (c.hg.injOn (sphere_subset_closedBall z.2) (sphere_subset_closedBall w.2) h₃)
+      (Surface.discBd_subset E (hfbd (hb z.property)))
+      (Surface.discBd_subset E (hfbd (hb w.property))) h₁
+    have h₃ : b z = b w := hi (hb z.property) (hb w.property) h₂
+    exact Subtype.ext (c.hg.injOn (sphere_subset_closedBall z.property)
+        (sphere_subset_closedBall w.property) h₃)
   have hFs : Function.Surjective F := by
     rintro ⟨z, hz⟩
     have hb'z : b' z ∈ discBd E := c'.g_sphere ▸ mem_image_of_mem b' hz

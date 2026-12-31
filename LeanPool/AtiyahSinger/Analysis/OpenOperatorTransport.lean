@@ -95,7 +95,7 @@ theorem exists_openSectionGermPullback :
   let A := smoothSectionEquiv (M := U) (n := n) (r := E.rank) (q := G.rank)
     (E := E₀) (F := G₁) a ha
   have hχU : ContMDiff I 𝓘(ℝ, ℂ) ∞ (fun x : U ↦ (χ x.val : ℂ)) :=
-    Complex.ofRealCLM.contMDiff.comp (χ.contMDiff.comp contMDiff_subtype_val)
+    Complex.ofRealCLM.contMDiff.comp (χ.contMDiff.comp contMDiff_subtypeVal)
   let S := (smoothSectionMul (M := U) (n := n) (r := E.rank) E₀
     (fun x : U ↦ (χ x.val : ℂ)) hχU).comp (A.symm.toLinearMap.comp (D.comp R))
   let S₀ : smoothSections (n := n) (r := G.rank) G.Fiber →ₗ[ℂ]
@@ -209,7 +209,7 @@ theorem existsUnique_supported_openExtension
     intro x hxK
     have hn : ∀ᶠ y in 𝓝 x.val, χ y = 1 :=
       eventually_nhdsSet_iff_forall.mp hχone x.val hxK
-    exact (continuous_subtype_val.tendsto x).eventually hn
+    exact (continuous_subtypeVal.tendsto x).eventually hn
   have hTinmatch (v : smoothSections (n := n) (r := G.rank) G.Fiber) :
       ∀ᶠ x : U in 𝓝ˢ ((Subtype.val : U → M) ⁻¹' K),
         v.val (e x).val = a x ((Tin v).val x.val) := by
@@ -247,7 +247,7 @@ theorem existsUnique_supported_openExtension
         exact hxK
       have hxnot : (e x).val ∉ closure {y | v.val y ≠ 0} :=
         fun h ↦ Set.disjoint_left.mp hv h hxL
-      have hecont : Continuous (fun x : U ↦ (e x).val) := continuous_subtype_val.comp e.continuous
+      have hecont : Continuous (fun x : U ↦ (e x).val) := continuous_subtypeVal.comp e.continuous
       have hn : (closure {y | v.val y ≠ 0})ᶜ ∈ 𝓝 (e x).val :=
         isClosed_closure.isOpen_compl.mem_nhds hxnot
       filter_upwards [hecont.continuousAt.preimage_mem_nhds hn] with y hy

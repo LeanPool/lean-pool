@@ -193,7 +193,7 @@ noncomputable def restrictKeep {n : ℕ} (P : singularSimplices X n → Prop) [D
     (hmaps : ∀ c ∈ p, (keepHom R X P).hom c ∈ q) :
     ModuleCat.of R p ⟶ ModuleCat.of R q :=
   ModuleCat.ofHom (LinearMap.codRestrict q ((keepHom R X P).hom.comp p.subtype)
-    (fun c => hmaps c.1 c.2))
+    (fun c => hmaps c.val c.property))
 
 open Classical in
 @[simp] theorem restrictKeep_val {n : ℕ} (P : singularSimplices X n → Prop) [DecidablePred P]

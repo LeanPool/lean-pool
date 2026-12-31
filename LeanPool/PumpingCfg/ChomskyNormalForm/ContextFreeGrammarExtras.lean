@@ -48,7 +48,7 @@ theorem Derives.head_induction_on {v : List (Symbol T g.NT)} {P : ∀ u, g.Deriv
 end ContextFreeGrammar
 
 /-! Alternative definition of `ContextFreeGrammar.Derives` which allows to use well-founded
-induction on derivations, by explicitely counting the number of steps of the transformation -/
+induction on derivations, by explicitly counting the number of steps of the transformation -/
 section derivesIn
 
 namespace ContextFreeGrammar

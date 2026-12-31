@@ -58,7 +58,7 @@ theorem passageTime_oneThird_of_curvatureBounds_of_atom_lt_half (F : Measure ℝ
       ∀ n : ℕ, 1 ≤ n → ∀ u : ℝ, 1 ≤ u →
         P {ω | u * (n : ℝ) ^ ((1 : ℝ) / 3) <
             |(passageTime ω 0 (vtx n (round ((n : ℝ) * t₀))) : ℝ) -
-              μ.1 (point (vtx n (round ((n : ℝ) * t₀))))|} ≤
+              μ.val (point (vtx n (round ((n : ℝ) * t₀))))|} ≤
           ENNReal.ofReal
             (C * Real.exp (-(c * min (u ^ ((3 : ℝ) / 2)) (u * (n : ℝ) ^ ((1 : ℝ) / 3))))) := by
   have hK : 0 < K := by

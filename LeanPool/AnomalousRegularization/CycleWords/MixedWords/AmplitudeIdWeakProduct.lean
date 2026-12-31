@@ -633,7 +633,8 @@ theorem amplitudeId_radial_cell_curve (μ : Measure ℝ) (f : ℝ → Vec 2 → 
     intro a
     rw [zeroJetIndex_eq a]
     simp only [sub_zero]
-    exact lt_of_le_of_lt ht.2 ENNReal.ofReal_lt_top
+    exact (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2
+      (lt_of_le_of_lt ht.2 ENNReal.ofReal_lt_top)
   have hb : ∀ᵐ t ∂μ, ∀ a : JetIndex2 0, eLpNorm
       (fun y => (1 + ‖y - (0 : Vec 2)‖) ^ 4 • (P.value t).toFunction.jet a y) 2 volume ≤
         ENNReal.ofReal ‖M t‖ := by
@@ -655,7 +656,7 @@ theorem AmplitudeIdPlaneRadialCurve.summable {μ : Measure ℝ} {f : ℝ → Vec
   filter_upwards [hb, P.readout] with t ht hread
   have hm : HasRadialPlaneMoments (P.value t) 0 := by
     intro a
-    rw [memLp_iff]
+    rw [memLp_iff_eLpNorm_of_ne_zero two_ne_zero]
     simpa only [zeroJetIndex_eq a, sub_zero] using
       (lt_of_le_of_lt ht.2 ENNReal.ofReal_lt_top : eLpNorm
         (fun y => (1 + ‖y‖) ^ 4 • (P.value t).toFunction.jet (valueIndex2 0) y) 2 volume < ⊤)

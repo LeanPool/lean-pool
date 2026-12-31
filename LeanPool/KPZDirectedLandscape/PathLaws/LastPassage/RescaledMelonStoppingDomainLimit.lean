@@ -26,8 +26,9 @@ Corwin–Hammond, Section 6, equation (58). -/
 def rescaledMelonAffineReadout {A B : ℝ} (X : C(Set.Icc A B, ℝ))
     (p : {p : ℝ × ℝ // A ≤ p.1 ∧ p.1 ≤ p.2 ∧ p.2 ≤ B}) :
     C(Set.Icc (0 : ℝ) 1, ℝ) :=
-  ⟨fun u => X ⟨p.1.1 + (p.1.2 - p.1.1) * u.1, by
-    constructor <;> nlinarith [u.2.1, u.2.2, p.2.1, p.2.2.1, p.2.2.2]⟩,
+  ⟨fun u => X ⟨p.val.1 + (p.val.2 - p.val.1) * u.val, by
+    constructor <;> nlinarith [u.property.1, u.property.2, p.property.1, p.property.2.1,
+        p.property.2.2]⟩,
     by fun_prop⟩
 
 /-- Normalized readouts vary uniformly with the two endpoints. Source:
@@ -127,7 +128,7 @@ theorem tendsto_rescaledMelon_strict_dyadic_readout {A B l r : ℝ}
     {ι : Type*} (X : ι → C(Set.Icc A B, ℝ))
     (p : ℕ → {p : ℝ × ℝ // A ≤ p.1 ∧ p.1 ≤ p.2 ∧ p.2 ≤ B})
     (hp : ∀ᶠ k in Filter.atTop,
-      (p k).1 = ((2 : ℝ)⁻¹ ^ k * ((⌊l / ((2 : ℝ)⁻¹ ^ k)⌋ : ℤ) + 1 : ℝ),
+      (p k).val = ((2 : ℝ)⁻¹ ^ k * ((⌊l / ((2 : ℝ)⁻¹ ^ k)⌋ : ℤ) + 1 : ℝ),
         (2 : ℝ)⁻¹ ^ k * ((⌈r / ((2 : ℝ)⁻¹ ^ k)⌉ : ℤ) - 1 : ℝ))) :
     Filter.Tendsto (fun k i => rescaledMelonAffineReadout (X i) (p k)) Filter.atTop
       (nhds (fun i => rescaledMelonAffineReadout (X i) ⟨(l, r), hl, hlr.le, hr⟩)) := by
@@ -208,13 +209,13 @@ theorem rescaledMelon_dyadic_gibbs_integral {N : ℕ}
     (bH : ∀ X, ‖H X‖ ≤ M) (bF : ∀ z, ‖F z‖ ≤ C) :
     let δ := (2 : ℝ)⁻¹ ^ k
     let J := ↥(rescaledMelonDyadicPairs A B k)
-    let L : J → ℝ := fun i => δ * (i.1.1 : ℝ)
-    let R : J → ℝ := fun i => δ * (i.1.2 : ℝ)
-    let hAL : ∀ i, A ≤ L i := fun i => (mem_rescaledMelonDyadicPairs.mp i.2).1
+    let L : J → ℝ := fun i => δ * (i.val.1 : ℝ)
+    let R : J → ℝ := fun i => δ * (i.val.2 : ℝ)
+    let hAL : ∀ i, A ≤ L i := fun i => (mem_rescaledMelonDyadicPairs.mp i.property).1
     let hLR : ∀ i, L i < R i := fun i =>
-      mul_lt_mul_of_pos_left (by exact_mod_cast (mem_rescaledMelonDyadicPairs.mp i.2).2.1)
+      mul_lt_mul_of_pos_left (by exact_mod_cast (mem_rescaledMelonDyadicPairs.mp i.property).2.1)
         (by dsimp [δ]; positivity)
-    let hRB : ∀ i, R i ≤ B := fun i => (mem_rescaledMelonDyadicPairs.mp i.2).2.2
+    let hRB : ∀ i, R i ≤ B := fun i => (mem_rescaledMelonDyadicPairs.mp i.property).2.2
     let O := fun i => rescaledMelonSubwindowObserve I A B (L i) (R i)
     let U := fun i => rescaledMelonSubwindowSegment I (hAL i) (hRB i)
     let cell : J → Set (Fin (N + 1) → C(Set.Icc A B, ℝ)) := fun i =>
@@ -271,7 +272,7 @@ theorem rescaledMelon_dyadic_gibbs_integral {N : ℕ}
     apply ContinuousMap.measurable_iff_eval.mpr
     intro u
     change Measurable (fun z : {j // j ∈ I} → C(Set.Icc (L i) (R i), ℝ) => z j ⟨L i + (R i - L i) *
-      u.1, _⟩)
+      u.val, _⟩)
     exact (ContinuousMap.measurable_eval _).comp (measurable_pi_apply j)
   have bf (i : J) (z) : ‖f i z‖ ≤ C := bF _
   -- Markov normalization supplies a bound independently of the grid size.
@@ -425,8 +426,8 @@ theorem rescaledMelon_dyadic_sum_eq {A B : ℝ} (k : ℕ) (l r : ℝ)
     let δ := (2 : ℝ)⁻¹ ^ k
     let p := (⌊l / δ⌋ + 1, ⌈r / δ⌉ - 1)
     (∑ i : ↥(rescaledMelonDyadicPairs A B k),
-      if δ * (i.1.1 : ℝ) - δ ≤ l ∧ l < δ * (i.1.1 : ℝ) ∧
-        δ * (i.1.2 : ℝ) < r ∧ r ≤ δ * (i.1.2 : ℝ) + δ then v i else 0) =
+      if δ * (i.val.1 : ℝ) - δ ≤ l ∧ l < δ * (i.val.1 : ℝ) ∧
+        δ * (i.val.2 : ℝ) < r ∧ r ≤ δ * (i.val.2 : ℝ) + δ then v i else 0) =
       if h : p ∈ rescaledMelonDyadicPairs A B k then v ⟨p, h⟩ else 0 := by
   classical
   intro δ p
@@ -443,7 +444,7 @@ theorem rescaledMelon_dyadic_sum_eq {A B : ℝ} (k : ℕ) (l r : ℝ)
   · rw [dite_eq_right hp]
     apply Finset.sum_eq_zero
     intro i _
-    exact ite_eq_right (fun h : i.val = p => hp (h ▸ i.2))
+    exact ite_eq_right (fun h : i.val = p => hp (h ▸ i.property))
 
 /-- The bound on the individual terms also bounds the masked sum, uniformly
 in the grid. Source: rescaledMelon_dyadic_sum_eq and Corwin–Hammond,
@@ -452,8 +453,8 @@ theorem norm_rescaledMelon_dyadic_sum_le {A B C : ℝ} (hC : 0 ≤ C) (k : ℕ) 
     (v : ↥(rescaledMelonDyadicPairs A B k) → ℝ) (hv : ∀ i, ‖v i‖ ≤ C) :
     let δ := (2 : ℝ)⁻¹ ^ k
     ‖∑ i : ↥(rescaledMelonDyadicPairs A B k),
-      if δ * (i.1.1 : ℝ) - δ ≤ l ∧ l < δ * (i.1.1 : ℝ) ∧
-        δ * (i.1.2 : ℝ) < r ∧ r ≤ δ * (i.1.2 : ℝ) + δ then v i else 0‖ ≤ C := by
+      if δ * (i.val.1 : ℝ) - δ ≤ l ∧ l < δ * (i.val.1 : ℝ) ∧
+        δ * (i.val.2 : ℝ) < r ∧ r ≤ δ * (i.val.2 : ℝ) + δ then v i else 0‖ ≤ C := by
   intro δ
   -- There is one bounded term on a valid grid and a zero sum otherwise.
   rw [rescaledMelon_dyadic_sum_eq k l r v]
@@ -471,14 +472,14 @@ theorem tendsto_rescaledMelon_dyadic_readout_sum {A B l r : ℝ}
     (F : (ι → C(Set.Icc (0 : ℝ) 1, ℝ)) → ℝ) (hF : Continuous F) (H : ℝ) :
     let δ := fun k : ℕ => (2 : ℝ)⁻¹ ^ k
     let w := fun (k : ℕ) (i : ↥(rescaledMelonDyadicPairs A B k)) =>
-      let h := mem_rescaledMelonDyadicPairs.mp i.2
-      (⟨(δ k * (i.1.1 : ℝ), δ k * (i.1.2 : ℝ)), h.1,
+      let h := mem_rescaledMelonDyadicPairs.mp i.property
+      (⟨(δ k * (i.val.1 : ℝ), δ k * (i.val.2 : ℝ)), h.1,
         mul_le_mul_of_nonneg_left (by exact_mod_cast h.2.1.le) (by dsimp [δ]; positivity),
         h.2.2⟩ : {p : ℝ × ℝ // A ≤ p.1 ∧ p.1 ≤ p.2 ∧ p.2 ≤ B})
     Filter.Tendsto (fun k =>
       ∑ i : ↥(rescaledMelonDyadicPairs A B k),
-        if (w k i).1.1 - δ k ≤ l ∧ l < (w k i).1.1 ∧
-          (w k i).1.2 < r ∧ r ≤ (w k i).1.2 + δ k then
+        if (w k i).val.1 - δ k ≤ l ∧ l < (w k i).val.1 ∧
+          (w k i).val.2 < r ∧ r ≤ (w k i).val.2 + δ k then
           H * F (fun j => rescaledMelonAffineReadout (X j) (w k i)) else 0)
       Filter.atTop (nhds (H * F (fun j =>
         rescaledMelonAffineReadout (X j) ⟨(l, r), hl, hlr.le, hr⟩))) := by

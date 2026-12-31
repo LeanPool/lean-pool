@@ -117,7 +117,7 @@ private theorem rowProfiles_map_eq_of_grid {k : ℕ} (P : ProbabilityMeasure (Ro
     let B : Finset (ℕ × ℝ) := A.image (fun a : (Set.univ : Set ℝ) => (0, (a : ℝ)))
     obtain ⟨d, r, y, i, j, hy, hselect⟩ := exists_ordered_grid_for_lineFiniteEval B
     let e : Fin d × Fin (k + 1) ≃ Fin (d * (k + 1)) := finProdFinEquiv
-    let s : A → Fin d := fun a => i ⟨(0, a.1.1), Finset.mem_image.mpr ⟨a.1, a.2, rfl⟩⟩
+    let s : A → Fin d := fun a => i ⟨(0, a.val.val), Finset.mem_image.mpr ⟨a.val, a.property, rfl⟩⟩
     let R : (Fin (d * (k + 1)) → ℝ) → (A → Fin (k + 1) → ℝ) :=
       fun v a j => v (e (s a, j))
     have hR : Measurable R := .of_eval fun _ => .of_eval fun _ => measurable_pi_apply _
@@ -128,13 +128,13 @@ private theorem rowProfiles_map_eq_of_grid {k : ℕ} (P : ProbabilityMeasure (Ro
     change (P.toMeasure.map ((fun f a => f (e.symm a).2 (y (e.symm a).1)) ∘ T)).map R =
       (P.toMeasure.map (fun f a => f (e.symm a).2 (y (e.symm a).1))).map R at hh
     rw [Measure.map_map hR (hE.comp hT), Measure.map_map hR hE] at hh
-    have hsel (a : A) : y (s a) = a.1.1 := (hselect _).1
-    have hv : Measurable (fun f : C(ℝ, Fin (k + 1) → ℝ) => fun a : A => f a.1.1) :=
+    have hsel (a : A) : y (s a) = a.val.val := (hselect _).1
+    have hv : Measurable (fun f : C(ℝ, Fin (k + 1) → ℝ) => fun a : A => f a.val.val) :=
       .of_eval fun a => ContinuousMap.measurable_eval _
     rw [Measure.map_map hv hb, Measure.map_map (hv.comp hb) hT,
       Measure.map_map hv hb]
-    change P.toMeasure.map (fun f (a : A) j => T f j a.1.1) =
-      P.toMeasure.map (fun f (a : A) j => f j a.1.1)
+    change P.toMeasure.map (fun f (a : A) j => T f j a.val.val) =
+      P.toMeasure.map (fun f (a : A) j => f j a.val.val)
     simpa only [Function.comp_def, R, e, Equiv.symm_apply_apply, hsel,
       b, PathLaws.WholeLine.bundleProfiles] using hh
   -- The measurable inverse recovers the original tuple law.
@@ -190,7 +190,7 @@ theorem airy_rowProfiles_time_symmetries_of_ordered_grid_limits {k : ℕ}
     intro d y hy
     have h := congrArg ProbabilityMeasure.toMeasure (airy_rowProfiles_shifted_grid_law P y hy hgrid
       z)
-    simpa only [ProbabilityMeasure.toMeasure_map, T, ContinuousMap.add_apply,
+    simpa only [ProbabilityMeasure.toMeasure_map, T, add_apply,
       ContinuousMap.comp_apply, ContinuousMap.coe_mk] using h
 
 end PathLaws.DL

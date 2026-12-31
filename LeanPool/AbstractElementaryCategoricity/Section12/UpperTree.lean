@@ -64,7 +64,7 @@ def TopListsDiffer (SD : StableDiagram K) (Z0 Z1 : GeometricSystem K n L) {α : 
 (aec.tex 4690 "The notation in (13) includes the indicated vertex occurrences"). -/
 def topTestList (Z : GeometricSystem K n L) {α β : Type u}
     (x : α → (Z.vertex Finset.univ).carrier)
-    (tf : β → {s : Finset (Fin n) // s ≠ Finset.univ}) (d : ∀ j, (Z.vertex (tf j).1).carrier) :
+    (tf : β → {s : Finset (Fin n) // s ≠ Finset.univ}) (d : ∀ j, (Z.vertex (tf j).val).carrier) :
     α ⊕ β → (Z.vertex Finset.univ).carrier :=
   Sum.elim x (fun j => Z.le (Finset.subset_univ _) (d j))
 
@@ -87,13 +87,13 @@ structure BranchChildren (D : MinimalData K) (SD : StableDiagram K) (Q : Set (Fi
   /-- The proper face used by each distinguishing test. -/
   testFace : β → {s : Finset (Fin n) // s ≠ Finset.univ}
   /-- The test occurrence in the indicated face of a child. -/
-  test : ∀ c j, ((child c).vertex (testFace j).1).carrier
+  test : ∀ c j, ((child c).vertex (testFace j).val).carrier
   /-- The prescribed boundary comparison between the two children. -/
   ident : PrescribedBoundaryIso K (child false) (child true)
   ident_pointed : ident.IsPointed (P false) (P true)
   ident_inc : ∀ (s : Finset (Fin n)) (hs : s ≠ Finset.univ) (x : (C.vertex s).carrier),
     ident.onFace s hs ((inc false).onVertex s x) = (inc true).onVertex s x
-  ident_test : ∀ j, ident.onFace _ (testFace j).2 (test false j) = test true j
+  ident_test : ∀ j, ident.onFace _ (testFace j).property (test false j) = test true j
   opposite : TopListsDiffer SD (child false) (child true)
     (topTestList _ (fun a => (inc false).onVertex Finset.univ (f a)) testFace (test false))
     (topTestList _ (fun a => (inc true).onVertex Finset.univ (f a)) testFace (test true))
@@ -151,8 +151,8 @@ def PlusBoundaryExt {D : MinimalData K} {SD : StableDiagram K} {Q : Set (Finset 
       (∀ c, (b' c).IsPointed (ch.P c) PR') ∧
       (∀ c (s : Finset (Fin n)) (hs : s ≠ Finset.univ) (x : (C.vertex s).carrier),
         (b' c).onFace s hs ((ch.inc c).onVertex s x) = r.onVertex s (b.onFace s hs x)) ∧
-      ∀ j, (b' false).onFace _ (ch.testFace j).2 (ch.test false j) =
-        (b' true).onFace _ (ch.testFace j).2 (ch.test true j)
+      ∀ j, (b' false).onFace _ (ch.testFace j).property (ch.test false j) =
+        (b' true).onFace _ (ch.testFace j).property (ch.test true j)
 
 /-- Unions of chains at the level (aec.tex 4716 "take unions along each branch and in the
 reference chain. The lower-dimensional working scheme has the chain and common-upper-bound

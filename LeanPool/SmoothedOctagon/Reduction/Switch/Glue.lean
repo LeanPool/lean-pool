@@ -86,7 +86,7 @@ theorem switch_isPiecewiseVertex_of_local {u : ℝ → Fin 3 → ℝ} {T : ℝ} 
       rw [Metric.mem_ball, Real.dist_eq, abs_of_pos (by linarith)]
       exact hba)
     rw [Metric.mem_ball, Real.dist_eq, abs_lt] at hamem hbmem
-    exact hδ t t.2 a b ha hab hb (by linarith) (by linarith)
+    exact hδ t t.property a b ha hab hb (by linarith) (by linarith)
   -- induction along the partition of step `ε / 2`
   have hind : ∀ k : ℕ, ∀ x, 0 < x → x ≤ T → x ≤ k * (ε / 2) →
       ∃ n, IsPiecewiseVertex u 0 x n := by

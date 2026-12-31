@@ -36,7 +36,7 @@ theorem ThetaHonestAnalytic.theta_word_spatial_energy_range_bddAbove
     (hsol : AVenhance.IsClassicalSol b κ (fun _ _ => 0) θ₀ θ)
     (w : List (Fin 2)) :
     BddAbove (Set.range fun t : {t : ℝ // t ∈ Set.Icc (0 : ℝ) 1} =>
-      thetaWordSpatialEnergy θ w t.1) := by
+      thetaWordSpatialEnergy θ w t.val) := by
   let u : ℝ → Vec 2 → ℝ := fun t x => classicalWordDerivative w (θ t) x
   have hu : ContDiffOn ℝ (⊤ : ℕ∞) (Function.uncurry u)
       (Set.Ici (0 : ℝ) ×ˢ Set.univ) := by
@@ -53,7 +53,7 @@ theorem ThetaHonestAnalytic.theta_word_spatial_energy_range_bddAbove
     isCompact_Icc.bddAbove_image hcont'
   apply hcompact.mono
   rintro y ⟨t, rfl⟩
-  exact ⟨t.1, t.2, rfl⟩
+  exact ⟨t.val, t.property, rfl⟩
 
 theorem ThetaHonestAnalytic.theta_word_spatial_energy_nonneg
     (θ : ℝ → Vec 2 → ℝ) (w : List (Fin 2)) (t : ℝ) :

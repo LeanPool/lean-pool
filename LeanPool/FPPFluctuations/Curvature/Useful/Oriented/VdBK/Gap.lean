@@ -106,7 +106,7 @@ private theorem oriented_chain_exp_le {c η : ℝ} (hc : 0 < c) (hη : 0 < η) (
       _ = (δ * η * Real.log K) * (n : ℝ) := by ring
       _ ≤ _ := mul_le_mul_of_nonneg_right hbudget (Nat.cast_nonneg n)
   change K ^ J * Real.exp (-(c / 2 * (n : ℝ))) ≤ _
-  rw [← Real.exp_log hKpos, ← Real.exp_nat_mul, ← Real.exp_add, Real.exp_le_exp]
+  rw [← Real.exp_log hKpos, ← Real.exp_natCast_mul, ← Real.exp_add, Real.exp_le_exp]
   linarith only [hJlog]
 
 /-- Exponential cheap-walk bound in the positive-minimum case of Jacquet's (1.21). -/
@@ -178,8 +178,8 @@ private theorem oriented_continuous_pt2 : Continuous (fun q : ℝ × ℝ => pt2 
   exact (WithLp.prod_continuous_toLp 2 ℝ (EuclideanSpace ℝ (Fin 1))).comp
     (continuous_fst.prodMk h')
 
-private theorem oriented_continuous_norm (μ : PtNorm 1) : Continuous (fun x => μ.1 x) :=
-  continuousOn_univ.mp (μ.1.convexOn.continuousOn isOpen_univ)
+private theorem oriented_continuous_norm (μ : PtNorm 1) : Continuous (fun x => μ.val x) :=
+  continuousOn_univ.mp (μ.val.convexOn.continuousOn isOpen_univ)
 
 -- A common denominator scales each rational pair to a lattice point.
 private theorem oriented_le_of_lattice (f g : ℝ → ℝ → ℝ)
@@ -208,9 +208,9 @@ private theorem oriented_le_of_lattice (f g : ℝ → ℝ → ℝ)
   exact h _ _
 
 private theorem oriented_mul_abs_add_le_timeConstant_of_l1Dist {k : ℝ} {μ : PtNorm 1}
-    (h : ∀ z : Vertex 1, k * (l1Dist 0 z : ℝ) ≤ μ.1 (point z)) :
-    ∀ a b : ℝ, k * (|a| + |b|) ≤ μ.1 (pt2 a b) := by
-  refine oriented_le_of_lattice (fun a b => k * (|a| + |b|)) (fun a b => μ.1 (pt2 a b))
+    (h : ∀ z : Vertex 1, k * (l1Dist 0 z : ℝ) ≤ μ.val (point z)) :
+    ∀ a b : ℝ, k * (|a| + |b|) ≤ μ.val (pt2 a b) := by
+  refine oriented_le_of_lattice (fun a b => k * (|a| + |b|)) (fun a b => μ.val (pt2 a b))
     (continuous_const.mul (continuous_fst.abs.add continuous_snd.abs))
     ((oriented_continuous_norm μ).comp oriented_continuous_pt2) ?_ ?_ ?_
   · intro t a b ht
@@ -220,7 +220,7 @@ private theorem oriented_mul_abs_add_le_timeConstant_of_l1Dist {k : ℝ} {μ : P
     rw [oriented_pt2_mul, map_smul_eq_mul, Real.norm_of_nonneg ht.le]
   · intro a b
     let z := vtx a b
-    change k * (|(z.1 : ℝ)| + |(z.2 0 : ℝ)|) ≤ μ.1 (pt2 z.1 (z.2 0))
+    change k * (|(z.1 : ℝ)| + |(z.2 0 : ℝ)|) ≤ μ.val (pt2 z.1 (z.2 0))
     rw [oriented_point_coords, ← FPPLattice.strictCmp_l1Dist_eq]
     exact h z
 
@@ -230,7 +230,7 @@ theorem exists_gap_of_orientedAtom (F : Measure ℝ≥0) [IsProbabilityMeasure F
     (huse : F {minWeight F} < ENNReal.ofReal orientedCriticalProb) :
     ∃ c : ℝ, 0 < c ∧ ∀ (P : Measure (Config 1)) [IsProbabilityMeasure P], IsIIDWeights P F →
       ∀ μ : PtNorm 1, IsTimeConstant P μ → ∀ a b : ℝ,
-        ((minWeight F : ℝ) + c) * (|a| + |b|) ≤ μ.1 (pt2 a b) := by
+        ((minWeight F : ℝ) + c) * (|a| + |b|) ≤ μ.val (pt2 a b) := by
   obtain ⟨δ, D₀, hδ, hD₀, h⟩ := exists_measure_walkCost_le_minWeight_add_le F hmin huse
   refine ⟨δ, hδ, fun P _ hP μ hμ => ?_⟩
   apply oriented_mul_abs_add_le_timeConstant_of_l1Dist

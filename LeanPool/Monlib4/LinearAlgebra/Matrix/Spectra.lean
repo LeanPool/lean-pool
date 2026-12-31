@@ -109,7 +109,7 @@ theorem _root_.Matrix.IsHermitian.spectra_set_eq_spectrum {A : Matrix n n 𝕜}
   ext x
   rw [IsHermitian.spectra_coe]
   simp only [Set.mem_ofPred, Multiset.mem_map, Finset.mem_univ_val, true_and, exists_exists_eq_and]
-  rw [spectrum_toLin', hA.spectrum_eq_image_range]
+  rw [toLin'_apply', spectrum_mulVecLin, hA.spectrum_eq_image_range]
   simp [Set.mem_image, Set.mem_range]
 
 theorem _root_.Matrix.IsHermitian.of_innerAut {A : Matrix n n 𝕜} (hA : A.IsHermitian)

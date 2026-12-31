@@ -295,13 +295,13 @@ lemma zetaM_ne_zero : zetaM m ≠ 0 := Complex.exp_ne_zero _
 /-- `w^m = q τ`: raising the base variable to the `m`-th power recovers the ordinary nome. -/
 lemma wParam_pow_m [NeZero m] (τ : ℍ) : wParam m τ ^ m = q τ := by
   have hm : (m : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (NeZero.ne m)
-  rw [wParam, q_eq, ← Complex.exp_nat_mul]
+  rw [wParam, q_eq, ← Complex.exp_natCast_mul]
   congr 1
   field_simp
 
 /-- `ζ^m = 1`. -/
 lemma zetaM_pow_m [NeZero m] : zetaM m ^ m = 1 := by
-  rw [zetaM, ← Complex.exp_nat_mul]
+  rw [zetaM, ← Complex.exp_natCast_mul]
   have hm : (m : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (NeZero.ne m)
   rw [show (m : ℂ) * (2 * π * Complex.I / m) = 2 * π * Complex.I by field_simp]
   exact Complex.exp_two_pi_mul_I
@@ -310,7 +310,7 @@ lemma zetaM_pow_m [NeZero m] : zetaM m ^ m = 1 := by
 lemma q_Acol_smul [NeZero m] (b : ℤ) (τ : ℍ) :
     q (Acol m b • τ) = zetaM m ^ b * wParam m τ := by
   have hm : (m : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (NeZero.ne m)
-  rw [q_eq, coe_Acol_smul, zetaM, wParam, ← Complex.exp_int_mul, ← Complex.exp_add]
+  rw [q_eq, coe_Acol_smul, zetaM, wParam, ← Complex.exp_intCast_mul, ← Complex.exp_add]
   congr 1
   field_simp
   ring
@@ -319,7 +319,7 @@ lemma q_Acol_smul [NeZero m] (b : ℤ) (τ : ℍ) :
 lemma q_AInf_smul [NeZero m] (τ : ℍ) :
     q (AInf m • τ) = wParam m τ ^ (m ^ 2) := by
   have hm : (m : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (NeZero.ne m)
-  rw [q_eq, coe_AInf_smul, wParam, ← Complex.exp_nat_mul]
+  rw [q_eq, coe_AInf_smul, wParam, ← Complex.exp_natCast_mul]
   congr 1
   push_cast
   field_simp

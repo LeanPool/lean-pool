@@ -21,14 +21,14 @@ import LeanPool.SolaUnique.Paper.Prelim.Qc.QeSubsequence
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 
 /-!
-# Normalized truncations vanish; `ũ` is finite q.e. (`lem:finite#vanishing`)
+# Normalized truncations vanish; `u~` is finite q.e. (`lem:finite#vanishing`)
 
 From the paper's proof: the second clause of `lem:finite` on
-`closure Ω`, taken over from `PLaplace.Paper.lem_finite`. The function `ũ` is the one fixed by the
+`closure Ω`, taken over from `PLaplace.Paper.lem_finite`. The function `u~` is the one fixed by the
 first clause (`lem_finite.consistent`); it is an argument, with its defining property
-`(T_k u)~ = T_k(ũ)` q.e. on `closure Ω` for every `k > 0` as a hypothesis. Under
+`(T_k u)~ = T_k(u~)` q.e. on `closure Ω` for every `k > 0` as a hypothesis. Under
 (eq:linear-growth) with the given `C₁`, `T_k u / k → 0` in `W^{1,p}(Ω)` along real `k → ∞`, for
-every choice of the classes of `T_k u`, and `ũ` is finite q.e. on `closure Ω`.
+every choice of the classes of `T_k u`, and `u~` is finite q.e. on `closure Ω`.
 -/
 
 public section
@@ -89,23 +89,23 @@ private theorem finite_quasiRep_smul {n : ℕ} {p : ℝ} [Fact (1 ≤ p)] {c : �
   · rw [sobolev_value_smul]
     filter_upwards [hf.2.1, Lp.coeFn_smul c w.value] with x hx hy
     rw [hx, hy, Pi.smul_apply, smul_eq_mul]
-  · intro ŵ F hŵ hF
-    have him : (c⁻¹ • ŵ).value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] w.value := by
+  · intro wHat F hwHat hF
+    have him : (c⁻¹ • wHat).value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] w.value := by
       rw [sobolev_value_smul]
-      rw [sobolev_value_smul] at hŵ
-      have hsmul := Lp.coeFn_smul c⁻¹ ŵ.value
+      rw [sobolev_value_smul] at hwHat
+      have hsmul := Lp.coeFn_smul c⁻¹ wHat.value
       simp only [TopologicalSpace.Opens.coe_top, Measure.restrict_univ] at hsmul
-      filter_upwards [ae_restrict_of_ae hsmul, hŵ, Lp.coeFn_smul c w.value] with x h1 h2 h3
+      filter_upwards [ae_restrict_of_ae hsmul, hwHat, Lp.coeFn_smul c w.value] with x h1 h2 h3
       rw [h1, Pi.smul_apply, h2, h3, Pi.smul_apply, smul_eq_mul, smul_eq_mul, ← mul_assoc,
         inv_mul_cancel₀ hc, one_mul]
-    have hrep : IsQuasiContinuousRep p (c⁻¹ • ŵ) (fun x => c⁻¹ * F x) := by
+    have hrep : IsQuasiContinuousRep p (c⁻¹ • wHat) (fun x => c⁻¹ * F x) := by
       refine ⟨qc_smul hF.1 c⁻¹, ?_⟩
       rw [sobolev_value_smul]
-      have hsmul := Lp.coeFn_smul c⁻¹ ŵ.value
+      have hsmul := Lp.coeFn_smul c⁻¹ wHat.value
       simp only [TopologicalSpace.Opens.coe_top, Measure.restrict_univ] at hsmul
       filter_upwards [hsmul, hF.2] with x h1 h2
       rw [h1, h2, Pi.smul_apply, smul_eq_mul]
-    refine isPolar_mono ?_ (hf.2.2 (c⁻¹ • ŵ) _ him hrep)
+    refine isPolar_mono ?_ (hf.2.2 (c⁻¹ • wHat) _ him hrep)
     rintro x ⟨hx, hne⟩
     refine ⟨hx, fun he => hne ?_⟩
     change f x = c⁻¹ * F x at he
@@ -113,7 +113,7 @@ private theorem finite_quasiRep_smul {n : ℕ} {p : ℝ} [Fact (1 ≤ p)] {c : �
     rw [he, ← mul_assoc, mul_inv_cancel₀ hc, one_mul]
 
 /-- `lem:finite#vanishing`: under (eq:linear-growth), `T_k u / k → 0` in
-`W^{1,p}(Ω)` and the consistent representative `ũ` is finite q.e. on `closure Ω`. -/
+`W^{1,p}(Ω)` and the consistent representative `u~` is finite q.e. on `closure Ω`. -/
 theorem lem_finite.vanishing {n : ℕ} (p : ℝ) (hp : 2 < p) (hpn : p < (n : ℝ)) :
     letI : Fact (1 ≤ p) := ⟨le_of_lt (one_lt_two.trans hp)⟩
     ∀ (Ω : TopologicalSpace.Opens (Fin n → ℝ))

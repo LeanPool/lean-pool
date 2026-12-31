@@ -37,7 +37,7 @@ theorem rescale_apply (f : C(ℝ, ℝ)) (x : ℝ) : rescaleBrownianPath lam c f 
 theorem rescale_sub (f g : C(ℝ, ℝ)) :
     rescaleBrownianPath lam c f - rescaleBrownianPath lam c g = rescaleBrownianPath lam c (f - g)
       := by
-  ext x; simp only [ContinuousMap.sub_apply, rescale_apply]; ring
+  ext x; simp only [sub_apply, rescale_apply]; ring
 
 theorem rescale_zero : rescaleBrownianPath lam c 0 = 0 := by
   ext x; simp [rescale_apply]

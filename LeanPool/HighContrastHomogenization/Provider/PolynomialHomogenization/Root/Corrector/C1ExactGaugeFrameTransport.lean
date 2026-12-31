@@ -125,7 +125,7 @@ theorem delayedPhysicalC1_of_exactRootGaugeFrame
         (Matrix.isUnit_iff_isUnit_det _).mp
           (normalizedRoot_posDef_of_posDef hS).isUnit
       let bRef := affineCoefficient q hq
-        (⇑(normalizedCenteredCoeff a abar hS).1)
+        (⇑(normalizedCenteredCoeff a abar hS).val)
       let rStart := (3 : ℝ) ^ (Quenched.triadicCeilingIndex x + L)
         ∃ eRef : Vec d, ∀ r : ℝ, r ∈ Icc rStart R →
           weightedGradNorm bRef {y | vecNormSq y ≤ r ^ 2}
@@ -136,10 +136,10 @@ theorem delayedPhysicalC1_of_exactRootGaugeFrame
                 (fun y ↦ matVecMul q (Du (matVecMul q y)))) →
       ∃ e : Vec d, ∀ r : ℝ,
         r ∈ Icc ((3 : ℝ) ^ (Quenched.triadicCeilingIndex x + L)) R →
-        weightedGradNorm (fun y ↦ a.1 y) (ellipsoid abar r)
+        weightedGradNorm (fun y ↦ a.val y) (ellipsoid abar r)
             (fun y ↦ Du y - (e + gradPhi e a y)) ≤
           ENNReal.ofReal (A * (r / R) ^ eta) *
-            weightedGradNorm (fun y ↦ a.1 y)
+            weightedGradNorm (fun y ↦ a.val y)
               (ellipsoid abar R) Du := by
   dsimp only
   intro _hStartR hGauge
@@ -147,7 +147,7 @@ theorem delayedPhysicalC1_of_exactRootGaugeFrame
   let hq : IsUnit q.det :=
     (Matrix.isUnit_iff_isUnit_det _).mp
       (normalizedRoot_posDef_of_posDef hS).isUnit
-  let b : CoeffField d := ⇑(normalizedCenteredCoeff a abar hS).1
+  let b : CoeffField d := ⇑(normalizedCenteredCoeff a abar hS).val
   let bRef : CoeffField d := affineCoefficient q hq b
   let rStart : ℝ := (3 : ℝ) ^ (Quenched.triadicCeilingIndex x + L)
   obtain ⟨eRef, heRef⟩ := hGauge
@@ -174,7 +174,7 @@ theorem delayedPhysicalC1_of_exactRootGaugeFrame
     exact measurableSet_affinePullback hq (measurableSet_ellipsoid abar t)
   have hcoeff : b =ᵐ[volume]
       fun y ↦ specBound ((symmPart abar)⁻¹) •
-        ((a.1 y : Mat d) - skewPart abar) := by
+        ((a.val y : Mat d) - skewPart abar) := by
     simpa only [b] using normalizedCenteredCoeff_ae a abar hS
   refine ⟨e, ?_⟩
   intro r hr
@@ -210,7 +210,7 @@ theorem delayedPhysicalC1_of_exactRootGaugeFrame
     (fun y ↦ Du y - (e + gradPhi e a y))
     (ae_restrict_of_ae hcoeff)
   exact weightedGradNorm_le_of_normalizedSkewGauge_le_twoFields abar hS
-    (fun y ↦ a.1 y) (ellipsoid abar r) (ellipsoid abar R)
+    (fun y ↦ a.val y) (ellipsoid abar r) (ellipsoid abar R)
       (fun y ↦ Du y - (e + gradPhi e a y))
       Du
       (ENNReal.ofReal (A * (r / R) ^ eta)) (by

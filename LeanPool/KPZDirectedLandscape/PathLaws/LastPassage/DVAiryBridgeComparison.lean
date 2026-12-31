@@ -208,12 +208,12 @@ private theorem splice_budget_totalVariation
   let ν := ν₀.comap (Subtype.val : S → _)
   let grid (h : S) : legalGrids k ℓ := ⟨h.val.1, h.property.1⟩
   have hH : Measurable H := measurable_gridObservation k ℓ t
-  have hgrid : Measurable grid := (measurable_fst.comp measurable_subtype_coe).subtype_mk
+  have hgrid : Measurable grid := (measurable_fst.comp measurable_subtypeVal).subtype_mk
   -- Keep the full wall in the common observation law. Its grid marginal mixes B.
   obtain ⟨hfull, hgridLaw⟩ := parabolicAiry_grid_legal P hstrict hk hℓ t ht
   have hν : ν.map Subtype.val = ν₀ := by
     dsimp only [ν]
-    rw [map_comap_subtype_coe (measurableSet_legalObservations k ℓ t ht hℓ hk)]
+    rw [map_comap_subtypeVal (measurableSet_legalObservations k ℓ t ht hℓ hk)]
     apply Measure.restrict_eq_self_of_ae_mem
     have hS : MeasurableSet S := measurableSet_legalObservations k ℓ t ht hℓ hk
     change ν₀ S = 1 at hfull
@@ -225,9 +225,9 @@ private theorem splice_budget_totalVariation
     inferInstance
   have : IsProbabilityMeasure (ν.map Subtype.val) := by rw [hν]; infer_instance
   let : IsProbabilityMeasure ν :=
-    Measure.isProbabilityMeasure_of_map measurable_subtype_coe.aemeasurable
+    Measure.isProbabilityMeasure_of_map measurable_subtypeVal.aemeasurable
   let κ := spliceKernel t ht hℓ δ hk
-  let η := (gridKernel (k := k) t ht hℓ).comap (Subtype.val : S → _) measurable_subtype_coe
+  let η := (gridKernel (k := k) t ht hℓ).comap (Subtype.val : S → _) measurable_subtypeVal
   have : IsMarkovKernel κ := spliceKernel_markov t ht hℓ δ hk
   have : IsMarkovKernel η := legalGridKernel_markov t ht hℓ hk
   let G (h : S) := Prod.mk h.val ⁻¹' physicalAcceptance t ht hℓ
@@ -267,7 +267,7 @@ private theorem splice_budget_totalVariation
     ext E hE
     rw [Measure.bind_apply hE η.aemeasurable, Measure.bind_apply hE
       (gridKernel (k := k) t ht hℓ).aemeasurable, ← hν,
-      lintegral_map ((gridKernel (k := k) t ht hℓ).measurable_coe hE) measurable_subtype_coe]
+      lintegral_map ((gridKernel (k := k) t ht hℓ).measurable_coe hE) measurable_subtypeVal]
     rfl
   have hA : (η ∘ₘ ν).map (top ∘ glue) = A := by
     rw [hη, Measure.map_map hread (measurable_gridCells k ℓ t)]

@@ -80,13 +80,13 @@ theorem gammaFull_prod_gap {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {f
       _ ≤ max (A * B) (A' * B') * M * d ^ e' :=
         mul_le_mul_of_nonneg_left hge (mul_nonneg ((mul_nonneg hA hB).trans (le_max_left _ _)) hM)
 
-private theorem kappa_pos5 (κ : Kappa) : 0 < κ.1 := κ.2.1
-private theorem kappa_lt5 (κ : Kappa) : κ.1 < 1 / 16 := κ.2.2
+private theorem kappa_pos5 (κ : Kappa) : 0 < κ.val := κ.property.1
+private theorem kappa_lt5 (κ : Kappa) : κ.val < 1 / 16 := κ.property.2
 
 /-- **`cPsiGrad k - cPsiGrad' k`.** -/
 theorem gammaFull_cPsiGrad_sub_lintegral_le (N : ℕ) {ρ ρ' : ℝ × (Fin 3 → ℝ) → ℝ}
     (hρ : IsMollifier ρ) (hρ' : IsMollifier ρ') {κ : Kappa} {κbar θ : ℝ} (hκb0 : 0 ≤ κbar)
-    (hθ : 0 < θ) (hθκ : θ < κ.1 - κbar) {q : ℕ} (hq : 1 ≤ q) :
+    (hθ : 0 < θ) (hθκ : θ < κ.val - κbar) {q : ℕ} (hq : 1 ≤ q) :
     ∃ C₀ : ℝ, 0 ≤ C₀ ∧ ∀ {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω}
       {W : (SpaceTime → ℝ) → Ω → ℝ} {ε ε' : ℝ} {ξ ξ' : Ω → SpaceTime → ℝ}
       {C C' : RenormalisationConstants},
@@ -96,7 +96,7 @@ theorem gammaFull_cPsiGrad_sub_lintegral_le (N : ℕ) {ρ ρ' : ℝ × (Fin 3 �
         ∫⁻ ω, ‖(gammaFullParam N κ C (ξ ω) y x).cPsiGrad k -
             (gammaFullParam N κ C' (ξ' ω) y x).cPsiGrad k‖ₑ ^ q ∂P ≤
           ENNReal.ofReal (C₀ * (max ε ε') ^ θ * parabolicSemigroup.scaleDist y x ^
-            (1 / 2 - κ.1 + κbar)) ^ q := by
+            (1 / 2 - κ.val + κbar)) ^ q := by
   obtain ⟨Cg, hCg, hg⟩ := gammaGrad_sub_gap_lintegral_le N hρ hρ' hκb0 hθ hθκ hq (κ := κ)
   refine ⟨Cg, hCg, ?_⟩
   intro Ω _ P W ε ε' ξ ξ' C C' hW hε hε' hξ hξ' k x y
@@ -106,7 +106,7 @@ theorem gammaFull_cPsiGrad_sub_lintegral_le (N : ℕ) {ρ ρ' : ℝ × (Fin 3 �
 /-- **`cPsiSq - cPsiSq'`.** -/
 theorem gammaFull_cPsiSq_sub_lintegral_le (N : ℕ) {ρ ρ' : ℝ × (Fin 3 → ℝ) → ℝ}
     (hρ : IsMollifier ρ) (hρ' : IsMollifier ρ') {κ : Kappa} {κbar θ : ℝ} (hκb0 : 0 ≤ κbar)
-    (hκb : κbar ≤ κ.1 / 2) (hθ : 0 < θ) (hθκ : θ ≤ κ.1) {q : ℕ} (hq : 1 ≤ q) :
+    (hκb : κbar ≤ κ.val / 2) (hθ : 0 < θ) (hθκ : θ ≤ κ.val) {q : ℕ} (hq : 1 ≤ q) :
     ∃ C₀ : ℝ, 0 ≤ C₀ ∧ ∀ {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω}
       {W : (SpaceTime → ℝ) → Ω → ℝ} {ε ε' : ℝ} {ξ ξ' : Ω → SpaceTime → ℝ}
       {C C' : RenormalisationConstants},
@@ -117,7 +117,7 @@ theorem gammaFull_cPsiSq_sub_lintegral_le (N : ℕ) {ρ ρ' : ℝ × (Fin 3 → 
         ∫⁻ ω, ‖(gammaFullParam N κ C (ξ ω) y x).cPsiSq -
             (gammaFullParam N κ C' (ξ' ω) y x).cPsiSq‖ₑ ^ q ∂P ≤
           ENNReal.ofReal (C₀ * (max ε ε') ^ θ * parabolicSemigroup.scaleDist y x ^
-            (1 - 2 * κ.1 + κbar)) ^ q := by
+            (1 - 2 * κ.val + κbar)) ^ q := by
   obtain ⟨Cs, hCs, hs⟩ := gammaWickSq_sub_gap_lintegral_le N hρ hρ' hκb0 hκb hθ hθκ hq (κ := κ)
   refine ⟨Cs, hCs, ?_⟩
   intro Ω _ P W ε ε' ξ ξ' C C' hW hε hε' hξ hξ' hgr hgr' x y
@@ -128,7 +128,7 @@ theorem gammaFull_cPsiSq_sub_lintegral_le (N : ℕ) {ρ ρ' : ℝ × (Fin 3 → 
 /-- **`cPsi - cPsi'`.** -/
 theorem gammaFull_cPsi_sub_lintegral_le (N : ℕ) {ρ ρ' : ℝ × (Fin 3 → ℝ) → ℝ}
     (hρ : IsMollifier ρ) (hρ' : IsMollifier ρ') {κ : Kappa} {κbar θ : ℝ} (hκb0 : 0 ≤ κbar)
-    (hθ : 0 < θ) (hθκ : θ < κ.1 - κbar) {q : ℕ} (hq : 1 ≤ q) :
+    (hθ : 0 < θ) (hθκ : θ < κ.val - κbar) {q : ℕ} (hq : 1 ≤ q) :
     ∃ C₀ : ℝ, 0 ≤ C₀ ∧ ∀ {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω}
       {W : (SpaceTime → ℝ) → Ω → ℝ} {ε ε' : ℝ} {ξ ξ' : Ω → SpaceTime → ℝ}
       {C C' : RenormalisationConstants},
@@ -138,7 +138,7 @@ theorem gammaFull_cPsi_sub_lintegral_le (N : ℕ) {ρ ρ' : ℝ × (Fin 3 → �
         ∫⁻ ω, ‖(gammaFullParam N κ C (ξ ω) y x).cPsi -
             (gammaFullParam N κ C' (ξ' ω) y x).cPsi‖ₑ ^ q ∂P ≤
           ENNReal.ofReal (C₀ * (max ε ε') ^ θ * parabolicSemigroup.scaleDist y x ^
-            (3 / 2 - κ.1 + κbar)) ^ q := by
+            (3 / 2 - κ.val + κbar)) ^ q := by
   have hk0 := kappa_pos5 κ
   have hk1 := kappa_lt5 κ
   obtain ⟨C1, hC1, h1⟩ := gammaPsiTaylor_sub_gap_lintegral_le N hρ hρ' hκb0 hθ hθκ hq (κ := κ)
@@ -149,7 +149,7 @@ theorem gammaFull_cPsi_sub_lintegral_le (N : ℕ) {ρ ρ' : ℝ × (Fin 3 → �
   set d := parabolicSemigroup.scaleDist y x with hd
   have hd0 : 0 ≤ d := parabolicSemigroup.scaleDist_nonneg y x
   have hMx : 0 ≤ (max ε ε') ^ θ := Real.rpow_nonneg (le_max_of_le_left hε.1.le) _
-  have hdd : d * d ^ (1 / 2 - κ.1 + κbar) = d ^ (3 / 2 - κ.1 + κbar) := by
+  have hdd : d * d ^ (1 / 2 - κ.val + κbar) = d ^ (3 / 2 - κ.val + κbar) := by
     rcases hd0.eq_or_lt with h0 | h0
     · rw [← h0, zero_mul, Real.zero_rpow (by linarith)]
     · rw [← Real.rpow_one_add' hd0 (by linarith)]
@@ -182,20 +182,20 @@ theorem gammaFull_cPsi_sub_lintegral_le (N : ℕ) {ρ ρ' : ℝ × (Fin 3 → �
   have hgk : ∀ k : Fin 3, ∫⁻ ω, ‖CanonicalData.relCoord y x k.succ *
       (gammaGrad N ξ k (spaceTimeProj x) (spaceTimeProj y) ω -
         gammaGrad N ξ' k (spaceTimeProj x) (spaceTimeProj y) ω)‖ₑ ^ q ∂P ≤
-      ENNReal.ofReal (Cg * (max ε ε') ^ θ * d ^ (3 / 2 - κ.1 + κbar)) ^ q := fun k => by
+      ENNReal.ofReal (Cg * (max ε ε') ^ θ * d ^ (3 / 2 - κ.val + κbar)) ^ q := fun k => by
     refine le_ofReal_pow_mono (lintegral_enorm_pow_const_mul_le _ (hg hW hε hε' hξ hξ' k x y)) ?_
     have hr := abs_relCoord_succ_le y x k
-    have hde : 0 ≤ d ^ (1 / 2 - κ.1 + κbar) := Real.rpow_nonneg hd0 _
-    calc |CanonicalData.relCoord y x k.succ| * (Cg * (max ε ε') ^ θ * d ^ (1 / 2 - κ.1 + κbar))
-        ≤ d * (Cg * (max ε ε') ^ θ * d ^ (1 / 2 - κ.1 + κbar)) :=
+    have hde : 0 ≤ d ^ (1 / 2 - κ.val + κbar) := Real.rpow_nonneg hd0 _
+    calc |CanonicalData.relCoord y x k.succ| * (Cg * (max ε ε') ^ θ * d ^ (1 / 2 - κ.val + κbar))
+        ≤ d * (Cg * (max ε ε') ^ θ * d ^ (1 / 2 - κ.val + κbar)) :=
           mul_le_mul_of_nonneg_right hr (mul_nonneg (mul_nonneg hCg hMx) hde)
-      _ = Cg * (max ε ε') ^ θ * (d * d ^ (1 / 2 - κ.1 + κbar)) := by ring
-      _ = Cg * (max ε ε') ^ θ * d ^ (3 / 2 - κ.1 + κbar) := by rw [hdd]
+      _ = Cg * (max ε ε') ^ θ * (d * d ^ (1 / 2 - κ.val + κbar)) := by ring
+      _ = Cg * (max ε ε') ^ θ * d ^ (3 / 2 - κ.val + κbar) := by rw [hdd]
   have hmk : ∀ k : Fin 3, Measurable fun ω => CanonicalData.relCoord y x k.succ *
       (gammaGrad N ξ k (spaceTimeProj x) (spaceTimeProj y) ω -
         gammaGrad N ξ' k (spaceTimeProj x) (spaceTimeProj y) ω) := fun k =>
     (((hreg ξ (Or.inl hξ) k).sub (hreg ξ' (Or.inr hξ') k))).const_mul _
-  have hDnn : 0 ≤ Cg * (max ε ε') ^ θ * d ^ (3 / 2 - κ.1 + κbar) :=
+  have hDnn : 0 ≤ Cg * (max ε ε') ^ θ * d ^ (3 / 2 - κ.val + κbar) :=
     mul_nonneg (mul_nonneg hCg hMx) (Real.rpow_nonneg hd0 _)
   have hS := lintegral_enorm_pow_add_le hq
     (((hmk 0).add (hmk 1)).aestronglyMeasurable) (hmk 2).aestronglyMeasurable
@@ -209,7 +209,7 @@ theorem gammaFull_cPsi_sub_lintegral_le (N : ℕ) {ρ ρ' : ℝ × (Fin 3 → �
     (add_nonneg (add_nonneg hDnn hDnn) hDnn)
   simp_rw [e, eNorm_neg]
   refine le_ofReal_pow_mono hsum ?_
-  generalize d ^ (3 / 2 - κ.1 + κbar) = D
+  generalize d ^ (3 / 2 - κ.val + κbar) = D
   generalize (max ε ε') ^ θ = M
   exact le_of_eq (by ring)
 

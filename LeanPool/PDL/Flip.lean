@@ -196,10 +196,14 @@ lemma LocalRuleApp.flip_flip {lra : LocalRuleApp} :
 lemma Sequent.flip_mem_of_mem_image_flip {B : Finset Sequent} {Y : Sequent} :
     Y ∈ B.image Sequent.flip → Y.flip ∈ B := by aesop (rule_sets := [-default])
 
+lemma LocalRuleApp.flip_eq_flip_X {X : Sequent} {lra : LocalRuleApp} (X_def : X = lra.X) :
+    X.flip = lra.flip.X := by
+  subst X_def; simp [LocalRuleApp.flip, Sequent.flip]
+
 /-- Reflect every rule and branch of a local tableau. -/
 def LocalTableau.flip {X} : LocalTableau X → LocalTableau X.flip
   | (@byLocalRule X lra X_def next) => .byLocalRule lra.flip
-      (by subst X_def; simp [LocalRuleApp.flip, Sequent.flip])
+      (LocalRuleApp.flip_eq_flip_X X_def)
       (fun Y Y_in =>
         @Sequent.flip_flip Y ▸ (next Y.flip (Sequent.flip_mem_of_mem_image_flip Y_in)).flip)
   | (@sim X Xbas) => .sim (basic_flip.mpr Xbas)
@@ -311,7 +315,7 @@ lemma Sequent.flip_eq_flip_iff {X Y : Sequent} : X.flip = Y.flip ↔ X = Y := by
 def LoadedPathRepeat.flip {Hist X} : LoadedPathRepeat Hist X →
     LoadedPathRepeat (List.map Sequent.flip Hist) X.flip
 | ⟨k, hk⟩ => by
-  refine ⟨⟨k.1, ?_⟩, ?_⟩
+  refine ⟨⟨k.val, ?_⟩, ?_⟩
   · simp_all [List.length_map]
   · rcases hk with ⟨same, path_loaded⟩
     constructor
@@ -350,13 +354,13 @@ lemma flprep_flip {Hist} :
 
 /-- Exchange the left and right sides throughout a tableau. -/
 def Tableau.flip {Hist X} : Tableau Hist X → Tableau (Hist.map Sequent.flip) X.flip
-| .loc nflprep nbas lt next =>  .loc (by simp only [flprep_flip]; exact nflprep)
-                                  (by simp only [basic_flip]; exact nbas)
+| .loc nflprep nbas lt next =>  .loc (mt flprep_flip.mp nflprep)
+                                  (mt basic_flip.mp nbas)
                                   lt.flip
                                   (fun Y Y_in =>
                                    @Sequent.flip_flip Y ▸ (next Y.flip (endNodesOf_flip Y_in)).flip)
-| .pdl nflprep bas r next =>  .pdl (by simp only [flprep_flip]; exact nflprep)
-                                (by simp only [basic_flip]; exact bas)
+| .pdl nflprep bas r next =>  .pdl (mt flprep_flip.mp nflprep)
+                                (basic_flip.mpr bas)
                                 r.flip
                                 next.flip
 | .lrep lpr =>  .lrep lpr.flip
@@ -809,7 +813,7 @@ with a repeat at the same position in the history. -/
 lemma tabAt_flip_lrep {Hist X} {tab : Tableau Hist X} (p : PathIn tab) lpr
     (h : (tabAt p).2.2 = .lrep lpr) :
     ∃ lpr' : LoadedPathRepeat (tabAt p.flip).1 (tabAt p.flip).2.1,
-      (tabAt p.flip).2.2 = .lrep lpr' ∧ (lpr'.1 : ℕ) = (lpr.1 : ℕ) := by
+      (tabAt p.flip).2.2 = .lrep lpr' ∧ (lpr'.val : ℕ) = (lpr.val : ℕ) := by
   rw [tabAt_flip p, h]
   refine ⟨lpr.flip, by simp [Tableau.flip], ?_⟩
   rcases lpr with ⟨k, hk⟩

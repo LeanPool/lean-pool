@@ -52,7 +52,7 @@ def cover [StronglyLocallyContractibleSpace G] (hp : HasLocalSections p) :
       (Filter.inter_mem (U.isOpen.mem_nhds hx) (hS.mem_nhds hxS))
     have hi : x ∈ inner (box V) := mem_interior_iff_mem_nhds.mpr hv
     let i : C(baseSet (box V),S) :=
-      ⟨fun y => ⟨y,(e y.property).2⟩, continuous_subtype_val.subtype_mk _⟩
+      ⟨fun y => ⟨y,(e y.property).2⟩, continuous_subtypeVal.subtype_mk _⟩
     let L : LocalSection p (box V) := ⟨hc,s.comp i,fun y => hs (i y)⟩
     exact ⟨⟨box V,⟨x,hi⟩,⟨L⟩⟩,hi,
       fun _ h => (e (interior_subset (s := V) h)).1,
@@ -72,7 +72,7 @@ def delta (L : LocalSection p U) {Y : Type} [TopologicalSpace Y]
     exact (((L.s.comp f).continuous.inv).mul g.continuous).subtype_mk _
 
 def coord (L : LocalSection p U) : C(piece (q p) U,p.ker) :=
-  L.delta (restrict (q p) U) ⟨_,continuous_subtype_val⟩ (fun _ => rfl)
+  L.delta (restrict (q p) U) ⟨_,continuous_subtypeVal⟩ (fun _ => rfl)
 
 def trivialize (L : LocalSection p U) : C(baseSet U × p.ker,piece (q p) U) where
   toFun z := ⟨L.s z.1 * z.2.val, by
@@ -82,7 +82,7 @@ def trivialize (L : LocalSection p U) : C(baseSet U × p.ker,piece (q p) U) wher
     exact z.1.property⟩
   continuous_toFun := by
     exact ((L.s.continuous.comp continuous_fst).mul
-      (continuous_subtype_val.comp continuous_snd)).subtype_mk _
+      (continuous_subtypeVal.comp continuous_snd)).subtype_mk _
 
 theorem trivialize_coord (L : LocalSection p U) :
     L.trivialize.comp ((restrict (q p) U).prodMk L.coord) = .id _ :=

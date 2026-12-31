@@ -60,7 +60,7 @@ theorem isPoissonPointProcess_copyEnv {Ω : Type*} [MeasurableSpace Ω] {P : Mea
 theorem ofReal_le_cycTreg (ν : Measure (RingSpace d β)) : ENNReal.ofReal β ≤ cycTreg ν := by
   have hβ : 0 < β := Fact.out
   refine le_iInf fun k => ENNReal.ofReal_le_ofReal ?_
-  have : (1 : ℝ) ≤ k.1 := by exact_mod_cast k.2.1
+  have : (1 : ℝ) ≤ k.val := by exact_mod_cast k.property.1
   nlinarith
 
 omit [Fact (0 < β)] in

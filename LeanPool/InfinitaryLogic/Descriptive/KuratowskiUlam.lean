@@ -79,7 +79,7 @@ private theorem residual_isNowhereDense_section [SecondCountableTopology Y]
   -- The residual set: intersection of the D V over the basis
   have hres : (⋂ V ∈ B, D V) ∈ residual X := by
     refine (countable_bInter_mem hB_count).mpr fun V hV => ?_
-    have hVne : V.Nonempty := nonempty_iff_ne_empty.mpr fun h => hB_ne (h ▸ hV)
+    have hVne : V.Nonempty := Set.ne_empty_iff_nonempty.mp fun h => hB_ne (h ▸ hV)
     exact residual_of_dense_open (hD_open V (hB.isOpen hV)) (hD_dense V (hB.isOpen hV) hVne)
   refine Filter.mem_of_superset hres fun x hx => ?_
   -- On that set, the section of C is closed with dense complement, hence nowhere dense

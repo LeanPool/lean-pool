@@ -39,7 +39,7 @@ theorem stressSpace_eq_bot_of_subsingleton {B : Set (Sym2 E)} (hB : B.Subsinglet
   rcases isEmpty_or_nonempty B with hB0 | ⟨⟨e, he⟩⟩
   · exact linearIndependent_empty_type
   · have : Unique B := ⟨⟨⟨e, he⟩⟩, fun b => Subsingleton.elim _ _⟩
-    exact linearIndependent_unique_iff.2 (hrow _ (default : B).2)
+    exact linearIndependent_unique_iff.2 (hrow _ (default : B).property)
 
 namespace PolytopeSet
 
@@ -109,7 +109,7 @@ theorem stressSpace_twoSkeleton_of_finrank_le_three (hX : PolytopeSet X)
     have hne := (isEdge_iff_isFaceOf_segment.1 hxy).1
     intro h0
     have := congrArg (fun f => f x) h0
-    simp only [barRow_mk, Finsupp.add_apply, Finsupp.coe_zero, Pi.zero_apply,
+    simp only [barRow_mk, add_apply, FunLike.coe_zero, Pi.zero_apply,
       Finsupp.single_eq_same, Finsupp.single_eq_of_ne hne, add_zero] at this
     exact hne (sub_eq_zero.1 this)
   · exact stressSpace_twoSkeleton_of_finrank_eq_two hX h a

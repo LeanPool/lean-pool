@@ -86,7 +86,7 @@ theorem polyEval_polyTranslate (x y : ParabolicSpace) (τ : PolyIndex N → ℝ)
   rw [this]
 
 theorem polyEval_single (x : ParabolicSpace) (k : PolyIndex N) (z : ParabolicSpace) :
-    polyEval x (Pi.single k 1) z = evalParabolic (MvPolynomial.monomial k.1 1) (z - x) := by
+    polyEval x (Pi.single k 1) z = evalParabolic (MvPolynomial.monomial k.val 1) (z - x) := by
   simp [polyEval, evalParabolic, toPoly_single]
 
 end RegularityStructures

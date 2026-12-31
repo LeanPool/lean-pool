@@ -64,7 +64,7 @@ abbrev FrameIdx (n : ℕ) := Fin n ⊕ {pq : Fin n × Fin n // pq.1 ≤ pq.2}
 /-- The frame `{∂ᵢu} ∪ {∂ₚ∂_q u}_{p ≤ q}` of a map `u`. -/
 def frame (u : (Fin n → ℝ) → (Fin N → ℝ)) : FrameIdx n → (Fin n → ℝ) → (Fin N → ℝ)
   | Sum.inl i => pderiv i u
-  | Sum.inr pq => pderiv pq.1.1 (pderiv pq.1.2 u)
+  | Sum.inr pq => pderiv pq.val.1 (pderiv pq.val.2 u)
 
 /-- A map is *free* if its frame is linearly independent at every point. -/
 def IsFree (u : (Fin n → ℝ) → (Fin N → ℝ)) : Prop := IsPointwiseLinIndep (frame u)
@@ -72,7 +72,7 @@ def IsFree (u : (Fin n → ℝ) → (Fin N → ℝ)) : Prop := IsPointwiseLinInd
 lemma frame_smoothPeriodic {u : (Fin n → ℝ) → (Fin N → ℝ)} (hu : SmoothPeriodic u) :
     ∀ k, SmoothPeriodic (frame u k)
   | Sum.inl i => hu.pderiv i
-  | Sum.inr pq => (hu.pderiv pq.1.2).pderiv pq.1.1
+  | Sum.inr pq => (hu.pderiv pq.val.2).pderiv pq.val.1
 
 /-- The second-derivative part of the dual frame, extended by `0` to pairs `p > q`. -/
 def dualB (u : (Fin n → ℝ) → (Fin N → ℝ)) (p q : Fin n) : (Fin n → ℝ) → (Fin N → ℝ) :=

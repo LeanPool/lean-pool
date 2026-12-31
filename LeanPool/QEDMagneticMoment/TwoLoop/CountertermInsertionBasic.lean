@@ -127,14 +127,14 @@ def zeroFlavoring (κ : Fin N → Wick.VertexKind) : Flavoring κ :=
 
 theorem preserves_zeroFlavoring {nf : ℕ} (C : Contraction nf nA κ) :
     Preserves C (zeroFlavoring κ) := fun a => by
-  rcases C.1.1 a with _ | _ <;> rcases a with _ | _ <;> rfl
+  rcases C.val.1 a with _ | _ <;> rcases a with _ | _ <;> rfl
 
 open scoped Classical in
 /-- **No closed fermion loop**: if every fermion field lies on the cycle of `σ` through the
 external field, only the all-electron flavoring is preserved and its weight is `1`, so the
 regulated amplitude (T₈) is the amplitude (T₇) of that flavoring. -/
 theorem regulatedAmplitude₂_eq_zeroFlavoring (P : Params) {C : Contraction 1 nA κ}
-    (hC : ∀ x, Equiv.Perm.SameCycle C.1.1 x (.inl 0)) (pIn : Fin 1 → Fin 4 → ℝ)
+    (hC : ∀ x, Equiv.Perm.SameCycle C.val.1 x (.inl 0)) (pIn : Fin 1 → Fin 4 → ℝ)
     (kIn : Fin nA → Fin 4 → ℝ) (k : Line C → Fin 4 → ℝ) (αOut βIn : Fin 1 → Fin 4)
     (μ : Fin nA → Fin 4) :
     regulatedAmplitude₂ P C pIn kIn k αOut βIn μ =
@@ -155,8 +155,8 @@ theorem regulatedAmplitude₂_eq_zeroFlavoring (P : Params) {C : Contraction 1 n
 
 /-- A cycle condition checkable by `decide`: every fermion field reaches the external field. -/
 theorem sameCycle_of_pow {C : Contraction 1 nA κ} {n : ℕ}
-    (h : ∀ x, ∃ i : Fin n, (C.1.1 ^ (i : ℕ)) x = .inl 0) (x : Fin 1 ⊕ Wick.FermionVertex κ) :
-    Equiv.Perm.SameCycle C.1.1 x (.inl 0) := by
+    (h : ∀ x, ∃ i : Fin n, (C.val.1 ^ (i : ℕ)) x = .inl 0) (x : Fin 1 ⊕ Wick.FermionVertex κ) :
+    Equiv.Perm.SameCycle C.val.1 x (.inl 0) := by
   obtain ⟨i, hi⟩ := h x
   exact ⟨(i : ℕ), by rw [zpow_natCast]; exact hi⟩
 
@@ -211,9 +211,10 @@ photon. -/
 theorem externalMomentum_one_one {C : Contraction 1 1 κ} (pOut pIn kIn : Fin 1 → Fin 4 → ℝ)
     (v : Fin N) :
     externalMomentum C pOut pIn kIn v =
-      (if ∃ t : Wick.FermionVertex κ, t.1 = v ∧ C.1.1 (.inr t) = .inl 0 then pIn 0 else 0) +
-        (if ∃ a : Wick.PhotonSlot κ, a.1 = v ∧ C.1.2 (.inl 0) = .inr a then kIn 0 else 0) -
-        (if ∃ t : Wick.FermionVertex κ, t.1 = v ∧ C.1.1 (.inl 0) = .inr t then pOut 0 else 0) := by
+      (if ∃ t : Wick.FermionVertex κ, t.val = v ∧ C.val.1 (.inr t) = .inl 0 then pIn 0 else 0) +
+        (if ∃ a : Wick.PhotonSlot κ, a.1 = v ∧ C.val.2 (.inl 0) = .inr a then kIn 0 else 0) -
+        (if ∃ t : Wick.FermionVertex κ, t.val = v ∧ C.val.1 (.inl 0) =
+            .inr t then pOut 0 else 0) := by
   unfold externalMomentum
   simp only [Fin.sum_univ_one]
 

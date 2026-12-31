@@ -95,7 +95,7 @@ theorem skewFluxDualNorm_eq_zero {b : CoeffField d} {V : Set (Vec d)}
       rw [hint]; exact integrableOn_zero
     simp only [skewFluxPairing, ite_eq_left hI, hint]
     simp
-  refine le_antisymm (iSup_le fun φ => (hzero φ.1).le) zero_le
+  refine le_antisymm (iSup_le fun φ => (hzero φ.val).le) zero_le
 
 /-- The whole space has infinite Lebesgue measure in positive dimension. -/
 theorem volume_univ_eq_top (hd : 0 < d) :

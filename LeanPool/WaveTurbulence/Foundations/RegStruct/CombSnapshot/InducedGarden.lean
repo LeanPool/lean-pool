@@ -28,14 +28,14 @@ theorem RootedSubforest.mem_leafSet_iff (E : RootedSubforest G.tree v) (ℓ : GL
   constructor
   · intro h
     obtain ⟨ℓ', _, he⟩ := Finset.mem_image.mp h
-    refine ⟨ℓ'.1.1, ?_⟩
+    refine ⟨ℓ'.val.1, ?_⟩
     rw [← he]
     exact ⟨rfl, List.prefix_append _ _⟩
   · rintro ⟨i, hj, q, hq⟩
     have hl : q ∈ (E.shape i).leaves := by
       apply (subtree_leaves_iff (E.subtree_eq i) q).mpr
       rw [hq, hj]
-      exact ℓ.2
+      exact ℓ.property
     refine Finset.mem_image.mpr ⟨⟨(i, q), hl⟩, Finset.mem_univ _, ?_⟩
     apply Subtype.ext
     exact Prod.ext hj hq

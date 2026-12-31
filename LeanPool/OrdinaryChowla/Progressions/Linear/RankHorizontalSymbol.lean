@@ -57,7 +57,7 @@ theorem bracket_coefficient_mem_rank_two (w : σ → ℕ)
   rw [sum_lie_sum (coefficients p.val).support (coefficients q.val).support
     (fun β => monomial (R := ℚ) β (coefficients p.val β))
     (fun γ => monomial (R := ℚ) γ (coefficients q.val γ))]
-  simp only [map_sum, Finsupp.finsetSum_apply]
+  simp only [map_sum, sum_apply]
   apply Submodule.sum_mem
   intro β _
   apply Submodule.sum_mem
@@ -120,7 +120,7 @@ theorem higherHorizontalCoefficient_translate (w : σ → ℕ) (hw : ∀ i, 0 < 
     ((F.associatedDegree.mem_adaptedSubmodule w _).mp p.property) α
   have hrank := F.lex_antitone (i := 2) (j := 0)
     (Or.inl (Nat.lt_succ_self (Finsupp.weight w α))) hnext
-  simpa only [rankLayerCoefficient_coe, map_sub, Finsupp.sub_apply] using hrank
+  simpa only [rankLayerCoefficient_coe, map_sub, sub_apply] using hrank
 
 end Erdos3.DegreeRankLieFiltration
 

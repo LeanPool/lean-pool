@@ -151,8 +151,9 @@ theorem continuous_mvPolynomialMap (G : Fin n → MvPolynomial (Fin n) ℂ) :
 /-- Substitution of a polynomial map into a polynomial. -/
 theorem eval_bind₁_mvPolynomialMap (G : Fin n → MvPolynomial (Fin n) ℂ)
     (P : MvPolynomial (Fin n) ℂ) (z : Fin n → ℂ) :
-    MvPolynomial.eval z (MvPolynomial.bind₁ G P) = MvPolynomial.eval (mvPolynomialMap G z) P := by
-  simp only [MvPolynomial.eval, MvPolynomial.eval₂Hom_bind₁]
+    MvPolynomial.eval z (MvPolynomial.aeval G P) = MvPolynomial.eval (mvPolynomialMap G z) P := by
+  simp only [MvPolynomial.eval, MvPolynomial.map_aeval, MvPolynomial.algebraMap_eq,
+    MvPolynomial.eval₂Hom_comp_C]
   rfl
 
 /-- **Transport of Runge domains.** If `U` is a Runge domain, `Φ` is holomorphic on `U` with
@@ -166,7 +167,7 @@ theorem IsRungeDomain.transport {U U' : Set (Fin n → ℂ)} (hU : IsRungeDomain
   have hfΦ : AnalyticOnNhd ℂ (f ∘ Φ) U := hf.comp hΦ hΦU
   have hK' : IsCompact (mvPolynomialMap G '' K) := hK.image (continuous_mvPolynomialMap G)
   obtain ⟨P, hP⟩ := hU (f ∘ Φ) hfΦ _ hK' (image_subset_iff.mpr fun z hz => hGU (hKU hz)) ε hε
-  refine ⟨MvPolynomial.bind₁ G P, fun z hz => ?_⟩
+  refine ⟨MvPolynomial.aeval G P, fun z hz => ?_⟩
   have := hP (mvPolynomialMap G z) (mem_image_of_mem _ hz)
   rw [eval_bind₁_mvPolynomialMap]
   simpa [comp_apply, hinv z (hKU hz)] using this

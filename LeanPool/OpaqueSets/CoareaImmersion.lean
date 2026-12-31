@@ -94,8 +94,9 @@ theorem area_injective_C1_immersion {k n : ℕ} (f : Space k → Space n)
   let w (x : Space k) : ℝ≥0∞ := J x
   let μ := (hmeasure k (d := n)).comap f
   let ν := (volume : Measure (Space k)).withDensity w
-  have hj : Continuous J := (continuous_normDet_euclidean.comp
-    (hf.continuous_fderiv one_ne_zero)).subtype_mk _
+  have hj : Continuous J :=
+    NNReal.isEmbedding_coe.continuous_iff.mpr
+      (continuous_normDet_euclidean.comp (hf.continuous_fderiv one_ne_zero))
   have hjpos (x) : 0 < J x := by
     change 0 < (A x).toLinearMap.normDet
     exact lt_of_le_of_ne (A x).toLinearMap.normDet_nonneg

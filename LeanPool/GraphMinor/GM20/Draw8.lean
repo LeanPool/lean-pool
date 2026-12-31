@@ -113,6 +113,33 @@ private theorem isLine_or_isOArc_of_joined_pieces
     · exact Or.inl (hmeet w hw hw').1
     · exact Or.inr (htop w hw hw')
 
+open scoped Classical in
+private theorem exists_perm_aux (H : Hypergraph α' β') (m : ℕ) (Eq : ↑H.edgeSet ≃ Fin m)
+    (e : Fin m → β') (s t : Fin m → α') (hst : ∀ (j : Fin m), H.ends (e j) = {s j, t j}) (a b c : ℕ)
+    (A : Fin (2 * m) → Set (SurfaceModel a b c)) (ν : α' → SurfaceModel a b c)
+    (q : Fin m → Set (SurfaceModel a b c)) (p₀ : Fin m → Fin (2 * m)) (p₁ : Fin m → Fin (2 * m))
+    (hBline : ∀ (j : Fin m), s j ≠ t j → IsLineWithEnds (A (p₀ j) ∪ q j ∪ A (p₁ j)) (ν (s j)) (ν (t
+      j))) (hE : ∀ (b : β') (hb : b ∈ H.edgeSet), e (Eq ⟨b, hb⟩) = b) :
+    let B : Fin m → Set (SurfaceModel a b c) := fun j ↦ A (p₀ j) ∪ q j ∪ A (p₁ j)
+    ∀ e ∈ H.edgeSet, ∀ (u v : α'), H.Inc e u → H.Inc e v → u ≠ v → IsLineWithEnds ((fun b_1 ↦ if hb
+      : b_1 ∈ H.edgeSet then B (Eq ⟨b_1, hb⟩) else ∅) e) (ν u) (ν v) := by
+  classical
+  intro B b hb u v hu hv' huv
+  simp only [dite_eq_left hb]
+  have h₁ := hst (Eq ⟨b, hb⟩)
+  rw [hE] at h₁
+  have hu' : u ∈ H.ends b := hu
+  have hv'' : v ∈ H.ends b := hv'
+  rw [h₁] at hu' hv''
+  rcases hu' with rfl | rfl
+  · rcases hv'' with rfl | rfl
+    · exact absurd rfl huv
+    · exact hBline _ huv
+  · rcases hv'' with rfl | rfl
+    · have h₂ := hBline _ huv.symm
+      exact GM11.IsLineWithEnds.symm h₂
+    · exact absurd rfl huv
+
 /-- A finite graph has a list of half-edges such that any set of curves that reorders the list as
 needed gives a drawing of the graph. -/
 theorem exists_perm (H : Hypergraph α' β') (hH : H.IsGraph) :
@@ -123,8 +150,8 @@ theorem exists_perm (H : Hypergraph α' β') (hH : H.IsGraph) :
   classical
   have hEf : Finite H.edgeSet := H.edgeSet_finite.to_subtype
   obtain ⟨m, ⟨Eq⟩⟩ := Finite.exists_equiv_fin H.edgeSet
-  let e : Fin m → β' := fun j ↦ (Eq.symm j).1
-  have hem : ∀ j, e j ∈ H.edgeSet := fun j ↦ (Eq.symm j).2
+  let e : Fin m → β' := fun j ↦ (Eq.symm j).val
+  have hem : ∀ j, e j ∈ H.edgeSet := fun j ↦ (Eq.symm j).property
   choose s t hst using fun j ↦ exists_ends H hH (hem j)
   have hsm : ∀ j, s j ∈ H.ends (e j) := fun j ↦ by rw [hst]; exact Or.inl rfl
   have htm : ∀ j, t j ∈ H.ends (e j) := fun j ↦ by rw [hst]; exact Or.inr rfl
@@ -268,21 +295,7 @@ theorem exists_perm (H : Hypergraph α' β') (hH : H.IsGraph) :
     have h₂ := congrArg Prod.snd h₁
     simp only at h₂
     exact hidx hu hv' (by exact_mod_cast h₂)
-  · intro b hb u v hu hv' huv
-    simp only [dite_eq_left hb]
-    have h₁ := hst (Eq ⟨b, hb⟩)
-    rw [hE] at h₁
-    have hu' : u ∈ H.ends b := hu
-    have hv'' : v ∈ H.ends b := hv'
-    rw [h₁] at hu' hv''
-    rcases hu' with rfl | rfl
-    · rcases hv'' with rfl | rfl
-      · exact absurd rfl huv
-      · exact hBline _ huv
-    · rcases hv'' with rfl | rfl
-      · have h₂ := hBline _ huv.symm
-        exact GM11.IsLineWithEnds.symm h₂
-      · exact absurd rfl huv
+  · exact exists_perm_aux H m Eq e s t hst a b c A ν q p₀ p₁ hBline hE
   · intro b hb v hv'
     simp only [dite_eq_left hb]
     have h₁ := hsm (Eq ⟨b, hb⟩)

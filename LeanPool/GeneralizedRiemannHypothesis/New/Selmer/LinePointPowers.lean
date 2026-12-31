@@ -5,7 +5,8 @@ Authors: Levent Alpöge, Luke Sernau, Anthropic contributors
 -/
 module
 
-public import Mathlib.NumberTheory.Basic
+public import Mathlib.Algebra.Ring.GeomSum
+public import Mathlib.RingTheory.Ideal.Span
 public import LeanPool.GeneralizedRiemannHypothesis.New.Selmer.Corepresentable
 
 -- Adapted for Lean Pool from lsernau/grh-lean, compact edition (72fead1).
@@ -47,11 +48,11 @@ lemma card_le_torsion_of_isotropic {O G n} [CommRing O] [Group G] [Fintype n] {I
   have C w {b} v : ∀ t k, x w b (t • ρ k • y τ) = x w (c τ) (χ (c k) • t • ρ (c k)⁻¹ • y (c b))
     := (p.mul s₂).unit.mulRight.forall_congr_right.1 fun r k ↦ by
     have F {b} v t := congr($(hq w b v (r * s * t)) -
-      $(hq w _ (mul_mem v (hN.1 _ hτ k)) (r * s * t)))
+      $(hq w _ (mul_mem v (hN.conj_mem _ hτ k)) (r * s * t)))
     linear_combination (norm := simp (maxDischargeDepth := 6) [cj, hW, ↓hU, hy, hz, v, hH, hγ, J,
-      hτ, mul_mem, hN.1, by simpa using hW w 1, mul_smul, sub_eq_add_neg, add_smul,
+      hτ, mul_mem, hN.conj_mem, by simpa using hW w 1, mul_smul, sub_eq_add_neg, add_smul,
       ↓smul_comm (ρ _), ↓smul_add])
-      F (mul_mem v (hN.1 b v γ)) 1 - F v (s + 1) + F H.one_mem s
+      F (mul_mem v (hN.conj_mem b v γ)) 1 - F v (s + 1) + F H.one_mem s
     abel
   have V {f} h := functions_ext _ f 0 fun j m ↦ by
     simpa [Algebra.smul_def, mul_assoc] using closure_induction (p := fun A _ ↦ f (A • y τ) = 0)

@@ -309,12 +309,12 @@ theorem reverseCellAverage_adjoint_basis_on_aperture {d : ℕ} {h : ℝ}
   rw [integral_fintype_prod_volume_eq_prod]
   have oneCoord (i : Fin d) :
       (∫ p, (bounds i).indicator (χ i) p) =
-        fourier (k i) ((h * x.ofLp i : ℝ) : UnitAddCircle) *
+        AddCircle.fourier (k i) ((h * x.ofLp i : ℝ) : UnitAddCircle) *
           ((h : ℂ) * Real.sinc (Real.pi * h * x.ofLp i)) := by
     rw [integral_indicator (by exact measurableSet_Ico : MeasurableSet (bounds i))]
     change (∫ p in Ico ((k i : ℝ) * h - h / 2) ((k i : ℝ) * h + h / 2),
       Complex.exp (↑((2 * Real.pi * x.ofLp i) * p) * Complex.I)) = _
-    rw [shiftedCellExp hh, fourier_coe_apply]
+    rw [shiftedCellExp hh, AddCircle.fourier_coe_apply]
     have angle : (2 * Real.pi * x.ofLp i) * (h / 2) = Real.pi * h * x.ofLp i := by ring
     rw [angle, Complex.ofReal_mul]
     congr 2
@@ -337,7 +337,7 @@ theorem reverseCellAverage_adjoint_basis_on_aperture {d : ℕ} {h : ℝ}
     _ = ((cellScale h d : ℂ) * (h : ℂ)^d) *
           UnitAddTorus.mFourier k (fun i => ((h * x.ofLp i : ℝ) : UnitAddCircle)) *
           ∏ i, (Real.sinc (Real.pi * h * x.ofLp i) : ℂ) := by
-      change _ = _ * (∏ i, fourier (k i) ((h * x.ofLp i : ℝ) : UnitAddCircle)) * _
+      change _ = _ * (∏ i, AddCircle.fourier (k i) ((h * x.ofLp i : ℝ) : UnitAddCircle)) * _
       ring
     _ = _ := by rw [scale]
 
@@ -356,7 +356,7 @@ private theorem unitQuotient_preserves (d : ℕ) :
   have hm : Measurable (@unitQuotient d) :=
     .of_eval (fun i => AddCircle.measurable_mk'.comp (measurable_pi_apply i))
   have he := (UnitAddTorus.measurePreserving_equivPiIoc a).symm
-  have hv := measurePreserving_subtype_coe (μa := (volume : Measure (Fin d → ℝ)))
+  have hv := measurePreserving_subtypeVal (μa := (volume : Measure (Fin d → ℝ)))
     (unitSpatialCube_measurable d)
   refine ⟨hm, ?_⟩
   rw [← hv.map_eq, Measure.map_map hm hv.measurable]
@@ -624,7 +624,7 @@ private theorem centralRepresentative_preserves {d : ℕ} {h : ℝ} (hh : 0 < h)
     normalizationMass h d • volume.restrict (centralSpatialCell hh)
   have hq := quotientAtPhysical_preserves (d := d) hh
   have hmeas : Measurable (centralRepresentative (d := d) hh) :=
-    (scaledCoords hh).symm.measurable.comp (measurable_subtype_coe.comp
+    (scaledCoords hh).symm.measurable.comp (measurable_subtypeVal.comp
       (UnitAddTorus.measurableEquivPiIoc (fun _ : Fin d => -(1 / 2 : ℝ))).measurable)
   refine ⟨hmeas, ?_⟩
   change Measure.map (centralRepresentative hh) volume = m

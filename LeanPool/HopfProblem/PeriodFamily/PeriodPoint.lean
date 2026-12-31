@@ -195,10 +195,18 @@ private def PeriodDomain.realEquiv (p : PeriodDomain) : (Fin 4 → ℝ) ≃ₗ[�
 
 private theorem PeriodDomain.realEquiv_apply (p : PeriodDomain) (v : Fin 4 → ℝ) :
     p.realEquiv v = p.val.realMatrix *ᵥ v := by
-  simp [realEquiv, Matrix.toLin_eq_toLin', Matrix.toLin'_apply]
+  simp [realEquiv, Matrix.toLin_eq_toLin']
 
 private def PeriodDomain.basis (p : PeriodDomain) : Module.Basis (Fin 4) ℝ ComplexPlane₂ :=
   (Pi.basisFun ℝ (Fin 4)).map (p.realEquiv.trans complexCoordinates)
+
+private theorem complexCoordinates_zero (x : Fin 4 → ℝ) :
+    complexCoordinates x 0 = ⟨x 0, x 1⟩ := by
+  rfl
+
+private theorem complexCoordinates_one (x : Fin 4 → ℝ) :
+    complexCoordinates x 1 = ⟨x 2, x 3⟩ := by
+  rfl
 
 private theorem PeriodDomain.basis_apply (p : PeriodDomain) (j : Fin 4) :
     p.basis j = fun i => p.val.matrix i j := by
@@ -206,7 +214,8 @@ private theorem PeriodDomain.basis_apply (p : PeriodDomain) (j : Fin 4) :
     Pi.basisFun_apply, Matrix.mulVec_single_one]
   ext i : 1
   fin_cases i <;> fin_cases j <;> apply Complex.ext <;>
-    simp [complexCoordinates, PeriodPoint.realMatrix, PeriodPoint.matrix]
+    simp [PeriodPoint.realMatrix, PeriodPoint.matrix, complexCoordinates_zero,
+      complexCoordinates_one]
 
 private def PeriodDomain.lattice (p : PeriodDomain) : Submodule ℤ ComplexPlane₂ :=
   Submodule.span ℤ (Set.range (fun j i => p.val.matrix i j))
@@ -400,10 +409,10 @@ private def PeriodDomain.R₂Equiv (p : PeriodDomain) : ComplexPlane₂ ≃L[ℂ
           exact div_ne_zero one_ne_zero (p.val.τ_ne_zero p.property.1)))).toContinuousLinearEquiv
 
 private theorem PeriodDomain.R₁Equiv_apply (p : PeriodDomain) (z : ComplexPlane₂) :
-    p.R₁Equiv z = p.val.R₁ *ᵥ z := by simp [R₁Equiv, Matrix.toLin_eq_toLin', Matrix.toLin'_apply]
+    p.R₁Equiv z = p.val.R₁ *ᵥ z := by simp [R₁Equiv, Matrix.toLin_eq_toLin']
 
 private theorem PeriodDomain.R₂Equiv_apply (p : PeriodDomain) (z : ComplexPlane₂) :
-    p.R₂Equiv z = p.val.R₂ *ᵥ z := by simp [R₂Equiv, Matrix.toLin_eq_toLin', Matrix.toLin'_apply]
+    p.R₂Equiv z = p.val.R₂ *ᵥ z := by simp [R₂Equiv, Matrix.toLin_eq_toLin']
 
 private theorem PeriodDomain.R₁Equiv_map_lattice (p : PeriodDomain) :
     p.lattice.map (p.R₁Equiv.toLinearEquiv.restrictScalars ℤ).toLinearMap = p.step₁.lattice := by
@@ -495,8 +504,7 @@ private theorem HolomorphicPeriodMap.periodEquiv_symm_apply {V B : Type*} [Norme
     [NormedSpace ℂ V] [TopologicalSpace B] [ChartedSpace V B] (P : HolomorphicPeriodMap V B)
     (b : B) (z : ComplexPlane₂) :
     (P.periodEquiv b).symm z = (P.point b).val.realMatrix⁻¹ *ᵥ complexCoordinates.symm z := by
-  simp [periodEquiv, PeriodDomain.realEquiv, Matrix.toLinearEquiv, Matrix.toLin_eq_toLin',
-    Matrix.toLin'_apply]
+  simp [periodEquiv, PeriodDomain.realEquiv, Matrix.toLinearEquiv, Matrix.toLin_eq_toLin']
 
 private theorem HolomorphicPeriodMap.continuous_realMatrix {V B : Type*} [NormedAddCommGroup V]
     [NormedSpace ℂ V] [TopologicalSpace B] [ChartedSpace V B] (P : HolomorphicPeriodMap V B) :

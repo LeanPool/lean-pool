@@ -3902,43 +3902,44 @@ abbrev Pt (κ : ℝ) := {p : ℝ × ℝ // p ∈ plane κ}
 abbrev Ln (κ : ℝ) := {S : Set (ℝ × ℝ) // IsLine (plane κ) S}
 
 /-- A point lies on a line. -/
-@[expose] def mlies (κ : ℝ) (p : Pt κ) (l : Ln κ) : Prop := p.1 ∈ l.1
+@[expose] def mlies (κ : ℝ) (p : Pt κ) (l : Ln κ) : Prop := p.val ∈ l.val
 
 /-- Betweenness is the file's `Between`. -/
-@[expose] def mbtw (κ : ℝ) (A B C : Pt κ) : Prop := Between A.1 B.1 C.1
+@[expose] def mbtw (κ : ℝ) (A B C : Pt κ) : Prop := Between A.val B.val C.val
 
 /-- Two segments are congruent when `apart` is the same for both. -/
-@[expose] def msegCong (κ : ℝ) (A B C D : Pt κ) : Prop := apart κ A.1 B.1 = apart κ C.1 D.1
+@[expose] def msegCong (κ : ℝ) (A B C D : Pt κ) : Prop := apart κ A.val B.val = apart κ C.val D.val
 
 /-- The angle `ABC` is congruent to `DEF` when `kleinAngle` is the same at `B` and at `E`. -/
 @[expose] def mangCong (κ : ℝ) (A B C D E F : Pt κ) : Prop :=
-  kleinAngle κ B.1 A.1 C.1 = kleinAngle κ E.1 D.1 F.1
+  kleinAngle κ B.val A.val C.val = kleinAngle κ E.val D.val F.val
 
 /-- The line through two different points of the plane. -/
-@[expose] noncomputable def lineThrough {κ : ℝ} (A B : Pt κ) (h : A.1 ≠ B.1) : Ln κ :=
-  ⟨(Dim.mk A.1 B.1).points ∩ plane κ, ⟨Dim.mk A.1 B.1, h, rfl, A.1, (Dim.mk _ _).zero_mem, A.2⟩⟩
+@[expose] noncomputable def lineThrough {κ : ℝ} (A B : Pt κ) (h : A.val ≠ B.val) : Ln κ :=
+  ⟨(Dim.mk A.val B.val).points ∩ plane κ,
+    ⟨Dim.mk A.val B.val, h, rfl, A.val, (Dim.mk _ _).zero_mem, A.property⟩⟩
 
-theorem lies_lineThrough_left {κ : ℝ} (A B : Pt κ) (h : A.1 ≠ B.1) :
-    mlies κ A (lineThrough A B h) := ⟨(Dim.mk _ _).zero_mem, A.2⟩
+theorem lies_lineThrough_left {κ : ℝ} (A B : Pt κ) (h : A.val ≠ B.val) :
+    mlies κ A (lineThrough A B h) := ⟨(Dim.mk _ _).zero_mem, A.property⟩
 
-theorem lies_lineThrough_right {κ : ℝ} (A B : Pt κ) (h : A.1 ≠ B.1) :
-    mlies κ B (lineThrough A B h) := ⟨(Dim.mk _ _).one_mem, B.2⟩
+theorem lies_lineThrough_right {κ : ℝ} (A B : Pt κ) (h : A.val ≠ B.val) :
+    mlies κ B (lineThrough A B h) := ⟨(Dim.mk _ _).one_mem, B.property⟩
 
 theorem model_I1 (κ : ℝ) : ∀ A B : Pt κ, A ≠ B → ∃! l, mlies κ A l ∧ mlies κ B l := by
   intro A B hAB
   obtain ⟨S, ⟨hS, hA, hB⟩, huniq⟩ :=
-    line_through (plane κ) A.2 B.2 (fun h => hAB (Subtype.ext h))
-  exact ⟨⟨S, hS⟩, ⟨hA, hB⟩, fun l hl => Subtype.ext (huniq l.1 ⟨l.2, hl.1, hl.2⟩)⟩
+    line_through (plane κ) A.property B.property (fun h => hAB (Subtype.ext h))
+  exact ⟨⟨S, hS⟩, ⟨hA, hB⟩, fun l hl => Subtype.ext (huniq l.val ⟨l.property, hl.1, hl.2⟩)⟩
 
 theorem model_I2 (κ : ℝ) : ∀ l : Ln κ, ∃ A B : Pt κ, A ≠ B ∧ mlies κ A l ∧ mlies κ B l := by
   intro l
-  obtain ⟨A, B, hAB, hA, hB⟩ := l.2.two_points (plane_openAlong κ)
-  exact ⟨⟨A, l.2.subset_plane hA⟩, ⟨B, l.2.subset_plane hB⟩,
+  obtain ⟨A, B, hAB, hA, hB⟩ := l.property.two_points (plane_openAlong κ)
+  exact ⟨⟨A, l.property.subset_plane hA⟩, ⟨B, l.property.subset_plane hB⟩,
     fun h => hAB (congrArg Subtype.val h), hA, hB⟩
 
 theorem model_I3 (κ : ℝ) : ∃ A B C : Pt κ, ¬ Collinear (mlies κ) A B C := by
   obtain ⟨A, B, C, hA, hB, hC, h⟩ := exists_three_points κ
-  exact ⟨⟨A, hA⟩, ⟨B, hB⟩, ⟨C, hC⟩, fun ⟨l, h1, h2, h3⟩ => h l.1 l.2 ⟨h1, h2, h3⟩⟩
+  exact ⟨⟨A, hA⟩, ⟨B, hB⟩, ⟨C, hC⟩, fun ⟨l, h1, h2, h3⟩ => h l.val l.property ⟨h1, h2, h3⟩⟩
 
 theorem model_B1 (κ : ℝ) : ∀ A B C : Pt κ, mbtw κ A B C →
     A ≠ B ∧ B ≠ C ∧ A ≠ C ∧ Collinear (mlies κ) A B C ∧ mbtw κ C B A := by
@@ -3946,22 +3947,22 @@ theorem model_B1 (κ : ℝ) : ∀ A B C : Pt κ, mbtw κ A B C →
   obtain ⟨h1, h2, h3⟩ := Between.ne h
   exact ⟨fun e => h1 (congrArg Subtype.val e), fun e => h2 (congrArg Subtype.val e),
     fun e => h3 (congrArg Subtype.val e),
-    ⟨lineThrough A C h3, lies_lineThrough_left A C h3, ⟨Between.mem h, B.2⟩,
+    ⟨lineThrough A C h3, lies_lineThrough_left A C h3, ⟨Between.mem h, B.property⟩,
       lies_lineThrough_right A C h3⟩, Between.symm h⟩
 
 theorem model_B2 (κ : ℝ) : ∀ A B : Pt κ, A ≠ B → ∃ C, mbtw κ A B C := by
   intro A B hAB
-  obtain ⟨C, hC, h⟩ := exists_beyond κ (fun e => hAB (Subtype.ext e)) B.2
+  obtain ⟨C, hC, h⟩ := exists_beyond κ (fun e => hAB (Subtype.ext e)) B.property
   exact ⟨⟨C, hC⟩, h⟩
 
 theorem model_B3 (κ : ℝ) : ∀ A B C : Pt κ, A ≠ B → B ≠ C → A ≠ C → Collinear (mlies κ) A B C →
     (mbtw κ A B C ∨ mbtw κ B A C ∨ mbtw κ A C B) ∧ ¬ (mbtw κ A B C ∧ mbtw κ B A C) ∧
       ¬ (mbtw κ A B C ∧ mbtw κ A C B) ∧ ¬ (mbtw κ B A C ∧ mbtw κ A C B) := by
   intro A B C hAB hBC hAC ⟨l, hA, hB, hC⟩
-  have hAC' : A.1 ≠ C.1 := fun e => hAC (Subtype.ext e)
-  have hBm : B.1 ∈ (Dim.mk A.1 C.1).points := by
-    have h : B.1 ∈ l.1 := hB
-    rw [IsLine.eq_through l.2 hA hC hAC'] at h
+  have hAC' : A.val ≠ C.val := fun e => hAC (Subtype.ext e)
+  have hBm : B.val ∈ (Dim.mk A.val C.val).points := by
+    have h : B.val ∈ l.val := hB
+    rw [IsLine.eq_through l.property hA hC hAC'] at h
     exact h.1
   exact ⟨between_trichotomy (fun e => hAB (Subtype.ext e)) (fun e => hBC (Subtype.ext e)) hAC'
       hBm, fun ⟨h1, h2⟩ => Between.not_left h1 h2, fun ⟨h1, h2⟩ => Between.not_right h1 h2,
@@ -3971,94 +3972,98 @@ theorem model_B4 (κ : ℝ) : ∀ (A B C : Pt κ) (l : Ln κ), ¬ Collinear (mli
     ¬ mlies κ A l → ¬ mlies κ B l → ¬ mlies κ C l →
     (∃ D, mlies κ D l ∧ mbtw κ A D B) → ∃ E, mlies κ E l ∧ (mbtw κ A E C ∨ mbtw κ B E C) := by
   intro A B C l _ hA hB hC ⟨D, hD, hAD⟩
-  obtain ⟨M, hM, hl, -⟩ := l.2
-  have hnot : ∀ X : Pt κ, ¬ mlies κ X l → X.1 ∉ M.points := fun X hX hm =>
-    hX (by change X.1 ∈ l.1; rw [hl]; exact ⟨hm, X.2⟩)
-  have hDm : D.1 ∈ M.points := by
-    have h : D.1 ∈ l.1 := hD
+  obtain ⟨M, hM, hl, -⟩ := l.property
+  have hnot : ∀ X : Pt κ, ¬ mlies κ X l → X.val ∉ M.points := fun X hX hm =>
+    hX (by change X.val ∈ l.val; rw [hl]; exact ⟨hm, X.property⟩)
+  have hDm : D.val ∈ M.points := by
+    have h : D.val ∈ l.val := hD
     rw [hl] at h
     exact h.1
   obtain ⟨Y, hYM, hY, hYb⟩ :=
-    pasch κ A.2 B.2 C.2 M hM (hnot A hA) (hnot B hB) (hnot C hC) hDm hAD
-  exact ⟨⟨Y, hY⟩, by change Y ∈ l.1; rw [hl]; exact ⟨hYM, hY⟩, hYb⟩
+    pasch κ A.property B.property C.property M hM (hnot A hA) (hnot B hB) (hnot C hC) hDm hAD
+  exact ⟨⟨Y, hY⟩, by change Y ∈ l.val; rw [hl]; exact ⟨hYM, hY⟩, hYb⟩
 
 /-- A point on a ray, as Hilbert has it, in the plane of a bound. -/
 theorem model_onRay {κ : ℝ} {O A X : Pt κ} (h : Hilbert.OnRay (mbtw κ) O A X) :
-    HyperbolicPlane.OnRay O.1 A.1 X.1 :=
+    HyperbolicPlane.OnRay O.val A.val X.val :=
   onRay_of_between (h.imp (congrArg Subtype.val) id)
 
-theorem model_onRay_of {κ : ℝ} {O A X : Pt κ} (hOA : O.1 ≠ A.1)
-    (h : HyperbolicPlane.OnRay O.1 A.1 X.1) : Hilbert.OnRay (mbtw κ) O A X :=
+theorem model_onRay_of {κ : ℝ} {O A X : Pt κ} (hOA : O.val ≠ A.val)
+    (h : HyperbolicPlane.OnRay O.val A.val X.val) : Hilbert.OnRay (mbtw κ) O A X :=
   (between_of_onRay hOA h).imp Subtype.ext id
 
 theorem model_C1 (κ : ℝ) (hκ : κ ≤ 0) : ∀ A B C R : Pt κ, A ≠ B → C ≠ R →
     ∃! D, Hilbert.OnRay (mbtw κ) C R D ∧ msegCong κ A B C D := by
   intro A B C R hAB hCR
-  have hCR' : C.1 ≠ R.1 := fun e => hCR (Subtype.ext e)
+  have hCR' : C.val ≠ R.val := fun e => hCR (Subtype.ext e)
   obtain ⟨X, ⟨hX, hray, hap⟩, huniq⟩ :=
-    segment_construction_apart hκ A.2 B.2 C.2 (fun e => hAB (Subtype.ext e)) hCR'
+    segment_construction_apart hκ A.property B.property C.property
+      (fun e => hAB (Subtype.ext e)) hCR'
   refine ⟨⟨X, hX⟩, ⟨model_onRay_of hCR' hray, hap⟩, ?_⟩
   rintro D ⟨hD, hapD⟩
-  exact Subtype.ext (huniq D.1 ⟨D.2, model_onRay hD, hapD⟩)
+  exact Subtype.ext (huniq D.val ⟨D.property, model_onRay hD, hapD⟩)
 
 /-- Three points of the plane that are not on one line give a side that is not 0. -/
 theorem model_side_ne_zero {κ : ℝ} {A B C : Pt κ} (h : ¬ Collinear (mlies κ) A B C) :
-    (Dim.mk B.1 A.1).side C.1 ≠ 0 := by
+    (Dim.mk B.val A.val).side C.val ≠ 0 := by
   intro hs
   apply h
-  by_cases hBA : B.1 = A.1
-  · by_cases hAC : A.1 = C.1
-    · have hne : A.1 ≠ (A.1.1 + 1, A.1.2) := by
+  by_cases hBA : B.val = A.val
+  · by_cases hAC : A.val = C.val
+    · have hne : A.val ≠ (A.val.1 + 1, A.val.2) := by
         intro e
         have := congrArg Prod.fst e
         simp at this
-      refine ⟨⟨(Dim.mk A.1 (A.1.1 + 1, A.1.2)).points ∩ plane κ,
-        ⟨_, hne, rfl, A.1, (Dim.mk _ _).zero_mem, A.2⟩⟩, ⟨(Dim.mk _ _).zero_mem, A.2⟩, ?_, ?_⟩
-      · change B.1 ∈ _
+      refine ⟨⟨(Dim.mk A.val (A.val.1 + 1, A.val.2)).points ∩ plane κ,
+        ⟨_, hne, rfl, A.val, (Dim.mk _ _).zero_mem, A.property⟩⟩,
+        ⟨(Dim.mk _ _).zero_mem, A.property⟩, ?_, ?_⟩
+      · change B.val ∈ _
         rw [hBA]
-        exact ⟨(Dim.mk _ _).zero_mem, A.2⟩
-      · change C.1 ∈ _
+        exact ⟨(Dim.mk _ _).zero_mem, A.property⟩
+      · change C.val ∈ _
         rw [← hAC]
-        exact ⟨(Dim.mk _ _).zero_mem, A.2⟩
+        exact ⟨(Dim.mk _ _).zero_mem, A.property⟩
     · refine ⟨lineThrough A C hAC, lies_lineThrough_left A C hAC, ?_,
         lies_lineThrough_right A C hAC⟩
-      change B.1 ∈ _
+      change B.val ∈ _
       rw [hBA]
-      exact ⟨(Dim.mk _ _).zero_mem, A.2⟩
+      exact ⟨(Dim.mk _ _).zero_mem, A.property⟩
   · exact ⟨lineThrough B A hBA, lies_lineThrough_right B A hBA, lies_lineThrough_left B A hBA,
-      ⟨Dim.mem_points_of_side_eq_zero _ hBA C.1 hs, C.2⟩⟩
+      ⟨Dim.mem_points_of_side_eq_zero _ hBA C.val hs, C.property⟩⟩
 
 /-- Hilbert's sides of a line, in the plane of a bound, are the signs of `side`. -/
 theorem model_sameSide_iff {κ : ℝ} {D F : Pt κ} {l : Ln κ} (hD : mlies κ D l) (hF : mlies κ F l)
-    (hDF : D.1 ≠ F.1) (E G : Pt κ) :
-    Hilbert.SameSide (mlies κ) (mbtw κ) l E G ↔ HyperbolicPlane.SameSide D.1 F.1 E.1 G.1 := by
-  have hl := IsLine.eq_through l.2 hD hF hDF
-  have hmem : ∀ X : Pt κ, mlies κ X l ↔ (Dim.mk D.1 F.1).side X.1 = 0 := by
+    (hDF : D.val ≠ F.val) (E G : Pt κ) :
+    Hilbert.SameSide (mlies κ) (mbtw κ) l E G ↔
+      HyperbolicPlane.SameSide D.val F.val E.val G.val := by
+  have hl := IsLine.eq_through l.property hD hF hDF
+  have hmem : ∀ X : Pt κ, mlies κ X l ↔ (Dim.mk D.val F.val).side X.val = 0 := by
     intro X
-    change X.1 ∈ l.1 ↔ _
+    change X.val ∈ l.val ↔ _
     rw [hl]
     constructor
     · rintro ⟨h, -⟩
       exact Dim.side_eq_zero_of_mem _ h
     · intro h
-      exact ⟨Dim.mem_points_of_side_eq_zero _ hDF X.1 h, X.2⟩
+      exact ⟨Dim.mem_points_of_side_eq_zero _ hDF X.val h, X.property⟩
   constructor
   · rintro ⟨hE, hG, hno⟩
-    have hE' : (Dim.mk D.1 F.1).side E.1 ≠ 0 := fun h => hE ((hmem E).mpr h)
-    have hG' : (Dim.mk D.1 F.1).side G.1 ≠ 0 := fun h => hG ((hmem G).mpr h)
+    have hE' : (Dim.mk D.val F.val).side E.val ≠ 0 := fun h => hE ((hmem E).mpr h)
+    have hG' : (Dim.mk D.val F.val).side G.val ≠ 0 := fun h => hG ((hmem G).mpr h)
     change 0 < _ * _
-    rcases lt_trichotomy ((Dim.mk D.1 F.1).side E.1 * (Dim.mk D.1 F.1).side G.1) 0 with h | h | h
-    · obtain ⟨Y, hYM, hY, hYb⟩ := crosses κ (Dim.mk D.1 F.1) hDF E.2 G.2 h
+    rcases lt_trichotomy
+        ((Dim.mk D.val F.val).side E.val * (Dim.mk D.val F.val).side G.val) 0 with h | h | h
+    · obtain ⟨Y, hYM, hY, hYb⟩ := crosses κ (Dim.mk D.val F.val) hDF E.property G.property h
       exact absurd ⟨⟨Y, hY⟩, (hmem ⟨Y, hY⟩).mpr (Dim.side_eq_zero_of_mem _ hYM), hYb⟩ hno
     · exact absurd h (mul_ne_zero hE' hG')
     · exact h
   · intro h
-    have h' : 0 < (Dim.mk D.1 F.1).side E.1 * (Dim.mk D.1 F.1).side G.1 := h
-    have hE' : (Dim.mk D.1 F.1).side E.1 ≠ 0 := by
+    have h' : 0 < (Dim.mk D.val F.val).side E.val * (Dim.mk D.val F.val).side G.val := h
+    have hE' : (Dim.mk D.val F.val).side E.val ≠ 0 := by
       intro e
       rw [e, zero_mul] at h'
       exact lt_irrefl 0 h'
-    have hG' : (Dim.mk D.1 F.1).side G.1 ≠ 0 := by
+    have hG' : (Dim.mk D.val F.val).side G.val ≠ 0 := by
       intro e
       rw [e, mul_zero] at h'
       exact lt_irrefl 0 h'
@@ -4066,9 +4071,9 @@ theorem model_sameSide_iff {κ : ℝ} {D F : Pt κ} {l : Ln κ} (hD : mlies κ D
     rintro ⟨C, hCl, ⟨-, u, hu0, hu1, hC⟩⟩
     have h0 := (hmem C).mp hCl
     rw [← hC, Dim.side_through] at h0
-    have h1 := congrArg (· * (Dim.mk D.1 F.1).side E.1) h0
+    have h1 := congrArg (· * (Dim.mk D.val F.val).side E.val) h0
     simp only [zero_mul] at h1
-    have h2 : 0 < (1 - u) * (Dim.mk D.1 F.1).side E.1 ^ 2 :=
+    have h2 : 0 < (1 - u) * (Dim.mk D.val F.val).side E.val ^ 2 :=
       mul_pos (sub_pos.mpr hu1) (by positivity)
     have h3 := mul_pos hu0 h'
     nlinarith
@@ -4080,29 +4085,30 @@ theorem model_C4 (κ : ℝ) : ∀ (A B C D F G : Pt κ) (l : Ln κ), ¬ Collinea
       Hilbert.SameSide (mlies κ) (mbtw κ) l E' G → mangCong κ A B C E' D F →
       Hilbert.OnRay (mbtw κ) D E E' := by
   intro A B C D F G l hABC hDF hD hF hG
-  have hDF' : D.1 ≠ F.1 := fun e => hDF (Subtype.ext e)
-  have hl := IsLine.eq_through l.2 hD hF hDF'
-  have hGs : (Dim.mk D.1 F.1).side G.1 ≠ 0 := by
+  have hDF' : D.val ≠ F.val := fun e => hDF (Subtype.ext e)
+  have hl := IsLine.eq_through l.property hD hF hDF'
+  have hGs : (Dim.mk D.val F.val).side G.val ≠ 0 := by
     intro h
     apply hG
-    change G.1 ∈ l.1
+    change G.val ∈ l.val
     rw [hl]
-    exact ⟨Dim.mem_points_of_side_eq_zero _ hDF' G.1 h, G.2⟩
-  obtain ⟨hex, huniq⟩ := angle_construction B.2 D.2 (model_side_ne_zero hABC) hDF' hGs
+    exact ⟨Dim.mem_points_of_side_eq_zero _ hDF' G.val h, G.property⟩
+  obtain ⟨hex, huniq⟩ := angle_construction B.property D.property (model_side_ne_zero hABC) hDF' hGs
   refine ⟨?_, ?_⟩
   · obtain ⟨E, hE, hs, ha⟩ := hex
     refine ⟨⟨E, hE⟩, (model_sameSide_iff hD hF hDF' ⟨E, hE⟩ G).mpr hs, ?_⟩
-    change kleinAngle κ B.1 A.1 C.1 = kleinAngle κ D.1 E F.1
-    rw [kleinAngle_comm κ D.1 E F.1, ha]
+    change kleinAngle κ B.val A.val C.val = kleinAngle κ D.val E F.val
+    rw [kleinAngle_comm κ D.val E F.val, ha]
   · intro E E' hs ha hs' ha'
-    have hDE : D.1 ≠ E.1 := by
+    have hDE : D.val ≠ E.val := by
       intro e
       apply hs.1
       rw [show E = D from (Subtype.ext e).symm]
       exact hD
     unfold mangCong at ha ha'
-    have hr := huniq E.1 E'.1 E.2 ((model_sameSide_iff hD hF hDF' E G).mp hs)
-      (by rw [kleinAngle_comm]; exact ha.symm) E'.2 ((model_sameSide_iff hD hF hDF' E' G).mp hs')
+    have hr := huniq E.val E'.val E.property ((model_sameSide_iff hD hF hDF' E G).mp hs)
+      (by rw [kleinAngle_comm]; exact ha.symm) E'.property
+      ((model_sameSide_iff hD hF hDF' E' G).mp hs')
       (by rw [kleinAngle_comm]; exact ha'.symm)
     exact model_onRay_of hDE hr
 
@@ -4113,8 +4119,8 @@ theorem model_C6 (κ : ℝ) (hκ : κ ≤ 0) : ∀ A B C D E F : Pt κ, ¬ Colli
   intro A B C D E F h1 h2 e1 e2 e3
   obtain ⟨hBA, hCB, hCA⟩ := ne_of_side_ne_zero (model_side_ne_zero h1)
   obtain ⟨hED, hFE, hFD⟩ := ne_of_side_ne_zero (model_side_ne_zero h2)
-  exact sas_apart hκ A.2 B.2 C.2 D.2 E.2 F.2 hBA.symm hCA.symm hCB.symm hED.symm hFD.symm
-    hFE.symm e1 e2 e3
+  exact sas_apart hκ A.property B.property C.property D.property E.property F.property
+    hBA.symm hCA.symm hCB.symm hED.symm hFD.symm hFE.symm e1 e2 e3
 
 /-- **The plane of a bound that is not positive is a Hilbert plane.** -/
 @[expose] noncomputable def model (κ : ℝ) (hκ : κ ≤ 0) : HilbertPlane (Pt κ) (Ln κ) where
@@ -4129,13 +4135,14 @@ theorem model_C6 (κ : ℝ) (hκ : κ ≤ 0) : ∀ A B C D E F : Pt κ, ¬ Colli
   B2 := model_B2 κ
   B3 := model_B3 κ
   B4 := model_B4 κ
-  seg_swap := fun A B => apart_comm κ A.1 B.1
-  ang_swap := fun A B C => kleinAngle_comm κ B.1 A.1 C.1
+  seg_swap := fun A B => apart_comm κ A.val B.val
+  ang_swap := fun A B C => kleinAngle_comm κ B.val A.val C.val
   ang_rays := fun _ _ _ _ _ hA hC => (kleinAngle_onRay (model_onRay hA) (model_onRay hC)).symm
   C1 := model_C1 κ hκ
   C2 := fun _ _ _ _ _ _ h1 h2 => h1.symm.trans h2
   C2_refl := fun _ _ => rfl
-  C3 := fun A _ C D _ F h1 h2 h3 h4 => segment_addition_apart hκ A.2 C.2 D.2 F.2 h1 h2 h3 h4
+  C3 := fun A _ C D _ F h1 h2 h3 h4 =>
+    segment_addition_apart hκ A.property C.property D.property F.property h1 h2 h3 h4
   C4 := model_C4 κ
   C5 := fun _ _ _ _ _ _ _ _ _ h1 h2 => h1.symm.trans h2
   C5_refl := fun _ _ _ => rfl
@@ -4238,12 +4245,12 @@ theorem cut_point {I S T : Set ℝ} (hI : ∀ a ∈ I, ∀ b ∈ I, ∀ c, a ≤
 /-- **Dedekind's axiom holds in the plane of a bound that is not positive.** -/
 theorem model_dedekind (κ : ℝ) (hκ : κ ≤ 0) : (model κ hκ).Dedekind := by
   intro l S T hST hdisj hSne hTne hS hT
-  obtain ⟨M, hM, hl, -⟩ := l.2
-  have hlies : ∀ X : Pt κ, (model κ hκ).lies X l ↔ X.1 ∈ M.points := by
+  obtain ⟨M, hM, hl, -⟩ := l.property
+  have hlies : ∀ X : Pt κ, (model κ hκ).lies X l ↔ X.val ∈ M.points := by
     intro X
-    change X.1 ∈ l.1 ↔ _
+    change X.val ∈ l.val ↔ _
     rw [hl]
-    exact ⟨fun h => h.1, fun h => ⟨h, X.2⟩⟩
+    exact ⟨fun h => h.1, fun h => ⟨h, X.property⟩⟩
   let I : Set ℝ := {t | M.pt t ∈ plane κ}
   let S' : Set ℝ := {t | ∃ h : M.pt t ∈ plane κ, (⟨M.pt t, h⟩ : Pt κ) ∈ S}
   let T' : Set ℝ := {t | ∃ h : M.pt t ∈ plane κ, (⟨M.pt t, h⟩ : Pt κ) ∈ T}
@@ -4251,7 +4258,7 @@ theorem model_dedekind (κ : ℝ) (hκ : κ ≤ 0) : (model κ hκ).Dedekind := 
       X = ⟨M.pt t, h⟩ := by
     intro X hX
     obtain ⟨t, ht⟩ := (hlies X).mp hX
-    exact ⟨t, ht ▸ X.2, Subtype.ext ht.symm⟩
+    exact ⟨t, ht ▸ X.property, Subtype.ext ht.symm⟩
   have hI : ∀ a ∈ I, ∀ b ∈ I, ∀ c, a ≤ c → c ≤ b → c ∈ I :=
     fun a ha b hb c hac hcb => pt_mem_plane_of_le M ha hb hac hcb
   have hST' : ∀ t, t ∈ I ↔ t ∈ S' ∨ t ∈ T' := by
@@ -4311,30 +4318,30 @@ theorem archimedes_of_length {κ : ℝ} (hκ : κ ≤ 0) (len : ℝ × ℝ → �
       ∃ t, 0 < t ∧ (Dim.mk O D).pt t ∈ plane κ ∧ len O ((Dim.mk O D).pt t) = d) :
     (model κ hκ).Archimedes := by
   intro A B C D hAB hCD
-  have hAB' : A.1 ≠ B.1 := fun e => hAB (Subtype.ext e)
-  have hM : (Dim.mk A.1 B.1).zero ≠ (Dim.mk A.1 B.1).one := hAB'
-  have hpt0 : (Dim.mk A.1 B.1).pt 0 = A.1 := Dim.pt_zero _
-  have hpt1 : (Dim.mk A.1 B.1).pt 1 = B.1 := Dim.pt_one _
-  have hδ : 0 < len C.1 D.1 := hpos C.2 D.2 (fun e => hCD (Subtype.ext e))
-  have hch : ∀ i : ℕ, ∃ t, 0 < t ∧ (Dim.mk A.1 B.1).pt t ∈ plane κ ∧
-      len A.1 ((Dim.mk A.1 B.1).pt t) = ((i : ℝ) + 1) * len C.1 D.1 :=
-    fun i => hexist A.2 hAB' _ (by positivity)
+  have hAB' : A.val ≠ B.val := fun e => hAB (Subtype.ext e)
+  have hM : (Dim.mk A.val B.val).zero ≠ (Dim.mk A.val B.val).one := hAB'
+  have hpt0 : (Dim.mk A.val B.val).pt 0 = A.val := Dim.pt_zero _
+  have hpt1 : (Dim.mk A.val B.val).pt 1 = B.val := Dim.pt_one _
+  have hδ : 0 < len C.val D.val := hpos C.property D.property (fun e => hCD (Subtype.ext e))
+  have hch : ∀ i : ℕ, ∃ t, 0 < t ∧ (Dim.mk A.val B.val).pt t ∈ plane κ ∧
+      len A.val ((Dim.mk A.val B.val).pt t) = ((i : ℝ) + 1) * len C.val D.val :=
+    fun i => hexist A.property hAB' _ (by positivity)
   choose u hu0 hum hul using hch
   let σ : ℕ → ℝ := fun i => match i with
     | 0 => 0
     | i + 1 => u i
-  have hσm : ∀ i, (Dim.mk A.1 B.1).pt (σ i) ∈ plane κ := by
+  have hσm : ∀ i, (Dim.mk A.val B.val).pt (σ i) ∈ plane κ := by
     rintro (_ | i)
-    · change (Dim.mk A.1 B.1).pt 0 ∈ plane κ
+    · change (Dim.mk A.val B.val).pt 0 ∈ plane κ
       rw [hpt0]
-      exact A.2
+      exact A.property
     · exact hum i
-  have hσl : ∀ i : ℕ, len A.1 ((Dim.mk A.1 B.1).pt (σ i)) = (i : ℝ) * len C.1 D.1 := by
+  have hσl : ∀ i : ℕ, len A.val ((Dim.mk A.val B.val).pt (σ i)) = (i : ℝ) * len C.val D.val := by
     rintro (_ | i)
-    · change len A.1 ((Dim.mk A.1 B.1).pt 0) = _
-      rw [hpt0, hzero A.2]
+    · change len A.val ((Dim.mk A.val B.val).pt 0) = _
+      rw [hpt0, hzero A.property]
       simp
-    · change len A.1 ((Dim.mk A.1 B.1).pt (u i)) = _
+    · change len A.val ((Dim.mk A.val B.val).pt (u i)) = _
       rw [hul i]
       push_cast
       ring
@@ -4342,24 +4349,24 @@ theorem archimedes_of_length {κ : ℝ} (hκ : κ ≤ 0) (len : ℝ × ℝ → �
     rintro (_ | i)
     · exact le_rfl
     · exact (hu0 i).le
-  have hmono : ∀ s t : ℝ, 0 ≤ t → (Dim.mk A.1 B.1).pt s ∈ plane κ →
-      (Dim.mk A.1 B.1).pt t ∈ plane κ →
-      len A.1 ((Dim.mk A.1 B.1).pt s) < len A.1 ((Dim.mk A.1 B.1).pt t) → s < t := by
+  have hmono : ∀ s t : ℝ, 0 ≤ t → (Dim.mk A.val B.val).pt s ∈ plane κ →
+      (Dim.mk A.val B.val).pt t ∈ plane κ →
+      len A.val ((Dim.mk A.val B.val).pt s) < len A.val ((Dim.mk A.val B.val).pt t) → s < t := by
     intro s t ht hsm htm hlt
     by_contra hts
     rcases (not_lt.mp hts).eq_or_lt with e | e
     · rw [e] at hlt
       exact lt_irrefl _ hlt
     · rcases ht.eq_or_lt with e0 | e0
-      · rw [← e0, hpt0, hzero A.2] at hlt
+      · rw [← e0, hpt0, hzero A.property] at hlt
         rw [← e0] at e
-        have hne : A.1 ≠ (Dim.mk A.1 B.1).pt s :=
+        have hne : A.val ≠ (Dim.mk A.val B.val).pt s :=
           fun h => e.ne (Dim.pt_injective _ hM (hpt0.trans h))
-        linarith [hpos A.2 hsm hne]
-      · have hb := between_pt_of_strictBetween (Dim.mk A.1 B.1) hM (Or.inl ⟨e0, e⟩)
+        linarith [hpos A.property hsm hne]
+      · have hb := between_pt_of_strictBetween (Dim.mk A.val B.val) hM (Or.inl ⟨e0, e⟩)
         rw [hpt0] at hb
-        have hsum := hadd A.2 hsm hb
-        have hne : (Dim.mk A.1 B.1).pt t ≠ (Dim.mk A.1 B.1).pt s :=
+        have hsum := hadd A.property hsm hb
+        have hne : (Dim.mk A.val B.val).pt t ≠ (Dim.mk A.val B.val).pt s :=
           fun h => e.ne (Dim.pt_injective _ hM h)
         linarith [hpos htm hsm hne]
   have hσlt : ∀ i j : ℕ, i < j → σ i < σ j := by
@@ -4367,38 +4374,39 @@ theorem archimedes_of_length {κ : ℝ} (hκ : κ ≤ 0) (len : ℝ × ℝ → �
     apply hmono _ _ (hσ0 j) (hσm i) (hσm j)
     rw [hσl, hσl]
     exact mul_lt_mul_of_pos_right (by exact_mod_cast hij) hδ
-  let X : ℕ → Pt κ := fun i => ⟨(Dim.mk A.1 B.1).pt (σ i), hσm i⟩
-  obtain ⟨n, hn⟩ := exists_nat_gt (len A.1 B.1 / len C.1 D.1)
+  let X : ℕ → Pt κ := fun i => ⟨(Dim.mk A.val B.val).pt (σ i), hσm i⟩
+  obtain ⟨n, hn⟩ := exists_nat_gt (len A.val B.val / len C.val D.val)
   refine ⟨n, X, Subtype.ext hpt0, ?_, ?_, ?_, ?_⟩
   · intro i _
-    change apart κ C.1 D.1 = apart κ ((Dim.mk A.1 B.1).pt (σ i)) ((Dim.mk A.1 B.1).pt (σ (i + 1)))
-    rw [hcong C.2 D.2 (hσm i) (hσm (i + 1))]
+    change apart κ C.val D.val =
+      apart κ ((Dim.mk A.val B.val).pt (σ i)) ((Dim.mk A.val B.val).pt (σ (i + 1)))
+    rw [hcong C.property D.property (hσm i) (hσm (i + 1))]
     rcases Nat.eq_zero_or_pos i with rfl | hi
     · have h1 := hσl 1
-      change len C.1 D.1 = len ((Dim.mk A.1 B.1).pt 0) ((Dim.mk A.1 B.1).pt (σ 1))
+      change len C.val D.val = len ((Dim.mk A.val B.val).pt 0) ((Dim.mk A.val B.val).pt (σ 1))
       rw [hpt0, h1]
       simp
-    · have hb := between_pt_of_strictBetween (Dim.mk A.1 B.1) hM
+    · have hb := between_pt_of_strictBetween (Dim.mk A.val B.val) hM
         (Or.inl ⟨(hσlt 0 i hi : 0 < σ i), hσlt i (i + 1) (by omega)⟩)
       rw [hpt0] at hb
-      have hsum := hadd A.2 (hσm (i + 1)) hb
+      have hsum := hadd A.property (hσm (i + 1)) hb
       rw [hσl i, hσl (i + 1)] at hsum
       push_cast at hsum
       linarith
   · intro i _
     exact model_onRay_of hAB' ⟨σ (i + 1), hσlt 0 (i + 1) (by omega), rfl⟩
   · intro i _
-    exact between_pt_of_strictBetween (Dim.mk A.1 B.1) hM
+    exact between_pt_of_strictBetween (Dim.mk A.val B.val) hM
       (Or.inl ⟨hσlt i (i + 1) (by omega), hσlt (i + 1) (i + 2) (by omega)⟩)
   · left
-    have hB1 : (Dim.mk A.1 B.1).pt 1 ∈ plane κ := by
+    have hB1 : (Dim.mk A.val B.val).pt 1 ∈ plane κ := by
       rw [hpt1]
-      exact B.2
+      exact B.property
     have h1 : 1 < σ n := by
       apply hmono 1 (σ n) (hσ0 n) hB1 (hσm n)
       rw [hpt1, hσl]
       rwa [div_lt_iff₀ hδ] at hn
-    have hb := between_pt_of_strictBetween (Dim.mk A.1 B.1) hM (Or.inl ⟨zero_lt_one, h1⟩)
+    have hb := between_pt_of_strictBetween (Dim.mk A.val B.val) hM (Or.inl ⟨zero_lt_one, h1⟩)
     rw [hpt0, hpt1] at hb
     exact hb
 
@@ -4491,14 +4499,14 @@ noncomputable abbrev kleinPlane : HilbertPlane (Pt (-1)) (Ln (-1)) :=
 /-- **Playfair's axiom holds in Euclid's plane.** -/
 theorem euclidPlane_playfair : euclidPlane.Playfair := by
   intro l A hA m m' hm hml hm' hm'l
-  have key : ∀ n : Ln 0, euclidPlane.lies A n → euclidPlane.Parallel n l → n.1 ∩ l.1 = ∅ := by
+  have key : ∀ n : Ln 0, euclidPlane.lies A n → euclidPlane.Parallel n l → n.val ∩ l.val = ∅ := by
     intro n _ hnl
     apply Set.eq_empty_of_forall_notMem
     rintro x ⟨hxn, hxl⟩
-    exact hnl ⟨⟨x, n.2.subset_plane hxn⟩, hxn, hxl⟩
-  obtain ⟨M, -, huniq⟩ := euclid_one_parallel le_rfl l.2 hA
-  have e1 := huniq m.1 ⟨m.2, hm, key m hm hml⟩
-  have e2 := huniq m'.1 ⟨m'.2, hm', key m' hm' hm'l⟩
+    exact hnl ⟨⟨x, n.property.subset_plane hxn⟩, hxn, hxl⟩
+  obtain ⟨M, -, huniq⟩ := euclid_one_parallel le_rfl l.property hA
+  have e1 := huniq m.val ⟨m.property, hm, key m hm hml⟩
+  have e2 := huniq m'.val ⟨m'.property, hm', key m' hm' hm'l⟩
   exact Subtype.ext (e1.trans e2.symm)
 
 /-- **Playfair's axiom fails in Klein's plane.** -/
@@ -4510,7 +4518,7 @@ theorem kleinPlane_not_playfair : ¬ kleinPlane.Playfair := by
   have par : ∀ {M : Set (ℝ × ℝ)} (hM : IsLine (plane (-1)) M), M ∩ S = ∅ →
       kleinPlane.Parallel ⟨M, hM⟩ ⟨S, hS⟩ := by
     intro M hM hMS ⟨A, hAM, hAS⟩
-    have hA : A.1 ∈ M ∩ S := ⟨hAM, hAS⟩
+    have hA : A.val ∈ M ∩ S := ⟨hAM, hAS⟩
     rw [hMS] at hA
     exact hA
   have := h ⟨S, hS⟩ ⟨P, hP⟩ hPS ⟨M₁, h₁⟩ ⟨M₂, h₂⟩ hP₁ (par h₁ e₁) hP₂ (par h₂ e₂)

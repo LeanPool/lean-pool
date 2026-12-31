@@ -1606,16 +1606,9 @@ theorem FordOrientedChildParentEndpoints
       have hza := FordEndpointProof.hzaAt813 P a b za zb hcz
       have hzb := FordEndpointProof.hzbAt817 P hqsR a b za zb hcz
       subst wa wb za zb
-      change package U
-        (TileTranslation U ((⟨0,1⟩ : GaussianInt)^0 *
-          (if Even (0:Nat) then BandVectors.1 ((FordRecursiveQuadruple P) 0)
-              ((FordRecursiveQuadruple P) 2)
-            else BandVectors.1 ((FordRecursiveQuadruple P) 2) ((FordRecursiveQuadruple P) 0))))
-        (TileTranslation U ((⟨0,1⟩ : GaussianInt)^0 *
-          (if Even (0:Nat) then BandVectors.1 ((FordRecursiveQuadruple P) 2)
-              ((FordRecursiveQuadruple P) 0)
-            else BandVectors.1 ((FordRecursiveQuadruple P) 0) ((FordRecursiveQuadruple P) 2)))) W Z
-      simp only [show Even (0:Nat) from by decide,ite_true,pow_zero,one_mul]
+      change package U _ _ W Z
+      simp only [show Even (0 : Nat) from by decide, ite_true, pow_zero, one_mul,
+        show (1 : Fin 3).succ = (2 : Fin 4) from rfl]
       rw [h02,h20]
       simpa only [hqs,Nat.cast_add,Bool.false_eq_true,ite_false] using finish0 P.q₁ P.q₂ hr hs a
           b false U W Z
@@ -1627,16 +1620,9 @@ theorem FordOrientedChildParentEndpoints
       have hza := FordEndpointProof.hzaAt846 P a b za zb hcz
       have hzb := FordEndpointProof.hzbAt850 P a b za zb hcz
       subst wa wb za zb
-      change package U
-        (TileTranslation U ((⟨0,1⟩ : GaussianInt)^2 *
-          (if Even (2:Nat) then BandVectors.1 ((FordRecursiveQuadruple P) 0)
-              ((FordRecursiveQuadruple P) 2)
-            else BandVectors.1 ((FordRecursiveQuadruple P) 2) ((FordRecursiveQuadruple P) 0))))
-        (TileTranslation U ((⟨0,1⟩ : GaussianInt)^2 *
-          (if Even (2:Nat) then BandVectors.1 ((FordRecursiveQuadruple P) 2)
-              ((FordRecursiveQuadruple P) 0)
-            else BandVectors.1 ((FordRecursiveQuadruple P) 0) ((FordRecursiveQuadruple P) 2)))) W Z
-      simp only [show Even (2:Nat) from by decide,ite_true,h02,h20]
+      change package U _ _ W Z
+      simp only [show Even (2 : Nat) from by decide, ite_true,
+        show (1 : Fin 3).succ = (2 : Fin 4) from rfl, h02, h20]
       have dR : (⟨0,1⟩ : GaussianInt)^2 * ⟨-(P.q₂:Int),-(P.q:Int)⟩ = ⟨P.q₂,P.q⟩ := by
         ext <;> norm_num [pow_succ]
       have dL : (⟨0,1⟩ : GaussianInt)^2 * ⟨-(P.q:Int),P.q₂⟩ = ⟨P.q,-(P.q₂:Int)⟩ := by
@@ -1659,16 +1645,9 @@ theorem FordOrientedChildParentEndpoints
       have hza := FordEndpointProof.hzaAt889 P a b za zb hcz
       have hzb := FordEndpointProof.hzbAt893 P a b za zb hcz
       subst wa wb za zb
-      change package U
-        (TileTranslation U ((⟨0,1⟩ : GaussianInt)^1 *
-          (if Even (1:Nat) then BandVectors.1 ((FordRecursiveQuadruple P) 0)
-              ((FordRecursiveQuadruple P) 1)
-            else BandVectors.1 ((FordRecursiveQuadruple P) 1) ((FordRecursiveQuadruple P) 0))))
-        (TileTranslation U ((⟨0,1⟩ : GaussianInt)^1 *
-          (if Even (1:Nat) then BandVectors.1 ((FordRecursiveQuadruple P) 1)
-              ((FordRecursiveQuadruple P) 0)
-            else BandVectors.1 ((FordRecursiveQuadruple P) 0) ((FordRecursiveQuadruple P) 1)))) W Z
-      simp only [show ¬Even (1:Nat) from by decide,ite_false,h10,h01]
+      change package U _ _ W Z
+      simp only [show ¬Even (1 : Nat) from by decide, ite_false,
+        show (0 : Fin 3).succ = (1 : Fin 4) from rfl, h10, h01]
       have dR : (⟨0,1⟩ : GaussianInt)^1 * ⟨P.q,P.q₁⟩ = ⟨-(P.q₁:Int),P.q⟩ := by
         ext <;> norm_num [pow_succ]
       have dL : (⟨0,1⟩ : GaussianInt)^1 * ⟨-(P.q₁:Int),P.q⟩ = ⟨-(P.q:Int),-(P.q₁:Int)⟩ := by
@@ -1684,16 +1663,9 @@ theorem FordOrientedChildParentEndpoints
       have hza := FordEndpointProof.hzaAt924 P a b za zb hcz
       have hzb := FordEndpointProof.hzbAt928 P hqsR a b za zb hcz
       subst wa wb za zb
-      change package U
-        (TileTranslation U ((⟨0,1⟩ : GaussianInt)^3 *
-          (if Even (3:Nat) then BandVectors.1 ((FordRecursiveQuadruple P) 0)
-              ((FordRecursiveQuadruple P) 1)
-            else BandVectors.1 ((FordRecursiveQuadruple P) 1) ((FordRecursiveQuadruple P) 0))))
-        (TileTranslation U ((⟨0,1⟩ : GaussianInt)^3 *
-          (if Even (3:Nat) then BandVectors.1 ((FordRecursiveQuadruple P) 1)
-              ((FordRecursiveQuadruple P) 0)
-            else BandVectors.1 ((FordRecursiveQuadruple P) 0) ((FordRecursiveQuadruple P) 1)))) W Z
-      simp only [show ¬Even (3:Nat) from by decide,ite_false,h10,h01]
+      change package U _ _ W Z
+      simp only [show ¬Even (3 : Nat) from by decide, ite_false,
+        show (0 : Fin 3).succ = (1 : Fin 4) from rfl, h10, h01]
       have dR : (⟨0,1⟩ : GaussianInt)^3 * ⟨P.q,P.q₁⟩ = ⟨P.q₁,-(P.q:Int)⟩ := by
         ext <;> norm_num [pow_succ]
       have dL : (⟨0,1⟩ : GaussianInt)^3 * ⟨-(P.q₁:Int),P.q⟩ = ⟨P.q,P.q₁⟩ := by

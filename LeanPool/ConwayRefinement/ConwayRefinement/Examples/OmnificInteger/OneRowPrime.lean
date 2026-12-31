@@ -80,7 +80,7 @@ def oneRowOz : Surreal.OmnificInteger.{0} :=
   ofRealSeries (withConstant (K := ℝ)) withConstant_constantCoeff_mem
 
 private theorem oneRowOz_signed :
-    oneRowOz.1.toSignedFullHahnSeries = mapRealDomainToSurreal (withConstant (K := ℝ)) :=
+    oneRowOz.val.toSignedFullHahnSeries = mapRealDomainToSurreal (withConstant (K := ℝ)) :=
   toSignedFullHahnSeries_ofRealSeries _ _
 
 /-- Conway's one-row omnific integer is irreducible. -/
@@ -94,7 +94,7 @@ theorem oneRowOz_irreducible : Irreducible oneRowOz := by
     (K := ℝ⟦FiniteArchimedeanClass.ball ℝ Surreal.realFiniteClass⟧)).2
 
 /-- The cut-defined omnific integer has the prescribed literal Conway normal form. -/
-theorem oneRowOz_toHahnSeries : oneRowOz.1.toHahnSeries =
+theorem oneRowOz_toHahnSeries : oneRowOz.val.toHahnSeries =
     OneRowExample.normalForm := by
   apply Surreal.toHahnSeries_eq_of_toSignedFullHahnSeries_eq oneRowOz_signed
   · intro r
@@ -141,13 +141,13 @@ theorem oneRowOz_toHahnSeries : oneRowOz.1.toHahnSeries =
         rw [Real.toSurreal_neg, neg_neg]
 
 /-- The Conway support is exactly the displayed positive row followed by zero. -/
-theorem oneRowOz_support : oneRowOz.1.support =
+theorem oneRowOz_support : oneRowOz.val.support =
     Set.range OneRowExample.exponentAtIndex := by
   rw [← Surreal.support_toHahnSeries, oneRowOz_toHahnSeries,
     OneRowExample.normalForm_support]
 
 /-- The one-row Conway normal form has exact support order type `ω + 1`. -/
-theorem oneRowOz_length : oneRowOz.1.length = Ordinal.omega0 + 1 := by
+theorem oneRowOz_length : oneRowOz.val.length = Ordinal.omega0 + 1 := by
   rw [oneRowOz, length_ofRealSeries, withConstant_supportOrderType, Ordinal.lift_id]
 
 /-- Conway's one-row omnific integer is reduced. -/

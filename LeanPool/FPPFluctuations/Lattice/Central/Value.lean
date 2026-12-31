@@ -249,11 +249,11 @@ private theorem apertureCentral_long_chord_tail (F : Measure ℝ≥0) [IsProbabi
   intro ω hω
   have hcoord : (c j).coords μ y - (c j).coords μ 0 = (l, u) := by
     rw [apertureCentral_coords_zero, show ((0, 0) : ℝ × ℝ) = 0 from rfl, sub_zero]
-  change _ < |((passageTime ω 0 y : ℝ) - μ.1 (point y - point 0)) / (c j).Q|
+  change _ < |((passageTime ω 0 y : ℝ) - μ.val (point y - point 0)) / (c j).Q|
   rw [hcoord]
   have hred : (c j).freeKernel μ (N j) ω 0 (round ((c j).slope * N j)) =
       (c j).shape μ ((c j).secant μ) (l, u) +
-        ((passageTime ω 0 y : ℝ) - μ.1 (point y - point 0)) / (c j).Q := by
+        ((passageTime ω 0 y : ℝ) - μ.val (point y - point 0)) / (c j).Q := by
     rw [ApertureChart.freeKernel, show vtx 0 0 = (0 : Vertex 1) from rfl,
       aperture_reduced_eq_shape_add, hcoord]
   have hshape := (apertureCentral_shape_le_abs (c j) μ (zero_lt_one.trans_le hl₁)
@@ -271,7 +271,7 @@ private theorem apertureCentral_long_chord_tail (F : Measure ℝ≥0) [IsProbabi
       _ = _ := by rw [Real.mul_rpow (by norm_num : (0 : ℝ) ≤ 2) (by linarith only [hs])]; ring
   change 4 * C * 3 * 2 ^ p * s ^ p + 1 < _ at hω
   rw [hred] at hω
-  exact hprod.trans_lt ((show _ < ((passageTime ω 0 y : ℝ) - μ.1 (point y - point 0)) / (c j).Q
+  exact hprod.trans_lt ((show _ < ((passageTime ω 0 y : ℝ) - μ.val (point y - point 0)) / (c j).Q
     by linarith only [hω, hshape]).trans_le (le_abs_self _))
 
 private theorem apertureCentral_walk_lower (c : ApertureChart) (μ : PtNorm 1) (ω : Config 1)

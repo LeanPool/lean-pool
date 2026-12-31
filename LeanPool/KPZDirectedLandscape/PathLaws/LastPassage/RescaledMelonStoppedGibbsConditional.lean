@@ -48,14 +48,14 @@ private theorem stopped_bridge_kernel_exists {N k : ℕ} (hk : k ≤ N + 1) {A B
     hstop)
   let p : (Fin (N + 1) → C(Icc A B, ℝ)) → ({l : ℝ // 0 < l} × ((Fin k → ℝ) × (Fin k → ℝ))) := fun X
     => (⟨right X - left X, sub_pos.mpr (hguard X).2.1⟩,
-    (fun i : Fin k => X (rescaledMelonTopRow hk i).1
+    (fun i : Fin k => X (rescaledMelonTopRow hk i).val
       ⟨left X, (hguard X).1.le, ((hguard X).2.1.trans (hguard X).2.2).le⟩,
-     fun i : Fin k => X (rescaledMelonTopRow hk i).1
+     fun i : Fin k => X (rescaledMelonTopRow hk i).val
       ⟨right X, ((hguard X).1.trans (hguard X).2.1).le, (hguard X).2.2.le⟩))
   have hp : Measurable p := (Measurable.subtype_mk (hr.sub hl)).prodMk he
   -- Select the proper or full boundary kernel according to the block.
   by_cases hb : k < N + 1
-  · let wall := fun X => rescaledMelonAffineReadout (X (rescaledMelonLowerRow hb).1)
+  · let wall := fun X => rescaledMelonAffineReadout (X (rescaledMelonLowerRow hb).val)
         ⟨(left X, right X), (hguard X).1.le, (hguard X).2.1.le, (hguard X).2.2.le⟩
     have hw : Measurable wall := (rescaledMelonStoppingExterior_lowerWall_measurable hb A B left
       right hguard hstop)
@@ -92,7 +92,7 @@ theorem rescaledMelon_stopping_gibbs_fixed_event {N k : ℕ} (hk : k ≤ N + 1)
     let q := fun X => ⟨(left X, right X), (hguard X).1.le, (hguard X).2.1, (hguard X).2.2.le⟩
     let f := fun (z : Fin k → C(Icc (0 : ℝ) 1, ℝ)) => F (fun j => z ((rescaledMelonTopRowEquiv
       hk).symm j))
-    let U := fun X => F (fun j => rescaledMelonAffineReadout (X j.1)
+    let U := fun X => F (fun j => rescaledMelonAffineReadout (X j.val)
       ⟨(left X, right X), (hguard X).1.le, (hguard X).2.1.le, (hguard X).2.2.le⟩)
     let V := fun X => ∫ z, f z ∂rescaledMelonTopBlockBridgeLaw hk X (q X)
     (∀ X, Integrable f (rescaledMelonTopBlockBridgeLaw hk X (q X))) ∧
@@ -138,7 +138,7 @@ theorem rescaledMelon_stopping_gibbs_fixed_event_borel {N k : ℕ} (hk : k ≤ N
     (C : ℝ) (hC : ∀ z, ‖F z‖ ≤ C) :
     let P := (rescaledBrownianMelonLaw ⟨N + 1, by omega⟩).toMeasure.map
       (rescaledMelonNormalizedWindow A B)
-    let Y := fun X i => rescaledMelonAffineReadout (X (rescaledMelonTopRow hk i).1)
+    let Y := fun X i => rescaledMelonAffineReadout (X (rescaledMelonTopRow hk i).val)
       ⟨(left X, right X), (hguard X).1.le, (hguard X).2.1.le, (hguard X).2.2.le⟩
     let Q := fun X => rescaledMelonTopBlockBridgeLaw hk X
       ⟨(left X, right X), (hguard X).1.le, (hguard X).2.1, (hguard X).2.2.le⟩
@@ -149,7 +149,7 @@ theorem rescaledMelon_stopping_gibbs_fixed_event_borel {N k : ℕ} (hk : k ≤ N
   let P : Measure (Fin (N + 1) → C(Icc A B, ℝ)) := (rescaledBrownianMelonLaw ⟨N + 1,
     by omega⟩).toMeasure.map
     (rescaledMelonNormalizedWindow A B)
-  let Y := fun X i => rescaledMelonAffineReadout (X (rescaledMelonTopRow hk i).1)
+  let Y := fun X i => rescaledMelonAffineReadout (X (rescaledMelonTopRow hk i).val)
     ⟨(left X, right X), (hguard X).1.le, (hguard X).2.1.le, (hguard X).2.2.le⟩
   obtain ⟨κ, hκ, hκ_eq⟩ := stopped_bridge_kernel_exists hk left right hguard hstop
   let : IsFiniteKernel κ := hκ
@@ -208,7 +208,7 @@ theorem rescaledMelon_stopping_gibbs_condExp {N k : ℕ} (hk : k ≤ N + 1)
     let P := (rescaledBrownianMelonLaw ⟨N + 1, by omega⟩).toMeasure.map
       (rescaledMelonNormalizedWindow A B)
     let m := rescaledMelonStoppingExterior (rescaledMelonTopBlock N k) A B left right hstop
-    let Y := fun X i => rescaledMelonAffineReadout (X (rescaledMelonTopRow hk i).1)
+    let Y := fun X i => rescaledMelonAffineReadout (X (rescaledMelonTopRow hk i).val)
       ⟨(left X, right X), (hguard X).1.le, (hguard X).2.1.le, (hguard X).2.2.le⟩
     let G := fun X => ∫ z, F z ∂rescaledMelonTopBlockBridgeLaw hk X
       ⟨(left X, right X), (hguard X).1.le, (hguard X).2.1, (hguard X).2.2.le⟩
@@ -220,7 +220,7 @@ theorem rescaledMelon_stopping_gibbs_condExp {N k : ℕ} (hk : k ≤ N + 1)
   let P : Measure (Fin (N + 1) → C(Icc A B, ℝ)) :=
     (rescaledBrownianMelonLaw ⟨N + 1, by omega⟩).toMeasure.map (rescaledMelonNormalizedWindow A B)
   let m := rescaledMelonStoppingExterior (rescaledMelonTopBlock N k) A B left right hstop
-  let Y := fun X i => rescaledMelonAffineReadout (X (rescaledMelonTopRow hk i).1)
+  let Y := fun X i => rescaledMelonAffineReadout (X (rescaledMelonTopRow hk i).val)
     ⟨(left X, right X), (hguard X).1.le, (hguard X).2.1.le, (hguard X).2.2.le⟩
   let G := fun X => ∫ z, F z ∂rescaledMelonTopBlockBridgeLaw hk X
     ⟨(left X, right X), (hguard X).1.le, (hguard X).2.1, (hguard X).2.2.le⟩
@@ -292,11 +292,11 @@ theorem rescaledMelon_stopping_gibbs_endpoint_product_condExp {N k : ℕ} (hk : 
       (rescaledMelonNormalizedWindow A B)
     let m := rescaledMelonStoppingExterior (rescaledMelonTopBlock N k) A B left right hstop
     let V := fun (X : Fin (N + 1) → C(Icc A B, ℝ)) => (fun i : Fin k => X (rescaledMelonTopRow hk
-      i).1
+      i).val
       ⟨left X, (hguard X).1.le, ((hguard X).2.1.trans (hguard X).2.2).le⟩,
-      fun i : Fin k => X (rescaledMelonTopRow hk i).1
+      fun i : Fin k => X (rescaledMelonTopRow hk i).val
       ⟨right X, ((hguard X).1.trans (hguard X).2.1).le, (hguard X).2.2.le⟩)
-    let Y := fun X i => rescaledMelonAffineReadout (X (rescaledMelonTopRow hk i).1)
+    let Y := fun X i => rescaledMelonAffineReadout (X (rescaledMelonTopRow hk i).val)
       ⟨(left X, right X), (hguard X).1.le, (hguard X).2.1.le, (hguard X).2.2.le⟩
     let Q := fun X => rescaledMelonTopBlockBridgeLaw hk X
       ⟨(left X, right X), (hguard X).1.le, (hguard X).2.1, (hguard X).2.2.le⟩
@@ -308,11 +308,12 @@ theorem rescaledMelon_stopping_gibbs_endpoint_product_condExp {N k : ℕ} (hk : 
   let P : Measure (Fin (N + 1) → C(Icc A B, ℝ)) :=
     (rescaledBrownianMelonLaw ⟨N + 1, by omega⟩).toMeasure.map (rescaledMelonNormalizedWindow A B)
   let m := rescaledMelonStoppingExterior (rescaledMelonTopBlock N k) A B left right hstop
-  let V := fun (X : Fin (N + 1) → C(Icc A B, ℝ)) => (fun i : Fin k => X (rescaledMelonTopRow hk i).1
+  let V := fun (X : Fin (N + 1) → C(Icc A B, ℝ)) => (fun i : Fin k => X
+      (rescaledMelonTopRow hk i).val
     ⟨left X, (hguard X).1.le, ((hguard X).2.1.trans (hguard X).2.2).le⟩,
-    fun i : Fin k => X (rescaledMelonTopRow hk i).1
+    fun i : Fin k => X (rescaledMelonTopRow hk i).val
     ⟨right X, ((hguard X).1.trans (hguard X).2.1).le, (hguard X).2.2.le⟩)
-  let Y := fun X i => rescaledMelonAffineReadout (X (rescaledMelonTopRow hk i).1)
+  let Y := fun X i => rescaledMelonAffineReadout (X (rescaledMelonTopRow hk i).val)
     ⟨(left X, right X), (hguard X).1.le, (hguard X).2.1.le, (hguard X).2.2.le⟩
   let Q := fun X => rescaledMelonTopBlockBridgeLaw hk X
     ⟨(left X, right X), (hguard X).1.le, (hguard X).2.1, (hguard X).2.2.le⟩
@@ -363,7 +364,7 @@ theorem rescaledMelon_stopping_gibbs_joint_law {N k : ℕ} (hk : k ≤ N + 1)
       (rescaledMelonNormalizedWindow A B)
     let m := rescaledMelonStoppingExterior (rescaledMelonTopBlock N k) A B left right hstop
     let times := fun X => (left X, right X)
-    let Y := fun X i => rescaledMelonAffineReadout (X (rescaledMelonTopRow hk i).1)
+    let Y := fun X i => rescaledMelonAffineReadout (X (rescaledMelonTopRow hk i).val)
       ⟨(left X, right X), (hguard X).1.le, (hguard X).2.1.le, (hguard X).2.2.le⟩
     ∃ (κ : @Kernel Ω S m inferInstance) (ht : Measurable[m] times)
         (hm : m ≤ MeasurableSpace.pi),
@@ -399,7 +400,7 @@ theorem rescaledMelon_stopping_gibbs_joint_law {N k : ℕ} (hk : k ≤ N + 1)
   -- Transport the stopped bridge along the inclusion without changing its fibers.
   obtain ⟨κ, hκ, hκeq⟩ := stopped_bridge_kernel_exists hk left right hguard hstop
   let K : @Kernel Ω S MeasurableSpace.pi inferInstance := κ.comap id (fun s hs => hm s hs)
-  let : IsFiniteKernel K := ⟨hκ.1⟩
+  let : IsFiniteKernel K := ⟨hκ.exists_univ_le⟩
   have hKeq (X : Ω) : K X = _ := hκeq X
   have ht' : Measurable[MeasurableSpace.pi] times := ht.mono hm le_rfl
   let J := Kernel.deterministic times ht' ×ₖ K

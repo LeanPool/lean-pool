@@ -249,7 +249,7 @@ def degZeroCorrespondence :
     Divisor.degZero (K := K) (F := F) →+ Divisor.degZero (K := K) (F := F) :=
   ((Divisor.correspondence φ ψ hφ hψ).domRestrict
     (Divisor.degZero (K := K) (F := F))).codRestrict _
-    (fun D => Divisor.correspondence_mem_degZero φ ψ hφ hψ hFI D.2)
+    (fun D => Divisor.correspondence_mem_degZero φ ψ hφ hψ hFI D.property)
 
 @[simp]
 theorem coe_degZeroCorrespondence (D : Divisor.degZero (K := K) (F := F)) :

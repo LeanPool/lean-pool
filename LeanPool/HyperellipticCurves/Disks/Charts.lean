@@ -221,7 +221,8 @@ theorem redPoint_diskPointGeneric (f : O[X]) {a b : O} (hb : b ^ 2 = f.eval a)
 /-- The parametrization `z ↦ (a + z, b · η(z))` is injective (its `x`-coordinate is `a + z`). -/
 theorem diskPointGeneric_injective {f : O[X]} {a b : O} (hb : b ^ 2 = f.eval a)
     (hfa : IsUnit (f.eval a)) (h2 : IsUnit (2 : O)) :
-    Function.Injective fun z : maximalIdeal O ↦ diskPointGeneric (K := K) f hb hfa h2 z.2 := by
+    Function.Injective fun z : maximalIdeal O ↦ diskPointGeneric (K :=
+        K) f hb hfa h2 z.property := by
   intro z₁ z₂ h
   have hx := congrArg CurvePoint.xCoord h
   simp only [xCoord_diskPointGeneric] at hx
@@ -235,7 +236,7 @@ theorem diskPointGeneric_surjective {f : O[X]} {a b : O} (hb : b ^ 2 = f.eval a)
     {P : CurvePoint K (f.map (algebraMap O K))}
     (hP : redPoint P = .affine (residue O a) (residue O b)
             (onCurve_map _ hb)) :
-    ∃ z : maximalIdeal O, diskPointGeneric f hb hfa h2 z.2 = P := by
+    ∃ z : maximalIdeal O, diskPointGeneric f hb hfa h2 z.property = P := by
   obtain ⟨x₀, y₀, hyO, hxr, hyr, hPeq⟩ := exists_lift_of_redPoint_affine hP
   have hzmem : x₀ - a ∈ maximalIdeal O := by rw [← residue_eq_zero_iff, map_sub, hxr, sub_self]
   have hw' : b * PSeries.eval (x₀ - a) (diskSeriesGeneric f a) = y₀ := by
@@ -258,8 +259,8 @@ noncomputable def diskParamGeneric {f : O[X]} {a b : O} (hb : b ^ 2 = f.eval a)
           (onCurve_map _ hb) :
           CurvePoint (ResidueField O) (f.map (residue O))) :=
   Equiv.ofBijective
-    (fun z ↦ ⟨diskPointGeneric f hb hfa h2 z.2,
-      mem_residueDisk.mpr (redPoint_diskPointGeneric f hb hfa h2 z.2)⟩)
+    (fun z ↦ ⟨diskPointGeneric f hb hfa h2 z.property,
+      mem_residueDisk.mpr (redPoint_diskPointGeneric f hb hfa h2 z.property)⟩)
     ⟨fun _ _ h ↦ diskPointGeneric_injective hb hfa h2 (congrArg Subtype.val h),
      fun ⟨_, hP⟩ ↦
       let ⟨z, hz⟩ := diskPointGeneric_surjective hb hfa h2 (mem_residueDisk.mp hP)
@@ -324,7 +325,7 @@ theorem redPoint_diskPointWeierstrass {f : O[X]} (hf : f.Monic) (hdeg : 0 < f.na
 theorem diskPointWeierstrass_injective {f : O[X]} (hf : f.Monic) (hdeg : 0 < f.natDegree)
     {ω : O} (hω : f.eval ω = 0) (hu : IsUnit (f.derivative.eval ω)) :
     Function.Injective fun y : maximalIdeal O ↦
-      diskPointWeierstrass (K := K) hf hdeg hω hu y.2 := by
+      diskPointWeierstrass (K := K) hf hdeg hω hu y.property := by
   intro y₁ y₂ h
   have hy := congrArg CurvePoint.yCoord h
   simp only [yCoord_diskPointWeierstrass] at hy
@@ -337,7 +338,7 @@ theorem diskPointWeierstrass_surjective {f : O[X]} (hf : f.Monic) (hdeg : 0 < f.
     {P : CurvePoint K (f.map (algebraMap O K))}
     (hP : redPoint P = .affine (residue O ω) 0
             (onCurve_map_of_root _ hω)) :
-    ∃ y : maximalIdeal O, diskPointWeierstrass hf hdeg hω hu y.2 = P := by
+    ∃ y : maximalIdeal O, diskPointWeierstrass hf hdeg hω hu y.property = P := by
   obtain ⟨x₀, y₀, hyO, hxr, hyr, hPeq⟩ := exists_lift_of_redPoint_affine hP
   have hymem : y₀ ∈ maximalIdeal O := (residue_eq_zero_iff _).mp hyr
   have hxwr : x₀ = weierstrassRoot hf hdeg hω hu hymem :=
@@ -357,8 +358,8 @@ noncomputable def diskParamWeierstrass {f : O[X]} (hf : f.Monic) (hdeg : 0 < f.n
           (onCurve_map_of_root _ hω) :
           CurvePoint (ResidueField O) (f.map (residue O))) :=
   Equiv.ofBijective
-    (fun y ↦ ⟨diskPointWeierstrass hf hdeg hω hu y.2,
-      mem_residueDisk.mpr (redPoint_diskPointWeierstrass hf hdeg hω hu y.2)⟩)
+    (fun y ↦ ⟨diskPointWeierstrass hf hdeg hω hu y.property,
+      mem_residueDisk.mpr (redPoint_diskPointWeierstrass hf hdeg hω hu y.property)⟩)
     ⟨fun _ _ h ↦ diskPointWeierstrass_injective hf hdeg hω hu (congrArg Subtype.val h),
      fun ⟨_, hP⟩ ↦
       let ⟨y, hy⟩ := diskPointWeierstrass_surjective hf hdeg hω hu (mem_residueDisk.mp hP)

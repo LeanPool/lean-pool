@@ -59,7 +59,7 @@ theorem locallyPathConnectedSpace_of_completelyNormal_locallyConnected_scattered
       obtain ⟨p, ⟨⟨q, hqU⟩, hqs, rfl⟩, W, hW, hWs⟩ :=
         scatteredSpace_iff_exists_isolated.mp ‹_› (Subtype.val '' s) (hs.image Subtype.val)
       refine ⟨⟨q, hqU⟩, hqs, Subtype.val ⁻¹' W,
-        continuous_subtype_val.continuousAt.preimage_mem_nhds hW, fun z ⟨hzW, hzs⟩ ↦ ?_⟩
+        continuous_subtypeVal.continuousAt.preimage_mem_nhds hW, fun z ⟨hzW, hzs⟩ ↦ ?_⟩
       exact Subtype.ext (mem_singleton_iff.mp (hWs ⟨hzW, ⟨z, hzs, rfl⟩⟩))
     have : NormalSpace U := Topology.IsInducing.subtypeVal.completelyNormalSpace.toNormalSpace
     have : StronglyConnectedSpace U :=
@@ -68,7 +68,7 @@ theorem locallyPathConnectedSpace_of_completelyNormal_locallyConnected_scattered
     have : PathPreconnectedSpace U := inferInstance
     refine ⟨U, ⟨hUo.mem_nhds hxU, x, hxU, fun y hy ↦ ?_⟩, hUsub.trans hVsub⟩
     obtain ⟨γ⟩ := PathPreconnectedSpace.joined (X := U) ⟨x, hxU⟩ ⟨y, hy⟩
-    exact ⟨γ.map continuous_subtype_val, fun t ↦ (γ t).property⟩
+    exact ⟨γ.map continuous_subtypeVal, fun t ↦ (γ t).property⟩
   · rintro ⟨U, ⟨hU, -⟩, hUs⟩
     exact Filter.mem_of_superset hU hUs
 

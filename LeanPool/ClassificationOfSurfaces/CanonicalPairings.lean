@@ -87,6 +87,22 @@ private theorem identification_eq_of_source_target_direction
   cases second
   simp_all
 
+private theorem wordEdgeOccurrences_of_compatible
+    {Edge : Type} [DecidableEq Edge] (word : List (SignedDart Edge))
+    (i j : Fin word.length) (direction : PolygonGluing.ParameterDirection)
+    (hcompatible : match direction with
+      | .same => word.get j = word.get i
+      | .opposite => word.get j = SignedDart.flipEquiv Edge (word.get i)) :
+    i ∈ wordEdgeOccurrences word (word.get i).edgeName ∧
+      j ∈ wordEdgeOccurrences word (word.get i).edgeName := by
+  refine ⟨(mem_wordEdgeOccurrences _ _ _).mpr rfl, ?_⟩
+  rw [mem_wordEdgeOccurrences]
+  cases direction with
+  | same => rw [hcompatible]
+  | opposite =>
+      rw [hcompatible]
+      exact SignedDart.edgeName_flip _
+
 theorem nonOrientableCrosscapPosition_zero_ne_one
     {p n : ℕ} (i : Fin p) :
     nonOrientableCrosscapPosition p n i 0 ≠
@@ -298,22 +314,8 @@ theorem mem_nonOrientable_polygonalIdentifications_iff
     rw [oneFace_mem_polygonalIdentifications_iff] at hidentification
     rcases hidentification with
       ⟨i, j, hsource, htarget, hij, _hsourceBoundary, _htargetBoundary, hcompatible⟩
-    have hiMem :
-        i ∈ wordEdgeOccurrences (nonOrientableBoundaryWord p n)
-          (SignedDart.edgeName ((nonOrientableBoundaryWord p n).get i)) := by
-      rw [mem_wordEdgeOccurrences]
-    have hjMem :
-        j ∈ wordEdgeOccurrences (nonOrientableBoundaryWord p n)
-          (SignedDart.edgeName ((nonOrientableBoundaryWord p n).get i)) := by
-      rw [mem_wordEdgeOccurrences]
-      cases hdirection : identification.direction with
-      | same =>
-          simp only [hdirection] at hcompatible
-          rw [hcompatible]
-      | opposite =>
-          simp only [hdirection] at hcompatible
-          rw [hcompatible]
-          exact SignedDart.edgeName_flip _
+    obtain ⟨hiMem, hjMem⟩ := wordEdgeOccurrences_of_compatible
+      (nonOrientableBoundaryWord p n) i j identification.direction hcompatible
     cases hedge :
         SignedDart.edgeName ((nonOrientableBoundaryWord p n).get i) with
     | a k =>
@@ -701,22 +703,8 @@ theorem mem_orientable_polygonalIdentifications_iff
     rw [oneFace_mem_polygonalIdentifications_iff] at hidentification
     rcases hidentification with
       ⟨i, j, hsource, htarget, hij, _hsourceBoundary, _htargetBoundary, hcompatible⟩
-    have hiMem :
-        i ∈ wordEdgeOccurrences (orientableBoundaryWord p n)
-          (SignedDart.edgeName ((orientableBoundaryWord p n).get i)) := by
-      rw [mem_wordEdgeOccurrences]
-    have hjMem :
-        j ∈ wordEdgeOccurrences (orientableBoundaryWord p n)
-          (SignedDart.edgeName ((orientableBoundaryWord p n).get i)) := by
-      rw [mem_wordEdgeOccurrences]
-      cases hdirection : identification.direction with
-      | same =>
-          simp only [hdirection] at hcompatible
-          rw [hcompatible]
-      | opposite =>
-          simp only [hdirection] at hcompatible
-          rw [hcompatible]
-          exact SignedDart.edgeName_flip _
+    obtain ⟨hiMem, hjMem⟩ := wordEdgeOccurrences_of_compatible
+      (orientableBoundaryWord p n) i j identification.direction hcompatible
     cases hedge :
         SignedDart.edgeName ((orientableBoundaryWord p n).get i) with
     | a k =>

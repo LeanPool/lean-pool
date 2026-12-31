@@ -245,7 +245,7 @@ theorem infra_11_11_fl_approx (hpack : IsWorkingPackage W) (hD : D.ProductAxioms
   have hinf : ℵ₀ ≤ μ := W.eligible_infinite μ hμe
   have hpfin : Finite p.idx := Finite.of_equiv PUnit.{u+1} ep.symm
   have hqfin : Finite q.idx := Finite.of_equiv p.idx e
-  have hidx : #p.idx < μ := lt_of_lt_of_le (Cardinal.lt_aleph0_of_finite _) hinf
+  have hidx : #p.idx < μ := lt_of_lt_of_le (Cardinal.mk_lt_aleph0 _) hinf
   obtain ⟨seq, -, hlen, -, hτ⟩ :=
     hseq μ hμ hμe p hpν hidx 0 (lt_of_lt_of_le Cardinal.aleph0_pos hinf)
   have hτ' : seq.τ = ℵ₀ := by rw [hτ]; simp
@@ -285,30 +285,30 @@ theorem infra_11_11_fl_approx (hpack : IsWorkingPackage W) (hD : D.ProductAxioms
           (Gd.F X).flaOcc s (E.onVertex s (geoXP.onVertex s y)) = Z k := by
     intro ι _ Z i hd
     obtain ⟨E, hEb, hE⟩ := fla_iso Gd p.host X hpν _ _
-      (lt_of_lt_of_le (Cardinal.lt_aleph0_of_finite _) hinf) hd
+      (lt_of_lt_of_le (Cardinal.mk_lt_aleph0 _) hinf) hd
     refine ⟨E, hEb, hE (Sum.inl _) s xp hxp_occ, fun k y hy => hE (Sum.inr k) s _ ?_⟩
     rw [fla_geo_occ (Gd.F X) (Gd.F p.host) p.incl geoXP h6 s y, hy]
     rfl
   let Iset : Set seq.κIndex := {i | (Gd.F X).vertex (seq.family i (ep.symm PUnit.unit)).1 = s}
   let r : Iset → ((Gd.G X).vertex s).carrier := fun i =>
-    castCarrier i.2 ((Gd.F X).carrier _ (seq.family i.1 (ep.symm PUnit.unit)).2)
-  have hr_occ : ∀ i : Iset, (Gd.F X).flaOcc s (r i) = seq.family i.1 (ep.symm PUnit.unit) :=
-    fun i => fla_occOf_cast _ _ _ i.2 _
+    castCarrier i.property ((Gd.F X).carrier _ (seq.family i.val (ep.symm PUnit.unit)).2)
+  have hr_occ : ∀ i : Iset, (Gd.F X).flaOcc s (r i) = seq.family i.val (ep.symm PUnit.unit) :=
+    fun i => fla_occOf_cast _ _ _ i.property _
   -- uncountably many rows
   have hI : ℵ₀ < #Iset := by
     have hbad0 := seq.few_exceptions
       (PEmpty.elim : PEmpty.{u+1} → Occurrence K S (W.asSystem _ X)) (by simp [hτ'])
     have hnotI : ∀ i : (Isetᶜ : Set seq.κIndex), ¬ W.DiagramEq (X := p.host) (Y := X)
         (typeJoint (p := p) (PEmpty.elim : PEmpty.{u+1} → Occurrence K S (W.asSystem _ X)))
-        (seqJoint (seq.family i.1) PEmpty.elim) := by
+        (seqJoint (seq.family i.val) PEmpty.elim) := by
       intro i hd
-      obtain ⟨E, -, h1, -⟩ := hrow _ i.1 hd
+      obtain ⟨E, -, h1, -⟩ := hrow _ i.val hd
       obtain ⟨hv, -⟩ := fla_occ_coord _ h1
-      exact i.2 hv
+      exact i.property hv
     have hc : #(Isetᶜ : Set seq.κIndex) ≤ ℵ₀ := by
       refine le_trans (fla_mk_sub (fun x => ¬ W.DiagramEq (X := p.host) (Y := X)
         (typeJoint (p := p) (PEmpty.elim : PEmpty.{u+1} → Occurrence K S (W.asSystem _ X)))
-        (seqJoint (seq.family x) PEmpty.elim)) (fun i : (Isetᶜ : Set seq.κIndex) => i.1)
+        (seqJoint (seq.family x) PEmpty.elim)) (fun i : (Isetᶜ : Set seq.κIndex) => i.val)
         Subtype.val_injective hnotI) (hbad0.trans ?_)
       simp
     by_contra hle0
@@ -323,15 +323,15 @@ theorem infra_11_11_fl_approx (hpack : IsWorkingPackage W) (hD : D.ProductAxioms
         ¬ InClosure ((Gd.G X).indep s) (A ∪ RelativeSpan K (Gd.G X) s) (r i))} ≤ ℵ₀ := by
     intro A hA hAP
     have := hA.to_subtype
-    let ZA : A → Occurrence K S (W.asSystem _ X) := fun a => (Gd.F X).flaOcc s a.1
+    let ZA : A → Occurrence K S (W.asSystem _ X) := fun a => (Gd.F X).flaOcc s a.val
     have hb := seq.few_exceptions ZA (by rw [hτ']; exact Cardinal.mk_le_aleph0)
     have himp : ∀ i : Iset, ¬ (r i ∈ (Gd.G X).inP s ∧
         ¬ InClosure ((Gd.G X).indep s) (A ∪ RelativeSpan K (Gd.G X) s) (r i)) →
         ¬ W.DiagramEq (X := p.host) (Y := X) (typeJoint (p := p) ZA)
-          (seqJoint (seq.family i.1) ZA) := by
+          (seqJoint (seq.family i.val) ZA) := by
       intro i hbad hd
       apply hbad
-      obtain ⟨E, hEb, h1, h2⟩ := hrow ZA i.1 hd
+      obtain ⟨E, hEb, h1, h2⟩ := hrow ZA i.val hd
       have hEr : E.onVertex s xp = r i := fla_occOf_inj _ _ (h1.trans (hr_occ i).symm)
       have hEA : ∀ a ∈ A, E.onVertex s (geoXP.onVertex s a) = a :=
         fun a ha => fla_occOf_inj _ _ (h2 ⟨a, ha⟩ a rfl)
@@ -345,25 +345,25 @@ theorem infra_11_11_fl_approx (hpack : IsWorkingPackage W) (hD : D.ProductAxioms
       rw [himg, hEr]
       exact hcl
     refine le_trans (fla_mk_sub (fun x => ¬ W.DiagramEq (X := p.host) (Y := X)
-      (typeJoint (p := p) ZA) (seqJoint (seq.family x) ZA)) (fun i => i.1.1)
-      (fun a b h => Subtype.ext (Subtype.ext h)) (fun i => himp i.1 i.2)) (hb.trans ?_)
+      (typeJoint (p := p) ZA) (seqJoint (seq.family x) ZA)) (fun i => i.val.val)
+      (fun a b h => Subtype.ext (Subtype.ext h)) (fun i => himp i.val i.property)) (hb.trans ?_)
     exact Cardinal.add_le_aleph0.2 ⟨Cardinal.mk_le_aleph0, le_rfl⟩
   -- the comparison tuple c in V and the majority bound
   let Zc : ULift.{u} (Fin j) → Occurrence K S (W.asSystem _ V) :=
     fun l => (Gd.F V).flaOcc s (c l.down)
   have hmaj := infra_11_11_fl_majority hpack f hf p q e htf seq hlen Zc
     (by rw [hτ']; exact Cardinal.mk_le_aleph0)
-    (lt_of_lt_of_le (Cardinal.lt_aleph0_of_finite _) hinf)
+    (lt_of_lt_of_le (Cardinal.mk_lt_aleph0 _) hinf)
   let Bset : Set Iset := {i | ¬ W.DiagramEq (X := q.host) (Y := V)
     (General.infra612Anchored e q.incl q.val Zc)
-    (seqJoint (fun j => (⟨(seq.family i.1 j).1, f.onVertex (seq.family i.1 j).1
-      (seq.family i.1 j).2⟩ : Occurrence K S (W.asSystem _ V))) Zc)}
+    (seqJoint (fun j => (⟨(seq.family i.val j).1, f.onVertex (seq.family i.val j).1
+      (seq.family i.val j).2⟩ : Occurrence K S (W.asSystem _ V))) Zc)}
   have hB : #Bset ≤ ℵ₀ := by
     refine le_trans (fla_mk_sub (fun x => ¬ W.DiagramEq (X := q.host) (Y := V)
       (General.infra612Anchored e q.incl q.val Zc)
       (seqJoint (fun j => (⟨(seq.family x j).1, f.onVertex (seq.family x j).1
-        (seq.family x j).2⟩ : Occurrence K S (W.asSystem _ V))) Zc)) (fun b : Bset => b.1.1)
-      (fun a b h => Subtype.ext (Subtype.ext h)) (fun b => b.2)) (hmaj.trans ?_)
+        (seq.family x j).2⟩ : Occurrence K S (W.asSystem _ V))) Zc)) (fun b : Bset => b.val.val)
+      (fun a b h => Subtype.ext (Subtype.ext h)) (fun b => b.property)) (hmaj.trans ?_)
     exact Cardinal.add_le_aleph0.2 ⟨Cardinal.mk_le_aleph0, le_rfl⟩
   obtain ⟨g, hgB, hginj, hgind⟩ :=
     infra_11_11_fl_choose K hD hls0 (Gd.P X) s r hI Bset hB hgood (j + 1)
@@ -376,7 +376,7 @@ theorem infra_11_11_fl_approx (hpack : IsWorkingPackage W) (hD : D.ProductAxioms
   · intro k
     have hd := not_not.mp (hgB k)
     obtain ⟨E, hEb, hE⟩ := fla_iso Gd q.host V hqν _ _
-      (lt_of_lt_of_le (Cardinal.lt_aleph0_of_finite _) hinf) hd
+      (lt_of_lt_of_le (Cardinal.mk_lt_aleph0 _) hinf) hd
     refine ⟨E, hEb, ?_, fun l => ?_⟩
     · apply fla_occOf_inj (Gd.F V) s
       rw [hE (Sum.inl (ep.symm PUnit.unit)) s (E0.onVertex s xp) hq_occ,

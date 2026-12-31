@@ -75,8 +75,8 @@ variable {r : ℕ} {M : Type*} [TopologicalSpace M]
 def dualTotalSpaceEquiv :
     TotalSpace (EuclideanSpace ℂ (Fin r)) (DualBundle E) ≃
       TotalSpace (StrongDual ℂ (EuclideanSpace ℂ (Fin r))) (DualBundle E) where
-  toFun p := ⟨p.1, p.2⟩
-  invFun p := ⟨p.1, p.2⟩
+  toFun p := ⟨p.proj, p.snd⟩
+  invFun p := ⟨p.proj, p.snd⟩
   left_inv _ := rfl
   right_inv _ := rfl
 

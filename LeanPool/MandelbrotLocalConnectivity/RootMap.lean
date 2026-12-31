@@ -1211,7 +1211,7 @@ lemma no_opposite (hC : Charts c) {z₀ : ℂ} (h0 : (0 : ℂ) ∉ connectedComp
     exact ((h1.comp hGd.continuousOn hGm).div_const 2).cexp
   have hS2 : ∀ z ∈ V, S z ^ 2 = z / Ψ 0 := fun z hz => by
     rw [hS]; simp only
-    rw [← exp_nat_mul, show ((2 : ℕ) : ℂ) * (l (G z) / 2) = l (G z) by push_cast; ring,
+    rw [← exp_natCast_mul, show ((2 : ℕ) : ℂ) * (l (G z) / 2) = l (G z) by push_cast; ring,
       hle _ (hGm hz), hGr z hz]
   have hS0 : ∀ z, S z ≠ 0 := fun z => exp_ne_zero _
   have h1 : EqOn ((fun z => S (-z)) ^ 2) ((fun z => I * S z) ^ 2) V := fun z hz => by

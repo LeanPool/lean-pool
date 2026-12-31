@@ -45,13 +45,13 @@ theorem exists_law_of_finset {G : SimpleGraph V} {C : ℝ≥0} {M N X : Set V}
       ∀ P ∈ F, P.IsOver G N → ∫⁻ τ, (extCost P.S P.E τ : ℝ≥0∞) ∂μ ≤ C * P.S.card := by
   set L := F.filter (fun P => P.IsOver G N)
   let e := L.equivFin
-  let P : Fin L.card → Pattern V := fun i => (e.symm i).1
-  have hP : ∀ i, (P i).IsOver G N := fun i => (Finset.mem_filter.1 (e.symm i).2).2
+  let P : Fin L.card → Pattern V := fun i => (e.symm i).val
+  have hP : ∀ i, (P i).IsOver G N := fun i => (Finset.mem_filter.1 (e.symm i).property).2
   set roots := L.biUnion Pattern.R
   set U := roots.filter (· ∈ M ∪ X)
   set W := roots.filter (· ∉ M ∪ X)
   have hroots : ∀ i, ∀ v ∈ (P i).R, v ∈ roots := fun i v hv =>
-    Finset.mem_biUnion.2 ⟨(e.symm i).1, (e.symm i).2, hv⟩
+    Finset.mem_biUnion.2 ⟨(e.symm i).val, (e.symm i).property, hv⟩
   have hW : ∀ w ∈ W, w ∉ M ∪ X := fun w hw => (Finset.mem_filter.1 hw).2
   have hWN : (↑W : Set V) ⊆ N \ M := by
     intro w hw

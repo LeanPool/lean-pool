@@ -30,13 +30,13 @@ namespace PLaplace.Paper
 /-- `lem:compact`: compactness. For a Carathéodory field
 `B` with (growth) and energy solutions `U_j` for `(B, λ_j, ℒ_j)`, with energy measures `λ_j` of
 bounded total variation, `ℒ_j → ℒ` in `V'`, traces bounded in `T_g` (Dirichlet), respectively
-`λ_j(Ω̄) + ℒ_j(1) = 0` and `∫_Ω U_j dx = 0` (Neumann):
+`λ_j(Ω‾) + ℒ_j(1) = 0` and `∫_Ω U_j dx = 0` (Neumann):
 (cp1) `{U_j}` is bounded in `W^{1,s}(Ω)` for `1 ≤ s < s*` and `{B(·, DU_j)}` in `L^q(Ω; ℝⁿ)` for
 `1 ≤ q < n/(n-1)`;
 (cp2) every subsequence has a further subsequence and a limit `u` (with weak gradient `Du`) such
 that `U_j → u`, `DU_j → Du` a.e., `U_j → u` in `W^{1,s}(Ω)` and `B(·, DU_j) → B(·, Du)` in
 `L^q(Ω; ℝⁿ)` for every such `s` and `q`;
-(cp3) for every compact `K ⊂ Ω` (and `K = Ω̄` in the Neumann problem) there is `C_K` with
+(cp3) for every compact `K ⊂ Ω` (and `K = Ω‾` in the Neumann problem) there is `C_K` with
 `∫_K |DT_k U_j|^p ≤ C_K (1 + k)` for all `j` and `k > 0`, and the same for every limit `u` as in
 (cp2); if `B` is centered and `ℒ_j = 0`, the bound `C_K k` holds, and in the Neumann problem
 `ν ∫_Ω |DT_k U_j|^p ≤ k ‖λ_j‖`. "The same bounds hold for every limit" is read as applying to
@@ -45,7 +45,7 @@ limits, and `ν ∫_Ω |DT_k u|^p ≤ k liminf ‖λ_{ψ(j)}‖` along the subse
 A limit `u` as in (cp2) is a function with weak gradient `G` to which a subsequence `U_{ψ(j)}`
 converges in all the senses of (cp2).
 The truncation gradient `DT_k v` is `1_{|v| < k} Dv` (Lemma `lem:chain`); `K ∩ Ω` is `K` for
-`K ⊂ Ω` and `Ω` for `K = Ω̄`. -/
+`K ⊂ Ω` and `Ω` for `K = Ω‾`. -/
 theorem lem_compact {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
     (hΩc : IsConnected (Ω : Set (Fin n → ℝ)))

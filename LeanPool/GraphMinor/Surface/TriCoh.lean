@@ -95,9 +95,9 @@ theorem const_of_locally {C : Set X} (hC : IsPreconnected C) {u : X → K}
   have hf : IsLocallyConstant f := by
     rw [IsLocallyConstant.iff_eventually_eq]
     intro x
-    obtain ⟨W, hW, h1⟩ := h x.1 x.2
-    have h2 : Subtype.val ⁻¹' W ∈ 𝓝 x := continuous_subtype_val.continuousAt.preimage_mem_nhds hW
-    exact Filter.mem_of_superset h2 fun y hy => h1 y.1 ⟨hy, y.2⟩
+    obtain ⟨W, hW, h1⟩ := h x.val x.property
+    have h2 : Subtype.val ⁻¹' W ∈ 𝓝 x := continuous_subtypeVal.continuousAt.preimage_mem_nhds hW
+    exact Filter.mem_of_superset h2 fun y hy => h1 y.val ⟨hy, y.property⟩
   exact hf.apply_eq_of_preconnectedSpace ⟨a, ha⟩ ⟨b, hb⟩
 
 /-- Two primitives of the same `φ` differ by a constant on a preconnected common subset. -/
@@ -125,7 +125,7 @@ variable [T2Space X]
 
 /-- Pull back a set to a subtype and count the elements in the intersection. -/
 theorem ncard_val_preimage {α : Type*} (V A : Set α) :
-    ({v : V | v.1 ∈ A}).ncard = (A ∩ V).ncard :=
+    ({v : V | v.val ∈ A}).ncard = (A ∩ V).ncard :=
   Set.ncard_subtype (· ∈ V) A
 
 namespace IsTriang
@@ -135,47 +135,50 @@ variable {V : Set X} {E 𝓕 : Set (Set X)}
 /-- The combinatorics of a triangulation. -/
 noncomputable def cx (h : IsTriang V E 𝓕) (hT : IsClosedSurface X) [ConnectedSpace X] : TriCx V E 𝓕
   where
-  ends e := {v | v.1 ∈ e.1}
-  verts Φ := {v | v.1 ∈ Φ.1}
+  ends e := {v | v.val ∈ e.val}
+  verts Φ := {v | v.val ∈ Φ.val}
   ends_two e := by
     rw [ncard_val_preimage]
-    exact h.ends_ncard e.2
+    exact h.ends_ncard e.property
   ends_inj e f hef := by
-    have hef' : {v : V | v.1 ∈ e.1} = {v : V | v.1 ∈ f.1} := hef
-    refine Subtype.ext (h.simple e.1 e.2 f.1 f.2 ?_)
+    have hef' : {v : V | v.val ∈ e.val} = {v : V | v.val ∈ f.val} := hef
+    refine Subtype.ext (h.simple e.val e.property f.val f.property ?_)
     ext x
     constructor
     · intro hx
-      have : (⟨x, hx.2⟩ : V) ∈ {v : V | v.1 ∈ f.1} := hef' ▸ (hx.1 : (⟨x, hx.2⟩ : V).1 ∈ e.1)
+      have : (⟨x, hx.2⟩ : V) ∈ {v : V | v.val ∈ f.val} := hef' ▸ (hx.1 : (⟨x,
+          hx.2⟩ : V).val ∈ e.val)
       exact ⟨this, hx.2⟩
     · intro hx
-      have : (⟨x, hx.2⟩ : V) ∈ {v : V | v.1 ∈ e.1} := hef' ▸ (hx.1 : (⟨x, hx.2⟩ : V).1 ∈ f.1)
+      have : (⟨x, hx.2⟩ : V) ∈ {v : V | v.val ∈ e.val} := hef' ▸ (hx.1 : (⟨x,
+          hx.2⟩ : V).val ∈ f.val)
       exact ⟨this, hx.2⟩
   verts_three Φ := by
     rw [ncard_val_preimage]
-    exact h.three Φ.1 Φ.2
+    exact h.three Φ.val Φ.property
   pair Φ a ha b hb hab := by
-    obtain ⟨e, he, -, hi⟩ := h.face_pair Φ.2 ⟨ha, a.2⟩ ⟨hb, b.2⟩ (fun h' => hab (Subtype.ext h'))
+    obtain ⟨e, he, -, hi⟩ := h.face_pair Φ.property ⟨ha, a.property⟩ ⟨hb,
+        b.property⟩ (fun h' => hab (Subtype.ext h'))
     refine ⟨⟨e, he⟩, ?_⟩
     ext v
-    have h1 : v.1 ∈ e ∩ V ↔ v.1 ∈ ({a.1, b.1} : Set X) := by rw [hi]
+    have h1 : v.val ∈ e ∩ V ↔ v.val ∈ ({a.val, b.val} : Set X) := by rw [hi]
     constructor
     · intro hv
-      rcases h1.mp ⟨hv, v.2⟩ with h2 | h2
+      rcases h1.mp ⟨hv, v.property⟩ with h2 | h2
       · exact .inl (Subtype.ext h2)
       · exact .inr (Subtype.ext h2)
     · rintro (rfl | rfl)
       · exact (h1.mpr (.inl rfl)).1
       · exact (h1.mpr (.inr rfl)).1
   two e := by
-    have h1 := h.two_faces hT e.2
-    have h2 : Subtype.val '' {Φ : 𝓕 | ({v : V | v.1 ∈ e.1} : Set V) ⊆ {v | v.1 ∈ Φ.1}}
-      = {Φ ∈ 𝓕 | e.1 ⊆ Φ} := by
+    have h1 := h.two_faces hT e.property
+    have h2 : Subtype.val '' {Φ : 𝓕 | ({v : V | v.val ∈ e.val} : Set V) ⊆ {v | v.val ∈ Φ.val}}
+      = {Φ ∈ 𝓕 | e.val ⊆ Φ} := by
       ext Φ
       constructor
       · rintro ⟨Φ', hΦ', rfl⟩
-        refine ⟨Φ'.2, (h.sub_iff e.2 Φ'.2).mpr fun y hy => ?_⟩
-        exact hΦ' (show (⟨y, hy.2⟩ : V).1 ∈ e.1 from hy.1)
+        refine ⟨Φ'.property, (h.sub_iff e.property Φ'.property).mpr fun y hy => ?_⟩
+        exact hΦ' (show (⟨y, hy.2⟩ : V).val ∈ e.val from hy.1)
       · rintro ⟨hΦ, h3⟩
         exact ⟨⟨Φ, hΦ⟩, fun v hv => h3 hv, rfl⟩
     rw [← h1, ← h2, ncard_image_of_injective _ Subtype.val_injective]
@@ -184,42 +187,42 @@ noncomputable def cx (h : IsTriang V E 𝓕) (hT : IsClosedSurface X) [Connected
       obtain ⟨a', ha', rfl⟩ := has
       exact ⟨⟨b, hb.2⟩, hS ⟨e, he⟩ a' ha.1 ⟨b, hb.2⟩ hb.1 ha', rfl⟩) (by
       obtain ⟨v, hv⟩ := hne
-      exact ⟨v.1, ⟨v, hv, rfl⟩, v.2⟩)
+      exact ⟨v.val, ⟨v, hv, rfl⟩, v.property⟩)
     rw [eq_univ_iff_forall]
     intro v
-    obtain ⟨v', hv', h2⟩ := h1 v.2
+    obtain ⟨v', hv', h2⟩ := h1 v.property
     rwa [show v = v' from (Subtype.ext h2).symm]
   dual S hS hne := by
     have h1 := h.dual_conn hT (𝓐 := Subtype.val '' S) (by
       rintro _ ⟨Φ, -, rfl⟩
-      exact Φ.2) (fun e he Φ hΦ Φ' hΦ' h2 h3 => by
+      exact Φ.property) (fun e he Φ hΦ Φ' hΦ' h2 h3 => by
       obtain ⟨Φ₀, hΦ₀, rfl⟩ := hΦ
       exact ⟨⟨Φ', hΦ'⟩, hS ⟨e, he⟩ Φ₀ hΦ₀ ⟨Φ', hΦ'⟩ (fun v hv => h2 hv) (fun v hv => h3 hv),
         rfl⟩) (hne.image _)
     rw [eq_univ_iff_forall]
     intro Φ
-    obtain ⟨Φ', hΦ', h2⟩ : Φ.1 ∈ Subtype.val '' S := by
+    obtain ⟨Φ', hΦ', h2⟩ : Φ.val ∈ Subtype.val '' S := by
       rw [h1]
-      exact Φ.2
+      exact Φ.property
     rwa [show Φ = Φ' from (Subtype.ext h2).symm]
   link w S hS hcl hne Φ' hw := by
-    have h1 := h.link_conn hT w.2 (𝓐 := Subtype.val '' S) (by
+    have h1 := h.link_conn hT w.property (𝓐 := Subtype.val '' S) (by
       rintro _ ⟨Φ, -, rfl⟩
-      exact Φ.2) (by
+      exact Φ.property) (by
       rintro _ ⟨Φ, hΦ, rfl⟩
       exact hS Φ hΦ) (fun e he hwe Φ hΦ Φ₂ hΦ₂ h2 h3 => by
       obtain ⟨Φ₀, hΦ₀, rfl⟩ := hΦ
       exact ⟨⟨Φ₂, hΦ₂⟩, hcl ⟨e, he⟩ hwe Φ₀ hΦ₀ ⟨Φ₂, hΦ₂⟩ (fun v hv => h2 hv) (fun v hv => h3 hv),
-        rfl⟩) (hne.image _) Φ'.2 hw
+        rfl⟩) (hne.image _) Φ'.property hw
     obtain ⟨Φ₂, hΦ₂, h2⟩ := h1
     rwa [show Φ' = Φ₂ from (Subtype.ext h2).symm]
 
 theorem cx_I (h : IsTriang V E 𝓕) (hT : IsClosedSurface X) [ConnectedSpace X] (e : E) (Φ : 𝓕) :
-    (h.cx hT).I e Φ ↔ e.1 ⊆ Φ.1 := by
+    (h.cx hT).I e Φ ↔ e.val ⊆ Φ.val := by
   constructor
   · intro h1
-    refine (h.sub_iff e.2 Φ.2).mpr fun y hy => ?_
-    exact h1 (show (⟨y, hy.2⟩ : V).1 ∈ e.1 from hy.1)
+    refine (h.sub_iff e.property Φ.property).mpr fun y hy => ?_
+    exact h1 (show (⟨y, hy.2⟩ : V).val ∈ e.val from hy.1)
   · exact fun h1 v hv => h1 hv
 
 variable [Fintype V] [Fintype E] [Fintype 𝓕]
@@ -227,7 +230,7 @@ variable [Fintype V] [Fintype E] [Fintype 𝓕]
 /-- The function `y` on the edges records the primitives of `φ` on the faces. -/
 def Rep (V : Set X) (E 𝓕 : Set (Set X)) (φ : X → X → K) (y : E → K) : Prop :=
   ∃ g : Set X → X → K, (∀ Φ ∈ 𝓕, Prim φ Φ (g Φ)) ∧
-    ∀ e : E, ∀ Φ ∈ 𝓕, e.1 ⊆ Φ → ∀ a ∈ e.1 ∩ V, ∀ b ∈ e.1 ∩ V, a ≠ b → y e = g Φ a + g Φ b
+    ∀ e : E, ∀ Φ ∈ 𝓕, e.val ⊆ Φ → ∀ a ∈ e.val ∩ V, ∀ b ∈ e.val ∩ V, a ≠ b → y e = g Φ a + g Φ b
 
 theorem zero3 (a b c : K) : (a + b) + (b + c) + (a + c) = 0 := by
   revert a b c
@@ -304,20 +307,21 @@ theorem exists_rep (h : IsTriang V E 𝓕) (hT : IsClosedSurface X) [ConnectedSp
       refine CharTwo.add_eq_zero.mp ?_
       rw [h4, h3]
       exact CharTwo.add_self_eq_zero _
-  have hdata : ∀ e : E, ∃ (Φ : Set X) (u v : X), Φ ∈ 𝓕 ∧ e.1 ⊆ Φ ∧ u ≠ v ∧ e.1 ∩ V = {u, v}
+  have hdata : ∀ e : E, ∃ (Φ : Set X) (u v : X), Φ ∈ 𝓕 ∧ e.val ⊆ Φ ∧ u ≠ v ∧ e.val ∩ V = {u, v}
     := fun e => by
-    obtain ⟨u, v, huv, -, hi⟩ := h.dis.graph.edge e.1 e.2
-    obtain ⟨x, hxe, hxV⟩ := h.exists_inner e.2
+    obtain ⟨u, v, huv, -, hi⟩ := h.dis.graph.edge e.val e.property
+    obtain ⟨x, hxe, hxV⟩ := h.exists_inner e.property
     obtain ⟨Φ, hΦ, hx⟩ := h.exists_face x
-    exact ⟨Φ, u, v, hΦ, (h.edge_sub e.2 hΦ hxe hxV hx).trans (discBd_subset Φ), huv, hi⟩
+    exact ⟨Φ, u, v, hΦ, (h.edge_sub e.property hΦ hxe hxV hx).trans (discBd_subset Φ), huv, hi⟩
   choose Φ₀ u₀ v₀ hΦ₀ hsub₀ hne₀ hi₀ using hdata
   let y : E → K := fun e => g (Φ₀ e) (u₀ e) + g (Φ₀ e) (v₀ e)
-  have hrep : ∀ e : E, ∀ Φ ∈ 𝓕, e.1 ⊆ Φ → ∀ a ∈ e.1 ∩ V, ∀ b ∈ e.1 ∩ V, a ≠ b → y e = g Φ a + g Φ b
+  have hrep : ∀ e : E, ∀ Φ ∈ 𝓕, e.val ⊆ Φ → ∀ a ∈ e.val ∩ V, ∀ b ∈ e.val ∩ V, a ≠ b → y e = g Φ a +
+      g Φ b
     := by
     intro e Φ hΦ hs a ha b hb hab
-    have hu : u₀ e ∈ e.1 ∩ V := hi₀ e ▸ Or.inl rfl
-    have hv : v₀ e ∈ e.1 ∩ V := hi₀ e ▸ Or.inr rfl
-    have h1 : y e = g Φ (u₀ e) + g Φ (v₀ e) := agree e.1 e.2 _ (hΦ₀ e) Φ hΦ
+    have hu : u₀ e ∈ e.val ∩ V := hi₀ e ▸ Or.inl rfl
+    have hv : v₀ e ∈ e.val ∩ V := hi₀ e ▸ Or.inr rfl
+    have h1 : y e = g Φ (u₀ e) + g Φ (v₀ e) := agree e.val e.property _ (hΦ₀ e) Φ hΦ
       (hsub₀ e) hs _ hu.1 _ hv.1
     rw [h1]
     have ha' : a ∈ ({u₀ e, v₀ e} : Set X) := hi₀ e ▸ ha
@@ -329,45 +333,45 @@ theorem exists_rep (h : IsTriang V E 𝓕) (hT : IsClosedSurface X) [ConnectedSp
     · exact absurd (h2.trans h3.symm) hab
   refine ⟨y, ?_, g, hg, hrep⟩
   funext Φ
-  obtain ⟨a, b, c, hab, hac, hbc, hE⟩ := h.exists_verts Φ.2
-  have ha : a ∈ Φ.1 ∩ V := hE ▸ Or.inl rfl
-  have hb : b ∈ Φ.1 ∩ V := hE ▸ Or.inr (Or.inl rfl)
-  have hc : c ∈ Φ.1 ∩ V := hE ▸ Or.inr (Or.inr rfl)
+  obtain ⟨a, b, c, hab, hac, hbc, hE⟩ := h.exists_verts Φ.property
+  have ha : a ∈ Φ.val ∩ V := hE ▸ Or.inl rfl
+  have hb : b ∈ Φ.val ∩ V := hE ▸ Or.inr (Or.inl rfl)
+  have hc : c ∈ Φ.val ∩ V := hE ▸ Or.inr (Or.inr rfl)
   obtain ⟨e₁, h1, e₂, h2, e₃, h3, s1, s2, s3, i1, i2, i3, n12, n13, n23⟩
-    := h.exists_three_edges Φ.2 ha hb hc hab hac hbc
+    := h.exists_three_edges Φ.property ha hb hc hab hac hbc
   have hn : ∀ {e f : Set X} (he : e ∈ E) (hf : f ∈ E), e ≠ f → (⟨e, he⟩ : E) ≠ ⟨f, hf⟩
     := fun _ _ hn h' => hn (congrArg Subtype.val h')
   rw [(h.cx hT).sum_three y Φ ((h.cx_I hT ⟨e₁, h1⟩ Φ).mpr s1) ((h.cx_I hT ⟨e₂, h2⟩ Φ).mpr s2)
     ((h.cx_I hT ⟨e₃, h3⟩ Φ).mpr s3) (hn _ _ n12) (hn _ _ n13) (hn _ _ n23)]
-  rw [hrep ⟨e₁, h1⟩ Φ Φ.2 s1 a (i1 ▸ Or.inl rfl) b (i1 ▸ Or.inr rfl) hab,
-    hrep ⟨e₂, h2⟩ Φ Φ.2 s2 b (i2 ▸ Or.inl rfl) c (i2 ▸ Or.inr rfl) hbc,
-    hrep ⟨e₃, h3⟩ Φ Φ.2 s3 a (i3 ▸ Or.inl rfl) c (i3 ▸ Or.inr rfl) hac]
+  rw [hrep ⟨e₁, h1⟩ Φ Φ.property s1 a (i1 ▸ Or.inl rfl) b (i1 ▸ Or.inr rfl) hab,
+    hrep ⟨e₂, h2⟩ Φ Φ.property s2 b (i2 ▸ Or.inl rfl) c (i2 ▸ Or.inr rfl) hbc,
+    hrep ⟨e₃, h3⟩ Φ Φ.property s3 a (i3 ▸ Or.inl rfl) c (i3 ▸ Or.inr rfl) hac]
   exact zero3 _ _ _
 
 omit [Fintype ↑V] [Fintype ↑E] [Fintype ↑𝓕] in
 /-- The ends of an edge in the complex. -/
 theorem cx_ends (h : IsTriang V E 𝓕) (hT : IsClosedSurface X) [ConnectedSpace X] (e : E) {a b : X}
   (ha : a ∈ V) (hb : b ∈ V)
-    (hi : e.1 ∩ V = {a, b}) : (h.cx hT).ends e = {⟨a, ha⟩, ⟨b, hb⟩} := by
+    (hi : e.val ∩ V = {a, b}) : (h.cx hT).ends e = {⟨a, ha⟩, ⟨b, hb⟩} := by
   ext v
-  change v.1 ∈ e.1 ↔ _
+  change v.val ∈ e.val ↔ _
   constructor
   · intro hv
-    have : v.1 ∈ ({a, b} : Set X) := hi ▸ ⟨hv, v.2⟩
+    have : v.val ∈ ({a, b} : Set X) := hi ▸ ⟨hv, v.property⟩
     rcases this with h1 | h1
     · exact .inl (Subtype.ext h1)
     · exact .inr (Subtype.ext h1)
   · rintro (rfl | rfl)
-    · exact (hi ▸ (Or.inl rfl) : a ∈ e.1 ∩ V).1
-    · exact (hi ▸ (Or.inr rfl) : b ∈ e.1 ∩ V).1
+    · exact (hi ▸ (Or.inl rfl) : a ∈ e.val ∩ V).1
+    · exact (hi ▸ (Or.inr rfl) : b ∈ e.val ∩ V).1
 
 omit [Fintype ↑V] [Fintype ↑E] [Fintype ↑𝓕] in
-theorem exists_edge_face (h : IsTriang V E 𝓕) (e : E) : ∃ (Φ : Set X) (u v : X), Φ ∈ 𝓕 ∧ e.1 ⊆ Φ
-  ∧ u ≠ v ∧ e.1 ∩ V = {u, v} := by
-  obtain ⟨u, v, huv, -, hi⟩ := h.dis.graph.edge e.1 e.2
-  obtain ⟨x, hxe, hxV⟩ := h.exists_inner e.2
+theorem exists_edge_face (h : IsTriang V E 𝓕) (e : E) : ∃ (Φ : Set X) (u v : X), Φ ∈ 𝓕 ∧ e.val ⊆ Φ
+  ∧ u ≠ v ∧ e.val ∩ V = {u, v} := by
+  obtain ⟨u, v, huv, -, hi⟩ := h.dis.graph.edge e.val e.property
+  obtain ⟨x, hxe, hxV⟩ := h.exists_inner e.property
   obtain ⟨Φ, hΦ, hx⟩ := h.exists_face x
-  exact ⟨Φ, u, v, hΦ, (h.edge_sub e.2 hΦ hxe hxV hx).trans (discBd_subset Φ), huv, hi⟩
+  exact ⟨Φ, u, v, hΦ, (h.edge_sub e.property hΦ hxe hxV hx).trans (discBd_subset Φ), huv, hi⟩
 
 omit [Fintype ↑E] [Fintype ↑𝓕] in
 /-- **Equivalent local cocycles give cocycles that differ by a coboundary.** -/
@@ -378,16 +382,17 @@ theorem rep_coboundary (h : IsTriang V E 𝓕) (hT : IsClosedSurface X) [Connect
   obtain ⟨g, hg, hrep⟩ := hy
   obtain ⟨g', hg', hrep'⟩ := hy'
   obtain ⟨h₀, N, hN, hrel⟩ := hr
-  refine ⟨fun v => h₀ v.1, ?_⟩
+  refine ⟨fun v => h₀ v.val, ?_⟩
   funext e
   obtain ⟨Φ, u, v, hΦ, hs, huv, hi⟩ := h.exists_edge_face e
-  have hu : u ∈ e.1 ∩ V := hi ▸ Or.inl rfl
-  have hv : v ∈ e.1 ∩ V := hi ▸ Or.inr rfl
+  have hu : u ∈ e.val ∩ V := hi ▸ Or.inl rfl
+  have hv : v ∈ e.val ∩ V := hi ▸ Or.inr rfl
   have hne : (⟨u, hu.2⟩ : V) ≠ ⟨v, hv.2⟩ := fun h' => huv (congrArg Subtype.val h')
   rw [(h.cx hT).sum_ends e hne (h.cx_ends hT e hu.2 hv.2 hi), Pi.add_apply,
     hrep e Φ hΦ hs u hu v hv huv,
     hrep' e Φ hΦ hs u hu v hv huv]
-  have hc := const_of_locally (h.isPreconnected_edge e.2) (u := fun x => g Φ x + g' Φ x + h₀ x)
+  have hc := const_of_locally (h.isPreconnected_edge e.property) (u := fun x => g Φ x + g' Φ x +
+      h₀ x)
     (fun p hp => by
     obtain ⟨W, hW, h1⟩ := hg Φ hΦ p (hs hp)
     obtain ⟨W', hW', h2⟩ := hg' Φ hΦ p (hs hp)

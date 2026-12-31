@@ -5,6 +5,7 @@ Authors: Lean Pool contributors
 -/
 module
 
+public import LeanPool.LinearGroupsZModN.FiniteRing
 public import LeanPool.LinearGroupsZModN.Index
 public import LeanPool.LinearGroupsZModN.Unimodular
 meta import LeanPoolLinters.Challenge
@@ -14,6 +15,34 @@ meta import LeanPoolLinters.Challenge
 challenge_pair
 
 open LeanPool.LinearGroupsZModN Matrix
+
+public theorem problem_card_GL_finite :
+    ∀ (R : Type*) [CommRing R] [Finite R] [Fintype (MaximalSpectrum R)] (n : ℕ),
+      (Nat.card (GL (Fin n) R) : ℚ) = (Nat.card R : ℚ) ^ (n * n) *
+        ∏ m : MaximalSpectrum R, ∏ i ∈ Finset.Icc 1 n,
+          (1 - ((Nat.card (R ⧸ m.asIdeal) : ℚ) ^ i)⁻¹) :=
+  sorry
+
+public theorem problem_card_SL_finite :
+    ∀ (R : Type*) [CommRing R] [Finite R] [Fintype (MaximalSpectrum R)] (n : ℕ) [NeZero n],
+      (Nat.card (SpecialLinearGroup (Fin n) R) : ℚ) = (Nat.card R : ℚ) ^ (n * n - 1) *
+        ∏ m : MaximalSpectrum R, ∏ i ∈ Finset.Icc 2 n,
+          (1 - ((Nat.card (R ⧸ m.asIdeal) : ℚ) ^ i)⁻¹) :=
+  sorry
+
+public theorem problem_card_isUnimodular_finite :
+    ∀ (R : Type*) [CommRing R] [Finite R] [Fintype (MaximalSpectrum R)] (n : ℕ),
+      (Nat.card {v : Fin n → R // Module.IsUnimodular R v} : ℚ) = (Nat.card R : ℚ) ^ n *
+        ∏ m : MaximalSpectrum R, (1 - ((Nat.card (R ⧸ m.asIdeal) : ℚ) ^ n)⁻¹) :=
+  sorry
+
+public theorem problem_index_ker_map_eq :
+    ∀ {A R : Type*} [CommRing A] [CommRing R] {φ : A →+* R} [Finite R]
+      [Fintype (MaximalSpectrum R)], Function.Surjective φ → ∀ (n : ℕ) [NeZero n],
+      ((SpecialLinearGroup.map (n := Fin n) φ).ker.index : ℚ) = (Nat.card R : ℚ) ^ (n * n - 1) *
+        ∏ m : MaximalSpectrum R, ∏ i ∈ Finset.Icc 2 n,
+          (1 - ((Nat.card (R ⧸ m.asIdeal) : ℚ) ^ i)⁻¹) :=
+  sorry
 
 public theorem problem_card_GL_of_isLocalHom :
     ∀ {n : Type*} [Fintype n] [DecidableEq n] {R S : Type*} [CommRing R] [CommRing S]

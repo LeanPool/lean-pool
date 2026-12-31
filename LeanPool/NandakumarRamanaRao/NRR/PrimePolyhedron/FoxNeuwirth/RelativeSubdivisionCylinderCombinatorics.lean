@@ -182,16 +182,16 @@ noncomputable def spatialPoint
 /-- Time barycentric interpolation of a recursive cylinder cell. -/
 noncomputable def timePoint
     (d : Nat) (q : Cell d) (w : Delta (d + 1)) : Set.Icc (0 : Real) 1 :=
-  ⟨∑ i : Fin (d + 2), w i * (vertex d q i).2.1, by
+  ⟨∑ i : Fin (d + 2), w i * (vertex d q i).2.val, by
     constructor
     · exact Finset.sum_nonneg fun i _ =>
-        mul_nonneg (SphereOddDegree.FiniteSimplex.zero_le w i) (vertex d q i).2.2.1
+        mul_nonneg (SphereOddDegree.FiniteSimplex.zero_le w i) (vertex d q i).2.property.1
     · calc
-        ∑ i : Fin (d + 2), w i * (vertex d q i).2.1
+        ∑ i : Fin (d + 2), w i * (vertex d q i).2.val
             ≤ ∑ i : Fin (d + 2), w i * 1 := by
               apply Finset.sum_le_sum
               intro i hi
-              exact mul_le_mul_of_nonneg_left (vertex d q i).2.2.2
+              exact mul_le_mul_of_nonneg_left (vertex d q i).2.property.2
                 (SphereOddDegree.FiniteSimplex.zero_le w i)
         _ = 1 := by simp [SphereOddDegree.FiniteSimplex.sum_eq_one w]⟩
 
@@ -218,21 +218,21 @@ theorem chart_spatial_affine
 /-- The time coordinate is the barycentric interpolation of declared vertex times. -/
 theorem chart_time_affine
     (d : Nat) (q : Cell d) (w : Delta (d + 1)) :
-    (chart d q w).2.1 =
-      ∑ i : Fin (d + 2), w i * (vertex d q i).2.1 := rfl
+    (chart d q w).2.val =
+      ∑ i : Fin (d + 2), w i * (vertex d q i).2.val := rfl
 
 @[simp] theorem timePoint_lower
     (d : Nat) (w : Delta (d + 1)) :
-    (timePoint d (lowerCell d) w).1 = w 0 / 2 := by
-  change (∑ i : Fin (d + 2), w i * (vertex d (lowerCell d) i).2.1) = w 0 / 2
+    (timePoint d (lowerCell d) w).val = w 0 / 2 := by
+  change (∑ i : Fin (d + 2), w i * (vertex d (lowerCell d) i).2.val) = w 0 / 2
   rw [Fin.sum_univ_succ]
   simp [vertex_zero, vertex_succ_lower, apex, lowerBoundaryVertex]
   ring
 
 @[simp] theorem timePoint_upper
     (d : Nat) (pi : Equiv.Perm (Fin (d + 1))) (w : Delta (d + 1)) :
-    (timePoint d (upperCell d pi) w).1 = 1 - w 0 / 2 := by
-  change (∑ i : Fin (d + 2), w i * (vertex d (upperCell d pi) i).2.1) =
+    (timePoint d (upperCell d pi) w).val = 1 - w 0 / 2 := by
+  change (∑ i : Fin (d + 2), w i * (vertex d (upperCell d pi) i).2.val) =
     1 - w 0 / 2
   rw [Fin.sum_univ_succ]
   simp [vertex_zero, vertex_succ_upper, apex, upperBoundaryVertex]
@@ -242,10 +242,10 @@ theorem chart_time_affine
 
 @[simp] theorem timePoint_side
     (d : Nat) (k : Fin (d + 2)) (q : Cell d) (w : Delta (d + 2)) :
-    (timePoint (d + 1) (sideCell d k q) w).1 =
-      w 0 / 2 + ∑ i : Fin (d + 2), w i.succ * (vertex d q i).2.1 := by
+    (timePoint (d + 1) (sideCell d k q) w).val =
+      w 0 / 2 + ∑ i : Fin (d + 2), w i.succ * (vertex d q i).2.val := by
   change (∑ i : Fin (d + 3), w i *
-      (vertex (d + 1) (sideCell d k q) i).2.1) = _
+      (vertex (d + 1) (sideCell d k q) i).2.val) = _
   rw [Fin.sum_univ_succ]
   simp [vertex_zero, vertex_succ_side, apex, sidePoint]
   ring
@@ -282,7 +282,7 @@ theorem chart_time_affine
 theorem chart_lower_injective (d : Nat) :
     Function.Injective (chart d (lowerCell d)) := by
   intro x y hxy
-  have ht := congrArg (fun z : Delta d × Set.Icc (0 : Real) 1 => z.2.1) hxy
+  have ht := congrArg (fun z : Delta d × Set.Icc (0 : Real) 1 => z.2.val) hxy
   have h0 : x 0 = y 0 := by
     simp only [chart, timePoint_lower] at ht
     linarith
@@ -301,7 +301,7 @@ theorem chart_upper_injective
     (d : Nat) (pi : Equiv.Perm (Fin (d + 1))) :
     Function.Injective (chart d (upperCell d pi)) := by
   intro x y hxy
-  have ht := congrArg (fun z : Delta d × Set.Icc (0 : Real) 1 => z.2.1) hxy
+  have ht := congrArg (fun z : Delta d × Set.Icc (0 : Real) 1 => z.2.val) hxy
   have h0 : x 0 = y 0 := by
     simp only [chart, timePoint_upper] at ht
     linarith
@@ -343,7 +343,7 @@ theorem vertex_injective_of_chart_injective
 /-- A facet is entirely at time zero exactly for the coarse lower base facet. -/
 theorem lowerFacet_classification
     (d : Nat) (q : Cell d) (j : Fin (d + 2))
-    (h : ∀ i : Fin (d + 1), (vertex d q (j.succAbove i)).2.1 = 0) :
+    (h : ∀ i : Fin (d + 1), (vertex d q (j.succAbove i)).2.val = 0) :
     q = lowerCell d ∧ j = 0 := by
   have hj : j = 0 := by
     by_contra hjne
@@ -362,7 +362,7 @@ theorem lowerFacet_classification
         · rfl
         · exfalso
           have hu := h 0
-          change (upperBoundaryVertex 0 pi 0).2.1 = 0 at hu
+          change (upperBoundaryVertex 0 pi 0).2.val = 0 at hu
           norm_num [upperBoundaryVertex] at hu
     | succ d =>
         rcases q with q | q
@@ -370,19 +370,19 @@ theorem lowerFacet_classification
         · rcases q with pi | side
           · exfalso
             have hu := h 0
-            change (upperBoundaryVertex (d + 1) pi 0).2.1 = 0 at hu
+            change (upperBoundaryVertex (d + 1) pi 0).2.val = 0 at hu
             norm_num [upperBoundaryVertex] at hu
           · rcases side with ⟨k, r⟩
             exfalso
             have hs := h 0
-            change (sidePoint d k (vertex d r 0)).2.1 = 0 at hs
+            change (sidePoint d k (vertex d r 0)).2.val = 0 at hs
             simp [sidePoint, vertex_zero, apex] at hs
   · rfl
 
 /-- A facet is entirely at time one exactly for an upper barycentric base facet. -/
 theorem upperFacet_classification
     (d : Nat) (q : Cell d) (j : Fin (d + 2))
-    (h : ∀ i : Fin (d + 1), (vertex d q (j.succAbove i)).2.1 = 1) :
+    (h : ∀ i : Fin (d + 1), (vertex d q (j.succAbove i)).2.val = 1) :
     j = 0 ∧ ∃ pi : Equiv.Perm (Fin (d + 1)), q = upperCell d pi := by
   have hj : j = 0 := by
     by_contra hjne
@@ -400,21 +400,21 @@ theorem upperFacet_classification
       rcases q with q | pi
       · exfalso
         have hl := h 0
-        change (lowerBoundaryVertex 0 0).2.1 = 1 at hl
+        change (lowerBoundaryVertex 0 0).2.val = 1 at hl
         norm_num [lowerBoundaryVertex] at hl
       · exact ⟨pi, rfl⟩
   | succ d =>
       rcases q with q | q
       · exfalso
         have hl := h 0
-        change (lowerBoundaryVertex (d + 1) 0).2.1 = 1 at hl
+        change (lowerBoundaryVertex (d + 1) 0).2.val = 1 at hl
         norm_num [lowerBoundaryVertex] at hl
       · rcases q with pi | side
         · exact ⟨pi, rfl⟩
         · rcases side with ⟨k, r⟩
           exfalso
           have hs := h 0
-          change (sidePoint d k (vertex d r 0)).2.1 = 1 at hs
+          change (sidePoint d k (vertex d r 0)).2.val = 1 at hs
           simp [sidePoint, vertex_zero, apex] at hs
 
 /-- The coordinates after the leading cone coordinate sum to `1 - w 0`. -/
@@ -495,8 +495,8 @@ Away from the apex, a side time chart is the affine cone on its base chart.
 theorem timePoint_side_decompose
     (d : Nat) (k : Fin (d + 2)) (q : Cell d)
     (w : Delta (d + 2)) (hw : w 0 ≠ 1) :
-    (timePoint (d + 1) (sideCell d k q) w).1 =
-      w 0 / 2 + (1 - w 0) * (timePoint d q (coneTail w)).1 := by
+    (timePoint (d + 1) (sideCell d k q) w).val =
+      w 0 / 2 + (1 - w 0) * (timePoint d q (coneTail w)).val := by
   rw [ timePoint_side, timePoint ];
   simp +decide [ Finset.mul_sum _ _ _, mul_assoc, mul_left_comm,  hw, coneTail_apply,
     div_eq_inv_mul ];
@@ -540,7 +540,7 @@ theorem chart_side_injective
         have h1 : 1 - y 0 ≠ 0 := sub_ne_zero.mpr (Ne.symm hy)
         exact mul_left_cancel₀ h1 h_sub
       · apply Subtype.ext
-        have ht := congrArg (fun z : Delta (d + 1) × Set.Icc (0 : Real) 1 => z.2.1) hxy
+        have ht := congrArg (fun z : Delta (d + 1) × Set.Icc (0 : Real) 1 => z.2.val) hxy
         dsimp [chart] at ht
         rw [timePoint_side_decompose _ _ _ _ hx,
             timePoint_side_decompose _ _ _ _ hy] at ht
@@ -590,7 +590,7 @@ def coefficientInt : (d : Nat) → Cell d → Int
   | _d + 1, Sum.inl _ => -1
   | _d + 1, Sum.inr (Sum.inl pi) => Equiv.Perm.sign pi
   | d + 1, Sum.inr (Sum.inr (k, q)) =>
-      -((-1 : Int) ^ k.1) * coefficientInt d q
+      -((-1 : Int) ^ k.val) * coefficientInt d q
 
 /-- Orientation coefficient with values in an arbitrary commutative ring. -/
 noncomputable def coefficient
@@ -600,7 +600,7 @@ noncomputable def coefficient
   | _d + 1, Sum.inl _ => -1
   | _d + 1, Sum.inr (Sum.inl pi) => permSignCoeff R pi
   | d + 1, Sum.inr (Sum.inr (k, q)) =>
-      -((-1 : R) ^ k.1) * coefficient R d q
+      -((-1 : R) ^ k.val) * coefficient R d q
 
 @[simp] theorem coefficientInt_lower (d : Nat) :
     coefficientInt d (lowerCell d) = -1 := by
@@ -614,7 +614,7 @@ noncomputable def coefficient
 @[simp] theorem coefficientInt_side
     (d : Nat) (k : Fin (d + 2)) (q : Cell d) :
     coefficientInt (d + 1) (sideCell d k q) =
-      -((-1 : Int) ^ k.1) * coefficientInt d q := rfl
+      -((-1 : Int) ^ k.val) * coefficientInt d q := rfl
 
 @[simp] theorem coefficient_lower
     (R : Type) [CommRing R] (d : Nat) :
@@ -631,7 +631,7 @@ noncomputable def coefficient
     (R : Type) [CommRing R]
     (d : Nat) (k : Fin (d + 2)) (q : Cell d) :
     coefficient R (d + 1) (sideCell d k q) =
-      -((-1 : R) ^ k.1) * coefficient R d q := rfl
+      -((-1 : R) ^ k.val) * coefficient R d q := rfl
 
 /-- Ordered vertex signature of the cone-base facet. -/
 noncomputable def baseFacetVertex
@@ -684,7 +684,7 @@ noncomputable def sidePairing
     (W : (Fin (d + 2) → Delta (d + 1) × Set.Icc (0 : Real) 1) → R) : R :=
   ∑ k : Fin (d + 2),
     ∑ q : Cell d,
-      (-((-1 : R) ^ k.1) * coefficient R d q) *
+      (-((-1 : R) ^ k.val) * coefficient R d q) *
         W (fun i => sidePoint d k (vertex d q i))
 
 /-
@@ -742,7 +742,7 @@ Every declared cylinder vertex at time zero is one of the coarse lower-boundary 
 -/
 theorem vertex_eq_lowerBoundaryVertex_of_time_eq_zero :
     ∀ (d : Nat) (q : Cell d) (i : Fin (d + 2)),
-      (vertex d q i).2.1 = 0 →
+      (vertex d q i).2.val = 0 →
         ∃ j : Fin (d + 1), vertex d q i = lowerBoundaryVertex d j := by
   intro d;
   induction d with

@@ -30,8 +30,9 @@ private def candidate22Natural47PackedCoeff : CompactQuaternaryCoefficients :=
 private def candidate22Natural47PackedStep : List Bool :=
   [false, false, true, true, false, false, true, false, false, true]
 
-private def candidate22Natural47PackedB000 : BitPlane.InitialBatch :=
-  ⟨⟨⟨[freelyPackedNat%[
+/-- Chunk 0 of the table `candidate22Natural47PackedB000`. -/
+private def candidate22Natural47PackedB000Chunk0 : BitPlane.Vector :=
+  ⟨⟨[freelyPackedNat%[
       0x255bd154d463a014b7bc1b3000014541,
       0xf6661d001c67c130cc3ff9fed9dd32ec1c2428b9e1ca88e32e73f999b931a15e,
       0x679ccd0637231a8a0c11399983a37c77b051e45316382c32babc82150cab8c32
@@ -173,8 +174,11 @@ private def candidate22Natural47PackedB000 : BitPlane.InitialBatch :=
             0x1ffffe01f91fffc21fffdf900003fff8,
             0x7e0007f00601fffc03000000087fff3f86007fff3ffffffffff000007f0fffff,
             0xffffffffff003ffffff8e007ffffffffffffffffffffffffffffffffffffc0c5
-          ]]⟩⟩,
-    [freelyPackedNat%[
+          ]]⟩⟩
+
+/-- Chunk 1 of the table `candidate22Natural47PackedB000`. -/
+private def candidate22Natural47PackedB000Chunk1 : BitPlane.Words :=
+  [freelyPackedNat%[
         0x3fff8155fd7fffd4a0001fb00017fff9,
         0x80661ff01e67fffccc3ffffff98000ff9e667fffc00000000003f999ff3fffff,
         0xffffffffff333ffffff99998000fffffffffffffffffffffffffffffffffccf3
@@ -249,7 +253,10 @@ private def candidate22Natural47PackedB000 : BitPlane.InitialBatch :=
           0xfff000000000000000000000000000003ffffffc0000003ffffffc0000000000
         ],
       0xf0000000000000000000000000000000000003fffffffffffffc00000000000000000,
-      0xfffffc0000000000000000000000000000000],
+      0xfffffc0000000000000000000000000000000]
+
+private def candidate22Natural47PackedB000 : BitPlane.InitialBatch :=
+  ⟨candidate22Natural47PackedB000Chunk0, candidate22Natural47PackedB000Chunk1,
     freelyPackedNat%[
         0xfffbe00f80fffc00fffcf87ffe1fffa,
         0xbeaaabf7eaaafffd555ffffffabfff5faaaabfff5ffffffffff5faaabf57ffff,

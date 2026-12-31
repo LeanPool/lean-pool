@@ -101,13 +101,13 @@ omit [Algebra k K] [IsScalarTower k k[X] K] in
 theorem one_mem : memRRspace k K 0 1 := fun v => by
   rw [Valuation.map_one (placeValuation k K v)]
   change (1 : WithZero (Multiplicative ℤ)) ≤ WithZero.exp ((0 : DivisorA k K) v)
-  rw [Finsupp.zero_apply, ← WithZero.exp_zero]
+  rw [zero_apply, ← WithZero.exp_zero]
 
 omit [Algebra k K] [IsScalarTower k k[X] K] in
 theorem mul_mem {D E : DivisorA k K} {f g : K} (hf : memRRspace k K D f)
     (hg : memRRspace k K E g) :
     memRRspace k K (D + E) (f * g) := fun v => by
-  rw [Valuation.map_mul (placeValuation k K v), Finsupp.add_apply]
+  rw [Valuation.map_mul (placeValuation k K v), add_apply]
   calc placeValuation k K v f * placeValuation k K v g
         ≤ WithZero.exp (D v) * WithZero.exp (E v) := mul_le_mul' (hf v) (hg v)
     _ = WithZero.exp (D v + E v) := by rw [← WithZero.exp_add]
@@ -165,7 +165,7 @@ noncomputable def RRspaceAddPrincipalEquiv (D : DivisorA k K) (x : Kˣ) :
       WithZero.exp (-(principalDivisorA k K (Additive.ofMul x) v)) at hxval
     rw [hxval]
     have hf := f.property v
-    rw [Finsupp.add_apply, WithZero.exp_add] at hf
+    rw [add_apply, WithZero.exp_add] at hf
     calc
       WithZero.exp (-(principalDivisorA k K (Additive.ofMul x) v)) *
           placeValuation k K v f.val ≤
@@ -188,7 +188,7 @@ noncomputable def RRspaceAddPrincipalEquiv (D : DivisorA k K) (x : Kˣ) :
         WithZero.exp (principalDivisorA k K (Additive.ofMul x) v) := by
       change placeValuation k K v ((x⁻¹ : Kˣ) : K) = _ at hxinv ⊢
       simpa using hxinv
-    rw [hxinv', Finsupp.add_apply, WithZero.exp_add]
+    rw [hxinv', add_apply, WithZero.exp_add]
     calc
       WithZero.exp (principalDivisorA k K (Additive.ofMul x) v) *
           placeValuation k K v f.val ≤
@@ -467,7 +467,7 @@ theorem finiteDimensional_add_single_one (D : DivisorA k K) (v : PlaceA k K)
   have hle : RRspace k K D ≤ RRspace k K (D + Finsupp.single v 1) := by
     apply RRspace_mono k K
     intro w
-    simp only [Finsupp.add_apply]
+    simp only [add_apply]
     exact le_add_of_nonneg_right (by
       simp only [Finsupp.single_apply]
       split <;> omega)
@@ -526,7 +526,7 @@ theorem finiteDimensional_add_single_nat (D : DivisorA k K) (v : PlaceA k K)
           (D + Finsupp.single v (n : ℤ)) + Finsupp.single v 1 := by
         classical
         ext w
-        simp only [Finsupp.add_apply, Finsupp.single_apply]
+        simp only [add_apply, Finsupp.single_apply]
         split <;> omega
       rw [heq]
       exact hfin
@@ -573,7 +573,7 @@ theorem finrankRRspaceDiff_single_nat_le (D : DivisorA k K) (v : PlaceA k K)
       have hDM : D ≤ M := by
         intro w
         dsimp only [M]
-        simp only [Finsupp.add_apply]
+        simp only [add_apply]
         exact le_add_of_nonneg_right (by
           classical
           simp only [Finsupp.single_apply]
@@ -581,7 +581,7 @@ theorem finrankRRspaceDiff_single_nat_le (D : DivisorA k K) (v : PlaceA k K)
       have hMN : M ≤ N := by
         intro w
         dsimp only [N]
-        simp only [Finsupp.add_apply]
+        simp only [add_apply]
         exact le_add_of_nonneg_right (by
           classical
           simp only [Finsupp.single_apply]
@@ -598,7 +598,7 @@ theorem finrankRRspaceDiff_single_nat_le (D : DivisorA k K) (v : PlaceA k K)
       have heq : D + Finsupp.single v ((n + 1 : ℕ) : ℤ) = N := by
         classical
         ext w
-        simp only [N, M, Finsupp.add_apply, Finsupp.single_apply]
+        simp only [N, M, add_apply, Finsupp.single_apply]
         split <;> omega
       rw [heq]
       simpa [Nat.succ_mul] using htotal
@@ -669,12 +669,12 @@ theorem finrankRRspaceDiff_add_effective_le (D E : DivisorA k K)
       have hDM : D ≤ M := by
         intro w
         dsimp only [M]
-        simp only [Finsupp.add_apply]
+        simp only [add_apply]
         exact le_add_of_nonneg_right (hff w)
       have hMN : M ≤ N := by
         intro w
         dsimp only [N]
-        simp only [Finsupp.add_apply]
+        simp only [add_apply]
         exact le_add_of_nonneg_right (by
           simp only [Finsupp.single_apply]
           split <;> omega)
@@ -734,7 +734,7 @@ theorem RRspace_neg_deg {D : DivisorA k K} (h : deg k K D < 0) :
         WithZero.exp (-(principalDivisorA k K (Additive.ofMul x) v)) at hxval
       rw [hxval] at hv
       have hexp := WithZero.exp_le_exp.mp hv
-      simp only [Finsupp.neg_apply]
+      simp only [neg_apply]
       omega
     have hdeg := deg_mono k K hdiv
     rw [deg_neg, deg_principalDivisor_eq_zero k K x] at hdeg

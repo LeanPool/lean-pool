@@ -69,21 +69,21 @@ skewness data are transported along the inclusion of measures. -/
 def restrictLInfSkewMatrixFieldOn {U V : Domain d}
     (hsub : (V : Set (Vec d)) ⊆ (U : Set (Vec d)))
     (h : LInfSkewMatrixFieldOn U) : LInfSkewMatrixFieldOn V :=
-  ⟨⟨h.1.1, fun i j =>
-      (h.1.2 i j).mono_measure (Measure.restrict_mono hsub le_rfl)⟩,
-    ae_restrict_of_ae_restrict_of_subset hsub h.2⟩
+  ⟨⟨h.val.val, fun i j =>
+      (h.val.property i j).mono_measure (Measure.restrict_mono hsub le_rfl)⟩,
+    ae_restrict_of_ae_restrict_of_subset hsub h.property⟩
 
 @[simp] theorem restrictLInfSkewMatrixFieldOn_apply {U V : Domain d}
     (hsub : (V : Set (Vec d)) ⊆ (U : Set (Vec d)))
     (h : LInfSkewMatrixFieldOn U) (x : Vec d) :
-    (restrictLInfSkewMatrixFieldOn hsub h).1.1 x = h.1.1 x :=
+    (restrictLInfSkewMatrixFieldOn hsub h).val.val x = h.val.val x :=
   rfl
 
 /-! ## The perturbation commutes with restriction -/
 
 @[simp] theorem perturbCoeffOn_toCoeffField {U : Domain d} (a : CoeffOn U)
     (h : LInfSkewMatrixFieldOn U) (t : ℝ) (x : Vec d) :
-    (perturbCoeffOn U a h t).toCoeffField x = a.toCoeffField x + t • h.1.1 x :=
+    (perturbCoeffOn U a h t).toCoeffField x = a.toCoeffField x + t • h.val.val x :=
   rfl
 
 /-- **Descendant localization of the perturbation.**  If `F` is any CoarseGraining
@@ -128,7 +128,7 @@ theorem coeffOn_descendant_aeeq_perturbCoeffOn
       =ᵐ[volumeMeasureOn (openCubeSet R)] a.toCoeffField := hFchild.trans hFroot
   refine (hGchild.trans hGroot).trans ?_
   filter_upwards [hFa] with x hx
-  change a.toCoeffField x + t • h.1.1 x = (F.coeffOn R).toCoeffField x + t • h.1.1 x
+  change a.toCoeffField x + t • h.val.val x = (F.coeffOn R).toCoeffField x + t • h.val.val x
   rw [hx]
 
 /-! ## Root transfer to the frozen unit-cube scalars -/

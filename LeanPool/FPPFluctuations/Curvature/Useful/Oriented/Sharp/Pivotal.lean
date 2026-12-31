@@ -35,7 +35,7 @@ namespace FPPCurvature.Oriented
   (finite_coneEdges 0 n).toFinset
 
 theorem coe_coneEdgeFinset (n : ℕ) :
-    (coneEdgeFinset n : Set (Edge 1)) = {e : Edge 1 | e.1 ∈ coneEdges 0 n} :=
+    (coneEdgeFinset n : Set (Edge 1)) = {e : Edge 1 | e.val ∈ coneEdges 0 n} :=
   Set.Finite.coe_toFinset _
 
 theorem dependsOn_orientedArm_coneEdgeFinset (n : ℕ) :
@@ -146,7 +146,7 @@ private theorem sum_oriented_boundary_le_sum_coneEdges {n : ℕ} {S : Finset (Ve
         exact ⟨t.1, Sym2.mem_mk_left _ _, hSB hx⟩
     _ = ∑ e ∈ coneEdgeFinset n, F e := by
         rw [Finset.sum_map]
-        exact Finset.sum_congr rfl fun e _ => dite_eq_left e.2
+        exact Finset.sum_congr rfl fun e _ => dite_eq_left e.property
 
 theorem le_mul_sum_pivotal_orientedArm {n : ℕ} (hn : 1 ≤ n) (p : unitInterval) {c : ℝ}
     (hc : ∀ S : Finset (Vertex 1), (0 : Vertex 1) ∈ S → S ⊆ orientedCone 0 n → c ≤ orientedPhi p 0
@@ -210,7 +210,7 @@ theorem le_mul_sum_pivotal_orientedArm {n : ℕ} (hn : 1 ≤ n) (p : unitInterva
       (1 - p) * ∑ e ∈ coneEdgeFinset n, (P (pivotalEvent A e)).toReal := by
     have h := ENNReal.toReal_mono (ENNReal.mul_ne_top ENNReal.ofReal_ne_top
       (ENNReal.sum_ne_top.2 fun e _ => measure_ne_top _ _)) hcount
-    rw [ENNReal.toReal_mul, ENNReal.toReal_ofReal (by linarith [p.2.2]),
+    rw [ENNReal.toReal_mul, ENNReal.toReal_ofReal (by linarith [p.property.2]),
       ENNReal.toReal_sum fun e _ => measure_ne_top _ _] at h
     refine le_of_eq_of_le ?_ h
     rw [ENNReal.toReal_sum fun S _ => ENNReal.sum_ne_top.2 fun x _ =>
@@ -242,7 +242,7 @@ theorem le_mul_sum_pivotal_orientedArm {n : ℕ} (hn : 1 ≤ n) (p : unitInterva
         refine Finset.sum_congr rfl fun S _ => ?_
         rw [orientedPhi]; ring
     _ ≤ p * ((1 - p) * ∑ e ∈ coneEdgeFinset n, (P (pivotalEvent A e)).toReal) :=
-        mul_le_mul_of_nonneg_left hcount' p.2.1
+        mul_le_mul_of_nonneg_left hcount' p.property.1
     _ = p * (1 - p) * ∑ e ∈ coneEdgeFinset n, (P (pivotalEvent A e)).toReal := by ring
 
 end FPPCurvature.Oriented

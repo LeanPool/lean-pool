@@ -59,7 +59,7 @@ private theorem FullPeriodMatrix.periodVector_eq_periodLinear (p : FullPeriodMat
     (c : IntegerPeriods) :
     p.periodVector c = p.periodLinear ((fun i => (c.1 i : ℝ)), (fun i => (c.2 i : ℝ))) := by
   ext i
-  fin_cases i <;> simp [periodVector, periodLinear, Matrix.vecHead, Matrix.vecTail]
+  fin_cases i <;> rfl
 
 public
 theorem FullPeriodMatrix.periodVector_injective (p : FullPeriodMatrix) :

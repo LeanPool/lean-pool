@@ -37,19 +37,19 @@ lemma a_ne : a q ≠ 0 := (a_prim q).ne_zero (level_ne_zero (tame_degree q (by d
 lemma b_ne : b q ≠ 0 := pow_ne_zero _ (a_ne q)
 
 lemma b_pow : b q ^ q.val = a q := by
-  have h := q.2.one_lt
+  have h := q.property.one_lt
   have sq : 1 ≤ q.val^2 := Nat.one_le_pow _ _ h.le
   rw [b, ← pow_mul, ← pow_two, ← Nat.sub_add_cancel sq, pow_succ, (a_prim q).pow_eq_one, one_mul]
 
 lemma ratio_prim : IsPrimitiveRoot (b q / a q) (q.val+1) := by
   rw [show b q / a q = a q ^ (q.val-1) by
-      rw [b, pow_sub₀ _ (a_ne q) q.2.one_lt.le, pow_one, div_eq_mul_inv]]
+      rw [b, pow_sub₀ _ (a_ne q) q.property.one_lt.le, pow_one, div_eq_mul_inv]]
   exact (a_prim q).pow (Nat.pos_of_ne_zero (level_ne_zero (tame_degree q (by decide))))
     (by simpa [mul_comm] using Nat.sq_sub_sq q.val 1)
 
 lemma different : b q ≠ a q := by
   rw [Ne, ← div_eq_one_iff_eq (a_ne q)]
-  exact (ratio_prim q).ne_one (Nat.succ_lt_succ q.2.pos)
+  exact (ratio_prim q).ne_one (Nat.succ_lt_succ q.property.pos)
 
 /-- Feed integral coordinates directly into residue arithmetic. -/
 def read : ℤ_[q] →+* kL q := (algebraMap (ZMod q.val) (kL q)).comp PadicInt.toZMod

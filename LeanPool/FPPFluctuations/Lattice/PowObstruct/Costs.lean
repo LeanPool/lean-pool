@@ -33,7 +33,7 @@ theorem pow_obstruct_pin_integrable_and_finite
     (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1))
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ) {κ : ℝ} (hκ : 0 < κ) :
-    ∀ {n : ℕ}, 2 ≤ n → ∀ {t p lam : ℝ}, |p| + |lam| ≤ μ.1 (pt2 0 1) - κ →
+    ∀ {n : ℕ}, 2 ≤ n → ∀ {t p lam : ℝ}, |p| + |lam| ≤ μ.val (pt2 0 1) - κ →
       (∀ k a : ℤ, Integrable (fun ω => (powPinCost μ n t p lam k a ω).toReal) P) ∧
       ∀ᵐ ω ∂P, ∀ k a : ℤ, ∃ z : ℝ, powPinCost μ n t p lam k a ω = z := by
   let kNN : ℝ≥0 := ⟨κ, hκ.le⟩

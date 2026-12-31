@@ -60,12 +60,14 @@ theorem dart_mem_boxEdges (S : ℕ) (z : ℤ × ℤ) {u v : ℤ × ℤ} (γ : gr
 theorem route_det (π : RoadPair P g n) (w : World π.U (Bool × ℤ)) (hex : ExactShifts g n)
     (hT : ∀ ℓ : Bool × ℤ, Tracks π w ℓ) (hX : ∀ i j : ℤ, ∃ a b : ℤ, CrossingData π i j w a b)
     (S K : ℕ) (hKS : 3 * K + 10 ≤ S / 2) (z : ℤ × ℤ) (ℓ ℓ' : Bool × ℤ) (a a' : ℤ) (x₀ y₀ : ℝ)
-    (γ : grid.Walk ((copyWalk π (gridRoad g n 0 ℓ) w).1.1 a) ((copyWalk π (gridRoad g n 0 ℓ')
-      w).1.1 a'))
+    (γ : grid.Walk ((copyWalk π (gridRoad g n 0 ℓ) w).val.1 a) ((copyWalk π (gridRoad g n 0 ℓ')
+      w).val.1 a'))
     (hγ : ∀ v ∈ γ.support, ∀ i : Fin 2,
       |abCoord g ((1 / (n : ℝ)) • toPlane v) i - cellCoord z i| ≤ 3 * (K : ℝ))
-    (hx₀ : |(copyWalk π (gridRoad g n 0 ℓ) w).1.2 x₀ - (copyWalk π (gridRoad g n 0 ℓ) w).1.2 a| ≤ 3)
-    (hy₀ : |(copyWalk π (gridRoad g n 0 ℓ') w).1.2 y₀ - (copyWalk π (gridRoad g n 0 ℓ') w).1.2 a'|
+    (hx₀ : |(copyWalk π (gridRoad g n 0 ℓ) w).val.2 x₀ - (copyWalk π (gridRoad g n 0 ℓ) w).val.2 a|
+        ≤ 3)
+    (hy₀ : |(copyWalk π (gridRoad g n 0 ℓ') w).val.2 y₀ - (copyWalk π (gridRoad g n 0 ℓ') w).val.2
+        a'|
       ≤ 3) :
     (|(ℓ.2 : ℝ) - (transverse ℓ.1 z : ℝ)| ≤ 3 * (K : ℝ) + 1 ∧
         |(ℓ'.2 : ℝ) - (transverse ℓ'.1 z : ℝ)| ≤ 3 * (K : ℝ) + 1) ∧
@@ -104,11 +106,12 @@ theorem route_det (π : RoadPair P g n) (w : World π.U (Bool × ℤ)) (hex : Ex
   have hbox := restrictedPassage_excess_le f.h n w.1 (boxEdges g n S z) _ hΓ
   have hbe : boxExcess π S z w =
       (restrictedPassage w.1 (boxEdges g n S z)
-        ((copyWalk π (gridRoad g n 0 (false, z.2 - ((S / 2 : ℕ) : ℤ))) w).1.1 a₀)
-        ((copyWalk π (gridRoad g n 0 (false, z.2 + ((S / 2 : ℕ) : ℤ))) w).1.1 a₃)).toReal -
-        tilt n * f.h (toPlane ((copyWalk π (gridRoad g n 0 (false, z.2 + ((S / 2 : ℕ) : ℤ))) w).1.1
+        ((copyWalk π (gridRoad g n 0 (false, z.2 - ((S / 2 : ℕ) : ℤ))) w).val.1 a₀)
+        ((copyWalk π (gridRoad g n 0 (false, z.2 + ((S / 2 : ℕ) : ℤ))) w).val.1 a₃)).toReal -
+        tilt n * f.h (toPlane ((copyWalk π (gridRoad g n 0 (false, z.2 +
+            ((S / 2 : ℕ) : ℤ))) w).val.1
           a₃) -
-          toPlane ((copyWalk π (gridRoad g n 0 (false, z.2 - ((S / 2 : ℕ) : ℤ))) w).1.1 a₀)) := by
+          toPlane ((copyWalk π (gridRoad g n 0 (false, z.2 - ((S / 2 : ℕ) : ℤ))) w).val.1 a₀)) := by
     simp only [boxExcess, hpv, hqv]
   rw [hbe]
   refine hbox.trans ?_

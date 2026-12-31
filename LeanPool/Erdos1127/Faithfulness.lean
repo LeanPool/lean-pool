@@ -55,10 +55,10 @@ private lemma zfSet_mk_func_mem (F : ZFSet.{u}) (i : F.out.Type) :
 /-- Construct the graph of any Lean function `g : X → Y` on `ZFSet` elements as a `ZFSet`. -/
 private noncomputable def zfGraph {X Y : ZFSet.{u}} (g : X → Y) : ZFSet.{u} :=
   ZFSet.range fun i : X.out.Type =>
-    ZFSet.pair (ZFSet.mk (X.out.Func i)) (g ⟨ZFSet.mk (X.out.Func i), zfSet_mk_func_mem X i⟩).1
+    ZFSet.pair (ZFSet.mk (X.out.Func i)) (g ⟨ZFSet.mk (X.out.Func i), zfSet_mk_func_mem X i⟩).val
 
 private lemma mem_zfGraph_iff {X Y : ZFSet.{u}} (g : X → Y) (p : ZFSet.{u}) :
-    p ∈ zfGraph g ↔ ∃ x : X, p = ZFSet.pair x.1 (g x).1 := by
+    p ∈ zfGraph g ↔ ∃ x : X, p = ZFSet.pair x.val (g x).val := by
   simp only [zfGraph, ZFSet.mem_range]
   constructor
   · rintro ⟨i, rfl⟩
@@ -80,33 +80,33 @@ private lemma zfGraph_isFunc {X Y : ZFSet.{u}} (g : X → Y) : ZFSet.IsFunc X Y 
   refine ⟨?_, ?_⟩
   · intro p hp
     rcases (mem_zfGraph_iff g p).mp hp with ⟨x, rfl⟩
-    exact ZFSet.pair_mem_prod.mpr ⟨x.2, (g x).2⟩
+    exact ZFSet.pair_mem_prod.mpr ⟨x.property, (g x).property⟩
   · intro x hx
-    refine ⟨(g ⟨x, hx⟩).1, (mem_zfGraph_iff g _).mpr ⟨⟨x, hx⟩, rfl⟩, ?_⟩
+    refine ⟨(g ⟨x, hx⟩).val, (mem_zfGraph_iff g _).mpr ⟨⟨x, hx⟩, rfl⟩, ?_⟩
     intro y hy
     rcases (mem_zfGraph_iff g _).mp hy with ⟨x', hx'⟩
-    have hx_eq : x = x'.1 := (ZFSet.pair_inj.mp hx').1
-    have hy_eq : y = (g x').1 := (ZFSet.pair_inj.mp hx').2
+    have hx_eq : x = x'.val := (ZFSet.pair_inj.mp hx').1
+    have hy_eq : y = (g x').val := (ZFSet.pair_inj.mp hx').2
     have hsub : x' = ⟨x, hx⟩ := Subtype.ext hx_eq.symm
     rw [hy_eq, hsub]
 
 /-- Extract the underlying Lean function `X → Y` from a `ZFSet` function `f`. -/
 noncomputable def zfToFun {X Y f : ZFSet.{u}} (hf : ZFSet.IsFunc X Y f) : X → Y :=
   fun x =>
-    have hex : ∃ y, ZFSet.pair x.1 y ∈ f := (hf.2 x.1 x.2).exists
+    have hex : ∃ y, ZFSet.pair x.val y ∈ f := (hf.2 x.val x.property).exists
     let y := Classical.choose hex
-    have hyf : ZFSet.pair x.1 y ∈ f := Classical.choose_spec hex
+    have hyf : ZFSet.pair x.val y ∈ f := Classical.choose_spec hex
     have hyY : y ∈ Y := (ZFSet.pair_mem_prod.mp (hf.1 hyf)).2
     ⟨y, hyY⟩
 
 private lemma pair_mem_iff_zfToFun {X Y f : ZFSet.{u}} (hf : ZFSet.IsFunc X Y f)
     (x : X) (y : ZFSet.{u}) :
-    ZFSet.pair x.1 y ∈ f ↔ y = (zfToFun hf x).1 := by
-  have hspec : ZFSet.pair x.1 (zfToFun hf x).1 ∈ f :=
-    Classical.choose_spec (hf.2 x.1 x.2).exists
+    ZFSet.pair x.val y ∈ f ↔ y = (zfToFun hf x).val := by
+  have hspec : ZFSet.pair x.val (zfToFun hf x).val ∈ f :=
+    Classical.choose_spec (hf.2 x.val x.property).exists
   constructor
   · intro h
-    exact (hf.2 x.1 x.2).unique h hspec
+    exact (hf.2 x.val x.property).unique h hspec
   · rintro rfl
     exact hspec
 
@@ -244,19 +244,20 @@ lemma zfSet_realize_cardLeF {n : ℕ} (X Y : Fin n) (v : Empty → ZFSet.{u})
   constructor
   · rintro ⟨f, hfn, hinj⟩
     refine ⟨zfToFun hfn, fun x₁ x₂ heq => Subtype.ext ?_⟩
-    have h₁ : ZFSet.pair x₁.1 (zfToFun hfn x₁).1 ∈ f :=
+    have h₁ : ZFSet.pair x₁.val (zfToFun hfn x₁).val ∈ f :=
       (pair_mem_iff_zfToFun hfn x₁ _).mpr rfl
-    have h₂ : ZFSet.pair x₂.1 (zfToFun hfn x₁).1 ∈ f := by
+    have h₂ : ZFSet.pair x₂.val (zfToFun hfn x₁).val ∈ f := by
       rw [heq]; exact (pair_mem_iff_zfToFun hfn x₂ _).mpr rfl
-    exact hinj x₁.1 x₁.2 x₂.1 x₂.2 (zfToFun hfn x₁).1 (zfToFun hfn x₁).2 h₁ h₂
+    exact hinj x₁.val x₁.property x₂.val x₂.property
+      (zfToFun hfn x₁).val (zfToFun hfn x₁).property h₁ h₂
   · rintro ⟨g, hg⟩
     refine ⟨zfGraph g, zfGraph_isFunc g, fun x₁ hx₁ x₂ hx₂ y _ h₁ h₂ => ?_⟩
     rcases (mem_zfGraph_iff g _).mp h₁ with ⟨a₁, ha₁⟩
     rcases (mem_zfGraph_iff g _).mp h₂ with ⟨a₂, ha₂⟩
-    have hx₁_eq : x₁ = a₁.1 := (ZFSet.pair_inj.mp ha₁).1
-    have hy₁_eq : y = (g a₁).1 := (ZFSet.pair_inj.mp ha₁).2
-    have hx₂_eq : x₂ = a₂.1 := (ZFSet.pair_inj.mp ha₂).1
-    have hy₂_eq : y = (g a₂).1 := (ZFSet.pair_inj.mp ha₂).2
+    have hx₁_eq : x₁ = a₁.val := (ZFSet.pair_inj.mp ha₁).1
+    have hy₁_eq : y = (g a₁).val := (ZFSet.pair_inj.mp ha₁).2
+    have hx₂_eq : x₂ = a₂.val := (ZFSet.pair_inj.mp ha₂).1
+    have hy₂_eq : y = (g a₂).val := (ZFSet.pair_inj.mp ha₂).2
     have hga : g a₁ = g a₂ := Subtype.ext (hy₁_eq.symm.trans hy₂_eq)
     rw [hx₁_eq, hx₂_eq, hg hga]
 
@@ -269,13 +270,14 @@ lemma zfSet_realize_cardEqF {n : ℕ} (X Y : Fin n) (v : Empty → ZFSet.{u})
   constructor
   · rintro ⟨f, hfn, hinj, hsurj⟩
     refine ⟨zfToFun hfn, fun x₁ x₂ heq => Subtype.ext ?_, fun y => ?_⟩
-    · have h₁ : ZFSet.pair x₁.1 (zfToFun hfn x₁).1 ∈ f :=
+    · have h₁ : ZFSet.pair x₁.val (zfToFun hfn x₁).val ∈ f :=
         (pair_mem_iff_zfToFun hfn x₁ _).mpr rfl
-      have h₂ : ZFSet.pair x₂.1 (zfToFun hfn x₁).1 ∈ f := by
+      have h₂ : ZFSet.pair x₂.val (zfToFun hfn x₁).val ∈ f := by
         rw [heq]; exact (pair_mem_iff_zfToFun hfn x₂ _).mpr rfl
-      exact hinj x₁.1 x₁.2 x₂.1 x₂.2 (zfToFun hfn x₁).1 (zfToFun hfn x₁).2 h₁ h₂
-    · obtain ⟨x, hxX, hxy⟩ := hsurj y.1 y.2
-      exact ⟨⟨x, hxX⟩, Subtype.ext ((pair_mem_iff_zfToFun hfn ⟨x, hxX⟩ y.1).mp hxy).symm⟩
+      exact hinj x₁.val x₁.property x₂.val x₂.property
+        (zfToFun hfn x₁).val (zfToFun hfn x₁).property h₁ h₂
+    · obtain ⟨x, hxX, hxy⟩ := hsurj y.val y.property
+      exact ⟨⟨x, hxX⟩, Subtype.ext ((pair_mem_iff_zfToFun hfn ⟨x, hxX⟩ y.val).mp hxy).symm⟩
   · rintro ⟨g, hinj, hsurj⟩
     refine ⟨zfGraph g, zfGraph_isFunc g, fun x₁ _ x₂ _ y _ h₁ h₂ => ?_, fun y hyY => ?_⟩
     · rcases (mem_zfGraph_iff g _).mp h₁ with ⟨a₁, ha₁⟩
@@ -284,7 +286,7 @@ lemma zfSet_realize_cardEqF {n : ℕ} (X Y : Fin n) (v : Empty → ZFSet.{u})
         Subtype.ext ((ZFSet.pair_inj.mp ha₁).2.symm.trans (ZFSet.pair_inj.mp ha₂).2)
       rw [(ZFSet.pair_inj.mp ha₁).1, (ZFSet.pair_inj.mp ha₂).1, hinj hga]
     · obtain ⟨x, hx⟩ := hsurj ⟨y, hyY⟩
-      exact ⟨x.1, x.2, (mem_zfGraph_iff g _).mpr ⟨x, by rw [congrArg Subtype.val hx]⟩⟩
+      exact ⟨x.val, x.property, (mem_zfGraph_iff g _).mpr ⟨x, by rw [congrArg Subtype.val hx]⟩⟩
 
 @[simp]
 lemma zfSet_realize_cardLtF {n : ℕ} (X Y : Fin n) (v : Empty → ZFSet.{u})
@@ -683,18 +685,18 @@ lemma zfSet_models_axSep (n : ℕ) (φ : ZFCLanguage.Formula (Fin (n + 1))) :
     BoundedFormula.realize_inf, realize_memF, realize_substVars, zfSet_mem_iff, z0, z1, z2]
   intro ps A
   let P : ZFSet.{u} → Prop := fun x =>
-    φ.Realize (fun i : Fin (n + 1) => if h : i.1 < n then ps ⟨i.1, h⟩ else x)
+    φ.Realize (fun i : Fin (n + 1) => if h : i.val < n then ps ⟨i.val, h⟩ else x)
   refine ⟨A.sep P, fun x => ?_⟩
   have hfun : (Fin.snoc (Fin.snoc (Fin.snoc ps A) (A.sep P)) x ∘
       fun i : Fin (n + 1) =>
-        if h : i.1 < n then (⟨i.1, by omega⟩ : Fin (n + 3)) else ⟨n + 2, by omega⟩) =
-      (fun i : Fin (n + 1) => if h : i.1 < n then ps ⟨i.1, h⟩ else x) := by
+        if h : i.val < n then (⟨i.val, by omega⟩ : Fin (n + 3)) else ⟨n + 2, by omega⟩) =
+      (fun i : Fin (n + 1) => if h : i.val < n then ps ⟨i.val, h⟩ else x) := by
     funext i
     dsimp only [Function.comp]
     split_ifs with h
     · simp only [Fin.snoc]
-      have h1 : i.1 < n + 2 := by omega
-      have h2 : i.1 < n + 1 := by omega
+      have h1 : i.val < n + 2 := by omega
+      have h2 : i.val < n + 1 := by omega
       simp [h1, h2, h]
       rfl
     · simp only [Fin.snoc]
@@ -720,12 +722,12 @@ lemma zfSet_models_axRep (n : ℕ) (φ : ZFCLanguage.Formula (Fin (n + 2))) :
   intro ps A hfunc
   let R : ZFSet.{u} → ZFSet.{u} → Prop := fun x y =>
     φ.Realize (fun i : Fin (n + 2) =>
-      if h : i.1 < n then ps ⟨i.1, h⟩ else if i.1 = n then x else y)
+      if h : i.val < n then ps ⟨i.val, h⟩ else if i.val = n then x else y)
   have hR_eq : ∀ (B x y : ZFSet.{u}),
       φ.Realize (Fin.snoc (Fin.snoc (Fin.snoc (Fin.snoc ps A) B) y) x ∘
         fun i : Fin (n + 2) =>
-          if h : i.1 < n then (⟨i.1, by omega⟩ : Fin (n + 4))
-          else if h2 : i.1 = n then ⟨n + 3, by omega⟩ else ⟨n + 2, by omega⟩) ↔ R x y := by
+          if h : i.val < n then (⟨i.val, by omega⟩ : Fin (n + 4))
+          else if h2 : i.val = n then ⟨n + 3, by omega⟩ else ⟨n + 2, by omega⟩) ↔ R x y := by
     intro B x y
     apply Iff.of_eq
     congr 1
@@ -733,9 +735,9 @@ lemma zfSet_models_axRep (n : ℕ) (φ : ZFCLanguage.Formula (Fin (n + 2))) :
     dsimp only [Function.comp]
     split_ifs with h h2
     · simp only [Fin.snoc]
-      have h1 : i.1 < n + 3 := by omega
-      have h3 : i.1 < n + 2 := by omega
-      have h4 : i.1 < n + 1 := by omega
+      have h1 : i.val < n + 3 := by omega
+      have h3 : i.val < n + 2 := by omega
+      have h4 : i.val < n + 1 := by omega
       simp [h1, h3, h4, h]
       rfl
     · simp only [Fin.snoc]
@@ -744,7 +746,7 @@ lemma zfSet_models_axRep (n : ℕ) (φ : ZFCLanguage.Formula (Fin (n + 2))) :
       have h3 : n + 2 < n + 3 := by omega
       simp [h3]
   let Dom := {i : A.out.Type // ∃ y : ZFSet.{u}, R (ZFSet.mk (A.out.Func i)) y}
-  let B : ZFSet.{u} := ZFSet.range fun d : Dom => Classical.choose d.2
+  let B : ZFSet.{u} := ZFSet.range fun d : Dom => Classical.choose d.property
   refine ⟨B, fun y => ?_⟩
   have hB_eq : (Fin.snoc (Fin.snoc (Fin.snoc ps A) B) y : Fin (n + 3) → ZFSet.{u}) z1 = B := by
     simp [z1]
@@ -759,17 +761,17 @@ lemma zfSet_models_axRep (n : ℕ) (φ : ZFCLanguage.Formula (Fin (n + 2))) :
     have hstep := hfunc x (by simpa [z0] using hx) y₁ y₂
     have heq₁ : (Fin.snoc (Fin.snoc (Fin.snoc (Fin.snoc ps A) x) y₁) y₂ ∘
         fun i : Fin (n + 2) =>
-          if h : i.1 < n then (⟨i.1, by omega⟩ : Fin (n + 4))
-          else if h2 : i.1 = n then ⟨n + 1, by omega⟩ else ⟨n + 2, by omega⟩) =
+          if h : i.val < n then (⟨i.val, by omega⟩ : Fin (n + 4))
+          else if h2 : i.val = n then ⟨n + 1, by omega⟩ else ⟨n + 2, by omega⟩) =
         (fun i : Fin (n + 2) =>
-          if h : i.1 < n then ps ⟨i.1, h⟩ else if i.1 = n then x else y₁) := by
+          if h : i.val < n then ps ⟨i.val, h⟩ else if i.val = n then x else y₁) := by
       funext i
       dsimp only [Function.comp]
       split_ifs with h h2
       · simp only [Fin.snoc]
-        have h1' : i.1 < n + 3 := by omega
-        have h2' : i.1 < n + 2 := by omega
-        have h3' : i.1 < n + 1 := by omega
+        have h1' : i.val < n + 3 := by omega
+        have h2' : i.val < n + 2 := by omega
+        have h3' : i.val < n + 1 := by omega
         simp [h1', h2', h3', h]
         rfl
       · simp only [Fin.snoc]
@@ -781,17 +783,17 @@ lemma zfSet_models_axRep (n : ℕ) (φ : ZFCLanguage.Formula (Fin (n + 2))) :
         simp [h1']
     have heq₂ : (Fin.snoc (Fin.snoc (Fin.snoc (Fin.snoc ps A) x) y₁) y₂ ∘
         fun i : Fin (n + 2) =>
-          if h : i.1 < n then (⟨i.1, by omega⟩ : Fin (n + 4))
-          else if h2 : i.1 = n then ⟨n + 1, by omega⟩ else ⟨n + 3, by omega⟩) =
+          if h : i.val < n then (⟨i.val, by omega⟩ : Fin (n + 4))
+          else if h2 : i.val = n then ⟨n + 1, by omega⟩ else ⟨n + 3, by omega⟩) =
         (fun i : Fin (n + 2) =>
-          if h : i.1 < n then ps ⟨i.1, h⟩ else if i.1 = n then x else y₂) := by
+          if h : i.val < n then ps ⟨i.val, h⟩ else if i.val = n then x else y₂) := by
       funext i
       dsimp only [Function.comp]
       split_ifs with h h2
       · simp only [Fin.snoc]
-        have h1' : i.1 < n + 3 := by omega
-        have h2' : i.1 < n + 2 := by omega
-        have h3' : i.1 < n + 1 := by omega
+        have h1' : i.val < n + 3 := by omega
+        have h2' : i.val < n + 2 := by omega
+        have h3' : i.val < n + 1 := by omega
         simp [h1', h2', h3', h]
         rfl
       · simp only [Fin.snoc]
@@ -950,9 +952,11 @@ private lemma exists_order_field_iso_real (α : Type u) [Field α] [LinearOrder 
   let sup : Set α → α := fun s =>
     if h : s.Nonempty ∧ BddAbove s then (hSup s h.1 h.2).choose else 0
   let : SupSet α := ⟨sup⟩
-  let completeLattice := conditionallyCompleteLatticeOfLatticeOfsSup α fun s hb hn => by
-    change IsLUB s (sup s)
-    simpa only [sup, dite_eq_left (And.intro hn hb)] using (hSup s hn hb).choose_spec
+  let completeLattice := conditionallyCompleteLatticeOfLatticeOfsSup α
+    (fun s hb hn => by
+      change IsLUB s (sup s)
+      simpa only [sup, dite_eq_left (And.intro hn hb)] using (hSup s hn hb).choose_spec)
+    (fun ⟨a, ha⟩ => (not_isBot a ha).elim)
   let : ConditionallyCompleteLinearOrder α :=
     { ‹LinearOrder α›, completeLattice with
       csSup_of_not_bddAbove := fun s hs => by
@@ -1121,10 +1125,10 @@ private theorem transport_ring_identities {R add mul le zero one : ZFSet.{0}}
     {α : Type} (eShrink : {x : ZFSet.{0} // x ∈ R} ≃ α)
     (addOp mulOp : α → α → α)
     (hAddOp_iff : ∀ a b c : α,
-      ZFSet.pair (ZFSet.pair (eShrink.symm a).1 (eShrink.symm b).1) (eShrink.symm c).1 ∈ add ↔
+      ZFSet.pair (ZFSet.pair (eShrink.symm a).val (eShrink.symm b).val) (eShrink.symm c).val ∈ add ↔
         c = addOp a b)
     (hMulOp_iff : ∀ a b c : α,
-      ZFSet.pair (ZFSet.pair (eShrink.symm a).1 (eShrink.symm b).1) (eShrink.symm c).1 ∈ mul ↔
+      ZFSet.pair (ZFSet.pair (eShrink.symm a).val (eShrink.symm b).val) (eShrink.symm c).val ∈ mul ↔
         c = mulOp a b) :
     (∀ a b c, addOp (addOp a b) c = addOp a (addOp b c)) ∧
     (∀ a b, addOp a b = addOp b a) ∧
@@ -1133,8 +1137,9 @@ private theorem transport_ring_identities {R add mul le zero one : ZFSet.{0}}
     (∀ a b c, mulOp a (addOp b c) = addOp (mulOp a b) (mulOp a c)) := by
   have hadd_assoc : ∀ a b c : α, addOp (addOp a b) c = addOp a (addOp b c) := fun a b c => by
     obtain ⟨ab, habR, bc, hbcR, res, hresR, h1, h2, h3, h4⟩ :=
-      hCOF.add_assoc (eShrink.symm a).1 (eShrink.symm a).2 (eShrink.symm b).1 (eShrink.symm b).2
-        (eShrink.symm c).1 (eShrink.symm c).2
+      hCOF.add_assoc (eShrink.symm a).val (eShrink.symm a).property
+        (eShrink.symm b).val (eShrink.symm b).property
+        (eShrink.symm c).val (eShrink.symm c).property
     have hab_eq : eShrink ⟨ab, habR⟩ = addOp a b := (hAddOp_iff a b _).mp (by simpa using h1)
     have hbc_eq : eShrink ⟨bc, hbcR⟩ = addOp b c := (hAddOp_iff b c _).mp (by simpa using h3)
     have hres1 : eShrink ⟨res, hresR⟩ = addOp (eShrink ⟨ab, habR⟩) c :=
@@ -1143,14 +1148,15 @@ private theorem transport_ring_identities {R add mul le zero one : ZFSet.{0}}
       (hAddOp_iff _ _ _).mp (by simpa using h4)
     rw [← hab_eq, ← hbc_eq, ← hres1, hres2]
   have hadd_comm : ∀ a b : α, addOp a b = addOp b a := fun a b => by
-    obtain ⟨c, hcR, h1, h2⟩ := hCOF.add_comm (eShrink.symm a).1 (eShrink.symm a).2
-      (eShrink.symm b).1 (eShrink.symm b).2
+    obtain ⟨c, hcR, h1, h2⟩ := hCOF.add_comm (eShrink.symm a).val (eShrink.symm a).property
+      (eShrink.symm b).val (eShrink.symm b).property
     exact ((hAddOp_iff a b (eShrink ⟨c, hcR⟩)).mp (by simpa using h1)).symm.trans
       ((hAddOp_iff b a (eShrink ⟨c, hcR⟩)).mp (by simpa using h2))
   have hmul_assoc : ∀ a b c : α, mulOp (mulOp a b) c = mulOp a (mulOp b c) := fun a b c => by
     obtain ⟨ab, habR, bc, hbcR, res, hresR, h1, h2, h3, h4⟩ :=
-      hCOF.mul_assoc (eShrink.symm a).1 (eShrink.symm a).2 (eShrink.symm b).1 (eShrink.symm b).2
-        (eShrink.symm c).1 (eShrink.symm c).2
+      hCOF.mul_assoc (eShrink.symm a).val (eShrink.symm a).property
+        (eShrink.symm b).val (eShrink.symm b).property
+        (eShrink.symm c).val (eShrink.symm c).property
     have hab_eq : eShrink ⟨ab, habR⟩ = mulOp a b := (hMulOp_iff a b _).mp (by simpa using h1)
     have hbc_eq : eShrink ⟨bc, hbcR⟩ = mulOp b c := (hMulOp_iff b c _).mp (by simpa using h3)
     have hres1 : eShrink ⟨res, hresR⟩ = mulOp (eShrink ⟨ab, habR⟩) c :=
@@ -1159,15 +1165,16 @@ private theorem transport_ring_identities {R add mul le zero one : ZFSet.{0}}
       (hMulOp_iff _ _ _).mp (by simpa using h4)
     rw [← hab_eq, ← hbc_eq, ← hres1, hres2]
   have hmul_comm : ∀ a b : α, mulOp a b = mulOp b a := fun a b => by
-    obtain ⟨c, hcR, h1, h2⟩ := hCOF.mul_comm (eShrink.symm a).1 (eShrink.symm a).2
-      (eShrink.symm b).1 (eShrink.symm b).2
+    obtain ⟨c, hcR, h1, h2⟩ := hCOF.mul_comm (eShrink.symm a).val (eShrink.symm a).property
+      (eShrink.symm b).val (eShrink.symm b).property
     exact ((hMulOp_iff a b (eShrink ⟨c, hcR⟩)).mp (by simpa using h1)).symm.trans
       ((hMulOp_iff b a (eShrink ⟨c, hcR⟩)).mp (by simpa using h2))
   have hleft_distrib : ∀ a b c : α, mulOp a (addOp b c) = addOp (mulOp a b) (mulOp a c) :=
     fun a b c => by
     obtain ⟨bc, hbcR, ab, habR, ac, hacR, res, hresR, h1, h2, h3, h4, h5⟩ :=
-      hCOF.distrib (eShrink.symm a).1 (eShrink.symm a).2 (eShrink.symm b).1 (eShrink.symm b).2
-        (eShrink.symm c).1 (eShrink.symm c).2
+      hCOF.distrib (eShrink.symm a).val (eShrink.symm a).property
+        (eShrink.symm b).val (eShrink.symm b).property
+        (eShrink.symm c).val (eShrink.symm c).property
     have hbc_eq : eShrink ⟨bc, hbcR⟩ = addOp b c := (hAddOp_iff b c _).mp (by simpa using h1)
     have hab_eq : eShrink ⟨ab, habR⟩ = mulOp a b := (hMulOp_iff a b _).mp (by simpa using h2)
     have hac_eq : eShrink ⟨ac, hacR⟩ = mulOp a c := (hMulOp_iff a c _).mp (by simpa using h3)
@@ -1182,40 +1189,41 @@ private theorem transport_operation_total {R op : ZFSet.{0}} {α : Type}
     (eShrink : {x : ZFSet.{0} // x ∈ R} ≃ α)
     (hfn : ZFSet.IsFunc (ZFSet.prod R R) R op) :
     ∀ a b : α, ∃! c : α,
-    ZFSet.pair (ZFSet.pair (eShrink.symm a).1 (eShrink.symm b).1) (eShrink.symm c).1 ∈ op := by
+      ZFSet.pair (ZFSet.pair (eShrink.symm a).val (eShrink.symm b).val)
+        (eShrink.symm c).val ∈ op := by
   intro a b
-  obtain ⟨c, hcab, huniq⟩ := hfn.2 (ZFSet.pair (eShrink.symm a).1 (eShrink.symm b).1)
-    (ZFSet.mem_prod.mpr ⟨(eShrink.symm a).1, (eShrink.symm a).2,
-      (eShrink.symm b).1, (eShrink.symm b).2, rfl⟩)
+  obtain ⟨c, hcab, huniq⟩ := hfn.2 (ZFSet.pair (eShrink.symm a).val (eShrink.symm b).val)
+    (ZFSet.mem_prod.mpr ⟨(eShrink.symm a).val, (eShrink.symm a).property,
+      (eShrink.symm b).val, (eShrink.symm b).property, rfl⟩)
   have hcR : c ∈ R := by
     obtain ⟨_, _, c', hc'R, hEq⟩ := ZFSet.mem_prod.mp (hfn.1 hcab)
     exact (ZFSet.pair_inj.mp hEq).2 ▸ hc'R
   refine ⟨eShrink ⟨c, hcR⟩, by simpa using hcab, fun c' hc' => ?_⟩
-  exact eShrink.symm.injective (Subtype.ext (by simpa using huniq (eShrink.symm c').1 hc'))
+  exact eShrink.symm.injective (Subtype.ext (by simpa using huniq (eShrink.symm c').val hc'))
 
 private theorem transport_order_completeness {R add mul le zero one : ZFSet.{0}}
     (hCOF : IsCompleteOrderedFieldZF R add mul le zero one) {α : Type} [LE α]
     (eShrink : {x : ZFSet.{0} // x ∈ R} ≃ α)
-    (hle_iff : ∀ a b : α, a ≤ b ↔ ZFSet.pair (eShrink.symm a).1 (eShrink.symm b).1 ∈ le) :
+    (hle_iff : ∀ a b : α, a ≤ b ↔ ZFSet.pair (eShrink.symm a).val (eShrink.symm b).val ∈ le) :
     ∀ S : Set α, S.Nonempty → BddAbove S → ∃ m : α, IsLUB S m := by
   intro S ⟨x0, hx0⟩ ⟨u0, hu0⟩
   let Szf : ZFSet.{0} := ZFSet.sep (fun z => ∃ hz : z ∈ R, eShrink ⟨z, hz⟩ ∈ S) R
   have hSzf_sub : Szf ⊆ R := fun z hz => (ZFSet.mem_sep.mp hz).1
   have hSzf_ne : ∃ z, z ∈ Szf :=
-    ⟨(eShrink.symm x0).1, ZFSet.mem_sep.mpr ⟨(eShrink.symm x0).2, (eShrink.symm x0).2, by simpa
-      using hx0⟩⟩
+    ⟨(eShrink.symm x0).val, ZFSet.mem_sep.mpr
+      ⟨(eShrink.symm x0).property, (eShrink.symm x0).property, by simpa using hx0⟩⟩
   have hSzf_bdd : ∃ u ∈ R, ∀ z ∈ Szf, ZFSet.pair z u ∈ le :=
-    ⟨(eShrink.symm u0).1, (eShrink.symm u0).2, fun z hz => by
+    ⟨(eShrink.symm u0).val, (eShrink.symm u0).property, fun z hz => by
       obtain ⟨hzR, hzS⟩ := (ZFSet.mem_sep.mp hz).2
       have h := (hle_iff _ _).mp (hu0 hzS)
       simpa using h⟩
   obtain ⟨m, hmR, hm_ub, hm_lub⟩ := hCOF.dedekind Szf hSzf_sub hSzf_ne hSzf_bdd
   refine ⟨eShrink ⟨m, hmR⟩, fun y hy => ?_, fun u hu => ?_⟩
   · rw [hle_iff]
-    simpa using hm_ub (eShrink.symm y).1
-      (ZFSet.mem_sep.mpr ⟨(eShrink.symm y).2, (eShrink.symm y).2, by simpa using hy⟩)
+    simpa using hm_ub (eShrink.symm y).val
+      (ZFSet.mem_sep.mpr ⟨(eShrink.symm y).property, (eShrink.symm y).property, by simpa using hy⟩)
   · rw [hle_iff]
-    simpa using hm_lub (eShrink.symm u).1 (eShrink.symm u).2 fun z hz => by
+    simpa using hm_lub (eShrink.symm u).val (eShrink.symm u).property fun z hz => by
       obtain ⟨hzR, hzS⟩ := (ZFSet.mem_sep.mp hz).2
       have h := (hle_iff _ _).mp (hu hzS)
       simpa using h
@@ -1228,11 +1236,11 @@ private lemma zfSet_completeOrderedField_iso_real
       φ ⟨zero, hCOF.zero_mem⟩ = 0 ∧
       φ ⟨one, hCOF.one_mem⟩ = 1 ∧
       (∀ (a b c : {x : ZFSet.{0} // x ∈ R}),
-        ZFSet.pair (ZFSet.pair a.1 b.1) c.1 ∈ add ↔ φ c = φ a + φ b) ∧
+        ZFSet.pair (ZFSet.pair a.val b.val) c.val ∈ add ↔ φ c = φ a + φ b) ∧
       (∀ (a b c : {x : ZFSet.{0} // x ∈ R}),
-        ZFSet.pair (ZFSet.pair a.1 b.1) c.1 ∈ mul ↔ φ c = φ a * φ b) ∧
+        ZFSet.pair (ZFSet.pair a.val b.val) c.val ∈ mul ↔ φ c = φ a * φ b) ∧
       (∀ (a b : {x : ZFSet.{0} // x ∈ R}),
-        ZFSet.pair a.1 b.1 ∈ le ↔ φ a ≤ φ b) := by
+        ZFSet.pair a.val b.val ∈ le ↔ φ a ≤ φ b) := by
   classical
   let eShrink : {x : ZFSet.{0} // x ∈ R} ≃ COFCarrier R :=
     (equivShrink {x : ZFSet.{0} // x ∈ R}).trans
@@ -1244,19 +1252,19 @@ private lemma zfSet_completeOrderedField_iso_real
   let addOp : α → α → α := fun a b => Classical.choose (hAddTot a b)
   let mulOp : α → α → α := fun a b => Classical.choose (hMulTot a b)
   have hAddOp_mem : ∀ a b : α,
-      ZFSet.pair (ZFSet.pair (eShrink.symm a).1 (eShrink.symm b).1) (eShrink.symm (addOp a b)).1 ∈
-        add :=
+      ZFSet.pair (ZFSet.pair (eShrink.symm a).val (eShrink.symm b).val)
+        (eShrink.symm (addOp a b)).val ∈ add :=
     fun a b => (Classical.choose_spec (hAddTot a b)).1
   have hAddOp_iff : ∀ a b c : α,
-      ZFSet.pair (ZFSet.pair (eShrink.symm a).1 (eShrink.symm b).1) (eShrink.symm c).1 ∈ add ↔
+      ZFSet.pair (ZFSet.pair (eShrink.symm a).val (eShrink.symm b).val) (eShrink.symm c).val ∈ add ↔
       c = addOp a b :=
     fun a b c => ⟨fun h => (Classical.choose_spec (hAddTot a b)).2 c h, fun h => h ▸ hAddOp_mem a b⟩
   have hMulOp_mem : ∀ a b : α,
-      ZFSet.pair (ZFSet.pair (eShrink.symm a).1 (eShrink.symm b).1) (eShrink.symm (mulOp a b)).1 ∈
-        mul :=
+      ZFSet.pair (ZFSet.pair (eShrink.symm a).val (eShrink.symm b).val)
+        (eShrink.symm (mulOp a b)).val ∈ mul :=
     fun a b => (Classical.choose_spec (hMulTot a b)).1
   have hMulOp_iff : ∀ a b c : α,
-      ZFSet.pair (ZFSet.pair (eShrink.symm a).1 (eShrink.symm b).1) (eShrink.symm c).1 ∈ mul ↔
+      ZFSet.pair (ZFSet.pair (eShrink.symm a).val (eShrink.symm b).val) (eShrink.symm c).val ∈ mul ↔
       c = mulOp a b :=
     fun a b c => ⟨fun h => (Classical.choose_spec (hMulTot a b)).2 c h, fun h => h ▸ hMulOp_mem a b⟩
   let z0α : α := eShrink ⟨zero, hCOF.zero_mem⟩
@@ -1264,30 +1272,31 @@ private lemma zfSet_completeOrderedField_iso_real
   obtain ⟨hadd_assoc, hadd_comm, hmul_assoc, hmul_comm, hleft_distrib⟩ :=
     transport_ring_identities hCOF eShrink addOp mulOp hAddOp_iff hMulOp_iff
   have hadd_zero : ∀ a : α, addOp a z0α = a := fun a =>
-    ((hAddOp_iff a z0α a).mp (by simpa [z0α] using hCOF.add_zero (eShrink.symm a).1 (eShrink.symm
-      a).2)).symm
+    ((hAddOp_iff a z0α a).mp (by simpa [z0α] using hCOF.add_zero (eShrink.symm a).val (eShrink.symm
+      a).property)).symm
   have hmul_one : ∀ a : α, mulOp a z1α = a := fun a =>
-    ((hMulOp_iff a z1α a).mp (by simpa [z1α] using hCOF.mul_one (eShrink.symm a).1 (eShrink.symm
-      a).2)).symm
-  let negOp : α → α := fun a => eShrink ⟨Classical.choose (hCOF.add_inv (eShrink.symm a).1
-    (eShrink.symm a).2),
-    (Classical.choose_spec (hCOF.add_inv (eShrink.symm a).1 (eShrink.symm a).2)).1⟩
+    ((hMulOp_iff a z1α a).mp (by simpa [z1α] using hCOF.mul_one (eShrink.symm a).val (eShrink.symm
+      a).property)).symm
+  let negOp : α → α := fun a => eShrink ⟨Classical.choose (hCOF.add_inv (eShrink.symm a).val
+    (eShrink.symm a).property),
+    (Classical.choose_spec (hCOF.add_inv (eShrink.symm a).val (eShrink.symm a).property)).1⟩
   have hadd_neg : ∀ a : α, addOp a (negOp a) = z0α := fun a =>
     ((hAddOp_iff a (negOp a) z0α).mp
-      (by simpa [negOp, z0α] using (Classical.choose_spec (hCOF.add_inv (eShrink.symm a).1
-        (eShrink.symm a).2)).2)).symm
+      (by simpa [negOp, z0α] using (Classical.choose_spec (hCOF.add_inv (eShrink.symm a).val
+        (eShrink.symm a).property)).2)).symm
   let invOp : α → α := fun a =>
     if h : a = z0α then z0α
-    else eShrink ⟨Classical.choose (hCOF.mul_inv (eShrink.symm a).1 (eShrink.symm a).2
+    else eShrink ⟨Classical.choose (hCOF.mul_inv (eShrink.symm a).val (eShrink.symm a).property
         (fun h0 => h (eShrink.symm.injective (Subtype.ext (by simpa [z0α] using h0))))),
-      (Classical.choose_spec (hCOF.mul_inv (eShrink.symm a).1 (eShrink.symm a).2
+      (Classical.choose_spec (hCOF.mul_inv (eShrink.symm a).val (eShrink.symm a).property
         (fun h0 => h (eShrink.symm.injective (Subtype.ext (by simpa [z0α] using h0)))))).1⟩
   have hmul_inv : ∀ a : α, a ≠ z0α → mulOp a (invOp a) = z1α := fun a ha => by
-    have hne : (eShrink.symm a).1 ≠ zero :=
+    have hne : (eShrink.symm a).val ≠ zero :=
       fun h0 => ha (eShrink.symm.injective (Subtype.ext (by simpa [z0α] using h0)))
-    have hspec := Classical.choose_spec (hCOF.mul_inv (eShrink.symm a).1 (eShrink.symm a).2 hne)
-    have hinv : invOp a = eShrink ⟨Classical.choose (hCOF.mul_inv (eShrink.symm a).1 (eShrink.symm
-      a).2 hne), hspec.1⟩ := by
+    have hspec := Classical.choose_spec
+      (hCOF.mul_inv (eShrink.symm a).val (eShrink.symm a).property hne)
+    have hinv : invOp a = eShrink ⟨Classical.choose (hCOF.mul_inv (eShrink.symm a).val (eShrink.symm
+      a).property hne), hspec.1⟩ := by
       simp [invOp, ha]
     rw [hinv]
     exact ((hMulOp_iff a _ z1α).mp (by simpa [z1α] using hspec.2)).symm
@@ -1338,36 +1347,38 @@ private lemma zfSet_completeOrderedField_iso_real
       nnqsmul_def := fun _ _ => rfl
       qsmul := _
       qsmul_def := fun _ _ => rfl }
-  let : LE α := ⟨fun a b => ZFSet.pair (eShrink.symm a).1 (eShrink.symm b).1 ∈ le⟩
-  let : LT α := ⟨fun a b => ZFSet.pair (eShrink.symm a).1 (eShrink.symm b).1 ∈ le ∧
-    ¬ (ZFSet.pair (eShrink.symm b).1 (eShrink.symm a).1 ∈ le)⟩
+  let : LE α := ⟨fun a b => ZFSet.pair (eShrink.symm a).val (eShrink.symm b).val ∈ le⟩
+  let : LT α := ⟨fun a b => ZFSet.pair (eShrink.symm a).val (eShrink.symm b).val ∈ le ∧
+    ¬ (ZFSet.pair (eShrink.symm b).val (eShrink.symm a).val ∈ le)⟩
   let : LinearOrder α :=
     { (inferInstance : LE α), (inferInstance : LT α) with
-      le_refl := fun a => hCOF.le_refl (eShrink.symm a).1 (eShrink.symm a).2
+      le_refl := fun a => hCOF.le_refl (eShrink.symm a).val (eShrink.symm a).property
       le_trans := fun a b c hab hbc =>
-        hCOF.le_trans _ (eShrink.symm a).2 _ (eShrink.symm b).2 _ (eShrink.symm c).2 hab hbc
+        hCOF.le_trans _ (eShrink.symm a).property _ (eShrink.symm b).property
+          _ (eShrink.symm c).property hab hbc
       lt_iff_le_not_ge := fun _ _ => Iff.rfl
       le_antisymm := fun a b hab hba =>
         eShrink.symm.injective (Subtype.ext
-          (hCOF.le_antisymm _ (eShrink.symm a).2 _ (eShrink.symm b).2 hab hba))
-      le_total := fun a b => hCOF.le_total _ (eShrink.symm a).2 _ (eShrink.symm b).2
+          (hCOF.le_antisymm _ (eShrink.symm a).property _ (eShrink.symm b).property hab hba))
+      le_total := fun a b => hCOF.le_total _ (eShrink.symm a).property _ (eShrink.symm b).property
       toDecidableLE := Classical.decRel _ }
-  have hle_iff : ∀ a b : α, a ≤ b ↔ ZFSet.pair (eShrink.symm a).1 (eShrink.symm b).1 ∈ le :=
+  have hle_iff : ∀ a b : α, a ≤ b ↔ ZFSet.pair (eShrink.symm a).val (eShrink.symm b).val ∈ le :=
     fun _ _ => Iff.rfl
   have hadd_le_add_left : ∀ a b : α, a ≤ b → ∀ c : α, c + a ≤ c + b := fun a b hab c => by
     obtain ⟨ac, hacR, bc, hbcR, h1, h2, hle⟩ :=
-      hCOF.le_add _ (eShrink.symm a).2 _ (eShrink.symm b).2 _ (eShrink.symm c).2 ((hle_iff a b).mp
-        hab)
+      hCOF.le_add _ (eShrink.symm a).property _ (eShrink.symm b).property
+        _ (eShrink.symm c).property ((hle_iff a b).mp hab)
     have hac : eShrink ⟨ac, hacR⟩ = a + c := (hAddOp_iff a c _).mp (by simpa using h1)
     have hbc : eShrink ⟨bc, hbcR⟩ = b + c := (hAddOp_iff b c _).mp (by simpa using h2)
     rw [add_comm c a, add_comm c b, ← hac, ← hbc, hle_iff]
     simpa using hle
   have hmul_nonneg : ∀ a b : α, 0 ≤ a → 0 ≤ b → 0 ≤ a * b := fun a b ha hb => by
-    have ha' : ZFSet.pair zero (eShrink.symm a).1 ∈ le := by
+    have ha' : ZFSet.pair zero (eShrink.symm a).val ∈ le := by
       have := (hle_iff 0 a).mp ha; simpa [show (0 : α) = z0α from rfl, z0α] using this
-    have hb' : ZFSet.pair zero (eShrink.symm b).1 ∈ le := by
+    have hb' : ZFSet.pair zero (eShrink.symm b).val ∈ le := by
       have := (hle_iff 0 b).mp hb; simpa [show (0 : α) = z0α from rfl, z0α] using this
-    obtain ⟨ab, habR, h1, hle⟩ := hCOF.le_mul _ (eShrink.symm a).2 _ (eShrink.symm b).2 ha' hb'
+    obtain ⟨ab, habR, h1, hle⟩ :=
+      hCOF.le_mul _ (eShrink.symm a).property _ (eShrink.symm b).property ha' hb'
     have hab : eShrink ⟨ab, habR⟩ = a * b := (hMulOp_iff a b _).mp (by simpa using h1)
     rw [← hab, hle_iff]
     simpa [show (0 : α) = z0α from rfl, z0α] using hle
@@ -1381,28 +1392,12 @@ private lemma zfSet_completeOrderedField_iso_real
       have h1pos : (0 : α) ≤ 1 := by
         have := hmul_nonneg (-1) (-1) hneg1 hneg1; simpa using this
       exact hCOF.zero_ne_one (congrArg Subtype.val (eShrink.injective (le_antisymm h1pos h10')))
-  let : IsStrictOrderedRing α :=
+  let : IsOrderedAddMonoid α :=
     { add_le_add_left := fun a b hab c => by
-        rw [add_comm a c, add_comm b c]; exact hadd_le_add_left a b hab c
-      le_of_add_le_add_left := fun a b c h => by
-        have := hadd_le_add_left (a + b) (a + c) h (-a); simpa using this
-      mul_lt_mul_of_pos_left := fun a ha b c hbc => by
-        have hpos : (0 : α) ≤ c - b := by
-          have := hadd_le_add_left b c (le_of_lt hbc) (-b)
-          simpa [sub_eq_add_neg, add_comm] using this
-        have hprod : (0 : α) ≤ a * (c - b) := hmul_nonneg a (c - b) (le_of_lt ha) hpos
-        have hle : a * b ≤ a * c := by
-          have := hadd_le_add_left 0 (a * (c - b)) hprod (a * b); simpa [mul_sub] using this
-        exact lt_of_le_of_ne hle (fun hEq => ne_of_lt hbc (mul_left_cancel₀ (ne_of_gt ha) hEq))
-      mul_lt_mul_of_pos_right := fun a ha b c hbc => by
-        have hpos : (0 : α) ≤ c - b := by
-          have := hadd_le_add_left b c (le_of_lt hbc) (-b)
-          simpa [sub_eq_add_neg, add_comm] using this
-        have hprod : (0 : α) ≤ (c - b) * a := hmul_nonneg (c - b) a hpos (le_of_lt ha)
-        have hle : b * a ≤ c * a := by
-          have := hadd_le_add_left 0 ((c - b) * a) hprod (b * a); simpa [sub_mul] using this
-        exact lt_of_le_of_ne hle (fun hEq => ne_of_lt hbc (mul_right_cancel₀ (ne_of_gt ha) hEq))
-      zero_le_one := le_of_lt h0_lt_1 }
+        rw [add_comm a c, add_comm b c]; exact hadd_le_add_left a b hab c }
+  let : ZeroLEOneClass α := ⟨le_of_lt h0_lt_1⟩
+  let : IsOrderedRing α := .of_mul_nonneg hmul_nonneg
+  let : IsStrictOrderedRing α := inferInstance
   have hSup := transport_order_completeness hCOF eShrink hle_iff
   obtain ⟨φ0, h0, h1, hadd, hmul, hle⟩ := exists_order_field_iso_real α hSup
   let φ : {x : ZFSet.{0} // x ∈ R} ≃ ℝ := eShrink.trans φ0
@@ -1437,19 +1432,19 @@ private lemma exists_real_copy_in_ZFSet :
   let φ : {x : ZFSet.{0} // x ∈ R} ≃ ℝ := (equivShrink {x : ZFSet.{0} // x ∈ R}).trans φ0
   let add : ZFSet.{0} := ZFSet.sep
     (fun p => ∃ (a b c : {x : ZFSet.{0} // x ∈ R}),
-      p = ZFSet.pair (ZFSet.pair a.1 b.1) c.1 ∧ φ c = φ a + φ b)
+      p = ZFSet.pair (ZFSet.pair a.val b.val) c.val ∧ φ c = φ a + φ b)
     (ZFSet.prod (ZFSet.prod R R) R)
   let mul : ZFSet.{0} := ZFSet.sep
     (fun p => ∃ (a b c : {x : ZFSet.{0} // x ∈ R}),
-      p = ZFSet.pair (ZFSet.pair a.1 b.1) c.1 ∧ φ c = φ a * φ b)
+      p = ZFSet.pair (ZFSet.pair a.val b.val) c.val ∧ φ c = φ a * φ b)
     (ZFSet.prod (ZFSet.prod R R) R)
   let le : ZFSet.{0} := ZFSet.sep
-    (fun p => ∃ (a b : {x : ZFSet.{0} // x ∈ R}), p = ZFSet.pair a.1 b.1 ∧ φ a ≤ φ b)
+    (fun p => ∃ (a b : {x : ZFSet.{0} // x ∈ R}), p = ZFSet.pair a.val b.val ∧ φ a ≤ φ b)
     (ZFSet.prod R R)
-  let zero : ZFSet.{0} := (φ.symm 0).1
-  let one : ZFSet.{0} := (φ.symm 1).1
+  let zero : ZFSet.{0} := (φ.symm 0).val
+  let one : ZFSet.{0} := (φ.symm 1).val
   have hadd_mem : ∀ (a b c : {x : ZFSet.{0} // x ∈ R}),
-      ZFSet.pair (ZFSet.pair a.1 b.1) c.1 ∈ add ↔ φ c = φ a + φ b := fun a b c => by
+      ZFSet.pair (ZFSet.pair a.val b.val) c.val ∈ add ↔ φ c = φ a + φ b := fun a b c => by
     rw [ZFSet.mem_sep]
     constructor
     · rintro ⟨_, a', b', c', hEq, hsum⟩
@@ -1460,10 +1455,11 @@ private lemma exists_real_copy_in_ZFSet :
       have hc : c = c' := Subtype.ext h1.2
       rw [ha, hb, hc]; exact hsum
     · intro hsum
-      exact ⟨ZFSet.mem_prod.mpr ⟨ZFSet.pair a.1 b.1, ZFSet.mem_prod.mpr ⟨a.1, a.2, b.1, b.2, rfl⟩,
-        c.1, c.2, rfl⟩, a, b, c, rfl, hsum⟩
+      exact ⟨ZFSet.mem_prod.mpr ⟨ZFSet.pair a.val b.val,
+        ZFSet.mem_prod.mpr ⟨a.val, a.property, b.val, b.property, rfl⟩,
+        c.val, c.property, rfl⟩, a, b, c, rfl, hsum⟩
   have hmul_mem : ∀ (a b c : {x : ZFSet.{0} // x ∈ R}),
-      ZFSet.pair (ZFSet.pair a.1 b.1) c.1 ∈ mul ↔ φ c = φ a * φ b := fun a b c => by
+      ZFSet.pair (ZFSet.pair a.val b.val) c.val ∈ mul ↔ φ c = φ a * φ b := fun a b c => by
     rw [ZFSet.mem_sep]
     constructor
     · rintro ⟨_, a', b', c', hEq, hprod⟩
@@ -1474,10 +1470,11 @@ private lemma exists_real_copy_in_ZFSet :
       have hc : c = c' := Subtype.ext h1.2
       rw [ha, hb, hc]; exact hprod
     · intro hprod
-      exact ⟨ZFSet.mem_prod.mpr ⟨ZFSet.pair a.1 b.1, ZFSet.mem_prod.mpr ⟨a.1, a.2, b.1, b.2, rfl⟩,
-        c.1, c.2, rfl⟩, a, b, c, rfl, hprod⟩
+      exact ⟨ZFSet.mem_prod.mpr ⟨ZFSet.pair a.val b.val,
+        ZFSet.mem_prod.mpr ⟨a.val, a.property, b.val, b.property, rfl⟩,
+        c.val, c.property, rfl⟩, a, b, c, rfl, hprod⟩
   have hle_mem : ∀ (a b : {x : ZFSet.{0} // x ∈ R}),
-      ZFSet.pair a.1 b.1 ∈ le ↔ φ a ≤ φ b := fun a b => by
+      ZFSet.pair a.val b.val ∈ le ↔ φ a ≤ φ b := fun a b => by
     rw [ZFSet.mem_sep]
     constructor
     · rintro ⟨_, a', b', hEq, hle⟩
@@ -1486,12 +1483,12 @@ private lemma exists_real_copy_in_ZFSet :
       have hb : b = b' := Subtype.ext h1.2
       rw [ha, hb]; exact hle
     · intro hle
-      exact ⟨ZFSet.mem_prod.mpr ⟨a.1, a.2, b.1, b.2, rfl⟩, a, b, rfl, hle⟩
+      exact ⟨ZFSet.mem_prod.mpr ⟨a.val, a.property, b.val, b.property, rfl⟩, a, b, rfl, hle⟩
   refine ⟨R, add, mul, le, zero, one, ?_⟩
   exact
     { add_fn := ⟨fun p hp => (ZFSet.mem_sep.mp hp).1, fun p hp => by
         obtain ⟨a, ha, b, hb, rfl⟩ := ZFSet.mem_prod.mp hp
-        refine ⟨(φ.symm (φ ⟨a, ha⟩ + φ ⟨b, hb⟩)).1,
+        refine ⟨(φ.symm (φ ⟨a, ha⟩ + φ ⟨b, hb⟩)).val,
           (hadd_mem ⟨a, ha⟩ ⟨b, hb⟩ _).mpr (by simp), fun y hy => ?_⟩
         have hyR : y ∈ R := by
           obtain ⟨_, _, c', hc'R, hEq⟩ := ZFSet.mem_prod.mp (ZFSet.mem_sep.mp hy).1
@@ -1502,7 +1499,7 @@ private lemma exists_real_copy_in_ZFSet :
           rw [Equiv.apply_symm_apply]; exact h1))⟩
       mul_fn := ⟨fun p hp => (ZFSet.mem_sep.mp hp).1, fun p hp => by
         obtain ⟨a, ha, b, hb, rfl⟩ := ZFSet.mem_prod.mp hp
-        refine ⟨(φ.symm (φ ⟨a, ha⟩ * φ ⟨b, hb⟩)).1,
+        refine ⟨(φ.symm (φ ⟨a, ha⟩ * φ ⟨b, hb⟩)).val,
           (hmul_mem ⟨a, ha⟩ ⟨b, hb⟩ _).mpr (by simp), fun y hy => ?_⟩
         have hyR : y ∈ R := by
           obtain ⟨_, _, c', hc'R, hEq⟩ := ZFSet.mem_prod.mp (ZFSet.mem_sep.mp hy).1
@@ -1512,38 +1509,38 @@ private lemma exists_real_copy_in_ZFSet :
           hb⟩)) by
           rw [Equiv.apply_symm_apply]; exact h1))⟩
       le_sub := fun p hp => (ZFSet.mem_sep.mp hp).1
-      zero_mem := (φ.symm 0).2
-      one_mem := (φ.symm 1).2
+      zero_mem := (φ.symm 0).property
+      one_mem := (φ.symm 1).property
       zero_ne_one := fun hEq => zero_ne_one (φ.symm.injective (Subtype.ext hEq))
       add_assoc := fun a ha b hb c hc =>
-        ⟨(φ.symm (φ ⟨a, ha⟩ + φ ⟨b, hb⟩)).1, (φ.symm _).2,
-         (φ.symm (φ ⟨b, hb⟩ + φ ⟨c, hc⟩)).1, (φ.symm _).2,
-         (φ.symm (φ ⟨a, ha⟩ + φ ⟨b, hb⟩ + φ ⟨c, hc⟩)).1, (φ.symm _).2,
+        ⟨(φ.symm (φ ⟨a, ha⟩ + φ ⟨b, hb⟩)).val, (φ.symm _).property,
+         (φ.symm (φ ⟨b, hb⟩ + φ ⟨c, hc⟩)).val, (φ.symm _).property,
+         (φ.symm (φ ⟨a, ha⟩ + φ ⟨b, hb⟩ + φ ⟨c, hc⟩)).val, (φ.symm _).property,
          (hadd_mem ⟨a, ha⟩ ⟨b, hb⟩ _).mpr (by simp),
          (hadd_mem _ ⟨c, hc⟩ _).mpr (by simp),
          (hadd_mem ⟨b, hb⟩ ⟨c, hc⟩ _).mpr (by simp),
          (hadd_mem ⟨a, ha⟩ _ _).mpr (by simp [add_assoc])⟩
       add_comm := fun a ha b hb =>
-        ⟨(φ.symm (φ ⟨a, ha⟩ + φ ⟨b, hb⟩)).1, (φ.symm _).2,
+        ⟨(φ.symm (φ ⟨a, ha⟩ + φ ⟨b, hb⟩)).val, (φ.symm _).property,
          (hadd_mem ⟨a, ha⟩ ⟨b, hb⟩ _).mpr (by simp),
          (hadd_mem ⟨b, hb⟩ ⟨a, ha⟩ _).mpr (by simp [add_comm])⟩
       mul_assoc := fun a ha b hb c hc =>
-        ⟨(φ.symm (φ ⟨a, ha⟩ * φ ⟨b, hb⟩)).1, (φ.symm _).2,
-         (φ.symm (φ ⟨b, hb⟩ * φ ⟨c, hc⟩)).1, (φ.symm _).2,
-         (φ.symm (φ ⟨a, ha⟩ * φ ⟨b, hb⟩ * φ ⟨c, hc⟩)).1, (φ.symm _).2,
+        ⟨(φ.symm (φ ⟨a, ha⟩ * φ ⟨b, hb⟩)).val, (φ.symm _).property,
+         (φ.symm (φ ⟨b, hb⟩ * φ ⟨c, hc⟩)).val, (φ.symm _).property,
+         (φ.symm (φ ⟨a, ha⟩ * φ ⟨b, hb⟩ * φ ⟨c, hc⟩)).val, (φ.symm _).property,
          (hmul_mem ⟨a, ha⟩ ⟨b, hb⟩ _).mpr (by simp),
          (hmul_mem _ ⟨c, hc⟩ _).mpr (by simp),
          (hmul_mem ⟨b, hb⟩ ⟨c, hc⟩ _).mpr (by simp),
          (hmul_mem ⟨a, ha⟩ _ _).mpr (by simp [mul_assoc])⟩
       mul_comm := fun a ha b hb =>
-        ⟨(φ.symm (φ ⟨a, ha⟩ * φ ⟨b, hb⟩)).1, (φ.symm _).2,
+        ⟨(φ.symm (φ ⟨a, ha⟩ * φ ⟨b, hb⟩)).val, (φ.symm _).property,
          (hmul_mem ⟨a, ha⟩ ⟨b, hb⟩ _).mpr (by simp),
          (hmul_mem ⟨b, hb⟩ ⟨a, ha⟩ _).mpr (by simp [mul_comm])⟩
       distrib := fun a ha b hb c hc =>
-        ⟨(φ.symm (φ ⟨b, hb⟩ + φ ⟨c, hc⟩)).1, (φ.symm _).2,
-         (φ.symm (φ ⟨a, ha⟩ * φ ⟨b, hb⟩)).1, (φ.symm _).2,
-         (φ.symm (φ ⟨a, ha⟩ * φ ⟨c, hc⟩)).1, (φ.symm _).2,
-         (φ.symm (φ ⟨a, ha⟩ * (φ ⟨b, hb⟩ + φ ⟨c, hc⟩))).1, (φ.symm _).2,
+        ⟨(φ.symm (φ ⟨b, hb⟩ + φ ⟨c, hc⟩)).val, (φ.symm _).property,
+         (φ.symm (φ ⟨a, ha⟩ * φ ⟨b, hb⟩)).val, (φ.symm _).property,
+         (φ.symm (φ ⟨a, ha⟩ * φ ⟨c, hc⟩)).val, (φ.symm _).property,
+         (φ.symm (φ ⟨a, ha⟩ * (φ ⟨b, hb⟩ + φ ⟨c, hc⟩))).val, (φ.symm _).property,
          (hadd_mem ⟨b, hb⟩ ⟨c, hc⟩ _).mpr (by simp),
          (hmul_mem ⟨a, ha⟩ ⟨b, hb⟩ _).mpr (by simp),
          (hmul_mem ⟨a, ha⟩ ⟨c, hc⟩ _).mpr (by simp),
@@ -1552,13 +1549,13 @@ private lemma exists_real_copy_in_ZFSet :
       add_zero := fun a ha => (hadd_mem ⟨a, ha⟩ (φ.symm 0) ⟨a, ha⟩).mpr (by simp)
       mul_one := fun a ha => (hmul_mem ⟨a, ha⟩ (φ.symm 1) ⟨a, ha⟩).mpr (by simp)
       add_inv := fun a ha =>
-        ⟨(φ.symm (-φ ⟨a, ha⟩)).1, (φ.symm _).2,
+        ⟨(φ.symm (-φ ⟨a, ha⟩)).val, (φ.symm _).property,
          (hadd_mem ⟨a, ha⟩ _ (φ.symm 0)).mpr (by simp)⟩
       mul_inv := fun a ha hne =>
         have hφne : φ ⟨a, ha⟩ ≠ 0 := fun h0 =>
           hne (congrArg Subtype.val (φ.injective (show φ ⟨a, ha⟩ = φ (φ.symm 0) by
             rw [Equiv.apply_symm_apply]; exact h0)))
-        ⟨(φ.symm (φ ⟨a, ha⟩)⁻¹).1, (φ.symm _).2,
+        ⟨(φ.symm (φ ⟨a, ha⟩)⁻¹).val, (φ.symm _).property,
          (hmul_mem ⟨a, ha⟩ _ (φ.symm 1)).mpr (by simp [mul_inv_cancel₀ hφne])⟩
       le_refl := fun a ha => (hle_mem ⟨a, ha⟩ ⟨a, ha⟩).mpr le_rfl
       le_antisymm := fun a ha b hb h1 h2 => congrArg Subtype.val (φ.injective
@@ -1570,32 +1567,32 @@ private lemma exists_real_copy_in_ZFSet :
         · exact Or.inl ((hle_mem ⟨a, ha⟩ ⟨b, hb⟩).mpr h)
         · exact Or.inr ((hle_mem ⟨b, hb⟩ ⟨a, ha⟩).mpr h)
       le_add := fun a ha b hb c hc hab =>
-        ⟨(φ.symm (φ ⟨a, ha⟩ + φ ⟨c, hc⟩)).1, (φ.symm _).2,
-         (φ.symm (φ ⟨b, hb⟩ + φ ⟨c, hc⟩)).1, (φ.symm _).2,
+        ⟨(φ.symm (φ ⟨a, ha⟩ + φ ⟨c, hc⟩)).val, (φ.symm _).property,
+         (φ.symm (φ ⟨b, hb⟩ + φ ⟨c, hc⟩)).val, (φ.symm _).property,
          (hadd_mem ⟨a, ha⟩ ⟨c, hc⟩ _).mpr (by simp),
          (hadd_mem ⟨b, hb⟩ ⟨c, hc⟩ _).mpr (by simp),
          (hle_mem _ _).mpr (by
            simp only [Equiv.apply_symm_apply]
            exact add_le_add_left ((hle_mem ⟨a, ha⟩ ⟨b, hb⟩).mp hab) _)⟩
       le_mul := fun a ha b hb ha0 hb0 =>
-        ⟨(φ.symm (φ ⟨a, ha⟩ * φ ⟨b, hb⟩)).1, (φ.symm _).2,
+        ⟨(φ.symm (φ ⟨a, ha⟩ * φ ⟨b, hb⟩)).val, (φ.symm _).property,
          (hmul_mem ⟨a, ha⟩ ⟨b, hb⟩ _).mpr (by simp),
          (hle_mem (φ.symm 0) _).mpr (by
            simp only [Equiv.apply_symm_apply]
            exact mul_nonneg (by simpa using (hle_mem (φ.symm 0) ⟨a, ha⟩).mp ha0)
              (by simpa using (hle_mem (φ.symm 0) ⟨b, hb⟩).mp hb0))⟩
       dedekind := fun S hSR ⟨x0, hx0⟩ ⟨u0, hu0R, hu0⟩ => by
-        let Sreal : Set ℝ := {r : ℝ | (φ.symm r).1 ∈ S}
+        let Sreal : Set ℝ := {r : ℝ | (φ.symm r).val ∈ S}
         have hSne : Sreal.Nonempty := ⟨φ ⟨x0, hSR hx0⟩, by simpa [Sreal] using hx0⟩
         have hSbdd : BddAbove Sreal := ⟨φ ⟨u0, hu0R⟩, fun r hr =>
-          (hle_mem (φ.symm r) ⟨u0, hu0R⟩).mp (hu0 (φ.symm r).1 hr) |> fun h => by simpa using h⟩
-        refine ⟨(φ.symm (sSup Sreal)).1, (φ.symm _).2, ?_, ?_⟩
+          (hle_mem (φ.symm r) ⟨u0, hu0R⟩).mp (hu0 (φ.symm r).val hr) |> fun h => by simpa using h⟩
+        refine ⟨(φ.symm (sSup Sreal)).val, (φ.symm _).property, ?_, ?_⟩
         · intro x hx
           have hle : φ ⟨x, hSR hx⟩ ≤ sSup Sreal := le_csSup hSbdd (by simpa [Sreal] using hx)
           exact (hle_mem ⟨x, hSR hx⟩ (φ.symm (sSup Sreal))).mpr (by simpa using hle)
         · intro u huR hu_ub
           have hle : sSup Sreal ≤ φ ⟨u, huR⟩ := csSup_le hSne fun r hr => by
-            have := (hle_mem (φ.symm r) ⟨u, huR⟩).mp (hu_ub (φ.symm r).1 hr)
+            have := (hle_mem (φ.symm r) ⟨u, huR⟩).mp (hu_ub (φ.symm r).val hr)
             simpa using this
           exact (hle_mem (φ.symm (sSup Sreal)) ⟨u, huR⟩).mpr (by simpa using hle) }
 
@@ -1798,41 +1795,41 @@ private lemma sqDistEqZF_iff_dist
     (φ : {x : ZFSet.{0} // x ∈ R} ≃ ℝ)
     (hφ0 : φ ⟨zero, hzR⟩ = 0)
     (hadd : ∀ a b c : {x : ZFSet.{0} // x ∈ R},
-      ZFSet.pair (ZFSet.pair a.1 b.1) c.1 ∈ add ↔ φ c = φ a + φ b)
+      ZFSet.pair (ZFSet.pair a.val b.val) c.val ∈ add ↔ φ c = φ a + φ b)
     (hmul : ∀ a b c : {x : ZFSet.{0} // x ∈ R},
-      ZFSet.pair (ZFSet.pair a.1 b.1) c.1 ∈ mul ↔ φ c = φ a * φ b)
+      ZFSet.pair (ZFSet.pair a.val b.val) c.val ∈ mul ↔ φ c = φ a * φ b)
     {n : ℕ} (ψ : {f : ZFSet.{0} // f ∈ Rn} ≃ EuclideanSpace ℝ (Fin n))
     (hto_pair : ∀ (f : {f : ZFSet.{0} // f ∈ Rn}) (i : Fin n) (y : ZFSet.{0}) (hyR : y ∈ R),
-      ZFSet.pair (zfNat i.1) y ∈ f.1 ↔ φ ⟨y, hyR⟩ = (ψ f).ofLp i) :
+      ZFSet.pair (zfNat i.val) y ∈ f.val ↔ φ ⟨y, hyR⟩ = (ψ f).ofLp i) :
     ∀ (x y u v : {f : ZFSet.{0} // f ∈ Rn}),
-    SqDistEqZF (zfNat n) R add mul zero x.1 y.1 u.1 v.1 ↔
+    SqDistEqZF (zfNat n) R add mul zero x.val y.val u.val v.val ↔
     dist (ψ x) (ψ y) = dist (ψ u) (ψ v) := by
   classical
   have hstep_sum : ∀ (x y : {f : ZFSet.{0} // f ∈ Rn}) (k : ℕ) (hkn : k < n),
-      (∑ i : Fin n, if i.1 < k then ((ψ x).ofLp i - (ψ y).ofLp i) ^ 2 else 0) +
+      (∑ i : Fin n, if i.val < k then ((ψ x).ofLp i - (ψ y).ofLp i) ^ 2 else 0) +
       ((ψ x).ofLp ⟨k, hkn⟩ - (ψ y).ofLp ⟨k, hkn⟩) ^ 2 =
-      ∑ i : Fin n, if i.1 < k + 1 then ((ψ x).ofLp i - (ψ y).ofLp i) ^ 2 else 0 := by
+      ∑ i : Fin n, if i.val < k + 1 then ((ψ x).ofLp i - (ψ y).ofLp i) ^ 2 else 0 := by
     intro x y k hkn
     symm
     rw [← Finset.add_sum_erase Finset.univ
-      (fun i : Fin n => if i.1 < k + 1 then ((ψ x).ofLp i - (ψ y).ofLp i) ^ 2 else 0)
+      (fun i : Fin n => if i.val < k + 1 then ((ψ x).ofLp i - (ψ y).ofLp i) ^ 2 else 0)
       (Finset.mem_univ (⟨k, hkn⟩ : Fin n))]
     simp only [Nat.lt_succ_self, ↓reduceIte]
     rw [add_comm]
     congr 1
     rw [← Finset.add_sum_erase Finset.univ
-      (fun i : Fin n => if i.1 < k then ((ψ x).ofLp i - (ψ y).ofLp i) ^ 2 else 0)
+      (fun i : Fin n => if i.val < k then ((ψ x).ofLp i - (ψ y).ofLp i) ^ 2 else 0)
       (Finset.mem_univ (⟨k, hkn⟩ : Fin n))]
     simp only [lt_irrefl, ↓reduceIte, zero_add]
     refine Finset.sum_congr rfl fun i hi => ?_
-    have hne : i.1 ≠ k := fun h => (Finset.ne_of_mem_erase hi) (Fin.ext h)
-    have hiff : i.1 < k + 1 ↔ i.1 < k := by omega
+    have hne : i.val ≠ k := fun h => (Finset.ne_of_mem_erase hi) (Fin.ext h)
+    have hiff : i.val < k + 1 ↔ i.val < k := by omega
     simp [hiff]
   have hsqSeq_spec : ∀ (x y : {f : ZFSet.{0} // f ∈ Rn}) (s : ZFSet.{0}),
-      IsSqDistSeqZF s (zfNat n) R add mul zero x.1 y.1 →
+      IsSqDistSeqZF s (zfNat n) R add mul zero x.val y.val →
       ∀ (k : ℕ) (hk : k ≤ n), ∃ val : {r : ZFSet.{0} // r ∈ R},
-        ZFSet.pair (zfNat k) val.1 ∈ s ∧
-        φ val = ∑ i : Fin n, if i.1 < k then ((ψ x).ofLp i - (ψ y).ofLp i) ^ 2 else 0 := by
+        ZFSet.pair (zfNat k) val.val ∈ s ∧
+        φ val = ∑ i : Fin n, if i.val < k then ((ψ x).ofLp i - (ψ y).ofLp i) ^ 2 else 0 := by
     intro x y s ⟨⟨sn, hsn, hsFn⟩, hs0, hsStep⟩ k hk
     have hsn_eq : sn = zfNat (n + 1) := by ext z; rw [hsn z, zfNat_succ_mem]
     subst hsn_eq
@@ -1849,7 +1846,7 @@ private lemma sqDistEqZF_iff_dist
         hsStep (zfNat k) (zfNat_mem_zfNat.mpr hkn) (zfNat (k + 1)) zfNat_succ_mem
       have hsi_eq : (⟨si, hsiR⟩ : {r : ZFSet.{0} // r ∈ R}) = prev := by
         obtain ⟨_, _, huniq⟩ := hsFn.2 (zfNat k) (zfNat_mem_zfNat.mpr (by omega))
-        exact Subtype.ext ((huniq si hsi_m).trans (huniq prev.1 hprev_mem).symm)
+        exact Subtype.ext ((huniq si hsi_m).trans (huniq prev.val hprev_mem).symm)
       have hxi_val : φ ⟨xi, hxiR⟩ = (ψ x).ofLp ⟨k, hkn⟩ := (hto_pair x ⟨k, hkn⟩ xi hxiR).mp hxi_m
       have hyi_val : φ ⟨yi, hyiR⟩ = (ψ y).ofLp ⟨k, hkn⟩ := (hto_pair y ⟨k, hkn⟩ yi hyiR).mp hyi_m
       have hd_val : φ ⟨d, hdR⟩ = (ψ x).ofLp ⟨k, hkn⟩ - (ψ y).ofLp ⟨k, hkn⟩ := by
@@ -1866,21 +1863,21 @@ private lemma sqDistEqZF_iff_dist
       exact hstep_sum x y k hkn
   have hsqSeq_exists : ∀ (x y : {f : ZFSet.{0} // f ∈ Rn}),
       ∃ s : ZFSet.{0},
-        IsSqDistSeqZF s (zfNat n) R add mul zero x.1 y.1 ∧
-        ZFSet.pair (zfNat n) (φ.symm (sqDist (ψ x).ofLp (ψ y).ofLp)).1 ∈ s := by
+        IsSqDistSeqZF s (zfNat n) R add mul zero x.val y.val ∧
+        ZFSet.pair (zfNat n) (φ.symm (sqDist (ψ x).ofLp (ψ y).ofLp)).val ∈ s := by
     intro x y
-    let psum : ℕ → ℝ := fun k => ∑ i : Fin n, if i.1 < k then ((ψ x).ofLp i - (ψ y).ofLp i) ^ 2
+    let psum : ℕ → ℝ := fun k => ∑ i : Fin n, if i.val < k then ((ψ x).ofLp i - (ψ y).ofLp i) ^ 2
       else 0
     let s : ZFSet.{0} := ZFSet.sep
-      (fun p => ∃ k < n + 1, p = ZFSet.pair (zfNat k) (φ.symm (psum k)).1)
+      (fun p => ∃ k < n + 1, p = ZFSet.pair (zfNat k) (φ.symm (psum k)).val)
       (ZFSet.prod (zfNat (n + 1)) R)
-    have hs_mem : ∀ k < n + 1, ZFSet.pair (zfNat k) (φ.symm (psum k)).1 ∈ s := fun k hk =>
-      ZFSet.mem_sep.mpr ⟨ZFSet.mem_prod.mpr ⟨_, zfNat_mem_zfNat.mpr hk, _, (φ.symm _).2, rfl⟩,
-        k, hk, rfl⟩
+    have hs_mem : ∀ k < n + 1, ZFSet.pair (zfNat k) (φ.symm (psum k)).val ∈ s := fun k hk =>
+      ZFSet.mem_sep.mpr
+        ⟨ZFSet.mem_prod.mpr ⟨_, zfNat_mem_zfNat.mpr hk, _, (φ.symm _).property, rfl⟩, k, hk, rfl⟩
     refine ⟨s, ⟨⟨zfNat (n + 1), zfNat_succ_mem,
       ⟨fun p hp => (ZFSet.mem_sep.mp hp).1, fun z hz => by
         obtain ⟨k, hk, rfl⟩ := mem_zfNat_iff.mp hz
-        refine ⟨(φ.symm (psum k)).1, hs_mem k hk, fun w hw => ?_⟩
+        refine ⟨(φ.symm (psum k)).val, hs_mem k hk, fun w hw => ?_⟩
         obtain ⟨k', _, hEq⟩ := (ZFSet.mem_sep.mp hw).2
         have h1 := ZFSet.pair_inj.mp hEq
         have hk' : k = k' := zfNat_inj h1.1
@@ -1888,7 +1885,7 @@ private lemma sqDistEqZF_iff_dist
     · intro e he
       have he0 : e = zfNat 0 := by rw [zfNat_zero_eq_empty]; exact ZFSet.ext fun z => by simp [he z]
       have hpsum0 : psum 0 = 0 := by simp [psum]
-      have hz_eq : (φ.symm (psum 0)).1 = zero :=
+      have hz_eq : (φ.symm (psum 0)).val = zero :=
         congrArg Subtype.val (φ.injective (show φ (φ.symm (psum 0)) = φ ⟨zero, hzR⟩ by
           rw [Equiv.apply_symm_apply, hpsum0, hφ0]))
       rw [he0, ← hz_eq]
@@ -1903,9 +1900,10 @@ private lemma sqDistEqZF_iff_dist
       let d2 := φ.symm (((ψ x).ofLp ⟨k, hkn⟩ - (ψ y).ofLp ⟨k, hkn⟩) ^ 2)
       let si := φ.symm (psum k)
       let sj := φ.symm (psum (k + 1))
-      refine ⟨xi.1, xi.2, yi.1, yi.2, d.1, d.2, d2.1, d2.2, si.1, si.2, sj.1, sj.2,
-        (hto_pair x ⟨k, hkn⟩ xi.1 xi.2).mpr (by simp [xi]),
-        (hto_pair y ⟨k, hkn⟩ yi.1 yi.2).mpr (by simp [yi]),
+      refine ⟨xi.val, xi.property, yi.val, yi.property, d.val, d.property, d2.val, d2.property,
+        si.val, si.property, sj.val, sj.property,
+        (hto_pair x ⟨k, hkn⟩ xi.val xi.property).mpr (by simp [xi]),
+        (hto_pair y ⟨k, hkn⟩ yi.val yi.property).mpr (by simp [yi]),
         (hadd yi d xi).mpr (by simp [xi, yi, d]),
         (hmul d d d2).mpr (by simp [d, d2, sq]),
         hs_mem k (by omega),
@@ -1915,7 +1913,7 @@ private lemma sqDistEqZF_iff_dist
         hs_mem (k + 1) (by omega)⟩
     · have hpn : psum n = sqDist (ψ x).ofLp (ψ y).ofLp := by
         unfold psum sqDist
-        refine Finset.sum_congr rfl fun i _ => by simp [i.2]
+        refine Finset.sum_congr rfl fun i _ => by simp [i.isLt]
       rw [← hpn]
       exact hs_mem n (Nat.lt_succ_self n)
   intro x y u v
@@ -1924,28 +1922,28 @@ private lemma sqDistEqZF_iff_dist
   · rintro ⟨s1, s2, val, hvalR, hs1, hs2, h1m, h2m⟩
     obtain ⟨v1, hv1_m, hv1_val⟩ := hsqSeq_spec x y s1 hs1 n le_rfl
     obtain ⟨v2, hv2_m, hv2_val⟩ := hsqSeq_spec u v s2 hs2 n le_rfl
-    have hs1_uniq : v1.1 = val := by
+    have hs1_uniq : v1.val = val := by
       obtain ⟨sn, hsn, hsFn⟩ := hs1.1
       have hsn_eq : sn = zfNat (n + 1) := by ext z; rw [hsn z, zfNat_succ_mem]
       subst hsn_eq
       obtain ⟨_, _, huniq⟩ := hsFn.2 (zfNat n) (zfNat_mem_zfNat.mpr (Nat.lt_succ_self n))
-      exact (huniq v1.1 hv1_m).trans (huniq val h1m).symm
-    have hs2_uniq : val = v2.1 := by
+      exact (huniq v1.val hv1_m).trans (huniq val h1m).symm
+    have hs2_uniq : val = v2.val := by
       obtain ⟨sn, hsn, hsFn⟩ := hs2.1
       have hsn_eq : sn = zfNat (n + 1) := by ext z; rw [hsn z, zfNat_succ_mem]
       subst hsn_eq
       obtain ⟨_, _, huniq⟩ := hsFn.2 (zfNat n) (zfNat_mem_zfNat.mpr (Nat.lt_succ_self n))
-      exact (huniq val h2m).trans (huniq v2.1 hv2_m).symm
+      exact (huniq val h2m).trans (huniq v2.val hv2_m).symm
     have hv12 : v1 = v2 := Subtype.ext (hs1_uniq.trans hs2_uniq)
     have heq1 : φ v1 = sqDist (ψ x).ofLp (ψ y).ofLp := by
-      rw [hv1_val]; unfold sqDist; refine Finset.sum_congr rfl fun i _ => by simp [i.2]
+      rw [hv1_val]; unfold sqDist; refine Finset.sum_congr rfl fun i _ => by simp [i.isLt]
     have heq2 : φ v2 = sqDist (ψ u).ofLp (ψ v).ofLp := by
-      rw [hv2_val]; unfold sqDist; refine Finset.sum_congr rfl fun i _ => by simp [i.2]
+      rw [hv2_val]; unfold sqDist; refine Finset.sum_congr rfl fun i _ => by simp [i.isLt]
     rw [← heq1, ← heq2, hv12]
   · intro hsq
     obtain ⟨s1, hs1, h1m⟩ := hsqSeq_exists x y
     obtain ⟨s2, hs2, h2m⟩ := hsqSeq_exists u v
-    exact ⟨s1, s2, (φ.symm (sqDist (ψ x).ofLp (ψ y).ofLp)).1, (φ.symm _).2,
+    exact ⟨s1, s2, (φ.symm (sqDist (ψ x).ofLp (ψ y).ofLp)).val, (φ.symm _).property,
       hs1, hs2, h1m, hsq ▸ h2m⟩
 
 /-- Exact equivalence between `E1127DimZF (zfNat n) ...` and `Erdos1127Dim n`. -/
@@ -1954,9 +1952,9 @@ private lemma E1127DimZF_iff_erdos1127Dim
     (φ : {x : ZFSet.{0} // x ∈ R} ≃ ℝ)
     (hφ0 : φ ⟨zero, hzR⟩ = 0)
     (hadd : ∀ a b c : {x : ZFSet.{0} // x ∈ R},
-      ZFSet.pair (ZFSet.pair a.1 b.1) c.1 ∈ add ↔ φ c = φ a + φ b)
+      ZFSet.pair (ZFSet.pair a.val b.val) c.val ∈ add ↔ φ c = φ a + φ b)
     (hmul : ∀ a b c : {x : ZFSet.{0} // x ∈ R},
-      ZFSet.pair (ZFSet.pair a.1 b.1) c.1 ∈ mul ↔ φ c = φ a * φ b)
+      ZFSet.pair (ZFSet.pair a.val b.val) c.val ∈ mul ↔ φ c = φ a * φ b)
     (n : ℕ) :
     E1127DimZF (zfNat n) (ω : Ordinal.{0}).toZFSet R add mul zero ↔ Erdos1127Dim n := by
   classical
@@ -1968,36 +1966,36 @@ private lemma E1127DimZF_iff_erdos1127Dim
     exact (ZFSet.pair_inj.mp hEq).2 ▸ hy'R
   let toVec : {f : ZFSet.{0} // f ∈ Rn} → EuclideanSpace ℝ (Fin n) := fun f =>
     WithLp.toLp 2 fun i : Fin n =>
-      have hf : ZFSet.IsFunc (zfNat n) R f.1 := (hRn_spec f.1).mp f.2
-      have hex := hf.2 (zfNat i.1) (zfNat_mem_zfNat.mpr i.2)
-      φ ⟨Classical.choose hex, hval_in_R f.1 hf _ _ (Classical.choose_spec hex).1⟩
+      have hf : ZFSet.IsFunc (zfNat n) R f.val := (hRn_spec f.val).mp f.property
+      have hex := hf.2 (zfNat i.val) (zfNat_mem_zfNat.mpr i.isLt)
+      φ ⟨Classical.choose hex, hval_in_R f.val hf _ _ (Classical.choose_spec hex).1⟩
   let fromVec : EuclideanSpace ℝ (Fin n) → {f : ZFSet.{0} // f ∈ Rn} := fun v =>
-    ⟨ZFSet.sep (fun p => ∃ i : Fin n, p = ZFSet.pair (zfNat i.1) (φ.symm (v.ofLp i)).1)
+    ⟨ZFSet.sep (fun p => ∃ i : Fin n, p = ZFSet.pair (zfNat i.val) (φ.symm (v.ofLp i)).val)
       (ZFSet.prod (zfNat n) R),
      (hRn_spec _).mpr ⟨fun p hp => (ZFSet.mem_sep.mp hp).1, fun z hz => by
        obtain ⟨k, hk, rfl⟩ := mem_zfNat_iff.mp hz
-       refine ⟨(φ.symm (v.ofLp ⟨k, hk⟩)).1,
-         ZFSet.mem_sep.mpr ⟨ZFSet.mem_prod.mpr ⟨_, hz, _, (φ.symm _).2, rfl⟩, ⟨k, hk⟩, rfl⟩,
+       refine ⟨(φ.symm (v.ofLp ⟨k, hk⟩)).val,
+         ZFSet.mem_sep.mpr ⟨ZFSet.mem_prod.mpr ⟨_, hz, _, (φ.symm _).property, rfl⟩, ⟨k, hk⟩, rfl⟩,
          fun y hy => ?_⟩
        obtain ⟨i, hiEq⟩ := (ZFSet.mem_sep.mp hy).2
        have h1 := ZFSet.pair_inj.mp hiEq
        have hik : (⟨k, hk⟩ : Fin n) = i := Fin.ext (zfNat_inj h1.1)
        subst hik; exact h1.2⟩⟩
   have hto_pair : ∀ (f : {f : ZFSet.{0} // f ∈ Rn}) (i : Fin n) (y : ZFSet.{0}) (hyR : y ∈ R),
-      ZFSet.pair (zfNat i.1) y ∈ f.1 ↔ φ ⟨y, hyR⟩ = (toVec f).ofLp i := by
+      ZFSet.pair (zfNat i.val) y ∈ f.val ↔ φ ⟨y, hyR⟩ = (toVec f).ofLp i := by
     intro f i y hyR
-    have hf : ZFSet.IsFunc (zfNat n) R f.1 := (hRn_spec f.1).mp f.2
-    have hex := hf.2 (zfNat i.1) (zfNat_mem_zfNat.mpr i.2)
+    have hf : ZFSet.IsFunc (zfNat n) R f.val := (hRn_spec f.val).mp f.property
+    have hex := hf.2 (zfNat i.val) (zfNat_mem_zfNat.mpr i.isLt)
     constructor
     · intro hmem
       have hy_eq : y = Classical.choose hex := (Classical.choose_spec hex).2 y hmem
       have hsub : (⟨y, hyR⟩ : {x : ZFSet.{0} // x ∈ R}) =
-          ⟨Classical.choose hex, hval_in_R f.1 hf _ _ (Classical.choose_spec hex).1⟩ :=
+          ⟨Classical.choose hex, hval_in_R f.val hf _ _ (Classical.choose_spec hex).1⟩ :=
         Subtype.ext hy_eq
       rw [hsub]
     · intro hφeq
       have hsub : (⟨y, hyR⟩ : {x : ZFSet.{0} // x ∈ R}) =
-          ⟨Classical.choose hex, hval_in_R f.1 hf _ _ (Classical.choose_spec hex).1⟩ :=
+          ⟨Classical.choose hex, hval_in_R f.val hf _ _ (Classical.choose_spec hex).1⟩ :=
         φ.injective hφeq
       have hy_eq : y = Classical.choose hex := congrArg Subtype.val hsub
       rw [hy_eq]; exact (Classical.choose_spec hex).1
@@ -2005,10 +2003,10 @@ private lemma E1127DimZF_iff_erdos1127Dim
     apply Subtype.ext
     ext p
     rw [ZFSet.mem_sep]
-    have hf : ZFSet.IsFunc (zfNat n) R f.1 := (hRn_spec f.1).mp f.2
+    have hf : ZFSet.IsFunc (zfNat n) R f.val := (hRn_spec f.val).mp f.property
     constructor
     · rintro ⟨_, i, rfl⟩
-      exact (hto_pair f i _ (φ.symm _).2).mpr (by simp)
+      exact (hto_pair f i _ (φ.symm _).property).mpr (by simp)
     · intro hp
       obtain ⟨z, hz, y, hyR, hEq⟩ := ZFSet.mem_prod.mp (hf.1 hp)
       subst hEq
@@ -2017,15 +2015,15 @@ private lemma E1127DimZF_iff_erdos1127Dim
       have h1 := (hto_pair f ⟨k, hk⟩ y hyR).mp hp
       have h2 : (⟨y, hyR⟩ : {x : ZFSet.{0} // x ∈ R}) = φ.symm ((toVec f).ofLp ⟨k, hk⟩) :=
         φ.injective (by simpa using h1)
-      have hy_val : y = (φ.symm ((toVec f).ofLp ⟨k, hk⟩)).1 := congrArg Subtype.val h2
+      have hy_val : y = (φ.symm ((toVec f).ofLp ⟨k, hk⟩)).val := congrArg Subtype.val h2
       rw [hy_val]
   have hright : Function.RightInverse fromVec toVec := fun v => by
     ext i
-    have hmem : ZFSet.pair (zfNat i.1) (φ.symm (v.ofLp i)).1 ∈ (fromVec v).1 := by
+    have hmem : ZFSet.pair (zfNat i.val) (φ.symm (v.ofLp i)).val ∈ (fromVec v).val := by
       dsimp only [fromVec]
-      exact ZFSet.mem_sep.mpr ⟨ZFSet.mem_prod.mpr ⟨zfNat i.1, zfNat_mem_zfNat.mpr i.2,
-        (φ.symm (v.ofLp i)).1, (φ.symm (v.ofLp i)).2, rfl⟩, i, rfl⟩
-    have h1 := (hto_pair (fromVec v) i _ (φ.symm (v.ofLp i)).2).mp hmem
+      exact ZFSet.mem_sep.mpr ⟨ZFSet.mem_prod.mpr ⟨zfNat i.val, zfNat_mem_zfNat.mpr i.isLt,
+        (φ.symm (v.ofLp i)).val, (φ.symm (v.ofLp i)).property, rfl⟩, i, rfl⟩
+    have h1 := (hto_pair (fromVec v) i _ (φ.symm (v.ofLp i)).property).mp hmem
     simpa using h1.symm
   let ψ : {f : ZFSet.{0} // f ∈ Rn} ≃ EuclideanSpace ℝ (Fin n) :=
     { toFun := toVec, invFun := fromVec, left_inv := hleft, right_inv := hright }
@@ -2034,19 +2032,19 @@ private lemma E1127DimZF_iff_erdos1127Dim
   · rintro ⟨Rn', hRn', c, hcFn, hcol⟩
     have hRn'_eq : Rn' = Rn := ZFSet.ext fun f => (hRn' f).trans (hRn_spec f).symm
     subst hRn'_eq
-    have hc_in_w : ∀ p : {f : ZFSet.{0} // f ∈ Rn}, ∀ k, ZFSet.pair p.1 k ∈ c →
+    have hc_in_w : ∀ p : {f : ZFSet.{0} // f ∈ Rn}, ∀ k, ZFSet.pair p.val k ∈ c →
         k ∈ (ω : Ordinal.{0}).toZFSet := fun p k hpk => by
       obtain ⟨_, _, k', hk'w, hEq⟩ := ZFSet.mem_prod.mp (hcFn.1 hpk)
       exact (ZFSet.pair_inj.mp hEq).2 ▸ hk'w
     let cNat : EuclideanSpace ℝ (Fin n) → ℕ := fun p =>
-      have hex := hcFn.2 (ψ.symm p).1 (ψ.symm p).2
+      have hex := hcFn.2 (ψ.symm p).val (ψ.symm p).property
       Classical.choose (mem_omega_iff_zfNat.mp (hc_in_w (ψ.symm p) _ (Classical.choose_spec hex).1))
     have hcNat_mem : ∀ p : EuclideanSpace ℝ (Fin n),
-        ZFSet.pair (ψ.symm p).1 (zfNat (cNat p)) ∈ c := fun p => by
-      have hex := hcFn.2 (ψ.symm p).1 (ψ.symm p).2
+        ZFSet.pair (ψ.symm p).val (zfNat (cNat p)) ∈ c := fun p => by
+      have hex := hcFn.2 (ψ.symm p).val (ψ.symm p).property
       have hspec := Classical.choose_spec
         (mem_omega_iff_zfNat.mp (hc_in_w (ψ.symm p) _ (Classical.choose_spec hex).1))
-      change ZFSet.pair (ψ.symm p).1 (zfNat (Classical.choose _)) ∈ c
+      change ZFSet.pair (ψ.symm p).val (zfNat (Classical.choose _)) ∈ c
       rw [← hspec]
       exact (Classical.choose_spec hex).1
     refine ⟨cNat, fun k x hx y hy u hu v hv hxy huv hdist => ?_⟩
@@ -2056,8 +2054,9 @@ private lemma E1127DimZF_iff_erdos1127Dim
     have hkv : cNat v = k := hv
     have hsqF := (hsqDistEq_iff (ψ.symm x) (ψ.symm y) (ψ.symm u) (ψ.symm v)).mpr (by simpa
       using hdist)
-    have hres := hcol (ψ.symm x).1 (ψ.symm x).2 (ψ.symm y).1 (ψ.symm y).2
-      (ψ.symm u).1 (ψ.symm u).2 (ψ.symm v).1 (ψ.symm v).2 (zfNat k) (zfNat_mem_omega k)
+    have hres := hcol (ψ.symm x).val (ψ.symm x).property (ψ.symm y).val (ψ.symm y).property
+      (ψ.symm u).val (ψ.symm u).property (ψ.symm v).val (ψ.symm v).property
+      (zfNat k) (zfNat_mem_omega k)
       (hkx ▸ hcNat_mem x) (hky ▸ hcNat_mem y) (hku ▸ hcNat_mem u) (hkv ▸ hcNat_mem v)
       (fun h => hxy (ψ.symm.injective (Subtype.ext h)))
       (fun h => huv (ψ.symm.injective (Subtype.ext h))) hsqF
@@ -2066,10 +2065,10 @@ private lemma E1127DimZF_iff_erdos1127Dim
     · exact Or.inr ⟨ψ.symm.injective (Subtype.ext h1), ψ.symm.injective (Subtype.ext h2)⟩
   · rintro ⟨cNat, hcNat⟩
     let c : ZFSet.{0} := ZFSet.sep
-      (fun p => ∃ f : {x : ZFSet.{0} // x ∈ Rn}, p = ZFSet.pair f.1 (zfNat (cNat (ψ f))))
+      (fun p => ∃ f : {x : ZFSet.{0} // x ∈ Rn}, p = ZFSet.pair f.val (zfNat (cNat (ψ f))))
       (ZFSet.prod Rn (ω : Ordinal.{0}).toZFSet)
     have hc_mem : ∀ (f : {x : ZFSet.{0} // x ∈ Rn}) (k : ZFSet.{0}),
-        ZFSet.pair f.1 k ∈ c ↔ k = zfNat (cNat (ψ f)) := fun f k => by
+        ZFSet.pair f.val k ∈ c ↔ k = zfNat (cNat (ψ f)) := fun f k => by
       rw [ZFSet.mem_sep]
       constructor
       · rintro ⟨_, f', hEq⟩
@@ -2077,7 +2076,7 @@ private lemma E1127DimZF_iff_erdos1127Dim
         have hf : f = f' := Subtype.ext h1.1
         rw [hf]; exact h1.2
       · rintro rfl
-        exact ⟨ZFSet.mem_prod.mpr ⟨f.1, f.2, _, zfNat_mem_omega _, rfl⟩, f, rfl⟩
+        exact ⟨ZFSet.mem_prod.mpr ⟨f.val, f.property, _, zfNat_mem_omega _, rfl⟩, f, rfl⟩
     refine ⟨Rn, hRn_spec, c,
       ⟨fun p hp => (ZFSet.mem_sep.mp hp).1, fun f hf =>
         ⟨zfNat (cNat (ψ ⟨f, hf⟩)), (hc_mem ⟨f, hf⟩ _).mpr rfl,

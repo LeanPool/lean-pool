@@ -46,14 +46,14 @@ theorem closed_disc_connected_approach {D : Type*} [TopologicalSpace D]
     rw [Topology.IsInducing.subtypeVal.isPreconnected_image.symm]
     apply Convex.isPreconnected
     have hset : Subtype.val '' (ball (e.symm x) r ∩ (bd ClosedUnitDisc)ᶜ) =
-        ball (e.symm x).1 r ∩ ball 0 1 := by
+        ball (e.symm x).val r ∩ ball 0 1 := by
       ext z
       constructor
       · rintro ⟨y, ⟨hy, hyb⟩, rfl⟩
         refine ⟨hy, ?_⟩
         rw [bd_closedUnitDisc] at hyb
-        have h1 : ‖y.1‖ ≤ 1 := by simpa [ClosedUnitDisc] using y.2
-        have h2 : ‖y.1‖ ≠ 1 := fun h => hyb (by simpa [UnitCircle] using h)
+        have h1 : ‖y.val‖ ≤ 1 := by simpa [ClosedUnitDisc] using y.property
+        have h2 : ‖y.val‖ ≠ 1 := fun h => hyb (by simpa [UnitCircle] using h)
         simpa using lt_of_le_of_ne h1 h2
       · rintro ⟨hz, hz1⟩
         have hzn : ‖z‖ < 1 := by simpa using hz1

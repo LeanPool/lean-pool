@@ -410,9 +410,9 @@ private theorem finrank_ker (A : _root_.Matrix (Fin m) ι ℤ)
     finrank ℚ ↥(LinearMap.ker (A.map ((↑) : ℤ → ℚ)).mulVecLin) = Fintype.card ι - m := by
   have hrank : (A.map ((↑) : ℤ → ℚ)).rank = m := by
     simpa using hA.rank_matrix
-  have h := LinearMap.finrank_range_add_finrank_ker (A.map ((↑) : ℤ → ℚ)).mulVecLin
-  rw [show finrank ℚ ↥(LinearMap.range (A.map ((↑) : ℤ → ℚ)).mulVecLin)
-      = (A.map ((↑) : ℤ → ℚ)).rank from rfl, hrank] at h
+  have h := LinearMap.finrank_range_add_finrank_ker
+    (A.map ((↑) : ℤ → ℚ)).mulVecLin
+  rw [Matrix.finrank_range_mulVecLin, hrank] at h
   simp only [Module.finrank_pi] at h
   omega
 

@@ -55,8 +55,8 @@ theorem crossingVertex_vertex_local {g : RoadGeometry f} {n : ℕ+} (hn : lattic
           (copyParameterAt g n cA o + 6 * ((g.s : ℝ) / 1000) + 1) ∪
         CopyWindowLocal.copyTube g n cB (copyParameterAt g n cB o - 6 * ((g.s : ℝ) / 1000) - 1)
           (copyParameterAt g n cB o + 6 * ((g.s : ℝ) / 1000) + 1)) w w') :
-    (crossingVertex π cA cB o w').map (fun k => (copyWalk π cA w').1.1 k.1) =
-      (crossingVertex π cA cB o w).map (fun k => (copyWalk π cA w).1.1 k.1) := by
+    (crossingVertex π cA cB o w').map (fun k => (copyWalk π cA w').val.1 k.1) =
+      (crossingVertex π cA cB o w).map (fun k => (copyWalk π cA w).val.1 k.1) := by
   have hR0 : 0 ≤ 6 * ((g.s : ℝ) / 1000) := by
     have := s_pos' g
     positivity
@@ -345,15 +345,15 @@ theorem abs_corner_add (a : ℤ) (m : ℕ) : |((a + (m : ℤ) : ℤ) : ℝ) - a|
 theorem edgeMidpoint_mem_boxRegion {g : RoadGeometry f} {n : ℕ+} {S : ℕ} (r₀ : ℕ) {z : ℤ × ℤ} {e :
 Edge}
     (he : e ∈ boxEdges g n S z) : edgeMidpoint e ∈ boxRegion g n S r₀ z := by
-  obtain ⟨a, b, hab⟩ : ∃ a b : ℤ × ℤ, e.1 = s(a, b) := by
-    obtain ⟨⟨a, b⟩, h⟩ := Quot.exists_rep e.1
+  obtain ⟨a, b, hab⟩ : ∃ a b : ℤ × ℤ, e.val = s(a, b) := by
+    obtain ⟨⟨a, b⟩, h⟩ := Quot.exists_rep e.val
     exact ⟨a, b, h.symm⟩
   have ha : a ∈ (e : Sym2 (ℤ × ℤ)) := by
-    show a ∈ e.1
+    show a ∈ e.val
     rw [hab]
     exact Sym2.mem_mk_left a b
   have hb : b ∈ (e : Sym2 (ℤ × ℤ)) := by
-    show b ∈ e.1
+    show b ∈ e.val
     rw [hab]
     exact Sym2.mem_mk_right a b
   intro k

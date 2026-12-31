@@ -37,8 +37,8 @@ variable {S Shat : Type} [TopologicalSpace S] [T2Space S] [TopologicalSpace Shat
 /-- The sides of a fragment over `side`. -/
 def sidesOver {Y : Type} [TopologicalSpace Y] (χ : ColourScheme S β) (K : Drawing S) (ψ : Y → S)
   (side : Set S) (c : Set Y) : Set (Set c) :=
-  {R ∈ arcComponentsIn (bd c \ pullFrameV χ.Φ K (fun x : c ↦ ψ x.1)) |
-    (fun x : c ↦ ψ x.1) '' R ⊆ side}
+  {R ∈ arcComponentsIn (bd c \ pullFrameV χ.Φ K (fun x : c ↦ ψ x.val)) |
+    (fun x : c ↦ ψ x.val) '' R ⊆ side}
 
 /-- A label on each side of a fragment over `side`, chosen from `ω`, and no label on the other
 sides. -/
@@ -57,13 +57,13 @@ theorem finite_isSideLabelling {Y : Type} [TopologicalSpace Y] {K : Drawing S} {
     (ω.finite_toSet.image _).insert _
   have := hT.to_subtype
   let Φ' : (↥(sidesOver χ K ψ side c) → ↥(insert none (some '' {w | w ∈ ω}) : Set (Option β)))
-    → Set c → Option β := fun g R ↦ if h : R ∈ sidesOver χ K ψ side c then (g ⟨R, h⟩).1 else none
+    → Set c → Option β := fun g R ↦ if h : R ∈ sidesOver χ K ψ side c then (g ⟨R, h⟩).val else none
   refine (finite_range Φ').subset fun lab hlab ↦ ?_
   have hmem : ∀ R, R ∈ sidesOver χ K ψ side c → lab R ∈ (insert none (some '' {w | w ∈ ω}) : Set
     (Option β)) := fun R hR ↦ by
     obtain ⟨w, hw, he⟩ := (hlab R).1 hR
     exact he ▸ Or.inr ⟨w, hw, rfl⟩
-  refine ⟨fun R ↦ ⟨lab R.1, hmem R.1 R.2⟩, funext fun R ↦ ?_⟩
+  refine ⟨fun R ↦ ⟨lab R.val, hmem R.val R.property⟩, funext fun R ↦ ?_⟩
   by_cases h : R ∈ sidesOver χ K ψ side c
   · simp [Φ', h]
   · simp [Φ', h, (hlab R).2 h]
@@ -95,7 +95,7 @@ theorem exists_class_side (hS : IsSurface S) (hd : χ.IsDisjoint) {𝒮 : Set (C
     (finite_arcComponentsIn_bd (hFD y).pull.frag.isSurface (hFD y).finite_pullFrameV
       (hFD y).two).subset fun _ h ↦ h.1
   let Q : Set Y → Place χ → Prop := fun c X ↦ ∃ lab, IsSideLabelling χ Kc ψ side ω c lab ∧ X.P ∈ 𝒮 ∧
-    ∀ R w, lab R = some w → ∀ e ∈ X.P.Γ.E, e ⊆ (fun x : c ↦ ψ x.1) '' R → ¬ (χ.ΩS side).le w
+    ∀ R w, lab R = some w → ∀ e ∈ X.P.Γ.E, e ⊆ (fun x : c ↦ ψ x.val) '' R → ¬ (χ.ΩS side).le w
       (X.P.φ e)
   obtain ⟨B, hB, hmem⟩ := exists_class_cut_on (χ := χ) (K := Kc) hY (ψ := ψ) (ω.length + 1)
     (fun c ↦ OuterGood χ.Φ side Kc ψ c) Q
@@ -103,15 +103,17 @@ theorem exists_class_side (hS : IsSurface S) (hd : χ.IsDisjoint) {𝒮 : Set (C
       have := (finite_isSideLabelling (χ := χ) (K := Kc) (ψ := ψ) (side := side) ω
         (hfinite y)).to_subtype
       let C : {lab | IsSideLabelling χ Kc ψ side ω (connectedComponent y) lab} → Set (Place χ)
-        := fun lab ↦ {X | IsCutPlace χ Kc (fun x : connectedComponent y ↦ ψ x.1) l (ω.length + 1) X
+        := fun lab ↦ {X | IsCutPlace χ Kc (fun x : connectedComponent y ↦ ψ x.val) l (ω.length +
+            1) X
           ∧ X.P ∈ 𝒮 ∧
-          ∀ R w, lab.1 R = some w → ∀ e ∈ X.P.Γ.E, e ⊆ (fun x : connectedComponent y ↦ ψ x.1) '' R
+          ∀ R w, lab.val R = some w → ∀ e ∈ X.P.Γ.E, e ⊆ (fun x : connectedComponent y ↦ ψ x.val) ''
+              R
             → ¬ (χ.ΩS side).le w (X.P.φ e)}
       have h₀ : ∀ lab, IsWellBehavedPlaces (C lab) := fun lab ↦
         wellBehaved_side hS hp.feature hcl hp.lines hY hψ hsheet y l (ω.length + 1) a₀ hS4 h.2.1
-          h.2.2.1 h.1 hside (lab := lab.1)
-          (fun R hn ↦ (lab.2 R).2 fun hR ↦ hn hR.2) (fun R hR hsub ↦ by
-            obtain ⟨w, hw, he⟩ := (lab.2 R).1 ⟨hR, hsub⟩
+          h.2.2.1 h.1 hside (lab := lab.val)
+          (fun R hn ↦ (lab.property R).2 fun hR ↦ hn hR.2) (fun R hR hsub ↦ by
+            obtain ⟨w, hw, he⟩ := (lab.property R).1 ⟨hR, hsub⟩
             exact ⟨w, hωE w hw, he⟩) h.2.2.2
       intro γ Ω hΩ seq hseq ξ hξ
       refine IsWellBehavedPlaces.iUnion h₀ Ω hΩ seq (fun i ↦ ?_) ξ hξ
@@ -123,9 +125,9 @@ theorem exists_class_side (hS : IsSurface S) (hd : χ.IsDisjoint) {𝒮 : Set (C
   let Q' : ColouredPainting χ := D.P.image α.symm hα.symm
   have hQ : IsColouredImage α.symm D.P Q' := ColouredPainting.isImage_image _ _ _
   have I : IsColouredImage α Q' D.P := hQ.symm
-  have hrange : range (fun x : connectedComponent y ↦ ψ x.1) = α ⁻¹' ⋂ p ∈ discPairs cap 𝓓,
+  have hrange : range (fun x : connectedComponent y ↦ ψ x.val) = α ⁻¹' ⋂ p ∈ discPairs cap 𝓓,
     Prod.snd p := by
-    have : range (fun x : connectedComponent y ↦ ψ x.1) = ψ '' connectedComponent y := by
+    have : range (fun x : connectedComponent y ↦ ψ x.val) = ψ '' connectedComponent y := by
       ext z
       simp
     rw [this, hy, iInter_discPairs]
@@ -144,7 +146,7 @@ theorem exists_class_side (hS : IsSurface S) (hd : χ.IsDisjoint) {𝒮 : Set (C
     · rintro h ⟨Δ, hΔ, hi⟩
       exact (hcl' Δ hΔ).1 (h Δ hΔ) hi
   obtain ⟨_, hinter, hanc, hl⟩ := hQ.exists_feature_placement_data hαU hαV hK.inter hK.anchored
-  have hr : ∀ v, v ∈ Kc.U → v ∈ range (fun x : connectedComponent y ↦ ψ x.1) := fun v hv ↦ by
+  have hr : ∀ v, v ∈ Kc.U → v ∈ range (fun x : connectedComponent y ↦ ψ x.val) := fun v hv ↦ by
     rw [hrange]
     have hvK : α v ∈ K.U := hαU ▸ mem_image_of_mem _ hv
     rw [mem_preimage, iInter_discPairs]
@@ -159,8 +161,8 @@ theorem exists_class_side (hS : IsSurface S) (hd : χ.IsDisjoint) {𝒮 : Set (C
   obtain ⟨X, hXP, hX, hXim⟩ := hK.family.exists_place (K := Kc) hd hα I hrange hinter hanc hl hr hπ
     hm
   have hX𝒮 : X.P ∈ 𝒮 := hXP ▸ hcl.image_mem _ hmem𝒮 _ _ hα.symm hQ
-  set ψc : connectedComponent y → S := fun x ↦ ψ x.1 with hψc
-  have hψcc : Continuous ψc := hψ.1.comp continuous_subtype_val
+  set ψc : connectedComponent y → S := fun x ↦ ψ x.val with hψc
+  have hψcc : Continuous ψc := hψ.1.comp continuous_subtypeVal
   have hαside : ∀ {x}, x ∈ side → α x ∈ side := fun {x} hx ↦ by
     have := hα.preserve_sides side hside.1
     exact this ▸ mem_image_of_mem α hx
@@ -176,7 +178,7 @@ theorem exists_class_side (hS : IsSurface S) (hd : χ.IsDisjoint) {𝒮 : Set (C
         have hxside : ψc x ∈ side := hR.2 (mem_image_of_mem _ hx)
         refine ⟨hαside hxside, ?_⟩
         rintro (hi | hk)
-        · have hmr : ψ x.1 ∈ ψ '' connectedComponent y := mem_image_of_mem _ x.2
+        · have hmr : ψ x.val ∈ ψ '' connectedComponent y := mem_image_of_mem _ x.property
           rw [hy] at hmr
           exact hmr hi
         · rw [← hαU] at hk

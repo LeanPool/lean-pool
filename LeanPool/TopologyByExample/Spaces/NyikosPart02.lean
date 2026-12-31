@@ -704,7 +704,7 @@ theorem isClosed_old_height_trace {S : Set Point} (k : ℕ)
     fun x ↦ ⟨P.oldInclusion x.val, by
       simpa only [mem_ofPred_eq, P.oldInclusion_height] using x.property⟩
   have hf : Continuous f :=
-    (P.isOpenEmbedding_oldInclusion.continuous.comp continuous_subtype_val).subtype_mk _
+    (P.isOpenEmbedding_oldInclusion.continuous.comp continuous_subtypeVal).subtype_mk _
   exact hS.preimage hf
 
 end SuccessorPieces

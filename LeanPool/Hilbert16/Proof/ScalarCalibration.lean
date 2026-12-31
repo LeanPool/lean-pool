@@ -39,6 +39,22 @@ open scoped Topology
 
 namespace Hilbert16
 
+private theorem calibration_continuousOn_of_difference_bound
+    {s : Set ℝ} {τ L : ℝ → ℝ} {δ : ℝ} (hδ : 0 < δ) (hL : ∀ x ∈ s, ContinuousAt L x)
+    (hstab : ∀ x ∈ s, ∀ y ∈ s, |τ x - τ y| ≤ δ * |L x - L y|) :
+    ContinuousOn τ s := by
+  intro y hy
+  apply Metric.continuousWithinAt_iff.mpr
+  intro η hη
+  obtain ⟨d, hd, hclose⟩ := Metric.continuousAt_iff.mp (hL y hy) (η / δ) (div_pos hη hδ)
+  refine ⟨d, hd, ?_⟩
+  intro x hx hdist
+  have ht := hclose hdist
+  rw [Real.dist_eq] at ht ⊢
+  apply (hstab x hx y hy).trans_lt
+  have := (lt_div_iff₀ hδ).mp ht
+  nlinarith
+
 /-- Calibration with three separate regularity hypotheses.
 
 The first clause formalizes the approximate calibration in published Lemma 7.3.
@@ -252,20 +268,9 @@ theorem scalar_calibration (γ : ℝ) (K : ℝ → ℝ) (hγ : 0 < γ) (hK : 0 <
       have hb := mul_le_mul_of_nonneg_left ht (abs_nonneg (L σ - L s))
       have hbig' := hbig σ hσ
       nlinarith [abs_nonneg (τ σ - τ s)]
-    have hcontinuous : ContinuousOn τ (Ioo 0 ε) := by
-      intro s hs'
-      apply Metric.continuousWithinAt_iff.mpr
-      intro η hη
-      have hLc : ContinuousAt L s :=
-        continuousAt_const.mul (Real.continuousAt_log hs'.1.ne')
-      obtain ⟨d, hd, hclose⟩ := Metric.continuousAt_iff.mp hLc (η / δ) (div_pos hη hδ)
-      refine ⟨d, hd, ?_⟩
-      intro σ hσ hdist
-      have ht := hclose hdist
-      rw [Real.dist_eq] at ht ⊢
-      apply (hstab σ hσ s hs').trans_lt
-      have := (lt_div_iff₀ hδ).mp ht
-      nlinarith
+    have hcontinuous : ContinuousOn τ (Ioo 0 ε) :=
+      calibration_continuousOn_of_difference_bound hδ
+        (fun _ ht ↦ continuousAt_const.mul (Real.continuousAt_log ht.1.ne')) hstab
     refine ⟨δ, ε, (B : ℝ) * M / γ ^ 2, τ, hδ, hε, hε1,
       div_nonneg (mul_nonneg B.coe_nonneg hM) (sq_nonneg γ), hpos,
       hcontinuous, hlimit ε M hε τ hbound, ?_⟩

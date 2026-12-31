@@ -32,7 +32,7 @@ theorem exists_indep_subfamily {V : Type*} [AddCommGroup V] [Module ℚ V] {m : 
   obtain ⟨b, hbsub, hbspan, hbli⟩ := exists_linearIndependent ℚ (Set.range v)
   have hbfin : b.Finite := (Set.finite_range v).subset hbsub
   let : Fintype b := hbfin.fintype
-  have hpre : ∀ w : b, ∃ k, v k = (w : V) := fun w => hbsub w.2
+  have hpre : ∀ w : b, ∃ k, v k = (w : V) := fun w => hbsub w.property
   choose kk hkk using hpre
   obtain ⟨e⟩ : Nonempty (Fin (Fintype.card b) ≃ b) := ⟨(Fintype.equivFin b).symm⟩
   have hfun : (v ∘ fun i => kk (e i)) = (Subtype.val : b → V) ∘ e := by

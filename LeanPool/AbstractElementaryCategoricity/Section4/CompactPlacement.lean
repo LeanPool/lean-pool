@@ -214,7 +214,8 @@ theorem sameNaturalDiagram_of_pattern
     SameNaturalDiagram K E D σ hσ t t' := by
   classical
   -- the partial isomorphism on the support of `t`
-  have hex : ∀ x : ↥(tupleSupport t), ∃ c, ∃ k : Fin (E.arity (t c).label), (t c).pos k = x.1 := by
+  have hex : ∀ x : ↥(tupleSupport t), ∃ c, ∃ k : Fin (E.arity (t c).label),
+      (t c).pos k = x.val := by
     rintro ⟨x, hx⟩
     obtain ⟨c, k, hk⟩ := Set.mem_iUnion.mp hx
     exact ⟨c, k, hk⟩
@@ -523,7 +524,7 @@ theorem exists_inert_continuation (P : Placement lab arity I α) (S : Set I) :
   have hF : ∀ i, i ∉ S → F i = toLex (OrderAmalgam.cut e i,
       ((Sum.inlₗ i : I ⊕ₗ P.J) : WithTop (I ⊕ₗ P.J))) := by
     intro i hi
-    have hr : i ∉ Set.range e := by rintro ⟨s, rfl⟩; exact hi s.2
+    have hr : i ∉ Set.range e := by rintro ⟨s, rfl⟩; exact hi s.property
     simp [F, OrderAmalgam.place, hr]
   have hH : ∀ x, ∃ w : WithTop (I ⊕ₗ P.J), H x = toLex (OrderAmalgam.cut e' x, w) ∧
       ∀ i : I, w ≠ ((Sum.inlₗ i : I ⊕ₗ P.J) : WithTop (I ⊕ₗ P.J)) ∧
@@ -582,9 +583,9 @@ theorem exists_inert_continuation (P : Placement lab arity I α) (S : Set I) :
       have heq : OrderAmalgam.cut e' ((P.z a).pos k) = OrderAmalgam.cut e' ((P.z b).pos l) := by
         refine SetLike.ext fun s => ?_
         rw [OrderAmalgam.mem_cut, OrderAmalgam.mem_cut]
-        have h := hcut s.1 s.2
-        change F s.1 < H _ ↔ F s.1 < H _ at h
-        rw [hFH s.1 s.2, H.lt_iff_lt, H.lt_iff_lt] at h
+        have h := hcut s.val s.property
+        change F s.val < H _ ↔ F s.val < H _ at h
+        rw [hFH s.val s.property, H.lt_iff_lt, H.lt_iff_lt] at h
         exact h
       exact absurd (hc1.trans_le hc2) (by rw [heq]; exact lt_irrefl _)
 
@@ -620,7 +621,7 @@ theorem slot_eq_iff {S : Set I} {x y : P.J} : P.slot S x = P.slot S y ↔ P.Same
     have h' : (⟨s, hs⟩ : ↥S) ∈ P.slot S x ↔ (⟨s, hs⟩ : ↥S) ∈ P.slot S y := by rw [h]
     exact h'
   · intro h
-    exact SetLike.ext fun s => h s.1 s.2
+    exact SetLike.ext fun s => h s.val s.property
 
 /-- Positions in different slots are ordered as their slots. -/
 theorem lt_iff_slot_lt {S : Set I} {x y : P.J} (h : P.slot S x ≠ P.slot S y) :
@@ -661,25 +662,25 @@ theorem exists_pos_of_mem_joinSet {S' : Set I} {x : P.J} (hx : x ∈ P.joinSet S
 /-- The blocks used only by the placed tuple: the positions which are not parameter
 positions. In every slot they form the cluster. -/
 def firstBlock (S' : Set I) : Set ↥(P.joinSet S') :=
-  {u | u.1 ∉ P.f '' S'}
+  {u | u.val ∉ P.f '' S'}
 
 /-- The blocks used only by the parameters: the new parameter positions below a cluster
 position of their slot. -/
 def secondBlock (S S' : Set I) : Set ↥(P.joinSet S') :=
-  {u | (∃ i ∈ S', i ∉ S ∧ P.f i = u.1) ∧
-    ∃ v : ↥(P.joinSet S'), v.1 ∉ P.f '' S' ∧ P.slot S v.1 = P.slot S u.1 ∧ u.1 < v.1}
+  {u | (∃ i ∈ S', i ∉ S ∧ P.f i = u.val) ∧
+    ∃ v : ↥(P.joinSet S'), v.val ∉ P.f '' S' ∧ P.slot S v.val = P.slot S u.val ∧ u.val < v.val}
 
-theorem mem_blocks_of_lt {S S' : Set I} {u v : ↥(P.joinSet S')} (hv : v.1 ∉ P.f '' S')
-    (hslot : P.slot S u.1 = P.slot S v.1) (hlt : u.1 < v.1) :
+theorem mem_blocks_of_lt {S S' : Set I} {u v : ↥(P.joinSet S')} (hv : v.val ∉ P.f '' S')
+    (hslot : P.slot S u.val = P.slot S v.val) (hlt : u.val < v.val) :
     u ∈ P.firstBlock S' ∪ P.secondBlock S S' := by
-  by_cases hu : u.1 ∈ P.f '' S'
+  by_cases hu : u.val ∈ P.f '' S'
   · obtain ⟨i, hi, hiu⟩ := hu
     refine Or.inr ⟨⟨i, hi, fun hiS => ?_, hiu⟩, v, hv, hslot.symm, hlt⟩
-    have hmem : (⟨i, hiS⟩ : ↥S) ∈ P.slot S v.1 := by
-      change P.f i < v.1
+    have hmem : (⟨i, hiS⟩ : ↥S) ∈ P.slot S v.val := by
+      change P.f i < v.val
       rw [hiu]; exact hlt
     rw [← hslot] at hmem
-    have h2 : P.f i < u.1 := hmem
+    have h2 : P.f i < u.val := hmem
     rw [hiu] at h2
     exact lt_irrefl _ h2
   · exact Or.inl hu
@@ -692,11 +693,11 @@ convex because no new parameter position separates a cluster. -/
 noncomputable def regions (S S' : Set I) (hsep : P.NoSep S S') :
     BlockRegions ↥(P.joinSet S') where
   Region := LowerSet ↥S ×ₗ Bool
-  key u := toLex (P.slot S u.1, if u ∈ P.firstBlock S' ∪ P.secondBlock S S' then false else true)
+  key u := toLex (P.slot S u.val, if u ∈ P.firstBlock S' ∪ P.secondBlock S S' then false else true)
   key_mono := by
     intro u v huv
     rw [Prod.Lex.toLex_le_toLex]
-    rcases (P.slot_mono S (show u.1 ≤ v.1 from huv)).lt_or_eq with h | h
+    rcases (P.slot_mono S (show u.val ≤ v.val from huv)).lt_or_eq with h | h
     · exact Or.inl h
     · refine Or.inr ⟨h, ?_⟩
       by_cases hv : v ∈ P.firstBlock S' ∪ P.secondBlock S S'
@@ -715,13 +716,13 @@ noncomputable def regions (S S' : Set I) (hsep : P.NoSep S S') :
   blocks_ordered := by
     intro x hx y hy hkey
     refine ⟨fun _ => ?_, fun h => absurd (Set.mem_univ _) h⟩
-    have hslot : P.slot S x.1 = P.slot S y.1 := congrArg (fun p => (ofLex p).1) hkey
+    have hslot : P.slot S x.val = P.slot S y.val := congrArg (fun p => (ofLex p).1) hkey
     obtain ⟨⟨i, hi, hiS, hiy⟩, w, hw, hws, hyw⟩ := hy
     by_contra hnot
-    have hxy : x.1 < y.1 :=
+    have hxy : x.val < y.val :=
       lt_of_le_of_ne (not_lt.mp hnot) (fun heq => hx ⟨i, hi, hiy.trans heq.symm⟩)
-    obtain ⟨a, k, hk⟩ := P.exists_pos_of_mem_joinSet x.2 hx
-    obtain ⟨b, l, hl⟩ := P.exists_pos_of_mem_joinSet w.2 hw
+    obtain ⟨a, k, hk⟩ := P.exists_pos_of_mem_joinSet x.property hx
+    obtain ⟨b, l, hl⟩ := P.exists_pos_of_mem_joinSet w.property hw
     refine hsep a k b l ?_ i hi ⟨?_, ?_⟩
     · rw [hk, hl]; exact P.slot_eq_iff.mp (hslot.trans hws.symm)
     · rw [hk, hiy]; exact hxy
@@ -740,16 +741,17 @@ def NormLt (S S' : Set I) (x y : P.J) : Prop :=
       ((x ∉ P.f '' S' ∧ y ∈ P.f '' S') ∨ ((x ∈ P.f '' S' ↔ y ∈ P.f '' S') ∧ x < y)))
 
 theorem interchange_lt_of_first {S S' : Set I} (hsep : P.NoSep S S') {x y : ↥(P.joinSet S')}
-    (hx : x.1 ∉ P.f '' S') (hy : y.1 ∈ P.f '' S') (hslot : P.slot S x.1 = P.slot S y.1) :
+    (hx : x.val ∉ P.f '' S') (hy : y.val ∈ P.f '' S') (hslot : P.slot S x.val = P.slot S y.val) :
     (P.regions S S' hsep).interchange.toEquiv x < (P.regions S S' hsep).interchange.toEquiv y := by
   classical
-  have hne : x.1 ≠ y.1 := fun h => hx (h ▸ hy)
+  have hne : x.val ≠ y.val := fun h => hx (h ▸ hy)
   by_cases hy2 : y ∈ P.secondBlock S S'
   · have hxF : x ∈ P.firstBlock S' ∪ P.secondBlock S S' := Or.inl hx
     have hyF : y ∈ P.firstBlock S' ∪ P.secondBlock S S' := Or.inr hy2
     have hkey : (P.regions S S' hsep).key x = (P.regions S S' hsep).key y := by
-      change toLex (P.slot S x.1, if x ∈ P.firstBlock S' ∪ P.secondBlock S S' then false else true)
-        = toLex (P.slot S y.1, if y ∈ P.firstBlock S' ∪ P.secondBlock S S' then false else true)
+      change toLex
+          (P.slot S x.val, if x ∈ P.firstBlock S' ∪ P.secondBlock S S' then false else true)
+        = toLex (P.slot S y.val, if y ∈ P.firstBlock S' ∪ P.secondBlock S S' then false else true)
       rw [ite_eq_left hxF, ite_eq_left hyF, hslot]
     have hc : (P.regions S S' hsep).Crossed x y := ⟨hkey, Or.inl ⟨hx, hy2⟩⟩
     exact ((P.regions S S' hsep).interchange.lt_iff_of_crossed x y hc).mpr
@@ -760,26 +762,26 @@ theorem interchange_lt_of_first {S S' : Set I} (hsep : P.NoSep S S') {x y : ↥(
       · exact h hy
     refine ((P.regions S S' hsep).interchange.lt_iff_of_not_crossed x y hc).mpr ?_
     obtain ⟨i, hi, hiy⟩ := hy
-    change x.1 < y.1
+    change x.val < y.val
     by_cases hiS : i ∈ S
     · rw [← hiy]
       exact P.lt_old_of_slot_eq hiS (by rw [hiy]; exact hslot) (by rw [hiy]; exact hne)
     · by_contra hnot
-      have hlt : y.1 < x.1 := lt_of_le_of_ne (not_lt.mp hnot) (Ne.symm hne)
+      have hlt : y.val < x.val := lt_of_le_of_ne (not_lt.mp hnot) (Ne.symm hne)
       exact hy2 ⟨⟨i, hi, hiS, hiy⟩, x, hx, hslot, hlt⟩
 
 /-- The interchanged order of `regions` is the normalized order `NormLt`. -/
 theorem interchange_lt_iff {S S' : Set I} (hsep : P.NoSep S S') (u v : ↥(P.joinSet S')) :
     (P.regions S S' hsep).interchange.toEquiv u < (P.regions S S' hsep).interchange.toEquiv v ↔
-      P.NormLt S S' u.1 v.1 := by
-  by_cases hslot : P.slot S u.1 = P.slot S v.1
-  · by_cases hu : u.1 ∈ P.f '' S' <;> by_cases hv : v.1 ∈ P.f '' S'
+      P.NormLt S S' u.val v.val := by
+  by_cases hslot : P.slot S u.val = P.slot S v.val
+  · by_cases hu : u.val ∈ P.f '' S' <;> by_cases hv : v.val ∈ P.f '' S'
     · have hc : ¬(P.regions S S' hsep).Crossed u v := by
         rintro ⟨-, ⟨h, -⟩ | ⟨-, h⟩⟩
         · exact h hu
         · exact h hv
       rw [(P.regions S S' hsep).interchange.lt_iff_of_not_crossed u v hc]
-      change u.1 < v.1 ↔ _
+      change u.val < v.val ↔ _
       simp [NormLt, hslot, hu, hv]
     · have h := P.interchange_lt_of_first hsep hv hu hslot.symm
       constructor
@@ -798,13 +800,13 @@ theorem interchange_lt_iff {S S' : Set I} (hsep : P.NoSep S S') (u v : ↥(P.joi
         · obtain ⟨⟨i, hi, -, hiu⟩, -⟩ := h
           exact hu ⟨i, hi, hiu⟩
       rw [(P.regions S S' hsep).interchange.lt_iff_of_not_crossed u v hc]
-      change u.1 < v.1 ↔ _
+      change u.val < v.val ↔ _
       simp [NormLt, hslot, hu, hv]
   · have hc : ¬(P.regions S S' hsep).Crossed u v := by
       rintro ⟨hkey, -⟩
       exact hslot (congrArg (fun p => (ofLex p).1) hkey)
     rw [(P.regions S S' hsep).interchange.lt_iff_of_not_crossed u v hc]
-    change u.1 < v.1 ↔ _
+    change u.val < v.val ↔ _
     rw [P.lt_iff_slot_lt hslot]
     constructor
     · exact fun h => Or.inl h
@@ -844,7 +846,7 @@ theorem SameProfile.slot_eq {S : Set I} {P P' : Placement lab arity I α}
     (h : SameProfile S P P') (a : α) (k : ℕ) (hk : k < arity (P.z a).label)
     (hk' : k < arity (P'.z a).label) :
     P.slot S ((P.z a).pos ⟨k, hk⟩) = P'.slot S ((P'.z a).pos ⟨k, hk'⟩) :=
-  SetLike.ext fun s => (h.2.2 a k hk hk' s.1 s.2).1
+  SetLike.ext fun s => (h.2.2 a k hk hk' s.val s.property).1
 
 /-- With no new hit, a support position is a parameter position of `S'` in one placement iff
 it is one in the other. -/
@@ -1040,11 +1042,11 @@ theorem Placement.exists_event_of_not_noEvent {P : Placement lab arity I α} {S 
     unfold Placement.NoSep at hs
     push Not at hs
     obtain ⟨a, k, b, l, hc, i, hi, h1, h2⟩ := hs
-    exact ⟨Sum.inr ((a, k.1), (b, l.1)), k.2, l.2, hc, i, hi, h1, h2⟩
+    exact ⟨Sum.inr ((a, k.val), (b, l.val)), k.isLt, l.isLt, hc, i, hi, h1, h2⟩
   · unfold Placement.NoHit at hh
     push Not at hh
     obtain ⟨a, k, i, hi, hik, hiS⟩ := hh
-    exact ⟨Sum.inl (a, k.1), k.2, i, hi, hiS, hik⟩
+    exact ⟨Sum.inl (a, k.val), k.isLt, i, hi, hiS, hik⟩
 
 /-- A support position can be newly hit only once, and a pair can be newly separated only
 once: an event over `S'` is not a new event relative to any `T ⊇ S'`. -/
@@ -1071,16 +1073,16 @@ variable {A : Type u} {Θ : Type u} [LinearOrder Θ] [WellFoundedLT Θ]
 /-- The stages of the obstruction: `X i = ⋃ j < i, G (X j)`, where `G` adjoins the failing
 sets to a parameter set. (So unions are taken at limits.) -/
 noncomputable def stageSet (G : Set A → Set A) : Θ → Set A :=
-  wellFounded_lt.fix fun i rec => ⋃ j : {j // j < i}, G (rec j.1 j.2)
+  wellFounded_lt.fix fun i rec => ⋃ j : {j // j < i}, G (rec j.val j.property)
 
 theorem stageSet_eq (G : Set A → Set A) (i : Θ) :
-    stageSet G i = ⋃ j : {j // j < i}, G (stageSet G j.1) :=
+    stageSet G i = ⋃ j : {j // j < i}, G (stageSet G j.val) :=
   WellFounded.fix_eq _ _ _
 
 theorem step_subset_stageSet (G : Set A → Set A) {i j : Θ} (h : j < i) :
     G (stageSet G j) ⊆ stageSet G i := by
   rw [stageSet_eq G i]
-  exact Set.subset_iUnion (fun j : {j // j < i} => G (stageSet G j.1)) ⟨j, h⟩
+  exact Set.subset_iUnion (fun j : {j // j < i} => G (stageSet G j.val)) ⟨j, h⟩
 
 /-- Every set constructed has size at most `χ`. -/
 theorem mk_stageSet_le {χ : Cardinal.{u}} (hχ : aleph0 ≤ χ) (hΘ : #Θ ≤ χ) (G : Set A → Set A)
@@ -1090,7 +1092,7 @@ theorem mk_stageSet_le {χ : Cardinal.{u}} (hχ : aleph0 ≤ χ) (hΘ : #Θ ≤ 
   rw [stageSet_eq]
   refine (mk_iUnion_le _).trans ?_
   exact (mul_le_mul' ((mk_subtype_le _).trans hΘ)
-    (ciSup_le' fun j : {j // j < i} => hG _ (ih j.1 j.2))).trans (mul_eq_self hχ).le
+    (ciSup_le' fun j : {j // j < i} => hG _ (ih j.val j.property))).trans (mul_eq_self hχ).le
 
 end Stages
 
@@ -1104,7 +1106,7 @@ variable {K : AbstractElementaryClass.{u}} {I : Type u} [LinearOrder I] [Nonempt
 /-- The supports `S_X ⊆ I` of a parameter set `X ⊆ E(I)`, for the fixed term representations
 `supportTermOf` (with one extra point, so that it is nonempty). -/
 noncomputable def paramSupport (E : OrderPresentation K) (X : Set (E.obj I).carrier) : Set I :=
-  {Classical.arbitrary I} ∪ tupleSupport (fun x : ↥X => supportTermOf E x.1)
+  {Classical.arbitrary I} ∪ tupleSupport (fun x : ↥X => supportTermOf E x.val)
 
 theorem paramSupport_nonempty (E : OrderPresentation K) (X : Set (E.obj I).carrier) :
     (paramSupport E X).Nonempty :=
@@ -1114,14 +1116,14 @@ theorem termSupport_subset_paramSupport (E : OrderPresentation K) {X : Set (E.ob
     {x : (E.obj I).carrier} (hx : x ∈ X) :
     termSupport (supportTermOf E x) ⊆ paramSupport E X :=
   fun _ hi => Or.inr (termSupport_subset_tupleSupport
-    (fun x : ↥X => supportTermOf E x.1) ⟨x, hx⟩ hi)
+    (fun x : ↥X => supportTermOf E x.val) ⟨x, hx⟩ hi)
 
 theorem paramSupport_mono (E : OrderPresentation K) {X Y : Set (E.obj I).carrier}
     (h : X ⊆ Y) : paramSupport E X ⊆ paramSupport E Y := by
   rintro i (hi | hi)
   · exact Or.inl hi
   · obtain ⟨x, hx⟩ := Set.mem_iUnion.mp hi
-    exact termSupport_subset_paramSupport E (h x.2) hx
+    exact termSupport_subset_paramSupport E (h x.property) hx
 
 theorem mk_paramSupport_le (E : OrderPresentation K) {χ : Cardinal.{u}} (hχ : aleph0 ≤ χ)
     {X : Set (E.obj I).carrier} (hX : #X ≤ χ) : #(paramSupport E X) ≤ χ := by
@@ -1297,11 +1299,11 @@ theorem compact_placement (E : OrderPresentation K) (D : StableDiagram K)
         (q hGc Subtype.val) :=
       hrestr Ps hXs hGc Subtype.val (Set.inclusion hsubs) hPs
     have h2 : SameNaturalDiagram K E D (σ + χ) (hjoint hGc)
-        (Ps.joint (fun x : ↥(G (X i)) => supportTermOf E x.1))
-        (P'.joint (fun x : ↥(G (X i)) => supportTermOf E x.1)) :=
+        (Ps.joint (fun x : ↥(G (X i)) => supportTermOf E x.val))
+        (P'.joint (fun x : ↥(G (X i)) => supportTermOf E x.val)) :=
       sameNaturalDiagram_of_sameProfile_noEvent hρinf (hjoint hGc) Ps P'
         (paramSupport_mono E (hGsub (X i))) (paramSupport_nonempty E _) hprof hNE
-        (hP'ne.mono (Set.subset_univ _)) _ (fun x => termSupport_subset_paramSupport E x.2)
+        (hP'ne.mono (Set.subset_univ _)) _ (fun x => termSupport_subset_paramSupport E x.property)
     have h3 : P'.Solves E D (σ + χ) (hjoint hGc)
         (Subtype.val : ↥(G (X i)) → (E.obj I).carrier) (q hGc Subtype.val) :=
       (sameNaturalDiagram_symm E D h2).trans hρinf h1

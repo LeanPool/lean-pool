@@ -91,7 +91,7 @@ theorem oneStep_originalPL_lowerFixed
     {F : ContinuousCoordinateMap p}
     (A : RegularApproximation hp F) :
     ∀ s : (RelativeSubdivisionOneStepCells.cellSystem hp A.level).VertexSlot,
-      ((RelativeSubdivisionOneStepCells.cellSystem hp A.level).slotPoint s).time.1 = 0 →
+      ((RelativeSubdivisionOneStepCells.cellSystem hp A.level).slotPoint s).time.val = 0 →
         vectorValue hp (RelativeSubdivisionOneStepCells.cellSystem hp A.level)
             (CompatibleChartMapOneStep.assignment hp
               (baseOriginalPLMap hp A))
@@ -99,7 +99,7 @@ theorem oneStep_originalPL_lowerFixed
           A.map ((RelativeSubdivisionOneStepCells.cellSystem hp A.level).slotPoint s).spatial := by
   obtain ⟨m, rfl⟩ : ∃ m, p = m + 1 := ⟨p - 1, (Nat.succ_pred_eq_of_pos hp.pos).symm⟩
   rintro ⟨⟨q, r⟩, i⟩ hi
-  have htime : (RelativeSubdivisionCylinderCombinatorics.vertex m r i).2.1 = 0 := by
+  have htime : (RelativeSubdivisionCylinderCombinatorics.vertex m r i).2.val = 0 := by
     simpa [RelativeAffineCellSystem.slotPoint, RelativeSubdivisionOneStepCells.cellSystem,
       RelativeSubdivisionOneStepCells.vertex, RelativeSubdivisionOneStepCells.chart,
       RelativeSubdivisionOneStepCells.liftPoint, RelativeSubdivisionOneStepCells.localPoint,
@@ -137,7 +137,7 @@ structure Data
     AvoidsOrigin
       (localVertexMap hp (positiveWitness hp A.level k).collar.cells assignment q)
   lowerFixed : ∀ s : (positiveWitness hp A.level k).collar.cells.VertexSlot,
-    ((positiveWitness hp A.level k).collar.cells.slotPoint s).time.1 = 0 →
+    ((positiveWitness hp A.level k).collar.cells.slotPoint s).time.val = 0 →
       vectorValue hp (positiveWitness hp A.level k).collar.cells assignment
           (sampleVertex hp (positiveWitness hp A.level k).collar.cells s) =
         A.map ((positiveWitness hp A.level k).collar.cells.slotPoint s).spatial
@@ -232,16 +232,16 @@ noncomputable def build
           rintro ⟨q, i⟩ htime
           cases q with
           | inl q =>
-              have hleft : (C.cells.vertex q i).time.1 = 0 := by
-                change (C.cells.vertex q i).time.1 / 2 = 0 at htime
+              have hleft : (C.cells.vertex q i).time.val = 0 := by
+                change (C.cells.vertex q i).time.val / 2 = 0 at htime
                 linarith
               change vectorValue hp C.cells D.assignment
                   (sampleVertex hp C.cells (q, i)) =
                 A.map (C.cells.slotPoint (q, i)).spatial
               exact D.lowerFixed (q, i) hleft
           | inr q =>
-              have hnonneg := (E.cells.vertex q i).time.2.1
-              change (1 + (E.cells.vertex q i).time.1) / 2 = 0 at htime
+              have hnonneg := (E.cells.vertex q i).time.property.1
+              change (1 + (E.cells.vertex q i).time.val) / 2 = 0 at htime
               exfalso
               linarith
       }
@@ -252,7 +252,7 @@ theorem build_lowerFixed
     {F : ContinuousCoordinateMap p}
     (A : RegularApproximation hp F) (k : Nat) :
     ∀ s : (positiveWitness hp A.level k).collar.cells.VertexSlot,
-      ((positiveWitness hp A.level k).collar.cells.slotPoint s).time.1 = 0 →
+      ((positiveWitness hp A.level k).collar.cells.slotPoint s).time.val = 0 →
         vectorValue hp (positiveWitness hp A.level k).collar.cells
             (build hp A k).assignment
             (sampleVertex hp (positiveWitness hp A.level k).collar.cells s) =
@@ -267,7 +267,7 @@ theorem reverse_build_upperFixed
     ∀ s : (ExplicitAffineRelativeCollarReverse.reverseCells
       (positiveWitness hp A.level k).collar.cells).VertexSlot,
       ((ExplicitAffineRelativeCollarReverse.reverseCells
-        (positiveWitness hp A.level k).collar.cells).slotPoint s).time.1 = 1 →
+        (positiveWitness hp A.level k).collar.cells).slotPoint s).time.val = 1 →
         vectorValue hp
             (ExplicitAffineRelativeCollarReverse.reverseCells
               (positiveWitness hp A.level k).collar.cells)
@@ -280,7 +280,7 @@ theorem reverse_build_upperFixed
             ((ExplicitAffineRelativeCollarReverse.reverseCells
               (positiveWitness hp A.level k).collar.cells).slotPoint s).spatial := by
   intro s hs
-  have h0 : ((positiveWitness hp A.level k).collar.cells.slotPoint s).time.1 = 0 := by
+  have h0 : ((positiveWitness hp A.level k).collar.cells.slotPoint s).time.val = 0 := by
     simpa [ExplicitAffineRelativeCollarReverse.reverseCells,
       RelativeAffineCellSystem.slotPoint,
       ExplicitAffineRelativeCollarReverse.reflectPoint] using hs

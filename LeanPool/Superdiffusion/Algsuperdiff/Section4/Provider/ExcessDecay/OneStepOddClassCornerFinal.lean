@@ -1050,8 +1050,7 @@ private theorem oneStepCorner_firstCoefficientBound :
       = (3 * Caff * CHc * CFold * tt) * tt := by ring
     _ ≤ Lam * tt := mul_le_mul_of_nonneg_right hb htt0.le
 theorem exists_normalizedL2On_le_affineExcessRaw_corner (d : ℕ) [NeZero d] :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ (m n : ℤ) (x : Vec d) (i j : Fin d) (V : Vec d → ℝ)
-      (c : ℝ) (A : Vec d),
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (m n : ℤ) (x : Vec d) (i j : Fin d) (V : Vec d → ℝ) (c : ℝ) (A : Vec d),
       x ∈ openCubeSet (originCube d m) → n - 2 < m → i ≠ j →
       MeetsUpperFace x m (n - 2) i → MeetsUpperFace x m (n - 2) j →
       (∀ l : Fin d, MeetsUpperFace x m (n - 2) l → ∀ z : Vec d,
@@ -1079,8 +1078,7 @@ theorem exists_normalizedL2On_le_affineExcessRaw_corner (d : ℕ) [NeZero d] :
     rw [hCFolddef]
     have h2 : (0 : ℝ) ≤ 2 ^ d := by positivity
     linarith only [h2, hCrefl0]
-  set Lam : ℝ := 3 * Caff * CHc * CFold + 21 * Caff + 3 * Caff * CHc * Crefl + 1
-    with hLamdef
+  set Lam : ℝ := 3 * Caff * CHc * CFold + 21 * Caff + 3 * Caff * CHc * Crefl + 1 with hLamdef
   have hpart1 : (0 : ℝ) ≤ 3 * Caff * CHc * CFold :=
     mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) hCaff0) hCHc0) hCFold0
   have hpart2 : (0 : ℝ) ≤ 21 * Caff := by linarith only [hCaff0]
@@ -1149,28 +1147,22 @@ theorem exists_normalizedL2On_le_affineExcessRaw_corner (d : ℕ) [NeZero d] :
   have h_3 := stage_h_3
   rw [← hCaffdef, ← hVrdef, ← hCHcdef] at h_i h_j h_3
   -- the fold and the shifted fold
-  have hFRle := normalizedL2On_reflected_residual_le (c := c) (A := A) hx hmn
-    hupV hlowV hVR
+  have hFRle := normalizedL2On_reflected_residual_le (c := c) (A := A) hx hmn hupV hlowV hVR
   rw [← hCrefldef, ← hCFolddef] at hFRle
-  have hoddRle : normalizedL2On (reflectedWindow x m (n - 2))
-      (oddAffinePart x m i A)
-      ≤ Crefl * normalizedL2On (truncatedWindow x m (n - 2))
-          (oddAffinePart x m i A) := by
+  have hoddRle : normalizedL2On (reflectedWindow x m (n - 2)) (oddAffinePart x m i A)
+      ≤ Crefl * normalizedL2On (truncatedWindow x m (n - 2)) (oddAffinePart x m i A) := by
     have h := normalizedL2On_reflectedWindow_affineEval_le hx (by omega : n - 2 < m)
       (oddAffineIntercept x m i A - vecDot (oddAffineSlope i A) x)
       (oddAffineSlope i A)
     rw [← hCrefldef] at h
     rw [oddAffinePart]
     exact h
-  obtain ⟨hF3R, hq2, hPsum, hVsplit⟩ :=
-    (show (normalizedL2On (reflectedWindow x m (n - 2))
+  obtain ⟨hF3R, hq2, hPsum, hVsplit⟩ := (show (normalizedL2On (reflectedWindow x m (n - 2))
       (fun y => V y - affineEval (c3 - vecDot A3 x) A3 y)
       ≤ CFold * (normalizedL2On (truncatedWindow x m (n - 2))
             (fun y => V y - affineEval (c - vecDot A x) A y)
-          + normalizedL2On (truncatedWindow x m (n - 2))
-              (affineEval (c - vecDot A x) A))
-        + Crefl * (normalizedL2On (truncatedWindow x m (n - 2))
-            (affineEval (c - vecDot A x) A)
+          + normalizedL2On (truncatedWindow x m (n - 2)) (affineEval (c - vecDot A x) A))
+        + Crefl * (normalizedL2On (truncatedWindow x m (n - 2)) (affineEval (c - vecDot A x) A)
           + normalizedL2On (truncatedWindow x m (n - 2))
               (evenAffinePart x m i c A))) ∧ (|A i| * delta
       ≤ 7 * tt * (normalizedL2On (truncatedWindow x m (n - 2))

@@ -230,7 +230,7 @@ theorem slstar_local_perCube_of_sharpSuperposedFluxConclusion_ae
             (whitneyScale M R.scale (E : ℝ) b k₀
               (translateCutoffSample (triadicCubeShift R) omega)) n,
           cubeSupBound Q Q.scale L
-              (translateCutoffSample (triadicCubeShift R) omega).1 ≤
+              (translateCutoffSample (triadicCubeShift R) omega).val ≤
             whitneyWaveLayerScale M R.scale
               (whitneyScale M R.scale (E : ℝ) b k₀
                 (translateCutoffSample (triadicCubeShift R) omega)) n L * t) →
@@ -316,7 +316,7 @@ private theorem slstar_local_perCube_allL_of_sharpEnvelope_ae
           (whitneyScale M R.scale (E : ℝ) b k₀
             (translateCutoffSample (triadicCubeShift R) omega)) n,
         cubeSupBound Q Q.scale (m - 1 + (r : ℤ))
-            (translateCutoffSample (triadicCubeShift R) omega).1 ≤
+            (translateCutoffSample (triadicCubeShift R) omega).val ≤
           whitneyWaveLayerScale M R.scale
             (whitneyScale M R.scale (E : ℝ) b k₀
               (translateCutoffSample (triadicCubeShift R) omega)) n

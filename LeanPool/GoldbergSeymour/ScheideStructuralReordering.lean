@@ -412,12 +412,12 @@ private theorem helper_blockIndex_injective_45.{u_1, u_2} :
           exact hxy
       | inr t =>
           exfalso
-          exact (D.absorbedEquiv h).2 ⟨t, hxy.symm⟩
+          exact (D.absorbedEquiv h).property ⟨t, hxy.symm⟩
   | inr t =>
       cases y with
       | inl h =>
           exfalso
-          exact (D.absorbedEquiv h).2 ⟨t, hxy⟩
+          exact (D.absorbedEquiv h).property ⟨t, hxy⟩
       | inr t' =>
           congr 1
           exact D.retained_injective hxy
@@ -477,9 +477,9 @@ private theorem helper_continuation_521.{u_1, u_2} :
             omega)]
         exact hm
     · obtain ⟨q, hmissing⟩ :=
-        C.block_color_missing_on_base (D.absorbedEquiv h).1
+        C.block_color_missing_on_base (D.absorbedEquiv h).val
       let i : Fin (x.val + 1) := ⟨q.val, by have hq := q.isLt; omega⟩
-      refine ⟨i, C.gamma (D.absorbedEquiv h).1, ?_, ?_⟩
+      refine ⟨i, C.gamma (D.absorbedEquiv h).val, ?_, ?_⟩
       · have hxeq : x = ⟨C.p - 1 + 2 * h.val + j.val, by
             have hh := h.isLt
             have hj := j.isLt
@@ -488,7 +488,7 @@ private theorem helper_continuation_521.{u_1, u_2} :
             have hd := D.count_eq
             omega⟩ := Fin.ext hx
         rw [hxeq, newEdge_absorbed]
-        exact C.block_color (D.absorbedEquiv h).1 j
+        exact C.block_color (D.absorbedEquiv h).val j
       · rw [newVertex_base _ (by have hq := q.isLt; simp [i])]
         have hindex : (Fin.castLT i (Nat.lt_trans i.isLt
             (Nat.succ_lt_succ x.isLt))) =
@@ -590,10 +590,10 @@ private theorem helper_continuation_503.{u_1, u_2} :
         have hj := j.isLt
         have hc := C.length_eq
         have hd := D.count_eq
-        omega⟩ = C.blockVertex (D.absorbedEquiv h).1 j := by
+        omega⟩ = C.blockVertex (D.absorbedEquiv h).val j := by
     change T.vertex (vertexOrder _) = _
     rw [vertexOrder_absorbed]
-    exact C.block_vertex_position (D.absorbedEquiv h).1 j
+    exact C.block_vertex_position (D.absorbedEquiv h).val j
   have newVertex_retained (t : Fin D.retainedCount) (j : Fin 2) :
       newVertex
         ⟨C.p + 2 * D.absorbedCount + 2 * t.val + j.val, by
@@ -612,10 +612,10 @@ private theorem helper_continuation_503.{u_1, u_2} :
         have hp := C.p_ge_two
         have hc := C.length_eq
         have hd := D.count_eq
-        omega⟩ = C.blockEdge (D.absorbedEquiv h).1 j := by
+        omega⟩ = C.blockEdge (D.absorbedEquiv h).val j := by
     change T.edge (edgeOrder _) = _
     rw [edgeOrder_absorbed]
-    exact C.block_edge_position (D.absorbedEquiv h).1 j
+    exact C.block_edge_position (D.absorbedEquiv h).val j
   have newEdge_retained (t : Fin D.retainedCount) (j : Fin 2) :
       newEdge
         ⟨C.p - 1 + 2 * D.absorbedCount + 2 * t.val + j.val, by
@@ -668,11 +668,11 @@ private theorem helper_continuation_503.{u_1, u_2} :
           have hd := D.count_eq
           omega⟩ := Fin.ext hx
       obtain ⟨q, hends⟩ := C.block_attaches_to_base
-        (D.absorbedEquiv h).1 j
+        (D.absorbedEquiv h).val j
       let i : Fin (x.val + 1) :=
         ⟨q.val, by have hq := q.isLt; omega⟩
       refine ⟨i, ?_⟩
-      have hedge : newEdge x = C.blockEdge (D.absorbedEquiv h).1 j := by
+      have hedge : newEdge x = C.blockEdge (D.absorbedEquiv h).val j := by
         rw [hxeq, newEdge_absorbed]
       rw [hedge]
       have hsucc : x.succ =
@@ -1072,7 +1072,7 @@ theorem ScheideStructuralReordering {V E : Type*}
     ∃ T' : TreeSequence G e0,
       Nonempty (ScheideStructuralReorderingData G k e0 phi T C D T') := by
   let blockIndex : Fin D.absorbedCount ⊕ Fin D.retainedCount → Fin C.s :=
-    Sum.elim (fun h => (D.absorbedEquiv h).1) D.retained
+    Sum.elim (fun h => (D.absorbedEquiv h).val) D.retained
   have blockIndex_injective : Function.Injective blockIndex := by
     apply helper_blockIndex_injective_45
   have blockIndex_surjective : Function.Surjective blockIndex := by
@@ -1086,7 +1086,7 @@ theorem ScheideStructuralReordering {V E : Type*}
       (Equiv.ofBijective blockIndex blockIndex_bijective)
   have blockOrder_absorbed (h : Fin D.absorbedCount) :
       blockOrder (sumFin D.absorbedCount D.retainedCount (Sum.inl h)) =
-        (D.absorbedEquiv h).1 := by
+        (D.absorbedEquiv h).val := by
     simp only [blockOrder, Equiv.trans_apply]
     rw [(sumFin D.absorbedCount D.retainedCount).symm_apply_apply]
     exact (Equiv.ofBijective_apply blockIndex blockIndex_bijective _).trans rfl
@@ -1117,7 +1117,7 @@ theorem ScheideStructuralReordering {V E : Type*}
             (pairFin (D.absorbedCount + D.retainedCount)
               (sumFin D.absorbedCount D.retainedCount (Sum.inl h), j)))) =
         sumFin b (C.s * 2) (Sum.inr
-          (pairFin C.s ((D.absorbedEquiv h).1, j))) := by
+          (pairFin C.s ((D.absorbedEquiv h).val, j))) := by
     simp [reorderCore, blockOrder_absorbed]
   have reorderCore_retained (b : ℕ) (t : Fin D.retainedCount)
       (j : Fin 2) :
@@ -1173,8 +1173,8 @@ theorem ScheideStructuralReordering {V E : Type*}
         have hc := C.length_eq
         have hd := D.count_eq
         omega⟩ =
-      ⟨C.p + 2 * (D.absorbedEquiv h).1.val + j.val, by
-        have hh := (D.absorbedEquiv h).1.isLt
+      ⟨C.p + 2 * (D.absorbedEquiv h).val.val + j.val, by
+        have hh := (D.absorbedEquiv h).val.isLt
         have hj := j.isLt
         have hc := C.length_eq
         omega⟩ := by

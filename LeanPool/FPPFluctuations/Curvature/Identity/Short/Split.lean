@@ -413,18 +413,20 @@ private theorem short_normalized_pair_estimates {A B K C Z M₁ M₂ cost₁ cos
     habs cost₁ (by linarith only [hcost₁', hnon₁]) (by linarith only [htot, hcost₂', hnon₂]),
     habs cost₂ (by linarith only [hcost₂', hnon₂]) (by linarith only [htot, hcost₁', hnon₁])⟩
 
-/-- (CG-SHORT) Paragraph pl:3738: the bounds of l:compact (2) and l:short for a walk split at a cut
-with a displacement `0 ≤ e ≤ d` between its two pieces, the pieces in two fields (original or
-modified), with `Z` bounding `Z_r` of both fields. -/
-theorem compact_split_of_shellZ_le_of_inputs
-    (h_scaleR_growth : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+/-- The statement assumed as `h_scaleR_growth` in `compact_split_of_shellZ_le_of_inputs`. -/
+private abbrev ScaleRGrowthInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (_hF : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
     (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (K : ℝ) (_hK : 1 ≤ K),
     ∃ c : ℝ, 0 < c ∧ ∀ t : ℝ, |t| ≤ K → ∀ r s : ℝ, 1 ≤ r → r ≤ s →
       c * (s / r) ^ (1 / 10 : ℝ) * scaleR μ r t ≤ scaleR μ s t ∧
       scaleR μ s t ≤ Real.sqrt (s / r) * scaleR μ r t ∧
-      c * s ^ (1 / 4 : ℝ) ≤ scaleR μ s t)
-    (h_joinedTests_of_shellZ_le : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+      c * s ^ (1 / 4 : ℝ) ≤ scaleR μ s t
+
+/-- The statement assumed as `h_joinedTests_of_shellZ_le` in
+`compact_split_of_shellZ_le_of_inputs`. -/
+private abbrev JoinedTestsOfShellZLeInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
     (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
     ∀ c₁ uStar : ℝ, 0 < c₁ → 0 < uStar → uStar ≤ 1 / 4 →
@@ -440,10 +442,10 @@ theorem compact_split_of_shellZ_le_of_inputs
         TestsWithError μ t ((k ^ 19)) (i₀ - ⌊s / (k ^ 19)⌋₊) (i₀ + ⌊s / (k ^ 19)⌋₊) (2 * s) c₂
           (uStar / 2) ε'
           (fun l x y => C * (Z + Real.log (profileH μ t (y₀ - t * (i₀ * (k ^ 19))) s x y)) ^ C *
-            chiRatio s r ^ γ * (1 + s / l) ^ γ * scaleR μ l t) ω)
-    (F : Measure ℝ≥0) [IsProbabilityMeasure F]
-    (hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
-    (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
+            chiRatio s r ^ γ * (1 + s / l) ^ γ * scaleR μ l t) ω
+
+/-- The conclusion of `compact_split_of_shellZ_le_of_inputs`. -/
+private abbrev CompactSplitOfShellZLeOfInputsConclusion (μ : PtNorm 1) : Prop :=
     ∀ c₁ uStar : ℝ, 0 < c₁ → 0 < uStar → uStar ≤ 1 / 4 → ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ ε : ℝ, 0 < ε → ε < ε₀ → ∀ Cε : ℝ, 0 < Cε → ∃ lam₀ : ℝ, 0 < lam₀ ∧
     ∀ lam : ℝ, 0 < lam → lam ≤ lam₀ → ∀ B : ℝ, 2 ≤ B → ∃ CB : ℝ, 0 < CB ∧ ∃ k₀ : ℕ,
@@ -472,7 +474,16 @@ theorem compact_split_of_shellZ_le_of_inputs
           (∀ v ∈ π₁.support, |scaledY μ t o r v| ≤ Cst) ∧ (∀ v ∈ π₂.support, |scaledY μ t o r v| ≤
           Cst) ∧
           |reducedCost μ t (deriv (slopeCost μ) t) ω₁ π₁| ≤ Cst * scaleR μ r t ∧
-          |reducedCost μ t (deriv (slopeCost μ) t) ω₂ π₂| ≤ Cst * scaleR μ r t) := by
+          |reducedCost μ t (deriv (slopeCost μ) t) ω₂ π₂| ≤ Cst * scaleR μ r t)
+
+/-- The proof of `compact_split_of_shellZ_le_of_inputs`, stated with names for its long hypotheses
+and its conclusion. -/
+private theorem compact_split_of_shellZ_le_of_inputs_core (h_scaleR_growth : ScaleRGrowthInput)
+    (h_joinedTests_of_shellZ_le : JoinedTestsOfShellZLeInput) (F : Measure ℝ≥0)
+    [IsProbabilityMeasure F] (hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
+    CompactSplitOfShellZLeOfInputsConclusion μ := by
+  unfold CompactSplitOfShellZLeOfInputsConclusion
   obtain ⟨g, hg, growth⟩ := h_scaleR_growth F hU P hP μ hμ (5 / 4) (by norm_num)
   let γ : ℝ := 1 / 80
   let ε' : ℝ := 1 / 20
@@ -647,5 +658,68 @@ theorem compact_split_of_shellZ_le_of_inputs
       mul_le_mul_of_nonneg_right ha₁ hq.le
   · simpa only [cost, abs_div, abs_of_pos hq, div_mul_cancel₀ _ hq.ne'] using
       mul_le_mul_of_nonneg_right ha₂ hq.le
+
+/-- (CG-SHORT) Paragraph pl:3738: the bounds of l:compact (2) and l:short for a walk split at a cut
+with a displacement `0 ≤ e ≤ d` between its two pieces, the pieces in two fields (original or
+modified), with `Z` bounding `Z_r` of both fields. -/
+theorem compact_split_of_shellZ_le_of_inputs
+    (h_scaleR_growth : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (_hF : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (K : ℝ) (_hK : 1 ≤ K),
+    ∃ c : ℝ, 0 < c ∧ ∀ t : ℝ, |t| ≤ K → ∀ r s : ℝ, 1 ≤ r → r ≤ s →
+      c * (s / r) ^ (1 / 10 : ℝ) * scaleR μ r t ≤ scaleR μ s t ∧
+      scaleR μ s t ≤ Real.sqrt (s / r) * scaleR μ r t ∧
+      c * s ^ (1 / 4 : ℝ) ≤ scaleR μ s t)
+    (h_joinedTests_of_shellZ_le : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+    ∀ c₁ uStar : ℝ, 0 < c₁ → 0 < uStar → uStar ≤ 1 / 4 →
+    ∀ γ ε' : ℝ, 0 < γ → γ < 1 / 40 → 0 < ε' → ε' < 1 / 10 → ∃ ε₁ : ℝ, 0 < ε₁ ∧
+    ∀ ε : ℝ, 0 < ε → ε < ε₁ → ∀ Cε : ℝ, 0 < Cε → ∃ lam₀ : ℝ, 0 < lam₀ ∧
+    ∀ lam : ℝ, 0 < lam → lam ≤ lam₀ → ∃ c₂ C : ℝ, 0 < c₂ ∧ 0 < C ∧ ∃ k₀ : ℕ,
+    ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ (i₀ y₀ : ℤ) (ω : Config 1) (r Z : ℝ),
+      ((k : ℝ) ^ 19) ≤ r → r ≤ (4 * ((k : ℝ) ^ 20) ^ (101 / 100 : ℝ)) → 0 ≤ Z →
+      shellZ μ t (y₀ - t * (i₀ * (k ^ 19))) ((k ^ 19)) ((4 * ((k : ℝ) ^ 20) ^ (101 / 100 : ℝ))) c₁
+      uStar ε Cε lam i₀ r ω ≤
+        ENNReal.ofReal Z →
+      ∀ s : ℝ, ((k : ℝ) ^ 19) ≤ s → s ≤ (4 * ((k : ℝ) ^ 20) ^ (101 / 100 : ℝ)) →
+        TestsWithError μ t ((k ^ 19)) (i₀ - ⌊s / (k ^ 19)⌋₊) (i₀ + ⌊s / (k ^ 19)⌋₊) (2 * s) c₂
+          (uStar / 2) ε'
+          (fun l x y => C * (Z + Real.log (profileH μ t (y₀ - t * (i₀ * (k ^ 19))) s x y)) ^ C *
+            chiRatio s r ^ γ * (1 + s / l) ^ γ * scaleR μ l t) ω)
+    (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
+    ∀ c₁ uStar : ℝ, 0 < c₁ → 0 < uStar → uStar ≤ 1 / 4 → ∃ ε₀ : ℝ, 0 < ε₀ ∧
+    ∀ ε : ℝ, 0 < ε → ε < ε₀ → ∀ Cε : ℝ, 0 < Cε → ∃ lam₀ : ℝ, 0 < lam₀ ∧
+    ∀ lam : ℝ, 0 < lam → lam ≤ lam₀ → ∀ B : ℝ, 2 ≤ B → ∃ CB : ℝ, 0 < CB ∧ ∃ k₀ : ℕ,
+    ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ r : ℝ, ((k : ℝ) ^ 19) ≤ r →
+      r ≤ (4 * ((k : ℝ) ^ 20) ^ (101 / 100 : ℝ)) / (2 * B) → ∀ (i₀ y₀ : ℤ) (ω₁ ω₂ : Config 1) (Z :
+      ℝ), 0 ≤ Z →
+      shellZ μ t (y₀ - t * (i₀ * (k ^ 19))) ((k ^ 19)) ((4 * ((k : ℝ) ^ 20) ^ (101 / 100 : ℝ))) c₁
+      uStar ε Cε lam i₀ r ω₁ ≤
+        ENNReal.ofReal Z →
+      shellZ μ t (y₀ - t * (i₀ * (k ^ 19))) ((k ^ 19)) ((4 * ((k : ℝ) ^ 20) ^ (101 / 100 : ℝ))) c₁
+      uStar ε Cε lam i₀ r ω₂ ≤
+        ENNReal.ofReal Z →
+      let o := cutSite ((k ^ 19)) i₀ y₀
+      let Cst := CB * (1 + Z) ^ CB
+      let InSq := fun x : Vertex 1 => |scaledU o r x| ≤ B ∧ |scaledY μ t o r x| ≤ B
+      ∀ (a c b : ℤ) (x z : Vertex 1) (y₁ e : ℤ), 0 ≤ e → e ≤ respShift μ k t →
+      ∀ (π₁ : (latticeGraph 1).Walk x (cutSite ((k ^ 19)) c y₁))
+        (π₂ : (latticeGraph 1).Walk (cutSite ((k ^ 19)) c (y₁ - e)) z),
+        IsLayeredWalk ((k ^ 19)) a c π₁ → IsLayeredWalk ((k ^ 19)) c b π₂ → InSq x → InSq z →
+        -(Cst * scaleR μ r t) ≤
+            reducedCost μ t (deriv (slopeCost μ) t) ω₁ π₁ + reducedCost μ t (deriv (slopeCost μ) t)
+            ω₂ π₂ ∧
+        (reducedCost μ t (deriv (slopeCost μ) t) ω₁ π₁ + reducedCost μ t (deriv (slopeCost μ) t) ω₂
+        π₂ ≤
+            B * scaleR μ r t →
+          (∀ v ∈ π₁.support, |scaledY μ t o r v| ≤ Cst) ∧ (∀ v ∈ π₂.support, |scaledY μ t o r v| ≤
+          Cst) ∧
+          |reducedCost μ t (deriv (slopeCost μ) t) ω₁ π₁| ≤ Cst * scaleR μ r t ∧
+          |reducedCost μ t (deriv (slopeCost μ) t) ω₂ π₂| ≤ Cst * scaleR μ r t) :=
+  compact_split_of_shellZ_le_of_inputs_core h_scaleR_growth h_joinedTests_of_shellZ_le F hU P hP μ
+    hμ
 
 end FPPCurvature

@@ -120,7 +120,7 @@ theorem edgeBoundary_subset_edgeFinset [Fintype G.edgeSet] :
 @[simp] theorem edgeBoundary_compl [DecidableEq V] : edgeBoundary G Aᶜ = edgeBoundary G A := by
   ext e
   induction e using Sym2.ind with
-  | h x y =>
+  | mk x y =>
     simp only [mk_mem_edgeBoundary_iff, Finset.mem_compl, not_not]
     tauto
 
@@ -130,7 +130,7 @@ theorem edgeBoundary_union_subset [DecidableEq V] :
   classical
   intro e
   induction e using Sym2.ind with
-  | h x y =>
+  | mk x y =>
     simp only [Finset.mem_union, mk_mem_edgeBoundary_iff]
     tauto
 
@@ -141,7 +141,7 @@ theorem edgeBoundary_sdiff_subset [DecidableEq V] :
   classical
   intro e
   induction e using Sym2.ind with
-  | h x y =>
+  | mk x y =>
     simp only [Finset.mem_union, mk_mem_edgeBoundary_iff, Finset.mem_sdiff]
     tauto
 
@@ -152,7 +152,7 @@ theorem edgeBoundary_subset_union_symmDiff [DecidableEq V] :
   classical
   intro e
   induction e using Sym2.ind with
-  | h x y =>
+  | mk x y =>
     simp only [Finset.mem_union, mk_mem_edgeBoundary_iff, Finset.mem_symmDiff]
     tauto
 
@@ -212,7 +212,7 @@ theorem card_edgeBoundary_le_of_endpoint_cover (hdeg : ∀ v, G.degree v ≤ k) 
   have hsub : edgeBoundary G A ⊆ R.biUnion fun v ↦ G.incidenceFinset v := by
     intro e
     induction e using Sym2.ind with
-    | h x y =>
+    | mk x y =>
       intro he
       obtain ⟨hxy, hcut⟩ := mk_mem_edgeBoundary_iff.mp he
       simp only [Finset.mem_biUnion, SimpleGraph.mem_incidenceFinset]
@@ -269,7 +269,7 @@ theorem edgeBoundary_eq_empty_iff :
   refine ⟨fun hA _ _ ↦ mem_iff_of_adj_of_edgeBoundary_eq_empty hA, fun h ↦ ?_⟩
   refine Finset.eq_empty_iff_forall_notMem.mpr fun e ↦ ?_
   induction e using Sym2.ind with
-  | h x y =>
+  | mk x y =>
     rw [mk_mem_edgeBoundary_iff]
     rintro ⟨hxy, ⟨hx, hy⟩ | ⟨hy, hx⟩⟩
     · exact hy ((h x y hxy).mp hx)
@@ -405,7 +405,7 @@ theorem edgeBoundary_map (f : G ≃g G') (A : Finset V) :
       (edgeBoundary G A).map f.toEquiv.toEmbedding.sym2Map := by
   ext e
   induction e using Sym2.ind with
-  | h x y =>
+  | mk x y =>
     obtain ⟨a, rfl⟩ := f.surjective x
     obtain ⟨b, rfl⟩ := f.surjective y
     simp only [Finset.mem_map, mk_mem_edgeBoundary_iff, f.map_adj_iff]
@@ -415,7 +415,7 @@ theorem edgeBoundary_map (f : G ≃g G') (A : Finset V) :
       simpa [Finset.mem_map, RelIso.coe_toEmbedding] using h
     · rintro ⟨e, he, hfe⟩
       induction e using Sym2.ind with
-      | h c d =>
+      | mk c d =>
         have hcd : s(f c, f d) = s(f a, f b) := hfe
         rw [mk_mem_edgeBoundary_iff] at he
         simp only [RelIso.coe_toEmbedding, EmbeddingLike.apply_eq_iff_eq, exists_eq_right]

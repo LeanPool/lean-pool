@@ -307,7 +307,7 @@ theorem integrable_expBthetaSimple_mul_density (s : ℕ → ℝ≥0) (hs : Monot
     rw [abs_neg, abs_mul, abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 2)]
     exact mul_le_mul_of_nonneg_left (hc_bdd i ω) (by norm_num)
   have hZmeasT : Measurable (fun ω ↦ simpleDoleansExp (X := X) s (fun i ω ↦ -(c i ω)) N T ω) :=
-    (((simpleDoleansExp_isMartingale (X := X) (P := P) s hs _ hdneg hbneg N).1 T).mono
+    (((simpleDoleansExp_isMartingale (X := X) (P := P) s hs _ hdneg hbneg N).stronglyAdapted T).mono
       (𝓕.le T)).measurable
   -- `D_u ∈ L²`: Gaussian MGF of `X_u`, drift bounded
   have hDu2 : MemLp (fun ω ↦
@@ -384,7 +384,7 @@ theorem isExpQMartingale_BthetaSimple (s : ℕ → ℝ≥0) (hs : Monotone s) (h
   have hZmart : Martingale (fun u ω ↦ simpleDoleansExp (X := X) s (fun i ω ↦ -(c i ω)) N u ω) 𝓕 P :=
     simpleDoleansExp_isMartingale (X := X) s hs _ hdneg hbneg N
   have hZmeasT : Measurable (fun ω ↦ simpleDoleansExp (X := X) s (fun i ω ↦ -(c i ω)) N T ω) :=
-    ((hZmart.1 T).mono (𝓕.le T)).measurable
+    ((hZmart.stronglyAdapted T).mono (𝓕.le T)).measurable
   have hZpos : ∀ ω, 0 ≤ simpleDoleansExp (X := X) s (fun i ω ↦ -(c i ω)) N T ω :=
     fun ω ↦ (simpleDoleansExp_pos s _ N T ω).le
   refine ⟨fun u ↦ (hX.stronglyAdapted u).add (stronglyMeasurable_simpleDrift hs hc N u), ?_, ?_⟩

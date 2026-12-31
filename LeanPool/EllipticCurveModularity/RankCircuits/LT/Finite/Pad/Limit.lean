@@ -40,7 +40,7 @@ def head (x : C.grid) : C.grid := curl _ (C.entry x 0 1)
     Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_fin_one, Fin.mk_one,
     Matrix.cons_val_one]
   all_goals try exact continuous_const
-  exact continuous_subtype_val.matrix_elem _ _
+  exact continuous_subtypeVal.matrix_elem _ _
 
 lemma head_add (x y : C.grid) : head (x+y) = head x + head y := by
   apply Subtype.ext
@@ -75,7 +75,7 @@ include ht
 lemma tail_tends (x : C.grid) :
     Tendsto (fun z => (seq z.1).chart (z.2 - head z.2)) (atTop ×ˢ 𝓝 x) (𝓝 1) := by
   have hc : Continuous (fun x : C.grid => (x - head x).val) :=
-    continuous_subtype_val.comp (continuous_id'.sub continuous_head)
+    continuous_subtypeVal.comp (continuous_id'.sub continuous_head)
   have ha : Tendsto (fun z => (seq z.1).u.val) (atTop ×ˢ 𝓝 x) (𝓝 0) :=
     ht.comp tendsto_fst
   have hb (i j) : Tendsto (fun z : ℕ × C.grid => (z.2 - head z.2).val i j) (atTop ×ˢ 𝓝 x)

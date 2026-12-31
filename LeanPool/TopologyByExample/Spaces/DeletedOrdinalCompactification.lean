@@ -96,7 +96,7 @@ homeomorphism preserving every point of the deleted square. -/
 theorem existsUnique_homeomorph_stoneCech :
     ∃! h : StoneCech DeletedOrdinalSquare ≃ₜ Compactification,
       h ∘ stoneCechUnit = (Subtype.val : DeletedOrdinalSquare → Compactification) := by
-  exact StoneCechConstruction.existsUnique_homeomorph continuous_subtype_val denseRange_val
+  exact StoneCechConstruction.existsUnique_homeomorph continuous_subtypeVal denseRange_val
     (exists_continuous_extension continuous_stoneCechUnit)
 
 end TopologyByExample.DeletedOrdinalSquare

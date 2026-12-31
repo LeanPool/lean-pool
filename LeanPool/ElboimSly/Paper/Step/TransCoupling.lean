@@ -56,7 +56,7 @@ theorem coupling_ball_bound {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
       measurable_const
   have hF := aemeasurable_regenWalk_Icc hN T
   have e1 : P {ω | ‖regenWalk (fun k => copyEnv (N ω) k) (s : ℝ) - v‖ ≤ ρ} =
-      Q {p | ‖p.1.1 ⟨s, zero_le, hs⟩ - v‖ ≤ ρ} := by
+      Q {p | ‖p.1.val ⟨s, zero_le, hs⟩ - v‖ ≤ ρ} := by
     have h1 : P {ω | ‖regenWalk (fun k => copyEnv (N ω) k) (s : ℝ) - v‖ ≤ ρ} =
         (P.map (fun ω (t : Set.Icc (0 : ℝ≥0) T) =>
           regenWalk (fun k => copyEnv (N ω) k) ((t : ℝ≥0) : ℝ))) E' := by
@@ -65,36 +65,37 @@ theorem coupling_ball_bound {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
   rw [e1]
   set A : Set (WalkPath d T × C(ℝ≥0, Fin d → ℝ)) :=
     {p | ENNReal.ofReal ε ≤ ⨆ t : Set.Icc (0 : ℝ≥0) T,
-      ENNReal.ofReal ‖(fun i => ((p.1.1 t i : ℤ) : ℝ)) - σ • B (t : ℝ≥0) p‖} with hA
+      ENNReal.ofReal ‖(fun i => ((p.1.val t i : ℤ) : ℝ)) - σ • B (t : ℝ≥0) p‖} with hA
   set Bl : Set (WalkPath d T × C(ℝ≥0, Fin d → ℝ)) :=
     {p | ‖(0 : Fin d → ℝ) + σ • B s p - (fun i => ((v i : ℤ) : ℝ))‖ ≤ ρ + ε} with hBl
   have hsub :
-    {p : WalkPath d T × C(ℝ≥0, Fin d → ℝ) | ‖p.1.1 ⟨s, zero_le, hs⟩ - v‖ ≤ ρ} ⊆ A ∪ Bl := by
+    {p : WalkPath d T × C(ℝ≥0, Fin d → ℝ) | ‖p.1.val ⟨s, zero_le, hs⟩ - v‖ ≤ ρ} ⊆ A ∪ Bl := by
     intro p hp
     by_cases hpA : p ∈ A
     · exact Or.inl hpA
     · refine Or.inr ?_
-      have hlt : ‖(fun i => ((p.1.1 ⟨s, zero_le, hs⟩ i : ℤ) : ℝ)) - σ • B s p‖ < ε := by
+      have hlt : ‖(fun i => ((p.1.val ⟨s, zero_le, hs⟩ i : ℤ) : ℝ)) - σ • B s p‖ < ε := by
         by_contra hcon
         rw [not_lt] at hcon
         apply hpA
         refine le_trans (ENNReal.ofReal_le_ofReal hcon) ?_
         exact le_iSup (fun t : Set.Icc (0 : ℝ≥0) T =>
-          ENNReal.ofReal ‖(fun i => ((p.1.1 t i : ℤ) : ℝ)) - σ • B (t : ℝ≥0) p‖)
+          ENNReal.ofReal ‖(fun i => ((p.1.val t i : ℤ) : ℝ)) - σ • B (t : ℝ≥0) p‖)
             ⟨s, zero_le, hs⟩
       have hv :
-        ‖(fun i => ((p.1.1 ⟨s, zero_le, hs⟩ i : ℤ) : ℝ)) - (fun i => ((v i : ℤ) : ℝ))‖ ≤ ρ := by
-        have : (fun i => ((p.1.1 ⟨s, zero_le, hs⟩ i : ℤ) : ℝ)) - (fun i => ((v i : ℤ) : ℝ)) =
-            fun i => (((p.1.1 ⟨s, zero_le, hs⟩ - v) i : ℤ) : ℝ) := by
+        ‖(fun i => ((p.1.val ⟨s, zero_le, hs⟩ i : ℤ) : ℝ)) - (fun i => ((v i : ℤ) : ℝ))‖ ≤ ρ := by
+        have : (fun i => ((p.1.val ⟨s, zero_le, hs⟩ i : ℤ) : ℝ)) - (fun i => ((v i : ℤ) : ℝ)) =
+            fun i => (((p.1.val ⟨s, zero_le, hs⟩ - v) i : ℤ) : ℝ) := by
           funext i; simp
         rw [this, norm_intCast_pi]; exact hp
       change ‖(0 : Fin d → ℝ) + σ • B s p - (fun i => ((v i : ℤ) : ℝ))‖ ≤ ρ + ε
       calc ‖(0 : Fin d → ℝ) + σ • B s p - (fun i => ((v i : ℤ) : ℝ))‖
-          = ‖(σ • B s p - (fun i => ((p.1.1 ⟨s, zero_le, hs⟩ i : ℤ) : ℝ))) +
-              ((fun i => ((p.1.1 ⟨s, zero_le, hs⟩ i : ℤ) : ℝ)) - (fun i => ((v i : ℤ) : ℝ)))‖ := by
+          = ‖(σ • B s p - (fun i => ((p.1.val ⟨s, zero_le, hs⟩ i : ℤ) : ℝ))) +
+              ((fun i => ((p.1.val ⟨s, zero_le, hs⟩ i : ℤ) : ℝ)) -
+                (fun i => ((v i : ℤ) : ℝ)))‖ := by
             congr 1; simp
-        _ ≤ ‖σ • B s p - (fun i => ((p.1.1 ⟨s, zero_le, hs⟩ i : ℤ) : ℝ))‖ +
-              ‖(fun i => ((p.1.1 ⟨s, zero_le, hs⟩ i : ℤ) : ℝ)) - (fun i => ((v i : ℤ) : ℝ))‖ :=
+        _ ≤ ‖σ • B s p - (fun i => ((p.1.val ⟨s, zero_le, hs⟩ i : ℤ) : ℝ))‖ +
+              ‖(fun i => ((p.1.val ⟨s, zero_le, hs⟩ i : ℤ) : ℝ)) - (fun i => ((v i : ℤ) : ℝ))‖ :=
             norm_add_le _ _
         _ ≤ ε + ρ := by
             rw [norm_sub_rev]; exact add_le_add hlt.le hv
@@ -102,7 +103,7 @@ theorem coupling_ball_bound {Ω : Type} [MeasurableSpace Ω] {P : Measure Ω}
   have hs0' : s ≠ 0 := hs0
   have hball := hB.measure_closedBall_le (P := Q) hs0' 0 (fun i => ((v i : ℤ) : ℝ)) hσ
     (r := ρ + ε) (by linarith)
-  calc Q {p | ‖p.1.1 ⟨s, zero_le, hs⟩ - v‖ ≤ ρ} ≤ Q (A ∪ Bl) := measure_mono hsub
+  calc Q {p | ‖p.1.val ⟨s, zero_le, hs⟩ - v‖ ≤ ρ} ≤ Q (A ∪ Bl) := measure_mono hsub
     _ ≤ Q A + Q Bl := measure_union_le _ _
     _ ≤ _ := add_le_add hbad hball
 

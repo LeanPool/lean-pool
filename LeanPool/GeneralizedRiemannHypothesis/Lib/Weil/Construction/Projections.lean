@@ -83,7 +83,7 @@ omit [WeilData E] in
 
 omit [WeilData E] in
 lemma _root_.GRH.Gf.mulVec_mem_integralBox (g : Gf E n) (h : ∀ w ∈ S, atPlace w g ∈ Kw ..) {x} :
-  g.1.1 *ᵥ x ∈ integralBox n S ↔ x ∈ integralBox n S := by
+  g.val.val *ᵥ x ∈ integralBox n S ↔ x ∈ integralBox n S := by
   simpa [@forall_comm n, ← evalAt_apply, RingHom.map_mulVec] using!
     forall₂_congr (mulVec_mem_intVectors_iff <| h · ·)
 
@@ -177,7 +177,8 @@ lemma projOn_finHeisOp y : V.projOn S (V.finHeisOp y f) =
 /-- The operator P^S = `Space.projOn` S multiplies the coefficient function c(y) of an
 element of 𝒮(V) by the indicator that the finite part of y lies in αÔ^n at all places of S ∪
 SBar. -/
-lemma projOn_val f y : (V.projOn S f).1 y = boxIndicator n S.conjClosure (finCoord y) * f.1 y := by
+lemma projOn_val f y : (V.projOn S f).val y = boxIndicator n S.conjClosure (finCoord y) *
+    f.val y := by
   erw [← modelInner_heisOp_vacElem, ← modelInner_heisOp_vacElem, ← dataInner_projOn,
     (V.projReal_vacElem ▸ (exists_rho_integrated_eq ..).choose_spec _ :)]
   simp [projOn_finHeisOp, -ite_smul]; rfl
@@ -239,9 +240,10 @@ lemma omega_vacElem : V.ω g V.vacElem =
 /-- For g in G_f, ω(g)vac equals Δ_f(g)|Δ_f(g)|⁻² times the sum of ϱ_f(gy)vac over coset
 representatives y of Ô^n ∩ g⁻¹Ô^n in Ô^n, where ϱ_f = `Space.finHeisOp`. -/
 lemma omega_vacElem_sum : V.ω g V.vacElem = (finMultiplier g / ‖finMultiplier g‖ ^ 2) • ∑ᶠ q :
-  _ ⧸ ((stdLattice E n).comap g.1.1.mulVecLin).addSubgroupOf (stdLattice E n), V.finHeisOp (g *ᵥ
-  q.out.1) V.vacElem := by erw [omega_vacElem, map_projOn, setIntegral_eq_finsum (L := (stdLattice E
-  n).comap g.1.1.mulVecLin) isCompact_stdLattice (isOpen_stdLattice.preimage (by continuity))
+  _ ⧸ ((stdLattice E n).comap g.val.val.mulVecLin).addSubgroupOf (stdLattice E n), V.finHeisOp (g *ᵥ
+  q.out.val) V.vacElem := by
+  erw [omega_vacElem, map_projOn, setIntegral_eq_finsum (L := (stdLattice E
+  n).comap g.val.val.mulVecLin) isCompact_stdLattice (isOpen_stdLattice.preimage (by continuity))
   (add_left_surjective · |>.forall.2 _), latticeMeasure_inter_eq_glMultiplier] <;> simp_all
   [finMultiplier, division_def, ← Complex.coe_smul]
 

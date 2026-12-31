@@ -141,7 +141,7 @@ theorem realOrientationCycle_reflection {n : ℕ} {V : Type u}
           (((t.map i.succAbove).map p).weights k.succ -
             ((t.map i.succAbove).map p).weights 0) • b k) j = _ at h
         rw [← StdSimplex.map_comp] at h
-        simp only [Module.Basis.repr_sum_self, map_zero, Finsupp.zero_apply] at h
+        simp only [Module.Basis.repr_sum_self, map_zero, zero_apply] at h
         exact sub_eq_zero.mp h
       have hall (j : Fin (n + 2)) : t'.weights j = t'.weights 0 := Fin.cases rfl heq j
       have hzero' : t'.weights 0 = 0 := (hall (p i)).symm.trans hmissing
@@ -151,7 +151,7 @@ theorem realOrientationCycle_reflection {n : ℕ} {V : Type u}
     let τ := ((TopCat.of A).toSSetObjEquiv (op ⦋n + 1⦌)).symm
       (⟨fun t ↦ ⟨face t, hmem t⟩, face.continuous.subtype_mk _⟩ :
         C(StdSimplex ℝ (Fin (n + 2)), A))
-    let a : C(A, V) := ⟨Subtype.val, continuous_subtype_val⟩
+    let a : C(A, V) := ⟨Subtype.val, continuous_subtypeVal⟩
     have hτ : (TopCat.toSSet.map (TopCat.ofHom a)).app (op ⦋n + 1⦌) τ = S.δ i σ := rfl
     rw [← hτ, ← SSet.ι_chainComplexMap_f]
     erw [Category.assoc]

@@ -115,8 +115,8 @@ theorem closedCurveIsNullHomotopicIn_of_homotopic {Z : Set S} {φ₀ φ₁ : C(C
 -/
 noncomputable def subPathSeg (γ : C(unitInterval, S)) (s t : unitInterval) : C(unitInterval, S) :=
   ⟨fun u => γ ⟨(1 - (u : ℝ)) * (s : ℝ) + (u : ℝ) * (t : ℝ),
-    by nlinarith [u.2.1, u.2.2, s.2.1, t.2.1],
-    by nlinarith [u.2.1, u.2.2, s.2.2, t.2.2]⟩, by fun_prop⟩
+    by nlinarith [u.property.1, u.property.2, s.property.1, t.property.1],
+    by nlinarith [u.property.1, u.property.2, s.property.2, t.property.2]⟩, by fun_prop⟩
 
 @[simp]
 theorem subPathSeg_zero (γ : C(unitInterval, S)) (s t : unitInterval) :
@@ -182,8 +182,8 @@ theorem chainReal_int_add {n : ℕ} (hn : 0 < n) (γ : Fin n → C(unitInterval,
 
 theorem chainReal_nat_add {n : ℕ} (hn : 0 < n) (γ : Fin n → C(unitInterval, S))
     (hmatch : ∀ i : Fin n, γ i 1 = γ (finNext hn i) 0) (i : Fin n) (t : unitInterval) :
-    chainReal hn γ ((i.1 : ℝ) + (t : ℝ)) = γ i t := by
-  have h := chainReal_int_add hn γ hmatch (i.1 : ℤ) t
+    chainReal hn γ ((i.val : ℝ) + (t : ℝ)) = γ i t := by
+  have h := chainReal_int_add hn γ hmatch (i.val : ℤ) t
   simp only [Int.cast_natCast] at h
   rw [intModFin_nat hn i] at h
   exact h
@@ -200,18 +200,18 @@ theorem concatLoop_exp_mul {n : ℕ} (hn : 0 < n) (γ : Fin n → C(unitInterval
 /-- Cyclic rotation of a chain `γ : Fin n → C(unitInterval, S)` by `k : ℕ` steps. -/
 def rotateChain {n : ℕ} (hn : 0 < n) (k : ℕ) (γ : Fin n → C(unitInterval, S)) (i : Fin n) :
     C(unitInterval, S) :=
-  γ ⟨(i.1 + k) % n, Nat.mod_lt _ hn⟩
+  γ ⟨(i.val + k) % n, Nat.mod_lt _ hn⟩
 
 theorem rotateChain_match {n : ℕ} (hn : 0 < n) (k : ℕ) (γ : Fin n → C(unitInterval, S))
     (hmatch : ∀ i : Fin n, γ i 1 = γ (finNext hn i) 0) (i : Fin n) :
     rotateChain hn k γ i 1 = rotateChain hn k γ (finNext hn i) 0 := by
   dsimp [rotateChain]
   rw [hmatch]
-  have hfin : finNext hn ⟨(i.1 + k) % n, Nat.mod_lt _ hn⟩ =
-      ⟨((finNext hn i).1 + k) % n, Nat.mod_lt _ hn⟩ := by
+  have hfin : finNext hn ⟨(i.val + k) % n, Nat.mod_lt _ hn⟩ =
+      ⟨((finNext hn i).val + k) % n, Nat.mod_lt _ hn⟩ := by
     ext
     dsimp [finNext]
-    rw [Nat.mod_add_mod, Nat.mod_add_mod, show i.1 + k + 1 = i.1 + 1 + k by omega]
+    rw [Nat.mod_add_mod, Nat.mod_add_mod, show i.val + k + 1 = i.val + 1 + k by omega]
   rw [hfin]
 
 theorem chainReal_rotateChain {n : ℕ} (hn : 0 < n) (k : ℕ) (γ : Fin n → C(unitInterval, S))
@@ -222,7 +222,7 @@ theorem chainReal_rotateChain {n : ℕ} (hn : 0 < n) (k : ℕ) (γ : Fin n → C
   have hfr : unitFract (x + (k : ℤ)) = unitFract x := Subtype.ext (Int.fract_add_intCast x k)
   have hcast : x + (k : ℝ) = x + ((k : ℤ) : ℝ) := by push_cast; rfl
   rw [hcast, hfl, hfr]
-  have hmod : (⟨((intModFin hn ⌊x⌋).1 + k) % n, Nat.mod_lt _ hn⟩ : Fin n) =
+  have hmod : (⟨((intModFin hn ⌊x⌋).val + k) % n, Nat.mod_lt _ hn⟩ : Fin n) =
       intModFin hn (⌊x⌋ + (k : ℤ)) := by
     ext
     dsimp [intModFin]
@@ -256,7 +256,7 @@ theorem concatLoop_rotateChain_homotopic {n : ℕ} (hn : 0 < n) (k : ℕ)
 /-- The first `n - 1` pieces of a chain `γ : Fin n → C(unitInterval, S)`. -/
 def dropLastChain {n : ℕ} (γ : Fin n → C(unitInterval, S)) (i : Fin (n - 1)) :
     C(unitInterval, S) :=
-  γ ⟨i.1, by omega⟩
+  γ ⟨i.val, by omega⟩
 
 theorem dropLastChain_match {n : ℕ} (hn2 : 2 ≤ n)
     (γ : Fin n → C(unitInterval, S))
@@ -265,20 +265,20 @@ theorem dropLastChain_match {n : ℕ} (hn2 : 2 ≤ n)
     (i : Fin (n - 1)) :
     dropLastChain γ i 1 = dropLastChain γ (finNext (by omega : 0 < n - 1) i) 0 := by
   dsimp [dropLastChain, finNext]
-  by_cases hlast : i.1 + 1 = n - 1
+  by_cases hlast : i.val + 1 = n - 1
   · simp only [hlast, Nat.mod_self]
-    have hi := hmatch ⟨i.1, by omega⟩
+    have hi := hmatch ⟨i.val, by omega⟩
     dsimp [finNext] at hi
-    have hmod : (i.1 + 1) % n = n - 1 := by
+    have hmod : (i.val + 1) % n = n - 1 := by
       rw [hlast]
       exact Nat.mod_eq_of_lt (by omega)
-    have hi' : γ ⟨i.1, by omega⟩ 1 = γ ⟨n - 1, by omega⟩ 0 := by
+    have hi' : γ ⟨i.val, by omega⟩ 1 = γ ⟨n - 1, by omega⟩ 0 := by
       simpa [hmod] using hi
     exact hi'.trans (hconst 0)
-  · have hlt : i.1 + 1 < n - 1 := by omega
-    have hmod1 : (i.1 + 1) % (n - 1) = i.1 + 1 := Nat.mod_eq_of_lt hlt
-    have hmod2 : (i.1 + 1) % n = i.1 + 1 := Nat.mod_eq_of_lt (by omega)
-    have hi := hmatch ⟨i.1, by omega⟩
+  · have hlt : i.val + 1 < n - 1 := by omega
+    have hmod1 : (i.val + 1) % (n - 1) = i.val + 1 := Nat.mod_eq_of_lt hlt
+    have hmod2 : (i.val + 1) % n = i.val + 1 := Nat.mod_eq_of_lt (by omega)
+    have hi := hmatch ⟨i.val, by omega⟩
     dsimp [finNext] at hi
     simpa [hmod1, hmod2] using hi
 
@@ -328,15 +328,15 @@ theorem concatLoop_drop_last_const {n : ℕ} (hn2 : 2 ≤ n)
       simp only [Set.Icc.coe_zero, add_zero] at h1
       have h2 : chainReal hn' γ' ((0 : ℝ) + ((n - 1 : ℕ) : ℝ)) = chainReal hn' γ' 0 :=
         chainReal_add_nat hn' γ' 0
-      have h3 : chainReal hn' γ' ((((⟨0, hn'⟩ : Fin (n - 1)).1 : ℝ)) + ((0 : unitInterval) : ℝ)) =
+      have h3 : chainReal hn' γ' ((((⟨0, hn'⟩ : Fin (n - 1)).val : ℝ)) + ((0 : unitInterval) : ℝ)) =
           γ' ⟨0, hn'⟩ 0 :=
         chainReal_nat_add hn' γ' hmatch' ⟨0, hn'⟩ 0
       simp only [Nat.cast_zero, Set.Icc.coe_zero, add_zero, zero_add] at h2 h3
       rw [h1, hconst 0, h2, h3]
       rfl
-    · have hu_lt : (u : ℝ) < 1 := lt_of_le_of_ne u.2.2 hu1
+    · have hu_lt : (u : ℝ) < 1 := lt_of_le_of_ne u.property.2 hu1
       let y : ℝ := (u : ℝ) * ((n - 1 : ℕ) : ℝ)
-      have hy0 : 0 ≤ y := mul_nonneg u.2.1 (by positivity)
+      have hy0 : 0 ≤ y := mul_nonneg u.property.1 (by positivity)
       have hnm_pos : (0 : ℝ) < ((n - 1 : ℕ) : ℝ) := by exact_mod_cast hn'
       have hy_lt : y < ((n - 1 : ℕ) : ℝ) := by
         simpa [y] using mul_lt_of_lt_one_left hnm_pos hu_lt
@@ -409,11 +409,11 @@ theorem pathsHomotopicRelIn_const_of_nullHomotopic {L : C(Circle, S)}
   let g₁₂ : unitInterval × unitInterval → S :=
     fun p => if (p.1 : ℝ) ≤ 1 / 3 then g₁ p else g₂ p
   have hg₁₂ : Continuous g₁₂ := by
-    refine Continuous.if_le hg₁ hg₂ (continuous_subtype_val.comp continuous_fst) continuous_const ?_
+    refine Continuous.if_le hg₁ hg₂ (continuous_subtypeVal.comp continuous_fst) continuous_const ?_
     intro p hp
     have hp_s : projIcc 0 1 zero_le_one ((p.2 : ℝ) * (3 * (p.1 : ℝ))) = p.2 := by
       rw [hp, show (p.2 : ℝ) * (3 * (1 / 3 : ℝ)) = (p.2 : ℝ) by ring]
-      exact projIcc_of_mem zero_le_one p.2.2
+      exact projIcc_of_mem zero_le_one p.2.property
     have hp0 : projIcc 0 1 zero_le_one (3 * (p.1 : ℝ) - 1) = 0 := by
       rw [hp]; ext; simp
     change β _ = Ψ _
@@ -422,7 +422,7 @@ theorem pathsHomotopicRelIn_const_of_nullHomotopic {L : C(Circle, S)}
   let g_all : unitInterval × unitInterval → S :=
     fun p => if (p.1 : ℝ) ≤ 2 / 3 then g₁₂ p else g₃ p
   have hg_all : Continuous g_all := by
-    refine Continuous.if_le hg₁₂ hg₃ (continuous_subtype_val.comp continuous_fst) continuous_const
+    refine Continuous.if_le hg₁₂ hg₃ (continuous_subtypeVal.comp continuous_fst) continuous_const
       ?_
     intro p hp
     have hnot : ¬ ((p.1 : ℝ) ≤ 1 / 3) := by linarith
@@ -430,7 +430,7 @@ theorem pathsHomotopicRelIn_const_of_nullHomotopic {L : C(Circle, S)}
       rw [hp]; ext; change max (0 : ℝ) (min 1 (3 * (2 / 3) - 1)) = 1; norm_num
     have hp_s : projIcc 0 1 zero_le_one ((p.2 : ℝ) * (3 * (1 - (p.1 : ℝ)))) = p.2 := by
       rw [hp, show (p.2 : ℝ) * (3 * (1 - (2 / 3 : ℝ))) = (p.2 : ℝ) by ring]
-      exact projIcc_of_mem zero_le_one p.2.2
+      exact projIcc_of_mem zero_le_one p.2.property
     dsimp [g₁₂]
     simp only [hnot, ↓reduceIte]
     change Ψ _ = β _
@@ -482,7 +482,7 @@ theorem pathsHomotopicRelIn_const_of_nullHomotopic {L : C(Circle, S)}
     fun p => if (p.2 : ℝ) ≤ 1 / 3 then H₁ (s₁ p) else H₂ (s₂ p)
   have hF₁₂ : Continuous F₁₂ := by
     refine Continuous.if_le (by fun_prop) (by fun_prop)
-      (continuous_subtype_val.comp continuous_snd) continuous_const ?_
+      (continuous_subtypeVal.comp continuous_snd) continuous_const ?_
     intro p hp
     have hp1 : projIcc 0 1 zero_le_one (3 * (p.2 : ℝ)) = 1 := by
       rw [hp]; ext; change max (0 : ℝ) (min 1 (3 * (1 / 3))) = 1; norm_num
@@ -494,7 +494,7 @@ theorem pathsHomotopicRelIn_const_of_nullHomotopic {L : C(Circle, S)}
     fun p => if (p.2 : ℝ) ≤ 2 / 3 then F₁₂ p else H₃ (s₃ p)
   have hF_all : Continuous F_all := by
     refine Continuous.if_le hF₁₂ (by fun_prop)
-      (continuous_subtype_val.comp continuous_snd) continuous_const ?_
+      (continuous_subtypeVal.comp continuous_snd) continuous_const ?_
     intro p hp
     have hnot : ¬ ((p.2 : ℝ) ≤ 1 / 3) := by linarith
     have hp1 : projIcc 0 1 zero_le_one (3 * (p.2 : ℝ) - 1) = 1 := by
@@ -563,58 +563,58 @@ theorem pathsHomotopicRelIn_const_of_nullHomotopic {L : C(Circle, S)}
 
 /-- First sub-chain when splitting `γ` at `γ ⟨0, hn⟩ s = γ j t`. -/
 noncomputable def splitChain₁ {n : ℕ} (hn : 0 < n) (γ : Fin n → C(unitInterval, S))
-    (j : Fin n) (s t : unitInterval) (k : Fin (j.1 + 1)) : C(unitInterval, S) :=
-  if k.1 = 0 then subPathSeg (γ ⟨0, hn⟩) s 1
-  else if hkj : k.1 < j.1 then γ ⟨k.1, Nat.lt_trans hkj j.2⟩
+    (j : Fin n) (s t : unitInterval) (k : Fin (j.val + 1)) : C(unitInterval, S) :=
+  if k.val = 0 then subPathSeg (γ ⟨0, hn⟩) s 1
+  else if hkj : k.val < j.val then γ ⟨k.val, Nat.lt_trans hkj j.isLt⟩
   else subPathSeg (γ j) 0 t
 
 /-- Second sub-chain when splitting `γ` at `γ ⟨0, hn⟩ s = γ j t`. -/
 noncomputable def splitChain₂ {n : ℕ} (hn : 0 < n) (γ : Fin n → C(unitInterval, S))
-    (j : Fin n) (s t : unitInterval) (k : Fin (n - j.1 + 1)) : C(unitInterval, S) :=
-  if k.1 = 0 then subPathSeg (γ j) t 1
-  else if hkn : k.1 < n - j.1 then γ ⟨j.1 + k.1, by omega⟩
+    (j : Fin n) (s t : unitInterval) (k : Fin (n - j.val + 1)) : C(unitInterval, S) :=
+  if k.val = 0 then subPathSeg (γ j) t 1
+  else if hkn : k.val < n - j.val then γ ⟨j.val + k.val, by omega⟩
   else subPathSeg (γ ⟨0, hn⟩) 0 s
 
 theorem splitChain₁_match {n : ℕ} (hn : 0 < n) (γ : Fin n → C(unitInterval, S))
     (hmatch : ∀ i : Fin n, γ i 1 = γ (finNext hn i) 0)
-    (j : Fin n) (hj1 : 2 ≤ j.1) (s t : unitInterval) (heq : γ ⟨0, hn⟩ s = γ j t)
-    (k : Fin (j.1 + 1)) :
+    (j : Fin n) (hj1 : 2 ≤ j.val) (s t : unitInterval) (heq : γ ⟨0, hn⟩ s = γ j t)
+    (k : Fin (j.val + 1)) :
     splitChain₁ hn γ j s t k 1 =
-      splitChain₁ hn γ j s t (finNext (by omega : 0 < j.1 + 1) k) 0 := by
-  have ha : 0 < j.1 + 1 := by omega
-  by_cases hk0 : k.1 = 0
+      splitChain₁ hn γ j s t (finNext (by omega : 0 < j.val + 1) k) 0 := by
+  have ha : 0 < j.val + 1 := by omega
+  by_cases hk0 : k.val = 0
   · have hfn : finNext ha k = ⟨1, by omega⟩ := by
       ext; dsimp [finNext]; rw [hk0]; exact Nat.mod_eq_of_lt (by omega)
     rw [hfn]
     dsimp [splitChain₁]
-    simp only [hk0, ↓reduceIte, ↓reduceDIte, show 1 < j.1 by omega, subPathSeg_one]
+    simp only [hk0, ↓reduceIte, ↓reduceDIte, show 1 < j.val by omega, subPathSeg_one]
     have h0 := hmatch ⟨0, hn⟩
     have hfn0 : finNext hn ⟨0, hn⟩ = ⟨1, by omega⟩ := by
       ext; dsimp [finNext]; exact Nat.mod_eq_of_lt (by omega)
     rwa [hfn0] at h0
-  · by_cases hkj : k.1 < j.1
-    · by_cases hk_last : k.1 + 1 = j.1
-      · have hfn : finNext ha k = ⟨j.1, by omega⟩ := by
+  · by_cases hkj : k.val < j.val
+    · by_cases hk_last : k.val + 1 = j.val
+      · have hfn : finNext ha k = ⟨j.val, by omega⟩ := by
           ext; dsimp [finNext]; rw [hk_last]; exact Nat.mod_eq_of_lt (by omega)
         rw [hfn]
         dsimp [splitChain₁]
-        simp only [hk0, hkj, ↓reduceIte, ↓reduceDIte, show j.1 ≠ 0 by omega, lt_irrefl,
+        simp only [hk0, hkj, ↓reduceIte, ↓reduceDIte, show j.val ≠ 0 by omega, lt_irrefl,
           subPathSeg_zero]
-        have hk_m := hmatch ⟨k.1, by omega⟩
-        have hfn_n : finNext hn ⟨k.1, by omega⟩ = j := by
-          ext; dsimp [finNext]; rw [hk_last]; exact Nat.mod_eq_of_lt j.2
+        have hk_m := hmatch ⟨k.val, by omega⟩
+        have hfn_n : finNext hn ⟨k.val, by omega⟩ = j := by
+          ext; dsimp [finNext]; rw [hk_last]; exact Nat.mod_eq_of_lt j.isLt
         rwa [hfn_n] at hk_m
-      · have hlt' : k.1 + 1 < j.1 := by omega
-        have hfn : finNext ha k = ⟨k.1 + 1, by omega⟩ := by
+      · have hlt' : k.val + 1 < j.val := by omega
+        have hfn : finNext ha k = ⟨k.val + 1, by omega⟩ := by
           ext; dsimp [finNext]; exact Nat.mod_eq_of_lt (by omega)
         rw [hfn]
         dsimp [splitChain₁]
         simp only [hk0, hkj, ↓reduceIte, ↓reduceDIte, hlt']
-        have hk_m := hmatch ⟨k.1, by omega⟩
-        have hfn_n : finNext hn ⟨k.1, by omega⟩ = ⟨k.1 + 1, by omega⟩ := by
+        have hk_m := hmatch ⟨k.val, by omega⟩
+        have hfn_n : finNext hn ⟨k.val, by omega⟩ = ⟨k.val + 1, by omega⟩ := by
           ext; dsimp [finNext]; exact Nat.mod_eq_of_lt (by omega)
         rwa [hfn_n] at hk_m
-    · have hk_eq : k.1 = j.1 := by omega
+    · have hk_eq : k.val = j.val := by omega
       have hfn : finNext ha k = ⟨0, ha⟩ := by
         ext; dsimp [finNext]; rw [hk_eq, Nat.mod_self]
       rw [hfn]
@@ -624,46 +624,46 @@ theorem splitChain₁_match {n : ℕ} (hn : 0 < n) (γ : Fin n → C(unitInterva
 
 theorem splitChain₂_match {n : ℕ} (hn : 0 < n) (γ : Fin n → C(unitInterval, S))
     (hmatch : ∀ i : Fin n, γ i 1 = γ (finNext hn i) 0)
-    (j : Fin n) (hj2 : j.1 + 2 ≤ n) (s t : unitInterval) (heq : γ ⟨0, hn⟩ s = γ j t)
-    (k : Fin (n - j.1 + 1)) :
+    (j : Fin n) (hj2 : j.val + 2 ≤ n) (s t : unitInterval) (heq : γ ⟨0, hn⟩ s = γ j t)
+    (k : Fin (n - j.val + 1)) :
     splitChain₂ hn γ j s t k 1 =
-      splitChain₂ hn γ j s t (finNext (by omega : 0 < n - j.1 + 1) k) 0 := by
-  have hb : 0 < n - j.1 + 1 := by omega
-  by_cases hk0 : k.1 = 0
+      splitChain₂ hn γ j s t (finNext (by omega : 0 < n - j.val + 1) k) 0 := by
+  have hb : 0 < n - j.val + 1 := by omega
+  by_cases hk0 : k.val = 0
   · have hfn : finNext hb k = ⟨1, by omega⟩ := by
       ext; dsimp [finNext]; rw [hk0]; exact Nat.mod_eq_of_lt (by omega)
     rw [hfn]
     dsimp [splitChain₂]
-    simp only [hk0, ↓reduceIte, ↓reduceDIte, show 1 < n - j.1 by omega, subPathSeg_one]
+    simp only [hk0, ↓reduceIte, ↓reduceDIte, show 1 < n - j.val by omega, subPathSeg_one]
     have hj_m := hmatch j
-    have hfn_n : finNext hn j = ⟨j.1 + 1, by omega⟩ := by
+    have hfn_n : finNext hn j = ⟨j.val + 1, by omega⟩ := by
       ext; dsimp [finNext]; exact Nat.mod_eq_of_lt (by omega)
     rwa [hfn_n] at hj_m
-  · by_cases hkn : k.1 < n - j.1
-    · by_cases hk_last : k.1 + 1 = n - j.1
-      · have hfn : finNext hb k = ⟨n - j.1, by omega⟩ := by
+  · by_cases hkn : k.val < n - j.val
+    · by_cases hk_last : k.val + 1 = n - j.val
+      · have hfn : finNext hb k = ⟨n - j.val, by omega⟩ := by
           ext; dsimp [finNext]; rw [hk_last]; exact Nat.mod_eq_of_lt (by omega)
         rw [hfn]
         dsimp [splitChain₂]
-        simp only [hk0, hkn, ↓reduceIte, ↓reduceDIte, show n - j.1 ≠ 0 by omega, lt_irrefl,
+        simp only [hk0, hkn, ↓reduceIte, ↓reduceDIte, show n - j.val ≠ 0 by omega, lt_irrefl,
           subPathSeg_zero]
-        have hk_m := hmatch ⟨j.1 + k.1, by omega⟩
-        have hfn_n : finNext hn ⟨j.1 + k.1, by omega⟩ = ⟨0, hn⟩ := by
-          ext; dsimp [finNext]; rw [show j.1 + k.1 + 1 = n by omega, Nat.mod_self]
+        have hk_m := hmatch ⟨j.val + k.val, by omega⟩
+        have hfn_n : finNext hn ⟨j.val + k.val, by omega⟩ = ⟨0, hn⟩ := by
+          ext; dsimp [finNext]; rw [show j.val + k.val + 1 = n by omega, Nat.mod_self]
         rwa [hfn_n] at hk_m
-      · have hlt' : k.1 + 1 < n - j.1 := by omega
-        have hfn : finNext hb k = ⟨k.1 + 1, by omega⟩ := by
+      · have hlt' : k.val + 1 < n - j.val := by omega
+        have hfn : finNext hb k = ⟨k.val + 1, by omega⟩ := by
           ext; dsimp [finNext]; exact Nat.mod_eq_of_lt (by omega)
         rw [hfn]
         dsimp [splitChain₂]
         simp only [hk0, hkn, ↓reduceIte, ↓reduceDIte, hlt']
-        have hk_m := hmatch ⟨j.1 + k.1, by omega⟩
-        have hfn_n : finNext hn ⟨j.1 + k.1, by omega⟩ = ⟨j.1 + (k.1 + 1), by omega⟩ := by
+        have hk_m := hmatch ⟨j.val + k.val, by omega⟩
+        have hfn_n : finNext hn ⟨j.val + k.val, by omega⟩ = ⟨j.val + (k.val + 1), by omega⟩ := by
           ext; dsimp [finNext]
-          rw [show j.1 + k.1 + 1 = j.1 + (k.1 + 1) by omega]
+          rw [show j.val + k.val + 1 = j.val + (k.val + 1) by omega]
           exact Nat.mod_eq_of_lt (by omega)
         rwa [hfn_n] at hk_m
-    · have hk_eq : k.1 = n - j.1 := by omega
+    · have hk_eq : k.val = n - j.val := by omega
       have hfn : finNext hb k = ⟨0, hb⟩ := by
         ext; dsimp [finNext]; rw [hk_eq, Nat.mod_self]
       rw [hfn]
@@ -675,7 +675,7 @@ private theorem agrees_with_loop_path_of_piece_agreement
     {m : ℕ} (hm : 0 < m) (δ : Fin m → C(unitInterval, S))
     (hmatch : ∀ k : Fin m, δ k 1 = δ (finNext hm k) 0)
     (F : ℝ → S) (hpiece : ∀ (k : Fin m) (r : unitInterval),
-      F ((k.1 : ℝ) + (r : ℝ)) = δ k r) (τ : unitInterval) :
+      F ((k.val : ℝ) + (r : ℝ)) = δ k r) (τ : unitInterval) :
     F ((τ : ℝ) * (m : ℝ)) = loopToPath (concatLoop hm δ hmatch) τ := by
   rw [loopToPath_apply, concatLoop_exp_mul]
   by_cases hτ1 : (τ : ℝ) = 1
@@ -697,9 +697,9 @@ private theorem agrees_with_loop_path_of_piece_agreement
       F (m : ℝ) = δ ⟨m - 1, hlast⟩ 1 := hcast.symm ▸ hpiece ⟨m - 1, hlast⟩ 1
       _ = δ ⟨0, hm⟩ 0 := by rw [hmatch, hnext]
       _ = chainReal hm δ (m : ℝ) := (hperiod.trans hstart).symm
-  · have hτ_lt : (τ : ℝ) < 1 := lt_of_le_of_ne τ.2.2 hτ1
+  · have hτ_lt : (τ : ℝ) < 1 := lt_of_le_of_ne τ.property.2 hτ1
     let y : ℝ := (τ : ℝ) * (m : ℝ)
-    have hy0 : 0 ≤ y := mul_nonneg τ.2.1 (by positivity)
+    have hy0 : 0 ≤ y := mul_nonneg τ.property.1 (by positivity)
     have hm_pos : (0 : ℝ) < (m : ℝ) := by exact_mod_cast hm
     have hy_lt : y < (m : ℝ) := mul_lt_of_lt_one_left hm_pos hτ_lt
     have hfl_nn : 0 ≤ ⌊y⌋ := Int.floor_nonneg.mpr hy0
@@ -720,34 +720,36 @@ private theorem chainReal_split_first
     (j : Fin n) (s t : unitInterval)
     {u₁ : ℝ → ℝ}
     (hu₁_left : ∀ y : ℝ, y ≤ 1 → u₁ y = (1 - y) * (s : ℝ) + y)
-    (hu₁_mid : ∀ y : ℝ, 1 ≤ y → y ≤ (j.1 : ℝ) → u₁ y = y)
-    (hu₁_right : ∀ y : ℝ, (j.1 : ℝ) ≤ y →
-      u₁ y = (j.1 : ℝ) + (y - (j.1 : ℝ)) * (t : ℝ))
-    (k : Fin (j.1 + 1)) (r : unitInterval) :
-    chainReal hn γ (u₁ ((k.1 : ℝ) + (r : ℝ))) = splitChain₁ hn γ j s t k r := by
+    (hu₁_mid : ∀ y : ℝ, 1 ≤ y → y ≤ (j.val : ℝ) → u₁ y = y)
+    (hu₁_right : ∀ y : ℝ, (j.val : ℝ) ≤ y →
+      u₁ y = (j.val : ℝ) + (y - (j.val : ℝ)) * (t : ℝ))
+    (k : Fin (j.val + 1)) (r : unitInterval) :
+    chainReal hn γ (u₁ ((k.val : ℝ) + (r : ℝ))) = splitChain₁ hn γ j s t k r := by
   dsimp [splitChain₁]
-  by_cases hk0 : k.1 = 0
+  by_cases hk0 : k.val = 0
   · simp only [hk0, ↓reduceIte, Nat.cast_zero, zero_add]
-    rw [hu₁_left (r : ℝ) r.2.2]
+    rw [hu₁_left (r : ℝ) r.property.2]
     let v : unitInterval := ⟨(1 - (r : ℝ)) * (s : ℝ) + (r : ℝ) * 1,
-      by nlinarith [r.2.1, r.2.2, s.2.1], by nlinarith [r.2.1, r.2.2, s.2.2]⟩
+      by nlinarith [r.property.1, r.property.2, s.property.1], by nlinarith [r.property.1,
+          r.property.2, s.property.2]⟩
     have hv : (1 - (r : ℝ)) * (s : ℝ) + (r : ℝ) = ((0 : ℕ) : ℝ) + (v : ℝ) := by
       dsimp [v]; ring
     rw [hv, chainReal_nat_add hn γ hmatch ⟨0, hn⟩ v]
     rfl
-  · by_cases hkj : k.1 < j.1
+  · by_cases hkj : k.val < j.val
     · simp only [hk0, hkj, ↓reduceIte, ↓reduceDIte]
-      have hk1 : (1 : ℝ) ≤ (k.1 : ℝ) := by exact_mod_cast (by omega : 1 ≤ k.1)
-      have hkj' : (k.1 : ℝ) + 1 ≤ (j.1 : ℝ) := by exact_mod_cast (by omega : k.1 + 1 ≤ j.1)
-      rw [hu₁_mid ((k.1 : ℝ) + (r : ℝ)) (by linarith [r.2.1]) (by linarith [r.2.2]),
-        chainReal_nat_add hn γ hmatch ⟨k.1, by omega⟩ r]
-    · have hk_eq : k.1 = j.1 := by omega
+      have hk1 : (1 : ℝ) ≤ (k.val : ℝ) := by exact_mod_cast (by omega : 1 ≤ k.val)
+      have hkj' : (k.val : ℝ) + 1 ≤ (j.val : ℝ) := by exact_mod_cast (by omega : k.val + 1 ≤ j.val)
+      rw [hu₁_mid ((k.val : ℝ) + (r : ℝ)) (by linarith [r.property.1]) (by linarith [r.property.2]),
+        chainReal_nat_add hn γ hmatch ⟨k.val, by omega⟩ r]
+    · have hk_eq : k.val = j.val := by omega
       simp only [hk0, hkj, ↓reduceIte, ↓reduceDIte]
-      rw [hk_eq, hu₁_right ((j.1 : ℝ) + (r : ℝ)) (by linarith [r.2.1])]
+      rw [hk_eq, hu₁_right ((j.val : ℝ) + (r : ℝ)) (by linarith [r.property.1])]
       let v : unitInterval := ⟨(1 - (r : ℝ)) * 0 + (r : ℝ) * (t : ℝ),
-        by nlinarith [r.2.1, r.2.2, t.2.1], by nlinarith [r.2.1, r.2.2, t.2.2]⟩
-      have hv : (j.1 : ℝ) + ((j.1 : ℝ) + (r : ℝ) - (j.1 : ℝ)) * (t : ℝ) =
-          (j.1 : ℝ) + (v : ℝ) := by dsimp [v]; ring
+        by nlinarith [r.property.1, r.property.2, t.property.1], by nlinarith [r.property.1,
+            r.property.2, t.property.2]⟩
+      have hv : (j.val : ℝ) + ((j.val : ℝ) + (r : ℝ) - (j.val : ℝ)) * (t : ℝ) =
+          (j.val : ℝ) + (v : ℝ) := by dsimp [v]; ring
       rw [hv, chainReal_nat_add hn γ hmatch j v]
       rfl
 
@@ -756,37 +758,40 @@ private theorem chainReal_split_second
     (hmatch : ∀ i : Fin n, γ i 1 = γ (finNext hn i) 0)
     (j : Fin n) (s t : unitInterval)
     {u₂ : ℝ → ℝ}
-    (hu₂_left : ∀ y : ℝ, y ≤ 1 → u₂ y = (j.1 : ℝ) + (1 - y) * (t : ℝ) + y)
-    (hu₂_mid : ∀ y : ℝ, 1 ≤ y → y ≤ ((n - j.1 : ℕ) : ℝ) → u₂ y = (j.1 : ℝ) + y)
-    (hu₂_right : ∀ y : ℝ, ((n - j.1 : ℕ) : ℝ) ≤ y →
-      u₂ y = (n : ℝ) + (y - ((n - j.1 : ℕ) : ℝ)) * (s : ℝ))
-    (k : Fin (n - j.1 + 1)) (r : unitInterval) :
-    chainReal hn γ (u₂ ((k.1 : ℝ) + (r : ℝ))) = splitChain₂ hn γ j s t k r := by
+    (hu₂_left : ∀ y : ℝ, y ≤ 1 → u₂ y = (j.val : ℝ) + (1 - y) * (t : ℝ) + y)
+    (hu₂_mid : ∀ y : ℝ, 1 ≤ y → y ≤ ((n - j.val : ℕ) : ℝ) → u₂ y = (j.val : ℝ) + y)
+    (hu₂_right : ∀ y : ℝ, ((n - j.val : ℕ) : ℝ) ≤ y →
+      u₂ y = (n : ℝ) + (y - ((n - j.val : ℕ) : ℝ)) * (s : ℝ))
+    (k : Fin (n - j.val + 1)) (r : unitInterval) :
+    chainReal hn γ (u₂ ((k.val : ℝ) + (r : ℝ))) = splitChain₂ hn γ j s t k r := by
   dsimp [splitChain₂]
-  by_cases hk0 : k.1 = 0
+  by_cases hk0 : k.val = 0
   · simp only [hk0, ↓reduceIte, Nat.cast_zero, zero_add]
-    rw [hu₂_left (r : ℝ) r.2.2]
+    rw [hu₂_left (r : ℝ) r.property.2]
     let v : unitInterval := ⟨(1 - (r : ℝ)) * (t : ℝ) + (r : ℝ) * 1,
-      by nlinarith [r.2.1, r.2.2, t.2.1], by nlinarith [r.2.1, r.2.2, t.2.2]⟩
-    have hv : (j.1 : ℝ) + (1 - (r : ℝ)) * (t : ℝ) + (r : ℝ) = (j.1 : ℝ) + (v : ℝ) := by
+      by nlinarith [r.property.1, r.property.2, t.property.1], by nlinarith [r.property.1,
+          r.property.2, t.property.2]⟩
+    have hv : (j.val : ℝ) + (1 - (r : ℝ)) * (t : ℝ) + (r : ℝ) = (j.val : ℝ) + (v : ℝ) := by
       dsimp [v]; ring
     rw [hv, chainReal_nat_add hn γ hmatch j v]
     rfl
-  · by_cases hkn : k.1 < n - j.1
+  · by_cases hkn : k.val < n - j.val
     · simp only [hk0, hkn, ↓reduceIte, ↓reduceDIte]
-      have hk1 : (1 : ℝ) ≤ (k.1 : ℝ) := by exact_mod_cast (by omega : 1 ≤ k.1)
-      have hkn' : (k.1 : ℝ) + 1 ≤ ((n - j.1 : ℕ) : ℝ) := by
-        exact_mod_cast (by omega : k.1 + 1 ≤ n - j.1)
-      rw [hu₂_mid ((k.1 : ℝ) + (r : ℝ)) (by linarith [r.2.1]) (by linarith [r.2.2])]
-      have hsum : (j.1 : ℝ) + ((k.1 : ℝ) + (r : ℝ)) = (((j.1 + k.1 : ℕ) : ℝ) + (r : ℝ)) := by
+      have hk1 : (1 : ℝ) ≤ (k.val : ℝ) := by exact_mod_cast (by omega : 1 ≤ k.val)
+      have hkn' : (k.val : ℝ) + 1 ≤ ((n - j.val : ℕ) : ℝ) := by
+        exact_mod_cast (by omega : k.val + 1 ≤ n - j.val)
+      rw [hu₂_mid ((k.val : ℝ) + (r : ℝ)) (by linarith [r.property.1]) (by linarith [r.property.2])]
+      have hsum : (j.val : ℝ) + ((k.val : ℝ) + (r : ℝ)) = (((j.val + k.val : ℕ) : ℝ) + (r : ℝ)) :=
+          by
         push_cast; ring
-      rw [hsum, chainReal_nat_add hn γ hmatch ⟨j.1 + k.1, by omega⟩ r]
-    · have hk_eq : k.1 = n - j.1 := by omega
+      rw [hsum, chainReal_nat_add hn γ hmatch ⟨j.val + k.val, by omega⟩ r]
+    · have hk_eq : k.val = n - j.val := by omega
       simp only [hk0, hkn, ↓reduceIte, ↓reduceDIte]
-      rw [hk_eq, hu₂_right (((n - j.1 : ℕ) : ℝ) + (r : ℝ)) (by linarith [r.2.1])]
+      rw [hk_eq, hu₂_right (((n - j.val : ℕ) : ℝ) + (r : ℝ)) (by linarith [r.property.1])]
       let v : unitInterval := ⟨(1 - (r : ℝ)) * 0 + (r : ℝ) * (s : ℝ),
-        by nlinarith [r.2.1, r.2.2, s.2.1], by nlinarith [r.2.1, r.2.2, s.2.2]⟩
-      have hv : (n : ℝ) + (((n - j.1 : ℕ) : ℝ) + (r : ℝ) - ((n - j.1 : ℕ) : ℝ)) * (s : ℝ) =
+        by nlinarith [r.property.1, r.property.2, s.property.1], by nlinarith [r.property.1,
+            r.property.2, s.property.2]⟩
+      have hv : (n : ℝ) + (((n - j.val : ℕ) : ℝ) + (r : ℝ) - ((n - j.val : ℕ) : ℝ)) * (s : ℝ) =
           (((0 : ℕ) : ℝ) + (v : ℝ)) + (n : ℝ) := by dsimp [v]; ring
       rw [hv, chainReal_add_nat, chainReal_nat_add hn γ hmatch ⟨0, hn⟩ v]
       rfl
@@ -797,29 +802,29 @@ private theorem homotopic_of_two_piece_reparam
     (j : Fin n) (s t : unitInterval)
     {u₁ u₂ : ℝ → ℝ} (hu₁_cont : Continuous u₁) (hu₂_cont : Continuous u₂)
     (hu₁_left : ∀ y : ℝ, y ≤ 1 → u₁ y = (1 - y) * (s : ℝ) + y)
-    (hu₁_right : ∀ y : ℝ, (j.1 : ℝ) ≤ y →
-      u₁ y = (j.1 : ℝ) + (y - (j.1 : ℝ)) * (t : ℝ))
-    (hu₂_left : ∀ y : ℝ, y ≤ 1 → u₂ y = (j.1 : ℝ) + (1 - y) * (t : ℝ) + y)
-    (hu₂_right : ∀ y : ℝ, ((n - j.1 : ℕ) : ℝ) ≤ y →
-      u₂ y = (n : ℝ) + (y - ((n - j.1 : ℕ) : ℝ)) * (s : ℝ))
+    (hu₁_right : ∀ y : ℝ, (j.val : ℝ) ≤ y →
+      u₁ y = (j.val : ℝ) + (y - (j.val : ℝ)) * (t : ℝ))
+    (hu₂_left : ∀ y : ℝ, y ≤ 1 → u₂ y = (j.val : ℝ) + (1 - y) * (t : ℝ) + y)
+    (hu₂_right : ∀ y : ℝ, ((n - j.val : ℕ) : ℝ) ≤ y →
+      u₂ y = (n : ℝ) + (y - ((n - j.val : ℕ) : ℝ)) * (s : ℝ))
     (htwo : 0 < 2) (δ : Fin 2 → C(unitInterval, S))
     (hmatch_δ : ∀ i : Fin 2, δ i 1 = δ (finNext htwo i) 0)
     (hf_u₁_all : ∀ τ : unitInterval,
-      chainReal hn γ (u₁ ((τ : ℝ) * ((j.1 + 1 : ℕ) : ℝ))) = δ ⟨0, htwo⟩ τ)
+      chainReal hn γ (u₁ ((τ : ℝ) * ((j.val + 1 : ℕ) : ℝ))) = δ ⟨0, htwo⟩ τ)
     (hf_u₂_all : ∀ τ : unitInterval,
-      chainReal hn γ (u₂ ((τ : ℝ) * ((n - j.1 + 1 : ℕ) : ℝ))) = δ ⟨1, by omega⟩ τ) :
+      chainReal hn γ (u₂ ((τ : ℝ) * ((n - j.val + 1 : ℕ) : ℝ))) = δ ⟨1, by omega⟩ τ) :
     ClosedCurvesHomotopicIn univ (concatLoop hn γ hmatch) (concatLoop htwo δ hmatch_δ) := by
   let β_map : ℝ → ℝ := fun x =>
-    if x ≤ 1 / 2 then u₁ (2 * x * ((j.1 + 1 : ℕ) : ℝ))
-    else u₂ ((2 * x - 1) * ((n - j.1 + 1 : ℕ) : ℝ))
+    if x ≤ 1 / 2 then u₁ (2 * x * ((j.val + 1 : ℕ) : ℝ))
+    else u₂ ((2 * x - 1) * ((n - j.val + 1 : ℕ) : ℝ))
   have hβ_cont : Continuous β_map := by
     refine Continuous.if_le (hu₁_cont.comp (by fun_prop)) (hu₂_cont.comp (by fun_prop))
       continuous_id continuous_const ?_
     intro x hx
     rw [hx]
-    have h1 : (2 : ℝ) * (1 / 2) * ((j.1 + 1 : ℕ) : ℝ) = (j.1 : ℝ) + 1 := by push_cast; ring
-    have h2 : ((2 : ℝ) * (1 / 2) - 1) * ((n - j.1 + 1 : ℕ) : ℝ) = 0 := by ring
-    rw [h1, h2, hu₁_right ((j.1 : ℝ) + 1) (by linarith), hu₂_left 0 zero_le_one]
+    have h1 : (2 : ℝ) * (1 / 2) * ((j.val + 1 : ℕ) : ℝ) = (j.val : ℝ) + 1 := by push_cast; ring
+    have h2 : ((2 : ℝ) * (1 / 2) - 1) * ((n - j.val + 1 : ℕ) : ℝ) = 0 := by ring
+    rw [h1, h2, hu₁_right ((j.val : ℝ) + 1) (by linarith), hu₂_left 0 zero_le_one]
     ring
   let H_reparam : C(unitInterval × unitInterval, S) :=
     ⟨fun p => chainReal hn γ ((1 - (p.2 : ℝ)) * ((p.1 : ℝ) * (n : ℝ)) + (p.2 : ℝ) * β_map
@@ -839,9 +844,9 @@ private theorem homotopic_of_two_piece_reparam
       dsimp [β_map]
       have hnot : ¬ ((1 : ℝ) ≤ 1 / 2) := by norm_num
       simp only [hnot, ↓reduceIte]
-      have h1 : (2 * (1 : ℝ) - 1) * ((n - j.1 + 1 : ℕ) : ℝ) = ((n - j.1 : ℕ) : ℝ) + 1 := by
+      have h1 : (2 * (1 : ℝ) - 1) * ((n - j.val + 1 : ℕ) : ℝ) = ((n - j.val : ℕ) : ℝ) + 1 := by
         push_cast; ring
-      rw [h1, hu₂_right (((n - j.1 : ℕ) : ℝ) + 1) (by linarith)]
+      rw [h1, hu₂_right (((n - j.val : ℕ) : ℝ) + 1) (by linarith)]
       ring
     rw [hβ0, hβ1,
       show (1 - (r : ℝ)) * (1 * (n : ℝ)) + (r : ℝ) * ((n : ℝ) + (s : ℝ)) =
@@ -853,14 +858,14 @@ private theorem homotopic_of_two_piece_reparam
     rw [sub_self, zero_mul, one_mul, zero_add, concatLoop_exp_mul]
     dsimp [β_map]
     split_ifs with hu
-    · let τ : unitInterval := ⟨2 * (u : ℝ), by linarith [u.2.1], by linarith⟩
-      have h1 : 2 * (u : ℝ) * ((j.1 + 1 : ℕ) : ℝ) = (τ : ℝ) * ((j.1 + 1 : ℕ) : ℝ) := rfl
+    · let τ : unitInterval := ⟨2 * (u : ℝ), by linarith [u.property.1], by linarith⟩
+      have h1 : 2 * (u : ℝ) * ((j.val + 1 : ℕ) : ℝ) = (τ : ℝ) * ((j.val + 1 : ℕ) : ℝ) := rfl
       have h2 : (u : ℝ) * (2 : ℝ) = ((0 : ℕ) : ℝ) + (τ : ℝ) := by dsimp [τ]; ring
       rw [h1, hf_u₁_all τ, h2, chainReal_nat_add htwo δ hmatch_δ ⟨0, htwo⟩ τ]
     · have hgt : 1 / 2 < (u : ℝ) := not_le.mp hu
-      let τ : unitInterval := ⟨2 * (u : ℝ) - 1, by linarith, by linarith [u.2.2]⟩
-      have h1 : (2 * (u : ℝ) - 1) * ((n - j.1 + 1 : ℕ) : ℝ) =
-          (τ : ℝ) * ((n - j.1 + 1 : ℕ) : ℝ) := rfl
+      let τ : unitInterval := ⟨2 * (u : ℝ) - 1, by linarith, by linarith [u.property.2]⟩
+      have h1 : (2 * (u : ℝ) - 1) * ((n - j.val + 1 : ℕ) : ℝ) =
+          (τ : ℝ) * ((n - j.val + 1 : ℕ) : ℝ) := rfl
       have h2 : (u : ℝ) * (2 : ℝ) = ((1 : ℕ) : ℝ) + (τ : ℝ) := by dsimp [τ]; ring
       rw [h1, hf_u₂_all τ, h2, chainReal_nat_add htwo δ hmatch_δ ⟨1, by omega⟩ τ]
 
@@ -870,17 +875,17 @@ is null-homotopic in `univ`. -/
 theorem nullHomotopic_of_split_nonadjacent {n : ℕ} (hn : 0 < n)
     (γ : Fin n → C(unitInterval, S))
     (hmatch : ∀ i : Fin n, γ i 1 = γ (finNext hn i) 0)
-    (j : Fin n) (hj1 : 2 ≤ j.1) (hj2 : j.1 + 2 ≤ n)
+    (j : Fin n) (hj1 : 2 ≤ j.val) (hj2 : j.val + 2 ≤ n)
     (s t : unitInterval) (heq : γ ⟨0, hn⟩ s = γ j t)
     (hnull₁ : ClosedCurveIsNullHomotopicIn univ
-      (concatLoop (by omega : 0 < j.1 + 1) (splitChain₁ hn γ j s t)
+      (concatLoop (by omega : 0 < j.val + 1) (splitChain₁ hn γ j s t)
         (splitChain₁_match hn γ hmatch j hj1 s t heq)))
     (hnull₂ : ClosedCurveIsNullHomotopicIn univ
-      (concatLoop (by omega : 0 < n - j.1 + 1) (splitChain₂ hn γ j s t)
+      (concatLoop (by omega : 0 < n - j.val + 1) (splitChain₂ hn γ j s t)
         (splitChain₂_match hn γ hmatch j hj2 s t heq))) :
     ClosedCurveIsNullHomotopicIn univ (concatLoop hn γ hmatch) := by
-  have ha : 0 < j.1 + 1 := by omega
-  have hb : 0 < n - j.1 + 1 := by omega
+  have ha : 0 < j.val + 1 := by omega
+  have hb : 0 < n - j.val + 1 := by omega
   let γ₁ := splitChain₁ hn γ j s t
   let γ₂ := splitChain₂ hn γ j s t
   let hmatch₁ := splitChain₁_match hn γ hmatch j hj1 s t heq
@@ -901,7 +906,7 @@ theorem nullHomotopic_of_split_nonadjacent {n : ℕ} (hn : 0 < n)
     dsimp [γ₂, splitChain₂]
     simp [p₀, heq]
   have htwo : 0 < 2 := by omega
-  let δ : Fin 2 → C(unitInterval, S) := fun i => if i.1 = 0 then loopToPath L₁ else loopToPath L₂
+  let δ : Fin 2 → C(unitInterval, S) := fun i => if i.val = 0 then loopToPath L₁ else loopToPath L₂
   have hmatch_δ : ∀ i : Fin 2, δ i 1 = δ (finNext htwo i) 0 := by
     intro i
     dsimp [δ, finNext]
@@ -910,7 +915,7 @@ theorem nullHomotopic_of_split_nonadjacent {n : ℕ} (hn : 0 < n)
   obtain ⟨H₂, _, hH₂0, hH₂1, hH₂s0, hH₂s1⟩ := pathsHomotopicRelIn_const_of_nullHomotopic hnull₂
   let δ_const : Fin 2 → C(unitInterval, S) := fun _ => ContinuousMap.const unitInterval p₀
   have hmatch_const : ∀ i : Fin 2, δ_const i 1 = δ_const (finNext htwo i) 0 := fun _ => rfl
-  let H_δ : Fin 2 → C(unitInterval × unitInterval, S) := fun i => if i.1 = 0 then H₁ else H₂
+  let H_δ : Fin 2 → C(unitInterval × unitInterval, S) := fun i => if i.val = 0 then H₁ else H₂
   have hhom_const : ClosedCurvesHomotopicIn univ
       (concatLoop htwo δ hmatch_δ) (concatLoop htwo δ_const hmatch_const) := by
     refine concatLoop_homotopic htwo δ δ_const hmatch_δ hmatch_const H_δ
@@ -923,14 +928,14 @@ theorem nullHomotopic_of_split_nonadjacent {n : ℕ} (hn : 0 < n)
         exact hL₁_1
       · rw [hH₂1 r]
         exact hL₂_1
-    · by_cases hi0 : i.1 = 0
+    · by_cases hi0 : i.val = 0
       · have hfn : finNext htwo i = ⟨1, by omega⟩ := by
           ext; dsimp [finNext]; rw [hi0]
         rw [hfn]
         dsimp [H_δ]
         simp only [hi0, ↓reduceIte]
         rw [hH₁s1 r, hH₂s0 r, loopToPath_one, loopToPath_zero, hL₁_1, hL₂_1]
-      · have hi1 : i.1 = 1 := by omega
+      · have hi1 : i.val = 1 := by omega
         have hfn : finNext htwo i = ⟨0, htwo⟩ := by
           ext; dsimp [finNext]; rw [hi1]
         rw [hfn]
@@ -948,20 +953,20 @@ theorem nullHomotopic_of_split_nonadjacent {n : ℕ} (hn : 0 < n)
   -- Now show `concatLoop hn γ hmatch` is homotopic to `concatLoop htwo δ hmatch_δ`.
   let u₁ : ℝ → ℝ := fun y =>
     if y ≤ 1 then (1 - y) * (s : ℝ) + y
-    else if y ≤ (j.1 : ℝ) then y
-    else (j.1 : ℝ) + (y - (j.1 : ℝ)) * (t : ℝ)
+    else if y ≤ (j.val : ℝ) then y
+    else (j.val : ℝ) + (y - (j.val : ℝ)) * (t : ℝ)
   let u₂ : ℝ → ℝ := fun y =>
-    if y ≤ 1 then (j.1 : ℝ) + (1 - y) * (t : ℝ) + y
-    else if y ≤ ((n - j.1 : ℕ) : ℝ) then (j.1 : ℝ) + y
-    else (n : ℝ) + (y - ((n - j.1 : ℕ) : ℝ)) * (s : ℝ)
+    if y ≤ 1 then (j.val : ℝ) + (1 - y) * (t : ℝ) + y
+    else if y ≤ ((n - j.val : ℕ) : ℝ) then (j.val : ℝ) + y
+    else (n : ℝ) + (y - ((n - j.val : ℕ) : ℝ)) * (s : ℝ)
   have hu₁_cont : Continuous u₁ := by
     refine Continuous.if_le (by fun_prop) ?_ continuous_id continuous_const ?_
     · refine Continuous.if_le continuous_id (by fun_prop) continuous_id continuous_const
         (fun y hy => by rw [hy]; ring)
     · intro y hy
       rw [hy]
-      have h1j : (1 : ℝ) ≤ (j.1 : ℝ) := by
-        have : (2 : ℝ) ≤ (j.1 : ℝ) := by exact_mod_cast hj1
+      have h1j : (1 : ℝ) ≤ (j.val : ℝ) := by
+        have : (2 : ℝ) ≤ (j.val : ℝ) := by exact_mod_cast hj1
         linarith
       simp only [h1j, ↓reduceIte]
       ring
@@ -970,51 +975,51 @@ theorem nullHomotopic_of_split_nonadjacent {n : ℕ} (hn : 0 < n)
     · refine Continuous.if_le (by fun_prop) (by fun_prop) continuous_id continuous_const (fun y hy
       => by
         rw [hy]
-        have : (j.1 : ℝ) + ((n - j.1 : ℕ) : ℝ) = (n : ℝ) := by
-          exact_mod_cast Nat.add_sub_of_le (by omega : j.1 ≤ n)
+        have : (j.val : ℝ) + ((n - j.val : ℕ) : ℝ) = (n : ℝ) := by
+          exact_mod_cast Nat.add_sub_of_le (by omega : j.val ≤ n)
         nlinarith)
     · intro y hy
       rw [hy]
-      have h1n : (1 : ℝ) ≤ ((n - j.1 : ℕ) : ℝ) := by
-        have : (2 : ℝ) ≤ ((n - j.1 : ℕ) : ℝ) := by exact_mod_cast (by omega : 2 ≤ n - j.1)
+      have h1n : (1 : ℝ) ≤ ((n - j.val : ℕ) : ℝ) := by
+        have : (2 : ℝ) ≤ ((n - j.val : ℕ) : ℝ) := by exact_mod_cast (by omega : 2 ≤ n - j.val)
         linarith
       simp only [h1n, ↓reduceIte]
       ring
   have hu₁_left : ∀ y : ℝ, y ≤ 1 → u₁ y = (1 - y) * (s : ℝ) + y := by
     intro y hy; dsimp [u₁]; split_ifs; rfl
-  have hu₁_mid : ∀ y : ℝ, 1 ≤ y → y ≤ (j.1 : ℝ) → u₁ y = y := by
+  have hu₁_mid : ∀ y : ℝ, 1 ≤ y → y ≤ (j.val : ℝ) → u₁ y = y := by
     intro y hy1 hyj; dsimp [u₁]; split_ifs with h1
     · have : y = 1 := le_antisymm h1 hy1
       rw [this]; ring
     · rfl
-  have hu₁_right : ∀ y : ℝ, (j.1 : ℝ) ≤ y → u₁ y = (j.1 : ℝ) + (y - (j.1 : ℝ)) * (t : ℝ) := by
+  have hu₁_right : ∀ y : ℝ, (j.val : ℝ) ≤ y → u₁ y = (j.val : ℝ) + (y - (j.val : ℝ)) * (t : ℝ) := by
     intro y hy
-    have hj2_real : (2 : ℝ) ≤ (j.1 : ℝ) := by exact_mod_cast hj1
+    have hj2_real : (2 : ℝ) ≤ (j.val : ℝ) := by exact_mod_cast hj1
     have hnot1 : ¬ (y ≤ 1) := by linarith
     dsimp [u₁]
     simp only [hnot1, ↓reduceIte]
     split_ifs with h2
-    · have : y = (j.1 : ℝ) := le_antisymm h2 hy
+    · have : y = (j.val : ℝ) := le_antisymm h2 hy
       rw [this]; ring
     · rfl
-  have hu₂_left : ∀ y : ℝ, y ≤ 1 → u₂ y = (j.1 : ℝ) + (1 - y) * (t : ℝ) + y := by
+  have hu₂_left : ∀ y : ℝ, y ≤ 1 → u₂ y = (j.val : ℝ) + (1 - y) * (t : ℝ) + y := by
     intro y hy; dsimp [u₂]; split_ifs; rfl
-  have hu₂_mid : ∀ y : ℝ, 1 ≤ y → y ≤ ((n - j.1 : ℕ) : ℝ) → u₂ y = (j.1 : ℝ) + y := by
+  have hu₂_mid : ∀ y : ℝ, 1 ≤ y → y ≤ ((n - j.val : ℕ) : ℝ) → u₂ y = (j.val : ℝ) + y := by
     intro y hy1 hyn; dsimp [u₂]; split_ifs with h1
     · have : y = 1 := le_antisymm h1 hy1
       rw [this]; ring
     · rfl
-  have hu₂_right : ∀ y : ℝ, ((n - j.1 : ℕ) : ℝ) ≤ y →
-      u₂ y = (n : ℝ) + (y - ((n - j.1 : ℕ) : ℝ)) * (s : ℝ) := by
+  have hu₂_right : ∀ y : ℝ, ((n - j.val : ℕ) : ℝ) ≤ y →
+      u₂ y = (n : ℝ) + (y - ((n - j.val : ℕ) : ℝ)) * (s : ℝ) := by
     intro y hy
-    have h2 : (2 : ℝ) ≤ ((n - j.1 : ℕ) : ℝ) := by exact_mod_cast (by omega : 2 ≤ n - j.1)
+    have h2 : (2 : ℝ) ≤ ((n - j.val : ℕ) : ℝ) := by exact_mod_cast (by omega : 2 ≤ n - j.val)
     have hnot1 : ¬ (y ≤ 1) := by linarith
-    have hsum : (j.1 : ℝ) + ((n - j.1 : ℕ) : ℝ) = (n : ℝ) := by
-      exact_mod_cast Nat.add_sub_of_le (by omega : j.1 ≤ n)
+    have hsum : (j.val : ℝ) + ((n - j.val : ℕ) : ℝ) = (n : ℝ) := by
+      exact_mod_cast Nat.add_sub_of_le (by omega : j.val ≤ n)
     dsimp [u₂]
     simp only [hnot1, ↓reduceIte]
     split_ifs with h_le
-    · have : y = ((n - j.1 : ℕ) : ℝ) := le_antisymm h_le hy
+    · have : y = ((n - j.val : ℕ) : ℝ) := le_antisymm h_le hy
       rw [this]; linarith
     · rfl
   have hf_u₁ := chainReal_split_first hn γ hmatch j s t hu₁_left hu₁_mid hu₁_right
@@ -1128,7 +1133,7 @@ private theorem good_chain_rotate
     {φ : C(Circle, S)} {U : S → Set S} {n : ℕ} (hn : 0 < n) :
     ∀ (k : ℕ) {γ hmatch z}, GoodChain φ U n hn γ hmatch z →
       GoodChain φ U n hn (rotateChain hn k γ) (rotateChain_match hn k γ hmatch)
-        (fun i => z ⟨(i.1 + k) % n, Nat.mod_lt _ hn⟩) := by
+        (fun i => z ⟨(i.val + k) % n, Nat.mod_lt _ hn⟩) := by
   intro k γ hmatch z ⟨hφ_sub, hU_sub, hnot_null⟩
   refine ⟨fun i => hφ_sub _, fun i => hU_sub _, fun hnull => hnot_null ?_⟩
   exact closedCurveIsNullHomotopicIn_of_homotopic
@@ -1140,13 +1145,14 @@ private theorem minimal_good_chain_not_constant
     ∀ {γ hmatch z}, GoodChain φ U n hn γ hmatch z →
       ∀ i : Fin n, ¬ (∀ t : unitInterval, γ i t = γ i 0) := by
   intro γ hmatch z hgood i hconst
-  have hrot := good_chain_rotate hn (i.1 + 1) hgood
-  let γ_r := rotateChain hn (i.1 + 1) γ
-  let hmatch_r := rotateChain_match hn (i.1 + 1) γ hmatch
-  let z_r : Fin n → S := fun j => z ⟨(j.1 + (i.1 + 1)) % n, Nat.mod_lt _ hn⟩
-  have hlast_eq : (⟨(n - 1 + (i.1 + 1)) % n, Nat.mod_lt _ hn⟩ : Fin n) = i := by
+  have hrot := good_chain_rotate hn (i.val + 1) hgood
+  let γ_r := rotateChain hn (i.val + 1) γ
+  let hmatch_r := rotateChain_match hn (i.val + 1) γ hmatch
+  let z_r : Fin n → S := fun j => z ⟨(j.val + (i.val + 1)) % n, Nat.mod_lt _ hn⟩
+  have hlast_eq : (⟨(n - 1 + (i.val + 1)) % n, Nat.mod_lt _ hn⟩ : Fin n) = i := by
     ext
-    simp only [show n - 1 + (i.1 + 1) = i.1 + n by omega, Nat.add_mod_right, Nat.mod_eq_of_lt i.2]
+    simp only [show n - 1 + (i.val + 1) = i.val + n by omega, Nat.add_mod_right,
+        Nat.mod_eq_of_lt i.isLt]
   have hconst_r : ∀ t : unitInterval, γ_r ⟨n - 1, by omega⟩ t = γ_r ⟨0, hn⟩ 0 := by
     intro t
     have h1 : γ_r ⟨n - 1, by omega⟩ t = γ i t := by
@@ -1162,8 +1168,9 @@ private theorem minimal_good_chain_not_constant
   have hhom_drop := concatLoop_drop_last_const (by omega : 2 ≤ n) γ_r hmatch_r hconst_r
   have hn' : 0 < n - 1 := by omega
   refine hn_min (n - 1) (by omega) ⟨hn', dropLastChain γ_r,
-    dropLastChain_match (by omega) γ_r hmatch_r hconst_r, fun j => z_r ⟨j.1, by omega⟩,
-    fun j => hrot.1 ⟨j.1, by omega⟩, fun j => hrot.2.1 ⟨j.1, by omega⟩, fun hnull => hrot.2.2 ?_⟩
+    dropLastChain_match (by omega) γ_r hmatch_r hconst_r, fun j => z_r ⟨j.val, by omega⟩,
+    fun j => hrot.1 ⟨j.val, by omega⟩, fun j => hrot.2.1 ⟨j.val,
+        by omega⟩, fun hnull => hrot.2.2 ?_⟩
   exact closedCurveIsNullHomotopicIn_of_homotopic hhom_drop hnull
 
 private theorem good_chain_endpoints_ne {φ : C(Circle, S)}
@@ -1223,7 +1230,7 @@ private theorem good_chain_endpoints_ne {φ : C(Circle, S)}
         intro hnext
         have := congrArg Fin.val hnext
         dsimp [finNext] at this
-        by_cases hlast : i.1 + 1 = n
+        by_cases hlast : i.val + 1 = n
         · rw [hlast, Nat.mod_self] at this; omega
         · rw [Nat.mod_eq_of_lt (by omega)] at this; omega
       by_cases hm : m = i
@@ -1257,38 +1264,38 @@ private theorem minimal_good_chain_nonadjacent_disjoint
       ∀ (i j : Fin n), j ≠ i → j ≠ finNext hn i → i ≠ finNext hn j →
         ∀ s t : unitInterval, γ i s ≠ γ j t := by
   intro γ hmatch z hgood i j hji hj_next hi_next s t heq
-  have hrot := good_chain_rotate hn i.1 hgood
-  let γ_r := rotateChain hn i.1 γ
-  let hmatch_r := rotateChain_match hn i.1 γ hmatch
-  let z_r : Fin n → S := fun k => z ⟨(k.1 + i.1) % n, Nat.mod_lt _ hn⟩
-  let d : ℕ := (j.1 + n - i.1) % n
+  have hrot := good_chain_rotate hn i.val hgood
+  let γ_r := rotateChain hn i.val γ
+  let hmatch_r := rotateChain_match hn i.val γ hmatch
+  let z_r : Fin n → S := fun k => z ⟨(k.val + i.val) % n, Nat.mod_lt _ hn⟩
+  let d : ℕ := (j.val + n - i.val) % n
   have hd_lt : d < n := Nat.mod_lt _ hn
   let j' : Fin n := ⟨d, hd_lt⟩
-  have hj'_val : (d + i.1) % n = j.1 := by
+  have hj'_val : (d + i.val) % n = j.val := by
     dsimp [d]
-    rw [Nat.mod_add_mod, show j.1 + n - i.1 + i.1 = j.1 + n by omega,
-      Nat.add_mod_right, Nat.mod_eq_of_lt j.2]
+    rw [Nat.mod_add_mod, show j.val + n - i.val + i.val = j.val + n by omega,
+      Nat.add_mod_right, Nat.mod_eq_of_lt j.isLt]
   have hd_ge2 : 2 ≤ d := by
     by_contra hlt2
     have h01 : d = 0 ∨ d = 1 := by omega
     rcases h01 with hd0 | hd1
-    · rw [hd0, zero_add, Nat.mod_eq_of_lt i.2] at hj'_val
+    · rw [hd0, zero_add, Nat.mod_eq_of_lt i.isLt] at hj'_val
       exact hji (Fin.ext hj'_val.symm)
-    · rw [hd1, add_comm 1 i.1] at hj'_val
+    · rw [hd1, add_comm 1 i.val] at hj'_val
       exact hj_next (Fin.ext hj'_val.symm)
   have hd_le : d + 2 ≤ n := by
     by_contra hgt
     have hd_n1 : d = n - 1 := by omega
-    have h1 : (j.1 + 1) % n = i.1 := by
-      have h2 : (d + 1 + i.1) % n = (j.1 + 1) % n := by
-        rw [show d + 1 + i.1 = d + i.1 + 1 by omega, ← Nat.mod_add_mod, hj'_val]
-      rw [hd_n1, show n - 1 + 1 + i.1 = i.1 + n by omega, Nat.add_mod_right,
-        Nat.mod_eq_of_lt i.2] at h2
+    have h1 : (j.val + 1) % n = i.val := by
+      have h2 : (d + 1 + i.val) % n = (j.val + 1) % n := by
+        rw [show d + 1 + i.val = d + i.val + 1 by omega, ← Nat.mod_add_mod, hj'_val]
+      rw [hd_n1, show n - 1 + 1 + i.val = i.val + n by omega, Nat.add_mod_right,
+        Nat.mod_eq_of_lt i.isLt] at h2
       exact h2.symm
     exact hi_next (Fin.ext h1.symm)
   have heq_r : γ_r ⟨0, hn⟩ s = γ_r j' t := by
     dsimp [γ_r, rotateChain, j']
-    simp only [zero_add, Nat.mod_eq_of_lt i.2, hj'_val]
+    simp only [zero_add, Nat.mod_eq_of_lt i.isLt, hj'_val]
     exact heq
   -- Both sub-loops have `< n` pieces and satisfy `GoodChain` except for null-homotopy, so by
   -- `hn_min` they are null-homotopic!
@@ -1298,16 +1305,17 @@ private theorem minimal_good_chain_nonadjacent_disjoint
     by_contra hnot₁
     refine hn_min (d + 1) (by omega) ⟨by omega, splitChain₁ hn γ_r j' s t,
       splitChain₁_match hn γ_r hmatch_r j' hd_ge2 s t heq_r,
-      fun k => if k.1 = 0 then z_r ⟨0, hn⟩ else if hkj : k.1 < d then z_r ⟨k.1, by omega⟩ else z_r
+      fun k => if k.val = 0 then z_r ⟨0, hn⟩ else if hkj : k.val < d then z_r ⟨k.val,
+          by omega⟩ else z_r
         j',
       fun k => ?_, fun k => ?_, hnot₁⟩
     · dsimp [splitChain₁]; split_ifs with hk0 hkj
       · exact (range_subPathSeg_subset _ _ _).trans (hrot.1 ⟨0, hn⟩)
-      · exact hrot.1 ⟨k.1, by omega⟩
+      · exact hrot.1 ⟨k.val, by omega⟩
       · exact (range_subPathSeg_subset _ _ _).trans (hrot.1 j')
     · dsimp [splitChain₁]; split_ifs with hk0 hkj
       · exact (range_subPathSeg_subset _ _ _).trans (hrot.2.1 ⟨0, hn⟩)
-      · exact hrot.2.1 ⟨k.1, by omega⟩
+      · exact hrot.2.1 ⟨k.val, by omega⟩
       · exact (range_subPathSeg_subset _ _ _).trans (hrot.2.1 j')
   have hnull₂ : ClosedCurveIsNullHomotopicIn univ
       (concatLoop (by omega : 0 < n - d + 1) (splitChain₂ hn γ_r j' s t)
@@ -1315,16 +1323,17 @@ private theorem minimal_good_chain_nonadjacent_disjoint
     by_contra hnot₂
     refine hn_min (n - d + 1) (by omega) ⟨by omega, splitChain₂ hn γ_r j' s t,
       splitChain₂_match hn γ_r hmatch_r j' hd_le s t heq_r,
-      fun k => if k.1 = 0 then z_r j' else if hkn : k.1 < n - d then z_r ⟨d + k.1, by omega⟩ else
+      fun k => if k.val = 0 then z_r j' else if hkn : k.val < n - d then z_r ⟨d + k.val,
+          by omega⟩ else
         z_r ⟨0, hn⟩,
       fun k => ?_, fun k => ?_, hnot₂⟩
     · dsimp [splitChain₂, j']; split_ifs with hk0 hkn
       · exact (range_subPathSeg_subset _ _ _).trans (hrot.1 j')
-      · exact hrot.1 ⟨d + k.1, by omega⟩
+      · exact hrot.1 ⟨d + k.val, by omega⟩
       · exact (range_subPathSeg_subset _ _ _).trans (hrot.1 ⟨0, hn⟩)
     · dsimp [splitChain₂, j']; split_ifs with hk0 hkn
       · exact (range_subPathSeg_subset _ _ _).trans (hrot.2.1 j')
-      · exact hrot.2.1 ⟨d + k.1, by omega⟩
+      · exact hrot.2.1 ⟨d + k.val, by omega⟩
       · exact (range_subPathSeg_subset _ _ _).trans (hrot.2.1 ⟨0, hn⟩)
   exact hrot.2.2
     (nullHomotopic_of_split_nonadjacent hn γ_r hmatch_r j' hd_ge2 hd_le s t heq_r hnull₁ hnull₂)
@@ -1460,7 +1469,7 @@ private theorem exists_good_chain_with_disjoint_adjacent_pieces [T2Space S]
       ∃ (γ : Fin n → C(unitInterval, S)) (hmatch : ∀ i, γ i 1 = γ (finNext hn i) 0),
         GoodChain φ cover.small n hn γ hmatch z₀ ∧
         (∀ i : Fin n, Injective (γ i)) ∧
-        (∀ k : Fin n, k.1 < m → ∀ s t : unitInterval, γ k s = γ (finNext hn k) t → s = 1 ∧ t = 0)
+        (∀ k : Fin n, k.val < m → ∀ s t : unitInterval, γ k s = γ (finNext hn k) t → s = 1 ∧ t = 0)
           := by
   let W := cover.chart
   have hU_pair := cover.pair_subset_chart
@@ -1469,7 +1478,7 @@ private theorem exists_good_chain_with_disjoint_adjacent_pieces [T2Space S]
   induction m with
   | zero =>
     intro _
-    exact ⟨γ₁, hmatch₁, hγ₁_good, hγ₁_inj, fun k hk => absurd hk (Nat.not_lt_zero k.1)⟩
+    exact ⟨γ₁, hmatch₁, hγ₁_good, hγ₁_inj, fun k hk => absurd hk (Nat.not_lt_zero k.val)⟩
   | succ m ih =>
     intro hm_le
     obtain ⟨γ, hmatch, hgood, hinj, hadj⟩ := ih (by omega)
@@ -1512,7 +1521,7 @@ private theorem exists_good_chain_with_disjoint_adjacent_pieces [T2Space S]
       intro heq
       have := congrArg Fin.val heq
       dsimp [finNext] at this
-      by_cases hlast : i'.1 + 1 = n
+      by_cases hlast : i'.val + 1 = n
       · rw [hlast, Nat.mod_self] at this; omega
       · rw [Nat.mod_eq_of_lt (by omega)] at this; omega
     have hmatch' : ∀ k : Fin n, γ' k 1 = γ' (finNext hn k) 0 := by
@@ -1556,12 +1565,12 @@ private theorem exists_good_chain_with_disjoint_adjacent_pieces [T2Space S]
        fun k => (hγ'_sub k).trans (hgood.2.1 k),
        fun hnull => hgood.2.2 (closedCurveIsNullHomotopicIn_of_homotopic hhom hnull)⟩
     have hs₀_pos : (0 : ℝ) < (s₀ : ℝ) := by
-      refine lt_of_le_of_ne s₀.2.1 fun h0 => ?_
+      refine lt_of_le_of_ne s₀.property.1 fun h0 => ?_
       have hs₀_eq : s₀ = 0 := Subtype.ext h0.symm
       refine hGood_nonconst hgood' i (fun u => ?_)
       dsimp [γ', γ_i]; simp only [↓reduceIte, hs₀_eq, subPathSeg_self]
     have ht₀_lt1 : (t₀ : ℝ) < 1 := by
-      refine lt_of_le_of_ne t₀.2.2 fun h1 => ?_
+      refine lt_of_le_of_ne t₀.property.2 fun h1 => ?_
       have ht₀_eq : t₀ = 1 := Subtype.ext h1
       refine hGood_nonconst hgood' i' (fun u => ?_)
       dsimp [γ', γ_i']; simp only [hii', ↓reduceIte, ht₀_eq, subPathSeg_self]
@@ -1571,38 +1580,43 @@ private theorem exists_good_chain_with_disjoint_adjacent_pieces [T2Space S]
       · subst h2; exact injective_subPathSeg (hinj i') ht₀_lt1
       · exact hinj k
     refine ⟨γ', hmatch', hgood', hinj', fun k hk u v huv => ?_⟩
-    by_cases hk_eq_m : k.1 = m
+    by_cases hk_eq_m : k.val = m
     · have hki : k = i := Fin.ext hk_eq_m
       subst hki
       have huv_orig : γ' i u = γ' i' v := huv
       have hγ'i_u : γ' i u = γ i ⟨(1 - (u : ℝ)) * 0 + (u : ℝ) * (s₀ : ℝ),
-          by nlinarith [u.2.1, u.2.2, s₀.2.1], by nlinarith [u.2.1, u.2.2, s₀.2.2]⟩ := by
+          by nlinarith [u.property.1, u.property.2, s₀.property.1], by nlinarith [u.property.1,
+              u.property.2, s₀.property.2]⟩ := by
         dsimp [γ', γ_i]; simp only [↓reduceIte]; rfl
       have hγ'i'_v : γ' i' v = γ i' ⟨(1 - (v : ℝ)) * (t₀ : ℝ) + (v : ℝ) * 1,
-          by nlinarith [v.2.1, v.2.2, t₀.2.1], by nlinarith [v.2.1, v.2.2, t₀.2.2]⟩ := by
+          by nlinarith [v.property.1, v.property.2, t₀.property.1], by nlinarith [v.property.1,
+              v.property.2, t₀.property.2]⟩ := by
         dsimp [γ', γ_i']; simp only [hii', ↓reduceIte]; rfl
       rw [hγ'i_u, hγ'i'_v] at huv
       have hmem_Pre : (⟨(1 - (u : ℝ)) * 0 + (u : ℝ) * (s₀ : ℝ),
-          by nlinarith [u.2.1, u.2.2, s₀.2.1], by nlinarith [u.2.1, u.2.2, s₀.2.2]⟩ : unitInterval)
+          by nlinarith [u.property.1, u.property.2, s₀.property.1], by nlinarith [u.property.1,
+              u.property.2, s₀.property.2]⟩ : unitInterval)
             ∈ Pre :=
         ⟨_, huv.symm⟩
       have hle_s₀ : (s₀ : ℝ) ≤ (1 - (u : ℝ)) * 0 + (u : ℝ) * (s₀ : ℝ) := hs₀_le _ hmem_Pre
       have hu1 : u = 1 := by
         ext; change (u : ℝ) = 1
-        nlinarith [u.2.2]
+        nlinarith [u.property.2]
       rw [hu1, hmatch' i] at huv_orig
       exact ⟨hu1, hinj' i' huv_orig.symm⟩
-    · have hk_lt_m : k.1 < m := by omega
+    · have hk_lt_m : k.val < m := by omega
       have hki : k ≠ i := fun h => hk_eq_m (congrArg Fin.val h)
       have hnext_ne_i' : finNext hn k ≠ i' := fun h =>
         hki ((finPrev_finNext hn k).symm.trans (by rw [h]; exact finPrev_finNext hn i))
       let paramMap : Fin n → unitInterval → unitInterval := fun q u =>
         if q = i then
           ⟨(1 - (u : ℝ)) * 0 + (u : ℝ) * (s₀ : ℝ),
-            by nlinarith [u.2.1, u.2.2, s₀.2.1], by nlinarith [u.2.1, u.2.2, s₀.2.2]⟩
+            by nlinarith [u.property.1, u.property.2, s₀.property.1], by nlinarith [u.property.1,
+                u.property.2, s₀.property.2]⟩
         else if q = i' then
           ⟨(1 - (u : ℝ)) * (t₀ : ℝ) + (u : ℝ) * 1,
-            by nlinarith [u.2.1, u.2.2, t₀.2.1], by nlinarith [u.2.1, u.2.2, t₀.2.2]⟩
+            by nlinarith [u.property.1, u.property.2, t₀.property.1], by nlinarith [u.property.1,
+                u.property.2, t₀.property.2]⟩
         else u
       have hγ'_param : ∀ (q : Fin n) (u : unitInterval), γ' q u = γ q (paramMap q u) := by
         intro q u; dsimp [γ', γ_i, γ_i', paramMap]; split_ifs with h1 h2
@@ -1637,14 +1651,14 @@ private theorem oArc_of_good_chain [T2Space S]
     {hmatch : ∀ i, γ i 1 = γ (finNext hn i) 0}
     (hgood : GoodChain φ U n hn γ hmatch z₀)
     (hinj : ∀ i, Injective (γ i))
-    (hadj : ∀ k : Fin n, k.1 < n → ∀ s t : unitInterval,
+    (hadj : ∀ k : Fin n, k.val < n → ∀ s t : unitInterval,
       γ k s = γ (finNext hn k) t → s = 1 ∧ t = 0)
     (hnonadj : ∀ (i j : Fin n), j ≠ i → j ≠ finNext hn i → i ≠ finNext hn j →
       ∀ s t : unitInterval, γ i s ≠ γ j t) :
     ∃ F : Set S, IsOArc F ∧ F ⊆ range φ ∧ ¬ IsNullHomotopicOArc F := by
   let ψ : C(Circle, S) := concatLoop hn γ hmatch
   have hψ_rep : ∀ z : Circle, ∃ (i : Fin n) (t : unitInterval),
-      (t : ℝ) < 1 ∧ z = Circle.exp (2 * Real.pi * ((i.1 : ℝ) + (t : ℝ)) / (n : ℝ)) ∧
+      (t : ℝ) < 1 ∧ z = Circle.exp (2 * Real.pi * ((i.val : ℝ) + (t : ℝ)) / (n : ℝ)) ∧
       ψ z = γ i t := by
     intro z
     obtain ⟨u₀, rfl⟩ := exists_unitInterval_exp z
@@ -1652,13 +1666,13 @@ private theorem oArc_of_good_chain [T2Space S]
     have hu_lt1 : (u : ℝ) < 1 := by
       dsimp [u]; split_ifs with h1
       · exact zero_lt_one
-      · exact lt_of_le_of_ne u₀.2.2 h1
+      · exact lt_of_le_of_ne u₀.property.2 h1
     have hu_exp : Circle.exp (2 * Real.pi * (u₀ : ℝ)) = Circle.exp (2 * Real.pi * (u : ℝ)) := by
       dsimp [u]; split_ifs with h1
       · rw [h1, mul_one, Set.Icc.coe_zero, mul_zero, Circle.exp_two_pi, Circle.exp_zero]
       · rfl
     let y : ℝ := (u : ℝ) * (n : ℝ)
-    have hy0 : 0 ≤ y := mul_nonneg u.2.1 (by positivity)
+    have hy0 : 0 ≤ y := mul_nonneg u.property.1 (by positivity)
     have hn_pos : (0 : ℝ) < (n : ℝ) := by exact_mod_cast hn
     have hy_lt : y < (n : ℝ) := by simpa [y] using mul_lt_of_lt_one_left hn_pos hu_lt1
     have hfl_nn : 0 ≤ ⌊y⌋ := Int.floor_nonneg.mpr hy0
@@ -1666,12 +1680,12 @@ private theorem oArc_of_good_chain [T2Space S]
     let i : Fin n := ⟨⌊y⌋.toNat, by omega⟩
     let t : unitInterval := unitFract y
     have ht_lt1 : (t : ℝ) < 1 := Int.fract_lt_one y
-    have hi_eq : (i.1 : ℝ) + (t : ℝ) = y := by
-      have hfl_eq : (i.1 : ℤ) = ⌊y⌋ := Int.toNat_of_nonneg hfl_nn
-      change ((i.1 : ℤ) : ℝ) + Int.fract y = y
+    have hi_eq : (i.val : ℝ) + (t : ℝ) = y := by
+      have hfl_eq : (i.val : ℤ) = ⌊y⌋ := Int.toNat_of_nonneg hfl_nn
+      change ((i.val : ℤ) : ℝ) + Int.fract y = y
       rw [hfl_eq, Int.floor_add_fract]
     have hz_eq : Circle.exp (2 * Real.pi * (u₀ : ℝ)) =
-        Circle.exp (2 * Real.pi * ((i.1 : ℝ) + (t : ℝ)) / (n : ℝ)) := by
+        Circle.exp (2 * Real.pi * ((i.val : ℝ) + (t : ℝ)) / (n : ℝ)) := by
       have hdiv : 2 * Real.pi * y / (n : ℝ) = 2 * Real.pi * (u : ℝ) := by
         dsimp [y]
         rw [← mul_assoc, mul_div_cancel_right₀ _ (ne_of_gt hn_pos)]
@@ -1689,11 +1703,11 @@ private theorem oArc_of_good_chain [T2Space S]
       rw [hinj _ heq]
     · by_cases hnext1 : i₂ = finNext hn i₁
       · subst hnext1
-        obtain ⟨ht₁_1, _⟩ := hadj i₁ i₁.2 t₁ t₂ heq
+        obtain ⟨ht₁_1, _⟩ := hadj i₁ i₁.isLt t₁ t₂ heq
         exact absurd (congrArg Subtype.val ht₁_1) (ne_of_lt ht₁_lt)
       · by_cases hnext2 : i₁ = finNext hn i₂
         · subst hnext2
-          obtain ⟨ht₂_1, _⟩ := hadj i₂ i₂.2 t₂ t₁ heq.symm
+          obtain ⟨ht₂_1, _⟩ := hadj i₂ i₂.isLt t₂ t₁ heq.symm
           exact absurd (congrArg Subtype.val ht₂_1) (ne_of_lt ht₂_lt)
         · exact absurd heq (hnonadj i₁ i₂ hi12 hnext1 hnext2 t₁ t₂)
   have hψ_emb : IsEmbedding ψ := (ψ.continuous.isClosedEmbedding hψ_inj).isEmbedding
@@ -1747,7 +1761,7 @@ theorem nonNullHomotopicOArc_in_curve (hS : IsSurface S) (φ : C(Circle, S))
         U (z₀ ⟨0, hn⟩) ∪ U (z₀ ⟨n - 1, Nat.sub_lt hn zero_lt_one⟩) := by
       rw [range_concatLoop]
       refine iUnion_subset fun i y hy => ?_
-      have hi : i.1 = 0 ∨ i.1 = n - 1 := by omega
+      have hi : i.val = 0 ∨ i.val = n - 1 := by omega
       rcases hi with h0 | hn1
       · left
         have heq : i = ⟨0, hn⟩ := Fin.ext h0

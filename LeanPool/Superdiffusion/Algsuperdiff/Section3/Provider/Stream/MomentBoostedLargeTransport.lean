@@ -375,7 +375,7 @@ private theorem isBigOWith_gammaSigma_centeredDescendantAverage_momentBoosted
         Book.Ch04.iIndepFun_descendantsAtScaleScaleColorClass_of_restrictionUnitRangeDependentLaw
         (Q := originCube d j) (k := 0) (c := c) (P := P)
         (partitionStreamIncrementLaw_unitRangeDependent M n m)
-        (fun R => hlocal R.1 (Finset.mem_filter.mp R.2).1))
+        (fun R => hlocal R.val (Finset.mem_filter.mp R.property).1))
     hmeas hint hsq hsigma hsigma_one htail hmean hsecond
   let N : ℝ := S.card
   have hN : 0 < N := by

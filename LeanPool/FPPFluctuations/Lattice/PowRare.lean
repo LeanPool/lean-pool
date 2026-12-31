@@ -236,9 +236,9 @@ private theorem pow_rare_rate_le {b : ℝ} {r : ℕ} (hb : 0 ≤ b) (hlog : 1 �
   div_le_self (Nat.cast_nonneg _) (Real.one_le_rpow hlog hb)
 
 open scoped Classical in
-/-- The rare-contact localization parameters are uniform in the curvature and contact bounds. -/
-theorem powRare_contact_uniform_of_inputs
-    (h_cor_lintegral_erase_le : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+/-- The statement assumed as `h_cor_lintegral_erase_le` in `powRare_contact_uniform_of_inputs`. -/
+private abbrev CorLintegralEraseLeInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
         (_hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1))
           [IsProbabilityMeasure P]
@@ -263,12 +263,12 @@ theorem powRare_contact_uniform_of_inputs
                   P {ω | corContact k N S T G H f h c ω p ∧
                     corRegularAbove μ k N ε C₀ K₀ ω p (2 * r) ∧ ω ∈ A p}) ≤
                   ENNReal.ofReal C * δ *
-                    ((r : ℝ≥0∞) ^ 3 + corContactMass P k N S T G H f (C * r)))
-    (F : Measure ℝ≥0) [IsProbabilityMeasure F]
-    (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1))
-    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
-    (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
+                    ((r : ℝ≥0∞) ^ 3 + corContactMass P k N S T G H f (C * r))
+
+open scoped Classical in
+/-- The conclusion of `powRare_contact_uniform_of_inputs`. -/
+private abbrev PowRareContactUniformOfInputsConclusion (P : Measure (Config 1))
+    (μ : PtNorm 1) : Prop :=
     ∃ (K : ℕ) (A : ℝ), 2 ≤ K ∧ 0 < A ∧
     ∀ κ a : ℝ, 0 < κ → 0 < a →
       (∃ C : ℝ, 0 < C ∧ ∀ n : ℕ, 2 ≤ n →
@@ -289,7 +289,106 @@ theorem powRare_contact_uniform_of_inputs
           if C * l < powMoveCharge n m x ω ∧
             (powCompetition n I₁ I₂ g₁ g₂ f).IsContact ω lag (powMoveCharge n m x ω) x then
             ENNReal.ofReal (powMoveCharge n m x ω) else 0 ∂P) ≤
-          ENNReal.ofReal (C * Real.exp (-(c * l / (Real.log l) ^ (4 * a / 10))))) := by
+          ENNReal.ofReal (C * Real.exp (-(c * l / (Real.log l) ^ (4 * a / 10)))))
+
+open scoped Classical in
+private theorem powRare_contact_uniform_of_inputs_core_hbadprob (P : Measure (Config (1 : ℕ)))
+    (μ : PtNorm (1 : ℕ)) (K Rf : ℕ) (A df Df δ₀ : ℝ) (hdf : (0 : ℝ) < df) (hDf : (0 : ℝ) < Df)
+    (hf : ∀ (r : ℕ), Rf ≤ r → ∀ (δ : ℝ), (↑r : ℝ) ^ (-1 / 10 : ℝ) ≤ δ → δ ≤ δ₀ → ∀ (n : ℕ), (2 :
+        ℕ) ≤ n → ∀ (x : Vertex (1 : ℕ)), MeasurableSet {ω : Config (1 : ℕ) | ¬PowLocalTest μ n x r
+        K A δ ω} ∧ (P : Set (Config (1 : ℕ)) → ℝ≥0∞) {ω : Config (1 : ℕ) | ¬PowLocalTest μ n x r K
+        A δ ω} ≤ ENNReal.ofReal (Df * Real.exp (-(df * δ ^ (4 : ℕ) * (↑r : ℝ))))) (a : ℝ)
+    (_ha : (0 : ℝ) < a) (ε Dc dc Bc : ℝ) (Kc Rc : ℕ) (hDc : (0 : ℝ) < Dc) (_hdc : (0 : ℝ) < dc)
+    (hc : ∀ (k N : ℤ), |k| ≤ (1 : ℤ) → (2 : ℤ) ≤ N → ∀ (p : Vertex (1 : ℕ)), corInStrip k (0 : ℤ)
+        N p → ∀ (r : ℕ), Rc ≤ r → MeasurableSet {ω : Config (1 : ℕ) | corCoarse μ k N ε Bc Kc ω p
+        r} ∧ (P : Set (Config (1 : ℕ)) → ℝ≥0∞) {ω : Config (1 : ℕ) | ¬corCoarse μ k N ε Bc Kc ω p
+        r} ≤ ENNReal.ofReal (Dc * Real.exp (-(dc * (↑r : ℝ))))) (L Dw dw : ℝ) (_hL : (1 : ℝ) ≤ L)
+    (hDw : (0 : ℝ) < Dw) (_hdw : (0 : ℝ) < dw)
+    (hw : ∀ (n m : ℕ) (x : Vertex (1 : ℕ)) (r : ℝ), L * ((↑m : ℝ) + (1 : ℝ)) ≤ r → (P : Set
+        (Config (1 : ℕ)) → ℝ≥0∞) {ω : Config (1 : ℕ) | r / (2 : ℝ) < powMoveCharge n m x ω} ≤
+        ENNReal.ofReal (Dw * Real.exp (-(dw * r)))) (Re : ℕ) :
+    let b : ℝ := (4 : ℝ) * a / (10 : ℝ)
+    ∀ (_hb : (0 : ℝ) < b) (C₀ : ℝ) (_hC₀ : (0 : ℝ) < C₀),
+    let L₀ : ℝ := (2 : ℝ) * L * (C₀ + (1 : ℝ)) + C₀ + (4 : ℝ)
+    let M : ℝ := (2 : ℝ) * L₀
+    ∀ (_hL₀ : (1 : ℝ) ≤ L₀) (_hMpos : (0 : ℝ) < M),
+    let d : ℝ := min (df / ((2 : ℝ) * M)) (min dc (dw / (2 : ℝ)))
+    ∀ (_hd : (0 : ℝ) < d),
+    let D : ℝ := (18 : ℝ) * Df + Dc + Dw
+    ∀ (Rδ : ℝ)
+      (_hRδ : ∀ (b : ℝ), Rδ ≤ b → b ^ (-1 / 10 : ℝ) ≤ Real.log b ^ (-a / (10 : ℝ)) ∧ Real.log b ^
+          (-a / (10 : ℝ)) ≤ δ₀) (Rp : ℝ)
+      (_hRp : ∀ (b_1 : ℝ), Rp ≤ b_1 → b_1 ^ (1 : ℝ) ≤ Real.exp (df / ((2 : ℝ) * M) * powRareRate b
+          b_1)) (Rl : ℝ) (_hRl : ∀ (b : ℝ), Rl ≤ b → (1 : ℝ) ≤ Real.log b) (Rb : ℕ) (Rs : ℝ),
+    let Rn : ℕ := max (max Rf Rc) (max Re Rb)
+    let l₀ : ℝ := max (2 : ℝ) (max (↑Rn : ℝ) (max Rδ (max Rp (max Rl Rs))))
+    ∀ (n : ℕ) (_hn : (2 : ℕ) ≤ n) (l : ℝ) (_hl : l₀ ≤ l) (_hN : (2 : ℤ) ≤ (↑n : ℤ))
+      (_hl₂ : (2 : ℝ) ≤ l) (_hlpos : (0 : ℝ) < l)
+      (_hl' : max (↑Rn : ℝ) (max Rδ (max Rp (max Rl Rs))) ≤ l) (_hRn : (↑Rn : ℝ) ≤ l)
+      (_hRδl : Rδ ≤ l) (_hRpl : Rp ≤ l) (_hRlRs : max Rl Rs ≤ l) (J : ℕ)
+      (_hbase : L₀ * l ≤ (↑((2 : ℕ) ^ J) : ℝ)),
+    let r : ℕ → ℕ := fun (i : ℕ) ↦ (2 : ℕ) ^ (J + i)
+    ∀ (_hrbase : ∀ (i : ℕ), (↑((2 : ℕ) ^ J) : ℝ) ≤ (↑(r i) : ℝ))
+      (_hrL : ∀ (i : ℕ), L₀ * l ≤ (↑(r i) : ℝ)) (_hrl : ∀ (i : ℕ), l ≤ (↑(r i) : ℝ))
+      (_hnr : ∀ (i : ℕ), Rn ≤ r i)
+      (_hsupport : ∀ (m i : ℕ), (↑m : ℝ) ≤ C₀ * l → L * ((↑m : ℝ) + (1 : ℝ)) ≤ (↑(r i) : ℝ) / (2 :
+          ℝ) ∧ m + (4 : ℕ) ≤ r i) (_hrate : ∀ (i : ℕ), powRareRate b (↑(r i) : ℝ) ≤ (↑(r i) : ℝ)),
+    let Fine : ℕ → Vertex (1 : ℕ) → Set (Config (1 : ℕ)) := fun (i : ℕ) ↦ powRareFineEvent μ n K
+        (r i) A a l M
+    let Bad : ℕ → ℕ → Vertex (1 : ℕ) → Set (Config (1 : ℕ)) := fun (m i : ℕ) (x : Vertex (1 : ℕ))
+        ↦ Fine i x ∪ {ω : Config (1 : ℕ) | corInStrip (0 : ℤ) (0 : ℤ) (↑n : ℤ) x ∧ ¬corCoarse μ (0
+        : ℤ) (↑n : ℤ) ε Bc Kc ω x (r i)} ∪ {ω : Config (1 : ℕ) | (↑(r i) : ℝ) / (4 : ℝ) <
+        powMoveCharge n m x ω}
+    ∀
+      (_hrescale : ∀ (i : ℕ) {e : ℝ}, d ≤ e → Real.exp (-(e * (↑(r i) : ℝ))) ≤ Real.exp (-(d *
+          powRareRate b (↑(r i) : ℝ)))) (m : ℕ) (_hm : (↑m : ℝ) ≤ C₀ * l) (i : ℕ)
+      (x : Vertex (1 : ℕ)),
+    (P : Set (Config (1 : ℕ)) → ℝ≥0∞) (Bad m i x) ≤ ENNReal.ofReal (D * Real.exp (-(d *
+        powRareRate b (↑(r i) : ℝ)))) := by
+  intro b hb C₀ hC₀ L₀ M hL₀ hMpos d hd D Rδ hRδ Rp hRp Rl hRl Rb Rs Rn l₀ n hn l hl hN hl₂ hlpos
+    hl' hRn hRδl hRpl hRlRs J hbase r hrbase hrL hrl hnr hsupport hrate Fine Bad hrescale m hm i x
+  have hpoly : (r i : ℝ) ≤ Real.exp (df / (2 * M) * powRareRate b (r i)) := by
+    simpa only [Real.rpow_one] using hRp (r i) (hRpl.trans (hrl i))
+  have hfine := powRareFineEvent_measure (P := P) (μ := μ) (n := n) (K := K) (A := A) (a := a)
+    hl₂ (hrl i) hMpos hb.le hdf hDf hpoly (fun s hs y => by
+      have hδ := hRδ s (hRδl.trans hs)
+      have hRf : Rf ≤ s := by
+        exact_mod_cast ((show (Rf : ℝ) ≤ (Rn : ℝ) by
+          exact_mod_cast ((le_max_left Rf Rc).trans (le_max_left _ _))).trans (hRn.trans hs))
+      have hh := (hf s hRf (powDelta a s) hδ.1 hδ.2 n hn y).2
+      rw [show df * powDelta a s ^ 4 * (s : ℝ) = df * powRareRate b s by
+        rw [mul_assoc, powDelta, powRare_delta_four (show 1 < (s : ℝ) by linarith)]] at hh
+      simpa only [mul_assoc] using hh) x
+  have hcoarse : P {ω | corInStrip 0 0 n x ∧ ¬corCoarse μ 0 n ε Bc Kc ω x (r i)} ≤
+      ENNReal.ofReal (Dc * Real.exp (-(d * powRareRate b (r i)))) := by
+    by_cases hx : corInStrip 0 0 n x
+    · simp only [hx, true_and]
+      exact ((hc 0 n (by norm_num) hN x hx (r i)
+        (((le_max_right Rf Rc).trans (le_max_left _ _)).trans (hnr i))).2).trans
+        (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_left
+          (hrescale i ((min_le_right _ _).trans (min_le_left _ _))) hDc.le))
+    · simp [hx]
+  have hweight : P {ω | (r i : ℝ) / 4 < powMoveCharge n m x ω} ≤
+      ENNReal.ofReal (Dw * Real.exp (-(d * powRareRate b (r i)))) := by
+    have hh := hw n m x ((r i : ℝ) / 2) (hsupport m i hm).1
+    rw [show (r i : ℝ) / 2 / 2 = (r i : ℝ) / 4 by ring,
+      show dw * ((r i : ℝ) / 2) = dw / 2 * (r i : ℝ) by ring] at hh
+    exact hh.trans (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_left
+      (hrescale i ((min_le_right _ _).trans (min_le_right _ _))) hDw.le))
+  exact pow_rare_union_tail P hDf.le hDc.le hDw.le
+    (powRareRate_nonneg _ (by have := hrl i; linarith)) (min_le_left _ _) hfine hcoarse hweight
+
+open scoped Classical in
+/-- The proof of `powRare_contact_uniform_of_inputs`, stated with names for its long hypotheses
+and its conclusion. -/
+private theorem powRare_contact_uniform_of_inputs_core
+    (h_cor_lintegral_erase_le : CorLintegralEraseLeInput) (F : Measure ℝ≥0)
+    [IsProbabilityMeasure F]
+    (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1))
+    [IsProbabilityMeasure P] (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
+    PowRareContactUniformOfInputsConclusion P μ := by
+  unfold PowRareContactUniformOfInputsConclusion
   obtain ⟨K, Rf, A, df, Df, δ₀, hK, _, hA, hdf, hDf, hδ₀, _, hf, _⟩ :=
     pow_measure_localTest_fail_of_exp F hexp ⟨hexp, hzero⟩ P hP μ hμ
   refine ⟨K, A, hK, hA, ?_⟩
@@ -401,36 +500,10 @@ theorem powRare_contact_uniform_of_inputs
       (powRareRate_nonneg _ (by have := hrl i; linarith)) (by linarith))
   have hbadprob (m : ℕ) (hm : (m : ℝ) ≤ C₀ * l) (i : ℕ) (x : Vertex 1) :
       P (Bad m i x) ≤ ENNReal.ofReal (D * Real.exp (-(d * powRareRate b (r i)))) := by
-    have hpoly : (r i : ℝ) ≤ Real.exp (df / (2 * M) * powRareRate b (r i)) := by
-      simpa only [Real.rpow_one] using hRp (r i) (hRpl.trans (hrl i))
-    have hfine := powRareFineEvent_measure (P := P) (μ := μ) (n := n) (K := K) (A := A) (a := a)
-      hl₂ (hrl i) hMpos hb.le hdf hDf hpoly (fun s hs y => by
-        have hδ := hRδ s (hRδl.trans hs)
-        have hRf : Rf ≤ s := by
-          exact_mod_cast ((show (Rf : ℝ) ≤ (Rn : ℝ) by
-            exact_mod_cast ((le_max_left Rf Rc).trans (le_max_left _ _))).trans (hRn.trans hs))
-        have hh := (hf s hRf (powDelta a s) hδ.1 hδ.2 n hn y).2
-        rw [show df * powDelta a s ^ 4 * (s : ℝ) = df * powRareRate b s by
-          rw [mul_assoc, powDelta, powRare_delta_four (show 1 < (s : ℝ) by linarith)]] at hh
-        simpa only [mul_assoc] using hh) x
-    have hcoarse : P {ω | corInStrip 0 0 n x ∧ ¬corCoarse μ 0 n ε Bc Kc ω x (r i)} ≤
-        ENNReal.ofReal (Dc * Real.exp (-(d * powRareRate b (r i)))) := by
-      by_cases hx : corInStrip 0 0 n x
-      · simp only [hx, true_and]
-        exact ((hc 0 n (by norm_num) hN x hx (r i)
-          (((le_max_right Rf Rc).trans (le_max_left _ _)).trans (hnr i))).2).trans
-          (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_left
-            (hrescale i ((min_le_right _ _).trans (min_le_left _ _))) hDc.le))
-      · simp [hx]
-    have hweight : P {ω | (r i : ℝ) / 4 < powMoveCharge n m x ω} ≤
-        ENNReal.ofReal (Dw * Real.exp (-(d * powRareRate b (r i)))) := by
-      have hh := hw n m x ((r i : ℝ) / 2) (hsupport m i hm).1
-      rw [show (r i : ℝ) / 2 / 2 = (r i : ℝ) / 4 by ring,
-        show dw * ((r i : ℝ) / 2) = dw / 2 * (r i : ℝ) by ring] at hh
-      exact hh.trans (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_left
-        (hrescale i ((min_le_right _ _).trans (min_le_right _ _))) hDw.le))
-    exact pow_rare_union_tail P hDf.le hDc.le hDw.le
-      (powRareRate_nonneg _ (by have := hrl i; linarith)) (min_le_left _ _) hfine hcoarse hweight
+    exact powRare_contact_uniform_of_inputs_core_hbadprob P μ K Rf A df Df δ₀ hdf hDf hf a ha ε Dc
+      dc Bc Kc Rc hDc hdc hc L Dw dw hL hDw hdw hw Re hb C₀ hC₀ hL₀ hMpos hd Rδ hRδ Rp hRp Rl hRl
+      Rb Rs n hn l hl hN hl₂ hlpos hl' hRn hRδl hRpl hRlRs J hbase hrbase hrL hrl hnr hsupport
+      hrate hrescale m hm i x
   have hm₀ (i : ℕ) : 1 ≤ B * (r i : ℝ) := by
     have hi : (1 : ℝ) ≤ r i := by have := hrl i; linarith
     nlinarith only [hB, hi, mul_nonneg (sub_nonneg.mpr hB) (sub_nonneg.mpr hi)]
@@ -488,6 +561,63 @@ theorem powRare_contact_uniform_of_inputs
       (Good m) (hgoodmeas m) ?_).trans (hseries m hm)
     filter_upwards [hfinite] with ω hw c x hweight hcont
     exact pow_rare_weight_scale μ hcut (hw x hcont.1) hweight hcont
+
+open scoped Classical in
+/-- The rare-contact localization parameters are uniform in the curvature and contact bounds. -/
+theorem powRare_contact_uniform_of_inputs
+    (h_cor_lintegral_erase_le : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+        (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+        (_hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1))
+          [IsProbabilityMeasure P]
+        (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ)
+        (κ : ℝ) (_hκ : 0 < κ),
+        ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∀ (ε C₀ : ℝ), 0 < ε → ε ≤ ε₀ → 0 < C₀ →
+          ∀ K₀ K : ℕ, 2 ≤ K₀ → 1 ≤ K →
+          ∃ (C : ℝ) (r₀ : ℕ), 1 ≤ C ∧ 1 ≤ r₀ ∧
+            ∀ (k N : ℤ), |k| ≤ 1 → 2 ≤ N →
+            ∀ (S T : Finset ℤ) (G H f : ℤ → ℝ),
+              corOrderedOffers S T G H (corVertical μ k - κ) →
+              (∀ x y : ℤ, |f x - f y| ≤ (corVertical μ k - κ) * |(x : ℝ) - y|) →
+              ∀ (j : ℕ) (h : ℝ), let r := 2 ^ j
+              r₀ ≤ r → 1 ≤ h → h ≤ r →
+              ∀ (A : Vertex 1 → Set (Config 1)) (δ : ℝ≥0∞),
+                (∀ p, MeasurableSet (A p)) →
+                (∀ p, ∀ ω ω' : Config 1,
+                  (∀ e ∈ corInternalEdges (corBox k p (K * r)), ω e = ω' e) →
+                  (ω ∈ A p ↔ ω' ∈ A p)) →
+                (∀ p, P (A p) ≤ δ) →
+                (∫⁻ c : ℝ, ∑' p : Vertex 1,
+                  P {ω | corContact k N S T G H f h c ω p ∧
+                    corRegularAbove μ k N ε C₀ K₀ ω p (2 * r) ∧ ω ∈ A p}) ≤
+                  ENNReal.ofReal C * δ *
+                    ((r : ℝ≥0∞) ^ 3 + corContactMass P k N S T G H f (C * r)))
+    (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1))
+    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
+    ∃ (K : ℕ) (A : ℝ), 2 ≤ K ∧ 0 < A ∧
+    ∀ κ a : ℝ, 0 < κ → 0 < a →
+      (∃ C : ℝ, 0 < C ∧ ∀ n : ℕ, 2 ≤ n →
+      ∀ (I₁ I₂ : Finset ℤ) (g₁ g₂ f : ℤ → ℝ),
+        PowOrderedOffers μ κ I₁ I₂ g₁ g₂ f →
+        ∀ h : ℝ, 1 ≤ h →
+          (powCompetition n I₁ I₂ g₁ g₂ f).contactMass P h ≤
+            ENNReal.ofReal (C * Real.exp (C * h / (Real.log (2 + h)) ^ (a)))) →
+    ∀ C₀ : ℝ, 0 < C₀ → ∃ l₀ c C : ℝ, 2 ≤ l₀ ∧ 0 < c ∧ 0 < C ∧
+      ∀ n : ℕ, 2 ≤ n → ∀ (I₁ I₂ : Finset ℤ) (g₁ g₂ f : ℤ → ℝ),
+      PowOrderedOffers μ κ I₁ I₂ g₁ g₂ f → ∀ l : ℝ, l₀ ≤ l →
+      (∫⁻ lag : ℝ, ∑' x : Vertex 1, P {ω |
+        (powCompetition n I₁ I₂ g₁ g₂ f).IsContact ω lag (C₀ * l) x ∧
+        ∃ y ∈ stripCompareBox x 1, ¬ PowRegularFrom μ n y K A a l ω}) ≤
+          ENNReal.ofReal (C * Real.exp (-(c * l / (Real.log l) ^ (4 * a / 10)))) ∧
+      (∀ m : ℕ, 1 ≤ m → m ≤ C₀ * l →
+        (∫⁻ lag : ℝ, ∫⁻ ω, ∑' x : Vertex 1,
+          if C * l < powMoveCharge n m x ω ∧
+            (powCompetition n I₁ I₂ g₁ g₂ f).IsContact ω lag (powMoveCharge n m x ω) x then
+            ENNReal.ofReal (powMoveCharge n m x ω) else 0 ∂P) ≤
+          ENNReal.ofReal (C * Real.exp (-(c * l / (Real.log l) ^ (4 * a / 10))))) :=
+  powRare_contact_uniform_of_inputs_core h_cor_lintegral_erase_le F hexp hzero P hP μ hμ
 
 open scoped Classical in
 /-- The rare-contact bounds conditional on the published corridor erasure estimate. -/

@@ -56,7 +56,7 @@ theorem machineRationalMatrixMulVectorEntryCode_mem_FP :
 @[simp] theorem machineRationalMatrixMulVectorEntryCode_encode {d : ℕ}
     (A : Matrix (Fin d) (Fin d) ℚ) (v : Fin d → ℚ) (i : Fin d) :
     machineRationalMatrixMulVectorEntryCode
-        (pair (List.replicate i.1 true)
+        (pair (List.replicate i.val true)
           (pair (rationalSquareMatrixRowsCode A)
             (rationalFiniteVectorCode v))) =
       rationalEntryBinaryCode (rationalMatrixMulVector A v i) := by
@@ -487,7 +487,7 @@ theorem machineRationalMatrixMulVectorStep_semantics {d : ℕ}
           (binaryListCode rationalEntryBinaryCode
             (rationalMatrixMulVectorPrefix A v k).reverse)).take
         (machineRationalMatrixMulVectorInputBound word).length) _ _ = _
-  rw [show finUnaryCode i = List.replicate i.1 true by rfl,
+  rw [show finUnaryCode i = List.replicate i.val true by rfl,
     machineRationalMatrixMulVectorEntryCode_encode]
   rw [List.take_of_length_le hcandPair, hreverse]
   rfl

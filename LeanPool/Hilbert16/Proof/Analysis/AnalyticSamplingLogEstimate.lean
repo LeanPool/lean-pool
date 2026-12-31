@@ -14,6 +14,8 @@ public import LeanPool.Hilbert16.Proof.Analysis.AnalyticCoordinatePartials
 public import LeanPool.Hilbert16.Proof.WeightCoordinate
 public import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
 
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+
 /-!
 # Logarithmic estimates for sampled analytic weights
 

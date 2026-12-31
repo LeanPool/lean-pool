@@ -65,7 +65,7 @@ theorem ginibreOriginalEndpointInitialMeasurePreserving {Ω : Type*} [Measurable
     {n : ℕ} (hn : 0 < n) (α : ℝ) (P : Measure Ω) [IsProbabilityMeasure P] [P.IsComplete]
     (B : (Fin n × Fin 2) → ℝ≥0 → Ω → ℝ) (hB : ∀ i, IsBrownianReal (B i) P) (T : ℝ≥0) :
     MeasurePreserving (fun x : C(Icc (0 : ℝ) (T : ℝ), Configuration n) => x ⟨0, ⟨le_rfl,
-        T.property⟩⟩)
+        T.val_nonneg⟩⟩)
       (ginibreOriginalEquilibriumPathLaw n α T P B) (ginibreMeasure n) :=
   ⟨(continuous_eval_const _).measurable, ginibreOriginalEquilibriumPathLaw_initial hn α P B hB T⟩
 
@@ -73,7 +73,7 @@ theorem ginibreOriginalEndpointTerminalMeasurePreserving {Ω : Type*} [Measurabl
     {n : ℕ} (hn : 0 < n) (α : ℝ≥0) (P : Measure Ω) [IsProbabilityMeasure P] [P.IsComplete]
     (B : (Fin n × Fin 2) → ℝ≥0 → Ω → ℝ) (hB : ∀ i, IsBrownianReal (B i) P)
     (hiB : iIndepFun (fun i ω t => B i t ω) P) (T : ℝ≥0) :
-    MeasurePreserving (fun x : C(Icc (0 : ℝ) (T : ℝ), Configuration n) => x ⟨T, ⟨T.property,
+    MeasurePreserving (fun x : C(Icc (0 : ℝ) (T : ℝ), Configuration n) => x ⟨T, ⟨T.val_nonneg,
         le_rfl⟩⟩)
       (ginibreOriginalEquilibriumPathLaw n α T P B) (ginibreMeasure n) :=
   ⟨(continuous_eval_const _).measurable, ginibreOriginalEquilibriumPathLaw_terminal hn α P B hB hiB
@@ -102,7 +102,7 @@ theorem ginibreOriginalStochasticL2Operator_pairing {Ω : Type*} [MeasurableSpac
     (B : (Fin n × Fin 2) → ℝ≥0 → Ω → ℝ) (hB : ∀ i, IsBrownianReal (B i) P)
     (hiB : iIndepFun (fun i ω t => B i t ω) P) (T : ℝ≥0) (f g : Lp ℝ 2 (ginibreMeasure n)) :
     inner ℝ f (ginibreOriginalStochasticL2Operator hn α P B hB hiB T g)=
-      ∫ x, f (x ⟨0, ⟨le_rfl, T.property⟩⟩)*g (x ⟨T, ⟨T.property, le_rfl⟩⟩)
+      ∫ x, f (x ⟨0, ⟨le_rfl, T.val_nonneg⟩⟩)*g (x ⟨T, ⟨T.val_nonneg, le_rfl⟩⟩)
         ∂ginibreOriginalEquilibriumPathLaw n α T P B :=
   stationaryEndpointL2Operator_pairing _ _ _ _ _ _ f g
 

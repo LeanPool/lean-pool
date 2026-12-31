@@ -59,7 +59,7 @@ private theorem pairLift_facetLoss_le_finsum (hX : PolytopeSet X)
   have : Finite (AntipodalPairs X 5) := Quotient.finite _
   refine single_le_finsum σ (Set.toFinite _) fun τ ↦ ?_
   induction τ using Quotient.inductionOn with
-  | h G => exact hl G.1 G.2
+  | h G => exact hl G.val G.property
 
 end Shore
 

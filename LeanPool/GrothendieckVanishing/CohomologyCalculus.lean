@@ -122,9 +122,9 @@ theorem sheafH1_cokernel_iso_of_subsingleton_middle_natural {X : TopCat.{u}}
     cokernel.map (S₁.g.hom.app (op ⊤)) (S₂.g.hom.app (op ⊤))
         (φ.τ₂.hom.app (op ⊤)) (φ.τ₃.hom.app (op ⊤))
         (by
-          change (S₁.g ≫ φ.τ₃).hom.app (op ⊤) =
-            (φ.τ₂ ≫ S₂.g).hom.app (op ⊤)
-          exact congrArg (fun α : S₁.X₂ ⟶ S₂.X₃ ↦ α.hom.app (op ⊤)) φ.comm₂₃.symm) ≫
+          change (φ.τ₂ ≫ S₂.g).hom.app (op ⊤) =
+            (S₁.g ≫ φ.τ₃).hom.app (op ⊤)
+          exact congrArg (fun α : S₁.X₂ ⟶ S₂.X₃ ↦ α.hom.app (op ⊤)) φ.comm₂₃) ≫
       (sheafH1CokernelIsoOfSubsingletonMiddle hS₂ h₂₂H).hom =
     (sheafH1CokernelIsoOfSubsingletonMiddle hS₁ h₁₂H).hom ≫
       (sheafCohomologyFunctor X 1).map φ.τ₁ := by

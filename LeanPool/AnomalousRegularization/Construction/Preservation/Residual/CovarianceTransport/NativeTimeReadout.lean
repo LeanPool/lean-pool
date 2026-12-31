@@ -141,7 +141,7 @@ theorem native_succReadout_strong_time
     {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerProductSpace ℝ (hr r)]
     [∀ r, CompleteSpace (hr r)]
     {S S' : Finset Comp} {K : ℕ} {a b : ℝ} (m : ℕ) (ε η : ℝ) (U dU : ∀ c : CompIn S', ℝ → TorusHk K
-      (hr c.1.root))
+      (hr c.val.root))
     (hU : ∀ c, CycleEvolution.StrongTimeRegularity a b (U c) (dU c)) (v : CompIn S) :
     CycleEvolution.StrongTimeRegularity a b
       (fun t => succReadout m ε η K (fun c => U c t) v)
@@ -154,21 +154,21 @@ theorem native_succReadout_strong_time
         (fun t => cast (congrArg (fun r => TorusHk K (hr r)) h) (du t)) := by
     subst r'
     exact hu
-  let term (u : ∀ c : CompIn S', ℝ → TorusHk K (hr c.1.root)) (c : CompIn S') (t : ℝ) :=
-    if he : compParent m c.1 = v.1 then ε ^ (η * (compWord m c.1).length) •
+  let term (u : ∀ c : CompIn S', ℝ → TorusHk K (hr c.val.root)) (c : CompIn S') (t : ℝ) :=
+    if he : compParent m c.val = v.val then ε ^ (η * (compWord m c.val).length) •
       cast (congrArg (fun r => TorusHk K (hr r))
-        ((compParent_root m c.1).symm.trans (congrArg Comp.root he))) (u c t) else 0
+        ((compParent_root m c.val).symm.trans (congrArg Comp.root he))) (u c t) else 0
   have hz : CycleEvolution.StrongTimeRegularity a b
-      (fun _ => (0 : TorusHk K (hr v.1.root))) (fun _ => 0) :=
+      (fun _ => (0 : TorusHk K (hr v.val.root))) (fun _ => 0) :=
     ⟨contDiffOn_const.absolutelyContinuousOnInterval,
       ae_of_all _ (fun t => hasDerivAt_const t _)⟩
   have hterm (c : CompIn S') :
       CycleEvolution.StrongTimeRegularity a b (term U c) (term dU c) := by
-    by_cases he : compParent m c.1 = v.1
+    by_cases he : compParent m c.val = v.val
     · simp only [term, dite_eq_left he]
-      exact (hcast ((compParent_root m c.1).symm.trans (congrArg Comp.root he))
+      exact (hcast ((compParent_root m c.val).symm.trans (congrArg Comp.root he))
         (U c) (dU c) (hU c)).map
-          ((ε ^ (η * (compWord m c.1).length)) • ContinuousLinearMap.id ℝ _)
+          ((ε ^ (η * (compWord m c.val).length)) • ContinuousLinearMap.id ℝ _)
     · simp only [term, dite_eq_right he]
       exact hz
   have hsum (s : Finset (CompIn S')) : CycleEvolution.StrongTimeRegularity a b
@@ -184,7 +184,7 @@ theorem native_succReadout_continuousOn
     {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerProductSpace ℝ (hr r)]
     [∀ r, CompleteSpace (hr r)]
     {S S' : Finset Comp} {K : ℕ} {A : Set ℝ} (m : ℕ) (ε η : ℝ) (U : ∀ c : CompIn S', ℝ → TorusHk K
-      (hr c.1.root))
+      (hr c.val.root))
     (hU : ∀ c, ContinuousOn (U c) A) (v : CompIn S) :
     ContinuousOn (fun t => succReadout m ε η K (fun c => U c t) v) A := by
   classical
@@ -196,10 +196,10 @@ theorem native_succReadout_continuousOn
   unfold succReadout
   apply continuousOn_finsetSum
   intro c _
-  by_cases he : compParent m c.1 = v.1
+  by_cases he : compParent m c.val = v.val
   · simp only [dite_eq_left he]
-    exact (hcast ((compParent_root m c.1).symm.trans (congrArg Comp.root he))
-      (U c) (hU c)).const_smul (ε ^ (η * (compWord m c.1).length) : ℝ)
+    exact (hcast ((compParent_root m c.val).symm.trans (congrArg Comp.root he))
+      (U c) (hU c)).const_smul (ε ^ (η * (compWord m c.val).length) : ℝ)
   · simp only [dite_eq_right he]
     exact continuousOn_const
 
@@ -262,8 +262,8 @@ theorem native_covPolyP_adj_contDiff (hH : ∀ i j, ContDiff ℝ 1 (fun t => Hc 
   rw [he]
   apply ContDiff.sum
   intro l _
-  exact contDiff_const.clm_comp ((native_covIter_adj_contDiff (E := E) Hc Mc hM hH l.1 R Kc K
-    (by have := Finset.mem_range.mp l.2; omega)).clm_comp contDiff_const)
+  exact contDiff_const.clm_comp ((native_covIter_adj_contDiff (E := E) Hc Mc hM hH l.val R Kc K
+    (by have := Finset.mem_range.mp l.property; omega)).clm_comp contDiff_const)
 
 end Operators
 
@@ -467,13 +467,13 @@ theorem ClassicalWindowBound.word
     ((Q.smooth t ht).of_le (Nat.cast_le.mpr (by omega))),
     fun t ht => orderedDerivative_periodic w (f t) (hfn t ht) (Q.periodic t ht), ?_, ?_⟩
   · have hm (x : Vec 2) : Measurable (fun t : Icc a b => f t x) :=
-      Q.measurable.comp ((measurable_subtype_coe.prodMk measurable_const).subtype_mk (h := fun t :
-        Icc a b => t.2))
+      Q.measurable.comp ((measurable_subtypeVal.prodMk measurable_const).subtype_mk (h := fun t :
+        Icc a b => t.property))
     have hj := Weighted.parameter_orderedDerivative_joint_measurable K n (by omega)
-      (fun t : Icc a b => f t) hm (fun t => Q.smooth t t.2) w
-    exact hj.comp (((measurable_fst.comp measurable_subtype_coe).subtype_mk (h := fun z =>
-      z.2)).prodMk
-      (measurable_snd.comp measurable_subtype_coe))
+      (fun t : Icc a b => f t) hm (fun t => Q.smooth t t.property) w
+    exact hj.comp (((measurable_fst.comp measurable_subtypeVal).subtype_mk (h := fun z =>
+      z.property)).prodMk
+      (measurable_snd.comp measurable_subtypeVal))
   · intro j hj β
     obtain ⟨B, hB, hb⟩ := Q.bound (n + j) (by omega) (Fin.append w β)
     refine ⟨B, hB, ?_⟩
@@ -505,8 +505,8 @@ theorem ClassicalWindowBound.measurable_zero_extension
     Measurable (fun t => if t ∈ Icc a b then f t x else 0) := by
   classical
   have hm : Measurable (fun t : Icc a b => f t x) :=
-    Q.measurable.comp ((measurable_subtype_coe.prodMk measurable_const).subtype_mk (h := fun t :
-      Icc a b => t.2))
+    Q.measurable.comp ((measurable_subtypeVal.prodMk measurable_const).subtype_mk (h := fun t :
+      Icc a b => t.property))
   exact hm.dite measurable_const measurableSet_Icc
 
 /-- A fixed bounded linear map preserves the actual spatial window budgets. -/
@@ -570,7 +570,8 @@ theorem ClassicalWindowBound.spatial_jet
     exact hR _
   refine ⟨fun t ht => (funext (he t ht)) ▸ (hQ.smooth t ht),
     fun t ht l x => by rw [← he t ht, ← he t ht]; exact hQ.periodic t ht l x, ?_, ?_⟩
-  · exact (funext (fun z : {z : ℝ × Vec 2 // z.1 ∈ Icc a b} => he z.1.1 z.2 z.1.2)) ▸ hQ.measurable
+  · exact (funext (fun z : {z : ℝ × Vec 2 // z.1 ∈ Icc a b} =>
+      he z.val.1 z.property z.val.2)) ▸ hQ.measurable
   · intro j hj w
     obtain ⟨B, hB, hb⟩ := hQ.bound j hj w
     refine ⟨B, hB, fun t ht x hx => ?_⟩
@@ -812,7 +813,7 @@ theorem native_pointwise_primitive_of_cell_tests {a b : ℝ} (hab : a ≤ b)
     (hdf : ∀ t ∈ Icc a b, Continuous (df t))
     (hdfp : ∀ t ∈ Icc a b, AVenhance.IsZ2Periodic (df t))
     (hm : Measurable (fun z : {z : ℝ × Vec 2 // z.1 ∈ Icc a b} =>
-      df z.1.1 z.1.2)) (B : ℝ → ℝ)
+      df z.val.1 z.val.2)) (B : ℝ → ℝ)
     (hB : IntegrableOn B (Icc a b))
     (hb : ∀ t ∈ Icc a b, ∀ x, ‖df t x‖ ≤ B t)
     (hweak : ∀ t ∈ Icc a b, ∀ φ : Vec 2 → E,
@@ -1023,7 +1024,7 @@ theorem native_window_compact_primitive_data {a b : ℝ} (hab : a ≤ b)
     convert hm x using 1
     funext t
     by_cases ht : t ∈ Icc a b <;> simp only [dU, ht, ↓reduceDIte, ↓reduceIte,
-      ContinuousMap.coe_mk, ContinuousMap.zero_apply]
+      ContinuousMap.coe_mk, zero_apply]
   have hdUi : IntervalIntegrable dU volume a b := by
     apply (intervalIntegrable_iff_integrableOn_Icc_of_le hab).mpr
     exact native_compact_curve_integrable dU hdUm B hB
@@ -1095,9 +1096,9 @@ theorem native_window_global_moving_derivative {a b : ℝ} (hab : a ≤ b)
     obtain ⟨B, hB, hb⟩ := hbudget (K n) (isCompact_closedBall _ _)
     obtain ⟨U, dU, hUeq, hdUeq, _hAC, hd⟩ := native_window_compact_primitive_data hab
       (fun t (x : K n) => f t x) (fun t (x : K n) => df t x)
-      (fun t ht => (hf t ht).comp continuous_subtype_val)
-      (fun t ht => (hdf t ht).comp continuous_subtype_val)
-      (fun x => hm x) B hB (fun t ht x => hb t ht x x.2)
+      (fun t ht => (hf t ht).comp continuous_subtypeVal)
+      (fun t ht => (hdf t ht).comp continuous_subtypeVal)
+      (fun x => hm x) B hB (fun t ht x => hb t ht x x.property)
       (fun t ht x => (hp t ht x).trans
         (intervalIntegral.integral_of_le (f := fun s => df s x) (μ := volume) ht.1).symm)
     have hinside : ∀ᵐ t ∂volume.restrict (Icc a b), t ∈ Ioo a b := by
@@ -1126,18 +1127,18 @@ theorem native_window_global_moving_derivative {a b : ℝ} (hab : a ≤ b)
       split_ifs with hs
       · exact hs
       · exact hγt⟩
-  have he : (fun s => (γ' s).1) =ᶠ[𝓝 t] γ := by
+  have he : (fun s => (γ' s).val) =ᶠ[𝓝 t] γ := by
     filter_upwards [hnear] with s hs
     exact dite_eq_left hs
   have hγ' : ContinuousAt γ' t := (hγ.congr_of_eventuallyEq he).codRestrict _
   have hw' : HasDerivAt (fun s => f t (γ' s)) w t :=
-    hw.congr_of_eventuallyEq (he.mono (fun s hs => by change (γ' s).1 = γ s at hs; dsimp only; rw
+    hw.congr_of_eventuallyEq (he.mono (fun s hs => by change (γ' s).val = γ s at hs; dsimp only; rw
       [hs]))
   have hd := ht n γ' w hγ' hw'
-  have het : (γ' t).1 = γ t := dite_eq_left hγt
+  have het : (γ' t).val = γ t := dite_eq_left hγt
   rw [het] at hd
   exact hd.congr_of_eventuallyEq (he.mono (fun s hs => by
-    change (γ' s).1 = γ s at hs; dsimp only; rw [hs]))
+    change (γ' s).val = γ s at hs; dsimp only; rw [hs]))
 
 /-- Moving evaluation preserves absolute continuity on the original window.
 Only compact spatial budgets are used for the time derivative. -/
@@ -1160,26 +1161,26 @@ theorem native_window_global_moving_ac {a b : ℝ} (hab : a ≤ b)
   let nativeWindowACChart : CompactSpace K :=
     isCompact_iff_compactSpace.mp (isCompact_closedBall _ _)
   let Γ : ℝ → K := fun s => ⟨γ (projIcc a b hab s),
-    mem_closedBall_zero_iff.mpr (hR _ (projIcc a b hab s).2)⟩
-  have he (s : ℝ) (hs : s ∈ Icc a b) : (Γ s).1 = γ s := by
+    mem_closedBall_zero_iff.mpr (hR _ (projIcc a b hab s).property)⟩
+  have he (s : ℝ) (hs : s ∈ Icc a b) : (Γ s).val = γ s := by
     dsimp only [Γ]
     rw [projIcc_of_mem hab hs]
   have hΓ : AbsolutelyContinuousOnInterval Γ a b := by
-    have hg' : AbsolutelyContinuousOnInterval (fun s => (Γ s).1) a b :=
+    have hg' : AbsolutelyContinuousOnInterval (fun s => (Γ s).val) a b :=
       hγ.congr (fun s hs => (he s (by simpa only [uIcc_of_le hab] using hs)).symm)
     simpa only [AbsolutelyContinuousOnInterval, Subtype.dist_eq] using hg'
   obtain ⟨B, hB, hb⟩ := hbudget K (isCompact_closedBall _ _)
   have hmove := native_window_moving_primitive_ac hab
     (fun t (x : K) => f t x) (fun t (x : K) => df t x)
-    (fun t ht => (hf t ht).comp continuous_subtype_val)
-    (fun t ht => (hdf t ht).comp continuous_subtype_val)
-    (fun x => hm x) B hB (fun t ht x => hb t ht x x.2)
+    (fun t ht => (hf t ht).comp continuous_subtypeVal)
+    (fun t ht => (hdf t ht).comp continuous_subtypeVal)
+    (fun x => hm x) B hB (fun t ht x => hb t ht x x.property)
     (fun t ht x => (hp t ht x).trans
       (intervalIntegral.integral_of_le (f := fun s => df s x) (μ := volume) ht.1).symm)
     Γ hΓ L (fun t ht => by
       apply LipschitzWith.of_dist_le_mul
       intro x y
-      simpa only [Subtype.dist_eq] using (hL t ht).dist_le_mul x.1 y.1)
+      simpa only [Subtype.dist_eq] using (hL t ht).dist_le_mul x.val y.val)
   exact hmove.congr (fun t ht => by
     dsimp only
     rw [he t (by simpa only [uIcc_of_le hab] using ht)])

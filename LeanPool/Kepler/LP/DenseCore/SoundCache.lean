@@ -2243,104 +2243,50 @@ private theorem cacheTriangleDartSpec {fs : DenseFaceState} {st : LpGeoState} :
     (allDarts = g.darts) →
     (∀ d ∈ allDarts, d.1 < 32 ∧ d.2 < 32) →
     (g.darts.Nodup) →
-    (
-      ∀ {d : ℕ × ℕ},
-        d ∈ g.darts →
-          ∃ k,
-            ∃ (hk : k < rawDarts.length),
+    ( ∀ {d : ℕ × ℕ}, d ∈ g.darts → ∃ k, ∃ (hk : k < rawDarts.length),
               let rd := rawDarts[k];
               let w := getRawPairWord (buildRawPairNat rawDarts 0) d.1 d.2;
-              w = packRawDart rd ∧
-                w.land 1 = 1 ∧
-                  (w.shiftRight 1).land 127 = rd.di ∧
-                    (w.shiftRight 8).land 31 = rd.fi ∧
-                      (w.shiftRight 13).land 127 = rd.flen ∧
-                        (w.shiftRight 20).land 31 = rd.nextD.2 ∧
-                          (w.shiftRight 25).land 31 = rd.prevD.1 ∧
-                            rd.d = d ∧
-                              rd.di = k ∧
-                                rd.fi = g.faceOf d ∧
-                                  rd.fi < nF ∧
-                                    rd.flen = (g.faces.getD rd.fi []).length ∧
-                                      rd.nextD = g.nextDart d ∧
-                                        rd.prevD = g.prevDart d ∧
-                                          rd.nextD.1 = d.2 ∧ rd.prevD.2 = d.1) →
+              w = packRawDart rd ∧ w.land 1 = 1 ∧ (w.shiftRight 1).land 127 = rd.di ∧
+                  (w.shiftRight 8).land 31 = rd.fi ∧ (w.shiftRight 13).land 127 = rd.flen ∧
+                  (w.shiftRight 20).land 31 = rd.nextD.2 ∧ (w.shiftRight 25).land 31 = rd.prevD.1
+                  ∧ rd.d = d ∧ rd.di = k ∧ rd.fi = g.faceOf d ∧ rd.fi < nF ∧ rd.flen =
+                  (g.faces.getD rd.fi []).length ∧ rd.nextD = g.nextDart d ∧ rd.prevD = g.prevDart
+                  d ∧ rd.nextD.1 = d.2 ∧ rd.prevD.2 = d.1) →
     (∀ (fi : ℕ), bitTest oldMask fi = fs.oldFlags.getD fi false) →
-    (
-      ∀ (d : ℕ × ℕ),
-        d.1 < 32 →
-          d.2 < 32 →
+    ( ∀ (d : ℕ × ℕ), d.1 < 32 → d.2 < 32 →
             (if (!(!supMask.beq 0 || !flatMask.beq 0)) = true then 0
               else
                 if bitTest supMask (pairKey d.1 d.2) = true then 2
                 else if bitTest flatMask (pairKey d.1 d.2) = true then 1 else 0) =
               edgeClass fs d) →
-    (
-      ∀ (d : ℕ × ℕ),
-        (if (!fs.quad23s.isEmpty) = true then isQuad23Diag fs d else false) =
+    ( ∀ (d : ℕ × ℕ), (if (!fs.quad23s.isEmpty) = true then isQuad23Diag fs d else false) =
           isQuad23Diag fs d) →
-    (
-      ∀ (d nxt : ℕ × ℕ),
-        (if (!fs.quad23s.isEmpty) = true then isQuad23Apex fs d nxt else false) =
+    ( ∀ (d nxt : ℕ × ℕ), (if (!fs.quad23s.isEmpty) = true then isQuad23Apex fs d nxt else false) =
           isQuad23Apex fs d nxt) →
-    (
-      ∀ {v : ℕ},
-        v ∈ elems →
+    ( ∀ {v : ℕ}, v ∈ elems →
           let ni := (nmRes.1.shiftRight (v.shiftLeft 3)).land 255;
           ni < nVars ∧ denseVal st dgc0 ni = st.ctx.P (LpVarX.inl (LpVar.yn v))) →
-    (
-      ∀ {d : ℕ × ℕ},
-        d ∈ g.darts →
-          let ei :=
-            ((edgeIdxNat.shiftRight ((pairKey d.1 d.2).shiftLeft 3)).land 255).sub
-              1;
-          ei < nEd ∧
-            baseYe.add ei < nVars ∧
-              (let e := edges.getD ei (0, 0);
+    ( ∀ {d : ℕ × ℕ}, d ∈ g.darts →
+          let ei := ((edgeIdxNat.shiftRight ((pairKey d.1 d.2).shiftLeft 3)).land 255).sub 1;
+          ei < nEd ∧ baseYe.add ei < nVars ∧ (let e := edges.getD ei (0, 0);
                 e.1 = d.1 ∧ e.2 = d.2 ∨ e.1 = d.2 ∧ e.2 = d.1) ∧
-                denseVal st dgc0 (baseYe.add ei) =
-                  dist (st.ctx.h d.1) (st.ctx.h d.2)) →
-    (
-      ∀ {fi : ℕ},
-        fi < nF →
-          baseSol.add fi < nVars ∧
-            denseVal st dgc0 (baseSol.add fi) =
+                denseVal st dgc0 (baseYe.add ei) = dist (st.ctx.h d.1) (st.ctx.h d.2)) →
+    ( ∀ {fi : ℕ}, fi < nF → baseSol.add fi < nVars ∧ denseVal st dgc0 (baseSol.add fi) =
               st.ctx.P (LpVarX.inl (LpVar.sol fi))) →
-    (
-      ∀ {fi : ℕ},
-        fi < nF →
-          baseTau.add fi < nVars ∧
-            denseVal st dgc0 (baseTau.add fi) =
+    ( ∀ {fi : ℕ}, fi < nF → baseTau.add fi < nVars ∧ denseVal st dgc0 (baseTau.add fi) =
               st.ctx.P (LpVarX.inl (LpVar.tau fi))) →
-    (
-      ∀ {di : ℕ},
-        di < nD →
-          baseAz.add di < nVars ∧
-            denseVal st dgc0 (baseAz.add di) =
+    ( ∀ {di : ℕ}, di < nD → baseAz.add di < nVars ∧ denseVal st dgc0 (baseAz.add di) =
               st.ctx.P (LpVarX.inl (LpVar.azim (dr g di)))) →
-    (
-      ∀ {di : ℕ},
-        di < nD →
-          baseRh.add di < nVars ∧
-            denseVal st dgc0 (baseRh.add di) =
+    ( ∀ {di : ℕ}, di < nD → baseRh.add di < nVars ∧ denseVal st dgc0 (baseRh.add di) =
               st.ctx.P (LpVarX.inl (LpVar.rhazim (dr g di)))) →
     (g.darts = listOfDarts st.ctx.L) →
     (∀ (m : ℕ) (hm : m < rawDarts.length), dr g m = rawDarts[m].d) →
     (∀ {d : ℕ × ℕ}, d ∈ g.darts → d.1 ∈ elems ∧ d.2 ∈ elems) →
-    (
-      ∀ (k i : ℕ)
-        (hi : i < (List.filter (fun rd => rd.flen.beq k) rawDarts).length),
+    ( ∀ (k i : ℕ) (hi : i < (List.filter (fun rd => rd.flen.beq k) rawDarts).length),
         let rd := (List.filter (fun rd => rd.flen.beq k) rawDarts)[i];
-        rd.d = dk g k i ∧
-          rd.d ∈ g.darts ∧
-            rd.fi = g.faceOf rd.d ∧
-              rd.fi < nF ∧
-                rd.nextD = g.nextDart rd.d ∧
-                  rd.prevD = g.prevDart rd.d ∧
-                    rd.di < nD ∧
-                      dr g rd.di = rd.d ∧
-                        rd.nextDi < nD ∧
-                          dr g rd.nextDi = rd.nextD ∧
+        rd.d = dk g k i ∧ rd.d ∈ g.darts ∧ rd.fi = g.faceOf rd.d ∧ rd.fi < nF ∧
+                rd.nextD = g.nextDart rd.d ∧ rd.prevD = g.prevDart rd.d ∧ rd.di < nD ∧
+                      dr g rd.di = rd.d ∧ rd.nextDi < nD ∧ dr g rd.nextDi = rd.nextD ∧
                             rd.prevDi < nD ∧ dr g rd.prevDi = rd.prevD) →
     CacheTriangleDartValid st fs dgc0 := by
   intro g rawDarts elems edRes edges nEd edgeIdxNat nE nF nD baseLn baseRho baseYe baseSol baseTau
@@ -2372,8 +2318,7 @@ private theorem cacheTriangleDartSpec {fs : DenseFaceState} {st : LpGeoState} :
   have hoppNxt_L : g.nextDart (oppDart (dk g 3 i)) ∈ listOfDarts st.ctx.L :=
     (dart_next_prev_mem' st hopp_L).1
   have hoppNxt_mem : g.nextDart (oppDart (dk g 3 i)) ∈ g.darts := hdarts_eq_L.symm ▸ hoppNxt_L
-  have hopp2_L : oppDart (g.nextDart (dk g 3 i)) ∈ listOfDarts st.ctx.L := dart_opp_mem' st
-    hnp.1
+  have hopp2_L : oppDart (g.nextDart (dk g 3 i)) ∈ listOfDarts st.ctx.L := dart_opp_mem' st hnp.1
   have hopp2_mem : oppDart (g.nextDart (dk g 3 i)) ∈ g.darts := hdarts_eq_L.symm ▸ hopp2_L
   have hyapex_L : g.prevDart (oppDart (g.nextDart (dk g 3 i))) ∈ listOfDarts st.ctx.L :=
     (dart_next_prev_mem' st hopp2_L).2
@@ -2387,8 +2332,7 @@ private theorem cacheTriangleDartSpec {fs : DenseFaceState} {st : LpGeoState} :
   have hoppNextV1_eq : (dk g 3 i).1 = (g.nextDart (oppDart (dk g 3 i))).1 := by
     simpa [oppDart, h1_nxt] using h1_n1.symm
   have hoppNextV2_eq : Nat.land (Nat.shiftRight (getRawPairWord (buildRawPairNat rawDarts 0)
-    (dk g 3 i).2 (dk g 3 i).1) 20) 31 =
-      (g.nextDart (oppDart (dk g 3 i))).2 := by
+    (dk g 3 i).2 (dk g 3 i).1) 20) 31 = (g.nextDart (oppDart (dk g 3 i))).2 := by
     simpa [oppDart, h1_nxt] using h1_n2
   obtain ⟨k_on, hk_on, _, _, hon_di, _, _, _, _, hon_d, hon_di_eq, _, _, _, _, _, _, _⟩ :=
     hraw_lookup hoppNxt_mem
@@ -2442,8 +2386,7 @@ private theorem cacheTriangleDartSpec {fs : DenseFaceState} {st : LpGeoState} :
     by rw [hoppNextV2_eq]; exact (hdv_yn (hv_mem_elems hoppNxt_mem).2).1,
     by rw [hoppNextV2_eq, hoppNextV1_eq]; exact (hdv_ye hoppNxt_mem).2.1,
     by rw [hoppNextV2_eq, hoppNextV1_eq, hon_di_val]; exact (hdv_az hk_on).1,
-    by rw [hyapexV1_eq, hyapexV2_eq, hyapexP1_eq, hyapexP2_eq]; exact (hdv_ye
-      hyapexP_mem).2.1,
+    by rw [hyapexV1_eq, hyapexV2_eq, hyapexP1_eq, hyapexP2_eq]; exact (hdv_ye hyapexP_mem).2.1,
     by rw [hyapexV1_eq, hyapexV2_eq]; exact (hdv_ye hyapex_mem).2.1,
     by rw [(hdv_yn hv12.1).2, hal.1],
     by rw [(hdv_yn hv12.2).2, hal.2.1],
@@ -2462,8 +2405,7 @@ private theorem cacheTriangleDartSpec {fs : DenseFaceState} {st : LpGeoState} :
     (hdv_tau (hfi_eq ▸ hfi_lt)).2,
     by rw [hoppNextV2_eq, (hdv_yn (hv_mem_elems hoppNxt_mem).2).2, hal_on.2.1],
     by rw [hoppNextV2_eq, hoppNextV1_eq, (hdv_ye hoppNxt_mem).2.2.2, hal_on.2.2.2.2.2.1],
-    by rw [hoppNextV2_eq, hoppNextV1_eq, hon_di_val, (hdv_az hk_on).2, hdr_eq k_on hk_on,
-      hon_d],
+    by rw [hoppNextV2_eq, hoppNextV1_eq, hon_di_val, (hdv_az hk_on).2, hdr_eq k_on hk_on, hon_d],
     by rw [hyapexV1_eq, hyapexV2_eq, hyapexP1_eq, hyapexP2_eq, (hdv_ye hyapexP_mem).2.2.2,
       hal_yp.2.2.2.2.1],
     by rw [hyapexV1_eq, hyapexV2_eq, (hdv_ye hyapex_mem).2.2.2, hal_yp.2.2.2.2.2.1],

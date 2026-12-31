@@ -105,7 +105,7 @@ lemma arc_lift {z : ℂ} (hz : ‖z‖ = circleR N) :
     · linarith [Int.floor_le x]
   let ζ := Complex.exp (2 * pi * Complex.I * h / N)
   have he : ζ ^ (N^6) = 1 := by
-    rw [← Complex.exp_nat_mul, ← Complex.exp_int_mul_two_pi_mul_I j]
+    rw [← Complex.exp_natCast_mul, ← Complex.exp_int_mul_two_pi_mul_I j]
     congr 1
     dsimp only [h]
     push_cast
@@ -165,7 +165,7 @@ lemma around {g : ℂ → ℂ} (hg : DifferentiableOn ℂ g (ball 0 1))
           · rw [sub_zero]; exact hb _ ((turn_norm ..).trans hz)
         _ = _ := by simp [← Real.exp_sum,sum_sub_distrib,card]
   apply le_of_pow_le_pow_left₀ (NeZero.ne J) (Real.exp_pos _).le
-  rw [← Real.exp_nat_mul,mul_sub,mul_div_cancel₀ _ (level_pos J).ne']
+  rw [← Real.exp_natCast_mul,mul_sub,mul_div_cancel₀ _ (level_pos J).ne']
   simpa [G,card] using h0
 
 lemma high_q (hn : (10 : ℝ) ≤ N) (τ : ℍ) (ht : (N : ℝ) ^ 3 / 2 ≤ τ.im) :
@@ -200,7 +200,7 @@ lemma circle_gain (hn : (10 : ℝ) ≤ N)
     rw [he,norm_mul,norm_pow,hz] at b
     refine b.trans ?_
     dsimp [circleR,B]
-    rw [← Real.exp_nat_mul, ← Real.exp_add,mul_neg, neg_add_eq_sub,
+    rw [← Real.exp_natCast_mul, ← Real.exp_add,mul_neg, neg_add_eq_sub,
       add_sub_cancel_right]
   let C := m * (2 * (N:ℝ)^2)
   refine (around (C:=C) (J:=N^6) hg bg ?_).trans ?_
@@ -215,7 +215,7 @@ lemma circle_gain (hn : (10 : ℝ) ≤ N)
     rw [← mul_le_mul_iff_right₀ (pow_pos hp m),← E,← hi,he,norm_mul,norm_pow]
     refine (mul_le_mul (pow_le_pow_left₀ (norm_nonneg _) H m) H'
       (norm_nonneg _) (by positivity)).trans ?_
-    rw [mul_comm (Real.exp _),mul_pow,mul_assoc,← Real.exp_nat_mul,← Real.exp_add,mul_neg,
+    rw [mul_comm (Real.exp _),mul_pow,mul_assoc,← Real.exp_natCast_mul,← Real.exp_add,mul_neg,
       neg_add_eq_sub]
   · rw [Real.exp_le_exp,Nat.cast_pow]
     have np := level_pos N

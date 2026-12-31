@@ -70,7 +70,6 @@ theorem coeffL_rename_inl (p : MvPolynomial σ R) :
 theorem coeffL_rename_inr [DecidableEq σ] (p : MvPolynomial τ R) :
     coeffL m (rename Sum.inr p) = if m = 0 then p else 0 := by
   rw [coeffL_apply, sumAlgEquiv_rename_inr, coeff_C]
-  simp only [@eq_comm _ 0 m]
 
 theorem coeffL_rename_inr_mul (p : MvPolynomial τ R) :
     coeffL m (rename Sum.inr p * f) = p * coeffL m f := by

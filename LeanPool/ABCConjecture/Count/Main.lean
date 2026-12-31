@@ -8,6 +8,7 @@ Authors: OpenAI
 module
 
 public import LeanPool.ABCConjecture.Count.Recipe
+import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
 /-!
 # Auxiliary polynomial (first step in wit:target)

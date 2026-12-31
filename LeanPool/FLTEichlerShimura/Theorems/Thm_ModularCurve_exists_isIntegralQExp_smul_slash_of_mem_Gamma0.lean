@@ -79,7 +79,7 @@ variable {M : ℕ} {k : ℤ}
 
 theorem conj_mem_Gamma1 {γ A : SL(2, ℤ)} (hγ : γ ∈ Gamma0 M) (hA : A ∈ Gamma1 M) :
     γ * A * γ⁻¹ ∈ Gamma1 M := by
-  have hA0 : A ∈ Gamma0 M := Gamma1_in_Gamma0 M hA
+  have hA0 : A ∈ Gamma0 M := CongruenceSubgroup.Gamma1_le_Gamma0 M hA
   set A₀ : Gamma0 M := ⟨A, hA0⟩
   set γ₀ : Gamma0 M := ⟨γ, hγ⟩
   have hA1 : A₀ ∈ Gamma1' M := by

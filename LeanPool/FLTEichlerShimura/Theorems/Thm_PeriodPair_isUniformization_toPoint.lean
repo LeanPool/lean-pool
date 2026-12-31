@@ -19,6 +19,7 @@ module
 
 public import LeanPool.FLTEichlerShimura.Definitions.Def_PeriodPair_Uniformization
 
+import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Complex.Liouville
 import Mathlib.Analysis.Complex.RemovableSingularity
 import Mathlib.Analysis.Normed.Module.Connected

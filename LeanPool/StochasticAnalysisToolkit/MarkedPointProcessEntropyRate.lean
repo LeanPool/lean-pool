@@ -719,7 +719,7 @@ theorem IsMPPLocallyFinite.ofReal_sub_le_klDiv_trim (hloc : IsMPPLocallyFinite �
   set L := poissonPredGirsanovDensityAt ν y t with hLdef
   set ε := ∫⁻ ω, L ω ^ (1 / 2 : ℝ) ∂P with hε
   obtain ⟨L', hLL', hmart⟩ := hloc.exists_martingale_poissonPredGirsanovDensityAt z₀ hy hexpl
-  have hf : Measurable[𝒢 t] fun ω => (L' t ω).toReal := (hmart.1 t).measurable
+  have hf : Measurable[𝒢 t] fun ω => (L' t ω).toReal := (hmart.stronglyAdapted t).measurable
   set B := {ω | (L' t ω).toReal ≤ 1} with hBdef
   have hB : MeasurableSet[𝒢 t] B := measurableSet_le hf measurable_const
   have hLm := hloc.measurable_poissonPredGirsanovDensityAt z₀ hy (ENNReal.coe_lt_top (r := t))
@@ -1097,7 +1097,7 @@ theorem lintegral_mppCounting_hawkesFactor_mem_Icc (z₀ : E) (hμ : Measurable 
   have hhfin : ∀ z', ∫⁻ q, h (q.1, q.2, z') ∂(ennvolume.prod ν) ≠ ⊤ := fun z' =>
     ((hhc z').trans_lt (hc.trans ENNReal.one_lt_top)).ne
   have H := hasPredictableIntensity_mppLaw_hawkesFactor z₀ hμ hh hμfin hμpos hhfin
-    (τ := (t : ℝ)) t.2
+    (τ := (t : ℝ)) t.val_nonneg
   have hcnt := ae_tsum_cutTime_eq_mppCounting_hawkesFactor (ν := ν) z₀ hμ hh t hA
   refine ⟨?_, ?_⟩
   · have hlam := ae_le_mppPredIntensity_hawkesFactor z₀ hμ hh hμfin hμpos hc hhc hμtop hhtop t
@@ -1105,7 +1105,8 @@ theorem lintegral_mppCounting_hawkesFactor_mem_Icc (z₀ : E) (hμ : Measurable 
       filter_upwards [hlam] with ω hω t' z ht' htτ
       exact hω t' z ht' (by rwa [ENNReal.ofReal_coe_nnreal] at htτ))
     rwa [lintegral_congr_ae hcnt] at h
-  · refine le_trans ?_ (lintegral_count_mppLaw_hawkesFactor_le z₀ hμ hh hμfin hμpos hc hhc t.2)
+  · refine le_trans ?_ (lintegral_count_mppLaw_hawkesFactor_le z₀ hμ hh hμfin hμpos hc hhc
+        t.val_nonneg)
     rw [← lintegral_congr_ae hcnt]
     refine lintegral_mono fun ω => tsum_le_tsum fun n => ?_
     split_ifs

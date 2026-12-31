@@ -119,7 +119,7 @@ private theorem centeredCubeDirichletDivergence_eLpNorm_le
   have hGradHilbert :
       MemLp (fun x ↦ HilbertVec.ofVec (u.toH1Function.grad x)) q.exponent
         (normalizedCubeMeasure (originCube d m)) := by
-    exact lt_of_le_of_lt hHilbert (ENNReal.mul_lt_top hCtop
+    exact memLp_iff_eLpNorm_of_isFiniteMeasure.2 <| hHilbert.trans_lt (ENNReal.mul_lt_top hCtop
       (memLp_hilbertify_of_memLp_vec hf).eLpNorm_lt_top)
   refine ⟨memLp_vec_of_memLp_hilbertify hGradHilbert, ?_⟩
   calc

@@ -78,7 +78,7 @@ theorem stripEdgeSet_mono {a b a' b' : ℤ} (ha : a' ≤ a) (hb : b ≤ b') :
   refine ⟨fun x hx => ⟨ha.trans (he.1 x hx).1, (he.1 x hx).2.trans hb⟩, ?_⟩
   rintro ⟨c, hc, heq⟩
   obtain ⟨x, hx⟩ : ∃ x, x ∈ (e : Sym2 (Vertex 1)) :=
-    Sym2.inductionOn (f := fun z => ∃ x, x ∈ z) e.1 fun x y => ⟨x, Sym2.mem_mk_left x y⟩
+    Sym2.inductionOn (motive := fun z => ∃ x, x ∈ z) e.val fun x y => ⟨x, Sym2.mem_mk_left x y⟩
   have hbounds := he.1 x hx
   have hcoord := heq x hx
   apply he.2

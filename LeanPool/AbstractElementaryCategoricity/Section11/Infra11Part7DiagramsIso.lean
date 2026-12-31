@@ -138,17 +138,17 @@ variable {μ : Cardinal.{u}} {hμ : μ ∈ A.eligible}
 occurrences whose coordinate lists have equal stabilized diagrams. -/
 def Match (A : RouteScheme K S) {μ : Cardinal.{u}} {hμ : μ ∈ A.eligible} (X Y : A.Object μ hμ)
     (M : Set (Occurrence K S (A.asSystem hμ X) × Occurrence K S (A.asSystem hμ Y))) : Prop :=
-  #M < μ ∧ A.SCmp X Y (fun p : M => p.1.1) (fun p : M => p.1.2)
+  #M < μ ∧ A.SCmp X Y (fun p : M => p.val.1) (fun p : M => p.val.2)
 
 /-- The opposite match. -/
 theorem Match.swap {X Y : A.Object μ hμ}
     {M : Set (Occurrence K S (A.asSystem hμ X) × Occurrence K S (A.asSystem hμ Y))}
     (hM : A.Match X Y M) : A.Match Y X (Prod.swap ⁻¹' M) := by
-  let r : ↥(Prod.swap ⁻¹' M) → ↥M := fun p => ⟨p.1.swap, p.2⟩
+  let r : ↥(Prod.swap ⁻¹' M) → ↥M := fun p => ⟨p.val.swap, p.property⟩
   have hr : Function.Injective r := by
     intro p q h
     apply Subtype.ext
-    have h' : p.1.swap = q.1.swap := congrArg Subtype.val h
+    have h' : p.val.swap = q.val.swap := congrArg Subtype.val h
     exact Prod.swap_injective h'
   exact ⟨(Cardinal.mk_le_of_injective hr).trans_lt hM.1, hM.2.symm.reindex r⟩
 
@@ -169,31 +169,31 @@ theorem Match.forth
   obtain ⟨κ, hκ, hθκ, hκμ⟩ := hmid σ hσ
   have hσκ : σ ≤ κ := (A.le_Theta σ).trans hθκ
   have hrev : A.revBound σ ≤ κ := (A.revBound_le_Theta le_rfl).trans hθκ
-  have hwM : #(Set.range (fun p : M => p.1.1)) ≤ σ :=
+  have hwM : #(Set.range (fun p : M => p.val.1)) ≤ σ :=
     Cardinal.mk_range_le.trans (self_le_add_right _ _)
   obtain ⟨X', Y', i, j, h, xs', hi, hj, hh, hx, hy⟩ :=
     hM.2.cmp hκ ((A.Theta_mono hwM).trans hθκ) hκμ.le hκμ.le
   obtain ⟨X'', i'', g, -, hi'', hg, -, hgi, -, hcov⟩ :=
-    A.common_section hμ hκ X X' X' i i hi hi B (fun o => o.1) hκμ.le
+    A.common_section hμ hκ X X' X' i i hi hi B (fun o => o.val) hκμ.le
       ((self_le_add_left _ _).trans hσκ)
   choose c hc using hcov
   have hw' : #(Set.range xs') ≤ σ := Cardinal.mk_range_le.trans (self_le_add_right _ _)
   obtain ⟨r, hr, hrg⟩ := A.reverse hrev g hg xs' hw'
   let H : SystemArrow K S (A.asSystem hκ X'') (A.asSystem hκ Y') := SystemArrow.comp r h
   let fx : M ⊕ B → Occurrence K S (A.asSystem hμ X) :=
-    Sum.elim (fun p => p.1.1) (fun o => o.1)
+    Sum.elim (fun p => p.val.1) (fun o => o.val)
   let zs : M ⊕ B → Occurrence K S (A.asSystem hκ X'') :=
     Sum.elim (fun p => g.occImage (xs' p)) c
   let fy : M ⊕ B → Occurrence K S (A.asSystem hμ Y) := fun k => j.occImage (H.occImage (zs k))
   have hfx : ∀ k, fx k = i''.occImage (zs k) := by
     rintro (p | o)
-    · change p.1.1 = i''.occImage (g.occImage (xs' p))
+    · change p.val.1 = i''.occImage (g.occImage (xs' p))
       exact (hx p).trans
         (congrArg (fun q : SystemArrow K S _ _ => q.occImage (xs' p)) hgi).symm
     · exact hc o
-  have hfyM : ∀ p : M, fy (Sum.inl p) = p.1.2 := by
+  have hfyM : ∀ p : M, fy (Sum.inl p) = p.val.2 := by
     intro p
-    change j.occImage (h.occImage (r.occImage (g.occImage (xs' p)))) = p.1.2
+    change j.occImage (h.occImage (r.occImage (g.occImage (xs' p)))) = p.val.2
     rw [hrg p]
     exact (hy p).symm
   have cNew : A.Cmp hκ X Y fx fy :=
@@ -207,12 +207,12 @@ theorem Match.forth
   refine ⟨M', ?_, ⟨hM'card.trans_lt hσ, ?_⟩, ?_⟩
   · intro p hp
     exact ⟨Sum.inl ⟨p, hp⟩, Prod.ext rfl (hfyM ⟨p, hp⟩)⟩
-  · choose sec hsec using fun p : M' => p.2
+  · choose sec hsec using fun p : M' => p.property
     have c' : A.Cmp hκ X Y (fun p : M' => fx (sec p)) (fun p : M' => fy (sec p)) :=
       cNew.reindex sec
-    have e1 : (fun p : M' => fx (sec p)) = fun p : M' => p.1.1 :=
+    have e1 : (fun p : M' => fx (sec p)) = fun p : M' => p.val.1 :=
       funext fun p => congrArg Prod.fst (hsec p)
-    have e2 : (fun p : M' => fy (sec p)) = fun p : M' => p.1.2 :=
+    have e2 : (fun p : M' => fy (sec p)) = fun p : M' => p.val.2 :=
       funext fun p => congrArg Prod.snd (hsec p)
     rw [e1, e2] at c'
     exact ⟨κ, hκ, (A.Theta_mono (Cardinal.mk_range_le.trans hM'card)).trans hθκ, hκμ.le,
@@ -249,7 +249,7 @@ theorem exists_matching_chain (hcof : Ordinal.cof μ.ord = ℵ₀)
   obtain ⟨AX, hAX, hcovX⟩ := exists_small_exhaustion (A.mk_occurrence_le hμ X) hinf hcof
   obtain ⟨AY, hAY, hcovY⟩ := exists_small_exhaustion (A.mk_occurrence_le hμ Y) hinf hcof
   have hstep : ∀ (n : ℕ) (M : {M // A.Match X Y M}), ∃ M' : {M // A.Match X Y M},
-      M.1 ⊆ M'.1 ∧ (∀ o ∈ AX n, ∃ p ∈ M'.1, p.1 = o) ∧ ∀ o ∈ AY n, ∃ p ∈ M'.1, p.2 = o := by
+      M.val ⊆ M'.val ∧ (∀ o ∈ AX n, ∃ p ∈ M'.val, p.1 = o) ∧ ∀ o ∈ AY n, ∃ p ∈ M'.val, p.2 = o := by
     rintro n ⟨M, hM⟩
     obtain ⟨M₁, h₁, hM₁, hc₁⟩ := hM.forth hmid (AX n) (hAX n)
     obtain ⟨M₂, h₂, hM₂, hc₂⟩ := hM₁.back hmid (AY n) (hAY n)
@@ -258,7 +258,7 @@ theorem exists_matching_chain (hcof : Ordinal.cof μ.ord = ℵ₀)
     exact ⟨p, h₂ hp, e⟩
   choose step hstep using hstep
   let seq : ℕ → {M // A.Match X Y M} := fun n => Nat.rec ⟨M₀, hM₀⟩ (fun n prev => step n prev) n
-  refine ⟨fun n => (seq n).1, rfl, fun n => (hstep n (seq n)).1, fun n => (seq n).2,
+  refine ⟨fun n => (seq n).val, rfl, fun n => (hstep n (seq n)).1, fun n => (seq n).property,
     fun o => ?_, fun o => ?_⟩
   · obtain ⟨n, hn⟩ := hcovX o
     exact ⟨n + 1, (hstep n (seq n)).2.1 o hn⟩

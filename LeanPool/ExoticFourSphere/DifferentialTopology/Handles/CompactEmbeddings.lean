@@ -57,7 +57,7 @@ lemma pointwise (p : ContinuousInjection f) {f' : X → Y} (h : ∀ x, f x = f' 
   : ContinuousInjection f' := funext h ▸ p
 
 lemma subtype (K : Set X) : ContinuousInjection ((↑) : ↥K → X) :=
-  ⟨continuous_subtype_val, Subtype.val_injective⟩
+  ⟨continuous_subtypeVal, Subtype.val_injective⟩
 
 lemma prod {t : Z → W} (p : ContinuousInjection f) (q : ContinuousInjection t) :
     ContinuousInjection (Prod.map f t) :=

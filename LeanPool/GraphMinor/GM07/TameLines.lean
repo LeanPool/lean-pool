@@ -173,14 +173,14 @@ theorem exists_star_chord {C R : Set T} {v z : T} (hC : IsOArc C) (hv : v ∈ C)
       have hr0 : 0 < r := lt_of_le_of_ne hr.1 fun e => hxv (by rw [← e]; exact h0)
       exact ⟨⟨r, hr.1, hr.2.le⟩, ⟨hr0, hr.2⟩, rfl⟩
   have hγ : EdgeParam D (C \ {v}) γ := by
-    refine ⟨hιc.comp continuous_subtype_val, ?_, ?_, ?_, hIoo⟩
+    refine ⟨hιc.comp continuous_subtypeVal, ?_, ?_, ?_, hIoo⟩
     · change ι 0 ∈ D.V
       rwa [h0]
     · change ι 1 ∈ D.V
       rwa [h1]
     · intro a ha b hb he
-      have ha0 : (0 : ℝ) ≤ a := a.2.1
-      have hb0 : (0 : ℝ) ≤ b := b.2.1
+      have ha0 : (0 : ℝ) ≤ a := a.property.1
+      have hb0 : (0 : ℝ) ≤ b := b.property.1
       exact Subtype.ext (hi0 ⟨ha0, ha.2⟩ ⟨hb0, hb.2⟩ he)
   have hf : C \ {v} ∈ D.E := by
     have hpc : IsPathConnected (C \ {v}) := by
@@ -197,7 +197,8 @@ theorem exists_star_chord {C R : Set T} {v z : T} (hC : IsOArc C) (hv : v ∈ C)
       · subst h2
         change ι 1 ∈ C
         rwa [h1]
-      · exact him ▸ mem_image_of_mem ι ⟨t.2.1, lt_of_le_of_ne t.2.2 fun e => h2 (Subtype.ext e)⟩
+      · exact him ▸ mem_image_of_mem ι ⟨t.property.1,
+            lt_of_le_of_ne t.property.2 fun e => h2 (Subtype.ext e)⟩
     · intro x hx
       rw [← him] at hx
       obtain ⟨r, hr, rfl⟩ := hx

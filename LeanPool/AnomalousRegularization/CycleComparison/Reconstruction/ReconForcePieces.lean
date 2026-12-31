@@ -182,9 +182,9 @@ omit [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)] in
 /-- **The commutator remainder splits**: `e_n = (S_n G - G) + g₁(aRep - a_n)`, `G = g₁(aRep)`. -/
 theorem defectRemainder_apply_eq (n : ℕ) {b : ℝ → Vec 2 → Vec 2} {D H K : ℕ}
     {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
     {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h v))}
     {Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ} {W : ∀ v, ℝ → TorusHk K (h v)}
     {aRep : ℝ → Vec 2 → ∀ i, h i} {s : ℝ} (ha : ContDiff ℝ (D : ℕ∞) (aRep s)) (hD : 1 ≤ D)
@@ -215,9 +215,9 @@ theorem defectRemainder_jet_le {D H K r₀ M : ℕ} (hD : 2 ≤ D) (hord : M + D
     (hrK : r₀ + 2 ≤ K) :
     ∃ Ce : ℝ, 0 ≤ Ce ∧ ∀ (b : ℝ → Vec 2 → Vec 2)
       (AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-        PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+        PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
       (CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-        (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+        (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
           (PiLp 2 (fun _ : Fin 2 => h v)))
       (Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ) (W : ∀ v, ℝ → TorusHk K (h v))
       (aRep : ℝ → Vec 2 → ∀ i, h i) (s Cco B : ℝ), 0 ≤ Cco → 0 ≤ B →
@@ -299,9 +299,9 @@ jets of order `≤ M` of the commutator remainders `e_n(s)` tend to zero uniform
 theorem defectRemainder_jet_tendsto {D H K r₀ M : ℕ} (hD : 2 ≤ D) (hord : M + D + 3 ≤ r₀)
     (hrK : r₀ + 2 ≤ K) (b : ℝ → Vec 2 → Vec 2)
     (AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h v)))
     (Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ) (W : ∀ v, ℝ → TorusHk K (h v))
     (aRep : ℝ → Vec 2 → ∀ i, h i) (s : ℝ)
@@ -538,7 +538,7 @@ theorem classicalRep_joint_continuous {K r : ℕ} (hr : r + 2 ≤ K) {a b : ℝ}
   have hWv : Continuous (fun s : Set.Icc a b => W v s) := (hWc v).domRestrict
   rw [Metric.continuous_iff]
   rintro ⟨s₀, x₀⟩ ε hε
-  have hx : Continuous (fun x => aRep s₀ x v) := (hrep s₀ s₀.2 v).2.1.continuous
+  have hx : Continuous (fun x => aRep s₀ x v) := (hrep s₀ s₀.property v).2.1.continuous
   obtain ⟨δ₁, hδ₁, hx'⟩ := Metric.continuous_iff.1 hx x₀ (ε / 2) (by positivity)
   obtain ⟨δ₂, hδ₂, hs'⟩ := Metric.continuous_iff.1 hWv s₀ (ε / (2 * (C + 1)))
     (by have := hC; positivity)
@@ -547,7 +547,8 @@ theorem classicalRep_joint_continuous {K r : ℕ} (hr : r + 2 ≤ K) {a b : ℝ}
   have hq1 : dist s s₀ < δ₂ := (le_max_left _ _).trans_lt (hq.trans_le (min_le_right _ _))
   have hq2 : dist x x₀ < δ₁ := (le_max_right _ _).trans_lt (hq.trans_le (min_le_left _ _))
   have h1 : ‖aRep s x v - aRep s₀ x v‖ ≤ C * ‖W v s - W v s₀‖ := by
-    have := hb (W v s) (W v s₀) _ _ (hrep s s.2 v) (hrep s₀ s₀.2 v) 0 (Nat.zero_le _) x
+    have := hb (W v s) (W v s₀) _ _ (hrep s s.property v) (hrep s₀ s₀.property v) 0
+      (Nat.zero_le _) x
     rwa [norm_iteratedFDeriv_zero] at this
   have h2 : C * ‖W v s - W v s₀‖ < ε / 2 := by
     have hd : ‖W v s - W v s₀‖ < ε / (2 * (C + 1)) := by
@@ -590,9 +591,9 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
   {Cc : ℤ → ℕ → ℕ → LiftCoeff ι h} {par : ℤ → Fin 2} {V : ℤ → ℝ → ℝ → ℝ}
   {CGl Cw : ℕ → ℝ} {Ca : ℝ} {bM : ι → ι → ℝ} {Sb : ℝ} {aC B₀C lamC : ℝ} {pc Jc kc : ℕ}
   {AD : ∀ d : Finset.Icc 2 (Nc + D), ℝ → Vec 2 →
-    PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+    PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
   {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 (Nc + D)), ℝ → Vec 2 →
-    (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+    (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
       (PiLp 2 (fun _ : Fin 2 => h v))}
   {Aedge : Matrix ι ι ℝ} {Cstar Θc : ℝ}
   {f0 : ∀ v, TorusHk (kc + (Jc + H + 3) * ((Nc + D) + 8 * pc + 4)) (h v)}
@@ -611,8 +612,8 @@ theorem ReconWindowAt.coarseCoeff_measurable
       (Set.projIcc tp (tp + Tobs) (by linarith [w.hTobs]) s) := by
   have htAZ : tp ≤ tp + Tobs := by linarith [w.hTobs]
   have hc := (coarseCoeff_prim w.hcd htAZ n r).continuousOn htAZ
-  exact (hc.comp_continuous (continuous_subtype_val.comp continuous_projIcc)
-    fun s => (Set.projIcc tp (tp + Tobs) htAZ s).2).measurable
+  exact (hc.comp_continuous (continuous_subtypeVal.comp continuous_projIcc)
+    fun s => (Set.projIcc tp (tp + Tobs) htAZ s).property).measurable
 
 end Window
 
@@ -699,9 +700,9 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
   {t₀ t₁ ρ B a B₀ lam : ℝ} {b : ℝ → Vec 2 → Vec 2} {D H p J k L N : ℕ}
   {Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ}
   {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-    PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+    PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
   {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-    (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h v))}
+    (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h v))}
   {π : ι → ℝ} {Aedge : Matrix ι ι ℝ} {Cstar Θ : ℝ}
 
 /-- **Uniform bounds of the coarse coefficients.** In the coarse setting, the jets of order
@@ -798,9 +799,9 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
   {Cc : ℤ → ℕ → ℕ → LiftCoeff ι h} {par : ℤ → Fin 2} {V : ℤ → ℝ → ℝ → ℝ}
   {CGl Cw : ℕ → ℝ} {Ca : ℝ} {bM : ι → ι → ℝ} {Sb : ℝ} {aC B₀C lamC : ℝ} {pc Jc kc : ℕ}
   {AD : ∀ d : Finset.Icc 2 (Nc + D), ℝ → Vec 2 →
-    PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+    PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
   {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 (Nc + D)), ℝ → Vec 2 →
-    (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+    (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
       (PiLp 2 (fun _ : Fin 2 => h v))}
   {Aedge : Matrix ι ι ℝ} {Cstar Θc : ℝ}
   {f0 : ∀ v, TorusHk (kc + (Jc + H + 3) * ((Nc + D) + 8 * pc + 4)) (h v)}
@@ -930,9 +931,9 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
 the classical representative is one. -/
 theorem defectRemainder_periodic (n : ℕ) {b : ℝ → Vec 2 → Vec 2} {D H K r₀ : ℕ}
     {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
     {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h v))}
     {Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ} (W : ∀ v, ℝ → TorusHk K (h v))
     (aRep : ℝ → Vec 2 → ∀ i, h i) {s : ℝ}
@@ -967,9 +968,9 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
   {Cc : ℤ → ℕ → ℕ → LiftCoeff ι h} {par : ℤ → Fin 2} {V : ℤ → ℝ → ℝ → ℝ}
   {CGl Cw : ℕ → ℝ} {Ca : ℝ} {bM : ι → ι → ℝ} {Sb : ℝ} {aC B₀C lamC : ℝ} {pc Jc kc : ℕ}
   {AD : ∀ d : Finset.Icc 2 (Nc + D), ℝ → Vec 2 →
-    PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+    PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
   {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 (Nc + D)), ℝ → Vec 2 →
-    (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+    (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
       (PiLp 2 (fun _ : Fin 2 => h v))}
   {Aedge : Matrix ι ι ℝ} {Cstar Θc : ℝ}
   {f0 : ∀ v, TorusHk (kc + (Jc + H + 3) * ((Nc + D) + 8 * pc + 4)) (h v)}

@@ -771,21 +771,16 @@ private theorem helper_branch_295.{u_1, u_2} :
   set i : Fin (rounds + (1 : ℕ)) := Fin.last rounds
   set T : TreeSequence G e0 := series.data.tree i.succ
   intro hiTree proper one closed notStrong parallelCase
-  rcases parallelCase with ⟨noRevisiting, choice,
-    seriesAlternativeFails, gamma, gammaRule, secondStable,
-    secondStableProper, secondStableOne, secondStableRelation, exitWitness⟩
+  rcases parallelCase with ⟨noRevisiting, choice, seriesAlternativeFails, gamma, gammaRule,
+    secondStable, secondStableProper, secondStableOne, secondStableRelation, exitWitness⟩
   let X := TreeSequenceVertexSet T
-  have hchoiceBoundary :=
-    @helper_hchoiceBoundary_591 (@V) (@E) inferInstance inferInstance inferInstance (@G) (@k)
-        (@rounds) (@e0) (@input) (@series) (@choice)
-  have hdefective :=
-    @helper_hdefective_599 (@V) (@E) inferInstance inferInstance inferInstance (@G) (@k)
-        (@rounds) (@e0) (@input) (@series) (@choice)
-  obtain ⟨g, hgBoundary, hgne⟩ : ∃ g,
-      g ∈ BoundaryColorEdges G choice.selected X choice.color ∧
+  have hchoiceBoundary := @helper_hchoiceBoundary_591 (@V) (@E) inferInstance inferInstance
+    inferInstance (@G) (@k) (@rounds) (@e0) (@input) (@series) (@choice)
+  have hdefective := @helper_hdefective_599 (@V) (@E) inferInstance inferInstance inferInstance
+    (@G) (@k) (@rounds) (@e0) (@input) (@series) (@choice)
+  obtain ⟨g, hgBoundary, hgne⟩ : ∃ g, g ∈ BoundaryColorEdges G choice.selected X choice.color ∧
         g ≠ choice.edge := by
-    obtain ⟨a, ha, b, hb, hab⟩ :=
-      Finset.one_lt_card.mp (show 1 <
+    obtain ⟨a, ha, b, hb, hab⟩ := Finset.one_lt_card.mp (show 1 <
         (BoundaryColorEdges G choice.selected X choice.color).card by
           exact lt_of_lt_of_le Nat.one_lt_two hdefective)
     by_cases haChoice : a = choice.edge
@@ -793,21 +788,16 @@ private theorem helper_branch_295.{u_1, u_2} :
         intro hbChoice
         exact hab (haChoice.trans hbChoice.symm)⟩
     · exact ⟨a, ha, haChoice⟩
-  have boundaryIncident :=
-    @helper_boundaryIncident_618 (@V) (@E) inferInstance inferInstance inferInstance (@G) (@k)
-        (@rounds) (@e0) (@input) (@series)
-  have hgRaw : g ∈ BoundaryEdges G X :=
-    (Finset.mem_filter.mp hgBoundary).1
-  have hchoiceRaw : choice.edge ∈ BoundaryEdges G X :=
-    (Finset.mem_filter.mp hchoiceBoundary).1
-  have hgSecond :=
-    @helper_hgSecond_629 (@V) (@E) inferInstance inferInstance inferInstance (@G) (@k) (@rounds)
-        (@e0) (@input) (@series) (@choice) (@secondStable) (@secondStableRelation) (@g)
-        (@hgBoundary) (@boundaryIncident) (@hgRaw)
-  have hchoiceSecond :=
-    @helper_hchoiceSecond_635 (@V) (@E) inferInstance inferInstance inferInstance (@G) (@k)
-        (@rounds) (@e0) (@input) (@series) (@choice) (@secondStable) (@secondStableRelation)
-        (@boundaryIncident) (@hchoiceRaw)
+  have boundaryIncident := @helper_boundaryIncident_618 (@V) (@E) inferInstance inferInstance
+    inferInstance (@G) (@k) (@rounds) (@e0) (@input) (@series)
+  have hgRaw : g ∈ BoundaryEdges G X := (Finset.mem_filter.mp hgBoundary).1
+  have hchoiceRaw : choice.edge ∈ BoundaryEdges G X := (Finset.mem_filter.mp hchoiceBoundary).1
+  have hgSecond := @helper_hgSecond_629 (@V) (@E) inferInstance inferInstance inferInstance (@G)
+    (@k) (@rounds) (@e0) (@input) (@series) (@choice) (@secondStable) (@secondStableRelation) (@g)
+    (@hgBoundary) (@boundaryIncident) (@hgRaw)
+  have hchoiceSecond := @helper_hchoiceSecond_635 (@V) (@E) inferInstance inferInstance
+    inferInstance (@G) (@k) (@rounds) (@e0) (@input) (@series) (@choice) (@secondStable)
+    (@secondStableRelation) (@boundaryIncident) (@hchoiceRaw)
   have hgammaMissing : gamma ∈ MissingColors G secondStable choice.vertex := by
     rw [secondStableRelation.2 choice.vertex choice.vertexDefective.1]
     exact gammaRule.1
@@ -836,8 +826,7 @@ private theorem helper_branch_295.{u_1, u_2} :
         assumption)
   have hnotClosed : ¬ ColoredVertexSetClosed G newColoring X := by
     intro hcurrentClosed
-    exact (hcurrentClosed hgRaw choice.vertexDefective.1 hgCurrent)
-      hdeltaMissing
+    exact (hcurrentClosed hgRaw choice.vertexDefective.1 hgCurrent) hdeltaMissing
   obtain ⟨newTree, hclosure⟩ := TashkinovClosureExists newColoring T
   have hordered : TreeSequenceInitialSegment T newTree :=
     TashkinovAugmentationSequenceInitialSegment _ _ _ hclosure.1
@@ -865,33 +854,26 @@ private theorem helper_branch_295.{u_1, u_2} :
     @helper_newNoRevisiting_738 (@V) (@E) inferInstance inferInstance inferInstance (@G) (@k)
         (@rounds) (@e0) (@input) (@series) (@noRevisiting) (@choice) (@gamma) (@secondStable)
         (@newTree)
-  have newFailure : ∃ rho : PartialEdgeColoring E k,
-      IsProperEdgeColoring G rho ∧ IsOneEdgeUncolored rho e0 ∧
-      StableColoring (appended.tree i.succ.castSucc)
-        (insert newChoice.color (TashkinovStoredColors appended i.castSucc))
-        newChoice.selected rho ∧
-      ¬ Disjoint (MissingColors G rho newChoice.otherEndpoint)
-        (TreeMissingColors rho (appended.tree i.succ.castSucc)) := by
-    obtain ⟨rho, rhoProper, rhoOne, rhoStable, rhoFailure⟩ :=
-      seriesAlternativeFails
+  have newFailure : ∃ rho : PartialEdgeColoring E k, IsProperEdgeColoring G rho ∧
+      IsOneEdgeUncolored rho e0 ∧ StableColoring (appended.tree i.succ.castSucc) (insert
+      newChoice.color (TashkinovStoredColors appended i.castSucc)) newChoice.selected rho ∧ ¬
+      Disjoint (MissingColors G rho newChoice.otherEndpoint) (TreeMissingColors rho (appended.tree
+      i.succ.castSucc)) := by
+    obtain ⟨rho, rhoProper, rhoOne, rhoStable, rhoFailure⟩ := seriesAlternativeFails
     refine ⟨rho, rhoProper, rhoOne, ?_, ?_⟩
     · change StableColoring (appended.tree i.succ.castSucc)
-        (insert choice.color (TashkinovStoredColors appended i.castSucc))
-        choice.selected rho
+        (insert choice.color (TashkinovStoredColors appended i.castSucc)) choice.selected rho
       rw [storedEq]
-      simpa only [appended, TashkinovSeriesDataAppend,
-        Fin.lastCases_castSucc] using rhoStable
+      simpa only [appended, TashkinovSeriesDataAppend, Fin.lastCases_castSucc] using rhoStable
     · simpa only [newChoice, appended, TashkinovSeriesDataAppend,
         Fin.lastCases_castSucc] using rhoFailure
   have newGammaRule : ParallelExtensionColor appended i.castSucc
       newChoice.selected newChoice.vertex gamma := by
-    change ParallelExtensionColor appended i.castSucc
-      choice.selected choice.vertex gamma
+    change ParallelExtensionColor appended i.castSucc choice.selected choice.vertex gamma
     exact (ParallelExtensionColorAppend series.data newTree newColoring
       newStored newEdges newKind newVertex newOutside newDelta newGamma i
       choice.selected choice.vertex gamma).2 gammaRule
-  have newSecondStableRelation : StableColoring
-      (appended.tree i.succ.castSucc)
+  have newSecondStableRelation : StableColoring (appended.tree i.succ.castSucc)
       (insert newChoice.color (TashkinovStoredColors appended i.castSucc))
       newChoice.selected secondStable := by
     change StableColoring (appended.tree i.succ.castSucc)
@@ -912,11 +894,9 @@ private theorem helper_branch_295.{u_1, u_2} :
       (gamma := gamma) (secondStable := secondStable)
     · simpa [appended, TashkinovSeriesDataAppend, i] using proper
     · simpa [appended, TashkinovSeriesDataAppend, i] using one
-    · simp only [TashkinovSeriesDataAppend,
-        Fin.lastCases_castSucc]
+    · simp only [TashkinovSeriesDataAppend, Fin.lastCases_castSucc]
       exact closed
-    · simp only [TashkinovSeriesDataAppend,
-        Fin.lastCases_castSucc]
+    · simp only [TashkinovSeriesDataAppend, Fin.lastCases_castSucc]
       exact notStrong
     · exact newNoRevisiting
     · exact newFailure
@@ -926,10 +906,8 @@ private theorem helper_branch_295.{u_1, u_2} :
     · exact newSecondStableRelation
     · exact newExit
     · simp [TashkinovSeriesDataAppend, newChoice, i]
-    · simpa [appended, TashkinovSeriesDataAppend, newColoring, i] using
-        currentProper
-    · simpa [appended, TashkinovSeriesDataAppend, newColoring, i] using
-        currentOne
+    · simpa [appended, TashkinovSeriesDataAppend, newColoring, i] using currentProper
+    · simpa [appended, TashkinovSeriesDataAppend, newColoring, i] using currentOne
     · simp [TashkinovSeriesDataAppend, newChoice, i]
     · simp [TashkinovSeriesDataAppend, newChoice, i]
     · simp [TashkinovSeriesDataAppend, i]
@@ -937,8 +915,7 @@ private theorem helper_branch_295.{u_1, u_2} :
     · simp [TashkinovSeriesDataAppend, newChoice, i]
     · simp [TashkinovSeriesDataAppend, newChoice, i]
     · simp [TashkinovSeriesDataAppend, i]
-    · simpa [appended, TashkinovSeriesDataAppend, newColoring, T, i] using
-        hclosure
+    · simpa [appended, TashkinovSeriesDataAppend, newColoring, T, i] using hclosure
     · simpa [appended, TashkinovSeriesDataAppend, T, i] using hordered
     · simpa [appended, TashkinovSeriesDataAppend, T, i] using hstrict
   obtain ⟨extended, hextended⟩ := TashkinovSeriesAppend G k rounds e0 input

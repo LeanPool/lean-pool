@@ -50,7 +50,7 @@ theorem tendsto_bilinearInvFourierInner
       (𝓝 (bilinearSliceLimitFormula f ℓ η)) := by
   let ψ : ↥(ℝ ∙ ℓ)ᗮ → ℂ := fun w => unitPhase 1 ⟪η, (w : Mom d)⟫_ℝ
   have hψc : Continuous ψ :=
-    (continuous_unitPhase 1).comp (continuous_const.inner continuous_subtype_val)
+    (continuous_unitPhase 1).comp (continuous_const.inner continuous_subtypeVal)
   have hψ : ∀ w, ‖ψ w‖ ≤ 1 := fun _ => (norm_unitPhase 1 _).le
   have hi := integrable_localizedSlice hL.continuous hs hℓ hψc hψ
   have hl := lipschitzWith_localizedSlice hR hL hs hb hℓ hψc hψ

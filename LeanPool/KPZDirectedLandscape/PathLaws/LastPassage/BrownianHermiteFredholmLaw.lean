@@ -201,9 +201,9 @@ theorem brownianChamberEntranceHistoryLaw_symmetric_hermite_multiplier (n k : �
       (∀ i j : Fin n, Integrable (fun y =>
         (g (Fin.last k) i y * q (Fin.last k) y) * hermiteMode j y)) ∧
       Integrable (fun Y => ∏ l : Fin (k + 1), ∏ i : Fin n,
-        q l ((Y l).1 i / Real.sqrt (t l : ℝ))) (brownianChamberEntranceHistoryLaw n t (k + 1)) ∧
+        q l ((Y l).val i / Real.sqrt (t l : ℝ))) (brownianChamberEntranceHistoryLaw n t (k + 1)) ∧
       (∫ Y, ∏ l : Fin (k + 1), ∏ i : Fin n,
-        q l ((Y l).1 i / Real.sqrt (t l : ℝ)) ∂brownianChamberEntranceHistoryLaw n t (k + 1)) =
+        q l ((Y l).val i / Real.sqrt (t l : ℝ)) ∂brownianChamberEntranceHistoryLaw n t (k + 1)) =
         (∏ l : Fin k, ∏ i : Fin n, (Real.sqrt (t l.succ : ℝ) /
           Real.sqrt (t l.castSucc : ℝ)) ^ i.val) *
           (Matrix.of fun i j : Fin n => ∫ y,
@@ -228,7 +228,7 @@ theorem brownianChamberEntranceHistoryLaw_symmetric_hermite_multiplier (n k : �
     intro l i x r hr
     let v : ℝ≥0 := ⟨1 - r ^ 2, (sub_pos.mpr hr).le⟩
     have hv : v = (t l.succ - t l.castSucc) / t l.succ := by
-      apply Subtype.ext
+      apply NNReal.eq
       exact (brownian_normalized_variance (ht.trans_le (hs.monotone (Fin.zero_le l.castSucc)))
         (hs Fin.castSucc_lt_succ)).symm
     have hi : Integrable (fun y => f l.castSucc i y * q l.castSucc y)
@@ -428,7 +428,7 @@ theorem brownian_hermite_endpoint_clock_factor (N k : ℕ) (t : ℕ → ℝ≥0)
       have h := brownian_normalized_correlation_clock (hpos k le_rfl) ht
       change Real.sqrt (t k : ℝ) / Real.sqrt (t 0 : ℝ) = Real.exp (-(s 0 - s k)) at h
       rw [show -(s 0 - s k) = s k - s 0 by ring] at h
-      rw [Real.exp_nat_mul, ← h, div_pow]
+      rw [Real.exp_natCast_mul, ← h, div_pow]
       rw [← mul_div_assoc]
       exact (mul_div_cancel_left₀ (v k) (hv 0 (Nat.zero_le _))).symm
 

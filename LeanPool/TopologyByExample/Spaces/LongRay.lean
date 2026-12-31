@@ -479,7 +479,7 @@ theorem not_countableChainCondition :
   let U : OmegaOne → Set OpenLongRay := fun α ↦
     Subtype.val ⁻¹' Ioo (toLex (α, q (1 / 4))) (toLex (α, q (1 / 2)))
   refine not_countableChainCondition_of_pairwise_disjoint (U := U)
-    (fun α ↦ isOpen_Ioo.preimage continuous_subtype_val) (fun α ↦ ?_) fun α β hαβ ↦ ?_
+    (fun α ↦ isOpen_Ioo.preimage continuous_subtypeVal) (fun α ↦ ?_) fun α β hαβ ↦ ?_
   · have h₁ : (toLex (α, q (1 / 4)) : LongRay) < toLex (α, q (3 / 8)) :=
       toLex_lt_toLex.2 (Or.inr ⟨rfl, show (q (1 / 4) : ℝ) < q (3 / 8) by simp only [q]; norm_num⟩)
     have h₂ : (toLex (α, q (3 / 8)) : LongRay) < toLex (α, q (1 / 2)) :=
@@ -495,7 +495,7 @@ def ofIoi (α : Ioi (⊥ : OmegaOne)) : OpenLongRay :=
 /-- The map `α ↦ (α, 0)` embeds the positive countable ordinals in the open long ray. -/
 theorem isInducing_ofIoi : IsInducing ofIoi :=
   isInducing_of_strictMono_of_continuous (fun _ _ h ↦ strictMono_ofOmegaOne h)
-    ((continuous_ofOmegaOne.comp continuous_subtype_val).subtype_mk _)
+    ((continuous_ofOmegaOne.comp continuous_subtypeVal).subtype_mk _)
 
 /-- The positive countable ordinals are not perfectly normal, by the argument for `ω₁`. -/
 theorem not_perfectlyNormalSpace_Ioi : ¬PerfectlyNormalSpace (Ioi (⊥ : OmegaOne)) := by

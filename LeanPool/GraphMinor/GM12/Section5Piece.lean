@@ -100,7 +100,7 @@ theorem edge_capUp (h : IsCappedSplit C P₁ P₂ ι D) (hΓ : IsCappedDrawing �
       have := hE hy
       rw [hΓ.1] at this
       exact capUp_subset_range _ this.1
-    have heq : capDown ι E = (fun y => (r y).1) '' E := by
+    have heq : capDown ι E = (fun y => (r y).val) '' E := by
       ext x
       constructor
       · rintro ⟨p, hp, rfl⟩
@@ -110,7 +110,7 @@ theorem edge_capUp (h : IsCappedSplit C P₁ P₂ ι D) (hΓ : IsCappedDrawing �
         exact ⟨p, hy, by simp [hri]⟩
     have hpcD : IsPathConnected (capDown ι E) := by
       rw [heq]
-      exact hEc.image' (continuous_subtype_val.comp_continuousOn (hr.mono hEr))
+      exact hEc.image' (continuous_subtypeVal.comp_continuousOn (hr.mono hEr))
     have hsubD : capDown ι E ⊆ Γ.U \ Γ.V := by
       rintro _ ⟨p, hp, rfl⟩
       have hx := hE hp
@@ -133,12 +133,12 @@ theorem exists_edge_capUp (h : IsCappedSplit C P₁ P₂ ι D) (hΓ : IsCappedDr
   have hy1 := hyU.1
   rw [hΓ.1] at hy1
   obtain ⟨p, hp, rfl⟩ := hy1
-  have hpV : p.1 ∉ Γ.V := fun hV => hyU.2 (by rw [hΓ.2]; exact ⟨p, hV, rfl⟩)
+  have hpV : p.val ∉ Γ.V := fun hV => hyU.2 (by rw [hΓ.2]; exact ⟨p, hV, rfl⟩)
   obtain ⟨f, hf, hpf⟩ := Γ.exists_edge_of_mem hp hpV
   have hP : f ⊆ P₁ := by
     rcases edge_side h hN hf with ⟨h1, -⟩ | ⟨-, h2⟩
     · exact h1
-    · exact (Set.disjoint_left.mp h2 hpf p.2).elim
+    · exact (Set.disjoint_left.mp h2 hpf p.property).elim
   have hup := edge_capUp h hΓ hf hP
   exact ⟨f, hf, hP, Γ₁.edge_eq_of_mem he hup hy ⟨p, hpf, rfl⟩⟩
 
@@ -155,9 +155,9 @@ theorem disc_capDown [Nonempty T] (h : IsCappedSplit C P₁ P₂ ι D) {Δ : Set
     exact ⟨(hr hx).choose⟩
   have hcP : CompactSpace P₁ := h.manifold₁.1
   obtain ⟨r, hrc, hri⟩ := exists_continuousOn_inv hι.continuous hι.injective
-  let f : T → S := fun y => (r y).1
+  let f : T → S := fun y => (r y).val
   let f' : S → T := fun x => if hx : x ∈ P₁ then ι ⟨x, hx⟩ else t₀
-  have hf : ContinuousOn f Δ := continuous_subtype_val.comp_continuousOn (hrc.mono hr)
+  have hf : ContinuousOn f Δ := continuous_subtypeVal.comp_continuousOn (hrc.mono hr)
   have hfi : ∀ X : Set T, X ⊆ range ι → f '' X = capDown ι X := by
     intro X hX
     ext x
@@ -240,14 +240,14 @@ theorem exists_piece [ConnectedSpace T] (h : IsCappedSplit C P₁ P₂ ι D)
   obtain ⟨u, v, hu, hv, hLp⟩ := hL.pull IsEmbedding.subtypeVal hrange
   have hLT : IsLineWithEnds (capUp ι L) (ι u) (ι v) := hLp.map_of_embedding hι
   have hne : ι u ≠ ι v := fun he => hst (by rw [← hu, ← hv, hιi he])
-  have hC : ∀ {x : S} {p : P₁}, p.1 = x → x ∈ P₂ → ∃ k, ι p ∈ discBd (closure (D k)) := by
+  have hC : ∀ {x : S} {p : P₁}, p.val = x → x ∈ P₂ → ∃ k, ι p ∈ discBd (closure (D k)) := by
     intro x p hp hx
-    have hm : x ∈ P₁ ∩ P₂ := ⟨hp ▸ p.2, hx⟩
+    have hm : x ∈ P₁ ∩ P₂ := ⟨hp ▸ p.property, hx⟩
     rw [h.inter] at hm
     obtain ⟨k, hk⟩ := mem_iUnion.mp hm
     refine ⟨k, ?_⟩
     rw [(cap_closure h k).2.1]
-    exact ⟨p, by change p.1 ∈ C k; rw [hp]; exact hk, rfl⟩
+    exact ⟨p, by change p.val ∈ C k; rw [hp]; exact hk, rfl⟩
   obtain ⟨i, hi⟩ := hC hu hs
   obtain ⟨j, hj⟩ := hC hv ht
   have hNT : Γ₁.IsNormal (capUp ι L) := by
@@ -264,8 +264,8 @@ theorem exists_piece [ConnectedSpace T] (h : IsCappedSplit C P₁ P₂ ι D)
     rintro k _ ⟨⟨p, hp, rfl⟩, hpc⟩
     have hdiff : ι p ∈ capUp ι (C k) := closure_diff_eq h k ▸
       ⟨hpc, fun hd => Set.disjoint_left.mp (h.D_off k) hd ⟨p, rfl⟩⟩
-    have hpC : p.1 ∈ C k := (mem_capUp_val hιi).mp hdiff
-    rcases hmeet p.1 hp (h.C_sub₂ k hpC) with he | he
+    have hpC : p.val ∈ C k := (mem_capUp_val hιi).mp hdiff
+    rcases hmeet p.val hp (h.C_sub₂ k hpC) with he | he
     · exact .inl (by rw [Subtype.ext (he.trans hu.symm)])
     · exact .inr (by rw [Subtype.ext (he.trans hv.symm)]; rfl)
   obtain ⟨R', Δ₁, Δ', hd⟩ := exists_sideData H h.surface_hat hLT hne hNT hsmallT hi hj hmeetT

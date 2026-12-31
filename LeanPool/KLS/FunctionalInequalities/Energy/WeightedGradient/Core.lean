@@ -179,9 +179,9 @@ theorem exists_smoothCore_tendsto (hac : (ν : Measure V) ≪ m)
       Tendsto
         (fun n ↦
           ((s n : Lp ℝ 2 (ν : Measure V)),
-            operator ν B hac ⟨s n, smoothCore_le_domain_operator ν B hac (s n).2⟩))
+            operator ν B hac ⟨s n, smoothCore_le_domain_operator ν B hac (s n).property⟩))
         atTop (𝓝 ((f : Lp ℝ 2 (ν : Measure V)), operator ν B hac f)) := by
-  obtain ⟨g, h, hfg⟩ := (mem_domain_operator_iff ν B hac _).mp f.2
+  obtain ⟨g, h, hfg⟩ := (mem_domain_operator_iff ν B hac _).mp f.property
   obtain ⟨K, hK⟩ := h.1
   obtain ⟨gSeq, hprop, hconv, hconvB⟩ :=
     LipschitzApproximation.exists_smooth_weighted_L2 ν m hac B g hK.locallyLipschitz h.memLp
@@ -202,7 +202,7 @@ theorem exists_smoothCore_tendsto (hac : (ν : Measure V) ≪ m)
         (htest n).memLp_apply.toLp (apply B (gSeq n)) :=
     fun n ↦ operator_apply ν B hac hfr (htest n) _ rfl
   have hTf : operator ν B hac f = h.memLp_apply.toLp (apply B g) :=
-    operator_apply ν B hac hfr h f.2 hfg
+    operator_apply ν B hac hfr h f.property hfg
   refine Tendsto.prodMk_nhds ?_ ?_
   · rw [hfg, tendsto_iff_norm_sub_tendsto_zero]
     have h1 :

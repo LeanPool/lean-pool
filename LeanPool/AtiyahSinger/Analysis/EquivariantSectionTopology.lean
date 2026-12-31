@@ -127,12 +127,12 @@ theorem contMDiffOn_euclidean_clm_of_basis
     ContMDiffOn J 𝓘(ℝ, EuclideanSpace ℂ (Fin r) →L[ℂ] EuclideanSpace ℂ (Fin r)) ∞ L W := by
   let F := EuclideanSpace ℂ (Fin r)
   have hsum : ContMDiffOn J 𝓘(ℝ, F →L[ℂ] F) ∞
-      (fun p ↦ ∑ l : Fin r, ContinuousLinearMap.smulRightL ℂ F F
+      (fun p ↦ ∑ l : Fin r, ContinuousLinearMap.smulRightL ℂ ℂ ℂ F F
         (PiLp.proj (𝕜 := ℂ) 2 (fun _ : Fin r ↦ ℂ) l)
         (L p (EuclideanSpace.single l 1))) W := by
     apply contMDiffOn_finsetSum
     intro l _
-    exact ((ContinuousLinearMap.smulRightL ℂ F F
+    exact ((ContinuousLinearMap.smulRightL ℂ ℂ ℂ F F
       (PiLp.proj (𝕜 := ℂ) 2 (fun _ : Fin r ↦ ℂ) l)).restrictScalars ℝ).contMDiff
       |>.comp_contMDiffOn (hcol l)
   apply hsum.congr

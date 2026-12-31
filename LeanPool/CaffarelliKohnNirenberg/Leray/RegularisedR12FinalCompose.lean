@@ -38,7 +38,7 @@ theorem regR12_hasDerivAt_of_inputs (ρ : RegMollifierProfile) (ε : ℝ) (hε :
         BesselPotentialSpace L2Vec3 ComplexVec3 ((2 * 2 : ℕ) : ℝ) 2),
       ∀ t : RegularizedMildTimeInterval T,
         regularisedBesselSobolevToL2CLM ((2 * 2 : ℕ) : ℝ) (by positivity) (v t) =
-          complexifyVectorL2 (regR12Curve ρ ε hε a ha t.1))
+          complexifyVectorL2 (regR12Curve ρ ε hε a ha t.val))
     (hPress :
       let p : ParabolicPoint → ℝ := forcedQuadPressure ρ ε hε (regR12Curve ρ ε hε a ha)
       ContinuousOn p (spaceTimeSet (Set.univ : Set Vec3) (Ioi 0)) ∧

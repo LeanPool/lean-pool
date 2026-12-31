@@ -219,32 +219,32 @@ def wholePlaneH2SecondDerivative (j k : Fin 2) :
 
 /-- The physical `L²` field of a first-order jet is its `none` coordinate. -/
 @[simp] theorem wholePlaneH1Embedding_apply (u : WholePlaneH1 F) :
-    wholePlaneH1Embedding F u = u.1 none :=
+    wholePlaneH1Embedding F u = u.val none :=
   rfl
 
 /-- The `j`-th stored weak derivative of a first-order jet is its `some j` coordinate. -/
 @[simp] theorem wholePlaneH1FirstDerivative_apply (j : Fin 2)
     (u : WholePlaneH1 F) :
-    wholePlaneH1FirstDerivative F j u = u.1 (some j) :=
+    wholePlaneH1FirstDerivative F j u = u.val (some j) :=
   rfl
 
 /-- The physical `L²` field of a second-order jet is its `Sum.inl none` coordinate. -/
 @[simp] theorem wholePlaneH2Embedding_apply (u : WholePlaneH2 F) :
-    wholePlaneH2Embedding F u = u.1 (Sum.inl none) :=
+    wholePlaneH2Embedding F u = u.val (Sum.inl none) :=
   rfl
 
 /-- The `j`-th stored first weak derivative of a second-order jet is its `Sum.inl (some j)`
 coordinate. -/
 @[simp] theorem wholePlaneH2FirstDerivative_apply (j : Fin 2)
     (u : WholePlaneH2 F) :
-    wholePlaneH2FirstDerivative F j u = u.1 (Sum.inl (some j)) :=
+    wholePlaneH2FirstDerivative F j u = u.val (Sum.inl (some j)) :=
   rfl
 
 /-- The stored ordered second weak derivative `∂_k ∂_j` of a second-order jet is its
 `Sum.inr (j, k)` coordinate. -/
 @[simp] theorem wholePlaneH2SecondDerivative_apply (j k : Fin 2)
     (u : WholePlaneH2 F) :
-    wholePlaneH2SecondDerivative F j k u = u.1 (Sum.inr (j, k)) :=
+    wholePlaneH2SecondDerivative F j k u = u.val (Sum.inr (j, k)) :=
   rfl
 
 /-- Exact first weak-derivative equation for a whole-plane `H¹` field. -/
@@ -253,7 +253,7 @@ theorem wholePlaneH1_firstDerivative_distribution (u : WholePlaneH1 F)
     ∂_{wholePlaneBasis j}
         (wholePlaneL2ToTempered F (wholePlaneH1Embedding F u)) =
       wholePlaneL2ToTempered F (wholePlaneH1FirstDerivative F j u) := by
-  exact (mem_wholePlaneH1Graph_iff F u.1).mp u.2 j
+  exact (mem_wholePlaneH1Graph_iff F u.val).mp u.property j
 
 /-- Exact first weak-derivative equation for a whole-plane `H²` field. -/
 theorem wholePlaneH2_firstDerivative_distribution (u : WholePlaneH2 F)
@@ -261,7 +261,7 @@ theorem wholePlaneH2_firstDerivative_distribution (u : WholePlaneH2 F)
     ∂_{wholePlaneBasis j}
         (wholePlaneL2ToTempered F (wholePlaneH2Embedding F u)) =
       wholePlaneL2ToTempered F (wholePlaneH2FirstDerivative F j u) := by
-  exact (mem_wholePlaneH2Graph_iff F u.1).mp u.2 |>.1 j
+  exact (mem_wholePlaneH2Graph_iff F u.val).mp u.property |>.1 j
 
 /-- Exact ordered second weak-derivative equation for a whole-plane `H²`
 field. -/
@@ -270,21 +270,21 @@ theorem wholePlaneH2_secondDerivative_distribution (u : WholePlaneH2 F)
     ∂_{wholePlaneBasis k}
         (wholePlaneL2ToTempered F (wholePlaneH2FirstDerivative F j u)) =
       wholePlaneL2ToTempered F (wholePlaneH2SecondDerivative F j k u) := by
-  exact (mem_wholePlaneH2Graph_iff F u.1).mp u.2 |>.2 j k
+  exact (mem_wholePlaneH2Graph_iff F u.val).mp u.property |>.2 j k
 
 /-- Every coordinate projection of an `H¹` graph jet is bounded by its graph
 norm. -/
 theorem norm_wholePlaneH1_coordinate_le (u : WholePlaneH1 F)
     (i : WholePlaneJet1Index) :
-    ‖u.1 i‖ ≤ ‖u‖ := by
-  exact PiLp.norm_apply_le u.1 i
+    ‖u.val i‖ ≤ ‖u‖ := by
+  exact PiLp.norm_apply_le u.val i
 
 /-- Every coordinate projection of an `H²` graph jet is bounded by its graph
 norm. -/
 theorem norm_wholePlaneH2_coordinate_le (u : WholePlaneH2 F)
     (i : WholePlaneJet2Index) :
-    ‖u.1 i‖ ≤ ‖u‖ := by
-  exact PiLp.norm_apply_le u.1 i
+    ‖u.val i‖ ≤ ‖u‖ := by
+  exact PiLp.norm_apply_le u.val i
 
 /-- The physical `L²` field of an `H¹` element is bounded by its graph norm. -/
 theorem norm_wholePlaneH1Embedding_le (u : WholePlaneH1 F) :
@@ -397,7 +397,7 @@ theorem wholePlaneH2SecondDerivative_ofWeakDerivatives
 theorem wholePlaneH1Embedding_injective :
     Function.Injective (wholePlaneH1Embedding F) := by
   intro u v huv
-  change u.1 none = v.1 none at huv
+  change u.val none = v.val none at huv
   apply Subtype.ext
   apply PiLp.ext
   intro q
@@ -405,19 +405,19 @@ theorem wholePlaneH1Embedding_injective :
   | none => exact huv
   | some j =>
       apply wholePlaneL2ToTempered_injective F
-      rw [← (mem_wholePlaneH1Graph_iff F u.1).mp u.2 j,
-        ← (mem_wholePlaneH1Graph_iff F v.1).mp v.2 j, huv]
+      rw [← (mem_wholePlaneH1Graph_iff F u.val).mp u.property j,
+        ← (mem_wholePlaneH1Graph_iff F v.val).mp v.property j, huv]
 
 /-- The physical projection from the weak `H²` graph is injective. -/
 theorem wholePlaneH2Embedding_injective :
     Function.Injective (wholePlaneH2Embedding F) := by
   intro u v huv
-  change u.1 (Sum.inl none) = v.1 (Sum.inl none) at huv
+  change u.val (Sum.inl none) = v.val (Sum.inl none) at huv
   have hfirst (j : Fin 2) :
-      u.1 (Sum.inl (some j)) = v.1 (Sum.inl (some j)) := by
+      u.val (Sum.inl (some j)) = v.val (Sum.inl (some j)) := by
     apply wholePlaneL2ToTempered_injective F
-    rw [← (mem_wholePlaneH2Graph_iff F u.1).mp u.2 |>.1 j,
-      ← (mem_wholePlaneH2Graph_iff F v.1).mp v.2 |>.1 j, huv]
+    rw [← (mem_wholePlaneH2Graph_iff F u.val).mp u.property |>.1 j,
+      ← (mem_wholePlaneH2Graph_iff F v.val).mp v.property |>.1 j, huv]
   apply Subtype.ext
   apply PiLp.ext
   intro q
@@ -428,8 +428,8 @@ theorem wholePlaneH2Embedding_injective :
       | some j => exact hfirst j
   | inr q =>
       apply wholePlaneL2ToTempered_injective F
-      rw [← (mem_wholePlaneH2Graph_iff F u.1).mp u.2 |>.2 q.1 q.2,
-        ← (mem_wholePlaneH2Graph_iff F v.1).mp v.2 |>.2 q.1 q.2,
+      rw [← (mem_wholePlaneH2Graph_iff F u.val).mp u.property |>.2 q.1 q.2,
+        ← (mem_wholePlaneH2Graph_iff F v.val).mp v.property |>.2 q.1 q.2,
         hfirst q.1]
 
 end Characterization
@@ -476,36 +476,36 @@ theorem norm_wholePlaneH2ToH1Ambient_le (u : WholePlaneH2Ambient F) :
 
 /-- The linear map underlying the canonical embedding `H² → H¹`. -/
 def wholePlaneH2ToH1Linear : WholePlaneH2 F →ₗ[ℂ] WholePlaneH1 F where
-  toFun u := ⟨wholePlaneH2ToH1Ambient F u.1, by
+  toFun u := ⟨wholePlaneH2ToH1Ambient F u.val, by
     rw [mem_wholePlaneH1Graph_iff]
     intro j
     simpa only [wholePlaneH2ToH1Ambient_apply] using
-      (mem_wholePlaneH2Graph_iff F u.1).mp u.2 |>.1 j⟩
+      (mem_wholePlaneH2Graph_iff F u.val).mp u.property |>.1 j⟩
   map_add' u v := by
     apply Subtype.ext
-    exact (wholePlaneH2ToH1Ambient F).map_add u.1 v.1
+    exact (wholePlaneH2ToH1Ambient F).map_add u.val v.val
   map_smul' c u := by
     apply Subtype.ext
-    exact (wholePlaneH2ToH1Ambient F).map_smul c u.1
+    exact (wholePlaneH2ToH1Ambient F).map_smul c u.val
 
 /-- Canonical continuous inclusion from the weak graph `H²` into `H¹`. -/
 def wholePlaneH2ToH1 : WholePlaneH2 F →L[ℂ] WholePlaneH1 F :=
   (wholePlaneH2ToH1Linear F).mkContinuous 1 fun u => by
     rw [one_mul]
-    exact norm_wholePlaneH2ToH1Ambient_le F u.1
+    exact norm_wholePlaneH2ToH1Ambient_le F u.val
 
 /-- The canonical inclusion `H² → H¹` preserves the physical `L²` field. -/
 theorem wholePlaneH1Embedding_H2ToH1 (u : WholePlaneH2 F) :
     wholePlaneH1Embedding F (wholePlaneH2ToH1 F u) =
       wholePlaneH2Embedding F u := by
-  exact wholePlaneH2ToH1Ambient_apply F u.1 none
+  exact wholePlaneH2ToH1Ambient_apply F u.val none
 
 /-- The canonical inclusion `H² → H¹` preserves the stored first weak derivatives. -/
 theorem wholePlaneH1FirstDerivative_H2ToH1 (u : WholePlaneH2 F)
     (j : Fin 2) :
     wholePlaneH1FirstDerivative F j (wholePlaneH2ToH1 F u) =
       wholePlaneH2FirstDerivative F j u := by
-  exact wholePlaneH2ToH1Ambient_apply F u.1 (some j)
+  exact wholePlaneH2ToH1Ambient_apply F u.val (some j)
 
 /-- Ambient first-derivative row: its physical coordinate is ∂_j u and
 its first-derivative coordinates are the ordered derivatives ∂_k ∂_j u. -/
@@ -559,25 +559,25 @@ theorem norm_wholePlaneFirstDerivativeToH1AmbientLinear_le
 /-- The linear map underlying D_j : H² → H¹. -/
 def wholePlaneFirstDerivativeToH1Linear (j : Fin 2) :
     WholePlaneH2 F →ₗ[ℂ] WholePlaneH1 F where
-  toFun u := ⟨wholePlaneFirstDerivativeToH1AmbientLinear F j u.1, by
+  toFun u := ⟨wholePlaneFirstDerivativeToH1AmbientLinear F j u.val, by
     rw [mem_wholePlaneH1Graph_iff]
     intro k
     simpa only [wholePlaneFirstDerivativeToH1AmbientLinear_apply,
       wholePlaneFirstDerivativeToH1AmbientLinear_apply_some] using
-      (mem_wholePlaneH2Graph_iff F u.1).mp u.2 |>.2 j k⟩
+      (mem_wholePlaneH2Graph_iff F u.val).mp u.property |>.2 j k⟩
   map_add' u v := by
     apply Subtype.ext
-    exact (wholePlaneFirstDerivativeToH1AmbientLinear F j).map_add u.1 v.1
+    exact (wholePlaneFirstDerivativeToH1AmbientLinear F j).map_add u.val v.val
   map_smul' c u := by
     apply Subtype.ext
-    exact (wholePlaneFirstDerivativeToH1AmbientLinear F j).map_smul c u.1
+    exact (wholePlaneFirstDerivativeToH1AmbientLinear F j).map_smul c u.val
 
 /-- The j-th weak derivative as a bounded map H² → H¹. -/
 def wholePlaneFirstDerivativeToH1 (j : Fin 2) :
     WholePlaneH2 F →L[ℂ] WholePlaneH1 F :=
   (wholePlaneFirstDerivativeToH1Linear F j).mkContinuous 1 fun u => by
     rw [one_mul]
-    exact norm_wholePlaneFirstDerivativeToH1AmbientLinear_le F j u.1
+    exact norm_wholePlaneFirstDerivativeToH1AmbientLinear_le F j u.val
 
 /-- The `H¹` element `∂_j u` extracted from `u : H²` has as physical `L²` field the first weak
 derivative `∂_j u` stored by `u`. -/
@@ -585,7 +585,7 @@ theorem wholePlaneH1Embedding_firstDerivativeToH1
     (u : WholePlaneH2 F) (j : Fin 2) :
     wholePlaneH1Embedding F (wholePlaneFirstDerivativeToH1 F j u) =
       wholePlaneH2FirstDerivative F j u :=
-  wholePlaneFirstDerivativeToH1AmbientLinear_apply F j u.1
+  wholePlaneFirstDerivativeToH1AmbientLinear_apply F j u.val
 
 /-- The `H¹` element `∂_j u` extracted from `u : H²` stores as its `k`-th weak derivative the
 ordered second derivative `∂_k ∂_j u` of `u`. -/
@@ -594,7 +594,7 @@ theorem wholePlaneH1FirstDerivative_firstDerivativeToH1
     wholePlaneH1FirstDerivative F k
         (wholePlaneFirstDerivativeToH1 F j u) =
       wholePlaneH2SecondDerivative F j k u :=
-  wholePlaneFirstDerivativeToH1AmbientLinear_apply_some F j k u.1
+  wholePlaneFirstDerivativeToH1AmbientLinear_apply_some F j k u.val
 
 /-- Coordinate orthonormal basis of the transverse Euclidean plane. -/
 def wholePlaneOrthonormalBasis : OrthonormalBasis (Fin 2) ℝ WholePlane where

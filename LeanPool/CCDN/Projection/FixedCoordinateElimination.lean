@@ -173,7 +173,7 @@ theorem fixedCoordinateElimination_isIntegral {n : ℕ}
         (fun i => integerLinearForm (finEliminationMatrix b i)))).IsIntegral := by
   let H := projectiveClosureIdeal I
   let e := renameEquiv ℚ (closurePivotEquiv n)
-  let J := H.map e
+  let J := H.map e.toRingHom
   let F := e (scaledHomogenize f.totalDegree 1 f)
   let c := closureEliminationDirection b
   have hc : (c none : ℚ) ≠ 0 := hb

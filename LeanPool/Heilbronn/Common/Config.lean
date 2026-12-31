@@ -139,7 +139,7 @@ theorem inTri_pos {X A B C : Point} (h : InTriangle X A B C) : 0 < sarea A B C :
 theorem minTriangleArea_affineMap (a b c d e f : ℝ) (P : Fin n → Point) :
     minTriangleArea (affineMap a b c d e f ∘ P) = |a * d - b * c| * minTriangleArea P := by
   rcases lt_or_ge n 3 with hn | hn
-  · have : IsEmpty (Triple n) := ⟨fun t => by have := t.1.2.2.2; omega⟩
+  · have : IsEmpty (Triple n) := ⟨fun t => by have := t.val.2.2.isLt; omega⟩
     rw [minTriangleArea_def, minTriangleArea_def, Real.iInf_of_isEmpty, Real.iInf_of_isEmpty,
       mul_zero]
   obtain ⟨i, j, k, hij, hjk, hmin⟩ := exists_minTriangleArea_eq hn P

@@ -49,7 +49,7 @@ def p11cBRotCLM (U : Matrix (Fin 2) (Fin 2) ℝ) : Phase 2 →L[ℝ] Phase 2 :=
 
 theorem p11cB_rotCLM_apply (U : Matrix (Fin 2) (Fin 2) ℝ) (z : Phase 2) :
     p11cBRotCLM U z = p11cRotateSlow U z := by
-  simp [p11cBRotCLM, p11cRotateSlow, Matrix.toLin'_apply]
+  simp [p11cBRotCLM, p11cRotateSlow]
 
 /-- Diagonal derivatives are natural for linear changes of variable. -/
 theorem p11cB_diag_comp {f : Phase 2 → ℝ} (hf : AnalyticAt ℝ f 0) (U : Matrix (Fin 2) (Fin 2) ℝ)

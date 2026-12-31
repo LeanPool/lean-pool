@@ -48,7 +48,7 @@ theorem tune_product (hs : 3 / 2 < s.re) :
   · simp [tune]
   intro m n h
   simp only [term_def₀ A.tune_zero, tune, A.coeff_mul h, Int.cast_mul, Nat.cast_mul,
-    Complex.natCast_mul_natCast_cpow]
+    Complex.natCast_mul_cpow]
   rw [mul_mul_mul_comm]
 
 private theorem sum_rec {f : ℕ → ℂ} {t d : ℂ} (hf : Summable f)
@@ -68,7 +68,7 @@ theorem factor (hs : 3 / 2 < s.re) (q : Nat.Primes) :
     ((A.poly q).eval₂ (Int.castRingHom ℂ) ((q : ℂ)^(-s)))⁻¹ =
       ∑' k : ℕ, term A.tune s (q.val ^ k) := by
   have hi : Function.Injective (fun k : ℕ => q.val ^ k) :=
-    (pow_right_strictMono₀ q.2.one_lt).injective
+    (pow_right_strictMono₀ q.property.one_lt).injective
   simp only [poly, Polynomial.eval₂_add, Polynomial.eval₂_sub, Polynomial.eval₂_one,
     Polynomial.eval₂_mul, Polynomial.eval₂_pow, Polynomial.eval₂_C, Polynomial.eval₂_X,
     Int.coe_castRingHom]
@@ -80,7 +80,7 @@ theorem factor (hs : 3 / 2 < s.re) (q : Nat.Primes) :
     rw [pp]
     have h j : ((q.val ^ (j+1) : ℕ) : ℂ) ^ (-s) =
         ((q.val ^ j : ℕ) : ℂ) ^ (-s) * (q : ℂ)^(-s) := by
-      rw [pow_succ, Nat.cast_mul, Complex.natCast_mul_natCast_cpow]
+      rw [pow_succ, Nat.cast_mul, Complex.natCast_mul_cpow]
     rw [Int.cast_sub, Int.cast_mul, Int.cast_mul, h (k+1), h k]
     ring
 

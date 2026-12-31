@@ -232,7 +232,7 @@ theorem exists_primitive_scaling {x : LaurentSeries L} (hx : x ≠ 0) (M : Submo
   have hcoeffN' : ∀ n, x.coeff n ∈ Submodule.span ℤ (T : Set L) := fun n => by
     rw [hTspan]; exact Submodule.subset_span ⟨n, rfl⟩
   have hTne : T.Nonempty := by
-    rw [Finset.nonempty_iff_ne_empty]
+    rw [← Finset.ne_empty_iff_nonempty]
     rintro rfl
     apply hn₁
     simpa using hcoeffN' n₁
@@ -242,13 +242,13 @@ theorem exists_primitive_scaling {x : LaurentSeries L} (hx : x ≠ 0) (M : Submo
   have hc0 : c ≠ 0 := by
     intro hc
     have h := hvx n₁
-    rw [hc, map_zero, le_zero_iff, map_eq_zero] at h
+    rw [hc, map_zero, nonpos_iff_eq_zero, map_eq_zero] at h
     exact hn₁ h
   obtain ⟨n₀, hn₀⟩ := hTsub hcT
   refine ⟨c, hc0, fun n => ?_, n₀, by grind⟩
   rw [← A.valuation_le_one_iff, map_mul, map_inv₀]
   have hc' : A.valuation c ≠ 0 := by simpa using hc0
-  rw [inv_mul_le_one₀ (zero_lt_iff.mpr hc')]
+  rw [inv_mul_le_one₀ (pos_iff_ne_zero.mpr hc')]
   exact hvx n
 
 theorem exists_primitive_form {x : LaurentSeries L} (hx : x ≠ 0) (M : Submodule ℤ L) (hM : M.FG)
@@ -290,13 +290,15 @@ theorem laurentBaseChange_le_adjoin_gensZ : FF ≤ adjoin L (gensZ L Γ) := by
   change adjoin L _ ≤ adjoin L (gensZ L Γ)
   rw [adjoin_le_iff]
   rintro _ ⟨x, hx, rfl⟩
-  have hx' : x ∈ Subfield.closure (Set.range (algebraMap ℚ (LaurentSeries ℚ)) ∪ intFormRatiosC ℚ Γ)
-    :=
-    hx
+  have hx' : x ∈ Subfield.closure
+      (Set.range (algebraMap ℚ (LaurentSeries ℚ)) ∪ intFormRatiosC ℚ Γ) := by
+    rwa [qExpFunctionFieldC, SetLike.mem_coe, ← IntermediateField.mem_toSubfield,
+      IntermediateField.adjoin_toSubfield] at hx
   have hmap : coeffEmb L x ∈ (Subfield.closure
       (Set.range (algebraMap ℚ (LaurentSeries ℚ)) ∪ intFormRatiosC ℚ Γ)).map (coeffEmb L) :=
     ⟨x, hx', rfl⟩
   rw [RingHom.map_field_closure] at hmap
+  rw [SetLike.mem_coe, ← IntermediateField.mem_toSubfield]
   refine (Subfield.closure_le.mpr ?_) hmap
   rintro _ ⟨z, hz | hz, rfl⟩
   · obtain ⟨c, rfl⟩ := hz
@@ -362,7 +364,7 @@ theorem exists_frac_form (f : FF) (hf : f ≠ 0) :
     ∃ c : L, c ≠ 0 ∧ ∃ x₀ y₀ : LaurentSeries A, ϖ A x₀ ≠ 0 ∧ ϖ A y₀ ≠ 0 ∧
       (f : LaurentSeries L) * ι A y₀ = algebraMap L (LaurentSeries L) c * ι A x₀ := by
   have hfF : (f : LaurentSeries L) ∈ adjoin L (gensZ L Γ) :=
-    laurentBaseChange_le_adjoin_gensZ L Γ f.2
+    laurentBaseChange_le_adjoin_gensZ L Γ f.property
   obtain ⟨r, hr, s, hs, hrs⟩ := (mem_adjoin_iff_div (F := L)).mp hfF
   have hf0' : (f : LaurentSeries L) ≠ 0 := fun h => hf (Subtype.ext h)
   have hr0 : r ≠ 0 := by grind
@@ -424,7 +426,7 @@ local notation "kk" => IsLocalRing.ResidueField A
 theorem exists_witness (f : gaussRing A Γ) :
     ∃ p : LaurentSeries A × LaurentSeries A,
       ϖ A p.2 ≠ 0 ∧ ((f : FF) : LaurentSeries L) * ι A p.2 = ι A p.1 := by
-  obtain ⟨x, y, hy, h⟩ := f.2
+  obtain ⟨x, y, hy, h⟩ := f.property
   exact ⟨(x, y), hy, h⟩
 
 def wit (f : gaussRing A Γ) : LaurentSeries A × LaurentSeries A :=
@@ -571,7 +573,7 @@ theorem exists_primitive_poly {r : L[X]} (hr : r ≠ 0) :
   have hcA : ∀ n, (r.coeff n₀)⁻¹ * r.coeff n ∈ A := fun n => by
     rw [← A.valuation_le_one_iff, map_mul, map_inv₀]
     have hc' : A.valuation (r.coeff n₀) ≠ 0 := by simpa using hc0
-    rw [inv_mul_le_one₀ (zero_lt_iff.mpr hc')]
+    rw [inv_mul_le_one₀ (pos_iff_ne_zero.mpr hc')]
     exact hvx n
   obtain ⟨r₀, hr₀⟩ : ∃ r₀ : A[X], r₀.map A.subtype = C (r.coeff n₀)⁻¹ * r := by
     rw [← Polynomial.mem_lifts, Polynomial.lifts_iff_coeff_lifts]
@@ -689,7 +691,8 @@ theorem exists_resHom_eq {z : LaurentSeries kk} (hz : z ∈ qExpFunctionFieldC k
     rw [Subfield.closure_le]
     rintro z (⟨t, rfl⟩ | ⟨k, f, g, pf, pg, hf, hg, hg0, rfl⟩)
     · obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective t
-      exact ⟨⟨_, (algebraMap_mem_gaussRing_iff A Γ (a : L)).mpr a.2⟩, resHom_algebraMap A Γ a _⟩
+      exact ⟨⟨_, (algebraMap_mem_gaussRing_iff A Γ (a : L)).mpr a.property⟩,
+          resHom_algebraMap A Γ a _⟩
     · have hgQ : intSeriesC ℚ pg ≠ 0 := intSeriesC_ne_zero_rat hg0
       have hmem : ι A (intSeriesA A pf) / ι A (intSeriesA A pg) ∈ FF := by
         have h := coeffEmb_mem_laurentBaseChange L (div_mem_qExpFunctionFieldC f g hf hg hgQ)
@@ -706,7 +709,9 @@ theorem exists_resHom_eq {z : LaurentSeries kk} (hz : z ∈ qExpFunctionFieldC k
       have hO : (⟨_, hmem⟩ : FF) ∈ gaussRing A Γ := (mem_gaussRing_iff A Γ _).mpr ⟨_, _, hϖg, hw⟩
       refine ⟨⟨_, hO⟩, ?_⟩
       rw [resHom_eq A Γ (f := ⟨_, hO⟩) hϖg hw, ϖ_intSeriesA, ϖ_intSeriesA]
-  obtain ⟨f, hf⟩ := hle (show z ∈ Subfield.closure _ from hz)
+  rw [qExpFunctionFieldC, ← IntermediateField.mem_toSubfield,
+    IntermediateField.adjoin_toSubfield] at hz
+  obtain ⟨f, hf⟩ := hle hz
   exact ⟨f, hf⟩
 
 theorem exists_adjoin_coe_eq_resHom {g : FF} (hgK : g ∈ IntermediateField.adjoin L {(jF Γ : FF)})
@@ -813,7 +818,7 @@ theorem card_le_finrank_of_linearIndependent
   by_contra hlt
   push Not at hlt
   have hb : ∀ i : s, ∃ b : gaussRing A Γ, resHom A Γ b = ((i : Fb) : LaurentSeries kk) :=
-    fun i => exists_resHom_eq A Γ (i : Fb).2
+    fun i => exists_resHom_eq A Γ (i : Fb).property
   choose b hb using hb
   let v : s → FF := fun i => (b i : FF)
   have hdep : ¬ LinearIndependent K0 v := by
@@ -829,11 +834,11 @@ theorem card_le_finrank_of_linearIndependent
     intro h0
     apply hi₁
     have := hi₀ i₁ (Finset.mem_univ _)
-    rw [h0, map_zero, le_zero_iff, Valuation.zero_iff] at this
+    rw [h0, map_zero, nonpos_iff_eq_zero, Valuation.zero_iff] at this
     exact ZeroMemClass.coe_eq_zero.mp this
   have hvpos : 0 < (gaussRing A Γ).valuation ((g i₀ : K0) : FF) := (Valuation.pos_iff _).mpr hgi₀
   let c : s → FF := fun o => ((g o : K0) : FF) / ((g i₀ : K0) : FF)
-  have hcK : ∀ o, c o ∈ K0 := fun o => div_mem (g o).2 (g i₀).2
+  have hcK : ∀ o, c o ∈ K0 := fun o => div_mem (g o).property (g i₀).property
   have hcO : ∀ o, c o ∈ gaussRing A Γ := fun o => by
     rw [← (gaussRing A Γ).valuation_le_one_iff]
     change (gaussRing A Γ).valuation (_ / _) ≤ 1
@@ -918,7 +923,7 @@ theorem finite_adjoin_adjoin {x t : F}
           IntermediateField.adjoin_simple_le_iff.mpr
             ((IntermediateField.mem_restrictScalars K).mpr (IntermediateField.mem_adjoin_simple_self
               Kt x))
-        exact hle a.2
+        exact hle a.property
       have : (a • y : F) = (⟨(a : F), haE⟩ : E) • y := rfl
       rw [this]
       exact Submodule.smul_mem _ _ hy
@@ -976,7 +981,7 @@ theorem finiteDimensional_adjoin_of_transcendental {x t : F}
   obtain ⟨g, hg, i₁, hi₁⟩ := Fintype.not_linearIndependent_iff.mp hdep
   have hrs : ∀ i, ∃ r s : K[X], aeval x s ≠ 0 ∧ ((g i : Kx) : F) * aeval x s = aeval x r := by
     intro i
-    obtain ⟨r, s, h⟩ := (mem_adjoin_simple_iff K ((g i : Kx) : F)).mp (g i).2
+    obtain ⟨r, s, h⟩ := (mem_adjoin_simple_iff K ((g i : Kx) : F)).mp (g i).property
     by_cases hs : aeval x s = 0
     · refine ⟨0, 1, by rw [map_one]; exact one_ne_zero, ?_⟩
       rw [h, hs, div_zero, zero_mul, map_zero]

@@ -105,14 +105,14 @@ private theorem midpoint_tube_pointwise {T : NNReal} (hT : (0 : ℝ) < T)
   have hst : s < T := by dsimp [s]; change (T : ℝ) / 2 < T; linarith
   have hsval : (s : ℝ) = (T : ℝ) / 2 := rfl
   by_cases ht : (t : ℝ) ≤ s
-  · let u : Icc (0 : ℝ) (s : ℝ) := ⟨t, t.2.1, ht⟩
+  · let u : Icc (0 : ℝ) (s : ℝ) := ⟨t, t.property.1, ht⟩
     have hb := (ContinuousMap.norm_coe_le_norm
       (prefixPath hst.le p - brownianBridgePath hs x ((x+y)/2+K*T)
         (ContinuousMap.const NNReal 0)) u).trans_lt hp.1
     have he : (prefixPath hst.le p - brownianBridgePath hs x ((x+y)/2+K*T)
         (ContinuousMap.const NNReal 0)) u =
         p t - (x + (t : ℝ) / T * (y-x) + 2*K*min (t : ℝ) ((T : ℝ)-t)) := by
-      simp only [ContinuousMap.sub_apply, prefixPath, brownianBridgePath,
+      simp only [sub_apply, prefixPath, brownianBridgePath,
         ContinuousMap.coe_mk, ContinuousMap.const, sub_zero, mul_zero]
       rw [min_eq_left (by rw [hsval] at ht; linarith)]
       dsimp [u]
@@ -122,14 +122,14 @@ private theorem midpoint_tube_pointwise {T : NNReal} (hT : (0 : ℝ) < T)
     rw [he, Real.norm_eq_abs] at hb
     exact hb
   · have ht' : (s : ℝ) ≤ t := le_of_not_ge ht
-    let u : Icc (s : ℝ) (T : ℝ) := ⟨t, ht', t.2.2⟩
+    let u : Icc (s : ℝ) (T : ℝ) := ⟨t, ht', t.property.2⟩
     have hb := (ContinuousMap.norm_coe_le_norm
       (bridgeSuffix (c := s) p - brownianBridgePath (s := (s : ℝ)) (t := (T : ℝ)) hst
         ((x+y)/2+K*T) y (ContinuousMap.const NNReal 0)) u).trans_lt hp.2
     have he : (bridgeSuffix (c := s) p - brownianBridgePath (s := (s : ℝ)) (t := (T : ℝ)) hst
         ((x+y)/2+K*T) y (ContinuousMap.const NNReal 0)) u =
         p t - (x + (t : ℝ) / T * (y-x) + 2*K*min (t : ℝ) ((T : ℝ)-t)) := by
-      simp only [ContinuousMap.sub_apply, bridgeSuffix, brownianBridgePath,
+      simp only [sub_apply, bridgeSuffix, brownianBridgePath,
         ContinuousMap.coe_mk, ContinuousMap.const, sub_zero, mul_zero]
       rw [min_eq_right (by rw [hsval] at ht'; linarith)]
       dsimp [u]
@@ -188,7 +188,7 @@ theorem ch_central_bridge_headroom (n : ℕ) (K U d h : ℝ)
           2*K*min (t : ℝ) ((T : ℝ)-t))| < ρ :=
       midpoint_tube_pointwise hT K ρ (x i) (y i) (P i) (hP i (mem_univ i)) t
     have hw (t : Icc (0 : ℝ) (T : ℝ)) : 0 ≤ (t : ℝ) / T ∧ (t : ℝ) / T ≤ 1 :=
-      ⟨div_nonneg t.2.1 hT.le, (div_le_one hT).2 t.2.2⟩
+      ⟨div_nonneg t.property.1 hT.le, (div_le_one hT).2 t.property.2⟩
     constructor
     · intro t
       apply Fin.strictMono_iff_lt_succ.mpr
@@ -200,7 +200,7 @@ theorem ch_central_bridge_headroom (n : ℕ) (K U d h : ℝ)
       nlinarith
     · intro t
       have ht := abs_lt.mp (htube 0 t)
-      have hclear := ch_central_tent_clearance hT hK t.2.1 t.2.2 (hfL t) (hfR t)
+      have hclear := ch_central_tent_clearance hT hK t.property.1 t.property.2 (hfL t) (hfR t)
       linarith
   -- Independence multiplies the scalar masses, then monotonicity reaches B.
   have hmass : q ^ (n+1) ≤ (Measure.pi μ) B := by

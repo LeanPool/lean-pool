@@ -181,8 +181,8 @@ theorem exists_inverseAffineHomotopy (S₀ S₁ : TangentNormalSplitting f hf) :
       (fun p : I × TotalSpace (V × V) (νP ×ᵇ νP) ↦ p.2.proj)
     · exact (S₀.totalHomeomorph f hf).symm.continuous.comp continuous_snd
     · exact (S₁.totalHomeomorph f hf).symm.continuous.comp continuous_snd
-    · exact continuous_const.sub (continuous_subtype_val.comp continuous_fst)
-    · exact continuous_subtype_val.comp continuous_fst
+    · exact continuous_const.sub (continuous_subtypeVal.comp continuous_fst)
+    · exact continuous_subtypeVal.comp continuous_fst
   have hB : Continuous B := by
     let B₀ : I × TotalSpace VT νT → TotalSpace VT νT := fun p ↦
       ⟨p.2.proj, (1 + (p.1 : ℝ)) • p.2.snd +
@@ -192,8 +192,8 @@ theorem exists_inverseAffineHomotopy (S₀ S₁ : TangentNormalSplitting f hf) :
       · exact continuous_snd
       · exact (S₁.totalHomeomorph f hf).symm.continuous.comp
           ((S₀.totalHomeomorph f hf).continuous.comp continuous_snd)
-      · exact continuous_const.add (continuous_subtype_val.comp continuous_fst)
-      · exact (continuous_subtype_val.comp continuous_fst).neg
+      · exact continuous_const.add (continuous_subtypeVal.comp continuous_fst)
+      · exact (continuous_subtypeVal.comp continuous_fst).neg
     apply ((S₀.totalHomeomorph f hf).continuous.comp hB₀).congr
     intro p
     apply congrArg (fun w ↦ (⟨p.2.proj, w⟩ : TotalSpace (V × V) (νP ×ᵇ νP)))

@@ -29,14 +29,23 @@ open TopologyByExample.SequentialInverseLimit
 
 namespace TopologyByExample.BucketHandle
 
+/-- Dividing a point of the unit interval by a power of two stays in the unit interval. -/
+theorem div_two_pow_mem_unitInterval (n : ℕ) (x : unitInterval) :
+    (x : ℝ) / (2 : ℝ) ^ n ∈ unitInterval := by
+  constructor
+  · exact div_nonneg x.property.1 (by positivity)
+  · apply (div_le_iff₀ (by positivity : (0 : ℝ) < 2 ^ n)).mpr
+    simpa only [one_mul] using x.property.2.trans (one_le_pow₀ (by norm_num : (1 : ℝ) ≤ 2))
+
+/-- Dividing by a power of two is a continuous self-map of the unit interval. -/
+theorem continuous_div_two_pow (n : ℕ) : Continuous fun x : unitInterval ↦
+    (⟨(x : ℝ) / (2 : ℝ) ^ n, div_two_pow_mem_unitInterval n x⟩ : unitInterval) := by
+  fun_prop
+
 /-- Coordinates of a visible arc in the tent-map inverse limit. -/
 def arcCoordinate (n : ℕ) : C(unitInterval, unitInterval) where
-  toFun x := ⟨(x : ℝ) / (2 : ℝ) ^ n, by
-    constructor
-    · exact div_nonneg x.property.1 (by positivity)
-    · apply (div_le_iff₀ (by positivity : (0 : ℝ) < 2 ^ n)).mpr
-      simpa only [one_mul] using x.property.2.trans (one_le_pow₀ (by norm_num : (1 : ℝ) ≤ 2))⟩
-  continuous_toFun := by fun_prop
+  toFun x := ⟨(x : ℝ) / (2 : ℝ) ^ n, div_two_pow_mem_unitInterval n x⟩
+  continuous_toFun := continuous_div_two_pow n
 
 /-- The halving coordinates obey the tent-map equations. -/
 theorem bonding_arcCoordinate (n : ℕ) (x : unitInterval) :

@@ -309,17 +309,17 @@ theorem weakOptimizerEnergy_sq_le_plus (d : ℕ) (hd : 2 ≤ d) (γ : ℝ)
   have hcongr : coarseBlockMatrix (respCell jStar F t) (respCoeffPlus F a)
       = blockCongr Gp (coarseBlock (respCell jStar F t) a) := by
     have h1 : respCoeffPlus F a
-        = fun y => (adjointCoeffField (⇑a.1 : CoeffField d)) y - (-(respg F)) := by
+        = fun y => (adjointCoeffField (⇑a.val : CoeffField d)) y - (-(respg F)) := by
       funext y
       simp only [respCoeffPlus, adjointCoeffField, sub_neg_eq_add]
     have h2 := coarseBlockMatrix_sub_skew_eq_blockCongr (U := respCell jStar F t)
-      (a := adjointCoeffField (⇑a.1 : CoeffField d)) hgnskew
+      (a := adjointCoeffField (⇑a.val : CoeffField d)) hgnskew
       (hasQuadraticMu_adjointCoeffField
         (hasQuadraticMu_adaptedCell (respGrid jStar F) hq t a))
-    have h3 : coarseBlockMatrix (respCell jStar F t) (adjointCoeffField (⇑a.1 : CoeffField d))
+    have h3 : coarseBlockMatrix (respCell jStar F t) (adjointCoeffField (⇑a.val : CoeffField d))
         = blockCongr (blockD d) (coarseBlock (respCell jStar F t) a) := by
       change coarseBlockMatrix (HighContrast.adaptedCell (respGrid jStar F) t)
-          (adjointCoeffField (⇑a.1 : CoeffField d))
+          (adjointCoeffField (⇑a.val : CoeffField d))
         = blockCongr (blockD d) (coarseBlock (HighContrast.adaptedCell (respGrid jStar F) t) a)
       rw [coarseBlockMatrix_adjointCoeffField_of_exists
         (exists_coarseBlockMatrix_of_hasQuadraticMu

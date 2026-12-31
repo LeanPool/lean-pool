@@ -18,20 +18,20 @@ noncomputable def inputLeafMajorant {w d : ℕ} (L : ℝ) (F : ℕ → Mom d →
     (LG : LayeredGarden w) (k₀ : Mom d) {nroot : Fin w → (Fin d → ℤ)} {nfl : Fin d → ℤ}
     (κ : GenDecoration LG.garden d nroot nfl) : ℝ :=
   ∏ ℓ ∈ inputLeaves LG.garden,
-    |F (LG.layer ℓ.toNode) (cosetDecoration LG.garden L k₀ κ.1 ℓ.toNode)|
+    |F (LG.layer ℓ.toNode) (cosetDecoration LG.garden L k₀ κ.val ℓ.toNode)|
 
 theorem summable_inputLeafMajorant {w d : ℕ} (L : ℝ) (F : ℕ → Mom d → ℝ)
     (LG : LayeredGarden w) (k₀ : Mom d) (nroot : Fin w → (Fin d → ℤ)) (nfl : Fin d → ℤ)
     (hlone : ∀ j, (Finset.univ.filter fun ℓ : GLeaf LG.garden.tree =>
-      ℓ.1.1 = j ∧ LG.garden.IsLone ℓ).card ≤ 1)
+      ℓ.val.1 = j ∧ LG.garden.IsLone ℓ).card ≤ 1)
     (hF : ∀ ℓ ∈ inputLeaves LG.garden,
       Summable fun n : Fin d → ℤ => |F (LG.layer ℓ.toNode) (k₀ + latticePoint L n)|) :
     Summable (inputLeafMajorant L F LG k₀ (nroot := nroot) (nfl := nfl)) := by
   classical
   let ι := {ℓ : GLeaf LG.garden.tree // ℓ ∈ inputLeaves LG.garden}
-  let f : ι → (Fin d → ℤ) → ℝ := fun ℓ n => |F (LG.layer ℓ.1.toNode) (k₀ + latticePoint L n)|
+  let f : ι → (Fin d → ℤ) → ℝ := fun ℓ n => |F (LG.layer ℓ.val.toNode) (k₀ + latticePoint L n)|
   have hf : Summable (fun z : ι → (Fin d → ℤ) => ∏ ℓ, f ℓ (z ℓ)) :=
-    summable_pi_prod f (fun _ _ => abs_nonneg _) (fun ℓ => hF ℓ.1 ℓ.2)
+    summable_pi_prod f (fun _ _ => abs_nonneg _) (fun ℓ => hF ℓ.val ℓ.property)
   have h := hf.comp_injective (genDecoration_input_injective LG nroot nfl hlone)
   refine h.congr fun κ => ?_
   unfold inputLeafMajorant
@@ -44,7 +44,8 @@ theorem norm_phaseIntegral_le_one {w d : ℕ} (L γ δ : ℝ) (LG : LayeredGarde
     ‖phaseIntegral L γ δ LG.garden (kDomain LG up s) s k‖ ≤ 1 := by
   have h := norm_phaseIntegral_le L γ δ LG up s k
   have hvol : (volume : Measure (LG.garden.FreeBranch → ℝ))
-      (Set.pi Set.univ fun b => Icc (LG.layer b.1.toNode : ℝ) (LG.layer b.1.toNode + 1)) = 1 := by
+      (Set.pi Set.univ fun b => Icc (LG.layer b.val.toNode : ℝ) (LG.layer b.val.toNode + 1)) =
+          1 := by
     rw [volume_pi_pi]
     simp only [Real.volume_Icc, add_sub_cancel_left, ENNReal.ofReal_one, prod_const_one]
   simpa only [Measure.real, hvol, ENNReal.toReal_one] using h
@@ -54,20 +55,20 @@ theorem norm_kernel_summand_le_inputLeafMajorant {w d : ℕ} (L γ δ : ℝ)
     (F : ℕ → Mom d → ℝ) (LG : LayeredGarden w) (up : GBranch LG.garden.tree → ℝ)
     (s : ℝ) (k₀ : Mom d) {nroot : Fin w → (Fin d → ℤ)} {nfl : Fin d → ℤ}
     (κ : GenDecoration LG.garden d nroot nfl) :
-    ‖(epsDec LG.garden κ.1 : ℂ) *
-      phaseIntegral L γ δ LG.garden (kDomain LG up s) s (cosetDecoration LG.garden L k₀ κ.1) *
+    ‖(epsDec LG.garden κ.val : ℂ) *
+      phaseIntegral L γ δ LG.garden (kDomain LG up s) s (cosetDecoration LG.garden L k₀ κ.val) *
       ∏ ℓ ∈ inputLeaves LG.garden,
-        (F (LG.layer ℓ.toNode) (cosetDecoration LG.garden L k₀ κ.1 ℓ.toNode) : ℂ)‖ ≤
+        (F (LG.layer ℓ.toNode) (cosetDecoration LG.garden L k₀ κ.val ℓ.toNode) : ℂ)‖ ≤
       inputLeafMajorant L F LG k₀ κ := by
   rw [norm_mul, norm_mul, norm_prod]
   simp only [Complex.norm_real, Real.norm_eq_abs]
-  have he := abs_epsDec_le_one LG.garden κ.1
-  have hp := norm_phaseIntegral_le_one L γ δ LG up s (cosetDecoration LG.garden L k₀ κ.1)
+  have he := abs_epsDec_le_one LG.garden κ.val
+  have hp := norm_phaseIntegral_le_one L γ δ LG up s (cosetDecoration LG.garden L k₀ κ.val)
   have hprod : 0 ≤ inputLeafMajorant L F LG k₀ κ := prod_nonneg fun _ _ => abs_nonneg _
-  change |epsDec LG.garden κ.1| * ‖phaseIntegral L γ δ LG.garden (kDomain LG up s) s
-    (cosetDecoration LG.garden L k₀ κ.1)‖ * inputLeafMajorant L F LG k₀ κ ≤ _
-  have hmul : |epsDec LG.garden κ.1| * ‖phaseIntegral L γ δ LG.garden (kDomain LG up s) s
-      (cosetDecoration LG.garden L k₀ κ.1)‖ ≤ 1 :=
+  change |epsDec LG.garden κ.val| * ‖phaseIntegral L γ δ LG.garden (kDomain LG up s) s
+    (cosetDecoration LG.garden L k₀ κ.val)‖ * inputLeafMajorant L F LG k₀ κ ≤ _
+  have hmul : |epsDec LG.garden κ.val| * ‖phaseIntegral L γ δ LG.garden (kDomain LG up s) s
+      (cosetDecoration LG.garden L k₀ κ.val)‖ ≤ 1 :=
     (mul_le_mul_of_nonneg_right he (norm_nonneg _)).trans (by simpa only [one_mul] using hp)
   exact (mul_le_mul_of_nonneg_right hmul hprod).trans_eq (one_mul _)
 

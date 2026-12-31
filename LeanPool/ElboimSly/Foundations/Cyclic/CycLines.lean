@@ -76,7 +76,7 @@ noncomputable def envFn (ν : Measure (I × RingSpace d β)) (δ : CycData I d) 
 -/
 noncomputable def envPath (ν : Measure (I × RingSpace d β)) (δ : CycData I d) : CycPath d :=
   open scoped Classical in
-  if h : ∃ p : CycPath d, p.1.len = ⊤ ∧ p.1.fn = envFn ν δ then h.choose
+  if h : ∃ p : CycPath d, p.val.len = ⊤ ∧ p.val.fn = envFn ν δ then h.choose
   else CycPath.const δ.start
 
 /-- The path rule of a plan: the full path of walk `k + 1` after the record of the first `k`. -/
@@ -136,21 +136,21 @@ def IsDriven (β : ℝ) (R Q : Set (I × RingSpace d β)) (δ : CycData I d)
       x.1 = δ.copy ∧ x.2.2 = δ.clock β r' ∧ Edge.Mem (p.left r') x.2.1}
     let Q' : Set (I × RingSpace d β) := Q ∪ {x | ∃ r' : ℝ≥0, 0 < r' ∧ r' < r ∧
       p.left r' ≠ p.fn r' ∧ x.1 = δ.copy ∧ x.2.2 = δ.clock β r' ∧
-      x.2.1.1 = s(p.left r', p.fn r')}
+      x.2.1.val = s(p.left r', p.fn r')}
     -- (D1′)
     (∀ e : Edge d, Edge.Mem w e → (δ.copy, (e, θ)) ∈ Q' →
       (∀ e' : Edge d, Edge.Mem w e' → (δ.copy, (e', θ)) ∈ Q' → edgeEnc e ≤ edgeEnc e') →
-        e.1 = s(w, p.fn r)) ∧
+        e.val = s(w, p.fn r)) ∧
     -- (D2′)
     ((¬ ∃ e : Edge d, Edge.Mem w e ∧ (δ.copy, (e, θ)) ∈ Q') →
       X.left (a + r) ≠ X.fn (a + r) →
-      (∀ e : Edge d, e.1 = s(w, w + (X.fn (a + r) - X.left (a + r))) →
+      (∀ e : Edge d, e.val = s(w, w + (X.fn (a + r) - X.left (a + r))) →
         (δ.copy, (e, θ)) ∉ Z) →
       p.fn r = w + (X.fn (a + r) - X.left (a + r))) ∧
     -- (D3′)
     ((¬ ∃ e : Edge d, Edge.Mem w e ∧ (δ.copy, (e, θ)) ∈ Q') →
       ¬ (X.left (a + r) ≠ X.fn (a + r) ∧
-        (∀ e : Edge d, e.1 = s(w, w + (X.fn (a + r) - X.left (a + r))) →
+        (∀ e : Edge d, e.val = s(w, w + (X.fn (a + r) - X.left (a + r))) →
           (δ.copy, (e, θ)) ∉ Z)) →
       p.fn r = w)
 
@@ -159,14 +159,14 @@ unique by basic properties of world-lines (c). -/
 noncomputable def drivenPath (β : ℝ) (R Q : Set (I × RingSpace d β))
     (δ : CycData I d) (X : CPath (Fin d → ℤ)) (a : ℝ≥0) : CycPath d :=
   open scoped Classical in
-  if h : ∃ p : CycPath d, IsDriven β R Q δ X a p.1 then h.choose else CycPath.const δ.start
+  if h : ∃ p : CycPath d, IsDriven β R Q δ X a p.val then h.choose else CycPath.const δ.start
 
 /-- The driving offset `a_k = Σ_{k' < k, J_{k'} = J_k} ℓ_{k'}` of walk `k + 1` after the record `ρ`
 of the first `k` walks (the lengths of the earlier walks are finite). -/
 noncomputable def drvOffset {J : Type*} (jx : ∀ k : ℕ, CycRecN I d k → J) {k : ℕ}
     (ρ : CycRecN I d k) (j : J) : ℝ≥0 :=
   open scoped Classical in
-  ∑ i : Fin k, if jx i (fun m : Fin i => ρ ⟨m, lt_trans m.2 i.2⟩) = j then (ρ i).len.toNNReal
+  ∑ i : Fin k, if jx i (fun m : Fin i => ρ ⟨m, lt_trans m.isLt i.isLt⟩) = j then (ρ i).len.toNNReal
     else 0
 
 namespace CycPlan
@@ -178,7 +178,7 @@ noncomputable def drivenFinal {J : Type*} (jx : ∀ k : ℕ, CycRecN I d k → J
     CycRec I d :=
   P.cycFinal fun k ρ =>
     drivenPath β (CycRec.region β (Sum.inl ⟨k, ρ⟩)) (CycRec.ringSet β (Sum.inl ⟨k, ρ⟩))
-      (P.start k ρ) (X (jx k ρ)).1 (drvOffset jx ρ (jx k ρ))
+      (P.start k ρ) (X (jx k ρ)).val (drvOffset jx ρ (jx k ρ))
 
 end CycPlan
 

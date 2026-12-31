@@ -127,7 +127,7 @@ theorem memH10_mul_of_contDiff_hasCompactSupport {d : ℕ} {U : Set (Vec d)}
   by_cases hts : tsupport φ = ∅
   · have hφ_zero : φ = 0 := tsupport_eq_empty_iff.mp hts
     simpa [hφ_zero] using! (memH10_zero (U := U))
-  · obtain ⟨x0, hx0⟩ : (tsupport φ).Nonempty := Set.nonempty_iff_ne_empty.mpr hts
+  · obtain ⟨x0, hx0⟩ : (tsupport φ).Nonempty := Set.ne_empty_iff_nonempty.mp hts
     have hx0U : x0 ∈ U := hφ_sub hx0
     obtain ⟨r0, hr0_pos, hball⟩ :=
       exists_pos_closedBall_subset_of_isOpen hU.isOpen hx0U
@@ -168,9 +168,7 @@ theorem memH10_mul_of_contDiff_hasCompactSupport {d : ℕ} {U : Set (Vec d)}
       simpa [ψ, v, H1Function.ofContDiffOnIsOpenBoundedConvexDomain,
         H1Function.ofContDiffOnIsSobolevRegularDomain]
         using v.gradMemL2 i
-    have hψ_tendsto :
-        Filter.Tendsto
-          (fun n =>
+    have hψ_tendsto : Filter.Tendsto (fun n =>
             MeasureTheory.eLpNorm (fun x => ψ n x - u' x) 2
               (MeasureTheory.volume.restrict U))
           Filter.atTop (nhds 0) := by
@@ -278,10 +276,7 @@ theorem memH10_mul_of_contDiff_hasCompactSupport {d : ℕ} {U : Set (Vec d)}
                   (MeasureTheory.eLpNorm φ (⊤ : ENNReal) μU * 0 +
                     MeasureTheory.eLpNorm dφ (⊤ : ENNReal) μU * 0)) :=
             hfirst_tendsto.add hsecond_tendsto
-          have hupper :
-              ∀ n,
-                MeasureTheory.eLpNorm
-                    (fun x =>
+          have hupper : ∀ n, MeasureTheory.eLpNorm (fun x =>
                       (fderiv ℝ (fun y => φ y * ψ n y) x) (basisVec i) - uφ.grad x i)
                     2 μU ≤
                   MeasureTheory.eLpNorm φ (⊤ : ENNReal) μU *

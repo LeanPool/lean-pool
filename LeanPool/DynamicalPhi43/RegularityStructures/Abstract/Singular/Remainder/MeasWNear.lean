@@ -69,7 +69,8 @@ theorem continuousOn_remVec_win_near {M : Model 𝒯 parabolicSemigroup} {f : Pa
   refine continuousOn_finsetSum _ fun k _ => ?_
   by_cases hp : polyDeg N' k < γ + 2
   · simp only [hp, ↓reduceIte]
-    exact ((continuousOn_remPairing_lineIter_win_near S hr k.1).div_const _).smul continuousOn_const
+    exact ((continuousOn_remPairing_lineIter_win_near S hr k.val).div_const _).smul
+      continuousOn_const
   · simp only [hp, ↓reduceIte]
     exact continuousOn_const
 

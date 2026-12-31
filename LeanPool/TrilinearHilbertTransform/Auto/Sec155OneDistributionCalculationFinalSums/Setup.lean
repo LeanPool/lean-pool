@@ -528,7 +528,7 @@ theorem dyadic_bins_card {lo hi : ℝ} (hlo : 0 < lo) (hlh : lo ≤ hi) (T : Fin
     have : 0 ≤ Real.logb 2 (hi / lo) :=
       Real.logb_nonneg (by norm_num) (by rw [le_div_iff₀ hlo]; linarith)
     linarith
-  have hne : T.Nonempty := Finset.nonempty_iff_ne_empty.mpr hTe
+  have hne : T.Nonempty := Finset.ne_empty_iff_nonempty.mp hTe
   set a := T.min' hne
   set b := T.max' hne
   have hsub : T ⊆ Finset.Icc a b := fun k hk =>
@@ -1104,7 +1104,7 @@ noncomputable def fourUsedReps (G : bf.Grp) (h : ℕ) (xs : ℝ) (cellOf : ℤ �
   S.biUnion fun s => if hs : D.AncNe G (cellOf s) then
     ((D.fourTested G (cellOf s) xs (ancOf s hs) h).filter fun p =>
       D.fourBinOf G (cellOf s) xs (ancOf s hs) h p = c ∧
-        ∀ j, D.classTypeOf G (cellOf s) j h (p j) = κ j).image fun p => (ancOf s hs h j (p j)).1
+        ∀ j, D.classTypeOf G (cellOf s) j h (p j) = κ j).image fun p => (ancOf s hs h j (p j)).val
   else ∅
 
 open Classical in
@@ -1125,7 +1125,7 @@ theorem four_labels_card_le (G : bf.Grp) (h : ℕ) (xs : ℝ) (cellOf : ℤ → 
   unfold fourPathE at hx
   split_ifs at hx with hA
   · obtain ⟨p, hp, rfl⟩ := Finset.mem_image.mp hx
-    refine Finset.mem_image.mpr ⟨(ancOf s hA h j (p j)).1, Finset.mem_biUnion.mpr
+    refine Finset.mem_image.mpr ⟨(ancOf s hA h j (p j)).val, Finset.mem_biUnion.mpr
       ⟨s, hs, ?_⟩, rfl⟩
     rw [dite_eq_left hA]
     exact Finset.mem_image.mpr ⟨p, hp, rfl⟩
@@ -1143,7 +1143,7 @@ noncomputable def threeUsedReps (G : bf.Grp) (h : ℕ) (xs : ℝ) (l : Fin 4) (c
     ((D.threeTested G (cellOf s) xs l (ancOf s hs) (D.toLeaf.sv l G (cellOf s)) Iw h).filter
       fun q => D.threeBinOf G (cellOf s) xs l (ancOf s hs) (D.toLeaf.sv l G (cellOf s)) h q = c ∧
         ∀ j, j ≠ l → D.classTypeOf G (cellOf s) j h (q.1 j) = κ j).image
-      fun q => (ancOf s hs h j hj (q.1 j)).1
+      fun q => (ancOf s hs h j hj (q.1 j)).val
   else ∅
 
 open Classical in
@@ -1165,7 +1165,7 @@ theorem three_labels_card_le (G : bf.Grp) (h : ℕ) (xs : ℝ) (l : Fin 4) (cell
   unfold threePathE at hx
   split_ifs at hx with hA
   · obtain ⟨q, hq, rfl⟩ := Finset.mem_image.mp hx
-    refine Finset.mem_image.mpr ⟨(ancOf s hA h j hj (q.1 j)).1, Finset.mem_biUnion.mpr
+    refine Finset.mem_image.mpr ⟨(ancOf s hA h j hj (q.1 j)).val, Finset.mem_biUnion.mpr
       ⟨s, hs, ?_⟩, ?_⟩
     · rw [dite_eq_left hA]
       exact Finset.mem_image.mpr ⟨q, hq, rfl⟩
@@ -1248,7 +1248,7 @@ theorem four_group_sum_side {Cj CA CT CK : ℕ} {δs W : ℝ} (hV : D.S.Valid Cj
     intro G hG hG'
     have hne : ∀ s ∈ S G, E G s = ∅ := fun s hs => by
       by_contra hne'
-      exact hG' (Finset.mem_filter.mpr ⟨hG, s, hs, Finset.nonempty_iff_ne_empty.mpr hne'⟩)
+      exact hG' (Finset.mem_filter.mpr ⟨hG, s, hs, Finset.ne_empty_iff_nonempty.mp hne'⟩)
     exact rpow_sum_zero_of_empty (fun s hs => by simp only [hne s hs, Finset.card_empty,
       Nat.cast_zero]) (by norm_num)
   have hsplit : ∑ G ∈ Gs, ∑ s ∈ S G, ((E G s).card : ℝ) ^ (1 - (1 / 300 : ℝ) / 4) =
@@ -1516,7 +1516,7 @@ theorem three_group_sum_side {Cj CA CT CK : ℕ} {δs W : ℝ} (hV : D.S.Valid C
     intro G hG hG'
     have hne : ∀ s ∈ S G, E G s = ∅ := fun s hs => by
       by_contra hne'
-      exact hG' (Finset.mem_filter.mpr ⟨hG, s, hs, Finset.nonempty_iff_ne_empty.mpr hne'⟩)
+      exact hG' (Finset.mem_filter.mpr ⟨hG, s, hs, Finset.ne_empty_iff_nonempty.mp hne'⟩)
     exact rpow_sum_zero_of_empty (fun s hs => by simp only [hne s hs, Finset.card_empty,
       Nat.cast_zero]) (by norm_num)
   have hsplit : ∑ G ∈ Gs, ∑ s ∈ S G, ((E G s).card : ℝ) ^ (1 - (1 / 300 : ℝ) / 4) =
@@ -1727,7 +1727,7 @@ theorem four_usedReps_subset_tops (G : bf.Grp) (h : ℕ) (xs : ℝ) (cellOf : �
       D.subset_preAt (cellOf s), hb.1, hb.2⟩
   · rw [hcj]
     exact D.band_sq_le_nodeSize G (cellOf s) j h hF (hpos j)
-  · change Rrep (D.classNode G (cellOf s) j h hF) = (ancOf s hA h j (p j)).1
+  · change Rrep (D.classNode G (cellOf s) j h hF) = (ancOf s hA h j (p j)).val
     rw [hR _ hndN, hanc s hs hA j (p j) hF, hκj]
     rfl
 
@@ -1786,7 +1786,7 @@ theorem three_usedReps_subset_tops (G : bf.Grp) (h : ℕ) (xs : ℝ) (l : Fin 4)
       D.subset_preAt (cellOf s), hb.1, hb.2⟩
   · rw [hcj]
     exact D.band_sq_le_nodeSize G (cellOf s) j h hF (hpos j hj)
-  · change Rrep (D.classNode G (cellOf s) j h hF) = (ancOf s hA h j hj (q.1 j)).1
+  · change Rrep (D.classNode G (cellOf s) j h hF) = (ancOf s hA h j hj (q.1 j)).val
     rw [hR _ hndN, hanc s hs hA j hj (q.1 j) hF, hκj]
     rfl
 

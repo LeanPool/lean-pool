@@ -313,7 +313,7 @@ theorem AdjCont.sum {ι : Type*} (s0 : Finset ι) {T : S → ι → (Vec 2 → E
 omit [MeasurableSpace E] [BorelSpace E] in
 theorem covOp_adj_sumMem {ι : Type*} (s0 : Finset ι) {T : ι → (Vec 2 → E) → (Vec 2 → E)}
     {C : ι → ℝ} (A : ∀ i ∈ s0, TorusAdj (T i) m R Kc (C i)) (K : ℕ) (hK : K + m ≤ Kc) :
-    (TorusAdj.sumMem s0 A).adj K hK = ∑ i : s0, (A i.1 i.2).adj K hK := by
+    (TorusAdj.sumMem s0 A).adj K hK = ∑ i : s0, (A i.val i.property).adj K hK := by
   unfold TorusAdj.sumMem
   rw [covOp_adj_ofOp]
   rfl
@@ -325,7 +325,8 @@ theorem AdjCont.sumMem {ι : Type*} (s0 : Finset ι) {T : S → ι → (Vec 2 �
     AdjCont (fun s => TorusAdj.sumMem s0 (A s)) := by
   intro K hK
   simp only [covOp_adj_sumMem]
-  exact covOp_continuous_clmSum _ (fun (i : s0) x => (A x i.1 i.2).adj K hK) fun i => hA i.1 i.2 K
+  exact covOp_continuous_clmSum _ (fun (i : s0) x => (A x i.val i.property).adj K hK)
+    fun i => hA i.val i.property K
     hK
 
 end Cont
@@ -430,7 +431,7 @@ theorem covOp_aesm_apply {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V
   have hc : ContinuousOn Ad' I := by
     rw [continuousOn_iff_continuous_domRestrict]
     have : I.domRestrict Ad' = Ad := by
-      funext t; simp [Set.domRestrict, Ad', t.2]
+      funext t; simp [Set.domRestrict, Ad', t.property]
     rw [this]; exact hAd
   have h1 : AEStronglyMeasurable Ad' (volume.restrict I) := hc.aestronglyMeasurable hI
   have h2 := (ContinuousLinearMap.id ℝ (V →L[ℝ] W)).aestronglyMeasurable_comp₂ h1 hU

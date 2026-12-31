@@ -1794,32 +1794,20 @@ theorem pressureP1_distributional_identity_of_sws
   have hP2term (i j : Fin 3) := @pressureP1_distributional_identity_hP2term_7 Ω u f η c ψ hψ Ω' s
     hΩ'sub hUScalar hηm hηmc hηmΩ hψLapc hSource i j
   have hP2 := pressureP1_distributional_identity_hP2_2 s hP2term
-  have hP3term (i j : Fin 3) : Integrable
-      (fun x => pressureNewtonianDerivativePotential j
-        (fun y => pressureUTensor u c (y, s) i j * spatialDeriv η i y) x *
+  have hDerivativePairing (i j k l : Fin 3) : Integrable
+      (fun x => pressureNewtonianDerivativePotential l
+        (fun y => pressureUTensor u c (y, s) i j * spatialDeriv η k y) x *
           spatialLaplacian ψ x) volume :=
     pressureNewtonianDerivativePotential_mul_smooth_integrable
-      (hSource _ (hUScalar (i := i) (j := j) (hηd i).continuous (hηdc i)
-        ((tsupport_fderiv_apply_subset ℝ (basisVec i)).trans hηΩ'))
+      (hSource _ (hUScalar (i := i) (j := j) (hηd k).continuous (hηdc k)
+        ((tsupport_fderiv_apply_subset ℝ (basisVec k)).trans hηΩ'))
         (((tsupport_mul_subset_right (f := fun y => pressureUTensor u c (y, s) i j)
-          (g := spatialDeriv η i)).trans
-          ((tsupport_fderiv_apply_subset ℝ (basisVec i)).trans hηΩ')).trans hΩ'sub))
-      ((hηdc i).mul_left (f := fun y => pressureUTensor u c (y, s) i j))
+          (g := spatialDeriv η k)).trans
+          ((tsupport_fderiv_apply_subset ℝ (basisVec k)).trans hηΩ')).trans hΩ'sub))
+      ((hηdc k).mul_left (f := fun y => pressureUTensor u c (y, s) i j))
         (contDiff_spatialLaplacian_smooth hψ) hψLapc
-  have hP3 := pressureP1_distributional_identity_hP3_3 s hP3term
-  have hP4term (i j : Fin 3) : Integrable
-      (fun x => pressureNewtonianDerivativePotential i
-        (fun y => pressureUTensor u c (y, s) i j * spatialDeriv η j y) x *
-          spatialLaplacian ψ x) volume :=
-    pressureNewtonianDerivativePotential_mul_smooth_integrable
-      (hSource _ (hUScalar (i := i) (j := j) (hηd j).continuous (hηdc j)
-        ((tsupport_fderiv_apply_subset ℝ (basisVec j)).trans hηΩ'))
-        (((tsupport_mul_subset_right (f := fun y => pressureUTensor u c (y, s) i j)
-          (g := spatialDeriv η j)).trans
-          ((tsupport_fderiv_apply_subset ℝ (basisVec j)).trans hηΩ')).trans hΩ'sub))
-      ((hηdc j).mul_left (f := fun y => pressureUTensor u c (y, s) i j))
-        (contDiff_spatialLaplacian_smooth hψ) hψLapc
-  have hP4 := pressureP1_distributional_identity_hP4_4 s hP4term
+  have hP3 := pressureP1_distributional_identity_hP3_3 s (fun i j => hDerivativePairing i j i j)
+  have hP4 := pressureP1_distributional_identity_hP4_4 s (fun i j => hDerivativePairing i j j i)
   have hP5 := @pressureP1_distributional_identity_hP5_8 Ω p f η hη ψ hψ Ω' s hΩ'sub hpScalar (by
     assumption) hψLapc hηLapc hSource hηLapΩ
   have hP6term (j : Fin 3) := @pressureP1_distributional_identity_hP6term_9 Ω p f η ψ hψ Ω' hηΩ' s

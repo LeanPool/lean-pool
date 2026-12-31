@@ -27,7 +27,7 @@ variable {ℓ : ℕ} [ThePrime ℓ] [PadicIso ℓ] {E : Type} {n} [Field E] [Num
 det(X − ρ(x)) coefficientwise within η of ιP_w whenever j(x) = s. -/
 def Attached {H} [Group H] [TopologicalSpace H] (ρ : H →* GL n (PadicAlgCl ℓ)) (j : H → Gal(Ω/E) :=
     by exact id) := Continuous ρ ∧ IsTraceNondeg ρ ∧ IsOpenMap j ∧ ∀ η > 0, ∀ᶠ y in mostFrobenii E,
-  ∀ x, j x = y.frob → ∀ i, ‖((ρ x).1.charpoly - .map ιℓ.toRingHom (P y.w)).coeff i‖ ≤ η
+  ∀ x, j x = y.frob → ∀ i, ‖((ρ x).val.charpoly - .map ιℓ.toRingHom (P y.w)).coeff i‖ ≤ η
 
 variable (E n) in
 variable (E : Type) (n : _) [Field E] [CMType E] [Algebra E Ω] [Fintype n] in

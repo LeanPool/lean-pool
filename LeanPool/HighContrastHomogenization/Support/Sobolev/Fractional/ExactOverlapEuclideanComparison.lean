@@ -57,7 +57,7 @@ Gagliardo seminorms, squared before summation. -/
 noncomputable def centeredCubeCoordinateGagliardoEnergy {d : ℕ} {m : ℤ}
     (s : FractionalOrder) (F : CenteredCubeEuclideanL2Field d m) : ℝ≥0∞ :=
   ∑ i : Fin d,
-    (Gagliardo.cubeGagliardoESeminorm (originCube d m) s.1 (2 : ℝ≥0∞)
+    (Gagliardo.cubeGagliardoESeminorm (originCube d m) s.val (2 : ℝ≥0∞)
       (fun x => F x i)) ^ (2 : ℝ)
 
 /-- The squared Euclidean numerator is the sum of the squared coordinate
@@ -85,11 +85,11 @@ theorem centeredCubeCoordinateGagliardoEnergy_zero_dim {m : ℤ}
 
 private theorem sq_centeredCube_scalar_cubeGagliardoESeminorm_eq_lintegral
     {d : ℕ} {m : ℤ} (s : FractionalOrder) (f : Vec d → ℝ)
-    (hf : AEStronglyMeasurable (Gagliardo.gagliardoKernel s.1 (2 : ℝ≥0∞) f)
+    (hf : AEStronglyMeasurable (Gagliardo.gagliardoKernel s.val (2 : ℝ≥0∞) f)
       (Gagliardo.gagliardoCubeMeasure (originCube d m))) :
-    (Gagliardo.cubeGagliardoESeminorm (originCube d m) s.1 (2 : ℝ≥0∞) f) ^
+    (Gagliardo.cubeGagliardoESeminorm (originCube d m) s.val (2 : ℝ≥0∞) f) ^
         (2 : ℝ) =
-      ∫⁻ z, ‖Gagliardo.gagliardoKernel s.1 (2 : ℝ≥0∞) f z‖ₑ ^ (2 : ℝ)
+      ∫⁻ z, ‖Gagliardo.gagliardoKernel s.val (2 : ℝ≥0∞) f z‖ₑ ^ (2 : ℝ)
         ∂Gagliardo.gagliardoCubeMeasure (originCube d m) := by
   rw [Gagliardo.Internal.cubeGagliardoESeminorm_eq_lintegral (by norm_num) (by norm_num) hf]
   rw [← ENNReal.rpow_mul]
@@ -98,7 +98,7 @@ private theorem sq_centeredCube_scalar_cubeGagliardoESeminorm_eq_lintegral
 private theorem measurable_centeredCube_scalar_gagliardoKernel {d : ℕ} {m : ℤ}
     (s : FractionalOrder) (F : CenteredCubeEuclideanL2Field d m)
     (hF : Measurable F) (i : Fin d) :
-    Measurable (Gagliardo.gagliardoKernel s.1 (2 : ℝ≥0∞) (fun x => F x i)) := by
+    Measurable (Gagliardo.gagliardoKernel s.val (2 : ℝ≥0∞) (fun x => F x i)) := by
   unfold Gagliardo.gagliardoKernel
   exact (measurable_dist.pow measurable_const).smul
     (((continuous_apply i).measurable.comp (hF.comp measurable_fst)).sub
@@ -108,7 +108,7 @@ private theorem measurable_centeredCube_scalar_gagliardoKernel_enorm_sq
     {d : ℕ} {m : ℤ} (s : FractionalOrder)
     (F : CenteredCubeEuclideanL2Field d m) (hF : Measurable F) (i : Fin d) :
     Measurable (fun z =>
-      ‖Gagliardo.gagliardoKernel s.1 (2 : ℝ≥0∞) (fun x => F x i) z‖ₑ ^ (2 : ℝ)) :=
+      ‖Gagliardo.gagliardoKernel s.val (2 : ℝ≥0∞) (fun x => F x i) z‖ₑ ^ (2 : ℝ)) :=
   (measurable_centeredCube_scalar_gagliardoKernel s F hF i).eNorm.pow measurable_const
 
 /-- The physical coordinate energy is one integral of the finite sum of
@@ -118,7 +118,7 @@ private theorem centeredCubeCoordinateGagliardoEnergy_eq_lintegral_sum {d : ℕ}
     (hF : Measurable F) :
     centeredCubeCoordinateGagliardoEnergy s F =
       ∫⁻ z, ∑ i : Fin d,
-        ‖Gagliardo.gagliardoKernel s.1 (2 : ℝ≥0∞) (fun x => F x i) z‖ₑ ^ (2 : ℝ)
+        ‖Gagliardo.gagliardoKernel s.val (2 : ℝ≥0∞) (fun x => F x i) z‖ₑ ^ (2 : ℝ)
           ∂Gagliardo.gagliardoCubeMeasure (originCube d m) := by
   unfold centeredCubeCoordinateGagliardoEnergy
   rw [Finset.sum_congr rfl fun i _ =>
@@ -145,24 +145,24 @@ private theorem centeredCube_sum_scalar_gagliardoKernel_eq_distance_mul_numerato
     {d : ℕ} {m : ℤ} (s : FractionalOrder)
     (F : CenteredCubeEuclideanL2Field d m) (z : Vec d × Vec d) :
     (∑ i : Fin d,
-        ‖Gagliardo.gagliardoKernel s.1 (2 : ℝ≥0∞) (fun x => F x i) z‖ₑ ^ (2 : ℝ)) =
-      ENNReal.ofReal (dist z.1 z.2 ^ (-(s.1 * 2 + (d : ℝ)))) *
+        ‖Gagliardo.gagliardoKernel s.val (2 : ℝ≥0∞) (fun x => F x i) z‖ₑ ^ (2 : ℝ)) =
+      ENNReal.ofReal (dist z.1 z.2 ^ (-(s.val * 2 + (d : ℝ)))) *
         ENNReal.ofReal (‖HilbertVec.ofVec (F z.1 - F z.2)‖ ^ 2) := by
   calc
     (∑ i : Fin d,
-        ‖Gagliardo.gagliardoKernel s.1 (2 : ℝ≥0∞) (fun x => F x i) z‖ₑ ^ (2 : ℝ)) =
+        ‖Gagliardo.gagliardoKernel s.val (2 : ℝ≥0∞) (fun x => F x i) z‖ₑ ^ (2 : ℝ)) =
       ∑ i : Fin d,
-        ENNReal.ofReal (dist z.1 z.2 ^ (-(s.1 * 2 + (d : ℝ)))) *
+        ENNReal.ofReal (dist z.1 z.2 ^ (-(s.val * 2 + (d : ℝ)))) *
           ‖F z.1 i - F z.2 i‖ₑ ^ (2 : ℝ) := by
       apply Finset.sum_congr rfl
       intro i _
       simpa using
-        Gagliardo.enorm_gagliardoKernel_rpow s.1
+        Gagliardo.enorm_gagliardoKernel_rpow s.val
           (p := (2 : ℝ≥0∞)) (by norm_num) (by norm_num) (fun x => F x i) z
-    _ = ENNReal.ofReal (dist z.1 z.2 ^ (-(s.1 * 2 + (d : ℝ)))) *
+    _ = ENNReal.ofReal (dist z.1 z.2 ^ (-(s.val * 2 + (d : ℝ)))) *
         ∑ i : Fin d, ‖F z.1 i - F z.2 i‖ₑ ^ (2 : ℝ) := by
       rw [Finset.mul_sum]
-    _ = ENNReal.ofReal (dist z.1 z.2 ^ (-(s.1 * 2 + (d : ℝ)))) *
+    _ = ENNReal.ofReal (dist z.1 z.2 ^ (-(s.val * 2 + (d : ℝ)))) *
         ENNReal.ofReal (‖HilbertVec.ofVec (F z.1 - F z.2)‖ ^ 2) := by
       rw [centeredCube_sum_enorm_sq_coordinate_diff_eq_ofReal_numerator]
 
@@ -171,19 +171,19 @@ private theorem centeredCubeEuclideanHsIntegrand_le_sum_scalar_gagliardoKernel
     (F : CenteredCubeEuclideanL2Field d m) (z : Vec d × Vec d) :
     centeredCubeEuclideanHsIntegrand s F z ≤
       ∑ i : Fin d,
-        ‖Gagliardo.gagliardoKernel s.1 (2 : ℝ≥0∞) (fun x => F x i) z‖ₑ ^ (2 : ℝ) := by
+        ‖Gagliardo.gagliardoKernel s.val (2 : ℝ≥0∞) (fun x => F x i) z‖ₑ ^ (2 : ℝ) := by
   rw [centeredCube_sum_scalar_gagliardoKernel_eq_distance_mul_numerator]
   rcases z with ⟨x, y⟩
-  let a : ℝ := s.1 * 2 + (d : ℝ)
+  let a : ℝ := s.val * 2 + (d : ℝ)
   let A : ℝ := ‖HilbertVec.ofVec (F x - F y)‖ ^ 2
   have ha : 0 < a := by
     have hd_nonneg : (0 : ℝ) ≤ (d : ℝ) := Nat.cast_nonneg d
     dsimp [a]
-    nlinarith [s.2.1, hd_nonneg]
+    nlinarith [s.property.1, hd_nonneg]
   change ENNReal.ofReal
-      (A / Real.rpow (euclideanDist x y) ((d : ℝ) + 2 * s.1)) ≤
+      (A / Real.rpow (euclideanDist x y) ((d : ℝ) + 2 * s.val)) ≤
     ENNReal.ofReal (dist x y ^ (-a)) * ENNReal.ofReal A
-  rw [show (d : ℝ) + 2 * s.1 = a by simp [a, add_comm, mul_comm]]
+  rw [show (d : ℝ) + 2 * s.val = a by simp [a, add_comm, mul_comm]]
   by_cases hxy : x = y
   · subst y
     simp [A]
@@ -220,23 +220,23 @@ private theorem centeredCube_sum_scalar_gagliardoKernel_le_mul_euclideanHsIntegr
     {d : ℕ} {m : ℤ} [NeZero d] (s : FractionalOrder)
     (F : CenteredCubeEuclideanL2Field d m) (z : Vec d × Vec d) :
     (∑ i : Fin d,
-        ‖Gagliardo.gagliardoKernel s.1 (2 : ℝ≥0∞) (fun x => F x i) z‖ₑ ^ (2 : ℝ)) ≤
-      ENNReal.ofReal ((d : ℝ) ^ ((d : ℝ) + 2 * s.1)) *
+        ‖Gagliardo.gagliardoKernel s.val (2 : ℝ≥0∞) (fun x => F x i) z‖ₑ ^ (2 : ℝ)) ≤
+      ENNReal.ofReal ((d : ℝ) ^ ((d : ℝ) + 2 * s.val)) *
         centeredCubeEuclideanHsIntegrand s F z := by
   rw [centeredCube_sum_scalar_gagliardoKernel_eq_distance_mul_numerator]
   rcases z with ⟨x, y⟩
-  let a : ℝ := s.1 * 2 + (d : ℝ)
+  let a : ℝ := s.val * 2 + (d : ℝ)
   let A : ℝ := ‖HilbertVec.ofVec (F x - F y)‖ ^ 2
   have ha : 0 < a := by
     have hd_nonneg : (0 : ℝ) ≤ (d : ℝ) := Nat.cast_nonneg d
     dsimp [a]
-    nlinarith [s.2.1, hd_nonneg]
+    nlinarith [s.property.1, hd_nonneg]
   have hd : 0 < (d : ℝ) := by
     exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne d)
   change ENNReal.ofReal (dist x y ^ (-a)) * ENNReal.ofReal A ≤
-    ENNReal.ofReal ((d : ℝ) ^ ((d : ℝ) + 2 * s.1)) *
-      ENNReal.ofReal (A / Real.rpow (euclideanDist x y) ((d : ℝ) + 2 * s.1))
-  rw [show (d : ℝ) + 2 * s.1 = a by simp [a, add_comm, mul_comm]]
+    ENNReal.ofReal ((d : ℝ) ^ ((d : ℝ) + 2 * s.val)) *
+      ENNReal.ofReal (A / Real.rpow (euclideanDist x y) ((d : ℝ) + 2 * s.val))
+  rw [show (d : ℝ) + 2 * s.val = a by simp [a, add_comm, mul_comm]]
   by_cases hxy : x = y
   · subst y
     simp [A]
@@ -314,28 +314,28 @@ private theorem centeredCubeCoordinateGagliardoEnergy_le_mul_euclideanHsEnergy
     {d : ℕ} {m : ℤ} [NeZero d] (s : FractionalOrder)
     (F : CenteredCubeEuclideanL2Field d m) (hF : Measurable F) :
     centeredCubeCoordinateGagliardoEnergy s F ≤
-      ENNReal.ofReal ((d : ℝ) ^ ((d : ℝ) + 2 * s.1)) *
+      ENNReal.ofReal ((d : ℝ) ^ ((d : ℝ) + 2 * s.val)) *
         centeredCubeEuclideanHsEnergy s F := by
   rw [centeredCubeCoordinateGagliardoEnergy_eq_lintegral_sum s F hF,
     centeredCubeEuclideanHsEnergy_eq_lintegral,
     centeredCubeEuclideanHsProductMeasure_eq_gagliardoCubeMeasure]
   calc
     (∫⁻ z, ∑ i : Fin d,
-        ‖Gagliardo.gagliardoKernel s.1 (2 : ℝ≥0∞) (fun x => F x i) z‖ₑ ^ (2 : ℝ)
+        ‖Gagliardo.gagliardoKernel s.val (2 : ℝ≥0∞) (fun x => F x i) z‖ₑ ^ (2 : ℝ)
         ∂Gagliardo.gagliardoCubeMeasure (originCube d m)) ≤
-      ∫⁻ z, ENNReal.ofReal ((d : ℝ) ^ ((d : ℝ) + 2 * s.1)) *
+      ∫⁻ z, ENNReal.ofReal ((d : ℝ) ^ ((d : ℝ) + 2 * s.val)) *
         ENNReal.ofReal
           (‖HilbertVec.ofVec (F z.1 - F z.2)‖ ^ 2 /
-            Real.rpow (euclideanDist z.1 z.2) ((d : ℝ) + 2 * s.1))
+            Real.rpow (euclideanDist z.1 z.2) ((d : ℝ) + 2 * s.val))
         ∂Gagliardo.gagliardoCubeMeasure (originCube d m) := by
       apply lintegral_mono
       intro z
       simpa only [centeredCubeEuclideanHsIntegrand] using
         centeredCube_sum_scalar_gagliardoKernel_le_mul_euclideanHsIntegrand s F z
-    _ = ENNReal.ofReal ((d : ℝ) ^ ((d : ℝ) + 2 * s.1)) *
+    _ = ENNReal.ofReal ((d : ℝ) ^ ((d : ℝ) + 2 * s.val)) *
         ∫⁻ z, ENNReal.ofReal
           (‖HilbertVec.ofVec (F z.1 - F z.2)‖ ^ 2 /
-            Real.rpow (euclideanDist z.1 z.2) ((d : ℝ) + 2 * s.1))
+            Real.rpow (euclideanDist z.1 z.2) ((d : ℝ) + 2 * s.val))
           ∂Gagliardo.gagliardoCubeMeasure (originCube d m) := by
       rw [lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
 
@@ -376,7 +376,7 @@ private theorem exactOverlapEuclideanSeminormTwo_sq_le_mul_coordinateGagliardoEn
         (exactOverlapFiniteSeminorm (exactOverlapTwoParameters s) (originCube d m)
           (fun x => F x i) (F.exactOverlapEuclideanIntegrable.coordinate i)) ^ 2) ≤
       ∑ i : Fin d, (2 * 3 ^ d : ℝ≥0∞) *
-        (Gagliardo.cubeGagliardoESeminorm (originCube d m) s.1 (2 : ℝ≥0∞)
+        (Gagliardo.cubeGagliardoESeminorm (originCube d m) s.val (2 : ℝ≥0∞)
           (fun x => F x i)) ^ (2 : ℝ) := by
       apply Finset.sum_le_sum
       intro i _
@@ -387,7 +387,7 @@ private theorem exactOverlapEuclideanSeminormTwo_sq_le_mul_coordinateGagliardoEn
             ((measurable_pi_apply i).comp hF) (centeredCube_coordinate_memLp F i)
     _ = (2 * 3 ^ d : ℝ≥0∞) *
         ∑ i : Fin d,
-          (Gagliardo.cubeGagliardoESeminorm (originCube d m) s.1 (2 : ℝ≥0∞)
+          (Gagliardo.cubeGagliardoESeminorm (originCube d m) s.val (2 : ℝ≥0∞)
             (fun x => F x i)) ^ (2 : ℝ) := by
       rw [Finset.mul_sum]
 
@@ -404,7 +404,7 @@ private theorem centeredCubeCoordinateGagliardoEnergy_le_mul_exactOverlapEuclide
   rw [exactOverlapEuclideanSeminormTwo_sq_eq_sum]
   calc
     (∑ i : Fin d,
-        (Gagliardo.cubeGagliardoESeminorm (originCube d m) s.1 (2 : ℝ≥0∞)
+        (Gagliardo.cubeGagliardoESeminorm (originCube d m) s.val (2 : ℝ≥0∞)
           (fun x => F x i)) ^ (2 : ℝ)) ≤
       ∑ i : Fin d, (Gagliardo.gagliardoBesovLowerConstant d) ^ (2 : ℝ) *
         (exactOverlapFiniteSeminorm (exactOverlapTwoParameters s) (originCube d m)
@@ -510,13 +510,13 @@ theorem exactOverlapEuclideanSeminormTwo_le_mul_centeredCubeEuclideanHsESeminorm
     exactOverlapEuclideanSeminormTwo s (originCube d m) F
         F.exactOverlapEuclideanIntegrable ≤
       ((2 * 3 ^ d : ℝ≥0∞) *
-        ENNReal.ofReal ((d : ℝ) ^ ((d : ℝ) + 2 * s.1))) ^ ((2 : ℝ)⁻¹) *
+        ENNReal.ofReal ((d : ℝ) ^ ((d : ℝ) + 2 * s.val))) ^ ((2 : ℝ)⁻¹) *
           centeredCubeEuclideanHsESeminorm s F := by
   let G : CenteredCubeEuclideanL2Field d m := F.measurableRepresentative
   let B : ℝ≥0∞ := exactOverlapEuclideanSeminormTwo s (originCube d m) G
     G.exactOverlapEuclideanIntegrable
   let K : ℝ≥0∞ := (2 * 3 ^ d : ℝ≥0∞) *
-    ENNReal.ofReal ((d : ℝ) ^ ((d : ℝ) + 2 * s.1))
+    ENNReal.ofReal ((d : ℝ) ^ ((d : ℝ) + 2 * s.val))
   have hGmeas : Measurable G := by
     simpa only [G] using F.measurable_measurableRepresentative
   have hoverlap : B ^ (2 : ℝ) ≤
@@ -525,7 +525,7 @@ theorem exactOverlapEuclideanSeminormTwo_le_mul_centeredCubeEuclideanHsESeminorm
       exactOverlapEuclideanSeminormTwo_sq_le_mul_coordinateGagliardoEnergy
         s G hGmeas
   have hmetric : centeredCubeCoordinateGagliardoEnergy s G ≤
-      ENNReal.ofReal ((d : ℝ) ^ ((d : ℝ) + 2 * s.1)) *
+      ENNReal.ofReal ((d : ℝ) ^ ((d : ℝ) + 2 * s.val)) *
         centeredCubeEuclideanHsEnergy s G :=
     centeredCubeCoordinateGagliardoEnergy_le_mul_euclideanHsEnergy
       s G hGmeas
@@ -534,7 +534,7 @@ theorem exactOverlapEuclideanSeminormTwo_le_mul_centeredCubeEuclideanHsESeminorm
       B ^ (2 : ℝ) ≤
           (2 * 3 ^ d : ℝ≥0∞) * centeredCubeCoordinateGagliardoEnergy s G := hoverlap
       _ ≤ (2 * 3 ^ d : ℝ≥0∞) *
-          (ENNReal.ofReal ((d : ℝ) ^ ((d : ℝ) + 2 * s.1)) *
+          (ENNReal.ofReal ((d : ℝ) ^ ((d : ℝ) + 2 * s.val)) *
             centeredCubeEuclideanHsEnergy s G) := by
         gcongr
       _ = K * centeredCubeEuclideanHsEnergy s G := by
@@ -561,7 +561,7 @@ noncomputable def centeredCubeExactOverlapEuclideanComparisonConstant
     (d : ℕ) (s : FractionalOrder) : ℝ≥0∞ :=
   max (Gagliardo.gagliardoBesovLowerConstant d)
     (((2 * 3 ^ d : ℝ≥0∞) *
-      ENNReal.ofReal ((d : ℝ) ^ ((d : ℝ) + 2 * s.1))) ^ ((2 : ℝ)⁻¹))
+      ENNReal.ofReal ((d : ℝ) ^ ((d : ℝ) + 2 * s.val))) ^ ((2 : ℝ)⁻¹))
 
 /-- The common physical comparison constant is finite. -/
 theorem centeredCubeExactOverlapEuclideanComparisonConstant_lt_top
@@ -605,19 +605,19 @@ theorem exists_centeredCubeEuclideanHs_exactOverlapEuclideanSeminormTwo_comparis
         exact mul_le_mul_left
           (le_max_left (Gagliardo.gagliardoBesovLowerConstant d)
             (((2 * 3 ^ d : ℝ≥0∞) *
-              ENNReal.ofReal ((d : ℝ) ^ ((d : ℝ) + 2 * s.1))) ^ ((2 : ℝ)⁻¹))) _
+              ENNReal.ofReal ((d : ℝ) ^ ((d : ℝ) + 2 * s.val))) ^ ((2 : ℝ)⁻¹))) _
   · calc
       exactOverlapEuclideanSeminormTwo s (originCube d m) F
           F.exactOverlapEuclideanIntegrable ≤
         (((2 * 3 ^ d : ℝ≥0∞) *
-          ENNReal.ofReal ((d : ℝ) ^ ((d : ℝ) + 2 * s.1))) ^ ((2 : ℝ)⁻¹)) *
+          ENNReal.ofReal ((d : ℝ) ^ ((d : ℝ) + 2 * s.val))) ^ ((2 : ℝ)⁻¹)) *
             centeredCubeEuclideanHsESeminorm s F :=
         exactOverlapEuclideanSeminormTwo_le_mul_centeredCubeEuclideanHsESeminorm s F
       _ ≤ C * centeredCubeEuclideanHsESeminorm s F := by
         exact mul_le_mul_left
           (le_max_right (Gagliardo.gagliardoBesovLowerConstant d)
             (((2 * 3 ^ d : ℝ≥0∞) *
-              ENNReal.ofReal ((d : ℝ) ^ ((d : ℝ) + 2 * s.1))) ^ ((2 : ℝ)⁻¹))) _
+              ENNReal.ofReal ((d : ℝ) ^ ((d : ℝ) + 2 * s.val))) ^ ((2 : ℝ)⁻¹))) _
 
 end
 

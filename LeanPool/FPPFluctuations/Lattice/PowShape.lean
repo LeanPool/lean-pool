@@ -72,7 +72,8 @@ theorem pow_shape_of_atom_lt_half_of_inputs
             ∀ c₀ : ℝ, 0 < c₀ → ∀ (t w : ℕ → ℝ),
             Tendsto (fun n => w n / n) atTop (𝓝 0) →
             (∀ᶠ n in atTop, |t n| ≤ 3 / 2 ∧ (n : ℝ) ^ c₀ ≤ w n ∧
-              |deriv (slopeCost μ) (t n)| ≤ μ.1 (pt2 0 1) - 4 * κ ∧ PowSlowWindow n (t n) (w n) μ) →
+              |deriv (slopeCost μ) (t n)| ≤ μ.val (pt2 0 1) - 4 * κ ∧
+                  PowSlowWindow n (t n) (w n) μ) →
             ∀ᶠ n in atTop, c * w n / (powMovement a movementParameter n : ℝ) ≤
               powErrorScale μ n (t n) (w n) ^ 2)
     (h_isC1HolderOnCircle_of_atom_lt_half :

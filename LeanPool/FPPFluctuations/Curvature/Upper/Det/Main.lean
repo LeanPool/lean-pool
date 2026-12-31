@@ -100,6 +100,160 @@ private theorem upper_det_representative (P : Measure (Config 1)) (b : UpperZero
   rw [heq]
   exact EReal.coe_eq_coe_iff.mpr (hk.symm.trans (congrArg (fun f : Field => f z) eqVU))
 
+private theorem upper_penalized_limit_convex_part1 (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (_hF : UsefulLaw F) (P : Measure (Config (1 : ℕ)))
+    (_hP : IsIIDWeights P F) (μ : PtNorm (1 : ℕ)) (ρ : ℝ) (n : ℕ → ℕ) (A x : ℕ → ℝ) (y : ℕ → ℤ)
+    (σ : ℤ) (hn : ∀ (j : ℕ), (1 : ℕ) ≤ n j) (N : ℕ → ℕ) (h : ℝ) (_hh : (0 : ℝ) < h)
+    (mode : ScPenaltyChoice) (lam : ℝ)
+    (U : ℕ → Config (1 : ℕ) → C(EuclideanSpace ℝ (Fin (2 : ℕ)), ℝ)) :
+    let t : ℕ → ℝ := fun (j : ℕ) ↦ (↑(y j) : ℝ) / (↑(n j) : ℝ)
+    let Z : ℕ → ℝ := fun (j : ℕ) ↦ A j * x j
+    let Q : ℕ → ℝ := fun (j : ℕ) ↦ envelopeB μ ρ (Z j) (↑(n j) : ℝ) (t j)
+    let w : ℕ → ℝ := fun (j : ℕ) ↦ upperWidth μ ρ (Z j) (n j) (t j)
+    let p : ℕ → ℝ := fun (j : ℕ) ↦ upperSecant μ ρ (Z j) (n j) (t j)
+    let b : ℕ → UpperZeroFrame := fun (j : ℕ) ↦ UpperZeroFrame.mk σ (N j) (t j) (p j) (Q j) (w j)
+    let φ : ℕ → Fin (2 : ℕ) → ℝ → ℝ := fun (j : ℕ) ↦ upperPenalty μ mode lam (p j) (w j / Q j)
+    let H : ℝ := h + (1 : ℝ)
+    ∀ (_hH : (0 : ℝ) < H) (_hk : |σ| ≤ (1 : ℤ)) (M : ℝ) (hM : (1 : ℝ) ≤ M),
+    let K : ℝ≥0 := Nonneg.mk M (LE.le.trans zero_le_one hM)
+    ∀ (V : ℕ → Config (1 : ℕ) → C(EuclideanSpace ℝ (Fin (2 : ℕ)), ℝ)) (c' : ℝ)
+      (_hc' : (0 : ℝ) < c') (B' : ℝ),
+    let J : ℕ → Config (1 : ℕ) → ℝ≥0∞ := fun (j : ℕ) ↦ upperLocalShortfall μ σ (↑(n j) : ℝ) (t j)
+        (Q j) (w j) (p j) c' (c' / (2 : ℝ)) H (0 : Vertex (1 : ℕ))
+    ∀
+      (_hgeo : ∀ᵐ (ω : Config (1 : ℕ)) ∂P, (∀ (u : Vertex (1 : ℕ)) (s : ℝ), {v : Vertex (1 : ℕ) |
+          (↑(passageTime ω u v) : ℝ) ≤ s}.Finite) ∧ ∀ (A : Set (Edge (1 : ℕ))) (u v : Vertex (1 :
+          ℕ)), corTimeIn A ω u v < ∞ → ∃ (γ : (latticeGraph (1 : ℕ)).Walk u v), γ.IsPath ∧
+          corWalkIn A γ ∧ (↑(walkCost ω γ) : ℝ≥0∞) = corTimeIn A ω u v)
+      (z : EuclideanSpace ℝ (Fin (2 : ℕ))) (ε : ℝ) (_hε : (0 : ℝ) < ε),
+    let e : ℝ := ε / (3 : ℝ)
+    ∀ (_he : (0 : ℝ) < e),
+    let R : (fun (_x : Fin (2 : ℕ)) ↦ ℝ) (0 : Fin (2 : ℕ)) := max |z.ofLp (0 : Fin (2 : ℕ))|
+        |z.ofLp (1 : Fin (2 : ℕ))| + (1 : (fun (_x : Fin (2 : ℕ)) ↦ ℝ) (0 : Fin (2 : ℕ)))
+    ∀ (S : Set C(EuclideanSpace ℝ (Fin (2 : ℕ)), ℝ)) (L₀ : ℝ),
+    let A₀ : ℝ := max (0 : ℝ) L₀
+    ∀ (D : ℝ)
+      (_hD : D ∈ upperBounds ((fun (f : C(EuclideanSpace ℝ (Fin (2 : ℕ)), ℝ)) ↦ (f :
+          EuclideanSpace ℝ (Fin (2 : ℕ)) → ℝ) z) '' S)),
+    let B₀ : ℝ := max (0 : ℝ) B' + (1 : ℝ)
+    let J₀ : ℝ := B₀ / e
+    ∀ (_hB₀ : (0 : ℝ) < B₀) (_hJ₀ : (0 : ℝ) < J₀),
+    let L : ℝ := max (1 : ℝ) ((D + (2 : ℝ) * (c' + c' / (2 : ℝ)) * A₀ + (2 : ℝ) * J₀) / ((2 : ℝ) *
+        (c' - c' / (2 : ℝ))))
+    ∀ (j : ℕ) (_hp : ∀ (i : Fin (2 : ℕ)) (s : ℝ), |s| / (2 : ℝ) ≤ φ j i s)
+      (_hu : ∀ᵐ (ω : Config (1 : ℕ)) ∂P, LipschitzWith ((2 : ℝ≥0) * K) (⇑(U j ω) : EuclideanSpace
+          ℝ (Fin (2 : ℕ)) → ℝ) ∧ ∀ (z : EuclideanSpace ℝ (Fin (2 : ℕ))), (b j).penalized μ (φ j) ω
+          z = (↑((U j ω : EuclideanSpace ℝ (Fin (2 : ℕ)) → ℝ) z) : EReal) ∧ ∃ (i : ℤ) (k : ℤ), (b
+          j).penaltyPair μ (φ j) ω z i k = (↑((U j ω : EuclideanSpace ℝ (Fin (2 : ℕ)) → ℝ) z) :
+          EReal))
+      (_hSVj : (P : Set (Config (1 : ℕ)) → ℝ≥0∞) {ω : Config (1 : ℕ) | V j ω ∉ S} ≤ ENNReal.ofReal
+          e)
+      (_hLj : (P : Set (Config (1 : ℕ)) → ℝ≥0∞) {ω : Config (1 : ℕ) | ∃ (a : ℝ) (b : ℝ) (i : ℤ) (k
+          : ℤ), |a| ≤ R ∧ |b| ≤ R ∧ upperStripKernel μ σ ((↑(y j) : ℝ) / (↑(n j) : ℝ))
+          (upperSecant μ ρ (A j * x j) (n j) ((↑(y j) : ℝ) / (↑(n j) : ℝ))) (envelopeB μ ρ (A j *
+          x j) (↑(n j) : ℝ) ((↑(y j) : ℝ) / (↑(n j) : ℝ))) (0 : Vertex (1 : ℕ)) (N j) ω i k +
+          (↑(upperPenalty μ mode lam (upperSecant μ ρ (A j * x j) (n j) ((↑(y j) : ℝ) / (↑(n j) :
+          ℝ))) (upperWidth μ ρ (A j * x j) (n j) ((↑(y j) : ℝ) / (↑(n j) : ℝ)) / envelopeB μ ρ (A
+          j * x j) (↑(n j) : ℝ) ((↑(y j) : ℝ) / (↑(n j) : ℝ))) (0 : Fin (2 : ℕ)) ((↑i : ℝ) /
+          (upperWidth μ ρ (A j * x j) (n j) ((↑(y j) : ℝ) / (↑(n j) : ℝ)) / ((1 : ℝ) + (↑σ : ℝ) *
+          ((↑(y j) : ℝ) / (↑(n j) : ℝ)))) - a) + upperPenalty μ mode lam (upperSecant μ ρ (A j * x
+          j) (n j) ((↑(y j) : ℝ) / (↑(n j) : ℝ))) (upperWidth μ ρ (A j * x j) (n j) ((↑(y j) : ℝ)
+          / (↑(n j) : ℝ)) / envelopeB μ ρ (A j * x j) (↑(n j) : ℝ) ((↑(y j) : ℝ) / (↑(n j) : ℝ)))
+          (1 : Fin (2 : ℕ)) (((↑k : ℝ) - (↑(y j) : ℝ) / (↑(n j) : ℝ) * (↑(N j) : ℝ) / ((1 : ℝ) +
+          (↑σ : ℝ) * ((↑(y j) : ℝ) / (↑(n j) : ℝ)))) / (upperWidth μ ρ (A j * x j) (n j) ((↑(y j)
+          : ℝ) / (↑(n j) : ℝ)) / ((1 : ℝ) + (↑σ : ℝ) * ((↑(y j) : ℝ) / (↑(n j) : ℝ)))) - b)) :
+          EReal) = upperPenalized μ σ ((↑(y j) : ℝ) / (↑(n j) : ℝ)) (upperSecant μ ρ (A j * x j)
+          (n j) ((↑(y j) : ℝ) / (↑(n j) : ℝ))) (envelopeB μ ρ (A j * x j) (↑(n j) : ℝ) ((↑(y j) :
+          ℝ) / (↑(n j) : ℝ))) (upperWidth μ ρ (A j * x j) (n j) ((↑(y j) : ℝ) / (↑(n j) : ℝ))) (0
+          : Vertex (1 : ℕ)) (N j) (upperPenalty μ mode lam (upperSecant μ ρ (A j * x j) (n j)
+          ((↑(y j) : ℝ) / (↑(n j) : ℝ))) (upperWidth μ ρ (A j * x j) (n j) ((↑(y j) : ℝ) / (↑(n j)
+          : ℝ)) / envelopeB μ ρ (A j * x j) (↑(n j) : ℝ) ((↑(y j) : ℝ) / (↑(n j) : ℝ))) (0 : Fin
+          (2 : ℕ))) (upperPenalty μ mode lam (upperSecant μ ρ (A j * x j) (n j) ((↑(y j) : ℝ) /
+          (↑(n j) : ℝ))) (upperWidth μ ρ (A j * x j) (n j) ((↑(y j) : ℝ) / (↑(n j) : ℝ)) /
+          envelopeB μ ρ (A j * x j) (↑(n j) : ℝ) ((↑(y j) : ℝ) / (↑(n j) : ℝ))) (1 : Fin (2 : ℕ)))
+          ω a b ∧ L₀ < |(↑i : ℝ) / (upperWidth μ ρ (A j * x j) (n j) ((↑(y j) : ℝ) / (↑(n j) : ℝ))
+          / ((1 : ℝ) + (↑σ : ℝ) * ((↑(y j) : ℝ) / (↑(n j) : ℝ))))| + |((↑k : ℝ) - (↑(y j) : ℝ) /
+          (↑(n j) : ℝ) * (↑(N j) : ℝ) / ((1 : ℝ) + (↑σ : ℝ) * ((↑(y j) : ℝ) / (↑(n j) : ℝ)))) /
+          (upperWidth μ ρ (A j * x j) (n j) ((↑(y j) : ℝ) / (↑(n j) : ℝ)) / ((1 : ℝ) + (↑σ : ℝ) *
+          ((↑(y j) : ℝ) / (↑(n j) : ℝ))))|} ≤ ENNReal.ofReal e)
+      (_hUVj : ∀ᵐ (ω : Config (1 : ℕ)) ∂P, U j ω = V j ω)
+      (_hJj : ∫⁻ (ω : Config (1 : ℕ)), J j ω ∂P ≤ ENNReal.ofReal B')
+      (_hΛ : (1 : ℝ) ≤ (1 : ℝ) + (↑σ : ℝ) * ((↑(y j) : ℝ) / (↑(n j) : ℝ)))
+      (_hQ : (0 : ℝ) < envelopeB μ ρ (A j * x j) (↑(n j) : ℝ) ((↑(y j) : ℝ) / (↑(n j) : ℝ)))
+      (_hNj : (2 : ℕ) ≤ N j)
+      (_hNH : (↑(N j) : ℝ) / (((1 : ℝ) + (↑σ : ℝ) * ((↑(y j) : ℝ) / (↑(n j) : ℝ))) * (↑(n j) : ℝ))
+          ≤ h + (1 : ℝ)),
+    (P : Set (Config (1 : ℕ)) → ℝ≥0∞) {ω : Config (1 : ℕ) | (b j).windowCost μ (φ j) z L ω ≠ (↑((U
+        j ω : EuclideanSpace ℝ (Fin (2 : ℕ)) → ℝ) z) : EReal)} ≤ ENNReal.ofReal ε := by
+  intro t Z Q w p b φ H hH hk M hM K V c' hc' B' J hgeo z ε hε e he R S L₀ A₀ D hD B₀ J₀ hB₀ hJ₀ L
+    j hp hu hSVj hLj hUVj hJj hΛ hQ hNj hNH
+  let E := {ω | ∃ i k, (b j).penaltyPair μ (φ j) ω z i k =
+    (b j).penalized μ (φ j) ω z ∧ L₀ < |(b j).startHeight i| + |(b j).endHeight k|}
+  have hE : P E ≤ ENNReal.ofReal e := by
+    refine (measure_mono ?_).trans hLj
+    rintro ω ⟨i, k, heq, hlt⟩
+    exact ⟨z 0, z 1, i, k, (le_max_left _ _).trans (le_add_of_nonneg_right zero_le_one),
+      (le_max_right _ _).trans (le_add_of_nonneg_right zero_le_one), heq, hlt⟩
+  let G := {ω | ENNReal.ofReal J₀ ≤ J j ω}
+  have hG : P G ≤ ENNReal.ofReal e := by
+    refine (meas_ge_le_lintegral_div (μ := P) (measurable_upperLocalShortfall ..).aemeasurable
+      (ENNReal.ofReal_pos.mpr hJ₀).ne' ENNReal.ofReal_ne_top).trans ?_
+    refine (ENNReal.div_le_div_right (hJj.trans (ENNReal.ofReal_le_ofReal (q :=
+      B₀) ?_)) _).trans_eq ?_
+    · exact (le_max_right _ _).trans (le_add_of_nonneg_right zero_le_one)
+    · rw [← ENNReal.ofReal_div_of_pos hJ₀]
+      congr 1
+      dsimp only [J₀]
+      field_simp [he.ne', hB₀.ne']
+  refine (measure_mono_ae (t := ({ω | V j ω ∉ S} ∪ E) ∪ G) ?_).trans ?_
+  · filter_upwards [hu, hgeo, hUVj] with ω hω hg heq
+    intro hne
+    by_contra hb
+    obtain ⟨hb, hG'⟩ := not_or.mp hb
+    obtain ⟨hS', hE'⟩ := not_or.mp hb
+    obtain ⟨hre, i, k, hatt⟩ := hω.2 z
+    have hm := hatt.trans hre.symm
+    have hend := le_of_not_gt (fun hl => hE' ⟨i, k, hm, hl⟩)
+    have hi := ((le_add_of_nonneg_right (abs_nonneg ((b j).endHeight k))).trans hend).trans
+      (le_max_right 0 L₀)
+    have hk' := ((le_add_of_nonneg_left (abs_nonneg ((b j).startHeight i))).trans hend).trans
+      (le_max_right 0 L₀)
+    have hf : J j ω < ENNReal.ofReal J₀ := lt_of_not_ge hG'
+    have hf' : J j ω < ⊤ := hf.trans ENNReal.ofReal_lt_top
+    have hj₀ := (ENNReal.toReal_mono ENNReal.ofReal_ne_top hf.le).trans_eq
+      (ENNReal.toReal_ofReal hJ₀.le)
+    have hNj' : (0 : ℤ) + 2 ≤ (N j : ℤ) := by exact_mod_cast hNj
+    have hfin := corTime_lt_top hk hNj' ω (u := corVtx σ 0 i) (v := corVtx σ (N j) k)
+      (by simp [corInStrip]) (by simp [corInStrip])
+    obtain ⟨γ, _, hγ, hcγ⟩ := hg.2 (corStripEdges σ 0 (N j)) _ _ hfin
+    change (walkCost ω γ : ℝ≥0∞) = corTime (b j).chart 0 (b j).length ω
+      (corVtx (b j).chart 0 i) (corVtx (b j).chart (b j).length k) at hcγ
+    have hcost : ((walkCost ω γ : ℝ) - upperForm μ (t j) (p j)
+        (point (corVtx σ (N j) k - corVtx σ 0 i))) / Q j ≤ D := by
+      have hh' : U j ω z ≤ D := heq ▸ hD ⟨V j ω, not_not.mp hS', rfl⟩
+      have ha := hatt
+      simp only [UpperZeroFrame.penaltyPair, (b j).kernel_eq μ hk hNj, ← hcγ,
+        ENNReal.coe_toReal,
+        ← EReal.coe_add, EReal.coe_eq_coe_iff] at ha
+      have h₀ := (div_nonneg (abs_nonneg ((b j).startHeight i - z 0)) (by norm_num : (0 : ℝ) ≤
+        2)).trans (hp 0 _)
+      have h₁ := (div_nonneg (abs_nonneg ((b j).endHeight k - z 1)) (by norm_num : (0 : ℝ) ≤
+        2)).trans (hp 1 _)
+      change ((walkCost ω γ : ℝ) - upperForm μ (t j) (p j)
+        (point (corVtx σ (N j) k - corVtx σ 0 i))) / Q j +
+          (φ j 0 ((b j).startHeight i - z 0) + φ j 1 ((b j).endHeight k - z 1)) = U j ω z at ha
+      linarith only [ha, hh', h₀, h₁]
+    have hn' : 0 < (n j : ℝ) := by exact_mod_cast zero_lt_one.trans_le (hn j)
+    exact hne ((upper_det_window_eq_of_shortfall (b j) μ (n j) c' (c' / 2) H J₀ A₀ D
+      hn' (zero_lt_one.trans_le hΛ) hQ hH.le (half_pos hc').le (half_lt_self hc') hNH
+      (φ j) z ω hf' hj₀ i k hi hk' hm γ hγ hcγ hcost L (le_max_right _ _)).trans hre)
+  · refine (measure_union_le _ _).trans (add_le_add ((measure_union_le _ _).trans (add_le_add
+    hSVj hE)) hG) |>.trans_eq ?_
+    rw [← ENNReal.ofReal_add he.le he.le, ← ENNReal.ofReal_add (add_nonneg he.le he.le) he.le]
+    congr 1
+    dsimp only [e]
+    ring
+
 /-- Proposition u:det (pl:1105–1178). -/
 theorem upper_penalized_limit_convex (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hF : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
@@ -113,8 +267,8 @@ theorem upper_penalized_limit_convex (F : Measure ℝ≥0) [IsProbabilityMeasure
     (hd : Tendsto (fun j => envelopeB μ ρ (A j * x j) (n j) ((y j : ℝ) / n j) /
       upperWidth μ ρ (A j * x j) (n j) ((y j : ℝ) / n j)) atTop (𝓝 d))
     (hσ : (σ = 0 ∧ (0 < d ∨ ∀ j, |upperSecant μ ρ (A j * x j) (n j) ((y j : ℝ) / n j)| ≤
-        7 / 8 * μ.1 (pt2 0 1))) ∨
-      (d = 0 ∧ ∀ j, 7 / 8 * μ.1 (pt2 0 1) <
+        7 / 8 * μ.val (pt2 0 1))) ∨
+      (d = 0 ∧ ∀ j, 7 / 8 * μ.val (pt2 0 1) <
         |upperSecant μ ρ (A j * x j) (n j) ((y j : ℝ) / n j)| ∧
         (σ : ℝ) = SignType.sign ((y j : ℝ) / n j)))
     (N : ℕ → ℕ) (h : ℝ) (hh : 0 < h)
@@ -169,7 +323,7 @@ theorem upper_penalized_limit_convex (F : Measure ℝ≥0) [IsProbabilityMeasure
     | symm _ => trivial
     | asymm δ =>
         have hd₀ : 0 < d := (mul_pos (by norm_num : (0 : ℝ) < 4) hmode.2.1).trans hmode.2.2
-        refine ⟨max (μ.1 (pt2 0 1)) (2 / d), ?_⟩
+        refine ⟨max (μ.val (pt2 0 1)) (2 / d), ?_⟩
         filter_upwards [hsc, hd.eventually_const_lt (half_lt_self hd₀)] with j hj hdj
         obtain ⟨_, _, hΛ, _, hQ, hW, _, _, _, _, _, hj, _⟩ := hj
         have hw : 0 < w j := (div_pos_iff_of_pos_right (zero_lt_one.trans_le hΛ)).mp hW
@@ -270,72 +424,8 @@ theorem upper_penalized_limit_convex (F : Measure ℝ≥0) [IsProbabilityMeasure
       refine ⟨L, zero_lt_one.trans_le (le_max_left _ _), ?_⟩
       filter_upwards [hsc, hlo, hgood, hSV, hL₀, hUV, hJ] with j hj hp hu hSVj hLj hUVj hJj
       obtain ⟨_, _, hΛ, _, hQ, _, hNj, hNH, _⟩ := hj
-      let E := {ω | ∃ i k, (b j).penaltyPair μ (φ j) ω z i k =
-        (b j).penalized μ (φ j) ω z ∧ L₀ < |(b j).startHeight i| + |(b j).endHeight k|}
-      have hE : P E ≤ ENNReal.ofReal e := by
-        refine (measure_mono ?_).trans hLj
-        rintro ω ⟨i, k, heq, hlt⟩
-        exact ⟨z 0, z 1, i, k, (le_max_left _ _).trans (le_add_of_nonneg_right zero_le_one),
-          (le_max_right _ _).trans (le_add_of_nonneg_right zero_le_one), heq, hlt⟩
-      let G := {ω | ENNReal.ofReal J₀ ≤ J j ω}
-      have hG : P G ≤ ENNReal.ofReal e := by
-        refine (meas_ge_le_lintegral_div (μ := P) (measurable_upperLocalShortfall ..).aemeasurable
-          (ENNReal.ofReal_pos.mpr hJ₀).ne' ENNReal.ofReal_ne_top).trans ?_
-        refine (ENNReal.div_le_div_right (hJj.trans (ENNReal.ofReal_le_ofReal (q :=
-          B₀) ?_)) _).trans_eq ?_
-        · exact (le_max_right _ _).trans (le_add_of_nonneg_right zero_le_one)
-        · rw [← ENNReal.ofReal_div_of_pos hJ₀]
-          congr 1
-          dsimp only [J₀]
-          field_simp [he.ne', hB₀.ne']
-      refine (measure_mono_ae (t := ({ω | V j ω ∉ S} ∪ E) ∪ G) ?_).trans ?_
-      · filter_upwards [hu, hgeo, hUVj] with ω hω hg heq
-        intro hne
-        by_contra hb
-        obtain ⟨hb, hG'⟩ := not_or.mp hb
-        obtain ⟨hS', hE'⟩ := not_or.mp hb
-        obtain ⟨hre, i, k, hatt⟩ := hω.2 z
-        have hm := hatt.trans hre.symm
-        have hend := le_of_not_gt (fun hl => hE' ⟨i, k, hm, hl⟩)
-        have hi := ((le_add_of_nonneg_right (abs_nonneg ((b j).endHeight k))).trans hend).trans
-          (le_max_right 0 L₀)
-        have hk' := ((le_add_of_nonneg_left (abs_nonneg ((b j).startHeight i))).trans hend).trans
-          (le_max_right 0 L₀)
-        have hf : J j ω < ENNReal.ofReal J₀ := lt_of_not_ge hG'
-        have hf' : J j ω < ⊤ := hf.trans ENNReal.ofReal_lt_top
-        have hj₀ := (ENNReal.toReal_mono ENNReal.ofReal_ne_top hf.le).trans_eq
-          (ENNReal.toReal_ofReal hJ₀.le)
-        have hNj' : (0 : ℤ) + 2 ≤ (N j : ℤ) := by exact_mod_cast hNj
-        have hfin := corTime_lt_top hk hNj' ω (u := corVtx σ 0 i) (v := corVtx σ (N j) k)
-          (by simp [corInStrip]) (by simp [corInStrip])
-        obtain ⟨γ, _, hγ, hcγ⟩ := hg.2 (corStripEdges σ 0 (N j)) _ _ hfin
-        change (walkCost ω γ : ℝ≥0∞) = corTime (b j).chart 0 (b j).length ω
-          (corVtx (b j).chart 0 i) (corVtx (b j).chart (b j).length k) at hcγ
-        have hcost : ((walkCost ω γ : ℝ) - upperForm μ (t j) (p j)
-            (point (corVtx σ (N j) k - corVtx σ 0 i))) / Q j ≤ D := by
-          have hh' : U j ω z ≤ D := heq ▸ hD ⟨V j ω, not_not.mp hS', rfl⟩
-          have ha := hatt
-          simp only [UpperZeroFrame.penaltyPair, (b j).kernel_eq μ hk hNj, ← hcγ,
-            ENNReal.coe_toReal,
-            ← EReal.coe_add, EReal.coe_eq_coe_iff] at ha
-          have h₀ := (div_nonneg (abs_nonneg ((b j).startHeight i - z 0)) (by norm_num : (0 : ℝ) ≤
-            2)).trans (hp 0 _)
-          have h₁ := (div_nonneg (abs_nonneg ((b j).endHeight k - z 1)) (by norm_num : (0 : ℝ) ≤
-            2)).trans (hp 1 _)
-          change ((walkCost ω γ : ℝ) - upperForm μ (t j) (p j)
-            (point (corVtx σ (N j) k - corVtx σ 0 i))) / Q j +
-              (φ j 0 ((b j).startHeight i - z 0) + φ j 1 ((b j).endHeight k - z 1)) = U j ω z at ha
-          linarith only [ha, hh', h₀, h₁]
-        have hn' : 0 < (n j : ℝ) := by exact_mod_cast zero_lt_one.trans_le (hn j)
-        exact hne ((upper_det_window_eq_of_shortfall (b j) μ (n j) c' (c' / 2) H J₀ A₀ D
-          hn' (zero_lt_one.trans_le hΛ) hQ hH.le (half_pos hc').le (half_lt_self hc') hNH
-          (φ j) z ω hf' hj₀ i k hi hk' hm γ hγ hcγ hcost L (le_max_right _ _)).trans hre)
-      · refine (measure_union_le _ _).trans (add_le_add ((measure_union_le _ _).trans (add_le_add
-        hSVj hE)) hG) |>.trans_eq ?_
-        rw [← ENNReal.ofReal_add he.le he.le, ← ENNReal.ofReal_add (add_nonneg he.le he.le) he.le]
-        congr 1
-        dsimp only [e]
-        ring)
+      exact upper_penalized_limit_convex_part1 F hF P hP μ ρ n A x y σ hn N h hh mode lam U hH hk
+        M hM V c' hc' B' hgeo z ε hε he S L₀ D hD hB₀ hJ₀ j hp hu hSVj hLj hUVj hJj hΛ hQ hNj hNH)
   obtain ⟨f, hf, hi, hm⟩ := (hf₀.and (hinv.and hΛMonge)).exists
   obtain ⟨H₀, hH₀, hconv, hp⟩ := upper_det_convex_profile f hi hm
   exact ⟨H₀, hH₀, hconv, hf₀.mono fun g hg => (hg.trans hf.symm) ▸ hp⟩

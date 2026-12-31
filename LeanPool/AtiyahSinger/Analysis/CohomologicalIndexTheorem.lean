@@ -292,10 +292,10 @@ theorem topologicalIndex_eq_tangent_characteristic_number
         (rationalTangentFundamentalClass (n := n) (M := M)) := by
   -- Adding n zero coordinates also guarantees n ≤ N when the compact base is empty.
   let e := compactEuclideanEmbedding V M
-  let f := (euclideanZeroAppend e.1 n).comp e.2.1
-  have hf := isSmoothEmbedding_comp e.2.1 (euclideanZeroAppend e.1 n) e.2.2.1
+  let f := (euclideanZeroAppend e.1 n).comp e.2.val
+  have hf := isSmoothEmbedding_comp e.2.val (euclideanZeroAppend e.1 n) e.2.property.1
     (euclideanZeroAppend_properties e.1 n).1
-  have hp := (euclideanZeroAppend_properties e.1 n).2.comp e.2.2.2
+  have hp := (euclideanZeroAppend_properties e.1 n).2.comp e.2.property.2
   exact topologicalIndex_eq_tangent_characteristic_number_of_embedding f hf hp
     (Nat.le_add_left n e.1) g hV u
 

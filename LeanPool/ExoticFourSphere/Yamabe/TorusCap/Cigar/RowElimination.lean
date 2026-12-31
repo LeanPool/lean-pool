@@ -204,7 +204,7 @@ lemma kill (v) : r ((i).contLinear v) = 0 :=
 /-! ## The additional gauge -/
 
 lemma drho (ξ : Lie G) :
-    ((ρ).dLie ξ).1 = ((ξ.1.1, ψ.dLie ξ.1.2), ξ.1.2) := by
+    ((ρ).dLie ξ).val = ((ξ.val.1, ψ.dLie ξ.val.2), ξ.val.2) := by
   rw [rho, LiePullback.dLie_lift, SmoothGroupHom.dLie_prod, SmoothGroupHom.dLie_comp]
   change (((e.gi w).dLie ξ, ψ.dLie ((e.gw w).dLie ξ)), (e.gw w).dLie ξ) = _
   rw [InteriorProblem.gi, InteriorProblem.gw, LiePullback.dLie_fstG, LiePullback.dLie_sndG]
@@ -225,9 +225,9 @@ lemma mem (u : (Lie e.GaugeGroup × Lie c.GaugeGroup) × Lie w.GroupType) :
   exact Prod.ext_iff
 
 lemma r_velocity (x) (ξ : Lie H) :
-    r ((a').velocity (i x) ξ) = ac.r (c.action.velocity z ξ.1.1.2) := by
+    r ((a').velocity (i x) ξ) = ac.r (c.action.velocity z ξ.val.1.2) := by
   let cap := (SmoothGroupHom.snd e.GaugeGroup c.GaugeGroup).comp ((e.prod c).gi w.diag)
-  have hcap : cap.dLie ξ = ξ.1.1.2 := by
+  have hcap : cap.dLie ξ = ξ.val.1.2 := by
     unfold cap
     rw [SmoothGroupHom.dLie_comp, SmoothGroupHom.dLie_snd,
       ContinuousLinearMap.comp_apply, InteriorProblem.gi, LiePullback.dLie_fstG]
@@ -249,18 +249,18 @@ include fixψ in
 lemma gauge_injective (x) (ξ : Lie H) (h : r ((a').velocity (i x) ξ) = 0) :
     ξ ∈ Set.range (ρ).dLie := by
   -- Retain exterior gauge and boundary gauge
-  obtain ⟨he, hc⟩ := (mem _).mp ξ.2
-  let η : Lie G := ⟨(ξ.1.1.1, ξ.1.2), he⟩
+  obtain ⟨he, hc⟩ := (mem _).mp ξ.property
+  let η : Lie G := ⟨(ξ.val.1.1, ξ.val.2), he⟩
   refine ⟨η, ?_⟩
   -- Lifting it back, only need to check cap component
   let ξ' := (ρ).dLie η
   have hd := congrArg Prod.snd (drho tgψ η)
-  change ξ'.1.2 = ξ.1.2 at hd
+  change ξ'.val.2 = ξ.val.2 at hd
   apply Subtype.ext
   refine Prod.ext (Prod.ext ?_ ?_) hd
   · have hf := congrArg (fun u => u.1.1) (drho tgψ η)
     exact hf
-  change ξ'.1.1.2 = ξ.1.1.2
+  change ξ'.val.1.2 = ξ.val.1.2
   -- Test by orbit r and boundary TG
   apply ac.dir.1
   apply Prod.ext
@@ -269,7 +269,7 @@ lemma gauge_injective (x) (ξ : Lie H) (h : r ((a').velocity (i x) ξ) = 0) :
     dsimp only [ξ']
     rw [Degree.EquationEmbedding.vel (cfg tgψ fixψ), kill]
   · change c.gaugeTrace.dLie _ = c.gaugeTrace.dLie _
-    rw [((mem _).mp ξ'.2).2, hd, hc]
+    rw [((mem _).mp ξ'.property).2, hd, hc]
 
 /-! ## The additional equation -/
 

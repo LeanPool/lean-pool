@@ -147,11 +147,11 @@ theorem evariance_map_eq {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace 
 
 /-- The norm `μ ∘ A⁻¹`: the norm `μ` in the coordinates given by `A`. -/
 noncomputable def transportNorm (μ : PtNorm m) (A : Pt m ≃ₗᵢ[ℝ] Pt m) : PtNorm m :=
-  ⟨μ.1.comp A.symm.toLinearEquiv.toLinearMap, fun y hy =>
-    A.symm.map_eq_zero_iff.1 (μ.2 (A.symm y) hy)⟩
+  ⟨μ.val.comp A.symm.toLinearEquiv.toLinearMap, fun y hy =>
+    A.symm.map_eq_zero_iff.1 (μ.property (A.symm y) hy)⟩
 
 theorem transportNorm_apply (μ : PtNorm m) (A : Pt m ≃ₗᵢ[ℝ] Pt m) (x : Pt m) :
-    (transportNorm μ A).1 x = μ.1 (A.symm x) :=
+    (transportNorm μ A).val x = μ.val (A.symm x) :=
   rfl
 
 /-- An additive automorphism commutes with the multiples. -/
@@ -233,9 +233,9 @@ theorem assumptionCAt_transportNorm {μ : PtNorm m} {ξ : Pt m} {H : Submodule �
   · intro h hh
     have hb := hbd (e h) ((hn h).trans_le hh)
     rw [hn, he] at hb
-    have h1 : (transportNorm μ A).1 (A ξ + h) = μ.1 (ξ + A.symm h) := by
+    have h1 : (transportNorm μ A).val (A ξ + h) = μ.val (ξ + A.symm h) := by
       rw [transportNorm_apply, map_add, A.symm_apply_apply]
-    have h2 : (transportNorm μ A).1 (A ξ) = μ.1 ξ := by
+    have h2 : (transportNorm μ A).val (A ξ) = μ.val ξ := by
       rw [transportNorm_apply, A.symm_apply_apply]
     rw [h1, h2]
     exact hb
@@ -262,9 +262,9 @@ theorem assumptionCWith_transportNorm {μ : PtNorm m} {ξ : Pt m} {δ r M c : �
     exact hc
   · have hb := hbd (e h) ((hn h).trans_le hh)
     rw [hn, he] at hb
-    have h1 : (transportNorm μ A).1 (A ξ + h) = μ.1 (ξ + A.symm h) := by
+    have h1 : (transportNorm μ A).val (A ξ + h) = μ.val (ξ + A.symm h) := by
       rw [transportNorm_apply, map_add, A.symm_apply_apply]
-    have h2 : (transportNorm μ A).1 (A ξ) = μ.1 ξ := by
+    have h2 : (transportNorm μ A).val (A ξ) = μ.val ξ := by
       rw [transportNorm_apply, A.symm_apply_apply]
     rw [h1, h2]
     exact hb

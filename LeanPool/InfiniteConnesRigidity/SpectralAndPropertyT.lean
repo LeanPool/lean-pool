@@ -93,7 +93,7 @@ private theorem commute_lp_operator_iff_blocks
     intro k
     apply ContinuousLinearMap.ext
     intro ξ
-    apply Subtype.ext
+    apply lp.ext
     funext q
     change T (B (lp.single 2 k ξ)) q = B (T (lp.single 2 k ξ)) q
     rw [hsingle, heval]
@@ -1333,7 +1333,7 @@ theorem continuous_character_evaluation (a : A) :
       ((χ (Multiplicative.ofAdd a) : Circle) : ℂ)) := by
   change Continuous (fun χ : Multiplicative A →ₜ* Circle ↦
     ((χ (Multiplicative.ofAdd a) : Circle) : ℂ))
-  exact continuous_subtype_val.comp
+  exact continuous_subtypeVal.comp
     (continuous_eval_const (Multiplicative.ofAdd a))
 
 /-- Cross-module support for the infinite Connes-rigidity construction. -/
@@ -2949,7 +2949,7 @@ private theorem characterRealComplexification_add
       characterRealComplexification f + characterRealComplexification g := by
   ext y : 1
   simp only [characterRealComplexification, CompactlySupportedContinuousMap.coe_add, Pi.add_apply,
-    Complex.ofReal_add, ContinuousMap.coe_mk, ContinuousMap.add_apply]
+    Complex.ofReal_add, ContinuousMap.coe_mk, add_apply]
 
 /-- Cross-module support for the infinite Connes-rigidity construction. -/
 @[simp]
@@ -2959,7 +2959,7 @@ private theorem characterRealComplexification_smul
       (r : ℂ) • characterRealComplexification f := by
   ext y : 1
   simp only [characterRealComplexification, CompactlySupportedContinuousMap.coe_smul, Pi.smul_apply,
-    smul_eq_mul, Complex.ofReal_mul, ContinuousMap.coe_mk, ContinuousMap.coe_smul]
+    smul_eq_mul, Complex.ofReal_mul, ContinuousMap.coe_mk, FunLike.coe_smul]
 
 variable [CompactSpace X]
 
@@ -2977,7 +2977,7 @@ private theorem characterRealComplexification_eq_star_mul_sqrt
         characterRealComplexification (characterRealSqrt f) := by
   ext y : 1
   simp only [characterRealComplexification, ContinuousMap.coe_mk, characterRealSqrt,
-    CompactlySupportedContinuousMap.coe_mk, ContinuousMap.mul_apply, ContinuousMap.star_apply,
+    CompactlySupportedContinuousMap.coe_mk, mul_apply, ContinuousMap.star_apply,
     RCLike.star_def, Complex.conj_ofReal, ← Complex.ofReal_mul, Complex.ofReal_inj]
   exact (Real.mul_self_sqrt (hf y)).symm
 
@@ -2990,7 +2990,7 @@ def characterVectorFunctionalLinear
   toFun f :=
     (inner ℂ x ((calculus (characterRealComplexification f)) x)).re
   map_add' f g := by
-    simp only [characterRealComplexification_add, map_add, add_apply, CStarModule.inner_add_right,
+    simp only [characterRealComplexification_add, map_add, add_apply, inner_add_right,
       Complex.add_re]
   map_smul' r f := by
     rw [characterRealComplexification_smul, map_smul]
@@ -3046,7 +3046,7 @@ private theorem characterVectorFunctional_one
       (1 : C(X, ℂ)) := by
     ext y : 1
     simp only [characterRealComplexification, ContinuousMap.coe_mk, hf y, Complex.ofReal_one,
-      ContinuousMap.one_apply]
+      one_apply]
   change positiveVectorState x
     (calculus (characterRealComplexification f)) = ‖x‖ ^ 2
   rw [hcomplex, map_one, positiveVectorState_one]
@@ -4805,7 +4805,7 @@ private theorem exists_hyperfilter_gram_limit_of_pointwise_bound
       Tendsto
         (fun w : Metric.closedBall (0 : ℂ) (B i * B j) => (w : ℂ))
         (𝓝 (z (i, j))) (𝓝 (z (i, j) : ℂ)) :=
-    continuous_subtype_val.tendsto (z (i, j))
+    continuous_subtypeVal.tendsto (z (i, j))
   exact hval.comp (heval.comp hu)
 
 /-- Cross-module support for the infinite Connes-rigidity construction. -/

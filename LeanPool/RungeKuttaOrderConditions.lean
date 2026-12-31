@@ -6,7 +6,6 @@ Authors: Carles Marín
 module
 
 public import LeanPool.RungeKuttaOrderConditions.ButcherOrder
-import Mathlib.Data.Finset.Attr
 import Mathlib.Data.Rat.Cast.Order
 import Mathlib.Tactic.NormNum.Abs
 import Mathlib.Tactic.NormNum.DivMod

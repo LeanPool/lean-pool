@@ -36,7 +36,7 @@ variable {tree}
 
 /-- A leaf as a node. -/
 def GLeaf.toNode (ℓ : GLeaf tree) : GNode tree :=
-  ⟨ℓ.1, by
+  ⟨ℓ.val, by
     have key : ∀ (t : TTree) (p : TTree.Path), p ∈ t.leaves → p ∈ t.nodes := by
       intro t
       induction t with
@@ -49,7 +49,7 @@ def GLeaf.toNode (ℓ : GLeaf tree) : GNode tree :=
         · exact Or.inr (Or.inl (Or.inl ⟨q, ihl q hq, rfl⟩))
         · exact Or.inr (Or.inl (Or.inr ⟨q, ihm q hq, rfl⟩))
         · exact Or.inr (Or.inr ⟨q, ihr q hq, rfl⟩)
-    exact key _ _ ℓ.2⟩
+    exact key _ _ ℓ.property⟩
 
 end Forest
 end WaveTurbulence

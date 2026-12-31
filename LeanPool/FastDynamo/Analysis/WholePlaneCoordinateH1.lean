@@ -119,7 +119,7 @@ theorem wholePlaneCoordTempered_linf (i : Fin 3)
   have hint : Integrable (fun x : WholePlane ↦ phi x • (b x : C3)) volume :=
     memLp_one_iff_integrable.mp <|
       (ContinuousLinearMap.lsmul ℂ ℂ : ℂ →L[ℂ] C3 →L[ℂ] C3).memLp_of_bilin
-        1 (phi.memLp 1 volume) (Lp.memLp b)
+        1 (phi.memLp 1 (by norm_num) volume) (Lp.memLp b)
   calc
     (EuclideanSpace.proj i)
           (∫ x : WholePlane, phi x • (b x : C3) ∂volume) =

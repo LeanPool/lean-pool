@@ -135,7 +135,7 @@ theorem lps_regR12Pressure_slice_contDiff
       CKN.Leray.regularisedBesselSobolevToL2CLM
         ((2 * (n + 2) : ℕ) : ℝ) (by positivity) (v s) =
         CKN.Leray.complexifyVectorL2
-          (CKN.Leray.regR12Curve ρ ε hε a ha s.1) := by
+          (CKN.Leray.regR12Curve ρ ε hε a ha s.val) := by
     intro s
     simpa only [CKN.Leray.regR12Curve] using hv s
   have hmodel := lps_regR12PressureHighModel_slice_contDiff
@@ -163,7 +163,7 @@ theorem lps_regR12Pressure_all_word_memLp_slice
       CKN.Leray.regularisedBesselSobolevToL2CLM
         ((2 * (n + 2) : ℕ) : ℝ) (by positivity) (v s) =
         CKN.Leray.complexifyVectorL2
-          (CKN.Leray.regR12Curve ρ ε hε a ha s.1) := by
+          (CKN.Leray.regR12Curve ρ ε hε a ha s.val) := by
     intro s
     simpa only [CKN.Leray.regR12Curve] using hv s
   let G := lpsRegR12PressureHighFreq ρ ε hε n t ht.le v

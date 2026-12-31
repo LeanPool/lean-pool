@@ -48,8 +48,8 @@ theorem photonKey_injective : Function.Injective (Wick.photonKey (κ := κ)) := 
   rintro ⟨t, i⟩ ⟨s, j⟩ h
   have hi := photonSlots_le_two (κ t)
   have hj := photonSlots_le_two (κ s)
-  have hi' := i.2
-  have hj' := j.2
+  have hi' := i.isLt
+  have hj' := j.isLt
   simp only [Wick.photonKey] at h
   have hts : t = s := Fin.ext (by omega)
   subst hts
@@ -61,9 +61,9 @@ theorem photonKey_injective : Function.Injective (Wick.photonKey (κ := κ)) := 
 theorem label_injective : Function.Injective (Line.label (C := C)) := by
   rintro (f | g) (f' | g') h <;> simp only [Line.label] at h
   · exact congrArg Sum.inl (Subtype.ext (Subtype.ext (Fin.ext h)))
-  · have := f.1.1.2
+  · have := f.val.val.isLt
     omega
-  · have := f'.1.1.2
+  · have := f'.val.val.isLt
     omega
   · exact congrArg Sum.inr (Subtype.ext (photonKey_injective (by omega)))
 

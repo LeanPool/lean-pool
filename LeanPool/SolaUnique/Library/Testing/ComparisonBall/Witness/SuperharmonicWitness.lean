@@ -111,8 +111,7 @@ theorem KB2_witness_data (p ν Λ : ℝ) [Fact (1 ≤ p)] (hp : 2 < p)
   obtain ⟨hμp, hμd⟩ := KB2_split μ μd μp μm hd.1 hμm hE (hd.2.1 E hE hEpol) hEp
   have hvi : ∀ f : ↥(Problem.dirichlet.carrier Ω) → ℝ,
       ∫ᵛ x, f x ∂<•μd = ∫ x, f x ∂(μ.restrict Eᶜ) := fun f => by
-    rw [hμd]
-    exact VectorMeasure.integral_toSignedMeasure
+    simpa only [hμd] using VectorMeasure.integral_toSignedMeasure
   have hrep := hT.1
   set r : ℝ := (n : ℝ) + 1 with hrdef
   have hr : (n : ℝ) < r := by rw [hrdef]; linarith
@@ -136,8 +135,9 @@ theorem KB2_witness_data (p ν Λ : ℝ) [Fact (1 ≤ p)] (hp : 2 < p)
     rw [hId, hvi, hμp]
     obtain ⟨C, hC⟩ := hφ.continuous.bounded_above_of_compact_support hc
     have hφi : Integrable (fun y : ↥(Problem.dirichlet.carrier Ω) => φ y) μ :=
-      (memLp_top_of_bound (hφ.continuous.comp continuous_subtype_val).aestronglyMeasurable C
-        (Eventually.of_forall fun y => by simpa only [Function.comp_apply] using hC y.1)).integrable
+      (memLp_top_of_bound (hφ.continuous.comp continuous_subtypeVal).aestronglyMeasurable C
+        (Eventually.of_forall fun y => by simpa only [Function.comp_apply] using hC
+                                            y.val)).integrable
         le_top
     exact (add_comm _ _).trans (integral_add_compl hE hφi)
   -- Step 2: the sign of the product identity with the decreasing height cutoffs.
@@ -207,11 +207,7 @@ theorem KB2_witness_data (p ν Λ : ℝ) [Fact (1 ≤ p)] (hp : 2 < p)
     nlinarith
   have hG'1 := hG's 1 le_rfl hs1
   have hG''G' : G'' =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] G' :=
-    weakGradient_ae_eq (fun i => KB2_locallyIntegrableOn_comp le_rfl hG''S.2.1 i)
-      (fun i => KB2_locallyIntegrableOn_comp le_rfl hG'1.2.1 i) fun i φ hφ hc hs => by
-        have h1 := (hG''S.2.2 i φ hφ hc hs).2.2
-        have h2 := (hG'1.2.2 i φ hφ hc hs).2.2
-        exact neg_inj.1 (h1.symm.trans h2)
+    weakGradient_ae_eq_of_memLpLoc hG''S hG'1
   -- the caps of `w` and of `u` have the same gradients, so `G' = G` a.e.
   have hcapk : ∀ j : ℕ, (fun x => if (fun x => ⨆ r : {r : ℝ // 0 < r},
       essInf (fun x => ((u x : ℝ) : EReal))
@@ -232,21 +228,11 @@ theorem KB2_witness_data (p ν Λ : ℝ) [Fact (1 ≤ p)] (hp : 2 < p)
       rw [h1, h2, KB2_toReal_min_coe]
       unfold trunc
       exact (max_eq_right (le_min (by linarith) (by linarith))).symm
+    have hvw := hasWeakGradient_congr_ae hvS.2.2 hfe.symm EventuallyEq.rfl
     refine (weakGradient_ae_eq (fun i => KB2_locallyIntegrableOn_comp _ hc1.2.1 i)
       (fun i => KB2_locallyIntegrableOn_comp (r := p) Fact.out
         (KB2_memLpLoc_of_memLp Fact.out hvS.2.1) i) fun i φ hφ hc hs => ?_).trans ?_
-    · have h1 := (hc1.2.2 i φ hφ hc hs).2.2
-      have h2 := (hvS.2.2 i φ hφ hc hs).2.2
-      have h1' : ∫ x in (Ω : Set (Fin n → ℝ)), v.value x * fderiv ℝ φ x (Pi.single i 1) =
-          -∫ x in (Ω : Set (Fin n → ℝ)), (fun x => if (fun x => ⨆ r : {r : ℝ // 0 < r},
-            essInf (fun x => ((u x : ℝ) : EReal))
-              (volume.restrict ((Ω : Set (Fin n → ℝ)) ∩ euclidBall x r.val))) x <
-              (((j : ℝ) + 1 : ℝ) : EReal) then G' x else 0) x i * φ x := by
-        rw [← h1]
-        refine integral_congr_ae ?_
-        filter_upwards [hfe] with x hx
-        rw [hx]
-      exact neg_inj.1 (h1'.symm.trans h2)
+    · exact neg_inj.1 ((hc1.2.2 i φ hφ hc hs).2.2.symm.trans (hvw i φ hφ hc hs).2.2)
     · filter_upwards [hvg] with x hx
       rw [← hx]
   have hG'G : G' =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] G := by
@@ -329,7 +315,7 @@ theorem KB2_wolff_far {p : ℝ} (hp : 1 < p) {x₀ : Fin n → ℝ} {R ρ : ℝ}
     {x : Fin n → ℝ} {r s : ℝ} (hrs : r + R ≤ s) (hx : s ≤ len (x - x₀)) :
     wolff p hp (μ.map Subtype.val) x r = 0 := by
   refine KB2_wolff_eq_zero hp ?_
-  rw [Measure.map_apply measurable_subtype_coe
+  rw [Measure.map_apply measurable_subtypeVal
     (show MeasurableSet {y : Fin n → ℝ | len (y - x) < r} from
       (euclidBall x r).isOpen.measurableSet)]
   refine measure_mono_null (t := (μ.support)ᶜ)

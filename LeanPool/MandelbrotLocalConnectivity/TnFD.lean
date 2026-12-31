@@ -176,7 +176,7 @@ lemma wind : W1 fun u : Circle => h (x + (ρ / 4 : ℝ) * u) - x' := by
     rw [mem_ball_iff_norm, show (p.1 : ℂ) + (ρ / 4 : ℝ) * p.2 - x = (p.1 - x) + (ρ / 4 : ℝ)
         * p.2 by ring]
     refine (norm_add_le _ _).trans_lt ?_
-    have h1 := mem_ball_iff_norm.1 p.1.2
+    have h1 := mem_ball_iff_norm.1 p.1.property
     rw [norm_circle (by linarith)]; linarith
   have c1 : Continuous fun p : ball x (ρ / 8) × Circle => h ((p.1 : ℂ) + (ρ / 4 : ℝ) * p.2)
       - x' := (Q.cont.comp_continuous (by fun_prop) hin).sub continuous_const
@@ -184,7 +184,7 @@ lemma wind : W1 fun u : Circle => h (x + (ρ / 4 : ℝ) * u) - x' := by
       fun p h0 => by
     rw [← Q.val, sub_eq_zero] at h0
     have h1 := Q.inj (hin p) (mem_ball_self hρ) h0
-    have h2 := mem_ball_iff_norm.1 p.1.2
+    have h2 := mem_ball_iff_norm.1 p.1.property
     have h3 := norm_circle (r := ρ / 4) (by linarith) p.2
     rw [show ((ρ / 4 : ℝ) : ℂ) * p.2 = -(p.1 - x) by linear_combination h1, norm_neg] at h3
     linarith

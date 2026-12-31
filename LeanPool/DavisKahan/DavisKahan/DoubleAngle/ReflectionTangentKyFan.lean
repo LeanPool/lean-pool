@@ -477,6 +477,55 @@ private theorem abs_re_inner_map_approx_scaled
     _ = c * |y0| + e0 := by ring
     _ = c * |RCLike.re ⟪z, B (y)⟫_ℂ| + ‖B‖ * (M * eps) := by rfl
 
+omit [CompleteSpace E0] in
+private theorem abs_re_inner_polar_approx_scaled
+    (B : E0 →L[ℂ] E1) (C1 : E1 →L[ℂ] E1)
+    (hC1 : IsSelfAdjoint C1) (hC1unit : IsUnit C1)
+    {u : E0} {v : E1} {c error : ℝ} (hu : ‖u‖ = 1) (hc0 : 0 < c)
+    (hmod1 : ‖C1.modulus v - (c : ℂ) • v‖ ≤ error) :
+    |RCLike.re ⟪C1.polarIsometryOfIsUnitModulus v, C1 (B u)⟫_ℂ| ≤
+      c * |RCLike.re ⟪v, B u⟫_ℂ| + ‖B‖ * error := by
+  let J1 := C1.polarIsometryOfIsUnitModulus
+  have hmove : ⟪J1 v, C1 (B u)⟫_ℂ = ⟪C1.modulus v, B u⟫_ℂ := by
+    calc
+      _ = ⟪C1 (J1 v), B u⟫_ℂ := by
+        rw [← ContinuousLinearMap.adjoint_inner_left, hC1.adjoint_eq]
+      _ = _ := by rw [selfAdjoint_polar_then_apply_eq_modulus C1 hC1 hC1unit]
+  change |RCLike.re ⟪J1 v, C1 (B u)⟫_ℂ| ≤ c * |RCLike.re ⟪v, B u⟫_ℂ| + ‖B‖ * error
+  rw [hmove]
+  let x1 : ℝ := RCLike.re ⟪C1.modulus v, B u⟫_ℂ
+  let y1 : ℝ := RCLike.re ⟪v, B u⟫_ℂ
+  let e1 : ℝ := ‖B‖ * error
+  have hBu : ‖B u‖ ≤ ‖B‖ := by
+    calc
+      ‖B u‖ ≤ ‖B‖ * ‖u‖ := B.le_opNorm u
+      _ = ‖B‖ := by rw [hu, mul_one]
+  have hscale : RCLike.re ⟪(c : ℂ) • v, B u⟫_ℂ = c * y1 := by
+    change RCLike.re ⟪(c : ℂ) • v, B u⟫_ℂ =
+      c * RCLike.re ⟪v, B u⟫_ℂ
+    rw [inner_smul_left, Complex.conj_ofReal]
+    change (((c : ℂ) * ⟪v, B u⟫_ℂ).re) = c * (⟪v, B u⟫_ℂ).re
+    rw [Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im]
+    ring
+  have herr : |x1 - c * y1| ≤ e1 := by
+    have hinner := abs_re_inner_error_left
+      (x := C1.modulus v) (y := (c : ℂ) • v) (z := B u)
+    have herror : 0 ≤ error := (norm_nonneg _).trans hmod1
+    have hbound := hinner.trans
+      (mul_le_mul hmod1 hBu (norm_nonneg _) herror)
+    dsimp [x1, e1]
+    rw [hscale] at hbound
+    simpa [mul_comm] using hbound
+  calc
+    |RCLike.re ⟪C1.modulus v, B u⟫_ℂ| = |x1| := by rfl
+    _ = |(x1 - c * y1) + c * y1| := by congr 1; ring
+    _ ≤ |x1 - c * y1| + |c * y1| := abs_add_le _ _
+    _ ≤ e1 + c * |y1| := by
+      gcongr
+      rw [abs_mul, abs_of_pos hc0]
+    _ = c * |y1| + e1 := by ring
+    _ = c * |RCLike.re ⟪v, B u⟫_ℂ| + ‖B‖ * error := by rfl
+
 /-- Per approximate singular pair, equation (7.6) controls the **actual**
 tangent singular value by two residual pairings.  The polar factors of the
 signed cosine blocks are where the two angle branches are absorbed. -/
@@ -610,47 +659,8 @@ theorem reflectionTangent_approximate_pair
     abs_re_inner_map_approx_scaled B hJ1norm hc0 hC0polar
   have hrhs1 :
       |RCLike.re ⟪J1 v, C1 (B u)⟫_ℂ| ≤
-        c * |RCLike.re ⟪v, B u⟫_ℂ| + ‖B‖ * (M1 * eps) := by
-    have hmove : ⟪J1 v, C1 (B u)⟫_ℂ = ⟪C1.modulus v, B u⟫_ℂ := by
-      calc
-        _ = ⟪C1 (J1 v), B u⟫_ℂ := by
-          rw [← ContinuousLinearMap.adjoint_inner_left, hC1.adjoint_eq]
-        _ = _ := by rw [selfAdjoint_polar_then_apply_eq_modulus C1 hC1 hC1unit]
-    rw [hmove]
-    let x1 : ℝ := RCLike.re ⟪C1.modulus v, B u⟫_ℂ
-    let y1 : ℝ := RCLike.re ⟪v, B u⟫_ℂ
-    let e1 : ℝ := ‖B‖ * (M1 * eps)
-    have hBu : ‖B u‖ ≤ ‖B‖ := by
-      calc
-        ‖B u‖ ≤ ‖B‖ * ‖u‖ := B.le_opNorm u
-        _ = ‖B‖ := by rw [hu, mul_one]
-    have hscale : RCLike.re ⟪(c : ℂ) • v, B u⟫_ℂ = c * y1 := by
-      change RCLike.re ⟪(c : ℂ) • v, B u⟫_ℂ =
-        c * RCLike.re ⟪v, B u⟫_ℂ
-      rw [inner_smul_left, Complex.conj_ofReal]
-      change (((c : ℂ) * ⟪v, B u⟫_ℂ).re) = c * (⟪v, B u⟫_ℂ).re
-      rw [Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im]
-      ring
-    have herr : |x1 - c * y1| ≤ e1 := by
-      have hinner := abs_re_inner_error_left
-        (x := C1.modulus v) (y := (c : ℂ) • v) (z := B u)
-      have hM1eps : 0 ≤ M1 * eps := by
-        dsimp [M1]
-        positivity
-      have hbound := hinner.trans
-        (mul_le_mul hmod1 hBu (norm_nonneg _) hM1eps)
-      dsimp [x1, e1]
-      rw [hscale] at hbound
-      simpa [mul_comm] using hbound
-    calc
-      |RCLike.re ⟪C1.modulus v, B u⟫_ℂ| = |x1| := by rfl
-      _ = |(x1 - c * y1) + c * y1| := by congr 1; ring
-      _ ≤ |x1 - c * y1| + |c * y1| := abs_add_le _ _
-      _ ≤ e1 + c * |y1| := by
-        gcongr
-        rw [abs_mul, abs_of_pos hc0]
-      _ = c * |y1| + e1 := by ring
-      _ = c * |RCLike.re ⟪v, B u⟫_ℂ| + ‖B‖ * (M1 * eps) := by rfl
+        c * |RCLike.re ⟪v, B u⟫_ℂ| + ‖B‖ * (M1 * eps) :=
+    abs_re_inner_polar_approx_scaled B C1 hC1 hC1unit hu hc0 hmod1
   have hmain :
       c * ((b - a) * t) ≤
         c * (|RCLike.re ⟪v, B u⟫_ℂ| +

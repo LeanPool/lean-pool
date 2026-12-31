@@ -445,7 +445,7 @@ theorem explicitDirectedCertificate_twoSided
             rw [Real.exp_add]
             rw [show (explicitLogEvaluationLoss : ℝ) * (n : ℝ) =
               (n : ℝ) * (explicitLogEvaluationLoss : ℝ) by ring,
-              Real.exp_nat_mul]
+              Real.exp_natCast_mul]
             ring
       have hsecond : Real.exp qlog ≤
           (Real.exp (explicitExpEvaluationLoss : ℝ)) ^ n * qvalue := by
@@ -456,7 +456,7 @@ theorem explicitDirectedCertificate_twoSided
         have hid : (Real.exp (explicitExpEvaluationLoss : ℝ)) ^ n *
               Real.exp (qlog - (explicitExpEvaluationLoss : ℝ) * n) =
             Real.exp qlog := by
-          rw [← Real.exp_nat_mul, ← Real.exp_add]
+          rw [← Real.exp_natCast_mul, ← Real.exp_add]
           congr 1
           ring
         rwa [hid] at hscaled

@@ -121,7 +121,8 @@ theorem continuous_flineDG (hp : PlancherelData φ C c) : Continuous (flineDG φ
 
 theorem norm_PhiG_sq (φ : ℝ → ℂ) (u : ℝ) :
     ‖PhiG φ u‖ ^ 2 = Real.exp (-u) * ‖φ (Real.exp (-u))‖ ^ 2 := by
-  rw [PhiG, norm_smul, mul_pow, Real.norm_eq_abs, abs_of_pos (Real.exp_pos _), ← Real.exp_nat_mul]
+  rw [PhiG, norm_smul, mul_pow, Real.norm_eq_abs, abs_of_pos (Real.exp_pos _),
+    ← Real.exp_natCast_mul]
   congr 2; push_cast; ring
 
 theorem integral_norm_sq_PhiG (φ : ℝ → ℂ) :

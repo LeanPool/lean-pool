@@ -53,7 +53,12 @@ theorem theoremW_M {m₀ : State} {KB : Nat} (hkb : m₀.loc "kb" = KB) (h4 : 4 
     ∀ i (hi : i < ops.length),
       dpk (opS ops[i]) (runSt (exec initWS m₀).st (ops.take i)) < 2 ^ (128 * Nat.log2 (i + 1) +
         1285) + 2 * (i + 1) := by
-  obtain ⟨-, hinit, hops⟩ := theoremABW_M hkb h4 h512 ops hv
+  have hABW : _ ∧ dpk initWS m₀ < 2 ^ 1029 ∧ ∀ i (hi : i < ops.length), ∃ om p,
+      ReachW KB i om (OrderMaintenance.Spec.final OrderMaintenance.Spec.State.empty (ops.take i)) ∧
+      WEnc om (runSt (exec initWS m₀).st (ops.take i)) p ∧
+      dpk (opS ops[i]) (runSt (exec initWS m₀).st (ops.take i)) <
+        2 ^ (2 * (wKom om + 128) + 5) + 2 * (i + 1) := theoremABW_M hkb h4 h512 ops hv
+  obtain ⟨-, hinit, hops⟩ := hABW
   refine ⟨hinit, fun i hi => ?_⟩
   obtain ⟨om, p, hR, -, hpk⟩ := hops i hi
   have hw := wKom_le h4 hR

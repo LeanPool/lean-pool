@@ -175,8 +175,8 @@ theorem joined_profileK_sum_le {ι : Type*} (S : Finset ι) (μ : PtNorm 1) (t :
 
 /-- Changing the transverse displacement costs at most a fixed multiple of its change. -/
 theorem joined_profileK_round (μ : PtNorm 1) (t : ℝ) {l : ℝ} (hl : 0 < l) (w d : ℝ) :
-    |profileK μ t l (w + d) - profileK μ t l w| ≤ 2 * μ.1 (pt2 0 1) * |d| := by
-  let V := μ.1 (pt2 0 1)
+    |profileK μ t l (w + d) - profileK μ t l w| ≤ 2 * μ.val (pt2 0 1) * |d| := by
+  let V := μ.val (pt2 0 1)
   have hV : 0 ≤ V := apply_nonneg _ _
   have ht : |deriv (slopeCost μ) t| ≤ V := by
     rw [← Real.norm_eq_abs]

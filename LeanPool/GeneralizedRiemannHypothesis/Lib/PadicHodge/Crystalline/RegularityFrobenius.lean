@@ -66,7 +66,7 @@ lemma exists_retraction :
   induction x with
   | tmul a t =>
     simp only [ψ, AlgebraTensorModule.curry_apply, baseChange_tmul, coe_comp,
-      LinearEquiv.coe_coe, Function.comp_apply, piRight_symm_apply, liftBaseChange_tmul,
+      LinearEquiv.coe_toLinearMap, Function.comp_apply, piRight_symm_apply, liftBaseChange_tmul,
       TensorProduct.curry_apply, LinearMap.coe_restrictScalars]
     erw [leftInverse_apply_of_inj (ker_eq_bot.2 (Flat.lTensor_preserves_injective_linearMap _
       (.of_ker _ (hi · ∘ congrFun)))) (1 ⊗ₜ _), ← tmul_eq_smul_one_tmul]
@@ -97,7 +97,7 @@ lemma le_of_fixed_mem_of_saturated {W W' : Submodule Bcris (ι →₀ Bcris)} (h
   ∀ w, b • w ∈ W → w ∈ W) (hW : ∀ v ∈ W, ∀ᶠ g in F, toGp g • v ∈ W) (H : ∀ w ∈ W, (∀ᶠ g in F,
   toGp g • w = w) → w ∈ W') : W ≤ W' := le_of_echelon 1 fun v hv n h ↦ (ne_iff.1 n).rec fun k n ↦
   (fontaine_regularity hF v n ((hW v hv).mono fun _ ↦ (h _ · (by aesop) k))).imp
-  (by simp; grind [Finsupp.smul_apply, smul_eq_mul, left_eq_mul₀, mul_eq_zero])
+  (by simp; grind [smul_eq_mul, left_eq_mul₀, mul_eq_zero])
 
 /-- Let j have open image and every set of F contain the preimage of a neighbourhood of 1. If
 the elements of B⊗T fixed by F-almost all g span B⊗T over B = `Bcris`, then B⊗T has a
@@ -106,9 +106,9 @@ lemma IsAdmissible.exists_basis (h : IsAdmissible ρ F) : ∃ s : Set (fixedPeri
   Basis s Bcris _, ∀ i, v i ∈ fixedPeriods ρ Bcris F :=
   by
     obtain ⟨s, hs, maximal⟩ := exists_maximal_linearIndepOn Bcris
-      fun y : fixedPeriods ρ Bcris F ↦ y.1
+      fun y : fixedPeriods ρ Bcris F ↦ y.val
     let x : s → Bcris ⊗[ℤ_[p]] T := fun i ↦ (i : fixedPeriods ρ Bcris F)
-    have hx (i : s) : x i ∈ fixedPeriods ρ Bcris F := (i : fixedPeriods ρ Bcris F).2
+    have hx (i : s) : x i ∈ fixedPeriods ρ Bcris F := (i : fixedPeriods ρ Bcris F).property
     have independent : LinearIndependent Bcris x := hs
     have spans : ⊤ ≤ span Bcris (Set.range x) := by
       rw [← h, span_le]
@@ -134,9 +134,9 @@ lemma IsAdmissible.of_retraction (Φ : ∀ i, _ →ₗ[Bcris] Bcris ⊗ S i) (H 
   Φ i (tensorAction Bcris (toGp g) (ρ' g) x) = tensorAction _ (toGp g) (τ i g) (Φ i x)) (Ψ :
   _ →ₗ[Bcris] _) (e : LeftInverse Ψ (pi Φ)) : IsAdmissible ρ' F := by
   choose s v hv using (hA · |>.exists_basis hF)
-  let Θ := (Pi.basis v).1.1 ∘ₗ pi Φ; have I : Injective Θ := by simp [Θ, e.injective]
+  let Θ := (Pi.basis v).repr.toLinearMap ∘ₗ pi Φ; have I : Injective Θ := by simp [Θ, e.injective]
   have E x : ∀ᶠ g in F, Θ (tensorAction _ (toGp g) (ρ' g) x) = toGp g • Θ x := .mono (.all fun i ↦
-    (H i).and (eventually_tensorAction_eq (hv i) ((v i).1 (Φ i x)))) (by aesop)
+    (H i).and (eventually_tensorAction_eq (hv i) ((v i).repr (Φ i x)))) (by aesop)
   exact top_unique ((gciMapComap I).l_le_l_iff.1 (le_of_fixed_mem_of_saturated hF
     (by simp_all [Θ, range_comp, range_eq_ker_of_leftInverse e]) (by
       rintro _ ⟨v, _, rfl⟩
@@ -164,7 +164,7 @@ lemma IsWeilPair.smul_eq_of_fixed_nearOne (h : ∀ᶠ g in nearOne Γ, toGp g �
   (ofAdd m, toGp s) • b = b := by
   obtain ⟨f, n, w, e⟩ := exists_witt_ratio one_ne_zero (nhds_one_le_map_nearOne Γ (by simpa))
   simpa [← smul_algebraMap_eq_algebraMap_smul, ← by simpa using e, (NeZero.of_faithfulSMul ℚ_[p]
-    ..).1] using congrArg (algebraMap _ Bcris) ((w.exists_smul_algebraMap_eq _).rec fun _ k ↦
+    ..).out] using congrArg (algebraMap _ Bcris) ((w.exists_smul_algebraMap_eq _).rec fun _ k ↦
     (wittFq_map_residue_injective (k ▸ toWittResidue_smul_of_isFrob hs _ :) ▸ k :))
 
 include h
@@ -174,7 +174,7 @@ include h
 @[local simp] lemma linearFrob_apply {d} : d ∈ Dpcris ρ → linearFrob ρ s m d =
   tensorAction _ (ofAdd m, toGp s) (ρ s) d := let ⟨_, v, hv⟩ := h.exists_basis le_rfl
   @Classical.epsilon_spec (End ..) (∀ d ∈ _, · d = _)
-    ⟨v.constr ℕ _, (reindex_equiv v.1.symm).1.2 fun c a ↦ by
+    ⟨v.constr ℕ _, (reindex_equiv v.repr.symm).1.2 fun c a ↦ by
      simp [(hs.smul_eq_of_fixed_nearOne (b := c ·) (.mp a ((eventually_tensorAction_eq hv c).mp
        (by simp_all [v.ext_elem_iff])))), Finsupp.sum, linearCombination]
      rfl⟩ d
@@ -208,7 +208,7 @@ lemma commute_coefEnd_linearFrob a : Commute (coefEnd R T a) (linearFrob ρ s m)
 
 /-- For j with open image, ρ potentially crystalline, (j(s), m) a Weil pair, d a natural number
 and σ the twist of ρ by χ^(−d), the operator β_{s,m} of σ equals p^(md) times that of ρ. -/
-lemma linearFrob_twist_cyclotomicGp (d : ℕ) (e : ∀ g x, σ g x = (χ g ^ (-d : ℤ)).1 • ρ g x) :
+lemma linearFrob_twist_cyclotomicGp (d : ℕ) (e : ∀ g x, σ g x = (χ g ^ (-d : ℤ)).val • ρ g x) :
   linearFrob σ s m = (p : Bcris) ^ (m * d) • linearFrob ρ s m :=
   ext_on h fun y a ↦ let ⟨_, _, l, k⟩ := exists_tate_twist_unit _ e
   by simpa [*, mul_smul, zpow_mul, pow_mul] using
@@ -298,7 +298,7 @@ Known result: Potentially crystalline representations, Hodge–Tate weights, Wei
 Frobenius. -/
 lemma IsAdmissible.of_pairing [Module.Finite R T] [Free.{0} R T]
     (w : IsAdmissible ρ F) (b : T'' ≃ₗ[R] T →ₗ[R] R) (H : ∀ g x y,
-  b (σ g x) (ρ g y) = (χ g ^ c).1 • b x y) : IsAdmissible σ F ∧ ∀ s Q, IsWeilPair (toGp s) 0 →
+  b (σ g x) (ρ g y) = (χ g ^ c).val • b x y) : IsAdmissible σ F ∧ ∀ s Q, IsWeilPair (toGp s) 0 →
   IsKilledBy ρ s 0 Q → IsKilledBy σ s⁻¹ 0 Q := by
   let B := b.restrictScalars₁₂ ℤ_[p] ℤ_[p]
   have A {F : Filter Γ} : IsAdmissible (charRep R (χ ^ c)) F :=
@@ -309,7 +309,8 @@ lemma IsAdmissible.of_pairing [Module.Finite R T] [Free.{0} R T]
     y)) := by induction x <;> simp_all [B, baseChangePairing, smul_tmul']
   choose n a d hd using (mem_span_set'.1 <| w.ge (x := 1 ⊗ₜ chooseBasis R T ·) ⟨⟩)
   have v := of_retraction hF (fun _ ↦ A) ((baseChangePairing B).flip <| d _ <| Sigma.snd ·) (d _ ·.2
-    |>.2.mono fun g h x ↦ (congrArg _ h).symm.trans (baseChangePairing_map _ (H g) ..)) (Ψ ∘ₗ pi
+    |>.property.mono fun g h x ↦ (congrArg _ h).symm.trans (baseChangePairing_map _ (H g) ..))
+        (Ψ ∘ₗ pi
     fun l ↦ ∑ k, a l k • proj ⟨l, k⟩) (by simpa [← hd, LinearMap.pi, by simpa using q 1] using! r)
   use v, fun s Q hs ⟨P, K⟩ ↦ (fun v ↦ ⟨v, ext fun x ↦ r.injective (funext ?_)⟩) (v.mono hF)
   obtain _ := linearFrob_pow v hs 0, fun s (h : IsWeilPair (toGp s) 0) ↦

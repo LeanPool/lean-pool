@@ -45,8 +45,10 @@ theorem compMeasurePreserving_toLp (A : V ≃ₗᵢ[ℝ] V) (f : 𝓢(V, H)) :
   apply Lp.ext
   filter_upwards [Lp.coeFn_compMeasurePreserving (f.toLp 2 (volume : Measure V))
     A.measurePreserving,
-    A.measurePreserving.quasiMeasurePreserving.ae (f.coeFn_toLp 2 (volume : Measure V)),
-    (SchwartzMap.compCLMOfContinuousLinearEquiv ℂ A.toContinuousLinearEquiv f).coeFn_toLp 2 volume]
+    A.measurePreserving.quasiMeasurePreserving.ae (f.coeFn_toLp (p :=
+        2) two_ne_zero (volume : Measure V)),
+    (SchwartzMap.compCLMOfContinuousLinearEquiv ℂ A.toContinuousLinearEquiv f).coeFn_toLp (p :=
+        2) two_ne_zero volume]
     with x hx hf hg
   rw [hx, hg]
   exact hf

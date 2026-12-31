@@ -122,7 +122,7 @@ private theorem double_flat_restricted_strip {Ω : Type} [MeasurableSpace Ω]
 theorem double_flat_posPart_le_large (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hW : AssumptionW 1 F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
-    (hS : StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1})
+    (hS : StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1})
     (hC1 : IsC1HolderOnCircle μ (1 / 2))
     {c J : ℝ} (hc : 0 < c) (hJ : 0 < J)
     (hquarter : ∀ n : ℕ, 1 ≤ n → ∀ t : ℝ, |t| ≤ 2 →
@@ -141,7 +141,7 @@ theorem double_flat_posPart_le_large (F : Measure ℝ≥0) [IsProbabilityMeasure
   obtain ⟨H, hH, hcmp⟩ := hcmp 2
   obtain ⟨A, D, hA, hD, hpath⟩ := powTree_strip_path_tail F hW.1 P hP
   obtain ⟨B, hB, hmoment⟩ := double_flat_exists_restricted_moment
-  let R := μ.1 (pt2 0 1) / 2
+  let R := μ.val (pt2 0 1) / 2
   have hR : 0 ≤ R := div_nonneg (apply_nonneg _ _) (by norm_num)
   have hlogNat : ∀ᶠ n : ℕ in atTop, ‖Real.log n ^ L‖ ≤ 1 * ‖(n : ℝ) ^ (1 / 4 : ℝ)‖ :=
     tendsto_natCast_atTop_atTop.eventually
@@ -173,7 +173,7 @@ theorem double_flat_posPart_le_large (F : Measure ℝ≥0) [IsProbabilityMeasure
     simp only [Int.cast_natCast, Int.cast_zero, sub_zero]
     rw [show (slopeCost μ t - b * t) * n + b * (y : ℝ) - n * slopeCost μ t =
       b * ((y : ℝ) - n * t) by ring, abs_mul]
-    change |b| * |(y : ℝ) - n * t| ≤ (μ.1 (pt2 0 1)) / 2
+    change |b| * |(y : ℝ) - n * t| ≤ (μ.val (pt2 0 1)) / 2
     rw [div_eq_mul_inv]
     exact mul_le_mul (powTree_abs_deriv_le μ t)
       (by simpa only [one_div] using hround) (abs_nonneg _) (apply_nonneg _ _)
@@ -313,7 +313,7 @@ theorem double_flat_posPart_le_bounded (F : Measure ℝ≥0) [IsProbabilityMeasu
         (∫ ω, max 0 (regFlat μ t (deriv (slopeCost μ) t) a a' x ω).toReal ∂P) ≤ B := by
   obtain ⟨A, D, hA, hD, hpath⟩ := powTree_strip_path_tail F hW.1 P hP
   obtain ⟨B, hB, hmoment⟩ := double_flat_exists_restricted_moment
-  let L := μ.1 (pt2 0 1)
+  let L := μ.val (pt2 0 1)
   have hL : 0 ≤ L := apply_nonneg _ _
   let M := A * ((N : ℝ) + 2)
   have hM : 0 ≤ M := by dsimp [M]; positivity

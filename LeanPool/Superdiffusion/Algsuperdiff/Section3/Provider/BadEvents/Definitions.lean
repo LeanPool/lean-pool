@@ -144,10 +144,10 @@ def shellOscGauge (Q : TriadicCube d) (L : ℤ) :
     max
       ((3 : ℝ) ^ (2 * Q.scale) *
         localCubeSecondDerivNorm Q.scale
-          (ShellField.translate (cubeBasePoint Q) (omega.1 L)))
+          (ShellField.translate (cubeBasePoint Q) (omega.val L)))
       ((3 : ℝ) ^ Q.scale *
         localCubeDerivNorm Q.scale
-          (ShellField.translate (cubeBasePoint Q) (omega.1 L)))
+          (ShellField.translate (cubeBasePoint Q) (omega.val L)))
 
 /-- The single-shell oscillation gauge is dominated by `3^j` times the proved shell
 derivative gauge `||grad j_L|| + 3^j ||grad^2 j_L||` on the same cube, which is
@@ -157,15 +157,15 @@ theorem shellOscGauge_le_shellDerivGauge (Q : TriadicCube d)
     shellOscGauge Q L omega ≤
       (3 : ℝ) ^ Q.scale *
         (localCubeDerivNorm Q.scale
-            (ShellField.translate (cubeBasePoint Q) (omega.1 L)) +
+            (ShellField.translate (cubeBasePoint Q) (omega.val L)) +
           (3 : ℝ) ^ Q.scale *
             localCubeSecondDerivNorm Q.scale
-              (ShellField.translate (cubeBasePoint Q) (omega.1 L))) := by
+              (ShellField.translate (cubeBasePoint Q) (omega.val L))) := by
   have h3 : (0 : ℝ) < (3 : ℝ) ^ Q.scale := zpow_pos (by norm_num) _
   have hd := localCubeDerivNorm_nonneg Q.scale
-    (ShellField.translate (cubeBasePoint Q) (omega.1 L))
+    (ShellField.translate (cubeBasePoint Q) (omega.val L))
   have hs := localCubeSecondDerivNorm_nonneg Q.scale
-    (ShellField.translate (cubeBasePoint Q) (omega.1 L))
+    (ShellField.translate (cubeBasePoint Q) (omega.val L))
   have hsq : (3 : ℝ) ^ (2 * Q.scale) = (3 : ℝ) ^ Q.scale * (3 : ℝ) ^ Q.scale := by
     rw [two_mul, zpow_add₀ (by norm_num : (3 : ℝ) ≠ 0)]
   refine max_le ?_ ?_
@@ -177,9 +177,9 @@ theorem measurable_shellOscGauge (Q : TriadicCube d) (L : ℤ) :
     Measurable (shellOscGauge (d := d) Q L) := by
   have hbase : Measurable
       (fun omega : CutoffSample d =>
-        ShellField.translate (cubeBasePoint Q) (omega.1 L)) :=
+        ShellField.translate (cubeBasePoint Q) (omega.val L)) :=
     (ShellField.measurable_translate (cubeBasePoint Q)).comp
-      ((measurable_pi_apply L).comp measurable_subtype_coe)
+      ((measurable_pi_apply L).comp measurable_subtypeVal)
   exact
     (((measurable_localCubeSecondDerivNorm Q.scale).comp hbase).const_mul _).max
       (((measurable_localCubeDerivNorm Q.scale).comp hbase).const_mul _)

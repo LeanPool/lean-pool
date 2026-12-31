@@ -99,7 +99,7 @@ private lemma wholePlaneScalarMulL2_schwartz_eq_lpSMul
   apply Lp.ext
   filter_upwards [wholePlaneScalarMulL2_coe_ae a (u.toLp 2 volume),
     Lp.coeFn_lpSMul (r := 2) (u.toLp 2 volume) a,
-    u.coeFn_toLp 2 volume] with x hleft hright hu
+    u.coeFn_toLp (p := 2) (by norm_num) volume] with x hleft hright hu
   rw [hleft, hright, hu]
   simp only [Pi.mul_apply, smul_eq_mul]
   rw [hu]
@@ -114,9 +114,9 @@ private lemma wholePlaneScalarMulL2_schwartz_toTempered
         (wholePlaneScalarMulL2 a (u.toLp 2 volume)) =
       TemperedDistribution.smulLeftCLM ℂ (u : WholePlane → ℂ)
         (wholePlaneLInfToTempered ℂ a) := by
-  rw [wholePlaneScalarMulL2_schwartz_eq_lpSMul]
+  rw [wholePlaneScalarMulL2_schwartz_eq_lpSMul, SchwartzMap.toLp_of_ne_zero _ two_ne_zero]
   exact Lp.toTemperedDistribution_smul_eq
-    u.hasTemperateGrowth (u.memLp 2 volume) a
+    u.hasTemperateGrowth (u.memLp 2 (by norm_num) volume) a
 
 /-- Distributional certificate that `da` is the `j`-th weak derivative of
 the bounded coefficient `a`. -/

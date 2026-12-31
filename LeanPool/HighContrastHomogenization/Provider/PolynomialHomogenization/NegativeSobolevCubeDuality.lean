@@ -128,7 +128,7 @@ public noncomputable def cubeEuclideanWspL2FieldOfHsNormSq
     norm_num
   have hGmemL2 : MemLp (fun x => HilbertVec.ofVec (G x)) 2
       (normalizedCubeMeasure Q) :=
-    lt_top_iff_ne_top.mpr hL2top
+    (MeasureTheory.memLp_iff_eLpNorm_of_ne_zero two_ne_zero).mpr (lt_top_iff_ne_top.mpr hL2top)
   have hsemisq :
       (cubeEuclideanWspESeminorm Q sF FiniteLpExponent.two G) ^ (2 : ℕ) =
         fracSeminormSq (openCubeSet Q) s G := by
@@ -292,7 +292,7 @@ private theorem compact_test_norm_le_perturbed_unit
     calc
       (cubeEuclideanWspFullENorm Q sF FiniteLpExponent.two psi) ^
           (2 : ℕ) ≤ (1 + deltaE) ^ (2 : ℕ) :=
-        ENNReal.pow_le_pow_left hpsiFullBound
+        pow_le_pow_left hpsiFullBound 2
       _ = ENNReal.ofReal ((1 + delta) ^ 2) := by
         rw [show 1 + deltaE = ENNReal.ofReal (1 + delta) by
           dsimp only [deltaE]
@@ -552,7 +552,7 @@ theorem negSobolevNorm_le_cubeEuclideanNegativeWspSmoothDualENorm
     (le_iSup
       (fun h : CubeEuclideanWspSmoothUnitTest Q sF
           FiniteLpExponent.two.conjugate =>
-        ENNReal.ofReal |cubeEuclideanNormalizedSmoothPairing F h.1|)
+        ENNReal.ofReal |cubeEuclideanNormalizedSmoothPairing F h.val|)
       ⟨psiS, hfull⟩)
 
 /-- For `p = 2` and orders below one half, the compact-test negative

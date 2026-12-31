@@ -293,7 +293,7 @@ theorem isSemipositive_add_smul_mono {θ η : ClosedRealOneOneForm n M}
   have h1 := h e z hz v
   have h2 := hη e z hz v
   simp only [ClosedRealOneOneForm.coeff_add, ClosedRealOneOneForm.coeff_smul,
-    ContinuousAlternatingMap.add_apply, ContinuousAlternatingMap.smul_apply,
+    add_apply, smul_apply,
     smul_eq_mul] at h1 ⊢
   nlinarith
 
@@ -321,7 +321,7 @@ theorem isKahler_add_smul_succ (omega : KahlerBackground n M)
   have h1 := hsemi e z hz v
   have h2 := (omega.isKahler.1 e z hz).2 v hv
   simp only [ClosedRealOneOneForm.coeff_add, ClosedRealOneOneForm.coeff_smul,
-    ContinuousAlternatingMap.add_apply, ContinuousAlternatingMap.smul_apply,
+    add_apply, smul_apply,
     smul_eq_mul] at h1 ⊢
   nlinarith
 

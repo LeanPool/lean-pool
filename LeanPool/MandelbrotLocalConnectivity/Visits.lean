@@ -993,7 +993,7 @@ lemma limit_Phi (hC : 0 < C) (hS : Schottky) (U : Ultrafilter ℕ) {Z : ℕ → 
           (Yf_Qf hom.1 (orb_lt hρ hρ0 _)).symm, ?_⟩
       · calc (1 - Real.exp (t ν)) ^ m ν ≤ (Real.exp (-Real.exp (t ν))) ^ m ν := by
               gcongr; linarith [Real.add_one_le_exp (-Real.exp (t ν))]
-          _ = Real.exp (-(m ν * Real.exp (t ν))) := by rw [← Real.exp_nat_mul]; ring_nf
+          _ = Real.exp (-(m ν * Real.exp (t ν))) := by rw [← Real.exp_natCast_mul]; ring_nf
           _ ≤ _ := Real.exp_le_exp.2 (by linarith)
       · rw [h3.orbit h5 h4]
         exact
@@ -1122,7 +1122,7 @@ theorem lemma_16_2 (hC : 0 < C) (hS : Schottky) {a b : ℝ} (ha : 0 < a) (hb : b
           calc (1 - Real.exp (t ν)) ^ m ν ≤ (Real.exp (-Real.exp (t ν))) ^ m ν := by
                 gcongr
                 linarith [Real.add_one_le_exp (-Real.exp (t ν))]
-            _ = _ := by rw [← Real.exp_nat_mul]; ring_nf
+            _ = _ := by rw [← Real.exp_natCast_mul]; ring_nf
         have h6 := (Real.log_le_iff_le_exp ha).2 h5
         have h7 : K = -Real.log a := by simp [K]
         rw [h7]; linarith
@@ -1256,7 +1256,7 @@ lemma vs_line (hC : 0 < C) (hS : Schottky) {U : Filter ℕ} {Z : ℕ → Sat C �
           linarith)
     linarith
   have h7 : (1 - Real.exp (Real.log (1 - Real.exp (-(Real.exp x / j ν))))) ^ j ν = q := by
-    rw [Real.exp_log hpos, sub_sub_cancel, ← Real.exp_nat_mul, hq]; congr 1; field_simp
+    rw [Real.exp_log hpos, sub_sub_cancel, ← Real.exp_natCast_mul, hq]; congr 1; field_simp
   have h8 :=
     h (Z ν) h3 _ ((Real.log_lt_iff_lt_exp hpos).2 h5) (j ν)
       (by rw [h7]; exact ⟨le_rfl, le_rfl⟩)
@@ -1401,12 +1401,10 @@ private lemma bounded_flow_fields_on_disk (A : ℝ) :
 /-- **Proposition 16.3** of [Jas26b], formula (16.1). Here `s = log v` with `v = log μ`, the point
 `a = Jv` of the
 covering `𝒜` is `s + log J`, and `br s = log (μ - 1)`. -/
-theorem prop_16_3 (hC : 0 < C) (hS : Schottky) {K : Set ℂ} (hK : IsCompact K) (hKc : K ⊆ cover)
-    {r : ℝ} (hr : 0 < r)
-    (hr1 : r ≤ 1) {δ : ℝ} (hδ : 0 < δ) : ∃ k₀ J₀ : ℕ, ∀ Z : Sat C Λ, k₀ ≤ Z.k → ∀ J : ℕ,
-        J₀ ≤ J → ∀ s : ℂ,
-      s + Real.log J ∈ K → ∀ j : ℕ, r * J ≤ j → j ≤ J → ∀ i ≤ Z.n,
-        ‖vis Z.toCyc j i (br s) - X (s + Real.log j)‖ ≤ δ := by
+theorem prop_16_3 (hC : 0 < C) (hS : Schottky) {K : Set ℂ} (hK : IsCompact K) (hKc : K ⊆ cover) {r
+    : ℝ} (hr : 0 < r) (hr1 : r ≤ 1) {δ : ℝ} (hδ : 0 < δ) : ∃ k₀ J₀ : ℕ, ∀ Z : Sat C Λ, k₀ ≤ Z.k →
+    ∀ J : ℕ, J₀ ≤ J → ∀ s : ℂ, s + Real.log J ∈ K → ∀ j : ℕ, r * J ≤ j → j ≤ J → ∀ i ≤ Z.n, ‖vis
+    Z.toCyc j i (br s) - X (s + Real.log j)‖ ≤ δ := by
   have hpi := Real.pi_pos
   obtain ⟨W, hW⟩ := hK.isBounded.exists_norm_le
   have hl2 : 0 < Real.log 2 := Real.log_pos one_lt_two
@@ -1441,8 +1439,9 @@ theorem prop_16_3 (hC : 0 < C) (hS : Schottky) {K : Set ℂ} (hK : IsCompact K) 
   have hAb : ∀ σ ∈ K₁, ‖X σ‖ ≤ A := fun σ h => (hA' _ (mem_image_of_mem X h)).trans (le_abs_self _)
   obtain ⟨B, hB0, hBb⟩ := bounded_flow_fields_on_disk A
   set Cg := 2 * π * B + 1 with hCg
-  have hCg1 : 1 ≤ Cg := by have : 0 ≤ 2 * π * B := by positivity
-                           linarith
+  have hCg1 : 1 ≤ Cg := by
+    have : 0 ≤ 2 * π * B := by positivity
+    linarith
   set δ₃ := min (δ / 2) (1 / 4) with hδ₃
   have hδ₃0 : 0 < δ₃ := by positivity
   set η := Real.exp (-Cg) * δ₃ / 4 with hη
@@ -1567,9 +1566,8 @@ theorem prop_16_3 (hC : 0 < C) (hS : Schottky) {K : Set ℂ} (hK : IsCompact K) 
   have hx0 : x 0 = X (s + Real.log j₀) := by
     simp only [hx]; rw [add_zero, add_log_div hj₀0 hJ1]
   have hjj : ((j - j₀ : ℕ) : ℝ) = j - j₀ := Nat.cast_sub hj₀j
-  have hmain := Passage.lemma_16_1a (x := x) (g := fun y => a * V y) (G := Z.ret 0 Z.n (br s))
-      (s₁ := s₁) (ϱ := 1 / 2)
-    (Cg := Cg) (η := η) (d₀ := η) (N := J) isOpen_univ (by
+  have hmain := Passage.lemma_16_1a (x := x) (g := fun y => a * V y) (G := Z.ret 0 Z.n (br s)) (s₁
+    := s₁) (ϱ := 1 / 2) (Cg := Cg) (η := η) (d₀ := η) (N := J) isOpen_univ (by
       linarith [show 0 ≤ (j₀ : ℝ) / J by positivity])
     (by exact_mod_cast hJ1) hxd (subset_univ _)
     (fun y _ => ((deriv_V y).const_mul a).differentiableAt.differentiableWithinAt) hCg1
@@ -2343,7 +2341,7 @@ theorem passageHyp (hC : 0 < C) (hS : Schottky) :
           (by rw [norm_mul, Complex.norm_natCast]; push_cast; linarith)).1
     rw [comp_e, sub_ne_zero]
     intro h4
-    have hi := p.2.2
+    have hi := p.2.isLt
     have h5 :=
       h3
         (show J * p.1.n + nx p.1 p.2 ∈ Iic ((J + 1) * p.1.n) by
@@ -2384,7 +2382,7 @@ theorem passageHyp (hC : 0 < C) (hS : Schottky) :
           exact h2.le)
     have h2 := h p.1 hk J ((le_max_left _ _).trans hJ) s hs j hj hjJ
     refine ⟨?_, ?_⟩
-    · have h3 := h2 p.2 p.2.2.le
+    · have h3 := h2 p.2 p.2.isLt.le
       rw [vis_uu _ hsr] at h3
       rw [comp_u]; exact h3
     · have h3 := h2 (nx p.1 p.2) (nx_lt _ _).le

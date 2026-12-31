@@ -145,7 +145,7 @@ theorem sameOn_of_tendsto {α : Type*} {F : Ultrafilter α} {ν : α → Measure
   · filter_upwards [h] with a ha
     rw [← Measure.map_apply (Finset.measurable_restrict J) hS, ha J hJ,
       Measure.map_apply (Finset.measurable_restrict J) hS]
-  · have : J.restrict x = J.restrict y := funext fun i => hxy i i.2
+  · have : J.restrict x = J.restrict y := funext fun i => hxy i i.property
     simp only [Set.mem_preimage, this]
 
 /-- A trace bound that holds eventually along the ultrafilter holds for the limit law. -/

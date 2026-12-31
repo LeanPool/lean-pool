@@ -74,7 +74,7 @@ theorem serrin_memLp_union {f : ParabolicPoint → Vec3} {p : ℝ≥0∞} (hp0 :
     exact (ENNReal.rpow_lt_top_iff_of_pos (by
       have := ENNReal.toReal_pos hp0 hptop
       positivity)).mp h1
-  rw [memLp_iff, eLpNorm_eq_lintegral_rpow_eNorm_toReal hp0 hptop hm]
+  rw [memLp_iff_eLpNorm_of_ne_zero hp0, eLpNorm_eq_lintegral_rpow_eNorm_toReal hp0 hptop hm]
   refine ENNReal.rpow_lt_top_of_nonneg (by positivity) ?_
   exact (lt_of_le_of_lt (lintegral_union_le _ A B)
     (ENNReal.add_lt_top.mpr ⟨hfin A hA, hfin B hB⟩)).ne

@@ -20,17 +20,17 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 # Positive upper `n`-density (`lem:good-radii#positive-density`)
 
 For a finite measure `Ξ` on `ℝⁿ`, `lem_good_radii.positive_density` shows
-`limsup_{r → 0+} r⁻ⁿ Ξ(B̄_r(x)) > 0` for `Ξ`-a.e. `x`, with `B̄_r(x) = {y | len (y - x) ≤ r}` the
+`limsup_{r → 0+} r⁻ⁿ Ξ(B‾_r(x)) > 0` for `Ξ`-a.e. `x`, with `B‾_r(x) = {y | len (y - x) ≤ r}` the
 closed Euclidean ball.
 
 Differentiation route: apply the Besicovitch differentiation theorem with `Ξ` as the reference
 measure and Lebesgue measure as the differentiated one. For `Ξ`-a.e. `x`,
 `|B^∞_δ(x)| / Ξ(B^∞_δ(x)) → D(x) := (dvolume/dΞ)(x) < ∞` as `δ → 0+`, with `B^∞_δ(x)` the closed
 ball of the sup metric, so `(2δ)ⁿ = |B^∞_δ(x)| ≤ (D(x) + 1) Ξ(B^∞_δ(x))` for small `δ`. Since
-`B^∞_{r/(n+1)}(x) ⊆ B̄_r(x)`, this gives `r⁻ⁿ Ξ(B̄_r(x)) ≥ (2/(n+1))ⁿ / (D(x) + 1) > 0` for all
+`B^∞_{r/(n+1)}(x) ⊆ B‾_r(x)`, this gives `r⁻ⁿ Ξ(B‾_r(x)) ≥ (2/(n+1))ⁿ / (D(x) + 1) > 0` for all
 small `r > 0`. The compact support hypothesis is not used.
 
-* `A3_closedBall_subset`: `B^∞_{r/(n+1)}(x) ⊆ B̄_r(x)`;
+* `A3_closedBall_subset`: `B^∞_{r/(n+1)}(x) ⊆ B‾_r(x)`;
 * `A3_tendsto_div`: `r ↦ r/(n+1)` maps `𝓝[>] 0` to itself.
 -/
 

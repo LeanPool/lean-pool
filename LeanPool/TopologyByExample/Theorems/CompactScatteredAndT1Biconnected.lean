@@ -369,7 +369,7 @@ theorem compactSpace_of_paracompactSpace_of_scatteredSpace_of_hasDispersionPoint
   have hW_disj : Disjoint W N := by
     rw [Set.disjoint_iff_inter_eq_empty]
     by_contra hne
-    exact hz (mem_sUnion.mpr ⟨W, ⟨hWV, (nonempty_iff_ne_empty.symm).mp hne⟩, hzW⟩)
+    exact hz (mem_sUnion.mpr ⟨W, ⟨hWV, (ne_empty_iff_nonempty).mp hne⟩, hzW⟩)
   have hWo : IsOpen W := hVo W hWV
   obtain ⟨x₀, hx₀W, G, hGnhds, hGW⟩ := ScatteredSpace.exists_isolated (s := W) ⟨z, hzW⟩
   obtain ⟨O, hOG, hOo, hx₀O⟩ := mem_nhds_iff.mp hGnhds

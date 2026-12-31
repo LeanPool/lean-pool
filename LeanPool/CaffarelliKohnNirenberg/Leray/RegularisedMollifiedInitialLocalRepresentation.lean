@@ -50,7 +50,7 @@ theorem regUniformMollifiedInitial_local_bessel_representation
               (by positivity) (u t) =
               complexifyVectorL2
                 (regularizedGlobalMildCurve ρ ε hε b₀
-                  (regUniformMollifiedInitial_mildJData ρ ε hε ha) t.1) := by
+                  (regUniformMollifiedInitial_mildJData ρ ε hε ha) t.val) := by
   dsimp only
   let b₀ := realVectorL2OfCoordinateFunction
     (regUniformMollifiedInitial ρ ε hε a)

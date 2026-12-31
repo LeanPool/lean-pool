@@ -112,7 +112,7 @@ def degreeTwoOz : Surreal.OmnificInteger.{u} :=
   ofRealSeries (degreeTwoWithConstant (K := ℝ)) degreeTwoWithConstant_constantCoeff_mem
 
 private theorem degreeTwoOz_signed :
-    degreeTwoOz.{u}.1.toSignedFullHahnSeries =
+    degreeTwoOz.{u}.val.toSignedFullHahnSeries =
       mapRealDomainToSurreal (degreeTwoWithConstant (K := ℝ)) :=
   toSignedFullHahnSeries_ofRealSeries _ _
 
@@ -127,7 +127,7 @@ theorem degreeTwoOz_irreducible : Irreducible degreeTwoOz.{u} := by
     (K := ℝ⟦FiniteArchimedeanClass.ball ℝ Surreal.realFiniteClass⟧)
 
 /-- The explicit construction has the prescribed Conway normal form. -/
-theorem degreeTwoOz_toHahnSeries : degreeTwoOz.{u}.1.toHahnSeries =
+theorem degreeTwoOz_toHahnSeries : degreeTwoOz.{u}.val.toHahnSeries =
     DegreeTwoExample.normalForm := by
   apply Surreal.toHahnSeries_eq_of_toSignedFullHahnSeries_eq degreeTwoOz_signed
   · intro r
@@ -182,14 +182,14 @@ theorem degreeTwoOz_toHahnSeries : degreeTwoOz.{u}.1.toHahnSeries =
 
 /-- The Conway support of the explicit omnific integer is the displayed two-dimensional exponent
 sequence followed by exponent zero. -/
-theorem degreeTwoOz_support : degreeTwoOz.{u}.1.support =
+theorem degreeTwoOz_support : degreeTwoOz.{u}.val.support =
     Set.range DegreeTwoExample.exponentAtIndex := by
   rw [← Surreal.support_toHahnSeries, degreeTwoOz_toHahnSeries,
     DegreeTwoExample.normalForm_support]
 
 /-- The Conway normal form of the explicit omnific integer has exact support order type
 `ω ^ 2 + 1`. -/
-theorem degreeTwoOz_length : degreeTwoOz.{u}.1.length =
+theorem degreeTwoOz_length : degreeTwoOz.{u}.val.length =
     Ordinal.omega0 ^ (2 : Ordinal) + 1 := by
   have hlift := Ordinal.lift_omega0_opow_natCast.{u, 0} 2
   simp only [Nat.cast_ofNat] at hlift

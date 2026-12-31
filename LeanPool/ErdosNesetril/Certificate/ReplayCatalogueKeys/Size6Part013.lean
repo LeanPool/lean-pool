@@ -242,8 +242,8 @@ theorem keys1916_valid (k : PatternKey) (hk : k ∈ keys1916) : ∃ K, serialize
   obtain ⟨K, _, he⟩ := List.mem_map.mp hk
   exact ⟨K, he⟩
 
-/-- The serialized canonical patterns for active graph mask 1917. -/
-def keys1917 : List PatternKey := [
+/-- Consecutive entries of keys1917, part 0. -/
+def keys1917Chunk0 : List PatternKey := [
   ⟨6, 1917, 0, 0, #[0, 0, 0, 0, 0, 0]⟩,
   ⟨6, 1917, 0, 0, #[0, 0, 0, 0, 0, 1]⟩,
   ⟨6, 1917, 0, 0, #[0, 0, 0, 0, 1, 0]⟩,
@@ -434,7 +434,11 @@ def keys1917 : List PatternKey := [
   ⟨6, 1917, 4, 6, #[0, 1, 0, 0, 0, 0]⟩,
   ⟨6, 1917, 4, 6, #[1, 0, 0, 0, 0, 0]⟩,
   ⟨6, 1917, 4, 8, #[0, 0, 0, 0, 0, 0]⟩,
-  ⟨6, 1917, 4, 8, #[0, 0, 0, 0, 0, 1]⟩,
+  ⟨6, 1917, 4, 8, #[0, 0, 0, 0, 0, 1]⟩
+]
+
+/-- Consecutive entries of keys1917, part 1. -/
+def keys1917Chunk1 : List PatternKey := [
   ⟨6, 1917, 4, 8, #[0, 0, 0, 0, 1, 0]⟩,
   ⟨6, 1917, 4, 8, #[0, 0, 0, 1, 0, 0]⟩,
   ⟨6, 1917, 4, 8, #[0, 0, 1, 0, 0, 0]⟩,
@@ -561,6 +565,10 @@ def keys1917 : List PatternKey := [
   ⟨6, 1917, 10, 10, #[1, 0, 0, 0, 0, 0]⟩
 ]
 
+/-- The serialized canonical patterns for active graph mask 1917. -/
+def keys1917 : List PatternKey :=
+  keys1917Chunk0 ++ keys1917Chunk1
+
 theorem keys1917_eq : compactKeysOfMask (1917 : ActiveMask 4)
     (compactStabilizer (1917 : ActiveMask 4)) = keys1917 := by
   rw [compactKeysOfMask_grouped]
@@ -572,8 +580,8 @@ theorem keys1917_valid (k : PatternKey) (hk : k ∈ keys1917) : ∃ K, serialize
   obtain ⟨K, _, he⟩ := List.mem_map.mp hk
   exact ⟨K, he⟩
 
-/-- The serialized canonical patterns for active graph mask 1919. -/
-def keys1919 : List PatternKey := [
+/-- Consecutive entries of keys1919, part 0. -/
+def keys1919Chunk0 : List PatternKey := [
   ⟨6, 1919, 0, 0, #[0, 0, 0, 0, 0, 0]⟩,
   ⟨6, 1919, 0, 0, #[0, 0, 0, 0, 0, 1]⟩,
   ⟨6, 1919, 0, 0, #[0, 0, 0, 0, 1, 0]⟩,
@@ -764,7 +772,11 @@ def keys1919 : List PatternKey := [
   ⟨6, 1919, 6, 10, #[0, 0, 0, 1, 0, 0]⟩,
   ⟨6, 1919, 6, 10, #[0, 0, 1, 0, 0, 0]⟩,
   ⟨6, 1919, 6, 10, #[0, 1, 0, 0, 0, 0]⟩,
-  ⟨6, 1919, 6, 10, #[1, 0, 0, 0, 0, 0]⟩,
+  ⟨6, 1919, 6, 10, #[1, 0, 0, 0, 0, 0]⟩
+]
+
+/-- Consecutive entries of keys1919, part 1. -/
+def keys1919Chunk1 : List PatternKey := [
   ⟨6, 1919, 8, 8, #[0, 0, 0, 0, 0, 0]⟩,
   ⟨6, 1919, 8, 8, #[0, 0, 0, 0, 0, 1]⟩,
   ⟨6, 1919, 8, 8, #[0, 0, 0, 0, 1, 0]⟩,
@@ -778,6 +790,10 @@ def keys1919 : List PatternKey := [
   ⟨6, 1919, 8, 10, #[0, 0, 1, 0, 0, 0]⟩,
   ⟨6, 1919, 8, 10, #[1, 0, 0, 0, 0, 0]⟩
 ]
+
+/-- The serialized canonical patterns for active graph mask 1919. -/
+def keys1919 : List PatternKey :=
+  keys1919Chunk0 ++ keys1919Chunk1
 
 theorem keys1919_eq : compactKeysOfMask (1919 : ActiveMask 4)
     (compactStabilizer (1919 : ActiveMask 4)) = keys1919 := by
@@ -1162,8 +1178,8 @@ theorem keys2014_valid (k : PatternKey) (hk : k ∈ keys2014) : ∃ K, serialize
   obtain ⟨K, _, he⟩ := List.mem_map.mp hk
   exact ⟨K, he⟩
 
-/-- The serialized canonical patterns for active graph mask 2015. -/
-def keys2015 : List PatternKey := [
+/-- Consecutive entries of keys2015, part 0. -/
+def keys2015Chunk0 : List PatternKey := [
   ⟨6, 2015, 0, 0, #[0, 0, 0, 0, 0, 0]⟩,
   ⟨6, 2015, 0, 0, #[0, 0, 0, 0, 0, 1]⟩,
   ⟨6, 2015, 0, 0, #[0, 0, 0, 0, 1, 0]⟩,
@@ -1354,7 +1370,11 @@ def keys2015 : List PatternKey := [
   ⟨6, 2015, 6, 9, #[0, 0, 0, 0, 1, 0]⟩,
   ⟨6, 2015, 6, 9, #[0, 0, 0, 1, 0, 0]⟩,
   ⟨6, 2015, 6, 9, #[0, 0, 1, 0, 0, 0]⟩,
-  ⟨6, 2015, 6, 9, #[0, 1, 0, 0, 0, 0]⟩,
+  ⟨6, 2015, 6, 9, #[0, 1, 0, 0, 0, 0]⟩
+]
+
+/-- Consecutive entries of keys2015, part 1. -/
+def keys2015Chunk1 : List PatternKey := [
   ⟨6, 2015, 6, 9, #[1, 0, 0, 0, 0, 0]⟩,
   ⟨6, 2015, 6, 10, #[0, 0, 0, 0, 0, 0]⟩,
   ⟨6, 2015, 6, 10, #[0, 0, 0, 0, 0, 1]⟩,
@@ -1390,6 +1410,10 @@ def keys2015 : List PatternKey := [
   ⟨6, 2015, 9, 10, #[0, 1, 0, 0, 0, 0]⟩,
   ⟨6, 2015, 9, 10, #[1, 0, 0, 0, 0, 0]⟩
 ]
+
+/-- The serialized canonical patterns for active graph mask 2015. -/
+def keys2015 : List PatternKey :=
+  keys2015Chunk0 ++ keys2015Chunk1
 
 theorem keys2015_eq : compactKeysOfMask (2015 : ActiveMask 4)
     (compactStabilizer (2015 : ActiveMask 4)) = keys2015 := by

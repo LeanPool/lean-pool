@@ -169,7 +169,7 @@ theorem real_basis_coordinates_transfer (x : ℝ ⊗[ℚ] V) :
   classical
   funext i
   conv_lhs => rw [← (b.baseChange ℝ).sum_repr x]
-  simp only [map_sum, map_smul, Finsupp.coe_finsetSum, Finset.sum_apply, Finsupp.smul_apply,
+  simp only [map_sum, map_smul, FunLike.coe_sum, Finset.sum_apply, smul_apply,
     smul_eq_mul]
   change (∑ j, (b.baseChange ℝ).repr x j * (e.baseChange ℝ).repr ((b.baseChange ℝ) j) i) = _
   have he (j : ι) : (e.baseChange ℝ).repr ((b.baseChange ℝ) j) i = (e.repr (b j) i : ℝ) := by

@@ -133,14 +133,14 @@ private lemma branch {d : Divisor F} {L} (h : Tropical d L) :
     · rw [P.ord_algebraMap, neg_zero]
       rfl
   | of_ne_zero hx =>
-    exact ⟨_, hx, .of_forall fun _ => rfl, fun _ _ => by rw [Finsupp.neg_apply, divs_apply]⟩
+    exact ⟨_, hx, .of_forall fun _ => rfl, fun _ _ => by rw [neg_apply, divs_apply]⟩
   | sub _ _ ih jh =>
     obtain ⟨x, hx, ex, dx⟩ := ih
     obtain ⟨y, hy, ey, dy⟩ := jh
     refine ⟨x / y, div_ne_zero hx hy, ?_, fun P hp => ?_⟩
     · filter_upwards [ex, ey, ld_div u hu hx hy] with p ex ey e
       simp only [Pi.sub_apply, ex, ey, e]
-    · rw [Finsupp.sub_apply, dx P hp, dy P hp, Place.ord_div P hx hy, neg_sub_neg, neg_sub]
+    · rw [sub_apply, dx P hp, dy P hp, Place.ord_div P hx hy, neg_sub_neg, neg_sub]
   | sup _ _ ih jh =>
     obtain ⟨x, hx, ex, dx⟩ := ih
     obtain ⟨y, hy, ey, dy⟩ := jh

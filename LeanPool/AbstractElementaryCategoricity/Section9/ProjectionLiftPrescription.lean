@@ -60,7 +60,7 @@ theorem exists_liftPrescription [CategoricalUnbounded K] (v : S.Vertex)
     let eb := r.arity (P.levels (hCT.1 hμ)) (P.obj X)
     have : Finite b.idx := Finite.of_equiv _ eb.symm
     obtain ⟨t, e, ht, he⟩ := onto μ hμ.1 (hCT.1 hμ) X b
-      ((Cardinal.lt_aleph0_of_finite b.idx).trans_le (C'.eligible_infinite μ hμ))
+      ((Cardinal.mk_lt_aleph0 b.idx).trans_le (C'.eligible_infinite μ hμ))
     refine ⟨t, e.trans eb, ht, ?_⟩
     simpa [eb, Equiv.trans_assoc] using he
   choose t pos lev proj using reps

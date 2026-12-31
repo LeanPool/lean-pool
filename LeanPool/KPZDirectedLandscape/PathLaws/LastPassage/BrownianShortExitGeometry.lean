@@ -51,19 +51,19 @@ theorem shortExitBulkValue_zero (n : ℕ+) (T : ℝ≥0)
     (g : Fin (n.val + 1) → C(ℝ≥0, ℝ)) :
     shortExitBulkValue n 0 T (zero_le) g =
       lastPassage (rateOneVerticalProfiles n g ⟨n.val - 1, by have := n.pos; omega⟩)
-        (horizontalInterval T T.2) := rfl
+        (horizontalInterval T T.val_nonneg) := rfl
 
 /-- Accepted horizontal weak tuples whose first jump is at most p
 (`eq:BDPstatcoupling`, Brownian tail route Step 4). -/
 def shortExitTuples (n : ℕ+) (p T : ℝ≥0) :=
-  {γ : jumpSimplex n.val (horizontalInterval T T.2) // γ.val ⟨0, n.pos⟩ ≤ p}
+  {γ : jumpSimplex n.val (horizontalInterval T T.val_nonneg) // γ.val ⟨0, n.pos⟩ ≤ p}
 
 /-- The literal restricted horizontal supremum in Brownian tail route Step 4. -/
 noncomputable def Hshort (n : ℕ+) (a : ℝ) (p T : ℝ≥0)
     (g : Fin (n.val + 1) → C(ℝ≥0, ℝ)) : ℝ :=
   sSup (Set.range (fun γ : shortExitTuples n p T =>
     pathLength (rateOneHorizontalProfiles n (rectangleDriftInputs n a g))
-      (horizontalInterval T T.2) γ.val))
+      (horizontalInterval T T.val_nonneg) γ.val))
 
 /-- The subtype presentation is exactly the image of the accepted tuples
 with first jump at most p (`eq:BDPstatcoupling`, Brownian tail route Step 4). -/
@@ -71,7 +71,7 @@ theorem Hshort_eq_restricted_image (n : ℕ+) (a : ℝ) (p T : ℝ≥0)
     (g : Fin (n.val + 1) → C(ℝ≥0, ℝ)) :
     Hshort n a p T g = sSup
       ((pathLength (rateOneHorizontalProfiles n (rectangleDriftInputs n a g))
-        (horizontalInterval T T.2)) '' {γ | γ.val ⟨0, n.pos⟩ ≤ p}) := by
+        (horizontalInterval T T.val_nonneg)) '' {γ | γ.val ⟨0, n.pos⟩ ≤ p}) := by
   apply congrArg sSup
   ext z
   constructor
@@ -84,8 +84,8 @@ theorem Hshort_eq_restricted_image (n : ℕ+) (a : ℝ) (p T : ℝ≥0)
 (`eq:BDPstatcoupling`, Brownian tail route Step 4). -/
 theorem shortExitTuples_nonempty (n : ℕ+) (p T : ℝ≥0) :
     Nonempty (shortExitTuples n p T) := by
-  refine ⟨⟨⟨fun _ => 0, ⟨⟨fun _ => le_rfl, fun _ => T.2⟩, fun _ _ _ => le_rfl⟩⟩,
-    p.2⟩⟩
+  refine ⟨⟨⟨fun _ => 0, ⟨⟨fun _ => le_rfl, fun _ => T.val_nonneg⟩, fun _ _ _ => le_rfl⟩⟩,
+    p.val_nonneg⟩⟩
 
 /-- The zero tuple makes the restricted length image nonempty
 (`eq:BDPstatcoupling`, Brownian tail route Step 4). -/
@@ -93,7 +93,7 @@ theorem shortExit_range_nonempty (n : ℕ+) (a : ℝ) (p T : ℝ≥0)
     (g : Fin (n.val + 1) → C(ℝ≥0, ℝ)) :
     (Set.range (fun γ : shortExitTuples n p T =>
       pathLength (rateOneHorizontalProfiles n (rectangleDriftInputs n a g))
-        (horizontalInterval T T.2) γ.val)).Nonempty := by
+        (horizontalInterval T T.val_nonneg) γ.val)).Nonempty := by
   have := shortExitTuples_nonempty n p T
   exact Set.range_nonempty _
 
@@ -103,10 +103,10 @@ theorem shortExit_range_bddAbove (n : ℕ+) (a : ℝ) (p T : ℝ≥0)
     (g : Fin (n.val + 1) → C(ℝ≥0, ℝ)) :
     BddAbove (Set.range (fun γ : shortExitTuples n p T =>
       pathLength (rateOneHorizontalProfiles n (rectangleDriftInputs n a g))
-        (horizontalInterval T T.2) γ.val)) := by
+        (horizontalInterval T T.val_nonneg) γ.val)) := by
   apply (pathLength_range_compact_bounded_ordinary
     (rateOneHorizontalProfiles n (rectangleDriftInputs n a g))
-    (horizontalInterval T T.2)).2.2.1.mono
+    (horizontalInterval T T.val_nonneg)).2.2.1.mono
   rintro _ ⟨γ, rfl⟩
   exact Set.mem_range_self γ.val
 
@@ -125,7 +125,7 @@ theorem measurable_Hshort (n : ℕ+) (a : ℝ) (p T : ℝ≥0) :
   -- Each fixed tuple is a finite sum of continuous evaluations.
   have hc (γ : shortExitTuples n p T) : Continuous (fun g =>
       pathLength (rateOneHorizontalProfiles n (rectangleDriftInputs n a g))
-        (horizontalInterval T T.2) γ.val) := by
+        (horizontalInterval T T.val_nonneg) γ.val) := by
     apply continuous_finsetSum
     intro j _
     exact (((continuous_eval_const _).comp (continuous_apply j)).comp (hh.comp hd)).sub
@@ -136,11 +136,11 @@ theorem measurable_Hshort (n : ℕ+) (a : ℝ) (p T : ℝ≥0) :
 
 private def prependTuple {k : ℕ} (u T : ℝ≥0) (hu : u ≤ T)
     (δ : jumpSimplex k (shortExitInterval u T hu)) :
-    jumpSimplex (k + 1) (horizontalInterval T T.2) :=
+    jumpSimplex (k + 1) (horizontalInterval T T.val_nonneg) :=
   ⟨Fin.cons (u : ℝ) δ.val, by
     refine ⟨⟨?_, ?_⟩, ?_⟩
-    · intro i; refine Fin.cases u.2 (fun j => ?_) i
-      exact u.2.trans (δ.property.1.1 j)
+    · intro i; refine Fin.cases u.val_nonneg (fun j => ?_) i
+      exact u.val_nonneg.trans (δ.property.1.1 j)
     · intro i; refine Fin.cases hu (fun j => δ.property.1.2 j) i
     · intro i
       refine Fin.cases ?_ (fun i' => ?_) i
@@ -159,7 +159,7 @@ private theorem endpoints_prepend {k : ℕ} (u T : ℝ≥0) (hu : u ≤ T)
 
 private theorem pathLength_prepend {k : ℕ} (f : RowProfiles (k + 1))
     (u T : ℝ≥0) (hu : u ≤ T) (δ : jumpSimplex k (shortExitInterval u T hu)) :
-    pathLength f (horizontalInterval T T.2) (prependTuple u T hu δ) =
+    pathLength f (horizontalInterval T T.val_nonneg) (prependTuple u T hu δ) =
       f 0 u - f 0 0 + pathLength (fun j => f j.succ) (shortExitInterval u T hu) δ := by
   unfold pathLength
   rw [Fin.sum_univ_succ]
@@ -175,21 +175,21 @@ private theorem pathLength_prepend {k : ℕ} (f : RowProfiles (k + 1))
 private theorem restricted_sSup_split {k : ℕ} (f : RowProfiles (k + 1))
     (p T : ℝ≥0) (hp : p ≤ T) :
     sSup (Set.range (fun γ :
-      {γ : jumpSimplex (k + 1) (horizontalInterval T T.2) // γ.val 0 ≤ p} =>
-        pathLength f (horizontalInterval T T.2) γ.val)) =
+      {γ : jumpSimplex (k + 1) (horizontalInterval T T.val_nonneg) // γ.val 0 ≤ p} =>
+        pathLength f (horizontalInterval T T.val_nonneg) γ.val)) =
     sSup (Set.range (fun u : {u : ℝ≥0 // u ≤ p} =>
       f 0 u.val - f 0 0 + lastPassage (fun j => f j.succ)
         (shortExitInterval u.val T (u.property.trans hp)))) := by
-  let A := {γ : jumpSimplex (k + 1) (horizontalInterval T T.2) // γ.val 0 ≤ p}
-  let v := fun γ : A => pathLength f (horizontalInterval T T.2) γ.val
+  let A := {γ : jumpSimplex (k + 1) (horizontalInterval T T.val_nonneg) // γ.val 0 ≤ p}
+  let v := fun γ : A => pathLength f (horizontalInterval T T.val_nonneg) γ.val
   let w := fun u : {u : ℝ≥0 // u ≤ p} => f 0 u.val - f 0 0 +
     lastPassage (fun j => f j.succ) (shortExitInterval u.val T (u.property.trans hp))
   have hA : Nonempty A :=
-    ⟨⟨⟨fun _ => 0, ⟨⟨fun _ => le_rfl, fun _ => T.2⟩, fun _ _ _ => le_rfl⟩⟩, p.2⟩⟩
+    ⟨⟨⟨fun _ => 0, ⟨⟨fun _ => le_rfl, fun _ => T.val_nonneg⟩, fun _ _ _ => le_rfl⟩⟩, p.val_nonneg⟩⟩
   have hU : Nonempty {u : ℝ≥0 // u ≤ p} := ⟨⟨0, zero_le⟩⟩
   have hb : BddAbove (Set.range v) := by
     apply (pathLength_range_compact_bounded_ordinary f
-      (horizontalInterval T T.2)).2.2.1.mono
+      (horizontalInterval T T.val_nonneg)).2.2.1.mono
     rintro _ ⟨γ, rfl⟩
     exact Set.mem_range_self γ.val
   -- At each fixed first jump the compact suffix attains its maximum.
@@ -280,7 +280,7 @@ private theorem horizontal_zero_apply (n : ℕ+) (a : ℝ)
     rateOneHorizontalProfiles n (rectangleDriftInputs n a g) 0 t =
       g 0 t + a * (t : ℝ) := by
   simp only [rateOneHorizontalProfiles, rectangleDriftInputs, ite_true,
-    ContinuousMap.add_apply, ContinuousMap.comp_apply, ContinuousMap.coe_mk,
+    add_apply, ContinuousMap.comp_apply, ContinuousMap.coe_mk,
     Real.toNNReal_coe, ContinuousMap.id_apply]
   ring
 
@@ -302,7 +302,7 @@ private theorem horizontal_tail_profiles (k : ℕ) (a : ℝ)
     (if j.succ = 0 then ContinuousMap.id ℝ else 0) s =
       g ⟨(k + 1) - ((k + 1) - 1) + j.val, by omega⟩ (Real.toNNReal s)
   rw [ite_eq_right (Fin.succ_ne_zero j), ite_eq_right (Fin.succ_ne_zero j), hind]
-  simp only [ContinuousMap.zero_apply, add_zero]
+  simp only [zero_apply, add_zero]
 
 /-- The literal restricted horizontal supremum is the supremum over first
 jumps of the boundary increment plus the actual forward bulk; the time-zero

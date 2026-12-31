@@ -30,7 +30,7 @@ theorem preliminary_sheet_compact_law_norm_tail
       μ.map (fun ω => preliminaryAirySheet (fun i : Fin (n+1) => B (-(i.val : ℤ)) ω)))
     (K : Set (ℝ × ℝ)) (hK : IsCompact K) :
     let _ : CompactSpace K := isCompact_iff_compactSpace.mp hK
-    let e : C(K, ℝ × ℝ) := ⟨Subtype.val, continuous_subtype_val⟩
+    let e : C(K, ℝ × ℝ) := ⟨Subtype.val, continuous_subtypeVal⟩
     ∃ A b : ℝ, 0 < A ∧ 0 < b ∧ ∀ᶠ n : ℕ in atTop,
       ∀ t : ℝ, 0 < t →
         (Q n : Measure C(ℝ × ℝ, ℝ)).real {f | t < ‖f.comp e‖} ≤
@@ -42,8 +42,8 @@ theorem preliminary_sheet_compact_law_norm_tail
   let _ : CompactSpace W := isCompact_iff_compactSpace.mp isCompact_Icc
   let s : C(W × W, ℝ × ℝ) :=
     ⟨fun uv => (uv.1.val, uv.2.val),
-      (continuous_subtype_val.comp continuous_fst).prodMk
-        (continuous_subtype_val.comp continuous_snd)⟩
+      (continuous_subtypeVal.comp continuous_fst).prodMk
+        (continuous_subtypeVal.comp continuous_snd)⟩
   have hcoords (p : K) : |p.val.1| ≤ R ∧ |p.val.2| ≤ R := by
     have hp := hbound p.val p.property
     rw [Prod.norm_def] at hp

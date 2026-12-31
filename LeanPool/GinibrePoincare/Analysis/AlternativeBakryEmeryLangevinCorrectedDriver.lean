@@ -82,7 +82,7 @@ def bakryEmeryOriginalCompactDriver {Ω : Type*} (n : ℕ)
       ω).val t)
   continuous_toFun := (configurationEuclideanEquiv n).continuous.comp
     ((ginibreBrownianFullContinuousNoise n B ((n : ℝ)^2) ω).val.continuous.comp
-        continuous_subtype_val)
+        continuous_subtypeVal)
 
 /-- The drift-corrected driver on `[0, T]`: the original Brownian driver minus the time integral
 of the configuration tilt of `W` along the path `Y`, in Euclidean coordinates. -/
@@ -102,7 +102,7 @@ def bakryEmeryCorrectedCompactDriver {Ω : Type*} (n : ℕ)
           ((hYC ω).comp continuous_real_toNNReal))
     exact (bakryEmeryOriginalCompactDriver n B T ω).continuous.sub
       ((intervalIntegral.differentiable_integral_of_continuous hc).continuous.comp
-          continuous_subtype_val)
+          continuous_subtypeVal)
 
 theorem bakryEmeryOriginalCompactDriver_measurable {Ω : Type*} [MeasurableSpace Ω]
     (n : ℕ) (B : (Fin n × Fin 2) → ℝ≥0 → Ω → ℝ) (P : Measure Ω) [P.IsComplete]
@@ -113,7 +113,7 @@ theorem bakryEmeryOriginalCompactDriver_measurable {Ω : Type*} [MeasurableSpace
   have heval : Continuous (fun N : GinibreContinuousNoise n =>
       configurationEuclideanEquiv n (N.val (t : ℝ))) :=
     (configurationEuclideanEquiv n).continuous.comp
-      ((continuous_eval_const (t : ℝ)).comp continuous_subtype_val)
+      ((continuous_eval_const (t : ℝ)).comp continuous_subtypeVal)
   exact heval.measurable.comp
     (ginibreBrownianFullContinuousNoise_measurable n B P hB ((n : ℝ)^2))
 
@@ -267,7 +267,7 @@ theorem bakryEmeryCorrectedCompactDriver_law {Ω : Type*} [MeasurableSpace Ω]
       P.map (fun ω (u : Icc (0 : ℝ≥0) T) i => B i u.val ω - B i 0 ω)) :
     (P.withDensity d).map (bakryEmeryCorrectedCompactDriver n W hW B T Y hYC) =
       P.map (bakryEmeryOriginalCompactDriver n B T) := by
-  let : Nonempty (Icc (0 : ℝ) (T : ℝ)) := ⟨⟨0, ⟨le_rfl, T.property⟩⟩⟩
+  let : Nonempty (Icc (0 : ℝ) (T : ℝ)) := ⟨⟨0, ⟨le_rfl, T.val_nonneg⟩⟩⟩
   let Q := P.withDensity d
   let X := fun ω (u : Icc (0 : ℝ≥0) T) i => B i u.val ω-B i 0 ω-
     ∫ s in (0 : ℝ)..(u.val : ℝ), bakryEmeryGibbsPotentialTilt n ((n : ℝ)^2)
@@ -282,7 +282,7 @@ theorem bakryEmeryCorrectedCompactDriver_law {Ω : Type*} [MeasurableSpace Ω]
     intro i
     exact ((aemeasurable_iff_measurable.mp ((hB i).aemeasurable u.val)).sub
       (aemeasurable_iff_measurable.mp ((hB i).aemeasurable 0))).sub
-      (bakryEmeryPotentialTilt_time_integral_measurable n W hW Y hYC hYm i u.val u.val.property)
+      (bakryEmeryPotentialTilt_time_integral_measurable n W hW Y hYC hYm i u.val u.val.val_nonneg)
   have hZm : Measurable Z := by
     apply Measurable.of_eval
     intro u
@@ -325,7 +325,7 @@ theorem bakryEmeryCorrectedCompactDriver_zero {Ω : Type*} (n : ℕ)
     (W : Configuration n → ℝ) (hW : ContDiff ℝ 2 W)
     (B : (Fin n × Fin 2) → ℝ≥0 → Ω → ℝ) (T : ℝ≥0)
     (Y : ℝ≥0 → Ω → Configuration n) (hYC : ∀ ω, Continuous (fun t => Y t ω)) (ω : Ω) :
-    bakryEmeryCorrectedCompactDriver n W hW B T Y hYC ω ⟨0, ⟨le_rfl, T.property⟩⟩ = 0 := by
+    bakryEmeryCorrectedCompactDriver n W hW B T Y hYC ω ⟨0, ⟨le_rfl, T.val_nonneg⟩⟩ = 0 := by
   change configurationEuclideanEquiv n ((ginibreBrownianFullContinuousNoise n B ((n : ℝ)^2) ω).val
       0) -
     (∫ s in (0 : ℝ)..0, configurationEuclideanEquiv n

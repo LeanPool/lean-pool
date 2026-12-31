@@ -57,7 +57,7 @@ noncomputable def finiteAdeleLocalResidueToSubring (D : DivisorA k K)
     rw [map_mul, hπpow]
     have hf : v.valuation K ((a.val : AdeleSpace k K).val (Sum.inl v)) ≤ WithZero.exp n := by
       have := a.property (Sum.inl v)
-      simpa [memAdeleFilt, placeValuation, n, Finsupp.add_apply, Finsupp.single_apply,
+      simpa [memAdeleFilt, placeValuation, n, add_apply, Finsupp.single_apply,
         add_comm] using this
     calc
       WithZero.exp (-1) ^ n * v.valuation K ((a.val : AdeleSpace k K).val (Sum.inl v))
@@ -170,7 +170,7 @@ theorem finiteAdeleLocalResidueMap_surjective (D : DivisorA k K)
     intro w
     by_cases hw : w = Sum.inl v
     · subst hw
-      simp only [placeValuation, Finsupp.add_apply, Finsupp.single_apply]
+      simp only [placeValuation, add_apply, Finsupp.single_apply]
       have hπpow : v.valuation K (π ^ (-n)) = WithZero.exp (-1) ^ (-n) := by
         rw [map_zpow₀, Classical.choose_spec (v.valuation_exists_uniformizer K)]
       have hzle : v.valuation K (z : K) ≤ 1 := by
@@ -201,7 +201,7 @@ theorem finiteAdeleLocalResidueMap_surjective (D : DivisorA k K)
       exact hval
     · simp only [placeValuation, zeroAdele, adeleUpdate, a₀,
         Function.update_of_ne hw, Pi.zero_apply, Valuation.map_zero,
-        Finsupp.add_apply, Finsupp.single_apply]
+        add_apply, Finsupp.single_apply]
       exact zero_le
   refine ⟨⟨a₀, ha₀⟩, ?_⟩
   have hmul : (finiteAdeleLocalResidueToSubring k K D v ⟨a₀, ha₀⟩ : K) = (z : K) := by
@@ -245,7 +245,7 @@ noncomputable def infiniteAdeleLocalResidueToSubring (D : DivisorA k K)
     rw [map_mul, hπpow]
     have hf : v.valuation K ((a.val : AdeleSpace k K).val (Sum.inr v)) ≤ WithZero.exp n := by
       have := a.property (Sum.inr v)
-      rw [Finsupp.add_apply, Finsupp.single_eq_same] at this
+      rw [add_apply, Finsupp.single_eq_same] at this
       exact this
     calc
       WithZero.exp (-1) ^ n * v.valuation K ((a.val : AdeleSpace k K).val (Sum.inr v))
@@ -359,7 +359,7 @@ theorem infiniteAdeleLocalResidueMap_surjective (D : DivisorA k K)
     intro w
     by_cases hw : w = Sum.inr v
     · subst hw
-      simp only [placeValuation, Finsupp.add_apply, Finsupp.single_apply]
+      simp only [placeValuation, add_apply, Finsupp.single_apply]
       have hπpow : v.valuation K (π ^ (-n)) = WithZero.exp (-1) ^ (-n) := by
         rw [map_zpow₀, Classical.choose_spec (v.valuation_exists_uniformizer K)]
       have hzle : v.valuation K (z : K) ≤ 1 := by
@@ -390,7 +390,7 @@ theorem infiniteAdeleLocalResidueMap_surjective (D : DivisorA k K)
       exact hval
     · simp only [placeValuation, zeroAdele, adeleUpdate, a₀,
         Function.update_of_ne hw, Pi.zero_apply, Valuation.map_zero,
-        Finsupp.add_apply, Finsupp.single_apply]
+        add_apply, Finsupp.single_apply]
       exact zero_le
   refine ⟨⟨a₀, ha₀⟩, ?_⟩
   have hmul : (infiniteAdeleLocalResidueToSubring k K D v ⟨a₀, ha₀⟩ : K) = (z : K) := by
@@ -500,18 +500,18 @@ theorem finiteAdeleFiltDiff_quotient_single_nat (D : DivisorA k K) (v : PlaceA k
       have heq : D + Finsupp.single v ((n + 1 : ℕ) : ℤ) =
           D + Finsupp.single v (n : ℤ) + Finsupp.single v 1 := by
         ext w
-        simp only [Finsupp.add_apply, Finsupp.single_apply]
+        simp only [add_apply, Finsupp.single_apply]
         split <;> omega
       have hDM : D ≤ D + Finsupp.single v (n : ℤ) := by
         intro w
-        simp only [Finsupp.add_apply]
+        simp only [add_apply]
         exact le_add_of_nonneg_right (by
           simp only [Finsupp.single_apply]
           split <;> omega)
       have hMN : D + Finsupp.single v (n : ℤ) ≤
           D + Finsupp.single v (n : ℤ) + Finsupp.single v 1 := by
         intro w
-        simp only [Finsupp.add_apply]
+        simp only [add_apply]
         exact le_add_of_nonneg_right (by
           simp only [Finsupp.single_apply]
           split <;> omega)
@@ -548,11 +548,11 @@ theorem finiteAdeleFiltDiff_quotient_add_effective (D E : DivisorA k K)
         abel
       have hDM : D ≤ D + f := by
         intro w
-        simp only [Finsupp.add_apply]
+        simp only [add_apply]
         exact le_add_of_nonneg_right (hff w)
       have hMN : D + f ≤ (D + f) + Finsupp.single a (b.toNat : ℤ) := by
         intro w
-        simp only [Finsupp.add_apply]
+        simp only [add_apply]
         exact le_add_of_nonneg_right (by
           simp only [Finsupp.single_apply]
           split <;> omega)
@@ -618,7 +618,7 @@ theorem finrankAdeleFiltDiff_add_one {D M : DivisorA k K} (v : PlaceA k K) (hDM 
       finrankAdeleFiltDiff k K D M + placeDegree k K v := by
   have hMN : M ≤ M + Finsupp.single v 1 := by
     intro w
-    simp only [Finsupp.add_apply]
+    simp only [add_apply]
     exact le_add_of_nonneg_right (by
       simp only [Finsupp.single_apply]
       split <;> omega)
@@ -653,12 +653,12 @@ theorem finrankAdeleFiltDiff_add_effective (D E : DivisorA k K)
       have hDM : D ≤ M := by
         intro w
         dsimp only [M]
-        simp only [Finsupp.add_apply]
+        simp only [add_apply]
         exact le_add_of_nonneg_right (hff w)
       have hMN : M ≤ N := by
         intro w
         dsimp only [N]
-        simp only [Finsupp.add_apply]
+        simp only [add_apply]
         exact le_add_of_nonneg_right (by
           simp only [Finsupp.single_apply]
           split <;> omega)
@@ -681,14 +681,14 @@ theorem finrankAdeleFiltDiff_add_effective (D E : DivisorA k K)
             have hMP : M ≤ P := by
               intro w
               dsimp only [P]
-              simp only [Finsupp.add_apply]
+              simp only [add_apply]
               exact le_add_of_nonneg_right (by
                 simp only [Finsupp.single_apply]
                 split <;> omega)
             have heqP : M + Finsupp.single a ((n + 1 : ℕ) : ℤ) = P + Finsupp.single a 1 := by
               dsimp [P]
               ext w
-              simp only [Finsupp.add_apply, Finsupp.single_apply]
+              simp only [add_apply, Finsupp.single_apply]
               split <;> omega
             have hadd := finrankAdeleFiltDiff_add_one k K (M := P) a hMP
             have hcast : M + Finsupp.single a (Int.ofNat (n + 1)) =

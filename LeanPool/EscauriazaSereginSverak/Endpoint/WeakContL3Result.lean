@@ -112,22 +112,17 @@ private theorem weakContL3Result_pairing_eq_on_small_ball
           filter_upwards [hmem.coeFn_toLp] with x hx₁
           rw [hx₁]
 
-private theorem weakContL3Result_pairing_continuous
-    (v₂ : Icc (-(3 / 4 : ℝ) ^ 2) 0 →
+private theorem weakContL3Result_pairing_continuous (v₂ : Icc (-(3 / 4 : ℝ) ^ 2) 0 →
       Lp L2Vec3 2 (volume.restrict weakContL3SpatialBall))
     (hweak : ∀ w : Lp L2Vec3 2 (volume.restrict weakContL3SpatialBall),
       Continuous (fun t => inner ℝ (v₂ t) w))
-    (hmem : ∀ t, MemLp (fun x : Vec3 => v₂ t x) 3
-      (volume.restrict weakContL3ResultSmallBall))
+    (hmem : ∀ t, MemLp (fun x : Vec3 => v₂ t x) 3 (volume.restrict weakContL3ResultSmallBall))
     (M : ℝ≥0∞)
-    (hbound : ∀ t,
-      eLpNorm (fun x : Vec3 => v₂ t x) 3
+    (hbound : ∀ t, eLpNorm (fun x : Vec3 => v₂ t x) 3
         (volume.restrict weakContL3ResultSmallBall) ≤ M)
     (hMtop : M < ⊤) :
-    ∀ w : Lp L2Vec3 (ENNReal.ofReal (3 / 2 : ℝ))
-        (volume.restrict weakContL3ResultSmallBall),
-      Continuous (fun t => ∫ x, inner ℝ
-        ((hmem t).toLp (fun x => v₂ t x) x) (w x)
+    ∀ w : Lp L2Vec3 (ENNReal.ofReal (3 / 2 : ℝ)) (volume.restrict weakContL3ResultSmallBall),
+      Continuous (fun t => ∫ x, inner ℝ ((hmem t).toLp (fun x => v₂ t x) x) (w x)
         ∂(volume.restrict weakContL3ResultSmallBall)) := by
   intro w
   rw [continuous_iff_continuousAt]
@@ -146,11 +141,9 @@ private theorem weakContL3Result_pairing_continuous
       (volume.restrict weakContL3ResultSmallBall) := hgMem₃₂.toLp g
   have hdist : dist w g₃₂ ≤ δ := by
     rw [Lp.dist_def]
-    have heq : eLpNorm (⇑w - ⇑g₃₂)
-        (ENNReal.ofReal (3 / 2 : ℝ))
+    have heq : eLpNorm (⇑w - ⇑g₃₂) (ENNReal.ofReal (3 / 2 : ℝ))
         (volume.restrict weakContL3ResultSmallBall) =
-        eLpNorm (⇑w - g)
-          (ENNReal.ofReal (3 / 2 : ℝ))
+        eLpNorm (⇑w - g) (ENNReal.ofReal (3 / 2 : ℝ))
           (volume.restrict weakContL3ResultSmallBall) := by
       apply eLpNorm_congr_ae
       filter_upwards [hgMem₃₂.coeFn_toLp] with x hx
@@ -158,10 +151,8 @@ private theorem weakContL3Result_pairing_continuous
       rw [hx]
     rw [heq]
     calc
-      (eLpNorm (fun x : Vec3 => w x - g x)
-        (ENNReal.ofReal (3 / 2 : ℝ))
-        (volume.restrict weakContL3ResultSmallBall)).toReal ≤
-          (ENNReal.ofReal δ).toReal :=
+      (eLpNorm (fun x : Vec3 => w x - g x) (ENNReal.ofReal (3 / 2 : ℝ))
+        (volume.restrict weakContL3ResultSmallBall)).toReal ≤ (ENNReal.ofReal δ).toReal :=
             ENNReal.toReal_mono (ENNReal.ofReal_lt_top.ne) hgerr
       _ = δ := ENNReal.toReal_ofReal hδ.le
   have hgMem₂ : MemLp g 2 (volume.restrict weakContL3ResultSmallBall) := by
@@ -176,23 +167,18 @@ private theorem weakContL3Result_pairing_continuous
     exact lt_trans hxnorm (by norm_num)
   let gExt : Vec3 → L2Vec3 := weakContL3ResultSmallBall.indicator g
   have hgExtMem₂ : MemLp gExt 2 (volume.restrict weakContL3SpatialBall) := by
-    change MemLp (weakContL3ResultSmallBall.indicator g) 2
-      (volume.restrict weakContL3SpatialBall)
+    change MemLp (weakContL3ResultSmallBall.indicator g) 2 (volume.restrict weakContL3SpatialBall)
     rw [memLp_indicator_iff_restrict hballmeas.nullMeasurableSet]
     rw [Measure.restrict_restrict_of_subset hsmallsubset]
     exact hgMem₂
-  let gExt₂ : Lp L2Vec3 2 (volume.restrict weakContL3SpatialBall) :=
-    hgExtMem₂.toLp gExt
-  have hpairEq (t : Icc (-(3 / 4 : ℝ) ^ 2) 0) :
-      inner ℝ (v₂ t) gExt₂ =
+  let gExt₂ : Lp L2Vec3 2 (volume.restrict weakContL3SpatialBall) := hgExtMem₂.toLp gExt
+  have hpairEq (t : Icc (-(3 / 4 : ℝ) ^ 2) 0) : inner ℝ (v₂ t) gExt₂ =
         ∫ x, inner ℝ ((hmem t).toLp (fun x => v₂ t x) x) (g₃₂ x)
           ∂(volume.restrict weakContL3ResultSmallBall) := by
     calc
-      inner ℝ (v₂ t) gExt₂ =
-          ∫ x, inner ℝ ((hmem t).toLp (fun x => v₂ t x) x) (g x)
+      inner ℝ (v₂ t) gExt₂ = ∫ x, inner ℝ ((hmem t).toLp (fun x => v₂ t x) x) (g x)
         ∂(volume.restrict weakContL3ResultSmallBall) :=
-        weakContL3Result_pairing_eq_on_small_ball
-          (v₂ t) (hmem t) g gExt rfl gExt₂ hgExtMem₂ rfl
+        weakContL3Result_pairing_eq_on_small_ball (v₂ t) (hmem t) g gExt rfl gExt₂ hgExtMem₂ rfl
       _ = ∫ x, inner ℝ ((hmem t).toLp (fun x => v₂ t x) x) (g₃₂ x)
           ∂(volume.restrict weakContL3ResultSmallBall) := by
             apply integral_congr_ae
@@ -275,9 +261,7 @@ private theorem weakContL3Result_pairing_continuous
       exact ENNReal.toReal_mono hMtop.ne (hbound t)
     have hIntDiffBound := hIntDiff.2
     rw [hnormEq.symm] at hIntDiffBound
-    have hdiffnorm :
-        (eLpNorm (fun x : Vec3 => (w - g₃₂) x)
-          (ENNReal.ofReal (3 / 2 : ℝ))
+    have hdiffnorm : (eLpNorm (fun x : Vec3 => (w - g₃₂) x) (ENNReal.ofReal (3 / 2 : ℝ))
           (volume.restrict weakContL3ResultSmallBall)).toReal = dist w g₃₂ := by
       rw [Lp.dist_def]
       congr 1

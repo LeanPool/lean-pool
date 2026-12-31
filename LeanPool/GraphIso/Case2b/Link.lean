@@ -120,10 +120,10 @@ theorem phiE_range (v : Fin m) : (∃ i, phiE m Φl Sl i = v) ↔ v ∈ setOf m 
   simp only [Finset.mem_sdiff, mem_setOf]
   constructor
   · rintro ⟨i, rfl⟩
-    have := mem_phiSD.1 (List.getElem_mem i.2)
+    have := mem_phiSD.1 (List.getElem_mem i.isLt)
     exact ⟨this.2.1, this.2.2⟩
   · rintro ⟨h1, h2⟩
-    obtain ⟨i, hi, hiv⟩ := List.getElem_of_mem (mem_phiSD.2 ⟨v.2, h1, h2⟩)
+    obtain ⟨i, hi, hiv⟩ := List.getElem_of_mem (mem_phiSD.2 ⟨v.isLt, h1, h2⟩)
     exact ⟨⟨i, hi⟩, Fin.ext hiv⟩
 
 theorem lk_eInv (v : Fin m) : eInv (phiSD m Φl Sl) v = epre (phiE m Φl Sl) v := by
@@ -296,12 +296,12 @@ section Res
 variable {D : Ty} {DV : ℕ → GensData → D.denote → Prop} {O : Oracle (groupSig D)}
 
 theorem lk_baseHom_eq {N n : ℕ} {G : Subgroup (Perm (Fin N))} {hG : IsInvariant G (baseSet n N)}
-    (g : G) (x y : Fin (N - n)) : baseHom G n hG g x = y ↔ g.1 (basePos x) = basePos y := by
+    (g : G) (x y : Fin (N - n)) : baseHom G n hG g x = y ↔ g.val (basePos x) = basePos y := by
   rw [← baseHom_apply (hG := hG)]
   exact ⟨fun h => by rw [h], fun h => basePos_injective h⟩
 
 theorem lk_baseHom_zero {M : ℕ} {G : Subgroup (Perm (Fin M))} {hG : IsInvariant G (baseSet 0 M)}
-    (g : G) : (baseHom G 0 hG g : Perm (Fin M)) = g.1 := by
+    (g : G) : (baseHom G 0 hG g : Perm (Fin M)) = g.val := by
   ext x
   have h := congrArg Fin.val (baseHom_apply (hG := hG) g x)
   have hx : (basePos (n := 0) x : Fin M) = x := Fin.ext (Nat.zero_add _)
@@ -314,7 +314,7 @@ theorem lk_mem_range_zero {M : ℕ} {G : Subgroup (Perm (Fin M))}
   constructor
   · rintro ⟨g, rfl⟩
     rw [lk_baseHom_zero]
-    exact g.2
+    exact g.property
   · intro hp
     exact ⟨⟨p, hp⟩, lk_baseHom_zero _⟩
 
@@ -327,7 +327,7 @@ theorem lk_inv_phi {N n : ℕ} {G : Subgroup (Perm (Fin N))} {hG : IsInvariant G
   change u.val ∈ ptsD n Φl at hu
   obtain ⟨v, hv, hvu⟩ := List.mem_map.1 hu
   have hvlt : v < N - n := by
-    have := u.2
+    have := u.isLt
     omega
   have hub : u = basePos (n := n) ⟨v, hvlt⟩ := Fin.ext (by simp [basePos, ← hvu])
   have hp := hpres _ ⟨⟨g, hg⟩, rfl⟩ ⟨v, hvlt⟩ (mem_setOf.2 hv)
@@ -415,7 +415,7 @@ theorem lk_res (hO : MeetsContractOn DV choiceOps O) {N n : ℕ} {gs : GensData}
     intro j
     apply Fin.ext
     rw [WinData.reindex_val]
-    have hj : j.val < (ptsD n ΦS).length := j.2
+    have hj : j.val < (ptsD n ΦS).length := j.isLt
     change (ptsD n ΦS).getD j 0 = _
     rw [List.getD_eq_getElem _ _ hj]
     simp [ptsD, basePos, phiE_val, hΦS]
@@ -431,8 +431,8 @@ theorem lk_res (hO : MeetsContractOn DV choiceOps O) {N n : ℕ} {gs : GensData}
     refine and_congr_right fun _ => ⟨fun hfix s hs hsN => hfix _ (List.mem_map_of_mem hs),
       fun hfix u hu => ?_⟩
     obtain ⟨s, hs, hsu⟩ := List.mem_map.1 (show u.val ∈ ptsD n Sl from hu)
-    have := hfix s hs (hsu ▸ u.2)
-    rwa [show (⟨n + s, hsu ▸ u.2⟩ : Fin N) = u from Fin.ext hsu] at this
+    have := hfix s hs (hsu ▸ u.isLt)
+    rwa [show (⟨n + s, hsu ▸ u.isLt⟩ : Fin N) = u from Fin.ext hsu] at this
   constructor
   · rintro ⟨⟨g, hg⟩, hgh⟩
     rw [restrictHom_eq_iff] at hgh
@@ -581,7 +581,7 @@ theorem lk_pairs (hO : MeetsContractOn DV choiceOps O) {N n : ℕ} {gs : GensDat
     obtain ⟨hx, hy⟩ := mem_product.1 hprod
     obtain ⟨i, rfl⟩ := (phiE_range _).2 hx
     obtain ⟨i', rfl⟩ := (phiE_range _).2 hy
-    exact ⟨(i.val, i'.val), List.mem_toFinset.2 (mem_pairsD.2 ⟨i.2, i'.2,
+    exact ⟨(i.val, i'.val), List.mem_toFinset.2 (mem_pairsD.2 ⟨i.isLt, i'.isLt,
       fun h => hne (by rw [Fin.ext h])⟩), rfl⟩
   · obtain ⟨ha, hb, -⟩ := mem_pairsD.1 (List.mem_toFinset.1 hab)
     refine (lk_choice hO hFv hF H.pres hSl htr (by omega) ⟨ab.1, ha⟩ ⟨ab.2, hb⟩).trans ?_
@@ -619,7 +619,7 @@ theorem lk_allLeaves (hO : MeetsContractOn DV choiceOps O) {N n : ℕ} {gs : Gen
     rw [List.ofFn_injective ((List.map_injective_iff.2 Fin.val_injective) h)]
   · obtain ⟨hlen, hnd, hmem⟩ := (mem_tuplesD Φl j).1 (List.mem_toFinset.1 hSl)
     let T : Fin j → Fin (N - n) := fun k =>
-      ⟨Sl[k.val]'(by rw [hlen]; exact k.2), hΦlt _ (hmem _ (List.getElem_mem _))⟩
+      ⟨Sl[k.val]'(by rw [hlen]; exact k.isLt), hΦlt _ (hmem _ (List.getElem_mem _))⟩
     have hinj : Function.Injective T := fun k k' h => Fin.ext
       ((List.Nodup.getElem_inj_iff hnd).1 (congrArg Fin.val h))
     refine ⟨(List.ofFn fun k => (Sum.inl (T k) : Fin (N - n) ⊕ Finset (Fin (N - n))) :

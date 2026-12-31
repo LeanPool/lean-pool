@@ -221,7 +221,7 @@ theorem exists_lintegral_rpow_step3Bracket_le (d : ℕ) :
   obtain ⟨E, hEval, hlam⟩ := hall M hreg
   have h2q : (1 : ℝ) ≤ 2 * q := by linarith only [hq]
   have hsig0 : (0 : ℝ) < (Annealed.sigmaBar M (R.scale - 1) : ℝ) :=
-    (Annealed.sigmaBar M (R.scale - 1)).2
+    (Annealed.sigmaBar M (R.scale - 1)).property
   have hsiginv : (0 : ℝ) ≤ ((Annealed.sigmaBar M (R.scale - 1) : ℝ))⁻¹ :=
     (inv_pos.mpr hsig0).le
   have hCcg : (0 : ℝ) ≤ Support.cgEllipLowerConstant d :=

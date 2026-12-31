@@ -33,7 +33,7 @@ theorem remVecG_sub_gammaMap_apply_of_notMem_range (M : Model 𝒯 parabolicSemi
   have hpoly : ∀ v ∈ P.subspace, v j = 0 := fun v hv => hv j hj
   have h1 := hpoly _ (M.remVecG_mem_subspace r P γ f y)
   have h2 : M.gammaMap y x (M.remVecG r P γ f x) j = 0 :=
-    hpoly _ (P.invariant _ (M.gamma y x).2 _ (M.remVecG_mem_subspace r P γ f x))
+    hpoly _ (P.invariant _ (M.gamma y x).property _ (M.remVecG_mem_subspace r P γ f x))
   rw [Pi.sub_apply, h1, h2, sub_zero]
 
 end Model

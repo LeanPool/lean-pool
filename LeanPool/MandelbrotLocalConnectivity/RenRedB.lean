@@ -187,7 +187,7 @@ theorem chart (w : List T.P) [NeZero (T.wordPeriod w)] :
     filter_upwards [self_mem_nhdsWithin] with l hl using (hg l hl).symm
   have h3 :
     Tendsto (fun l => ((T.comp w (g l) : M) : ℂ)) (𝓝[ball 0 1] 1) (𝓝 (T.root w)) :=
-    (continuous_subtype_val.tendsto _).comp
+    (continuous_subtypeVal.tendsto _).comp
       (((continuous_comp T w).tendsto _).comp h2)
   refine h3.congr' ?_
   filter_upwards [self_mem_nhdsWithin] with l hl using (hval l hl _ (hg l hl)).1.symm

@@ -45,7 +45,7 @@ theorem schwartz_lattice_summable {d : ℕ} (f : 𝓢((Fin d → ℝ), ℂ)) :
     Summable fun n : Fin d → ℤ => f (fun i => (n i : ℝ)) := by
   have h := ContinuousMap.summable_of_locally_summable_norm
     (schwartz_translates_locally_summable f)
-  have hh := (ContinuousMap.hasSum_apply h.hasSum (0 : Fin d → ℝ)).summable
+  have hh := (hasSum_apply h.hasSum (0 : Fin d → ℝ)).summable
   change Summable (fun n : Fin d → ℤ => f (0 + fun i => (n i : ℝ))) at hh
   simpa only [zero_add] using hh
 

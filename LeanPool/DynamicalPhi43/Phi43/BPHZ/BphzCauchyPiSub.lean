@@ -111,14 +111,14 @@ private theorem canonical_sub_of_noC {i : Symbol}
     h hW hε hε' hξ hξ' (Filter.Eventually.of_forall hgr)
       (Filter.Eventually.of_forall hgr') t ht x⟩
 
-private theorem sub_aux1 (h : κbar + θ ≤ κ.1 / 2) : κbar + θ ≤ κ.1 := by linarith [κ.2.1]
-private theorem sub_aux2 (hθ : 0 < θ) (h : κbar + θ ≤ κ.1 / 2) : κbar ≤ κ.1 / 2 := by linarith
-private theorem sub_aux3 (h : κbar + θ ≤ κ.1 / 2) : θ ≤ κ.1 - κbar := by linarith [κ.2.1]
-private theorem sub_aux4 (hκ0 : 0 ≤ κbar) (h : κbar + θ ≤ κ.1 / 2) : θ ≤ κ.1 := by
-  linarith [κ.2.1]
+private theorem sub_aux1 (h : κbar + θ ≤ κ.val / 2) : κbar + θ ≤ κ.val := by linarith [κ.property.1]
+private theorem sub_aux2 (hθ : 0 < θ) (h : κbar + θ ≤ κ.val / 2) : κbar ≤ κ.val / 2 := by linarith
+private theorem sub_aux3 (h : κbar + θ ≤ κ.val / 2) : θ ≤ κ.val - κbar := by linarith [κ.property.1]
+private theorem sub_aux4 (hκ0 : 0 ≤ κbar) (h : κbar + θ ≤ κ.val / 2) : θ ≤ κ.val := by
+  linarith [κ.property.1]
 
 variable (hρ : IsMollifier ρ) (hρ' : IsMollifier ρ') (hκ0 : 0 ≤ κbar) (hθ : 0 < θ)
-  (hκθ : κbar + θ ≤ κ.1 / 2) (hq : 1 ≤ q)
+  (hκθ : κbar + θ ≤ κ.val / 2) (hq : 1 ≤ q)
 
 include hρ hρ' hκ0 hθ hκθ hq
 

@@ -37,11 +37,11 @@ theorem moment_near_far_bound {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     ∫⁻ ω, ‖f ω‖ₑ ^ q ∂P ≤ ENNReal.ofReal (max Cn Cf * a * d ^ e) ^ q := by
   have hde : 0 ≤ d ^ e := Real.rpow_nonneg hd _
   by_cases h1 : d ≤ 1
-  · refine (hnear h1).trans (pow_le_pow_left' (ENNReal.ofReal_le_ofReal ?_) q)
+  · refine (hnear h1).trans (pow_le_pow_left (ENNReal.ofReal_le_ofReal ?_) q)
     exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (le_max_left _ _) ha) hde
   · have h1' : 1 ≤ d := (lt_of_not_ge h1).le
     have hge : 1 ≤ d ^ e := Real.one_le_rpow h1' he
-    refine hfar.trans (pow_le_pow_left' (ENNReal.ofReal_le_ofReal ?_) q)
+    refine hfar.trans (pow_le_pow_left (ENNReal.ofReal_le_ofReal ?_) q)
     calc Cf * a = Cf * a * 1 := (mul_one _).symm
       _ ≤ max Cn Cf * a * d ^ e := by
         have h2 : Cf * a ≤ max Cn Cf * a := mul_le_mul_of_nonneg_right (le_max_right _ _) ha

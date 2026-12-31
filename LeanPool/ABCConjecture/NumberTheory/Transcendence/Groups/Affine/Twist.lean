@@ -244,9 +244,8 @@ theorem fixes_complex_iff {σ : GalC} : Fixes σ ℂ ↔ σ = .refl _ :=
 theorem fixes_algEquiv (e : ℂ ≃ₐ[K] ℂ) : Fixes e.toRingEquiv K := e.commutes
 
 /-- View an automorphism fixing a field as an algebra automorphism. -/
-def Fixes.algEquiv {σ : GalC} (h : Fixes σ K) : ℂ ≃ₐ[K] ℂ where
-  __ := σ
-  commutes' := h
+def Fixes.algEquiv {σ : GalC} (h : Fixes σ K) : ℂ ≃ₐ[K] ℂ :=
+  AlgEquiv.ofCommutes σ h
 
 /-! ## Change of field -/
 

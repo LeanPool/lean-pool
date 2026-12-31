@@ -1174,7 +1174,8 @@ lemma memLp_kernelSection (x : ℂ) (R : ℝ) (hR : 0 < R) :
     apply AEStronglyMeasurable.indicator _ measurableSet_ball.compl
     apply Measurable.aestronglyMeasurable
     unfold beurlingKernel; fun_prop
-  rw [MemLp, eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top (by norm_num) (by norm_num) hmeas]
+  rw [memLp_iff_eLpNorm_of_ne_zero two_ne_zero,
+    eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top (by norm_num) (by norm_num) hmeas]
   simp only [ENNReal.toReal_ofNat]
   simp_rw [show ((2 : ℝ)) = ((2 : ℕ):ℝ) by norm_num, ENNReal.rpow_natCast]
   -- ∫⁻ ‖indicator ...‖ₑ^2 = ∫⁻_{(ball x R)ᶜ} ‖beurlingKernel x y‖ₑ^2
@@ -1189,7 +1190,7 @@ lemma memLp_kernelSection (x : ℂ) (R : ℝ) (hR : 0 < R) :
   -- bound ‖beurlingKernel x y‖ₑ^2 ≤ ((‖x-y‖ₑ^2)⁻¹)^2
   have hkb : ∀ y, ‖beurlingKernel x y‖ₑ ^ 2 ≤ ((‖x - y‖ₑ ^ 2)⁻¹) ^ 2 := by
     intro y
-    apply pow_le_pow_left'
+    apply pow_le_pow_left
     by_cases h : x = y
     · subst h; simp [beurlingKernel]
     · have hne : x - y ≠ 0 := sub_ne_zero.mpr h
@@ -1494,7 +1495,8 @@ lemma aestronglyMeasurable_czOperator_beurling {r : ℝ} {f : ℂ → ℂ} (hf :
 /-- The truncations lie in `L²` for `f ∈ L²` (`r > 0`). -/
 lemma memLp_czOperator_beurling {r : ℝ} (hr : 0 < r) {f : ℂ → ℂ} (hf : MemLp f 2 volume) :
     MemLp (czOperator beurlingKernel r f) 2 volume :=
-  (lt_of_le_of_lt (eLpNorm_czOperator_beurling_L2 hr hf)
+  (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2
+    (lt_of_le_of_lt (eLpNorm_czOperator_beurling_L2 hr hf)
      (ENNReal.mul_lt_top ENNReal.coe_lt_top hf.eLpNorm_lt_top))
 
 /-- **Smooth pointwise convergence of the truncations to the Beurling transform.**
@@ -1524,7 +1526,8 @@ lemma czOperator_beurling_tendsto_neg_pi {ν : ℂ → ℂ} (hν : ContDiff ℝ 
 /-- `simpleNontangentialOperator beurlingKernel 0 g ∈ L²` for `g ∈ L²`. -/
 lemma memLp_simpleNontangential_beurling {g : ℂ → ℂ} (hg : MemLp g 2 volume) :
     MemLp (simpleNontangentialOperator beurlingKernel 0 g) 2 volume :=
-  (lt_of_le_of_lt (eLpNorm_simpleNontangential_beurling_le_L2 hg)
+  (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2
+    (lt_of_le_of_lt (eLpNorm_simpleNontangential_beurling_le_L2 hg)
      (ENNReal.mul_lt_top ENNReal.coe_lt_top hg.eLpNorm_lt_top))
 
 /-- **Chebyshev bound for the maximal Beurling operator.** The level set
@@ -1540,7 +1543,7 @@ lemma volume_simpleNontangential_ge_le {g : ℂ → ℂ} (hg : MemLp g 2 volume)
   simp only [ENNReal.toReal_ofNat, eNorm_eq_self] at hcheb
   rw [show ((2 : ℝ)) = ((2 : ℕ):ℝ) by norm_num, ENNReal.rpow_natCast, ENNReal.rpow_natCast] at hcheb
   refine le_trans hcheb (mul_le_mul' (le_refl (a⁻¹ ^ 2)) ?_)
-  exact pow_le_pow_left' (eLpNorm_simpleNontangential_beurling_le_L2 hg) 2
+  exact pow_le_pow_left (eLpNorm_simpleNontangential_beurling_le_L2 hg) 2
 
 /-- **A net Cauchy criterion via `edist`.** If for every `ε > 0` the values
 `F r` are eventually within `edist < ε` of each other (along `𝓝[>] 0` squared),
@@ -1856,7 +1859,7 @@ lemma aestronglyMeasurable_beurling {f : ℂ → ℂ} (hf : MemLp f 2 volume) :
 
 /-- `beurling f ∈ L²` for `f ∈ L²`. -/
 lemma memLp_beurling {f : ℂ → ℂ} (hf : MemLp f 2 volume) : MemLp (beurling f) 2 volume :=
-  (lt_of_le_of_lt (eLpNorm_beurling_le hf)
+  (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2 (lt_of_le_of_lt (eLpNorm_beurling_le hf)
      (ENNReal.mul_lt_top (ENNReal.mul_lt_top ENNReal.coe_lt_top
        (by simp [ENNReal.inv_lt_top, Real.pi_pos])) hf.eLpNorm_lt_top))
 

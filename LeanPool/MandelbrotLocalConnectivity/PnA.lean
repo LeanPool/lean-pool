@@ -46,7 +46,7 @@ theorem gaps_finite {E : Set ℝ} (hE : IsCompact E) {Bad : ℝ → ℝ → Prop
   obtain ⟨r, hr, h3⟩ : ∃ r > 0, ∀ y ∈ E, ∃ z ∈ E, ball y r ⊆ ball z (ε z) := by
     obtain ⟨r, hr, h3⟩ := lebesgue_number_lemma_of_metric (s := E) (c := fun z : E => ball (z : ℝ)
         (ε z)) hE (fun _ => isOpen_ball) fun y hy => mem_iUnion.2 ⟨⟨y, hy⟩, mem_ball_self (h1 y hy)⟩
-    exact ⟨r, hr, fun y hy => by obtain ⟨z, hz⟩ := h3 y hy; exact ⟨z, z.2, hz⟩⟩
+    exact ⟨r, hr, fun y hy => by obtain ⟨z, hz⟩ := h3 y hy; exact ⟨z, z.property, hz⟩⟩
   have h4 : ∀ c d, Gap E c d → Bad c d → c + r ≤ d := fun c d hg hb => by
     by_contra! h5
     obtain ⟨z, hz, h6⟩ := h3 c hg.1

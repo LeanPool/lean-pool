@@ -200,7 +200,7 @@ theorem induce_degree_eq_degWithin (G : SimpleGraph V)
   refine Finset.card_bij (fun (u : (↑S : Set V)) _ => (u : V)) ?_ ?_ ?_
   · intro u hu
     rw [SimpleGraph.mem_neighborFinset, SimpleGraph.induce_adj] at hu
-    exact Finset.mem_filter.mpr ⟨Finset.mem_coe.mp u.2, hu⟩
+    exact Finset.mem_filter.mpr ⟨Finset.mem_coe.mp u.property, hu⟩
   · intro u1 _ u2 _ heq
     exact Subtype.ext heq
   · intro z hz
@@ -216,7 +216,8 @@ lies in the same component. -/
 theorem degree_induce_supp_eq [Fintype V] [DecidableEq V] (H : SimpleGraph V)
     [DecidableRel H.Adj] (C : H.ConnectedComponent) (u : (C.supp : Set V)) :
     (H.induce (C.supp : Set V)).degree u = H.degree u.val := by
-  have hsub : H.neighborSet u.val ⊆ C.supp := fun w hw => C.mem_supp_of_adj_mem_supp u.2 hw
+  have hsub : H.neighborSet u.val ⊆ C.supp := fun w hw =>
+    C.mem_supp_of_adj_mem_supp u.property hw
   exact SimpleGraph.degree_induce_of_neighborSet_subset hsub
 
 open Classical in
@@ -316,7 +317,7 @@ theorem girth_excess_bound_holds (n : ℕ) (G : SimpleGraph (Fin n)) : GirthExce
     intro w
     have hh : H.degree w = degWithin G S' w.val := induce_degree_eq_degWithin G S' w
     rw [hh]
-    exact hS'min w.val (Finset.mem_coe.mp w.2)
+    exact hS'min w.val (Finset.mem_coe.mp w.property)
   -- Component partition data.
   have hnc_le_ec : ∀ C : H.ConnectedComponent,
       Fintype.card C.supp ≤ (H.induce (C.supp : Set (↥(↑S' : Set (Fin n))))).edgeFinset.card := by
@@ -469,7 +470,7 @@ theorem girth_excess_bound_holds (n : ℕ) (G : SimpleGraph (Fin n)) : GirthExce
     intro x hx
     rw [hw2def, SimpleGraph.Walk.support_map, List.mem_map] at hx
     obtain ⟨y, _, rfl⟩ := hx
-    exact hS'sub (Finset.mem_coe.mp y.2)
+    exact hS'sub (Finset.mem_coe.mp y.property)
   obtain ⟨hk3, hex⟩ := cycle_walk_to_zmod hw2cyc hsupp
   exact ⟨w2.length, hk3, by omega, hex⟩
 

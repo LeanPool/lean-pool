@@ -84,7 +84,7 @@ def twoFrameColumns {d : ℕ} (s t : Fin d) (Q : FrameOrthogonal d) :
 
 theorem continuous_frameColumn {d : ℕ} (s : Fin d) :
     Continuous (frameColumn s) :=
-  continuous_pi fun i => continuous_subtype_val.matrix_elem i s
+  continuous_pi fun i => continuous_subtypeVal.matrix_elem i s
 
 theorem continuous_twoFrameColumns {d : ℕ} (s t : Fin d) :
     Continuous (twoFrameColumns s t) :=

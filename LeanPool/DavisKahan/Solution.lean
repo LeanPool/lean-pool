@@ -342,7 +342,7 @@ theorem formBound_upper_of_semiboundedAbove {A : E →ₗ.[𝕜] E}
     (hupper : SemiboundedAbove (block A U hU) α) :
     ∀ x : A.domain, (x : E) ∈ U →
       RCLike.re ⟪A x, (x : E)⟫_𝕜 ≤ α * ‖(x : E)‖ ^ 2 :=
-  fun x hxU => hupper ⟨⟨(x : E), hxU⟩, x.2⟩
+  fun x hxU => hupper ⟨⟨(x : E), hxU⟩, x.property⟩
 
 omit [CompleteSpace E] in
 theorem formBound_lower_of_semiboundedBelow {A : E →ₗ.[𝕜] E}
@@ -351,7 +351,7 @@ theorem formBound_lower_of_semiboundedBelow {A : E →ₗ.[𝕜] E}
     (hlower : SemiboundedBelow (block A Uᗮ hU.orthogonal) c) :
     ∀ x : A.domain, (x : E) ∈ Uᗮ →
       c * ‖(x : E)‖ ^ 2 ≤ RCLike.re ⟪A x, (x : E)⟫_𝕜 :=
-  fun x hxU => hlower ⟨⟨(x : E), hxU⟩, x.2⟩
+  fun x hxU => hlower ⟨⟨(x : E), hxU⟩, x.property⟩
 
 omit [CompleteSpace E] in
 theorem directedDoubleSine_eq (U V : Submodule 𝕜 E)

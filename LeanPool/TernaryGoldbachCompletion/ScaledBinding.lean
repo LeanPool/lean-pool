@@ -59,7 +59,9 @@ theorem connected (pool : Nat → Node) (size : Nat) (f : Nat → Int) (tape : N
       obtain ⟨loc, glob, eqn⟩ := of_decide_eq_true pass
       rw [ite_eq_left loc, ite_eq_left glob,← eqn]
       exact ih localRef loc (loc.trans hj)
-    rw [expression, expr_value, nodeValue,←code_eq]
+    rw [expression, expr_value, nodeValue]
+    dsimp only
+    rw [← code_eq]
     have lused : (tape j).tag.code.leftUsed = (tape j).tag.leftUsed := by cases (tape j).tag <;> rfl
     have rused : (tape j).tag.code.rightUsed = (tape j).tag.rightUsed := by cases (tape j).tag <;>
       rfl

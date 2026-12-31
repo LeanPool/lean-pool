@@ -51,7 +51,7 @@ theorem holderBesovENorm_duhamel_zeta_le {g : ParabolicSpace → ℝ} (hg : PerS
     obtain ⟨z, rfl⟩ := torusProj_surjective y
     rw [forcePath_apply, Real.norm_eq_abs]
     exact hbd r ⟨hr.1, hr.2.trans ht1⟩ z
-  refine (holderBesovENorm_le η.2.le _).trans ?_
+  refine (holderBesovENorm_le η.property.le _).trans ?_
   rw [← ofReal_norm]
   exact ENNReal.ofReal_le_ofReal hn
 
@@ -91,7 +91,7 @@ theorem persist_slice_bound (hyp : Phi43NearHyp κ N M CPi CGam CΓ CGam₁ CΓ�
     have e1 : Ps (torusProj x) = phi43PsiAt N κ noise C (t + s, x) := forcePath_apply _ _ _
     have e2 : Th (torusProj x) = duhamel (forcePath (Potential.perSmooth_zeta_restart noise N s)) t
         (torusProj x) := rfl
-    simp only [hk, ContinuousMap.sub_apply, ContinuousMap.add_apply, e1, ← h2]
+    simp only [hk, sub_apply, add_apply, e1, ← h2]
     simp only [hPw, hTh] at h1 ⊢
     linarith
   have hkb : ∀ y : Torus3, |k y| ≤ K := by
@@ -109,7 +109,7 @@ theorem persist_slice_bound (hyp : Phi43NearHyp κ N M CPi CGam CΓ CGam₁ CΓ�
       (fun r hr y => ?_) ht.1.le (ht.2.trans hyp.hT1)
     exact S.datum.hGζ 0 [] (by simp) r ⟨hr.1, hr.2⟩ y
   have hkb' : holderBesovENorm η k ≤ ENNReal.ofReal K :=
-    TimeSlice.holderBesovENorm_le_ofReal_of_abs_le η.2.le k hK0 hkb
+    TimeSlice.holderBesovENorm_le_ofReal_of_abs_le η.property.le k hK0 hkb
   have hMt : 0 ≤ (S.datum.Gc 0 * S.datum.B) * t := mul_nonneg hM₀ ht.1.le
   rw [hu]
   calc holderBesovENorm η ((Pw + Ps + Th) + -k)

@@ -212,7 +212,7 @@ constant). This is N&C's eq. (5.25)/(5.26): the numerator `e^{iθd} − 1` is **
 makes `|numerator| ≤ 2` uniformly, the first step of the accuracy bound (eqs. 5.28–5.34).
 
 Proof: convert `∑ₖ e^{i(θ−2πm/d)k}` to `∑ₖ rᵏ` with `r = e^{i(θ−2πm/d)}`
-(`Complex.exp_nat_mul`), sum it with `geom_sum_eq` (`r ≠ 1`), then simplify `rᵈ = e^{iθd}` by
+(`Complex.exp_natCast_mul`), sum it with `geom_sum_eq` (`r ≠ 1`), then simplify `rᵈ = e^{iθd}` by
 absorbing the integer multiple `e^{−2πim} = 1` (`Complex.exp_int_mul_two_pi_mul_I`). -/
 theorem quditPhaseGrad_qftInverse_inner_quditBasis_geom (θ : ℝ) (d : ℕ) [NeZero d] (m : Fin d)
     (hne : Complex.exp (((θ - 2 * Real.pi * (m : ℕ) / d : ℝ) : ℂ) * Complex.I) ≠ 1) :
@@ -223,7 +223,7 @@ theorem quditPhaseGrad_qftInverse_inner_quditBasis_geom (θ : ℝ) (d : ℕ) [Ne
   set φ : ℝ := θ - 2 * Real.pi * (m : ℕ) / d with hφ
   have hr : ∀ k : Fin d, Complex.exp ((φ : ℂ) * Complex.I * (k : ℕ))
       = Complex.exp ((φ : ℂ) * Complex.I) ^ (k : ℕ) := fun k => by
-    rw [← Complex.exp_nat_mul]; congr 1; ring
+    rw [← Complex.exp_natCast_mul]; congr 1; ring
   have hsum : ∑ k : Fin d, Complex.exp ((φ : ℂ) * Complex.I * (k : ℕ))
       = (Complex.exp ((φ : ℂ) * Complex.I) ^ d - 1) / (Complex.exp ((φ : ℂ) * Complex.I) - 1) := by
     rw [Finset.sum_congr rfl (fun k _ => hr k),
@@ -231,7 +231,7 @@ theorem quditPhaseGrad_qftInverse_inner_quditBasis_geom (θ : ℝ) (d : ℕ) [Ne
       geom_sum_eq hne]
   have hpow : Complex.exp ((φ : ℂ) * Complex.I) ^ d
       = Complex.exp (((θ * d : ℝ) : ℂ) * Complex.I) := by
-    rw [← Complex.exp_nat_mul]
+    rw [← Complex.exp_natCast_mul]
     have hdne : (d : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (NeZero.ne d)
     have key : (d : ℂ) * ((φ : ℂ) * Complex.I)
         = ((θ * d : ℝ) : ℂ) * Complex.I + ((-m : ℤ) : ℂ) * (2 * (Real.pi : ℂ) * Complex.I) := by

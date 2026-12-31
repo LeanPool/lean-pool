@@ -31,16 +31,16 @@ theorem passageDifferenceOnTail_eq_horizontal
         x + finiteEdgeStep 0 ≤ latticeEndpoint (v n))
     (n : {n : ℕ // N ≤ n}) :
     let d : ℕ × ℕ :=
-      ((((v n.1).1 : ℤ) - x.1).toNat, (((v n.1).2 : ℤ) - x.2).toNat)
+      ((((v n.val).1 : ℤ) - x.1).toNat, (((v n.val).2 : ℤ) - x.2).toNat)
     passageDifferenceOnTail ω x 0 v N hreach n =
       lastPassage ω x d - lastPassage ω (x + (1, 0)) (d.1 - 1, d.2) := by
   have hsubOne (a : ℤ) : (a - 1).toNat = a.toNat - 1 := by omega
   have hstep : finiteEdgeStep 0 = (1, 0) := by simp [finiteEdgeStep]
   have hdisplacement :
-      ((((v n.1).1 : ℤ) - (x.1 + 1)).toNat) =
-        ((((v n.1).1 : ℤ) - x.1).toNat - 1) := by
-    have hsub : ((v n.1).1 : ℤ) - (x.1 + 1) =
-        (((v n.1).1 : ℤ) - x.1) - 1 := by omega
+      ((((v n.val).1 : ℤ) - (x.1 + 1)).toNat) =
+        ((((v n.val).1 : ℤ) - x.1).toNat - 1) := by
+    have hsub : ((v n.val).1 : ℤ) - (x.1 + 1) =
+        (((v n.val).1 : ℤ) - x.1) - 1 := by omega
     rw [hsub, hsubOne]
   simp only [passageDifferenceOnTail, orderedPassage, latticeEndpoint, hstep,
     Prod.fst_add, Prod.snd_add, Int.add_zero]
@@ -55,16 +55,16 @@ theorem passageDifferenceOnTail_eq_vertical
         x + finiteEdgeStep 1 ≤ latticeEndpoint (v n))
     (n : {n : ℕ // N ≤ n}) :
     let d : ℕ × ℕ :=
-      ((((v n.1).1 : ℤ) - x.1).toNat, (((v n.1).2 : ℤ) - x.2).toNat)
+      ((((v n.val).1 : ℤ) - x.1).toNat, (((v n.val).2 : ℤ) - x.2).toNat)
     passageDifferenceOnTail ω x 1 v N hreach n =
       lastPassage ω x d - lastPassage ω (x + (0, 1)) (d.1, d.2 - 1) := by
   have hsubOne (a : ℤ) : (a - 1).toNat = a.toNat - 1 := by omega
   have hstep : finiteEdgeStep 1 = (0, 1) := by simp [finiteEdgeStep]
   have hdisplacement :
-      ((((v n.1).2 : ℤ) - (x.2 + 1)).toNat) =
-        ((((v n.1).2 : ℤ) - x.2).toNat - 1) := by
-    have hsub : ((v n.1).2 : ℤ) - (x.2 + 1) =
-        (((v n.1).2 : ℤ) - x.2) - 1 := by omega
+      ((((v n.val).2 : ℤ) - (x.2 + 1)).toNat) =
+        ((((v n.val).2 : ℤ) - x.2).toNat - 1) := by
+    have hsub : ((v n.val).2 : ℤ) - (x.2 + 1) =
+        (((v n.val).2 : ℤ) - x.2) - 1 := by omega
     rw [hsub, hsubOne]
   simp only [passageDifferenceOnTail, orderedPassage, latticeEndpoint, hstep,
     Prod.fst_add, Prod.snd_add, Int.add_zero]

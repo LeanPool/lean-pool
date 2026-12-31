@@ -242,7 +242,7 @@ lemma ann_hull (hb : Bornology.IsBounded (K ∪ P '' S ε)) : Hull (K ∪ P '' S
   have : Nonempty (Ioo 0 ε) := ⟨⟨ε / 2, by constructor <;> linarith⟩⟩
   obtain ⟨⟨t, ht0, ht⟩, htQ⟩ :=
     hQ.elim_directed_cover (fun t : Ioo 0 ε => K ∪ P '' S t)
-      (fun t => ann_open A t.2.1 (t.2.2.le.trans hεh))
+      (fun t => ann_open A t.property.1 (t.property.2.le.trans hεh))
       (fun y hy => by
         rcases hQs hy with h1 | ⟨z, hz, rfl⟩
         · exact mem_iUnion.2 ⟨⟨ε / 2, by constructor <;> linarith⟩, .inl h1⟩
@@ -252,7 +252,7 @@ lemma ann_hull (hb : Bornology.IsBounded (K ∪ P '' S ε)) : Hull (K ∪ P '' S
                 .inr ⟨z, ⟨hz.1, ?_⟩, rfl⟩⟩
           change z.im < (z.im + ε) / 2; linarith [hz.2])
       (fun a b =>
-        ⟨⟨max a b, lt_max_of_lt_left a.2.1, max_lt a.2.2 b.2.2⟩,
+        ⟨⟨max a b, lt_max_of_lt_left a.property.1, max_lt a.property.2 b.property.2⟩,
           union_subset_union_right _ (image_mono (S_mono (le_max_left _ _))),
           union_subset_union_right _ (image_mono (S_mono (le_max_right _ _)))⟩)
   set C := K ∪ P '' {z | 0 < z.im ∧ z.im ≤ t}

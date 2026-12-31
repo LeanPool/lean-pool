@@ -97,7 +97,9 @@ theorem divisor_pos (hb : ∀ a ∈ q, 2 ≤ a) : 0 < divisor q := by
 
 private theorem data_type (σ : Perm (Fin l)) (h : ∀ x, σ x ≠ x) :
     σ.cycleType.sort.sum = l ∧ ∀ a ∈ σ.cycleType.sort, 2 ≤ a := by
-  have hs : σ.support = univ := by ext x; simp [Perm.mem_support, h]
+  have hs : σ.supportFinset = univ := by
+    ext x
+    exact ⟨fun _ => mem_univ x, fun _ => Perm.mem_supportFinset_iff.mpr (h x)⟩
   constructor
   · rw [← Multiset.sum_coe, Multiset.sort_eq, Perm.sum_cycleType, hs, card_univ, Fintype.card_fin]
   · intro a ha

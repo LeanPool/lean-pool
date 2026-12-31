@@ -50,12 +50,12 @@ def PairBad {d : ℕ} (β : ℝ) (T h : ℝ) (n : ℕ) (p : PairSp d) : Prop :=
 
 theorem exists_pairBad_set {d : ℕ} (β : ℝ) [Fact (0 < β)] (T h : ℝ) (n : ℕ) :
     ∃ B : Set (PairSp d), MeasurableSet B ∧ ∀ p, PairRC p → (p ∈ B ↔ PairBad β T h n p) := by
-  have hm : MeasurableSet {s : {p : PairSp d // PairRC p} | PairBad β T h n s.1} :=
-    measurableSet_not_winOK (β := β) (Ω := {p : PairSp d // PairRC p}) (fun s => s.1.1)
-      (fun s => s.1.2)
-      (fun t => (measurable_pi_apply t).comp (measurable_fst.comp measurable_subtype_coe))
-      (fun t => (measurable_pi_apply t).comp (measurable_snd.comp measurable_subtype_coe))
-      (fun s u => s.2.1 u) (fun s u => s.2.2 u) T h n
+  have hm : MeasurableSet {s : {p : PairSp d // PairRC p} | PairBad β T h n s.val} :=
+    measurableSet_not_winOK (β := β) (Ω := {p : PairSp d // PairRC p}) (fun s => s.val.1)
+      (fun s => s.val.2)
+      (fun t => (measurable_pi_apply t).comp (measurable_fst.comp measurable_subtypeVal))
+      (fun t => (measurable_pi_apply t).comp (measurable_snd.comp measurable_subtypeVal))
+      (fun s u => s.property.1 u) (fun s u => s.property.2 u) T h n
   obtain ⟨B, hB, hEq⟩ := (MeasurableSpace.measurableSet_comap).1 hm
   refine ⟨B, hB, fun p hp => ?_⟩
   have := Set.ext_iff.1 hEq ⟨p, hp⟩
@@ -66,17 +66,18 @@ noncomputable def stepPair (β : ℝ) {d : ℕ} (x : ℝ≥0 → Fin d → ℤ) 
   (stepReg β x, fun t => (stepAlpha β x t : ℝ))
 
 theorem measurable_stepPair {d : ℕ} (β : ℝ) [Fact (0 < β)] :
-    Measurable fun x : {x : ℝ≥0 → Fin d → ℤ // IsRegPath x} => stepPair β x.1 := by
+    Measurable fun x : {x : ℝ≥0 → Fin d → ℤ // IsRegPath x} => stepPair β x.val := by
   have hb : 0 < β.toNNReal := toNNReal_pos'
-  have hX : Measurable fun x : {x : ℝ≥0 → Fin d → ℤ // IsRegPath x} => mkCPath x.1 x.2 := by
+  have hX : Measurable fun x : {x : ℝ≥0 → Fin d → ℤ // IsRegPath x} =>
+      mkCPath x.val x.property := by
     unfold mkCPath
     rw [CPath.measurable_iff]
-    exact ⟨measurable_const, fun s => (measurable_pi_apply s).comp measurable_subtype_coe⟩
+    exact ⟨measurable_const, fun s => (measurable_pi_apply s).comp measurable_subtypeVal⟩
   refine Measurable.prodMk ?_ ?_
   · exact measurable_pi_iff.2 fun t => measurable_drivenRegenFrom_subtype hb t
   · exact measurable_pi_iff.2 fun t =>
       (measurable_drivenRegenAlpha_at hb (X := fun x : {x : ℝ≥0 → Fin d → ℤ // IsRegPath x} =>
-        mkCPath x.1 x.2) hX t).coe_nnreal_real
+        mkCPath x.val x.property) hX t).coe_nnreal_real
 
 /-- Laws of regular-path valued maps push forward through a map measurable on regular paths. -/
 theorem map_comp_of_regular' {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω']
@@ -84,7 +85,7 @@ theorem map_comp_of_regular' {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSp
     (hY : Measurable Y) (hZ : Measurable Z) (hYr : ∀ ω, IsRegPath (Y ω))
     (hZr : ∀ ω, IsRegPath (Z ω)) (hlaw : P.map Y = P'.map Z) {γ : Type*} [MeasurableSpace γ]
     (F : (ℝ≥0 → Fin d → ℤ) → γ) (hF : Measurable fun x : {x : ℝ≥0 → Fin d → ℤ // IsRegPath x} =>
-      F x.1) : P.map (fun ω => F (Y ω)) = P'.map (fun ω => F (Z ω)) := by
+      F x.val) : P.map (fun ω => F (Y ω)) = P'.map (fun ω => F (Z ω)) := by
   have hYs : Measurable fun ω => (⟨Y ω, hYr ω⟩ : {x : ℝ≥0 → Fin d → ℤ // IsRegPath x}) :=
     hY.subtype_mk
   have hZs : Measurable fun ω => (⟨Z ω, hZr ω⟩ : {x : ℝ≥0 → Fin d → ℤ // IsRegPath x}) :=

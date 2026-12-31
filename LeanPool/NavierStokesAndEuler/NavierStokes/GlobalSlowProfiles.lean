@@ -80,15 +80,15 @@ noncomputable def regularAlgebra (S : Set ℝ) : Subalgebra ℝ Field where
   algebraMap_mem' := Regular.const S
 
 /-- Even profile: an abbreviation for `↥(regularAlgebra S) instance {S : Set ℝ} : CoeFun
-(EvenProfile S) (fun _ => Field) := ⟨fun f => f.1⟩`. -/
+(EvenProfile S) (fun _ => Field) := ⟨fun f => f.val⟩`. -/
 abbrev EvenProfile (S : Set ℝ) := ↥(regularAlgebra S)
 
-instance {S : Set ℝ} : CoeFun (EvenProfile S) (fun _ => Field) := ⟨fun f => f.1⟩
+instance {S : Set ℝ} : CoeFun (EvenProfile S) (fun _ => Field) := ⟨fun f => f.val⟩
 
-theorem EvenProfile.smooth {S : Set ℝ} (f : EvenProfile S) : Smooth S f := f.2.smooth
+theorem EvenProfile.smooth {S : Set ℝ} (f : EvenProfile S) : Smooth S f := f.property.smooth
 
 theorem EvenProfile.even {S : Set ℝ} (f : EvenProfile S) {eta : ℝ} (heta : eta ∈ S)
-    (R : ℝ) : f (-R, eta) = f (R, eta) := f.2.even eta heta R
+    (R : ℝ) : f (-R, eta) = f (R, eta) := f.property.even eta heta R
 
 theorem slice_smooth {S : Set ℝ} {f : Field} (hf : Smooth S f)
     {eta : ℝ} (heta : eta ∈ S) : ContDiff ℝ ∞ (fun R => f (R, eta)) := by

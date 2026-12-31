@@ -90,7 +90,7 @@ private theorem exists_continuous_supported_in_disjoint [CompletelyRegularSpace 
     intro n
     obtain ⟨f, hf, hfx, hfU⟩ := CompletelyRegularSpace.completely_regular_isOpen
       (x n) (U n) (hUo n) (hxU n)
-    refine ⟨⟨fun y ↦ 1 - (f y : ℝ), continuous_const.sub (continuous_subtype_val.comp hf)⟩,
+    refine ⟨⟨fun y ↦ 1 - (f y : ℝ), continuous_const.sub (continuous_subtypeVal.comp hf)⟩,
       fun y ↦ ⟨sub_nonneg.2 (f y).property.2, sub_le_self 1 (f y).property.1⟩, ?_, ?_⟩
     · change 1 - (f (x n) : ℝ) = 1
       rw [hfx]; simp
@@ -630,7 +630,7 @@ theorem not_countablyTight_ultrafilter_nat : ¬ CountablyTightSpace (Ultrafilter
               choose idx hidx using hchoose
               let G : Finset (Set.Iio α) := Finset.univ.image idx
               have hGne : G.Nonempty := by
-                obtain ⟨s, hs⟩ := (Finset.nonempty_iff_ne_empty.symm).1 hFe
+                obtain ⟨s, hs⟩ := (Finset.ne_empty_iff_nonempty).1 hFe
                 exact ⟨idx ⟨s, hs⟩, Finset.mem_image.2 ⟨⟨s, hs⟩, Finset.mem_univ _, rfl⟩⟩
               let m := G.max' hGne
               have hm_inf : (tower m.val).Infinite := (ih m.val m.property).1
@@ -839,7 +839,7 @@ private theorem cantorCube_ccc (ι : Type u) :
       intro C hC hdisj
       by_cases hCe : C = ∅
       · rw [hCe]; exact countable_empty
-      · obtain ⟨F₀, hF₀C⟩ := Set.nonempty_iff_ne_empty.2 hCe
+      · obtain ⟨F₀, hF₀C⟩ := Set.ne_empty_iff_nonempty.1 hCe
         -- Every `F ∈ C` other than `F₀` must share some coordinate `i ∈ F₀.image Prod.fst`!
         let supp₀ : Finset ι := F₀.image Prod.fst
         have hcover : C ⊆ {F₀} ∪ ⋃ i ∈ supp₀, ⋃ b : Bool, {F ∈ C | (i, b) ∈ F} := by
@@ -1150,7 +1150,7 @@ theorem dyadic_weightAtMostContinuum_separable [hd : DyadicSpace X]
           · exact ⟨1, one_pos, fun y hy ↦
               False.elim (by rw [he] at hy; exact Finset.notMem_empty y hy)⟩
           · let d : Finset ℝ := others.image fun y : unitInterval ↦ |(y.val : ℝ) - (x.val : ℝ)|
-            have hne_o : others.Nonempty := (Finset.nonempty_iff_ne_empty.symm).1 he
+            have hne_o : others.Nonempty := (Finset.ne_empty_iff_nonempty).1 he
             have hdne : d.Nonempty := hne_o.image _
             refine ⟨d.min' hdne, ?_,
               fun y hy ↦ Finset.min'_le d _ (Finset.mem_image.2 ⟨y, hy, rfl⟩)⟩

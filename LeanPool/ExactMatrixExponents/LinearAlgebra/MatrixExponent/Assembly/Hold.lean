@@ -545,8 +545,9 @@ private theorem ranked {n : ℕ} (z : B h → Fin n) (i : B h) :
   let f (x : S) : Fin (Fintype.card S) := ⟨Control.rank z x.val, by
     rw [show Fintype.card S = Control.histogram z (z i) none by
       unfold S; rw [Fintype.card_subtype, Control.histogram_none]]
-    exact (Control.rank_lt z x.val).trans_eq (congrArg (fun w => Control.histogram z w none) x.2)⟩
-  have hf : StrictMono f := fun u v h => Control.rank_mono z (u.2.trans v.2.symm) h
+    exact (Control.rank_lt z x.val).trans_eq (congrArg (fun w => Control.histogram z w none)
+        x.property)⟩
+  have hf : StrictMono f := fun u v h => Control.rank_mono z (u.property.trans v.property.symm) h
   let e := Fintype.orderIsoFinOfCardEq S rfl
   have he := congrFun (hf.comp e.strictMono).eq_id (e.symm ⟨i, rfl⟩)
   simp only [Function.comp_apply, OrderIso.apply_symm_apply, id_eq] at he

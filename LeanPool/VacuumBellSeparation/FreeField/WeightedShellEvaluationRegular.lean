@@ -36,7 +36,7 @@ theorem normalizedTarget_weightedSource_evaluation
         (T : ℝ) (_ : 0 < T) (U : Set (EuclideanSpace ℝ (Fin 3))),
         U ⊆ Metric.ball 0 T → ∀ u v : SourceTestSpace hm U,
           ∀ z : ComplexSpacetime, (t, z) ∈ normalizedTarget →
-            E ^ 2 * ‖scaledComplexTestWave E u.1 v.1 z‖ ^ 2 ≤
+            E ^ 2 * ‖scaledComplexTestWave E u.val v.val z‖ ^ 2 ≤
               C * Real.exp (2 * (2048 / Real.sin (2 * Real.pi * c)) * T * E) *
                 ‖sourceModularWeight hm U c
                   (Gaussian.HilbertComplexification.ofReal (u : SourceHilbert hm U) +
@@ -67,11 +67,11 @@ theorem normalizedTarget_weightedSource_evaluation
     (continuous_contourMixtureFamily_apply D) hgeo hT hU u v hc hc2.le
   have hscale := averaged_scaledComplexTestContour_lintegral t hE
     (contourMixtureProbability D) (contourMixtureFamily D) (ℓ * T)
-    (2 * Real.pi * c) u.1 v.1
-  have hsub' := hsub t z hz (scaledComplexTestWave E u.1 v.1)
-    (differentiable_scaledComplexTestWave E u.1 v.1)
+    (2 * Real.pi * c) u.val v.val
+  have hsub' := hsub t z hz (scaledComplexTestWave E u.val v.val)
+    (differentiable_scaledComplexTestWave E u.val v.val)
   have hcut := contourMixture_cutoff_lintegral_le_damped hs hE.le
-    (mul_pos hℓ hT).le D u.1 v.1 (t := t)
+    (mul_pos hℓ hT).le D u.val v.val (t := t)
   have hexp : 2 * (ℓ * T) * E * (32 / Real.sin (2 * Real.pi * c)) *
       Real.sin (2 * Real.pi * c) =
         2 * (2048 / Real.sin (2 * Real.pi * c)) * T * E := by
@@ -82,7 +82,7 @@ theorem normalizedTarget_weightedSource_evaluation
   have hb := hsub'.trans (_root_.mul_le_mul_right hcut C)
   have hb' := _root_.mul_le_mul_right hb (ENNReal.ofReal (E ^ 2))
   have hfinal : ENNReal.ofReal (E ^ 2) *
-      ENNReal.ofReal (‖scaledComplexTestWave E u.1 v.1 z‖ ^ 2) ≤
+      ENNReal.ofReal (‖scaledComplexTestWave E u.val v.val z‖ ^ 2) ≤
       C * ENNReal.ofReal (Real.exp (2 * (2048 / Real.sin (2 * Real.pi * c)) * T * E)) *
         ENNReal.ofReal (‖sourceModularWeight hm U c
           (Gaussian.HilbertComplexification.ofReal (u : SourceHilbert hm U) +
@@ -93,7 +93,7 @@ theorem normalizedTarget_weightedSource_evaluation
           (2 * (2048 / Real.sin (2 * Real.pi * c)) * T * E))) *
           (ENNReal.ofReal (E ^ 2) * ∫⁻ a, ∫⁻ p,
             ENNReal.ofReal (scaledComplexTestContourIntegrand t E (ℓ * T)
-              (2 * Real.pi * c) (contourMixtureFamily D a) u.1 v.1 p)
+              (2 * Real.pi * c) (contourMixtureFamily D a) u.val v.val p)
               ∂oneParticleMeasure t ∂contourMixtureProbability D) := by
         simpa only [mul_assoc, mul_comm, mul_left_comm] using hb'
       _ ≤ _ := _root_.mul_le_mul_right (hscale.trans_le hsource) _

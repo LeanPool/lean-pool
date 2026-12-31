@@ -169,10 +169,10 @@ theorem pointwise_smul_top : g • (⊤ : ValuationSubring F) = ⊤ := by
 /-- The valuation-ring equivalence induced by a semilinear automorphism. -/
 def smulValuationSubringEquiv (A : ValuationSubring F) :
     A ≃+* (g • A : ValuationSubring F) where
-  toFun x := ⟨g • (x : F), ValuationSubring.smul_mem_pointwise_smul g (x : F) A x.2⟩
+  toFun x := ⟨g • (x : F), ValuationSubring.smul_mem_pointwise_smul g (x : F) A x.property⟩
   invFun y := ⟨g⁻¹ • (y : F),
     (ValuationSubring.mem_pointwise_smul_iff_inv_smul_mem (g := g) (S := A)
-      (x := (y : F))).mp y.2⟩
+      (x := (y : F))).mp y.property⟩
   left_inv x := by ext; simp
   right_inv y := by ext; simp
   map_mul' x y := by ext; simp
@@ -314,7 +314,7 @@ def degZeroSMulHom (g : SemilinearAut K F) :
     Divisor.degZero (K := K) (F := F) →+ Divisor.degZero (K := K) (F := F) :=
   ((DistribSMul.toAddMonoidHom (Divisor K F) g).domRestrict
     (Divisor.degZero (K := K) (F := F))).codRestrict _
-    (fun D => smul_mem_degZero g D.2)
+    (fun D => smul_mem_degZero g D.property)
 
 @[simp]
 theorem coe_degZeroSMulHom (g : SemilinearAut K F) (D : Divisor.degZero (K := K) (F := F)) :

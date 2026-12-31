@@ -42,11 +42,11 @@ def nnrealUnitInterval (n : ℕ) : Set ℝ≥0 := Set.Icc n (n + 1)
 
 /-- Local coordinate in `[0,1]` on the `n`th closed unit interval. -/
 def nnrealUnitCoordinate (n : ℕ) (x : nnrealUnitInterval n) : Set.Icc (0 : ℝ) 1 :=
-  ⟨(x.1 : ℝ) - n, by
+  ⟨(x.val : ℝ) - n, by
     constructor
-    · exact sub_nonneg.mpr (by exact_mod_cast x.2.1)
+    · exact sub_nonneg.mpr (by exact_mod_cast x.property.1)
     · rw [sub_le_iff_le_add]
-      simpa only [Nat.cast_add, Nat.cast_one, add_comm] using! x.2.2⟩
+      simpa only [Nat.cast_add, Nat.cast_one, add_comm] using! x.property.2⟩
 
 /-- The canonical shifted unit path, expressed on the corresponding closed interval of `ℝ≥0`. -/
 def globalDyadicFloorPiece (X : NNRat → Ω → E) (ω : Ω) (n : ℕ) :
@@ -56,7 +56,7 @@ def globalDyadicFloorPiece (X : NNRat → Ω → E) (ω : Ω) (n : ℕ) :
 omit [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E] in
 theorem continuous_nnrealUnitCoordinate (n : ℕ) : Continuous (nnrealUnitCoordinate n) := by
   apply continuous_induced_rng.2
-  exact (NNReal.continuous_coe.comp continuous_subtype_val).sub continuous_const
+  exact (NNReal.continuous_coe.comp continuous_subtypeVal).sub continuous_const
 
 omit [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E] in
 /-- Canonical pieces agree wherever two closed unit intervals overlap. -/
@@ -99,7 +99,7 @@ theorem iUnion_nnrealUnitInterval : ⋃ n : ℕ, nnrealUnitInterval n = Set.univ
   let n := ⌊(x : ℝ)⌋₊
   refine ⟨n, ?_⟩
   constructor
-  · exact_mod_cast Nat.floor_le x.2
+  · exact_mod_cast Nat.floor_le x.val_nonneg
   · exact_mod_cast (Nat.lt_floor_add_one (x : ℝ)).le
 
 omit [CompleteSpace E] [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E] in
@@ -203,7 +203,7 @@ theorem IsKolmogorovProcess.ae_eq_continuousGlobalDyadicFloorLimit_nat_add
       continuousGlobalDyadicFloorLimit X ω (↑((n : NNRat) + t) : ℝ≥0) := by
   let x : ℝ≥0 := ↑((n : NNRat) + t)
   have hx : x ∈ nnrealUnitInterval n := by
-    have hl : (n : NNRat) ≤ (n : NNRat) + t := le_add_of_nonneg_right t.2
+    have hl : (n : NNRat) ≤ (n : NNRat) + t := le_add_of_nonneg_right t.val_nonneg
     have hu : (n : NNRat) + t ≤ (n : NNRat) + 1 := by
       simpa only [add_comm] using add_le_add_left ht (n : NNRat)
     constructor

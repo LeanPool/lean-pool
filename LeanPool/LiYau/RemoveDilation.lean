@@ -24,6 +24,21 @@ namespace LiYau
 variable {α : Type*} [MetricSpace α] [MeasurableSpace α] [OpensMeasurableSpace α]
   [SecondCountableTopology α] {μ : Measure α} [SFinite μ]
 
+/-- Sum the geometric radii used by the dilation chain. -/
+private theorem tsum_geometric_radii {r ε : ℝ} (hr : 0 ≤ r) (hε : 0 < ε) (hεle : ε ≤ 1) :
+    (∑' j : ℕ, ENNReal.ofReal (r * (1 - ε) ^ j)) = ENNReal.ofReal (r / ε) := by
+  calc
+    (∑' j : ℕ, ENNReal.ofReal (r * (1 - ε) ^ j)) =
+        ∑' j : ℕ, ENNReal.ofReal r * ENNReal.ofReal (1 - ε) ^ j := by
+      congr 1
+      funext j
+      rw [ENNReal.ofReal_mul hr, ENNReal.ofReal_pow (sub_nonneg.mpr hεle)]
+    _ = ENNReal.ofReal r * (1 - ENNReal.ofReal (1 - ε))⁻¹ := by
+      rw [ENNReal.tsum_mul_left, ENNReal.tsum_geometric]
+    _ = ENNReal.ofReal (r / ε) := by
+      rw [← ENNReal.ofReal_one, ← ENNReal.ofReal_sub 1 (sub_nonneg.mpr hεle),
+        sub_sub_cancel, ENNReal.ofReal_div_of_pos hε, div_eq_mul_inv]
+
 /-- **Lemma remove-dilation** (abstract form). Let `B = B(o,r)`, `0 < ε`, `1 ≤ λ`,
 `4 λ ε ≤ 1`. Assume
 * `hgeo`: geodesic steps;
@@ -204,14 +219,7 @@ theorem remove_dilation
         (by linarith [hρle (j + 1)]) hxz)
       (fun x => hpos x _ (by linarith [hρpos (j + 1)])) (fun x => hfin x _)
   have hSv : S = ENNReal.ofReal (r / ε) := by
-    calc S = ∑' j, ENNReal.ofReal r * ENNReal.ofReal (1 - ε) ^ j := by
-          rw [hS]; congr 1; funext j
-          rw [hc, hρdef, ENNReal.ofReal_mul hr.le, ENNReal.ofReal_pow (by linarith)]
-      _ = ENNReal.ofReal r * (1 - ENNReal.ofReal (1 - ε))⁻¹ := by
-          rw [ENNReal.tsum_mul_left, ENNReal.tsum_geometric]
-      _ = ENNReal.ofReal (r / ε) := by
-          rw [← ENNReal.ofReal_one, ← ENNReal.ofReal_sub 1 (by linarith : (0 : ℝ) ≤ 1 - ε),
-            sub_sub_cancel, ENNReal.ofReal_div_of_pos hε, div_eq_mul_inv]
+    simpa only [hS, hc, hρdef] using tsum_geometric_radii hr.le hε (by linarith)
   set I := ∫⁻ z in ball o r, g z ^ p ∂μ with hI
   have hB : ∫⁻ x in ball o r, ENNReal.ofReal |f x - a0| ^ p ∂μ ≤ S ^ p * K * D * I := by
     calc ∫⁻ x in ball o r, ENNReal.ofReal |f x - a0| ^ p ∂μ

@@ -483,30 +483,22 @@ theorem blockSize_variance_replacement_pathwise [NeZero d]
     (hposp : 0 < epsp) (hepsp1 : epsp ≤ 1)
     (htrp : (d : ℝ) * (schurHattedContrast Sp SStarp - 1) ≤ epsp)
     (hposj' : 0 < epsj)
-    (hdropSmall : 4 * (d : ℝ) *
-      (adaptedHattedContrast P q j - adaptedHattedContrast P q p) ≤ 1)
+    (hdropSmall : 4 * (d : ℝ) * (adaptedHattedContrast P q j - adaptedHattedContrast P q p) ≤ 1)
     {Z : Finset (Fin d → ℤ)}
-    (hZ : (↑Z : Set (Fin d → ℤ)) =
-      {w : Fin d → ℤ | adaptedCellCenter q j w ∈ adaptedCell q p})
+    (hZ : (↑Z : Set (Fin d → ℤ)) = {w : Fin d → ℤ | adaptedCellCenter q j w ∈ adaptedCell q p})
     (hZne : Z.Nonempty)
     (a : CoeffSpace d) :
-    blockSize
-        (blockSub (coarseBlock (adaptedCell q p) a) (adaptedMean P q p))
+    blockSize (blockSub (coarseBlock (adaptedCell q p) a) (adaptedMean P q p))
         (adaptedMean P q p) ≤
-      (2 + 4 * (1 + 4 * (d : ℝ) *
-          (adaptedHattedContrast P q j - adaptedHattedContrast P q p)) ^
+      (2 + 4 * (1 + 4 * (d : ℝ) * (adaptedHattedContrast P q j - adaptedHattedContrast P q p)) ^
             2) *
-        blockSize
-          (blockSub (ofFullBlockMat ((Z.card : ℝ)⁻¹ •
-            ∑ w ∈ Z,
+        blockSize (blockSub (ofFullBlockMat ((Z.card : ℝ)⁻¹ • ∑ w ∈ Z,
               toFullBlockMat (coarseBlock (adaptedCellAt q j w) a)))
             (adaptedMean P q j))
           (adaptedMean P q p) +
-      4 * (1 + 4 * (d : ℝ) *
-          (adaptedHattedContrast P q j - adaptedHattedContrast P q p)) ^
+      4 * (1 + 4 * (d : ℝ) * (adaptedHattedContrast P q j - adaptedHattedContrast P q p)) ^
             2 * (36 * epsj) +
-      4 * (d : ℝ) *
-        (adaptedHattedContrast P q j - adaptedHattedContrast P q p) := by
+      4 * (d : ℝ) * (adaptedHattedContrast P q j - adaptedHattedContrast P q p) := by
   classical
   have hqpd : q.PosDef := Recurrence.posDef_of_isRoundedGrid hq
   set h0 : Mat d := Response.responseSkew Kj with hh0def
@@ -516,25 +508,21 @@ theorem blockSize_variance_replacement_pathwise [NeZero d]
   have hintj' : HasIntegrableCoarseBlock P
       ((Response.adaptedDomain hqpd j : Domain d) : Set (Vec d)) := by
     simpa only [Response.adaptedDomain_carrier] using! hintj
-  have hEj' : toFullBlockMat
-      (annealedBlock P
+  have hEj' : toFullBlockMat (annealedBlock P
         ((Response.adaptedDomain hqpd j : Domain d) : Set (Vec d))) =
       schurBlock Sj SStarj Kj := by
     simpa only [adaptedMean, Response.adaptedDomain_carrier] using hformj
   obtain ⟨horderj, hgapMj, hskewMj, _htrGj, _htrSj⟩ :=
-    centering_smallness_supply (Response.adaptedDomain hqpd j) hintj' hSj
-      hStarj hEj' hposj' htrj
+    centering_smallness_supply (Response.adaptedDomain hqpd j) hintj' hSj hStarj hEj' hposj' htrj
   have hintp' : HasIntegrableCoarseBlock P
       ((Response.adaptedDomain hqpd p : Domain d) : Set (Vec d)) := by
     simpa only [Response.adaptedDomain_carrier] using! hintp
-  have hEp' : toFullBlockMat
-      (annealedBlock P
+  have hEp' : toFullBlockMat (annealedBlock P
         ((Response.adaptedDomain hqpd p : Domain d) : Set (Vec d))) =
       schurBlock Sp SStarp Kp := by
     simpa only [adaptedMean, Response.adaptedDomain_carrier] using hformp
   obtain ⟨horderp, hgapMp, hskewMp, _htrGp, _htrSp⟩ :=
-    centering_smallness_supply (Response.adaptedDomain hqpd p) hintp' hSp
-      hStarp hEp' hposp htrp
+    centering_smallness_supply (Response.adaptedDomain hqpd p) hintp' hSp hStarp hEp' hposp htrp
   -- the hatted means and their Schur forms
   have hE2j : toFullBlockMat (Response.skewBlockCongr h0 (adaptedMean P q j)) =
       schurBlock Sj SStarj (Response.responseSymmetric Kj) := by
@@ -545,27 +533,21 @@ theorem blockSize_variance_replacement_pathwise [NeZero d]
       schurBlock Sp SStarp (Kp - h0) :=
     toFullBlockMat_skewBlockCongr_of_schurBlock h0 hformp
   -- posdefs of the hatted means
-  have hGjblock : Book.Ch02.BlockPosDef
-      (Response.skewBlockCongr h0 (adaptedMean P q j)) :=
+  have hGjblock : Book.Ch02.BlockPosDef (Response.skewBlockCongr h0 (adaptedMean P q j)) :=
     Response.blockPosDef_skewBlockCongr (g := h0)
       (Recurrence.blockPosDef_adaptedMean hqpd j hintj)
-  have hGjsym : IsSymmetricBlockMat
-      (Response.skewBlockCongr h0 (adaptedMean P q j)) :=
+  have hGjsym : IsSymmetricBlockMat (Response.skewBlockCongr h0 (adaptedMean P q j)) :=
     Response.isSymmetricBlockMat_skewBlockCongr (g := h0)
       (Recurrence.isSymmetricBlockMat_adaptedMean P q j)
-  have hGpblock : Book.Ch02.BlockPosDef
-      (Response.skewBlockCongr h0 (adaptedMean P q p)) :=
+  have hGpblock : Book.Ch02.BlockPosDef (Response.skewBlockCongr h0 (adaptedMean P q p)) :=
     Response.blockPosDef_skewBlockCongr (g := h0)
       (Recurrence.blockPosDef_adaptedMean hqpd p hintp)
-  have hGpsym : IsSymmetricBlockMat
-      (Response.skewBlockCongr h0 (adaptedMean P q p)) :=
+  have hGpsym : IsSymmetricBlockMat (Response.skewBlockCongr h0 (adaptedMean P q p)) :=
     Response.isSymmetricBlockMat_skewBlockCongr (g := h0)
       (Recurrence.isSymmetricBlockMat_adaptedMean P q p)
-  have hGj : (toFullBlockMat
-      (Response.skewBlockCongr h0 (adaptedMean P q j))).PosDef :=
+  have hGj : (toFullBlockMat (Response.skewBlockCongr h0 (adaptedMean P q j))).PosDef :=
     posDef_toFullBlockMat hGjsym hGjblock
-  have hGp : (toFullBlockMat
-      (Response.skewBlockCongr h0 (adaptedMean P q p))).PosDef :=
+  have hGp : (toFullBlockMat (Response.skewBlockCongr h0 (adaptedMean P q p))).PosDef :=
     posDef_toFullBlockMat hGpsym hGpblock
   -- the hatted parent and children
   have hApblock : Book.Ch02.BlockPosDef
@@ -574,18 +556,15 @@ theorem blockSize_variance_replacement_pathwise [NeZero d]
       (Recurrence.blockPosDef_coarseBlock_adaptedCell hqpd p a)
   have hApsym : IsSymmetricBlockMat
       (Response.skewBlockCongr h0 (coarseBlock (adaptedCell q p) a)) :=
-    Response.isSymmetricBlockMat_skewBlockCongr (g := h0)
-      (isSymmetricBlockMat_coarseBlock _ a)
+    Response.isSymmetricBlockMat_skewBlockCongr (g := h0) (isSymmetricBlockMat_coarseBlock _ a)
   have hAp : (toFullBlockMat
       (Response.skewBlockCongr h0 (coarseBlock (adaptedCell q p) a))).PosDef :=
     posDef_toFullBlockMat hApsym hApblock
   set A : (Fin d → ℤ) → FullBlockMat d := fun w =>
-    toFullBlockMat (Response.skewBlockCongr h0
-      (coarseBlock (adaptedCellAt q j w) a)) with hAdef
+    toFullBlockMat (Response.skewBlockCongr h0 (coarseBlock (adaptedCellAt q j w) a)) with hAdef
   have hA : ∀ w ∈ Z, (A w).PosDef := by
     intro w _hw
-    exact posDef_toFullBlockMat
-      (Response.isSymmetricBlockMat_skewBlockCongr (g := h0)
+    exact posDef_toFullBlockMat (Response.isSymmetricBlockMat_skewBlockCongr (g := h0)
         (Recurrence.isSymmetricBlockMat_coarseBlock_adaptedCellAt q j w a))
       (Response.blockPosDef_skewBlockCongr (g := h0)
         (Recurrence.blockPosDef_coarseBlock_adaptedCellAt hqpd j w a))
@@ -622,9 +601,7 @@ theorem blockSize_variance_replacement_pathwise [NeZero d]
     nlinarith only [hdropSmall, hd0, hdropnn]
   have hdilplain := adaptedMean_le_hattedContrast_dilation hstat hq hlj
     hjp hintj hintp hdrop1
-  have hdil : toFullBlockMat
-      (Response.skewBlockCongr h0 (adaptedMean P q j)) ≤
-      (1 + 4 * (d : ℝ) *
+  have hdil : toFullBlockMat (Response.skewBlockCongr h0 (adaptedMean P q j)) ≤ (1 + 4 * (d : ℝ) *
         (adaptedHattedContrast P q j - adaptedHattedContrast P q p)) •
         toFullBlockMat (Response.skewBlockCongr h0 (adaptedMean P q p)) := by
     have hconj := conj_mono'' hdilplain Sh

@@ -63,7 +63,7 @@ end
 
 /-- The space of automorphic functions of rapid decay for V that are right invariant under the
 principal level K(a). -/
-noncomputable def rapidOfLevel := V'.rapidFunctions.1 ⊓ Representation.invariants
+noncomputable def rapidOfLevel := V'.rapidFunctions.toSubmodule ⊓ Representation.invariants
   ((finRightRep ..).comp (principalLevel n a').subtype)
 
 /-- Known result: Harmonic highest vectors for (U(p,q), U(n)) give holomorphic vectors. -/
@@ -77,7 +77,7 @@ lemma prod_mem_holomorphicData (ho : IsPosFirstOrder s o) {P l' ν : _ → _} {l
   obtain ⟨⟨⟩, ⟨⟩⟩ := units_eq_one_or (s a), units_eq_one_or (s b) <;> simp_all [↓k, IsPosFirstOrder,
     lt_asymm, swap_oscRows_E, pairSign, raiseOp, lowerOp, IsHarmonic, IsJointHighest]; aesop)
   (fun _ ↦ oscillatorPair_detTwist.column_rep.derives.isCoeffMap 1) (ℓ.compContinuousMultilinearMap
-  _) fun _ _ ↦ oscillatorPair_detTwist (γ := 0).column_rep.unitary_rep.1 _)⟩
+  _) fun _ _ ↦ oscillatorPair_detTwist (γ := 0).column_rep.unitary_rep.continuous _)⟩
 
 /-- Let the linear map f to the Fock space intertwine the conjugate of the representation of
 weight (κ, e′) of the definite second group with its Weil action. If f of the highest vector
@@ -100,7 +100,7 @@ open Matrix.Norms.L2Operator in
 /-- For an element u of the archimedean group, the maximum over infinite places of the operator
 norm of the matrix of u at that place. -/
 noncomputable abbrev maxOpNorm {E n : Type} [Field E] [NumberField E] [Fintype n] {s : n → ℤˣ}
-    (u : GInf E s) := ‖(u · |>.1.1)‖
+    (u : GInf E s) := ‖(u · |>.val.val)‖
 
 lemma star_mem_rapidOfLevel (h : F ∈ rapidOfLevel V a) :
     star F ∈ rapidOfLevel V a := h.imp (.imp .conj (by simp [IsRapid])) (congr(star $(· ·)))
@@ -112,7 +112,7 @@ lemma mul_sum_mem_rapidOfLevel (h : ∀ i, F * f i ∈ rapidOfLevel V a) :
 lemma integral_mul_sum_const_mul (h : ∀ i, F * f i ∈ rapidOfLevel V a) : ∫ x, F x * ∑ i,
   c i * f i x ∂V.quotMeasure = ∑ i, c i * ∫ x, F x * f i x ∂V.quotMeasure := by
   simpa [mul_sum, mul_left_comm, ← integral_const_mul] using
-              integral_finsetSum _ fun i _ ↦ ((h i).1.2.integrable (h i).1.1.1).const_mul _
+              integral_finsetSum _ fun i _ ↦ ((h i).1.2.integrable (h i).1.1.continuous).const_mul _
 
 section
 
@@ -130,8 +130,8 @@ lemma residueDatum_congr (h : ∀ i p, Valued.v ((y - x) p (w i)) < 1) : residue
     ← fun i p ↦ (add_mem_cancel_left (h i p).le : _ ↔ x p _ ∈ LocInt _)]
   congr! 7; exact residue_eq_iff_valuation_sub_lt_one.2 (h ..)
 
-@[simp] lemma reductionK₀_map_modulusResidue 𝔪 {w} h (k : Kf E n) : (reductionK₀ 𝔪 k).1.map
-  (modulusResidue _ h) = (Kf.reduceAt w k).1 := by ext; apply_rules [modulusResidue_reduction]
+@[simp] lemma reductionK₀_map_modulusResidue 𝔪 {w} h (k : Kf E n) : (reductionK₀ 𝔪 k).val.map
+  (modulusResidue _ h) = (Kf.reduceAt w k).val := by ext; apply_rules [modulusResidue_reduction]
 
 omit [Fintype ι] [Fintype n] [Fintype n'] in
 lemma liftFn_eq_residueDatum (hS : places 𝔪 = Set.range w) f :
@@ -140,9 +140,10 @@ lemma liftFn_eq_residueDatum (hS : places 𝔪 = Set.range w) f :
   @forall_comm ι, Matrix.map, vecToMat, reduceAt, ← residueOrZero_coe, RingHom.codRestrict]; congr
 
 lemma exists_modulus_places_eq (hw : ∀ i j, star (w i) ≠ w j) : ∃ 𝔪, places 𝔪 = Set.range w ∧
-  univ.inf (w · |>.1) ≤ 𝔪.ideal := have h (u : FinPlace E) := u.2.inf_le'.trans
-                                     (u.2.prod_le.symm.trans (prod_places_le_iff (u := w)))
-  ⟨⟨_, mt (isPrime_bot.inf_le'.1 ·.le) (by simp [(w _).3]), by grind⟩, Set.ext h, le_rfl⟩
+  univ.inf (w · |>.asIdeal) ≤ 𝔪.ideal :=
+  have h (u : FinPlace E) := u.isPrime.inf_le'.trans
+    (u.isPrime.prod_le.symm.trans (prod_places_le_iff (u := w)))
+  ⟨⟨_, mt (isPrime_bot.inf_le'.1 ·.le) (by simp [(w _).ne_bot]), by grind⟩, Set.ext h, le_rfl⟩
 
 end
 
@@ -195,9 +196,10 @@ lemma mul_modKernel_mem_rapidOfLevel [Field E] [CMType E] [Fintype n] [Fintype n
   obtain ⟨⟨⟨⟩, q⟩, l⟩ := hF
   refine ⟨⟨⟨by fun_prop [modKernel], by grind [modKernel, pairTheta,
     (pairThetaKer ..).theta_rat_mul, Pi.mul_apply], ⟨_, isOpen_principalLevel (by simpa [*] using
-    𝔪.2)⟩, (congrFun <| ?l ⟨·, ·⟩)⟩, mul_comm F _ ▸ q.mul ((pairThetaKer ..).isModerate ..)⟩, ?l⟩
+    𝔪.ne_bot)⟩, (congrFun <| ?l ⟨·, ·⟩)⟩, mul_comm F _ ▸ q.mul ((pairThetaKer ..).isModerate ..)⟩,
+    ?l⟩
   intro k; simp_all [funext_iff, modKernel_mul_Kf_left (k :=
-    ⟨_, k.2.1⟩), ↓hb.apply_det_eq_charOfTamePart hψ, (𝔪.mem_principalLevel_iff h𝔪 _).1]
+    ⟨_, k.property.1⟩), ↓hb.apply_det_eq_charOfTamePart hψ, (𝔪.mem_principalLevel_iff h𝔪 _).1]
 
 /-- The integer γ + n·[s_c = −1] − s_c ∑_{o(c)<j<n} k(s_c, j): the weight at the basis vector c
 of a staircase with k(η, j) minors of size j and sign η. -/
@@ -213,18 +215,29 @@ lemma staircase_harmonic_highest {r n} [Fintype r] [Fintype n] {s γ γ' ν l l'
   (-l)) (hl' : @Injective n ℤ l') {o} (ho : ∀ c, o c = #{d | s d = s c ∧ s c * l c < s c * l d})
   (k : ℤˣ → ℕ → ℕ) (hk : ∀ η i, Fintype.card {c // s c = η} < i → i < Fintype.card n → k η i = 0)
   (fit : ∀ i j, Fintype.card n < i + j → k 1 i = 0 ∨ k (-1) j = 0) (hw : ∀ a, ν a =
-  (std (R := n) 1 s γ γ').vacuumWeight 1 + ∑ η, η.1 * ∑ j ∈ Ioo (decrPosition (η.1 • l') a)
+  (std (R := n) 1 s γ γ').vacuumWeight 1 + ∑ η, η.val * ∑ j ∈ Ioo (decrPosition (η.val • l') a)
   (Fintype.card n), k η j) : let P := ∏ η, ∏ p : Fin (Fintype.card n), (Matrix.of fun i j : Fin p ↦
-    ∑ a, ∑ c, ite (decrPosition (η.1 • l') a = i ∧ s c = η ∧ o c = ↑j) (.X (a, c)) 0).det ^ k η p
+    ∑ a, ∑ c, ite (decrPosition (η.val • l') a = i ∧ s c = η ∧ o c = ↑j) (.X (a, c)) 0).det ^ k η p
   (std 1 s γ γ').IsJointHighest l' (-l) P ν (staircaseWeight n s o k γ') := by
-  choose u hu q using fun η : ℤˣ ↦ exists_equiv_decrPosition (l := η.1 • l') (by simpa)
+  choose u hu q using fun η : ℤˣ ↦ exists_equiv_decrPosition (l := η.val • l') (by simpa)
   simp_rw [← neg_smul, ← Units.val_neg] at q
   simp only [Injective, Pi.neg_apply, neg_inj] at hl
   choose f h _ using fun η ↦ @exists_equiv_decrPosition {c // s c = η} _ (η * l ·) (by simp; grind)
   have {η c} : f η c = o c := by rw [← h, ho]; apply card_nbij (↑) <;> simp_intro _ <;> grind
   choose ρ κ hρ hκ using fun (t : Σ η p, Fin (k η (@Fin.val (Fintype.card n) p))) (i : Fin t.2.1) ↦
-    (⟨(u t.1).symm ⟨i, by lia⟩, (f t.1).symm ⟨i, by grind [t.2.2.2]⟩, by
-    simp [Subtype.coe_eq_iff]; grind⟩ : ∃ a c, (∀ b, a = b ↔ decrPosition (t.1.1 • l') b = i) ∧
+    (⟨(u t.1).symm ⟨i, by lia⟩, (f t.1).symm ⟨i, by
+      by_contra! large
+      have empty := hk t.1 t.2.1 (by convert large.trans_lt i.isLt) t.2.1.isLt
+      exact (Fin.cast empty t.2.2).elim0⟩, fun b ↦ by
+      rw [hu, Equiv.symm_apply_eq, Fin.ext_iff]
+      exact eq_comm, fun d ↦ by
+      constructor
+      · rintro rfl
+        exact ⟨((f t.1).symm _).property, by rw [← this, Equiv.apply_symm_apply]⟩
+      · rintro ⟨sign, position⟩
+        refine congrArg Subtype.val ((f t.1).symm_apply_eq.2 (Fin.ext ?_) : _ = ⟨d, sign⟩)
+        rw [this]
+        exact position.symm⟩ : ∃ a c, (∀ b, a = b ↔ decrPosition (t.1.val • l') b = i) ∧
     ∀ d, c = d ↔ s d = t.1 ∧ o d = i)
   obtain ⟨h1, h2⟩ := (hρ · · _ |>.1 rfl), (hκ · · _ |>.1 rfl)
   refine (⟨?_, by

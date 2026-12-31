@@ -42,22 +42,22 @@ theorem isClosedDisc_image_injOn {A T : Type*} [TopologicalSpace A] [Nonempty A]
   have hl : LeftInvOn (Function.invFunOn f Δ) f Δ := hi.leftInvOn_invFunOn
   refine hΔ.image hf ?_ hl
   have hcomp : CompactSpace Δ := isCompact_iff_compactSpace.mp hc
-  let g : Δ → f '' Δ := fun x => ⟨f x, x.1, x.2, rfl⟩
+  let g : Δ → f '' Δ := fun x => ⟨f x, x.val, x.property, rfl⟩
   have hg : Continuous g := (continuousOn_iff_continuous_domRestrict.mp hf).subtype_mk _
   have hgb : Function.Bijective g := by
     constructor
     · intro x y h
-      exact Subtype.ext (hi x.2 y.2 (congrArg Subtype.val h))
+      exact Subtype.ext (hi x.property y.property (congrArg Subtype.val h))
     · rintro ⟨_, x, hx, rfl⟩
       exact ⟨⟨x, hx⟩, rfl⟩
   let e : Δ ≃ₜ f '' Δ := hg.homeoOfEquivCompactToT2 (f := Equiv.ofBijective g hgb)
-  have hr : (f '' Δ).domRestrict (Function.invFunOn f Δ) = fun y => (e.symm y).1 := by
+  have hr : (f '' Δ).domRestrict (Function.invFunOn f Δ) = fun y => (e.symm y).val := by
     funext y
     obtain ⟨x, rfl⟩ := e.surjective y
     rw [e.symm_apply_apply]
-    exact hl x.2
+    exact hl x.property
   rw [continuousOn_iff_continuous_domRestrict, hr]
-  exact continuous_subtype_val.comp e.symm.continuous
+  exact continuous_subtypeVal.comp e.symm.continuous
 
 /-- The first coordinate of the wedge. -/
 noncomputable def wedgeT (z : ℂ) : unitInterval := projIcc 0 1 zero_le_one ((z.re + 1) / 2)
@@ -174,18 +174,18 @@ private theorem exists_boundary_arc_strip {Y : Type} [TopologicalSpace Y]
   let P := unitInterval × unitInterval
   let zz : P → ℂ := fun q => (1 + (q.2 : ℝ)) * (b q.1 : ℂ)
   have hzzc : Continuous zz := by
-    have h1 : Continuous fun q : P => ((b q.1 : Circle) : ℂ) := continuous_subtype_val.comp
+    have h1 : Continuous fun q : P => ((b q.1 : Circle) : ℂ) := continuous_subtypeVal.comp
       (hbc.comp continuous_fst)
     have h2 : Continuous fun q : P => (((q.2 : unitInterval) : ℝ) : ℂ)
-      := Complex.continuous_ofReal.comp (continuous_subtype_val.comp continuous_snd)
+      := Complex.continuous_ofReal.comp (continuous_subtypeVal.comp continuous_snd)
     exact (continuous_const.add h2).mul h1
   have hzzn : ∀ q, ‖zz q‖ = 1 + (q.2 : ℝ) := fun q => by
     simp only [zz, norm_mul, Circle.norm_coe, mul_one]
     rw [show (1 + ((q.2 : unitInterval) : ℂ)) = ((1 + (q.2 : ℝ) : ℝ) : ℂ) by push_cast; rfl,
-      Complex.norm_real, Real.norm_of_nonneg (by linarith [q.2.2.1])]
+      Complex.norm_real, Real.norm_of_nonneg (by linarith [q.2.property.1])]
   have hzz2 : ∀ q, zz q ∈ closedBall (0 : ℂ) 2 := fun q => by
     simp only [mem_closedBall, dist_zero_right, hzzn]
-    linarith [q.2.2.2]
+    linarith [q.2.property.2]
   have hzzi : Function.Injective zz := by
     intro q q' h
     have h1 := congrArg norm h
@@ -193,7 +193,7 @@ private theorem exists_boundary_arc_strip {Y : Type} [TopologicalSpace Y]
     have h2 : (q.2 : ℝ) = q'.2 := by linarith
     have h3 : (1 + ((q.2 : ℝ) : ℂ)) ≠ 0 := by
       rw [show (1 + (((q.2 : ℝ)) : ℂ)) = ((1 + (q.2 : ℝ) : ℝ) : ℂ) by push_cast; rfl]
-      exact_mod_cast (by linarith [q.2.2.1] : (1 + (q.2 : ℝ)) ≠ 0)
+      exact_mod_cast (by linarith [q.2.property.1] : (1 + (q.2 : ℝ)) ≠ 0)
     have h4 : (b q.1 : ℂ) = b q'.1 := by
       have h5 : (1 + ((q.2 : ℝ) : ℂ)) * (b q.1 : ℂ) = (1 + ((q.2 : ℝ) : ℂ)) * (b q'.1 : ℂ) := by
         simpa only [zz, h2] using h
@@ -222,7 +222,7 @@ private theorem exists_boundary_arc_strip {Y : Type} [TopologicalSpace Y]
       rw [h1, hpb]
       exact mem_range_self _
     · exact (hun.symm ▸ mem_univ (c (zz q)) : c (zz q) ∈ range ι ∪ Δ).resolve_right (hoff q
-      (lt_of_le_of_ne q.2.2.1 (Ne.symm hq)))
+      (lt_of_le_of_ne q.2.property.1 (Ne.symm hq)))
   choose E hE using fun q => hrange q
   have hEc : Continuous E := by
     rw [hι.isInducing.continuous_iff]
@@ -316,7 +316,7 @@ theorem exists_wedge {Y : Type} [TopologicalSpace Y] (hY : IsSurface Y) {K Z : S
     have h1 := infDist_le_dist_of_mem (x := ((t, 0) : P)) hmem
     have h2 : dist ((t, 0) : P) (t, s) = (s : ℝ) := by
       rw [Prod.dist_eq, dist_self, max_eq_right dist_nonneg, Subtype.dist_eq, Real.dist_eq]
-      simp [abs_of_nonneg s.2.1]
+      simp [abs_of_nonneg s.property.1]
     have h3 : ρ t ≤ infDist ((t, 0) : P) A / 2 := min_le_right _ _
     rw [h2] at h1
     linarith
@@ -389,8 +389,8 @@ theorem exists_wedge {Y : Type} [TopologicalSpace Y] (hY : IsSurface Y) {K Z : S
     (isCompact_closedBall 0 1) hΨc hΨi
   rw [isClosedDisc_closedBall.2] at hDb
   have hlow : ∀ t, ∃ z ∈ sphere (0 : ℂ) 1, Ψ z = a t := fun t => by
-    have ht0 := t.2.1
-    have ht1 := t.2.2
+    have ht0 := t.property.1
+    have ht1 := t.property.2
     have hw : 0 ≤ 1 - (2 * (t : ℝ) - 1) ^ 2 := by nlinarith
     let z : ℂ := ⟨2 * t - 1, -√(1 - (2 * (t : ℝ) - 1) ^ 2)⟩
     have hzn : ‖z‖ = 1 := by
@@ -443,7 +443,7 @@ theorem exists_wedge {Y : Type} [TopologicalSpace Y] (hY : IsSurface Y) {K Z : S
     · exact absurd (Or.inl hy) (hoffA (wedgeT z) (ss z) (by rw [hss z hz]; exact hf1 z hz) h)
   · apply subset_antisymm
     · rintro _ ⟨⟨z, hz, rfl⟩, hy⟩
-      rcases (ss z).2.1.eq_or_lt with h | h
+      rcases (ss z).property.1.eq_or_lt with h | h
       · have h1 : ss z = 0 := Subtype.ext h.symm
         have h2 : Ψ z = a (wedgeT z) := by
           simp only [Ψ, h1]

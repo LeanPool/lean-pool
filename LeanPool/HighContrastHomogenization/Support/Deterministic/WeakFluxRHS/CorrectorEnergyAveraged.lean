@@ -274,9 +274,7 @@ theorem weakFluxRHSDepthWeight_mul_correctorEnergyErrorAverage_le_forceScale
       BddAbove (Set.range fun N : ℕ =>
         cubeBesovPositiveVectorPartialSeminormTwo Q s N g))
     (z : TriadicCube d → Vec d → Vec d)
-    (hz :
-      ∀ R ∈ descendantsAtDepth Q n,
-        ∃ ω : MeanZeroNeumannCorrectorData R a
+    (hz : ∀ R ∈ descendantsAtDepth Q n, ∃ ω : MeanZeroNeumannCorrectorData R a
             (fun x => g x - cubeAverageVec R g),
           z R = (fun x => ω.toH1MeanZero.toH1Function.grad x)) :
     coarsePoincareRHSDepthWeight s n *
@@ -326,38 +324,27 @@ theorem weakFluxRHSDepthWeight_mul_correctorEnergyErrorAverage_le_forceScale
   have hC_nonneg : 0 ≤ C := by
     dsimp [C]
     positivity
-  have hlocalBdd :
-      ∀ R ∈ descendantsAtDepth Q n,
-        BddAbove (Set.range fun N : ℕ =>
+  have hlocalBdd : ∀ R ∈ descendantsAtDepth Q n, BddAbove (Set.range fun N : ℕ =>
           cubeBesovPositiveVectorPartialSeminormTwo R s N g) := by
     intro R hR
     exact cubeBesovPositiveVectorPartialSeminormTwo_bddAbove_of_parent_bddAbove
       s g hR hGlobalBdd
-  have hpoint :
-      ∀ R ∈ descendantsAtDepth Q n,
-        A R ≤ C * (GR R) ^ 2 := by
+  have hpoint : ∀ R ∈ descendantsAtDepth Q n, A R ≤ C * (GR R) ^ 2 := by
     intro R hR
     rcases hz R hR with ⟨ωR, hzR⟩
-    let ER : ℝ :=
-      cubeAverage R
-        (coefficientEnergyDensity a (z R))
+    let ER : ℝ := cubeAverage R (coefficientEnergyDensity a (z R))
     have hEllR : IsEllipticFieldOn lam Lam (cubeSet R) a :=
       hEll.mono (measurableSet_cubeSet R)
         (cubeSet_subset_of_mem_descendantsAtDepth hR)
     have hgR : MeasureTheory.MemLp g (2 : ENNReal) (normalizedCubeMeasure R) :=
       memLp_on_descendant_of_memLp_generic (E := Vec d) hR hg
-    have hcoeff :
-        weakFluxRHSLocalCoeff R a s ≤ D * (T * LamQ) :=
-      hlocal_coefficient R hR
+    have hcoeff : weakFluxRHSLocalCoeff R a s ≤ D * (T * LamQ) := hlocal_coefficient R hR
     have hER_nonneg : 0 ≤ ER := by
       dsimp [ER]
       exact cubeAverage_nonneg_of_nonneg_on
         (coefficientEnergyDensity_nonneg_of_isEllipticFieldOn hEllR
           (z R))
-    have henergy_raw :
-        ER ≤
-          500 * (s⁻¹) ^ 2 *
-            (lambdaSq R (s / 2) (.finite 2) a)⁻¹ *
+    have henergy_raw : ER ≤ 500 * (s⁻¹) ^ 2 * (lambdaSq R (s / 2) (.finite 2) a)⁻¹ *
             N ^ 2 * (GR R) ^ 2 := by
       dsimp [ER, N, GR]
       simpa [hzR, mul_assoc, mul_left_comm, mul_comm] using
@@ -461,10 +448,7 @@ theorem weakFluxRHSDepthWeight_mul_correctorEnergyErrorAverage_le_forceScale
       (by norm_num : (1 : ℝ) ≤ 3)
       (by nlinarith [mul_nonneg hs.le (by positivity : 0 ≤ (n : ℝ))])
   calc
-    coarsePoincareRHSDepthWeight s n *
-        weakFluxRHSLocalCorrectorEnergyErrorAverage Q a z s n
-        ≤
-      1 *
+    coarsePoincareRHSDepthWeight s n * weakFluxRHSLocalCorrectorEnergyErrorAverage Q a z s n ≤ 1 *
         weakFluxRHSLocalCorrectorEnergyErrorAverage Q a z s n := by
         exact mul_le_mul_of_nonneg_right hW_le_one herror_nonneg
     _ ≤ 1000 * D * (s⁻¹) ^ 2 * LamQ * L * N ^ 2 * G ^ 2 := by

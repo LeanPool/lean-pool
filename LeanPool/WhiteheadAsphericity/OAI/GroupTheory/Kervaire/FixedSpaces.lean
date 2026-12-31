@@ -74,8 +74,7 @@ lemma fixedDim_reindex (e : I ≃ J) (M : Matrix I I ℂ) :
     change (Matrix.reindexAlgEquiv ℂ ℂ e) M - 1 = (Matrix.reindexAlgEquiv ℂ ℂ e) (M-1)
     rw [map_sub, map_one]
   have hr := Matrix.rank_reindex e e (M-1)
-  change Module.finrank ℂ (LinearMap.range ((Matrix.reindex e e (M-1)).mulVecLin)) =
-    Module.finrank ℂ (LinearMap.range (M-1).mulVecLin) at hr
+  rw [← Matrix.finrank_range_mulVecLin, ← Matrix.finrank_range_mulVecLin] at hr
   rw [← hm] at hr
   rw [mulVecLin_sub_one] at h1 h2 hr
   rw [mulVecLin_sub_one] at hr

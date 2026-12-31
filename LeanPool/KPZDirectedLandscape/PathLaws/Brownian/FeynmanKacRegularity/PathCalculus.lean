@@ -320,32 +320,32 @@ assertions; [BI-4.5]. -/
 theorem time_integral_real_formula {E Z : Type*}
     [NormedAddCommGroup E] [NormedAddCommGroup Z] [NormedSpace ℝ Z]
     (φ : E → Z) (hφ : Continuous φ) (X : C(ℝ≥0, E)) (q : ℝ≥0) :
-    Integrable (fun u : Iic q => φ (X u.1)) (occupationTimeMeasure q) ∧
+    Integrable (fun u : Iic q => φ (X u.val)) (occupationTimeMeasure q) ∧
     IntervalIntegrable (fun r : ℝ => φ (X r.toNNReal)) volume 0 (q : ℝ) ∧
-    (∫ u : Iic q, φ (X u.1) ∂occupationTimeMeasure q) =
+    (∫ u : Iic q, φ (X u.val) ∂occupationTimeMeasure q) =
       ∫ r : ℝ in 0..(q : ℝ), φ (X r.toNNReal) := by
   let f := fun r : ℝ => φ (X r.toNNReal)
   have hc : Continuous f := hφ.comp (X.continuous.comp continuous_real_toNNReal)
-  have ht : Continuous (fun u : Iic q => φ (X u.1)) :=
-    hφ.comp (X.continuous.comp continuous_subtype_val)
+  have ht : Continuous (fun u : Iic q => φ (X u.val)) :=
+    hφ.comp (X.continuous.comp continuous_subtypeVal)
   refine ⟨ht.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _),
     hc.intervalIntegrable _ _, ?_⟩
-  have hm : MeasurableEmbedding (fun u : Iic q => (u.1 : ℝ)) :=
+  have hm : MeasurableEmbedding (fun u : Iic q => (u.val : ℝ)) :=
     (NNReal.isClosedEmbedding_coe.comp
       isClosed_Iic.isClosedEmbedding_subtypeVal).measurableEmbedding
-  have hp : MeasurePreserving (fun u : Iic q => (u.1 : ℝ)) (occupationTimeMeasure q)
+  have hp : MeasurePreserving (fun u : Iic q => (u.val : ℝ)) (occupationTimeMeasure q)
       (volume.restrict (Icc 0 (q : ℝ))) :=
     ⟨hm.measurable, OccupationExponential.map_occupationTimeMeasure q⟩
   have he := hp.integral_comp hm f
-  have heval (u : Iic q) : f (u.1 : ℝ) = φ (X u.1) := by
+  have heval (u : Iic q) : f (u.val : ℝ) = φ (X u.val) := by
     exact congrArg (fun t : ℝ≥0 => φ (X t)) Real.toNNReal_coe
   calc
-    _ = ∫ u : Iic q, f (u.1 : ℝ) ∂occupationTimeMeasure q :=
+    _ = ∫ u : Iic q, f (u.val : ℝ) ∂occupationTimeMeasure q :=
       integral_congr_ae (Filter.Eventually.of_forall fun u => (heval u).symm)
     _ = ∫ r in Icc 0 (q : ℝ), f r := he
     _ = ∫ r in Ioc 0 (q : ℝ), f r := integral_Icc_eq_integral_Ioc
     _ = ∫ r in 0..(q : ℝ), f r := by
-      convert! (intervalIntegral.integral_of_le (f := f) (μ := volume) q.2).symm using 1
+      convert! (intervalIntegral.integral_of_le (f := f) (μ := volume) q.val_nonneg).symm using 1
 
 /-- A continuous family of continuous paths has continuous running integrals as the upper time
 varies; [BI-4.5]. -/
@@ -354,7 +354,7 @@ theorem continuous_time_integral {A E Z : Type*} [TopologicalSpace A]
     [NormedAddCommGroup Z] [NormedSpace ℝ Z]
     (φ : E → Z) (hφ : Continuous φ) (X : A → C(ℝ≥0, E))
     (hX : Continuous (fun p : A × ℝ≥0 => X p.1 p.2)) :
-    Continuous (fun p : ℝ≥0 × A => ∫ u : Iic p.1, φ (X p.2 u.1) ∂occupationTimeMeasure p.1) := by
+    Continuous (fun p : ℝ≥0 × A => ∫ u : Iic p.1, φ (X p.2 u.val) ∂occupationTimeMeasure p.1) := by
   have hc : Continuous (fun p : (ℝ≥0 × A) × ℝ => φ (X p.1.2 p.2.toNNReal)) :=
     hφ.comp (hX.comp (continuous_fst.snd.prodMk (continuous_real_toNNReal.comp continuous_snd)))
   have hi := intervalIntegral.continuous_parametric_intervalIntegral_of_continuous
@@ -371,12 +371,12 @@ theorem occupationTimeMeasure_real_univ (q : ℝ≥0) :
   have hm := congrArg (fun ν : Measure ℝ => ν univ)
     (OccupationExponential.map_occupationTimeMeasure q)
   rw [Measure.map_apply
-    (show Measurable (fun u : Iic q => (u.1 : ℝ)) from by fun_prop) MeasurableSet.univ] at hm
+    (show Measurable (fun u : Iic q => (u.val : ℝ)) from by fun_prop) MeasurableSet.univ] at hm
   have hm' : occupationTimeMeasure q univ = ENNReal.ofReal (q : ℝ) := by
     simpa only [preimage_univ, Measure.restrict_apply MeasurableSet.univ, univ_inter,
       Real.volume_Icc, sub_zero] using hm
   rw [measureReal_def, hm']
-  convert! ENNReal.toReal_ofReal (show 0 ≤ (q : ℝ) from q.2) using 1
+  convert! ENNReal.toReal_ofReal (show 0 ≤ (q : ℝ) from q.val_nonneg) using 1
 
 /-- A common integrable bound on each spatial unit ball gives joint continuity
 of a parameterized expectation. This is the dominated-convergence step in [BI-4.5]. -/
@@ -406,12 +406,12 @@ theorem continuous_brownian_expectation {ι A Z : Type*} [Fintype ι] [Decidable
     {P : Measure (ι → C(ℝ≥0, ℝ))}
     {ℱ : Filtration ℝ≥0 (inferInstance : MeasurableSpace (ι → C(ℝ≥0, ℝ)))}
     {T : ℝ≥0}
-    (hB : IsBrownianVectorOn ℱ 1 T (fun u w => brownianVectorEval u.1 w) P)
+    (hB : IsBrownianVectorOn ℱ 1 T (fun u w => brownianVectorEval u.val w) P)
     (F : A × EuclideanSpace ℝ ι → Z) (hF : Continuous F)
     (C b : ℝ) (hC : 0 ≤ C) (hb : 0 ≤ b)
     (hbound : ∀ a x, ‖F (a, x)‖ ≤ C * Real.exp (b * ‖x‖)) :
     Continuous (fun p : (A × Iic T) × EuclideanSpace ℝ ι =>
-      ∫ w, F (p.1.1, p.2 + brownianVectorEval p.1.2.1 w) ∂P) := by
+      ∫ w, F (p.1.1, p.2 + brownianVectorEval p.1.2.val w) ∂P) := by
   -- Brownian evaluation makes the translated integrand jointly continuous.
   have hv : Continuous (fun p : ℝ≥0 × (ι → C(ℝ≥0, ℝ)) => brownianVectorEval p.1 p.2) :=
     continuous_brownianVectorEval
@@ -419,23 +419,23 @@ theorem continuous_brownian_expectation {ι A Z : Type*} [Fintype ι] [Decidable
     (fun p => (hF.comp (continuous_const.prodMk (continuous_const.add
       (hv.comp (continuous_const.prodMk continuous_id))))).aestronglyMeasurable)
     (fun w => hF.comp (continuous_fst.fst.prodMk (continuous_snd.add
-      (hv.comp (continuous_fst.snd.subtype_val.prodMk continuous_const)))))
+      (hv.comp (continuous_fst.snd.subtypeVal.prodMk continuous_const)))))
   intro x
   -- A common exponential envelope gives local dominated continuity.
   let R := fun w : ι → C(ℝ≥0, ℝ) => ‖vectorPathOn T w‖
   refine ⟨fun w => (C * Real.exp (b * (‖x‖ + 1))) * Real.exp (b * R w),
     (exp_prefix_norm_integrable hB b hb).const_mul _, ?_⟩
   intro a y hy w
-  change ‖F (a.1, y + brownianVectorEval a.2.1 w)‖ ≤ _
+  change ‖F (a.1, y + brownianVectorEval a.2.val w)‖ ≤ _
   have hyx : ‖y‖ ≤ ‖x‖ + 1 := by
     have hn := norm_add_le x (y - x)
     have hdist := (Metric.mem_ball.mp hy).le
     rw [add_sub_cancel] at hn
     exact hn.trans (add_le_add_right hdist ‖x‖)
-  have hn : ‖y + brownianVectorEval a.2.1 w‖ ≤ ‖x‖ + 1 + R w :=
+  have hn : ‖y + brownianVectorEval a.2.val w‖ ≤ ‖x‖ + 1 + R w :=
     (norm_add_le _ _).trans (add_le_add hyx ((vectorPathOn T w).norm_coe_le_norm a.2))
   calc
-    _ ≤ C * Real.exp (b * ‖y + brownianVectorEval a.2.1 w‖) := hbound _ _
+    _ ≤ C * Real.exp (b * ‖y + brownianVectorEval a.2.val w‖) := hbound _ _
     _ ≤ C * Real.exp (b * (‖x‖ + 1 + R w)) :=
       mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left hn hb)) hC
     _ = _ := by simp only [mul_add, Real.exp_add, mul_assoc]
@@ -531,15 +531,15 @@ open scoped NNReal ENNReal
 integral and ordinary interval integral, with both integrability conditions;
 this is the time-carrier conversion in [BI-4.5]. -/
 theorem occupation_integral_eq_interval (g : ℝ → ℝ) (hg : Continuous g) (q : ℝ≥0) :
-    Integrable (fun u : Iic q => g (u.1 : ℝ)) (occupationTimeMeasure q) ∧
+    Integrable (fun u : Iic q => g (u.val : ℝ)) (occupationTimeMeasure q) ∧
     IntervalIntegrable g volume 0 (q : ℝ) ∧
-    (∫ u : Iic q, g (u.1 : ℝ) ∂occupationTimeMeasure q) = ∫ r in (0 : ℝ)..q, g r := by
+    (∫ u : Iic q, g (u.val : ℝ) ∂occupationTimeMeasure q) = ∫ r in (0 : ℝ)..q, g r := by
   let X : C(ℝ≥0, ℝ) := ⟨fun u => (u : ℝ), NNReal.continuous_coe⟩
   have he := time_integral_real_formula g hg X q
   refine ⟨he.1, hg.intervalIntegrable _ _, he.2.2.trans ?_⟩
   apply intervalIntegral.integral_congr
   intro r hr
-  have hr0 : 0 ≤ r := (uIcc_of_le q.2 ▸ hr).1
+  have hr0 : 0 ≤ r := (uIcc_of_le q.val_nonneg ▸ hr).1
   exact congrArg g (Real.coe_toNNReal r hr0)
 
 end PathLaws.FeynmanKacRegularityAux

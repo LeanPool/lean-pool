@@ -436,18 +436,10 @@ private theorem ellipticityPositiveExcessContribution_expectation_le_of_integrab
       let q_e := specialQAtScale hP hStruct (m : ℤ) e
       let J : RegCoeffField d → ℝ :=
         fun a => Ch04.restrictionResponseJObservableCubeSet (originCube d (k : ℤ)) p_e q_e a
-      σ *
-          (∫ a,
-            (max
-                ((Ch04.lambdaSqCoeffField
-                    (originCube d (m : ℤ)) rLower (.finite 1) a)⁻¹ -
+      σ * (∫ a, (max ((Ch04.lambdaSqCoeffField (originCube d (m : ℤ)) rLower (.finite 1) a)⁻¹ -
                   (hP.barSigmaStarAtScale hStruct 0)⁻¹)
                 0) * J a ∂P) +
-        σ⁻¹ *
-          (∫ a,
-            (max
-                (Ch04.LambdaSqCoeffField
-                    (originCube d (m : ℤ)) rUpper (.finite 1) a -
+        σ⁻¹ * (∫ a, (max (Ch04.LambdaSqCoeffField (originCube d (m : ℤ)) rUpper (.finite 1) a -
                   hP.barSigmaAtScale hStruct 0)
                 0) * J a ∂P)
         ≤
@@ -1318,18 +1310,10 @@ theorem ellipticityPositiveExcess_childResponseAverage_expectation_le_uniform
             descendantsAverage (originCube d (m : ℤ))
               (Int.toNat ((m : ℤ) - (k : ℤ)))
               (fun R => Ch04.restrictionResponseJObservableCubeSet R p_e q_e a)
-        σ *
-            (∫ a,
-              (max
-                  ((Ch04.lambdaSqCoeffField
-                      (originCube d (m : ℤ)) rLower (.finite 1) a)⁻¹ -
+        σ * (∫ a, (max ((Ch04.lambdaSqCoeffField (originCube d (m : ℤ)) rLower (.finite 1) a)⁻¹ -
                     (hP.barSigmaStarAtScale hStruct 0)⁻¹)
                   0) * childAvg a ∂P) +
-          σ⁻¹ *
-            (∫ a,
-              (max
-                  (Ch04.LambdaSqCoeffField
-                      (originCube d (m : ℤ)) rUpper (.finite 1) a -
+          σ⁻¹ * (∫ a, (max (Ch04.LambdaSqCoeffField (originCube d (m : ℤ)) rUpper (.finite 1) a -
                     hP.barSigmaAtScale hStruct 0)
                   0) * childAvg a ∂P)
           ≤

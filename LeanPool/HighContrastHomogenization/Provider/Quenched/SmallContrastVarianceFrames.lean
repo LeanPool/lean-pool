@@ -240,8 +240,7 @@ private theorem inverse_gap_quadratic_bound
 
 /-- **The lower-scale recentered sharp gap** is first order in the
 smallness parameter against the terminal frame. -/
-theorem hatted_sharp_gap_bound
-    {Sj SStarj : Mat d} (hSj : Sj.PosDef) (hStarj : SStarj.PosDef)
+theorem hatted_sharp_gap_bound {Sj SStarj : Mat d} (hSj : Sj.PosDef) (hStarj : SStarj.PosDef)
     {epsj : ℝ} (hposj : 0 ≤ epsj) (hepsj1 : epsj ≤ 1)
     (horderj : SStarj ≤ Sj)
     (hgapMj : Sj - SStarj ≤ epsj • SStarj)
@@ -250,10 +249,8 @@ theorem hatted_sharp_gap_bound
     {Sp SStarp Khatp : Mat d} (hSp : Sp.PosDef) (hStarp : SStarp.PosDef)
     (horderp : SStarp ≤ Sp)
     (hstarcross : SStarj ≤ SStarp)
-    (hdilquad : ∀ y : Vec d,
-      y ⬝ᵥ SStarj⁻¹ *ᵥ y ≤ 2 * (y ⬝ᵥ SStarp⁻¹ *ᵥ y))
-    (hKhat : ∀ x : Vec d,
-      (Khatp *ᵥ x) ⬝ᵥ SStarp⁻¹ *ᵥ (Khatp *ᵥ x) ≤ x ⬝ᵥ Sp *ᵥ x) :
+    (hdilquad : ∀ y : Vec d, y ⬝ᵥ SStarj⁻¹ *ᵥ y ≤ 2 * (y ⬝ᵥ SStarp⁻¹ *ᵥ y))
+    (hKhat : ∀ x : Vec d, (Khatp *ᵥ x) ⬝ᵥ SStarp⁻¹ *ᵥ (Khatp *ᵥ x) ≤ x ⬝ᵥ Sp *ᵥ x) :
     schurBlock Sj SStarj κ - fullBlockSharp (schurBlock Sj SStarj κ) ≤
       (36 * epsj) • schurBlock Sp SStarp Khatp := by
   have hSjherm : Sjᴴ = Sj := hSj.isHermitian
@@ -264,15 +261,13 @@ theorem hatted_sharp_gap_bound
   have hsharpherm : (schurBlock SStarj Sj (-κᴴ))ᴴ =
       schurBlock SStarj Sj (-κᴴ) := schurBlock_herm hStarjherm hSjherm
   refine full_le_of_pair_quads ?_ ?_ ?_
-  · rw [Matrix.conjTranspose_sub, schurBlock_herm hSjherm hStarjherm,
-      hsharpherm]
+  · rw [Matrix.conjTranspose_sub, schurBlock_herm hSjherm hStarjherm, hsharpherm]
   · rw [Matrix.conjTranspose_smul, star_trivial]
     congr 1
     exact schurBlock_herm hSpherm hStarpherm
   intro x y
   -- unfold the three quadratics
-  have hsub : Sum.elim x y ⬝ᵥ
-      (schurBlock Sj SStarj κ - schurBlock SStarj Sj (-κᴴ)) *ᵥ
+  have hsub : Sum.elim x y ⬝ᵥ (schurBlock Sj SStarj κ - schurBlock SStarj Sj (-κᴴ)) *ᵥ
         Sum.elim x y =
       Sum.elim x y ⬝ᵥ schurBlock Sj SStarj κ *ᵥ Sum.elim x y -
         Sum.elim x y ⬝ᵥ schurBlock SStarj Sj (-κᴴ) *ᵥ Sum.elim x y := by

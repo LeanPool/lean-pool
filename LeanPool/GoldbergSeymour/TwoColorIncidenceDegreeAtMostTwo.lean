@@ -38,26 +38,26 @@ theorem TwoColorIncidenceDegreeAtMostTwo {V E : Type*}
         (Sum.inl v)}
     let : Fintype neighbors := Fintype.ofFinite neighbors
     let chooseColor : neighbors → Fin 2 := fun x =>
-      if phi x.1 = some alpha then 0 else 1
+      if phi x.val = some alpha then 0 else 1
     have chooseColor_injective : Function.Injective chooseColor := by
       intro x y hxy
       apply Subtype.ext
       by_contra hne
-      have hx := x.2
-      have hy := y.2
-      have hxraw := x.2
-      have hyraw := y.2
+      have hx := x.property
+      have hy := y.property
+      have hxraw := x.property
+      have hyraw := y.property
       simp only [TwoColorIncidenceGraph, SimpleGraph.mem_neighborSet] at hx hy
       rcases hx with ⟨hxinc, hxcol⟩
       rcases hy with ⟨hyinc, hycol⟩
-      by_cases hxa : phi x.1 = some alpha
-      · have hya : phi y.1 = some alpha := by simpa [chooseColor, hxa] using hxy
+      by_cases hxa : phi x.val = some alpha
+      · have hya : phi y.val = some alpha := by simpa [chooseColor, hxa] using hxy
         exact (hproper hne (⟨v, hxinc, hyinc⟩) hxa) hya
-      · have hxb : phi x.1 = some beta := hxcol.resolve_left hxa
-        have hyb : phi y.1 = some beta := hycol.resolve_left (by
+      · have hxb : phi x.val = some beta := hxcol.resolve_left hxa
+        have hyb : phi y.val = some beta := hycol.resolve_left (by
           intro hya
-          have hzero : chooseColor ⟨y.1, hyraw⟩ = 0 := by simp [chooseColor, hya]
-          have hone : chooseColor ⟨x.1, hxraw⟩ = 1 := by simp [chooseColor, hxa]
+          have hzero : chooseColor ⟨y.val, hyraw⟩ = 0 := by simp [chooseColor, hya]
+          have hone : chooseColor ⟨x.val, hxraw⟩ = 1 := by simp [chooseColor, hxa]
           have : (1 : Fin 2) = 0 := hone.symm.trans (hxy.trans hzero)
           exact Fin.zero_ne_one this.symm)
         exact (hproper hne (⟨v, hxinc, hyinc⟩) hxb) hyb
@@ -65,10 +65,10 @@ theorem TwoColorIncidenceDegreeAtMostTwo {V E : Type*}
       Fintype.card_le_of_injective chooseColor chooseColor_injective
     have existsEdge (x : {x : Sum V E // x ∈ (TwoColorIncidenceGraph G phi alpha
         beta).neighborSet (Sum.inl v)}) :
-        ∃ e, x.1 = Sum.inr e := by
-      cases hx : x.1 with
+        ∃ e, x.val = Sum.inr e := by
+      cases hx : x.val with
       | inl w =>
-          have hp := x.2; rw [hx] at hp; simp [SimpleGraph.mem_neighborSet,
+          have hp := x.property; rw [hx] at hp; simp [SimpleGraph.mem_neighborSet,
               TwoColorIncidenceGraph] at hp
       | inr e => simp []
     let edgeOf (x : {x : Sum V E // x ∈ (TwoColorIncidenceGraph G phi alpha beta).neighborSet
@@ -76,15 +76,15 @@ theorem TwoColorIncidenceDegreeAtMostTwo {V E : Type*}
       Classical.choose (existsEdge x)
     have edgeOf_spec (x : {x : Sum V E // x ∈ (TwoColorIncidenceGraph G phi alpha
         beta).neighborSet (Sum.inl v)}) :
-        x.1 = Sum.inr (edgeOf x) := Classical.choose_spec (existsEdge x)
+        x.val = Sum.inr (edgeOf x) := Classical.choose_spec (existsEdge x)
     have fullInjective : Function.Injective (fun x => chooseColor ⟨edgeOf x, by
       rw [← edgeOf_spec x] at *
-      exact x.2⟩) := by
+      exact x.property⟩) := by
       intro x y h
       apply Subtype.ext
       rw [edgeOf_spec x, edgeOf_spec y]
-      have hx := x.2
-      have hy := y.2
+      have hx := x.property
+      have hy := y.property
       rw [edgeOf_spec x] at hx
       rw [edgeOf_spec y] at hy
       simp only [TwoColorIncidenceGraph, SimpleGraph.mem_neighborSet] at hx hy
@@ -114,11 +114,11 @@ theorem TwoColorIncidenceDegreeAtMostTwo {V E : Type*}
         (Sum.inr e)}
     let endpoints := (G.ends e).toFinset
     let : Fintype neighbors := Fintype.ofFinite neighbors
-    have map_injective : Function.Injective (fun x : neighbors => (⟨x.1, Sym2.mem_toFinset.mpr
-        x.2.1⟩ : endpoints)) := by
+    have map_injective : Function.Injective (fun x : neighbors => (⟨x.val, Sym2.mem_toFinset.mpr
+        x.property.1⟩ : endpoints)) := by
       intro x y h
       apply Subtype.ext
-      exact congrArg (fun q => q.1) h
+      exact congrArg (fun q => q.val) h
     have hc : Fintype.card neighbors ≤ Fintype.card endpoints :=
       Fintype.card_le_of_injective _ map_injective
     have he : Fintype.card endpoints ≤ 2 := by
@@ -126,23 +126,23 @@ theorem TwoColorIncidenceDegreeAtMostTwo {V E : Type*}
       split <;> omega
     have existsVertex (x : {x : Sum V E // x ∈ (TwoColorIncidenceGraph G phi alpha
         beta).neighborSet (Sum.inr e)}) :
-        ∃ v, x.1 = Sum.inl v := by
-      cases hx : x.1 with
+        ∃ v, x.val = Sum.inl v := by
+      cases hx : x.val with
       | inl v => simp []
       | inr f =>
-          have hp := x.2; rw [hx] at hp; simp [SimpleGraph.mem_neighborSet,
+          have hp := x.property; rw [hx] at hp; simp [SimpleGraph.mem_neighborSet,
               TwoColorIncidenceGraph] at hp
     let vertexOf (x : {x : Sum V E // x ∈ (TwoColorIncidenceGraph G phi alpha beta).neighborSet
         (Sum.inr e)}) : V :=
       Classical.choose (existsVertex x)
     have vertexOf_spec (x : {x : Sum V E // x ∈ (TwoColorIncidenceGraph G phi alpha
         beta).neighborSet (Sum.inr e)}) :
-        x.1 = Sum.inl (vertexOf x) := Classical.choose_spec (existsVertex x)
+        x.val = Sum.inl (vertexOf x) := Classical.choose_spec (existsVertex x)
     let : Fintype {x : Sum V E // x ∈ (TwoColorIncidenceGraph G phi alpha beta).neighborSet
         (Sum.inr e)} := Fintype.ofFinite _
     let map : {x : Sum V E // x ∈ (TwoColorIncidenceGraph G phi alpha beta).neighborSet (Sum.inr
         e)} → endpoints := fun x => ⟨vertexOf x, by
-      have hp := x.2
+      have hp := x.property
       rw [vertexOf_spec x] at hp
       simp only [TwoColorIncidenceGraph, SimpleGraph.mem_neighborSet] at hp
       exact Sym2.mem_toFinset.mpr hp.1⟩

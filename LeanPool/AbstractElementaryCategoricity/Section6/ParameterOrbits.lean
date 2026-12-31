@@ -152,7 +152,7 @@ theorem exists_vertexwise_orbit_reps (K : AbstractElementaryClass.{u}) [Categori
   choose R hRmem e hes hefix hemap using hR
   -- The occurrences that are entries of the representatives.
   let C : Set (Occurrence K S X) :=
-    Set.range fun q : (Σ v, repsV v × ι) => (⟨q.1, q.2.1.1 q.2.2⟩ : Occurrence K S X)
+    Set.range fun q : (Σ v, repsV v × ι) => (⟨q.1, q.2.1.val q.2.2⟩ : Occurrence K S X)
   have hC : #C ≤ χ := by
     refine mk_range_le.trans ?_
     rw [mk_sigma]
@@ -162,10 +162,10 @@ theorem exists_vertexwise_orbit_reps (K : AbstractElementaryClass.{u}) [Categori
           rw [mk_prod, lift_id, lift_id]
           exact mul_le_of_le hχinf (hrepsV v) (hι.trans hσχ)
       _ = #S.Vertex * χ := by simp
-      _ ≤ χ := mul_le_of_le hχinf ((lt_aleph0_of_finite S.Vertex).le.trans hχinf) le_rfl
+      _ ≤ χ := mul_le_of_le hχinf ((mk_lt_aleph0 S.Vertex).le.trans hχinf) le_rfl
   refine ⟨{ys | ∀ i, ys i ∈ C}, ?_, fun xs => ?_⟩
   · have hinj : #{ys : ι → Occurrence K S X | ∀ i, ys i ∈ C} ≤ #(ι → C) := by
-      refine mk_le_of_injective (f := fun ys i => ⟨ys.1 i, ys.2 i⟩) ?_
+      refine mk_le_of_injective (f := fun ys i => ⟨ys.val i, ys.property i⟩) ?_
       intro a b hab
       apply Subtype.ext
       funext i

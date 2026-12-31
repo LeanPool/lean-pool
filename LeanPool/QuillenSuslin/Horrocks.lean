@@ -51,7 +51,8 @@ def monicLocalizationAlgebra (B : Type*) [CommRing B] [Algebra A B] :
   (IsLocalization.lift (M := monicSubmonoid A)
     (g := algebraMap A[X] (Localization (monicSubmonoid B))) fun s => by
       rw [IsScalarTower.algebraMap_apply A[X] B[X]]
-      exact IsLocalization.map_units _ (⟨_, s.2.map (algebraMap A B)⟩ : monicSubmonoid B)).toAlgebra
+      exact IsLocalization.map_units _ (⟨_,
+          s.property.map (algebraMap A B)⟩ : monicSubmonoid B)).toAlgebra
 
 attribute [local instance] Polynomial.algebra monicLocalizationAlgebra
 

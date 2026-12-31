@@ -344,8 +344,8 @@ theorem memLpOn_convexApproxSmoothing
           MeasureTheory.eLpNorm u p (MeasureTheory.volume.restrict U) < ⊤ := by
     refine ENNReal.mul_lt_top ?_ hu.eLpNorm_lt_top
     exact ENNReal.rpow_lt_top_of_nonneg (by positivity) ENNReal.ofReal_ne_top
-  refine lt_of_le_of_lt ?_ hnorm_lt_top
-  · exact eLpNorm_convexApproxSmoothing_le hU hρ hp1 hp hu hball hr hε0 hε1
+  exact (MeasureTheory.memLp_iff_eLpNorm_of_pos (zero_lt_one.trans_le hp1)).mpr
+    ((eLpNorm_convexApproxSmoothing_le hU hρ hp1 hp hu hball hr hε0 hε1).trans_lt hnorm_lt_top)
 
 theorem convexApproxSmoothing_sub_ae_eq
     {d : ℕ} {U : Set (Vec d)} {ρ u v : Vec d → ℝ} {p : ENNReal}

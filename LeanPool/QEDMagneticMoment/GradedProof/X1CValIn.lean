@@ -53,13 +53,13 @@ variable {N N₁ N₂ : ℕ} {F : Type} [Fintype F] [DecidableEq F] {κ : Fin N 
   (P : Params) (Φ : Lepton.Flavors F) (D : Counterterms F)
   (C₁ : Contraction 1 1 (leftKinds κ e)) (C₂ : Contraction 1 0 (rightKinds κ e))
   {a : Wick.FermionVertex (leftKinds κ e)} {c : Wick.FermionVertex (rightKinds κ e)}
-  (ha : C₁.1.1 (.inr a) = .inl 0) (hc : C₂.1.1 (.inl 0) = .inr c) (he : IsShuffle e)
+  (ha : C₁.val.1 (.inr a) = .inl 0) (hc : C₂.val.1 (.inl 0) = .inr c) (he : IsShuffle e)
 
 include ha hc he in
 /-- **The value of `glueIn` factorizes** over the bridge indices. -/
 theorem contractionValue_glueIn {x : Wick.FermionVertex (leftKinds κ e)}
-    {y : Wick.FermionVertex (rightKinds κ e)} (hx : C₁.1.1 (.inl 0) = .inr x)
-    (hy : C₂.1.1 (.inr y) = .inl 0) (hV : VerticesConnected (glueIn e C₁ C₂))
+    {y : Wick.FermionVertex (rightKinds κ e)} (hx : C₁.val.1 (.inl 0) = .inr x)
+    (hy : C₂.val.1 (.inr y) = .inl 0) (hV : VerticesConnected (glueIn e C₁ C₂))
     (hV₁ : VerticesConnected C₁) (hV₂ : VerticesConnected C₂) (hA₁ : ExternalsAttached C₁)
     (hA₂ : ExternalsAttached C₂) {r' r q : Fin 4 → ℝ} (hmom : r' = r + q) (g : Grading κ)
     (αOut βIn μ : Fin 1 → Fin 4)
@@ -81,7 +81,7 @@ theorem contractionValue_glueIn {x : Wick.FermionVertex (leftKinds κ e)}
   set B : Fin 4 × Fin 4 → (Fin (loopCount C₂) → Fin 4 → ℝ) → ℂ := fun z ℓ =>
     twoPiInv (loopCount C₂) * regulatedAmplitude P Φ D C₂ (gradR κ e g) ![r] ![]
       (lineMomentum₂ C₂ ![r] ![r] ![] ℓ) ![z.2] βIn ![] with hB
-  have hL := (lineSplitIn C₁ C₂ ha hc he).loopCount_split hV hV₁ hV₂ (Fin.pos a.1) (Fin.pos c.1)
+  have hL := (lineSplitIn C₁ C₂ ha hc he).loopCount_split hV hV₁ hV₂ (Fin.pos a.val) (Fin.pos c.val)
   have key := jointEnergyFirstIntegral_glueIn C₁ C₂ ha hx hc he hV hV₁ hV₂ hA₁ hA₂ hmom
     (fun k => twoPiInv (loopCount C₁ + loopCount C₂) *
       regulatedAmplitude P Φ D (glueIn e C₁ C₂) g ![r] ![q] k αOut βIn μ)

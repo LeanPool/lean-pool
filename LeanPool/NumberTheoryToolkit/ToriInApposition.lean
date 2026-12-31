@@ -171,7 +171,7 @@ theorem hasEigenvector_cyclicEigenvector (hc : ∀ i, c i ≠ 0) (s : Fin (m + 1
     Module.End.HasEigenvector (Matrix.toLin' (weightedCyclicShift (m + 1) c))
       (cyclicEigenvalue lam ω s) (cyclicEigenvector c (cyclicEigenvalue lam ω s)) := by
   refine ⟨?_, fun h => cyclicEigenvector_zero_ne_zero c _ (congrFun h 0)⟩
-  rw [Module.End.mem_eigenspace_iff, Matrix.toLin'_apply]
+  rw [Module.End.mem_eigenspace_iff, Matrix.toLin'_apply', Matrix.mulVecLin_apply]
   exact weightedCyclicShift_mulVec_cyclicEigenvector c hc (cyclicEigenvalue_pow c hω hlam s)
 
 include hω hlam in
@@ -205,7 +205,7 @@ theorem cyclicEigenvector_mem (hc : ∀ i, c i ≠ 0) (W : Submodule K (Fin (m +
   set q : K[X] := ∏ t ∈ Finset.univ.erase s, (X - C (cyclicEigenvalue lam ω t))
   set f := Matrix.toLin' (weightedCyclicShift (m + 1) c)
   have h1 := aeval_apply_mem (f := f)
-    (fun u hu => by rw [Matrix.toLin'_apply]; exact hW u hu) q hv
+    (fun u hu => hW u hu) q hv
   have hq : ∀ u, aeval f q (w u) = q.eval (cyclicEigenvalue lam ω u) • w u := fun u =>
     Module.End.aeval_apply_of_hasEigenvector (hasEigenvector_cyclicEigenvector c hω hlam hc u)
   have hqz : ∀ u, u ≠ s → q.eval (cyclicEigenvalue lam ω u) = 0 := by
@@ -364,7 +364,7 @@ theorem weightedCyclicShift_one_mulVec_mem_fourierFlag (hζ : IsPrimitiveRoot ζ
       (Matrix.toLin' (weightedCyclicShift n 1)) := by
     refine Submodule.span_le.2 ?_
     rintro _ ⟨c, rfl⟩
-    simp only [SetLike.mem_coe, Submodule.mem_comap, Matrix.toLin'_apply,
+    simp only [SetLike.mem_coe, Submodule.mem_comap, Matrix.toLin'_apply', Matrix.mulVecLin_apply,
       weightedCyclicShift_one_mulVec_fourierVector hζ]
     exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨c, rfl⟩)
   simpa using this hv

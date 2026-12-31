@@ -308,7 +308,7 @@ theorem log_1e8_ge : 18.4 ≤ Real.log 1e8 := by
   rw [Real.le_log_iff_exp_le (by norm_num)]
   have h1 := Real.exp_one_lt_d9
   have h2 : Real.exp 18.4 = Real.exp 1 ^ 18 * Real.exp 0.4 := by
-    rw [← Real.exp_nat_mul, ← Real.exp_add]; norm_num
+    rw [← Real.exp_natCast_mul, ← Real.exp_add]; norm_num
   have h3 := Real.exp_bound' (x := 0.4) (by norm_num) (by norm_num) (n := 5) (by norm_num)
   norm_num [Finset.sum_range_succ, Nat.factorial] at h3
   rw [h2]

@@ -33,12 +33,12 @@ open scoped NNReal ENNReal Topology BigOperators
 open CurvatureVariance.Infra.FPP
 
 theorem profileRoot_abs_deriv_le (μ : PtNorm 1) (t : ℝ) :
-    |deriv (slopeCost μ) t| ≤ μ.1 (pt2 0 1) := by
-  have hLip : LipschitzWith (μ.1 (pt2 0 1)).toNNReal (slopeCost μ) := by
+    |deriv (slopeCost μ) t| ≤ μ.val (pt2 0 1) := by
+  have hLip : LipschitzWith (μ.val (pt2 0 1)).toNNReal (slopeCost μ) := by
     apply LipschitzWith.of_dist_le'
     intro x y
     simpa only [Real.dist_eq] using abs_slopeCost_sub_le μ x y
-  simpa only [Real.norm_eq_abs, Real.coe_toNNReal _ (apply_nonneg μ.1 _)] using
+  simpa only [Real.norm_eq_abs, Real.coe_toNNReal _ (apply_nonneg μ.val _)] using
     norm_deriv_le_of_lipschitz (x₀ := t) hLip
 
 /-- A common upper bound for the reduced costs of the three types of minimizer. -/
@@ -75,8 +75,8 @@ theorem exists_measure_profileRoot_total_fail
   obtain ⟨cK, CK, θK, hcK, hCK, hθK, hcompact⟩ :=
     h_profile_compact_of_useful F hU P hP μ hμ (1 / q ^ 2)
   obtain ⟨A, cA, hA, hcA, hpres⟩ := measure_walkCost_gt_le F hU.exp_moment
-  let V := μ.1 (pt2 0 1)
-  have hV : 0 ≤ V := apply_nonneg μ.1 _
+  let V := μ.val (pt2 0 1)
+  have hV : 0 ≤ V := apply_nonneg μ.val _
   let L := |slopeCost μ 0| + (9 / 2) * V
   have hL : 0 ≤ L := add_nonneg (abs_nonneg _) (mul_nonneg (by norm_num) hV)
   let D := max 1 ((3 * A + 1 + L) / q)

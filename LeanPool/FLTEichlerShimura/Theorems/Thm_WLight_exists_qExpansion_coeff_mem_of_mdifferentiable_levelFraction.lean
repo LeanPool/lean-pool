@@ -283,7 +283,7 @@ lemma qParam_one_eq_pow {N : ℕ} (hN : N ≠ 0) (τ : ℂ) :
     Function.Periodic.qParam 1 τ = Function.Periodic.qParam N τ ^ N := by
   have : (N : ℂ) ≠ 0 := by exact_mod_cast hN
   simp only [Function.Periodic.qParam, Complex.ofReal_one, div_one, Complex.ofReal_natCast]
-  rw [← Complex.exp_nat_mul]
+  rw [← Complex.exp_natCast_mul]
   congr 1
   field_simp
 
@@ -311,7 +311,7 @@ theorem qExpansion_coeff_width (f : ℍ → ℂ) {N : ℕ} (hN : N ≠ 0)
     · refine h1.congr_fun fun m ↦ ?_
       simp only [Function.comp_apply, hc, Nat.dvd_mul_right, ite_true,
         Nat.mul_div_cancel_left _ (Nat.pos_of_ne_zero hN), qParam_one_eq_pow hN, ← pow_mul]
-  exact (qExpansion_coeff_unique f' hN' hfan hf n).symm
+  exact (qExpansion_coeff_unique hN' hfan hf n).symm
 
 end CuspCriterion
 
@@ -484,7 +484,7 @@ private lemma kPole_algebraMap {K : IntermediateField ℚ ℂ} [NeZero N] (c : �
       qExpansion_one, PowerSeries.coeff_smul, smul_eq_mul, PowerSeries.coeff_one]
     split
     · rw [mul_one]
-      exact c.2
+      exact c.property
     · rw [mul_zero]
       exact zero_mem _
 
@@ -693,6 +693,29 @@ private lemma kPole_aeval {K : IntermediateField ℚ ℂ} [NeZero N] {σ : Type*
     exact kPole_algebraMap _
   exact hconst.mul (KPole.finsetProd _ fun i _ => (hgen i).pow (d i))
 
+private theorem periodic_comp_ofComplex_of_gamma_invariant {N : ℕ} {G : ℍ → ℂ}
+    (hGinv : ∀ γ ∈ CongruenceSubgroup.Gamma N, G ∘ (γ • ·) = G) :
+    Function.Periodic (G ∘ ofComplex) N := by
+  have hT : ModularGroup.T ^ (N : ℤ) ∈ CongruenceSubgroup.Gamma N := by
+    have := CongruenceSubgroup.ModularGroup_T_pow_mem_Gamma N N (dvd_refl _)
+    rwa [Int.natAbs_natCast] at this
+  intro w
+  by_cases hw : 0 < Complex.im w
+  · have hw' : 0 < Complex.im (w + N) := by simpa using hw
+    simp only [Function.comp_apply, ofComplex_apply_of_im_pos hw',
+      ofComplex_apply_of_im_pos hw]
+    have := congrFun (hGinv _ hT) ⟨w, hw⟩
+    simp only [Function.comp_apply] at this
+    rw [UpperHalfPlane.modular_T_zpow_smul] at this
+    rw [← this]
+    congr 1
+    apply UpperHalfPlane.ext
+    simp [UpperHalfPlane.coe_vadd, add_comm]
+  · have hw0 : Complex.im w ≤ 0 := not_lt.mp hw
+    have hw' : Complex.im (w + N) ≤ 0 := by simpa using hw0
+    simp only [Function.comp_apply, ofComplex_apply_of_im_nonpos hw',
+      ofComplex_apply_of_im_nonpos hw0]
+
 theorem exists_qExpansion_coeff_mem_of_mdifferentiable_levelFraction_of_deps
     (N : ℕ) [NeZero N]
     (L : ℍ → PeriodPair) (hL : ∀ τ : ℍ, (L τ).ω₁ = (τ : ℂ) ∧ (L τ).ω₂ = 1)
@@ -720,11 +743,11 @@ theorem exists_qExpansion_coeff_mem_of_mdifferentiable_levelFraction_of_deps
     (P Q : MvPolynomial (Option {v : Fin 2 → ZMod N // v ≠ 0}) ℂ)
     (hPK : ∀ m, P.coeff m ∈ K) (hQK : ∀ m, Q.coeff m ∈ K)
     (hQ0 : MvPolynomial.aeval (fun o : Option {v : Fin 2 → ZMod N // v ≠ 0} =>
-      o.elim jf fun v => fricke v.1) Q ≠ 0)
+      o.elim jf fun v => fricke v.val) Q ≠ 0)
     (hGQ : G * MvPolynomial.aeval (fun o : Option {v : Fin 2 → ZMod N // v ≠ 0} =>
-        o.elim jf fun v => fricke v.1) Q =
+        o.elim jf fun v => fricke v.val) Q =
       MvPolynomial.aeval (fun o : Option {v : Fin 2 → ZMod N // v ≠ 0} =>
-        o.elim jf fun v => fricke v.1) P)
+        o.elim jf fun v => fricke v.val) P)
     (hint : ∃ (d : ℕ) (p : Fin d → Polynomial ℂ), (∀ (i : Fin d) (n : ℕ), (p i).coeff n ∈ K) ∧
       ∀ τ : ℍ, G τ ^ d + ∑ i : Fin d, (p i).eval (jf τ) * G τ ^ (i : ℕ) = 0) :
     ∃ m : ℕ, Function.Periodic ((G * ModularForm.discriminant ^ m) ∘ UpperHalfPlane.ofComplex) N ∧
@@ -740,14 +763,14 @@ theorem exists_qExpansion_coeff_mem_of_mdifferentiable_levelFraction_of_deps
   simp only [show (ModularForm.discriminant : ℍ → ℂ) = ⇑CuspForm.discriminant from
     CuspForm.coe_discriminant.symm] at hR2
   set gen : Option {v : Fin 2 → ZMod N // v ≠ 0} → ℍ → ℂ :=
-    fun o => o.elim jf fun v => fricke v.1 with hgen_def
+    fun o => o.elim jf fun v => fricke v.val with hgen_def
   have hgenKP : ∀ o, KPole K N (gen o) := by
     intro o
     cases o with
     | none => exact kPole_jf K hjf
     | some v =>
-      obtain ⟨m, hper, hbd, hmem⟩ := hR2 v.1 v.2
-      exact ⟨hR4a v.1 v.2, m, hper, hbd, hmem⟩
+      obtain ⟨m, hper, hbd, hmem⟩ := hR2 v.val v.property
+      exact ⟨hR4a v.val v.property, m, hper, hbd, hmem⟩
   set Ptil : ℍ → ℂ := MvPolynomial.aeval gen P with hPtil_def
   set Qtil : ℍ → ℂ := MvPolynomial.aeval gen Q with hQtil_def
   have hPKP : KPole K N Ptil := kPole_aeval hgenKP hPK
@@ -762,8 +785,8 @@ theorem exists_qExpansion_coeff_mem_of_mdifferentiable_levelFraction_of_deps
       exact jf_smul hjf γ τ
     | some v =>
       funext τ
-      change fricke v.1 (γ • τ) = fricke v.1 τ
-      rw [hR4c v.1 γ τ, map_castRingHom_eq_one hγ, Matrix.vecMul_one]
+      change fricke v.val (γ • τ) = fricke v.val τ
+      rw [hR4c v.val γ τ, map_castRingHom_eq_one hγ, Matrix.vecMul_one]
   have haeval_inv : ∀ γ ∈ CongruenceSubgroup.Gamma N,
       ∀ R : MvPolynomial (Option {v : Fin 2 → ZMod N // v ≠ 0}) ℂ,
         MvPolynomial.aeval gen R ∘ (γ • ·) = MvPolynomial.aeval gen R := by
@@ -797,26 +820,8 @@ theorem exists_qExpansion_coeff_mem_of_mdifferentiable_levelFraction_of_deps
       have := congrFun h τ
       simpa [sub_eq_zero] using this
     · exact absurd h hQ0
-  have hGper : Function.Periodic (G ∘ ofComplex) N := by
-    have hT : ModularGroup.T ^ (N : ℤ) ∈ CongruenceSubgroup.Gamma N := by
-      have := CongruenceSubgroup.ModularGroup_T_pow_mem_Gamma N N (dvd_refl _)
-      rwa [Int.natAbs_natCast] at this
-    intro w
-    by_cases hw : 0 < Complex.im w
-    · have hw' : 0 < Complex.im (w + N) := by simpa using hw
-      simp only [Function.comp_apply, ofComplex_apply_of_im_pos hw',
-        ofComplex_apply_of_im_pos hw]
-      have := congrFun (hGinv _ hT) ⟨w, hw⟩
-      simp only [Function.comp_apply] at this
-      rw [UpperHalfPlane.modular_T_zpow_smul] at this
-      rw [← this]
-      congr 1
-      apply UpperHalfPlane.ext
-      simp [UpperHalfPlane.coe_vadd, add_comm]
-    · have hw0 : Complex.im w ≤ 0 := not_lt.mp hw
-      have hw' : Complex.im (w + N) ≤ 0 := by simpa using hw0
-      simp only [Function.comp_apply, ofComplex_apply_of_im_nonpos hw',
-        ofComplex_apply_of_im_nonpos hw0]
+  have hGper : Function.Periodic (G ∘ ofComplex) N :=
+    periodic_comp_ofComplex_of_gamma_invariant hGinv
   obtain ⟨d, p, hpK, hprel⟩ := hint
   have hcKP : ∀ i : Fin d, KPole K N (fun τ => (p i).eval (jf τ)) := fun i =>
     kPole_polyEval (kPole_jf K hjf) (hpK i)
@@ -932,11 +937,11 @@ theorem solution
     (P Q : MvPolynomial (Option {v : Fin 2 → ZMod N // v ≠ 0}) ℂ)
     (hPK : ∀ m, P.coeff m ∈ K) (hQK : ∀ m, Q.coeff m ∈ K)
     (hQ0 : MvPolynomial.aeval (fun o : Option {v : Fin 2 → ZMod N // v ≠ 0} =>
-      o.elim jf fun v => fricke v.1) Q ≠ 0)
+      o.elim jf fun v => fricke v.val) Q ≠ 0)
     (hGQ : G * MvPolynomial.aeval (fun o : Option {v : Fin 2 → ZMod N // v ≠ 0} =>
-        o.elim jf fun v => fricke v.1) Q =
+        o.elim jf fun v => fricke v.val) Q =
       MvPolynomial.aeval (fun o : Option {v : Fin 2 → ZMod N // v ≠ 0} =>
-        o.elim jf fun v => fricke v.1) P)
+        o.elim jf fun v => fricke v.val) P)
     (hint : ∃ (d : ℕ) (p : Fin d → Polynomial ℂ), (∀ (i : Fin d) (n : ℕ), (p i).coeff n ∈ K) ∧
       ∀ τ : ℍ, G τ ^ d + ∑ i : Fin d, (p i).eval (jf τ) * G τ ^ (i : ℕ) = 0) :
     ∃ m : ℕ, Function.Periodic ((G * ModularForm.discriminant ^ m) ∘ UpperHalfPlane.ofComplex) N ∧
@@ -993,11 +998,11 @@ theorem WLight.exists_qExpansion_coeff_mem_of_mdifferentiable_levelFraction
     (P Q : MvPolynomial (Option {v : Fin 2 → ZMod N // v ≠ 0}) ℂ)
     (hPK : ∀ m, P.coeff m ∈ K) (hQK : ∀ m, Q.coeff m ∈ K)
     (hQ0 : MvPolynomial.aeval (fun o : Option {v : Fin 2 → ZMod N // v ≠ 0} =>
-      o.elim jf fun v => fricke v.1) Q ≠ 0)
+      o.elim jf fun v => fricke v.val) Q ≠ 0)
     (hGQ : G * MvPolynomial.aeval (fun o : Option {v : Fin 2 → ZMod N // v ≠ 0} =>
-        o.elim jf fun v => fricke v.1) Q =
+        o.elim jf fun v => fricke v.val) Q =
       MvPolynomial.aeval (fun o : Option {v : Fin 2 → ZMod N // v ≠ 0} =>
-        o.elim jf fun v => fricke v.1) P)
+        o.elim jf fun v => fricke v.val) P)
     (hint : ∃ (d : ℕ) (p : Fin d → Polynomial ℂ), (∀ (i : Fin d) (n : ℕ), (p i).coeff n ∈ K) ∧
       ∀ τ : ℍ, G τ ^ d + ∑ i : Fin d, (p i).eval (jf τ) * G τ ^ (i : ℕ) = 0) :
     ∃ m : ℕ, Function.Periodic ((G * ModularForm.discriminant ^ m) ∘ UpperHalfPlane.ofComplex) N ∧

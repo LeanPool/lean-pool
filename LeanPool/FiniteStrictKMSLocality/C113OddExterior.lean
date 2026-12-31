@@ -45,15 +45,15 @@ theorem ordered_minors_detect {p : ℕ} (S : Matrix ι ι F) (hS : S.det ≠ 0)
   have hv : exteriorPower.map p S.mulVecLin v = 0 := by
     apply w.repr.injective
     ext u
-    simpa only [v, map_sum, map_smul, Finset.sum_apply', Finsupp.smul_apply, smul_eq_mul,
-      hentry, mul_comm, map_zero, Finsupp.zero_apply] using h u
+    simpa only [v, map_sum, map_smul, sum_apply, smul_apply, smul_eq_mul,
+      hentry, mul_comm, map_zero, zero_apply] using h u
   have hinj := exteriorPower.map_injective_field (n := p) (f := S.mulVecLin) <|
     Matrix.mulVec_injective_of_isUnit
       ((Matrix.isUnit_iff_isUnit_det S).mpr (isUnit_iff_ne_zero.mpr hS))
   have vzero : v = 0 := hinj <| hv.trans (map_zero _).symm
   funext j
   have hj := congrArg (fun x => w.repr x j) vzero
-  simpa [v, Finset.sum_apply', Basis.repr_self, Finsupp.single_apply, eq_comm] using hj
+  simpa [v, sum_apply, Basis.repr_self, Finsupp.single_apply, eq_comm] using hj
 
 variable {l q p : ℕ}
 

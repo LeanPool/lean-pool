@@ -45,7 +45,7 @@ theorem torusHeatDerivativeProfile_apply (M : ℕ) (u : ℝ) :
 /-- The tensor Fourier kernel with `2M` powers in coordinate `i` at frequency scale `a`. -/
 def torusWeightedHeatKernel (M : ℕ) (i : Fin 3) (a : ℝ) (x : Torus3) : ℂ :=
   (a : ℂ) ^ (2 * M) * ∏ j : Fin 3, ∑' k : ℤ,
-    torusHeatDerivativeProfile (if j = i then M else 0) ((k : ℝ) / a) * fourier k (x j)
+    torusHeatDerivativeProfile (if j = i then M else 0) ((k : ℝ) / a) * AddCircle.fourier k (x j)
 
 theorem continuous_torusWeightedHeatKernel (M : ℕ) (i : Fin 3) {a : ℝ} (ha : 0 < a) :
     Continuous (torusWeightedHeatKernel M i a) := by
@@ -64,7 +64,8 @@ theorem lintegral_torusWeightedHeatKernel_bound_uniform (M : ℕ) (i : Fin 3) :
   refine ⟨C, hC, fun a ha => ?_⟩
   have hm : Measurable (fun x : Torus3 =>
       ‖∏ j : Fin 3, ∑' k : ℤ,
-        torusHeatDerivativeProfile (if j = i then M else 0) ((k : ℝ) / a) * fourier k (x j)‖ₑ) := by
+        torusHeatDerivativeProfile (if j = i then M else 0) ((k : ℝ) / a) *
+          AddCircle.fourier k (x j)‖ₑ) := by
     apply Continuous.measurable
     apply Continuous.eNorm
     apply continuous_finsetProd
@@ -96,7 +97,8 @@ theorem mFourierCoeff_torusWeightedHeatKernel (M : ℕ) (i : Fin 3) {a : ℝ}
   calc
     _ = (a : ℂ) ^ (2 * M) * ∫ x : Torus3, UnitAddTorus.mFourier (-k) x *
         (∏ j : Fin 3, ∑' l : ℤ,
-          torusHeatDerivativeProfile (if j = i then M else 0) ((l : ℝ) / a) * fourier l (x j)) := by
+          torusHeatDerivativeProfile (if j = i then M else 0) ((l : ℝ) / a) *
+            AddCircle.fourier l (x j)) := by
       rw [← integral_const_mul]
       apply integral_congr_ae
       filter_upwards [] with x

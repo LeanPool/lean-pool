@@ -157,7 +157,10 @@ theorem actual_static_density_eq30 {α κ T : ℝ}
         congr 1
         rw [heps]
         field_simp [hc.ne']
-  exact ⟨memLp_iff.2 (hbound.trans_lt ENNReal.ofReal_lt_top), hbound⟩
+  have hErr : MemLp e 2 Q := by
+    rw [memLp_iff_eLpNorm_of_pos (by norm_num : (0 : ℝ≥0∞) < 2)]
+    exact hbound.trans_lt ENNReal.ofReal_lt_top
+  exact ⟨hErr, hbound⟩
 
 /-- At fixed positive spring, Eqs. (27)–(28) and the square-root expansion of Appendix B
 give the stationary Hellinger coefficient as the squared Hermite-profile norm divided by four. -/

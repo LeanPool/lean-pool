@@ -81,7 +81,7 @@ theorem covOn {T : Type*} [TopologicalSpace T] {ι₀ : T → ℂ} (hι : IsOpen
         (fun t _ => hinj _ ⟨_, rfl⟩)
         (fun t ht => by rw [comp_apply, comp_apply, e t ht, e' t ht]) hv₀ (congrArg ι₀ h) v
         hv)
-  choose G g1 g3 g4 using fun i : ι => hl y hyb i.1 i.2
+  choose G g1 g3 g4 using fun i : ι => hl y hyb i.val i.property
   let f : T → ℂ := fun t => P (ι₀ t)
   have hfc : Continuous f := hP.comp_continuous hι.continuous fun t => ⟨t, rfl⟩
   let U : ι → Set T := fun i => {e | f e ∈ ball y r ∧ G i (f e) = e}
@@ -323,7 +323,7 @@ lemma order_eq {F k : ℂ → ℂ} {σ : ℤ} (hF : DifferentiableOn ℂ F (ball
     have k4 : g (exp (-ζ)) ≠ 0 := fun h => by
       rw [h, zero_div] at k2
       exact zero_notMem_slitPlane k2
-    rw [k1, ← exp_nat_mul] at k3
+    rw [k1, ← exp_natCast_mul] at k3
     have k5 : exp (((m : ℂ) - σ) * ζ + k ζ) = exp (-(σ * ζ) + k ζ) * exp (m * ζ) := by
       rw [← exp_add]; congr 1; ring
     simp only [hf]

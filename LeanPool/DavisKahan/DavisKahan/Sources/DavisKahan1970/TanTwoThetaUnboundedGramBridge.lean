@@ -279,7 +279,7 @@ theorem blockCompression_mul_reflectionOperator
   ext x
   simp only [blockCompression, ContinuousLinearMap.coe_comp, Function.comp_apply,
     mul_apply_eq_comp, Submodule.subtypeL_apply]
-  rw [Submodule.reflectionOperator_apply_of_mem Γ x.2]
+  rw [Submodule.reflectionOperator_apply_of_mem Γ x.property]
 
 /-- **A `Γ → Γᗮ` compression only sees the `Γᗮ ← Γ` block of a diagonal pair.**
 
@@ -297,9 +297,9 @@ theorem blockCompression_diagonalPair
       = blockCompression Γᗮ Γ K := by
   ext x
   have hzero : Γᗮ.starProjection (x : G) = 0 :=
-    Submodule.starProjection_orthogonal_apply_eq_zero x.2
+    Submodule.starProjection_orthogonal_apply_eq_zero x.property
   have hself : Γ.starProjection (x : G) = (x : G) :=
-    Submodule.starProjection_eq_self_iff.mpr x.2
+    Submodule.starProjection_eq_self_iff.mpr x.property
   simp only [blockCompression, diagonalPair, ContinuousLinearMap.coe_comp,
     Function.comp_apply, add_apply, Submodule.subtypeL_apply,
     hzero, hself, map_zero, add_zero, Submodule.adjoint_subtypeL]
@@ -362,12 +362,12 @@ theorem coe_gramOperator_reflectionSineCorner_apply (hZsa : IsSelfAdjoint Z)
   rw [reflectionSineCorner, coe_gramOperator_blockCompression_apply,
     hZsa.adjoint_eq]
   have h1 : Uᗮ.starProjection (Z (y : H)) = U.offDiagonalPart Z (y : H) :=
-    (TauCeti.offDiagonalPart_apply_of_mem U Z y.2).symm
+    (TauCeti.offDiagonalPart_apply_of_mem U Z y.property).symm
   rw [h1]
   have h2 : U.starProjection (Z (U.offDiagonalPart Z (y : H))) =
       U.offDiagonalPart Z (U.offDiagonalPart Z (y : H)) :=
     (TauCeti.offDiagonalPart_apply_of_mem_orthogonal U Z
-      (TauCeti.offDiagonalPart_mem_orthogonal_of_mem U Z y.2)).symm
+      (TauCeti.offDiagonalPart_mem_orthogonal_of_mem U Z y.property)).symm
   rw [h2]
 
 /-- The Gram operator of the directed tangent corner is the ambient `T⋆T`,
@@ -380,13 +380,13 @@ theorem coe_gramOperator_reflectionTangentCorner_apply
         unboundedReflectionTangent U Z) (y : H) := by
   rw [reflectionTangentCorner, coe_gramOperator_blockCompression_apply]
   have hTy : unboundedReflectionTangent U Z (y : H) ∈ Uᗮ :=
-    unboundedReflectionTangent_mem_orthogonal_of_mem U Z hCC y.2
+    unboundedReflectionTangent_mem_orthogonal_of_mem U Z hCC y.property
   rw [Submodule.starProjection_eq_self_iff.mpr hTy]
   have hG : ((unboundedReflectionTangent U Z).adjoint *
       unboundedReflectionTangent U Z) (y : H) ∈ U := by
     rw [adjoint_mul_unboundedReflectionTangent U Z hZsa hZ2 hCC]
     simp only [_root_.sub_apply, _root_.one_apply_eq_self]
-    exact U.sub_mem (ringInverse_diagonalPart_sq_mem_of_mem U Z hCC y.2) y.2
+    exact U.sub_mem (ringInverse_diagonalPart_sq_mem_of_mem U Z hCC y.property) y.property
   rw [show (unboundedReflectionTangent U Z).adjoint
         (unboundedReflectionTangent U Z (y : H)) =
       ((unboundedReflectionTangent U Z).adjoint *
@@ -423,7 +423,7 @@ theorem norm_reflectionSineCorner_le :
   have hcoe : ((reflectionSineCorner U Z y : Uᗮ) : H) =
       U.offDiagonalPart Z (y : H) := by
     rw [reflectionSineCorner, coe_blockCompression_apply]
-    exact (TauCeti.offDiagonalPart_apply_of_mem U Z y.2).symm
+    exact (TauCeti.offDiagonalPart_apply_of_mem U Z y.property).symm
   have hn : ‖reflectionSineCorner U Z y‖ = ‖U.offDiagonalPart Z (y : H)‖ := by
     rw [← hcoe]
     rfl

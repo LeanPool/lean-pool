@@ -48,7 +48,7 @@ lemma smooth_of_immersion {d : ℕ} {X : Scheme} {R : CommRingCat} {b : Fin d �
   obtain ⟨⟨ρ, hρ⟩, α, rfl⟩ := map_surjective (hW.fromSpec ≫ s), landsIn_opensRange.1
     (hW.opensRange_fromSpec ▸ hb)
   have := Spec_iff.1 (hρ ▸ locallyOfFiniteType_comp ..)
-  algebraize [ρ.hom, ϑ.comp α.1]
+  algebraize [ρ.hom, ϑ.comp α.hom']
   have ⟨ι, x, _, hx, li⟩ := exists_linearIndependent' k (mk B k _ 1 ∘ D R B)
   simp only [Set.range_comp _ (D ..), mk_apply, ← Submodule.baseChange_span,
     span_range_derivation, Submodule.baseChange_top] at hx
@@ -57,12 +57,12 @@ lemma smooth_of_immersion {d : ℕ} {X : Scheme} {R : CommRingCat} {b : Fin d �
     hW.fromSpec) _ _ fun l ↦ ext_on_range hx ∘ _] <;> simp [← hρ, ← Spec.map_comp, B,
     ← map_comp_assoc, cancel_mono, forall_and, TrivSqZeroExt.ext_iff, tmul_add,
     ← algebraMap_toAlgebra ρ.hom] <;> tauto
-  obtain ⟨z, rfl⟩ := i.2.surjective_comp_right x
+  obtain ⟨z, rfl⟩ := i.inj'.surjective_comp_right x
   let p := PrimeSpectrum.comap (algebraMap B k) ⊥
   let A := MvPolynomial (Fin d) R
   let e := mvPolynomialBasis R (Fin d)
   let evaluation : A →ₐ[R] B := MvPolynomial.aeval z
-  algebraize [(Ideal.ResidueField.liftₐ p.1 (ofId ..) le_rfl fun _ ↦ .mk0 _).1,
+  algebraize [(Ideal.ResidueField.liftₐ p.asIdeal (ofId ..) le_rfl fun _ ↦ .mk0 _).toRingHom,
     evaluation.toRingHom]
   obtain ⟨hw, _, _, _ : IsIntegrallyClosed (MvPolynomial (Fin d) R)⟩ := ha ▸ hb.comp _,
     FiniteType.of_restrictScalars_finiteType R A B, IsStandardSmooth.of_basis_kaehlerDifferential e
@@ -70,14 +70,15 @@ lemma smooth_of_immersion {d : ℕ} {X : Scheme} {R : CommRingCat} {b : Fin d �
     (finSuccEquiv R _).symm.toRingEquiv
   have ⟨f, hf, C, π, hπ⟩ := (unramifiedLocus_eq_compl_support.ge (
     have := (mem_support_iff_nontrivial_residueField_tensorProduct p).1 ·
-    have := (AlgebraTensorModule.cancelBaseChange B p.1.ResidueField k k Ω[B⁄A]).symm.nontrivial
+    have := (AlgebraTensorModule.cancelBaseChange B p.asIdeal.ResidueField k k
+    Ω[B⁄A]).symm.nontrivial
     ne_zero_of_surjective (baseChange_surjective k (map_surjective R A _)) (ext_on_range hx (by
     simp [← (id (aeval_X ..) : algebraMap A B _ = _)]))) :
     IsUnramifiedAt A _).exists_hasStandardEtaleSurjectionOn
   obtain ⟨⟨β, rfl⟩ : ∃ β, ofHom (algebraMap B (Away f)) ≫ β = α, ⟨⟨G⟩⟩, r⟩ := ⟨_, hom_ext (lift_comp
     _ (.of_map ϑ _ (.mk0 _ hf)))⟩, instIsStandardEtaleRing C,
     (isRegularOn_ofSection · |> (h.1 · hw))
-  algebraize [β.1, β.1.comp (algebraMap A _)]
+  algebraize [β.hom', β.hom'.comp (algebraMap A _)]
   have hx := (G.hasMap.map π).map (algHom _ _ V)
   let values (w : Fin d → ℂ) (j : Fin d) := PointFn.ofSection (z j) (.of ℂ) (φ w)
   let basePoint : B ⟶ CommRingCat.of ℂ := (ofHom (algebraMap B (Away f)) ≫ β) ≫ ofHom V.subtype
@@ -111,7 +112,7 @@ lemma smooth_of_immersion {d : ℕ} {X : Scheme} {R : CommRingCat} {b : Fin d �
     have inBasicOpen : LandsIn (φ w) (X.basicOpen (evaluation Q)) :=
       (landsIn_basicOpen lands _).2 (isUnit_iff_ne_zero.2 different)
     have earlier : LandsIn (φ b) (X.basicOpen (evaluation Q)) :=
-      landsIn_iff_mem.2 (specializes.mem_open (X.basicOpen (evaluation Q)).2
+      landsIn_iff_mem.2 (specializes.mem_open (X.basicOpen (evaluation Q)).is_open'
         (landsIn_iff_mem.1 inBasicOpen))
     exact ((landsIn_basicOpen landsBase _).1 earlier).ne_zero baseZero
   let derivative : (Fin d → ℂ) →L[ℂ] (Fin d → ℂ) :=
@@ -131,14 +132,15 @@ lemma smooth_of_immersion {d : ℕ} {X : Scheme} {R : CommRingCat} {b : Fin d �
     simpa [← hτ.fst_comp, specMap] using
       congr(specMap $((FormallyUnramified.of_surjective π hπ).ext'
         _ ⟨2, kerIdeal_sq ℂ ℂ⟩
-        ⟨(inlHom ..).comp ((fstHom ..).1.comp τ.hom), fun Q ↦ by
-          have := And.intro (hτ.comp_base_eq hs) (hτ W <| z ·)
-          simp [derivative, values, ← hρ, ← map_comp_assoc, ← Spec.map_comp,
-            _root_.funext_iff] at this h0
-          apply Q.induction_on <;>
-            simp +contextual [A, evaluation, algebraMap_toAlgebra, algebraMap_eq_inl,
-              IsScalarTower.algebraMap_apply A B, *]⟩
-        ⟨τ.hom, by tauto⟩ (by tauto)).1 ≫ _)
+        { toRingHom := (inlHom ..).comp ((fstHom ℂ ℂ ℂ).toRingHom.comp τ.hom)
+          commutes' := fun Q ↦ by
+            have := And.intro (hτ.comp_base_eq hs) (hτ W <| z ·)
+            simp [derivative, values, ← hρ, ← map_comp_assoc, ← Spec.map_comp,
+              _root_.funext_iff] at this h0
+            apply Q.induction_on <;>
+              simp +contextual [A, evaluation, algebraMap_toAlgebra, algebraMap_eq_inl,
+                IsScalarTower.algebraMap_apply A B, *] }
+        { toRingHom := τ.hom, commutes' := by tauto } (by tauto)).toRingHom ≫ _)
   have faithful : FaithfulSMul A V := (faithfulSMul_iff_algebraMap_injective A V).2
     (.of_ker _ fun Q hQ ↦ MvPolynomial.map_injective _ hi (MvPolynomial.funext (by
       intro w

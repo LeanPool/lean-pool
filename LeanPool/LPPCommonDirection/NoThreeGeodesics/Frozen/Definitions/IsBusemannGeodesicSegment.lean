@@ -27,6 +27,6 @@ namespace LPP.NoThreeGeodesics
 every traversed edge is minimal; there is no terminal-vertex condition. -/
 def IsBusemannGeodesicSegment (ω : WeightEnvironment) (B : RecoveringCocycle ω)
     {u : Lattice} {d : ℕ × ℕ} (σ : Path u d) : Prop :=
-  CalibratesFinitePath ω B.1 σ
+  CalibratesFinitePath ω B.val σ
 
 end LPP.NoThreeGeodesics

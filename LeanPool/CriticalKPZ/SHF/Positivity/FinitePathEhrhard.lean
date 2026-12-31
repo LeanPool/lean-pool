@@ -272,34 +272,34 @@ theorem profileP2Fun_eq_finitePathMass_terminal (β : ℝ) (a b : ℕ) (ν f : S
     (A : Finset Site) (hνA : ∀ w ∉ A, ν w = 0) (ω : Disorder) :
     profileP2Fun β a b ν f ω =
       PolymerCalculus.finitePathMass β a (b - a)
-        (fun y : {w // w ∈ A} => y.1)
+        (fun y : {w // w ∈ A} => y.val)
         (fun p : {w // w ∈ A} × (Fin (b - a) → Fin 4) =>
-          ν p.1.1 * f (walkPosition p.1.1 p.2 (b - a)) * ((4 : ℝ)⁻¹ ^ (b - a))) ω := by
+          ν p.1.val * f (walkPosition p.1.val p.2 (b - a)) * ((4 : ℝ)⁻¹ ^ (b - a))) ω := by
   classical
   let Starts := {w // w ∈ A}
-  let w : Starts → Site := fun y => y.1
+  let w : Starts → Site := fun y => y.val
   let c : Starts × (Fin (b - a) → Fin 4) → ℝ := fun p =>
-    ν p.1.1 * f (walkPosition p.1.1 p.2 (b - a)) * ((4 : ℝ)⁻¹ ^ (b - a))
+    ν p.1.val * f (walkPosition p.1.val p.2 (b - a)) * ((4 : ℝ)⁻¹ ^ (b - a))
   have hStart : (Finset.univ : Finset Starts) = A.attach := by
     ext y
     simp [Starts]
   rw [Polymer.profileP2Fun_eq_sum β a b ν f A hνA ω]
   calc
     (∑ y ∈ A, ν y * ∑' z, pointToPoint β a (b - a) y z ω * f z) =
-        ∑ y ∈ A.attach, ν y.1 * ∑' z,
-          pointToPoint β a (b - a) y.1 z ω * f z := by
+        ∑ y ∈ A.attach, ν y.val * ∑' z,
+          pointToPoint β a (b - a) y.val z ω * f z := by
             exact (Finset.sum_attach A
               (fun y => ν y * ∑' z, pointToPoint β a (b - a) y z ω * f z)).symm
-    _ = ∑ y : Starts, ν y.1 * ∑' z,
-          pointToPoint β a (b - a) y.1 z ω * f z := by rw [← hStart]
-    _ = ∑ y : Starts, ν y.1 * ∑ s : Fin (b - a) → Fin 4,
-          (4 : ℝ)⁻¹ ^ (b - a) * Polymer.pathWeight β a y.1 s ω *
-            f (walkPosition y.1 s (b - a)) := by
+    _ = ∑ y : Starts, ν y.val * ∑' z,
+          pointToPoint β a (b - a) y.val z ω * f z := by rw [← hStart]
+    _ = ∑ y : Starts, ν y.val * ∑ s : Fin (b - a) → Fin 4,
+          (4 : ℝ)⁻¹ ^ (b - a) * Polymer.pathWeight β a y.val s ω *
+            f (walkPosition y.val s (b - a)) := by
               apply Finset.sum_congr rfl
               intro y hy
               rw [Polymer.tsum_pointToPoint_mul]
     _ = ∑ y : Starts, ∑ s : Fin (b - a) → Fin 4,
-          c (y, s) * Real.exp (PolymerCalculus.pathEnergy β a y.1 s ω) := by
+          c (y, s) * Real.exp (PolymerCalculus.pathEnergy β a y.val s ω) := by
             apply Finset.sum_congr rfl
             intro y hy
             rw [Finset.mul_sum]
@@ -321,13 +321,13 @@ theorem truncatedHeatPairing_eq_finitePathMass (ϑ : ℝ) {N : ℕ} (hN : 1 ≤ 
     truncatedHeatPairing ϑ N s t δ x h₀ K ω =
       PolymerCalculus.finitePathMass (criticalBeta ϑ N) (evenCeil (N * s))
         (evenCeil (N * t) - evenCeil (N * s))
-        (fun y : {w // w ∈ truncatedHeatStartSites N K} => y.1)
+        (fun y : {w // w ∈ truncatedHeatStartSites N K} => y.val)
         (fun p : {w // w ∈ truncatedHeatStartSites N K} ×
             (Fin (evenCeil (N * t) - evenCeil (N * s)) → Fin 4) =>
-          (∫ y in cell N p.1.1, heatKernel δ (y - x) *
+          (∫ y in cell N p.1.val, heatKernel δ (y - x) *
             Set.indicator (Metric.closedBall (0 : Plane) K) (fun _ => (1 : ℝ)) y) *
           cellAverage N (fun y => Real.exp (h₀ y))
-            (walkPosition p.1.1 p.2 (evenCeil (N * t) - evenCeil (N * s))) *
+            (walkPosition p.1.val p.2 (evenCeil (N * t) - evenCeil (N * s))) *
           ((4 : ℝ)⁻¹ ^ (evenCeil (N * t) - evenCeil (N * s)))) ω := by
   classical
   let A := truncatedHeatStartSites N K
@@ -548,9 +548,9 @@ theorem isEhrhardType_log_truncatedHeatPairing (ϑ : ℝ) {s t δ : ℝ}
     Set.indicator (Metric.closedBall (0 : Plane) K) (fun _ => (1 : ℝ)) y
   let f : Site → ℝ := cellAverage N (fun y => Real.exp (h₀ y))
   let Starts := {w // w ∈ A}
-  let wfun : Starts → Site := fun y => y.1
+  let wfun : Starts → Site := fun y => y.val
   let c : Starts × (Fin n → Fin 4) → ℝ := fun p =>
-    ν p.1.1 * f (walkPosition p.1.1 p.2 n) * ((4 : ℝ)⁻¹ ^ n)
+    ν p.1.val * f (walkPosition p.1.val p.2 n) * ((4 : ℝ)⁻¹ ^ n)
   have hnEven : Even n := by
     obtain ⟨u, hu⟩ := evenCeil_even (N * s)
     obtain ⟨v, hv⟩ := evenCeil_even (N * t)

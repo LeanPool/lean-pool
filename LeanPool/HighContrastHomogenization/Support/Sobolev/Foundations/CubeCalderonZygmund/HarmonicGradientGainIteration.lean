@@ -122,7 +122,7 @@ noncomputable def HarmonicEuclideanGradientGain.fromScalar {d : ℕ}
     have hhilbert : MeasureTheory.AEStronglyMeasurable
         (fun x => HilbertVec.ofVec (u.grad x)) μ := by
       simpa using (HilbertVec.ofVecL d).continuous.comp_aestronglyMeasurable hvec
-    refine MeasureTheory.memLp_iff.2 ?_
+    refine MeasureTheory.memLp_iff_eLpNorm_of_isFiniteMeasure.2 ?_
     have hsum : ∑ i : Fin d,
         MeasureTheory.eLpNorm (fun x => u.grad x i) r.exponent μ ≤
         (d : ℝ≥0∞) * (G.constantValue * ∑ j : Fin d,
@@ -799,7 +799,7 @@ noncomputable def HarmonicGradientGain.upgrade {d : ℕ} (hd : 0 < d)
       _ = K * R := by simp [K]; ring
   refine ⟨K, hKpos, hKtop, ?_, hpoint⟩
   intro Q u h i
-  refine MeasureTheory.memLp_iff.2 ?_
+  refine MeasureTheory.memLp_iff_eLpNorm_of_isFiniteMeasure.2 ?_
   apply lt_of_le_of_lt (hpoint Q u h i)
   exact lt_top_iff_ne_top.mpr (ENNReal.mul_ne_top hKtop
     ((ENNReal.sum_ne_top).2 fun j _ =>
@@ -816,7 +816,7 @@ noncomputable def HarmonicGradientGain.downgrade {d : ℕ} {r s : FiniteLpExpone
     let : MeasureTheory.IsProbabilityMeasure
         (normalizedCubeMeasure (centralDescendant Q depth)) :=
       ⟨normalizedCubeMeasure_apply_univ _⟩
-    refine MeasureTheory.memLp_iff.2 ?_
+    refine MeasureTheory.memLp_iff_eLpNorm_of_isFiniteMeasure.2 ?_
     apply lt_of_le_of_lt
       (MeasureTheory.eLpNorm_le_eLpNorm_of_exponent_le hsr)
     exact lt_of_le_of_lt (G.bound Q u h i)

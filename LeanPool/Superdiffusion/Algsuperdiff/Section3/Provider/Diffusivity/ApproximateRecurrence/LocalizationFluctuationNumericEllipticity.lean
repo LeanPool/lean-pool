@@ -345,7 +345,7 @@ theorem integral_gaugedEllipticitySum_rpow_eight_le (d : ℕ) : ∃ C : ℝ, 0 <
     gaugedEllipticitySum_eq_cutoffObservables M m m M.shellPrefix.gamma_pos
       ((Annealed.sigmaBar M (m - 1) : ℝ)) omega
   have hsigpos : (0 : ℝ) < (Annealed.sigmaBar M (m - 1) : ℝ) :=
-    (Annealed.sigmaBar M (m - 1)).2
+    (Annealed.sigmaBar M (m - 1)).property
   have hX0 : ∀ omega : Cutoff.CutoffSample d,
       0 ≤ gaugedEllipticitySum (Annealed.sigmaBar M (m - 1) : ℝ) (originCube d m)
         M.gamma (Cutoff.coefficientCutoffTriadicCoeffFamily M m omega) := fun omega =>
@@ -404,7 +404,7 @@ theorem integral_gaugedEllipticitySum_pow_four_le (d : ℕ) : ∃ C : ℝ, 0 < C
       (Cutoff.coefficientCutoffTriadicCoeffFamily M m omega) with hXdef
   have hgammaPos : 0 < M.gamma := M.shellPrefix.gamma_pos
   have hsigpos : (0 : ℝ) < (Annealed.sigmaBar M (m - 1) : ℝ) :=
-    (Annealed.sigmaBar M (m - 1)).2
+    (Annealed.sigmaBar M (m - 1)).property
   have hX0 : ∀ omega, 0 ≤ X omega := fun omega =>
     gaugedEllipticitySum_nonneg (originCube d m) _ hsigpos.le hgammaPos
   -- the eighth power is integrable, and its integral is the bounded one

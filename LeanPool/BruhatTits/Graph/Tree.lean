@@ -51,7 +51,7 @@ lemma _root_.SimpleGraph.Walk.exists_repr_isChain {x y : Vertices R} (p : BTgrap
   induction p using SimpleGraph.Walk.rec with
   | nil =>
     rename_i u
-    refine Quotient.inductionOn' u (fun L ↦ ?_)
+    refine Quotient.inductionOn u (fun L ↦ ?_)
     refine ⟨[L], singleton_isChain L, by rfl⟩
   | @cons u v w hadj p ih =>
     obtain ⟨l, hchain, hl⟩ := ih

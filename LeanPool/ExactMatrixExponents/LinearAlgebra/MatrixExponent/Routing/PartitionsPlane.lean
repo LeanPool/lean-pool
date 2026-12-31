@@ -88,8 +88,8 @@ theorem flat_nonempty {d : ℕ} (h : d ≤ Module.finrank K V) : Nonempty (Flat 
 variable [Finite V]
 
 /-- Reindexes `(Fin 2 → K)` and `ₗ[K] P.1` by an equivalence. -/
-def planeChart (P : VPlane K V) : (Fin 2 → K) ≃ₗ[K] P.1 :=
-  LinearEquiv.ofFinrankEq _ _ (by simp [P.2])
+def planeChart (P : VPlane K V) : (Fin 2 → K) ≃ₗ[K] P.val :=
+  LinearEquiv.ofFinrankEq _ _ (by simp [P.property])
 
 /-- In the case `none`, this construction gives `![0, 1]`. -/
 def ray : Option K → Fin 2 → K
@@ -104,17 +104,17 @@ theorem ray_ne_zero (d : Option K) : ray d ≠ 0 := by
 
 /-- The dir of type `VPoint K V` for the given inputs. -/
 def dir (P : VPlane K V) (d : Option K) : VPoint K V :=
-  ⟨Submodule.span K {((planeChart P (ray d) : P.1) : V)}, finrank_span_singleton (by
+  ⟨Submodule.span K {((planeChart P (ray d) : P.val) : V)}, finrank_span_singleton (by
     simpa using (planeChart P).map_ne_zero_iff.mpr (ray_ne_zero d))⟩
 
 /-- Computes the flag point by the application `dir i.1 i.2`. -/
 def flagPoint (i : VFlag K V) : VPoint K V := dir i.1 i.2
 
-theorem dir_le (P : VPlane K V) (d : Option K) : (dir P d).1 ≤ P.1 :=
-  (Submodule.span_singleton_le_iff_mem _ _).mpr (planeChart P (ray d)).2
+theorem dir_le (P : VPlane K V) (d : Option K) : (dir P d).val ≤ P.val :=
+  (Submodule.span_singleton_le_iff_mem _ _).mpr (planeChart P (ray d)).property
 
 theorem mem_dir (P : VPlane K V) (d : Option K) (w : Fin 2 → K) :
-    (planeChart P w : V) ∈ (dir P d).1 ↔ projection w d = 0 := by
+    (planeChart P w : V) ∈ (dir P d).val ↔ projection w d = 0 := by
   change (planeChart P w : V) ∈ Submodule.span K {(planeChart P (ray d) : V)} ↔ _
   rw [Submodule.mem_span_singleton]
   constructor
@@ -148,30 +148,31 @@ theorem dir_injective (P : VPlane K V) : Function.Injective (dir P) := by
   · simp [projection, ray] at h
   · simpa [projection, ray, sub_eq_zero] using h
 
-theorem exists_dir (P : VPlane K V) (p : VPoint K V) (h : p.1 ≤ P.1) :
+theorem exists_dir (P : VPlane K V) (p : VPoint K V) (h : p.val ≤ P.val) :
     ∃ d, dir P d = p := by
   obtain ⟨v, hv⟩ := Module.finrank_pos_iff_exists_ne_zero.mp
-    (show 0 < Module.finrank K p.1 by rw [p.2]; decide)
-  let w := (planeChart P).symm ⟨v, h v.2⟩
+    (show 0 < Module.finrank K p.val by rw [p.property]; decide)
+  let w := (planeChart P).symm ⟨v, h v.property⟩
   have hw : (planeChart P w : V) = v := by simp [w]
   have zero_proj : ∃ d : Option K, projection w d = 0 := by
     by_cases h0 : w 0 = 0
     · exact ⟨none, h0⟩
     · exact ⟨some (w 1 / w 0), by simp [projection, h0]⟩
   obtain ⟨d, hd⟩ := zero_proj
-  have hdir : (v : V) ∈ (dir P d).1 := hw ▸ (mem_dir P d w).mpr hd
+  have hdir : (v : V) ∈ (dir P d).val := hw ▸ (mem_dir P d w).mpr hd
   have hv' : (v : V) ≠ 0 := fun he => hv (Subtype.ext he)
-  have unique (q : VPoint K V) (hq : (v : V) ∈ q.1) : Submodule.span K {(v : V)} = q.1 :=
+  have unique (q : VPoint K V) (hq : (v : V) ∈ q.val) : Submodule.span K {(v : V)} = q.val :=
     Submodule.eq_of_le_of_finrank_eq ((Submodule.span_singleton_le_iff_mem _ _).mpr hq)
-      ((finrank_span_singleton hv').trans q.2.symm)
-  exact ⟨d, Subtype.ext ((unique _ hdir).symm.trans (unique p v.2))⟩
+      ((finrank_span_singleton hv').trans q.property.symm)
+  exact ⟨d, Subtype.ext ((unique _ hdir).symm.trans (unique p v.property))⟩
 
 private def planesAt (p : VPoint K V) :
     {i : VFlag K V // flagPoint i = p} ≃
-      {S : Submodule K V // Module.finrank K S = 2 ∧ p.1 ≤ S} := by
+      {S : Submodule K V // Module.finrank K S = 2 ∧ p.val ≤ S} := by
   let f (i : {i : VFlag K V // flagPoint i = p}) :
-      {S : Submodule K V // Module.finrank K S = 2 ∧ p.1 ≤ S} :=
-    ⟨i.1.1.1, i.1.1.2, (congrArg Subtype.val i.2).symm.le.trans (dir_le i.1.1 i.1.2)⟩
+      {S : Submodule K V // Module.finrank K S = 2 ∧ p.val ≤ S} :=
+    ⟨i.val.1.val, i.val.1.property,
+        (congrArg Subtype.val i.property).symm.le.trans (dir_le i.val.1 i.val.2)⟩
   refine Equiv.ofBijective f ⟨?_, ?_⟩
   · rintro ⟨⟨P, d⟩, hd⟩ ⟨⟨Q, e⟩, he⟩ h
     have hpq := congrArg Subtype.val h
@@ -186,20 +187,20 @@ private def planesAt (p : VPoint K V) :
 
 private theorem same_degree (p q : VPoint K V) :
     Nonempty ({i : VFlag K V // flagPoint i = p} ≃ {i : VFlag K V // flagPoint i = q}) := by
-  let f := LinearEquiv.ofFinrankEq p.1 q.1 (p.2.trans q.2.symm)
+  let f := LinearEquiv.ofFinrankEq p.val q.val (p.property.trans q.property.symm)
   obtain ⟨g, hg⟩ := Submodule.exists_linearEquiv_restrict_eq f
   let e := Submodule.orderIsoMapComap g
   have he (S : Submodule K V) : Module.finrank K (e S) = Module.finrank K S :=
     g.finrank_map_eq S
-  have hm : e p.1 = q.1 := by
-    apply Submodule.eq_of_le_of_finrank_eq _ ((he _).trans (p.2.trans q.2.symm))
+  have hm : e p.val = q.val := by
+    apply Submodule.eq_of_le_of_finrank_eq _ ((he _).trans (p.property.trans q.property.symm))
     rintro _ ⟨x, hx, rfl⟩
-    change g x ∈ q.1
+    change g x ∈ q.val
     rw [← hg ⟨x, hx⟩]
-    exact (f ⟨x, hx⟩).2
+    exact (f ⟨x, hx⟩).property
   refine ⟨(planesAt p).trans ((e.toEquiv.subtypeEquiv ?_).trans (planesAt q).symm)⟩
   intro S
-  change (_ ∧ _) ↔ Module.finrank K (e S) = 2 ∧ q.1 ≤ e S
+  change (_ ∧ _) ↔ Module.finrank K (e S) = 2 ∧ q.val ≤ e S
   rw [he, ← hm, e.le_iff_le]
 
 theorem surjective_flagPoint (h : 2 ≤ Module.finrank K V) :
@@ -208,7 +209,7 @@ theorem surjective_flagPoint (h : 2 ≤ Module.finrank K V) :
   obtain ⟨P⟩ := flat_nonempty h
   let i : VFlag K V := (P, none)
   obtain ⟨e⟩ := same_degree (flagPoint i) p
-  exact ⟨_, (e ⟨i, rfl⟩).2⟩
+  exact ⟨_, (e ⟨i, rfl⟩).property⟩
 
 variable (K V)
 
@@ -233,9 +234,9 @@ theorem projective_plane_degree [DecidableEq (VPlane K V)] (P : VPlane K V) :
     #{i : VFlag K V | i.1 = P} = Fintype.card K + 1 := by
   rw [← Fintype.card_subtype, ← Fintype.card_option]
   apply Fintype.card_congr
-  exact { toFun := fun i => i.1.2
+  exact { toFun := fun i => i.val.2
           invFun := fun d => ⟨(P, d), rfl⟩
-          left_inv := fun i => Subtype.ext (Prod.ext i.2.symm rfl)
+          left_inv := fun i => Subtype.ext (Prod.ext i.property.symm rfl)
           right_inv := fun _ => rfl }
 
 theorem projective_incidence [DecidableEq (VPlane K V)] {Y : Type*} [MetricSpace Y]
@@ -477,38 +478,39 @@ namespace MatrixMultiplicationAllFields.MatrixExponent.Routing
 
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] [Finite V]
 
-private theorem point_le_point {p q : VPoint K V} (h : p.1 ≤ q.1) : p = q :=
-  Subtype.ext (Submodule.eq_of_le_of_finrank_eq h (p.2.trans q.2.symm))
+private theorem point_le_point {p q : VPoint K V} (h : p.val ≤ q.val) : p = q :=
+  Subtype.ext (Submodule.eq_of_le_of_finrank_eq h (p.property.trans q.property.symm))
 
 private theorem sup_rank (p q : VPoint K V) (h : p ≠ q) :
-    Module.finrank K ↥(p.1 ⊔ q.1) = 2 := by
-  have hlt : p.1 ⊓ q.1 < p.1 :=
+    Module.finrank K ↥(p.val ⊔ q.val) = 2 := by
+  have hlt : p.val ⊓ q.val < p.val :=
     lt_of_le_of_ne inf_le_left (fun e => h (point_le_point (e.symm.le.trans inf_le_right)))
   have hint := Submodule.finrank_lt_finrank_of_lt hlt
-  have he := Submodule.finrank_sup_add_finrank_inf_eq p.1 q.1
-  rw [p.2] at hint he
-  rw [q.2] at he
+  have he := Submodule.finrank_sup_add_finrank_inf_eq p.val q.val
+  rw [p.property] at hint he
+  rw [q.property] at he
   omega
 
 theorem joining_plane (p q : VPoint K V) (h : p ≠ q) :
-    ∃! P : VPlane K V, p.1 ≤ P.1 ∧ q.1 ≤ P.1 := by
+    ∃! P : VPlane K V, p.val ≤ P.val ∧ q.val ≤ P.val := by
   have hr := sup_rank p q h
   refine ⟨⟨_, hr⟩, ⟨le_sup_left, le_sup_right⟩, fun P hP => ?_⟩
-  exact Subtype.ext (Submodule.eq_of_le_of_finrank_eq (sup_le hP.1 hP.2) (hr.trans P.2.symm)).symm
+  exact Subtype.ext (Submodule.eq_of_le_of_finrank_eq (sup_le hP.1 hP.2)
+      (hr.trans P.property.symm)).symm
 
 private theorem exists_rep (p : VPoint K V) :
-    ∃ v : V, v ≠ 0 ∧ Submodule.span K {v} = p.1 := by
+    ∃ v : V, v ≠ 0 ∧ Submodule.span K {v} = p.val := by
   obtain ⟨v, hv⟩ := Module.finrank_pos_iff_exists_ne_zero.mp
-    (show 0 < Module.finrank K p.1 by rw [p.2]; decide)
+    (show 0 < Module.finrank K p.val by rw [p.property]; decide)
   have hv' : (v : V) ≠ 0 := fun e => hv (Subtype.ext e)
   exact ⟨v, hv', Submodule.eq_of_le_of_finrank_eq
-    ((Submodule.span_singleton_le_iff_mem _ _).mpr v.2) ((finrank_span_singleton hv').trans
-      p.2.symm)⟩
+    ((Submodule.span_singleton_le_iff_mem _ _).mpr v.property) ((finrank_span_singleton hv').trans
+      p.property.symm)⟩
 
 private def rep (p : VPoint K V) : V := (exists_rep p).choose
 
 private theorem rep_mem (p : VPoint K V) (S : Submodule K V) :
-    rep p ∈ S ↔ p.1 ≤ S := by
+    rep p ∈ S ↔ p.val ≤ S := by
   rw [← (exists_rep p).choose_spec.2, Submodule.span_singleton_le_iff_mem]
   rfl
 
@@ -519,7 +521,7 @@ private def evalRep (p : VPoint K V) : Module.Dual F (V →ₗ[K] F) where
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
-private theorem separate (p : VPoint K V) (S : Submodule K V) (h : ¬ p.1 ≤ S) :
+private theorem separate (p : VPoint K V) (S : Submodule K V) (h : ¬ p.val ≤ S) :
     ∃ f : V →ₗ[K] F, evalRep F p f ≠ 0 ∧ S ≤ f.ker := by
   have hn := mt (Subspace.forall_mem_dualAnnihilator_apply_eq_zero_iff S (rep p)).mp
     (mt (rep_mem p S).mp h)
@@ -545,10 +547,10 @@ private theorem chart_abscissa :
   have hu (p : VPoint K V) (a : V →ₗ[K] F) : u p a = a (rep p) / f (rep p) := by
     simp [u, evalRep, div_eq_inv_mul]
   let D := {pq : VPoint K V × VPoint K V // pq.1 ≠ pq.2}
-  let m (i : D) := u i.1.1 - u i.1.2
+  let m (i : D) := u i.val.1 - u i.val.2
   have hm (i : D) : ∃ a, m i a ≠ 0 := by
     obtain ⟨⟨p, q⟩, hpq⟩ := i
-    obtain ⟨a, ha, hz⟩ := separate F p q.1 (fun h => hpq (point_le_point h))
+    obtain ⟨a, ha, hz⟩ := separate F p q.val (fun h => hpq (point_le_point h))
     have hz' : a (rep q) = 0 := hz ((rep_mem q _).mpr le_rfl)
     refine ⟨a, ?_⟩
     change u p a - u q a ≠ 0
@@ -564,7 +566,7 @@ private theorem chart_abscissa :
 theorem projective_chart :
     ∃ (a : VPoint K V → Fin 2 → F) (l : VPlane K V → Option F × F),
       Function.Injective a ∧ Function.Injective l ∧
-      ∀ p P, projection (a p) (l P).1 = (l P).2 ↔ p.1 ≤ P.1 := by
+      ∀ p P, projection (a p) (l P).1 = (l P).2 ↔ p.val ≤ P.val := by
   obtain ⟨f, g, hf, hg⟩ := chart_abscissa (K := K) (V := V) F
   let u (p : VPoint K V) := g (rep p) / f (rep p)
   let v (p : VPoint K V) := (f (rep p))⁻¹ • evalRep F p
@@ -576,18 +578,18 @@ theorem projective_chart :
   let s (P : VPlane K V) := (u (p₀ P) - u (p₁ P))⁻¹ • (v (p₀ P) - v (p₁ P))
   let b (P : VPlane K V) := v (p₀ P) - u (p₀ P) • s P
   let test (p : VPoint K V) (P : VPlane K V) := v p - u p • s P - b P
-  let D := {i : VPoint K V × VPlane K V // ¬ i.1.1 ≤ i.2.1}
-  have ht (i : D) : ∃ h, test i.1.1 i.1.2 h ≠ 0 := by
+  let D := {i : VPoint K V × VPlane K V // ¬ i.1.val ≤ i.2.val}
+  have ht (i : D) : ∃ h, test i.val.1 i.val.2 h ≠ 0 := by
     obtain ⟨⟨p, P⟩, hn⟩ := i
-    obtain ⟨h, hp, hP⟩ := separate F p P.1 hn
+    obtain ⟨h, hp, hP⟩ := separate F p P.val hn
     have h₀ : h (rep (p₀ P)) = 0 := hP ((rep_mem _ _).mpr (dir_le P none))
     have h₁ : h (rep (p₁ P)) = 0 := hP ((rep_mem _ _).mpr (dir_le P (some 0)))
     refine ⟨h, ?_⟩
     simpa [test, b, s, hv, h₀, h₁] using div_ne_zero (show h (rep p) ≠ 0 from hp) (hf p)
   obtain ⟨h, hh⟩ := Module.Dual.exists_forall_ne_zero_of_forall_exists
-    (fun i : D => test i.1.1 i.1.2) ht
+    (fun i : D => test i.val.1 i.val.2) ht
   have eqn (p : VPoint K V) (P : VPlane K V) :
-      v p h - s P h * u p = b P h ↔ p.1 ≤ P.1 := by
+      v p h - s P h * u p = b P h ↔ p.val ≤ P.val := by
     constructor
     · intro he
       by_contra hn
@@ -597,13 +599,13 @@ theorem projective_chart :
     · intro hp
       let k := h - s P h • g - b P h • f
       have iff_ker (q : VPoint K V) :
-          v q h - s P h * u q = b P h ↔ q.1 ≤ k.ker := by
+          v q h - s P h * u q = b P h ↔ q.val ≤ k.ker := by
         rw [← rep_mem, hv]
         change h (rep q) / f (rep q) - s P h * (g (rep q) / f (rep q)) = b P h ↔
           h (rep q) - s P h * g (rep q) - b P h * f (rep q) = 0
         rw [← mul_div_assoc, ← sub_div, div_eq_iff (hf q), sub_eq_zero]
-      have h₀ : (p₀ P).1 ≤ k.ker := (iff_ker _).mp (by simp [b, mul_comm])
-      have h₁ : (p₁ P).1 ≤ k.ker := by
+      have h₀ : (p₀ P).val ≤ k.ker := (iff_ker _).mp (by simp [b, mul_comm])
+      have h₁ : (p₁ P).val ≤ k.ker := by
         apply (iff_ker _).mp
         have he : (u (p₀ P) - u (p₁ P)) * s P h = v (p₀ P) h - v (p₁ P) h := by
           have hn : u (p₀ P) - u (p₁ P) ≠ 0 := sub_ne_zero.mpr (hg.ne (ne P))
@@ -611,18 +613,18 @@ theorem projective_chart :
         change v (p₁ P) h - s P h * u (p₁ P) = v (p₀ P) h - u (p₀ P) * s P h
         linear_combination he
       apply (iff_ker _).mpr
-      have hs : (p₀ P).1 ⊔ (p₁ P).1 = P.1 :=
+      have hs : (p₀ P).val ⊔ (p₁ P).val = P.val :=
         Submodule.eq_of_le_of_finrank_eq (sup_le (dir_le P none) (dir_le P (some 0)))
-          ((sup_rank _ _ (ne P)).trans P.2.symm)
+          ((sup_rank _ _ (ne P)).trans P.property.symm)
       rw [← hs] at hp
       exact hp.trans (sup_le h₀ h₁)
   let a (p : VPoint K V) := ![u p, v p h]
   let l (P : VPlane K V) := (some (s P h), b P h)
   have iff_mem (p : VPoint K V) (P : VPlane K V) :
-      projection (a p) (l P).1 = (l P).2 ↔ p.1 ≤ P.1 := eqn p P
+      projection (a p) (l P).1 = (l P).2 ↔ p.val ≤ P.val := eqn p P
   refine ⟨a, l, fun _ _ he => hg (congrFun he 0), ?_, iff_mem⟩
   intro P Q he
-  have hm (d : Option K) : (dir P d).1 ≤ Q.1 := by
+  have hm (d : Option K) : (dir P d).val ≤ Q.val := by
     rw [← iff_mem, ← he, iff_mem]
     exact dir_le P d
   exact (joining_plane _ _ (ne P)).unique ⟨dir_le P none, dir_le P (some 0)⟩
@@ -658,15 +660,15 @@ instance auxFintype [Fintype k] [Fintype W] [∀ j, Fintype (I j)]
 
 variable {k W} {V : Type} [AddCommGroup V] [Module k V] [Fintype V]
 
-private def planeCoords (P : VPlane k V) (T : Submodule k V) (hT : IsCompl T P.1) :
+private def planeCoords (P : VPlane k V) (T : Submodule k V) (hT : IsCompl T P.val) :
     V ≃ₗ[k] T × (Fin 2 → k) :=
-  (T.prodEquivOfIsCompl P.1 hT).symm.trans
+  (T.prodEquivOfIsCompl P.val hT).symm.trans
     ((LinearEquiv.refl k T).prodCongr (planeChart P).symm)
 
-private theorem plane_mem (P : VPlane k V) (T : Submodule k V) (hT : IsCompl T P.1)
-    (x y : V) : (planeCoords P T hT x).1 = (planeCoords P T hT y).1 ↔ x - y ∈ P.1 := by
+private theorem plane_mem (P : VPlane k V) (T : Submodule k V) (hT : IsCompl T P.val)
+    (x y : V) : (planeCoords P T hT x).1 = (planeCoords P T hT y).1 ↔ x - y ∈ P.val := by
   rw [← sub_eq_zero, ← Prod.fst_sub, ← map_sub]
-  exact Submodule.prodEquivOfIsCompl_symm_apply_fst_eq_zero T P.1 hT
+  exact Submodule.prodEquivOfIsCompl_symm_apply_fst_eq_zero T P.val hT
 
 /-- The chart labels of type `PlaneChart k W (Labels V I (Aux k W I R)) (fun j => I j → T) (fun
 j => I j → k) R` for the given inputs. -/
@@ -683,17 +685,18 @@ theorem PermSystem.motion_plane_action [Finite V] [Finite k] [Fintype W] [∀ j,
     [∀ j, Finite (R j)] {G : Type} [Group G]
     (M : PermSystem (Labels V I (Aux k W I R)) G) (P : VPlane k V) (hW : 4 < Module.finrank k W) :
     ∃ σ, PlaneAction (M.pull (motion I (Aux k W I R) (⊥ : Submodule k V)))
-      (M.pull (motion I (Aux k W I R) P.1)) (fun t => M.pull (motion I (Aux k W I R) (dir P t).1))
+      (M.pull (motion I (Aux k W I R) P.val)) (fun t => M.pull (motion I (Aux k W I R)
+          (dir P t).val))
       (affineGraph (K := k) (V := W)) σ := by
   classical
   let : Fintype V := Fintype.ofFinite V
   let : Fintype k := Fintype.ofFinite k
   let : ∀ j, Fintype (I j) := fun j => Fintype.ofFinite (I j)
   let : ∀ j, Fintype (R j) := fun j => Fintype.ofFinite (R j)
-  obtain ⟨T, hT⟩ := P.1.exists_isCompl
+  obtain ⟨T, hT⟩ := P.val.exists_isCompl
   let c := planeCoords P T hT.symm
   let s := chartLabels (W := W) I R c.toEquiv
-  have hP : preserving s.base = motion I (Aux k W I R) P.1 := by
+  have hP : preserving s.base = motion I (Aux k W I R) P.val := by
     ext g
     constructor
     · intro hg j x i
@@ -712,14 +715,14 @@ theorem PermSystem.motion_plane_action [Finite V] [Finite k] [Fintype W] [∀ j,
     · intro hg j x
       have hx : (g j x).1 = x.1 := funext fun i => sub_eq_zero.mp (hg j x i)
       exact congrArg (fun y => (fun i => (c (y i)).1, fun t i => (c (y i)).2 t)) hx
-  have hL (t : Option k) : preserving (s.projected t) ≤ motion I (Aux k W I R) (dir P t).1 := by
+  have hL (t : Option k) : preserving (s.projected t) ≤ motion I (Aux k W I R) (dir P t).val := by
     intro g hg j x i
     let u := (g j x).1 i
     let v := x.1 i
     have hm := (plane_mem P T hT.symm u v).mp (congrFun (congrArg Prod.fst (hg j x)) i)
-    let z : P.1 := ⟨u - v, hm⟩
+    let z : P.val := ⟨u - v, hm⟩
     have hz : (c (u - v)).2 = (planeChart P).symm z := by
-      change (planeChart P).symm ((T.prodEquivOfIsCompl P.1 hT.symm).symm (z : V)).2 = _
+      change (planeChart P).symm ((T.prodEquivOfIsCompl P.val hT.symm).symm (z : V)).2 = _
       rw [Submodule.prodEquivOfIsCompl_symm_apply_right]
     have hp : projection (c u).2 t = projection (c v).2 t := by
       have hp := congrFun (congrArg Prod.snd (hg j x)) i
@@ -746,7 +749,7 @@ omit [Fintype V] in
 theorem motion_plane_action [Finite V] [Finite k] [Fintype W] [∀ j, Finite (I j)]
     [∀ j, Finite (R j)] (P : VPlane k V) (hW : 4 < Module.finrank k W) :
     ∃ σ, PlaneAction (motion I (Aux k W I R) (⊥ : Submodule k V))
-      (motion I (Aux k W I R) P.1) (fun t => motion I (Aux k W I R) (dir P t).1)
+      (motion I (Aux k W I R) P.val) (fun t => motion I (Aux k W I R) (dir P t).val)
       (affineGraph (K := k) (V := W)) σ := by
   let : Fintype V := Fintype.ofFinite V
   let : Fintype k := Fintype.ofFinite k
@@ -780,7 +783,7 @@ private def affineFiber (k : Option K × V) :
     V ≃ {i : (Fin 2 → V) × Option K // affineGraph i = k} where
   toFun v := ⟨(affineParam k v, k.1), by
     rcases k with ⟨_ | s, b⟩ <;> simp [affineGraph, projection, affineParam]⟩
-  invFun i := affineCoord i.1.1 i.1.2
+  invFun i := affineCoord i.val.1 i.val.2
   left_inv v := by rcases k with ⟨_ | s, b⟩ <;> rfl
   right_inv i := by
     rcases i with ⟨⟨a, d⟩, rfl⟩
@@ -800,9 +803,9 @@ theorem affine_point_degree (a : Fin 2 → V) :
     #{i : (Fin 2 → V) × Option K | i.1 = a} = Fintype.card K + 1 := by
   rw [← Fintype.card_subtype, ← Fintype.card_option]
   apply Fintype.card_congr
-  exact { toFun := fun i => i.1.2
+  exact { toFun := fun i => i.val.2
           invFun := fun d => ⟨(a, d), rfl⟩
-          left_inv := fun i => Subtype.ext (Prod.ext i.2.symm rfl)
+          left_inv := fun i => Subtype.ext (Prod.ext i.property.symm rfl)
           right_inv := fun _ => rfl }
 
 theorem affine_incidence {Y : Type*} [MetricSpace Y] (C : Comparison Y)

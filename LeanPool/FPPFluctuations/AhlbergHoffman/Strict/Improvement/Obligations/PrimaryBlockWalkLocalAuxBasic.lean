@@ -59,7 +59,7 @@ theorem walkCode_copy {a b a' b' : ℤ × ℤ} (w : grid.Walk a b) (ha : a = a')
 
 /-- The support of the walk of `p` from the occurrence index `a` along `k` steps. -/
 theorem occWalk_support (p : ParametrizedWalk) (a : ℤ) (k : ℕ) :
-    (occWalk p a k).support = (List.range (k + 1)).map fun j : ℕ => p.1.1 (a + (j : ℤ)) := by
+    (occWalk p a k).support = (List.range (k + 1)).map fun j : ℕ => p.val.1 (a + (j : ℤ)) := by
   induction k with
   | zero => simp [occWalk]
   | succ k ih =>
@@ -75,7 +75,7 @@ theorem occWalk_support (p : ParametrizedWalk) (a : ℤ) (k : ℕ) :
 occurrences.
 -/
 theorem occSegment_shift {p q : ParametrizedWalk} {a b : ℤ} (κ : ℤ)
-    (h : ∀ c : ℤ, a ≤ c → c ≤ b → q.1.1 (c + κ) = p.1.1 c) :
+    (h : ∀ c : ℤ, a ≤ c → c ≤ b → q.val.1 (c + κ) = p.val.1 c) :
     occSegment q (a + κ) (b + κ) = occSegment p a b := by
   by_cases hab : a ≤ b
   · have hab' : a + κ ≤ b + κ := by omega

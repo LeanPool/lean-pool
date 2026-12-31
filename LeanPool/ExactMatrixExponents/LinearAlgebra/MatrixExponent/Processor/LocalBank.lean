@@ -63,7 +63,7 @@ theorem templates_uniform (hn : 2 ≤ n) (i : Fin n) (c : Class r) :
   let f : Templates hn i c ≃ Z :=
     { toFun := fun t => (e t.val).2
       invFun := fun j => ⟨e.symm (c, j), by rw [← he, e.apply_symm_apply]⟩
-      left_inv := fun t => Subtype.ext (e.symm_apply_eq.mpr (Prod.ext t.2.symm rfl))
+      left_inv := fun t => Subtype.ext (e.symm_apply_eq.mpr (Prod.ext t.property.symm rfl))
       right_inv := fun j => congrArg Prod.snd (e.apply_symm_apply (c, j)) }
   rw [Fintype.card_congr f]
   have hc : Fintype.card (Class r) = r ^ 3 := by simp [Class]; ring
@@ -88,8 +88,8 @@ open Classical in
 /-- Reindexes `A.Members hn R c` and `Templates hn R.1 c × Fin d where toFun p` by an
 equivalence. -/
 def separate : A.Members hn R c ≃ Templates hn R.1 c × Fin d where
-  toFun p := (⟨p.1.1, p.2⟩, p.1.2)
-  invFun p := ⟨(p.1.val, p.2), p.1.2⟩
+  toFun p := (⟨p.val.1, p.property⟩, p.val.2)
+  invFun p := ⟨(p.1.val, p.2), p.1.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
 
@@ -506,7 +506,7 @@ def localPins (x : LocalBit s → Bool) : Pin N l l r → Bool := fullBit s x �
 
 open Classical in
 /-- In the case `.inl p`, this construction gives `fullBit s x (.inr p)`. -/
-def localRows (x : LocalBit s → Bool) : A.Assignment hn N s.report.1
+def localRows (x : LocalBit s → Bool) : A.Assignment hn N s.report.val
   | .inl p => fullBit s x (.inr p)
   | .inr c => (choice (symbols_exist s)) (.inr (.inr c))
 
@@ -591,7 +591,7 @@ variable {F : Type} [Field F] [Fintype F] {N l n d r h B w c : ℕ}
 
 open Classical in
 /-- The value specified by `(grouping P.colors A hn R.1).channels`. -/
-abbrev channels (R : P.Reports A hn B) := (grouping P.colors A hn R.1).channels
+abbrev channels (R : P.Reports A hn B) := (grouping P.colors A hn R.val).channels
 
 open Classical in
 /-- Uses `{ C with number := fun R => (channels R).serial }` as the representation. -/
@@ -606,8 +606,8 @@ variable [NeZero (N / 4)] [NeZero (3 * r)]
 open Classical in
 /-- The get of type `Bool`, constructed using `request A hn N s.report.1 j`. -/
 def get (w : ℕ) (s : X) (j : Name n r) (k : ℕ) : Bool :=
-  let q := request A hn N s.report.1 j
-  let x := (baseAddress A hn P.colors s.report.1 j + k) % 2 ^ w
+  let q := request A hn N s.report.val j
+  let x := (baseAddress A hn P.colors s.report.val j + k) % 2 ^ w
   s.physical (Fin.ofNat (N / 4) (routeAddress N (pairCount s.report) s.site q.1 q.2.1 x % 2 ^ w))
 
 open Classical in
@@ -617,7 +617,7 @@ theorem packed_get (hw : Limits A N r (B * P.count) w) (hi : Fintype.card (Machi
     (hp : packed (U := raw _) F C.input (fun s j => (idx (key s j)).val) c)
     (hk : packed (U := raw _) F C.input k c) :
     packed (U := raw _) F C.input (fun s j => (get w s (key s j) (k s j)).toNat) (c + 250) := by
-  let rep (s : X) := s.report.1
+  let rep (s : X) := s.report.val
   have hg := packed_request A hn P.colors hw hi C.input C.countPort rep i Invocation.cut
     C.counts_eq key idx hp
   have hb := packed_base A hn P.colors hw hi C.input C.countPort rep i Invocation.cut

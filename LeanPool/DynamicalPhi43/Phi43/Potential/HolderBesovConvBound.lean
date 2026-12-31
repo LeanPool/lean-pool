@@ -103,7 +103,7 @@ theorem holderBesovENorm_conv_le {ζ : ParabolicSpace → ℝ} {s : ℝ}
         simp only [e] at this
         rw [hC₃, this]
         refine setIntegral_congr_fun measurableSet_Ioc fun r _ => ?_
-        simp only [PDE.heatOp_smul, ContinuousMap.smul_apply, smul_eq_mul]
+        simp only [PDE.heatOp_smul, smul_apply, smul_eq_mul]
       rw [h1, ← intervalIntegral.integral_of_le (by linarith : s - 1 / 4 ≤ s)]
       rw [Real.norm_eq_abs]
       exact abs_integral_cutoff_potF_le hF hψ η s hu x hN' hψN

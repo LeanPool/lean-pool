@@ -148,7 +148,8 @@ theorem realFirstCoefficientGradedPolynomial_realEquiv (x : ℝ ⊗[ℚ] F.First
     F.realFirstCoefficientGradedPolynomial b ω hF w (F.firstCoefficientRealEquiv w x) =
       realificationRealLinearEquiv ((F.firstCoefficientGradedPolynomial b ω hF w).baseChange ℝ
         x) := by
-  simp only [realFirstCoefficientGradedPolynomial, LinearMap.comp_apply, LinearEquiv.coe_coe,
+  simp only [realFirstCoefficientGradedPolynomial, LinearMap.comp_apply,
+      LinearEquiv.coe_toLinearMap,
     LinearEquiv.symm_apply_apply]
 
 theorem realFirstCoefficientGradedPolynomial_tmul (a : ℝ) (x : F.FirstCoefficientModule w)
@@ -167,7 +168,7 @@ theorem realFirstCoefficientGradedPolynomial_coordinate (x : F.RealFirstCoeffici
   obtain ⟨y, rfl⟩ := (F.firstCoefficientRealEquiv w).surjective x
   rw [F.firstCoefficientRealEquiv_coordinates]
   induction y using TensorProduct.inductionOn with
-  | add x y hx hy => simp only [map_add, Finsupp.add_apply, hx, hy]
+  | add x y hx hy => simp only [map_add, add_apply, hx, hy]
   | tmul a x =>
     rw [F.realFirstCoefficientGradedPolynomial_tmul, Basis.baseChange_repr_tmul,
       F.firstCoefficientGradedPolynomial_coordinate, dite_eq_left z.property,
@@ -179,7 +180,7 @@ theorem realFirstCoefficientGradedPolynomial_coordinate_of_ne (x : F.RealFirstCo
       (coefficients (F.realFirstCoefficientGradedPolynomial b ω hF w x) α) i = 0 := by
   obtain ⟨y, rfl⟩ := (F.firstCoefficientRealEquiv w).surjective x
   induction y using TensorProduct.inductionOn with
-  | add x y hx hy => simp only [map_add, Finsupp.add_apply, hx, hy, add_zero]
+  | add x y hx hy => simp only [map_add, add_apply, hx, hy, add_zero]
   | tmul a x =>
     rw [F.realFirstCoefficientGradedPolynomial_tmul, Basis.baseChange_repr_tmul,
       F.firstCoefficientGradedPolynomial_coordinate, dite_eq_right h, zero_smul]
@@ -243,7 +244,7 @@ theorem realFirstCoefficientGradedPolynomial_horizontal (x : F.RealFirstCoeffici
       (F.firstCoefficientRealEquiv w y)))
   rw [LinearEquiv.symm_apply_apply]
   induction y using TensorProduct.inductionOn with
-  | add x y hx hy => simp only [map_add, Finsupp.add_apply, hx, hy]
+  | add x y hx hy => simp only [map_add, add_apply, hx, hy]
   | tmul a x =>
     rw [F.realFirstCoefficientGradedPolynomial_tmul, LinearMap.baseChange_tmul,
       LinearMap.baseChange_tmul, F.firstCoefficientGradedPolynomial_horizontal]
@@ -423,7 +424,7 @@ theorem realAdaptedShiftedGradedPolynomial_directionalDerivative (h : σ → ℚ
   apply Finsupp.ext
   intro α
   induction x using TensorProduct.inductionOn with
-  | add x y hx hy => simp only [map_add, Finsupp.add_apply, hx, hy]
+  | add x y hx hy => simp only [map_add, add_apply, hx, hy]
   | tmul a p =>
     have hd : F.realAdaptedDirectionalDerivative h (a ⊗ₜ[ℚ] p) =
         a ⊗ₜ[ℚ] F.adaptedDirectionalDerivative h p := rfl

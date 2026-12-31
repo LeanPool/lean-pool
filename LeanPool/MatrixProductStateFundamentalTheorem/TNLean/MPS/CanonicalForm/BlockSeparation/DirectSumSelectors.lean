@@ -469,7 +469,7 @@ theorem three_mul_pred_mul_pow_four_add_one_le_three_mul_pow_five
     {D : ℕ} (hD : 0 < D) :
     3 * ((D - 1) * (D ^ 4 + 1)) ≤ 3 * D ^ 5 := by
   have hDleD4 : D ≤ D ^ 4 := by
-    simpa using (pow_le_pow_right' (a := D) hD (by omega : 1 ≤ 4))
+    simpa using (pow_le_pow_right (a := D) hD (by omega : 1 ≤ 4))
   have hDsubLeD4 : D - 1 ≤ D ^ 4 :=
     (Nat.sub_le D 1).trans hDleD4
   have hCore : (D - 1) * (D ^ 4 + 1) ≤ D ^ 5 := by

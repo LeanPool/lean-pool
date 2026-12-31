@@ -37,7 +37,8 @@ instance fintypeMonomialsOfDegree : Fintype (@degree J ℕ _ ⁻¹' {d}) :=
 /-- Every monomial ideal in variables J that omits at most σ i monomials of degree r^i for all i
 ≤ d does so for all i. -/
 def IsCutDegree (J : Type) d r (σ : ℕ → ℕ) := ∀ M : AddSemigroupIdeal (J →₀ ℕ),
-  (∀ i ≤ d, (degree ⁻¹' {r ^ i} \ M.1).ncard ≤ σ i) → ∀ i, (degree ⁻¹' {r ^ i} \ M.1).ncard ≤ σ i
+  (∀ i ≤ d, (degree ⁻¹' {r ^ i} \ M.carrier).ncard ≤ σ i) →
+      ∀ i, (degree ⁻¹' {r ^ i} \ M.carrier).ncard ≤ σ i
 
 /-- For a subgroup T of an additive group G, the integer part of the square root of the number
 of y in G with r^j y in T. -/
@@ -93,16 +94,18 @@ lemma map_eq_and_flat_of_isCutOut [Field K] {ψ : κ → A →+* K} {r i σ c I�
     -coeff_map, o.degree_mul, o.degree_monomial, IsHomogeneous.mul, isHomogeneous_monomial]⟩
   have div {d B} [CommRing B] ρ {I} (hI : ∀ f ∈ U, f.map ρ ∈ I) : imageMod I _ = imageMod .. :=
     (map_mono (@restrictSupport_le_homogeneousSubmodule J B _ d W)).antisymm' fun _ ⟨f, F, _⟩ ↦ by
-    choose g hT E G s using fun m : ↥(degree ⁻¹' {d} ∩ W.1) ↦ m.2.2
+    choose g hT E G s using fun m : ↥(degree ⁻¹' {d} ∩ W.carrier) ↦ m.property.2
     let := o.toSyn.linearOrder
-    have ⟨c, e⟩ := vecMul_surjective_iff_isUnit.2 (((of (g · |>.coeff ·.1)).isUnit_iff_isUnit_det.2
+    have ⟨c, e⟩ := vecMul_surjective_iff_isUnit.2
+        (((of (g · |>.coeff ·.val)).isUnit_iff_isUnit_det.2
       (.of_map φ _ ((φ.map_det _).trans (det_of_isLowerTriangular _ fun i _ ↦
       o.coeff_eq_zero_of_lt ∘ (congrArg _ (E i)).ge.trans_lt) ▸ by simpa using! s))).map
       ρ.mapMatrix) (f.coeff ·)
     use f - ∑ m, C (c m) * (g m).map ρ, (mem_restrictSupport_iff B).2 fun k h ↦ (fun D ↦ ⟨D, (by
       simp [← congrFun e ⟨k, D, ·⟩, vecMul_eq_sum] at h)⟩) ((sub_mem F (sum_mem fun m _ ↦ .C_mul
-      ((m.2.1 ▸ G m).map ρ) _)).degree_eq_sum_deg_support h).symm, by simpa [eq_zero_iff_mem.2, *]
-  have E j := (div φ (fun _ ↦ (·.2)) ▸ h₀.2 j).symm
+      ((m.property.1 ▸ G m).map ρ) _)).degree_eq_sum_deg_support h).symm, by simpa
+          [eq_zero_iff_mem.2, *]
+  have E j := (div φ (fun _ ↦ (·.2)) ▸ h₀.rank j).symm
   have M := hc _ fun j l ↦ by
     obtain ⟨e, -, li⟩ := by
       simpa [Classical.skolem, ← _root_.funext_iff, -Subtype.exists] using ((E j).trans
@@ -111,29 +114,34 @@ lemma map_eq_and_flat_of_isCutOut [Field K] {ψ : κ → A →+* K} {r i σ c I�
     refine (Nat.card_le_card_of_surjective e fun m ↦ ?_).trans (by simp)
     by_contra! hm
     let w R [CommRing R] j :=
-      Subtype.mk _ (monomial_mem_restrictSupport R (r := 1).2 (.inl (vecCons m e j).2))
+      Subtype.mk _ (monomial_mem_restrictSupport R (r := 1).2 (.inl (vecCons m e j).property))
     have N {F} [Field F] {p : ι → _} {I n} (H : IsCutOut r i σ c p I) (u : Fin n → _) (v :=
       Set.inclusion restrictSupport_le_homogeneousSubmodule ∘ w F ∘ u) := (minors_eq_zero_iff (v :=
       domRestrict (.pi (p · |> aeval |>.toLinearMap)) _ ∘ v)).trans (show _ ↔ ¬LinearIndependent F
       ((mkₐ F I).toLinearMap.submoduleMap _ ∘ v) by simp [linearIndependent_iff,
-      ← apply_linearCombination, _root_.funext_iff, H.3 _ l, Subtype.ext_iff])
+      ← apply_linearCombination, _root_.funext_iff, H.mem_iff_vanish _ l, Subtype.ext_iff])
     have ⟨a, ha⟩ := not_forall.1 ((N h₀ .succ).1 · (li.of_comp (imageMod ..).subtype))
-    let g := ∑ j, ((of fun s b ↦ eval (P (a s)) (w A (.succAbove j b))).det * (-1) ^ j.1) • w A j
+    let g := ∑ j, ((of fun s b ↦ eval (P (a s)) (w A (.succAbove j b))).det * (-1) ^ j.val) • w A j
     have t {F} [Field F] {ρ : A →+* F} {I} (H : IsCutOut r _ σ c (ρ ∘ P ·) I) :=
-      (H.3 _ l _ ((restrictSupport_le_homogeneousSubmodule
-      g.2).map ρ)).2 (by simpa [det_succ_row_zero', Function.comp_def, ← C_mul', mul_rotate (det
-      _), g, w] using! (N H id).2 (by simpa [H.2] using ·.fintype_card_le_finrank) <| vecCons · a)
-    exact (fun s ↦ (g.2 (g.1.support_map_subset _ s)).elim fun D ↦ (· ⟨_, by simp [*, U], rfl,
-      D.symm ▸ restrictSupport_le_homogeneousSubmodule g.2, s⟩)) (o.degree_mem_support
-      (ne_zero_iff.2 ⟨m, by simpa [g, w, Fin.sum_univ_succ, SetCoe.ext_iff, hm] using! ha⟩))
+      (H.mem_iff_vanish _ l _ ((restrictSupport_le_homogeneousSubmodule
+      g.property).map ρ)).2 (by
+      simpa [det_succ_row_zero', Function.comp_def, ← C_mul', mul_rotate (det _), g,
+        w] using! (N H id).2 (by simpa [H.rank] using ·.fintype_card_le_finrank) <| vecCons ·
+          a)
+    exact (fun s ↦ (g.property (g.val.support_map_subset _ s)).elim fun D ↦ (· ⟨_, by simp [*, U],
+        rfl,
+      D.symm ▸ restrictSupport_le_homogeneousSubmodule g.property, s⟩)) (o.degree_mem_support
+      (ne_zero_iff.2 ⟨m, by
+        simpa [g, w, Fin.sum_univ_succ, SetCoe.ext_iff, (hm · |>.symm)] using! ha⟩))
   have K {R j} [CommRing R] {ρ N} H x a := (div ρ H).le ((exists_homogenization
     (isHomogeneous_X ..) x ((@Nat.lt_pow_self j _ hr).le.trans' a)).imp fun _ ↦ .imp_right
-    (· (mkₐ R N) (by simpa [U, V, h₀.1, (h _).1, mk_eq_one_iff_sub_mem] using (H (X c - 1) :))))
+    (· (mkₐ R N) (by simpa [U, V, h₀.X_sub_one_mem, (h _).X_sub_one_mem,
+        mk_eq_one_iff_sub_mem] using (H (X c - 1) :))))
   have R {F} [Field F] {I j} h (b := basisRestrictSupport F _) := have := of_basis b
     disjoint_def.1 (disjoint_ker_of_finrank_le (mkₐ F I).toLinearMap
     ((finrank_eq_nat_card_basis b).trans_le ((M j).trans_eq h)))
   have L {j s} H a := ext s 0 (Z _ fun n ↦ congr(AddMonoidAlgebra.coeff
-    $((R (div _ (V · |>.1 ·.1 n) ▸ (h n).2
+    $((R (div _ (V · |>.1 ·.1 n) ▸ (h n).rank
     j).symm) _ (Subset.trans (support_map_subset ..) a) (eq_zero_iff_mem.2 ((V _).1 H n))) ·))
   have le := T.map_le_of_le_comap fun f h ↦ (K (map_id · ▸ ·) f le_rfl).elim fun s ⟨hs, e⟩ ↦ by
     simpa [U, L ((T.sub_mem_iff_left h).1 (SModEq.sub_mem.1 e).1) hs, h] using! e.symm

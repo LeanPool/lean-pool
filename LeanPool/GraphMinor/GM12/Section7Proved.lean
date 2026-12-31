@@ -36,11 +36,11 @@ variable {S : Type u} [TopologicalSpace S] [T2Space S]
 omit [T2Space S] in
 private theorem isPreconnected_of_isLine {F : Set S} (hF : IsLine F) : IsPreconnected F := by
   obtain ⟨e⟩ := hF
-  have heq : F = range fun t : unitInterval => (e t).1 := by
+  have heq : F = range fun t : unitInterval => (e t).val := by
     ext x
-    exact ⟨fun hx => ⟨e.symm ⟨x, hx⟩, by simp⟩, by rintro ⟨t, rfl⟩; exact (e t).2⟩
+    exact ⟨fun hx => ⟨e.symm ⟨x, hx⟩, by simp⟩, by rintro ⟨t, rfl⟩; exact (e t).property⟩
   rw [heq]
-  exact isPreconnected_range (continuous_subtype_val.comp e.continuous)
+  exact isPreconnected_range (continuous_subtypeVal.comp e.continuous)
 
 omit [T2Space S] in
 private theorem frontier_region_subset_U [LocallyConnectedSpace S]

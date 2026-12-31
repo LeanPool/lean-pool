@@ -89,7 +89,7 @@ theorem bundleKZero_universal_property :
     rwa [kZeroClass_image] at h
   have hcomp : f.comp (QuotientAddGroup.mk' (kZeroRelations C(X, ℂ))) =
       (bundleKZeroLift φ hiso hsum).comp (QuotientAddGroup.mk' (kZeroRelations C(X, ℂ))) := by
-    apply FreeAbelianGroup.lift_ext
+    apply FreeAddCommGroup.lift_ext
     exact hgen
   apply AddMonoidHom.ext
   intro z

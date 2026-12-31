@@ -94,7 +94,7 @@ private theorem allC_shape_bad_le (F : Measure ℝ≥0) [IsProbabilityMeasure F]
   filter_upwards [allC_local_threshold A B hA hB] with s hs S
   let Bad (x y : Vertex 1) :=
     {ω : Config 1 | ‖point y - point x‖ ≤ 4 * s ∧ s ^ (3 / 4 : ℝ) <
-      |(passageTime ω x y : ℝ) - μ.1 (point y - point x)|}
+      |(passageTime ω x y : ℝ) - μ.val (point y - point x)|}
   have hs₀ : 0 < s := by linarith only [hs.1]
   have hs₁ : 1 ≤ s := by linarith only [hs.1]
   have hpair (x y : Vertex 1) : P (Bad x y) ≤ ENNReal.ofReal (Real.exp (-(s ^ (1 / 4 : ℝ)))) := by
@@ -129,7 +129,7 @@ private theorem allC_shape_bad_le (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       norm_num
     have hlog : Real.log (2 + d) ≤ Real.log (6 * s) :=
       Real.log_le_log (by dsimp [d]; positivity) (by linarith only [hω.1, hs₁])
-    have hmean' : |(∫ ξ, (passageTime ξ x y : ℝ) ∂P) - μ.1 (point y - point x)| ≤
+    have hmean' : |(∫ ξ, (passageTime ξ x y : ℝ) ∂P) - μ.val (point y - point x)| ≤
         B * (2 * Real.sqrt s) * Real.log (6 * s) := by
       rw [abs_of_nonneg (sub_nonneg.mpr hlo)]
       have hh := mul_le_mul (mul_le_mul_of_nonneg_left hsqrt hB.le) hlog
@@ -137,7 +137,7 @@ private theorem allC_shape_bad_le (F : Measure ℝ≥0) [IsProbabilityMeasure F]
           2 + d)) (by positivity)
       linarith only [hh, hhi]
     have htri := abs_sub_le (passageTime ω x y : ℝ)
-      (∫ ξ, (passageTime ξ x y : ℝ) ∂P) (μ.1 (point y - point x))
+      (∫ ξ, (passageTime ξ x y : ℝ) ∂P) (μ.val (point y - point x))
     have ht := mul_le_mul_of_nonneg_left (add_le_add_right hsqrt' V) hA.le
     exact lt_of_not_ge (fun hh => (not_lt_of_ge (by
       linarith only [htri, hmean', ht, hs.2, hh] : _ ≤ s ^ (3 / 4 : ℝ))) hω.2)
@@ -201,7 +201,7 @@ theorem powRate_initial_event_of_useful
         (4 : ℝ≥0∞)⁻¹ ≤
           P (powRateGeodesics μ (stripCompareBox 0 ⌈C * (s : ℝ) ^ (5 : ℕ)⌉₊) s w v
             (C * (s : ℝ) ^ (5 : ℕ)) (θ * (s : ℝ) ^ (5 : ℕ))
-            (μ.1 (point w) + ((s : ℝ) ^ (5 : ℕ)) ^ (3 / 5 : ℝ))) := by
+            (μ.val (point w) + ((s : ℝ) ^ (5 : ℕ)) ^ (3 / 5 : ℝ))) := by
   obtain ⟨v, hv, _, C, θ, hC, hθ, N₀, hheavy⟩ := exists_heavy_geodesic_of_useful F hU
   have hpow : Tendsto (fun s : ℕ => s ^ (5 : ℕ)) atTop atTop :=
     tendsto_pow_atTop (by decide)
@@ -216,7 +216,7 @@ theorem powRate_initial_event_of_useful
   simp only [Nat.cast_pow] at hpaths
   let S := stripCompareBox 0 ⌈C * (s : ℝ) ^ (5 : ℕ)⌉₊
   let N := (s : ℝ) ^ (5 : ℕ)
-  let τ := μ.1 (point w) + N ^ (3 / 5 : ℝ)
+  let τ := μ.val (point w) + N ^ (3 / 5 : ℝ)
   let G := powRateGeodesics μ S s w v (C * N) (θ * N) τ
   let D := {ω | ¬powRateShape μ S s ω}
   have hquarter : ENNReal.ofReal ((4 : ℝ)⁻¹) = (4 : ℝ≥0∞)⁻¹ := by
@@ -276,7 +276,7 @@ private theorem allC_secants
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (hC1 : IsC1HolderOnCircle μ (1 / 4))
     (hdir : ∀ γ K : ℝ, 0 < γ → 0 < K →
       ∀ᶠ s : ℝ in atTop, ∀ e e' : Pt 1, ‖e‖ = 1 → ‖e'‖ = 1 →
-        μ.1 e - fderiv ℝ (fun z => μ.1 z) e' e ≤ s ^ (-γ) → ‖e - e'‖ ≤ (Real.log s) ^ (-K)) :
+        μ.val e - fderiv ℝ (fun z => μ.val z) e' e ≤ s ^ (-γ) → ‖e - e'‖ ≤ (Real.log s) ^ (-K)) :
     ∀ K : ℝ, 0 < K → ∃ s₀ : ℕ, 2 ≤ s₀ ∧ ∀ s : ℕ, s₀ ≤ s →
       ∀ k : ℤ, |k| ≤ 1 → ∀ v : {z : Vertex 1 // z ≠ 0},
       ∀ r t : ℝ, 0 ≤ r → r ≤ t → t ≤ 1 / (s : ℝ) →
@@ -336,7 +336,7 @@ private theorem allC_secants
   have hn8' : 8 ≤ n.val := by exact_mod_cast hn8.trans_eq hn.symm
   obtain ⟨w, hw₁, hw₂, hwcost, hwclose⟩ := hround k hk z n hn8'
   rw [hn] at hw₁ hw₂
-  let τ := μ.1 (point w) + N ^ (3 / 5 : ℝ)
+  let τ := μ.val (point w) + N ^ (3 / 5 : ℝ)
   let G := powRateGeodesics μ (stripCompareBox 0 ⌈C₀ * N⌉₊) s w v (C₀ * N) (θ * N) τ
   let E (A : Finset (Edge 1)) := corSavingsPaths w v (C₀ * N) (θ * N) τ (↑A)
   obtain ⟨family, hcount, hsize, hfamily⟩ :=
@@ -364,7 +364,7 @@ private theorem allC_secants
   let αr := Real.log s ^ J / (s : ℝ)
   let α : Icc (0 : ℝ≥0) 1 := ⟨⟨αr, hα.le⟩, ⟨bot_le, by exact_mod_cast hα₁⟩⟩
   let H := κ * αr * N
-  have hsave : 2 * H ≤ ((v : ℝ) - u) * (θ * N * ((α.1 : ℝ) * p) / 2) := by
+  have hsave : 2 * H ≤ ((v : ℝ) - u) * (θ * N * ((α.val : ℝ) * p) / 2) := by
     apply le_of_eq
     change 2 * (κ * αr * N) = ((v : ℝ) - u) * (θ * N * (αr * p) / 2)
     dsimp only [κ]
@@ -381,10 +381,10 @@ private theorem allC_secants
     exact (mul_le_mul' hmass' le_rfl).trans hthin
   let B' := 2 * (B + Real.log 2) + (A.card : ℝ) * αr ^ 2
   have hbase := powRate_undo_min_thinning F P hP A α _ (corFreeEvent_measurable 0 w _) hprob
-  have hblock : ENNReal.ofReal (Real.exp (-B')) ≤ P (corFreeEvent 0 w (μ.1 (point w) - H)) :=
+  have hblock : ENNReal.ofReal (Real.exp (-B')) ≤ P (corFreeEvent 0 w (μ.val (point w) - H)) :=
     hbase.trans (measure_mono (corFreeEvent_mono _ _ (by dsimp only [τ]; linarith only [herr])))
-  have hbudget' : μ.1 (point w) + L + H / 2 ≤
-      (n.val : ℝ) / (corRadius k z.1 : ℝ) * μ.1 (point z.1) + H := by
+  have hbudget' : μ.val (point w) + L + H / 2 ≤
+      (n.val : ℝ) / (corRadius k z.val : ℝ) * μ.val (point z.val) + H := by
     linarith only [hwcost, hcost]
   have ha' : H / (2 * (n.val : ℝ)) < aMax := by rwa [hn]
   have hlim := ((hproperties k hk z).1 _ ha').2.2
@@ -425,7 +425,7 @@ theorem rateFlat_of_useful_of_inputs
         (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
         ∀ γ K : ℝ, 0 < γ → 0 < K →
           ∀ᶠ s : ℝ in atTop, ∀ e e' : Pt 1, ‖e‖ = 1 → ‖e'‖ = 1 →
-            μ.1 e - fderiv ℝ (fun z => μ.1 z) e' e ≤ s ^ (-γ) → ‖e - e'‖ ≤ (Real.log s) ^ (-K))
+            μ.val e - fderiv ℝ (fun z => μ.val z) e' e ≤ s ^ (-γ) → ‖e - e'‖ ≤ (Real.log s) ^ (-K))
     (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (K : ℝ) (hK : 0 < K) :
@@ -458,7 +458,7 @@ theorem contactBound_of_useful_of_inputs
         (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
         ∀ γ K : ℝ, 0 < γ → 0 < K →
           ∀ᶠ s : ℝ in atTop, ∀ e e' : Pt 1, ‖e‖ = 1 → ‖e'‖ = 1 →
-            μ.1 e - fderiv ℝ (fun z => μ.1 z) e' e ≤ s ^ (-γ) → ‖e - e'‖ ≤ (Real.log s) ^ (-K))
+            μ.val e - fderiv ℝ (fun z => μ.val z) e' e ≤ s ^ (-γ) → ‖e - e'‖ ≤ (Real.log s) ^ (-K))
     (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (a : ℝ) (ha : 0 < a) :

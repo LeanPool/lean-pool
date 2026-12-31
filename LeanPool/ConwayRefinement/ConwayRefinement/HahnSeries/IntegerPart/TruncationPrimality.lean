@@ -99,8 +99,8 @@ theorem isPrimal_leadingTruncationElement_iff
         have hzero := congrArg Subtype.val hprod
         rw [hb₁Zero', zero_mul] at hzero
         exact hzero
-      apply (dvd_iff_dvd_T_of_fixed (leadingClass b horder) b₁.1 hb₁Ne
-        ((mem_truncationSubring_iff _ _).mp b₁.2) c).mpr
+      apply (dvd_iff_dvd_T_of_fixed (leadingClass b horder) b₁.val hb₁Ne
+        ((mem_truncationSubring_iff _ _).mp b₁.property) c).mpr
       exact map_dvd (truncationSubring (K := K) (R := R)
         (leadingClass b horder)).subtype h₁
     · have hb₂Ne : (b₂ : Nonpositive G R) ≠ 0 := by
@@ -110,8 +110,8 @@ theorem isPrimal_leadingTruncationElement_iff
         have hzero := congrArg Subtype.val hprod
         rw [hb₂Zero', mul_zero] at hzero
         exact hzero
-      apply (dvd_iff_dvd_T_of_fixed (leadingClass b horder) b₂.1 hb₂Ne
-        ((mem_truncationSubring_iff _ _).mp b₂.2) d).mpr
+      apply (dvd_iff_dvd_T_of_fixed (leadingClass b horder) b₂.val hb₂Ne
+        ((mem_truncationSubring_iff _ _).mp b₂.property) d).mpr
       exact map_dvd (truncationSubring (K := K) (R := R)
         (leadingClass b horder)).subtype h₂
     · exact congrArg Subtype.val hprod
@@ -143,7 +143,7 @@ theorem isPrimal_leadingTruncationElement_iff
             T (K := K) (leadingClass b horder) (b₁ * h₁.choose) := by
               rw [map_mul, (mem_truncationSubring_iff _ _).mp hb₁Mem]
         _ = T (K := K) (leadingClass b horder) c := by rw [← h₁.choose_spec]
-        _ = c := (mem_truncationSubring_iff _ _).mp c.2
+        _ = c := (mem_truncationSubring_iff _ _).mp c.property
         _ = b₁ * h₁.choose := h₁.choose_spec
     have hq₂Mem : h₂.choose ∈
         truncationSubring (K := K) (R := R) (leadingClass b horder) := by
@@ -154,7 +154,7 @@ theorem isPrimal_leadingTruncationElement_iff
             T (K := K) (leadingClass b horder) (b₂ * h₂.choose) := by
               rw [map_mul, (mem_truncationSubring_iff _ _).mp hb₂Mem]
         _ = T (K := K) (leadingClass b horder) d := by rw [← h₂.choose_spec]
-        _ = d := (mem_truncationSubring_iff _ _).mp d.2
+        _ = d := (mem_truncationSubring_iff _ _).mp d.property
         _ = b₂ * h₂.choose := h₂.choose_spec
     refine ⟨⟨b₁, hb₁Mem⟩, ⟨b₂, hb₂Mem⟩, ?_, ?_, ?_⟩
     · exact ⟨⟨h₁.choose, hq₁Mem⟩, Subtype.ext h₁.choose_spec⟩

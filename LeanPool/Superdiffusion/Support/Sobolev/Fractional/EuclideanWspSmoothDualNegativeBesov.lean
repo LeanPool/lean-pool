@@ -44,11 +44,11 @@ noncomputable def cubeEuclideanNegativeBesovScalarDepthEnergy {d : ℕ}
   classical
   exact ENNReal.ofReal
       (Real.rpow 3
-        (s.1 * p.exponent.toReal *
+        (s.val * p.exponent.toReal *
           (((Q.scale - (j : ℤ) : ℤ) : ℝ)))) *
     ((descendantsAtScale Q (Q.scale - (j : ℤ))).card : ℝ≥0∞)⁻¹ *
       (descendantsAtScale Q (Q.scale - (j : ℤ))).attach.sum (fun R =>
-        (ENNReal.ofReal |cubeAverage R.1 (fun x => F.toField x i)|) ^
+        (ENNReal.ofReal |cubeAverage R.val (fun x => F.toField x i)|) ^
           p.exponent.toReal)
 
 /-- Finite-depth scalar circ envelope, with the same running-scale weights as

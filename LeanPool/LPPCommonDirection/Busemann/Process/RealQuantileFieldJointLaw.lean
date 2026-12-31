@@ -55,51 +55,39 @@ lm:Bs-Bhat, lines 1055–1062. -/
 theorem exists_measurable_real_quantile_field_with_original_joint_law
     (μ : Measure ℝ) [IsProbabilityMeasure μ]
     (hμ : LPPStatements.NotAPointMass μ)
-    (hmoment : ∃ p : ℝ, 2 < p ∧
-      (∫⁻ t, ENNReal.ofReal (|t| ^ p) ∂μ) < ∞)
+    (hmoment : ∃ p : ℝ, 2 < p ∧ (∫⁻ t, ENNReal.ofReal (|t| ^ p) ∂μ) < ∞)
     (P : Measure ProcessSample) [IsProbabilityMeasure P]
     (hMarginal : P.map processEnvironment = environmentLaw μ)
     (B : Lattice → Lattice → ProcessSample → ℝ)
     (hB : IsGeneralizedBusemann P processShift processEnvironment B)
     (hCoal : HasCoalescingRightmostPaths P B)
     (q : Lattice → Environment → unitInterval → (ℕ → Lattice))
-    (hqMeas : ∀ u : Lattice, Measurable
-      (fun a : Environment × unitInterval => q u a.1 a.2))
-    (hqCDF : ∀ᵐ ω ∂environmentLaw μ,
-      ∀ (u : Lattice) (s : unitInterval),
+    (hqMeas : ∀ u : Lattice, Measurable (fun a : Environment × unitInterval => q u a.1 a.2))
+    (hqCDF : ∀ᵐ ω ∂environmentLaw μ, ∀ (u : Lattice) (s : unitInterval),
         IsLocallyRightmostGeodesic ω u (q u ω s) ∧
-        ∀ γ : ℕ → Lattice, IsLocallyRightmostGeodesic ω u γ →
-          (pathSoutheastLE (q u ω s) γ ↔
-            ENNReal.ofReal (s : ℝ) ≤
-              (condDistrib
-                (fun a : ProcessSample =>
+        ∀ γ : ℕ → Lattice, IsLocallyRightmostGeodesic ω u γ → (pathSoutheastLE (q u ω s) γ ↔
+            ENNReal.ofReal (s : ℝ) ≤ (condDistrib (fun a : ProcessSample =>
                   rightmostCocyclePath (fun x y => B x y a) u)
-                processEnvironment P) ω
-                  {η : ℕ → Lattice | pathSoutheastLE η γ})) :
-    ∃ R : Environment × unitInterval → (Lattice → Lattice → ℝ),
-      Measurable R ∧
+                processEnvironment P) ω {η : ℕ → Lattice | pathSoutheastLE η γ})) :
+    ∃ R : Environment × unitInterval → (Lattice → Lattice → ℝ), Measurable R ∧
       (((environmentLaw μ).prod (volume : Measure unitInterval)).map
         (fun a : Environment × unitInterval => (a.1, R a))) =
         P.map (fun b : ProcessSample =>
           (processEnvironment b, fun x y : Lattice => B x y b)) ∧
-      ∀ᵐ a ∂(environmentLaw μ).prod (volume : Measure unitInterval),
-        ∀ u : Lattice,
+      ∀ᵐ a ∂(environmentLaw μ).prod (volume : Measure unitInterval), ∀ u : Lattice,
           hasPassageDifferenceLimits a.1 (q u a.1 a.2) (R a) := by
   classical
   let ν : Measure (Environment × unitInterval) :=
     (environmentLaw μ).prod (volume : Measure unitInterval)
   let Ray := ℕ → Lattice
-  let D (x y : Lattice) (n : ℕ) (a : Environment × Ray) : ℝ :=
-    lastPassage a.1 x
+  let D (x y : Lattice) (n : ℕ) (a : Environment × Ray) : ℝ := lastPassage a.1 x
       (((a.2 n).1 - x.1).toNat, ((a.2 n).2 - x.2).toNat) -
-    lastPassage a.1 y
-      (((a.2 n).1 - y.1).toNat, ((a.2 n).2 - y.2).toNat)
+    lastPassage a.1 y (((a.2 n).1 - y.1).toNat, ((a.2 n).2 - y.2).toNat)
   let G : Environment × Ray → (Lattice → Lattice → ℝ) :=
     fun a x y => limUnder atTop (fun n => D x y n a)
   -- A variable ray endpoint is countable, so each finite passage term is measurable.
   have hDMeas (x y : Lattice) (n : ℕ) : Measurable (D x y n) := by
-    have hEq : D x y n =
-        (fun a : Environment × Ray => lastPassage a.1 x
+    have hEq : D x y n = (fun a : Environment × Ray => lastPassage a.1 x
           (((a.2 n).1 - x.1).toNat, ((a.2 n).2 - x.2).toNat)) -
         (fun a : Environment × Ray => lastPassage a.1 y
           (((a.2 n).1 - y.1).toNat, ((a.2 n).2 - y.2).toNat)) := by
@@ -112,15 +100,11 @@ theorem exists_measurable_real_quantile_field_with_original_joint_law
     intro x
     apply Measurable.of_eval
     intro y
-    exact (StronglyMeasurable.limUnder
-      (fun n => (hDMeas x y n).stronglyMeasurable)).measurable
-  let R : Environment × unitInterval → (Lattice → Lattice → ℝ) :=
-    fun a => G (a.1, q 0 a.1 a.2)
-  have hRMeas : Measurable R :=
-    hGMeas.comp (measurable_fst.prodMk (hqMeas 0))
+    exact (StronglyMeasurable.limUnder (fun n => (hDMeas x y n).stronglyMeasurable)).measurable
+  let R : Environment × unitInterval → (Lattice → Lattice → ℝ) := fun a => G (a.1, q 0 a.1 a.2)
+  have hRMeas : Measurable R := hGMeas.comp (measurable_fst.prodMk (hqMeas 0))
   -- The actual cocycle is the measurable reconstruction of its zero-root ray.
-  let rayP (b : ProcessSample) : Ray :=
-    rightmostCocyclePath (fun x y => B x y b) 0
+  let rayP (b : ProcessSample) : Ray := rightmostCocyclePath (fun x y => B x y b) 0
   have hBMeas (x y : Lattice) : Measurable (B x y) := by
     have hArg : Measurable (fun b : ProcessSample => ((x, y), b)) :=
       measurable_const.prodMk measurable_id
@@ -179,9 +163,7 @@ theorem exists_measurable_real_quantile_field_with_original_joint_law
   let T : Environment × Ray → Environment × (Lattice → Lattice → ℝ) :=
     fun a => (a.1, G a)
   have hTMeas : Measurable T := measurable_fst.prodMk hGMeas
-  have hRayLaw :=
-    real_rightmost_quantile_joint_law
-      μ P hMarginal B hB q hqMeas hqCDF 0
+  have hRayLaw := real_rightmost_quantile_joint_law μ P hMarginal B hB q hqMeas hqCDF 0
   have hJointLaw :
       ν.map (fun a : Environment × unitInterval => (a.1, R a)) =
         P.map (fun b : ProcessSample =>
@@ -214,9 +196,7 @@ theorem exists_measurable_real_quantile_field_with_original_joint_law
           IsLocallyRightmostGeodesic a.1 u (q u a.1 s) ∧
           ∀ γ : ℕ → Lattice, IsLocallyRightmostGeodesic a.1 u γ →
             (pathSoutheastLE (q u a.1 s) γ ↔
-              ENNReal.ofReal (s : ℝ) ≤
-                (condDistrib
-                  (fun b : ProcessSample =>
+              ENNReal.ofReal (s : ℝ) ≤ (condDistrib (fun b : ProcessSample =>
                     rightmostCocyclePath (fun x y => B x y b) u)
                   processEnvironment P) a.1
                     {η : ℕ → Lattice | pathSoutheastLE η γ}) := by
@@ -224,9 +204,7 @@ theorem exists_measurable_real_quantile_field_with_original_joint_law
     filter_upwards [hLift] with a ha
     intro u
     exact (ha u a.2).1
-  have hQCoal : ∀ᵐ a ∂ν, ∀ u v : Lattice,
-      ∃ m n : ℕ,
-        u.1 + u.2 + (m : ℤ) = v.1 + v.2 + (n : ℤ) ∧
+  have hQCoal : ∀ᵐ a ∂ν, ∀ u v : Lattice, ∃ m n : ℕ, u.1 + u.2 + (m : ℤ) = v.1 + v.2 + (n : ℤ) ∧
         ∀ k : ℕ, q u a.1 a.2 (m + k) = q v a.1 a.2 (n + k) :=
     ae_coalescing_real_rightmost_quantile_family
       μ P hMarginal B hB hCoal q hqMeas hqCDF
@@ -265,9 +243,7 @@ theorem exists_measurable_real_quantile_field_with_original_joint_law
         y ≤ w := le_sup_right
         _ ≤ π w n := hBound w n
         _ = π 0 m := (hTail 0).symm
-    have hShifted : Tendsto
-        (fun k : ℕ => D x y (k + m) (a.1, π 0))
-        atTop (𝓝 (C x y)) := by
+    have hShifted : Tendsto (fun k : ℕ => D x y (k + m) (a.1, π 0)) atTop (𝓝 (C x y)) := by
       simpa only [D, π, natDisplacement, Nat.add_comm] using hC.1 0 x y m hx hy
     have hLimit : Tendsto (fun k => D x y k (a.1, π 0))
         atTop (𝓝 (C x y)) :=

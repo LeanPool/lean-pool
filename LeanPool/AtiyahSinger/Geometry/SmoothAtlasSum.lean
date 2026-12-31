@@ -272,7 +272,7 @@ theorem isSmoothAtlasBundleMap_inl :
       c ((A.chart j ((A.chart i).toPartialEquiv.symm (x, Pi.single a 1))).2, 0)
   have hpoint := TotalSpace.mk_cast (F := Unit) (E := E)
     ((A.chart i).proj_symm_apply' (x := Pi.single a 1) hx.1)
-    ((A.chart i).toPartialEquiv.symm (x, Pi.single a 1)).2
+    ((A.chart i).toPartialEquiv.symm (x, Pi.single a 1)).snd
   have hzero : (B.chart k ⟨x, (0 : F x)⟩).2 = 0 :=
     (B.frameLinearEquiv k x hx.2.2).map_zero
   exact congrArg c (Prod.ext

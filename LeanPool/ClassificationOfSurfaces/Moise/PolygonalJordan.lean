@@ -2965,12 +2965,9 @@ theorem not_edgeCrossed_of_horizontal {i : ZMod J.n}
 /-- Near a point off the polygon, each edge's crossing status is: switched by the query height
 for the flipping edges, constant otherwise. -/
 theorem eventually_edgeCrossed_iff {P : Plane} (hP : P ∉ J.carrier) (i : ZMod J.n) :
-    ∀ᶠ Q in nhds P,
-      (J.EdgeCrossed i Q ↔
+    ∀ᶠ Q in nhds P, (J.EdgeCrossed i Q ↔
         if i ∈ J.upLeftEdges P then P 1 ≤ Q 1
-        else if i ∈ J.downLeftEdges P then Q 1 < P 1
-        else J.EdgeCrossed i P) := by
-  classical
+        else if i ∈ J.downLeftEdges P then Q 1 < P 1 else J.EdgeCrossed i P) := by classical
   have hev_lt : ∀ c : ℝ, P 1 < c → ∀ᶠ Q : Plane in nhds P, Q 1 < c := fun c hc =>
     (isOpen_lt (continuous_coord 1) continuous_const).eventually_mem hc
   have hev_gt : ∀ c : ℝ, c < P 1 → ∀ᶠ Q : Plane in nhds P, c < Q 1 := fun c hc =>

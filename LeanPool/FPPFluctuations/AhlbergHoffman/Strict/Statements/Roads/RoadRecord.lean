@@ -38,16 +38,16 @@ Each list entry keeps its oriented edge, endpoint fractions, and whole nominal m
 noncomputable def roadRecord (p : ParametrizedWalk) (a b : ℝ) (_hab : a ≤ b) :
     (Plane × Plane) × List (((ℤ × ℤ) × (ℤ × ℤ)) × (ℝ × ℝ) × C(unitInterval, ℝ)) :=
   let l := cutParameter p a
-  let r := sSup {u : ℝ | p.1.2 u ≤ b}
+  let r := sSup {u : ℝ | p.val.2 u ≤ b}
   ((walkPoint p l, walkPoint p r),
     (List.range ((⌈r⌉ - ⌊l⌋).toNat + 1)).filterMap fun k =>
       let i : ℤ := ⌊l⌋ + k
       let u := max l (i : ℝ)
       let v := min r ((i : ℝ) + 1)
       if u < v then
-        some ((p.1.1 i, p.1.1 (i + 1)), (u - i, v - i),
-          ⟨fun t => p.1.2 (u + (t : ℝ) * (v - u)),
-            p.1.2.continuous.comp (by fun_prop)⟩)
+        some ((p.val.1 i, p.val.1 (i + 1)), (u - i, v - i),
+          ⟨fun t => p.val.2 (u + (t : ℝ) * (v - u)),
+            p.val.2.continuous.comp (by fun_prop)⟩)
       else none)
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 end AhlbergHoffman.Strict

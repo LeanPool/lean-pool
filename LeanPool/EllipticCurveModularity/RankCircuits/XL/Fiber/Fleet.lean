@@ -62,11 +62,11 @@ def passengers (A : Page q) (j : ℕ) (w : V p) :=
   ∑ i : A.Fleet j, cxCV (helm i.reel) • w
 
 lemma lower_depth (l : j ≤ A.n) (m : f ∈ A.F)
-    (h : ∀ g : Reel q, g.1 ∈ ball q j → helm g • f = f) :
+    (h : ∀ g : Reel q, g.val ∈ ball q j → helm g • f = f) :
     f ∈ (A.pare l).F := by
   refine (A.pare l).mem_F.mpr ⟨Deck.quiet.mp (fun a d => ?_), A.coeff m⟩
   let g : Reel q := ⟨_,Deck.wind_det d q⟩
-  have g0 : g.1 ∈ Level.full (A.pare l).M q := Deck.level d q trivial
+  have g0 : g.val ∈ Level.full (A.pare l).M q := Deck.level d q trivial
   rw [(A.pare l).slot] at g0
   have d0 : a ∈ deck A.N := Deck.anti (A.pare l).N_dvd d
   have d1 := helm_deck g A.tame

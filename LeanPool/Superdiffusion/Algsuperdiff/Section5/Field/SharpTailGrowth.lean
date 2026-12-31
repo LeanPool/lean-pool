@@ -191,9 +191,9 @@ private theorem sharpGradientScale_le (M : ABKModel d) (ell r : ℕ) :
 private theorem scale_mul_shellW1InfGradNorm_le_sharpGradientGauge
     (ell r : ℕ) (omega : CutoffSample d) :
     (3 : ℝ) ^ ell * Section4.Support.shellW1InfGradNorm (ell : ℤ)
-        (omega.1 ((ell : ℤ) + (r : ℤ))) ≤
+        (omega.val ((ell : ℤ) + (r : ℤ))) ≤
       sharpGradientGauge (ell : ℤ) ((ell : ℤ) + (r : ℤ)) omega := by
-  let j := omega.1 ((ell : ℤ) + (r : ℤ))
+  let j := omega.val ((ell : ℤ) + (r : ℤ))
   have hp : (0 : ℝ) < (3 : ℝ) ^ ell := by positivity
   have hpow : (3 : ℝ) ^ ell ≤ (3 : ℝ) ^ ((ell : ℤ) + (r : ℤ)) := by
     rw [← zpow_natCast]
@@ -215,9 +215,9 @@ private theorem scale_mul_shellW1InfGradNorm_le_sharpGradientGauge
 private theorem sharpGrowthTerm_le (M : ABKModel d) {C : ℕ}
     {omega : CutoffSample d} (hC : SharpTailBounded M.gamma C omega)
     (ell r : ℕ) :
-    localCubeControl (ell : ℤ) (omega.1 ((ell : ℤ) - (r : ℤ))) +
+    localCubeControl (ell : ℤ) (omega.val ((ell : ℤ) - (r : ℤ))) +
         (3 : ℝ) ^ (2 * ell) * Section4.Support.shellW1InfGradNorm (ell : ℤ)
-          (omega.1 ((ell : ℤ) + (r : ℤ))) ≤
+          (omega.val ((ell : ℤ) + (r : ℤ))) ≤
       (C : ℝ) * (3 : ℝ) ^ ell *
         (2 * (((ell : ℝ) + 1) * sharpSpatialRatio ^ ell) *
           (((r : ℝ) + 1) *
@@ -229,11 +229,11 @@ private theorem sharpGrowthTerm_le (M : ABKModel d) {C : ℕ}
   have hvalueScale := sharpValueScale_le M ell r
   have hgradScale := sharpGradientScale_le M ell r
   have hC0 : (0 : ℝ) ≤ (C : ℝ) := Nat.cast_nonneg C
-  have hvalue' : localCubeControl (ell : ℤ) (omega.1 ((ell : ℤ) - (r : ℤ))) ≤
+  have hvalue' : localCubeControl (ell : ℤ) (omega.val ((ell : ℤ) - (r : ℤ))) ≤
       (C : ℝ) * ((3 : ℝ) ^ ell * sharpSpatialRatio ^ ell) *
         (2 * ((ell : ℝ) + 1) * ((r : ℝ) + 1) * sharpLowerRatio M ^ r) := by
     calc
-      localCubeControl (ell : ℤ) (omega.1 ((ell : ℤ) - (r : ℤ))) ≤
+      localCubeControl (ell : ℤ) (omega.val ((ell : ℤ) - (r : ℤ))) ≤
           (C : ℝ) * Real.rpow 3
             (M.gamma * (((ell : ℤ) - (r : ℤ) : ℤ) : ℝ)) *
               sharpTailWeight ((ell : ℤ) - (r : ℤ)) (ell : ℤ) := hvalue
@@ -265,19 +265,19 @@ private theorem sharpGrowthTerm_le (M : ABKModel d) {C : ℕ}
   have hbridge := scale_mul_shellW1InfGradNorm_le_sharpGradientGauge ell r omega
   have hupperBridge : (3 : ℝ) ^ (2 * ell) *
       Section4.Support.shellW1InfGradNorm (ell : ℤ)
-        (omega.1 ((ell : ℤ) + (r : ℤ))) ≤
+        (omega.val ((ell : ℤ) + (r : ℤ))) ≤
       (3 : ℝ) ^ ell * sharpGradientGauge (ell : ℤ)
         ((ell : ℤ) + (r : ℤ)) omega := by
     rw [two_mul, pow_add, mul_assoc]
     exact mul_le_mul_of_nonneg_left hbridge (by positivity)
   have hgrad' : (3 : ℝ) ^ (2 * ell) *
       Section4.Support.shellW1InfGradNorm (ell : ℤ)
-        (omega.1 ((ell : ℤ) + (r : ℤ))) ≤
+        (omega.val ((ell : ℤ) + (r : ℤ))) ≤
       (C : ℝ) * ((3 : ℝ) ^ ell * sharpSpatialRatio ^ ell) *
         (2 * ((ell : ℝ) + 1) * ((r : ℝ) + 1) * sharpUpperRatio M ^ r) := by
     calc
       (3 : ℝ) ^ (2 * ell) * Section4.Support.shellW1InfGradNorm (ell : ℤ)
-          (omega.1 ((ell : ℤ) + (r : ℤ))) ≤
+          (omega.val ((ell : ℤ) + (r : ℤ))) ≤
         (3 : ℝ) ^ ell * sharpGradientGauge (ell : ℤ)
           ((ell : ℤ) + (r : ℤ)) omega := hupperBridge
       _ ≤ (3 : ℝ) ^ ell * ((C : ℝ) * Real.rpow 3
@@ -334,9 +334,9 @@ theorem exists_streamGrowthBounded_of_sharpTailGood (M : ABKModel d)
   have hsum : lowerValuePartialSum ell q omega +
       (3 : ℝ) ^ (2 * ell) * upperGradPartialSum (ell : ℤ) 0 q omega =
       ∑ r ∈ Finset.range q,
-        (localCubeControl (ell : ℤ) (omega.1 ((ell : ℤ) - (r : ℤ))) +
+        (localCubeControl (ell : ℤ) (omega.val ((ell : ℤ) - (r : ℤ))) +
           (3 : ℝ) ^ (2 * ell) * Section4.Support.shellW1InfGradNorm (ell : ℤ)
-            (omega.1 ((ell : ℤ) + (r : ℤ)))) := by
+            (omega.val ((ell : ℤ) + (r : ℤ)))) := by
     rw [lowerValuePartialSum, upperGradPartialSum, Finset.mul_sum,
       ← Finset.sum_add_distrib]
     apply Finset.sum_congr rfl
@@ -345,9 +345,9 @@ theorem exists_streamGrowthBounded_of_sharpTailGood (M : ABKModel d)
   rw [hsum]
   calc
     ∑ r ∈ Finset.range q,
-        (localCubeControl (ell : ℤ) (omega.1 ((ell : ℤ) - (r : ℤ))) +
+        (localCubeControl (ell : ℤ) (omega.val ((ell : ℤ) - (r : ℤ))) +
           (3 : ℝ) ^ (2 * ell) * Section4.Support.shellW1InfGradNorm (ell : ℤ)
-            (omega.1 ((ell : ℤ) + (r : ℤ)))) ≤
+            (omega.val ((ell : ℤ) + (r : ℤ)))) ≤
       ∑ r ∈ Finset.range q, (C₀ : ℝ) * (3 : ℝ) ^ ell *
         (2 * (((ell : ℝ) + 1) * sharpSpatialRatio ^ ell) *
           (((r : ℝ) + 1) *

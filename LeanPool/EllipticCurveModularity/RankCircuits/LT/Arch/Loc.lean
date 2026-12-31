@@ -146,7 +146,7 @@ namespace Arch
 /-- A positive real, as a unit, is a power of every nonzero degree. -/
 lemma real_power (n : ℕ) (hn : n ≠ 0) (x : ℝˣ) (hx : 0 < (x : ℝ)) : ∃ y, y^n = x := by
   refine ⟨Arch.ray ℝ (Real.log x / n), Units.ext ?_⟩
-  rw [Units.val_pow_eq_pow_val, Arch.val_real_ray, ← Real.exp_nat_mul,
+  rw [Units.val_pow_eq_pow_val, Arch.val_real_ray, ← Real.exp_natCast_mul,
     mul_div_cancel₀ _ (by exact_mod_cast hn), Real.exp_log hx]
 
 lemma complex_power (n : ℕ) (hn : n ≠ 0) (x : ℂˣ) : ∃ y, y^n = x := by

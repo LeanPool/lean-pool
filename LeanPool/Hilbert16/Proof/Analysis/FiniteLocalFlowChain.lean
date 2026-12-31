@@ -146,6 +146,151 @@ private theorem glue_local_flows
     filter_upwards [isOpen_Ioo.mem_nhds hi] with s hs
     exact hformula i s hs x hx
 
+private theorem finiteLocalFlowEndpoints
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (Ω : Set E) (X : E → E)
+    (k : ℕ∞)
+    (N : ℕ) (τ : Fin (N + 1) → ℝ) (m : Fin (N + 1))
+    (hτ : StrictMono τ) (r : ℝ) (hr : 0 < r)
+    (hgap : ∀ i : Fin N, τ i.succ - τ i.castSucc < r)
+    (U : Fin (N + 1) → Set E) (z : Fin (N + 1) → E)
+    (φ : Fin (N + 1) → ℝ → E → E)
+    (hlocal : ∀ i,
+      IsOpen (U i) ∧ z i ∈ U i ∧ U i ⊆ Ω ∧
+      ContDiffOn ℝ k (fun p : ℝ × E ↦ φ i p.1 p.2) (Ioo (-r) r ×ˢ U i) ∧
+      (∀ x ∈ U i, φ i 0 x = x) ∧
+      (∀ t ∈ Ioo (-r) r, ∀ x ∈ U i, φ i t x ∈ Ω) ∧
+      (∀ t ∈ Ioo (-r) r, ∀ x ∈ U i,
+        HasDerivAt (fun s ↦ φ i s x) (X (φ i t x)) t))
+    (hforward : ∀ i : Fin N,
+      φ i.castSucc (τ i.succ - τ i.castSucc) (z i.castSucc) = z i.succ)
+    (hbackward : ∀ i : Fin N,
+      φ i.succ (τ i.castSucc - τ i.succ) (z i.succ) = z i.castSucc) :
+    ∃ (W : Set E) (F : Fin (N + 1) → E → E),
+      IsOpen W ∧ z m ∈ W ∧ W ⊆ U m ∧
+      (∀ i, ContDiffOn ℝ k (F i) W ∧ MapsTo (F i) W (U i) ∧ F i (z m) = z i) ∧
+      F m = id ∧
+      (∀ i : Fin N, m ≤ i.castSucc → ∀ x : E,
+        F i.succ x = φ i.castSucc (τ i.succ - τ i.castSucc) (F i.castSucc x)) ∧
+      (∀ i : Fin N, i.succ ≤ m → ∀ x : E,
+        F i.castSucc x = φ i.succ (τ i.castSucc - τ i.succ) (F i.succ x)) := by
+  classical
+  -- Build endpoint maps on individual legal neighborhoods, then take their finite intersection.
+  let Good (f : E → E) (i : Fin (N + 1)) : Prop :=
+    ∃ V : Set E, IsOpen V ∧ z m ∈ V ∧ ContDiffOn ℝ k f V ∧
+      MapsTo f V (U i) ∧ f (z m) = z i
+  have hbase : Good id m :=
+    ⟨U m, (hlocal m).1, (hlocal m).2.1, contDiffOn_id, fun _ hx ↦ hx, rfl⟩
+  have hstep (i j : Fin (N + 1)) (d : ℝ) (hd : d ∈ Ioo (-r) r)
+      (hz : φ i d (z i) = z j) (f : E → E) (hf : Good f i) :
+      Good (fun x ↦ φ i d (f x)) j := by
+    obtain ⟨V, hV, hzV, hfV, hfU, hfz⟩ := hf
+    have hg : ContDiffOn ℝ k (fun x ↦ φ i d (f x)) V :=
+      (hlocal i).2.2.2.1.comp (contDiffOn_const.prodMk hfV) (fun x hx ↦ ⟨hd, hfU hx⟩)
+    refine ⟨V ∩ (fun x ↦ φ i d (f x)) ⁻¹' U j,
+      hg.continuousOn.isOpen_inter_preimage hV (hlocal j).1,
+      ⟨hzV, ?_⟩, hg.mono inter_subset_left, fun _ hx ↦ hx.2, ?_⟩
+    · simpa [hfz, hz] using (hlocal j).2.1
+    · simpa only [hfz] using hz
+  have hpos (i : Fin N) : τ i.castSucc < τ i.succ := hτ (by simp)
+  have hdelta (i : Fin N) : τ i.succ - τ i.castSucc ∈ Ioo (-r) r :=
+    ⟨by have := hpos i; linarith, hgap i⟩
+  have hnegdelta (i : Fin N) : τ i.castSucc - τ i.succ ∈ Ioo (-r) r := by
+    have := hpos i
+    have := hgap i
+    constructor <;> linarith
+  let A : Fin (N + 1) → E → E := Fin.induction id
+    (fun i f ↦ if i.succ ≤ m then id
+      else fun x ↦ φ i.castSucc (τ i.succ - τ i.castSucc) (f x))
+  let B : Fin (N + 1) → E → E := Fin.reverseInduction id
+    (fun i f ↦ if m ≤ i.castSucc then id
+      else fun x ↦ φ i.succ (τ i.castSucc - τ i.succ) (f x))
+  have hAm : A m = id := by
+    cases m using Fin.cases with
+    | zero => simp [A]
+    | succ i => simp [A]
+  have hBm : B m = id := by
+    cases m using Fin.lastCases with
+    | last => simp [B]
+    | cast i => simp [B]
+  have hA : ∀ i, m ≤ i → Good (A i) i := by
+    intro i
+    induction i using Fin.induction with
+    | zero =>
+      intro hm
+      have hm0 : m = 0 := le_antisymm hm (Fin.zero_le m)
+      subst m
+      simpa [A] using hbase
+    | succ i ih =>
+      intro hm
+      by_cases heq : i.succ = m
+      · simpa [heq, hAm] using hbase
+      · have hmi : m ≤ i.castSucc := by
+          have hi : i.succ.val = i.castSucc.val + 1 := rfl
+          omega
+        have hnot : ¬ i.succ ≤ m := by
+          have hi : i.succ.val = i.castSucc.val + 1 := rfl
+          omega
+        simpa [A, hnot] using
+          hstep i.castSucc i.succ _ (hdelta i) (hforward i) (A i.castSucc) (ih hmi)
+  have hB : ∀ i, i ≤ m → Good (B i) i := by
+    intro i
+    induction i using Fin.reverseInduction with
+    | last =>
+      intro hm
+      have hml : m = Fin.last N := le_antisymm (Fin.le_last m) hm
+      subst m
+      simpa [B] using hbase
+    | cast i ih =>
+      intro hm
+      by_cases heq : i.castSucc = m
+      · simpa [heq, hBm] using hbase
+      · have him : i.succ ≤ m := by
+          have hi : i.succ.val = i.castSucc.val + 1 := rfl
+          omega
+        have hnot : ¬ m ≤ i.castSucc := by
+          have hi : i.succ.val = i.castSucc.val + 1 := rfl
+          omega
+        simpa [B, hnot] using
+          hstep i.succ i.castSucc _ (hnegdelta i) (hbackward i) (B i.succ) (ih him)
+  let F : Fin (N + 1) → E → E := fun i ↦ if m ≤ i then A i else B i
+  have hFgood (i) : Good (F i) i := by
+    dsimp [F]
+    split_ifs with h
+    · exact hA i h
+    · exact hB i (le_of_not_ge h)
+  choose V hV hzV hFV hFU hFz using hFgood
+  let W : Set E := U m ∩ ⋂ i, V i
+  have hW : IsOpen W := (hlocal m).1.inter (isOpen_iInter_of_finite hV)
+  have hzm : z m ∈ W := ⟨(hlocal m).2.1, mem_iInter.mpr hzV⟩
+  have hWV (i) : W ⊆ V i := fun _ hx ↦ mem_iInter.mp hx.2 i
+  have hF (i) : ContDiffOn ℝ k (F i) W ∧ MapsTo (F i) W (U i) ∧ F i (z m) = z i :=
+    ⟨(hFV i).mono (hWV i), fun _ hx ↦ hFU i (hWV i hx), hFz i⟩
+  have hFm : F m = id := by simp [F, hAm]
+  have hFr (i : Fin N) (hm : m ≤ i.castSucc) (x : E) :
+      F i.succ x = φ i.castSucc (τ i.succ - τ i.castSucc) (F i.castSucc x) := by
+    have hm' : m ≤ i.succ := by
+      have hi : i.succ.val = i.castSucc.val + 1 := rfl
+      omega
+    have hn : ¬ i.succ ≤ m := by
+      have hi : i.succ.val = i.castSucc.val + 1 := rfl
+      omega
+    simp [F, hm, hm', A, hn]
+  have hFl (i : Fin N) (hm : i.succ ≤ m) (x : E) :
+      F i.castSucc x = φ i.succ (τ i.castSucc - τ i.succ) (F i.succ x) := by
+    have hn : ¬ m ≤ i.castSucc := by
+      have hi : i.succ.val = i.castSucc.val + 1 := rfl
+      omega
+    have hFs : F i.succ = B i.succ := by
+      by_cases heq : i.succ = m
+      · rw [heq, hFm, hBm]
+      · have hn' : ¬ m ≤ i.succ := by
+          have hi : i.succ.val = i.castSucc.val + 1 := rfl
+          omega
+        simp [F, hn']
+    simp [F, hn, B, hFs]
+  exact ⟨W, F, hW, hzm, inter_subset_left, hF, hFm, hFr, hFl⟩
+
 /-- A finite chain of compatible local `Cᵏ` solution maps gives a jointly `Cᵏ` solution map
 on the union of its time strips and one common open initial-state neighborhood.
 
@@ -270,121 +415,9 @@ theorem finiteLocalFlowChain
       (∀ i, ∀ t ∈ Ioo (τ i - r) (τ i + r), ∀ x ∈ W,
         Ψ t x = φ i (t - τ i) (F i x)) := by
   classical
-  -- The supplied ODE derivatives already give continuity along each time strip.
-  -- Build endpoint maps on individual legal neighborhoods, then take their finite intersection.
-  let Good (f : E → E) (i : Fin (N + 1)) : Prop :=
-    ∃ V : Set E, IsOpen V ∧ z m ∈ V ∧ ContDiffOn ℝ k f V ∧
-      MapsTo f V (U i) ∧ f (z m) = z i
-  have hbase : Good id m :=
-    ⟨U m, (hlocal m).1, (hlocal m).2.1, contDiffOn_id, fun _ hx ↦ hx, rfl⟩
-  have hstep (i j : Fin (N + 1)) (d : ℝ) (hd : d ∈ Ioo (-r) r)
-      (hz : φ i d (z i) = z j) (f : E → E) (hf : Good f i) :
-      Good (fun x ↦ φ i d (f x)) j := by
-    obtain ⟨V, hV, hzV, hfV, hfU, hfz⟩ := hf
-    have hg : ContDiffOn ℝ k (fun x ↦ φ i d (f x)) V :=
-      (hlocal i).2.2.2.1.comp (contDiffOn_const.prodMk hfV) (fun x hx ↦ ⟨hd, hfU hx⟩)
-    refine ⟨V ∩ (fun x ↦ φ i d (f x)) ⁻¹' U j,
-      hg.continuousOn.isOpen_inter_preimage hV (hlocal j).1,
-      ⟨hzV, ?_⟩, hg.mono inter_subset_left, fun _ hx ↦ hx.2, ?_⟩
-    · simpa [hfz, hz] using (hlocal j).2.1
-    · simpa only [hfz] using hz
+  obtain ⟨W, F, hW, hzm, hWU, hF, hFm, hFr, hFl⟩ :=
+    finiteLocalFlowEndpoints Ω X k N τ m hτ r hr hgap U z φ hlocal hforward hbackward
   have hpos (i : Fin N) : τ i.castSucc < τ i.succ := hτ (by simp)
-  have hdelta (i : Fin N) : τ i.succ - τ i.castSucc ∈ Ioo (-r) r :=
-    ⟨by have := hpos i; linarith, hgap i⟩
-  have hnegdelta (i : Fin N) : τ i.castSucc - τ i.succ ∈ Ioo (-r) r := by
-    have := hpos i
-    have := hgap i
-    constructor <;> linarith
-  let A : Fin (N + 1) → E → E := Fin.induction id
-    (fun i f ↦ if i.succ ≤ m then id
-      else fun x ↦ φ i.castSucc (τ i.succ - τ i.castSucc) (f x))
-  let B : Fin (N + 1) → E → E := Fin.reverseInduction id
-    (fun i f ↦ if m ≤ i.castSucc then id
-      else fun x ↦ φ i.succ (τ i.castSucc - τ i.succ) (f x))
-  have hAm : A m = id := by
-    cases m using Fin.cases with
-    | zero => simp [A]
-    | succ i => simp [A]
-  have hBm : B m = id := by
-    cases m using Fin.lastCases with
-    | last => simp [B]
-    | cast i => simp [B]
-  have hA : ∀ i, m ≤ i → Good (A i) i := by
-    intro i
-    induction i using Fin.induction with
-    | zero =>
-      intro hm
-      have hm0 : m = 0 := le_antisymm hm (Fin.zero_le m)
-      subst m
-      simpa [A] using hbase
-    | succ i ih =>
-      intro hm
-      by_cases heq : i.succ = m
-      · simpa [heq, hAm] using hbase
-      · have hmi : m ≤ i.castSucc := by
-          have hi : i.succ.val = i.castSucc.val + 1 := rfl
-          omega
-        have hnot : ¬ i.succ ≤ m := by
-          have hi : i.succ.val = i.castSucc.val + 1 := rfl
-          omega
-        simpa [A, hnot] using
-          hstep i.castSucc i.succ _ (hdelta i) (hforward i) (A i.castSucc) (ih hmi)
-  have hB : ∀ i, i ≤ m → Good (B i) i := by
-    intro i
-    induction i using Fin.reverseInduction with
-    | last =>
-      intro hm
-      have hml : m = Fin.last N := le_antisymm (Fin.le_last m) hm
-      subst m
-      simpa [B] using hbase
-    | cast i ih =>
-      intro hm
-      by_cases heq : i.castSucc = m
-      · simpa [heq, hBm] using hbase
-      · have him : i.succ ≤ m := by
-          have hi : i.succ.val = i.castSucc.val + 1 := rfl
-          omega
-        have hnot : ¬ m ≤ i.castSucc := by
-          have hi : i.succ.val = i.castSucc.val + 1 := rfl
-          omega
-        simpa [B, hnot] using
-          hstep i.succ i.castSucc _ (hnegdelta i) (hbackward i) (B i.succ) (ih him)
-  let F : Fin (N + 1) → E → E := fun i ↦ if m ≤ i then A i else B i
-  have hFgood (i) : Good (F i) i := by
-    dsimp [F]
-    split_ifs with h
-    · exact hA i h
-    · exact hB i (le_of_not_ge h)
-  choose V hV hzV hFV hFU hFz using hFgood
-  let W : Set E := U m ∩ ⋂ i, V i
-  have hW : IsOpen W := (hlocal m).1.inter (isOpen_iInter_of_finite hV)
-  have hzm : z m ∈ W := ⟨(hlocal m).2.1, mem_iInter.mpr hzV⟩
-  have hWV (i) : W ⊆ V i := fun _ hx ↦ mem_iInter.mp hx.2 i
-  have hF (i) : ContDiffOn ℝ k (F i) W ∧ MapsTo (F i) W (U i) ∧ F i (z m) = z i :=
-    ⟨(hFV i).mono (hWV i), fun _ hx ↦ hFU i (hWV i hx), hFz i⟩
-  have hFm : F m = id := by simp [F, hAm]
-  have hFr (i : Fin N) (hm : m ≤ i.castSucc) (x : E) :
-      F i.succ x = φ i.castSucc (τ i.succ - τ i.castSucc) (F i.castSucc x) := by
-    have hm' : m ≤ i.succ := by
-      have hi : i.succ.val = i.castSucc.val + 1 := rfl
-      omega
-    have hn : ¬ i.succ ≤ m := by
-      have hi : i.succ.val = i.castSucc.val + 1 := rfl
-      omega
-    simp [F, hm, hm', A, hn]
-  have hFl (i : Fin N) (hm : i.succ ≤ m) (x : E) :
-      F i.castSucc x = φ i.succ (τ i.castSucc - τ i.succ) (F i.succ x) := by
-    have hn : ¬ m ≤ i.castSucc := by
-      have hi : i.succ.val = i.castSucc.val + 1 := rfl
-      omega
-    have hFs : F i.succ = B i.succ := by
-      by_cases heq : i.succ = m
-      · rw [heq, hFm, hBm]
-      · have hn' : ¬ m ≤ i.succ := by
-          have hi : i.succ.val = i.castSucc.val + 1 := rfl
-          omega
-        simp [F, hn']
-    simp [F, hn, B, hFs]
   -- Translate the local flows and prove adjacent overlap equality by ODE uniqueness.
   let T (i : Fin (N + 1)) : Set ℝ := Ioo (τ i - r) (τ i + r)
   let P (i : Fin (N + 1)) (t : ℝ) (x : E) := φ i (t - τ i) (F i x)
@@ -402,6 +435,7 @@ theorem finiteLocalFlowChain
       HasDerivAt (fun s ↦ P i s x) (X (P i t x)) t :=
     HasDerivAt.comp_sub_const t (τ i)
       ((hlocal i).2.2.2.2.2.2 _ (hshift i ht) _ ((hF i).2.1 hx))
+  -- The supplied ODE derivatives already give continuity along each time strip.
   have hPcont (i) (x) (hx : x ∈ W) : ContinuousOn (fun t ↦ P i t x) (T i) :=
     fun t ht ↦ (hPode i t ht x hx).continuousAt.continuousWithinAt
   have hPcenter (i) (x) (hx : x ∈ W) : P i (τ i) x = F i x := by
@@ -441,7 +475,7 @@ theorem finiteLocalFlowChain
       exact hFl i (by have hi : i.succ.val = i.castSucc.val + 1 := rfl; omega) x
   obtain ⟨Ψ, hunion, hΨsmooth, hΨrange, hΨode, hformula⟩ :=
     glue_local_flows τ hτ hr hgap W Ω hW X k P hPsmooth hPrange hPode hadj
-  refine ⟨W, F, Ψ, hW, hzm, inter_subset_left, hF,
+  refine ⟨W, F, Ψ, hW, hzm, hWU, hF,
     (fun x _ ↦ congrFun hFm x), (fun i hi x _ ↦ hFr i hi x),
     (fun i hi x _ ↦ hFl i hi x), hunion, hΨsmooth, ?_, hΨrange, hΨode, hformula⟩
   intro x hx

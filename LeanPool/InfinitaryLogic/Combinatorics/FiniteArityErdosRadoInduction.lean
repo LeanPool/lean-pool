@@ -176,13 +176,13 @@ needs. -/
 private theorem exists_gt_succOrdToType {κ : Cardinal.{0}} (hκ : Cardinal.aleph0 ≤ κ)
     (x : (Order.succ κ).ord.ToType) : ∃ y : (Order.succ κ).ord.ToType, x < y := by
   set d : Set.Iio (Order.succ κ).ord := Ordinal.ToType.mk.symm x
-  have hδ : d.1 < (Order.succ κ).ord := d.2
-  have hsucc : Order.succ d.1 < (Order.succ κ).ord := succ_lt_ord_of_lt hκ hδ
-  refine ⟨Ordinal.ToType.mk ⟨Order.succ d.1, hsucc⟩, ?_⟩
+  have hδ : d.val < (Order.succ κ).ord := d.property
+  have hsucc : Order.succ d.val < (Order.succ κ).ord := succ_lt_ord_of_lt hκ hδ
+  refine ⟨Ordinal.ToType.mk ⟨Order.succ d.val, hsucc⟩, ?_⟩
   have hx : x = Ordinal.ToType.mk d := (Ordinal.ToType.mk.apply_symm_apply x).symm
   rw [hx]
   exact Ordinal.ToType.mk.lt_iff_lt.mpr
-    (show d < ⟨Order.succ d.1, hsucc⟩ from Order.lt_succ d.1)
+    (show d < ⟨Order.succ d.val, hsucc⟩ from Order.lt_succ d.val)
 
 end Utilities
 
@@ -248,7 +248,7 @@ private theorem finiteArityHomogeneousUpTo_one (κ : Cardinal.{0}) (hκ : Cardin
     obtain ⟨m, hm⟩ := ht 0
     have hmem : c 1 (singletonOE (t 0)) = b := by
       rw [← hm]
-      exact (e₀ m).2
+      exact (e₀ m).property
     rw [orderEmbedding_fin_one_eq t]
     exact hmem
   intro n hn t t' ht ht'

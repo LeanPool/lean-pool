@@ -109,7 +109,7 @@ theorem horizontalCoordinateHeight_bound {p : ℝ} (hp : 0 ≤ p)
       push_cast
       gcongr
     _ = Real.exp (p + (n : ℝ) * (refiltrationCoordinateBudget p + 1 + (p + 3) ^ 7)) := by
-      rw [← Real.exp_add, ← Real.exp_nat_mul, ← Real.exp_add]
+      rw [← Real.exp_add, ← Real.exp_natCast_mul, ← Real.exp_add]
     _ ≤ _ := Real.exp_le_exp.mpr (add_le_add le_rfl (mul_le_mul_of_nonneg_right hn hsum))
 
 end Erdos3

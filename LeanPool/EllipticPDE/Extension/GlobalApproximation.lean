@@ -95,9 +95,13 @@ theorem exists_smooth_tendsto_of_hasWeakGradOn (hd : 0 < d) (hΩopen : IsOpen Ω
     exact ENNReal.add_lt_top.mpr ⟨hmu.eLpNorm_lt_top, ENNReal.sum_lt_top.mpr fun k _ => (hmg
         k).eLpNorm_lt_top⟩
   have hbnd : (K₀ : ℝ≥0∞) * N < ⊤ := ENNReal.mul_lt_top ENNReal.coe_lt_top hNfin
-  have hMU : MemLp U (ENNReal.ofReal p) volume := lt_of_le_of_lt hUb hbnd
-  have hMG : ∀ k, MemLp (G k) (ENNReal.ofReal p) volume :=
-    fun k => lt_of_le_of_lt (hGb k) hbnd
+  have hMU : MemLp U (ENNReal.ofReal p) volume := by
+    rw [memLp_iff, inhmgELpNorm_eq_eLpNorm hp1]
+    exact hUb.trans_lt hbnd
+  have hMG : ∀ k, MemLp (G k) (ENNReal.ofReal p) volume := by
+    intro k
+    rw [memLp_iff, inhmgELpNorm_eq_eLpNorm hp1]
+    exact (hGb k).trans_lt hbnd
   -- the extension agrees with the class on the domain, and so does its gradient
   have hue : u =ᵐ[volume.restrict Ω] U :=
     (ae_restrict_iff' hΩopen.measurableSet).mpr

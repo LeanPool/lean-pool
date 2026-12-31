@@ -177,7 +177,7 @@ theorem lem_trunc.sobolev_value_limit {n : ℕ} (P : Problem)
     have hzero (Pdir : P = Problem.dirichlet) (j : ℕ) :
         v j ∈ zeroTraceSubspace Ω s := by
       apply truncLowerZeroTrace hΩb hsp.le (v := V j) ?_ (hvv j) (hvg j)
-      have := (W (k j)).2
+      have := (W (k j)).property
       simpa only [Pdir, Problem.testSubmodule] using this
     obtain ⟨hZm, hZl⟩ := hZ s hs1 hs
     let g := hZm.toLp _

@@ -20,7 +20,6 @@ finite-dimensional complex normed spaces.
 
 ## Main statements
 
-* `spectralRadius_smul`: the spectral radius scales by the norm of a nonzero scalar.
 * `IsIdempotentElem.spectralRadius_eq_one_of_ne_zero`: a nonzero idempotent has spectral
   radius one.
 * `spectralRadius_le_of_forall_eigenvalue_nnnorm_le`,
@@ -31,40 +30,6 @@ finite-dimensional complex normed spaces.
 @[expose] public section
 
 open scoped ENNReal NNReal Pointwise
-
-/-- Scaling an element of a complex normed algebra by a nonzero scalar scales its spectral
-radius by the norm of that scalar. -/
-theorem spectralRadius_smul
-    {A : Type*} [NormedRing A] [NormedAlgebra ℂ A]
-    (a : A) {c : ℂ} (hc : c ≠ 0) :
-    spectralRadius ℂ (c • a) = (‖c‖₊ : ℝ≥0∞) * spectralRadius ℂ a := by
-  have hspec : spectrum ℂ (c • a) = c • spectrum ℂ a :=
-    spectrum.unit_smul_eq_smul a (Units.mk0 c hc)
-  apply le_antisymm
-  · rw [spectralRadius_eq_of_unital, hspec]
-    refine iSup₂_le fun z hz => ?_
-    have hz' : c⁻¹ • z ∈ spectrum ℂ a := by
-      rwa [Set.mem_smul_set_iff_inv_smul_mem₀ hc] at hz
-    calc
-      (‖z‖₊ : ℝ≥0∞) = (‖c • (c⁻¹ • z)‖₊ : ℝ≥0∞) := by
-        rw [smul_smul, mul_inv_cancel₀ hc, one_smul]
-      _ = (‖c‖₊ : ℝ≥0∞) * ‖c⁻¹ • z‖₊ := by
-        exact_mod_cast nnNorm_smul c (c⁻¹ • z)
-      _ ≤ (‖c‖₊ : ℝ≥0∞) * spectralRadius ℂ a := by
-        gcongr
-        rw [spectralRadius_eq_of_unital]
-        exact @le_iSup₂ ENNReal ℂ (· ∈ spectrum ℂ a) _
-          (fun k _ => (‖k‖₊ : ENNReal)) (c⁻¹ • z) hz'
-  · rw [spectralRadius_eq_of_unital, ENNReal.mul_iSup]
-    refine iSup_le fun z => ?_
-    rw [ENNReal.mul_iSup]
-    refine iSup_le fun hz => ?_
-    have hcz : c • z ∈ spectrum ℂ (c • a) := by
-      rw [hspec]
-      exact Set.smul_mem_smul_set hz
-    rw [← ENNReal.coe_mul, ← nnNorm_smul, spectralRadius_eq_of_unital]
-    exact @le_iSup₂ ENNReal ℂ (· ∈ spectrum ℂ (c • a)) _
-      (fun w _ => (‖w‖₊ : ENNReal)) (c • z) hcz
 
 namespace IsIdempotentElem
 
@@ -90,8 +55,9 @@ theorem spectralRadius_eq_one_of_ne_zero
         ha.spectrum_subset ℂ hz
     rcases hz' with rfl | rfl <;> norm_num
   · rw [spectralRadius_eq_of_unital]
-    simpa using (@le_iSup₂ ENNReal ℂ (· ∈ spectrum ℂ a) _
-      (fun z _ => (‖z‖₊ : ENNReal)) 1 hone)
+    calc
+      (1 : ℝ≥0∞) = ‖(1 : ℂ)‖ₑ := by simp
+      _ ≤ _ := le_iSup₂ (f := fun (z : ℂ) (_ : z ∈ spectrum ℂ a) => ‖z‖ₑ) 1 hone
 
 /-- An idempotent with spectral radius below one is zero. -/
 theorem eq_zero_of_spectralRadius_lt_one

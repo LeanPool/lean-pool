@@ -88,16 +88,16 @@ of it.  Pure bookkeeping: the two subtypes have the same underlying cubes. -/
 def maximalCubesFiberEquiv (w : Vec d) (R : TriadicCube d) (n : ℕ) :
     {Q : maximalCubes (offGridCube w R) // maximalCubeDepth w R Q = n} ≃
       maximalCubesAtScale (offGridCube w R) (R.scale - (n : ℤ)) where
-  toFun x := ⟨((x.1 : maximalCubes (offGridCube w R)) : TriadicCube d), ⟨x.1.2, by
-    have hle : ((x.1 : maximalCubes (offGridCube w R)) : TriadicCube d).scale ≤ R.scale :=
-      scale_le_of_maximalCubeIn_offGridCube x.1.2
+  toFun x := ⟨((x.val : maximalCubes (offGridCube w R)) : TriadicCube d), ⟨x.val.property, by
+    have hle : ((x.val : maximalCubes (offGridCube w R)) : TriadicCube d).scale ≤ R.scale :=
+      scale_le_of_maximalCubeIn_offGridCube x.val.property
     have hx : (R.scale -
-      ((x.1 : maximalCubes (offGridCube w R)) : TriadicCube d).scale).toNat = n := x.2
+      ((x.val : maximalCubes (offGridCube w R)) : TriadicCube d).scale).toNat = n := x.property
     omega⟩⟩
   invFun y := ⟨⟨((y : maximalCubesAtScale (offGridCube w R) (R.scale - (n : ℤ))) :
-      TriadicCube d), y.2.1⟩, by
+      TriadicCube d), y.property.1⟩, by
     have hy : ((y : maximalCubesAtScale (offGridCube w R) (R.scale - (n : ℤ))) :
-      TriadicCube d).scale = R.scale - (n : ℤ) := y.2.2
+      TriadicCube d).scale = R.scale - (n : ℤ) := y.property.2
     change (R.scale -
       ((y : maximalCubesAtScale (offGridCube w R) (R.scale - (n : ℤ))) :
         TriadicCube d).scale).toNat = n
@@ -196,7 +196,7 @@ theorem summable_and_tsum_maximalCubes_depth_le (w : Vec d) (R : TriadicCube d) 
           cubeVolume (((y : maximalCubes (offGridCube w R)) : TriadicCube d)) *
             (3 : ℝ) ^ (2 * u * (n : ℝ)) := by
       intro y
-      have hy : maximalCubeDepth w R (y : maximalCubes (offGridCube w R)) = n := y.2
+      have hy : maximalCubeDepth w R (y : maximalCubes (offGridCube w R)) = n := y.property
       simp only [hG, hy]
     have hbase : Summable fun z : maximalCubesAtScale (offGridCube w R) (R.scale - (n : ℤ)) =>
         cubeVolume (z : TriadicCube d) * (3 : ℝ) ^ (2 * u * (n : ℝ)) :=

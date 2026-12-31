@@ -40,13 +40,13 @@ theorem dirAgrees_image {ψ : S₁ → S} (hc : Continuous ψ) {R e₁ : Set S�
     (hcl : MapsTo ψ (closure R) (closure s)) : DirAgrees s γs (ψ '' e₁) (l.map ψ) := by
   obtain ⟨f₁, t₁, t₂, h12, hsub, h01, h11, hl1, hl2⟩ := hd₁
   obtain ⟨c, t₃, t₄, h34, hsub2, hc0, hc1, hhead, hlast⟩ := hd₂
-  let G : unitInterval → unitInterval := fun t ↦ c.symm ⟨ψ (f₁ t).1, hcl (f₁ t).2⟩
-  have hcG : ∀ t, (c (G t)).1 = ψ (f₁ t).1 := fun t ↦ by simp [G]
-  have hGc : Continuous G := c.symm.continuous.comp ((hc.comp (continuous_subtype_val.comp
+  let G : unitInterval → unitInterval := fun t ↦ c.symm ⟨ψ (f₁ t).val, hcl (f₁ t).property⟩
+  have hcG : ∀ t, (c (G t)).val = ψ (f₁ t).val := fun t ↦ by simp [G]
+  have hGc : Continuous G := c.symm.continuous.comp ((hc.comp (continuous_subtypeVal.comp
     f₁.continuous)).subtype_mk _)
   have hGi : Function.Injective G := fun a b hab ↦ by
-    have h := (hcG a).symm.trans ((congrArg (fun t ↦ (c t).1) hab).trans (hcG b))
-    exact f₁.injective (Subtype.ext (hinj (f₁ a).2 (f₁ b).2 h))
+    have h := (hcG a).symm.trans ((congrArg (fun t ↦ (c t).val) hab).trans (hcG b))
+    exact f₁.injective (Subtype.ext (hinj (f₁ a).property (f₁ b).property h))
   rw [List.head?_map, h01] at hhead
   rw [List.getLast?_map, h11] at hlast
   simp only [Option.map_some, Option.some.injEq] at hhead hlast

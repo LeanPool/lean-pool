@@ -56,8 +56,10 @@ theorem transitive_cycle (C : Space 31) (hc : Allowed31 C)
   have card : Fintype.card (Fin 31) = 31 := Fintype.card_fin _
   have cyc : x.val.IsCycle := Equiv.Perm.isCycle_of_prime_order''
     (by rw [card]; exact prime) (ho.trans card.symm)
-  have all : x.val.support = univ := eq_univ_of_card _ (cyc.orderOf.symm.trans (ho.trans card.symm))
-  have moved (i : Fin 31) : x.val i ≠ i := Equiv.Perm.mem_support.mp (by rw [all]; exact mem_univ _)
+  have all : x.val.supportFinset = univ :=
+      eq_univ_of_card _ (cyc.orderOf.symm.trans (ho.trans card.symm))
+  have moved (i : Fin 31) : x.val i ≠ i :=
+      Equiv.Perm.mem_supportFinset_iff.mp (by rw [all]; exact mem_univ _)
   refine ⟨x.val,x.property,ho,cyc,?_⟩
   intro i j
   obtain ⟨k,hk',e⟩ := (cyc.sameCycle (moved i) (moved j)).exists_pow_eq'

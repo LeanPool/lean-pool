@@ -162,6 +162,6 @@ theorem windowToT_apply (D D' : RS.Divisor X) (h : D ≤ D') (w : RS.Cech.Window
     windowToT D D' h w (q : X) = windowAtToTailAt (q : X) D (D' q) (w q) := by
   change T.mk D (RS.Cech.diffSupp D D') (fun q => windowAtToTailAt (q : X) D (D' q) (w q))
     (q : X) = _
-  exact T.mk_apply_mem q.2
+  exact T.mk_apply_mem q.property
 
 end RS.LaurentTail

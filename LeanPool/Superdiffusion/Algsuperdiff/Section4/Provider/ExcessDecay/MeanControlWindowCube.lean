@@ -113,7 +113,7 @@ theorem overhang_of_boundaryBranch {j m : ℤ} {z : Vec d}
       frontier (openCubeSet (originCube d m))) ≠ ∅) :
     ∃ (i : Fin d) (σ : ℝ), (σ = 1 ∨ σ = -1) ∧ wellPlacedHalfGap m j < σ * z i := by
   classical
-  obtain ⟨p, hpcube, hpfr⟩ := Set.nonempty_iff_ne_empty.mpr hfr
+  obtain ⟨p, hpcube, hpfr⟩ := Set.ne_empty_iff_nonempty.mp hfr
   have hpout : p ∉ openCubeSet (originCube d m) := by
     rw [(isOpen_openCubeSet (originCube d m)).frontier_eq] at hpfr
     exact hpfr.2

@@ -67,8 +67,8 @@ theorem integral_passageTime_sub_timeConstant_bounds_of_useful (F : Measure ℝ�
     [IsProbabilityMeasure F] (hU : UsefulLaw F) :
     ∃ C : ℝ, 0 < C ∧ ∀ (P : Measure (Config 1)) [IsProbabilityMeasure P], IsIIDWeights P F →
       ∀ μ : PtNorm 1, IsTimeConstant P μ → ∀ x y : Vertex 1, x ≠ y →
-        μ.1 (point y - point x) ≤ ∫ ω, (passageTime ω x y : ℝ) ∂P ∧
-          ∫ ω, (passageTime ω x y : ℝ) ∂P ≤ μ.1 (point y - point x) +
+        μ.val (point y - point x) ≤ ∫ ω, (passageTime ω x y : ℝ) ∂P ∧
+          ∫ ω, (passageTime ω x y : ℝ) ∂P ≤ μ.val (point y - point x) +
             C * Real.sqrt ‖point y - point x‖ * Real.log (2 + ‖point y - point x‖) := by
   exact integral_passageTime_sub_timeConstant_bounds F hU.assumptionW
 

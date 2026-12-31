@@ -58,8 +58,8 @@ theorem Collapse.totallyPathDisconnectedSpace {X : Type*} [TopologicalSpace X] [
         intro u hu
         have huV := pathComponentIn_subset hu
         let lift : ↥(γ ⁻¹' V) → X := fun v ↦ (e.symm ⟨γ v.val, v.property⟩).val
-        have hlift : Continuous lift := continuous_subtype_val.comp (e.symm.continuous.comp
-          ((γ.continuous.comp continuous_subtype_val).subtype_mk _))
+        have hlift : Continuous lift := continuous_subtypeVal.comp (e.symm.continuous.comp
+          ((γ.continuous.comp continuous_subtypeVal).subtype_mk _))
         have hj : JoinedIn (γ ⁻¹' V) t u := hu
         have he := TotallyPathDisconnectedSpace.eq_of_joined _ _ (hj.joined_subtype.map hlift)
         have hinj : e.symm ⟨γ t, htV⟩ = e.symm ⟨γ u, huV⟩ := Subtype.ext he
@@ -101,7 +101,7 @@ theorem Collapse.sigmaCompactSpace_of_compactSpace {X : Type*} [PseudoMetricSpac
       exact ⟨⟨x, hFA n hx⟩, rfl⟩
     have hpre := ((Collapse.isOpenEmbedding_compl hA).isInducing.isCompact_preimage_iff
       hsub).mpr himg
-    refine (hpre.image continuous_subtype_val).of_isClosed_subset hFcl fun x hx ↦ ?_
+    refine (hpre.image continuous_subtypeVal).of_isClosed_subset hFcl fun x hx ↦ ?_
     exact ⟨⟨x, hFA n hx⟩, ⟨x, hx, rfl⟩, rfl⟩
   have hU : ⋃ o : Option ℕ, o.elim A F = univ := by
     refine eq_univ_of_forall fun x ↦ ?_

@@ -31,7 +31,7 @@ class TorsionPad : Prop where
       (∀ n : ℕ, (P n).eval 1 = if n = 0 then (if k = 2 then 12 else 24) else 0) ∧
       ∀ (T : ℂ), T ^ N = 1 → T ≠ 1 →
         (∀ γ : SL(2, ℤ), γ ∈ Gamma0 N →
-          (f T : ℍ → ℂ) ∣[(k : ℤ)] γ = (f (T ^ γ.1 1 1) : ℍ → ℂ)) ∧
+          (f T : ℍ → ℂ) ∣[(k : ℤ)] γ = (f (T ^ γ.val 1 1) : ℍ → ℂ)) ∧
         (∀ n, Polynomial.aeval T (P n) = (1 - T) ^ k * (qExpansion 1 (f T)).coeff n)
 
 /-- Every complex modular form of full congruence level has coefficients

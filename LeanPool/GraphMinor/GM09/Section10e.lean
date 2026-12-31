@@ -78,8 +78,8 @@ theorem Neighborhood.IsWeaklyLinked.mono {N : Neighborhood α β} {X Z : Set α}
   have hf := (Function.Injective.bijective_of_nat_card_le finj hcard).2
   have : Finite Z := hZ_fin
   have e : Fin Z.ncard ≃ Z := (Finite.equivFinOfCardEq (Nat.card_coe_set_eq Z)).symm
-  choose idx hidx using fun z : Z => hf ⟨z.1, hZ z.2⟩
-  have hidx' : ∀ z : Z, st (idx z) = z.1 := fun z => congrArg Subtype.val (hidx z)
+  choose idx hidx using fun z : Z => hf ⟨z.val, hZ z.property⟩
+  have hidx' : ∀ z : Z, st (idx z) = z.val := fun z => congrArg Subtype.val (hidx z)
   refine ⟨hZ.trans hXb, fun i => P (idx (e i)), fun i => ?_, fun i j hij => ?_⟩
   · refine ⟨st (idx (e i)), tm (idx (e i)), (hst _).1, ?_, (hst _).2.2⟩
     have h := (hst (idx (e i))).2.1
@@ -88,7 +88,7 @@ theorem Neighborhood.IsWeaklyLinked.mono {N : Neighborhood α β} {X Z : Set α}
       have : v ∈ V(P (idx (e i))) ∩ X := ⟨hv, hZ hvZ⟩
       rwa [h] at this
     · rintro _ rfl
-      exact ⟨hst_V _, by rw [hidx']; exact (e i).2⟩
+      exact ⟨hst_V _, by rw [hidx']; exact (e i).property⟩
   · refine hd fun h => hij ?_
     have : e i = e j := by
       apply Subtype.ext
@@ -100,10 +100,10 @@ theorem CyclicPerm.IsClockwiseSeq.sublist {Ω : CyclicPerm α} {L M : List α}
     (h : Ω.IsClockwiseSeq L) (hs : M.Sublist L) : Ω.IsClockwiseSeq M := by
   obtain ⟨f, hf⟩ := List.sublist_iff_exists_fin_orderEmbedding_get_eq.mp hs
   refine CyclicPerm.IsClockwiseSeq.of_isBoundedSubseq h (lo := 0) (hi := L.length)
-    ⟨Nat.zero_le _, fun i => if hi : i < M.length then (f ⟨i, hi⟩).1 else 0, ?_, ?_⟩
+    ⟨Nat.zero_le _, fun i => if hi : i < M.length then (f ⟨i, hi⟩).val else 0, ?_, ?_⟩
   · intro i hi
     simp only [hi, ↓reduceDIte]
-    refine ⟨(f ⟨i, hi⟩).2, Nat.zero_le _, (f ⟨i, hi⟩).2, ?_⟩
+    refine ⟨(f ⟨i, hi⟩).isLt, Nat.zero_le _, (f ⟨i, hi⟩).isLt, ?_⟩
     exact hf ⟨i, hi⟩
   · intro i j hij hj
     have hi : i < M.length := hij.trans hj
@@ -126,28 +126,28 @@ theorem CyclicPerm.exists_isFence_of_ofFn {Ω : CyclicPerm α} {s : ℕ} {a b : 
     by_cases hil : i = l
     · subst hil
       exact Or.inl (Or.inl rfl)
-    have h1 : z.1 < i.1 := by
-      have : i.1 ≠ 0 := fun e => hi0 (Fin.ext e)
+    have h1 : z.val < i.val := by
+      have : i.val ≠ 0 := fun e => hi0 (Fin.ext e)
       simp only [z, Fin.val_zero]
       omega
-    have h2 : i.1 < l.1 := by
-      have : i.1 ≠ s + 1 := fun e => hil (Fin.ext e)
-      have := i.2
+    have h2 : i.val < l.val := by
+      have : i.val ≠ s + 1 := fun e => hil (Fin.ext e)
+      have := i.isLt
       simp only [l, Fin.val_last]
       omega
-    have hi := i.2
-    have hl := l.2
-    have hm := Ω.mem_interval_of_lt h (i₁ := s + 2 - 1 - l.1) (i₂ := s + 2 - 1 - i.1)
-      (i₃ := s + 2 - 1 - z.1) (by omega) (by omega) (by simp; omega)
+    have hi := i.isLt
+    have hl := l.isLt
+    have hm := Ω.mem_interval_of_lt h (i₁ := s + 2 - 1 - l.val) (i₂ := s + 2 - 1 - i.val)
+      (i₃ := s + 2 - 1 - z.val) (by omega) (by omega) (by simp; omega)
     rw [CyclicPerm.getElem_ofFn_left a b l, CyclicPerm.getElem_ofFn_left a b i,
       CyclicPerm.getElem_ofFn_left a b z] at hm
     exact Or.inr hm
-  · have hi := i.2
-    have hl := l.2
-    have hzv : z.1 = 0 := rfl
-    have hlv : l.1 = s + 1 := rfl
-    have hm := Ω.mem_interval_of_lt h (i₁ := s + 2 - 1 - l.1) (i₂ := s + 2 - 1 - z.1)
-      (i₃ := s + 2 + i.1) (by omega) (by omega) (by simp; omega)
+  · have hi := i.isLt
+    have hl := l.isLt
+    have hzv : z.val = 0 := rfl
+    have hlv : l.val = s + 1 := rfl
+    have hm := Ω.mem_interval_of_lt h (i₁ := s + 2 - 1 - l.val) (i₂ := s + 2 - 1 - z.val)
+      (i₃ := s + 2 + i.val) (by omega) (by omega) (by simp; omega)
     rw [CyclicPerm.getElem_ofFn_left a b l, CyclicPerm.getElem_ofFn_left a b z,
       CyclicPerm.getElem_ofFn_right a b i] at hm
     exact Ω.mem_interval_rotate_left hm

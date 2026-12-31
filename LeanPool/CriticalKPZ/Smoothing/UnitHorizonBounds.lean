@@ -103,7 +103,7 @@ theorem eLpNorm_integral_centeredGlobal_le (β : ℝ) (m n N : ℕ) (f : Site �
   have hZbound (x : Plane) :
       eLpNorm (fun ω => Z ω x) 2 disorderLaw ≤ ENNReal.ofReal (2 * R) := by
     have hGmem : MemLp (fun ω => G ω (latticePoint N x)) 2 disorderLaw := by
-      apply (memLp_iff).2
+      apply (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).2
       exact lt_of_le_of_lt (hG (latticePoint N x)) (by simp)
     have hcenter := eLpNorm_sub_integral_le disorderLaw
       (fun ω => F ω (latticePoint N x)) (fun ω => G ω (latticePoint N x)) hGmem
@@ -120,7 +120,7 @@ theorem eLpNorm_integral_centeredGlobal_le (β : ℝ) (m n N : ℕ) (f : Site �
         congr 1
         ring
   have hZmem (x : Plane) : MemLp (fun ω => Z ω x) 2 disorderLaw :=
-    (memLp_iff).2 ((hZbound x).trans_lt ENNReal.ofReal_lt_top)
+    (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).2 ((hZbound x).trans_lt ENNReal.ofReal_lt_top)
   have hZsq (x : Plane) : Integrable (fun ω => Z ω x ^ 2) disorderLaw ∧
       (∫ ω, Z ω x ^ 2 ∂disorderLaw) ≤ (2 * R) ^ 2 :=
     integral_sq_le_of_eLpNorm_le disorderLaw (hZmem x) (2 * R) (by positivity) (hZbound x)
@@ -148,8 +148,7 @@ theorem latticeSmoothingError_diagonal_unit_le_of (hVD : PropVDBound)
     (hO : FutureProfiles.PropPFOriginBound) (hL : FutureProfiles.LogTailsOriginBound)
     (A H M₁ M₂ : ℝ) :
     ∃ C δ₁ : ℝ, 0 < δ₁ ∧ ∀ δ : ℝ, 0 < δ → δ < δ₁ → ∀ ε : ℝ, 0 < ε →
-      ∀ᶠ M : ℕ in atTop, Even M → ∀ ϑ ∈ Set.Icc (-A) A,
-        ∀ h₀ : Plane →ᵇ ℝ, ‖h₀‖ ≤ H →
+      ∀ᶠ M : ℕ in atTop, Even M → ∀ ϑ ∈ Set.Icc (-A) A, ∀ h₀ : Plane →ᵇ ℝ, ‖h₀‖ ≤ H →
         ∀ φ : Plane → ℝ, Measurable φ → HasCompactSupport φ →
         (∫ x, |φ x| ≤ M₁) → (∀ x, |φ x| ≤ M₂) →
         eLpNorm (latticeSmoothingError (criticalBeta ϑ M) M M
@@ -218,8 +217,7 @@ theorem latticeSmoothingError_diagonal_unit_le_of (hVD : PropVDBound)
     simp [evenCeil, two_mul]
   have hnle : n ≤ M := by
     have hceil : evenCeil (Real.sqrt δ * (M : ℝ)) ≤ evenCeil (M : ℝ) :=
-      evenCeil_mono (by simpa only [one_mul] using
-        mul_le_mul_of_nonneg_right hrootone.le hNcast)
+      evenCeil_mono (by simpa only [one_mul] using mul_le_mul_of_nonneg_right hrootone.le hNcast)
     simpa [n, hceilM] using hceil
   have hmnReal : δ * (M : ℝ) ≤ (m : ℝ) := le_evenCeil _
   have hmUpper : (m : ℝ) ≤ 2 * δ * (M : ℝ) := by
@@ -228,8 +226,7 @@ theorem latticeSmoothingError_diagonal_unit_le_of (hVD : PropVDBound)
     nlinarith [hround, hScale]
   have hLocalBound := hLocal ϑ hϑ m hmEven hmnReal hmUpper φ hφ hφint hφL1 hφM
   have hH : 0 ≤ H := le_trans (norm_nonneg _) h₀bound
-  have hcell (z : Site) : 0 < evenExtension (cellAverage M
-      (fun y => Real.exp (h₀ y))) z ∧
+  have hcell (z : Site) : 0 < evenExtension (cellAverage M (fun y => Real.exp (h₀ y))) z ∧
       |Real.log (evenExtension (cellAverage M (fun y => Real.exp (h₀ y))) z)| ≤ H := by
     by_cases hz : Even (z 0 + z 1)
     · have hMone : 1 ≤ M := by
@@ -248,15 +245,13 @@ theorem latticeSmoothingError_diagonal_unit_le_of (hVD : PropVDBound)
       (evenExtension (cellAverage M fun y => Real.exp (h₀ y))) z) 2 disorderLaw ≤
       ENNReal.ofReal (CG * |Real.log δ| ^ (-(1 : ℝ) / 40) + εG) := by
     intro z
-    have hraw := hGlobal ϑ hϑ
-      (evenExtension (cellAverage M fun y => Real.exp (h₀ y))) hcell z
+    have hraw := hGlobal ϑ hϑ (evenExtension (cellAverage M fun y => Real.exp (h₀ y))) hcell z
     exact hraw.trans (ENNReal.ofReal_le_ofReal (by
       have hp : 0 ≤ |Real.log δ| ^ (-(1 : ℝ) / 40) := Real.rpow_nonneg hLpos.le _
       have hcoeff := mul_le_mul_of_nonneg_right (le_abs_self CGraw) hp
       dsimp [CG]
       linarith))
-  have hG1 : ∀ z, eLpNorm (globalLogError (criticalBeta ϑ M) m n M
-      (fun _ => 1) z) 2 disorderLaw ≤
+  have hG1 : ∀ z, eLpNorm (globalLogError (criticalBeta ϑ M) m n M (fun _ => 1) z) 2 disorderLaw ≤
       ENNReal.ofReal (CG * |Real.log δ| ^ (-(1 : ℝ) / 40) + εG) := by
     intro z
     have hraw := hGlobal ϑ hϑ (fun _ : Site => 1) (by
@@ -269,8 +264,7 @@ theorem latticeSmoothingError_diagonal_unit_le_of (hVD : PropVDBound)
       linarith))
   let R := CG * |Real.log δ| ^ (-(1 : ℝ) / 40) + εG
   have hR : 0 ≤ R := by dsimp [R]; positivity
-  let globalTerm : Disorder → ℝ := fun ω => ∫ x, φ x *
-    (globalLogError (criticalBeta ϑ M) m n M
+  let globalTerm : Disorder → ℝ := fun ω => ∫ x, φ x * (globalLogError (criticalBeta ϑ M) m n M
       (evenExtension (cellAverage M fun y => Real.exp (h₀ y))) (latticePoint M x) ω -
       ∫ ω', globalLogError (criticalBeta ϑ M) m n M (fun _ => 1)
         (latticePoint M x) ω' ∂disorderLaw)
@@ -292,8 +286,7 @@ theorem latticeSmoothingError_diagonal_unit_le_of (hVD : PropVDBound)
             simpa [globalTerm] using hdecomp ω
     _ ≤ eLpNorm (fun ω => localLogError (criticalBeta ϑ M) M m n φ ω)
         2 disorderLaw + eLpNorm globalTerm 2 disorderLaw := hsum
-  have hM1nonneg : 0 ≤ M₁ := le_trans
-    (integral_nonneg (fun x => abs_nonneg (φ x))) hφL1
+  have hM1nonneg : 0 ≤ M₁ := le_trans (integral_nonneg (fun x => abs_nonneg (φ x))) hφL1
   have hLocalReal : eLpNorm (fun ω => localLogError (criticalBeta ϑ M) M m n φ ω)
       2 disorderLaw ≤ ENNReal.ofReal
       (CL * |Real.log δ| ^ (-(1 : ℝ) / 40) + ε / 2) := by
@@ -308,11 +301,9 @@ theorem latticeSmoothingError_diagonal_unit_le_of (hVD : PropVDBound)
     calc
       _ ≤ ENNReal.ofReal (CL * |Real.log δ| ^ (-(1 : ℝ) / 40) + ε / 2) +
           ENNReal.ofReal (2 * R * M₁) := add_le_add hLocalReal hGlobalReal
-      _ = ENNReal.ofReal (CL * |Real.log δ| ^ (-(1 : ℝ) / 40) + ε / 2 +
-          2 * R * M₁) := by
+      _ = ENNReal.ofReal (CL * |Real.log δ| ^ (-(1 : ℝ) / 40) + ε / 2 + 2 * R * M₁) := by
             exact (ENNReal.ofReal_add (by positivity) (by positivity)).symm
-      _ ≤ ENNReal.ofReal
-          ((CL + 2 * |M₁| * CG) * |Real.log δ| ^ (-(1 : ℝ) / 40) + ε) := by
+      _ ≤ ENNReal.ofReal ((CL + 2 * |M₁| * CG) * |Real.log δ| ^ (-(1 : ℝ) / 40) + ε) := by
             apply ENNReal.ofReal_le_ofReal
             have hMabs : M₁ ≤ |M₁| := le_abs_self _
             have hpow0 : 0 ≤ |Real.log δ| ^ (-(1 : ℝ) / 40) := Real.rpow_nonneg hLpos.le _
@@ -344,8 +335,7 @@ theorem latticeSmoothingError_diagonal_unit_le_of (hVD : PropVDBound)
               _ ≤ CL * |Real.log δ| ^ (-(1 : ℝ) / 40) + ε / 2 +
                   (2 * |M₁| * CG * |Real.log δ| ^ (-(1 : ℝ) / 40) + ε / 2) :=
                     by
-                      simpa [add_comm, add_left_comm, add_assoc] using
-                        add_le_add_right hglobal
+                      simpa [add_comm, add_left_comm, add_assoc] using add_le_add_right hglobal
                           (CL * |Real.log δ| ^ (-(1 : ℝ) / 40) + ε / 2)
               _ = (CL + 2 * |M₁| * CG) * |Real.log δ| ^ (-(1 : ℝ) / 40) + ε := by ring
   have hresult' := hresult.trans hsumReal

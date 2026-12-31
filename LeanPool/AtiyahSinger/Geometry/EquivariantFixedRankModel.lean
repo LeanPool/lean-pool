@@ -64,7 +64,7 @@ private theorem contMDiffOn_euclidean_atlasCoordChange
   let e := EuclideanSpace.equiv (Fin (A.rank j)) ℂ
   have hcol := (e.symm.toContinuousLinearMap.restrictScalars ℝ).contMDiff
     |>.comp_contMDiffOn (A.contMDiffOn_coordChange i j a)
-  exact ((ContinuousLinearMap.smulRightL ℂ
+  exact ((ContinuousLinearMap.smulRightL ℂ ℂ ℂ
     (EuclideanSpace ℂ (Fin (A.rank i))) (EuclideanSpace ℂ (Fin (A.rank j)))
     ((ContinuousLinearMap.proj a).comp
       (EuclideanSpace.equiv (Fin (A.rank i)) ℂ).toContinuousLinearMap)).restrictScalars ℝ)
@@ -135,6 +135,37 @@ private theorem atlas_rank_eq_fiber_finrank
   have hc := (A.frameLinearEquiv i x hx).finrank_eq
   simpa only [Module.finrank_pi, Module.finrank_self, Fintype.card_fin,
     Finset.sum_const, Finset.card_univ, nsmul_eq_mul, mul_one] using hc.symm
+
+omit hC hT in
+private theorem retypedAtlasChart_symm
+    (A : SmoothComplexBundleAtlas (n := n) E) (i : A.Index)
+    {V : Type} [NormedAddCommGroup V] [NormedSpace ℂ V]
+    (c : (Fin (A.rank i) → ℂ) ≃L[ℂ] V) (x : M) (hx : x ∈ (A.chart i).baseSet) (v : V) :
+    letI := nativeModelTopology E V
+    let t : Trivialization V (π V E) :=
+      ((A.chart i).transFiberHomeomorph c.toHomeomorph).compHomeomorph
+        (nativeModelTotalHomeomorph E V)
+    t.symm x v = (A.frameLinearEquiv i x hx).symm (c.symm v) := by
+  let := nativeModelTopology E V
+  let t : Trivialization V (π V E) :=
+    ((A.chart i).transFiberHomeomorph c.toHomeomorph).compHomeomorph
+      (nativeModelTotalHomeomorph E V)
+  change t.symm x v = _
+  apply (A.frameLinearEquiv i x hx).injective
+  rw [LinearEquiv.apply_symm_apply]
+  apply c.injective
+  change (t ⟨x, t.symm x v⟩).2 = c (c.symm v)
+  rw [t.apply_mk_symm hx, ContinuousLinearEquiv.apply_symm_apply]
+
+omit hC hT in
+private theorem atlas_chart_apply_frame_symm
+    (A : SmoothComplexBundleAtlas (n := n) E) (i j : A.Index) (x : M)
+    (hx : x ∈ (A.chart i).baseSet) (v : Fin (A.rank i) → ℂ) :
+    (A.chart j ⟨x, (A.frameLinearEquiv i x hx).symm v⟩).2 =
+      (A.chart j ((A.chart i).toPartialEquiv.symm (x, v))).2 := by
+  exact congrArg (fun z : TotalSpace Unit E ↦ (A.chart j z).2)
+    (TotalSpace.mk_cast (F := Unit) (E := E) ((A.chart i).proj_symm_apply' (x := v) hx)
+      ((A.chart i).toOpenPartialHomeomorph.symm (x, v)).snd)
 
 include hC hT in
 omit hAction in
@@ -211,28 +242,19 @@ theorem exists_equivariant_smooth_model_of_rank_with_atlasMaps
       (v : V) : (chart i).coordChangeL ℂ (chart j) x v = B i j x v := by
     let := hlinear i
     let := hlinear j
+    rw [(chart i).coordChangeL_apply (chart j) hx v]
     let w : E x := (chart i).symm x v
     have hi : D i ((EuclideanSpace.equiv (Fin (A.rank (idx i))) ℂ).symm
-        ((A.chart (idx i) ⟨x, w⟩).2)) = v :=
+        (A.chart (idx i) ⟨x, w⟩).2) = v :=
       congrArg Prod.snd ((chart i).apply_mk_symm hx.1 v)
-    have hc := A.coordChangeL_apply (idx i) (idx j) x hx w
-    rw [(chart i).coordChangeL_apply (chart j) hx v]
-    change D j ((EuclideanSpace.equiv (Fin (A.rank (idx j))) ℂ).symm
-      ((A.chart (idx j) ⟨x, w⟩).2)) = _
-    rw [hc]
-    change D j (A.coordChangeL (idx i) (idx j) x
-      ((EuclideanSpace.equiv (Fin (A.rank (idx i))) ℂ).symm
-        ((A.chart (idx i) ⟨x, w⟩).2))) =
-      D j (A.coordChangeL (idx i) (idx j) x ((D i).symm v))
+    change c j (A.chart (idx j) ⟨x, w⟩).2 = _
+    refine (congrArg (D j) (A.coordChangeL_apply (idx i) (idx j) x hx w)).trans ?_
+    change _ = D j (A.coordChangeL (idx i) (idx j) x ((D i).symm v))
     rw [← hi, ContinuousLinearEquiv.symm_apply_apply]
   let : IsSmoothComplexBundle (n := n) (r := r) E := by
     constructor
     rintro _ _ ⟨i, rfl⟩ ⟨j, rfl⟩
-    apply (hBsmooth i j).congr
-    intro x hx
-    apply ContinuousLinearMap.ext
-    intro v
-    exact hB i j x hx v
+    exact (hBsmooth i j).congr (fun x hx ↦ ContinuousLinearMap.ext (hB i j x hx))
   have ht : modelTopology V E = t₀ :=
     ContinuousHermitianMetric.modelTopology_nativeModelTopology (E := E) r
   -- Rebuild only the continuity certificate; the moving-fiber linear maps are identical.
@@ -269,18 +291,11 @@ theorem exists_equivariant_smooth_model_of_rank_with_atlasMaps
         ℝ).contMDiff.comp_contMDiffOn (hσ (idx i) (idx j) k)
     apply hs.congr
     intro p hp
-    have hinner : (chart i).symmL ℂ p.2 (EuclideanSpace.single a 1) =
-        (A.frameLinearEquiv (idx i) p.2 hp.1).symm v := by
-      apply (A.frameLinearEquiv (idx i) p.2 hp.1).injective
-      rw [LinearEquiv.apply_symm_apply]
-      apply (c i).injective
-      rw [(chart i).symmL_apply hp.1]
-      change (chart i ⟨p.2, (chart i).symm p.2 (EuclideanSpace.single a 1)⟩).2 = c i v
-      rw [(chart i).apply_mk_symm hp.1]
-      exact ((c i).apply_symm_apply _).symm
+    have hinner := retypedAtlasChart_symm A (idx i) (c i) p.2 hp.1
+      (EuclideanSpace.single a 1)
     change c j ((A.chart (idx j) ⟨p.1 • p.2,
       σ.linearMap p.1 p.2 ((chart i).symmL ℂ p.2 (EuclideanSpace.single a 1))⟩).2) = _
-    rw [hinner]
+    rw [(chart i).symmL_apply hp.1, hinner]
     apply congrArg (c j)
     let L := (A.frameLinearEquiv (idx j) (p.1 • p.2) hp.2).toLinearMap.comp
       ((σ.linearMap p.1 p.2).comp (A.frameLinearEquiv (idx i) p.2 hp.1).symm.toLinearMap)
@@ -293,12 +308,8 @@ theorem exists_equivariant_smooth_model_of_rank_with_atlasMaps
     let e : @Iso M E E _ _ _ _ t₀ (modelTopology V E) :=
       @Iso.mk M E E _ _ _ _ t₀ (modelTopology V E)
         (fun x ↦ LinearEquiv.refl ℂ (E x))
-        (by
-          rw [ht]
-          exact continuous_id)
-        (by
-          rw [ht]
-          exact continuous_id)
+        (by rw [ht]; exact continuous_id)
+        (by rw [ht]; exact continuous_id)
     refine ⟨e, (fun _ _ _ ↦ rfl), ?_, ?_⟩
     · -- Forward coordinates are original transition matrices followed by one fixed model map.
       refine ⟨contMDiff_id, ?_⟩
@@ -313,10 +324,7 @@ theorem exists_equivariant_smooth_model_of_rank_with_atlasMaps
       change output ((A.chart (idx j)
         ⟨x, (A.frameLinearEquiv i x hx.1).symm (Pi.single k 1)⟩).2) = _
       apply congrArg output
-      have hpoint := TotalSpace.mk_cast (F := Unit) (E := E)
-        ((A.chart i).proj_symm_apply' (x := Pi.single k 1) hx.1)
-        ((A.chart i).toOpenPartialHomeomorph.symm (x, Pi.single k 1)).2
-      exact congrArg (fun z : TotalSpace Unit E ↦ (A.chart (idx j) z).2) hpoint
+      exact atlas_chart_apply_frame_symm A i (idx j) x hx.1 (Pi.single k 1)
     · -- Inverse coordinates expand the same constant model vector in the original chart basis.
       refine ⟨contMDiff_id, ?_⟩
       rintro ⟨_, ⟨i, rfl⟩⟩ j k
@@ -357,10 +365,7 @@ theorem exists_equivariant_smooth_model_of_rank_with_atlasMaps
       have hcolumn (a : Fin (A.rank (idx i))) :
           L (Pi.single a 1) =
             (A.chart j ((A.chart (idx i)).toPartialEquiv.symm (x, Pi.single a 1))).2 := by
-        have hpoint := TotalSpace.mk_cast (F := Unit) (E := E)
-          ((A.chart (idx i)).proj_symm_apply' (x := Pi.single a 1) hx.1)
-          ((A.chart (idx i)).toOpenPartialHomeomorph.symm (x, Pi.single a 1)).2
-        exact congrArg (fun z : TotalSpace Unit E ↦ (A.chart j z).2) hpoint
+        exact atlas_chart_apply_frame_symm A (idx i) j x hx.1 (Pi.single a 1)
       change L v = _
       simpa only [map_sum, map_smul, Pi.basisFun_repr, Pi.basisFun_apply, hcolumn] using he.symm
 

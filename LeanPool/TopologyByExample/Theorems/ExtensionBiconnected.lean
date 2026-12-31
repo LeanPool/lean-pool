@@ -24,7 +24,7 @@ theorem biconnectedSpace_of_openExtension {X : Type*} [TopologicalSpace X]
   partition_subsingleton s t hs ht hd hu := by
     by_cases hte : t = ∅
     · exact Or.inr (hte ▸ subsingleton_empty)
-    have htn : t.Nonempty := Set.nonempty_iff_ne_empty.mpr hte
+    have htn : t.Nonempty := Set.ne_empty_iff_nonempty.mp hte
     have hA : IsPreconnected (some '' s : Set (OpenExtension X)) :=
       hs.image _ continuous_some.continuousOn
     have hB : IsPreconnected (insert point (some '' t) : Set (OpenExtension X)) := by

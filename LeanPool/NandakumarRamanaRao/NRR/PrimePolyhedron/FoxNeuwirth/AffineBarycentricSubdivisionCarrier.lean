@@ -44,7 +44,7 @@ theorem prefixBarycenter_apply_perm
     (n : Nat) (pi : Equiv.Perm (Fin (n + 1)))
     (k r : Fin (n + 1)) :
     prefixBarycenter n pi k (pi r) =
-      if r.1 <= k.1 then (k.1 + 1 : Real)⁻¹ else 0 := by
+      if r.val <= k.val then (k.val + 1 : Real)⁻¹ else 0 := by
   have h := NRR.AffineSubdivisionDeterminant.stepVertexMatrix_eq n pi
   have h_app := congr_fun (congr_fun h (pi r)) k
   dsimp [NRR.AffineSubdivisionDeterminant.stepVertexMatrix] at h_app
@@ -64,7 +64,7 @@ theorem affineSubdivMap_apply_perm
     (x : Delta n) (r : Fin (n + 1)) :
     affineSubdivMap n pi x (pi r) =
       ∑ k : Fin (n + 1),
-        if r.1 <= k.1 then x k * (k.1 + 1 : Real)⁻¹ else 0 := by
+        if r.val <= k.val then x k * (k.val + 1 : Real)⁻¹ else 0 := by
   rw [affineSubdivMap_apply]
   apply Finset.sum_congr rfl
   intro k hk
@@ -79,12 +79,12 @@ theorem affineSubdivMap_perm_antitone
   rw [affineSubdivMap_apply_perm, affineSubdivMap_apply_perm]
   apply Finset.sum_le_sum
   intro k hk
-  have hnonneg : 0 <= x k * (k.1 + 1 : Real)⁻¹ :=
+  have hnonneg : 0 <= x k * (k.val + 1 : Real)⁻¹ :=
     mul_nonneg (SphereOddDegree.FiniteSimplex.zero_le x k) (inv_nonneg.mpr (by positivity))
-  by_cases hsk : s.1 <= k.1
-  · have hrk : r.1 <= k.1 := le_trans hrs hsk
+  by_cases hsk : s.val <= k.val
+  · have hrk : r.val <= k.val := le_trans hrs hsk
     simp [hsk, hrk]
-  · by_cases hrk : r.1 <= k.1
+  · by_cases hrk : r.val <= k.val
     · simp [hsk, hrk, hnonneg]
     · simp [hsk, hrk]
 
@@ -94,25 +94,25 @@ theorem affineSubdivMap_perm_drop
     (x : Delta n) (r : Fin n) :
     affineSubdivMap n pi x (pi r.castSucc) -
         affineSubdivMap n pi x (pi r.succ) =
-      x r.castSucc * (r.1 + 1 : Real)⁻¹ := by
+      x r.castSucc * (r.val + 1 : Real)⁻¹ := by
   classical
   rw [affineSubdivMap_apply_perm, affineSubdivMap_apply_perm,
     ← Finset.sum_sub_distrib]
   rw [Finset.sum_eq_single r.castSucc]
   · simp
   · intro k hk hkr
-    have hne : k.1 ≠ r.1 := by
+    have hne : k.val ≠ r.val := by
       intro h
       apply hkr
       apply Fin.ext
       exact h
-    by_cases hrklt : r.1 < k.1
-    · have hrk : r.1 <= k.1 := Nat.le_of_lt hrklt
-      have hsucc : r.succ.1 <= k.1 := by simpa using hrklt
+    by_cases hrklt : r.val < k.val
+    · have hrk : r.val <= k.val := Nat.le_of_lt hrklt
+      have hsucc : r.succ.val <= k.val := by simpa using hrklt
       simp [hrk,  hrklt]
-    · have hkrlt : k.1 < r.1 := by omega
-      have hrk : ¬ r.1 <= k.1 := Nat.not_le.mpr hkrlt
-      have hsucc : ¬ r.succ.1 <= k.1 :=
+    · have hkrlt : k.val < r.val := by omega
+      have hrk : ¬ r.val <= k.val := Nat.not_le.mpr hkrlt
+      have hsucc : ¬ r.succ.val <= k.val :=
         fun h => hrk (le_trans (by simp) h)
       simp [hrk,  hrklt]
   · simp
@@ -128,14 +128,14 @@ theorem affineSubdivMap_perm_last
   rw [Finset.sum_eq_single (Fin.last n)]
   · simp
   · intro k hk hklast
-    have hkne : k.1 ≠ n := by
+    have hkne : k.val ≠ n := by
       intro h
       apply hklast
       apply Fin.ext
       simpa using h
-    have hkle : k.1 <= n := Nat.le_of_lt_succ k.isLt
-    have hlt : k.1 < n := by omega
-    have hnle : ¬ n <= k.1 := Nat.not_le.mpr hlt
+    have hkle : k.val <= n := Nat.le_of_lt_succ k.isLt
+    have hlt : k.val < n := by omega
+    have hnle : ¬ n <= k.val := Nat.not_le.mpr hlt
     simp [hnle]
   · simp
 
@@ -146,7 +146,7 @@ theorem affineSubdivMap_perm_strict_drop
     affineSubdivMap n pi x (pi r.succ) <
       affineSubdivMap n pi x (pi r.castSucc) := by
   have hdrop := affineSubdivMap_perm_drop n pi x r
-  have hinv : 0 < (r.1 + 1 : Real)⁻¹ := by positivity
+  have hinv : 0 < (r.val + 1 : Real)⁻¹ := by positivity
   nlinarith [mul_pos hr hinv]
 
 /-- A positive final source coefficient makes the final ordered coordinate positive. -/
@@ -211,7 +211,7 @@ def prefixSet
 @[simp] theorem card_prefixSet
     (n : Nat) (pi : Equiv.Perm (Fin (n + 1)))
     (r : Fin (n + 1)) :
-    (prefixSet n pi r).card = r.1 + 1 := by
+    (prefixSet n pi r).card = r.val + 1 := by
   classical
   unfold prefixSet
   rw [Finset.card_image_of_injective]
@@ -223,15 +223,15 @@ theorem prefixBarycenter_apply
     (n : Nat) (pi : Equiv.Perm (Fin (n + 1)))
     (r j : Fin (n + 1)) :
     prefixBarycenter n pi r j =
-      if j ∈ prefixSet n pi r then (r.1 + 1 : Real)⁻¹ else 0 := by
+      if j ∈ prefixSet n pi r then (r.val + 1 : Real)⁻¹ else 0 := by
   have h := prefixBarycenter_apply_perm n pi r (pi.symm j)
   have heq : pi (pi.symm j) = j := Equiv.apply_symm_apply pi j
   rw [heq] at h
   rw [h]
   by_cases hj : j ∈ prefixSet n pi r
-  · have hle : (pi.symm j).1 ≤ r.1 := (mem_prefixSet n pi r j).mp hj
+  · have hle : (pi.symm j).val ≤ r.val := (mem_prefixSet n pi r j).mp hj
     simp only [hj, hle, ite_true]
-  · have hgt : ¬ (pi.symm j).1 ≤ r.1 := fun hle => hj ((mem_prefixSet n pi r j).mpr hle)
+  · have hgt : ¬ (pi.symm j).val ≤ r.val := fun hle => hj ((mem_prefixSet n pi r j).mpr hle)
     simp only [hj, hgt, ite_false]
 
 /-- At a positive cut, every vertex in the prefix has coordinate at least the cut coordinate. -/
@@ -258,10 +258,10 @@ theorem affineSubdivMap_lt_cut_of_not_mem_prefix
     contrapose! hj
     rw [mem_prefixSet]
     exact hj
-  have hr_lt_n : r.1 < n := lt_of_lt_of_le h_pi_inv_j_gt_r (Fin.le_last _)
-  have hlt := affineSubdivMap_perm_lt_of_cut n pi x ⟨r.1, hr_lt_n⟩ hr (pi.symm j) h_pi_inv_j_gt_r
+  have hr_lt_n : r.val < n := lt_of_lt_of_le h_pi_inv_j_gt_r (Fin.le_last _)
+  have hlt := affineSubdivMap_perm_lt_of_cut n pi x ⟨r.val, hr_lt_n⟩ hr (pi.symm j) h_pi_inv_j_gt_r
   have h_eq : pi (pi.symm j) = j := Equiv.apply_symm_apply pi j
-  have h_cast : (⟨r.1, hr_lt_n⟩ : Fin n).castSucc = r := rfl
+  have h_cast : (⟨r.val, hr_lt_n⟩ : Fin n).castSucc = r := rfl
   rw [h_cast] at hlt
   rw [h_eq] at hlt
   exact hlt
@@ -406,8 +406,8 @@ theorem affineSubdivMap_active_coefficient_eq
     rw [affineSubdivMap_perm_last, affineSubdivMap_perm_last] at hcut
     have hinv : 0 < (n + 1 : Real)⁻¹ := by positivity
     nlinarith
-  · let r0 : Fin n := ⟨r.1, by
-      have hrle : r.1 <= n := by omega
+  · let r0 : Fin n := ⟨r.val, by
+      have hrle : r.val <= n := by omega
       exact lt_of_le_of_ne hrle (by
         intro h
         apply hlast
@@ -423,7 +423,7 @@ theorem affineSubdivMap_active_coefficient_eq
     have hxdrop := affineSubdivMap_perm_drop n pi x r0
     have hydrop := affineSubdivMap_perm_drop n sigma y r0
     rw [hr0] at hxdrop hydrop
-    have hinv : 0 < (r0.1 + 1 : Real)⁻¹ := by positivity
+    have hinv : 0 < (r0.val + 1 : Real)⁻¹ := by positivity
     nlinarith
 
 /-- One-step affine interpolation of arbitrary globally assigned vertex values agrees on overlap. -/
@@ -469,7 +469,7 @@ theorem affineSubdivMap_cut_pos
     0 < affineSubdivMap n pi x (pi r) := by
   rw [affineSubdivMap_apply_perm]
   let f : Fin (n + 1) → Real := fun k =>
-    if r.1 <= k.1 then x k * (k.1 + 1 : Real)⁻¹ else 0
+    if r.val <= k.val then x k * (k.val + 1 : Real)⁻¹ else 0
   change 0 < ∑ k, f k
   have hf_nonneg : ∀ k, 0 <= f k := by
     intro k
@@ -500,7 +500,7 @@ Every point of the standard simplex is the barycentric sum of its standard verti
 -/
 theorem delta_val_eq_sum_smul_stdVerts
     (n : Nat) (z : Delta n) :
-    z.1 = ∑ i : Fin (n + 1), z i • BarycentricSubdivisionDiameter.stdVerts n i := by
+    z.val = ∑ i : Fin (n + 1), z i • BarycentricSubdivisionDiameter.stdVerts n i := by
   ext j; simp only [BarycentricSubdivisionDiameter.stdVerts, Finset.sum_apply, Pi.smul_apply,
     smul_eq_mul];
   rw [ Finset.sum_eq_single j ] <;> aesop
@@ -525,7 +525,7 @@ theorem affineCompMap_eq_of_vertex_eq_on_support
   · have hv := congrArg Subtype.val (hvertex i hzi)
     rw [affineCompMap_coe, affineCompMap_coe] at hv
     have hstd : BarycentricSubdivisionDiameter.stdVerts n i =
-        (SphereOddDegree.FiniteSimplex.vertex (S := Real) i).1 := by
+        (SphereOddDegree.FiniteSimplex.vertex (S := Real) i).val := by
       ext j
       simp [BarycentricSubdivisionDiameter.stdVerts,  Pi.single_apply]
     rw [hstd]
@@ -659,15 +659,15 @@ theorem affineCompMap_coordinate_eq_sum_vertices
       ∑ r : Fin (n + 1), x r *
         affineCompMap n N rho (SphereOddDegree.FiniteSimplex.vertex (S := Real) r) j := by
   have hvec :
-      (affineCompMap n N rho x).1 =
+      (affineCompMap n N rho x).val =
         ∑ r : Fin (n + 1), x r •
-          (affineCompMap n N rho (SphereOddDegree.FiniteSimplex.vertex (S := Real) r)).1 := by
+          (affineCompMap n N rho (SphereOddDegree.FiniteSimplex.vertex (S := Real) r)).val := by
     rw [affineCompMap_coe, delta_val_eq_sum_smul_stdVerts n x, map_sum]
     apply Finset.sum_congr rfl
     intro r hr
     rw [LinearMap.map_smul]
     have hstd : BarycentricSubdivisionDiameter.stdVerts n r =
-        (SphereOddDegree.FiniteSimplex.vertex (S := Real) r).1 := by
+        (SphereOddDegree.FiniteSimplex.vertex (S := Real) r).val := by
       ext k
       simp [BarycentricSubdivisionDiameter.stdVerts,  Pi.single_apply]
     rw [hstd]

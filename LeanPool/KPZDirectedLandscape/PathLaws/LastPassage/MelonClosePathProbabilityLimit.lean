@@ -115,7 +115,7 @@ private theorem aemeasurable_melonCloseTopJumpOn {Î© : Type*} [MeasurableSpace Î
   -- Project the measurable greatest optimizer and normalize its final coordinate.
   have ho := (measurable_greatestOptimizer (k := k + 1) d).comp_aemeasurable hr
   have hv := (measurable_pi_apply (Fin.last k)).comp_aemeasurable
-    (measurable_subtype_coe.comp_aemeasurable ho)
+    (measurable_subtypeVal.comp_aemeasurable ho)
   exact (hv.sub aemeasurable_const).div_const _
 
 /-- DOV E:brown-path': the normalized top jump on the admissible source interval. -/

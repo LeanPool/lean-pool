@@ -59,20 +59,20 @@ theorem int_nomeet_min_eq_of_outer {N : ℕ} (hN : 2 ≤ N) (ω : Config 1)
       (fun i hi hn j => (houter i hi hn j).2))
 
 theorem int_nomeet_reduced_cost_coercive (μ : PtNorm 1) {t β κ : ℝ}
-    (ht : |t| ≤ 1) (hb : |β| ≤ μ.1 (pt2 0 1) - 4 * κ)
+    (ht : |t| ≤ 1) (hb : |β| ≤ μ.val (pt2 0 1) - 4 * κ)
     (hκ : 0 < κ) {N : ℝ} (hN : 0 ≤ N) (z : ℝ) :
-    4 * κ * |z| - (2 * μ.1 (pt2 1 0) + 2 * μ.1 (pt2 0 1)) * N ≤
-      μ.1 (pt2 N z) - N * slopeCost μ t - β * (z - t * N) := by
+    4 * κ * |z| - (2 * μ.val (pt2 1 0) + 2 * μ.val (pt2 0 1)) * N ≤
+      μ.val (pt2 N z) - N * slopeCost μ t - β * (z - t * N) := by
   have hnorm := pow_timeConstant_pt2_lower μ N z
   rw [abs_of_nonneg hN] at hnorm
-  have hs : slopeCost μ t ≤ μ.1 (pt2 1 0) + μ.1 (pt2 0 1) := by
+  have hs : slopeCost μ t ≤ μ.val (pt2 1 0) + μ.val (pt2 0 1) := by
     have hh := (le_abs_self (slopeCost μ t - slopeCost μ 0)).trans
       (abs_slopeCost_sub_le μ t 0)
     rw [sub_zero] at hh
-    change slopeCost μ t - μ.1 (pt2 1 0) ≤ _ at hh
-    linarith only [hh, mul_le_of_le_one_right (apply_nonneg μ.1 (pt2 0 1)) ht]
-  have hb' : |β| ≤ μ.1 (pt2 0 1) := by linarith only [hb, hκ]
-  have hβ : β * (z - t * N) ≤ |β| * |z| + μ.1 (pt2 0 1) * N := calc
+    change slopeCost μ t - μ.val (pt2 1 0) ≤ _ at hh
+    linarith only [hh, mul_le_of_le_one_right (apply_nonneg μ.val (pt2 0 1)) ht]
+  have hb' : |β| ≤ μ.val (pt2 0 1) := by linarith only [hb, hκ]
+  have hβ : β * (z - t * N) ≤ |β| * |z| + μ.val (pt2 0 1) * N := calc
     _ ≤ |β * (z - t * N)| := le_abs_self _
     _ ≤ |β| * (|z| + |t * N|) := by
       rw [abs_mul]

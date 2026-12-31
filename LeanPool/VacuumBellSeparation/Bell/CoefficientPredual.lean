@@ -99,7 +99,7 @@ theorem continuous_vnaWOTBall_eval_of_mem_coefficientSpan
   | mem g hg =>
       obtain ⟨⟨x, y⟩, rfl⟩ := hg
       exact (ContinuousLinearMapWOT.continuous_iff.mp
-        (continuous_subtype_val : Continuous (fun T : vnaWOTBall M R => T.1))) y x
+        (continuous_subtypeVal : Continuous (fun T : vnaWOTBall M R => T.val))) y x
   | zero => exact continuous_const
   | add g h hg hh hgc hhc => exact hgc.add hhc
   | smul c g hg hgc =>
@@ -137,13 +137,13 @@ def coefficientPredualEvaluation (M : VonNeumannAlgebra H) (a : M.toStarSubalgeb
 
 @[simp] theorem coefficientPredualEvaluation_apply (M : VonNeumannAlgebra H)
     (a : M.toStarSubalgebra) (f : coefficientPredual M) :
-    coefficientPredualEvaluation M a f = f.1 a := rfl
+    coefficientPredualEvaluation M a f = f.val a := rfl
 
 theorem coefficientPredualEvaluation_norm_le (M : VonNeumannAlgebra H)
     (a : M.toStarSubalgebra) : ‖coefficientPredualEvaluation M a‖ ≤ ‖a‖ := by
   apply ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _)
   intro f
-  exact (f.1.le_opNorm a).trans_eq (mul_comm _ _)
+  exact (f.val.le_opNorm a).trans_eq (mul_comm _ _)
 
 theorem coefficientPredualEvaluation_norm (M : VonNeumannAlgebra H)
     (a : M.toStarSubalgebra) : ‖coefficientPredualEvaluation M a‖ = ‖a‖ := by

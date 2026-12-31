@@ -117,7 +117,7 @@ theorem existsUnique_homologicalOrientation_of_chart_transport
       exact (relativeSingularHomology_translate_from_convex ℤ L (convex_closedBall _ _)
         (e x) (e x) haL haL n d).trans hd
     -- Excision lifts that same class into the chart target, then the inverse chart returns it to M.
-    let j : C(e.target, V) := ⟨Subtype.val, continuous_subtype_val⟩
+    let j : C(e.target, V) := ⟨Subtype.val, continuous_subtypeVal⟩
     let A : Set e.target := (j ⁻¹' L)ᶜ
     have hj : Set.MapsTo j A Lᶜ := fun _ hv ↦ hv
     let J := relativeSingularHomologyMap ℤ j hj n

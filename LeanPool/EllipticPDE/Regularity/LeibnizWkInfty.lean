@@ -170,6 +170,7 @@ theorem memLp_two_restrict_mul_of_ae_bound {V : Set (EuclideanSpace ℝ (Fin d))
   have hbase : MemLp (fun x => max M 0 * η x) 2 (volume : Measure (EuclideanSpace ℝ (Fin d))) :=
     (continuous_const.mul hηc).memLp_of_hasCompactSupport (μ := volume) hηcs.mul_left
   have hfull : MemLp (fun x => c x * η x) 2 (volume : Measure (EuclideanSpace ℝ (Fin d))) := by
+    rw [memLp_iff_eLpNorm_of_ne_zero two_ne_zero]
     refine lt_of_le_of_lt (eLpNorm_mono_ae (g := fun x => max M 0 * η x)
       (hcm.aestronglyMeasurable.mul hηc.aestronglyMeasurable) ?_) hbase.eLpNorm_lt_top
     filter_upwards [hcM'] with x hx
@@ -219,7 +220,7 @@ theorem tendsto_setIntegral_mul_convolution_of_measurable
     HasCompactSupport.intro (isCompact_closedBall 0 (R + 1)) fun x hx =>
       Set.indicator_of_notMem hx c
   have hctLp : MemLp ct 2 (volume : Measure (EuclideanSpace ℝ (Fin d))) := by
-    change eLpNorm ct 2 volume < ⊤
+    rw [memLp_iff_eLpNorm_of_ne_zero two_ne_zero]
     rw [hctdef, eLpNorm_indicator_eq_eLpNorm_restrict hBm.nullMeasurableSet]
     refine lt_of_le_of_lt (eLpNorm_le_of_ae_bound (C := max Mc 0)
         hcm.aestronglyMeasurable.restrict ?_) ?_
@@ -327,6 +328,7 @@ theorem tendsto_setIntegral_mul_convolution_of_measurable
     exact mul_le_mul_of_nonneg_right (le_of_eq (Real.eNorm_eq_ofReal hC0)) (by simp)
   have hGLp : ∀ n, MemLp (Gn n) 2 (volume : Measure (EuclideanSpace ℝ (Fin d))) := by
     intro n
+    rw [memLp_iff_eLpNorm_of_ne_zero two_ne_zero]
     exact lt_of_le_of_lt (hGvol n)
       (ENNReal.mul_lt_top ENNReal.ofReal_lt_top (hdiffLp n).eLpNorm_lt_top)
   -- The two integrands, both `L¹(V)`.

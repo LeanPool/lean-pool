@@ -375,40 +375,16 @@ private def LeafFinalStage3Statement : Prop :=
     κ q Nd) (nbCM κ hq2 hq3 + nbCUM κ hq2 hq3) q R
 
 open scoped Classical in
-private def LeafFinalStage2Statement : Prop :=
-  ∀ (κ : LocalKernelClass)
-    (q : ℝ)
-    (hq2 : (2 : ℝ) < q)
-    (hq3 : q < (3 : ℝ))
-    (Nd : ℕ)
-    (Msch : ℝ)
-    (g : ℕ)
-    (cT : ℝ)
-    (cL : ℝ)
-    (cK : ℝ)
-    (cMc : ℝ)
-    (cm : ℝ)
-    (ce : ℝ)
-    (ce2 : ℝ)
-    (cQ : ℝ)
-    (CΛ : ℕ)
-    (_ : ℕ)
-    (Cb : ℕ)
-    (Cl : ℕ)
-    (k : ℕ)
+private def LeafFinalStage2Statement : Prop := ∀ (κ : LocalKernelClass) (q : ℝ)
+    (hq2 : (2 : ℝ) < q) (hq3 : q < (3 : ℝ)) (Nd : ℕ) (Msch : ℝ) (g : ℕ) (cT : ℝ) (cL : ℝ) (cK : ℝ)
+    (cMc : ℝ) (cm : ℝ) (ce : ℝ) (ce2 : ℝ) (cQ : ℝ) (CΛ : ℕ) (_ : ℕ) (Cb : ℕ) (Cl : ℕ) (k : ℕ)
     (cc : ℕ)
     (_ : (1 : ℕ) ≤ cc)
     (_ : (2 : ℝ) ≤ (↑k : ℝ))
     (kD : ℝ)
     (P : ℕ)
     (_ : (1 : ℕ) ≤ P)
-    (cb : ℝ)
-    (Nl : ℝ)
-    (Mp : ℕ)
-    (V : ℕ)
-    (_ : (2 : ℝ) ≤ cb)
-    (_ : (4 : ℝ) ≤ Nl)
-    (famFuel : ℕ)
+    (cb : ℝ) (Nl : ℝ) (Mp : ℕ) (V : ℕ) (_ : (2 : ℝ) ≤ cb) (_ : (4 : ℝ) ≤ Nl) (famFuel : ℕ)
     (_ : (↑((2 : ℕ) * famFuel + (2 : ℕ)) : ℝ) ≤ (↑cc : ℝ) * (Real.log (↑k : ℝ) + (1 : ℝ)))
     (dB : ℕ)
     (_ : (1 : ℕ) ≤ dB)
@@ -574,8 +550,7 @@ private def LeafFinalStage2Statement : Prop :=
     (_ : (0 : ℝ) < U)
     (_ : (0 : ℝ) ≤ MV)
     (_ : (0 : ℝ) < ε)
-    (_ : (↑(dyThr ε U S.Dstar).card : ℝ) ≤ Real.logb (2 : ℝ) U - Real.logb (2 : ℝ) ε + (3 :
-      ℝ))
+    (_ : (↑(dyThr ε U S.Dstar).card : ℝ) ≤ Real.logb (2 : ℝ) U - Real.logb (2 : ℝ) ε + (3 : ℝ))
     (_ : (1 : ℝ) ≤ cT)
     (_ : (0 : ℝ) ≤ Real.logb (2 : ℝ) (U / ε) + (1 : ℝ))
     (_ : Real.logb (2 : ℝ) (U / ε) + (1 : ℝ) ≤ cL * B)
@@ -593,50 +568,20 @@ private def LeafFinalStage2Statement : Prop :=
     κ q Nd) (nbCM κ hq2 hq3 + nbCUM κ hq2 hq3) q R
 
 open scoped Classical in
-private def LeafFinalStage1Statement : Prop :=
-  ∀ (κ : LocalKernelClass)
-    (q : ℝ)
-    (hq2 : (2 : ℝ) < q)
-    (hq3 : q < (3 : ℝ))
-    (Nd : ℕ)
-    (Cg : ℕ)
-    (Msch : ℝ)
-    (g : ℕ)
-    (cT : ℝ)
-    (cL : ℝ)
-    (cK : ℝ)
-    (cMc : ℝ)
-    (cm : ℝ)
-    (ce : ℝ)
-    (ce2 : ℝ)
-    (cQ : ℝ)
-    (CΛ : ℕ)
-    (_ : ℕ)
-    (Cb : ℕ)
-    (Cl : ℕ)
+private def LeafFinalStage1Statement : Prop := ∀ (κ : LocalKernelClass) (q : ℝ)
+    (hq2 : (2 : ℝ) < q) (hq3 : q < (3 : ℝ)) (Nd : ℕ) (Cg : ℕ) (Msch : ℝ) (g : ℕ) (cT : ℝ) (cL : ℝ)
+    (cK : ℝ) (cMc : ℝ) (cm : ℝ) (ce : ℝ) (ce2 : ℝ) (cQ : ℝ) (CΛ : ℕ) (_ : ℕ) (Cb : ℕ) (Cl : ℕ)
     (k : ℕ)
     (cc : ℕ)
     (_ : (1 : ℕ) ≤ cc)
     (_ : (2 : ℝ) ≤ (↑k : ℝ))
     (kD : ℝ)
     (P : ℕ)
-    (_ : (1 : ℕ) ≤ P)
-    (cb : ℝ)
-    (Nl : ℝ)
-    (Mp : ℕ)
-    (V : ℕ)
-    (_ : (2 : ℝ) ≤ cb)
-    (_ : (4 : ℝ) ≤ Nl)
+    (_ : (1 : ℕ) ≤ P) (cb : ℝ) (Nl : ℝ) (Mp : ℕ) (V : ℕ) (_ : (2 : ℝ) ≤ cb) (_ : (4 : ℝ) ≤ Nl)
     (_ : Real.log ((2 : ℝ) * cb) ≤ (↑k : ℝ) ^ cc)
     (famFuel : ℕ)
     (_ : (↑((2 : ℕ) * famFuel + (2 : ℕ)) : ℝ) ≤ (↑cc : ℝ) * (Real.log (↑k : ℝ) + (1 : ℝ)))
-    (dB : ℕ)
-    (_ : (1 : ℕ) ≤ dB)
-    (_ : (↑dB : ℝ) ≤ (↑k : ℝ) ^ cc)
-    (E : ℝ)
-    (ρ : ℝ)
-    (δ : ℝ)
-    (η : ℝ)
+    (dB : ℕ) (_ : (1 : ℕ) ≤ dB) (_ : (↑dB : ℝ) ≤ (↑k : ℝ) ^ cc) (E : ℝ) (ρ : ℝ) (δ : ℝ) (η : ℝ)
     (η₀ : ℝ)
     (τ₃ : ℝ)
     (R : ℝ)
@@ -861,7 +806,7 @@ private theorem leaf_final_stage_4 : LeafFinalStage4Statement := by
       hQk hnearS hKp hlamb hKp0 hCN0 hnbc hP0 hh0 hcore
   -- the main and error collapses
   have! hX1 : 1 ≤ Real.exp X := Real.one_le_exp hX0
-  have! hGX : G = Real.exp X ^ g := by rw [hGdef, ← Real.exp_nat_mul]
+  have! hGX : G = Real.exp X ^ g := by rw [hGdef, ← Real.exp_natCast_mul]
   have! hBn0 : 0 ≤ B := by linarith only [hBB1]
   have! hGn0 : 0 ≤ G := by linarith only [hG1]
   have! hceil : cm * Cb ^ 59 + ce * Cb ^ 18 + ce2 + 3 * 10 ^ 11 * cQ ≤ Cl :=
@@ -1329,25 +1274,20 @@ of `leaf_bound` (in the shape of `leaf_raw_le`), with the side caps, core bounds
 errors and physical errors of a leaf given by their explicit forms or bounds, is at most
 `leafBnd`. All sizes are reduced to the size parameter `B = C_b (k_D P)^{C_b}` and the unit
 `G = e^{g (1 + log 2k)²}`. -/
-theorem leaf_final (κ : LocalKernelClass) {q : ℝ} (hq2 : 2 < q) (hq3 : q < 3) (Nd : ℕ)
-    {Cg : ℕ} {Msch : ℝ} (hMsch : 0 < Msch) {g : ℕ} {cT cL cK cMc cm ce ce2 cQ : ℝ}
-    {CΛ eΛ CM1 t3 Cb Cl : ℕ} {k cc : ℕ}
-    (hconst : g = 8192 * (cc + 1) * (1024 * (cc + 1) + cc + 7) + cc ^ 2 + 8 ∧
-      cT = 10 ^ 22 * (1 + localFormUniformConstant κ) ^ 2 ∧
-      cL = 159 + 32 * g + 8 * Real.log cT ∧
-      cK = (1 + 7 * 10 ^ 9 + cT) * (cL + 2) ∧
-      cMc = (C4c κ + 4 * C3c κ) * cL ^ 4 * cK ^ 2 ∧
-      cm = 196608 * cT + 83 * (1 + 81 * localFormUniformConstant κ *
-        (30000 + Real.sqrt cT)) * (1 + cT) ^ 3 + cMc ∧
-      ce = 6642 * localFormUniformConstant κ * (60000 + Real.sqrt cT) ^ 3 * 288 +
-        9 * (16 * fourErrC κ 3 + 648 * threeErrC κ 3 1 + 324 * threeErrC κ 3 1 * Real.sqrt cT) ∧
-      ce2 = K1c * (2 * fourKC κ 3 * 12 ^ 4) +
-        4 * (K1c * (8 * entryCU κ 3 1 * 2 ^ (1 + 4) * 12 ^ 3)) * 501 ∧
-      cQ = 65536 * (8 + 80 * 9 ^ cc * cc) * (80 * 9 ^ cc * cc) * (4 * cc ^ 2) * (17 * 10 ^ 7) ∧
-      CΛ = 2 * Cg + 12 ∧ eΛ = Cg + 3 * cc ∧ CM1 = (⌈Msch⌉₊ + 1) * CΛ ^ 16 ∧ t3 = 3 ^ cc ∧
-      Cb = CM1 + 501 * Cg + t3 + 2 * cc + 20 + 16 * eΛ ∧
-      Cl = ⌈cm * Cb ^ 59 + ce * Cb ^ 18 + ce2 + 3 * 10 ^ 11 * cQ⌉₊ + 59 * Cb + 4 * g + 8 * cc + 8)
-    (hcc : 1 ≤ cc) (hk2 : (2 : ℝ) ≤ k) {kD : ℝ} (hkD : (k : ℝ) ^ cc ≤ kD) {P : ℕ} (hP : 1 ≤ P)
+theorem leaf_final (κ : LocalKernelClass) {q : ℝ} (hq2 : 2 < q) (hq3 : q < 3) (Nd : ℕ) {Cg : ℕ}
+    {Msch : ℝ} (hMsch : 0 < Msch) {g : ℕ} {cT cL cK cMc cm ce ce2 cQ : ℝ} {CΛ eΛ CM1 t3 Cb Cl : ℕ}
+    {k cc : ℕ} (hconst : g = 8192 * (cc + 1) * (1024 * (cc + 1) + cc + 7) + cc ^ 2 + 8 ∧ cT = 10 ^
+    22 * (1 + localFormUniformConstant κ) ^ 2 ∧ cL = 159 + 32 * g + 8 * Real.log cT ∧ cK = (1 + 7
+    * 10 ^ 9 + cT) * (cL + 2) ∧ cMc = (C4c κ + 4 * C3c κ) * cL ^ 4 * cK ^ 2 ∧ cm = 196608 * cT +
+    83 * (1 + 81 * localFormUniformConstant κ * (30000 + Real.sqrt cT)) * (1 + cT) ^ 3 + cMc ∧ ce
+    = 6642 * localFormUniformConstant κ * (60000 + Real.sqrt cT) ^ 3 * 288 + 9 * (16 * fourErrC κ
+    3 + 648 * threeErrC κ 3 1 + 324 * threeErrC κ 3 1 * Real.sqrt cT) ∧ ce2 = K1c * (2 * fourKC κ
+    3 * 12 ^ 4) + 4 * (K1c * (8 * entryCU κ 3 1 * 2 ^ (1 + 4) * 12 ^ 3)) * 501 ∧ cQ = 65536 * (8 +
+    80 * 9 ^ cc * cc) * (80 * 9 ^ cc * cc) * (4 * cc ^ 2) * (17 * 10 ^ 7) ∧ CΛ = 2 * Cg + 12 ∧ eΛ
+    = Cg + 3 * cc ∧ CM1 = (⌈Msch⌉₊ + 1) * CΛ ^ 16 ∧ t3 = 3 ^ cc ∧ Cb = CM1 + 501 * Cg + t3 + 2 *
+    cc + 20 + 16 * eΛ ∧ Cl = ⌈cm * Cb ^ 59 + ce * Cb ^ 18 + ce2 + 3 * 10 ^ 11 * cQ⌉₊ + 59 * Cb + 4
+    * g + 8 * cc + 8) (hcc : 1 ≤ cc) (hk2 : (2 : ℝ) ≤ k) {kD : ℝ} (hkD : (k : ℝ) ^ cc ≤ kD) {P :
+    ℕ} (hP : 1 ≤ P)
     -- the budget and the counts
     {cb Nl : ℝ} {Mp V : ℕ} (hcb : 2 ≤ cb) (hNl4 : 4 ≤ Nl)
     (hkB : Real.log (2 * (8 * cb + (1 + Mp) * Nl)) ≤ (k : ℝ) ^ cc)
@@ -1412,16 +1352,13 @@ theorem leaf_final (κ : LocalKernelClass) {q : ℝ} (hq2 : 2 < q) (hq3 : q < 3)
     {Ee : ℝ} (hEe0 : 0 ≤ Ee)
     (hEeb : Ee ≤ (8 * dB * δ + 2 * δ ^ 2) * (4 * Nl * cb ^ 2 * 1) * ((4 * (Mp * V) : ℕ) : ℝ) * R)
     {fc : ℝ} (hfc : fc = (2 * (famFuel : ℝ) + 2) * (((P : ℝ) + 1) ^ 2 * (16 * τ₃ * 2 ^ 2))) :
-    6 * 256 * ((2 : ℝ) ^ famFuel) ^ 2 * (2 * η₀ + fc) * TT * R + 6 * nearS +
-        η ^ (1 - (1 - 1 / 1200 : ℝ)) * (TT ^ ((1 - 1 / 1200 : ℝ) / 2) *
-          TT ^ ((1 - 1 / 1200 : ℝ) / 2) * TT ^ ((1 - 1 / 1200 : ℝ) / 2) * R) +
-      82 * (81 * (localFormUniformConstant κ * (cB + eB + Real.sqrt TT) ^ 3) *
-        (Real.sqrt (4 * (((Mp * V : ℕ) : ℝ) * R)) * Real.sqrt Ee)) +
-      82 * (η ^ (1 - (1 - 1 / 1200 : ℝ)) * (81 * localFormUniformConstant κ *
-          max cB (Real.sqrt TT)) ^ (1 - 1 / 1200 : ℝ) *
-        (TT ^ ((1 - 1 / 1200 : ℝ) / 2) * TT ^ ((1 - 1 / 1200 : ℝ) / 2) *
-          TT ^ ((1 - 1 / 1200 : ℝ) / 2) * R)) +
-      (η ^ (1 / 1200 : ℝ) * (R * (cM4 + cM3)) + cE) ≤
+    6 * 256 * ((2 : ℝ) ^ famFuel) ^ 2 * (2 * η₀ + fc) * TT * R + 6 * nearS + η ^ (1 - (1 - 1 /
+      1200 : ℝ)) * (TT ^ ((1 - 1 / 1200 : ℝ) / 2) * TT ^ ((1 - 1 / 1200 : ℝ) / 2) * TT ^ ((1 - 1 /
+      1200 : ℝ) / 2) * R) + 82 * (81 * (localFormUniformConstant κ * (cB + eB + Real.sqrt TT) ^ 3)
+      * (Real.sqrt (4 * (((Mp * V : ℕ) : ℝ) * R)) * Real.sqrt Ee)) + 82 * (η ^ (1 - (1 - 1 / 1200
+      : ℝ)) * (81 * localFormUniformConstant κ * max cB (Real.sqrt TT)) ^ (1 - 1 / 1200 : ℝ) * (TT
+      ^ ((1 - 1 / 1200 : ℝ) / 2) * TT ^ ((1 - 1 / 1200 : ℝ) / 2) * TT ^ ((1 - 1 / 1200 : ℝ) / 2) *
+      R)) + (η ^ (1 / 1200 : ℝ) * (R * (cM4 + cM3)) + cE) ≤
     leafBnd Cl kD P k cc η η₀ τ₃ δ (finiteDepthConstant κ q Nd)
       (nbCM κ hq2 hq3 + nbCUM κ hq2 hq3) q R := by
   obtain ⟨hg, hcT, hcL, hcK, hcMc, hcm, hce, hce2, hcQ, hCΛ, heΛ, hCM1, ht3, hCb, hCl⟩ := hconst
@@ -1531,8 +1468,7 @@ theorem leaf_final (κ : LocalKernelClass) {q : ℝ} (hq2 : 2 < q) (hq3 : q < 3)
     leaf_final_hHB Msch hMsch CΛ eΛ Cb S Λ hΛ0 hlogH heΛCb hMCb2 u hΛ hu1 B hpowB hCΛ1
   have! hJB : (S.Jstar : ℝ) + 1 ≤ B := le_trans (by linarith only [hJH]) hHB
   have! hlHB : Real.log S.H ≤ B := by linarith only [hHB]
-  have! hlDB : Real.log S.Dstar ≤ B :=
-    hlD.trans (hpowB _ _ (Nat.cast_nonneg _)
+  have! hlDB : Real.log S.Dstar ≤ B := hlD.trans (hpowB _ _ (Nat.cast_nonneg _)
       (by exact_mod_cast (show Cg ≤ Cb by omega)) (by omega))
   expose_names
   exact @leaf_final_stage_1 κ q hq2 hq3 Nd Cg Msch g cT cL cK cMc cm ce ce2 cQ CΛ t3 Cb Cl k cc
@@ -1711,10 +1647,10 @@ theorem leaf_estimate_hNq :
     (∀ (G : ↥gset), (↑G : bf.Grp).1 = ks) →
       (∀ (l : Fin (4 : ℕ)), fp.bbase (Lf.role l) + fp.P ≤ fp.Hmax) →
     ∀ l y, ((Finset.univ : Finset ({G // G ∈ gset} × (bf.Lab ⊕ Fin fp.Mc))).filter
-    fun q => ∃ I ∈ A.cells, (∃ k', fp.Cert k' q.1.1 I) ∧ ∃ p : Fin fp.P,
+    fun q => ∃ I ∈ A.cells, (∃ k', fp.Cert k' q.1.val I) ∧ ∃ p : Fin fp.P,
     y ∈ dyadicGridCell A.G I.1 I.2 ∧
     q.2 ∈ mainLabelsM A.G fp.Mc (bf.origCols l) (AD.cat l) I (fp.brank (Lf.role l))
-    (fp.bmask I q.1.1 (Lf.role l) (p + 1)) d).card ≤ BN := by
+    (fp.bmask I q.1.val (Lf.role l) (p + 1)) d).card ≤ BN := by
   intro κ c₀ A bf q p AD d s fp Nl hNl0 Lf ks S0 gs gset hlenMc BN hcolG hPH l y
   have! h1 := fp.card_ballPairs_le l (AD.cat l) d (ι := {G // G ∈ gset}) Subtype.val
     Subtype.val_injective ks hcolG (Lf.role l) (hPH l) y
@@ -1722,10 +1658,10 @@ theorem leaf_estimate_hNq :
   have! h3 := bf.tmplPath_le fp.Mc (AD.cat l) (hlenMc l) l (fun e he => AD.hTc (AD.hT l e he).1)
     (r := fp.Lc + 5) (fun e he => (AD.hT l e he).2.1) hNl0 (fun I _ => AD.hlab l I _ le_rfl) y
   have! h4 : (((Finset.univ : Finset ({G // G ∈ gset} × (bf.Lab ⊕ Fin fp.Mc))).filter
-    fun q => ∃ I ∈ A.cells, (∃ k', fp.Cert k' q.1.1 I) ∧ ∃ p : Fin fp.P,
+    fun q => ∃ I ∈ A.cells, (∃ k', fp.Cert k' q.1.val I) ∧ ∃ p : Fin fp.P,
       y ∈ dyadicGridCell A.G I.1 I.2 ∧
       q.2 ∈ mainLabelsM A.G fp.Mc (bf.origCols l) (AD.cat l) I (fp.brank (Lf.role l))
-        (fp.bmask I q.1.1 (Lf.role l) (p + 1)) d).card : ℝ) ≤ 8 * A.colBudget + Nl :=
+        (fp.bmask I q.1.val (Lf.role l) (p + 1)) d).card : ℝ) ≤ 8 * A.colBudget + Nl :=
     le_trans (Nat.cast_le.mpr h1) (le_trans h2 (by linarith only [h3]))
   exact Nat.cast_le.mp (h4.trans (Nat.le_ceil _))
 
@@ -1870,12 +1806,12 @@ theorem leaf_estimate_hlogHm :
   have! he9 : (5832 : ℝ) ≤ Real.exp 9 := by
     have! h1 : (2.7 : ℝ) ≤ Real.exp 1 := by linarith only [Real.exp_one_gt_d9]
     have! h2 := pow_le_pow_left₀ (by norm_num) h1 9
-    rw [← Real.exp_nat_mul] at h2
+    rw [← Real.exp_natCast_mul] at h2
     norm_num at h2 ⊢
     linarith only [h2]
   have! hc : 5832 * max A.H ActiveSetup.padW ^ 4 ≤ Real.exp Y := by
     have! h1 : max A.H ActiveSetup.padW ^ 4 ≤ Real.exp (4 * (k : ℝ) ^ cc) := by
-      rw [← Real.exp_log hW0, ← Real.exp_nat_mul]
+      rw [← Real.exp_log hW0, ← Real.exp_natCast_mul]
       push_cast
       exact Real.exp_le_exp.mpr (by linarith only [hHWk])
     calc 5832 * max A.H ActiveSetup.padW ^ 4 ≤ Real.exp 9 * Real.exp (4 * (k : ℝ) ^ cc) :=
@@ -1888,7 +1824,7 @@ theorem leaf_estimate_hlogHm :
     have! h8 : (8 : ℝ) ^ 32 * 2 ≤ Real.exp 68 := by
       have! h1 : (2.7 : ℝ) ≤ Real.exp 1 := by linarith only [Real.exp_one_gt_d9]
       have! h2 := pow_le_pow_left₀ (by norm_num) h1 68
-      rw [← Real.exp_nat_mul] at h2
+      rw [← Real.exp_natCast_mul] at h2
       norm_num at h2 ⊢
       linarith only [h2]
     have! hδi : 2 / δ = (8 : ℝ) ^ 0 * 2 * δ⁻¹ := by rw [pow_zero, one_mul, div_eq_mul_inv]

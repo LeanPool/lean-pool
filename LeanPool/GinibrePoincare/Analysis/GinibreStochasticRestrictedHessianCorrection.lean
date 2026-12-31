@@ -99,7 +99,7 @@ theorem ginibreCompactVolterra_restricted_hessian_tendstoInProbability
       have h := itoActualPath_drift_hessian_tendsto f U K hU hf hK hKU T
         (fun t => X t ω) (fun t => ginibreConfigurationBrownianNoise n B α ω t)
         (fun s => b s ω) (fun t ht => hRange t ω)
-        ((hW.1.comp continuous_subtype_val).continuousOn) (hb ω)
+        ((hW.1.comp NNReal.continuous_coe).continuousOn) (hb ω)
       convert! h using 1
       funext k
       dsimp [D, A, N, ginibreConfigurationPathHessianSum, ginibreConfigurationBrownianHessianSum]

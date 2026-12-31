@@ -44,7 +44,7 @@ def QuietRule (p : CPath (Fin d → ℤ)) (A : ℝ≥0 → Edge d → Prop) : Pr
 
 /-- The swap rule, part 1: an edge at the left limit that rings is the edge crossed. -/
 def RingRule (p : CPath (Fin d → ℤ)) (A : ℝ≥0 → Edge d → Prop) : Prop :=
-  ∀ t, 0 < t → ∀ e, Edge.Mem (p.left t) e → A t e → e.1 = s(p.left t, p.fn t)
+  ∀ t, 0 < t → ∀ e, Edge.Mem (p.left t) e → A t e → e.val = s(p.left t, p.fn t)
 
 variable {p : CPath (Fin d → ℤ)} {A : ℝ≥0 → Edge d → Prop}
 
@@ -96,8 +96,8 @@ theorem left_eq_of_quiet (hsw : QuietRule p A) {r S : ℝ≥0} (hS : 0 < S)
   exact fn_eq_of_quiet hsw hq u hu.1.le hu.2
 
 /-- The other end of an edge `e = {w, v}` is `v`. -/
-theorem edgeOther_eq {w v : Fin d → ℤ} {e : Edge d} (h : e.1 = s(w, v)) : edgeOther w e = v := by
-  have hw : w ∈ e.1 := by rw [h]; exact Sym2.mem_mk_left _ _
+theorem edgeOther_eq {w v : Fin d → ℤ} {e : Edge d} (h : e.val = s(w, v)) : edgeOther w e = v := by
+  have hw : w ∈ e.val := by rw [h]; exact Sym2.mem_mk_left _ _
   unfold edgeOther
   rw [dite_eq_left hw]
   have h2 : s(w, Sym2.Mem.other hw) = s(w, v) := (Sym2.other_spec hw).trans h

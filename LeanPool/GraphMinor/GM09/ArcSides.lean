@@ -58,7 +58,7 @@ theorem isLineWithEnds_outerSeg {p : ℂ} (hp : p ≠ 0) : IsLineWithEnds (outer
     ext z
     constructor
     · rintro ⟨t, rfl⟩
-      exact ⟨1 + (t : ℝ), ⟨by linarith [t.2.1], by linarith [t.2.2]⟩, rfl⟩
+      exact ⟨1 + (t : ℝ), ⟨by linarith [t.property.1], by linarith [t.property.2]⟩, rfl⟩
     · rintro ⟨t, ⟨h1, h2⟩, rfl⟩
       refine ⟨⟨t - 1, by linarith, by linarith⟩, ?_⟩
       change ((1 + (t - 1) : ℝ) : ℂ) * p = _

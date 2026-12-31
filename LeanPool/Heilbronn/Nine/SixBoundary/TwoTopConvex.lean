@@ -684,7 +684,7 @@ variable {a h b c d f : ℝ} {E G O : Point}
 theorem word_eq {r : Fin 8 → Fin 8} {n : ℕ}
     (hwr : ∀ i (hi : i < 8), (r ⟨i, hi⟩ : ℕ) = (Model.words.getD n []).getD i 0)
     {w : Fin 8 → Fin 8} (hw : ∀ i : Fin 8, (Model.words.getD n []).getD i 0 = w i) : r = w :=
-  funext fun i => Fin.ext ((hwr i.1 i.2).trans (hw i))
+  funext fun i => Fin.ext ((hwr i.val i.isLt).trans (hw i))
 
 /-- With the normalization `f ≤ d`, every word of the list other than 31 and 66 is impossible.
 Each such word has one fixed rational cubic (scale 4096) in the 31 affine factors
@@ -822,7 +822,7 @@ theorem main_normalized (hfam : ConvexFamily a h b c d f E G O) (hfd : f ≤ d) 
   swap
   · exact (leaf_false hfam hfd h4 hr hrw hn h31 hwr).elim
   subst h31
-  have e : r = fun i => (word31 i : ℕ) := funext fun i => (hwr i.1 i.2).trans (by
+  have e : r = fun i => (word31 i : ℕ) := funext fun i => (hwr i.val i.isLt).trans (by
     fin_cases i <;> rfl)
   subst e
   have hnb := (word_branches hfam hfd h4).2 hr

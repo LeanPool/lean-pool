@@ -39,10 +39,10 @@ theorem localHomologyChartEquiv_naturality
         (A := A) (B := ({e x}ᶜ : Set Y))
         (fun z hz heq ↦ hA hz (e.injOn (hp z) hx heq)) k := by
   let pS : C(Z, e.source) := ⟨fun z ↦ ⟨p z, hp z⟩, p.continuous.subtype_mk _⟩
-  let iS : C(e.source, X) := ⟨Subtype.val, continuous_subtype_val⟩
+  let iS : C(e.source, X) := ⟨Subtype.val, continuous_subtypeVal⟩
   let q : C(e.source, e.target) :=
     ⟨e.toHomeomorphSourceTarget, e.toHomeomorphSourceTarget.continuous⟩
-  let iT : C(e.target, Y) := ⟨Subtype.val, continuous_subtype_val⟩
+  let iT : C(e.target, Y) := ⟨Subtype.val, continuous_subtypeVal⟩
   have hpS : Set.MapsTo pS A ({⟨x, hx⟩}ᶜ : Set e.source) := by
     intro z hz heq
     exact hA hz (congrArg Subtype.val heq)
@@ -184,7 +184,7 @@ theorem exists_chart_localOrientation_transport
   have hUe : U ⊆ e.source := fun y hy ↦ (hKsub (hUK hy)).2
   have haL : e x ∈ L := Metric.mem_closedBall_self hδ.le
   -- Lift the restricted common class through the actual open-excision map of the chart source.
-  let j : C(e.source, M) := ⟨Subtype.val, continuous_subtype_val⟩
+  let j : C(e.source, M) := ⟨Subtype.val, continuous_subtypeVal⟩
   let A : Set e.source := (j ⁻¹' K)ᶜ
   have hj : Set.MapsTo j A Kᶜ := fun _ hv ↦ hv
   let J := relativeSingularHomologyMap ℤ j hj n

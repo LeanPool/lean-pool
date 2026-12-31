@@ -199,7 +199,7 @@ private def SpecialPeriods.EllipticFilling.neighborhoodLift (j : Elliptic.Kind)
 attribute [local instance] SpecialPeriods.triangleGeometricAction in
 private theorem SpecialPeriods.EllipticFilling.neighborhoodLift_holomorphic (j : Elliptic.Kind) :
     ContMDiff 𝓘(ℂ) 𝓘(ℂ) ω (neighborhoodLift j) :=
-  contMDiff_subtype_val.comp (SpecialPeriods.Triangle.ellipticNeighborhoodChart j).symm.contMDiff
+  contMDiff_subtypeVal.comp (SpecialPeriods.Triangle.ellipticNeighborhoodChart j).symm.contMDiff
 
 attribute [local instance] SpecialPeriods.triangleGeometricAction in
 private theorem SpecialPeriods.EllipticFilling.neighborhoodLift_rotation (j : Elliptic.Kind)
@@ -335,7 +335,7 @@ private theorem
 attribute [local instance] SpecialPeriods.triangleCompactifiedChartedSpace in
 private def SpecialPeriods.EllipticFilling.smallDisc (r : ℝ) :
     TopologicalSpace.Opens SpecialPeriods.Disc :=
-  ⟨{z | ‖(z : ℂ)‖ < r}, isOpen_lt continuous_subtype_val.norm continuous_const⟩
+  ⟨{z | ‖(z : ℂ)‖ < r}, isOpen_lt continuous_subtypeVal.norm continuous_const⟩
 
 attribute [local instance] SpecialPeriods.triangleCompactifiedChartedSpace in
 private def SpecialPeriods.EllipticFilling.smallDiscHomeomorph (r : ℝ) (hr : r < 1) :
@@ -352,8 +352,8 @@ private def SpecialPeriods.EllipticFilling.smallDiscHomeomorph (r : ℝ) (hr : r
     exact ⟨⟨(z : ℂ), by simpa [SpecialPeriods.unitDisc] using hz.trans hr⟩, hz⟩
   left_inv _ := rfl
   right_inv _ := rfl
-  continuous_toFun := (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _
-  continuous_invFun := (continuous_subtype_val.subtype_mk _).subtype_mk _
+  continuous_toFun := (continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _
+  continuous_invFun := (continuous_subtypeVal.subtype_mk _).subtype_mk _
 
 attribute [local instance] SpecialPeriods.triangleCompactifiedChartedSpace in
 private def SpecialPeriods.EllipticFilling.pieceDomain (P : HolomorphicPeriodMap ℂ ℍ)
@@ -362,7 +362,7 @@ private def SpecialPeriods.EllipticFilling.pieceDomain (P : HolomorphicPeriodMap
     (C : SpecialPeriods.Threefold.BaseCover) (j : Elliptic.Kind) :
     TopologicalSpace.Opens (fillingSpace P h₁ h₂ j) :=
   ⟨{y | ‖(fillingProjection P h₁ h₂ j y : ℂ)‖ < C.radius (Option.some j)},
-    isOpen_lt (continuous_subtype_val.comp (fillingProjection_continuous P h₁ h₂ j)).norm
+    isOpen_lt (continuous_subtypeVal.comp (fillingProjection_continuous P h₁ h₂ j)).norm
       continuous_const⟩
 
 attribute [local instance] SpecialPeriods.triangleCompactifiedChartedSpace in
@@ -680,7 +680,7 @@ private theorem SpecialPeriods.CuspFamily.logBaseToUpperHalfPlane_holomorphic (r
     ContMDiff 𝓘(ℂ) 𝓘(ℂ) ω (logBaseToUpperHalfPlane r hrcap) := by
   have h :
     ContMDiff 𝓘(ℂ) 𝓘(ℂ) ω (fun s : LogBase r => (SpecialPeriods.Triangle.width : ℂ) * (s : ℂ)) :=
-    contMDiff_const.mul contMDiff_subtype_val
+    contMDiff_const.mul contMDiff_subtypeVal
   intro s
   exact
     (UpperHalfPlane.contMDiffAt_ofComplex
@@ -721,7 +721,7 @@ private theorem SpecialPeriods.CuspFamily.overlapUpperToLogBase_holomorphic (r :
   have h :
     ContMDiff 𝓘(ℂ) 𝓘(ℂ) ω
       (fun z : cuspOverlapUpperDomain r => (z.val : ℂ) / SpecialPeriods.Triangle.width) :=
-    (UpperHalfPlane.contMDiff_coe.comp contMDiff_subtype_val).div_const
+    (UpperHalfPlane.contMDiff_coe.comp contMDiff_subtypeVal).div_const
       (SpecialPeriods.Triangle.width : ℂ)
   intro z
   have hi :
@@ -1505,7 +1505,7 @@ attribute [local instance] SpecialPeriods.triangleCompactifiedChartedSpace in
 attribute [local instance] SpecialPeriods.Threefold.localPieceChartedSpace in
 private theorem SpecialPeriods.Threefold.localProjectionToBase_continuous (i : Index) :
     Continuous (localProjectionToBase i) :=
-  continuous_subtype_val.comp (localProjection_proper i).continuous
+  continuous_subtypeVal.comp (localProjection_proper i).continuous
 
 attribute [local instance] SpecialPeriods.triangleCompactifiedChartedSpace in
 attribute [local instance] SpecialPeriods.Threefold.localPieceChartedSpace in
@@ -2008,9 +2008,9 @@ private def SpecialPeriods.EllipticFilling.restrictPeriods {B : Type*} [Topologi
     [ChartedSpace ℂ B] (P : HolomorphicPeriodMap ℂ B) (U : TopologicalSpace.Opens B) :
     HolomorphicPeriodMap ℂ U where
   point x := P.point x
-  holomorphic_tau := P.holomorphic_tau.comp contMDiff_subtype_val
-  holomorphic_mu := P.holomorphic_mu.comp contMDiff_subtype_val
-  holomorphic_beta := P.holomorphic_beta.comp contMDiff_subtype_val
+  holomorphic_tau := P.holomorphic_tau.comp contMDiff_subtypeVal
+  holomorphic_mu := P.holomorphic_mu.comp contMDiff_subtypeVal
+  holomorphic_beta := P.holomorphic_beta.comp contMDiff_subtypeVal
 
 attribute [local instance] SpecialPeriods.EllipticFilling.coveringChartedSpace
     SpecialPeriods.EllipticFilling.coveringManifold in
@@ -2023,7 +2023,8 @@ attribute [local instance] SpecialPeriods.EllipticFilling.coveringChartedSpace
     SpecialPeriods.EllipticFilling.coveringManifold in
 private def SpecialPeriods.EllipticFilling.restrictFamilyMap {B : Type*} [TopologicalSpace B]
     [ChartedSpace ℂ B] (P : HolomorphicPeriodMap ℂ B) (U : TopologicalSpace.Opens B) :
-    (restrictPeriods P U).TotalSpace → periodFamilyOpen P U := fun x => ⟨(x.1.1, x.2), x.1.2⟩
+    (restrictPeriods P U).TotalSpace → periodFamilyOpen P U := fun x => ⟨(x.1.val, x.2),
+        x.1.property⟩
 
 attribute [local instance] SpecialPeriods.EllipticFilling.coveringChartedSpace
     SpecialPeriods.EllipticFilling.coveringManifold in
@@ -2037,7 +2038,7 @@ private theorem SpecialPeriods.EllipticFilling.restrictFamilyMap_bijective {B : 
       Prod.ext (Subtype.ext (congrArg (fun z : B × RealTorus₄ => z.1) he))
         (congrArg (fun z : B × RealTorus₄ => z.2) he)
   · intro y
-    exact ⟨(⟨y.1.1, y.2⟩, y.1.2), rfl⟩
+    exact ⟨(⟨y.val.1, y.property⟩, y.val.2), rfl⟩
 
 attribute [local instance] SpecialPeriods.EllipticFilling.coveringChartedSpace
     SpecialPeriods.EllipticFilling.coveringManifold in
@@ -2055,7 +2056,7 @@ private theorem SpecialPeriods.EllipticFilling.restrictFamilyMap_isLocalDiffeomo
       (modelWithCornersSelf ℂ (ℂ × ComplexPlane₂))
       (periodFamilyMap_isLocalDiffeomorph (restrictPeriods P U) P Subtype.val (fun _ => rfl)
         (isLocalDiffeomorph_subtypeVal (modelWithCornersSelf ℂ ℂ) U))
-      (periodFamilyOpen P U) (fun x => x.1.2)
+      (periodFamilyOpen P U) (fun x => x.1.property)
 
 attribute [local instance] SpecialPeriods.EllipticFilling.coveringChartedSpace
     SpecialPeriods.EllipticFilling.coveringManifold in
@@ -2082,7 +2083,7 @@ private theorem SpecialPeriods.EllipticFilling.restrictFamilyBiholomorph_symm_ap
     (P : HolomorphicPeriodMap ℂ B) (U : TopologicalSpace.Opens B) (x : periodFamilyOpen P U) :
     letI := (restrictPeriods P U).totalChartedSpace
     letI := P.totalChartedSpace
-    (restrictFamilyBiholomorph P U).symm x = (⟨x.1.1, x.2⟩, x.1.2) := by
+    (restrictFamilyBiholomorph P U).symm x = (⟨x.val.1, x.property⟩, x.val.2) := by
   let := (restrictPeriods P U).totalChartedSpace
   let := P.totalChartedSpace
   apply (restrictFamilyBiholomorph P U).injective

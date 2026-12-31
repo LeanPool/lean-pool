@@ -65,9 +65,9 @@ theorem blockWalk_chain_det (hg : PrimaryGood π L φ x) (hL : 10 ≤ L) (hoff :
 OfferCtx π L φ m c x) :
     (∀ m : ℤ, ∃ w : AnyWalk, blockWalk π L φ m x = some w ∧ 1 ≤ w.length ∧
       (∀ gm wm : ℤ, primaryNode π L φ (selectedEnd π L φ m x) x = some (gm, wm) →
-        w.start = (copyWalk π (longRoad g n) (completionWorld π L .primary x)).1.1 gm) ∧
+        w.start = (copyWalk π (longRoad g n) (completionWorld π L .primary x)).val.1 gm) ∧
       (∀ gm wm : ℤ, primaryNode π L φ (selectedEnd π L φ (m + 1) x) x = some (gm, wm) →
-        w.finish = (copyWalk π (longRoad g n) (completionWorld π L .primary x)).1.1 gm)) ∧
+        w.finish = (copyWalk π (longRoad g n) (completionWorld π L .primary x)).val.1 gm)) ∧
     (∀ (m : ℤ) (w : AnyWalk), primaryBlockWalk π L φ m x = some w →
       ∀ d ∈ w.2.2.darts, (completionWorld π L .primary x).1 ⟨d.edge, d.edge_mem⟩ = x.1 ⟨d.edge,
       d.edge_mem⟩) ∧
@@ -124,11 +124,11 @@ theorem blockWalk_chain_main
               (∀ gm wm : ℤ, primaryNode π L ((a : ℝ) * rowSpacing g) (selectedEnd π L ((a : ℝ) *
               rowSpacing g) m x) x =
                   some (gm, wm) →
-                w.start = (copyWalk π (longRoad g n) (completionWorld π L .primary x)).1.1 gm) ∧
+                w.start = (copyWalk π (longRoad g n) (completionWorld π L .primary x)).val.1 gm) ∧
               (∀ gm wm : ℤ, primaryNode π L ((a : ℝ) * rowSpacing g) (selectedEnd π L ((a : ℝ) *
               rowSpacing g) (m + 1) x) x =
                   some (gm, wm) →
-                w.finish = (copyWalk π (longRoad g n) (completionWorld π L .primary x)).1.1 gm)) ∧
+                w.finish = (copyWalk π (longRoad g n) (completionWorld π L .primary x)).val.1 gm)) ∧
             (∀ (m : ℤ) (w : AnyWalk), primaryBlockWalk π L ((a : ℝ) * rowSpacing g) m x = some w →
               ∀ d ∈ w.2.2.darts, (completionWorld π L .primary x).1 ⟨d.edge, d.edge_mem⟩ = x.1
               ⟨d.edge, d.edge_mem⟩) ∧
@@ -189,7 +189,8 @@ theorem blockWalk_chain_main
         ‖g.frame ((1 / (n : ℝ)) • walkPoint (copyWalk π (wall g n φ j) (completionWorld π L κ x)) u
         -
           (1 / (n : ℝ)) • toPlane (wall g n φ j).shift -
-          (copyWalk π (wall g n φ j) (completionWorld π L κ x)).1.2 u • copyDirection g (wall g n φ
+          (copyWalk π (wall g n φ j) (completionWorld π L κ x)).val.2 u • copyDirection g
+              (wall g n φ
           j))‖ ≤
           (g.s : ℝ) / 1000 :=
       ae_all_iff.2 fun j =>
@@ -208,11 +209,11 @@ theorem blockWalk_chain_main
     ae_all_iff.2 fun m => ae_all_iff.2 fun c => htr (.offer m c)
   have hagree : ∀ᵐ x ∂(worldLaw P π.U BlockLabel), ∀ (m : ℤ) (c : Fin 4),
       ∀ e ∈ ({(pairEnds L m c).1, (pairEnds L m c).2} : Set ℤ), ∀ u : ℝ,
-        (e : ℝ) - 2 ≤ (copyWalk π (longRoad g n) (completionWorld π L .primary x)).1.2 u →
-        (copyWalk π (longRoad g n) (completionWorld π L .primary x)).1.2 u ≤ (e : ℝ) + 2 →
-        (copyWalk π (longRoad g n) (completionWorld π L (.offer m c) x)).1.2
+        (e : ℝ) - 2 ≤ (copyWalk π (longRoad g n) (completionWorld π L .primary x)).val.2 u →
+        (copyWalk π (longRoad g n) (completionWorld π L .primary x)).val.2 u ≤ (e : ℝ) + 2 →
+        (copyWalk π (longRoad g n) (completionWorld π L (.offer m c) x)).val.2
             (u + longShift π L (.offer m c) e x) =
-          (copyWalk π (longRoad g n) (completionWorld π L .primary x)).1.2 u ∧
+          (copyWalk π (longRoad g n) (completionWorld π L .primary x)).val.2 u ∧
         walkPoint (copyWalk π (longRoad g n) (completionWorld π L (.offer m c) x))
             (u + longShift π L (.offer m c) e x) =
           walkPoint (copyWalk π (longRoad g n) (completionWorld π L .primary x)) u := by

@@ -55,8 +55,8 @@ theorem region_extend {E : CycEntry I d} (h : E.len ≠ ⊤) (s : ℝ≥0) (v : 
     CycEntry.region β ((E.data, E.2.extend (E.time + s) v) : CycEntry I d) =
       E.region β ∪ E.frontReg β s := by
   have hl := len_eq_time h
-  have hl' : (E.2.1).len = (E.time : ℝ≥0∞) := hl
-  have hl2 : ((E.2.extend (E.time + s) v).1).len = ((E.time + s : ℝ≥0) : ℝ≥0∞) := rfl
+  have hl' : (E.2.val).len = (E.time : ℝ≥0∞) := hl
+  have hl2 : ((E.2.extend (E.time + s) v).val).len = ((E.time + s : ℝ≥0) : ℝ≥0∞) := rfl
   ext x
   constructor
   · rintro ⟨r, hr0, hrT, hx1, hx2, hx3⟩
@@ -69,20 +69,20 @@ theorem region_extend {E : CycEntry I d} (h : E.len ≠ ⊤) (s : ℝ≥0) (v : 
     · left
       refine ⟨r, hr0, ?_, hx1, hx2, ?_⟩
       · rw [hl]; exact_mod_cast hrt
-      · have := (E.2.1).left_extend_of_lt (E.time + s) v hr0 hrT'
-        have h2 : (E.2.extend (E.time + s) v).1.left r = E.path.left r := this
+      · have := (E.2.val).left_extend_of_lt (E.time + s) v hr0 hrT'
+        have h2 : (E.2.extend (E.time + s) v).val.left r = E.path.left r := this
         rw [h2] at hx3; exact hx3
     · right
       push Not at hrt
       refine ⟨r - E.time, tsub_pos_of_lt hrt, ?_, hx1, ?_, ?_⟩
       · exact tsub_le_iff_left.2 hrT'
       · rw [hx2, add_tsub_cancel_of_le hrt.le]; rfl
-      · have hleft : (E.2.extend (E.time + s) v).1.left r = E.pos := by
-          refine (E.2.extend (E.time + s) v).1.left_eq_of_eventually hr0 ?_
+      · have hleft : (E.2.extend (E.time + s) v).val.left r = E.pos := by
+          refine (E.2.extend (E.time + s) v).val.left_eq_of_eventually hr0 ?_
           filter_upwards [Ioo_mem_nhdsLT hrt] with u hu
           have hu1 : E.time < u := hu.1
-          change (E.2.1.extend (E.time + s) v).fn u = E.pos
-          rw [(E.2.1).extend_fn_of_lt _ v (lt_of_lt_of_le hu.2 hrT')]
+          change (E.2.val.extend (E.time + s) v).fn u = E.pos
+          rw [(E.2.val).extend_fn_of_lt _ v (lt_of_lt_of_le hu.2 hrT')]
           exact path_fn_eq_pos h hu1.le
         rw [hleft] at hx3; exact hx3
   · simp only [CycEntry.region, Set.mem_ofPred_eq, CycEntry.data, CycEntry.len, CycEntry.path]
@@ -91,19 +91,19 @@ theorem region_extend {E : CycEntry I d} (h : E.len ≠ ⊤) (s : ℝ≥0) (v : 
         rw [hl'] at hrl; exact_mod_cast hrl
       refine ⟨r, hr0, ?_, hx1, hx2, ?_⟩
       · rw [hl2]; exact_mod_cast hrt.trans le_self_add
-      · have h2 : (E.2.extend (E.time + s) v).1.left r = E.path.left r :=
-          (E.2.1).left_extend_of_lt (E.time + s) v hr0 (hrt.trans le_self_add)
+      · have h2 : (E.2.extend (E.time + s) v).val.left r = E.path.left r :=
+          (E.2.val).left_extend_of_lt (E.time + s) v hr0 (hrt.trans le_self_add)
         rw [h2]; exact hx3
     · have hr0 : 0 < E.time + t := lt_of_lt_of_le ht0 le_add_self
       have hrt : E.time < E.time + t := lt_add_of_pos_right _ ht0
       refine ⟨E.time + t, hr0, ?_, hx1, hx2, ?_⟩
       · rw [hl2]; exact_mod_cast add_le_add le_rfl hts
-      · have hleft : (E.2.extend (E.time + s) v).1.left (E.time + t) = E.pos := by
-          refine (E.2.extend (E.time + s) v).1.left_eq_of_eventually hr0 ?_
+      · have hleft : (E.2.extend (E.time + s) v).val.left (E.time + t) = E.pos := by
+          refine (E.2.extend (E.time + s) v).val.left_eq_of_eventually hr0 ?_
           filter_upwards [Ioo_mem_nhdsLT hrt] with u hu
           have hu1 : E.time < u := hu.1
-          change (E.2.1.extend (E.time + s) v).fn u = E.pos
-          rw [(E.2.1).extend_fn_of_lt _ v (lt_of_lt_of_le hu.2 (add_le_add le_rfl hts))]
+          change (E.2.val.extend (E.time + s) v).fn u = E.pos
+          rw [(E.2.val).extend_fn_of_lt _ v (lt_of_lt_of_le hu.2 (add_le_add le_rfl hts))]
           exact path_fn_eq_pos h hu1.le
         rw [hleft]; exact hx3
 
@@ -120,7 +120,7 @@ theorem isEntry_inl {n : ℕ} {f : Fin n → CycEntry I d} {e : CycEntry I d} :
     split_ifs at hk with h
     · exact ⟨⟨k, h⟩, Option.some.inj hk⟩
   · rintro ⟨i, rfl⟩
-    exact ⟨i.val, by simp [nth, i.2]⟩
+    exact ⟨i.val, by simp [nth, i.isLt]⟩
 
 omit [Fact (0 < β)] in
 omit [MeasurableSpace I] in
@@ -198,7 +198,7 @@ theorem cur_inl (n : ℕ) (f : Fin (n + 1) → CycEntry I d) (b : Bool) :
 omit [MeasurableSpace I] in
 theorem newEntry_len_ne_top (δ : CycData I d) : (CycData.newEntry δ).len ≠ ⊤ := by
   have : (CycData.newEntry δ).len = 0 := by
-    change (CPath.cut (CycPath.const δ.start).1 0).len = 0
+    change (CPath.cut (CycPath.const δ.start).val 0).len = 0
     exact CPath.cut_len _ _
   rw [this]; simp
 
@@ -206,7 +206,7 @@ omit [MeasurableSpace I] [Fact (0 < β)] in
 theorem newEntry_region (δ : CycData I d) :
     (CycData.newEntry δ).region β = ∅ := by
   have : (CycData.newEntry δ).len = 0 := by
-    change (CPath.cut (CycPath.const δ.start).1 0).len = 0
+    change (CPath.cut (CycPath.const δ.start).val 0).len = 0
     exact CPath.cut_len _ _
   ext x
   simp only [CycEntry.region, Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false]
@@ -278,7 +278,7 @@ theorem newRec_wf {st : State I d} (hW : WF st) (o : Outcome (CycS I d β)) :
     RecWF (newRec P sc st o) := by
   unfold CycScheme.newRec
   refine RecWF.setLast hW ?_
-  change (((cur P st).2.extend ((cur P st).time + sStar P sc st o) (newV P sc st o)).1).len ≠ ⊤
+  change (((cur P st).2.extend ((cur P st).time + sStar P sc st o) (newV P sc st o)).val).len ≠ ⊤
   exact ENNReal.coe_ne_top
 
 /-- The region of the updated record: old region plus the front region of the current step. -/

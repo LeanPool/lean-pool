@@ -112,7 +112,7 @@ private theorem TData.conjugation (d : TData P Ω p hp hpn ν Λ hν hνΛ) :
   obtain ⟨-, _, -, -, -, -, -, t, -, -, ht, _, -, -, -, -, ⟨hu, hT⟩, hm, -, hs⟩ :=
     lem_trunc P Ω d.hΩb d.hΩc d.hΩL p hp hpn ν Λ hν hνΛ d.a d.ha d.hgrowth d.ha0
       d.u d.hu d.M₀ d.hT d.m d.hm
-  have he := unique_middle t d.mstar _ (d.hutm.comp measurable_subtype_coe)
+  have he := unique_middle t d.mstar _ (d.hutm.comp measurable_subtypeVal)
     (fun k hk => ((ht d.ut d.hutm d.hut).1 k hk).symm.trans (d.hmstar k hk))
   subst t
   obtain ⟨hut, hstar⟩ := hs d.ut d.hutm d.hut
@@ -193,7 +193,7 @@ private theorem TData.source_data (d : TData P Ω p hp hpn ν Λ hν hνΛ) (k :
     lem_trunc P Ω d.hΩb d.hΩc d.hΩL p hp hpn ν Λ hν hνΛ d.a d.ha d.hgrowth d.ha0
       d.u d.hu d.M₀ d.hT d.m d.hm
   obtain ⟨he, h⟩ := hts d.ut d.hutm d.hut
-  have heq := unique_middle t d.mstar _ (d.hutm.comp measurable_subtype_coe)
+  have heq := unique_middle t d.mstar _ (d.hutm.comp measurable_subtypeVal)
     (fun j hj => (he j hj).symm.trans (d.hmstar j hj))
   subst t
   exact ⟨ht, fun E hE hp => ((h k hk).2.1 E hE hp).1,
@@ -225,7 +225,7 @@ private theorem smooth_int {S : Set (Fin n → ℝ)} (μ : Measure ↥S) [IsFini
     {φ : (Fin n → ℝ) → ℝ} (hφ : ContDiff ℝ ∞ φ) (hc : HasCompactSupport φ) :
     Integrable (fun x : ↥S => φ (x : Fin n → ℝ)) μ := by
   obtain ⟨M, hM⟩ := hφ.continuous.bounded_above_of_compact_support hc
-  exact Integrable.of_bound (hφ.continuous.comp continuous_subtype_val).aestronglyMeasurable M
+  exact Integrable.of_bound (hφ.continuous.comp continuous_subtypeVal).aestronglyMeasurable M
     (.of_forall fun x => hM x)
 
 private theorem restricted_integral {S : Set (Fin n → ℝ)} (s : SignedMeasure ↥S)
@@ -251,7 +251,7 @@ private theorem TData.sources (d : TData P Ω p hp hpn ν Λ hν hνΛ) {ℓ : �
     d.mstar d.hmstar ℓ hℓ
   obtain ⟨⟨Y, hy⟩, hY⟩ := h k hk
   let A := {x : ↥(P.carrier Ω) | (ℓ : ℝ) < d.ut (x : Fin n → ℝ) ∧ d.ut (x : Fin n → ℝ) < k}
-  have hm := d.hutm.comp (measurable_subtype_coe (p := fun x => x ∈ P.carrier Ω))
+  have hm := d.hutm.comp (measurable_subtypeVal (p := fun x => x ∈ P.carrier Ω))
   have hA : MeasurableSet A :=
     (measurableSet_lt measurable_const hm).inter (measurableSet_lt hm measurable_const)
   obtain ⟨ht, hb, he⟩ := d.source_data k (lt_of_le_of_lt (by positivity) hk)
@@ -367,7 +367,7 @@ private theorem comap_test {B : Set (Fin n → ℝ)} (hB : MeasurableSet B)
 private theorem comap_ball {B D : Set (Fin n → ℝ)} (hB : MeasurableSet B)
     (μ : Measure (Fin n → ℝ)) (hd : D ⊆ B) :
     (μ.comap (Subtype.val : ↥B → (Fin n → ℝ))).real {x | (x : Fin n → ℝ) ∈ D} = μ.real D := by
-  rw [measureReal_def, (MeasurableEmbedding.subtype_coe hB).comap_apply]
+  rw [measureReal_def, (MeasurableEmbedding.subtypeVal hB).comap_apply]
   have he : Subtype.val '' {x : ↥B | (x : Fin n → ℝ) ∈ D} = D :=
     Set.Subset.antisymm (by rintro _ ⟨x, hx, rfl⟩; exact hx) fun x hx => ⟨⟨x, hd hx⟩, hx, rfl⟩
   rw [he]
@@ -488,14 +488,14 @@ private theorem exists_ball_bound (p : ℝ) [Fact (1 ≤ p)] (hp : 2 < p) (hpn :
   have hpol (μ : Measure (Fin n → ℝ)) (hμ : diffuse p μ) (E : Set ↥B)
       (hE : MeasurableSet E) (he : IsPolar p (Subtype.val '' E)) :
       μ.comap (Subtype.val : ↥B → (Fin n → ℝ)) E = 0 := by
-    erw [(MeasurableEmbedding.subtype_coe hm).comap_apply]
-    exact hμ _ ((MeasurableEmbedding.subtype_coe hm).measurableSet_image' hE) he
+    erw [(MeasurableEmbedding.subtypeVal hm).comap_apply]
+    exact hμ _ ((MeasurableEmbedding.subtypeVal hm).measurableSet_image' hE) he
   have H := h x r hr d.b (centered_restrict hB d.field) Z (hz'.mono fun _ hy => hy.1) d.F hF
     (d.pos.comap Subtype.val) (d.neg.comap Subtype.val) inferInstance inferInstance
     (local_eqn d hB hf Z hg) (hpol _ d.posdiff) (hpol _ d.negdiff)
     (zero_volume hr hu (hz'.mono fun _ hy => hy.2) _ hd)
   erw [comap_ball hm _ hu, measureReal_def (μ := d.neg.comap _),
-    (MeasurableEmbedding.subtype_coe hm).comap_apply, Set.image_univ, Subtype.range_val] at H
+    (MeasurableEmbedding.subtypeVal hm).comap_apply, Set.image_univ, Subtype.range_val] at H
   have hq : 0 < conjExponent n p hp hpn := by
     unfold conjExponent
     exact div_pos (by linarith) (by linarith)
@@ -544,8 +544,8 @@ private theorem extended_jet (hP : P = Problem.dirichlet ∨ Q = Ω)
 private theorem map_diffuse {S : Set (Fin n → ℝ)} (_hS : MeasurableSet S)
     {μ : Measure ↥S} (h : NoCharge p μ) : diffuse p (μ.map Subtype.val) := by
   intro E hE he
-  rw [Measure.map_apply measurable_subtype_coe hE]
-  apply h _ (hE.preimage measurable_subtype_coe)
+  rw [Measure.map_apply measurable_subtypeVal hE]
+  apply h _ (hE.preimage measurable_subtypeVal)
   exact isPolar_mono (Set.image_preimage_subset _ _) he
 
 private theorem map_le {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y]
@@ -596,7 +596,7 @@ private theorem TData.ball_input (d : TData P Ω p hp hpn ν Λ hν hνΛ)
   have := z.negfin
   refine ⟨⟨_, G, F, b', z.pos.map Subtype.val, z.neg.map Subtype.val, inferInstance, inferInstance,
     map_diffuse (carrier_meas P Ω) z.posdiff, map_diffuse (carrier_meas P Ω) z.negdiff,
-    map_le z.source measurable_subtype_coe, map_le z.sink measurable_subtype_coe,
+    map_le z.source measurable_subtypeVal, map_le z.sink measurable_subtypeVal,
     extended_jet hP z.Y, ?_, centered_restrict (Set.subset_univ _)
       (extended_field Ω p hp hpn v L b hb), ?_, ?_, ?_⟩⟩
   · filter_upwards [ae_restrict_of_ae ((ae_restrict_iff' ho).mp z.value)] with x hx
@@ -631,8 +631,8 @@ private theorem TData.ball_input (d : TData P Ω p hp hpn ν Λ hν hνΛ)
     refine ⟨((integrable_indicator_iff ho).mpr hi).integrableOn.congr (ae_restrict_of_ae hfg.symm),
       (integral_congr_ae (ae_restrict_of_ae hfg)).trans ?_⟩
     rw [setIntegral_indicator ho, Set.inter_eq_self_of_subset_right hΩQ,
-      integral_map measurable_subtype_coe.aemeasurable hφ.continuous.aestronglyMeasurable,
-      integral_map measurable_subtype_coe.aemeasurable hφ.continuous.aestronglyMeasurable]
+      integral_map measurable_subtypeVal.aemeasurable hφ.continuous.aestronglyMeasurable,
+      integral_map measurable_subtypeVal.aemeasurable hφ.continuous.aestronglyMeasurable]
     exact hI
 
 private def Estimate (Q : TopologicalSpace.Opens (Fin n → ℝ)) (p : ℝ)
@@ -679,10 +679,10 @@ private theorem open_map_mass {S T : Set (Fin n → ℝ)} (hT : IsClosed T) (i :
     (U : Set (Fin n → ℝ)) (hU : IsOpen U) :
     (B : Measure ↥T).map Subtype.val U ≤
       atTop.liminf (fun j => (b j : Measure ↥S).map Subtype.val U) := by
-  have H := open_mass hT hb (hU.preimage continuous_subtype_val)
+  have H := open_mass hT hb (hU.preimage continuous_subtypeVal)
   simp only [FiniteMeasure.toMeasure_map, Measure.map_apply (measurable_inclusion i)
-    (hU.preimage continuous_subtype_val).measurableSet] at H
-  simp only [Measure.map_apply measurable_subtype_coe hU.measurableSet]
+    (hU.preimage continuous_subtypeVal).measurableSet] at H
+  simp only [Measure.map_apply measurable_subtypeVal hU.measurableSet]
   exact H
 
 private theorem flat_bound (p : ℝ) [Fact (1 ≤ p)] (hp : 2 < p) (hpn : p < n)
@@ -751,7 +751,7 @@ theorem dirichlet_ball_estimate {n : ℕ} (p : ℝ) [Fact (1 ≤ p)] (hp : 2 < p
         ∫ x in (Ω : Set (Fin n → ℝ)), dot (a x (WithLp.ofLp (w.grad x)))
             (fun i => fderiv ℝ φ x (Pi.single i 1)) =
           ∫ᵛ x, φ (x : Fin n → ℝ) ∂<•(m k))
-    -- `ū̃`
+    -- `ū~`
     (ut : (Fin n → ℝ) → ℝ) (_hutm : Measurable ut)
     (_hut : ∀ (k : ℝ) (hk : 0 < k) (w : SobolevSpace Ω p),
       w.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] (fun x => trunc k hk (u x)) →
@@ -795,7 +795,7 @@ theorem dirichlet_ball_estimate {n : ℕ} (p : ℝ) [Fact (1 ≤ p)] (hp : 2 < p
                 {x | (ℓ : ℝ) < ut (x : Fin n → ℝ) ∧ ut (x : Fin n → ℝ) < k})) +
               (∫ᵛ x, φ (x : Fin n → ℝ) ∂<•((m k).restrict {x | k ≤ ut (x : Fin n → ℝ)})) -
               ∫ x, φ (x : Fin n → ℝ) ∂ςp)
-    -- `ς_ℓ^-`: the measure of `lem_level` for `(a⁻, -ū)`, with `-m_k`, `-ū̃`, `-m_*`
+    -- `ς_ℓ^-`: the measure of `lem_level` for `(a⁻, -ū)`, with `-m_k`, `-ū~`, `-m_*`
     (ςm : Measure ↥(P.carrier Ω)) [IsFiniteMeasure ςm]
     (_hςm : ςm Set.univ ≤ ENNReal.ofReal M₀ ∧
       (∀ E : Set ↥(P.carrier Ω), MeasurableSet E → IsPolar p (Subtype.val '' E) → ςm E = 0) ∧

@@ -64,7 +64,7 @@ lemma set_range_closedIncl {X : TopCat.{u}} {s : Set X} (hs : IsClosed s) :
   ext x
   constructor
   · rintro ⟨y, rfl⟩
-    exact y.2
+    exact y.property
   · intro hx
     exact ⟨⟨x, hx⟩, rfl⟩
 

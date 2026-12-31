@@ -83,7 +83,7 @@ theorem regen_couple_ae (hN : IsPoissonPointProcess N (cycIntensity ℕ d β) Pr
     rw [← NNReal.coe_pos, regLast_coe]
     linarith
   · exact cycThit_eq_top heq
-  · exact cycThit_le_sigma hgk t.2 (by linarith)
+  · exact cycThit_le_sigma hgk t.val_nonneg (by linarith)
   · rw [hM]; exact regen_thit_eq_M hg t hÑ' hlf
 
 end ElboimSly.Cyclic

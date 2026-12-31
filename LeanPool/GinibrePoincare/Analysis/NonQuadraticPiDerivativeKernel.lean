@@ -53,7 +53,7 @@ open scoped ContDiff Topology
 namespace GinibrePoincare
 noncomputable section
 
-/-- The product `∏ j, φ j (x j)` with the `i`-th factor replaced by `∂̄ (φ i) (x i)`. -/
+/-- The product `∏ j, φ j (x j)` with the `i`-th factor replaced by `∂bar (φ i) (x i)`. -/
 def piSeparatedDbarKernel {d : ℕ} (φ : Fin d → PlanarComplexCompactTest) (i : Fin d)
     (x : Configuration d) : ℂ :=
   ∏ j, Function.update (fun k => (φ k : ℂ → ℂ)) i (planarDbar (φ i)) j (x j)

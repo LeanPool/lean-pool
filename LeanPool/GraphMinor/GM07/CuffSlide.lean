@@ -37,7 +37,7 @@ theorem exists_capped_strip_chart (hS : IsSurface S) {g : ℝ → S} {a b : ℝ}
     ∃ (T : Type) (_ : TopologicalSpace T) (j : S → T) (O : Set ℂ) (K : ℂ → T)
       (θ : unitInterval → ℝ),
       IsClosedSurface T ∧ IsClosedEmbedding j ∧ frontier (range j) = j '' bd S ∧
-      let par : unitInterval → ℝ := fun u => a + u.1 * (b - a)
+      let par : unitInterval → ℝ := fun u => a + u.val * (b - a)
       (∀ u, par u ∈ Icc a b) ∧ StrictMono par ∧ (∀ r ∈ Icc a b, ∃ u, par u = r) ∧
       StripChart O K ∧ Continuous θ ∧ StrictMono θ ∧
       ∀ u, (θ u : ℂ) ∈ O ∧ K (θ u) = j (g (par u)) := by
@@ -47,14 +47,14 @@ theorem exists_capped_strip_chart (hS : IsSurface S) {g : ℝ → S} {a b : ℝ}
   have ht2 : T2Space T := hT.2.1
   have hcT : CompactSpace T := hT.1
   have hab' : 0 < b - a := sub_pos.mpr hab
-  let par : unitInterval → ℝ := fun u => a + u.1 * (b - a)
+  let par : unitInterval → ℝ := fun u => a + u.val * (b - a)
   have hpar : ∀ u, par u ∈ Icc a b := fun u => by
-    have h0 := u.2.1
-    have h1 := u.2.2
+    have h0 := u.property.1
+    have h1 := u.property.2
     exact ⟨by simp only [par]; nlinarith, by simp only [par]; nlinarith⟩
   have hparc : Continuous par := by simp only [par]; fun_prop
   have hparm : StrictMono par := fun s t h => by
-    have h' : s.1 < t.1 := h
+    have h' : s.val < t.val := h
     simp only [par]
     nlinarith
   have hpars : ∀ r ∈ Icc a b, ∃ u, par u = r := fun r hr => by
@@ -85,7 +85,7 @@ theorem exists_bd_slide (hS : IsSurface S) {g : ℝ → S} {a x m b : ℝ} (hg :
     exists_capped_strip_chart hS hg hab hi
   have ht2 : T2Space T := hT.2.1
   have hcT : CompactSpace T := hT.1
-  let par : unitInterval → ℝ := fun u => a + u.1 * (b - a)
+  let par : unitInterval → ℝ := fun u => a + u.val * (b - a)
   let A : unitInterval → T := fun u => j (g (par u))
   change StrictMono par at hparm
   change ∀ r ∈ Icc a b, ∃ u, par u = r at hpars
@@ -119,8 +119,8 @@ theorem exists_bd_slide (hS : IsSurface S) {g : ℝ → S} {a x m b : ℝ} (hg :
   let Z₂ : Set T := j '' Z ∪ j '' (bd S \ g '' Ioo a b)
   have hZ₂ : IsClosed Z₂ := (hj.isClosedMap _ hZ).union (hj.isClosedMap _ hrest)
   have hparIoo : ∀ u : unitInterval, u ≠ 0 → u ≠ 1 → par u ∈ Ioo a b := fun u h0 h1 => by
-    have h2 : 0 < u.1 := unitInterval.pos_iff_ne_zero.mpr h0
-    have h3 : u.1 < 1 := unitInterval.lt_one_iff_ne_one.mpr h1
+    have h2 : 0 < u.val := unitInterval.pos_iff_ne_zero.mpr h0
+    have h3 : u.val < 1 := unitInterval.lt_one_iff_ne_one.mpr h1
     exact ⟨by simp only [par]; nlinarith, by simp only [par]; nlinarith⟩
   have hAZ : ∀ u : unitInterval, u ≠ 0 → u ≠ 1 → A u ∉ Z₂ := fun u h0 h1 => by
     rintro (⟨z, hz, e⟩ | ⟨z, hz, e⟩)
@@ -294,8 +294,8 @@ theorem exists_cuffParam (hS : IsSurface S) {y : S} (hy : y ∈ bd S) (q : Circl
   obtain ⟨φ⟩ := harc C hC
   have hyC : y ∈ C := mem_connectedComponentIn hy
   let p : Circle := φ.symm ⟨y, hyC⟩ * q⁻¹
-  let f : ℝ → S := fun t => (φ (p * Circle.exp t)).1
-  have hfc : Continuous f := continuous_subtype_val.comp (φ.continuous.comp
+  let f : ℝ → S := fun t => (φ (p * Circle.exp t)).val
+  have hfc : Continuous f := continuous_subtypeVal.comp (φ.continuous.comp
     (continuous_const.mul Circle.exp.continuous))
   have hCb : C ⊆ bd S := connectedComponentIn_subset _ _
   have hinj : InjOn f (Ioc (-Real.pi) Real.pi) := fun s hs t ht h => by
@@ -312,7 +312,7 @@ theorem exists_cuffParam (hS : IsSurface S) {y : S} (hy : y ∈ bd S) (q : Circl
     ext x
     constructor
     · rintro ⟨t, -, rfl⟩
-      exact (φ _).2
+      exact (φ _).property
     · intro hx
       obtain ⟨t, ht, h⟩ := Circle.surjOn_exp_neg_pi_pi (mem_univ (p⁻¹ * φ.symm ⟨x, hx⟩))
       refine ⟨t, ⟨ht.1.le, ht.2⟩, ?_⟩
@@ -527,7 +527,7 @@ private theorem marked_cuff_point_has_signed_parameter
       = f (↑p.1) u := by
   let pt := fun p : Y × Bool => if p.2 = true then f (↑p.1) (ε ↑p.1) else f (↑p.1) (-ε ↑p.1)
   rintro ⟨y, b⟩
-  have h0 : 0 < ε y := hε0 y y.2
+  have h0 : 0 < ε y := hε0 y y.property
   cases b
   · refine ⟨-ε y, ⟨?_, ?_⟩, neg_ne_zero.mpr h0.ne', (fun h => by cases h),
       fun _ => neg_lt_zero.mpr h0, rfl⟩
@@ -562,11 +562,11 @@ private theorem marked_cuff_points_are_distinct
   rw [e1, e2] at h
   by_cases hy : y = y'
   · subst hy
-    have huv := hinj y y.2 u hu v hv h
+    have huv := hinj y y.property u hu v hv h
     have hb : b = b' := by
       cases b <;> cases b' <;> simp_all <;> linarith
     rw [hb]
-  · exact (hdis y y.2 y' y'.2 (fun e => hy (Subtype.ext e)) u hu v hv h).elim
+  · exact (hdis y y.property y' y'.property (fun e => hy (Subtype.ext e)) u hu v hv h).elim
 
 /-- **Graph Minors VII, (3.4), claim (1) (page 220).** For a finite set `Y` in `bd(Σ)`, there is a
 set `X ⊆ bd(Σ)` with `|X| = 2|Y|` such that each
@@ -610,7 +610,7 @@ theorem exists_forest_matching (hS : IsSurface S) {Y : Set S} (hY : Y ⊆ bd S) 
     rintro _ ⟨p, rfl⟩
     obtain ⟨u, hu, -, -, -, e⟩ := hptI p
     rw [e]
-    exact honBd _ p.1.2 u hu
+    exact honBd _ p.1.property u hu
   have hXcard : X.ncard = 2 * Y.ncard := by
     have h1 : X.ncard = Nat.card (↥Y × Bool) := by
       rw [← Nat.card_coe_set_eq]
@@ -641,13 +641,13 @@ theorem exists_forest_matching (hS : IsSurface S) {Y : Set S} (hY : Y ⊆ bd S) 
   have hsgm : ∀ p, sg p * sg p = 1 := fun p => by
     rcases hsg p with h | h <;> rw [h] <;> norm_num
   have hmm : ∀ p : ↥Y × Bool, x p < m p ∧ m p < 0 := fun p => by
-    obtain ⟨a1, a2, a3, a4⟩ := hσ p.1 p.1.2
+    obtain ⟨a1, a2, a3, a4⟩ := hσ p.1 p.1.property
     simp only [m, x]
     split_ifs
     · exact ⟨by linarith, by linarith⟩
     · exact ⟨by linarith, by linarith⟩
   have hax : ∀ p, a p < x p := fun p => by
-    have := hε0 p.1 p.1.2
+    have := hε0 p.1 p.1.property
     simp only [a, x]
     linarith
   have hmb : ∀ p, m p < b p := fun p => by
@@ -672,27 +672,28 @@ theorem exists_forest_matching (hS : IsSurface S) {Y : Set S} (hY : Y ⊆ bd S) 
     have h12 := hu.2
     rcases hsg p with h | h <;> rw [h] at e <;> linarith
   have hZg : ∀ p, ∀ u ∈ Icc (a p) (b p), g p u ∉ H.U := fun p u hu h => by
-    have hb' := honBd _ p.1.2 _ (hpar p u hu)
+    have hb' := honBd _ p.1.property _ (hpar p u hu)
     have hV := hprop _ h hb'
     have hmemY : f p.1 (sg p * u) ∈ Y := hYm _ hV hb'
-    by_cases he : f p.1 (sg p * u) = p.1.1
-    · have h0 : f p.1 0 = p.1.1 := (hm _ p.1.2).zero
-      exact hparne p u hu (hinj _ p.1.2 _ (hpar p u hu) 0 (h0m _ p.1.2) (he.trans h0.symm))
-    · exact hdis _ hmemY _ p.1.2 he 0 (h0m _ hmemY) _ (hpar p u hu) ((hm _ hmemY).zero)
+    by_cases he : f p.1 (sg p * u) = p.1.val
+    · have h0 : f p.1 0 = p.1.val := (hm _ p.1.property).zero
+      exact hparne p u hu (hinj _ p.1.property _ (hpar p u hu) 0 (h0m _ p.1.property)
+          (he.trans h0.symm))
+    · exact hdis _ hmemY _ p.1.property he 0 (h0m _ hmemY) _ (hpar p u hu) ((hm _ hmemY).zero)
   have hxI : ∀ p, x p ∈ Icc (a p) (b p) := fun p => ⟨(hax p).le, by linarith [(hmm p).1, hmb p]⟩
   have hmI : ∀ p, m p ∈ Icc (a p) (b p) := fun p => ⟨by linarith [(hmm p).1, hax p], (hmb p).le⟩
   obtain ⟨α, hα1, hα2⟩ := exists_bd_slides hS (g := g) (a := a) (x := x) (m := m) (b := b) (fun p
-    => (hm _ p.1.2).cont.comp (by fun_prop))
+    => (hm _ p.1.property).cont.comp (by fun_prop))
     hax (fun p => (hmm p).1) hmb
     (fun p u hu v hv e => by
-      have h10 := hinj _ p.1.2 _ (hpar p u hu) _ (hpar p v hv) e
+      have h10 := hinj _ p.1.property _ (hpar p u hu) _ (hpar p v hv) e
       have h11 := congrArg (sg p * ·) h10
       simp only [← mul_assoc, hsgm, one_mul] at h11
       exact h11)
-    (fun p u hu => honBd _ p.1.2 _ (hpar p u hu))
+    (fun p u hu => honBd _ p.1.property _ (hpar p u hu))
     (fun p => by
-      have h0 : 0 < ε p.1 := hε0 p.1 p.1.2
-      have h1' := hε1 p.1 p.1.2
+      have h0 : 0 < ε p.1 := hε0 p.1 p.1.property
+      have h1' := hε1 p.1 p.1.property
       have h2' := hb0 p
       have h3' : a p = -(2 * ε p.1) := rfl
       have h4' := hmb p
@@ -705,7 +706,7 @@ theorem exists_forest_matching (hS : IsSurface S) {Y : Set S} (hY : Y ⊆ bd S) 
           · rintro ⟨u, hu, rfl⟩
             exact ⟨-u, ⟨by linarith [hu.2], by linarith [hu.1]⟩, by simp [g, h]⟩
         rw [heq]
-        exact (hm _ p.1.2).isClosed_rest' (by linarith) (by linarith) (by linarith [hax p,
+        exact (hm _ p.1.property).isClosed_rest' (by linarith) (by linarith) (by linarith [hax p,
           (hmm p).1])
       · have heq : g p '' Ioo (a p) (b p) = f p.1 '' Ioo (a p) (b p) := by
           ext z
@@ -715,20 +716,20 @@ theorem exists_forest_matching (hS : IsSurface S) {Y : Set S} (hY : Y ⊆ bd S) 
           · rintro ⟨u, hu, rfl⟩
             exact ⟨u, hu, by simp [g, h]⟩
         rw [heq]
-        exact (hm _ p.1.2).isClosed_rest' (by linarith) (by linarith) (by linarith [hax p,
+        exact (hm _ p.1.property).isClosed_rest' (by linarith) (by linarith) (by linarith [hax p,
           (hmm p).1]))
     H.isClosed_U hZg
     (fun p q hne => disjoint_left.mpr fun z hz hz' => by
       obtain ⟨u, hu, rfl⟩ := hz
       obtain ⟨v, hv, e⟩ := hz'
-      by_cases hy : p.1.1 = q.1.1
+      by_cases hy : p.1.val = q.1.val
       · have hpq : p.1 = q.1 := Subtype.ext hy
         have hbne : p.2 ≠ q.2 := fun e' => hne (Prod.ext hpq e')
         have h10 : f q.1 (sg q * v) = f p.1 (sg p * u) := e
         rw [← hpq] at h10
         have hvp := hpar q v hv
         rw [← hpq] at hvp
-        have h11 := hinj _ p.1.2 _ hvp _ (hpar p u hu) h10
+        have h11 := hinj _ p.1.property _ hvp _ (hpar p u hu) h10
         have hu0 := hb0 p
         have hv0 := hb0 q
         have hu1 := hu.2
@@ -744,7 +745,7 @@ theorem exists_forest_matching (hS : IsSurface S) {Y : Set S} (hY : Y ⊆ bd S) 
           norm_num at h11
           linarith
         · exact hbne (hp2.trans hq2.symm)
-      · exact hdis _ p.1.2 _ q.1.2 hy _ (hpar p u hu) _ (hpar q v hv) e.symm)
+      · exact hdis _ p.1.property _ q.1.property hy _ (hpar p u hu) _ (hpar q v hv) e.symm)
   have hFix : mapDrawingHomeo α H = H := mapDrawingHomeo_eq_self hα1
   have hXG : α '' G.V = X := by
     rw [hG2]
@@ -763,8 +764,8 @@ theorem exists_forest_matching (hS : IsSurface S) {Y : Set S} (hY : Y ⊆ bd S) 
       · exact ⟨(⟨y, hy⟩, false), by simpa [pt] using (hval₂ ⟨y, hy⟩).symm⟩
     · rintro ⟨⟨y, c'⟩, rfl⟩
       cases c'
-      · exact ⟨f y (-σ₂ y), mem_iUnion₂.mpr ⟨y, y.2, .inr rfl⟩, by simpa [pt] using hval₂ y⟩
-      · exact ⟨f y (σ₁ y), mem_iUnion₂.mpr ⟨y, y.2, .inl rfl⟩, by simpa [pt] using hval₁ y⟩
+      · exact ⟨f y (-σ₂ y), mem_iUnion₂.mpr ⟨y, y.property, .inr rfl⟩, by simpa [pt] using hval₂ y⟩
+      · exact ⟨f y (σ₁ y), mem_iUnion₂.mpr ⟨y, y.property, .inl rfl⟩, by simpa [pt] using hval₁ y⟩
   have hXm : IsXMatching (α '' G.V) (mapDrawingHomeo α G) := IsXMatching.map_homeo α ⟨hG1, rfl⟩
   rw [hXG] at hXm
   have hsur := MatchingStrictlySurroundsForest.map_homeo α (G' := mapDrawingHomeo α G) rfl hG3

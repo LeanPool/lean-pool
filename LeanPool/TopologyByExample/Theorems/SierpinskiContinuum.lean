@@ -78,7 +78,7 @@ theorem connectedComponentIn_diff_inter_closure_nonempty [T2Space X]
   rw [not_nonempty_iff_eq_empty] at hK
   have : CompactSpace (D \ U : Set X) := isCompact_iff_compactSpace.1 (hD.diff hU)
   set T : Set (D \ U : Set X) := (↑) ⁻¹' closure U
-  have hT : IsClosed T := isClosed_closure.preimage continuous_subtype_val
+  have hT : IsClosed T := isClosed_closure.preimage continuous_subtypeVal
   -- The component of `x` in `D \ U` is the intersection of the clopen sets containing it, so
   -- finitely many of them already miss the compact set `T`.
   let ι := {s : Set (D \ U : Set X) // IsClopen s ∧ ⟨x, hx⟩ ∈ s}
@@ -97,7 +97,7 @@ theorem connectedComponentIn_diff_inter_closure_nonempty [T2Space X]
   have hWT : ∀ z ∈ W, (z : X) ∉ closure U := fun z hzW hzT ↦ hu.notMem_of_mem_left hzT hzW
   obtain ⟨O, hO, hOW⟩ := isOpen_induced_iff.1 hW.isOpen
   have hWc : IsClosed (((↑) : (D \ U : Set X) → X) '' W) :=
-    (hW.isClosed.isCompact.image continuous_subtype_val).isClosed
+    (hW.isClosed.isCompact.image continuous_subtypeVal).isClosed
   -- The image of `W` is relatively clopen in `D`, so it is all of `D`; but `D` meets `U`.
   have hcov : D ⊆ O \ closure U ∪ (((↑) : (D \ U : Set X) → X) '' W)ᶜ := by
     intro z hzD

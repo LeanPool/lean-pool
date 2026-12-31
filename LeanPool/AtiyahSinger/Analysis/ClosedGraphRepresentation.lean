@@ -78,7 +78,7 @@ theorem LinearPMap.exists_graphIsometryRepresentation
   -- The induced graph topology uses the same two continuous ambient coordinates.
   apply continuous_induced_rng.mpr
   have hcoord : Continuous (fun p : G × S ↦ WithLp.ofLp p.2.val) :=
-    (WithLp.prod_continuous_ofLp 2 E F).comp (continuous_subtype_val.comp continuous_snd)
+    (WithLp.prod_continuous_ofLp 2 E F).comp (continuous_subtypeVal.comp continuous_snd)
   exact (WithLp.prod_continuous_toLp 2 E F).comp
     ((hρ.comp (continuous_fst.prodMk hcoord.fst)).prodMk
       (hτ.comp (continuous_fst.prodMk hcoord.snd)))

@@ -246,12 +246,12 @@ private lemma gram_eigen (g : GL2 𝕜) (h : (gram g).IsHermitian) :
       gram (k*g) = Matrix.diagonal (RCLike.ofReal ∘ h.eigenvalues) := by
   let u := h.eigenvectorUnitary
   let M : Matrix.GeneralLinearGroup (Fin 2) 𝕜 :=
-    ⟨star u.val, u.val, u.2.1, u.2.2⟩
+    ⟨star u.val, u.val, u.property.1, u.property.2⟩
   let k := GL2.ofGL M
   have km : mat k = star u.val := GL2.mat_ofGL M
   have hk : k ∈ orth 𝕜 := by
     rw [orth_iff, km, star_star]
-    exact u.2.1
+    exact u.property.1
   have eq : gram (k*g) = Matrix.diagonal (RCLike.ofReal ∘ h.eigenvalues) := by
     rw [gram_mul, km, star_star,
       ← h.conjStarAlgAut_star_eigenvectorUnitary, Unitary.conjStarAlgAut_star_apply]

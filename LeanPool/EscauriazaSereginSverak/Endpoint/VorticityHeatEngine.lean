@@ -154,6 +154,64 @@ private theorem vorticityHeatEngine_differenceGradientEstimate
     _ ≤ _ := hest
     _ = _ := by rw [hsplitR]
 
+/-- The squared difference of one spatial derivative is controlled by that of all of them. -/
+private theorem vorticityHeatEngine_single_derivative_le {u v : Vec3 × ℝ → ℝ}
+    (hu : ContDiff ℝ (⊤ : ℕ∞) u) (hv : ContDiff ℝ (⊤ : ℕ∞) v) {S : Set (Vec3 × ℝ)}
+    (hS : Bornology.IsBounded S) (j : Fin 3) :
+    ∫ z in S, (spatialPartial u j z - spatialPartial v j z) ^ 2 ≤
+      ∫ z in S, ∑ k : Fin 3, (spatialPartial u k z - spatialPartial v k z) ^ 2 := by
+  have hint : ∀ k : Fin 3, IntegrableOn
+      (fun z => (spatialPartial u k z - spatialPartial v k z) ^ 2) S := fun k =>
+    vorticity_integrableOn_of_continuous_bounded
+      (((CKN.spatialPartial_contDiff hu k).continuous.sub
+        (CKN.spatialPartial_contDiff hv k).continuous).pow 2) hS
+  apply integral_mono (hint j) (integrable_finsetSum _ fun k _ => hint k)
+  intro z
+  exact Finset.single_le_sum (f := fun k : Fin 3 => (spatialPartial u k z -
+    spatialPartial v k z) ^ 2) (fun k _ => sq_nonneg _) (Finset.mem_univ j)
+
+/-- The separate square integrals of the data over a subset are at most the joint integral
+over the larger set. -/
+private theorem vorticityHeatEngine_data_mono {w : Vec3 × ℝ → ℝ} {F : Fin 3 → Vec3 × ℝ → ℝ}
+    {S T : Set (Vec3 × ℝ)} (hST : S ⊆ T) (hw : IntegrableOn (fun y => w y ^ 2) T)
+    (hF : ∀ j, IntegrableOn (fun y => F j y ^ 2) T) :
+    (∫ z in S, w z ^ 2) + ∑ j : Fin 3, ∫ z in S, F j z ^ 2 ≤
+      ∫ y in T, (w y ^ 2 + ∑ j : Fin 3, F j y ^ 2) := by
+  have hintT : IntegrableOn (fun y => w y ^ 2 + ∑ j : Fin 3, F j y ^ 2) T :=
+    hw.add (integrable_finsetSum _ fun j _ => hF j)
+  calc
+    _ = ∫ y in S, (w y ^ 2 + ∑ j : Fin 3, F j y ^ 2) := by
+      rw [integral_add (hw.mono_set hST)
+        (integrable_finsetSum _ fun j _ => (hF j).mono_set hST),
+        integral_finsetSum _ fun j _ => (hF j).mono_set hST]
+    _ ≤ _ := setIntegral_mono_set hintT
+      (Eventually.of_forall fun y => add_nonneg (sq_nonneg _)
+        (Finset.sum_nonneg fun j _ => sq_nonneg _))
+      (Eventually.of_forall hST)
+
+/-- An energy estimate for smooth data, with both sides split into separate integrals. -/
+private theorem vorticityHeatEngine_split_energy {w : Vec3 × ℝ → ℝ} {F : Fin 3 → Vec3 × ℝ → ℝ}
+    (hw : ContDiff ℝ (⊤ : ℕ∞) w) (hF : ∀ j, ContDiff ℝ (⊤ : ℕ∞) (F j))
+    {S T : Set (Vec3 × ℝ)} (hS : Bornology.IsBounded S) (hT : Bornology.IsBounded T) {C₀ : ℝ}
+    (hest : ∫ z in S, ∑ j : Fin 3, spatialPartial w j z ^ 2 ≤
+      C₀ * ∫ z in T, (w z ^ 2 + ∑ j : Fin 3, F j z ^ 2)) :
+    ∑ j : Fin 3, ∫ z in S, spatialPartial w j z ^ 2 ≤
+      C₀ * ((∫ z in T, w z ^ 2) + ∑ j : Fin 3, ∫ z in T, F j z ^ 2) := by
+  have hint : ∀ k : Fin 3, IntegrableOn (fun z => spatialPartial w k z ^ 2) S :=
+    fun k => vorticity_integrableOn_of_continuous_bounded
+      ((CKN.spatialPartial_contDiff hw k).continuous.pow 2) hS
+  have hint1 : IntegrableOn (fun z => w z ^ 2) T :=
+    vorticity_integrableOn_of_continuous_bounded (hw.continuous.pow 2) hT
+  have hint2 : ∀ k : Fin 3, IntegrableOn (fun z => F k z ^ 2) T := fun k =>
+    vorticity_integrableOn_of_continuous_bounded ((hF k).continuous.pow 2) hT
+  calc
+    _ = ∫ z in S, ∑ j : Fin 3, spatialPartial w j z ^ 2 :=
+      (integral_finsetSum _ fun k _ => hint k).symm
+    _ ≤ _ := hest
+    _ = _ := by
+      rw [integral_add hint1 (integrable_finsetSum _ fun k _ => hint2 k),
+        integral_finsetSum _ fun k _ => hint2 k]
+
 private theorem vorticityHeatEngine_core {r R₁ R κ C₀ : ℝ} (hrR₁ : r < R₁)
     (hR₁R : R₁ < R) (hκ : 0 < κ) (hC₀ : 0 ≤ C₀)
     (hsmooth : ∀ (x₀ : Vec3) (a b : ℝ) (w : Vec3 × ℝ → ℝ) (F : Fin 3 → Vec3 × ℝ → ℝ),
@@ -306,16 +364,8 @@ private theorem vorticityHeatEngine_core {r R₁ R κ C₀ : ℝ} (hrR₁ : r < 
         spatialPartial (wn p.2) j z) ^ 2) atTop (𝓝 0) := by
       refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hrhs
         (fun p => integral_nonneg fun z => sq_nonneg _) (fun p => ?_)
-      refine le_trans ?_ (hdiff p.1 p.2)
-      have hint : ∀ k : Fin 3, IntegrableOn (fun z => (spatialPartial (wn p.1) k z -
-          spatialPartial (wn p.2) k z) ^ 2) W' := fun k =>
-        vorticity_integrableOn_of_continuous_bounded
-          (((CKN.spatialPartial_contDiff (hwn p.1) k).continuous.sub
-            (CKN.spatialPartial_contDiff (hwn p.2) k).continuous).pow 2) hW'b
-      apply integral_mono (hint j) (integrable_finsetSum _ fun k _ => hint k)
-      intro z
-      exact Finset.single_le_sum (f := fun k : Fin 3 => (spatialPartial (wn p.1) k z -
-        spatialPartial (wn p.2) k z) ^ 2) (fun k _ => sq_nonneg _) (Finset.mem_univ j)
+      exact (vorticityHeatEngine_single_derivative_le (hwn p.1) (hwn p.2) hW'b j).trans
+        (hdiff p.1 p.2)
     exact vorticity_tendsto_eLpNorm_of_integral_sq
       (fun p => (hdwnS p.1 j W' hW'b).sub (hdwnS p.2 j W' hW'b)) hsq
   have hlim : ∀ j : Fin 3, ∃ g : Vec3 × ℝ → ℝ, MemLp g 2 (volume.restrict W') ∧
@@ -340,20 +390,7 @@ private theorem vorticityHeatEngine_core {r R₁ R κ C₀ : ℝ} (hrR₁ : r < 
       have hest := (hsmooth x₀ (a + κ / 2) b (wn n) (Fn n) (by linarith only [hab])
         (by linarith only [hba, hκ]) (hwn n) (hFn n) (heqn n)).2
       rw [hκsplit] at hest
-      have hint : ∀ k : Fin 3, IntegrableOn (fun z => spatialPartial (wn n) k z ^ 2) W' :=
-        fun k => vorticity_integrableOn_of_continuous_bounded
-          ((CKN.spatialPartial_contDiff (hwn n) k).continuous.pow 2) hW'b
-      have hint1 : IntegrableOn (fun z => wn n z ^ 2) W₁ :=
-        vorticity_integrableOn_of_continuous_bounded ((hwn n).continuous.pow 2) hW₁b
-      have hint2 : ∀ k : Fin 3, IntegrableOn (fun z => Fn n k z ^ 2) W₁ := fun k =>
-        vorticity_integrableOn_of_continuous_bounded ((hFn n k).continuous.pow 2) hW₁b
-      calc
-        _ = ∫ z in W', ∑ j : Fin 3, spatialPartial (wn n) j z ^ 2 :=
-          (integral_finsetSum _ fun k _ => hint k).symm
-        _ ≤ _ := hest
-        _ = _ := by
-          rw [integral_add hint1 (integrable_finsetSum _ fun k _ => hint2 k),
-            integral_finsetSum _ fun k _ => hint2 k]
+      exact vorticityHeatEngine_split_energy (hwn n) (hFn n) hW'b hW₁b hest
     have hL : Tendsto (fun n => ∑ j : Fin 3, ∫ z in W', spatialPartial (wn n) j z ^ 2) atTop
         (𝓝 (∑ j : Fin 3, ∫ z in W', G j z ^ 2)) :=
       tendsto_finsetSum _ fun j _ =>
@@ -369,18 +406,8 @@ private theorem vorticityHeatEngine_core {r R₁ R κ C₀ : ℝ} (hrR₁ : r < 
           (fun n => hFnS n j W₁ hW₁b) (hFS j W₁ hW₁W) (hFconv j W₁ hW₁m hW₁W)
     have hlimle := le_of_tendsto_of_tendsto' hL hR happrox
     have hmono : (∫ z in W₁, w z ^ 2) + ∑ j : Fin 3, ∫ z in W₁, F j z ^ 2 ≤
-        ∫ y in W, (w y ^ 2 + ∑ j : Fin 3, F j y ^ 2) := by
-      have hintW : IntegrableOn (fun y => w y ^ 2 + ∑ j : Fin 3, F j y ^ 2) W :=
-        hw2W.add (integrable_finsetSum _ fun j _ => hF2W j)
-      calc
-        _ = ∫ y in W₁, (w y ^ 2 + ∑ j : Fin 3, F j y ^ 2) := by
-          rw [integral_add (hw2W.mono_set hW₁W)
-            (integrable_finsetSum _ fun j _ => (hF2W j).mono_set hW₁W),
-            integral_finsetSum _ fun j _ => (hF2W j).mono_set hW₁W]
-        _ ≤ _ := setIntegral_mono_set hintW
-          (Eventually.of_forall fun y => add_nonneg (sq_nonneg _)
-            (Finset.sum_nonneg fun j _ => sq_nonneg _))
-          (Eventually.of_forall hW₁W)
+        ∫ y in W, (w y ^ 2 + ∑ j : Fin 3, F j y ^ 2) :=
+      vorticityHeatEngine_data_mono hW₁W hw2W hF2W
     calc
       ∫ y in W', ∑ j : Fin 3, G j y ^ 2 = ∑ j : Fin 3, ∫ y in W', G j y ^ 2 :=
         integral_finsetSum _ fun j _ => hG2 j

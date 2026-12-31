@@ -139,7 +139,7 @@ theorem exists_injGlue {f : C1 D 𝒰} (hf : f ∈ Z1 D 𝒰) {g : C0 D 𝒱}
       (inf_le_left : 𝒰.U i ⊓ 𝒱.U k ≤ 𝒰.U i) (hWopen k) (𝒰.U i).isOpen hxk (e Φ)
     rw [hrestr k] at hord
     rw [← hord]
-    exact (RS.mem_linSysOn_iff_of_isOpen (hWopen k)).1 (injPatch D τ hτ f g i k).2 x hxk
+    exact (RS.mem_linSysOn_iff_of_isOpen (hWopen k)).1 (injPatch D τ hτ f g i k).property x hxk
   exact ⟨⟨e Φ, hmem⟩, fun k => Subtype.ext (hrestr k)⟩
 
 /-- The glued cochain `ψ` is a coboundary witness for `-f` (a sign artifact of `injPatch`'s
@@ -218,7 +218,7 @@ theorem resH1_injective : Function.Injective (resH1 D τ hτ) := by
   have hgeq : resC1 D τ hτ (f : C1 D 𝒰) = d0 D 𝒱 g := by
     rw [← resZ1_apply_coe]
     exact hg.symm
-  have hf : (f : C1 D 𝒰) ∈ Z1 D 𝒰 := f.2
+  have hf : (f : C1 D 𝒰) ∈ Z1 D 𝒰 := f.property
   choose ψ hψ using fun i => exists_injGlue D τ hτ hf hgeq i
   have hd0 : d0 D 𝒰 ψ = -(f : C1 D 𝒰) := d0_injGlue_eq_neg D τ hτ hf hgeq ψ hψ
   have hmemB1 : (f : C1 D 𝒰) ∈ B1 D 𝒰 := ⟨-ψ, by rw [map_neg, hd0, neg_neg]⟩

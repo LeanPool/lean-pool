@@ -111,7 +111,7 @@ theorem rootExteriorEulerCharacteristic_eq_rootFamilyEulerCharacteristic
   by_cases hP : P S
   · simp only [Int.reduceNeg, hP, ↓reduceIte, F]
   · simp only [Int.reduceNeg, hP, ↓reduceIte, mul_zero, signedJointHarmonicWeightDimension,
-      ↓reduceDIte, P, F]
+      ↓reduceDIte, P]
 
 end
 
@@ -395,7 +395,7 @@ theorem rootAdmissibleInsert_eq_iff_erase {r k : ℕ}
         polarization r n (positiveRootFirst α) (positiveRootSecond α)
           (q.val : PolynomialSpace r n) := by
   unfold weightedExteriorRootEdgeAdjointAt
-  rw [LinearMap.comp_apply, LinearEquiv.coe_coe,
+  rw [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     jointHarmonicWeightCast_coe, weightedExteriorRootEdgeAdjoint_coe]
 
 /-- The adjoint insertion-edge operator viewed from the wedge with one root erased back to the
@@ -1156,7 +1156,7 @@ theorem coeff_ambientBinomialPolynomial_of_le {r n B : ℕ}
   · intro e _ he
     rw [MvPolynomial.coeff_monomial, ite_eq_right]
     intro h
-    exact he (boundedExponent_injective (h.trans hd.symm))
+    exact he (boundedExponent_injective (h.symm.trans hd.symm))
   · simp only [Finset.mem_univ, not_true_eq_false, MvPolynomial.coeff_monomial, ite_eq_right_iff,
       IsEmpty.forall_iff]
 
@@ -1169,7 +1169,7 @@ def gramPairExponent {r : ℕ}
     (z : UpperGramPair r) (i : Fin (r + 1)) :
     gramPairExponent z i = gramPairRowDegree z i := by
   classical
-  simp only [gramPairExponent, Finsupp.coe_add, Pi.add_apply, Finsupp.single_apply, eq_comm,
+  simp only [gramPairExponent, FunLike.coe_add, Pi.add_apply, Finsupp.single_apply, eq_comm,
     gramPairRowDegree]
 
 /-- The sum of the row-degree exponent vectors of a finite family of Gram pairs. -/
@@ -1180,7 +1180,7 @@ def gramFamilyExponent {r : ℕ}
 @[simp] theorem gramFamilyExponent_apply {r : ℕ}
     (s : Finset (UpperGramPair r)) (i : Fin (r + 1)) :
     gramFamilyExponent s i = gramFamilyRowDegree s i := by
-  simp only [gramFamilyExponent, Finsupp.coe_finsetSum, Finset.sum_apply, gramPairExponent_apply,
+  simp only [gramFamilyExponent, FunLike.coe_sum, Finset.sum_apply, gramPairExponent_apply,
     gramFamilyRowDegree]
 
 /-- The product of `1 - Xᵢ * Xⱼ` over the upper Gram pairs. -/
@@ -1503,11 +1503,11 @@ theorem coeff_ambientBinomialPolynomial_mul_axisDifferenceProduct
   · apply Finset.prod_congr rfl
     intro i hi
     have hnot : i ∉ t := (Finset.mem_sdiff.mp hi).2
-    simp only [Finsupp.coe_add, Pi.add_apply, Finsupp.indicator_apply, hi, ↓reduceDIte, hnot,
+    simp only [FunLike.coe_add, Pi.add_apply, Finsupp.indicator_apply, hi, ↓reduceDIte, hnot,
       add_zero]
   · apply Finset.prod_congr rfl
     intro i hi
-    simp only [Finsupp.coe_add, Pi.add_apply, Finsupp.indicator_apply, Finset.mem_sdiff,
+    simp only [FunLike.coe_add, Pi.add_apply, Finsupp.indicator_apply, Finset.mem_sdiff,
       Finset.mem_univ, hi, not_true_eq_false, and_false, ↓reduceDIte, zero_add]
 
 theorem coeff_ambientBinomialPolynomial_mul_det_separable
@@ -4042,7 +4042,7 @@ def rootSwapLowerStructureEdge {r k : ℕ}
       polarization r n (positiveRootFirst γ) (positiveRootSecond γ)
     (p.val : PolynomialSpace r n) := by
   unfold rootSwapUpperStructureEdge
-  rw [LinearMap.comp_apply, LinearEquiv.coe_coe,
+  rw [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     jointHarmonicWeightCast_coe, activePositiveRootRaise_coe]
 
 @[simp] theorem rootSwapLowerStructureEdge_coe {r n k : ℕ}
@@ -4062,7 +4062,7 @@ def rootSwapLowerStructureEdge {r k : ℕ}
       polarization r n (positiveRootSecond γ) (positiveRootFirst γ)
     (p.val : PolynomialSpace r n) := by
   unfold rootSwapLowerStructureEdge
-  rw [LinearMap.comp_apply, LinearEquiv.coe_coe,
+  rw [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     jointHarmonicWeightCast_coe, weightedPositiveRootOperator_coe]
   rfl
 

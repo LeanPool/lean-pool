@@ -28,7 +28,7 @@ open NumberField MeasureTheory Measure Metric mixedEmbedding Set ENNReal Module 
 
 /-- The subgroup of principal ideles: the image of K^× in the idele group. -/
 def principalIdeles K [Field K] [NumberField K] :=
-  ((map (mixedEmbedding K).1).prod principalIdele).range
+  ((map (mixedEmbedding K).toMonoidHom).prod principalIdele).range
 
 variable {K} [Field K] [NumberField K] (r : ℝ) (d : (𝔸f K)ˣ) (a : (mixedSpace K)ˣ × (𝔸f K)ˣ)
 
@@ -40,7 +40,7 @@ def ideleModule :=
 /-- The function on adeles x = (x_∞, x_f) equal to the tent max(r − dist(x_∞, 1), 0) if x_f lies
 in 1 + d⁻¹Ô, and 0 otherwise. -/
 @[simp] def adelicTent (x : mixedSpace K × _) :=
-  ite (d.1 * (x.2 - 1) ∈ Ô K) (max (r - dist x.1 1) 0) 0
+  ite (d.val * (x.2 - 1) ∈ Ô K) (max (r - dist x.1 1) 0) 0
 
 deriving instance PolishSpace for mixedSpace K
 
@@ -48,7 +48,7 @@ deriving instance PolishSpace for mixedSpace K
   mul_pos (a.1.map (norm ℝ)).norm_pos ideleAbs_pos
 
 @[fun_prop] lemma continuous_ideleModule : Continuous (@ideleModule K _ _) :=
-  (continuous_det.comp ((mul ℝ (mixedSpace K)).2.comp continuous_val)).abs.fst'.mul
+  (continuous_det.comp ((mul ℝ (mixedSpace K)).cont.comp continuous_val)).abs.fst'.mul
   (continuous_ideleAbs.comp (units_map _ (prodMk_right _))).snd'
 
 @[fun_prop] lemma continuous_adelicTent : Continuous (adelicTent r d) := (IsClopen.preimage
@@ -63,7 +63,7 @@ lemma measurePreserving_idele_mul :
     ℝ)).ne_zero⟩ ⟨by fun_prop, map_smul_eq_inv_distribHaarChar_smul (ν := @volume (𝔸f K) _) a.2⟩
 
 @[simp] lemma ideleModule_principal_eq_one : ∀ γ : principalIdeles K,
-  ideleModule γ.1 = 1 := by simp [principalIdeles, ideleModule, field]; simp [← map_mul,
+  ideleModule γ.val = 1 := by simp [principalIdeles, ideleModule, field]; simp [← map_mul,
   norm_eq_matrix_det (latticeBasis K), Matrix.det_apply', norm_eq_matrix_det (integralBasis K),
   leftMulMatrix_eq_repr_mul, latticeBasis_repr_apply]
 
@@ -265,7 +265,7 @@ lemma exists_abs_sub_thetaSum_le (h : 0 < r) (hr :
   let j : K →+ mixedSpace K × 𝔸f K := ((mixedEmbedding K).prod (algebraMap K (𝔸f K))).toAddMonoidHom
   have : IsAddHaarMeasure (volume : Measure (mixedSpace K × 𝔸f K)) := prod.instIsAddHaarMeasure ..
   obtain ⟨R, hR, domain⟩ := exists_hasFundDomain (mixedEmbedding K) ⟨1, .id _, by simp⟩
-  have discrete : DiscreteTopology j.range := domain.isCovolOneLattice.1
+  have discrete : DiscreteTopology j.range := domain.isCovolOneLattice.toDiscreteTopology
   obtain ⟨-, F, boundedF, measurableF, volumeF, uniqueF⟩ := domain
   have fundamental : IsAddFundamentalDomain j.range F :=
     .mk' measurableF.nullMeasurableSet fun x ↦

@@ -283,22 +283,22 @@ def eval : A →ₗ[k] (Fin A.deg → k) where
   map_add' a b := funext fun i => by simp
   map_smul' r a := funext fun i => by
     simp only [← IsScalarTower.algebraMap_smul (R := k) L.R r a, map_smul,
-      Finsupp.smul_apply, smul_eq_mul]
+      smul_apply, smul_eq_mul]
     simp
 theorem eval_poly_smul (f : k[X]) (a : A) :
     eval A hx (f • a) = f.eval x • eval A hx a := by
   rw [← IsScalarTower.algebraMap_smul (R := k[X]) L.R]
   funext i
   change point hx (A.basis.repr (_ • a) i) = _
-  rw [map_smul, Finsupp.smul_apply, smul_eq_mul, _root_.map_mul, point_poly]
+  rw [map_smul, smul_apply, smul_eq_mul, _root_.map_mul, point_poly]
   rfl
 
 theorem surj : Function.Surjective (eval A hx) := by
   intro v
   exact ⟨∑ i, algebraMap k L.R (v i) • A.basis i, funext fun j => by
     change point hx (A.basis.repr (∑ i, algebraMap k L.R (v i) • A.basis i) j) = _
-    simp only [map_sum, map_smul, Basis.repr_self, Finsupp.finsetSum_apply,
-      Finsupp.smul_apply, smul_eq_mul]
+    simp only [map_sum, map_smul, Basis.repr_self, sum_apply,
+      smul_apply, smul_eq_mul]
     simp [Finsupp.single_apply, apply_ite (point hx)]⟩
 
 theorem kernel {a : A} (h : eval A hx a = 0) :
@@ -429,8 +429,7 @@ theorem IsBC.isChange (h : IsBC σ f) : IsChange σ f := by
       induction y with
       | add => simp [mul_add, *]
       | tmul => simp [Algebra.smul_def, mul_mul_mul_comm]
-  let e : S ⊗[R] A ≃ₐ[S] B := AlgEquiv.ofLinearEquiv h.equiv
-    (show h.equiv (1 ⊗ₜ[R] 1) = 1 by simp) hm
+  let e : S ⊗[R] A ≃ₐ[S] B := AlgEquiv.ofLinearEquiv h.equiv hm
   exact .of_tensorEquiv e h.equiv_apply
 
 end OAI.NumberTheory.Transcendence
@@ -550,9 +549,9 @@ def frame {I : Type} (F : A.Frame I) : B.Frame I :=
         rw [← he, u.line.hom_poly, M.algebraMap_mem_Bdd, natDegree_map]
         exact fun h => hp fun hz => h (by simp [hz])
       | zero => simp
-      | add => simp only [map_add, Finsupp.add_apply]; exact Submodule.add_mem _ ‹_› ‹_›
+      | add => simp only [map_add, add_apply]; exact Submodule.add_mem _ ‹_› ‹_›
       | smul c x _ ih =>
-        rw [← IsScalarTower.algebraMap_smul M.R c x, map_smul, Finsupp.smul_apply,
+        rw [← IsScalarTower.algebraMap_smul M.R c x, map_smul, smul_apply,
           IsScalarTower.algebraMap_smul]
         exact Submodule.smul_mem _ _ ih)
 
@@ -596,7 +595,7 @@ theorem finrank_W :
 
 /-- The ring homomorphism `A.reg → B.reg` induced by base change. -/
 def regHom : A.reg →+* B.reg where
-  toFun a := ⟨u a,u.reg_iff.mpr a.2⟩
+  toFun a := ⟨u a,u.reg_iff.mpr a.property⟩
   map_zero' := Subtype.ext (map_zero u)
   map_one' := Subtype.ext (map_one u)
   map_add' _ _ := Subtype.ext (map_add u _ _)

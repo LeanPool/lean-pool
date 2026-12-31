@@ -46,7 +46,7 @@ private theorem exists_singularChain_directedUnion_stage
   obtain ⟨i, hi⟩ := hK.elim_directed_cover U hU (by rw [hcover]; exact Set.subset_univ K)
     hdir
   let f : C(K, U i) :=
-    ⟨fun x ↦ ⟨x.val, hi x.property⟩, continuous_subtype_val.subtype_mk _⟩
+    ⟨fun x ↦ ⟨x.val, hi x.property⟩, continuous_subtypeVal.subtype_mk _⟩
   have hmap : (singularChainsFunctor R).map (TopCat.ofHom f) ≫
       singularSubspaceChains R (U i) = singularSubspaceChains R K := by
     simp only [singularSubspaceChains, ← Functor.map_comp]
@@ -58,7 +58,7 @@ private theorem exists_singularChain_directedUnion_stage
 theorem singularHomologyMap_directedUnion_jointly_surjective
     (k : ℕ) (c : singularHomology R X k) :
     ∃ (i : ι) (d : singularHomology R (U i) k),
-      singularHomologyMap R ⟨Subtype.val, continuous_subtype_val⟩ k d = c := by
+      singularHomologyMap R ⟨Subtype.val, continuous_subtypeVal⟩ k d = c := by
   let C := singularChains R X
   obtain ⟨z, hz⟩ := (ModuleCat.epi_iff_surjective (C.homologyπ k)).mp inferInstance c
   obtain ⟨i, b, hb⟩ := exists_singularChain_directedUnion_stage R U hU hdir hcover k
@@ -69,7 +69,7 @@ theorem singularHomologyMap_directedUnion_jointly_surjective
   -- Injectivity on the original simplex generators detects that the lifted chain is a cycle.
   have hmono : Function.Injective (f.f j) := by
     let : IsSplitMono (f.f j) := isSplitMono_singularChainsMap_of_injective R
-      (⟨Subtype.val, continuous_subtype_val⟩ : C(U i, X)) Subtype.val_injective j
+      (⟨Subtype.val, continuous_subtypeVal⟩ : C(U i, X)) Subtype.val_injective j
     exact (ModuleCat.mono_iff_injective _).mp inferInstance
   have hcycle : D.d k j b = 0 := by
     apply hmono
@@ -92,11 +92,11 @@ theorem singularHomologyMap_directedUnion_jointly_surjective
 /-- A stage class which vanishes in the union already vanishes in a later stage. -/
 theorem singularHomologyMap_directedUnion_eventually_eq_zero
     (i : ι) (k : ℕ) (c : singularHomology R (U i) k)
-    (hc : singularHomologyMap R (⟨Subtype.val, continuous_subtype_val⟩ : C(U i, X))
+    (hc : singularHomologyMap R (⟨Subtype.val, continuous_subtypeVal⟩ : C(U i, X))
       k c = 0) :
     ∃ (j : ι) (hij : U i ⊆ U j),
       singularHomologyMap R
-        (⟨fun x ↦ ⟨x.val, hij x.property⟩, continuous_subtype_val.subtype_mk _⟩ :
+        (⟨fun x ↦ ⟨x.val, hij x.property⟩, continuous_subtypeVal.subtype_mk _⟩ :
           C(U i, U j)) k c = 0 := by
   let C := singularChains R X
   let D := singularChains R (U i)
@@ -106,7 +106,7 @@ theorem singularHomologyMap_directedUnion_eventually_eq_zero
   have hw : C.homologyπ k w = 0 := by
     have h := congrArg (fun g ↦ g z) (HomologicalComplex.homologyπ_naturality f k)
     exact h.symm.trans ((congrArg (fun a ↦ singularHomologyMap R
-      ⟨Subtype.val, continuous_subtype_val⟩ k a) hz).trans hc)
+      ⟨Subtype.val, continuous_subtypeVal⟩ k a) hz).trans hc)
   -- A zero homology class has an actual finite boundary primitive in the original complex.
   let S := ShortComplex.mk (C.sc k).toCycles (C.homologyπ k)
     (C.sc k).toCycles_comp_homologyπ
@@ -116,9 +116,9 @@ theorem singularHomologyMap_directedUnion_eventually_eq_zero
   obtain ⟨j₀, b₀, hb₀⟩ := exists_singularChain_directedUnion_stage R U hU hdir hcover l b
   obtain ⟨j, hij, hj₀j⟩ := hdir i j₀
   let a : C(U i, U j) :=
-    ⟨fun x ↦ ⟨x.val, hij x.property⟩, continuous_subtype_val.subtype_mk _⟩
+    ⟨fun x ↦ ⟨x.val, hij x.property⟩, continuous_subtypeVal.subtype_mk _⟩
   let a₀ : C(U j₀, U j) :=
-    ⟨fun x ↦ ⟨x.val, hj₀j x.property⟩, continuous_subtype_val.subtype_mk _⟩
+    ⟨fun x ↦ ⟨x.val, hj₀j x.property⟩, continuous_subtypeVal.subtype_mk _⟩
   let F := (singularChainsFunctor R).map (TopCat.ofHom a)
   let F₀ := (singularChainsFunctor R).map (TopCat.ofHom a₀)
   let E := singularChains R (U j)
@@ -135,7 +135,7 @@ theorem singularHomologyMap_directedUnion_eventually_eq_zero
   have hboundary : E.d l k b' = E.iCycles k (HomologicalComplex.cyclesMap F k z) := by
     have hmono : Function.Injective (g.f k) := by
       let : IsSplitMono (g.f k) := isSplitMono_singularChainsMap_of_injective R
-        (⟨Subtype.val, continuous_subtype_val⟩ : C(U j, X)) Subtype.val_injective k
+        (⟨Subtype.val, continuous_subtypeVal⟩ : C(U j, X)) Subtype.val_injective k
       exact (ModuleCat.mono_iff_injective _).mp inferInstance
     apply hmono
     calc
@@ -164,14 +164,14 @@ theorem singularHomologyMap_directedUnion_eventually_eq_zero
 /-- Equality of two stage classes in the union is detected at a common later stage. -/
 theorem singularHomologyMap_directedUnion_eventually_eq
     (i j : ι) (k : ℕ) (c : singularHomology R (U i) k) (d : singularHomology R (U j) k)
-    (hcd : singularHomologyMap R (⟨Subtype.val, continuous_subtype_val⟩ : C(U i, X)) k c =
-      singularHomologyMap R (⟨Subtype.val, continuous_subtype_val⟩ : C(U j, X)) k d) :
+    (hcd : singularHomologyMap R (⟨Subtype.val, continuous_subtypeVal⟩ : C(U i, X)) k c =
+      singularHomologyMap R (⟨Subtype.val, continuous_subtypeVal⟩ : C(U j, X)) k d) :
     ∃ (l : ι) (hil : U i ⊆ U l) (hjl : U j ⊆ U l),
       singularHomologyMap R
-          (⟨fun x ↦ ⟨x.val, hil x.property⟩, continuous_subtype_val.subtype_mk _⟩ :
+          (⟨fun x ↦ ⟨x.val, hil x.property⟩, continuous_subtypeVal.subtype_mk _⟩ :
             C(U i, U l)) k c =
         singularHomologyMap R
-          (⟨fun x ↦ ⟨x.val, hjl x.property⟩, continuous_subtype_val.subtype_mk _⟩ :
+          (⟨fun x ↦ ⟨x.val, hjl x.property⟩, continuous_subtypeVal.subtype_mk _⟩ :
             C(U j, U l)) k d := by
   have hcomp {Y Z T : Type u} [TopologicalSpace Y] [TopologicalSpace Z]
       [TopologicalSpace T] (a : C(Y, Z)) (b : C(Z, T)) :
@@ -182,10 +182,10 @@ theorem singularHomologyMap_directedUnion_eventually_eq
   -- Bring both representatives to one stage, where their difference maps to zero.
   obtain ⟨m, him, hjm⟩ := hdir i j
   let a : C(U i, U m) :=
-    ⟨fun x ↦ ⟨x.val, him x.property⟩, continuous_subtype_val.subtype_mk _⟩
+    ⟨fun x ↦ ⟨x.val, him x.property⟩, continuous_subtypeVal.subtype_mk _⟩
   let b : C(U j, U m) :=
-    ⟨fun x ↦ ⟨x.val, hjm x.property⟩, continuous_subtype_val.subtype_mk _⟩
-  let e : C(U m, X) := ⟨Subtype.val, continuous_subtype_val⟩
+    ⟨fun x ↦ ⟨x.val, hjm x.property⟩, continuous_subtypeVal.subtype_mk _⟩
+  let e : C(U m, X) := ⟨Subtype.val, continuous_subtypeVal⟩
   let z := singularHomologyMap R a k c - singularHomologyMap R b k d
   have hz : singularHomologyMap R e k z = 0 := by
     change singularHomologyMap R e k
@@ -197,7 +197,7 @@ theorem singularHomologyMap_directedUnion_eventually_eq
   obtain ⟨l, hml, hl⟩ :=
     singularHomologyMap_directedUnion_eventually_eq_zero R U hU hdir hcover m k z hz
   let f : C(U m, U l) :=
-    ⟨fun x ↦ ⟨x.val, hml x.property⟩, continuous_subtype_val.subtype_mk _⟩
+    ⟨fun x ↦ ⟨x.val, hml x.property⟩, continuous_subtypeVal.subtype_mk _⟩
   have heq : singularHomologyMap R f k (singularHomologyMap R a k c) =
       singularHomologyMap R f k (singularHomologyMap R b k d) := by
     apply sub_eq_zero.mp

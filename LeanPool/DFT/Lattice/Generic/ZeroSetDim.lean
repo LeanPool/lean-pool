@@ -76,7 +76,7 @@ theorem dimH_image_le_of_pointwise_lipschitz {f : X → Y} {t : Set X}
     dimH (f '' t) ≤ dimH t := by
   borelize X Y
   simpa [dimH_eq_iInf] using
-    biInf_mono (fun r ↦ hausdorffMeasure_image_eq_zero_of_pointwise_lipschitz hf r.2)
+    biInf_mono (fun r ↦ hausdorffMeasure_image_eq_zero_of_pointwise_lipschitz hf r.val_nonneg)
 
 end Lipschitz
 
@@ -115,8 +115,8 @@ theorem exists_nhds_dimH_level_add_one_le {E : Type*} [NormedAddCommGroup E] [No
   set S := {y | f y = c} ∩ U
   have hanti : AntilipschitzWith 2 (fun p : S ↦ π p) := by
     refine AntilipschitzWith.of_le_mul_dist fun a b ↦ ?_
-    have hab := hUb a a.2.2 b b.2.2
-    rw [a.2.1, b.2.1, sub_self, zero_sub, norm_neg] at hab
+    have hab := hUb a a.property.2 b b.property.2
+    rw [a.property.1, b.property.1, sub_self, zero_sub, norm_neg] at hab
     rw [Subtype.dist_eq, Subtype.dist_eq, dist_eq_norm, dist_eq_norm]
     set u := (a : E) - b
     have h1 : π a - π b = u - f' u • v := by
@@ -134,7 +134,7 @@ theorem exists_nhds_dimH_level_add_one_le {E : Type*} [NormedAddCommGroup E] [No
     linarith
   have hS : dimH S ≤ Module.finrank ℝ K := by
     calc dimH S = dimH (univ : Set S) := by
-          rw [← (isometry_subtype_coe (s := S)).dimH_image, image_univ, Subtype.range_coe]
+          rw [← (isometry_subtypeVal (s := S)).dimH_image, image_univ, Subtype.range_coe]
       _ ≤ dimH ((fun p : S ↦ π p) '' univ) := hanti.le_dimH_image _
       _ ≤ dimH (univ : Set K) := dimH_mono (subset_univ _)
       _ = Module.finrank ℝ K := Real.dimH_univ_eq_finrank K
@@ -179,7 +179,7 @@ theorem eq_C_of_pderiv_eq_zero {P : MvPolynomial σ ℝ} (h : ∀ i, pderiv i P 
   split_ifs with hm
   · rw [hm]
   · by_contra hne
-    obtain ⟨i, hi⟩ := Finsupp.ne_iff.1 (Ne.symm hm)
+    obtain ⟨i, hi⟩ := Finsupp.ne_iff.mp hm
     have hle : Finsupp.single i 1 ≤ m := Finsupp.single_le_iff.2 (Nat.one_le_iff_ne_zero.2 hi)
     have hc := coeff_pderiv (i := i) P (m - Finsupp.single i 1)
     rw [h i, tsub_add_cancel_of_le hle] at hc

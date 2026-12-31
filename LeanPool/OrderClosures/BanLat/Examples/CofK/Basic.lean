@@ -38,7 +38,7 @@ under scalar multiplication by non-negative reals. -/
 noncomputable instance instVectorLatticeCofK : VectorLattice C(K, ℝ) where
   smul_le_smul_of_nonneg_left {a} ha {b₁ b₂} hb := by
     rw [ContinuousMap.le_def] at hb ⊢
-    intro x; simp only [ContinuousMap.smul_apply]
+    intro x; simp only [smul_apply]
     exact smul_le_smul_of_nonneg_left (hb x) ha
 
 /-! ### Normed vector lattice -/

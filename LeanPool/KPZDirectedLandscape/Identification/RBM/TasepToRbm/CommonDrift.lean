@@ -60,8 +60,8 @@ private theorem isGaussianProcess_rows (hW : ∀ j, PathLaws.IsTwoSidedBrownianR
     have hjoint := iIndepFun.hasGaussianLaw hrow hindN
     let L : (Fin N → J → ℝ) →L[ℝ] (I → ℝ) := ContinuousLinearMap.pi fun p =>
       (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : J => ℝ)
-        ⟨p.1.2, Finset.mem_image_of_mem _ p.2⟩).comp
-        (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin N => J → ℝ) p.1.1)
+        ⟨p.val.2, Finset.mem_image_of_mem _ p.property⟩).comp
+        (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin N => J → ℝ) p.val.1)
     exact hjoint.map L
 
 omit [IsProbabilityMeasure μ] in
@@ -178,7 +178,7 @@ theorem indepFun_centeredRow_rowAverage (hW : ∀ j, PathLaws.IsTwoSidedBrownian
       rw [covariance_fun_sub_left (memLp_row hW _ _) ((memLp_rowAverage hW N t).const_mul _)
         (memLp_rowAverage hW N t), covariance_const_mul_left,
         covariance_row_rowAverage hW hind, covariance_rowAverage_self hW hind p.1.pos,
-        min_eq_left (show (p.2 : ℝ≥0) ≤ t from p.2.2)]
+        min_eq_left (show (p.2 : ℝ≥0) ≤ t from p.2.property)]
       field_simp
       ring
     exact h1

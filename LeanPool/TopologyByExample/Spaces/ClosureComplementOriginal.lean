@@ -68,7 +68,7 @@ theorem range_rationalOpenInclusion : range rationalOpenInclusion =
 theorem isOpenEmbedding_rationalOpenInclusion : IsOpenEmbedding rationalOpenInclusion :=
   ⟨isEmbedding_rationalOpenInclusion, by
     rw [range_rationalOpenInclusion]
-    exact isOpen_Ioo.preimage continuous_subtype_val⟩
+    exact isOpen_Ioo.preimage continuous_subtypeVal⟩
 
 /-- The open rational interval is nonempty. -/
 instance : Nonempty RationalOpen := ⟨⟨15 / 2, by norm_num⟩⟩
@@ -131,7 +131,7 @@ theorem hasIsolatedPoint_original : HasIsolatedPoint OriginalSpace := by
       · linarith [hx.1, h34.2]
       · linarith [hx.2, h56.1]
   rw [he]
-  exact isOpen_Ioo.preimage continuous_subtype_val
+  exact isOpen_Ioo.preimage continuous_subtypeVal
 
 /-- The complement cannot be sigma-compact, since that would make the original set G-delta. -/
 theorem not_sigmaCompact_complement : ¬SigmaCompactSpace ComplementSpace := by

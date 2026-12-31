@@ -76,7 +76,7 @@ theorem int_isClosed_fixedPairEvent (a b c : ℤ) (γ δ : ℝ) :
   let : CompactSpace W := isCompact_iff_compactSpace.mp (isCompact_pairBox a b c δ)
   let C : Set ((intEpiSpace × intEpiSpace) × W) := {p | pairIncidence γ p.1 p.2.val}
   have hC : IsClosed C := (isClosed_pairIncidence γ).preimage
-    (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))
+    (continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd))
   have heq : intFixedPairEvent a b c γ δ = Prod.fst '' C := by
     ext E
     rw [mem_pairEvent_iff]

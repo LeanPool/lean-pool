@@ -47,16 +47,16 @@ theorem abs_cutoff_entry_le_cutoffLocalControl (ell m : ℤ)
     (omega : CutoffSample d) {x : Vec d}
     (hx : x ∈ openCubeSet (originCube d ell)) (i j : Fin d) :
     |cutoff m omega x i j| ≤ cutoffLocalControl ell m omega := by
-  have hsum : Summable (fun r : ℕ => omega.1 (m - (r : ℤ)) x i j) := by
+  have hsum : Summable (fun r : ℕ => omega.val (m - (r : ℤ)) x i j) := by
     refine (summable_cutoffLocalControl ell m omega).of_norm_bounded fun r => ?_
     simpa only [Real.norm_eq_abs] using
-      abs_entry_le_localCubeControl ell (omega.1 (m - (r : ℤ))) hx i j
+      abs_entry_le_localCubeControl ell (omega.val (m - (r : ℤ))) hx i j
   rw [cutoff_apply_entry]
   calc
-    |∑' r : ℕ, omega.1 (m - (r : ℤ)) x i j|
-        ≤ ∑' r : ℕ, |omega.1 (m - (r : ℤ)) x i j| :=
+    |∑' r : ℕ, omega.val (m - (r : ℤ)) x i j|
+        ≤ ∑' r : ℕ, |omega.val (m - (r : ℤ)) x i j| :=
       by simpa only [Real.norm_eq_abs] using norm_tsum_le_tsum_norm hsum.norm
-    _ ≤ ∑' r : ℕ, localCubeControl ell (omega.1 (m - (r : ℤ))) := by
+    _ ≤ ∑' r : ℕ, localCubeControl ell (omega.val (m - (r : ℤ))) := by
       exact Summable.tsum_le_tsum
         (fun r => abs_entry_le_localCubeControl ell _ hx i j) hsum.norm
         (summable_cutoffLocalControl ell m omega)

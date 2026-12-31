@@ -95,7 +95,7 @@ theorem differentiated_weakForm_of_weakSolution_wkInfty {n : ℕ} (Op : FullElli
     (fun i => restrictL2 (Ω := V) (extendL2 hΩm ((u : H1amb Ω) i.succ)))
     D2 (restrictL2 (Ω := V) (extendL2 hΩm f)) Df
     (fun i => hD2w ℓ i) (fun i j => hD2w j i)
-    (hasWeakDerivOn_of_hasWeakDeriv ℓ (hasWeakDeriv_extendL2_of_mem_H01 hΩm ℓ u.2))
+    (hasWeakDerivOn_of_hasWeakDeriv ℓ (hasWeakDeriv_extendL2_of_mem_H01 hΩm ℓ u.property))
     hf_Df
     (fun w hwc hwcs hwV => localWeakForm_of_fullBilin Op hΩm hVm hVΩ u f hu w hwc hwcs hwV)
     hφc hφcs hφV

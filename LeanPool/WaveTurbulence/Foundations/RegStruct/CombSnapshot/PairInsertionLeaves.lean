@@ -30,13 +30,13 @@ variable {w : ℕ} (tree : Fin w → TTree)
 /-- Old addresses are unchanged by the payload map. -/
 theorem pairInsertionLeafEquiv_old (ℓ q : GLeaf tree) (hq : q ≠ ℓ) (Q : Garden 2)
     (x : PairOutside tree ℓ q) :
-    (pairInsertionLeafEquiv tree ℓ q hq Q (.inl x)).1 = x.1.1 := rfl
+    (pairInsertionLeafEquiv tree ℓ q hq Q (.inl x)).val = x.val.val := rfl
 
 /-- The first inserted tree's leaves have the expected prefixed addresses. -/
 theorem pairInsertionLeafEquiv_left (ℓ q : GLeaf tree) (hq : q ≠ ℓ) (Q : Garden 2)
     (x : GLeaf (fun _ : Fin 1 => Q.tree 0)) :
-    (pairInsertionLeafEquiv tree ℓ q hq Q (.inr (twoTreeLeafEquiv Q (.inl x)))).1 =
-      (ℓ.1.1, ℓ.1.2 ++ x.1.2) := by
+    (pairInsertionLeafEquiv tree ℓ q hq Q (.inr (twoTreeLeafEquiv Q (.inl x)))).val =
+      (ℓ.val.1, ℓ.val.2 ++ x.val.2) := by
   simp only [pairInsertionLeafEquiv, Equiv.trans_apply, Equiv.sumCongr_apply,
     Sum.map_inr, Equiv.symm_apply_apply]
   exact graftPairLeafEquiv_left tree ℓ q hq _ _ x
@@ -44,8 +44,8 @@ theorem pairInsertionLeafEquiv_left (ℓ q : GLeaf tree) (hq : q ≠ ℓ) (Q : G
 /-- The second inserted tree's leaves have the expected prefixed addresses. -/
 theorem pairInsertionLeafEquiv_right (ℓ q : GLeaf tree) (hq : q ≠ ℓ) (Q : Garden 2)
     (x : GLeaf (fun _ : Fin 1 => Q.tree 1)) :
-    (pairInsertionLeafEquiv tree ℓ q hq Q (.inr (twoTreeLeafEquiv Q (.inr x)))).1 =
-      (q.1.1, q.1.2 ++ x.1.2) := by
+    (pairInsertionLeafEquiv tree ℓ q hq Q (.inr (twoTreeLeafEquiv Q (.inr x)))).val =
+      (q.val.1, q.val.2 ++ x.val.2) := by
   simp only [pairInsertionLeafEquiv, Equiv.trans_apply, Equiv.sumCongr_apply,
     Sum.map_inr, Equiv.symm_apply_apply]
   exact graftPairLeafEquiv_right tree ℓ q hq _ _ x

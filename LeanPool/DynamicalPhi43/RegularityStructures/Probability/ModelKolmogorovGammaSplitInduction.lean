@@ -218,6 +218,20 @@ private theorem gammaSplit_exponent_nonneg {κ a : ℝ} (hκ : 0 ≤ κ) (ha : 0
     (p : Prop) [Decidable p] : 0 ≤ a + (if p then 0 else κ) := by
   exact add_nonneg ha (by split <;> positivity)
 
+private theorem dyadicBase_pow_product_le {C : ℝ≥0∞} {r N l : ℕ} {a a' b b' : ℝ}
+    (ha : a' ≤ a) (hb : b' ≤ b) :
+    C * dyadicBase N ^ ((r : ℝ) * a) * dyadicBase l ^ ((r : ℝ) * b) ≤
+      C * (dyadicBase N ^ ((r : ℝ) * a') * dyadicBase l ^ ((r : ℝ) * b')) := by
+  have hpow (n : ℕ) {u v : ℝ} (h : v ≤ u) :
+      dyadicBase n ^ ((r : ℝ) * u) ≤ dyadicBase n ^ ((r : ℝ) * v) := by
+    apply ENNReal.rpow_le_rpow_of_exponent_ge
+    · unfold dyadicBase
+      exact pow_le_one₀ (by positivity) (by norm_num)
+    · exact mul_le_mul_of_nonneg_left h (by positivity)
+  rw [mul_assoc]
+  exact mul_le_mul_of_nonneg_left
+    (mul_le_mul (hpow N ha) (hpow l hb) (by positivity) (by positivity)) (by positivity)
+
 noncomputable section gammaSplitLeftGoodBound
 /-- Classical decidability for the left split event. -/
 local instance propDecidable (p : Prop) : Decidable p := Classical.propDecidable p
@@ -395,47 +409,7 @@ theorem gammaSplit_leftGoodBound_scale_le
             (if (k, j) ∈ D then 0 else κ))) ^ r *
         (dyadicBase N ^ ((r : ℝ) * (β + κ)) *
           dyadicBase l ^ ((r : ℝ) * (2 * δ)))) := by
-      have hNpow : dyadicBase N ^ ((r : ℝ) *
-          ((𝒯.deg i - 𝒯.deg k + (if (i, k) ∈ D then 0 else κ)) +
-            (𝒯.deg k - 𝒯.deg j + (if (k, j) ∈ D then 0 else κ)))) ≤
-          dyadicBase N ^ ((r : ℝ) * (β + κ)) := by
-        apply ENNReal.rpow_le_rpow_of_exponent_ge
-        · unfold dyadicBase
-          exact pow_le_one₀ (by positivity) (by norm_num)
-        · exact mul_le_mul_of_nonneg_left hNexp (by positivity)
-      have hLpow : dyadicBase l ^ ((r : ℝ) *
-          (𝒯.deg k - 𝒯.deg j + (if (k, j) ∈ D then 0 else κ))) ≤
-          dyadicBase l ^ ((r : ℝ) * (2 * δ)) := by
-        apply ENNReal.rpow_le_rpow_of_exponent_ge
-        · unfold dyadicBase
-          exact pow_le_one₀ (by positivity) (by norm_num)
-        · exact mul_le_mul_of_nonneg_left hLexp (by positivity)
-      calc
-        _ = (ENNReal.ofReal (Cbar * C *
-              24 ^ (𝒯.deg i - 𝒯.deg k +
-                (if (i, k) ∈ D then 0 else κ)) *
-              4 ^ (𝒯.deg k - 𝒯.deg j +
-                (if (k, j) ∈ D then 0 else κ))) ^ r *
-            (dyadicBase N ^ ((r : ℝ) *
-              ((𝒯.deg i - 𝒯.deg k + (if (i, k) ∈ D then 0 else κ)) +
-                (𝒯.deg k - 𝒯.deg j + (if (k, j) ∈ D then 0 else κ)))) *
-              dyadicBase l ^ ((r : ℝ) *
-                (𝒯.deg k - 𝒯.deg j + (if (k, j) ∈ D then 0 else κ))))) := by ring
-        _ ≤ (ENNReal.ofReal (Cbar * C *
-              24 ^ (𝒯.deg i - 𝒯.deg k +
-                (if (i, k) ∈ D then 0 else κ)) *
-              4 ^ (𝒯.deg k - 𝒯.deg j +
-                (if (k, j) ∈ D then 0 else κ))) ^ r *
-            (dyadicBase N ^ ((r : ℝ) * (β + κ)) *
-              dyadicBase l ^ ((r : ℝ) * (2 * δ)))) := by
-          have hprod := mul_le_mul hNpow hLpow (by positivity) (by positivity)
-          have hscaled := mul_le_mul_of_nonneg_left hprod
-            (by positivity : 0 ≤ ENNReal.ofReal (Cbar * C *
-              24 ^ (𝒯.deg i - 𝒯.deg k +
-                (if (i, k) ∈ D then 0 else κ)) *
-              4 ^ (𝒯.deg k - 𝒯.deg j +
-                (if (k, j) ∈ D then 0 else κ))) ^ r)
-          exact hscaled
+      exact dyadicBase_pow_product_le hNexp hLexp
 end gammaSplitLeftGoodBound
 
 noncomputable section gammaSplitRightGoodBound
@@ -629,41 +603,7 @@ theorem gammaSplit_rightGoodBound_scale_le
             (if (k, j) ∈ D then 0 else κ))) ^ r *
         (dyadicBase N ^ ((r : ℝ) * (β + κ)) *
           dyadicBase l ^ ((r : ℝ) * (2 * δ)))) := by
-      have hNpow : dyadicBase N ^ ((r : ℝ) *
-          ((𝒯.deg i - 𝒯.deg k + (if (i, k) ∈ D then 0 else κ)) +
-            (𝒯.deg k - 𝒯.deg j + (if (k, j) ∈ D then 0 else κ)))) ≤
-          dyadicBase N ^ ((r : ℝ) * (β + κ)) := by
-        apply ENNReal.rpow_le_rpow_of_exponent_ge
-        · unfold dyadicBase
-          exact pow_le_one₀ (by positivity) (by norm_num)
-        · exact mul_le_mul_of_nonneg_left hNexp (by positivity)
-      have hLpow : dyadicBase l ^ ((r : ℝ) *
-          (𝒯.deg i - 𝒯.deg k + (if (i, k) ∈ D then 0 else κ))) ≤
-          dyadicBase l ^ ((r : ℝ) * (2 * δ)) := by
-        apply ENNReal.rpow_le_rpow_of_exponent_ge
-        · unfold dyadicBase
-          exact pow_le_one₀ (by positivity) (by norm_num)
-        · exact mul_le_mul_of_nonneg_left hLexp (by positivity)
-      calc
-        _ = (ENNReal.ofReal (Cbar * C *
-              4 ^ (𝒯.deg i - 𝒯.deg k + (if (i, k) ∈ D then 0 else κ)) *
-              24 ^ (𝒯.deg k - 𝒯.deg j + (if (k, j) ∈ D then 0 else κ))) ^ r *
-            (dyadicBase N ^ ((r : ℝ) *
-              ((𝒯.deg i - 𝒯.deg k + (if (i, k) ∈ D then 0 else κ)) +
-                (𝒯.deg k - 𝒯.deg j + (if (k, j) ∈ D then 0 else κ)))) *
-              dyadicBase l ^ ((r : ℝ) *
-                (𝒯.deg i - 𝒯.deg k + (if (i, k) ∈ D then 0 else κ))))) := by ring
-        _ ≤ (ENNReal.ofReal (Cbar * C *
-              4 ^ (𝒯.deg i - 𝒯.deg k + (if (i, k) ∈ D then 0 else κ)) *
-              24 ^ (𝒯.deg k - 𝒯.deg j + (if (k, j) ∈ D then 0 else κ))) ^ r *
-            (dyadicBase N ^ ((r : ℝ) * (β + κ)) *
-              dyadicBase l ^ ((r : ℝ) * (2 * δ)))) := by
-          have hprod := mul_le_mul hNpow hLpow (by positivity) (by positivity)
-          have hscaled := mul_le_mul_of_nonneg_left hprod
-            (by positivity : 0 ≤ ENNReal.ofReal (Cbar * C *
-              4 ^ (𝒯.deg i - 𝒯.deg k + (if (i, k) ∈ D then 0 else κ)) *
-              24 ^ (𝒯.deg k - 𝒯.deg j + (if (k, j) ∈ D then 0 else κ))) ^ r)
-          exact hscaled
+      exact dyadicBase_pow_product_le hNexp hLexp
 end gammaSplitRightGoodBound
 
 omit [MeasurableSpace Ω] in

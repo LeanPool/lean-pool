@@ -323,7 +323,7 @@ instance : LocallyPathConnectedSpace (Condensed attach) := by
       { toFun := fun s ↦ γ ⟨s.val * t.val, mul_nonneg s.property.1 t.property.1,
           (mul_le_of_le_one_left t.property.1 s.property.2).trans t.property.2⟩
         continuous_toFun := γ.continuous.comp
-          ((continuous_subtype_val.mul continuous_const).subtype_mk _)
+          ((continuous_subtypeVal.mul continuous_const).subtype_mk _)
         source' := by simp
         target' := by simp }
     exact ⟨δ, fun s ↦ hγ _⟩
@@ -470,17 +470,17 @@ theorem countablyMetacompactSpace_compl_basePt :
           {p : Niemytzki | 1 / ((k : ℝ) + 1) ≤ dist p.toPlane (0, 2)})
   have hpiece_closed : ∀ j : ι, IsClosed (piece j) := by
     rintro (n | ⟨⟩ | k)
-    · exact (closedEmbedding_bandMap n.val).isClosed_range.preimage continuous_subtype_val
+    · exact (closedEmbedding_bandMap n.val).isClosed_range.preimage continuous_subtypeVal
     · have hcl : IsClosed ({z : Σ _ : ℝ, Niemytzki | z.1 ≠ 0}) := by
         rw [isClosed_sigma_iff]
         intro i
         by_cases hi : i = 0
         · simp [hi]
         · simp [hi]
-      exact ((closedEmbedding_bandMap 0).isClosedMap _ hcl).preimage continuous_subtype_val
+      exact ((closedEmbedding_bandMap 0).isClosedMap _ hcl).preimage continuous_subtypeVal
     · have hcl : IsClosed {p : Niemytzki | 1 / ((k : ℝ) + 1) ≤ dist p.toPlane (0, 2)} :=
         isClosed_le continuous_const (Niemytzki.continuous_toPlane.dist continuous_const)
-      exact ((closedEmbedding_chart 0 0).isClosedMap _ hcl).preimage continuous_subtype_val
+      exact ((closedEmbedding_chart 0 0).isClosedMap _ hcl).preimage continuous_subtypeVal
   have hpiece_cover : ⋃ j : ι, piece j = univ := by
     apply eq_univ_of_forall
     intro x
@@ -521,7 +521,7 @@ theorem countablyMetacompactSpace_compl_basePt :
       have hf_emb : IsEmbedding f :=
         IsEmbedding.of_comp
           ((closedEmbedding_bandMap n.val).continuous.subtype_mk hne)
-          continuous_subtype_val (closedEmbedding_bandMap n.val).isEmbedding
+          continuous_subtypeVal (closedEmbedding_bandMap n.val).isEmbedding
       have hrange : range f = piece (.inl n) := by
         ext ⟨x, hx⟩
         constructor
@@ -568,7 +568,7 @@ theorem countablyMetacompactSpace_compl_basePt :
       have hf_emb : IsEmbedding f :=
         IsEmbedding.of_comp
           (((closedEmbedding_bandMap 0).continuous.comp hg_emb.continuous).subtype_mk hne)
-          continuous_subtype_val ((closedEmbedding_bandMap 0).isEmbedding.comp hg_emb)
+          continuous_subtypeVal ((closedEmbedding_bandMap 0).isEmbedding.comp hg_emb)
       have hrange : range f = piece (.inr (.inl ())) := by
         ext ⟨x, hx⟩
         constructor
@@ -593,8 +593,8 @@ theorem countablyMetacompactSpace_compl_basePt :
       let f : K → X' := fun p ↦ ⟨copy attach 0 (gluing.chart 0 p.val), hne p⟩
       have hf_emb : IsEmbedding f :=
         IsEmbedding.of_comp
-          (((closedEmbedding_chart 0 0).continuous.comp continuous_subtype_val).subtype_mk hne)
-          continuous_subtype_val
+          (((closedEmbedding_chart 0 0).continuous.comp continuous_subtypeVal).subtype_mk hne)
+          continuous_subtypeVal
           ((closedEmbedding_chart 0 0).isEmbedding.comp IsEmbedding.subtypeVal)
       have hrange : range f = piece (.inr (.inr k)) := by
         ext ⟨x, hx⟩

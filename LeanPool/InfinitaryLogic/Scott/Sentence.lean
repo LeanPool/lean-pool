@@ -500,8 +500,8 @@ theorem per_tuple_stabilization_below_omega1_of
         ({α : Ordinal.{0} | α < Ordinal.omega 1 ∧
           ∃ (N : Type w) (_ : L.Structure N) (_ : Countable N) (b : Fin n → N),
             BFEquiv (L := L) α n a b ∧ ¬BFEquiv (L := L) (Order.succ α) n a b})
-      let seq : ℕ → Ordinal.{0} := fun k => (enum k).1
-      have hseq_lt : ∀ k, seq k < Ordinal.omega 1 := fun k => (enum k).2.1
+      let seq : ℕ → Ordinal.{0} := fun k => (enum k).val
+      have hseq_lt : ∀ k, seq k < Ordinal.omega 1 := fun k => (enum k).property.1
       have hsup_lt := Ordinal.iSup_lt_omega_one hseq_lt
       have hSuccSupLt : Order.succ (⨆ k, seq k) < Ordinal.omega 1 :=
         Order.IsSuccLimit.succ_lt (Cardinal.isSuccLimit_omega 1) hsup_lt

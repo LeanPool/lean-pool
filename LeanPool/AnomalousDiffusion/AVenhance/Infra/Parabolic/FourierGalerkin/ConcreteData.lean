@@ -456,8 +456,8 @@ theorem frozenDrift_torus_slice_aestronglyMeasurable
     change MeasurePreserving Subtype.val
       ((volume : Measure (Vec 2)).comap (Subtype.val : cellSubtype → Vec 2))
       ((volume : Measure (Vec 2)).restrict cell)
-    exact ⟨measurable_subtype_coe,
-      map_comap_subtype_coe (AVenhance.Infra.Torus.measurableSet_unitCell 2) volume⟩
+    exact ⟨measurable_subtypeVal,
+      map_comap_subtypeVal (AVenhance.Infra.Torus.measurableSet_unitCell 2) volume⟩
   let equiv := UnitAddTorus.measurableEquivPiIoc (fun _ : Fin 2 => (0 : ℝ))
   have hmeasureTorus : MeasurePreserving equiv (volume : Measure Torus) cellMeasure := by
     change MeasurePreserving equiv (volume : Measure Torus)
@@ -465,12 +465,12 @@ theorem frozenDrift_torus_slice_aestronglyMeasurable
     simpa [equiv, cell, AVenhance.Infra.Torus.unitCell,
       AVenhance.Infra.Torus.unitCellAt] using
       UnitAddTorus.measurePreserving_equivPiIoc (a := fun _ : Fin 2 => (0 : ℝ))
-  have htSubtype : AEStronglyMeasurable (fun x : cellSubtype => b t x.1) cellMeasure :=
+  have htSubtype : AEStronglyMeasurable (fun x : cellSubtype => b t x.val) cellMeasure :=
     htCell.comp_measurePreserving hmeasureCell
   have htTorus : AEStronglyMeasurable
-      (fun x : Torus => b t (equiv x).1) (volume : Measure Torus) :=
+      (fun x : Torus => b t (equiv x).val) (volume : Measure Torus) :=
     htSubtype.comp_measurePreserving hmeasureTorus
-  have heq : (fun x : Torus => b t (equiv x).1) =
+  have heq : (fun x : Torus => b t (equiv x).val) =
       AVenhance.Infra.Torus.periodicToTorus (b t) := by
     funext x
     rfl

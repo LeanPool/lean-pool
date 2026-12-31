@@ -105,7 +105,7 @@ theorem mem_of_ord_nonneg {f : F} (hf : f ≠ 0) (h : 0 ≤ v.ord f) :
   obtain ⟨u, hu⟩ := v.exists_unit_mul_zpow hf hπ
   rw [hu, show v.ord f = (((v.ord f).toNat : ℕ) : ℤ) from (Int.toNat_of_nonneg h).symm,
     zpow_natCast]
-  exact mul_mem (u : v.toValuationSubring).2 (pow_mem (π : v.toValuationSubring).2 _)
+  exact mul_mem (u : v.toValuationSubring).property (pow_mem (π : v.toValuationSubring).property _)
 
 theorem mem_iff_ord_nonneg {f : F} (hf : f ≠ 0) :
     f ∈ v.toValuationSubring ↔ 0 ≤ v.ord f :=
@@ -144,7 +144,7 @@ theorem comap_algebraMap_ne_top [Algebra.IsIntegral F F'] :
   have hx : IsIntegral w.toValuationSubring x :=
     (Algebra.IsIntegral.isIntegral (R := F) x).tower_top
   obtain ⟨y, hy⟩ := IsIntegrallyClosed.isIntegral_iff.mp hx
-  exact hy ▸ y.2
+  exact hy ▸ y.property
 
 variable {w} in
 theorem mem_comap_iff_ord_nonneg {f : F} (hf : f ≠ 0) :
@@ -171,7 +171,7 @@ theorem isUnit_mk_comap_iff {f : F} (hf : f ≠ 0)
       rw [← w.ord_mul (algebraMap_ne_zero hf) (algebraMap_ne_zero hbne), ← map_mul, hb',
         map_one, w.ord_one]
     have h1 : 0 ≤ w.ord (algebraMap F F' f) := (mem_comap_iff_ord_nonneg hf).mp hmem
-    have h2 : 0 ≤ w.ord (algebraMap F F' (b : F)) := (mem_comap_iff_ord_nonneg hbne).mp b.2
+    have h2 : 0 ≤ w.ord (algebraMap F F' (b : F)) := (mem_comap_iff_ord_nonneg hbne).mp b.property
     omega
   · intro h0
     have hinv : f⁻¹ ∈ w.toValuationSubring.comap (algebraMap F F') :=
@@ -364,7 +364,7 @@ theorem ord_restrict (f : F) :
     rw [h0, zero_mul] at this
     exact zero_ne_one this
   have huord : w.ord (algebraMap F F' ((u : (w.restrict F).toValuationSubring) : F)) = 0 :=
-    (isUnit_mk_comap_iff hune (u : (w.restrict F).toValuationSubring).2).mp u.isUnit
+    (isUnit_mk_comap_iff hune (u : (w.restrict F).toValuationSubring).property).mp u.isUnit
   have hgz : (algebraMap F F' g) ^ n ≠ 0 := zpow_ne_zero _ (algebraMap_ne_zero hg0)
   calc w.ord (algebraMap F F' f)
       = w.ord (algebraMap F F' (((u : (w.restrict F).toValuationSubring) : F) * g ^ n)) := by
@@ -418,7 +418,7 @@ variable (w : Place K F')
 variable (F) in
 /-- The inclusion of the restricted place's valuation ring into the original valuation ring. -/
 def restrictInclusion : (w.restrict F).toValuationSubring →+* w.toValuationSubring where
-  toFun a := ⟨algebraMap F F' (a : F), ValuationSubring.mem_comap.mp a.2⟩
+  toFun a := ⟨algebraMap F F' (a : F), ValuationSubring.mem_comap.mp a.property⟩
   map_one' := Subtype.ext (map_one (algebraMap F F'))
   map_mul' a b := Subtype.ext (map_mul (algebraMap F F') (a : F) (b : F))
   map_zero' := Subtype.ext (map_zero (algebraMap F F'))
@@ -438,7 +438,7 @@ instance instIsLocalHomRestrictInclusion : IsLocalHom (restrictInclusion F w) wh
       have hb' : algebraMap F F' (a : F) * (b : F') = 1 := congrArg Subtype.val hb
       rw [h0, map_zero, zero_mul] at hb'
       exact zero_ne_one hb'
-    exact (isUnit_mk_comap_iff ha0 a.2).mpr hord
+    exact (isUnit_mk_comap_iff ha0 a.property).mpr hord
 
 variable (F) in
 /-- The map on residue fields induced by restriction of a place. -/
@@ -522,7 +522,7 @@ theorem pushforward_apply [DecidableEq (Place K F)] (D : Divisor K F') (v : Plac
   classical
   rw [pushforward, Finsupp.liftAddHom_apply, Finsupp.sum_apply, Finsupp.sum]
   refine Finset.sum_congr rfl fun w _ => ?_
-  simp [Finsupp.single_apply]
+  simp [Finsupp.single_apply, eq_comm (a := v)]
 
 variable (K F F') in
 /-- Pushforward sends the divisor of a nonzero function to the divisor of its field norm. -/
@@ -601,7 +601,7 @@ theorem pullback_single (v : Place K F) (n : ℤ) :
 theorem pullback_single_apply_of_restrict_eq {v : Place K F} {w : Place K F'}
     (hw : w.restrict F = v) (n : ℤ) :
     pullback F' (Finsupp.single v n) w = n * w.ramificationIndex F := by
-  rw [pullback_single, Finset.sum_apply']
+  rw [pullback_single, sum_apply]
   trans (Finsupp.single w (n * (w.ramificationIndex F : ℤ))) w
   · refine Finset.sum_eq_single_of_mem w (Place.mem_fiber.mpr hw) ?_
     intro b _ hb
@@ -611,7 +611,7 @@ theorem pullback_single_apply_of_restrict_eq {v : Place K F} {w : Place K F'}
 theorem pullback_single_apply_of_restrict_ne {v : Place K F} {w : Place K F'}
     (hw : w.restrict F ≠ v) (n : ℤ) :
     pullback F' (Finsupp.single v n) w = 0 := by
-  rw [pullback_single, Finset.sum_apply']
+  rw [pullback_single, sum_apply]
   exact Finset.sum_eq_zero fun b hb =>
     Finsupp.single_eq_of_ne fun h => hw (h ▸ Place.mem_fiber.mp hb)
 
@@ -620,7 +620,7 @@ theorem pullback_apply (D : Divisor K F) (w : Place K F') :
   induction D using Finsupp.induction with
   | zero => simp
   | single_add v n D _ _ ih =>
-    rw [map_add, Finsupp.add_apply, ih, Finsupp.add_apply, mul_add]
+    rw [map_add, add_apply, ih, add_apply, mul_add]
     congr 1
     by_cases hw : w.restrict F = v
     · subst hw
@@ -729,7 +729,7 @@ variable (F') in
 def pullbackDegZeroHom [FundamentalIdentity K F F'] :
     Divisor.degZero (K := K) (F := F) →+ Divisor.degZero (K := K) (F := F') :=
   ((Divisor.pullback F').domRestrict (Divisor.degZero (K := K) (F := F))).codRestrict _
-    fun D => Divisor.pullback_mem_degZero D.2
+    fun D => Divisor.pullback_mem_degZero D.property
 
 @[simp]
 theorem coe_pullbackDegZeroHom [FundamentalIdentity K F F']
@@ -753,7 +753,7 @@ variable (F) in
 def pushforwardDegZeroHom :
     Divisor.degZero (K := K) (F := F') →+ Divisor.degZero (K := K) (F := F) :=
   ((Divisor.pushforward F).domRestrict (Divisor.degZero (K := K) (F := F'))).codRestrict _
-    fun D => Divisor.pushforward_mem_degZero D.2
+    fun D => Divisor.pushforward_mem_degZero D.property
 
 omit [HasPrincipalDivisors K F'] in
 @[simp]

@@ -181,16 +181,16 @@ theorem bakryEmeryGibbsOUActionMeasure_reverse {Ω : Type*} [MeasurableSpace Ω]
     (hB : IsBrownianReal B P) (Z : Ω → ℝ) (hZ : HasLaw Z (gaussianReal 0 (1 / 2)) P)
     (hind : IndepFun Z (fun sample t => B t sample) P) (T : ℝ≥0) :
     ((ginibreConfigurationOUReferenceLaw n B P Z (2 * (n : ℝ≥0)) T).withDensity
-      (bakryEmeryGibbsOUAction W T T.property)).map
-      (fun x => x.comp (ginibreHamiltonianCompactReverseTime T T.property)) =
+      (bakryEmeryGibbsOUAction W T T.val_nonneg)).map
+      (fun x => x.comp (ginibreHamiltonianCompactReverseTime T T.val_nonneg)) =
     (ginibreConfigurationOUReferenceLaw n B P Z (2 * (n : ℝ≥0)) T).withDensity
-      (bakryEmeryGibbsOUAction W T T.property) := by
+      (bakryEmeryGibbsOUAction W T T.val_nonneg) := by
   exact invariant_measure_withDensity_of_invariant_weight _ _
     (ContinuousMap.continuous_precomp (ginibreHamiltonianCompactReverseTime T
-        T.property)).measurable
+        T.val_nonneg)).measurable
     (ginibreConfigurationOUReferenceLaw_reverse n B P hB Z hZ hind _ T) _
-    (bakryEmeryGibbsOUAction_measurable hW T T.property)
-    (bakryEmeryGibbsOUAction_reverse W T T.property)
+    (bakryEmeryGibbsOUAction_measurable hW T T.val_nonneg)
+    (bakryEmeryGibbsOUAction_reverse W T T.val_nonneg)
 
 end
 end GinibrePoincare

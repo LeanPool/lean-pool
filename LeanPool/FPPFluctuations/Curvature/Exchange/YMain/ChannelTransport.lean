@@ -60,7 +60,7 @@ theorem yMain_layerOf_shift {L : ℕ} (hL : 0 < L) (k h : ℤ) (x : Edge 1) :
   have hn : (L : ℤ) ≠ 0 := by omega
   obtain ⟨e, he⟩ := x
   induction e using Sym2.ind with
-  | h u v =>
+  | mk u v =>
     have hm : min (u.1 + k * L) (v.1 + k * L) = min u.1 v.1 + k * L := by omega
     change min (u.1 + k * L) (v.1 + k * L) / (L : ℤ) =
       min u.1 v.1 / (L : ℤ) + k ∧
@@ -123,7 +123,7 @@ private theorem yMain_visits_shift {L : ℕ} (hL : 0 < L) (k h : ℤ) (B : Set (
     obtain ⟨x, hx, hxz⟩ := Sym2.mem_map.mp
       (show z + a ∈ Sym2.map (· + a) d.edge from hzd')
     obtain ⟨y, hy, hyz⟩ := Sym2.mem_map.mp
-      (show z + a ∈ Sym2.map (· + a) e.1 from hze')
+      (show z + a ∈ Sym2.map (· + a) e.val from hze')
     exact ⟨d, hd, e, (yMain_edgesWithin_shift hL k h B e).mp he', hn, add_right_cancel hi,
       z, add_right_cancel hxz ▸ hx, add_right_cancel hyz ▸ hy, hz⟩
   · rintro ⟨d, hd, e, he, hn, hi, z, hzd, hze, hz⟩

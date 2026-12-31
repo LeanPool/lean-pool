@@ -37,7 +37,8 @@ theorem mlaplacian_eq_laplaceBeltrami (f : M → ℝ) :
     mlaplacian F f = laplaceBeltrami 𝓘(ℝ, F) f := by
   funext x
   rw [laplaceBeltrami_eq_sum_hessian 𝓘(ℝ, F) f x (stdOrthonormalBasis ℝ _)]
-  simp only [mlaplacian, hessian_def, mgrad_eq_mgradient]
+  simp only [mlaplacian, ModelWithCorners.hessian_eq_inner_leviCivitaConnection_mgradient,
+    mgrad_eq_mgradient]
 
 namespace WReg
 
@@ -58,7 +59,8 @@ theorem mHessNormSq_eq_sum_hessian {ι : Type*} [Fintype ι] (f : M → ℝ) (x 
     (b : OrthonormalBasis ι ℝ (TangentSpace 𝓘(ℝ, F) x)) :
     mHessNormSq F f x = ∑ i, ∑ j, hessian 𝓘(ℝ, F) f x (b i) (b j) ^ 2 := by
   rw [mHessNormSq, CutoffRigidity.manifoldHessianNormSq_eq_sum_sq f x b]
-  simp only [CutoffRigidity.manifoldHessian, hessian_def,
+  simp only [CutoffRigidity.manifoldHessian,
+    ModelWithCorners.hessian_eq_inner_leviCivitaConnection_mgradient,
     CutoffRigidity.manifoldGradient_eq_mgradient]
 
 end CutCur

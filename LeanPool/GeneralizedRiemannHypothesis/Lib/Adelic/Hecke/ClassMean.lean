@@ -59,8 +59,8 @@ scoped[GRH.HasFiniteType] attribute [instance]
 scoped[decompGroup] attribute [instance] Classical.propDecidable
 
 open GRH.HasFiniteType
-attribute [local simp] map_rat_smul classSum.eq_1 le_def out_eq' mul_assoc mul_mem_cancel_right
-  mul_mem_cancel_left classIntegral smul_smul smul_sum inf_relIndex_right
+attribute [local simp] map_rat_smul classSum.eq_1 le_iff_mem_imp_mem out_eq' mul_assoc
+  mul_mem_cancel_right mul_mem_cancel_left classIntegral smul_smul smul_sum inf_relIndex_right
 
 omit [TopologicalSpace G] in
 lemma surjective_doubleCoset_mk_mul : Surjective fun x : DoubleCosets Γ K × _ ⧸ K'.subgroupOf K ↦
@@ -115,9 +115,10 @@ variable [IsTopologicalGroup G] [H : HasFiniteType Γ K]
 /-- The finiteness condition `HasFiniteType` for Γ and K (K open and compact, finitely many
 double cosets, finite stabilisers) passes to every subgroup K' of K that is open in G. -/
 lemma HasFiniteType.of_le (h : K' ≤ K) (o : @IsOpen G _ K') : HasFiniteType Γ K' := ⟨have :=
-              (finite_of_card_ne_zero (H.4.relIndex_ne_zero o)); .of_surjective _
+              (finite_of_card_ne_zero (H.isCompact.relIndex_ne_zero o)); .of_surjective _
     (surjective_doubleCoset_mk_mul _ K _),
-  (H.2 · |> Set.Finite.subset <| by aesop), o, H.4.of_isClosed_subset (isClosed_of_isOpen _ o) h⟩
+  (H.finite_aut · |> Set.Finite.subset <| by aesop), o, H.isCompact.of_isClosed_subset
+      (isClosed_of_isOpen _ o) h⟩
 
 variable [J : HasFiniteType Γ K'] (L : W →+ W')
 
@@ -140,8 +141,8 @@ the value of f at the chosen representative of Γ(ga)K for all g, the class sum 
 [K : L] times that of f at K. -/
 lemma classSum_eq_relIndex_smul {L F} (h : L ≤ K) a (e : K'.comap (conj a) = L) (o : ∀ g,
   f (mk Γ K (g * a)).out = F g) : classSum Γ K' F = (L.relIndex K : ℚ) • classSum Γ K f := by
-  have := finite_of_card_ne_zero (H.4.relIndex_ne_zero (H := L)
-    (e ▸ J.3.preimage (continuous_conj a)))
+  have := finite_of_card_ne_zero (H.isCompact.relIndex_ne_zero (H := L)
+    (e ▸ J.isOpen.preimage (continuous_conj a)))
   choose T hT cT using exists_transporter Γ
   have e x y : #(T K y (x * a)) = ∑ q : K ⧸ L.subgroupOf K, #(T K' (y * q.out * a⁻¹) x) := by
     simp_rw [card_eq_sum_ones]; rw [← sum_comm' (t := ({q | q.out⁻¹ * y⁻¹ * · * (x * a) ∈ L}))]
@@ -173,7 +174,7 @@ lemma classSum_one_pos : (0 : ℝ) < classSum Γ K 1 :=
 include hl in
 lemma classIntegral_eq_classSum_mul a (h : K'.comap (conj a) ≤ rightStab f ⊓ K) (h' : K' ≤ K) :
     classIntegral Γ K f = (K'.relIndex K : ℚ)⁻¹ • classSum Γ K' (f <| · * a) := by
-  rcases H.of_le (by simp) (isOpen_mono h (J.3.preimage (continuous_conj a))),
+  rcases H.of_le (by simp) (isOpen_mono h (J.isOpen.preimage (continuous_conj a))),
     (classSum_one_of_le (Γ := Γ) h').symm, classSum_one_pos (H := J).ne'
   simp_all [classSum_eq_relIndex_smul (f := f) h a rfl, apply_doubleCoset_out hl, -classSum.eq_1,
     field,
@@ -194,8 +195,8 @@ lemma classIntegral_sum {ι F} s (L : ι → W →+ W') (a : ι → G) {f : ι �
     K ⊓ ⨅ i : s, (rightStab (f i) ⊓ K).comap (conj (a i)⁻¹).toMonoidHom
   have level_le : level ≤ K := inf_le_left
   let levelFinite : HasFiniteType Γ level := H.of_le level_le
-    (H.3.inter (coe_iInf.substr (isOpen_iInter_of_finite fun i ↦
-      ((hf i).2.inter H.3).preimage (continuous_conj _))))
+    (H.isOpen.inter (coe_iInf.substr (isOpen_iInter_of_finite fun i ↦
+      ((hf i).2.inter H.isOpen).preimage (continuous_conj _))))
   have translate i (hi : i ∈ s) : level.comap (conj (a i)).toMonoidHom ≤ rightStab (f i) ⊓ K :=
     (comap_mono (inf_le_of_right_le (iInf_le _ ⟨i, hi⟩))).trans (by simp)
   have fixesLeft : Γ.FixesLeft F := by

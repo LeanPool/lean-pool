@@ -48,7 +48,7 @@ theorem exists_represents {m : NatOrdinal.{u}} {e : (ν).AssociatedGraded}
   induction a using MaxAddDegree.componentInductionOn with
   | H p =>
     refine ⟨(p : Nonpositive G K), represents_iff.mpr
-      ⟨((ν).mem_filtrationLE_iff m _).mp p.2, ?_⟩⟩
+      ⟨((ν).mem_filtrationLE_iff m _).mp p.property, ?_⟩⟩
     rw [← ha, MaxAddDegree.homogeneousMk_apply]
 
 /-- A series bounded strictly below zero has bottom degree. -/

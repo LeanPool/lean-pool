@@ -179,7 +179,7 @@ theorem hasSum_slater_parseval {n : ℕ} (hn : 0 < n)
 def slaterDegreeMass {n : ℕ} (hn : 0 < n)
     (w : Lp ℂ 2 (complexGaussianMeasure n)) (d : ℕ) : ℝ :=
   ∑' pq : {pq : HermiteMultiIndex n // totalAntiDegree pq = d},
-    ‖slaterCoefficient hn w pq.1‖ ^ 2 / slaterMultiplicity n
+    ‖slaterCoefficient hn w pq.val‖ ^ 2 / slaterMultiplicity n
 
 theorem slaterDegreeMass_eq_mode_norm {n : ℕ} (hn : 0 < n)
     (w : Lp ℂ 2 (complexGaussianMeasure n)) (hw : w ∈ gaussianAlternatingL2 n)

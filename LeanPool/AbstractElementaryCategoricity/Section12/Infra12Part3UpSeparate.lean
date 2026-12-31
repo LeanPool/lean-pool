@@ -64,20 +64,21 @@ theorem infra_12_3_up_separate (K : AbstractElementaryClass.{u}) [CategoricalUnb
   have hj := fun η => Classical.choose_spec (hleaf η)
   let leaf : (sc.ε.ord.ToType → Bool) → (Set.Iio sc.ε.ord → Bool) :=
     fun b x => b (Ordinal.ToType.mk x)
-  have hsi : ∀ i : Set.Iio sc.ε.ord, Order.succ i.1 ≤ sc.ε.ord := fun i => Order.succ_le_of_lt i.2
-  let refImg : (Σ i : Set.Iio sc.ε.ord, (Set.Iio i.1 → Bool) × β) →
+  have hsi : ∀ i : Set.Iio sc.ε.ord, Order.succ i.val ≤ sc.ε.ord := by
+    intro i; exact Order.succ_le_of_lt i.property
+  let refImg : (Σ i : Set.Iio sc.ε.ord, (Set.Iio i.val → Bool) × β) →
       ((Gb.G U).vertex Finset.univ).carrier := fun p =>
     φ.onVertex Finset.univ ((Tr.R _ le_rfl).le (Finset.subset_univ _)
       ((Tr.incR (hsi p.1) le_rfl).onVertex _
-        ((Tr.b _ (hsi p.1) (branchSnoc p.2.1 false)).onFace _ (Tr.testFace p.1.1 (hsi p.1) p.2.1
-          p.2.2).2
-          (Tr.test p.1.1 (hsi p.1) p.2.1 false p.2.2))))
+        ((Tr.b _ (hsi p.1) (branchSnoc p.2.1 false)).onFace _ (Tr.testFace p.1.val (hsi p.1) p.2.1
+          p.2.2).property
+          (Tr.test p.1.val (hsi p.1) p.2.1 false p.2.2))))
   let A : Set (Occurrence K (glShape m) (W.asSystem hμ U)) := Set.range (fun p =>
     Gb.topOcc U (refImg p))
   have hA : #A ≤ sc.χ := by
     have h1 := Cardinal.mk_range_le_lift (f := fun p => Gb.topOcc U (refImg p))
     have h2 := infra_12_3_sep_params sc hβ
-    have h3 : Cardinal.lift.{u} #(Σ i : Set.Iio sc.ε.ord, (Set.Iio i.1 → Bool) × β) ≤
+    have h3 : Cardinal.lift.{u} #(Σ i : Set.Iio sc.ε.ord, (Set.Iio i.val → Bool) × β) ≤
         Cardinal.lift.{u + 1} sc.χ := by
       simpa using Cardinal.lift_le.{u}.mpr h2
     exact Cardinal.lift_le.{u + 1}.mp (h1.trans h3)
@@ -94,8 +95,9 @@ theorem infra_12_3_up_separate (K : AbstractElementaryClass.{u}) [CategoricalUnb
   let i' : Set.Iio sc.ε.ord := ⟨i, (Order.lt_succ i).trans_le hi⟩
   let ν := branchRestrict ((Order.le_succ i).trans hi) (leaf b1)
   -- the parameter part, read at the top vertex
-  let pv : A → ((Gb.G U).vertex Finset.univ).carrier := fun p => refImg (Classical.choose p.2)
-  have hpv : ∀ p : A, Gb.topOcc U (pv p) = p.1 := fun p => Classical.choose_spec p.2
+  let pv : A → ((Gb.G U).vertex Finset.univ).carrier := fun p =>
+    refImg (Classical.choose p.property)
+  have hpv : ∀ p : A, Gb.topOcc U (pv p) = p.val := fun p => Classical.choose_spec p.property
   have hpv' : ∀ r, pv ⟨Gb.topOcc U (refImg r), ⟨r, rfl⟩⟩ = refImg r := fun r =>
     Gb.topOcc_injective U (hpv _)
   have hlist : ∀ b, Sum.elim (F.image b) F.param = fun k => Gb.topOcc U
@@ -148,13 +150,13 @@ theorem infra_12_3_up_separate (K : AbstractElementaryClass.{u}) [CategoricalUnb
       rw [hg0f, hg1f]
       exact this
     | inr k =>
-      let r : Σ i : Set.Iio sc.ε.ord, (Set.Iio i.1 → Bool) × β := ⟨i', ν, k⟩
+      let r : Σ i : Set.Iio sc.ε.ord, (Set.Iio i.val → Bool) × β := ⟨i', ν, k⟩
       have hr := heuv (Sum.inr ⟨Gb.topOcc U (refImg r), ⟨r, rfl⟩⟩)
       simp only [Sum.elim_inr, hpv'] at hr
       change e (G0 (topTestList _ _ _ _ (Sum.inr k))) = G1 (topTestList _ _ _ _ (Sum.inr k))
       simp only [topTestList, Sum.elim_inr, G0, G1, Language.Embedding.comp_apply]
-      have e0 := hg0t _ (Tr.testFace i hi ν k).2 (Tr.test i hi ν false k)
-      have e1 := hg1t _ (Tr.testFace i hi ν k).2 (Tr.test i hi ν true k)
+      have e0 := hg0t _ (Tr.testFace i hi ν k).property (Tr.test i hi ν false k)
+      have e1 := hg1t _ (Tr.testFace i hi ν k).property (Tr.test i hi ν true k)
       rw [Language.Equiv.coe_toEmbedding, Language.Equiv.coe_toEmbedding, e0, e1,
         ← Tr.test_same i hi ν k]
       exact hr

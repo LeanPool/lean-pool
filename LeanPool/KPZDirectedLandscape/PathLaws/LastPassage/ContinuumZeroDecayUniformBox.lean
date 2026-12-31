@@ -35,26 +35,26 @@ theorem zeroDecay_uniform_box (A₀ a₀ : ℝ) (hA₀ : 0 < A₀) (ha₀ : 0 < 
         ∀ (F : Ω → X → ℝ) (Ck : ℕ → Ω → ℝ),
         (∀ p, Measurable (fun ω => F ω p)) →
         (∀ p, ∀ m : ℝ, 0 < m →
-          μ.real {ω | m * (p.1 3 - p.1 2) ^ ((1 : ℝ) / 3) < |F ω p|} ≤
+          μ.real {ω | m * (p.val 3 - p.val 2) ^ ((1 : ℝ) / 3) < |F ω p|} ≤
             A₀ * Real.exp (-a₀ * m ^ ((3 : ℝ) / 2))) →
         (∀ n, Measurable (Ck n)) → (∀ n ω, 0 ≤ Ck n ω) →
         (∀ n (m : ℝ), 0 < m →
           μ.real {ω | m < Ck n ω} ≤
             A₀ * b ^ 10 * (2 : ℝ) ^ (6 * (n + 1)) *
               Real.exp (-a₀ * m ^ ((3 : ℝ) / 2))) →
-        (∀ n, ∀ᵐ ω ∂μ, ∀ p q, (∀ i, |p.1 i| ≤ b) → (∀ i, |q.1 i| ≤ b) →
-          ((2 : ℝ) ^ (n + 1))⁻¹ ≤ p.1 3 - p.1 2 →
-          ((2 : ℝ) ^ (n + 1))⁻¹ ≤ q.1 3 - q.1 2 →
-          0 < ‖p.1 - q.1‖ →
-          ‖p.1 - q.1‖ ≤ (((2 : ℝ) ^ (n + 1))⁻¹) ^ 3 / b ^ 3 →
-          |F ω p - F ω q| ≤ Ck n ω * ‖p.1 - q.1‖ ^ ((1 : ℝ) / 3) *
-            (Real.log (‖p.1 - q.1‖⁻¹)) ^ ((2 : ℝ) / 3)) →
+        (∀ n, ∀ᵐ ω ∂μ, ∀ p q, (∀ i, |p.val i| ≤ b) → (∀ i, |q.val i| ≤ b) →
+          ((2 : ℝ) ^ (n + 1))⁻¹ ≤ p.val 3 - p.val 2 →
+          ((2 : ℝ) ^ (n + 1))⁻¹ ≤ q.val 3 - q.val 2 →
+          0 < ‖p.val - q.val‖ →
+          ‖p.val - q.val‖ ≤ (((2 : ℝ) ^ (n + 1))⁻¹) ^ 3 / b ^ 3 →
+          |F ω p - F ω q| ≤ Ck n ω * ‖p.val - q.val‖ ^ ((1 : ℝ) / 3) *
+            (Real.log (‖p.val - q.val‖⁻¹)) ^ ((2 : ℝ) / 3)) →
         ∃ H : Ω → ℝ, Measurable H ∧ (∀ ω, 0 ≤ H ω) ∧
           (∀ m : ℝ, 0 < m → μ.real {ω | m < H ω} ≤
             C * b ^ 12 * Real.exp (-a * m ^ ((3 : ℝ) / 2))) ∧
-          ∀ᵐ ω ∂μ, ∀ p, (∀ i, |p.1 i| ≤ b) →
-            |F ω p| ≤ H ω * (p.1 3 - p.1 2) ^ ((1 : ℝ) / 3) *
-              (Real.log (4 * b / (p.1 3 - p.1 2))) ^ ((4 : ℝ) / 3) := by
+          ∀ᵐ ω ∂μ, ∀ p, (∀ i, |p.val i| ≤ b) →
+            |F ω p| ≤ H ω * (p.val 3 - p.val 2) ^ ((1 : ℝ) / 3) *
+              (Real.log (4 * b / (p.val 3 - p.val 2))) ^ ((4 : ℝ) / 3) := by
   obtain ⟨Cn, dn, hCn, hdn, hnetProvider⟩ :=
     zeroDecay_net_random_constant (9 ^ 4) 32 A₀ a₀ (by positivity) (by norm_num) hA₀ ha₀
   obtain ⟨Cp, dp, hCp, hdp, hpairProvider⟩ :=
@@ -67,8 +67,8 @@ theorem zeroDecay_uniform_box (A₀ a₀ : ℝ) (hA₀ : 0 < A₀) (ha₀ : 0 < 
   refine ⟨C, a, hC, ha, ?_⟩
   intro Ω _ μ _ b hb F Ck hFmeas hFtail hCmeas hCnonneg hCtail hnear
   let E (n : ℕ) := ↥(zeroDecayNet b (n + 1))
-  let dur (n : ℕ) (p : E n) := p.1.1 3 - p.1.1 2
-  let G (n : ℕ) (p : E n) (ω : Ω) := F ω p.1
+  let dur (n : ℕ) (p : E n) := p.val.val 3 - p.val.val 2
+  let G (n : ℕ) (p : E n) (ω : Ω) := F ω p.val
   -- Use the finite-net count at the shifted level, converting its exponent to ℝ.
   have hcard (n : ℕ) : (Fintype.card (E n) : ℝ) ≤
       9 ^ 4 * b ^ 16 * (2 : ℝ) ^ (12 * ((n : ℝ) + 1)) := by
@@ -84,25 +84,25 @@ theorem zeroDecay_uniform_box (A₀ a₀ : ℝ) (hA₀ : 0 < A₀) (ha₀ : 0 < 
   have hdur (n : ℕ) (p : E n) :
       (2 : ℝ) ^ (-((n : ℝ) + 1)) ≤ dur n p ∧
       dur n p ≤ 32 * b * (2 : ℝ) ^ (-((n : ℝ) + 1)) ∧ dur n p ≤ 2 * b := by
-    have hp := (mem_zeroDecayNet hb (n + 1) p.1).mp p.2
+    have hp := (mem_zeroDecayNet hb (n + 1) p.val).mp p.property
     have hpow : zeroDecayScale (n + 1) = (2 : ℝ) ^ (-((n : ℝ) + 1)) := by
       calc
         zeroDecayScale (n + 1) = ((2 : ℝ) ^ (((n + 1 : ℕ) : ℝ)))⁻¹ := by
           rw [zeroDecayScale, Real.rpow_natCast]
         _ = (2 : ℝ) ^ (-((n : ℝ) + 1)) := by
           rw [Nat.cast_add, Nat.cast_one, Real.rpow_neg (by norm_num)]
-    have ht₀ : -b ≤ p.1.1 2 := (abs_le.mp (hp.1 2)).1
-    have ht₁ : p.1.1 3 ≤ b := (abs_le.mp (hp.1 3)).2
+    have ht₀ : -b ≤ p.val.val 2 := (abs_le.mp (hp.1 2)).1
+    have ht₁ : p.val.val 3 ≤ b := (abs_le.mp (hp.1 3)).2
     have hbox : dur n p ≤ 2 * b := by
       dsimp [dur]
       linarith
     rw [← hpow]
     exact ⟨hp.2.1, hp.2.2.1, hbox⟩
-  have hGmeas (n : ℕ) (p : E n) : Measurable (G n p) := hFmeas p.1
+  have hGmeas (n : ℕ) (p : E n) : Measurable (G n p) := hFmeas p.val
   have hGtail (n : ℕ) (p : E n) (u : ℝ) (hu : 0 < u) :
       μ.real {ω | u * (dur n p) ^ ((1 : ℝ) / 3) < |G n p ω|} ≤
         A₀ * Real.exp (-a₀ * u ^ ((3 : ℝ) / 2)) := by
-    simpa only [G, dur] using hFtail p.1 u hu
+    simpa only [G, dur] using hFtail p.val u hu
   obtain ⟨Anet, hAnetMeas, hAnetNonneg, hAnetBound, hAnetTail⟩ :=
     hnetProvider μ b hb E dur G hcard hdur hGmeas hGtail
   obtain ⟨Apair, hApairMeas, hApairNonneg, hApairTail, hApairBound⟩ :=
@@ -171,8 +171,8 @@ theorem zeroDecay_uniform_box (A₀ a₀ : ℝ) (hA₀ : 0 < A₀) (ha₀ : 0 < 
     filter_upwards [hAnetBound, hApairBound] with ω hnet hpair
     intro p hp
     have hcentered : ∀ k : ℕ, 1 ≤ k → ∀ q ∈ zeroDecayNet b k,
-        |F ω q| ≤ Anet ω * (q.1 3 - q.1 2) ^ ((1 : ℝ) / 3) *
-          (Real.log (4 * b / (q.1 3 - q.1 2))) ^ ((2 : ℝ) / 3) := by
+        |F ω q| ≤ Anet ω * (q.val 3 - q.val 2) ^ ((1 : ℝ) / 3) *
+          (Real.log (4 * b / (q.val 3 - q.val 2))) ^ ((2 : ℝ) / 3) := by
       intro k hk q hq
       have hk' : (k - 1) + 1 = k := by omega
       let q' : ↥(zeroDecayNet b ((k - 1) + 1)) := ⟨q, by simpa [hk'] using hq⟩

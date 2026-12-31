@@ -52,17 +52,17 @@ private theorem cone_rounded_support_gap (μ : PtNorm 1) (hC1 : IsC1HolderOnCirc
     {x : Vertex 1} {n : ℕ} (t : ℝ) (hW : 0 ≤ (n : ℝ) - x.1) :
     let W := (n : ℝ) - x.1
     let b := round (W * t + (x.2 0 : ℝ))
-    let D := fderiv ℝ (fun v => μ.1 v) (pt2 1 t)
-    μ.1 (point (vtx n b) - point x) - D (point (vtx n b) - point x) ≤ μ.1 (pt2 0 1) := by
+    let D := fderiv ℝ (fun v => μ.val v) (pt2 1 t)
+    μ.val (point (vtx n b) - point x) - D (point (vtx n b) - point x) ≤ μ.val (pt2 0 1) := by
   intro W b D
   let e := (b : ℝ) - x.2 0 - W * t
   have he : |e| ≤ 1 / 2 := by
     rw [show e = (b : ℝ) - (W * t + x.2 0) by dsimp only [e]; ring, abs_sub_comm]
     exact abs_sub_round _
   have hD := fderiv_apply_le_norm μ (cone_pt2_one_ne_zero t) (hC1.1 _ (cone_pt2_one_ne_zero t))
-  have hself : D (pt2 1 t) = μ.1 (pt2 1 t) :=
+  have hself : D (pt2 1 t) = μ.val (pt2 1 t) :=
     fderiv_apply_self μ (cone_pt2_one_ne_zero t) (hC1.1 _ (cone_pt2_one_ne_zero t))
-  have ht := map_add_le_add μ.1 (W • pt2 1 t) (e • pt2 0 1)
+  have ht := map_add_le_add μ.val (W • pt2 1 t) (e • pt2 0 1)
   have hl := hD (-(e • pt2 0 1))
   rw [map_neg, map_neg_eq_map, map_smul, smul_eq_mul, map_smul_eq_mul, Real.norm_eq_abs] at hl
   simp only [map_smul_eq_mul, Real.norm_eq_abs] at ht
@@ -70,19 +70,19 @@ private theorem cone_rounded_support_gap (μ : PtNorm 1) (hC1 : IsC1HolderOnCirc
   rw [abs_of_nonneg hW'] at ht
   have hd : point (vtx n b) - point x = W • pt2 1 t + e • pt2 0 1 :=
     cone_rounded_displacement x n t
-  change μ.1 (point (vtx n b) - point x) - D (point (vtx n b) - point x) ≤ _
+  change μ.val (point (vtx n b) - point x) - D (point (vtx n b) - point x) ≤ _
   rw [hd, D.map_add, D.map_smul, D.map_smul, smul_eq_mul, smul_eq_mul, hself]
-  linarith only [ht, hl, mul_le_mul_of_nonneg_right he (apply_nonneg μ.1 (pt2 0 1))]
+  linarith only [ht, hl, mul_le_mul_of_nonneg_right he (apply_nonneg μ.val (pt2 0 1))]
 
 private theorem cone_terminal_price_lipschitz {μ : PtNorm 1} {κ η p : ℝ} {ψ : ℤ → ℝ}
-    (hη : η ≤ κ) (hp : |p| ≤ μ.1 (pt2 0 1) - 2 * κ)
+    (hη : η ≤ κ) (hp : |p| ≤ μ.val (pt2 0 1) - 2 * κ)
     (hψ : ∀ a b : ℤ, |ψ a - ψ b| ≤ η * |(a : ℝ) - b|) (a b : ℤ) :
-    |(-p * a + ψ a) - (-p * b + ψ b)| ≤ (μ.1 (pt2 0 1) - κ) * |(a : ℝ) - b| := by
+    |(-p * a + ψ a) - (-p * b + ψ b)| ≤ (μ.val (pt2 0 1) - κ) * |(a : ℝ) - b| := by
   rw [show (-p * a + ψ a) - (-p * b + ψ b) =
     -p * ((a : ℝ) - b) + (ψ a - ψ b) by ring]
   exact (abs_add_le _ _).trans (by
     rw [abs_mul, abs_neg]
-    have h := mul_le_mul_of_nonneg_right (show |p| + η ≤ μ.1 (pt2 0 1) - κ by linarith only [hη,
+    have h := mul_le_mul_of_nonneg_right (show |p| + η ≤ μ.val (pt2 0 1) - κ by linarith only [hη,
       hp])
       (abs_nonneg ((a : ℝ) - b))
     rw [add_mul] at h
@@ -98,14 +98,14 @@ theorem cone_exists_terminal_chord_bound (μ : PtNorm 1) (hC1 : IsC1HolderOnCirc
       {t p : ℝ} {ψ : ℤ → ℝ}, M ≤ S → N * S ≤ (n : ℝ) → 2 ≤ n →
       InStrip 0 n z → (n : ℝ) - z.1 ≤ Λ * S →
       PowRegularFrom μ n z K A₀ a (Real.sqrt S) ω →
-      |t| ≤ T → deriv (slopeCost μ) t = p → |p| ≤ μ.1 (pt2 0 1) - 2 * κ →
+      |t| ≤ T → deriv (slopeCost μ) t = p → |p| ≤ μ.val (pt2 0 1) - 2 * κ →
       (∀ a b : ℤ, |ψ a - ψ b| ≤ η * |(a : ℝ) - b|) →
       ∀ {i y : ℤ} (q : (latticeGraph 1).Walk (vtx 0 i) (vtx n y)) {j k : ℕ},
       PowNearTerminal n ω (fun y : ℤ => -p * y + ψ y) i y q 3 →
       j ≤ k → ‖point (q.getVert j) - point z‖ ≤ B * S →
       ‖point (q.getVert k) - point z‖ ≤ B * S →
-      μ.1 (point (q.getVert k) - point (q.getVert j)) -
-        fderiv ℝ (fun v => μ.1 v) (pt2 1 t) (point (q.getVert k) - point (q.getVert j)) ≤ ε * S :=
+      μ.val (point (q.getVert k) - point (q.getVert j)) -
+        fderiv ℝ (fun v => μ.val v) (pt2 1 t) (point (q.getVert k) - point (q.getVert j)) ≤ ε * S :=
         by
   obtain ⟨B₀, M₀, hB₀, hM₀, hheight⟩ := powPatch_exists_exitHeight_bound μ A₀ a κ hA₀ ha hκ
   let V := max B Λ
@@ -124,7 +124,7 @@ theorem cone_exists_terminal_chord_bound (μ : PtNorm 1) (hC1 : IsC1HolderOnCirc
   have hη : 0 < η := lt_min hκ (by positivity)
   have hd : 0 < d := by dsimp only [d]; positivity
   obtain ⟨M₁, hM₁, hlocal⟩ := powPatch_local_estimates A₀ a d hA₀ ha hd
-  let m := μ.1 (pt2 0 1)
+  let m := μ.val (pt2 0 1)
   let M := max M₀ (max M₁ (4 * (m + 3) / ε))
   let N := max 1 (10 * d * H)
   refine ⟨η, M, N, hη, hM₀.trans (le_max_left _ _), le_max_left _ _, ?_⟩
@@ -133,7 +133,7 @@ theorem cone_exists_terminal_chord_bound (μ : PtNorm 1) (hC1 : IsC1HolderOnCirc
   let W := (n : ℝ) - x.1
   let b := round (W * t + (x.2 0 : ℝ))
   let e := (b : ℝ) - x.2 0 - W * t
-  let D := fderiv ℝ (fun v => μ.1 v) (pt2 1 t)
+  let D := fderiv ℝ (fun v => μ.val v) (pt2 1 t)
   have hS : 1 ≤ S := (hM₀.trans (le_max_left _ _)).trans hMS
   have hSp : 0 < S := zero_lt_one.trans_le hS
   have hsqrt := Real.sqrt_le_self_iff.mpr (Or.inr hS)
@@ -192,7 +192,7 @@ theorem cone_exists_terminal_chord_bound (μ : PtNorm 1) (hC1 : IsC1HolderOnCirc
   have hcmp := powPatch_suffix_cost_le_stripTime hroute j
     (contact_stripTime_lt_top (by exact_mod_cast hn) ω hx hb).ne
   have hround := cone_rounded_support_gap μ hC1 t hW
-  change μ.1 (point (vtx n b) - point x) - D (point (vtx n b) - point x) ≤ m at hround
+  change μ.val (point (vtx n b) - point x) - D (point (vtx n b) - point x) ≤ m at hround
   have hdiff : D (point (vtx n y) - point x) - D (point (vtx n b) - point x) =
       p * ((y : ℝ) - b) := by
     have hchart (c : ℤ) :

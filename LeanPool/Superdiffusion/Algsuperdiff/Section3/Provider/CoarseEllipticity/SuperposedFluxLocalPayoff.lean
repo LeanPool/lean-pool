@@ -102,7 +102,7 @@ theorem descendantInverseBlock_le_superposedFluxBasis_ae
             (whitneyScale M R.scale (E : ℝ) b k₀
               (translateCutoffSample (triadicCubeShift R) omega)) n,
           cubeSupBound Q Q.scale L
-              (translateCutoffSample (triadicCubeShift R) omega).1 ≤
+              (translateCutoffSample (triadicCubeShift R) omega).val ≤
             whitneyWaveLayerScale M R.scale
               (whitneyScale M R.scale (E : ℝ) b k₀
                 (translateCutoffSample (triadicCubeShift R) omega)) n L * t) →
@@ -126,7 +126,7 @@ theorem descendantInverseBlock_le_superposedFluxBasis_ae
       (hsepSet M R.scale (E : ℝ) b omega).Nonempty →
       (∀ (n : ℕ), ∀ Q ∈ whitneyLayer (d := d) R.scale
           (whitneyScale M R.scale (E : ℝ) b k₀ omega) n,
-        cubeSupBound Q Q.scale L omega.1 ≤
+        cubeSupBound Q Q.scale L omega.val ≤
           whitneyWaveLayerScale M R.scale
             (whitneyScale M R.scale (E : ℝ) b k₀ omega) n L * t) →
       cutoffSigmaStarInvBlockFamily M L
@@ -154,7 +154,7 @@ theorem descendantInverseBlock_le_superposedFluxBasis_ae
       (hsepSet M R.scale (E : ℝ) b omega).Nonempty →
       (∀ (n : ℕ), ∀ Q ∈ whitneyLayer (d := d) R.scale
           (whitneyScale M R.scale (E : ℝ) b k₀ omega) n,
-        cubeSupBound Q Q.scale L omega.1 ≤
+        cubeSupBound Q Q.scale L omega.val ≤
           whitneyWaveLayerScale M R.scale
             (whitneyScale M R.scale (E : ℝ) b k₀ omega) n L * t) →
       cutoffSigmaStarInvBlockFamily M L
@@ -172,7 +172,7 @@ theorem descendantInverseBlock_le_superposedFluxBasis_ae
           (whitneyScale M R.scale (E : ℝ) b k₀
             (translateCutoffSample (triadicCubeShift R) omega)) n,
         cubeSupBound Q Q.scale L
-            (translateCutoffSample (triadicCubeShift R) omega).1 ≤
+            (translateCutoffSample (triadicCubeShift R) omega).val ≤
           whitneyWaveLayerScale M R.scale
             (whitneyScale M R.scale (E : ℝ) b k₀
               (translateCutoffSample (triadicCubeShift R) omega)) n L * t) →
@@ -189,7 +189,7 @@ theorem descendantInverseBlock_le_superposedFluxBasis_ae
         (hsepSet M R.scale (E : ℝ) b omega).Nonempty →
         (∀ (n : ℕ), ∀ Q ∈ whitneyLayer (d := d) R.scale
             (whitneyScale M R.scale (E : ℝ) b k₀ omega) n,
-          cubeSupBound Q Q.scale L omega.1 ≤
+          cubeSupBound Q Q.scale L omega.val ≤
             whitneyWaveLayerScale M R.scale
               (whitneyScale M R.scale (E : ℝ) b k₀ omega) n L * t) →
         cutoffSigmaStarInvBlockFamily M L

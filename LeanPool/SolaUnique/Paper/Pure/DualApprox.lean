@@ -87,7 +87,7 @@ private theorem neumann_dual_approx {n : ℕ} (Ω : TopologicalSpace.Opens (Fin 
 /-- `lem:dual-approx`: approximation in the energy dual.
 For an energy measure `α` on `𝓜`, with pairing `⟨α, ·⟩ ∈ V'`, and `ε > 0` there is
 `f ∈ C_c^∞(Ω)` with `‖f‖_{L¹(Ω)} ≤ |α|(𝓜) + ε`, `‖f dx - α‖_{V'} ≤ ε` and, in the Neumann
-problem, `∫_Ω f dx = α(Ω̄)`. The functional `f dx ∈ V'` is `φ ↦ ∫_Ω f φ dx`. -/
+problem, `∫_Ω f dx = α(Ω‾)`. The functional `f dx ∈ V'` is `φ ↦ ∫_Ω f φ dx`. -/
 theorem lem_dual_approx {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
     (hΩc : IsConnected (Ω : Set (Fin n → ℝ)))

@@ -78,7 +78,7 @@ theorem continuous_spine : Continuous spine :=
 
 /-- Projection onto the row coordinate is a continuous left inverse to the spine. -/
 theorem isEmbedding_spine : IsEmbedding spine :=
-  IsEmbedding.of_leftInverse (fun _ ↦ rfl) (continuous_snd.comp continuous_subtype_val)
+  IsEmbedding.of_leftInverse (fun _ ↦ rfl) (continuous_snd.comp continuous_subtypeVal)
     continuous_spine
 
 /-- The inclusion of each row is continuous. -/
@@ -90,7 +90,7 @@ def row (n : ℕ) : Set Space := (fun x : Space ↦ x.val.2) ⁻¹' {Ultrafilter
 
 /-- Each finite row is clopen. -/
 theorem isClopen_row (n : ℕ) : IsClopen (row n) :=
-  (UltrafilterNat.isClopen_singleton_ofNat n).preimage (continuous_snd.comp continuous_subtype_val)
+  (UltrafilterNat.isClopen_singleton_ofNat n).preimage (continuous_snd.comp continuous_subtypeVal)
 
 /-- A marked point lies on its own row alone. -/
 @[simp] theorem topPt_mem_row (i n : ℕ) : topPt i ∈ row n ↔ i = n :=
@@ -122,7 +122,7 @@ theorem range_topPt : range topPt = (fun x : Space ↦ x.val.1) ⁻¹' {q} := by
 theorem isClosed_topPts (D : Set ℕ) : IsClosed (topPt '' D) := by
   have hclosed : IsClosed (range topPt) := by
     rw [range_topPt]
-    exact isClosed_singleton.preimage (continuous_fst.comp continuous_subtype_val)
+    exact isClosed_singleton.preimage (continuous_fst.comp continuous_subtypeVal)
   have he : topPt '' D = range topPt \ ⋃ n ∈ Dᶜ, row n := by
     ext x
     constructor
@@ -158,7 +158,7 @@ def keep (D : Set ℕ) : Set Space := (fun x : Space ↦ x.val.2) ⁻¹' Ultrafi
 
 /-- Keeping the rows indexed by an ultrafilter member gives a clopen subspace. -/
 theorem isClopen_keep {D : Set ℕ} (hD : D ∈ freeU) : IsClopen (keep D) :=
-  (UltrafilterNat.isClopen_opt hD).preimage (continuous_snd.comp continuous_subtype_val)
+  (UltrafilterNat.isClopen_opt hD).preimage (continuous_snd.comp continuous_subtypeVal)
 
 /-- On any ultrafilter-large collection of rows, a clopen neighbourhood of the lower point
 contains ultrafilter-many marked points. -/
@@ -252,7 +252,7 @@ theorem range_slice (n : ℕ) : range (slice n) = row n := by
 
 /-- Each copy of the punctured fan is openly embedded. -/
 theorem isOpenEmbedding_slice (n : ℕ) : IsOpenEmbedding (slice n) :=
-  ⟨IsEmbedding.of_leftInverse (fun _ ↦ rfl) (continuous_fst.comp continuous_subtype_val)
+  ⟨IsEmbedding.of_leftInverse (fun _ ↦ rfl) (continuous_fst.comp continuous_subtypeVal)
       (continuous_slice n),
     range_slice n ▸ (isClopen_row n).isOpen⟩
 

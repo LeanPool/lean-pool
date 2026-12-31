@@ -109,7 +109,7 @@ private theorem regFlatMean_ae_box (F : Measure ℝ≥0) [IsProbabilityMeasure F
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
     ∃ K : ℝ, 0 < K ∧ ∀ᵐ ω ∂P, ∀ M : ℕ, ∀ᶠ j in atTop,
       ∀ z : Vertex 1, ‖point z - point 0‖ ≤ (M : ℝ) * regFlatMean_count j →
-        |(passageTime ω 0 z : ℝ) - μ.1 (point z - point 0)| ≤
+        |(passageTime ω 0 z : ℝ) - μ.val (point z - point 0)| ≤
           K * ((M + 1 : ℝ) * regFlatMean_count j) ^ (3 / 4 : ℝ) := by
   obtain ⟨K, hK, htest⟩ :=
     measure_exists_abs_passageTime_sub_timeConstant_gt_of_mem_finset_le F hW
@@ -117,7 +117,7 @@ private theorem regFlatMean_ae_box (F : Measure ℝ≥0) [IsProbabilityMeasure F
   let S (j : ℕ) := stripCompareBox 0 (M * regFlatMean_count j)
   let E (j : ℕ) := {ω | ∃ x ∈ S j, ∃ y ∈ S j,
     K * (max (regFlatMean_count j : ℝ) ‖point y - point x‖) ^ (3 / 4 : ℝ) <
-      |(passageTime ω x y : ℝ) - μ.1 (point y - point x)|}
+      |(passageTime ω x y : ℝ) - μ.val (point y - point x)|}
   let g (j : ℕ) := (2 * (M : ℝ) + 1) ^ 4 * ((j : ℝ) + 1) ^ 8 * Real.exp (-(j : ℝ) - 1)
   have hg (j : ℕ) : 0 ≤ g j := by dsimp [g]; positivity
   have hs : Summable g := by
@@ -156,7 +156,7 @@ private theorem regFlatMean_ae_box (F : Measure ℝ≥0) [IsProbabilityMeasure F
   have h0 : (0 : Vertex 1) ∈ S j :=
     stripCompare_mem_box (by rw [sub_self, norm_zero]; positivity)
   have hz' : z ∈ S j := stripCompare_mem_box (by simpa only [Nat.cast_mul] using hz)
-  have htest' : |(passageTime ω 0 z : ℝ) - μ.1 (point z - point 0)| ≤
+  have htest' : |(passageTime ω 0 z : ℝ) - μ.val (point z - point 0)| ≤
       K * (max (regFlatMean_count j : ℝ) ‖point z - point 0‖) ^ (3 / 4 : ℝ) :=
     le_of_not_gt fun h => hj ⟨0, h0, z, hz', h⟩
   have hk₀ : (0 : ℝ) ≤ regFlatMean_count j := by positivity
@@ -233,14 +233,14 @@ private theorem regFlatMean_origin_nonneg (F : Measure ℝ≥0) [IsProbabilityMe
       simp only [Int.cast_mul, Int.cast_natCast, Int.cast_zero, sub_zero, abs_of_nonneg
         (mul_nonneg (Nat.cast_nonneg (α := ℝ) n) hk₀.le)] at hh
       exact hh.trans (by linarith only [hYbound])
-    have hfree := (neg_abs_le ((passageTime ω 0 z : ℝ) - μ.1 (point z - point 0))).trans'
+    have hfree := (neg_abs_le ((passageTime ω 0 z : ℝ) - μ.val (point z - point 0))).trans'
       (neg_le_neg (hboxj z hd))
     change -(K * ((M + 1 : ℝ) * k) ^ (3 / 4 : ℝ)) ≤
-      (passageTime ω 0 z : ℝ) - μ.1 (point z - point 0) at hfree
+      (passageTime ω 0 z : ℝ) - μ.val (point z - point 0) at hfree
     have hlin := regLinear_le_timeConstant μ t b hb 0 ((n : ℤ) * k) 0 (Y k ω)
     have hs : -(K * ((M + 1 : ℝ) * k) ^ (3 / 4 : ℝ)) ≤ ∑ j ∈ Finset.range k, X j ω :=
       (show _ ≤ (passageTime ω 0 z : ℝ) - regLinear μ t b 0 z by
-        change regLinear μ t b 0 z ≤ μ.1 (point z - point 0) at hlin
+        change regLinear μ t b 0 z ≤ μ.val (point z - point 0) at hlin
         linarith only [hfree, hlin]).trans (hcmp k hk).2
     change -(K * (M + 1 : ℝ) ^ (3 / 4 : ℝ)) * (k : ℝ) ^ (-(1 / 4 : ℝ)) ≤
       (k : ℝ)⁻¹ * ∑ j ∈ Finset.range k, X j ω
@@ -364,10 +364,10 @@ private theorem regFlatMean_restricted_strip {Ω : Type} [MeasurableSpace Ω]
         (ENNReal.rpow_le_rpow (prob_le_one : P E ≤ 1) (by norm_num : (0 : ℝ) ≤ 1 / 2))
         (ENNReal.ofReal (D * B))
 
-/-- The expected positive part of the flat crossing cost is at most a constant times
-the intrinsic scale, conditional on intrinsic regularity and the wide-chart estimates. -/
-theorem reg_integral_flat_posPart_le_of_atom_lt_half_of_inputs
-    (h_int_scaleR_growth_and_isC1HolderOnCircle : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+/-- The statement assumed as `h_int_scaleR_growth_and_isC1HolderOnCircle` in
+`reg_integral_flat_posPart_le_of_atom_lt_half_of_inputs`. -/
+private abbrev IntScaleRGrowthAndIsC1HolderOnCircleInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
         (_hatom : F {minWeight F} < 1 / 2)
         (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
@@ -376,8 +376,12 @@ theorem reg_integral_flat_posPart_le_of_atom_lt_half_of_inputs
           ∃ c : ℝ, 0 < c ∧ ∀ t : ℝ, |t| ≤ 1 → ∀ r s : ℝ, 1 ≤ r → r ≤ s →
             c * (s / r) ^ (1 / 10 : ℝ) * scaleR μ r t ≤ scaleR μ s t ∧
             scaleR μ s t ≤ Real.sqrt (s / r) * scaleR μ r t ∧
-            c * s ^ (1 / 4 : ℝ) ≤ scaleR μ s t)
-    (h_reg_scaleR_bounds_wide_chart : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+            c * s ^ (1 / 4 : ℝ) ≤ scaleR μ s t
+
+/-- The statement assumed as `h_reg_scaleR_bounds_wide_chart` in
+`reg_integral_flat_posPart_le_of_atom_lt_half_of_inputs`. -/
+private abbrev RegScaleRBoundsWideChartInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
         (_hatom : F {minWeight F} < 1 / 2)
         (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
@@ -387,8 +391,12 @@ theorem reg_integral_flat_posPart_le_of_atom_lt_half_of_inputs
             c * (s / r) ^ (1 / 10 : ℝ) * scaleR μ r t ≤ scaleR μ s t ∧
             scaleR μ s t ≤ Real.sqrt (s / r) * scaleR μ r t ∧
             c * s ^ (1 / 4 : ℝ) ≤ scaleR μ s t ∧
-            scaleR μ s t ≤ C * s ^ ((1 : ℝ) / 2 - ξ))
-    (h_reg_passageTime_scaleR_bounds_wide_chart : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+            scaleR μ s t ≤ C * s ^ ((1 : ℝ) / 2 - ξ)
+
+/-- The statement assumed as `h_reg_passageTime_scaleR_bounds_wide_chart` in
+`reg_integral_flat_posPart_le_of_atom_lt_half_of_inputs`. -/
+private abbrev RegPassageTimeScaleRBoundsWideChartInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
         (_hatom : F {minWeight F} < 1 / 2)
         (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
@@ -405,12 +413,18 @@ theorem reg_integral_flat_posPart_le_of_atom_lt_half_of_inputs
               ENNReal.ofReal (Real.exp (-x))) ∧
           ENNReal.ofReal c ≤
             P {ω | (passageTime ω 0 (vtx n (round ((n : ℝ) * t))) : ℝ) <
-                n * slopeCost μ t - c * scaleR μ n t})
+                n * slopeCost μ t - c * scaleR μ n t}
+
+/-- The proof of `reg_integral_flat_posPart_le_of_atom_lt_half_of_inputs`, stated with names for
+its long hypotheses. -/
+private theorem reg_integral_flat_posPart_le_of_atom_lt_half_of_inputs_core
+    (h_int_scaleR_growth_and_isC1HolderOnCircle : IntScaleRGrowthAndIsC1HolderOnCircleInput)
+    (h_reg_scaleR_bounds_wide_chart : RegScaleRBoundsWideChartInput)
+    (h_reg_passageTime_scaleR_bounds_wide_chart : RegPassageTimeScaleRBoundsWideChartInput)
     (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2)
-    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
-    (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
+    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
     ∃ C : ℝ, 0 < C ∧ ∃ N : ℕ, 2 ≤ N ∧
       ∀ t : ℝ, |t| ≤ 7 / 4 → ∀ n : ℕ, N ≤ n → ∀ a a' x : ℤ, |a' - a| = n →
         (∫ ω, max 0 (regFlat μ t (deriv (slopeCost μ) t) a a' x ω).toReal ∂P) ≤
@@ -427,7 +441,7 @@ theorem reg_integral_flat_posPart_le_of_atom_lt_half_of_inputs
   obtain ⟨H, hH, hcmp⟩ := hcmp 2
   obtain ⟨A, D, hA, hD, hpath⟩ := powTree_strip_path_tail F hexp P hP
   obtain ⟨B, hB, hmoment⟩ := regFlatMean_exists_restricted_moment
-  let R := μ.1 (pt2 0 1) / 2
+  let R := μ.val (pt2 0 1) / 2
   have hR : 0 ≤ R := div_nonneg (apply_nonneg _ _) (by norm_num)
   have hlogNat : ∀ᶠ n : ℕ in atTop, ‖Real.log n ^ L‖ ≤ 1 * ‖(n : ℝ) ^ (1 / 4 : ℝ)‖ :=
     tendsto_natCast_atTop_atTop.eventually
@@ -459,7 +473,7 @@ theorem reg_integral_flat_posPart_le_of_atom_lt_half_of_inputs
     simp only [Int.cast_natCast, Int.cast_zero, sub_zero]
     rw [show (slopeCost μ t - b * t) * n + b * (y : ℝ) - n * slopeCost μ t =
       b * ((y : ℝ) - n * t) by ring, abs_mul]
-    change |b| * |(y : ℝ) - n * t| ≤ (μ.1 (pt2 0 1)) / 2
+    change |b| * |(y : ℝ) - n * t| ≤ (μ.val (pt2 0 1)) / 2
     rw [div_eq_mul_inv]
     exact mul_le_mul (powTree_abs_deriv_le μ t)
       (by simpa only [one_div] using hround) (abs_nonneg _) (apply_nonneg _ _)
@@ -589,5 +603,60 @@ theorem reg_integral_flat_posPart_le_of_atom_lt_half_of_inputs
   dsimp only [C]
   rw [add_assoc L R, add_div L, add_mul, add_mul]
   nlinarith only [hgq, hconst]
+
+/-- The expected positive part of the flat crossing cost is at most a constant times
+the intrinsic scale, conditional on intrinsic regularity and the wide-chart estimates. -/
+theorem reg_integral_flat_posPart_le_of_atom_lt_half_of_inputs
+    (h_int_scaleR_growth_and_isC1HolderOnCircle : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+        (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+        (_hatom : F {minWeight F} < 1 / 2)
+        (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+        (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+        IsC1HolderOnCircle μ (1 / 2) ∧
+          ∃ c : ℝ, 0 < c ∧ ∀ t : ℝ, |t| ≤ 1 → ∀ r s : ℝ, 1 ≤ r → r ≤ s →
+            c * (s / r) ^ (1 / 10 : ℝ) * scaleR μ r t ≤ scaleR μ s t ∧
+            scaleR μ s t ≤ Real.sqrt (s / r) * scaleR μ r t ∧
+            c * s ^ (1 / 4 : ℝ) ≤ scaleR μ s t)
+    (h_reg_scaleR_bounds_wide_chart : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+        (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+        (_hatom : F {minWeight F} < 1 / 2)
+        (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+        (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+        ∃ c C ξ : ℝ, 0 < c ∧ 0 < C ∧ 0 < ξ ∧ ξ ≤ 1 / 6 ∧
+          ∀ t : ℝ, |t| ≤ 2 → ∀ r s : ℝ, 1 ≤ r → r ≤ s →
+            c * (s / r) ^ (1 / 10 : ℝ) * scaleR μ r t ≤ scaleR μ s t ∧
+            scaleR μ s t ≤ Real.sqrt (s / r) * scaleR μ r t ∧
+            c * s ^ (1 / 4 : ℝ) ≤ scaleR μ s t ∧
+            scaleR μ s t ≤ C * s ^ ((1 : ℝ) / 2 - ξ))
+    (h_reg_passageTime_scaleR_bounds_wide_chart : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+        (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+        (_hatom : F {minWeight F} < 1 / 2)
+        (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+        (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+        ∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∃ n₀ : ℕ, ∀ t : ℝ, |t| ≤ 2 → ∀ n : ℕ, n₀ ≤ n →
+          AEMeasurable (fun ω => (passageTime ω 0 (vtx n (round ((n : ℝ) * t))) : ℝ)) P ∧
+          ENNReal.ofReal ((c * scaleR μ n t) ^ 2) ≤
+              evariance (fun ω => (passageTime ω 0 (vtx n (round ((n : ℝ) * t))) : ℝ)) P ∧
+          evariance (fun ω => (passageTime ω 0 (vtx n (round ((n : ℝ) * t))) : ℝ)) P ≤
+              ENNReal.ofReal ((C * scaleR μ n t) ^ 2) ∧
+          (∀ x : ℝ, 1 ≤ x →
+            P {ω | C * x ^ 2 * scaleR μ n t <
+                |(passageTime ω 0 (vtx n (round ((n : ℝ) * t))) : ℝ) - n * slopeCost μ t|} ≤
+              ENNReal.ofReal (Real.exp (-x))) ∧
+          ENNReal.ofReal c ≤
+            P {ω | (passageTime ω 0 (vtx n (round ((n : ℝ) * t))) : ℝ) <
+                n * slopeCost μ t - c * scaleR μ n t})
+    (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+    (hatom : F {minWeight F} < 1 / 2)
+    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
+    ∃ C : ℝ, 0 < C ∧ ∃ N : ℕ, 2 ≤ N ∧
+      ∀ t : ℝ, |t| ≤ 7 / 4 → ∀ n : ℕ, N ≤ n → ∀ a a' x : ℤ, |a' - a| = n →
+        (∫ ω, max 0 (regFlat μ t (deriv (slopeCost μ) t) a a' x ω).toReal ∂P) ≤
+          C * scaleR μ n t :=
+  reg_integral_flat_posPart_le_of_atom_lt_half_of_inputs_core
+    h_int_scaleR_growth_and_isC1HolderOnCircle h_reg_scaleR_bounds_wide_chart
+    h_reg_passageTime_scaleR_bounds_wide_chart F hexp hatom P hP μ hμ
 
 end FPPLattice

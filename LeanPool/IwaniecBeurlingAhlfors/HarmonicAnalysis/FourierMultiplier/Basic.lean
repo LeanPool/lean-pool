@@ -94,7 +94,7 @@ theorem eLpNorm_fourierMultiplier_le (m : V → ℂ) (p : ℝ) (f : 𝓢(V, ℂ)
         = eLpNorm (fourierMultiplier m f) (ENNReal.ofReal p) volume /
             eLpNorm (f : V → ℂ) (ENNReal.ofReal p) volume *
             eLpNorm (f : V → ℂ) (ENNReal.ofReal p) volume :=
-          (ENNReal.div_mul_cancel h0 (f.memLp _).eLpNorm_lt_top.ne).symm
+          (ENNReal.div_mul_cancel h0 (f.eLpNorm_lt_top _).ne).symm
       _ ≤ _ := by gcongr
 
 /-- `|T_m f (x) − T_m g (x)| ≤ ‖𝓕 f − 𝓕 g‖₁` for Schwartz `f`, `g` and a measurable symbol with

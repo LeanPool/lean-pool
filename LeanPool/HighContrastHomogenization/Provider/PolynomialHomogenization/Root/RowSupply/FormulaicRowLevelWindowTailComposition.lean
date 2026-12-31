@@ -67,7 +67,7 @@ theorem RowRetainingPrintOrderGoodScale.exists_formulaicScaledResponseWindowTail
           affineCoefficient (Selection.normalizedRoot (symmPart abar))
             ((Matrix.isUnit_iff_isUnit_det _).mp
               (normalizedRoot_posDef_of_posDef hS).isUnit)
-            ⇑(normalizedCenteredCoeff aScaled abar hS).1) ∧
+            ⇑(normalizedCenteredCoeff aScaled abar hS).val) ∧
       ScalarIdentityPowerTail aRef (responseWindowOrder g)
         (Real.sqrt deltaScaled) kappaRate ((3 : ℝ) ^ (L : ℤ)) := by
   obtain ⟨N, hXN, _hInvN, _hNInv, hlambdaOne, hlambdaThree⟩ :=

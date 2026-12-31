@@ -56,7 +56,7 @@ theorem act_of_ge (x : Perm (Fin n)) {p : ℕ} (h : n ≤ p) : act x p = p := by
 
 theorem act_lt (x : Perm (Fin n)) {p : ℕ} (h : p < n) : act x p < n := by
   rw [act_of_lt x h]
-  exact (x _).2
+  exact (x _).isLt
 
 @[simp] theorem act_one (p : ℕ) : act (1 : Perm (Fin n)) p = p := by
   unfold act
@@ -89,8 +89,8 @@ theorem act_denote {σ : PermData} (hσ : σ.Valid n) {p : ℕ} (hp : p < n) :
 
 theorem eq_one_of_act {x : Perm (Fin n)} (h : ∀ p < n, act x p = p) : x = 1 := by
   ext i
-  have := h i i.2
-  rw [act_of_lt _ i.2] at this
+  have := h i i.isLt
+  rw [act_of_lt _ i.isLt] at this
   simpa using this
 
 end Act

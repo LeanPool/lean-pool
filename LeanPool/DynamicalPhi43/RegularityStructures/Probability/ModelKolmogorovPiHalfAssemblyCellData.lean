@@ -67,7 +67,7 @@ theorem piHalfCellRep_cellOf (T : Set ParabolicSpace) (j : ℕ) (x : T) :
 theorem piHalfCellRep_cellOf_mem (T : Set ParabolicSpace) (j : ℕ) (x : T) :
     piHalfCellRep T j (piHalfCellOf T j x) ∈ T := by
   rw [piHalfCellRep_cellOf]
-  exact (hsParabolicCellApprox T (piHalfCellLevel j) x).2
+  exact (hsParabolicCellApprox T (piHalfCellLevel j) x).property
 
 /-- Points are within `s_j^{1/4}` of their cell representative. -/
 theorem parabolicNorm_sub_piHalfCellRep_le {T : Set ParabolicSpace} (hT : T ⊆ piHalfUnitBox)
@@ -76,7 +76,7 @@ theorem parabolicNorm_sub_piHalfCellRep_le {T : Set ParabolicSpace} (hT : T ⊆ 
       piHalfScale j ^ (1 / 4 : ℝ) := by
   rw [piHalfCellRep_cellOf]
   refine (parabolicNorm_sub_cellRepresentative_le T (fun y hy => hT hy)
-    (piHalfCellLevel j) x.2).trans ?_
+    (piHalfCellLevel j) x.property).trans ?_
   have h1 : (4 : ℝ) * (2 : ℝ) ^ (-((piHalfCellLevel j : ℕ) : ℤ)) =
       (1 / 2 : ℝ) ^ (j / 4 + 2) := by
     unfold piHalfCellLevel

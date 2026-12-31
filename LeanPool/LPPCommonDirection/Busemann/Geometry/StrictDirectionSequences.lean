@@ -26,13 +26,13 @@ in GRS arXiv:1510.00859v2, Theorem 6.1, Step 2, and JR arXiv:1810.03580v3,
 Theorem 4.16. The perturbations stay in the literal interior unit segment. -/
 theorem exists_strict_left_right_direction_sequences (ξ : InteriorDirection) :
     ∃ left right : ℕ → InteriorDirection,
-      (∀ n, (left n).1.1 < ξ.1.1 ∧ ξ.1.1 < (right n).1.1) ∧
+      (∀ n, (left n).val.1 < ξ.val.1 ∧ ξ.val.1 < (right n).val.1) ∧
       Tendsto left atTop (𝓝 ξ) ∧ Tendsto right atTop (𝓝 ξ) := by
-  let x : ℝ := ξ.1.1
-  let y : ℝ := ξ.1.2
-  have hx : 0 < x := NNReal.coe_pos.mpr ξ.2.1
-  have hy : 0 < y := NNReal.coe_pos.mpr ξ.2.2.1
-  have hsum : x + y = 1 := ξ.2.2.2
+  let x : ℝ := ξ.val.1
+  let y : ℝ := ξ.val.2
+  have hx : 0 < x := NNReal.coe_pos.mpr ξ.property.1
+  have hy : 0 < y := NNReal.coe_pos.mpr ξ.property.2.1
+  have hsum : x + y = 1 := ξ.property.2.2
   let t : ℕ → ℝ := fun n => 1 / ((n : ℝ) + 2)
   have ht (n : ℕ) : 0 < t n ∧ t n < 1 := by
     have hn : (0 : ℝ) ≤ n := Nat.cast_nonneg n
@@ -74,16 +74,16 @@ theorem exists_strict_left_right_direction_sequences (ξ : InteriorDirection) :
   have hr2 : Tendsto (fun n => (1 - t n) * y) atTop (𝓝 y) := by
     simpa only [sub_zero, one_mul] using
       ((tendsto_const_nhds (x := (1 : ℝ))).sub htlim).mul (tendsto_const_nhds (x := y))
-  have hl1N : Tendsto (fun n => (left n).1.1) atTop (𝓝 ξ.1.1) := by
+  have hl1N : Tendsto (fun n => (left n).val.1) atTop (𝓝 ξ.val.1) := by
     simpa only [left, x, Real.toNNReal_coe, Function.comp_def] using
       (continuous_real_toNNReal.tendsto x).comp hl1
-  have hl2N : Tendsto (fun n => (left n).1.2) atTop (𝓝 ξ.1.2) := by
+  have hl2N : Tendsto (fun n => (left n).val.2) atTop (𝓝 ξ.val.2) := by
     simpa only [left, y, Real.toNNReal_coe, Function.comp_def] using
       (continuous_real_toNNReal.tendsto y).comp hl2
-  have hr1N : Tendsto (fun n => (right n).1.1) atTop (𝓝 ξ.1.1) := by
+  have hr1N : Tendsto (fun n => (right n).val.1) atTop (𝓝 ξ.val.1) := by
     simpa only [right, x, Real.toNNReal_coe, Function.comp_def] using
       (continuous_real_toNNReal.tendsto x).comp hr1
-  have hr2N : Tendsto (fun n => (right n).1.2) atTop (𝓝 ξ.1.2) := by
+  have hr2N : Tendsto (fun n => (right n).val.2) atTop (𝓝 ξ.val.2) := by
     simpa only [right, y, Real.toNNReal_coe, Function.comp_def] using
       (continuous_real_toNNReal.tendsto y).comp hr2
   refine ⟨left, right, ?_, tendsto_subtype_rng.mpr (hl1N.prodMk_nhds hl2N),

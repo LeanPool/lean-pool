@@ -512,7 +512,7 @@ theorem alexandroffSquare_eberleinCompact : EberleinCompactSpace AlexandroffSqua
   have he_cont : Continuous e := by
     refine continuous_pi fun γ ↦ ?_
     cases γ with
-    | none => exact continuous_subtype_val.comp AlexandroffSquare.continuous_snd
+    | none => exact continuous_subtypeVal.comp AlexandroffSquare.continuous_snd
     | some t =>
       rw [continuous_iff_continuousAt]
       intro p
@@ -523,7 +523,7 @@ theorem alexandroffSquare_eberleinCompact : EberleinCompactSpace AlexandroffSqua
           let U : Set AlexandroffSquare :=
             AlexandroffSquare.snd ⁻¹' {y : unitInterval | |(y : ℝ) - (t : ℝ)| < ε}
           have hUo : IsOpen U := AlexandroffSquare.isOpen_snd_preimage <|
-            isOpen_lt (continuous_abs.comp (continuous_subtype_val.sub continuous_const))
+            isOpen_lt (continuous_abs.comp (continuous_subtypeVal.sub continuous_const))
               continuous_const
           have hpU : p ∈ U := by
             change |(AlexandroffSquare.snd p : ℝ) - (t : ℝ)| < ε
@@ -545,7 +545,7 @@ theorem alexandroffSquare_eberleinCompact : EberleinCompactSpace AlexandroffSqua
             simp only [e, hq.1, ite_true]
           have hbase : Continuous fun q : AlexandroffSquare ↦
               (AlexandroffSquare.snd q : ℝ) - (t : ℝ) :=
-            (continuous_subtype_val.comp AlexandroffSquare.continuous_snd).sub continuous_const
+            (continuous_subtypeVal.comp AlexandroffSquare.continuous_snd).sub continuous_const
           exact hbase.continuousAt.congr hev.symm
       · have hev : (fun q ↦ e q (Option.some t)) =ᶠ[𝓝 p] fun _ ↦ (0 : ℝ) := by
           filter_upwards [(AlexandroffSquare.isOpen_fst_ne t).mem_nhds hft] with q hq
@@ -1001,7 +1001,7 @@ private theorem exists_countable_corson_step {X Γ : Type u}
     (hu γ.val γ.property).1.preimage (continuous_apply _)
   have hxU : π x ∈ U := mem_iInter₂.2 fun γ _ ↦ (hu γ.val γ.property).2
   have hsub_open : IsOpen ((Subtype.val : range π → (Γ₀ → ℝ)) ⁻¹' U) :=
-    hUo.preimage continuous_subtype_val
+    hUo.preimage continuous_subtypeVal
   obtain ⟨y, hyU, hyE⟩ :=
     hEd.inter_open_nonempty ((Subtype.val : range π → (Γ₀ → ℝ)) ⁻¹' U) hsub_open
       ⟨⟨π x, ⟨x, rfl⟩⟩, hxU⟩
@@ -1052,7 +1052,7 @@ theorem corsonCompact_connected_linearlyOrderable_separable {X : Type u} [Topolo
   let π : X → (Γinf → ℝ) := fun x γ ↦ e x γ.val
   have hπ_cont : Continuous π := continuous_pi fun γ ↦ (continuous_apply γ.val).comp he.continuous
   let πM : M → (Γinf → ℝ) := fun y ↦ π y.val
-  have hπM_cont : Continuous πM := hπ_cont.comp continuous_subtype_val
+  have hπM_cont : Continuous πM := hπ_cont.comp continuous_subtypeVal
   have hπM_inj : Injective πM := by
     intro y₁ y₂ hEq
     apply Subtype.ext
@@ -1126,8 +1126,8 @@ theorem corsonCompact_connected_linearlyOrderable_separable {X : Type u} [Topolo
     have htop_gt : x < (⊤ : X) := lt_of_le_of_ne le_top (fun h ↦ hxM (h.symm ▸ htopM))
     let U : Set M := {y : M | y.val < x}
     let V : Set M := {y : M | x < y.val}
-    have hUo : IsOpen U := isOpen_Iio.preimage continuous_subtype_val
-    have hVo : IsOpen V := isOpen_Ioi.preimage continuous_subtype_val
+    have hUo : IsOpen U := isOpen_Iio.preimage continuous_subtypeVal
+    have hVo : IsOpen V := isOpen_Ioi.preimage continuous_subtypeVal
     have hcov : (Set.univ : Set M) ⊆ U ∪ V := fun y _ ↦
       lt_or_gt_of_ne fun h ↦ hxM (h ▸ y.property)
     obtain ⟨y, _, hyU, hyV⟩ :=

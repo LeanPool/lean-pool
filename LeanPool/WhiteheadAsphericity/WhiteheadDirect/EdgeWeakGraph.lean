@@ -48,7 +48,7 @@ theorem graph_closed (A : Set (graph X)) (h : ∀ e, IsClosed (path e ⁻¹' A))
       exact Disjoint.mono_left (image_subset_iff.mpr fun y _ => y.property)
         (RelCWComplex.disjoint_skeletonLT_openCell (j := e) ht)
   simpa only [B, preimage_image_eq _ Subtype.val_injective] using hc.preimage
-    (continuous_subtype_val (p := fun x => x ∈ graph X))
+    (continuous_subtypeVal (p := fun x => x ∈ graph X))
 
 theorem point_injective : Function.Injective (point (X := X)) := by
   intro v w he

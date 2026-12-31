@@ -105,7 +105,7 @@ theorem eventually_isFredholm_segment (h : ∀ t : I, (P.segment Q t).IsFredholm
   have hc : Continuous (fun p : (OperatorPair G X Y × OperatorPair G X Y) × I =>
     p.1.1.segment p.1.2 p.2) :=
     continuous_segment continuous_fst.fst continuous_fst.snd
-      (continuous_subtype_val.comp continuous_snd)
+      (continuous_subtypeVal.comp continuous_snd)
   exact (tube (x := (P, Q)) hc h).mono fun _ hp ha hb k t =>
     hp t (segment_compact ha hb k t)
 
@@ -135,8 +135,8 @@ theorem IsFredholm.eventually_isFredholm_triangle (hp : P.IsFredholm) :
       p.1.1.segment (p.1.2.1.segment p.1.2.2 p.2.1) p.2.2) :=
     continuous_segment continuous_fst.fst
       (continuous_segment continuous_fst.snd.fst continuous_fst.snd.snd
-        (continuous_subtype_val.comp continuous_snd.fst))
-      (continuous_subtype_val.comp continuous_snd.snd)
+        (continuous_subtypeVal.comp continuous_snd.fst))
+      (continuous_subtypeVal.comp continuous_snd.snd)
   filter_upwards [tube (x := (P, P, P)) hc (by simpa)] with p h
   intro a b c ha hb hc hab hbc t u
   apply h (t, u)

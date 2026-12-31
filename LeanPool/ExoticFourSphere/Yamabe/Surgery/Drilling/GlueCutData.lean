@@ -98,7 +98,7 @@ theorem range_cap (c : AmbientCapPoint → X) :
   ext x
   constructor
   · rintro ⟨u, rfl⟩
-    exact ⟨DiskBundle.val u, u.1.2, rfl⟩
+    exact ⟨DiskBundle.val u, u.1.property, rfl⟩
   · rintro ⟨w, hw, rfl⟩
     exact ⟨(⟨w.1, hw⟩, w.2), rfl⟩
 
@@ -130,7 +130,7 @@ theorem cut_injective (p : Slope) : InjOn (cutCoords p) cutDom := by
 variable [TopologicalSpace X] [Space X] {c : AmbientCapPoint → X}
 
 theorem val_small (u : DiskBundle) : ‖(DiskBundle.val u).1‖ < 10 :=
-  lt_of_le_of_lt u.1.2 (by norm_num)
+  lt_of_le_of_lt u.1.property (by norm_num)
 
 theorem cap_injective (ht : CornerChart 10 c) : Function.Injective (cap c) :=
   fun u v h => DiskBundle.val_injective (ht.inj (val_small u) (val_small v) h)
@@ -157,7 +157,7 @@ theorem cutTube_no (ht : CornerChart 10 c) (p : Slope) {v} (hv : v ∈ cutDom) (
     cutTube ht p v ∉ range (cap c) := by
   rintro ⟨u, eq⟩
   have e := ht.inj (val_small u) (cut_small p hv) eq
-  have h₁ : ‖(DiskBundle.val u).1‖ ≤ 1 := u.1.2
+  have h₁ : ‖(DiskBundle.val u).1‖ ≤ 1 := u.1.property
   rw [e, cut_norm p hv] at h₁
   linarith
 
@@ -341,7 +341,7 @@ theorem smoothOn_cap_inv (ht : CornerChart 10 c) {i : X → DiskBundle}
 theorem nhds_of_not_seam (ht : CornerChart 10 c) {u : DiskBundle} {p : Slope}
     (hu : u ∉ (DiskBundle.tube p).seam) : range (cap c) ∈ 𝓝 (cap c u) := by
   have hus : ‖(DiskBundle.val u).1‖ < 1 :=
-    lt_of_le_of_ne u.1.2 (mt DiskBundle.mem_tube_seam.mpr hu)
+    lt_of_le_of_ne u.1.property (mt DiskBundle.mem_tube_seam.mpr hu)
   rw [range_cap]
   exact (ht.la _ (val_small u)).localHomeomorphismAt.image_mem
     (continuous_fst.norm.continuousAt (ge_mem_nhds hus))

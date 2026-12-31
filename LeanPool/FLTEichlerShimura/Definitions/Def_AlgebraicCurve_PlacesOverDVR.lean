@@ -15,8 +15,8 @@ Licensed under Apache License 2.0
 module
 
 public import LeanPool.FLTEichlerShimura.Definitions.Def_AlgebraicCurve_DivisorPushPull
-public import Mathlib.NumberTheory.RamificationInertia.Ramification
 public import Mathlib.RingTheory.RamificationInertia.Inertia
+public import Mathlib.RingTheory.RamificationInertia.Ramification
 
 import Mathlib.RingTheory.DedekindDomain.Factorization
 import Mathlib.RingTheory.RamificationInertia.Basic
@@ -120,7 +120,7 @@ theorem mem_of_eval_monic_eq_zero {P : Polynomial F} (hP : P.Monic)
     rw [show eval₂ (algebraMap w.toValuationSubring F) x Q = (Q.map _).eval x from
       (eval_map _ x).symm, hQmap, hx]
   obtain ⟨y, hy⟩ := IsIntegrallyClosed.isIntegral_iff.mp hint
-  exact hy ▸ y.2
+  exact hy ▸ y.property
 
 theorem mem_maximalIdeal_iff_ord_pos {x : F} (hx : x ≠ 0)
     (hmem : x ∈ w.toValuationSubring) :
@@ -240,16 +240,16 @@ theorem finite_setOf_forall_mem_and_ord_pos {r₀ : R} (hr₀ : r₀ ≠ 0) :
   rw [← Set.finite_coe_iff]
   have := hfin.to_subtype
   refine Finite.of_injective
-    (fun w => (⟨centerHeightOneSpectrum R w.1 w.2.1, ?_⟩ :
+    (fun w => (⟨centerHeightOneSpectrum R w.val w.property.1, ?_⟩ :
       {p : HeightOneSpectrum R | p.asIdeal ∣ Ideal.span {r₀}})) ?_
   · rw [Set.mem_ofPred_eq, centerHeightOneSpectrum_asIdeal, Ideal.dvd_span_singleton]
-    exact (mem_center_iff_ord_pos w.1 w.2.1 hr₀).mpr w.2.2
+    exact (mem_center_iff_ord_pos w.val w.property.1 hr₀).mpr w.property.2
   · intro w w' h
-    have hcenter : centerHeightOneSpectrum R w.1 w.2.1
-        = centerHeightOneSpectrum R w'.1 w'.2.1 := congrArg Subtype.val h
+    have hcenter : centerHeightOneSpectrum R w.val w.property.1
+        = centerHeightOneSpectrum R w'.val w'.property.1 := congrArg Subtype.val h
     refine Subtype.ext (Place.ext ?_)
-    rw [toValuationSubring_eq_of_forall_mem w.1 w.2.1,
-      toValuationSubring_eq_of_forall_mem w'.1 w'.2.1, hcenter]
+    rw [toValuationSubring_eq_of_forall_mem w.val w.property.1,
+      toValuationSubring_eq_of_forall_mem w'.val w'.property.1, hcenter]
 
 end Chart
 
@@ -311,7 +311,7 @@ omit [Algebra K F'] [IsScalarTower K F F'] in
 theorem sum_ramificationIdx'_mul_inertiaDeg'_integralClosureAt :
     ∑ P ∈ IsDedekindDomain.primesOverFinset
         (IsLocalRing.maximalIdeal v.toValuationSubring) (integralClosureAt F' v),
-      Ideal.ramificationIdx' (IsLocalRing.maximalIdeal v.toValuationSubring) P *
+      Ideal.ramificationIdx P v.toValuationSubring *
         Ideal.inertiaDeg P v.toValuationSubring =
           Module.finrank F F' := by
   classical
@@ -320,24 +320,16 @@ theorem sum_ramificationIdx'_mul_inertiaDeg'_integralClosureAt :
   let e : {P // P ∈ IsDedekindDomain.primesOverFinset p S} ≃ p.primesOver S :=
     Set.equivOfEq (IsDedekindDomain.coe_primesOverFinset (maximalIdeal_ne_bot v) S)
   change (∑ P ∈ IsDedekindDomain.primesOverFinset p S,
-    p.ramificationIdx' P * P.inertiaDeg v.toValuationSubring) = Module.finrank F F'
+    P.ramificationIdx v.toValuationSubring * P.inertiaDeg v.toValuationSubring) =
+      Module.finrank F F'
   calc
     _ = ∑ P : {P // P ∈ IsDedekindDomain.primesOverFinset p S},
-        p.ramificationIdx' P.1 * P.1.inertiaDeg v.toValuationSubring := by
+        P.val.ramificationIdx v.toValuationSubring *
+          P.val.inertiaDeg v.toValuationSubring := by
           rw [← Finset.sum_attach, Finset.univ_eq_attach]
     _ = ∑ P : p.primesOver S,
-        P.1.ramificationIdx v.toValuationSubring * P.1.inertiaDeg v.toValuationSubring := by
-          apply Fintype.sum_equiv e
-          intro P
-          have hmem : P.1 ∈ p.primesOver S := (e P).2
-          let : P.1.IsPrime := hmem.1
-          let : P.1.LiesOver p := hmem.2
-          let : P.1.IsMaximal :=
-            (inferInstance : P.1.IsPrime).isMaximal
-              (Ideal.ne_bot_of_mem_primesOver (maximalIdeal_ne_bot v) hmem)
-          change p.ramificationIdx' P.1 * P.1.inertiaDeg v.toValuationSubring =
-            P.1.ramificationIdx v.toValuationSubring * P.1.inertiaDeg v.toValuationSubring
-          rw [Ideal.ramificationIdx'_eq_ramificationIdx p P.1 (maximalIdeal_ne_bot v)]
+        P.val.ramificationIdx v.toValuationSubring * P.val.inertiaDeg v.toValuationSubring := by
+          exact Fintype.sum_equiv e _ _ fun _ => rfl
     _ = Module.finrank v.toValuationSubring S :=
       Ideal.sum_ramification_inertia_eq_finrank p S
     _ = Module.finrank F F' :=
@@ -352,7 +344,7 @@ variable {v : Place K F} {w : Place K F'}
 omit [FiniteDimensional F F'] in
 theorem forall_mem_of_restrict_eq (hw : w.restrict F = v) (c : integralClosureAt F' v) :
     algebraMap (integralClosureAt F' v) F' c ∈ w.toValuationSubring := by
-  obtain ⟨Q, hQmonic, hQeval⟩ := c.2
+  obtain ⟨Q, hQmonic, hQeval⟩ := c.property
   have hOv : ∀ g : F, g ∈ v.toValuationSubring →
       algebraMap F F' g ∈ w.toValuationSubring := by
     intro g hg
@@ -362,7 +354,7 @@ theorem forall_mem_of_restrict_eq (hw : w.restrict F = v) (c : integralClosureAt
     (hQmonic.map _) (fun i => ?_) (by rw [Polynomial.eval_map]; exact hQeval)
   rw [Polynomial.coeff_map,
     IsScalarTower.algebraMap_apply v.toValuationSubring F F']
-  exact hOv _ (Q.coeff i).2
+  exact hOv _ (Q.coeff i).property
 
 variable (F' v) in
 /-- The height-one prime of the integral closure corresponding to a place above the given place. -/
@@ -502,15 +494,15 @@ variable (F') in
 /-- Identify places above the given place with height-one primes of its integral closure. -/
 def fiberEquiv :
     {w : Place K F' // w.restrict F = v} ≃ HeightOneSpectrum (integralClosureAt F' v) where
-  toFun w := fiberCenter F' v w.2
+  toFun w := fiberCenter F' v w.property
   invFun P := ⟨placeOfPrime P, restrict_placeOfPrime P⟩
-  left_inv w := Subtype.ext (eq_of_fiberCenter_eq (restrict_placeOfPrime _) w.2
-    (fiberCenter_placeOfPrime (fiberCenter F' v w.2)))
+  left_inv w := Subtype.ext (eq_of_fiberCenter_eq (restrict_placeOfPrime _) w.property
+    (fiberCenter_placeOfPrime (fiberCenter F' v w.property)))
   right_inv P := fiberCenter_placeOfPrime P
 
 @[simp]
 theorem fiberEquiv_apply (w : {w : Place K F' // w.restrict F = v}) :
-    fiberEquiv F' v w = fiberCenter F' v w.2 := rfl
+    fiberEquiv F' v w = fiberCenter F' v w.property := rfl
 
 @[simp]
 theorem fiberEquiv_symm_apply (P : HeightOneSpectrum (integralClosureAt F' v)) :
@@ -521,11 +513,12 @@ theorem finite_setOf_restrict_eq : {w : Place K F' | w.restrict F = v}.Finite :=
   let c : {w : Place K F' | w.restrict F = v} →
       (IsDedekindDomain.primesOverFinset (IsLocalRing.maximalIdeal v.toValuationSubring)
         (integralClosureAt F' v) : Set (Ideal (integralClosureAt F' v))) :=
-    fun w => ⟨(fiberCenter F' v w.2).asIdeal, by
+    fun w => ⟨(fiberCenter F' v w.property).asIdeal, by
       rw [Finset.mem_coe, IsDedekindDomain.mem_primesOverFinset_iff (maximalIdeal_ne_bot v)]
-      exact ⟨(fiberCenter F' v w.2).isPrime, fiberCenter_liesOver w.2⟩⟩
+      exact ⟨(fiberCenter F' v w.property).isPrime, fiberCenter_liesOver w.property⟩⟩
   have hc : Function.Injective c := fun w w' h =>
-    Subtype.ext (eq_of_fiberCenter_eq w.2 w'.2 (HeightOneSpectrum.ext (congrArg Subtype.val h)))
+    Subtype.ext (eq_of_fiberCenter_eq w.property w'.property (HeightOneSpectrum.ext
+        (congrArg Subtype.val h)))
   have : Finite {w : Place K F' | w.restrict F = v} := Finite.of_injective c hc
   exact Set.toFinite _
 

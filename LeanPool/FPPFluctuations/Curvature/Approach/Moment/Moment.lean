@@ -153,7 +153,7 @@ private theorem moment_count_step {α Ω : Type*} [MeasurableSpace Ω] (Q : Meas
       filter_upwards [hChange z hz] with ω hω
       intro u ha hg
       obtain ⟨hd, hle⟩ := hω u ha hg
-      exact ⟨hd, pow_le_pow_left' hle j⟩
+      exact ⟨hd, pow_le_pow_left hle j⟩
     _ = (2 * CF) * ∫⁻ ω, momentCount Z D ω * W ω ∂Q := by
       rw [← Finset.mul_sum, ← lintegral_finsetSum Z hRight]
       congr 1
@@ -175,11 +175,11 @@ private theorem moment_shift_bound {Ω : Type*} [MeasurableSpace Ω] (Q : Measur
     intro ω
     rcases le_total K (V ω) with hv | hv
     · calc
-        _ ≤ (V ω + V ω) ^ j := pow_le_pow_left' (add_le_add_left hv _) _
+        _ ≤ (V ω + V ω) ^ j := pow_le_pow_left (add_le_add_left hv _) _
         _ = 2 ^ j * V ω ^ j := by rw [← two_mul, mul_pow]
         _ ≤ _ := mul_le_mul' le_rfl (le_add_of_nonneg_left zero_le)
     · calc
-        _ ≤ (K + K) ^ j := pow_le_pow_left' (add_le_add_right hv _) _
+        _ ≤ (K + K) ^ j := pow_le_pow_left (add_le_add_right hv _) _
         _ = 2 ^ j * K ^ j := by rw [← two_mul, mul_pow]
         _ ≤ _ := mul_le_mul' le_rfl (le_add_of_nonneg_right zero_le)
   refine (lintegral_mono hp).trans ?_
@@ -209,11 +209,10 @@ private theorem moment_test_inter {Ω : Type*} [MeasurableSpace Ω] (P : Measure
     linarith only [heq, hUnion, toReal_le hAprob, toReal_le hBprob]
   exact (ENNReal.ofReal_le_ofReal hr).trans ENNReal.ofReal_toReal_le
 
-open Classical in
-/-- Proposition e:moment, conditional on the published band-change and scale growth results. -/
-theorem approach_moment_of_useful_of_inputs
-    (h_approach_make_of_useful :
-      ∀ (F : Measure ℝ≥0) [_instF : IsProbabilityMeasure F] (_hU : UsefulLaw F)
+/-- The statement assumed as `h_approach_make_of_useful` in `approach_moment_of_useful_of_inputs`.
+-/
+private abbrev ApproachMakeOfUsefulInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [_instF : IsProbabilityMeasure F] (_hU : UsefulLaw F)
           (P : Measure (Config 1)) [_instP : IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
           (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
           ∀ M₀ : ℝ, 1 ≤ M₀ → ∀ ξ : ℝ, 0 < ξ → ∃ Hmax CF : ℝ, 0 < Hmax ∧ 1 ≤ CF ∧ ∃ k₀ ρ₀ : ℕ,
@@ -233,19 +232,22 @@ theorem approach_moment_of_useful_of_inputs
               (T k t ρ κ y).ReadsOutside (bandEdges μ t (k ^ 19) ρ (b k t ρ) κ y 1)ᶜ ∧
               ∀ ω ∈ Gstar k t ρ κ y, (1 / 2 : ℝ≥0∞) ≤ freshLaw {u | MakeGood μ t (k ^ 19) ρ (b k t
                 ρ) κ y
-                (hgt k t ρ) Hmax M₀ ((T k t ρ κ y).toFun (ω, u))})
-    (h_scaleR_growth :
-      ∀ (F : Measure ℝ≥0) [_instF : IsProbabilityMeasure F]
+                (hgt k t ρ) Hmax M₀ ((T k t ρ κ y).toFun (ω, u))}
+
+/-- The statement assumed as `h_scaleR_growth` in `approach_moment_of_useful_of_inputs`. -/
+private abbrev ScaleRGrowthInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [_instF : IsProbabilityMeasure F]
           (_hF : UsefulLaw F) (P : Measure (Config 1)) [_instP : IsProbabilityMeasure P] (_hP :
             IsIIDWeights P F)
           (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (K : ℝ) (_hK : 1 ≤ K),
           ∃ c : ℝ, 0 < c ∧ ∀ t : ℝ, |t| ≤ K → ∀ r s : ℝ, 1 ≤ r → r ≤ s →
             c * (s / r) ^ (1 / 10 : ℝ) * scaleR μ r t ≤ scaleR μ s t ∧
             scaleR μ s t ≤ Real.sqrt (s / r) * scaleR μ r t ∧
-            c * s ^ (1 / 4 : ℝ) ≤ scaleR μ s t)
-    (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F)
-    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
-    (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
+            c * s ^ (1 / 4 : ℝ) ≤ scaleR μ s t
+
+/-- The conclusion of `approach_moment_of_useful_of_inputs`. -/
+private abbrev ApproachMomentOfUsefulOfInputsConclusion (F : Measure ℝ≥0)
+    (P : Measure (Config 1)) (μ : PtNorm 1) : Prop :=
     ∀ C₀ : ℝ, 10 ≤ C₀ → ∀ Dstar : ℕ, 1 ≤ Dstar → ∀ j : ℕ, 1 ≤ j → ∀ ε : ℝ, 0 < ε →
     ∃ C : ℝ, 0 < C ∧ ∃ k₀ ρ₀ : ℕ, ∃ G : ℕ → ℝ → ℕ → ℤ → ℤ → Set (Config 1),
     (∀ k t ρ κ y, MeasurableSet (G k t ρ κ y) ∧
@@ -270,7 +272,17 @@ theorem approach_moment_of_useful_of_inputs
           z.2).indicator
             (fun _ => (1 : ℝ≥0∞))
             (refill (⋃ z ∈ Z, approachBoxEdges μ t (k ^ 19) ρ z.1 z.2) x ξ)) ^ j
-          ∂Measure.infinitePi (fun _ : Edge 1 => F) ≤ ENNReal.ofReal C := by
+          ∂Measure.infinitePi (fun _ : Edge 1 => F) ≤ ENNReal.ofReal C
+
+open Classical in
+/-- The proof of `approach_moment_of_useful_of_inputs`, stated with names for its long hypotheses
+and its conclusion. -/
+private theorem approach_moment_of_useful_of_inputs_core
+    (h_approach_make_of_useful : ApproachMakeOfUsefulInput) (h_scaleR_growth : ScaleRGrowthInput)
+    (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F) (P : Measure (Config 1))
+    [IsProbabilityMeasure P] (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
+    ApproachMomentOfUsefulOfInputsConclusion F P μ := by
+  unfold ApproachMomentOfUsefulOfInputsConclusion
   intro C₀ hC₀ Dstar _ j hj ε hε
   clear hj
   revert ε hε C₀ hC₀
@@ -332,7 +344,7 @@ theorem approach_moment_of_useful_of_inputs
       have hρ₁ : 1 ≤ ρ := by omega
       let L := k ^ 19
       have hkL : k ≤ L := by
-        simpa only [pow_one] using (pow_le_pow_right' hk₁ (by decide : 1 ≤ (19 : ℕ)))
+        simpa only [pow_one] using (pow_le_pow_right hk₁ (by decide : 1 ≤ (19 : ℕ)))
       have hL : 1 ≤ L := hk₁.trans hkL
       let r : ℝ := ((ρ * L : ℕ) : ℝ)
       have hkr : (k : ℝ) ≤ r := by
@@ -456,5 +468,70 @@ theorem approach_moment_of_useful_of_inputs
       change (∫⁻ ξ, momentCount Z A (R ξ) ^ (j + 1) ∂Q₀) ≤ Bnd
       rw [← lintegral_map ((momentCount_measurable Z A hAm).pow_const (j + 1)) hRmeas]
       exact hStep.trans ((mul_le_mul' le_rfl hShift).trans le_self_add)
+
+open Classical in
+/-- Proposition e:moment, conditional on the published band-change and scale growth results. -/
+theorem approach_moment_of_useful_of_inputs
+    (h_approach_make_of_useful :
+      ∀ (F : Measure ℝ≥0) [_instF : IsProbabilityMeasure F] (_hU : UsefulLaw F)
+          (P : Measure (Config 1)) [_instP : IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+          (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+          ∀ M₀ : ℝ, 1 ≤ M₀ → ∀ ξ : ℝ, 0 < ξ → ∃ Hmax CF : ℝ, 0 < Hmax ∧ 1 ≤ CF ∧ ∃ k₀ ρ₀ : ℕ,
+          ∃ (b : ℕ → ℝ → ℕ → ℕ) (hgt : ℕ → ℝ → ℕ → ℝ) (Gstar : ℕ → ℝ → ℕ → ℤ → ℤ → Set (Config 1))
+            (T : ∀ (k : ℕ) (t : ℝ) (ρ : ℕ) (κ y : ℤ), LocalChange (fun _ : Edge 1 => F)
+              (bandEdges μ t (k ^ 19) ρ (b k t ρ) κ y 1) (ENNReal.ofReal CF)),
+          ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ ρ : ℕ, ρ₀ ≤ ρ →
+            ((ρ * k ^ 19 : ℕ) : ℝ) ≤ 4 * ((k ^ 20 : ℕ) : ℝ) ^ (1.01 : ℝ) →
+            1 ≤ b k t ρ ∧ 2 * b k t ρ ≤ ρ ∧
+            2 * M₀ * scaleR μ (ρ * k ^ 19 : ℕ) t ≤ hgt k t ρ ∧
+            hgt k t ρ ≤ Hmax * scaleR μ (ρ * k ^ 19 : ℕ) t ∧
+            ∀ κ y : ℤ,
+              MeasurableSet (Gstar k t ρ κ y) ∧
+              IsDeterminedOutside (bandEdges μ t (k ^ 19) ρ (b k t ρ) κ y 3)ᶜ (Gstar k t ρ κ y) ∧
+              ENNReal.ofReal (1 - ξ) ≤ P (Gstar k t ρ κ y) ∧
+              (T k t ρ κ y).IsDecreasing ∧
+              (T k t ρ κ y).ReadsOutside (bandEdges μ t (k ^ 19) ρ (b k t ρ) κ y 1)ᶜ ∧
+              ∀ ω ∈ Gstar k t ρ κ y, (1 / 2 : ℝ≥0∞) ≤ freshLaw {u | MakeGood μ t (k ^ 19) ρ (b k t
+                ρ) κ y
+                (hgt k t ρ) Hmax M₀ ((T k t ρ κ y).toFun (ω, u))})
+    (h_scaleR_growth :
+      ∀ (F : Measure ℝ≥0) [_instF : IsProbabilityMeasure F]
+          (_hF : UsefulLaw F) (P : Measure (Config 1)) [_instP : IsProbabilityMeasure P] (_hP :
+            IsIIDWeights P F)
+          (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (K : ℝ) (_hK : 1 ≤ K),
+          ∃ c : ℝ, 0 < c ∧ ∀ t : ℝ, |t| ≤ K → ∀ r s : ℝ, 1 ≤ r → r ≤ s →
+            c * (s / r) ^ (1 / 10 : ℝ) * scaleR μ r t ≤ scaleR μ s t ∧
+            scaleR μ s t ≤ Real.sqrt (s / r) * scaleR μ r t ∧
+            c * s ^ (1 / 4 : ℝ) ≤ scaleR μ s t)
+    (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F)
+    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
+    ∀ C₀ : ℝ, 10 ≤ C₀ → ∀ Dstar : ℕ, 1 ≤ Dstar → ∀ j : ℕ, 1 ≤ j → ∀ ε : ℝ, 0 < ε →
+    ∃ C : ℝ, 0 < C ∧ ∃ k₀ ρ₀ : ℕ, ∃ G : ℕ → ℝ → ℕ → ℤ → ℤ → Set (Config 1),
+    (∀ k t ρ κ y, MeasurableSet (G k t ρ κ y) ∧
+      IsDeterminedOutside (approachBoxEdges μ t (k ^ 19) ρ κ y)ᶜ (G k t ρ κ y)) ∧
+    ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ ρ : ℕ, ρ₀ ≤ ρ →
+      ((ρ * k ^ 19 : ℕ) : ℝ) ≤ 4 * ((k ^ 20 : ℕ) : ℝ) ^ (1.01 : ℝ) →
+      (∀ κ y : ℤ, ENNReal.ofReal (1 - ε) ≤ P (G k t ρ κ y)) ∧
+      ∀ (i₀ i₁ : ℤ) (Z : Finset (ℤ × ℤ)),
+        (∀ z ∈ Z, i₀ + 20 * ρ ≤ z.1 ∧ z.1 + 20 * ρ ≤ i₁) →
+        (∀ a c : ℝ, (Z.filter fun z => a ≤ ((z.1 * (k ^ 19 : ℕ) : ℤ) : ℝ) ∧
+            ((z.1 * (k ^ 19 : ℕ) : ℤ) : ℝ) < a + ((ρ * k ^ 19 : ℕ) : ℝ) ∧
+            c ≤ lineOffset t 0 (cutSite (k ^ 19) z.1 z.2) ∧
+            lineOffset t 0 (cutSite (k ^ 19) z.1 z.2) < c + scaleW μ (ρ * k ^ 19 : ℕ) t).card ≤
+          Dstar) →
+        ∀ (x : Config 1) (f g : Fin 2 → ℤ → EReal),
+        (∀ J, ∀ᵐ ξ ∂Measure.infinitePi (fun _ : Edge 1 => F),
+          layeredValue μ t (k ^ 19) i₀ i₁ (f J) (g J)
+              (refill (⋃ z ∈ Z, approachBoxEdges μ t (k ^ 19) ρ z.1 z.2) x ξ) ≠ ⊤ ∧
+          layeredValue μ t (k ^ 19) i₀ i₁ (f J) (g J)
+              (refill (⋃ z ∈ Z, approachBoxEdges μ t (k ^ 19) ρ z.1 z.2) x ξ) ≠ ⊥) →
+        ∫⁻ ξ, (∑ z ∈ Z, (approachEvent μ t (k ^ 19) i₀ i₁ f g ρ C₀ z.1 z.2 ∩ G k t ρ z.1
+          z.2).indicator
+            (fun _ => (1 : ℝ≥0∞))
+            (refill (⋃ z ∈ Z, approachBoxEdges μ t (k ^ 19) ρ z.1 z.2) x ξ)) ^ j
+          ∂Measure.infinitePi (fun _ : Edge 1 => F) ≤ ENNReal.ofReal C :=
+  approach_moment_of_useful_of_inputs_core h_approach_make_of_useful h_scaleR_growth F hU P hP μ
+    hμ
 
 end FPPCurvature

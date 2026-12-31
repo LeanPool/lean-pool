@@ -52,27 +52,29 @@ lemma stone_weierstrass_span {K} [TopologicalSpace K] [CompactSpace K] (M : Subm
     not_imp_comm.1 (by aesop)).ge ⟨⟩
 
 lemma IsDualFamily.zero_apply [hχ : IsDualFamily B₀ χ] x :
-    χ 0 x = 1 := by simpa [← norm_pos_iff, hχ.4] using hχ.2 0 0 x
+    χ 0 x = 1 := by simpa [← norm_pos_iff, hχ.norm_eq_one] using hχ.add_left 0 0 x
 
 lemma IsDualFamily.conj_apply [hχ : IsDualFamily B₀ χ] i x : starRingEnd _ (χ i x) = χ (-i) x := by
-  simp [← inv_eq_conj, hχ.4, inv_eq_of_mul_eq_one_right (b := χ (-i) x), ← hχ.2, hχ.zero_apply]
+  simp [← inv_eq_conj, hχ.norm_eq_one, inv_eq_of_mul_eq_one_right (b := χ (-i) x), ← hχ.add_left,
+      hχ.zero_apply]
 
 variable [IsTopologicalAddGroup B] [CompactSpace (B ⧸ B₀)] [hχ : IsDualFamily B₀ χ]
 
 lemma IsDualFamily.quotMean_eq_ite i : quotMean B₀ (χ i) = ite (i = 0) 1 0 := by
-  have := quotMean_translate (hχ.1 i)
-  split <;> simp_all [hχ.3, quotMean, hχ.zero_apply]; grind [hχ.6 i]
+  have := quotMean_translate (hχ.periodic i)
+  split <;> simp_all [hχ.add_right, quotMean, hχ.zero_apply]; grind [hχ.eq_zero_of_forall_eq_one i]
 
 /-- Let χ satisfy `IsDualFamily` for B₀, with B/B₀ compact. For countable ι, ξ : ι → I with zero
 set S, and c : ι → ℂ summable, the mean over B/B₀ of x ↦ ∑_i χ_{ξ(i)}(x) c_i is ∑_{i∈S} c_i. -/
 lemma IsDualFamily.tsum_coeff_eq_quotMean {ι c} [Countable ι] (ξ : ι → I) {S : Set ι} (h : ∀ i,
   ξ i = 0 ↔ i ∈ S) (s : Summable c) : ∑' i : S, c i = quotMean B₀ (∑' i, χ (ξ i) · * c i) := by
   rw [tsum_subtype, quotMean, ← integral_tsum_of_summable_integral_norm] <;> simp [*,
-    ← quotMean.eq_1, quotMean_eq_ite, indicator, hχ.4, s.norm, (hχ.1 _).integrable_out.mul_const]
+    ← quotMean.eq_1, quotMean_eq_ite, indicator, hχ.norm_eq_one, s.norm,
+    (hχ.periodic _).integrable_out.mul_const]
 
 omit [IsTopologicalAddGroup B] [CompactSpace (B ⧸ B₀)] in
 lemma IsDualFamily.isContPeriodic_mul (hF : IsContPeriodic B₀ F) i : IsContPeriodic B₀ fun x ↦
-  χ i x * F x := ⟨(hχ.1 i).1.mul hF.1, by grind [IsContPeriodic, IsDualFamily]⟩
+  χ i x * F x := ⟨(hχ.periodic i).1.mul hF.1, by grind [IsContPeriodic, IsDualFamily]⟩
 
 lemma IsDualFamily.mul_quotMean_translate (hF : IsContPeriodic B₀ F) i a :
   χ i a * quotMean B₀ (fun x ↦ χ i x * F (x + a)) = quotMean B₀ fun x ↦ χ i x * F x := by grind
@@ -84,18 +86,23 @@ a_i for every x. -/
 lemma IsDualFamily.fourier_inversion (hF : IsContPeriodic B₀ F) {a} (h : Summable a)
     (e : ∀ i, a i = quotMean B₀ fun y ↦ χ i y * F y) x : HasSum (fun i ↦ χ (-i) x * a i) (F x) := by
   let c : AddChar I C(_, ℂ) := by
-    use (star ⟨_, hχ.1 · |>.continuous_out⟩) <;> simp [DFunLike.ext_iff, hχ.2, hχ.zero_apply]
-  simpa [c, hχ.conj_apply, (hχ.1 _).apply_out_mk, ← hF.apply_out_mk x, mul_comm] using! hasSum_apply
-    (hasSum_of_hasSum_Lp (g := a • ⇑c) (.of_norm (by simp [c, hχ.4, norm_eq_iSup_norm, h.norm])) (by
+    use (star ⟨_, hχ.periodic · |>.continuous_out⟩) <;> simp [DFunLike.ext_iff, hχ.add_left,
+        hχ.zero_apply]
+  simpa [c, hχ.conj_apply, (hχ.periodic _).apply_out_mk, ← hF.apply_out_mk x,
+      mul_comm] using! hasSum_apply
+    (hasSum_of_hasSum_Lp (g := a • ⇑c) (.of_norm (by
+        simp [c, hχ.norm_eq_one, norm_eq_iSup_norm, h.norm])) (by
     simpa [HilbertBasis.repr_apply_apply, inner_toLp, c, funext e, mul_comm] using! (HilbertBasis.mk
-    (by simp [c, inner_toLp, hχ.conj_apply, ← hχ.2, orthonormal_iff_ite, ← quotMean.eq_1,
+    (by simp [c, inner_toLp, hχ.conj_apply, ← hχ.add_left, orthonormal_iff_ite, ← quotMean.eq_1,
       hχ.quotMean_eq_ite]; grind : Orthonormal ℂ (toLp 2 (.addHaarMeasure ⊤) ℂ ∘ c)) fun _ _ ↦ by
     erw [range_comp, span_image]
     apply (toLp_denseRange _ _ _ (by simp)).dense_image (by fun_prop) (stone_weierstrass_span
       (MonoidHom.mrange c.toMonoidHom) (by aesop (add simp hχ.conj_apply)) fun p q _ ↦
       p.out_equiv_out.1
-      (leftRel_apply.2 (hχ.5 _ (by simp_all [add_neg_cancel_left p.out q.out ▸ hχ.3 .., c, hχ.4,
-      ← norm_pos_iff, ← inv_eq_conj]))))).hasSum_repr (toLp 2 _ ℂ ⟨_, hF.continuous_out⟩))) x
+      (leftRel_apply.2 (hχ.mem_of_forall_eq_one _ (by
+      simp_all [add_neg_cancel_left p.out q.out ▸ hχ.add_right .., c, hχ.norm_eq_one,
+      ← norm_pos_iff, ← inv_eq_conj]))))).hasSum_repr (toLp 2 _ ℂ
+      ⟨_, hF.continuous_out⟩))) (x : B ⧸ B₀)
 
 /-- Let the χ_i form a dual family of characters of B modulo B₀, and F be continuous and
 B₀-periodic. If χ_iF has mean zero for every i such that χ_i(a) = c whenever cF(x+a) = F(x)
@@ -136,9 +143,10 @@ to a measure-preserving isomorphism, j₂⁻¹(O) = J, W = j₂(I) + O. Then F×
 fundamental domain for some bounded measurable F of volume N(J)2^(−r₂)√|disc I|. -/
 lemma exists_fundDomain_prod {I V W} [NormedAddCommGroup V] [NormedSpace ℝ V] [MeasureSpace V]
     [BorelSpace V] [AddCommGroup W] [Field I] [NumberField I] (j : I →+ V × W) (O : AddSubgroup W)
-    (J : (FractionalIdeal (𝓞 I)⁰ I)ˣ) (hO : ∀ a, (j a).2 ∈ O ↔ a ∈ J.1) (hs : ∀ w, ∃ a, w - (j a).2
+    (J : (FractionalIdeal (𝓞 I)⁰ I)ˣ) (hO : ∀ a, (j a).2 ∈ O ↔ a ∈ J.val) (hs : ∀ w, ∃ a,
+        w - (j a).2
     ∈ O) : (∃ e : _ ≃ₗ[ℝ] V, MeasurePreserving e ∧ ∀ a, e (mixedEmbedding I a) = (j a).1) → ∃ F,
-    MeasurableSet F ∧ Bornology.IsBounded F ∧ volume F = .ofReal J.1.absNorm *
+    MeasurableSet F ∧ Bornology.IsBounded F ∧ volume F = .ofReal J.val.absNorm *
     (2⁻¹ ^ InfinitePlace.nrComplexPlaces I * ‖discr I‖₊.sqrt) ∧ ∀ x, ∃! a, j a + x ∈ F ×ˢ O
   | ⟨e, he, hT⟩ => let b := (fractionalIdealLatticeBasis I J).map e
   ⟨_, by measurability, fundamentalDomain_isBounded b, by

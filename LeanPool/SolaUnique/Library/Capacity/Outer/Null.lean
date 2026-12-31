@@ -152,7 +152,7 @@ theorem Q5_exists_local {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {r : ℝ} 
       exact abs_nonneg t
   have hw : MemSobolev (⊤ : TopologicalSpace.Opens (Fin n → ℝ)) r hr (⇑v.value)
       (fun x i => v.grad x i) :=
-    ⟨Lp.memLp _, e.toContinuousLinearMap.comp_memLp v.grad, v.2⟩
+    ⟨Lp.memLp _, e.toContinuousLinearMap.comp_memLp v.grad, v.property⟩
   have hv : MemLp ((fun t : ℝ => max t 0) ∘ ⇑v.value) (ENNReal.ofReal r)
       (volume.restrict ((⊤ : TopologicalSpace.Opens (Fin n → ℝ)) : Set (Fin n → ℝ))) :=
     (Lp.memLp v.value).of_le (hF.continuous.comp_aestronglyMeasurable (Lp.aestronglyMeasurable _))
@@ -194,9 +194,9 @@ theorem Q5_exists_local {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {r : ℝ} 
           mul_le_mul_of_nonneg_right h1 (norm_nonneg _)
       _ = ‖v.grad x‖ := one_mul _
   have hy : ‖y‖ ≤ 2 * ‖v‖ := by
-    have h1 : ‖y‖ ≤ ‖y.value‖ + ‖y.grad‖ := withLp_norm_le_add y.1
-    have h2 : ‖v.value‖ ≤ ‖v‖ := WithLp.norm_fst_le _ v.1
-    have h3 : ‖v.grad‖ ≤ ‖v‖ := WithLp.norm_snd_le _ v.1
+    have h1 : ‖y‖ ≤ ‖y.value‖ + ‖y.grad‖ := withLp_norm_le_add y.val
+    have h2 : ‖v.value‖ ≤ ‖v‖ := WithLp.norm_fst_le _ v.val
+    have h3 : ‖v.grad‖ ≤ ‖v‖ := WithLp.norm_snd_le _ v.val
     linarith
   refine ⟨M y, ?_, ?_, ?_⟩
   · refine mem_zeroTraceSubspace_of_isCompact (M y) hc hs ?_
@@ -243,7 +243,7 @@ theorem condenser_eq_zero_iff {n : ℕ} (hn : 0 < n) {p : ℝ} [Fact (1 ≤ p)] 
     have hpt : (ENNReal.ofReal p).toReal = p := ENNReal.toReal_ofReal hp0.le
     have hnorm : ∀ w : SobolevSpace D p, ‖w‖ ^ p = ‖w.value‖ ^ p + ‖w.grad‖ ^ p := by
       intro w
-      have h := WithLp.prod_norm_eq_add (p := ENNReal.ofReal p) (by rw [hpt]; exact hp0) w.1
+      have h := WithLp.prod_norm_eq_add (p := ENNReal.ofReal p) (by rw [hpt]; exact hp0) w.val
       rw [hpt] at h
       have h' : ‖w‖ = (‖w.value‖ ^ p + ‖w.grad‖ ^ p) ^ (1 / p) := h
       rw [h', one_div, Real.rpow_inv_rpow (by positivity) hp0.ne']
@@ -338,7 +338,7 @@ theorem condenser_eq_zero_iff {n : ℕ} (hn : 0 < n) {p : ℝ} [Fact (1 ≤ p)] 
         map_zero' := rfl
         map_add' := fun _ _ => rfl }
     have hVc : Continuous V :=
-      ((WithLp.continuous_fst ..).comp continuous_subtype_val).comp continuous_subtype_val
+      ((WithLp.continuous_fst ..).comp continuous_subtypeVal).comp continuous_subtypeVal
     have hVs : HasSum (fun i => V (zz i)) (V (∑' i, zz i)) := hsum.hasSum.map V hVc
     have hnonneg : ∀ i, 0 ≤ V (zz i) := fun i => by
       rw [← Lp.coeFn_nonneg]
@@ -369,7 +369,7 @@ theorem condenser_eq_zero_iff {n : ℕ} (hn : 0 < n) {p : ℝ} [Fact (1 ≤ p)] 
       rw [h2, hχU i x hx.2, one_mul] at h1'
       exact h3.trans ((le_max_left _ _).trans h1')
     have hgrad : ‖((∑' i, zz i : zeroTraceSubspace D p) : SobolevSpace D p).grad‖ ≤ ε :=
-      (WithLp.norm_snd_le _ ((∑' i, zz i : zeroTraceSubspace D p) : SobolevSpace D p).1).trans
+      (WithLp.norm_snd_le _ ((∑' i, zz i : zeroTraceSubspace D p) : SobolevSpace D p).val).trans
         hsn
     calc (⨅ (G : Set (Fin n → ℝ)) (_ : IsOpen G) (_ : E ⊆ G)
         (_ : G ⊆ (D : Set (Fin n → ℝ))) (w : zeroTraceSubspace D p)

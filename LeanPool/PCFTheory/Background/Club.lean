@@ -133,7 +133,7 @@ theorem exists_above_of_lt_cof {p : Ordinal} (h : p < o) (hSemp : Nonempty S)
   have oLim : IsSuccLimit o := hSemp.casesOn fun ⟨T, hT⟩ ↦ (hSacc T hT).isSuccLimit
   let f : ↑S → Ordinal := fun U ↦ lift.{u + 1, u} (sInf (U ∩ (Ioo p o)))
   have infMem : ∀ U : S, sInf (↑U ∩ Ioo p o) ∈ ↑U ∩ Ioo p o := fun U ↦
-    csInf_mem ((hSacc U.1 U.2).inter_Ioo_nonempty h : (↑U ∩ Ioo p o).Nonempty)
+    csInf_mem ((hSacc U.val U.property).inter_Ioo_nonempty h : (↑U ∩ Ioo p o).Nonempty)
   have flto : ∀ U : S, f U < lift.{u + 1, u} o := fun U ↦ by
     simp_all only [mem_inter_iff, mem_Ioo, lift_lt, f]
   set q := (iSup f) + 1 with qdef
@@ -172,32 +172,32 @@ theorem exists_omega0_seq_succ_prop (opos : 0 < o) {P : Ordinal → Ordinal → 
     ∧ r < f ⟨0, omega0_pos⟩ := by
   have oLim : IsSuccLimit o := isSuccLimit_iff'.mpr <|
       ⟨opos.ne.symm, fun a alto ↦ (hP ⟨a, alto⟩).casesOn fun r hr ↦
-    lt_of_le_of_lt (succ_le_of_lt hr.1) r.2⟩
+    lt_of_le_of_lt (succ_le_of_lt hr.1) r.property⟩
   classical
   let H₂ : (p : Iio ω) → (Iio o) → (Iio o) := fun _ fp ↦ Classical.choose (hP fp)
-  let H₃ : (w : Iio ω) → IsSuccLimit w.1 → ((o' : Iio ω) → o' < w → (Iio o)) → (Iio o) :=
+  let H₃ : (w : Iio ω) → IsSuccLimit w.val → ((o' : Iio ω) → o' < w → (Iio o)) → (Iio o) :=
     fun _ _ _ ↦ ⟨0, oLim.bot_lt⟩
   let f : Iio ω → Iio o := fun x ↦ @boundedLimitRec' ω isSuccLimit_omega0 (fun _ ↦ Iio o) x
     (succ r) H₂ H₃
   -- Key relation: f at successor equals chosen witness
   have f_succ_eq : ∀ n : Iio ω,
-      f ⟨n.1 + 1, by
+      f ⟨n.val + 1, by
         rw [mem_Iio]
         simpa only [Order.succ_eq_add_one] using
-          isSuccLimit_omega0.succ_lt (by simpa only [mem_Iio] using n.2)⟩ =
+          isSuccLimit_omega0.succ_lt (by simpa only [mem_Iio] using n.property)⟩ =
         Classical.choose (hP (f n)) := by
     intro n
-    change boundedLimitRec' isSuccLimit_omega0 ⟨n.1 + 1, _⟩ (succ r) H₂ H₃ =
+    change boundedLimitRec' isSuccLimit_omega0 ⟨n.val + 1, _⟩ (succ r) H₂ H₃ =
       Classical.choose (hP (f n))
     rw [@boundedLimitRec'_succ ω isSuccLimit_omega0 (fun _ ↦ Iio o) n (succ r) H₂ H₃]
   -- The successor in Iio ω
   have succ_eq : ∀ n : Iio ω,
-      (succ n : Iio ω) = ⟨n.1 + 1, by
+      (succ n : Iio ω) = ⟨n.val + 1, by
         rw [mem_Iio]
         simpa only [Order.succ_eq_add_one] using
-          isSuccLimit_omega0.succ_lt (by simpa only [mem_Iio] using n.2)⟩ := fun n ↦ by
+          isSuccLimit_omega0.succ_lt (by simpa only [mem_Iio] using n.property)⟩ := fun n ↦ by
     apply Subtype.ext
-    exact (coe_succ_Iio isSuccLimit_omega0.isSuccPrelimit).trans (Order.succ_eq_add_one n.1)
+    exact (coe_succ_Iio isSuccLimit_omega0.isSuccPrelimit).trans (Order.succ_eq_add_one n.val)
   have f_succ : ∀ n : Iio ω, f (succ n) = Classical.choose (hP (f n)) := fun n ↦ by
     rw [succ_eq n, f_succ_eq n]
   use f
@@ -212,9 +212,9 @@ theorem exists_omega0_seq_succ_prop (opos : 0 < o) {P : Ordinal → Ordinal → 
   · have hf0 : f ⟨0, omega0_pos⟩ = succ r :=
       @boundedLimitRec'_zero ω isSuccLimit_omega0 ((fun _ ↦ Iio o)) (succ r) H₂ H₃
     rw [hf0]
-    change r.1 < (Order.succ r : Iio o).1
+    change r.val < (Order.succ r : Iio o).val
     rw [coe_succ_Iio oLim.isSuccPrelimit]
-    exact lt_succ r.1
+    exact lt_succ r.val
 
 /-- If between every 2 consecutive elements of a weakly increasing `δ`-sequence
   there is an element of `C`, and `δ` is a limit ordinal,
@@ -254,13 +254,13 @@ theorem sInter (hCof : ℵ₀ < o.cof) (hS : ∀ C ∈ S, IsClub C o) (hSemp : S
   intro p plto
   let P : Ordinal → Ordinal → Prop := fun p q ↦ ∀ C ∈ S, (C ∩ Ioo p q).Nonempty
   have auxP : ∀ p : Iio o, ∃ q, p < q ∧ P p q := fun p ↦ by
-    rcases exists_above_of_lt_cof p.2 nonemptyS (fun U hU ↦ (hS U hU).2) Scard with ⟨q, hq⟩
+    rcases exists_above_of_lt_cof p.property nonemptyS (fun U hU ↦ (hS U hU).2) Scard with ⟨q, hq⟩
     use ⟨q, hq.1⟩, hq.2.1, hq.2.2
   rcases exists_omega0_seq_succ_prop.{u, u} oLim.bot_lt auxP ⟨p, plto⟩ with ⟨f, hf⟩
-  let sup := iSup (fun n ↦ (f n).1)
+  let sup := iSup (fun n ↦ (f n).val)
   use sup
   have suplt : sup < o := by
-    apply iSup_Iio_lt_ord (fun n ↦ (f n).2)
+    apply iSup_Iio_lt_ord (fun n ↦ (f n).property)
     rwa [Cardinal.lift_id, Cardinal.lift_id, card_omega0]
   constructor
   · intro s hs
@@ -272,8 +272,8 @@ theorem sInter (hCof : ℵ₀ < o.cof) (hS : ∀ C ∈ S, IsClub C o) (hSemp : S
       convert hf.2.1 n (succ n) ?_
       · apply Subtype.coe_lt_coe.mp
         rw [coe_succ_of_mem]
-        · exact lt_succ n.1
-        exact isSuccLimit_omega0.succ_lt n.2
+        · exact lt_succ n.val
+        exact isSuccLimit_omega0.succ_lt n.property
     · intro n
       apply (hf.1 n s hs).mono
       exact inter_subset_inter_right _ Ioo_subset_Icc_self
@@ -321,15 +321,15 @@ theorem inter {Ϟ : Ordinal.{u}} (hCof : ℵ₀ < Ϟ.cof) {C D : Set Ordinal}
       exact two_lt_aleph0.trans hCof
 
 theorem iInter_Iio {Ϟ o : Ordinal.{u}} {p : Iio o} {f : Iio p → Set Ordinal}
-    (hϞ : ℵ₀ < Ϟ.cof) (h : p.1.card < Ϟ.cof) (hf : ∀ x, IsClub (f x) Ϟ) :
+    (hϞ : ℵ₀ < Ϟ.cof) (h : p.val.card < Ϟ.cof) (hf : ∀ x, IsClub (f x) Ϟ) :
     IsClub (⋂ α, f α) Ϟ := by
-  by_cases h : 0 < p.1
-  · have : Nonempty (Iio p) := ⟨⟨0, h.trans p.2⟩, h⟩
+  by_cases h : 0 < p.val
+  · have : Nonempty (Iio p) := ⟨⟨0, h.trans p.property⟩, h⟩
     apply IsClub.iInter_lift hϞ hf
     · rwa [mk_Iio_subtype, Ordinal.cardinalMk_Iio, Cardinal.lift_lift, Cardinal.lift_lt]
-  · have hp0 : p.1 = 0 := (eq_zero_or_pos p.1).resolve_right h
+  · have hp0 : p.val = 0 := (eq_zero_or_pos p.val).resolve_right h
     have : IsEmpty (Iio p) := isEmpty_iff.mpr fun ⟨x, h'⟩ ↦ by
-      have h'' : x.1 < p.1 := h'
+      have h'' : x.val < p.val := h'
       simp_all
     rw [iInter_of_empty]
     convert isClub_univ <| one_lt_cof_iff.mp (one_lt_aleph0.trans_le hϞ.le)
@@ -354,7 +354,7 @@ theorem derivedSet {α : Ordinal.{u}} {C : Set Ordinal} (hcof : ℵ₀ < α.cof)
   · intro p pltα
     obtain ⟨f, hf⟩ := exists_omega0_seq_succ_prop.{_, 0} (bot_lt_of_lt pltα) (P := fun _ x ↦ x ∈ C)
       (fun p ↦ by
-        obtain ⟨x, hx⟩ := h.forall_lt p p.2
+        obtain ⟨x, hx⟩ := h.forall_lt p p.property
         exact ⟨⟨x, hx.2.2⟩, ⟨hx.2.1, hx.1⟩⟩)
       ⟨p, pltα⟩
     use iSup (fun x ↦ f x)
@@ -362,13 +362,13 @@ theorem derivedSet {α : Ordinal.{u}} {C : Set Ordinal} (hcof : ℵ₀ < α.cof)
     · apply isAccPt_iSup (o := ω) (α := ⟨0, omega0_pos⟩) isSuccLimit_omega0
       · exact hf.2.1
       · intro n h
-        convert hf.1 ⟨pred n, (pred_le_self n.1).trans_lt n.2⟩
+        convert hf.1 ⟨pred n, (pred_le_self n.val).trans_lt n.property⟩
         rw [succ_Iio isSuccLimit_omega0.isSuccPrelimit]
         apply SetCoe.ext
-        exact (succ_pred_of_finite (bot_lt_of_lt h) n.2).symm
+        exact (succ_pred_of_finite (bot_lt_of_lt h) n.property).symm
     · constructor
       · exact (lt_ciSup_iff bddAbove_of_small).mpr ⟨⟨0, omega0_pos⟩, hf.2.2⟩
-      · apply iSup_Iio_lt_ord (fun i ↦ (f i).2)
+      · apply iSup_Iio_lt_ord (fun i ↦ (f i).property)
         rwa [card_omega0, lift_aleph0, Cardinal.lift_id']
 
 end IsClub
@@ -384,7 +384,7 @@ theorem exists_unbounded_Iio_cof {α : Ordinal} (hlim : IsSuccLimit α) :
     refine ⟨hlim.bot_lt.ne.symm, ?_⟩
     intro β βltα
     obtain ⟨x, hxS, hxle⟩ := hUnb ⟨succ β, hlim.succ_lt βltα⟩
-    refine ⟨x.1, ⟨x, hxS, rfl⟩, ?_, x.2⟩
+    refine ⟨x.val, ⟨x, hxS, rfl⟩, ?_, x.property⟩
     exact (lt_succ β).trans_le hxle
   · rw [Cardinal.mk_image_eq Subtype.val_injective, hCard, cof_Iio, lift_cof]
 

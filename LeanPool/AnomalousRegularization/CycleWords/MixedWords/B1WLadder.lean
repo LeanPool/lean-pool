@@ -68,7 +68,7 @@ variable {ι : Type u} {h : ι → Type v} [∀ i, NormedAddCommGroup (h i)]
 
 /-- The degree of a stage, `|β| + ∑_{l < j} K_s(l)`. -/
 def b1wDeg (i : B1WIndex ι h Nw m Ks) : ℕ :=
-  i.2.2.1.1.1 + i.2.2.1.1.2 + b1wPrefix Ks i.1
+  i.2.2.1.val.1 + i.2.2.1.val.2 + b1wPrefix Ks i.1
 
 /-- The stage order: by degree, then by level. -/
 def b1wSt (i : B1WIndex ι h Nw m Ks) : ℕ := b1wDeg i * (Nw + 1) + i.1.val
@@ -80,7 +80,7 @@ def b1wM (Nw m : ℕ) (Ks : Fin Nw → ℕ) : ℕ := (m + ∑ l, Ks l + 1) * (Nw
 def b1wOut (Nw : ℕ) (Ks : Fin Nw → ℕ) (β : ℕ × ℕ) : ℕ := (β.1 + β.2 + ∑ l, Ks l) * (Nw + 1) + Nw
 
 theorem b1wDeg_le (i : B1WIndex ι h Nw m Ks) : b1wDeg i ≤ m + ∑ l, Ks l := by
-  have hβ := (Finset.mem_filter.1 i.2.2.1.2).2
+  have hβ := (Finset.mem_filter.1 i.2.2.1.property).2
   have he := b1wPrefix_add_levelMoments m Ks i.1
   unfold b1wDeg
   omega
@@ -115,7 +115,7 @@ theorem nat_mul_add_inj {a r a' r' n : ℕ} (hr : r < n) (hr' : r' < n)
 /-- **The output stage** is the last level at degree `|β| + ∑ K_s`. -/
 theorem b1wSt_eq_out_iff (i : B1WIndex ι h Nw m Ks) (β : ℕ × ℕ) :
     b1wSt i = b1wOut Nw Ks β ↔
-      i.1 = Fin.last Nw ∧ i.2.2.1.1.1 + i.2.2.1.1.2 = β.1 + β.2 := by
+      i.1 = Fin.last Nw ∧ i.2.2.1.val.1 + i.2.2.1.val.2 = β.1 + β.2 := by
   unfold b1wSt b1wOut
   constructor
   · intro he
@@ -157,8 +157,8 @@ theorem b1wAmp_last (ηg : ℝ) (letters : Fin Nw → CycleLetter ι h D) :
 /-- The stage rescaling `π_x^{-1/2} ϖ^{|β|}/β! · A_j⁻¹`. -/
 def b1wScale (π : ι → ℝ) (ϖ ηg : ℝ) (letters : Fin Nw → CycleLetter ι h D)
     (i : B1WIndex ι h Nw m Ks) : ℂ :=
-  ((π i.2.1 ^ (-(1 / 2 : ℝ)) * ϖ ^ (i.2.2.1.1.1 + i.2.2.1.1.2) /
-    ((i.2.2.1.1.1.factorial * i.2.2.1.1.2.factorial : ℕ) : ℝ) *
+  ((π i.2.1 ^ (-(1 / 2 : ℝ)) * ϖ ^ (i.2.2.1.val.1 + i.2.2.1.val.2) /
+    ((i.2.2.1.val.1.factorial * i.2.2.1.val.2.factorial : ℕ) : ℝ) *
       (b1wAmp ηg letters i.1)⁻¹ : ℝ) : ℂ)
 
 end Scale
@@ -205,19 +205,19 @@ theorem b1w_stage_curves {K : ScalarConstants} {g₁ : ℝ}
             (cellScalarCLM (c i) (cellSourceSlice (src i) t))
             (fun k => cellScalarCLM (c i) (cellSourceSlice (fun r z => Fl i r z k) t)))) ∧
       (∀ i, ∀ t ∈ Icc F.a F.b, cellValue (Dθ i) t =ᵐ[volume.restrict AVenhance.unitCube]
-        planeBlochC θ (fun y => momentWeight i.2.2.1.1 y *
+        planeBlochC θ (fun y => momentWeight i.2.2.1.val y *
           inner ℝ (stdOrthonormalBasis ℝ (h i.2.1) i.2.2.2) (planeValue (F.u i.1 i.2.1 t) y))) ∧
       (∀ i, ∀ᵐ r ∂volume.restrict (Icc F.a F.b),
         src i r =ᵐ[volume.restrict AVenhance.unitCube] amplitudeIdLiteralSource F θ i.1 i.2.1
-          (stdOrthonormalBasis ℝ (h i.2.1) i.2.2.2) i.2.2.1.1 r ∧
+          (stdOrthonormalBasis ℝ (h i.2.1) i.2.2.2) i.2.2.1.val r ∧
         Fl i r =ᵐ[volume.restrict AVenhance.unitCube] amplitudeIdLiteralFlux F θ i.1 i.2.1
-          (stdOrthonormalBasis ℝ (h i.2.1) i.2.2.2) i.2.2.1.1 r) ∧
+          (stdOrthonormalBasis ℝ (h i.2.1) i.2.2.2) i.2.2.1.val r) ∧
       (∀ i, ∀ t ∈ Icc F.a F.b, MemLp (cellValue (Dθ i) t) 2 (volume.restrict AVenhance.unitCube)) ∧
       ∀ i, ∀ᵐ r ∂volume.restrict (Icc F.a F.b),
         MemLp (src i r) 2 (volume.restrict AVenhance.unitCube) ∧
           ∀ j : Fin 2, MemLp (fun z => Fl i r z j) 2 (volume.restrict AVenhance.unitCube) := by
   have hstage := fun i : B1WIndex ι h Nw m Ks =>
-    hM i.1 i.2.1 (stdOrthonormalBasis ℝ (h i.2.1) i.2.2.2) i.2.2.1.1
+    hM i.1 i.2.1 (stdOrthonormalBasis ℝ (h i.2.1) i.2.2.2) i.2.2.1.val
   choose Dθ src Fl hsrc hFl hlit hsol hval using hstage
   refine ⟨Dθ, src, Fl, fun i => ?_, hval, hlit, fun i t ht => ((hsol i).2.2.1 t ht).1,
     fun i => ?_⟩
@@ -586,7 +586,7 @@ variable {ι : Type u} {h : ι → Type v} [∀ i, NormedAddCommGroup (h i)]
 
 /-- The regularity ladder of a stage. -/
 def b1wLadder (s₀ : ℕ) (d : Fin Nw → ℕ) (i : B1WIndex ι h Nw m Ks) : ℕ :=
-  s₀ + b1wLadderLevel d Ks i.1 + (i.2.2.1.1.1 + i.2.2.1.1.2)
+  s₀ + b1wLadderLevel d Ks i.1 + (i.2.2.1.val.1 + i.2.2.1.val.2)
 
 /-- The level of a stage index. -/
 theorem b1wSt_level (i : B1WIndex ι h Nw m Ks) : i.1.val = b1wSt i % (Nw + 1) := by
@@ -616,7 +616,7 @@ theorem b1wLadderAt_eq (s₀ : ℕ) (d : Fin Nw → ℕ) (i : B1WIndex ι h Nw m
 
 /-- **Same level**: a lower moment has a ladder lower by the moment drop. -/
 theorem b1wLadder_same_le (s₀ : ℕ) (d : Fin Nw → ℕ) (i i' : B1WIndex ι h Nw m Ks)
-    (hj : i'.1 = i.1) (hβ : i'.2.2.1.1.1 + i'.2.2.1.1.2 + 1 ≤ i.2.2.1.1.1 + i.2.2.1.1.2) :
+    (hj : i'.1 = i.1) (hβ : i'.2.2.1.val.1 + i'.2.2.1.val.2 + 1 ≤ i.2.2.1.val.1 + i.2.2.1.val.2) :
     b1wLadder s₀ d i' + 1 ≤ b1wLadder s₀ d i := by
   have h1 : b1wLadderLevel d Ks i'.1 = b1wLadderLevel d Ks i.1 := by rw [hj]
   unfold b1wLadder
@@ -625,7 +625,7 @@ theorem b1wLadder_same_le (s₀ : ℕ) (d : Fin Nw → ℕ) (i i' : B1WIndex ι 
 /-- **Letter**: from level `l` to `l + 1`, the ladder drops by at least `d_l`. -/
 theorem b1wLadder_letter_le (s₀ : ℕ) (d : Fin Nw → ℕ) (l : Fin Nw) (i i' : B1WIndex ι h Nw m Ks)
     (hj : i.1 = l.succ) (hj' : i'.1 = l.castSucc)
-    (hβ : i'.2.2.1.1.1 + i'.2.2.1.1.2 ≤ i.2.2.1.1.1 + i.2.2.1.1.2 + Ks l) :
+    (hβ : i'.2.2.1.val.1 + i'.2.2.1.val.2 ≤ i.2.2.1.val.1 + i.2.2.1.val.2 + Ks l) :
     b1wLadder s₀ d i' + d l ≤ b1wLadder s₀ d i := by
   have h1 : b1wLadderLevel d Ks i.1 = b1wLadderLevel d Ks l.castSucc + (d l + Ks l) := by
     rw [hj, b1wLadderLevel_succ]
@@ -636,7 +636,7 @@ theorem b1wLadder_letter_le (s₀ : ℕ) (d : Fin Nw → ℕ) (l : Fin Nw) (i i'
 /-- **Top of the ladder.** -/
 theorem b1wLadder_le (s₀ : ℕ) (d : Fin Nw → ℕ) (i : B1WIndex ι h Nw m Ks) :
     b1wLadder s₀ d i ≤ s₀ + (∑ l, d l + ∑ l, Ks l) + (m + ∑ l, Ks l) := by
-  have hβ := (Finset.mem_filter.1 i.2.2.1.2).2
+  have hβ := (Finset.mem_filter.1 i.2.2.1.property).2
   have hlev : b1wLevelMoments m Ks i.1 ≤ m + ∑ l, Ks l := by
     have := b1wPrefix_add_levelMoments m Ks i.1
     omega
@@ -695,15 +695,16 @@ theorem b1wLadder_letter_of_lt (s₀ : ℕ) (d : Fin Nw → ℕ) (l : Fin Nw)
   have hv' : i'.1.val = l.val := by rw [hj', Fin.val_castSucc]
   unfold b1wSt b1wDeg at hlt
   rw [hp, hp', hv, hv'] at hlt
-  have hdeg : i'.2.2.1.1.1 + i'.2.2.1.1.2 + b1wPrefix Ks l.castSucc ≤
-      i.2.2.1.1.1 + i.2.2.1.1.2 + (b1wPrefix Ks l.castSucc + Ks l) := by
+  have hdeg : i'.2.2.1.val.1 + i'.2.2.1.val.2 + b1wPrefix Ks l.castSucc ≤
+      i.2.2.1.val.1 + i.2.2.1.val.2 + (b1wPrefix Ks l.castSucc + Ks l) := by
     by_contra hc
     push Not at hc
-    have h1 : (i.2.2.1.1.1 + i.2.2.1.1.2 + (b1wPrefix Ks l.castSucc + Ks l) + 1) * (Nw + 1) ≤
-        (i'.2.2.1.1.1 + i'.2.2.1.1.2 + b1wPrefix Ks l.castSucc) * (Nw + 1) :=
+    have h1 : (i.2.2.1.val.1 + i.2.2.1.val.2 + (b1wPrefix Ks l.castSucc + Ks l) + 1) * (Nw + 1) ≤
+        (i'.2.2.1.val.1 + i'.2.2.1.val.2 + b1wPrefix Ks l.castSucc) * (Nw + 1) :=
       Nat.mul_le_mul_right _ hc
-    have h2 : (i.2.2.1.1.1 + i.2.2.1.1.2 + (b1wPrefix Ks l.castSucc + Ks l) + 1) * (Nw + 1) =
-        (i.2.2.1.1.1 + i.2.2.1.1.2 + (b1wPrefix Ks l.castSucc + Ks l)) * (Nw + 1) + (Nw + 1) := by
+    have h2 : (i.2.2.1.val.1 + i.2.2.1.val.2 + (b1wPrefix Ks l.castSucc + Ks l) + 1) * (Nw + 1) =
+        (i.2.2.1.val.1 + i.2.2.1.val.2 + (b1wPrefix Ks l.castSucc + Ks l)) * (Nw + 1) +
+          (Nw + 1) := by
       ring
     have hl := l.isLt
     omega

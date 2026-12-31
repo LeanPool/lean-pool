@@ -44,18 +44,19 @@ variable {N : ℕ} {Lr : List ℕ} (hnd : Lr.Nodup) {P : Subgroup (Perm (Fin N))
 
 /-- **The induced action.** -/
 def indHom : P →* Perm (Fin (domSize N Lr)) where
-  toFun g := indPerm hnd (hP g g.2)
+  toFun g := indPerm hnd (hP g g.property)
   map_one' := perm_eq_of_act fun v hv => by
     rw [act_indPerm hnd _ hv, act_one]
     exact indFun_one hnd hv
   map_mul' g h := perm_eq_of_act fun v hv => by
-    rw [act_mul, act_indPerm hnd (hP _ (g * h).2) hv, act_indPerm hnd (hP h h.2) hv,
-      act_indPerm hnd (hP g g.2) (indFun_lt (hP h h.2) hv), indFun_mul (hP h h.2) hv]
+    rw [act_mul, act_indPerm hnd (hP _ (g * h).property) hv, act_indPerm hnd (hP h h.property) hv,
+      act_indPerm hnd (hP g g.property) (indFun_lt (hP h h.property) hv),
+      indFun_mul (hP h h.property) hv]
     rfl
 
 theorem act_indHom (g : P) {v : ℕ} (hv : v < domSize N Lr) :
     act (indHom hnd hP g) v = indFun N Lr g v :=
-  act_indPerm hnd (hP g g.2) hv
+  act_indPerm hnd (hP g g.property) hv
 
 theorem act_indHom_lt (g : P) {v : ℕ} (hv : v < N) :
     act (indHom hnd hP g) v = act (g : Perm (Fin N)) v := by
@@ -153,8 +154,8 @@ theorem isInvariant_tripWin (hnd : Lr.Nodup) {P : Subgroup (Perm (Fin N))}
     IsInvariant (indHom hnd hP).range ((tripWin N Lr).denote (domSize N Lr)) := by
   rintro _ ⟨g, rfl⟩ x hx
   rw [mem_tripWin] at hx ⊢
-  have e : ((indHom hnd hP g) x).val = act (indHom hnd hP g) x.val := (act_of_lt _ x.2).symm
-  rw [e, act_indHom hnd hP g x.2, indFun_ge hx x.2]
+  have e : ((indHom hnd hP g) x).val = act (indHom hnd hP g) x.val := (act_of_lt _ x.isLt).symm
+  rw [e, act_indHom hnd hP g x.isLt, indFun_ge hx x.isLt]
   omega
 
 end Data
@@ -223,24 +224,24 @@ theorem matches_indHom_iff (g : AutR N G lev r) :
     rw [← act_of_lt _ (by simp only [domSize]; omega),
       act_indHom _ _ g (by simp only [domSize]; omega), indFun_ge (by omega)
         (by simp only [domSize]; omega), Nat.add_sub_cancel_left]
-  rw [← xstr_iff g.2]
+  rw [← xstr_iff g.property]
   constructor
   · intro hm t ht
     have := hm ⟨N + t, by simp only [domSize]; omega⟩ (mem_tripWin.2 (by simp))
     simp only [StrData.denote] at this
-    rw [himg t ht, get_xArr_trip hG ht, get_xArr_trip hG (tripImg_lt (hP g g.2) ht)] at this
+    rw [himg t ht, get_xArr_trip hG ht, get_xArr_trip hG (tripImg_lt (hP g g.property) ht)] at this
     exact this
   · intro hx u hu
     have hNu := mem_tripWin.1 hu
     have hu' : u.val - N < nsub (levList lev N r) := by
-      have := u.2
+      have := u.isLt
       simp only [domSize] at this
       omega
     have e : u = ⟨N + (u.val - N), by simp only [domSize]; omega⟩ := Fin.ext (by simp; omega)
     simp only [StrData.denote]
     rw [e, himg _ hu']
     simp only
-    rw [get_xArr_trip hG hu', get_xArr_trip hG (tripImg_lt (hP g g.2) hu')]
+    rw [get_xArr_trip hG hu', get_xArr_trip hG (tripImg_lt (hP g g.property) hu')]
     exact hx _ hu'
 
 include hG in

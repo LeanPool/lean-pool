@@ -258,6 +258,25 @@ private theorem exists_cutoff_plateau {dimension : ℕ}
   · intro z hz
     exact (hone z).mp (subset_closure hz)
 
+open scoped Classical in
+omit [ChartedSpace (EuclideanSpace ℝ (Fin n)) M]
+  [IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ M]
+  [T2Space M] [SecondCountableTopology M] [CompactSpace M] in
+private theorem tsupport_chart_zeroExtension_subset
+    (c : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n))) (ρ : M → ℝ)
+    (hK : IsClosed (c '' tsupport ρ)) :
+    tsupport (fun z ↦ if z ∈ c.target then ρ (c.symm z) else 0) ⊆ c '' tsupport ρ := by
+  classical
+  apply closure_minimal ?_ hK
+  intro z hz
+  have ht : z ∈ c.target := by
+    by_contra ht
+    exact hz (by simp [ht])
+  have hr : c.symm z ∈ tsupport ρ := by
+    by_contra hr
+    exact hz (by simp [ht, image_eq_zero_of_notMem_tsupport hr])
+  exact ⟨c.symm z, hr, c.right_inv ht⟩
+
 open Filter in
 open scoped Topology in
 omit [SecondCountableTopology M] in
@@ -301,16 +320,8 @@ private theorem exists_representation_principalSymbol :
   have hK (j : Fin s.card) : IsCompact (K j) :=
     (HasCompactSupport.of_compactSpace (ρ j)).image_of_continuousOn
       ((c (index j)).continuousOn.mono (fun x hx ↦ ((hQ (index j)).1 (hρ j hx)).1.1))
-  have hχ (j : Fin s.card) : tsupport (χ j) ⊆ K j := by
-    apply closure_minimal ?_ (hK j).isClosed
-    intro z hz
-    have ht : z ∈ (c (index j)).target := by
-      by_contra ht
-      exact hz (by simp [χ, ht])
-    have hr : (c (index j)).symm z ∈ tsupport (ρ j) := by
-      by_contra hr
-      exact hz (by simp [χ, ht, image_eq_zero_of_notMem_tsupport hr])
-    exact ⟨(c (index j)).symm z, hr, (c (index j)).right_inv ht⟩
+  have hχ (j : Fin s.card) : tsupport (χ j) ⊆ K j :=
+    tsupport_chart_zeroExtension_subset (c (index j)) (ρ j) (hK j).isClosed
   have hχcompact (j : Fin s.card) : HasCompactSupport (χ j) :=
     (hK j).of_isClosed_subset (isClosed_tsupport _) (hχ j)
   have hχsmooth (j : Fin s.card) : ContDiff ℝ ∞ (χ j) :=

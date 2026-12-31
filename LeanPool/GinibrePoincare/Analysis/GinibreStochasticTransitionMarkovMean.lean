@@ -75,10 +75,10 @@ theorem ginibreBrownian_state_future_mean {Ω : Type*} [MeasurableSpace Ω]
   have hZ : Measurable Z := measurable_const.prodMk (hS s)
   let : IsProbabilityMeasure (P.map Z) := (by infer_instance)
   have hg : Measurable (fun p : Unit × S => v p.2.val) :=
-    hv.comp (measurable_subtype_coe.comp measurable_snd)
+    hv.comp (measurable_subtypeVal.comp measurable_snd)
   have hG : Measurable (fun p : (Unit × S) × GinibreContinuousNoise n =>
       v (ginibreCanonicalStateValue α t (p.1.2, p.2)).val) :=
-    hv.comp (measurable_subtype_coe.comp ((ginibreCanonicalStateValue_measurable hn α t).comp
+    hv.comp (measurable_subtypeVal.comp ((ginibreCanonicalStateValue_measurable hn α t).comp
       ((measurable_snd.comp measurable_fst).prodMk measurable_snd)))
   have hi : Integrable (fun p : (Unit × S) × GinibreContinuousNoise n =>
       v (ginibreCanonicalStateValue α t (p.1.2, p.2)).val) ((P.map Z).prod ν) :=
@@ -121,7 +121,7 @@ theorem ginibreStationaryContinuousTransitionMean_semigroup {Ω : Type*} [Measur
     dsimp only
     have hm : Measurable (fun N : GinibreContinuousNoise n =>
         v (ginibreCanonicalStateValue α t (ginibreBrownianStateProcess α ⟨z, hz⟩ B s ω, N)).val) :=
-      hv.comp (measurable_subtype_coe.comp ((ginibreCanonicalStateValue_measurable hn α t).comp
+      hv.comp (measurable_subtypeVal.comp ((ginibreCanonicalStateValue_measurable hn α t).comp
         (measurable_const.prodMk measurable_id)))
     rw [integral_map (ginibreBrownianFullContinuousNoise_measurable n B P hB α).aemeasurable
         hm.aestronglyMeasurable]

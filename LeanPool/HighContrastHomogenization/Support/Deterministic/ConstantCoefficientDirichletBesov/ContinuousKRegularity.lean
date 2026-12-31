@@ -82,13 +82,13 @@ theorem exists_unitCubeDirichletContinuousKFunctionalRegularity
       (continuousDiscreteKBridgeConstant_nonneg d)
   · intro h w t hweak
     let out : UnitCubeEuclideanL2Field d := unitCubeGradientEuclideanL2Field w
-    have hdisc := hpoint (originCube d 0) h w t.1
+    have hdisc := hpoint (originCube d 0) h w t.val
       h.memLp_originCube_normalizedCubeMeasure hweak
     calc
       continuousKFunctional t out ≤
-          D * cubeVectorKFunctional (originCube d 0) t.1 out := by
+          D * cubeVectorKFunctional (originCube d 0) t.val out := by
             simpa only [D] using continuousKFunctional_le_mul_cubeVectorKFunctional t out
-      _ ≤ D * (Cₚ * cubeVectorKFunctional (originCube d 0) t.1 h) := by
+      _ ≤ D * (Cₚ * cubeVectorKFunctional (originCube d 0) t.val h) := by
             apply mul_le_mul_of_nonneg_left
             · simpa only [out, unitCubeGradientEuclideanL2Field] using hdisc
             · exact continuousDiscreteKBridgeConstant_nonneg d

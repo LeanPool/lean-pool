@@ -577,27 +577,27 @@ theorem diam_eq_sSup_width (K : ConvexBody E) :
           rw [Metric.mem_closedBall, dist_zero_right]
           exact (norm_inv_norm_smul (sub_ne_zero.mpr hxy)).le⟩
       rw [dist_eq_inner_unit hxy]
-      exact (inner_sub_le_width hx hy u.1).trans (le_csSup hbdd ⟨u, Set.mem_univ _, rfl⟩)
+      exact (inner_sub_le_width hx hy u.val).trans (le_csSup hbdd ⟨u, Set.mem_univ _, rfl⟩)
   · exact csSup_le hne_u hle_diam
 
 /-- In a nontrivial inner product space, the diameter of `K` equals the supremum of its
 directional widths over the unit sphere `Metric.sphere 0 1`. -/
 theorem diam_eq_sSup_width_sphere [Nontrivial E] (K : ConvexBody E) :
     Metric.diam (K : Set E) =
-      sSup ((fun u : Metric.sphere (0 : E) 1 => width K u.1) '' Set.univ) := by
+      sSup ((fun u : Metric.sphere (0 : E) 1 => width K u.val) '' Set.univ) := by
   obtain ⟨v, hv⟩ := exists_ne (0 : E)
   let u₀ : Metric.sphere (0 : E) 1 :=
     ⟨‖v‖⁻¹ • v, mem_sphere_zero_iff_norm.mpr (norm_inv_norm_smul hv)⟩
-  have hne : ((fun u : Metric.sphere (0 : E) 1 => width K u.1) '' Set.univ).Nonempty :=
-    ⟨width K u₀.1, ⟨u₀, Set.mem_univ _, rfl⟩⟩
-  have hle_diam : ∀ r ∈ (fun u : Metric.sphere (0 : E) 1 => width K u.1) '' Set.univ,
+  have hne : ((fun u : Metric.sphere (0 : E) 1 => width K u.val) '' Set.univ).Nonempty :=
+    ⟨width K u₀.val, ⟨u₀, Set.mem_univ _, rfl⟩⟩
+  have hle_diam : ∀ r ∈ (fun u : Metric.sphere (0 : E) 1 => width K u.val) '' Set.univ,
       r ≤ Metric.diam (K : Set E) := by
     rintro _ ⟨⟨u, hu⟩, _, rfl⟩
     exact width_le_diam_of_norm_le_one K (mem_sphere_zero_iff_norm.mp hu).le
-  have hbdd : BddAbove ((fun u : Metric.sphere (0 : E) 1 => width K u.1) '' Set.univ) :=
+  have hbdd : BddAbove ((fun u : Metric.sphere (0 : E) 1 => width K u.val) '' Set.univ) :=
     ⟨Metric.diam (K : Set E), hle_diam⟩
-  have hsSup_nn : 0 ≤ sSup ((fun u : Metric.sphere (0 : E) 1 => width K u.1) '' Set.univ) :=
-    le_csSup_of_le hbdd ⟨u₀, Set.mem_univ _, rfl⟩ (width_nonneg K u₀.1)
+  have hsSup_nn : 0 ≤ sSup ((fun u : Metric.sphere (0 : E) 1 => width K u.val) '' Set.univ) :=
+    le_csSup_of_le hbdd ⟨u₀, Set.mem_univ _, rfl⟩ (width_nonneg K u₀.val)
   apply le_antisymm
   · refine Metric.diam_le_of_forall_dist_le hsSup_nn fun x hx y hy => ?_
     by_cases hxy : x = y
@@ -606,7 +606,7 @@ theorem diam_eq_sSup_width_sphere [Nontrivial E] (K : ConvexBody E) :
         ⟨‖x - y‖⁻¹ • (x - y),
           mem_sphere_zero_iff_norm.mpr (norm_inv_norm_smul (sub_ne_zero.mpr hxy))⟩
       rw [dist_eq_inner_unit hxy]
-      exact (inner_sub_le_width hx hy u.1).trans (le_csSup hbdd ⟨u, Set.mem_univ _, rfl⟩)
+      exact (inner_sub_le_width hx hy u.val).trans (le_csSup hbdd ⟨u, Set.mem_univ _, rfl⟩)
   · exact csSup_le hne hle_diam
 
 /-! ### 4. Hörmander's Isometric Embedding & Hausdorff Metric Algebra -/
@@ -617,11 +617,11 @@ noncomputable def supportFnOnBall [ProperSpace E] (K : ConvexBody E) :
   haveI : CompactSpace (Metric.closedBall (0 : E) 1) :=
     isCompact_iff_compactSpace.mp (isCompact_closedBall (0 : E) 1)
   BoundedContinuousFunction.mkOfCompact
-    ⟨fun u => supportFn K u.1, (continuous_supportFn K).comp continuous_subtype_val⟩
+    ⟨fun u => supportFn K u.val, (continuous_supportFn K).comp continuous_subtypeVal⟩
 
 @[simp]
 lemma supportFnOnBall_apply [ProperSpace E] (K : ConvexBody E) (u : Metric.closedBall (0 : E) 1) :
-    supportFnOnBall K u = supportFn K u.1 := by
+    supportFnOnBall K u = supportFn K u.val := by
   simp [supportFnOnBall]
 
 /-- Auxiliary characterization: `dist K L ≤ r` iff `|h_K(u) - h_L(u)| ≤ r` for all `‖u‖ ≤ 1`. -/
@@ -867,7 +867,7 @@ private lemma exists_supporting_point_of_sublinear [FiniteDimensional ℝ E] (h 
   · let f0 : E →ₗ.[ℝ] ℝ := { domain := ⊥, toFun := 0 }
     obtain ⟨g, _, hgle⟩ := exists_extension_of_le_sublinear f0 h
       (fun c hc => h_hom c hc.le) h_add (fun x => by
-        have hx0 : (x : E) = 0 := x.2
+        have hx0 : (x : E) = 0 := x.property
         simp [f0, hx0, h0])
     let gC : StrongDual ℝ E := ⟨g, g.continuous_of_finiteDimensional⟩
     let x : E := (InnerProductSpace.toDual ℝ E).symm gC
@@ -878,14 +878,14 @@ private lemma exists_supporting_point_of_sublinear [FiniteDimensional ℝ E] (h 
     let f : E →ₗ.[ℝ] ℝ :=
       { domain := p
         toFun :=
-          { toFun := fun v => (⟪v.1, u₀⟫ / ‖u₀‖ ^ 2) * h u₀
+          { toFun := fun v => (⟪v.val, u₀⟫ / ‖u₀‖ ^ 2) * h u₀
             map_add' := fun v w => by
               simp only [Submodule.coe_add, inner_add_left, add_div, add_mul]
             map_smul' := fun c v => by
               simp only [SetLike.val_smul, inner_smul_left, RCLike.conj_to_real,
                 RingHom.id_apply, smul_eq_mul]
               ring } }
-    have hf_le : ∀ v : f.domain, f v ≤ h v.1 := by
+    have hf_le : ∀ v : f.domain, f v ≤ h v.val := by
       rintro ⟨v, hv⟩
       rcases Submodule.mem_span_singleton.mp hv with ⟨t, rfl⟩
       have hnorm : ‖u₀‖ ^ 2 ≠ 0 := pow_ne_zero 2 (norm_ne_zero_iff.mpr hu0)

@@ -91,7 +91,7 @@ lemma TrivialBoundaryTransport.inessentialNeighborhood {a : unitCircle → Y}
  obtain ⟨g, c⟩ := d.exists_spanningDisk
  have m : NullhomotopicIn V a univ := c.boundary_eq ▸
     NullhomotopicIn.to ((closedUnitDisk_homotopicOn.swap.join c.continuousOn c.mapsTo).front
-      continuous_subtype_val.continuousOn
+      continuous_subtypeVal.continuousOn
        (fun x _ => circle_mem_closedDisk x)) (c.mapsTo (by simp))
  rw [←image_univ]
  exact Null.inessentialNeighborhood m isCompact_univ o i.injOn

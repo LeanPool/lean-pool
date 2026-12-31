@@ -46,14 +46,14 @@ variable {z : CornerCoord} {w : BlockFamily}
 /-! ### Charts -/
 
 def strip (j : JoinId) : CornerCoord → CollarProduct :=
-  Prod.map id (Pants.cuff j.1)
+  Prod.map id (Pants.cuff j.val)
 
 theorem join_factor (b j) : joinMap b j = xMap b ∘ strip j := by
   cases b <;> rfl
 
 theorem localDiffeomorphismAt_strip (j) (hz : z ∈ joinBox) : LocalDiffeomorphismAt ⊤ (strip j) z :=
   LocalDiffeomorphismAt.prodMap LocalDiffeomorphismAt.id (Pants.cuff_invLocalDiffeomorphismAt
-    j.1 hz.2).localDiffeomorphismAt
+    j.val hz.2).localDiffeomorphismAt
 
 theorem localDiffeomorphismAt_reorder (b z) : LocalDiffeomorphismAt ⊤ (reorder b) z := by
   cases b
@@ -78,15 +78,15 @@ theorem strip_iff (b j) (hz : z ∈ joinBox) (w : BlockFamily) (D : ℝ)
     (f g : SurfaceCalibration (ℝ × ℝ)) :
     SignedCalibration.pullFamily (xMap b) w D (strip j z) = SurfaceCalibration.prod f g ↔
       SignedCalibration.pullFamily (joinMap b j) w D z = SurfaceCalibration.prod f (g.pull (diff
-        (Pants.cuff j.1) z.2)) := by
+        (Pants.cuff j.val) z.2)) := by
   have hs := (localDiffeomorphismAt_strip j hz).of_le (show (1:ℕ∞) ≤ ⊤ from le_top)
   have hx : LocalDiffeomorphismAt ⊤ (xMap b) (strip j z) := by
     cases b
     · exact localDiffeomorphismAt_secondMap _ hz.1
     · exact localDiffeomorphismAt_firstMap _ hz.1
   have hd : diff (strip j) z =
-      (ContinuousLinearMap.id ℝ (ℝ×ℝ)).prodMap (diff (Pants.cuff j.1) z.2) := by
-    have h := ((Pants.cuff_invLocalDiffeomorphismAt j.1 hz.2).of_le (show (1:ℕ∞)
+      (ContinuousLinearMap.id ℝ (ℝ×ℝ)).prodMap (diff (Pants.cuff j.val) z.2) := by
+    have h := ((Pants.cuff_invLocalDiffeomorphismAt j.val hz.2).of_le (show (1:ℕ∞)
       ≤ ⊤ from le_top)).smoothAt
     rw [strip, diff_prodMap smoothAt_id h, diff_id]
   unfold SignedCalibration.pullFamily SignedCalibration.pullField
@@ -94,7 +94,7 @@ theorem strip_iff (b j) (hz : z ∈ joinBox) (w : BlockFamily) (D : ℝ)
     SignedCalibration.pull_comp]
   have hi : (diff (strip j) z).IsInvertible := ⟨hs.diffEquiv, rfl⟩
   have eq : (SurfaceCalibration.prod f g).pull (diff (strip j) z) =
-      SurfaceCalibration.prod f (g.pull (diff (Pants.cuff j.1) z.2)) := by
+      SurfaceCalibration.prod f (g.pull (diff (Pants.cuff j.val) z.2)) := by
     rw [hd, SurfaceCalibration.pull_prodMap, SurfaceCalibration.pull_id]
   rw [← eq]
   exact (SignedCalibration.pull_injective hi).eq_iff.symm
@@ -150,7 +150,7 @@ theorem old_base (band : PreBand S R w) (b j)
     filter_upwards [(localDiffeomorphismAt_strip j hb).continuousAt.eventually he,
         hc.eventually (eventually_gt_nhds (pre.lower.trans_le h)),
         (CornerCoord.isOpen_box _).mem_nhds hb] with t he hfar hb' D
-    refine ((strip_iff b j hb' w D (cusp t.1.1) (pantsStatic (Pants.cuff j.1 t.2))).mp
+    refine ((strip_iff b j hb' w D (cusp t.1.1) (pantsStatic (Pants.cuff j.val t.2))).mp
       (he D)).trans ?_
     rw [baseline, pantsStatic_cuff _ hb'.2,
       converted_static (hfar.trans_le (le_abs_self _))]
@@ -217,7 +217,7 @@ theorem far {b} {t : CollarProduct} (h : 1 / 32 < t.2.boundary) :
     rw [← block_joinMap b' j z, he]
     cases b <;> rfl
   subst b'
-  have he' : Pants.cuff j.1 z.2 = t.2 := by
+  have he' : Pants.cuff j.val z.2 = t.2 := by
     cases b
     · exact congrArg (fun y => y.coordinates.1) he
     · exact congrArg (fun y => y.coordinates.2) he
@@ -250,7 +250,7 @@ theorem post (band : PreBand S R w) :
   · obtain ⟨j, z, hz, rfl⟩ := near h ha hc he
     have hx' : z.1.1 ∈ plateau S R := hx
     apply (strip_iff b j (room.box hz) (overlay S R w) D
-      (cusp z.1.1) (pantsHyper (Pants.cuff j.1 z.2))).mpr
+      (cusp z.1.1) (pantsHyper (Pants.cuff j.val z.2))).mpr
     rw [room.overlay_zone _ _ _ _ hz, room.collar_plateau hx',
       pantsHyper_cuff _ (room.box hz).2]
 
@@ -441,7 +441,7 @@ theorem MotionBound.at_touched (pace : MotionBound K η S R)
 theorem ScaleBounds.safe (room : ScaleBounds S R) {x} (hs : x ∈ safeBlock S R) :
     x ∉ touched S R := by
   rintro ⟨b, j, z, hz, rfl⟩
-  have h : Pants.cuff j.1 z.2 ∈ Pants.band 0 ∨ Pants.cuff 0 z.1 ∉ Pants.band 0 ∨
+  have h : Pants.cuff j.val z.2 ∈ Pants.band 0 ∨ Pants.cuff 0 z.1 ∉ Pants.band 0 ∨
       Pants.depth 0 (Pants.cuff 0 z.1) ≤ ToricCorner.thin R (0.55 * S) := by
     cases b <;> exact hs
   have hb := room.box hz

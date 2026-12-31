@@ -67,7 +67,8 @@ theorem eq50_native_original_moment_series_eq_count {d : ℕ}
     exact Real.norm_of_nonneg (mul_nonneg (pow_nonneg (norm_nonneg a) j)
       (integral_nonneg fun k => Nat.cast_nonneg (k.choose j)))
   have hExp (n : ℕ) : (1 + a)^n = Real.exp (w * R * (n : ℝ)) := by
-    rw [show 1 + a=Real.exp (w * R) by dsimp [a]; ring, ← Real.exp_nat_mul, mul_comm (n : ℝ) (w *
+    rw [show 1 + a=Real.exp (w * R) by dsimp [a]; ring, ← Real.exp_natCast_mul,
+        mul_comm (n : ℝ) (w *
       R)]
   have hsLaw := (eq10FixedLaw_binomial_pgf ρ a (fun j => (ownLaw j).1) sa).tsum_eq
   simp_rw [hExp] at hsLaw

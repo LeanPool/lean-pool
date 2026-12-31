@@ -12,6 +12,7 @@ public import Mathlib.Analysis.Fourier.Convolution
 public import Mathlib.Analysis.Fourier.LpSpace
 public import Mathlib.Analysis.Distribution.Sobolev
 public import Mathlib.Analysis.FunctionalSpaces.BesselPotentialSpace
+public import TauCeti.Analysis.Sobolev.BesselPotential.Distribution
 
 /-
 Modified for Lean Pool: module names and imports adapted.
@@ -72,19 +73,6 @@ open MeasureTheory Filter Module
 open scoped ENNReal SchwartzMap FourierTransform LineDeriv Real BesselPotentialSpace
 open TemperedDistribution (besselPotential)
 
-namespace BesselPotentialSpace
-
-variable {E F : Type*} [NormedAddCommGroup E] [NormedAddCommGroup F] [InnerProductSpace ℝ E]
-  [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] [CompleteSpace F] [NormedSpace ℂ F]
-  {s : ℝ} {p : ℝ≥0∞} [Fact (1 ≤ p)]
-
-/-- `‖J_s U‖_p = ‖U‖` in `ℝ≥0∞`, for `U ∈ H^{s,p}(E, F)`: the norm of the Bessel potential space
-is the norm of the `L_p` function `J_s U` (Mathlib's `BesselPotentialSpace.norm_toLp_eq`). -/
-theorem enorm_toLp_eq (U : H^{s, p}(E, F)) : ‖U.toLp‖ₑ = ‖U‖ₑ := by
-  rw [← ofReal_norm, ← ofReal_norm, norm_toLp_eq]
-
-end BesselPotentialSpace
-
 namespace Rd
 
 open ENNReal (lqNorm dyadicWeight)
@@ -137,12 +125,12 @@ theorem fourier_convLp_toLp {K : V → ℂ} (hK : Integrable K) (φ : 𝓢(V, �
   have hF : ((𝓕 (φ.toLp 2 (volume : Measure V)) : Lp ℂ 2 (volume : Measure V)) : V → ℂ)
       =ᵐ[volume] 𝓕 (φ : V → ℂ) := by
     rw [SchwartzMap.toLp_fourier_eq, ← SchwartzMap.fourier_coe]
-    exact (𝓕 φ).coeFn_toLp 2 volume
+    exact (𝓕 φ).coeFn_toLp (p := 2) two_ne_zero volume
   calc ∫ x, 𝓕 u x • (convLp two_ne_top hK (φ.toLp 2 (volume : Measure V)) : V → ℂ) x
       = ∫ x, 𝓕 u x • conv K φ volume x := by
         refine integral_congr_ae ?_
         filter_upwards [convLp_apply_ae two_ne_top hK (φ.toLp 2 volume)] with x hx
-        rw [hx, conv_congr_ae (φ.coeFn_toLp 2 volume)]
+        rw [hx, conv_congr_ae (φ.coeFn_toLp (p := 2) two_ne_zero volume)]
     _ = ∫ x, u x • 𝓕 (conv K φ volume) x := integral_fourier_smul_eq_of_integrable u hc
     _ = ∫ x, u x • (𝓕 K x * 𝓕 (φ : V → ℂ) x) := by
         congr 1
@@ -551,8 +539,8 @@ theorem memLp_besselWeight_mul_fourier (s : ℝ) (f : Lp ℂ 2 (volume : Measure
       (fun ξ => (besselWeight s ξ : ℂ) * (𝓕 f : Lp ℂ 2 (volume : Measure V)) ξ) volume :=
     (hasTemperateGrowth_besselWeight s).1.continuous.aestronglyMeasurable.mul
       (Lp.aestronglyMeasurable _)
-  refine memLp_iff.2 ?_
-  rw [eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top two_ne_zero two_ne_top hm]
+  rw [memLp_iff_eLpNorm_of_ne_zero two_ne_zero,
+    eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top two_ne_zero two_ne_top hm]
   simpa [eNorm_mul, mul_pow, enorm_besselWeight, ENNReal.rpow_two] using hf
 
 /-- **A sufficient condition for `H^s`**: if `f ∈ L_2(V)` has
@@ -815,7 +803,7 @@ derivatives (`Rd.MemSobolev 1 f`) iff it lies in Mathlib's Sobolev space `H^1(V)
 `Rd.gridBasis V` give `f ∈ H^1` (`Rd.memSobolev_one_two_of_lineDerivOp_eq`); `⇐`: Mathlib's
 `TemperedDistribution.MemSobolev.lineDerivOp` maps `H^1` to `H^0 = L_2`. -/
 theorem memSobolev_one_iff (f : Lp ℂ 2 (volume : Measure V)) :
-    MemSobolev 1 f ↔ TemperedDistribution.MemSobolev 1 2 (f : 𝓢'(V, ℂ)) := by
+    MemSobolev 1 (SeminormLp.ofLp f) ↔ TemperedDistribution.MemSobolev 1 2 (f : 𝓢'(V, ℂ)) := by
   rw [memSobolev_iff_tempered]
   constructor
   · intro hf
@@ -890,7 +878,7 @@ combines `W^1_2 = H^1` (`Rd.memSobolev_one_iff`) and `H^1 = B^1_{2,2}`
 (`Rd.memSobolev_two_iff_exists_memApprox`); an `L_2` function is determined by its tempered
 distribution (`Rd.eq_of_toTemperedDistribution_eq`). -/
 theorem memSobolev_one_iff_memApprox (F : Lp ℂ 2 (volume : Measure V)) :
-    MemSobolev 1 F ↔ (bandScheme two_ne_top).MemApprox 1 2 F := by
+    MemSobolev 1 (SeminormLp.ofLp F) ↔ (bandScheme two_ne_top).MemApprox 1 2 F := by
   rw [memSobolev_one_iff, memSobolev_two_iff_exists_memApprox one_pos]
   refine ⟨fun ⟨f, hf, hfa⟩ => ?_, fun h => ⟨F, rfl, h⟩⟩
   rwa [← eq_of_toTemperedDistribution_eq hf]
@@ -899,7 +887,8 @@ theorem memSobolev_one_iff_memApprox (F : Lp ℂ 2 (volume : Measure V)) :
 `W^1_2(V)` iff `‖F‖_2 + ‖(2^k ω_r(F, 2^(-k))_2)_k‖_{ℓ_2} < ∞`
 (`Rd.memApprox_bandScheme_iff_modulus` with `s = 1 < r`). -/
 theorem memSobolev_one_iff_modulus {r : ℕ} (hr : 2 ≤ r) (F : Lp ℂ 2 (volume : Measure V)) :
-    MemSobolev 1 F ↔ ‖F‖ₑ + lqNorm 2 (fun k => dyadicWeight 1 k * lpModulus 2 r F k) < ∞ := by
+    MemSobolev 1 (SeminormLp.ofLp F) ↔
+      ‖F‖ₑ + lqNorm 2 (fun k => dyadicWeight 1 k * lpModulus 2 r F k) < ∞ := by
   rw [memSobolev_one_iff_memApprox]
   have hr' : (1 : ℝ) < r := by exact_mod_cast Nat.lt_of_lt_of_le one_lt_two hr
   exact memApprox_bandScheme_iff_modulus two_ne_top zero_le_one hr' one_le_two F

@@ -72,10 +72,10 @@ def divLattice (_ : IsHermitianAction L B F β) a := L.toAddSubgroup.comap (F a)
 abbrev MulKernel := _ ⧸ L.toAddSubgroup.addSubgroupOf (h.divLattice a)
 
 omit [IsDomain R] [Module.Finite ℤ R] [NeZero a] in
-@[simp] lemma map_divLattice_mem (z : h.divLattice a) : F a z ∈ L := z.2
+@[simp] lemma map_divLattice_mem (z : h.divLattice a) : F a z ∈ L := z.property
 
 omit [IsDomain R] [Module.Finite ℤ R] [NeZero a] in
-lemma out_mem_iff_eq_zero (z : h.MulKernel a) : z.out.1 ∈ L ↔ z = 0 :=
+lemma out_mem_iff_eq_zero (z : h.MulKernel a) : z.out.val ∈ L ↔ z = 0 :=
   (out_eq' z ▸ eq_zero_iff _).symm
 
 include h
@@ -85,7 +85,8 @@ section
 omit [IsDomain R] [Module.Finite ℤ R]
 
 lemma riemannForm_beta u w : B.riemannForm (F β u) w =
-  B.riemannForm u w - B.riemannForm u (F β w) := by simp [riemannForm, h.4, h.6]; ring
+  B.riemannForm u w - B.riemannForm u (F β w) := by
+      simp [riemannForm, h.adjoint, h.star_eq_one_sub]; ring
 
 lemma isAppellHumbert : IsAppellHumbert B h.multiplier := by grind
   [isAppellHumbert_canonicalMultiplier, riemannForm_beta, IsHermitianAction, conj_re]
@@ -97,15 +98,16 @@ lemma riemannPhase_eq_one {a} (hx : x ∈ B.dualLattice) (hy : F (star a) y ∈ 
 lemma multiplier_eq_exp : h.multiplier x = exp (B x (F (star β) x) - B x x / 2) := by grind
   [canonicalMultiplier, h.isAppellHumbert.sub_eq_riemannForm, IsHermitianAction]
 
-lemma nsmul {m} (hm : m ≠ 0) : IsHermitianAction L (m • B) F β := by use h.1, ?_, ?_, ?_,
-  (h.isAppellHumbert.nsmul _).le_dualLattice, h.6 <;> simp_all [← h.2, hm.pos, h.3, h.4]
+lemma nsmul {m} (hm : m ≠ 0) : IsHermitianAction L (m • B) F β := by use h.map_mem, ?_, ?_, ?_,
+  (h.isAppellHumbert.nsmul _).le_dualLattice, h.star_eq_one_sub <;> simp_all [← h.conj_symm, hm.pos,
+      h.pos, h.adjoint]
 
 end
 
 variable [IsFullRankLattice L]
 
 lemma card_mulKernel : Nat.card (h.MulKernel a) = (F a).det * conj (F a).det :=
-  relIndex_comap_lattice (h.1 a) (action_injective a)
+  relIndex_comap_lattice (h.map_mem a) (action_injective a)
 
 instance : Fintype (h.MulKernel a) := AddSubgroup.fintypeOfIndexNeZero (ne_of_apply_ne _
   ((h.card_mulKernel a).trans_ne (by simp [det_eq_zero_iff_ker_ne_bot, ker_eq_bot,
@@ -119,9 +121,10 @@ lemma normShift_sum_eq_char_smul (hf : ∀ l ∈ L, h.normShift (F a l) f = f) (
   (hs : s = ∑ k, ξ (-k) • h.normShift (F a k.out) f) : h.normShift (F a y) s = ξ y • s := by
   rw [hs, map_sum, Finset.smul_sum, Fintype.sum_equiv (.addLeft ↑y)]
   intro k; have ⟨l, e⟩ := mk_out_eq_add (L.toAddSubgroup.addSubgroupOf _) (y + k.out)
-  nth_rw 1 [← hf _ l.2]
+  nth_rw 1 [← hf _ l.property]
   simp_all [h.isAppellHumbert.normalizedShift_normalizedShift h.riemannForm_beta,
-    ↓h.riemannPhase_eq_one (h.5 _ _) (h.1 ..), smul_smul, ← ξ.map_add_eq_mul, add_mem, add_assoc]
+    ↓h.riemannPhase_eq_one (h.riemannForm_integral _ _) (h.map_mem ..), smul_smul,
+    ← ξ.map_add_eq_mul, add_mem, add_assoc]
 
 end IsHermitianAction
 

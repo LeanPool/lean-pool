@@ -289,7 +289,7 @@ theorem induction_bounds_provided
     have hT : (0 : ℝ) ≤
         Real.sqrt M.gamma * |Real.log M.gamma| * (Annealed.sigmaBar M m : ℝ) :=
       mul_nonneg (mul_nonneg (Real.sqrt_nonneg _) (abs_nonneg _))
-        (Annealed.sigmaBar M m).2.le
+        (Annealed.sigmaBar M m).property.le
     have hCK : Cflow * K ≤ 2 * K ^ 3 :=
       le_trans (mul_le_mul_of_nonneg_right hKflow hK0.le)
         (mul_self_le_two_mul_cube hK6)

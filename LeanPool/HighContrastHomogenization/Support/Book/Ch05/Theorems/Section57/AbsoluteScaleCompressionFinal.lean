@@ -51,9 +51,7 @@ theorem explicit_union_prefactor_le_exp_logSq
         let DenShift : ℝ := mixedBottomTailDenominator Dhigh Dcrude η τ σ
         let Ohigh : ℝ := (τ * b * (L + 1)) / η
         let Ocrude : ℝ := (σ * t * (L + 1)) / η
-        let BleadShift : ℝ :=
-          max (DenShift * (3 : ℝ) ^ Ohigh)
-            (DenShift * (3 : ℝ) ^ Ocrude)
+        let BleadShift : ℝ := max (DenShift * (3 : ℝ) ^ Ohigh) (DenShift * (3 : ℝ) ^ Ocrude)
         let BtailShift : ℝ := 2 * BleadShift
         let scaleSmall : ℝ := K * (Csmall * θ ^ (2 : ℕ))
         let BleadSmall : ℝ := smallBottomTailDenominator scaleSmall η σ
@@ -186,9 +184,7 @@ theorem explicit_union_prefactor_le_exp_logSq
           mul_le_mul_of_nonneg_left hpow hAshift_nonneg
       _ ≤ Aunion * (max 1 θ) ^ pUnion :=
           mul_le_mul_of_nonneg_right (le_max_left _ _) (by positivity)
-  have hsmall_core :
-      BleadSmall ≤ (max 1 (K * Csmall)) ^ rSmall *
-        (max 1 θ) ^ pSmall := by
+  have hsmall_core : BleadSmall ≤ (max 1 (K * Csmall)) ^ rSmall * (max 1 θ) ^ pSmall := by
     simpa [BleadSmall, scaleSmall, smallBottomTailDenominator, rSmall,
       pSmall, mul_assoc] using
       rpow_max_one_mul_sq_le_const_mul_rpow
@@ -222,9 +218,7 @@ theorem explicit_union_prefactor_le_exp_logSq
   have haux :
       3 * ((3 : ℝ) ^ Qaux) * max 1 BtailUnion ≤
         Real.exp (Cscale * (Real.log (2 + θ)) ^ (2 : ℕ)) := by
-    have hraw :=
-      hthreshold θ hθ_nonneg BleadUnion hBleadUnion_ge_one
-        hBleadUnion_poly
+    have hraw := hthreshold θ hθ_nonneg BleadUnion hBleadUnion_ge_one hBleadUnion_poly
     dsimp only at hraw
     simpa only using hraw
   have hQunion_le_aux : Qunion ≤ Qaux := by

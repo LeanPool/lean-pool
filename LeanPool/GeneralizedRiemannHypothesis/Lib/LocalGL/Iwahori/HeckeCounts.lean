@@ -6,6 +6,7 @@ Authors: Levent Alpöge, Luke Sernau, Anthropic contributors
 module
 
 public import LeanPool.GeneralizedRiemannHypothesis.Lib.LocalGL.Iwahori.IwahoriInjective
+public import Mathlib.Algebra.Module.LinearMap.DivisionRing
 
 -- Adapted for Lean Pool from lsernau/grh-lean, compact edition (72fead1).
 
@@ -26,7 +27,7 @@ attribute [-simp] coe_units_inv
 attribute [local simp] mulSingle_apply Set.indicator transposeGL ite_apply
 
 variable {E V} [Field E] [NumberField E] {w : FinPlace E} [AddCommGroup V] [Module ℂ V] {N j}
-  {ρ : Representation ℂ (GL (Fin N) (LocField w)) V} {ϖ : (LocField w)ˣ} (hϖ : v ϖ.1 =
+  {ρ : Representation ℂ (GL (Fin N) (LocField w)) V} {ϖ : (LocField w)ˣ} (hϖ : v ϖ.val =
   exp (-1)) {g k m x} (hx : x ∈ levelSpace ρ (Kw ..)) (r : Fin N) (t : Fin N → (LocField w)ˣ)
 
 attribute [-simp] WithZero.inv_exp
@@ -34,7 +35,7 @@ attribute [local simp] WithZero.exp_neg
 
 /-- The number ∏_{i<j} ‖t_j/t_i‖ for a family t of units of E_w; for dominant t it is the factor
 in `hecke_dominant_eq_iwahoriDegree_smul`. -/
-@[simp] noncomputable def iwahoriDegree : ℂ := ∏ p with Prod.fst p < p.2, ‖(t p.2 / t p.1).1‖
+@[simp] noncomputable def iwahoriDegree : ℂ := ∏ p with Prod.fst p < p.2, ‖(t p.2 / t p.1).val‖
 
 /-- Multiplying on the left by an upper unitriangular `u` keeps the difference of the entries
 `(i, l)` of two matrices whose columns `l` agree below row `i`. -/
@@ -143,7 +144,8 @@ private lemma existsUnique_inv_mul_mem_proIwahori {t : Fin N → (LocField w)ˣ}
     simp only [mul_assoc, _root_.mul_inv_rev, mul_inv_cancel_left]
     rw [← mul_assoc u⁻¹, mem_proIwahori_iff_of_unitriangular h_conj_tri]
     simp [Ψ, UnitriangularClasses, funext_iff, Ideal.Quotient.eq_zero_iff_dvd, diagGL,
-      inv_mul_le_iff₀, le_div_iff₀, zero_lt_iff, (Valuation.integer.integers v).dvd_iff_le,
+      inv_mul_le_iff₀, le_div_iff₀, _root_.pos_iff_ne_zero,
+          (Valuation.integer.integers v).dvd_iff_le,
       Algebra.algebraMap_ofSubring]
   -- `Ψ` is injective: in each column compare the entries from the bottom up.
   have h_inj : Ψ.Injective := by
@@ -198,7 +200,8 @@ over `i < j`, the number of cosets in `K t K / K`. -/
     simp +contextual [unitriangularOfClasses, lt_asymm, ne_of_gt]
   have h_lift (c : C) : ∃ g ∈ proIwahori, g.val = unitriangularOfClasses c :=
     exists_proIwahori_coe_eq (unitriangularOfClasses c)
-      (fun i j ↦ (if h : i < j then (c ⟨(i, j), h⟩).out else diagonal 1 i j : 𝒪[LocField w]).2)
+      (fun i j ↦ (if h : i <
+          j then (c ⟨(i, j), h⟩).out else diagonal 1 i j : 𝒪[LocField w]).property)
       (hM_tri c)
   choose r hr_mem hr using h_lift
   have hr_tri (c : C) : r c ∈ unitriangular id (LocField w) := by
@@ -210,9 +213,10 @@ over `i < j`, the number of cosets in `K t K / K`. -/
     Fintype.card_eq_nat_card, Complex.ofReal_natCast]
 
 lemma coe_normAbsChar_locField (x : (LocField w)ˣ) :
-  (normAbsChar x).1 = ‖x.1‖ := by simp [normAbsChar, norm_locField_eq_q_zpow, ← card_ResField]; rfl
+  (normAbsChar x).val = ‖x.val‖ := by
+  simp [normAbsChar, norm_locField_eq_q_zpow, ← card_ResField]; rfl
 
-lemma heckeCoset_mulSingle_zero_eq (hϖ : v ϖ.1 = exp (-1)) [IsSmoothRep ρ] [NeZero N] (h :
+lemma heckeCoset_mulSingle_zero_eq (hϖ : v ϖ.val = exp (-1)) [IsSmoothRep ρ] [NeZero N] (h :
   x ∈ levelSpace ρ proIwahori) : let t := mulSingle 0 ϖ; t ∈ dominantTorus ∧ heckeCoset ρ proIwahori
     (diagGL t) x = (w.q : ℂ) ^ (N - 1) • compactMean ρ proIwahori (ρ (diagGL t) x) := by
   cases N <;> simp_all +decide [heckeCoset, dominantTorus, Monotone, norm_locField_eq_q_zpow,
@@ -220,7 +224,7 @@ lemma heckeCoset_mulSingle_zero_eq (hϖ : v ϖ.1 = exp (-1)) [IsSmoothRep ρ] [N
 
 /-- The g in `basicDoubleCoset` (the double coset of the j-th Hecke operator) whose lattice g𝒪^N
 contains the first r basis vectors, i.e. the first r columns of g⁻¹ are integral. -/
-def partialCosets r j := {g ∈ basicDoubleCoset (Fin N) w j | ∀ b a, b.1 < r → v (g⁻¹ a b) ≤ 1}
+def partialCosets r j := {g ∈ basicDoubleCoset (Fin N) w j | ∀ b a, b.val < r → v (g⁻¹ a b) ≤ 1}
 
 variable (ρ) in
 /-- The sum of ρ(g) over the lattices g𝒪^N of `partialCosets` r j: the operator T^r_j. -/
@@ -232,7 +236,7 @@ noncomputable def partialHecke r j := heckeFun ρ (Kw ..) ((partialCosets r j).i
   have H g k l o (p : k ∈ blockParahoric (· + 1 - m)) (h : g ∈ @partialCosets _ _ _ w N m j) :
     _ * l ∈ partialCosets m j := ⟨mul_mul_mem_basicDoubleCoset h.1 p.1 o, fun b a c ↦
     sum_mem fun i _ ↦ mul_mem (o.isIntMatrix_inv ..)
-    (sum_mem fun l _ ↦ (map_mul ..).trans_le (if e : _ then mul_le_one' (h.2 l i e)
+    (sum_mem fun l _ ↦ (map_mul ..).trans_le (if e : _ then mul_le_one (h.2 l i e)
     (p.1.isIntMatrix_inv ..) else by grw [h.1.2.1]; simp [← lt_mul_exp_iff_le]; grind [inv_mem p]))⟩
   obtain _ := H (k * g) k⁻¹ 1, H (g * k) 1 k⁻¹, H g k 1, H g 1; aesop
 
@@ -264,16 +268,16 @@ include hϖ
 at index r (from 0), 1 elsewhere, and ψ linear, invariant under the k⁻¹ ∈ I₁ with k diagonal off row
 r. Then q^(N−1−r) ψ(ρ(b)T^(r+1)_j x) = q^j ψ(T^r_(j+1) x − T^(r+1)_(j+1) x). -/
 lemma partialHecke_hyperplane_count {W} [AddCommGroup W] [Module ℂ W] {ψ : V →ₗ[ℂ] W} (hψ : ∀ k,
-  (∀ i ≠ r, ∀ l ≠ i, k.1 i l = 0) → k⁻¹ ∈ proIwahori → ∀ z, ψ (ρ k⁻¹ z) = ψ z) j :
-  (w.q ^ r.rev.1 : ℂ) • ψ (ρ (diagGL (mulSingle r ϖ)) (partialHecke ρ (r + 1) j x)) =
+  (∀ i ≠ r, ∀ l ≠ i, k.val i l = 0) → k⁻¹ ∈ proIwahori → ∀ z, ψ (ρ k⁻¹ z) = ψ z) j :
+  (w.q ^ r.rev.val : ℂ) • ψ (ρ (diagGL (mulSingle r ϖ)) (partialHecke ρ (r + 1) j x)) =
   ψ ((w.q : ℂ) ^ j • (partialHecke ρ r (j + 1) x - partialHecke ρ (r + 1) (j + 1) x)) := by
   have I g : (diagGL (mulSingle r ϖ))⁻¹ * g ∈ partialCosets (r + 1) j ↔ g ∈ partialCosets r (j + 1)
-    ∧ g.1.map residueOrZero r = 0 := by simp [partialCosets, basicDoubleCoset, diagGL, apply_ite,
+    ∧ g.val.map residueOrZero r = 0 := by simp [partialCosets, basicDoubleCoset, diagGL, apply_ite,
                                           funext_iff, *, field, ← @lt_mul_exp_iff_le (exp 1 * _)]
-                                        grind [@exp_le_exp ℤ _ 1 2]
+                                          grind [@exp_le_exp ℤ _ 1 2]
   let S := Fintype.piFinset fun i ↦ ite (r < i) (@univ (ResField w) (.ofFinite _)) {ite (r = i) 1 0}
   choose n m b using fun u : _ → ResField w ↦ exists_proIwahori_coe_eq (of _) (fun i k ↦
-    (ite (k ≤ i ∨ i ≠ r) (diagonal 1 i k) (u k).out).2) (by simp_all [le_of_lt, ne_of_gt])
+    (ite (k ≤ i ∨ i ≠ r) (diagonal 1 i k) (u k).out).property) (by simp_all [le_of_lt, ne_of_gt])
   have A := apply_heckeFun (hasFiniteCosets_partialCosets (j := j) (m := r + 1)) (by simp) hx
   convert ← congr(ψ (∑ u ∈ S, $((A ((n u)⁻¹ * diagGL (mulSingle r ϖ))).2))).symm
   · simp +contextual [S, partialHecke, apply_ite card, prod_ite, card_ResField, filter_lt_eq_Ioi, *,
@@ -293,13 +297,13 @@ lemma partialHecke_hyperplane_count {W} [AddCommGroup W] [Module ℂ W] {ψ : V 
     mul_mem_partialCosets_iff.1 (proIwahori_le_blockParahoric (by lia) (m _)), h, Units.val_mul,
     true_and, Pi.one_apply, sum_boole, End.smul_def, ↓reduceIte, one_smul, ite_smul, zero_smul]
   have basic := h.1
-  let L := residueKer (transposeGL g.out).1
+  let L := residueKer (transposeGL g.out).val
   have residueEquivalence (level : ℕ) :
       g.out ∈ partialCosets level (j + 1) ↔
         ∀ u ∈ L, ∀ i : Fin N, i.val < level → u i = 0 := by
     let z : Matrix (Fin N) (Fin N) (LocField w) := diagonal fun i ↦ if i.val < level then 1 else 0
     have integral := v_mul_inv_le_one_iff (z := z) (transposeGL_mem_basicDoubleCoset.2 basic)
-    simpa [z, L, partialCosets, basic, IsConcreteLE.le_iff, funext_iff, mulVec_diagonal,
+    simpa [z, L, partialCosets, basic, le_iff_mem_imp_mem, funext_iff, mulVec_diagonal,
       apply_ite, diagonal_apply, ite_apply, ← transpose_nonsing_inv] using integral
   have zeroBelow := (residueEquivalence r).1 h
   rw [residueEquivalence (r + 1), filter_congr (q := (· ∈ L)) fun u _ ↦ by
@@ -349,7 +353,7 @@ lemma partialHecke_hyperplane_count {W} [AddCommGroup W] [Module ℂ W] {ψ : V 
       · subst i
         simp [entry]
       have below : i < r := lt_of_le_of_ne (not_lt.mp above) (Ne.symm same)
-      simp [above, same, zeroBelow u u.2 i below]
+      simp [above, same, zeroBelow u u.property i below]
   have countRows : #({u ∈ S | u ∈ L}) = w.q ^ j := by
     erw [← card_subtype, ← Nat.subtype_card _ (p := fun u : L ↦ u.val r = 1)
       (by simpa using memFibre), fibreCount]
@@ -362,7 +366,7 @@ GL_N(𝒪_w), r ≤ N, and T^r_j the Hecke operator of `partialCosets` r j, l(T^
 q^(−j(j−1)/2) e_j(y_r, …, y_(N−1)) l(x). -/
 lemma IsExponent.apply_partialHecke [IsSmoothRep ρ] {θ l} (hl :
   IsExponent (.of ρ) (torusChar θ) l) {r} (h : r ≤ N) : ∀ j, l (GRH.partialHecke
-  ρ r j x) = esymm ((List.ofFn fun i ↦ (θ i ϖ).1).drop r) j / w.q ^ j.choose 2 * l x := by
+  ρ r j x) = esymm ((List.ofFn fun i ↦ (θ i ϖ).val).drop r) j / w.q ^ j.choose 2 * l x := by
   intro j
   induction h using decreasingInduction generalizing j with
   | self => cases j <;> simp [partialHecke_zero_right hx, esymm]
@@ -382,7 +386,7 @@ lemma IsExponent.apply_partialHecke [IsSmoothRep ρ] {θ l} (hl :
 r + i + j = N. Then T^r_j for the representation g ↦ ρ((gᵀ)⁻¹) sends x to ρ(diag(1_r,
 ϖ⁻¹1_{N−r})) T^r_i x, with T^r_i taken for ρ. -/
 lemma partialHecke_dual i (e : m + (i + j) = N) : partialHecke (ρ.comp invTransposeGL.toMonoidHom) m
-  j x = ρ (diagGL (if ·.1 < m then 1 else ϖ⁻¹)) (partialHecke ρ m i x) :=
+  j x = ρ (diagGL (if ·.val < m then 1 else ϖ⁻¹)) (partialHecke ρ m i x) :=
   (heckeFun_comp _ (by simp [← mul_assoc]) hx hasFiniteCosets_partialCosets
   invTransposeGL.surjective invTransposeGL_mem_intGL (by tauto) fun g ↦ by
   subst e; have := g.det_ne_zero; simp [invTransposeGL, partialCosets, basicDoubleCoset, diagGL,

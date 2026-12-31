@@ -27,7 +27,7 @@ variable {K : AbstractElementaryClass.{u}}
 def mapped {m n : ℕ} (e : Fin m ↪o Fin n)
     (t : {s : Finset (Fin m) // s.Nonempty}) :
     {s : Finset (Fin n) // s.Nonempty} :=
-  ⟨t.1.map e.toEmbedding, Finset.map_nonempty.mpr t.2⟩
+  ⟨t.val.map e.toEmbedding, Finset.map_nonempty.mpr t.property⟩
 
 /-- A diagram transported along an order embedding of the index set. The atomic codes
 themselves are indexed by enumeration names, so only the subset that carries each code moves. -/
@@ -100,7 +100,7 @@ theorem subHull_congr {n : ℕ} (base : Fin n → M.carrier)
 
 theorem lowerRanges_mapped {m n : ℕ} (e : Fin m ↪o Fin n) (base : Fin n → M.carrier)
     (t : {s : Finset (Fin m) // s.Nonempty})
-    (ih : ∀ u : {s : Finset (Fin m) // s.Nonempty}, u.1.card < t.1.card →
+    (ih : ∀ u : {s : Finset (Fin m) // s.Nonempty}, u.val.card < t.val.card →
       subHull hM (fun i => base (e i)) u = subHull hM base (mapped e u)) :
     lowerRanges t (fun u _ => subHull hM (fun i => base (e i)) u) =
       lowerRanges (mapped e t) (fun u _ => subHull hM base u) := by
@@ -109,35 +109,35 @@ theorem lowerRanges_mapped {m n : ℕ} (e : Fin m ↪o Fin n) (base : Fin n → 
   constructor
   · intro ha
     obtain ⟨w, hw⟩ := Set.mem_iUnion.mp ha
-    have ht := mem_properSubs.mp w.down.2
-    let v : {s : Finset (Fin m) // s.Nonempty} := ⟨w.down.1, ht.2.1⟩
-    have hvlt : v.1.card < t.1.card := ht.2.2
+    have ht := mem_properSubs.mp w.down.property
+    let v : {s : Finset (Fin m) // s.Nonempty} := ⟨w.down.val, ht.2.1⟩
+    have hvlt : v.val.card < t.val.card := ht.2.2
     have hih := ih v hvlt
-    have hmem : (mapped e v).1 ∈ properSubs (mapped e t).1 := by
-      simpa [mapped] using mapped_mem_properSubs e w.down.2
+    have hmem : (mapped e v).val ∈ properSubs (mapped e t).val := by
+      simpa [mapped] using mapped_mem_properSubs e w.down.property
     have hleft : a ∈ Set.range (subHull hM (fun i => base (e i)) v).2.incl := by
       simpa [v] using hw
     have hright : a ∈ Set.range (subHull hM base (mapped e v)).2.incl := by
       rw [← hih]
       exact hleft
-    refine Set.mem_iUnion.mpr ⟨ULift.up ⟨(mapped e v).1, hmem⟩, ?_⟩
+    refine Set.mem_iUnion.mpr ⟨ULift.up ⟨(mapped e v).val, hmem⟩, ?_⟩
     change a ∈ Set.range (subHull hM base
-      ⟨(mapped e v).1, (mem_properSubs.mp hmem).2.1⟩).2.incl
+      ⟨(mapped e v).val, (mem_properSubs.mp hmem).2.1⟩).2.incl
     rw [subHull_congr hM base (Subtype.ext rfl)]
     exact hright
   · intro ha
     obtain ⟨w, hw⟩ := Set.mem_iUnion.mp ha
-    have ht := mem_properSubs.mp w.down.2
-    have hu : w.down.1 ∈ properSubs (t.1.map e.toEmbedding) := by
+    have ht := mem_properSubs.mp w.down.property
+    have hu : w.down.val ∈ properSubs (t.val.map e.toEmbedding) := by
       simp [mapped]
     obtain ⟨v, hvmem, hvmap⟩ := exists_proper_preimage e hu
     have hvne : v.Nonempty := (mem_properSubs.mp hvmem).2.1
-    have hvlt : v.card < t.1.card := (mem_properSubs.mp hvmem).2.2
+    have hvlt : v.card < t.val.card := (mem_properSubs.mp hvmem).2.2
     let vsub : {s : Finset (Fin m) // s.Nonempty} := ⟨v, hvne⟩
     have hih := ih vsub hvlt
-    have hright : a ∈ Set.range (subHull hM base ⟨w.down.1, ht.2.1⟩).2.incl := by
+    have hright : a ∈ Set.range (subHull hM base ⟨w.down.val, ht.2.1⟩).2.incl := by
       simpa using hw
-    have himage : mapped e vsub = ⟨w.down.1, ht.2.1⟩ := by
+    have himage : mapped e vsub = ⟨w.down.val, ht.2.1⟩ := by
       apply Subtype.ext
       simpa [mapped] using hvmap
     have hmid : a ∈ Set.range (subHull hM base (mapped e vsub)).2.incl := by
@@ -207,20 +207,20 @@ theorem orderEmbOfFin_cast {α : Type u} [LinearOrder α] (s : Finset α) {k : �
 /-- The displayed element named by position `i` is unchanged when the index set is embedded. -/
 theorem subsetPreimage_mapped_ambient {m n : ℕ} (e : Fin m ↪o Fin n)
     (base : Fin n → M.carrier) (t : {s : Finset (Fin m) // s.Nonempty})
-    (i : Fin t.1.card) :
+    (i : Fin t.val.card) :
     subIncl hM (fun j => base (e j)) t
         (subsetPreimage hM (fun j => base (e j)) t i) =
       subIncl hM base (mapped e t)
         (subsetPreimage hM base (mapped e t)
           (Fin.cast (Finset.card_map e.toEmbedding).symm i)) := by
   rw [subsetPreimage_spec, subsetPreimage_spec]
-  have hmap := orderEmbOfFin_mapped e t.1 t.2 i
-  have hcast := orderEmbOfFin_cast (t.1.map e.toEmbedding)
+  have hmap := orderEmbOfFin_mapped e t.val t.property i
+  have hcast := orderEmbOfFin_cast (t.val.map e.toEmbedding)
     (Finset.card_map e.toEmbedding) i
   have hidx :
-      ((mapped e t).1.orderEmbOfFin rfl)
+      ((mapped e t).val.orderEmbOfFin rfl)
           (Fin.cast (Finset.card_map e.toEmbedding).symm i) =
-        ((t.1.map e.toEmbedding).orderEmbOfFin rfl)
+        ((t.val.map e.toEmbedding).orderEmbOfFin rfl)
           (Fin.cast (Finset.card_map e.toEmbedding).symm i) := by
     simp only [mapped]
     congr 1
@@ -270,7 +270,7 @@ theorem subIncl_cast_apply {m n : ℕ} (e : Fin m ↪o Fin n) (base : Fin n → 
     (subModel_mapped hM e base t) (subIncl_mapped_heq hM e base t) x
 
 theorem subsetPreimage_mapped {m n : ℕ} (e : Fin m ↪o Fin n) (base : Fin n → M.carrier)
-    (t : {s : Finset (Fin m) // s.Nonempty}) (i : Fin t.1.card) :
+    (t : {s : Finset (Fin m) // s.Nonempty}) (i : Fin t.val.card) :
     HEq (subsetPreimage hM (fun j => base (e j)) t i)
       (subsetPreimage hM base (mapped e t)
         (Fin.cast (Finset.card_map e.toEmbedding).symm i)) := by

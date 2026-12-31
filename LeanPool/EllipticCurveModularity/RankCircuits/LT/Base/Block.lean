@@ -36,14 +36,14 @@ variable {K L : Type} [Field K] [NumberField K] [Field L] [NumberField L] {r : R
 
 open scoped Classical in
 /-- The underlying function from embeddings of `K` to the field `Air r`. -/
-def ap (x : B K r) : Emb K → Air r := x.1
+def ap (x : B K r) : Emb K → Air r := x.val
 
 open scoped Classical in
 instance : CoeFun (B K r) (fun _ => Emb K → Air r) := ⟨ap⟩
 
 open scoped Classical in
 lemma equiv (x : B K r) (g : GalAir r) (a : Emb K) :
-    x (airLoc r g • a) = g (x a) := x.2 g a
+    x (airLoc r g • a) = g (x a) := x.property g a
 
 open scoped Classical in
 @[ext] lemma ext {x y : B K r} (h : ∀ a, x a = y a) : x = y :=
@@ -179,7 +179,7 @@ instance : BorelSpace (B K r) := ⟨rfl⟩
 
 open scoped Classical in
 @[fun_prop] lemma continuous_ap : Continuous (fun x : B K r => x a) :=
-  (continuous_apply a).comp continuous_subtype_val
+  (continuous_apply a).comp continuous_subtypeVal
 
 open scoped Classical in
 /-- The diagonal embedding of `K` into `B K r`, sending `y` to `a ↦ liftAir r (a y)`. -/

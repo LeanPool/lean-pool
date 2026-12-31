@@ -68,18 +68,18 @@ omit [∀ (r : ℕ), BorelSpace (hr r)] [(r : ℕ) → MeasurableSpace (hr r)] i
 theorem term_readout_covariance_input_exists {S S' : Finset Comp} (D : OCData) (M p Naux R : ℕ)
     (hNR : Naux ≤ R) (hreserve : Naux - 2 * p + 2 * p + 2 ≤ R) (η tp tf : ℝ) (hΛ : 1 ≤ D.Λ)
     (hζ : IsFastProfile D.ζ)
-    (Y : ∀ c : CompIn S', ℝ → TorusHk Naux (hr c.1.root))
-    (Yhi : ∀ c : CompIn S', ℝ → TorusHk R (hr c.1.root))
+    (Y : ∀ c : CompIn S', ℝ → TorusHk Naux (hr c.val.root))
+    (Yhi : ∀ c : CompIn S', ℝ → TorusHk R (hr c.val.root))
     (heq : ∀ c, ∀ t ∈ Set.Icc tp tf, Y c t = truncateTorusHk hNR (Yhi c t)) :
-    ∃ (PZ : ∀ v : CompIn S, ℝ → TorusHk (Naux - 2 * p) (hr v.1.root))
-      (a : ℝ → Vec 2 → ∀ v : CompIn S, hr v.1.root),
+    ∃ (PZ : ∀ v : CompIn S, ℝ → TorusHk (Naux - 2 * p) (hr v.val.root))
+      (a : ℝ → Vec 2 → ∀ v : CompIn S, hr v.val.root),
       ∀ v, ∀ t ∈ Set.Icc tp tf,
         IsCovImage (covPolyP (termCovPrimitive D M tp t) p)
           (succReadout M (D.eps (M - 1)) η Naux (fun c => Y c t) v) (PZ v t) ∧
         IsClassicalRep (PZ v t) (fun x => a t x v) (Naux - 2 * p) := by
   classical
   have hex (v : CompIn S) (t : ℝ) :
-      ∃ (W : TorusHk (Naux - 2 * p) (hr v.1.root)) (a : Vec 2 → hr v.1.root),
+      ∃ (W : TorusHk (Naux - 2 * p) (hr v.val.root)) (a : Vec 2 → hr v.val.root),
         IsCovImage (covPolyP (termCovPrimitive D M tp t) p)
           (succReadout M (D.eps (M - 1)) η R (fun c => Yhi c t) v) W ∧
         IsClassicalRep W a (Naux - 2 * p) := by
@@ -123,7 +123,7 @@ open AVRegularity.Construction.Preservation.FullLift
 
 /-- The normalized component field of smooth periodic components is smooth and periodic. -/
 theorem compField_contDiff_periodic {S : Finset Comp} (π : CompIn S → ℝ) (n : ℕ)
-    (a : ∀ v : CompIn S, Vec 2 → ScalarH v.1.root) (ha : ∀ v, ContDiff ℝ n (a v))
+    (a : ∀ v : CompIn S, Vec 2 → ScalarH v.val.root) (ha : ∀ v, ContDiff ℝ n (a v))
     (hp : ∀ v, IsZ2Periodic (a v)) :
     ContDiff ℝ n (compField π (fun x v => a v x)) ∧
       IsZ2Periodic (compField π (fun x v => a v x)) := by
@@ -138,8 +138,8 @@ theorem compField_contDiff_periodic {S : Finset Comp} (π : CompIn S → ℝ) (n
 /-- **The representation of a truncated higher family.** -/
 theorem representation_of_higher {S : Finset Comp} (π : CompIn S → ℝ) (hπ : ∀ v, 0 < π v)
     {K R : ℕ} (n : ℕ) (hnK : n ≤ K) (hKR : K ≤ R) (hn : n + 2 ≤ R) (e : ℝ) (he0 : 0 < e)
-    (he1 : e ≤ 1) (Z : ∀ v : CompIn S, TorusHk K (ScalarH v.1.root))
-    (Zhi : ∀ v : CompIn S, TorusHk R (ScalarH v.1.root))
+    (he1 : e ≤ 1) (Z : ∀ v : CompIn S, TorusHk K (ScalarH v.val.root))
+    (Zhi : ∀ v : CompIn S, TorusHk R (ScalarH v.val.root))
     (hZ : ∀ v, Z v = truncateTorusHk hKR (Zhi v)) :
     ∃ r : Representation (CompSpace S), IsRepresentationAt e n r ∧
       IsRepOf π (fun v => truncateTorusHk (Nat.zero_le K) (Z v)) r.value := by
@@ -171,7 +171,7 @@ Degenerate cases:
 
 /-- **The components of a field from a normalized difference.** -/
 theorem component_of_compField_sub {S : Finset Comp} (π : CompIn S → ℝ) (hπ : ∀ v, 0 < π v)
-    (f g : Vec 2 → ∀ v : CompIn S, ScalarH v.1.root) (k : ℕ)
+    (f g : Vec 2 → ∀ v : CompIn S, ScalarH v.val.root) (k : ℕ)
     (hd : ContDiff ℝ k (compField π f - compField π g))
     (hdp : IsZ2Periodic (compField π f - compField π g))
     (hg : ∀ v, ContDiff ℝ k (fun x => g x v)) (hgp : ∀ v, IsZ2Periodic (fun x => g x v))
@@ -208,13 +208,13 @@ open AVRegularity.Construction.Preservation.FullLift
 
 /-- **Realizations on a window.** -/
 theorem realization_exists {S : Finset Comp} (k : ℕ) (tp tf : ℝ)
-    (F : ∀ v : CompIn S, ℝ → Vec 2 → ScalarH v.1.root)
+    (F : ∀ v : CompIn S, ℝ → Vec 2 → ScalarH v.val.root)
     (hF : ∀ v, ∀ t ∈ Set.Icc tp tf, ContDiff ℝ (k + 1 : ℕ) (F v t) ∧ IsZ2Periodic (F v t)) :
-    ∃ (û : ∀ v : CompIn S, ℝ → TorusHk k (ScalarH v.1.root))
-      (wHat : ∀ v : CompIn S, ℝ → TorusHk (k + 1) (ScalarH v.1.root)),
+    ∃ (û : ∀ v : CompIn S, ℝ → TorusHk k (ScalarH v.val.root))
+      (wHat : ∀ v : CompIn S, ℝ → TorusHk (k + 1) (ScalarH v.val.root)),
       (∀ v t, truncateTorusHk (Nat.le_succ k) (wHat v t) = û v t) ∧
       ∀ v, ∀ t ∈ Set.Icc tp tf, IsClassicalRep (û v t) (F v t) k := by
-  have hex (v : CompIn S) (t : ℝ) : ∃ W : TorusHk (k + 1) (ScalarH v.1.root),
+  have hex (v : CompIn S) (t : ℝ) : ∃ W : TorusHk (k + 1) (ScalarH v.val.root),
       t ∈ Set.Icc tp tf → IsClassicalRep W (F v t) (k + 1) := by
     by_cases ht : t ∈ Set.Icc tp tf
     · have hcd : ContDiff ℝ ((k + 1 : ℕ) : ℕ∞) (F v t) := by exact_mod_cast (hF v t ht).1
@@ -258,7 +258,7 @@ def TerminalLiftSeqAtM {X : TermConstruction} (A : TermArgs X) (sXT sZT : ℕ) (
   ∀ D : OCData, IsTermData X A.Λ M D →
   ∀ (a : ℝ) (lawW : BirthLaw) (PW : ProvParams) (Gw : GenStage D ScalarH A.Dt A.bw j₀) (aM : ℝ),
     IsWeakStage lawW PW A.φ₀ A.hφ₀ M (M + A.Jw) A.Jw A.dW A.DW nW kW a A.T₀ A.σw CL Cχ A.χw Gw aM →
-  ∃ CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn Gw.comps) (fun v => ScalarH v.1.root),
+  ∃ CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn Gw.comps) (fun v => ScalarH v.val.root),
     ∀ (k : ℤ) (hk : Odd k),
       IsLiftSequence (familyLiftData D M k (nativeChain M k) (cr * liftLength D M)
           (Gw.fam.fiber ⟨k, hk⟩ (Gw.actual ⟨k, hk⟩)))
@@ -283,20 +283,20 @@ def TerminalLiftRegAtM {X : TermConstruction} (A : TermArgs X) (sXT sZT Kout Kw 
   ∀ D : OCData, IsTermData X A.Λ M D →
   ∀ (a : ℝ) (lawW : BirthLaw) (PW : ProvParams) (Gw : GenStage D ScalarH A.Dt A.bw j₀) (aM : ℝ),
     IsWeakStage lawW PW A.φ₀ A.hφ₀ M (M + A.Jw) A.Jw A.dW A.DW nW kW a A.T₀ A.σw CL Cχ A.χw Gw aM →
-  ∀ (tp : ℝ) (Pterm : (∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.1.root)) →ₗ[ℝ]
-      (∀ v : CompIn Gw.comps, TorusHk (A.Khat Kout) (ScalarH v.1.root))),
+  ∀ (tp : ℝ) (Pterm : (∀ v : CompIn Gw.comps, TorusHk Kw (ScalarH v.val.root)) →ₗ[ℝ]
+      (∀ v : CompIn Gw.comps, TorusHk (A.Khat Kout) (ScalarH v.val.root))),
     IsTerminalPrepMap M Kw (A.Khat Kout) c C Gw aM tp Pterm →
   ∀ (lawT : BirthLaw) (Gt' : GenStage D ScalarH A.Dt A.bw j₀),
     IsTerminalLaw lawW lawT cH A.η₀ A.nWords →
     IsActualSuccessor D (A.Pt D Cw cr M) (A.Mt M sXT sZT tp cr) Gw Gt' →
-  ∀ (Z : ∀ v : CompIn (Gt'.retained M 1 A.RT).comps, ℝ → TorusHk (A.Khat Kout) (ScalarH v.1.root))
+  ∀ (Z : ∀ v : CompIn (Gt'.retained M 1 A.RT).comps, ℝ → TorusHk (A.Khat Kout) (ScalarH v.val.root))
     (Khi : ℕ) (hKhi : A.Khat Kout + 3 ≤ Khi)
-    (Zhi : ∀ v : CompIn (Gt'.retained M 1 A.RT).comps, ℝ → TorusHk Khi (ScalarH v.1.root)),
+    (Zhi : ∀ v : CompIn (Gt'.retained M 1 A.RT).comps, ℝ → TorusHk Khi (ScalarH v.val.root)),
     (∀ v, ∀ t ∈ Set.Icc tp (a + A.T₀),
       Z v t = truncateTorusHk (le_trans (Nat.le_add_right _ 3) hKhi) (Zhi v t)) →
-  ∀ (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn Gw.comps) (fun v => ScalarH v.1.root))
-    (PZ : ∀ v : CompIn Gw.comps, ℝ → TorusHk (A.Khat Kout - 2 * A.pT) (ScalarH v.1.root))
-    (aRep : ℝ → Vec 2 → ∀ v : CompIn Gw.comps, ScalarH v.1.root),
+  ∀ (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn Gw.comps) (fun v => ScalarH v.val.root))
+    (PZ : ∀ v : CompIn Gw.comps, ℝ → TorusHk (A.Khat Kout - 2 * A.pT) (ScalarH v.val.root))
+    (aRep : ℝ → Vec 2 → ∀ v : CompIn Gw.comps, ScalarH v.val.root),
     Finite.TerminalLift.IsTerminalLiftData Gw (Gt'.retained M 1 A.RT) M A.pT (A.Khat Kout) A.NT A.dW
       sXT sZT A.η₀ tp (a + A.T₀) cr Z CcT PZ aRep →
   ∀ t ∈ Set.Icc tp (a + A.T₀), ∀ v,
@@ -311,9 +311,9 @@ theorem liftAtM_of {X : TermConstruction} (A : TermArgs X) (sXT sZT Kout Kw : �
     (hreg : TerminalLiftRegAtM A sXT sZT Kout Kw nW kW CL Cχ cr c C Cw cH j₀ M) :
     LiftAtM A sXT sZT Kout Kw nW kW CL Cχ cr c C Cw cH j₀ M := by
   intro D hD a lawW PW Gw aM hW tp Pterm hmap lawT Gt' hlaw hsucc Z Khi hKhi Zhi hZ
-  have hRK : ∀ (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn Gw.comps) (fun v => ScalarH v.1.root))
-      (PZ : ∀ v : CompIn Gw.comps, ℝ → TorusHk (A.Khat Kout - 2 * A.pT) (ScalarH v.1.root))
-      (aRep : ℝ → Vec 2 → ∀ v : CompIn Gw.comps, ScalarH v.1.root),
+  have hRK : ∀ (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn Gw.comps) (fun v => ScalarH v.val.root))
+      (PZ : ∀ v : CompIn Gw.comps, ℝ → TorusHk (A.Khat Kout - 2 * A.pT) (ScalarH v.val.root))
+      (aRep : ℝ → Vec 2 → ∀ v : CompIn Gw.comps, ScalarH v.val.root),
       Finite.TerminalLift.IsTerminalLiftData Gw (Gt'.retained M 1 A.RT) M A.pT (A.Khat Kout) A.NT
         A.dW sXT sZT A.η₀ tp (a + A.T₀) cr Z CcT PZ aRep →
       ∀ t ∈ Set.Icc tp (a + A.T₀), ∀ v,
@@ -403,9 +403,9 @@ theorem liftReg_of_diff (hdiff : Finite.TerminalLift.TerminalDifferenceBoundsGen
   have hq1 : 1 < D.q := hDq ▸ X.hq.1
   have hΛD : 128 ≤ D.Λ := hDΛ ▸ hΛ128
   have hπT : ∀ w, 0 < (Gt'.retained M 1 A.RT).mass lawT w := fun w =>
-    Construction.Preservation.Buffer.birth_compMass_pos hq1 hΛD lawT w.1
+    Construction.Preservation.Buffer.birth_compMass_pos hq1 hΛD lawT w.val
   have hπW : ∀ w, 0 < Gw.mass lawW w := fun w =>
-    Construction.Preservation.Buffer.birth_compMass_pos hq1 hΛD lawW w.1
+    Construction.Preservation.Buffer.birth_compMass_pos hq1 hΛD lawW w.val
   obtain ⟨hε0, hε1, -⟩ := Scales.epsilon_basic (m := M - 1) hq1 hΛD
   have hKR : A.Khat Kout ≤ Khi := le_trans (Nat.le_add_right _ 3) hKhi
   have hnK : A.k₀ - 2 + (A.NT + 2 * A.pT) + 4 ≤ A.Khat Kout := by

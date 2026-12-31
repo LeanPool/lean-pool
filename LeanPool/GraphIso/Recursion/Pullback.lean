@@ -185,7 +185,7 @@ theorem exists_alt_smul_eq {Γ : Type*} [Fintype Γ] [DecidableEq Γ] (h3 : 3 �
     (by rwa [Nat.card_eq_fintype_card])
   obtain ⟨g, hg⟩ := MulAction.exists_smul_eq (alternatingGroup Γ)
     (⟨T, hT⟩ : Set.powersetCard Γ T'.card) ⟨T', rfl⟩
-  refine ⟨g, g.2, ?_⟩
+  refine ⟨g, g.property, ?_⟩
   have := congrArg (fun s : Set.powersetCard Γ T'.card => (s : Finset Γ)) hg
   simpa [Set.powersetCard.coe_smul, Subgroup.smul_def] using this
 

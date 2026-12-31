@@ -571,7 +571,7 @@ theorem ideal_compact {t : MatrixOp d} (ht : Triangular t) :
   obtain ⟨C, hC⟩ := coefficients_linear ht
   let : CompactSpace (idealBall t) := isCompact_iff_compactSpace.mp hball
   let incl : idealBall t → squareIdeal t := fun A => ⟨A.val, A.property.2⟩
-  have hc : Continuous incl := continuous_subtype_val.subtype_mk _
+  have hc : Continuous incl := continuous_subtypeVal.subtype_mk _
   refine ⟨hball, ?_⟩
   simp_rw [← hC]
   exact isCompact_range (C.continuous_of_finiteDimensional.comp hc)
@@ -624,7 +624,7 @@ private theorem costs_le_bound {t : MatrixOp d} (ht : Triangular t) (A : idealBa
   let : CompactSpace (idealBall t) := isCompact_iff_compactSpace.mp (ideal_compact ht).1
   obtain ⟨C,hC⟩ := coefficients_linear ht
   let incl : idealBall t → squareIdeal t := fun B => ⟨B.val,B.property.2⟩
-  have hc : Continuous incl := continuous_subtype_val.subtype_mk _
+  have hc : Continuous incl := continuous_subtypeVal.subtype_mk _
   have hp (j : Fin d) : Continuous (fun B : idealBall t => (pRep B).coeff j.val) := by
     simp_rw [← hC]
     exact (continuous_apply j).comp (C.continuous_of_finiteDimensional.comp hc)

@@ -707,7 +707,7 @@ theorem exists_posDef_traceAdjointMap_eigenvector_at_perron [NeZero D]
       apply LinearMap.ext
       intro ρ
       ext i j
-      simp [Matrix.traceAdjointMap]
+      simp [Matrix.traceAdjointMap_apply_apply]
     rw [hzero] at hdouble
     exact hdouble
   obtain ⟨X₀, s, -, hs, hX₀, hX₀_eig, -⟩ :=

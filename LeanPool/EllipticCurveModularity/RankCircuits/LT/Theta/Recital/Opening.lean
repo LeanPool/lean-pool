@@ -188,7 +188,7 @@ lemma nonzero : b.theta ≠ 0 := by
     congr 1; funext x
     congr 1
     exact b.harp_prin _ u.val a
-  have p := t.halo.pos ((b.cont_curl 1 1).comp continuous_subtype_val)
+  have p := t.halo.pos ((b.cont_curl 1 1).comp continuous_subtypeVal)
     r (fun u => (b.curl_nonneg u).1) ⟨1,b.curl_pos.1⟩
   intro h
   have m : t.Hit (det 1) 1 := by simpa using t.hit_norm 1

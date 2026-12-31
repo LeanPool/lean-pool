@@ -32,7 +32,7 @@ section EntropyFunction
 
 example {Ω : Type*} [MeasurableSpace Ω] {n : ℕ} {S : Fin n → Type u}
     [∀ i, MeasurableSpace (S i)] (X : ∀ i : Fin n, Ω → S i) (μ : Measure Ω) :
-    entropyFnN X μ = fun α : Finset (Fin n) => H[(fun ω : Ω => fun i : α => X i.1 ω); μ] :=
+    entropyFnN X μ = fun α : Finset (Fin n) => H[(fun ω : Ω => fun i : α => X i.val ω); μ] :=
   rfl
 
 example {Ω : Type*} [MeasurableSpace Ω] {S : Fin 4 → Type u}

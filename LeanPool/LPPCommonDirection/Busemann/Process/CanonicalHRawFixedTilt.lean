@@ -51,11 +51,9 @@ private theorem invariant_tilt_of_mean_tilt
 /-- At each fixed coalescing tilt, the two literal countable-sided limits
 agree almost surely and have the required class and mean properties;
 Strong Existence, public source Lemma extend=, lines 1212–1217. -/
-theorem canonical_H_raw_fields_fixed_tilt_class_and_mean
-    (μ : Measure ℝ) [IsProbabilityMeasure μ]
+theorem canonical_H_raw_fields_fixed_tilt_class_and_mean (μ : Measure ℝ) [IsProbabilityMeasure μ]
     (hμ : LPPStatements.NotAPointMass μ)
-    (hmoment : ∃ p : ℝ, 2 < p ∧
-      (∫⁻ t, ENNReal.ofReal (|t| ^ p) ∂μ) < ∞)
+    (hmoment : ∃ p : ℝ, 2 < p ∧ (∫⁻ t, ENNReal.ofReal (|t| ^ p) ∂μ) < ∞)
     (C : StrongField μ)
     (hClass : ForwardCoalescingClass μ C C)
     (hMean : MeanTilt μ C)
@@ -63,45 +61,32 @@ theorem canonical_H_raw_fields_fixed_tilt_class_and_mean
     (left right : CoalescingTilt μ → ℕ → CoalescingTilt μ)
     (hSequences : ∀ h : CoalescingTilt μ,
       (h ∈ D → left h = (fun _ => h) ∧ right h = (fun _ => h)) ∧
-      (h ∉ D →
-        (∀ n, left h n ∈ D ∧ (left h n).val.1 < h.val.1) ∧
+      (h ∉ D → (∀ n, left h n ∈ D ∧ (left h n).val.1 < h.val.1) ∧
         StrictMono (fun n => (left h n).val.1) ∧
         Tendsto (left h) atTop (𝓝 h) ∧
         (∀ n, right h n ∈ D ∧ h.val.1 < (right h n).val.1) ∧
         StrictAnti (fun n => (right h n).val.1) ∧
         Tendsto (right h) atTop (𝓝 h)))
     (Bm Bp : StrongField μ)
-    (hRaw : ∀ h x y ω,
-      Bm h x y ω = limUnder atTop (fun n => C (left h n) x y ω) ∧
+    (hRaw : ∀ h x y ω, Bm h x y ω = limUnder atTop (fun n => C (left h n) x y ω) ∧
       Bp h x y ω = limUnder atTop (fun n => C (right h n) x y ω)) :
-    BranchAgreement μ Bm Bp ∧
-      ForwardCoalescingClass μ Bm Bp ∧ MeanTilt μ Bm := by
+    BranchAgreement μ Bm Bp ∧ ForwardCoalescingClass μ Bm Bp ∧ MeanTilt μ Bm := by
   classical
   let P : Measure Environment := environmentLaw μ
-  let T : Lattice → Environment → Environment :=
-    fun z ω => environmentTranslationEquiv z ω
+  let T : Lattice → Environment → Environment := fun z ω => environmentTranslationEquiv z ω
   have hGen (h : CoalescingTilt μ) :
       IsGeneralizedBusemann P T (fun ω => ω) (C h) := (hClass h).2.1
-  have hCoal (h : CoalescingTilt μ) :
-      HasCoalescingRightmostPaths P (C h) := (hClass h).2.2.1
-  have hForward (h : CoalescingTilt μ) : IsForwardMeasurable (C h) :=
-    (hClass h).2.2.2
+  have hCoal (h : CoalescingTilt μ) : HasCoalescingRightmostPaths P (C h) := (hClass h).2.2.1
+  have hForward (h : CoalescingTilt μ) : IsForwardMeasurable (C h) := (hClass h).2.2.2
   have hTilt (h : CoalescingTilt μ) := invariant_tilt_of_mean_tilt μ C hMean h (hGen h)
-  have hStrict (a b : CoalescingTilt μ) (hab : a.val.1 < b.val.1) :
-      ∀ᵐ ω ∂P, ∀ x : Lattice,
-        C b x (x + ((1 : ℤ), (0 : ℤ))) ω ≤
-          C a x (x + ((1 : ℤ), (0 : ℤ))) ω ∧
-        C a x (x + ((0 : ℤ), (1 : ℤ))) ω ≤
-          C b x (x + ((0 : ℤ), (1 : ℤ))) ω :=
-    ae_forward_coalescing_cocycle_opposite_edge_order
-      μ hμ hmoment (C a) (C b) (hGen a) (hGen b)
+  have hStrict (a b : CoalescingTilt μ) (hab : a.val.1 < b.val.1) : ∀ᵐ ω ∂P, ∀ x : Lattice,
+        C b x (x + ((1 : ℤ), (0 : ℤ))) ω ≤ C a x (x + ((1 : ℤ), (0 : ℤ))) ω ∧
+        C a x (x + ((0 : ℤ), (1 : ℤ))) ω ≤ C b x (x + ((0 : ℤ), (1 : ℤ))) ω :=
+    ae_forward_coalescing_cocycle_opposite_edge_order μ hμ hmoment (C a) (C b) (hGen a) (hGen b)
       (hForward a) (hForward b) (hCoal a) (hCoal b)
       a.val b.val (hTilt a) (hTilt b) hab
-  have hLimit (h : CoalescingTilt μ) (F : ℕ → CoalescingTilt μ)
-      (hFlim : Tendsto F atTop (𝓝 h))
-      (hForder :
-        (∀ᵐ ω ∂P, ∀ n x,
-          C (F (n + 1)) x (x + ((1 : ℤ), (0 : ℤ))) ω ≤
+  have hLimit (h : CoalescingTilt μ) (F : ℕ → CoalescingTilt μ) (hFlim : Tendsto F atTop (𝓝 h))
+      (hForder : (∀ᵐ ω ∂P, ∀ n x, C (F (n + 1)) x (x + ((1 : ℤ), (0 : ℤ))) ω ≤
             C (F n) x (x + ((1 : ℤ), (0 : ℤ))) ω ∧
           C (F n) x (x + ((0 : ℤ), (1 : ℤ))) ω ≤
             C (F (n + 1)) x (x + ((0 : ℤ), (1 : ℤ))) ω) ∨
@@ -113,7 +98,7 @@ theorem canonical_H_raw_fields_fixed_tilt_class_and_mean
       ∀ᵐ ω ∂P, ∀ x y : Lattice,
         Tendsto (fun n => C (F n) x y ω) atTop (𝓝 (C h x y ω)) := by
     have hPair : Tendsto (fun n => (F n).val) atTop (𝓝 h.val) :=
-      continuous_subtype_val.tendsto h |>.comp hFlim
+      continuous_subtypeVal.tendsto h |>.comp hFlim
     obtain ⟨L, hL, hLf, hLc, hLt, hLlim, _, _, _⟩ :=
       exists_forward_coalescing_monotone_cocycle_limit
         μ hμ hmoment (fun n => C (F n)) (fun n => hGen (F n))
@@ -139,9 +124,7 @@ theorem canonical_H_raw_fields_fixed_tilt_class_and_mean
             atTop (𝓝 (C h x y ω))).limUnder_eq)
     · rcases (hSequences h).2 hd with
         ⟨hLeft, hLeftMono, hLeftLim, hRight, hRightAnti, hRightLim⟩
-      have hlOrder :
-          (∀ᵐ ω ∂P, ∀ n x,
-            C (left h (n + 1)) x (x + ((1 : ℤ), (0 : ℤ))) ω ≤
+      have hlOrder : (∀ᵐ ω ∂P, ∀ n x, C (left h (n + 1)) x (x + ((1 : ℤ), (0 : ℤ))) ω ≤
               C (left h n) x (x + ((1 : ℤ), (0 : ℤ))) ω ∧
             C (left h n) x (x + ((0 : ℤ), (1 : ℤ))) ω ≤
               C (left h (n + 1)) x (x + ((0 : ℤ), (1 : ℤ))) ω) ∨
@@ -155,9 +138,7 @@ theorem canonical_H_raw_fields_fixed_tilt_class_and_mean
         intro n
         exact hStrict (left h n) (left h (n + 1))
           (hLeftMono n.lt_succ_self)
-      have hrOrder :
-          (∀ᵐ ω ∂P, ∀ n x,
-            C (right h (n + 1)) x (x + ((1 : ℤ), (0 : ℤ))) ω ≤
+      have hrOrder : (∀ᵐ ω ∂P, ∀ n x, C (right h (n + 1)) x (x + ((1 : ℤ), (0 : ℤ))) ω ≤
               C (right h n) x (x + ((1 : ℤ), (0 : ℤ))) ω ∧
             C (right h n) x (x + ((0 : ℤ), (1 : ℤ))) ω ≤
               C (right h (n + 1)) x (x + ((0 : ℤ), (1 : ℤ))) ω) ∨

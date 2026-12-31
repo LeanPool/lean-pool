@@ -27,8 +27,8 @@ private theorem restore_coordShift_add (a b : Vertex 1) (c : RCoord) :
   apply Prod.ext
   · rfl
   · apply Subtype.ext
-    change Sym2.map (fun x : Vertex 1 => x + b) (Sym2.map (fun x : Vertex 1 => x + a) c.2.1) =
-      Sym2.map (fun x : Vertex 1 => x + (a + b)) c.2.1
+    change Sym2.map (fun x : Vertex 1 => x + b) (Sym2.map (fun x : Vertex 1 => x + a) c.2.val) =
+      Sym2.map (fun x : Vertex 1 => x + (a + b)) c.2.val
     rw [Sym2.map_map]
     congr 1
     funext x
@@ -38,7 +38,7 @@ private theorem restore_coordShift_zero (c : RCoord) : coordShift 0 c = c := by
   apply Prod.ext
   · rfl
   · apply Subtype.ext
-    change Sym2.map (fun x : Vertex 1 => x + 0) c.2.1 = c.2.1
+    change Sym2.map (fun x : Vertex 1 => x + 0) c.2.val = c.2.val
     simp only [add_zero, Sym2.map_id', id]
 
 private theorem restore_siteShift_between (L d : ℕ) (o ō : Site) (e f : Bool) :
@@ -86,7 +86,7 @@ private theorem restore_midpoint_height_bound (t : ℝ) (o : Vertex 1) (x : Edge
     |relHeight t o (edgeMidpoint x)| ≤ M := by
   obtain ⟨x, hx⟩ := x
   induction x using Sym2.ind with
-  | h u v =>
+  | mk u v =>
     have hu := h u (Sym2.mem_mk_left _ _)
     have hv := h v (Sym2.mem_mk_right _ _)
     have he : relHeight t o (edgeMidpoint ⟨s(u, v), hx⟩) =

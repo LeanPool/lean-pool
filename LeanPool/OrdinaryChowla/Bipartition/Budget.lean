@@ -83,7 +83,7 @@ theorem palette_exp (e : Basis (Fin m) ℚ L) {p : ℝ}
     (hp : 0 ≤ p) :
     2 * ((palette e p).card : ℝ) ≤ Real.exp (((3 * (m * m) + 2 : ℕ) : ℝ) * (p + 5)) := by
   have hm : 6 ≤ Real.exp (p + 5) := by linarith [Real.add_one_le_exp (p + 5)]
-  rw [Real.exp_nat_mul]
+  rw [Real.exp_natCast_mul]
   exact palette_cost e hm (Real.exp_le_exp.mpr (by linarith))
 
 end Chowla.Bipartition

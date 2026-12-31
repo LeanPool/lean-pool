@@ -67,7 +67,7 @@ theorem inner_single_realMatrixOperator {n : ℕ} (A : Matrix (Fin n) (Fin n) �
     inner ℝ (EuclideanSpace.single i (1 : ℝ)) (realMatrixOperator A (EuclideanSpace.single j 1)) =
       A i j := by
   rw [EuclideanSpace.inner_single_left]
-  simp [realMatrixOperator, Matrix.toEuclideanLin, Matrix.mulVec, dotProduct, Pi.single_apply]
+  simp [realMatrixOperator, Matrix.toEuclideanLin, Matrix.mulVec, dotProduct]
 
 /-- A rational matrix acting as an orthogonal projection is symmetric. -/
 theorem isSymm_of_realMatrixOperator_starProjection {n : ℕ} {Q : Matrix (Fin n) (Fin n) ℚ}
@@ -105,7 +105,7 @@ theorem isotropy_matrix_of_starProjection {n : ℕ} {Q : Matrix (Fin n) (Fin n) 
   have hcol (j : Fin n) : realMatrixOperator P (EuclideanSpace.single j 1) ∈ U := by
     rw [hP]; exact Submodule.starProjection_apply_mem U _
   have hcolv (j k : Fin n) : (realMatrixOperator P (EuclideanSpace.single j 1)) k = P k j := by
-    simp [realMatrixOperator, Matrix.toEuclideanLin, Matrix.mulVec, dotProduct, Pi.single_apply]
+    simp [realMatrixOperator, Matrix.toEuclideanLin, Matrix.mulVec, dotProduct]
   ext i j
   have h0 := hiso _ (hcol j) _ (hcol i)
   rw [inner_eq_sum_euclidean] at h0

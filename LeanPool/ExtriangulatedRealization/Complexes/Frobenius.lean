@@ -208,7 +208,7 @@ lemma quotient_map_homOfDegreewiseSplit_naturality {S S' : ShortComplex (Cochain
     Cochain.comp_zero_cochain_v, Cochain.zero_cochain_comp_v, Cochain.ofHom_v, Cochain.ofHom_v]
   have hc : ∀ (T : ShortComplex (CochainComplex C ℤ))
       (τ : ∀ n, (T.map (eval C (ComplexShape.up ℤ) n)).Splitting),
-      (cocycleOfDegreewiseSplit T τ).1.v p (p + 1) hpq =
+      (cocycleOfDegreewiseSplit T τ).val.v p (p + 1) hpq =
         (τ p).s ≫ T.X₂.d p (p + 1) ≫ (τ (p + 1)).r :=
     fun T τ => rfl
   rw [hc, hc]

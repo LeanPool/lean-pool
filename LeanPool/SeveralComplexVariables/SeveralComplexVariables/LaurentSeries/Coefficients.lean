@@ -81,7 +81,7 @@ theorem multivariableLaurentCoeff_eq_of_radii {U : Set (Fin n → ℂ)}
     have hv : IsOpen (Set.pi univ V) := isOpen_set_pi finite_univ (fun i _ => hVo i)
     have ht : ∀ᶠ u : D in 𝓝 t, (fun i => (u.val i : ℂ)) ∈ Set.pi univ V :=
       (hv.preimage (continuous_pi fun i => Complex.continuous_ofReal.comp
-        ((continuous_apply i).comp continuous_subtype_val))).mem_nhds htV
+        ((continuous_apply i).comp continuous_subtypeVal))).mem_nhds htV
     filter_upwards [ht] with u hu
     exact multivariableLaurentCoeff_eq_on_product hVo hVc hVr (hf.mono hVU)
       t.property.1 u.property.1 (fun i => htV i (mem_univ _)) (fun i => hu i (mem_univ _))

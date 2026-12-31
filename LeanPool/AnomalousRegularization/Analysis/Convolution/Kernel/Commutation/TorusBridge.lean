@@ -62,7 +62,7 @@ theorem measurePreserving_unitTorusRepresentative_cell :
   let e := UnitAddTorus.measurableEquivPiIoc (fun _ : Fin 2 => (0 : ℝ))
   have hg : Measurable (unitTorusRepresentative 2) := by
     change Measurable (Subtype.val ∘ e)
-    exact measurable_subtype_coe.comp e.measurable
+    exact measurable_subtypeVal.comp e.measurable
   have hgf : ((unitTorusRepresentative 2) ∘ torusQuotient) =ᵐ[volume.restrict AVenhance.unitCube]
     id := by
     have hm : MeasurableSet AVenhance.unitCube := by

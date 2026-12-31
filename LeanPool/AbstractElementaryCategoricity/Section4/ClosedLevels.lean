@@ -46,11 +46,11 @@ variable (t g : Cardinal.{u} → Cardinal.{u})
 
 /-- A bound for the values of `t` and `g` at the cardinals up to `κ`. -/
 noncomputable def closureBound (κ : Cardinal.{u}) : Cardinal.{u} :=
-  ⨆ θ : Set.Iic κ, t θ.1 ⊔ g θ.1
+  ⨆ θ : Set.Iic κ, t θ.val ⊔ g θ.val
 
 theorem le_closureBound {θ κ : Cardinal.{u}} (h : θ ≤ κ) :
     t θ ⊔ g θ ≤ closureBound t g κ :=
-  le_ciSup (f := fun θ : Set.Iic κ => t θ.1 ⊔ g θ.1) bddAbove_of_small ⟨θ, h⟩
+  le_ciSup (f := fun θ : Set.Iic κ => t θ.val ⊔ g θ.val) bddAbove_of_small ⟨θ, h⟩
 
 /-- The countable closure construction after Proposition 4.3: iterate the power set and the
 bounds for `t` and `g` above `κ`. -/

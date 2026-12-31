@@ -50,14 +50,14 @@ variable {L : Language.{u, v}} [L.IsRelational] [Countable (Σ l, L.Relations l)
 /-- The BFEquiv α equivalence relation on coded ℕ-models of φ (at the empty tuple). -/
 private def bfEquivSetoid (φ : L.Sentenceω) (α : Ordinal.{0}) :
     Setoid ↥(ModelsOf φ) where
-  r c₁ c₂ := @BFEquiv L ℕ c₁.1.toStructure ℕ c₂.1.toStructure α 0 Fin.elim0 Fin.elim0
+  r c₁ c₂ := @BFEquiv L ℕ c₁.val.toStructure ℕ c₂.val.toStructure α 0 Fin.elim0 Fin.elim0
   iseqv := by
     refine ⟨fun c => ?_, fun {c₁ c₂} h => ?_, fun {c₁ c₂ c₃} h₁ h₂ => ?_⟩
-    · exact @BFEquiv.refl L ℕ c.1.toStructure 0 α Fin.elim0
-    · exact @BFEquiv.symm L ℕ c₁.1.toStructure ℕ c₂.1.toStructure 0 α
+    · exact @BFEquiv.refl L ℕ c.val.toStructure 0 α Fin.elim0
+    · exact @BFEquiv.symm L ℕ c₁.val.toStructure ℕ c₂.val.toStructure 0 α
         Fin.elim0 Fin.elim0 h
-    · exact @BFEquiv.trans L ℕ c₁.1.toStructure ℕ c₂.1.toStructure
-        ℕ c₃.1.toStructure (n := 0) (α := α)
+    · exact @BFEquiv.trans L ℕ c₁.val.toStructure ℕ c₂.val.toStructure
+        ℕ c₃.val.toStructure (n := 0) (α := α)
         (a := Fin.elim0) (b := Fin.elim0) (c := Fin.elim0) h₁ h₂
 
 omit [Countable (Σ l, L.Relations l)] in
@@ -70,7 +70,7 @@ private theorem isoSetoid_refines_bfEquivSetoid (φ : L.Sentenceω) (α : Ordina
   simp only
   conv_rhs => rw [show (Fin.elim0 : Fin 0 → ℕ) = e ∘ Fin.elim0 from
     (comp_fin_elim0 e).symm]
-  exact @equiv_implies_BFEquiv L ℕ ℕ c₁.1.toStructure c₂.1.toStructure e α 0 Fin.elim0
+  exact @equiv_implies_BFEquiv L ℕ ℕ c₁.val.toStructure c₂.val.toStructure e α 0 Fin.elim0
 
 /-- The BFEquiv α relation on ModelsOf φ is measurable. -/
 private theorem bfEquivSetoid_measurableSet (φ : L.Sentenceω) (α : Ordinal.{0})
@@ -79,14 +79,14 @@ private theorem bfEquivSetoid_measurableSet (φ : L.Sentenceω) (α : Ordinal.{0
       (bfEquivSetoid φ α).r p.1 p.2} := by
   -- The set is the preimage of BFEquivSet under the subtype inclusion
   have hset : {p : ↥(ModelsOf φ) × ↥(ModelsOf φ) | (bfEquivSetoid φ α).r p.1 p.2} =
-      (fun p : ↥(ModelsOf φ) × ↥(ModelsOf φ) => (p.1.1, p.2.1)) ⁻¹'
+      (fun p : ↥(ModelsOf φ) × ↥(ModelsOf φ) => (p.1.val, p.2.val)) ⁻¹'
         (BFEquivSet (L := L) α 0 Fin.elim0 Fin.elim0) := by
     ext ⟨⟨c₁, _⟩, ⟨c₂, _⟩⟩
     simp only [Set.mem_ofPred_eq, Set.mem_preimage, BFEquivSet]
     exact Iff.rfl
   rw [hset]
-  exact ((measurable_subtype_coe.comp measurable_fst).prodMk
-    (measurable_subtype_coe.comp measurable_snd))
+  exact ((measurable_subtypeVal.comp measurable_fst).prodMk
+    (measurable_subtypeVal.comp measurable_snd))
     (bfEquivSet_measurableSet α hα 0 Fin.elim0 Fin.elim0)
 
 /-- Per-level BFEquiv dichotomy. -/
@@ -112,13 +112,13 @@ omit [Countable (Σ l, L.Relations l)] in
 restricted to `P`. -/
 private def bfProjRange (φ : L.Sentenceω) (P : Quotient (isoSetoid φ) → Prop) (α : Ordinal.{0}) :
     Set (Quotient (bfEquivSetoid φ α)) :=
-  Set.range (fun q : {q : Quotient (isoSetoid φ) // P q} => bfProj φ α q.1)
+  Set.range (fun q : {q : Quotient (isoSetoid φ) // P q} => bfProj φ α q.val)
 
 omit [Countable (Σ l, L.Relations l)] in
 private theorem mem_bfProjRange {φ : L.Sentenceω} {P : Quotient (isoSetoid φ) → Prop} {α :
   Ordinal.{0}}
     {x : Quotient (bfEquivSetoid φ α)} :
-    x ∈ bfProjRange φ P α ↔ ∃ q : {q : Quotient (isoSetoid φ) // P q}, bfProj φ α q.1 = x :=
+    x ∈ bfProjRange φ P α ↔ ∃ q : {q : Quotient (isoSetoid φ) // P q}, bfProj φ α q.val = x :=
   Iff.rfl
 
 omit [Countable (Σ l, L.Relations l)] in
@@ -134,19 +134,19 @@ private noncomputable def isoClassHeight {φ : L.Sentenceω}
     (q : Quotient (isoSetoid φ)) : Ordinal.{0} :=
   Quotient.lift
     (fun (c : ↥(ModelsOf φ)) =>
-      letI : L.Structure ℕ := StructureSpace.toStructure c.1
+      letI : L.Structure ℕ := StructureSpace.toStructure c.val
       scottHeight (L := L) ℕ)
     (fun c₁ c₂ h => by
       obtain ⟨e⟩ := h
-      exact @scottHeight_eq_of_equiv L _ _ ℕ (StructureSpace.toStructure c₁.1) _
-        ℕ (StructureSpace.toStructure c₂.1) _ e) q
+      exact @scottHeight_eq_of_equiv L _ _ ℕ (StructureSpace.toStructure c₁.val) _
+        ℕ (StructureSpace.toStructure c₂.val) _ e) q
 
 /-- Every ℕ-model iso class has height < ω₁. -/
 private theorem isoClassHeight_lt_omega1 {φ : L.Sentenceω}
     (q : Quotient (isoSetoid φ)) :
     isoClassHeight q < Ordinal.omega 1 :=
   Quotient.inductionOn q fun c =>
-    @scottHeight_lt_omega1 L _ _ ℕ (StructureSpace.toStructure c.1) _
+    @scottHeight_lt_omega1 L _ _ ℕ (StructureSpace.toStructure c.val) _
 
 /-! ### Morley counting: ℕ-coded models -/
 
@@ -161,11 +161,11 @@ private theorem bfEquiv_at_height_implies_iso {φ : L.Sentenceω} {c₁ c₂ : �
     (hBF : (bfEquivSetoid φ α).r c₁ c₂) :
     (isoSetoid φ).r c₁ c₂ := by
   -- isoClassHeight unfolds to scottHeight with c₁.1.toStructure
-  have hstab : @StabilizesCompletely L ℕ c₁.1.toStructure α :=
+  have hstab : @StabilizesCompletely L ℕ c₁.val.toStructure α :=
     @scottHeight_le_implies_stabilizesCompletely_of L _ _
-      countableRefinementHypothesis ℕ c₁.1.toStructure inferInstance (α := α) hht₁
+      countableRefinementHypothesis ℕ c₁.val.toStructure inferInstance (α := α) hht₁
   exact ⟨(@stabilization_bound_iso_eq_BFEquiv L _
-    ℕ ℕ c₁.1.toStructure c₂.1.toStructure
+    ℕ ℕ c₁.val.toStructure c₂.val.toStructure
     inferInstance inferInstance (α := α) hα hstab hBF).some⟩
 
 omit [L.IsRelational] in
@@ -209,11 +209,11 @@ private theorem mk_isoSetoid_subtype_le_aleph_one (φ : L.Sentenceω)
   set Q' := {q : Quotient (isoSetoid φ) // P q}
   -- Fiber bound: for each α < ω₁, the height-α classes in P inject into the restricted range.
   have hfiber_le : ∀ α, α < Ordinal.omega 1 →
-      #{ q : Q' // isoClassHeight q.1 = α } ≤ Cardinal.aleph 1 := by
+      #{ q : Q' // isoClassHeight q.val = α } ≤ Cardinal.aleph 1 := by
     intro α hα
     have hinj : Function.Injective
-        (fun (q : { q : Q' // isoClassHeight q.1 = α }) =>
-          (⟨bfProj φ α q.1.1, mem_bfProjRange.mpr ⟨q.1, rfl⟩⟩ : bfProjRange φ P α)) := by
+        (fun (q : { q : Q' // isoClassHeight q.val = α }) =>
+          (⟨bfProj φ α q.val.val, mem_bfProjRange.mpr ⟨q.val, rfl⟩⟩ : bfProjRange φ P α)) := by
       intro ⟨⟨q₁, hP₁⟩, hq₁⟩ ⟨⟨q₂, hP₂⟩, hq₂⟩ heq
       apply Subtype.ext
       apply Subtype.ext
@@ -223,16 +223,16 @@ private theorem mk_isoSetoid_subtype_le_aleph_one (φ : L.Sentenceω)
       apply Quotient.sound
       have hBF : (bfEquivSetoid φ α).r c₁ c₂ := Quotient.exact heq'
       exact bfEquiv_at_height_implies_iso hα (hq₁ ▸ le_rfl) hBF
-    calc #{ q : Q' // isoClassHeight q.1 = α }
+    calc #{ q : Q' // isoClassHeight q.val = α }
         ≤ #(bfProjRange φ P α) := Cardinal.mk_le_of_injective hinj
       _ ≤ Cardinal.aleph 1 := hle α hα
   -- Q' is covered by the fibers over Iio ω₁; bound the union via mk_iUnion_le_lift.
   set fibers : Set.Iio (Ordinal.omega 1 : Ordinal.{0}) → Set Q' :=
-    fun ⟨α, _⟩ => {q | isoClassHeight q.1 = α}
+    fun ⟨α, _⟩ => {q | isoClassHeight q.val = α}
   have hQ_eq : (Set.univ : Set Q') ⊆ ⋃ (α : Set.Iio (Ordinal.omega 1 : Ordinal.{0})),
       fibers α := by
     intro q _
-    exact Set.mem_iUnion.mpr ⟨⟨isoClassHeight q.1, isoClassHeight_lt_omega1 q.1⟩, rfl⟩
+    exact Set.mem_iUnion.mpr ⟨⟨isoClassHeight q.val, isoClassHeight_lt_omega1 q.val⟩, rfl⟩
   have hQ_le : #Q' ≤ #(⋃ (α : Set.Iio (Ordinal.omega 1 : Ordinal.{0})), fibers α) := by
     rw [← Cardinal.mk_univ]
     exact Cardinal.mk_le_mk_of_subset hQ_eq

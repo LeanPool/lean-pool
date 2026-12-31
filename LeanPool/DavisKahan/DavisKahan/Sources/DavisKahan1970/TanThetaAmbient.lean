@@ -406,13 +406,9 @@ transversality. -/
 theorem spectrum_sinAngleOperatorC_lt_one (htr : ‖sinAngleOperatorC U V‖ < 1)
     {t : ℝ} (ht : t ∈ spectrum ℝ (sinAngleOperatorC U V)) : 0 ≤ t ∧ t < 1 := by
   refine ⟨(spectrum_sinAngleOperatorC_subset_Icc U V ht).1, ?_⟩
-  have habs : |t| ≤ ‖sinAngleOperatorC U V‖ * ‖(1 : E →L[ℂ] E)‖ :=
-    spectrum.norm_le_norm_mul_of_mem ht
-  have hone : ‖(1 : E →L[ℂ] E)‖ ≤ 1 := ContinuousLinearMap.norm_id_le
-  have hle : t ≤ ‖sinAngleOperatorC U V‖ := by
-    refine (le_abs_self t).trans (habs.trans ?_)
-    nlinarith [norm_nonneg (sinAngleOperatorC U V)]
-  linarith
+  have habs : |t| ≤ ‖sinAngleOperatorC U V‖ := by
+    simpa only [Real.norm_eq_abs] using spectrum.norm_le_norm_of_mem ht
+  exact ((le_abs_self t).trans habs).trans_lt htr
 
 private theorem continuousOn_tan_image (htr : ‖sinAngleOperatorC U V‖ < 1) :
     ContinuousOn Real.tan
@@ -967,7 +963,7 @@ theorem approximationSingularValue_theorem63DirectedSineBlock_lt_one
     congr 1
     ext x
     change (x : E) = U.starProjection (x : E)
-    exact (Submodule.starProjection_eq_self_iff.mpr x.2).symm
+    exact (Submodule.starProjection_eq_self_iff.mpr x.property).symm
   have hle : approximationSingularValue n (theorem63DirectedSineBlock U V) ≤
       ‖directedSineAmbient U V‖ := by
     refine le_trans (ContinuousLinearMap.approximationNumber_le_norm _ n) ?_
@@ -1038,9 +1034,9 @@ theorem approximationNumber_theorem63Residual_le
     have hAz : Uᗮ.starProjection (A (z : E)) = 0 := by
       refine (Submodule.starProjection_apply_eq_zero_iff Uᗮ).mpr ?_
       rw [Submodule.orthogonal_orthogonal]
-      exact hAU (z : E) z.2
+      exact hAU (z : E) z.property
     have hpz : U.starProjection (z : E) = (z : E) :=
-      Submodule.starProjection_eq_self_iff.mpr z.2
+      Submodule.starProjection_eq_self_iff.mpr z.property
     simp only [ContinuousLinearMap.comp_apply, Submodule.subtypeL_apply, hpz,
       sub_apply, map_sub, hAz, sub_zero]
   rw [hfac]

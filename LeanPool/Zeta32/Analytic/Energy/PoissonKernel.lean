@@ -58,11 +58,11 @@ theorem integral_PK {w : ℂ} (hw : ‖w‖ < 1) : ∫ θ in (0:ℝ)..2 * π, PK
 /-- Poisson formula for `log|· − q|`, `|q| = 1`. -/
 theorem integral_PK_log_sphere {w q : ℂ} (hw : ‖w‖ < 1) (hq : ‖q‖ = 1) :
     ∫ θ in (0:ℝ)..2 * π, PK w θ * Real.log ‖circleMap 0 1 θ - q‖ = 2 * π * Real.log ‖w - q‖ := by
-  have h := circleAverage_re_herglotzRieszKernel_mul_log (w := w) (ρ := q) (c := 0) (R := 1)
+  have h := circleAverage_poissonKernel_smul_log (w := w) (ρ := q) (c := 0) (R := 1)
     (by simpa using hq) (by simpa using hw)
-  rw [circleAverage_eq_integral] at h
+  rw [poissonKernel_eq_re_herglotzRieszKernel, circleAverage_eq_integral] at h
   have hpi : (2 * π) ≠ 0 := by positivity
-  have e : (fun θ => ((Complex.re ∘ herglotzRieszKernel 0 w) * fun z => Real.log ‖z - q‖)
+  have e : (fun θ => ((Complex.re ∘ herglotzRieszKernel 0 w) • fun z => Real.log ‖z - q‖)
       (circleMap 0 1 θ)) = fun θ => PK w θ * Real.log ‖circleMap 0 1 θ - q‖ := by
     funext θ; simp [PK]
   rw [e] at h
@@ -100,8 +100,9 @@ theorem integral_log_circle (q : ℂ) :
   linarith
 
 theorem intervalIntegrable_log_circle (q : ℂ) :
-    IntervalIntegrable (fun θ => Real.log ‖circleMap 0 1 θ - q‖) volume 0 (2 * π) :=
-  circleIntegrable_log_norm_sub_const (c := 0) (a := q) 1
+    IntervalIntegrable (fun θ => Real.log ‖circleMap 0 1 θ - q‖) volume 0 (2 * π) := by
+  have h : CircleIntegrable (fun z => Real.log ‖z - q‖) 0 1 := by fun_prop
+  exact h
 
 theorem intervalIntegrable_PK_log_circle {w : ℂ} (hw : ‖w‖ < 1) (q : ℂ) :
     IntervalIntegrable (fun θ => PK w θ * Real.log ‖circleMap 0 1 θ - q‖) volume 0 (2 * π) :=

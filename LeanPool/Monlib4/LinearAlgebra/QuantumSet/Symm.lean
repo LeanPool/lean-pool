@@ -46,7 +46,7 @@ theorem symmMap_real {R : Type _} [RCLike R] {M : Type _} [NormedAddCommGroup M]
     LinearMap.real (symmMap R M M : (M →ₗ[R] M) →ₗ[R] M →ₗ[R] M) =
       (symmMap R M M).symm := by
   ext1 f
-  simp_rw [LinearMap.real_apply, LinearEquiv.coe_coe, LinearMap.star_eq_adjoint,
+  simp_rw [LinearMap.real_apply, LinearEquiv.coe_toLinearMap, LinearMap.star_eq_adjoint,
     symmMap_apply, LinearMap.adjoint_adjoint]
   rfl
 
@@ -153,7 +153,7 @@ theorem symmMap_eq (f : A →ₗ[ℂ] B) :
   apply ext_inner_right ℂ
   intro b
   obtain ⟨α, β, this⟩ := TensorProduct.eq_span (comul (1 : A) : A ⊗[ℂ] A)
-  simp_rw [symmMapAux_apply, LinearMap.comp_apply, LinearEquiv.coe_coe, lid_symm_apply,
+  simp_rw [symmMapAux_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, lid_symm_apply,
     rTensor_tmul, LinearMap.comp_apply, Algebra.linearMap_apply, Algebra.algebraMap_eq_smul_one,
     one_smul]
   rw [← this]
@@ -247,7 +247,7 @@ theorem symmMap_symm_eq (f : A →ₗ[ℂ] B) :
   apply ext_inner_right ℂ
   intro b
   obtain ⟨α, β, this⟩ := TensorProduct.eq_span (comul (1 : A) : A ⊗[ℂ] A)
-  simp_rw [symmMapSymmAux_apply, LinearMap.comp_apply, LinearEquiv.coe_coe, rid_symm_apply,
+  simp_rw [symmMapSymmAux_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, rid_symm_apply,
     lTensor_tmul, LinearMap.comp_apply, Algebra.linearMap_apply, Algebra.algebraMap_eq_smul_one,
     one_smul]
   rw [← this]
@@ -417,12 +417,12 @@ theorem Psi.symmMap_apply (r₁ r₂ : ℝ) (f : A →ₗ[ℂ] B) :
       ((ha.modAut (r₁ + r₂ - 1 - (2 * hA.k))).toLinearMap ⊗ₘ
           (hb.modAut (-r₁ - r₂)).op.toLinearMap)
         (tenSwap ℂ (hA.Psi r₁ r₂ f)) := by
-  simp_rw [← LinearEquiv.coe_coe, ← LinearMap.comp_apply]
+  simp_rw [← LinearEquiv.coe_toLinearMap, ← LinearMap.comp_apply]
   revert f
   simp_rw [← LinearMap.ext_iff]
   apply LinearMap.ext_of_rank_one'
   intro a b
-  simp_rw [LinearMap.comp_apply, LinearEquiv.coe_coe, symmMap_rankOne_apply,
+  simp_rw [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, symmMap_rankOne_apply,
     QuantumSet.Psi_apply, QuantumSet.PsiToFun_apply,
     tenSwap_apply', map_tmul, AlgEquiv.toLinearMap_apply, AlgEquiv.op_apply_apply,
     MulOpposite.unop_op, starAlgebra.modAut_star,
@@ -435,12 +435,12 @@ theorem Psi.symmMap_symm_apply (r₁ r₂ : ℝ) (f : A →ₗ[ℂ] B) :
       ((ha.modAut (r₁ + r₂)).toLinearMap ⊗ₘ
           (hb.modAut (1 - r₁ - r₂ + (2 * hB.k))).op.toLinearMap)
         (tenSwap ℂ (hA.Psi r₁ r₂ f)) := by
-  simp_rw [← LinearEquiv.coe_coe, ← LinearMap.comp_apply]
+  simp_rw [← LinearEquiv.coe_toLinearMap, ← LinearMap.comp_apply]
   revert f
   simp_rw [← LinearMap.ext_iff]
   apply LinearMap.ext_of_rank_one'
   intro a b
-  simp_rw [LinearMap.comp_apply, LinearEquiv.coe_coe, symmMap_symm_rankOne_apply,
+  simp_rw [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, symmMap_symm_rankOne_apply,
     QuantumSet.Psi_apply, QuantumSet.PsiToFun_apply,
     tenSwap_apply', map_tmul, AlgEquiv.toLinearMap_apply, AlgEquiv.op_apply_apply,
     MulOpposite.unop_op, starAlgebra.modAut_star,

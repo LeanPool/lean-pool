@@ -162,7 +162,7 @@ lemma yang_dawn :
   rw [A.yin_turn,Page.yang,Page.yang,← mul_smul A.swing]
   exact p.shade_quiet A (helm_mem _)
 
-lemma yang_flag {g : Reel q} (h : g.1 ∈ flag q A.n) :
+lemma yang_flag {g : Reel q} (h : g.val ∈ flag q A.n) :
     helm g • A.yang f = A.yang f := by
   rw [Page.yang, ← inv_smul_eq_iff, ← mul_smul, ← mul_smul]
   refine p.quiet (mem_deck.mpr
@@ -170,7 +170,7 @@ lemma yang_flag {g : Reel q} (h : g.1 ∈ flag q A.n) :
   rw [helm_ga,← hereG_kin,evG_hereG]
   exact ⟨_,h,rfl⟩
 
-lemma yang_power {g : Reel q} (e : line A.n g.1 = line A.n 1) :
+lemma yang_power {g : Reel q} (e : line A.n g.val = line A.n 1) :
     (whirl g).w (A.yang f - (A.shade f) ^ (q.val ^ A.n)) < 1 := by
   have h := (mem_flag ..).mpr (line_eq_one.mp e)
   have s := p.shine.smul (mul_mem A.swing_mem A.swing_mem)
@@ -185,17 +185,17 @@ lemma yin_mast :
   rwa [Page.yin,smul_inv_smul] at k
 
 -- Any spin with c a unit: upper times turn times an upper triangular.
-lemma turned (g : Reel q) (h : IsUnit g.1.c) :
+lemma turned (g : Reel q) (h : IsUnit g.val.c) :
     ∃ z : ℤ_[q], helm g • A.yang f = helm (Reel.upper z) • A.yin f := by
   obtain ⟨z,e⟩ := exists_upper_turn _ h
   refine ⟨z,?_⟩
   rw [A.yin_turn,← mul_smul,← map_mul,← inv_smul_eq_iff,
     ← mul_smul,← map_inv,← map_mul]
   exact p.yang_flag A ((mem_flag ..).mpr (by
-    change residue q A.n ((upper z * turn)⁻¹ * g.1).c = 0
+    change residue q A.n ((upper z * turn)⁻¹ * g.val).c = 0
     rw [e,map_zero]))
 
-lemma yang_under (g : Reel q) (h : IsUnit g.1.c) :
+lemma yang_under (g : Reel q) (h : IsUnit g.val.c) :
     glow q (f - (helm g • A.yang f) ^ (q.val ^ A.n)) < 1 := by
   obtain ⟨z,e⟩ := p.turned A g h
   rw [e,← smul_pow']
@@ -203,20 +203,20 @@ lemma yang_under (g : Reel q) (h : IsUnit g.1.c) :
   have k := p.yin_mast A
   rwa [← upper_same z,smul_sub,p.quiet (helm_mem _)] at k
 
-lemma yin_power {g : Reel q} (h : IsUnit g.1.a) :
+lemma yin_power {g : Reel q} (h : IsUnit g.val.a) :
     (whirl g).w (f - (A.yin f) ^ (q.val ^ A.n)) < 1 := by
   rw [whirl_w,smul_sub,p.quiet (helm_mem _),smul_pow', A.yin_turn,
     ← mul_smul,← map_mul]
   refine p.yang_under A _ ?_
-  change IsUnit (g.1⁻¹ * turn).c
+  change IsUnit (g.val⁻¹ * turn).c
   simpa [inv_d, Reel.det]
 
-lemma across {g : Reel q} (a : IsUnit g.1.a) (c : IsUnit g.1.c) :
+lemma across {g : Reel q} (a : IsUnit g.val.a) (c : IsUnit g.val.c) :
     (whirl g).w (A.yin f - A.yang f) < 1 := by
   rw [whirl_w,smul_sub,A.yin_turn,← mul_smul,← map_mul]
   obtain ⟨z,e⟩ := p.turned A g⁻¹ (by simpa [inv_c,Reel.det])
   obtain ⟨y,d⟩ := p.turned A (g⁻¹*Reel.turn) (by
-    change IsUnit (g.1⁻¹ * turn).c
+    change IsUnit (g.val⁻¹ * turn).c
     simpa [inv_d,Reel.det])
   have h := (p.yin_shine A (mast q)).le
   rw [d,e,← sub_sub_sub_cancel_right _ _ (A.yin f)]

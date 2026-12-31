@@ -340,7 +340,7 @@ theorem norm_sq_wholePlaneRescaleH2
           ‖wholePlaneH2SecondDerivative F 0 1 u‖ ^ 2 +
           ‖wholePlaneH2SecondDerivative F 1 0 u‖ ^ 2 +
           ‖wholePlaneH2SecondDerivative F 1 1 u‖ ^ 2) := by
-  change ‖(wholePlaneRescaleH2 F p ell hell u).1‖ ^ 2 = _
+  change ‖(wholePlaneRescaleH2 F p ell hell u).val‖ ^ 2 = _
   rw [PiLp.norm_sq_eq_of_L2]
   simp only [Fintype.sum_sum_type, Fintype.sum_option,
     Fintype.sum_prod_type, Fin.sum_univ_two]
@@ -406,11 +406,11 @@ theorem norm_wholePlaneRescaleH2_le
   rw [← sq_le_sq₀ (norm_nonneg _)
     (mul_nonneg (sq_nonneg _) (norm_nonneg _))]
   rw [norm_sq_wholePlaneRescaleH2]
-  change _ ≤ (M ^ 2 * ‖u.1‖) ^ 2
+  change _ ≤ (M ^ 2 * ‖u.val‖) ^ 2
   rw [mul_pow, PiLp.norm_sq_eq_of_L2]
   simp only [Fintype.sum_sum_type, Fintype.sum_option,
     Fintype.sum_prod_type, Fin.sum_univ_two]
-  have hn (q : WholePlaneJet2Index) : 0 ≤ ‖u.1 q‖ ^ 2 := sq_nonneg _
+  have hn (q : WholePlaneJet2Index) : 0 ≤ ‖u.val q‖ ^ 2 := sq_nonneg _
   simp only [wholePlaneH2Embedding_apply,
     wholePlaneH2FirstDerivative_apply,
     wholePlaneH2SecondDerivative_apply]

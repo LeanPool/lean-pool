@@ -248,7 +248,7 @@ private theorem expD_meas
     {μ : Measure E} {g : E → F} (hg : AEStronglyMeasurable g μ) :
     AEStronglyMeasurable (expD g) μ := by
   exact
-    (ContinuousLinearMap.smulRightL ℝ E F).continuous₂.comp_aestronglyMeasurable
+    (ContinuousLinearMap.smulRightL ℝ ℝ ℝ E F).continuous₂.comp_aestronglyMeasurable
       ((innerSL ℝ : E →L[ℝ] E →L[ℝ] ℝ).continuous.aestronglyMeasurable.prodMk hg)
 
 section ExponentialBounds
@@ -404,7 +404,7 @@ theorem contDiff_integral_exp_inner_smul (μ : Measure E)
         · positivity
         · positivity
       _ = |M| * Real.exp ((k : ℝ) * ‖x‖) := by
-        rw [Real.exp_nat_mul]
+        rw [Real.exp_natCast_mul]
   have hgl : AEStronglyMeasurable (fun x => L.symm (g x)) μ :=
     L.symm.toContinuousLinearEquiv.toContinuousLinearMap.continuous.comp_aestronglyMeasurable hg
   have hbl : ∀ x,

@@ -553,14 +553,15 @@ theorem classicalRep_factorial_energy_eq {K : ℕ} (ρ : ℝ) (W : TorusHk K E)
   rw [factorialNormSq, ENNReal.ofReal_sum_of_nonneg
     (fun j _ => mul_nonneg (factorialWeight_nonneg _ _) (derivativeNormSq_nonneg _ _))]
   have hlevel (j : Fin (K + 1)) :
-      ENNReal.ofReal (factorialWeight ρ j.1 * derivativeNormSq W.val j) =
-      ENNReal.ofReal (ρ ^ (2 * j.1) / (j.1.factorial : ℝ) ^ 2) *
-        ∑ w : DerivativeWord2 j.1, ∫⁻ x in AVenhance.unitCube, ‖orderedDerivative w f x‖ₑ ^ 2 := by
+      ENNReal.ofReal (factorialWeight ρ j.val * derivativeNormSq W.val j) =
+      ENNReal.ofReal (ρ ^ (2 * j.val) / (j.val.factorial : ℝ) ^ 2) *
+        ∑ w : DerivativeWord2 j.val,
+          ∫⁻ x in AVenhance.unitCube, ‖orderedDerivative w f x‖ₑ ^ 2 := by
     rw [ENNReal.ofReal_mul (factorialWeight_nonneg _ _), derivativeNormSq,
       ENNReal.ofReal_sum_of_nonneg (fun _ _ => sq_nonneg _)]
     congr 1
     refine Finset.sum_congr rfl fun w _ => ?_
-    exact classicalRep_jet_energy_eq W f hrep (Nat.lt_succ_iff.mp j.2) w
+    exact classicalRep_jet_energy_eq W f hrep (Nat.lt_succ_iff.mp j.isLt) w
   simp_rw [hlevel]
   exact Fin.sum_univ_eq_sum_range
     (fun j => ENNReal.ofReal (ρ ^ (2 * j) / (j.factorial : ℝ) ^ 2) *
@@ -796,17 +797,17 @@ theorem classicalRep_gradient_energy_eq {K : ℕ} (ρ : ℝ) (W : TorusHk (K + 1
   rw [ENNReal.ofReal_sum_of_nonneg (fun j _ => mul_nonneg (factorialWeight_nonneg _ _)
     (Finset.sum_nonneg fun _ _ => sq_nonneg _))]
   have hlevel (j : Fin (K + 1)) :
-      ENNReal.ofReal (factorialWeight ρ j.1 *
-        ∑ w : DerivativeWord2 (j.1 + 1),
-          ‖W.val ⟨⟨j.1 + 1, Nat.succ_lt_succ j.2⟩, w⟩‖ ^ 2) =
-      ENNReal.ofReal (ρ ^ (2 * j.1) / (j.1.factorial : ℝ) ^ 2) *
-        ∑ w : DerivativeWord2 (j.1 + 1),
+      ENNReal.ofReal (factorialWeight ρ j.val *
+        ∑ w : DerivativeWord2 (j.val + 1),
+          ‖W.val ⟨⟨j.val + 1, Nat.succ_lt_succ j.isLt⟩, w⟩‖ ^ 2) =
+      ENNReal.ofReal (ρ ^ (2 * j.val) / (j.val.factorial : ℝ) ^ 2) *
+        ∑ w : DerivativeWord2 (j.val + 1),
           ∫⁻ x in AVenhance.unitCube, ‖orderedDerivative w f x‖ₑ ^ 2 := by
     rw [ENNReal.ofReal_mul (factorialWeight_nonneg _ _),
       ENNReal.ofReal_sum_of_nonneg (fun _ _ => sq_nonneg _)]
     congr 1
     refine Finset.sum_congr rfl fun w _ => ?_
-    exact classicalRep_jet_energy_eq W f hrep (by have := j.2; omega) w
+    exact classicalRep_jet_energy_eq W f hrep (by have := j.isLt; omega) w
   simp_rw [hlevel]
   exact Fin.sum_univ_eq_sum_range
     (fun j => ENNReal.ofReal (ρ ^ (2 * j) / (j.factorial : ℝ) ^ 2) *
@@ -929,7 +930,7 @@ theorem classicalGradFactorialSq_aemeasurable {K : ℕ} (ρ : ℝ) (μ : Measure
     (hrep : ∀ᵐ t ∂μ, IsClassicalRep (W t) (f t) (K + 1)) :
     AEMeasurable (fun t => classicalGradFactorialSq ρ K (f t)) μ := by
   have hc : Continuous (fun w : TorusHk (K + 1) E => gradFactorialNormSq ρ w.val) :=
-    (CycleComparison.Coarse.continuous_gradFactorialNormSq ρ K).comp continuous_subtype_val
+    (CycleComparison.Coarse.continuous_gradFactorialNormSq ρ K).comp continuous_subtypeVal
   have hm := (hc.comp_aestronglyMeasurable hW).aemeasurable.ennreal_ofReal
   apply hm.congr
   filter_upwards [hrep] with t ht

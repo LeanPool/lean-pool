@@ -61,7 +61,8 @@ theorem lps_strong_slice_serrin {t₀ T t : ℝ} {u : ParabolicPoint → Vec3}
     ENNReal.mul_lt_top (ENNReal.mul_lt_top (by norm_num)
       (lt_top_iff_ne_top.2 CKN.Leray.gagliardoNirenbergSobolevConstant_ne_top))
       hDw2.eLpNorm_lt_top
-  have hu6 : MemLp (fun x : Vec3 => u (x, t)) 6 volume := lt_of_le_of_lt h6 hSob
+  have hu6 : MemLp (fun x : Vec3 => u (x, t)) 6 volume :=
+    (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).mpr (lt_of_le_of_lt h6 hSob)
   have h2 : MemLp (fun x : Vec3 => u (x, t)) 2 volume := hw2
   have hle2 : (2 : ℝ≥0∞) ≤ ENNReal.ofReal 4 := by
     rw [show (2 : ℝ≥0∞) = ENNReal.ofReal 2 by simp]

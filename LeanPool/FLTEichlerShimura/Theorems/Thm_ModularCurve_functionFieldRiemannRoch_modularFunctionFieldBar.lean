@@ -119,10 +119,10 @@ private theorem exists_transcendental_finiteDimensional (x : LF) (hx : Transcend
         (e.symm : K⟮x⟯ →+* A) (RingHom.id LF) hcomp'
     exact (isIntegral_algHom_iff (IsScalarTower.toAlgHom A F LF) Subtype.val_injective).mp h1
   have hfd : FiniteDimensional A F := by
-    set T' : Set F := (fun t : T => (⟨(t : LF), hTF t t.2⟩ : F)) '' Set.univ with hT'
+    set T' : Set F := (fun t : T => (⟨(t : LF), hTF t t.property⟩ : F)) '' Set.univ with hT'
     have : Finite T' := Set.Finite.to_subtype ((Set.finite_univ).image _)
     have hT'int : ∀ y ∈ T', IsIntegral A y := by
-      rintro _ ⟨t, -, rfl⟩; exact hint t t.2
+      rintro _ ⟨t, -, rfl⟩; exact hint t t.property
     have : FiniteDimensional A (IntermediateField.adjoin A T') := finiteDimensional_adjoin hT'int
     have htop : IntermediateField.adjoin A T' = ⊤ := by
       apply restrictScalars_injective K
@@ -130,7 +130,7 @@ private theorem exists_transcendental_finiteDimensional (x : LF) (hx : Transcend
       apply lift_injective
       rw [lift_top, lift_adjoin]
       apply le_antisymm (adjoin_le_iff.mpr ?_) ?_
-      · rintro _ ⟨y, hy, rfl⟩; exact y.2
+      · rintro _ ⟨y, hy, rfl⟩; exact y.property
       · change IntermediateField.adjoin K (insert x (T : Set LF)) ≤ _
         apply adjoin.mono
         intro z hz

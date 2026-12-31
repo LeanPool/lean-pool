@@ -36,7 +36,7 @@ theorem scaleMvPolynomialAxes_coeff {σ : Type*} (T : σ → ℝ) (P : MvPolynom
     (scaleMvPolynomialAxes T P).coeff α = P.coeff α * monomialScale T α := by
   classical
   rw [scaleMvPolynomialAxes, coeff_sum]
-  simp only [coeff_monomial, Finset.sum_ite_eq']
+  simp only [coeff_monomial, Finset.sum_ite_eq]
   split_ifs with h
   · rfl
   · simp only [notMem_support_iff.mp h, zero_mul]

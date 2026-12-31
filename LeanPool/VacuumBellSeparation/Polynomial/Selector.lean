@@ -8,6 +8,8 @@ module
 
 public import LeanPool.VacuumBellSeparation.Polynomial.SelectorDefs
 public import Mathlib.Algebra.Order.Star.Int
+public import Mathlib.Algebra.Polynomial.BigOperators
+public import Mathlib.Algebra.Polynomial.Degree.Lemmas
 public import Mathlib.Algebra.Ring.IsFormallyReal
 public import Mathlib.RingTheory.PowerSeries.Trunc
 public import Mathlib.RingTheory.PowerSeries.WellKnown
@@ -99,7 +101,6 @@ theorem coeff_selector_of_lt {N n : ℕ} (hn : n < N) :
     rw [Polynomial.coeff_coe]
     simp only [coeff_sub, coeff_one, coeff_X, map_sub, PowerSeries.coeff_one,
       PowerSeries.coeff_X]
-    split_ifs <;> first | rfl | (exfalso; omega)
   have hsel : ((selector (d + 1) : ℝ[X]) : PowerSeries ℝ)
       = ((1 : PowerSeries ℝ) - PowerSeries.X) ^ (d + 1) *
         ((PowerSeries.trunc (d + 1) (PowerSeries.mk fun n => ((d + n).choose d : ℝ)) : ℝ[X]) :

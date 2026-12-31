@@ -138,7 +138,7 @@ theorem exists_normal_curve_of_oArc {S : Type*} [TopologicalSpace S]
     ∃ φ : C(Circle, S), IsEmbedding φ ∧ range φ = F ∧ IsNormalCurve Γ φ ∧
       curveLength Γ φ = (Γ.V ∩ F).ncard := by
   obtain ⟨H⟩ := hF
-  let φ : C(Circle, S) := ⟨fun t => (H t).val, continuous_subtype_val.comp H.continuous⟩
+  let φ : C(Circle, S) := ⟨fun t => (H t).val, continuous_subtypeVal.comp H.continuous⟩
   have hrange : range φ = F := by
     ext x
     constructor

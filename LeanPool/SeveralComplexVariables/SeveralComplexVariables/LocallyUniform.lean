@@ -161,7 +161,7 @@ theorem TendstoLocallyUniformlyOn.fderiv_pi
   classical
   classical
   let L (i : ι) : F →L[ℂ] ((ι → ℂ) →L[ℂ] F) :=
-    ContinuousLinearMap.smulRightL ℂ (ι → ℂ) F (ContinuousLinearMap.proj i)
+    ContinuousLinearMap.smulRightL ℂ ℂ ℂ (ι → ℂ) F (ContinuousLinearMap.proj i)
   have hi (i : ι) := (L i).uniformContinuous.comp_tendstoLocallyUniformlyOn
     (hlim.partialDeriv hf hU i)
   have hs (s : Finset ι) : TendstoLocallyUniformlyOn

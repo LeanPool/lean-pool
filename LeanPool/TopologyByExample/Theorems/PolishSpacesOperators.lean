@@ -526,12 +526,12 @@ theorem sum_countableDimensional_iff :
             invFun := fun z ↦ ⟨(hpre z).choose, (hpre z).choose_spec.1⟩
             left_inv := fun x ↦ Subtype.ext (Sum.inl_injective (hpre _).choose_spec.2)
             right_inv := fun z ↦ Subtype.ext (hpre z).choose_spec.2
-            continuous_toFun := (continuous_inl.comp continuous_subtype_val).subtype_mk _
+            continuous_toFun := (continuous_inl.comp continuous_subtypeVal).subtype_mk _
             continuous_invFun := by
               rw [continuous_induced_rng]
               have hcomp : Sum.inl ∘ (fun z : C n ↦ (hpre z).choose) = Subtype.val := by
                 funext z; exact (hpre z).choose_spec.2
-              exact (IsEmbedding.inl.continuous_iff).2 (hcomp.symm ▸ continuous_subtype_val) }
+              exact (IsEmbedding.inl.continuous_iff).2 (hcomp.symm ▸ continuous_subtypeVal) }
         exact (Homeomorph.zeroDimensionalSpace_iff e).1 inferInstance
       · have hCeq : C n = Sum.inr '' B (n / 2) := by simp [C, heven]
         have _ : ZeroDimensionalSpace (B (n / 2)) := hBzd (n / 2)
@@ -543,12 +543,12 @@ theorem sum_countableDimensional_iff :
             invFun := fun z ↦ ⟨(hpre z).choose, (hpre z).choose_spec.1⟩
             left_inv := fun y ↦ Subtype.ext (Sum.inr_injective (hpre _).choose_spec.2)
             right_inv := fun z ↦ Subtype.ext (hpre z).choose_spec.2
-            continuous_toFun := (continuous_inr.comp continuous_subtype_val).subtype_mk _
+            continuous_toFun := (continuous_inr.comp continuous_subtypeVal).subtype_mk _
             continuous_invFun := by
               rw [continuous_induced_rng]
               have hcomp : Sum.inr ∘ (fun z : C n ↦ (hpre z).choose) = Subtype.val := by
                 funext z; exact (hpre z).choose_spec.2
-              exact (IsEmbedding.inr.continuous_iff).2 (hcomp.symm ▸ continuous_subtype_val) }
+              exact (IsEmbedding.inr.continuous_iff).2 (hcomp.symm ▸ continuous_subtypeVal) }
         exact (Homeomorph.zeroDimensionalSpace_iff e).1 inferInstance
 
 /-- A disjoint sum is weakly infinite-dimensional iff both summands are. -/
@@ -1853,14 +1853,14 @@ theorem onePoint_countableDimensional [CountableDimensionalSpace X] :
           left_inv := fun x ↦ Subtype.ext (OnePoint.coe_injective (hpre _).choose_spec.2)
           right_inv := fun z ↦ Subtype.ext (hpre z).choose_spec.2
           continuous_toFun :=
-            (OnePoint.continuous_coe.comp continuous_subtype_val).subtype_mk _
+            (OnePoint.continuous_coe.comp continuous_subtypeVal).subtype_mk _
           continuous_invFun := by
             rw [continuous_induced_rng]
             have hcomp : ((↑) : X → OnePoint X) ∘ (fun z : B (k + 1) ↦ (hpre z).choose) =
                 Subtype.val := by
               funext z; exact (hpre z).choose_spec.2
             exact OnePoint.isOpenEmbedding_coe.isEmbedding.continuous_iff.2
-              (hcomp.symm ▸ continuous_subtype_val) }
+              (hcomp.symm ▸ continuous_subtypeVal) }
       exact (Homeomorph.zeroDimensionalSpace_iff e).1 inferInstance
 
 /-- The one-point compactification of a countable discrete space embeds into `ℝ`. -/
@@ -1986,7 +1986,7 @@ theorem uniformCone_contractible : ContractibleSpace (TopologyByExample.UniformC
       obtain ⟨ε, hε, hstrip⟩ := UniformCone.exists_strip_subset (hUo.mem_nhds hapex)
       have hch : Continuous (fun p : unitInterval × TopologyByExample.UniformCone X ↦
           (1 - p.1.val) * UniformCone.height p.2) :=
-        (continuous_const.sub (continuous_subtype_val.comp continuous_fst)).mul
+        (continuous_const.sub (continuous_subtypeVal.comp continuous_fst)).mul
           (UniformCone.continuous_height.comp continuous_snd)
       have h0 : (1 - t.val) * UniformCone.height z < ε := by
         rw [← hheight (t, z), hval', UniformCone.height_apex]
@@ -2018,8 +2018,8 @@ theorem uniformCone_contractible : ContractibleSpace (TopologyByExample.UniformC
         obtain ⟨W₂', hW₂'o, hW₂'eq⟩ := isOpen_induced_iff.1 hW₂o
         have hscale_cont : Continuous (fun p : unitInterval × ConeHeight ↦
             (1 - p.1.val) * p.2.val) :=
-          (continuous_const.sub (continuous_subtype_val.comp continuous_fst)).mul
-            (continuous_subtype_val.comp continuous_snd)
+          (continuous_const.sub (continuous_subtypeVal.comp continuous_fst)).mul
+            (continuous_subtypeVal.comp continuous_snd)
         have hpreW₂' : (t, q.2) ∈ (fun p : unitInterval × ConeHeight ↦
             (1 - p.1.val) * p.2.val) ⁻¹' W₂' := by
           have hr₂mem : r.2 ∈ Subtype.val ⁻¹' W₂' := hW₂'eq.symm ▸ hr₂W₂
@@ -2028,7 +2028,7 @@ theorem uniformCone_contractible : ContractibleSpace (TopologyByExample.UniformC
           isOpen_prod_iff.1 (hW₂'o.preimage hscale_cont) t q.2 hpreW₂'
         let M₁ : Set unitInterval := N₁ ∩ {s : unitInterval | s.val < 1}
         have hM₁o : IsOpen M₁ :=
-          hN₁o.inter (isOpen_lt continuous_subtype_val continuous_const)
+          hN₁o.inter (isOpen_lt continuous_subtypeVal continuous_const)
         have hM₂o : IsOpen (UniformCone.of '' (W₁ ×ˢ N₂)) :=
           UniformCone.isOpen_image_of (hW₁o.prod hN₂o)
         have hq₁W₁' : q.1 ∈ W₁ := by simpa [hreq] using hq₁W₁

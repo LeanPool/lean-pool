@@ -66,15 +66,15 @@ theorem strip_cvr (j : ZMod p) : Cvr (fun x : S (h j) => Θ (P j x)) (⋃ i, K i
       obtain ⟨i, -, hi⟩ := M.petal hj
       rw [(l2 w).2] at hi; exact hw (mem_iUnion.2 ⟨i, hi⟩)⟩
   let e : ↥(U \ ⋃ i, C i) ≃ₜ ↥(⋃ i, K i)ᶜ :=
-    { toFun := fun u => ⟨Θ u, h1 u u.2⟩
-      invFun := fun w => ⟨Λ w, h2 w w.2⟩
-      left_inv := fun u => Subtype.ext (l3 u u.2.1)
+    { toFun := fun u => ⟨Θ u, h1 u u.property⟩
+      invFun := fun w => ⟨Λ w, h2 w w.property⟩
+      left_inv := fun u => Subtype.ext (l3 u u.property.1)
       right_inv := fun w => Subtype.ext (l2 w).2
       continuous_toFun :=
         (continuousOn_iff_continuous_domRestrict.1 (M.cont.mono sdiff_subset)).subtype_mk _
-      continuous_invFun := (l1.comp continuous_subtype_val).subtype_mk _ }
+      continuous_invFun := (l1.comp continuous_subtypeVal).subtype_mk _ }
   obtain ⟨hm, hc⟩ := (hA j).cover
-  refine ⟨⟨fun x => h1 _ (hm x.2), ?_⟩, fun w hw => ?_⟩
+  refine ⟨⟨fun x => h1 _ (hm x.property), ?_⟩, fun w hw => ?_⟩
   · exact hc.homeomorph_comp e
   · obtain ⟨z, hz, e'⟩ :=
       cov_surj M.holes.isOpen (M.holes.preconn (extRiemann rm)) (hA j).pos
@@ -111,7 +111,7 @@ theorem strip_inj (N : NestP c r p q K a θ) (hs : ∀ j, fl (s j) = j) (j : ZMo
   exact
     congrArg Subtype.val
       (N.word_inj (E := S (h j)) (strip_cvr M hA j) hs (W := fun x => W x)
-        (hW.comp continuous_subtype_val.continuousOn fun x _ => x.2) (z := ⟨z, hz⟩) (z' :=
+        (hW.comp continuous_subtypeVal.continuousOn fun x _ => x.property) (z := ⟨z, hz⟩) (z' :=
         ⟨z', hz'⟩) e e')
 end
 
@@ -208,7 +208,7 @@ lemma int_const {X : Type*} [TopologicalSpace X] {f : X → ℂ} {t : Set X}
     (IsLocallyConstant.iff_eventually_eq _).2 fun x =>
       Ga.int_loc (f := fun x : t => f x)
         (continuousOn_iff_continuous_domRestrict.1 hf).continuousAt
-        (Eventually.of_forall fun y => hi y y.2)
+        (Eventually.of_forall fun y => hi y y.property)
   exact
     h1.apply_eq_of_isPreconnected isPreconnected_univ (mem_univ (⟨y, hy⟩ : t))
       (mem_univ (⟨x, hx⟩ : t))
@@ -272,17 +272,17 @@ lemma circle_lift (j : ZMod p) :
   obtain ⟨h₀, P₀, Sy⟩ := exists_sys M hA
   have hst : ∀ t, (F t : ℂ) ∈ S (h j / 2) := fun t =>
     stay Sy (e := some j) (α := fun t => (F t : ℂ)) isPreconnected_univ
-      (continuous_subtype_val.comp f1).continuousOn (fun t _ => (F t).2)
+      (continuous_subtypeVal.comp f1).continuousOn (fun t _ => (F t).property)
       (fun t _ => by
         obtain ⟨z, z3, z4⟩ := hz t
         exact
           ⟨some j, z, hq z3,
-            M.inj (hU z (hq' (hq z3))) (hU _ (F t).2) (z4.trans (f3 t).symm)⟩)
+            M.inj (hU z (hq' (hq z3))) (hU _ (F t).property) (z4.trans (f3 t).symm)⟩)
       (mem_univ 0) (by rw [f2]; exact hq z1) t (mem_univ t)
   have hw01 : w 1 = w 0 := by rw [hw, hw, exp_add, exp_add]; simp
   obtain ⟨m, hm⟩ :=
     (hA j).collar.inj _ (hst 0) _ (hst 1)
-      (M.inj (hU _ (F 0).2) (hU _ (F 1).2)
+      (M.inj (hU _ (F 0).property) (hU _ (F 1).property)
         ((f3 0).trans (by rw [← hw01]; exact (f3 1).symm)))
   exact ⟨φ, Θe, ρ / 2, F, X, by linarith, f1, fun t => by rw [← hw]; exact f3 t, m, hm⟩
 
@@ -306,11 +306,11 @@ theorem coll_wind (j : ZMod p) {ℓ : ℂ → ℂ} (l1 : ContinuousOn ℓ (S (h 
   have hw01 : w 1 = w 0 := by rw [hw, hw, exp_add, exp_add]; simp
   obtain ⟨L, L1, L2⟩ := X.exists_log (cusp_flw N.toNestP j)
   have hexp : ∀ t : ℝ, exp (ℓ (F t)) = exp (L (w t) + ((ρ : ℝ) + t * (2 * π * I))) :=
-    fun t => by rw [l2 _ (F t).2, exp_add, f3 t, ← hw]; exact (L2 _ (hw1 t)).symm
+    fun t => by rw [l2 _ (F t).property, exp_add, f3 t, ← hw]; exact (L2 _ (hw1 t)).symm
   have key :=
     int_const (f := fun t : ℝ => ℓ (F t) - (L (w t) + ((ρ : ℝ) + t * (2 * π * I))))
       isPreconnected_univ
-      ((l1.comp_continuous (continuous_subtype_val.comp f1) fun t => (F t).2).sub
+      ((l1.comp_continuous (continuous_subtypeVal.comp f1) fun t => (F t).property).sub
           ((L1.comp_continuous hwc hw1).add
             (continuous_const.add
               (Complex.continuous_ofReal.mul continuous_const)))).continuousOn
@@ -332,7 +332,7 @@ theorem coll_wind (j : ZMod p) {ℓ : ℂ → ℂ} (l1 : ContinuousOn ℓ (S (h 
       linear_combination -h1
   have h1 : ((m * n : ℤ) : ℂ) = 1 :=
     by
-    have h2 := hit m _ (F 0).2
+    have h2 := hit m _ (F 0).property
     rw [← hm] at h2
     simp only [hw01, h2] at key
     have h3 : ((m * n : ℤ) : ℂ) * (2 * π * I) = 1 * (2 * π * I) := by

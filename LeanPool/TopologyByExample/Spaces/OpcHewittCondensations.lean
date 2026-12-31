@@ -115,7 +115,7 @@ private theorem locallyArcConnectedSpace_of_onePoint {X : Type*} [TopologicalSpa
     have hq_cont : Continuous qfun := by
       rw [continuous_induced_rng]
       exact OnePoint.isOpenEmbedding_coe.isInducing.continuous_iff.mpr
-        (by simpa [Function.comp_def, hq_coe] using continuous_subtype_val.comp p.continuous)
+        (by simpa [Function.comp_def, hq_coe] using continuous_subtypeVal.comp p.continuous)
     refine ⟨{
       toFun := qfun
       continuous_toFun := hq_cont
@@ -186,7 +186,7 @@ private theorem rayNiemytzki_injective : Function.Injective rayNiemytzki := by
 
 private theorem continuous_rayNiemytzki : Continuous rayNiemytzki :=
   Niemytzki.isOpenEmbedding_ofUpper.continuous.comp
-    (Continuous.subtype_mk (continuous_subtype_val.prodMk continuous_const) _)
+    (Continuous.subtype_mk (continuous_subtypeVal.prodMk continuous_const) _)
 
 private theorem isClosedEmbedding_rayNiemytzki : IsClosedEmbedding rayNiemytzki := by
   refine IsClosedEmbedding.of_continuous_injective_isClosedMap continuous_rayNiemytzki
@@ -344,14 +344,14 @@ private def rayTailPath {B : Type} [TopologicalSpace B]
     intro t
     by_cases ht : (t : ℝ) < 1
     · have hopen : IsOpen {s : unitInterval | (s : ℝ) < 1} :=
-        isOpen_lt continuous_subtype_val continuous_const
+        isOpen_lt continuous_subtypeVal continuous_const
       let g : {s : unitInterval // (s : ℝ) < 1} → Ici (0 : ℝ) := fun s ↦
         ⟨r₀.val + (s.val : ℝ) / (1 - (s.val : ℝ)),
           add_nonneg r₀.property (div_nonneg s.val.property.1 (sub_nonneg.mpr s.val.property.2))⟩
       have hg_cont : Continuous g := by
         refine Continuous.subtype_mk ?_ _
-        refine continuous_const.add ((continuous_subtype_val.comp continuous_subtype_val).div
-          (continuous_const.sub (continuous_subtype_val.comp continuous_subtype_val))
+        refine continuous_const.add ((continuous_subtypeVal.comp continuous_subtypeVal).div
+          (continuous_const.sub (continuous_subtypeVal.comp continuous_subtypeVal))
           fun s ↦ sub_ne_zero.mpr (ne_of_gt s.property))
       have hcont_on : ContinuousOn
           (fun s : unitInterval ↦ (corkRay attach i M
@@ -380,11 +380,11 @@ private def rayTailPath {B : Type} [TopologicalSpace B]
       have hpre_comp : IsCompact (corkRay attach i M ⁻¹'
           (((↑) : Condensed B attach → OnePoint (Condensed B attach)) ⁻¹' W)ᶜ) :=
         (isClosedEmbedding_corkRay i M).isProperMap.isCompact_preimage hKcomp
-      obtain ⟨Bmax, hBmax⟩ := (hpre_comp.image continuous_subtype_val).bddAbove
+      obtain ⟨Bmax, hBmax⟩ := (hpre_comp.image continuous_subtypeVal).bddAbove
       let M_b : ℝ := 2 * max Bmax 0 + 4
       have hMb_pos : 0 < M_b := by linarith [le_max_right Bmax 0]
       let U_t : Set unitInterval := {s : unitInterval | 1 - 1 / M_b < (s : ℝ)}
-      have hUt_open : IsOpen U_t := isOpen_lt continuous_const continuous_subtype_val
+      have hUt_open : IsOpen U_t := isOpen_lt continuous_const continuous_subtypeVal
       have ht_mem : t ∈ U_t := by
         change 1 - 1 / M_b < (t : ℝ)
         rw [ht1]; linarith [one_div_pos.mpr hMb_pos]
@@ -598,7 +598,7 @@ private theorem exists_arc_to_infty_in_cork {B : Type} [TopologicalSpace B]
   let R : Set S := range (corkRaySpace M)
   have hR_closed : IsClosed R := (isClosedEmbedding_corkRaySpace M).isClosed_range
   let E : Set unitInterval := (fun t ↦ (α t : S)) ⁻¹' R
-  have hE_closed : IsClosed E := hR_closed.preimage (continuous_subtype_val.comp α.continuous)
+  have hE_closed : IsClosed E := hR_closed.preimage (continuous_subtypeVal.comp α.continuous)
   have h1E : (1 : unitInterval) ∈ E := by
     change (α 1 : S) ∈ R; rw [α.target]; exact ⟨⟨0, le_rfl⟩, rfl⟩
   have h0_notE : (0 : unitInterval) ∉ E := by
@@ -623,8 +623,8 @@ private theorem exists_arc_to_infty_in_cork {B : Type} [TopologicalSpace B]
         OnePoint (Condensed B attach))
       continuous_toFun :=
         OnePoint.continuous_coe.comp ((continuous_copy (attach := attach) i).comp
-          (continuous_subtype_val.comp (α.continuous.comp
-            (Continuous.subtype_mk (continuous_subtype_val.mul continuous_const) _))))
+          (continuous_subtypeVal.comp (α.continuous.comp
+            (Continuous.subtype_mk (continuous_subtypeVal.mul continuous_const) _))))
       source' := by
         have h0 : (⟨(0 : ℝ) * (t₀ : ℝ), h_scale_mem 0⟩ : unitInterval) = 0 :=
           Subtype.ext (by simp)
@@ -1443,11 +1443,11 @@ private theorem exists_hit_pos_of_origin_to_gt (b : Bool)
   let L : Set TelophaseBase := {y | (proj y : ℝ) < s.val ∧ y ≠ .origin (!b)}
   let R : Set TelophaseBase := {y | s.val < (proj y : ℝ) ∧ (proj y : ℝ) < 1 / 2}
   have hL_open : IsOpen L :=
-    (isOpen_lt (continuous_subtype_val.comp TelophaseBase.continuous_proj) continuous_const).inter
+    (isOpen_lt (continuous_subtypeVal.comp TelophaseBase.continuous_proj) continuous_const).inter
       isOpen_compl_singleton
   have hR_open : IsOpen R :=
-    (isOpen_lt continuous_const (continuous_subtype_val.comp TelophaseBase.continuous_proj)).inter
-      (isOpen_lt (continuous_subtype_val.comp TelophaseBase.continuous_proj) continuous_const)
+    (isOpen_lt continuous_const (continuous_subtypeVal.comp TelophaseBase.continuous_proj)).inter
+      (isOpen_lt (continuous_subtypeVal.comp TelophaseBase.continuous_proj) continuous_const)
   have hs_ne_anchor : TelophaseBase.pos s ≠ anchorBase := fun hEq ↦ by
     have : s.val = 1 := congrArg Subtype.val (TelophaseBase.pos.inj hEq)
     linarith
@@ -1545,10 +1545,10 @@ theorem not_arcConnectedSpace : ¬ArcConnectedSpace OpcHewittTelophase := by
   let U_f : Set TelophaseBase := {y | (proj y : ℝ) < 1 / 2 ∧ y ≠ .origin true}
   let U_t : Set TelophaseBase := {y | (proj y : ℝ) < 1 / 2 ∧ y ≠ .origin false}
   have hUf_open : IsOpen U_f :=
-    (isOpen_lt (continuous_subtype_val.comp TelophaseBase.continuous_proj) continuous_const).inter
+    (isOpen_lt (continuous_subtypeVal.comp TelophaseBase.continuous_proj) continuous_const).inter
       isOpen_compl_singleton
   have hUt_open : IsOpen U_t :=
-    (isOpen_lt (continuous_subtype_val.comp TelophaseBase.continuous_proj) continuous_const).inter
+    (isOpen_lt (continuous_subtypeVal.comp TelophaseBase.continuous_proj) continuous_const).inter
       isOpen_compl_singleton
   let coeMap : HewittTelophase → OpcHewittTelophase := (↑)
   let W_f : Set OpcHewittTelophase := coeMap '' starTailGrow U_f

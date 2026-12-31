@@ -29,7 +29,7 @@ future-path argument used in the conditioning step of [BI-4.2]. -/
 def continuousIncrementPath
     (B : Iic T → Ω → EuclideanSpace ℝ (Fin 1))
     (hc : ∀ ω, Continuous (fun u => B u ω)) (ω : Ω) : C(Iic T, ℝ) :=
-  ⟨fun u => B u ω 0 - B ⟨0, T.2⟩ ω 0,
+  ⟨fun u => B u ω 0 - B ⟨0, T.val_nonneg⟩ ω 0,
     ((by fun_prop : Continuous fun z : EuclideanSpace ℝ (Fin 1) => z 0).comp (hc ω)).sub
       continuous_const⟩
 
@@ -48,8 +48,8 @@ theorem continuousIncrementPath_measurable_indep
     have hcoord (v : Iic T) : Measurable (fun ω => B v ω 0) :=
       (by fun_prop : Measurable fun z : EuclideanSpace ℝ (Fin 1) => z 0).comp
         ((hB.adapted v).mono (ℱ.le _) le_rfl)
-    exact (hcoord u).sub (hcoord ⟨0, T.2⟩)
-  let G := brownianVectorFutureIncrements B (⟨0, T.2⟩ : Iic T)
+    exact (hcoord u).sub (hcoord ⟨0, T.val_nonneg⟩)
+  let G := brownianVectorFutureIncrements B (⟨0, T.val_nonneg⟩ : Iic T)
   let Mf := MeasurableSpace.comap G
     (inferInstance : MeasurableSpace (Icc (0 : ℝ≥0) T → EuclideanSpace ℝ (Fin 1)))
   have hG : Measurable[Mf] G := Measurable.of_comap_le le_rfl
@@ -57,17 +57,17 @@ theorem continuousIncrementPath_measurable_indep
     apply ContinuousMap.measurable_iff_eval.mpr
     intro u
     have he : Measurable (fun f : Icc (0 : ℝ≥0) T → EuclideanSpace ℝ (Fin 1) =>
-        f ⟨u.1, ⟨u.1.2, u.2⟩⟩ 0) :=
+        f ⟨u.val, ⟨u.val.val_nonneg, u.property⟩⟩ 0) :=
       (by fun_prop : Measurable fun z : EuclideanSpace ℝ (Fin 1) => z 0).comp (measurable_pi_apply
         _)
     have hfun : (fun ω => (continuousIncrementPath B hc ω) u) =
-        (fun ω => G ω ⟨u.1, ⟨u.1.2, u.2⟩⟩ 0) := by
+        (fun ω => G ω ⟨u.val, ⟨u.val.val_nonneg, u.property⟩⟩ 0) := by
       funext ω
-      change B u ω 0 - B ⟨0, T.2⟩ ω 0 = (B u ω - B ⟨0, T.2⟩ ω) 0
+      change B u ω 0 - B ⟨0, T.val_nonneg⟩ ω 0 = (B u ω - B ⟨0, T.val_nonneg⟩ ω) 0
       rw [PiLp.sub_apply]
     rw [hfun]
     exact he.comp hG
-  exact ⟨hmΩ, indep_of_indep_of_le_left (hB.indep_future_provider ⟨0, T.2⟩) hm.comap_le⟩
+  exact ⟨hmΩ, indep_of_indep_of_le_left (hB.indep_future_provider ⟨0, T.val_nonneg⟩) hm.comap_le⟩
 
 /-- The short-block estimate is uniform even with an initial position
 and a nonnegative weight measurable in the initial past. This is the
@@ -99,7 +99,7 @@ theorem brownian_weighted_short_block
   have hzero : ∀ᵐ ω ∂P, ∀ u : Iic T, Z ω u = B u ω 0 := by
     filter_upwards [hB.zero] with ω hω
     intro u
-    change B u ω 0 - B ⟨0, T.2⟩ ω 0 = B u ω 0
+    change B u ω 0 - B ⟨0, T.val_nonneg⟩ ω 0 = B u ω 0
     rw [hω, PiLp.zero_apply, sub_zero]
   -- First freeze both past arguments, then integrate the independent continuous path.
   have hcond := OccupationExponentialAux.lintegral_freeze_independent (ℱ.le 0)

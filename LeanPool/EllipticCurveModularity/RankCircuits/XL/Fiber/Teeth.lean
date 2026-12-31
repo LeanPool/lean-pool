@@ -92,12 +92,12 @@ lemma peg_deck {a} (d : a ∈ deck (plinth q)) (T) :
   A.peg_act (Deck.ig_wind d).symm (Deck.level d) T
 
 lemma peg_spin (g : Reel q) (T) :
-    helm g • A.peg T = A.peg (act g.1 T) := by
+    helm g • A.peg T = A.peg (act g.val T) := by
   rw [A.peg_deck (helm_mem g),wind_helm,KA.single_self]
 
 lemma peg_diff_w (g : Reel q) (S T) :
     (whirl g).w (A.peg S - A.peg T) =
-      v q (dew q A.n (act g.1⁻¹ (S - T))) := by
+      v q (dew q A.n (act g.val⁻¹ (S - T))) := by
   have e := FiberAPI.tooth_gauss (pedestal q) (reduces q)
     (tame_plinth q) A.n S T (a := helm g⁻¹)
     ((Deck.ig_wind (helm_mem g⁻¹)).symm)
@@ -107,23 +107,23 @@ lemma peg_diff_w (g : Reel q) (S T) :
 
 lemma peg_w (g : Reel q) (T) :
     (whirl g).w (A.peg T) =
-      v q (dew q A.n (act g.1⁻¹ T)) := by
+      v q (dew q A.n (act g.val⁻¹ T)) := by
   simpa only [peg_zero,sub_zero] using A.peg_diff_w g T 0
 
 lemma peg_small (g : Reel q) (T) :
-    (whirl g).w (A.peg T) < 1 ↔ T ∈ line A.n g.1 := by
+    (whirl g).w (A.peg T) < 1 ↔ T ∈ line A.n g.val := by
   rw [peg_w,dew_eq,mem_line]
   split
   next h => exact iff_of_true (cycl_small (char_root _)) h
   next h => simp [h]
 
-lemma peg_one {g : Reel q} {T} (n : T ∉ line A.n g.1) :
+lemma peg_one {g : Reel q} {T} (n : T ∉ line A.n g.val) :
     (whirl g).w (A.peg T) = 1 := by
   rw [peg_w,dew_eq,ite_eq_right (mem_line.not.mp n),map_one]
 
 lemma peg_le (g : Reel q) (T) : (whirl g).w (A.peg T) ≤ 1 := by
   classical
-  exact if h : T ∈ line A.n g.1 then ((A.peg_small g T).mpr h).le else (A.peg_one h).le
+  exact if h : T ∈ line A.n g.val then ((A.peg_small g T).mpr h).le else (A.peg_one h).le
 lemma peg_null (T) :
     A.peg T = 0 ↔ dew q A.n T = 0 := by
   rw [← (whirl (1 : Reel q)).w.eq_zero,peg_w,(v q).eq_zero]
@@ -185,7 +185,7 @@ lemma Clear.peg_sub (c : x.Clear) (S T) :
     (by intros; rw [peg_diff_w,peg_w])
 
 lemma Clear.vanish (c : x.Clear) (T) :
-    A.peg T ∈ x.m ↔ ∃ g : Reel q, x.On (whirl g) ∧ T ∈ line A.n g.1 := by
+    A.peg T ∈ x.m ↔ ∃ g : Reel q, x.On (whirl g) ∧ T ∈ line A.n g.val := by
   refine ⟨fun m => ?_,fun ⟨g,i,h⟩ =>
     x.small_mem i (c.peg T) ((A.peg_small g T).mpr h)⟩
   obtain ⟨_,hw,h⟩ := x.small m
@@ -199,7 +199,7 @@ lemma Clear.vanish (c : x.Clear) (T) :
   exact ⟨g,(on_like l).mp i,(A.peg_small ..).mp (by rwa [← l (A.peg_mem T)])⟩
 
 lemma Clear.on_line (c : x.Clear) {g : Reel q} (i : x.On (whirl g))
-    {T} (h : T ∈ line A.n g.1) : A.peg T ∈ x.m :=
+    {T} (h : T ∈ line A.n g.val) : A.peg T ∈ x.m :=
   (c.vanish T).mpr ⟨g,i,h⟩
 
 /-- At positive depth: our supersingular points. We require positive
@@ -227,11 +227,11 @@ lemma Clear.slim (c : x.Clear) (p : A.n ≠ 0) (k : ¬ x.Knot) (i : x.On (mast q
     exact ⟨_,h,fun _ t => c.on_line j t⟩
 
 lemma Slim.on {g : Reel q} (h : x.Slim) (i : x.On (whirl g)) :
-    line A.n g.1 = line A.n 1 :=
+    line A.n g.val = line A.n 1 :=
   line_eq_iff.mpr (h.straight _ (h.clear.on_line i col_in_line))
 
 lemma Knot.seen (k : x.Knot) (g : Kq q) :
-    ∃ h : Reel q, x.On (whirl h) ∧ line A.n h.1 = line A.n g :=
+    ∃ h : Reel q, x.On (whirl h) ∧ line A.n h.val = line A.n g :=
   let ⟨_,i,e⟩ := (k.clear.vanish _).mp (k.all (act g e₁))
   ⟨_,i,(line_eq_iff.mpr e).symm⟩
 

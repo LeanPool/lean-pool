@@ -286,7 +286,7 @@ theorem exists_lintegral_modes_le (hd : 3 ≤ d) {η : ℝ} (hη0 : 0 ≤ η) (h
   have heq : ∀ s, majorCut L s * cellModes L p q ξ ζ s =
       ∑' gh : {gh : (Fin d → ℤ) × (Fin d → ℤ) // gh ≠ 0}, NTSP.ntIntegral 2
         (fun x y => majorCut L s * cellAmp p q x y) p q
-        (L • NTSP.intVec gh.1.1 + ξ) (L • NTSP.intVec gh.1.2 + ζ) s := by
+        (L • NTSP.intVec gh.val.1 + ξ) (L • NTSP.intVec gh.val.2 + ζ) s := by
     intro s
     set f : (Fin d → ℤ) × (Fin d → ℤ) → ℂ := fun gh => NTSP.ntIntegral 2
       (fun x y => majorCut L s * cellAmp p q x y) p q

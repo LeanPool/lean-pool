@@ -729,39 +729,30 @@ private theorem caccioppoli_localized_energy_identity
 
 /-- A compactly supported cutoff turns the differential inequality into a weighted
 spatial energy estimate (`lem:caccioppoli`). -/
-theorem caccioppoliWeightedEnergyBound
-    {Ω : Set Vec3} {I : Set ℝ} (hΩ : IsOpen Ω) (hI : IsOpen I)
-    (r c₁ Csp Ctime : ℝ)
-    (hr : 0 < r) (hc₁ : 0 ≤ c₁) (hCsp : 0 ≤ Csp)
+theorem caccioppoliWeightedEnergyBound {Ω : Set Vec3} {I : Set ℝ} (hΩ : IsOpen Ω) (hI : IsOpen I)
+    (r c₁ Csp Ctime : ℝ) (hr : 0 < r) (hc₁ : 0 ≤ c₁) (hCsp : 0 ≤ Csp)
     {w : ParabolicPoint → Vec3} {Dw : ParabolicPoint → Fin 3 → Vec3}
     {D2w : ParabolicPoint → Fin 3 → Fin 3 → Vec3} {Dtw : ParabolicPoint → Vec3}
     (hderiv : HasSpaceTimeWeakDerivs Ω I w Dw D2w Dtw)
-    (hL2 : (∫⁻ z in spaceTimeSet Ω I,
-      ‖w z‖ₑ ^ (2 : ℝ) + ‖Dw z‖ₑ ^ (2 : ℝ) +
+    (hL2 : (∫⁻ z in spaceTimeSet Ω I, ‖w z‖ₑ ^ (2 : ℝ) + ‖Dw z‖ₑ ^ (2 : ℝ) +
         ‖D2w z‖ₑ ^ (2 : ℝ) + ‖Dtw z‖ₑ ^ (2 : ℝ)) < ⊤)
     (hineq : ∀ᵐ z ∂(volume.restrict (spaceTimeSet Ω I)),
-      vec3EuclideanNorm (fun i => Dtw z i + ∑ j, D2w z i j j) ≤
-        c₁ * (vec3EuclideanNorm (w z) +
+      vec3EuclideanNorm (fun i => Dtw z i + ∑ j, D2w z i j j) ≤ c₁ * (vec3EuclideanNorm (w z) +
           Real.sqrt (spatialGradientSq w Dw z)))
     {φ : Vec3 × ℝ → ℝ} (hφ : ContDiff ℝ (⊤ : ℕ∞) φ)
     (hφc : HasCompactSupport φ) {δ₀ : ℝ} (hδ₀ : 0 < δ₀)
-    (hbuffer : ∀ q ∈ tsupport φ,
-      Metric.closedBall q (4 * δ₀) ⊆ Ω ×ˢ I)
+    (hbuffer : ∀ q ∈ tsupport φ, Metric.closedBall q (4 * δ₀) ⊆ Ω ×ˢ I)
     (hφrange : ∀ q, 0 ≤ φ q ∧ φ q ≤ 1)
-    (hspatial : ∀ q, ∑ j : Fin 3,
-      ((fderiv ℝ φ q) (basisVec j, 0)) ^ 2 ≤ Csp / r ^ 2 * φ q)
+    (hspatial : ∀ q, ∑ j : Fin 3, ((fderiv ℝ φ q) (basisVec j, 0)) ^ 2 ≤ Csp / r ^ 2 * φ q)
     (htime : ∀ q, -Ctime / r ^ 2 ≤ (fderiv ℝ φ q) (0, 1)) :
     let U : Set (Vec3 × ℝ) := Ω ×ˢ I
     let W : Vec3 × ℝ → Vec3 := fun q =>
       U.indicator (fun y => w (parabolicHomeomorph.symm y)) q
     let D : Vec3 × ℝ → Fin 3 → Fin 3 → ℝ := fun q =>
       U.indicator (fun y => Dw (parabolicHomeomorph.symm y)) q
-    (∫ q : Vec3 × ℝ, φ q *
-      (∑ i : Fin 3, ∑ j : Fin 3, (D q i j) ^ 2)
-      ∂(volume : Measure (Vec3 × ℝ))) ≤
-      2 * (c₁ + c₁ ^ 2 + (Csp + Ctime / 2) / r ^ 2) *
-        (∫ q : Vec3 × ℝ, (vec3EuclideanNorm (W q)) ^ 2
-          ∂(volume : Measure (Vec3 × ℝ))) := by
+    (∫ q : Vec3 × ℝ, φ q * (∑ i : Fin 3, ∑ j : Fin 3, (D q i j) ^ 2)
+      ∂(volume : Measure (Vec3 × ℝ))) ≤ 2 * (c₁ + c₁ ^ 2 + (Csp + Ctime / 2) / r ^ 2) *
+        (∫ q : Vec3 × ℝ, (vec3EuclideanNorm (W q)) ^ 2 ∂(volume : Measure (Vec3 × ℝ))) := by
   classical
   let U : Set (Vec3 × ℝ) := Ω ×ˢ I
   let W : Vec3 × ℝ → Vec3 := fun q =>
@@ -775,15 +766,13 @@ theorem caccioppoliWeightedEnergyBound
   let G : Vec3 × ℝ → ℝ := fun q => ∑ i : Fin 3, ∑ j : Fin 3, (D q i j) ^ 2
   let Q : Vec3 × ℝ → ℝ := fun q => ∑ i : Fin 3, (W q i) ^ 2
   let L : Vec3 × ℝ → Vec3 := fun q => fun i => T q i + ∑ j : Fin 3, H q i j j
-  have hSmeas : MeasurableSet (spaceTimeSet Ω I) :=
-    (isOpen_spaceTimeSet Ω I hΩ hI).measurableSet
+  have hSmeas : MeasurableSet (spaceTimeSet Ω I) := (isOpen_spaceTimeSet Ω I hΩ hI).measurableSet
   obtain ⟨hWdata, hDdata, hHdata, hTdata, hWnorm⟩ :=
     caccioppoli_zero_extend_memLp hΩ hI hderiv hL2
   have hWcomp (i : Fin 3) : MemLp (fun q => W q i) 2
       (volume : Measure (Vec3 × ℝ)) := memLp_pi_component hWdata i
   have hDcomp (i j : Fin 3) : MemLp (fun q => D q i j) 2
-      (volume : Measure (Vec3 × ℝ)) := memLp_pi_component
-        (memLp_pi_component hDdata i) j
+      (volume : Measure (Vec3 × ℝ)) := memLp_pi_component (memLp_pi_component hDdata i) j
   have hHcomp (i j k : Fin 3) : MemLp (fun q => H q i j k) 2
       (volume : Measure (Vec3 × ℝ)) := memLp_pi_component
         (memLp_pi_component (memLp_pi_component hHdata i) j) k
@@ -854,16 +843,13 @@ theorem caccioppoliWeightedEnergyBound
     have hweighted := hbase.bdd_mul (hdcont j).aestronglyMeasurable
       (Filter.Eventually.of_forall hboundReal)
     simpa [mul_assoc, mul_comm, mul_left_comm] using hweighted
-  have hLdecomp (q : Vec3 × ℝ) (i : Fin 3) :
-      L q i = T q i + ∑ j : Fin 3, H q i j j := by
+  have hLdecomp (q : Vec3 × ℝ) (i : Fin 3) : L q i = T q i + ∑ j : Fin 3, H q i j j := by
     rfl
-  have hineqGlobal : ∀ᵐ q ∂(volume : Measure (Vec3 × ℝ)),
-      vec3EuclideanNorm (L q) ≤
+  have hineqGlobal : ∀ᵐ q ∂(volume : Measure (Vec3 × ℝ)), vec3EuclideanNorm (L q) ≤
         c₁ * (vec3EuclideanNorm (W q) + Real.sqrt (G q)) := by
     filter_upwards [hineqProduct] with q hq
     by_cases hqU : q ∈ U
-    · simpa only [L, T, H, W, G, D, U, Set.indicator_of_mem hqU,
-        spatialGradientSq] using hq hqU
+    · simpa only [L, T, H, W, G, D, U, Set.indicator_of_mem hqU, spatialGradientSq] using hq hqU
     · have hWzero : W q = 0 := by simp [W, U, hqU]
       have hLzero : L q = 0 := by ext i; simp [L, T, H, U, hqU]
       have hGzero : G q = 0 := by simp [G, D, U, hqU]
@@ -873,8 +859,7 @@ theorem caccioppoliWeightedEnergyBound
     dsimp [G]
     positivity
   have hsourcePoint := caccioppoli_source_pointwise_bound
-    (volume : Measure (Vec3 × ℝ)) c₁ φ W T H L G
-    hφrange hGnonneg hLdecomp hineqGlobal
+    (volume : Measure (Vec3 × ℝ)) c₁ φ W T H L G hφrange hGnonneg hLdecomp hineqGlobal
   have hcrossPoint : ∀ᵐ q ∂(volume : Measure (Vec3 × ℝ)),
       -∑ i : Fin 3, ∑ j : Fin 3, hd j q * W q i * D q i j ≤
         (1 / 4 : ℝ) * φ q * G q + Csp / r ^ 2 * (vec3EuclideanNorm (W q)) ^ 2 := by
@@ -893,13 +878,11 @@ theorem caccioppoliWeightedEnergyBound
   have hnormSq (q : Vec3 × ℝ) : (vec3EuclideanNorm (W q)) ^ 2 = Q q := by
     change Real.sqrt (∑ i : Fin 3, (W q i) ^ 2) ^ 2 = _
     rw [Real.sq_sqrt (Finset.sum_nonneg fun i hi => sq_nonneg (W q i))]
-  have hdtQint : Integrable (fun q => hdt q * Q q)
-      (volume : Measure (Vec3 × ℝ)) := by
+  have hdtQint : Integrable (fun q => hdt q * Q q) (volume : Measure (Vec3 × ℝ)) := by
     have h := hQint.bdd_mul hdtcont.aestronglyMeasurable
       (Filter.Eventually.of_forall hdtboundReal)
     simpa only [mul_comm] using h
-  have htimeSumEq := caccioppoli_time_sum_identity Q hdt
-    (fun i q => W q i) (by intro q; rfl) (by
+  have htimeSumEq := caccioppoli_time_sum_identity Q hdt (fun i q => W q i) (by intro q; rfl) (by
       intro i
       simpa only [mul_comm] using htimeInt i)
   have htimeIntegralBound := caccioppoli_time_component_integral_bound
@@ -913,20 +896,15 @@ theorem caccioppoliWeightedEnergyBound
   have hgradTermInt (i j : Fin 3) : Integrable
       (fun q => φ q * (D q i j) ^ 2) (volume : Measure (Vec3 × ℝ)) := by
     have h := (hDcomp i j).integrable_sq
-    simpa only [mul_comm] using
-      h.bdd_mul hφmeas (Filter.Eventually.of_forall hφboundReal)
-  have hgradSumEq := caccioppoli_weighted_gradient_sum φ D G
-    (by intro q; rfl) hgradTermInt
+    simpa only [mul_comm] using h.bdd_mul hφmeas (Filter.Eventually.of_forall hφboundReal)
+  have hgradSumEq := caccioppoli_weighted_gradient_sum φ D G (by intro q; rfl) hgradTermInt
   have henergyIdentity := caccioppoli_localized_energy_identity
     hΩ hI hderiv hL2 hφ hφc hδ₀ hbuffer G hgradSumEq
   have ⟨hphiEnergyBound, hQintegralEq⟩ := caccioppoli_cutoff_integral_bounds
     φ W Q hφrange hφWsqInt hWsqInt hnormSq
-  let E : ℝ := ∫ q : Vec3 × ℝ, φ q * G q
-    ∂(volume : Measure (Vec3 × ℝ))
-  let N : ℝ := ∫ q : Vec3 × ℝ, (vec3EuclideanNorm (W q)) ^ 2
-    ∂(volume : Measure (Vec3 × ℝ))
-  let P : ℝ := ∫ q : Vec3 × ℝ, φ q * (vec3EuclideanNorm (W q)) ^ 2
-    ∂(volume : Measure (Vec3 × ℝ))
+  let E : ℝ := ∫ q : Vec3 × ℝ, φ q * G q ∂(volume : Measure (Vec3 × ℝ))
+  let N : ℝ := ∫ q : Vec3 × ℝ, (vec3EuclideanNorm (W q)) ^ 2 ∂(volume : Measure (Vec3 × ℝ))
+  let P : ℝ := ∫ q : Vec3 × ℝ, φ q * (vec3EuclideanNorm (W q)) ^ 2 ∂(volume : Measure (Vec3 × ℝ))
   let S : ℝ := -(∑ i : Fin 3, ∫ q : Vec3 × ℝ,
       W q i * T q i * φ q ∂(volume : Measure (Vec3 × ℝ))) -
     (∑ i : Fin 3, ∑ j : Fin 3, ∫ q : Vec3 × ℝ,

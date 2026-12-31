@@ -87,9 +87,9 @@ lemma coe_injective : Function.Injective ((↑) : OL p → QL p) := Subtype.val_
 
 @[simp] lemma norm_coe (x : OL p) : ‖(x : QL p)‖ = ‖x‖ := by rfl
 
-lemma bound (x : OL p) : ‖(x : QL p)‖ ≤ 1 := x.2
+lemma bound (x : OL p) : ‖(x : QL p)‖ ≤ 1 := x.property
 
-lemma norm_le_one (x : OL p) : ‖x‖ ≤ 1 := x.2
+lemma norm_le_one (x : OL p) : ‖x‖ ≤ 1 := x.property
 
 lemma coe_int (x : ℤ_[p]) :
     (algebraMap _ (OL p) x : QL p) = algebraMap ℤ_[p] (QL p) x := by rfl
@@ -161,7 +161,7 @@ lemma red_eq_iff {x y : OL p} : red p x = red p y ↔ ‖x - y‖ < 1 := by
   rw [← sub_eq_zero, ← map_sub, red_zero_iff]
 
 instance : CharP (kL p) p := by
-  rw [CharP.charP_iff_prime_eq_zero p.2, ← map_natCast (red p), red_zero_iff, ← OL.norm_coe,
+  rw [CharP.charP_iff_prime_eq_zero p.property, ← map_natCast (red p), red_zero_iff, ← OL.norm_coe,
       map_natCast]
   exact norm_p_lt_one p
 

@@ -133,7 +133,7 @@ private theorem shortBad_measurable {a x : ℝ} (H B : ℝ) :
       (fun _ => continuous_eval_const _) (fun _ => B) using 1
   ext f
   exact ⟨fun ⟨u,v,h₁,h₂,h₃⟩ => ⟨⟨(u,v),h₁,h₂⟩, h₃⟩,
-    fun ⟨p,h⟩ => ⟨p.val.1,p.val.2,p.2.1,p.2.2,h⟩⟩
+    fun ⟨p,h⟩ => ⟨p.val.1,p.val.2,p.property.1,p.property.2,h⟩⟩
 
 private theorem measureReal_tv_le {E : Type*} [MeasurableSpace E] (A B : Measure E)
     [IsFiniteMeasure A] [IsFiniteMeasure B] {S : Set E} (hS : MeasurableSet S)
@@ -182,7 +182,7 @@ private theorem bind_bad_le {E F : Type*} [MeasurableSpace E] [MeasurableSpace F
 private theorem conditional_mass_one {j l : ℕ} {x δ : ℝ} (hx : 0 < x) (hl : 0 < l)
     (z : legalGrids j l) : IsProbabilityMeasure (conditionalLaw x hx hl δ z) := by
   let a := adjacency δ z.val
-  let y : LegalFiber δ a := ⟨z.val, rfl, z.2⟩
+  let y : LegalFiber δ a := ⟨z.val, rfl, z.property⟩
   let := compatibleSampleLaw_isProbability x hx hl a y y
   change IsProbabilityMeasure (concatenatedLaw x hx hl a y)
   rw [← compatibleConcatenation_map x hx hl a y y]
@@ -225,7 +225,7 @@ private theorem conditional_short_cell : ∃ c d : ℝ, 0 < c ∧ 0 < d ∧
   refine ⟨c, d, hc, hd, ?_⟩
   intro j l m x δ H W R S hx hl hH hH1 hR hw hS z i r hcap hchord F
   let a := adjacency δ z.val
-  let y : LegalFiber δ a := ⟨z.val, rfl, z.2⟩
+  let y : LegalFiber δ a := ⟨z.val, rfl, z.property⟩
   let v := (vertexLabel a y (i, r)).val
   let p := vertexIndex a y (i, r)
   let T : ℝ≥0 := ⟨x / l, by positivity⟩
@@ -250,7 +250,7 @@ private theorem conditional_short_cell : ∃ c d : ℝ, 0 < c ∧ 0 < d ∧
       rwa [e.symm_apply_apply, e.symm_apply_apply]
   -- Identify the physical row with its coordinate in the conditioned component.
   rw [← hpre, ← Measure.map_apply hg hB]
-  change ((conditionalLaw x hx hl δ ⟨y.1, y.2.2⟩).map g) B ≤ _
+  change ((conditionalLaw x hx hl δ ⟨y.val, y.property.2⟩).map g) B ≤ _
   rw [conditionalLaw_cell_marginal x hx hl δ a y i r]
   let ep := componentEndpointPair a v y
   have hep : ep.2.val p - ep.1.val p = z.val i r.succ - z.val i r.castSucc := by
@@ -361,7 +361,7 @@ theorem comparison_short_tail : ∃ c d : ℝ, 0 < c ∧ 0 < d ∧
   have hmap := map_legalObservationLaw j l x μ hlegal
   have hprob : IsProbabilityMeasure (ν.map Subtype.val) := by rw [hmap]; infer_instance
   let : IsProbabilityMeasure ν := Measure.isProbabilityMeasure_of_map
-    measurable_subtype_coe.aemeasurable
+    measurable_subtypeVal.aemeasurable
   let toActual (L : LineEnsemble) (p : Fin j) := restrictedRow x p.val L
   have hactual : Measurable toActual := Measurable.of_eval fun p => measurable_restrictedRow x p.val
   have hproj : Measurable projectTop := Measurable.of_eval fun _ => measurable_pi_apply _
@@ -410,9 +410,9 @@ theorem comparison_short_tail : ∃ c d : ℝ, 0 < c ∧ 0 < d ∧
   -- Charge exceptional grids at mass one and integrate the conditional tail.
   have hbnd := bind_bad_le ν K (measurable_conditionalLaw x hx hl δ)
     (conditional_mass_one hx hl) (hE.preimage hproj)
-    (hbad.preimage measurable_subtype_coe).compl hcond
+    (hbad.preimage measurable_subtypeVal).compl hcond
   rw [show Gᶜ = Subtype.val ⁻¹' bad by simp [G],
-    ← Measure.map_apply measurable_subtype_coe hbad, hmap] at hbnd
+    ← Measure.map_apply measurable_subtypeVal hbad, hmap] at hbnd
   change B (projectTop ⁻¹' E) ≤ _ at hbnd
   have hreal := ENNReal.toReal_mono (by finiteness) hbnd
   rwa [ENNReal.toReal_add (measure_ne_top _ _) ENNReal.ofReal_ne_top,

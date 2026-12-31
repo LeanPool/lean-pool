@@ -151,7 +151,7 @@ theorem pressureSplitVelocityExtension_slice_memLp_bound
   have hnormfin : eLpNorm v 3 volume < ⊤ :=
     (ENNReal.rpow_lt_top_iff_of_pos (by norm_num : (0 : ℝ) < 3)).mp hnormpow
   have hvMem : MemLp v 3 volume := by
-    rw [memLp_iff]
+    rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num)]
     exact hnormfin
   have hrootEq : eLpNorm v 3 volume =
       (∫⁻ x : Vec3, ‖v x‖ₑ ^ (3 : ℝ)) ^ (1 / 3 : ℝ) := by

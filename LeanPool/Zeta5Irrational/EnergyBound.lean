@@ -284,7 +284,7 @@ lemma log_C_le : Real.log ((2 * Real.pi) ^ 5 * 32 * 121) ≤ 18 := by
   rw [Real.log_le_iff_le_exp (by positivity)]
   have hpi : Real.pi < 3.15 := Real.pi_lt_d2
   have he : (2.7182818283 : ℝ) < Real.exp 1 := Real.exp_one_gt_d9
-  have h18 : Real.exp 18 = Real.exp 1 ^ 18 := by rw [← Real.exp_nat_mul]; norm_num
+  have h18 : Real.exp 18 = Real.exp 1 ^ 18 := by rw [← Real.exp_natCast_mul]; norm_num
   rw [h18]
   have hpow : (2.7182818283 : ℝ) ^ 18 ≤ Real.exp 1 ^ 18 := pow_le_pow_left₀ (by norm_num) he.le 18
   have h2pi : (2 * Real.pi) ^ 5 ≤ 6.3 ^ 5 := pow_le_pow_left₀ (by positivity) (by linarith) 5

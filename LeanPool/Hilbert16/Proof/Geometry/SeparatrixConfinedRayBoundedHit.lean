@@ -31,6 +31,32 @@ namespace Hilbert16.Melnikov
 open Hilbert16Target (Plane)
 open ConnectionData
 
+private theorem selected_branch_orbit {I : Type*} [Fintype I]
+    (D : ConnectionData I) (T : ℝ) (C : GapChoices D T)
+    (etaU etaS : (I → ℝ) → ℝ → Plane)
+    (B : SeparatrixBranchFamily D T C etaU etaS) (stable : Bool)
+    (q : I → ℝ) (hq : q ∈ C.parameters) :
+    let actual : ℝ → Plane := fun t ↦ if stable then etaS q t else etaU q (-t)
+    IsIntegralCurveOn actual
+      (fun _ x ↦ (if stable then (1 : ℝ) else -1) • D.dividedField T q x) (Ici 0) ∧
+    MapsTo actual (Ici 0) D.domain ∧
+    actual 0 = C.crossSection.parametrization
+      (if stable then C.stableCoordinate q else C.unstableCoordinate q) := by
+  intro actual
+  refine ⟨?_, ?_, ?_⟩
+  · cases stable
+    · simpa [actual, IsIntegralCurveOn, Set.Ici, Set.Iic, Function.comp_def, Pi.neg_apply]
+        using (B.unstable_orbit q hq).1.comp_mul (-1)
+    · simpa [actual] using (B.stable_orbit q hq).1
+  · intro t ht
+    change 0 ≤ t at ht
+    cases stable
+    · exact (B.unstable_orbit q hq).2.2.1 (-t) (by linarith)
+    · exact (B.stable_orbit q hq).2.2.1 t ht
+  · cases stable
+    · simpa [actual] using (B.unstable_orbit q hq).2.1
+    · exact (B.stable_orbit q hq).2.1
+
 /-- A smooth confined seed with the prescribed reference ray lies on the selected
 actual branch at a time in the fixed compact interval [R/2,2R]. No time selector
 or continuity of a selector is asserted here.
@@ -260,22 +286,8 @@ theorem separatrixConfinedRayBoundedHit {I : Type*} [Fintype I]
   have hzselected : z 0 = C.crossSection.parametrization (c q) := by
     simpa only [ht0] using he
   let actual : ℝ → Plane := fun t ↦ if stable then etaS q t else etaU q (-t)
-  have hactual : IsIntegralCurveOn actual
-      (fun _ x ↦ (if stable then (1 : ℝ) else -1) • D.dividedField T q x) (Ici 0) := by
-    cases stable
-    · simpa [actual, IsIntegralCurveOn, Set.Ici, Set.Iic, Function.comp_def, Pi.neg_apply]
-        using (B.unstable_orbit q hqC).1.comp_mul (-1)
-    · simpa [actual] using (B.stable_orbit q hqC).1
-  have hactualD : MapsTo actual (Ici 0) D.domain := by
-    intro t ht
-    change 0 ≤ t at ht
-    cases stable
-    · exact (B.unstable_orbit q hqC).2.2.1 (-t) (by linarith)
-    · exact (B.stable_orbit q hqC).2.2.1 t ht
-  have hactual0 : actual 0 = C.crossSection.parametrization (c q) := by
-    cases stable
-    · simpa [actual, c] using (B.unstable_orbit q hqC).2.1
-    · exact (B.stable_orbit q hqC).2.1
+  obtain ⟨hactual, hactualD, hactual0⟩ :=
+    selected_branch_orbit D T C etaU etaS B stable q hqC
   have hfield : ContDiffOn ℝ 1
       (fun x ↦ (if stable then (1 : ℝ) else -1) • D.dividedField T q x) D.domain :=
     (((D.dividedField_joint_smooth T C.time_nonneg univ).comp

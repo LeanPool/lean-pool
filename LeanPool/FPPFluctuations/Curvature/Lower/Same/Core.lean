@@ -162,21 +162,18 @@ private theorem same_radius_times_error_tendsto (B : ℝ) (hB : 0 ≤ B) :
 
 
 /-- Uniform probability control of the two bad events in the proof of p:same. -/
-theorem same_bad_events_of_inputs
-    (h_measure_stripTime_gt_passageTime_add_le_of_useful :
-      ∀ (F : Measure ℝ≥0)
-          [IsProbabilityMeasure F] (_hU : UsefulLaw F) (P : Measure (Config 1))
+theorem same_bad_events_of_inputs (h_measure_stripTime_gt_passageTime_add_le_of_useful :
+      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F) (P : Measure (Config 1))
           [IsProbabilityMeasure P] (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P
             μ)
           (κ : ℝ) (_hκ : 0 < κ),
           ∃ C : ℝ, 0 < C ∧ ∀ q : ℝ, ∃ Cq : ℝ, 0 < Cq ∧ ∀ n : ℕ, 2 ≤ n → ∀ a i z : ℤ,
-            |deriv (slopeCost μ) (((z : ℝ) - i) / n)| ≤ μ.1 (pt2 0 1) - κ →
+            |deriv (slopeCost μ) (((z : ℝ) - i) / n)| ≤ μ.val (pt2 0 1) - κ →
               P {ω | (passageTime ω (vtx a i) (vtx (a + n) z) : ℝ≥0∞) +
                     ENNReal.ofReal (C * Real.log n ^ C) <
                   stripTime a (a + n) ω (vtx a i) (vtx (a + n) z)} ≤
                 ENNReal.ofReal (Cq * (n : ℝ) ^ (-q)))
-    (h_secondDiff_le_rpow_and_isC1HolderOnCircle :
-      ∀ (F : Measure ℝ≥0)
+    (h_secondDiff_le_rpow_and_isC1HolderOnCircle : ∀ (F : Measure ℝ≥0)
           [IsProbabilityMeasure F] (_hF : UsefulLaw F) (P : Measure (Config 1))
             [IsProbabilityMeasure P]
           (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (ε : ℝ) (_hε : 0 < ε)
@@ -187,14 +184,12 @@ theorem same_bad_events_of_inputs
           (∀ t : ℝ, DifferentiableAt ℝ (slopeCost μ) t) ∧
           ∃ C : ℝ, 0 < C ∧ ∀ s ∈ Icc (-1 : ℝ) 1, ∀ t ∈ Icc (-1 : ℝ) 1,
             |deriv (slopeCost μ) s - deriv (slopeCost μ) t| ≤ C * |s - t| ^ ((1 : ℝ) / 2 - ε))
-    (h_integral_sq_sub_corLinearExit_le_of_useful :
-      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (h_integral_sq_sub_corLinearExit_le_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
           (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
           (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ)
           (κ : ℝ) (_hκ : 0 < κ),
           ∃ C : ℝ, 0 < C ∧ ∀ (k N : ℤ), |k| ≤ 1 → 2 ≤ N →
-            ∀ q : ℝ, |q| ≤ corVertical μ k - κ → ∀ i j : ℤ,
-              (∀ᵐ ω ∂P, ∃ u v : ℝ,
+            ∀ q : ℝ, |q| ≤ corVertical μ k - κ → ∀ i j : ℤ, (∀ᵐ ω ∂P, ∃ u v : ℝ,
                 corLinearExit k N q i ω = (u : EReal) ∧ corLinearExit k N q j ω = (v : EReal)) ∧
               Integrable (fun ω => ((corLinearExit k N q i ω).toReal -
                 (corLinearExit k N q j ω).toReal) ^ 2) P ∧
@@ -205,7 +200,7 @@ theorem same_bad_events_of_inputs
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (κ : ℝ) (hκ : 0 < κ) :
     ∃ lam₀ : ℝ, 0 < lam₀ ∧ lam₀ ≤ κ ∧ ∀ θ : ℝ, 0 < θ →
       ∀ᶠ n : ℕ in atTop, 2 ≤ n ∧ ∀ (i j a : ℤ) (p lam : ℝ), i < j →
-        |p| ≤ μ.1 (pt2 0 1) - 4 * κ → (Real.log n) ^ (-4 : ℝ) ≤ lam → lam ≤ lam₀ →
+        |p| ≤ μ.val (pt2 0 1) - 4 * κ → (Real.log n) ^ (-4 : ℝ) ≤ lam → lam ≤ lam₀ →
         (∀ (k y : ℤ), (k = i ∨ k = j) → |(y : ℝ) - a| ≤ powEndpointRadius n →
           |deriv (slopeCost μ) (((y : ℝ) - k) / n) - p| ≤ (Real.log n) ^ (-40 : ℝ)) →
         let L : ℕ := powEndpointRadius n
@@ -263,7 +258,7 @@ theorem same_bad_events_of_inputs
   simp only [one_mul, sub_pos, Int.cast_lt] at hminus
   simp only [neg_mul, one_mul, neg_pos, sub_lt_zero, Int.cast_lt, neg_div, sub_neg_eq_add] at hplus
   let Q : Set ℝ := {p - lam / 2, p + lam / 2}
-  have hvertical : corVertical μ 0 = μ.1 (pt2 0 1) := by
+  have hvertical : corVertical μ 0 = μ.val (pt2 0 1) := by
     rw [corVertical, corVtx, zero_mul, sub_zero]
     congr 1
     have hz : point (vtx 0 0) = 0 := by
@@ -283,8 +278,7 @@ theorem same_bad_events_of_inputs
     linarith only [hqabs, hp, hlam₁.trans hlamκ, hκ]
   have hlin (q : ℝ) (hq₀ : q ∈ Q) (x y : ℤ) := hmoment 0 n (by norm_num)
     (by exact_mod_cast hn₂) q (hq q hq₀) x y
-  have hbound := same_measure_not_confined P hn₂ (a := a) hij p hlam₀' hC.le m
-    (by
+  have hbound := same_measure_not_confined P hn₂ (a := a) hij p hlam₀' hC.le m (by
       have hfin (q : ℝ) (hq₀ : q ∈ Q) : ∀ᵐ ω ∂P, ∀ y : ℤ, ∃ r : ℝ, powLinearCost n q y ω =
         (r : EReal) :=
         ae_all_iff.mpr fun y => (hlin q hq₀ y y).1.mono fun ω ⟨r, _, hr, _⟩ =>
@@ -307,7 +301,7 @@ theorem same_bad_events_of_inputs
       have hy : |(y : ℝ) - a| ≤ L := abs_le.mpr
         ⟨by linarith only [hyl'], by linarith only [hyu']⟩
       have hd := hder k y hk hy
-      have hband : |deriv (slopeCost μ) (((y : ℝ) - k) / n)| ≤ μ.1 (pt2 0 1) - 3 * κ / 2 := by
+      have hband : |deriv (slopeCost μ) (((y : ℝ) - k) / n)| ≤ μ.val (pt2 0 1) - 3 * κ / 2 := by
         have h := abs_sub_le (deriv (slopeCost μ) (((y : ℝ) - k) / n)) p 0
         rw [sub_zero, sub_zero] at h
         change (Real.log n) ^ (-40 : ℝ) ≤ κ at hflat

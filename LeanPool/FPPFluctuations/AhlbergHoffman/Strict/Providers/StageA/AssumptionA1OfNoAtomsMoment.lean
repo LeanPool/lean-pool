@@ -54,7 +54,7 @@ theorem measure_lt_minEdge_le_moment
   rw [Shape.measure_lt_minEdge hPF]
   calc
     F (Ioi t) ^ 4 ≤ ((∫⁻ u, (u : ℝ≥0∞) ^ p ∂F) / (t : ℝ≥0∞) ^ p) ^ 4 :=
-      pow_le_pow_left' (measure_Ioi_le_moment F p hp t ht) 4
+      pow_le_pow_left (measure_Ioi_le_moment F p hp t ht) 4
     _ = (∫⁻ u, (u : ℝ≥0∞) ^ p ∂F) ^ 4 * (t : ℝ≥0∞) ^ (-4 * p) := by
       rw [div_eq_mul_inv, mul_pow, ← ENNReal.rpow_neg, ← ENNReal.rpow_mul_natCast]
       congr 2

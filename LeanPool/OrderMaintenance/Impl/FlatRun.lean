@@ -265,7 +265,13 @@ theorem theoremAB_flat {f₀ : State} {KB M : Nat} (hkb : f₀.loc "kb" = KB) (h
     simp [initFlat, prelude, Stmt.hasAlloc, flatten_noAlloc]
   have hkb0 : (⟨fun _ _ => 0, fun _ => 0, f₀.loc, 0⟩ : State).loc "kb" = KB := hkb
   obtain ⟨hst, hk, cs, hrun, hcs⟩ := theoremAB_M hkb0 h4 ops hv
-  obtain ⟨hinit, hops, -⟩ := theoremW_M_run hkb0 h4 h512 ops hv
+  have hW : dpk initWS ⟨fun _ _ => 0, fun _ => 0, f₀.loc, 0⟩ <
+        2 ^ (128 * Nat.log2 (ops.length + 1) + 1286) ∧
+      (∀ i (hi : i < ops.length), dpk (opS ops[i])
+        (runSt (exec initWS ⟨fun _ _ => 0, fun _ => 0, f₀.loc, 0⟩).st (ops.take i)) <
+          2 ^ (128 * Nat.log2 (ops.length + 1) + 1286)) ∧ _ :=
+    theoremW_M_run hkb0 h4 h512 ops hv
+  obtain ⟨hinit, hops, -⟩ := hW
   unfold memFlat at hM
   generalize 2 ^ (128 * Nat.log2 (ops.length + 1) + 1286) = W at hinit hops hM
   have hIW := Nat.mul_le_mul_right W hk
@@ -296,7 +302,13 @@ theorem theoremAB_flat_word {f₀ : State} {KB M w : Nat} (hkb : f₀.loc "kb" =
       ∀ c ∈ cs, c ≤ 5 * opB KB := by
   have hkb0 : (⟨fun _ _ => 0, fun _ => 0, f₀.loc, 0⟩ : State).loc "kb" = KB := hkb
   obtain ⟨hst, hk, cs, hrun, hcs⟩ := theoremAB_M hkb0 h4 ops hv
-  obtain ⟨hinit, hops, -⟩ := theoremW_M_run hkb0 h4 h512 ops hv
+  have hW : dpk initWS ⟨fun _ _ => 0, fun _ => 0, f₀.loc, 0⟩ <
+        2 ^ (128 * Nat.log2 (ops.length + 1) + 1286) ∧
+      (∀ i (hi : i < ops.length), dpk (opS ops[i])
+        (runSt (exec initWS ⟨fun _ _ => 0, fun _ => 0, f₀.loc, 0⟩).st (ops.take i)) <
+          2 ^ (128 * Nat.log2 (ops.length + 1) + 1286)) ∧ _ :=
+    theoremW_M_run hkb0 h4 h512 ops hv
+  obtain ⟨hinit, hops, -⟩ := hW
   have hM0 := hM
   unfold memFlat at hM
   generalize 2 ^ (128 * Nat.log2 (ops.length + 1) + 1286) = W at hinit hops hM

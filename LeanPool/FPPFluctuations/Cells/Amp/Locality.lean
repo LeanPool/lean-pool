@@ -123,7 +123,7 @@ theorem amp_exists_slab_versions (X : Setting 1) {M : ℝ} (hM : X.IsUpperBound 
     {n b : ℕ} (hb : 0 < b) {R a : ℝ} (ha : 0 < a) (hbR : 2 * R + 1 < (b : ℝ)) :
     ∃ (color : Fin n → Fin b) (V : Fin n → X.Ω → Pt 1 × Pt 1 → ℝ),
       (∀ i, Measurable (V i)) ∧ (∀ i ω, Continuous (V i ω)) ∧
-      (∀ r : Fin b, iIndepFun (fun i : {i // color i = r} => V i.1) X.P) ∧
+      (∀ r : Fin b, iIndepFun (fun i : {i // color i = r} => V i.val) X.P) ∧
       ∀ᵐ ω ∂X.P, ∀ i : Fin n, ∀ x ∈ (ampSlab R a ((i : ℝ) * a)).set,
         ∀ y ∈ (ampSlab R a ((i : ℝ) * a)).set,
           V i ω (x, y) = X.slabTime M (ampSlab R a ((i : ℝ) * a)) ω x y := by
@@ -135,11 +135,11 @@ theorem amp_exists_slab_versions (X : Setting 1) {M : ℝ} (hM : X.IsUpperBound 
   intro r
   rw [iIndepFun_iff_iIndep]
   refine iIndep_of_iIndep_of_le (X.iIndep_info {i // color i = r}
-    (fun i => (ampSlab R a ((i.1 : ℝ) * a)).set)
+    (fun i => (ampSlab R a ((i.val : ℝ) * a)).set)
     (fun i => Infra.Slab.measurableSet_slab_set _) (fun i => Infra.Slab.volume_frontier_slab_set _)
-    (fun i j hij => ?_)) (fun i => (hVi i.1).comap_le)
+    (fun i j hij => ?_)) (fun i => (hVi i.val).comap_le)
   exact (amp_slabs_disjoint hb ha hbR (fun h => hij (Subtype.ext h))
-    (i.2.trans j.2.symm)).mono interior_subset interior_subset
+    (i.property.trans j.property.symm)).mono interior_subset interior_subset
 
 /-- A countable dense subset of `I × J` used to evaluate the amplitude profile. -/
 def ampProfileDense (I J : Set (Pt 1)) : Set (I × J) :=
@@ -147,7 +147,7 @@ def ampProfileDense (I J : Set (Pt 1)) : Set (I × J) :=
 
 /-- The profile of a continuous endpoint function, sampled on a countable dense set. -/
 def ampProfile (I J : Set (Pt 1)) (f : Pt 1 × Pt 1 → ℝ) : ℝ :=
-  ⨆ p : ampProfileDense I J, |f (p.1.1, p.1.2) - dist p.1.1.val p.1.2.val|
+  ⨆ p : ampProfileDense I J, |f (p.val.1, p.val.2) - dist p.val.1.val p.val.2.val|
 
 theorem amp_measurable_profile (I J : Set (Pt 1)) : Measurable (ampProfile I J) := by
   have : Countable (ampProfileDense I J) := (exists_countable_dense (I ×
@@ -160,8 +160,8 @@ theorem amp_profile_eq (I J : Set (Pt 1)) [Nonempty (I × J)] {f : Pt 1 × Pt 1 
     (hb : BddAbove (range fun p : I × J => |f (p.1, p.2) - dist p.1.val p.2.val|)) :
     ampProfile I J f = ⨆ x : I, ⨆ y : J, |f (x, y) - dist x.val y.val| := by
   let g : I × J → Pt 1 × Pt 1 := fun q => (q.1, q.2)
-  have hg : Continuous g := (continuous_subtype_val.comp continuous_fst).prodMk
-    (continuous_subtype_val.comp continuous_snd)
+  have hg : Continuous g := (continuous_subtypeVal.comp continuous_fst).prodMk
+    (continuous_subtypeVal.comp continuous_snd)
   have hb' : BddAbove (range (fun q => |(f ∘ g - (fun p : Pt 1 × Pt 1 => dist p.1 p.2) ∘ g) q|)) :=
   by
     simpa only [Pi.sub_apply, Function.comp_apply, g] using hb

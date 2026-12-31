@@ -46,7 +46,7 @@ theorem ch_bridge_centered_prefix_independent_split
   let W := (standardWienerPathLaw : Measure NonnegativePath)
   let B := brownianBridgePath hT 0 0
   let liftTime (u : Icc (0 : ℝ) (s : ℝ)) : Icc (0 : ℝ) (T : ℝ) :=
-    ⟨u, u.2.1, u.2.2.trans hst.le⟩
+    ⟨u, u.property.1, u.property.2.trans hst.le⟩
   let X (u : Icc (0 : ℝ) (s : ℝ)) (w : NonnegativePath) :=
     B w (liftTime u) - (u : ℝ) / s * B w cut
   let Y (_ : Unit) (w : NonnegativePath) := B w cut
@@ -55,7 +55,7 @@ theorem ch_bridge_centered_prefix_independent_split
     constructor
     intro I
     exact (hasGaussianLaw_brownianBridgePath_eval hT 0 0 W
-      standardWienerPathLaw_isBrownian.toIsPreBrownianReal (fun i : I => i.1)).1
+      standardWienerPathLaw_isBrownian.toIsPreBrownianReal (fun i : I => i.val)).1
   -- Both families are finite linear combinations of full bridge evaluations.
   have hG : IsGaussianProcess (Sum.elim X Y) W := by
     apply hB.of_isGaussianProcess
@@ -88,7 +88,7 @@ theorem ch_bridge_centered_prefix_independent_split
       fun w => B w cut; W] = 0
     rw [covariance_fun_sub_left hu (hm.const_mul _) hm, covariance_const_mul_left, huv, hvv]
     dsimp [liftTime, cut]
-    rw [min_eq_left u.2.2, min_self]
+    rw [min_eq_left u.property.2, min_self]
     field_simp
     ring
   have hi := hG.indepFun_of_covariance_eq_zero
@@ -101,8 +101,8 @@ theorem ch_bridge_centered_prefix_independent_split
       intro w u
       simp only [R, X, B, liftTime, cut, brownianBridgePath, ContinuousMap.coe_mk, sub_zero,
         mul_zero, add_zero]
-      change w ⟨u, u.2.1⟩ - (u : ℝ) / s * w s =
-        (w ⟨u, u.2.1⟩ - (u : ℝ) / T * w T) -
+      change w ⟨u, u.property.1⟩ - (u : ℝ) / s * w s =
+        (w ⟨u, u.property.1⟩ - (u : ℝ) / T * w T) -
           (u : ℝ) / s * (w s - (s : ℝ) / T * w T)
       field_simp
       ring
@@ -123,9 +123,9 @@ theorem ch_bridge_centered_prefix_independent_split
     intro w
     ext u
     simp only [bridgePrefix, R, Z, cut, brownianBridgePath, ContinuousMap.coe_mk,
-      ContinuousMap.add_apply, ContinuousMap.const_apply, sub_zero, mul_zero, add_zero]
-    change w ⟨u, u.2.1⟩ - (u : ℝ) / T * w T + x + (u : ℝ) / T * (y - x) =
-      (w ⟨u, u.2.1⟩ - (u : ℝ) / s * w s) +
+      add_apply, ContinuousMap.const_apply, sub_zero, mul_zero, add_zero]
+    change w ⟨u, u.property.1⟩ - (u : ℝ) / T * w T + x + (u : ℝ) / T * (y - x) =
+      (w ⟨u, u.property.1⟩ - (u : ℝ) / s * w s) +
         (0 - (u : ℝ) / s * 0 + x + (u : ℝ) / s *
           (w s - (s : ℝ) / T * w T + x + (s : ℝ) / T * (y - x) - x))
     field_simp

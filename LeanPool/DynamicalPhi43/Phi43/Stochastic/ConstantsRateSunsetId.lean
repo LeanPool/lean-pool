@@ -73,21 +73,21 @@ theorem constantsRate_massiveMollified_memLp (ρ : ℝ × (Fin 3 → ℝ) → �
     {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) :
     MemLp (mollifiedKernel ρ ε) (ENNReal.ofReal (3 / 2)) := by
   obtain ⟨M, hM, h⟩ := constantsRate_massive_unif ρ hρ
-  exact memLp_iff.mpr (lt_of_le_of_lt (h ε hε hε1)
+  exact (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).mpr (lt_of_le_of_lt (h ε hε hε1)
     (ENNReal.mul_lt_top ENNReal.ofReal_lt_top constantsRate_massive_memLp.eLpNorm_lt_top))
 
 theorem constantsRate_hairerMollified_memLp (N : ℕ) (ρ : ℝ × (Fin 3 → ℝ) → ℝ)
     (hρ : IsMollifier ρ) {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) :
     MemLp (hairerMollifiedKernel N ρ ε) (ENNReal.ofReal (3 / 2)) := by
   obtain ⟨M, hM, h⟩ := constantsRate_hairer_unif N ρ hρ
-  exact memLp_iff.mpr (lt_of_le_of_lt (h ε hε hε1)
+  exact (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).mpr (lt_of_le_of_lt (h ε hε hε1)
     (ENNReal.mul_lt_top ENNReal.ofReal_lt_top (constantsRate_hairer_memLp N).eLpNorm_lt_top))
 
 theorem constantsRate_remainderMollified_memLp (N : ℕ) (ρ : ℝ × (Fin 3 → ℝ) → ℝ)
     (hρ : IsMollifier ρ) {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) :
     MemLp (wickComparisonR N ρ ε) (ENNReal.ofReal 3) := by
   obtain ⟨M, hM, h⟩ := constantsRate_remainder_unif N ρ hρ
-  exact memLp_iff.mpr (lt_of_le_of_lt (h ε hε hε1)
+  exact (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).mpr (lt_of_le_of_lt (h ε hε hε1)
     (ENNReal.mul_lt_top ENNReal.ofReal_lt_top (constantsRate_R_memLp N).eLpNorm_lt_top))
 
 theorem constantsRate_massiveMollified_memLp_three (ρ : ℝ × (Fin 3 → ℝ) → ℝ)

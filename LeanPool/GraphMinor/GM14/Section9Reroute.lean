@@ -485,41 +485,41 @@ private theorem regionalDistance_le_of_chain_in_cylinder [T2Space S]
           exact (ih m (Nat.lt_succ_self m) v' r' hc').trans (Nat.le_succ m)
         · by_cases hex_E₂ : ∃ i : Fin (m + 1), v_seq i.succ ∈ E₂
           · obtain ⟨i, hi_E₂⟩ := hex_E₂
-            have hi_pos : 0 < i.1 := by
+            have hi_pos : 0 < i.val := by
               by_contra h0
               have hi0 : i.succ = 1 := Fin.ext (by simp [Nat.eq_zero_of_not_pos h0])
               exact hv1 (hi0 ▸ hi_E₂)
-            let k' := m - i.1
+            let k' := m - i.val
             have hk'_lt : k' < m + 1 := by omega
-            let v' : Fin (k' + 1) → S := fun j => v_seq ⟨i.1 + 1 + j.1, by omega⟩
-            let r' : Fin k' → Set S := fun j => r_seq ⟨i.1 + 1 + j.1, by omega⟩
+            let v' : Fin (k' + 1) → S := fun j => v_seq ⟨i.val + 1 + j.val, by omega⟩
+            let r' : Fin k' → Set S := fun j => r_seq ⟨i.val + 1 + j.val, by omega⟩
             have hc' : IsRegionChain (H.interSet Cyl) E₂ (univ \ Λ) v' r' := by
               refine ⟨?_, ?_, fun j => ?_⟩
-              · change v_seq ⟨i.1 + 1 + 0, _⟩ ∈ E₂
-                have h_idx : (⟨i.1 + 1 + 0, by omega⟩ : Fin (m + 2)) = i.succ :=
+              · change v_seq ⟨i.val + 1 + 0, _⟩ ∈ E₂
+                have h_idx : (⟨i.val + 1 + 0, by omega⟩ : Fin (m + 2)) = i.succ :=
                   Fin.ext (by simp)
                 rwa [h_idx]
-              · change v_seq ⟨i.1 + 1 + k', _⟩ ∈ univ \ Λ
-                have h_idx : (⟨i.1 + 1 + k', by omega⟩ : Fin (m + 2)) = Fin.last (m + 1) :=
+              · change v_seq ⟨i.val + 1 + k', _⟩ ∈ univ \ Λ
+                have h_idx : (⟨i.val + 1 + k', by omega⟩ : Fin (m + 2)) = Fin.last (m + 1) :=
                   Fin.ext (by simp [k']; omega)
                 rwa [h_idx]
-              · have h_step := hsteps ⟨i.1 + 1 + j.1, by omega⟩
+              · have h_step := hsteps ⟨i.val + 1 + j.val, by omega⟩
                 exact h_step
             exact (ih k' hk'_lt v' r' hc').trans (by omega)
           · by_cases hex_out : ∃ i : Fin (m + 1), v_seq i.castSucc ∈ univ \ Λ
             · obtain ⟨i, hi_out⟩ := hex_out
-              have hi_pos : 0 < i.1 := by
+              have hi_pos : 0 < i.val := by
                 by_contra h0
                 have hi0 : i.castSucc = 0 := Fin.ext (by simp [Nat.eq_zero_of_not_pos h0])
                 exact (hi0 ▸ hi_out).2 (hE₂_sub_Λ hv0)
-              have hi_lt : i.1 < m + 1 := i.2
-              let v' : Fin (i.1 + 1) → S := fun j => v_seq ⟨j.1, by omega⟩
-              let r' : Fin i.1 → Set S := fun j => r_seq ⟨j.1, by omega⟩
+              have hi_lt : i.val < m + 1 := i.isLt
+              let v' : Fin (i.val + 1) → S := fun j => v_seq ⟨j.val, by omega⟩
+              let r' : Fin i.val → Set S := fun j => r_seq ⟨j.val, by omega⟩
               have hc' : IsRegionChain (H.interSet Cyl) E₂ (univ \ Λ) v' r' := by
-                refine ⟨hv0, ?_, fun j => hsteps ⟨j.1, by omega⟩⟩
-                change v_seq ⟨i.1, _⟩ ∈ univ \ Λ
+                refine ⟨hv0, ?_, fun j => hsteps ⟨j.val, by omega⟩⟩
+                change v_seq ⟨i.val, _⟩ ∈ univ \ Λ
                 exact hi_out
-              exact (ih i.1 hi_lt v' r' hc').trans (by omega)
+              exact (ih i.val hi_lt v' r' hc').trans (by omega)
             · push Not at hex_E₂ hex_out
               have hr_in_H : ∀ i : Fin (m + 1), r_seq i ⊆ Λ \ E₂ ∧ r_seq i ∈ H.R := by
                 intro i
@@ -794,13 +794,13 @@ theorem exists_cylinder_paths_9_6 [T2Space S] (hS : IsClosedSurface S)
       mem_closure_iff.mp hxC₂.2 (discInt Δ₂) (hΔ₂.isOpen_discInt hman) hx
     exact hynot.2 (hΔ₂_sub_cl_C₂ hyint.1)
   have hstep : ∀ i : Fin (2 * π + 8),
-      let k : Fin beta := ⟨i.1, by omega⟩
+      let k : Fin beta := ⟨i.val, by omega⟩
       ∃ x ∈ X_bf, ∃ y ∈ C₂.V, ∃ P_i : Graph S (Set S),
         IsGraphPathWithEnds H'.toGraph P_i x y ∧
         V(P_i) ∩ C₁.V = {x} ∧
         V(P_i) ⊆ (P_bf k).V := by
     intro i
-    let k : Fin beta := ⟨i.1, by omega⟩
+    let k : Fin beta := ⟨i.val, by omega⟩
     obtain ⟨u, huC, v, hvX, ⟨W₀, hW₀_simple, hV_P, hE_P⟩, hP_sub, hP_bd⟩ := hP_bf k
     obtain ⟨W₁, hW₁_supp, hW₁_edges⟩ := hP_sub.exists_walk_up W₀
     have hW₁_simple : W₁.IsSimple := by
@@ -889,7 +889,7 @@ theorem exists_cylinder_paths_9_6 [T2Space S] (hS : IsClosedSurface S)
   choose x hx y hy P hPath hInter hSub using hstep
   refine ⟨hC₁_V.symm ▸ hX_bf_sub, P, fun i => ⟨x i, hx i, y i, hy i, hPath i, hInter i⟩, ?_⟩
   intro i j hij
-  have hk_ne : (⟨i.1, by omega⟩ : Fin beta) ≠ ⟨j.1, by omega⟩ :=
+  have hk_ne : (⟨i.val, by omega⟩ : Fin beta) ≠ ⟨j.val, by omega⟩ :=
     fun h => hij (Fin.ext (Fin.mk.inj_iff.mp h))
   exact (hDisj_bf hk_ne).mono (hSub i) (hSub j)
 
@@ -917,12 +917,12 @@ private theorem exists_collar_coords (hS : IsClosedSurface S)
   constructor
   · rintro ⟨z, hz, rfl⟩
     let w : Circle := ⟨z, by simpa [Submonoid.unitSphere] using hz⟩
-    have hcw : c z = (p w).1 := hp_eq w
+    have hcw : c z = (p w).val := hp_eq w
     rw [hcw]
-    exact (p w).2
+    exact (p w).property
   · intro hx
     let w : Circle := p.symm ⟨x, hx⟩
-    refine ⟨w.1, mem_sphere_zero_iff_norm.mpr (Circle.norm_coe w), ?_⟩
+    refine ⟨w.val, mem_sphere_zero_iff_norm.mpr (Circle.norm_coe w), ?_⟩
     rw [hp_eq w, Homeomorph.apply_symm_apply]
 
 /-- Given collar coordinates `(c, c')` for `Δ₂ ⊆ Δ \ subBd Δ` on a closed surface `S`, a boundary
@@ -1378,25 +1378,61 @@ private theorem cylindrical_and_inner_disc_pullback_edges_disjoint
   have hne : A₁ ≠ A₂ := fun hEq => (hA_iff hA₁).2 ⟨hA₁_Δ₂, hEq ▸ hA₂_Cyl⟩
   exact Set.disjoint_left.mp (hSeg.1.edge_disjoint A₁ hA₁ A₂ hA₂ hne) heA₁ heA₂
 
+private theorem segregationVertices_subset_vertexSet {α : Type u} {β : Type v} {G' : Graph α β}
+    {S_seg : Set (Society α β)} (hSeg : IsThreeSegregation G' S_seg) :
+    segregationVertices S_seg ⊆ V(G') := by
+  intro x hx
+  obtain ⟨A, hA, hx_bar⟩ := mem_iUnion₂.mp hx
+  exact (hSeg.1.le A hA).vertexSet_mono (A.bar_subset hx_bar)
+
+private theorem arrangement_point_mem_disc [T2Space S] {α : Type u} {β : Type v}
+    {S_seg : Set (Society α β)} {α_disc : Society α β → Set S} {α_pt : α →
+        S} (hArr : IsSurfaceArrangement S_seg α_disc α_pt)
+    {A : Society α β} (hA : A ∈ S_seg) {x : α} (hx : x ∈ A.Ω.bar) : α_pt x ∈ α_disc A := by
+  obtain ⟨hD, hD_bd⟩ := hArr.isClosedDisc A hA
+  exact hD.isClosed.closure_subset_iff.mpr Subset.rfl (hD_bd x hx).1
+
+private theorem mem_bar_of_mem_segregationVertices {α : Type u} {β : Type v} {G' : Graph α β}
+    {S_seg : Set (Society α β)} (hSeg : IsThreeSegregation G' S_seg) {A : Society α β}
+    (hA : A ∈ S_seg) {x : α} (hxA : x ∈ V(A.G)) (hx_seg : x ∈ segregationVertices S_seg) :
+    x ∈ A.Ω.bar := by
+  obtain ⟨A', hA', hx_bar'⟩ := mem_iUnion₂.mp hx_seg
+  by_cases hEq : A = A'
+  · subst hEq; exact hx_bar'
+  · exact (hSeg.1.vertex_inter_subset A hA A' hA' hEq ⟨hxA, A'.bar_subset hx_bar'⟩).1
+
+omit [TopologicalSpace S] in
+private theorem edgeSet_arrangementPullbackGraph {α : Type u} {β : Type v} {G' : Graph α β}
+    {S_seg : Set (Society α β)} {α_disc : Society α β → Set S} {α_pt : α → S}
+    (hSeg : IsThreeSegregation G' S_seg) (X : Set S) :
+    E(arrangementPullbackGraph G' S_seg α_disc α_pt X) =
+      ⋃ A ∈ {A ∈ S_seg | α_disc A ⊆ X}, E(A.G) := by
+  ext e
+  simp only [arrangementPullbackGraph, edgeSet_restrict, mem_inter_iff, edgeSet_induce]
+  refine ⟨fun h => h.2, fun he => ⟨?_, he⟩⟩
+  obtain ⟨A, ⟨hA, hA_X⟩, heA⟩ := mem_iUnion₂.mp he
+  obtain ⟨u, v, huv⟩ := A.G.exists_isLink_of_mem_edgeSet heA
+  have huv_G' : G'.IsLink e u v := huv.mono (hSeg.1.le A hA)
+  exact ⟨u, v, huv_G',
+    ⟨Or.inl (mem_iUnion₂.mpr ⟨A, ⟨hA, hA_X⟩, huv.left_mem⟩), huv_G'.left_mem⟩,
+    ⟨Or.inl (mem_iUnion₂.mpr ⟨A, ⟨hA, hA_X⟩, huv.right_mem⟩), huv_G'.right_mem⟩⟩
+
 /-- Construction of the inner society `S₂`, the cylinder neighborhood `N`, the society composition
 `localSociety.IsComposition S₂ N`, and the span embedding `η_1 : SpanEmbedding H' N.G` for Graph
 Minors
 XIV, (9.6) (page 49). -/
 private theorem cylinder_composition_9_6 [T2Space S] {α : Type u} {β : Type v}
-    (hS : IsClosedSurface S)
-    {G_amb G' J : Graph α β}
+    (hS : IsClosedSurface S) {G_amb G' J : Graph α β}
     {H : Drawing S} {η : SpanEmbedding H G_amb} {η' : SpanEmbedding H G'}
     {S_seg : Set (Society α β)} {α_disc : Society α β → Set S} {α_pt : α → S}
     {Δ Δ₂ : Set S} {localSociety : Society α β}
     (hV_fin : V(G_amb).Finite) (hE_fin : E(G_amb).Finite)
     (hJ_le : J ≤ G_amb) (hG'_le : G' ≤ G_amb)
     (hDisj_E : Disjoint E(G') E(J)) (hInter_V : V(G') ∩ V(J) ⊆ V(η.imageGraph))
-    (hη'_v : ∀ v ∈ H.V, η'.vMap v = η.vMap v)
-    (hSeg : IsThreeSegregation G' S_seg)
+    (hη'_v : ∀ v ∈ H.V, η'.vMap v = η.vMap v) (hSeg : IsThreeSegregation G' S_seg)
     (hArr : IsSurfaceArrangement S_seg α_disc α_pt)
     (hComp : IsCompatibleWith G' H η' S_seg α_disc α_pt)
-    (hΔ : IsClosedDisc Δ) (hΔ₂ : IsClosedDisc Δ₂)
-    (hin : Δ₂ ⊆ Δ \ subBd Δ)
+    (hΔ : IsClosedDisc Δ) (hΔ₂ : IsClosedDisc Δ₂) (hin : Δ₂ ⊆ Δ \ subBd Δ)
     (hNorm_Δ : IsArrangementNormal S_seg α_disc α_pt (subBd Δ))
     (hNorm_Δ₂ : IsArrangementNormal S_seg α_disc α_pt (subBd Δ₂))
     (hVJ_Δ₂ : ∀ v ∈ H.V, η.vMap v ∈ V(J) → v ∈ Δ₂ \ subBd Δ₂)
@@ -1421,8 +1457,7 @@ private theorem cylinder_composition_9_6 [T2Space S] {α : Type u} {β : Type v}
   let P_Δ := arrangementPullbackGraph G' S_seg α_disc α_pt Δ
   let P_Δ₂ := arrangementPullbackGraph G' S_seg α_disc α_pt Δ₂
   let P_Cyl := arrangementPullbackGraph G' S_seg α_disc α_pt Cyl
-  obtain ⟨hCyl_cl, hCyl_bd, _⟩ :=
-    cylinder_closed_and_subBd hS hΔ hΔ₂ hin
+  obtain ⟨hCyl_cl, hCyl_bd, _⟩ := cylinder_closed_and_subBd hS hΔ hΔ₂ hin
   have hbd_sub_Cyl : subBd Δ ∪ subBd Δ₂ ⊆ Cyl := by
     rw [← hCyl_bd]
     exact fun x hx => hCyl_cl.closure_subset_iff.mpr Subset.rfl hx.1
@@ -1433,10 +1468,7 @@ private theorem cylinder_composition_9_6 [T2Space S] {α : Type u} {β : Type v}
   have hP_Δ_le_amb : P_Δ ≤ G_amb := (hP_le Δ).trans hG'_le
   have hP_Δ₂_le_amb : P_Δ₂ ≤ G_amb := (hP_le Δ₂).trans hG'_le
   have hP_Cyl_le_amb : P_Cyl ≤ G_amb := (hP_le Cyl).trans hG'_le
-  have hseg_sub_G' : segregationVertices S_seg ⊆ V(G') := by
-    intro x hx
-    obtain ⟨A, hA, hx_bar⟩ := mem_iUnion₂.mp hx
-    exact (hSeg.1.le A hA).vertexSet_mono (A.bar_subset hx_bar)
+  have hseg_sub_G' : segregationVertices S_seg ⊆ V(G') := segregationVertices_subset_vertexSet hSeg
   have hbar_sub_pull : ∀ {F X : Set S} {Ω : CyclicPerm α},
       IsPullbackPerm S_seg α_pt F Ω → F ⊆ X →
       Ω.bar ⊆ V(arrangementPullbackGraph G' S_seg α_disc α_pt X) := by
@@ -1455,8 +1487,7 @@ private theorem cylinder_composition_9_6 [T2Space S] {α : Type u} {β : Type v}
   have hΩ₂_sub_PΔ₂ : Ω₂.bar ⊆ V(P_Δ₂) := hbar_sub_pull hPull₂ hbdΔ₂_sub_Δ₂
   have hΩ₂_sub_G₂ : Ω₂.bar ⊆ V(G₂) :=
     hΩ₂_sub_PΔ₂.trans (le_subgraphUnion_right hJ_le hP_Δ₂_le_amb).vertexSet_mono
-  have hΩ₂_sub_PCyl : Ω₂.bar ⊆ V(P_Cyl) :=
-    hbar_sub_pull hPull₂ hbdΔ₂_sub_Cyl
+  have hΩ₂_sub_PCyl : Ω₂.bar ⊆ V(P_Cyl) := hbar_sub_pull hPull₂ hbdΔ₂_sub_Cyl
   have hΩ_star_sub_PCyl : localSociety.Ω.bar ⊆ V(P_Cyl) :=
     hbar_sub_pull hsoc_star_Ω hbdΔ_sub_Cyl
   let S₂ : Society α β :=
@@ -1483,27 +1514,12 @@ private theorem cylinder_composition_9_6 [T2Space S] {α : Type u} {β : Type v}
     · exact Or.inl h₂
     · exact Or.inr (hcyl_iff.mpr ⟨hsub_Δ, h₂⟩)
   have hVP_union : V(P_Δ) = V(P_Δ₂) ∪ V(P_Cyl) := by
-    exact cylinder_and_inner_disc_cover_pullback_vertices (S := S) (α := α) (β := β) (G' := G')
-      (S_seg := S_seg) (α_disc := α_disc) (α_pt := α_pt) (Δ := Δ) (Δ₂ := Δ₂) hin hΔ_union hA_iff
-  have hEP_eq : ∀ X : Set S,
-      E(arrangementPullbackGraph G' S_seg α_disc α_pt X) =
-        ⋃ A ∈ {A ∈ S_seg | α_disc A ⊆ X}, E(A.G) := by
-    intro X
-    ext e
-    simp only [arrangementPullbackGraph, edgeSet_restrict, mem_inter_iff, edgeSet_induce]
-    refine ⟨fun h => h.2, fun he => ⟨?_, he⟩⟩
-    obtain ⟨A, ⟨hA, hA_X⟩, heA⟩ := mem_iUnion₂.mp he
-    obtain ⟨u, v, huv⟩ := A.G.exists_isLink_of_mem_edgeSet heA
-    have huv_G' : G'.IsLink e u v := huv.mono (hSeg.1.le A hA)
-    exact ⟨u, v, huv_G',
-      ⟨Or.inl (mem_iUnion₂.mpr ⟨A, ⟨hA, hA_X⟩, huv.left_mem⟩), huv_G'.left_mem⟩,
-      ⟨Or.inl (mem_iUnion₂.mpr ⟨A, ⟨hA, hA_X⟩, huv.right_mem⟩), huv_G'.right_mem⟩⟩
+    exact cylinder_and_inner_disc_cover_pullback_vertices hin hΔ_union hA_iff
+  have hEP_eq := edgeSet_arrangementPullbackGraph (α_disc := α_disc) (α_pt := α_pt) hSeg
   have hEP_union : E(P_Δ) = E(P_Δ₂) ∪ E(P_Cyl) := by
-    exact cylinder_and_inner_disc_cover_pullback_edges (S := S) (α := α) (β := β) (G' := G')
-      (S_seg := S_seg) (α_disc := α_disc) (α_pt := α_pt) (Δ := Δ) (Δ₂ := Δ₂) hA_iff hEP_eq
+    exact cylinder_and_inner_disc_cover_pullback_edges hA_iff hEP_eq
   have hEP_disj : Disjoint E(P_Δ₂) E(P_Cyl) := by
-    exact cylindrical_and_inner_disc_pullback_edges_disjoint (S := S) (α := α) (β := β) (G' := G')
-      (S_seg := S_seg) (α_disc := α_disc) (α_pt := α_pt) (Δ := Δ) (Δ₂ := Δ₂) hSeg hA_iff hEP_eq
+    exact cylindrical_and_inner_disc_pullback_edges_disjoint hSeg hA_iff hEP_eq
   have hstar_le_amb : localSociety.G ≤ G_amb := by
     rw [hsoc_star_G]
     exact subgraphUnion_le hJ_le hP_Δ_le_amb
@@ -1527,23 +1543,10 @@ private theorem cylinder_composition_9_6 [T2Space S] {α : Type u} {β : Type v}
     ⟨hV_sep_union ▸ subset_union_right, fun _ _ _ hlink =>
       (hstar_le_amb.isLink_iff (hE_sep_union ▸ Or.inr hlink.edge_mem)).mpr
         (hlink.mono hP_Cyl_le_amb)⟩
-  have hseg_in_bar : ∀ {A : Society α β}, A ∈ S_seg →
-      ∀ {x : α}, x ∈ V(A.G) → x ∈ segregationVertices S_seg → x ∈ A.Ω.bar := by
-    intro A hA x hxA hx_seg
-    obtain ⟨A', hA', hx_bar'⟩ := mem_iUnion₂.mp hx_seg
-    by_cases hEq : A = A'
-    · subst hEq; exact hx_bar'
-    · exact (hSeg.1.vertex_inter_subset A hA A' hA' hEq ⟨hxA, A'.bar_subset hx_bar'⟩).1
-  have hbar_pt_in_disc : ∀ {A : Society α β}, A ∈ S_seg →
-      ∀ {x : α}, x ∈ A.Ω.bar → α_pt x ∈ α_disc A := by
-    intro A hA x hx_bar
-    obtain ⟨hD, hD_bd⟩ := hArr.isClosedDisc A hA
-    exact hD.isClosed.closure_subset_iff.mpr Subset.rfl (hD_bd x hx_bar).1
   have hV_inter_eq : S₂.Ω.bar = V(S₂.G) ∩ V(P_Cyl) := by
-    exact inner_society_boundary_matches_cylindrical_pullback (S := S) (α := α) (β := β) hS (G_amb
-      := G_amb) (G' := G') (J := J) (H := H) (η := η) (η' := η') (S_seg := S_seg) (α_disc :=
-      α_disc) (α_pt := α_pt) (Δ := Δ) (Δ₂ := Δ₂) hInter_V hη'_v hSeg hComp hΔ₂ hVJ_Δ₂ hP_le Ω₂
-      hPull₂ G₂ rfl hΩ₂_sub_G₂ hΩ₂_sub_PCyl S₂ rfl rfl hA_iff hseg_in_bar hbar_pt_in_disc
+    exact inner_society_boundary_matches_cylindrical_pullback hS hInter_V hη'_v hSeg hComp hΔ₂
+      hVJ_Δ₂ hP_le Ω₂ hPull₂ G₂ rfl hΩ₂_sub_G₂ hΩ₂_sub_PCyl S₂ rfl rfl hA_iff
+      (mem_bar_of_mem_segregationVertices hSeg) (arrangement_point_mem_disc hArr)
   have hComp_soc : localSociety.IsComposition S₂ N :=
     ⟨⟨⟨hS₂_le_star, hPCyl_le_star, hV_sep_union, hE_sep_union, hE_sep_disj⟩, hΩ_star_sub_PCyl⟩,
       rfl, rfl, hV_inter_eq⟩
@@ -1559,8 +1562,7 @@ private theorem cylinder_composition_9_6 [T2Space S] {α : Type u} {β : Type v}
     have he_disc : e ⊆ α_disc A := (hComp.inter_E_iff A hA e he).mpr heA
     have hA_sub : α_disc A ⊆ Cyl := by
       by_contra hnot
-      obtain ⟨_, hbar⟩ :=
-        disc_subset_cyl_iff hS hArr hΔ hΔ₂ hNorm_Δ hNorm_Δ₂ hA
+      obtain ⟨_, hbar⟩ := disc_subset_cyl_iff hS hArr hΔ hΔ₂ hNorm_Δ hNorm_Δ₂ hA
       obtain ⟨y, hy_bar, rfl⟩ := (hbar hnot).2 ⟨he_disc hpe, hpCyl⟩
       have hx_bdA : α_pt y ∈ H.U ∩ subBd (α_disc A) :=
         ⟨(he.2.1 hpe).1, (hArr.isClosedDisc A hA).2 y hy_bar⟩
@@ -1913,8 +1915,7 @@ private theorem cylindrical_arrangement_is_compatible
     have he_disc : e ⊆ α_disc A := (hComp.inter_E_iff A hA e he.1).mpr heA
     have hA_sub : α_disc A ⊆ (Δ \ discInt Δ₂) := by
       by_contra hnot
-      obtain ⟨_, hbar⟩ :=
-        disc_subset_cyl_iff hS hArr hΔ hΔ₂ hNorm_Δ hNorm_Δ₂ hA
+      obtain ⟨_, hbar⟩ := disc_subset_cyl_iff hS hArr hΔ hΔ₂ hNorm_Δ hNorm_Δ₂ hA
       obtain ⟨y, hy_bar, rfl⟩ := (hbar hnot).2 ⟨he_disc hp, he.2 hp⟩
       have hx_bdA : α_pt y ∈ H.U ∩ subBd (α_disc A) :=
         ⟨(he.1.2.1 hp).1, (hArr.isClosedDisc A hA).2 y hy_bar⟩
@@ -2063,16 +2064,12 @@ private theorem small_orphan_discs_are_pairwise_disjoint
 /-- Construction of the 3-segregation `S_seg_1` of `N.G` and its compatible surface arrangement
 `(α_disc_1, α_pt)` in the cylinder `Δ \ discInt Δ₂` for Graph Minors XIV, (9.6) (page 49). -/
 private theorem cylinder_segregation_9_6 [T2Space S] {α : Type u} {β : Type v}
-    (hS : IsClosedSurface S)
-    {G' : Graph α β} {H : Drawing S} {η' : SpanEmbedding H G'}
+    (hS : IsClosedSurface S) {G' : Graph α β} {H : Drawing S} {η' : SpanEmbedding H G'}
     {S_seg : Set (Society α β)} {α_disc : Society α β → Set S} {α_pt : α → S}
-    {Δ Δ₂ : Set S} {N : Neighborhood α β}
-    {η_1 : SpanEmbedding (H.interSet (Δ \ discInt Δ₂)) N.G}
-    (hSeg : IsThreeSegregation G' S_seg)
-    (hArr : IsSurfaceArrangement S_seg α_disc α_pt)
+    {Δ Δ₂ : Set S} {N : Neighborhood α β} {η_1 : SpanEmbedding (H.interSet (Δ \ discInt Δ₂)) N.G}
+    (hSeg : IsThreeSegregation G' S_seg) (hArr : IsSurfaceArrangement S_seg α_disc α_pt)
     (hComp : IsCompatibleWith G' H η' S_seg α_disc α_pt)
-    (hΔ : IsClosedDisc Δ) (hΔ₂ : IsClosedDisc Δ₂)
-    (hin : Δ₂ ⊆ Δ \ subBd Δ)
+    (hΔ : IsClosedDisc Δ) (hΔ₂ : IsClosedDisc Δ₂) (hin : Δ₂ ⊆ Δ \ subBd Δ)
     (hNorm_Δ : IsArrangementNormal S_seg α_disc α_pt (subBd Δ))
     (hNorm_Δ₂ : IsArrangementNormal S_seg α_disc α_pt (subBd Δ₂))
     (hN_G : N.G = arrangementPullbackGraph G' S_seg α_disc α_pt (Δ \ discInt Δ₂))
@@ -2098,28 +2095,21 @@ private theorem cylinder_segregation_9_6 [T2Space S] {α : Type u} {β : Type v}
     {u ∈ segregationVertices S_seg | α_pt u ∈ Cyl} \ ⋃ A ∈ S_seg_cyl, V(A.G)
   let S_seg_orph : Set (Society α β) := (oneVertexSociety : α → Society α β) '' Orphans
   let S_seg_1 : Set (Society α β) := S_seg_cyl ∪ S_seg_orph
-  have hseg_sub_G' : segregationVertices S_seg ⊆ V(G') := by
-    intro x hx
-    obtain ⟨A, hA, hx_bar⟩ := mem_iUnion₂.mp hx
-    exact (hSeg.1.le A hA).vertexSet_mono (A.bar_subset hx_bar)
-  have hbar_pt_in_disc : ∀ {A : Society α β}, A ∈ S_seg →
-      ∀ {x : α}, x ∈ A.Ω.bar → α_pt x ∈ α_disc A := by
-    intro A hA x hx_bar
-    obtain ⟨hD, hD_bd⟩ := hArr.isClosedDisc A hA
-    exact hD.isClosed.closure_subset_iff.mpr Subset.rfl (hD_bd x hx_bar).1
+  have hseg_sub_G' : segregationVertices S_seg ⊆ V(G') := segregationVertices_subset_vertexSet hSeg
   have hOrphans_bd : ∀ u ∈ Orphans, α_pt u ∈ subBd Δ ∪ subBd Δ₂ := by
     rintro u ⟨⟨hu_seg, hu_Cyl⟩, hu_not_cyl⟩
     obtain ⟨A, hA, hu_bar⟩ := mem_iUnion₂.mp hu_seg
     have hA_not_cyl : ¬ (α_disc A ⊆ Cyl) := fun hsub =>
       hu_not_cyl (mem_iUnion₂.mpr ⟨A, ⟨hA, hsub⟩, A.bar_subset hu_bar⟩)
     obtain ⟨_, hbar⟩ := disc_subset_cyl_iff hS hArr hΔ hΔ₂ hNorm_Δ hNorm_Δ₂ hA
-    exact (hbar hA_not_cyl).1 ⟨hbar_pt_in_disc hA hu_bar, hu_Cyl⟩
+    exact (hbar hA_not_cyl).1 ⟨arrangement_point_mem_disc hArr hA hu_bar, hu_Cyl⟩
   have hOrphans_not_in_K : ∀ u ∈ Orphans, ∀ A ∈ S_seg_cyl, α_pt u ∉ α_disc A := by
     rintro u ⟨⟨hu_seg, _⟩, hu_not_cyl⟩ A ⟨hA, hA_Cyl⟩ hpt_in_A
     obtain ⟨B, hB, hu_barB⟩ := mem_iUnion₂.mp hu_seg
     have hAB_ne : B ≠ A := fun hEq =>
       hu_not_cyl (mem_iUnion₂.mpr ⟨A, ⟨hA, hA_Cyl⟩, hEq ▸ B.bar_subset hu_barB⟩)
-    have hpt_inter : α_pt u ∈ α_disc B ∩ α_disc A := ⟨hbar_pt_in_disc hB hu_barB, hpt_in_A⟩
+    have hpt_inter : α_pt u ∈ α_disc B ∩ α_disc A :=
+      ⟨arrangement_point_mem_disc hArr hB hu_barB, hpt_in_A⟩
     obtain ⟨w, ⟨hwB, hwA⟩, hw_eq⟩ := hArr.inter_discs B hB A hA hAB_ne hpt_inter
     have hwu : w = u := hArr.injOn_pts (mem_biUnion hB hwB) hu_seg hw_eq
     exact hu_not_cyl (mem_iUnion₂.mpr ⟨A, ⟨hA, hA_Cyl⟩, hwu ▸ A.bar_subset hwA⟩)
@@ -2194,15 +2184,7 @@ private theorem cylinder_segregation_9_6 [T2Space S] {α : Type u} {β : Type v}
   -- Helper facts about `N.G` and `segregationVertices S_seg_1`
   have hEP_Cyl : E(N.G) = ⋃ A ∈ S_seg_cyl, E(A.G) := by
     rw [hN_G]
-    ext e
-    simp only [arrangementPullbackGraph, edgeSet_restrict, mem_inter_iff, edgeSet_induce]
-    refine ⟨fun h => h.2, fun he => ⟨?_, he⟩⟩
-    obtain ⟨A, hA, heA⟩ := mem_iUnion₂.mp he
-    obtain ⟨u, v, huv⟩ := A.G.exists_isLink_of_mem_edgeSet heA
-    have huv_G' : G'.IsLink e u v := huv.mono (hSeg.1.le A hA.1)
-    exact ⟨u, v, huv_G',
-      ⟨Or.inl (mem_iUnion₂.mpr ⟨A, hA, huv.left_mem⟩), huv_G'.left_mem⟩,
-      ⟨Or.inl (mem_iUnion₂.mpr ⟨A, hA, huv.right_mem⟩), huv_G'.right_mem⟩⟩
+    exact edgeSet_arrangementPullbackGraph hSeg Cyl
   have hNG_le_G' : N.G ≤ G' :=
     hN_G ▸ Graph.restrict_le.trans (G'.induce_le inter_subset_right)
   have hSeg1_le : ∀ S₀ ∈ S_seg_1, S₀.G ≤ N.G := by
@@ -2217,13 +2199,6 @@ private theorem cylinder_segregation_9_6 [T2Space S] {α : Type u} {β : Type v}
       rintro x (rfl : x = u)
       rw [hN_G, arrangementPullbackGraph, vertexSet_restrict, vertexSet_induce]
       exact ⟨Or.inr hu.1, hseg_sub_G' hu.1.1⟩
-  have hseg_in_bar : ∀ {A : Society α β}, A ∈ S_seg →
-      ∀ {x : α}, x ∈ V(A.G) → x ∈ segregationVertices S_seg → x ∈ A.Ω.bar := by
-    intro A hA x hxA hx_seg
-    obtain ⟨A', hA', hx_bar'⟩ := mem_iUnion₂.mp hx_seg
-    by_cases hEq : A = A'
-    · subst hEq; exact hx_bar'
-    · exact (hSeg.1.vertex_inter_subset A hA A' hA' hEq ⟨hxA, A'.bar_subset hx_bar'⟩).1
   have hseg1_sub_seg : segregationVertices S_seg_1 ⊆ segregationVertices S_seg := by
     intro v hv
     obtain ⟨S₀, hS₀, hv_bar⟩ := mem_iUnion₂.mp hv
@@ -2238,7 +2213,7 @@ private theorem cylinder_segregation_9_6 [T2Space S] {α : Type u} {β : Type v}
     refine ⟨fun hv1 => hseg1_sub_seg hv1, fun hv_seg => ?_⟩
     by_cases hv_in : v ∈ ⋃ A ∈ S_seg_cyl, V(A.G)
     · obtain ⟨A, hA, hvA⟩ := mem_iUnion₂.mp hv_in
-      exact mem_biUnion (Or.inl hA) (hseg_in_bar hA.1 hvA hv_seg)
+      exact mem_biUnion (Or.inl hA) (mem_bar_of_mem_segregationVertices hSeg hA.1 hvA hv_seg)
     · have hv_orph : v ∈ Orphans := ⟨⟨hv_seg, hvCyl⟩, hv_in⟩
       exact mem_biUnion (Or.inr ⟨v, hv_orph, rfl⟩) (by simp)
   have hcylSeg : IsThreeSegregation N.G S_seg_1 := by
@@ -2515,39 +2490,61 @@ private theorem rerouted_path_avoids_cleared_drawing_edges
   obtain ⟨x₀, hx₀⟩ := heH.1
   exact (he_not_Λ hx₀).2 (he_sub_Λ hx₀)
 
+private theorem subset_diff_subBd_of_closure_subset {Λ Δ : Set S} (hΛ : IsOpen Λ)
+    (h : closure Λ ⊆ Δ) : Λ ⊆ Δ \ subBd Δ := by
+  intro x hxΛ
+  refine ⟨h (subset_closure hxΛ), fun hx_bd => ?_⟩
+  obtain ⟨y, hyΛ, hyn⟩ := mem_closure_iff.mp hx_bd.2 Λ hΛ hxΛ
+  exact hyn.2 (h (subset_closure hyΛ))
+
+private theorem clearedSubdrawing_V_subset [T1Space S] {H : Drawing S} {Λ : Set S}
+    (hΛ : IsOpen Λ) :
+    (clearedSubdrawing H Λ).V ⊆ H.V ∩ (univ \ Λ) := by
+  have hcl_compl : IsClosed (univ \ Λ) := isClosed_univ.sdiff hΛ
+  rintro x (⟨hx, _⟩ | hx)
+  · exact hx
+  · obtain ⟨e, he, hxe, hxV⟩ := mem_iUnion₂.mp hx
+    exact ⟨hxV, hcl_compl.closure_subset_iff.mpr he.1.2 hxe⟩
+
+private theorem clearedSubdrawing_E_subset [T2Space S] {H : Drawing S} {Λ : Set S} :
+    (clearedSubdrawing H Λ).E ⊆ {e ∈ H.E | e ⊆ univ \ Λ} := by
+  intro e he
+  change e ∈ (H.span _ _).E at he
+  rw [H.span_E] at he
+  exact ⟨he.2, he.1.2⟩
+
+private theorem pair_eq_pair_of_ne {α : Type*} {a b a' b' : α} (hne : a' ≠ b')
+    (ha : a' = a ∨ a' = b) (hb : b' = a ∨ b' = b) : ({a', b'} : Set α) = {a, b} := by
+  rcases ha with rfl | rfl <;> rcases hb with rfl | rfl
+  · exact (hne rfl).elim
+  · rfl
+  · exact Set.pair_comm _ _
+  · exact (hne rfl).elim
+
 /-- The cylinder rerouting step of Graph Minors XIV, (9.6) (pages 48–49), proved from (8.4)
 (`Theorem84DiscStatement`). -/
 theorem cylinder_reroute_9_6 [T2Space S] {α : Type u} {β : Type v}
     {G_amb G G' J : Graph α β} {B_J B_rem : Set (Graph α β)}
-    {H : Drawing S} {η : SpanEmbedding H G_amb} {η' : SpanEmbedding H G'}
-    {θ π beta : ℕ}
-    {T : Set (Hypergraph S (Set S) × Hypergraph S (Set S))}
-    {d : Set S → Set S → ℕ}
-    {z : Set S}
+    {H : Drawing S} {η : SpanEmbedding H G_amb} {η' : SpanEmbedding H G'} {θ π beta : ℕ}
+    {T : Set (Hypergraph S (Set S) × Hypergraph S (Set S))} {d : Set S → Set S → ℕ} {z : Set S}
     {S_seg : Set (Society α β)} {α_disc : Society α β → Set S} {α_pt : α → S}
     (hS : IsClosedSurface S) (hConn : ConnectedSpace S)
-    (hV_fin : V(G_amb).Finite) (hE_fin : E(G_amb).Finite)
-    (hRig : IsRigid H)
+    (hV_fin : V(G_amb).Finite) (hE_fin : E(G_amb).Finite) (hRig : IsRigid H)
     (hπ1 : π ≠ 1) (hπ3 : π ≠ 3) (hbeta : 2 * π + 8 ≤ beta)
     (hB_J : ∀ B ∈ B_J, IsBridge G_amb η.imageGraph B)
-    (hB_rem : ∀ B ∈ B_rem, IsBridge G_amb η.imageGraph B)
-    (hDisj_B : Disjoint B_J B_rem)
+    (hB_rem : ∀ B ∈ B_rem, IsBridge G_amb η.imageGraph B) (hDisj_B : Disjoint B_J B_rem)
     (hJ_eq : J = subgraphSUnion G_amb B_J)
     (hG'_eq : G' = subgraphSUnion G_amb {η.imageGraph, subgraphSUnion G_amb B_rem})
-    (hG_eq : G = subgraphUnion G_amb G' J)
-    (hη'_v : ∀ v ∈ H.V, η'.vMap v = η.vMap v)
+    (hG_eq : G = subgraphUnion G_amb G' J) (hη'_v : ∀ v ∈ H.V, η'.vMap v = η.vMap v)
     (hη'_e : ∀ e ∈ H.E, η'.eMap e = η.eMap e)
-    (hJ_dist : ∀ v ∈ H.V, η.vMap v ∈ V(J) → d z {v} < beta)
-    (hSeg : IsThreeSegregation G' S_seg)
+    (hJ_dist : ∀ v ∈ H.V, η.vMap v ∈ V(J) → d z {v} < beta) (hSeg : IsThreeSegregation G' S_seg)
     (hArr : IsSurfaceArrangement S_seg α_disc α_pt)
     (hComp : IsCompatibleWith G' H η' S_seg α_disc α_pt)
     {Λ Δ : Set S} {C C_out : Drawing S} {X_bf : Set S}
     {clearedEmbedding : SpanEmbedding (clearedSubdrawing H Λ) G_amb}
     {clearedSociety localSociety : Society α β} {inv_v : α → S}
-    (hBf : IsBattlefield H T d θ beta z Λ C X_bf)
-    (hΔ_disc : IsClosedDisc Δ)
-    (hNorm_Δ : IsArrangementNormal S_seg α_disc α_pt (subBd Δ))
-    (hclΛ_sub_Δ : closure Λ ⊆ Δ)
+    (hBf : IsBattlefield H T d θ beta z Λ C X_bf) (hΔ_disc : IsClosedDisc Δ)
+    (hNorm_Δ : IsArrangementNormal S_seg α_disc α_pt (subBd Δ)) (hclΛ_sub_Δ : closure Λ ⊆ Δ)
     (hCout_cir : C_out.IsCircuit)
     (hCout_sub : C_out.IsSubdrawing (H.interSet (closure (univ \ Δ))))
     (hη_Λ_v : ∀ v ∈ (clearedSubdrawing H Λ).V, clearedEmbedding.vMap v = η.vMap v)
@@ -2563,16 +2560,13 @@ theorem cylinder_reroute_9_6 [T2Space S] {α : Type u} {β : Type v}
     (hsoc_star_Ω : IsPullbackPerm S_seg α_pt (subBd Δ) localSociety.Ω)
     (hCr_star : ∃ P_set : Set (Graph α β), localSociety.IsCrookedTransaction P_set ∧ π
       ≤ P_set.ncard)
-    {C₂ : Drawing S} {Λ_C₂ F₂ Δ₂ : Set S}
-    (hC₂H : C₂.IsSubdrawing H) (hC₂ : C₂.IsCircuit)
+    {C₂ : Drawing S} {Λ_C₂ F₂ Δ₂ : Set S} (hC₂H : C₂.IsSubdrawing H) (hC₂ : C₂.IsCircuit)
     (hOpen_C₂ : IsOpenDisc Λ_C₂) (hcl_C₂_sub : closure Λ_C₂ ⊆ Λ)
-    (hcl_C₂_disc : IsClosedDisc (closure Λ_C₂))
-    (hbd_cl_C₂ : subBd (closure Λ_C₂) = C₂.U)
+    (hcl_C₂_disc : IsClosedDisc (closure Λ_C₂)) (hbd_cl_C₂ : subBd (closure Λ_C₂) = C₂.U)
     (hdiff_C₂ : closure Λ_C₂ \ C₂.U = Λ_C₂)
     (hdist_C₂ : beta / 2 ≤ regionalDistance H (closure Λ_C₂) (subBd Λ))
     (hF₂_norm : IsArrangementNormal S_seg α_disc α_pt F₂)
-    (hΔ₂_disc : IsClosedDisc Δ₂) (hbd_Δ₂ : subBd Δ₂ = F₂)
-    (hΔ₂_sub_cl_C₂ : Δ₂ ⊆ closure Λ_C₂)
+    (hΔ₂_disc : IsClosedDisc Δ₂) (hbd_Δ₂ : subBd Δ₂ = F₂) (hΔ₂_sub_cl_C₂ : Δ₂ ⊆ closure Λ_C₂)
     (hD₀_sub_Δ₂ : discIns (closure Λ) C ⊆ Δ₂)
     (hΔ₂_atoms : ∀ x ∈ H.A, d z x < beta → x ⊆ Δ₂ \ subBd Δ₂) :
     ∃ P_set : Set (Graph α β),
@@ -2588,13 +2582,8 @@ theorem cylinder_reroute_9_6 [T2Space S] {α : Type u} {β : Type v}
   obtain ⟨hX_bf_sub, _, _, _, _, _⟩ := hBf.isFree_X
   obtain ⟨Δ₀, _, hΔ₀_sub_Λ, _, hΔ₀_atoms⟩ := hBf.openDisc_includes
   have hNorm_Δ₂ : IsArrangementNormal S_seg α_disc α_pt (subBd Δ₂) := hbd_Δ₂ ▸ hF₂_norm
-  have hΔ₂_sub_diff : Δ₂ ⊆ Δ \ subBd Δ := by
-    have hΛ_sub_int : Λ ⊆ Δ \ subBd Δ := by
-      intro x hxΛ
-      refine ⟨hclΛ_sub_Δ (subset_closure hxΛ), fun hx_bd => ?_⟩
-      obtain ⟨y, hyΛ, hyn⟩ := mem_closure_iff.mp hx_bd.2 Λ hZone.isOpenDisc.1 hxΛ
-      exact hyn.2 (hclΛ_sub_Δ (subset_closure hyΛ))
-    exact hΔ₂_sub_cl_C₂.trans (hcl_C₂_sub.trans hΛ_sub_int)
+  have hΔ₂_sub_diff : Δ₂ ⊆ Δ \ subBd Δ := hΔ₂_sub_cl_C₂.trans
+    (hcl_C₂_sub.trans (subset_diff_subBd_of_closure_subset hZone.isOpenDisc.1 hclΛ_sub_Δ))
   have hCU_sub_Δ₂ : C.U ⊆ Δ₂ := by
     obtain ⟨⟨_, _, hD₀_bd⟩, _⟩ :=
       discIns_spec hZone.isClosedDisc_closure hC_cir (hCU_sub_Λ.trans subset_closure)
@@ -2629,16 +2618,11 @@ theorem cylinder_reroute_9_6 [T2Space S] {α : Type u} {β : Type v}
     subgraphSUnion_le fun B hB => (hB_rem B hB).2.1
   have hG'_le : G' ≤ G_amb := by
     rw [hG'_eq]
-    refine subgraphSUnion_le ?_
-    rintro K (rfl | rfl)
-    · exact η.imageGraph_le
-    · exact hBrem_le
+    exact subgraphSUnion_le (by rintro K (rfl | rfl); exacts [η.imageGraph_le, hBrem_le])
   obtain ⟨hDisj_E, hInter_V⟩ :=
     bridge_sUnion_disjoint_and_inter η.imageGraph_le hB_J hB_rem hDisj_B hJ_eq hG'_eq
-  have hVJ_Δ₂ : ∀ v ∈ H.V, η.vMap v ∈ V(J) → v ∈ Δ₂ \ subBd Δ₂ := by
-    intro v hvH hvJ
-    have hv_atom : ({v} : Set S) ∈ H.A := Or.inl (Or.inl ⟨v, hvH, rfl⟩)
-    exact hΔ₂_atoms {v} hv_atom (hJ_dist v hvH hvJ) (mem_singleton v)
+  have hVJ_Δ₂ : ∀ v ∈ H.V, η.vMap v ∈ V(J) → v ∈ Δ₂ \ subBd Δ₂ := fun v hvH hvJ =>
+    hΔ₂_atoms {v} (Or.inl (Or.inl ⟨v, hvH, rfl⟩)) (hJ_dist v hvH hvJ) (mem_singleton v)
   obtain ⟨S₂, N, η_1, _, hPull_S₂, hN_G, hN_Ω, hN_Ω₀, hComp_soc,
       hη_1_v, hη_1_e, hV_H', hU_H', hE_H'⟩ :=
     cylinder_composition_9_6 hS hV_fin hE_fin hJ_le hG'_le hDisj_E hInter_V hη'_v
@@ -2691,16 +2675,12 @@ theorem cylinder_reroute_9_6 [T2Space S] {α : Type u} {β : Type v}
   -- Step 7: Transfer `P_set` from `S_G0` to `clearedSociety` and verify `IsHPathWithEnds`
   have hP_Δ_le_G' : arrangementPullbackGraph G' S_seg α_disc α_pt Δ ≤ G' :=
     Graph.restrict_le.trans (G'.induce_le inter_subset_right)
-  have hP_Δ_le_amb : arrangementPullbackGraph G' S_seg α_disc α_pt Δ ≤ G_amb :=
-    hP_Δ_le_G'.trans hG'_le
-  have hstar_le_amb : localSociety.G ≤ G_amb :=
-    hsoc_star_G ▸ subgraphUnion_le hJ_le hP_Δ_le_amb
+  have hP_Δ_le_amb := hP_Δ_le_G'.trans hG'_le
+  have hstar_le_amb : localSociety.G ≤ G_amb := hsoc_star_G ▸ subgraphUnion_le hJ_le hP_Δ_le_amb
   have hG_le_amb : G ≤ G_amb := hG_eq ▸ subgraphUnion_le hG'_le hJ_le
   have hstar_le_G : localSociety.G ≤ G := by
-    exact inner_society_is_subgraph_of_replaced_graph (S := S) (α := α) (β := β) (G_amb := G_amb)
-      (G := G) (G' := G') (J := J) (S_seg := S_seg) (α_disc := α_disc) (α_pt := α_pt) hG_eq (Δ :=
-      Δ) (localSociety := localSociety) hsoc_star_G hJ_le hG'_le hP_Δ_le_G' hP_Δ_le_amb hstar_le_amb
-      hG_le_amb
+    exact inner_society_is_subgraph_of_replaced_graph hG_eq hsoc_star_G hJ_le hG'_le hP_Δ_le_G'
+      hP_Δ_le_amb hstar_le_amb hG_le_amb
   have hG0_le_soc_Λ : S_G0.G ≤ clearedSociety.G := hsoc_Λ_G ▸ hstar_le_G
   have hOmegaPath_iff : ∀ p ∈ P_set, ∀ u v : α,
       clearedSociety.IsOmegaPathWithEnds p u v ↔ S_G0.IsOmegaPathWithEnds p u v := by
@@ -2715,26 +2695,14 @@ theorem cylinder_reroute_9_6 [T2Space S] {α : Type u} {β : Type v}
     exact ⟨fun ⟨p, hp, b, h⟩ => ⟨p, hp, b, (hOmegaPath_iff p hp v b).mp h⟩,
       fun ⟨p, hp, b, h⟩ => ⟨p, hp, b, (hOmegaPath_iff p hp v b).mpr h⟩⟩
   have hCr_Λ : clearedSociety.IsCrookedTransaction P_set := by
-    exact rerouted_crooked_transaction_extends_to_replacement_society (α := α) (β := β)
-      (clearedSociety :=
-      clearedSociety) S_G0 P_set rfl hCr_G0 hOmegaPath_iff hEnds_eq_G0
+    exact rerouted_crooked_transaction_extends_to_replacement_society S_G0 P_set rfl hCr_G0
+      hOmegaPath_iff hEnds_eq_G0
   have hEnds_sub_Λ : clearedSociety.transactionEnds P_set ⊆ clearedEmbedding.vMap '' X_bf := by
     rw [hEnds_eq_G0]
     refine hEnds_G0.trans ?_
     rintro _ ⟨v, hvX, rfl⟩
     exact ⟨v, hvX, (hC₁_vMap_eq v (hX_bf_C₁ hvX)).symm⟩
   -- Prove `IsHPathWithEnds G_amb clearedEmbedding.imageGraph p a' b'` for every `p ∈ P_set`
-  have hCleared_V_sub : (clearedSubdrawing H Λ).V ⊆ H.V ∩ (univ \ Λ) := by
-    have hcl_compl : IsClosed (univ \ Λ) := isClosed_univ.sdiff hZone.isOpenDisc.1
-    rintro x (⟨hx, _⟩ | hx)
-    · exact hx
-    · obtain ⟨e, he, hxe, hxV⟩ := mem_iUnion₂.mp hx
-      exact ⟨hxV, hcl_compl.closure_subset_iff.mpr he.1.2 hxe⟩
-  have hCleared_E_sub : (clearedSubdrawing H Λ).E ⊆ {e ∈ H.E | e ⊆ univ \ Λ} := by
-    intro e he
-    change e ∈ (H.span _ _).E at he
-    rw [H.span_E] at he
-    exact ⟨he.2, he.1.2⟩
   refine ⟨P_set, hCr_Λ, hCard_P, hEnds_sub_Λ, ?_⟩
   intro p hp a' b' hp_a'b'
   obtain ⟨a, b, hp_ab, hv_H', he_H'⟩ := hPaths_G0 p hp
@@ -2744,40 +2712,24 @@ theorem cylinder_reroute_9_6 [T2Space S] {α : Type u} {β : Type v}
     intro x hx_bar hx_Vp
     rw [hbar_G0_eq] at hx_bar
     obtain ⟨v, hvC₁, rfl⟩ := hx_bar
-    have hv_H'V : v ∈ H'.V := hC₁_sub.1 hvC₁
-    have hv_not_diff : v ∉ closure Λ \ C₁.U := fun h => h.2 (C₁.V_subset_U hvC₁)
-    rcases hv_H' v hv_H'V hx_Vp with h1 | h2 | h3
-    · exact Or.inl h1
-    · exact Or.inr h2
-    · exact (hv_not_diff h3).elim
+    exact (hv_H' v (hC₁_sub.1 hvC₁) hx_Vp).imp_right
+      (Or.resolve_right · fun h => h.2 (C₁.V_subset_U hvC₁))
   have ha'_ab : a' = a ∨ a' = b := hbar_in_ab a' hp_a'b'.2.2.1 hp_a'b'.1.left_mem
   have hb'_ab : b' = a ∨ b' = b := hbar_in_ab b' hp_a'b'.2.2.2 hp_a'b'.1.right_mem
-  have hpair_eq : ({a', b'} : Set α) = {a, b} := by
-    have hne' : a' ≠ b' := hp_a'b'.2.1
-    rcases ha'_ab with rfl | rfl <;> rcases hb'_ab with rfl | rfl
-    · exact (hne' rfl).elim
-    · rfl
-    · exact Set.pair_comm _ _
-    · exact (hne' rfl).elim
+  have hpair_eq : ({a', b'} : Set α) = {a, b} := pair_eq_pair_of_ne hp_a'b'.2.1 ha'_ab hb'_ab
   have hbar_sub_img : clearedSociety.Ω.bar ⊆ V(clearedEmbedding.imageGraph) := by
     rw [hsoc_Λ_bar]
     rintro _ ⟨v, hv, rfl⟩
     exact clearedEmbedding.bijOn_v.mapsTo hv.1
   have hpath_vertices : V(p) ∩ V(clearedEmbedding.imageGraph) = {a', b'} := by
-    exact rerouted_path_meets_cleared_drawing_only_at_ends (S := S) (α := α) (β := β) (G_amb :=
-      G_amb) (G' := G') (J := J) (H := H) (η := η) (η' := η') (beta := beta) (d := d) (z := z)
-      (S_seg := S_seg) (α_disc := α_disc) (α_pt := α_pt) hη'_v hJ_dist hComp (Λ := Λ) (Δ := Δ)
-      (clearedEmbedding := clearedEmbedding) (clearedSociety := clearedSociety) (localSociety
-        := localSociety) hη_Λ_v hsoc_star_G (Λ_C₂ := Λ_C₂) (Δ₂
-      := Δ₂) hcl_C₂_sub hΔ₂_sub_cl_C₂ Δ₀ hΔ₀_sub_Λ hΔ₀_atoms hdiff_E₁ N η_1 hη_1_v hV_H'
-      hCleared_V_sub p a' b' hp_a'b' a b hv_H' hp_le_star ha'_ab hb'_ab hpair_eq hbar_sub_img
+    exact rerouted_path_meets_cleared_drawing_only_at_ends hη'_v hJ_dist hComp hη_Λ_v hsoc_star_G
+      hcl_C₂_sub hΔ₂_sub_cl_C₂ Δ₀ hΔ₀_sub_Λ hΔ₀_atoms hdiff_E₁ N η_1 hη_1_v hV_H'
+      (clearedSubdrawing_V_subset hZone.isOpenDisc.1) p a' b' hp_a'b' a b hv_H' hp_le_star ha'_ab
+      hb'_ab hpair_eq hbar_sub_img
   have hpath_edges : Disjoint E(p) E(clearedEmbedding.imageGraph) := by
-    exact rerouted_path_avoids_cleared_drawing_edges (S := S) (α := α) (β := β) (G_amb := G_amb)
-      (G' := G') (J := J) (B_rem := B_rem) (H := H) (η := η) (η' := η') (S_seg := S_seg) (α_disc
-      := α_disc) (α_pt := α_pt) hG'_eq hη'_e hComp (Λ := Λ) (Δ := Δ) (clearedEmbedding
-        := clearedEmbedding) (localSociety :=
-      localSociety) hη_Λ_e hsoc_star_G (Λ_C₂ := Λ_C₂) (Δ₂ := Δ₂) hcl_C₂_sub hΔ₂_sub_cl_C₂ hdiff_E₁
-      hJ_le hBrem_le hDisj_E N η_1 hη_1_e hE_H' hP_Δ_le_amb hCleared_E_sub p he_H' hp_le_star
+    exact rerouted_path_avoids_cleared_drawing_edges hG'_eq hη'_e hComp hη_Λ_e hsoc_star_G
+      hcl_C₂_sub hΔ₂_sub_cl_C₂ hdiff_E₁ hJ_le hBrem_le hDisj_E N η_1 hη_1_e hE_H' hP_Δ_le_amb
+      clearedSubdrawing_E_subset p he_H' hp_le_star
   refine ⟨clearedEmbedding.imageGraph_le, hp_a'b'.1.mono (hsoc_Λ_G ▸ hG_le_amb), hp_a'b'.2.1,
     hbar_sub_img hp_a'b'.2.2.1, hbar_sub_img hp_a'b'.2.2.2, hpath_vertices, hpath_edges⟩
 

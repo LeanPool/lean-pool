@@ -115,7 +115,7 @@ theorem EP4_exists_norm_le_grad (hn : 0 < n) {p : ℝ} [Fact (1 ≤ p)]
       _ = (C : ℝ) * ‖(w : SobolevSpace D p).grad‖ := by
           rw [ENNReal.toReal_mul, Lp.norm_def, ENNReal.coe_toReal]
   have h1 : ‖w‖ ≤ ‖(w : SobolevSpace D p).value‖ + ‖(w : SobolevSpace D p).grad‖ :=
-    withLp_norm_le_add (w : SobolevSpace D p).1
+    withLp_norm_le_add (w : SobolevSpace D p).val
   linarith
 
 /-- The `Lᵖ(D)` norm of the Euclidean gradient field of a `C¹` function is the `p`-th root of the
@@ -151,10 +151,10 @@ theorem EP4_measure_compact_eq_zero (hn : 0 < n) {p : ℝ} [Fact (1 ≤ p)] (hp 
     {K : Set D} (hK : IsCompact K) (hpol : IsPolar p (Subtype.val '' K)) : μ K = 0 := by
   have hp0 : 0 < p := by linarith
   set K' : Set (Fin n → ℝ) := Subtype.val '' K with hK'
-  have hK'c : IsCompact K' := hK.image continuous_subtype_val
+  have hK'c : IsCompact K' := hK.image continuous_subtypeVal
   have hK'D : K' ⊆ (D : Set (Fin n → ℝ)) := by
     rintro _ ⟨y, -, rfl⟩
-    exact y.2
+    exact y.property
   have hcost : smoothCost D p K' = 0 := by
     rw [← condenser_eq_smoothCost hp D hK'c hK'D]
     exact (condenser_eq_zero_iff hn hp D hD hK'D).2 hpol
@@ -228,7 +228,7 @@ theorem EP4_measure_compact_eq_zero (hn : 0 < n) {p : ℝ} [Fact (1 ≤ p)] (hp 
     have hψ01 : ∀ x, 0 ≤ ψ x ∧ ψ x ≤ 1 := fun x =>
       ⟨Real.smoothTransition.nonneg _, Real.smoothTransition.le_one _⟩
     have hint : Integrable (fun y : D => ψ y) μ :=
-      Integrable.of_bound (hψ.continuous.comp continuous_subtype_val).aestronglyMeasurable 1
+      Integrable.of_bound (hψ.continuous.comp continuous_subtypeVal).aestronglyMeasurable 1
         (Eventually.of_forall fun y => by
           rw [Real.norm_eq_abs, abs_of_nonneg (hψ01 _).1]
           exact (hψ01 _).2)

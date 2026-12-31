@@ -93,7 +93,7 @@ theorem inner_toLp_besselSchwartz (t : ℝ) {u : 𝓢(V, ℂ)} (hu : ∀ x, conj
     ⟪(besselSchwartz t u).toLp 2, g⟫_ℂ = besselPotential V ℂ t (g : 𝓢'(V, ℂ)) u := by
   rw [MeasureTheory.L2.inner_def, besselPotential_toLp_apply]
   refine integral_congr_ae ?_
-  filter_upwards [(besselSchwartz t u).coeFn_toLp 2 volume] with x hx
+  filter_upwards [(besselSchwartz t u).coeFn_toLp two_ne_zero volume] with x hx
   rw [hx, RCLike.inner_apply', conj_besselSchwartz_apply t hu]
 
 /-! ### The inner product of `H^t(V)` and Schwartz functions -/
@@ -298,8 +298,8 @@ theorem pairing_one_toLp (ψ : 𝓢(V, ℂ)) (U : H^{1}(V)) :
   rw [SchwartzMap.toLp_fourier_eq, SchwartzMap.toLp_fourier_eq, MeasureTheory.L2.inner_def,
     MeasureTheory.L2.inner_def]
   refine integral_congr_ae ?_
-  filter_upwards [(𝓕 (besselSchwartz (-1) ψ)).coeFn_toLp 2 volume, (𝓕 ψ).coeFn_toLp 2 volume,
-    fourier_toL2_ae_eq U] with ξ h1 h2 h3
+  filter_upwards [(𝓕 (besselSchwartz (-1) ψ)).coeFn_toLp two_ne_zero volume,
+    (𝓕 ψ).coeFn_toLp two_ne_zero volume, fourier_toL2_ae_eq U] with ξ h1 h2 h3
   rw [h1, h2, h3, RCLike.inner_apply', RCLike.inner_apply', besselSchwartz,
     SchwartzMap.fourierMultiplierCLM_apply, FourierTransform.fourier_fourierInv_eq,
     SchwartzMap.smulLeftCLM_apply_apply (hasTemperateGrowth_besselWeight (-1)), smul_eq_mul,
@@ -341,7 +341,7 @@ theorem orthogonal_tildeSpace_eq_comap {t t' : ℝ} (e : H^{t}(V) ≃ₗᵢ[ℂ]
     (tildeSpace t Ω)ᗮ = (vanishOn t' Ω).comap (e.toLinearEquiv : H^{t}(V) →ₗ[ℂ] H^{t'}(V)) := by
   ext U
   rw [mem_orthogonal_tildeSpace_iff_toLp, Submodule.mem_comap, mem_vanishOn_iff]
-  simp only [LinearEquiv.coe_coe, LinearIsometryEquiv.coe_toLinearEquiv, he]
+  simp only [LinearEquiv.coe_toLinearMap, LinearIsometryEquiv.coe_toLinearEquiv, he]
 
 /-- **The image of `HTilde^t(Ω)`**: for `e` as in `Rd.orthogonal_tildeSpace_eq_comap`,
 `e(HTilde^t(Ω))`
@@ -486,7 +486,7 @@ on `Ω` (`Rd.sub_restrictProj_mem`), which pairs to zero with `HTilde^s(Ω)`
 theorem dualEquiv_apply_of_restrictProj_eq (ℓ : StrongDual ℂ (tildeSpace s Ω))
     (U : tildeSpace s Ω) {W : H^{-s}(V)} (hW : restrictProj (-s) Ω W = dualEquiv s Ω ℓ) :
     ℓ U = pairing s W (U : H^{s}(V)) := by
-  have h := pairing_eq_zero_of_mem_vanishOn_left (sub_restrictProj_mem W) U.2
+  have h := pairing_eq_zero_of_mem_vanishOn_left (sub_restrictProj_mem W) U.property
   rw [pairing_sub_left, sub_eq_zero, hW] at h
   rw [dualEquiv_apply, h]
 
@@ -531,7 +531,7 @@ and every `U ∈ H^s(V)`. `U` and its restriction differ by an element vanishing
 theorem dualRestrictionEquiv_apply_restrictProj (ℓ : StrongDual ℂ (RestrictionSpace s Ω))
     (U : H^{s}(V)) :
     ℓ (restrictProj s Ω U) = pairing s (dualRestrictionEquiv s Ω ℓ : H^{-s}(V)) U := by
-  have h := pairing_eq_zero_of_mem_vanishOn_right (dualRestrictionEquiv s Ω ℓ).2
+  have h := pairing_eq_zero_of_mem_vanishOn_right (dualRestrictionEquiv s Ω ℓ).property
     (sub_restrictProj_mem (Ω := Ω) U)
   rw [pairing_sub_right, sub_eq_zero] at h
   rw [dualRestrictionEquiv_apply, h]

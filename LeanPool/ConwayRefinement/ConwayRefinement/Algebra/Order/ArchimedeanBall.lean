@@ -33,7 +33,7 @@ private theorem archimedeanClosedBall_ordConnected (c : ArchimedeanClass G) :
 
 private theorem finiteClosedBall_eq_closedBall (c : FiniteArchimedeanClass G) :
     (FiniteArchimedeanClass.closedBallAddSubgroup c : Set G) =
-      (ArchimedeanClass.closedBallAddSubgroup c.1 : Set G) := by
+      (ArchimedeanClass.closedBallAddSubgroup c.val : Set G) := by
   ext g
   rw [SetLike.mem_coe, SetLike.mem_coe,
     FiniteArchimedeanClass.mem_closedBallAddSubgroup_iff,
@@ -47,6 +47,6 @@ private theorem finiteClosedBall_eq_closedBall (c : FiniteArchimedeanClass G) :
 theorem closedBall_ordConnected (c : FiniteArchimedeanClass G) :
     (closedBallAddSubgroup c : Set G).OrdConnected := by
   rw [finiteClosedBall_eq_closedBall]
-  exact archimedeanClosedBall_ordConnected c.1
+  exact archimedeanClosedBall_ordConnected c.val
 
 end FiniteArchimedeanClass

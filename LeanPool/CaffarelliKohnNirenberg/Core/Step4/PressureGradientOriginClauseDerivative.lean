@@ -226,10 +226,10 @@ theorem originClause_derivative_morrey_of_shared_remainder
   let K := closure Q
   have hR₀pos := hR₁.trans hgap
   obtain ⟨Dp, hm, hw⟩ := origin_measurable_weak_gradient_of_sws hsol hdom hR₀pos hR₀
-  have hlocal (w : K) : ∃ U : Set ParabolicPoint, IsOpen U ∧ w.1 ∈ U ∧
+  have hlocal (w : K) : ∃ U : Set ParabolicPoint, IsOpen U ∧ w.val ∈ U ∧
       ∀ i : Fin 3, morreyNorm (6/5 : ℝ) κ ((U ∩ Q).indicator (fun v => Dp v i)) < ⊤ := by
     obtain ⟨z, ρ, U, hρ, ho, hwu, hcl, hQ, hB, hcut⟩ :=
-      originClause_backward_derivative_patch hR₁ hgap w.2
+      originClause_backward_derivative_patch hR₁ hgap w.property
     have hsub := hcl.trans ((closure_parabolicCylinder_mono hR₀pos.le hR₀.le).trans hdom)
     have hbox := originClause_localBox_of_closed_cylinder hρ hsub
     have hUI (i : Fin 3) : morreyNorm 3 τ

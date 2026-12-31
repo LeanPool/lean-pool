@@ -322,7 +322,7 @@ end
 
 theorem LocalDiffeomorphismAt.subtype_val {z : s} (hs : s ∈ 𝓝 (z : X)) :
     LocalDiffeomorphismAt n ((↑) : s → X) z :=
-  (LocalHomeomorphismAt.subtype_val hs).localDiffeomorphismAt_induced continuous_subtype_val
+  (LocalHomeomorphismAt.subtype_val hs).localDiffeomorphismAt_induced continuous_subtypeVal
 
 theorem LocalInverseWithin.congr_set (h : LocalInverseWithin n f g s t x)
     (hs : s =ᶠ[𝓝 x] s') (ht : t =ᶠ[𝓝 (f x)] t') :

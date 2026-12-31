@@ -61,16 +61,16 @@ theorem densityForm_kahlerPower_ae (hT : IsPositive T) :
   rw [h1, h2]
 
 /-- The order-unit constant of a constant form: `C ω₀^q ± γ` are strongly positive. -/
-def orderUnitConst (γ : formSpan n q) : ℝ := Classical.choose (exists_orderUnit γ.2)
+def orderUnitConst (γ : formSpan n q) : ℝ := Classical.choose (exists_orderUnit γ.property)
 
 theorem orderUnitConst_nonneg (γ : formSpan n q) : 0 ≤ orderUnitConst γ :=
-  (Classical.choose_spec (exists_orderUnit γ.2)).1
+  (Classical.choose_spec (exists_orderUnit γ.property)).1
 
 /-- **The density forms of all positive currents are bounded by the same constant** on a given
 constant form, almost everywhere: `|L_x(γ)| ≤ C_γ`. -/
 theorem ae_abs_densityForm_le (hT : IsPositive T) (γ : formSpan n q) :
     ∀ᵐ x ∂hT.traceMeasure, |densityForm hT x γ| ≤ orderUnitConst γ := by
-  obtain ⟨-, h₁, h₂⟩ := Classical.choose_spec (exists_orderUnit γ.2)
+  obtain ⟨-, h₁, h₂⟩ := Classical.choose_spec (exists_orderUnit γ.property)
   filter_upwards [ae_densityForm_nonneg hT, densityForm_kahlerPower_ae hT] with x hpos hone
   have e₁ : (orderUnitConst γ • kahlerPower n q - γ : formSpan n q) ∈ posCone n q := by
     change ((orderUnitConst γ • kahlerPower n q - γ : formSpan n q) : RealForm n (2 * q)) ∈

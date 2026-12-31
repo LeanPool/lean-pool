@@ -103,9 +103,11 @@ theorem rieszSecondL2Extension_smooth_hessian {i j : Fin 3}
       rw [show MemLp.toLp F
           (hF.continuous.memLp_of_hasCompactSupport hFc) =
           rieszSecondSchwartzEmbedding (hFc.toSchwartzMap hF) by
-            apply MemLp.toLp_congr
-            · exact hF.continuous.memLp_of_hasCompactSupport hFc
-            · exact Filter.Eventually.of_forall (fun _ => rfl)]
+            change (hF.continuous.memLp_of_hasCompactSupport hFc).toLp F =
+              (hFc.toSchwartzMap hF).toLp 2 volume
+            apply Lp.ext
+            exact (hF.continuous.memLp_of_hasCompactSupport hFc).coeFn_toLp.trans
+              ((hFc.toSchwartzMap hF).coeFn_toLp (by norm_num) volume).symm]
       exact rieszSecondL2Extension_agrees hL2 (hFc.toSchwartzMap hF)
     _ = MemLp.toLp (mixedSecond (pressureNewtonianPotential F) i j) hmem := hEq
 
@@ -244,7 +246,7 @@ theorem rieszSecondL2MeasurableOperator_l2_bound {i j : Fin 3}
     _ = (eLpNorm (rieszSecondL2MeasurableOperator hL2 u)
         (2 : ℝ≥0∞) volume) ^ (2 : ℕ) := by rw [hTeq'.symm]
     _ ≤ (eLpNorm (u : Vec3 → ℝ) (2 : ℝ≥0∞) volume) ^ (2 : ℕ) := by
-      exact pow_le_pow_left' hnorm 2
+      exact pow_le_pow_left hnorm 2
     _ = (eLpNorm' (u : Vec3 → ℝ) (2 : ℝ) volume) ^ (2 : ℕ) := by
       rw [hUeq']
     _ = ∫⁻ x, absE (u : Vec3 → ℝ) x ^ (2 : ℕ) := by
@@ -308,18 +310,18 @@ theorem rieszSecondL2_weak_type_of_cz_certificate
       ∃ Tbad : {Q // Q ∈ D.cubes} → Vec3 → ℝ,
         Integrable (B D) volume ∧
         (∀ᵐ x ∂(volume.restrict
-            (⋃ Q : {Q // Q ∈ D.cubes}, rieszSecondCubeStar Q.1)ᶜ),
+            (⋃ Q : {Q // Q ∈ D.cubes}, rieszSecondCubeStar Q.val)ᶜ),
           ENNReal.ofReal |B D x| ≤
             ∑' Q : {Q // Q ∈ D.cubes}, ENNReal.ofReal |Tbad Q x|) ∧
         (∀ Q : {Q // Q ∈ D.cubes},
           AEMeasurable (fun x => ENNReal.ofReal |Tbad Q x|)
             (volume.restrict
-              (⋃ Q : {Q // Q ∈ D.cubes}, rieszSecondCubeStar Q.1)ᶜ)) ∧
+              (⋃ Q : {Q // Q ∈ D.cubes}, rieszSecondCubeStar Q.val)ᶜ)) ∧
         (∀ Q : {Q // Q ∈ D.cubes},
-          (∫⁻ x in (rieszSecondCubeStar Q.1)ᶜ,
+          (∫⁻ x in (rieszSecondCubeStar Q.val)ᶜ,
             ENNReal.ofReal |Tbad Q x|) ≤
-            C_H * ∫⁻ x in dyadicCubeSet Q.1,
-              ENNReal.ofReal |dyadicBadPart F Q.1 x|)) :
+            C_H * ∫⁻ x in dyadicCubeSet Q.val,
+              ENNReal.ofReal |dyadicBadPart F Q.val x|)) :
     volume {x | level < |rieszSecondL2MeasurableOperator hL2
       (MemLp.toLp F hF₂) x|} ≤
       ENNReal.ofReal (8 * C₂ ^ 2 * level / (level / 2) ^ 2) *
@@ -360,19 +362,19 @@ structure RieszSecondL2CZCertificate {i j : Fin 3}
     ∃ Tbad : {Q // Q ∈ D.cubes} → Vec3 → ℝ,
       Integrable (B D) volume ∧
       (∀ᵐ x ∂(volume.restrict
-          (⋃ Q : {Q // Q ∈ D.cubes}, rieszSecondCubeStar Q.1)ᶜ),
+          (⋃ Q : {Q // Q ∈ D.cubes}, rieszSecondCubeStar Q.val)ᶜ),
         ENNReal.ofReal |B D x| ≤
           ∑' Q : {Q // Q ∈ D.cubes}, ENNReal.ofReal |Tbad Q x|) ∧
       (∀ Q : {Q // Q ∈ D.cubes},
         AEMeasurable (fun x => ENNReal.ofReal |Tbad Q x|)
           (volume.restrict
-            (⋃ Q : {Q // Q ∈ D.cubes}, rieszSecondCubeStar Q.1)ᶜ)) ∧
+            (⋃ Q : {Q // Q ∈ D.cubes}, rieszSecondCubeStar Q.val)ᶜ)) ∧
         (∀ Q : {Q // Q ∈ D.cubes},
-          (∫⁻ x in (rieszSecondCubeStar Q.1)ᶜ,
+          (∫⁻ x in (rieszSecondCubeStar Q.val)ᶜ,
             ENNReal.ofReal |Tbad Q x|) ≤
           ENNReal.ofReal (64 * Real.pi * rieszSecondKernelC₂) *
-            ∫⁻ x in dyadicCubeSet Q.1,
-              ENNReal.ofReal |dyadicBadPart F Q.1 x|)
+            ∫⁻ x in dyadicCubeSet Q.val,
+              ENNReal.ofReal |dyadicBadPart F Q.val x|)
 
 /-- Explicit weak-(1,1) coefficient assembled from the decomposition and kernel bounds. -/
 def rieszSecondWeakTypeConstant : ℝ :=

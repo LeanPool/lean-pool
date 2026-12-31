@@ -123,7 +123,8 @@ lemma ScaledCoeffDerivFp_from_Sp
   rw [Int.cast_div (by exact_mod_cast Nat.factorial_dvd_factorial hpi)
     (by exact_mod_cast Nat.factorial_ne_zero p)]
   field_simp
-  simp [div_eq_mul_inv, mul_assoc, mul_left_comm]
+  simp only [Int.cast_natCast]
+  ring
 
 /-- Evaluating ``∑ₖ (cₖ / cᵏ) (x₁ᵏ + ⋯ + xₙᵏ)` at `(c a₀, …, c aₙ₋₁)` gives the scaled sum
 `(cˢ / p!) ∑ⱼ₌₀ⁿ⁻¹ Fₚ⁽ⁱ⁾(aⱼ)`. -/

@@ -234,7 +234,7 @@ theorem comp_orderIso [PartialOrder κ] (hT : IsTower T) (e : κ ≃o ι) : IsTo
 /-- Restricting a tower to a cofinal set of indices gives a tower. -/
 theorem comp_subtype {ι : Type*} [PartialOrder ι] {T : ι → Set ℕ} (hT : IsTower T) {s : Set ι}
     (hs : IsCofinal s) : IsTower fun i : s ↦ T i :=
-  hT.comp (Subtype.strictMono_coe _) (by simpa using hs)
+  hT.comp (Subtype.val_strictMono _) (by simpa using hs)
 
 end Preorder
 

@@ -111,7 +111,7 @@ abbrev Keys (p : Params q) := Bool × {i : p.Bin // i.reg}
 
 /-- Slope sector for a key. -/
 noncomputable def sector (a : Keys p) : ClockSector :=
-  a.2.2.clockSector
+  a.2.property.clockSector
 
 theorem overlap (P : Plane) :
     Nat.card {a : Keys p // (sector a).interior P} ≤ 2 := by

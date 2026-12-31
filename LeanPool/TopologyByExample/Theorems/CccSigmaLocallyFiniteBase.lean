@@ -35,7 +35,7 @@ private theorem secondCountableTopology_of_countable_layers
   apply (countable_iUnion hc).mono
   rintro s ⟨hs, hne⟩
   obtain ⟨n, hn⟩ := mem_iUnion.1 hs
-  exact mem_iUnion.2 ⟨n, ⟨⟨s, hn⟩, (nonempty_iff_ne_empty.symm).1 hne, rfl⟩⟩
+  exact mem_iUnion.2 ⟨n, ⟨⟨s, hn⟩, (ne_empty_iff_nonempty).1 hne, rfl⟩⟩
 
 /-- The countable chain condition makes a sigma-locally finite base countable. -/
 theorem secondCountableTopology_of_sigmaLocallyFiniteBase_of_ccc

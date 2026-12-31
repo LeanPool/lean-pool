@@ -677,7 +677,7 @@ theorem graphTrace_interval_decay (hη0 : 0 ≤ η) (hη : η ≤ 1) (hCg : 0 �
   have hphb2 : Real.exp (-(2 * σ) * (b - a)) ≤ ‖ph b‖ ^ 2 := by
     have h0 : 0 ≤ Real.exp (-σ * (b - a)) := (Real.exp_pos _).le
     calc Real.exp (-(2 * σ) * (b - a)) = Real.exp (-σ * (b - a)) ^ 2 := by
-          rw [← Real.exp_nat_mul]
+          rw [← Real.exp_natCast_mul]
           congr 1
           push_cast
           ring
@@ -860,11 +860,11 @@ theorem zawJetArray_ae_zero {N : ℕ} (κ : Fin (N + 1) → ι → ℕ)
     (U : ∀ p : Fin (N + 1) × ι, PlaneHk Set.univ (κ p.1 p.2 + 1) (h p.2))
     (i i' : Fin (N + 1) × ι) (d : admissibleOrders (fun p => κ p.1 p.2) D i i')
     (hU : U i' = 0) : ∀ᵐ z ∂(volume : Measure (Vec 2)), wordChainJetArray κ U i i' d z = 0 := by
-  have hj : d.1 - 1 ≤ κ i'.1 i'.2 + 1 := by
-    have hd := (Finset.mem_filter.mp d.2).2
+  have hj : d.val - 1 ≤ κ i'.1 i'.2 + 1 := by
+    have hd := (Finset.mem_filter.mp d.property).2
     dsimp only at hd
     omega
-  have hae := ae_all_iff.mpr fun word : DerivativeWord2 (d.1 - 1) =>
+  have hae := ae_all_iff.mpr fun word : DerivativeWord2 (d.val - 1) =>
     planeJetOrder_zero_ae (E := h i'.2) (K := κ i'.1 i'.2 + 1) hj word
   filter_upwards [hae] with z hz
   apply PiLp.ext
@@ -925,14 +925,15 @@ theorem zawFrame_level_succ {K : ScalarConstants} {g₁ : ℝ}
     have : slowEvalCoefficient
         (fun f z => taylorSlow (if (F.letters k).positive then 1 else 0)
           (F.letters k).slow f F.X₀ ((F.ϖ * F.ηg) • z))
-        ((F.letters k).edge x u ⟨d.1, (Finset.mem_filter.mp d.2).1⟩) r z = 0 := by
+        ((F.letters k).edge x u ⟨d.val, (Finset.mem_filter.mp d.property).1⟩) r z = 0 := by
       refine zawSlowEvalCoefficient_eq_zero
         (fun f z => taylorSlow (if (F.letters k).positive then 1 else 0)
           (F.letters k).slow f F.X₀ ((F.ϖ * F.ηg) • z))
         (fun z' => zaw_taylorSlow_zero _ _ _ _) _ r z ?_
       intro γ hγ
       obtain ⟨i, rfl⟩ := List.get_of_mem hγ
-      by_cases hm : (((F.letters k).edge x u ⟨d.1, (Finset.mem_filter.mp d.2).1⟩).get i).map = 0
+      by_cases hm : (((F.letters k).edge x u ⟨d.val,
+        (Finset.mem_filter.mp d.property).1⟩).get i).map = 0
       · exact Or.inl hm
       · exact Or.inr fun w X z' => hr x u _ i hm w X z'
     rw [this]

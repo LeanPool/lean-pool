@@ -85,7 +85,7 @@ theorem dualSlopeCost_hasDerivAt_of_useful
     (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
-    ∀ p : ℝ, |p| < μ.1 (pt2 0 1) → ∃ tp : ℝ,
+    ∀ p : ℝ, |p| < μ.val (pt2 0 1) → ∃ tp : ℝ,
       (∀ t : ℝ, deriv (slopeCost μ) t = p ↔ t = tp) ∧
       (∀ t : ℝ, slopeCost μ tp - p * tp ≤ slopeCost μ t - p * t) ∧
       dualSlopeCost μ p = slopeCost μ tp - p * tp ∧
@@ -102,7 +102,7 @@ theorem abs_deriv_slopeCost_add_lt_of_useful
     (hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
     ∃ κ : ℝ, 0 < κ ∧ ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ x : ℝ, |x| ≤ κ →
-      |deriv (slopeCost μ) t + x| < μ.1 (pt2 0 1) := by
+      |deriv (slopeCost μ) t + x| < μ.val (pt2 0 1) := by
   exact @abs_deriv_slopeCost_add_lt_of_useful_of_inputs
     @exists_abs_deriv_slopeCost_le_of_useful
     F _ hU P _ hP μ hμ

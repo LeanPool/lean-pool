@@ -39,14 +39,14 @@ noncomputable def markedPolynomialLayer (v : I → L) (w : I → ℕ) (marked : 
     (d k l : ℕ) : Submodule ℚ (VectorPolynomial σ ℚ L) where
   carrier := {p | ∀ α, coefficients p α ∈
     markedLieSpan v w marked d (k + Finsupp.weight (fun _ : σ => 1) α) l}
-  zero_mem' := by intro α; simp only [map_zero, Finsupp.zero_apply, Submodule.zero_mem]
+  zero_mem' := by intro α; simp only [map_zero, zero_apply, Submodule.zero_mem]
   add_mem' hp hq := by
     intro α
-    simpa only [map_add, Finsupp.add_apply] using (markedLieSpan v w marked _ _ _).add_mem
+    simpa only [map_add, add_apply] using (markedLieSpan v w marked _ _ _).add_mem
       (hp α) (hq α)
   smul_mem' c p hp := by
     intro α
-    simpa only [map_smul, Finsupp.smul_apply] using (markedLieSpan v w marked _ _ _).smul_mem
+    simpa only [map_smul, smul_apply] using (markedLieSpan v w marked _ _ _).smul_mem
       c (hp α)
 
 theorem markedPolynomialLayer_antitone (v : I → L) (w : I → ℕ) (marked : I → Bool)
@@ -134,7 +134,7 @@ theorem markedPolynomialLayer_terminal {s r : ℕ} (F : DegreeRankLieFiltration 
   have h := markedLieSpan_antitone v w marked le_rfl
     (Nat.le_add_right (s + 1) _) le_rfl (hp α)
   simpa only [markedLieSpan_marked_terminal F v w marked hw hv, Submodule.mem_bot,
-    map_zero, Finsupp.zero_apply] using h
+    map_zero, zero_apply] using h
 
 end Erdos3
 
@@ -177,7 +177,7 @@ theorem markedPolynomialLayer_degree_terminal {s r : ℕ} (F : DegreeRankLieFilt
   ext α
   have h := markedLieSpan_le_layer F v w marked hv (s + 1) _ l (hp α)
   rw [F.layer_eq_bot_of_past_top (Or.inl (Nat.lt_succ_self s)), Submodule.mem_bot] at h
-  simpa only [map_zero, Finsupp.zero_apply] using h
+  simpa only [map_zero, zero_apply] using h
 
 end Erdos3
 

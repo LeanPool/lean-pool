@@ -66,12 +66,12 @@ theorem exists_subseq_tendstoUniformlyOn_of_lipschitzWith {γ : ℕ → ℝ → 
   -- Lift the curves (restricted to the compact `[0,1]`) to bounded continuous functions.
   set F : ℕ → BoundedContinuousFunction (↥I) ℂ :=
     fun n => BoundedContinuousFunction.mkOfCompact
-      ⟨fun x => γ n x.1, ((hlip n).continuous.comp continuous_subtype_val)⟩ with hFdef
+      ⟨fun x => γ n x.val, ((hlip n).continuous.comp continuous_subtypeVal)⟩ with hFdef
   set A : Set (BoundedContinuousFunction (↥I) ℂ) := Set.range F with hAdef
   have hFmem : ∀ (f : BoundedContinuousFunction (↥I) ℂ) (x : ↥I),
       f ∈ A → f x ∈ Metric.closedBall (0 : ℂ) R := by
     rintro f x ⟨n, rfl⟩
-    exact hbd n x.1 x.2
+    exact hbd n x.val x.property
   -- Equi-Lipschitz ⇒ equicontinuous.
   have hequi : Equicontinuous
       (fun (x : ↥A) => ⇑(↑x : BoundedContinuousFunction (↥I) ℂ)) := by
@@ -980,7 +980,7 @@ private lemma lipschitzWith_chain_interpolant {n : ℕ} {γ : ℝ → ℂ} {Z : 
 
 private lemma weighted_length_of_chain_interpolant {n : ℕ} (z : Fin (n + 1) → ℂ)
     {γ : ℝ → ℂ} {Z : ℕ → ℂ} {d c : ℕ → ℝ} {S h L : ℝ} (h0 : 0 < h)
-    (hZcs : ∀ i : Fin n, Z i.1 = z i.castSucc) (hZsu : ∀ i : Fin n, Z (i.1 + 1) = z i.succ)
+    (hZcs : ∀ i : Fin n, Z i.val = z i.castSucc) (hZsu : ∀ i : Fin n, Z (i.val + 1) = z i.succ)
     (hd_eq : ∀ i, d i = dist (Z i) (Z (i + 1))) (hZnorm : ∀ i, ‖Z (i + 1) - Z i‖ = d i)
     (hd0 : ∀ i, 0 ≤ d i) (hdh : ∀ i, d i ≤ h)
     (hSdef : S = ∑ i ∈ Finset.range n, d i) (hSpos : 0 < S) (hSL : S ≤ L)
@@ -1101,6 +1101,35 @@ private lemma weighted_length_of_chain_interpolant {n : ℕ} (z : Fin (n + 1) �
         have : (Kg : ℝ) * h * S ≤ Kg * h * L := mul_le_mul_of_nonneg_left hSL hKgh
         linarith
 
+/-- A parameter in `[0, 1]` lies between two consecutive breakpoints. -/
+private lemma exists_breakpoint_interval {n : ℕ} (hn : 1 ≤ n) {c : ℕ → ℝ} (hc0 : c 0 = 0)
+    (hcn : c n = 1) {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 1) :
+    ∃ k, k < n ∧ c k ≤ t ∧ t ≤ c (k + 1) := by
+  have hn' : 0 < n := hn
+  set P : Finset ℕ := (Finset.range n).filter (fun i => c i ≤ t) with hPdef
+  have hP0 : 0 ∈ P := by
+    rw [hPdef]
+    refine Finset.mem_filter.mpr ⟨Finset.mem_range.mpr hn', ?_⟩
+    rw [hc0]
+    exact ht0
+  have hPne : P.Nonempty := ⟨0, hP0⟩
+  refine ⟨P.max' hPne, ?_, ?_, ?_⟩
+  · exact Finset.mem_range.mp (Finset.mem_filter.mp (P.max'_mem hPne)).1
+  · exact (Finset.mem_filter.mp (P.max'_mem hPne)).2
+  · set k := P.max' hPne with hkdef
+    by_cases hk1 : k + 1 < n
+    · by_contra hcon
+      rw [not_le] at hcon
+      have hmem : k + 1 ∈ P := by
+        rw [hPdef]
+        exact Finset.mem_filter.mpr ⟨Finset.mem_range.mpr hk1, hcon.le⟩
+      have := P.le_max' _ hmem
+      omega
+    · have hkn : k < n := Finset.mem_range.mp (Finset.mem_filter.mp (P.max'_mem hPne)).1
+      have hk1n : k + 1 = n := by omega
+      rw [hk1n, hcn]
+      exact ht1
+
 /-- **Chain interpolation with weighted-length control.** A discrete chain
 `z 0, …, z n` with steps `≤ h` and total step length `≤ L` interpolates to a single
 Lipschitz curve `γ` (arclength-proportional piecewise-linear parametrization on `[0,1]`)
@@ -1113,26 +1142,21 @@ segment contributes exactly its length to the arc-length measure.
 
 The quantifier over `g` is inside the conclusion: one interpolating curve works for every
 Lipschitz weight simultaneously (the curve depends only on the chain). -/
-theorem exists_lipschitz_interpolation {n : ℕ} (hn : 1 ≤ n) (z : Fin (n + 1) → ℂ)
-    {h : ℝ} (h0 : 0 < h)
-    (hstep : ∀ i : Fin n, dist (z i.castSucc) (z i.succ) ≤ h) {L : ℝ}
-    (hL : ∑ i : Fin n, dist (z i.castSucc) (z i.succ) ≤ L) :
-    ∃ γ : ℝ → ℂ, γ 0 = z 0 ∧ γ 1 = z (Fin.last n) ∧
-      LipschitzWith (Real.toNNReal L) γ ∧
-      (∀ t ∈ Set.Icc (0 : ℝ) 1, ∃ i : Fin n, γ t ∈ segment ℝ (z i.castSucc) (z i.succ)) ∧
-      ∀ (g : ℂ → ℝ) (Kg : ℝ≥0), LipschitzWith Kg g → (∀ w, 0 ≤ g w) →
-        arcLengthLineIntegral (fun w => ENNReal.ofReal (g w)) γ
-          ≤ ENNReal.ofReal
-              (∑ i : Fin n, g (z i.castSucc) * dist (z i.castSucc) (z i.succ)
-                + Kg * h * L) := by
+theorem exists_lipschitz_interpolation {n : ℕ} (hn : 1 ≤ n) (z : Fin (n + 1) → ℂ) {h : ℝ} (h0 : 0
+    < h) (hstep : ∀ i : Fin n, dist (z i.castSucc) (z i.succ) ≤ h) {L : ℝ} (hL : ∑ i : Fin n, dist
+    (z i.castSucc) (z i.succ) ≤ L) : ∃ γ : ℝ → ℂ, γ 0 = z 0 ∧ γ 1 = z (Fin.last n) ∧ LipschitzWith
+    (Real.toNNReal L) γ ∧ (∀ t ∈ Set.Icc (0 : ℝ) 1, ∃ i : Fin n, γ t ∈ segment ℝ (z i.castSucc) (z
+    i.succ)) ∧ ∀ (g : ℂ → ℝ) (Kg : ℝ≥0), LipschitzWith Kg g → (∀ w, 0 ≤ g w) →
+    arcLengthLineIntegral (fun w => ENNReal.ofReal (g w)) γ ≤ ENNReal.ofReal (∑ i : Fin n, g (z
+    i.castSucc) * dist (z i.castSucc) (z i.succ) + Kg * h * L) := by
   classical
   -- ℕ-indexed vertices, constant beyond index `n`.
   set Z : ℕ → ℂ := fun k => z ⟨min k n, Nat.lt_succ_of_le (min_le_right k n)⟩ with hZdef
-  have hZcs : ∀ i : Fin n, Z i.1 = z i.castSucc := by
+  have hZcs : ∀ i : Fin n, Z i.val = z i.castSucc := by
     intro i
     rw [hZdef]
     exact congrArg z (Fin.ext (min_eq_left i.isLt.le))
-  have hZsu : ∀ i : Fin n, Z (i.1 + 1) = z i.succ := by
+  have hZsu : ∀ i : Fin n, Z (i.val + 1) = z i.succ := by
     intro i
     rw [hZdef]
     exact congrArg z (Fin.ext (min_eq_left (Nat.succ_le_of_lt i.isLt)))
@@ -1157,8 +1181,7 @@ theorem exists_lipschitz_interpolation {n : ℕ} (hn : 1 ≤ n) (z : Fin (n + 1)
       rwa [← hZcs ⟨i, hi⟩, ← hZsu ⟨i, hi⟩, ← hd_eq] at this
     · have hZeq : Z i = Z (i + 1) := by
         rw [hZdef]
-        exact congrArg z (Fin.ext
-          ((min_eq_right (not_lt.mp hi)).trans
+        exact congrArg z (Fin.ext ((min_eq_right (not_lt.mp hi)).trans
             (min_eq_right ((not_lt.mp hi).trans (Nat.le_succ i))).symm))
       rw [hd_eq, ← hZeq, dist_self]
       exact h0.le
@@ -1195,8 +1218,7 @@ theorem exists_lipschitz_interpolation {n : ℕ} (hn : 1 ≤ n) (z : Fin (n + 1)
       ?_, ?_⟩
     · intro t _
       refine ⟨⟨0, hn⟩, ?_⟩
-      have h00 : (⟨0, hn⟩ : Fin n).castSucc = (0 : Fin (n + 1)) := by
-        ext; simp
+      have h00 : (⟨0, hn⟩ : Fin n).castSucc = (0 : Fin (n + 1)) := by ext; simp
       rw [h00]
       exact left_mem_segment ℝ _ _
     · intro g Kg hglip hg0
@@ -1230,9 +1252,8 @@ theorem exists_lipschitz_interpolation {n : ℕ} (hn : 1 ≤ n) (z : Fin (n + 1)
     -- The interpolating curve.
     set γ : ℝ → ℂ := fun t =>
       Z 0 + ∑ i ∈ Finset.range n, ((u i t - c i) * (S / d i)) • (Z (i + 1) - Z i) with hγdef
-    have hγ_eq : ∀ t, γ t
-        = Z 0 + ∑ i ∈ Finset.range n, ((u i t - c i) * (S / d i)) • (Z (i + 1) - Z i) :=
-      fun t => by rw [hγdef]
+    have hγ_eq : ∀ t, γ t = Z 0 + ∑ i ∈ Finset.range n, ((u i t - c i) * (S / d i)) • (Z (i + 1) -
+      Z i) := fun t => by rw [hγdef]
     -- A completed piece contributes exactly its segment vector.
     have hterm_full : ∀ i,
         ((c (i + 1) - c i) * (S / d i)) • (Z (i + 1) - Z i) = Z (i + 1) - Z i := by
@@ -1251,8 +1272,7 @@ theorem exists_lipschitz_interpolation {n : ℕ} (hn : 1 ≤ n) (z : Fin (n + 1)
     -- Endpoints.
     have hγ0 : γ 0 = z 0 := by
       rw [hγ_eq]
-      have hzero : ∀ i ∈ Finset.range n,
-          ((u i 0 - c i) * (S / d i)) • (Z (i + 1) - Z i) = 0 := by
+      have hzero : ∀ i ∈ Finset.range n, ((u i 0 - c i) * (S / d i)) • (Z (i + 1) - Z i) = 0 := by
         intro i _
         have hui : u i 0 = c i := by
           rw [hu_eq, max_eq_right (hc_nonneg i)]
@@ -1274,38 +1294,11 @@ theorem exists_lipschitz_interpolation {n : ℕ} (hn : 1 ≤ n) (z : Fin (n + 1)
       rw [Finset.sum_congr rfl hfull, Finset.sum_range_sub Z n, ← hZn]
       abel
     have hγlip := lipschitzWith_chain_interpolant hS0 hSL hd0 hZnorm hcmono hu_eq hu_mono hγ_eq
-    -- Locating the active piece.
-    have hfind : ∀ t : ℝ, 0 ≤ t → t ≤ 1 → ∃ k, k < n ∧ c k ≤ t ∧ t ≤ c (k + 1) := by
-      intro t ht0 ht1
-      have hn' : 0 < n := hn
-      set P : Finset ℕ := (Finset.range n).filter (fun i => c i ≤ t) with hPdef
-      have hP0 : 0 ∈ P := by
-        rw [hPdef]
-        refine Finset.mem_filter.mpr ⟨Finset.mem_range.mpr hn', ?_⟩
-        rw [hc0]
-        exact ht0
-      have hPne : P.Nonempty := ⟨0, hP0⟩
-      refine ⟨P.max' hPne, ?_, ?_, ?_⟩
-      · exact Finset.mem_range.mp (Finset.mem_filter.mp (P.max'_mem hPne)).1
-      · exact (Finset.mem_filter.mp (P.max'_mem hPne)).2
-      · set k := P.max' hPne with hkdef
-        by_cases hk1 : k + 1 < n
-        · by_contra hcon
-          rw [not_le] at hcon
-          have hmem : k + 1 ∈ P := by
-            rw [hPdef]
-            exact Finset.mem_filter.mpr ⟨Finset.mem_range.mpr hk1, hcon.le⟩
-          have := P.le_max' _ hmem
-          omega
-        · have hkn : k < n := Finset.mem_range.mp (Finset.mem_filter.mp (P.max'_mem hPne)).1
-          have hk1n : k + 1 = n := by omega
-          rw [hk1n, hcn]
-          exact ht1
     -- Trace on the chain segments.
     have htrace : ∀ t ∈ Set.Icc (0 : ℝ) 1,
         ∃ i : Fin n, γ t ∈ segment ℝ (z i.castSucc) (z i.succ) := by
       rintro t ⟨ht0, ht1⟩
-      obtain ⟨k, hkn, hck, htk⟩ := hfind t ht0 ht1
+      obtain ⟨k, hkn, hck, htk⟩ := exists_breakpoint_interval hn hc0 hcn ht0 ht1
       refine ⟨⟨k, hkn⟩, ?_⟩
       rw [← hZcs ⟨k, hkn⟩, ← hZsu ⟨k, hkn⟩]
       change γ t ∈ segment ℝ (Z k) (Z (k + 1))

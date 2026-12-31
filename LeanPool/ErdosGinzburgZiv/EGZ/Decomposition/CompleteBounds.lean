@@ -32,22 +32,22 @@ variable {p d : ℕ} [Fact p.Prime] {f : FpCoord p d → ℕ}
 open Classical in
 theorem extra_le_count (x : (D.split hp hδ hsmall).flag.Node) :
     D.extra hp hδ hsmall x ≤ D.count := by
-  change (if x.1.1.2 = 0 then D.count else 0) ≤ D.count
+  change (if x.val.val.2 = 0 then D.count else 0) ≤ D.count
   split_ifs <;> omega
 
 open Classical in
 theorem selected_of_extra_pos (x : (D.split hp hδ hsmall).flag.Node)
     (hx : 0 < D.extra hp hδ hsmall x) (v : FpCoord p d)
     (hv : (D.split hp hδ hsmall).cumulativeWeight x v ≠ 0) : v ∈ D.selectedSet := by
-  have hlayer : x.1.1.2 = 0 := by
+  have hlayer : x.val.val.2 = 0 := by
     by_contra h
-    change 0 < (if x.1.1.2 = 0 then D.count else 0) at hx
+    change 0 < (if x.val.val.2 = 0 then D.count else 0) at hx
     rw [ite_eq_right h] at hx
     exact Nat.not_lt_zero _ hx
-  have hbase : x.1.1.1 ≤ D.prunedAnchor hp hδ hsmall := x.1.2 hlayer
+  have hbase : x.val.val.1 ≤ D.prunedAnchor hp hδ hsmall := x.val.property hlayer
   rw [LowerTransfer.cumulativeWeight_projection] at hv
   rw [LocalizedPruning.cumulativeWeight_below Φ anchor D.selectedSet
-    (D.selected_nonzero hδ hsmall) hp x.1.1.1 hbase] at hv
+    (D.selected_nonzero hδ hsmall) hp x.val.val.1 hbase] at hv
   by_contra h
   exact hv (ite_eq_right h)
 
@@ -58,9 +58,9 @@ theorem slabCoordinates_bound (ht : Monotone t)
     (hv : (D.split hp hδ hsmall).cumulativeWeight x v ≠ 0) :
     latticeSupNorm (EGZ.slabCoordinates (D.extra hp hδ hsmall x) D.chain.direction v) ≤
       t D.count := by
-  by_cases hlayer : x.1.1.2 = 0
+  by_cases hlayer : x.val.val.2 = 0
   · have heq : D.extra hp hδ hsmall x = D.count := by
-      change (if x.1.1.2 = 0 then D.count else 0) = D.count
+      change (if x.val.val.2 = 0 then D.count else 0) = D.count
       rw [ite_eq_left hlayer]
     rw [heq]
     by_cases hk : D.count = 0
@@ -71,7 +71,7 @@ theorem slabCoordinates_bound (ht : Monotone t)
     · apply EGZ.slabCoordinates_bound D.chain.direction t ht htsmall
       exact D.selected_of_extra_pos hp hδ hsmall x (by rw [heq]; omega) v hv
   · have heq : D.extra hp hδ hsmall x = 0 := by
-      change (if x.1.1.2 = 0 then D.count else 0) = 0
+      change (if x.val.val.2 = 0 then D.count else 0) = 0
       rw [ite_eq_right hlayer]
     rw [latticeSupNorm_le_iff]
     intro i

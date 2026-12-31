@@ -65,7 +65,7 @@ private lemma partialWeight_total {m : ℕ} (p : Fin m → ℝ) :
   rw [Finset.sum_fin_eq_sum_range]
 
 private def stepInterval {m : ℕ} (p : Fin m → ℝ) (r : Fin m) : Set ℝ :=
-  Set.Ioc (partialWeight p r.1) (partialWeight p (r.1 + 1))
+  Set.Ioc (partialWeight p r.val) (partialWeight p (r.val + 1))
 
 private lemma measurableSet_stepInterval {m : ℕ} (p : Fin m → ℝ) (r : Fin m) :
     MeasurableSet (stepInterval p r) := by
@@ -74,10 +74,10 @@ private lemma measurableSet_stepInterval {m : ℕ} (p : Fin m → ℝ) (r : Fin 
 private lemma stepInterval_measureReal {m : ℕ} (p : Fin m → ℝ)
     (hp : ∀ r, 0 ≤ p r) (r : Fin m) :
     volume.real (stepInterval p r) = p r := by
-  have hle : partialWeight p r.1 ≤ partialWeight p (r.1 + 1) :=
-    partialWeight_mono_succ p hp r.1
+  have hle : partialWeight p r.val ≤ partialWeight p (r.val + 1) :=
+    partialWeight_mono_succ p hp r.val
   rw [stepInterval, Real.volume_real_Ioc_of_le hle]
-  rw [partialWeight_succ p r.2]
+  rw [partialWeight_succ p r.isLt]
   ring
 
 private lemma stepInterval_subset_Ioc {m : ℕ} (p : Fin m → ℝ)
@@ -86,9 +86,9 @@ private lemma stepInterval_subset_Ioc {m : ℕ} (p : Fin m → ℝ)
   intro x hx
   rcases hx with ⟨hlx, hxu⟩
   constructor
-  · exact lt_of_le_of_lt (partialWeight_nonneg p hp r.1) hlx
-  · have hle_total : partialWeight p (r.1 + 1) ≤ partialWeight p m :=
-      partialWeight_mono p hp (Nat.succ_le_of_lt r.2)
+  · exact lt_of_le_of_lt (partialWeight_nonneg p hp r.val) hlx
+  · have hle_total : partialWeight p (r.val + 1) ≤ partialWeight p m :=
+      partialWeight_mono p hp (Nat.succ_le_of_lt r.isLt)
     rw [partialWeight_total p, hpsum] at hle_total
     exact hxu.trans hle_total
 
@@ -97,18 +97,18 @@ private lemma disjoint_stepInterval {m : ℕ} (p : Fin m → ℝ) (hp : ∀ r, 0
     Disjoint (stepInterval p r) (stepInterval p s) := by
   rw [Set.disjoint_left]
   intro x hxr hxs
-  have hval_ne : r.1 ≠ s.1 := by
+  have hval_ne : r.val ≠ s.val := by
     intro hval
     exact hrs (Fin.ext hval)
   rcases lt_or_gt_of_ne hval_ne with hlt | hgt
-  · have hle_rs : r.1 + 1 ≤ s.1 := by omega
-    have hmono : partialWeight p (r.1 + 1) ≤ partialWeight p s.1 :=
+  · have hle_rs : r.val + 1 ≤ s.val := by omega
+    have hmono : partialWeight p (r.val + 1) ≤ partialWeight p s.val :=
       partialWeight_mono p hp hle_rs
     rcases hxr with ⟨_, hxru⟩
     rcases hxs with ⟨hsl, _⟩
     linarith
-  · have hle_sr : s.1 + 1 ≤ r.1 := by omega
-    have hmono : partialWeight p (s.1 + 1) ≤ partialWeight p r.1 :=
+  · have hle_sr : s.val + 1 ≤ r.val := by omega
+    have hmono : partialWeight p (s.val + 1) ≤ partialWeight p r.val :=
       partialWeight_mono p hp hle_sr
     rcases hxs with ⟨_, hxsu⟩
     rcases hxr with ⟨hrl, _⟩

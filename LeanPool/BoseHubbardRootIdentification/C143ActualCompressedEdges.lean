@@ -56,13 +56,13 @@ private theorem diagonal_coeff (A : Op V) (a : (Option V →₀ ℕ) → ℂ)
   classical
   induction p using MvPolynomial.induction_on' with
   | monomial m z =>
-    rw [hA, MvPolynomial.coeff_smul, smul_eq_mul, MvPolynomial.coeff_monomial]
-    by_cases h : m = t
+    rw [hA, AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul, MvPolynomial.coeff_monomial]
+    by_cases h : t = m
     · subst t
       simp
     · simp [h]
   | add p q hp hq =>
-    simp only [map_add, AddMonoidAlgebra.coeff_add, Finsupp.add_apply, hp, hq, mul_add]
+    simp only [map_add, AddMonoidAlgebra.coeff_add, add_apply, hp, hq, mul_add]
 
 private theorem collectiveSelector_coeff (L q : ℕ) (p : Poly V)
     (t : Option V →₀ ℕ) :
@@ -88,8 +88,8 @@ private theorem diagonal_comm_coeff (A B : Op V) (a : (Option V →₀ ℕ) → 
     (m t : Option V →₀ ℕ) (z : ℂ) :
     (comm A B (MvPolynomial.monomial m z)).coeff t =
       (a t - a m) * (B (MvPolynomial.monomial m z)).coeff t := by
-  rw [comm_apply, MvPolynomial.coeff_sub, diagonal_coeff A a hA, hA,
-    map_smul, MvPolynomial.coeff_smul, smul_eq_mul]
+  rw [comm_apply, AddMonoidAlgebra.coeff_sub_apply, diagonal_coeff A a hA, hA,
+    map_smul, AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul]
   ring
 
 private theorem filteredHop_coeff_monomial (G : SimpleGraph (Option V)) (J U : ℂ)
@@ -101,7 +101,7 @@ private theorem filteredHop_coeff_monomial (G : SimpleGraph (Option V)) (J U : �
         (selectorValue (shellMass (Fintype.card V) + 1) (3 * i.val + 1) t -
          selectorValue (shellMass (Fintype.card V) + 1) (3 * i.val + 1) m) *
         (interiorDrift G J U (MvPolynomial.monomial m z)).coeff t := by
-  rw [filteredHop, LinearMap.smul_apply, MvPolynomial.coeff_smul, smul_eq_mul,
+  rw [filteredHop, LinearMap.smul_apply, AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul,
     diagonal_comm_coeff (downSelector j) _ _
       (fun m z => occupation_monomial (ellC _ _) m z),
     diagonal_comm_coeff (upSelector i) _ _
@@ -115,11 +115,11 @@ private theorem filteredRootReverse_coeff_monomial (G : SimpleGraph (Option V))
       (selectorValue (shellMass (Fintype.card V) + 1) (3 * i.val + 1) m -
        selectorValue (shellMass (Fintype.card V) + 1) (3 * i.val + 1) t) *
         (b G (MvPolynomial.monomial m z)).coeff t := by
-  rw [filteredRootReverse, comm_apply, MvPolynomial.coeff_sub]
+  rw [filteredRootReverse, comm_apply, AddMonoidAlgebra.coeff_sub_apply]
   rw [show upSelector i (MvPolynomial.monomial m z) =
       selectorValue (shellMass (Fintype.card V) + 1) (3 * i.val + 1) m •
         MvPolynomial.monomial m z from occupation_monomial (ellC _ _) m z,
-    map_smul, MvPolynomial.coeff_smul, smul_eq_mul]
+    map_smul, AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul]
   change selectorValue (shellMass (Fintype.card V) + 1) (3 * i.val + 1) m *
       (b G (MvPolynomial.monomial m z)).coeff t -
     (collectiveSelector (shellMass (Fintype.card V) + 1) (3 * i.val + 1)
@@ -356,7 +356,7 @@ theorem compressedHop_assignment (G : SimpleGraph (Option V)) (J U : ℝ)
   apply MvPolynomial.ext
   intro t
   rw [compressedHop_assignment_coeff G J U hJ r e i j hij z t]
-  split_ifs <;> simp_all [MvPolynomial.coeff_monomial, eq_comm]
+  split_ifs <;> simp_all [MvPolynomial.coeff_monomial]
 
 theorem compressedRoot_assignment (G : SimpleGraph (Option V))
     (r : ℕ) (e : V ≃ Fin (Fintype.card V)) (i : Fin (Fintype.card V)) (z : ℂ) :
@@ -365,7 +365,7 @@ theorem compressedRoot_assignment (G : SimpleGraph (Option V))
   apply MvPolynomial.ext
   intro t
   rw [compressedRoot_assignment_coeff G r e i z t]
-  split_ifs <;> simp_all [MvPolynomial.coeff_monomial, eq_comm]
+  split_ifs <;> simp_all [MvPolynomial.coeff_monomial]
 
 theorem compressedHop_monomial_off_shell (G : SimpleGraph (Option V)) (J U : ℝ)
     (i j : Fin (Fintype.card V)) (m : Option V →₀ ℕ) (z : ℂ)

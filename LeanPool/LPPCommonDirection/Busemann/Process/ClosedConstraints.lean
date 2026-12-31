@@ -58,7 +58,7 @@ private theorem ae_closed_of_horizon_cutoff
     let U : Set (Fin (n + 1)) := {u | u.val < K}
     have hU : MeasurableSet U := MeasurableSet.of_discrete
     have hcard : Fintype.card U ≤ K := by
-      let inject : U → Fin K := fun u => ⟨u.1.val, u.2⟩
+      let inject : U → Fin K := fun u => ⟨u.val.val, u.property⟩
       have hinj : Function.Injective inject := by
         intro a b hab
         apply Subtype.ext

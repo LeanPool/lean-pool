@@ -5391,7 +5391,7 @@ private theorem hammingRetentionProbability_mul_wordCount_eq_exp
   have hwords :
       ((2 ^ dimension : ℕ) : ℝ) =
         Real.exp ((dimension : ℝ) * Real.log 2) := by
-    rw [Real.exp_nat_mul, Real.exp_log (by norm_num)]
+    rw [Real.exp_natCast_mul, Real.exp_log (by norm_num)]
     norm_cast
   unfold hammingRetentionProbability
   rw [hwords, ← Real.exp_add]
@@ -5407,10 +5407,10 @@ private theorem hammingRetentionProbability_sq_mul_wordCount_eq_exp
   have hwords :
       ((2 ^ dimension : ℕ) : ℝ) =
         Real.exp ((dimension : ℝ) * Real.log 2) := by
-    rw [Real.exp_nat_mul, Real.exp_log (by norm_num)]
+    rw [Real.exp_natCast_mul, Real.exp_log (by norm_num)]
     norm_cast
   unfold hammingRetentionProbability
-  rw [hwords, ← Real.exp_nat_mul, ← Real.exp_add]
+  rw [hwords, ← Real.exp_natCast_mul, ← Real.exp_add]
   congr 1
   push_cast
   ring
@@ -6338,7 +6338,7 @@ private theorem badPairLayerRetentionBound_eq_exp
             norm_cast
       _ = Real.exp
           (((dimension * parentCount : ℕ) : ℝ) * Real.log 2) := by
-            rw [Real.exp_nat_mul, Real.exp_log (by norm_num)]
+            rw [Real.exp_natCast_mul, Real.exp_log (by norm_num)]
   have hprofile :
       (((parentCount.choose 2 + 1) ^ (3 * dimension) : ℕ) : ℝ) =
         Real.exp
@@ -6352,7 +6352,7 @@ private theorem badPairLayerRetentionBound_eq_exp
       _ = Real.exp
           (((3 * dimension : ℕ) : ℝ) *
             Real.log ((parentCount.choose 2 + 1 : ℕ) : ℝ)) := by
-              rw [Real.exp_nat_mul, Real.exp_log (by positivity)]
+              rw [Real.exp_natCast_mul, Real.exp_log (by positivity)]
   have hretention :
       hammingRetentionProbability dimension ^
           (parentCount.choose 2) =
@@ -6360,7 +6360,7 @@ private theorem badPairLayerRetentionBound_eq_exp
           ((parentCount.choose 2 : ℝ) *
             (-(midpointBeta * (dimension : ℝ) * Real.log 2))) := by
     unfold hammingRetentionProbability
-    rw [Real.exp_nat_mul]
+    rw [Real.exp_natCast_mul]
   rw [hparent, hprofile, hretention,
     ← Real.exp_add, ← Real.exp_add, ← Real.exp_add]
   apply congrArg Real.exp
@@ -6490,7 +6490,7 @@ private theorem exp_neg_dimension_log_two (dimension : ℕ) :
     _ = (Real.exp ((dimension : ℝ) * Real.log 2))⁻¹ :=
       Real.exp_neg _
     _ = ((2 : ℝ) ^ dimension)⁻¹ := by
-      rw [Real.exp_nat_mul, Real.exp_log (by norm_num)]
+      rw [Real.exp_natCast_mul, Real.exp_log (by norm_num)]
     _ = ((1 / 2 : ℝ) ^ dimension) := by
       rw [← inv_pow]
       norm_num
@@ -7540,7 +7540,7 @@ private theorem retainedHammingHost_edgeFinset_card
         simp only [Bool.false_eq_true] at hside
     · intro edge hedge
       induction edge using Sym2.inductionOn with
-      | hf first second =>
+      | mk first second =>
         have hadj :
             (retainedHammingHost dimension radius retained).Adj
               first second := by

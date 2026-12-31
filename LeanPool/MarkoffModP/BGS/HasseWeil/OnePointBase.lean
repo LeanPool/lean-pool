@@ -106,26 +106,26 @@ theorem finiteExtensionOnePointRiemannSpace_zero_moduleFinite
     IsLocalization.AtPrime.isDiscreteValuationRing_of_dedekind_domain
       (RatFuncInfinityIntegralClosure K L)
       (primeOverHeightOne (ratFuncInfinityPlace K) Q).ne_bot R
-  let : Finite Q.1.ResidueField :=
+  let : Finite Q.val.ResidueField :=
     finiteExtensionInfinityPlace_residueField_finite (K := K) (L := L) Q
   let V := finiteExtensionOnePointRiemannSpace K L P 0
   have hliftExists : ∀ x : V, ∃ r : R,
-      (x.1 : L) = finiteExtensionInfinityPlaceLocalizationToField
+      (x.val : L) = finiteExtensionInfinityPlaceLocalizationToField
         (K := K) (L := L) Q r := by
     intro x
     apply finiteExtensionInfinityPlace_exists_local_lift_of_orderTop_nonnegative
-      (K := K) (L := L) Q x.1
-    by_cases hx0 : x.1 = 0
+      (K := K) (L := L) Q x.val
+    by_cases hx0 : x.val = 0
     · simp only [finiteExtensionInfinityPlaceLocalOrderTop, hx0]
       erw [finitePlaceOrderTop_zero]
       exact le_top
-    · rw [finiteExtensionInfinityPlaceLocalOrderTop_eq_globalOrder Q x.1 hx0]
+    · rw [finiteExtensionInfinityPlaceLocalOrderTop_eq_globalOrder Q x.val hx0]
       have hxmem :=
-        (mem_finiteExtensionOnePointRiemannSpace_iff K L P 0 x.1).mp x.2
+        (mem_finiteExtensionOnePointRiemannSpace_iff K L P 0 x.val).mp x.property
       rcases hxmem with hxmem | ⟨_, hP, hAway⟩
       · exact (hx0 hxmem).elim
       · have hnonneg :
-            0 ≤ finiteExtensionPrincipalDivisor K L x.1 (.inr Q) := by
+            0 ≤ finiteExtensionPrincipalDivisor K L x.val (.inr Q) := by
           by_cases hQP : (Sum.inr Q : FiniteExtensionPlace K L) = P
           · rw [hQP]
             simpa using hP
@@ -135,10 +135,10 @@ theorem finiteExtensionOnePointRiemannSpace_zero_moduleFinite
             using hnonneg)
   let lift : V → R := fun x => Classical.choose (hliftExists x)
   have lift_spec (x : V) :
-      (x.1 : L) = finiteExtensionInfinityPlaceLocalizationToField
+      (x.val : L) = finiteExtensionInfinityPlaceLocalizationToField
         (K := K) (L := L) Q (lift x) :=
     Classical.choose_spec (hliftExists x)
-  let residue : V → Q.1.ResidueField := fun x =>
+  let residue : V → Q.val.ResidueField := fun x =>
     IsLocalRing.residue R (lift x)
   have hresidueInjective : Function.Injective residue := by
     intro x y hxy
@@ -152,7 +152,7 @@ theorem finiteExtensionOnePointRiemannSpace_zero_moduleFinite
     have hrMem : r ∈ IsLocalRing.maximalIdeal R :=
       (IsLocalRing.residue_eq_zero_iff r).mp hrResidue
     have hrMap : finiteExtensionInfinityPlaceLocalizationToField
-        (K := K) (L := L) Q r = x.1 - y.1 := by
+        (K := K) (L := L) Q r = x.val - y.val := by
       dsimp [r]
       calc
         finiteExtensionInfinityPlaceLocalizationToField
@@ -163,7 +163,7 @@ theorem finiteExtensionOnePointRiemannSpace_zero_moduleFinite
                 (K := K) (L := L) Q (lift y) :=
           (finiteExtensionInfinityPlaceLocalizationToField
             (K := K) (L := L) Q).map_sub (lift x) (lift y)
-        _ = x.1 - y.1 := by rw [← lift_spec x, ← lift_spec y]
+        _ = x.val - y.val := by rw [← lift_spec x, ← lift_spec y]
     have hrNe : r ≠ 0 := by
       intro hr0
       apply hne
@@ -177,26 +177,26 @@ theorem finiteExtensionOnePointRiemannSpace_zero_moduleFinite
         (R := R) (L := L)
         (IsDiscreteValuationRing.maximalIdeal R) r hrMem hrNe
     have hQOrder :
-        0 < finiteExtensionPrincipalDivisor K L (x.1 - y.1) (.inr Q) := by
+        0 < finiteExtensionPrincipalDivisor K L (x.val - y.val) (.inr Q) := by
       rw [finiteExtensionPrincipalDivisor_inr_eq_infinityPlaceOrder,
         ← hrMap, ← finiteExtensionInfinityPlaceLocalOrder_eq_globalOrder Q]
       change 0 < finitePlaceOrder
         (IsDiscreteValuationRing.maximalIdeal R) (algebraMap R L r)
       omega
-    have hdNe : x.1 - y.1 ≠ 0 := sub_ne_zero.mpr hne
-    have hdMem : x.1 - y.1 ∈ V := V.sub_mem x.2 y.2
+    have hdNe : x.val - y.val ≠ 0 := sub_ne_zero.mpr hne
+    have hdMem : x.val - y.val ∈ V := V.sub_mem x.property y.property
     have hdOrders : ∀ v : FiniteExtensionPlace K L,
-        0 ≤ finiteExtensionPrincipalDivisor K L (x.1 - y.1) v := by
+        0 ≤ finiteExtensionPrincipalDivisor K L (x.val - y.val) v := by
       intro v
       rcases (mem_finiteExtensionOnePointRiemannSpace_iff
-        K L P 0 (x.1 - y.1)).mp hdMem with hd0 | ⟨_, hP, hAway⟩
+        K L P 0 (x.val - y.val)).mp hdMem with hd0 | ⟨_, hP, hAway⟩
       · exact (hdNe hd0).elim
       · by_cases hv : v = P
         · rw [hv]
           simpa using hP
         · exact hAway v hv
     have hDegreePos :
-        0 < finiteExtensionPrincipalDivisorDegreeSum K L (x.1 - y.1) := by
+        0 < finiteExtensionPrincipalDivisorDegreeSum K L (x.val - y.val) := by
       rw [finiteExtensionPrincipalDivisorDegreeSum]
       apply Finsupp.sum_pos'
       · intro v _hv
@@ -206,7 +206,7 @@ theorem finiteExtensionOnePointRiemannSpace_zero_moduleFinite
         · exact mul_pos hQOrder (by
             exact_mod_cast finiteExtensionPlaceDegree_pos K L (.inr Q))
     have hDegreeZero :=
-      finiteExtensionPrincipalDivisorDegreeSum_eq_zero K L (x.1 - y.1) hdNe
+      finiteExtensionPrincipalDivisorDegreeSum_eq_zero K L (x.val - y.val) hdNe
     omega
   let : Finite V := Finite.of_injective residue hresidueInjective
   change Module.Finite K V

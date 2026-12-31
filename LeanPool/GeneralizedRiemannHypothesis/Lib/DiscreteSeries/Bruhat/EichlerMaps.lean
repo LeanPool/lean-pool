@@ -45,7 +45,7 @@ lemma exists_unitary_eq_eichlerMap : Jᴴ = J → star x ⬝ᵥ J *ᵥ x = 0 →
   simp [U, ← mulVec_mulVec, ← dotProduct_mulVec] <;> grind [star_form]
 
 lemma Filling.leadingMinor_frameGram_besselU_mul {u u'} (hu : u ∈ besselU) (hu' : u' ∈ besselU) l :
-    leadingMinor (T.frameGram (u⁻¹ * γ * u').1) l = leadingMinor (T.frameGram γ) l := by
+    leadingMinor (T.frameGram (u⁻¹ * γ * u').val) l = leadingMinor (T.frameGram γ) l := by
   have {u} (h : u ∈ T.besselU) Z : leadingMinor (Z * frameMatrix u) l =
     star (leadingMinor Zᴴ l) := by
     have := frameMatrix_unitriangular h
@@ -60,7 +60,7 @@ lemma Filling.frameGram_eq_frameImage γ : T.frameGram γ =
 @[simp] lemma Filling.frameGram_inv [h : IsHermUnit T.splitGram] :
     T.frameGram (↑↑γ : Matrix _ _ A)⁻¹ = (T.frameGram γ)ᴴ := by
   rw [← Matrix.coe_units_inv, ← InvMemClass.coe_inv]
-  simp [h.1, ← U.form_mul_inv_eq]
+  simp [h.conjTranspose_eq, ← U.form_mul_inv_eq]
 
 omit [StarRing A] in
 lemma exists_mulVec_eq_single_det Z : ∃ y, Z *ᵥ y = Pi.single 𝔰.top (Z.det : A) ∧ y 𝔰.top =

@@ -44,8 +44,8 @@ noncomputable def kap (a b : ℕ) (p : OnePoint EuclideanPlane) : OnePoint Eucli
   open Classical in if p ∈ glued a b then OnePoint.infty else p
 
 theorem kap_glue {n : ℕ} {p q : modelBase n} (h : ModelGlue a b n p q) :
-    kap a b p.1 = kap a b q.1 := by
-  have key : p.1 ∈ glued a b ∧ q.1 ∈ glued a b := by
+    kap a b p.val = kap a b q.val := by
+  have key : p.val ∈ glued a b ∧ q.val ∈ glued a b := by
     cases h with
     | handle i hi u hu p q hp hq =>
       have hm : ‖modelMirror u‖ = 1 := by
@@ -66,7 +66,7 @@ theorem kap_glue {n : ℕ} {p q : modelBase n} (h : ModelGlue a b n p q) :
 
 /-- The map `kap` on the model. -/
 noncomputable def keyK : SurfaceModel a b c → OnePoint EuclideanPlane :=
-  Quot.lift (fun p ↦ kap a b p.1) fun _ _ h ↦ kap_glue h
+  Quot.lift (fun p ↦ kap a b p.val) fun _ _ h ↦ kap_glue h
 
 theorem notMem_glued {z : ℝ × ℝ} (hf : Free a b z) :
     ((pl z : EuclideanPlane) : OnePoint EuclideanPlane) ∉ glued a b := by
@@ -89,10 +89,10 @@ theorem eq_of_free {z z' : ℝ × ℝ} (hz : Ok a b c z) (hf : Free a b z) (hz' 
 
 theorem base_eq {z : ℝ × ℝ} (hz : Ok a b c z) (hf : Free a b z)
     {x : modelBase (2 * a + b + c)} (h : Quot.mk _ x = qq a b c z) :
-    x.1 = ((pl z : EuclideanPlane) : OnePoint EuclideanPlane) := by
+    x.val = ((pl z : EuclideanPlane) : OnePoint EuclideanPlane) := by
   have h₁ := congrArg keyK h
   rw [keyK_qq hz hf] at h₁
-  change kap a b x.1 = _ at h₁
+  change kap a b x.val = _ at h₁
   unfold kap at h₁
   split_ifs at h₁ with h₂
   · exact absurd h₁ (OnePoint.infty_ne_coe _)
@@ -106,7 +106,7 @@ def chartDom (a b c : ℕ) (B : Set ℂ) : Set ℂ := B ∩ {ζ | Ok a b c (cp �
 
 /-- A chart of the model. -/
 noncomputable def chart (a b c : ℕ) (B : Set ℂ) : chartDom a b c B → SurfaceModel a b c :=
-  fun ζ ↦ qq a b c (cp ζ.1)
+  fun ζ ↦ qq a b c (cp ζ.val)
 
 theorem continuous_cp : Continuous cp := by
   unfold cp
@@ -120,11 +120,12 @@ theorem cp_injective : Function.Injective cp := fun ζ ζ' h ↦ by
 theorem isOpenEmbedding_chart {B : Set ℂ} (hB : IsOpen B)
     (hf : ∀ ζ ∈ B, Ok a b c (cp ζ) → Free a b (cp ζ)) : IsOpenEmbedding (chart a b c B) := by
   refine .of_continuous_injective_isOpenMap ?_ ?_ ?_
-  · exact continuousOn_qq.comp_continuous (continuous_cp.comp continuous_subtype_val)
-      fun ζ ↦ ζ.2.2
+  · exact continuousOn_qq.comp_continuous (continuous_cp.comp continuous_subtypeVal)
+      fun ζ ↦ ζ.property.2
   · intro ζ ζ' h
-    exact Subtype.ext (cp_injective (eq_of_free ζ.2.2 (hf _ ζ.2.1 ζ.2.2) ζ'.2.2
-      (hf _ ζ'.2.1 ζ'.2.2) h))
+    exact Subtype.ext (cp_injective (eq_of_free ζ.property.2 (hf _ ζ.property.1 ζ.property.2)
+        ζ'.property.2
+      (hf _ ζ'.property.1 ζ'.property.2) h))
   · intro A hA
     obtain ⟨A', hA', rfl⟩ := isOpen_induced_iff.mp hA
     let ip : EuclideanPlane → ℂ := fun v ↦ (v 0 : ℂ) + (v 1 : ℂ) * Complex.I
@@ -150,14 +151,14 @@ theorem isOpenEmbedding_chart {B : Set ℂ} (hB : IsOpen B)
       ext x
       constructor
       · rintro ⟨ζ, hζ, heq⟩
-        have h₁ := base_eq ζ.2.2 (hf _ ζ.2.1 ζ.2.2) heq.symm
-        refine ⟨pl (cp ζ.1), ?_, h₁.symm⟩
-        change ip (pl (cp ζ.1)) ∈ A' ∩ B
+        have h₁ := base_eq ζ.property.2 (hf _ ζ.property.1 ζ.property.2) heq.symm
+        refine ⟨pl (cp ζ.val), ?_, h₁.symm⟩
+        change ip (pl (cp ζ.val)) ∈ A' ∩ B
         rw [hip']
-        exact ⟨hζ, ζ.2.1⟩
+        exact ⟨hζ, ζ.property.1⟩
       · rintro ⟨v, hv, hxv⟩
         have hok : Ok a b c (cp (ip v)) := fun i hi ↦ by
-          have h₁ := x.2 i hi v hxv.symm
+          have h₁ := x.property i hi v hxv.symm
           have h₂ := dist_centre_sq (cp (ip v)) i
           rw [hpl] at h₂
           rw [← h₂]
@@ -166,33 +167,33 @@ theorem isOpenEmbedding_chart {B : Set ℂ} (hB : IsOpen B)
         change qq a b c (cp (ip v)) = Quot.mk _ x
         rw [qq_of_ok hok]
         refine congrArg _ (Subtype.ext ?_)
-        change ((pl (cp (ip v)) : EuclideanPlane) : OnePoint EuclideanPlane) = x.1
+        change ((pl (cp (ip v)) : EuclideanPlane) : OnePoint EuclideanPlane) = x.val
         rw [hpl, hxv]
     have h₂ : IsOpen (Quot.mk (ModelGlue a b (2 * a + b + c)) ⁻¹'
         (chart a b c B '' (Subtype.val ⁻¹' A'))) := by
       rw [hset]
-      exact hO.preimage continuous_subtype_val
+      exact hO.preimage continuous_subtypeVal
     exact h₂
 
 /-- A point of a chart domain that is not interior in the plane is not an interior point. -/
 theorem not_interior_of_chart {X : Type*} [TopologicalSpace X] {W : Set ℂ} {j : W → X}
-    (hj : IsOpenEmbedding j) (w₀ : W) (hw : w₀.1 ∉ interior W) : ¬ IsInteriorPoint (j w₀) := by
+    (hj : IsOpenEmbedding j) (w₀ : W) (hw : w₀.val ∉ interior W) : ¬ IsInteriorPoint (j w₀) := by
   rintro ⟨U, hU, hxU, ⟨f⟩⟩
   let Y : Set W := j ⁻¹' U
   have h₁ : IsOpenEmbedding (U.restrictPreimage j) := hj.restrictPreimage U
-  let φ : Y → ℂ := fun y ↦ complexPlane.symm (f (U.restrictPreimage j y)).1
+  let φ : Y → ℂ := fun y ↦ complexPlane.symm (f (U.restrictPreimage j y)).val
   have hφ : IsOpenEmbedding φ :=
     complexPlane.symm.toHomeomorph.isOpenEmbedding.comp
       ((isOpen_ball.isOpenEmbedding_subtypeVal).comp (f.isOpenEmbedding.comp h₁))
   have : Nonempty Y := ⟨⟨w₀, hxU⟩⟩
   let Φ := hφ.toOpenPartialHomeomorph φ
-  let k : ℂ → ℂ := fun ζ ↦ (Φ.symm ζ).1.1
+  let k : ℂ → ℂ := fun ζ ↦ (Φ.symm ζ).val.val
   have hkc : ContinuousOn k Φ.target :=
-    (continuous_subtype_val.comp continuous_subtype_val).comp_continuousOn Φ.continuousOn_symm
+    (continuous_subtypeVal.comp continuous_subtypeVal).comp_continuousOn Φ.continuousOn_symm
   have hki : InjOn k Φ.target := fun ζ hζ ζ' hζ' h ↦
     Φ.symm.injOn hζ hζ' (Subtype.ext (Subtype.ext h))
   have hopen := isOpen_image_of_injOn Φ.open_target hkc hki
-  have hmem : w₀.1 ∈ k '' Φ.target := by
+  have hmem : w₀.val ∈ k '' Φ.target := by
     refine ⟨φ ⟨w₀, hxU⟩, ?_, ?_⟩
     · exact Φ.map_source (mem_univ _ : _ ∈ Φ.source)
     · simp only [k]
@@ -200,7 +201,7 @@ theorem not_interior_of_chart {X : Type*} [TopologicalSpace X] {W : Set ℂ} {j 
         Φ.left_inv (mem_univ _ : _ ∈ Φ.source)]
   have hsub : k '' Φ.target ⊆ W := by
     rintro _ ⟨ζ, _, rfl⟩
-    exact (Φ.symm ζ).1.2
+    exact (Φ.symm ζ).val.property
   exact hw (mem_interior.mpr ⟨_, hsub, hopen, hmem⟩)
 
 theorem interior_of_chart {X : Type*} [TopologicalSpace X] {W : Set ℂ} {j : W → X}
@@ -212,17 +213,17 @@ theorem interior_of_chart {X : Type*} [TopologicalSpace X] {W : Set ℂ} {j : W 
 
 /-- An open ball of the complex plane is homeomorphic to the open unit disc. -/
 noncomputable def ballHomeo (ζ₀ : ℂ) {r : ℝ} (hr : 0 < r) : ball ζ₀ r ≃ₜ OpenUnitDisc where
-  toFun ζ := ⟨complexPlane (((r⁻¹ : ℝ) : ℂ) * (ζ.1 - ζ₀)), by
+  toFun ζ := ⟨complexPlane (((r⁻¹ : ℝ) : ℂ) * (ζ.val - ζ₀)), by
     refine mem_ball_zero_iff.mpr ?_
     rw [LinearIsometryEquiv.norm_map, norm_mul, Complex.norm_real, Real.norm_eq_abs,
       abs_of_pos (inv_pos.mpr hr)]
-    have h₁ : ‖ζ.1 - ζ₀‖ < r := by
-      have h₂ := ζ.2
+    have h₁ : ‖ζ.val - ζ₀‖ < r := by
+      have h₂ := ζ.property
       rwa [mem_ball, dist_eq_norm] at h₂
     rw [inv_mul_lt_iff₀ hr]
     linarith⟩
-  invFun v := ⟨ζ₀ + (r : ℂ) * complexPlane.symm v.1, by
-    have h₁ : ‖v.1‖ < 1 := mem_ball_zero_iff.mp v.2
+  invFun v := ⟨ζ₀ + (r : ℂ) * complexPlane.symm v.val, by
+    have h₁ : ‖v.val‖ < 1 := mem_ball_zero_iff.mp v.property
     rw [mem_ball, dist_eq_norm, add_sub_cancel_left, norm_mul, Complex.norm_real,
       Real.norm_eq_abs, abs_of_pos hr, LinearIsometryEquiv.norm_map]
     nlinarith⟩

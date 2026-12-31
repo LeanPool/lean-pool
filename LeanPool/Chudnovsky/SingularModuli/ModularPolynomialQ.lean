@@ -97,7 +97,7 @@ lemma zetaM_zpow_eq_one_iff [NeZero m] (n : ℤ) : zetaM m ^ n = 1 ↔ (m : ℤ)
   have hc : (2 * π * Complex.I) ≠ 0 := by
     simp [Real.pi_ne_zero, Complex.I_ne_zero]
   have hpow : zetaM m ^ n = Complex.exp ((n : ℂ) * (2 * π * Complex.I / m)) := by
-    rw [zetaM, ← Complex.exp_int_mul]
+    rw [zetaM, ← Complex.exp_intCast_mul]
   rw [hpow, Complex.exp_eq_one_iff]
   constructor
   · rintro ⟨k, hk⟩
@@ -256,10 +256,10 @@ lemma mdifferentiable_coeff_prod_X_sub_C {ι : Type*} (a : ι → ℍ → ℂ)
     have hc : ∀ p : ℕ, MDiff (fun τ : ℍ ↦ ((X - C (a j τ)).coeff p : ℂ)) := by
       intro p
       have heq : (fun τ : ℍ ↦ ((X - C (a j τ)).coeff p : ℂ))
-          = fun τ : ℍ ↦ ((if 1 = p then (1 : ℂ) else 0) - (if p = 0 then a j τ else 0)) := by
+          = fun τ : ℍ ↦ ((if p = 1 then (1 : ℂ) else 0) - (if p = 0 then a j τ else 0)) := by
         funext τ; simp only [coeff_sub, coeff_X, coeff_C]
       rw [heq]
-      have h1 : MDiff (fun _ : ℍ ↦ (if 1 = p then (1 : ℂ) else 0)) := mdifferentiable_const
+      have h1 : MDiff (fun _ : ℍ ↦ (if p = 1 then (1 : ℂ) else 0)) := mdifferentiable_const
       have h2 : MDiff (fun τ : ℍ ↦ (if p = 0 then a j τ else 0)) := by
         by_cases hp0 : p = 0
         · simp only [hp0, ite_true]; exact ha j
@@ -1088,9 +1088,11 @@ lemma hasSum_A [NeZero m] (k : ℕ) (τ : ℍ) :
   · -- injectivity
     intro x y hxy
     have hx : (m ^ 2 - 1) * k ≤ m * (x : ℕ) := by
-      by_contra hlt; exact x.2 (by simp only [CAint, ite_eq_right hlt, Int.cast_zero, zero_mul])
+      by_contra hlt
+      exact x.property (by simp only [CAint, ite_eq_right hlt, Int.cast_zero, zero_mul])
     have hy : (m ^ 2 - 1) * k ≤ m * (y : ℕ) := by
-      by_contra hlt; exact y.2 (by simp only [CAint, ite_eq_right hlt, Int.cast_zero, zero_mul])
+      by_contra hlt
+      exact y.property (by simp only [CAint, ite_eq_right hlt, Int.cast_zero, zero_mul])
     simp only at hxy
     exact Subtype.ext (Nat.eq_of_mul_eq_mul_left hmpos (by omega))
   · -- support of the collapsed series is covered

@@ -547,7 +547,8 @@ theorem airy_top_cell_oscillation_summable_of_deps
     have hl : 0 < ℓ f := Nat.ceil_pos.2 (by positivity)
     have hm (u : Icc (meshTime x (ℓ f) r.castSucc) (meshTime x (ℓ f) r.succ)) :
         u.val ∈ Icc 0 x :=
-      ⟨(meshTime_mem x hx _ hl _).1.trans u.2.1, u.2.2.trans (meshTime_mem x hx _ hl _).2⟩
+      ⟨(meshTime_mem x hx _ hl _).1.trans u.property.1,
+          u.property.2.trans (meshTime_mem x hx _ hl _).2⟩
     have hh : x / (ℓ f : ℝ) ≤ H f := by
       rw [div_le_iff₀ (by exact_mod_cast hl)]
       have hc := mul_le_mul_of_nonneg_left (Nat.le_ceil (x*K f^((6:ℝ)/7)))
@@ -558,7 +559,7 @@ theorem airy_top_cell_oscillation_summable_of_deps
         (hu : u.val < v.val) (ht : V f * Real.log (K f)^4 < |L i.val v - L i.val u|) :
         ∃ i : Fin (k f), restrictedRow x i.val L ∈ shortBad (H f) (V f * Real.log (K f)^4) :=
       ⟨i, ⟨u,hm u⟩, ⟨v,hm v⟩, sub_pos.mpr hu, (by
-        exact (sub_le_sub v.2.2 u.2.1).trans
+        exact (sub_le_sub v.property.2 u.property.1).trans
           ((meshTime_succ_sub_castSucc x (ℓ f) r).le.trans hh)), ht⟩
     rcases lt_trichotomy u.val v.val with hu | hu | hu
     · exact hone u v hu (by rwa [abs_sub_comm])

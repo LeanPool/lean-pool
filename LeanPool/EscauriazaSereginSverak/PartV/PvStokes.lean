@@ -44,6 +44,41 @@ theorem pvStokes_const_le {c E K B N : ℝ≥0∞} (hc : c ≤ E) (hK : 1 + 9 * 
   rw [← mul_assoc]
   gcongr
 
+/-- The `L²` norm of a transposed tensor plus another tensor is at most the sum of the two
+`L²` norms. -/
+private theorem pvStokes_transpose_add_eLpNorm_le
+    {D F : Fin 3 → Fin 3 → ParabolicPoint → ℝ} {μ : Measure ParabolicPoint}
+    (hD : ∀ i j, MemLp (D i j) 2 μ) (hF : ∀ i j, MemLp (F i j) 2 μ) :
+    eLpNorm (fun p => fun i j => D j i p + F i j p) 2 μ ≤
+      eLpNorm (fun p => fun i j => D i j p) 2 μ + eLpNorm (fun p => fun i j => F i j p) 2 μ := by
+  have hDm : MemLp (fun p => fun i j => D i j p) 2 μ :=
+    memLp_pi_iff.2 fun i => memLp_pi_iff.2 fun j => hD i j
+  have hFm : MemLp (fun p => fun i j => F i j p) 2 μ :=
+    memLp_pi_iff.2 fun i => memLp_pi_iff.2 fun j => hF i j
+  have hHm : AEStronglyMeasurable (fun p => fun i j => D j i p + F i j p) μ :=
+    (memLp_pi_iff.2 fun i => memLp_pi_iff.2 fun j =>
+      (hD j i).add (hF i j)).aestronglyMeasurable
+  have hpt : ∀ᵐ p ∂μ, ‖fun i j => D j i p + F i j p‖ ≤
+      ‖‖(fun i j => D i j p)‖ + ‖(fun i j => F i j p)‖‖ := by
+    refine Eventually.of_forall fun p => ?_
+    rw [Real.norm_of_nonneg (by positivity)]
+    refine (pi_norm_le_iff_of_nonneg (by positivity)).2 fun i => ?_
+    refine (pi_norm_le_iff_of_nonneg (by positivity)).2 fun j => ?_
+    refine (norm_add_le _ _).trans (add_le_add ?_ ?_)
+    · exact (norm_le_pi_norm (fun l => D j l p) i).trans
+        (norm_le_pi_norm (fun k l => D k l p) j)
+    · exact (norm_le_pi_norm (fun l => F i l p) j).trans
+        (norm_le_pi_norm (fun k l => F k l p) i)
+  calc
+    eLpNorm (fun p => fun i j => D j i p + F i j p) 2 μ ≤
+        eLpNorm (fun p => ‖(fun i j => D i j p)‖ + ‖(fun i j => F i j p)‖) 2 μ :=
+      eLpNorm_mono_ae hHm hpt
+    _ ≤ eLpNorm (fun p => ‖(fun i j => D i j p)‖) 2 μ +
+        eLpNorm (fun p => ‖(fun i j => F i j p)‖) 2 μ := eLpNorm_add_le (by norm_num)
+    _ = eLpNorm (fun p => fun i j => D i j p) 2 μ +
+        eLpNorm (fun p => fun i j => F i j p) 2 μ := by
+      rw [eLpNorm_norm _ hDm.aestronglyMeasurable, eLpNorm_norm _ hFm.aestronglyMeasurable]
+
 /-- `lem:pv-stokes`, from the strong continuity of the forced heat response. -/
 theorem pvStokes_of_strongContinuity
     (hA : ∃ C : ℝ, 0 ≤ C ∧ ∀ τ : ℝ, 0 < τ → ∀ G : Fin 3 → Fin 3 → ParabolicPoint → ℝ,
@@ -196,16 +231,14 @@ theorem pvStokes_of_strongContinuity
     forcedHeat_rough_memLp_two hτ hG52 hG2 hGsupp
   have hdiv := forcedHeat_divFree hτ hG2 hGsupp (pvStokesForce_doubleDiv hF2')
   obtain ⟨hq2, -⟩ := pvStokesPressureSlab_memLp (τ := τ) (F := F) (by norm_num : (1 : ℝ) < 2)
-    (pvStokes_ext_memLp hF2') (pvStokes_ext_memLp hF2')
+    (pvStokes_ext_memLp_of_memLp hF2') (pvStokes_ext_memLp_of_memLp hF2')
   obtain ⟨hq52, -⟩ := pvStokesPressureSlab_memLp (τ := τ) (F := F) (by norm_num : (1 : ℝ) < 5 / 2)
-    (pvStokes_ext_memLp hF2') (pvStokes_ext_memLp hF52)
+    (pvStokes_ext_memLp_of_memLp hF2') (pvStokes_ext_memLp_of_memLp hF52)
   have hGpos : ∀ i j (p : ParabolicPoint), G i j p ≠ 0 → 0 < p.2 := fun i j p hp => by
     by_contra hneg
     exact hp (hGsupp i j p fun h => hneg h.2.1)
   have hDz2 : MemLp (fun p => fun i j => DZ i j p) 2 (volume.restrict Q) :=
     memLp_pi_iff.2 fun i => memLp_pi_iff.2 fun j => hDZmem i j
-  have hFm : MemLp (fun p => fun i j => F i j p) 2 (volume.restrict Q) :=
-    memLp_pi_iff.2 fun i => memLp_pi_iff.2 fun j => hF2 i j
   have hEq := pvStokes_equation hZ2 hG2 hLapEq
   refine ⟨forcedHeat G, fun p i j => DZ i j p,
     fun x => forcedHeat_eq_zero_of_nonpos hGpos le_rfl,
@@ -215,31 +248,11 @@ theorem pvStokes_of_strongContinuity
     refine ⟨fun p i j => DZ j i p + F i j p, ?_, ?_,
       fun φ hφ hdivφ => pvStokes_timeDerivative hZ2 hDZmem hG2 hgradEq φ hφ hdivφ⟩
     · exact memLp_pi_iff.2 fun i => memLp_pi_iff.2 fun j => (hDZmem j i).add (hF2 i j)
-    · have hHm : AEStronglyMeasurable (fun p => fun i j => DZ j i p + F i j p)
-          (volume.restrict Q) :=
-        (memLp_pi_iff.2 fun i => memLp_pi_iff.2 fun j =>
-          (hDZmem j i).add (hF2 i j)).aestronglyMeasurable
-      have hpt : ∀ᵐ p ∂(volume.restrict Q), ‖fun i j => DZ j i p + F i j p‖ ≤
-          ‖‖(fun i j => DZ i j p)‖ + ‖(fun i j => F i j p)‖‖ := by
-        refine Eventually.of_forall fun p => ?_
-        rw [Real.norm_of_nonneg (by positivity)]
-        refine (pi_norm_le_iff_of_nonneg (by positivity)).2 fun i => ?_
-        refine (pi_norm_le_iff_of_nonneg (by positivity)).2 fun j => ?_
-        refine (norm_add_le _ _).trans (add_le_add ?_ ?_)
-        · exact (norm_le_pi_norm (fun l => DZ j l p) i).trans
-            (norm_le_pi_norm (fun k l => DZ k l p) j)
-        · exact (norm_le_pi_norm (fun l => F i l p) j).trans
-            (norm_le_pi_norm (fun k l => F k l p) i)
-      calc
+    · calc
         eLpNorm (fun p => fun i j => DZ j i p + F i j p) 2 (volume.restrict Q) ≤
-            eLpNorm (fun p => ‖(fun i j => DZ i j p)‖ + ‖(fun i j => F i j p)‖) 2
-              (volume.restrict Q) := eLpNorm_mono_ae hHm hpt
-        _ ≤ eLpNorm (fun p => ‖(fun i j => DZ i j p)‖) 2 (volume.restrict Q) +
-            eLpNorm (fun p => ‖(fun i j => F i j p)‖) 2 (volume.restrict Q) :=
-          eLpNorm_add_le (by norm_num)
-        _ = eLpNorm (fun p => fun i j => DZ i j p) 2 (volume.restrict Q) +
-            eLpNorm (fun p => fun i j => F i j p) 2 (volume.restrict Q) := by
-          rw [eLpNorm_norm _ hDz2.aestronglyMeasurable, eLpNorm_norm _ hFm.aestronglyMeasurable]
+            eLpNorm (fun p => fun i j => DZ i j p) 2 (volume.restrict Q) +
+              eLpNorm (fun p => fun i j => F i j p) 2 (volume.restrict Q) :=
+          pvStokes_transpose_add_eLpNorm_le hDZmem hF2
         _ ≤ ENNReal.ofReal CW * ((1 + 9 * K2) *
               eLpNorm (fun p => fun i j => F i j p) 2 (volume.restrict Q)) +
             (1 + 9 * K2) * eLpNorm (fun p => fun i j => F i j p) 2 (volume.restrict Q) := by

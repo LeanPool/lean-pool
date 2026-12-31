@@ -50,9 +50,9 @@ theorem arcConnectedSpace_pi_set {ι : Type*} {Z : ι → Type*}
       left_inv := fun _ => rfl
       right_inv := fun _ => rfl
       continuous_toFun := (continuous_pi fun i =>
-        (continuous_apply i).subtype_val).subtype_mk _
+        (continuous_apply i).subtypeVal).subtype_mk _
       continuous_invFun := continuous_pi fun i =>
-        ((continuous_apply i).comp continuous_subtype_val).subtype_mk _ }
+        ((continuous_apply i).comp continuous_subtypeVal).subtype_mk _ }
   exact (Homeomorph.arcConnectedSpace_iff e).mp inferInstance
 
 /-- Products of globally and locally arc-connected factors are locally arc connected. -/

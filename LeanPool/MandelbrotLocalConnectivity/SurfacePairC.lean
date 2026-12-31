@@ -66,7 +66,7 @@ lemma vr_mem {x u : ℝ} (hu : u ∈ Ioc (0 : ℝ) (1 / 3)) :
 omit [NeZero p] in
 /-- a path with a vertical beginning at `Y` starts at the hole of `Y` -/
 lemma vr_beg {m : ℕ} (hm : m ≤ n) {Y : R.Disk} (hY : Y ∈ Ct R m) {x : ℝ} {γ : ℝ → ℂ}
-    (hv : Vr (Cv.Q Y) t x γ) : Beg γ (Y.1.2 ∩ Tn F K m) := fun O hO hB =>
+    (hv : Vr (Cv.Q Y) t x γ) : Beg γ (Y.val.2 ∩ Tn F K m) := fun O hO hB =>
   by
   have ht := H.pos
   obtain ⟨ε, h1, h2⟩ := Q_low T H Cv hO ((hole_sub hm hY).trans hB)
@@ -84,13 +84,13 @@ include C
 
 omit H [NeZero p] in
 /-- the image of the circle of height `t` is low in the cover at time `m` -/
-lemma Circ.bound {X : ℂ → ℂ} (L : LowMap (Cv.Q Y) (h Y.1.1) G h' X)
-    (H : Fine R hn U h P t₀ η t) {z : ℂ} (hz : Circ X t z) : z.im / h' ≤ t / h Y.1.1 :=
+lemma Circ.bound {X : ℂ → ℂ} (L : LowMap (Cv.Q Y) (h Y.val.1) G h' X)
+    (H : Fine R hn U h P t₀ η t) {z : ℂ} (hz : Circ X t z) : z.im / h' ≤ t / h Y.val.1 :=
   by
   obtain ⟨x, k, rfl⟩ := hz
-  have h1 : ((x : ℂ) + (t : ℂ) * I) ∈ S (h Y.1.1) :=
+  have h1 : ((x : ℂ) + (t : ℂ) * I) ∈ S (h Y.val.1) :=
     by
-    have h2 := (two_t H).2.2 Y.1.1
+    have h2 := (two_t H).2.2 Y.val.1
     have := H.pos
     constructor <;> simp <;> linarith
   have := L.bound T Cv C h1
@@ -102,12 +102,12 @@ start, and `γ` begins vertically at `Y₂`, then `Y₂ = Y`, and over `1/3` the
 of the circle of height `t`. -/
 theorem vr_lift {Y₂ : R.Disk} {x : ℝ} {γ ψ : ℝ → ℂ} (hv : Vr (Cv.Q Y₂) t x γ) (L : Lf G h' γ ψ)
     (hl : LowS ψ) :
-    Y₂ = Y ∧ ∀ X, LowMap (Cv.Q Y) (h Y.1.1) G h' X → Circ X t (ψ (1 / 3)) := by
+    Y₂ = Y ∧ ∀ X, LowMap (Cv.Q Y) (h Y.val.1) G h' X → Circ X t (ψ (1 / 3)) := by
   have ht := H.pos
   obtain ⟨t1, t2, t3⟩ := two_t H
   have him : ∀ u : ℝ, ((x : ℂ) + ((3 * u * t : ℝ) : ℂ) * I).im = 3 * u * t := fun u => by simp
   obtain rfl : Y₂ = Y := by
-    obtain ⟨ε, h1, h2⟩ := C.low Y.1.2 (disk_open Y) inter_subset_left
+    obtain ⟨ε, h1, h2⟩ := C.low Y.val.2 (disk_open Y) inter_subset_left
     obtain ⟨δ, d1, d2⟩ := hl ε h1
     have hpos : 0 < min δ (1 / 3) := by positivity
     have h3 : min δ (1 / 3) / 2 ∈ Ioc (0 : ℝ) (1 / 3) := ⟨by linarith,
@@ -120,7 +120,7 @@ theorem vr_lift {Y₂ : R.Disk} {x : ℝ} {γ ψ : ℝ → ℂ} (hv : Vr (Cv.Q Y
     rw [Cv.low Y₂ _ t1 t2] at h6
     exact disk_unique h6.1.1 h5
   refine ⟨rfl, fun X hX => ?_⟩
-  have hS : ∀ u ∈ Ioc (0 : ℝ) (1 / 3), ((x : ℂ) + ((3 * u * t : ℝ) : ℂ) * I) ∈ S (h Y₂.1.1) :=
+  have hS : ∀ u ∈ Ioc (0 : ℝ) (1 / 3), ((x : ℂ) + ((3 * u * t : ℝ) : ℂ) * I) ∈ S (h Y₂.val.1) :=
       fun u hu => S_mono (t3 _).le (vr_mem H hu)
   have hI : ∀ u ∈ Ioc (0 : ℝ) (1 / 3), u ∈ Ioo (0 : ℝ) 1 := fun u hu => ⟨hu.1, by linarith [hu.2]⟩
   have hXm : ∀ u ∈ Ioc (0 : ℝ) (1 / 3), X ((x : ℂ) + ((3 * u * t : ℝ) : ℂ) * I) ∈ S h' :=
@@ -281,8 +281,8 @@ theorem test_lift {Θ : ℂ → ℂ} (X : Chg G r G' r' Θ) {γ φ : ℝ → ℂ
         ∃ w : ℝ → ℂ,
           ContinuousOn w (Icc (Z.c ℓ i) (Z.d ℓ j)) ∧
             (∀ y ∈ Icc (Z.c ℓ i) (Z.d ℓ j), w y ∈ S r ∧ G (w y) = lp D.qh (ℓ, y)) ∧
-              (∀ X₁, LowMap (Z.Q Y) (h Y.1.1) G r X₁ → Circ X₁ t (w (Z.c ℓ i))) ∧
-                ∀ X₂, LowMap (Z.Q Y') (h Y'.1.1) G' r' X₂ → Circ X₂ t (Θ (w (Z.d ℓ j))) :=
+              (∀ X₁, LowMap (Z.Q Y) (h Y.val.1) G r X₁ → Circ X₁ t (w (Z.c ℓ i))) ∧
+                ∀ X₂, LowMap (Z.Q Y') (h Y'.val.1) G' r' X₂ → Circ X₂ t (Θ (w (Z.d ℓ j))) :=
   by
   have hi := hij.trans_lt hj
   obtain ⟨ψ, j1⟩ := pair_hom C.toACov C'.toACov X e J
@@ -308,8 +308,8 @@ theorem test_lift_rev {Θ : ℂ → ℂ} (X : Chg G r G' r' Θ) {γ φ : ℝ →
         ∃ w : ℝ → ℂ,
           ContinuousOn w (Icc (Z.c ℓ i) (Z.d ℓ j)) ∧
             (∀ y ∈ Icc (Z.c ℓ i) (Z.d ℓ j), w y ∈ S r ∧ G (w y) = lp D.qh (ℓ, y)) ∧
-              (∀ X₂, LowMap (Z.Q Y') (h Y'.1.1) G' r' X₂ → Circ X₂ t (Θ (w (Z.c ℓ i)))) ∧
-                ∀ X₁, LowMap (Z.Q Y) (h Y.1.1) G r X₁ → Circ X₁ t (w (Z.d ℓ j)) :=
+              (∀ X₂, LowMap (Z.Q Y') (h Y'.val.1) G' r' X₂ → Circ X₂ t (Θ (w (Z.c ℓ i)))) ∧
+                ∀ X₁, LowMap (Z.Q Y) (h Y.val.1) G r X₁ → Circ X₁ t (w (Z.d ℓ j)) :=
   by
   have hi := hij.trans_lt hj
   obtain ⟨ψ, j1, j2, j3⟩ := pair_hom_rev C.toACov C'.toACov X e J

@@ -39,29 +39,29 @@ theorem stopLen_le_of_dl_le (P : CycPlan I d β) (k : ℕ) (ρ : CycRecN I d k) 
     (hdl : ∀ ρ' : CycRecN I d (k + 1), P.dl k ρ' ≤ R - (ρ' (Fin.last k)).len) :
     P.stopLen k ρ p ≤ R := by
   lift R to ℝ≥0 using hR with B
-  set a := p.1.cnt B with ha
-  have hjt_le : p.1.jt a ≤ (B : ℝ≥0∞) := (p.1.jt_le_iff a B).2 le_rfl
-  have hjt_lt : (B : ℝ≥0∞) < p.1.jt (a + 1) := by
+  set a := p.val.cnt B with ha
+  have hjt_le : p.val.jt a ≤ (B : ℝ≥0∞) := (p.val.jt_le_iff a B).2 le_rfl
+  have hjt_lt : (B : ℝ≥0∞) < p.val.jt (a + 1) := by
     by_contra h
     rw [not_lt] at h
-    have := (p.1.jt_le_iff (a + 1) B).1 h
+    have := (p.val.jt_le_iff (a + 1) B).1 h
     omega
-  have hfin : p.1.jt a < ⊤ := lt_of_le_of_lt hjt_le ENNReal.coe_lt_top
-  have hlen : ((P.hatRec k ρ p a) (Fin.last k)).len = p.1.jt a := by
+  have hfin : p.val.jt a < ⊤ := lt_of_le_of_lt hjt_le ENNReal.coe_lt_top
+  have hlen : ((P.hatRec k ρ p a) (Fin.last k)).len = p.val.jt a := by
     unfold CycPlan.hatRec CycRec.snoc
     rw [Fin.snoc_last]
     exact cycPath_cut_len p _
-  have hd : P.dl k (P.hatRec k ρ p a) ≤ (B : ℝ≥0∞) - p.1.jt a := by
+  have hd : P.dl k (P.hatRec k ρ p a) ≤ (B : ℝ≥0∞) - p.val.jt a := by
     have := hdl (P.hatRec k ρ p a)
     rwa [hlen] at this
-  have hmem : p.1.jt a + P.dl k (P.hatRec k ρ p a) ∈ stopSet P k ρ p := by
+  have hmem : p.val.jt a + P.dl k (P.hatRec k ρ p a) ∈ stopSet P k ρ p := by
     refine Or.inr ⟨a, hfin, rfl, ?_⟩
     refine lt_of_le_of_lt ?_ hjt_lt
-    calc p.1.jt a + P.dl k (P.hatRec k ρ p a) ≤ p.1.jt a + ((B : ℝ≥0∞) - p.1.jt a) :=
+    calc p.val.jt a + P.dl k (P.hatRec k ρ p a) ≤ p.val.jt a + ((B : ℝ≥0∞) - p.val.jt a) :=
           add_le_add le_rfl hd
       _ = B := add_tsub_cancel_of_le hjt_le
   refine (sInf_le hmem).trans ?_
-  calc p.1.jt a + P.dl k (P.hatRec k ρ p a) ≤ p.1.jt a + ((B : ℝ≥0∞) - p.1.jt a) :=
+  calc p.val.jt a + P.dl k (P.hatRec k ρ p a) ≤ p.val.jt a + ((B : ℝ≥0∞) - p.val.jt a) :=
         add_le_add le_rfl hd
     _ = B := add_tsub_cancel_of_le hjt_le
 

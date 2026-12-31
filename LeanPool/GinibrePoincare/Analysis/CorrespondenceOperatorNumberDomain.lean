@@ -114,6 +114,7 @@ theorem correspondenceOperatorNumber_domain_iff (n : ℕ) (hn : 0 < n)
     change ((gaussianHermiteHilbertBasis n hn).repr
       ((gaussianHermiteHilbertBasis n hn).repr.symm c)) pq=_
     rw [LinearIsometryEquiv.apply_symm_apply]
+    rfl
 
 /-- Literal finite differential number polynomials belong to the maximal graph. -/
 theorem correspondenceOperatorNumber_finite_graph (n : ℕ) (hn : 0 < n)

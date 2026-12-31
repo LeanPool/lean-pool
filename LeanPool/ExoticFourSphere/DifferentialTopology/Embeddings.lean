@@ -132,7 +132,7 @@ lemma DiffeoOn.exists_partialHomeomorph [Nonempty X] (a : DiffeoOn f K) (k : IsO
  change IsOpen ((f ∘ (Subtype.val : K → X)) '' S)
  erw[Set.image_comp]
  exact (a.mono (fun _ v => by obtain ⟨i, _, rfl⟩ := v; exact i.prop)).image
-   (k.isOpenMap_subtype_val _ b)
+   (k.isOpenMap_subtypeVal _ b)
 
 lemma DiffeoOn.extends_to_partialHomeomorph [Nonempty X] (h : DiffeoOn f K) (k : IsCompact K) :
     ∃ e : OpenPartialHomeomorph X Y, K ⊆ e.source ∧ DiffeoOn (⇑e) e.source ∧ ⇑e = f := by

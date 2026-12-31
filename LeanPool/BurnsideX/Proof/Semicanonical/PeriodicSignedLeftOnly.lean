@@ -92,18 +92,13 @@ theorem rank_certification_left_neighbour_own_complement_eq_of_variable_right_en
       using hJword.symm.trans hKword
   have hAfterLength : reserve.length ≤ (bridgeRight ++ (List.replicate 47
       c.toWord).flatten).length := by
-    obtain ⟨KJ, hFracJ⟩ := (hFamily.stage ∅).fractional (j false) (hactive _)
-    have he := ((show IsMaximalRankOccurrence _ _ _ _ _ _ from (hFamily.stage ∅).maximal (j false)
-        (hactive _)).end_le_start_add_sixteen
-      m n hm hn hbound r hr hprev (words ∅)
-      (familyOcc ∅ (j false)).1 (familyOcc ∅ (j false)).2.1 (familyOcc ∅ (j false)).2.2
-      (familyOcc ∅ (k false)).1 (familyOcc ∅ (k false)).2.1 (familyOcc ∅ (k false)).2.2
+    have he := (ordered_fractional_marks_end_bound hm hn hbound hr hprev
+      ((hFamily.stage ∅).maximal (j false) (hactive _))
       ((hFamily.stage ∅).maximal (k false) (hactive _))
-      (familyRoots ∅ (j false)) (familyRoots ∅ (k false))
-      ((hFamily.stage ∅).relator (j false) (hactive _)) ((hFamily.stage ∅).relator (k false)
-          (hactive _))
-      KJ (KC false) hFracJ (by simpa only [← hBodyK false, ← hRootK false] using hFracC false)
-          (hFamily.ordered (hjk false))).2
+      ((hFamily.stage ∅).relator (j false) (hactive _))
+      ((hFamily.stage ∅).relator (k false) (hactive _))
+      ((hFamily.stage ∅).fractional (j false) (hactive _))
+      ((hFamily.stage ∅).fractional (k false) (hactive _)) (hFamily.ordered (hjk false))).2
     rw [hBodyJ false, hzGuard, hBridgeRight false, hRootK false] at he
     simp only [List.length_append, PowerRemainder.length_flatten_replicate] at he ⊢
     omega
@@ -142,7 +137,6 @@ theorem rank_certification_left_neighbour_own_complement_eq_of_variable_right_en
     simpa only [← (hOldJ t).1] using (hLeft t).1
   have hLeftBody (t : Bool) : (signedOcc (S t) (i t)).2.1 = leftPad t ++
       (List.replicate 16 a⁻¹.toWord).flatten ++ leftTail t := (hLeft t).2.1
-  have hLeftFacing (t : Bool) : 46 * a⁻¹.toWord.length < (leftTail t).length := (hLeft t).2.2.2.1
   have hWindow (t : Bool) : (words (S t)).toWord = outer t ++
       (List.replicate 15 a⁻¹.toWord).flatten ++ leftMiddle ++
       (List.replicate 16 b.toWord).flatten ++ reserve ++ (familyOcc ∅ (j t)).2.2 :=
@@ -179,22 +173,14 @@ theorem rank_certification_left_neighbour_own_complement_eq_of_variable_right_en
       (hFamily.stage ∅).period_length (i t) (hactive _)
   have hBracket : (outer false ++ (List.replicate 15 a⁻¹.toWord).flatten).length <
       (familyOcc (S false) (j false)).1.length := by
-    obtain ⟨I, hI⟩ := (hSigned.side (S false) (i false)).fractional
-    obtain ⟨H, hH⟩ := (hSigned.side (S false) (j false)).fractional
-    have he := ((show IsMaximalRankOccurrence _ _ _ _ _ _ from (hSigned.side (S false)
-        (i false)).maximal).end_le_start_add_sixteen
-      m n hm hn hbound r hr hprev (words (S false))
-      (signedOcc (S false) (i false)).1 (signedOcc (S false) (i false)).2.1 (signedOcc (S false)
-          (i false)).2.2
-      (signedOcc (S false) (j false)).1 (signedOcc (S false) (j false)).2.1 (signedOcc (S false)
-          (j false)).2.2
-      (hSigned.side (S false) (j false)).maximal (signedRoots (S false) (i false))
-      (signedRoots (S false) (j false)) (hSigned.side (S false) (i false)).relator
-      (hSigned.side (S false) (j false)).relator I H hI hH (hSigned.ordered (S false)
-          (hij false))).1
+    have he := (ordered_fractional_marks_end_bound hm hn hbound hr hprev
+      (hSigned.side (S false) (i false)).maximal (hSigned.side (S false) (j false)).maximal
+      (hSigned.side (S false) (i false)).relator (hSigned.side (S false) (j false)).relator
+      (hSigned.side (S false) (i false)).fractional (hSigned.side (S false) (j false)).fractional
+      (hSigned.ordered (S false) (hij false))).1
     rw [(hSigned.side (S false) (i false)).period_length, ← haLen false, (hOldJ false).1] at he
     have hbodylen := congrArg List.length (hLeftBody false)
-    have hfacing := hLeftFacing false
+    have hfacing := (hLeft false).2.2.2.1
     simp only [outer, List.length_append, PowerRemainder.length_flatten_replicate] at hbodylen ⊢
     omega
   have hOuter : outer false ++ (List.replicate 15 a⁻¹.toWord).flatten <+:
@@ -231,7 +217,7 @@ theorem rank_certification_left_neighbour_own_complement_eq_of_variable_right_en
     hm hn hbound hr hprev hFamily hSigned S i j k hj hij hjk ownRoot a⁻¹ c haInv hc
     U before after leftPad leftTail (fun _ => (List.replicate 47 c.toWord).flatten)
     rightPad hOwnRoot hSourceBody haLen hcLen hLeftBody hRightBody
-    (fun t => (hLeftFacing t).le) (by
+    (fun t => ((fun t => (hLeft t).2.2.2.1) t).le) (by
       intro t
       simp only [PowerRemainder.length_flatten_replicate]
       exact le_rfl)

@@ -114,7 +114,7 @@ namespace DFT
 
 variable {M N : ℕ}
 
-lemma orbEnergy_eq_sum (ε : Fin M → ℝ) (S : Conf M N) : orbEnergy ε S = ∑ a ∈ S.1, ε a :=
+lemma orbEnergy_eq_sum (ε : Fin M → ℝ) (S : Conf M N) : orbEnergy ε S = ∑ a ∈ S.val, ε a :=
   sum_tau_eq_sum S ε
 
 /-- Exchange inequality: if every element of `A` is below every element of `B` and `|A| = |B|`, then
@@ -134,32 +134,32 @@ lemma sum_le_sum_of_forall_le {A B : Finset (Fin M)} (ε : Fin M → ℝ) (hc : 
 `N` orbitals minimises the total orbital energy iff no unoccupied orbital lies strictly below an
 occupied one (arbitrary choices among degenerate orbitals at the Fermi level are allowed). -/
 theorem aufbau_lowest (ε : Fin M → ℝ) (S : Conf M N) :
-    (∀ T : Conf M N, orbEnergy ε S ≤ orbEnergy ε T) ↔ ∀ a ∈ S.1, ∀ b ∉ S.1, ε a ≤ ε b := by
+    (∀ T : Conf M N, orbEnergy ε S ≤ orbEnergy ε T) ↔ ∀ a ∈ S.val, ∀ b ∉ S.val, ε a ≤ ε b := by
   simp only [orbEnergy_eq_sum]
   constructor
   · intro hmin a ha b hb
     by_contra hlt
     push Not at hlt
-    have hcard : (insert b (S.1.erase a)).card = N := by
+    have hcard : (insert b (S.val.erase a)).card = N := by
       rw [Finset.card_insert_of_notMem (fun h => hb (Finset.mem_of_mem_erase h)),
-        Finset.card_erase_of_mem ha, S.2]
-      have : 0 < N := S.2 ▸ Finset.card_pos.mpr ⟨a, ha⟩
+        Finset.card_erase_of_mem ha, S.property]
+      have : 0 < N := S.property ▸ Finset.card_pos.mpr ⟨a, ha⟩
       omega
     have h1 := hmin ⟨_, hcard⟩
     simp only at h1
     rw [Finset.sum_insert (fun h => hb (Finset.mem_of_mem_erase h))] at h1
-    have h2 := Finset.add_sum_erase S.1 ε ha
+    have h2 := Finset.add_sum_erase S.val ε ha
     linarith
   · intro hlow T
-    have hS := Finset.sum_sdiff (Finset.inter_subset_left : S.1 ∩ T.1 ⊆ S.1) (f := ε)
-    have hT := Finset.sum_sdiff (Finset.inter_subset_right : S.1 ∩ T.1 ⊆ T.1) (f := ε)
+    have hS := Finset.sum_sdiff (Finset.inter_subset_left : S.val ∩ T.val ⊆ S.val) (f := ε)
+    have hT := Finset.sum_sdiff (Finset.inter_subset_right : S.val ∩ T.val ⊆ T.val) (f := ε)
     rw [Finset.sdiff_inter_self_left] at hS
     rw [Finset.sdiff_inter_self_right] at hT
-    have hc : (S.1 \ T.1).card = (T.1 \ S.1).card := by
-      have h1 := Finset.card_sdiff_add_card_inter S.1 T.1
-      have h2 := Finset.card_sdiff_add_card_inter T.1 S.1
+    have hc : (S.val \ T.val).card = (T.val \ S.val).card := by
+      have h1 := Finset.card_sdiff_add_card_inter S.val T.val
+      have h2 := Finset.card_sdiff_add_card_inter T.val S.val
       rw [Finset.inter_comm] at h2
-      rw [S.2] at h1; rw [T.2] at h2
+      rw [S.property] at h1; rw [T.property] at h2
       omega
     have := sum_le_sum_of_forall_le ε hc fun a ha b hb =>
       hlow a (Finset.mem_sdiff.mp ha).1 b (Finset.mem_sdiff.mp hb).2

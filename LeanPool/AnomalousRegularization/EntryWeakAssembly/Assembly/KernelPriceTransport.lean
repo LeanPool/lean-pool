@@ -26,7 +26,7 @@ structure WeakComparisonInput {plan : WeakPassagePlan} {B : WeakCoefficientBase}
     {A : WeakCoefficientPhysical B} {R : WeakPassageRequest A}
     {c : WeakPassageInstance plan R} (r : WeakPassageRun c) (i : ℕ) where
   /-- The readout lift coefficients for each weak stage. -/
-  CcR : (j : ℕ) → ℤ → ℕ → ℕ → LiftCoeff (CompIn (c.stage j).comps) (fun v => ScalarH v.1.root)
+  CcR : (j : ℕ) → ℤ → ℕ → ℕ → LiftCoeff (CompIn (c.stage j).comps) (fun v => ScalarH v.val.root)
   lifts : ∀ j, c.M < j → j ≤ c.M + A.Jw →
     IsWeakReadoutLifts j A.Nw (A.Jw * A.Rw) R.sX R.sZ (c.stage j) (CcR j)
   /-- The mass norm bound on the incoming weak field over the comparison window. -/
@@ -34,11 +34,11 @@ structure WeakComparisonInput {plan : WeakPassagePlan} {B : WeakCoefficientBase}
   /-- The classical representatives of the previous stage. -/
   aU : ℝ → CompIn (c.stage (i - 1)).comps → Vec 2 → ℝ
   /-- The order-zero difference between the incoming field and the reconstructed field. -/
-  e : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk 0 (ScalarH v.1.root)
+  e : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk 0 (ScalarH v.val.root)
   /-- The order-one carrier with the same difference as its order-zero truncation. -/
-  ew : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk 1 (ScalarH v.1.root)
+  ew : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk 1 (ScalarH v.val.root)
   mass_bound : ∀ t ∈ Set.Icc (r.tq (i + 1)) (r.a + A.T₀),
-    weightedNorm 1 (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.1) (fun _ => 1)
+    weightedNorm 1 (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.val) (fun _ => 1)
       (fun v => truncateTorusHk (Nat.zero_le R.Kw) (r.Ur i v t)) ≤ Φ
   representative : ∀ v, ∀ t ∈ Set.Icc (r.tq i) (r.a + A.T₀),
     IsClassicalRep (r.Ur (i - 1) v t) (aU t v) A.Lw
@@ -65,18 +65,19 @@ and `D_m` does not enter the regularity asked of the solution. -/
 def WeakErrSol {plan : WeakPassagePlan} {B : WeakCoefficientBase}
     {A : WeakCoefficientPhysical B} {R : WeakPassageRequest A} (c : WeakPassageInstance plan R)
     (r : WeakPassageRun c) (i : ℕ)
-    (f : ∀ v : CompIn (c.stage i).comps, TorusHk 0 (ScalarH v.1.root))
-    (F : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk 0 (PiLp 2 (fun _ : Fin 2 => ScalarH v.1.root)))
-    (g : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk 0 (ScalarH v.1.root))
-    (u : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk 0 (ScalarH v.1.root))
-    (w : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk (0 + 1) (ScalarH v.1.root))
+    (f : ∀ v : CompIn (c.stage i).comps, TorusHk 0 (ScalarH v.val.root))
+    (F : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk 0 (PiLp 2
+      (fun _ : Fin 2 => ScalarH v.val.root)))
+    (g : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk 0 (ScalarH v.val.root))
+    (u : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk 0 (ScalarH v.val.root))
+    (w : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk (0 + 1) (ScalarH v.val.root))
     (Y : ∀ v u (_ : (c.stage i).fam.Γ v u), ℝ →
-      TorusHk (0 + (1 + A.Jw * A.Nw) - 1) (ScalarH u.1.root)) : Prop :=
-  IsKernelWeakSolutionTorus (ι := CompIn (c.stage i).comps) (h := fun v => ScalarH v.1.root)
-    (Γ := (c.stage i).fam.Γ) (G := fun _ u _ => ScalarH u.1.root)
+      TorusHk (0 + (1 + A.Jw * A.Nw) - 1) (ScalarH u.val.root)) : Prop :=
+  IsKernelWeakSolutionTorus (ι := CompIn (c.stage i).comps) (h := fun v => ScalarH v.val.root)
+    (Γ := (c.stage i).fam.Γ) (G := fun _ u _ => ScalarH u.val.root)
     (c.D.κ c.M) (r.tq i) (r.a + A.T₀) (streamVel (c.D.Φ i)) 0 (1 + A.Jw * A.Nw)
-    (fun v u γ d => (c.stage i).physCoeff v u γ d.1)
-    (fun _ u _ => ContinuousLinearMap.id ℝ (ScalarH u.1.root))
+    (fun v u γ d => (c.stage i).physCoeff v u γ d.val)
+    (fun _ u _ => ContinuousLinearMap.id ℝ (ScalarH u.val.root))
     (fun v u γ => (c.stage i).sysS c.P (fun _ => isoPairedKernel 0 R.nW)
       (fun _ => isoPairedKernel 0 R.nW) A.φ₀ A.hφ₀ v u γ) f F g u w Y
 
@@ -86,10 +87,10 @@ def weakComparisonForcingCost {plan : WeakPassagePlan} {B : WeakCoefficientBase}
     {A : WeakCoefficientPhysical B} {R : WeakPassageRequest A}
     {c : WeakPassageInstance plan R} (r : WeakPassageRun c) (i : ℕ)
     (F : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk (plan.forcingOrder R) (PiLp 2 (fun _ : Fin 2
-      => ScalarH v.1.root)))
-    (g : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk (plan.forcingOrder R) (ScalarH v.1.root)) :
+      => ScalarH v.val.root)))
+    (g : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk (plan.forcingOrder R) (ScalarH v.val.root)) :
       ℝ≥0∞ :=
-  (∑ v, (ENNReal.ofReal (weakMass c.D A.Nw A.Jw A.η₀ v.1))⁻¹ *
+  (∑ v, (ENNReal.ofReal (weakMass c.D A.Nw A.Jw A.η₀ v.val))⁻¹ *
     ((ENNReal.ofReal (c.D.κ c.M))⁻¹ *
       (∫⁻ t in Set.Icc (r.tq i) (r.a + A.T₀), ENNReal.ofReal (factorialNormSq (plan.radius R *
         c.D.eps i) (F v t).val)) +
@@ -107,10 +108,10 @@ def WeakComparisonResidualStatement (plan : WeakPassagePlan) : Prop :=
   ∀ (c : WeakPassageInstance plan R) (r : WeakPassageRun c) (i : ℕ),
     c.M < i → i ≤ c.M + A.Jw → ∀ h : WeakComparisonInput r i,
     ∃ (F : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk (plan.forcingOrder R) (PiLp 2 (fun _ : Fin 2
-      => ScalarH v.1.root)))
-      (g : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk (plan.forcingOrder R) (ScalarH v.1.root))
+      => ScalarH v.val.root)))
+      (g : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk (plan.forcingOrder R) (ScalarH v.val.root))
       (Y : ∀ v u (_ : (c.stage i).fam.Γ v u), ℝ → TorusHk (0 + (1 + A.Jw * A.Nw) - 1) (ScalarH
-        u.1.root)),
+        u.val.root)),
       (∀ v, AEStronglyMeasurable (F v) (volume.restrict (Set.Icc (r.tq i) (r.a + A.T₀)))) ∧
       (∀ v, AEStronglyMeasurable (g v) (volume.restrict (Set.Icc (r.tq i) (r.a + A.T₀)))) ∧
       WeakErrSol c r i (fun _ => 0)
@@ -130,18 +131,18 @@ def WeakComparisonEnergyStatement (plan : WeakPassagePlan) : Prop :=
     (c : WeakPassageInstance plan R) (r : WeakPassageRun c) (i : ℕ),
     c.M < i → i ≤ c.M + A.Jw →
   ∀ (F : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk (plan.forcingOrder R) (PiLp 2 (fun _ : Fin 2
-    => ScalarH v.1.root)))
-    (g : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk (plan.forcingOrder R) (ScalarH v.1.root))
-    (e : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk 0 (ScalarH v.1.root))
-    (ew : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk 1 (ScalarH v.1.root))
+    => ScalarH v.val.root)))
+    (g : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk (plan.forcingOrder R) (ScalarH v.val.root))
+    (e : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk 0 (ScalarH v.val.root))
+    (ew : ∀ v : CompIn (c.stage i).comps, ℝ → TorusHk 1 (ScalarH v.val.root))
     (Y : ∀ v u (_ : (c.stage i).fam.Γ v u), ℝ → TorusHk (0 + (1 + A.Jw * A.Nw) - 1) (ScalarH
-      u.1.root)),
+      u.val.root)),
     (∀ v, AEStronglyMeasurable (F v) (volume.restrict (Set.Icc (r.tq i) (r.a + A.T₀)))) →
     (∀ v, AEStronglyMeasurable (g v) (volume.restrict (Set.Icc (r.tq i) (r.a + A.T₀)))) →
     WeakErrSol c r i (fun _ => 0)
       (fun v t => truncateTorusHk (Nat.zero_le _) (F v t))
       (fun v t => truncateTorusHk (Nat.zero_le _) (g v t)) e ew Y →
-    strongEnergy 1 (c.D.κ c.M) (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.1)
+    strongEnergy 1 (c.D.κ c.M) (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.val)
       (r.tq i) (r.a + A.T₀) e ew ≤ ENNReal.ofReal (plan.energyC R) * weakComparisonForcingCost r i
         F g
 
@@ -213,8 +214,8 @@ def WeakParentQuietMarginBounds {plan : WeakPassagePlan} {B : WeakCoefficientBas
       ∀ t ∈ Set.Icc (r.tq i - c.D.eps (i - 1) ^ 2 / c.D.κ c.M) (r.tq i),
         ContDiff ℝ (plan.jetOrder R) ((c.stage i).physCoeff v u γ d t)) ∧
     ∀ v u,
-      ENNReal.ofReal (Real.sqrt (weakMass c.D A.Nw A.Jw A.η₀ u.1 /
-        weakMass c.D A.Nw A.Jw A.η₀ v.1)) *
+      ENNReal.ofReal (Real.sqrt (weakMass c.D A.Nw A.Jw A.η₀ u.val /
+        weakMass c.D A.Nw A.Jw A.η₀ v.val)) *
       ∑ γ : (c.stage i).fam.Γ v u, ∑ d ∈ Finset.Icc 2 c.Dm,
         coefficientSeminorm (c.D.eps (i - 1)) (plan.jetOrder R)
           (r.tq i - c.D.eps (i - 1) ^ 2 / c.D.κ c.M) (r.tq i)
@@ -270,10 +271,10 @@ def WeakQuietSmoothingStatement (plan : WeakPassagePlan) : Prop :=
     c.M < i → i ≤ c.M + A.Jw → WeakQuietWindow c r i → WeakParentQuietMarginBounds c r i →
     ∀ bound : ℝ,
       (∀ t ∈ Set.Icc (r.tq (i + 1)) (r.tq i),
-        weightedNorm 1 (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.1) (fun _ => 1)
+        weightedNorm 1 (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.val) (fun _ => 1)
           (fun v => truncateTorusHk (Nat.zero_le R.Kw) (r.Ur i v t)) ≤ bound) →
       weightedNorm (plan.radius R * c.D.eps (i - 1))
-        (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.1) (fun _ => 1)
+        (fun v => weakMass c.D A.Nw A.Jw A.η₀ v.val) (fun _ => 1)
         (fun v => r.Ur i v (r.tq i)) ≤ plan.traceC R * bound
 
 /-- Exact quiet trace from its coefficient and smoothing layers. -/
@@ -485,8 +486,8 @@ theorem weakRelabel_schur_of_stored (N J : ℕ) (η : ℝ)
     (G Gw : GenStage D ScalarH Dm b j₀) (e : CompIn G.comps ≃ CompIn Gw.comps)
     (A : ℝ) (hA : 0 ≤ A)
     (B : CompIn Gw.comps → CompIn Gw.comps → ℝ)
-    (hB : ∀ v u, B (e v) (e u) ≤ A * Real.sqrt (weakMass D N J η u.1 /
-      weakMass D N J η v.1) * ∑ γ : G.fam.Γ v u, (G.fam.identity v u γ).record.size) :
+    (hB : ∀ v u, B (e v) (e u) ≤ A * Real.sqrt (weakMass D N J η u.val /
+      weakMass D N J η v.val) * ∑ γ : G.fam.Γ v u, (G.fam.identity v u γ).record.size) :
     SchurBound (A * weakStoredTotal G N J η) B := by
   classical
   let W (v u : CompIn G.comps) := ∑ γ : G.fam.Γ v u,

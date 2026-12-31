@@ -131,8 +131,8 @@ theorem val_liftPerm (n : ℕ) (φ : Perm (Fin n)) (p : Fin (gN n)) :
     (liftPerm n φ p).val = liftFun n (act φ) p.val := by
   obtain ⟨s, rfl⟩ := (ptEquiv n).surjective p
   rcases s with u | ⟨u, v⟩
-  · rw [liftPerm_inl, ptEquiv_inl, liftFun, Recursion.if_pos' u.2, act_of_lt _ u.2]
-  · rw [liftPerm_inr, ptEquiv_inr, liftFun_pair _ _ v.2, act_of_lt _ u.2, act_of_lt _ v.2]
+  · rw [liftPerm_inl, ptEquiv_inl, liftFun, Recursion.if_pos' u.isLt, act_of_lt _ u.isLt]
+  · rw [liftPerm_inr, ptEquiv_inr, liftFun_pair _ _ v.isLt, act_of_lt _ u.isLt, act_of_lt _ v.isLt]
 
 end Lift
 
@@ -193,7 +193,7 @@ theorem get_liftArr {a : Array ℕ} (ψ : Perm (Fin n)) (ha : ∀ u < n, get a u
     {p : ℕ} (hp : p < gN n) : get (liftArr n (offArr n) a) p = (liftPerm n ψ ⟨p, hp⟩).val := by
   have hlt : ∀ u < n, get a u < n := fun u hu => by
     rw [ha u hu, act_of_lt _ hu]
-    exact (ψ _).2
+    exact (ψ _).isLt
   have hval : ∀ w ∈ liftWrites n (offArr n) a, w.2 = liftFun n (get a) w.1 := by
     intro w hw
     obtain h | ⟨u, hu, hw⟩ := (mem_foldl_prepend _ _ _ _).1 hw
@@ -309,23 +309,23 @@ theorem get_gStr {p : ℕ} (hp : p < gN n) :
 
 theorem gStr_inl (u : Fin n) :
     StrData.denote (gN n) (gStr n X) (ptEquiv n (.inl u)) = 0 := by
-  rw [StrData.denote, get_gStr (ptEquiv n (.inl u)).2, Recursion.if_neg']
+  rw [StrData.denote, get_gStr (ptEquiv n (.inl u)).isLt, Recursion.if_neg']
   rw [mem_strWrites, ptEquiv_inl]
   rintro ⟨_, _, _, _, h⟩
-  have := u.2
+  have := u.isLt
   omega
 
 theorem gStr_inr (hX : X.ValidD Δ n) (u v : Fin n) :
     StrData.denote (gN n) (gStr n X) (ptEquiv n (.inr (u, v))) =
       if Adj X u v then 1 else 0 := by
-  rw [StrData.denote, get_gStr (ptEquiv n (.inr (u, v))).2]
+  rw [StrData.denote, get_gStr (ptEquiv n (.inr (u, v))).isLt]
   refine if_congr ?_ rfl rfl
   rw [mem_strWrites, ptEquiv_inr]
   constructor
   · rintro ⟨u', v', hu', huv, h⟩
     have hv' := hX.lt _ _ huv
     obtain ⟨h₁, h₂⟩ := div_mod_pair (u := u') hv'
-    obtain ⟨h₃, h₄⟩ := div_mod_pair (u := u.val) v.2
+    obtain ⟨h₃, h₄⟩ := div_mod_pair (u := u.val) v.isLt
     have e : v.val + n * u.val = v' + n * u' := by omega
     rw [e] at h₃ h₄
     rw [h₁] at h₃
@@ -333,7 +333,7 @@ theorem gStr_inr (hX : X.ValidD Δ n) (u v : Fin n) :
     rw [← h₃, ← h₄]
     exact huv
   · intro h
-    exact ⟨u, v, u.2, h, rfl⟩
+    exact ⟨u, v, u.isLt, h, rfl⟩
 
 end Strings
 
@@ -494,7 +494,7 @@ theorem gensData_denote (n : ℕ) : GensData.denote (gN n) (gensData n) = (liftP
       rw [finRotate_apply]
       simp
     have htop := Perm.closure_cycle_adjacent_swap (isCycle_finRotate_of_le (by omega))
-      (support_finRotate_of_le (by omega)) (⟨0, by omega⟩ : Fin n)
+      (supportFinset_finRotate_of_le (by omega)) (⟨0, by omega⟩ : Fin n)
     rw [h1] at htop
     rw [GensData.denote, GensData.denoteSet_cons, GensData.denoteSet_cons,
       GensData.denoteSet_nil, hr, hs, MonoidHom.range_eq_map, ← htop, MonoidHom.map_closure]
@@ -536,8 +536,8 @@ theorem iso_graph (hX : X.ValidD Δ n) (hY : Y.ValidD Δ n) :
     rcases s with u | ⟨u, v⟩
     · rw [gStr_inl, liftPerm_apply, Sum.map_inl, gStr_inl]
     · rw [gStr_inr hX, liftPerm_apply, Sum.map_inr, Prod.map_apply, gStr_inr hY]
-      have := hφ u v u.2 v.2
-      rw [act_of_lt _ u.2, act_of_lt _ v.2] at this
+      have := hφ u v u.isLt v.isLt
+      rw [act_of_lt _ u.isLt, act_of_lt _ v.isLt] at this
       simp only [Fin.eta] at this
       by_cases h₁ : Adj X u v <;> simp_all
 

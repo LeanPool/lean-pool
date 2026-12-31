@@ -29,7 +29,7 @@ namespace RegularityStructures
 private theorem character_space_sub (k : Fin 3 → ℤ) (x y : Torus3) :
     mFourier k (x - y) = mFourier k x * mFourier (-k) y := by
   simp only [mFourier, ContinuousMap.coe_mk, Pi.add_apply, Pi.neg_apply,
-    fourier_apply, sub_eq_add_neg, zsmul_add, zsmul_neg, neg_zsmul,
+    AddCircle.fourier_apply, sub_eq_add_neg, zsmul_add, zsmul_neg, neg_zsmul,
     AddCircle.toCircle_add, Circle.coe_mul, Finset.prod_mul_distrib]
 
 private theorem inverse_convolution (n : ℕ) (g : C(Torus3, ℝ)) (x : Torus3) :
@@ -37,8 +37,8 @@ private theorem inverse_convolution (n : ℕ) (g : C(Torus3, ℝ)) (x : Torus3) 
       ∑ k ∈ torusLPFrequencyBox n,
         ((torusDyadicFrequencySymbol n k : ℂ) * torusInverseHeatWeight n k *
           mFourierCoeff (fun y : Torus3 => (g y : ℂ)) k) * mFourier k x := by
-  simp only [torusDyadicInverseHeatKernel, ContinuousMap.sum_apply,
-    ContinuousMap.smul_apply, smul_eq_mul, Finset.sum_mul]
+  simp only [torusDyadicInverseHeatKernel, sum_apply,
+    smul_apply, smul_eq_mul, Finset.sum_mul]
   rw [integral_finsetSum]
   · apply Finset.sum_congr rfl
     intro k _
@@ -78,8 +78,8 @@ theorem torusDyadicInverseHeatKernel_recover_block (n : ℕ) (f : C(Torus3, ℝ)
         (PDE.heatOp ((((2 : ℝ) ^ n)⁻¹) ^ 2) f y : ℂ) := by
   have hs : 0 < (((2 : ℝ) ^ n)⁻¹) ^ 2 := sq_pos_of_pos (inv_pos.mpr (pow_pos (by norm_num) _))
   rw [inverse_convolution]
-  simp only [torusLittlewoodPaleyBlock, ContinuousMap.sum_apply,
-    ContinuousMap.smul_apply, smul_eq_mul]
+  simp only [torusLittlewoodPaleyBlock, sum_apply,
+    smul_apply, smul_eq_mul]
   apply Finset.sum_congr rfl
   intro k _
   have he : mFourierCoeff

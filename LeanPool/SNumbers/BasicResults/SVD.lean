@@ -548,15 +548,17 @@ private lemma svd_joint [Nontrivial H₁] [Nontrivial H₂]
           rw [ite_eq_left rfl, inner_self_eq_norm_sq_to_K, hu]; norm_num
         · rw [ite_eq_right hab]
           rcases lt_or_gt_of_ne (fun e => hab (Fin.ext e)) with hlt | hgt
-          · exact ihorth ↑a ↑b hlt b.2 (lt_of_lt_of_le hσ (svd_norm_antitone S hS (le_of_lt b.2)))
+          · exact ihorth ↑a ↑b hlt b.isLt (lt_of_lt_of_le hσ (svd_norm_antitone S hS
+                (le_of_lt b.isLt)))
           · rw [← inner_conj_symm,
-              ihorth ↑b ↑a hgt a.2 (lt_of_lt_of_le hσ (svd_norm_antitone S hS (le_of_lt a.2))),
+              ihorth ↑b ↑a hgt a.isLt (lt_of_lt_of_le hσ (svd_norm_antitone S hS
+                  (le_of_lt a.isLt))),
               map_zero]
       obtain ⟨hum, hvm, hSm, -⟩ := svd_spec S hS m
       have hTum : ‖svdT S hS m (svdU S hS m)‖ = ‖svdT S hS m‖ := by
         rw [hSm, norm_smul, RCLike.norm_ofReal, abs_of_nonneg (norm_nonneg _), hvm, mul_one]
       exact fun j => maximizer_inner_eq_zero (svdT S hS m) (svdU S hS m) hum hTum
-        (fun k => svdU S hS ↑k) hpre (fun k => ihker ↑k k.2) hσ j
+        (fun k => svdU S hS ↑k) hpre (fun k => ihker ↑k k.isLt) hσ j
     refine ⟨fun j hj => ?_, fun i j hij hjm hσj => ?_⟩
     · rcases Nat.lt_succ_iff_lt_or_eq.mp hj with hjm | hjm
       · rw [svd_deflation]
@@ -664,9 +666,11 @@ private lemma svd_joint_v [Nontrivial H₁] [Nontrivial H₂]
           rw [ite_eq_left rfl, inner_self_eq_norm_sq_to_K, hv]; norm_num
         · rw [ite_eq_right hab]
           rcases lt_or_gt_of_ne (fun e => hab (Fin.ext e)) with hlt | hgt
-          · exact ihorth ↑a ↑b hlt b.2 (lt_of_lt_of_le hσ (svd_norm_antitone S hS (le_of_lt b.2)))
+          · exact ihorth ↑a ↑b hlt b.isLt (lt_of_lt_of_le hσ (svd_norm_antitone S hS
+                (le_of_lt b.isLt)))
           · rw [← inner_conj_symm,
-              ihorth ↑b ↑a hgt a.2 (lt_of_lt_of_le hσ (svd_norm_antitone S hS (le_of_lt a.2))),
+              ihorth ↑b ↑a hgt a.isLt (lt_of_lt_of_le hσ (svd_norm_antitone S hS
+                  (le_of_lt a.isLt))),
               map_zero]
       obtain ⟨hum, hvm, -, hSv⟩ := svd_spec S hS m
       have hTvm : ‖ContinuousLinearMap.adjoint (svdT S hS m) (svdV S hS m)‖
@@ -676,7 +680,7 @@ private lemma svd_joint_v [Nontrivial H₁] [Nontrivial H₂]
       have hpos : 0 < ‖ContinuousLinearMap.adjoint (svdT S hS m)‖ := by
         rw [LinearIsometryEquiv.norm_map ContinuousLinearMap.adjoint]; exact hσ
       exact fun j => maximizer_inner_eq_zero (ContinuousLinearMap.adjoint (svdT S hS m))
-        (svdV S hS m) hvm hTvm (fun k => svdV S hS ↑k) hpre (fun k => ihker ↑k k.2) hpos j
+        (svdV S hS m) hvm hTvm (fun k => svdV S hS ↑k) hpre (fun k => ihker ↑k k.isLt) hpos j
     refine ⟨fun j hj => ?_, fun i j hij hjm hσj => ?_⟩
     · rcases Nat.lt_succ_iff_lt_or_eq.mp hj with hjm | hjm
       · rw [svd_adjoint_deflation]
@@ -1335,7 +1339,7 @@ theorem exists_scalar_factorisation
   have hAisom : ∀ x, ‖A x‖ = ‖x‖ := fun x => by
     rw [hAdef, ContinuousLinearMap.comp_apply]; exact e.repr.symm.norm_map x
   have hAmem : ∀ x, A x ∈ M := fun x => by
-    rw [hAdef, ContinuousLinearMap.comp_apply]; exact (e.repr.symm x).2
+    rw [hAdef, ContinuousLinearMap.comp_apply]; exact (e.repr.symm x).property
   have hA1 : ‖A‖ ≤ 1 :=
     ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun x => by rw [hAisom, one_mul]
   set T : EuclideanSpace 𝕜 (Fin (n + 1)) →L[𝕜] H₂ := S.comp A with hTdef

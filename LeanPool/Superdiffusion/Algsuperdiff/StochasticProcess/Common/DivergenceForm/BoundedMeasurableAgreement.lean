@@ -64,7 +64,7 @@ theorem domainExtension_of_notMem {f : U → ℝ} {x : Vec d} (hx : x ∉ U) :
     domainExtension f x = 0 := by
   have hnot : ¬ ∃ y : U, (y : Vec d) = x := by
     rintro ⟨y, rfl⟩
-    exact hx y.2
+    exact hx y.property
   simpa [domainExtension] using Function.extend_apply' f (0 : Vec d → ℝ) x hnot
 
 end

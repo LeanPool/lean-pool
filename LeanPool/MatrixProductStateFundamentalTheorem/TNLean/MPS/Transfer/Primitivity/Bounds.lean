@@ -465,7 +465,7 @@ theorem iIndex_le_general_of_isNormal [NeZero D]
         _ = (D ^ 2 - krausRank A + 1) * D ^ 2 := Nat.mul_comm _ _
     · -- B σ₀ is not invertible: apply case (3) to blocked tensor
       have hNotInv : ¬ IsUnit (toLin' (B σ₀)) :=
-        fun h => hInv (Matrix.isUnit_toLin'_iff.mp h)
+        fun h => hInv (Matrix.isUnit_mulVecLin_iff.mp h)
       have hD2top : Kraus.wordSpan B (D ^ 2) = ⊤ :=
         wordSpan_eq_top_of_isNormal_of_noninvertible_eigenvector
           B hNB σ₀ hNotInv hφ hμ heigB

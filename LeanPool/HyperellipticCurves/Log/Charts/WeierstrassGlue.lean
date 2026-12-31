@@ -152,7 +152,7 @@ theorem lambda_glue_weierstrass (hf : f.Monic) (hdeg : 0 < f.natDegree)
     hu hv hw hbez hgτ hcerts hfdeg hsq hroot hcc ha hbv hsplit hunit hd hram hpe hz
   have hval' := hasSum_lambdaOne_diskDiffClass_weierstrass cs hf hdeg hω hωu hsep hm hm₀ hyQ
     hu hv hw hbez hgτ hcerts hfdeg hsq hroot hcc ha hbv hsplit hunit hd hram hpe hz'
-  have hsub : (⟨mapBase K₀ f₀ hf₀ ↑c, c.2⟩ :
+  have hsub : (⟨mapBase K₀ f₀ hf₀ ↑c, c.property⟩ :
         (redJHom (K := FractionRing O) (f := f) hf hdeg).ker)
       = diskDiffClassW hf hdeg hω hωu hz' * (diskDiffClassW hf hdeg hω hωu hz)⁻¹ :=
     Subtype.ext (by simpa using hc)

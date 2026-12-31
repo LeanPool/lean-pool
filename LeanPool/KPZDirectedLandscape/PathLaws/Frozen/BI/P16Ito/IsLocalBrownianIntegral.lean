@@ -27,15 +27,15 @@ def IsLocalBrownianIntegral
     {a : Matrix ι ι ℝ} {B : Set.Iic T → Ω → EuclideanSpace ℝ ι}
     (hB : IsBrownianVectorOn ℱ a T B P) (i : ι)
     (H I : Set.Iic T → Ω → ℝ) : Prop :=
-  (∀ u : Set.Iic T, Measurable[ℱ u.1] (I u)) ∧
+  (∀ u : Set.Iic T, Measurable[ℱ u.val] (I u)) ∧
   (∀ᵐ ω ∂P, Continuous (fun u : Set.Iic T => I u ω)) ∧
   ∃ ρ : ℕ → Ω → Set.Iic T,
-    (∀ n, IsStoppingTime ℱ (fun ω => ((ρ n ω).1 : WithTop ℝ≥0))) ∧
+    (∀ n, IsStoppingTime ℱ (fun ω => ((ρ n ω).val : WithTop ℝ≥0))) ∧
     (∀ ω, Monotone (fun n => ρ n ω)) ∧
     (∀ᵐ ω ∂P, ∀ᶠ n in atTop, ρ n ω = ⟨T, le_rfl⟩) ∧
     ∀ n, ∃ (f : elementaryIntegralDomain ℱ T P) (J : Set.Iic T → Ω → ℝ),
       (∀ᵐ z ∂timeProbabilityMeasure T P, ∀ hz : z.1 ≤ T,
-        f.1 z = if z.1 ≤ (ρ n z.2).1 then H ⟨z.1, hz⟩ z.2 else 0) ∧
+        f.val z = if z.1 ≤ (ρ n z.2).val then H ⟨z.1, hz⟩ z.2 else 0) ∧
       IsContinuousBrownianIntegral hB i f J ∧
       ∀ᵐ ω ∂P, ∀ u : Set.Iic T, J u ω = I (min u (ρ n ω)) ω
 

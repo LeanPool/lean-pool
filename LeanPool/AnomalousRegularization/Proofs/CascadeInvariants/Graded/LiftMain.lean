@@ -203,16 +203,16 @@ theorem URepGP.fluxG (hX : X.Ok) (hV : V.Ok) (hS : slowC V X ≤ X.S)
       ((edge l.1 v u d).map fun γ => γ.map 1 * γ.coeff α l.2 Y z k').sum) 0 wE (Θ v u)) (v : ι) :
     V.URepGP X (fun l => GenSem.fluxG (edge l.1) s l.2 k (fun u => A u l) v) K
       (max wE (w + Dm))
-      (∑ u : ι, ∑ d : Finset.Icc 2 Dm, ∑ _α : DerivativeWord2 (d.1 - 1),
-        Θ v u * (dGK X s ^ (d.1 - 1) * CA u)) := by
+      (∑ u : ι, ∑ d : Finset.Icc 2 Dm, ∑ _α : DerivativeWord2 (d.val - 1),
+        Θ v u * (dGK X s ^ (d.val - 1) * CA u)) := by
   have h : V.URepGP X (fun l => ∑ u : ι, ∑ d : Finset.Icc 2 Dm,
-      ∑ α : DerivativeWord2 (d.1 - 1), GenSem.wordG s (fun Y z =>
-        ((edge l.1 v u d).map fun γ => γ.map 1 * γ.coeff α l.2 Y z k).sum) (d.1 - 1) α (A u l)) K
+      ∑ α : DerivativeWord2 (d.val - 1), GenSem.wordG s (fun Y z =>
+        ((edge l.1 v u d).map fun γ => γ.map 1 * γ.coeff α l.2 Y z k).sum) (d.val - 1) α (A u l)) K
       (max wE (w + Dm))
-      (∑ u : ι, ∑ d : Finset.Icc 2 Dm, ∑ _α : DerivativeWord2 (d.1 - 1),
-        Θ v u * (dGK X s ^ (d.1 - 1) * CA u)) := by
+      (∑ u : ι, ∑ d : Finset.Icc 2 Dm, ∑ _α : DerivativeWord2 (d.val - 1),
+        Θ v u * (dGK X s ^ (d.val - 1) * CA u)) := by
     refine URepGP.sum hX _ fun u _ => URepGP.sum hX _ fun d _ => URepGP.sum hX _ fun α _ => ?_
-    have hd := Finset.mem_Icc.mp d.2
+    have hd := Finset.mem_Icc.mp d.property
     have hW := URepGP.dWordG hX hV hS s α (URepGP.constG hX (hA u))
       (fun l hl => gSupp_constG (hAsupp l hl u))
       (fun l hl => gSmooth_constG ((hAs l hl u).mono (by omega)))
@@ -229,20 +229,20 @@ theorem URepGP.sourceG (hX : X.Ok) (hV : V.Ok) (hS : slowC V X ≤ X.S)
     (hAs : ∀ l ∈ V.W, ∀ u, ArrSmooth (1 + Dm) (A u l)) {wE : ℕ} {Θ : ι → ι → ℝ≥0}
     (hE : ∀ (v u : ι) (d : Finset.Icc 2 Dm) α k', V.IsURepP X (fun l Y z =>
       ((edge l.1 v u d).map fun γ => γ.map 1 * γ.coeff α l.2 Y z k').sum) 0 wE (Θ v u))
-    (hEs : ∀ l ∈ V.W, ∀ (v u : ι) (d : Finset.Icc 2 Dm) (γ : Constituent d.1 ℝ ℝ),
+    (hEs : ∀ l ∈ V.W, ∀ (v u : ι) (d : Finset.Icc 2 Dm) (γ : Constituent d.val ℝ ℝ),
       γ ∈ edge l.1 v u d → ∀ α k',
         ContDiff ℝ ((1 : ℕ) : WithTop ℕ∞) (fun p : Vec 2 × Vec 2 => γ.coeff α l.2 p.1 p.2 k'))
     (v : ι) :
     V.URepGP X (fun l => GenSem.sourceG (edge l.1) s l.2 (fun u => A u l) v) K
       (max wE (w + Dm) + 1)
       (((Finset.univ : Finset (Fin 2)).card : ℝ≥0) * (dGK X s *
-        ∑ u : ι, ∑ d : Finset.Icc 2 Dm, ∑ _α : DerivativeWord2 (d.1 - 1),
-          Θ v u * (dGK X s ^ (d.1 - 1) * CA u))) := by
+        ∑ u : ι, ∑ d : Finset.Icc 2 Dm, ∑ _α : DerivativeWord2 (d.val - 1),
+          Θ v u * (dGK X s ^ (d.val - 1) * CA u))) := by
   unfold GenSem.sourceG
   have hk : ∀ k : Fin 2, V.URepGP X (fun l => GenSem.dG s k
       (GenSem.fluxG (edge l.1) s l.2 k (fun u => A u l) v)) K (max wE (w + Dm) + 1)
-      (dGK X s * ∑ u : ι, ∑ d : Finset.Icc 2 Dm, ∑ _α : DerivativeWord2 (d.1 - 1),
-        Θ v u * (dGK X s ^ (d.1 - 1) * CA u)) := fun k =>
+      (dGK X s * ∑ u : ι, ∑ d : Finset.Icc 2 Dm, ∑ _α : DerivativeWord2 (d.val - 1),
+        Θ v u * (dGK X s ^ (d.val - 1) * CA u)) := fun k =>
     URepGP.dG hX hV hS
       (URepGP.fluxG hX hV hS edge s k hA hAsupp (fun l hl u => (hAs l hl u).mono (by omega)) hE v)
       (fun l hl p => (fluxG_gSupp (edge l.1) s l.2 k (fun u => hAsupp l hl u) v).1 p)
@@ -326,7 +326,7 @@ theorem liftWt_pred_grade (Dm : ℕ) {hh n k : ℕ} (hh1 : 1 ≤ hh) (hk : k ≤
 
 /-- The sum of the word costs of the source edges of the orders `2 ≤ d ≤ D_m`. -/
 def edgeWordC (X : GCtx) (Dm : ℕ) : ℝ≥0 :=
-  ∑ d : Finset.Icc 2 Dm, ∑ _α : DerivativeWord2 (d.1 - 1), dGK X 1 ^ (d.1 - 1)
+  ∑ d : Finset.Icc 2 Dm, ∑ _α : DerivativeWord2 (d.val - 1), dGK X 1 ^ (d.val - 1)
 
 /-- The size constant of `A_n^{(hh)}` from the size constants `β` of the earlier coefficients. -/
 def liftAc (X : GCtx) (Dm : ℕ) (β : ℕ → ℕ → ℝ≥0) (hh n : ℕ) : ℝ≥0 :=
@@ -375,20 +375,20 @@ variable [Fintype ι]
 /-- The source-edge sum against a path weight: each edge contributes its size once. -/
 theorem sum_edge_le (X : GCtx) (Dm : ℕ) {g : ℝ≥0} (hg : g ≤ dGK X 1) (Θv P' : ι → ℝ≥0)
     (b Ptot : ℝ≥0) (hP : ∑ u, Θv u * P' u ≤ Ptot) :
-    ∑ u : ι, ∑ d : Finset.Icc 2 Dm, ∑ _α : DerivativeWord2 (d.1 - 1),
-        Θv u * (g ^ (d.1 - 1) * (b * P' u)) ≤ edgeWordC X Dm * b * Ptot := by
-  have h1 : ∀ u : ι, ∑ d : Finset.Icc 2 Dm, ∑ _α : DerivativeWord2 (d.1 - 1),
-      Θv u * (g ^ (d.1 - 1) * (b * P' u)) ≤ Θv u * P' u * (b * edgeWordC X Dm) := by
+    ∑ u : ι, ∑ d : Finset.Icc 2 Dm, ∑ _α : DerivativeWord2 (d.val - 1),
+        Θv u * (g ^ (d.val - 1) * (b * P' u)) ≤ edgeWordC X Dm * b * Ptot := by
+  have h1 : ∀ u : ι, ∑ d : Finset.Icc 2 Dm, ∑ _α : DerivativeWord2 (d.val - 1),
+      Θv u * (g ^ (d.val - 1) * (b * P' u)) ≤ Θv u * P' u * (b * edgeWordC X Dm) := by
     intro u
     unfold edgeWordC
     simp only [Finset.mul_sum]
     refine Finset.sum_le_sum fun d _ => Finset.sum_le_sum fun α _ => ?_
-    have : g ^ (d.1 - 1) ≤ dGK X 1 ^ (d.1 - 1) := pow_le_pow_left₀ zero_le hg _
-    calc Θv u * (g ^ (d.1 - 1) * (b * P' u)) ≤ Θv u * (dGK X 1 ^ (d.1 - 1) * (b * P' u)) := by
+    have : g ^ (d.val - 1) ≤ dGK X 1 ^ (d.val - 1) := pow_le_pow_left₀ zero_le hg _
+    calc Θv u * (g ^ (d.val - 1) * (b * P' u)) ≤ Θv u * (dGK X 1 ^ (d.val - 1) * (b * P' u)) := by
           gcongr
-      _ = Θv u * P' u * (b * dGK X 1 ^ (d.1 - 1)) := by ring
-  calc ∑ u : ι, ∑ d : Finset.Icc 2 Dm, ∑ _α : DerivativeWord2 (d.1 - 1),
-        Θv u * (g ^ (d.1 - 1) * (b * P' u))
+      _ = Θv u * P' u * (b * dGK X 1 ^ (d.val - 1)) := by ring
+  calc ∑ u : ι, ∑ d : Finset.Icc 2 Dm, ∑ _α : DerivativeWord2 (d.val - 1),
+        Θv u * (g ^ (d.val - 1) * (b * P' u))
       ≤ ∑ u : ι, Θv u * P' u * (b * edgeWordC X Dm) := Finset.sum_le_sum fun u _ => h1 u
     _ = (∑ u : ι, Θv u * P' u) * (b * edgeWordC X Dm) := by rw [Finset.sum_mul]
     _ ≤ Ptot * (b * edgeWordC X Dm) := by gcongr
@@ -402,7 +402,7 @@ theorem URepArrP.liftAArr (hX : X.Ok) (hV : V.Ok) (hS : slowC V X ≤ X.S)
     (hGr : ∀ i j, V.IsURepP X (fun l Y _ => (Q l.1).G l.2 Y i j) 0 0 X.Kg)
     (hvr : ∀ k, V.IsURepP X (fun l _ z => Real.sqrt η * (Q l.1).v l.2 z k) 0 0 X.Kd)
     {Θ : ι → ι → ℝ≥0}
-    (hed : ∀ (v u : ι) (d : Finset.Icc 2 Dm) (α : DerivativeWord2 (d.1 - 1)) (k : Fin 2),
+    (hed : ∀ (v u : ι) (d : Finset.Icc 2 Dm) (α : DerivativeWord2 (d.val - 1)) (k : Fin 2),
       V.IsURepP X (fun l Y z =>
         (((Q l.1).edge v u d).map fun γ => γ.map 1 * γ.coeff α l.2 Y z k).sum) 0 0 (Θ v u))
     {P : ℕ → ι → ι → ℝ≥0} (hP : ∀ hh v w, 1 ≤ hh → ∑ u, Θ v u * P (hh - 1) u w ≤ P hh v w)
@@ -476,7 +476,7 @@ theorem URepArrP.liftAArr (hX : X.Ok) (hV : V.Ok) (hS : slowC V X ≤ X.S)
         have hsum := sum_edge_le X Dm hg (fun u => Θ v u) (fun u => P (hh - 1) u w)
           (β (hh - 1) (n - j)) (P hh v w) (hP hh v w (by omega))
         calc 2 * (dGK X (Real.sqrt η) * ∑ u : ι, ∑ d : Finset.Icc 2 Dm,
-              ∑ _α : DerivativeWord2 (d.1 - 1), Θ v u * (dGK X (Real.sqrt η) ^ (d.1 - 1) *
+              ∑ _α : DerivativeWord2 (d.val - 1), Θ v u * (dGK X (Real.sqrt η) ^ (d.val - 1) *
                 (β (hh - 1) (n - j) * P (hh - 1) u w)))
             ≤ 2 * (dGK X 1 * (edgeWordC X Dm * β (hh - 1) (n - j) * P hh v w)) := by
               gcongr
@@ -522,7 +522,7 @@ theorem URepArrP.fluxXArr (hX : X.Ok) (hV : V.Ok) (hS : slowC V X ≤ X.S)
     (hGr : ∀ i j, V.IsURepP X (fun l Y _ => (Q l.1).G l.2 Y i j) 0 0 X.Kg)
     (hvr : ∀ k, V.IsURepP X (fun l _ z => Real.sqrt η * (Q l.1).v l.2 z k) 0 0 X.Kd)
     {Θ : ι → ι → ℝ≥0}
-    (hed : ∀ (v u : ι) (d : Finset.Icc 2 Dm) (α : DerivativeWord2 (d.1 - 1)) (k : Fin 2),
+    (hed : ∀ (v u : ι) (d : Finset.Icc 2 Dm) (α : DerivativeWord2 (d.val - 1)) (k : Fin 2),
       V.IsURepP X (fun l Y z =>
         (((Q l.1).edge v u d).map fun γ => γ.map 1 * γ.coeff α l.2 Y z k).sum) 0 0 (Θ v u))
     {P : ℕ → ι → ι → ℝ≥0} (hP : ∀ hh v w, 1 ≤ hh → ∑ u, Θ v u * P (hh - 1) u w ≤ P hh v w)
@@ -613,7 +613,7 @@ theorem URepArrP.fluxXArr (hX : X.Ok) (hV : V.Ok) (hS : slowC V X ≤ X.S)
         · have hsum := sum_edge_le X Dm (dGK_sqrt_le_one X hη1) (fun u => Θ v u)
             (fun u => P (hh - 1) u w) (β (hh - 1) (n - j)) (P hh v w) (hP hh v w (by omega))
           calc Real.toNNReal |Real.sqrt η| * ∑ u : ι, ∑ d : Finset.Icc 2 Dm,
-                ∑ _α : DerivativeWord2 (d.1 - 1), Θ v u * (dGK X (Real.sqrt η) ^ (d.1 - 1) *
+                ∑ _α : DerivativeWord2 (d.val - 1), Θ v u * (dGK X (Real.sqrt η) ^ (d.val - 1) *
                   (β (hh - 1) (n - j) * P (hh - 1) u w))
               ≤ 1 * (edgeWordC X Dm * β (hh - 1) (n - j) * P hh v w) := mul_le_mul' hsq hsum
             _ = edgeWordC X Dm * β (hh - 1) (n - j) * P hh v w := one_mul _
@@ -757,7 +757,7 @@ theorem URepArrP.srcArr (hX : X.Ok) (hV : V.Ok) (hS : slowC V X ≤ X.S)
     (hGr : ∀ i j, V.IsURepP X (fun l Y _ => (Q l.1).G l.2 Y i j) 0 0 X.Kg)
     (hvr : ∀ k, V.IsURepP X (fun l _ z => Real.sqrt η * (Q l.1).v l.2 z k) 0 0 X.Kd)
     {Θ : ι → ι → ℝ≥0}
-    (hed : ∀ (v u : ι) (d : Finset.Icc 2 Dm) (α : DerivativeWord2 (d.1 - 1)) (k : Fin 2),
+    (hed : ∀ (v u : ι) (d : Finset.Icc 2 Dm) (α : DerivativeWord2 (d.val - 1)) (k : Fin 2),
       V.IsURepP X (fun l Y z =>
         (((Q l.1).edge v u d).map fun γ => γ.map 1 * γ.coeff α l.2 Y z k).sum) 0 0 (Θ v u))
     {P : ℕ → ι → ι → ℝ≥0} (hP : ∀ hh v w, 1 ≤ hh → ∑ u, Θ v u * P (hh - 1) u w ≤ P hh v w)
@@ -826,7 +826,7 @@ theorem isURepP_cellSource (hX : X.Ok) (hV : V.Ok) (hS : slowC V X ≤ X.S)
     (hGr : ∀ i j, V.IsURepP X (fun l Y _ => (Q l.1).G l.2 Y i j) 0 0 X.Kg)
     (hvr : ∀ k, V.IsURepP X (fun l _ z => Real.sqrt η * (Q l.1).v l.2 z k) 0 0 X.Kd)
     {Θ : ι → ι → ℝ≥0}
-    (hed : ∀ (v u : ι) (d : Finset.Icc 2 Dm) (α : DerivativeWord2 (d.1 - 1)) (k : Fin 2),
+    (hed : ∀ (v u : ι) (d : Finset.Icc 2 Dm) (α : DerivativeWord2 (d.val - 1)) (k : Fin 2),
       V.IsURepP X (fun l Y z =>
         (((Q l.1).edge v u d).map fun γ => γ.map 1 * γ.coeff α l.2 Y z k).sum) 0 0 (Θ v u))
     {P : ℕ → ι → ι → ℝ≥0} (hP : ∀ hh v w, 1 ≤ hh → ∑ u, Θ v u * P (hh - 1) u w ≤ P hh v w)
@@ -893,7 +893,7 @@ theorem coeff_of_source (hS : LiftGenSetup D bw j₀ 𝒮 m k 𝒜 ρ edge U sX 
 theorem coeff_stepP (hS : LiftGenSetup D bw j₀ 𝒮 m k 𝒜 ρ edge U sX sZ t₀ t₁ N H Cc) {X : GCtx}
     (hX : X.Ok) (hSl : UEnv.slowC (liftEnv D bw j₀ 𝒮 m k ρ 𝒜 U t₀ t₁) X ≤ X.S)
     (hη0 : 0 ≤ D.kap m / D.kap (m - 1)) (hη1 : D.kap m / D.kap (m - 1) ≤ 1) {Θ : ι → ι → ℝ≥0}
-    (hed : ∀ (v u : ι) (d : Finset.Icc 2 Dm) (α : DerivativeWord2 (d.1 - 1)) (c : Fin 2),
+    (hed : ∀ (v u : ι) (d : Finset.Icc 2 Dm) (α : DerivativeWord2 (d.val - 1)) (c : Fin 2),
       (liftEnv D bw j₀ 𝒮 m k ρ 𝒜 U t₀ t₁).IsURepP X (fun l Y z =>
         (((familyLiftData D m k l.1 ρ (edge l.1)).edge v u d).map
           fun γ => γ.map 1 * γ.coeff α l.2 Y z c).sum) 0 0 (Θ v u))
@@ -987,7 +987,7 @@ variable {ι : Type} [Fintype ι] [DecidableEq ι] {Dm : ℕ} {D : OCData} {bw :
 theorem coeffRepP_aux (hS : LiftGenSetup D bw j₀ 𝒮 m k 𝒜 ρ edge U sX sZ t₀ t₁ N H Cc) {X : GCtx}
     (hX : X.Ok) (hSl : UEnv.slowC (liftEnv D bw j₀ 𝒮 m k ρ 𝒜 U t₀ t₁) X ≤ X.S)
     (hη0 : 0 ≤ D.kap m / D.kap (m - 1)) (hη1 : D.kap m / D.kap (m - 1) ≤ 1) {Θ : ι → ι → ℝ≥0}
-    (hed : ∀ (v u : ι) (d : Finset.Icc 2 Dm) (α : DerivativeWord2 (d.1 - 1)) (c : Fin 2),
+    (hed : ∀ (v u : ι) (d : Finset.Icc 2 Dm) (α : DerivativeWord2 (d.val - 1)) (c : Fin 2),
       (liftEnv D bw j₀ 𝒮 m k ρ 𝒜 U t₀ t₁).IsURepP X (fun l Y z =>
         (((familyLiftData D m k l.1 ρ (edge l.1)).edge v u d).map
           fun γ => γ.map 1 * γ.coeff α l.2 Y z c).sum) 0 0 (Θ v u))
@@ -1045,7 +1045,7 @@ the context, times the path weight of the edge sizes. -/
 theorem coeffRepP (hS : LiftGenSetup D bw j₀ 𝒮 m k 𝒜 ρ edge U sX sZ t₀ t₁ N H Cc) {X : GCtx}
     (hX : X.Ok) (hSl : UEnv.slowC (liftEnv D bw j₀ 𝒮 m k ρ 𝒜 U t₀ t₁) X ≤ X.S)
     (hη0 : 0 ≤ D.kap m / D.kap (m - 1)) (hη1 : D.kap m / D.kap (m - 1) ≤ 1) {Θ : ι → ι → ℝ≥0}
-    (hed : ∀ (v u : ι) (d : Finset.Icc 2 Dm) (α : DerivativeWord2 (d.1 - 1)) (c : Fin 2),
+    (hed : ∀ (v u : ι) (d : Finset.Icc 2 Dm) (α : DerivativeWord2 (d.val - 1)) (c : Fin 2),
       (liftEnv D bw j₀ 𝒮 m k ρ 𝒜 U t₀ t₁).IsURepP X (fun l Y z =>
         (((familyLiftData D m k l.1 ρ (edge l.1)).edge v u d).map
           fun γ => γ.map 1 * γ.coeff α l.2 Y z c).sum) 0 0 (Θ v u))

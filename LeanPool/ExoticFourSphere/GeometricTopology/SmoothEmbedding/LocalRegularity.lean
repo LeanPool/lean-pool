@@ -159,7 +159,7 @@ theorem partialHomeomorph_of_open {K : Set E} (h : RegularEmbedding f K) (k : Is
  change IsOpen ((f ∘ (Subtype.val : K → E)) '' Z)
  erw [image_comp]
  exact (h.mono (fun y v => by obtain ⟨i, d, rfl⟩ := v; exact i.prop)).open_img
-   (k.isOpenMap_subtype_val _ b)
+   (k.isOpenMap_subtypeVal _ b)
 
 theorem partialHomeomorph_of_compact (k : IsCompact K) : ∃ e : OpenPartialHomeomorph E F,
     K ⊆ e.source ∧ RegularEmbedding f e.source ∧ RegularEmbedding (⇑e.symm) e.target ∧ (⇑e) = f

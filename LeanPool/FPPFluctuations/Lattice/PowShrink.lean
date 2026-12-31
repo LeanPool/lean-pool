@@ -118,7 +118,8 @@ private theorem pow_shrink_error_lt {c D E w m ε M L : ℝ}
 
 /-- power.tex, lines 588–638. The fixed-movement obstruction implies delayed shrinkage. -/
 theorem pow_shrink_of_obstruction
-    (μ : PtNorm 1) (hS : StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1}) (hC1 : IsC1HolderOnCircle μ (1 / 4))
+    (μ : PtNorm 1) (hS : StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1}) (hC1 : IsC1HolderOnCircle μ
+        (1 / 4))
     (a : ℝ) (movementParameter : Option ℕ)
     (hm : (movementParameter = none ∧ 0 < a ∧ a < 1) ∨
       (∃ m : ℕ, movementParameter = some m ∧ 0 < m ∧ a = 200))

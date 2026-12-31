@@ -50,7 +50,7 @@ private theorem compact_core (hΩb : Bornology.IsBounded (Ω : Set X)) {C : Set 
   let : CompactSpace MΩ := isCompact_iff_compactSpace.mp hΩb.isCompact_closure
   obtain ⟨K, hKC, hK, hsmall⟩ := hC.exists_isCompact_sdiff_lt (μ := m)
     (measure_ne_top m C) (ENNReal.ofReal_pos.mpr hε).ne'
-  refine ⟨Subtype.val '' K, hK.image continuous_subtype_val, Set.image_mono hKC, ?_⟩
+  refine ⟨Subtype.val '' K, hK.image continuous_subtypeVal, Set.image_mono hKC, ?_⟩
   rw [Set.preimage_image_eq _ Subtype.val_injective]
   have hsub : Kᶜ ⊆ (C \ K) ∪ Cᶜ := by
     intro x hx
@@ -74,12 +74,12 @@ private theorem outer_open {A C : Set MΩ} (hdis : Disjoint A C)
     exact Set.disjoint_left.mp hdis
   let ρ := d.totalVariation + m
   have hz : (ρ.map Subtype.val) K = 0 := by
-    rw [Measure.map_apply measurable_subtype_coe hK.measurableSet, add_apply,
-      hd _ (hK.measurableSet.preimage measurable_subtype_coe)
+    rw [Measure.map_apply measurable_subtypeVal hK.measurableSet, add_apply,
+      hd _ (hK.measurableSet.preimage measurable_subtypeVal)
         (isPolar_mono (Set.image_preimage_subset _ _) hpK), hmK, add_zero]
   obtain ⟨G, hG, ho, he⟩ := K.exists_isOpen_lt_of_lt (ENNReal.ofReal ε)
     (hz.trans_lt (ENNReal.ofReal_pos.mpr hε))
-  rw [Measure.map_apply measurable_subtype_coe ho.measurableSet] at he
+  rw [Measure.map_apply measurable_subtypeVal ho.measurableSet] at he
   exact ⟨G, ho, hG, he.le⟩
 
 private theorem separate_open {A B U V : Set X} (hA : IsCompact A) (hB : IsCompact B)
@@ -367,16 +367,16 @@ theorem step2
     (Or.inr rfl) hε (by
       rw [ite_eq_right (by norm_num : (-1 : ℝ) ≠ 1)]
       exact mass_bound (φ := fun x : MΩ => φp x)
-        (hfp.continuous.comp continuous_subtype_val).aestronglyMeasurable
-        (fun x => hbp x) (hGp.measurableSet.preimage measurable_subtype_coe)
+        (hfp.continuous.comp continuous_subtypeVal).aestronglyMeasurable
+        (fun x => hbp x) (hGp.measurableSet.preimage measurable_subtypeVal)
         (fun _ hx => image_eq_zero_of_notMem_tsupport (fun h => hx (hsp h)))
         ((le_add_self).trans hcp') hε)
   have hvb := outer_bound hΩc hb hd hs hv hK hL hr ha hf hg ht hdecay hfm hbm
     (Or.inl rfl) hε (by
       rw [ite_eq_left (rfl : (1 : ℝ) = 1)]
       exact mass_bound (φ := fun x : MΩ => φm x)
-        (hfm.continuous.comp continuous_subtype_val).aestronglyMeasurable
-        (fun x => hbm x) (hGm.measurableSet.preimage measurable_subtype_coe)
+        (hfm.continuous.comp continuous_subtypeVal).aestronglyMeasurable
+        (fun x => hbm x) (hGm.measurableSet.preimage measurable_subtypeVal)
         (fun _ hx => image_eq_zero_of_notMem_tsupport (fun h => hx (hsm h)))
         ((le_add_self).trans ham') hε)
   obtain ⟨H, hH, huH, hvH⟩ := ((eventually_ge_atTop (max 1 k)).and (hub.and hvb)).exists

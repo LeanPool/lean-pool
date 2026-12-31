@@ -101,20 +101,20 @@ theorem SectorDecomposition.exists_phase_match_of_isBasisOfNormalTensors
     exact hnot
   have hScalar : ∀ c : {j : Fin P.basisCount // j ∉ T},
       ∃ k : Fin g, ∃ w : ℕ → ℂ, ∀ N : ℕ, 0 < N →
-        mpvState (P.basis c.1) N =
+        mpvState (P.basis c.val) N =
           w N • mpvState (B k) N := by
     intro c
-    obtain ⟨k, ζ, hζ, hmpv⟩ := hNotTPhase c.1 c.2
+    obtain ⟨k, ζ, hζ, hmpv⟩ := hNotTPhase c.val c.property
     refine ⟨k, fun N => (ζ ^ N)⁻¹, ?_⟩
     intro N hN
     apply PiLp.ext
     intro σ
-    have hB_mpv : mpv (B k) σ = ζ ^ N * mpv (P.basis c.1) σ :=
+    have hB_mpv : mpv (B k) σ = ζ ^ N * mpv (P.basis c.val) σ :=
       hmpv N hN σ
     have hζN : ζ ^ N ≠ 0 := pow_ne_zero N hζ
     simp only [mpvState_apply, PiLp.smul_apply, smul_eq_mul]
     calc
-      mpv (P.basis c.1) σ = (ζ ^ N)⁻¹ * (ζ ^ N * mpv (P.basis c.1) σ) := by
+      mpv (P.basis c.val) σ = (ζ ^ N)⁻¹ * (ζ ^ N * mpv (P.basis c.val) σ) := by
         rw [inv_mul_cancel_left₀ hζN]
       _ = (ζ ^ N)⁻¹ * mpv (B k) σ := by rw [← hB_mpv]
   choose kOf αOf hStateOf using hScalar
@@ -124,20 +124,20 @@ theorem SectorDecomposition.exists_phase_match_of_isBasisOfNormalTensors
       (x : Sum {j : Fin P.basisCount // j ∈ T} (Fin g)) →
         MPTensor α (Fin
           (Sum.elim
-            (fun j : {j : Fin P.basisCount // j ∈ T} => P.basisDim j.1)
+            (fun j : {j : Fin P.basisCount // j ∈ T} => P.basisDim j.val)
             dimB x)) :=
     Sum.rec
       (motive := fun x => MPTensor α (Fin
         (Sum.elim
-          (fun j : {j : Fin P.basisCount // j ∈ T} => P.basisDim j.1)
+          (fun j : {j : Fin P.basisCount // j ∈ T} => P.basisDim j.val)
           dimB x)))
-      (fun j => P.basis j.1) B
+      (fun j => P.basis j.val) B
   have hSelf : ∀ x,
       Tendsto (fun N => mpvOverlap (α := α) (C x) (C x) N) atTop
         (𝓝 (1 : ℂ)) := by
     intro x
     cases x with
-    | inl j => simpa [C] using (hPNormal j.1).selfOverlap_tendsto_one
+    | inl j => simpa [C] using (hPNormal j.val).selfOverlap_tendsto_one
     | inr k => simpa [C] using (hBNormal k).selfOverlap_tendsto_one
   have hCross : ∀ x y, x ≠ y →
       Tendsto (fun N => mpvOverlap (α := α) (C x) (C y) N) atTop
@@ -147,23 +147,23 @@ theorem SectorDecomposition.exists_phase_match_of_isBasisOfNormalTensors
     | inl i =>
         cases y with
         | inl j =>
-            have hij : i.1 ≠ j.1 := by
+            have hij : i.val ≠ j.val := by
               intro h
               exact hxy (congrArg Sum.inl (Subtype.ext h))
             simpa [C] using
               overlap_tendsto_zero_of_not_mpvBlockPhaseEquiv
-                (hPNormal i.1) (hPNormal j.1) (hPPhaseDistinct i.1 j.1 hij)
+                (hPNormal i.val) (hPNormal j.val) (hPPhaseDistinct i.val j.val hij)
         | inr k =>
             simpa [C] using
               overlap_tendsto_zero_of_not_mpvBlockPhaseEquiv
-                (hPNormal i.1) (hBNormal k) (hTNotPhase i.1 i.2 k)
+                (hPNormal i.val) (hBNormal k) (hTNotPhase i.val i.property k)
     | inr k =>
         cases y with
         | inl i =>
             simpa [C] using tendsto_mpvOverlap_zero_swap
-              (P.basis i.1) (B k)
+              (P.basis i.val) (B k)
               (overlap_tendsto_zero_of_not_mpvBlockPhaseEquiv
-                (hPNormal i.1) (hBNormal k) (hTNotPhase i.1 i.2 k))
+                (hPNormal i.val) (hBNormal k) (hTNotPhase i.val i.property k))
         | inr l =>
             have hkl : k ≠ l := by
               intro h
@@ -175,7 +175,7 @@ theorem SectorDecomposition.exists_phase_match_of_isBasisOfNormalTensors
       LinearIndependent ℂ
         (Sum.elim
           (fun j : {j : Fin P.basisCount // j ∈ T} =>
-            mpvState (α := α) (P.basis j.1) N)
+            mpvState (α := α) (P.basis j.val) N)
           (fun k : Fin g => mpvState (α := α) (B k) N)) :=
     (eventually_linearIndependent_of_finite_overlap_tendsto_orthonormal
       C hSelf hCross).mono (fun N hN => by
@@ -184,7 +184,7 @@ theorem SectorDecomposition.exists_phase_match_of_isBasisOfNormalTensors
               mpvState (α := α) (C x) N) =
               Sum.elim
                 (fun j : {j : Fin P.basisCount // j ∈ T} =>
-                  mpvState (α := α) (P.basis j.1) N)
+                  mpvState (α := α) (P.basis j.val) N)
                 (fun k : Fin g => mpvState (α := α) (B k) N) := by
           funext x
           cases x <;> rfl

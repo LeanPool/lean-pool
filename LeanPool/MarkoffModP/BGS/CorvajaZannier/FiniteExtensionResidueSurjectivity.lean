@@ -148,24 +148,24 @@ theorem finiteExtensionFinitePlace_constantResidue_surjective
 a finite separable extension of `K(X)`, when `K` is algebraically closed. -/
 theorem finiteExtensionInfinityPlace_constantResidue_surjective
     (P : FiniteExtensionInfinityPlace K L) :
-    Function.Surjective (algebraMap K P.1.ResidueField) := by
+    Function.Surjective (algebraMap K P.val.ResidueField) := by
   let p := (ratFuncInfinityPlace K).asIdeal
   let hLocalAlg :=
-    Localization.AtPrime.algebraOfLiesOver p P.1
-  have := Localization.AtPrime.instIsScalarTower p P.1
-  let : Algebra.QuasiFiniteAt (RatFuncInfinityIntegers K) P.1 :=
+    Localization.AtPrime.algebraOfLiesOver p P.val
+  have := Localization.AtPrime.instIsScalarTower p P.val
+  let : Algebra.QuasiFiniteAt (RatFuncInfinityIntegers K) P.val :=
     inferInstance
-  let : Module.Finite p.ResidueField P.1.ResidueField := inferInstance
-  let : Algebra.IsIntegral p.ResidueField P.1.ResidueField :=
+  let : Module.Finite p.ResidueField P.val.ResidueField := inferInstance
+  let : Algebra.IsIntegral p.ResidueField P.val.ResidueField :=
     Algebra.IsIntegral.of_finite _ _
   let e := ratFuncInfinityPlaceResidueEquiv K
   let : IsAlgClosed p.ResidueField :=
     IsAlgClosed.of_ringEquiv K p.ResidueField e.symm.toRingEquiv
-  let : IsScalarTower K p.ResidueField P.1.ResidueField := inferInstance
+  let : IsScalarTower K p.ResidueField P.val.ResidueField := inferInstance
   intro z
   obtain ⟨a, ha⟩ :=
     (IsAlgClosed.algebraMap_bijective_of_isIntegral
-      (k := p.ResidueField) (K := P.1.ResidueField)).2 z
+      (k := p.ResidueField) (K := P.val.ResidueField)).2 z
   refine ⟨e a, ?_⟩
   rw [← ha, IsScalarTower.algebraMap_apply K p.ResidueField]
   congr 1

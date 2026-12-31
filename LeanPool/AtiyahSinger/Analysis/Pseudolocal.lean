@@ -574,7 +574,8 @@ private theorem cutoff_convolution {n r : ℕ} (A : EuclideanSpace ℝ (Fin n) �
   let V := EuclideanSpace ℝ (Fin n)
   let ν : Measure (V × V) := volume.prod volume
   have hi (f : 𝓢(V, EuclideanSpace ℂ (Fin r))) : Integrable (fun x ↦ ‖f x‖ ^ 2) :=
-    (memLp_two_iff_integrable_sq_norm f.continuous.aestronglyMeasurable).mp (f.memLp 2 volume)
+    (memLp_two_iff_integrable_sq_norm f.continuous.aestronglyMeasurable).mp
+      (f.memLp 2 (by norm_num) volume)
   have hn (f : 𝓢(V, EuclideanSpace ℂ (Fin r))) :
       ‖f.toLp 2‖ ^ 2 = ∫ x, ‖f x‖ ^ 2 := by
     rw [SchwartzMap.norm_toLp' (by norm_num : (2 : ENNReal) ≠ 0)

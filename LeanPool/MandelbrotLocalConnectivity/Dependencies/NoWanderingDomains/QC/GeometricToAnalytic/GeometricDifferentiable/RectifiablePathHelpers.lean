@@ -84,7 +84,7 @@ theorem polyPath_eq_lineMap (n : ℕ) (hn : 1 ≤ n) (z : Fin (n + 1) → ℂ) (
       ((n : ℝ) * τ - (i : ℝ)) := by
   have hnpos : (0 : ℝ) < n := by exact_mod_cast hn
   obtain ⟨hτ1, hτ2⟩ := hτ
-  have hiltn : (i : ℕ) < n := i.2
+  have hiltn : (i : ℕ) < n := i.isLt
   have hi_le : (i : ℝ) + 1 ≤ n := by
     have : (i : ℕ) + 1 ≤ n := hiltn
     exact_mod_cast this
@@ -258,11 +258,11 @@ theorem polyPath_continuous (n : ℕ) (hn : 1 ≤ n) (z : Fin (n + 1) → ℂ) :
 theorem eVariationOn_lineMap (a b : ℂ) :
     eVariationOn (AffineMap.lineMap a b : ℝ → ℂ) (Icc (0 : ℝ) 1) = edist a b := by
   apply le_antisymm
-  · -- ≤ : lineMap is `nndist a b`-Lipschitz, variation of identity on [0,1] is `edist 0 1`.
-    have hlip : LipschitzOnWith (nndist a b) (AffineMap.lineMap a b : ℝ → ℂ) (Icc (0 : ℝ) 1) :=
+  · -- ≤ : lineMap is `nnDist a b`-Lipschitz, variation of identity on [0,1] is `edist 0 1`.
+    have hlip : LipschitzOnWith (nnDist a b) (AffineMap.lineMap a b : ℝ → ℂ) (Icc (0 : ℝ) 1) :=
       (lipschitzWith_lineMap a b).lipschitzOnWith
     have hcomp : eVariationOn ((AffineMap.lineMap a b : ℝ → ℂ) ∘ (id : ℝ → ℝ)) (Icc (0 : ℝ) 1)
-        ≤ (nndist a b : ℝ≥0∞) * eVariationOn (id : ℝ → ℝ) (Icc (0 : ℝ) 1) :=
+        ≤ (nnDist a b : ℝ≥0∞) * eVariationOn (id : ℝ → ℝ) (Icc (0 : ℝ) 1) :=
       hlip.comp_eVariationOn_le (Set.mapsTo_id _)
     simp only [Function.comp_id] at hcomp
     refine hcomp.trans ?_
@@ -271,7 +271,7 @@ theorem eVariationOn_lineMap (a b : ℂ) :
       -- `eVariationOn_id_Icc` : variation of `id` on `Icc 0 1` is `ofReal (1 - 0) = 1`.
       simp
     rw [hidvar, mul_one]
-    rw [edist_nndist]
+    rw [eDist_nnDist]
   · -- ≥ : edist of the two endpoints lineMap 0 = a, lineMap 1 = b is ≤ variation.
     have h := eVariationOn.edist_le (AffineMap.lineMap a b : ℝ → ℂ)
       (s := Icc (0 : ℝ) 1) (x := 0) (y := 1) (by simp) (by simp)
@@ -698,7 +698,7 @@ theorem exists_vertices_of_list {Γ : Set ℂ} {ε : ℝ} {p q : ℂ} (L : List 
     have hbound2 : (fun j : Fin (n+1) => L[(j : ℕ)]'(by omega)) i.succ
         = L[(i : ℕ) + 1]'(by omega) := by simp
     rw [hbound, hbound2]
-    have hi1 : (i : ℕ) + 1 < L.length := by have := i.2; omega
+    have hi1 : (i : ℕ) + 1 < L.length := by have := i.isLt; omega
     exact hchain.getElem (i : ℕ) hi1
 
 theorem exists_polygon_in_thickening

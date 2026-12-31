@@ -723,7 +723,7 @@ private theorem p2_affLt_iff {u v w : V3} (hu0 : u ≠ 0) (hv0 : v ≠ 0) (huv :
 theorem AFF_CONV0_IN_AFF_LT {u v w : V3} (hcol : ¬ Collinear ℝ ({0, u, v} : Set V3))
     (hint : ((affineSpan ℝ ({0, u} : Set V3) ∩ conv0P2 {v, w} : Set V3)) ≠ ∅) :
     w ∈ affLt ({0, u} : Set V3) ({v} : Set V3) := by
-  obtain ⟨z, hz1, ff, ffin, hfz, hfpos, hfsum⟩ := Set.nonempty_iff_ne_empty.mpr hint
+  obtain ⟨z, hz1, ff, ffin, hfz, hfpos, hfsum⟩ := Set.ne_empty_iff_nonempty.mp hint
   obtain ⟨r, hr⟩ := mem_affineSpan_pair_iff_exists_lineMap_eq.mp hz1
   have hr' : r • u = z := by simpa [AffineMap.lineMap_apply] using hr
   obtain ⟨hu0, hv0, huv⟩ := p2_not_collinear_ne hcol

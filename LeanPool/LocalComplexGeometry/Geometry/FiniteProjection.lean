@@ -9,6 +9,7 @@ public import LeanPool.LocalComplexGeometry.Germs.Coordinates
 public import Mathlib.Analysis.InnerProductSpace.Basic
 import LeanPool.LocalComplexGeometry.ClassicalComplexWPT.Main
 import Mathlib.Analysis.Complex.Polynomial.Basic
+import Mathlib.Topology.Maps.Proper.CompactlyGenerated
 
 /-!
 # Geometric finite projection of a prepared hypersurface
@@ -89,14 +90,14 @@ def localProjection {n : ℕ}
     (F : ComplexEuclidean (n + 1) → ℂ)
     (U : Set (ComplexEuclidean n)) (R : ℝ) :
     LocalHypersurface F U R → U :=
-  fun x ↦ ⟨dropLastCLM n x.1, x.2.1⟩
+  fun x ↦ ⟨dropLastCLM n x.val, x.property.1⟩
 
 theorem continuous_localProjection {n : ℕ}
     (F : ComplexEuclidean (n + 1) → ℂ)
     (U : Set (ComplexEuclidean n)) (R : ℝ) :
     Continuous (localProjection F U R) := by
   apply Continuous.subtype_mk
-  exact (dropLastCLM n).continuous.comp continuous_subtype_val
+  exact (dropLastCLM n).continuous.comp continuous_subtypeVal
 
 /-! ## Audited geometric finite-projection predicate -/
 
@@ -280,7 +281,7 @@ theorem isProperMap_localProjection_of_inner_bound {n : ℕ}
   let K₀ : Set (ComplexEuclidean n) := Subtype.val '' K
   let C : Set (ComplexEuclidean (n + 1)) :=
     appendLastCLE n '' (K₀ ×ˢ Metric.closedBall (0 : ℂ) r)
-  have hK₀ : IsCompact K₀ := hK.image continuous_subtype_val
+  have hK₀ : IsCompact K₀ := hK.image continuous_subtypeVal
   have hC : IsCompact C :=
     (hK₀.prod (isCompact_closedBall (0 : ℂ) r)).image
       (appendLastCLE n).continuous
@@ -356,14 +357,11 @@ theorem hasGeometricFiniteProjection_of_open_preparation {n d : ℕ}
     (hu : AnalyticAt ℂ u 0)
     (hs : IsOpen s) (hs0 : (0 : ClassicalComplexWPT.Ambient n) ∈ s)
     (hunit : ∀ x ∈ s, u x ≠ 0)
-    (hfactor : ∀ x ∈ s,
-      f x = u x * ClassicalComplexWPT.preparedPolynomial d a x) :
+    (hfactor : ∀ x ∈ s, f x = u x * ClassicalComplexWPT.preparedPolynomial d a x) :
     HasGeometricFiniteProjection
       (fun x : ComplexEuclidean (n + 1) ↦ f (wptAmbientEquiv n x)) d := by
-  let F : ComplexEuclidean (n + 1) → ℂ :=
-    fun x ↦ f (wptAmbientEquiv n x)
-  let u' : ComplexEuclidean (n + 1) → ℂ :=
-    fun x ↦ u (wptAmbientEquiv n x)
+  let F : ComplexEuclidean (n + 1) → ℂ := fun x ↦ f (wptAmbientEquiv n x)
+  let u' : ComplexEuclidean (n + 1) → ℂ := fun x ↦ u (wptAmbientEquiv n x)
   have hgood : {x : ClassicalComplexWPT.Ambient n |
       x ∈ s ∧ AnalyticAt ℂ f x ∧ AnalyticAt ℂ u x} ∈ 𝓝 0 := by
     filter_upwards [hs.mem_nhds hs0, hf.eventually_analyticAt,
@@ -375,15 +373,12 @@ theorem hasGeometricFiniteProjection_of_open_preparation {n d : ℕ}
   have hr : 0 < r := by dsimp [r]; positivity
   have hR : 0 < R := by dsimp [R]; positivity
   have hrR : r < R := by dsimp [r, R]; linarith
-  have hcoeffNear : {z : ComplexEuclidean n | ∀ i,
-      AnalyticAt ℂ (a i) z ∧
+  have hcoeffNear : {z : ComplexEuclidean n | ∀ i, AnalyticAt ℂ (a i) z ∧
       ‖a i z‖ < r ^ (d - (i : ℕ)) / (2 * (d : ℝ))} ∈ 𝓝 0 := by
-    change ∀ᶠ z in 𝓝 0, ∀ i, AnalyticAt ℂ (a i) z ∧
-      ‖a i z‖ < r ^ (d - (i : ℕ)) / (2 * (d : ℝ))
+    change ∀ᶠ z in 𝓝 0, ∀ i, AnalyticAt ℂ (a i) z ∧ ‖a i z‖ < r ^ (d - (i : ℕ)) / (2 * (d : ℝ))
     apply Filter.eventually_all.mpr
     intro i
-    have hc : ‖a i (0 : ComplexEuclidean n)‖ <
-        r ^ (d - (i : ℕ)) / (2 * (d : ℝ)) := by
+    have hc : ‖a i (0 : ComplexEuclidean n)‖ < r ^ (d - (i : ℕ)) / (2 * (d : ℝ)) := by
       rw [ha0 i, norm_zero]
       have hdR : (0 : ℝ) < d := by exact_mod_cast hd
       positivity
@@ -398,17 +393,14 @@ theorem hasGeometricFiniteProjection_of_open_preparation {n d : ℕ}
   have hUopen : IsOpen U := Metric.isOpen_ball
   have hU0 : (0 : ComplexEuclidean n) ∈ U := Metric.mem_ball_self hρ
   have hUpre : IsPreconnected U := (convex_ball (0 : ComplexEuclidean n) ρ).isPreconnected
-  have hcoeff {z : ComplexEuclidean n} (hz : z ∈ U) (i : Fin d) :
-      AnalyticAt ℂ (a i) z ∧
+  have hcoeff {z : ComplexEuclidean n} (hz : z ∈ U) (i : Fin d) : AnalyticAt ℂ (a i) z ∧
         ‖a i z‖ < r ^ (d - (i : ℕ)) / (2 * (d : ℝ)) := by
     apply hδsub
     have hzρ : dist z 0 < ρ := by simpa [U, Metric.mem_ball] using hz
     exact Metric.mem_ball.mpr (hzρ.trans_le hρδ)
-  have htube_ball {x : ComplexEuclidean (n + 1)}
-      (hxU : dropLastCLM n x ∈ U)
+  have htube_ball {x : ComplexEuclidean (n + 1)} (hxU : dropLastCLM n x ∈ U)
       (hxR : ‖lastCoordinateCLM n x‖ < R) :
-      wptAmbientEquiv n x ∈ Metric.ball
-        (0 : ClassicalComplexWPT.Ambient n) ε := by
+      wptAmbientEquiv n x ∈ Metric.ball (0 : ClassicalComplexWPT.Ambient n) ε := by
     have hxbaseρ : ‖dropLastCLM n x‖ < ρ := by
       simpa [U, Metric.mem_ball, dist_zero_right] using hxU
     have hxbaseR : ‖dropLastCLM n x‖ < R := hxbaseρ.trans_le hρR
@@ -429,8 +421,7 @@ theorem hasGeometricFiniteProjection_of_open_preparation {n d : ℕ}
     simpa [u', Function.comp_def] using hux.compContinuousLinearMap
       (u := (wptAmbientEquiv n : ComplexEuclidean (n + 1) →L[ℂ]
         ClassicalComplexWPT.Ambient n)) (x := x)
-  have hfactor' (x : ComplexEuclidean (n + 1))
-      (hxU : dropLastCLM n x ∈ U)
+  have hfactor' (x : ComplexEuclidean (n + 1)) (hxU : dropLastCLM n x ∈ U)
       (hxR : ‖lastCoordinateCLM n x‖ < R) :
       F x = u' x * preparedValue a
         (dropLastCLM n x) (lastCoordinateCLM n x) := by

@@ -267,7 +267,7 @@ theorem exists_path_compl_of_not_separatesPoints {F : Set ℂ} (hFc : IsClosed F
     have him : Subtype.val '' ((Subtype.val : ↥Fᶜ → ℂ) ⁻¹' (Fᶜ \ W)) = Fᶜ \ W := by
       rw [image_preimage_eq_inter_range, Subtype.range_coe, inter_eq_left.mpr sdiff_subset]
     rw [← him]
-    exact hFc.isOpen_compl.isOpenMap_subtype_val _ hcomp_open
+    exact hFc.isOpen_compl.isOpenMap_subtypeVal _ hcomp_open
   have hbW : b ∈ W := by
     by_contra hbnot
     apply hnot
@@ -288,8 +288,8 @@ theorem exists_log_of_not_separatesPoints {F : Set ℂ} (hFc : IsCompact F)
   let H : C(F × I, ℂ) :=
     ⟨fun p ↦ ((p.1 : ℂ) - γ p.2) / ((p.1 : ℂ) - b), by
       apply Continuous.div
-      · exact (continuous_subtype_val.comp continuous_fst).sub (γ.continuous.comp continuous_snd)
-      · exact (continuous_subtype_val.comp continuous_fst).sub continuous_const
+      · exact (continuous_subtypeVal.comp continuous_fst).sub (γ.continuous.comp continuous_snd)
+      · exact (continuous_subtypeVal.comp continuous_fst).sub continuous_const
       · intro p
         exact sub_ne_zero.mpr (fun he ↦ hb (he ▸ p.1.property))⟩
   have hH : ∀ p : F × I, H p ≠ 0 := by
@@ -424,7 +424,7 @@ private theorem not_separatesPoints_of_exists_log_bounded {F U V : Set ℂ} (hFc
       have harg : Continuous (fun p : Circle × I ↦ a + (rad p.2 : ℂ) * (p.1 : ℂ)) :=
         continuous_const.add
           ((Complex.continuous_ofReal.comp (hrad_cont.comp continuous_snd)).mul
-            (continuous_subtype_val.comp continuous_fst))
+            (continuous_subtypeVal.comp continuous_fst))
       exact hh_cont.comp harg⟩
   have hH_ne : ∀ p : Circle × I, H p ≠ 0 := by
     intro p
@@ -437,7 +437,7 @@ private theorem not_separatesPoints_of_exists_log_bounded {F U V : Set ℂ} (hFc
     exact (hrad_pos p.2).ne' hn
   let g₁ : C(Circle, ℂ) :=
     ⟨fun w ↦ gtilde (a + ((R + 1 : ℝ) : ℂ) * (w : ℂ)),
-      gtilde.continuous.comp (continuous_const.add (continuous_const.mul continuous_subtype_val))⟩
+      gtilde.continuous.comp (continuous_const.add (continuous_const.mul continuous_subtypeVal))⟩
   have hg₁ : ∀ w : Circle, Complex.exp (g₁ w) = H (w, 1) := by
     intro w
     have hrad1 : rad 1 = R + 1 := by simp [rad]
@@ -484,7 +484,7 @@ private theorem not_separatesPoints_of_exists_log_bounded {F U V : Set ℂ} (hFc
     exact (div_lt_one (norm_pos_iff.mpr hab_ne)).mpr hε_ab
   have hq_cont : Continuous qfun := by
     unfold qfun
-    exact (continuous_const.add (continuous_const.mul continuous_subtype_val)).div_const _
+    exact (continuous_const.add (continuous_const.mul continuous_subtypeVal)).div_const _
   have hlog_q : Continuous (fun w : Circle ↦ Complex.log (qfun w)) := by
     rw [continuous_iff_continuousAt]
     intro w
@@ -579,23 +579,23 @@ theorem exists_connectedComponent_separatesPoints {F : Set ℂ} (hFc : IsCompact
       rintro _ ⟨z, _, rfl⟩
       exact z.property
     have hCc : IsCompact Cplane :=
-      isClosed_connectedComponent.isCompact.image continuous_subtype_val
+      isClosed_connectedComponent.isCompact.image continuous_subtypeVal
     have hCp : IsPreconnected Cplane :=
-      isPreconnected_connectedComponent.image Subtype.val continuous_subtype_val.continuousOn
+      isPreconnected_connectedComponent.image Subtype.val continuous_subtypeVal.continuousOn
     have hCnot : ¬SeparatesPoints Cplane a b := hno Cplane hCsub hCc hCp
     obtain ⟨gC, hgC⟩ := exists_log_of_not_separatesPoints hCc
       (fun h ↦ haF (hCsub h)) (fun h ↦ hbF (hCsub h)) hCnot
     let gCx : C(Cx, ℂ) :=
       ⟨fun z ↦ gC ⟨(z.val : ℂ), ⟨z.val, z.property, rfl⟩⟩,
-        gC.continuous.comp ((continuous_subtype_val.comp continuous_subtype_val).subtype_mk _)⟩
+        gC.continuous.comp ((continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _)⟩
     obtain ⟨gtilde, hgtilde⟩ :=
       exists_restrict_eq_complex (isClosed_connectedComponent (x := x)) gCx
     let q : F → ℂ := fun z ↦ (((z : ℂ) - a) / ((z : ℂ) - b)) * Complex.exp (-gtilde z)
     have hq_cont : Continuous q := by
       apply Continuous.mul
       · apply Continuous.div
-        · exact continuous_subtype_val.sub continuous_const
-        · exact continuous_subtype_val.sub continuous_const
+        · exact continuous_subtypeVal.sub continuous_const
+        · exact continuous_subtypeVal.sub continuous_const
         · intro z
           exact sub_ne_zero.mpr (fun he ↦ hbF (he ▸ z.property))
       · exact Complex.continuous_exp.comp gtilde.continuous.neg
@@ -795,8 +795,8 @@ theorem isPreconnected_of_inter_closed_connected_separators
   have hCplane_preconn : IsPreconnected Cplane := hCp.image e e.continuous.continuousOn
   have hCplane_sep : MillerTheory.SeparatingSet ((Subtype.val : K → ℝ × ℝ) ⁻¹' Cplane) := by
     refine ⟨Subtype.val ⁻¹' (e '' UC), Subtype.val ⁻¹' (e '' VC),
-      (e.isOpenMap _ hUC).preimage continuous_subtype_val,
-      (e.isOpenMap _ hVC).preimage continuous_subtype_val,
+      (e.isOpenMap _ hUC).preimage continuous_subtypeVal,
+      (e.isOpenMap _ hVC).preimage continuous_subtypeVal,
       (hUVCdis.image e.injective.injOn (subset_univ _) (subset_univ _)).preimage Subtype.val,
       ⟨xU, ⟨e.symm xU.val, haUC, e.apply_symm_apply _⟩⟩,
       ⟨xV, ⟨e.symm xV.val, hbVC, e.apply_symm_apply _⟩⟩, ?_⟩

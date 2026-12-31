@@ -62,7 +62,7 @@ theorem abs_vec_dot_recent_difference_le
       blockVecDot
         (diagonalWeakChildState hq s w a p r x -
           diagonalWeakState hq t a p r x)
-        (blockMatVecMul (blockMatrixOfCoeff ((⇑a.1 : CoeffField d) x))
+        (blockMatVecMul (blockMatrixOfCoeff ((⇑a.val : CoeffField d) x))
           (diagonalWeakChildState hq s w a p r x -
             diagonalWeakState hq t a p r x)))
     |vecDot Qcen (blockCellAverage (adaptedCellAt q s w) (fun x ↦
@@ -144,7 +144,7 @@ theorem abs_vec_dot_recent_difference_le
         blockVecDot
           (diagonalWeakChildState hq s w a p r x -
             diagonalWeakState hq t a p r x)
-          (blockMatVecMul (blockMatrixOfCoeff ((⇑a.1 : CoeffField d) x))
+          (blockMatVecMul (blockMatrixOfCoeff ((⇑a.val : CoeffField d) x))
             (diagonalWeakChildState hq s w a p r x -
               diagonalWeakState hq t a p r x)))) := by
     obtain ⟨f, hae, hfamily⟩ :=
@@ -155,7 +155,7 @@ theorem abs_vec_dot_recent_difference_le
         Book.Ch02.average U (fun x ↦ blockVecDot
           (diagonalWeakChildState hq s w a p r x -
             diagonalWeakState hq t a p r x)
-          (blockMatVecMul (blockMatrixOfCoeff ((⇑a.1 : CoeffField d) x))
+          (blockMatVecMul (blockMatrixOfCoeff ((⇑a.val : CoeffField d) x))
             (diagonalWeakChildState hq s w a p r x -
               diagonalWeakState hq t a p r x))) := by
       apply Book.Ch02.average_eq_of_ae_eq

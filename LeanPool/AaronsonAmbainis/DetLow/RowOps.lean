@@ -67,23 +67,23 @@ theorem agMon_of_ne (x z : Cube ι) (j : ι) (h : x j ≠ z j) :
 /-- `P[x,y] = 1` if `x j = true` and `y = x^j`, and `0` otherwise. -/
 noncomputable def pairMat (g : Cube ι → Bool) (j : ι) :
     Matrix (Ones g) (Ones g) (MvPolynomial ι ℤ) :=
-  fun x y => if x.1 j = true ∧ y.1 = flipSet x.1 {j} then 1 else 0
+  fun x y => if x.val j = true ∧ y.val = flipSet x.val {j} then 1 else 0
 
 /-- `N[x,z] = 0` if `x ∈ Up g j` and `z j = x j`, and `M[x,z]` otherwise. -/
 noncomputable def redMat (g : Cube ι → Bool) (j : ι) :
     Matrix (Ones g) (Ones g) (MvPolynomial ι ℤ) :=
-  fun x z => if x ∈ Up g j ∧ z.1 j = x.1 j then 0 else agMon x.1 z.1
+  fun x z => if x ∈ Up g j ∧ z.val j = x.val j then 0 else agMon x.val z.val
 
 /-- The diagonal of `D`: `1 - s_j^2` on `Up g j`, `1` elsewhere. -/
 noncomputable def diagVec (g : Cube ι → Bool) (j : ι) : Ones g → MvPolynomial ι ℤ :=
   fun x => if x ∈ Up g j then 1 - X j ^ 2 else 1
 
 theorem pairMat_apply (g : Cube ι → Bool) (j : ι) (x y : Ones g) :
-    pairMat g j x y = if x.1 j = true ∧ y.1 = flipSet x.1 {j} then 1 else 0 := rfl
+    pairMat g j x y = if x.val j = true ∧ y.val = flipSet x.val {j} then 1 else 0 := rfl
 
 omit [DecidableEq ι] in
 theorem agMatrix_apply (g : Cube ι → Bool) (x z : Ones g) :
-    agMatrix g x z = agMon x.1 z.1 := rfl
+    agMatrix g x z = agMon x.val z.val := rfl
 
 theorem pairMat_mul_pairMat (g : Cube ι → Bool) (j : ι) : pairMat g j * pairMat g j = 0 := by
   apply Matrix.ext
@@ -92,10 +92,10 @@ theorem pairMat_mul_pairMat (g : Cube ι → Bool) (j : ι) : pairMat g j * pair
   apply Finset.sum_eq_zero
   intro y _
   rw [pairMat_apply, pairMat_apply]
-  by_cases h : x.1 j = true ∧ y.1 = flipSet x.1 {j}
-  · have hy : ¬ (y.1 j = true ∧ z.1 = flipSet y.1 {j}) := by
+  by_cases h : x.val j = true ∧ y.val = flipSet x.val {j}
+  · have hy : ¬ (y.val j = true ∧ z.val = flipSet y.val {j}) := by
       rintro ⟨hy1, -⟩
-      have hf : y.1 j = false := by
+      have hf : y.val j = false := by
         rw [h.2, flipSet_singleton_self, h.1]
         rfl
       rw [hf] at hy1
@@ -105,12 +105,12 @@ theorem pairMat_mul_pairMat (g : Cube ι → Bool) (j : ι) : pairMat g j * pair
 
 theorem pairMat_mul_agMatrix (g : Cube ι → Bool) (j : ι) (x z : Ones g) :
     (pairMat g j * agMatrix g) x z =
-      if x ∈ Up g j then agMon (flipSet x.1 {j}) z.1 else 0 := by
+      if x ∈ Up g j then agMon (flipSet x.val {j}) z.val else 0 := by
   rw [Matrix.mul_apply]
   by_cases hx : x ∈ Up g j
   · rw [ite_eq_left hx]
     have hx' := mem_Up.mp hx
-    rw [Finset.sum_eq_single (⟨flipSet x.1 {j}, hx'.2⟩ : Ones g)]
+    rw [Finset.sum_eq_single (⟨flipSet x.val {j}, hx'.2⟩ : Ones g)]
     · rw [pairMat_apply, agMatrix_apply, ite_eq_left ⟨hx'.1, rfl⟩, one_mul]
     · intro y _ hy
       rw [pairMat_apply, ite_eq_right, zero_mul]
@@ -127,7 +127,7 @@ theorem pairMat_mul_agMatrix (g : Cube ι → Bool) (j : ι) (x z : Ones g) :
     rw [mem_Up]
     refine ⟨h1, ?_⟩
     rw [← h2]
-    exact y.2
+    exact y.property
 
 theorem unipotent_mul (g : Cube ι → Bool) (j : ι) :
     (1 + (X j : MvPolynomial ι ℤ) • pairMat g j) * (1 - (X j : MvPolynomial ι ℤ) • pairMat g j)
@@ -146,12 +146,12 @@ theorem rowop_eq (g : Cube ι → Bool) (j : ι) :
     pairMat_mul_agMatrix, Matrix.diagonal_mul, smul_eq_mul, agMatrix_apply]
   simp only [diagVec, redMat]
   by_cases hx : x ∈ Up g j
-  · by_cases hz : z.1 j = x.1 j
+  · by_cases hz : z.val j = x.val j
     · rw [ite_eq_left hx, ite_eq_left hx, ite_eq_left ⟨hx, hz⟩, mul_zero,
-        agMon_of_eq x.1 z.1 j hz.symm,
+        agMon_of_eq x.val z.val j hz.symm,
         sub_self]
     · rw [ite_eq_left hx, ite_eq_left hx, ite_eq_right (fun h => hz h.2),
-        agMon_of_ne x.1 z.1 j (fun h => hz h.symm)]
+        agMon_of_ne x.val z.val j (fun h => hz h.symm)]
       ring
   · rw [ite_eq_right hx, ite_eq_right hx, ite_eq_right (fun h => hx h.1), mul_zero, sub_zero,
       one_mul]

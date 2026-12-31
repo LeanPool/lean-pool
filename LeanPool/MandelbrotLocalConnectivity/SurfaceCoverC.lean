@@ -117,7 +117,7 @@ omit [TopologicalSpace X] in
 @[simp] lemma cut_one : cut γ p q 1 = γ q := by simp [cut]
 
 lemma cut_mem (h : p ≤ q) (s : unitInterval) : p + s * (q - p) ∈ Icc p q := by
-  have h1 := s.2.1; have h2 := s.2.2
+  have h1 := s.property.1; have h2 := s.property.2
   constructor <;> nlinarith
 
 lemma cut_mem' (h : p < q) {s : unitInterval} (hs : s ∈ Ioo (0 : unitInterval) 1) :

@@ -105,6 +105,6 @@ theorem correspondenceOperator_ergodic_range_norm_bound
   rw [← he]
   apply norm_cfc_le (by positivity)
   intro r hr
-  exact correspondenceOperator_ergodic_multiplier_bound t.property (hSpec r hr)
+  exact correspondenceOperator_ergodic_multiplier_bound t.val_nonneg (hSpec r hr)
 end
 end GinibrePoincare

@@ -12,6 +12,7 @@ public import Mathlib.Tactic.Push
 public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.Set
 public import Mathlib.Tactic.SplitIfs
+public import Mathlib.Analysis.Calculus.Deriv.Polynomial
 
 /-!
 # Distinct frequencies

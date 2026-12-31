@@ -255,7 +255,7 @@ def stmt : (l : Lab K Γ R P) → l ∈ labs prog → MStmt prog
       (.goto fun _ => ⟨[prog.body p], body_mem_labs p⟩)
 
 /-- The machine's program. -/
-def mach : Label prog → MStmt prog := fun l => stmt prog l.1 l.2
+def mach : Label prog → MStmt prog := fun l => stmt prog l.val l.property
 
 /-- The machine's stacks from a return stack and the program's stacks. -/
 def embedStk (rs : List (Label prog)) (s : K → List Γ) : (k : Option K) → List (MΓ prog k)

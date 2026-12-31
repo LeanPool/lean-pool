@@ -1152,7 +1152,7 @@ theorem nonempty_homeomorph_nat_prod_cantorSet_of_locallyCompact_not_compact
     have _ : Nonempty (E k) := (hEne k).to_subtype
     have hnoiso_k : ¬HasIsolatedPoint (E k) := fun ⟨⟨x, hx⟩, hopen⟩ ↦ by
       have himg : (Subtype.val : E k → X) '' ({⟨x, hx⟩} : Set (E k)) = {x} := image_singleton
-      exact hnoiso ⟨x, himg ▸ (hEcl k).isOpen.isOpenMap_subtype_val _ hopen⟩
+      exact hnoiso ⟨x, himg ▸ (hEcl k).isOpen.isOpenMap_subtypeVal _ hopen⟩
     exact nonempty_homeomorph_cantorSet_of_compact_zeroDimensional_noIsolatedPoint hnoiso_k
   let φ : ∀ k, E k ≃ₜ (ℕ → Bool) := fun k ↦ Classical.choice (hφ k)
   let idx : X → ℕ := fun x ↦ (hEcov x).choose
@@ -1198,7 +1198,7 @@ theorem nonempty_homeomorph_nat_prod_cantorSet_of_locallyCompact_not_compact
     rw [continuous_iff_continuousAt]
     rintro ⟨k, α⟩
     refine ContinuousAt.congr (f := fun p : ℕ × (ℕ → Bool) ↦ ((φ k).symm p.2).val) ?_ ?_
-    · exact ((continuous_subtype_val.comp (φ k).symm.continuous).comp continuous_snd).continuousAt
+    · exact ((continuous_subtypeVal.comp (φ k).symm.continuous).comp continuous_snd).continuousAt
     · have hopen : IsOpen (({k} : Set ℕ) ×ˢ (univ : Set (ℕ → Bool))) :=
         (isOpen_discrete {k}).prod isOpen_univ
       filter_upwards [hopen.mem_nhds ⟨rfl, trivial⟩] with ⟨k', β⟩ ⟨hk', _⟩

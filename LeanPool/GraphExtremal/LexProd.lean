@@ -344,22 +344,22 @@ theorem card_cliqueFinset_lexProd_bot (s : ℕ) :
   have hAc := mem_cliqueFinset_iff.1 hA
   rw [← hAc.card_eq, ← card_univ (α := β), ← prod_const, ← card_pi]
   symm
-  refine card_nbij (fun g ↦ A.attach.image fun a ↦ (a.1, g a.1 a.2)) (fun g _ ↦ ?_)
+  refine card_nbij (fun g ↦ A.attach.image fun a ↦ (a.val, g a.val a.property)) (fun g _ ↦ ?_)
     (fun g _ g' _ hgg' ↦ ?_) (fun S hS ↦ ?_)
   · -- the transversal of `g` is a clique with first coordinates `A`
-    have hinj : Function.Injective fun a : A ↦ ((a : α), g a.1 a.2) := fun a a' h ↦
+    have hinj : Function.Injective fun a : A ↦ ((a : α), g a.val a.property) := fun a a' h ↦
       Subtype.ext (congr_arg Prod.fst h)
     rw [mem_coe, mem_filter, mem_cliqueFinset_iff]
     refine ⟨⟨?_, by rw [card_image_of_injective _ hinj, card_attach]⟩, ?_⟩
     · rw [coe_image]
       rintro _ ⟨a, -, rfl⟩ _ ⟨a', -, rfl⟩ hne
       have haa' : (a : α) ≠ a' := fun h ↦ hne (by rw [Subtype.ext h])
-      exact Or.inl (hAc.isClique a.2 a'.2 haa')
+      exact Or.inl (hAc.isClique a.property a'.property haa')
     · rw [image_image]
       exact attach_image_val
   · -- transversals determine their choice functions
     funext a ha
-    have hmem : (a, g a ha) ∈ (fun g ↦ A.attach.image fun x : A ↦ (x.1, g x.1 x.2)) g :=
+    have hmem : (a, g a ha) ∈ (fun g ↦ A.attach.image fun x : A ↦ (x.val, g x.val x.property)) g :=
       mem_image.2 ⟨⟨a, ha⟩, mem_attach _ _, rfl⟩
     rw [hgg'] at hmem
     obtain ⟨⟨a', ha'⟩, -, he⟩ := mem_image.1 hmem
@@ -395,8 +395,8 @@ def topLexProdBotIsoTuranGraph (m r : ℕ) :
     obtain ⟨a', b'⟩ := y
     simp only [Equiv.trans_apply, Equiv.prodComm_apply, Prod.swap_prod_mk, turanGraph_adj,
       finProdFinEquiv_apply_val, lexProd_adj, top_adj, bot_adj, and_false, or_false]
-    rw [Nat.add_mul_mod_self_left, Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt a.2,
-      Nat.mod_eq_of_lt a'.2, Ne, Fin.val_inj]
+    rw [Nat.add_mul_mod_self_left, Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt a.isLt,
+      Nat.mod_eq_of_lt a'.isLt, Ne, Fin.val_inj]
 
 /-- The Turán graph `T(m * r, r)` has exactly `r.choose s * m ^ s` cliques of size `s`, so
 Zykov's bound `r.choose s * (n / r) ^ s` is attained when `r ∣ n`. -/

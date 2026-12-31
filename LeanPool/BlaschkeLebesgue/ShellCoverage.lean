@@ -64,7 +64,7 @@ theorem exists_shellPoint_eq {D D' K K' : ConvexBody Space}
     linarith only [support_mono_of_subset hDK u, hδ]
   let q : UnitSphere → ℝ := fun u => (⟪(u : Space), x⟫_ℝ - support D u - ε) / g u
   have hqc : Continuous q :=
-    ((continuous_subtype_val.inner continuous_const).sub (continuous_support_sphere hD)
+    ((continuous_subtypeVal.inner continuous_const).sub (continuous_support_sphere hD)
       |>.sub continuous_const).div
       (((continuous_support_sphere hK).sub (continuous_support_sphere hD)).add continuous_const)
       (fun u => (hg u).ne')

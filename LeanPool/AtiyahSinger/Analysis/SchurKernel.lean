@@ -45,6 +45,15 @@ private theorem norm_toLp_sq_eq_integral_norm_sq {X V : Type*}
   filter_upwards [hf.coeFn_toLp] with x hx
   rw [hx, real_inner_self_eq_norm_sq]
 
+private theorem schwartz_norm_toLp_sq_eq_integral_norm_sq {X V : Type*}
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [MeasurableSpace X] [OpensMeasurableSpace X]
+    [NormedAddCommGroup V] [InnerProductSpace ℝ V] [SecondCountableTopologyEither X V]
+    {μ : Measure X}
+    [μ.HasTemperateGrowth] (f : 𝓢(X, V)) :
+    ‖f.toLp 2 μ‖ ^ 2 = ∫ x, ‖f x‖ ^ 2 ∂μ := by
+  rw [f.toLp_of_ne_zero (by norm_num)]
+  exact norm_toLp_sq_eq_integral_norm_sq f (f.memLp 2 (by norm_num) μ)
+
 private theorem real_norm_toLp_sq_eq_integral_sq {X : Type*}
     [MeasurableSpace X] {μ : Measure X} (f : X → ℝ) (hf : MemLp f 2 μ) :
     ‖hf.toLp f‖ ^ 2 = ∫ x, f x ^ 2 ∂μ := by
@@ -86,8 +95,8 @@ private theorem schur_pairing_estimate {n r q : ℕ}
     rw [show z.2 - z.1 = -(z.1 - z.2) by abel, hwe]
     ring
   -- Weighted squares are integrable by translation invariance and Fubini.
-  have hu2 := (u.memLp (p := 2) (μ := volume)).norm.integrable_sq
-  have hv2 := (v.memLp (p := 2) (μ := volume)).norm.integrable_sq
+  have hu2 := (u.memLp 2 (by norm_num) volume).norm.integrable_sq
+  have hv2 := (v.memLp 2 (by norm_num) volume).norm.integrable_sq
   have hAint : Integrable (fun z : X × X ↦ A z ^ 2) := by
     simp_rw [hAsq]
     exact hu2.convolution_integrand (ContinuousLinearMap.mul ℝ ℝ) hwi
@@ -98,12 +107,8 @@ private theorem schur_pairing_estimate {n r q : ℕ}
     (memLp_two_iff_integrable_sq hAcont.aestronglyMeasurable).mpr hAint
   have hB : MemLp B 2 :=
     (memLp_two_iff_integrable_sq hBcont.aestronglyMeasurable).mpr hBint
-  have huNorm : ‖u.toLp 2 volume‖ ^ 2 = ∫ x : X, ‖u x‖ ^ 2 := by
-    exact norm_toLp_sq_eq_integral_norm_sq (μ := (volume : Measure X))
-      (u : X → EuclideanSpace ℂ (Fin r)) (u.memLp 2 volume)
-  have hvNorm : ‖v.toLp 2 volume‖ ^ 2 = ∫ x : X, ‖v x‖ ^ 2 := by
-    exact norm_toLp_sq_eq_integral_norm_sq (μ := (volume : Measure X))
-      (v : X → EuclideanSpace ℂ (Fin q)) (v.memLp 2 volume)
+  have huNorm := schwartz_norm_toLp_sq_eq_integral_norm_sq (μ := volume) u
+  have hvNorm := schwartz_norm_toLp_sq_eq_integral_norm_sq (μ := volume) v
   have hnormA : ‖hA.toLp A‖ ^ 2 = (∫ x, w x) * ‖u.toLp 2 volume‖ ^ 2 := by
     rw [real_norm_toLp_sq_eq_integral_sq A hA]
     change (∫ z : X × X, A z ^ 2 ∂volume.prod volume) = _

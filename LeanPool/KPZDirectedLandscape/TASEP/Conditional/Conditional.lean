@@ -78,7 +78,11 @@ theorem conditional_det_one_sub {γ : Type*} [Fintype γ] [DecidableEq γ]
   let Mₛ := M.submatrix (fun s : S => s.val) (fun s : S => s.val)
   have hminor : forcedMinor N S = ((-Mₛ).submatrix eS eS).det := by
     rw [forcedMinor]
-    congr 1
+    have det_congr {d₁ d₂ : DecidableEq (Empty ⊕ S)}
+        {A B : Matrix (Empty ⊕ S) (Empty ⊕ S) ℝ} (h : A = B) :
+        @Matrix.det _ d₁ _ _ _ A = @Matrix.det _ d₂ _ _ _ B := by
+      rw [Subsingleton.elim d₁ d₂, h]
+    apply det_congr
     ext (i | i) (j | j)
     · exact i.elim
     · exact i.elim

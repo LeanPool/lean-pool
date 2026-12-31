@@ -39,7 +39,7 @@ theorem disc_of_injOn [T2Space S] {Δ : Set S} {φ : S → S} (hΔ : IsClosedDis
   (hc : ContinuousOn φ Δ)
     (hi : InjOn φ Δ) : IsClosedDisc (φ '' Δ) ∧ discBd (φ '' Δ) = φ '' discBd Δ := by
   obtain ⟨e⟩ := hΔ.isOArc_discBd
-  have : Nonempty S := ⟨(e 1).1⟩
+  have : Nonempty S := ⟨(e 1).val⟩
   obtain ⟨ρ, hρ, hl⟩ := exists_inv_of_compactOn hΔ.isCompact hc hi
   exact hΔ.image hc hρ hl
 

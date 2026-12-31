@@ -63,9 +63,10 @@ variable {d : ℕ}
     ℂ :=
   ((δ / (2 * L ^ ((d : ℝ) - γ)) : ℝ) : ℂ) * (I * ζ) *
     ∑' p : {p : (Fin d → ℤ) × (Fin d → ℤ) × (Fin d → ℤ) // p.1 - p.2.1 + p.2.2 = n},
-      (epsCoef p.1.1 p.1.2.1 p.1.2.2 : ℂ) *
-        exp (((ζ * Real.pi * δ * L ^ (2 * γ) * resonance L p.1.1 p.1.2.1 p.1.2.2 n * t : ℝ) : ℂ) *
-          I) * f p.1.1 * g p.1.2.1 * h p.1.2.2
+      (epsCoef p.val.1 p.val.2.1 p.val.2.2 : ℂ) *
+        exp (((ζ * Real.pi * δ * L ^ (2 * γ) * resonance L p.val.1 p.val.2.1 p.val.2.2 n *
+            t : ℝ) : ℂ) *
+          I) * f p.val.1 * g p.val.2.1 * h p.val.2.2
 
 /-- The solution class `Z^{d+1}([0, 𝔇])` of (akeqn) (Wave B proposal §2.3.2):
 `sup_{t ∈ [0,𝔇]} sup_n ⟨n/L⟩^{d+1} |aₙ(t)| < ∞`, with `⟨k⟩ = (1 + |k|²)^{1/2}`. It makes the sums
@@ -93,7 +94,7 @@ in `aNonlin` absolutely convergent. -/
 @[expose] def resonantEquiv (n : Fin d → ℤ) : (Fin d → ℤ) × (Fin d → ℤ) ≃
     {p : (Fin d → ℤ) × (Fin d → ℤ) × (Fin d → ℤ) // p.1 - p.2.1 + p.2.2 = n} where
   toFun q := ⟨(q.1, q.2, n - q.1 + q.2), by dsimp only; abel⟩
-  invFun p := (p.1.1, p.1.2.1)
+  invFun p := (p.val.1, p.val.2.1)
   left_inv q := rfl
   right_inv p := by
     obtain ⟨⟨a, b, c⟩, hp⟩ := p

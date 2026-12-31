@@ -96,7 +96,7 @@ lemma inv_cosh_sq_le (x : ℝ) : 1 / Real.cosh x ^ 2 ≤ 4 * Real.exp (-(2 * |x|
   have h1 := exp_abs_le_two_cosh x
   have hc := Real.cosh_pos x
   have he : Real.exp (-(2 * |x|)) = 1 / Real.exp |x| ^ 2 := by
-    rw [← Real.exp_nat_mul, Real.exp_neg, one_div]; push_cast; ring_nf
+    rw [← Real.exp_natCast_mul, Real.exp_neg, one_div]; push_cast; ring_nf
   rw [he]
   have hep := Real.exp_pos |x|
   rw [div_le_iff₀ (by positivity)]

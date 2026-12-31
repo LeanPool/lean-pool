@@ -556,7 +556,7 @@ theorem newtonianDerivativePotential_eLpNorm_three_halves_restrict_ball_le_split
         hG.eLpNorm_lt_top)
   have hGint : Integrable G volume := by
     rw [← memLp_one_iff_integrable]
-    exact hG1norm
+    exact (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).2 hG1norm
   have hfarInt (x : Vec3) :
       Integrable (fun y : Vec3 => G y * kFar (x - y)) volume := by
     apply hGint.mul_bdd

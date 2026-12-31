@@ -130,7 +130,7 @@ theorem gammaSplit_sumMoment
   have hpoint (ω : Ω) : ‖∑ k ∈ s, f k ω‖ₑ ^ p ≤
       (s.card : ℝ≥0∞) ^ ((p : ℝ) - 1) *
         ∑ k ∈ s, ‖f k ω‖ₑ ^ p := by
-    refine (ENNReal.pow_le_pow_left (eNorm_sum_le s _)).trans ?_
+    refine (pow_le_pow_left (eNorm_sum_le s _) p).trans ?_
     simpa only [ENNReal.rpow_natCast] using
       ENNReal.rpow_sum_le_const_mul_sum_rpow s (fun k => ‖f k ω‖ₑ)
         (show (1 : ℝ) ≤ p by exact_mod_cast hp)
@@ -150,7 +150,7 @@ theorem gammaSplit_addMoment_le
   have hpoint (ω : Ω) : ‖f ω + g ω‖ₑ ^ p ≤
       (2 : ℝ≥0∞) ^ ((p : ℝ) - 1) *
         (‖f ω‖ₑ ^ p + ‖g ω‖ₑ ^ p) :=
-    (ENNReal.pow_le_pow_left (eNorm_add_le _ _)).trans (by
+    (pow_le_pow_left (eNorm_add_le _ _) p).trans (by
       simpa only [ENNReal.rpow_natCast] using
         ENNReal.rpow_add_le_mul_rpow_add_rpow (‖f ω‖ₑ) (‖g ω‖ₑ)
           (show (1 : ℝ) ≤ p by exact_mod_cast hp))

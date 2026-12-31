@@ -42,9 +42,25 @@ def Sequent.ruleApps (Γ : Sequent) : Finset RuleApp :=
     | □ ψ => RuleApp.box Γ ψ φ_in
     | _ => none
     else none
-  Finset.filterMap f Γ (by
-  intro φ ψ r φ_f ψ_f
-  cases φ <;> cases ψ <;> grind [f])
+  let source : RuleApp → Formula := fun
+    | RuleApp.top _ _ => ⊤
+    | RuleApp.ax _ n _ => at n
+    | RuleApp.and _ A B _ => A & B
+    | RuleApp.or _ A B _ => A v B
+    | RuleApp.box _ A _ => □ A
+  have source_eq (θ : Formula) (R : RuleApp) (h : f θ = some R) : θ = source R :=
+    match θ, Option.dite_none_right_eq_some.mp h with
+    | ⊤, ⟨_, hR⟩ => congrArg source (Option.some.inj hR)
+    | at _, ⟨_, hR⟩ =>
+      have ⟨_, hR⟩ := Option.dite_none_right_eq_some.mp hR
+      congrArg source (Option.some.inj hR)
+    | _ & _, ⟨_, hR⟩ => congrArg source (Option.some.inj hR)
+    | _ v _, ⟨_, hR⟩ => congrArg source (Option.some.inj hR)
+    | □ _, ⟨_, hR⟩ => congrArg source (Option.some.inj hR)
+    | ⊥, ⟨_, hR⟩ => nomatch hR
+    | na _, ⟨_, hR⟩ => nomatch hR
+    | ◇ _, ⟨_, hR⟩ => nomatch hR
+  Finset.filterMap f Γ fun φ ψ R φ_f ψ_f ↦ (source_eq φ R φ_f).trans (source_eq ψ R ψ_f).symm
 
 /-- The sequents possible after a rule application `R`. -/
 def RuleApp.sequents (R : RuleApp) : Finset Sequent := match R with
@@ -282,6 +298,12 @@ lemma matches_finite : WellFounded (Function.swap Move) := by
     · simp only [g0_def, g1_def] at this
       cases this
 
+/-- Different rule applications give different Prover moves. -/
+theorem prover_move_injective (Γ : Sequent) (Γs : List Sequent) (Rs : List RuleApp) :
+    Function.Injective (fun R ↦ (⟨Sum.inr R, Γ :: Γs, Rs⟩ : GamePos)) := by
+  intro r1 r2
+  simp
+
 /-- Auxiliary declaration used in the GL coalgebra development. -/
 @[reducible]
 def coalgebraGame : Game where
@@ -292,39 +314,24 @@ def coalgebraGame : Game where
   moves
     | ⟨Sum.inl Γ, Γs, Rs⟩ =>
         Finset.map
-          ⟨fun R ↦ ⟨Sum.inr R, Γ :: Γs, Rs⟩, by
-            unfold Function.Injective
-            intro r1 r2
-            simp⟩
+          ⟨fun R ↦ ⟨Sum.inr R, Γ :: Γs, Rs⟩, prover_move_injective Γ Γs Rs⟩
           Γ.ruleApps
     | ⟨Sum.inr R, Γs, Rs⟩ =>
         Finset.filterMap
           (fun Γ ↦ if Γ ∈ Γs then none else some ⟨Sum.inl Γ, Γs, R :: Rs⟩)
           R.sequents
-          (by grind)
+          (fun _ _ _ h₁ h₂ ↦ Sum.inl.inj (congrArg Prod.fst (Option.some.inj
+            ((Option.ite_none_left_eq_some.mp h₁).2.trans
+              (Option.ite_none_left_eq_some.mp h₂).2.symm))))
   wf := ⟨fun x y ↦ Move y x, matches_finite⟩
-  move_rel := by
-    intro ⟨info, Γs, Rs⟩ ⟨info', Γs', Rs'⟩ hyp
-    rcases info with Γ | R
-    · have hyp' :
-          ∃ R ∈ Γ.ruleApps, Sum.inr R = info' ∧ Γ :: Γs = Γs' ∧ Rs = Rs' := by
-        simpa using hyp
-      have ⟨R, R_prop, eq1, eq2, eq3⟩ := hyp'
-      subst_eqs
-      exact Move.prover R_prop
-    · have hyp' :
-          ∃ Γ ∈ R.sequents,
-            (if Γ ∈ Γs then none else some (Sum.inl Γ, Γs, R :: Rs)) =
-              some (info', Γs', Rs') := by
-        simpa using hyp
-      rcases hyp' with ⟨Γ, Γ_prop, hyp'⟩
-      by_cases Γ_mem : Γ ∈ Γs
-      · simp only [Γ_mem, ↓reduceIte] at hyp'
-        cases hyp'
-      · simp only [Γ_mem, ↓reduceIte, Option.some.injEq, Prod.mk.injEq] at hyp'
-        rcases hyp' with ⟨eq1, eq2, eq3⟩
-        subst_eqs
-        exact Move.builder Γ_prop Γ_mem
+  move_rel
+    | ⟨Sum.inl Γ, Γs, Rs⟩, _, hyp =>
+        have ⟨_, R_prop, eq⟩ := Finset.mem_map.mp hyp
+        Eq.subst (motive := Move ⟨Sum.inl Γ, Γs, Rs⟩) eq (Move.prover R_prop)
+    | ⟨Sum.inr _, _, _⟩, _, hyp =>
+        have ⟨_, Γ_prop, hyp'⟩ := (Finset.mem_filterMap _).mp hyp
+        match Option.ite_none_left_eq_some.mp hyp' with
+        | ⟨nin, rfl⟩ => Move.builder Γ_prop nin
 
 /-- Move relation and being in the set of game moves are equivalent. -/
 lemma move_iff_in_moves {g g' : coalgebraGame.Pos} : Move g g' ↔ g' ∈ coalgebraGame.moves g := by

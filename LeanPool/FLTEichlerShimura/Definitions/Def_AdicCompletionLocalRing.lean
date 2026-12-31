@@ -91,15 +91,15 @@ theorem evalₐ_algebraMap (n : ℕ) (a : A) :
   rw [algebraMap_apply, Algebra.algebraMap_self, RingHom.id_apply, evalₐ_of]
 
 theorem mem_ker_evalₐ_iff (n : ℕ) (x : AdicCompletion I A) :
-    x ∈ RingHom.ker (evalₐ I n) ↔ x ∈ LinearMap.ker (eval I A n) := by
+    x ∈ RingHom.ker (evalₐ I n).toRingHom ↔ x ∈ LinearMap.ker (eval I A n) := by
   have h : (I ^ n • ⊤ : Ideal A) = I ^ n := by rw [smul_eq_mul, Ideal.mul_top]
-  rw [RingHom.mem_ker, LinearMap.mem_ker]
+  rw [RingHom.mem_ker, LinearMap.mem_ker, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom]
   constructor
   · intro hx; rw [← factor_evalₐ_eq_eval I x h.ge, hx]; exact RingHom.map_zero _
   · intro hx; rw [← factor_eval_eq_evalₐ I x h.le, hx]; exact LinearMap.map_zero _
 
 theorem ker_evalₐ_eq_map_pow (hI : I.FG) (n : ℕ) :
-    RingHom.ker (evalₐ I n) = (I ^ n).map (algebraMap A (AdicCompletion I A)) := by
+    RingHom.ker (evalₐ I n).toRingHom = (I ^ n).map (algebraMap A (AdicCompletion I A)) := by
   ext x
   rw [mem_ker_evalₐ_iff, ← pow_smul_top_eq_ker_eval hI, Ideal.smul_top_eq_map,
     Submodule.restrictScalars_mem]
@@ -109,7 +109,8 @@ theorem exists_eq_algebraMap_add (hI : I.FG) (n : ℕ) (x : AdicCompletion I A) 
       x = algebraMap A (AdicCompletion I A) a + y := by
   obtain ⟨a, ha⟩ := Ideal.Quotient.mk_surjective (evalₐ I n x)
   refine ⟨a, x - algebraMap A _ a, ?_, by ring⟩
-  rw [← ker_evalₐ_eq_map_pow I hI, RingHom.mem_ker, map_sub, evalₐ_algebraMap, ha, sub_self]
+  rw [← ker_evalₐ_eq_map_pow I hI, RingHom.mem_ker, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom,
+    map_sub, evalₐ_algebraMap, ha, sub_self]
 
 theorem isUnit_one_add_of_mem_map (hI : I.FG) {x : AdicCompletion I A}
     (hx : x ∈ I.map (algebraMap A (AdicCompletion I A))) : IsUnit (1 + x) := by
@@ -155,17 +156,18 @@ instance instIsLocalRingMaximalIdeal : IsLocalRing (AdicCompletion (maximalIdeal
   isLocalRing_of_fg maximalIdeal_fg
 
 theorem maximalIdeal_pow_eq_ker_evalₐ (n : ℕ) :
-    maximalIdeal (AdicCompletion (maximalIdeal A) A) ^ n = RingHom.ker (evalₐ (maximalIdeal A) n) :=
-      by
+    maximalIdeal (AdicCompletion (maximalIdeal A) A) ^ n =
+      RingHom.ker (evalₐ (maximalIdeal A) n).toRingHom := by
   rw [maximalIdeal_eq_map, ← Ideal.map_pow, ker_evalₐ_eq_map_pow _ maximalIdeal_fg]
 
 theorem maximalIdeal_eq_ker_evalₐ_one :
-    maximalIdeal (AdicCompletion (maximalIdeal A) A) = RingHom.ker (evalₐ (maximalIdeal A) 1) := by
+    maximalIdeal (AdicCompletion (maximalIdeal A) A) =
+      RingHom.ker (evalₐ (maximalIdeal A) 1).toRingHom := by
   rw [← maximalIdeal_pow_eq_ker_evalₐ, pow_one]
 
 theorem mem_maximalIdeal_iff (x : AdicCompletion (maximalIdeal A) A) :
     x ∈ maximalIdeal (AdicCompletion (maximalIdeal A) A) ↔ evalₐ (maximalIdeal A) 1 x = 0 := by
-  rw [maximalIdeal_eq_ker_evalₐ_one, RingHom.mem_ker]
+  rw [maximalIdeal_eq_ker_evalₐ_one, RingHom.mem_ker, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom]
 
 section Scalars
 
@@ -190,7 +192,8 @@ theorem quotientMaximalIdealPowAlgHom_bijective (n : ℕ) :
     obtain ⟨y, rfl⟩ := Ideal.Quotient.mk_surjective y
     rw [quotientMaximalIdealPowAlgHom_mk, quotientMaximalIdealPowAlgHom_mk] at hxy
     refine Ideal.Quotient.eq.mpr ?_
-    rw [maximalIdeal_pow_eq_ker_evalₐ, RingHom.mem_ker, map_sub, hxy, sub_self]
+    rw [maximalIdeal_pow_eq_ker_evalₐ, RingHom.mem_ker, AlgHom.toRingHom_eq_coe,
+      AlgHom.coe_toRingHom, map_sub, hxy, sub_self]
   · intro z
     obtain ⟨x, rfl⟩ := surjective_evalₐ (maximalIdeal A) n z
     exact ⟨Ideal.Quotient.mk _ x, rfl⟩

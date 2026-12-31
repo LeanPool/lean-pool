@@ -99,7 +99,7 @@ theorem card_divisors_sq_of_squarefree {m : ℕ} (hm : Squarefree m) :
   calc
     ∏ p ∈ m.primeFactors, ((m ^ 2).factorization p + 1) = ∏ _p ∈ m.primeFactors, 3 := by
       refine Finset.prod_congr rfl fun p hp => ?_
-      rw [Nat.factorization_pow, Finsupp.smul_apply, smul_eq_mul,
+      rw [Nat.factorization_pow, smul_apply, smul_eq_mul,
         factorization_eq_one_of_squarefree hm hp]
     _ = 3 ^ m.primeFactors.card := Finset.prod_const 3
 

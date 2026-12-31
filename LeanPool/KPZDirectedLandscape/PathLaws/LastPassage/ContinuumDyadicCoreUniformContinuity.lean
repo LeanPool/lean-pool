@@ -37,8 +37,8 @@ private theorem spatialApprox_mem (m n : ℕ) (p : DyadicSpatialCore)
   -- The spatial floor preserves the original box bounds; time and duration are unchanged.
   have hx := dyadicMeshFloor_mem_bounds m n v 0
   have hy := dyadicMeshFloor_mem_bounds m n v 1
-  change (∀ j, lo[m, j] ≤ (dyadicSpatialCorePoint (spatialApprox m n p)).1 j) ∧
-    (∀ j, (dyadicSpatialCorePoint (spatialApprox m n p)).1 j ≤ R[m])
+  change (∀ j, lo[m, j] ≤ (dyadicSpatialCorePoint (spatialApprox m n p)).val j) ∧
+    (∀ j, (dyadicSpatialCorePoint (spatialApprox m n p)).val j ≤ R[m])
   have htlo := hp.1 2
   have hdlo := hp.1 3
   have hthi := hp.2 2
@@ -96,10 +96,10 @@ theorem uniformContinuous_dyadicSpatialCoreBox_of_dyadic_modulus (f : DyadicLand
   obtain ⟨η, hη, hmod⟩ := h m (ε / 2) (half_pos hε)
   refine ⟨η / 2, half_pos hη, ?_⟩
   intro v w hvw
-  obtain ⟨p, hp⟩ := v.2
-  obtain ⟨q, hq⟩ := w.2
-  have hpm : dyadicSpatialCorePoint p ∈ strictTimeDurationBox m := hp ▸ v.1.2
-  have hqm : dyadicSpatialCorePoint q ∈ strictTimeDurationBox m := hq ▸ w.1.2
+  obtain ⟨p, hp⟩ := v.property
+  obtain ⟨q, hq⟩ := w.property
+  have hpm : dyadicSpatialCorePoint p ∈ strictTimeDurationBox m := hp ▸ v.val.property
+  have hqm : dyadicSpatialCorePoint q ∈ strictTimeDurationBox m := hq ▸ w.val.property
   have hv : (⟨⟨dyadicSpatialCorePoint p, hpm⟩, mem_range_self p⟩ :
       dyadicSpatialCoreBox m) = v := Subtype.ext (Subtype.ext hp)
   have hw : (⟨⟨dyadicSpatialCorePoint q, hqm⟩, mem_range_self q⟩ :

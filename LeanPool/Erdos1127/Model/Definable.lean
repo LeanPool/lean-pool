@@ -113,21 +113,22 @@ lemma Definable.false {k : ℕ} : Definable M (fun _ : Fin k → M => False) :=
 
 lemma Definable.mem {k : ℕ} (i j : Fin k) :
     Definable M (fun xs : Fin k → M => xs i ∈ₘ xs j) := by
-  refine ⟨0, Fin.elim0, memRel.formula₂ (Term.var ⟨i.1, by omega⟩) (Term.var ⟨j.1, by omega⟩), ?_⟩
+  refine ⟨0, Fin.elim0,
+    memRel.formula₂ (Term.var ⟨i.val, by omega⟩) (Term.var ⟨j.val, by omega⟩), ?_⟩
   intro xs
-  have hi : Fin.append (Fin.elim0 : Fin 0 → M) xs ⟨i.1, by omega⟩ = xs i := by
+  have hi : Fin.append (Fin.elim0 : Fin 0 → M) xs ⟨i.val, by omega⟩ = xs i := by
     rw [fin_append_mk_ge _ _ _ (by omega)]; rfl
-  have hj : Fin.append (Fin.elim0 : Fin 0 → M) xs ⟨j.1, by omega⟩ = xs j := by
+  have hj : Fin.append (Fin.elim0 : Fin 0 → M) xs ⟨j.val, by omega⟩ = xs j := by
     rw [fin_append_mk_ge _ _ _ (by omega)]; rfl
   simp only [Formula.realize_rel₂, Term.realize_var, hi, hj, Mem]
 
 lemma Definable.eq {k : ℕ} (i j : Fin k) :
     Definable M (fun xs : Fin k → M => xs i = xs j) := by
-  refine ⟨0, Fin.elim0, Term.equal (Term.var ⟨i.1, by omega⟩) (Term.var ⟨j.1, by omega⟩), ?_⟩
+  refine ⟨0, Fin.elim0, Term.equal (Term.var ⟨i.val, by omega⟩) (Term.var ⟨j.val, by omega⟩), ?_⟩
   intro xs
-  have hi : Fin.append (Fin.elim0 : Fin 0 → M) xs ⟨i.1, by omega⟩ = xs i := by
+  have hi : Fin.append (Fin.elim0 : Fin 0 → M) xs ⟨i.val, by omega⟩ = xs i := by
     rw [fin_append_mk_ge _ _ _ (by omega)]; rfl
-  have hj : Fin.append (Fin.elim0 : Fin 0 → M) xs ⟨j.1, by omega⟩ = xs j := by
+  have hj : Fin.append (Fin.elim0 : Fin 0 → M) xs ⟨j.val, by omega⟩ = xs j := by
     rw [fin_append_mk_ge _ _ _ (by omega)]; rfl
   simp only [Formula.realize_equal, Term.realize_var, hi, hj]
 
@@ -142,9 +143,9 @@ lemma Definable.and {k : ℕ} {P Q : (Fin k → M) → Prop}
   rcases hP with ⟨n₁, ps₁, φ₁, hφ₁⟩
   rcases hQ with ⟨n₂, ps₂, φ₂, hφ₂⟩
   let g₁ : Fin (n₁ + k) → Fin (n₁ + n₂ + k) := fun i =>
-    if h : i.1 < n₁ then ⟨i.1, by omega⟩ else ⟨n₂ + i.1, by omega⟩
+    if h : i.val < n₁ then ⟨i.val, by omega⟩ else ⟨n₂ + i.val, by omega⟩
   let g₂ : Fin (n₂ + k) → Fin (n₁ + n₂ + k) := fun i =>
-    ⟨n₁ + i.1, by omega⟩
+    ⟨n₁ + i.val, by omega⟩
   refine ⟨n₁ + n₂, Fin.append ps₁ ps₂, φ₁.relabel g₁ ⊓ φ₂.relabel g₂, fun xs => ?_⟩
   simp only [Formula.realize_inf, Formula.realize_relabel, hφ₁ xs, hφ₂ xs]
   have h1 : (Fin.append (Fin.append ps₁ ps₂) xs ∘ g₁) = Fin.append ps₁ xs := by
@@ -191,7 +192,7 @@ lemma Definable.reindex {k₁ k₂ : ℕ} (g : Fin k₁ → Fin k₂) {P : (Fin 
     Definable M (fun xs : Fin k₂ → M => P (xs ∘ g)) := by
   rcases hP with ⟨n, ps, φ, hφ⟩
   let g' : Fin (n + k₁) → Fin (n + k₂) := fun i =>
-    if h : i.1 < n then ⟨i.1, by omega⟩ else ⟨n + (g ⟨i.1 - n, by omega⟩).1, by omega⟩
+    if h : i.val < n then ⟨i.val, by omega⟩ else ⟨n + (g ⟨i.val - n, by omega⟩).val, by omega⟩
   refine ⟨n, ps, φ.relabel g', fun xs => ?_⟩
   dsimp only
   rw [Formula.realize_relabel, hφ (xs ∘ g)]
@@ -214,8 +215,8 @@ lemma Definable.fix_last {k : ℕ} (c : M) {P : (Fin (k + 1) → M) → Prop}
     Definable M (fun xs : Fin k → M => P (Fin.snoc xs c)) := by
   rcases hP with ⟨n, ps, φ, hφ⟩
   let g : Fin (n + (k + 1)) → Fin ((n + 1) + k) := fun i =>
-    if h : i.1 < n then ⟨i.1, by omega⟩
-    else if h2 : i.1 < n + k then ⟨i.1 + 1, by omega⟩
+    if h : i.val < n then ⟨i.val, by omega⟩
+    else if h2 : i.val < n + k then ⟨i.val + 1, by omega⟩
     else ⟨n, by omega⟩
   refine ⟨n + 1, Fin.snoc ps c, φ.relabel g, fun xs => ?_⟩
   dsimp only
@@ -242,7 +243,7 @@ lemma Definable.all {k : ℕ} {P : (Fin (k + 1) → M) → Prop} (hP : Definable
     Definable M (fun xs : Fin k → M => ∀ a : M, P (Fin.snoc xs a)) := by
   rcases hP with ⟨n, ps, φ, hφ⟩
   let g : Fin (n + (k + 1)) → Fin (n + k) ⊕ Fin 1 := fun i =>
-    if h : i.1 < n + k then Sum.inl ⟨i.1, h⟩ else Sum.inr 0
+    if h : i.val < n + k then Sum.inl ⟨i.val, h⟩ else Sum.inr 0
   let ψ : ZFCLanguage.BoundedFormula (Fin (n + k)) 1 :=
     (BoundedFormula.relabel g φ).castLE (by omega)
   have hreal : ∀ (xs : Fin k → M) (a : M),
@@ -283,7 +284,7 @@ lemma Definable.of_boundedFormula {k : ℕ} (φ : ZFCLanguage.BoundedFormula Emp
     φ.toFormula.relabel (fun x : Empty ⊕ Fin k =>
       match x with
       | Sum.inl e => Empty.elim e
-      | Sum.inr i => ⟨i.1, by omega⟩)
+      | Sum.inr i => ⟨i.val, by omega⟩)
   refine ⟨0, Fin.elim0, ψ, fun xs => ?_⟩
   simp only [ψ, Formula.realize_relabel, BoundedFormula.realize_toFormula]
   apply Iff.of_eq
@@ -514,7 +515,7 @@ theorem sep_exists {P : M → Prop} (hP : Def1 M P) (A : M) :
   have hx_eq : (Fin.snoc (Fin.snoc (Fin.snoc ps A) B) x : Fin (n + 3) → M) z0 = x := by simp [z0]
   have hfun : (Fin.snoc (Fin.snoc (Fin.snoc ps A) B) x ∘
       fun i : Fin (n + 1) =>
-        if h : i.1 < n then (⟨i.1, by omega⟩ : Fin (n + 3)) else ⟨n + 2, by omega⟩) =
+        if h : i.val < n then (⟨i.val, by omega⟩ : Fin (n + 3)) else ⟨n + 2, by omega⟩) =
       Fin.append ps ![x] := by
     funext ⟨m, hm⟩
     dsimp only [Function.comp]
@@ -543,20 +544,20 @@ theorem rep_exists {R : M → M → Prop} (hR : Def2 M R) (A : M)
   have hpre : ∀ a, a ∈ₘ (Fin.snoc ps A : Fin (n + 1) → M) z0 → ∀ y₁ y₂,
       φ.Realize (Fin.snoc (Fin.snoc (Fin.snoc (Fin.snoc ps A) a) y₁) y₂ ∘
         fun i : Fin (n + 2) =>
-          if h : i.1 < n then (⟨i.1, by omega⟩ : Fin (n + 4))
-          else if h2 : i.1 = n then ⟨n + 1, by omega⟩ else ⟨n + 2, by omega⟩) ∧
+          if h : i.val < n then (⟨i.val, by omega⟩ : Fin (n + 4))
+          else if h2 : i.val = n then ⟨n + 1, by omega⟩ else ⟨n + 2, by omega⟩) ∧
       φ.Realize (Fin.snoc (Fin.snoc (Fin.snoc (Fin.snoc ps A) a) y₁) y₂ ∘
         fun i : Fin (n + 2) =>
-          if h : i.1 < n then (⟨i.1, by omega⟩ : Fin (n + 4))
-          else if h2 : i.1 = n then ⟨n + 1, by omega⟩ else ⟨n + 3, by omega⟩) →
+          if h : i.val < n then (⟨i.val, by omega⟩ : Fin (n + 4))
+          else if h2 : i.val = n then ⟨n + 1, by omega⟩ else ⟨n + 3, by omega⟩) →
       (Fin.snoc (Fin.snoc (Fin.snoc (Fin.snoc ps A) a) y₁) y₂ : Fin (n + 4) → M) z1 =
       (Fin.snoc (Fin.snoc (Fin.snoc (Fin.snoc ps A) a) y₁) y₂ : Fin (n + 4) → M) z0 := by
     intro a ha y₁ y₂ ⟨h₁, h₂⟩
     have haA : a ∈ₘ A := by simpa [z0] using ha
     have heq₁ : (Fin.snoc (Fin.snoc (Fin.snoc (Fin.snoc ps A) a) y₁) y₂ ∘
         fun i : Fin (n + 2) =>
-          if h : i.1 < n then (⟨i.1, by omega⟩ : Fin (n + 4))
-          else if h2 : i.1 = n then ⟨n + 1, by omega⟩ else ⟨n + 2, by omega⟩) =
+          if h : i.val < n then (⟨i.val, by omega⟩ : Fin (n + 4))
+          else if h2 : i.val = n then ⟨n + 1, by omega⟩ else ⟨n + 2, by omega⟩) =
         Fin.append ps ![a, y₁] := by
       funext ⟨m, hm⟩
       dsimp only [Function.comp]
@@ -578,8 +579,8 @@ theorem rep_exists {R : M → M → Prop} (hR : Def2 M R) (A : M)
           rw [h1]; rfl
     have heq₂ : (Fin.snoc (Fin.snoc (Fin.snoc (Fin.snoc ps A) a) y₁) y₂ ∘
         fun i : Fin (n + 2) =>
-          if h : i.1 < n then (⟨i.1, by omega⟩ : Fin (n + 4))
-          else if h2 : i.1 = n then ⟨n + 1, by omega⟩ else ⟨n + 3, by omega⟩) =
+          if h : i.val < n then (⟨i.val, by omega⟩ : Fin (n + 4))
+          else if h2 : i.val = n then ⟨n + 1, by omega⟩ else ⟨n + 3, by omega⟩) =
         Fin.append ps ![a, y₂] := by
       funext ⟨m, hm⟩
       dsimp only [Function.comp]
@@ -613,8 +614,8 @@ theorem rep_exists {R : M → M → Prop} (hR : Def2 M R) (A : M)
   refine hBy.trans (exists_congr fun x => and_congr_right fun _ => ?_)
   have heq : (Fin.snoc (Fin.snoc (Fin.snoc (Fin.snoc ps A) B) y) x ∘
       fun i : Fin (n + 2) =>
-        if h : i.1 < n then (⟨i.1, by omega⟩ : Fin (n + 4))
-        else if h2 : i.1 = n then ⟨n + 3, by omega⟩ else ⟨n + 2, by omega⟩) =
+        if h : i.val < n then (⟨i.val, by omega⟩ : Fin (n + 4))
+        else if h2 : i.val = n then ⟨n + 3, by omega⟩ else ⟨n + 2, by omega⟩) =
       Fin.append ps ![x, y] := by
     funext ⟨m, hm⟩
     dsimp only [Function.comp]

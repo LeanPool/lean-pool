@@ -253,7 +253,7 @@ theorem meanPenalty_normalizedMean_advance (d : ℕ) (hd : 2 ≤ d) (γ : ℝ)
     have hpow := pow_le_pow_left₀ (by linarith only [ht] :
       0 ≤ 1 + blockTrace (blockSub (relMean P q m k) (Book.Ch02.blockIdentity d)))
       hbase (bigQ d γ)
-    rw [← Real.exp_nat_mul] at hpow
+    rw [← Real.exp_natCast_mul] at hpow
     unfold meanPenalty
     linarith only [hpow]
   have hmul := mul_le_mul_of_nonneg_right hbound

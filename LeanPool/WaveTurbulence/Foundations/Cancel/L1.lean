@@ -66,7 +66,7 @@ variable {V : Type} [DecidableEq V]
     (hf : Function.Injective f) (hr : Set.range f = ↑W) : ι ≃ ↥W :=
   Equiv.ofBijective (fun i => ⟨f i, by rw [← Finset.mem_coe, ← hr]; exact ⟨i, rfl⟩⟩)
     ⟨fun i j h => hf (congrArg Subtype.val h), fun w => by
-      obtain ⟨i, hi⟩ : w.1 ∈ Set.range f := by rw [hr]; exact w.2
+      obtain ⟨i, hi⟩ : w.val ∈ Set.range f := by rw [hr]; exact w.property
       exact ⟨i, Subtype.ext hi⟩⟩
 
 /-- **Transport of integrability to `α[W]`** along an injection with range `W`. -/

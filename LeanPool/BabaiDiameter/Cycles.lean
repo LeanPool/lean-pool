@@ -82,9 +82,9 @@ theorem determined (hs : ∀ g ∈ S, g⁻¹ ∈ S) (hn : ¬ Small S (12 * R))
   by_contra hne
   apply hn
   refine ⟨v, hv, fun h => hne (inv_mul_eq_one.mp h).symm,?_⟩
-  have hu : v.support ⊆ univ \ Y := by
+  have hu : v.supportFinset ⊆ univ \ Y := by
     intro z hz
-    exact mem_sdiff.mpr ⟨mem_univ _, fun h => (Perm.mem_support.mp hz) (hfix z h)⟩
+    exact mem_sdiff.mpr ⟨mem_univ _, fun h => (Perm.mem_supportFinset_iff.mp hz) (hfix z h)⟩
   have hb := card_le_card hu
   rw [card_sdiff_of_subset (subset_univ _), card_univ] at hb
   omega
@@ -549,7 +549,7 @@ theorem second (hn : 100 ≤ Fintype.card V) (hξ : Five.Strong ξ 6)
   have h₂ := sample_variance U f 0 (by rw [hf, mul_zero])
   simp only [mul_zero, sub_zero] at h₂
   have hs : (1 : ℝ) ≤ U.card := by
-    exact_mod_cast (show 1 ≤ U.card from card_pos.mpr (nonempty_iff_ne_empty.mpr h₀))
+    exact_mod_cast (show 1 ≤ U.card from card_pos.mpr (ne_empty_iff_nonempty.mp h₀))
   have h₃ : 1 / n ^ 2 ≤ U.card / n := by
     rw [div_le_div_iff₀ (by positivity) hp, sq, one_mul,← mul_assoc]
     exact le_mul_of_one_le_left hp.le (one_le_mul_of_one_le_of_one_le hs hn')
@@ -1356,7 +1356,7 @@ theorem cost_le (hp : p.Prime) (hu : ∀ m ∈ U, 0 < m) (hd : Down U) :
       calc
         _ = (p * (m / p)).factorization p := congrArg (fun x : ℕ => x.factorization p) hm'.symm
         _ = _ := by
-          rw [Nat.factorization_mul hp.ne_zero h₁.ne', Finsupp.coe_add, Pi.add_apply,
+          rw [Nat.factorization_mul hp.ne_zero h₁.ne', FunLike.coe_add, Pi.add_apply,
             hp.factorization_self]
     have h₂ : (0 : ℝ) < p := Nat.cast_pos.mpr hp.pos
     have he : (m : ℝ) = (p : ℝ) * (↑(m / p : ℕ) : ℝ) := by exact_mod_cast hm'.symm
@@ -2678,7 +2678,7 @@ variable {n R : ℕ} {W : ℝ} {D : Finset ℕ} {w : ℕ → ℕ}
 theorem limited {X : Type*} [Fintype X] [DecidableEq X] (h : Perm X)
     (hn : 2 ≤ Fintype.card X) (hr : 2 ≤ R)
     (hb : ∀ Q : ℕ, 1 ≤ Q → Q ≤ (Fintype.card X) ^ R →
-      (((h ^ Q).supportᶜ).card : ℝ) < W) :
+      (((h ^ Q).supportFinsetᶜ).card : ℝ) < W) :
     ∃ D w, Limited (Fintype.card X) R W D w := by
   let f (x : X) := orderOf (h.cycleOf x)
   let D := univ.image f
@@ -2703,7 +2703,7 @@ theorem limited {X : Type*} [Fintype X] [DecidableEq X] (h : Perm X)
     rw [he]
     refine lt_of_le_of_lt ?_ (hb Q hp hq)
     apply Nat.cast_le.mpr
-    refine card_le_card fun x hx => mem_compl.mpr (Perm.notMem_support.mpr ?_)
+    refine card_le_card fun x hx => mem_compl.mpr (Perm.notMem_supportFinset_iff.mpr ?_)
     exact (power_fixes h x Q).mpr (hd _ (mem_filter.mp hx).2)
 
 namespace Limited
@@ -2943,11 +2943,11 @@ noncomputable section
 variable {X : Type} [Fintype X] [DecidableEq X] {R : ℕ} {T : ℝ}
 
 theorem optimal (h : Perm X) (ht : 0 < T)
-    (hint : ∃ Q : ℕ, 1 ≤ Q ∧ Q ≤ (Fintype.card X) ^ R ∧ T ≤ (((h ^ Q).supportᶜ).card : ℝ)) :
-    ∃ Q : ℕ, 1 ≤ Q ∧ Q ≤ (Fintype.card X) ^ (R + 1) ∧ T ≤ (((h ^ Q).supportᶜ).card : ℝ) ∧
-      ∀ j : ℕ, 1 ≤ j → (((h ^ Q) ^ j).supportᶜ).card ≤ j * ((h ^ Q).supportᶜ).card := by
+    (hint : ∃ Q : ℕ, 1 ≤ Q ∧ Q ≤ (Fintype.card X) ^ R ∧ T ≤ (((h ^ Q).supportFinsetᶜ).card : ℝ)) :
+    ∃ Q : ℕ, 1 ≤ Q ∧ Q ≤ (Fintype.card X) ^ (R + 1) ∧ T ≤ (((h ^ Q).supportFinsetᶜ).card : ℝ) ∧
+      ∀ j : ℕ, 1 ≤ j → (((h ^ Q) ^ j).supportFinsetᶜ).card ≤ j * ((h ^ Q).supportFinsetᶜ).card := by
   let n := Fintype.card X
-  let f := fun Q : ℕ => ((h ^ Q).supportᶜ).card
+  let f := fun Q : ℕ => ((h ^ Q).supportFinsetᶜ).card
   let D := (Icc 1 (n ^ (R + 1))).filter fun Q => Q ≤ n ^ R * f Q
   have good {Q : ℕ} (hp : 1 ≤ Q) (hq : Q ≤ n ^ R * f Q) : Q ∈ D := by
     refine mem_filter.mpr ⟨mem_Icc.mpr ⟨hp,?_⟩, hq⟩

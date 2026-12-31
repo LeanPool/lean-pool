@@ -5,6 +5,7 @@ Authors: Bastiaan J Braams
 -/
 module
 
+public import Mathlib.Analysis.Calculus.FDeriv.Pow
 public import LeanPool.SeveralComplexVariables.SeveralComplexVariables.AnalyticGerm
 public import LeanPool.SeveralComplexVariables.SeveralComplexVariables.WeierstrassDivision.Picard
 
@@ -248,7 +249,9 @@ theorem exists_perturbation_bound_of_coordinatePower_leadingFactor {d : ℕ} {f 
     exact ((hcA1 j).comp
       (s := polydisc (0 : ι → ℂ) (fun _ => ε₁) ×ˢ ball (0 : ℂ) ε₁)
       differentiableOn_fst (fun z hz => hz.1)).mul
-      (differentiableOn_snd.pow (j : ℕ))
+      ((differentiableOn_pow (𝕜 := ℂ) (j : ℕ)).comp
+        (s := polydisc (0 : ι → ℂ) (fun _ => ε₁) ×ˢ ball (0 : ℂ) ε₁)
+        differentiableOn_snd (fun z hz => hz.2))
   have hf1A1 : DifferentiableOn ℂ f1
       (polydisc (0 : ι → ℂ) (fun _ => ε₁) ×ˢ ball (0 : ℂ) ε₁) :=
     hfdiv.differentiableOn_quotient.mono hε₁ε₀
@@ -501,7 +504,7 @@ theorem exists_isWeierstrassDivisionOn_of_bounded {d : ℕ} {f : (ι → ℂ) ×
     · exact ball_subset_closedBall
   refine ⟨q, aOut, hdivision, ?_, ?_⟩
   · intro z hz
-    have hS0eq : (sSeq 0).1 = 0 := rfl
+    have hS0eq : (sSeq 0).val = 0 := rfl
     have hb0 := hSbound 0 z hz
     rw [hS0eq] at hb0
     have hSb : ‖S z‖ ≤ 2 * B := by

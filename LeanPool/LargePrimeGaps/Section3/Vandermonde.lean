@@ -348,6 +348,6 @@ theorem descCoeffMat_eval (d : ℕ) (x : ℤ) (a : Fin (d + 1)) :
     simp only [descCoeffMat, Matrix.of_apply]
     ring
   · rw [descPochhammer_natDegree]
-    exact a.2
+    exact a.isLt
 
 end LargePrimeGaps

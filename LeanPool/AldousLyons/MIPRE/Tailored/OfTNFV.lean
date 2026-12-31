@@ -169,7 +169,7 @@ theorem ofTNFV_game_D (U : UniversalMachine) {n T : ℕ} (hT : (V.tgame n).maxLe
       (V.tgame n).toGame.D x y a b := by
   rw [Bool.eq_iff_iff]
   refine (Verifier.game_D (V.ofTNFV U) n T x y _ _).trans ?_
-  refine (V.ofTNFV_accepts_iff U n x y a.1 b.1).trans ?_
+  refine (V.ofTNFV_accepts_iff U n x y a.val b.val).trans ?_
   exact decide_eq_true_iff.symm
 
 /-- **The values agree**, for an answer bound above the tailored game's answer lengths. -/
@@ -179,9 +179,9 @@ theorem valStar_ofTNFV (U : UniversalMachine) (n T : ℕ) (hT : (V.tgame n).maxL
     (Verifier.Answers.castLE hT) (Verifier.Answers.castLE hT) (fun _ _ => rfl)
     (V.ofTNFV_game_D U hT) ?_
   intro x y a' b' h
-  have h' := (V.ofTNFV_accepts_iff U n x y a'.1 b'.1).1
+  have h' := (V.ofTNFV_accepts_iff U n x y a'.val b'.val).1
     ((Verifier.game_D (V.ofTNFV U) n T x y a' b').1 h)
-  refine ⟨⟨⟨a'.1, ?_⟩, Subtype.ext rfl⟩, ⟨⟨b'.1, ?_⟩, Subtype.ext rfl⟩⟩
+  refine ⟨⟨⟨a'.val, ?_⟩, Subtype.ext rfl⟩, ⟨⟨b'.val, ?_⟩, Subtype.ext rfl⟩⟩
   · rw [h'.1]; exact (V.tgame n).len_le_maxLen x
   · rw [h'.2.1]; exact (V.tgame n).len_le_maxLen y
 

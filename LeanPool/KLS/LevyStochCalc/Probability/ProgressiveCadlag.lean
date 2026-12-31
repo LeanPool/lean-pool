@@ -118,7 +118,7 @@ theorem progressivelyMeasurable_of_rightContinuous
     have he : Measurable fun q : Set.Iic i × Ω =>
         ((⌈(2 : ℝ) ^ n * (q.1 : ℝ)⌉ : ℤ), q.2) :=
       (Int.measurable_ceil.comp (measurable_const.mul
-        (measurable_subtype_coe.comp measurable_fst))).prodMk measurable_snd
+        (measurable_subtypeVal.comp measurable_fst))).prodMk measurable_snd
     exact (hF n).comp he
   have hconv : ∀ q : Set.Iic i × Ω,
       Tendsto (fun n => X (dyadicCeil n i (q.1 : ℝ)) q.2) atTop (𝓝 (X (q.1 : ℝ) q.2)) := by

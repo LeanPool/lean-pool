@@ -42,9 +42,9 @@ external `Ψ_bar(y)`; the external `A(z)` is contracted with the photon of `b`, 
 and `c` with each other. -/
 def IsChain (C : Contraction gauge3) (a b c : Fin 3) : Prop :=
   a ≠ b ∧ b ≠ c ∧ a ≠ c ∧
-    C.1.1 none = some (fv a) ∧ C.1.1 (some (fv a)) = some (fv b) ∧
-    C.1.1 (some (fv b)) = some (fv c) ∧ C.1.1 (some (fv c)) = none ∧
-    C.1.2 none = some (ps b) ∧ C.1.2 (some (ps a)) = some (ps c)
+    C.val.1 none = some (fv a) ∧ C.val.1 (some (fv a)) = some (fv b) ∧
+    C.val.1 (some (fv b)) = some (fv c) ∧ C.val.1 (some (fv c)) = none ∧
+    C.val.2 none = some (ps b) ∧ C.val.2 (some (ps a)) = some (ps c)
 
 end QED.Wick
 

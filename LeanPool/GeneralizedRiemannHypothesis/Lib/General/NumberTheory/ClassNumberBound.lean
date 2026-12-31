@@ -31,16 +31,18 @@ lemma classNumber_le F [Field F] [NumberField F] :
     ⟨span {↑x.1, x.2.out}, by simp; grind⟩) fun C ↦ ?_).trans_eq (@card_sigma _ _ _ this),
     Finset.sum_le_sum fun n _ ↦ by
       simpa only [Ideal.absNorm_eq_natCard] using
-        (absNorm_span_natCast (S := 𝓞 F) n.1).trans_le
-          (pow_le_pow_left₀ (Nat.zero_le _) n.2.2 (finrank ℤ (𝓞 F)))]
+        (absNorm_span_natCast (S := 𝓞 F) n.val).trans_le
+          (pow_le_pow_left₀ (Nat.zero_le _) n.property.2 (finrank ℤ (𝓞 F)))]
   · simpa [RingOfIntegers.rank] using pow_succ'.ge
   · obtain ⟨I, rfl, hI⟩ := exists_ideal_in_class_of_norm_le C
     have := absNorm_pos_of_nonZeroDivisors I
-    cases IsDedekindDomain.exists_sup_span_eq I.1.span_singleton_absNorm_le (by aesop)
+    cases IsDedekindDomain.exists_sup_span_eq I.val.span_singleton_absNorm_le (by aesop)
     use ⟨⟨_, this, ?_⟩, ‹𝓞 F›⟩
     · simp_all [← comap_map_quotientMk, span_insert]
     · rify
-      grw [hI, factorial_le_pow, ← two_le_pi, sqrt_le_self_iff.2 (mod_cast by grind)]
+      grw [hI]
+      unfold minkowskiNormBound
+      grw [factorial_le_pow, ← two_le_pi, sqrt_le_self_iff.2 (mod_cast by grind)]
       ring_nf
       bound [InfinitePlace.card_add_two_mul_card_eq_rank F]
 

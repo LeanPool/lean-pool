@@ -49,7 +49,7 @@ private theorem quasiMeasurePreserving_matVecMul_of_isUnitDet
     MeasureTheory.QuasiMeasurePreserving (matVecMul L) volume volume := by
   refine ⟨(continuous_matVecMul L).measurable.aemeasurable, ?_⟩
   have hmap := Real.map_matrix_volume_pi_eq_smul_volume_pi (M := L) hL.ne_zero
-  change Measure.map (Matrix.toLin' L) volume ≪ volume
+  change Measure.map (Matrix.mulVecLin L) volume ≪ volume
   rw [hmap]
   exact Measure.smul_absolutelyContinuous
 
@@ -156,12 +156,12 @@ private theorem isAELocallyUniformlyElliptic_affineCoefficient
 theorem exists_affineCoeffSpace (L : Mat d) (hL : IsUnit L.det)
     (a : CoeffSpace d) :
     ∃ b : CoeffSpace d,
-      (⇑b.1 : CoeffField d) =ᵐ[volume] affineCoefficient L hL (⇑a.1) := by
-  let f : CoeffField d := affineCoefficient L hL (⇑a.1)
+      (⇑b.val : CoeffField d) =ᵐ[volume] affineCoefficient L hL (⇑a.val) := by
+  let f : CoeffField d := affineCoefficient L hL (⇑a.val)
   have hf : AEStronglyMeasurable f volume :=
-    aestronglyMeasurable_affineCoefficient L hL a.1.aestronglyMeasurable
+    aestronglyMeasurable_affineCoefficient L hL a.val.aestronglyMeasurable
   exact ⟨⟨AEEqFun.mk f hf,
-    (isAELocallyUniformlyElliptic_affineCoefficient L hL a.2).congr
+    (isAELocallyUniformlyElliptic_affineCoefficient L hL a.property).congr
       (AEEqFun.coeFn_mk f hf).symm⟩, AEEqFun.coeFn_mk f hf⟩
 
 /-- The coefficient-space sample representing the affine transform of `a`
@@ -173,8 +173,8 @@ public noncomputable def affineCoeffSpace (L : Mat d) (hL : IsUnit L.det)
 
 private theorem affineCoeffSpace_ae (L : Mat d) (hL : IsUnit L.det)
     (a : CoeffSpace d) :
-    (⇑(affineCoeffSpace L hL a).1 : CoeffField d) =ᵐ[volume]
-      affineCoefficient L hL (⇑a.1) :=
+    (⇑(affineCoeffSpace L hL a).val : CoeffField d) =ᵐ[volume]
+      affineCoefficient L hL (⇑a.val) :=
   (exists_affineCoeffSpace L hL a).choose_spec
 
 private theorem affineCoefficient_pairing
@@ -229,16 +229,16 @@ private theorem affineCoeffSpace_pairing
     rw [matImage_eq_preimage hL]
     simp
   have hchange := setIntegral_matImage hL MeasurableSet.univ
-    (fun x : Vec d ↦ vecDot u' (matVecMul (a.1 x) u) * chi x)
+    (fun x : Vec d ↦ vecDot u' (matVecMul (a.val x) u) * chi x)
   have hchange' :
-      (∫ x, vecDot u' (matVecMul (a.1 x) u) * chi x ∂volume) =
-        |L.det| * ∫ y, vecDot u' (matVecMul (a.1 (matVecMul L y)) u) *
+      (∫ x, vecDot u' (matVecMul (a.val x) u) * chi x ∂volume) =
+        |L.det| * ∫ y, vecDot u' (matVecMul (a.val (matVecMul L y)) u) *
           chi (matVecMul L y) ∂volume := by
     simpa [huniv] using hchange
   have hpoint : ∀ᵐ y ∂volume,
       vecDot e'
-          (matVecMul ((affineCoeffSpace L hL a).1 y) e) * phi y =
-        vecDot u' (matVecMul (a.1 (matVecMul L y)) u) *
+          (matVecMul ((affineCoeffSpace L hL a).val y) e) * phi y =
+        vecDot u' (matVecMul (a.val (matVecMul L y)) u) *
           chi (matVecMul L y) := by
     filter_upwards [affineCoeffSpace_ae L hL a] with y hy
     rw [hy, affineCoefficient_pairing L hL]
@@ -248,21 +248,21 @@ private theorem affineCoeffSpace_pairing
     rw [hinv]
   rw [coeffPairing, coeffPairing]
   calc
-    ∫ y, vecDot e' (matVecMul ((affineCoeffSpace L hL a).1 y) e) * phi y
+    ∫ y, vecDot e' (matVecMul ((affineCoeffSpace L hL a).val y) e) * phi y
         ∂volume =
-        ∫ y, vecDot u' (matVecMul (a.1 (matVecMul L y)) u) *
+        ∫ y, vecDot u' (matVecMul (a.val (matVecMul L y)) u) *
           chi (matVecMul L y) ∂volume := integral_congr_ae hpoint
-    _ = |L.det|⁻¹ * ∫ x, vecDot u' (matVecMul (a.1 x) u) * chi x ∂volume := by
+    _ = |L.det|⁻¹ * ∫ x, vecDot u' (matVecMul (a.val x) u) * chi x ∂volume := by
       calc
-        (∫ y, vecDot u' (matVecMul (a.1 (matVecMul L y)) u) *
+        (∫ y, vecDot u' (matVecMul (a.val (matVecMul L y)) u) *
             chi (matVecMul L y) ∂volume) =
             |L.det|⁻¹ * (|L.det| *
-              ∫ y, vecDot u' (matVecMul (a.1 (matVecMul L y)) u) *
+              ∫ y, vecDot u' (matVecMul (a.val (matVecMul L y)) u) *
                 chi (matVecMul L y) ∂volume) := by field_simp [hdet]
         _ = |L.det|⁻¹ *
-            ∫ x, vecDot u' (matVecMul (a.1 x) u) * chi x ∂volume := by
+            ∫ x, vecDot u' (matVecMul (a.val x) u) * chi x ∂volume := by
           rw [hchange']
-    _ = ∫ x, vecDot u' (matVecMul (a.1 x) u) *
+    _ = ∫ x, vecDot u' (matVecMul (a.val x) u) *
           (|L.det|⁻¹ * phi (matVecMul L⁻¹ x)) ∂volume := by
       rw [← integral_const_mul]
       apply integral_congr_ae
@@ -332,19 +332,19 @@ private theorem translateCoeff_affineCoeffSpace
         (affineCoeffSpace_ae L hL a)
   have hlinear :=
     (quasiMeasurePreserving_matVecMul_of_isUnitDet L hL).tendsto_ae
-      (Source.AKL.translateField_ae v a.1)
+      (Source.AKL.translateField_ae v a.val)
   apply Subtype.ext
   apply AEEqFun.ext
-  filter_upwards [Source.AKL.translateField_ae z (affineCoeffSpace L hL a).1,
+  filter_upwards [Source.AKL.translateField_ae z (affineCoeffSpace L hL a).val,
     hshift, affineCoeffSpace_ae L hL (translateCoeff v a), hlinear]
       with y hleft hsource hright htranslated
-  change (affineCoeffSpace L hL a).1
+  change (affineCoeffSpace L hL a).val
       (y + Source.AKL.intTranslation z) =
-    affineCoefficient L hL (⇑a.1) (y + Source.AKL.intTranslation z) at hsource
-  change (translateCoeff v a).1 (matVecMul L y) =
-    a.1 (matVecMul L y + Source.AKL.intTranslation v) at htranslated
-  change (Source.AKL.translateField z (affineCoeffSpace L hL a).1) y =
-    (affineCoeffSpace L hL (translateCoeff v a)).1 y
+    affineCoefficient L hL (⇑a.val) (y + Source.AKL.intTranslation z) at hsource
+  change (translateCoeff v a).val (matVecMul L y) =
+    a.val (matVecMul L y + Source.AKL.intTranslation v) at htranslated
+  change (Source.AKL.translateField z (affineCoeffSpace L hL a).val) y =
+    (affineCoeffSpace L hL (translateCoeff v a)).val y
   rw [hleft, hsource, hright]
   unfold affineCoefficient
   rw [htranslated, matVecMul_add, hLv]
@@ -419,8 +419,7 @@ private theorem adaptedCellAt_zpow_smul_sub
       adaptedCellAt q k w := by
   rw [Recurrence.adaptedCellAt_eq_image, Recurrence.adaptedCellAt_eq_image,
     ← standardCell_dilate l k w, Set.image_image]
-  apply Set.image_congr'
-  intro y
+  refine Set.image_congr' rfl fun y => ?_
   funext i
   simp only [matVecMul, Pi.smul_apply, Matrix.smul_apply,
     Book.Ch02.dilateVec, Book.Ch02.triadicDilationFactor,
@@ -451,7 +450,7 @@ private theorem responseJ_affineCoeffSpace_eq_adapted
         (openCubeSet (translateCube w (originCube d k)))
         (matVecMul (matTranspose L) p) (matVecMul L⁻¹ r)
         (⇑(affineCoeffSpace L
-          ((Matrix.isUnit_iff_isUnit_det L).mp hL.isUnit) a).1 : CoeffField d) =
+          ((Matrix.isUnit_iff_isUnit_det L).mp hL.isUnit) a).val : CoeffField d) =
       Book.Ch02.responseJ (adaptedDomainAt hL k w)
         (a.coeffOn (adaptedDomainAt hL k w)) p r := by
   let hLdet : IsUnit L.det :=
@@ -459,7 +458,7 @@ private theorem responseJ_affineCoeffSpace_eq_adapted
   obtain ⟨aRef, haRef⟩ := exists_adaptedReferenceCoeffFamily hL T a
   let R := translateCube w (originCube d k)
   have hcoeff :
-      (⇑(affineCoeffSpace L hLdet a).1 : CoeffField d) =ᵐ[volume]
+      (⇑(affineCoeffSpace L hLdet a).val : CoeffField d) =ᵐ[volume]
         (aRef.coeffOn R).toCoeffField := by
     have href := haRef R
     simp only [CoeffSpace.coeffOn_toCoeffField] at href
@@ -468,7 +467,7 @@ private theorem responseJ_affineCoeffSpace_eq_adapted
   calc
     ResponseJ (openCubeSet R)
         (matVecMul (matTranspose L) p) (matVecMul L⁻¹ r)
-        (⇑(affineCoeffSpace L hLdet a).1 : CoeffField d) =
+        (⇑(affineCoeffSpace L hLdet a).val : CoeffField d) =
       ResponseJ (openCubeSet R)
         (matVecMul (matTranspose L) p) (matVecMul L⁻¹ r)
         (aRef.coeffOn R).toCoeffField :=
@@ -498,7 +497,7 @@ private theorem normalizedResponseJ_eq_affineFamilyResponseJ
         (openCubeSet (translateCube w (originCube d (k - s))))
         (matVecMul (matTranspose L) p) (matVecMul L⁻¹ r)
         (⇑(affineCoeffSpace L
-          ((Matrix.isUnit_iff_isUnit_det L).mp hL.isUnit) (S a)).1 :
+          ((Matrix.isUnit_iff_isUnit_det L).mp hL.isUnit) (S a)).val :
             CoeffField d) =
       Book.Ch02.responseJ
         (Book.Ch02.cubeDomain (translateCube w (originCube d k)))
@@ -512,7 +511,7 @@ private theorem normalizedResponseJ_eq_affineFamilyResponseJ
         (matVecMul (((3 : ℝ) ^ s) • q)⁻¹ r)
         (⇑(affineCoeffSpace (((3 : ℝ) ^ s) • q)
           ((Matrix.isUnit_iff_isUnit_det (((3 : ℝ) ^ s) • q)).mp
-            (zpow_smul_posDef q hq s).isUnit) (S a)).1 : CoeffField d) =
+            (zpow_smul_posDef q hq s).isUnit) (S a)).val : CoeffField d) =
       Book.Ch02.responseJ
         (adaptedDomainAt (zpow_smul_posDef q hq s) (k - s) w)
         ((S a).coeffOn
@@ -612,7 +611,7 @@ theorem affineCoeffSpace_inv_affineCoeffSpace
       (Matrix.isUnit_nonsing_inv_det L hL) (affineCoeffSpace L hL a),
     hinner] with x houter hinnerx
   rw [houter, affineCoefficient_apply, hinnerx]
-  exact affineCoefficient_inv_affineCoefficient L hL (⇑a.1) x
+  exact affineCoefficient_inv_affineCoefficient L hL (⇑a.val) x
 
 /-- Affine transformation by `L` as a measurable equivalence of coefficient
 space, inverted by the transformation under `L⁻¹`. -/
@@ -685,7 +684,7 @@ theorem integral_cutoffWeighted_affineResponseJ_eq_zero_of_stationarity
   let p0 : Vec d := matVecMul (matTranspose L) p
   let r0 : Vec d := matVecMul L⁻¹ r
   let rawJ : TriadicCube d → CoeffSpace d → ℝ :=
-    fun R b ↦ ResponseJ (openCubeSet R) p0 r0 (⇑b.1 : CoeffField d)
+    fun R b ↦ ResponseJ (openCubeSet R) p0 r0 (⇑b.val : CoeffField d)
   have hQ : dilateCube s Q0 = originCube d t := by
     dsimp only [Q0]
     exact dilateCube_translate_origin_sub s t (0 : Fin d → ℤ)
@@ -771,7 +770,7 @@ theorem integral_cutoffWeighted_affineResponseJ_eq_zero_of_stationarity
       omega
     have hbase0' : Integrable (fun a : CoeffSpace d ↦
         ResponseJ (openCubeSet (originCube d (Q0.scale - (j : ℤ))))
-          p0 r0 (⇑a.1 : CoeffField d)) P0 := by
+          p0 r0 (⇑a.val : CoeffField d)) P0 := by
       simpa only [hzero, rawJ] using hbase0
     simpa only [rawJ] using
       integral_descendantsAverage_cutoffWeighted_ResponseJ_eq_zero

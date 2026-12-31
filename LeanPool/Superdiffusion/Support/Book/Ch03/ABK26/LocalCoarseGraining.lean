@@ -188,11 +188,11 @@ private theorem localCoarseGraining_descendant_response_one
     (sigma0 : ℝ) (hsigma0 : 0 < sigma0)
     {R : TriadicCube d} (hR : R ∈ descendantsAtScale Q k)
     (s1 : FractionalOrder) :
-    ENNReal.ofReal (Book.Ch02.HomogenizationErrorOnCube R s1.1 .infinity
+    ENNReal.ofReal (Book.Ch02.HomogenizationErrorOnCube R s1.val .infinity
       (.finite 1) (rootPointwiseCoeffFamily Q a)
         (scalarMatrix (d := d) sigma0)) ≤
       ENNReal.ofReal (Real.rpow 3
-        (s1.1 * (Int.toNat (n - k) : ℝ))) *
+        (s1.val * (Int.toNat (n - k) : ℝ))) *
         Book.Ch02.parentTruncatedHomogenizationErrorInfinityOneScalar
           Q n hn a sigma0 hsigma0 s1 := by
   exact rootPointwise_descendant_infinity_one_le_parent
@@ -206,25 +206,25 @@ private theorem localCoarseGraining_descendant_response_one_of_lt
     (a : Book.Ch02.CoeffOn (Book.Ch02.cubeDomain Q))
     (sigma0 : ℝ) (hsigma0 : 0 < sigma0)
     {R : TriadicCube d} (hR : R ∈ descendantsAtScale Q k)
-    (s1 s : FractionalOrder) (hs1s : s1.1 < s.1) :
-    ENNReal.ofReal (Book.Ch02.HomogenizationErrorOnCube R s.1 .infinity
+    (s1 s : FractionalOrder) (hs1s : s1.val < s.val) :
+    ENNReal.ofReal (Book.Ch02.HomogenizationErrorOnCube R s.val .infinity
       (.finite 1) (rootPointwiseCoeffFamily Q a)
         (scalarMatrix (d := d) sigma0)) ≤
       ENNReal.ofReal (Real.rpow 3
-        (s1.1 * (Int.toNat (n - k) : ℝ))) *
+        (s1.val * (Int.toNat (n - k) : ℝ))) *
         Book.Ch02.parentTruncatedHomogenizationErrorInfinityOneScalar
           Q n hn a sigma0 hsigma0 s1 := by
   calc
-    ENNReal.ofReal (Book.Ch02.HomogenizationErrorOnCube R s.1 .infinity
+    ENNReal.ofReal (Book.Ch02.HomogenizationErrorOnCube R s.val .infinity
         (.finite 1) (rootPointwiseCoeffFamily Q a)
           (scalarMatrix (d := d) sigma0)) ≤
-        ENNReal.ofReal (Book.Ch02.HomogenizationErrorOnCube R s1.1 .infinity
+        ENNReal.ofReal (Book.Ch02.HomogenizationErrorOnCube R s1.val .infinity
           (.finite 1) (rootPointwiseCoeffFamily Q a)
             (scalarMatrix (d := d) sigma0)) :=
       ENNReal.ofReal_le_ofReal
         (Book.Ch02.homogenizationErrorOnCube_infinity_one_le_of_lt R
           (rootPointwiseCoeffFamily Q a) (scalarMatrix (d := d) sigma0)
-          s1.2.1 hs1s)
+          s1.property.1 hs1s)
     _ ≤ _ := localCoarseGraining_descendant_response_one Q n k hn hkn
       a sigma0 hsigma0 hR s1
 
@@ -236,12 +236,12 @@ private theorem localCoarseGraining_descendant_response_two
     (a : Book.Ch02.CoeffOn (Book.Ch02.cubeDomain Q))
     (sigma0 : ℝ) (hsigma0 : 0 < sigma0)
     {R : TriadicCube d} (hR : R ∈ descendantsAtScale Q k)
-    (s1 s : FractionalOrder) (hs1s : s1.1 < s.1) :
+    (s1 s : FractionalOrder) (hs1s : s1.val < s.val) :
     ENNReal.ofReal (Book.Ch02.HomogenizationErrorOnCube R
-      (fractionalOrderHalf s).1 .infinity (.finite 2)
+      (fractionalOrderHalf s).val .infinity (.finite 2)
       (rootPointwiseCoeffFamily Q a) (scalarMatrix (d := d) sigma0)) ≤
       ENNReal.ofReal (Real.rpow 3
-        ((fractionalOrderHalf s1).1 * (Int.toNat (n - k) : ℝ))) *
+        ((fractionalOrderHalf s1).val * (Int.toNat (n - k) : ℝ))) *
         Book.Ch02.parentTruncatedHomogenizationErrorInfinityTwoScalar
           Q n hn a sigma0 hsigma0 (fractionalOrderHalf s1) := by
   apply rootPointwise_descendant_infinity_two_le_parent_of_lt
@@ -276,7 +276,7 @@ private theorem localCoarseGraining_descendant_oneCube
     (a : Book.Ch02.CoeffOn (Book.Ch02.cubeDomain Q))
     (sigma0 : ℝ) (hsigma0 : 0 < sigma0)
     (s s2 : FractionalOrder) (p : FiniteLpExponent)
-    (hp : (2 : ℝ≥0∞) ≤ p.exponent) (hss2 : s.1 < s2.1)
+    (hp : (2 : ℝ≥0∞) ≤ p.exponent) (hss2 : s.val < s2.val)
     (g : Vec d → Vec d) (hg : MemCubeEuclideanFullWsp Q s2 p g)
     (u : H1Function (openCubeSet Q)) (hu : IsForcedEquation Q a u g)
     {R : TriadicCube d} (hR : R ∈ descendantsAtScale Q k) :
@@ -284,8 +284,8 @@ private theorem localCoarseGraining_descendant_oneCube
       (fun x => matVecMul (a.toCoeffField x - scalarMatrix (d := d) sigma0)
         (u.grad x))‖ ≤
       ENNReal.ofReal (localCoarseGrainingOneCubeConstant d) *
-        (ENNReal.ofReal (s.1⁻¹) * ENNReal.ofReal (Real.sqrt sigma0) *
-            ENNReal.ofReal (Book.Ch02.HomogenizationErrorOnCube R s.1 .infinity
+        (ENNReal.ofReal (s.val⁻¹) * ENNReal.ofReal (Real.sqrt sigma0) *
+            ENNReal.ofReal (Book.Ch02.HomogenizationErrorOnCube R s.val .infinity
               (.finite 1) (rootPointwiseCoeffFamily Q a)
               (scalarMatrix (d := d) sigma0)) *
             localSymmetricEnergyENorm R
@@ -293,21 +293,21 @@ private theorem localCoarseGraining_descendant_oneCube
                 (openCubeSet_subset_of_mem_descendantsAtScale hk hR))
               (restrictH1ToSubcube u
                 (openCubeSet_subset_of_mem_descendantsAtScale hk hR)) +
-          ENNReal.ofReal (Real.rpow s.1 (-(9 / 2 : ℝ))) *
+          ENNReal.ofReal (Real.rpow s.val (-(9 / 2 : ℝ))) *
             (1 + ENNReal.ofReal
-              (Book.Ch02.HomogenizationErrorOnCube R (s.1 / 2) .infinity
+              (Book.Ch02.HomogenizationErrorOnCube R (s.val / 2) .infinity
                 (.finite 2) (rootPointwiseCoeffFamily Q a)
                 (scalarMatrix (d := d) sigma0)) ^ 2) *
-            ENNReal.ofReal (cubeBesovPositiveVectorSeminormTwo R s.1 g)) := by
+            ENNReal.ofReal (cubeBesovPositiveVectorSeminormTwo R s.val g)) := by
   let hRQ : openCubeSet R ⊆ openCubeSet Q :=
     openCubeSet_subset_of_mem_descendantsAtScale hk hR
   obtain ⟨hgR, huR⟩ := localCoarseGraining_descendant_source_data hk hR hg hu
   have hone := ENNReal_ofReal_norm_cubeAverageVec_source_fluxDefect_le_localCoarseGrainingOneCube
     (R := R) (a := a.restrictToSubcube hRQ)
     (u := restrictH1ToSubcube u hRQ) (g := g) sigma0 hsigma0 s s2 p hp hss2 hgR huR
-  have hOne := localCoarseGraining_descendant_response_re_root Q a hk hR s.1
+  have hOne := localCoarseGraining_descendant_response_re_root Q a hk hR s.val
     (.finite 1) (scalarMatrix (d := d) sigma0)
-  have hTwo := localCoarseGraining_descendant_response_re_root Q a hk hR (s.1 / 2)
+  have hTwo := localCoarseGraining_descendant_response_re_root Q a hk hR (s.val / 2)
     (.finite 2) (scalarMatrix (d := d) sigma0)
   rw [hOne, hTwo] at hone
   simpa only [localCoarseGraining_descendant_fluxDefect_eq hRQ] using hone
@@ -375,27 +375,27 @@ unit part of the finite-`q = 2` envelope without creating another fractional
 gap. -/
 private theorem one_le_response_scaleFactor
     {s : FractionalOrder} (j : ℕ) :
-    (1 : ℝ≥0∞) ≤ ENNReal.ofReal (Real.rpow 3 (s.1 * (j : ℝ))) := by
+    (1 : ℝ≥0∞) ≤ ENNReal.ofReal (Real.rpow 3 (s.val * (j : ℝ))) := by
   rw [← ENNReal.ofReal_one]
   apply ENNReal.ofReal_le_ofReal
-  exact Real.one_le_rpow (by norm_num) (mul_nonneg s.2.1.le (by positivity))
+  exact Real.one_le_rpow (by norm_num) (mul_nonneg s.property.1.le (by positivity))
 
 /-- Squaring the half-order response localization factor produces exactly
 the full `s₁` physical-depth factor. -/
 private theorem response_half_scaleFactor_sq_eq_full
     (s1 : FractionalOrder) (j : ℕ) :
-    (ENNReal.ofReal (Real.rpow 3 ((s1.1 / 2) * (j : ℝ)))) ^ 2 =
-      ENNReal.ofReal (Real.rpow 3 (s1.1 * (j : ℝ))) := by
-  have hhalf : 0 ≤ Real.rpow 3 ((s1.1 / 2) * (j : ℝ)) :=
+    (ENNReal.ofReal (Real.rpow 3 ((s1.val / 2) * (j : ℝ)))) ^ 2 =
+      ENNReal.ofReal (Real.rpow 3 (s1.val * (j : ℝ))) := by
+  have hhalf : 0 ≤ Real.rpow 3 ((s1.val / 2) * (j : ℝ)) :=
     Real.rpow_nonneg (by norm_num) _
   rw [pow_two, ← ENNReal.ofReal_mul hhalf]
   congr 1
   calc
-    Real.rpow 3 ((s1.1 / 2) * (j : ℝ)) *
-        Real.rpow 3 ((s1.1 / 2) * (j : ℝ)) =
-        Real.rpow 3 (((s1.1 / 2) * (j : ℝ)) + ((s1.1 / 2) * (j : ℝ))) :=
+    Real.rpow 3 ((s1.val / 2) * (j : ℝ)) *
+        Real.rpow 3 ((s1.val / 2) * (j : ℝ)) =
+        Real.rpow 3 (((s1.val / 2) * (j : ℝ)) + ((s1.val / 2) * (j : ℝ))) :=
       (Real.rpow_add (by norm_num) _ _).symm
-    _ = Real.rpow 3 (s1.1 * (j : ℝ)) := by
+    _ = Real.rpow 3 (s1.val * (j : ℝ)) := by
       congr 1
       ring
 
@@ -403,16 +403,16 @@ private theorem response_half_scaleFactor_sq_eq_full
 same full `s₁` scale factor as the `q = 1` response term. -/
 private theorem one_add_sq_mul_response_half_scale_le_full_scale_mul_one_add_sq
     {H : ℝ≥0∞} (s1 : FractionalOrder) (j : ℕ) :
-    1 + (ENNReal.ofReal (Real.rpow 3 ((s1.1 / 2) * (j : ℝ))) * H) ^ 2 ≤
-      ENNReal.ofReal (Real.rpow 3 (s1.1 * (j : ℝ))) * (1 + H ^ 2) := by
-  let T : ℝ≥0∞ := ENNReal.ofReal (Real.rpow 3 ((s1.1 / 2) * (j : ℝ)))
+    1 + (ENNReal.ofReal (Real.rpow 3 ((s1.val / 2) * (j : ℝ))) * H) ^ 2 ≤
+      ENNReal.ofReal (Real.rpow 3 (s1.val * (j : ℝ))) * (1 + H ^ 2) := by
+  let T : ℝ≥0∞ := ENNReal.ofReal (Real.rpow 3 ((s1.val / 2) * (j : ℝ)))
   have hT : (1 : ℝ≥0∞) ≤ T := by
     dsimp [T]
     rw [← ENNReal.ofReal_one]
     apply ENNReal.ofReal_le_ofReal
     exact Real.one_le_rpow (by norm_num)
-      (mul_nonneg (div_nonneg s1.2.1.le (by norm_num)) (by positivity))
-  have hT2 : T ^ 2 = ENNReal.ofReal (Real.rpow 3 (s1.1 * (j : ℝ))) := by
+      (mul_nonneg (div_nonneg s1.property.1.le (by norm_num)) (by positivity))
+  have hT2 : T ^ 2 = ENNReal.ofReal (Real.rpow 3 (s1.val * (j : ℝ))) := by
     simpa only [T, fractionalOrderHalf_value] using
       response_half_scaleFactor_sq_eq_full s1 j
   have hT2one : (1 : ℝ≥0∞) ≤ T ^ 2 := by
@@ -429,7 +429,7 @@ private theorem one_add_sq_mul_response_half_scale_le_full_scale_mul_one_add_sq
         1 + T ^ 2 * H ^ 2 ≤ T ^ 2 + T ^ 2 * H ^ 2 := by
           exact add_le_add hT2one le_rfl
         _ = T ^ 2 * (1 + H ^ 2) := by ring
-    _ = ENNReal.ofReal (Real.rpow 3 (s1.1 * (j : ℝ))) * (1 + H ^ 2) := by
+    _ = ENNReal.ofReal (Real.rpow 3 (s1.val * (j : ℝ))) * (1 + H ^ 2) := by
       rw [hT2]
 
 /-- At depth `j` below the prescribed physical scale, the one-cube estimate
@@ -439,7 +439,7 @@ private theorem localCoarseGraining_descendant_oneCube_parent_bound
     {d : ℕ} [NeZero d] (Q : TriadicCube d) (n : ℤ) (hn : n ≤ Q.scale)
     (a : Book.Ch02.CoeffOn (Book.Ch02.cubeDomain Q))
     (sigma0 : ℝ) (hsigma0 : 0 < sigma0)
-    (s1 s s2 : FractionalOrder) (hs1s : s1.1 < s.1) (hss2 : s.1 < s2.1)
+    (s1 s s2 : FractionalOrder) (hs1s : s1.val < s.val) (hss2 : s.val < s2.val)
     (p : FiniteLpExponent) (hp : (2 : ℝ≥0∞) ≤ p.exponent)
     (g : Vec d → Vec d) (hg : MemCubeEuclideanFullWsp Q s2 p g)
     (u : H1Function (openCubeSet Q)) (hu : IsForcedEquation Q a u g)
@@ -448,8 +448,8 @@ private theorem localCoarseGraining_descendant_oneCube_parent_bound
       (fun x => matVecMul (a.toCoeffField x - scalarMatrix (d := d) sigma0)
         (u.grad x))‖ ≤
       ENNReal.ofReal (localCoarseGrainingOneCubeConstant d) *
-        (ENNReal.ofReal (Real.rpow 3 (s1.1 * (j : ℝ))) *
-          (ENNReal.ofReal (s.1⁻¹) * ENNReal.ofReal (Real.sqrt sigma0) *
+        (ENNReal.ofReal (Real.rpow 3 (s1.val * (j : ℝ))) *
+          (ENNReal.ofReal (s.val⁻¹) * ENNReal.ofReal (Real.sqrt sigma0) *
             Book.Ch02.parentTruncatedHomogenizationErrorInfinityOneScalar
               Q n hn a sigma0 hsigma0 s1 *
             localSymmetricEnergyENorm R
@@ -457,13 +457,13 @@ private theorem localCoarseGraining_descendant_oneCube_parent_bound
                 (openCubeSet_subset_of_mem_descendantsAtScale (by omega) hR))
               (restrictH1ToSubcube u
                 (openCubeSet_subset_of_mem_descendantsAtScale (by omega) hR)) +
-          ENNReal.ofReal (Real.rpow s.1 (-(9 / 2 : ℝ))) *
+          ENNReal.ofReal (Real.rpow s.val (-(9 / 2 : ℝ))) *
             (1 +
               (Book.Ch02.parentTruncatedHomogenizationErrorInfinityTwoScalar
                 Q n hn a sigma0 hsigma0 (fractionalOrderHalf s1)) ^ 2) *
-            ENNReal.ofReal (cubeBesovPositiveVectorSeminormTwo R s.1 g))) := by
-  let S : ℝ≥0∞ := ENNReal.ofReal (Real.rpow 3 (s1.1 * (j : ℝ)))
-  let T : ℝ≥0∞ := ENNReal.ofReal (Real.rpow 3 ((s1.1 / 2) * (j : ℝ)))
+            ENNReal.ofReal (cubeBesovPositiveVectorSeminormTwo R s.val g))) := by
+  let S : ℝ≥0∞ := ENNReal.ofReal (Real.rpow 3 (s1.val * (j : ℝ)))
+  let T : ℝ≥0∞ := ENNReal.ofReal (Real.rpow 3 ((s1.val / 2) * (j : ℝ)))
   let H1 : ℝ≥0∞ := Book.Ch02.parentTruncatedHomogenizationErrorInfinityOneScalar
     Q n hn a sigma0 hsigma0 s1
   let H2 : ℝ≥0∞ := Book.Ch02.parentTruncatedHomogenizationErrorInfinityTwoScalar
@@ -473,7 +473,7 @@ private theorem localCoarseGraining_descendant_oneCube_parent_bound
       (openCubeSet_subset_of_mem_descendantsAtScale (by omega) hR))
     (restrictH1ToSubcube u
       (openCubeSet_subset_of_mem_descendantsAtScale (by omega) hR))
-  let B : ℝ≥0∞ := ENNReal.ofReal (cubeBesovPositiveVectorSeminormTwo R s.1 g)
+  let B : ℝ≥0∞ := ENNReal.ofReal (cubeBesovPositiveVectorSeminormTwo R s.val g)
   have hone := localCoarseGraining_descendant_oneCube Q (n - (j : ℤ)) (by omega)
     a sigma0 hsigma0 s s2 p hp hss2 g hg u hu hR
   have h1 := localCoarseGraining_descendant_response_one_of_lt Q n (n - (j : ℤ)) hn
@@ -482,34 +482,34 @@ private theorem localCoarseGraining_descendant_oneCube_parent_bound
     (by omega) a sigma0 hsigma0 hR s1 s hs1s
   rw [localCoarseGraining_toNat_parent_depth n j] at h1 h2
   change _ ≤ ENNReal.ofReal (localCoarseGrainingOneCubeConstant d) *
-    (S * (ENNReal.ofReal (s.1⁻¹) * ENNReal.ofReal (Real.sqrt sigma0) * H1 * E +
-      ENNReal.ofReal (Real.rpow s.1 (-(9 / 2 : ℝ))) * (1 + H2 ^ 2) * B))
+    (S * (ENNReal.ofReal (s.val⁻¹) * ENNReal.ofReal (Real.sqrt sigma0) * H1 * E +
+      ENNReal.ofReal (Real.rpow s.val (-(9 / 2 : ℝ))) * (1 + H2 ^ 2) * B))
   apply hone.trans
   apply mul_le_mul_right
   conv_rhs => rw [mul_add]
   apply add_le_add
   · calc
-      ENNReal.ofReal (s.1⁻¹) * ENNReal.ofReal (Real.sqrt sigma0) *
-          ENNReal.ofReal (Book.Ch02.HomogenizationErrorOnCube R s.1 .infinity
+      ENNReal.ofReal (s.val⁻¹) * ENNReal.ofReal (Real.sqrt sigma0) *
+          ENNReal.ofReal (Book.Ch02.HomogenizationErrorOnCube R s.val .infinity
             (.finite 1) (rootPointwiseCoeffFamily Q a)
             (scalarMatrix (d := d) sigma0)) * E ≤
-          ENNReal.ofReal (s.1⁻¹) * ENNReal.ofReal (Real.sqrt sigma0) * (S * H1) * E := by
+          ENNReal.ofReal (s.val⁻¹) * ENNReal.ofReal (Real.sqrt sigma0) * (S * H1) * E := by
             gcongr
-      _ = S * (ENNReal.ofReal (s.1⁻¹) * ENNReal.ofReal (Real.sqrt sigma0) * H1 * E) := by
+      _ = S * (ENNReal.ofReal (s.val⁻¹) * ENNReal.ofReal (Real.sqrt sigma0) * H1 * E) := by
         ring
   · have h2sq := ENNReal.rpow_le_rpow h2 (by norm_num : (0 : ℝ) ≤ 2)
     have h2sq' : ENNReal.ofReal
-        (Book.Ch02.HomogenizationErrorOnCube R (s.1 / 2) .infinity
+        (Book.Ch02.HomogenizationErrorOnCube R (s.val / 2) .infinity
           (.finite 2) (rootPointwiseCoeffFamily Q a)
           (scalarMatrix (d := d) sigma0)) ^ (2 : ℝ) ≤ (T * H2) ^ (2 : ℝ) := by
       simpa only [T, H2, fractionalOrderHalf_value] using h2sq
     have henv : 1 +
-        ENNReal.ofReal (Book.Ch02.HomogenizationErrorOnCube R (s.1 / 2) .infinity
+        ENNReal.ofReal (Book.Ch02.HomogenizationErrorOnCube R (s.val / 2) .infinity
           (.finite 2) (rootPointwiseCoeffFamily Q a)
           (scalarMatrix (d := d) sigma0)) ^ 2 ≤ S * (1 + H2 ^ 2) := by
       calc
         1 + ENNReal.ofReal
-            (Book.Ch02.HomogenizationErrorOnCube R (s.1 / 2) .infinity
+            (Book.Ch02.HomogenizationErrorOnCube R (s.val / 2) .infinity
               (.finite 2) (rootPointwiseCoeffFamily Q a)
               (scalarMatrix (d := d) sigma0)) ^ 2 ≤
             1 + (T * H2) ^ 2 := by
@@ -519,39 +519,39 @@ private theorem localCoarseGraining_descendant_oneCube_parent_bound
           simpa only [S, T] using
             one_add_sq_mul_response_half_scale_le_full_scale_mul_one_add_sq s1 j (H := H2)
     calc
-      ENNReal.ofReal (Real.rpow s.1 (-(9 / 2 : ℝ))) *
+      ENNReal.ofReal (Real.rpow s.val (-(9 / 2 : ℝ))) *
           (1 + ENNReal.ofReal
-            (Book.Ch02.HomogenizationErrorOnCube R (s.1 / 2) .infinity
+            (Book.Ch02.HomogenizationErrorOnCube R (s.val / 2) .infinity
               (.finite 2) (rootPointwiseCoeffFamily Q a)
               (scalarMatrix (d := d) sigma0)) ^ 2) * B ≤
-          ENNReal.ofReal (Real.rpow s.1 (-(9 / 2 : ℝ))) *
+          ENNReal.ofReal (Real.rpow s.val (-(9 / 2 : ℝ))) *
             (S * (1 + H2 ^ 2)) * B := by gcongr
-      _ = S * (ENNReal.ofReal (Real.rpow s.1 (-(9 / 2 : ℝ))) *
+      _ = S * (ENNReal.ofReal (Real.rpow s.val (-(9 / 2 : ℝ))) *
           (1 + H2 ^ 2) * B) := by ring
 
 /-- Combining the negative-Besov weight with the one-cube response
 localization factor gives precisely the `(s-s₁)` geometric discount. -/
 private theorem localCoarseGraining_negative_weight_mul_response_scale_rpow
     (s1 s : FractionalOrder) (r : ℝ) (hr : 0 ≤ r) (j : ℕ) :
-    ENNReal.ofReal (Real.rpow 3 (-(s.1 * r * (j : ℝ)))) *
-      (ENNReal.ofReal (Real.rpow 3 (s1.1 * (j : ℝ)))) ^ r =
+    ENNReal.ofReal (Real.rpow 3 (-(s.val * r * (j : ℝ)))) *
+      (ENNReal.ofReal (Real.rpow 3 (s1.val * (j : ℝ)))) ^ r =
       ENNReal.ofReal (Real.rpow 3
-        (-((s.1 - s1.1) * r * (j : ℝ)))) := by
-  have hleft : 0 ≤ Real.rpow 3 (-(s.1 * r * (j : ℝ))) :=
+        (-((s.val - s1.val) * r * (j : ℝ)))) := by
+  have hleft : 0 ≤ Real.rpow 3 (-(s.val * r * (j : ℝ))) :=
     Real.rpow_nonneg (by norm_num) _
-  have hresponse : 0 ≤ Real.rpow 3 (s1.1 * (j : ℝ)) :=
+  have hresponse : 0 ≤ Real.rpow 3 (s1.val * (j : ℝ)) :=
     Real.rpow_nonneg (by norm_num) _
   rw [ENNReal.ofReal_rpow_of_nonneg hresponse hr]
   rw [← ENNReal.ofReal_mul hleft]
   congr 1
-  have hpow : Real.rpow (Real.rpow 3 (s1.1 * (j : ℝ))) r =
-      Real.rpow 3 ((s1.1 * (j : ℝ)) * r) :=
+  have hpow : Real.rpow (Real.rpow 3 (s1.val * (j : ℝ))) r =
+      Real.rpow 3 ((s1.val * (j : ℝ)) * r) :=
     (Real.rpow_mul (by norm_num : (0 : ℝ) ≤ 3) _ _).symm
-  rw [show Real.rpow 3 (s1.1 * (j : ℝ)) ^ r =
-      Real.rpow 3 ((s1.1 * (j : ℝ)) * r) by exact hpow]
-  have hmul : Real.rpow 3 (-(s.1 * r * (j : ℝ))) *
-      Real.rpow 3 ((s1.1 * (j : ℝ)) * r) =
-      Real.rpow 3 (-(s.1 * r * (j : ℝ)) + ((s1.1 * (j : ℝ)) * r)) :=
+  rw [show Real.rpow 3 (s1.val * (j : ℝ)) ^ r =
+      Real.rpow 3 ((s1.val * (j : ℝ)) * r) by exact hpow]
+  have hmul : Real.rpow 3 (-(s.val * r * (j : ℝ))) *
+      Real.rpow 3 ((s1.val * (j : ℝ)) * r) =
+      Real.rpow 3 (-(s.val * r * (j : ℝ)) + ((s1.val * (j : ℝ)) * r)) :=
     (Real.rpow_add (by norm_num) _ _).symm
   rw [hmul]
   congr 1
@@ -575,12 +575,12 @@ private theorem localCoarseGraining_weighted_component_factorization
     (s1 s : FractionalOrder) (r : ℝ) (hr : 0 ≤ r)
     (P : ℝ≥0∞) (F : ℕ → TriadicCube d → ℝ≥0∞) :
     (∑' j : ℕ,
-      ENNReal.ofReal (Real.rpow 3 (-(s.1 * r * (j : ℝ)))) *
+      ENNReal.ofReal (Real.rpow 3 (-(s.val * r * (j : ℝ)))) *
         descendantsAtScaleENNAverage Q (n - (j : ℤ)) (fun R =>
-          (ENNReal.ofReal (Real.rpow 3 (s1.1 * (j : ℝ))) * P * F j R) ^ r)) =
+          (ENNReal.ofReal (Real.rpow 3 (s1.val * (j : ℝ))) * P * F j R) ^ r)) =
       P ^ r * ∑' j : ℕ,
         ENNReal.ofReal (Real.rpow 3
-          (-((s.1 - s1.1) * r * (j : ℝ)))) *
+          (-((s.val - s1.val) * r * (j : ℝ)))) *
           descendantsAtScaleENNAverage Q (n - (j : ℤ)) (fun R => (F j R) ^ r) := by
   rw [← ENNReal.tsum_mul_left]
   apply tsum_congr
@@ -588,14 +588,14 @@ private theorem localCoarseGraining_weighted_component_factorization
   simp_rw [ENNReal.mul_rpow_of_nonneg _ _ hr]
   rw [localCoarseGraining_descendantsAtScale_average_mul_left]
   calc
-    ENNReal.ofReal (Real.rpow 3 (-(s.1 * r * (j : ℝ)))) *
-        (ENNReal.ofReal (Real.rpow 3 (s1.1 * (j : ℝ))) ^ r * P ^ r *
+    ENNReal.ofReal (Real.rpow 3 (-(s.val * r * (j : ℝ)))) *
+        (ENNReal.ofReal (Real.rpow 3 (s1.val * (j : ℝ))) ^ r * P ^ r *
           descendantsAtScaleENNAverage Q (n - (j : ℤ)) (fun R => F j R ^ r)) =
-        P ^ r * (ENNReal.ofReal (Real.rpow 3 (-(s.1 * r * (j : ℝ)))) *
-          ENNReal.ofReal (Real.rpow 3 (s1.1 * (j : ℝ))) ^ r) *
+        P ^ r * (ENNReal.ofReal (Real.rpow 3 (-(s.val * r * (j : ℝ)))) *
+          ENNReal.ofReal (Real.rpow 3 (s1.val * (j : ℝ))) ^ r) *
           descendantsAtScaleENNAverage Q (n - (j : ℤ)) (fun R => F j R ^ r) := by ring
     _ = P ^ r * (ENNReal.ofReal (Real.rpow 3
-          (-((s.1 - s1.1) * r * (j : ℝ)))) *
+          (-((s.val - s1.val) * r * (j : ℝ)))) *
           descendantsAtScaleENNAverage Q (n - (j : ℤ)) (fun R => F j R ^ r)) := by
       rw [localCoarseGraining_negative_weight_mul_response_scale_rpow s1 s r hr j]
       ring
@@ -608,16 +608,16 @@ private theorem localCoarseGraining_forcing_series_eq_localForcing
     (P : ℝ≥0∞) (g : Vec d → Vec d) :
     (∑' j : ℕ,
       ENNReal.ofReal (Real.rpow 3
-        (-(s.1 * p.exponent.toReal * (j : ℝ)))) *
+        (-(s.val * p.exponent.toReal * (j : ℝ)))) *
         descendantsAtScaleENNAverage Q (n - (j : ℤ)) (fun R =>
-          (ENNReal.ofReal (Real.rpow 3 (s1.1 * (j : ℝ))) * P *
-            ENNReal.ofReal (cubeBesovPositiveVectorSeminormTwo R s.1 g)) ^
+          (ENNReal.ofReal (Real.rpow 3 (s1.val * (j : ℝ))) * P *
+            ENNReal.ofReal (cubeBesovPositiveVectorSeminormTwo R s.val g)) ^
               p.exponent.toReal)) =
       P ^ p.exponent.toReal *
         (localCoarseGrainingForcingLp Q n s1 s p g) ^ p.exponent.toReal := by
   rw [localCoarseGraining_weighted_component_factorization Q n s1 s
     p.exponent.toReal (ENNReal.toReal_nonneg) P
-    (fun _ R => ENNReal.ofReal (cubeBesovPositiveVectorSeminormTwo R s.1 g))]
+    (fun _ R => ENNReal.ofReal (cubeBesovPositiveVectorSeminormTwo R s.val g))]
   rw [localCoarseGrainingForcingLp_rpow_eq_powerEnergy]
   unfold localCoarseGrainingForcingPowerEnergy
   apply congrArg (fun X : ℝ≥0∞ => P ^ p.exponent.toReal * X)
@@ -637,15 +637,15 @@ private theorem localCoarseGraining_energy_series_eq_weightedEnergy
     (P : ℝ≥0∞) :
     (∑' j : ℕ,
       ENNReal.ofReal (Real.rpow 3
-        (-(s.1 * p.exponent.toReal * (j : ℝ)))) *
+        (-(s.val * p.exponent.toReal * (j : ℝ)))) *
       ((descendantsAtScale Q (n - (j : ℤ))).card : ℝ≥0∞)⁻¹ *
         (descendantsAtScale Q (n - (j : ℤ))).attach.sum (fun R =>
-          (ENNReal.ofReal (Real.rpow 3 (s1.1 * (j : ℝ))) * P *
-            localSymmetricEnergyENorm R.1
+          (ENNReal.ofReal (Real.rpow 3 (s1.val * (j : ℝ))) * P *
+            localSymmetricEnergyENorm R.val
               (a.restrictToSubcube
-                (openCubeSet_subset_of_mem_descendantsAtScale (by omega) R.2))
+                (openCubeSet_subset_of_mem_descendantsAtScale (by omega) R.property))
               (restrictH1ToSubcube u
-                (openCubeSet_subset_of_mem_descendantsAtScale (by omega) R.2))) ^
+                (openCubeSet_subset_of_mem_descendantsAtScale (by omega) R.property))) ^
               p.exponent.toReal)) =
       P ^ p.exponent.toReal *
         (weightedLocalSymmetricEnergyLp Q n hn a u s1 s p) ^ p.exponent.toReal := by
@@ -654,76 +654,77 @@ private theorem localCoarseGraining_energy_series_eq_weightedEnergy
   apply tsum_congr
   intro j
   let D : Finset (TriadicCube d) := descendantsAtScale Q (n - (j : ℤ))
-  let S : ℝ≥0∞ := ENNReal.ofReal (Real.rpow 3 (s1.1 * (j : ℝ)))
+  let S : ℝ≥0∞ := ENNReal.ofReal (Real.rpow 3 (s1.val * (j : ℝ)))
   let r : ℝ := p.exponent.toReal
   have hr : 0 ≤ r := ENNReal.toReal_nonneg
   have hsum : D.attach.sum (fun R =>
-      (S * P * localSymmetricEnergyENorm R.1
+      (S * P * localSymmetricEnergyENorm R.val
         (a.restrictToSubcube
-          (openCubeSet_subset_of_mem_descendantsAtScale (by omega) R.2))
+          (openCubeSet_subset_of_mem_descendantsAtScale (by omega) R.property))
         (restrictH1ToSubcube u
-          (openCubeSet_subset_of_mem_descendantsAtScale (by omega) R.2))) ^ r) =
+          (openCubeSet_subset_of_mem_descendantsAtScale (by omega) R.property))) ^ r) =
       S ^ r * P ^ r * D.attach.sum (fun R =>
-        (localSymmetricEnergyENorm R.1
+        (localSymmetricEnergyENorm R.val
           (a.restrictToSubcube
-            (openCubeSet_subset_of_mem_descendantsAtScale (by omega) R.2))
+            (openCubeSet_subset_of_mem_descendantsAtScale (by omega) R.property))
           (restrictH1ToSubcube u
-            (openCubeSet_subset_of_mem_descendantsAtScale (by omega) R.2))) ^ r) := by
+            (openCubeSet_subset_of_mem_descendantsAtScale (by omega) R.property))) ^ r) := by
     calc
       D.attach.sum (fun R =>
-          (S * P * localSymmetricEnergyENorm R.1
+          (S * P * localSymmetricEnergyENorm R.val
             (a.restrictToSubcube
-              (openCubeSet_subset_of_mem_descendantsAtScale (by omega) R.2))
+              (openCubeSet_subset_of_mem_descendantsAtScale (by omega) R.property))
             (restrictH1ToSubcube u
-              (openCubeSet_subset_of_mem_descendantsAtScale (by omega) R.2))) ^ r) =
+              (openCubeSet_subset_of_mem_descendantsAtScale (by omega) R.property))) ^ r) =
           D.attach.sum (fun R => S ^ r * P ^ r *
-            (localSymmetricEnergyENorm R.1
+            (localSymmetricEnergyENorm R.val
               (a.restrictToSubcube
-                (openCubeSet_subset_of_mem_descendantsAtScale (by omega) R.2))
+                (openCubeSet_subset_of_mem_descendantsAtScale (by omega) R.property))
               (restrictH1ToSubcube u
-                (openCubeSet_subset_of_mem_descendantsAtScale (by omega) R.2))) ^ r) := by
+                (openCubeSet_subset_of_mem_descendantsAtScale (by omega) R.property))) ^ r) := by
             apply Finset.sum_congr rfl
             intro R _
             rw [ENNReal.mul_rpow_of_nonneg _ _ hr,
               ENNReal.mul_rpow_of_nonneg _ _ hr]
       _ = S ^ r * P ^ r * D.attach.sum (fun R =>
-          (localSymmetricEnergyENorm R.1
+          (localSymmetricEnergyENorm R.val
             (a.restrictToSubcube
-              (openCubeSet_subset_of_mem_descendantsAtScale (by omega) R.2))
+              (openCubeSet_subset_of_mem_descendantsAtScale (by omega) R.property))
             (restrictH1ToSubcube u
-              (openCubeSet_subset_of_mem_descendantsAtScale (by omega) R.2))) ^ r) := by
+              (openCubeSet_subset_of_mem_descendantsAtScale (by omega) R.property))) ^ r) := by
             rw [Finset.mul_sum]
-  change ENNReal.ofReal (Real.rpow 3 (-(s.1 * r * (j : ℝ)))) *
+  change ENNReal.ofReal (Real.rpow 3 (-(s.val * r * (j : ℝ)))) *
       (D.card : ℝ≥0∞)⁻¹ * _ =
     P ^ r *
       (ENNReal.ofReal (Real.rpow 3
-        (-((s.1 - s1.1) * r * (j : ℝ)))) *
+        (-((s.val - s1.val) * r * (j : ℝ)))) *
         (D.card : ℝ≥0∞)⁻¹ * _)
   rw [hsum]
   calc
-    ENNReal.ofReal (Real.rpow 3 (-(s.1 * r * (j : ℝ)))) *
+    ENNReal.ofReal (Real.rpow 3 (-(s.val * r * (j : ℝ)))) *
         (D.card : ℝ≥0∞)⁻¹ *
           (S ^ r * P ^ r * D.attach.sum (fun R =>
-            (localSymmetricEnergyENorm R.1
+            (localSymmetricEnergyENorm R.val
               (a.restrictToSubcube
-                (openCubeSet_subset_of_mem_descendantsAtScale (by omega) R.2))
+                (openCubeSet_subset_of_mem_descendantsAtScale (by omega) R.property))
               (restrictH1ToSubcube u
-                (openCubeSet_subset_of_mem_descendantsAtScale (by omega) R.2))) ^ r)) =
-        P ^ r * (ENNReal.ofReal (Real.rpow 3 (-(s.1 * r * (j : ℝ)))) * S ^ r) *
+                (openCubeSet_subset_of_mem_descendantsAtScale (by omega) R.property))) ^ r)) =
+        P ^ r * (ENNReal.ofReal (Real.rpow 3 (-(s.val * r * (j : ℝ)))) * S ^ r) *
           (D.card : ℝ≥0∞)⁻¹ * D.attach.sum (fun R =>
-            (localSymmetricEnergyENorm R.1
+            (localSymmetricEnergyENorm R.val
               (a.restrictToSubcube
-                (openCubeSet_subset_of_mem_descendantsAtScale (by omega) R.2))
+                (openCubeSet_subset_of_mem_descendantsAtScale (by omega) R.property))
               (restrictH1ToSubcube u
-                (openCubeSet_subset_of_mem_descendantsAtScale (by omega) R.2))) ^ r) := by ring
+                (openCubeSet_subset_of_mem_descendantsAtScale (by omega) R.property))) ^ r) := by
+                    ring
     _ = P ^ r * ENNReal.ofReal (Real.rpow 3
-          (-((s.1 - s1.1) * r * (j : ℝ)))) *
+          (-((s.val - s1.val) * r * (j : ℝ)))) *
           (D.card : ℝ≥0∞)⁻¹ * D.attach.sum (fun R =>
-            (localSymmetricEnergyENorm R.1
+            (localSymmetricEnergyENorm R.val
               (a.restrictToSubcube
-                (openCubeSet_subset_of_mem_descendantsAtScale (by omega) R.2))
+                (openCubeSet_subset_of_mem_descendantsAtScale (by omega) R.property))
               (restrictH1ToSubcube u
-                (openCubeSet_subset_of_mem_descendantsAtScale (by omega) R.2))) ^ r) := by
+                (openCubeSet_subset_of_mem_descendantsAtScale (by omega) R.property))) ^ r) := by
       rw [localCoarseGraining_negative_weight_mul_response_scale_rpow s1 s r hr j]
     _ = _ := by ring
 
@@ -809,7 +810,7 @@ private theorem localCoarseGraining_outer_power_bound
     {d : ℕ} [NeZero d] (Q : TriadicCube d) (n : ℤ) (hn : n ≤ Q.scale)
     (a : Book.Ch02.CoeffOn (Book.Ch02.cubeDomain Q))
     (sigma0 : ℝ) (hsigma0 : 0 < sigma0)
-    (s1 s s2 : FractionalOrder) (hs1s : s1.1 < s.1) (hss2 : s.1 < s2.1)
+    (s1 s s2 : FractionalOrder) (hs1s : s1.val < s.val) (hss2 : s.val < s2.val)
     (p : FiniteLpExponent) (hp : (2 : ℝ≥0∞) ≤ p.exponent)
     (g : Vec d → Vec d) (hg : MemCubeEuclideanFullWsp Q s2 p g)
     (u : H1Function (openCubeSet Q)) (hu : IsForcedEquation Q a u g) :
@@ -817,12 +818,12 @@ private theorem localCoarseGraining_outer_power_bound
         p.exponent.toReal ≤
       (ENNReal.ofReal (localCoarseGrainingOneCubeConstant d)) ^ p.exponent.toReal *
         (2 : ℝ≥0∞) ^ (p.exponent.toReal - 1) *
-          ((ENNReal.ofReal (s.1⁻¹) * ENNReal.ofReal (Real.sqrt sigma0) *
+          ((ENNReal.ofReal (s.val⁻¹) * ENNReal.ofReal (Real.sqrt sigma0) *
               Book.Ch02.parentTruncatedHomogenizationErrorInfinityOneScalar
                 Q n hn a sigma0 hsigma0 s1) ^ p.exponent.toReal *
               (weightedLocalSymmetricEnergyLp Q n hn a u s1 s p) ^
                 p.exponent.toReal +
-            (ENNReal.ofReal (Real.rpow s.1 (-(9 / 2 : ℝ))) *
+            (ENNReal.ofReal (Real.rpow s.val (-(9 / 2 : ℝ))) *
               (1 + (Book.Ch02.parentTruncatedHomogenizationErrorInfinityTwoScalar
                 Q n hn a sigma0 hsigma0 (fractionalOrderHalf s1)) ^ 2)) ^
                 p.exponent.toReal *
@@ -831,14 +832,14 @@ private theorem localCoarseGraining_outer_power_bound
   classical
   let r : ℝ := p.exponent.toReal
   let K : ℝ≥0∞ := ENNReal.ofReal (localCoarseGrainingOneCubeConstant d)
-  let A : ℝ≥0∞ := ENNReal.ofReal (s.1⁻¹) * ENNReal.ofReal (Real.sqrt sigma0) *
+  let A : ℝ≥0∞ := ENNReal.ofReal (s.val⁻¹) * ENNReal.ofReal (Real.sqrt sigma0) *
     Book.Ch02.parentTruncatedHomogenizationErrorInfinityOneScalar Q n hn a sigma0 hsigma0 s1
-  let B : ℝ≥0∞ := ENNReal.ofReal (Real.rpow s.1 (-(9 / 2 : ℝ))) *
+  let B : ℝ≥0∞ := ENNReal.ofReal (Real.rpow s.val (-(9 / 2 : ℝ))) *
     (1 + (Book.Ch02.parentTruncatedHomogenizationErrorInfinityTwoScalar
       Q n hn a sigma0 hsigma0 (fractionalOrderHalf s1)) ^ 2)
   let E : ℕ → TriadicCube d → ℝ≥0∞ := fun j R =>
     if hR : R ∈ descendantsAtScale Q (n - (j : ℤ)) then
-      ENNReal.ofReal (Real.rpow 3 (s1.1 * (j : ℝ))) * A *
+      ENNReal.ofReal (Real.rpow 3 (s1.val * (j : ℝ))) * A *
         localSymmetricEnergyENorm R
           (a.restrictToSubcube
             (openCubeSet_subset_of_mem_descendantsAtScale (by omega) hR))
@@ -846,8 +847,8 @@ private theorem localCoarseGraining_outer_power_bound
             (openCubeSet_subset_of_mem_descendantsAtScale (by omega) hR))
     else 0
   let F : ℕ → TriadicCube d → ℝ≥0∞ := fun j R =>
-    ENNReal.ofReal (Real.rpow 3 (s1.1 * (j : ℝ))) * B *
-      ENNReal.ofReal (cubeBesovPositiveVectorSeminormTwo R s.1 g)
+    ENNReal.ofReal (Real.rpow 3 (s1.val * (j : ℝ))) * B *
+      ENNReal.ofReal (cubeBesovPositiveVectorSeminormTwo R s.val g)
   have hr : (1 : ℝ) ≤ r := by
     dsimp [r]
     exact le_trans (by norm_num) (ENNReal.toReal_mono p.lt_top.ne hp)
@@ -871,13 +872,13 @@ private theorem localCoarseGraining_outer_power_bound
       ENNReal.ofReal ‖cubeAverageVec R
           (fun x => matVecMul (a.toCoeffField x - scalarMatrix (d := d) sigma0)
             (u.grad x))‖ ≤ K *
-          (ENNReal.ofReal (Real.rpow 3 (s1.1 * (j : ℝ))) *
+          (ENNReal.ofReal (Real.rpow 3 (s1.val * (j : ℝ))) *
             (A * localSymmetricEnergyENorm R
               (a.restrictToSubcube
                 (openCubeSet_subset_of_mem_descendantsAtScale (by omega) hR))
               (restrictH1ToSubcube u
                 (openCubeSet_subset_of_mem_descendantsAtScale (by omega) hR)) +
-              B * ENNReal.ofReal (cubeBesovPositiveVectorSeminormTwo R s.1 g))) := by
+              B * ENNReal.ofReal (cubeBesovPositiveVectorSeminormTwo R s.val g))) := by
             simpa only [K, A, B] using hbound
       _ = K * (E j R + F j R) := by
         simp only [E, F, dite_eq_left hR]
@@ -885,13 +886,13 @@ private theorem localCoarseGraining_outer_power_bound
   rw [localFluxDefectNegativeBesovLpAverage_rpow_eq_tsum_descendantsAtScale]
   calc
     (∑' j : ℕ,
-      ENNReal.ofReal (Real.rpow 3 (-(s.1 * r * (j : ℝ)))) *
+      ENNReal.ofReal (Real.rpow 3 (-(s.val * r * (j : ℝ)))) *
         descendantsAtScaleENNAverage Q (n - (j : ℤ)) (fun R =>
           (ENNReal.ofReal ‖cubeAverageVec R
             (fun x => matVecMul (a.toCoeffField x - scalarMatrix (d := d) sigma0)
               (u.grad x))‖) ^ r)) ≤
         ∑' j : ℕ,
-          ENNReal.ofReal (Real.rpow 3 (-(s.1 * r * (j : ℝ)))) *
+          ENNReal.ofReal (Real.rpow 3 (-(s.val * r * (j : ℝ)))) *
             (K ^ r * (2 : ℝ≥0∞) ^ (r - 1) *
               (descendantsAtScaleENNAverage Q (n - (j : ℤ)) (fun R => (E j R) ^ r) +
                 descendantsAtScaleENNAverage Q (n - (j : ℤ)) (fun R => (F j R) ^ r))) := by
@@ -900,20 +901,20 @@ private theorem localCoarseGraining_outer_power_bound
           exact mul_le_mul_right (hlevel j) _
     _ = K ^ r * (2 : ℝ≥0∞) ^ (r - 1) *
           ((∑' j : ℕ,
-            ENNReal.ofReal (Real.rpow 3 (-(s.1 * r * (j : ℝ)))) *
+            ENNReal.ofReal (Real.rpow 3 (-(s.val * r * (j : ℝ)))) *
               descendantsAtScaleENNAverage Q (n - (j : ℤ)) (fun R => (E j R) ^ r)) +
             (∑' j : ℕ,
-              ENNReal.ofReal (Real.rpow 3 (-(s.1 * r * (j : ℝ)))) *
+              ENNReal.ofReal (Real.rpow 3 (-(s.val * r * (j : ℝ)))) *
                 descendantsAtScaleENNAverage Q (n - (j : ℤ)) (fun R => (F j R) ^ r))) := by
           have hdistrib : (fun j : ℕ =>
-              ENNReal.ofReal (Real.rpow 3 (-(s.1 * r * (j : ℝ)))) *
+              ENNReal.ofReal (Real.rpow 3 (-(s.val * r * (j : ℝ)))) *
                 (K ^ r * (2 : ℝ≥0∞) ^ (r - 1) *
                   (descendantsAtScaleENNAverage Q (n - (j : ℤ)) (fun R => (E j R) ^ r) +
                     descendantsAtScaleENNAverage Q (n - (j : ℤ)) (fun R => (F j R) ^ r)))) =
               (fun (j : ℕ) => K ^ r * (2 : ℝ≥0∞) ^ (r - 1) *
-                (ENNReal.ofReal (Real.rpow 3 (-(s.1 * r * (j : ℝ)))) *
+                (ENNReal.ofReal (Real.rpow 3 (-(s.val * r * (j : ℝ)))) *
                   descendantsAtScaleENNAverage Q (n - (j : ℤ)) (fun R => (E j R) ^ r) +
-                  ENNReal.ofReal (Real.rpow 3 (-(s.1 * r * (j : ℝ)))) *
+                  ENNReal.ofReal (Real.rpow 3 (-(s.val * r * (j : ℝ)))) *
                     descendantsAtScaleENNAverage Q (n - (j : ℤ)) (fun R => (F j R) ^ r))) := by
             funext j
             ring
@@ -924,34 +925,36 @@ private theorem localCoarseGraining_outer_power_bound
             B ^ r * (localCoarseGrainingForcingLp Q n s1 s p g) ^ r) := by
           congr 3
           · have hE : (∑' j : ℕ,
-                ENNReal.ofReal (Real.rpow 3 (-(s.1 * r * (j : ℝ)))) *
+                ENNReal.ofReal (Real.rpow 3 (-(s.val * r * (j : ℝ)))) *
                   descendantsAtScaleENNAverage Q (n - (j : ℤ)) (fun R => (E j R) ^ r)) =
                 (∑' j : ℕ,
-                  ENNReal.ofReal (Real.rpow 3 (-(s.1 * r * (j : ℝ)))) *
+                  ENNReal.ofReal (Real.rpow 3 (-(s.val * r * (j : ℝ)))) *
                     ((descendantsAtScale Q (n - (j : ℤ))).card : ℝ≥0∞)⁻¹ *
                       (descendantsAtScale Q (n - (j : ℤ))).attach.sum (fun R =>
-                        (ENNReal.ofReal (Real.rpow 3 (s1.1 * (j : ℝ))) * A *
-                          localSymmetricEnergyENorm R.1
+                        (ENNReal.ofReal (Real.rpow 3 (s1.val * (j : ℝ))) * A *
+                          localSymmetricEnergyENorm R.val
                             (a.restrictToSubcube
-                              (openCubeSet_subset_of_mem_descendantsAtScale (by omega) R.2))
+                              (openCubeSet_subset_of_mem_descendantsAtScale (by omega) R.property))
                             (restrictH1ToSubcube u
-                              (openCubeSet_subset_of_mem_descendantsAtScale (by omega) R.2))) ^
+                              (openCubeSet_subset_of_mem_descendantsAtScale (by omega) R.property)))
+                                  ^
                                 r)) := by
               apply tsum_congr
               intro j
               unfold descendantsAtScaleENNAverage
               have hsum : (∑ R ∈ descendantsAtScale Q (n - (j : ℤ)), (E j R) ^ r) =
                   (descendantsAtScale Q (n - (j : ℤ))).attach.sum (fun R =>
-                    (ENNReal.ofReal (Real.rpow 3 (s1.1 * (j : ℝ))) * A *
-                      localSymmetricEnergyENorm R.1
+                    (ENNReal.ofReal (Real.rpow 3 (s1.val * (j : ℝ))) * A *
+                      localSymmetricEnergyENorm R.val
                         (a.restrictToSubcube
-                          (openCubeSet_subset_of_mem_descendantsAtScale (by omega) R.2))
+                          (openCubeSet_subset_of_mem_descendantsAtScale (by omega) R.property))
                         (restrictH1ToSubcube u
-                          (openCubeSet_subset_of_mem_descendantsAtScale (by omega) R.2))) ^ r) := by
+                          (openCubeSet_subset_of_mem_descendantsAtScale (by omega) R.property))) ^
+                              r) := by
                 rw [← Finset.sum_attach]
                 apply Finset.sum_congr rfl
                 intro R hR
-                simp only [E, dite_eq_left R.2]
+                simp only [E, dite_eq_left R.property]
               rw [hsum]
               ring
             rw [hE]
@@ -967,25 +970,25 @@ private theorem localCoarseGraining_outer_root_bound
     {d : ℕ} [NeZero d] (Q : TriadicCube d) (n : ℤ) (hn : n ≤ Q.scale)
     (a : Book.Ch02.CoeffOn (Book.Ch02.cubeDomain Q))
     (sigma0 : ℝ) (hsigma0 : 0 < sigma0)
-    (s1 s s2 : FractionalOrder) (hs1s : s1.1 < s.1) (hss2 : s.1 < s2.1)
+    (s1 s s2 : FractionalOrder) (hs1s : s1.val < s.val) (hss2 : s.val < s2.val)
     (p : FiniteLpExponent) (hp : (2 : ℝ≥0∞) ≤ p.exponent)
     (g : Vec d → Vec d) (hg : MemCubeEuclideanFullWsp Q s2 p g)
     (u : H1Function (openCubeSet Q)) (hu : IsForcedEquation Q a u g) :
     localFluxDefectNegativeBesovLpAverage Q n hn a sigma0 u s p ≤
       2 * ENNReal.ofReal (localCoarseGrainingOneCubeConstant d) *
-        (ENNReal.ofReal (s.1⁻¹) * ENNReal.ofReal (Real.sqrt sigma0) *
+        (ENNReal.ofReal (s.val⁻¹) * ENNReal.ofReal (Real.sqrt sigma0) *
             Book.Ch02.parentTruncatedHomogenizationErrorInfinityOneScalar
               Q n hn a sigma0 hsigma0 s1 *
             weightedLocalSymmetricEnergyLp Q n hn a u s1 s p +
-          ENNReal.ofReal (Real.rpow s.1 (-(9 / 2 : ℝ))) *
+          ENNReal.ofReal (Real.rpow s.val (-(9 / 2 : ℝ))) *
             (1 + (Book.Ch02.parentTruncatedHomogenizationErrorInfinityTwoScalar
               Q n hn a sigma0 hsigma0 (fractionalOrderHalf s1)) ^ 2) *
             localCoarseGrainingForcingLp Q n s1 s p g) := by
   let r : ℝ := p.exponent.toReal
   let K : ℝ≥0∞ := ENNReal.ofReal (localCoarseGrainingOneCubeConstant d)
-  let A : ℝ≥0∞ := ENNReal.ofReal (s.1⁻¹) * ENNReal.ofReal (Real.sqrt sigma0) *
+  let A : ℝ≥0∞ := ENNReal.ofReal (s.val⁻¹) * ENNReal.ofReal (Real.sqrt sigma0) *
     Book.Ch02.parentTruncatedHomogenizationErrorInfinityOneScalar Q n hn a sigma0 hsigma0 s1
-  let B : ℝ≥0∞ := ENNReal.ofReal (Real.rpow s.1 (-(9 / 2 : ℝ))) *
+  let B : ℝ≥0∞ := ENNReal.ofReal (Real.rpow s.val (-(9 / 2 : ℝ))) *
     (1 + (Book.Ch02.parentTruncatedHomogenizationErrorInfinityTwoScalar
       Q n hn a sigma0 hsigma0 (fractionalOrderHalf s1)) ^ 2)
   let E : ℝ≥0∞ := weightedLocalSymmetricEnergyLp Q n hn a u s1 s p
@@ -1038,7 +1041,7 @@ theorem exists_localCoarseGrainingLp (d : ℕ) (hd : 2 ≤ d) :
     ∃ C : ℝ≥0∞, C < ∞ ∧
       ∀ (p : FiniteLpExponent), (2 : ℝ≥0∞) ≤ p.exponent →
       ∀ (m n : ℤ), ∀ (hnm : n < m),
-      ∀ (s1 s s2 : FractionalOrder), s1.1 < s.1 → s.1 < s2.1 →
+      ∀ (s1 s s2 : FractionalOrder), s1.val < s.val → s.val < s2.val →
       ∀ (a : Book.Ch02.CoeffOn
           (Book.Ch02.cubeDomain (originCube d m)))
         (sigma0 : ℝ), ∀ (hsigma0 : 0 < sigma0),
@@ -1065,7 +1068,7 @@ theorem exists_localCoarseGrainingLp (d : ℕ) (hd : 2 ≤ d) :
     s1 s s2 hs1s hss2 p hp g hg u hu
   have hforce := localCoarseGrainingForcingLp_le_five_mul_gap_inv_mul_scale_mul_overlap
     Q n hn s1 s s2 hs1s hss2 p hp g hg
-  have hnorm := localCoarseGraining_scale_normalizations s.2.1 hsigma0
+  have hnorm := localCoarseGraining_scale_normalizations s.property.1 hsigma0
   have hroot' := hroot
   rw [hnorm.1, hnorm.2.1, hnorm.2.2] at hroot'
   unfold localCoarseGrainingLpRHS
@@ -1073,23 +1076,23 @@ theorem exists_localCoarseGrainingLp (d : ℕ) (hd : 2 ≤ d) :
   calc
     localFluxDefectNegativeBesovLpAverage Q n hn a sigma0 u s p ≤
         2 * ENNReal.ofReal (localCoarseGrainingOneCubeConstant d) *
-          ((ENNReal.ofReal s.1)⁻¹ * (ENNReal.ofReal sigma0) ^ (1 / 2 : ℝ) *
+          ((ENNReal.ofReal s.val)⁻¹ * (ENNReal.ofReal sigma0) ^ (1 / 2 : ℝ) *
               Book.Ch02.parentTruncatedHomogenizationErrorInfinityOneScalar
                 Q n hn a sigma0 hsigma0 s1 *
               weightedLocalSymmetricEnergyLp Q n hn a u s1 s p +
-            (ENNReal.ofReal s.1) ^ (-(9 / 2 : ℝ)) *
+            (ENNReal.ofReal s.val) ^ (-(9 / 2 : ℝ)) *
               (1 + (Book.Ch02.parentTruncatedHomogenizationErrorInfinityTwoScalar
                 Q n hn a sigma0 hsigma0 (fractionalOrderHalf s1)) ^ 2) *
               localCoarseGrainingForcingLp Q n s1 s p g) := hroot'
-    _ ≤ C * (ENNReal.ofReal s.1)⁻¹ * (ENNReal.ofReal sigma0) ^ (1 / 2 : ℝ) *
+    _ ≤ C * (ENNReal.ofReal s.val)⁻¹ * (ENNReal.ofReal sigma0) ^ (1 / 2 : ℝ) *
           Book.Ch02.parentTruncatedHomogenizationErrorInfinityOneScalar
             Q n hn a sigma0 hsigma0 s1 *
           weightedLocalSymmetricEnergyLp Q n hn a u s1 s p +
-        C * (ENNReal.ofReal s.1) ^ (-(9 / 2 : ℝ)) *
-          (ENNReal.ofReal (s2.1 - s.1))⁻¹ *
+        C * (ENNReal.ofReal s.val) ^ (-(9 / 2 : ℝ)) *
+          (ENNReal.ofReal (s2.val - s.val))⁻¹ *
           (1 + (Book.Ch02.parentTruncatedHomogenizationErrorInfinityTwoScalar
             Q n hn a sigma0 hsigma0 (fractionalOrderHalf s1)) ^ 2) *
-          ENNReal.ofReal (Real.rpow 3 (s2.1 * (n : ℝ))) *
+          ENNReal.ofReal (Real.rpow 3 (s2.val * (n : ℝ))) *
           cubeEuclideanPositiveBesovOverlapESeminorm Q s2 p g := by
         rw [show C = (10 : ℝ≥0∞) * (3 ^ d : ℝ≥0∞) *
             ENNReal.ofReal (localCoarseGrainingOneCubeConstant d) by rfl]
@@ -1097,26 +1100,26 @@ theorem exists_localCoarseGrainingLp (d : ℕ) (hd : 2 ≤ d) :
           (ENNReal.ofReal (localCoarseGrainingOneCubeConstant d)) (d := d)
         have henergy :
             2 * ENNReal.ofReal (localCoarseGrainingOneCubeConstant d) *
-                ((ENNReal.ofReal s.1)⁻¹ * (ENNReal.ofReal sigma0) ^ (1 / 2 : ℝ) *
+                ((ENNReal.ofReal s.val)⁻¹ * (ENNReal.ofReal sigma0) ^ (1 / 2 : ℝ) *
                   Book.Ch02.parentTruncatedHomogenizationErrorInfinityOneScalar
                     Q n hn a sigma0 hsigma0 s1 *
                   weightedLocalSymmetricEnergyLp Q n hn a u s1 s p) ≤
-              C * (ENNReal.ofReal s.1)⁻¹ * (ENNReal.ofReal sigma0) ^ (1 / 2 : ℝ) *
+              C * (ENNReal.ofReal s.val)⁻¹ * (ENNReal.ofReal sigma0) ^ (1 / 2 : ℝ) *
                 Book.Ch02.parentTruncatedHomogenizationErrorInfinityOneScalar
                   Q n hn a sigma0 hsigma0 s1 *
                 weightedLocalSymmetricEnergyLp Q n hn a u s1 s p := by
           calc
             2 * ENNReal.ofReal (localCoarseGrainingOneCubeConstant d) *
-                ((ENNReal.ofReal s.1)⁻¹ * (ENNReal.ofReal sigma0) ^ (1 / 2 : ℝ) *
+                ((ENNReal.ofReal s.val)⁻¹ * (ENNReal.ofReal sigma0) ^ (1 / 2 : ℝ) *
                   Book.Ch02.parentTruncatedHomogenizationErrorInfinityOneScalar
                     Q n hn a sigma0 hsigma0 s1 *
                   weightedLocalSymmetricEnergyLp Q n hn a u s1 s p) =
-                ((ENNReal.ofReal s.1)⁻¹ * (ENNReal.ofReal sigma0) ^ (1 / 2 : ℝ) *
+                ((ENNReal.ofReal s.val)⁻¹ * (ENNReal.ofReal sigma0) ^ (1 / 2 : ℝ) *
                   Book.Ch02.parentTruncatedHomogenizationErrorInfinityOneScalar
                     Q n hn a sigma0 hsigma0 s1 *
                   weightedLocalSymmetricEnergyLp Q n hn a u s1 s p) *
                   (2 * ENNReal.ofReal (localCoarseGrainingOneCubeConstant d)) := by ring
-            _ ≤ ((ENNReal.ofReal s.1)⁻¹ * (ENNReal.ofReal sigma0) ^ (1 / 2 : ℝ) *
+            _ ≤ ((ENNReal.ofReal s.val)⁻¹ * (ENNReal.ofReal sigma0) ^ (1 / 2 : ℝ) *
                   Book.Ch02.parentTruncatedHomogenizationErrorInfinityOneScalar
                     Q n hn a sigma0 hsigma0 s1 *
                   weightedLocalSymmetricEnergyLp Q n hn a u s1 s p) *
@@ -1129,33 +1132,33 @@ theorem exists_localCoarseGrainingLp (d : ℕ) (hd : 2 ≤ d) :
               ring
         have hforcing :
             2 * ENNReal.ofReal (localCoarseGrainingOneCubeConstant d) *
-                ((ENNReal.ofReal s.1) ^ (-(9 / 2 : ℝ)) *
+                ((ENNReal.ofReal s.val) ^ (-(9 / 2 : ℝ)) *
                   (1 + (Book.Ch02.parentTruncatedHomogenizationErrorInfinityTwoScalar
                     Q n hn a sigma0 hsigma0 (fractionalOrderHalf s1)) ^ 2) *
                   localCoarseGrainingForcingLp Q n s1 s p g) ≤
-              C * (ENNReal.ofReal s.1) ^ (-(9 / 2 : ℝ)) *
-                (ENNReal.ofReal (s2.1 - s.1))⁻¹ *
+              C * (ENNReal.ofReal s.val) ^ (-(9 / 2 : ℝ)) *
+                (ENNReal.ofReal (s2.val - s.val))⁻¹ *
                 (1 + (Book.Ch02.parentTruncatedHomogenizationErrorInfinityTwoScalar
                   Q n hn a sigma0 hsigma0 (fractionalOrderHalf s1)) ^ 2) *
-                ENNReal.ofReal (Real.rpow 3 (s2.1 * (n : ℝ))) *
+                ENNReal.ofReal (Real.rpow 3 (s2.val * (n : ℝ))) *
                 cubeEuclideanPositiveBesovOverlapESeminorm Q s2 p g := by
-          have hgap : ENNReal.ofReal ((s2.1 - s.1)⁻¹) =
-              (ENNReal.ofReal (s2.1 - s.1))⁻¹ :=
+          have hgap : ENNReal.ofReal ((s2.val - s.val)⁻¹) =
+              (ENNReal.ofReal (s2.val - s.val))⁻¹ :=
             ENNReal.ofReal_inv_of_pos (by linarith)
           rw [hgap] at hforce
           calc
             2 * ENNReal.ofReal (localCoarseGrainingOneCubeConstant d) *
-                ((ENNReal.ofReal s.1) ^ (-(9 / 2 : ℝ)) *
+                ((ENNReal.ofReal s.val) ^ (-(9 / 2 : ℝ)) *
                   (1 + (Book.Ch02.parentTruncatedHomogenizationErrorInfinityTwoScalar
                     Q n hn a sigma0 hsigma0 (fractionalOrderHalf s1)) ^ 2) *
                   localCoarseGrainingForcingLp Q n s1 s p g) ≤
                 2 * ENNReal.ofReal (localCoarseGrainingOneCubeConstant d) *
-                  ((ENNReal.ofReal s.1) ^ (-(9 / 2 : ℝ)) *
+                  ((ENNReal.ofReal s.val) ^ (-(9 / 2 : ℝ)) *
                     (1 + (Book.Ch02.parentTruncatedHomogenizationErrorInfinityTwoScalar
                       Q n hn a sigma0 hsigma0 (fractionalOrderHalf s1)) ^ 2) *
                     ((5 : ℝ≥0∞) * (3 ^ d : ℝ≥0∞) *
-                      (ENNReal.ofReal (s2.1 - s.1))⁻¹ *
-                      ENNReal.ofReal (Real.rpow 3 (s2.1 * (n : ℝ))) *
+                      (ENNReal.ofReal (s2.val - s.val))⁻¹ *
+                      ENNReal.ofReal (Real.rpow 3 (s2.val * (n : ℝ))) *
                       cubeEuclideanPositiveBesovOverlapESeminorm Q s2 p g)) := by
                 gcongr
             _ = _ := by
@@ -1165,21 +1168,21 @@ theorem exists_localCoarseGrainingLp (d : ℕ) (hd : 2 ≤ d) :
               ring
         calc
           2 * ENNReal.ofReal (localCoarseGrainingOneCubeConstant d) *
-              ((ENNReal.ofReal s.1)⁻¹ * (ENNReal.ofReal sigma0) ^ (1 / 2 : ℝ) *
+              ((ENNReal.ofReal s.val)⁻¹ * (ENNReal.ofReal sigma0) ^ (1 / 2 : ℝ) *
                 Book.Ch02.parentTruncatedHomogenizationErrorInfinityOneScalar
                   Q n hn a sigma0 hsigma0 s1 *
                 weightedLocalSymmetricEnergyLp Q n hn a u s1 s p +
-              (ENNReal.ofReal s.1) ^ (-(9 / 2 : ℝ)) *
+              (ENNReal.ofReal s.val) ^ (-(9 / 2 : ℝ)) *
                 (1 + (Book.Ch02.parentTruncatedHomogenizationErrorInfinityTwoScalar
                   Q n hn a sigma0 hsigma0 (fractionalOrderHalf s1)) ^ 2) *
                 localCoarseGrainingForcingLp Q n s1 s p g) =
               (2 * ENNReal.ofReal (localCoarseGrainingOneCubeConstant d) *
-                ((ENNReal.ofReal s.1)⁻¹ * (ENNReal.ofReal sigma0) ^ (1 / 2 : ℝ) *
+                ((ENNReal.ofReal s.val)⁻¹ * (ENNReal.ofReal sigma0) ^ (1 / 2 : ℝ) *
                   Book.Ch02.parentTruncatedHomogenizationErrorInfinityOneScalar
                     Q n hn a sigma0 hsigma0 s1 *
                   weightedLocalSymmetricEnergyLp Q n hn a u s1 s p)) +
               (2 * ENNReal.ofReal (localCoarseGrainingOneCubeConstant d) *
-                ((ENNReal.ofReal s.1) ^ (-(9 / 2 : ℝ)) *
+                ((ENNReal.ofReal s.val) ^ (-(9 / 2 : ℝ)) *
                   (1 + (Book.Ch02.parentTruncatedHomogenizationErrorInfinityTwoScalar
                     Q n hn a sigma0 hsigma0 (fractionalOrderHalf s1)) ^ 2) *
                   localCoarseGrainingForcingLp Q n s1 s p g)) := by ring

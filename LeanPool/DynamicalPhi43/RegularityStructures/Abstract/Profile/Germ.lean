@@ -35,7 +35,7 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {𝒯 : RegularityStructure 
 /-- The coefficient vector of `J(x) e_i` in the abstract polynomials. -/
 def jPolyCoeffP (M : Model 𝒯 parabolicSemigroup) (h : ParabolicSpace → ℝ)
     (x : ParabolicSpace) (i : ι) : PolyIndex N' → ℝ := fun k =>
-  if polyDeg N' k < 𝒯.deg i + 2 then jCoeffP M h x i k.1 / multiFactorial k.1 else 0
+  if polyDeg N' k < 𝒯.deg i + 2 then jCoeffP M h x i k.val / multiFactorial k.val else 0
 
 end RegularityStructures
 
@@ -73,11 +73,11 @@ theorem polyEval_jPolyCoeffP (M : Model 𝒯 parabolicSemigroup) (h : ParabolicS
       (evalParabolic (MvPolynomial.monomial l 1) (z - x) / multiFact l) * jCoeffP M h x i l
     else 0 with hF
   have h1 : ∀ k : PolyIndex N', jPolyCoeffP (N' := N') M h x i k *
-      evalParabolic (MvPolynomial.monomial k.1 1) (z - x) = F k.1 := by
+      evalParabolic (MvPolynomial.monomial k.val 1) (z - x) = F k.val := by
     intro k
     unfold jPolyCoeffP
-    have hd : polyDeg N' k = (multiDeg k.1 : ℝ) := rfl
-    have hm : (multiFactorial k.1 : ℝ) = multiFact k.1 := by
+    have hd : polyDeg N' k = (multiDeg k.val : ℝ) := rfl
+    have hm : (multiFactorial k.val : ℝ) = multiFact k.val := by
       unfold multiFactorial multiFact; push_cast; rfl
     rw [hd, hF]
     dsimp only
@@ -85,7 +85,7 @@ theorem polyEval_jPolyCoeffP (M : Model 𝒯 parabolicSemigroup) (h : ParabolicS
     · rw [hm]; ring
     · simp
   simp only [h1]
-  have h2 : ∑ k : PolyIndex N', F k.1 = ∑ l ∈ Finset.univ.image (Subtype.val : PolyIndex N' → _),
+  have h2 : ∑ k : PolyIndex N', F k.val = ∑ l ∈ Finset.univ.image (Subtype.val : PolyIndex N' → _),
       F l := (Finset.sum_image (fun a _ b _ h => Subtype.ext h)).symm
   rw [h2, ← Finset.sum_subset (s₁ := taylorIdx (𝒯.deg i + 2))]
   · refine Finset.sum_congr rfl fun l hl => ?_

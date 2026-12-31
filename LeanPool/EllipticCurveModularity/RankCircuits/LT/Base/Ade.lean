@@ -33,7 +33,7 @@ namespace Ade
 
 open scoped Classical in
 /-- The underlying family of local components of an adele. -/
-def ap (x : Ade K) : ∀ r, B K r := x.1
+def ap (x : Ade K) : ∀ r, B K r := x.val
 
 open scoped Classical in
 instance : CoeFun (Ade K) (fun _ => ∀ r, B K r) := ⟨ap⟩
@@ -41,7 +41,7 @@ instance : CoeFun (Ade K) (fun _ => ∀ r, B K r) := ⟨ap⟩
 open scoped Classical in
 @[ext] lemma ext {x y : Ade K} (h : ∀ r, x r = y r) : x = y := Subtype.ext (funext h)
 open scoped Classical in
-lemma late (x : Ade K) : ∀ᶠ r in cofinite, x r ∈ B.int K r := x.2
+lemma late (x : Ade K) : ∀ᶠ r in cofinite, x r ∈ B.int K r := x.property
 
 open scoped Classical in
 /-- The adele with components `x`, given that they are integral at all but finitely many rows. -/
@@ -160,7 +160,7 @@ lemma compact_box (s : ∀ r, Set (B K r)) (hs : ∀ r, IsCompact (s r))
     mk (fun r => z r) (he.mono fun r h => h _ (z r).property)
   have hf : Continuous f :=
     continuous_iff_continuousAt.mpr fun _ => tendsto.mpr
-      ⟨fun r => (continuous_subtype_val.comp (continuous_apply r)).tendsto _,
+      ⟨fun r => (continuous_subtypeVal.comp (continuous_apply r)).tendsto _,
         (tendsto_snd.eventually he).mono fun qr h => h _ (qr.1 qr.2).property⟩
   have e : {x : Ade K | ∀ r, x r ∈ s r} = Set.range f := by
     ext x
@@ -206,7 +206,7 @@ lemma tail_embedding {s : Set (Ade K)} (h : ∀ᶠ r in cofinite, ∀ x ∈ s, x
     IsEmbedding (fun x : s => x.val.ap) := by
   refine ⟨isInducing_iff_nhds.mpr (fun x => ?_), fun _ _ h => Subtype.ext (ext (congrFun h))⟩
   refine le_antisymm (map_le_iff_le_comap.mp ?_) ?_
-  · exact tendsto_pi_nhds.mpr fun r => ((continuous_ap r).comp continuous_subtype_val).tendsto x
+  · exact tendsto_pi_nhds.mpr fun r => ((continuous_ap r).comp continuous_subtypeVal).tendsto x
   · rw [← tendsto_id', tendsto_subtype_rng]
     exact tendsto.mpr ⟨tendsto_pi_nhds.mp tendsto_comap,
       (tendsto_snd.eventually h).mono fun xr h => h _ xr.1.property⟩

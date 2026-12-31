@@ -48,7 +48,7 @@ theorem limits (a b c : ℕ) :
     linarith
   have h8 : 8 ≤ Real.exp 8 := by linarith [Real.add_one_le_exp 8]
   refine (mul_le_mul_of_nonneg_right h8 (pow_nonneg (Real.exp_pos u).le 4)).trans ?_
-  rw [← Real.exp_nat_mul, ← Real.exp_add]
+  rw [← Real.exp_natCast_mul, ← Real.exp_add]
   exact Real.exp_le_exp.mpr (by norm_num; exact hs)
 
 variable {L : Type*} [LieRing L] [LieAlgebra ℚ L] {s d : ℕ}

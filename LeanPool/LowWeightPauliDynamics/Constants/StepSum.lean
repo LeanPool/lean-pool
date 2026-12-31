@@ -7,6 +7,7 @@ Authors: Jue Xu
 module
 
 public import LeanPool.LowWeightPauliDynamics.Constants.Entry
+public import Mathlib.Data.Nat.Choose.Bounds
 
 /-!
 # The step-sum slot count and the rung-weight product

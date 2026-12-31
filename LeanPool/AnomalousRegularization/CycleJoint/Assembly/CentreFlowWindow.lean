@@ -114,9 +114,9 @@ structure JointPremises (α q : ℝ) (Λ : ℕ) (ζ : ℝ → ℝ) (g₀ : ℝ) 
     (ocEpsilon q Λ m) (ocEpsilon q Λ (m - 1)) (ocRhoMol α q Λ m cMol ν)
     Cm Jm (fun v u => Real.sqrt (π u / π v) * A v u)
   htrans : F.IsTransverseOnPulses
-    (fun k : {k : ℤ // Odd k} => Set.Icc (((k.1 : ℝ) - 3 / 4) * ocTau α q Λ m)
-      (((k.1 : ℝ) + 3 / 4) * ocTau α q Λ m) ∩ Set.Icc tS (tS + 2 * ocTauPP α q Λ m))
-    (fun k : {k : ℤ // Odd k} => if k.1 % 4 = 3 then (0 : Fin 2) else 1)
+    (fun k : {k : ℤ // Odd k} => Set.Icc (((k.val : ℝ) - 3 / 4) * ocTau α q Λ m)
+      (((k.val : ℝ) + 3 / 4) * ocTau α q Λ m) ∩ Set.Icc tS (tS + 2 * ocTauPP α q Λ m))
+    (fun k : {k : ℤ // Odd k} => if k.val % 4 = 3 then (0 : Fin 2) else 1)
   hquiet : F.IsFastIndependentOn
     (ocTrimmedQuietTimes α q Λ ζ m ∩ Set.Icc tS (tS + 2 * ocTauPP α q Λ m))
   hTcons : T.IsConsecutiveClosed (Set.Icc tS (tS + 2 * ocTauPP α q Λ m))
@@ -170,9 +170,9 @@ structure JointPremisesGen (α q : ℝ) (Λ : ℕ) (ζ : ℝ → ℝ) (g₀ : �
     (ocEpsilon q Λ m) (ocEpsilon q Λ (m - 1)) r
     Cm Jm (fun v u => Real.sqrt (π u / π v) * A v u)
   htrans : F.IsTransverseOnPulses
-    (fun k : {k : ℤ // Odd k} => Set.Icc (((k.1 : ℝ) - 3 / 4) * ocTau α q Λ m)
-      (((k.1 : ℝ) + 3 / 4) * ocTau α q Λ m) ∩ Set.Icc tS (tS + 2 * ocTauPP α q Λ m))
-    (fun k : {k : ℤ // Odd k} => if k.1 % 4 = 3 then (0 : Fin 2) else 1)
+    (fun k : {k : ℤ // Odd k} => Set.Icc (((k.val : ℝ) - 3 / 4) * ocTau α q Λ m)
+      (((k.val : ℝ) + 3 / 4) * ocTau α q Λ m) ∩ Set.Icc tS (tS + 2 * ocTauPP α q Λ m))
+    (fun k : {k : ℤ // Odd k} => if k.val % 4 = 3 then (0 : Fin 2) else 1)
   hquiet : F.IsFastIndependentOn
     (ocTrimmedQuietTimes α q Λ ζ m ∩ Set.Icc tS (tS + 2 * ocTauPP α q Λ m))
   hTcons : T.IsConsecutiveClosed (Set.Icc tS (tS + 2 * ocTauPP α q Λ m))
@@ -200,7 +200,7 @@ slots `K`: the error at `t_p`, at radius `ρs`, with weight `⟨(x - y)/R⟩^{2n
 def IsPatchError (π : ι → ℝ) (K : ι → ℕ) (Mout D : ℕ) (ν tS tp ρs ρold R ε : ℝ) (n : ℕ)
     (y : Vec 2) (b : ℝ → Vec 2 → Vec 2)
     (A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i')) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i')) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (loc : ∀ i, TorusHk (K i) (h i) →ₗ[ℝ] PlaneHk Set.univ (K i) (h i))
     (M : (∀ i, TorusHk 0 (h i)) →ₗ[ℝ] (∀ i, PlaneHk Set.univ (max Mout (K i)) (h i))) : Prop :=
@@ -232,10 +232,10 @@ def PatchModelsGen {ζ : ℝ → ℝ} (hζ : IsFastProfile ζ) (Mout D : ℕ) (C
     (π : ι → ℝ) (K : ι → ℕ) (ν tS tp ρs ρold R : ℝ)
     (y : ∀ N : ℕ, (Fin 2 → Fin N) → Vec 2) (b : ℝ → Vec 2 → Vec 2)
     (A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i')) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i')) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (A0 : ∀ (i i' : ι) (d : admissibleOrders (fun _ => 0) D i i'), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i')) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i')) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (edgeFree : Prop) : Prop :=
   ∀ (N : ℕ) (hN : 0 < N), 8 ≤ (N : ℝ) * R → (N : ℝ) * R ≤ 9 →
@@ -260,10 +260,10 @@ mesh `N`. -/
 def PlaneTorusGen {ζ : ℝ → ℝ} (hζ : IsFastProfile ζ) (D : ℕ) (K : ι → ℕ) (ν tS tp : ℝ)
     (N : ℕ) (hN : 0 < N) (y : (Fin 2 → Fin N) → Vec 2) (b : ℝ → Vec 2 → Vec 2)
     (A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i')) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i')) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (A0 : ∀ (i i' : ι) (d : admissibleOrders (fun _ => 0) D i i'), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i')) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i')) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (edgeFree : Prop) : Prop :=
   (∀ f : ∀ i, TorusHk (K i) (h i),
@@ -473,7 +473,7 @@ def ScalarContractionVanishingStatement : Prop :=
     [∀ i, CompleteSpace (h i)]
     (φ : ℝ → Vec 2 → ℝ) (_hφ : IsAdmissibleStream φ) (ν t₀ t₁ : ℝ) (_hν : 0 < ν) (D : ℕ)
     (A : ∀ (i i' : ι) (d : admissibleOrders (fun _ => 0) D i i'), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i')) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i')) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (_hA : ∀ i i' d t z, A i i' d t z = 0)
     (f : ∀ i, TorusHk 0 (h i)) (u : ∀ i, ℝ → TorusHk 0 (h i)) (w : ∀ i, ℝ → TorusHk 1 (h i)),

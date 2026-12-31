@@ -80,7 +80,7 @@ theorem side_result_of_cap [CompactSpace Y] (hT : IsClosedSurface S)
   refine ⟨T, tT, hconn hconnV, (j' ∘ j) ∘ σ, (ψ ∘ Subtype.val) ∘ Function.invFun (j' ∘ j), hT₁,
     ?_, ?_, ?_, ?_⟩
   · exact hJ.continuous.comp_continuousOn (hσc.mono hZ)
-  · refine (hψ.1.comp continuous_subtype_val).comp_continuousOn ((continuousOn_invFun_range
+  · refine (hψ.1.comp continuous_subtypeVal).comp_continuousOn ((continuousOn_invFun_range
     hJ.isEmbedding).mono ?_)
     rintro _ ⟨z, -, rfl⟩
     exact ⟨_, rfl⟩
@@ -117,17 +117,17 @@ theorem side_result_two [CompactSpace Y] (hT : IsClosedSurface S) [ConnectedSpac
     (T.symm.disc hO e).2.1⟩
   obtain ⟨φ'⟩ := id hOX'
   have hs := side_tri hS (W := W₂) (W' := W₁) (X := X') hne.symm (by rw [hsc, pair_comm]) ⟨_,
-    (φ' 1).2, T.hX' (φ' 1).2⟩ hOX' T.hbd' hY T.c₂ hc₂ hcase
+    (φ' 1).property, T.hX' (φ' 1).property⟩ hOX' T.hbd' hY T.c₂ hc₂ hcase
     fun h => absurd h hnod₁
   have hsimp := hs.resolve_left hnod₂
   have hfib : (ψ ∘ (Subtype.val : W₁ → Y)) ⁻¹' F = Subtype.val ⁻¹' X := by
     ext y
-    change ψ y.1 ∈ F ↔ y.1 ∈ X
+    change ψ y.val ∈ F ↔ y.val ∈ X
     constructor
     · intro h
-      rcases (T.hun.symm.subset h : y.1 ∈ X ∪ X') with h1 | h1
+      rcases (T.hun.symm.subset h : y.val ∈ X ∪ X') with h1 | h1
       · exact h1
-      · exact absurd (T.hX' h1) (disjoint_left.mp T.hd y.2)
+      · exact absurd (T.hX' h1) (disjoint_left.mp T.hd y.property)
     · exact fun h => T.hun.subset (Or.inl h)
   exact side_result_of_cap hT T.hψ hY hFc T.c₁ hc₁ (.inl (hfib ▸ isOArc_preimage hOX T.hX)) hsimp hZ
 
@@ -188,14 +188,15 @@ theorem exists_simpler_side (hT : IsClosedSurface S) [ConnectedSpace S] {F Z : S
   swap
   · obtain ⟨φ⟩ := id hQ
     have hp := hQ.isPreconnected
-    rcases cut_comps hψ hY hp hp (union_self _) (φ 1).2 (φ 1).2 with hYc | ⟨W₁, W₂, -, -, h1, h2,
+    rcases cut_comps hψ hY hp hp (union_self _) (φ 1).property (φ 1).property with hYc | ⟨W₁, W₂, -,
+        -, h1, h2,
       -, -, -, hdW, -, -⟩
     · exact hconnected hYc (.inl hQ)
-    · exact absurd (h2 (φ 1).2) (disjoint_left.mp hdW (h1 (φ 1).2))
+    · exact absurd (h2 (φ 1).property) (disjoint_left.mp hdW (h1 (φ 1).property))
   obtain ⟨φ⟩ := id hOX
   obtain ⟨φ'⟩ := id hOX'
-  rcases cut_comps hψ hY hOX.isPreconnected hOX'.isPreconnected hun (φ 1).2
-    (φ' 1).2 with hYc | ⟨W₁, W₂, hne', hsc, hX₁, hX₂, hW₁, hW₂, hU, hdW, hc₁, hc₂⟩
+  rcases cut_comps hψ hY hOX.isPreconnected hOX'.isPreconnected hun (φ 1).property
+    (φ' 1).property with hYc | ⟨W₁, W₂, hne', hsc, hX₁, hX₂, hW₁, hW₂, hU, hdW, hc₁, hc₂⟩
   · exact hconnected hYc (.inr ⟨X, X', hdX, hun, hOX, hOX'⟩)
   have hbX : X ⊆ bd Y := fun y hy => hψ.2.2.2.2 (hun.subset (.inl hy))
   have hbX' : X' ⊆ bd Y := fun y hy => hψ.2.2.2.2 (hun.subset (.inr hy))
@@ -207,10 +208,10 @@ theorem exists_simpler_side (hT : IsClosedSurface S) [ConnectedSpace S] {F Z : S
   have hPd : Disjoint P₁ P₂ := by
     rw [disjoint_left]
     rintro _ ⟨⟨y, rfl⟩, h1⟩ ⟨⟨y', he⟩, -⟩
-    have he' : ψ y'.1 = ψ y.1 := he
-    have hy'F : y'.1 ∈ ψ ⁻¹' Fᶜ := by rwa [mem_preimage, he']
-    have h2 : y'.1 = y.1 := hψ.2.2.1 hy'F h1 he'
-    exact disjoint_left.mp hdW y.2 (h2 ▸ y'.2)
+    have he' : ψ y'.val = ψ y.val := he
+    have hy'F : y'.val ∈ ψ ⁻¹' Fᶜ := by rwa [mem_preimage, he']
+    have h2 : y'.val = y.val := hψ.2.2.1 hy'F h1 he'
+    exact disjoint_left.mp hdW y.property (h2 ▸ y'.property)
   have hPc : Z ⊆ P₁ ∪ P₂ := fun x hx => by
     have hxF := disjoint_left.mp hd hx
     obtain ⟨y, rfl⟩ := hψ.2.1 x

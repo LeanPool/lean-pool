@@ -45,6 +45,15 @@ private theorem scaledChordCost_le {B ε L h d : ℝ}
   apply (le_div_iff₀ hL).mpr
   nlinarith only [mul_le_mul_of_nonneg_left hcost (by positivity : 0 ≤ 4 * L * B), hscaled]
 
+private theorem rate_bound_of_inv_le {v Q h c : ℝ} (hv₀ : 0 < v) (hvQh : Q * v ≤ h)
+    (hc : 0 < c) (hQc : c⁻¹ ≤ Q) : v ≤ c * h := by
+  have h' : (1 : ℝ) ≤ Q * c := by
+    have hh' := mul_le_mul_of_nonneg_right hQc hc.le
+    rwa [inv_mul_cancel₀ hc.ne'] at hh'
+  have h'' := mul_le_mul_of_nonneg_right h' hv₀.le
+  have h''' := mul_le_mul_of_nonneg_left hvQh hc.le
+  nlinarith only [h'', h''']
+
 theorem corFill_fine_scales {a B M c₀ c₁ : ℝ} (ha : 0 < a) (hB : 0 < B) (hM : 0 < M)
     (hc₀ : 0 < c₀) (hc₁ : 0 < c₁) (K : ℕ) (hK : 10 ≤ K) :
     ∃ U Q T : ℝ, 0 < U ∧ 1 ≤ Q ∧ 1 ≤ T ∧
@@ -142,16 +151,9 @@ theorem corFill_fine_scales {a B M c₀ c₁ : ℝ} (ha : 0 < a) (hB : 0 < B) (h
       apply (Real.le_sqrt hQ₀.le hh₀.le).mpr
       exact hTQ.trans hTh
     exact ((le_div_iff₀ hQ₀).mpr (by simpa only [one_mul] using hq)).trans hvlow
-  have hvRate {c : ℝ} (hc : 0 < c) (hQc : c⁻¹ ≤ Q) : v ≤ c * h := by
-    have h' : (1 : ℝ) ≤ Q * c := by
-      have hh' := mul_le_mul_of_nonneg_right hQc hc.le
-      rwa [inv_mul_cancel₀ hc.ne'] at hh'
-    have h'' := mul_le_mul_of_nonneg_right h' hv₀.le
-    have h''' := mul_le_mul_of_nonneg_left hvQh hc.le
-    nlinarith only [h'', h''']
-  have hv₀m : v ≤ c₀ * m := (hvRate hc₀ hQc₀).trans
+  have hv₀m : v ≤ c₀ * m := (rate_bound_of_inv_le hv₀ hvQh hc₀ hQc₀).trans
     (mul_le_mul_of_nonneg_left hmlo hc₀.le)
-  have hv₁ℓ : v ≤ c₁ * ℓ := (hvRate hc₁ hQc₁).trans
+  have hv₁ℓ : v ≤ c₁ * ℓ := (rate_bound_of_inv_le hv₀ hvQh hc₁ hQc₁).trans
     (mul_le_mul_of_nonneg_left helh hc₁.le)
   have hstep : 6 * (K * ℓ : ℝ) / n + 3 ≤ d := by
     have hSτ : 24 * (K : ℝ) ≤ τ * S := by

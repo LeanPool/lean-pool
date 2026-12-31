@@ -79,7 +79,7 @@ lemma tail_ticket : p.desk.Safe ∅ p.up.tail p.down.tail := by
     exact .one
   | insert i s _ ih =>
     rw [Side.clip_insert, Side.clip_insert]
-    exact (p.ball_ticket i.1).mul ih
+    exact (p.ball_ticket i.val).mul ih
 
 open scoped Classical in
 lemma R_ticket : p.desk.Safe ∅ p.up.R p.down.R :=

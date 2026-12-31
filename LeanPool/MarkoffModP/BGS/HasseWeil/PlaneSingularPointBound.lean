@@ -235,7 +235,7 @@ theorem polynomialEvalZeroSubtype_card_le_natDegree
   let rootEmbedding : {x : K // P.eval x = 0} ↪ P.roots.toFinset :=
     { toFun := fun x => ⟨x, by
         rw [Multiset.mem_toFinset, Polynomial.mem_roots hP]
-        exact x.2⟩
+        exact x.property⟩
       inj' := by
         intro x y hxy
         apply Subtype.ext
@@ -261,31 +261,31 @@ theorem affineSecondCoordinateCriticalPoints_card_le
   let X := {x : K // R.eval x = 0}
   let Y := fun x : X =>
     {y : K //
-      (BGS.CorvajaZannier.secondCoordinateSpecialization f x.1).eval y = 0}
+      (BGS.CorvajaZannier.secondCoordinateSpecialization f x.val).eval y = 0}
   let embedding : {z // z ∈ S} ↪ Sigma Y :=
     { toFun := fun z =>
-        ⟨⟨z.1.1, by
-            have hz := mem_affineSecondCoordinateCriticalPoints_iff.mp z.2
+        ⟨⟨z.val.1, by
+            have hz := mem_affineSecondCoordinateCriticalPoints_iff.mp z.property
             exact secondCoordinateCriticalResultant_eval_eq_zero_of_common_zero
-              hpartialSecond z.1.1 z.1.2 hz.1 hz.2⟩,
-          ⟨z.1.2, by
+              hpartialSecond z.val.1 z.val.2 hz.1 hz.2⟩,
+          ⟨z.val.2, by
             rw [BGS.CorvajaZannier.secondCoordinateSpecialization_eval]
-            exact (mem_affineSecondCoordinateCriticalPoints_iff.mp z.2).1⟩⟩
+            exact (mem_affineSecondCoordinateCriticalPoints_iff.mp z.property).1⟩⟩
       inj' := by
         intro z w hzw
         apply Subtype.ext
         apply Prod.ext
         · exact congrArg (fun q : Sigma Y => (q.1 : K)) hzw
-        · exact congrArg (fun q : Sigma Y => (q.2.1 : K)) hzw }
+        · exact congrArg (fun q : Sigma Y => (q.2.val : K)) hzw }
   have hsecond : 0 < MvPolynomial.degreeOf 1 f :=
     BGS.CorvajaZannier.degreeOf_second_pos_of_pderiv_ne_zero hpartialSecond
   have hFiber (x : X) : Fintype.card (Y x) ≤ secondDegree := by
     exact (polynomialEvalZeroSubtype_card_le_natDegree
-      (BGS.CorvajaZannier.secondCoordinateSpecialization f x.1)
+      (BGS.CorvajaZannier.secondCoordinateSpecialization f x.val)
       (BGS.CorvajaZannier.secondCoordinateSpecialization_ne_zero_of_irreducible
-        hf hsecond x.1)).trans
+        hf hsecond x.val)).trans
       (BGS.CorvajaZannier.secondCoordinateSpecialization_natDegree_le
-        hdegree x.1)
+        hdegree x.val)
   have hRne : R ≠ 0 := by
     simpa [R] using secondCoordinateCriticalResultant_ne_zero hf hpartialSecond
   have hBase : Fintype.card X ≤ R.natDegree := by

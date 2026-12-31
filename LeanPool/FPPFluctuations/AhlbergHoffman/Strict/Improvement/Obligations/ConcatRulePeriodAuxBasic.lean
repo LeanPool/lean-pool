@@ -56,9 +56,9 @@ those of the
 walk `π` translated by `v` is the cost of `π` in the shifted configuration. -/
 theorem patch_cost_eq (ω : Config) (p : ParametrizedWalk) (v : ℤ × ℤ) {z : ℤ × ℤ}
     (π : grid.Walk 0 z) (s : ℤ)
-    (hv : ∀ j : ℕ, j ≤ π.length → p.1.1 (s + j) = v + π.getVert j) :
+    (hv : ∀ j : ℕ, j ≤ π.length → p.val.1 (s + j) = v + π.getVert j) :
     ∑ k ∈ Finset.Ico s (s + (π.length : ℤ)),
-      (ω ⟨s(p.1.1 k, p.1.1 (k + 1)), p.2.1 k⟩ : ℝ) =
+      (ω ⟨s(p.val.1 k, p.val.1 (k + 1)), p.property.1 k⟩ : ℝ) =
         ((walkCost (ω ∘ Bridge.edgeShift v) π : ℝ≥0) : ℝ) := by
   rw [Roads.walkCost_eq_sum_getVert]
   symm
@@ -76,8 +76,8 @@ theorem patch_cost_eq (ω : Config) (p : ParametrizedWalk) (v : ℤ × ℤ) {z :
     simp only
     omega
   · intro a _
-    have h0 : p.1.1 (s + (a : ℕ)) = v + π.getVert a := hv a a.isLt.le
-    have h1 : p.1.1 (s + (a : ℕ) + 1) = v + π.getVert (a + 1) := by
+    have h0 : p.val.1 (s + (a : ℕ)) = v + π.getVert a := hv a a.isLt.le
+    have h1 : p.val.1 (s + (a : ℕ) + 1) = v + π.getVert (a + 1) := by
       have := hv (a + 1) a.isLt
       push_cast at this
       rwa [← add_assoc] at this

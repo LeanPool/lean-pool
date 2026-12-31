@@ -44,7 +44,7 @@ lemma pair_ne (hp : 2 < (p : ℕ)) (r : LRes p p) (h : r.rho (tau p) 1 0 = 0) :
   have e := pair_eq r h
   rw [he,← sq] at e
   have ne := (mul_ne_zero_iff.mp ((pair_eq r h).symm ▸ char_ne (ω p) (tau p))).2
-  obtain ⟨k,hk⟩ := p.2.odd_of_ne_two hp.ne'
+  obtain ⟨k,hk⟩ := p.property.odd_of_ne_two hp.ne'
   apply Nat.not_dvd_of_pos_of_lt (m := ((p : ℕ)-1)) (n := k) (by omega) (by omega)
   apply (ω_prim p).dvd_of_pow_eq_one
   rw [← e, ← pow_mul, show 2*k = ((p : ℕ)-1) by omega]

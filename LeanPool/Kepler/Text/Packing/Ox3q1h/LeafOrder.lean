@@ -1209,8 +1209,9 @@ private theorem p25r_list4_nodup {ul : List V3} (hlen : ul.length = 4)
   intro i j hij
   by_contra hne
   have hdist := CARD_SET_OF_LIST_EQ_LENGTH_IMP_ALL_DISTINCT ul
-    (by rw [Nat.card_coe_set_eq, hc, hlen]) i.1 j.1 i.2 j.2 (fun h => hne (Fin.ext h))
-  exact hdist (by simp only [elV, List.getD_eq_getElem _ _ i.2, List.getD_eq_getElem _ _ j.2]; exact
+    (by rw [Nat.card_coe_set_eq, hc, hlen]) i.val j.val i.isLt j.isLt (fun h => hne (Fin.ext h))
+  exact hdist (by simp only [elV, List.getD_eq_getElem _ _ i.isLt,
+                    List.getD_eq_getElem _ _ j.isLt]; exact
     hij)
 
 private theorem p25r_getD_idxOf {l : List V3} {x : V3} (hx : x ∈ l) :

@@ -99,22 +99,22 @@ theorem enorm_smoothHighPass_le_dyadicRounded_add_maximal
 
 /-- The minimum of the rounded scales of the actual positive radii. -/
 def adjacentDyadicLowerIndex (s : Finset PositiveSmoothRadius) : ℤ :=
-  if hs : s.Nonempty then s.inf' hs (fun ρ ↦ dyadicFloorScale ρ.1 ρ.2 + 4) else 0
+  if hs : s.Nonempty then s.inf' hs (fun ρ ↦ dyadicFloorScale ρ.val ρ.property + 4) else 0
 
 theorem adjacentDyadicLowerIndex_le (s : Finset PositiveSmoothRadius)
     (ρ : PositiveSmoothRadius) (hρ : ρ ∈ s) :
-    adjacentDyadicLowerIndex s ≤ dyadicFloorScale ρ.1 ρ.2 + 4 := by
+    adjacentDyadicLowerIndex s ≤ dyadicFloorScale ρ.val ρ.property + 4 := by
   rw [adjacentDyadicLowerIndex, dite_eq_left ⟨ρ, hρ⟩]
   exact Finset.inf'_le _ hρ
 
 theorem enorm_adjacentRounded_le_dyadicMax
     (lam : ℝ) (s : Finset PositiveSmoothRadius) (ρ : PositiveSmoothRadius) (hρ : ρ ∈ s)
     (f : L0Infinity) (x : ℝ) :
-    ‖smoothQuadraticHighPass lam (dyadicCeilRadius ρ.1 ρ.2) f x‖ₑ ≤
+    ‖smoothQuadraticHighPass lam (dyadicCeilRadius ρ.val ρ.property) f x‖ₑ ≤
       ‖dyadicSmoothHighPassMaxOperator lam (adjacentDyadicLowerIndex s) f x‖ₑ := by
   have hj := adjacentDyadicLowerIndex_le s ρ hρ
-  let m : ℕ := (dyadicFloorScale ρ.1 ρ.2 + 4 - adjacentDyadicLowerIndex s).toNat
-  have hm : adjacentDyadicLowerIndex s + (m : ℤ) = dyadicFloorScale ρ.1 ρ.2 + 4 := by
+  let m : ℕ := (dyadicFloorScale ρ.val ρ.property + 4 - adjacentDyadicLowerIndex s).toNat
+  have hm : adjacentDyadicLowerIndex s + (m : ℤ) = dyadicFloorScale ρ.val ρ.property + 4 := by
     dsimp [m]
     rw [Int.toNat_of_nonneg (sub_nonneg.mpr hj)]
     omega
@@ -127,7 +127,7 @@ theorem enorm_adjacentRounded_le_dyadicMax
 @[simp] theorem enorm_finiteSmoothMaxOperator (lam : ℝ)
     (s : Finset PositiveSmoothRadius) (f : L0Infinity) (x : ℝ) :
     ‖finiteSmoothMaxOperator lam s f x‖ₑ =
-      s.sup (fun ρ ↦ ‖smoothQuadraticHighPass lam ρ.1 f x‖ₑ) := by
+      s.sup (fun ρ ↦ ‖smoothQuadraticHighPass lam ρ.val f x‖ₑ) := by
   rw [← ofReal_norm]
   simp only [finiteSmoothMaxOperator, Complex.norm_real,
     Real.norm_eq_abs, abs_of_nonneg (NNReal.coe_nonneg _), ENNReal.ofReal_coe_nnreal,
@@ -144,7 +144,7 @@ theorem enorm_finiteSmoothMax_le_dyadicMax_add_maximal
   rw [enorm_finiteSmoothMaxOperator]
   apply Finset.sup_le
   intro ρ hρ
-  exact (enorm_smoothHighPass_le_dyadicRounded_add_maximal lam ρ.2
+  exact (enorm_smoothHighPass_le_dyadicRounded_add_maximal lam ρ.property
     f.measurable_toFun f.integrable x).trans
       (add_le_add (enorm_adjacentRounded_le_dyadicMax lam s ρ hρ f x) le_rfl)
 

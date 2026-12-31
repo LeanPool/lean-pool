@@ -186,11 +186,11 @@ lemma triv_congr {S : Type*} [TopologicalSpace S] {F : Set S} {x y : C(I, S)}
     by_cases hs : (s : ℝ) ≤ 1 / 2
     · exact
         Or.inl
-          ⟨⟨2 * s, (unitInterval.mul_pos_mem_iff zero_lt_two).2 ⟨s.2.1, hs⟩⟩, fun t => by
+          ⟨⟨2 * s, (unitInterval.mul_pos_mem_iff zero_lt_two).2 ⟨s.property.1, hs⟩⟩, fun t => by
             rw [ContinuousMap.Homotopy.trans_apply, dite_eq_left hs]; rfl⟩
     · refine
         Or.inr
-          ⟨⟨2 * s - 1, unitInterval.two_mul_sub_one_mem_iff.2 ⟨(not_le.1 hs).le, s.2.2⟩⟩,
+          ⟨⟨2 * s - 1, unitInterval.two_mul_sub_one_mem_iff.2 ⟨(not_le.1 hs).le, s.property.2⟩⟩,
             fun h h' => h ?_, fun t => by
             rw [ContinuousMap.Homotopy.trans_apply, dite_eq_right hs]; rfl⟩
       have h' : 2 * (s : ℝ) - 1 = 1 := congrArg Subtype.val h'
@@ -234,24 +234,25 @@ lemma g3_cont {Y : Type*} [TopologicalSpace Y] {a e b : Y × I → S} (ha : Cont
 omit [TopologicalSpace S] in
 lemma g3_neg {a e b : I → S} (s : I) : g3 a e b (-(s : ℝ)) = a (σ s) := by
   unfold g3
-  rw [ite_eq_left (by linarith [s.2.1])]
+  rw [ite_eq_left (by linarith [s.property.1])]
   congr 1; apply Subtype.ext
-  rw [projIcc_of_mem _ (⟨by linarith [s.2.2], by linarith [s.2.1]⟩ : -(s : ℝ) + 1 ∈ Icc (0 : ℝ) 1)]
+  rw [projIcc_of_mem _ (⟨by linarith [s.property.2],
+      by linarith [s.property.1]⟩ : -(s : ℝ) + 1 ∈ Icc (0 : ℝ) 1)]
   simp; ring
 
 omit [TopologicalSpace S] in
 lemma g3_mid {a e b : I → S} (s : I) (h : a 1 = e 0) : g3 a e b (s : ℝ) = e s := by
   unfold g3
-  rcases eq_or_lt_of_le s.2.1 with h0 | h0
+  rcases eq_or_lt_of_le s.property.1 with h0 | h0
   · have : s = 0 := Subtype.ext h0.symm
     subst this; simp [h]
-  · rw [ite_eq_right (not_le.2 h0), ite_eq_left s.2.2, projIcc_val]
+  · rw [ite_eq_right (not_le.2 h0), ite_eq_left s.property.2, projIcc_val]
 
 omit [TopologicalSpace S] in
 lemma g3_pos {a e b : I → S} (s : I) (h : e 1 = b 0) : g3 a e b (1 + (s : ℝ)) = b s := by
   unfold g3
-  rw [ite_eq_right (by linarith [s.2.1])]
-  rcases eq_or_lt_of_le s.2.1 with h0 | h0
+  rw [ite_eq_right (by linarith [s.property.1])]
+  rcases eq_or_lt_of_le s.property.1 with h0 | h0
   · have : s = 0 := Subtype.ext h0.symm
     subst this; simp [h]
   · rw [ite_eq_right (by linarith)]
@@ -271,7 +272,7 @@ lemma g3_cases {a e b : I → S} {x : ℝ} (hx : x ∈ Icc (-1 : ℝ) 2) (h : a 
       rw [← g3_pos (a := a) _ h']; simp
 
 lemma range3 (t : I) : 3 * (t : ℝ) - 1 ∈ Icc (-1 : ℝ) 2 :=
-  ⟨by linarith [t.2.1], by linarith [t.2.2]⟩
+  ⟨by linarith [t.property.1], by linarith [t.property.2]⟩
 
 /-- The path `a`, then `e`, then `b`. -/
 def glue (a e b : C(I, S)) (h1 : a 1 = e 0) (h2 : e 1 = b 0) : C(I, S) :=

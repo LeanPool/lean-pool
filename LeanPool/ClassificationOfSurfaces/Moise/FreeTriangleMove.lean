@@ -830,8 +830,7 @@ theorem exists_transportedThinKitePatch_inter_boundaryEdge_subset_baseEndpoints
     (T : M.Triangle) (k : Fin 3)
     (htrace : frontier M.toPlaneComplex.support ∩ M.triangleCarrier T.val =
       segment ℝ (M.freeTriangleOrder T k 0) (M.freeTriangleOrder T k 1))
-    (e : Finset M.Vertex) (he : M.IsBoundaryEdge e)
-    (hne : e ≠ M.freeTriangleBaseEdge T k) :
+    (e : Finset M.Vertex) (he : M.IsBoundaryEdge e) (hne : e ≠ M.freeTriangleBaseEdge T k) :
     ∃ ε : ℝ, 0 < ε ∧ ∀ δ : ℝ, 0 < δ → δ < ε →
       transportedThinKitePatch (M.freeTriangleAffineEquiv T k) δ ∩
           convexHull ℝ (M.position '' (e : Set M.Vertex)) ⊆
@@ -847,24 +846,20 @@ theorem exists_transportedThinKitePatch_inter_boundaryEdge_subset_baseEndpoints
     apply hvw
     apply M.position_injective
     simpa [a, b] using congrArg E hab
-  have hcarrier :
-      convexHull ℝ (M.position '' (({v, w} : Finset M.Vertex) : Set M.Vertex)) =
+  have hcarrier : convexHull ℝ (M.position '' (({v, w} : Finset M.Vertex) : Set M.Vertex)) =
         segment ℝ (M.position v) (M.position w) := by
     rw [show M.position '' (({v, w} : Finset M.Vertex) : Set M.Vertex) =
       {M.position v, M.position w} by ext p; simp]
     exact convexHull_pair _ _
-  have hsegmentImage : E '' segment ℝ a b =
-      segment ℝ (M.position v) (M.position w) := by
+  have hsegmentImage : E '' segment ℝ a b = segment ℝ (M.position v) (M.position w) := by
     calc
       E '' segment ℝ a b = segment ℝ (E a) (E b) :=
         image_segment ℝ E.toAffineMap a b
       _ = segment ℝ (M.position v) (M.position w) := by simp [a, b]
   have hbaseEdge := M.freeTriangleBaseEdge_mem_edges T k
-  have hcommonCard :
-      (({v, w} : Finset M.Vertex) ∩ M.freeTriangleBaseEdge T k).card ≤ 1 := by
+  have hcommonCard : (({v, w} : Finset M.Vertex) ∩ M.freeTriangleBaseEdge T k).card ≤ 1 := by
     by_contra hcard
-    have hcardTwo :
-        (({v, w} : Finset M.Vertex) ∩ M.freeTriangleBaseEdge T k).card = 2 := by
+    have hcardTwo : (({v, w} : Finset M.Vertex) ∩ M.freeTriangleBaseEdge T k).card = 2 := by
       have hle := Finset.card_le_card
         (Finset.inter_subset_left : ({v, w} : Finset M.Vertex) ∩
           M.freeTriangleBaseEdge T k ⊆ {v, w})

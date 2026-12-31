@@ -94,10 +94,10 @@ private theorem continuousKSeminormIntegral_eq_low_add_root
 
 private theorem normalizedContinuousKRootCoefficient
     {A : ℝ} (honeA : 1 ≤ A) (s : FractionalOrder) :
-    1 + ENNReal.ofReal (2 * s.1) *
-        ENNReal.ofReal ((Real.rpow A (2 * s.1) - 1) / (2 * s.1)) =
-      (ENNReal.ofReal A) ^ (2 * s.1) := by
-  let p : ℝ := 2 * s.1
+    1 + ENNReal.ofReal (2 * s.val) *
+        ENNReal.ofReal ((Real.rpow A (2 * s.val) - 1) / (2 * s.val)) =
+      (ENNReal.ofReal A) ^ (2 * s.val) := by
+  let p : ℝ := 2 * s.val
   let x : ℝ := Real.rpow A p
   let q : ℝ := (x - 1) / p
   have hA : 0 < A := zero_lt_one.trans_le honeA
@@ -140,16 +140,16 @@ theorem exists_unitCubeDirichletContinuousKNormalizedEnergyBound
         CubeDirichletDivergenceProblem (originCube d 0) w h →
           ((unitCenteredCubeDomain d).normalizedEuclideanLpENorm
                 (2 : ℝ≥0∞) (unitCubeGradientEuclideanL2Field w)) ^ 2 +
-              ENNReal.ofReal (2 * s.1) *
+              ENNReal.ofReal (2 * s.val) *
                 (∫⁻ t in Set.Ioo (0 : ℝ) 1,
-                  continuousKSeminormIntegrand s.1
+                  continuousKSeminormIntegrand s.val
                     (unitCubeGradientEuclideanL2Field w) t) ≤
-            (ENNReal.ofReal A) ^ (2 * s.1) *
+            (ENNReal.ofReal A) ^ (2 * s.val) *
               (((unitCenteredCubeDomain d).normalizedEuclideanLpENorm
                     (2 : ℝ≥0∞) h) ^ 2 +
-                ENNReal.ofReal (2 * s.1) *
+                ENNReal.ofReal (2 * s.val) *
                   ∫⁻ t in Set.Ioo (0 : ℝ) 1,
-                    continuousKSeminormIntegrand s.1 h t) := by
+                    continuousKSeminormIntegrand s.val h t) := by
   rcases exists_unitCubeDirichletContinuousKIntegralSplitBound d with
     ⟨A, honeA, hsplit⟩
   have hA : 0 < A := zero_lt_one.trans_le honeA
@@ -164,15 +164,15 @@ theorem exists_unitCubeDirichletContinuousKNormalizedEnergyBound
   let Lin : ℝ≥0∞ :=
     (unitCenteredCubeDomain d).normalizedEuclideanLpENorm (2 : ℝ≥0∞) h
   let Ilow : ℝ≥0∞ :=
-    ∫⁻ t in Set.Ioo (0 : ℝ) A⁻¹, continuousKSeminormIntegrand s.1 out t
+    ∫⁻ t in Set.Ioo (0 : ℝ) A⁻¹, continuousKSeminormIntegrand s.val out t
   let Iroot : ℝ≥0∞ :=
-    ∫⁻ t in Set.Ioo A⁻¹ (1 : ℝ), continuousKSeminormIntegrand s.1 out t
+    ∫⁻ t in Set.Ioo A⁻¹ (1 : ℝ), continuousKSeminormIntegrand s.val out t
   let Iin : ℝ≥0∞ :=
-    ∫⁻ t in Set.Ioo (0 : ℝ) 1, continuousKSeminormIntegrand s.1 h t
-  let p : ℝ≥0∞ := ENNReal.ofReal (2 * s.1)
-  let c : ℝ≥0∞ := (ENNReal.ofReal A) ^ (2 * s.1)
+    ∫⁻ t in Set.Ioo (0 : ℝ) 1, continuousKSeminormIntegrand s.val h t
+  let p : ℝ≥0∞ := ENNReal.ofReal (2 * s.val)
+  let c : ℝ≥0∞ := (ENNReal.ofReal A) ^ (2 * s.val)
   let q : ℝ≥0∞ :=
-    ENNReal.ofReal ((Real.rpow A (2 * s.1) - 1) / (2 * s.1))
+    ENNReal.ofReal ((Real.rpow A (2 * s.val) - 1) / (2 * s.val))
   have henergy : Lout ≤ Lin := by
     simpa only [Lout, Lin, out] using
       unitCubeDirichletDivergence_normalizedEuclideanLpENorm_grad_le h w hproblem
@@ -183,18 +183,18 @@ theorem exists_unitCubeDirichletContinuousKNormalizedEnergyBound
   have hroot' : Iroot ≤ q * Lin ^ 2 := by
     simpa only [Iroot, q, Lin, out] using hroot
   have hinterval :
-      (∫⁻ t in Set.Ioo (0 : ℝ) 1, continuousKSeminormIntegrand s.1 out t) =
+      (∫⁻ t in Set.Ioo (0 : ℝ) 1, continuousKSeminormIntegrand s.val out t) =
         Ilow + Iroot := by
     simpa only [Ilow, Iroot] using
-      continuousKSeminormIntegral_eq_low_add_root hzeroInv hinvOne s.1 out
+      continuousKSeminormIntegral_eq_low_add_root hzeroInv hinvOne s.val out
   have hcoefficient : 1 + p * q = c := by
     simpa only [p, q, c] using normalizedContinuousKRootCoefficient honeA s
   change Lout ^ 2 + p *
-      (∫⁻ t in Set.Ioo (0 : ℝ) 1, continuousKSeminormIntegrand s.1 out t) ≤
+      (∫⁻ t in Set.Ioo (0 : ℝ) 1, continuousKSeminormIntegrand s.val out t) ≤
     c * (Lin ^ 2 + p * Iin)
   calc
     Lout ^ 2 + p *
-        (∫⁻ t in Set.Ioo (0 : ℝ) 1, continuousKSeminormIntegrand s.1 out t) =
+        (∫⁻ t in Set.Ioo (0 : ℝ) 1, continuousKSeminormIntegrand s.val out t) =
       Lout ^ 2 + p * (Ilow + Iroot) := by rw [hinterval]
     _ ≤ Lin ^ 2 + p * (c * Iin + q * Lin ^ 2) := by
       have hscaled : p * (Ilow + Iroot) ≤

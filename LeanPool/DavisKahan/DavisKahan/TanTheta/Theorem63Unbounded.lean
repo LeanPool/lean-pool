@@ -92,7 +92,7 @@ noncomputable def Theorem63TrialData.ofUnbounded
     exact h x y
   action_eq := fun z => rfl
   residual_orthogonal := fun z z' =>
-    Submodule.inner_left_of_mem_orthogonal z'.2 (D.residual_mem_orthogonal z)
+    Submodule.inner_left_of_mem_orthogonal z'.property (D.residual_mem_orthogonal z)
 
 /-- The action of the unbounded trial data is the operator's own action. -/
 theorem Theorem63TrialData.ofUnbounded_action

@@ -131,9 +131,9 @@ theorem MForm.smul_mem_omegaSpace_iff {Θ₀ : MForm X} (h₀ : Θ₀ ≠ 0) {h 
 /-- The forward leg of the D11 bridge: multiplication by `θ₀`, `L(D+K) →ₗ Ω(D)`. -/
 noncomputable def linSysToOmega {Θ₀ : MForm X} (h₀ : Θ₀ ≠ 0) (D : Divisor X) :
     LinSys (D + canonicalDivisorOf Θ₀) →ₗ[ℂ] MForm.OmegaSpace D where
-  toFun h := ⟨h.1 • Θ₀, (MForm.smul_mem_omegaSpace_iff h₀).2 h.2⟩
-  map_add' a b := Subtype.ext (add_smul a.1 b.1 Θ₀)
-  map_smul' c a := Subtype.ext (smul_assoc c a.1 Θ₀)
+  toFun h := ⟨h.val • Θ₀, (MForm.smul_mem_omegaSpace_iff h₀).2 h.property⟩
+  map_add' a b := Subtype.ext (add_smul a.val b.val Θ₀)
+  map_smul' c a := Subtype.ext (smul_assoc c a.val Θ₀)
 
 /-- **D11 (Forster 17.4 / Miranda `Ω_D ≅ O_{D+K}`)**: multiplication by a fixed nonzero
 reference `θ₀` (with `K := canonicalDivisorOf θ₀`) is a linear equivalence `Ω(D) ≅ L(D+K)`. -/
@@ -143,8 +143,9 @@ noncomputable def ΩIsoLinSys {Θ₀ : MForm X} (h₀ : Θ₀ ≠ 0) (D : Diviso
     ⟨fun a b hab =>
       Subtype.ext (MForm.smul_left_injective h₀ (congrArg Subtype.val hab)),
      fun t => by
-      obtain ⟨h, hh⟩ := MForm.exists_smul_eq h₀ t.1
-      exact ⟨⟨h, (MForm.smul_mem_omegaSpace_iff h₀).1 (hh ▸ t.2)⟩, Subtype.ext hh.symm⟩⟩).symm
+      obtain ⟨h, hh⟩ := MForm.exists_smul_eq h₀ t.val
+      exact ⟨⟨h, (MForm.smul_mem_omegaSpace_iff h₀).1 (hh ▸ t.property)⟩,
+          Subtype.ext hh.symm⟩⟩).symm
 
 omit [CompactSpace X] in
 /-- D11's dimension dictionary: `i(D) = l(D + K)`. -/
@@ -323,7 +324,7 @@ def MLFormData.Realizes (μ : MLFormData X) (Θ : MForm X) : Prop :=
 
 /-- The total residue prescribed by the datum. -/
 noncomputable def MLFormData.totalRes (μ : MLFormData X) : ℂ :=
-  ∑ x ∈ μ.pts.attach, (μ.data x.1 x.2).coeff (chartAt ℂ x.1 x.1) (-1)
+  ∑ x ∈ μ.pts.attach, (μ.data x.val x.property).coeff (chartAt ℂ x.val x.val) (-1)
 
 theorem MLFormData.Realizes.resAt_eq {μ : MLFormData X} {Θ : MForm X} (h : μ.Realizes Θ)
     {x : X} (hx : x ∈ μ.pts) : Θ.resAt x = (μ.data x hx).coeff (chartAt ℂ x x) (-1) := by

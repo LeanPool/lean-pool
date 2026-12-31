@@ -580,7 +580,7 @@ theorem jqNModC_mem_of_div_primes {N : ℕ} [NeZero N] (ζ : Kˣ) (hζ : IsPrimi
   have hf' : qExpand K N (f : LaurentSeries K) = qExpand K N (jqNModC K d) := hf
   have hval : (f : LaurentSeries K) = jqNModC K d := qExpand_injective N hf'
   rw [← hval]
-  exact f.2
+  exact f.property
 
 theorem jqNModC_mem_of_div_prime_of_mul_prime {N : ℕ} [NeZero N] (ζ : Kˣ)
     (hζ : IsPrimitiveRoot (ζ : K) N)
@@ -708,7 +708,7 @@ theorem jqNModC_mem_of_div_prime_of_mul_prime {N : ℕ} [NeZero N] (ζ : Kˣ)
   have hf' : qExpand K N (f : LaurentSeries K) = qExpand K N (jqNModC K d) := hf
   have hval : (f : LaurentSeries K) = jqNModC K d := qExpand_injective N hf'
   rw [← hval]
-  exact f.2
+  exact f.property
 
 end W1
 end ModularCurve
@@ -911,7 +911,7 @@ theorem le_natDegree_minpoly_jqModC_eFull (ζ : Kˣ) (hζ : IsPrimitiveRoot (ζ 
         = algebraMap (eFull K p L₀) (LaurentSeries K) := by
       refine RingHom.ext fun x => ?_
       rw [RingHom.comp_apply]
-      exact qTwist_eq_self_of_mem_eFull p hvb x.2
+      exact qTwist_eq_self_of_mem_eFull p hvb x.property
     have h0 := minpoly.aeval (eFull K p L₀) (jqModC K)
     rw [Polynomial.aeval_def] at h0 ⊢
     have h1 :=
@@ -1037,7 +1037,7 @@ theorem finrank_adjoin_jqNModC_prime_of_not_mem' (F : IntermediateField K (Laure
       rintro ⟨f, hf⟩
       rw [halg] at hf
       have h3 : (f : LaurentSeries K) = jqNModC K p := qExpand_injective p (hf.trans hspread.symm)
-      exact hpF (h3 ▸ f.2)
+      exact hpF (h3 ▸ f.property)
     exact Polynomial.irreducible_of_transitive_ringAut _ hPmonic hPs (qTwistEquiv ζ) hσ _ _ p hroots
       hnodup hcycle hy₀
   have hmin : phiAtSeed data (⟨jqModC K, hj⟩ : F) = minpoly F (jqNModC K p) :=

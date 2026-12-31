@@ -165,8 +165,7 @@ theorem lem_extension_approximation_of_unit (hU : LatticeSmoothingUnitBound)
     (h₀ : Plane →ᵇ ℝ) (φ : TestFn) (a b A : ℝ) (ha : 0 < a) (hab : a ≤ b) :
     ∃ C δ₁ : ℝ, 0 < δ₁ ∧ ∀ δ : ℝ, 0 < δ → δ < δ₁ →
       ∀ ϑ ∈ Set.Icc (-A) A, ∀ t T : ℝ, 0 ≤ t → T - t ∈ Set.Icc a b → ∀ ε : ℝ, 0 < ε →
-        ∀ᶠ N : ℕ in atTop,
-          eLpNorm (fun ω => ∫ x, φ x *
+        ∀ᶠ N : ℕ in atTop, eLpNorm (fun ω => ∫ x, φ x *
             (kpzLatticeReversed ϑ N t T h₀ x ω - kpzLatticeReversedReg ϑ N t T δ h₀ x ω))
             2 disorderLaw ≤ ENNReal.ofReal (C * |Real.log δ| ^ (-(1 : ℝ) / 40) + ε) := by
   obtain ⟨Braw, hBraw⟩ := φ.continuous.bounded_above_of_compact_support φ.hasCompactSupport
@@ -189,8 +188,7 @@ theorem lem_extension_approximation_of_unit (hU : LatticeSmoothingUnitBound)
   let Kpow : ℝ := (2 : ℝ) ^ ((1 : ℝ) / 40)
   let C : ℝ := |CU| * Kpow + 1
   let Klog : ℝ := max |Real.log a| |Real.log b|
-  let δ₁ : ℝ := min (a / 2)
-    (min (a * δU) (Real.exp (-(2 * Klog + 1))))
+  let δ₁ : ℝ := min (a / 2) (min (a * δU) (Real.exp (-(2 * Klog + 1))))
   have hKpow : 0 < Kpow := by dsimp [Kpow]; positivity
   have hC : 0 < C := by dsimp [C]; positivity
   have hKlog : 0 ≤ Klog := by dsimp [Klog]; positivity
@@ -240,8 +238,7 @@ theorem lem_extension_approximation_of_unit (hU : LatticeSmoothingUnitBound)
   let M : ℕ := Mfun N
   have hMlow : a / 2 * (N : ℝ) ≤ (M : ℝ) := by simpa only [M, Mfun] using hclock.1
   have hMhigh : (M : ℝ) ≤ 2 * b * (N : ℝ) := by simpa only [M, Mfun] using hclock.2
-  have hMreal : 0 < (M : ℝ) := lt_of_lt_of_le
-    (mul_pos (by linarith : 0 < a / 2) hNreal) hMlow
+  have hMreal : 0 < (M : ℝ) := lt_of_lt_of_le (mul_pos (by linarith : 0 < a / 2) hNreal) hMlow
   have hMpos : 0 < M := by exact_mod_cast hMreal
   have htime : (N : ℝ) * t ≤ (N : ℝ) * T :=
     mul_le_mul_of_nonneg_left (by linarith [hgap.1]) (Nat.cast_nonneg N)
@@ -261,8 +258,7 @@ theorem lem_extension_approximation_of_unit (hU : LatticeSmoothingUnitBound)
     mul_le_mul_of_nonneg_left (le_add_of_nonneg_right hδ.le) (Nat.cast_nonneg N)
   have hceilDelta : evenCeil ((N : ℝ) * t) ≤ evenCeil ((N : ℝ) * (t + δ)) :=
     evenCeil_mono htimeDelta
-  have hKcast : (k : ℤ) =
-      (evenCeil ((N : ℝ) * (t + δ)) : ℤ) - evenCeil ((N : ℝ) * t) := by
+  have hKcast : (k : ℤ) = (evenCeil ((N : ℝ) * (t + δ)) : ℤ) - evenCeil ((N : ℝ) * t) := by
     dsimp [k]
     rw [Nat.cast_sub hceilDelta]
   have hJlo : (j : ℤ) ≤ (evenCeil (δ' * M) : ℤ) + 6 := by
@@ -281,8 +277,7 @@ theorem lem_extension_approximation_of_unit (hU : LatticeSmoothingUnitBound)
   have hcUpper : c ≤ 2 * b := (div_le_iff₀ hNreal).2 hMhigh
   have hcPos : 0 < c := lt_of_lt_of_le (by linarith : 0 < a / 2) hcLower
   let ψ : Plane → ℝ := fun y => c * φ (Real.sqrt c • y)
-  let h₀' : Plane →ᵇ ℝ := h₀.compContinuous
-    ⟨fun y => Real.sqrt c • y, by fun_prop⟩
+  let h₀' : Plane →ᵇ ℝ := h₀.compContinuous ⟨fun y => Real.sqrt c • y, by fun_prop⟩
   have hh₀' : ‖h₀'‖ ≤ ‖h₀‖ := by
     dsimp [h₀']
     exact BoundedContinuousFunction.norm_compContinuous_le h₀
@@ -298,8 +293,7 @@ theorem lem_extension_approximation_of_unit (hU : LatticeSmoothingUnitBound)
         rfl
       rw [he]
       exact φ.hasCompactSupport.comp_homeomorph e
-    change HasCompactSupport
-      ((fun _ : Plane => c) * fun y : Plane => φ (Real.sqrt c • y))
+    change HasCompactSupport ((fun _ : Plane => c) * fun y : Plane => φ (Real.sqrt c • y))
     exact hcomp.mul_left
   have hψL1eq : (∫ y, |ψ y|) = ∫ x, |φ x| := by
     have hscale := integral_plane_sqrt_scale hcPos (fun x : Plane => |φ x|)
@@ -313,17 +307,14 @@ theorem lem_extension_approximation_of_unit (hU : LatticeSmoothingUnitBound)
   have hψL1 : (∫ y, |ψ y|) ≤ M₁ := by simpa only [hψL1eq, M₁] using le_rfl
   have hψbound : ∀ y : Plane, |ψ y| ≤ M₂ := by
     intro y
-    have hfirst : c * |φ (Real.sqrt c • y)| ≤ c * B :=
-      mul_le_mul_of_nonneg_left (hB _) hcPos.le
-    have hsecond : c * B ≤ 2 * b * B :=
-      mul_le_mul_of_nonneg_right hcUpper hBpos.le
+    have hfirst : c * |φ (Real.sqrt c • y)| ≤ c * B := mul_le_mul_of_nonneg_left (hB _) hcPos.le
+    have hsecond : c * B ≤ 2 * b * B := mul_le_mul_of_nonneg_right hcUpper hBpos.le
     dsimp [ψ, M₂]
     rw [abs_mul, abs_of_pos hcPos]
     exact hfirst.trans hsecond
   have hUbound := hUeventM hMeven ϑ' hϑ' j k hj hk hJlo hJhi hKlo hKhi
     h₀' hh₀' ψ hψmeas hψcompact hψL1 hψbound
-  have hscaledEq :
-      (fun ω => latticeSmoothingError (criticalBeta ϑ N) N M k j h₀ φ ω) =
+  have hscaledEq : (fun ω => latticeSmoothingError (criticalBeta ϑ N) N M k j h₀ φ ω) =
         fun ω => latticeSmoothingError (criticalBeta ϑ' M) M M k j h₀' ψ ω := by
     funext ω
     have hscale := latticeSmoothingError_rescale (criticalBeta ϑ N)

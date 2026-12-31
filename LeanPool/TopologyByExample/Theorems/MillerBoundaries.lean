@@ -60,8 +60,8 @@ theorem SeparatingSet.preimage_subtype {F M : Set X} (hF : SeparatingSet F) (hM 
   obtain ⟨U, V, hU, hV, hdis, hUne, hVne, hcov⟩ := hF
   obtain ⟨u, huM, huU⟩ := hM.exists_mem_open hU hUne
   obtain ⟨v, hvM, hvV⟩ := hM.exists_mem_open hV hVne
-  refine ⟨Subtype.val ⁻¹' U, Subtype.val ⁻¹' V, hU.preimage continuous_subtype_val,
-    hV.preimage continuous_subtype_val, hdis.preimage Subtype.val,
+  refine ⟨Subtype.val ⁻¹' U, Subtype.val ⁻¹' V, hU.preimage continuous_subtypeVal,
+    hV.preimage continuous_subtypeVal, hdis.preimage Subtype.val,
     ⟨⟨u, huM⟩, huU⟩, ⟨⟨v, hvM⟩, hvV⟩, ?_⟩
   rw [← preimage_union, hcov, preimage_compl]
 

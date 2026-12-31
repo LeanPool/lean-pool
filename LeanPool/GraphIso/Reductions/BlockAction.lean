@@ -176,18 +176,18 @@ theorem blockMap_mul (hw : w.Valid n) (hbs : IsBlockList w bs) (hG : PermutesBlo
 /-- The action of `g ∈ G` on block indices. -/
 def blockPerm (hw : w.Valid n) (hbs : IsBlockList w bs) (hG : PermutesBlocks G bs) (g : G) :
     Perm (Fin bs.length) where
-  toFun t := ⟨blockMap n bs g t, (blockMap_spec hw hbs hG g.2 t.2).1⟩
-  invFun t := ⟨blockMap n bs (g⁻¹ : G) t, (blockMap_spec hw hbs hG (g⁻¹ : G).2 t.2).1⟩
+  toFun t := ⟨blockMap n bs g t, (blockMap_spec hw hbs hG g.property t.isLt).1⟩
+  invFun t := ⟨blockMap n bs (g⁻¹ : G) t, (blockMap_spec hw hbs hG (g⁻¹ : G).property t.isLt).1⟩
   left_inv t := by
     apply Fin.ext
     simp only
-    rw [← blockMap_mul hw hbs hG (g⁻¹ : G).2 g.2 t.2]
-    simp [blockMap_one hw hbs t.2]
+    rw [← blockMap_mul hw hbs hG (g⁻¹ : G).property g.property t.isLt]
+    simp [blockMap_one hw hbs t.isLt]
   right_inv t := by
     apply Fin.ext
     simp only
-    rw [← blockMap_mul hw hbs hG g.2 (g⁻¹ : G).2 t.2]
-    simp [blockMap_one hw hbs t.2]
+    rw [← blockMap_mul hw hbs hG g.property (g⁻¹ : G).property t.isLt]
+    simp [blockMap_one hw hbs t.isLt]
 
 /-- The action on block indices is a homomorphism. -/
 def blockHom (hw : w.Valid n) (hbs : IsBlockList w bs) (hG : PermutesBlocks G bs) :
@@ -195,10 +195,10 @@ def blockHom (hw : w.Valid n) (hbs : IsBlockList w bs) (hG : PermutesBlocks G bs
   toFun := blockPerm hw hbs hG
   map_one' := by
     ext t
-    exact blockMap_one hw hbs t.2
+    exact blockMap_one hw hbs t.isLt
   map_mul' g h := by
     ext t
-    exact blockMap_mul hw hbs hG g.2 h.2 t.2
+    exact blockMap_mul hw hbs hG g.property h.property t.isLt
 
 theorem blockHom_apply (hw : w.Valid n) (hbs : IsBlockList w bs) (hG : PermutesBlocks G bs)
     (g : G) (t : Fin bs.length) : (blockHom hw hbs hG g t).val = blockMap n bs g t := rfl
@@ -307,7 +307,7 @@ theorem extendHom_injective : Function.Injective (extendHom hw hbs hG) := by
   apply Subtype.ext
   ext y
   have := congrArg (fun π : Perm (Fin (n + bs.length)) => (π (Fin.castAdd _ y)).val) hgh
-  simpa [extendHom_lt hw hbs hG _ (show (Fin.castAdd bs.length y).val < n from y.2)] using this
+  simpa [extendHom_lt hw hbs hG _ (show (Fin.castAdd bs.length y).val < n from y.isLt)] using this
 
 /-- The represented extension: the arrays of `g`, then for each block the index of the image
 block, shifted by `n`. -/
@@ -404,14 +404,14 @@ theorem mem_pointwiseStab_extend {π : Perm (Fin (n + bs.length))} :
   rw [mem_pointwiseStab]
   constructor
   · rintro ⟨⟨g, rfl⟩, hfix⟩
-    refine ⟨g, ⟨g.2, fun b hb u hu => ?_⟩, rfl⟩
+    refine ⟨g, ⟨g.property, fun b hb u hu => ?_⟩, rfl⟩
     obtain ⟨t, ht, rfl⟩ := List.getElem_of_mem hb
     have hx := hfix (Fin.natAdd n ⟨t, ht⟩) (mem_blockWin.2 (by simp))
     have hval := congrArg Fin.val hx
     rw [extendHom_ge hw hbs hG g (by simp)] at hval
     simp only [Fin.val_natAdd, Nat.add_sub_cancel_left] at hval
     have hbm : blockMap n bs g t = t := by omega
-    obtain ⟨ht', himg⟩ := blockMap_spec hw hbs hG g.2 ht
+    obtain ⟨ht', himg⟩ := blockMap_spec hw hbs hG g.property ht
     have := himg u hu
     simp only [hbm] at this
     exact this

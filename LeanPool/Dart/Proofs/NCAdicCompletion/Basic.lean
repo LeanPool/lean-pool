@@ -141,7 +141,7 @@ theorem eval_of (n : ℕ) (x : M) : eval I M n (of I M x) = mkQ (I ^ n • ⊤ :
   rfl
 
 theorem eval_surjective (n : ℕ) : Function.Surjective (eval I M n) := fun x ↦
-  Quotient.inductionOn' x fun x ↦ ⟨of I M x, rfl⟩
+  Quotient.inductionOn x fun x ↦ ⟨of I M x, rfl⟩
 
 @[simp]
 theorem transitionMap_comp_eval_apply {m n : ℕ} (hmn : m ≤ n) (x : NCAdicCompletion I M) :

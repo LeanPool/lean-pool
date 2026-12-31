@@ -48,7 +48,7 @@ private theorem exists_dense_direction_sequence
 private theorem exists_dense_direction_below
     (D : Set Direction) (hDcount : D.Countable) (hDdense : Dense D)
     (ξ : Direction) :
-    ∃ ζ ∈ D, (ζ.1.1 : ℝ) < (ξ.1.1 : ℝ) := by
+    ∃ ζ ∈ D, (ζ.val.1 : ℝ) < (ξ.val.1 : ℝ) := by
   obtain ⟨seq, hseq, hseqDense⟩ := exists_dense_direction_sequence D hDcount hDdense
   obtain ⟨i, hleft, _⟩ :=
     LPP.GeodesicGeometry.exists_dense_directions_from_left seq hseqDense ξ
@@ -59,7 +59,7 @@ private theorem exists_dense_direction_below
 private theorem exists_dense_direction_above
     (D : Set Direction) (hDcount : D.Countable) (hDdense : Dense D)
     (ξ : Direction) :
-    ∃ ζ ∈ D, (ξ.1.1 : ℝ) < (ζ.1.1 : ℝ) := by
+    ∃ ζ ∈ D, (ξ.val.1 : ℝ) < (ζ.val.1 : ℝ) := by
   obtain ⟨seq, hseq, hseqDense⟩ := exists_dense_direction_sequence D hDcount hDdense
   obtain ⟨i, hright, _⟩ :=
     LPP.GeodesicGeometry.exists_dense_directions_from_right seq hseqDense ξ
@@ -76,7 +76,7 @@ theorem exists_no_jacobian_charge_event_for_process
     (hμ : NotAPointMass μ)
     (hneg : HasNegativePartMomentAbove μ 2)
     (hpos : HasPositivePartMomentAbove μ 4)
-    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.1)
+    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.val)
     (Q : GeodesicBusemannProcess μ g hμ
       (has_absolute_moment_above_two_of_part_moments μ hneg hpos))
     (D : Set Direction) (hDcount : D.Countable) (hDdense : Dense D) :
@@ -99,11 +99,11 @@ theorem exists_no_jacobian_charge_event_for_process
     let DDirection := {ζ : Direction // ζ ∈ D}
     let Bracket :=
       {p : DDirection × DDirection //
-        TiltStrictlyBefore (directionTilt g p.1.1) (directionTilt g p.2.1)}
+        TiltStrictlyBefore (directionTilt g p.1.val) (directionTilt g p.2.val)}
     let PositiveRational := {δ : ℚ // 0 < δ}
     let bad : Set WeightEnvironment :=
       ⋃ p : Bracket, ⋃ δ : PositiveRational, ⋃ z : Lattice,
-        markedEvent QP D p.1.1.1 p.1.2.1 δ.1 z
+        markedEvent QP D p.val.1.val p.val.2.val δ.val z
     let E : Set WeightEnvironment :=
       signEqualityEvent QP D ∩ badᶜ
     have : Countable DDirection := hDcount.to_subtype
@@ -115,11 +115,11 @@ theorem exists_no_jacobian_charge_event_for_process
       exact MeasurableSet.iUnion fun p => MeasurableSet.iUnion fun δ =>
         MeasurableSet.iUnion fun z =>
           (Proof.measurable_marked_events Q hShape D hDcount
-            p.1.1.1 p.1.2.1 δ.1 z).2.2
+            p.val.1.val p.val.2.val δ.val z).2.2
     have hNoBad : ∀ᵐ ω : WeightEnvironment ∂weightLaw μ, ω ∉ bad := by
       change ∀ᵐ ω : WeightEnvironment ∂weightLaw μ,
         ω ∉ ⋃ p : Bracket, ⋃ δ : PositiveRational, ⋃ z : Lattice,
-          markedEvent QP D p.1.1.1 p.1.2.1 δ.1 z
+          markedEvent QP D p.val.1.val p.val.2.val δ.val z
       simp only [Set.mem_iUnion, not_exists]
       apply ae_all_iff.mpr
       intro p
@@ -129,15 +129,16 @@ theorem exists_no_jacobian_charge_event_for_process
       intro z
       -- `eq:mark-stat` transfers the assumed origin nullity to this same site.
       have hNull : weightLaw μ
-          (markedEvent QP D p.1.1.1 p.1.2.1 δ.1 z) = 0 := by
+          (markedEvent QP D p.val.1.val p.val.2.val δ.val z) = 0 := by
         rw [(Proof.marked_event_stationarity Q hShape D hDcount
-          p.1.1.1 p.1.2.1 δ.1 z).2]
-        exact hOriginNull p.1.1.1 p.1.2.1 p.1.1.2 p.1.2.2 p.2 δ.1 δ.2
+          p.val.1.val p.val.2.val δ.val z).2]
+        exact hOriginNull p.val.1.val p.val.2.val p.val.1.property p.val.2.property p.property δ.val
+            δ.property
       rw [ae_iff]
       have hDoubleCompl :
           {ω : WeightEnvironment |
-            ¬ω ∉ markedEvent QP D p.1.1.1 p.1.2.1 δ.1 z} =
-            markedEvent QP D p.1.1.1 p.1.2.1 δ.1 z := by
+            ¬ω ∉ markedEvent QP D p.val.1.val p.val.2.val δ.val z} =
+            markedEvent QP D p.val.1.val p.val.2.val δ.val z := by
         ext ω
         simp
       rw [hDoubleCompl]
@@ -156,15 +157,15 @@ theorem exists_no_jacobian_charge_event_for_process
     obtain ⟨faceLeft, faceRight, hFaces, _hSameOrDisjoint, hSeparation⟩ :=
       Proof.gFace_interval_and_separation μ hμ hneg hpos g hShape
     have hSeparatedLeft {ζ ξ : Direction}
-        (hζ : (ζ.1.1 : ℝ) < ((faceLeft ξ).1.1 : ℝ)) :
-        ((faceRight ζ).1.1 : ℝ) < ((faceLeft ξ).1.1 : ℝ) := by
-      have hζ' : ζ.1.1 < (faceLeft ξ).1.1 := by exact_mod_cast hζ
+        (hζ : (ζ.val.1 : ℝ) < ((faceLeft ξ).val.1 : ℝ)) :
+        ((faceRight ζ).val.1 : ℝ) < ((faceLeft ξ).val.1 : ℝ) := by
+      have hζ' : ζ.val.1 < (faceLeft ξ).val.1 := by exact_mod_cast hζ
       exact_mod_cast (exterior_face_separation g faceLeft faceRight
         (fun η => (hFaces η).2.1) (fun η => (hFaces η).2.2) ξ ζ).1 hζ'
     have hSeparatedRight {ξ ζ : Direction}
-        (hζ : ((faceRight ξ).1.1 : ℝ) < (ζ.1.1 : ℝ)) :
-        ((faceRight ξ).1.1 : ℝ) < ((faceLeft ζ).1.1 : ℝ) := by
-      have hζ' : (faceRight ξ).1.1 < ζ.1.1 := by exact_mod_cast hζ
+        (hζ : ((faceRight ξ).val.1 : ℝ) < (ζ.val.1 : ℝ)) :
+        ((faceRight ξ).val.1 : ℝ) < ((faceLeft ζ).val.1 : ℝ) := by
+      have hζ' : (faceRight ξ).val.1 < ζ.val.1 := by exact_mod_cast hζ
       exact_mod_cast (exterior_face_separation g faceLeft faceRight
         (fun η => (hFaces η).2.1) (fun η => (hFaces η).2.2) ξ ζ).2 hζ'
     refine ⟨E, hEmeasurable, hEfull, ?_, ?_, ?_⟩
@@ -239,7 +240,7 @@ theorem exists_no_jacobian_charge_event
     (hμ : NotAPointMass μ)
     (hneg : HasNegativePartMomentAbove μ 2)
     (hpos : HasPositivePartMomentAbove μ 4)
-    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.1)
+    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.val)
     (P : DirectionIndexedBusemannProcess μ g)
     (D : Set Direction) (hDcount : D.Countable) (hDdense : Dense D) :
     ∃ E : Set WeightEnvironment,

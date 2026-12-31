@@ -66,7 +66,7 @@ theorem amplification_rankOne_faithfulDensityPurification
         (Real.sqrt i.1.re : ℂ) • lp.single 2 i x := by
   ext j
   simp only [hilbertAmplification_apply, faithfulDensityPurification_apply, rankOne_apply,
-    inner_smul_right_eq_smul, lp.coeFn_smul, Pi.smul_apply]
+    inner_smul_right_eq_smul, FunLike.coe_smul, Pi.smul_apply]
   by_cases h : j = i
   · subst j
     simp [inner_self_eq_norm_sq_to_K,

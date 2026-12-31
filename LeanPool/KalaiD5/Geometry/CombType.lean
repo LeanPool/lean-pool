@@ -108,7 +108,7 @@ theorem covBy_iff_rank_eq_add_one {X : Set E} (hX : PolytopeSet X) {K L : Face X
     -- A facet of `L` containing `K` lies strictly between `K` and `L`.
     have hL : PolytopeSet (L : Set E) := L.isFaceOf.polytopeSet hX
     have hLne : (L : Set E).Nonempty := by
-      rw [nonempty_iff_ne_empty, Ne, ← rank_eq_zero_iff]
+      rw [← ne_empty_iff_nonempty, Ne, ← rank_eq_zero_iff]
       omega
     obtain ⟨M', hKM', hM'⟩ := exists_le_rank_eq_finrank hL
       ⟨K, K.isFaceOf.of_subset L.isFaceOf h.lt.le⟩ fun hKL ↦ h.lt.ne (SetLike.coe_injective hKL)
@@ -128,7 +128,7 @@ theorem covBy_iff_rank_eq_add_one {X : Set E} (hX : PolytopeSet X) {K L : Face X
 theorem exists_covBy_rank_add_one {X : Set E} (hX : PolytopeSet X) {L : Face X} {n : ℕ}
     (hL : L.rank = n + 1) : ∃ K : Face X, K ⋖ L ∧ K.rank = n := by
   have hLne : (L : Set E).Nonempty := by
-    rw [nonempty_iff_ne_empty, Ne, ← rank_eq_zero_iff]
+    rw [← ne_empty_iff_nonempty, Ne, ← rank_eq_zero_iff]
     omega
   have hL : PolytopeSet (L : Set E) := L.isFaceOf.polytopeSet hX
   obtain ⟨K', -, hK'⟩ := exists_le_rank_eq_finrank hL ⟨∅, IsFaceOf.empty⟩

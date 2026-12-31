@@ -38,7 +38,7 @@ private theorem piece_range :
         let w (k : Fin 3) (i : Fin ((s k).count + 1)) := g k (τ k i)
         ∀ (k : Fin 3), ∀ (r : Fin ((s k).count)), Set.range (fun t : Set.Icc ((s k).time
             r.castSucc) ((s k).time r.succ) =>
-            g k ⟨t.1, by
+            g k ⟨t.val, by
               constructor
               · exact (τ k r.castSucc).property.1.trans t.property.1
               · exact t.property.2.trans (τ k r.succ).property.2⟩) =
@@ -52,10 +52,10 @@ private theorem piece_range :
   let hi := τ k r.succ
   obtain ⟨A, B, hA⟩ := (s k).affine_on r
   have affine (t : Set.Icc t0 t1) :
-      g k ⟨t.1, by
+      g k ⟨t.val, by
         constructor
         · exact lo.property.1.trans t.property.1
-        · exact t.property.2.trans hi.property.2⟩ = A + t.1 • B :=
+        · exact t.property.2.trans hi.property.2⟩ = A + t.val • B :=
     hA _ t.property.1 t.property.2
   have affine0 : w k r.castSucc = A + t0 • B := by
     exact hA lo (by rfl) hlt.le
@@ -65,7 +65,7 @@ private theorem piece_range :
   ext x
   constructor
   · rintro ⟨t, rfl⟩
-    let u := (t.1 - t0) / (t1 - t0)
+    let u := (t.val - t0) / (t1 - t0)
     have hu0 : 0 ≤ u := by
       dsimp [u]
       apply div_nonneg _ (sub_nonneg.mpr hlt.le)
@@ -75,12 +75,12 @@ private theorem piece_range :
       rw [div_le_one (sub_pos.mpr hlt)]
       linarith [t.property.2]
     refine ⟨u, ⟨hu0, hu1⟩, ?_⟩
-    have hrel : u * (t1 - t0) = t.1 - t0 := by
+    have hrel : u * (t1 - t0) = t.val - t0 := by
       dsimp [u]
       exact div_mul_cancel₀ _ (sub_ne_zero.mpr (ne_of_gt hlt))
-    have hlin : t.1 = (1 - u) * t0 + u * t1 := by nlinarith [hrel]
+    have hlin : t.val = (1 - u) * t0 + u * t1 := by nlinarith [hrel]
     change (1 - u) • w k r.castSucc + u • w k r.succ =
-      g k ⟨t.1, by
+      g k ⟨t.val, by
         constructor
         · exact lo.property.1.trans t.property.1
         · exact t.property.2.trans hi.property.2⟩
@@ -91,12 +91,12 @@ private theorem piece_range :
       constructor <;> nlinarith [hu.1, hu.2, hlt]
     ⟩
     refine ⟨t, ?_⟩
-    change g k ⟨t.1, by
+    change g k ⟨t.val, by
         constructor
         · exact lo.property.1.trans t.property.1
         · exact t.property.2.trans hi.property.2⟩ = x
     rw [affine t]
-    have heq : t.1 = (1 - u) * t0 + u * t1 := by
+    have heq : t.val = (1 - u) * t0 + u * t1 := by
       dsimp [t]
       ring
     rw [heq]
@@ -412,7 +412,7 @@ private theorem arc_covered :
                                 fun t :
                                 Set.Icc ((s k).time r.castSucc) ((s k).time r.succ) =>
                                 g k
-                                ⟨t.1, by
+                                ⟨t.val, by
                                 constructor
                                 · exact (τ k r.castSucc).property.1.trans t.property.1
                                 · exact t.property.2.trans (τ k r.succ).property.2⟩) =
@@ -961,7 +961,7 @@ private theorem piece_start_corner :
         let w (k : Fin 3) (i : Fin ((s k).count + 1)) := g k (τ k i)
         (∀ (k : Fin 3), ∀ (r : Fin ((s k).count)), Set.range (fun t : Set.Icc ((s k).time
             r.castSucc) ((s k).time r.succ) =>
-            g k ⟨t.1, by
+            g k ⟨t.val, by
               constructor
               · exact (τ k r.castSucc).property.1.trans t.property.1
               · exact t.property.2.trans (τ k r.succ).property.2⟩) =
@@ -973,7 +973,7 @@ private theorem piece_start_corner :
   intro ι P D f g hi h0 s τ w piece_range v k r x hx hc
   rw [← piece_range k r] at hx
   obtain ⟨t, ht⟩ := Set.mem_range.mp hx
-  let u : Set.Icc (0 : Real) 1 := ⟨t.1,
+  let u : Set.Icc (0 : Real) 1 := ⟨t.val,
     (τ k r.castSucc).property.1.trans t.property.1,
     t.property.2.trans (τ k r.succ).property.2⟩
   have htu : g k u = x := by simpa [u] using ht
@@ -1012,7 +1012,7 @@ private theorem piece_finish_corner :
         let w (k : Fin 3) (i : Fin ((s k).count + 1)) := g k (τ k i)
         (∀ (k : Fin 3), ∀ (r : Fin ((s k).count)), Set.range (fun t : Set.Icc ((s k).time
             r.castSucc) ((s k).time r.succ) =>
-            g k ⟨t.1, by
+            g k ⟨t.val, by
               constructor
               · exact (τ k r.castSucc).property.1.trans t.property.1
               · exact t.property.2.trans (τ k r.succ).property.2⟩) =
@@ -1025,7 +1025,7 @@ private theorem piece_finish_corner :
   intro ι P D f g hi h1 s τ w piece_range v k r x hx hc
   rw [← piece_range k r] at hx
   obtain ⟨t, ht⟩ := Set.mem_range.mp hx
-  let u : Set.Icc (0 : Real) 1 := ⟨t.1,
+  let u : Set.Icc (0 : Real) 1 := ⟨t.val,
     (τ k r.castSucc).property.1.trans t.property.1,
     t.property.2.trans (τ k r.succ).property.2⟩
   have htu : g k u = x := by simpa [u] using ht
@@ -1061,7 +1061,7 @@ private theorem piece_overlap_forward :
         let w (k : Fin 3) (i : Fin ((s k).count + 1)) := g k (τ k i)
         (∀ (k : Fin 3), ∀ (r : Fin ((s k).count)), Set.range (fun t : Set.Icc ((s k).time
             r.castSucc) ((s k).time r.succ) =>
-            g k ⟨t.1, by
+            g k ⟨t.val, by
               constructor
               · exact (τ k r.castSucc).property.1.trans t.property.1
               · exact t.property.2.trans (τ k r.succ).property.2⟩) =
@@ -1073,10 +1073,10 @@ private theorem piece_overlap_forward :
   intro g hi s τ w piece_range k r r' hlt x hx hx'
   obtain ⟨t, ht⟩ := Set.mem_range.mp ((piece_range k r).symm ▸ hx)
   obtain ⟨t', ht'⟩ := Set.mem_range.mp ((piece_range k r').symm ▸ hx')
-  let u : Set.Icc (0 : Real) 1 := ⟨t.1,
+  let u : Set.Icc (0 : Real) 1 := ⟨t.val,
     (τ k r.castSucc).property.1.trans t.property.1,
     t.property.2.trans (τ k r.succ).property.2⟩
-  let u' : Set.Icc (0 : Real) 1 := ⟨t'.1,
+  let u' : Set.Icc (0 : Real) 1 := ⟨t'.val,
     (τ k r'.castSucc).property.1.trans t'.property.1,
     t'.property.2.trans (τ k r'.succ).property.2⟩
   have htu : g k u = x := by simpa [u] using ht
@@ -1620,7 +1620,7 @@ theorem P3913T1RoutedFaceSubdivision :
   let p : Fin (n + 3) → Real × Real := fun i => q (Fin.cast hM i)
   have piece_range (k : Fin 3) (r : Fin ((s k).count)) :
       Set.range (fun t : Set.Icc ((s k).time r.castSucc) ((s k).time r.succ) =>
-        g k ⟨t.1, by
+        g k ⟨t.val, by
           constructor
           · exact (τ k r.castSucc).property.1.trans t.property.1
           · exact t.property.2.trans (τ k r.succ).property.2⟩) =
@@ -1667,7 +1667,7 @@ theorem P3913T1RoutedFaceSubdivision :
       rw [← piece_range k r] at hx
       obtain ⟨t, ht⟩ := Set.mem_range.mp hx
       rw [← hr k]
-      refine ⟨⟨t.1, ⟨(τ k r.castSucc).property.1.trans t.property.1,
+      refine ⟨⟨t.val, ⟨(τ k r.castSucc).property.1.trans t.property.1,
         t.property.2.trans (τ k r.succ).property.2⟩⟩, ?_⟩
       simpa using ht)
   have piece_start_corner (k : Fin 3) (r : Fin (s k).count) (x : Real × Real)

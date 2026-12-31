@@ -609,9 +609,13 @@ private theorem section_of_smooth {A E : Type u} [CommRing A] [Field E] [Algebra
   let π : TrivSqZeroExt E E →ₐ[A] E :=
     { (TrivSqZeroExt.fstHom E E E).toRingHom with commutes' := hq }
   have ep : Function.Surjective π := fun x => ⟨(x, 0), rfl⟩
-  have hn : IsNilpotent (RingHom.ker π) := ⟨2, TrivSqZeroExt.kerIdeal_sq E E⟩
+  have hn : IsNilpotent (RingHom.ker (π : TrivSqZeroExt E E →+* E)) := by
+    have hk : RingHom.ker (π : TrivSqZeroExt E E →+* E) = TrivSqZeroExt.kerIdeal E E :=
+      Ideal.ext fun x => Iff.rfl
+    exact ⟨2, by rw [hk]; exact TrivSqZeroExt.kerIdeal_sq E E⟩
   let f := Algebra.FormallySmooth.liftOfSurjective (AlgHom.id A E) π ep hn
-  exact ⟨f.toRingHom, Algebra.FormallySmooth.liftOfSurjective_apply _ π ep hn, f.commutes⟩
+  refine ⟨f.toRingHom, fun a => ?_, f.commutes⟩
+  exact Algebra.FormallySmooth.liftOfSurjective_apply (AlgHom.id A E) π ep hn a
 
 open scoped IntermediateField.algebraAdjoinAdjoin in
 theorem lift_independent {K E : Type u} [Field K] [Field E] [Algebra K E] [CharZero E]
@@ -862,15 +866,15 @@ def discreteBranch (φ : O →ₐ[K] K) (t : O) (hne : t ≠ 0) (hz : φ t = 0)
       ∀ x : O, ∃ a b : B, (b : E)⁻¹ ∈ O ∧ (x : E) = (a : E) / (b : E)) : Branch K E (t : E) := by
   let π := (exists_irreducible O).choose
   have hirr : Irreducible π := (exists_irreducible O).choose_spec
-  have hker : RingHom.ker φ = Ideal.span {π} :=
-    (IsLocalRing.eq_maximalIdeal (RingHom.ker_isMaximal_of_surjective φ
+  have hker : RingHom.ker (φ : O →+* K) = Ideal.span {π} :=
+    (IsLocalRing.eq_maximalIdeal (RingHom.ker_isMaximal_of_surjective (φ : O →+* K)
       (fun x => ⟨algebraMap K O x, by simp⟩))).trans ((irreducible_iff_uniformizer π).mp hirr)
   refine ⟨O, φ, mem_or_inv O, π, by simpa using hirr.ne_zero, ?_, ?_, ?_,
     clear_denominator O π hirr, gen⟩
-  · change π ∈ RingHom.ker φ
+  · change π ∈ RingHom.ker (φ : O →+* K)
     rw [hker, Ideal.mem_span_singleton]
   · intro x
-    have hx : x - algebraMap K O (φ x) ∈ RingHom.ker φ := by simp
+    have hx : x - algebraMap K O (φ x) ∈ RingHom.ker (φ : O →+* K) := by simp
     rw [hker, Ideal.mem_span_singleton] at hx
     obtain ⟨b, hb⟩ := hx
     exact ⟨b, congrArg Subtype.val (sub_eq_iff_eq_add'.mp hb)⟩

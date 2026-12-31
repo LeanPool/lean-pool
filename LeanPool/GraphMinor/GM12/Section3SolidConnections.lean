@@ -43,7 +43,7 @@ theorem isPathConnected_of_isArcConnected
   · obtain ⟨L, hLX, φ, hφ0, hφ1⟩ := hX a ha b hb hab
     let p : Path a b := {
       toFun := fun t => (φ t).val
-      continuous_toFun := continuous_subtype_val.comp φ.continuous
+      continuous_toFun := continuous_subtypeVal.comp φ.continuous
       source' := hφ0
       target' := hφ1 }
     exact ⟨p, fun t => hLX (φ t).property⟩
@@ -69,7 +69,7 @@ theorem locallyPathConnectedSpace_of_isLocallyArcConnected
     apply IsInducing.subtypeVal.isPathConnected_iff.mpr
     rw [Subtype.image_preimage_coe]
     exact isPathConnected_of_isArcConnected hArc ⟨x.val, x.property, hxA'⟩
-  refine ⟨Subtype.val ⁻¹' A', (hA'.preimage continuous_subtype_val).mem_nhds hxA', hpath, ?_⟩
+  refine ⟨Subtype.val ⁻¹' A', (hA'.preimage continuous_subtypeVal).mem_nhds hxA', hpath, ?_⟩
   intro y hy
   apply hUO
   rw [← hpre]
@@ -110,7 +110,7 @@ theorem isLocallyArcConnected_of_locallyPathConnectedSpace
     [LocallyPathConnectedSpace X] : IsLocallyArcConnected X := by
   intro x hx A hA hxA
   let y : X := ⟨x, hx⟩
-  have hU : IsOpen ((Subtype.val : X → S) ⁻¹' A) := hA.preimage continuous_subtype_val
+  have hU : IsOpen ((Subtype.val : X → S) ⁻¹' A) := hA.preimage continuous_subtypeVal
   obtain ⟨W, ⟨hW, hyW, hpath⟩, hWU⟩ :=
     (isOpen_isPathConnected_basis y).mem_iff.mp (hU.mem_nhds hxA)
   obtain ⟨B, hB, hpre⟩ := IsInducing.subtypeVal.isOpen_iff.mp hW
@@ -133,6 +133,6 @@ theorem isLocallyArcConnected_of_locallyPathConnectedSpace
       rw [← hpre]
       exact hzB
   rw [← himage]
-  exact isArcConnected_of_isPathConnected (hpath.image continuous_subtype_val)
+  exact isArcConnected_of_isPathConnected (hpath.image continuous_subtypeVal)
 
 end GraphMinor.GM12

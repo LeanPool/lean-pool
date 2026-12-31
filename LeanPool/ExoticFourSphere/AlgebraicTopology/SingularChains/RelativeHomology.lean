@@ -157,9 +157,9 @@ lemma q_pair (i : (inducedMap R f).IsQuasiIso)
 
 -- change sets of relativity top/relative.
 lemma homeo (e : X ≃ₜ Y) (p : IsOpen V) :
-    (inducedRelativeMap R (e ⁻¹' V) V e (fun _ h=>h)).IsQuasiIso :=
-    excision R (e:C(X,Y)) p e.isOpenEmbedding (by rw [show range (e:C(X,Y))=univ from
-      e.surjective.range_eq,univ_union])
+    (inducedRelativeMap R (e ⁻¹' V) V e.toContinuousMap (fun _ h => h)).IsQuasiIso :=
+  excision R e.toContinuousMap p e.isOpenEmbedding (by
+    rw [show range e.toContinuousMap = univ from e.surjective.range_eq, univ_union])
 end Rel
 end
 end AlgebraicTopology.SingularChains

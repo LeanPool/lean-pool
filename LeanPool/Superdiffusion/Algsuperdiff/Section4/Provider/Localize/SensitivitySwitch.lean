@@ -123,7 +123,7 @@ theorem lambdaAnnulusAtom_eq_inv_lambdaSq (M : ABKModel d) (k : ℤ)
     (v : Fin d → ℤ) (omega : Cutoff.CutoffSample d) :
     Support.lambdaAnnulusAtom M k (Support.triadicLatticePoint (k - 2) v) omega =
       (Ch02.lambdaSq (latticeCube (k - 2) v) M.gamma
-        Support.coarseEllipticityExponentTwo.1
+        Support.coarseEllipticityExponentTwo.val
         (Cutoff.coefficientCutoffTriadicCoeffFamily M (k - 2) omega))⁻¹ := by
   have hshift := triadicCubeShift_latticeCube (d := d) (k - 2) v
   have hswap :=

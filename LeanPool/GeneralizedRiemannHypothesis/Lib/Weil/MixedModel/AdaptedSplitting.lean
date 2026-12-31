@@ -37,7 +37,7 @@ variable (V V₀)
 
 @[simp] lemma Space.ratMap_mul_toAdele i (k : Matrix n₀ p E) :
     V.ratMap V₀ i * ((↑V₀.x : Matrix _ _ _)⁻¹ * k.map toAdele) =
-      V.x⁻¹.1 * (i * k).map toAdele := by simp
+      V.x⁻¹.val * (i * k).map toAdele := by simp
 
 lemma Space.ratMap_mul_ratMap i k : V.ratMap V₀ i * V₀.ratMap V₁ k = V.ratMap V₁ (i * k) := by simp
 
@@ -59,7 +59,8 @@ first. -/
 lemma Space.Splitting.zeroTerm_comp f : (D.comp D').zeroTerm f = D'.zeroTerm (D.zeroTerm f) := by
   ext
   rw [zeroTerm_apply, ← quotMean_quotMean (_root_.GRH.ratVectors ..) _ (_root_.GRH.ratVectors ..)
-    (.mk' ..) (Homeomorph.sumArrowHomeomorphProdArrow.3.comp continuous_swap) _ (⟨(_, _),
+    (.mk' ..) (Homeomorph.sumArrowHomeomorphProdArrow.continuous_invFun.comp continuous_swap) _
+    (⟨(_, _),
     Sum.elim_comp_inl_inr ·⟩)]
   · simp_all only [iAdelic, ratMap, coe_units_inv, comp, Matrix.map_mul, Matrix.mul_assoc, kAdelic,
       fromCols_map, mul_fromCols, Prod.fst_swap, Prod.snd_swap, AddMonoidHom.mk'_apply,
@@ -86,11 +87,11 @@ variable {E : Type} [Field.{0} E] [CMType E] [WeilData E] {n : Type} (p : Type) 
 isotropic frame k of a splitting of V over some space V₀. -/
 lemma Space.exists_splitting {s p} [Fintype.{0} p] (V : Space E q s) {k} (hk : HasLeftInv k)
     (h : kᴴ * V.J * k = 0) : ∃ m s₀ V₀ D, (D : V.Splitting (V₀ : Space E (Fin m) s₀) p).k = k := by
-  let X := (V.x⁻¹.1 * k.map toAdele).map (evalInf Classical.ofNonempty)
+  let X := (V.x⁻¹.val * k.map toAdele).map (evalInf Classical.ofNonempty)
   have hc ε : p ↪ s ⁻¹' {ε} := (Function.Embedding.truncOfCardLE (by
     trans X.rank
     · simpa [X, ← Matrix.map_mul, hk.choose_spec] using
-        ((hk.choose.map toAdele * V.x.1).map (evalInf Classical.ofNonempty)).rank_mul_le_right X
+        ((hk.choose.map toAdele * V.x.val).map (evalInf Classical.ofNonempty)).rank_mul_le_right X
     · grw [← rank_conjTranspose_mul_self, show Xᴴ * X = ε • Xᴴ * (signMatrix s + ↑ε) * X by
         fin_cases ε <;> simpa [-conjTranspose_map_toAdele, X, h, stdForm] using!
           congr($(V.gram_at_point_eq_map k k).map (evalInf _)), rank_mul_le_left, rank_mul_le_right]
@@ -105,8 +106,8 @@ lemma Space.exists_splitting {s p} [Fintype.{0} p] (V : Space E q s) {k} (hk : H
     change (hypSigns p ⊕ᵥ (s ∘ e ∘ Sum.inr)) (e.symm (e j)) = s (e j)
     rw [e.symm_apply_apply]
     rcases j with (j | j) | j
-    · exact ((hc 1 j).2).symm
-    · exact ((hc (-1) j).2).symm
+    · exact ((hc 1 j).property).symm
+    · exact ((hc (-1) j).property).symm
     · rfl))).choose_spec)
     (by simp +arith [← card_congr e])
   exact ⟨_, _, _, splittingOfGram _ ((U.gram_invariant ..).trans D.gram_eq_hypSum) D.card_eq,

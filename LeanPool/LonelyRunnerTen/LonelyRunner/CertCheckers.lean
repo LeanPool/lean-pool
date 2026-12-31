@@ -186,7 +186,7 @@ theorem sumFin_cost_eq_filter (K d : ℕ) (r : Fin K → ℕ) :
 def isDiagMod (K d : ℕ) (m : Fin K → ℕ) : Bool :=
   anyFin d fun j =>
     allFin K fun i =>
-      m i == (j.1 * (i.1 + 1)) % d
+      m i == (j.val * (i.val + 1)) % d
 
 /-- Computable check that the rational open interval `(α, β)` and shift residue `s` refute
 `WitnessFreeLift K Q d m` for all `Q ≥ Q0` via `Tight.interval_model`. -/
@@ -195,7 +195,7 @@ def checkIntervalWitness (K d Q0 : ℕ) (m : Fin K → ℕ) (α β : ℚ) (s : �
   decide ((0 : ℚ) ≤ α) &&
   decide (1 / (Q0 : ℚ) < β - α) &&
   allFin K fun i =>
-    let ci : ℚ := (((K + 1) * (i.1 + 1) : ℕ) : ℚ)
+    let ci : ℚ := (((K + 1) * (i.val + 1) : ℕ) : ℚ)
     let Ai : ℤ := Rat.floor (ci * α)
     decide (ci * β ≤ (Ai : ℚ) + 1) &&
       (let rem := (Ai + (s : ℤ) * (((K + 1) / d : ℕ) : ℤ) * (m i : ℤ)) % ((K + 1 : ℕ) : ℤ)
@@ -206,9 +206,9 @@ Verifies that every `m : Fin K → Fin d` is either diagonal mod `d` or refuted 
 `cert m = (α, β, s)`. -/
 def checkNonDiagRefuted (K d Q0 : ℕ) (cert : (Fin K → Fin d) → ℚ × ℚ × ℕ) : Bool :=
   allVec K d fun m =>
-    isDiagMod K d (fun i => (m i).1) ||
+    isDiagMod K d (fun i => (m i).val) ||
       let (α, β, s) := cert m
-      checkIntervalWitness K d Q0 (fun i => (m i).1) α β s
+      checkIntervalWitness K d Q0 (fun i => (m i).val) α β s
 
 /-- Soundness of `checkIntervalWitness`: if `checkIntervalWitness K d Q0 m α β s = true` with
 `d ∣ K + 1`, then `(fun i => (m i : ℤ))` cannot satisfy `WitnessFreeLift K Q d` for any `Q ≥ Q0`. -/
@@ -224,12 +224,12 @@ theorem not_witnessFreeLift_of_checkIntervalWitness {K d Q0 : ℕ} (hd : d ∣ K
   have hlenR : 1 / (Q0 : ℝ) < (β : ℝ) - (α : ℝ) := by
     have h1 : ((1 / (Q0 : ℚ) : ℚ) : ℝ) < ((β - α : ℚ) : ℝ) := Rat.cast_lt.mpr hlenQ
     simpa using h1
-  let A : Fin K → ℤ := fun i => Rat.floor ((((K + 1) * (i.1 + 1) : ℕ) : ℚ) * α)
+  let A : Fin K → ℤ := fun i => Rat.floor ((((K + 1) * (i.val + 1) : ℕ) : ℚ) * α)
   have hA : ∀ τ : ℝ, (α : ℝ) < τ → τ < (β : ℝ) → ∀ i : Fin K,
       (A i : ℝ) < ((K + 1 : ℕ) : ℝ) * τ * (((i : ℕ) : ℝ) + 1) ∧
       ((K + 1 : ℕ) : ℝ) * τ * (((i : ℕ) : ℝ) + 1) < (A i : ℝ) + 1 := by
     intro τ hατ hτβ i
-    set ci : ℚ := (((K + 1) * (i.1 + 1) : ℕ) : ℚ)
+    set ci : ℚ := (((K + 1) * (i.val + 1) : ℕ) : ℚ)
     have hciR : (ci : ℝ) = ((K + 1 : ℕ) : ℝ) * (((i : ℕ) : ℝ) + 1) := by
       dsimp only [ci]; push_cast; ring
     have hci_pos : (0 : ℝ) < (ci : ℝ) := by
@@ -271,11 +271,11 @@ theorem diagLift_of_checkNonDiagRefuted {K d Q0 : ℕ} (hd : d ∣ K + 1)
       have h0 : 0 ≤ m i % (d : ℤ) := Int.emod_nonneg _ hdZ.ne'
       have h1 : m i % (d : ℤ) < (d : ℤ) := Int.emod_lt_of_pos _ hdZ
       omega⟩
-  have hm₀_mod : ∀ i : Fin K, ((m₀ i).1 : ℤ) ≡ m i [ZMOD (d : ℤ)] := by
+  have hm₀_mod : ∀ i : Fin K, ((m₀ i).val : ℤ) ≡ m i [ZMOD (d : ℤ)] := by
     intro i
     have h0 : 0 ≤ m i % (d : ℤ) := Int.emod_nonneg _ hdZ.ne'
-    have hcast : ((m₀ i).1 : ℤ) = m i % (d : ℤ) := Int.toNat_of_nonneg h0
-    change ((m₀ i).1 : ℤ) % (d : ℤ) = m i % (d : ℤ)
+    have hcast : ((m₀ i).val : ℤ) = m i % (d : ℤ) := Int.toNat_of_nonneg h0
+    change ((m₀ i).val : ℤ) % (d : ℤ) = m i % (d : ℤ)
     rw [hcast, Int.emod_emod]
   unfold checkNonDiagRefuted at hcert
   rw [allVec_eq_true] at hcert
@@ -285,13 +285,13 @@ theorem diagLift_of_checkNonDiagRefuted {K d Q0 : ℕ} (hd : d ∣ K + 1)
   · unfold isDiagMod at hdiag
     simp only [anyFin_eq_true, allFin_eq_true, beq_iff_eq] at hdiag
     obtain ⟨j, hj⟩ := hdiag
-    refine ⟨(j.1 : ℤ), fun i => ?_⟩
-    have hi : ((m₀ i).1 : ℤ) = (((j.1 * (i.1 + 1)) % d : ℕ) : ℤ) := by
+    refine ⟨(j.val : ℤ), fun i => ?_⟩
+    have hi : ((m₀ i).val : ℤ) = (((j.val * (i.val + 1)) % d : ℕ) : ℤ) := by
       exact_mod_cast hj i
-    have hmod_j : (((j.1 * (i.1 + 1)) % d : ℕ) : ℤ) ≡
-        (j.1 : ℤ) * (((i : ℕ) : ℤ) + 1) [ZMOD (d : ℤ)] := by
-      change (((j.1 * (i.1 + 1)) % d : ℕ) : ℤ) % (d : ℤ) =
-        ((j.1 : ℤ) * (((i : ℕ) : ℤ) + 1)) % (d : ℤ)
+    have hmod_j : (((j.val * (i.val + 1)) % d : ℕ) : ℤ) ≡
+        (j.val : ℤ) * (((i : ℕ) : ℤ) + 1) [ZMOD (d : ℤ)] := by
+      change (((j.val * (i.val + 1)) % d : ℕ) : ℤ) % (d : ℤ) =
+        ((j.val : ℤ) * (((i : ℕ) : ℤ) + 1)) % (d : ℤ)
       rw [Int.natCast_emod, Int.emod_emod]
       push_cast; rfl
     exact (hm₀_mod i).symm.trans (hi ▸ hmod_j)
@@ -301,7 +301,7 @@ theorem diagLift_of_checkNonDiagRefuted {K d Q0 : ℕ} (hd : d ∣ K + 1)
       simp only [Bool.and_eq_true, decide_eq_true_eq] at hwit
       exact hwit.1.1.1
     have hQpos : 0 < Q := lt_of_lt_of_le hQ0 hQ
-    have hm₀_wf : WitnessFreeLift K Q d (fun i => ((m₀ i).1 : ℤ)) :=
+    have hm₀_wf : WitnessFreeLift K Q d (fun i => ((m₀ i).val : ℤ)) :=
       (witnessFreeLift_congr hdpos hQpos hm₀_mod).mpr hm
     exact not_witnessFreeLift_of_checkIntervalWitness hd hwit hQ hm₀_wf
 
@@ -391,13 +391,13 @@ mutual
 def checkTightCertTreeAux (K d Q0 : ℕ) (known : Fin K → Option ℕ) : TightCertTree K → Bool
   | .diag j =>
     decide (j < d) &&
-    allFin K fun i => known i == some ((j * (i.1 + 1)) % d)
+    allFin K fun i => known i == some ((j * (i.val + 1)) % d)
   | .witness α β s =>
     decide (0 < Q0) &&
     decide ((0 : ℚ) ≤ α) &&
     decide (1 / (Q0 : ℚ) < β - α) &&
     allFin K fun i =>
-      let ci : ℚ := (((K + 1) * (i.1 + 1) : ℕ) : ℚ)
+      let ci : ℚ := (((K + 1) * (i.val + 1) : ℕ) : ℚ)
       let Ai : ℤ := Rat.floor (ci * α)
       decide (ci * β ≤ (Ai : ℚ) + 1) &&
         match known i with
@@ -406,7 +406,7 @@ def checkTightCertTreeAux (K d Q0 : ℕ) (known : Fin K → Option ℕ) : TightC
           (rem != 0) && (rem != (K : ℤ))
         | none =>
           allFin d fun mi =>
-            let rem := (Ai + (s : ℤ) * (((K + 1) / d : ℕ) : ℤ) * (mi.1 : ℤ)) % ((K + 1 : ℕ) : ℤ)
+            let rem := (Ai + (s : ℤ) * (((K + 1) / d : ℕ) : ℤ) * (mi.val : ℤ)) % ((K + 1 : ℕ) : ℤ)
             (rem != 0) && (rem != (K : ℤ))
   | .split coord branches =>
     (branches.length == d) &&
@@ -429,12 +429,12 @@ def checkTightCertTree (K d Q0 : ℕ) (t : TightCertTree K) : Bool :=
   checkTightCertTreeAux K d Q0 (fun _ => none) t
 
 private theorem checkTightBranches_get {K d Q0 : ℕ} {known : Fin K → Option ℕ} {coord : Fin K}
-    {m : Fin K → Fin d} (hm : ∀ i, ∀ v, known i = some v → (m i).1 = v)
+    {m : Fin K → Fin d} (hm : ∀ i, ∀ v, known i = some v → (m i).val = v)
     (idx : ℕ) (branches : List (TightCertTree K))
     (hbr : checkTightBranches K d Q0 known coord idx branches = true)
-    (k : ℕ) (hk : k < branches.length) (hval : (m coord).1 = idx + k) :
+    (k : ℕ) (hk : k < branches.length) (hval : (m coord).val = idx + k) :
     ∃ known' : Fin K → Option ℕ,
-      (∀ i, ∀ v, known' i = some v → (m i).1 = v) ∧
+      (∀ i, ∀ v, known' i = some v → (m i).val = v) ∧
       checkTightCertTreeAux K d Q0 known' (branches[k]'hk) = true := by
   induction branches generalizing idx k with
   | nil => simp at hk
@@ -468,11 +468,11 @@ private theorem checkTightBranches_get {K d Q0 : ℕ} {known : Fin K → Option 
 
 private theorem diagLift_of_checkTightCertTreeAux {K d Q0 : ℕ} (hd : d ∣ K + 1)
     {Q : ℕ} (hQ : Q0 ≤ Q) {m₀ : Fin K → Fin d}
-    (hm₀_wf : 0 < Q0 → WitnessFreeLift K Q d (fun i => ((m₀ i).1 : ℤ))) :
+    (hm₀_wf : 0 < Q0 → WitnessFreeLift K Q d (fun i => ((m₀ i).val : ℤ))) :
     ∀ (t : TightCertTree K) (known : Fin K → Option ℕ),
-      (∀ i, ∀ v, known i = some v → (m₀ i).1 = v) →
+      (∀ i, ∀ v, known i = some v → (m₀ i).val = v) →
       checkTightCertTreeAux K d Q0 known t = true →
-      ∃ j : Fin d, ∀ i : Fin K, (m₀ i).1 = (j.1 * (i.1 + 1)) % d
+      ∃ j : Fin d, ∀ i : Fin K, (m₀ i).val = (j.val * (i.val + 1)) % d
   | .diag j, known, hm, ht => by
     unfold checkTightCertTreeAux at ht
     simp only [Bool.and_eq_true, decide_eq_true_eq, allFin_eq_true, beq_iff_eq] at ht
@@ -482,7 +482,7 @@ private theorem diagLift_of_checkTightCertTreeAux {K d Q0 : ℕ} (hd : d ∣ K +
     unfold checkTightCertTreeAux at ht
     simp only [Bool.and_eq_true, decide_eq_true_eq, allFin_eq_true] at ht
     obtain ⟨⟨⟨hQ0, hα0⟩, hlen⟩, hall⟩ := ht
-    have hw : checkIntervalWitness K d Q0 (fun i => (m₀ i).1) α β s = true := by
+    have hw : checkIntervalWitness K d Q0 (fun i => (m₀ i).val) α β s = true := by
       unfold checkIntervalWitness
       simp only [Bool.and_eq_true, decide_eq_true_eq, allFin_eq_true]
       refine ⟨⟨⟨hQ0, hα0⟩, hlen⟩, fun i => ?_⟩
@@ -491,7 +491,7 @@ private theorem diagLift_of_checkTightCertTreeAux {K d Q0 : ℕ} (hd : d ∣ K +
       cases hki : known i with
       | some mi =>
         rw [hki, Bool.and_eq_true] at hrem
-        have hmi : (m₀ i).1 = mi := hm i mi hki
+        have hmi : (m₀ i).val = mi := hm i mi hki
         rwa [hmi]
       | none =>
         rw [hki, allFin_eq_true] at hrem
@@ -501,10 +501,11 @@ private theorem diagLift_of_checkTightCertTreeAux {K d Q0 : ℕ} (hd : d ∣ K +
   | .split coord branches, known, hm, ht => by
     unfold checkTightCertTreeAux at ht
     simp only [Bool.and_eq_true, beq_iff_eq] at ht
-    have hk : (m₀ coord).1 < branches.length := by rw [ht.1]; exact (m₀ coord).2
+    have hk : (m₀ coord).val < branches.length := by rw [ht.1]; exact (m₀ coord).isLt
     obtain ⟨known', hm', hsub⟩ :=
-      checkTightBranches_get hm 0 branches ht.2 (m₀ coord).1 hk (by omega)
-    exact diagLift_of_checkTightCertTreeAux hd hQ hm₀_wf (branches[(m₀ coord).1]'hk) known' hm' hsub
+      checkTightBranches_get hm 0 branches ht.2 (m₀ coord).val hk (by omega)
+    exact diagLift_of_checkTightCertTreeAux hd hQ hm₀_wf (branches[(m₀ coord).val]'hk) known' hm'
+        hsub
 termination_by t => sizeOf t
 decreasing_by
   have hsz := List.sizeOf_lt_of_mem (List.getElem_mem hk)
@@ -523,21 +524,21 @@ theorem diagLift_of_checkTightCertTree {K d Q0 : ℕ} (hd : d ∣ K + 1)
       have h0 : 0 ≤ m i % (d : ℤ) := Int.emod_nonneg _ hdZ.ne'
       have h1 : m i % (d : ℤ) < (d : ℤ) := Int.emod_lt_of_pos _ hdZ
       omega⟩
-  have hm₀_mod : ∀ i : Fin K, ((m₀ i).1 : ℤ) ≡ m i [ZMOD (d : ℤ)] := by
+  have hm₀_mod : ∀ i : Fin K, ((m₀ i).val : ℤ) ≡ m i [ZMOD (d : ℤ)] := by
     intro i
     have h0 : 0 ≤ m i % (d : ℤ) := Int.emod_nonneg _ hdZ.ne'
-    change ((m₀ i).1 : ℤ) % (d : ℤ) = m i % (d : ℤ)
+    change ((m₀ i).val : ℤ) % (d : ℤ) = m i % (d : ℤ)
     rw [Int.toNat_of_nonneg h0, Int.emod_emod]
-  have hm₀_wf : ∀ hQ0 : 0 < Q0, WitnessFreeLift K Q d (fun i => ((m₀ i).1 : ℤ)) := fun hQ0 =>
+  have hm₀_wf : ∀ hQ0 : 0 < Q0, WitnessFreeLift K Q d (fun i => ((m₀ i).val : ℤ)) := fun hQ0 =>
     (witnessFreeLift_congr hdpos (lt_of_lt_of_le hQ0 hQ) hm₀_mod).mpr hm
   obtain ⟨j, hj⟩ := diagLift_of_checkTightCertTreeAux hd hQ hm₀_wf t (fun _ => none)
     (by intro _ _ h; simp at h) ht
-  refine ⟨(j.1 : ℤ), fun i => ?_⟩
-  have hi : ((m₀ i).1 : ℤ) = (((j.1 * (i.1 + 1)) % d : ℕ) : ℤ) := by exact_mod_cast hj i
-  have hmod_j : (((j.1 * (i.1 + 1)) % d : ℕ) : ℤ) ≡
-      (j.1 : ℤ) * (((i : ℕ) : ℤ) + 1) [ZMOD (d : ℤ)] := by
-    change (((j.1 * (i.1 + 1)) % d : ℕ) : ℤ) % (d : ℤ) =
-      ((j.1 : ℤ) * (((i : ℕ) : ℤ) + 1)) % (d : ℤ)
+  refine ⟨(j.val : ℤ), fun i => ?_⟩
+  have hi : ((m₀ i).val : ℤ) = (((j.val * (i.val + 1)) % d : ℕ) : ℤ) := by exact_mod_cast hj i
+  have hmod_j : (((j.val * (i.val + 1)) % d : ℕ) : ℤ) ≡
+      (j.val : ℤ) * (((i : ℕ) : ℤ) + 1) [ZMOD (d : ℤ)] := by
+    change (((j.val * (i.val + 1)) % d : ℕ) : ℤ) % (d : ℤ) =
+      ((j.val : ℤ) * (((i : ℕ) : ℤ) + 1)) % (d : ℤ)
     rw [Int.natCast_emod, Int.emod_emod]
     push_cast; rfl
   exact (hm₀_mod i).symm.trans (hi ▸ hmod_j)
@@ -593,7 +594,7 @@ theorem hasLR_tightLift17_of_trees {Q0 Q : ℕ} {t2 t9 : TightCertTree 17}
 
 /-- Witness table refuting all 6 non-diagonal lifts in `(ℤ/3)^2` for `Q0 = 7`. -/
 def exampleTightCertK2 : (Fin 2 → Fin 3) → ℚ × ℚ × ℕ := fun m =>
-  match (m 0).1, (m 1).1 with
+  match (m 0).val, (m 1).val with
   | 1, 1 => (0, 1 / 6, 1)
   | 2, 2 => (0, 1 / 6, 2)
   | 1, 0 => (1 / 6, 1 / 3, 1)
@@ -656,7 +657,7 @@ def isGridWitnessAt (K M : ℕ) (r : Fin K → ℕ) (T : ℕ) : Bool :=
 
 /-- Search `T ∈ {0, …, M - 1}` for a `1 / M` grid witness for `r` mod `M`. -/
 def hasGridWitness (K M : ℕ) (r : Fin K → ℕ) : Bool :=
-  anyFin M fun T => isGridWitnessAt K M r T.1
+  anyFin M fun T => isGridWitnessAt K M r T.val
 
 /-- Check whether `r'` mod `M'` appears among `children`. -/
 def inLiftChildren (K M' : ℕ) (r' : Fin K → ℕ) : List ((Fin K → ℕ) × LiftTree K) → Bool
@@ -683,7 +684,7 @@ def checkLiftTree (K p targetExp M : ℕ) (r : Fin K → ℕ) : LiftTree K → B
     decide (0 < M) && decide (0 < p_step) &&
     checkLiftChildren K p targetExp M' children &&
     allVec K p_step fun δ =>
-      let r' : Fin K → ℕ := fun i => r i % M + M * (δ i).1
+      let r' : Fin K → ℕ := fun i => r i % M + M * (δ i).val
       inLiftChildren K M' r' children || hasGridWitness K M' r'
 
 /-- Recursively check every child subtree in `children`. -/
@@ -820,7 +821,7 @@ theorem prime_pow_dvd_prod_of_checkLiftTree_aux {K p targetExp : ℕ}
     obtain ⟨⟨⟨hM, hp_step⟩, hch⟩, hcov⟩ := ht
     set M' := p_step * M
     let δ : Fin K → Fin p_step := fun i => ⟨(v i / M) % p_step, Nat.mod_lt _ hp_step⟩
-    let r' : Fin K → ℕ := fun i => r i % M + M * (δ i).1
+    let r' : Fin K → ℕ := fun i => r i % M + M * (δ i).val
     have hmod' : ∀ i : Fin K, v i ≡ r' i [MOD M'] := by
       intro i
       dsimp only [r', δ, M']
@@ -931,7 +932,7 @@ def isIntGridWitnessAt (K M : ℕ) (w : Fin K → ℤ) (T : ℕ) : Bool :=
 def hasOddGridWitness (K q e : ℕ) (w' : Fin K → ℤ) : Bool :=
   let N := 2 ^ e * q
   let N' := 2 ^ (e + 1) * q
-  anyFin N fun k => isIntGridWitnessAt K N' w' (2 * k.1 + 1)
+  anyFin N fun k => isIntGridWitnessAt K N' w' (2 * k.val + 1)
 
 /-- Check whether `w'` mod `N'` appears among `children`. -/
 def inDyadicChildren (K N' : ℕ) (w' : Fin K → ℤ) :
@@ -1362,7 +1363,7 @@ theorem AltGen.of_signs_perm {K q Q0 : ℕ} {requireCoprime : Bool} {e : ℕ}
 private theorem exists_equiv_of_finset_map_eq {α β γ : Type*}
     {f : α → γ} {g : β → γ} (s : Finset α) :
     ∀ t : Finset β, s.val.map f = t.val.map g →
-      ∃ e : {x // x ∈ s} ≃ {y // y ∈ t}, ∀ x, g (e x).1 = f x.1 := by
+      ∃ e : {x // x ∈ s} ≃ {y // y ∈ t}, ∀ x, g (e x).val = f x.val := by
   classical
   induction s using Finset.induction_on with
   | empty =>
@@ -1370,11 +1371,11 @@ private theorem exists_equiv_of_finset_map_eq {α β γ : Type*}
     have ht0 : t.val.map g = 0 := h.symm
     have ht_emp : t = ∅ := Finset.val_eq_zero.mp (Multiset.map_eq_zero.mp ht0)
     subst ht_emp
-    exact ⟨{ toFun := fun x => nomatch x.2
-             invFun := fun y => nomatch y.2
-             left_inv := fun x => nomatch x.2
-             right_inv := fun y => nomatch y.2 },
-           fun x => nomatch x.2⟩
+    exact ⟨{ toFun := fun x => nomatch x.property
+             invFun := fun y => nomatch y.property
+             left_inv := fun x => nomatch x.property
+             right_inv := fun y => nomatch y.property },
+           fun x => nomatch x.property⟩
   | @insert a s ha ih =>
     intro t h
     have hins_s : (insert a s).val = a ::ₘ s.val := Finset.insert_val_of_notMem ha
@@ -1394,43 +1395,45 @@ private theorem exists_equiv_of_finset_map_eq {α β γ : Type*}
     obtain ⟨e', he'⟩ := ih (t.erase b) htail
     refine ⟨{
       toFun := fun x =>
-        if hxa : x.1 = a then ⟨b, hb⟩
+        if hxa : x.val = a then ⟨b, hb⟩
         else
-          let y := e' ⟨x.1, (Finset.mem_insert.mp x.2).resolve_left hxa⟩
-          ⟨y.1, Finset.mem_of_mem_erase y.2⟩
+          let y := e' ⟨x.val, (Finset.mem_insert.mp x.property).resolve_left hxa⟩
+          ⟨y.val, Finset.mem_of_mem_erase y.property⟩
       invFun := fun y =>
-        if hyb : y.1 = b then ⟨a, Finset.mem_insert_self a s⟩
+        if hyb : y.val = b then ⟨a, Finset.mem_insert_self a s⟩
         else
-          let x := e'.symm ⟨y.1, Finset.mem_erase.mpr ⟨hyb, y.2⟩⟩
-          ⟨x.1, Finset.mem_insert_of_mem x.2⟩
+          let x := e'.symm ⟨y.val, Finset.mem_erase.mpr ⟨hyb, y.property⟩⟩
+          ⟨x.val, Finset.mem_insert_of_mem x.property⟩
       left_inv := fun x => by
         dsimp only
-        by_cases hxa : x.1 = a
+        by_cases hxa : x.val = a
         · simp only [hxa, ↓reduceDIte]
           ext; exact hxa.symm
         · simp only [hxa, ↓reduceDIte]
-          have hne_b : (e' ⟨x.1, (Finset.mem_insert.mp x.2).resolve_left hxa⟩).1 ≠ b := by
+          have hne_b : (e' ⟨x.val, (Finset.mem_insert.mp x.property).resolve_left hxa⟩).val ≠ b :=
+              by
             intro heq
-            have hmem_eb := (e' ⟨x.1, (Finset.mem_insert.mp x.2).resolve_left hxa⟩).2
+            have hmem_eb := (e' ⟨x.val,
+                (Finset.mem_insert.mp x.property).resolve_left hxa⟩).property
             rw [heq] at hmem_eb
             exact hb_not hmem_eb
           simp only [hne_b, ↓reduceDIte]
-          let x' : {z // z ∈ s} := ⟨x.1, (Finset.mem_insert.mp x.2).resolve_left hxa⟩
-          exact Subtype.ext (congrArg (fun z : {z // z ∈ s} => z.1) (e'.symm_apply_apply x'))
+          let x' : {z // z ∈ s} := ⟨x.val, (Finset.mem_insert.mp x.property).resolve_left hxa⟩
+          exact Subtype.ext (congrArg (fun z : {z // z ∈ s} => z.val) (e'.symm_apply_apply x'))
       right_inv := fun y => by
         dsimp only
-        by_cases hyb : y.1 = b
+        by_cases hyb : y.val = b
         · simp only [hyb, ↓reduceDIte]
           exact Subtype.ext hyb.symm
         · simp only [hyb, ↓reduceDIte]
-          have hne_a : (e'.symm ⟨y.1, Finset.mem_erase.mpr ⟨hyb, y.2⟩⟩).1 ≠ a := by
+          have hne_a : (e'.symm ⟨y.val, Finset.mem_erase.mpr ⟨hyb, y.property⟩⟩).val ≠ a := by
             intro heq
-            have hmem_s := (e'.symm ⟨y.1, Finset.mem_erase.mpr ⟨hyb, y.2⟩⟩).2
+            have hmem_s := (e'.symm ⟨y.val, Finset.mem_erase.mpr ⟨hyb, y.property⟩⟩).property
             rw [heq] at hmem_s
             exact ha hmem_s
           simp only [hne_a, ↓reduceDIte]
-          let y' : {z // z ∈ t.erase b} := ⟨y.1, Finset.mem_erase.mpr ⟨hyb, y.2⟩⟩
-          exact Subtype.ext (congrArg (fun z : {z // z ∈ t.erase b} => z.1) (e'.apply_symm_apply
+          let y' : {z // z ∈ t.erase b} := ⟨y.val, Finset.mem_erase.mpr ⟨hyb, y.property⟩⟩
+          exact Subtype.ext (congrArg (fun z : {z // z ∈ t.erase b} => z.val) (e'.apply_symm_apply
             y'))
     }, fun x => ?_⟩
     simp only [Equiv.coe_fn_mk]
@@ -1438,7 +1441,7 @@ private theorem exists_equiv_of_finset_map_eq {α β γ : Type*}
     · dsimp only
       rw [hxa]
       exact hgb
-    · exact he' ⟨x.1, (Finset.mem_insert.mp x.2).resolve_left hxa⟩
+    · exact he' ⟨x.val, (Finset.mem_insert.mp x.property).resolve_left hxa⟩
 
 /-- Equal folded class multisets mod `q > 0` imply congruence mod `q` up to signs and a
 coordinate permutation. -/
@@ -1451,8 +1454,8 @@ theorem exists_signs_perm_of_foldClasses_eq {K q : ℕ} (hq : 0 < q) {w r : Fin 
   obtain ⟨e, he⟩ :=
     exists_equiv_of_finset_map_eq (Finset.univ : Finset (Fin K)) Finset.univ hfold.symm
   let σ : Equiv.Perm (Fin K) :=
-    { toFun := fun i => (e ⟨i, Finset.mem_univ i⟩).1
-      invFun := fun j => (e.symm ⟨j, Finset.mem_univ j⟩).1
+    { toFun := fun i => (e ⟨i, Finset.mem_univ i⟩).val
+      invFun := fun j => (e.symm ⟨j, Finset.mem_univ j⟩).val
       left_inv := fun i => by simp
       right_inv := fun j => by simp }
   have hcls : ∀ i : Fin K, classOf q (w (σ i)) = classOf q (r i) :=
@@ -1613,7 +1616,7 @@ theorem criterion_tightH {K q : ℕ} (hq : q.Prime) (hqK : K + 1 < q) (H : HypH 
         rwa [hεsq] at h1
       have hdvd_nat : q ∣ (σ i₀ : ℕ) + 1 := by exact_mod_cast hdvd_coord
       have hle : q ≤ (σ i₀ : ℕ) + 1 := Nat.le_of_dvd (Nat.succ_pos _) hdvd_nat
-      have hlt : (σ i₀ : ℕ) < K := (σ i₀).2
+      have hlt : (σ i₀ : ℕ) < K := (σ i₀).isLt
       omega
     have hcop_b0_q : IsCoprime b0 (q : ℤ) := by
       have hnd_nat : ¬ q ∣ b0.natAbs := fun h => hnd_b0 (Int.natCast_dvd.mpr h)

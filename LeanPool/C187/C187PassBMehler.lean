@@ -47,7 +47,7 @@ theorem scale_hasDerivAt {ω : ℝ} (hω : ω ≠ 0) (t : ℝ) :
   have hexp := ((hasDerivAt_id' t).const_mul (-(2 * ω))).exp
   convert ((hasDerivAt_const t (1 : ℝ)).sub hexp).div_const (2 * ω) using 1
   simp only [mul_one, zero_sub]
-  rw [← Real.exp_nat_mul]
+  rw [← Real.exp_natCast_mul]
   norm_cast
   have harg : (2 : ℝ) * (-ω * t) = -(2 * ω) * t := by ring
   rw [harg]

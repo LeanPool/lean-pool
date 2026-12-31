@@ -115,7 +115,7 @@ theorem measurable_goodVersion : Measurable goodVersion := by
     funext p
     by_cases hp : p ∈ GoodPair
     · simp only [goodVersion, hp, ite_true, supConvCentered_apply_of_mem_goodPair hp]
-    · simp only [goodVersion, hp, ite_false, ContinuousMap.zero_apply]
+    · simp only [goodVersion, hp, ite_false, zero_apply]
   rw [h]
   exact Measurable.ite measurableSet_goodPair ((measurable_supConv y).sub (measurable_supConv 0))
     measurable_const

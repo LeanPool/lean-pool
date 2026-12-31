@@ -148,7 +148,7 @@ theorem card_le (d e : ℕ) : Fintype.card (Level d e) ≤ 2 ^ width d e := by
     unfold width
     linarith
   have h := (card_level d e).trans (exp_le_exp.mpr hcost)
-  rw [exp_nat_mul, exp_log (by norm_num)] at h
+  rw [exp_natCast_mul, exp_log (by norm_num)] at h
   exact_mod_cast h
 
 theorem total_width {M e : ℕ} (d : ℕ) (b : Shape M e) :
@@ -159,7 +159,7 @@ theorem total_width {M e : ℕ} (d : ℕ) (b : Shape M e) :
     refine sq_sum_le_card_mul_sum_sq.trans_eq ?_
     have h (i) : f i ^ 2 = (d : ℝ) * (b.val i).val := sq_sqrt (by positivity)
     rw [card_univ, Fintype.card_fin]
-    simp only [h, ← mul_sum, ← Nat.cast_sum, b.2, mul_assoc]
+    simp only [h, ← mul_sum, ← Nat.cast_sum, b.property, mul_assoc]
   calc
     _ ≤ ∑ i, (4 * f i + 1) := sum_le_sum fun i _ => width_le d _
     _ = 4 * (∑ i, f i) + M := by simp [sum_add_distrib, mul_sum]
@@ -445,7 +445,7 @@ open scoped Classical in
 /-- Uses `⟨pack (fun j => (x j).val), by rw [energy_pack]; exact sum_congr rfl (fun j _ => (x
 j).2)⟩` as the representation. -/
 def packed (v : Selector a C d) (i : A) (x : leg v i) : Level d (profile v i) :=
-  ⟨pack (fun j => (x j).val), by rw [energy_pack]; exact sum_congr rfl (fun j _ => (x j).2)⟩
+  ⟨pack (fun j => (x j).val), by rw [energy_pack]; exact sum_congr rfl (fun j _ => (x j).property)⟩
 
 open scoped Classical in
 /-- The indexed operation `wick fieldKernel (bundle z (fun i => (x i).val) univ.toList)`. -/
@@ -470,7 +470,7 @@ open scoped Classical in
 theorem packed_value (z : A → F) (v : Selector a C d) (x : ∀ i, leg v i) :
     sources z v x = (-1 : F) ^ parity v * value z (fun i => packed v i (x i)) := by
   have hp (i j) : (x i j).val.val.length % 2 = (v.2 j i).val % 2 :=
-    (energy_mod_two _).symm.trans (congrArg (· % 2) (x i j).2)
+    (energy_mod_two _).symm.trans (congrArg (· % 2) (x i j).property)
   have h := wick_species z (fun i j => (x i j).val) (fun i j => (v.2 j i).val) hp univ.toList
   change value z (fun i => packed v i (x i)) = (-1 : F) ^ parity v *
     ∏ j, value z (fun i => x i j) at h
@@ -692,7 +692,7 @@ theorem selector_small {ε : ℝ} (hε : 0 < ε) :
   calc
     _ ≤ Real.exp (v * d) * (Real.exp v) ^ d :=
       mul_le_mul hd (pow_le_pow_left₀ (by positivity) h _) (by positivity) (by positivity)
-    _ = _ := by rw [← Real.exp_nat_mul, ← Real.exp_add]; congr 1; unfold v; ring
+    _ = _ := by rw [← Real.exp_natCast_mul, ← Real.exp_add]; congr 1; unfold v; ring
 
 end MatrixMultiplicationAllFields.MatrixExponent.Routing.Private
 end

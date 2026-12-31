@@ -69,10 +69,13 @@ private theorem abs_le_norm_of_mem_realSpectrum {G : Type v} [NormedAddCommGroup
     [InnerProductSpace 𝕜 G] [CompleteSpace G] {T : G →L[𝕜] G} {r : ℝ}
     (hr : r ∈ TauCeti.DavisKahan.Foundation.realSpectrum T) :
     |r| ≤ ‖T‖ * ‖(1 : G →L[𝕜] G)‖ := by
-  -- `norm_le_norm_of_mem` would give the cleaner `‖T‖`, but it wants
-  -- `NormOneClass (G →L[𝕜] G)`, which fails when `G` is trivial.
-  have h : ‖((r : 𝕜))‖ ≤ ‖T‖ * ‖(1 : G →L[𝕜] G)‖ := spectrum.norm_le_norm_mul_of_mem hr
-  rwa [RCLike.norm_ofReal] at h
+  have : Nontrivial G := by
+    by_contra hG
+    have := not_nontrivial_iff_subsingleton.mp hG
+    have hmem : (r : 𝕜) ∈ spectrum 𝕜 T := hr
+    simp at hmem
+  have h : ‖((r : 𝕜))‖ ≤ ‖T‖ := spectrum.norm_le_norm_of_mem hr
+  simpa only [RCLike.norm_ofReal, norm_one, mul_one] using h
 
 /-- **A common cut between two ordered spectra**, over a general `RCLike` field.
 

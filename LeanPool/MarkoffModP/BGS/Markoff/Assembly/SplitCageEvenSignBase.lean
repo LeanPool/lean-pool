@@ -116,16 +116,16 @@ theorem normalizedCoordinateAt_evenSign_smul_eq_or_eq_neg
     (x : PuncturedMarkoffSurface R) :
     normalizedCoordinateAt axis
         (normalizedSurfaceOfPunctured
-          (puncturedNormalizationEquiv R (s • x))).1 =
+          (puncturedNormalizationEquiv R (s • x))).val =
       normalizedCoordinateAt axis
         (normalizedSurfaceOfPunctured
-          (puncturedNormalizationEquiv R x)).1 ∨
+          (puncturedNormalizationEquiv R x)).val ∨
     normalizedCoordinateAt axis
         (normalizedSurfaceOfPunctured
-          (puncturedNormalizationEquiv R (s • x))).1 =
+          (puncturedNormalizationEquiv R (s • x))).val =
       -normalizedCoordinateAt axis
         (normalizedSurfaceOfPunctured
-          (puncturedNormalizationEquiv R x)).1 := by
+          (puncturedNormalizationEquiv R x)).val := by
   cases axis <;> cases s <;>
     simp [normalizedCoordinateAt, normalizedSurfaceOfPunctured,
       puncturedNormalizationEquiv_coe, toNormalized,
@@ -145,7 +145,7 @@ theorem samePuncturedComponent_evenSign_smul_of_splitCageBase
       (p : ℝ) ^ (5 / 6 : ℝ) ≤ (((p - 1) / 2 : ℕ) : ℝ))
     (hlarge : ∀ z : NormalizedMarkoffSurface (ZMod p),
       (p : ℝ) ^ (5 / 6 : ℝ) ≤
-          maximalCoordinateRotationOrder z.1 →
+          maximalCoordinateRotationOrder z.val →
       SameNormalizedComponent
         (normalizedSurfaceOfPunctured
           (puncturedNormalizationEquiv (ZMod p) c)) z) :
@@ -159,7 +159,7 @@ theorem samePuncturedComponent_evenSign_smul_of_splitCageBase
     normalizedSurfaceOfPunctured
       (puncturedNormalizationEquiv (ZMod p) (s • c))
   obtain ⟨axis, hmax⟩ := hbase
-  let t := normalizedCoordinateAt axis base.1
+  let t := normalizedCoordinateAt axis base.val
   have hmaxT : IsSplitMaximalTrace p t := by
     simpa [t, base] using hmax
   obtain ⟨u, htrace, huOrder, huSq⟩ :=
@@ -174,22 +174,22 @@ theorem samePuncturedComponent_evenSign_smul_of_splitCageBase
     normalizedCoordinateAt_evenSign_smul_eq_or_eq_neg axis s c
   have hcoordinateOrder :
       (p - 1) / 2 ≤
-        rotationOrder (normalizedCoordinateAt axis signed.1) := by
+        rotationOrder (normalizedCoordinateAt axis signed.val) := by
     rcases hcoordinate with hpositive | hnegative
-    · rw [show normalizedCoordinateAt axis signed.1 = t by
+    · rw [show normalizedCoordinateAt axis signed.val = t by
           simpa [signed, base, t] using hpositive,
         hmaxT]
       exact Nat.div_le_self _ _
-    · rw [show normalizedCoordinateAt axis signed.1 = -t by
+    · rw [show normalizedCoordinateAt axis signed.val = -t by
           simpa [signed, base, t] using hnegative]
       exact hnegOrder
   have hcoordinateLe :
-      rotationOrder (normalizedCoordinateAt axis signed.1) ≤
-        maximalCoordinateRotationOrder signed.1 := by
+      rotationOrder (normalizedCoordinateAt axis signed.val) ≤
+        maximalCoordinateRotationOrder signed.val := by
     cases axis
-    · exact rotationOrder_first_le_maximalCoordinateRotationOrder signed.1
-    · exact rotationOrder_second_le_maximalCoordinateRotationOrder signed.1
-    · exact rotationOrder_third_le_maximalCoordinateRotationOrder signed.1
+    · exact rotationOrder_first_le_maximalCoordinateRotationOrder signed.val
+    · exact rotationOrder_second_le_maximalCoordinateRotationOrder signed.val
+    · exact rotationOrder_third_le_maximalCoordinateRotationOrder signed.val
   apply hlarge signed
   exact hhalfThreshold.trans (by
     exact_mod_cast hcoordinateOrder.trans hcoordinateLe)

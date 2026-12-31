@@ -144,267 +144,171 @@ public theorem problem_finite_witnesses :
 
 public theorem problem_root_certification :
     @Exists.{1} Real fun a ↦
-      @Exists.{1} Real fun γ ↦
-        @Exists.{1}
-          (Fin (@OfNat.ofNat.{0} Nat (nat_lit 49) (instOfNatNat (nat_lit 49))) → Real)
-          fun α ↦
-          @Exists.{1}
-            (Fin (@OfNat.ofNat.{0} Nat (nat_lit 49) (instOfNatNat (nat_lit 49))) → Real)
-            fun b ↦
-            And
-             (@LT.lt.{0} Real Real.instLT
-              (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
-              a)
+    @Exists.{1} Real fun γ ↦
+    @Exists.{1} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 49) (instOfNatNat (nat_lit 49))) → Real) fun α ↦
+    @Exists.{1} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 49) (instOfNatNat (nat_lit 49))) → Real) fun b ↦
+    And
+    (@LT.lt.{0} Real Real.instLT
+     (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) a)
+    (And
+     (@LT.lt.{0} Real Real.instLT
+      (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) γ)
+     (And
+      (∀ (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 49) (instOfNatNat (nat_lit 49)))), And
+       (@LT.lt.{0} Real Real.instLT
+        (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) (α i))
+       (@LT.lt.{0} Real Real.instLT
+        (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) (b i)))
+      (And
+       (@Eq.{1} Real γ
+        (@HPow.hPow.{0, 0, 0} Real Int Real
+         (@instHPow.{0, 0} Real Int
+          (@ZPow.toPow.{0} Real (@DivInvMonoid.toZPow.{0} Real Real.instDivInvMonoid)))
+         (@OfNat.ofNat.{0} Real (nat_lit 2)
+          (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast
+           (@Nat.instAtLeastTwoHAddOfNat
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+            (@Nat.instNeZeroSucc (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))))
+         (@Neg.neg.{0} Int Int.instNegInt
+          (@OfNat.ofNat.{0} Int (nat_lit 360) (@instOfNat (nat_lit 360))))))
+       (And
+        (@Exists.{1} Int fun m ↦
+         @Exists.{1} Int fun e ↦
+         @Eq.{1} Real a
+         (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+          (@Int.cast.{0} Real Real.instIntCast m)
+          (@HPow.hPow.{0, 0, 0} Real Int Real
+           (@instHPow.{0, 0} Real Int
+            (@ZPow.toPow.{0} Real (@DivInvMonoid.toZPow.{0} Real Real.instDivInvMonoid)))
+           (@OfNat.ofNat.{0} Real (nat_lit 2)
+            (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast
+             (@Nat.instAtLeastTwoHAddOfNat
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+              (@Nat.instNeZeroSucc (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))))
+           e)))
+        (And
+         (@Exists.{1} Int fun m ↦
+          @Exists.{1} Int fun e ↦
+          @Eq.{1} Real γ
+          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+           (@Int.cast.{0} Real Real.instIntCast m)
+           (@HPow.hPow.{0, 0, 0} Real Int Real
+            (@instHPow.{0, 0} Real Int
+             (@ZPow.toPow.{0} Real (@DivInvMonoid.toZPow.{0} Real Real.instDivInvMonoid)))
+            (@OfNat.ofNat.{0} Real (nat_lit 2)
+             (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast
+              (@Nat.instAtLeastTwoHAddOfNat
+               (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+               (@Nat.instNeZeroSucc
+                (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))))) e)))
+         (And
+          (∀ (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 49) (instOfNatNat (nat_lit 49)))), And
+           (@Exists.{1} Int fun m ↦
+            @Exists.{1} Int fun e ↦
+            @Eq.{1} Real (α i)
+            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+             (@Int.cast.{0} Real Real.instIntCast m)
+             (@HPow.hPow.{0, 0, 0} Real Int Real
+              (@instHPow.{0, 0} Real Int
+               (@ZPow.toPow.{0} Real (@DivInvMonoid.toZPow.{0} Real Real.instDivInvMonoid)))
+              (@OfNat.ofNat.{0} Real (nat_lit 2)
+               (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast
+                (@Nat.instAtLeastTwoHAddOfNat
+                 (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+                 (@Nat.instNeZeroSucc
+                  (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))))) e)))
+           (@Exists.{1} Int fun m ↦
+            @Exists.{1} Int fun e ↦
+            @Eq.{1} Real (b i)
+            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+             (@Int.cast.{0} Real Real.instIntCast m)
+             (@HPow.hPow.{0, 0, 0} Real Int Real
+              (@instHPow.{0, 0} Real Int
+               (@ZPow.toPow.{0} Real (@DivInvMonoid.toZPow.{0} Real Real.instDivInvMonoid)))
+              (@OfNat.ofNat.{0} Real (nat_lit 2)
+               (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast
+                (@Nat.instAtLeastTwoHAddOfNat
+                 (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+                 (@Nat.instNeZeroSucc
+                  (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))))) e))))
+          (@Exists.{1}
+           (Fin (@OfNat.ofNat.{0} Nat (nat_lit 367) (instOfNatNat (nat_lit 367))) → Real) fun z ↦
+           And
+           (@Function.Injective.{1, 1}
+            (Fin (@OfNat.ofNat.{0} Nat (nat_lit 367) (instOfNatNat (nat_lit 367)))) Real z)
+           (And
+            (@Eq.{1} Real
+             (z
+              (@OfNat.ofNat.{0}
+               (Fin (@OfNat.ofNat.{0} Nat (nat_lit 367) (instOfNatNat (nat_lit 367)))) (nat_lit 0)
+               (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 367) (instOfNatNat (nat_lit 367)))
+                (@Nat.instNeZeroSucc
+                 (@OfNat.ofNat.{0} Nat (nat_lit 366) (instOfNatNat (nat_lit 366)))) (nat_lit 0))))
+             (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+            (∀ (j : Fin (@OfNat.ofNat.{0} Nat (nat_lit 367) (instOfNatNat (nat_lit 367)))), And
+             (@Membership.mem.{0, 0} Real (Set.{0} Real) (@Set.instMembership.{0} Real)
+              (@Set.Ioo.{0} Real Real.instPreorder
+               (@Neg.neg.{0} Real Real.instNeg
+                (@OfNat.ofNat.{0} Real (nat_lit 22)
+                 (@instOfNatAtLeastTwo.{0} Real (nat_lit 22) Real.instNatCast
+                  (@Nat.instAtLeastTwoHAddOfNat
+                   (@OfNat.ofNat.{0} Nat (nat_lit 21) (instOfNatNat (nat_lit 21)))
+                   (@Nat.instNeZeroSucc
+                    (@OfNat.ofNat.{0} Nat (nat_lit 20) (instOfNatNat (nat_lit 20))))))))
+               (@OfNat.ofNat.{0} Real (nat_lit 22)
+                (@instOfNatAtLeastTwo.{0} Real (nat_lit 22) Real.instNatCast
+                 (@Nat.instAtLeastTwoHAddOfNat
+                  (@OfNat.ofNat.{0} Nat (nat_lit 21) (instOfNatNat (nat_lit 21)))
+                  (@Nat.instNeZeroSucc
+                   (@OfNat.ofNat.{0} Nat (nat_lit 20) (instOfNatNat (nat_lit 20)))))))) (z j))
              (And
-              (@LT.lt.{0} Real Real.instLT
-               (@OfNat.ofNat.{0} Real (nat_lit 0)
-                (@Zero.toOfNat0.{0} Real Real.instZero))
-               γ)
+              (@Eq.{1} Real
+               (Hilbert16.template (@OfNat.ofNat.{0} Nat (nat_lit 49) (instOfNatNat (nat_lit 49))) a
+                γ α b (z j))
+               (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
               (And
-               (∀
-                (i :
-                 Fin (@OfNat.ofNat.{0} Nat (nat_lit 49) (instOfNatNat (nat_lit 49)))),
-                And
-                 (@LT.lt.{0} Real Real.instLT
-                  (@OfNat.ofNat.{0} Real (nat_lit 0)
-                   (@Zero.toOfNat0.{0} Real Real.instZero))
-                  (α i))
-                 (@LT.lt.{0} Real Real.instLT
-                  (@OfNat.ofNat.{0} Real (nat_lit 0)
-                   (@Zero.toOfNat0.{0} Real Real.instZero))
-                  (b i)))
-               (And
-                (@Eq.{1} Real γ
-                 (@HPow.hPow.{0, 0, 0} Real Int Real
-                  (@instHPow.{0, 0} Real Int
-                   (@ZPow.toPow.{0} Real
-                    (@DivInvMonoid.toZPow.{0} Real Real.instDivInvMonoid)))
-                  (@OfNat.ofNat.{0} Real (nat_lit 2)
-                   (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast
-                    (@Nat.instAtLeastTwoHAddOfNat
-                     (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
-                     (@Nat.instNeZeroSucc
-                      (@OfNat.ofNat.{0} Nat (nat_lit 0)
-                       (instOfNatNat (nat_lit 0)))))))
-                  (@Neg.neg.{0} Int Int.instNegInt
-                   (@OfNat.ofNat.{0} Int (nat_lit 360) (@instOfNat (nat_lit 360))))))
-                (And
-                 (@Exists.{1} Int fun m ↦
-                  @Exists.{1} Int fun e ↦
-                   @Eq.{1} Real a
-                    (@HMul.hMul.{0, 0, 0} Real Real Real
-                     (@instHMul.{0} Real Real.instMul)
-                     (@Int.cast.{0} Real Real.instIntCast m)
-                     (@HPow.hPow.{0, 0, 0} Real Int Real
-                      (@instHPow.{0, 0} Real Int
-                       (@ZPow.toPow.{0} Real
-                        (@DivInvMonoid.toZPow.{0} Real Real.instDivInvMonoid)))
-                      (@OfNat.ofNat.{0} Real (nat_lit 2)
-                       (@instOfNatAtLeastTwo.{0} Real (nat_lit 2)
-                        Real.instNatCast
-                        (@Nat.instAtLeastTwoHAddOfNat
-                         (@OfNat.ofNat.{0} Nat (nat_lit 1)
-                          (instOfNatNat (nat_lit 1)))
-                         (@Nat.instNeZeroSucc
-                          (@OfNat.ofNat.{0} Nat (nat_lit 0)
-                           (instOfNatNat (nat_lit 0)))))))
-                      e)))
-                 (And
-                  (@Exists.{1} Int fun m ↦
-                   @Exists.{1} Int fun e ↦
-                    @Eq.{1} Real γ
-                     (@HMul.hMul.{0, 0, 0} Real Real Real
-                      (@instHMul.{0} Real Real.instMul)
-                      (@Int.cast.{0} Real Real.instIntCast m)
-                      (@HPow.hPow.{0, 0, 0} Real Int Real
-                       (@instHPow.{0, 0} Real Int
-                        (@ZPow.toPow.{0} Real
-                         (@DivInvMonoid.toZPow.{0} Real
-                          Real.instDivInvMonoid)))
-                       (@OfNat.ofNat.{0} Real (nat_lit 2)
-                        (@instOfNatAtLeastTwo.{0} Real (nat_lit 2)
-                         Real.instNatCast
-                         (@Nat.instAtLeastTwoHAddOfNat
-                          (@OfNat.ofNat.{0} Nat (nat_lit 1)
-                           (instOfNatNat (nat_lit 1)))
-                          (@Nat.instNeZeroSucc
-                           (@OfNat.ofNat.{0} Nat (nat_lit 0)
-                            (instOfNatNat (nat_lit 0)))))))
-                       e)))
-                  (And
-                   (∀
-                    (i :
-                     Fin
-                      (@OfNat.ofNat.{0} Nat (nat_lit 49)
-                       (instOfNatNat (nat_lit 49)))),
-                    And
-                     (@Exists.{1} Int fun m ↦
-                      @Exists.{1} Int fun e ↦
-                       @Eq.{1} Real (α i)
-                        (@HMul.hMul.{0, 0, 0} Real Real Real
-                         (@instHMul.{0} Real Real.instMul)
-                         (@Int.cast.{0} Real Real.instIntCast m)
-                         (@HPow.hPow.{0, 0, 0} Real Int Real
-                          (@instHPow.{0, 0} Real Int
-                           (@ZPow.toPow.{0} Real
-                            (@DivInvMonoid.toZPow.{0} Real
-                             Real.instDivInvMonoid)))
-                          (@OfNat.ofNat.{0} Real (nat_lit 2)
-                           (@instOfNatAtLeastTwo.{0} Real (nat_lit 2)
-                            Real.instNatCast
-                            (@Nat.instAtLeastTwoHAddOfNat
-                             (@OfNat.ofNat.{0} Nat (nat_lit 1)
-                              (instOfNatNat (nat_lit 1)))
-                             (@Nat.instNeZeroSucc
-                              (@OfNat.ofNat.{0} Nat (nat_lit 0)
-                               (instOfNatNat (nat_lit 0)))))))
-                          e)))
-                     (@Exists.{1} Int fun m ↦
-                      @Exists.{1} Int fun e ↦
-                       @Eq.{1} Real (b i)
-                        (@HMul.hMul.{0, 0, 0} Real Real Real
-                         (@instHMul.{0} Real Real.instMul)
-                         (@Int.cast.{0} Real Real.instIntCast m)
-                         (@HPow.hPow.{0, 0, 0} Real Int Real
-                          (@instHPow.{0, 0} Real Int
-                           (@ZPow.toPow.{0} Real
-                            (@DivInvMonoid.toZPow.{0} Real
-                             Real.instDivInvMonoid)))
-                          (@OfNat.ofNat.{0} Real (nat_lit 2)
-                           (@instOfNatAtLeastTwo.{0} Real (nat_lit 2)
-                            Real.instNatCast
-                            (@Nat.instAtLeastTwoHAddOfNat
-                             (@OfNat.ofNat.{0} Nat (nat_lit 1)
-                              (instOfNatNat (nat_lit 1)))
-                             (@Nat.instNeZeroSucc
-                              (@OfNat.ofNat.{0} Nat (nat_lit 0)
-                               (instOfNatNat (nat_lit 0)))))))
-                          e))))
-                   (@Exists.{1}
-                    (Fin
-                      (@OfNat.ofNat.{0} Nat (nat_lit 367)
-                       (instOfNatNat (nat_lit 367))) →
-                     Real)
-                    fun z ↦
-                    And
-                     (@Function.Injective.{1, 1}
-                      (Fin
-                       (@OfNat.ofNat.{0} Nat (nat_lit 367)
-                        (instOfNatNat (nat_lit 367))))
-                      Real z)
-                     (And
-                      (@Eq.{1} Real
-                       (z
-                        (@OfNat.ofNat.{0}
-                         (Fin
-                          (@OfNat.ofNat.{0} Nat (nat_lit 367)
-                           (instOfNatNat (nat_lit 367))))
-                         (nat_lit 0)
-                         (@Fin.instOfNat
-                          (@OfNat.ofNat.{0} Nat (nat_lit 367)
-                           (instOfNatNat (nat_lit 367)))
-                          (@Nat.instNeZeroSucc
-                           (@OfNat.ofNat.{0} Nat (nat_lit 366)
-                            (instOfNatNat (nat_lit 366))))
-                          (nat_lit 0))))
-                       (@OfNat.ofNat.{0} Real (nat_lit 0)
-                        (@Zero.toOfNat0.{0} Real Real.instZero)))
-                      (∀
-                       (j :
-                        Fin
-                         (@OfNat.ofNat.{0} Nat (nat_lit 367)
-                          (instOfNatNat (nat_lit 367)))),
-                       And
-                        (@Membership.mem.{0, 0} Real (Set.{0} Real)
-                         (@Set.instMembership.{0} Real)
-                         (@Set.Ioo.{0} Real Real.instPreorder
-                          (@Neg.neg.{0} Real Real.instNeg
-                           (@OfNat.ofNat.{0} Real (nat_lit 22)
-                            (@instOfNatAtLeastTwo.{0} Real (nat_lit 22)
-                             Real.instNatCast
-                             (@Nat.instAtLeastTwoHAddOfNat
-                              (@OfNat.ofNat.{0} Nat (nat_lit 21)
-                               (instOfNatNat (nat_lit 21)))
-                              (@Nat.instNeZeroSucc
-                               (@OfNat.ofNat.{0} Nat (nat_lit 20)
-                                (instOfNatNat (nat_lit 20))))))))
-                          (@OfNat.ofNat.{0} Real (nat_lit 22)
-                           (@instOfNatAtLeastTwo.{0} Real (nat_lit 22)
-                            Real.instNatCast
-                            (@Nat.instAtLeastTwoHAddOfNat
-                             (@OfNat.ofNat.{0} Nat (nat_lit 21)
-                              (instOfNatNat (nat_lit 21)))
-                             (@Nat.instNeZeroSucc
-                              (@OfNat.ofNat.{0} Nat (nat_lit 20)
-                               (instOfNatNat (nat_lit 20))))))))
-                         (z j))
-                        (And
-                         (@Eq.{1} Real
-                          (Hilbert16.template
-                           (@OfNat.ofNat.{0} Nat (nat_lit 49)
-                            (instOfNatNat (nat_lit 49)))
-                           a γ α b (z j))
-                          (@OfNat.ofNat.{0} Real (nat_lit 0)
-                           (@Zero.toOfNat0.{0} Real Real.instZero)))
-                         (And
-                          (@DifferentiableAt.{0, 0, 0} Real
-                           (@DenselyNormedField.toNontriviallyNormedField.{0}
-                            Real Real.denselyNormedField)
-                           Real Real.instAddCommGroup
-                           (@Semiring.toModule.{0} Real
-                            (@CommSemiring.toSemiring.{0} Real
-                             (@Semifield.toCommSemiring.{0} Real
-                              (@Field.toSemifield.{0} Real
-                               (@NormedField.toField.{0} Real
-                                (@NontriviallyNormedField.toNormedField.{0}
-                                 Real
-                                 (@DenselyNormedField.toNontriviallyNormedField.{0}
-                                  Real Real.denselyNormedField)))))))
-                           (@UniformSpace.toTopologicalSpace.{0} Real
-                            (@PseudoMetricSpace.toUniformSpace.{0} Real
-                             Real.pseudoMetricSpace))
-                           Real Real.instAddCommGroup
-                           (@Semiring.toModule.{0} Real
-                            (@CommSemiring.toSemiring.{0} Real
-                             (@Semifield.toCommSemiring.{0} Real
-                              (@Field.toSemifield.{0} Real
-                               (@NormedField.toField.{0} Real
-                                (@NontriviallyNormedField.toNormedField.{0}
-                                 Real
-                                 (@DenselyNormedField.toNontriviallyNormedField.{0}
-                                  Real Real.denselyNormedField)))))))
-                           (@UniformSpace.toTopologicalSpace.{0} Real
-                            (@PseudoMetricSpace.toUniformSpace.{0} Real
-                             Real.pseudoMetricSpace))
-                           (Hilbert16.template
-                            (@OfNat.ofNat.{0} Nat (nat_lit 49)
-                             (instOfNatNat (nat_lit 49)))
-                            a γ α b)
-                           (z j))
-                          (@Ne.{1} Real
-                           (@deriv.{0, 0} Real
-                            (@DenselyNormedField.toNontriviallyNormedField.{0}
-                             Real Real.denselyNormedField)
-                            Real Real.instAddCommGroup
-                            (@Semiring.toModule.{0} Real
-                             (@CommSemiring.toSemiring.{0} Real
-                              (@Semifield.toCommSemiring.{0} Real
-                               (@Field.toSemifield.{0} Real
-                                (@NormedField.toField.{0} Real
-                                 (@NontriviallyNormedField.toNormedField.{0}
-                                  Real
-                                  (@DenselyNormedField.toNontriviallyNormedField.{0}
-                                   Real
-                                   Real.denselyNormedField)))))))
-                            (@UniformSpace.toTopologicalSpace.{0} Real
-                             (@PseudoMetricSpace.toUniformSpace.{0} Real
-                              Real.pseudoMetricSpace))
-                            (Hilbert16.template
-                             (@OfNat.ofNat.{0} Nat (nat_lit 49)
-                              (instOfNatNat (nat_lit 49)))
-                             a γ α b)
-                            (z j))
-                           (@OfNat.ofNat.{0} Real (nat_lit 0)
-                            (@Zero.toOfNat0.{0} Real
-                             Real.instZero)))))))))))))) :=
+               (@DifferentiableAt.{0, 0, 0} Real
+                (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField)
+                Real Real.instAddCommGroup
+                (@Semiring.toModule.{0} Real
+                 (@CommSemiring.toSemiring.{0} Real
+                  (@Semifield.toCommSemiring.{0} Real
+                   (@Field.toSemifield.{0} Real
+                    (@NormedField.toField.{0} Real
+                     (@NontriviallyNormedField.toNormedField.{0} Real
+                      (@DenselyNormedField.toNontriviallyNormedField.{0} Real
+                       Real.denselyNormedField)))))))
+                (@UniformSpace.toTopologicalSpace.{0} Real
+                 (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)) Real
+                Real.instAddCommGroup
+                (@Semiring.toModule.{0} Real
+                 (@CommSemiring.toSemiring.{0} Real
+                  (@Semifield.toCommSemiring.{0} Real
+                   (@Field.toSemifield.{0} Real
+                    (@NormedField.toField.{0} Real
+                     (@NontriviallyNormedField.toNormedField.{0} Real
+                      (@DenselyNormedField.toNontriviallyNormedField.{0} Real
+                       Real.denselyNormedField)))))))
+                (@UniformSpace.toTopologicalSpace.{0} Real
+                 (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+                (Hilbert16.template (@OfNat.ofNat.{0} Nat (nat_lit 49) (instOfNatNat (nat_lit 49)))
+                 a γ α b) (z j))
+               (@Ne.{1} Real
+                (@deriv.{0, 0} Real
+                 (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField)
+                 Real Real.instAddCommGroup
+                 (@Semiring.toModule.{0} Real
+                  (@CommSemiring.toSemiring.{0} Real
+                   (@Semifield.toCommSemiring.{0} Real
+                    (@Field.toSemifield.{0} Real
+                     (@NormedField.toField.{0} Real
+                      (@NontriviallyNormedField.toNormedField.{0} Real
+                       (@DenselyNormedField.toNontriviallyNormedField.{0} Real
+                        Real.denselyNormedField)))))))
+                 (@UniformSpace.toTopologicalSpace.{0} Real
+                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+                 (Hilbert16.template (@OfNat.ofNat.{0} Nat (nat_lit 49) (instOfNatNat (nat_lit 49)))
+                  a γ α b) (z j))
+                (@OfNat.ofNat.{0} Real (nat_lit 0)
+                 (@Zero.toOfNat0.{0} Real Real.instZero)))))))))))))) :=
   sorry

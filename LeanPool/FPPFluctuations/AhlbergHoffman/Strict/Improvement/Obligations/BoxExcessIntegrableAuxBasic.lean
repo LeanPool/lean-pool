@@ -162,7 +162,7 @@ theorem measurable_gridCrossingVertex (π : RoadPair P g n) (i j : ℤ) :
   have hRA := copyMeasurable_walk π (gridRoad g n 0 (false, j))
   have hsel := copyMeasurable_select hV
     (F := fun (b : Option (ℤ × ℤ)) (x : World π.U (Bool × ℤ)) =>
-      b.map fun k => (copyWalk π (gridRoad g n 0 (false, j)) x).1.1 k.1) (fun b => by
+      b.map fun k => (copyWalk π (gridRoad g n 0 (false, j)) x).val.1 k.1) (fun b => by
       rcases b with _ | k
       · exact measurable_const
       · exact (measurable_of_countable (Option.some : ℤ × ℤ → Option (ℤ × ℤ))).comp

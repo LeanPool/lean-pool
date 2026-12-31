@@ -243,7 +243,7 @@ private theorem exists_monic_of_coefficients (D : ℕ → PowerSeries K) {m : �
   set P : Polynomial (PowerSeries K) := ∑ i ∈ Finset.range (m + 1), Polynomial.monomial i (D i)
   have hPcoeff (j) : P.coeff j = if j ≤ m then D j else 0 := by
     simp only [P, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial_apply,
-      Finset.sum_ite_eq', Finset.mem_range, Nat.lt_succ_iff]
+      Finset.sum_ite_eq, Finset.mem_range, Nat.lt_succ_iff]
   have hnd : P.natDegree = m :=
     le_antisymm (Polynomial.natDegree_le_iff_coeff_eq_zero.2 fun N hN => by
         rw [hPcoeff, ite_eq_right (Nat.not_le_of_lt hN)])
@@ -407,7 +407,7 @@ instance isAlgClosed (K : Type*) [Field K] [IsAlgClosed K] [CharZero K] :
       (fun x hx => by
         obtain ⟨i, -, rfl⟩ := Finset.mem_image.mp hx
         rw [Polynomial.coeff_map]
-        exact (r.coeff i).2)
+        exact (r.coeff i).property)
   have hrange : ∀ i, (r.map ι).coeff i ∈ Set.range (LaurentSeries.toHahn K N) := by
     intro i
     by_cases hi : i ≤ r.natDegree

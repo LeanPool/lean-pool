@@ -41,27 +41,29 @@ instance [IsAlgClosed K] : IsAIC K := ⟨fun _ _ ↦ (IsAlgClosed.eval_surjectiv
 
 namespace IsAIC
 
-lemma isAlgClosed (h : IsAIC K) : IsAlgClosed K := .of_exists_root _ (h.1 · · ·.natDegree_pos)
+lemma isAlgClosed (h : IsAIC K) : IsAlgClosed K :=
+  .of_exists_root _ (h.exists_root · · ·.natDegree_pos)
 
 lemma exists_eval₂_eq_zero (f : B →+* A) (hP : Monic P) : 0 < P.natDegree → ∃ x,
-  P.eval₂ f x = 0 := by nontriviality A; simpa [*, eval_map] using h.1 _ (hP.map f)
+  P.eval₂ f x = 0 := by nontriviality A; simpa [*, eval_map] using h.exists_root _ (hP.map f)
 
 lemma of_isIntegrallyClosedIn A [CommRing A] [h : IsAIC A] [Algebra B A] [i :
   IsIntegrallyClosedIn B A] : IsAIC B := ⟨fun _ ↦
-  (h.exists_eval₂_eq_zero _ · · |>.elim fun _ _ ↦ (i.2.1 (by tauto)).imp (i.rec (by aesop)))⟩
+  (h.exists_eval₂_eq_zero _ · · |>.elim fun _ _ ↦
+    (i.isIntegral_iff.1 (by tauto)).imp (i.rec (by aesop)))⟩
 
 lemma exists_root_of_coeffs_subset_range : ↑P.coeffs ⊆ Set.range f → P.Monic → 0 < P.natDegree →
   ∃ x, P.IsRoot x := by grind [=_ lifts_iff_coeffs_subset_range, →
   lifts_and_natDegree_eq_and_monic, → exists_root, → IsRoot.map (f := f)]
 
 lemma exists_pow_eq n [q : NeZero n] a : ∃ x : A, x ^ n = a := by
-  nontriviality A; simpa [q.pos] using h.1 _ (monic_X_pow_sub_C a q.1)
+  nontriviality A; simpa [q.pos] using h.exists_root _ (monic_X_pow_sub_C a q.out)
 
 /-- In a nonzero absolutely integrally closed ring A, for n > 1 and any c, b in A, the equation
 x^n − cx = b has a solution x in A. -/
 lemma exists_pow_sub_mul_eq [Nontrivial A] n [q : Fact (1 < n)] c b : ∃ x : A, x ^ n - c * x = b :=
-  have H := (isMonicOfDegree_X_pow ..).sub (natDegree_linear_le.trans_lt q.1)
-  by simpa [← sub_sub] using h.1 _ H.2 (H.1 ▸ q.1.le :)
+  have H := (isMonicOfDegree_X_pow ..).sub (natDegree_linear_le.trans_lt q.out)
+  by simpa [← sub_sub] using h.exists_root _ H.monic (H.natDegree_eq ▸ q.out.le :)
 
 lemma of_surjective (s : (⇑f).Surjective) : IsAIC B :=
   ⟨fun _ ↦ h.exists_root_of_coeffs_subset_range fun x _ ↦ s x⟩
@@ -82,7 +84,8 @@ lemma exists_root_map_eq {x P} (hP : Monic P) : P.eval₂ f x = 0 → ∃ a, P.I
   induction degree : P.natDegree generalizing P with
   | zero => aesop
   | succ n ih =>
-    obtain ⟨_, _, _, ⟨⟩⟩ := f.domain_nontrivial, (h.1 P hP (by lia)).imp fun _ ↦ dvd_iff_isRoot.2
+    obtain ⟨_, _, _, ⟨⟩⟩ :=
+      f.domain_nontrivial, (h.exists_root P hP (by lia)).imp fun _ ↦ dvd_iff_isRoot.2
     simp_all [natDegree_mul', Monic.def, leadingCoeff_monic_mul]
     grind
 

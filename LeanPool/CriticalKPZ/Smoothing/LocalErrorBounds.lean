@@ -279,7 +279,7 @@ theorem memLp_log_smoothedP2Plane (β : ℝ) (s n : ℕ) (x : Site) :
     funext ω
     exact congrArg Real.log (smoothedP2Plane_translate β s n x ω)
   rw [hEq]
-  exact (eLpNorm_comp_measurePreserving h0.aestronglyMeasurable hshift).trans_lt h0
+  exact h0.comp_measurePreserving hshift
 
 private noncomputable def centeredLogSmoothed (β : ℝ) (s n : ℕ) (x : Site) (ω : Disorder) : ℝ :=
   Real.log (smoothedP2Plane β s n x ω) -

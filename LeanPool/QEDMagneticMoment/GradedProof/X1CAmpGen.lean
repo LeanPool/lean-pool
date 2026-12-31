@@ -60,9 +60,9 @@ noncomputable def bodyOf (P : Params) (Φ : Lepton.Flavors F) (D : Counterterms 
     (lor : Wick.PhotonSlot κ → Fin 4) : ℂ :=
   (∏ t, vtxOf P Φ D κ φ g α β lor (psiMomentum₂ C pIn k) (photonMomentum₂ C kIn k) t) *
     (∏ f : FermionLine C, (1 / I) *
-      QED.OneLoop.electronPropagator (Φ.mass (φ f.1)) P.ε (k (.inl f)) (β f.1) (α f.tail)) *
+      QED.OneLoop.electronPropagator (Φ.mass (φ f.val)) P.ε (k (.inl f)) (β f.val) (α f.tail)) *
     ∏ g' : PhotonLine C, (1 / I) *
-      QED.OneLoop.photonPropagator P.mγ P.Λ P.ε (k (.inr g')) (lor g'.1) (lor g'.head)
+      QED.OneLoop.photonPropagator P.mγ P.Λ P.ε (k (.inr g')) (lor g'.val) (lor g'.head)
 
 /-- The factor of an internal line in (G₃). -/
 noncomputable def lineFac (P : Params) (Φ : Lepton.Flavors F) {nf nA : ℕ}
@@ -70,9 +70,9 @@ noncomputable def lineFac (P : Params) (Φ : Lepton.Flavors F) {nf nA : ℕ}
     (k : Line C → Fin 4 → ℝ) (α β : Wick.FermionVertex κ → Fin 4)
     (lor : Wick.PhotonSlot κ → Fin 4) : Line C → ℂ :=
   Sum.elim (fun f => (1 / I) *
-      QED.OneLoop.electronPropagator (Φ.mass (φ f.1)) P.ε (k (.inl f)) (β f.1) (α f.tail))
+      QED.OneLoop.electronPropagator (Φ.mass (φ f.val)) P.ε (k (.inl f)) (β f.val) (α f.tail))
     fun g' => (1 / I) *
-      QED.OneLoop.photonPropagator P.mγ P.Λ P.ε (k (.inr g')) (lor g'.1) (lor g'.head)
+      QED.OneLoop.photonPropagator P.mγ P.Λ P.ε (k (.inr g')) (lor g'.val) (lor g'.head)
 
 theorem bodyOf_eq (P : Params) (Φ : Lepton.Flavors F) (D : Counterterms F)
     {nf nA : ℕ} {κ : Fin N → Wick.VertexKind} (C : Contraction nf nA κ) (φ : Flavoring F κ)
@@ -90,9 +90,9 @@ theorem bodyOf_eq (P : Params) (Φ : Lepton.Flavors F) (D : Counterterms F)
 def IndOf {nf nA : ℕ} {κ : Fin N → Wick.VertexKind} (C : Contraction nf nA κ)
     (αOut βIn : Fin nf → Fin 4) (μ : Fin nA → Fin 4) (α β : Wick.FermionVertex κ → Fin 4)
     (lor : Wick.PhotonSlot κ → Fin 4) : Prop :=
-  (∀ i t, C.1.1 (.inl i) = .inr t → α t = αOut i) ∧
-    (∀ t i, C.1.1 (.inr t) = .inl i → β t = βIn i) ∧
-    (∀ j a, C.1.2 (.inl j) = .inr a → lor a = μ j)
+  (∀ i t, C.val.1 (.inl i) = .inr t → α t = αOut i) ∧
+    (∀ t i, C.val.1 (.inr t) = .inl i → β t = βIn i) ∧
+    (∀ j a, C.val.2 (.inl j) = .inr a → lor a = μ j)
 
 /-- The index assignments of the fields of `κ`: `Ψ_bar` indices, `Ψ` indices, Lorentz indices. -/
 abbrev IdxAsg (κ : Fin N → Wick.VertexKind) : Type :=

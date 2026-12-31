@@ -26,7 +26,7 @@ def shellPosition (R : ℝ) (x : UnitSphere) : Space := R • (x : Space)
 
 theorem shellPosition_measurable (R : ℝ) : Measurable (shellPosition R) := by
   unfold shellPosition
-  exact ((continuous_subtype_val : Continuous (Subtype.val : UnitSphere → Space)).const_smul
+  exact ((continuous_subtypeVal : Continuous (Subtype.val : UnitSphere → Space)).const_smul
     R).measurable
 
 theorem shellPosition_norm {R : ℝ} (hR : 0 ≤ R) (x : UnitSphere) :

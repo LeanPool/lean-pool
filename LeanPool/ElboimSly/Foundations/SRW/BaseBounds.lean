@@ -115,7 +115,7 @@ theorem IsSRW.base_fast (hZ : IsSRW P Z) {n : ℕ} (hd : 1 ≤ d) (hn : 2 * d �
     have := Real.exp_one_gt_d9; linarith
   have h4n : (4 : ℝ) ^ (n + 1) ≤ Real.exp (2 * (n + 1)) := by
     calc (4 : ℝ) ^ (n + 1) ≤ (Real.exp 2) ^ (n + 1) := by gcongr
-      _ = _ := by rw [← Real.exp_nat_mul]; push_cast; ring_nf
+      _ = _ := by rw [← Real.exp_natCast_mul]; push_cast; ring_nf
   have hTp : ((4 ^ n * t0 : ℝ≥0) : ℝ) + 1 ≤ Real.exp (2 * n + 3) := by
     have hp : (1 : ℝ) ≤ 4 ^ (n + 1) := one_le_pow₀ (by norm_num)
     calc ((4 ^ n * t0 : ℝ≥0) : ℝ) + 1 ≤ 2 * 4 ^ (n + 1) := by linarith

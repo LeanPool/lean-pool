@@ -236,7 +236,7 @@ private theorem collar_morrey_of_local_fields
       ((Metric.closedBall z₀ (2 * R / 3)).indicator (fun w => D w i)) < ⊤ := by
   classical
   let K := Metric.closedBall z₀ (2 * R / 3)
-  let U (y : K) := Metric.ball y.1 (R / 8 / 2)
+  let U (y : K) := Metric.ball y.val (R / 8 / 2)
   have hrad : 0 < R / 8 / 2 := by positivity
   have hcover : K ⊆ ⋃ y : K, U y := by
     intro y hy
@@ -248,38 +248,38 @@ private theorem collar_morrey_of_local_fields
   apply finite_cover_morrey ((measurable_pi_apply i).comp hD) s U
     (fun _ _ => Metric.isOpen_ball.measurableSet) hs
   intro y _hy
-  obtain ⟨E, hE, hEs, hEN⟩ := hlocal y.1 y.2
+  obtain ⟨E, hE, hEs, hEN⟩ := hlocal y.val y.property
   have hUsmall : U y ⊆ Metric.ball z₀ (3 * R / 4) := by
     intro w hw
-    have hw' : dist w y.1 < R / 8 / 2 := hw
-    have hy' : dist y.1 z₀ ≤ 2 * R / 3 := y.2
-    have ht := dist_triangle w y.1 z₀
+    have hw' : dist w y.val < R / 8 / 2 := hw
+    have hy' : dist y.val z₀ ≤ 2 * R / 3 := y.property
+    have ht := dist_triangle w y.val z₀
     change dist w z₀ < 3 * R / 4
     linarith only [hw', hy', ht, hR]
-  have hB : vec3Ball y.1.1 (R / 8 / 2) ⊆ vec3Ball z₀.1 (3 * R / 4) := by
+  have hB : vec3Ball y.val.1 (R / 8 / 2) ⊆ vec3Ball z₀.1 (3 * R / 4) := by
     intro x hx
-    have hm : (show ParabolicPoint from (x, y.1.2)) ∈ U y := by
-      change (show ParabolicPoint from (x, y.1.2)) ∈ Metric.ball y.1 (R / 8 / 2)
+    have hm : (show ParabolicPoint from (x, y.val.2)) ∈ U y := by
+      change (show ParabolicPoint from (x, y.val.2)) ∈ Metric.ball y.val (R / 8 / 2)
       rw [metricBall_eq_parabolicBall]
       exact ⟨hx, sub_lt_self _ (sq_pos_of_pos hrad), lt_add_of_pos_right _ (sq_pos_of_pos hrad)⟩
     exact ((metricBall_eq_parabolicBall z₀ (3 * R / 4)) ▸ hUsmall hm).1
-  have hJ : Ioo (y.1.2 - (R / 8) ^ 2 / 4) (y.1.2 + (R / 8) ^ 2 / 4) ⊆
+  have hJ : Ioo (y.val.2 - (R / 8) ^ 2 / 4) (y.val.2 + (R / 8) ^ 2 / 4) ⊆
       Ioo (z₀.2 - R ^ 2) (z₀.2 + R ^ 2) := by
     intro t ht
-    have hm : (show ParabolicPoint from (y.1.1, t)) ∈ U y := by
-      change (show ParabolicPoint from (y.1.1, t)) ∈ Metric.ball y.1 (R / 8 / 2)
+    have hm : (show ParabolicPoint from (y.val.1, t)) ∈ U y := by
+      change (show ParabolicPoint from (y.val.1, t)) ∈ Metric.ball y.val (R / 8 / 2)
       rw [metricBall_eq_parabolicBall]
       refine ⟨?_, ?_, ?_⟩
-      · change vec3EuclideanNorm (y.1.1 - y.1.1) < R / 8 / 2
+      · change vec3EuclideanNorm (y.val.1 - y.val.1) < R / 8 / 2
         simpa only [sub_self, vec3EuclideanNorm_zero] using hrad
       · nlinarith only [ht.1]
       · nlinarith only [ht.2]
     have hb := ((metricBall_eq_parabolicBall z₀ (3 * R / 4)) ▸ hUsmall hm).2
     constructor <;> nlinarith only [hb.1, hb.2, sq_nonneg R]
   have heq : (fun w => D w i) =ᵐ[volume.restrict (U y)] (fun w => E w i) := by
-    rw [show U y = vec3Ball y.1.1 (R / 8 / 2) ×ˢ
-      Ioo (y.1.2 - (R / 8) ^ 2 / 4) (y.1.2 + (R / 8) ^ 2 / 4) from
-      inner_pressure_ball_eq_product y.1 (R / 8)]
+    rw [show U y = vec3Ball y.val.1 (R / 8 / 2) ×ˢ
+      Ioo (y.val.2 - (R / 8) ^ 2 / 4) (y.val.2 + (R / 8) ^ 2 / 4) from
+      inner_pressure_ball_eq_product y.val (R / 8)]
     apply product_ae_eq_of_slices ((measurable_pi_apply i).comp hD)
       ((measurable_pi_apply i).comp hE)
     filter_upwards [hEs, ae_restrict_of_ae_restrict_of_subset hJ hweak] with t he hd

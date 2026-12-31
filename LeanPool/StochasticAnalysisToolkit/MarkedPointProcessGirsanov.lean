@@ -975,8 +975,8 @@ theorem map_mppHist_mppLaw_girsanovKernel [∀ n, IsMarkovKernel (G n)]
       map_mppHist_mppNext_mppLaw, map_mppHist_mppNext_mppLaw, ih, girsanovKernel,
       Measure.withDensity_compProd_withDensity (measurable_mppGirsanovDensity hy n)
         (measurable_markedGirsanovDensity_uncurry (G n) (hy n)),
-      ← Measure.map_withDensity_comp (measurable_snoc_prod n)
-        (measurable_mppGirsanovDensity hy (n + 1))]
+      ← Measure.map_withDensity_comp (measurable_snoc_prod n).aemeasurable
+        (measurable_mppGirsanovDensity hy (n + 1)).aemeasurable]
     congr 2
     funext x
     simp [mppGirsanovDensity, Fin.init_snoc, Fin.snoc_last]

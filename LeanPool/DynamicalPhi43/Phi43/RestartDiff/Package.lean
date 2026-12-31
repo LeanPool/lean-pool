@@ -135,28 +135,28 @@ theorem restart_quantitative_diff (N : ℕ) (hN : 3 ≤ N) :
     C C' Z Z' hZ hZ' hs hsize hsize' hdist M₁' M₂' hC₁ hC₂ hQ₁ hQ₂ => ?_⟩
   obtain ⟨hreal₁, hgr₁⟩ := hQ₁
   obtain ⟨hreal₂, hgr₂⟩ := hQ₂
-  have hk : 0 < κ.1 := κ.2.1
-  have hk' : κ.1 < 1 / 16 := κ.2.2
+  have hk : 0 < κ.val := κ.property.1
+  have hk' : κ.val < 1 / 16 := κ.property.2
   rw [gamma_add_alpha_add_alpha] at hreal₁ hgr₁ hreal₂ hgr₂ ⊢
-  have hlev : κ.1 ≤ 3 / 2 - 5 * κ.1 := by linarith
-  have hlevg : gamma κ ≤ 3 / 2 - 5 * κ.1 := by simp only [gamma]; linarith
-  have hkg : κ.1 ≤ gamma κ := by simp only [gamma]; linarith
+  have hlev : κ.val ≤ 3 / 2 - 5 * κ.val := by linarith
+  have hlevg : gamma κ ≤ 3 / 2 - 5 * κ.val := by simp only [gamma]; linarith
+  have hkg : κ.val ≤ gamma κ := by simp only [gamma]; linarith
   -- single-model window bounds
-  have hPi₁ : M₁'.PiBoundOn κ.1 B hairerTimeWindow :=
+  have hPi₁ : M₁'.PiBoundOn κ.val B hairerTimeWindow :=
     hC₁.piBoundOn hlev (restart_canonical_piBoundOn_window hZ hB hs hsize)
-  have hPi₂ : M₂'.PiBoundOn κ.1 B hairerTimeWindow :=
+  have hPi₂ : M₂'.PiBoundOn κ.val B hairerTimeWindow :=
     hC₂.piBoundOn hlev (restart_canonical_piBoundOn_window hZ' hB hs hsize')
-  have hGam₁ : M₁'.GammaBoundNearOn κ.1 B 1 hairerTimeWindow :=
+  have hGam₁ : M₁'.GammaBoundNearOn κ.val B 1 hairerTimeWindow :=
     hC₁.gammaBoundNearOn hlev (Model.GammaBoundNearOn.mono_degree
       (restart_canonical_gammaBoundNearOn_window hZ hB hs hsize) hkg)
-  have hGam₂ : M₂'.GammaBoundNearOn κ.1 B 1 hairerTimeWindow :=
+  have hGam₂ : M₂'.GammaBoundNearOn κ.val B 1 hairerTimeWindow :=
     hC₂.gammaBoundNearOn hlev (Model.GammaBoundNearOn.mono_degree
       (restart_canonical_gammaBoundNearOn_window hZ' hB hs hsize') hkg)
   -- window differences
-  have hdPi : M₁'.PiDiffBoundOn M₂' κ.1 δ hairerTimeWindow :=
+  have hdPi : M₁'.PiDiffBoundOn M₂' κ.val δ hairerTimeWindow :=
     EnlargedCompat.piDiffBoundOn_diff hC₁ hC₂ hlev
       (restart_canonical_piDiffBoundOn_window_diff hZ hZ' hδ hs hdist)
-  have hdGam : M₁'.GammaDiffBoundNearOn M₂' κ.1 δ 1 hairerTimeWindow :=
+  have hdGam : M₁'.GammaDiffBoundNearOn M₂' κ.val δ 1 hairerTimeWindow :=
     EnlargedCompat.gammaDiffBoundNearOn_diff hC₁ hC₂ hlev (Model.GammaDiffBoundNearOn.mono_degree
       (restart_canonical_gammaDiffBoundNearOn_window_diff hZ hZ' hδ hs hdist) hkg)
   refine ⟨hdPi, hdGam, fun {T'} hT' => ?_⟩
@@ -204,7 +204,7 @@ theorem restart_quantitative_diff (N : ℕ) (hN : 3 ≤ N) :
     unfold restartGammaDiffConst
     rw [← mul_assoc, max_mul_of_nonneg _ _ hδ]
   rw [hconst] at h2
-  have hmono : ∀ γ : ℝ, γ ≤ κ.1 + 2 →
+  have hmono : ∀ γ : ℝ, γ ≤ κ.val + 2 →
       M₁'.GammaDiffBoundNearOn M₂' γ (restartGammaDiffConst (c₀ + c₂) B * δ) 1 (timeSlab T') :=
     fun γ hγ => Model.GammaDiffBoundNearOn.mono_degree h2 hγ
   refine ⟨hmono _ ?_, hmono _ ?_, h2⟩

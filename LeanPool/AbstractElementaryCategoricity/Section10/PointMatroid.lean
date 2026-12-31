@@ -118,7 +118,7 @@ theorem pm_steinitz (K : AbstractElementaryClass.{u})
       exact ((infra_pm_indep_insert K D hD M incl hM hstrong hcard hls0 hI (hP hJ he) heI).1
         hins) (hJI he)
     exact Set.ncard_le_ncard hJI' hIfin
-  · obtain ⟨f, hfI, hfJ⟩ := Set.nonempty_iff_ne_empty.2 hIJ
+  · obtain ⟨f, hfI, hfJ⟩ := Set.ne_empty_iff_nonempty.mp hIJ
     set I' := I \ {f} with hI'
     have hI'ind : pointIndep D M incl I' := hsub Set.sdiff_subset hI
     have hI'fin : I'.Finite := hIfin.sdiff

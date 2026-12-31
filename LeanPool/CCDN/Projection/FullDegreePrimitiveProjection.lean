@@ -116,7 +116,7 @@ theorem exists_full_degree_primitive_projection {K F : Type*}
     0 1 RatFunc.X RatFunc.transcendental_X he hp hfull
   refine ⟨k, f, by simpa only [hfull] using hk, hf, hfd, ?_⟩
   intro g
-  have hg : aeval a g ∈ I ↔ g ∈ RingHom.ker (projectionCoordinateMap I a) := by
+  have hg : aeval a g ∈ I ↔ g ∈ RingHom.ker (projectionCoordinateMap I a).toRingHom := by
     change _ ↔ (Ideal.Quotient.mk I) (aeval a g) = 0
     exact Ideal.Quotient.eq_zero_iff_mem.symm
   rw [hg, hker, Ideal.mem_span_singleton]

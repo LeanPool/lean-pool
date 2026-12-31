@@ -88,7 +88,7 @@ theorem stoppingUpperGrid_tendsto (t : ℝ≥0) :
   have hm : Tendsto (fun m : ℕ => ((m+1 : ℕ) : ℝ)) atTop atTop := by
     exact tendsto_atTop_mono (fun m => by exact_mod_cast (Nat.le_succ m))
       (tendsto_natCast_atTop_atTop : Tendsto (fun m : ℕ => (m : ℝ)) atTop atTop)
-  have ht := (tendsto_nat_ceil_mul_div_atTop (a := (t : ℝ)) t.property).comp hm
+  have ht := (tendsto_nat_ceil_mul_div_atTop (a := (t : ℝ)) t.val_nonneg).comp hm
   convert ht using 1
   funext m
   simp only [stoppingUpperGrid, NNReal.coe_div, NNReal.coe_natCast]

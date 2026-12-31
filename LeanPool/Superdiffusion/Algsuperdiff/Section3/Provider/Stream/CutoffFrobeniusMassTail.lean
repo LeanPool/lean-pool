@@ -80,34 +80,34 @@ private theorem finiteLowerCutoffFrobeniusMass_le_operatorMass
     finiteLowerCutoffFrobeniusMass Q m (q + 1) omega ≤
       (d : ℝ) ^ 2 * cubeAverage Q
         (streamIncrementLpDensity 2
-          (m - (((q + 1 : ℕ) : ℤ))) m omega.1) := by
+          (m - (((q + 1 : ℕ) : ℤ))) m omega.val) := by
   rw [finiteLowerCutoffFrobeniusMass, average_cubeDomain_eq_cubeAverage]
   have hleft : IntegrableOn
       (fun x : Vec d => matrixFrobeniusNormSq
-        (finiteLowerCutoff m (q + 1) omega.1 x)) (cubeSet Q) volume := by
+        (finiteLowerCutoff m (q + 1) omega.val x)) (cubeSet Q) volume := by
     change IntegrableOn
       (fun x : Vec d => matrixFrobeniusNormSq
-        (finiteShellIncrement omega.1 (m - (((q + 1 : ℕ) : ℤ))) m x))
+        (finiteShellIncrement omega.val (m - (((q + 1 : ℕ) : ℤ))) m x))
       (cubeSet Q) volume
     exact (continuous_frobeniusMass_finiteShellIncrement
-      (m - (((q + 1 : ℕ) : ℤ))) m omega.1).continuousOn.integrableOn_compact
+      (m - (((q + 1 : ℕ) : ℤ))) m omega.val).continuousOn.integrableOn_compact
         (isCompact_closedBall (cubeCenter Q) (cubeRadius Q)) |>.mono_set
           (cubeSet_subset_closedBall Q)
   have hright : IntegrableOn
       (fun x : Vec d => (d : ℝ) ^ 2 *
         streamIncrementLpDensity 2
-          (m - (((q + 1 : ℕ) : ℤ))) m omega.1 x) (cubeSet Q) volume :=
+          (m - (((q + 1 : ℕ) : ℤ))) m omega.val x) (cubeSet Q) volume :=
     (integrableOn_cubeSet_streamIncrementLpDensity (by norm_num) Q
-      (m - (((q + 1 : ℕ) : ℤ))) m omega.1).const_mul _
+      (m - (((q + 1 : ℕ) : ℤ))) m omega.val).const_mul _
   have hint :
       ∫ x in cubeSet Q,
-          matrixFrobeniusNormSq (finiteLowerCutoff m (q + 1) omega.1 x) ∂volume ≤
+          matrixFrobeniusNormSq (finiteLowerCutoff m (q + 1) omega.val x) ∂volume ≤
         ∫ x in cubeSet Q, (d : ℝ) ^ 2 *
           streamIncrementLpDensity 2
-            (m - (((q + 1 : ℕ) : ℤ))) m omega.1 x ∂volume := by
+            (m - (((q + 1 : ℕ) : ℤ))) m omega.val x ∂volume := by
     refine setIntegral_mono_on hleft hright (measurableSet_cubeSet Q) fun x _ => ?_
     have hfro := matrixFrobeniusNormSq_le_of_abs_entry_le
-      (A := finiteShellIncrement omega.1
+      (A := finiteShellIncrement omega.val
         (m - (((q + 1 : ℕ) : ℤ))) m x)
       (fun i j => Book.Ch02.abs_entry_le_matrixOperatorNorm _ i j)
     simpa only [finiteLowerCutoff, streamIncrementLpDensity, Real.rpow_two] using hfro
@@ -115,16 +115,16 @@ private theorem finiteLowerCutoffFrobeniusMass_le_operatorMass
   calc
     (cubeVolume Q)⁻¹ *
           ∫ x in cubeSet Q,
-            matrixFrobeniusNormSq (finiteLowerCutoff m (q + 1) omega.1 x) ∂volume
+            matrixFrobeniusNormSq (finiteLowerCutoff m (q + 1) omega.val x) ∂volume
         ≤ (cubeVolume Q)⁻¹ *
           ∫ x in cubeSet Q, (d : ℝ) ^ 2 *
             streamIncrementLpDensity 2
-              (m - (((q + 1 : ℕ) : ℤ))) m omega.1 x ∂volume :=
+              (m - (((q + 1 : ℕ) : ℤ))) m omega.val x ∂volume :=
       mul_le_mul_of_nonneg_left hint (inv_nonneg.mpr (cubeVolume_pos Q).le)
     _ = (d : ℝ) ^ 2 * ((cubeVolume Q)⁻¹ *
           ∫ x in cubeSet Q,
             streamIncrementLpDensity 2
-              (m - (((q + 1 : ℕ) : ℤ))) m omega.1 x ∂volume) := by
+              (m - (((q + 1 : ℕ) : ℤ))) m omega.val x ∂volume) := by
       rw [integral_const_mul]
       ring
 
@@ -198,7 +198,7 @@ theorem isBigOWith_gammaSigma_one_finiteLowerCutoffFrobeniusMass
   have hop : IndependentSums.IsBigOWith (cutoffSampleLaw M).toMeasure
       (IndependentSums.gammaSigma 1)
       (fun omega : CutoffSample d =>
-        cubeAverage Q (streamIncrementLpDensity 2 n m omega.1))
+        cubeAverage Q (streamIncrementLpDensity 2 n m omega.val))
       (streamIncrementLpMassScale M 2 n m) := by
     simpa only [div_self (by norm_num : (2 : ℝ) ≠ 0)] using
       isBigOWith_gammaSigma_cubeAverage_streamIncrementLpDensity_cutoffLaw

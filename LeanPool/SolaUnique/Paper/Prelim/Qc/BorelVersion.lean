@@ -19,13 +19,13 @@ import LeanPool.SolaUnique.Library.Common.Sobolev.CapacityBasics
 /-!
 # A bounded Borel representative on the carrier (`lem:qc#borel-version`)
 
-Clause (q2) of `lem:qc`: `w̃` is the
+Clause (q2) of `lem:qc`: `w~` is the
 restriction to the carrier of the representative `(ℰw)~` of the extension, and, for
-`|w| ≤ k` a.e., `w̃ = T_k(w̃)` quasi everywhere. The step records what this gives
+`|w| ≤ k` a.e., `w~ = T_k(w~)` quasi everywhere. The step records what this gives
 for a fixed `w ∈ W^{1,p}(Ω) ∩ L^∞(Ω)`: with `k = ‖w‖_{L^∞(Ω)}`, there is a Borel function, bounded
 everywhere by `k`, that is a quasi continuous representative of `w` on the carrier `𝓜`
 (`IsQuasiRepOn`, which includes the agreement with the representative of every extension
-`ŵ ∈ W^{1,p}(ℝⁿ)` of `w`), and that agrees q.e. on `𝓜` with every such representative.
+`ŵ ∈ W^{1,p}(ℝⁿ)` of `w`), and that agrees q.e. on `𝓜` with every such representative.
 
 * The carrier is `P.carrier Ω` for either problem (`Ω` in the Dirichlet problem, `closure Ω` in
   the Neumann problem), as in `IsQuasiRepOn`.

@@ -249,6 +249,31 @@ private theorem lerayLimitFinal_eLpNorm_le_sqrt
         rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal (by norm_num) (by norm_num) hG]
         simp only [ENNReal.toReal_ofNat]
 
+private theorem lerayLimitFinal_memLp_of_slice_bound
+    (T : ℝ) (w : ParabolicPoint → Vec3) (hw : Measurable w)
+    {A : ℝ≥0∞} (hA2 : A ^ (2 : ℕ) < ⊤)
+    (hSlice : ∀ t ∈ Ioo 0 T,
+      (∫⁻ x, ‖(WithLp.toLp 2 (w (x, t)) : L2Vec3)‖ₑ ^ (2 : ℝ)) ≤ A ^ (2 : ℕ)) :
+    MemLp w 2 (volume.restrict (spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 T))) := by
+  let μ : Measure ParabolicPoint := volume.restrict (spaceTimeSet Set.univ (Ioo 0 T))
+  rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num)]
+  refine lt_of_le_of_lt (lerayLimitFinal_eLpNorm_le_sqrt (w)
+    hw.aestronglyMeasurable) ?_
+  let Φ : Vec3 × ℝ → ℝ≥0∞ := fun z => ‖(WithLp.toLp 2 (w z) : L2Vec3)‖ₑ ^ (2 : ℝ)
+  have hΦ : Measurable Φ :=
+    ((PiLp.continuous_toLp 2 _).measurable.comp hw).eNorm.pow_const _
+  have hle : (∫⁻ z, ‖(WithLp.toLp 2 (w z) : L2Vec3)‖ₑ ^ (2 : ℝ) ∂μ) ≤
+      ENNReal.ofReal T * A ^ (2 : ℕ) := by
+    change (∫⁻ z in spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 T), Φ z) ≤ _
+    rw [lintegral_slab_eq_prod Φ (Ioo 0 T), lintegral_prod_symm' Φ hΦ]
+    calc (∫⁻ t in Ioo 0 T, ∫⁻ x, ‖(WithLp.toLp 2 (w (x, t)) : L2Vec3)‖ₑ ^ (2 : ℝ))
+        ≤ ∫⁻ _t in Ioo 0 T, A ^ (2 : ℕ) :=
+          setLIntegral_mono measurable_const (fun t ht => hSlice t ht)
+      _ = ENNReal.ofReal T * A ^ (2 : ℕ) := by
+          rw [setLIntegral_const, Real.volume_Ioo, sub_zero, mul_comm]
+  exact ENNReal.rpow_lt_top_of_nonneg (by norm_num)
+    (lt_of_le_of_lt hle (ENNReal.mul_lt_top ENNReal.ofReal_lt_top hA2)).ne
+
 /-- Strong `L²` convergence on the slab `ℝ³ × (0,T)` in `prop:leray-limit`.
 The sequence `F n` is continuous at positive times and agrees there with the
 sequence `G n` of the compactness step; `G n → v` strongly in `L²` on compact
@@ -325,24 +350,8 @@ theorem lerayLimit_slab_strongL2_of_local_and_tails
     rw [hfun]
     exact hStailF m n t ht
   -- square integrability of the sequence on the slab
-  have hFc2 : ∀ n, MemLp (Fc n) 2 μ := by
-    intro n
-    refine lt_of_le_of_lt (lerayLimitFinal_eLpNorm_le_sqrt (Fc n)
-      (hFcmeas n).aestronglyMeasurable) ?_
-    let Φ : Vec3 × ℝ → ℝ≥0∞ := fun z => ‖(WithLp.toLp 2 (Fc n z) : L2Vec3)‖ₑ ^ (2 : ℝ)
-    have hΦ : Measurable Φ :=
-      ((PiLp.continuous_toLp 2 _).measurable.comp (hFcmeas n)).eNorm.pow_const _
-    have hle : (∫⁻ z, ‖(WithLp.toLp 2 (Fc n z) : L2Vec3)‖ₑ ^ (2 : ℝ) ∂μ) ≤
-        ENNReal.ofReal T * A ^ (2 : ℕ) := by
-      change (∫⁻ z in spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 T), Φ z) ≤ _
-      rw [lintegral_slab_eq_prod Φ (Ioo 0 T), lintegral_prod_symm' Φ hΦ]
-      calc (∫⁻ t in Ioo 0 T, ∫⁻ x, ‖(WithLp.toLp 2 (Fc n (x, t)) : L2Vec3)‖ₑ ^ (2 : ℝ))
-          ≤ ∫⁻ _t in Ioo 0 T, A ^ (2 : ℕ) :=
-            setLIntegral_mono measurable_const (fun t ht => hFcslice n t ht)
-        _ = ENNReal.ofReal T * A ^ (2 : ℕ) := by
-            rw [setLIntegral_const, Real.volume_Ioo, sub_zero, mul_comm]
-    exact ENNReal.rpow_lt_top_of_nonneg (by norm_num)
-      (lt_of_le_of_lt hle (ENNReal.mul_lt_top ENNReal.ofReal_lt_top hA2)).ne
+  have hFc2 (n : ℕ) : MemLp (Fc n) 2 μ :=
+    lerayLimitFinal_memLp_of_slice_bound T (Fc n) (hFcmeas n) hA2 (hFcslice n)
   -- the exhausting cylinders
   let δ : ℕ → ℝ := fun m => T / ((m : ℝ) + 2)
   have hδpos : ∀ m, 0 < δ m := fun m => by positivity
@@ -358,11 +367,9 @@ theorem lerayLimit_slab_strongL2_of_local_and_tails
     spaceTimeSet (Metric.closedBall (0 : Vec3) (R m)) (Icc (δ m) (T - δ m))
   have hKmeas : ∀ m, MeasurableSet (K m) := fun m =>
     Metric.isClosed_closedBall.measurableSet.prod measurableSet_Icc
-  have hKslab : ∀ m, K m ⊆ spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 T) := by
-    intro m z hz
-    have hd := hδpos m
-    refine ⟨Set.mem_univ _, lt_of_lt_of_le hd hz.2.1, ?_⟩
-    exact lt_of_le_of_lt hz.2.2 (by linarith only [hd])
+  have hKslab : ∀ m, K m ⊆ spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 T) := fun m _ hz =>
+    ⟨Set.mem_univ _, (hδpos m).trans_le hz.2.1,
+      hz.2.2.trans_lt (sub_lt_self T (hδpos m))⟩
   have hKcompact : ∀ m, IsCompact ((Metric.closedBall (0 : Vec3) (R m) ×ˢ
       Icc (δ m) (T - δ m)) : Set (Vec3 × ℝ)) := fun m =>
     (isCompact_closedBall _ _).prod isCompact_Icc
@@ -407,15 +414,14 @@ theorem lerayLimit_slab_strongL2_of_local_and_tails
     (ENNReal.ofReal T * S m + ENNReal.ofReal (2 * δ m) * A ^ (2 : ℕ)) ^ (1 / 2 : ℝ)
   have hb : Tendsto b atTop (𝓝 0) := by
     have h1 : Tendsto (fun m => ENNReal.ofReal T * S m) atTop (𝓝 0) := by
-      have h := ENNReal.Tendsto.const_mul (a := ENNReal.ofReal T) hS0
-        (Or.inr ENNReal.ofReal_ne_top)
-      simpa using h
+      simpa only [mul_zero] using
+        ENNReal.Tendsto.const_mul (a := ENNReal.ofReal T) hS0 (Or.inr ENNReal.ofReal_ne_top)
     have h2 : Tendsto (fun m => ENNReal.ofReal (2 * δ m) * A ^ (2 : ℕ)) atTop (𝓝 0) := by
-      have h := ENNReal.Tendsto.mul_const (b := A ^ (2 : ℕ))
+      simpa using ENNReal.Tendsto.mul_const (b := A ^ (2 : ℕ))
         (ENNReal.tendsto_ofReal (hδlim.const_mul 2)) (Or.inr hA2.ne)
-      simpa using h
-    have h3 := h1.add h2
-    rw [add_zero] at h3
+    have h3 : Tendsto (fun m => ENNReal.ofReal T * S m +
+        ENNReal.ofReal (2 * δ m) * A ^ (2 : ℕ)) atTop (𝓝 0) := by
+      simpa only [add_zero] using h1.add h2
     have h4 := ((ENNReal.continuous_rpow_const (y := (1 / 2 : ℝ))).tendsto 0).comp h3
     simpa [Function.comp_def, b, ENNReal.zero_rpow_of_pos (by norm_num : (0 : ℝ) < 1 / 2)]
       using h4
@@ -469,22 +475,15 @@ theorem lerayLimit_slab_strongL2_of_local_and_tails
   -- the whole-slab strong convergence
   have hL2c : Tendsto (fun n => eLpNorm (Fc n - u) 2 μ) atTop (𝓝 0) :=
     lerayLimit_eLpNorm_tendsto_of_local_and_uniform_tails Fc u K hKmeas hlocal hFtail huTail
-  have hL2 : Tendsto (fun n => eLpNorm (F n - u) 2 μ) atTop (𝓝 0) := by
-    refine hL2c.congr fun n => eLpNorm_congr_ae ?_
-    filter_upwards [hFcae n] with z hz
-    change Fc n z - u z = F n z - u z
-    rw [hz]
+  have hL2 : Tendsto (fun n => eLpNorm (F n - u) 2 μ) atTop (𝓝 0) :=
+    hL2c.congr fun n => eLpNorm_congr_ae ((hFcae n).mono fun z hz => congrArg (· - u z) hz)
   have hF2 : ∀ n, MemLp (F n) 2 μ := fun n => (memLp_congr_ae (hFcae n)).1 (hFc2 n)
   have hu2 : MemLp u 2 μ := by
     obtain ⟨n, hn⟩ := ((ENNReal.tendsto_nhds_zero.mp hL2) (1 / 2 : ℝ≥0∞)
       (by norm_num)).exists
-    have hdiff : MemLp (F n - u) 2 μ := lt_of_le_of_lt hn (by norm_num)
-    have heq : u = F n - (F n - u) := by
-      funext z
-      change u z = F n z - (F n z - u z)
-      abel
-    rw [heq]
-    exact (hF2 n).sub hdiff
+    have hdiff : MemLp (F n - u) 2 μ :=
+      (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).2 (hn.trans_lt (by norm_num))
+    simpa only [sub_sub_cancel] using (hF2 n).sub hdiff
   exact ⟨hF2, hu2, hL2⟩
 
 end CKN.Leray

@@ -466,8 +466,8 @@ def targetParts :
       certifiedPart21, certifiedPart22, certifiedPart23, certifiedPart24, certifiedPart25,
       certifiedPart26, certifiedPart27, certifiedPart28]
 
-/-- The canonical keys against which the rows are compared. -/
-def targets : Array PatternKey := #[
+/-- Consecutive entries of targets, part 0. -/
+def targetsChunk0 : Array PatternKey := #[
   ⟨3, 3, 0, 1, #[1, 0, 0]⟩,
   ⟨3, 3, 0, 1, #[1, 0, 1]⟩,
   ⟨3, 3, 0, 1, #[1, 1, 1]⟩,
@@ -658,7 +658,11 @@ def targets : Array PatternKey := #[
   ⟨5, 254, 1, 6, #[0, 1, 0, 0, 0]⟩,
   ⟨5, 254, 1, 6, #[1, 0, 0, 0, 0]⟩,
   ⟨5, 254, 1, 7, #[0, 0, 1, 0, 0]⟩,
-  ⟨5, 254, 3, 6, #[0, 0, 0, 0, 1]⟩,
+  ⟨5, 254, 3, 6, #[0, 0, 0, 0, 1]⟩
+]
+
+/-- Consecutive entries of targets, part 1. -/
+def targetsChunk1 : Array PatternKey := #[
   ⟨5, 254, 3, 7, #[0, 0, 0, 1, 0]⟩,
   ⟨5, 254, 3, 7, #[0, 1, 0, 0, 0]⟩,
   ⟨5, 254, 3, 7, #[1, 0, 0, 0, 0]⟩,
@@ -707,6 +711,10 @@ def targets : Array PatternKey := #[
   ⟨5, 1023, 0, 7, #[0, 0, 0, 0, 1]⟩,
   ⟨5, 1023, 0, 7, #[0, 0, 0, 1, 0]⟩
 ]
+
+/-- The canonical keys against which the rows are compared. -/
+def targets : Array PatternKey :=
+  targetsChunk0 ++ targetsChunk1
 
 theorem targetsMatch : targets.toList = targetParts.flatMap Subtype.val := by
   decide +kernel

@@ -169,7 +169,7 @@ theorem maximalVelocityExtension_c1_locally_bounded
   have hc : Continuous (fun t : Icc (0 : ℝ) S =>
       L.maximalC1Norm (L.shorterTime S hSL t)) :=
     L.maximalC1Norm_continuous.comp
-      (continuous_subtype_val.subtype_mk (fun t => ⟨t.property.1, t.property.2.trans_lt hSL⟩))
+      (continuous_subtypeVal.subtype_mk (fun t => ⟨t.property.1, t.property.2.trans_lt hSL⟩))
   obtain ⟨M, hM⟩ := (isCompact_range hc).bddAbove
   apply lt_of_le_of_lt (b := ENNReal.ofReal M) _ ENNReal.ofReal_lt_top
   refine iSup_le (fun t => iSup_le (fun ht => ?_))

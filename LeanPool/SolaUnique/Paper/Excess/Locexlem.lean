@@ -22,15 +22,15 @@ Lemma `locexlem`, with `c_∘ = |B₁| / (2 · 16ⁿ)`.
 * `Q` is a bounded open set, `w ∈ L¹(Q)`, and for every integer `j ≥ 1` the truncation `T_j w`
   lies in `W^{1,p}(Q)` with `∫_Q |DT_j w|ᵖ ≤ C_w j`; the hypothesis has the form of
   `locexlem.integer_truncations`.
-* `w̃` is the function of Lemma `lem:finite` (local clause), defined and finite
+* `w~` is the function of Lemma `lem:finite` (local clause), defined and finite
   q.e. in `Q`. It is given as a real function `wt` (finite by construction) such that, for every
-  integer `j ≥ 1`, `T_j w̃` is quasi continuous in `Q` and equal to `T_j w` a.e. in `Q`, that is,
-  `T_j w̃` is the quasi continuous representative of `T_j w` in `Q` (
-  `T_k w̃ = T_k (T_j w̃)` for real `0 < k ≤ j`). It is unique up to polar sets, and every such
+  integer `j ≥ 1`, `T_j w~` is quasi continuous in `Q` and equal to `T_j w` a.e. in `Q`, that is,
+  `T_j w~` is the quasi continuous representative of `T_j w` in `Q` (
+  `T_k w~ = T_k (T_j w~)` for real `0 < k ≤ j`). It is unique up to polar sets, and every such
   `wt` is allowed. Since the sinks do not charge polar sets, the choice is immaterial.
 * `β^±` are finite nonnegative Borel measures on `Q`; `s_ℓ^±` (`ℓ ≥ 1`) are nonnegative Borel
   measures on `Q` with one bound on their masses, not charging polar Borel sets, and carried by
-  `{w̃ ≥ ℓ}`, `{w̃ ≤ -ℓ}`: the outer measure of the complement vanishes.
+  `{w~ ≥ ℓ}`, `{w~ ≤ -ℓ}`: the outer measure of the complement vanishes.
 * One pair `c_* ∈ (0, c_∘]`, `C₁` gives (a) and (b) for every integer `ℓ ≥ 1` and every ball
   `B_r(x₀) ⊆ Q`.
 

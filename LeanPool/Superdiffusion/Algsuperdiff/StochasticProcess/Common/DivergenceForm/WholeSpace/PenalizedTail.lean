@@ -56,7 +56,7 @@ def penalizedCubeResolventH10 {V : Set (Vec d)} (hV : IsOpen V)
       (wholeSpacePenalizationPotential_isBounded hV n m)
       (boundedMeasurableToScalarL2
         (isOpenBoundedConvexDomain_wholeSpaceCube d m)
-        (hf.comp measurable_subtype_coe) (fun y ↦ hfD y))))
+        (hf.comp measurable_subtypeVal) (fun y ↦ hfD y))))
 
 /-- The chosen representative has the local potential-resolvent value
 class. -/
@@ -69,7 +69,7 @@ theorem penalizedCubeResolventH10_value {V : Set (Vec d)} (hV : IsOpen V)
         (wholeSpacePenalizationPotential_isBounded hV n m)
         (boundedMeasurableToScalarL2
           (isOpenBoundedConvexDomain_wholeSpaceCube d m)
-          (hf.comp measurable_subtype_coe) (fun y ↦ hfD y)) := by
+          (hf.comp measurable_subtypeVal) (fun y ↦ hfD y)) := by
   simpa only [potentialResolvent_apply] using!
     (Classical.choose_spec (ZeroTraceSobolev.exists_h10Function
       (isOpenBoundedConvexDomain_wholeSpaceCube d m)
@@ -78,7 +78,7 @@ theorem penalizedCubeResolventH10_value {V : Set (Vec d)} (hV : IsOpen V)
         (wholeSpacePenalizationPotential_isBounded hV n m)
         (boundedMeasurableToScalarL2
           (isOpenBoundedConvexDomain_wholeSpaceCube d m)
-          (hf.comp measurable_subtype_coe) (fun y ↦ hfD y))))).1
+          (hf.comp measurable_subtypeVal) (fun y ↦ hfD y))))).1
 
 /-- The chosen representative solves the scalar equation with the potential
 term moved to the forcing side. -/
@@ -88,7 +88,7 @@ theorem penalizedCubeResolventH10_isScalarForcedWeakSolution
     (hfD : ∀ x, |f x| ≤ D) (m : ℕ) :
     let hU := isOpenBoundedConvexDomain_wholeSpaceCube d m
     let F := boundedMeasurableToScalarL2 hU
-      (hf.comp measurable_subtype_coe) (fun y ↦ hfD y)
+      (hf.comp measurable_subtypeVal) (fun y ↦ hfD y)
     IsScalarForcedWeakSolution A.a (wholeSpaceCube d m)
       (fun y ↦ F y - ((mu : ℝ) + wholeSpacePenalizationPotential V n y) *
         (A.penalizedCubeResolventH10 hV n mu hf hfD m).toH1Function.toFun y)
@@ -96,7 +96,7 @@ theorem penalizedCubeResolventH10_isScalarForcedWeakSolution
   dsimp only
   let hU := isOpenBoundedConvexDomain_wholeSpaceCube d m
   let F : ScalarL2 (wholeSpaceCube d m) :=
-    boundedMeasurableToScalarL2 hU (hf.comp measurable_subtype_coe)
+    boundedMeasurableToScalarL2 hU (hf.comp measurable_subtypeVal)
       (fun y ↦ hfD y)
   let z := A.penalizedCubeResolventH10 hV n mu hf hfD m
   have hzclass : ZeroTraceSobolev.ofH10Function z =
@@ -127,13 +127,13 @@ theorem penalizedCubeResolventH10_abs_le {V : Set (Vec d)} (hV : IsOpen V)
         D / (mu : ℝ) := by
   let hU := isOpenBoundedConvexDomain_wholeSpaceCube d m
   let F : ScalarL2 (wholeSpaceCube d m) :=
-    boundedMeasurableToScalarL2 hU (hf.comp measurable_subtype_coe)
+    boundedMeasurableToScalarL2 hU (hf.comp measurable_subtypeVal)
       (fun y ↦ hfD y)
   let z := A.penalizedCubeResolventH10 hV n mu hf hfD m
   have hFbound : ∀ᵐ y ∂volumeMeasureOn (wholeSpaceCube d m), |F y| ≤ D := by
     simpa only [F, abs_of_nonneg hD] using
       (abs_boundedMeasurableToScalarL2_le hU
-        (hf.comp measurable_subtype_coe) (fun y ↦ hfD y))
+        (hf.comp measurable_subtypeVal) (fun y ↦ hfD y))
   have hbound := abs_alpha_mul_potentialResolvent_le_ae A.a hU mu.property
     A.hnu (A.cubeEllipticity m) (wholeSpacePenalizationPotential V n)
     (wholeSpacePenalizationPotential_isBounded hV n m) F D hD hFbound

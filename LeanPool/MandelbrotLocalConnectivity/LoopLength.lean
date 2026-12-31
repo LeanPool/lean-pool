@@ -608,7 +608,7 @@ theorem radial_steps {ρ₃ εₛ : ℝ} (hρ0 : 0 < ρ₃) (hρ1 : ρ₃ ≤ 1)
       linarith [Real.add_one_le_exp (-(ρ₃ / 8))]
     calc
       (1 - ρ₃ / 8) ^ m ≤ Real.exp (-(ρ₃ / 8)) ^ m := pow_le_pow_left₀ (by linarith) h0 m
-      _ = Real.exp (-(ρ₃ / 8) * m) := by rw [← Real.exp_nat_mul]; ring_nf
+      _ = Real.exp (-(ρ₃ / 8) * m) := by rw [← Real.exp_natCast_mul]; ring_nf
   have h2 : Real.log (16 / εₛ) ≤ ρ₃ / 8 * m :=
     by
     have := Nat.le_ceil (8 / ρ₃ * max 0 (Real.log (16 / εₛ)))
@@ -719,7 +719,7 @@ theorem constants_12 (C₂₁ : ℕ) {c₈ εF Cs : ℝ} (hc₈ : 0 < c₈) (hε
   · -- `⌈4L²⌉ + 10 < 4L² + 11 ≤ e^{10√L} ≤ B_δ^{C₂₂} ≤ N`
     have h1 : Real.exp (10 * Real.sqrt L) ≤ X := by
       calc Real.exp (10 * Real.sqrt L) = Real.exp (Real.sqrt L) ^ 10 := by
-            rw [← Real.exp_nat_mul]; norm_num
+            rw [← Real.exp_natCast_mul]; norm_num
         _ ≤ Bδ ^ 10 := pow_le_pow_left₀ (Real.exp_pos _).le hBL 10
         _ ≤ X := pow_le_pow_right₀ (by linarith) (by omega)
     have h2 : (10 * Real.sqrt L) ^ 4 / (Nat.factorial 4) ≤ Real.exp (10 * Real.sqrt L) :=
@@ -873,7 +873,7 @@ theorem capture_turns {c₈ δ k a a' : ℝ} (hc₈ : 0 < c₈) (hδ : 0 < δ) (
   have h3 : (1 - y) ^ m ≤ Real.exp (-(y * m)) := by
     have h0 : 1 - y ≤ Real.exp (-y) := by linarith [Real.add_one_le_exp (-y)]
     calc (1 - y) ^ m ≤ Real.exp (-y) ^ m := pow_le_pow_left₀ (by linarith) h0 m
-      _ = Real.exp (-(y * m)) := by rw [← Real.exp_nat_mul]; ring_nf
+      _ = Real.exp (-(y * m)) := by rw [← Real.exp_natCast_mul]; ring_nf
   have h4 : 2 * (a' / k) ≤ y * m := by
     have : y * (4 * a' / (c₈ * δ ^ 2)) = 2 * (a' / k) := by simp only [y]; field_simp; ring
     rw [← this]; exact mul_le_mul_of_nonneg_left hm hy0.le
@@ -938,7 +938,7 @@ lemma pow_le_exp_neg {y β : ℝ} (hy0 : 0 < y) (hy1 : y ≤ 1) {m : ℕ} (hm : 
     (1 - y) ^ m ≤ Real.exp (-β) := by
   have h0 : 1 - y ≤ Real.exp (-y) := by linarith [Real.add_one_le_exp (-y)]
   calc (1 - y) ^ m ≤ Real.exp (-y) ^ m := pow_le_pow_left₀ (by linarith) h0 m
-    _ = Real.exp (-(y * m)) := by rw [← Real.exp_nat_mul]; ring_nf
+    _ = Real.exp (-(y * m)) := by rw [← Real.exp_natCast_mul]; ring_nf
     _ ≤ Real.exp (-β) := Real.exp_le_exp.2 (by
         have := mul_le_mul_of_nonneg_left hm hy0.le
         rw [mul_div_cancel₀ _ hy0.ne'] at this; linarith)
@@ -972,6 +972,107 @@ private theorem capture_log_le {c₈ c₁₀ T δ k x x' : ℝ} {E₀ F : ℕ}
     _ ≤ T * T ^ (3 * E₀ + 6) := mul_le_mul_of_nonneg_right hK (by positivity)
     _ = T ^ F := by rw [hF]; ring
 
+private theorem turn_count_part1 (_CE _C₂₀ : ℕ) (C₁₇ Cc : ℝ) {Cn Ck Cm c₈ c₁₀ : ℝ} (_hCn : 0 ≤ Cn)
+    (hCk : 0 ≤ Ck) (hCm : 0 ≤ Cm) (_hc₈ : 0 < c₈) (_hc₈1 : c₈ ≤ 1) (_hc₁₀ : 0 < c₁₀)
+    (_hc₁₀1 : c₁₀ ≤ 1) (_e₁ _e₂ _e₃ _E E₀ F : ℕ) (_hF : F = 3 * E₀ + 7) :
+    let K : ℝ := 5 + 2 * C₁₇ + 2 * Cn + 2 * Cn * Cc + Cc
+    let K₂ : ℝ := 1024 / (c₁₀ * c₈ ^ 3)
+    let K₃ : ℝ := 4 + 3 * Ck + 2 * Cn + 2 * Cn * Ck + 3 * Ck * Cm
+    ∀ (T : ℝ),
+    ∀ (Bδ : ℝ),
+    ∀ (δ : ℝ),
+    ∀ (L : ℝ),
+    ∀ (Λ : ℝ),
+    ∀ (Λ₂ : ℝ),
+    ∀ (S : ℝ),
+    ∀ (k : ℝ),
+    ∀ (_hT : max (max 16 K) (max K₂ K₃) ≤ T),
+    ∀ (_hB1 : 1 ≤ Bδ),
+    ∀ (_hBT : Bδ ≤ T),
+    ∀ (_hδ : 0 < δ),
+    ∀ (_hδ1 : δ ≤ 1),
+    ∀ (_hδT : 1 / δ ≤ T),
+    ∀ (_hL : 0 ≤ L),
+    ∀ (_hLT : L ^ 2 ≤ T),
+    ∀ (_hΛ₂ : 0 ≤ Λ₂),
+    ∀ (_hΛ₂Λ : Λ₂ ≤ Λ),
+    ∀ (_hΛ : Λ ≤ 3 * T),
+    ∀ (_hS : S ≤ Cn * (1 + T)),
+    ∀ (_hk : 1 ≤ k),
+    ∀ (_hT16 : 16 ≤ T),
+    ∀ (_hTK₂ : K₂ ≤ T),
+    ∀ (_hTK₃ : K₃ ≤ T),
+    ∀ (_hT1 : 1 ≤ T),
+    ∀ (_hT0 : 0 < T),
+    ∀ (_hmono : ∀ (a b : ℕ), a ≤ b → T ^ a ≤ T ^ b),
+    ∀ (_hpos : ∀ (a : ℕ), 0 < T ^ a),
+    ∀ (_hone : ∀ (a : ℕ), 1 ≤ T ^ a),
+    ∀ (_self_le_power : ∀ (n : ℕ), 1 ≤ n → T ≤ T ^ n),
+    ∀ (_hsqL : √L ≤ T),
+    ∀ (_hδ2 : (1 / δ) ^ 2 ≤ T ^ 2),
+    ∀ (_hSle : S ≤ 2 * Cn * T),
+    ∀ (x : ℝ),
+    ∀ (x' : ℝ),
+    ∀ (_hx : x = c₈ * δ ^ 2 / (8 * k)),
+    ∀ (_hx' : x' = c₁₀ * x ^ 3),
+    ∀ (_hk0 : 0 < k),
+    ∀ (_hx0 : 0 < x),
+    ∀ (_hx1 : x ≤ 1 / 8),
+    ∀ (_hx'0 : 0 < x'),
+    ∀ (_hx'1 : x' ≤ 1),
+    let ℓ : ℝ := log (2 / x')
+    ∀ (_hℓ0 : 0 ≤ ℓ),
+    let P : ℝ := T ^ E₀
+    ∀ (_hkE : k < P),
+    let R : ℝ := T ^ F
+    let Q : ℝ := T ^ (E₀ + F + 3)
+    ∀ (_hkP : k ≤ P),
+    ∀ (_hℓR : ℓ ≤ R),
+    ∀ (_hP0 : 0 ≤ P),
+    let Q' : ℝ := T ^ (E₀ + F + 2)
+    ∀ (_hQQ : T * Q' = Q),
+    ∀ (_hQ'0 : 0 ≤ Q'),
+    ∀ (_hQ1 : 1 ≤ Q),
+    ∀ (_hQ'Q : Q' ≤ Q),
+    ∀ (_hPRQ : P * T ^ 2 * R = Q'),
+    ∀ (_hPR : P * R ≤ Q),
+    ∀ (_hTQ : T ≤ Q),
+    ∀ (_hPT3 : P * T ^ 2 * T ≤ Q),
+    ∀ (_hkδ : k * (1 / δ) ^ 2 ≤ P * T ^ 2),
+    ∀ (_i1 : Ck * √L ≤ Ck * Q),
+    ∀ (_i2 : Ck * k * ℓ ≤ Ck * Q),
+    ∀ (_i3 : Ck * k * (1 / δ) ^ 2 * ℓ ≤ Ck * Q'),
+    ∀ (_i4 : S * (1 + Ck * k * (1 / δ) ^ 2 * ℓ) ≤ 2 * Cn * Q + 2 * Cn * Ck * Q),
+    2 * L ^ 2 + Ck * √L + Ck * k * ℓ + S * (1 + Ck * k * (1 / δ) ^ 2 * ℓ) +
+        (1 + Ck * k * (1 / δ) ^ 2 * (ℓ + Cm * Λ₂)) ≤
+      T ^ (E₀ + F + 4) := by
+  intro K K₂ K₃ T Bδ δ L Λ Λ₂ S k hT hB1 hBT hδ hδ1 hδT hL hLT hΛ₂ hΛ₂Λ hΛ hS hk hT16 hTK₂ hTK₃
+    hT1 hT0 hmono hpos hone self_le_power hsqL hδ2 hSle x x' hx hx' hk0 hx0 hx1 hx'0 hx'1 ℓ hℓ0 P
+      hkE R Q hkP hℓR hP0 Q' hQQ hQ'0 hQ1 hQ'Q hPRQ hPR hTQ hPT3 hkδ i1 i2 i3 i4
+  have i5 : Ck * k * (1 / δ) ^ 2 * Λ₂ ≤ 3 * Ck * Q := by
+    have h1 : k * (1 / δ) ^ 2 * Λ₂ ≤ P * T ^ 2 * (3 * T) :=
+      mul_le_mul hkδ (hΛ₂Λ.trans hΛ) hΛ₂ (by positivity)
+    have h3 : P * T ^ 2 * (3 * T) = 3 * (P * T ^ 2 * T) := by ring
+    have h2 : P * T ^ 2 * (3 * T) ≤ 3 * Q := by linarith only [hPT3, h3]
+    calc Ck * k * (1 / δ) ^ 2 * Λ₂ = Ck * (k * (1 / δ) ^ 2 * Λ₂) := by ring
+      _ ≤ Ck * (3 * Q) := mul_le_mul_of_nonneg_left (h1.trans h2) hCk
+      _ = 3 * Ck * Q := by ring
+  have i6 : 1 + Ck * k * (1 / δ) ^ 2 * (ℓ + Cm * Λ₂) ≤ Q + Ck * Q + 3 * Ck * Cm * Q := by
+    have e1 : Ck * k * (1 / δ) ^ 2 * (ℓ + Cm * Λ₂) =
+        Ck * k * (1 / δ) ^ 2 * ℓ + Cm * (Ck * k * (1 / δ) ^ 2 * Λ₂) := by ring
+    have e2 : Cm * (Ck * k * (1 / δ) ^ 2 * Λ₂) ≤ Cm * (3 * Ck * Q) := mul_le_mul_of_nonneg_left i5
+        hCm
+    have e3 : Ck * Q' ≤ Ck * Q := mul_le_mul_of_nonneg_left hQ'Q hCk
+    have e4 : Cm * (3 * Ck * Q) = 3 * Ck * Cm * Q := by ring
+    linarith only [e1, e2, e3, e4, i3, hQ1]
+  have i7 : 2 * L ^ 2 ≤ 2 * Q := by linarith only [hLT, hTQ]
+  have hfin : K₃ * Q ≤ T ^ (E₀ + F + 4) := by
+    calc K₃ * Q ≤ T * Q := mul_le_mul_of_nonneg_right hTK₃ (by linarith)
+      _ = T ^ (E₀ + F + 4) := by simp only [Q]; ring
+  have hK : K₃ * Q = 2 * Q + Ck * Q + Ck * Q + (2 * Cn * Q + 2 * Cn * Ck * Q) +
+      (Q + Ck * Q + 3 * Ck * Cm * Q) + Q := by simp only [K₃]; ring
+  linarith only [hK, hfin, i1, i2, i4, i6, i7, hQ1]
+
 /-- **The number of turns in Lemma 12.4.** The absolute inputs: `C_E`, `C₂₀` (Lemmas 7.3, 12.2;
 natural numbers,
 which loses nothing, since they may be enlarged), `C₁₇` (Proposition 11.3), `C_c` (the turns `⌈C_c
@@ -991,22 +1092,18 @@ c₈δ²/(8k)`,
 `k ≥ T^{E₀}` then all the conditions on `k` used for large `k` hold and `J_large ≤ T^{C₂₁}`, and
 if `k < T^{E₀}`
 then `J_small ≤ T^{C₂₁}`. -/
-theorem turn_count (CE C₂₀ : ℕ) {C₁₇ Cc Cn Ck Cm c₈ c₁₀ : ℝ} (hC₁₇ : 0 ≤ C₁₇) (hCc : 0 ≤ Cc)
-    (hCn : 0 ≤ Cn) (hCk : 0 ≤ Ck) (hCm : 0 ≤ Cm) (hc₈ : 0 < c₈) (hc₈1 : c₈ ≤ 1) (hc₁₀ : 0 < c₁₀)
-    (hc₁₀1 : c₁₀ ≤ 1) :
-    ∃ E₀ C₂₁ : ℕ, ∃ T₀ : ℝ, 16 ≤ T₀ ∧ ∀ T Bδ δ L Λ Λ₂ S k : ℝ, T₀ ≤ T → 1 ≤ Bδ → Bδ ≤ T →
-      0 < δ → δ ≤ 1 → 1 / δ ≤ T → 0 ≤ L → L ^ 2 ≤ T → 0 ≤ Λ₂ → Λ₂ ≤ Λ → Λ ≤ 3 * T → 0 ≤ S →
-      S ≤ Cn * (1 + T) → 1 ≤ k →
-      (T ^ E₀ ≤ k → ∀ a₁ a₁' aL aL' aL'' : ℝ, a₁ = Bδ ^ CE → a₁' = (Bδ * a₁) ^ CE →
-        aL = max (Bδ ^ CE) (Bδ ^ C₂₀ * (1 + Λ) ^ 2) → aL' = (Bδ * aL) ^ CE → aL'' = (Bδ * aL')
-            ^ CE →
-        Bδ ^ CE ≤ k ∧ Bδ ^ C₂₀ ≤ k ∧ 2 * a₁' < k ∧ 2 * aL'' < k ∧ aL < k ∧
-        (2 * L ^ 2 + C₁₇ * Real.sqrt L + C₁₇ * a₁' + 1) + S * (1 + Cc * (1 / δ) ^ 2 * a₁') +
-          (1 + Cc * (1 / δ) ^ 2 * aL'') ≤ T ^ C₂₁) ∧
-      (k < T ^ E₀ → ∀ x x' : ℝ, x = c₈ * δ ^ 2 / (8 * k) → x' = c₁₀ * x ^ 3 →
-        (2 * L ^ 2 + Ck * Real.sqrt L + Ck * k * Real.log (2 / x')) +
-          S * (1 + Ck * k * (1 / δ) ^ 2 * Real.log (2 / x')) +
-          (1 + Ck * k * (1 / δ) ^ 2 * (Real.log (2 / x') + Cm * Λ₂)) ≤ T ^ C₂₁) := by
+theorem turn_count (CE C₂₀ : ℕ) {C₁₇ Cc Cn Ck Cm c₈ c₁₀ : ℝ} (hC₁₇ : 0 ≤ C₁₇) (hCc : 0 ≤ Cc) (hCn
+    : 0 ≤ Cn) (hCk : 0 ≤ Ck) (hCm : 0 ≤ Cm) (hc₈ : 0 < c₈) (hc₈1 : c₈ ≤ 1) (hc₁₀ : 0 < c₁₀) (hc₁₀1
+    : c₁₀ ≤ 1) : ∃ E₀ C₂₁ : ℕ, ∃ T₀ : ℝ, 16 ≤ T₀ ∧ ∀ T Bδ δ L Λ Λ₂ S k : ℝ, T₀ ≤ T → 1 ≤ Bδ → Bδ ≤
+    T → 0 < δ → δ ≤ 1 → 1 / δ ≤ T → 0 ≤ L → L ^ 2 ≤ T → 0 ≤ Λ₂ → Λ₂ ≤ Λ → Λ ≤ 3 * T → 0 ≤ S → S ≤
+    Cn * (1 + T) → 1 ≤ k → (T ^ E₀ ≤ k → ∀ a₁ a₁' aL aL' aL'' : ℝ, a₁ = Bδ ^ CE → a₁' = (Bδ * a₁)
+    ^ CE → aL = max (Bδ ^ CE) (Bδ ^ C₂₀ * (1 + Λ) ^ 2) → aL' = (Bδ * aL) ^ CE → aL'' = (Bδ * aL')
+    ^ CE → Bδ ^ CE ≤ k ∧ Bδ ^ C₂₀ ≤ k ∧ 2 * a₁' < k ∧ 2 * aL'' < k ∧ aL < k ∧ (2 * L ^ 2 + C₁₇ *
+    Real.sqrt L + C₁₇ * a₁' + 1) + S * (1 + Cc * (1 / δ) ^ 2 * a₁') + (1 + Cc * (1 / δ) ^ 2 *
+    aL'') ≤ T ^ C₂₁) ∧ (k < T ^ E₀ → ∀ x x' : ℝ, x = c₈ * δ ^ 2 / (8 * k) → x' = c₁₀ * x ^ 3 → (2
+    * L ^ 2 + Ck * Real.sqrt L + Ck * k * Real.log (2 / x')) + S * (1 + Ck * k * (1 / δ) ^ 2 *
+    Real.log (2 / x')) + (1 + Ck * k * (1 / δ) ^ 2 * (Real.log (2 / x') + Cm * Λ₂)) ≤ T ^ C₂₁) :=
+    by
   obtain ⟨e₁, he₁⟩ : ∃ n : ℕ, n = CE + C₂₀ + 3 := ⟨_, rfl⟩
   obtain ⟨e₂, he₂⟩ : ∃ n : ℕ, n = (e₁ + 1) * CE := ⟨_, rfl⟩
   obtain ⟨e₃, he₃⟩ : ∃ n : ℕ, n = (e₂ + 1) * CE := ⟨_, rfl⟩
@@ -1032,8 +1129,7 @@ theorem turn_count (CE C₂₀ : ℕ) {C₁₇ Cc Cn Ck Cm c₈ c₁₀ : ℝ} (
   have hsqL : Real.sqrt L ≤ T := by
     rcases le_or_gt L 1 with h | h
     · exact (Real.sqrt_le_one.2 h).trans hT1
-    · have : Real.sqrt L ≤ L := by
-        rw [Real.sqrt_le_left (by linarith)]; nlinarith
+    · have : Real.sqrt L ≤ L := by rw [Real.sqrt_le_left (by linarith)]; nlinarith
       nlinarith
   have hδ2 : (1 / δ) ^ 2 ≤ T ^ 2 := pow_le_pow_left₀ (by positivity) hδT 2
   have hSle : S ≤ 2 * Cn * T := by nlinarith
@@ -1114,8 +1210,7 @@ theorem turn_count (CE C₂₀ : ℕ) {C₁₇ Cc Cn Ck Cm c₈ c₁₀ : ℝ} (
         calc S * (1 + Cc * (1 / δ) ^ 2 * a₁') ≤ (2 * Cn * T) * (1 + Cc * (T ^ 2 * T ^ E)) :=
               mul_le_mul hSle (by linarith) h0 (by positivity)
           _ = 2 * Cn * T + 2 * Cn * Cc * (T ^ 2 * T ^ E * T) := by ring
-          _ ≤ 2 * Cn * Q + 2 * Cn * Cc * Q := by
-              rw [hQ]; gcongr
+          _ ≤ 2 * Cn * Q + 2 * Cn * Cc * Q := by rw [hQ]; gcongr
           _ = _ := by ring
       have t3 : 1 + Cc * (1 / δ) ^ 2 * aL'' ≤ (1 + Cc) * Q := by
         have i1 : (1 : ℝ) ≤ Q := hone _
@@ -1170,8 +1265,7 @@ theorem turn_count (CE C₂₀ : ℕ) {C₁₇ Cc Cn Ck Cm c₈ c₁₀ : ℝ} (
     have hkδ : k * (1 / δ) ^ 2 ≤ P * T ^ 2 := mul_le_mul hkP hδ2 (by positivity) hP0
     have i1 : Ck * Real.sqrt L ≤ Ck * Q := mul_le_mul_of_nonneg_left (hsqL.trans hTQ) hCk
     have i2 : Ck * k * ℓ ≤ Ck * Q := by
-      rw [mul_assoc]; exact mul_le_mul_of_nonneg_left
-        ((mul_le_mul hkP hℓR hℓ0 hP0).trans hPR) hCk
+      rw [mul_assoc]; exact mul_le_mul_of_nonneg_left ((mul_le_mul hkP hℓR hℓ0 hP0).trans hPR) hCk
     have i3 : Ck * k * (1 / δ) ^ 2 * ℓ ≤ Ck * Q' := by
       rw [mul_assoc, mul_assoc]; refine mul_le_mul_of_nonneg_left ?_ hCk
       rw [← mul_assoc, ← hPRQ]; exact mul_le_mul hkδ hℓR hℓ0 (by positivity)
@@ -1183,29 +1277,10 @@ theorem turn_count (CE C₂₀ : ℕ) {C₁₇ Cc Cn Ck Cm c₈ c₁₀ : ℝ} (
         _ ≤ 2 * Cn * Q + 2 * Cn * Ck * Q := by
             rw [hQQ]
             linarith only [mul_le_mul_of_nonneg_left hTQ (by positivity : (0 : ℝ) ≤ 2 * Cn)]
-    have i5 : Ck * k * (1 / δ) ^ 2 * Λ₂ ≤ 3 * Ck * Q := by
-      have h1 : k * (1 / δ) ^ 2 * Λ₂ ≤ P * T ^ 2 * (3 * T) :=
-        mul_le_mul hkδ (hΛ₂Λ.trans hΛ) hΛ₂ (by positivity)
-      have h3 : P * T ^ 2 * (3 * T) = 3 * (P * T ^ 2 * T) := by ring
-      have h2 : P * T ^ 2 * (3 * T) ≤ 3 * Q := by linarith only [hPT3, h3]
-      calc Ck * k * (1 / δ) ^ 2 * Λ₂ = Ck * (k * (1 / δ) ^ 2 * Λ₂) := by ring
-        _ ≤ Ck * (3 * Q) := mul_le_mul_of_nonneg_left (h1.trans h2) hCk
-        _ = 3 * Ck * Q := by ring
-    have i6 : 1 + Ck * k * (1 / δ) ^ 2 * (ℓ + Cm * Λ₂) ≤ Q + Ck * Q + 3 * Ck * Cm * Q := by
-      have e1 : Ck * k * (1 / δ) ^ 2 * (ℓ + Cm * Λ₂) =
-          Ck * k * (1 / δ) ^ 2 * ℓ + Cm * (Ck * k * (1 / δ) ^ 2 * Λ₂) := by ring
-      have e2 : Cm * (Ck * k * (1 / δ) ^ 2 * Λ₂) ≤ Cm * (3 * Ck * Q) := mul_le_mul_of_nonneg_left i5
-          hCm
-      have e3 : Ck * Q' ≤ Ck * Q := mul_le_mul_of_nonneg_left hQ'Q hCk
-      have e4 : Cm * (3 * Ck * Q) = 3 * Ck * Cm * Q := by ring
-      linarith only [e1, e2, e3, e4, i3, hQ1]
-    have i7 : 2 * L ^ 2 ≤ 2 * Q := by linarith only [hLT, hTQ]
-    have hfin : K₃ * Q ≤ T ^ (E₀ + F + 4) := by
-      calc K₃ * Q ≤ T * Q := mul_le_mul_of_nonneg_right hTK₃ (by linarith)
-        _ = T ^ (E₀ + F + 4) := by simp only [Q]; ring
-    have hK : K₃ * Q = 2 * Q + Ck * Q + Ck * Q + (2 * Cn * Q + 2 * Cn * Ck * Q) +
-        (Q + Ck * Q + 3 * Ck * Cm * Q) + Q := by simp only [K₃]; ring
-    linarith only [hK, hfin, i1, i2, i4, i6, i7, hQ1]
+    exact turn_count_part1 CE C₂₀ C₁₇ Cc hCn hCk hCm hc₈ hc₈1 hc₁₀ hc₁₀1 e₁ e₂ e₃ E E₀ F hF T Bδ δ
+      L Λ Λ₂ S k hT hB1 hBT hδ hδ1 hδT hL hLT hΛ₂ hΛ₂Λ hΛ hS hk hT16 hTK₂ hTK₃ hT1 hT0 hmono hpos
+      hone self_le_power hsqL hδ2 hSle x x' hx hx' hk0 hx0 hx1 hx'0 hx'1 hℓ0 hkE hkP hℓR hP0 hQQ
+      hQ'0 hQ1 hQ'Q hPRQ hPR hTQ hPT3 hkδ i1 i2 i3 i4
 
 /-! ## The hypotheses are satisfiable -/
 

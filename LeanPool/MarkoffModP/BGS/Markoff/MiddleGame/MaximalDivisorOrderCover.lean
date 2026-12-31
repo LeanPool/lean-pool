@@ -94,7 +94,7 @@ theorem exists_middleGameMaximalOrder_trace_of_nonparabolic
     exists_middleGameRightSubgroup_trace_of_nonparabolic_rotationOrder
       p (rotationOrder t) hpTwo t hnonparabolic rfl
   let h₂max : middleGameRightSubgroup p m :=
-    ⟨h₂, middleGameRightSubgroup_mono p (rotationOrder t) m horderDvd h₂.2⟩
+    ⟨h₂, middleGameRightSubgroup_mono p (rotationOrder t) m horderDvd h₂.property⟩
   exact ⟨m, hm, h₂max, htrace⟩
 
 theorem middleGameMaximalOrder_rightSubgroup_natCard

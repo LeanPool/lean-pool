@@ -27,19 +27,19 @@ namespace ApollonianSuperharmonic
 
 theorem DiamondOdometerExistsUnique (K : DiamondParameter) :
     ∃! g : IntegerLatticeFunction,
-      (∀ x, g (x + ⟨0, -(2 * K.1 : Int)⟩) = g x +
-        (-(K.1 : Int)) * x.re + ((K.1 : Int) - 1) * x.im -
-          (K.1 : Int) * ((K.1 : Int) - 2)) ∧
-      (∀ x, g (x + ⟨(K.1 + 1 : Int), (K.1 : Int)⟩) = g x +
-        (K.1 : Int) * x.re + x.im + (K.1 : Int) * (K.1 + 1) / 2) ∧
-      (∀ x, g (x + ⟨-(K.1 : Int) - 1, (K.1 : Int)⟩) = g x -
-        (K.1 : Int) * x.im - (K.1 : Int) * (K.1 + 1) / 2) ∧
+      (∀ x, g (x + ⟨0, -(2 * K.val : Int)⟩) = g x +
+        (-(K.val : Int)) * x.re + ((K.val : Int) - 1) * x.im -
+          (K.val : Int) * ((K.val : Int) - 2)) ∧
+      (∀ x, g (x + ⟨(K.val + 1 : Int), (K.val : Int)⟩) = g x +
+        (K.val : Int) * x.re + x.im + (K.val : Int) * (K.val + 1) / 2) ∧
+      (∀ x, g (x + ⟨-(K.val : Int) - 1, (K.val : Int)⟩) = g x -
+        (K.val : Int) * x.im - (K.val : Int) * (K.val + 1) / 2) ∧
       (∀ x, x ∈ DiamondVertexDomains K false ->
         g x = (Int.natAbs x.re : Int) * ((Int.natAbs x.re : Int) - 1) / 2 -
           (x.re - x.im) ^ 2 / 4) := by
 -- BODY
   classical
-  let k : Int := K.1
+  let k : Int := K.val
   let a : GaussianInt := ⟨0, -2 * k⟩
   let b : GaussianInt := ⟨k + 1, k⟩
   let c : GaussianInt := ⟨-k - 1, k⟩

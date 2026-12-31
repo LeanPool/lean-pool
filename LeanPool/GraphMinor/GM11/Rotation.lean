@@ -64,7 +64,7 @@ theorem finite_halfEdges (Γ : Drawing S) (γ : Set S → I → S) (v : S) :
 
 /-- Half of a parameter. -/
 noncomputable def halfT (t : I) : I :=
-  ⟨t.1 / 2, by have := t.2.1; positivity, by have := t.2.2; linarith⟩
+  ⟨t.val / 2, by have := t.property.1; positivity, by have := t.property.2; linarith⟩
 
 /-- The point of parameter `t` on the half of `e` from the end `b`: this is `t / 2` of the way from
 that end. -/
@@ -87,7 +87,7 @@ theorem continuous_halfPar (b : Bool) : Continuous (halfPar b) := by
     simp
 
 theorem halfPar_coe (b : Bool) (t : I) :
-    (halfPar b t : ℝ) = if b then 1 - t.1 / 2 else t.1 / 2 := by
+    (halfPar b t : ℝ) = if b then 1 - t.val / 2 else t.val / 2 := by
   cases b <;> rfl
 
 theorem halfPar_injective (b : Bool) : Function.Injective (halfPar b) := by
@@ -98,8 +98,8 @@ theorem halfPar_injective (b : Bool) : Function.Injective (halfPar b) := by
   cases b <;> simp only [Bool.false_eq_true, ite_false, ite_true] at h' <;> linarith
 
 theorem halfPar_mem_Ioo (b : Bool) {t : I} (ht : 0 < t) : halfPar b t ∈ Ioo (0 : I) 1 := by
-  have ht₁ : (0 : ℝ) < t.1 := ht
-  have ht₂ := t.2.2
+  have ht₁ : (0 : ℝ) < t.val := ht
+  have ht₂ := t.property.2
   have h := halfPar_coe b t
   constructor
   · change (0 : ℝ) < _
@@ -113,12 +113,12 @@ theorem halfPar_eq_of_ne {b b' : Bool} (h : b ≠ b') {s t : I} (hst : halfPar b
     s = 1 ∧ t = 1 := by
   have h' := congrArg Subtype.val hst
   rw [halfPar_coe, halfPar_coe] at h'
-  have hs := s.2.2
-  have ht := t.2.2
+  have hs := s.property.2
+  have ht := t.property.2
   cases b <;> cases b' <;> simp only [Bool.false_eq_true, ite_false, ite_true] at h' <;>
     first
     | exact absurd rfl h
-    | exact ⟨Subtype.ext (show s.1 = 1 by linarith), Subtype.ext (show t.1 = 1 by linarith)⟩
+    | exact ⟨Subtype.ext (show s.val = 1 by linarith), Subtype.ext (show t.val = 1 by linarith)⟩
 
 section Spoke
 
@@ -223,7 +223,7 @@ theorem isLine_spoke_piece [T2Space S] (hγ : EdgePar Γ γ) {x : Set S × Bool}
   have hinj : Function.Injective f := by
     intro s t h
     have h₁ := spoke_injective hγ hx h
-    have h₂ : s.1 * τ.1 = t.1 * τ.1 := congrArg Subtype.val h₁
+    have h₂ : s.val * τ.val = t.val * τ.val := congrArg Subtype.val h₁
     have hτ' : (τ : ℝ) ≠ 0 := ne_of_gt hτ
     exact Subtype.ext (mul_right_cancel₀ hτ' h₂)
   have hr : range f = spoke γ x '' Icc 0 τ := by
@@ -233,12 +233,12 @@ theorem isLine_spoke_piece [T2Space S] (hγ : EdgePar Γ γ) {x : Set S × Bool}
       exact ⟨t * τ, ⟨bot_le, unitInterval.mul_le_right⟩, rfl⟩
     · rintro ⟨t, ⟨-, ht⟩, rfl⟩
       have hτ' : (0 : ℝ) < τ := hτ
-      have ht' : t.1 ≤ τ.1 := ht
-      refine ⟨⟨t.1 / τ.1, div_nonneg t.2.1 hτ'.le, (div_le_one hτ').mpr ht'⟩, ?_⟩
+      have ht' : t.val ≤ τ.val := ht
+      refine ⟨⟨t.val / τ.val, div_nonneg t.property.1 hτ'.le, (div_le_one hτ').mpr ht'⟩, ?_⟩
       change spoke γ x _ = _
       congr 1
       apply Subtype.ext
-      change t.1 / τ.1 * τ.1 = t.1
+      change t.val / τ.val * τ.val = t.val
       field_simp
   have := isLineWithEnds_range f hinj
   rw [hr] at this
@@ -254,25 +254,25 @@ theorem exists_closed_drawingAwayFromSpokes {Γ : Drawing S} {γ : Set S → I �
     (hγ : EdgePar Γ γ) {v : S} (hv : v ∈ Γ.V) [T2Space S]
     (τ : halfEdges Γ γ v → I) (hτ0 : ∀ x, 0 < τ x) :
     ∃ K : Set S, IsClosed K ∧ v ∉ K ∧
-      Γ.U ⊆ K ∪ ({v} ∪ ⋃ i : halfEdges Γ γ v, spoke γ i.1 '' Icc 0 (τ i)) := by
+      Γ.U ⊆ K ∪ ({v} ∪ ⋃ i : halfEdges Γ γ v, spoke γ i.val '' Icc 0 (τ i)) := by
   classical
   let H := halfEdges Γ γ v
-  let J : H → Set S := fun i => spoke γ i.1 '' Icc 0 (τ i)
-  let C : Set S → Set I := fun e => {t | ∀ x : H, x.1.1 = e →
-    (if x.1.2 then t.1 ≤ 1 - (τ x).1 / 2 else (τ x).1 / 2 ≤ t.1)}
+  let J : H → Set S := fun i => spoke γ i.val '' Icc 0 (τ i)
+  let C : Set S → Set I := fun e => {t | ∀ x : H, x.val.1 = e →
+    (if x.val.2 then t.val ≤ 1 - (τ x).val / 2 else (τ x).val / 2 ≤ t.val)}
   let K : Set S := (Γ.V \ {v}) ∪ ⋃ e ∈ Γ.E, γ e '' C e
   have hCclosed : ∀ e, IsClosed (C e) := by
     intro e
-    have : C e = ⋂ x : H, {t : I | x.1.1 = e →
-        (if x.1.2 then t.1 ≤ 1 - (τ x).1 / 2 else (τ x).1 / 2 ≤ t.1)} := by
+    have : C e = ⋂ x : H, {t : I | x.val.1 = e →
+        (if x.val.2 then t.val ≤ 1 - (τ x).val / 2 else (τ x).val / 2 ≤ t.val)} := by
       ext t
       simp [C]
     rw [this]
     refine isClosed_iInter fun x => ?_
-    by_cases hx : x.1.1 = e
-    · cases hb : x.1.2
-      · simpa [hx, hb] using isClosed_le continuous_const continuous_subtype_val
-      · simpa [hx, hb] using isClosed_le continuous_subtype_val continuous_const
+    by_cases hx : x.val.1 = e
+    · cases hb : x.val.2
+      · simpa [hx, hb] using isClosed_le continuous_const continuous_subtypeVal
+      · simpa [hx, hb] using isClosed_le continuous_subtypeVal continuous_const
     · simp [hx]
   have hKclosed : IsClosed K := by
     refine ((Γ.finite_V.subset sdiff_subset).isClosed).union ?_
@@ -328,29 +328,65 @@ theorem exists_closed_drawingAwayFromSpokes {Γ : Drawing S} {γ : Set S → I �
         obtain ⟨y, hye, hcon⟩ := htC
         refine mem_iUnion.mpr ⟨y, ?_⟩
         subst hye
-        have hy0 := (τ y).2.2
-        cases hb : y.1.2
+        have hy0 := (τ y).property.2
+        cases hb : y.val.2
         · rw [hb] at hcon
           simp only [Bool.false_eq_true, ite_false, not_le] at hcon
-          have ht0 := t.2.1
-          refine ⟨⟨2 * t.1, by linarith, by linarith⟩, ⟨bot_le, ?_⟩, ?_⟩
-          · change 2 * t.1 ≤ (τ y).1
+          have ht0 := t.property.1
+          refine ⟨⟨2 * t.val, by linarith, by linarith⟩, ⟨bot_le, ?_⟩, ?_⟩
+          · change 2 * t.val ≤ (τ y).val
             linarith
-          · change γ y.1.1 (halfPar y.1.2 _) = _
+          · change γ y.val.1 (halfPar y.val.2 _) = _
             rw [hb]
             congr 1
             exact Subtype.ext (by simp [halfPar, halfT])
         · rw [hb] at hcon
           simp only [ite_true, not_le] at hcon
-          have ht1 := t.2.2
-          refine ⟨⟨2 * (1 - t.1), by linarith, by linarith⟩, ⟨bot_le, ?_⟩, ?_⟩
-          · change 2 * (1 - t.1) ≤ (τ y).1
+          have ht1 := t.property.2
+          refine ⟨⟨2 * (1 - t.val), by linarith, by linarith⟩, ⟨bot_le, ?_⟩, ?_⟩
+          · change 2 * (1 - t.val) ≤ (τ y).val
             linarith
-          · change γ y.1.1 (halfPar y.1.2 _) = _
+          · change γ y.val.1 (halfPar y.val.2 _) = _
             rw [hb]
             congr 1
             exact Subtype.ext (by simp [halfPar, halfT])
   exact ⟨K, hKclosed, hvK, hUsub⟩
+
+private theorem exists_rotation_sectors_aux (Γ : Drawing S) (γ : Set S → ↑I → S) (v : S)
+    [this : Fintype ↑(halfEdges Γ γ v)] (D K : Set S) :
+    let H : Set (Set S × Bool) := halfEdges Γ γ v
+    ∀ (J : ↑H → Set S),
+    (∀ (i : ↑H), v ∈ J i) →
+    ∀ (next : ↑H → ↑H),
+    ∀ (Q : ↑H → Set S),
+    FanInv D J v Finset.univ next Q →
+    (Γ.U ⊆ K ∪ ⋃ i, J i) →
+    ∀ (P : ↑H → Set S),
+    (∀ (k : ↑H), k ∈ Finset.univ) →
+    ∀ (k : ↑H),
+    P k ⊆ Q k →
+    Disjoint (P k) (discBd (Q k)) →
+    Disjoint (P k) K →
+    Disjoint (P k) Γ.U := by
+  classical
+  intro H J hvJ next Q hF hUsub P mem k hPQ hPbd hPK
+  refine Set.disjoint_left.mpr fun x hx hxU => ?_
+  obtain ⟨B, hBD, hb⟩ := hF.bd k (mem k)
+  have hxbd : x ∉ discBd (Q k) := Set.disjoint_left.mp hPbd hx
+  rw [hb] at hxbd
+  rcases hUsub hxU with hxK | hxJ
+  · exact Set.disjoint_left.mp hPK hx hxK
+  · obtain ⟨i, hi⟩ := mem_iUnion.mp hxJ
+    by_cases hik : i = k
+    · exact hxbd (Or.inl (Or.inl (hik ▸ hi)))
+    · by_cases hin : i = next k
+      · exact hxbd (Or.inl (Or.inr (hin ▸ hi)))
+      · rcases hF.off k (mem k) i (mem i) hik hin ⟨hi, hPQ hx⟩ with h | h
+        · have : x = v := h
+          exact hxbd (Or.inl (Or.inl (this ▸ hvJ k)))
+        · have := hF.edge k (mem k) ⟨hPQ hx, h⟩
+          rw [hb] at this
+          exact hxbd this
 
 /-- **The rotation at a vertex.** The half-edges at `v`, when there are at least two, have a cyclic
 order `next`. Each half-edge `k` has a corner `P k`, the part near `v` between `k` and `next k`. The
@@ -367,45 +403,45 @@ theorem exists_rotation_sectors (hS : IsClosedSurface S)
       (∀ a b, Relation.ReflTransGen (fun x y => y = next x) a b) ∧
       (∀ k, IsPreconnected (P k)) ∧ (∀ k, Disjoint (P k) Γ.U) ∧ (∀ k, v ∈ closure (P k)) ∧
       (W \ Γ.U ⊆ ⋃ k, P k) ∧
-      (∀ k, ∃ q ∈ (next k).1.1, ∃ O, IsOpen O ∧ q ∈ O ∧ O \ Γ.U ⊆ P k ∪ P (next k) ∧
+      (∀ k, ∃ q ∈ (next k).val.1, ∃ O, IsOpen O ∧ q ∈ O ∧ O \ Γ.U ⊆ P k ∪ P (next k) ∧
         q ∈ closure (P k) ∧ q ∈ closure (P (next k))) ∧
       (∀ k, IsClosedDisc (Q k) ∧ v ∈ discBd (Q k) ∧ P k ⊆ Q k ∧ (W ∩ Q k) \ discBd (Q k) ⊆ P k) ∧
       (∀ k j, k ≠ j → Q k ∩ Q j ⊆ Γ.U) ∧
-      (∀ k (i : halfEdges Γ γ v), i ≠ k → i ≠ next k → ∀ t : I, 0 < t → spoke γ i.1 t ∈ W →
-        spoke γ i.1 t ∉ Q k) ∧
+      (∀ k (i : halfEdges Γ γ v), i ≠ k → i ≠ next k → ∀ t : I, 0 < t → spoke γ i.val t ∈ W →
+        spoke γ i.val t ∉ Q k) ∧
       (∀ k, W ∩ discBd (Q k) ⊆ Γ.U) ∧
       ∃ τ : halfEdges Γ γ v → I, (∀ k, 0 < τ k) ∧
-        (∀ k t, t ≤ τ k → spoke γ k.1 t ∈ discBd (Q k)) ∧
-        ∀ k t, t ≤ τ (next k) → spoke γ (next k).1 t ∈ discBd (Q k) := by
+        (∀ k t, t ≤ τ k → spoke γ k.val t ∈ discBd (Q k)) ∧
+        ∀ k t, t ≤ τ (next k) → spoke γ (next k).val t ∈ discBd (Q k) := by
   classical
   have : T2Space S := hS.2.1
   have : Fintype (halfEdges Γ γ v) := (finite_halfEdges Γ γ v).fintype
   let H := halfEdges Γ γ v
-  have hmidE : ∀ x : H, spoke γ x.1 1 ∈ x.1.1 := fun x =>
-    spoke_mem_edge hγ x.2.1 (by simp)
-  have hmidfin : (range fun x : H => spoke γ x.1 1).Finite := finite_range _
-  have hvmid : v ∉ range fun x : H => spoke γ x.1 1 := by
+  have hmidE : ∀ x : H, spoke γ x.val 1 ∈ x.val.1 := fun x =>
+    spoke_mem_edge hγ x.property.1 (by simp)
+  have hmidfin : (range fun x : H => spoke γ x.val 1).Finite := finite_range _
+  have hvmid : v ∉ range fun x : H => spoke γ x.val 1 := by
     rintro ⟨x, hx⟩
-    exact edge_notMem_V x.2.1 (hmidE x) (by rw [show spoke γ x.1 1 = v from hx]; exact hv)
+    exact edge_notMem_V x.property.1 (hmidE x) (by rw [show spoke γ x.val 1 = v from hx]; exact hv)
   obtain ⟨D, D', hD, hD', hvD', hD'D, hDO, hbdD⟩ :=
     exists_closedDisc_nbhd hS hmidfin.isClosed.isOpen_compl hvmid
   have hDc : IsClosed D := hD.isClosed
-  have hspoke0 : ∀ x : H, spoke γ x.1 0 = v := fun x => by rw [spoke_zero]; exact x.2.2
-  have htrunc : ∀ x : H, ∃ τ : I, 0 < τ ∧ τ < 1 ∧ (∀ t, t < τ → spoke γ x.1 t ∈ D') ∧
-      spoke γ x.1 τ ∈ discBd D := fun x =>
-    exists_truncation hγ x.2.1 hDc hD' hD'D hbdD (by rw [hspoke0]; exact hvD')
+  have hspoke0 : ∀ x : H, spoke γ x.val 0 = v := fun x => by rw [spoke_zero]; exact x.property.2
+  have htrunc : ∀ x : H, ∃ τ : I, 0 < τ ∧ τ < 1 ∧ (∀ t, t < τ → spoke γ x.val t ∈ D') ∧
+      spoke γ x.val τ ∈ discBd D := fun x =>
+    exists_truncation hγ x.property.1 hDc hD' hD'D hbdD (by rw [hspoke0]; exact hvD')
       fun h => hDO h ⟨x, rfl⟩
   choose τ hτ0 hτ1 hτb hτp using htrunc
-  let J : H → Set S := fun x => spoke γ x.1 '' Icc 0 (τ x)
-  let p : H → S := fun x => spoke γ x.1 (τ x)
+  let J : H → Set S := fun x => spoke γ x.val '' Icc 0 (τ x)
+  let p : H → S := fun x => spoke γ x.val (τ x)
   have hbdD' : Disjoint D' (discBd D) := by
     rw [← hbdD]
     exact Set.disjoint_left.mpr fun x hx hx' => hx'.2 hx
   have hvJ : ∀ i, v ∈ J i := fun i => ⟨0, ⟨le_rfl, bot_le⟩, hspoke0 i⟩
   have hline : ∀ i, IsLineWithEnds (J i) v (p i) := fun i => by
-    have := isLine_spoke_piece hγ i.2.1 (hτ0 i)
+    have := isLine_spoke_piece hγ i.property.1 (hτ0 i)
     rwa [hspoke0] at this
-  have hbdJ : ∀ i (t : I), t ≤ τ i → spoke γ i.1 t ∈ D := by
+  have hbdJ : ∀ i (t : I), t ≤ τ i → spoke γ i.val t ∈ D := by
     intro i t ht
     rcases ht.eq_or_lt with rfl | ht
     · exact discBd_subset _ (hτp i)
@@ -430,8 +466,8 @@ theorem exists_rotation_sectors (hS : IsClosedSurface S)
     · rintro ⟨⟨s, hs, rfl⟩, ⟨t, ht, hst⟩⟩
       by_cases hs0 : 0 < s
       · by_cases ht0 : 0 < t
-        · have hne : i.1 ≠ j.1 := fun h => hij (Subtype.ext h)
-          have := (spoke_eq_of_ne hγ i.2.1 j.2.1 hne hs0 ht0 hst.symm).1
+        · have hne : i.val ≠ j.val := fun h => hij (Subtype.ext h)
+          have := (spoke_eq_of_ne hγ i.property.1 j.property.1 hne hs0 ht0 hst.symm).1
           have hs1 : s < 1 := lt_of_le_of_lt hs.2 (hτ1 i)
           exact absurd this hs1.ne
         · have ht' : t = 0 := le_antisymm (not_lt.mp ht0) bot_le
@@ -443,8 +479,8 @@ theorem exists_rotation_sectors (hS : IsClosedSurface S)
     · rintro rfl
       exact ⟨hvJ i, hvJ j⟩
   have hne : ∀ i, v ≠ p i := fun i h =>
-    edge_notMem_V i.2.1 (spoke_mem_edge hγ i.2.1 (hτ0 i))
-      (by rw [show spoke γ i.1 (τ i) = v from h.symm]; exact hv)
+    edge_notMem_V i.property.1 (spoke_mem_edge hγ i.property.1 (hτ0 i))
+      (by rw [show spoke γ i.val (τ i) = v from h.symm]; exact hv)
   have hvD : v ∉ discBd D := fun h => Set.disjoint_left.mp hbdD' hvD' h
   obtain ⟨next, Q, hF⟩ := exists_fanInv hD hline hsub hbd hJJ hne hvD (Finset.univ : Finset H)
     (by rwa [Finset.card_univ, ← Nat.card_eq_fintype_card])
@@ -458,7 +494,7 @@ theorem exists_rotation_sectors (hS : IsClosedSurface S)
   have hJU : ∀ i, J i ⊆ Γ.U := by
     rintro i _ ⟨t, -, rfl⟩
     by_cases ht : 0 < t
-    · exact Γ.closure_subset_U i.2.1 (subset_closure (spoke_mem_edge hγ i.2.1 ht))
+    · exact Γ.closure_subset_U i.property.1 (subset_closure (spoke_mem_edge hγ i.property.1 ht))
     · have : t = 0 := le_antisymm (not_lt.mp ht) bot_le
       rw [this, hspoke0]
       exact Γ.V_subset_U hv
@@ -481,23 +517,7 @@ theorem exists_rotation_sectors (hS : IsClosedSurface S)
   have hdisjU : ∀ k, Disjoint (P k) Γ.U := by
     intro k
     obtain ⟨-, hPQ, hPbd, hPK, -, -⟩ := hP k (mem k)
-    refine Set.disjoint_left.mpr fun x hx hxU => ?_
-    obtain ⟨B, hBD, hb⟩ := hF.bd k (mem k)
-    have hxbd : x ∉ discBd (Q k) := Set.disjoint_left.mp hPbd hx
-    rw [hb] at hxbd
-    rcases hUsub hxU with hxK | hxJ
-    · exact Set.disjoint_left.mp hPK hx hxK
-    · obtain ⟨i, hi⟩ := mem_iUnion.mp hxJ
-      by_cases hik : i = k
-      · exact hxbd (Or.inl (Or.inl (hik ▸ hi)))
-      · by_cases hin : i = next k
-        · exact hxbd (Or.inl (Or.inr (hin ▸ hi)))
-        · rcases hF.off k (mem k) i (mem i) hik hin ⟨hi, hPQ hx⟩ with h | h
-          · have : x = v := h
-            exact hxbd (Or.inl (Or.inl (this ▸ hvJ k)))
-          · have := hF.edge k (mem k) ⟨hPQ hx, h⟩
-            rw [hb] at this
-            exact hxbd this
+    exact exists_rotation_sectors_aux Γ γ v D K J hvJ next Q hF hUsub P mem k hPQ hPbd hPK
   refine ⟨next, P, W, Q, hW, hvW, ?_, fun k => hF.next_ne k (mem k), ?_, fun k => (hP k (mem k)).1,
     hdisjU, ?_, ?_, ?_, ?_, ?_, ?_, ?_, τ, hτ0, ?_, ?_⟩
   · intro a b he
@@ -520,7 +540,7 @@ theorem exists_rotation_sectors (hS : IsClosedSurface S)
       rintro rfl
       exact hqv (hspoke0 _)
     obtain ⟨O, hO, hqO, hsubO, hcl₁, hcl₂⟩ := c₂ k (mem k) _ ⟨hqW, ⟨t, ht, rfl⟩⟩ hqv
-    exact ⟨_, spoke_mem_edge hγ (next k).2.1 ht0, O, hO, hqO,
+    exact ⟨_, spoke_mem_edge hγ (next k).property.1 ht0, O, hO, hqO,
       fun x hx => hsubO ⟨hx.1, fun h => hx.2 (hiU h)⟩, hcl₁, hcl₂⟩
   · intro k
     obtain ⟨-, hPQ, -, -, hsubP, -⟩ := hP k (mem k)
@@ -529,21 +549,21 @@ theorem exists_rotation_sectors (hS : IsClosedSurface S)
     obtain ⟨i, -, hi⟩ := mem_iUnion₂.mp (hF.inter k (mem k) j (mem j) hkj hx)
     exact hJU i hi
   · intro k i hik hin t ht hW' hQ
-    have hmem : spoke γ i.1 t ∈ i.1.1 := spoke_mem_edge hγ i.2.1 ht
-    have hne : spoke γ i.1 t ≠ v := fun h => edge_notMem_V i.2.1 hmem (by rw [h]; exact hv)
+    have hmem : spoke γ i.val t ∈ i.val.1 := spoke_mem_edge hγ i.property.1 ht
+    have hne : spoke γ i.val t ≠ v := fun h => edge_notMem_V i.property.1 hmem (by rw [h]; exact hv)
     have hWbd : Disjoint W (discBd D) := hbdD'.mono_left hWD'
-    have hU : spoke γ i.1 t ∈ Γ.U := Γ.closure_subset_U i.2.1 (subset_closure hmem)
+    have hU : spoke γ i.val t ∈ Γ.U := Γ.closure_subset_U i.property.1 (subset_closure hmem)
     rcases hUsub hU with hK | hJ
     · exact disjoint_left.mp hWK hW' hK
     obtain ⟨i', hi'⟩ := mem_iUnion.mp hJ
-    have hkey : ∀ j : H, j ≠ i → spoke γ i.1 t ∉ J j := by
+    have hkey : ∀ j : H, j ≠ i → spoke γ i.val t ∉ J j := by
       rintro j hji ⟨s, hs, hst⟩
       have hs0 : 0 < s := by
         refine unitInterval.pos_iff_ne_zero.mpr ?_
         rintro rfl
         exact hne (hst.symm.trans (hspoke0 j))
-      have hne' : j.1 ≠ i.1 := fun h => hji (Subtype.ext h)
-      have := (spoke_eq_of_ne hγ j.2.1 i.2.1 hne' hs0 ht hst).1
+      have hne' : j.val ≠ i.val := fun h => hji (Subtype.ext h)
+      have := (spoke_eq_of_ne hγ j.property.1 i.property.1 hne' hs0 ht hst).1
       exact absurd this (lt_of_le_of_lt hs.2 (hτ1 j)).ne
     have hi'i : i' = i := by
       by_contra h
@@ -577,7 +597,7 @@ theorem exists_rotation (hS : IsClosedSurface S)
       (∀ a b, Relation.ReflTransGen (fun x y => y = next x) a b) ∧
       (∀ k, IsPreconnected (P k)) ∧ (∀ k, Disjoint (P k) Γ.U) ∧ (∀ k, v ∈ closure (P k)) ∧
       (W \ Γ.U ⊆ ⋃ k, P k) ∧
-      ∀ k, ∃ q ∈ (next k).1.1, ∃ O, IsOpen O ∧ q ∈ O ∧ O \ Γ.U ⊆ P k ∪ P (next k) ∧
+      ∀ k, ∃ q ∈ (next k).val.1, ∃ O, IsOpen O ∧ q ∈ O ∧ O \ Γ.U ⊆ P k ∪ P (next k) ∧
         q ∈ closure (P k) ∧ q ∈ closure (P (next k)) := by
   obtain ⟨next, P, W, -, a₁, a₂, a₃, a₄, a₅, a₆, a₇, a₈, a₉, a₁₀, -, -, -, -, -⟩ :=
     exists_rotation_sectors hS Γ hγ hv h2

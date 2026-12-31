@@ -57,7 +57,7 @@ theorem box_monomial_mem {n k : ℕ} (e : BoxExponents n k) :
   intro d hd j
   have h : d = boxExponent e := by
     by_contra h
-    exact hd (by simp [coeff_monomial, Ne.symm h])
+    exact hd (by simp [coeff_monomial, h])
   rw [h, boxExponent_apply]
   exact (e j).isLt
 
@@ -78,7 +78,7 @@ theorem tangent_mem_box {n k : ℕ} (i : Fin n) {P : MvPolynomial (Vars n) ℚ}
   have h₂ : P.coeff (e + Finsupp.single (Sum.inl i) 1) = 0 := by
     by_contra h₂
     have hlt := hP _ h₂ j
-    rw [Finsupp.add_apply] at hlt
+    rw [add_apply] at hlt
     omega
   exact hne (by rw [coeff_tangent, h₁, h₂, zero_mul, mul_zero, add_zero])
 
@@ -94,7 +94,8 @@ theorem exists_relation_of_not_independent {n k : ℕ} (γ : AlgebraicTuple n)
   have hbox : P ∈ boxSpace k := (boxSpace k).sum_mem
     (fun d _ ↦ (boxSpace k).smul_mem (c d) (box_monomial_mem d))
   have he : P.coeff (boxExponent e) = c e := by
-    simp only [P, coeff_sum, coeff_smul, coeff_monomial, boxExponent_injective.eq_iff]
+    simp only [P, coeff_sum, AddMonoidAlgebra.coeff_smul_apply, coeff_monomial,
+      boxExponent_injective.eq_iff]
     simp
   refine ⟨P, hbox, ?_, ?_⟩
   · intro h
@@ -147,7 +148,7 @@ theorem independent_tangent_multiples {n k : ℕ} (γ : AlgebraicTuple n)
       obtain ⟨s, hs, t, ht, rfl⟩ := Finset.mem_add.mp (support_mul _ _ (mem_support_iff.mpr hd))
       have hs' := hP s (mem_support_iff.mp hs) j
       have ht' := (box_monomial_mem e) t (mem_support_iff.mp ht) j
-      rw [Finsupp.add_apply]
+      rw [add_apply]
       omega
     · simp [hz]
   · have hval (e : BoxExponents n k) :

@@ -41,7 +41,7 @@ theorem IsOArc.subset_or_subset {J P Q : Set S} {p : S} (hJ : IsOArc J) (hP : Is
   obtain ⟨f⟩ := id hJ
   have hT : IsPreconnected (J \ {p}) := by
     by_cases hp : p ∈ J
-    · have heq : J \ {p} = (fun w => (f w).1) '' {f.symm ⟨p, hp⟩}ᶜ := by
+    · have heq : J \ {p} = (fun w => (f w).val) '' {f.symm ⟨p, hp⟩}ᶜ := by
         ext x
         constructor
         · rintro ⟨hx, hxp⟩
@@ -49,12 +49,12 @@ theorem IsOArc.subset_or_subset {J P Q : Set S} {p : S} (hJ : IsOArc J) (hP : Is
           have := f.symm.injective h
           exact congrArg Subtype.val this
         · rintro ⟨w, hw, rfl⟩
-          refine ⟨(f w).2, fun h => hw ?_⟩
+          refine ⟨(f w).property, fun h => hw ?_⟩
           have : f w = ⟨p, hp⟩ := Subtype.ext h
           simp [← this]
       rw [heq]
       exact (Circle.isPathConnected_compl_singleton _).isConnected.isPreconnected.image _
-        (by fun_prop : Continuous fun w => (f w).1).continuousOn
+        (by fun_prop : Continuous fun w => (f w).val).continuousOn
     · have : J \ {p} = J := by
         ext x
         exact ⟨fun h => h.1, fun h => ⟨h, fun e => hp (e ▸ h)⟩⟩
@@ -94,7 +94,7 @@ theorem not_isOArc_of_subset_line {L J : Set S} (hL : IsLine L) (hJ : IsOArc J) 
   := by
   classical
   obtain ⟨f⟩ := hL
-  let g : I → S := fun t => (f t).1
+  let g : I → S := fun t => (f t).val
   have hg : Continuous g := by fun_prop
   have hginj : Function.Injective g := fun a b hab => f.injective (Subtype.ext hab)
   have hrange : ∀ x ∈ L, ∃ t, g t = x := fun x hx => ⟨f.symm ⟨x, hx⟩, by simp [g]⟩
@@ -131,12 +131,12 @@ def IsArm (T : Set S) (p : S) : Prop := T = {p} ∨ ∃ q, IsLineWithEnds T p q
 omit [T2Space S] in
 theorem IsLineWithEnds.left_mem {L : Set S} {a b : S} (h : IsLineWithEnds L a b) : a ∈ L := by
   obtain ⟨f, h₀, -⟩ := h
-  exact h₀ ▸ (f 0).2
+  exact h₀ ▸ (f 0).property
 
 omit [T2Space S] in
 theorem IsLineWithEnds.right_mem {L : Set S} {a b : S} (h : IsLineWithEnds L a b) : b ∈ L := by
   obtain ⟨f, -, h₁⟩ := h
-  exact h₁ ▸ (f 1).2
+  exact h₁ ▸ (f 1).property
 
 omit [T2Space S] in
 theorem IsLineWithEnds.isLine {L : Set S} {a b : S} (h : IsLineWithEnds L a b) : IsLine L := by
@@ -146,12 +146,12 @@ theorem IsLineWithEnds.isLine {L : Set S} {a b : S} (h : IsLineWithEnds L a b) :
 theorem IsArm.isClosed {T : Set S} {p : S} (h : IsArm T p) : IsClosed T := by
   rcases h with rfl | ⟨q, f, -, -⟩
   · exact isClosed_singleton
-  · have hc : IsCompact (range fun t : I => (f t).1) := isCompact_range (by fun_prop)
-    have : (range fun t : I => (f t).1) = T := by
+  · have hc : IsCompact (range fun t : I => (f t).val) := isCompact_range (by fun_prop)
+    have : (range fun t : I => (f t).val) = T := by
       ext x
       constructor
       · rintro ⟨t, rfl⟩
-        exact (f t).2
+        exact (f t).property
       · intro hx
         exact ⟨f.symm ⟨x, hx⟩, by simp⟩
     exact this ▸ hc.isClosed

@@ -50,7 +50,7 @@ theorem entropyNat_uniformMonotone :
     StrictMono fun n : ℕ+ => entropyNat (uniformPNat n) := by
   intro m n hmn
   simp only [entropyNat_uniformPNat]
-  exact Real.log_lt_log (by exact_mod_cast m.2) (by exact_mod_cast hmn)
+  exact Real.log_lt_log (by exact_mod_cast m.property) (by exact_mod_cast hmn)
 
 /-! ## Grouping -/
 

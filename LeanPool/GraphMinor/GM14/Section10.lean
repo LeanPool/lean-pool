@@ -274,16 +274,16 @@ private theorem occurInCircuitOrder_of_isClockwiseSeq {α : Type v}
     (Homeomorph.mulLeft (Circle.exp (t 0))).trans (φ.trans (Homeomorph.setCongr hCU.symm))
   refine ⟨φ_C, 0, t 1 - t 0, t 2 - t 0, t 3 - t 0, le_rfl, by linarith, by linarith, by linarith,
     by linarith, ?_, ?_, ?_, ?_⟩
-  · change (φ (Circle.exp (t 0) * Circle.exp 0)).1 = ν v₁
+  · change (φ (Circle.exp (t 0) * Circle.exp 0)).val = ν v₁
     rw [← Circle.exp_add, add_zero]
     exact hpoint 0 (by simp)
-  · change (φ (Circle.exp (t 0) * Circle.exp (t 1 - t 0))).1 = ν v₂
+  · change (φ (Circle.exp (t 0) * Circle.exp (t 1 - t 0))).val = ν v₂
     rw [← Circle.exp_add, add_sub_cancel]
     exact hpoint 1 (by simp)
-  · change (φ (Circle.exp (t 0) * Circle.exp (t 2 - t 0))).1 = ν v₃
+  · change (φ (Circle.exp (t 0) * Circle.exp (t 2 - t 0))).val = ν v₃
     rw [← Circle.exp_add, add_sub_cancel]
     exact hpoint 2 (by simp)
-  · change (φ (Circle.exp (t 0) * Circle.exp (t 3 - t 0))).1 = ν v₄
+  · change (φ (Circle.exp (t 0) * Circle.exp (t 3 - t 0))).val = ν v₄
     rw [← Circle.exp_add, add_sub_cancel]
     exact hpoint 3 (by simp)
 
@@ -517,9 +517,9 @@ private theorem isRigidIn_of_normal_closedDisc {α : Type v} {β : Type w}
     obtain ⟨hOD, _, _⟩ := IsClosedDisc.isOpenDisc_diff_subBd hS hΔ_disc
     obtain ⟨φ⟩ := hOD.2
     have h0 : (0 : EuclideanPlane) ∈ OpenUnitDisc := by simp [OpenUnitDisc]
-    let p₀ : S := (φ ⟨0, h0⟩).1
-    have hp_in : p₀ ∈ Δ' := (φ ⟨0, h0⟩).2.1
-    have hp_not : p₀ ∉ subBd Δ' := (φ ⟨0, h0⟩).2.2
+    let p₀ : S := (φ ⟨0, h0⟩).val
+    have hp_in : p₀ ∈ Δ' := (φ ⟨0, h0⟩).property.1
+    have hp_not : p₀ ∉ subBd Δ' := (φ ⟨0, h0⟩).property.2
     rw [hΔ'_inter] at hp_in
     exact hp_not hp_in
   have hcov : Δ' ∪ Δ = univ := cover_of_discBd_eq hS hΔ' hΔ_disc hdiscBd_eq hne_Δ'
@@ -903,7 +903,7 @@ private theorem exists_homeomorph_type_zero (hS : IsClosedSurface S) :
   obtain ⟨F, hF_cov⟩ :=
     isCompact_univ.elim_finite_subcover U hU_open (fun x _ => mem_iUnion.mpr ⟨x, hxU x⟩)
   let eF : F ≃ Fin F.card := F.equivFin
-  have hex : ∀ s : S, ∃ x : F, s ∈ U x.1 := by
+  have hex : ∀ s : S, ∃ x : F, s ∈ U x.val := by
     intro s
     obtain ⟨x, hx⟩ := mem_iUnion.mp (hF_cov (mem_univ s))
     obtain ⟨hxF, hsU⟩ := mem_iUnion.mp hx
@@ -911,13 +911,13 @@ private theorem exists_homeomorph_type_zero (hS : IsClosedSurface S) :
   let φ : ∀ x : S, U x ≃ₜ OpenUnitDisc := fun x => Classical.choice (hφ x)
   let toZero : S → Fin F.card × OpenUnitDisc := fun s =>
     (eF (Classical.choose (hex s)),
-      φ (Classical.choose (hex s)).1 ⟨s, Classical.choose_spec (hex s)⟩)
-  have haux : ∀ {s₁ s₂ : S} (x₁ x₂ : F) (hs₁ : s₁ ∈ U x₁.1) (hs₂ : s₂ ∈ U x₂.1),
+      φ (Classical.choose (hex s)).val ⟨s, Classical.choose_spec (hex s)⟩)
+  have haux : ∀ {s₁ s₂ : S} (x₁ x₂ : F) (hs₁ : s₁ ∈ U x₁.val) (hs₂ : s₂ ∈ U x₂.val),
       x₁ = x₂ →
-      φ x₁.1 ⟨s₁, hs₁⟩ = φ x₂.1 ⟨s₂, hs₂⟩ →
+      φ x₁.val ⟨s₁, hs₁⟩ = φ x₂.val ⟨s₂, hs₂⟩ →
       s₁ = s₂ := by
     rintro s₁ s₂ x₁ _ hs₁ hs₂ rfl hφ_eq
-    exact congrArg Subtype.val ((φ x₁.1).injective hφ_eq)
+    exact congrArg Subtype.val ((φ x₁.val).injective hφ_eq)
   have htoZero_inj : Function.Injective toZero := by
     intro s₁ s₂ hEq
     exact haux (Classical.choose (hex s₁)) (Classical.choose (hex s₂))
@@ -1631,15 +1631,15 @@ private theorem embedded_cell_boundary_is_image
   obtain ⟨⟨φ_bdB⟩, _⟩ := harr_D.natural_order B hB
   let F_B : Set S := Subtype.val '' subBd (α_disc_D B)
   let g_F : Circle → F_B := fun z =>
-    ⟨(φ_bdB z).1.1, mem_image_of_mem Subtype.val (φ_bdB z).2⟩
+    ⟨(φ_bdB z).val.val, mem_image_of_mem Subtype.val (φ_bdB z).property⟩
   have hg_F_cont : Continuous g_F := by fun_prop
   have hg_F_bij : Function.Bijective g_F := by
     refine ⟨fun z₁ z₂ h => ?_, fun y => ?_⟩
-    · have h0 : (g_F z₁).1 = (g_F z₂).1 := congrArg Subtype.val h
+    · have h0 : (g_F z₁).val = (g_F z₂).val := congrArg Subtype.val h
       exact φ_bdB.injective (Subtype.ext (Subtype.ext h0))
-    · obtain ⟨x, hx, hxy⟩ := y.2
+    · obtain ⟨x, hx, hxy⟩ := y.property
       refine ⟨φ_bdB.symm ⟨x, hx⟩, Subtype.ext ?_⟩
-      change ((φ_bdB (φ_bdB.symm ⟨x, hx⟩)).1).1 = y.1
+      change ((φ_bdB (φ_bdB.symm ⟨x, hx⟩)).val).val = y.val
       rw [φ_bdB.apply_symm_apply]
       exact hxy
   have hF_OArc : IsOArc F_B :=
@@ -1652,7 +1652,7 @@ private theorem embedded_cell_boundary_is_image
       (harr_D.isClosedDisc B hB).1.isCompact.isClosed.closure_eq ▸ hx_bd.1
     refine ⟨subset_closure (mem_image_of_mem Subtype.val hx_disc), fun hx_int => ?_⟩
     have hU_open : IsOpen ((Subtype.val : ↥Δ → S) ⁻¹' interior (disc₁ B)) :=
-      isOpen_interior.preimage continuous_subtype_val
+      isOpen_interior.preimage continuous_subtypeVal
     have hU_sub : (Subtype.val : ↥Δ → S) ⁻¹' interior (disc₁ B) ⊆ α_disc_D B := by
       intro y hy
       obtain ⟨z, hz, hzy⟩ := interior_subset hy
@@ -1681,16 +1681,16 @@ private theorem embedded_cell_boundary_retains_cyclic_order
   obtain ⟨_, φ_bdB, hA_bdB⟩ := harr_D.natural_order B hB
   have hbd_eq := hdisc₁_subBd_eq B hB
   let g_F : Circle → subBd (disc₁ B) := fun z =>
-    ⟨(φ_bdB z).1.1, hbd_eq.symm ▸ mem_image_of_mem Subtype.val (φ_bdB z).2⟩
+    ⟨(φ_bdB z).val.val, hbd_eq.symm ▸ mem_image_of_mem Subtype.val (φ_bdB z).property⟩
   have hg_F_cont : Continuous g_F := by fun_prop
   have hg_F_bij : Function.Bijective g_F := by
     refine ⟨fun z₁ z₂ h => ?_, fun y => ?_⟩
-    · have h0 : (g_F z₁).1 = (g_F z₂).1 := congrArg Subtype.val h
+    · have h0 : (g_F z₁).val = (g_F z₂).val := congrArg Subtype.val h
       exact φ_bdB.injective (Subtype.ext (Subtype.ext h0))
-    · have hy2 : y.1 ∈ Subtype.val '' subBd (α_disc_D B) := hbd_eq ▸ y.2
+    · have hy2 : y.val ∈ Subtype.val '' subBd (α_disc_D B) := hbd_eq ▸ y.property
       obtain ⟨x, hx, hxy⟩ := hy2
       refine ⟨φ_bdB.symm ⟨x, hx⟩, Subtype.ext ?_⟩
-      change ((φ_bdB (φ_bdB.symm ⟨x, hx⟩)).1).1 = y.1
+      change ((φ_bdB (φ_bdB.symm ⟨x, hx⟩)).val).val = y.val
       rw [φ_bdB.apply_symm_apply]
       exact hxy
   let φ_B_1 : Circle ≃ₜ subBd (disc₁ B) :=
@@ -1731,36 +1731,28 @@ private theorem extended_cell_homeomorphism_preserves_boundary
 omit [T2Space S] in
 /-- Applying `(8.1)` (`theorem_8_1_proof`) on `↥Δ` and transporting the resulting arrangement into
 `Δ ⊆ S` so that it matches `α_pt` on `localSociety.Ω.bar`. -/
-private theorem exists_surface_arrangement_in_disc_of_8_1 {α : Type v} {β : Type w}
-    (hS : IsClosedSurface S)
-    {Δ : Set S} (hΔ : IsClosedDisc Δ)
-    (localSociety : Society α β)
-    (hno_crooked2 : ∀ P_set : Set (Graph α β), localSociety.IsCrookedTransaction P_set
-      → P_set.ncard ≠ 2)
-    (α_pt : α → S) (hinj_bar : InjOn α_pt localSociety.Ω.bar)
-    (hNat_bar : IsNaturalOrderFrom α_pt localSociety.Ω (subBd Δ)) :
-    ∃ (S_seg_0 : Set (Society α β))
-      (α_disc_0 : Society α β → Set S) (α_pt_0 : α → S),
-      IsThreeSegregation localSociety.G S_seg_0 ∧
-      localSociety.Ω.bar ⊆ segregationVertices S_seg_0 ∧
-      IsSurfaceArrangement S_seg_0 α_disc_0 α_pt_0 ∧
-      (∀ B ∈ S_seg_0, α_disc_0 B ⊆ Δ) ∧
-      (∀ v ∈ localSociety.Ω.bar, α_pt_0 v = α_pt v) ∧
-      (∀ v ∈ segregationVertices S_seg_0, α_pt_0 v ∈ Δ) ∧
-      (∀ v ∈ segregationVertices S_seg_0, v ∉ localSociety.Ω.bar → α_pt_0 v ∈ Δ \ subBd Δ) ∧
-      (∀ B ∈ S_seg_0, α_disc_0 B ∩ subBd Δ ⊆ α_pt_0 '' (B.Ω.bar ∩ localSociety.Ω.bar)) := by
+private theorem exists_surface_arrangement_in_disc_of_8_1 {α : Type v} {β : Type w} (hS :
+    IsClosedSurface S) {Δ : Set S} (hΔ : IsClosedDisc Δ) (localSociety : Society α β)
+    (hno_crooked2 : ∀ P_set : Set (Graph α β), localSociety.IsCrookedTransaction P_set →
+    P_set.ncard ≠ 2) (α_pt : α → S) (hinj_bar : InjOn α_pt localSociety.Ω.bar) (hNat_bar :
+    IsNaturalOrderFrom α_pt localSociety.Ω (subBd Δ)) : ∃ (S_seg_0 : Set (Society α β)) (α_disc_0
+    : Society α β → Set S) (α_pt_0 : α → S), IsThreeSegregation localSociety.G S_seg_0 ∧
+    localSociety.Ω.bar ⊆ segregationVertices S_seg_0 ∧ IsSurfaceArrangement S_seg_0 α_disc_0
+    α_pt_0 ∧ (∀ B ∈ S_seg_0, α_disc_0 B ⊆ Δ) ∧ (∀ v ∈ localSociety.Ω.bar, α_pt_0 v = α_pt v) ∧ (∀
+    v ∈ segregationVertices S_seg_0, α_pt_0 v ∈ Δ) ∧ (∀ v ∈ segregationVertices S_seg_0, v ∉
+    localSociety.Ω.bar → α_pt_0 v ∈ Δ \ subBd Δ) ∧ (∀ B ∈ S_seg_0, α_disc_0 B ∩ subBd Δ ⊆ α_pt_0
+    '' (B.Ω.bar ∩ localSociety.Ω.bar)) := by
   classical
   have : T2Space S := hS.2.1
   have ⟨φ_Δ⟩ := hΔ
   have : CompactSpace ↥Δ := isCompact_iff_compactSpace.mp hΔ.isCompact
-  have hUniv_D : IsClosedDisc (univ : Set ↥Δ) :=
-    ⟨φ_Δ.trans (Homeomorph.Set.univ ↥Δ).symm⟩
+  have hUniv_D : IsClosedDisc (univ : Set ↥Δ) := ⟨φ_Δ.trans (Homeomorph.Set.univ ↥Δ).symm⟩
   have hSurf_D : IsSurface ↥Δ :=
     ⟨inferInstance, inferInstance, fun y => isManifoldPoint_of_disc hUniv_D Filter.univ_mem⟩
   obtain ⟨S_seg_0, α_disc_D, α_pt_D, h3seg_0, hbar_0, harr_D, hpull_D⟩ :=
     (theorem_8_1_proof.{v, w, u} localSociety hSurf_D ⟨φ_Δ.symm⟩).mp hno_crooked2
   let disc₁ : Society α β → Set S := fun B => Subtype.val '' (α_disc_D B)
-  let pt₁ : α → S := fun v => (α_pt_D v).1
+  let pt₁ : α → S := fun v => (α_pt_D v).val
   have hinj_pt₁ : InjOn pt₁ (segregationVertices S_seg_0) :=
     Subtype.val_injective.comp_injOn harr_D.injOn_pts
   have hbd_S : subBd Δ = discBd Δ := IsClosedDisc.subBd_eq_discBd hS hΔ
@@ -1770,16 +1762,16 @@ private theorem exists_surface_arrangement_in_disc_of_8_1 {α : Type v} {β : Ty
   -- Δ`.
   obtain ⟨_, φ_D, hA_D⟩ := hpull_D.2
   let g_bd : Circle → subBd Δ := fun z =>
-    ⟨(φ_D z).1.1, hbd_Δ_eq.symm ▸ mem_image_of_mem Subtype.val (φ_D z).2⟩
+    ⟨(φ_D z).val.val, hbd_Δ_eq.symm ▸ mem_image_of_mem Subtype.val (φ_D z).property⟩
   have hg_bd_cont : Continuous g_bd := by fun_prop
   have hg_bd_bij : Function.Bijective g_bd := by
     refine ⟨fun z₁ z₂ h => ?_, fun y => ?_⟩
-    · have h0 : (g_bd z₁).1 = (g_bd z₂).1 := congrArg Subtype.val h
+    · have h0 : (g_bd z₁).val = (g_bd z₂).val := congrArg Subtype.val h
       exact φ_D.injective (Subtype.ext (Subtype.ext h0))
-    · have hy2 : y.1 ∈ Subtype.val '' (bd ↥Δ) := hbd_Δ_eq ▸ y.2
+    · have hy2 : y.val ∈ Subtype.val '' (bd ↥Δ) := hbd_Δ_eq ▸ y.property
       obtain ⟨x, hx, hxy⟩ := hy2
       refine ⟨φ_D.symm ⟨x, hx⟩, Subtype.ext ?_⟩
-      change ((φ_D (φ_D.symm ⟨x, hx⟩)).1).1 = y.1
+      change ((φ_D (φ_D.symm ⟨x, hx⟩)).val).val = y.val
       rw [φ_D.apply_symm_apply]
       exact hxy
   let φ₁ : Circle ≃ₜ subBd Δ :=
@@ -1797,7 +1789,7 @@ private theorem exists_surface_arrangement_in_disc_of_8_1 {α : Type v} {β : Ty
     (Homeomorph.setCongr hbd_S.symm).trans (e_subBd.trans (Homeomorph.setCongr hbd_S))
   obtain ⟨f, f', hf_maps, hf'_maps, hf_cont, hf'_cont, hf_left, _, hf_bd⟩ :=
     exists_disc_extension_of_bd_homeo hΔ hΔ e_bd
-  have hf_subBd : ∀ x (hx : x ∈ subBd Δ), f x = (e_subBd ⟨x, hx⟩).1 := by
+  have hf_subBd : ∀ x (hx : x ∈ subBd Δ), f x = (e_subBd ⟨x, hx⟩).val := by
     intro x hx
     have hx' : x ∈ discBd Δ := hbd_S ▸ hx
     exact hf_bd ⟨x, hx'⟩
@@ -1807,34 +1799,32 @@ private theorem exists_surface_arrangement_in_disc_of_8_1 {α : Type v} {β : Ty
     · intro hfx
       have hfx' : f x ∈ discBd Δ := hbd_S ▸ hfx
       let x₀ : discBd Δ := e_bd.symm ⟨f x, hfx'⟩
-      have hx₀_eq : f x₀.1 = f x := by
-        rw [hf_bd x₀, e_bd.apply_symm_apply]
-      have hx_eq : x₀.1 = x := hf_left.injOn (Surface.discBd_subset Δ x₀.2) hx hx₀_eq
+      have hx₀_eq : f x₀.val = f x := by rw [hf_bd x₀, e_bd.apply_symm_apply]
+      have hx_eq : x₀.val = x := hf_left.injOn (Surface.discBd_subset Δ x₀.property) hx hx₀_eq
       rw [← hx_eq, hbd_S]
-      exact x₀.2
+      exact x₀.property
     · intro hx_bd
       rw [hf_subBd x hx_bd]
-      exact (e_subBd ⟨x, hx_bd⟩).2
+      exact (e_subBd ⟨x, hx_bd⟩).property
   -- Establish closed-disc and boundary properties of `(disc₁, pt₁)` in `Δ ⊆ S`.
   have hdisc₁_closed : ∀ B ∈ S_seg_0, IsClosedDisc (disc₁ B) ∧ disc₁ B ⊆ Δ := by
     intro B hB
     obtain ⟨⟨φ_B⟩, _⟩ := harr_D.isClosedDisc B hB
     let g_B : ClosedUnitDisc → disc₁ B := fun z =>
-      ⟨(φ_B z).1.1, mem_image_of_mem Subtype.val (φ_B z).2⟩
+      ⟨(φ_B z).val.val, mem_image_of_mem Subtype.val (φ_B z).property⟩
     have hg_B_cont : Continuous g_B := by fun_prop
     have hg_B_bij : Function.Bijective g_B := by
       refine ⟨fun z₁ z₂ h => ?_, fun y => ?_⟩
-      · have h0 : (g_B z₁).1 = (g_B z₂).1 := congrArg Subtype.val h
+      · have h0 : (g_B z₁).val = (g_B z₂).val := congrArg Subtype.val h
         exact φ_B.injective (Subtype.ext (Subtype.ext h0))
-      · obtain ⟨x, hx, hxy⟩ := y.2
+      · obtain ⟨x, hx, hxy⟩ := y.property
         refine ⟨φ_B.symm ⟨x, hx⟩, Subtype.ext ?_⟩
-        change ((φ_B (φ_B.symm ⟨x, hx⟩)).1).1 = y.1
+        change ((φ_B (φ_B.symm ⟨x, hx⟩)).val).val = y.val
         rw [φ_B.apply_symm_apply]
         exact hxy
     exact ⟨⟨hg_B_cont.homeoOfEquivCompactToT2 (f := Equiv.ofBijective g_B hg_B_bij)⟩,
-      by rintro _ ⟨x, _, rfl⟩; exact x.2⟩
-  have hdisc₁_subBd_eq : ∀ B ∈ S_seg_0,
-      subBd (disc₁ B) = Subtype.val '' subBd (α_disc_D B) := by
+      by rintro _ ⟨x, _, rfl⟩; exact x.property⟩
+  have hdisc₁_subBd_eq : ∀ B ∈ S_seg_0, subBd (disc₁ B) = Subtype.val '' subBd (α_disc_D B) := by
     exact embedded_cell_boundary_is_image (S := S) (α := α) (β := β) hS (Δ := Δ) S_seg_0 α_disc_D
       α_pt_D harr_D hdisc₁_closed
   have hdisc₁_bd : ∀ B ∈ S_seg_0, ∃ φ : Circle ≃ₜ subBd (disc₁ B),
@@ -1844,7 +1834,7 @@ private theorem exists_surface_arrangement_in_disc_of_8_1 {α : Type v} {β : Ty
   have hdisc₁_inter_bd : ∀ B ∈ S_seg_0,
       disc₁ B ∩ subBd Δ ⊆ pt₁ '' (B.Ω.bar ∩ localSociety.Ω.bar) := by
     rintro B hB _ ⟨⟨x, hxB, rfl⟩, hx_bdΔ⟩
-    have hx_bdD : x.1 ∈ Subtype.val '' (bd ↥Δ) := hbd_Δ_eq ▸ hx_bdΔ
+    have hx_bdD : x.val ∈ Subtype.val '' (bd ↥Δ) := hbd_Δ_eq ▸ hx_bdΔ
     obtain ⟨y, hy_bdD, hyx⟩ := hx_bdD
     have hy_eq : y = x := Subtype.val_injective hyx
     subst hy_eq
@@ -1860,7 +1850,7 @@ private theorem exists_surface_arrangement_in_disc_of_8_1 {α : Type v} {β : Ty
     subst hx12
     obtain ⟨v, hv, hxv⟩ := harr_D.inter_discs B₁ hB₁ B₂ hB₂ hne ⟨hx₁, hx₂⟩
     exact ⟨v, hv, congrArg Subtype.val hxv⟩
-  have hpt₁_mem : ∀ v ∈ segregationVertices S_seg_0, pt₁ v ∈ Δ := fun v _ => (α_pt_D v).2
+  have hpt₁_mem : ∀ v ∈ segregationVertices S_seg_0, pt₁ v ∈ Δ := fun v _ => (α_pt_D v).property
   -- Push `(disc₁, pt₁)` along `f : Δ → Δ`.
   let α_disc_0 : Society α β → Set S := fun B => f '' disc₁ B
   let α_pt_0 : α → S := fun v => f (pt₁ v)
@@ -1868,8 +1858,7 @@ private theorem exists_surface_arrangement_in_disc_of_8_1 {α : Type v} {β : Ty
       IsClosedDisc (α_disc_0 B) ∧ subBd (α_disc_0 B) = f '' subBd (disc₁ B) := by
     exact extended_cell_homeomorphism_preserves_boundary (S := S) (α := α) (β := β) hS (Δ := Δ)
       S_seg_0 f f' hf_maps hf_cont hf'_cont hf_left disc₁ hdisc₁_closed
-  refine ⟨S_seg_0, α_disc_0, α_pt_0, h3seg_0, hbar_0, ⟨?_, ?_, ?_, ?_, ?_⟩,
-    ?_, ?_, ?_, ?_, ?_⟩
+  refine ⟨S_seg_0, α_disc_0, α_pt_0, h3seg_0, hbar_0, ⟨?_, ?_, ?_, ?_, ?_⟩, ?_, ?_, ?_, ?_, ?_⟩
   · -- `isClosedDisc`
     intro B hB
     obtain ⟨hdisc_B, hbd_B⟩ := hB_img B hB
@@ -2852,29 +2841,66 @@ private theorem replacement_disc_segregation_is_tangle_local
   obtain ⟨p, hp⟩ := heH.1
   exact ⟨p, hp, he_sub_Δ hp⟩
 
+omit [TopologicalSpace S] [T2Space S] in
+private theorem mem_edgeSet_arrangementPullbackGraph_of_subset {α : Type v} {β : Type w}
+    {G' : Graph α β} {S_seg : Set (Society α β)} {α_disc : Society α β → Set S} {α_pt : α → S}
+    (hSeg : IsThreeSegregation G' S_seg) {X : Set S} {A : Society α β} (hA : A ∈ S_seg)
+    (hA_sub : α_disc A ⊆ X) {e : β} (heA : e ∈ E(A.G)) :
+    e ∈ E(arrangementPullbackGraph G' S_seg α_disc α_pt X) := by
+  rw [arrangementPullbackGraph, edgeSet_restrict]
+  obtain ⟨u, v, huv⟩ := A.G.exists_isLink_of_mem_edgeSet heA
+  have huv_G' : G'.IsLink e u v := huv.mono (hSeg.1.le A hA)
+  exact ⟨⟨u, v, huv_G',
+    ⟨Or.inl (mem_iUnion₂.mpr ⟨A, ⟨hA, hA_sub⟩, huv.left_mem⟩), huv_G'.left_mem⟩,
+    ⟨Or.inl (mem_iUnion₂.mpr ⟨A, ⟨hA, hA_sub⟩, huv.right_mem⟩), huv_G'.right_mem⟩⟩,
+    mem_iUnion₂.mpr ⟨A, ⟨hA, hA_sub⟩, heA⟩⟩
+
+omit [T2Space S] in
+private theorem mem_V_of_mem_U_of_mem_subBd {α : Type v} {β : Type w} {G' : Graph α β}
+    {H : Drawing S} {η' : SpanEmbedding H G'} {S_seg : Set (Society α β)}
+    {α_disc : Society α β → Set S} {α_pt : α → S} {Δ : Set S}
+    (hArr : IsSurfaceArrangement S_seg α_disc α_pt)
+    (hComp : IsCompatibleWith G' H η' S_seg α_disc α_pt)
+    (hNorm : IsArrangementNormal S_seg α_disc α_pt (subBd Δ))
+    (hEdges : ∀ e ∈ H.E, (e ∩ Δ).Nonempty →
+      ∃ A ∈ S_seg, α_disc A ⊆ Δ ∧ η'.eMap e ∈ E(A.G) ∧ e ⊆ Δ)
+    {p : S} (hpU : p ∈ H.U) (hpΔ : p ∈ Δ) (hpbd : p ∈ subBd Δ) : p ∈ H.V := by
+  by_contra hpV
+  obtain ⟨e, he, hpe⟩ := H.exists_edge_of_mem hpU hpV
+  obtain ⟨A, hA, -, heA, -⟩ := hEdges e he ⟨p, hpe, hpΔ⟩
+  obtain ⟨y, hy_bar, rfl⟩ := hNorm A hA ⟨hpbd, (hComp.inter_E_iff A hA e he).mpr heA hpe⟩
+  have hx_bdA : α_pt y ∈ H.U ∩ subBd (α_disc A) := ⟨hpU, (hArr.isClosedDisc A hA).2 y hy_bar⟩
+  rw [hComp.bd_inter_eq A hA] at hx_bdA
+  exact hpV hx_bdA.1
+
+omit [T2Space S] in
+private theorem mem_subBd_of_vMap_mem_bar {α : Type v} {β : Type w} {G₀ G' : Graph α β}
+    {H : Drawing S} {η₀ : SpanEmbedding H G₀} {η' : SpanEmbedding H G'} {S_seg : Set (Society α β)}
+    {α_disc : Society α β → Set S} {α_pt : α → S} {Δ : Set S} {Ω : CyclicPerm α}
+    (hComp : IsCompatibleWith G' H η' S_seg α_disc α_pt)
+    (hΩ : IsPullbackPerm S_seg α_pt (subBd Δ) Ω) {v : S} (hη : η'.vMap v = η₀.vMap v)
+    (hv : v ∈ H.V) (hbar : η₀.vMap v ∈ Ω.bar) : v ∈ subBd Δ := by
+  rw [hΩ.1] at hbar
+  have hpt : α_pt (η'.vMap v) = v := hComp.pt_eq v hv (hη.symm ▸ hbar.1)
+  have hbd' : α_pt (η'.vMap v) ∈ subBd Δ := hη.symm ▸ hbar.2
+  rwa [hpt] at hbd'
+
 /-- Local disc-replacement and arrangement-gluing step in Case 2 of the proof of Graph Minors XIV,
 (10.1) (page 50), proved from `(8.1)` (`theorem_8_1_proof`) and `(6.5)` (`theorem_6_5_proof`). -/
 private theorem disc_replacement_gluing_10_1 {α : Type v} {β : Type w}
     (G₀ G' J : Graph α β) (H : Drawing S) (η₀ : SpanEmbedding H G₀) (η' : SpanEmbedding H G')
-    (T : Set (Hypergraph S (Set S) × Hypergraph S (Set S)))
-    (d : Set S → Set S → ℕ) (θ beta : ℕ)
+    (T : Set (Hypergraph S (Set S) × Hypergraph S (Set S))) (d : Set S → Set S → ℕ) (θ beta : ℕ)
     (S_seg : Set (Society α β)) (α_disc : Society α β → Set S) (α_pt : α → S)
-    (Δ : Set S) (localSociety : Society α β)
-    (hS : IsClosedSurface S)
+    (Δ : Set S) (localSociety : Society α β) (hS : IsClosedSurface S)
     (hMetric : HasTangleMetric H θ T d) (hθ : 16 * beta + 17 ≤ θ)
-    (hJ : IsBridge G₀ η₀.imageGraph J)
-    (hG'_le : G' ≤ G₀) (hG₀_eq : G₀ = subgraphUnion G₀ G' J)
+    (hJ : IsBridge G₀ η₀.imageGraph J) (hG'_le : G' ≤ G₀) (hG₀_eq : G₀ = subgraphUnion G₀ G' J)
     (hDisj_E : Disjoint E(G') E(J)) (hInter_V : V(G') ∩ V(J) ⊆ V(η₀.imageGraph))
-    (hη'_v : ∀ v ∈ H.V, η'.vMap v = η₀.vMap v)
-    (hη'_e : ∀ e ∈ H.E, η'.eMap e = η₀.eMap e)
-    (hSeg : IsThreeSegregation G' S_seg)
-    (hLoc : IsTangleLocal G' H η' T S_seg)
+    (hη'_v : ∀ v ∈ H.V, η'.vMap v = η₀.vMap v) (hη'_e : ∀ e ∈ H.E, η'.eMap e = η₀.eMap e)
+    (hSeg : IsThreeSegregation G' S_seg) (hLoc : IsTangleLocal G' H η' T S_seg)
     (hArr : IsSurfaceArrangement S_seg α_disc α_pt)
-    (hComp : IsCompatibleWith G' H η' S_seg α_disc α_pt)
-    (hΔ : IsClosedDisc Δ)
+    (hComp : IsCompatibleWith G' H η' S_seg α_disc α_pt) (hΔ : IsClosedDisc Δ)
     (hNorm : IsArrangementNormal S_seg α_disc α_pt (subBd Δ))
-    (hRig_Δ : IsRigidIn (H.interSet Δ) Δ)
-    (hVJ_Δ : ∀ v ∈ H.V, η₀.vMap v ∈ V(J) → v ∈ Δ \ subBd Δ)
+    (hRig_Δ : IsRigidIn (H.interSet Δ) Δ) (hVJ_Δ : ∀ v ∈ H.V, η₀.vMap v ∈ V(J) → v ∈ Δ \ subBd Δ)
     (hsoc_star_G : localSociety.G = subgraphUnion G₀ J (arrangementPullbackGraph G' S_seg α_disc
       α_pt
       Δ))
@@ -2927,18 +2953,18 @@ private theorem disc_replacement_gluing_10_1 {α : Type v} {β : Type w}
   -- Δ) localSociety.G`.
   have hEdges_Δ : ∀ e ∈ H.E, (e ∩ Δ).Nonempty →
       ∃ A ∈ S_seg, α_disc A ⊆ Δ ∧ η'.eMap e ∈ E(A.G) ∧ e ⊆ Δ := by
-    exact edges_meeting_replacement_disc_are_carried_inside (S := S) (α := α) (β := β) G' H η'
-      S_seg α_disc α_pt Δ hS hSeg hArr hComp hΔ hNorm
+    exact edges_meeting_replacement_disc_are_carried_inside G' H η' S_seg α_disc α_pt Δ hS hSeg
+      hArr hComp hΔ hNorm
   obtain ⟨hV_HΔ, hU_HΔ⟩ :=
     interSet_V_and_U_of_edges hΔ.isClosed (fun e he hne => (hEdges_Δ e he hne).choose_spec.2.2.2)
   have hE_HΔ : (H.interSet Δ).E = {e ∈ H.E | e ⊆ Δ} := Drawing.interSet_E H Δ
   have hHV_Δ_mem_P : ∀ v ∈ H.V, v ∈ Δ → η₀.vMap v ∈ V(P_Δ) := by
-    exact vertices_in_replacement_disc_belong_to_pullback (S := S) (α := α) (β := β) G₀ G' H η₀ η'
-      S_seg α_disc α_pt Δ hS hη'_v hSeg hArr hComp hΔ hNorm
+    exact vertices_in_replacement_disc_belong_to_pullback G₀ G' H η₀ η' S_seg α_disc α_pt Δ hS
+      hη'_v hSeg hArr hComp hΔ hNorm
   have hHV_bdΔ_mem_bar : ∀ v ∈ H.V, v ∈ subBd Δ →
       η₀.vMap v ∈ localSociety.Ω.bar ∧ α_pt (η₀.vMap v) = v := by
-    exact vertices_on_replacement_boundary_belong_to_society (S := S) (α := α) (β := β) G₀ G' H η₀
-      η' S_seg α_disc α_pt Δ localSociety hη'_v hSeg hArr hComp hNorm hsoc_star_Ω
+    exact vertices_on_replacement_boundary_belong_to_society G₀ G' H η₀ η' S_seg α_disc α_pt Δ
+      localSociety hη'_v hSeg hArr hComp hNorm hsoc_star_Ω
   let η_Δ₀ : SpanEmbedding (H.interSet Δ) G₀ :=
     restrictSpan η₀ (H.V ∩ Δ) {e | e ∈ H.E ∧ e ⊆ Δ}
   have hle_star : η_Δ₀.imageGraph ≤ localSociety.G := by
@@ -2953,17 +2979,8 @@ private theorem disc_replacement_gluing_10_1 {α : Type v} {β : Type w}
       obtain ⟨p, hp⟩ := heH.1
       obtain ⟨A, hA, hA_sub, heA, _⟩ := hEdges_Δ e heH ⟨p, hp, he_sub hp⟩
       have hb_star : η₀.eMap e ∈ E(localSociety.G) := by
-        rw [hsoc_star_G, edgeSet_subgraphUnion hJ.2.1 hP_le_G₀]
-        refine Or.inr ?_
-        rw [← hη'_e e heH]
-        change η'.eMap e ∈ E(arrangementPullbackGraph G' S_seg α_disc α_pt Δ)
-        rw [arrangementPullbackGraph, edgeSet_restrict]
-        obtain ⟨u_e, v_e, huv_A⟩ := A.G.exists_isLink_of_mem_edgeSet heA
-        have huv_G' : G'.IsLink (η'.eMap e) u_e v_e := huv_A.mono (hSeg.1.le A hA)
-        exact ⟨⟨u_e, v_e, huv_G',
-          ⟨Or.inl (mem_iUnion₂.mpr ⟨A, ⟨hA, hA_sub⟩, huv_A.left_mem⟩), huv_G'.left_mem⟩,
-          ⟨Or.inl (mem_iUnion₂.mpr ⟨A, ⟨hA, hA_sub⟩, huv_A.right_mem⟩), huv_G'.right_mem⟩⟩,
-          mem_iUnion₂.mpr ⟨A, ⟨hA, hA_sub⟩, heA⟩⟩
+        rw [hsoc_star_G, edgeSet_subgraphUnion hJ.2.1 hP_le_G₀, ← hη'_e e heH]
+        exact Or.inr (mem_edgeSet_arrangementPullbackGraph_of_subset hSeg hA hA_sub heA)
       exact (hstar_le.isLink_iff hb_star).mpr (hlink.mono η_Δ₀.imageGraph_le)
   let η_Δ : SpanEmbedding (H.interSet Δ) localSociety.G :=
     { η_Δ₀ with imageGraph_le := hle_star }
@@ -2985,17 +3002,8 @@ private theorem disc_replacement_gluing_10_1 {α : Type v} {β : Type w}
       Set.compl_eq_univ_sdiff]
   have hHΔ_bd : (H.interSet Δ).U ∩ subBd Δ ⊆ (H.interSet Δ).V := by
     rintro p ⟨hpU, hpbd⟩
-    rw [hU_HΔ] at hpU
-    rw [hV_HΔ]
-    refine ⟨?_, hpU.2⟩
-    by_contra hpV
-    obtain ⟨e, he, hpe⟩ := H.exists_edge_of_mem hpU.1 hpV
-    obtain ⟨A, hA, -, heA, -⟩ := hEdges_Δ e he ⟨p, hpe, hpU.2⟩
-    obtain ⟨y, hy_bar, rfl⟩ := hNorm A hA ⟨hpbd, (hComp.inter_E_iff A hA e he).mpr heA hpe⟩
-    have hx_bdA : α_pt y ∈ H.U ∩ subBd (α_disc A) :=
-      ⟨hpU.1, (hArr.isClosedDisc A hA).2 y hy_bar⟩
-    rw [hComp.bd_inter_eq A hA] at hx_bdA
-    exact hpV hx_bdA.1
+    rw [hU_HΔ] at hpU; rw [hV_HΔ]
+    exact ⟨mem_V_of_mem_U_of_mem_subBd hArr hComp hNorm hEdges_Δ hpU.1 hpU.2 hpbd, hpU.2⟩
   have hα_0_bd : ∀ v ∈ (H.interSet Δ).V, η_Δ.vMap v ∈ segregationVertices S_seg_0 →
       α_pt_0 (η_Δ.vMap v) ∈ subBd Δ → v ∈ subBd Δ := by
     intro v hv hv_seg hv_bd
@@ -3003,12 +3011,7 @@ private theorem disc_replacement_gluing_10_1 {α : Type v} {β : Type w}
     have hbar : η_Δ.vMap v ∈ localSociety.Ω.bar := by
       by_contra hn
       exact (hpt_0_int _ hv_seg hn).2 hv_bd
-    have hbar' := hbar
-    rw [hsoc_star_Ω.1] at hbar'
-    have hseg' : η'.vMap v ∈ segregationVertices S_seg := (hη'_v v hv.1).symm ▸ hbar'.1
-    have hpt : α_pt (η'.vMap v) = v := hComp.pt_eq v hv.1 hseg'
-    have hbd' : α_pt (η'.vMap v) ∈ subBd Δ := (hη'_v v hv.1).symm ▸ hbar'.2
-    rwa [hpt] at hbd'
+    exact mem_subBd_of_vMap_mem_bar hComp hsoc_star_Ω (hη'_v v hv.1) hv.1 hbar
   obtain ⟨α_disc_star, α_pt_star, harr_star, hdisc_star_sub, hcomp_star,
       hpt_star_bd, hpt_star_int, hdisc_star_bd_eq⟩ :=
     theorem_6_5_proof hΔ hbdΔ hHΔ_U hHΔ_bd hRig_Δ η_Δ
@@ -3034,9 +3037,8 @@ private theorem disc_replacement_gluing_10_1 {α : Type v} {β : Type w}
   let S_seg₂ : Set (Society α β) := {A ∈ S_seg | ¬ (α_disc A ⊆ Δ)}
   let S_seg_star : Set (Society α β) := S_seg_0 \ S_seg₂
   refine ⟨S_seg_star, α_disc_star, α_pt_star, ?_, ?_⟩
-  · exact replacement_disc_segregation_is_tangle_local (S := S) (α := α) (β := β) G₀ G' J H η₀ η'
-      T d θ beta S_seg α_disc α_pt Δ localSociety hMetric hθ hJ hDisj_E hη'_e hComp hsoc_star_G
-      hP_le_G₀ S_seg_0 h3seg_0
+  · exact replacement_disc_segregation_is_tangle_local G₀ G' J H η₀ η' T d θ beta S_seg α_disc
+      α_pt Δ localSociety hMetric hθ hJ hDisj_E hη'_e hComp hsoc_star_G hP_le_G₀ S_seg_0 h3seg_0
   · -- Part 2: Gluing `S_seg₂` and `S_seg_star` once `IsTangleLocal G₀ H η₀ T S_seg_star` holds.
     intro hLoc_star
     let S_seg' : Set (Society α β) := S_seg₂ ∪ S_seg_star
@@ -3047,15 +3049,11 @@ private theorem disc_replacement_gluing_10_1 {α : Type v} {β : Type w}
     let α'_disc := gluedArrangementDisc S_seg₂ α_disc α_disc_star
     let α'_pt := gluedArrangementPt S_seg₂ α_pt α_pt_star
     have hα'_disc_S₂ : ∀ {B : Society α β}, B ∈ S_seg₂ → α'_disc B = α_disc B := by
-      intro B hB
-      simp [α'_disc, gluedArrangementDisc, hB]
+      intro B hB; simp [α'_disc, gluedArrangementDisc, hB]
     have hα'_disc_star : ∀ {B : Society α β}, B ∈ S_seg_star → α'_disc B = α_disc_star B := by
-      intro B hB
-      have hnot : B ∉ S_seg₂ := hB.2
-      simp [α'_disc, gluedArrangementDisc, hnot]
+      intro B hB; simp [α'_disc, gluedArrangementDisc, show B ∉ S_seg₂ from hB.2]
     have hα'_pt_S₂ : ∀ {v : α}, v ∈ segregationVertices S_seg₂ → α'_pt v = α_pt v := by
-      intro v hv
-      simp [α'_pt, gluedArrangementPt, hv]
+      intro v hv; simp [α'_pt, gluedArrangementPt, hv]
     have hα'_pt_0 : ∀ {v : α}, v ∈ segregationVertices S_seg_0 → α'_pt v = α_pt_star v := by
       intro v hv_0
       by_cases hv_S₂ : v ∈ segregationVertices S_seg₂
@@ -3075,31 +3073,29 @@ private theorem disc_replacement_gluing_10_1 {α : Type v} {β : Type w}
       · exact (h3seg_0.1.le B hB_star.1).trans hstar_le
     -- `IsThreeSegregation G₀ S_seg'`
     have h3seg' : IsThreeSegregation G₀ S_seg' := by
-      exact replacement_bridge_pieces_form_three_segregation (S := S) (α := α) (β := β) G₀ G' J H
-        η₀ η' S_seg α_disc α_pt Δ localSociety hS hJ hG'_le hG₀_eq hDisj_E hInter_V hη'_v hSeg hArr
-        hComp hΔ hNorm hVJ_Δ hsoc_star_G hsoc_star_Ω hP_le_G₀ S_seg_0 h3seg_0 hbar_0 hS_seg'_eq
-        hFin' hLe'
+      exact replacement_bridge_pieces_form_three_segregation G₀ G' J H η₀ η' S_seg α_disc α_pt Δ
+        localSociety hS hJ hG'_le hG₀_eq hDisj_E hInter_V hη'_v hSeg hArr hComp hΔ hNorm hVJ_Δ
+        hsoc_star_G hsoc_star_Ω hP_le_G₀ S_seg_0 h3seg_0 hbar_0 hS_seg'_eq hFin' hLe'
     -- `IsTangleLocal G₀ H η₀ T S_seg'`
     have hLoc' : IsTangleLocal G₀ H η₀ T S_seg' := by
-      exact replacement_bridge_segregation_is_tangle_local (S := S) (α := α) (β := β) G₀ G' H η₀
-        η' T S_seg α_disc Δ hG'_le hη'_v hη'_e hSeg hLoc S_seg_0 hLoc_star
+      exact replacement_bridge_segregation_is_tangle_local G₀ G' H η₀ η' T S_seg α_disc Δ hG'_le
+        hη'_v hη'_e hSeg hLoc S_seg_0 hLoc_star
     -- `IsSurfaceArrangement S_seg' α'_disc α'_pt`
     have hArr' : IsSurfaceArrangement S_seg' α'_disc α'_pt := by
-      exact replacement_bridge_discs_form_surface_arrangement (S := S) (α := α) (β := β) S_seg
-        α_disc α_pt Δ localSociety hS hArr hΔ hNorm hsoc_star_Ω S_seg_0 hbar_0 α_disc_star α_pt_star
-        harr_star hdisc_star_sub hpt_star_eq hpt_star_mem hdisc_star_inter_bd α'_disc α'_pt
-        hα'_disc_S₂ hα'_disc_star hα'_pt_S₂ hα'_pt_0
+      exact replacement_bridge_discs_form_surface_arrangement S_seg α_disc α_pt Δ localSociety hS
+        hArr hΔ hNorm hsoc_star_Ω S_seg_0 hbar_0 α_disc_star α_pt_star harr_star hdisc_star_sub
+        hpt_star_eq hpt_star_mem hdisc_star_inter_bd α'_disc α'_pt hα'_disc_S₂ hα'_disc_star
+        hα'_pt_S₂ hα'_pt_0
     -- `IsCompatibleWith G₀ H η₀ S_seg' α'_disc α'_pt`
     have hHV_mem_star_imp_Δ : ∀ v ∈ H.V, η₀.vMap v ∈ V(localSociety.G) → v ∈ Δ := by
-      exact replacement_society_uses_vertices_inside_disc (S := S) (α := α) (β := β) G₀ G' J H η₀
-        η' S_seg α_disc α_pt Δ localSociety hS hJ hG'_le hDisj_E hInter_V hη'_v hSeg hArr hComp hΔ
-        hNorm hVJ_Δ hsoc_star_G hsoc_star_Ω
+      exact replacement_society_uses_vertices_inside_disc G₀ G' J H η₀ η' S_seg α_disc α_pt Δ
+        localSociety hS hJ hG'_le hDisj_E hInter_V hη'_v hSeg hArr hComp hΔ hNorm hVJ_Δ
+        hsoc_star_G hsoc_star_Ω
     have hComp' : IsCompatibleWith G₀ H η₀ S_seg' α'_disc α'_pt := by
-      exact replacement_bridge_arrangement_is_compatible (S := S) (α := α) (β := β) G₀ G' J H η₀
-        η' S_seg α_disc α_pt Δ localSociety hJ hDisj_E hη'_v hη'_e hComp hΔ hsoc_star_G hP_le_G₀
-        S_seg_0 h3seg_0 hseg_0_sub_V hV_HΔ hU_HΔ hE_HΔ η_Δ rfl rfl α_disc_star α_pt_star
-          hdisc_star_sub
-        hcomp_star α'_disc α'_pt hα'_disc_S₂ hα'_disc_star hα'_pt_S₂ hα'_pt_0 hHV_mem_star_imp_Δ
+      exact replacement_bridge_arrangement_is_compatible G₀ G' J H η₀ η' S_seg α_disc α_pt Δ
+        localSociety hJ hDisj_E hη'_v hη'_e hComp hΔ hsoc_star_G hP_le_G₀ S_seg_0 h3seg_0
+        hseg_0_sub_V hV_HΔ hU_HΔ hE_HΔ η_Δ rfl rfl α_disc_star α_pt_star hdisc_star_sub hcomp_star
+        α'_disc α'_pt hα'_disc_S₂ hα'_disc_star hα'_pt_S₂ hα'_pt_0 hHV_mem_star_imp_Δ
     exact ⟨h3seg', hLoc', hArr', hComp'⟩
 
 /-! ## Inductive Bridge Step for (10.1) (pages 49–50) -/

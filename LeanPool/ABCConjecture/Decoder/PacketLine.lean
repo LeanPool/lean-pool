@@ -10,6 +10,7 @@ module
 public import LeanPool.ABCConjecture.Decoder.PacketConstruct
 import LeanPool.ABCConjecture.Decoder.PacketCartier
 import LeanPool.ABCConjecture.Decoder.Parameter
+public import Mathlib.Algebra.Polynomial.Eval.SMul
 
 /-!
 # Interpolation on an elementary line

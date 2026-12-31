@@ -62,13 +62,13 @@ private theorem cfc_apply_real_eigenvector (A : H →L[ℂ] H) (hA : IsSelfAdjoi
       rw [star_trivial, hId]
       exact hx
     | add g h hg hh =>
-      rw [map_add, add_apply, hg, hh, ContinuousMap.add_apply, add_smul]
+      rw [map_add, add_apply, hg, hh, add_apply, add_smul]
     | mul g h hg hh =>
       rw [map_mul, mul_apply_eq_comp, hh, ContinuousLinearMap.map_smul_of_tower,
-        hg, smul_smul, ContinuousMap.mul_apply, mul_comm]
+        hg, smul_smul, mul_apply, mul_comm]
     | frequently g hg =>
       exact hg.mem_of_closed hclosed
-  let g : C(D, ℝ) := ⟨fun z => f z, hf.comp continuous_subtype_val⟩
+  let g : C(D, ℝ) := ⟨fun z => f z, hf.comp continuous_subtypeVal⟩
   rw [cfc_apply f A (ha := hA) (hf := hf.continuousOn)]
   exact hall g
 

@@ -102,7 +102,7 @@ def projectionKernelSchwartz : SchwartzMap ℝ ℂ :=
   fourierInv remainderFrequencyCutoffSchwartz
 
 theorem fourier_projectionKernelSchwartz :
-    fourier projectionKernelSchwartz = remainderFrequencyCutoffSchwartz := by
+    (𝓕 projectionKernelSchwartz : SchwartzMap ℝ ℂ) = remainderFrequencyCutoffSchwartz := by
   exact fourier_fourierInv_eq remainderFrequencyCutoffSchwartz
 
 /-- The physical projection kernel at dyadic frequency radius `2^k`. -/
@@ -205,7 +205,7 @@ theorem integral_projectionKernel_mul_phase (v : ℝ) :
       remainderFrequencyCutoff (2 * v) := by
   have h := congrArg (fun f : SchwartzMap ℝ ℂ ↦ f (2 * v))
     fourier_projectionKernelSchwartz
-  change fourier (projectionKernelSchwartz : ℝ → ℂ) (2 * v) =
+  change 𝓕 (projectionKernelSchwartz : ℝ → ℂ) (2 * v) =
     remainderFrequencyCutoff (2 * v) at h
   rw [Real.fourier_eq] at h
   simpa [Circle.smul_def, Real.fourierChar_apply, phase,

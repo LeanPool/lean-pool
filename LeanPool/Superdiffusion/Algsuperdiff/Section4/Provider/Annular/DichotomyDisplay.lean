@@ -83,16 +83,16 @@ lattice maximum is below the `[0,∞]`-valued lattice supremum
 (`DisplaySlots.ofReal_annularErrorLatticeMax_le`).  No event, no weight slack. -/
 theorem ofReal_annFamError_tsum_le_clauseOneTermOne (M : ABKModel d) (m : ℤ)
     (s : {s : ℝ // 0 < s}) (omega : Cutoff.CutoffSample d) :
-    (∑' j : {j : ℤ // j ≤ m}, ∑' n : {n : ℤ // n ≤ j.1 - 1},
-        ENNReal.ofReal ((3 : ℝ) ^ (-((s : ℝ) * ((m - n.1 : ℤ) : ℝ)))
-          * annularErrorLatticeMax M s omega j.1 n.1))
+    (∑' j : {j : ℤ // j ≤ m}, ∑' n : {n : ℤ // n ≤ j.val - 1},
+        ENNReal.ofReal ((3 : ℝ) ^ (-((s : ℝ) * ((m - n.val : ℤ) : ℝ)))
+          * annularErrorLatticeMax M s omega j.val n.val))
       ≤ clauseOneTermOne M m s omega := by
   refine tsum_le_tsum fun j => tsum_le_tsum fun n => ?_
-  have hnj : n.1 ≤ j.1 := by
-    have hn := n.2
+  have hnj : n.val ≤ j.val := by
+    have hn := n.property
     omega
   rw [ENNReal.ofReal_mul (Real.rpow_nonneg (by norm_num) _),
-    show -((s : ℝ) * ((m - n.1 : ℤ) : ℝ)) = -(s : ℝ) * ((m - n.1 : ℤ) : ℝ) from by ring]
+    show -((s : ℝ) * ((m - n.val : ℤ) : ℝ)) = -(s : ℝ) * ((m - n.val : ℤ) : ℝ) from by ring]
   exact mul_le_mul_right (ofReal_annularErrorLatticeMax_le M s omega hnj) _
 
 /-- **The `hsumE` binder of `ClauseOne.clauseOne_bound`, eventlessly.**
@@ -123,7 +123,7 @@ theorem clauseOneDisplayRhs_eq_top_of_termOne_top (M : ABKModel d) (m : ℤ)
     clauseOneDisplayRhs M m s C omega = ⊤ := by
   have hne : ENNReal.ofReal (C * (s : ℝ)) ≠ 0 := by
     simp only [ne_eq, ENNReal.ofReal_eq_zero, not_le]
-    exact mul_pos hC s.2
+    exact mul_pos hC s.property
   rw [clauseOneDisplayRhs_eq, htop, ENNReal.mul_top hne, top_add, top_add, top_add]
 
 /-! ## Part C -- the display with `hbound` gated on finiteness -/

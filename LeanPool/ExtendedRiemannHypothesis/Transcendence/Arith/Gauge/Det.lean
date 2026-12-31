@@ -77,7 +77,7 @@ theorem det_evalMatrix_mul (b : Basis ι K V) (f : ι → V →ₗ[K] L) (x : ι
 
 open scoped Classical in
 private theorem log_factorial_le (n : ℕ) : log n.factorial ≤ n * log n := by
-  rw [log_le_iff_le_exp (by exact_mod_cast n.factorial_pos), exp_nat_mul]
+  rw [log_le_iff_le_exp (by exact_mod_cast n.factorial_pos), exp_natCast_mul]
   exact le_trans (by exact_mod_cast n.factorial_le_pow : (n.factorial : ℝ) ≤ (n : ℝ) ^ n)
     (pow_le_pow_left₀ (by positivity) (le_exp_log _) _)
 

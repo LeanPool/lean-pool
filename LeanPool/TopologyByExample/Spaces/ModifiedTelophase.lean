@@ -162,7 +162,7 @@ theorem emb_mem_S_of_ne {x : ℝ≥0} (hx : ∀ n : ℕ, x ≠ n) (i : Bool) : e
 theorem exists_btwn_ne_nat {a b : ℝ≥0} (h : a < b) :
     ∃ y : ℝ≥0, a < y ∧ y < b ∧ ∀ n : ℕ, y ≠ n := by
   obtain ⟨r, hr, har, hrb⟩ := exists_irrational_btwn (NNReal.coe_lt_coe.2 h)
-  refine ⟨⟨r, a.property.trans har.le⟩, har, hrb, fun n hn ↦ hr.ne_nat n ?_⟩
+  refine ⟨⟨r, a.val_nonneg.trans har.le⟩, har, hrb, fun n hn ↦ hr.ne_nat n ?_⟩
   have := congrArg NNReal.toReal hn
   change r = ((n : ℝ≥0) : ℝ) at this
   simpa using this
@@ -378,7 +378,7 @@ theorem not_totallyPathDisconnectedSpace :
   intro ⟨h⟩
   have hj : Joined (emb 0) (emb 1) :=
     ⟨⟨⟨fun t ↦ emb (Real.toNNReal t), continuous_emb.comp
-      (continuous_real_toNNReal.comp continuous_subtype_val)⟩, by simp, by simp⟩⟩
+      (continuous_real_toNNReal.comp continuous_subtypeVal)⟩, by simp, by simp⟩⟩
   exact zero_ne_one (emb_injective (h _ _ hj))
 
 /-- The modified telophase space is not locally connected: a connected neighbourhood of `∞_E`

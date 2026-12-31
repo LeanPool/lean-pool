@@ -277,7 +277,7 @@ def targetPoint (x : p.graph) : V := ⟨x.val.2, p.mem_target x.prop⟩
 /-- The source equiv homeomorphism between the spaces in `p.graph ≃ₜ U`. -/
 def sourceEquiv [T2Space X] : p.graph ≃ₜ U := by
   letI := isCompact_iff_compactSpace.mp p.compact
-  have f : IsEmbedding p.sourcePoint := ((continuous_fst.comp continuous_subtype_val).subtype_mk
+  have f : IsEmbedding p.sourcePoint := ((continuous_fst.comp continuous_subtypeVal).subtype_mk
     (fun x => p.mem_source x.prop)).isClosedEmbedding (by
       intro x y h
       have h : x.val.1 = y.val.1 := congrArg Subtype.val h
@@ -288,7 +288,7 @@ def sourceEquiv [T2Space X] : p.graph ≃ₜ U := by
 /-- The target equiv homeomorphism between the spaces in `p.graph ≃ₜ V`. -/
 def targetEquiv [T2Space Y] : p.graph ≃ₜ V := by
   letI := isCompact_iff_compactSpace.mp p.compact
-  have f : IsEmbedding p.targetPoint := ((continuous_snd.comp continuous_subtype_val).subtype_mk
+  have f : IsEmbedding p.targetPoint := ((continuous_snd.comp continuous_subtypeVal).subtype_mk
     (fun x => p.mem_target x.prop)).isClosedEmbedding (by
       intro x y h
       have h : x.val.2 = y.val.2 := congrArg Subtype.val h
@@ -312,8 +312,8 @@ theorem map_eq [T2Space X] [T2Space Y] {x : U} {y} (h : p.rel x.val y) :
 def ofMap (h : IsCompact U) (f : U ≃ₜ V) : CompactGraph U V := ofImages
     (show IsCompact (univ : Set U) from by let := isCompact_iff_compactSpace.mp h; exact
       isCompact_univ)
-    Subtype.val (Subtype.val ∘ f) continuous_subtype_val.continuousOn
-    (continuous_subtype_val.comp f.continuous).continuousOn (by simp)
+    Subtype.val (Subtype.val ∘ f) continuous_subtypeVal.continuousOn
+    (continuous_subtypeVal.comp f.continuous).continuousOn (by simp)
     (by rw [Set.image_comp, image_univ, f.surjective.range_eq]; simp)
     (fun _ _ _ _ => Subtype.val_injective.eq_iff.trans
       (Subtype.val_injective.comp f.injective).eq_iff.symm)

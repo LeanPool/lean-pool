@@ -284,7 +284,7 @@ theorem J1_equiv_polydisk_diskPointDiff (hf : f.Monic) (hdeg : 0 < f.natDegree)
               (PSeries.eval z₀ (PowerSeries.C b * diskSeriesGeneric f a)))
           * aj (f.map (algebraMap O (FractionRing O))) (algebraMap O (FractionRing O) a)
             (algebraMap O (FractionRing O) (-b)),
-          MonoidHom.mem_ker.mpr (redJ_diskPointDiff_eq_one hf hdeg hb hfa h2 hz₀)⟩).1
+          MonoidHom.mem_ker.mpr (redJ_diskPointDiff_eq_one hf hdeg hb hfa h2 hz₀)⟩).val
       = fun j ↦ PSeries.eval z₀ (phiZeta f a b xQ yQ m m₀ uτ vτ d j) := by
   suffices h : reductionKernelEquivPolydisk hu rfl hv hw hbez hf hdeg hfdeg hsq _
       = ⟨fun j ↦ PSeries.eval z₀ (phiZeta f a b xQ yQ m m₀ uτ vτ d j), hζ⟩ from

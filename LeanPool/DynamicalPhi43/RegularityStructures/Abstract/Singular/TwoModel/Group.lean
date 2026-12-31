@@ -110,7 +110,7 @@ theorem inv_apply_mem_of_forall_mem {W : Type*} [AddCommGroup W] [Module ℝ W]
     have := congrArg Subtype.val hw
     simpa [gr] using this
   rw [← hw', hinv]
-  exact w.2
+  exact w.property
 
 theorem mem_stabilizerGroup_of_forall_mem {W : Type*} [AddCommGroup W] [Module ℝ W]
     [FiniteDimensional ℝ W] (V : Submodule ℝ W) (u : LinearMap.GeneralLinearGroup ℝ W)
@@ -119,7 +119,7 @@ theorem mem_stabilizerGroup_of_forall_mem {W : Type*} [AddCommGroup W] [Module �
 
 @[simp] theorem blockGen_apply_inl (g g' : (ι → ℝ) →ₗ[ℝ] (ι → ℝ)) (c : ℝ)
     (v : NonPoly P ⊕ ι → ℝ) (i : NonPoly P) :
-    blockGen P g g' c v (Sum.inl i) = g (extendNP P (leftPart P v)) i.1 := rfl
+    blockGen P g g' c v (Sum.inl i) = g (extendNP P (leftPart P v)) i.val := rfl
 
 @[simp] theorem blockGen_apply_inr (g g' : (ι → ℝ) →ₗ[ℝ] (ι → ℝ)) (c : ℝ)
     (v : NonPoly P ⊕ ι → ℝ) (j : ι) :
@@ -132,11 +132,11 @@ theorem blockGen_pairVec (g g' : (ι → ℝ) →ₗ[ℝ] (ι → ℝ)) (c : ℝ
       pairVec P (restrictNP P (g (extendNP P a)))
         (c • (g (extendNP P a) - g' (extendNP P a)) + g' b) := rfl
 
-theorem extendNP_single (i : NonPoly P) : extendNP P (Pi.single i 1) = Pi.single i.1 1 := by
+theorem extendNP_single (i : NonPoly P) : extendNP P (Pi.single i 1) = Pi.single i.val 1 := by
   funext k
   by_cases hk : k ∈ Set.range P.emb
   · rw [extendNP_apply_of_mem P _ hk]
-    have : k ≠ i.1 := fun h => i.2 (h ▸ hk)
+    have : k ≠ i.val := fun h => i.property (h ▸ hk)
     simp [this]
   · rw [extendNP_apply_of_notMem P _ hk]
     simp [Pi.single_apply, Subtype.ext_iff]
@@ -158,11 +158,11 @@ theorem isGradedUnipotent_blockGen {g g' : (ι → ℝ) →ₗ[ℝ] (ι → ℝ)
   rcases s with i | i
   · intro r hr
     rcases r with j | j
-    · have h := hg i.1 j.1 (by simpa using hr)
+    · have h := hg i.val j.val (by simpa using hr)
       simp only [Pi.sub_apply, Pi.single_apply] at h
       simp [single_inl, blockGen_pairVec, extendNP_single, Pi.single_apply, Subtype.ext_iff, h]
-    · have h := hg i.1 j (by simpa using hr)
-      have h' := hg' i.1 j (by simpa using hr)
+    · have h := hg i.val j (by simpa using hr)
+      have h' := hg' i.val j (by simpa using hr)
       simp only [Pi.sub_apply, Pi.single_apply] at h h'
       simp only [single_inl, blockGen_pairVec, extendNP_single, map_zero, add_zero,
         Pi.sub_apply, pairVec_inr, Pi.smul_apply, smul_eq_mul, Pi.zero_apply, sub_zero,

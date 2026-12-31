@@ -30,7 +30,7 @@ private theorem variation_summable_exp_abs {d : ℝ} (hd : 0 < d) :
   have hs := summable_geometric_of_lt_one (Real.exp_pos (-d)).le
     (Real.exp_lt_one_iff.mpr (neg_lt_zero.mpr hd))
   have happ (n : ℕ) : Real.exp (-(d * (n : ℝ))) = Real.exp (-d) ^ n := by
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     congr 1
     ring
   apply Summable.of_nat_of_neg_add_one
@@ -106,7 +106,7 @@ private theorem variation_height_exp_absorb (m : ℕ) (hm : 1 ≤ m) (H J : ℝ)
     have h := Real.add_one_le_exp (m : ℝ)
     exact mul_le_mul (by linarith only [h]) (by linarith only [h]) hm' (Real.exp_pos _).le
   have hpow : J ^ m ≤ Real.exp (J * m) := by
-    rw [mul_comm J, Real.exp_nat_mul]
+    rw [mul_comm J, Real.exp_natCast_mul]
     have h : J ≤ Real.exp J := by linarith only [Real.add_one_le_exp J]
     exact pow_le_pow_left₀ hJ h _
   calc

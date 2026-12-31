@@ -39,25 +39,25 @@ open scoped NNReal ENNReal Topology
 
 private theorem upper_posvanish_vertical_left (c : ScStripFrame) (μ : PtNorm 1)
     (ω : Config 1) (i : ℤ) (e : ℝ) (hw : 0 < c.width μ)
-    (hcost : (passageTime ω 0 (vtx 0 i) : ℝ) ≤ μ.1 (pt2 0 1) * |(i : ℝ)| + e * c.Q) :
+    (hcost : (passageTime ω 0 (vtx 0 i) : ℝ) ≤ μ.val (pt2 0 1) * |(i : ℝ)| + e * c.Q) :
     c.reduced μ 0 (vtx 0 i) (passageTime ω 0 (vtx 0 i) : ℝ) ≤
-      c.width μ / c.Q * (μ.1 (pt2 0 1) * |c.startHeight μ i| -
+      c.width μ / c.Q * (μ.val (pt2 0 1) * |c.startHeight μ i| -
         c.secant μ * c.startHeight μ i) + e := by
   have hc : scLinear μ c.t (c.secant μ) (vtx 0 i) = c.secant μ * (i : ℝ) := by
     simp [scLinear, vtx]
   rw [ScStripFrame.reduced, sub_zero, hc, div_le_iff₀ c.hQ, ScStripFrame.startHeight,
     abs_div, abs_of_pos hw]
   calc
-    _ ≤ μ.1 (pt2 0 1) * |(i : ℝ)| + e * c.Q - c.secant μ * (i : ℝ) :=
+    _ ≤ μ.val (pt2 0 1) * |(i : ℝ)| + e * c.Q - c.secant μ * (i : ℝ) :=
       sub_le_sub_right hcost _
     _ = _ := by field_simp [hw.ne', c.hQ.ne']; ring
 
 private theorem upper_posvanish_vertical_right (c : ScStripFrame) (μ : PtNorm 1)
     (ω : Config 1) (y k : ℤ) (ht : c.t = (y : ℝ) / c.n) (e : ℝ) (hw : 0 < c.width μ)
     (hcost : (passageTime ω (vtx c.n k) (vtx c.n y) : ℝ) ≤
-      μ.1 (pt2 0 1) * |((k - y : ℤ) : ℝ)| + e * c.Q) :
+      μ.val (pt2 0 1) * |((k - y : ℤ) : ℝ)| + e * c.Q) :
     c.reduced μ (vtx c.n k) (vtx c.n y) (passageTime ω (vtx c.n k) (vtx c.n y) : ℝ) ≤
-      c.width μ / c.Q * (μ.1 (pt2 0 1) * |c.endHeight μ c.n k| +
+      c.width μ / c.Q * (μ.val (pt2 0 1) * |c.endHeight μ c.n k| +
         c.secant μ * c.endHeight μ c.n k) + e := by
   have hn : (c.n : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (ne_of_gt (zero_lt_one.trans_le c.hn))
   have hy : c.t * (c.n : ℝ) = y := by rw [ht, div_mul_cancel₀ _ hn]
@@ -69,7 +69,7 @@ private theorem upper_posvanish_vertical_right (c : ScStripFrame) (μ : PtNorm 1
   rw [ScStripFrame.reduced, hc, div_le_iff₀ c.hQ, ScStripFrame.endHeight, hy,
     abs_div, abs_of_pos hw, ← Int.cast_sub]
   calc
-    _ ≤ μ.1 (pt2 0 1) * |((k - y : ℤ) : ℝ)| + e * c.Q - -(c.secant μ * ((k - y : ℤ) : ℝ)) :=
+    _ ≤ μ.val (pt2 0 1) * |((k - y : ℤ) : ℝ)| + e * c.Q - -(c.secant μ * ((k - y : ℤ) : ℝ)) :=
       sub_le_sub_right hcost _
     _ = _ := by field_simp [hw.ne', c.hQ.ne']; ring
 
@@ -107,18 +107,17 @@ private theorem upper_posvanish_asymm_parameters {d mv η B : ℝ} (hd₀ : 0 < 
     linarith only [hh']
   exact ⟨δ, lam, hδ, hδd, hδmv, hδerr, hlam, hlam₁, hU⟩
 
-theorem upper_posvanish_asymm (F : Measure ℝ≥0) [IsProbabilityMeasure F]
-    (hF : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
-    (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (ρ : ℝ) (hρ : 0 < ρ) (hρ' : ρ < 1 / 2)
-    (X₀ : ℝ) (n : ℕ → ℕ) (A x : ℕ → ℝ) (y : ℕ → ℤ) (d : ℝ)
-    (hA : Tendsto A atTop atTop) (hn : ∀ j, 1 ≤ n j) (hx : ∀ j, 1 ≤ x j ∧ x j ≤ X₀)
-    (hy : ∀ j, |(y j : ℝ)| ≤ n j) (hreg : ∀ j, UpperRecordTail P μ ρ (n j) (A j))
-    (hfail : ∀ j, ENNReal.ofReal (Real.exp (-x j)) <
-      P {ω | envelopeB μ ρ (A j * x j) (n j) ((y j : ℝ) / n j) / 4 <
+theorem upper_posvanish_asymm (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hF : UsefulLaw F)
+    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F) (μ : PtNorm 1)
+    (hμ : IsTimeConstant P μ) (ρ : ℝ) (hρ : 0 < ρ) (hρ' : ρ < 1 / 2) (X₀ : ℝ) (n : ℕ → ℕ)
+    (A x : ℕ → ℝ) (y : ℕ → ℤ) (d : ℝ) (hA : Tendsto A atTop atTop) (hn : ∀ j, 1 ≤ n j)
+    (hx : ∀ j, 1 ≤ x j ∧ x j ≤ X₀) (hy : ∀ j, |(y j : ℝ)| ≤ n j)
+    (hreg : ∀ j, UpperRecordTail P μ ρ (n j) (A j)) (hfail : ∀ j, ENNReal.ofReal (Real.exp (-x j))
+    < P {ω | envelopeB μ ρ (A j * x j) (n j) ((y j : ℝ) / n j) / 4 <
         |(passageTime ω 0 (vtx (n j) (y j)) : ℝ) - n j * slopeCost μ ((y j : ℝ) / n j)|})
     (hd : Tendsto (fun j => envelopeB μ ρ (A j * x j) (n j) ((y j : ℝ) / n j) /
       upperWidth μ ρ (A j * x j) (n j) ((y j : ℝ) / n j)) atTop (𝓝 d))
-    (hd₀ : 0 < d) (hdmv : d ≤ μ.1 (pt2 0 1)) (η : ℝ) (hη : 0 < η) :
+    (hd₀ : 0 < d) (hdmv : d ≤ μ.val (pt2 0 1)) (η : ℝ) (hη : 0 < η) :
     Tendsto (fun j => P {ω | η * envelopeB μ ρ (A j * x j) (n j) ((y j : ℝ) / n j) <
         (passageTime ω 0 (vtx (n j) (y j)) : ℝ) - n j * slopeCost μ ((y j : ℝ) / n j)})
       atTop (𝓝 0) := by
@@ -130,12 +129,11 @@ theorem upper_posvanish_asymm (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     refine tendsto_const_nhds.congr fun j => ?_
     simp only [Int.cast_zero, zero_mul, add_zero, one_mul]
     exact (div_self (Nat.cast_ne_zero.mpr (ne_of_gt (zero_lt_one.trans_le (hn j))))).symm
-  have hσ : ((0 : ℤ) = 0 ∧ (0 < d ∨ ∀ j, |p j| ≤ 7 / 8 * μ.1 (pt2 0 1))) ∨
-      (d = 0 ∧ ∀ j, 7 / 8 * μ.1 (pt2 0 1) < |p j| ∧
+  have hσ : ((0 : ℤ) = 0 ∧ (0 < d ∨ ∀ j, |p j| ≤ 7 / 8 * μ.val (pt2 0 1))) ∨
+      (d = 0 ∧ ∀ j, 7 / 8 * μ.val (pt2 0 1) < |p j| ∧
         ((0 : ℤ) : ℝ) = SignType.sign (t j)) := Or.inl ⟨rfl, Or.inl hd₀⟩
-  obtain ⟨_, _, _, _, _, _, _, _, _, hQTop, hwTop, hregime⟩ :=
-    upper_tight_regime F hF P hP μ hμ ρ hρ hρ' X₀ n A x y 0 d
-      hA hn hx hy hreg hfail hd hσ n 1 zero_lt_one hN
+  obtain ⟨_, _, _, _, _, _, _, _, _, hQTop, hwTop, hregime⟩ := upper_tight_regime F hF P hP μ hμ ρ
+    hρ hρ' X₀ n A x y 0 d hA hn hx hy hreg hfail hd hσ n 1 zero_lt_one hN
   obtain ⟨C, hC, hcollapse⟩ := upper_collapse_asymm F hF P hP μ hμ ρ hρ hρ'
     X₀ n A x y 0 d hA hn hx hy hreg hfail hd hσ n 1 zero_lt_one hN rfl hd₀
   refine sc_upper_tendsto_zero fun ε hε => ?_
@@ -144,16 +142,15 @@ theorem upper_posvanish_asymm (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     X₀ n A x y 0 d hA hn hx hy hreg hfail hd hσ n 1 zero_lt_one hN (ε / 8) (by positivity)
   let B := 4 * (2 * C + max 0 Z)
   have hB : 0 < B := by dsimp [B]; positivity
-  let mv := μ.1 (pt2 0 1)
+  let mv := μ.val (pt2 0 1)
   obtain ⟨δ, lam, hδ, hδd, hδmv, hδerr, hlam, hlam₁, hU⟩ :=
     upper_posvanish_asymm_parameters hd₀ hdmv hη hB
   let U := 2 * ((mv - δ) * lam / d) + η / 8
   let mode := ScPenaltyChoice.asymm δ
   have hm : (0 : ℤ) = 0 ∧ 0 < δ ∧ 4 * δ < d := ⟨rfl, hδ, hδd⟩
   let φ (j : ℕ) := upperPenalty μ mode lam (p j) (w j / Q j)
-  have hc := upper_posvanish_origin_tail F hF P hP μ hμ ρ hρ hρ'
-    X₀ n A x y 0 d hA hn hx hy hreg hfail hd hσ n 1 zero_lt_one hN mode lam hlam hlam₁
-    hm (η / 8) (by positivity)
+  have hc := upper_posvanish_origin_tail F hF P hP μ hμ ρ hρ hρ' X₀ n A x y 0 d hA hn hx hy hreg
+    hfail hd hσ n 1 zero_lt_one hN mode lam hlam hlam₁ hm (η / 8) (by positivity)
   obtain ⟨_, _, hpen⟩ := upper_penalty_estimates F hF P hP μ hμ ρ hρ hρ'
     X₀ n A x y 0 d hA hn hx hy hreg hfail hd hσ mode lam hlam hlam₁ hm
   let B' := B * (2 / d)
@@ -270,8 +267,7 @@ theorem upper_posvanish_asymm (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       exact hphysical _ (abs_nonneg _) ((le_add_of_nonneg_left (abs_nonneg _)).trans hS)
     · rw [show y j + (k - y j) = k by omega, passageTime_symm]
       exact h
-  have hp : ker ω i k + (pen i k : EReal) ≤ (U : EReal) :=
-    hmin'.le.trans (le_of_not_gt hcentGood)
+  have hp : ker ω i k + (pen i k : EReal) ≤ (U : EReal) := hmin'.le.trans (le_of_not_gt hcentGood)
   have hlred := upper_posvanish_vertical_left b μ ω i e hwpos hl
   have hrred := upper_posvanish_vertical_right b μ ω (y j) k rfl e hwpos hr
   have hzero (l : ℤ) (m : ℤ) : corVtx 0 l m = vtx l m := by simp [corVtx, vtx]
@@ -305,8 +301,7 @@ theorem upper_posvanish_asymm (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       _ = (L + R - pen i k) + (e + e) + U := by ring
       _ ≤ η / 16 + (e + e) + η / 4 := add_le_add (add_le_add (hc'.trans hδS) le_rfl) hU
       _ ≤ η := by dsimp only [e]; linarith only [hη]
-  rw [sc_upper_linear_full b μ (y j) rfl,
-    div_le_iff₀ b.hQ] at hjoint'
+  rw [sc_upper_linear_full b μ (y j) rfl, div_le_iff₀ b.hQ] at hjoint'
   exact (not_lt_of_ge hjoint') hbad
 
 end FPPCurvature

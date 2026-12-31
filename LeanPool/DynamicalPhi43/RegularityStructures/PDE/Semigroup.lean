@@ -69,7 +69,7 @@ theorem le_zero_of_heat_equation {w : ℝ → C(Torus3, ℝ)} {Dw : ℝ → C(To
       (fun t ht x _ => by simp [hε])
     intro t ht x
     have := h t ht x
-    simp only [ContinuousMap.sub_apply, ContinuousMap.const_apply] at this
+    simp only [sub_apply, ContinuousMap.const_apply] at this
     linarith
   intro t ht x
   have ht1 : 0 < 1 + t := by linarith [ht.1]
@@ -96,8 +96,8 @@ theorem eq_zero_of_heat_equation {w : ℝ → C(Torus3, ℝ)} {Dw : ℝ → C(To
       have hlap : torusLap (-D2w t) x = -torusLap (D2w t) x := by
         simp [torusLap_apply, Finset.sum_neg_distrib]
       simpa [hlap] using this) t ht x
-  simp only [ContinuousMap.neg_apply] at h2
-  simp only [ContinuousMap.zero_apply]
+  simp only [neg_apply] at h2
+  simp only [zero_apply]
   linarith
 
 theorem torusLap_heatOp (t : ℝ) (D2g : C(Torus3, Fin 3 → Fin 3 → ℝ)) :

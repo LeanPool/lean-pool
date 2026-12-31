@@ -143,15 +143,15 @@ open scoped Classical in
 abbrev Level := {i : Fin (k + 1) // Nonempty (P.Port d i)}
 open scoped Classical in
 /-- Indexes the endpoint by the coordinates of `Σ i : P.Level k d, P.AtDepth i.1.val`. -/
-abbrev Endpoint := Σ i : P.Level k d, P.AtDepth i.1.val
+abbrev Endpoint := Σ i : P.Level k d, P.AtDepth i.val.val
 
 open scoped Classical in
 /-- The least binary width whose power of two reaches the stated size. -/
-def count (i : P.Level k d) : ℕ := Nat.clog 2 (Fintype.card (P.Port d i.1.val) + 1)
+def count (i : P.Level k d) : ℕ := Nat.clog 2 (Fintype.card (P.Port d i.val.val) + 1)
 
 open scoped Classical in
 /-- Embeds `P.Port d i.1.val` into `B (P.count k d i)`. -/
-def index (i : P.Level k d) : P.Port d i.1.val ↪ B (P.count k d i) :=
+def index (i : P.Level k d) : P.Port d i.val.val ↪ B (P.count k d i) :=
   (Fintype.equivFin _).toEmbedding.trans (Fin.castLEEmb
     ((Nat.le_succ _).trans (Nat.le_pow_clog (by decide) _)))
 
@@ -180,14 +180,14 @@ theorem lanes_fit (i : ℕ) (s : P.AtDepth i) :
     P.lanes d i s * 2 ^ i ≤ 2 ^ (P.depth s.val + 1) := by
   calc
     _ ≤ 2 ^ (P.depth s.val + 1 - i) * 2 ^ i := Nat.mul_le_mul_right _ (min_le_right _ _)
-    _ = _ := by rw [← pow_add, Nat.sub_add_cancel (Nat.le_succ_of_le s.2)]
+    _ = _ := by rw [← pow_add, Nat.sub_add_cancel (Nat.le_succ_of_le s.property)]
 
 open scoped Classical in
 /-- Computes the bit index by the application `finProdFinEquiv.toEmbedding.trans (Fin.castLEEmb
 (P.lanes_fit d i.1.1.val i.2))`. -/
 def bitIndex (i : P.Endpoint k d) :
-    Fin (P.lanes d i.1.1.val i.2) × B i.1.1.val ↪ B (P.localWidth k d i) :=
-  finProdFinEquiv.toEmbedding.trans (Fin.castLEEmb (P.lanes_fit d i.1.1.val i.2))
+    Fin (P.lanes d i.1.val.val i.2) × B i.1.val.val ↪ B (P.localWidth k d i) :=
+  finProdFinEquiv.toEmbedding.trans (Fin.castLEEmb (P.lanes_fit d i.1.val.val i.2))
 
 open scoped Classical in
 /-- Builds `Channels A D where I` with the specified `localWidth`, `bank`, `Levels`, `count`. -/
@@ -197,7 +197,7 @@ def channels : Channels A D where
   bank i a := (decode a).map (P.atBit i.2.val)
   Levels := P.Level k d
   count := P.count k d
-  size i := 2 ^ i.1.val
+  size i := 2 ^ i.val.val
   tap i a b := Function.extend (P.index k d i)
     (fun x => some ⟨⟨i, x.1⟩, P.bitIndex k d ⟨i, x.1⟩ (x.2, b)⟩) (fun _ => none) a
 
@@ -205,11 +205,11 @@ open scoped Classical in
 /-- Pointers and peers are control data, independent of the bit values. -/
 structure Plan where
   /-- The `Plan` component of type `∀ i : P.Level k d, Equiv.Perm (P.Port d i.1.val)`. -/
-  peer : ∀ i : P.Level k d, Equiv.Perm (P.Port d i.1.val)
+  peer : ∀ i : P.Level k d, Equiv.Perm (P.Port d i.val.val)
   /-- The `Plan` component of type `∀ (i : P.Level k d) (e : P.Port d i.1.val), B i.1.val →
   Option (B (P.depth e.1.val))`. -/
-  pointer : ∀ (i : P.Level k d) (e : P.Port d i.1.val),
-    B i.1.val → Option (B (P.depth e.1.val))
+  pointer : ∀ (i : P.Level k d) (e : P.Port d i.val.val),
+    B i.val.val → Option (B (P.depth e.1.val))
   /-- The `Plan` component of type `D.pins → Bool`. -/
   pad : D.pins → Bool
 
@@ -224,11 +224,11 @@ def Plan.control : (P.channels k d).control.obj :=
 
 open scoped Classical in
 /-- Transforms the indexed data by `(M.pointer i e b).map (P.atBit e.1.val)`. -/
-def Plan.atBit (i : P.Level k d) (e : P.Port d i.1.val) (b : B i.1.val) :=
+def Plan.atBit (i : P.Level k d) (e : P.Port d i.val.val) (b : B i.val.val) :=
   (M.pointer i e b).map (P.atBit e.1.val)
 
 open scoped Classical in
-theorem Plan.atPort (i : P.Level k d) (e : P.Port d i.1.val) (b : B i.1.val) :
+theorem Plan.atPort (i : P.Level k d) (e : P.Port d i.val.val) (b : B i.val.val) :
     (P.channels k d).atPort M.control i (P.index k d i e) b = M.atBit i e b := by
   have h : (P.channels k d).tap i (P.index k d i e) b =
       some ⟨⟨i, e.1⟩, P.bitIndex k d ⟨i, e.1⟩ (e.2, b)⟩ := by
@@ -249,7 +249,7 @@ theorem Plan.carries (x : A.obj) (y : D.obj) :
       (∀ i, M.pad i = true → D.code y i = false) ∧
       ∀ i e b, Channels.value x y (M.atBit i e b) = Channels.value x y (M.atBit i (M.peer i e) b)
         := by
-  have he (i : P.Level k d) (e : P.Port d i.1.val) :
+  have he (i : P.Level k d) (e : P.Port d i.val.val) :
       M.control.2.1 i (P.index k d i e) = P.index k d i (M.peer i e) :=
     Equiv.Perm.viaEmbedding_apply _ _ _
   constructor
@@ -336,11 +336,11 @@ abbrev At (i : P.Level k d) := {e // L.level e = i ∧ 0 < L.length e}
 open scoped Classical in
 /-- The indexed operation `⟨(L.place (e.1.val, e.2)).1, (congrArg (fun i : P.Level k d =>
 i.1.val) e.1.2.1).symm.le.trans (L.depth_le _ _)⟩`. -/
-def site (i : P.Level k d) (e : L.At i × Bool) : P.AtDepth i.1.val :=
+def site (i : P.Level k d) (e : L.At i × Bool) : P.AtDepth i.val.val :=
   ⟨(L.place (e.1.val, e.2)).1,
-    (congrArg (fun i : P.Level k d => i.1.val) e.1.2.1).symm.le.trans (L.depth_le _ _)⟩
+    (congrArg (fun i : P.Level k d => i.val.val) e.1.property.1).symm.le.trans (L.depth_le _ _)⟩
 
-variable (i : P.Level k d) (s : P.AtDepth i.1.val)
+variable (i : P.Level k d) (s : P.AtDepth i.val.val)
 
 open scoped Classical in
 /-- The subtype of `e : L.At i × Bool` satisfying `L.site i e = s`. -/
@@ -395,53 +395,53 @@ private theorem strict_round (t : ℕ) (ht : 0 < t) : 2 ^ (Nat.clog 2 t) < 2 * t
       < Nat.clog 2 t)) (by decide)
 
 open scoped Classical in
-private theorem active_lanes : Fintype.card (L.Here i s) * 2 ^ i.1.val < 2 ^ (P.depth s.val + 1)
+private theorem active_lanes : Fintype.card (L.Here i s) * 2 ^ i.val.val < 2 ^ (P.depth s.val + 1)
     := by
   cases isEmpty_or_nonempty (L.Here i s) with
   | inl h => simp
   | inr h =>
     rw [pow_succ']
     calc
-      _ = ∑ _ : L.Here i s, 2 ^ i.1.val := by simp
+      _ = ∑ _ : L.Here i s, 2 ^ i.val.val := by simp
       _ < ∑ a : L.Here i s, 2 * L.length (L.item i s a).1 := by
         refine Finset.sum_lt_sum_of_nonempty Finset.univ_nonempty fun a _ => ?_
-        have he : L.depth (L.item i s a).1 = i.1.val :=
-          congrArg (fun j : P.Level k d => j.1.val) a.val.1.2.1
-        exact he ▸ strict_round _ a.val.1.2.2
+        have he : L.depth (L.item i s a).1 = i.val.val :=
+          congrArg (fun j : P.Level k d => j.val.val) a.val.1.property.1
+        exact he ▸ strict_round _ a.val.1.property.2
       _ ≤ _ := by rw [← Finset.mul_sum]; exact Nat.mul_le_mul_left 2 (L.total_length i s)
 
 open scoped Classical in
-theorem lanes_enough : Fintype.card (L.Here i s) ≤ P.lanes d i.1.val s := by
+theorem lanes_enough : Fintype.card (L.Here i s) ≤ P.lanes d i.val.val s := by
   apply le_min
   · simpa using Fintype.card_le_of_injective _ (L.serial_inj i s)
-  apply Nat.le_of_mul_le_mul_right _ (Nat.two_pow_pos i.1.val)
-  rw [← pow_add, Nat.sub_add_cancel (Nat.le_succ_of_le s.2)]
+  apply Nat.le_of_mul_le_mul_right _ (Nat.two_pow_pos i.val.val)
+  rw [← pow_add, Nat.sub_add_cancel (Nat.le_succ_of_le s.property)]
   exact (L.active_lanes i s).le
 
 open scoped Classical in
 /-- Embeds `L.Here i s` into `Fin (P.lanes d i.1.val s)`. -/
-def lane : L.Here i s ↪ Fin (P.lanes d i.1.val s) :=
+def lane : L.Here i s ↪ Fin (P.lanes d i.val.val s) :=
   letI : LinearOrder (L.Here i s) := LinearOrder.lift' _ (L.serial_inj i s)
   (Fintype.orderIsoFinOfCardEq _ rfl).symm.toEquiv.toEmbedding.trans
     (Fin.castLEEmb (L.lanes_enough i s))
 
 open scoped Classical in
 /-- Embeds `L.At i × Bool` into `P.Port d i.1.val`. -/
-def location : L.At i × Bool ↪ P.Port d i.1.val :=
+def location : L.At i × Bool ↪ P.Port d i.val.val :=
   (Equiv.sigmaFiberEquiv (L.site i)).symm.toEmbedding.trans
     (Function.Embedding.sigmaMap (Function.Embedding.refl _) (L.lane i))
 
 open scoped Classical in
 /-- The exclusive end of any active lane fits in the address word. -/
 theorem lane_end (e : L.At i × Bool) :
-    2 ^ i.1.val * ((L.location i e).2.val + 1) < 2 ^ (P.depth (L.site i e).val + 1) := by
+    2 ^ i.val.val * ((L.location i e).2.val + 1) < 2 ^ (P.depth (L.site i e).val + 1) := by
   let s := L.site i e
   let a : L.Here i s := ⟨e, rfl⟩
   let : LinearOrder (L.Here i s) := LinearOrder.lift' _ (L.serial_inj i s)
   have h : (L.location i e).2.val < Fintype.card (L.Here i s) :=
     ((Fintype.orderIsoFinOfCardEq (L.Here i s) rfl).symm a).isLt
   rw [mul_comm]
-  exact (Nat.mul_le_mul_right (2 ^ i.1.val) (Nat.succ_le_of_lt h)).trans_lt (L.active_lanes i s)
+  exact (Nat.mul_le_mul_right (2 ^ i.val.val) (Nat.succ_le_of_lt h)).trans_lt (L.active_lanes i s)
 
 end Links
 end MatrixMultiplicationAllFields.MatrixExponent.Assembly.Bank
@@ -498,7 +498,7 @@ theorem peer_at (i : P.Level k d) (e : L.At i) (b : Bool) :
   Equiv.Perm.viaEmbedding_apply (L.opposite i) (L.location i) (e, b)
 
 open scoped Classical in
-theorem pointer_at (i : P.Level k d) (e : L.At i × Bool) (j : B i.1.val) :
+theorem pointer_at (i : P.Level k d) (e : L.At i × Bool) (j : B i.val.val) :
     (encode (L.plan.pointer i (L.location i e) j)).val =
       if h : j.val < L.length e.1.val then (L.pointer e.1.val e.2 ⟨j.val, h⟩).val
       else 2 ^ P.depth (L.place (e.1.val, e.2)).1 := by
@@ -515,7 +515,7 @@ theorem pointer_at (i : P.Level k d) (e : L.At i × Bool) (j : B i.1.val) :
   · rfl
 
 open scoped Classical in
-theorem bit_at (i : P.Level k d) (e : L.At i) (b : Bool) (j : B i.1.val) :
+theorem bit_at (i : P.Level k d) (e : L.At i) (b : Bool) (j : B i.val.val) :
     L.plan.atBit i (L.location i (e, b)) j =
       if h : j.val < L.length e.val then some (L.atBit e.val b ⟨j.val, h⟩) else none := by
   unfold Plan.atBit plan
@@ -545,7 +545,7 @@ theorem carries (x : A.obj) (y : D.obj) :
     refine ⟨hm, fun e j => ?_⟩
     let i := L.level e
     let t : L.At i := ⟨e, rfl, lt_of_le_of_lt (Nat.zero_le _) j.isLt⟩
-    let a : B i.1.val := j.castLE (L.fits e)
+    let a : B i.val.val := j.castLE (L.fits e)
     have he := h i (L.location i (t, false)) a
     have hj : a.val < L.length t.val := j.isLt
     rw [L.peer_at, L.bit_at, L.bit_at, dite_eq_left hj, dite_eq_left hj] at he
@@ -642,7 +642,7 @@ def FitsLengths (s : P.Slot) (hd : d ≤ 2 ^ p) (x : B p → B w) : Prop :=
 open scoped Classical in
 theorem lanes_correct (i : P.Level k d) (e : L.At i × Bool) {hd : d ≤ 2 ^ p} {x : B p → B w}
     (h : L.FitsLengths (L.site i e).val hd x) :
-    (PackRank.lanes x ((L.place (e.1.val, e.2)).2.castLE hd)).1.val = i.1.val ∧
+    (PackRank.lanes x ((L.place (e.1.val, e.2)).2.castLE hd)).1.val = i.val.val ∧
       (PackRank.lanes x ((L.place (e.1.val, e.2)).2.castLE hd)).2.val = (L.location i e).2.val := by
   let s := L.site i e
   let S := L.Here i s
@@ -650,13 +650,13 @@ theorem lanes_correct (i : P.Level k d) (e : L.At i × Bool) {hd : d ≤ 2 ^ p} 
   let name (a : S) := (a.val.1.val, a.val.2)
   let serial (a : S) := (L.place (name a)).2
   let idx (a : S) := (serial a).castLE hd
-  have slot (a : S) : (L.place (name a)).1 = s.val := congrArg Subtype.val a.2
+  have slot (a : S) : (L.place (name a)).1 = s.val := congrArg Subtype.val a.property
   have length (a : S) : (x (idx a)).val = L.length a.val.1.val := h.1 _ (slot a)
   have pos (a : S) : 0 < (x (idx a)).val := (length a).symm ▸ a.val.1.property.2
-  have code (a : S) : (PackRank.code (x (idx a))).val = i.1.val := by
+  have code (a : S) : (PackRank.code (x (idx a))).val = i.val.val := by
     change Nat.clog 2 (x (idx a)).val = _
     rw [length]
-    exact congrArg (fun i : P.Level k d => i.1.val) a.val.1.property.1
+    exact congrArg (fun i : P.Level k d => i.val.val) a.val.1.property.1
   refine ⟨code e₀, ?_⟩
   let z := PackRank.bucket ∘ x
   have eq (a b : S) : z (idx a) = z (idx b) :=
@@ -971,16 +971,16 @@ open scoped Classical in
 theorem count_range {n : ℕ} (h : d * Fintype.card P.Slot < 2 ^ n) (i : P.Level k d) :
     1 ≤ P.count k d i ∧ P.count k d i ≤ n := by
   have := i.property
-  have hp : 0 < Fintype.card (P.Port d i.1.val) := Fintype.card_pos
-  have hc := P.port_count d i.1.val
+  have hp : 0 < Fintype.card (P.Port d i.val.val) := Fintype.card_pos
+  have hc := P.port_count d i.val.val
   exact ⟨Nat.clog_pos (by decide) (by omega), Nat.clog_le_of_le_pow (by omega)⟩
 
 open scoped Classical in
 private theorem count_bound (i : P.Level k d) :
-    2 ^ (P.count k d i) ≤ 4 * Fintype.card (P.Port d i.1.val) := by
+    2 ^ (P.count k d i) ≤ 4 * Fintype.card (P.Port d i.val.val) := by
   have := i.property
-  have hp : 0 < Fintype.card (P.Port d i.1.val) := Fintype.card_pos
-  have h := Transcript.pow_clog_le_twice (x := Fintype.card (P.Port d i.1.val) + 1) (by omega)
+  have hp : 0 < Fintype.card (P.Port d i.val.val) := Fintype.card_pos
+  have h := Transcript.pow_clog_le_twice (x := Fintype.card (P.Port d i.val.val) + 1) (by omega)
   unfold count
   omega
 
@@ -1005,7 +1005,7 @@ theorem local_volume :
   apply P.level_sum k d
   intro i
   simp only [localWidth, pow_succ', ← Finset.mul_sum]
-  exact Nat.mul_le_mul_left 2 (P.slot_sum i.1.val)
+  exact Nat.mul_le_mul_left 2 (P.slot_sum i.val.val)
 
 open scoped Classical in
 theorem packet_count :
@@ -1013,14 +1013,14 @@ theorem packet_count :
   apply P.level_sum k d
   intro i
   rw [mul_assoc]
-  exact (P.count_bound k d i).trans (Nat.mul_le_mul_left 4 (P.port_count d i.1.val))
+  exact (P.count_bound k d i).trans (Nat.mul_le_mul_left 4 (P.port_count d i.val.val))
 
 open scoped Classical in
 theorem packet_volume :
-    (∑ i, 2 ^ P.count k d i * 2 ^ i.1.val) ≤ (k + 1) * (8 * P.capacity) := by
+    (∑ i, 2 ^ P.count k d i * 2 ^ i.val.val) ≤ (k + 1) * (8 * P.capacity) := by
   apply P.level_sum k d
   intro i
-  let j := i.1.val
+  let j := i.val.val
   have ha : Fintype.card (P.Port d j) * 2 ^ j ≤ 2 * P.capacity := by
     simp only [Port, Fintype.card_sigma, Fintype.card_fin, Finset.sum_mul]
     calc

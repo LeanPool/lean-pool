@@ -304,13 +304,13 @@ private theorem helper_hfirstOther_253.{u_1, u_2} :
   classical
   intro V E _ _ _ G k e0 phi T C D VT Def d gammaNeDelta phiD e c hcGamma hcDelta
   by_cases he : Sum.inr e ∈ TwoColorComponent G phi
-      (C.gamma (D.gammaIndex d)) d.1 (Sum.inl (D.v0 d))
+      (C.gamma (D.gammaIndex d)) d.val (Sum.inl (D.v0 d))
   · by_cases heGamma : phi e = some (C.gamma (D.gammaIndex d))
-    · have hvalue : phiD e = some d.1 := by
+    · have hvalue : phiD e = some d.val := by
         simp [phiD, TwoColorComponentSwap, he, heGamma]
       rw [hvalue, heGamma]
       simp [hcGamma.symm, hcDelta.symm]
-    · by_cases heDelta : phi e = some d.1
+    · by_cases heDelta : phi e = some d.val
       · have hvalue : phiD e = some (C.gamma (D.gammaIndex d)) := by
           simp [phiD, TwoColorComponentSwap, he, heDelta,
             gammaNeDelta.symm]
@@ -920,14 +920,14 @@ private theorem helper_branch_62.{u_1, u_2} :
   have hf1Boundary : (R d).f1 ∈ BoundaryEdges G Xd' := by
     exact @helper_hf1Boundary_216 (@V) (@E) inferInstance inferInstance inferInstance
         inferInstance (@G) (@k) (@e0) (@phi) (@T) (@C) (@D) (@R) (@d) (@d') (@pairDOutsideD')
-  have alphaNeDelta : alpha ≠ d.1 := by
+  have alphaNeDelta : alpha ≠ d.val := by
     intro h
     exact (hclosedD' hf1Boundary hxXd' (h.symm ▸ (R d).f1_color)) hmiss
-  have alpha0NeDelta : D.alpha0 ≠ d.1 := by
+  have alpha0NeDelta : D.alpha0 ≠ d.val := by
     intro h
     exact (hclosedD' hf1Boundary hy0Xd'
       (h.symm ▸ (R d).f1_color)) D.alpha0_missing_at_y0
-  have gammaNeDelta : C.gamma (D.gammaIndex d) ≠ d.1 := by
+  have gammaNeDelta : C.gamma (D.gammaIndex d) ≠ d.val := by
     exact @helper_gammaNeDelta_230 (@V) (@E) inferInstance inferInstance inferInstance (@G) (@k)
         (@e0) (@phi) (@T) (@C) (@D) (@d)
   have alpha0NeGamma : D.alpha0 ≠ C.gamma (D.gammaIndex d) :=
@@ -935,13 +935,13 @@ private theorem helper_branch_62.{u_1, u_2} :
   have alphaNeGamma : alpha ≠ C.gamma (D.gammaIndex d) :=
     alphaNotBlock (D.gammaIndex d)
   let phiD := TwoColorComponentSwap G phi
-    (C.gamma (D.gammaIndex d)) d.1 (Sum.inl (D.v0 d))
+    (C.gamma (D.gammaIndex d)) d.val (Sum.inl (D.v0 d))
   have hmaximum := ScheideReplacementMaximum G k e0 phi T C D d (R d)
   dsimp only at hmaximum
   change IsProperEdgeColoring G phiD ∧ IsOneEdgeUncolored phiD e0 ∧
     GlobalMaximumTriple G k e0 phiD (R d).replacementTree at hmaximum
   have hfirstOther : ∀ (e : E) (c : Fin k),
-      c ≠ C.gamma (D.gammaIndex d) → c ≠ d.1 →
+      c ≠ C.gamma (D.gammaIndex d) → c ≠ d.val →
       (phiD e = some c ↔ phi e = some c) := by
     exact @helper_hfirstOther_253 (@V) (@E) inferInstance inferInstance inferInstance (@G) (@k)
         (@e0) (@phi) (@T) (@C) (@D) (@d) (@gammaNeDelta)
@@ -973,7 +973,7 @@ private theorem helper_branch_62.{u_1, u_2} :
   have hproper : IsProperEdgeColoring G phi :=
     C.globally_maximum.1.2.2.2.1
   have hbehaviorD := TwoColorComponentSwapMissingBehavior G phi
-    (C.gamma (D.gammaIndex d)) d.1 gammaNeDelta hproper
+    (C.gamma (D.gammaIndex d)) d.val gammaNeDelta hproper
     (Sum.inl (D.v0 d))
   dsimp only at hbehaviorD
   have pairNotMissing : ∀ q ∈ ({(R d).u1, (R d).u2} : Finset V),
@@ -1036,7 +1036,7 @@ theorem ScheideEnlargedClosed {V E : Type*}
       phi T C D R f alpha x hf hx hfalpha hmiss hdef
   · let : IsEmpty {delta // delta ∈
         DefectiveColors G phi (TreeSequenceVertexSet T)} :=
-      ⟨fun d => hdef ⟨d.1, by simp [Def, VT]⟩⟩
+      ⟨fun d => hdef ⟨d.val, by simp [Def, VT]⟩⟩
     have hXeq : X = VT := by
       unfold X ScheideEnlargedVertexSet
       simp [VT]

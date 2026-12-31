@@ -73,7 +73,7 @@ lemma alt_apply' (x : X) (z : E) (a : Alternating U V p) :
 lemma alt_apply (x : X) (z : E) (a : Alternating U V p) (v : Fin p → U) :
     VectorConnection.alt A B p x z a v = B x z (a v) - ∑ i, a (Function.update v i (A x z (v
       i))) := by
-  rw [alt_apply', ContinuousAlternatingMap.sub_apply, Alternating.map_apply,
+  rw [alt_apply', sub_apply, Alternating.map_apply,
       ContinuousAlternatingMap.fderivCompContinuousLinearMap_apply]
   refine congrArg (_ - ·) (Finset.sum_congr rfl fun i _ => congrArg a (funext fun j => ?_))
   by_cases h : j = i
@@ -213,7 +213,7 @@ lemma covariantDerivativeWithin_alternatingTensors_apply (hx : x ∈ s) (hs : Un
   have ev : v₀ x = v x := by funext i; unfold v₀; rw [hP]; rfl
   rw [ea, ev] at h
   simp only [covariantDerivativeWithin, add_apply, ContinuousLinearMap.flip_apply,
-    ContinuousAlternatingMap.add_apply, ContinuousAlternatingMap.map_update_add,
+    add_apply, ContinuousAlternatingMap.map_update_add,
     Finset.sum_add_distrib, e, h]
   rw [VectorConnection.alt_apply A B x z (a x) (v x)]
   dsimp [a₀, v₀]
@@ -258,7 +258,7 @@ lemma covariantDerivativeWithin_alternatingTensors_contract (hx : x ∈ s) (hs :
     cases i using Fin.cases
     · exact hv
     · exact hw _
-  simp only [ContinuousAlternatingMap.add_apply, Alternating.contract_apply]
+  simp only [add_apply, Alternating.contract_apply]
   rw [covariantDerivativeWithin_alternatingTensors_apply hx hs hP hQ ha hw' A B, Fin.sum_univ_succ]
   simp only [Fin.cons_zero, Fin.cons_succ, Fin.update_cons_zero, Fin.cons_update]
   rw [← add_assoc, add_comm _ ((a x) (Fin.cons (P.covariantDerivativeWithin A v s x z) _))]

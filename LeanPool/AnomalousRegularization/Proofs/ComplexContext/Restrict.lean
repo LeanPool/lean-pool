@@ -354,7 +354,7 @@ theorem CellInv.mul (hΛ : 1 ≤ D.Λ) (hb : 0 < b) {fa fb : GenSort.Sem .cell} 
   meas h dd n x hx := by
     refine measurable_tsum_int (fun k => (ha.meas k dd n x hx).mul (hc.meas (h - k) dd n x hx))
       fun t => ?_
-    exact (hasSum_conv (ha.summable hx t.2) (hc.summable hx t.2)).2 h
+    exact (hasSum_conv (ha.summable hx t.property) (hc.summable hx t.property)).2 h
   indep h dd n t x z := by
     unfold conv
     simp only [ha.indep _ dd n t x z, hc.indep _ dd n t x z]
@@ -868,10 +868,10 @@ theorem LocBdd.exists_bound {n : ℕ} {F : ℝ → ChainParamsC n → ℂ} {T : 
     (hKS : K ⊆ S) : ∃ M : ℝ, ∀ t ∈ T, ∀ y ∈ K, ‖F t y‖ ≤ M := by
   choose U hU M hM using fun x (hx : x ∈ K) => hF x (hKS hx)
   obtain ⟨s, hs⟩ := hK.elim_nhds_subcover' U hU
-  refine ⟨∑ x ∈ s, |M x.1 x.2|, fun t ht y hy => ?_⟩
+  refine ⟨∑ x ∈ s, |M x.val x.property|, fun t ht y hy => ?_⟩
   obtain ⟨x, hxs, hyx⟩ := mem_iUnion₂.mp (hs hy)
-  refine (hM x.1 x.2 t ht y hyx).trans ((le_abs_self _).trans ?_)
-  exact Finset.single_le_sum (f := fun x : K => |M x.1 x.2|) (fun _ _ => abs_nonneg _) hxs
+  refine (hM x.val x.property t ht y hyx).trans ((le_abs_self _).trans ?_)
+  exact Finset.single_le_sum (f := fun x : K => |M x.val x.property|) (fun _ _ => abs_nonneg _) hxs
 
 /-- **Measurability of a parametric interval integral** of a function continuous in the
 integration variable and measurable in the parameter (Carathéodory). -/
@@ -1039,7 +1039,7 @@ theorem CtxInv.restrict (hΛ : 1 ≤ D.Λ) (hb : 0 < b) {fa : GenSort.Sem .ctx} 
     refine measurable_intervalIntegral_caratheodory (fun t => ?_) (fun s => ?_) 0 1
     · refine ContinuousOn.comp_continuous ?_ ((continuous_realLine _).comp
         (continuous_const.prodMk Complex.continuous_ofReal)) hmem |>.mul (by fun_prop)
-      exact (hF.hol dd n t t.2).continuousOn
+      exact (hF.hol dd n t t.property).continuousOn
     · exact (hF.meas dd n _ (hmem s)).mul_const _
   indep h dd n t x z := rfl
   agree ch t ht hch η := by

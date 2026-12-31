@@ -172,11 +172,13 @@ protected theorem star : IsShort (!{{0} | {0}} : G) := by
 
 @[simp]
 protected theorem one : IsShort (1 : G) := by
-  rw [one_def, Form.short_def]
-  simp_all only [
-    moves_ofSets, Player.cases, Player.forall, Set.finite_singleton, Set.mem_singleton_iff,
-    Short.zero, implies_true, and_self, Set.finite_empty, Set.mem_empty_iff_false,
-    IsEmpty.forall_iff]
+  change IsShort (!{{0} | ∅} : G)
+  apply Short.ofSets
+  · exact Set.finite_singleton 0
+  · simp_all only [Set.mem_singleton_iff, Short.zero, implies_true]
+  · exact Set.finite_empty
+  · intro g hg
+    exact hg.elim
 
 protected theorem sub {x y : GameForm} (hx : IsShort x) (hy : IsShort y) : IsShort (x - y) :=
   Short.add hx (Short.neg hy)

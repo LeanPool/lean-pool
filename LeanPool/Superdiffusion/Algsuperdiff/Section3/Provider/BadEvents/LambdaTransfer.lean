@@ -104,7 +104,7 @@ private theorem neZero_of_model_lambdaTransfer (M : ABKModel d) : NeZero d :=
 /-- The exponent carrier `q = 2` of `e.good.local.events` is CoarseGraining's
 finite exponent `2`. -/
 theorem exponentTwo_val :
-    (exponentTwo : Algsuperdiff.Section3.CoarseEllipticityExponent).1 =
+    (exponentTwo : Algsuperdiff.Section3.CoarseEllipticityExponent).val =
       (.finite 2 : Ch02.MultiscaleExponent) :=
   rfl
 
@@ -115,13 +115,13 @@ theorem cubeLowerEllipticityInvLiteral_inv_eq_lambdaSq (M : ABKModel d)
     (q : Algsuperdiff.Section3.CoarseEllipticityExponent)
     (omega : CutoffSample d) :
     (cubeLowerEllipticityInvLiteral M Q cutoffScale s q omega)⁻¹ =
-      Ch02.lambdaSq Q s q.1
+      Ch02.lambdaSq Q s q.val
         (coefficientCutoffTriadicCoeffFamily M cutoffScale omega) := by
   let : NeZero d := neZero_of_model_lambdaTransfer M
   rw [cubeLowerEllipticityInvLiteral_inv_eq, Ch04.lambdaSqCoeffField]
   simp only [dite_eq_left
     (coefficientCutoff_aeLocallyUniformlyEllipticField M cutoffScale omega)]
-  exact Ch02.lambdaSq_eq_ofAEEq (fun _ => Filter.EventuallyEq.rfl) Q s q.1
+  exact Ch02.lambdaSq_eq_ofAEEq (fun _ => Filter.EventuallyEq.rfl) Q s q.val
 
 /-! ## The lambda-transfer -/
 
@@ -249,7 +249,7 @@ theorem perturbCoeffOn_unitRescaledCutoffCoeff_toCoeffField_ae_eq
   filter_upwards [unitRescaledCutoffCoeff_toCoeffField_ae_eq M Q n omega]
     with y hy
   change (unitRescaledCutoffCoeff M Q n omega).toCoeffField y +
-      (1 : ℝ) • (incrementUnitCube₂ Q n L omega).toLInfSkewMatrixFieldOn.1.1 y =
+      (1 : ℝ) • (incrementUnitCube₂ Q n L omega).toLInfSkewMatrixFieldOn.val.val y =
     coefficientCutoff M.nu L omega (((3 : ℝ) ^ Q.scale) • y + triadicCubeShift Q)
   rw [hy, incrementUnitCube₂_value Q hnL omega y, cubeBasePoint_eq_triadicCubeShift,
     one_smul, coefficientCutoff_apply, coefficientCutoff_apply]

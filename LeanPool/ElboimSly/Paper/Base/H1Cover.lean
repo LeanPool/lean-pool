@@ -108,7 +108,7 @@ theorem h1_not_heavy {n : ℕ} (hn : 2 ≤ n) {T : ℝ≥0} {R : ℝ} {M m0 : �
       set i : ℕ := ⌊(s : ℝ)⌋₊ with hi
       have hi_le : (i : ℝ≥0) ≤ s := by
         rw [← NNReal.coe_le_coe]
-        have := Nat.floor_le s.2
+        have := Nat.floor_le s.val_nonneg
         simpa [hi] using this
       have hi_lt : (s : ℝ) < i + 1 := Nat.lt_floor_add_one _
       have hsub1 : s - (i : ℝ≥0) ≤ 1 := by

@@ -345,22 +345,22 @@ structure Run {B : Base} (A : Parameters B) (K : Constants) where
   /-- The preparation time at which a stage passes a trace to its successor. -/
   tp : ℕ → ℝ
   /-- The regularizing map applied before taking the retained trace at each level. -/
-  Preg : (j : ℕ) → (∀ v : CompIn (stage j).comps, TorusHk 0 (ScalarH v.1.root)) →ₗ[ℝ]
-    (∀ v : CompIn (stage j).comps, TorusHk A.Nout (ScalarH v.1.root))
+  Preg : (j : ℕ) → (∀ v : CompIn (stage j).comps, TorusHk 0 (ScalarH v.val.root)) →ₗ[ℝ]
+    (∀ v : CompIn (stage j).comps, TorusHk A.Nout (ScalarH v.val.root))
   frame : CascadeFrame law (A.provenance D) (A.menu Mnat) seedK freshK A.φ₀ A.hφ₀ Mnat A.kI
     A.CI A.τe (succEta0 B.α B.q B.s) A.Kres
     (wordsUpTo (succAlphabetOf A.r₀ A.D₀ A.H A.J A.N A.p A.npad) (A.J + 1)).card A.p
     A.Nout A.Naux A.Q A.CQ A.Cp seed n m₀ tS A.t₀ tf stage ext hist st tp Preg
   /-- The initial datum on the highest stage. -/
-  f : ∀ v : CompIn (stage n).comps, TorusHk 0 (ScalarH v.1.root)
+  f : ∀ v : CompIn (stage n).comps, TorusHk 0 (ScalarH v.val.root)
   /-- The order-zero coupled solution on each stage. -/
-  U : (j : ℕ) → ∀ v : CompIn (stage j).comps, ℝ → TorusHk 0 (ScalarH v.1.root)
+  U : (j : ℕ) → ∀ v : CompIn (stage j).comps, ℝ → TorusHk 0 (ScalarH v.val.root)
   /-- The corresponding order-one Sobolev representatives. -/
-  Uw : (j : ℕ) → ∀ v : CompIn (stage j).comps, ℝ → TorusHk 1 (ScalarH v.1.root)
+  Uw : (j : ℕ) → ∀ v : CompIn (stage j).comps, ℝ → TorusHk 1 (ScalarH v.val.root)
   /-- The associated higher-order kernel fields for the ordered component pairs. -/
-  Uk : (j : ℕ) → ∀ v u (_ : (stage j).fam.Γ v u), ℝ → TorusHk (0 + A.cap - 1) (ScalarH u.1.root)
+  Uk : (j : ℕ) → ∀ v u (_ : (stage j).fam.Γ v u), ℝ → TorusHk (0 + A.cap - 1) (ScalarH u.val.root)
   /-- The initial field for each stage, obtained by retention after the first level. -/
-  Y0 : (j : ℕ) → ∀ v : CompIn (stage j).comps, TorusHk 0 (ScalarH v.1.root)
+  Y0 : (j : ℕ) → ∀ v : CompIn (stage j).comps, TorusHk 0 (ScalarH v.val.root)
   datum : Y0 n = f
   solution : ∀ j, m₀ ≤ j → j ≤ n →
     (stage j).IsRegSolution (A.provenance D) seedK freshK A.φ₀ A.hφ₀
@@ -797,8 +797,8 @@ def ContractionPlanOK {B : Base} (plan : Plan B) : Prop :=
 private def runKernelOperator {B : Base} (plan : Plan B) (hplan : ContractionPlanOK plan)
     (A : Parameters B) (r : Run A (plan.constants A)) (j : ℕ)
     (hj : r.m₀ ≤ j) (hjn : j ≤ r.n) (hwindow : r.st j ≤ r.tf) :
-    KernelEnergy.TorusKernelOperator (h := fun v : CompIn (r.stage j).comps => ScalarH v.1.root)
-      (Γ := (r.stage j).fam.Γ) (G := fun _ u _ => ScalarH u.1.root)
+    KernelEnergy.TorusKernelOperator (h := fun v : CompIn (r.stage j).comps => ScalarH v.val.root)
+      (Γ := (r.stage j).fam.Γ) (G := fun _ u _ => ScalarH u.val.root)
       (r.st j) r.tf (rhoStar r.D A.kI.c₀ (r.stage j).level)
       (r.D.kap (r.stage j).level) 0 A.cap := by
   have hf := r.frame.2.2.2.2.1 j hj hjn
@@ -890,7 +890,7 @@ theorem amplitude_base_bound {B : Base} (plan : Plan B) (hplan : ContractionPlan
   intro A _ r t ht
   have hmark : (r.stage r.n).marker r.law = fun _ => 1 := by
     funext v
-    have hb : v.1.births = [] := by
+    have hb : v.val.births = [] := by
       have hs := r.generated.2.1
       rw [← r.frame.1] at hs
       exact hs v
@@ -921,8 +921,8 @@ theorem amplitude_weighted_covariance_difference {S : Finset Comp} {ρ M : ℝ} 
     (hρ : 0 < ρ) (Hc : Matrix (Fin 2) (Fin 2) ℝ) (hR : 2 * p ≤ R)
     (hM : fbCovConst ρ Hc R ≤ M) (hM1 : M ≤ 1)
     (π w : CompIn S → ℝ) (hπ : ∀ v, 0 < π v / w v ^ 2)
-    (Z : ∀ v : CompIn S, TorusHk R (hr v.1.root))
-    (W : ∀ v : CompIn S, TorusHk 0 (hr v.1.root))
+    (Z : ∀ v : CompIn S, TorusHk R (hr v.val.root))
+    (W : ∀ v : CompIn S, TorusHk 0 (hr v.val.root))
     (hW : ∀ v, IsCovImage (covPolyQ Hc p) (Z v) (W v)) :
     weightedNorm ρ π w (fun v => W v - truncateTorusHk (Nat.zero_le R) (Z v)) ≤
       p * M * weightedNorm ρ π w Z := by
@@ -954,15 +954,15 @@ private theorem weighted_covariance_near_identity {S : Finset Comp} {ρ M : ℝ}
     (hρ : 0 < ρ) (Hc : Matrix (Fin 2) (Fin 2) ℝ) (hR : 2 * p ≤ R)
     (hM : fbCovConst ρ Hc R ≤ M) (hM1 : M ≤ 1)
     (π w : CompIn S → ℝ) (hπ : ∀ v, 0 < π v / w v ^ 2)
-    (Z : ∀ v : CompIn S, TorusHk R (hr v.1.root))
-    (W : ∀ v : CompIn S, TorusHk 0 (hr v.1.root))
+    (Z : ∀ v : CompIn S, TorusHk R (hr v.val.root))
+    (W : ∀ v : CompIn S, TorusHk 0 (hr v.val.root))
     (hW : ∀ v, IsCovImage (covPolyQ Hc p) (Z v) (W v)) :
     weightedNorm ρ π w W ≤ weightedNorm ρ π w
       (fun v => truncateTorusHk (Nat.zero_le R) (Z v)) + p * M * weightedNorm ρ π w Z := by
   let Z0 := fun v => truncateTorusHk (Nat.zero_le R) (Z v)
   have hb := amplitude_weighted_covariance_difference (hr := hr) hρ Hc hR hM hM1 π w hπ Z W hW
   have ht := CycleComparison.Reconstruction.sqrt_massNormSq_add_le
-    (E := fun v : CompIn S => hr v.1.root) (fun _ : CompIn S => 0)
+    (E := fun v : CompIn S => hr v.val.root) (fun _ : CompIn S => 0)
     ρ (fun v => π v / w v ^ 2) hπ (fun v => W v - Z0 v) Z0
   simp only [sub_add_cancel] at ht
   change weightedNorm ρ π w W ≤ weightedNorm ρ π w (fun v => W v - Z0 v) +
@@ -976,17 +976,17 @@ theorem amplitude_retained_trace_near_identity {D : OCData} {Dm j₀ : ℕ} {b �
     (law : BirthLaw) (G Gr : GenStage D hr Dm b j₀) (hST : G.comps ⊆ Gr.comps)
     (p R m : ℕ) (tp : ℝ) (hρ : 0 < ρ) (hR : 2 * p ≤ R)
     (hM : fbCovConst ρ (covPrimitive D m tp) R ≤ M) (hM1 : M ≤ 1)
-    (w : Comp → ℝ) (hπ : ∀ v : CompIn G.comps, 0 < G.mass law v / w v.1 ^ 2)
-    (Z : ∀ v : CompIn G.comps, TorusHk R (hr v.1.root))
-    (Y0 : ∀ v : CompIn Gr.comps, TorusHk 0 (hr v.1.root))
+    (w : Comp → ℝ) (hπ : ∀ v : CompIn G.comps, 0 < G.mass law v / w v.val ^ 2)
+    (Z : ∀ v : CompIn G.comps, TorusHk R (hr v.val.root))
+    (Y0 : ∀ v : CompIn Gr.comps, TorusHk 0 (hr v.val.root))
     (htrace : IsRetainedTrace G Gr m p tp Z Y0) :
-    weightedNorm 1 (Gr.mass law) (fun v => w v.1) Y0 ≤
-      weightedNorm 1 (G.mass law) (fun v => w v.1)
+    weightedNorm 1 (Gr.mass law) (fun v => w v.val) Y0 ≤
+      weightedNorm 1 (G.mass law) (fun v => w v.val)
         (fun v => truncateTorusHk (Nat.zero_le R) (Z v)) +
-      p * M * weightedNorm ρ (G.mass law) (fun v => w v.1) Z := by
-  let W := fun v : CompIn G.comps => Y0 ⟨v.1, hST v.2⟩
+      p * M * weightedNorm ρ (G.mass law) (fun v => w v.val) Z := by
+  let W := fun v : CompIn G.comps => Y0 ⟨v.val, hST v.property⟩
   have hb := weighted_covariance_near_identity (hr := hr) hρ (covPrimitive D m tp) hR hM hM1
-    (G.mass law) (fun v => w v.1) hπ Z W (fun v => htrace.1 ⟨v.1, hST v.2⟩ v.2)
+    (G.mass law) (fun v => w v.val) hπ Z W (fun v => htrace.1 ⟨v.val, hST v.property⟩ v.property)
   rw [Construction.Preservation.Buffer.weightedNorm_order_zero_radius (hr := hr) ρ 1 _ _ W,
     Construction.Preservation.Buffer.weightedNorm_order_zero_radius (hr := hr) ρ 1 _ _
       (fun v => truncateTorusHk (Nat.zero_le R) (Z v))] at hb
@@ -1049,7 +1049,8 @@ theorem amplitude_one_step_bound {B : Base} (ctrl : CovarianceControl B) (plan :
   have hΛD : 128 ≤ r.D.Λ := r.lambda_eq.symm ▸ A.large
   have hπ (v : CompIn (r.stage j).comps) :
       0 < (r.stage j).mass r.law v / (r.stage j).marker r.law v ^ 2 :=
-    div_pos (birth_compMass_pos hq hΛD r.law v.1) (pow_pos (birth_compMarker_pos hq hΛD r.law v.1)
+    div_pos (birth_compMass_pos hq hΛD r.law v.val) (pow_pos
+      (birth_compMarker_pos hq hΛD r.law v.val)
       2)
   have hR : 2 * A.p ≤ A.Nout := by have h := A.schedule.2.2.2.2.1; omega
   let f := fun v => r.U j v (cascadeRestart r.D r.hist r.st j)

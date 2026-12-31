@@ -146,7 +146,7 @@ noncomputable def scottFormula {n : ℕ} (a : Fin n → M) (α : Ordinal) : L.Fo
           -- Use equivalence Set.Iio β ≃ β.ToType
           exact Countable.of_equiv _β.ToType (Ordinal.ToType.mk).symm.toEquiv
         haveI : Encodable {γ // γ < _β} := Encodable.ofCountable _
-        einf (fun (x : {γ // γ < _β}) => ih x.1 x.2 k a')
+        einf (fun (x : {γ // γ < _β}) => ih x.val x.property k a')
       else
         -- For β ≥ ω₁, return ⊤ (true). This case is never invoked for Scott analysis.
         ⊤)

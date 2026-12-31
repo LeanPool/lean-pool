@@ -75,7 +75,7 @@ lemma exists_sqrt {S : Set V} (hS : IsOpen S) (hc : Convex ℝ S) {g : V → ℂ
   · exact continuousOn_const.mul ((h1.sub continuousOn_const).div_const 2).cexp
   · have e1 : exp (L x) = g x := h2 hx
     have e2 : exp (L a) = g a := h2 ha
-    rw [mul_pow, ← exp_nat_mul, hb,
+    rw [mul_pow, ← exp_natCast_mul, hb,
       show ((2 : ℕ) : ℂ) * ((L x - L a) / 2) = L x - L a by push_cast; ring, exp_sub, e1,
       e2, mul_div_cancel₀ _ (h0 a ha)]
 
@@ -864,37 +864,37 @@ lemma lab_eq {M : ℕ} (hM : M + (N + 2) * O.n ≤ 4 * N * O.n)
   have hzw : ∀ (j : Fin M) (i : ℤ), O.z (j + 1) μ ≠ O.w i μ := fun j i =>
     by
     rcases h0 with h0 | h0
-    · exact absurd j.2 (by omega)
-    · exact B.z_ne_w hμ h0 (by have := j.2; nlinarith) i
+    · exact absurd j.isLt (by omega)
+    · exact B.z_ne_w hμ h0 (by have := j.isLt; nlinarith) i
   have hzv : ∀ (j : Fin M) (i : ℤ), O.z (j + 1) μ ≠ O.v i μ := fun j i =>
     by
     rcases h0 with h0 | h0
-    · exact absurd j.2 (by omega)
-    · exact B.z_ne_v hμ h0 (by have := j.2; nlinarith) i
+    · exact absurd j.isLt (by omega)
+    · exact B.z_ne_v hμ h0 (by have := j.isLt; nlinarith) i
   have hzy :
     ∀ (j : Fin M) σ (d : Icc (0 : ℝ) ((N + 2) * O.n : ℕ)), O.z (j + 1) μ ≠ O.y σ d μ :=
-    fun j σ d h => B.y_ne_z d.2 hμ (j := j + 1) (by have := j.2; omega) h.symm
+    fun j σ d h => B.y_ne_z d.property hμ (j := j + 1) (by have := j.isLt; omega) h.symm
   cases a with
   | w i =>
     cases b with
     | w j => exact B.w_inj i j μ hμ h
     | v j => exact absurd h (B.wv i j μ hμ)
-    | y σ d => exact absurd h.symm (B.y_ne_w d.2 hμ i)
+    | y σ d => exact absurd h.symm (B.y_ne_w d.property hμ i)
     | z j => exact absurd h.symm (hzw j i)
   | v i =>
     cases b with
     | w j => exact absurd h.symm (B.wv j i μ hμ)
     | v j => exact B.v_inj i j μ hμ h
-    | y σ d => exact absurd h.symm (B.y_ne_v d.2 hμ i)
+    | y σ d => exact absurd h.symm (B.y_ne_v d.property hμ i)
     | z j => exact absurd h.symm (hzv j i)
   | y σ d =>
     cases b with
-    | w j => exact absurd h (B.y_ne_w d.2 hμ j)
-    | v j => exact absurd h (B.y_ne_v d.2 hμ j)
+    | w j => exact absurd h (B.y_ne_w d.property hμ j)
+    | v j => exact absurd h (B.y_ne_v d.property hμ j)
     | y σ' d' =>
       have hG := congrArg (Gr (O.ψ μ)) h
       simp only [Lab.val] at hG
-      rw [B.y_Gr σ d d.2 μ hμ, B.y_Gr σ' d' d'.2 μ hμ] at hG
+      rw [B.y_Gr σ d d.property μ hμ, B.y_Gr σ' d' d'.property μ hμ] at hG
       have hdd : (d : ℝ) = d' :=
         by
         have := congrArg (Real.logb 2) hG
@@ -913,13 +913,13 @@ lemma lab_eq {M : ℕ} (hM : M + (N + 2) * O.n ≤ 4 * N * O.n)
     | y σ d => exact absurd h (hzy i σ d)
     | z j =>
       rcases h0 with h0 | h0
-      · exact absurd i.2 (by omega)
+      · exact absurd i.isLt (by omega)
       have :=
         B.orbit_inj μ hμ h0
-          (show (i : ℕ) + 1 ∈ Iic (4 * N * O.n) by simp only [mem_Iic]; have := i.2; nlinarith)
+          (show (i : ℕ) + 1 ∈ Iic (4 * N * O.n) by simp only [mem_Iic]; have := i.isLt; nlinarith)
           (show (j : ℕ) + 1 ∈ Iic (4 * N * O.n) by
             simp only [mem_Iic]
-            have := j.2
+            have := j.isLt
             nlinarith)
           h
       have hij : i = j := Fin.ext (by omega)
@@ -944,7 +944,7 @@ theorem exists_motion (hS : Slodkowski) {φ : ℂ → ℂ} (hφ : Differentiable
     cases a with
     | w i => exact B.w_diff i
     | v i => exact B.v_diff i
-    | y σ d => exact B.y_diff σ d d.2
+    | y σ d => exact B.y_diff σ d d.property
     | z j => exact B.z_diff _
   obtain ⟨H, hH⟩ :=
     labelled_motion hS (fun a s => Lab.val O a (φ s)) (fun a => (hd a).comp hφ hφm)
@@ -1816,7 +1816,7 @@ lemma rad_eq (O : Obj) {M : ℕ} (hM : 1 ≤ M) (μ : ℂ) :
   have : Nonempty (Fin M) := ⟨⟨0, hM⟩⟩
   obtain ⟨i, hi⟩ :=
     exists_eq_ciInf_of_finite (f := fun i : Fin M => ‖O.z (i + 1) μ - O.α μ‖)
-  exact ⟨i + 1, by omega, by have := i.2; omega, hi.symm⟩
+  exact ⟨i + 1, by omega, by have := i.isLt; omega, hi.symm⟩
 
 lemma rad_pos (O : Obj) {M : ℕ} (hM : 1 ≤ M) {μ : ℂ}
     (h : ∀ i, 1 ≤ i → i ≤ M → O.z i μ ≠ O.α μ) : 0 < rad O M μ :=
@@ -2599,7 +2599,7 @@ lemma small_end {O : Obj} {Dm : Set ℂ} {N : ℕ} (B : Basic O Dm N) (hN : 1 �
         hjN hsh s hs
   refine ⟨_, _, fun j hj => ?_, hcap⟩
   rw [mem_ball_iff_norm] at hj
-  have h1 := rad_le O M (lastStep ζ εₛ s) (i := j + 1) (by omega) (by have := j.2; omega)
+  have h1 := rad_le O M (lastStep ζ εₛ s) (i := j + 1) (by omega) (by have := j.isLt; omega)
   have h2 := (hround s hs).pos
   nlinarith
 

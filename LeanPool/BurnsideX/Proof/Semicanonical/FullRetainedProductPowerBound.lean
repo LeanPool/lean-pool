@@ -40,8 +40,9 @@ variable {m n r Ns : ℕ} {C : FreeGroup (Fin m)}
       signedOcc signedRoots signedLeft signedRight sideCores sideCoreRoots
       cost interacts allowedLeft allowedRight minimum corners choice)
 
-include hRun in
-theorem rank_full_retained_middle_product_power_impossible
+section
+
+variable
     (hm : 2 ≤ m) (hn : Odd n) (hbound : 491 ≤ n) (hr : 1 ≤ r)
     {triangles : ℕ → FreeGroup (Fin m) → FreeGroup (Fin m) →
       FreeGroup (Fin m) × FreeGroup (Fin m) × FreeGroup (Fin m) ×
@@ -96,7 +97,469 @@ theorem rank_full_retained_middle_product_power_impossible
       A B p₀ q₀ X C L Q R U V)
     (markerRoot : FreeGroup (Fin m)) (hMarkerRoot : markerRoot ^ n ∈ relators n (r + 1))
     (hCyclicMarker : ∃ cut : ℕ, (List.replicate 15 markerRoot.toWord).flatten <:+: a.toWord.rotate
-        cut) : False := by
+        cut)
+
+namespace rank_full_retained_middle_product_power_impossible
+
+private abbrev PreparedCutCaseConstraints : Prop :=
+    let retainedOutputHead : List (Fin m × Bool) := (signedOcc mask i).1 ++ (signedOcc mask
+      i).2.1 ++ capLeft
+    let fullNewLeft : List (Fin m × Bool) := retainedOutputHead ++ leftTail
+    ∀ (phaseRoot : FreeGroup (Fin m)),
+    ∀ (phaseBlock : List (Fin m × Bool)),
+    ∀ (phasePre : List (Fin m × Bool)),
+    ∀ (phaseCount : ℕ),
+    ∀ (ownerLeft : Fin Ns),
+    ∀ (ownerRight : Fin Ns),
+    let marker : List (Fin m × Bool) := (List.replicate 15 phaseRoot.toWord).flatten
+    let low : ℕ := (signedOcc mask ownerLeft).1.length + (signedOcc mask ownerLeft).2.1.length
+    let high : ℕ := (signedOcc mask ownerRight).1.length
+    let cutLeft : ℕ := fullNewLeft.length
+    let cutRight : ℕ := cutLeft + Q.toWord.length
+    let count : ℕ → ℕ → ℕ := fun lo hi =>
+      {k ∈ Finset.range phaseCount |
+          lo ≤ phasePre.length + k * phaseBlock.length ∧ phasePre.length + k *
+      phaseBlock.length + marker.length ≤ hi}.card
+    let leftCount : ℕ := count low cutLeft
+    let middleCount : ℕ := count cutLeft cutRight
+    let rightCount : ℕ := count cutRight high
+    ∀ (_ : leftCount ≤ 4),
+    ∀ (_ : rightCount ≤ 4),
+    ∀ (_ : ∀ (d : FreeGroup (Fin m)),
+      IsPowerFreeModulo n r 15 d →
+        ∀ (b : FreeGroup (Fin m)), b ^ n ∈ relators n (r + 1) → ¬(List.replicate 15
+      b.toWord).flatten <:+: d.toWord),
+    ∀ (_ : ∀ (b : FreeGroup (Fin m)), b ^ n ∈ relators n (r + 1) → ¬(List.replicate 15
+      b.toWord).flatten <:+: []),
+    ∀ (_ : ∀ (b : FreeGroup (Fin m)),
+      b ^ n ∈ relators n (r + 1) → ∀ (J : ℕ), Q.toWord <:+: (List.replicate J
+      b.toWord).flatten → middleCount ≤ 1),
+    ∀ (_ : ∀ (D₀ E₀ : FreeGroup (Fin m)),
+      Q.toWord = D₀.toWord ++ E₀.toWord → IsPowerFreeModulo n r 15 D₀ → IsPowerFreeModulo n r
+      15 E₀ → middleCount ≤ 1),
+    ∀ (_ : middleCount ≤ 1 → 3 ≤ leftCount),
+    ∀ (_ : middleCount ≤ 1 → 3 ≤ rightCount),
+    ∀ (_ : ∀ (z₀ : List (Fin m × Bool)),
+      z₀ <:+: Q.toWord →
+        ∀ (b₀ : FreeGroup (Fin m)),
+          b₀ ^ n ∈ relators n (r + 1) →
+            ∀ (J₀ : ℕ), z₀ <:+: (List.replicate J₀ b₀.toWord).flatten → 31 * b₀.toWord.length
+      ≤ z₀.length → False),
+    ∀ (_ : 3 ≤ leftCount →
+      ∀ (inputCap inputBody inputRight : List (Fin m × Bool)) (inputRoot : FreeGroup (Fin m))
+      (inputCopies : ℕ),
+        (∀ (b : FreeGroup (Fin m)), b ^ n ∈ relators n (r + 1) → ¬(List.replicate 15
+      b.toWord).flatten <:+: inputCap) →
+          IsMaximalRankOccurrence n (r + 1) A (L.toWord ++ inputCap) inputBody inputRight →
+            inputRoot ^ n ∈ relators n (r + 1) →
+              inputBody <+: (List.replicate inputCopies inputRoot.toWord).flatten →
+                78 * inputRoot.toWord.length ≤ inputBody.length → False),
+    ∀ (_ : 3 ≤ rightCount →
+      ∀ (inputHead inputBody originalRight : List (Fin m × Bool)) (inputRoot : FreeGroup (Fin
+      m)) (inputCopies : ℕ),
+        IsMaximalRankOccurrence n (r + 1) B inputHead inputBody originalRight →
+          inputRoot ^ n ∈ relators n (r + 1) →
+            inputBody <+: (List.replicate inputCopies inputRoot.toWord).flatten →
+              78 * inputRoot.toWord.length ≤ inputBody.length →
+                ∀ (inputCap : FreeGroup (Fin m)),
+                  originalRight = inputCap.toWord ++ R.toWord →
+                    (∀ (b : FreeGroup (Fin m)),
+                        b ^ n ∈ relators n (r + 1) → ¬(List.replicate 15 b.toWord).flatten
+      <:+: inputCap.toWord) →
+                      False),
+    ∀ (_ : ¬∀ (b : FreeGroup (Fin m)), b ^ n ∈ relators n (r + 1) → ¬(List.replicate 15
+      b.toWord).flatten <:+: Q.toWord),
+    ∀ (_ : ∃ b, b ^ n ∈ relators n (r + 1) ∧ (List.replicate 15 b.toWord).flatten <:+:
+      Q.toWord),
+    ∀ (_ : ¬(leftCount ≤ 2 ∧ rightCount ≤ 2)),
+    False
+
+include hm hn hbound hr hprev A B L Q R hA hB mask i capLeft leftTail
+    p₀ q₀ X U V hPrepared in
+private theorem contradiction_of_prepared_cases :
+    PreparedCutCaseConstraints (m := m) (n := n) (r := r) (Ns := Ns) (signedOcc := signedOcc) A B
+      L Q R mask i capLeft leftTail := by
+  unfold PreparedCutCaseConstraints
+  classical
+  intro retainedOutputHead fullNewLeft phaseRoot phaseBlock phasePre phaseCount ownerLeft
+    ownerRight marker low high cutLeft cutRight count leftCount middleCount rightCount
+    hLeftFour hRightFour hCapCurrentFree hEmptyCapFree hMiddleOneOfFraction
+    hMiddleOneOfTwoCaps hLeftManyOfMiddleOne hRightManyOfMiddleOne hUseLongCenter
+    hUseLeftTrace hUseRightTrace hQFree hQNonfree hNotBothFew
+  rcases hPrepared.initial_or_last_center_or_input_crossers_with_geometry
+      hm hn hbound (by omega) hprev hA hB with hInitial |
+      ⟨previous, previousLeft, previousMiddle, previousRight,
+        sourceLeft, sourceBody, sourceRight, inputLeftPart, inputRightPart,
+        inputLeftTail, inputRightHead, inputRoot, sourceCopies,
+        hStep, hSourceMax, hInputRoot, hSourcePeriod, hTarget,
+        hPreviousLeft, hPreviousRight, hSourceSplit, hInputLeftNonempty, hInputRightNonempty,
+        hAWord, hBWord, hGeometry, hLongOrNear⟩
+  · obtain ⟨hC, hL, hR⟩ := hInitial
+    obtain ⟨e1, e2, e3, hReal⟩ := hPrepared.old_triangle
+    obtain ⟨hTriangle, hTriangleLeft, hTriangleRight, hTriangleReduced, hTriangleOutput⟩ :=
+      (triangleRealizes_iff n r A B p₀ q₀ X e1 e2 e3).mp hReal
+    have hInputOutput := (congrArg FreeGroup.toWord hC).trans hTriangleOutput
+    have hQInitial : Q.toWord = e3.toWord := by
+      apply List.append_cancel_left (as := L.toWord)
+      apply List.append_cancel_right (bs := R.toWord)
+      simpa only [hL, hR, List.append_assoc] using hPrepared.word.symm.trans hInputOutput
+    obtain ⟨marker, hMarker, hMarkerInQ⟩ := hQNonfree
+    exact hCapCurrentFree e3 hTriangle.free.2.2 marker hMarker
+      (by simpa only [hQInitial] using hMarkerInQ)
+  · rcases hLongOrNear with hLongCenter | hNear
+    · obtain ⟨d1, d2, d3, e1, e2, e3, actualMiddle,
+          hD, hE, hSourceLeftCut, hSourceRightCut, hRawMiddle, hActualQ, hMiddleLong,
+          centerLeft, addedLeft, addedRight, centerRight, centerRoot, centerCopies,
+          hCenterMax, hCenterRoot, hCenterPeriod, hCenterRootLength,
+          hCenterLeftCut, hCenterRightCut, hAddedLeft, hAddedRight⟩ := hLongCenter
+      have hActualMiddleFraction : actualMiddle <:+:
+          (List.replicate centerCopies centerRoot.toWord).flatten := by
+        have hMiddleIn : actualMiddle <:+: addedLeft ++ actualMiddle ++ addedRight :=
+          ⟨addedLeft, addedRight, rfl⟩
+        exact hMiddleIn.trans hCenterPeriod.isInfix
+      have hActualMiddleLong : 31 * centerRoot.toWord.length ≤ actualMiddle.length := by
+        rw [hCenterRootLength]
+        omega
+      exact hUseLongCenter actualMiddle ⟨d3.toWord, e3.toWord, hActualQ.symm⟩
+        centerRoot hCenterRoot centerCopies hActualMiddleFraction hActualMiddleLong
+    · obtain ⟨hLeftLarge, hRightLarge, hLeftSeventyeight, hRightSeventyeight,
+          leftBody, leftRemainder, rightRemainder, rightBody, rightRoot,
+          leftCopies, rightCopies, hMaxA, hPeriodA, hLeftPrefix,
+          hMaxB, hRightRoot, hRightRootLength, hPeriodB, hRightSuffix⟩ := hNear
+      have hLeftLong : 78 * inputRoot.toWord.length ≤ leftBody.length :=
+        hLeftSeventyeight.trans hLeftPrefix.length_le
+      have hRightLong : 78 * rightRoot.toWord.length ≤ rightBody.length := by
+        rw [hRightRootLength]
+        exact hRightSeventyeight.trans hRightSuffix.length_le
+      rcases hGeometry with hPositive | hShort | hTwoTriangles
+      · obtain ⟨hPositiveBody, hPositiveLeft, hPositiveRight, hPositiveQ⟩ := hPositive
+        have hQFraction : Q.toWord <:+:
+            (List.replicate sourceCopies inputRoot.toWord).flatten := by
+          rw [hPositiveQ]
+          have hRawSuffix : ((inputRoot ^ n)⁻¹ * FreeGroup.mk sourceBody).toWord <:+ sourceBody :=
+            ⟨(List.replicate n inputRoot.toWord).flatten, hPositiveBody.symm⟩
+          exact hRawSuffix.isInfix.trans hSourcePeriod.isInfix
+        have hMiddleOne := hMiddleOneOfFraction inputRoot hInputRoot sourceCopies hQFraction
+        have hMany := hLeftManyOfMiddleOne hMiddleOne
+        have hMaxAtLeft : IsMaximalRankOccurrence n (r + 1) A
+            (L.toWord ++ []) leftBody leftRemainder := by
+          simpa only [hPositiveLeft, List.append_nil] using hMaxA
+        exact hUseLeftTrace hMany [] leftBody leftRemainder inputRoot leftCopies
+          hEmptyCapFree hMaxAtLeft hInputRoot hPeriodA hLeftLong
+      · obtain ⟨hRawShort, shortLeft, shortRight, hShortQ,
+          hShortLeftFree, hShortRightFree, hAuthorizedCut⟩ := hShort
+        have hMiddleOne := hMiddleOneOfTwoCaps shortLeft shortRight hShortQ
+          hShortLeftFree hShortRightFree
+        rcases hAuthorizedCut with hQFree | ⟨inputCap, hInputCapFree, hActualLeftCut⟩ |
+            ⟨inputCap, hInputCapFree, hActualRightCut⟩
+        · obtain ⟨marker, hMarker, hMarkerInQ⟩ := hQNonfree
+          exact hQFree marker hMarker hMarkerInQ
+        · have hMany := hLeftManyOfMiddleOne hMiddleOne
+          have hMaxAtLeft : IsMaximalRankOccurrence n (r + 1) A
+              (L.toWord ++ inputCap.toWord) leftBody leftRemainder := by
+            simpa only [hActualLeftCut] using hMaxA
+          exact hUseLeftTrace hMany inputCap.toWord leftBody leftRemainder inputRoot leftCopies
+            (hCapCurrentFree inputCap hInputCapFree) hMaxAtLeft hInputRoot hPeriodA hLeftLong
+        · have hMany := hRightManyOfMiddleOne hMiddleOne
+          exact hUseRightTrace hMany rightRemainder rightBody sourceRight rightRoot rightCopies
+            hMaxB hRightRoot hPeriodB hRightLong inputCap hActualRightCut
+            (hCapCurrentFree inputCap hInputCapFree)
+      · obtain ⟨d1, d2, d3, e1, e2, e3, actualMiddle,
+          hD, hE, hActualMiddleNonempty, hActualLeftCut, hActualRightCut,
+          hRawMiddle, hActualQ⟩ := hTwoTriangles
+        by_cases hManyLeft : 3 ≤ leftCount
+        · have hMaxAtLeft : IsMaximalRankOccurrence n (r + 1) A
+              (L.toWord ++ d1.toWord) leftBody leftRemainder := by
+            simpa only [hActualLeftCut] using hMaxA
+          exact hUseLeftTrace hManyLeft d1.toWord leftBody leftRemainder inputRoot leftCopies
+            (hCapCurrentFree d1 hD.free.1) hMaxAtLeft hInputRoot hPeriodA hLeftLong
+        · have hManyRight : 3 ≤ rightCount := by
+            by_contra hNotRight
+            exact hNotBothFew ⟨by omega, by omega⟩
+          exact hUseRightTrace hManyRight rightRemainder rightBody sourceRight rightRoot
+              rightCopies
+            hMaxB hRightRoot hPeriodB hRightLong e2 hActualRightCut
+            (hCapCurrentFree e2 hE.free.2.1)
+
+private abbrev RetainedTraceConstraints : Prop :=
+    let retainedSourceHead : List (Fin m × Bool) := (familyOcc ∅ i).1 ++ (familyOcc ∅ i).2.1
+      ++ lostLeft
+    let retainedSourceTail : List (Fin m × Bool) := lostRight ++ (familyOcc ∅ j).2.1 ++
+      (familyOcc ∅ j).2.2
+    let retainedOutputHead : List (Fin m × Bool) := (signedOcc mask i).1 ++ (signedOcc mask
+      i).2.1 ++ capLeft
+    let retainedOutputTail : List (Fin m × Bool) := capRight ++ (signedOcc mask j).2.1 ++
+      (signedOcc mask j).2.2
+    let retained : List (Fin m × Bool) := leftTail ++ Q.toWord ++ rightHead
+    let fullNewLeft : List (Fin m × Bool) := retainedOutputHead ++ leftTail
+    let fullNewRight : List (Fin m × Bool) := rightHead ++ retainedOutputTail
+    ∀ (_ : R.toWord = rightHead ++ retainedSourceTail),
+    ∀ (_ : C.toWord = retainedSourceHead ++ retained ++ retainedSourceTail),
+    ∀ (_ : (words ({k ∈ mask | k ≤ i})).toWord = retainedOutputHead ++ retained ++
+      retainedSourceTail),
+    ∀ (_ : (words ({k ∈ mask | j ≤ k})).toWord = retainedSourceHead ++ retained ++
+      retainedOutputTail),
+    ∀ (_ : (words mask).toWord = fullNewLeft ++ Q.toWord ++ fullNewRight),
+    ∀ (_ : (words mask).toWord = retainedOutputHead ++ retained ++ retainedOutputTail),
+    ∀ (_ : 78 * (signedRoots mask i).toWord.length ≤ (signedOcc mask i).2.1.length),
+    ∀ (_ : 78 * (signedRoots mask j).toWord.length ≤ (signedOcc mask j).2.1.length),
+    ∀ (_ : ¬∃ L' u R',
+        L' ≠ [] ∧
+          R' ≠ [] ∧
+            IsMaximalRankOccurrence n (r + 1) (FreeGroup.mk (List.replicate N
+      a.toWord).flatten) L' u R' ∧
+              ∃ b K,
+                b ^ n ∈ relators n (r + 1) ∧ u <+: (List.replicate K b.toWord).flatten ∧ 78 *
+      b.toWord.length ≤ u.length),
+    ∀ (_ : ∀ (b : FreeGroup (Fin m)),
+      b ^ n ∈ relators n (r + 1) → (∃ cut, (List.replicate 30 b.toWord).flatten <:+:
+      a.toWord.rotate cut) → False),
+    ∀ (phaseRoot : FreeGroup (Fin m)),
+    ∀ (phaseBlock : List (Fin m × Bool)),
+    ∀ (phaseH : List (Fin m × Bool)),
+    ∀ (phasePre : List (Fin m × Bool)),
+    ∀ (phasePost : List (Fin m × Bool)),
+    ∀ (phaseCount : ℕ),
+    ∀ (ownerLeft : Fin Ns),
+    ∀ (ownerRight : Fin Ns),
+    ∀ (_ : phaseRoot ^ n ∈ relators n (r + 1)),
+    ∀ (_ : phaseBlock ~r a.toWord),
+    ∀ (_ : phaseBlock = (List.replicate 15 phaseRoot.toWord).flatten ++ phaseH),
+    ∀ (_ : (words mask).toWord = phasePre ++ (List.replicate phaseCount phaseBlock).flatten ++
+      phasePost),
+    ∀ (_ : phaseCount = N - 1),
+    ∀ (_ : outsideOriginalLeft.length ≤ phasePre.length),
+    ∀ (_ : phasePre.length ≤ outsideOriginalLeft.length + a.toWord.length),
+    ∀ (_ : phasePre.length + phaseCount * phaseBlock.length ≤ outsideOriginalLeft.length + N *
+      a.toWord.length),
+    ∀ (_ : i ≤ ownerLeft),
+    ∀ (_ : ownerLeft < j),
+    ∀ (_ : i < ownerRight),
+    ∀ (_ : ownerRight ≤ j),
+    ∀ (_ : (familyOcc ∅ ownerLeft).1.length + (familyOcc ∅ ownerLeft).2.1.length ≤
+      L.toWord.length),
+    ∀ (_ : (familyOcc ∅ ownerRight).2.1.length + (familyOcc ∅ ownerRight).2.2.length ≤
+      R.toWord.length),
+    ∀ (_ : {k ∈ Finset.range phaseCount |
+              (signedOcc mask i).1.length + (signedOcc mask i).2.1.length ≤ phasePre.length +
+      k * phaseBlock.length ∧
+                phasePre.length + k * phaseBlock.length + (List.replicate 15
+      phaseRoot.toWord).flatten.length ≤
+                  ((signedOcc mask i).1 ++ (signedOcc mask i).2.1 ++ capLeft ++
+      leftTail).length}.card ≤
+          2 ∧
+        ownerLeft = i ∨
+      ∀ (k : Fin Ns), (familyOcc ∅ k).1.length + (familyOcc ∅ k).2.1.length ≤ L.toWord.length
+      → k ≤ ownerLeft),
+    ∀ (_ : {k ∈ Finset.range phaseCount |
+              ((signedOcc mask i).1 ++ (signedOcc mask i).2.1 ++ capLeft ++ leftTail).length +
+      Q.toWord.length ≤
+                  phasePre.length + k * phaseBlock.length ∧
+                phasePre.length + k * phaseBlock.length + (List.replicate 15
+      phaseRoot.toWord).flatten.length ≤
+                  (signedOcc mask j).1.length}.card ≤
+          2 ∧
+        ownerRight = j ∨
+      ∀ (k : Fin Ns), (familyOcc ∅ k).2.1.length + (familyOcc ∅ k).2.2.length ≤
+      R.toWord.length → ownerRight ≤ k),
+    ∀ (_ : (signedOcc mask ownerLeft).1.length ≤ outsideOriginalLeft.length),
+    ∀ (_ : outsideOriginalLeft.length + N * a.toWord.length ≤
+      (signedOcc mask ownerRight).1.length + (signedOcc mask ownerRight).2.1.length),
+    let marker : List (Fin m × Bool) := (List.replicate 15 phaseRoot.toWord).flatten
+    let low : ℕ := (signedOcc mask ownerLeft).1.length + (signedOcc mask ownerLeft).2.1.length
+    let high : ℕ := (signedOcc mask ownerRight).1.length
+    let cutLeft : ℕ := fullNewLeft.length
+    let cutRight : ℕ := cutLeft + Q.toWord.length
+    let count : ℕ → ℕ → ℕ := fun lo hi =>
+      {k ∈ Finset.range phaseCount |
+          lo ≤ phasePre.length + k * phaseBlock.length ∧ phasePre.length + k *
+      phaseBlock.length + marker.length ≤ hi}.card
+    let leftCount : ℕ := count low cutLeft
+    let middleCount : ℕ := count cutLeft cutRight
+    let rightCount : ℕ := count cutRight high
+    let centralCount : ℕ := count low high
+    ∀ (_ : N - 4 ≤ centralCount),
+    ∀ (_ : leftCount ≤ 4),
+    ∀ (_ : rightCount ≤ 4),
+    ∀ (_ : middleCount ≤ 3),
+    ∀ (_ : centralCount ≤ leftCount + middleCount + rightCount + 2),
+    ∀ (_ : ∀ (d : FreeGroup (Fin m)),
+      IsPowerFreeModulo n r 15 d →
+        ∀ (b : FreeGroup (Fin m)), b ^ n ∈ relators n (r + 1) → ¬(List.replicate 15
+      b.toWord).flatten <:+: d.toWord),
+    ∀ (_ : ∀ (b : FreeGroup (Fin m)), b ^ n ∈ relators n (r + 1) → ¬(List.replicate 15
+      b.toWord).flatten <:+: []),
+    ∀ (_ : ∀ (b : FreeGroup (Fin m)),
+      b ^ n ∈ relators n (r + 1) → ∀ (J : ℕ), Q.toWord <:+: (List.replicate J
+      b.toWord).flatten → middleCount ≤ 1),
+    ∀ (_ : ∀ (D₀ E₀ : FreeGroup (Fin m)),
+      Q.toWord = D₀.toWord ++ E₀.toWord → IsPowerFreeModulo n r 15 D₀ → IsPowerFreeModulo n r
+      15 E₀ → middleCount ≤ 1),
+    ∀ (_ : middleCount ≤ 1 → 3 ≤ leftCount),
+    ∀ (_ : middleCount ≤ 1 → 3 ≤ rightCount),
+    ∀ (_ : ∀ (z₀ : List (Fin m × Bool)),
+      z₀ <:+: Q.toWord →
+        ∀ (b₀ : FreeGroup (Fin m)),
+          b₀ ^ n ∈ relators n (r + 1) →
+            ∀ (J₀ : ℕ), z₀ <:+: (List.replicate J₀ b₀.toWord).flatten → 31 * b₀.toWord.length
+      ≤ z₀.length → False),
+    False
+
+include hRun hm hn hbound hr hprev A B L Q R inputTailA inputTailB hA hB hSource hInputLeft
+    hInputRight hSourceSmall mask i j hIChoice hJChoice hNoInterior hFinalBound lostLeft capLeft
+    lostRight capRight leftTail rightHead hLeftCut hFinalGap hCapLeft hCapRight a ha hcyclic
+    hnot N hN outsideOriginalLeft outsideOriginalRight hOriginalWord hinterior p₀ q₀ X U V
+    hPrepared in
+private theorem contradiction_of_retained_traces :
+    RetainedTraceConstraints (m := m) (n := n) (r := r) (Ns := Ns) (C := C) (words := words)
+      (familyOcc := familyOcc) (signedOcc := signedOcc) (signedRoots := signedRoots) L Q R mask i
+      j lostLeft capLeft lostRight capRight leftTail rightHead a N outsideOriginalLeft := by
+  unfold RetainedTraceConstraints
+  classical
+  intro retainedSourceHead retainedSourceTail retainedOutputHead retainedOutputTail retained
+    fullNewLeft fullNewRight hFullSourceRight hCoherentSource hCoherentLeftOutput
+    hCoherentRightOutput hFullWord hCoherentOutput hLongI hLongJ hOriginalSmall
+    hThirtyImpossible phaseRoot phaseBlock phaseH phasePre phasePost phaseCount ownerLeft
+    ownerRight hPhaseRoot hPhaseRotation hPhaseBlock hPhaseWord hPhaseCount hPhaseStart
+    hPhaseUpper hPhaseEnd hIOwnerLeft hOwnerLeftJ hIOwnerRight hOwnerRightJ hWholeLeft
+    hWholeRight hLeftAlternative hRightAlternative hOwnerLeftStart hOwnerRightEnd marker low
+    high cutLeft cutRight count leftCount middleCount rightCount centralCount hCentral
+    hLeftFour hRightFour hMiddleThree hSplit hCapCurrentFree hEmptyCapFree
+    hMiddleOneOfFraction hMiddleOneOfTwoCaps hLeftManyOfMiddleOne hRightManyOfMiddleOne
+    hUseLongCenter
+  have hUseLeftTrace
+      (hMany : 3 ≤ leftCount)
+      (inputCap inputBody inputRight : List (Fin m × Bool))
+      (inputRoot : FreeGroup (Fin m)) (inputCopies : ℕ)
+      (hInputCap : ∀ b : FreeGroup (Fin m), b ^ n ∈ relators n (r + 1) →
+        ¬(List.replicate 15 b.toWord).flatten <:+: inputCap)
+      (hInputMax : IsMaximalRankOccurrence n (r + 1) A (L.toWord ++ inputCap) inputBody
+          inputRight)
+      (hInputRoot : inputRoot ^ n ∈ relators n (r + 1))
+      (hInputPeriod : inputBody <+: (List.replicate inputCopies inputRoot.toWord).flatten)
+      (hInputLong : 78 * inputRoot.toWord.length ≤ inputBody.length) : False := by
+    have hLastWhole : ∀ k : Fin Ns,
+        (familyOcc ∅ k).1.length + (familyOcc ∅ k).2.1.length ≤ L.toWord.length → k ≤
+            ownerLeft := by
+      rcases hLeftAlternative with ⟨hFew, hSame⟩ | hLast
+      · have hManyInitial := hMany
+        simp only [leftCount, count, low, cutLeft, fullNewLeft, retainedOutputHead, marker, hSame,
+          List.length_append, Nat.add_assoc] at hManyInitial
+        simp only [List.length_append, Nat.add_assoc] at hFew
+        omega
+      · exact hLast
+    have hGiantWord : A.toWord = L.toWord ++ inputCap ++ inputBody ++ inputRight := by
+      simpa only [List.append_assoc] using
+        ((isMaximalRankOccurrence_iff n (r + 1) _ _ _ _).mp hInputMax).2.1
+    obtain ⟨b, hb, hCyclic⟩ := rank_actual_prepared_owner_has_cyclic_thirty_marker (hRun := hRun)
+      hm hn hbound hr hprev A hA mask i ownerLeft j hIChoice hIOwnerLeft hOwnerLeftJ hNoInterior
+      L.toWord fullNewLeft (Q.toWord ++ R.toWord) inputTailA (Q.toWord ++ fullNewRight)
+      lostLeft capLeft leftTail (Q.toWord ++ rightHead ++ capRight)
+      hWholeLeft (by simpa only [List.append_assoc] using hSource) hInputLeft
+      (by simpa only [fullNewLeft, retained, hFullSourceRight, List.append_assoc] using
+          hCoherentLeftOutput)
+      (by simpa only [List.append_assoc] using hFullWord)
+      hLeftCut (by simp only [fullNewLeft, retainedOutputHead, List.append_assoc])
+      (by simpa only [fullNewLeft, retainedOutputHead, List.append_assoc] using hFinalGap)
+      hLastWhole hFinalBound hLongJ a phaseRoot ha hcyclic hnot hPhaseRoot
+      (hCapLeft phaseRoot hPhaseRoot) outsideOriginalLeft outsideOriginalRight N hN
+      hOriginalWord hOriginalSmall hOwnerLeftStart phaseBlock phaseH phasePre phasePost phaseCount
+      hPhaseRotation hPhaseBlock hPhaseWord (by rw [hPhaseCount]; omega) hPhaseStart
+      (by omega)
+      (by simpa only [leftCount, count, low, cutLeft, Nat.add_assoc] using hLeftFour)
+      (by simpa only [leftCount, count, low, cutLeft, Nat.add_assoc] using hMany)
+      inputCap inputBody inputRight inputRoot inputCopies hGiantWord hInputCap hInputMax
+          hInputRoot
+      hInputPeriod hInputLong
+    exact hThirtyImpossible b hb hCyclic
+  have hUseRightTrace
+      (hMany : 3 ≤ rightCount)
+      (inputHead inputBody originalRight : List (Fin m × Bool))
+      (inputRoot : FreeGroup (Fin m)) (inputCopies : ℕ)
+      (hInputMax : IsMaximalRankOccurrence n (r + 1) B inputHead inputBody originalRight)
+      (hInputRoot : inputRoot ^ n ∈ relators n (r + 1))
+      (hInputPeriod : inputBody <+: (List.replicate inputCopies inputRoot.toWord).flatten)
+      (hInputLong : 78 * inputRoot.toWord.length ≤ inputBody.length)
+      (inputCap : FreeGroup (Fin m)) (hOriginalRight : originalRight = inputCap.toWord ++
+          R.toWord)
+      (hCapFree : ∀ b : FreeGroup (Fin m), b ^ n ∈ relators n (r + 1) →
+        ¬(List.replicate 15 b.toWord).flatten <:+: inputCap.toWord) : False := by
+    have hFirstWhole : ∀ k : Fin Ns,
+        (familyOcc ∅ k).2.1.length + (familyOcc ∅ k).2.2.length ≤ R.toWord.length → ownerRight ≤
+            k := by
+      rcases hRightAlternative with ⟨hFew, hSame⟩ | hFirst
+      · have hManyInitial := hMany
+        simp only [rightCount, count, high, cutRight, cutLeft, fullNewLeft, retainedOutputHead,
+            marker, hSame,
+          List.length_append, Nat.add_assoc] at hManyInitial
+        simp only [List.length_append, Nat.add_assoc] at hFew
+        omega
+      · exact hFirst
+    have hGlobal : 5 ≤ ((Finset.range phaseCount).filter (fun k =>
+        low ≤ phasePre.length + k * phaseBlock.length ∧
+        phasePre.length + k * phaseBlock.length + (List.replicate 15
+            phaseRoot.toWord).flatten.length ≤
+          (signedOcc mask ownerRight).1.length)).card := by
+      have hFive : 5 ≤ centralCount := by omega
+      simpa only [centralCount, count, high, Nat.add_assoc] using hFive
+    obtain ⟨b, hb, hCyclic⟩ := rank_right_actual_prepared_owner_has_cyclic_thirty_marker
+        (hRun := hRun)
+      hm hn hbound hr hprev B hB hSourceSmall mask i ownerRight j hIOwnerRight hOwnerRightJ
+      hNoInterior hJChoice hFinalBound hLongI
+      R.toWord (L.toWord ++ Q.toWord) inputTailB retainedSourceHead retainedSourceTail
+      retainedOutputHead retainedOutputTail retained lostRight capRight capLeft rightHead
+          (leftTail ++ Q.toWord)
+      (by simpa only [List.append_assoc] using hSource) hInputRight
+      hCoherentSource hCoherentRightOutput hCoherentOutput
+      rfl rfl rfl hFullSourceRight (by simp only [retained, List.append_assoc]) hCapRight
+      hWholeRight hFirstWhole a phaseRoot ha hcyclic hnot hPhaseRoot
+      outsideOriginalLeft outsideOriginalRight phaseBlock phaseH phasePre phasePost N phaseCount
+          hN
+      hOriginalWord hinterior hOwnerRightEnd hPhaseRotation hPhaseBlock hPhaseCount hPhaseWord
+      hPhaseStart hPhaseEnd low hGlobal
+      (by simpa only [rightCount, count, high, cutRight, cutLeft, fullNewLeft,
+          List.length_append, Nat.add_assoc] using hRightFour)
+      (by simpa only [rightCount, count, high, cutRight, cutLeft, fullNewLeft,
+          List.length_append, Nat.add_assoc] using hMany)
+      inputHead inputBody originalRight inputRoot inputCopies hInputMax hInputRoot hInputPeriod
+          hInputLong
+      inputCap hOriginalRight hCapFree
+    exact hThirtyImpossible b hb hCyclic
+  by_cases hQFree : ∀ b : FreeGroup (Fin m), b ^ n ∈ relators n (r + 1) →
+      ¬(List.replicate 15 b.toWord).flatten <:+: Q.toWord
+  · have hZero : middleCount ≤ 0 :=
+      periodic_marker_corridor_count_le_zero_of_free phaseBlock marker phaseH (words mask).toWord
+          phasePre phasePost
+        fullNewLeft Q.toWord fullNewRight hPhaseBlock phaseCount hPhaseWord hFullWord
+        (hQFree phaseRoot hPhaseRoot)
+    omega
+  have hQNonfree : ∃ b : FreeGroup (Fin m), b ^ n ∈ relators n (r + 1) ∧
+      (List.replicate 15 b.toWord).flatten <:+: Q.toWord := by
+    by_contra hNone
+    apply hQFree
+    intro b hb hSub
+    exact hNone ⟨b, hb, hSub⟩
+  by_cases hNotBothFew : leftCount ≤ 2 ∧ rightCount ≤ 2
+  · omega
+  exact contradiction_of_prepared_cases
+    hm hn hbound hr hprev A B L Q R hA hB mask i capLeft leftTail
+    p₀ q₀ X U V hPrepared phaseRoot phaseBlock phasePre phaseCount
+    ownerLeft ownerRight hLeftFour hRightFour hCapCurrentFree hEmptyCapFree
+    hMiddleOneOfFraction hMiddleOneOfTwoCaps hLeftManyOfMiddleOne hRightManyOfMiddleOne
+    hUseLongCenter hUseLeftTrace hUseRightTrace hQFree hQNonfree hNotBothFew
+
+end rank_full_retained_middle_product_power_impossible
+
+open rank_full_retained_middle_product_power_impossible
+
+include hRun hm hn hbound hr hprev A B L Q R inputTailA inputTailB hA hB hSource hInputLeft
+    hInputRight hSourceSmall mask i j hi hj hij hIChoice hJChoice hNoInterior hEligibleI
+    hEligibleJ hFinalBound lostLeft capLeft lostRight capRight leftTail rightHead hLeftCut
+    hRightCut hFinalGap hLeftOnly hRightOnly hFullLeftAfterCut hFullRightAfterCut hCapLeft
+    hCapRight hJAfterL hIBeforeR a ha hcyclic hnot N hN outsideOriginalLeft outsideOriginalRight
+    hOriginalWord hinterior hOriginalBrackets p₀ q₀ X U V hPrepared markerRoot hMarkerRoot
+    hCyclicMarker in
+theorem rank_full_retained_middle_product_power_impossible : False := by
   classical
   have hCore : ∀ k, k ≤ (r + 1) - 1 → RankCoreHypotheses m n k triangles :=
     fun k hk => (hprev k (by omega)).toRankCoreHypotheses
@@ -254,7 +717,12 @@ theorem rank_full_retained_middle_product_power_impossible
         hn hbound
       (by omega) hCore a b₀ ha hcyclic hnot hb₀ N J₀ z₀ hFraction₀ hLong₀ (hQ₀.trans hInside)
     exact hThirtyImpossible d hd hCyclic
-  exact contradiction_of_retained_traces hFullSourceRight hCoherentSource
+  exact contradiction_of_retained_traces
+    hRun hm hn hbound hr hprev A B L Q R inputTailA inputTailB hA hB hSource hInputLeft
+    hInputRight hSourceSmall mask i j hIChoice hJChoice hNoInterior hFinalBound lostLeft
+    capLeft lostRight capRight leftTail rightHead hLeftCut hFinalGap hCapLeft hCapRight a ha
+    hcyclic hnot N hN outsideOriginalLeft outsideOriginalRight hOriginalWord hinterior p₀ q₀
+    X U V hPrepared hFullSourceRight hCoherentSource
     hCoherentLeftOutput hCoherentRightOutput hFullWord hCoherentOutput hLongI hLongJ
     hOriginalSmall hThirtyImpossible phaseRoot phaseBlock phaseH phasePre phasePost phaseCount
     ownerLeft ownerRight hPhaseRoot hPhaseRotation hPhaseBlock hPhaseWord hPhaseCount
@@ -263,431 +731,6 @@ theorem rank_full_retained_middle_product_power_impossible
     hCentral hLeftFour hRightFour hMiddleThree hSplit hCapCurrentFree hEmptyCapFree
     hMiddleOneOfFraction hMiddleOneOfTwoCaps hLeftManyOfMiddleOne hRightManyOfMiddleOne
     hUseLongCenter
-where
-  contradiction_of_prepared_cases :
-      let retainedOutputHead : List (Fin m × Bool) := (signedOcc mask i).1 ++ (signedOcc mask
-        i).2.1 ++ capLeft
-      let fullNewLeft : List (Fin m × Bool) := retainedOutputHead ++ leftTail
-      ∀ (phaseRoot : FreeGroup (Fin m)),
-      ∀ (phaseBlock : List (Fin m × Bool)),
-      ∀ (phasePre : List (Fin m × Bool)),
-      ∀ (phaseCount : ℕ),
-      ∀ (ownerLeft : Fin Ns),
-      ∀ (ownerRight : Fin Ns),
-      let marker : List (Fin m × Bool) := (List.replicate 15 phaseRoot.toWord).flatten
-      let low : ℕ := (signedOcc mask ownerLeft).1.length + (signedOcc mask ownerLeft).2.1.length
-      let high : ℕ := (signedOcc mask ownerRight).1.length
-      let cutLeft : ℕ := fullNewLeft.length
-      let cutRight : ℕ := cutLeft + Q.toWord.length
-      let count : ℕ → ℕ → ℕ := fun lo hi =>
-        {k ∈ Finset.range phaseCount |
-            lo ≤ phasePre.length + k * phaseBlock.length ∧ phasePre.length + k *
-        phaseBlock.length + marker.length ≤ hi}.card
-      let leftCount : ℕ := count low cutLeft
-      let middleCount : ℕ := count cutLeft cutRight
-      let rightCount : ℕ := count cutRight high
-      ∀ (_ : leftCount ≤ 4),
-      ∀ (_ : rightCount ≤ 4),
-      ∀ (_ : ∀ (d : FreeGroup (Fin m)),
-        IsPowerFreeModulo n r 15 d →
-          ∀ (b : FreeGroup (Fin m)), b ^ n ∈ relators n (r + 1) → ¬(List.replicate 15
-        b.toWord).flatten <:+: d.toWord),
-      ∀ (_ : ∀ (b : FreeGroup (Fin m)), b ^ n ∈ relators n (r + 1) → ¬(List.replicate 15
-        b.toWord).flatten <:+: []),
-      ∀ (_ : ∀ (b : FreeGroup (Fin m)),
-        b ^ n ∈ relators n (r + 1) → ∀ (J : ℕ), Q.toWord <:+: (List.replicate J
-        b.toWord).flatten → middleCount ≤ 1),
-      ∀ (_ : ∀ (D₀ E₀ : FreeGroup (Fin m)),
-        Q.toWord = D₀.toWord ++ E₀.toWord → IsPowerFreeModulo n r 15 D₀ → IsPowerFreeModulo n r
-        15 E₀ → middleCount ≤ 1),
-      ∀ (_ : middleCount ≤ 1 → 3 ≤ leftCount),
-      ∀ (_ : middleCount ≤ 1 → 3 ≤ rightCount),
-      ∀ (_ : ∀ (z₀ : List (Fin m × Bool)),
-        z₀ <:+: Q.toWord →
-          ∀ (b₀ : FreeGroup (Fin m)),
-            b₀ ^ n ∈ relators n (r + 1) →
-              ∀ (J₀ : ℕ), z₀ <:+: (List.replicate J₀ b₀.toWord).flatten → 31 * b₀.toWord.length
-        ≤ z₀.length → False),
-      ∀ (_ : 3 ≤ leftCount →
-        ∀ (inputCap inputBody inputRight : List (Fin m × Bool)) (inputRoot : FreeGroup (Fin m))
-        (inputCopies : ℕ),
-          (∀ (b : FreeGroup (Fin m)), b ^ n ∈ relators n (r + 1) → ¬(List.replicate 15
-        b.toWord).flatten <:+: inputCap) →
-            IsMaximalRankOccurrence n (r + 1) A (L.toWord ++ inputCap) inputBody inputRight →
-              inputRoot ^ n ∈ relators n (r + 1) →
-                inputBody <+: (List.replicate inputCopies inputRoot.toWord).flatten →
-                  78 * inputRoot.toWord.length ≤ inputBody.length → False),
-      ∀ (_ : 3 ≤ rightCount →
-        ∀ (inputHead inputBody originalRight : List (Fin m × Bool)) (inputRoot : FreeGroup (Fin
-        m)) (inputCopies : ℕ),
-          IsMaximalRankOccurrence n (r + 1) B inputHead inputBody originalRight →
-            inputRoot ^ n ∈ relators n (r + 1) →
-              inputBody <+: (List.replicate inputCopies inputRoot.toWord).flatten →
-                78 * inputRoot.toWord.length ≤ inputBody.length →
-                  ∀ (inputCap : FreeGroup (Fin m)),
-                    originalRight = inputCap.toWord ++ R.toWord →
-                      (∀ (b : FreeGroup (Fin m)),
-                          b ^ n ∈ relators n (r + 1) → ¬(List.replicate 15 b.toWord).flatten
-        <:+: inputCap.toWord) →
-                        False),
-      ∀ (_ : ¬∀ (b : FreeGroup (Fin m)), b ^ n ∈ relators n (r + 1) → ¬(List.replicate 15
-        b.toWord).flatten <:+: Q.toWord),
-      ∀ (_ : ∃ b, b ^ n ∈ relators n (r + 1) ∧ (List.replicate 15 b.toWord).flatten <:+:
-        Q.toWord),
-      ∀ (_ : ¬(leftCount ≤ 2 ∧ rightCount ≤ 2)),
-      False := by
-    classical
-    intro retainedOutputHead fullNewLeft phaseRoot phaseBlock phasePre phaseCount ownerLeft
-      ownerRight marker low high cutLeft cutRight count leftCount middleCount rightCount
-      hLeftFour hRightFour hCapCurrentFree hEmptyCapFree hMiddleOneOfFraction
-      hMiddleOneOfTwoCaps hLeftManyOfMiddleOne hRightManyOfMiddleOne hUseLongCenter
-      hUseLeftTrace hUseRightTrace hQFree hQNonfree hNotBothFew
-    rcases hPrepared.initial_or_last_center_or_input_crossers_with_geometry
-        hm hn hbound (by omega) hprev hA hB with hInitial |
-        ⟨previous, previousLeft, previousMiddle, previousRight,
-          sourceLeft, sourceBody, sourceRight, inputLeftPart, inputRightPart,
-          inputLeftTail, inputRightHead, inputRoot, sourceCopies,
-          hStep, hSourceMax, hInputRoot, hSourcePeriod, hTarget,
-          hPreviousLeft, hPreviousRight, hSourceSplit, hInputLeftNonempty, hInputRightNonempty,
-          hAWord, hBWord, hGeometry, hLongOrNear⟩
-    · obtain ⟨hC, hL, hR⟩ := hInitial
-      obtain ⟨e1, e2, e3, hReal⟩ := hPrepared.old_triangle
-      obtain ⟨hTriangle, hTriangleLeft, hTriangleRight, hTriangleReduced, hTriangleOutput⟩ :=
-        (triangleRealizes_iff n r A B p₀ q₀ X e1 e2 e3).mp hReal
-      have hInputOutput := (congrArg FreeGroup.toWord hC).trans hTriangleOutput
-      have hQInitial : Q.toWord = e3.toWord := by
-        apply List.append_cancel_left (as := L.toWord)
-        apply List.append_cancel_right (bs := R.toWord)
-        simpa only [hL, hR, List.append_assoc] using hPrepared.word.symm.trans hInputOutput
-      obtain ⟨marker, hMarker, hMarkerInQ⟩ := hQNonfree
-      exact hCapCurrentFree e3 hTriangle.free.2.2 marker hMarker
-        (by simpa only [hQInitial] using hMarkerInQ)
-    · rcases hLongOrNear with hLongCenter | hNear
-      · obtain ⟨d1, d2, d3, e1, e2, e3, actualMiddle,
-            hD, hE, hSourceLeftCut, hSourceRightCut, hRawMiddle, hActualQ, hMiddleLong,
-            centerLeft, addedLeft, addedRight, centerRight, centerRoot, centerCopies,
-            hCenterMax, hCenterRoot, hCenterPeriod, hCenterRootLength,
-            hCenterLeftCut, hCenterRightCut, hAddedLeft, hAddedRight⟩ := hLongCenter
-        have hActualMiddleFraction : actualMiddle <:+:
-            (List.replicate centerCopies centerRoot.toWord).flatten := by
-          have hMiddleIn : actualMiddle <:+: addedLeft ++ actualMiddle ++ addedRight :=
-            ⟨addedLeft, addedRight, rfl⟩
-          exact hMiddleIn.trans hCenterPeriod.isInfix
-        have hActualMiddleLong : 31 * centerRoot.toWord.length ≤ actualMiddle.length := by
-          rw [hCenterRootLength]
-          omega
-        exact hUseLongCenter actualMiddle ⟨d3.toWord, e3.toWord, hActualQ.symm⟩
-          centerRoot hCenterRoot centerCopies hActualMiddleFraction hActualMiddleLong
-      · obtain ⟨hLeftLarge, hRightLarge, hLeftSeventyeight, hRightSeventyeight,
-            leftBody, leftRemainder, rightRemainder, rightBody, rightRoot,
-            leftCopies, rightCopies, hMaxA, hPeriodA, hLeftPrefix,
-            hMaxB, hRightRoot, hRightRootLength, hPeriodB, hRightSuffix⟩ := hNear
-        have hLeftLong : 78 * inputRoot.toWord.length ≤ leftBody.length :=
-          hLeftSeventyeight.trans hLeftPrefix.length_le
-        have hRightLong : 78 * rightRoot.toWord.length ≤ rightBody.length := by
-          rw [hRightRootLength]
-          exact hRightSeventyeight.trans hRightSuffix.length_le
-        rcases hGeometry with hPositive | hShort | hTwoTriangles
-        · obtain ⟨hPositiveBody, hPositiveLeft, hPositiveRight, hPositiveQ⟩ := hPositive
-          have hQFraction : Q.toWord <:+:
-              (List.replicate sourceCopies inputRoot.toWord).flatten := by
-            rw [hPositiveQ]
-            have hRawSuffix : ((inputRoot ^ n)⁻¹ * FreeGroup.mk sourceBody).toWord <:+ sourceBody :=
-              ⟨(List.replicate n inputRoot.toWord).flatten, hPositiveBody.symm⟩
-            exact hRawSuffix.isInfix.trans hSourcePeriod.isInfix
-          have hMiddleOne := hMiddleOneOfFraction inputRoot hInputRoot sourceCopies hQFraction
-          have hMany := hLeftManyOfMiddleOne hMiddleOne
-          have hMaxAtLeft : IsMaximalRankOccurrence n (r + 1) A
-              (L.toWord ++ []) leftBody leftRemainder := by
-            simpa only [hPositiveLeft, List.append_nil] using hMaxA
-          exact hUseLeftTrace hMany [] leftBody leftRemainder inputRoot leftCopies
-            hEmptyCapFree hMaxAtLeft hInputRoot hPeriodA hLeftLong
-        · obtain ⟨hRawShort, shortLeft, shortRight, hShortQ,
-            hShortLeftFree, hShortRightFree, hAuthorizedCut⟩ := hShort
-          have hMiddleOne := hMiddleOneOfTwoCaps shortLeft shortRight hShortQ
-            hShortLeftFree hShortRightFree
-          rcases hAuthorizedCut with hQFree | ⟨inputCap, hInputCapFree, hActualLeftCut⟩ |
-              ⟨inputCap, hInputCapFree, hActualRightCut⟩
-          · obtain ⟨marker, hMarker, hMarkerInQ⟩ := hQNonfree
-            exact hQFree marker hMarker hMarkerInQ
-          · have hMany := hLeftManyOfMiddleOne hMiddleOne
-            have hMaxAtLeft : IsMaximalRankOccurrence n (r + 1) A
-                (L.toWord ++ inputCap.toWord) leftBody leftRemainder := by
-              simpa only [hActualLeftCut] using hMaxA
-            exact hUseLeftTrace hMany inputCap.toWord leftBody leftRemainder inputRoot leftCopies
-              (hCapCurrentFree inputCap hInputCapFree) hMaxAtLeft hInputRoot hPeriodA hLeftLong
-          · have hMany := hRightManyOfMiddleOne hMiddleOne
-            exact hUseRightTrace hMany rightRemainder rightBody sourceRight rightRoot rightCopies
-              hMaxB hRightRoot hPeriodB hRightLong inputCap hActualRightCut
-              (hCapCurrentFree inputCap hInputCapFree)
-        · obtain ⟨d1, d2, d3, e1, e2, e3, actualMiddle,
-            hD, hE, hActualMiddleNonempty, hActualLeftCut, hActualRightCut,
-            hRawMiddle, hActualQ⟩ := hTwoTriangles
-          by_cases hManyLeft : 3 ≤ leftCount
-          · have hMaxAtLeft : IsMaximalRankOccurrence n (r + 1) A
-                (L.toWord ++ d1.toWord) leftBody leftRemainder := by
-              simpa only [hActualLeftCut] using hMaxA
-            exact hUseLeftTrace hManyLeft d1.toWord leftBody leftRemainder inputRoot leftCopies
-              (hCapCurrentFree d1 hD.free.1) hMaxAtLeft hInputRoot hPeriodA hLeftLong
-          · have hManyRight : 3 ≤ rightCount := by
-              by_contra hNotRight
-              exact hNotBothFew ⟨by omega, by omega⟩
-            exact hUseRightTrace hManyRight rightRemainder rightBody sourceRight rightRoot
-                rightCopies
-              hMaxB hRightRoot hPeriodB hRightLong e2 hActualRightCut
-              (hCapCurrentFree e2 hE.free.2.1)
-  contradiction_of_retained_traces :
-      let retainedSourceHead : List (Fin m × Bool) := (familyOcc ∅ i).1 ++ (familyOcc ∅ i).2.1
-        ++ lostLeft
-      let retainedSourceTail : List (Fin m × Bool) := lostRight ++ (familyOcc ∅ j).2.1 ++
-        (familyOcc ∅ j).2.2
-      let retainedOutputHead : List (Fin m × Bool) := (signedOcc mask i).1 ++ (signedOcc mask
-        i).2.1 ++ capLeft
-      let retainedOutputTail : List (Fin m × Bool) := capRight ++ (signedOcc mask j).2.1 ++
-        (signedOcc mask j).2.2
-      let retained : List (Fin m × Bool) := leftTail ++ Q.toWord ++ rightHead
-      let fullNewLeft : List (Fin m × Bool) := retainedOutputHead ++ leftTail
-      let fullNewRight : List (Fin m × Bool) := rightHead ++ retainedOutputTail
-      ∀ (_ : R.toWord = rightHead ++ retainedSourceTail),
-      ∀ (_ : C.toWord = retainedSourceHead ++ retained ++ retainedSourceTail),
-      ∀ (_ : (words ({k ∈ mask | k ≤ i})).toWord = retainedOutputHead ++ retained ++
-        retainedSourceTail),
-      ∀ (_ : (words ({k ∈ mask | j ≤ k})).toWord = retainedSourceHead ++ retained ++
-        retainedOutputTail),
-      ∀ (_ : (words mask).toWord = fullNewLeft ++ Q.toWord ++ fullNewRight),
-      ∀ (_ : (words mask).toWord = retainedOutputHead ++ retained ++ retainedOutputTail),
-      ∀ (_ : 78 * (signedRoots mask i).toWord.length ≤ (signedOcc mask i).2.1.length),
-      ∀ (_ : 78 * (signedRoots mask j).toWord.length ≤ (signedOcc mask j).2.1.length),
-      ∀ (_ : ¬∃ L' u R',
-          L' ≠ [] ∧
-            R' ≠ [] ∧
-              IsMaximalRankOccurrence n (r + 1) (FreeGroup.mk (List.replicate N
-        a.toWord).flatten) L' u R' ∧
-                ∃ b K,
-                  b ^ n ∈ relators n (r + 1) ∧ u <+: (List.replicate K b.toWord).flatten ∧ 78 *
-        b.toWord.length ≤ u.length),
-      ∀ (_ : ∀ (b : FreeGroup (Fin m)),
-        b ^ n ∈ relators n (r + 1) → (∃ cut, (List.replicate 30 b.toWord).flatten <:+:
-        a.toWord.rotate cut) → False),
-      ∀ (phaseRoot : FreeGroup (Fin m)),
-      ∀ (phaseBlock : List (Fin m × Bool)),
-      ∀ (phaseH : List (Fin m × Bool)),
-      ∀ (phasePre : List (Fin m × Bool)),
-      ∀ (phasePost : List (Fin m × Bool)),
-      ∀ (phaseCount : ℕ),
-      ∀ (ownerLeft : Fin Ns),
-      ∀ (ownerRight : Fin Ns),
-      ∀ (_ : phaseRoot ^ n ∈ relators n (r + 1)),
-      ∀ (_ : phaseBlock ~r a.toWord),
-      ∀ (_ : phaseBlock = (List.replicate 15 phaseRoot.toWord).flatten ++ phaseH),
-      ∀ (_ : (words mask).toWord = phasePre ++ (List.replicate phaseCount phaseBlock).flatten ++
-        phasePost),
-      ∀ (_ : phaseCount = N - 1),
-      ∀ (_ : outsideOriginalLeft.length ≤ phasePre.length),
-      ∀ (_ : phasePre.length ≤ outsideOriginalLeft.length + a.toWord.length),
-      ∀ (_ : phasePre.length + phaseCount * phaseBlock.length ≤ outsideOriginalLeft.length + N *
-        a.toWord.length),
-      ∀ (_ : i ≤ ownerLeft),
-      ∀ (_ : ownerLeft < j),
-      ∀ (_ : i < ownerRight),
-      ∀ (_ : ownerRight ≤ j),
-      ∀ (_ : (familyOcc ∅ ownerLeft).1.length + (familyOcc ∅ ownerLeft).2.1.length ≤
-        L.toWord.length),
-      ∀ (_ : (familyOcc ∅ ownerRight).2.1.length + (familyOcc ∅ ownerRight).2.2.length ≤
-        R.toWord.length),
-      ∀ (_ : {k ∈ Finset.range phaseCount |
-                (signedOcc mask i).1.length + (signedOcc mask i).2.1.length ≤ phasePre.length +
-        k * phaseBlock.length ∧
-                  phasePre.length + k * phaseBlock.length + (List.replicate 15
-        phaseRoot.toWord).flatten.length ≤
-                    ((signedOcc mask i).1 ++ (signedOcc mask i).2.1 ++ capLeft ++
-        leftTail).length}.card ≤
-            2 ∧
-          ownerLeft = i ∨
-        ∀ (k : Fin Ns), (familyOcc ∅ k).1.length + (familyOcc ∅ k).2.1.length ≤ L.toWord.length
-        → k ≤ ownerLeft),
-      ∀ (_ : {k ∈ Finset.range phaseCount |
-                ((signedOcc mask i).1 ++ (signedOcc mask i).2.1 ++ capLeft ++ leftTail).length +
-        Q.toWord.length ≤
-                    phasePre.length + k * phaseBlock.length ∧
-                  phasePre.length + k * phaseBlock.length + (List.replicate 15
-        phaseRoot.toWord).flatten.length ≤
-                    (signedOcc mask j).1.length}.card ≤
-            2 ∧
-          ownerRight = j ∨
-        ∀ (k : Fin Ns), (familyOcc ∅ k).2.1.length + (familyOcc ∅ k).2.2.length ≤
-        R.toWord.length → ownerRight ≤ k),
-      ∀ (_ : (signedOcc mask ownerLeft).1.length ≤ outsideOriginalLeft.length),
-      ∀ (_ : outsideOriginalLeft.length + N * a.toWord.length ≤
-        (signedOcc mask ownerRight).1.length + (signedOcc mask ownerRight).2.1.length),
-      let marker : List (Fin m × Bool) := (List.replicate 15 phaseRoot.toWord).flatten
-      let low : ℕ := (signedOcc mask ownerLeft).1.length + (signedOcc mask ownerLeft).2.1.length
-      let high : ℕ := (signedOcc mask ownerRight).1.length
-      let cutLeft : ℕ := fullNewLeft.length
-      let cutRight : ℕ := cutLeft + Q.toWord.length
-      let count : ℕ → ℕ → ℕ := fun lo hi =>
-        {k ∈ Finset.range phaseCount |
-            lo ≤ phasePre.length + k * phaseBlock.length ∧ phasePre.length + k *
-        phaseBlock.length + marker.length ≤ hi}.card
-      let leftCount : ℕ := count low cutLeft
-      let middleCount : ℕ := count cutLeft cutRight
-      let rightCount : ℕ := count cutRight high
-      let centralCount : ℕ := count low high
-      ∀ (_ : N - 4 ≤ centralCount),
-      ∀ (_ : leftCount ≤ 4),
-      ∀ (_ : rightCount ≤ 4),
-      ∀ (_ : middleCount ≤ 3),
-      ∀ (_ : centralCount ≤ leftCount + middleCount + rightCount + 2),
-      ∀ (_ : ∀ (d : FreeGroup (Fin m)),
-        IsPowerFreeModulo n r 15 d →
-          ∀ (b : FreeGroup (Fin m)), b ^ n ∈ relators n (r + 1) → ¬(List.replicate 15
-        b.toWord).flatten <:+: d.toWord),
-      ∀ (_ : ∀ (b : FreeGroup (Fin m)), b ^ n ∈ relators n (r + 1) → ¬(List.replicate 15
-        b.toWord).flatten <:+: []),
-      ∀ (_ : ∀ (b : FreeGroup (Fin m)),
-        b ^ n ∈ relators n (r + 1) → ∀ (J : ℕ), Q.toWord <:+: (List.replicate J
-        b.toWord).flatten → middleCount ≤ 1),
-      ∀ (_ : ∀ (D₀ E₀ : FreeGroup (Fin m)),
-        Q.toWord = D₀.toWord ++ E₀.toWord → IsPowerFreeModulo n r 15 D₀ → IsPowerFreeModulo n r
-        15 E₀ → middleCount ≤ 1),
-      ∀ (_ : middleCount ≤ 1 → 3 ≤ leftCount),
-      ∀ (_ : middleCount ≤ 1 → 3 ≤ rightCount),
-      ∀ (_ : ∀ (z₀ : List (Fin m × Bool)),
-        z₀ <:+: Q.toWord →
-          ∀ (b₀ : FreeGroup (Fin m)),
-            b₀ ^ n ∈ relators n (r + 1) →
-              ∀ (J₀ : ℕ), z₀ <:+: (List.replicate J₀ b₀.toWord).flatten → 31 * b₀.toWord.length
-        ≤ z₀.length → False),
-      False := by
-    classical
-    intro retainedSourceHead retainedSourceTail retainedOutputHead retainedOutputTail retained
-      fullNewLeft fullNewRight hFullSourceRight hCoherentSource hCoherentLeftOutput
-      hCoherentRightOutput hFullWord hCoherentOutput hLongI hLongJ hOriginalSmall
-      hThirtyImpossible phaseRoot phaseBlock phaseH phasePre phasePost phaseCount ownerLeft
-      ownerRight hPhaseRoot hPhaseRotation hPhaseBlock hPhaseWord hPhaseCount hPhaseStart
-      hPhaseUpper hPhaseEnd hIOwnerLeft hOwnerLeftJ hIOwnerRight hOwnerRightJ hWholeLeft
-      hWholeRight hLeftAlternative hRightAlternative hOwnerLeftStart hOwnerRightEnd marker low
-      high cutLeft cutRight count leftCount middleCount rightCount centralCount hCentral
-      hLeftFour hRightFour hMiddleThree hSplit hCapCurrentFree hEmptyCapFree
-      hMiddleOneOfFraction hMiddleOneOfTwoCaps hLeftManyOfMiddleOne hRightManyOfMiddleOne
-      hUseLongCenter
-    have hUseLeftTrace
-        (hMany : 3 ≤ leftCount)
-        (inputCap inputBody inputRight : List (Fin m × Bool))
-        (inputRoot : FreeGroup (Fin m)) (inputCopies : ℕ)
-        (hInputCap : ∀ b : FreeGroup (Fin m), b ^ n ∈ relators n (r + 1) →
-          ¬(List.replicate 15 b.toWord).flatten <:+: inputCap)
-        (hInputMax : IsMaximalRankOccurrence n (r + 1) A (L.toWord ++ inputCap) inputBody
-            inputRight)
-        (hInputRoot : inputRoot ^ n ∈ relators n (r + 1))
-        (hInputPeriod : inputBody <+: (List.replicate inputCopies inputRoot.toWord).flatten)
-        (hInputLong : 78 * inputRoot.toWord.length ≤ inputBody.length) : False := by
-      have hLastWhole : ∀ k : Fin Ns,
-          (familyOcc ∅ k).1.length + (familyOcc ∅ k).2.1.length ≤ L.toWord.length → k ≤
-              ownerLeft := by
-        rcases hLeftAlternative with ⟨hFew, hSame⟩ | hLast
-        · have hManyInitial := hMany
-          simp only [leftCount, count, low, cutLeft, fullNewLeft, retainedOutputHead, marker, hSame,
-            List.length_append, Nat.add_assoc] at hManyInitial
-          simp only [List.length_append, Nat.add_assoc] at hFew
-          omega
-        · exact hLast
-      have hGiantWord : A.toWord = L.toWord ++ inputCap ++ inputBody ++ inputRight := by
-        simpa only [List.append_assoc] using
-          ((isMaximalRankOccurrence_iff n (r + 1) _ _ _ _).mp hInputMax).2.1
-      obtain ⟨b, hb, hCyclic⟩ := rank_actual_prepared_owner_has_cyclic_thirty_marker (hRun := hRun)
-        hm hn hbound hr hprev A hA mask i ownerLeft j hIChoice hIOwnerLeft hOwnerLeftJ hNoInterior
-        L.toWord fullNewLeft (Q.toWord ++ R.toWord) inputTailA (Q.toWord ++ fullNewRight)
-        lostLeft capLeft leftTail (Q.toWord ++ rightHead ++ capRight)
-        hWholeLeft (by simpa only [List.append_assoc] using hSource) hInputLeft
-        (by simpa only [fullNewLeft, retained, hFullSourceRight, List.append_assoc] using
-            hCoherentLeftOutput)
-        (by simpa only [List.append_assoc] using hFullWord)
-        hLeftCut (by simp only [fullNewLeft, retainedOutputHead, List.append_assoc])
-        (by simpa only [fullNewLeft, retainedOutputHead, List.append_assoc] using hFinalGap)
-        hLastWhole hFinalBound hLongJ a phaseRoot ha hcyclic hnot hPhaseRoot
-        (hCapLeft phaseRoot hPhaseRoot) outsideOriginalLeft outsideOriginalRight N hN
-        hOriginalWord hOriginalSmall hOwnerLeftStart phaseBlock phaseH phasePre phasePost phaseCount
-        hPhaseRotation hPhaseBlock hPhaseWord (by rw [hPhaseCount]; omega) hPhaseStart
-        (by omega)
-        (by simpa only [leftCount, count, low, cutLeft, Nat.add_assoc] using hLeftFour)
-        (by simpa only [leftCount, count, low, cutLeft, Nat.add_assoc] using hMany)
-        inputCap inputBody inputRight inputRoot inputCopies hGiantWord hInputCap hInputMax
-            hInputRoot
-        hInputPeriod hInputLong
-      exact hThirtyImpossible b hb hCyclic
-    have hUseRightTrace
-        (hMany : 3 ≤ rightCount)
-        (inputHead inputBody originalRight : List (Fin m × Bool))
-        (inputRoot : FreeGroup (Fin m)) (inputCopies : ℕ)
-        (hInputMax : IsMaximalRankOccurrence n (r + 1) B inputHead inputBody originalRight)
-        (hInputRoot : inputRoot ^ n ∈ relators n (r + 1))
-        (hInputPeriod : inputBody <+: (List.replicate inputCopies inputRoot.toWord).flatten)
-        (hInputLong : 78 * inputRoot.toWord.length ≤ inputBody.length)
-        (inputCap : FreeGroup (Fin m)) (hOriginalRight : originalRight = inputCap.toWord ++
-            R.toWord)
-        (hCapFree : ∀ b : FreeGroup (Fin m), b ^ n ∈ relators n (r + 1) →
-          ¬(List.replicate 15 b.toWord).flatten <:+: inputCap.toWord) : False := by
-      have hFirstWhole : ∀ k : Fin Ns,
-          (familyOcc ∅ k).2.1.length + (familyOcc ∅ k).2.2.length ≤ R.toWord.length → ownerRight ≤
-              k := by
-        rcases hRightAlternative with ⟨hFew, hSame⟩ | hFirst
-        · have hManyInitial := hMany
-          simp only [rightCount, count, high, cutRight, cutLeft, fullNewLeft, retainedOutputHead,
-              marker, hSame,
-            List.length_append, Nat.add_assoc] at hManyInitial
-          simp only [List.length_append, Nat.add_assoc] at hFew
-          omega
-        · exact hFirst
-      have hGlobal : 5 ≤ ((Finset.range phaseCount).filter (fun k =>
-          low ≤ phasePre.length + k * phaseBlock.length ∧
-          phasePre.length + k * phaseBlock.length + (List.replicate 15
-              phaseRoot.toWord).flatten.length ≤
-            (signedOcc mask ownerRight).1.length)).card := by
-        have hFive : 5 ≤ centralCount := by omega
-        simpa only [centralCount, count, high, Nat.add_assoc] using hFive
-      obtain ⟨b, hb, hCyclic⟩ := rank_right_actual_prepared_owner_has_cyclic_thirty_marker
-          (hRun := hRun)
-        hm hn hbound hr hprev B hB hSourceSmall mask i ownerRight j hIOwnerRight hOwnerRightJ
-        hNoInterior hJChoice hFinalBound hLongI
-        R.toWord (L.toWord ++ Q.toWord) inputTailB retainedSourceHead retainedSourceTail
-        retainedOutputHead retainedOutputTail retained lostRight capRight capLeft rightHead
-            (leftTail ++ Q.toWord)
-        (by simpa only [List.append_assoc] using hSource) hInputRight
-        hCoherentSource hCoherentRightOutput hCoherentOutput
-        rfl rfl rfl hFullSourceRight (by simp only [retained, List.append_assoc]) hCapRight
-        hWholeRight hFirstWhole a phaseRoot ha hcyclic hnot hPhaseRoot
-        outsideOriginalLeft outsideOriginalRight phaseBlock phaseH phasePre phasePost N phaseCount
-            hN
-        hOriginalWord hinterior hOwnerRightEnd hPhaseRotation hPhaseBlock hPhaseCount hPhaseWord
-        hPhaseStart hPhaseEnd low hGlobal
-        (by simpa only [rightCount, count, high, cutRight, cutLeft, fullNewLeft,
-            List.length_append, Nat.add_assoc] using hRightFour)
-        (by simpa only [rightCount, count, high, cutRight, cutLeft, fullNewLeft,
-            List.length_append, Nat.add_assoc] using hMany)
-        inputHead inputBody originalRight inputRoot inputCopies hInputMax hInputRoot hInputPeriod
-            hInputLong
-        inputCap hOriginalRight hCapFree
-      exact hThirtyImpossible b hb hCyclic
-    by_cases hQFree : ∀ b : FreeGroup (Fin m), b ^ n ∈ relators n (r + 1) →
-        ¬(List.replicate 15 b.toWord).flatten <:+: Q.toWord
-    · have hZero : middleCount ≤ 0 :=
-        periodic_marker_corridor_count_le_zero_of_free phaseBlock marker phaseH (words mask).toWord
-            phasePre phasePost
-          fullNewLeft Q.toWord fullNewRight hPhaseBlock phaseCount hPhaseWord hFullWord
-          (hQFree phaseRoot hPhaseRoot)
-      omega
-    have hQNonfree : ∃ b : FreeGroup (Fin m), b ^ n ∈ relators n (r + 1) ∧
-        (List.replicate 15 b.toWord).flatten <:+: Q.toWord := by
-      by_contra hNone
-      apply hQFree
-      intro b hb hSub
-      exact hNone ⟨b, hb, hSub⟩
-    by_cases hNotBothFew : leftCount ≤ 2 ∧ rightCount ≤ 2
-    · omega
-    exact contradiction_of_prepared_cases phaseRoot phaseBlock phasePre phaseCount
-      ownerLeft ownerRight hLeftFour hRightFour hCapCurrentFree hEmptyCapFree
-      hMiddleOneOfFraction hMiddleOneOfTwoCaps hLeftManyOfMiddleOne hRightManyOfMiddleOne
-      hUseLongCenter hUseLeftTrace hUseRightTrace hQFree hQNonfree hNotBothFew
 
+end
 end BurnsideX.Proof

@@ -28,11 +28,11 @@ theorem rescaledMelonSubwindowObserve_comap_mono {N : ℕ}
   -- Restrict selected exterior paths; retain the complementary rows unchanged.
   let S := ↥((Set.Iic L ∪ Set.Ici R) ∩ Set.Icc A B)
   let T := ↥((Set.Iic l ∪ Set.Ici r) ∩ Set.Icc A B)
-  let f : T → S := fun t => ⟨t.1, (by
-    rcases t.2.1 with h | h
+  let f : T → S := fun t => ⟨t.val, (by
+    rcases t.property.1 with h | h
     · exact Or.inl (h.trans hl)
-    · exact Or.inr (hr.trans h)), t.2.2⟩
-  have hf : Continuous f := continuous_subtype_val.subtype_mk _
+    · exact Or.inr (hr.trans h)), t.property.2⟩
+  have hf : Continuous f := continuous_subtypeVal.subtype_mk _
   let F : RescaledMelonSubwindowObservation I A B L R →
       RescaledMelonSubwindowObservation I A B l r := fun o =>
     (fun i => (o.1 i).comp ⟨f, hf⟩, o.2)

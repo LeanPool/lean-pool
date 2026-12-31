@@ -21,8 +21,8 @@ structure ProfiledCertificate where
   /-- Whether the selected replay also splits the orbit check. -/
   orbitSegment : Bool
 
-/-- The selected certificate paths, weighted segment indices and orbit checks. -/
-def profiledCertificates : List ProfiledCertificate :=
+/-- Part 0 of the selected certificates. -/
+def profiledCertificates0 : List ProfiledCertificate :=
   [⟨"Atoms7/S2N2/C0/S5.lean", [14], false⟩,
    ⟨"Atoms7/S2N2/C0/S7.lean", [], true⟩,
    ⟨"Atoms7/S2N2/C0/S11.lean", [0, 1, 2, 3, 4, 5], true⟩,
@@ -169,8 +169,11 @@ def profiledCertificates : List ProfiledCertificate :=
    ⟨"Atoms7/S6N0/C0/S321.lean", [], true⟩,
    ⟨"Atoms7/S6N0/C0/S326.lean", [], true⟩,
    ⟨"Atoms7/S6N0/C0/S327.lean", [], true⟩,
-   ⟨"Atoms7/S6N0/C0/S328.lean", [], true⟩,
-   ⟨"Atoms7/S6N0/C0/S336.lean",
+   ⟨"Atoms7/S6N0/C0/S328.lean", [], true⟩]
+
+/-- Part 1 of the selected certificates. -/
+def profiledCertificates1 : List ProfiledCertificate :=
+  [⟨"Atoms7/S6N0/C0/S336.lean",
      [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23], true⟩,
    ⟨"Atoms7/S6N0/C0/S337.lean", [], true⟩,
    ⟨"Atoms7/S6N0/C0/S338.lean", [], true⟩,
@@ -315,8 +318,11 @@ def profiledCertificates : List ProfiledCertificate :=
      [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23], true⟩,
    ⟨"Atoms7/S6N0/C0/S551.lean",
      [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23], true⟩,
-   ⟨"Atoms7/S6N0/C0/S552.lean", [], true⟩,
-   ⟨"Atoms7/S6N0/C0/S553.lean",
+   ⟨"Atoms7/S6N0/C0/S552.lean", [], true⟩]
+
+/-- Part 2 of the selected certificates. -/
+def profiledCertificates2 : List ProfiledCertificate :=
+  [⟨"Atoms7/S6N0/C0/S553.lean",
      [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23], true⟩,
    ⟨"Atoms7/S6N0/C0/S554.lean", [], true⟩,
    ⟨"Atoms7/S6N0/C0/S555.lean", [], true⟩,
@@ -454,5 +460,9 @@ def profiledCertificates : List ProfiledCertificate :=
      [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23], true⟩,
    ⟨"Atoms7/S6N0/C0/S800.lean", [], true⟩,
    ⟨"Atoms7/S6N0/C1/S0.lean", [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], true⟩]
+
+/-- The selected certificate paths, weighted segment indices and orbit checks. -/
+def profiledCertificates : List ProfiledCertificate :=
+  profiledCertificates0 ++ (profiledCertificates1 ++ profiledCertificates2)
 
 end RACert

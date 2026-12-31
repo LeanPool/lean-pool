@@ -108,8 +108,9 @@ theorem lpsLeray_eLpNorm_conv_le {θ f : Vec3 → ℝ} (hθ : Continuous θ)
 theorem lpsLeray_memLp_conv {θ f : Vec3 → ℝ} (hθ : Continuous θ)
     (hθc : HasCompactSupport θ) (hf : MemLp f 2 volume) :
     MemLp (θ ⋆[ContinuousLinearMap.lsmul ℝ ℝ] f) 2 volume := by
-  exact memLp_iff.2 ((lpsLeray_eLpNorm_conv_le hθ hθc hf).trans_lt
-    (ENNReal.mul_lt_top ENNReal.ofReal_lt_top hf.eLpNorm_lt_top))
+  exact (memLp_iff_eLpNorm_of_pos (p := 2) (by norm_num)).2
+    ((lpsLeray_eLpNorm_conv_le hθ hθc hf).trans_lt
+      (ENNReal.mul_lt_top ENNReal.ofReal_lt_top hf.eLpNorm_lt_top))
 
 /-- Fubini normal form of the pairing of a convolution with an `L²` function. -/
 private theorem lpsLeray_integral_conv_mul {θ f h : Vec3 → ℝ} (hθ : Continuous θ)

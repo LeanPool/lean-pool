@@ -163,7 +163,7 @@ def Payoff.obsList : Payoff ι → List (ι × ℝ≥0)
 infimum of the times at which the observation is in `A`, so it is attained when the path is right
 continuous and `A` closed. -/
 noncomputable def Scenario.hitTime (s : Scenario ι) (i : ι) (A : Set ℝ) : WithTop ℝ≥0 :=
-  MeasureTheory.hittingAfter (fun u (s : Scenario ι) ↦ s i u) A 0 s
+  Function.hittingAfter (s i) A 0
 
 /-- A contract: what gets paid, when, built from `Payoff`s by combination. -/
 inductive Contract (ι : Type*) where
@@ -185,7 +185,7 @@ noncomputable def Contract.cashflows (s : Scenario ι) :
   | .zero => []
   | .pay t a => [(t, a.eval s)]
   | .payAtHit i A a =>
-      WithTop.recTopCoe (C := fun _ ↦ List (ℝ≥0 × ℝ)) [] (fun τ ↦ [(τ, a.eval s)])
+      WithTop.recTopCoe (motive := fun _ ↦ List (ℝ≥0 × ℝ)) [] (fun τ ↦ [(τ, a.eval s)])
         (s.hitTime i A)
   | .both a b => cashflows s a ++ cashflows s b
   | .scale c a => (cashflows s a).map fun p ↦ (p.1, c * p.2)

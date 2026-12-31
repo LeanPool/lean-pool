@@ -176,7 +176,7 @@ theorem integerSites_card_le_exp {K S : Type*} [Fintype K] [Fintype S]
     _ ≤ (Real.exp (P+5))^Fintype.card K :=
       pow_le_pow_left₀ (Nat.cast_nonneg _) (by simpa only [Nat.cast_add,
         Nat.cast_mul, Nat.cast_ofNat, Nat.cast_one] using hbase) _
-    _ = Real.exp ((Fintype.card K : ℝ)*(P+5)) := (Real.exp_nat_mul _ _).symm
+    _ = Real.exp ((Fintype.card K : ℝ)*(P+5)) := (Real.exp_natCast_mul _ _).symm
     _ ≤ _ := Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_right hK (by linarith))
 
 end Erdos3

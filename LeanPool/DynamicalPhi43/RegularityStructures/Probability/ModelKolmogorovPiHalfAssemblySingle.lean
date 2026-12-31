@@ -114,7 +114,7 @@ theorem piHalf_single_moment (𝒯 : RegularityStructure ι) (γ κbar θ : ℝ)
           (fun j' w => hV.1.1 j' w _ hs.1) (fun j' w => hV.1.2.1 k j' _ w))).2
     refine hmom.trans ?_
     rw [hord]
-    refine pow_le_pow_left' (ENNReal.ofReal_le_ofReal ?_) q
+    refine pow_le_pow_left (ENNReal.ofReal_le_ofReal ?_) q
     have h2 : max 1 C ≤ max 1 Cbar := max_le_max le_rfl hCb
     have hs0 := Real.rpow_nonneg (piHalfScale_pos j).le ((𝒯.deg i + κbar) / 4)
     have h5 := K.hc₀

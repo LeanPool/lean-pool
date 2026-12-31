@@ -953,7 +953,7 @@ theorem fibreCoefficient_prefix_majorant (ρ B : ℝ≥0∞)
       _ ≤ (26 * ρ) * (B + (B + 8) * 1 + B * 1 ^ 2) := by
         exact mul_le_mul' le_rfl (add_le_add
           (add_le_add le_rfl (mul_le_mul' le_rfl ih))
-          (mul_le_mul' le_rfl (pow_le_pow_left' ih 2)))
+          (mul_le_mul' le_rfl (pow_le_pow_left ih 2)))
       _ = (26 * ρ) * (3 * B + 8) := by ring
       _ ≤ 1 := hsmall
 

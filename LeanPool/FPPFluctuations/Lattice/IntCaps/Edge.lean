@@ -31,7 +31,7 @@ open scoped ENNReal
 
 theorem intCaps_abs_secant_add_le (μ : PtNorm 1) {n w Q t : ℝ} (hn : 0 < n) (hw : 0 < w)
     (heq : n * secondDiff μ t (w / n) = Q) :
-    |symmSecant μ t (w / n)| + Q / w ≤ μ.1 (pt2 0 1) := by
+    |symmSecant μ t (w / n)| + Q / w ≤ μ.val (pt2 0 1) := by
   let u := w / n
   have hu : 0 < u := div_pos hw hn
   have hp := (le_abs_self (slopeCost μ (t + u) - slopeCost μ t)).trans

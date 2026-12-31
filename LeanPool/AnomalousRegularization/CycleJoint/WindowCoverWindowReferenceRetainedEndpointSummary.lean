@@ -471,16 +471,10 @@ local instance coverReferenceRetainedEndpointFluxCarrierModuleAllMoments (i : ι
     Module ℝ (PlaneTimeAllMomentCarrier (E := PiLp 2 (fun _ : Fin 2 => h i))
       k ϖ ρ 0 μ) := inferInstance
 
-theorem windowCover_reference_retained_linear_endpoint_all_moments_bound (D Ks Kmax Jchart Jm : ℕ)
-    (hchart : Kmax + D + 2 ≤ Jchart) (hmol : Kmax + D + 2 ≤ Jm)
-    (Cm Cchart CG : ℕ → ℝ) :
-    let Cjet : ℕ → ℝ := fun r => max (CG r) 0
-    let Cflow := 1 + ∑ j ∈ Finset.range (Jchart + 2), |preparationFlowJetConstant Cchart j|
-    let Cpiola := compConst Cflow (Kmax + D) * Cflow
-    let CRemainder := nativeArrayUniformTransportPrice (Kmax + D) D Kmax Cpiola *
-      naturalRemainderChartPrice Ks Kmax Jchart Cchart
-    let Cgraph := pointwiseOriginalRemainderGraphConstant Ks Kmax ((D : ℝ) * CRemainder) Cm
-    ∃ Cprep CT CR Cterminal : ℝ, 1 ≤ Cprep ∧ 0 ≤ CT ∧ 0 ≤ CR ∧ 0 ≤ Cterminal ∧
+/-- The reference retained linear endpoint estimate for fixed preparation and residual constants. -/
+abbrev ReferenceRetainedLinearEndpointEstimate
+    (D Ks Kmax Jchart Jm : ℕ) (Cm Cchart CG Cjet : ℕ → ℝ)
+    (Cgraph Cprep CT CR Cterminal : ℝ) : Prop :=
       ∀ (α q : ℝ) (Λ m : ℕ) (ζfast : ℝ → ℝ) (_hζ : IsFastProfile ζfast) (Φ : ℕ → ℝ → Vec 2 → ℝ)
         (hφ : IsAdmissibleStream (Φ (m - 1)))
         (tS tZ Cpad Cage : ℝ) (Npad : ℕ) (l₀ : ℤ) (P : ℕ)
@@ -641,7 +635,20 @@ theorem windowCover_reference_retained_linear_endpoint_all_moments_bound (D Ks K
           ENNReal.ofReal ((planeSourceRankScale.{u, v} n Kmax Cjet Cw D (Cprep * θ)) ^ (2 * H)) *
             (256 * ENNReal.ofReal (planeScalarSquaredConstant.{u, v} n Kmax Cjet Cw) *
               (coupledRetainedResidualPrice (C * (1 + θcap ^ 2)) cm cs ct J H *
-              (ζcap ^ (2 * (Ks + 1)) + η ^ (2 * (J + 1))) * G0 ξ)) := by
+              (ζcap ^ (2 * (Ks + 1)) + η ^ (2 * (J + 1))) * G0 ξ))
+
+theorem windowCover_reference_retained_linear_endpoint_all_moments_bound (D Ks Kmax Jchart Jm : ℕ)
+    (hchart : Kmax + D + 2 ≤ Jchart) (hmol : Kmax + D + 2 ≤ Jm)
+    (Cm Cchart CG : ℕ → ℝ) :
+    let Cjet : ℕ → ℝ := fun r => max (CG r) 0
+    let Cflow := 1 + ∑ j ∈ Finset.range (Jchart + 2), |preparationFlowJetConstant Cchart j|
+    let Cpiola := compConst Cflow (Kmax + D) * Cflow
+    let CRemainder := nativeArrayUniformTransportPrice (Kmax + D) D Kmax Cpiola *
+      naturalRemainderChartPrice Ks Kmax Jchart Cchart
+    let Cgraph := pointwiseOriginalRemainderGraphConstant Ks Kmax ((D : ℝ) * CRemainder) Cm
+    ∃ Cprep CT CR Cterminal : ℝ, 1 ≤ Cprep ∧ 0 ≤ CT ∧ 0 ≤ CR ∧ 0 ≤ Cterminal ∧
+      ReferenceRetainedLinearEndpointEstimate.{u, v, w, x, y} D Ks Kmax Jchart Jm Cm Cchart CG Cjet
+        Cgraph Cprep CT CR Cterminal := by
   intro Cjet Cflow Cpiola CRemainder Cgraph
   have hm := windowCover_reference_feedback_maps.{u, v, w, x}
     D Kmax Jchart Jm hchart hmol Cm Cchart
@@ -784,17 +791,10 @@ local instance coverWindowReferenceRetainedEndpointFluxCarrierModuleAllMoments (
     Module ℝ (PlaneTimeAllMomentCarrier (E := PiLp 2 (fun _ : Fin 2 => h i))
       k ϖ ρ 0 μ) := inferInstance
 
-theorem windowCover_window_reference_retained_linear_endpoint_all_moments_bound (D Ks Kmax Jchart
-  Jm : ℕ)
-    (hchart : Kmax + D + 2 ≤ Jchart) (hmol : Kmax + D + 2 ≤ Jm)
-    (Cm Cchart CG : ℕ → ℝ) :
-    let Cjet : ℕ → ℝ := fun r => max (CG r) 0
-    let Cflow := 1 + ∑ j ∈ Finset.range (Jchart + 2), |preparationFlowJetConstant Cchart j|
-    let Cpiola := compConst Cflow (Kmax + D) * Cflow
-    let CRemainder := nativeArrayUniformTransportPrice (Kmax + D) D Kmax Cpiola *
-      naturalRemainderChartPrice Ks Kmax Jchart Cchart
-    let Cgraph := pointwiseOriginalRemainderGraphConstant Ks Kmax ((D : ℝ) * CRemainder) Cm
-    ∃ Cprep CT CR Cterminal : ℝ, 1 ≤ Cprep ∧ 0 ≤ CT ∧ 0 ≤ CR ∧ 0 ≤ Cterminal ∧
+/-- The reference retained linear endpoint estimate for fixed preparation and residual constants. -/
+abbrev WindowReferenceRetainedLinearEndpointEstimate
+    (D Ks Kmax Jchart Jm : ℕ) (Cm Cchart CG Cjet : ℕ → ℝ)
+    (Cgraph Cprep CT CR Cterminal : ℝ) : Prop :=
       ∀ (α q : ℝ) (Λ m : ℕ) (ζfast : ℝ → ℝ) (_hζ : IsFastProfile ζfast) (Φ : ℕ → ℝ → Vec 2 → ℝ)
         (hφ : IsAdmissibleStream (Φ (m - 1)))
         (tS tZ Cpad Cage : ℝ) (Npad : ℕ) (l₀ : ℤ) (P : ℕ)
@@ -955,7 +955,22 @@ theorem windowCover_window_reference_retained_linear_endpoint_all_moments_bound 
           ENNReal.ofReal ((planeSourceRankScale.{u, v} n Kmax Cjet Cw D (Cprep * θ)) ^ (2 * H)) *
             (256 * ENNReal.ofReal (planeScalarSquaredConstant.{u, v} n Kmax Cjet Cw) *
               (coupledRetainedResidualPrice (C * (1 + θcap ^ 2)) cm cs ct J H *
-              (ζcap ^ (2 * (Ks + 1)) + η ^ (2 * (J + 1))) * G0 ξ)) := by
+              (ζcap ^ (2 * (Ks + 1)) + η ^ (2 * (J + 1))) * G0 ξ))
+
+theorem windowCover_window_reference_retained_linear_endpoint_all_moments_bound (D Ks Kmax Jchart
+  Jm : ℕ)
+    (hchart : Kmax + D + 2 ≤ Jchart) (hmol : Kmax + D + 2 ≤ Jm)
+    (Cm Cchart CG : ℕ → ℝ) :
+    let Cjet : ℕ → ℝ := fun r => max (CG r) 0
+    let Cflow := 1 + ∑ j ∈ Finset.range (Jchart + 2), |preparationFlowJetConstant Cchart j|
+    let Cpiola := compConst Cflow (Kmax + D) * Cflow
+    let CRemainder := nativeArrayUniformTransportPrice (Kmax + D) D Kmax Cpiola *
+      naturalRemainderChartPrice Ks Kmax Jchart Cchart
+    let Cgraph := pointwiseOriginalRemainderGraphConstant Ks Kmax ((D : ℝ) * CRemainder) Cm
+    ∃ Cprep CT CR Cterminal : ℝ, 1 ≤ Cprep ∧ 0 ≤ CT ∧ 0 ≤ CR ∧ 0 ≤ Cterminal ∧
+      WindowReferenceRetainedLinearEndpointEstimate.{u, v, w, x, y} D Ks Kmax Jchart Jm
+        Cm Cchart CG Cjet
+        Cgraph Cprep CT CR Cterminal := by
   intro Cjet Cflow Cpiola CRemainder Cgraph
   have hm := windowCover_window_reference_feedback_maps.{u, v, w, x}
     D Kmax Jchart Jm hchart hmol Cm Cchart

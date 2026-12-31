@@ -23,8 +23,8 @@ open scoped unitInterval
 
 namespace unitIAux
 
-lemma zero_le (T : I) : ⟨0, unitInterval.zero_mem⟩ ≤ T := Subtype.coe_le_coe.mp T.2.1
-lemma le_one (T : I) : T ≤ ⟨1, unitInterval.one_mem⟩:= Subtype.coe_le_coe.mp T.2.2
+lemma zero_le (T : I) : ⟨0, unitInterval.zero_mem⟩ ≤ T := Subtype.coe_le_coe.mp T.property.1
+lemma le_one (T : I) : T ≤ ⟨1, unitInterval.one_mem⟩:= Subtype.coe_le_coe.mp T.property.2
 
 lemma double_pos_of_pos {T : I} (hT₀ : 0 < T) : 0 < (2 * T : ℝ) :=
   mul_pos two_pos hT₀
@@ -32,14 +32,14 @@ lemma double_sigma_pos_of_lt_one {T : I} (hT₁ : T < 1) : 0 < (2 * (1 - T) : �
   mul_pos two_pos (by simpa using hT₁)
 
 lemma double_mem_I {t : I} (ht : ↑t ≤ (2⁻¹ : ℝ)) : 2 * (t : ℝ) ∈ I :=
-  ⟨by nlinarith [t.2.1], by nlinarith⟩
+  ⟨by nlinarith [t.property.1], by nlinarith⟩
 
 lemma double_sub_one_mem_I {t : I} (ht : (2⁻¹ : ℝ) ≤ ↑t) : 2 * (t : ℝ) - 1 ∈ I :=
-  ⟨by nlinarith, by nlinarith [t.2.2]⟩
+  ⟨by nlinarith, by nlinarith [t.property.2]⟩
 
 lemma interp_left_le_of_le (T : I) {a b : I} (hab : a ≤ b) :
     (σ T : ℝ) * ↑a + ↑T ≤ (σ T : ℝ) * ↑b + ↑T := by
-  have hσT : (0 : ℝ) ≤ σ T := (σ T).2.1
+  have hσT : (0 : ℝ) ≤ σ T := (σ T).property.1
   have hab' : (a : ℝ) ≤ b := hab
   nlinarith
 
@@ -68,7 +68,7 @@ lemma has_T_half {t₀ t₁ : I} (γ : Path t₀ t₁) (ht₀ : ↑t₀ < (2⁻�
   have hT₁ : T ≠ 1 := by
     rintro ⟨rfl⟩
     simp_all
-  exact ⟨lt_iff_le_and_ne.mpr ⟨T.2.1, hT₀⟩, lt_iff_le_and_ne.mpr ⟨T.2.2, hT₁⟩, hT⟩
+  exact ⟨lt_iff_le_and_ne.mpr ⟨T.property.1, hT₀⟩, lt_iff_le_and_ne.mpr ⟨T.property.2, hT₁⟩, hT⟩
 end
 
 end

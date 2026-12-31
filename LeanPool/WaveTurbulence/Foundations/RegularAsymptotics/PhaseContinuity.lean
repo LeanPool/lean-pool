@@ -15,7 +15,7 @@ open scoped Topology
 
 /-- The box of free branching times prescribed by the layer windows. -/
 noncomputable def freeTimeBox {w : ℕ} (LG : LayeredGarden w) : Set (LG.garden.FreeBranch → ℝ) :=
-  Set.pi Set.univ fun b => Icc (LG.layer b.1.toNode : ℝ) (LG.layer b.1.toNode + 1)
+  Set.pi Set.univ fun b => Icc (LG.layer b.val.toNode : ℝ) (LG.layer b.val.toNode + 1)
 
 /-- The pointwise form of the unit-box domination in snapshot-7 norm_phaseIntegral_le. -/
 theorem norm_phaseIntegrand_le_box {w d : ℕ} (L γ δ : ℝ) (LG : LayeredGarden w)
@@ -26,11 +26,11 @@ theorem norm_phaseIntegrand_le_box {w d : ℕ} (L γ δ : ℝ) (LG : LayeredGard
   classical
   by_cases hD : LG.garden.extendTime s τ ∈ kDomain LG up s
   · have hτ : τ ∈ freeTimeBox LG := fun b _ => by
-      have h := hD b.1
-      have he : LG.garden.extendTime s τ b.1 = τ b := by
+      have h := hD b.val
+      have he : LG.garden.extendTime s τ b.val = τ b := by
         unfold Garden.extendTime
         split
-        · exact absurd ‹_› b.2
+        · exact absurd ‹_› b.property
         · rfl
       rw [he] at h
       exact ⟨h.1.le, h.2.1.le⟩

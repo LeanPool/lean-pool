@@ -530,7 +530,7 @@ private theorem coarseBlockMatrix_translateSet_intTranslation_respCoeffMinus {d 
   rw [coarseBlockMatrix_translateSet_eq_translateCoeffField]
   apply coarseBlockMatrix_congr_of_ae_eq
   apply ae_restrict_of_ae
-  filter_upwards [Source.AKL.translateField_ae zz a.1] with x hxpt
+  filter_upwards [Source.AKL.translateField_ae zz a.val] with x hxpt
   exact (congrArg (fun M : Mat d => M - respg F) hxpt).symm
 
 /-- The coarse block of the recentred field `a_+ = aᵀ + g` on the integer translate of a set is
@@ -544,7 +544,7 @@ private theorem coarseBlockMatrix_translateSet_intTranslation_respCoeffPlus {d :
   rw [coarseBlockMatrix_translateSet_eq_translateCoeffField]
   apply coarseBlockMatrix_congr_of_ae_eq
   apply ae_restrict_of_ae
-  filter_upwards [Source.AKL.translateField_ae zz a.1] with x hxpt
+  filter_upwards [Source.AKL.translateField_ae zz a.val] with x hxpt
   exact (congrArg (fun M : Mat d => matTranspose M + respg F) hxpt).symm
 
 /-- Stationarity of a scalar functional of the coefficient field: precomposing with an integer

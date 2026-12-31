@@ -466,7 +466,7 @@ lemma lm_sum_union_le (A B : Finset Formula) :
 lemma lm_sum_Dset_le_tests {α : Program} {F : List Formula} {δ : List Program}
     (in_D : (F, δ) ∈ Dset α) :
     ∑ ψ ∈ F.toFinset, lmOfFormula ψ
-      ≤ ((testsOfProgram α).attach.map (fun τ => lmOfFormula τ.1)).sum := by
+      ≤ ((testsOfProgram α).attach.map (fun τ => lmOfFormula τ.val)).sum := by
   have tri : ∀ x ∈ F, x = ⊥ ∨ x ∈ testsOfProgram α ∨ lmOfFormula x = 0 := by
     intro x hx
     rcases Dset_mem_test α x in_D hx with ⟨τ, τ_in, rfl⟩
@@ -479,7 +479,8 @@ lemma lm_sum_Dset_le_tests {α : Program} {F : List Formula} {δ : List Program}
 /-- Unfolding the measure of a diamond with a non-atomic program. -/
 lemma lm_dia_eq {α : Program} {φ : Formula} (h : ¬ α.isAtomic) :
     lmOfFormula (~⌈α⌉φ)
-      = 1 + lmOfFormula (~φ) + ((testsOfProgram α).attach.map (fun τ => lmOfFormula τ.1)).sum := by
+      = 1 + lmOfFormula (~φ) +
+          ((testsOfProgram α).attach.map (fun τ => lmOfFormula τ.val)).sum := by
   cases α <;> simp_all [Program.isAtomic]
 
 /-- One-sided local rules strictly decrease the measure sum. -/

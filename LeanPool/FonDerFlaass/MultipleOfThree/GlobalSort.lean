@@ -8,6 +8,7 @@ module
 public import LeanPool.FonDerFlaass.MultipleOfThree.Basic
 public import Mathlib.Data.List.Sort
 public import Mathlib.Data.List.NodupEquivFin
+public import Batteries.Data.List.Pairwise
 
 /-! # Global Sort -/
 

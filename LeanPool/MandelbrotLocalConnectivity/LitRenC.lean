@@ -54,14 +54,19 @@ private lemma positive_interval_simplyConnected {T : ℝ} (hT : 0 < T) :
     (convex_Ioo 0 T).contractibleSpace ⟨T / 2, by linarith, by linarith⟩
   exact (inferInstance : SimplyConnectedSpace (Ioo (0 : ℝ) T))
 
+private lemma tendsto_div_pow_nhdsGT_zero {q s : ℝ} (hq : 1 < q) (hs : 0 < s) :
+    Tendsto (fun j : ℕ => s / q ^ j) atTop (𝓝[>] 0) := by
+  have hq0 : 0 < q := one_pos.trans hq
+  refine tendsto_nhdsWithin_iff.2 ⟨?_, Eventually.of_forall fun j => mem_Ioi.2 (by positivity)⟩
+  have h := (tendsto_pow_atTop_atTop_of_one_lt hq).inv_tendsto_atTop.const_mul s
+  rw [mul_zero] at h; exact h.congr fun j => by simp only [Pi.inv_apply]; rw [div_eq_mul_inv]
+
 /-- **An arc outside the filled Julia set that is mapped into itself lands at the landing point of
 the ray `0`.** -/
-theorem arc_lands {Y : ℂ → ℂ → ℂ} (hY : RecordWire.Boe Y) {y b v : ℂ} (h0 : Gr y 0 = 0)
-    (hb : Tendsto (Crossing.rayG (fun w => Y w y) 0) (𝓝[>] 0) (𝓝 b))
-    {γ : ℝ → ℂ} {T q : ℝ} (hT : 0 < T) (hq : 2 ≤ q) (hc : ContinuousOn γ (Ioo 0 T))
-        (hpos : ∀ t ∈ Ioo 0 T, 0 < Gr y (γ t)) (hinv : ∀ t, 0 < t → q * t < T → f y (γ t) =
-        γ (q * t))
-    (hv : Tendsto γ (𝓝[>] 0) (𝓝 v)) : v = b := by
+theorem arc_lands {Y : ℂ → ℂ → ℂ} (hY : RecordWire.Boe Y) {y b v : ℂ} (h0 : Gr y 0 = 0) (hb :
+    Tendsto (Crossing.rayG (fun w => Y w y) 0) (𝓝[>] 0) (𝓝 b)) {γ : ℝ → ℂ} {T q : ℝ} (hT : 0 < T)
+    (hq : 2 ≤ q) (hc : ContinuousOn γ (Ioo 0 T)) (hpos : ∀ t ∈ Ioo 0 T, 0 < Gr y (γ t)) (hinv : ∀
+    t, 0 < t → q * t < T → f y (γ t) = γ (q * t)) (hv : Tendsto γ (𝓝[>] 0) (𝓝 v)) : v = b := by
   set B : ℂ → ℂ := fun w => Y w y with hB
   set D : Set ℂ := {w | 1 < ‖w‖} with hD
   have hDo : IsOpen D := isOpen_lt continuous_const continuous_norm
@@ -92,9 +97,8 @@ theorem arc_lands {Y : ℂ → ℂ → ℂ} (hY : RecordWire.Boe Y) {y b v : ℂ
     refine hBi a3 a5 ?_
     rw [a4, ← hinv t ht h1, ← a2]; exact hY.dyn _ y a1 (hgr _ a1)
   -- the logarithm
-  obtain ⟨ζ, hζ, hζe⟩ :=
-    Complex.exists_continuousOn_eqOn_exp_comp (positive_interval_simplyConnected hT) isOpen_Ioo hwc
-    (by
+  obtain ⟨ζ, hζ, hζe⟩ := Complex.exists_continuousOn_eqOn_exp_comp
+    (positive_interval_simplyConnected hT) isOpen_Ioo hwc (by
     rintro ⟨t, ht, h1⟩
     have h2 : 1 < ‖w t‖ := (hwD t ht).1
     rw [h1, norm_zero] at h2; linarith)
@@ -110,7 +114,7 @@ theorem arc_lands {Y : ℂ → ℂ → ℂ} (hY : RecordWire.Boe Y) {y b v : ℂ
     have h1 : ∀ t ∈ Ioo 0 (T / q), ∃ m : ℤ, 2 * ζ t - ζ (q * t) = m * (2 * π * I) := fun t ht => by
       obtain ⟨a1, a2⟩ := hsub t ht
       have h2 : exp (2 * ζ t) = exp (ζ (q * t)) := by
-        rw [hζe' _ a2, hw2 t a1.1 a2.2, ← hζe' t a1, ← Complex.exp_nat_mul]; norm_num
+        rw [hζe' _ a2, hw2 t a1.1 a2.2, ← hζe' t a1, ← Complex.exp_natCast_mul]; norm_num
       obtain ⟨m, hm⟩ := Complex.exp_eq_exp_iff_exists_int.1 h2
       exact ⟨m, by rw [hm]; ring⟩
     have hcont : ContinuousOn (fun t => ((2 * ζ t - ζ (q * t)) / (2 * π * I)).re) (Ioo 0 (T / q))
@@ -234,11 +238,8 @@ theorem arc_lands {Y : ℂ → ℂ → ℂ} (hY : RecordWire.Boe Y) {y b v : ℂ
         _)) (by positivity)).1 h9)
   -- on the positive axis they converge to `b`
   have hray : ∀ s : ℝ, 0 < s → Tendsto (fun j : ℕ => E j (s : ℂ)) atTop (𝓝 b) := fun s hs => by
-    have h1 : Tendsto (fun j : ℕ => s / 2 ^ j) atTop (𝓝[>] 0) := by
-      refine tendsto_nhdsWithin_iff.2 ⟨?_, Eventually.of_forall fun j => mem_Ioi.2 (by positivity)⟩
-      have h2 := (tendsto_pow_atTop_atTop_of_one_lt (one_lt_two (α :=
-          ℝ))).inv_tendsto_atTop.const_mul s
-      rw [mul_zero] at h2; exact h2.congr fun j => by simp only [Pi.inv_apply]; rw [div_eq_mul_inv]
+    have h1 : Tendsto (fun j : ℕ => s / 2 ^ j) atTop (𝓝[>] 0) :=
+      tendsto_div_pow_nhdsGT_zero one_lt_two hs
     refine (hb.comp h1).congr fun j => ?_
     simp only [Function.comp, Crossing.rayG, hE]
     congr 2; push_cast; ring
@@ -260,11 +261,8 @@ theorem arc_lands {Y : ℂ → ℂ → ℂ} (hY : RecordWire.Boe Y) {y b v : ℂ
   have hζH : ζ₀ ∈ H := hre
   have h1 : Tendsto (fun j => E j ζ₀) 𝒰 (𝓝 b) := by have := hgl.tendsto_at hζH; rwa [hgc hζH]
       at this
-  have h2 : Tendsto (fun j : ℕ => γ (t₀ / q ^ j)) atTop (𝓝 v) := by
-    refine hv.comp (tendsto_nhdsWithin_iff.2 ⟨?_, Eventually.of_forall fun j => (hj j).1.1⟩)
-    have h3 := (tendsto_pow_atTop_atTop_of_one_lt (show 1 < q by
-        linarith)).inv_tendsto_atTop.const_mul t₀
-    rw [mul_zero] at h3; exact h3.congr fun j => by simp only [Pi.inv_apply]; rw [div_eq_mul_inv]
+  have h2 : Tendsto (fun j : ℕ => γ (t₀ / q ^ j)) atTop (𝓝 v) :=
+    hv.comp (tendsto_div_pow_nhdsGT_zero (by linarith) ht0.1)
   exact tendsto_nhds_unique ((h2.mono_left h𝒰).congr fun j => hγ j) h1
 
 end MLC.LitRen

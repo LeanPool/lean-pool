@@ -61,12 +61,12 @@ private theorem intPoint_pt2_sub (a b c d : ℝ) :
     ring
 
 private theorem intPoint_norm_le (μ : PtNorm 1) (a b c d : ℝ) :
-    μ.1 (pt2 a b) ≤ μ.1 (pt2 c d) +
-      (|a - c| * μ.1 (pt2 1 0) + |b - d| * μ.1 (pt2 0 1)) := by
-  have h := le_abs_self (μ.1 (pt2 a b) - μ.1 (pt2 c d))
-  have h' := μ.1.norm_sub_map_le_sub (pt2 a b) (pt2 c d)
+    μ.val (pt2 a b) ≤ μ.val (pt2 c d) +
+      (|a - c| * μ.val (pt2 1 0) + |b - d| * μ.val (pt2 0 1)) := by
+  have h := le_abs_self (μ.val (pt2 a b) - μ.val (pt2 c d))
+  have h' := μ.val.norm_sub_map_le_sub (pt2 a b) (pt2 c d)
   rw [Real.norm_eq_abs, intPoint_pt2_sub] at h'
-  have h'' := map_add_le_add μ.1 ((a - c) • pt2 1 0) ((b - d) • pt2 0 1)
+  have h'' := map_add_le_add μ.val ((a - c) • pt2 1 0) ((b - d) • pt2 0 1)
   simp only [map_smul_eq_mul, Real.norm_eq_abs] at h''
   linarith only [h, h', h'']
 
@@ -77,9 +77,9 @@ theorem intPoint_rounded_norm (μ : PtNorm 1) {n q w t H d : ℝ}
     let j := round (t * (m : ℝ) + w * d)
     (m : ℝ) * slopeCost μ ((j : ℝ) / m) ≤
       scLinear μ t (symmSecant μ t (w / n)) (vtx m j - vtx 0 0) + q * H +
-        (μ.1 (pt2 1 0) + 2 * μ.1 (pt2 0 1) + |slopeCost μ t|) := by
+        (μ.val (pt2 1 0) + 2 * μ.val (pt2 0 1) + |slopeCost μ t|) := by
   intro j
-  let V := μ.1 (pt2 0 1)
+  let V := μ.val (pt2 0 1)
   have hV : 0 ≤ V := apply_nonneg _ _
   let b := symmSecant μ t (w / n)
   have hb : |b| ≤ V := intCut_abs_secant_le μ t (div_pos hw hn)
@@ -100,7 +100,7 @@ theorem intPoint_rounded_norm (μ : PtNorm 1) {n q w t H d : ℝ}
   have hr := int_reduced_norm μ hn hq hw hH t d heq
   have hbound := le_trans (le_abs_self _)
     (((reducedSlopeCost_bounds μ (div_pos hw hn) hsec).2.2.2.1 _ hd').trans hd')
-  have hnorm : μ.1 (pt2 (n * H) (t * (n * H) + w * d)) ≤
+  have hnorm : μ.val (pt2 (n * H) (t * (n * H) + w * d)) ≤
       n * H * slopeCost μ t + b * (w * d) + q * H := by
     have hh := mul_le_mul_of_nonneg_left hbound hH.le
     rw [mul_one, ← hr] at hh
@@ -108,7 +108,7 @@ theorem intPoint_rounded_norm (μ : PtNorm 1) {n q w t H d : ℝ}
     change _ - (n * H * slopeCost μ t + b * (w * d)) ≤ H * q at hh'
     linarith only [hh', mul_comm H q]
   have hround := intPoint_norm_le μ m j (n * H) (t * (n * H) + w * d)
-  have hxnorm := mul_le_mul_of_nonneg_right hmerr (apply_nonneg μ.1 (pt2 1 0))
+  have hxnorm := mul_le_mul_of_nonneg_right hmerr (apply_nonneg μ.val (pt2 1 0))
   have hynorm := mul_le_mul_of_nonneg_right hy hV
   have ha : (n * H - (m : ℝ)) * slopeCost μ t ≤ |slopeCost μ t| := by
     calc
@@ -125,7 +125,7 @@ theorem intPoint_rounded_norm (μ : PtNorm 1) {n q w t H d : ℝ}
         ring
       _ ≤ V / 2 := by
         simpa only [mul_one_div] using mul_le_mul hb hj (abs_nonneg _) hV
-  have hpt : μ.1 (pt2 m (j : ℝ)) = (m : ℝ) * slopeCost μ ((j : ℝ) / m) := by
+  have hpt : μ.val (pt2 m (j : ℝ)) = (m : ℝ) * slopeCost μ ((j : ℝ) / m) := by
     have e : (m : ℝ) • pt2 1 ((j : ℝ) / m) = pt2 m (j : ℝ) := by
       rw [apGeom_pt2_smul, mul_one, mul_div_cancel₀ _ hm.ne']
     rw [← e, map_smul_eq_mul, Real.norm_of_nonneg hm.le]
@@ -135,7 +135,7 @@ theorem intPoint_rounded_norm (μ : PtNorm 1) {n q w t H d : ℝ}
       (m : ℝ) * slopeCost μ t + b * ((j : ℝ) - t * m) := by
     simp [scLinear, vtx]
   rw [hlin]
-  change _ ≤ _ + _ + (μ.1 (pt2 1 0) + 2 * V + _)
+  change _ ≤ _ + _ + (μ.val (pt2 1 0) + 2 * V + _)
   linarith only [hround, hxnorm, hynorm, hnorm, ha, hc]
 
 end FPPLattice

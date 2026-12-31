@@ -10,6 +10,7 @@ public import LeanPool.SeveralComplexVariables.SeveralComplexVariables.Circular
 public import LeanPool.SeveralComplexVariables.SeveralComplexVariables.IdentityPrinciple
 public import LeanPool.SeveralComplexVariables.SeveralComplexVariables.LocallyUniform
 public import LeanPool.SeveralComplexVariables.SeveralComplexVariables.RemovableSingularity.Cauchy
+import Mathlib.Analysis.Analytic.Uniqueness
 
 /-!
 # Homogeneous expansion and continuation on circular domains

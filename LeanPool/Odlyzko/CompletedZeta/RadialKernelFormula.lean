@@ -84,7 +84,7 @@ variable [IsTotallyComplex K]
 open Classical in
 theorem prod_complexPlace_eq_prod_infinitePlace
     (f : InfinitePlace K → ℝ) :
-    (∏ w : {w : InfinitePlace K // IsComplex w}, f w.1) =
+    (∏ w : {w : InfinitePlace K // IsComplex w}, f w.val) =
       ∏ w : InfinitePlace K, f w := by
   classical
   symm
@@ -119,7 +119,7 @@ theorem prod_expMapBasis_eq_exp_half_finrank
             (Module.finrank ℚ K : ℝ)) := by
     rw [prod_infinitePlace_sq_eq_norm_mixedSpaceOfRealSpace K _
       (fun w ↦ (expMapBasis_pos y w).le),
-      norm_expMapBasis, ← Real.exp_nat_mul]
+      norm_expMapBasis, ← Real.exp_natCast_mul]
     grind
   have hright :
       0 < Real.exp

@@ -42,7 +42,7 @@ theorem corActivate_walkIn_take_drop {A : Set (Edge 1)} {u v : Vertex 1}
 
 theorem corActivate_mem_edge_of_walkIn {A : Set (Edge 1)} {u v : Vertex 1}
     {γ : (latticeGraph 1).Walk u v} (hγ : corWalkIn A γ)
-    {e : Edge 1} (he : e.1 ∈ γ.edges) : e ∈ A := by
+    {e : Edge 1} (he : e.val ∈ γ.edges) : e ∈ A := by
   rw [Walk.edges, List.mem_map] at he
   obtain ⟨d, hd, heq⟩ := he
   exact (Subtype.ext heq : (⟨d.edge, d.edge_mem⟩ : Edge 1) = e) ▸ hγ d hd

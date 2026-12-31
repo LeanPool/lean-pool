@@ -99,7 +99,7 @@ theorem full (dim : Module.finrank ℝ E = n) : BallPair n (univ : Set (Ball E))
     change Subtype.val '' (univ : Set (closedUnitBall E)) = _
     rw [image_univ, Subtype.range_coe]
   let p := CompactGraph.ofInjection (X := Ball E) isCompact_univ Subtype.val
-    continuous_subtype_val.continuousOn himage Subtype.val_injective.injOn
+    continuous_subtypeVal.continuousOn himage Subtype.val_injective.injOn
   apply (cube dim).copy (subset_univ _) p.symm (p.matchesSymm ?_)
   rintro x y h
   obtain ⟨-, rfl⟩ := CompactGraph.ofInjection_iff.mp (show p.rel x y from h)

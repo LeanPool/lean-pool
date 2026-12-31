@@ -155,7 +155,7 @@ theorem continuous_blockEnergyAverage_affineField
   have hf : Continuous f := by
     apply (quadraticEnergy_continuous
       (energyBilinOfOperator system.toMuOperatorRealization.operator)).comp
-    simpa [f] using! (continuous_const.add continuous_subtype_val)
+    simpa [f] using! (continuous_const.add continuous_subtypeVal)
   convert hf using 1
   funext Y
   exact (R.quadraticEnergy_const_add_eq_blockEnergyAverage_affineField system P Y).symm
@@ -178,9 +178,6 @@ theorem muCandidate_eq_sInf_blockEnergyAverage_affineField_denseSeq
   let s : Set ℝ := Set.range
     (fun n : ℕ => f (TopologicalSpace.denseSeq ↥R.correctionSpace n))
   let t : Set ℝ := Set.range f
-  have hs_nonempty : s.Nonempty := by
-    refine ⟨f (TopologicalSpace.denseSeq ↥R.correctionSpace 0), ?_⟩
-    exact ⟨0, rfl⟩
   have hs_subset : s ⊆ t := by
     rintro x ⟨n, rfl⟩
     exact ⟨TopologicalSpace.denseSeq ↥R.correctionSpace n, rfl⟩
@@ -215,7 +212,7 @@ theorem muCandidate_eq_sInf_blockEnergyAverage_affineField_denseSeq
   have hs_isGLB : IsGLB s (H.muCandidate P) :=
     (isGLB_iff_of_subset_of_subset_closure hs_subset ht_subset_closure).2 ht_isGLB
   symm
-  exact hs_isGLB.csInf_eq hs_nonempty
+  exact hs_isGLB.sInf_eq
 
 theorem muCandidate_eq_iInf_blockEnergyAverage_affineField_denseSeq
     (R : MuCorrectionSpaceRecoveryData U)

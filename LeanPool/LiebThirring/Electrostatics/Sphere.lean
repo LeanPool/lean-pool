@@ -42,7 +42,7 @@ instance instIsProbabilityMeasureUnitSphereMeasure : IsProbabilityMeasure unitSp
 
 theorem measurable_shellMap (a : Position) (r : ℝ) :
     Measurable (fun ω : sphere (0 : Position) 1 => a + r • (ω : Position)) :=
-  measurable_const.add (measurable_subtype_coe.const_smul r)
+  measurable_const.add (measurable_subtypeVal.const_smul r)
 
 instance instIsProbabilityMeasureShell (a : Position) (r : ℝ) : IsProbabilityMeasure (shell a r) :=
   by
@@ -79,7 +79,7 @@ theorem sphere_area : (volume : Measure Position).toSphere univ = ENNReal.ofReal
 
 theorem measurable_unitSphereRotation (Q : Position ≃ₗᵢ[ℝ] Position) :
     Measurable (unitSphereRotation Q) :=
-  (Q.continuous.measurable.comp measurable_subtype_coe).subtype_mk
+  (Q.continuous.measurable.comp measurable_subtypeVal).subtype_mk
 
 theorem map_toSphere_unitSphereRotation (Q : Position ≃ₗᵢ[ℝ] Position) :
     (volume : Measure Position).toSphere.map (unitSphereRotation Q) =

@@ -138,7 +138,7 @@ private theorem evalZeroSubtype_card_le_natDegree
   let rootEmbedding : {x : K // P.eval x = 0} ↪ P.roots.toFinset :=
     { toFun := fun x => ⟨x, by
         rw [Multiset.mem_toFinset, Polynomial.mem_roots hP]
-        exact x.2⟩
+        exact x.property⟩
       inj' := by
         intro x y h
         apply Subtype.ext
@@ -169,29 +169,29 @@ theorem torusCurveTorsionIntersection_card_le_firstOrder_mul_of_degreeOf_second_
   let : NeZero firstOrder := ⟨hfirstOrder.ne'⟩
   let : Fintype (rootsOfUnity firstOrder K) := Fintype.ofFinite _
   let T := fun x : rootsOfUnity firstOrder K =>
-    {y : K // (secondCoordinateSpecialization f (x.1 : K)).eval y = 0}
+    {y : K // (secondCoordinateSpecialization f (x.val : K)).eval y = 0}
   let embedding : {z // z ∈ S} ↪ Sigma T :=
     { toFun := fun z =>
-        ⟨⟨z.1.1, (mem_rootsOfUnity firstOrder z.1.1).2
-            (BGS.External.mem_torusCurveTorsionIntersection_iff.mp z.2).2.1⟩,
-          ⟨(z.1.2 : K), by
+        ⟨⟨z.val.1, (mem_rootsOfUnity firstOrder z.val.1).2
+            (BGS.External.mem_torusCurveTorsionIntersection_iff.mp z.property).2.1⟩,
+          ⟨(z.val.2 : K), by
             rw [secondCoordinateSpecialization_eval]
-            exact (BGS.External.mem_torusCurveTorsionIntersection_iff.mp z.2).1⟩⟩
+            exact (BGS.External.mem_torusCurveTorsionIntersection_iff.mp z.property).1⟩⟩
       inj' := by
         intro z w hzw
         apply Subtype.ext
         apply Prod.ext
         · exact congrArg (fun q : Sigma T => (q.1 : Kˣ)) hzw
         · apply Units.ext
-          exact congrArg (fun q : Sigma T => (q.2.1 : K)) hzw }
+          exact congrArg (fun q : Sigma T => (q.2.val : K)) hzw }
   have hFiber (x : rootsOfUnity firstOrder K) :
       Fintype.card (T x) ≤ secondDegree := by
     exact (evalZeroSubtype_card_le_natDegree
-      (secondCoordinateSpecialization f (x.1 : K))
+      (secondCoordinateSpecialization f (x.val : K))
       (secondCoordinateSpecialization_ne_zero_of_irreducible
-        hf hsecond (x.1 : K))).trans
+        hf hsecond (x.val : K))).trans
       ((secondCoordinateSpecialization_natDegree_le_degreeOf_second
-        f (x.1 : K)).trans hdegreeSecond)
+        f (x.val : K)).trans hdegreeSecond)
   calc
     S.card = Fintype.card {z // z ∈ S} := by simp
     _ ≤ Fintype.card (Sigma T) :=
@@ -246,17 +246,17 @@ def torusCurveTorsionIntersectionSwapEquiv
   classical
   let swapPoint : Kˣ × Kˣ → Kˣ × Kˣ := fun z => (z.2, z.1)
   refine
-    { toFun := fun z => ⟨swapPoint z.1, ?_⟩
-      invFun := fun z => ⟨swapPoint z.1, ?_⟩
+    { toFun := fun z => ⟨swapPoint z.val, ?_⟩
+      invFun := fun z => ⟨swapPoint z.val, ?_⟩
       left_inv := ?_
       right_inv := ?_ }
   · rw [BGS.External.mem_torusCurveTorsionIntersection_iff]
-    have hz := BGS.External.mem_torusCurveTorsionIntersection_iff.mp z.2
+    have hz := BGS.External.mem_torusCurveTorsionIntersection_iff.mp z.property
     exact ⟨by
       simpa [swapPoint] using hz.1,
       hz.2.2, hz.2.1⟩
   · rw [BGS.External.mem_torusCurveTorsionIntersection_iff]
-    have hz := BGS.External.mem_torusCurveTorsionIntersection_iff.mp z.2
+    have hz := BGS.External.mem_torusCurveTorsionIntersection_iff.mp z.property
     exact ⟨by
       simpa [swapPoint] using hz.1,
       hz.2.2, hz.2.1⟩

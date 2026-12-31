@@ -60,8 +60,8 @@ theorem not_completelyMetrizable_and_sigmaCompact :
 /-- Every compact subset of the chosen carrier is totally disconnected. -/
 theorem isTotallyDisconnected_compact {K : Set carrier} (hK : IsCompact K) :
     IsTotallyDisconnected K := by
-  apply isTotallyDisconnected_of_image continuous_subtype_val.continuousOn Subtype.val_injective
-  have hJ := hK.image (continuous_subtype_val : Continuous ((↑) : carrier → ℝ × ℝ))
+  apply isTotallyDisconnected_of_image continuous_subtypeVal.continuousOn Subtype.val_injective
+  have hJ := hK.image (continuous_subtypeVal : Continuous ((↑) : carrier → ℝ × ℝ))
   intro S hS hc x hx y hy
   have hcl : closure S ⊆ ((↑) : carrier → ℝ × ℝ) '' K :=
     closure_minimal hS hJ.isClosed
@@ -91,8 +91,8 @@ theorem not_sigmaCompactSpace : ¬ SigmaCompactSpace carrier := by
 /-- Compact subsets of the complementary subspace are totally disconnected. -/
 theorem isTotallyDisconnected_compact_compl {K : Set ↥carrierᶜ} (hK : IsCompact K) :
     IsTotallyDisconnected K := by
-  apply isTotallyDisconnected_of_image continuous_subtype_val.continuousOn Subtype.val_injective
-  have hJ := hK.image (continuous_subtype_val : Continuous ((↑) : ↥carrierᶜ → ℝ × ℝ))
+  apply isTotallyDisconnected_of_image continuous_subtypeVal.continuousOn Subtype.val_injective
+  have hJ := hK.image (continuous_subtypeVal : Continuous ((↑) : ↥carrierᶜ → ℝ × ℝ))
   apply isTotallyDisconnected_of_closed_disjoint hJ.isClosed
   apply Set.disjoint_left.mpr
   rintro x ⟨y, _, rfl⟩ hx

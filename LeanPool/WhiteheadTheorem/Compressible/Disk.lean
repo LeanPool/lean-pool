@@ -94,7 +94,7 @@ open HomotopyGroup
 
 lemma inducedPointedHom_subtype_val_eq_iStar
     (n : ℕ) {X : Type u} [TopologicalSpace X] (A : Set X) (a : A) :
-    ⇑(inducedPointedHom n a (⟨Subtype.val, continuous_subtype_val⟩ : C(A, X))) =
+    ⇑(inducedPointedHom n a (⟨Subtype.val, continuous_subtypeVal⟩ : C(A, X))) =
       iStar n X A a :=
   rfl
 
@@ -162,7 +162,7 @@ lemma exists_relGenLoop_homotopicWith_isMapOfPairs
   obtain ⟨H1, H1prop⟩ := cubeBoundaryJarInclToBoundary_hasHEP.{u} n A fb' Hfj' this
   -- `fb : C(∂I^(n + 1), X)` is homotopic through `H1` to a map that sends `⊔I^(n + 1)` to `a₀`.
   let f' : C(𝕀 (n + 1), X) := f.comp ⟨ULift.down.{u}, continuous_uliftDown⟩
-  let H1' : C((∂𝕀 (n + 1)) × I, X) := ContinuousMap.comp ⟨Subtype.val, continuous_subtype_val⟩ H1
+  let H1' : C((∂𝕀 (n + 1)) × I, X) := ContinuousMap.comp ⟨Subtype.val, continuous_subtypeVal⟩ H1
   have := cubeBoundaryIncl_hasHEP.{u} (n + 1) X f'
   replace : ⇑f' ∘ (cubeBoundaryIncl.{u} (n + 1)).hom = ⇑H1' ∘ fun x ↦ (x, 0) := by
     unfold cubeBoundaryIncl f' H1'
@@ -542,7 +542,7 @@ theorem isCompressible_subtype_val_of_unique_pi
     (n : ℕ) (X : Type u) [TopologicalSpace X] (A : Set X)
     (hpi : ∀ a : A, Nonempty <| Unique <| π_rel (n + 1) X A a) :
     IsCompressible (diskBoundaryIncl (n + 1))
-      (ofHom ⟨Subtype.val, continuous_subtype_val⟩ : of A ⟶ of X) where
+      (ofHom ⟨Subtype.val, continuous_subtypeVal⟩ : of A ⟶ of X) where
   sq_hasLift := fun {F f} sq ↦ by
     constructor
     have F_pair : disk.IsMapOfPairs X A F.hom := fun x ↦ by
@@ -578,7 +578,7 @@ theorem isCompressible_zero_subtype_val_of_bijective_iStar_zero
     (X : Type u) [TopologicalSpace X] (A : Set X) (pt : A)
     (hbi : Function.Bijective <| iStar 0 X A pt) :
     IsCompressible (diskBoundaryIncl 0)
-      (ofHom ⟨Subtype.val, continuous_subtype_val⟩ : of A ⟶ of X) := by
+      (ofHom ⟨Subtype.val, continuous_subtypeVal⟩ : of A ⟶ of X) := by
   constructor
   intro F f sq
   have xD0 : 0 ∈ Metric.closedBall (0 : EuclideanSpace ℝ (Fin 0)) 1 := by

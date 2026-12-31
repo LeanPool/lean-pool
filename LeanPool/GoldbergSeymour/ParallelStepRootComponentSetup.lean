@@ -408,11 +408,11 @@ private theorem helper_branch_100.{u_1, u_2} :
     ⟨choice.selected,
       choice.selectedProper, choice.selectedOneUncolored⟩
   have selectedForward : StableColoring T C0
-      previousSubtype.1 selectedSubtype.1 := by
+      previousSubtype.val selectedSubtype.val := by
     simpa [T, C0, previousSubtype, selectedSubtype] using
       choice.selectedStable
   have selectedReverse : StableColoring T C0
-      selectedSubtype.1 previousSubtype.1 := by
+      selectedSubtype.val previousSubtype.val := by
     exact (sc2 G e0 T C0).symm selectedForward
   have selectedClosed : ColoredVertexSetClosed G choice.selected X := by
     intro f c v hf hv hfc hcmissing
@@ -431,11 +431,11 @@ private theorem helper_branch_100.{u_1, u_2} :
       IsProperEdgeColoring G psi ∧ IsOneEdgeUncolored psi e0} :=
     ⟨secondStable, secondStableProper, secondStableOneUncolored⟩
   have secondForward : StableColoring T C
-      selectedSubtype.1 secondSubtype.1 := by
+      selectedSubtype.val secondSubtype.val := by
     simpa [T, C, selectedSubtype, secondSubtype] using
       secondStableRelation
   have secondReverse : StableColoring T C
-      secondSubtype.1 selectedSubtype.1 := by
+      secondSubtype.val selectedSubtype.val := by
     exact (sc2 G e0 T C).symm secondForward
   have secondClosed : ColoredVertexSetClosed G secondStable X := by
     intro f c v hf hv hfc hcmissing

@@ -204,13 +204,13 @@ theorem removeEndpoint_eq_anchor {v : V}
 def removeEdgeSource {v : V} (e₀ : AllArrow (V := V))
      (hn : allArrowTarget e₀ ≠ v)
     (e : RemovedEdge (V := V) e₀) : RemovedVertex v :=
-  removeEndpoint (removeAnchorTarget e₀ hn) (allArrowSource e.1)
+  removeEndpoint (removeAnchorTarget e₀ hn) (allArrowSource e.val)
 
 /-- The target of a surviving edge after redirecting the deleted vertex to its anchor. -/
 def removeEdgeTarget {v : V} (e₀ : AllArrow (V := V))
      (hn : allArrowTarget e₀ ≠ v)
     (e : RemovedEdge (V := V) e₀) : RemovedVertex v :=
-  removeEndpoint (removeAnchorTarget e₀ hn) (allArrowTarget e.1)
+  removeEndpoint (removeAnchorTarget e₀ hn) (allArrowTarget e.val)
 
 /-- The quiver obtained by deleting a vertex and its anchor edge and redirecting incident edges. -/
 @[reducible]
@@ -234,15 +234,15 @@ noncomputable def removeQuiverHomFintype {v : V}
 /-- Reverses a surviving edge while retaining its avoidance of the deleted pair. -/
 def removeEdgeReverse (e₀ : AllArrow (V := V))
     (e : RemovedEdge (V := V) e₀) : RemovedEdge (V := V) e₀ := by
-  refine ⟨allArrowReverse e.1, ?_, ?_⟩
+  refine ⟨allArrowReverse e.val, ?_, ?_⟩
   · intro h
-    apply e.2.2
+    apply e.property.2
     calc
-      e.1 = allArrowReverse (allArrowReverse e.1) :=
-        (allArrowReverse_reverse e.1).symm
+      e.val = allArrowReverse (allArrowReverse e.val) :=
+        (allArrowReverse_reverse e.val).symm
       _ = allArrowReverse e₀ := congrArg (allArrowReverse (V := V)) h
   · intro h
-    apply e.2.1
+    apply e.property.1
     simpa using congrArg (allArrowReverse (V := V)) h
 
 omit [Fintype V] [(a b : V) → Fintype (a ⟶ b)] in
@@ -258,15 +258,15 @@ def removeReverseArrow {v : V} (e₀ : AllArrow (V := V))
     {x y : RemovedVertex v}
     (e : @Quiver.Hom (RemovedVertex v) (removeQuiver e₀ hn) x y) :
     @Quiver.Hom (RemovedVertex v) (removeQuiver e₀ hn) y x := by
-  refine ⟨removeEdgeReverse e₀ e.1, ?_, ?_⟩
+  refine ⟨removeEdgeReverse e₀ e.val, ?_, ?_⟩
   · change removeEndpoint (removeAnchorTarget e₀ hn)
-        (allArrowSource (allArrowReverse e.1.1)) = y
+        (allArrowSource (allArrowReverse e.val.val)) = y
     rw [allArrowSource_reverse]
-    exact e.2.2
+    exact e.property.2
   · change removeEndpoint (removeAnchorTarget e₀ hn)
-        (allArrowTarget (allArrowReverse e.1.1)) = x
+        (allArrowTarget (allArrowReverse e.val.val)) = x
     rw [allArrowTarget_reverse]
-    exact e.2.1
+    exact e.property.1
 
 /-- The involutive reversal inherited by the quiver after vertex removal. -/
 @[instance_reducible]
@@ -282,7 +282,7 @@ def removeHasReverse {v : V} (e₀ : AllArrow (V := V))
     (by
       intro x y e
       apply Subtype.ext
-      exact removeEdgeReverse_reverse e₀ e.1)
+      exact removeEdgeReverse_reverse e₀ e.val)
 
 omit [Fintype V] [(a b : V) → Fintype (a ⟶ b)] in
 theorem removeReverseFree {v : V} (e₀ : AllArrow (V := V))
@@ -296,11 +296,11 @@ theorem removeReverseFree {v : V} (e₀ : AllArrow (V := V))
   let : HasInvolutiveReverse (RemovedVertex v) :=
     removeHasReverse e₀ hn
   intro e h
-  apply hfree e.2.2.1.1
+  apply hfree e.2.2.val.val
   have h' := congrArg
     (fun z : @AllArrow (RemovedVertex v) (removeQuiver e₀ hn) =>
-      z.2.2.1.1) h
-  change allArrowReverse (e.2.2.1.1) = e.2.2.1.1 at h'
+      z.2.2.val.val) h
+  change allArrowReverse (e.2.2.val.val) = e.2.2.val.val at h'
   exact h'
 
 noncomputable instance removedAllArrowFintype {v : V}
@@ -322,7 +322,7 @@ def removeAllArrowEquivEdge {v : V} (e₀ : AllArrow (V := V))
      (hn : allArrowTarget e₀ ≠ v) :
     @AllArrow (RemovedVertex v) (removeQuiver e₀ hn) ≃
       RemovedEdge (V := V) e₀ :=
-  { toFun := fun e => e.2.2.1
+  { toFun := fun e => e.2.2.val
     invFun := fun e =>
       ⟨removeEdgeSource e₀ hn e, removeEdgeTarget e₀ hn e,
         ⟨e, rfl, rfl⟩⟩
@@ -378,18 +378,18 @@ def removeEdgeLabel {v : V}
     (hmono : MonochromaticVertex L v color)
     (e : RemovedEdge (V := V) e₀) : Sum G H := by
   let g₀ := allArrowLabel L e₀
-  let l := allArrowLabel L e.1
+  let l := allArrowLabel L e.val
   have hg : binarySumIndex (G := G) (H := H) g₀ = color := by
     exact hmono e₀ (Or.inl ha)
-  by_cases hs : allArrowSource e.1 = v
+  by_cases hs : allArrowSource e.val = v
   · have hl : binarySumIndex (G := G) (H := H) l = color :=
-      hmono e.1 (Or.inl hs)
-    by_cases ht : allArrowTarget e.1 = v
+      hmono e.val (Or.inl hs)
+    by_cases ht : allArrowTarget e.val = v
     · exact factorMul (factorMul (factorWordInv g₀) l) g₀
     · exact factorMul (factorWordInv g₀) l
-  · by_cases ht : allArrowTarget e.1 = v
+  · by_cases ht : allArrowTarget e.val = v
     · have hl : binarySumIndex (G := G) (H := H) l = color :=
-        hmono e.1 (Or.inr ht)
+        hmono e.val (Or.inr ht)
       exact factorMul l g₀
     · exact l
 
@@ -402,16 +402,16 @@ theorem removeEdgeLabel_index {v : V}
     (e : RemovedEdge (V := V) e₀) :
     binarySumIndex (G := G) (H := H)
         (removeEdgeLabel L e₀ ha color hmono e) =
-    binarySumIndex (G := G) (H := H) (allArrowLabel L e.1) := by
+    binarySumIndex (G := G) (H := H) (allArrowLabel L e.val) := by
   classical
   let g₀ := allArrowLabel L e₀
-  let l := allArrowLabel L e.1
+  let l := allArrowLabel L e.val
   have hg : binarySumIndex (G := G) (H := H) g₀ = color := by
     exact hmono e₀ (Or.inl ha)
-  by_cases hs : allArrowSource e.1 = v
+  by_cases hs : allArrowSource e.val = v
   · have hl : binarySumIndex (G := G) (H := H) l = color :=
-      hmono e.1 (Or.inl hs)
-    by_cases ht : allArrowTarget e.1 = v
+      hmono e.val (Or.inl hs)
+    by_cases ht : allArrowTarget e.val = v
     · have hxy : binarySumIndex (G := G) (H := H)
           (factorWordInv g₀) =
           binarySumIndex (G := G) (H := H) l := by
@@ -422,9 +422,9 @@ theorem removeEdgeLabel_index {v : V}
           binarySumIndex (G := G) (H := H) l := by
         rw [binarySumIndex_factorWordInv, hl, hg]
       simp [removeEdgeLabel, hs, ht, g₀, l, hl, hxy]
-  · by_cases ht : allArrowTarget e.1 = v
+  · by_cases ht : allArrowTarget e.val = v
     · have hl : binarySumIndex (G := G) (H := H) l = color :=
-        hmono e.1 (Or.inr ht)
+        hmono e.val (Or.inr ht)
       simp [removeEdgeLabel, hs, ht, g₀, l, hg, hl]
     · simp [removeEdgeLabel, hs, ht]
 
@@ -435,10 +435,10 @@ theorem removeEdgeLabel_eq_source_target {v : V}
      (color : Bool)
     (hmono : MonochromaticVertex L v color)
     (e : RemovedEdge (V := V) e₀)
-    (hs : allArrowSource e.1 = v) (ht : allArrowTarget e.1 = v) :
+    (hs : allArrowSource e.val = v) (ht : allArrowTarget e.val = v) :
     removeEdgeLabel L e₀ ha color hmono e =
       factorMul (factorMul (factorWordInv (allArrowLabel L e₀))
-        (allArrowLabel L e.1)) (allArrowLabel L e₀) := by
+        (allArrowLabel L e.val)) (allArrowLabel L e₀) := by
   simp [removeEdgeLabel, hs, ht]
 
 omit [Fintype V] [(a b : V) → Fintype (a ⟶ b)] in
@@ -448,10 +448,10 @@ theorem removeEdgeLabel_eq_source_only {v : V}
      (color : Bool)
     (hmono : MonochromaticVertex L v color)
     (e : RemovedEdge (V := V) e₀)
-    (hs : allArrowSource e.1 = v) (ht : allArrowTarget e.1 ≠ v) :
+    (hs : allArrowSource e.val = v) (ht : allArrowTarget e.val ≠ v) :
     removeEdgeLabel L e₀ ha color hmono e =
       factorMul (factorWordInv (allArrowLabel L e₀))
-        (allArrowLabel L e.1) := by
+        (allArrowLabel L e.val) := by
   simp [removeEdgeLabel, hs, ht]
 
 omit [Fintype V] [(a b : V) → Fintype (a ⟶ b)] in
@@ -461,9 +461,9 @@ theorem removeEdgeLabel_eq_target_only {v : V}
      (color : Bool)
     (hmono : MonochromaticVertex L v color)
     (e : RemovedEdge (V := V) e₀)
-    (hs : allArrowSource e.1 ≠ v) (ht : allArrowTarget e.1 = v) :
+    (hs : allArrowSource e.val ≠ v) (ht : allArrowTarget e.val = v) :
     removeEdgeLabel L e₀ ha color hmono e =
-      factorMul (allArrowLabel L e.1) (allArrowLabel L e₀) := by
+      factorMul (allArrowLabel L e.val) (allArrowLabel L e₀) := by
   simp [removeEdgeLabel, hs, ht]
 
 omit [Fintype V] [(a b : V) → Fintype (a ⟶ b)] in
@@ -473,8 +473,8 @@ theorem removeEdgeLabel_eq_neither {v : V}
      (color : Bool)
     (hmono : MonochromaticVertex L v color)
     (e : RemovedEdge (V := V) e₀)
-    (hs : allArrowSource e.1 ≠ v) (ht : allArrowTarget e.1 ≠ v) :
-    removeEdgeLabel L e₀ ha color hmono e = allArrowLabel L e.1 := by
+    (hs : allArrowSource e.val ≠ v) (ht : allArrowTarget e.val ≠ v) :
+    removeEdgeLabel L e₀ ha color hmono e = allArrowLabel L e.val := by
   simp [removeEdgeLabel, hs, ht]
 
 omit [Fintype V] [(a b : V) → Fintype (a ⟶ b)] in
@@ -489,67 +489,67 @@ theorem removeEdgeLabel_reverse {v : V}
       factorWordInv (removeEdgeLabel L e₀ ha color hmono e) := by
   classical
   let g₀ := allArrowLabel L e₀
-  let l := allArrowLabel L e.1
+  let l := allArrowLabel L e.val
   have hg : binarySumIndex (G := G) (H := H) g₀ = color := by
     exact hmono e₀ (Or.inl ha)
-  have hlabelr : allArrowLabel L (allArrowReverse e.1) =
-      factorWordInv (allArrowLabel L e.1) := by
-    change L.label (Quiver.reverse (allArrowHom e.1)) =
-      factorWordInv (L.label (allArrowHom e.1))
-    exact L.reverse_label (allArrowHom e.1)
-  by_cases hs : allArrowSource e.1 = v
+  have hlabelr : allArrowLabel L (allArrowReverse e.val) =
+      factorWordInv (allArrowLabel L e.val) := by
+    change L.label (Quiver.reverse (allArrowHom e.val)) =
+      factorWordInv (L.label (allArrowHom e.val))
+    exact L.reverse_label (allArrowHom e.val)
+  by_cases hs : allArrowSource e.val = v
   · have hl : binarySumIndex (G := G) (H := H) l = color :=
-      hmono e.1 (Or.inl hs)
-    by_cases ht : allArrowTarget e.1 = v
-    · have hs' : allArrowSource (removeEdgeReverse e₀ e).1 = v := by
+      hmono e.val (Or.inl hs)
+    by_cases ht : allArrowTarget e.val = v
+    · have hs' : allArrowSource (removeEdgeReverse e₀ e).val = v := by
         simpa [removeEdgeReverse, allArrowSource_reverse] using ht
-      have ht' : allArrowTarget (removeEdgeReverse e₀ e).1 = v := by
+      have ht' : allArrowTarget (removeEdgeReverse e₀ e).val = v := by
         simpa [removeEdgeReverse, allArrowTarget_reverse] using hs
       rw [removeEdgeLabel_eq_source_target L e₀ ha color hmono
         (removeEdgeReverse e₀ e) hs' ht']
       rw [removeEdgeLabel_eq_source_target L e₀ ha color hmono e hs ht]
       change factorMul (factorMul (factorWordInv g₀)
-          (allArrowLabel L (allArrowReverse e.1))) g₀ =
+          (allArrowLabel L (allArrowReverse e.val))) g₀ =
         factorWordInv (factorMul (factorMul (factorWordInv g₀) l) g₀)
       rw [hlabelr]
       apply factorMul_reverse_both
       rw [hg, hl]
-    · have hs' : allArrowSource (removeEdgeReverse e₀ e).1 ≠ v := by
+    · have hs' : allArrowSource (removeEdgeReverse e₀ e).val ≠ v := by
         simpa [removeEdgeReverse, allArrowSource_reverse] using ht
-      have ht' : allArrowTarget (removeEdgeReverse e₀ e).1 = v := by
+      have ht' : allArrowTarget (removeEdgeReverse e₀ e).val = v := by
         simpa [removeEdgeReverse, allArrowTarget_reverse] using hs
       rw [removeEdgeLabel_eq_target_only L e₀ ha color hmono
         (removeEdgeReverse e₀ e) hs' ht']
       rw [removeEdgeLabel_eq_source_only L e₀ ha color hmono e hs ht]
-      change factorMul (allArrowLabel L (allArrowReverse e.1)) g₀ =
+      change factorMul (allArrowLabel L (allArrowReverse e.val)) g₀ =
         factorWordInv (factorMul (factorWordInv g₀) l)
       rw [hlabelr]
       apply factorMul_reverse_target
       rw [hg, hl]
-  · by_cases ht : allArrowTarget e.1 = v
+  · by_cases ht : allArrowTarget e.val = v
     · have hl : binarySumIndex (G := G) (H := H) l = color :=
-        hmono e.1 (Or.inr ht)
-      have hs' : allArrowSource (removeEdgeReverse e₀ e).1 = v := by
+        hmono e.val (Or.inr ht)
+      have hs' : allArrowSource (removeEdgeReverse e₀ e).val = v := by
         simpa [removeEdgeReverse, allArrowSource_reverse] using ht
-      have ht' : allArrowTarget (removeEdgeReverse e₀ e).1 ≠ v := by
+      have ht' : allArrowTarget (removeEdgeReverse e₀ e).val ≠ v := by
         simpa [removeEdgeReverse, allArrowTarget_reverse] using hs
       rw [removeEdgeLabel_eq_source_only L e₀ ha color hmono
         (removeEdgeReverse e₀ e) hs' ht']
       rw [removeEdgeLabel_eq_target_only L e₀ ha color hmono e hs ht]
       change factorMul (factorWordInv g₀)
-          (allArrowLabel L (allArrowReverse e.1)) =
+          (allArrowLabel L (allArrowReverse e.val)) =
         factorWordInv (factorMul l g₀)
       rw [hlabelr]
       apply factorMul_reverse_source
       rw [hg, hl]
-    · have hs' : allArrowSource (removeEdgeReverse e₀ e).1 ≠ v := by
+    · have hs' : allArrowSource (removeEdgeReverse e₀ e).val ≠ v := by
         simpa [removeEdgeReverse, allArrowSource_reverse] using ht
-      have ht' : allArrowTarget (removeEdgeReverse e₀ e).1 ≠ v := by
+      have ht' : allArrowTarget (removeEdgeReverse e₀ e).val ≠ v := by
         simpa [removeEdgeReverse, allArrowTarget_reverse] using hs
       rw [removeEdgeLabel_eq_neither L e₀ ha color hmono
         (removeEdgeReverse e₀ e) hs' ht']
       rw [removeEdgeLabel_eq_neither L e₀ ha color hmono e hs ht]
-      change allArrowLabel L (allArrowReverse e.1) = factorWordInv l
+      change allArrowLabel L (allArrowReverse e.val) = factorWordInv l
       exact hlabelr
 
 /-- The factor labelling on the quiver obtained by removing a monochromatic vertex. -/
@@ -562,10 +562,10 @@ def removeLabelling {v : V}
       (removeQuiver e₀ hn) (removeHasReverse e₀ hn) := by
   exact @BinaryLabelling.mk G H (RemovedVertex v) _ _
     (removeQuiver e₀ hn) (removeHasReverse e₀ hn)
-    (fun {x y} e => removeEdgeLabel L e₀ ha color hmono e.1)
+    (fun {x y} e => removeEdgeLabel L e₀ ha color hmono e.val)
     (by
       intro x y e
-      exact removeEdgeLabel_reverse L e₀ ha color hmono e.1)
+      exact removeEdgeLabel_reverse L e₀ ha color hmono e.val)
 
 /-! ### Paths through the contraction -/
 
@@ -731,18 +731,18 @@ theorem removeEdgeLabel_read {v : V}
     (hmono : MonochromaticVertex L v color)
     (e : RemovedEdge (V := V) e₀) :
     separatedMap (removeEdgeLabel L e₀ ha color hmono e) =
-      (removePotential (v := v) L e₀ (allArrowSource e.1))⁻¹ *
-        separatedMap (allArrowLabel L e.1) *
-        removePotential (v := v) L e₀ (allArrowTarget e.1) := by
+      (removePotential (v := v) L e₀ (allArrowSource e.val))⁻¹ *
+        separatedMap (allArrowLabel L e.val) *
+        removePotential (v := v) L e₀ (allArrowTarget e.val) := by
   classical
   let g₀ := allArrowLabel L e₀
-  let l := allArrowLabel L e.1
+  let l := allArrowLabel L e.val
   have hg : binarySumIndex (G := G) (H := H) g₀ = color := by
     exact hmono e₀ (Or.inl ha)
-  by_cases hs : allArrowSource e.1 = v
+  by_cases hs : allArrowSource e.val = v
   · have hl : binarySumIndex (G := G) (H := H) l = color :=
-      hmono e.1 (Or.inl hs)
-    by_cases ht : allArrowTarget e.1 = v
+      hmono e.val (Or.inl hs)
+    by_cases ht : allArrowTarget e.val = v
     · have hxy : binarySumIndex (G := G) (H := H)
           (factorWordInv g₀) = binarySumIndex (G := G) (H := H) l := by
         rw [binarySumIndex_factorWordInv, hl, hg]
@@ -762,9 +762,9 @@ theorem removeEdgeLabel_read {v : V}
       rw [separatedMap_factorMul _ _ hxy]
       simp [removePotential, hs, ht, g₀, l, separatedMap_factorWordInv,
         ]
-  · by_cases ht : allArrowTarget e.1 = v
+  · by_cases ht : allArrowTarget e.val = v
     · have hl : binarySumIndex (G := G) (H := H) l = color :=
-        hmono e.1 (Or.inr ht)
+        hmono e.val (Or.inr ht)
       have hxy : binarySumIndex (G := G) (H := H) l =
           binarySumIndex (G := G) (H := H) g₀ := by
         rw [hl, hg]
@@ -1192,11 +1192,11 @@ theorem removedMarkedGraph_weaklyConnected {n : ℕ}
       (removeQuiver e₀ hn) (removeHasReverse e₀ hn)
       (removedMarkedGraph M hbase e₀ ha hn color hmono) := by
   intro w
-  obtain ⟨p⟩ := hM w.1
+  obtain ⟨p⟩ := hM w.val
   have hstart : removeVertexMap e₀ hn (show V from M.base) =
       (⟨M.base, hbase⟩ : RemovedVertex v) := by
     exact removeEndpoint_eq_of_ne _ hbase
-  have hend : removeVertexMap e₀ hn (show V from w.1) = w := by
+  have hend : removeVertexMap e₀ hn (show V from w.val) = w := by
     apply Subtype.ext
     simp [removeVertexMap, removeEndpoint_eq_of_ne, w.property]
   exact ⟨@Quiver.Path.cast (Symmetrify (RemovedVertex v))

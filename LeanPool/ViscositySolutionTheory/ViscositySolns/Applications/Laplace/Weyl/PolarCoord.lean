@@ -68,7 +68,7 @@ against the weight `r ^ k`. -/
 theorem integral_volumeIoiPow (k : ℕ) (h : ℝ → F) :
     ∫ r : Ioi (0 : ℝ), h r ∂(Measure.volumeIoiPow k) = ∫ r in Ioi (0 : ℝ), r ^ k • h r := by
   simp only [Measure.volumeIoiPow, ENNReal.ofReal]
-  rw [integral_withDensity_eq_integral_smul (measurable_subtype_coe.pow_const _).real_toNNReal,
+  rw [integral_withDensity_eq_integral_smul (measurable_subtypeVal.pow_const _).real_toNNReal,
     integral_subtype_comap measurableSet_Ioi fun r ↦ Real.toNNReal (r ^ k) • h r]
   refine setIntegral_congr_fun measurableSet_Ioi fun r hr ↦ ?_
   rw [NNReal.smul_def, Real.coe_toNNReal _ (pow_nonneg (le_of_lt hr) _)]
@@ -88,7 +88,7 @@ private lemma integrable_and_integral_eq_integral_prod_toSphere (f : E → F)
   set g : sphere (0 : E) 1 × Ioi (0 : ℝ) → F := fun p ↦ f ((p.2 : ℝ) • (p.1 : E)) with hg_def
   have hg : g ∘ homeomorphUnitSphereProd E = f ∘ Subtype.val := by
     funext x
-    have hx : ‖(x : E)‖ ≠ 0 := norm_ne_zero_iff.mpr x.2
+    have hx : ‖(x : E)‖ ≠ 0 := norm_ne_zero_iff.mpr x.property
     simp [hg_def, smul_smul, hx]
   refine ⟨?_, ?_⟩
   · rw [← hmp.integrable_comp_emb hemb, hg,
@@ -140,7 +140,7 @@ theorem continuousOn_integral_toSphere_smul {f : E → F} {R : ℝ}
     exact hr.2
   refine continuousOn_of_dominated (bound := fun _ ↦ C) (fun r hr ↦ ?_) (fun r hr ↦ ?_)
     (integrable_const C) (ae_of_all _ fun u ↦ ?_)
-  · exact (hf.comp_continuous (continuous_const.smul continuous_subtype_val)
+  · exact (hf.comp_continuous (continuous_const.smul continuous_subtypeVal)
       (hmem r hr)).aestronglyMeasurable
   · exact ae_of_all _ fun u ↦ hC _ (hmem r hr u)
   · exact hf.comp (continuous_id.smul continuous_const).continuousOn fun r hr ↦ hmem r hr u

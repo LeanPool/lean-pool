@@ -1002,7 +1002,7 @@ theorem kw_surgehgf4_pck_proved_core
       fun h => by rw [h, map_zero]⟩
   obtain ⟨⟨g, hg⟩⟩ := hcyc
   obtain ⟨g', hg'⟩ := hAbij.surjective (g : E.Point)
-  refine ⟨⟨⟨g', (hker_iff g').mpr (hg' ▸ g.2)⟩, ?_⟩⟩
+  refine ⟨⟨⟨g', (hker_iff g').mpr (hg' ▸ g.property)⟩, ?_⟩⟩
   rintro ⟨y, hy⟩
   obtain ⟨k, hk⟩ := hg ⟨_, (hker_iff y).mp hy⟩
   refine ⟨k, Subtype.ext (hAbij.injective ?_)⟩

@@ -647,7 +647,7 @@ lemma var_eq_interval (κ : ℝ) (hκ : κ ≠ 0) (𝕋 : ℝ≥0) :
   have h3 : (∫ u in Set.Ioc (0 : ℝ) (𝕋 : ℝ),
       (vasicekIntegratedKernel κ (𝕋 : ℝ) u) ^ 2 ∂volume)
       = ∫ u in (0 : ℝ)..(𝕋 : ℝ), (vasicekIntegratedKernel κ (𝕋 : ℝ) u) ^ 2 ∂volume :=
-    (intervalIntegral.integral_of_le 𝕋.prop).symm
+    (intervalIntegral.integral_of_le 𝕋.val_nonneg).symm
   rw [← h2, h3, intervalIntegral.integral_congr
     (show EqOn (fun u : ℝ ↦ (vasicekIntegratedKernel κ (𝕋 : ℝ) u) ^ 2)
       (fun u : ℝ ↦ (vasicekBondB κ ((𝕋 : ℝ) - u)) ^ 2) (Set.uIcc (0 : ℝ) (𝕋 : ℝ))

@@ -8,6 +8,7 @@ Authors: Chang Su
 
 module
 
+public import LeanPool.Freely290.BalancedFiniteBool
 public import LeanPool.Freely290.Candidate32Unit53Data
 public import LeanPool.Freely290.Candidate32AffineFiveCost
 
@@ -20,11 +21,9 @@ Finite checks and representation data for escalation candidate 32.
 @[expose] public section
 namespace Freely290
 
-/-- The candidate 32 unit 53 shift data used in the quadratic-form certificates. -/
-def candidate32Unit53Shift (r : Fin 2120) : ℕ :=
-  (if r.val < 1060 then
-    (if r.val < 530 then
-      (if r.val < 265 then
+/-- Chunk 0 of the table `candidate32Unit53Shift`. -/
+def candidate32Unit53ShiftChunk0 (r : Fin 2120) : ℕ :=
+  if r.val < 265 then
         (if r.val < 132 then
           (if r.val < 66 then
             (if r.val < 33 then
@@ -149,9 +148,11 @@ def candidate32Unit53Shift (r : Fin 2120) : ℕ :=
                   (r.val - 496) 0
               else
                 (#[0, 0, 8, 0, 0, 0, 2, 0, 0, 0, 0, 0, 1, 0, 6, 0, 0] : Array (ℕ)).getD
-                  (r.val - 513) 0)))))
-    else
-      (if r.val < 795 then
+                  (r.val - 513) 0))))
+
+/-- Chunk 1 of the table `candidate32Unit53Shift`. -/
+def candidate32Unit53ShiftChunk1 (r : Fin 2120) : ℕ :=
+  if r.val < 795 then
         (if r.val < 662 then
           (if r.val < 596 then
             (if r.val < 563 then
@@ -276,10 +277,11 @@ def candidate32Unit53Shift (r : Fin 2120) : ℕ :=
                   (r.val - 1026) 0
               else
                 (#[0, 0, 1, 0, 6, 0, 0, 4, 0, 0, 0, 0, 2, 0, 0, 0, 0] : Array (ℕ)).getD
-                  (r.val - 1043) 0))))))
-  else
-    (if r.val < 1590 then
-      (if r.val < 1325 then
+                  (r.val - 1043) 0))))
+
+/-- Chunk 2 of the table `candidate32Unit53Shift`. -/
+def candidate32Unit53ShiftChunk2 (r : Fin 2120) : ℕ :=
+  if r.val < 1325 then
         (if r.val < 1192 then
           (if r.val < 1126 then
             (if r.val < 1093 then
@@ -404,9 +406,11 @@ def candidate32Unit53Shift (r : Fin 2120) : ℕ :=
                   (r.val - 1556) 0
               else
                 (#[0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 2, 0, 1, 0, 0, 0, 0] : Array (ℕ)).getD
-                  (r.val - 1573) 0)))))
-    else
-      (if r.val < 1855 then
+                  (r.val - 1573) 0))))
+
+/-- Chunk 3 of the table `candidate32Unit53Shift`. -/
+def candidate32Unit53ShiftChunk3 (r : Fin 2120) : ℕ :=
+  if r.val < 1855 then
         (if r.val < 1722 then
           (if r.val < 1656 then
             (if r.val < 1623 then
@@ -531,13 +535,17 @@ def candidate32Unit53Shift (r : Fin 2120) : ℕ :=
                   (r.val - 2086) 0
               else
                 (#[2, 0, 1, 0, 0, 0, 0, 1, 6, 0, 0, 0, 12, 0, 0, 0, 2] : Array (ℕ)).getD
-                  (r.val - 2103) 0)))))))
+                  (r.val - 2103) 0))))
 
-/-- The candidate 32 unit 53 norm data used in the quadratic-form certificates. -/
-def candidate32Unit53Norm (r : Fin 2120) : ZMod 53 :=
+/-- The candidate 32 unit 53 shift data used in the quadratic-form certificates. -/
+def candidate32Unit53Shift (r : Fin 2120) : ℕ :=
   (if r.val < 1060 then
-    (if r.val < 530 then
-      (if r.val < 265 then
+    (if r.val < 530 then candidate32Unit53ShiftChunk0 r else candidate32Unit53ShiftChunk1 r) else
+    (if r.val < 1590 then candidate32Unit53ShiftChunk2 r else candidate32Unit53ShiftChunk3 r))
+
+/-- Chunk 0 of the table `candidate32Unit53Norm`. -/
+def candidate32Unit53NormChunk0 (r : Fin 2120) : ZMod 53 :=
+  if r.val < 265 then
         (if r.val < 132 then
           (if r.val < 66 then
             (if r.val < 33 then
@@ -694,9 +702,11 @@ def candidate32Unit53Norm (r : Fin 2120) : ZMod 53 :=
               else
                 (#[0, 0, 36, 0, 0, 0, 0, 0, 0, 0, 0, 0, 42, 0, 0, 0, 0] :
                       Array (ZMod 53)).getD
-                  (r.val - 513) 0)))))
-    else
-      (if r.val < 795 then
+                  (r.val - 513) 0))))
+
+/-- Chunk 1 of the table `candidate32Unit53Norm`. -/
+def candidate32Unit53NormChunk1 (r : Fin 2120) : ZMod 53 :=
+  if r.val < 795 then
         (if r.val < 662 then
           (if r.val < 596 then
             (if r.val < 563 then
@@ -853,10 +863,11 @@ def candidate32Unit53Norm (r : Fin 2120) : ZMod 53 :=
               else
                 (#[0, 0, 32, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0] :
                       Array (ZMod 53)).getD
-                  (r.val - 1043) 0))))))
-  else
-    (if r.val < 1590 then
-      (if r.val < 1325 then
+                  (r.val - 1043) 0))))
+
+/-- Chunk 2 of the table `candidate32Unit53Norm`. -/
+def candidate32Unit53NormChunk2 (r : Fin 2120) : ZMod 53 :=
+  if r.val < 1325 then
         (if r.val < 1192 then
           (if r.val < 1126 then
             (if r.val < 1093 then
@@ -1013,9 +1024,11 @@ def candidate32Unit53Norm (r : Fin 2120) : ZMod 53 :=
               else
                 (#[0, 0, 30, 0, 0, 0, 0, 0, 0, 0, 0, 0, 42, 0, 0, 0, 0] :
                       Array (ZMod 53)).getD
-                  (r.val - 1573) 0)))))
-    else
-      (if r.val < 1855 then
+                  (r.val - 1573) 0))))
+
+/-- Chunk 3 of the table `candidate32Unit53Norm`. -/
+def candidate32Unit53NormChunk3 (r : Fin 2120) : ZMod 53 :=
+  if r.val < 1855 then
         (if r.val < 1722 then
           (if r.val < 1656 then
             (if r.val < 1623 then
@@ -1172,14 +1185,20 @@ def candidate32Unit53Norm (r : Fin 2120) : ZMod 53 :=
               else
                 (#[0, 0, 32, 0, 0, 0, 0, 37, 0, 0, 0, 0, 12, 0, 0, 0, 0] :
                       Array (ZMod 53)).getD
-                  (r.val - 2103) 0)))))))
+                  (r.val - 2103) 0))))
+
+/-- The candidate 32 unit 53 norm data used in the quadratic-form certificates. -/
+def candidate32Unit53Norm (r : Fin 2120) : ZMod 53 :=
+  (if r.val < 1060 then
+    (if r.val < 530 then candidate32Unit53NormChunk0 r else candidate32Unit53NormChunk1 r) else
+    (if r.val < 1590 then candidate32Unit53NormChunk2 r else candidate32Unit53NormChunk3 r))
 
 theorem candidate32Unit53FiveCost :
     ∀ r : Fin 2120,
       r.val % 5 ≠ 0 →
         candidate32Unit53Shift r =
           (candidate32AffineFiveShift ⟨r.val % 40, Nat.mod_lt _ (by decide)⟩).val :=
-  by decide +kernel
+  forall_fin_of_balanced_decide 12 (by decide) (by decide +kernel)
 
 theorem candidate32Unit53Period :
     ∀ r : Fin 2120,
@@ -1192,6 +1211,6 @@ theorem candidate32Unit53Period :
               candidate32Unit53Good t = true ∧
                 (r.val : ZMod 53) = (483 + t) * (h : ZMod 53) ^ 2 ∧
                   (r.val + 8 - (483 * h ^ 2) % 8) % 8 ∈ ([1, 2, 3, 5, 6] : List ℕ) :=
-  by decide +kernel
+  forall_fin_of_balanced_decide 12 (by decide) (by decide +kernel)
 
 end Freely290

@@ -36,7 +36,7 @@ def oneSidedPressureGradientCellOutput
     (Dp : ParabolicPoint → Vec3) : Prop :=
   ∀ i : Fin 3, ∀ z : ParabolicPoint, ∀ r : {r : ℝ // 0 < r},
     morreyCell (6 / 5 : ℝ) κ
-      ((Metric.ball z₀ (R / 2)).indicator (fun w => Dp w i)) z r.1 ≤ KP
+      ((Metric.ball z₀ (R / 2)).indicator (fun w => Dp w i)) z r.val ≤ KP
 
 /-! The old origin carrier is a consequence of the free-centre carrier.
 
@@ -56,7 +56,7 @@ def oneSidedPressureGradientOriginCellOutput
   ∀ i : Fin 3, ∀ z : ParabolicPoint, ∀ r : {r : ℝ // 0 < r},
     morreyCell (6 / 5 : ℝ) κ
       ((parabolicCylinder (0 : Vec3) 0 R₁).indicator
-        (fun w => Dp w i)) z r.1 ≤ KP
+        (fun w => Dp w i)) z r.val ≤ KP
 
 theorem oneSidedPressureGradientOriginCellOutput_of_free_centre
     {R₁ κ : ℝ} {KP : ℝ≥0∞} {Dp : ParabolicPoint → Vec3}
@@ -68,10 +68,10 @@ theorem oneSidedPressureGradientOriginCellOutput_of_free_centre
   intro i z r
   have hmono : morreyCell (6 / 5 : ℝ) κ
       ((parabolicCylinder (0 : Vec3) 0 R₁).indicator
-        (fun w => Dp w i)) z r.1 ≤
+        (fun w => Dp w i)) z r.val ≤
       morreyCell (6 / 5 : ℝ) κ
         ((Metric.ball z₀ ((2 * R₁) / 2)).indicator
-          (fun w => Dp w i)) z r.1 := by
+          (fun w => Dp w i)) z r.val := by
     apply morreyCell_mono (p := (6 / 5 : ℝ)) (q := κ) (by norm_num)
     intro w hw
     by_cases hmem : w ∈ parabolicCylinder (0 : Vec3) 0 R₁

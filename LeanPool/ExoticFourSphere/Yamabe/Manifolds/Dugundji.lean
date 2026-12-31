@@ -40,8 +40,8 @@ theorem dugundji_convex (hs : IsClosed s) (hne : s.Nonempty) (hf : ContinuousOn 
       (show infDist z.val s < 2 * infDist z.val s from by linarith)
     refine ⟨f y, ?_⟩
     have hopen : IsOpen {w : ↥(sᶜ) | dist w.val y < 2 * infDist w.val s} :=
-      isOpen_lt (continuous_subtype_val.dist continuous_const)
-        (continuous_const.mul ((continuous_infDist_pt s).comp continuous_subtype_val))
+      isOpen_lt (continuous_subtypeVal.dist continuous_const)
+        (continuous_const.mul ((continuous_infDist_pt s).comp continuous_subtypeVal))
     filter_upwards [hopen.mem_nhds (x := z) hyz] with w hw
     exact subset_convexHull _ _ ⟨y, ⟨hy, le_of_lt (lt_of_eq_of_lt (dist_comm y _) hw)⟩, rfl⟩
   obtain ⟨g₀, hg₀⟩ := exists_continuous_forall_mem_convex_of_local_const

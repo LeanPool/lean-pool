@@ -88,7 +88,7 @@ theorem gamma_le_of_closureRegime {C g : ℝ} {M : ABKModel d} {n : ℤ} {h : �
     (hreg : ClosureRegime C M n h Ec) : M.gamma ≤ g := by
   obtain ⟨-, -, hCE, hgammaE, -, -⟩ := hreg
   have hgamma0 : (0 : ℝ) < M.gamma := M.shellPrefix.gamma_pos
-  have hE1 : (1 : ℝ) ≤ (Ec : ℝ) := Ec.2
+  have hE1 : (1 : ℝ) ≤ (Ec : ℝ) := Ec.property
   have hEpos : (0 : ℝ) < (Ec : ℝ) := lt_of_lt_of_le zero_lt_one hE1
   have hcstar0 : (0 : ℝ) < Disorder.cstar M := (Disorder.cstar_characterization M).1
   have hcstar32 : Disorder.cstar M ≤ 3 / 2 := Disorder.cstar_le_three_halves M
@@ -161,7 +161,7 @@ theorem exists_const_eventually_integrable_switchCubeEnergy_closureFamilies
   have hgamma : M.gamma ≤ g := gamma_le_of_closureRegime hgpos le_rfl hreg
   obtain ⟨hstate, hh, -, -, hhcap, -⟩ := hreg
   have hemb : MeasurableEmbedding (Subtype.val : CutoffSample d → ShellSeq d) :=
-    MeasurableEmbedding.subtype_coe (measurableSet_lowerTailGoodSet d)
+    MeasurableEmbedding.subtypeVal (measurableSet_lowerTailGoodSet d)
   have hnh : n + (h : ℤ) - (h : ℤ) = n := by ring
   filter_upwards [eventually_recurrenceParams_largeCube M n h] with K hK
   intro R hR

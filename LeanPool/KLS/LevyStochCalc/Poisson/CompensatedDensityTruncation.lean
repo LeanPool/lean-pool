@@ -75,7 +75,7 @@ private lemma truncation_dominated (x : ℝ) (M : ℕ) :
         rw [abs_of_nonpos (by linarith : x + (M : ℝ) ≤ 0), abs_of_neg hx]; linarith
   have h_nn : ‖x - max (-(M : ℝ)) (min (M : ℝ) x)‖₊ ≤ ‖x‖₊ := by
     rw [← NNReal.coe_le_coe]; simp only [coe_nnNorm, Real.norm_eq_abs]; exact h_abs
-  exact pow_le_pow_left' (ENNReal.coe_le_coe.mpr h_nn) 2
+  exact pow_le_pow_left (ENNReal.coe_le_coe.mpr h_nn) 2
 
 -- maxHeartbeats: nested triple-lintegral dominated-convergence budget.
 /-- **Truncation `L²` convergence (compensated).** For a jointly measurable

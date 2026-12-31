@@ -40,9 +40,9 @@ def proj (z : Space D) : X := z.val.1
 /-- Projection to the convergent sequence. -/
 def level (z : Space D) : OnePoint ℕ := z.val.2
 
-theorem continuous_proj : Continuous (proj D) := continuous_fst.comp continuous_subtype_val
+theorem continuous_proj : Continuous (proj D) := continuous_fst.comp continuous_subtypeVal
 
-theorem continuous_level : Continuous (level D) := continuous_snd.comp continuous_subtype_val
+theorem continuous_level : Continuous (level D) := continuous_snd.comp continuous_subtypeVal
 
 /-- At an ordinary point use the requested copy, at a residual point use the limit copy. -/
 noncomputable def sample (x : X) (n : ℕ) : Space D := by
@@ -137,11 +137,11 @@ def stratumHomeomorph (i : OnePoint ℕ) :
     rfl
   right_inv _ := rfl
   continuous_toFun := by
-    exact ((continuous_proj D).comp continuous_subtype_val).subtype_mk _
+    exact ((continuous_proj D).comp continuous_subtypeVal).subtype_mk _
   continuous_invFun := by
     apply Continuous.subtype_mk
     apply Continuous.subtype_mk
-    exact continuous_subtype_val.prodMk continuous_const
+    exact continuous_subtypeVal.prodMk continuous_const
 
 /-- Countable metacompactness of the two strata suffices because the countably many
 horizontal levels are closed. -/

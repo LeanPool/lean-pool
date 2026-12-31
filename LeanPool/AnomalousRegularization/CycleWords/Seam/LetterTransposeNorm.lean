@@ -191,17 +191,17 @@ variable {ι : Type*} [Fintype ι] {h : ι → Type*}
 
 /-- The original source index of one constituent, at its own order. -/
 def constituentSourceIndex (L : CycleLetter ι h D) (v u : ι) (o : Finset.Icc 2 D)
-    (q : Fin (L.edge v u o).length) (α : DerivativeWord2 (o.1 - 1)) (k : Fin 2) :
+    (q : Fin (L.edge v u o).length) (α : DerivativeWord2 (o.val - 1)) (k : Fin 2) :
     OriginalSourceIndex (ChartedFamily.ofFiber L.edge) v u :=
-  ⟨⟨o, q⟩, ⟨o.1, Finset.mem_Icc.mpr ⟨(Finset.mem_Icc.mp o.2).1, le_rfl⟩⟩, α, k⟩
+  ⟨⟨o, q⟩, ⟨o.val, Finset.mem_Icc.mpr ⟨(Finset.mem_Icc.mp o.property).1, le_rfl⟩⟩, α, k⟩
 
 omit [Fintype ι] [∀ i, CompleteSpace (h i)] in
 theorem constituent_taylor_eq (L : CycleLetter ι h D) (v u : ι) (o : Finset.Icc 2 D)
-    (q : Fin (L.edge v u o).length) (α : DerivativeWord2 (o.1 - 1)) (k : Fin 2)
+    (q : Fin (L.edge v u o).length) (α : DerivativeWord2 (o.val - 1)) (k : Fin 2)
     (ζ ϖ s : ℝ) (X₀ : Vec 2) :
     (fun y => taylorSlow (if L.positive then 1 else 0) L.slow
       (fun Y => (ChartedFamily.ofFiber L.edge).flux () () v u
-        (constituentSourceIndex L v u o q α k).1 (constituentSourceIndex L v u o q α k).2.1.1
+        (constituentSourceIndex L v u o q α k).1 (constituentSourceIndex L v u o q α k).2.1.val
         (constituentSourceIndex L v u o q α k).2.2.1 s Y (y + 0) k) X₀ ((ζ * ϖ) • y)) =
       letterCoeff L (if L.positive then 1 else 0) X₀ (ζ * ϖ) s v u o q α k := by
   funext y
@@ -211,7 +211,7 @@ omit [∀ i, CompleteSpace (h i)] in
 theorem letterCoeff_contDiff (π : ι → ℝ) (L : CycleLetter ι h D) (a b : ℝ) (J H : ℕ)
     (hL : IsCycleLetter π L (Set.Icc a b ×ˢ Set.univ) J H) (lo : ℕ) (X₀ : Vec 2) (δ s : ℝ)
     (hs : s ∈ Set.Icc a b) (v u : ι) (o : Finset.Icc 2 D) (q : Fin (L.edge v u o).length)
-    (α : DerivativeWord2 (o.1 - 1)) (k : Fin 2) (n : ℕ) (hn : n ≤ J) :
+    (α : DerivativeWord2 (o.val - 1)) (k : Fin 2) (n : ℕ) (hn : n ≤ J) :
     ContDiff ℝ (n : ℕ) (letterCoeff L lo X₀ δ s v u o q α k) := by
   have hj := letter_coefficient_joint_contDiff π L a b J H hL v u o q α s hs
   have hf : ContDiff ℝ (L.slow + n : ℕ)
@@ -222,14 +222,14 @@ theorem letterCoeff_contDiff (π : ι → ℝ) (L : CycleLetter ι h D) (a b : �
 theorem letterCoeffOp_contDiff (π : ι → ℝ) (L : CycleLetter ι h D) (a b : ℝ) (J H : ℕ)
     (hL : IsCycleLetter π L (Set.Icc a b ×ˢ Set.univ) J H) (lo : ℕ) (X₀ : Vec 2) (δ s : ℝ)
     (hs : s ∈ Set.Icc a b) (v u : ι) (o : Finset.Icc 2 D) (q : Fin (L.edge v u o).length)
-    (α : DerivativeWord2 (o.1 - 1)) (k : Fin 2) (n : ℕ) (hn : n ≤ J) :
+    (α : DerivativeWord2 (o.val - 1)) (k : Fin 2) (n : ℕ) (hn : n ≤ J) :
     ContDiff ℝ (n : ℕ) (letterCoeffOp L lo X₀ δ s v u o q α k) :=
   (letterCoeff_contDiff π L a b J H hL lo X₀ δ s hs v u o q α k n hn).smul contDiff_const
 
 omit [Fintype ι] in
 /-- The operator coefficient costs at most the norm of the constituent map. -/
 theorem letterCoeffOp_iteratedFDeriv_le (L : CycleLetter ι h D) (lo : ℕ) (X₀ : Vec 2) (δ s : ℝ)
-    (v u : ι) (o : Finset.Icc 2 D) (q : Fin (L.edge v u o).length) (α : DerivativeWord2 (o.1 - 1))
+    (v u : ι) (o : Finset.Icc 2 D) (q : Fin (L.edge v u o).length) (α : DerivativeWord2 (o.val - 1))
     (k : Fin 2) {n : ℕ} (hc : ContDiff ℝ (n : ℕ) (letterCoeff L lo X₀ δ s v u o q α k))
     {l : ℕ} (hl : l ≤ n) (z : Vec 2) :
     ‖iteratedFDeriv ℝ l (letterCoeffOp L lo X₀ δ s v u o q α k) z‖ ≤
@@ -267,7 +267,7 @@ theorem letterTermRegular_ae (π : ι → ℝ) (hπ : ∀ x, 0 < π x) (L : Cycl
       (∀ Y : Vec 2, (t, Y) ∈ Set.Icc a b ×ˢ (Set.univ : Set (Vec 2))) → ∀ φ k X j, j ≤ J → ∀ z,
         ‖((ChartedFamily.ofFiber L.edge).identity v u α'.1).map‖ *
           ‖iteratedFDeriv ℝ j (fun y => taylorSlow (if L.positive then 1 else 0) L.slow
-            (fun Y => (ChartedFamily.ofFiber L.edge).flux () () v u α'.1 α'.2.1.1 α'.2.2.1 t Y
+            (fun Y => (ChartedFamily.ofFiber L.edge).flux () () v u α'.1 α'.2.1.val α'.2.2.1 t Y
               (y + φ) k) X ((ζ * ϖ) • y)) z‖ ≤
         originalFlaggedTaylorFastJetPriceConstant L.positive L.slow J *
           analyticOriginalSourcePrice (ChartedFamily.ofFiber L.edge)
@@ -278,12 +278,12 @@ theorem letterTermRegular_ae (π : ι → ℝ) (hπ : ∀ x, 0 < π x) (L : Cycl
         hL.analytic v u α' () () ϖ ζ hϖ hϖ1 hζ hζ1
   filter_upwards [ae_restrict_of_ae hall, ae_restrict_mem measurableSet_Icc] with s hs hmem
   intro Ψ hΨ v u o hod q α k
-  have ho2 := (Finset.mem_Icc.mp o.2).1
-  have hoJ : n + (o.1 - 1) ≤ J := by omega
+  have ho2 := (Finset.mem_Icc.mp o.property).1
+  have hoJ : n + (o.val - 1) ≤ J := by omega
   have hc := letterCoeff_contDiff π L a b J H hL (if L.positive then 1 else 0) X₀ (ζ * ϖ) s hmem
-    v u o q α k (n + (o.1 - 1)) hoJ
+    v u o q α k (n + (o.val - 1)) hoJ
   have hC := letterCoeffOp_contDiff π L a b J H hL (if L.positive then 1 else 0) X₀ (ζ * ϖ) s hmem
-    v u o q α k (n + (o.1 - 1)) hoJ
+    v u o q α k (n + (o.val - 1)) hoJ
   set P := originalFlaggedTaylorFastJetPriceConstant L.positive L.slow J *
     analyticOriginalSourcePrice (ChartedFamily.ofFiber L.edge)
       (fun _ _ => Set.Icc a b ×ˢ Set.univ) L.slow J v u (constituentSourceIndex L v u o q α k) *
@@ -296,12 +296,12 @@ theorem letterTermRegular_ae (π : ι → ℝ) (hπ : ∀ x, 0 < π x) (L : Cycl
     · exact zero_le_one
   refine ⟨hC, fun x => polynomialMomentRoot ϖ x ^ L.slow,
     fun l => (Fintype.card (DerivativeWord2 l.val) : ℝ) * P, fun idx => ?_, fun l x => ?_⟩
-  · have hKL : n + (o.1 - 1) + 1 ≤ n + d := by omega
+  · have hKL : n + (o.val - 1) + 1 ≤ n + d := by omega
     refine (hΨ v (truncateJetIndex hKL (prefixIndex2 k idx))).ae_eq ?_
     filter_upwards [planeHkPartial_jet_ae k (truncatePlaneHk hKL (Ψ v)) idx] with x hx
     rw [hx]
     rfl
-  · have hl : l.val ≤ n + (o.1 - 1) := Nat.le_of_lt_succ l.isLt
+  · have hl : l.val ≤ n + (o.val - 1) := Nat.le_of_lt_succ l.isLt
     have hp := hs v u (constituentSourceIndex L v u o q α k)
       (fun Y => ⟨hmem, Set.mem_univ Y⟩) 0 k X₀ l.val (by omega) x
     rw [constituent_taylor_eq] at hp
@@ -417,14 +417,14 @@ variable {ι : Type*} [Fintype ι] {h : ι → Type*}
 omit [Fintype ι] [∀ i, FiniteDimensional ℝ (h i)] [∀ i, MeasurableSpace (h i)]
   [∀ i, BorelSpace (h i)] in
 theorem letterTransposeTermJet_norm_le (L : CycleLetter ι h D) (lo : ℕ) (X₀ : Vec 2) (δ s : ℝ)
-    (v u : ι) (o : Finset.Icc 2 D) (q : Fin (L.edge v u o).length) (α : DerivativeWord2 (o.1 - 1))
-    (k : Fin 2) (n d : ℕ) (hod : o.1 ≤ d) (Ψ : RawJet2 (n + d) (h v)) (z : Vec 2) {B : ℝ}
+    (v u : ι) (o : Finset.Icc 2 D) (q : Fin (L.edge v u o).length) (α : DerivativeWord2 (o.val - 1))
+    (k : Fin 2) (n d : ℕ) (hod : o.val ≤ d) (Ψ : RawJet2 (n + d) (h v)) (z : Vec 2) {B : ℝ}
     (hB : 0 ≤ B) (hΨ : ∀ i, ‖Ψ i z‖ ≤ B) (idx : JetIndex2 n) :
     ‖letterTransposeTermJet L lo X₀ δ s v u o q α k n d hod Ψ idx z‖ ≤
-      maskCount (n + d) * ((∑ l ∈ Finset.range (n + (o.1 - 1) + 1),
+      maskCount (n + d) * ((∑ l ∈ Finset.range (n + (o.val - 1) + 1),
         ‖coefficientDerivativeArray (letterCoeffOp L lo X₀ δ s v u o q α k) l z‖) * B) := by
-  have ho : n + (o.1 - 1) ≤ n + d := by omega
-  have hS : 0 ≤ (∑ l ∈ Finset.range (n + (o.1 - 1) + 1),
+  have ho : n + (o.val - 1) ≤ n + d := by omega
+  have hS : 0 ≤ (∑ l ∈ Finset.range (n + (o.val - 1) + 1),
       ‖coefficientDerivativeArray (letterCoeffOp L lo X₀ δ s v u o q α k) l z‖) * B :=
     mul_nonneg (Finset.sum_nonneg fun _ _ => ContinuousLinearMap.opNorm_nonneg _) hB
   unfold letterTransposeTermJet
@@ -437,24 +437,24 @@ omit [∀ i, FiniteDimensional ℝ (h i)] [∀ i, MeasurableSpace (h i)] [∀ i,
 theorem letterCoeffArray_sum_le (π : ι → ℝ) (L : CycleLetter ι h D) (a b : ℝ) (J H : ℕ)
     (hL : IsCycleLetter π L (Set.Icc a b ×ˢ Set.univ) J H) (lo : ℕ) (X₀ : Vec 2) (δ s : ℝ)
     (hs : s ∈ Set.Icc a b) (v u : ι) (o : Finset.Icc 2 D) (q : Fin (L.edge v u o).length)
-    (α : DerivativeWord2 (o.1 - 1)) (k : Fin 2) (n d : ℕ) (hod : o.1 ≤ d) (hJ : n + d ≤ J + 1)
+    (α : DerivativeWord2 (o.val - 1)) (k : Fin 2) (n d : ℕ) (hod : o.val ≤ d) (hJ : n + d ≤ J + 1)
     (z : Vec 2) :
-    ∑ l ∈ Finset.range (n + (o.1 - 1) + 1),
+    ∑ l ∈ Finset.range (n + (o.val - 1) + 1),
         ‖coefficientDerivativeArray (letterCoeffOp L lo X₀ δ s v u o q α k) l z‖ ≤
       wordCount (n + d) * ∑ l ∈ Finset.range (n + d), ‖((L.edge v u o).get q).map‖ *
         ‖iteratedFDeriv ℝ l (letterCoeff L lo X₀ δ s v u o q α k) z‖ := by
-  have ho2 := (Finset.mem_Icc.mp o.2).1
-  have hoJ : n + (o.1 - 1) ≤ J := by omega
-  have hc := letterCoeff_contDiff π L a b J H hL lo X₀ δ s hs v u o q α k (n + (o.1 - 1)) hoJ
-  have hC := letterCoeffOp_contDiff π L a b J H hL lo X₀ δ s hs v u o q α k (n + (o.1 - 1)) hoJ
+  have ho2 := (Finset.mem_Icc.mp o.property).1
+  have hoJ : n + (o.val - 1) ≤ J := by omega
+  have hc := letterCoeff_contDiff π L a b J H hL lo X₀ δ s hs v u o q α k (n + (o.val - 1)) hoJ
+  have hC := letterCoeffOp_contDiff π L a b J H hL lo X₀ δ s hs v u o q α k (n + (o.val - 1)) hoJ
   rw [Finset.mul_sum]
-  calc ∑ l ∈ Finset.range (n + (o.1 - 1) + 1),
+  calc ∑ l ∈ Finset.range (n + (o.val - 1) + 1),
         ‖coefficientDerivativeArray (letterCoeffOp L lo X₀ δ s v u o q α k) l z‖
-      ≤ ∑ l ∈ Finset.range (n + (o.1 - 1) + 1), wordCount (n + d) *
+      ≤ ∑ l ∈ Finset.range (n + (o.val - 1) + 1), wordCount (n + d) *
           (‖((L.edge v u o).get q).map‖ *
             ‖iteratedFDeriv ℝ l (letterCoeff L lo X₀ δ s v u o q α k) z‖) := by
         refine Finset.sum_le_sum fun l hl => ?_
-        have hl' : l ≤ n + (o.1 - 1) := Nat.le_of_lt_succ (Finset.mem_range.mp hl)
+        have hl' : l ≤ n + (o.val - 1) := Nat.le_of_lt_succ (Finset.mem_range.mp hl)
         have h1 := coefficientDerivativeArray_norm_le_iterated_bound
           (letterCoeffOp L lo X₀ δ s v u o q α k) l (hC.of_le (by exact_mod_cast hl')) z _
           (norm_nonneg _) le_rfl
@@ -470,14 +470,14 @@ omit [∀ i, CompleteSpace (h i)] [∀ i, FiniteDimensional ℝ (h i)] [∀ i, M
 /-- The admissible constituents of a letter embed in its original source indices. -/
 def constituentEmbedding {σ : Type*} (L : CycleLetter ι h D) (κ : σ → ℕ) (a b : σ) (v u : ι) :
     (Σ o : admissibleOrders κ D a b, Fin (L.edge v u (admissibleLetterOrder κ D a b o)).length ×
-      DerivativeWord2 (o.1 - 1) × Fin 2) ↪ OriginalSourceIndex (ChartedFamily.ofFiber L.edge) v u
+      DerivativeWord2 (o.val - 1) × Fin 2) ↪ OriginalSourceIndex (ChartedFamily.ofFiber L.edge) v u
         where
   toFun x := constituentSourceIndex L v u (admissibleLetterOrder κ D a b x.1) x.2.1 x.2.2.1 x.2.2.2
   inj' := by
     rintro ⟨o, q, α, k⟩ ⟨o', q', α', k'⟩ hEq
     obtain ⟨h1, h2⟩ := Sigma.mk.inj_iff.mp hEq
     obtain ⟨h1a, h1b⟩ := Sigma.mk.inj_iff.mp h1
-    have hv : (admissibleLetterOrder κ D a b o).1 = (admissibleLetterOrder κ D a b o').1 :=
+    have hv : (admissibleLetterOrder κ D a b o).val = (admissibleLetterOrder κ D a b o').val :=
       congrArg Subtype.val h1a
     have hoo : o = o' := Subtype.ext hv
     subst hoo
@@ -492,7 +492,7 @@ omit [∀ i, CompleteSpace (h i)] [∀ i, FiniteDimensional ℝ (h i)] [∀ i, M
 theorem constituent_sum_le {σ : Type*} (L : CycleLetter ι h D) (κ : σ → ℕ) (a b : σ) (v u : ι)
     (F : OriginalSourceIndex (ChartedFamily.ofFiber L.edge) v u → ℝ) (hF : ∀ x, 0 ≤ F x) :
     ∑ o : admissibleOrders κ D a b, ∑ q : Fin (L.edge v u (admissibleLetterOrder κ D a b o)).length,
-      ∑ α : DerivativeWord2 (o.1 - 1), ∑ k : Fin 2,
+      ∑ α : DerivativeWord2 (o.val - 1), ∑ k : Fin 2,
         F (constituentSourceIndex L v u (admissibleLetterOrder κ D a b o) q α k) ≤ ∑ x, F x := by
   have h1 : ∑ y, F (constituentEmbedding L κ a b v u y) ≤ ∑ x, F x := by
     rw [← Finset.sum_map Finset.univ (constituentEmbedding L κ a b v u) F]
@@ -508,7 +508,7 @@ theorem constituent_sum_le {σ : Type*} (L : CycleLetter ι h D) (κ : σ → �
 omit [∀ i, FiniteDimensional ℝ (h i)] [∀ i, MeasurableSpace (h i)] [∀ i, BorelSpace (h i)]
   [∀ i, CompleteSpace (h i)] [Fintype ι] in
 theorem letterScalarTaylor_constituent (L : CycleLetter ι h D) (v u : ι) (o : Finset.Icc 2 D)
-    (q : Fin (L.edge v u o).length) (α : DerivativeWord2 (o.1 - 1)) (k : Fin 2)
+    (q : Fin (L.edge v u o).length) (α : DerivativeWord2 (o.val - 1)) (k : Fin 2)
     (ϖ ζ s : ℝ) (X₀ : Vec 2) :
     letterScalarTaylor L v u (constituentSourceIndex L v u o q α k) ϖ ζ s 0 X₀
       (constituentSourceIndex L v u o q α k).2.2.2 =
@@ -543,27 +543,27 @@ theorem letterTransposeJet_norm_le {σ : Type*} (π : ι → ℝ) (hπ : ∀ x, 
     Finset.sum_nonneg fun _ _ => mul_nonneg (norm_nonneg _) (norm_nonneg _)
   -- one admissible order
   have hord : ∀ v (o : admissibleOrders κ D (a' v) (b' u)),
-      ‖if hod : o.1 ≤ d then
-          ((-1 : ℝ) ^ (o.1 - 1) * (π u / π v)) •
+      ‖if hod : o.val ≤ d then
+          ((-1 : ℝ) ^ (o.val - 1) * (π u / π v)) •
             ∑ q : Fin (L.edge v u (admissibleLetterOrder κ D (a' v) (b' u) o)).length,
-              ∑ α : DerivativeWord2 (o.1 - 1), ∑ k : Fin 2,
+              ∑ α : DerivativeWord2 (o.val - 1), ∑ k : Fin 2,
                 letterTransposeTermJet L lo X₀ (ζ * ϖ) s v u
                   (admissibleLetterOrder κ D (a' v) (b' u) o) q α k n d hod (Ψ v) idx z
         else 0‖ ≤
       π u / π v * (W * Y v * ∑ q : Fin (L.edge v u (admissibleLetterOrder κ D (a' v) (b' u)
         o)).length,
-        ∑ α : DerivativeWord2 (o.1 - 1), ∑ k : Fin 2,
+        ∑ α : DerivativeWord2 (o.val - 1), ∑ k : Fin 2,
           G v (constituentSourceIndex L v u (admissibleLetterOrder κ D (a' v) (b' u) o) q α k)) :=
             by
     intro v o
     have hpos : 0 ≤ π u / π v := (div_pos (hπ u) (hπ v)).le
     have hR : 0 ≤ W * Y v * ∑ q : Fin (L.edge v u (admissibleLetterOrder κ D (a' v) (b' u)
       o)).length,
-        ∑ α : DerivativeWord2 (o.1 - 1), ∑ k : Fin 2,
+        ∑ α : DerivativeWord2 (o.val - 1), ∑ k : Fin 2,
           G v (constituentSourceIndex L v u (admissibleLetterOrder κ D (a' v) (b' u) o) q α k) :=
       mul_nonneg (mul_nonneg hW (hY v)) (Finset.sum_nonneg fun _ _ => Finset.sum_nonneg
         fun _ _ => Finset.sum_nonneg fun _ _ => hG _ _)
-    by_cases hod : o.1 ≤ d
+    by_cases hod : o.val ≤ d
     · simp only [hod, dite_true]
       rw [norm_smul, Real.norm_eq_abs, abs_mul, abs_pow, abs_neg, abs_one, one_pow, one_mul,
         abs_of_nonneg hpos]
@@ -618,7 +618,7 @@ theorem letterTransposeJet_norm_le {σ : Type*} (π : ι → ℝ) (hπ : ∀ x, 
     rfl
   calc π u / π v * (W * Y v * ∑ o : admissibleOrders κ D (a' v) (b' u),
         ∑ q : Fin (L.edge v u (admissibleLetterOrder κ D (a' v) (b' u) o)).length,
-          ∑ α : DerivativeWord2 (o.1 - 1), ∑ k : Fin 2,
+          ∑ α : DerivativeWord2 (o.val - 1), ∑ k : Fin 2,
             G v (constituentSourceIndex L v u (admissibleLetterOrder κ D (a' v) (b' u) o) q α k))
       ≤ π u / π v * (W * Y v * ∑ x, G v x) :=
         mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hcon (mul_nonneg hW (hY v)))

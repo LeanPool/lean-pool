@@ -163,7 +163,6 @@ theorem interior_diffQuot_norm_bound (Op : FullEllipticOp d) (hΩm : MeasurableS
   have hγnn : (0 : ℝ) ≤ Op.gardingγ := Op.gardingγ_nonneg
   -- Sup bound of `ζ` and its difference quotient.
   let Mζ: ℝ := (exists_abs_bound T.hζ).choose
-  have hMζdef : Mζ = (exists_abs_bound T.hζ).choose := rfl
   have hMζbd : ∀ z, |T.ζ z| ≤ Mζ := (exists_abs_bound T.hζ).choose_spec
   have hMζ0 : (0 : ℝ) ≤ Mζ := le_trans (abs_nonneg _) (hMζbd 0)
   obtain ⟨L, hL0, hLbd⟩ := exists_abs_diffQuot_bound T.hζ
@@ -189,11 +188,9 @@ theorem interior_diffQuot_norm_bound (Op : FullEllipticOp d) (hΩm : MeasurableS
   -- The two data coefficients: the first-order gradient coefficient `√((1 + 4γ)/(2λ))`, and
   -- the `h`-uniform energy coefficient `√(2 CD2 / λ)`.
   let dcoef: ℝ := Real.sqrt ((1 + 4 * Op.gardingγ) / (2 * Op.lam))
-  have hdcoefdef : dcoef = Real.sqrt ((1 + 4 * Op.gardingγ) / (2 * Op.lam)) := rfl
   have hrad : (0 : ℝ) ≤ (1 + 4 * Op.gardingγ) / (2 * Op.lam) := by positivity
   have hdcoef0 : (0 : ℝ) ≤ dcoef := Real.sqrt_nonneg _
   let CD2coef: ℝ := Real.sqrt (2 * CD2 / Op.lam)
-  have hCD2coefdef : CD2coef = Real.sqrt (2 * CD2 / Op.lam) := rfl
   have hCD2coef0 : (0 : ℝ) ≤ CD2coef := Real.sqrt_nonneg _
   refine ⟨max (Mζ * CD2coef + L * dcoef) (2 * Mζ * dcoef / δ₀),
     le_max_of_le_left (add_nonneg (mul_nonneg hMζ0 hCD2coef0) (mul_nonneg hL0 hdcoef0)), ?_⟩
@@ -223,8 +220,7 @@ theorem interior_diffQuot_norm_bound (Op : FullEllipticOp d) (hΩm : MeasurableS
       refine le_trans ?_ (le_max_left _ _)
       -- The four `h`-smallness conditions for the master estimate.
       have hm : |h| < T.margin := lt_of_lt_of_le hsmall hδ₀m
-      have hdistshift : ∀ x : EuclideanSpace ℝ (Fin d),
-          dist x (x + hshift k (-h)) = |h| := fun x => by
+      have hdistshift (x : EuclideanSpace ℝ (Fin d)) : dist x (x + hshift k (-h)) = |h| := by
         simpa only [abs_neg] using dist_hshift x k (-h)
       have hev_of : ∀ x, (∃ p ∈ tsupport (fun y => T.ξ y * T.ξ y), dist x p < δθ) →
           T.θ =ᶠ[nhds x] (fun _ => (1 : ℝ)) := by

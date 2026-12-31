@@ -146,22 +146,24 @@ theorem proper_cut_of_infinite [Infinite K] (hF : DegreeFacts K d)
       rw [Ideal.span_singleton_le_iff_mem, hG, homogenizeTo_mem_homogenization_iff le_rfl]
       exact hJ'.1.2 (Ideal.mem_sup_right (Ideal.mem_span_singleton_self g))
   have hp : ∀ Q ∈ S.image homogenization, ∀ᶠ t : ℕ in atTop,
-      (homHilbert Q t : ℚ) = (affineHilbertPoly (Q.map dehom)).eval (t : ℚ) := by
+      (homHilbert Q t : ℚ) = (affineHilbertPoly (Q.map dehom.toRingHom)).eval (t : ℚ) := by
     intro Q hQ
     obtain ⟨J, _, rfl⟩ := Finset.mem_image.mp hQ
     rw [map_dehom_homogenization]
     simpa only [homHilbert_homogenization] using hilbert_eventually_eq_affineHilbertPoly J
-  have hd : ∀ Q ∈ S.image homogenization, (affineHilbertPoly (Q.map dehom)).natDegree ≤ n := by
+  have hd : ∀ Q ∈ S.image homogenization,
+      (affineHilbertPoly (Q.map dehom.toRingHom)).natDegree ≤ n := by
     intro Q hQ
     obtain ⟨J, hJ, rfl⟩ := Finset.mem_image.mp hQ
     rw [map_dehom_homogenization, hF.natDegree_affineHilbertPoly J ((hmem J).mp hJ).1.1,
       hdimJ J hJ]
   -- apply B02
   have key := sum_coeff_le_of_components hn1 (homogenization_isHomogeneous I) hdim₀ hGh hGQ
-    (S.image homogenization) h𝒬 hp₀ hd₀ (p := fun Q ↦ affineHilbertPoly (Q.map dehom)) hp hd
+    (S.image homogenization) h𝒬 hp₀ hd₀ (p := fun Q ↦ affineHilbertPoly (Q.map dehom.toRingHom))
+    hp hd
   rw [Finset.sum_image fun _ _ _ _ h ↦ homogenization_injective h] at key
   -- identify both sides
-  have hL : ∑ J ∈ S, (affineHilbertPoly ((homogenization J).map dehom)).coeff n =
+  have hL : ∑ J ∈ S, (affineHilbertPoly ((homogenization J).map dehom.toRingHom)).coeff n =
       (∑ J ∈ S, (degree J : ℚ)) / (n.factorial : ℚ) := by
     rw [Finset.sum_div]
     refine Finset.sum_congr rfl fun J hJ ↦ ?_

@@ -97,10 +97,10 @@ def circleEquiv : SquareBoundary≃ₜ UnitCircle where
    mem_sphere_zero_iff_norm.mpr (by simp)⟩
  left_inv x := by apply Subtype.ext ∘ Subtype.ext; apply squareHomeomorph.apply_symm_apply
  right_inv x := by apply Subtype.ext; apply squareHomeomorph.symm_apply_apply
- continuous_toFun := (squareHomeomorph.symm.continuous.comp (continuous_subtype_val.comp
-   continuous_subtype_val)).subtype_mk _
+ continuous_toFun := (squareHomeomorph.symm.continuous.comp (continuous_subtypeVal.comp
+   continuous_subtypeVal)).subtype_mk _
  continuous_invFun := boundaryEquivSphere.symm.continuous.comp
-   ((squareHomeomorph.continuous.comp continuous_subtype_val).subtype_mk _)
+   ((squareHomeomorph.continuous.comp continuous_subtypeVal).subtype_mk _)
 namespace TorusParametrization
 variable (p : TorusParametrization)
 /-- The attaching map in square-boundary angle and disk coordinates. -/
@@ -113,8 +113,8 @@ lemma isEmbedding_attachingMap : IsEmbedding p.attachingMap := by
  apply isOpenEmbedding_compactify.toIsEmbedding.comp
  apply IsClosedEmbedding.isEmbedding; exact Continuous.isClosedEmbedding (continuousOn_univ.mp
    (p.smooth_embedding.cont.comp
-   (((continuous_subtype_val.comp (circleEquiv.continuous.comp continuous_fst)).prodMk
-    (squareHomeomorph.symm.continuous.comp (continuous_subtype_val.comp
+   (((continuous_subtypeVal.comp (circleEquiv.continuous.comp continuous_fst)).prodMk
+    (squareHomeomorph.symm.continuous.comp (continuous_subtypeVal.comp
       continuous_snd))).continuousOn) f)) (injOn_univ.mp (p.smooth_embedding.inj.comp
       ((IsEmbedding.prodMap
     -- need comp defs

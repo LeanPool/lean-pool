@@ -576,12 +576,10 @@ precisely, it is the normalized integral of the positive operator-valued
 variance `(p(z) - p(A))† K(z) (p(z) - p(A))`, where `K` is the
 double-layer kernel.  This identity retains the coupling between the square
 auxiliary and the product term; it does not estimate either separately. -/
-theorem
-    isPositive_aeval_crouzeixProductRemainderPolynomial_add_adjoint_of_cauchy_support
+theorem isPositive_aeval_crouzeixProductRemainderPolynomial_add_adjoint_of_cauchy_support
     (A : E →L[ℂ] E) (Omega : SmoothJordanDomain) (p : Polynomial ℂ)
     (hOmega : closure (numericalRange A) ⊆ Omega.carrier)
-    (hCauchyP : Polynomial.aeval A p =
-      (2 * (Real.pi : ℂ) * I)⁻¹ •
+    (hCauchyP : Polynomial.aeval A p = (2 * (Real.pi : ℂ) * I)⁻¹ •
         contourIntegral (fun z => Polynomial.eval z p • resolvent A z)
           Omega.boundaryParam)
     (hCauchyOne : (∫ t in (0 : ℝ)..(2 * Real.pi),
@@ -629,9 +627,7 @@ theorem
       (∫ t in (0 : ℝ)..(2 * Real.pi), Q t + star (Q t)) :=
     isPositive_integral_operator_variance B D hB hD hKpos
   have hQexpand : Q = fun t =>
-      (star (f t) * f t) • B t -
-        (star (f t) • B t) * F -
-        star F * (f t • B t) +
+      (star (f t) * f t) • B t - (star (f t) • B t) * F - star F * (f t • B t) +
         star F * B t * F := by
     funext t
     simp only [Q, D, star_sub, star_smul, star_one, sub_mul, mul_sub,
@@ -646,9 +642,7 @@ theorem
       crouzeixAuxiliaryOperator A Omega h =
         c • (∫ t in (0 : ℝ)..(2 * Real.pi), h (gamma t) • B t) :=
     auxiliary_eq_normalized_outward_integral A Omega h
-  have habsB : IntervalIntegrable
-      (fun t => (star (f t) * f t) • B t)
-      volume 0 (2 * Real.pi) := by
+  have habsB : IntervalIntegrable (fun t => (star (f t) * f t) • B t) volume 0 (2 * Real.pi) := by
     simpa only [f, B, gamma] using
       intervalIntegrable_boundaryDatum_smul_outwardKernel A Omega
         (fun z => star (Polynomial.eval z p) * Polynomial.eval z p) hOmega
@@ -687,9 +681,7 @@ theorem
       funext t
       simp only [B, smul_smul]
     rw [hBfun, intervalIntegral.integral_smul]
-    have hCauchyOne' :
-        (∫ t in (0 : ℝ)..(2 * Real.pi),
-          deriv gamma t • resolvent A (gamma t)) =
+    have hCauchyOne' : (∫ t in (0 : ℝ)..(2 * Real.pi), deriv gamma t • resolvent A (gamma t)) =
             (2 * (Real.pi : ℂ) * I) • (1 : E →L[ℂ] E) := by
       simpa only [gamma] using hCauchyOne
     rw [hCauchyOne']
@@ -708,9 +700,7 @@ theorem
       (fun t => star F * B t * F) volume 0 (2 * Real.pi) := by
     exact (hB.continuousOn_mul continuous_const.continuousOn).mul_continuousOn
       continuous_const.continuousOn
-  have hIntegralQ :
-      (∫ t in (0 : ℝ)..(2 * Real.pi), Q t) =
-        (∫ t in (0 : ℝ)..(2 * Real.pi),
+  have hIntegralQ : (∫ t in (0 : ℝ)..(2 * Real.pi), Q t) = (∫ t in (0 : ℝ)..(2 * Real.pi),
             (star (f t) * f t) • B t) -
           (∫ t in (0 : ℝ)..(2 * Real.pi), star (f t) • B t) * F -
           star F * (∫ t in (0 : ℝ)..(2 * Real.pi), f t • B t) +
@@ -729,13 +719,9 @@ theorem
         ((∫ t in (0 : ℝ)..(2 * Real.pi), star (f t) • B t) * F) =
       crouzeixPolynomialAuxiliaryOperator A Omega p * F := by
     rw [← smul_mul_assoc, hStar]
-  have hFP : c •
-        (star F * (∫ t in (0 : ℝ)..(2 * Real.pi), f t • B t)) =
-      star F * F := by
+  have hFP : c • (star F * (∫ t in (0 : ℝ)..(2 * Real.pi), f t • B t)) = star F * F := by
     rw [← mul_smul_comm, hP]
-  have hFOneF : c •
-        ((star F * (∫ t in (0 : ℝ)..(2 * Real.pi), B t)) * F) =
-      star F * F := by
+  have hFOneF : c • ((star F * (∫ t in (0 : ℝ)..(2 * Real.pi), B t)) * F) = star F * F := by
     rw [← smul_mul_assoc, ← mul_smul_comm, hOne, mul_one]
   have hQnorm : c • (∫ t in (0 : ℝ)..(2 * Real.pi), Q t) =
       Polynomial.aeval A

@@ -87,6 +87,34 @@ private theorem hasMFDerivAt_const_parameter_snd {G : Type*}
   erw [hL] at h
   simpa only [modelWithCornersSelf_prod, Function.comp_def] using! h
 
+omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [IsManifold 𝓘(ℝ, E) ∞ M]
+  [IsManifold 𝓘(ℝ, F) ∞ N] [T2Space M] [T2Space N] [SecondCountableTopology M]
+  [SecondCountableTopology N] in
+/-- The derivative of a time-preserving map preserves the first tangent coordinate. -/
+theorem mfderiv_parameter_fst
+    (f : ContMDiffMap 𝓘(ℝ, ℝ × E) 𝓘(ℝ, ℝ × F) (ℝ × M) (ℝ × N) ∞)
+    (htime : ∀ p, (f p).1 = p.1) (p : ℝ × M) (v : ℝ × E) :
+    (mfderiv 𝓘(ℝ, ℝ × E) 𝓘(ℝ, ℝ × F) f p v).1 = v.1 := by
+  have hfst : ContMDiff 𝓘(ℝ, ℝ × F) 𝓘(ℝ, ℝ) ∞ (@Prod.fst ℝ N) := by
+    simpa only [modelWithCornersSelf_prod] using
+      (contMDiff_fst : ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, F)) 𝓘(ℝ, ℝ) ∞
+        (@Prod.fst ℝ N))
+  have hcomp := mfderiv_comp p (hfst.mdifferentiable (by simp) (f p))
+    (f.contMDiff.mdifferentiable (by simp) p)
+  have heq : (@Prod.fst ℝ N) ∘ f = @Prod.fst ℝ M := funext htime
+  rw [heq] at hcomp
+  have hdM : mfderiv 𝓘(ℝ, ℝ × E) 𝓘(ℝ, ℝ) (@Prod.fst ℝ M) p =
+      ContinuousLinearMap.fst ℝ ℝ E := by
+    simpa only [modelWithCornersSelf_prod] using!
+      (mfderiv_fst (I := 𝓘(ℝ, ℝ)) (I' := 𝓘(ℝ, E)) (x := p))
+  have hdN : mfderiv 𝓘(ℝ, ℝ × F) 𝓘(ℝ, ℝ) (@Prod.fst ℝ N) (f p) =
+      ContinuousLinearMap.fst ℝ ℝ F := by
+    simpa only [modelWithCornersSelf_prod] using!
+      (mfderiv_fst (I := 𝓘(ℝ, ℝ)) (I' := 𝓘(ℝ, F)) (x := f p))
+  rw [hdM, hdN] at hcomp
+  have h := congrArg (fun L : (ℝ × E) →L[ℝ] ℝ ↦ L v) hcomp
+  exact h.symm
+
 /-- A proper parameter-preserving embedding has a parameter-preserving normalized tube. -/
 theorem exists_parameterTubularNeighborhood
     (f : ContMDiffMap 𝓘(ℝ, ℝ × E) 𝓘(ℝ, ℝ × F) (ℝ × M) (ℝ × N) ∞)
@@ -116,26 +144,7 @@ theorem exists_parameterTubularNeighborhood
     -- The derivative of the retained time coordinate is exactly the first projection.
     let B (p : ℝ × M) : (ℝ × E) →L[ℝ] (ℝ × F) :=
       mfderiv 𝓘(ℝ, ℝ × E) 𝓘(ℝ, ℝ × F) f p
-    have hBtime (p : ℝ × M) (v : ℝ × E) : (B p v).1 = v.1 := by
-      have hfst : ContMDiff 𝓘(ℝ, ℝ × F) 𝓘(ℝ, ℝ) ∞ (@Prod.fst ℝ N) := by
-        simpa only [modelWithCornersSelf_prod] using
-          (contMDiff_fst : ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, F)) 𝓘(ℝ, ℝ) ∞
-            (@Prod.fst ℝ N))
-      have hcomp := mfderiv_comp p (hfst.mdifferentiable (by simp) (f p))
-        (f.contMDiff.mdifferentiable (by simp) p)
-      have heq : (@Prod.fst ℝ N) ∘ f = @Prod.fst ℝ M := funext htime
-      rw [heq] at hcomp
-      have hdM : mfderiv 𝓘(ℝ, ℝ × E) 𝓘(ℝ, ℝ) (@Prod.fst ℝ M) p =
-          ContinuousLinearMap.fst ℝ ℝ E := by
-        simpa only [modelWithCornersSelf_prod] using!
-          (mfderiv_fst (I := 𝓘(ℝ, ℝ)) (I' := 𝓘(ℝ, E)) (x := p))
-      have hdN : mfderiv 𝓘(ℝ, ℝ × F) 𝓘(ℝ, ℝ) (@Prod.fst ℝ N) (f p) =
-          ContinuousLinearMap.fst ℝ ℝ F := by
-        simpa only [modelWithCornersSelf_prod] using!
-          (mfderiv_fst (I := 𝓘(ℝ, ℝ)) (I' := 𝓘(ℝ, F)) (x := f p))
-      rw [hdM, hdN] at hcomp
-      have h := congrArg (fun L : (ℝ × E) →L[ℝ] ℝ ↦ L v) hcomp
-      exact h.symm
+    have hBtime (p : ℝ × M) (v : ℝ × E) : (B p v).1 = v.1 := mfderiv_parameter_fst f htime p v
     obtain ⟨s₀, hs, hright⟩ := exists_smooth_normal_rightInverse f hf
     let s (p : ℝ × M) : V p →L[ℝ] (ℝ × F) := s₀ p
     let r (p : ℝ × M) : V p →L[ℝ] (ℝ × F) :=

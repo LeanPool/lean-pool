@@ -80,7 +80,7 @@ theorem coeff_monomial {m : Nat} (s t : Finset (Fin m)) :
   change (Finsupp.single (⟨s⟩ : Monomial m) (1 : F₂)) (⟨t⟩ : Monomial m) =
     if s = t then 1 else 0
   rw [Finsupp.single_apply]
-  simp only [Monomial.mk.injEq]
+  simp only [Monomial.mk.injEq, eq_comm]
 
 /-- Extract a product coefficient bilinearly, before expanding either ANF. -/
 theorem coeff_sum_smul_mul_sum_smul {m : Nat} {ι κ : Type*}
@@ -89,7 +89,7 @@ theorem coeff_sum_smul_mul_sum_smul {m : Nat} {ι κ : Type*}
     ((∑ i, a i • p i) * ∑ j, b j • q j).coeff s =
       ∑ i, ∑ j, (a i * b j) * (p i * q j).coeff s := by
   simp only [Finset.sum_mul, Finset.mul_sum, smul_mul_smul, MonoidAlgebra.coeff_sum,
-    MonoidAlgebra.coeff_smul, Finsupp.finsetSum_apply, Finsupp.smul_apply, smul_eq_mul]
+    MonoidAlgebra.coeff_smul, sum_apply, smul_apply, smul_eq_mul]
   rw [Finset.sum_comm]
 
 /-- The `i`th input variable. -/
@@ -143,7 +143,6 @@ theorem anf_one_coeff {m : Nat} (s : Monomial m) :
   rw [MonoidAlgebra.one_def]
   change (Finsupp.single (1 : Monomial m) (1 : F₂)) s = if s = 1 then 1 else 0
   rw [Finsupp.single_apply]
-  simp only [eq_comm]
 
 theorem f2_eq_zero_or_one (x : F₂) : x = 0 ∨ x = 1 := by
   fin_cases x

@@ -43,9 +43,9 @@ GL_N(𝒪[F]).
 Known result: Exponents, U-operators and spherical vectors at pro-p Iwahori level; conjugacy in I t
 I. -/
 lemma IsExponent.eq_zero_of_eq_zero_on_spherical {F} [Field F] [Valued F _] [CompactSpace 𝒪[F]] {N}
-  {ρ : Rep ℂ (GL (Fin N) F)} [IsSmoothRep ρ.ρ] {ϖ θ l x} (hϖ : v ϖ.1 = WithZero.exp (-1)) (hl :
-  IsExponent ρ (torusChar θ) l) (hu : ∀ y, v y.1 = 1 → ∀ i, (θ i y).1 = 1) (hs :
-  Antitone fun i ↦ ‖(θ i ϖ).1‖) (H : ∀ y ∈ levelSpace ρ.ρ (intGL _ 𝒪[F]), l y = 0) : l x = 0 :=
+  {ρ : Rep ℂ (GL (Fin N) F)} [IsSmoothRep ρ.ρ] {ϖ θ l x} (hϖ : v ϖ.val = WithZero.exp (-1)) (hl :
+  IsExponent ρ (torusChar θ) l) (hu : ∀ y, v y.val = 1 → ∀ i, (θ i y).val = 1) (hs :
+  Antitone fun i ↦ ‖(θ i ϖ).val‖) (H : ∀ y ∈ levelSpace ρ.ρ (intGL _ 𝒪[F]), l y = 0) : l x = 0 :=
   have L k (hk : k ∈ blockParahoric (min N)) z : l (ρ k z) = l z := by
     have u i : v (k i i) = 1 ∧
       k i i ≠ 0 := by grind [exists_v_entry_eq_one_of_mem_intGL hk.1 i, inv_mem hk, one_pos]
@@ -63,7 +63,8 @@ lemma IsExponent.eq_zero_of_eq_zero_on_spherical {F} [Field F] [Valued F _] [Com
     have A (i : Fin N) := by simpa [↓diagGL_mul_permGL] using
       (hl.apply_monomial_translate hϖ hz (·.1)
       (swap m i) (t := mulSingle i ϖ⁻¹) (by simp +decide [apply_ite, ite_apply, *]; grind))
-    have := ih ((θ j ϖ).1 • ρ (diagGL (mulSingle m ϖ⁻¹)) z - q ^ N • (1 - q⁻¹) • x) (fun p h e ↦ by
+    have := ih ((θ j ϖ).val • ρ (diagGL (mulSingle m ϖ⁻¹)) z - q ^ N • (1 - q⁻¹) • x)
+      (fun p h e ↦ by
       simpa [X p h e] using hz ⟨_, (conj_monomial_mem_blockParahoric (mulSingle m ϖ⁻¹) 1 .univ (d :=
         Function.update (min · m + 1) m 0) (by clear * - e h; grind) (by
       simp [@apply_ite Fˣ, apply_ite v, apply_ite WithZero.log, hϖ]; lia)).1⟩) fun i c ↦ by
@@ -477,7 +478,7 @@ unitary representation of GL_N(E_w), U the operator of diag(ϖ,1,…,1). A root 
 pro-p-Iwahori-fixed y.
 
 Known result: Satake parameters of unitary unramified representations of GL_n come in strings. -/
-lemma chain_lemma {ϖ} (hϖ : v ϖ.1 = .exp (-1)) : (∀ c, P.IsRoot c → ¬P.IsRoot (w.q * c) →
+lemma chain_lemma {ϖ} (hϖ : v ϖ.val = .exp (-1)) : (∀ c, P.IsRoot c → ¬P.IsRoot (w.q * c) →
   w.q ^ N / w.q ^ 2 ≤ ‖c‖ ^ 2) ∧ ∀ d ≠ 0, ∀ k R, HasRootString P R w.q d⁻¹ (k + 1) →
   ∀ y ∈ levelSpace ρ.ρ proIwahori, B x (aeval (heckeCoset ρ.ρ proIwahori (diagGL (mulSingle 0 ϖ)))
   (((X - C (w.q ^ k : ℂ)) * R).comp (C d * X)) y) = 0 := by

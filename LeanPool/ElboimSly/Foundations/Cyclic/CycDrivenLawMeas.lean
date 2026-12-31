@@ -48,14 +48,14 @@ section Driven
 variable {J : Type} [MeasurableSpace J] [MeasurableSingletonClass J] [Countable J]
 
 theorem measurable_srwPath (j : J) :
-    Measurable fun Ñ : Measure ((Dir d × J) × ℝ) => (srwPath Ñ j).1 := by
+    Measurable fun Ñ : Measure ((Dir d × J) × ℝ) => (srwPath Ñ j).val := by
   refine (CPath.measurable_iff _).2 ⟨measurable_const, fun s => ?_⟩
   exact (measurable_walk d (s : ℝ)).comp
     (measurable_relabel {x : Dir d × J | x.2 = j}
       (measurableSet_eq_fun measurable_snd measurable_const) Prod.fst)
 
 theorem measurable_drivenPair {b : ℝ≥0} (hb : 0 < b) (j : J) :
-    Measurable fun Ñ : Measure ((Dir d × J) × ℝ) => drivenPair b (srwPath Ñ j).1.fn := by
+    Measurable fun Ñ : Measure ((Dir d × J) × ℝ) => drivenPair b (srwPath Ñ j).val.fn := by
   refine ((measurable_drivenTreg hb).comp (measurable_srwPath j)).prodMk
     (measurable_pi_iff.2 fun s => ?_)
   exact (measurable_drivenStopped hb s).comp (measurable_srwPath j)
@@ -82,9 +82,9 @@ theorem CycPlan.envFinalOr_of_good (P : CycPlan I d β) (r₀ : CycRec I d)
 theorem CycPlan.measurable_envFinalOr (P : CycPlan I d β) (r₀ : CycRec I d) :
     Measurable (P.envFinalOr r₀) := by
   classical
-  have h : Measurable fun ν : CycGoodSet I d β => P.envFinal ν.1 := P.measurable_envFinal
+  have h : Measurable fun ν : CycGoodSet I d β => P.envFinal ν.val := P.measurable_envFinal
   have := Measurable.dite (s := {ν : Measure (I × RingSpace d β) | CycGood ν})
-    (f := fun ν : ↥{ν : Measure (I × RingSpace d β) | CycGood ν} => P.envFinal ν.1)
+    (f := fun ν : ↥{ν : Measure (I × RingSpace d β) | CycGood ν} => P.envFinal ν.val)
     (g := fun _ => r₀) h measurable_const measurableSet_cycGood
   convert this using 2 with ν
   unfold CycPlan.envFinalOr

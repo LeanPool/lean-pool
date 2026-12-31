@@ -175,7 +175,7 @@ theorem eq_univ_of_closed (hM : M.IsPlane) (Z : Finset M.Face) (hne : Z.Nonempty
   rcases T.eq_empty_or_eq_univ hM Z (fun d hd => ⟨hZ d hd, fun h => by
     have := hZ (M.α d) (by rwa [T.isTree_α]) h
     rwa [M.α_α] at this⟩) with h | h
-  · exact absurd h (nonempty_iff_ne_empty.1 hne)
+  · exact absurd h (ne_empty_iff_nonempty.2 hne)
   · exact h
 
 /-- A search of the faces through the darts off the tree, from the root face `F₀`: every other

@@ -38,8 +38,8 @@ private theorem hF :
     (by
       classical
       exact
-        ∀ (K : DiamondParameter), ∀ (hk : (1 : ℕ) < K.1), ∀ z ∈ FootprintVertices
-            (DiamondTile K.1), (P5352T2Sources K hk (0 : Fin (4 : ℕ))).2.1 z =
+        ∀ (K : DiamondParameter), ∀ (hk : (1 : ℕ) < K.val), ∀ z ∈ FootprintVertices
+            (DiamondTile K.val), (P5352T2Sources K hk (0 : Fin (4 : ℕ))).2.1 z =
             (↑z.re.natAbs : ℤ) * ((↑z.re.natAbs : ℤ) - (1 : ℤ)) / (2 : ℤ) - (z.re - z.im) ^ (2 :
             ℕ) / (4 : ℤ) ) := by
   classical
@@ -67,8 +67,8 @@ private theorem foot :
       classical
       exact
         ∀ (K : DiamondParameter),
-        let n : Int := K.1
-        ∀ (z : GaussianInt), z ∈ FootprintVertices (DiamondTile K.1) ↔ (0 : ℤ) ≤ z.im ∧ z.im
+        let n : Int := K.val
+        ∀ (z : GaussianInt), z ∈ FootprintVertices (DiamondTile K.val) ↔ (0 : ℤ) ≤ z.im ∧ z.im
             ≤ (2 : ℤ) * n ∧ -n ≤ z.re ∧ z.re ≤ n ∧ -z.im - (1 : ℤ) ≤ z.re ∧ z.re ≤ z.im + (1 : ℤ)
             ∧ -((2 : ℤ) * n - z.im + (1 : ℤ)) ≤ z.re ∧ z.re ≤ (2 : ℤ) * n - z.im + (1 : ℤ) ) := by
   classical
@@ -80,14 +80,14 @@ private theorem hs1At258 :
       classical
       exact
         ∀ (K : DiamondParameter),
-        let n : Int := K.1
+        let n : Int := K.val
         ∀ (x : GaussianInt),
         let v : Int := x.im
         let r : Int := v-n-1
-        (r+1-(↑K.1+1+r-(↑K.1+1)))^2/4 = 0 ) := by
+        (r+1-(↑K.val+1+r-(↑K.val+1)))^2/4 = 0 ) := by
   classical
   intro K n x v r
-  have he : r+1-(↑K.1+1+r-(↑K.1+1)) = 1 := by ring
+  have he : r+1-(↑K.val+1+r-(↑K.val+1)) = 1 := by ring
   rw [he]
   norm_num
 
@@ -96,16 +96,16 @@ private theorem hs2At262 :
       classical
       exact
         ∀ (K : DiamondParameter),
-        let n : Int := K.1
+        let n : Int := K.val
         (∀ (m : Int), (2*m)^2/4 = m^2) → (∀ (x : GaussianInt),
         let v : Int := x.im
         let r : Int := v-n-1
-        (-(K.1:Int)+1+r-(↑K.1+1+r))^2/4 = (K.1:Int)^2) ) := by
+        (-(K.val:Int)+1+r-(↑K.val+1+r))^2/4 = (K.val:Int)^2) ) := by
   classical
   intro K n hfloorEven x v r
-  have he : -(K.1:Int)+1+r-(↑K.1+1+r) = 2*(-(K.1:Int)) := by ring
+  have he : -(K.val:Int)+1+r-(↑K.val+1+r) = 2*(-(K.val:Int)) := by ring
   rw [he]
-  have hf := hfloorEven (-(K.1:Int))
+  have hf := hfloorEven (-(K.val:Int))
   nlinarith
 
 private theorem hpolyAt270 :
@@ -113,12 +113,13 @@ private theorem hpolyAt270 :
       classical
       exact
         ∀ (K : DiamondParameter),
-        let n : Int := K.1
+        let n : Int := K.val
         ∀ (x : GaussianInt),
         let v : Int := x.im
         let r : Int := v-n-1
-        (r+1)*(r) - (-( -(K.1:Int)+1+r))*( -( -(K.1:Int)+1+r)-1) + 2*(-(K.1:Int)+1+r) -
-            2*(K.1:Int)*((K.1:Int)+1+r) + 2*(K.1:Int)^2 + (K.1:Int)*((K.1:Int)+1) = 0 ) := by
+        (r+1)*(r) - (-( -(K.val:Int)+1+r))*( -( -(K.val:Int)+1+r)-1) + 2*(-(K.val:Int)+1+r) -
+            2*(K.val:Int)*((K.val:Int)+1+r) + 2*(K.val:Int)^2
+              + (K.val:Int)*((K.val:Int)+1) = 0 ) := by
   classical
   intro K n x v r
   ring
@@ -127,21 +128,21 @@ private theorem hdvdAt275 :
     (by
       classical
       exact
-        ∀ (K : DiamondParameter), ((2 : ℤ) * (((↑K.1 : ℤ) + (1 : ℤ)) * ((↑K.1 : ℤ) + (1
-            : ℤ) - (1 : ℤ)) / (2 : ℤ)) = ((↑K.1 : ℤ) + (1 : ℤ)) * ((↑K.1 : ℤ) + (1 : ℤ)
-            - (1 : ℤ))) → ((2:Int) ∣ (K.1:Int)*((K.1:Int)+1)) ) := by
+        ∀ (K : DiamondParameter), ((2 : ℤ) * (((↑K.val : ℤ) + (1 : ℤ)) * ((↑K.val : ℤ) + (1
+            : ℤ) - (1 : ℤ)) / (2 : ℤ)) = ((↑K.val : ℤ) + (1 : ℤ)) * ((↑K.val : ℤ) + (1 : ℤ)
+            - (1 : ℤ))) → ((2:Int) ∣ (K.val:Int)*((K.val:Int)+1)) ) := by
   classical
   intro K ht3
-  refine ⟨((K.1:Int)+1)*(K.1:Int)/2, ?_⟩
+  refine ⟨((K.val:Int)+1)*(K.val:Int)/2, ?_⟩
   simpa [mul_comm] using ht3.symm
 
 private theorem ht3'At278 :
     (by
       classical
       exact
-        ∀ (K : DiamondParameter), ((2 : ℤ) * (((↑K.1 : ℤ) + (1 : ℤ)) * ((↑K.1 : ℤ) + (1
-            : ℤ) - (1 : ℤ)) / (2 : ℤ)) = ((↑K.1 : ℤ) + (1 : ℤ)) * ((↑K.1 : ℤ) + (1 : ℤ)
-            - (1 : ℤ))) → (2*((K.1:Int)*((K.1:Int)+1)/2) = (K.1:Int)*((K.1:Int)+1)) ) := by
+        ∀ (K : DiamondParameter), ((2 : ℤ) * (((↑K.val : ℤ) + (1 : ℤ)) * ((↑K.val : ℤ) + (1
+            : ℤ) - (1 : ℤ)) / (2 : ℤ)) = ((↑K.val : ℤ) + (1 : ℤ)) * ((↑K.val : ℤ) + (1 : ℤ)
+            - (1 : ℤ))) → (2*((K.val:Int)*((K.val:Int)+1)/2) = (K.val:Int)*((K.val:Int)+1)) ) := by
   classical
   intro K ht3
   simpa [mul_comm] using ht3
@@ -151,14 +152,14 @@ private theorem hs1At299 :
       classical
       exact
         ∀ (K : DiamondParameter),
-        let n : Int := K.1
+        let n : Int := K.val
         ∀ (x : GaussianInt),
         let v : Int := x.im
         let r : Int := v-n-1
-        (r-(↑K.1+1+r-(↑K.1+1)))^2/4 = 0 ) := by
+        (r-(↑K.val+1+r-(↑K.val+1)))^2/4 = 0 ) := by
   classical
   intro K n x v r
-  have he : r-(↑K.1+1+r-(↑K.1+1)) = 0 := by ring
+  have he : r-(↑K.val+1+r-(↑K.val+1)) = 0 := by ring
   rw [he]
   norm_num
 
@@ -167,15 +168,15 @@ private theorem hs2At303 :
       classical
       exact
         ∀ (K : DiamondParameter),
-        let n : Int := K.1
+        let n : Int := K.val
         (∀ (m : Int), (2*m+1)^2/4 = m*(m+1)) → (∀ (x : GaussianInt),
         let v : Int := x.im
         let r : Int := v-n-1
-        (-(K.1:Int)+r-(↑K.1+1+r))^2/4 = (K.1:Int)*((K.1:Int)+1)) ) := by
+        (-(K.val:Int)+r-(↑K.val+1+r))^2/4 = (K.val:Int)*((K.val:Int)+1)) ) := by
   classical
   intro K n hfloorOdd x v r
-  have he : -(K.1:Int)+r-(↑K.1+1+r) = 2*(-(K.1:Int)-1)+1 := by ring
-  rw [he, hfloorOdd (-(K.1:Int)-1)]
+  have he : -(K.val:Int)+r-(↑K.val+1+r) = 2*(-(K.val:Int)-1)+1 := by ring
+  rw [he, hfloorOdd (-(K.val:Int)-1)]
   ring
 
 private theorem hpolyAt310 :
@@ -183,12 +184,13 @@ private theorem hpolyAt310 :
       classical
       exact
         ∀ (K : DiamondParameter),
-        let n : Int := K.1
+        let n : Int := K.val
         ∀ (x : GaussianInt),
         let v : Int := x.im
         let r : Int := v-n-1
-        r*(r-1) - ((K.1:Int)-r)*((K.1:Int)-r-1) + 3*(K.1:Int)*((K.1:Int)+1) + 2*(1-(K.1:Int))*r -
-            2*(K.1:Int)^2 - 4*(K.1:Int) = 0 ) := by
+        r*(r-1) - ((K.val:Int)-r)*((K.val:Int)-r-1) + 3*(K.val:Int)*((K.val:Int)+1)
+          + 2*(1-(K.val:Int))*r -
+            2*(K.val:Int)^2 - 4*(K.val:Int) = 0 ) := by
   classical
   intro K n x v r
   ring
@@ -200,10 +202,10 @@ private theorem hs1At341 :
         ∀ (K : DiamondParameter), (∀ (m : Int), (2*m)^2/4 = m^2) → (∀ (x : GaussianInt),
         let v : Int := x.im
         let r : Int := v
-        (-r-1-(-(K.1:Int)) - (r-(-(K.1:Int)-1)))^2/4 = (r+1)^2) ) := by
+        (-r-1-(-(K.val:Int)) - (r-(-(K.val:Int)-1)))^2/4 = (r+1)^2) ) := by
   classical
   intro K hfloorEven x v r
-  have he : -r-1-(-(K.1:Int)) - (r-(-(K.1:Int)-1)) = -2*(r+1) := by ring
+  have he : -r-1-(-(K.val:Int)) - (r-(-(K.val:Int)-1)) = -2*(r+1) := by ring
   rw [he]
   have hf := hfloorEven (-(r+1))
   have he' : (-2*(r+1))^2/4 = (2*-(r+1))^2/4 := by
@@ -232,8 +234,8 @@ private theorem hpolyAt356 :
         ∀ (K : DiamondParameter), ∀ (x : GaussianInt),
         let v : Int := x.im
         let r : Int := v
-        ((K.1:Int)-r-1)*((K.1:Int)-r-2) + (r+1)*r - 2*(r+1)^2 + 2*(K.1:Int)*(r+1) -
-            (K.1:Int)*((K.1:Int)-1) = 0 ) := by
+        ((K.val:Int)-r-1)*((K.val:Int)-r-2) + (r+1)*r - 2*(r+1)^2 + 2*(K.val:Int)*(r+1) -
+            (K.val:Int)*((K.val:Int)-1) = 0 ) := by
   classical
   intro K x v r
   ring
@@ -245,10 +247,10 @@ private theorem hs1At382 :
         ∀ (K : DiamondParameter), (∀ (m : Int), (2*m+1)^2/4 = m*(m+1)) → (∀ (x : GaussianInt),
         let v : Int := x.im
         let r : Int := v
-        (-r-(-(K.1:Int)) - (r-(-(K.1:Int)-1)))^2/4 = r*(r+1)) ) := by
+        (-r-(-(K.val:Int)) - (r-(-(K.val:Int)-1)))^2/4 = r*(r+1)) ) := by
   classical
   intro K hfloorOdd x v r
-  have he : -r-(-(K.1:Int)) - (r-(-(K.1:Int)-1)) = 2*(-r-1)+1 := by ring
+  have he : -r-(-(K.val:Int)) - (r-(-(K.val:Int)-1)) = 2*(-r-1)+1 := by ring
   rw [he, hfloorOdd (-r-1)]
   ring
 
@@ -275,8 +277,8 @@ private theorem hpolyAt395 :
         ∀ (K : DiamondParameter), ∀ (x : GaussianInt),
         let v : Int := x.im
         let r : Int := v
-        ((K.1:Int)-r)*((K.1:Int)-r-1) - r*(r-1) + 2*r^2 - 2*r*(r+1) + 2*(K.1:Int)*r -
-            (K.1:Int)*((K.1:Int)-1) = 0 ) := by
+        ((K.val:Int)-r)*((K.val:Int)-r-1) - r*(r-1) + 2*r^2 - 2*r*(r+1) + 2*(K.val:Int)*r -
+            (K.val:Int)*((K.val:Int)-1) = 0 ) := by
   classical
   intro K x v r
   ring
@@ -285,21 +287,21 @@ private theorem habsTAt417 :
     (by
       classical
       exact
-        ∀ (K : DiamondParameter), ((1 : ℕ) < K.1) → (
-        let n : Int := K.1
+        ∀ (K : DiamondParameter), ((1 : ℕ) < K.val) → (
+        let n : Int := K.val
         ∀ (x : GaussianInt), ((0 : ℤ) ≤ x.im ∧ x.im ≤ (2 : ℤ) * n ∧ -n ≤ x.re ∧ x.re ≤ n ∧ -x.im
             - (1 : ℤ) ≤ x.re ∧ x.re ≤ x.im + (1 : ℤ) ∧ -((2 : ℤ) * n - x.im + (1 : ℤ)) ≤ x.re ∧
-            x.re ≤ (2 : ℤ) * n - x.im + (1 : ℤ)) → (((0 : ℤ) ≤ x.im ∧ x.im ≤ (2 : ℤ) * (↑K.1
-            : ℤ) ∧ (2 : ℤ) * (↑K.1 : ℤ) ≤ x.re + (↑K.1 : ℤ) ∧ x.re ≤ (↑K.1 : ℤ) +
-            (2 : ℤ) * (↑K.1 : ℤ) ∧ -x.im ≤ x.re - (2 : ℤ) * (↑K.1 : ℤ) + (1 : ℤ) ∧ x.re
-            ≤ x.im + (1 : ℤ) + (2 : ℤ) * (↑K.1 : ℤ) ∧ x.im ≤ (1 : ℤ) + (x.re - (2 : ℤ) *
-            (↑K.1 : ℤ)) + (2 : ℤ) * (↑K.1 : ℤ) ∧ x.re ≤ (2 : ℤ) * (↑K.1 : ℤ) -
-            x.im + (1 : ℤ) + (2 : ℤ) * (↑K.1 : ℤ)) → (|(K.1:Int)-2*(K.1:Int)| = (K.1:Int))))
+            x.re ≤ (2 : ℤ) * n - x.im + (1 : ℤ)) → (((0 : ℤ) ≤ x.im ∧ x.im ≤ (2 : ℤ) * (↑K.val
+            : ℤ) ∧ (2 : ℤ) * (↑K.val : ℤ) ≤ x.re + (↑K.val : ℤ) ∧ x.re ≤ (↑K.val : ℤ) +
+            (2 : ℤ) * (↑K.val : ℤ) ∧ -x.im ≤ x.re - (2 : ℤ) * (↑K.val : ℤ) + (1 : ℤ) ∧ x.re
+            ≤ x.im + (1 : ℤ) + (2 : ℤ) * (↑K.val : ℤ) ∧ x.im ≤ (1 : ℤ) + (x.re - (2 : ℤ) *
+            (↑K.val : ℤ)) + (2 : ℤ) * (↑K.val : ℤ) ∧ x.re ≤ (2 : ℤ) * (↑K.val : ℤ) -
+            x.im + (1 : ℤ) + (2 : ℤ) * (↑K.val : ℤ)) → (|(K.val:Int)-2*(K.val:Int)| = (K.val:Int))))
             ) := by
   classical
   intro K hk n x hxy hxyD
-  rw [show (K.1:Int)-2*(K.1:Int) = -(K.1:Int) by ring]
-  rw [abs_of_neg (show -(K.1:Int) < 0 by omega)]
+  rw [show (K.val:Int)-2*(K.val:Int) = -(K.val:Int) by ring]
+  rw [abs_of_neg (show -(K.val:Int) < 0 by omega)]
   simp
 
 private theorem hfAt425 :
@@ -307,11 +309,11 @@ private theorem hfAt425 :
       classical
       exact
         ∀ (K : DiamondParameter), (∀ (m : Int), (2*m+1)^2/4 = m*(m+1)) →
-            (((K.1:Int)-2*(K.1:Int)-((K.1:Int)-1))^2/4 = (K.1:Int)*((K.1:Int)-1)) ) := by
+            (((K.val:Int)-2*(K.val:Int)-((K.val:Int)-1))^2/4 = (K.val:Int)*((K.val:Int)-1)) ) := by
   classical
   intro K hfloorOdd
-  have he : (K.1:Int)-2*(K.1:Int)-((K.1:Int)-1) = 2*(-(K.1:Int))+1 := by ring
-  rw [he, hfloorOdd (-(K.1:Int))]
+  have he : (K.val:Int)-2*(K.val:Int)-((K.val:Int)-1) = 2*(-(K.val:Int))+1 := by ring
+  rw [he, hfloorOdd (-(K.val:Int))]
   ring
 
 private theorem hfAt446 :
@@ -319,10 +321,10 @@ private theorem hfAt446 :
       classical
       exact
         ∀ (K : DiamondParameter), (∀ (m : Int), (2*m)^2/4 = m^2) →
-            (((K.1:Int)-2*(K.1:Int)-(K.1:Int))^2/4 = (K.1:Int)^2) ) := by
+            (((K.val:Int)-2*(K.val:Int)-(K.val:Int))^2/4 = (K.val:Int)^2) ) := by
   classical
   intro K hfloorEven
-  have he : (K.1:Int)-2*(K.1:Int)-(K.1:Int) = 2*(-(K.1:Int)) := by ring
+  have he : (K.val:Int)-2*(K.val:Int)-(K.val:Int) = 2*(-(K.val:Int)) := by ring
   rw [he, hfloorEven]
   ring
 
@@ -331,25 +333,25 @@ private theorem hfAt467 :
       classical
       exact
         ∀ (K : DiamondParameter), (∀ (m : Int), (2*m+1)^2/4 = m*(m+1)) →
-            (((K.1:Int)-2*(K.1:Int)-((K.1:Int)+1))^2/4 = (K.1:Int)*((K.1:Int)+1)) ) := by
+            (((K.val:Int)-2*(K.val:Int)-((K.val:Int)+1))^2/4 = (K.val:Int)*((K.val:Int)+1)) ) := by
   classical
   intro K hfloorOdd
-  have he : (K.1:Int)-2*(K.1:Int)-((K.1:Int)+1) = 2*(-(K.1:Int)-1)+1 := by ring
-  rw [he, hfloorOdd (-(K.1:Int)-1)]
+  have he : (K.val:Int)-2*(K.val:Int)-((K.val:Int)+1) = 2*(-(K.val:Int)-1)+1 := by ring
+  rw [he, hfloorOdd (-(K.val:Int)-1)]
   ring
 
 private theorem hp' :
     (by
       classical
       exact
-        ∀ (K : DiamondParameter), ∀ (hk : (1 : ℕ) < K.1), ∀ (i : Fin 3),
-        let n : Int := K.1
+        ∀ (K : DiamondParameter), ∀ (hk : (1 : ℕ) < K.val), ∀ (i : Fin 3),
+        let n : Int := K.val
         let c : Int := if i.val = 0 then -(n*(n+1))/2 else
           if i.val = 1 then n*(n-1)/2 else n*(n-1)
-        let M := (P5352T2PlacementData K.1 i).1
+        let M := (P5352T2PlacementData K.val i).1
         ∀ (x : GaussianInt), ((P5352T2Sources K hk (0 : Fin (4 : ℕ))).2.1 (x + M.1 -
-            (P5352T2PlacementData K.1 i).1.1) + (P5352T2PlacementData K.1 i).1.2.re
-            * (x + M.1).re + (P5352T2PlacementData K.1 i).1.2.im * (x + M.1).im -
+            (P5352T2PlacementData K.val i).1.1) + (P5352T2PlacementData K.val i).1.2.re
+            * (x + M.1).re + (P5352T2PlacementData K.val i).1.2.im * (x + M.1).im -
             (P5352T2Sources K hk (0 : Fin (4 : ℕ))).2.1 (x + M.1) = if (↑i : ℕ) = (0 : ℕ) then
             -(n * (n + (1 : ℤ))) / (2 : ℤ) else if (↑i : ℕ) = (1 : ℕ) then n * (n - (1 : ℤ)) / (2
             : ℤ) else n * (n - (1 : ℤ))) → ((P5352T2Sources K hk 0).2.1 x +
@@ -363,11 +365,11 @@ private theorem hx1At508 :
     (by
       classical
       exact
-        ∀ (K : DiamondParameter), ∀ (hk : (1 : ℕ) < K.1), ∀ (i : Fin 3), ∀ (x :
-            GaussianInt), ((x - if true = true then (P5352T2PlacementData K.1 i).1.1 else
-            -(P5352T2PlacementData K.1 i).1.1) ∈ FootprintVertices (P5352T2Sources K hk
-            (0 : Fin (4 : ℕ))).1) → (x-(P5352T2PlacementData K.1 i).1.1 ∈ FootprintVertices
-            (DiamondTile K.1)) ) := by
+        ∀ (K : DiamondParameter), ∀ (hk : (1 : ℕ) < K.val), ∀ (i : Fin 3), ∀ (x :
+            GaussianInt), ((x - if true = true then (P5352T2PlacementData K.val i).1.1 else
+            -(P5352T2PlacementData K.val i).1.1) ∈ FootprintVertices (P5352T2Sources K hk
+            (0 : Fin (4 : ℕ))).1) → (x-(P5352T2PlacementData K.val i).1.1 ∈ FootprintVertices
+            (DiamondTile K.val)) ) := by
   classical
   intro K hk i x hxD
   simpa [P5352T2Sources] using hxD
@@ -380,31 +382,31 @@ private theorem hpositive :
     (by
       classical
       exact
-        ∀ (K : DiamondParameter), ∀ (hk : (1 : ℕ) < K.1),
-        let n : Int := K.1
-        (∀ z ∈ FootprintVertices (DiamondTile K.1), (P5352T2Sources K hk (0 : Fin (4 :
+        ∀ (K : DiamondParameter), ∀ (hk : (1 : ℕ) < K.val),
+        let n : Int := K.val
+        (∀ z ∈ FootprintVertices (DiamondTile K.val), (P5352T2Sources K hk (0 : Fin (4 :
             ℕ))).2.1 z = (↑z.re.natAbs : ℤ) * ((↑z.re.natAbs : ℤ) - (1 : ℤ)) / (2 : ℤ) - (z.re -
             z.im) ^ (2 : ℕ) / (4 : ℤ)) → ((∀ (m : ℤ), ((2 : ℤ) * m) ^ (2 : ℕ) / (4 : ℤ) = m ^ (2
             : ℕ)) → ((∀ (m : ℤ), ((2 : ℤ) * m + (1 : ℤ)) ^ (2 : ℕ) / (4 : ℤ) = m * (m + (1 : ℤ)))
             → ((∀ (a : Int), 2*(a*(a-1)/2) = a*(a-1)) → ((∀ (z : GaussianInt), z ∈
-            FootprintVertices (DiamondTile K.1) ↔ (0 : ℤ) ≤ z.im ∧ z.im ≤ (2 : ℤ) * (↑K.1 : ℤ) ∧
-                -(↑K.1 : ℤ) ≤ z.re ∧ z.re ≤ (↑K.1 : ℤ) ∧ -z.im - (1 : ℤ) ≤ z.re ∧
-            z.re ≤ z.im + (1 : ℤ) ∧ -((2 : ℤ) * (↑K.1 : ℤ) - z.im + (1 : ℤ)) ≤ z.re ∧ z.re ≤
-            (2 : ℤ) * (↑K.1 : ℤ) - z.im + (1 : ℤ)) → (∀ (i : Fin 3), ∀ (x : GaussianInt), x
-            ∈ FootprintVertices (DiamondTile K.1) → x - (P5352T2PlacementData K.1 i).1.1 ∈
-            FootprintVertices (DiamondTile K.1) → (P5352T2Sources K hk 0).2.1 (x -
-            (P5352T2PlacementData K.1 i).1.1) + (P5352T2PlacementData K.1 i).1.2.re*x.re +
-            (P5352T2PlacementData K.1 i).1.2.im*x.im - (P5352T2Sources K hk 0).2.1 x = if
+            FootprintVertices (DiamondTile K.val) ↔ (0 : ℤ) ≤ z.im ∧ z.im ≤ (2 : ℤ) * (↑K.val : ℤ) ∧
+                -(↑K.val : ℤ) ≤ z.re ∧ z.re ≤ (↑K.val : ℤ) ∧ -z.im - (1 : ℤ) ≤ z.re ∧
+            z.re ≤ z.im + (1 : ℤ) ∧ -((2 : ℤ) * (↑K.val : ℤ) - z.im + (1 : ℤ)) ≤ z.re ∧ z.re ≤
+            (2 : ℤ) * (↑K.val : ℤ) - z.im + (1 : ℤ)) → (∀ (i : Fin 3), ∀ (x : GaussianInt), x
+            ∈ FootprintVertices (DiamondTile K.val) → x - (P5352T2PlacementData K.val i).1.1 ∈
+            FootprintVertices (DiamondTile K.val) → (P5352T2Sources K hk 0).2.1 (x -
+            (P5352T2PlacementData K.val i).1.1) + (P5352T2PlacementData K.val i).1.2.re*x.re +
+            (P5352T2PlacementData K.val i).1.2.im*x.im - (P5352T2Sources K hk 0).2.1 x = if
             i.val = 0 then -(n*(n+1))/2 else if i.val = 1 then n*(n-1)/2 else n*(n-1)))))) ) := by
   classical
   intro K hk n hF hfloorEven hfloorOdd tri foot i x hx hxD
-  have habsB : |(K.1 : Int)| = (K.1 : Int) :=
-    abs_of_nonneg (show 0 ≤ (K.1 : Int) by omega)
-  have triangularCurvature := tri (K.1 : Int)
+  have habsB : |(K.val : Int)| = (K.val : Int) :=
+    abs_of_nonneg (show 0 ≤ (K.val : Int) by omega)
+  have triangularCurvature := tri (K.val : Int)
   let u : Int := x.re
   let v : Int := x.im
   have hxy := (foot x).mp hx
-  have hxyD := (foot (x-(P5352T2PlacementData K.1 i).1.1)).mp hxD
+  have hxyD := (foot (x-(P5352T2PlacementData K.val i).1.1)).mp hxD
   fin_cases i
   · simp only [Int.reduceNeg, P5352T2PlacementData, Nat.succ_eq_add_one, Nat.reduceAdd,
       neg_mul, Fin.zero_eta, Fin.isValue, Matrix.cons_val_zero, Zsqrtd.im_sub, Int.sub_nonneg,
@@ -428,18 +430,18 @@ private theorem hpositive :
       simp only [Int.natCast_natAbs]
       have hrabs : 0 ≤ r+1 := by omega
       have huabs : -n+1+r ≤ 0 := by omega
-      have harg : -(K.1 : Int)+1+r- -(K.1 : Int) = r+1 := by ring
+      have harg : -(K.val : Int)+1+r- -(K.val : Int) = r+1 := by ring
       rw [harg]
-      have huabs' : -(K.1:Int)+1+r ≤ 0 := by simpa [n] using huabs
+      have huabs' : -(K.val:Int)+1+r ≤ 0 := by simpa [n] using huabs
       rw [abs_of_nonneg hrabs]
       rw [abs_of_nonpos huabs']
       have hs1 := DiamondBoundaryDetails.hs1At258 K x
       have hs2 := DiamondBoundaryDetails.hs2At262 K hfloorEven x
       rw [hs1, hs2]
       have ht1 := tri (r+1)
-      have ht2 := tri (-( -(K.1:Int)+1+r))
+      have ht2 := tri (-( -(K.val:Int)+1+r))
       have hpoly := DiamondBoundaryDetails.hpolyAt270 K x
-      have ht3 := tri ((K.1:Int)+1)
+      have ht3 := tri ((K.val:Int)+1)
       have hdvd := DiamondBoundaryDetails.hdvdAt275 K ht3
       have ht3' := DiamondBoundaryDetails.ht3'At278 K ht3
       rw [Int.neg_ediv_of_dvd hdvd]
@@ -457,23 +459,23 @@ private theorem hpositive :
         hF _ (by simpa [hxe] using hx)]
       simp only [n, Zsqrtd.re_sub, Zsqrtd.im_sub, Int.natCast_natAbs]
       have huabs : -n+r ≤ 0 := by omega
-      have huabs' : -(K.1:Int)+r ≤ 0 := by simpa [n] using huabs
-      have harg : -(K.1:Int)+r- -(K.1:Int) = r := by ring
+      have huabs' : -(K.val:Int)+r ≤ 0 := by simpa [n] using huabs
+      have harg : -(K.val:Int)+r- -(K.val:Int) = r := by ring
       rw [harg]
       rw [abs_of_nonneg hr0, abs_of_nonpos huabs']
       have hs1 := DiamondBoundaryDetails.hs1At299 K x
       have hs2 := DiamondBoundaryDetails.hs2At303 K hfloorOdd x
       rw [hs1, hs2]
       have ht1 := tri r
-      have ht2 := tri ((K.1:Int)-r)
+      have ht2 := tri ((K.val:Int)-r)
       have hpoly := DiamondBoundaryDetails.hpolyAt310 K x
-      have ht3 := tri ((K.1:Int)+1)
+      have ht3 := tri ((K.val:Int)+1)
       have hdvd := DiamondBoundaryDetails.hdvdAt275 K ht3
-      have ht3' : 2*((K.1:Int)*((K.1:Int)+1)/2) =
-          (K.1:Int)*((K.1:Int)+1) := by simpa [mul_comm] using ht3
+      have ht3' : 2*((K.val:Int)*((K.val:Int)+1)/2) =
+          (K.val:Int)*((K.val:Int)+1) := by simpa [mul_comm] using ht3
       rw [Int.neg_ediv_of_dvd hdvd]
       apply (mul_left_cancel₀ (by norm_num : (2:Int) ≠ 0))
-      have habsRe : -(-(K.1:Int)+r) = (K.1:Int)-r := by ring
+      have habsRe : -(-(K.val:Int)+r) = (K.val:Int)-r := by ring
       rw [habsRe]
       linear_combination ht1 - ht2 + hpoly + ht3'
   · simp only [Int.reduceNeg, P5352T2PlacementData, Nat.succ_eq_add_one, Nat.reduceAdd,
@@ -493,18 +495,18 @@ private theorem hpositive :
       rw [hF _ (by simpa [P5352T2PlacementData, n, hxe] using hxD),
         hF _ (by simpa [hxe] using hx)]
       simp only [n, Zsqrtd.re_sub, Zsqrtd.im_sub, Int.natCast_natAbs]
-      have harg : (K.1:Int)-r-1 ≥ 0 := by omega
+      have harg : (K.val:Int)-r-1 ≥ 0 := by omega
       have huabs : -r-1 ≤ 0 := by omega
-      have harg' : 0 ≤ -r-1 - (-(K.1:Int)) := by nlinarith [harg]
+      have harg' : 0 ≤ -r-1 - (-(K.val:Int)) := by nlinarith [harg]
       rw [abs_of_nonneg harg', abs_of_nonpos huabs]
       have hs1 := DiamondBoundaryDetails.hs1At341 K hfloorEven x
       have hs2 := DiamondBoundaryDetails.hs2At349 hfloorOdd x
       rw [hs1, hs2]
-      have ht1 := tri ((K.1:Int)-r-1)
+      have ht1 := tri ((K.val:Int)-r-1)
       have ht2 := tri (r+1)
       have hpoly := DiamondBoundaryDetails.hpolyAt356 K x
       apply (mul_left_cancel₀ (by norm_num : (2:Int) ≠ 0))
-      have hre : -r-1 - (-(K.1:Int)) = (K.1:Int)-r-1 := by ring
+      have hre : -r-1 - (-(K.val:Int)) = (K.val:Int)-r-1 := by ring
       have hbr : -(-r-1) = r+1 := by ring
       rw [hre, hbr]
       have htr : r+1-1 = r := by omega
@@ -521,18 +523,18 @@ private theorem hpositive :
       rw [hF _ (by simpa [P5352T2PlacementData, n, hxe] using hxD),
         hF _ (by simpa [hxe] using hx)]
       simp only [n, Zsqrtd.re_sub, Zsqrtd.im_sub, Int.natCast_natAbs]
-      have harg : (K.1:Int)-r ≥ 0 := by omega
+      have harg : (K.val:Int)-r ≥ 0 := by omega
       have huabs : -r ≤ 0 := by omega
-      have harg' : 0 ≤ -r - (-(K.1:Int)) := by nlinarith [harg]
+      have harg' : 0 ≤ -r - (-(K.val:Int)) := by nlinarith [harg]
       rw [abs_of_nonneg harg', abs_of_nonpos huabs]
       have hs1 := DiamondBoundaryDetails.hs1At382 K hfloorOdd x
       have hs2 := DiamondBoundaryDetails.hs2At386 hfloorEven x
       rw [hs1, hs2]
-      have ht1 := tri ((K.1:Int)-r)
+      have ht1 := tri ((K.val:Int)-r)
       have ht2 := tri r
       have hpoly := DiamondBoundaryDetails.hpolyAt395 K x
       apply (mul_left_cancel₀ (by norm_num : (2:Int) ≠ 0))
-      have hre : -r - (-(K.1:Int)) = (K.1:Int)-r := by ring
+      have hre : -r - (-(K.val:Int)) = (K.val:Int)-r := by ring
       have hbaseT : -(-r)*(-(-r)-1) = r*(r-1) := by ring
       rw [hre, hbaseT]
       linear_combination ht1 - ht2 + hpoly - triangularCurvature
@@ -542,62 +544,40 @@ private theorem hpositive :
       at hxyD
     have hu : u = n := by omega
     have hv : v = n-1 ∨ v = n ∨ v = n+1 := by omega
+    have hxe : x = ⟨n, v⟩ := by ext <;> simp [u, v, hu]
+    rw [hxe]
+    simp only [Fin.isValue, Int.reduceNeg, P5352T2PlacementData, Nat.succ_eq_add_one,
+      Nat.reduceAdd, neg_mul, Fin.reduceFinMk, Matrix.cons_val, OfNat.ofNat_ne_zero,
+      ↓reduceIte, OfNat.ofNat_ne_one]
+    rw [hF _ (by simpa [P5352T2PlacementData, n, hxe] using hxD),
+      hF _ (by simpa [hxe] using hx)]
+    simp only [n, Zsqrtd.re_sub, Zsqrtd.im_sub, Int.natCast_natAbs]
+    have habsT := DiamondBoundaryDetails.habsTAt417 K hk x hxy hxyD
+    rw [habsT, habsB]
+    simp only [sub_zero]
     rcases hv with hv | hv | hv
-    · have hxe : x = ⟨n,n-1⟩ := by ext <;> simp [u,v,hu,hv]
-      rw [hxe]
-      simp only [Fin.isValue, Int.reduceNeg, P5352T2PlacementData, Nat.succ_eq_add_one,
-          Nat.reduceAdd, neg_mul, Fin.reduceFinMk, Matrix.cons_val, OfNat.ofNat_ne_zero,
-          ↓reduceIte, OfNat.ofNat_ne_one]
-      rw [hF _ (by simpa [P5352T2PlacementData, n, hxe] using hxD),
-        hF _ (by simpa [hxe] using hx)]
-      simp only [n, Zsqrtd.re_sub, Zsqrtd.im_sub, Int.natCast_natAbs]
-      have habsT := DiamondBoundaryDetails.habsTAt417 K
-          hk x hxy hxyD
-      rw [habsT, habsB]
-      simp only [sub_zero]
+    · rw [hv]
       have hf := DiamondBoundaryDetails.hfAt425 K hfloorOdd
-      have hxSq : ((K.1:Int)-((K.1:Int)-1))^2/4 = 0 := by norm_num
+      have hxSq : ((K.val:Int)-((K.val:Int)-1))^2/4 = 0 := by norm_num
       rw [hf, hxSq]
       ring
-    · have hxe : x = ⟨n,n⟩ := by ext <;> simp [u,v,hu,hv]
-      rw [hxe]
-      simp only [Fin.isValue, Int.reduceNeg, P5352T2PlacementData, Nat.succ_eq_add_one,
-          Nat.reduceAdd, neg_mul, Fin.reduceFinMk, Matrix.cons_val, OfNat.ofNat_ne_zero,
-          ↓reduceIte, OfNat.ofNat_ne_one]
-      rw [hF _ (by simpa [P5352T2PlacementData, n, hxe] using hxD),
-        hF _ (by simpa [hxe] using hx)]
-      simp only [n, Zsqrtd.re_sub, Zsqrtd.im_sub, Int.natCast_natAbs]
-      have habsT := DiamondBoundaryDetails.habsTAt417 K
-          hk x hxy hxyD
-      rw [habsT, habsB]
-      simp only [sub_zero]
+    · rw [hv]
       have hf := DiamondBoundaryDetails.hfAt446 K hfloorEven
-      have hxSq : ((K.1:Int)-(K.1:Int))^2/4 = 0 := by norm_num
+      have hxSq : ((K.val:Int)-(K.val:Int))^2/4 = 0 := by norm_num
       rw [hf, hxSq]
       ring
-    · have hxe : x = ⟨n,n+1⟩ := by ext <;> simp [u,v,hu,hv]
-      rw [hxe]
-      simp only [Fin.isValue, Int.reduceNeg, P5352T2PlacementData, Nat.succ_eq_add_one,
-          Nat.reduceAdd, neg_mul, Fin.reduceFinMk, Matrix.cons_val, OfNat.ofNat_ne_zero,
-          ↓reduceIte, OfNat.ofNat_ne_one]
-      rw [hF _ (by simpa [P5352T2PlacementData, n, hxe] using hxD),
-        hF _ (by simpa [hxe] using hx)]
-      simp only [n, Zsqrtd.re_sub, Zsqrtd.im_sub, Int.natCast_natAbs]
-      have habsT := DiamondBoundaryDetails.habsTAt417 K
-          hk x hxy hxyD
-      rw [habsT, habsB]
-      simp only [sub_zero]
+    · rw [hv]
       have hf := DiamondBoundaryDetails.hfAt467 K hfloorOdd
-      have hxSq : ((K.1:Int)-((K.1:Int)+1))^2/4 = 0 := by norm_num
+      have hxSq : ((K.val:Int)-((K.val:Int)+1))^2/4 = 0 := by norm_num
       rw [hf, hxSq]
       ring
 
 end DiamondPositiveBoundary
 
-theorem P5491T1DiamondRightBoundary (K : DiamondParameter) (hk : 1 < K.1)
+theorem P5491T1DiamondRightBoundary (K : DiamondParameter) (hk : 1 < K.val)
     (i : Fin 3) (e : Bool) :
     let A := P5352T2Sources K hk 0
-    let M := (P5352T2PlacementData K.1 i).1
+    let M := (P5352T2PlacementData K.val i).1
     let d := if e then M.1 else -M.1
     let a := if e then M.2 else -M.2
     ∃ b : ℤ, ∀ x : GaussianInt,
@@ -605,20 +585,20 @@ theorem P5491T1DiamondRightBoundary (K : DiamondParameter) (hk : 1 < K.1)
       A.2.1 (x-d) + a.re*x.re + a.im*x.im - A.2.1 x = b := by
 -- BODY
   dsimp only
-  let n : Int := K.1
-  have hF (z : GaussianInt) (hz : z ∈ FootprintVertices (DiamondTile K.1)) :=
+  let n : Int := K.val
+  have hF (z : GaussianInt) (hz : z ∈ FootprintVertices (DiamondTile K.val)) :=
       DiamondBoundaryDetails.hF K hk z hz
   have hfloorEven (m : Int) := DiamondBoundaryDetails.hfloorEven m
   have hfloorOdd (m : Int) := DiamondBoundaryDetails.hfloorOdd m
   have tri (a : Int) : 2*(a*(a-1)/2) = a*(a-1) := DiamondRightBoundaryProof.tri a
   have foot (z : GaussianInt) := DiamondBoundaryDetails.foot K z
   have hpositive : ∀ (i : Fin 3) (x : GaussianInt),
-      x ∈ FootprintVertices (DiamondTile K.1) →
-      x - (P5352T2PlacementData K.1 i).1.1 ∈ FootprintVertices (DiamondTile K.1) →
+      x ∈ FootprintVertices (DiamondTile K.val) →
+      x - (P5352T2PlacementData K.val i).1.1 ∈ FootprintVertices (DiamondTile K.val) →
       (P5352T2Sources K hk 0).2.1
-          (x - (P5352T2PlacementData K.1 i).1.1) +
-        (P5352T2PlacementData K.1 i).1.2.re*x.re +
-        (P5352T2PlacementData K.1 i).1.2.im*x.im -
+          (x - (P5352T2PlacementData K.val i).1.1) +
+        (P5352T2PlacementData K.val i).1.2.re*x.re +
+        (P5352T2PlacementData K.val i).1.2.im*x.im -
         (P5352T2Sources K hk 0).2.1 x =
           if i.val = 0 then -(n*(n+1))/2 else
           if i.val = 1 then n*(n-1)/2 else n*(n-1) := DiamondPositiveBoundary.hpositive K hk hF
@@ -626,12 +606,12 @@ theorem P5491T1DiamondRightBoundary (K : DiamondParameter) (hk : 1 < K.1)
   let c : Int := if i.val = 0 then -(n*(n+1))/2 else
     if i.val = 1 then n*(n-1)/2 else n*(n-1)
   cases e
-  · let M := (P5352T2PlacementData K.1 i).1
+  · let M := (P5352T2PlacementData K.val i).1
     refine ⟨M.2.re*M.1.re + M.2.im*M.1.im - c, ?_⟩
     intro x hx hxD
-    have hx0 : x ∈ FootprintVertices (DiamondTile K.1) := by
+    have hx0 : x ∈ FootprintVertices (DiamondTile K.val) := by
       simpa [P5352T2Sources] using hx
-    have hx1 : x+M.1 ∈ FootprintVertices (DiamondTile K.1) := by
+    have hx1 : x+M.1 ∈ FootprintVertices (DiamondTile K.val) := by
       simpa [P5352T2Sources, M, P5352T2PlacementData] using hxD
     have hp := hpositive i (x+M.1) hx1 (by simpa [M] using hx0)
     have hp' := DiamondBoundaryDetails.hp' K hk i x hp
@@ -641,7 +621,7 @@ theorem P5491T1DiamondRightBoundary (K : DiamondParameter) (hk : 1 < K.1)
     linear_combination -hp'
   · refine ⟨c, ?_⟩
     intro x hx hxD
-    have hx0 : x ∈ FootprintVertices (DiamondTile K.1) := by
+    have hx0 : x ∈ FootprintVertices (DiamondTile K.val) := by
       simpa [P5352T2Sources] using hx
     have hx1 := DiamondBoundaryDetails.hx1At508 K hk i x hxD
     have hp := hpositive i x hx0 hx1

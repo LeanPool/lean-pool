@@ -440,12 +440,12 @@ def weakRootEquiv (S : Finset Comp) : CompIn S ≃ CompIn (weakRootComps S) :=
   Equiv.ofBijective (fun v => ⟨weakRootComp S v, Finset.mem_image.mpr ⟨v, Finset.mem_univ _, rfl⟩⟩)
     ⟨fun _ _ h => weakRootComp_injective S (congrArg Subtype.val h), by
       intro u
-      obtain ⟨v, _hv, he⟩ := Finset.mem_image.mp u.2
+      obtain ⟨v, _hv, he⟩ := Finset.mem_image.mp u.property
       exact ⟨v, Subtype.ext he⟩⟩
 
 open scoped Classical in
 @[simp] theorem weakRootEquiv_val (S : Finset Comp) (v : CompIn S) :
-    (weakRootEquiv S v).1 = weakRootComp S v := rfl
+    (weakRootEquiv S v).val = weakRootComp S v := rfl
 
 open scoped Classical in
 @[simp] theorem weakRootComp_births (S : Finset Comp) (v : CompIn S) :
@@ -453,7 +453,7 @@ open scoped Classical in
 
 open scoped Classical in
 theorem weakRootEquiv_births (S : Finset Comp) (v : CompIn S) :
-    (weakRootEquiv S v).1.births = [] := rfl
+    (weakRootEquiv S v).val.births = [] := rfl
 
 end AVRegularity.WeakEntryProofs
 end

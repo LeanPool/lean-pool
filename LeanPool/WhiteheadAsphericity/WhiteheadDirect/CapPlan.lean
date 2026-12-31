@@ -66,24 +66,34 @@ def tile (j : F) (i : Fin (P.n j)) : Fin 3 → Finset P.Vertex
   | 2 => {P.old (P.p j i),P.old (P.p j ((P.grid j).next i)),P.ring j ((P.grid j).next i)}
 
 open scoped Classical in
+theorem shape_small (t : P.Tiles) :
+    (Sum.elim (fun l => (D.face l).map P.oldEmb)
+      (fun t => P.tile t.1.1 t.1.2 t.2) t).card ≤ 3 := by
+  rcases t with l|⟨⟨j,i⟩,s⟩
+  · simpa only [Sum.elim_inl,Finset.card_map] using D.small l
+  have le (a b c : P.Vertex) : ({a,b,c} : Finset _).card ≤ 3 :=
+    (Finset.card_insert_le _ _).trans (Nat.succ_le_succ
+      ((Finset.card_insert_le _ _).trans (by simp)))
+  fin_cases s <;> apply le
+
+open scoped Classical in
+theorem shape_cover (v : P.Vertex) :
+    ∃ t : P.Tiles, v ∈ Sum.elim (fun l => (D.face l).map P.oldEmb)
+      (fun t => P.tile t.1.1 t.1.2 t.2) t := by
+  rcases v with i|j|⟨j,i⟩
+  · obtain ⟨l,h⟩ := D.cover i
+    exact ⟨.inl l,Finset.mem_map.mpr ⟨i,h,rfl⟩⟩
+  · let y : Period.S := ⟨1,by simp [Period.S]⟩
+    obtain ⟨i,_,_⟩ := (P.grid j).onto y
+    exact ⟨.inr (⟨j,i⟩,0),Finset.mem_insert_self _ _⟩
+  · exact ⟨.inr (⟨j,i⟩,0),Finset.mem_insert_of_mem (Finset.mem_insert_self _ _)⟩
+
+open scoped Classical in
 /-- The old simplicial complex with a triangulated cap along each selected rim. -/
 def shape : Simplices P.Vertex P.Tiles where
   face := Sum.elim (fun l => (D.face l).map P.oldEmb) (fun t => P.tile t.1.1 t.1.2 t.2)
-  small := by
-    rintro (l|⟨⟨j,i⟩,s⟩)
-    · simpa only [Sum.elim_inl,Finset.card_map] using D.small l
-    have le (a b c : P.Vertex) : ({a,b,c} : Finset _).card ≤ 3 :=
-      (Finset.card_insert_le _ _).trans (Nat.succ_le_succ
-        ((Finset.card_insert_le _ _).trans (by simp)))
-    fin_cases s <;> apply le
-  cover := by
-    rintro (i|j|⟨j,i⟩)
-    · obtain ⟨l,h⟩ := D.cover i
-      exact ⟨.inl l,Finset.mem_map.mpr ⟨i,h,rfl⟩⟩
-    · let y : Period.S := ⟨1,by simp [Period.S]⟩
-      obtain ⟨i,_,_⟩ := (P.grid j).onto y
-      exact ⟨.inr (⟨j,i⟩,0),Finset.mem_insert_self _ _⟩
-    · exact ⟨.inr (⟨j,i⟩,0),Finset.mem_insert_of_mem (Finset.mem_insert_self _ _)⟩
+  small := P.shape_small
+  cover := P.shape_cover
 
 /-- Include the original simplicial complex into the capped complex. -/
 def base : D.Inclusion P.shape where

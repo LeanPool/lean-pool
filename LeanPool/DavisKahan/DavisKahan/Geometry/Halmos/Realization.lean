@@ -897,29 +897,29 @@ respectively misses entirely. -/
 noncomputable def crossedDefectEquiv :
     LinearMap.ker (d.cos₀ : E →ₗ[𝕜] E) ≃ₗᵢ[𝕜] LinearMap.ker (d.cos₁ : F →ₗ[𝕜] F) where
   toFun x := ⟨d.intertwiner (x : E), by
-    have hx : d.cos₀ (x : E) = 0 := x.2
+    have hx : d.cos₀ (x : E) = 0 := x.property
     simp only [LinearMap.mem_ker, ContinuousLinearMap.coe_coe]
     rw [← d.map_cos_apply, hx, map_zero]⟩
   invFun y := ⟨ContinuousLinearMap.adjoint d.intertwiner (y : F), by
-    have hy : d.cos₁ (y : F) = 0 := y.2
+    have hy : d.cos₁ (y : F) = 0 := y.property
     simp only [LinearMap.mem_ker, ContinuousLinearMap.coe_coe]
     rw [d.cos₀_adjoint_intertwiner, hy, map_zero]⟩
   map_add' x y := by ext; simp
   map_smul' c x := by ext; simp
   left_inv x := by
-    have hsq : d.sin₀ (d.sin₀ (x : E)) = (x : E) := d.sin₀_sin₀_of_cos₀_eq_zero x.2
+    have hsq : d.sin₀ (d.sin₀ (x : E)) = (x : E) := d.sin₀_sin₀_of_cos₀_eq_zero x.property
     ext
     change ContinuousLinearMap.adjoint d.intertwiner (d.intertwiner (x : E)) = (x : E)
     conv_lhs => rw [← hsq]
     rw [d.isometry_on_sin₀_apply, hsq]
   right_inv y := by
-    have hsq : d.sin₁ (d.sin₁ (y : F)) = (y : F) := d.sin₁_sin₁_of_cos₁_eq_zero y.2
+    have hsq : d.sin₁ (d.sin₁ (y : F)) = (y : F) := d.sin₁_sin₁_of_cos₁_eq_zero y.property
     ext
     change d.intertwiner (ContinuousLinearMap.adjoint d.intertwiner (y : F)) = (y : F)
     conv_lhs => rw [← hsq]
     rw [d.coisometry_on_sin₁_apply, hsq]
   norm_map' x := by
-    have hsq : d.sin₀ (d.sin₀ (x : E)) = (x : E) := d.sin₀_sin₀_of_cos₀_eq_zero x.2
+    have hsq : d.sin₀ (d.sin₀ (x : E)) = (x : E) := d.sin₀_sin₀_of_cos₀_eq_zero x.property
     change ‖d.intertwiner (x : E)‖ = ‖(x : E)‖
     conv_lhs => rw [← hsq]
     rw [d.norm_intertwiner_sin₀, hsq]

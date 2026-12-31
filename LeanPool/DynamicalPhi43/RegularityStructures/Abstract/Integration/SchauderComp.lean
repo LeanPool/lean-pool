@@ -53,7 +53,7 @@ theorem coeff_translate_eq (h : Fin 4 → ℝ) (k l : Fin 4 →₀ ℕ) :
   rw [Nat.cast_prod, Nat.cast_prod, ← Finset.prod_div_distrib, ← Finset.prod_mul_distrib]
   refine Finset.prod_congr rfl fun i _ => ?_
   have hc := choose_factorial_ratio (k i) (l i)
-  simp only [Finsupp.add_apply, Nat.add_sub_cancel_left]
+  simp only [add_apply, Nat.add_sub_cancel_left]
   calc ((Nat.factorial (k i) : ℕ) : ℝ) / (Nat.factorial (k i + l i) : ℕ) *
         (h i ^ l i * (((k i + l i).choose (k i) : ℕ) : ℝ))
       = h i ^ l i * (((Nat.factorial (k i) : ℕ) : ℝ) / (Nat.factorial (k i + l i) : ℕ) *

@@ -381,7 +381,7 @@ theorem _root_.IsClosed.not_countablyParacompactSpace_of_continuum_le_mk [Separa
   obtain ⟨ι⟩ := (Cardinal.le_def _ _).1 hI
   let φ : s → ℕ := fun z ↦ ψ (Function.invFun ι z) z
   let F : ℕ → Set X := fun n ↦ Subtype.val '' {z : s | n ≤ φ z}
-  have hFc : ∀ n, IsClosed (F n) := fun n ↦ hs.isClosedMap_subtype_val _ (isClosed_discrete _)
+  have hFc : ∀ n, IsClosed (F n) := fun n ↦ hs.isClosedMap_subtypeVal _ (isClosed_discrete _)
   have hFa : Antitone F := fun a b hab ↦ image_mono fun z hz ↦ hab.trans hz
   have hF : ⋂ n, F n = ∅ := eq_empty_of_forall_notMem fun y hy ↦ by
     obtain ⟨z, -, rfl⟩ := mem_iInter.1 hy 0

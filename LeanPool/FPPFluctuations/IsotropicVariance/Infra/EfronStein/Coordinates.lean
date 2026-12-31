@@ -349,10 +349,10 @@ theorem measurePreserving_resample (T : Set I) :
       by_cases hT : i ∈ T
       · rw [resample_apply_of_mem hT]; exact h1 i ⟨hi, hT⟩
       · rw [resample_apply_of_notMem hT]; exact h2 i ⟨hi, hT⟩
-  rw [Measure.map_apply (measurable_resample T)
-      (MeasurableSet.pi (Set.to_countable _) (fun i _ => ht i)), hpre,
-    Measure.prod_prod, Measure.infinitePi_pi μ (fun i _ => ht i),
-    Measure.infinitePi_pi μ (fun i _ => ht i),
+  rw [Measure.map_apply (measurable_resample T) (MeasurableSet.pi s.countable_toSet ht),
+    hpre, Measure.prod_prod,
+    Measure.infinitePi_pi μ (s := s.filter (· ∈ T)) (fun i hi => ht i (Finset.mem_filter.mp hi).1),
+    Measure.infinitePi_pi μ (s := s.filter (· ∉ T)) (fun i hi => ht i (Finset.mem_filter.mp hi).1),
     Finset.prod_filter_mul_prod_filter_not s (· ∈ T)]
 
 /-- **Exchangeability of a block**: `(ω, η) ↦ (resample T ω η, resample T η ω)` preserves the law

@@ -53,9 +53,9 @@ private theorem pow_shrink_inv_smul_bound {x y : Pt 1} (hy : ‖y‖ = 1)
 
 private theorem pow_shrink_maximizer_tests (μ : PtNorm 1) {z v : Pt 1}
     (hval : powDualCost μ z = inner ℝ z v) (K : ℝ)
-    (hb : ∀ x : Pt 1, μ.1 x ≤ 1 → ‖x‖ ≤ K) :
-    ∀ x : Pt 1, μ.1 x ≤ 1 → inner ℝ z x ≤ inner ℝ z v := by
-  have hbdd : BddAbove ((fun x : Pt 1 => inner ℝ z x) '' {x | μ.1 x ≤ 1}) := by
+    (hb : ∀ x : Pt 1, μ.val x ≤ 1 → ‖x‖ ≤ K) :
+    ∀ x : Pt 1, μ.val x ≤ 1 → inner ℝ z x ≤ inner ℝ z v := by
+  have hbdd : BddAbove ((fun x : Pt 1 => inner ℝ z x) '' {x | μ.val x ≤ 1}) := by
     refine ⟨‖z‖ * K, ?_⟩
     rintro _ ⟨x, hx, rfl⟩
     exact (le_abs_self _).trans ((abs_real_inner_le_norm z x).trans
@@ -65,23 +65,23 @@ private theorem pow_shrink_maximizer_tests (μ : PtNorm 1) {z v : Pt 1}
   exact le_csSup hbdd ⟨x, hx, rfl⟩
 
 private theorem pow_shrink_dual_support (μ : PtNorm 1) {z v : Pt 1} {A : ℝ}
-    (hA : 0 < A) (hv : μ.1 v = 1) (hval : A = inner ℝ z v)
-    (hmax : ∀ x : Pt 1, μ.1 x ≤ 1 → inner ℝ z x ≤ inner ℝ z v)
-    (hd : DifferentiableAt ℝ (fun x => μ.1 x) v) :
-    fderiv ℝ (fun z => μ.1 z) v = innerSL ℝ (A⁻¹ • z) := by
-  have hnonneg (x : Pt 1) : 0 ≤ μ.1 x - innerSL ℝ (A⁻¹ • z) x := by
+    (hA : 0 < A) (hv : μ.val v = 1) (hval : A = inner ℝ z v)
+    (hmax : ∀ x : Pt 1, μ.val x ≤ 1 → inner ℝ z x ≤ inner ℝ z v)
+    (hd : DifferentiableAt ℝ (fun x => μ.val x) v) :
+    fderiv ℝ (fun z => μ.val z) v = innerSL ℝ (A⁻¹ • z) := by
+  have hnonneg (x : Pt 1) : 0 ≤ μ.val x - innerSL ℝ (A⁻¹ • z) x := by
     by_cases hx : x = 0
     · simp [hx]
-    have hx₀ : 0 < μ.1 x := lt_of_le_of_ne (apply_nonneg _ _) (fun h => hx (μ.2 _ h.symm))
-    have hunit : μ.1 ((μ.1 x)⁻¹ • x) = 1 := by
+    have hx₀ : 0 < μ.val x := lt_of_le_of_ne (apply_nonneg _ _) (fun h => hx (μ.property _ h.symm))
+    have hunit : μ.val ((μ.val x)⁻¹ • x) = 1 := by
       rw [map_smul_eq_mul, Real.norm_of_nonneg (inv_nonneg.mpr hx₀.le), inv_mul_cancel₀ hx₀.ne']
-    have h := hmax ((μ.1 x)⁻¹ • x) hunit.le
+    have h := hmax ((μ.val x)⁻¹ • x) hunit.le
     rw [← hval, real_inner_smul_right, ← div_eq_inv_mul, div_le_iff₀ hx₀] at h
     rw [sub_nonneg, innerSL_apply_apply, real_inner_smul_left, ← div_eq_inv_mul, div_le_iff₀ hA]
     exact h.trans_eq (mul_comm _ _)
-  have heq : μ.1 v - innerSL ℝ (A⁻¹ • z) v = 0 := by
+  have heq : μ.val v - innerSL ℝ (A⁻¹ • z) v = 0 := by
     rw [hv, innerSL_apply_apply, real_inner_smul_left, ← hval, inv_mul_cancel₀ hA.ne', sub_self]
-  have hmin : IsMinOn (fun x => μ.1 x - innerSL ℝ (A⁻¹ • z) x) univ v :=
+  have hmin : IsMinOn (fun x => μ.val x - innerSL ℝ (A⁻¹ • z) x) univ v :=
     isMinOn_iff.mpr fun x _ => by rw [heq]; exact hnonneg x
   exact sub_eq_zero.mp (hmin.isLocalMin Filter.univ_mem |>.hasFDerivAt_eq_zero
     (hd.hasFDerivAt.sub (innerSL ℝ (A⁻¹ • z)).hasFDerivAt))
@@ -89,20 +89,20 @@ private theorem pow_shrink_dual_support (μ : PtNorm 1) {z v : Pt 1} {A : ℝ}
 /-- The Hölder estimate on primal support inversion yields Hölder regularity of the dual derivative.
 -/
 theorem pow_shrink_dual_holder (μ : PtNorm 1)
-    (hS : StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1})
-    (hd : ∀ x : Pt 1, x ≠ 0 → DifferentiableAt ℝ (fun y => μ.1 y) x)
+    (hS : StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1})
+    (hd : ∀ x : Pt 1, x ≠ 0 → DifferentiableAt ℝ (fun y => μ.val y) x)
     {A α : ℝ} (hA : 0 < A)
     (hinv : ∀ e e' : Pt 1, ‖e‖ = 1 → ‖e'‖ = 1 →
-      ∀ d : ℝ, 0 < d → ‖fderiv ℝ (fun z => μ.1 z) e - fderiv ℝ (fun z => μ.1 z) e'‖ ≤ d →
+      ∀ d : ℝ, 0 < d → ‖fderiv ℝ (fun z => μ.val z) e - fderiv ℝ (fun z => μ.val z) e'‖ ≤ d →
         ‖e - e'‖ ≤ A * d ^ α) :
     (∀ z : Pt 1, z ≠ 0 → DifferentiableAt ℝ (powDualCost μ) z) ∧
       ∃ C : ℝ, 0 < C ∧ ∀ z z' : Pt 1, ‖z‖ = 1 → ‖z'‖ = 1 →
         ‖fderiv ℝ (powDualCost μ) z - fderiv ℝ (powDualCost μ) z'‖ ≤ C * ‖z - z'‖ ^ α := by
   obtain ⟨lo, hi, hlo, hhi, hbounds⟩ := CurvatureVariance.Infra.FPP.PtNorm.exists_bounds μ
-  have hball (x : Pt 1) (hx : μ.1 x ≤ 1) : ‖x‖ ≤ 1 / lo :=
+  have hball (x : Pt 1) (hx : μ.val x ≤ 1) : ‖x‖ ≤ 1 / lo :=
     (le_div_iff₀ hlo).mpr (by rw [mul_comm]; exact (hbounds x).1.trans hx)
-  have hnorm (x y : Pt 1) : |μ.1 x - μ.1 y| ≤ hi * ‖x - y‖ :=
-    (abs_sub_map_le_sub μ.1 x y).trans (hbounds _).2
+  have hnorm (x y : Pt 1) : |μ.val x - μ.val y| ≤ hi * ‖x - y‖ :=
+    (abs_sub_map_le_sub μ.val x y).trans (hbounds _).2
   let k := 1 / hi
   let B := k⁻¹ + (1 / lo) / k ^ 2
   let D := lo⁻¹ + hi / lo ^ 2
@@ -125,9 +125,9 @@ theorem pow_shrink_dual_holder (μ : PtNorm 1)
   have hmax := pow_shrink_maximizer_tests μ hvval (1 / lo) hball
   have hmax' := pow_shrink_maximizer_tests μ hvval' (1 / lo) hball
   have hmin (w : Pt 1) (hw : ‖w‖ = 1) (v₀ : Pt 1)
-      (hm : ∀ x : Pt 1, μ.1 x ≤ 1 → inner ℝ w x ≤ inner ℝ w v₀) :
+      (hm : ∀ x : Pt 1, μ.val x ≤ 1 → inner ℝ w x ≤ inner ℝ w v₀) :
       k ≤ inner ℝ w v₀ := by
-    have hu : μ.1 (k • w) ≤ 1 := by
+    have hu : μ.val (k • w) ≤ 1 := by
       rw [map_smul_eq_mul, Real.norm_of_nonneg hk.le]
       have h := (hbounds w).2
       rw [hw, mul_one] at h
@@ -139,7 +139,7 @@ theorem pow_shrink_dual_holder (μ : PtNorm 1)
   have ha : k ≤ a := by dsimp [a]; rw [hvval]; exact hmin z hz v hmax
   have hb : k ≤ b := by dsimp [b]; rw [hvval']; exact hmin z' hz' v' hmax'
   have hab : |a - b| ≤ (1 / lo) * ‖z - z'‖ := by
-    have hcross (x y : Pt 1) (u : Pt 1) (hu : μ.1 u ≤ 1) :
+    have hcross (x y : Pt 1) (u : Pt 1) (hu : μ.val u ≤ 1) :
         inner ℝ x u - inner ℝ y u ≤ (1 / lo) * ‖x - y‖ := by
       rw [← inner_sub_left]
       exact (le_abs_self _).trans ((abs_real_inner_le_norm (x - y) u).trans
@@ -154,24 +154,24 @@ theorem pow_shrink_dual_holder (μ : PtNorm 1)
   let e' := ‖v'‖⁻¹ • v'
   have he : ‖e‖ = 1 := norm_smul_inv_norm (𝕜 := ℝ) hv₀
   have he' : ‖e'‖ = 1 := norm_smul_inv_norm (𝕜 := ℝ) hv₀'
-  have hF : fderiv ℝ (fun z => μ.1 z) e = innerSL ℝ (a⁻¹ • z) :=
+  have hF : fderiv ℝ (fun z => μ.val z) e = innerSL ℝ (a⁻¹ • z) :=
     (fderiv_smul_eq μ (inv_pos.mpr (norm_pos_iff.mpr hv₀))).trans
       (pow_shrink_dual_support μ (hk.trans_le ha) hv hvval hmax (hd _ hv₀))
-  have hF' : fderiv ℝ (fun z => μ.1 z) e' = innerSL ℝ (b⁻¹ • z') :=
+  have hF' : fderiv ℝ (fun z => μ.val z) e' = innerSL ℝ (b⁻¹ • z') :=
     (fderiv_smul_eq μ (inv_pos.mpr (norm_pos_iff.mpr hv₀'))).trans
       (pow_shrink_dual_support μ (hk.trans_le hb) hv' hvval' hmax' (hd _ hv₀'))
-  have hFgap : ‖fderiv ℝ (fun z => μ.1 z) e - fderiv ℝ (fun z => μ.1 z) e'‖ ≤ B * ‖z - z'‖ := by
+  have hFgap : ‖fderiv ℝ (fun z => μ.val z) e - fderiv ℝ (fun z => μ.val z) e'‖ ≤ B * ‖z - z'‖ := by
     rw [hF, hF', ← map_sub (innerSL ℝ), innerSL_apply_norm]
     exact pow_shrink_inv_smul_bound hz' hk ha hb (by positivity) hab
   have hegap := hinv e e' he he' (B * ‖z - z'‖) (mul_pos hB (norm_sub_pos_iff.mpr hsame)) hFgap
-  have hv_eq (v₀ : Pt 1) (hv₀ : v₀ ≠ 0) (h : μ.1 v₀ = 1) :
-      (μ.1 (‖v₀‖⁻¹ • v₀))⁻¹ • (‖v₀‖⁻¹ • v₀) = v₀ := by
+  have hv_eq (v₀ : Pt 1) (hv₀ : v₀ ≠ 0) (h : μ.val v₀ = 1) :
+      (μ.val (‖v₀‖⁻¹ • v₀))⁻¹ • (‖v₀‖⁻¹ • v₀) = v₀ := by
     have hn := norm_pos_iff.mpr hv₀
     rw [map_smul_eq_mul, Real.norm_of_nonneg (inv_nonneg.mpr hn.le), h, mul_one, inv_inv,
       smul_smul, mul_inv_cancel₀ hn.ne', one_smul]
   rw [hvder.fderiv, hvder'.fderiv, ← map_sub (innerSL ℝ), innerSL_apply_norm]
   calc
-    ‖v - v'‖ = ‖(μ.1 e)⁻¹ • e - (μ.1 e')⁻¹ • e'‖ :=
+    ‖v - v'‖ = ‖(μ.val e)⁻¹ • e - (μ.val e')⁻¹ • e'‖ :=
       congrArg norm (congrArg₂ (· - ·) (hv_eq v hv₀ hv).symm (hv_eq v' hv₀' hv').symm)
     _ ≤ D * ‖e - e'‖ := by
       apply pow_shrink_inv_smul_bound he' hlo _ _ hhi.le (hnorm e e')

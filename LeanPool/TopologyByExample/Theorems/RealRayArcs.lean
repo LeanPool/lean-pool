@@ -38,7 +38,7 @@ theorem arcConnectedSpace_open {U : Set (WithUpper X)} (hU : IsOpen U) : ArcConn
   let := arcConnectedSpace_ordConnected_of_intervals hint hs
   let f : s → U := fun x ↦ ⟨WithUpper.toUpper x.val, x.property⟩
   apply arcConnectedSpace_of_continuous_bijective (f := f)
-    ((WithUpper.continuous_toUpper.comp continuous_subtype_val).subtype_mk _)
+    ((WithUpper.continuous_toUpper.comp continuous_subtypeVal).subtype_mk _)
   · exact fun x y h ↦ Subtype.ext (WithUpper.toUpper.injective (congrArg Subtype.val h))
   · exact fun y ↦ ⟨⟨WithUpper.ofUpper y.val, y.property⟩, rfl⟩
 

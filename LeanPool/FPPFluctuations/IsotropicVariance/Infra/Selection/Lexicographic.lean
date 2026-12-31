@@ -39,7 +39,7 @@ variable {k : ℕ} {Ω : Type*} [MeasurableSpace Ω]
 noncomputable def objectives (n : ℕ) (ω : Ω) (x : K) : ℝ :=
   match n with
   | 0 => F ω x
-  | n + 1 => if hi : n < k then x.1 ⟨n, hi⟩ else 0
+  | n + 1 => if hi : n < k then x.val ⟨n, hi⟩ else 0
 
 include hc in
 omit [MeasurableSpace Ω] in
@@ -48,9 +48,9 @@ lemma objectives_continuous (n : ℕ) (ω : Ω) :
   cases n with
   | zero => exact (hc ω).domRestrict
   | succ n =>
-    change Continuous (fun x : K => if hi : n < k then x.1 ⟨n, hi⟩ else 0)
+    change Continuous (fun x : K => if hi : n < k then x.val ⟨n, hi⟩ else 0)
     split_ifs
-    · exact (continuous_apply _).comp continuous_subtype_val
+    · exact (continuous_apply _).comp continuous_subtypeVal
     · exact continuous_const
 
 /-- The lexicographic selector, defined by finitely many compact minimizations. -/
@@ -58,13 +58,13 @@ noncomputable def lexMinimizer (ω : Ω) : Fin k → ℝ := by
   letI : CompactSpace K := isCompact_iff_compactSpace.mp hK
   letI : Nonempty K := hne.to_subtype
   exact ((stage (objectives K F) (objectives_continuous K F hc) (k + 1) ω).minPoint
-    (fun _ => 0) continuous_const).1
+    (fun _ => 0) continuous_const).val
 
 omit [MeasurableSpace Ω] in
 lemma lexMinimizer_stage (ω : Ω) :
     let : CompactSpace K := isCompact_iff_compactSpace.mp hK
     let : Nonempty K := hne.to_subtype
-    ∃ x : K, x.1 = lexMinimizer K hK hne F hc ω ∧
+    ∃ x : K, x.val = lexMinimizer K hK hne F hc ω ∧
       ∀ j < k + 1, objectives K F j ω x =
         stageValue (objectives K F) (objectives_continuous K F hc) j ω := by
   let : CompactSpace K := isCompact_iff_compactSpace.mp hK
@@ -88,7 +88,7 @@ theorem isLexMinimizer_lexMinimizer (ω : Ω) :
       objectives K F 0 ω y at H
     rw [← hstage 0 (by omega)] at H
     exact H
-  refine ⟨x.2, fun y hy => hmin ⟨y, hy⟩, ?_⟩
+  refine ⟨x.property, fun y hy => hmin ⟨y, hy⟩, ?_⟩
   intro y hy hcost i hp
   let yK : K := ⟨y, hy⟩
   have hmem : yK ∈ (stage (objectives K F) (objectives_continuous K F hc)
@@ -116,9 +116,9 @@ theorem measurable_lexMinimizer (hm : ∀ x ∈ K, Measurable (fun ω => F ω x)
   let : Nonempty K := hne.to_subtype
   have hm' (n : ℕ) (x : K) : Measurable (fun ω => objectives K F n ω x) := by
     cases n with
-    | zero => exact hm x.1 x.2
+    | zero => exact hm x.val x.property
     | succ n =>
-      change Measurable (fun _ : Ω => if hi : n < k then x.1 ⟨n, hi⟩ else 0)
+      change Measurable (fun _ : Ω => if hi : n < k then x.val ⟨n, hi⟩ else 0)
       exact measurable_const
   apply Measurable.of_eval
   intro i

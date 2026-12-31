@@ -178,8 +178,8 @@ theorem finProd_fst_zero_eq_standardRankMap (r n' m' : ℕ)
         apply finSumFinEquiv.symm.injective
         simpa using hs
       subst j
-      have hir : i.1 < r := i.2
-      have hin : i.1 < r + n' := lt_of_lt_of_le hir (Nat.le_add_right r n')
+      have hir : i.val < r := i.isLt
+      have hin : i.val < r + n' := lt_of_lt_of_le hir (Nat.le_add_right r n')
       simp only [finProdContinuousLinearEquiv_apply_castAdd,
         finProdContinuousLinearEquiv_symm_fst_apply,
         standardRankMap_apply]

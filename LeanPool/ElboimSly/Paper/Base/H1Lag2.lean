@@ -56,7 +56,7 @@ theorem h1_badTimes_volume_le {Ω : Type*} (hd : 1 ≤ d) (B : ℝ≥0 → Ω �
   set b := β ^ indDelta d with hb
   have hb0 : 0 < b := by linarith
   have hb2 : 0 < 2 * b ^ 2 := by positivity
-  have hT0 : (0 : ℝ) ≤ T := T.2
+  have hT0 : (0 : ℝ) ≤ T := T.val_nonneg
   by_cases hT3 : (T : ℝ) < b ^ 3
   · have : h1BadTimes β T γ = ∅ := by
       refine eq_empty_iff_forall_notMem.2 fun t ⟨ht, hfail⟩ => hfail fun s hs0 hs => ?_

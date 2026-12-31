@@ -138,7 +138,7 @@ theorem exists_controlled_horizontal_representatives
       (R.filtration.ambientHorizontalCoordinates d.val f (v j) i)
       ((n + 1) * (K * K) ^ n) from by
         simpa only [Fintype.card_fin, DegreeRankLieFiltration.ambientHorizontalCoordinates,
-          LinearMap.comp_apply, LinearEquiv.coe_coe, Basis.equivFun_apply] using h).mono
+          LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, Basis.equivFun_apply] using h).mono
         (Nat.le_max_right _ _)
   exact R.filtration.exists_controlled_horizontal_lifts d.val f D.basis v
     (span_submodule_basis _ b) hH hl hvH hfH (hp.trans hpP)

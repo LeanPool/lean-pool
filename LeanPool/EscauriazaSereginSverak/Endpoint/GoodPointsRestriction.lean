@@ -133,6 +133,57 @@ private theorem tsupport_component_subset
     tsupport (fun z => g z i) ⊆ tsupport g := by
   exact tsupport_comp_subset (g := fun v : Vec3 => v i) (by simp) g
 
+/-- A vector test and its first derivatives vanish outside its parabolic support. -/
+private theorem vectorTest_eq_zero_and_partials_of_not_mem_tsupport
+    (φ : Vec3 × ℝ → Vec3) (z : ParabolicPoint) (hznot : z ∉ tsupport (parabolicVectorTest φ)) :
+    (∀ i, φ z i = 0) ∧ (∀ i, timePartial (fun w => φ w i) z = 0) ∧
+      ∀ i j, spatialPartial (fun w => φ w i) j z = 0 := by
+  have hφzero : parabolicVectorTest φ z = 0 := by
+    apply Function.notMem_support.mp
+    intro hmem
+    exact hznot (subset_tsupport _ hmem)
+  have hcomponent : ∀ i, φ z i = 0 := by
+    intro i
+    have hzero : parabolicVectorTest φ z i = 0 := by
+      rw [hφzero]
+      simp
+    convert hzero using 1; rfl
+  have hcomponentSupport : ∀ i,
+      tsupport (fun q => parabolicVectorTest φ q i) ⊆
+        tsupport (parabolicVectorTest φ) := fun i =>
+      tsupport_component_subset (parabolicVectorTest φ) i
+  have htime : ∀ i, timePartial (fun w => φ w i) z = 0 := by
+    intro i
+    have hnot : z ∉ tsupport (fun q => parabolicVectorTest φ q i) := by
+      intro hs
+      exact hznot (hcomponentSupport i hs)
+    have hcomponentFun : parabolicScalarTest (fun w => φ w i) =
+        (fun q => parabolicVectorTest φ q i) := by
+      funext q
+      rfl
+    have hnot' : z ∉ tsupport (parabolicScalarTest (fun w => φ w i)) := by
+      rw [hcomponentFun]
+      exact hnot
+    have hzero := timePartial_zero_of_not_mem_tsupport
+      (parabolicScalarTest (fun w => φ w i)) z hnot'
+    convert hzero using 1; rfl
+  have hpartial : ∀ i j, spatialPartial (fun w => φ w i) j z = 0 := by
+    intro i j
+    have hnot : z ∉ tsupport (fun q => parabolicVectorTest φ q i) := by
+      intro hs
+      exact hznot (hcomponentSupport i hs)
+    have hcomponentFun : parabolicScalarTest (fun w => φ w i) =
+        (fun q => parabolicVectorTest φ q i) := by
+      funext q
+      rfl
+    have hnot' : z ∉ tsupport (parabolicScalarTest (fun w => φ w i)) := by
+      rw [hcomponentFun]
+      exact hnot
+    have hzero := spatialPartial_zero_of_not_mem_tsupport
+      (parabolicScalarTest (fun w => φ w i)) j z hnot'
+    convert hzero using 1; rfl
+  exact ⟨hcomponent, htime, hpartial⟩
+
 /-- Suitable weak solutions restrict to open subdomains and open time intervals. -/
 theorem isSuitableWeakSolution_restrict
     {Ω Ω₁ : Set Vec3} {I I₁ : Set ℝ} {q : ℝ}
@@ -216,50 +267,8 @@ theorem isSuitableWeakSolution_restrict
       intro z hz
       have hznot : z ∉ tsupport (parabolicVectorTest φ) :=
         fun hs => hz.2 (hφsupport hs)
-      have hφzero : parabolicVectorTest φ z = 0 := by
-        apply Function.notMem_support.mp
-        intro hmem
-        exact hznot (subset_tsupport _ hmem)
-      have hcomponent : ∀ i, φ z i = 0 := by
-        intro i
-        have hzero : parabolicVectorTest φ z i = 0 := by
-          rw [hφzero]
-          simp
-        convert hzero using 1; rfl
-      have hcomponentSupport : ∀ i,
-          tsupport (fun q => parabolicVectorTest φ q i) ⊆
-            tsupport (parabolicVectorTest φ) := fun i =>
-          tsupport_component_subset (parabolicVectorTest φ) i
-      have htime : ∀ i, timePartial (fun w => φ w i) z = 0 := by
-        intro i
-        have hnot : z ∉ tsupport (fun q => parabolicVectorTest φ q i) := by
-          intro hs
-          exact hznot (hcomponentSupport i hs)
-        have hcomponentFun : parabolicScalarTest (fun w => φ w i) =
-            (fun q => parabolicVectorTest φ q i) := by
-          funext q
-          rfl
-        have hnot' : z ∉ tsupport (parabolicScalarTest (fun w => φ w i)) := by
-          rw [hcomponentFun]
-          exact hnot
-        have hzero := timePartial_zero_of_not_mem_tsupport
-          (parabolicScalarTest (fun w => φ w i)) z hnot'
-        convert hzero using 1; rfl
-      have hpartial : ∀ i j, spatialPartial (fun w => φ w i) j z = 0 := by
-        intro i j
-        have hnot : z ∉ tsupport (fun q => parabolicVectorTest φ q i) := by
-          intro hs
-          exact hznot (hcomponentSupport i hs)
-        have hcomponentFun : parabolicScalarTest (fun w => φ w i) =
-            (fun q => parabolicVectorTest φ q i) := by
-          funext q
-          rfl
-        have hnot' : z ∉ tsupport (parabolicScalarTest (fun w => φ w i)) := by
-          rw [hcomponentFun]
-          exact hnot
-        have hzero := spatialPartial_zero_of_not_mem_tsupport
-          (parabolicScalarTest (fun w => φ w i)) j z hnot'
-        convert hzero using 1; rfl
+      obtain ⟨hcomponent, htime, hpartial⟩ :=
+        vectorTest_eq_zero_and_partials_of_not_mem_tsupport φ z hznot
       simp [htime, hpartial, hcomponent]
     rw [heq] at hsource
     exact hsource

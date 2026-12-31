@@ -68,7 +68,7 @@ variable {a : Seam} {w : ℝ → ℝ} {r : ℝ}
 theorem far (hw : ValidPitch w) (hx : 3 * ExceptionalProfile.cut * w (a.ax p) < p 0) :
     rayField a w r p = cusp p := by
   have hs := hw.pos (a.ax p)
-  rw [rayField, ExceptionalProfile.stretchFactor_tail hs _ ((cut_lt_far hs hx).le.trans
+  simp only [rayField, ExceptionalProfile.stretchFactor_tail hs _ ((cut_lt_far hs hx).le.trans
     (le_abs_self _))]
   exact far_tail a hs hx _
 

@@ -1205,7 +1205,7 @@ lemma corrollary_closed_in_clopen_right {v z w : ℝ²}
 lemma middle_intersection_empty {u v w : ℝ²} {h : colin u v w} :
  closedHull (toSegment u v) ∩ (closedHull (toSegment v w) \ {v}) = ∅ := by
   by_contra hcontra
-  rcases Set.nonempty_def.mp (Set.nonempty_iff_ne_empty.mpr hcontra) with ⟨z, hz⟩
+  rcases Set.nonempty_def.mp (Set.ne_empty_iff_nonempty.mp hcontra) with ⟨z, hz⟩
   have hzv : z ≠ v := by
     simp_all
   have hzuv : z ∈ closedHull (toSegment u v) := by
@@ -1717,7 +1717,7 @@ lemma closed_segment_sub_union_segment {A : Finset Segment} {L : Segment}
     : ∃ S ∈ A, closedHull L ⊆ closedHull S := by
   have hMap : ∀ (x : closedHull L), ∃ (S : A), x.val ∈ closedHull S.val := by
     intro x
-    have ⟨S,hS,hxS⟩ := Set.mem_iUnion₂.1 (hSub x.2)
+    have ⟨S,hS,hxS⟩ := Set.mem_iUnion₂.1 (hSub x.property)
     use ⟨S,hS⟩
   choose fL fLh using hMap
   have hInf := Set.infinite_coe_iff.mpr (seg_closedHull_infinite hL)
@@ -2022,7 +2022,7 @@ lemma inward_pointing_vector_exists {T : Triangle} {x : ℝ²}
 
 lemma seg_inter_open_triangle {T : Triangle} {S : Segment} (hDet : det T ≠ 0)
     (hST : closedHull S ∩ openHull T ≠ ∅) : openHull S ∩ openHull T ≠ ∅ := by
-  rw [← Set.nonempty_iff_ne_empty] at *
+  rw [Set.ne_empty_iff_nonempty] at *
   have ⟨x, hxS, hxT⟩ := hST
   by_cases hxO : x ∈ openHull S
   · exact ⟨x, hxO, hxT⟩
@@ -2081,7 +2081,7 @@ lemma disjoint_opens_implies_disjoint_open_closed {T₁ T₂ : Triangle}
       refine Set.eq_empty_of_subset (s := ∅) ?_ rfl
       rw [←hT]
       exact Set.inter_subset_inter hS fun ⦃a⦄ a ↦ a
-    · rw [← Set.nonempty_iff_ne_empty]
+    · rw [Set.ne_empty_iff_nonempty]
       use x
       exact ⟨by exact corner_in_closedHull (i := 0) (P := toSegment x y), hxT₂⟩
 

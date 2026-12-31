@@ -57,7 +57,7 @@ theorem mem_baseBlockSet {n N : ℕ} {b : List ℕ} {γ : Fin (N - n)} :
     rwa [← this]
   · intro h
     refine ⟨n + γ.val, h, ?_⟩
-    have hlt := γ.2
+    have hlt := γ.isLt
     have h1 : n ≤ n + γ.val := by omega
     have h2 : n + γ.val < N := by omega
     simp [h1, h2]
@@ -67,7 +67,7 @@ theorem denote_basePts (n N : ℕ) :
     (WinData.ofPoints N (basePts n N)).denote N = baseSet n N := by
   ext u
   simp only [WinData.denote_ofPoints, Set.mem_ofPred_eq, mem_basePts, baseSet]
-  exact ⟨fun h => h.1, fun h => ⟨h, u.2⟩⟩
+  exact ⟨fun h => h.1, fun h => ⟨h, u.isLt⟩⟩
 
 theorem basePts_cons {n N : ℕ} (h : n < N) : basePts n N = n :: basePts (n + 1) N := by
   unfold basePts
@@ -171,7 +171,7 @@ theorem card_baseBlockSet (hbs : IsBlockList (WinData.ofPoints N (basePts n N)) 
 theorem exists_baseBlock (hbs : IsBlockList (WinData.ofPoints N (basePts n N)) bs)
     (γ : Fin (N - n)) : ∃ b ∈ bs, n + γ.val ∈ b := by
   have : n + γ.val ∈ bs.flatten :=
-    hbs.1.mem_iff.2 (mem_basePts.2 ⟨by omega, by have := γ.2; omega⟩)
+    hbs.1.mem_iff.2 (mem_basePts.2 ⟨by omega, by have := γ.isLt; omega⟩)
   obtain ⟨b, hb, hx⟩ := List.mem_flatten.1 this
   exact ⟨b, hb, hx⟩
 
@@ -221,7 +221,7 @@ theorem baseBlocks_spec {N n : ℕ} {gs : GensData} (hgs : GensData.AllValid N g
         ext
         simp [basePos]
       rw [hb0] at e
-      refine ⟨by omega, hj.2, g.1, g.2, ?_⟩
+      refine ⟨by omega, hj.2, g.val, g.property, ?_⟩
       rw [← e]
       ext
       simp only [basePos]
@@ -261,13 +261,13 @@ theorem baseBlocks_spec {N n : ℕ} {gs : GensData} (hgs : GensData.AllValid N g
         (blockReps bs).getD t 0 < N := fun t ht =>
       block_sub_base hbs (List.getElem_mem ht) (blockReps_mem hbs ht)
     let f : Fin bs.length → Fin (N - n) := fun t =>
-      ⟨(blockReps bs).getD t 0 - n, by have := hrepb t t.2; omega⟩
+      ⟨(blockReps bs).getD t 0 - n, by have := hrepb t t.isLt; omega⟩
     have hf : ∀ (g : G) (t : Fin bs.length),
         f (blockHom hw hbs hG g t) = baseHom G n hinv g (f t) := by
       intro g t
-      have hb := hrepb t t.2
-      obtain ⟨ht', himg⟩ := blockMap_spec hw hbs hG g.2 t.2
-      have hu := himg ⟨_, hb.2⟩ (blockReps_mem hbs t.2)
+      have hb := hrepb t t.isLt
+      obtain ⟨ht', himg⟩ := blockMap_spec hw hbs hG g.property t.isLt
+      have hu := himg ⟨_, hb.2⟩ (blockReps_mem hbs t.isLt)
       rw [hsing _ ht', List.mem_singleton] at hu
       have e := baseHom_apply (hG := hinv) g (f t)
       have hpos : basePos (n := n) (N := N) (f t) = ⟨(blockReps bs).getD t 0, hb.2⟩ := by
@@ -276,7 +276,7 @@ theorem baseBlocks_spec {N n : ℕ} {gs : GensData} (hgs : GensData.AllValid N g
         omega
       rw [hpos] at e
       have e2 : n + (baseHom G n hinv g (f t)).val =
-          (g.1 ⟨(blockReps bs).getD t 0, hb.2⟩).val := congrArg Fin.val e
+          (g.val ⟨(blockReps bs).getD t 0, hb.2⟩).val := congrArg Fin.val e
       apply Fin.ext
       change (blockReps bs).getD (blockHom hw hbs hG g t).val 0 - n =
         (baseHom G n hinv g (f t)).val
@@ -289,13 +289,14 @@ theorem baseBlocks_spec {N n : ℕ} {gs : GensData} (hgs : GensData.AllValid N g
       rw [hsing t ht, List.mem_singleton] at hx
       exact ⟨⟨t, ht⟩, Fin.ext (by simp only [f]; omega)⟩
     let φ : (blockHom hw hbs hG).range → (baseHom G n hinv).range := fun p =>
-      ⟨baseHom G n hinv (Classical.choose p.2), ⟨_, rfl⟩⟩
+      ⟨baseHom G n hinv (Classical.choose p.property), ⟨_, rfl⟩⟩
     let F : Fin bs.length →ₑ[φ] Fin (N - n) :=
       { toFun := f
         map_smul' := by
           intro p t
-          have hp := Classical.choose_spec p.2
-          change f ((p : Perm (Fin bs.length)) t) = baseHom G n hinv (Classical.choose p.2) (f t)
+          have hp := Classical.choose_spec p.property
+          change f ((p : Perm (Fin bs.length)) t) = baseHom G n hinv (Classical.choose p.property)
+              (f t)
           conv_lhs => rw [← hp]
           exact hf _ t }
     have := hprim
@@ -330,7 +331,7 @@ theorem baseBlocks_spec {N n : ℕ} {gs : GensData} (hgs : GensData.AllValid N g
         mem_baseBlockSet.2 hx⟩
     · intro g B hB
       obtain ⟨b, hb, rfl⟩ := List.mem_map.1 (List.mem_toFinset.1 hB)
-      obtain ⟨b', hb', himg⟩ := hG g.1 g.2 b hb
+      obtain ⟨b', hb', himg⟩ := hG g.val g.property b hb
       have hsub : setAct (baseHom G n hinv) g (baseBlockSet n N b) ⊆ baseBlockSet n N b' := by
         intro δ hδ
         rw [setAct_apply, Finset.mem_smul_finset] at hδ

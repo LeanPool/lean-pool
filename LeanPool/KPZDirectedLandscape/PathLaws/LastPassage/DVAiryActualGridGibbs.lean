@@ -289,10 +289,10 @@ private theorem other_cell_exterior (t : ℝ) (ht : 0 ≤ t) (ℓ : ℕ)
   by_cases hsr : s.val < r.val
   · have hle := meshTime_mono t ht ℓ s.succ r.castSucc
       (by change s.val + 1 ≤ r.val; omega)
-    exact (not_lt_of_ge (le_trans u.2.2 hle)) hu.1
+    exact (not_lt_of_ge (le_trans u.property.2 hle)) hu.1
   · have hle := meshTime_mono t ht ℓ r.succ s.castSucc
       (by change r.val + 1 ≤ s.val; have := Fin.val_ne_of_ne hrs; omega)
-    exact (not_lt_of_ge (le_trans hle u.2.1)) hu.2
+    exact (not_lt_of_ge (le_trans hle u.property.1)) hu.2
 
 /-- The exterior field is a subfield of the line-ensemble Borel field, by
 `lineEnsembleExterior` (Aggarwal–Huang, Definition 2.2). -/

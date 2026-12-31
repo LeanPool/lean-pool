@@ -154,28 +154,29 @@ theorem isOpenDisc_union_disc_sdiff_point (hS : IsClosedSurface S)
       have hxv : x ≠ v := fun h => hz (by rw [← hxg, h, hgv])
       exact ⟨x, Or.inr ⟨hxD, by simpa only [mem_singleton_iff] using hxv⟩, by simp [L, hxD, hxg]⟩
     · obtain ⟨x, rfl⟩ := OnePoint.ne_infty_iff_exists.mp hz
-      have hxD : x.1 ∉ Δ := fun h => hzB (by rw [← collapse_of_mem x.2]; exact (hκB x.2).mpr h)
-      exact ⟨x.1, Or.inl x.2, by simp [L, hxD, collapse_of_mem x.2]⟩
-  let j : Δ → B := fun x => ⟨g x, hg_mem x.2⟩
+      have hxD : x.val ∉ Δ :=
+          fun h => hzB (by rw [← collapse_of_mem x.property]; exact (hκB x.property).mpr h)
+      exact ⟨x.val, Or.inl x.property, by simp [L, hxD, collapse_of_mem x.property]⟩
+  let j : Δ → B := fun x => ⟨g x, hg_mem x.property⟩
   have hjc : Continuous j := hgc.domRestrict.subtype_mk _
   have hjb : Function.Bijective j := by
-    refine ⟨fun x y h => Subtype.ext (hgi x.2 y.2 (congrArg Subtype.val h)), ?_⟩
+    refine ⟨fun x y h => Subtype.ext (hgi x.property y.property (congrArg Subtype.val h)), ?_⟩
     rintro ⟨z, hz⟩
     obtain ⟨x, hx, rfl⟩ := hgB.symm ▸ hz
     exact ⟨⟨x, hx⟩, rfl⟩
   have : CompactSpace Δ := isCompact_iff_compactSpace.mp hΔ.isCompact
   let H : Δ ≃ₜ B := hjc.homeoOfEquivCompactToT2 (f := Equiv.ofBijective j hjb)
-  let k : OnePoint r → S := fun z => if hz : z ∈ B then (H.symm ⟨z, hz⟩).1 else v
+  let k : OnePoint r → S := fun z => if hz : z ∈ B then (H.symm ⟨z, hz⟩).val else v
   have hkB : ContinuousOn k B := by
     rw [continuousOn_iff_continuous_domRestrict]
-    have heq : B.domRestrict k = fun z : B => (H.symm z).1 := by
+    have heq : B.domRestrict k = fun z : B => (H.symm z).val := by
       ext z
-      simp [k, domRestrict, z.2]
+      simp [k, domRestrict, z.property]
     rw [heq]
-    exact continuous_subtype_val.comp H.symm.continuous
+    exact continuous_subtypeVal.comp H.symm.continuous
   have hkg : ∀ x ∈ Δ, k (g x) = x := by
     intro x hx
-    change (if hz : g x ∈ B then (H.symm ⟨g x, hz⟩).1 else v) = x
+    change (if hz : g x ∈ B then (H.symm ⟨g x, hz⟩).val else v) = x
     rw [dite_eq_left (hg_mem hx)]
     exact congrArg Subtype.val (H.symm_apply_apply ⟨x, hx⟩)
   have hunc : ∀ x ∈ r, uncollapse v (collapse r x) = x := by
@@ -211,19 +212,19 @@ theorem isOpenDisc_union_disc_sdiff_point (hS : IsClosedSurface S)
       simp only [M, piecewise, hxB, ↓reduceIte]
       rw [show L x = collapse r x from by simp [L, hxD]]
       exact hunc x (hYout hx hxD)
-  let f : Y → N := fun x => ⟨L x, hLN x.2⟩
+  let f : Y → N := fun x => ⟨L x, hLN x.property⟩
   have hfc : Continuous f := hLc.domRestrict.subtype_mk _
   have hfb : Function.Bijective f := by
-    refine ⟨fun x y h => Subtype.ext (hLi x.2 y.2 (congrArg Subtype.val h)), ?_⟩
+    refine ⟨fun x y h => Subtype.ext (hLi x.property y.property (congrArg Subtype.val h)), ?_⟩
     rintro ⟨z, hz⟩
     obtain ⟨x, hx, hLx⟩ := hLs z hz
     exact ⟨⟨x, hx⟩, Subtype.ext hLx⟩
   let e := Equiv.ofBijective f hfb
-  have hInv : ∀ z : N, M z = (e.symm z).1 := by
+  have hInv : ∀ z : N, M z = (e.symm z).val := by
     intro z
-    have he : L (e.symm z).1 = z.1 := congrArg Subtype.val (e.apply_symm_apply z)
+    have he : L (e.symm z).val = z.val := congrArg Subtype.val (e.apply_symm_apply z)
     rw [← he]
-    exact hML _ (e.symm z).2
+    exact hML _ (e.symm z).property
   let E : Y ≃ₜ N :=
     { toEquiv := e
       continuous_toFun := hfc

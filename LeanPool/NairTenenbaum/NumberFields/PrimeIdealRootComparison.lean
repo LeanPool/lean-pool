@@ -36,9 +36,9 @@ theorem primeIdeals_degreeOne_sum_le (θ : 𝓞 K) (S : Finset (Ideal (𝓞 K)))
   have hc : p.Coprime (NumberField.RingOfIntegers.exponent θ) := hPb ▸ hgood P hP
   let T := S.filter (fun P => rationalPrimeBelow P = p)
   let f : T → {I : Ideal (𝓞 K) // Ideal.absNorm I = p} :=
-    fun I => ⟨I.1, (hdeg I.1 (mem_filter.mp I.2).1).trans (mem_filter.mp I.2).2⟩
+    fun I => ⟨I.val, (hdeg I.val (mem_filter.mp I.property).1).trans (mem_filter.mp I.property).2⟩
   have hf : Function.Injective f := fun I J h => Subtype.ext
-    (show I.1 = J.1 from congrArg (fun x => x.1) h)
+    (show I.val = J.val from congrArg (fun x => x.val) h)
   let : Finite {I : Ideal (𝓞 K) // Ideal.absNorm I = p} :=
     (Ring.HasFiniteQuotients.finite_absNorm_eq p).to_subtype
   have hcard : T.card ≤ rootCount (minpoly ℤ θ) p := by

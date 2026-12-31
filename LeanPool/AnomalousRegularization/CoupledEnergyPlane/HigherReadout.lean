@@ -422,7 +422,7 @@ theorem exists_projectedPlaneEvolution_with_timeRegularity {K : ι → ℕ} {D :
     (g : ∀ i, ℝ → PlaneHk Set.univ (K i) (h i))
     (hg : ∀ i, Integrable (g i) (volume.restrict (Icc a b))) :
     ∃ u : C(Icc a b, ProjectedFamily h),
-      (∀ t : Icc a b, u t = projectedInitial N f + ∫ s in a..t.1,
+      (∀ t : Icc a b, u t = projectedInitial N f + ∫ s in a..t.val,
         projectedOperator (C.reindex (clampPoint a b hab)) N ν s (extendCurve hab u s) +
           projectedSource N F g s) ∧
         (∀ t : Icc a b, familyProjection N (u t) = u t) ∧
@@ -486,7 +486,7 @@ theorem projectedOperator_row_energy {T : Type*} {K : ι → ℕ} {D : ℕ}
       (hilbertBandHk N (K i) (bandDivergenceOperator (E := h i) N
         (planeCoefficientOperator (C.coupling i j d t) (C.coupling_continuous i j d t)
           (C.coupling_bound_nonneg i j d) (C.coupling_le i j d t)
-          (bandTensorOperator (E := h j) N (d.1 - 1) (u j))))).val
+          (bandTensorOperator (E := h j) N (d.val - 1) (u j))))).val
       (hilbertBandHk N (K i) (u i)).val := by
   rw [projectedOperator_component]
   simp only [bandPairing_add, bandPairing_neg, bandPairing_smul,
@@ -536,17 +536,17 @@ theorem projectedCurve_test_identity_of_integralEquation {K : ι → ℕ} {D : �
     (g : ∀ i, ℝ → PlaneHk Set.univ (K i) (h i))
     (hg : ∀ i, Integrable (g i) (volume.restrict (Set.Icc a b)))
     (u : C(Set.Icc a b, ProjectedFamily h))
-    (hu : ∀ t : Set.Icc a b, u t = projectedInitial N f + ∫ s in a..t.1,
+    (hu : ∀ t : Set.Icc a b, u t = projectedInitial N f + ∫ s in a..t.val,
       projectedOperator (C.reindex (clampPoint a b hab)) N ν s (extendCurve hab u s) +
         projectedSource N F g s)
     (i : ι) (t : Set.Icc a b) (z : Lp (h i) 2 (volume : Measure (Vec 2))) :
-    inner ℝ (u t i) z = inner ℝ (projectedInitial N f i) z + ∫ s in a..t.1,
+    inner ℝ (u t i) z = inner ℝ (projectedInitial N f i) z + ∫ s in a..t.val,
       inner ℝ ((projectedOperator (C.reindex (clampPoint a b hab)) N ν s
         (extendCurve hab u s) + projectedSource N F g s) i) z := by
   let L : ProjectedFamily h →L[ℝ] ℝ := (innerSL ℝ z).comp
     (PiLp.proj (𝕜 := ℝ) 2 (fun j => Lp (h j) 2 (volume : Measure (Vec 2))) i)
   have hint := intervalProjectedRhs_intervalIntegrable hab C hc N ν F hF g hg u
-  have hsub : Set.uIcc a t.1 ⊆ Set.uIcc a b := by
+  have hsub : Set.uIcc a t.val ⊆ Set.uIcc a b := by
     rw [Set.uIcc_of_le t.property.1, Set.uIcc_of_le hab]
     exact Set.Icc_subset_Icc le_rfl t.property.2
   have he := congrArg L (hu t)
@@ -606,7 +606,7 @@ theorem projectedOperator_row_inner {T : Type*} {K : ι → ℕ} {D : ℕ}
       ∑ j : ι, ∑ d : admissibleOrders K D i j, inner ℝ
         (planeCoefficientOperator (C.coupling i j d t) (C.coupling_continuous i j d t)
           (C.coupling_bound_nonneg i j d) (C.coupling_le i j d t)
-          (bandTensorOperator (E := h j) N (d.1 - 1) (u j)))
+          (bandTensorOperator (E := h j) N (d.val - 1) (u j)))
         (bandGradientOperator (E := h i) N z) := by
   rw [projectedOperator_component]
   simp only [inner_add_left, inner_neg_left, real_inner_smul_left, sum_inner,
@@ -791,7 +791,7 @@ theorem fixedBandPrimitive_native_test {a b : ℝ} (hab : a ≤ b) (N : ℕ) (ν
     inner ℝ (fixedBandPrimitive hab N ν f
       ((planeHkValueOperator (E := E) 1).compLpL 2 (volume.restrict (Set.Icc a b)) Q)
       D F g hg t) z = inner ℝ f (hilbertProjection N z) +
-      ∫ s in a..t.1,
+      ∫ s in a..t.val,
         -inner ℝ (D s) (hilbertProjection N z) -
           ν * inner ℝ (planeHkValueOperator 0 (planeGradientTensor (Q s)))
             (bandGradientOperator (E := E) N z) -
@@ -804,7 +804,7 @@ theorem fixedBandPrimitive_native_test {a b : ℝ} (hab : a ≤ b) (N : ℕ) (ν
   rw [hp, hilbertProjection_inner]
   congr 1
   apply intervalIntegral.integral_congr_ae_restrict
-  have hsub : Set.uIoc a t.1 ⊆ Set.Icc a b := by
+  have hsub : Set.uIoc a t.val ⊆ Set.Icc a b := by
     rw [Set.uIoc_of_le t.property.1]
     exact Set.Ioc_subset_Icc_self.trans (Set.Icc_subset_Icc le_rfl t.property.2)
   exact ae_restrict_of_ae_restrict_of_subset hsub (fixedBandRhs_native_test_ae N ν Q D F g z)
@@ -879,7 +879,7 @@ def sourceProjectedCoefficients (a b ρ : ℝ) (hρ : 0 < ρ)
     (V : ℝ) (hV : 0 ≤ V) (hbv : ∀ t ∈ Set.Icc a b, ∀ x, ‖v t x‖ ≤ V)
     (K : ι → ℕ) (D : ℕ)
     (A : ∀ i j, ∀ d : AVRegularity.admissibleOrders K D i j, ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h j)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h j)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (hAc : ∀ i j d, ∀ t ∈ Set.Icc a b, ContDiff ℝ (K i : ℕ) (A i j d t))
     (hAf : ∀ i j d, AVRegularity.coefficientSeminorm ρ (K i) a b (A i j d) ≠ ⊤) :
@@ -907,7 +907,7 @@ theorem sourceProjectedCoefficients_isMeasurable (a b ρ : ℝ) (hρ : 0 < ρ)
     (V : ℝ) (hV : 0 ≤ V) (hbv : ∀ t ∈ Set.Icc a b, ∀ x, ‖v t x‖ ≤ V)
     (K : ι → ℕ) (D : ℕ)
     (A : ∀ i j, ∀ d : AVRegularity.admissibleOrders K D i j, ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h j)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h j)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (hAc : ∀ i j d, ∀ t ∈ Set.Icc a b, ContDiff ℝ (K i : ℕ) (A i j d t))
     (hAf : ∀ i j d, AVRegularity.coefficientSeminorm ρ (K i) a b (A i j d) ≠ ⊤)

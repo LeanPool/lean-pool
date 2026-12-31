@@ -55,7 +55,7 @@ omit [CompleteSpace H] in
     (x : K) :
     orthogonalSumEquiv K L eK ePerp (x : H) = (eK x : H) := by
   simp [orthogonalSumEquiv, LinearIsometryEquiv.trans_apply,
-    Submodule.orthogonalProjectionOnto_orthogonal_apply_eq_zero x.2]
+    Submodule.orthogonalProjectionOnto_orthogonal_apply_eq_zero x.property]
 
 omit [CompleteSpace H] in
 /-- On the orthogonal complement it acts by the second factor.  With the previous lemma this
@@ -67,7 +67,7 @@ pins the joined isometry down summand-wise. -/
     (x : Kᗮ) :
     orthogonalSumEquiv K L eK ePerp (x : H) = (ePerp x : H) := by
   simp [orthogonalSumEquiv, LinearIsometryEquiv.trans_apply,
-    Submodule.orthogonalProjectionOnto_eq_zero_iff.mpr x.2]
+    Submodule.orthogonalProjectionOnto_eq_zero_iff.mpr x.property]
 
 omit [CompleteSpace H] in
 /-- The joined equivalence conjugates the first orthogonal projection. -/
@@ -96,9 +96,9 @@ theorem orthogonalSumEquiv_intertwines_projection
   simp only [ContinuousLinearMap.comp_apply, ContinuousLinearEquiv.coe_coe,
     LinearIsometryEquiv.coe_coe]
   rw [hmemK, hsum, map_add,
-    L.starProjection_eq_self_iff.mpr (eK ⟨K.starProjection x, hxK⟩).2,
+    L.starProjection_eq_self_iff.mpr (eK ⟨K.starProjection x, hxK⟩).property,
     (Submodule.starProjection_apply_eq_zero_iff L).mpr
-      (ePerp ⟨Kᗮ.starProjection x, hxP⟩).2,
+      (ePerp ⟨Kᗮ.starProjection x, hxP⟩).property,
     add_zero]
 
 end

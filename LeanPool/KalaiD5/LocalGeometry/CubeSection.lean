@@ -8,6 +8,7 @@ Authors: Jesús A. De Loera, Ethan Fang, Shengtao Guo, Junwei Lu et al.
 
 module
 
+public import Mathlib.LinearAlgebra.Matrix.Dual
 public import Mathlib.LinearAlgebra.Matrix.Rank
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 public import Mathlib.Basic.Real.Basic
@@ -196,8 +197,7 @@ theorem ker_mulVecLin_eq_rowSpace {κ : Type*} [Finite κ]
     rw [Matrix.mulVecLin_apply, Matrix.mulVec, dotProduct_comm, evalMap_dotProduct, hrows k,
       map_zero, Pi.zero_apply]
   · have h := LinearMap.finrank_range_add_finrank_ker Γ.mulVecLin
-    rw [finrank_fintype_fun_eq_card] at h
-    rw [Matrix.rank] at hrank
+    rw [Matrix.finrank_range_mulVecLin, finrank_fintype_fun_eq_card] at h
     rw [finrank_rowSpace hv]
     omega
 

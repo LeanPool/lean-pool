@@ -144,7 +144,7 @@ private theorem exists_mesh_cell (d : ℝ≥0) {n : ℕ} (hn : 0 < n) {u : ℝ}
 private noncomputable def modInterpolant {Ω : Type*} (X : ℝ≥0 → Ω → ℝ)
     (d : ℝ≥0) (hd : 0 < d) (n : ℕ) (ω : Ω) : C(ModWindow (meshTime d n), ℝ) :=
   ⟨fun t => affineMesh (fun k => X (meshTime d k) ω) d n (t.val : ℝ),
-    (continuous_affineMesh _ hd n).comp (NNReal.continuous_coe.comp continuous_subtype_val)⟩
+    (continuous_affineMesh _ hd n).comp (NNReal.continuous_coe.comp continuous_subtypeVal)⟩
 
 private theorem measurable_modInterpolant {Ω : Type*} [MeasurableSpace Ω]
     (X : ℝ≥0 → Ω → ℝ) (hX : ∀ t, Measurable (X t))
@@ -375,7 +375,7 @@ private noncomputable def dyadicInterpolant {Ω : Type*} (X : ℝ≥0 → Ω →
     {S : ℝ≥0} (hS : 0 < S) (n : ℕ) (ω : Ω) : C(ModWindow S, ℝ) :=
   (modInterpolant X (dyadicStep S n) (dyadicStep_pos hS n) (dyadicSize n) ω).comp
     ⟨fun t => ⟨t, t.property.1, t.property.2.trans (dyadicStep_end S n).ge⟩,
-      continuous_subtype_val.subtype_mk _⟩
+      continuous_subtypeVal.subtype_mk _⟩
 
 private theorem measurable_dyadicInterpolant {Ω : Type*} [MeasurableSpace Ω]
     (X : ℝ≥0 → Ω → ℝ) (hX : ∀ t, Measurable (X t))
@@ -737,7 +737,7 @@ private def windowInclusion {S T : ℝ≥0} (hST : S ≤ T)
 
 private theorem continuous_windowInclusion {S T : ℝ≥0} (hST : S ≤ T) :
     Continuous (windowInclusion hST) :=
-  continuous_subtype_val.subtype_mk _
+  continuous_subtypeVal.subtype_mk _
 
 private theorem agreement_of_dense {S T : ℝ≥0} (hST : S ≤ T)
     (f : C(Icc (0 : ℝ≥0) S, ℝ)) (g : C(Icc (0 : ℝ≥0) T, ℝ))

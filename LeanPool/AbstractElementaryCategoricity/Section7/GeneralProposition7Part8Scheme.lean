@@ -66,7 +66,7 @@ theorem general_proposition_7_8_scheme {K : AbstractElementaryClass.{u}} {S : Sy
   obtain ⟨hg, ht, hiso⟩ := hall c hJ
   have hpθ : #p.idx ≤ θ := by
     rcases hp with hfin | ⟨hle, -⟩
-    · exact (Cardinal.lt_aleph0_of_finite p.idx).le.trans hθ
+    · exact (Cardinal.mk_lt_aleph0 p.idx).le.trans hθ
     · exact hle
   have hsz : #(p.idx ⊕ J) < μ := by
     rw [mk_sum, lift_id, lift_id]

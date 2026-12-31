@@ -828,10 +828,10 @@ theorem exists_patch (ν : ProbabilityMeasure V) {f : V → ℝ} {L : ℝ≥0} (
       _ ≤ δ := min_le_left _ _
   · intro x hx
     obtain ⟨i, hi⟩ := Set.mem_iUnion.1 hx
-    exact hFeq i i.2 x hi
+    exact hFeq i i.isLt x hi
   · intro x hx
     obtain ⟨i, hi⟩ := Set.mem_iUnion.1 hx
-    refine (hFslope i i.2 x hi).trans ?_
+    refine (hFslope i i.isLt x hi).trans ?_
     refine (hDslope i x (hKcsub i hi)).trans ?_
     have h2α : (α : ℝ≥0∞) ≤ 2 * (α : ℝ≥0∞) := by
       calc (α : ℝ≥0∞) = 1 * (α : ℝ≥0∞) := (one_mul _).symm
@@ -966,14 +966,14 @@ theorem relaxation_le_localSlope_of_lipschitzWith (ν : ProbabilityMeasure V) {g
       · have h1 : AsymptoticLipschitz.apply (F n) x ≤ LocalSlope.apply g x + 2 * an :=
           hFslope n x hx
         have h2 : AsymptoticLipschitz.apply (F n) x ^ 2 ≤ (LocalSlope.apply g x + 2 * an) ^ 2 :=
-          pow_le_pow_left' h1 2
+          pow_le_pow_left h1 2
         refine h2.trans ?_
         exact le_trans (sq_add_two_mul_le _ _) le_self_add
       · have h1 : AsymptoticLipschitz.apply (F n) x ≤ (M : ℝ≥0∞) := by
           refine (AsymptoticLipschitz.apply_le_of_lipschitzWith (hFlip n) x).trans ?_
           exact_mod_cast hMbound n
         have h2 : AsymptoticLipschitz.apply (F n) x ^ 2 ≤ (M : ℝ≥0∞) ^ 2 :=
-          pow_le_pow_left' h1 2
+          pow_le_pow_left h1 2
         have h3 : (Kset n)ᶜ.indicator (fun _ ↦ (M : ℝ≥0∞) ^ 2) x = (M : ℝ≥0∞) ^ 2 :=
           Set.indicator_of_mem hx _
         rw [h3]
@@ -1251,7 +1251,7 @@ theorem relaxation_le_localSlope_of_admissible (ν : ProbabilityMeasure V) {g : 
         have h1 : LocalSlope.apply (q n) x ≤
             LocalSlope.apply g x + ENNReal.ofReal |g x| * ((N n : ℝ≥0) : ℝ≥0∞) :=
           LocalSlope.apply_mul_le g _ (hscaledlip n) (hscaled1 n) x
-        refine (pow_le_pow_left' h1 2).trans ?_
+        refine (pow_le_pow_left h1 2).trans ?_
         refine (sq_add_le_mul_sq_add hθ _ _).trans ?_
         refine add_le_add le_rfl (le_of_eq ?_)
         have hgx : ENNReal.ofReal |g x| = ‖g x‖ₑ := by

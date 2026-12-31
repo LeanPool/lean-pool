@@ -47,13 +47,13 @@ theorem exists_fin_product_budget (n : ℕ) :
     simp only [Fintype.card_fun, Fintype.card_fin, Nat.cast_pow]
     calc
       _ ≤ (Real.exp p) ^ n := pow_le_pow_left₀ (Nat.cast_nonneg _) hI n
-      _ = Real.exp ((n : ℝ) * p) := (Real.exp_nat_mul p n).symm
+      _ = Real.exp ((n : ℝ) * p) := (Real.exp_natCast_mul n p).symm
       _ ≤ _ := Real.exp_le_exp.mpr hnp
   have hJn : (Fintype.card (Fin n → J) : ℝ) ≤ Real.exp ((p + C) ^ C) := by
     simp only [Fintype.card_fun, Fintype.card_fin, Nat.cast_pow]
     calc
       _ ≤ (Real.exp p) ^ n := pow_le_pow_left₀ (Nat.cast_nonneg _) hJ n
-      _ = Real.exp ((n : ℝ) * p) := (Real.exp_nat_mul p n).symm
+      _ = Real.exp ((n : ℝ) * p) := (Real.exp_natCast_mul n p).symm
       _ ≤ _ := Real.exp_le_exp.mpr hnp
   refine ⟨hIn, hJn, ?_⟩
   intro a b

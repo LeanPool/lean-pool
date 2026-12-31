@@ -744,7 +744,7 @@ private theorem continuous_ofUltrafilter : Continuous ofUltrafilter := by
   intro U hUo
   by_cases hemp : ofUltrafilter ⁻¹' U = ∅
   · exact Or.inl hemp
-  · obtain ⟨⟨o⟩, ho⟩ := (nonempty_iff_ne_empty.symm).mp hemp
+  · obtain ⟨⟨o⟩, ho⟩ := (ne_empty_iff_nonempty).mp hemp
     refine Or.inr ⟨?_, fun hinf ↦ hUo.2.1 hinf⟩
     cases o with
     | none =>
@@ -893,14 +893,14 @@ private theorem nat_trace_mem_hyperfilter {S : Set CompactUltrafilterCantor}
       IsOpen U → U ∩ S = {x} → False := by
     intro x hxS U hUo hUS
     have hclopen : IsClopen ((Subtype.val : S → CompactUltrafilterCantor) ⁻¹' {x}) := by
-      refine ⟨isClosed_singleton.preimage continuous_subtype_val, ?_⟩
+      refine ⟨isClosed_singleton.preimage continuous_subtypeVal, ?_⟩
       have heq : (Subtype.val : S → CompactUltrafilterCantor) ⁻¹' {x} =
           (Subtype.val : S → CompactUltrafilterCantor) ⁻¹' U := by
         ext ⟨y, hy⟩
         simp only [mem_preimage, mem_singleton_iff]
         exact ⟨fun h ↦ h ▸ (hUS ▸ mem_singleton x).1, fun h ↦ mem_singleton_iff.mp (hUS ▸ ⟨h, hy⟩)⟩
       rw [heq]
-      exact hUo.preimage continuous_subtype_val
+      exact hUo.preimage continuous_subtypeVal
     rcases isClopen_iff.mp hclopen with hemp | huniv
     · have : (⟨x, hxS⟩ : S) ∈ (∅ : Set S) := by rw [← hemp]; rfl
       exact this

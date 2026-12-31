@@ -79,6 +79,33 @@ private theorem contMDiffOn_ringInverse_of_isUnit {d : ℕ}
   rw [hv] at hi
   exact hi.contMDiffAt.comp_contMDiffWithinAt x ((hA x).contMDiffWithinAt)
 
+private theorem contMDiffOn_matrix_mulVec
+    {H H' Z : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
+    [TopologicalSpace H'] [TopologicalSpace Z] [ChartedSpace H' Z]
+    {I : ModelWithCorners ℝ H H'} {d : ℕ} {s : Set Z}
+    (P : Z → Matrix (Fin d) (Fin d) ℂ) (w : Z → Fin d → ℂ)
+    (hP : ContMDiffOn I
+      𝓘(ℝ, Matrix (Fin d) (Fin d) ℂ) ∞ P s)
+    (hw : ContMDiffOn I
+      𝓘(ℝ, Fin d → ℂ) ∞ w s) :
+    ContMDiffOn I 𝓘(ℝ, Fin d → ℂ) ∞
+      (fun z ↦ P z *ᵥ w z) s := by
+  let entry (i j : Fin d) : Matrix (Fin d) (Fin d) ℂ →L[ℝ] ℂ :=
+    LinearMap.toContinuousLinearMap
+      { toFun := fun Q ↦ Q i j
+        map_add' := fun _ _ ↦ rfl
+        map_smul' := fun _ _ ↦ rfl }
+  apply contMDiffOn_pi_module_iff.mpr
+  intro a
+  change ContMDiffOn _ _ ∞ (fun z ↦ ∑ b, P z a b * w z b) s
+  apply contMDiffOn_finsetSum
+  intro b _
+  have hm : ContDiff ℝ ∞ (fun z : ℂ × ℂ ↦ z.1 * z.2) :=
+    contDiff_fst.mul contDiff_snd
+  exact hm.contMDiff.comp_contMDiffOn
+    (((entry a b).contMDiff.comp_contMDiffOn hP).prodMk_space
+      (contMDiffOn_pi_module_iff.mp hw b))
+
 open Classical in
 /-- The explicit smooth image atlas makes a specified smooth ambient action
 smooth on the original image fibers, also when their ranks vary. -/
@@ -100,11 +127,6 @@ theorem exists_smoothAtlas_of_ambient_action
                 (Pi.single k 1))⟩).2 else 0)
           {z : G × M | z.2 ∈ (B.chart i).baseSet ∧ z.1 • z.2 ∈ (B.chart j).baseSet} := by
   classical
-  let entry (i j : Fin p.size) : Matrix (Fin p.size) (Fin p.size) ℂ →L[ℝ] ℂ :=
-    LinearMap.toContinuousLinearMap
-      { toFun := fun Q ↦ Q i j
-        map_add' := fun _ _ ↦ rfl
-        map_smul' := fun _ _ ↦ rfl }
   let A (x : M) : Matrix (Fin p.size) (Fin p.size) ℂ :=
     (p.map (ContinuousMap.evalAlgHom ℂ ℂ x).toRingHom).matrix
   have hA := contMDiff_matrix_of_entries (A := A) hp
@@ -191,20 +213,20 @@ theorem exists_smoothAtlas_of_ambient_action
         rw [continuousOn_iff_continuous_domRestrict]
         let base : (π Unit (fun x ↦ p.fiber x) ⁻¹' U x₀) → U x₀ :=
           fun z ↦ ⟨z.val.proj, z.property⟩
-        have hbaseU : Continuous base := (hbase.comp continuous_subtype_val).subtype_mk _
+        have hbaseU : Continuous base := (hbase.comp continuous_subtypeVal).subtype_mk _
         have hLc : Continuous (fun x : U x₀ ↦ L x₀ x.val) :=
           (continuousOn_iff_continuous_domRestrict.mp (hL x₀).continuousOn)
-        apply (hbase.comp continuous_subtype_val).prodMk
+        apply (hbase.comp continuous_subtypeVal).prodMk
         apply Continuous.subtype_mk
         exact continuous_const.matrix_mulVec
-          ((hLc.comp hbaseU).matrix_mulVec (hvec.comp continuous_subtype_val))
+          ((hLc.comp hbaseU).matrix_mulVec (hvec.comp continuous_subtypeVal))
       continuousOn_invFun := by
         apply Continuous.continuousOn
         apply continuous_induced_rng.mpr
         exact continuous_fst.prodMk
           ((hA.continuous.comp continuous_fst).matrix_mulVec
             (((hT x₀).continuous.comp continuous_fst).matrix_mulVec
-              (continuous_subtype_val.comp continuous_snd))) }
+              (continuous_subtypeVal.comp continuous_snd))) }
   let c (x₀ : M) : p.fiber x₀ ≃L[ℂ]
       (Fin (Module.finrank ℂ (p.fiber x₀)) → ℂ) :=
     (Module.finBasis ℂ (p.fiber x₀)).equivFun.toContinuousLinearEquiv
@@ -230,28 +252,10 @@ theorem exists_smoothAtlas_of_ambient_action
       let R : (Fin p.size → ℂ) →L[ℝ] (Fin (Module.finrank ℂ (p.fiber j)) → ℂ) :=
         LinearMap.toContinuousLinearMap
           (((c j).toLinearMap.comp (A j).mulVecLin.rangeRestrict).restrictScalars ℝ)
-      have hmul {s : Set M} (P : M → Matrix (Fin p.size) (Fin p.size) ℂ)
-          (w : M → Fin p.size → ℂ)
-          (hP : ContMDiffOn 𝓘(ℝ, EuclideanSpace ℝ (Fin n))
-            𝓘(ℝ, Matrix (Fin p.size) (Fin p.size) ℂ) ∞ P s)
-          (hw : ContMDiffOn 𝓘(ℝ, EuclideanSpace ℝ (Fin n))
-            𝓘(ℝ, Fin p.size → ℂ) ∞ w s) :
-          ContMDiffOn 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) 𝓘(ℝ, Fin p.size → ℂ) ∞
-            (fun x ↦ P x *ᵥ w x) s := by
-        apply contMDiffOn_pi_module_iff.mpr
-        intro k
-        change ContMDiffOn _ _ ∞ (fun x ↦ ∑ l, P x k l * w x l) s
-        apply contMDiffOn_finsetSum
-        intro l _
-        have hm : ContDiff ℝ ∞ (fun z : ℂ × ℂ ↦ z.1 * z.2) :=
-          contDiff_fst.mul contDiff_snd
-        exact hm.contMDiff.comp_contMDiffOn
-          (((entry k l).contMDiff.comp_contMDiffOn hP).prodMk_space
-            (contMDiffOn_pi_module_iff.mp hw l))
-      have hv := hmul (s := U i ∩ U j) (T i) (fun _ ↦ v)
+      have hv := contMDiffOn_matrix_mulVec (s := U i ∩ U j) (T i) (fun _ ↦ v)
         (hT i).contMDiffOn contMDiffOn_const
-      have hAv := hmul A _ hA.contMDiffOn hv
-      have hLv := hmul (L j) _ ((hL j).mono Set.inter_subset_right) hAv
+      have hAv := contMDiffOn_matrix_mulVec A _ hA.contMDiffOn hv
+      have hLv := contMDiffOn_matrix_mulVec (L j) _ ((hL j).mono Set.inter_subset_right) hAv
       apply (R.contMDiff.comp_contMDiffOn hLv).congr
       intro x _
       rfl
@@ -265,28 +269,12 @@ theorem exists_smoothAtlas_of_ambient_action
       (((c j).toLinearMap.comp (A j).mulVecLin.rangeRestrict).restrictScalars ℝ)
   -- Moving action columns are finite products of smooth ambient matrices,
   -- the given ambient action, and the local inverse frame at the moved point.
-  have hmul (P : G × M → Matrix (Fin p.size) (Fin p.size) ℂ)
-      (w : G × M → Fin p.size → ℂ)
-      (hP : ContMDiffOn (IG.prod I) 𝓘(ℝ, Matrix (Fin p.size) (Fin p.size) ℂ) ∞ P s)
-      (hw : ContMDiffOn (IG.prod I) 𝓘(ℝ, Fin p.size → ℂ) ∞ w s) :
-      ContMDiffOn (IG.prod I) 𝓘(ℝ, Fin p.size → ℂ) ∞
-        (fun z ↦ P z *ᵥ w z) s := by
-    apply contMDiffOn_pi_module_iff.mpr
-    intro a
-    change ContMDiffOn _ _ ∞ (fun z ↦ ∑ b, P z a b * w z b) s
-    apply contMDiffOn_finsetSum
-    intro b _
-    have hm : ContDiff ℝ ∞ (fun z : ℂ × ℂ ↦ z.1 * z.2) :=
-      contDiff_fst.mul contDiff_snd
-    exact hm.contMDiff.comp_contMDiffOn
-      (((entry a b).contMDiff.comp_contMDiffOn hP).prodMk_space
-        (contMDiffOn_pi_module_iff.mp hw b))
-  have hv := hmul (fun z ↦ T i z.2) (fun _ ↦ v)
+  have hv := contMDiffOn_matrix_mulVec (I := IG.prod I) (s := s) (fun z ↦ T i z.2) (fun _ ↦ v)
     ((hT i).comp contMDiff_snd).contMDiffOn contMDiffOn_const
-  have hAv := hmul (fun z ↦ A z.2) _
+  have hAv := contMDiffOn_matrix_mulVec (I := IG.prod I) (s := s) (fun z ↦ A z.2) _
     (hA.comp contMDiff_snd).contMDiffOn hv
   have hact := hρ.comp_contMDiffOn (contMDiffOn_fst.prodMk hAv)
-  have hLact := hmul (fun z ↦ L j (z.1 • z.2)) _
+  have hLact := contMDiffOn_matrix_mulVec (I := IG.prod I) (s := s) (fun z ↦ L j (z.1 • z.2)) _
     ((hL j).comp (contMDiffOn_fst.smul contMDiffOn_snd) (fun _ hz ↦ hz.2)) hact
   apply (R.contMDiff.comp_contMDiffOn hLact).congr
   intro z hz

@@ -39,11 +39,11 @@ lemma embedding_cancel (hg : MeasurableEmbedding g) (hgf : MeasurableEmbedding (
 
 lemma embedding_inclusion (ht : MeasurableSet t) (hs : MeasurableSet s) (hts : t ⊆ s) :
     MeasurableEmbedding (inclusion hts) :=
-  embedding_cancel (.subtype_coe hs) (.subtype_coe ht)
+  embedding_cancel (.subtypeVal hs) (.subtypeVal ht)
 
 include h
 
-lemma subtype : MeasurableEmbedding (Subtype.val : s → X) := .subtype_coe h.measurableSet
+lemma subtype : MeasurableEmbedding (Subtype.val : s → X) := .subtypeVal h.measurableSet
 lemma injOn : InjOn f s := injOn_iff_injective.mpr h.embedding.injective
 lemma measurableSet_image : MeasurableSet (f '' s) := by
   rw [←range_domRestrict]; exact h.embedding.measurableSet_range
@@ -89,11 +89,11 @@ lemma restrict_image :
 omit h in
 lemma map_restrict_subtype (hs : MeasurableSet s) (hf : Measurable (s.domRestrict f)) :
     (μ.restrict s).map f = (μ.comap Subtype.val).map (s.domRestrict f) := by
-  rw [←map_comap_subtype_coe hs]
+  rw [←map_comap_subtypeVal hs]
   exact AEMeasurable.map_map_of_aemeasurable (by
-    rw [map_comap_subtype_coe hs]
+    rw [map_comap_subtypeVal hs]
     exact aemeasurable_restrict_of_measurable_subtype hs hf)
-    measurable_subtype_coe.aemeasurable
+    measurable_subtypeVal.aemeasurable
 
 /-- Pushforward form. Essential even if `f` not globally measurable. -/
 lemma map_restrict :
@@ -124,7 +124,7 @@ lemma lintegral_image (g : Y → ℝ≥0∞) :
     ∫⁻ y in f '' s, g y ∂ν = ∫⁻ x in s, ENNReal.ofReal (w x) * g (f x) ∂μ := by
   trans ∫⁻ x in s, g (f x) ∂(μ.withDensity fun x => ENNReal.ofReal (w x))
   · rw [h.restrict_image, h.embedding.lintegral_map,
-      ←map_comap_subtype_coe h.measurableSet, h.subtype.lintegral_map]
+      ←map_comap_subtypeVal h.measurableSet, h.subtype.lintegral_map]
     rfl
   · exact setLIntegral_withDensity_eq_setLIntegral_mul_non_measurable₀ _
       h.aemeasurable.ennreal_ofReal _ h.measurableSet (.of_forall fun _ => ENNReal.ofReal_lt_top)
@@ -135,7 +135,7 @@ lemma integral_image (g : Y → V) :
     ∫ y in f '' s, g y ∂ν = ∫ x in s, w x • g (f x) ∂μ := by
   trans ∫ x in s, g (f x) ∂(μ.withDensity fun x => ENNReal.ofReal (w x))
   · rw [h.restrict_image, h.embedding.integral_map,
-      ←map_comap_subtype_coe h.measurableSet, h.subtype.integral_map]
+      ←map_comap_subtypeVal h.measurableSet, h.subtype.integral_map]
     rfl
   · rw [setIntegral_withDensity_eq_setIntegral_toReal_smul₀ h.aemeasurable.ennreal_ofReal
       (.of_forall fun _ => ENNReal.ofReal_lt_top) _ h.measurableSet]
@@ -147,7 +147,7 @@ lemma integrableOn_image (g : Y → V) :
   unfold IntegrableOn
   trans Integrable (g ∘ f) ((μ.withDensity fun x => ENNReal.ofReal (w x)).restrict s)
   · rw [h.restrict_image, h.embedding.integrable_map_iff,
-      ←map_comap_subtype_coe h.measurableSet, h.subtype.integrable_map_iff]
+      ←map_comap_subtypeVal h.measurableSet, h.subtype.integrable_map_iff]
     rfl
   · rw [restrict_withDensity h.measurableSet,
       integrable_withDensity_iff_integrable_smul₀' h.aemeasurable.ennreal_ofReal
@@ -192,11 +192,11 @@ omit h
 lemma id_withDensity (μ : Measure X) (hs : MeasurableSet s)
     (hm : Measurable (s.domRestrict w)) (hw : ∀ x ∈ s, 0 ≤ w x) :
     ChangeOfVariables μ (μ.withDensity fun x => ENNReal.ofReal (w x)) id s w :=
-  ⟨hs, .subtype_coe hs, hm, hw, fun t _ mt => by rw [image_id, withDensity_apply _ mt]⟩
+  ⟨hs, .subtypeVal hs, hm, hw, fun t _ mt => by rw [image_id, withDensity_apply _ mt]⟩
 
 lemma of_preserving (hf : MeasurePreserving f μ ν) (he : MeasurableEmbedding f)
     (hs : MeasurableSet s) : ChangeOfVariables μ ν f s (fun _ => 1) :=
-  ⟨hs, he.comp (.subtype_coe hs), measurable_const, fun _ _ => zero_le_one, fun t _ _ => by
+  ⟨hs, he.comp (.subtypeVal hs), measurable_const, fun _ _ => zero_le_one, fun t _ _ => by
     rw [←hf.map_eq, he.map_apply, he.injective.preimage_image]
     simp⟩
 

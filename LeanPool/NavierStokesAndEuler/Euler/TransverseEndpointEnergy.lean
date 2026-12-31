@@ -296,7 +296,7 @@ theorem endpointDisplacement_terminal (L : U →L[ℝ] TimeLp T E) (Y : U) :
   rw [terminalPrimitive_terminal] at hv
   change initialPrimitive (E := E) T hT
     (endpointDerivative T hT m H K hK hH hsmall L Y - L Y) ⟨T, hT, le_rfl⟩ = 0 at hv
-  rw [map_sub, ContinuousMap.sub_apply] at hv
+  rw [map_sub, sub_apply] at hv
   exact sub_eq_zero.mp hv
 
 omit [CompleteSpace U] in
@@ -313,7 +313,7 @@ theorem endpointDisplacement_tangent (L : U →L[ℝ] TimeLp T E)
     exact v.property.2 t
   change ⟪m t, initialPrimitive (E := E) T hT
     (endpointDerivative T hT m H K hK hH hsmall L Y - L Y) t⟫_ℝ = 0 at hv
-  rw [map_sub, ContinuousMap.sub_apply, inner_sub_right, hL, sub_zero] at hv
+  rw [map_sub, sub_apply, inner_sub_right, hL, sub_zero] at hv
   exact hv
 
 omit [CompleteSpace U] in

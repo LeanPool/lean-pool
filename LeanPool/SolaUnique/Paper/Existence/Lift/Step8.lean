@@ -87,8 +87,8 @@ private theorem smooth_approx (Ω : TopologicalSpace.Opens (Fin n → ℝ))
       ∃ ψ : ↥(Problem.dirichlet.carrier Ω) →ᵇ ℝ, (∀ x, ψ x = η x) ∧
         ∀ x, |φ x - ψ x| ≤ δ := by
   let K := Subtype.val '' tsupport φ
-  have hK : IsCompact K := φ.hasCompactSupport.isCompact.image continuous_subtype_val
-  have hsub : K ⊆ (Ω : Set (Fin n → ℝ)) := by rintro _ ⟨x, -, rfl⟩; exact x.2
+  have hK : IsCompact K := φ.hasCompactSupport.isCompact.image continuous_subtypeVal
+  have hsub : K ⊆ (Ω : Set (Fin n → ℝ)) := by rintro _ ⟨x, -, rfl⟩; exact x.property
   let g : (Fin n → ℝ) → ℝ := fun x => if h : x ∈ Problem.dirichlet.carrier Ω then φ ⟨x,h⟩ else 0
   have hzero (x) (hx : x ∉ K) : g x = 0 := by
     unfold g
@@ -103,7 +103,7 @@ private theorem smooth_approx (Ω : TopologicalSpace.Opens (Fin n → ℝ))
         rw [continuousOn_iff_continuous_domRestrict]
         have he : (Ω : Set (Fin n → ℝ)).domRestrict g = fun x => φ x := by
           funext y
-          exact dite_eq_left y.2
+          exact dite_eq_left y.property
         rw [he]
         exact φ.continuous
       exact h.continuousAt (Ω.isOpen.mem_nhds hx)
@@ -113,11 +113,11 @@ private theorem smooth_approx (Ω : TopologicalSpace.Opens (Fin n → ℝ))
       exact continuousAt_const.congr h.symm
   obtain ⟨η, hη, hc, hs, hd⟩ := M1_exists_smooth_approx Ω.isOpen hK hsub hcont hzero hδ
   obtain ⟨C, hC⟩ := hη.continuous.bounded_above_of_compact_support hc
-  refine ⟨η, hη, hc, hs, ⟨⟨fun x => η x, hη.continuous.comp continuous_subtype_val⟩,
+  refine ⟨η, hη, hc, hs, ⟨⟨fun x => η x, hη.continuous.comp continuous_subtypeVal⟩,
     ⟨C + C, fun x y => (dist_le_norm_add_norm _ _).trans (add_le_add (hC _) (hC _))⟩⟩,
     fun _ => rfl, fun x => ?_⟩
   have h := hd x
-  rw [show g x = φ x from dite_eq_left x.2, dist_comm, Real.dist_eq] at h
+  rw [show g x = φ x from dite_eq_left x.property, dist_comm, Real.dist_eq] at h
   exact h
 
 open Classical in
@@ -217,7 +217,7 @@ theorem step8 (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     ring) hm
   refine ⟨hn, hn0, hpos.congr fun N => integral_subtype_comap hΩ (fun x => max (D N x) 0), ?_⟩
   intro φ f
-  have he (x : Y) : f x = φ x := dite_eq_left x.2
+  have he (x : Y) : f x = φ x := dite_eq_left x.property
   refine ⟨(hlim φ).1.congr fun N => ?_, fun N hN => ?_, (hlim φ).2.congr fun N => ?_⟩
   · rw [← integral_subtype_comap hΩ]
     exact integral_congr_ae (Eventually.of_forall fun x => by simp only [he, d])

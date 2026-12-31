@@ -134,31 +134,31 @@ lemma hess_smul (c : ℝ) {f : E → ℝ} (hf : ContDiff ℝ 2 f) :
 
 /-- The `L²` class of the Hessian of a `C²` compactly supported function. -/
 noncomputable def toL2Hess (f : ↥(C2c (E := E))) : L2EE (μ := μ) :=
-  (memLp_hess_of_mem_C2c (μ := μ) (E := E) f.2).toLp (hess (E := E) f.1)
+  (memLp_hess_of_mem_C2c (μ := μ) (E := E) f.property).toLp (hess (E := E) f.val)
 
 private lemma toL2Hess_add (f g : ↥(C2c (E := E))) :
     toL2Hess (μ := μ) (E := E) (f + g) =
       toL2Hess (μ := μ) (E := E) f + toL2Hess (μ := μ) (E := E) g := by
   apply Lp.ext
-  have hf : (toL2Hess (μ := μ) (E := E) f : E → (E →L[ℝ] E)) =ᵐ[μ] hess (E := E) f.1 :=
-    (memLp_hess_of_mem_C2c (μ := μ) (E := E) f.2).coeFn_toLp
-  have hg : (toL2Hess (μ := μ) (E := E) g : E → (E →L[ℝ] E)) =ᵐ[μ] hess (E := E) g.1 :=
-    (memLp_hess_of_mem_C2c (μ := μ) (E := E) g.2).coeFn_toLp
+  have hf : (toL2Hess (μ := μ) (E := E) f : E → (E →L[ℝ] E)) =ᵐ[μ] hess (E := E) f.val :=
+    (memLp_hess_of_mem_C2c (μ := μ) (E := E) f.property).coeFn_toLp
+  have hg : (toL2Hess (μ := μ) (E := E) g : E → (E →L[ℝ] E)) =ᵐ[μ] hess (E := E) g.val :=
+    (memLp_hess_of_mem_C2c (μ := μ) (E := E) g.property).coeFn_toLp
   have hfg :
       (toL2Hess (μ := μ) (E := E) (f + g) : E → (E →L[ℝ] E)) =ᵐ[μ]
-        hess (E := E) (f.1 + g.1) :=
-    (memLp_hess_of_mem_C2c (μ := μ) (E := E) (f + g).2).coeFn_toLp
+        hess (E := E) (f.val + g.val) :=
+    (memLp_hess_of_mem_C2c (μ := μ) (E := E) (f + g).property).coeFn_toLp
   refine hfg.trans ?_
   filter_upwards
     [Lp.coeFn_add (toL2Hess (μ := μ) (E := E) f) (toL2Hess (μ := μ) (E := E) g), hf, hg]
     with x hxadd hxf hxg
   have hhess :
-      hess (E := E) (f.1 + g.1) x =
-        hess (E := E) f.1 x + hess (E := E) g.1 x := by
-    have := hess_add (E := E) f.2.1 g.2.1
+      hess (E := E) (f.val + g.val) x =
+        hess (E := E) f.val x + hess (E := E) g.val x := by
+    have := hess_add (E := E) f.property.1 g.property.1
     simpa using congrArg (fun h => h x) this
   calc
-    hess (E := E) (f.1 + g.1) x = hess (E := E) f.1 x + hess (E := E) g.1 x := hhess
+    hess (E := E) (f.val + g.val) x = hess (E := E) f.val x + hess (E := E) g.val x := hhess
     _ =
         (toL2Hess (μ := μ) (E := E) f : E → (E →L[ℝ] E)) x +
           (toL2Hess (μ := μ) (E := E) g : E → (E →L[ℝ] E)) x := by
@@ -171,19 +171,19 @@ private lemma toL2Hess_add (f g : ↥(C2c (E := E))) :
 private lemma toL2Hess_smul (c : ℝ) (f : ↥(C2c (E := E))) :
     toL2Hess (μ := μ) (E := E) (c • f) = c • toL2Hess (μ := μ) (E := E) f := by
   apply Lp.ext
-  have hf : (toL2Hess (μ := μ) (E := E) f : E → (E →L[ℝ] E)) =ᵐ[μ] hess (E := E) f.1 :=
-    (memLp_hess_of_mem_C2c (μ := μ) (E := E) f.2).coeFn_toLp
+  have hf : (toL2Hess (μ := μ) (E := E) f : E → (E →L[ℝ] E)) =ᵐ[μ] hess (E := E) f.val :=
+    (memLp_hess_of_mem_C2c (μ := μ) (E := E) f.property).coeFn_toLp
   have hcf :
       (toL2Hess (μ := μ) (E := E) (c • f) : E → (E →L[ℝ] E)) =ᵐ[μ]
-        hess (E := E) (c • f.1) :=
-    (memLp_hess_of_mem_C2c (μ := μ) (E := E) (c • f).2).coeFn_toLp
+        hess (E := E) (c • f.val) :=
+    (memLp_hess_of_mem_C2c (μ := μ) (E := E) (c • f).property).coeFn_toLp
   refine hcf.trans ?_
   filter_upwards [Lp.coeFn_smul c (toL2Hess (μ := μ) (E := E) f), hf] with x hxsmul hxf
-  have hhess : hess (E := E) (c • f.1) x = c • hess (E := E) f.1 x := by
-    have := hess_smul (E := E) (c := c) (f := f.1) f.2.1
+  have hhess : hess (E := E) (c • f.val) x = c • hess (E := E) f.val x := by
+    have := hess_smul (E := E) (c := c) (f := f.val) f.property.1
     simpa using congrArg (fun h => h x) this
   calc
-    hess (E := E) (c • f.1) x = c • hess (E := E) f.1 x := hhess
+    hess (E := E) (c • f.val) x = c • hess (E := E) f.val x := hhess
     _ = c • (toL2Hess (μ := μ) (E := E) f : E → (E →L[ℝ] E)) x := by
       simp [hxf]
     _ =

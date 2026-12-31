@@ -57,7 +57,7 @@ theorem airySheet_actual_exists_quantitative :
         (∀ n, ρ.map (fun u => u (n + 1)) = preliminaryLaw(β) n) ∧
         ∀ (K : Set (ℝ × ℝ)) (hK : IsCompact K),
           let _ : CompactSpace K := isCompact_iff_compactSpace.mp hK
-          let e : C(K, ℝ × ℝ) := ⟨Subtype.val, continuous_subtype_val⟩
+          let e : C(K, ℝ × ℝ) := ⟨Subtype.val, continuous_subtypeVal⟩
           ∃ a : ℝ, 1 < a ∧
             (∀ᶠ n : ℕ in atTop,
               Integrable (fun u => a ^ (‖(u (n + 1) - u 0).comp e‖ ^ ((3 : ℝ) / 2))) ρ.toMeasure) ∧

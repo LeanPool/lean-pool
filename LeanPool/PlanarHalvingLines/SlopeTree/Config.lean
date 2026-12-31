@@ -31,42 +31,42 @@ abbrev Fl := {f : ℕ × Fin N // f ∈ F.flags}
 
 open scoped Classical in
 /-- The point f given by `f.1.2`. -/
-def ptF (f : Fl F) : Fin N := f.1.2
+def ptF (f : Fl F) : Fin N := f.val.2
 
 open scoped Classical in
 /-- The root ok given by `θ ≤ 0 ∧ 1 < θ + 2 ∧ ∀ j ≤ F.T, θ ≤ F.σ j ∧ F.σ j < θ + 2`. -/
 def RootOK (θ : ℝ) : Prop := θ ≤ 0 ∧ 1 < θ + 2 ∧ ∀ j ≤ F.T, θ ≤ F.σ j ∧ F.σ j < θ + 2
 
 open scoped Classical in
-theorem flag_itv_lt (f : Fl F) : f.1.1 < F.m := (F.mem_flags.1 f.2).1
+theorem flag_itv_lt (f : Fl F) : f.val.1 < F.m := (F.mem_flags.1 f.property).1
 
 open scoped Classical in
 theorem u_le_T {t : ℕ} (ht : t < F.m) : F.u t ≤ F.T := (F.uv t ht).le.trans (F.vT t ht)
 open scoped Classical in
 theorem flagSlope_root {θ : ℝ} (hθ : RootOK F θ) (f : Fl F) :
-    θ ≤ F.flagSlope f.1 ∧ F.flagSlope f.1 < θ + 2 := by
-  have h := F.flagSlope_mem f.2
+    θ ≤ F.flagSlope f.val ∧ F.flagSlope f.val < θ + 2 := by
+  have h := F.flagSlope_mem f.property
   have ht := flag_itv_lt F f
-  have h1 := hθ.2.2 (F.u f.1.1) (u_le_T F ht)
-  have h2 := hθ.2.2 (F.v f.1.1) (F.vT f.1.1 ht)
+  have h1 := hθ.2.2 (F.u f.val.1) (u_le_T F ht)
+  have h2 := hθ.2.2 (F.v f.val.1) (F.vT f.val.1 ht)
   exact ⟨h1.1.trans h.1.le, h.2.trans h2.2⟩
 
 open scoped Classical in
-theorem flagSlope_inj : Function.Injective (fun f : Fl F => F.flagSlope f.1) := by
+theorem flagSlope_inj : Function.Injective (fun f : Fl F => F.flagSlope f.val) := by
   intro f g hfg
   simp only at hfg
   unfold FlagSetup.flagSlope at hfg
-  have hf := F.mem_flags.1 f.2
-  have hg := F.mem_flags.1 g.2
+  have hf := F.mem_flags.1 f.property
+  have hg := F.mem_flags.1 g.property
   obtain ⟨hxf, hPf⟩ := F.exit_isEx hf.1 hf.2
   obtain ⟨hxg, hPg⟩ := F.exit_isEx hg.1 hg.2
-  have hje : F.exit f.1.1 f.1.2 = F.exit g.1.1 g.1.2 := by
+  have hje : F.exit f.val.1 f.val.2 = F.exit g.val.1 g.val.2 := by
     by_contra hne
     rcases lt_or_gt_of_ne hne with h | h
     · exact absurd hfg (F.exSlope_lt hxf hxg h).ne
     · exact absurd hfg (F.exSlope_lt hxg hxf h).ne'
-  have hP : f.1.2 = g.1.2 := by rw [hPf, hPg, hje]
-  have ht : f.1.1 = g.1.1 := by
+  have hP : f.val.2 = g.val.2 := by rw [hPf, hPg, hje]
+  have ht : f.val.1 = g.val.1 := by
     obtain ⟨a1, a2⟩ := F.exit_mem hf.1 hf.2
     obtain ⟨b1, b2⟩ := F.exit_mem hg.1 hg.2
     by_contra hne
@@ -81,13 +81,13 @@ theorem rep_inj : Function.Injective (fun t : Fin F.m => F.σ (F.u t)) := by
   simp only at h
   by_contra hne
   rcases lt_or_gt_of_ne hne with hl | hl
-  · have h1 := F.uv t t.2
-    have h2 := F.v_le_u (show (t : ℕ) < t' from hl) t'.2
-    have := F.σ_lt_σ (show F.u t < F.u t' by omega) (u_le_T F t'.2)
+  · have h1 := F.uv t t.isLt
+    have h2 := F.v_le_u (show (t : ℕ) < t' from hl) t'.isLt
+    have := F.σ_lt_σ (show F.u t < F.u t' by omega) (u_le_T F t'.isLt)
     linarith
-  · have h1 := F.uv t' t'.2
-    have h2 := F.v_le_u (show (t' : ℕ) < t from hl) t.2
-    have := F.σ_lt_σ (show F.u t' < F.u t by omega) (u_le_T F t.2)
+  · have h1 := F.uv t' t'.isLt
+    have h2 := F.v_le_u (show (t' : ℕ) < t from hl) t.isLt
+    have := F.σ_lt_σ (show F.u t' < F.u t by omega) (u_le_T F t.isLt)
     linarith
 
 open scoped Classical in
@@ -100,7 +100,7 @@ theorem exists_sep_depth_unif {ι : Type*} [Finite ι] (x : ι → ℝ) (hx : Fu
     by_contra hne
     have : (i, j) ∈ P := by rw [hP, Finset.mem_filter]; exact ⟨Finset.mem_univ _, hne⟩
     rw [hPe] at this; simp at this
-  have hPn : P.Nonempty := Finset.nonempty_iff_ne_empty.mpr hPe
+  have hPn : P.Nonempty := Finset.ne_empty_iff_nonempty.mp hPe
   set g := P.inf' hPn (fun p => |x p.1 - x p.2|) with hg
   have hgpos : 0 < g := by
     rw [hg, Finset.lt_inf'_iff]
@@ -130,7 +130,7 @@ theorem exists_sep_depth_unif {ι : Type*} [Finite ι] (x : ι → ℝ) (hx : Fu
 
 open scoped Classical in
 theorem exists_sepD : ∃ D : ℕ,
-    (∀ θ (f g : Fl F), cidx θ D (F.flagSlope f.1) = cidx θ D (F.flagSlope g.1) → f = g) ∧
+    (∀ θ (f g : Fl F), cidx θ D (F.flagSlope f.val) = cidx θ D (F.flagSlope g.val) → f = g) ∧
     (∀ θ (t t' : Fin F.m), cidx θ D (F.σ (F.u t)) = cidx θ D (F.σ (F.u t')) → t = t') := by
   obtain ⟨D1, h1⟩ := exists_sep_depth_unif _ (flagSlope_inj F)
   obtain ⟨D2, h2⟩ := exists_sep_depth_unif _ (rep_inj F)
@@ -142,27 +142,27 @@ open scoped Classical in
 noncomputable def sepD : ℕ := Classical.choose (exists_sepD F)
 
 open scoped Classical in
-theorem sepD_spec : (∀ θ (f g : Fl F), cidx θ (sepD F) (F.flagSlope f.1) =
-      cidx θ (sepD F) (F.flagSlope g.1) → f = g) ∧
+theorem sepD_spec : (∀ θ (f g : Fl F), cidx θ (sepD F) (F.flagSlope f.val) =
+      cidx θ (sepD F) (F.flagSlope g.val) → f = g) ∧
     (∀ θ (t t' : Fin F.m), cidx θ (sepD F) (F.σ (F.u t)) = cidx θ (sepD F) (F.σ (F.u t')) →
       t = t') :=
   Classical.choose_spec (exists_sepD F)
 
 open scoped Classical in
 theorem hitv_aux (t : Fin F.m) :
-    (Finset.univ.filter (fun f : Fl F => (⟨f.1.1, flag_itv_lt F f⟩ : Fin F.m) = t)).card =
+    (Finset.univ.filter (fun f : Fl F => (⟨f.val.1, flag_itv_lt F f⟩ : Fin F.m) = t)).card =
       F.c := by
-  rw [← F.card_L t.2]
-  apply Finset.card_bij (fun f _ => f.1.2)
+  rw [← F.card_L t.isLt]
+  apply Finset.card_bij (fun f _ => f.val.2)
   · intro f hf
     simp only [Finset.mem_filter, Finset.mem_univ, true_and, Fin.ext_iff] at hf
-    have := (F.mem_flags.1 f.2).2
+    have := (F.mem_flags.1 f.property).2
     rw [hf] at this; exact this
   · intro f hf g hg h
     simp only [Finset.mem_filter, Finset.mem_univ, true_and, Fin.ext_iff] at hf hg
     exact Subtype.ext (Prod.ext (hf.trans hg.symm) h)
   · intro P hP
-    refine ⟨⟨((t : ℕ), P), F.mem_flags.2 ⟨t.2, hP⟩⟩, ?_, rfl⟩
+    refine ⟨⟨((t : ℕ), P), F.mem_flags.2 ⟨t.isLt, hP⟩⟩, ?_, rfl⟩
     simp
 
 open scoped Classical in
@@ -174,16 +174,16 @@ noncomputable def cfg (hm : 0 < F.m) (θ : ℝ) (hθ : RootOK F θ) : FlagConfig
   hF := F.c_pos
   u := fun t => F.σ (F.u t)
   v := fun t => F.σ (F.v t)
-  disj := fun _t t' htt => F.σ_le_σ (F.v_le_u htt t'.2) (u_le_T F t'.2)
-  itv := fun f => ⟨f.1.1, flag_itv_lt F f⟩
+  disj := fun _t t' htt => F.σ_le_σ (F.v_le_u htt t'.isLt) (u_le_T F t'.isLt)
+  itv := fun f => ⟨f.val.1, flag_itv_lt F f⟩
   hitv := fun t => hitv_aux F t
-  S := fun f => F.flagSlope f.1
-  hS := fun f => ⟨(F.flagSlope_mem f.2).1.le, (F.flagSlope_mem f.2).2.le⟩
+  S := fun f => F.flagSlope f.val
+  hS := fun f => ⟨(F.flagSlope_mem f.property).1.le, (F.flagSlope_mem f.property).2.le⟩
   r := fun t => F.σ (F.u t)
-  hr := fun t => ⟨le_rfl, F.σ_le_σ (F.uv t t.2).le (F.vT t t.2)⟩
+  hr := fun t => ⟨le_rfl, F.σ_le_σ (F.uv t t.isLt).le (F.vT t t.isLt)⟩
   θ := θ
   rootS := fun f => flagSlope_root F hθ f
-  rootr := fun t => hθ.2.2 _ (u_le_T F t.2)
+  rootr := fun t => hθ.2.2 _ (u_le_T F t.isLt)
   D := sepD F
   sepS := fun f g h => (sepD_spec F).1 θ f g h
   sepr := fun t t' h => (sepD_spec F).2 θ t t' h
@@ -212,7 +212,7 @@ theorem fiber_card_le (f : Fl F) :
     (univ.filter fun g : Fl F => ptF F g = ptF F f).card ≤ F.m := by
   have : (univ.filter fun g : Fl F => ptF F g = ptF F f).card ≤
       (univ : Finset (Fin F.m)).card := by
-    apply Finset.card_le_card_of_injOn (fun g => (⟨g.1.1, flag_itv_lt F g⟩ : Fin F.m))
+    apply Finset.card_le_card_of_injOn (fun g => (⟨g.val.1, flag_itv_lt F g⟩ : Fin F.m))
     · intro g _; simp
     · intro g hg g' hg' h
       simp only [Finset.coe_filter, Finset.mem_univ, true_and, Set.mem_ofPred_eq] at hg hg'
@@ -242,7 +242,7 @@ theorem exists_good_shift (h18 : Eq32DiscHyp) (hσ : ∀ j ≤ F.T, 0 < F.σ j �
         2 + 36 * κ * (1 + Real.logb 2 (1 / κ)) * Real.logb 2 F.m := by
   set D := sepD F with hD
   set J := D + F.m + 3 with hJ
-  set Sf : Fl F → ℝ := fun g => F.flagSlope g.1 with hSf
+  set Sf : Fl F → ℝ := fun g => F.flagSlope g.val with hSf
   set B : Set ℝ := Set.range (fun q : Fl F × ℤ => Sf q.1 / 2 - q.2 / 2 ^ J) with hB
   have hBc : B.Countable := Set.countable_range _
   obtain ⟨w₀, hw₀B, _⟩ := (hBc.dense_compl ℝ).exists_between

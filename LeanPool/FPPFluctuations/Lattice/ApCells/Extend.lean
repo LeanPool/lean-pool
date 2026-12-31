@@ -81,7 +81,7 @@ theorem exists_measure_aperture_extend_le (F : Measure ℝ≥0) [IsProbabilityMe
         (passageTime ω (c.anchor μ (z'.1 - a, z'.2)) y : ℝ))
       (c.reduced μ b y x₁ (passageTime ω y x₁ : ℝ))}
   let E₂ : Set (Config 1) := {ω | ep <
-    |((passageTime ω x₀ x₁ : ℝ) - μ.1 (point x₁ - point x₀)) / c.Q|}
+    |((passageTime ω x₀ x₁ : ℝ) - μ.val (point x₁ - point x₀)) / c.Q|}
   have hE₀ : P E₀ ≤ ENNReal.ofReal (B * Real.exp (-v)) := hc z v b hv hb
   have hE₁ : P E₁ ≤ ENNReal.ofReal (B * Real.exp (-v)) := hc z' v b hv hb
   have hE₂ : P E₂ ≤ ENNReal.ofReal (Real.exp (-v)) := hj x₀ x₁ h01 hs v hv
@@ -108,7 +108,7 @@ theorem exists_measure_aperture_extend_le (F : Measure ℝ≥0) [IsProbabilityMe
       by_contra! h
       exact hn (Or.inl (Or.inr ⟨y, hy, h.trans_le (le_max_right _ _)⟩))
     have h₂ : c.shape μ b d - ep ≤ c.reduced μ b x₀ x₁ (passageTime ω x₀ x₁ : ℝ) := by
-      have hh : |((passageTime ω x₀ x₁ : ℝ) - μ.1 (point x₁ - point x₀)) / c.Q| ≤ ep :=
+      have hh : |((passageTime ω x₀ x₁ : ℝ) - μ.val (point x₁ - point x₀)) / c.Q| ≤ ep :=
         le_of_not_gt (fun h => hn (Or.inr h))
       rw [aperture_reduced_eq_shape_add]
       linarith only [(abs_le.mp hh).1]

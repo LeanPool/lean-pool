@@ -89,7 +89,7 @@ end TwinData
 abbrev ResStub (D : TwinData n d) := {x : Stub n d // x ∉ matchSupport (twinReq D)}
 
 /-- Vertex map of the residual system. -/
-def resVertex (D : TwinData n d) (x : ResStub D) : Fin n := stubVertex x.1
+def resVertex (D : TwinData n d) (x : ResStub D) : Fin n := stubVertex x.val
 
 theorem card_resStub {D : TwinData n d} (h : D.Valid) :
     Fintype.card (ResStub D) = n * d - 4 * d := by
@@ -182,46 +182,46 @@ theorem prob_contains_simple_eq {D : TwinData n d} (h : D.Valid) (hn : Even (n *
   field_simp
 
 /-- Index set for uniform statements over twin patterns. -/
-abbrev PatIdx (d : ℕ) := Σ m : {n // Even (n * d)}, {D : TwinData m.1 d // D.Valid}
+abbrev PatIdx (d : ℕ) := Σ m : {n // Even (n * d)}, {D : TwinData m.val d // D.Valid}
 
 /-- The filter `n → ∞` on pattern indices. -/
-def patFilter (d : ℕ) : Filter (PatIdx d) := comap (fun j => j.1.1) atTop
+def patFilter (d : ℕ) : Filter (PatIdx d) := comap (fun j => j.1.val) atTop
 
 /-- **Uniform residual Janson.** `q(D) → exp (-(d² - 1)/4)` uniformly over twin patterns. -/
 theorem tendsto_resSimpleProb (d : ℕ) (hd : 1 ≤ d) :
-    Tendsto (fun j : PatIdx d => resSimpleProb j.2.1) (patFilter d)
+    Tendsto (fun j : PatIdx d => resSimpleProb j.2.val) (patFilter d)
       (𝓝 (Real.exp (-(((d : ℝ) ^ 2 - 1) / 4)))) := by
   classical
-  have hn : Tendsto (fun j : PatIdx d => j.1.1) (patFilter d) atTop := tendsto_comap
-  have hlim : Tendsto (fun j : PatIdx d => Fintype.card (ResStub j.2.1)) (patFilter d) atTop := by
+  have hn : Tendsto (fun j : PatIdx d => j.1.val) (patFilter d) atTop := tendsto_comap
+  have hlim : Tendsto (fun j : PatIdx d => Fintype.card (ResStub j.2.val)) (patFilter d) atTop := by
     refine tendsto_atTop_mono' _ ?_ ((tendsto_sub_atTop_nat (4 * d)).comp hn)
     filter_upwards with j
-    rw [card_resStub j.2.2]
+    rw [card_resStub j.2.property]
     simp only [Function.comp]
-    have : j.1.1 ≤ j.1.1 * d := Nat.le_mul_of_pos_right _ hd
+    have : j.1.val ≤ j.1.val * d := Nat.le_mul_of_pos_right _ hd
     omega
-  have hNr : Tendsto (fun j : PatIdx d => (Fintype.card (ResStub j.2.1) : ℝ)) (patFilter d)
+  have hNr : Tendsto (fun j : PatIdx d => (Fintype.card (ResStub j.2.val) : ℝ)) (patFilter d)
       atTop := tendsto_natCast_atTop_atTop.comp hlim
-  have hL : Tendsto (fun j : PatIdx d => (numLoops (resVertex j.2.1) : ℝ) /
-      Fintype.card (ResStub j.2.1)) (patFilter d) (𝓝 (((d : ℝ) - 1) / 2)) := by
+  have hL : Tendsto (fun j : PatIdx d => (numLoops (resVertex j.2.val) : ℝ) /
+      Fintype.card (ResStub j.2.val)) (patFilter d) (𝓝 (((d : ℝ) - 1) / 2)) := by
     have hlow : Tendsto (fun j : PatIdx d => ((d : ℝ) - 1) / 2 -
-        (d : ℝ) ^ 3 / (2 * Fintype.card (ResStub j.2.1))) (patFilter d)
+        (d : ℝ) ^ 3 / (2 * Fintype.card (ResStub j.2.val))) (patFilter d)
         (𝓝 (((d : ℝ) - 1) / 2)) := by
-      have : Tendsto (fun j : PatIdx d => (d : ℝ) ^ 3 / (2 * Fintype.card (ResStub j.2.1)))
+      have : Tendsto (fun j : PatIdx d => (d : ℝ) ^ 3 / (2 * Fintype.card (ResStub j.2.val)))
           (patFilter d) (𝓝 0) :=
         tendsto_const_nhds.div_atTop (hNr.const_mul_atTop (by norm_num))
       simpa using tendsto_const_nhds.sub this
     refine tendsto_of_tendsto_of_tendsto_of_le_of_le' hlow tendsto_const_nhds ?_ ?_
     · filter_upwards [hn.eventually (eventually_ge_atTop (d + 6))] with j hj
-      have hb := (resLoops_bounds j.2.2).1
-      rw [card_resStub j.2.2]
-      set m := j.1.1
+      have hb := (resLoops_bounds j.2.property).1
+      rw [card_resStub j.2.property]
+      set m := j.1.val
       have hm4 : 4 * d ≤ m * d := Nat.mul_le_mul_right _ (by omega)
       have hcast : ((m * d - 4 * d : ℕ) : ℝ) = (m : ℝ) * d - 4 * d := by
         rw [Nat.cast_sub hm4]; push_cast; ring
       have hcast2 : ((m - (d + 2) : ℕ) : ℝ) = (m : ℝ) - d - 2 := by
         rw [Nat.cast_sub (by omega)]; push_cast; ring
-      have hb' : ((m : ℝ) - d - 2) * d ^ 2 ≤ 2 * numLoops (resVertex j.2.1) +
+      have hb' : ((m : ℝ) - d - 2) * d ^ 2 ≤ 2 * numLoops (resVertex j.2.val) +
           ((m : ℝ) * d - 4 * d) := by
         rw [← hcast, ← hcast2]; exact_mod_cast hb
       rw [hcast]
@@ -238,23 +238,23 @@ theorem tendsto_resSimpleProb (d : ℕ) (hd : 1 ≤ d) :
       rw [e, div_le_div_iff₀ (by linarith) hpos]
       nlinarith
     · filter_upwards [hn.eventually (eventually_ge_atTop (d + 6))] with j hj
-      have hb := (resLoops_bounds j.2.2).2
-      rw [card_resStub j.2.2]
-      set m := j.1.1
+      have hb := (resLoops_bounds j.2.property).2
+      rw [card_resStub j.2.property]
+      set m := j.1.val
       have hpos : 0 < m * d - 4 * d := by
         have : 4 * d < m * d := Nat.mul_lt_mul_of_pos_right (by omega) (by omega)
         omega
-      have hb' : (2 * numLoops (resVertex j.2.1) : ℝ) + ((m * d - 4 * d : ℕ) : ℝ) ≤
+      have hb' : (2 * numLoops (resVertex j.2.val) : ℝ) + ((m * d - 4 * d : ℕ) : ℝ) ≤
           d * ((m * d - 4 * d : ℕ) : ℝ) := by exact_mod_cast hb
       have hp : (0 : ℝ) < ((m * d - 4 * d : ℕ) : ℝ) := by exact_mod_cast hpos
       rw [div_le_div_iff₀ hp (by norm_num)]
       nlinarith
   have key := tendsto_prob_badCount_eq_zero (ι := PatIdx d) (l := patFilter d)
-    (α := fun j => ResStub j.2.1) (V := fun j => Fin j.1.1) (fun j => resVertex j.2.1) d
-    (fun j w => card_fiber_resVertex_le j.2.1 w)
+    (α := fun j => ResStub j.2.val) (V := fun j => Fin j.1.val) (fun j => resVertex j.2.val) d
+    (fun j w => card_fiber_resVertex_le j.2.val w)
     (fun j => by
-      rw [card_resStub j.2.2]
-      obtain ⟨k, hk⟩ := j.1.2
+      rw [card_resStub j.2.property]
+      obtain ⟨k, hk⟩ := j.1.property
       exact ⟨k - 2 * d, by omega⟩) hlim _ hL
   have hexp : -((((d : ℝ) - 1) / 2) + (((d : ℝ) - 1) / 2) ^ 2) = -(((d : ℝ) ^ 2 - 1) / 4) := by
     ring

@@ -177,14 +177,14 @@ lemma Frame.P_end {i j : ℤ} (h : (K.nm : ℤ) ∣ j - i) (z : ℍ) :
 /-- the disk and the half-plane -/
 noncomputable def diskHomeo (a : ℍ) : ball (0 : ℂ) 1 ≃ₜ ℍ
     where
-  toFun u := ⟨cay a u, cay_im a (mem_ball_zero_iff.1 u.2)⟩
+  toFun u := ⟨cay a u, cay_im a (mem_ball_zero_iff.1 u.property)⟩
   invFun z := ⟨ycay a z, by simpa using norm_ycay_lt a z⟩
   left_inv
     u :=
     Subtype.ext
       (by
-        obtain ⟨z, hz⟩ := ycay_surj a (mem_ball_zero_iff.1 u.2)
-        have : (⟨cay a u, cay_im a (mem_ball_zero_iff.1 u.2)⟩ : ℍ) = z :=
+        obtain ⟨z, hz⟩ := ycay_surj a (mem_ball_zero_iff.1 u.property)
+        have : (⟨cay a u, cay_im a (mem_ball_zero_iff.1 u.property)⟩ : ℍ) = z :=
           UpperHalfPlane.ext (by change cay a u = z; rw [← hz, cay_ycay])
         simp only [this]; exact hz)
   right_inv z := UpperHalfPlane.ext (cay_ycay a z)
@@ -213,7 +213,7 @@ lemma Models.diskCov (i : ℤ) : DiskCov K.Y (M.P i) (K.v i) where
     funext u
     change M.P i u = M.q i (diskHomeo (M.a i) u)
     rw [P]; congr 1
-    exact UpperHalfPlane.ofComplex_apply_of_im_pos (cay_im _ (mem_ball_zero_iff.1 u.2))
+    exact UpperHalfPlane.ofComplex_apply_of_im_pos (cay_im _ (mem_ball_zero_iff.1 u.property))
   maps := fun z _ => (M.cov_q i).maps _
 
 /-- the lifted arms in the based disk -/

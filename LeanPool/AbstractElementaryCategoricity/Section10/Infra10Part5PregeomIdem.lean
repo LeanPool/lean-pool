@@ -111,7 +111,7 @@ theorem infra_10_5_pregeom_idem (K : AbstractElementaryClass.{u})
     refine ⟨Fy, hsub, hfin, ?_⟩
     simpa [pointClosure] using And.intro hypair.1 ⟨Fy, subset_rfl, hfin, hinf⟩
   have hch : ∀ y : s, ∃ Fy : Set M.carrier, Fy ⊆ F ∧ Fy.Finite ∧
-      (y : M.carrier) ∈ pointClosure D M incl Fy := fun y => hwit y y.2
+      (y : M.carrier) ∈ pointClosure D M incl Fy := fun y => hwit y y.property
   choose Fy hsub hfin hmem using hch
   let U : Set M.carrier := ⋃ y : s, Fy y
   have hUF : U ⊆ F := by
@@ -150,7 +150,7 @@ theorem infra_10_5_pregeom_idem (K : AbstractElementaryClass.{u})
           (by simpa [hS0] using point_extends_empty D hD M incl hM (hUP hz)))
       · intro hz
         simp at hz
-    obtain ⟨y, hy⟩ := Set.nonempty_iff_ne_empty.mpr hH0
+    obtain ⟨y, hy⟩ := Set.ne_empty_iff_nonempty.mp hH0
     have hy0 : y ∈ pointClosure D M incl (∅ : Set M.carrier) := by
       simpa [hU0] using hHu y hy
     have hyP : InPointSet D M incl y := hHP hy

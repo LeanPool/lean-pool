@@ -31,8 +31,8 @@ open CurvatureVariance CurvatureVariance.Infra.FPP Set
 
 /-- The uniform quarter-power lower bound suffices for the strip comparison's circle regularity. -/
 theorem regDouble_circle_of_quarter_power (μ : PtNorm 1)
-    (hswap : ∀ a b : ℝ, μ.1 (pt2 a b) = μ.1 (pt2 b a))
-    (hrefl : ∀ a b : ℝ, μ.1 (pt2 a b) = μ.1 (pt2 a (-b)))
+    (hswap : ∀ a b : ℝ, μ.val (pt2 a b) = μ.val (pt2 b a))
+    (hrefl : ∀ a b : ℝ, μ.val (pt2 a b) = μ.val (pt2 a (-b)))
     {c : ℝ} (hc : 0 < c)
     (hlower : ∀ n : ℕ, 1 ≤ n → ∀ t : ℝ, |t| ≤ 2 →
       c * (n : ℝ) ^ (1 / 4 : ℝ) ≤ scaleR μ n t) :
@@ -65,7 +65,7 @@ theorem regDouble_chart_differentiable (μ : PtNorm 1) {α : ℝ}
 
 theorem regDouble_deriv_strictMono (μ : PtNorm 1)
     (hd : Differentiable ℝ (slopeCost μ))
-    (hS : StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1}) :
+    (hS : StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1}) :
     StrictMono (deriv (slopeCost μ)) := by
   have hm : Monotone (deriv (slopeCost μ)) := fun _ _ hxy =>
     (slopeCost_convexOn μ).monotoneOn_deriv (fun x _ => hd x) (mem_univ _) (mem_univ _) hxy

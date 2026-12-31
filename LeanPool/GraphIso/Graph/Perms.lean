@@ -65,8 +65,8 @@ theorem act_denote_ofFun {D : ℕ} {f f' : ℕ → ℕ} (h : InvPair D f f') {i 
 /-- Two permutations agreeing as maps on `{0, …, D − 1}` are equal. -/
 theorem perm_eq_of_act {D : ℕ} {g h : Perm (Fin D)} (e : ∀ i < D, act g i = act h i) : g = h := by
   ext x
-  have := e x x.2
-  rwa [act_of_lt _ x.2, act_of_lt _ x.2] at this
+  have := e x x.isLt
+  rwa [act_of_lt _ x.isLt, act_of_lt _ x.isLt] at this
 
 theorem denote_ofFun_eq {D : ℕ} {f f' : ℕ → ℕ} (h : InvPair D f f') {g : Perm (Fin D)}
     (e : ∀ i < D, act g i = f i) : PermData.denote D (PermData.ofFun D f f') = g :=

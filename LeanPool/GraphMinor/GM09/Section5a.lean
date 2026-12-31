@@ -75,50 +75,50 @@ theorem mem_intervals_of_isClockwiseSeq_ofFn {m : ℕ} {a b : Fin m → α}
       Ω.interval (a i) (b i) ⊆ Ω.interval (a j) (b j) ∧
       a j ∈ Ω.interval (b i) (a i) ∧
       b j ∈ Ω.interval (b i) (a i) := by
-  have hi_lt : i.1 < m := i.2
-  have hj_lt : j.1 < m := j.2
-  have hij_val : i.1 < j.1 := hij
+  have hi_lt : i.val < m := i.isLt
+  have hj_lt : j.val < m := j.isLt
+  have hij_val : i.val < j.val := hij
   let L := (List.ofFn a).reverse ++ List.ofFn b
   have hlen_rev : (List.ofFn a).reverse.length = m := by simp
   have hlen_b : (List.ofFn b).length = m := by simp
   have hlen : L.length = m + m := by
     simp [L, List.length_append]
-  have idx_aj_lt : m - 1 - j.1 < L.length := by omega
-  have idx_ai_lt : m - 1 - i.1 < L.length := by omega
-  have idx_bi_lt : m + i.1 < L.length := by omega
-  have idx_bj_lt : m + j.1 < L.length := by omega
-  have hL_aj : L[m - 1 - j.1]'idx_aj_lt = a j := by
+  have idx_aj_lt : m - 1 - j.val < L.length := by omega
+  have idx_ai_lt : m - 1 - i.val < L.length := by omega
+  have idx_bi_lt : m + i.val < L.length := by omega
+  have idx_bj_lt : m + j.val < L.length := by omega
+  have hL_aj : L[m - 1 - j.val]'idx_aj_lt = a j := by
     rw [List.getElem_append_left (by omega)]
     rw [List.getElem_reverse]
     simp only [List.length_ofFn, List.getElem_ofFn]
     congr 1; ext; dsimp; omega
-  have hL_ai : L[m - 1 - i.1]'idx_ai_lt = a i := by
+  have hL_ai : L[m - 1 - i.val]'idx_ai_lt = a i := by
     rw [List.getElem_append_left (by omega)]
     rw [List.getElem_reverse]
     simp only [List.length_ofFn, List.getElem_ofFn]
     congr 1; ext; dsimp; omega
-  have hL_bi : L[m + i.1]'idx_bi_lt = b i := by
+  have hL_bi : L[m + i.val]'idx_bi_lt = b i := by
     rw [List.getElem_append_right (by omega)]
     simp only [hlen_rev, List.getElem_ofFn]
     congr 1; ext; dsimp; omega
-  have hL_bj : L[m + j.1]'idx_bj_lt = b j := by
+  have hL_bj : L[m + j.val]'idx_bj_lt = b j := by
     rw [List.getElem_append_right (by omega)]
     simp only [hlen_rev, List.getElem_ofFn]
     congr 1; ext; dsimp; omega
   have hai_ajbi : a i ∈ Ω.interval (a j) (b i) := by
-    have h := Ω.mem_interval_of_lt hcw (i₁ := m - 1 - j.1) (i₂ := m - 1 - i.1) (i₃ := m + i.1)
+    have h := Ω.mem_interval_of_lt hcw (i₁ := m - 1 - j.val) (i₂ := m - 1 - i.val) (i₃ := m + i.val)
       (by omega) (by omega) idx_bi_lt
     rwa [hL_aj, hL_ai, hL_bi] at h
   have hbi_ajbj : b i ∈ Ω.interval (a j) (b j) := by
-    have h := Ω.mem_interval_of_lt hcw (i₁ := m - 1 - j.1) (i₂ := m + i.1) (i₃ := m + j.1)
+    have h := Ω.mem_interval_of_lt hcw (i₁ := m - 1 - j.val) (i₂ := m + i.val) (i₃ := m + j.val)
       (by omega) (by omega) idx_bj_lt
     rwa [hL_aj, hL_bi, hL_bj] at h
   have hai_ajbj : a i ∈ Ω.interval (a j) (b j) := by
-    have h := Ω.mem_interval_of_lt hcw (i₁ := m - 1 - j.1) (i₂ := m - 1 - i.1) (i₃ := m + j.1)
+    have h := Ω.mem_interval_of_lt hcw (i₁ := m - 1 - j.val) (i₂ := m - 1 - i.val) (i₃ := m + j.val)
       (by omega) (by omega) idx_bj_lt
     rwa [hL_aj, hL_ai, hL_bj] at h
   have hbi_aibj : b i ∈ Ω.interval (a i) (b j) := by
-    have h := Ω.mem_interval_of_lt hcw (i₁ := m - 1 - i.1) (i₂ := m + i.1) (i₃ := m + j.1)
+    have h := Ω.mem_interval_of_lt hcw (i₁ := m - 1 - i.val) (i₂ := m + i.val) (i₃ := m + j.val)
       (by omega) (by omega) idx_bj_lt
     rwa [hL_ai, hL_bi, hL_bj] at h
   have hsub : Ω.interval (a i) (b i) ⊆ Ω.interval (a j) (b j) :=
@@ -485,8 +485,8 @@ theorem theorem_5_2_proof [Finite V(S.G)] [Finite E(S.G)] {p : ℕ} (hp2 : 2 ≤
     let i₀ : Fin (p + 4) := ⟨0, by omega⟩
     let i_last : Fin (p + 4) := ⟨p + 3, by omega⟩
     have hj_le_last : j ≤ i_last := by
-      change j.1 ≤ p + 3
-      have := j.2
+      change j.val ≤ p + 3
+      have := j.isLt
       omega
     have hsub_0j : S.Ω.interval (a i₀) (b i₀) ⊆ S.Ω.interval (a j) (b j) := by
       rcases eq_or_lt_of_le (Fin.zero_le j) with rfl | hlt

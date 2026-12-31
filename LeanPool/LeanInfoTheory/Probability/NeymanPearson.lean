@@ -88,7 +88,7 @@ theorem power_le_power_likelihoodThresholdTest (P0 P1 : PMF X)
   simp only [Finset.sum_sub_distrib, ← Finset.mul_sum] at hsum
   change power g P1 - power f P1 ≤ (c : ℝ) * (size g P0 - size f P0) at hsum
   have hsize : (c : ℝ) * (size g P0 - size f P0) ≤ 0 :=
-    mul_nonpos_of_nonneg_of_nonpos c.property (sub_nonpos.mpr hg)
+    mul_nonpos_of_nonneg_of_nonpos c.val_nonneg (sub_nonpos.mpr hg)
   linarith
 
 /- Private finite calibration machinery. The masses below sum null weights,

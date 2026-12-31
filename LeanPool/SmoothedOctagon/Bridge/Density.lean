@@ -183,7 +183,7 @@ theorem bridge_greatestPackingDensity_linear_image {K : Set (Fin 2 → ℝ)} (hK
       bridge_greatestPackingDensity_congr (bridge_isCongruentCopy_reflection K)]
     rw [LinearEquiv.trans_apply, LinearEquiv.trans_apply]
     have h := bridge_det2_map (A : (Fin 2 → ℝ) →ₗ[ℝ] (Fin 2 → ℝ)) (F x) (F y)
-    simp only [LinearEquiv.coe_coe] at h
+    simp only [LinearEquiv.coe_toLinearMap] at h
     rw [h, bridge_det2_reflection]
     ring
   · exact bridge_gpd_image_pos hK A hpos fun x y ↦ bridge_det2_map _ x y

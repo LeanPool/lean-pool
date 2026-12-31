@@ -114,17 +114,34 @@ theorem pvSlabTensor_eLpNorm_le {σ : ℝ} {U V : ParabolicPoint → Vec3} {p r 
         (norm_nonneg _))
   simpa using h
 
-/-- Each entry of the cut-off quadratic tensor lies in `L^r` for velocities in
-`L^p` of the slab, `2/p = 1/r`. -/
+/-- Each entry of the cut-off quadratic tensor is a.e. strongly measurable with finite
+`L^r` seminorm when both velocities are so in `L^p` of the slab, `2/p = 1/r`. -/
 theorem pvSlabTensor_memLp {σ : ℝ} {U V : ParabolicPoint → Vec3} {p r : ℝ≥0∞}
+    [ENNReal.HolderTriple p p r]
+    (hU : AEStronglyMeasurable U (volume.restrict (spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 σ))) ∧
+      eLpNorm U p (volume.restrict (spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 σ))) < ⊤)
+    (hV : AEStronglyMeasurable V (volume.restrict (spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 σ))) ∧
+      eLpNorm V p (volume.restrict (spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 σ))) < ⊤)
+    (i j : Fin 3) :
+    AEStronglyMeasurable (pvSlabTensor σ U V i j) volume ∧
+      eLpNorm (pvSlabTensor σ U V i j) r volume < ⊤ := by
+  refine ⟨?_, (pvSlabTensor_eLpNorm_le hU.1 hV.1 i j).trans_lt
+    (ENNReal.mul_lt_top hU.2 hV.2)⟩
+  unfold pvSlabTensor
+  apply (aestronglyMeasurable_indicator_iff (pvSlab_measurableSet σ)).2
+  exact ((continuous_apply i).comp_aestronglyMeasurable hU.1).mul
+    ((continuous_apply j).comp_aestronglyMeasurable hV.1)
+
+/-- Mathlib's `MemLp` of the two velocity fields gives `MemLp` of the cut-off tensor. -/
+theorem pvSlabTensor_memLp_of_memLp {σ : ℝ} {U V : ParabolicPoint → Vec3} {p r : ℝ≥0∞}
     [ENNReal.HolderTriple p p r]
     (hU : MemLp U p (volume.restrict (spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 σ))))
     (hV : MemLp V p (volume.restrict (spaceTimeSet (Set.univ : Set Vec3) (Ioo 0 σ))))
     (i j : Fin 3) :
     MemLp (pvSlabTensor σ U V i j) r volume := by
-  rw [memLp_iff]
-  exact (pvSlabTensor_eLpNorm_le hU.aestronglyMeasurable hV.aestronglyMeasurable i j).trans_lt
-    (ENNReal.mul_lt_top hU.eLpNorm_lt_top hV.eLpNorm_lt_top)
+  unfold pvSlabTensor
+  rw [memLp_indicator_iff_restrict (pvSlab_measurableSet σ).nullMeasurableSet]
+  exact (hU.eval i).fun_mul (hV.eval j)
 
 /-- The difference of two quadratic tensors splits into two bilinear terms. -/
 theorem pvSlabTensor_sub (σ : ℝ) (U V : ParabolicPoint → Vec3) (i j : Fin 3) :

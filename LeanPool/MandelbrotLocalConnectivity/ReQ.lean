@@ -44,31 +44,31 @@ variable (hc : c ∈ M) (hc' : c' ∈ M) (S : Side c n l Q r Λ R C δ₀)
 include hQ hr hΛ in
 lemma nst_mid (j : ℕ) :
     Nst (A := Fin (n (l * j))) (M := Fin (n (l * (j + 1))))
-      (fun m => ⟨m.1 % n (l * j), Nat.mod_lt _ (hQ.pos _)⟩) r Λ (fun a => S.χ j a) fun m =>
+      (fun m => ⟨m.val % n (l * j), Nat.mod_lt _ (hQ.pos _)⟩) r Λ (fun a => S.χ j a) fun m =>
       S.χ (j + 1) m :=
-  ⟨hr, hΛ, fun a b e z hz => S.sib j a a.2 b b.2 (fun h => e (Fin.ext h)) z hz,
-    fun a b e z hz => S.sib (j + 1) a a.2 b b.2 (fun h => e (Fin.ext h)) z hz, fun m z hz =>
-    S.nest j m m.2 z hz⟩
+  ⟨hr, hΛ, fun a b e z hz => S.sib j a a.isLt b b.isLt (fun h => e (Fin.ext h)) z hz,
+    fun a b e z hz => S.sib (j + 1) a a.isLt b b.isLt (fun h => e (Fin.ext h)) z hz, fun m z hz =>
+    S.nest j m m.isLt z hz⟩
 
 include hQ hr hΛ in
 lemma nst_last (j : ℕ) :
     Nst (A := Fin (n (l * j))) (M := { κ : ℕ // κ ∈ Icc 1 (n (l * j + 1)) })
-      (fun m => ⟨m.1 % n (l * j), Nat.mod_lt _ (hQ.pos _)⟩) r Λ (fun a => S.χ j a) fun m =>
-      rd (pt c m) (S.ρ j m) (S.ρ_pos j m m.2).ne' :=
+      (fun m => ⟨m.val % n (l * j), Nat.mod_lt _ (hQ.pos _)⟩) r Λ (fun a => S.χ j a) fun m =>
+      rd (pt c m) (S.ρ j m) (S.ρ_pos j m m.property).ne' :=
   by
   have r0 : 0 < r := by linarith
   refine
-    ⟨hr, hΛ, fun a b e z hz => S.sib j a a.2 b b.2 (fun h => e (Fin.ext h)) z hz,
+    ⟨hr, hΛ, fun a b e z hz => S.sib j a a.isLt b b.isLt (fun h => e (Fin.ext h)) z hz,
       fun a b e z hz => ?_, fun m z hz => ?_⟩
-  · rw [rd_norm _ (S.ρ_pos j a a.2), div_lt_iff₀ (S.ρ_pos j a a.2)] at hz
-    rw [rd_norm _ (S.ρ_pos j b b.2), le_div_iff₀ (S.ρ_pos j b b.2)]
-    exact S.ρ_sib j a a.2 b b.2 (fun h => e (Subtype.ext h)) z hz
-  · rw [rd_norm _ (S.ρ_pos j m m.2), div_lt_iff₀ (S.ρ_pos j m m.2)] at hz
-    exact S.ρ_nest j m m.2 z hz
+  · rw [rd_norm _ (S.ρ_pos j a a.property), div_lt_iff₀ (S.ρ_pos j a a.property)] at hz
+    rw [rd_norm _ (S.ρ_pos j b b.property), le_div_iff₀ (S.ρ_pos j b b.property)]
+    exact S.ρ_sib j a a.property b b.property (fun h => e (Subtype.ext h)) z hz
+  · rw [rd_norm _ (S.ρ_pos j m m.property), div_lt_iff₀ (S.ρ_pos j m m.property)] at hz
+    exact S.ρ_nest j m m.property z hz
 
 lemma op_mid (hp : ∀ j, 0 < n (l * j)) (j : ℕ) (a : Fin (n (l * j))) :
     Op (A := Fin (n (l * j))) (M := Fin (n (l * (j + 1))))
-        (fun m => ⟨m.1 % n (l * j), Nat.mod_lt _ (hp _)⟩) r Λ (fun a => S.χ j a)
+        (fun m => ⟨m.val % n (l * j), Nat.mod_lt _ (hp _)⟩) r Λ (fun a => S.χ j a)
         (fun m => S.χ (j + 1) m) a =
       Om S j a :=
   by
@@ -76,26 +76,27 @@ lemma op_mid (hp : ∀ j, 0 < n (l * j)) (j : ℕ) (a : Fin (n (l * j))) :
   exact
     and_congr_right fun _ =>
       ⟨fun h i' h1 h2 => h ⟨i', h1⟩ (Fin.ext h2), fun h m hm =>
-        h m m.2 (congrArg Fin.val hm)⟩
+        h m m.isLt (congrArg Fin.val hm)⟩
 
 lemma op_last (hp : ∀ j, 0 < n (l * j)) (r0 : 0 < r) (j : ℕ) (a : Fin (n (l * j))) :
     Op (A := Fin (n (l * j))) (M := { κ : ℕ // κ ∈ Icc 1 (n (l * j + 1)) })
-        (fun m => ⟨m.1 % n (l * j), Nat.mod_lt _ (hp _)⟩) r Λ (fun a => S.χ j a)
-        (fun m => rd (pt c m) (S.ρ j m) (S.ρ_pos j m m.2).ne') a =
+        (fun m => ⟨m.val % n (l * j), Nat.mod_lt _ (hp _)⟩) r Λ (fun a => S.χ j a)
+        (fun m => rd (pt c m) (S.ρ j m) (S.ρ_pos j m m.property).ne') a =
       Ol S j a :=
   by
   ext z
   have e :
     ∀ m : { κ : ℕ // κ ∈ Icc 1 (n (l * j + 1)) },
-      1 / r < ‖rd (pt c m) (S.ρ j m) (S.ρ_pos j m m.2).ne' z‖ ↔
+      1 / r < ‖rd (pt c m) (S.ρ j m) (S.ρ_pos j m m.property).ne' z‖ ↔
         S.ρ j m / r < ‖z - pt c m‖ :=
     fun m => by
-    rw [rd_norm _ (S.ρ_pos j m m.2), div_lt_div_iff₀ r0 (S.ρ_pos j m m.2), div_lt_iff₀ r0,
+    rw [rd_norm _ (S.ρ_pos j m m.property), div_lt_div_iff₀ r0 (S.ρ_pos j m m.property),
+        div_lt_iff₀ r0,
       one_mul]
   exact
     and_congr_right fun _ =>
       ⟨fun h κ h1 h2 => (e ⟨κ, h1⟩).1 (h ⟨κ, h1⟩ (Fin.ext h2)), fun h m hm =>
-        (e m).2 (h m m.2 (congrArg Fin.val hm))⟩
+        (e m).2 (h m m.property (congrArg Fin.val hm))⟩
 
 /-- on the rings `w ↦ w` is conformal -/
 lemma ring_mqc {χ χ' : ℂ ≃ₜ ℂ} {q r : ℝ}
@@ -144,18 +145,18 @@ theorem lv_succ {K : ℝ} (hK : 2 ≤ K) {j : ℕ} {Ψ : ℂ ≃ₜ ℂ} (P : Lv
     ∃ Φ, Lv S S' K (j + 1) Φ :=
   by
   obtain ⟨r0, L1, ir0, ir⟩ := ax hr hΛ
-  choose H H1 H2 H3 H4 H5 H6 using fun a : Fin (n (l * j)) => hH a a.2
+  choose H H1 H2 H3 H4 H5 H6 using fun a : Fin (n (l * j)) => hH a a.isLt
   have ho := op_mid S (fun j => hQ.pos (l * j)) j
   have ho' := op_mid S' (fun j => hQ.pos (l * j)) j
   have St :
     Stp (A := Fin (n (l * j))) (M := Fin (n (l * (j + 1))))
-      (fun m => ⟨m.1 % n (l * j), Nat.mod_lt _ (hQ.pos _)⟩) r Λ (fun a => S.χ j a)
+      (fun m => ⟨m.val % n (l * j), Nat.mod_lt _ (hQ.pos _)⟩) r Λ (fun a => S.χ j a)
       (fun a => S'.χ j a) (fun m => S.χ (j + 1) m) (fun m => S'.χ (j + 1) m) H Ψ :=
-    ⟨nst_mid S hQ hr hΛ j, nst_mid S' hQ hr hΛ j, fun a z hz => P.co a a.2 z hz, fun a => by
+    ⟨nst_mid S hQ hr hΛ j, nst_mid S' hQ hr hΛ j, fun a z hz => P.co a a.isLt z hz, fun a => by
       rw [ho]; exact H2 a, fun a => by rw [ho, ho']; exact H3 a, fun a z h1 h2 =>
-      H4 a z h1 h2, fun m z h1 h2 => H5 _ m m.2 rfl z h1 h2⟩
+      H4 a z h1 h2, fun m z h1 h2 => H5 _ m m.isLt rfl z h1 h2⟩
   obtain ⟨Φ, g1, g2, g3⟩ := St.glue fun a => by rw [ho]; exact (H1 a).cont
-  have g3' : ∀ z ∈ Zz S j, Φ z = Ψ z := fun z hz => g3 z fun a => hz a a.2
+  have g3' : ∀ z ∈ Zz S j, Φ z = Ψ z := fun z hz => g3 z fun a => hz a a.isLt
   have g2' : ∀ a : Fin (n (l * j)), ∀ z ∈ Om S j a, Φ z = H a z := fun a z hz =>
     g2 a z (by rw [ho]; exact hz)
   have fr : ∀ θ u, δ₀ ≤ u → Φ (Rb c θ u) = Rb c' θ u := fun θ u hu => by
@@ -166,8 +167,8 @@ theorem lv_succ {K : ℝ} (hK : 2 ≤ K) {j : ℕ} {Ψ : ℂ ≃ₜ ℂ} (P : Lv
   · refine
       St.loc (fun a => by rw [ho]; exact H1 a) (fun z hz => P.loc z fun i hi => hz ⟨i, hi⟩)
         (fun m z hz h1 => ?_) g1 g2 g3
-    refine ⟨_, ?_, mqc_le (ring_mqc (S.hol (j + 1) m m.2) (S'.hol (j + 1) m m.2)) hK⟩
-    exact ⟨ir.trans_le (hz m m.2), h1.trans hr⟩
+    refine ⟨_, ?_, mqc_le (ring_mqc (S.hol (j + 1) m m.isLt) (S'.hol (j + 1) m m.isLt)) hK⟩
+    exact ⟨ir.trans_le (hz m m.isLt), h1.trans hr⟩
   · obtain ⟨p1, p2⟩ := hQ.par j κ hκ
     have hi := Nat.mod_lt κ (hQ.pos (l * j))
     obtain ⟨v1, v2, v3, v4, -⟩ := nu_fac hc S hQ hr hΛ j _ p1
@@ -230,22 +231,24 @@ theorem lv_last {K : ℝ} (hK : 2 ≤ K) {j : ℕ} {Ψ : ℂ ≃ₜ ℂ} (P : Lv
         j + 1)), Φ (pt c κ) = pt c' κ) ∧ ∀ κ ∈ Icc 1 (n (l * j + 1)), Lnd (Pts c' (n (l * j +
         1)))ᶜ (Φ ∘ S.E j κ) (S'.E j κ) := by
   obtain ⟨r0, L1, ir0, ir⟩ := ax hr hΛ
-  choose H H1 H2 H3 H4 H5 H6 using fun a : Fin (n (l * j)) => hH a a.2
+  choose H H1 H2 H3 H4 H5 H6 using fun a : Fin (n (l * j)) => hH a a.isLt
   have ho := op_last S (fun j => hQ.pos (l * j)) r0 j
   have ho' := op_last S' (fun j => hQ.pos (l * j)) r0 j
   have St : Stp (A := Fin (n (l * j))) (M := {κ : ℕ // κ ∈ Icc 1 (n (l * j + 1))})
-      (fun m => ⟨m.1 % n (l * j), Nat.mod_lt _ (hQ.pos _)⟩) r Λ (fun a => S.χ j a)
-      (fun a => S'.χ j a) (fun m => rd (pt c m) (S.ρ j m) (S.ρ_pos j m m.2).ne') (fun m => rd (pt
-      c' m) (S'.ρ j m) (S'.ρ_pos j m m.2).ne') H Ψ :=
-    ⟨nst_last S hQ hr hΛ j, nst_last S' hQ hr hΛ j, fun a z hz => P.co a a.2 z hz,
+      (fun m => ⟨m.val % n (l * j), Nat.mod_lt _ (hQ.pos _)⟩) r Λ (fun a => S.χ j a)
+      (fun a => S'.χ j a) (fun m => rd (pt c m) (S.ρ j m) (S.ρ_pos j m m.property).ne') (fun m => rd
+          (pt
+      c' m) (S'.ρ j m) (S'.ρ_pos j m m.property).ne') H Ψ :=
+    ⟨nst_last S hQ hr hΛ j, nst_last S' hQ hr hΛ j, fun a z hz => P.co a a.isLt z hz,
         fun a => by rw [ho]; exact H2 a, fun a => by rw [ho, ho']; exact H3 a, fun a z h1 h2 => H4
         a z h1 h2, fun m z h1 h2 => by
-      have ρ0 := S.ρ_pos j m m.2
+      have ρ0 := S.ρ_pos j m m.property
       rw [rd_norm _ ρ0] at h1 h2
-      rw [H5 _ m m.2 rfl z (by rw [div_lt_iff₀ r0]; rwa [div_lt_div_iff₀ r0 ρ0, one_mul] at h1)
+      rw [H5 _ m m.property rfl z (by rw [div_lt_iff₀ r0]; rwa [div_lt_div_iff₀ r0 ρ0,
+                                        one_mul] at h1)
           (by rwa [div_le_one ρ0] at h2), rd_symm, rd_apply]⟩
   obtain ⟨Φ, g1, g2, g3⟩ := St.glue fun a => by rw [ho]; exact (H1 a).cont
-  have g3' : ∀ z ∈ Zz S j, Φ z = Ψ z := fun z hz => g3 z fun a => hz a a.2
+  have g3' : ∀ z ∈ Zz S j, Φ z = Ψ z := fun z hz => g3 z fun a => hz a a.isLt
   have g2' : ∀ a : Fin (n (l * j)), ∀ z ∈ Ol S j a, Φ z = H a z := fun a z hz => g2 a z (by
       rw [ho]; exact hz)
   have fr : ∀ θ u, δ₀ ≤ u → Φ (Rb c θ u) = Rb c' θ u := fun θ u hu => by
@@ -261,8 +264,10 @@ theorem lv_last {K : ℝ} (hK : 2 ≤ K) {j : ℕ} {Ψ : ℂ ≃ₜ ℂ} (P : Lv
       (fun m z _ _ => ?_) g1 g2 g3
     refine ⟨univ, mem_univ _, mqc_le (Str.of_hol isOpen_univ (Differentiable.differentiableOn ?_)
         ((Homeomorph.injective _).comp (Homeomorph.injective _)).injOn) hK⟩
-    have : (fun z => (rd (pt c' m) (S'.ρ j m) (S'.ρ_pos j m m.2).ne').symm (rd (pt c m) (S.ρ j m)
-        (S.ρ_pos j m m.2).ne' z)) = fun z => pt c' m + S'.ρ j m * ((S.ρ j m : ℂ)⁻¹ * (z - pt c m))
+    have : (fun z => (rd (pt c' m) (S'.ρ j m) (S'.ρ_pos j m m.property).ne').symm (rd (pt c m)
+        (S.ρ j m)
+        (S.ρ_pos j m m.property).ne' z)) = fun z => pt c' m + S'.ρ j m * ((S.ρ j m : ℂ)⁻¹ *
+            (z - pt c m))
         := by funext z; rw [rd_symm, rd_apply]
     rw [this]; fun_prop
   · have hi := Nat.mod_lt κ (hQ.pos (l * j))

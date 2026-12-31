@@ -118,7 +118,7 @@ theorem contOn_retC {a : ℂ} (ha : ‖a‖ < 1) : ContinuousOn (retC a) (closed
 theorem exists_ret {T : Type u} [TopologicalSpace T] (e : T ≃ₜ closedBall (0 : ℂ) 1) {t : T}
   (ht : t ∉ bd T) :
     ∃ R : T → T, ContinuousOn R {t}ᶜ ∧ (∀ x, x ≠ t → R x ∈ bd T) ∧ ∀ x ∈ bd T, R x = x := by
-  have hb : ∀ x : T, x ∈ bd T ↔ ‖(e x).1‖ = 1 := by
+  have hb : ∀ x : T, x ∈ bd T ↔ ‖(e x).val‖ = 1 := by
     intro x
     have h1 := image_bd_homeomorph e
     have h2 := isClosedDisc_closedBall.2
@@ -126,32 +126,33 @@ theorem exists_ret {T : Type u} [TopologicalSpace T] (e : T ≃ₜ closedBall (0
     constructor
     · intro hx
       have h3 : (e x) ∈ bd (closedBall (0 : ℂ) 1) := h1 ▸ mem_image_of_mem _ hx
-      have h4 : (e x).1 ∈ sphere (0 : ℂ) 1 := h2 ▸ mem_image_of_mem _ h3
+      have h4 : (e x).val ∈ sphere (0 : ℂ) 1 := h2 ▸ mem_image_of_mem _ h3
       simpa using h4
     · intro hx
-      have h4 : (e x).1 ∈ Subtype.val '' bd (closedBall (0 : ℂ) 1) := h2 ▸ (by simpa using hx)
+      have h4 : (e x).val ∈ Subtype.val '' bd (closedBall (0 : ℂ) 1) := h2 ▸ (by simpa using hx)
       obtain ⟨y, hy, he⟩ := h4
       rw [← h1] at hy
       obtain ⟨x', hx', rfl⟩ := hy
       rwa [← e.injective (Subtype.ext he)]
   classical
-  have ha : ‖(e t).1‖ < 1 := lt_of_le_of_ne (mem_closedBall_zero_iff.mp (e t).2) (mt (hb t).mpr ht)
-  have hne : ∀ x, x ≠ t → (e x).1 ≠ (e t).1 := fun x hx he => hx (e.injective (Subtype.ext he))
-  have hn : ∀ x, ‖(e x).1‖ ≤ 1 := fun x => mem_closedBall_zero_iff.mp (e x).2
-  have hm : ∀ x (h : x ≠ t), retC (e t).1 (e x).1 ∈ closedBall (0 : ℂ) 1 := fun x h =>
+  have ha : ‖(e t).val‖ < 1 := lt_of_le_of_ne (mem_closedBall_zero_iff.mp (e t).property)
+      (mt (hb t).mpr ht)
+  have hne : ∀ x, x ≠ t → (e x).val ≠ (e t).val := fun x hx he => hx (e.injective (Subtype.ext he))
+  have hn : ∀ x, ‖(e x).val‖ ≤ 1 := fun x => mem_closedBall_zero_iff.mp (e x).property
+  have hm : ∀ x (h : x ≠ t), retC (e t).val (e x).val ∈ closedBall (0 : ℂ) 1 := fun x h =>
     mem_closedBall_zero_iff.mpr (norm_retC ha (hn x) (hne x h)).le
-  let r : T → closedBall (0 : ℂ) 1 := fun x => if h : x = t then e t else ⟨retC (e t).1
-    (e x).1, hm x h⟩
-  have hr : ∀ x (h : x ≠ t), r x = ⟨retC (e t).1 (e x).1, hm x h⟩ := fun x h
+  let r : T → closedBall (0 : ℂ) 1 := fun x => if h : x = t then e t else ⟨retC (e t).val
+    (e x).val, hm x h⟩
+  have hr : ∀ x (h : x ≠ t), r x = ⟨retC (e t).val (e x).val, hm x h⟩ := fun x h
     => by simp only [r, h, dite_false]
   refine ⟨fun x => e.symm (r x), ?_, fun x hx => ?_, fun x hx => ?_⟩
   · refine e.symm.continuous.comp_continuousOn ?_
     rw [IsInducing.subtypeVal.continuousOn_iff]
-    have h1 : ContinuousOn (fun x : T => retC (e t).1 (e x).1) {t}ᶜ :=
-      (contOn_retC ha).comp (continuous_subtype_val.comp e.continuous).continuousOn fun x hx
-        => ⟨(e x).2, hne x hx⟩
+    have h1 : ContinuousOn (fun x : T => retC (e t).val (e x).val) {t}ᶜ :=
+      (contOn_retC ha).comp (continuous_subtypeVal.comp e.continuous).continuousOn fun x hx
+        => ⟨(e x).property, hne x hx⟩
     exact h1.congr fun x hx => by
-      change (r x).1 = _
+      change (r x).val = _
       rw [hr x hx]
   · rw [hb, e.apply_symm_apply, hr x hx]
     exact norm_retC ha (hn x) (hne x hx)
@@ -172,8 +173,8 @@ theorem circle_not_null (G : C(Circle × unitInterval, Circle)) {c : Circle} (h0
     fun_prop⟩
   obtain ⟨g, hg, -⟩ := exists_log_of_homotopy H' (fun a => by simp [H', h1, hc])
     (fun p => div_ne_zero (Circle.coe_ne_zero _) hc)
-  let k : sphere (0 : ℂ) 1 → Circle := fun z => ⟨z.1, z.2⟩
-  have ck : Continuous k := Continuous.subtype_mk continuous_subtype_val _
+  let k : sphere (0 : ℂ) 1 → Circle := fun z => ⟨z.val, z.property⟩
+  have ck : Continuous k := Continuous.subtype_mk continuous_subtypeVal _
   have hL : HasLogOn (sphere (0 : ℂ) 1) fun z => (z - 0) ^ (1 : ℤ) := by
     rw [hasLogOn_iff_subtype]
     refine ⟨⟨fun z => g (1, k z) + Complex.log c, by fun_prop⟩, fun z => ?_⟩

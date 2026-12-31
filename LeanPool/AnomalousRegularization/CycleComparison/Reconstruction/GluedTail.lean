@@ -704,7 +704,7 @@ theorem mem_ocQuietTimes_of_gap {α q : ℝ} {Λ m : ℕ} {ζ : ℝ → ℝ} (h�
   have hz : ocPulseStream α q Λ ζ m t = fun _ => 0 := funext fun y => by
     unfold ocPulseStream
     refine (tsum_congr fun k' => ?_).trans tsum_zero
-    rw [hzero k'.1 k'.2, zero_mul]
+    rw [hzero k'.val k'.property, zero_mul]
   intro y
   have hg : spaceGrad (fun _ : Vec 2 => (0 : ℝ)) y = 0 := by
     funext i

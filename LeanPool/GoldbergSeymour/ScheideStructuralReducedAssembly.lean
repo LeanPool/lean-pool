@@ -131,8 +131,8 @@ private noncomputable def assembledConfiguration {V E : Type*}
       exact C.block_color (D.retained t) j,
     block_color_missing_on_base := by
       intro t
-      let v := (D.exitEquiv t).1
-      have hv : v ∈ ScheideExitVertices T phi := (D.exitEquiv t).2
+      let v := (D.exitEquiv t).val
+      have hv : v ∈ ScheideExitVertices T phi := (D.exitEquiv t).property
       obtain ⟨q, hq⟩ := oldExitBase v hv
       let qnew : Fin newP := ⟨q.val, by dsimp [newP]; omega⟩
       refine ⟨qnew, ?_⟩
@@ -156,7 +156,7 @@ private noncomputable def assembledConfiguration {V E : Type*}
       intro v hv
       rw [Q.exit_set_eq] at hv
       obtain ⟨t, ht⟩ := (D.exitEquiv.surjective ⟨v, hv⟩)
-      have htv : (D.exitEquiv t).1 = v := congrArg Subtype.val ht
+      have htv : (D.exitEquiv t).val = v := congrArg Subtype.val ht
       refine ⟨t, ?_⟩
       rw [← htv]
       exact D.retained_missing t,
@@ -172,7 +172,7 @@ private noncomputable def assembledConfiguration {V E : Type*}
       intro v hv
       rw [Q.exit_set_eq] at hv
       obtain ⟨t, ht⟩ := D.exitEquiv.surjective ⟨v, hv⟩
-      have htv : (D.exitEquiv t).1 = v := congrArg Subtype.val ht
+      have htv : (D.exitEquiv t).val = v := congrArg Subtype.val ht
       refine ⟨t, ?_, ?_⟩
       · rw [← htv]
         exact D.retained_missing t
@@ -182,9 +182,9 @@ private noncomputable def assembledConfiguration {V E : Type*}
         exact hm,
     every_block_color_at_exit := by
       intro t
-      refine ⟨(D.exitEquiv t).1, ?_, ?_⟩
+      refine ⟨(D.exitEquiv t).val, ?_, ?_⟩
       · rw [Q.exit_set_eq]
-        exact (D.exitEquiv t).2
+        exact (D.exitEquiv t).property
       · exact D.retained_missing t
     }
   exact assembled

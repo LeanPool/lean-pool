@@ -355,7 +355,7 @@ theorem indexedDedekindLocalWronskian_det_changeParameter
       (D.toLinearMap ^ (i : ℕ)) (f (e.symm j))
     rw [hε]
     simp only [e.apply_symm_apply]
-    induction i.1 with
+    induction i.val with
     | zero => simp
     | succ r ih =>
         rw [Function.iterate_succ_apply', pow_succ', mul_apply_eq_comp, ih]
@@ -368,7 +368,7 @@ theorem indexedDedekindLocalWronskian_det_changeParameter
       (E.toLinearMap ^ (i : ℕ)) (f (e.symm j))
     rw [hε]
     simp only [e.apply_symm_apply]
-    induction i.1 with
+    induction i.val with
     | zero => simp
     | succ r ih =>
         rw [Function.iterate_succ_apply', pow_succ', mul_apply_eq_comp, ih]
@@ -429,7 +429,7 @@ theorem finitePlaceOrderTop_indexedDedekindLocalWronskian_det_lower_bound_of_sca
 `0, ..., n - 1`. -/
 def dedekindLocalWronskian {n : ℕ}
     (D : Derivation C L L) (f : Fin n → L) : Matrix (Fin n) (Fin n) L :=
-  indexedDedekindLocalWronskian D (fun i ↦ i.1) f
+  indexedDedekindLocalWronskian D (fun i ↦ i.val) f
 
 /-- The direct Dedekind-local Wronskian is definitionally the ordinary
 derivation Wronskian used by the change-of-parameter theorem. -/
@@ -437,8 +437,8 @@ theorem dedekindLocalWronskian_eq_derivationWronskian
     (D : Derivation C L L) {n : ℕ} (f : Fin n → L) :
     dedekindLocalWronskian D f = BGS.Algebra.derivationWronskian D f := by
   ext i j
-  change ((D : L → L)^[i.1]) (f j) = (D.toLinearMap ^ i.1) (f j)
-  induction i.1 with
+  change ((D : L → L)^[i.val]) (f j) = (D.toLinearMap ^ i.val) (f j)
+  induction i.val with
   | zero => simp
   | succ r ih =>
       rw [Function.iterate_succ_apply', pow_succ', mul_apply_eq_comp, ih]
@@ -471,7 +471,7 @@ theorem finitePlaceOrderTop_dedekindLocalWronskian_det_lower_bound_of_preserves
         ((-(n * (n - 1) / 2 : ℕ) : ℤ) : WithTop ℤ) ≤
       finitePlaceOrderTop v (dedekindLocalWronskian D f).det := by
   convert finitePlaceOrderTop_indexedDedekindLocalWronskian_det_lower_bound_of_preserves
-    v π hπ hπIdeal D hDIntegral (fun i : Fin n => i.1) f using 1
+    v π hπ hπIdeal D hDIntegral (fun i : Fin n => i.val) f using 1
   · congr 2
     apply congrArg Neg.neg
     rw [Fin.sum_univ_eq_sum_range, ← Nat.cast_sum]
@@ -526,7 +526,7 @@ theorem finitePlaceOrderTop_dedekindLocalWronskian_det_lower_bound
         ((-(n * (n - 1) / 2 : ℕ) : ℤ) : WithTop ℤ) ≤
       finitePlaceOrderTop v (dedekindLocalWronskian D f).det := by
   convert finitePlaceOrderTop_indexedDedekindLocalWronskian_det_lower_bound
-    v π hπ hπIdeal D hDIntegral hDπ (fun i : Fin n ↦ i.1) f using 1
+    v π hπ hπIdeal D hDIntegral hDπ (fun i : Fin n ↦ i.val) f using 1
   · congr 2
     apply congrArg Neg.neg
     rw [Fin.sum_univ_eq_sum_range, ← Nat.cast_sum]

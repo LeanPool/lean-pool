@@ -31,7 +31,7 @@ variable {n N : ℕ}
 cycle-type product. -/
 theorem sum_fixedFun_eq_cycleProd (x : Fin N → ℂ)
     (π : Equiv.Perm (Fin n)) :
-    (∑ f : {f : Fin n → Fin N // f ∘ π = f}, ∏ i, x (f.1 i)) =
+    (∑ f : {f : Fin n → Fin N // f ∘ π = f}, ∏ i, x (f.val i)) =
       cycleProd (pVal x) π := by
   rw [sum_fixedFun_eq_prod_orbits]
   rw [show (∏ O : OrbitSpace π, pVal x (orbCard π O)) =

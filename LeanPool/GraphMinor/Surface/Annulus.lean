@@ -293,16 +293,16 @@ theorem exists_first_hit {F : Set ℂ} (J : IsJordanParts F) (hFc : IsCompact F)
     ⟨r 1, ⟨1, ⟨le_rfl, h1t⟩, rfl⟩, h1⟩ ⟨s, hs, rfl⟩
 
 /-- The upper half of the unit circle. -/
-noncomputable def upArc (s : 𝕀) : ℂ := cis' (Real.pi * s.1)
+noncomputable def upArc (s : 𝕀) : ℂ := cis' (Real.pi * s.val)
 
 /-- The lower half of the unit circle. -/
-noncomputable def loArc (s : 𝕀) : ℂ := cis' (-(Real.pi * s.1))
+noncomputable def loArc (s : 𝕀) : ℂ := cis' (-(Real.pi * s.val))
 
 /-- A segment of the positive real axis from `1`. -/
-noncomputable def rayP (t : ℝ) (s : 𝕀) : ℂ := ((1 + s.1 * (t - 1) : ℝ) : ℂ)
+noncomputable def rayP (t : ℝ) (s : 𝕀) : ℂ := ((1 + s.val * (t - 1) : ℝ) : ℂ)
 
 /-- A segment of the negative real axis from `-1`. -/
-noncomputable def rayM (t : ℝ) (s : 𝕀) : ℂ := -((1 + s.1 * (t - 1) : ℝ) : ℂ)
+noncomputable def rayM (t : ℝ) (s : 𝕀) : ℂ := -((1 + s.val * (t - 1) : ℝ) : ℂ)
 
 theorem cis'_re (θ : ℝ) : (cis' θ).re = Real.cos θ := Complex.exp_ofReal_mul_I_re θ
 
@@ -312,10 +312,10 @@ theorem upArc_inj : Function.Injective upArc := fun s t he => by
   have h1 := congrArg Complex.re he
   simp only [upArc, cis'_re] at h1
   have hpi := Real.pi_pos
-  have hs : Real.pi * s.1 ∈ Icc 0 Real.pi :=
-    ⟨mul_nonneg hpi.le s.2.1, by nlinarith [s.2.2]⟩
-  have ht : Real.pi * t.1 ∈ Icc 0 Real.pi :=
-    ⟨mul_nonneg hpi.le t.2.1, by nlinarith [t.2.2]⟩
+  have hs : Real.pi * s.val ∈ Icc 0 Real.pi :=
+    ⟨mul_nonneg hpi.le s.property.1, by nlinarith [s.property.2]⟩
+  have ht : Real.pi * t.val ∈ Icc 0 Real.pi :=
+    ⟨mul_nonneg hpi.le t.property.1, by nlinarith [t.property.2]⟩
   have h2 := Real.injOn_cos hs ht h1
   exact Subtype.ext (mul_left_cancel₀ hpi.ne' h2)
 
@@ -329,15 +329,15 @@ theorem loArc_inj : Function.Injective loArc := fun s t he => by
   · simpa only [upArc, cis'_im] using neg_injective h2
 
 theorem isArcMap_upArc : IsArcMap upArc :=
-  ⟨continuous_cis'.comp (continuous_const.mul continuous_subtype_val), upArc_inj⟩
+  ⟨continuous_cis'.comp (continuous_const.mul continuous_subtypeVal), upArc_inj⟩
 
 theorem isArcMap_loArc : IsArcMap loArc :=
-  ⟨continuous_cis'.comp (continuous_const.mul continuous_subtype_val).neg, loArc_inj⟩
+  ⟨continuous_cis'.comp (continuous_const.mul continuous_subtypeVal).neg, loArc_inj⟩
 
 theorem isArcMap_rayP {t : ℝ} (ht : 1 < t) : IsArcMap (rayP t) := by
   refine ⟨Complex.continuous_ofReal.comp (by fun_prop), fun s s' he => ?_⟩
-  have h1 : 1 + s.1 * (t - 1) = 1 + s'.1 * (t - 1) := Complex.ofReal_injective he
-  have h2 : s.1 * (t - 1) = s'.1 * (t - 1) := by linarith
+  have h1 : 1 + s.val * (t - 1) = 1 + s'.val * (t - 1) := Complex.ofReal_injective he
+  have h2 : s.val * (t - 1) = s'.val * (t - 1) := by linarith
   exact Subtype.ext (mul_right_cancel₀ (by linarith : t - 1 ≠ 0) h2)
 
 theorem isArcMap_rayM {t : ℝ} (ht : 1 < t) : IsArcMap (rayM t) := by
@@ -348,16 +348,16 @@ theorem norm_upArc (s : 𝕀) : ‖upArc s‖ = 1 := norm_cis' _
 
 theorem norm_loArc (s : 𝕀) : ‖loArc s‖ = 1 := norm_cis' _
 
-theorem norm_rayP {t : ℝ} (ht : 1 < t) (s : 𝕀) : ‖rayP t s‖ = 1 + s.1 * (t - 1) := by
-  have : 0 ≤ s.1 * (t - 1) := mul_nonneg s.2.1 (by linarith)
+theorem norm_rayP {t : ℝ} (ht : 1 < t) (s : 𝕀) : ‖rayP t s‖ = 1 + s.val * (t - 1) := by
+  have : 0 ≤ s.val * (t - 1) := mul_nonneg s.property.1 (by linarith)
   rw [rayP, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (by linarith)]
 
-theorem norm_rayM {t : ℝ} (ht : 1 < t) (s : 𝕀) : ‖rayM t s‖ = 1 + s.1 * (t - 1) := by
+theorem norm_rayM {t : ℝ} (ht : 1 < t) (s : 𝕀) : ‖rayM t s‖ = 1 + s.val * (t - 1) := by
   rw [rayM, norm_neg]
   exact norm_rayP ht s
 
-theorem eq_zero_of_norm_eq {t : ℝ} (ht : 1 < t) {s : 𝕀} (h : 1 + s.1 * (t - 1) = 1) : s = 0 := by
-  have h1 : s.1 * (t - 1) = 0 := by linarith
+theorem eq_zero_of_norm_eq {t : ℝ} (ht : 1 < t) {s : 𝕀} (h : 1 + s.val * (t - 1) = 1) : s = 0 := by
+  have h1 : s.val * (t - 1) = 0 := by linarith
   rcases mul_eq_zero.mp h1 with h2 | h2
   · exact Subtype.ext h2
   · linarith
@@ -388,13 +388,13 @@ theorem isQuad_of_halfCircle {u x : 𝕀 → ℂ} {tp tm : ℝ} (hu : IsArcMap u
   refine ⟨hu, isArcMap_rayP htp, isArcMap_rayM htm, hx, by simp [hu0], by simp [hu1], by simp [hx0],
     by simp [hx1], fun s t he => ?_, fun s t he => ?_, fun s t he => ?_, fun s t he => ?_,
     fun s t he => ?_, fun s t he => ?_⟩
-  · have h1 : 1 + t.1 * (tp - 1) = 1 := by
+  · have h1 : 1 + t.val * (tp - 1) = 1 := by
       rw [← norm_rayP htp, ← he, hn]
     have h2 := eq_zero_of_norm_eq htp h1
     subst h2
     rw [rayP_zero, ← hu0] at he
     exact ⟨hu.2 he, rfl⟩
-  · have h1 : 1 + t.1 * (tm - 1) = 1 := by
+  · have h1 : 1 + t.val * (tm - 1) = 1 := by
       rw [← norm_rayM htm, ← he, hn]
     have h2 := eq_zero_of_norm_eq htm h1
     subst h2
@@ -402,8 +402,8 @@ theorem isQuad_of_halfCircle {u x : 𝕀 → ℂ} {tp tm : ℝ} (hu : IsArcMap u
     exact ⟨hu.2 he, rfl⟩
   · have h1 := congrArg Complex.re he
     simp only [rayP, rayM, Complex.ofReal_re, Complex.neg_re] at h1
-    have h2 : 0 ≤ s.1 * (tp - 1) := mul_nonneg s.2.1 (by linarith)
-    have h3 : 0 ≤ t.1 * (tm - 1) := mul_nonneg t.2.1 (by linarith)
+    have h2 : 0 ≤ s.val * (tp - 1) := mul_nonneg s.property.1 (by linarith)
+    have h3 : 0 ≤ t.val * (tm - 1) := mul_nonneg t.property.1 (by linarith)
     linarith
   · obtain rfl := hp s t he
     rw [rayP_one, ← hx0] at he
@@ -456,15 +456,15 @@ theorem exists_annCut {F : Set ℂ} (φ : Circle ≃ₜ F) (hsub : closedBall (0
   simp only [mul_one, mul_neg] at htpF htpi htmF htmi
   have hpin : ∀ s : 𝕀, s ≠ 1 → rayP tp s ∈ inner F := fun s hs => by
     refine htpi _ ⟨?_, ?_⟩
-    · have := mul_nonneg s.2.1 (by linarith : 0 ≤ tp - 1)
+    · have := mul_nonneg s.property.1 (by linarith : 0 ≤ tp - 1)
       linarith
-    · have h1 : s.1 < 1 := lt_of_le_of_ne s.2.2 fun h => hs (Subtype.ext h)
+    · have h1 : s.val < 1 := lt_of_le_of_ne s.property.2 fun h => hs (Subtype.ext h)
       nlinarith
   have hmin : ∀ s : 𝕀, s ≠ 1 → rayM tm s ∈ inner F := fun s hs => by
     refine htmi _ ⟨?_, ?_⟩
-    · have := mul_nonneg s.2.1 (by linarith : 0 ≤ tm - 1)
+    · have := mul_nonneg s.property.1 (by linarith : 0 ≤ tm - 1)
       linarith
-    · have h1 : s.1 < 1 := lt_of_le_of_ne s.2.2 fun h => hs (Subtype.ext h)
+    · have h1 : s.val < 1 := lt_of_le_of_ne s.property.2 fun h => hs (Subtype.ext h)
       nlinarith
   have hup : ∀ s, upArc s ∈ inner F := fun s =>
     hsub (mem_closedBall_zero_iff.mpr (norm_upArc s).le)
@@ -483,7 +483,7 @@ theorem exists_annCut {F : Set ℂ} (φ : Circle ≃ₜ F) (hsub : closedBall (0
   have hr : IsArcMap r := ⟨(isArcMap_rayP htp).1.comp unitInterval.continuous_symm,
     (isArcMap_rayP htp).2.comp unitInterval.symm_bijective.injective⟩
   have hrup : ∀ s t, r s = upArc t → s = 1 ∧ t = 0 := fun s t he => by
-    have h1 : 1 + (unitInterval.symm s).1 * (tp - 1) = 1 := by
+    have h1 : 1 + (unitInterval.symm s).val * (tp - 1) = 1 := by
       rw [← norm_rayP htp, show rayP tp _ = r s from rfl, he, norm_upArc]
     have h2 := eq_zero_of_norm_eq htp h1
     have h3 : s = 1 := by
@@ -500,10 +500,10 @@ theorem exists_annCut {F : Set ℂ} (φ : Circle ≃ₜ F) (hsub : closedBall (0
     · exfalso
       have h2 := congrArg Complex.re (hx.trans he)
       simp only [r, rayP, rayM, Complex.ofReal_re, Complex.neg_re] at h2
-      have h3 := mul_nonneg (unitInterval.symm x).2.1 (by linarith : 0 ≤ tp - 1)
-      have h4 := mul_nonneg t.2.1 (by linarith : 0 ≤ tm - 1)
+      have h3 := mul_nonneg (unitInterval.symm x).property.1 (by linarith : 0 ≤ tp - 1)
+      have h4 := mul_nonneg t.property.1 (by linarith : 0 ≤ tm - 1)
       linarith
-    · have h1' : 1 + t.1 * (tm - 1) = 1 := by
+    · have h1' : 1 + t.val * (tm - 1) = 1 := by
         rw [← norm_rayM htm, ← he, ← hx, norm_upArc]
       have h2 := eq_zero_of_norm_eq htm h1'
       subst h2
@@ -546,8 +546,8 @@ theorem exists_annCut {F : Set ℂ} (φ : Circle ≃ₜ F) (hsub : closedBall (0
   have hLoc : IsPreconnected Lo :=
     isPreconnected_Ioo.image _ (continuous_cis'.comp (by fun_prop)).continuousOn
   have hLolo : ∀ s : 𝕀, s ≠ 0 → s ≠ 1 → loArc s ∈ Lo := fun s h0 h1 =>
-    ⟨s.1, ⟨lt_of_le_of_ne s.2.1 fun h => h0 (Subtype.ext h.symm),
-      lt_of_le_of_ne s.2.2 fun h => h1 (Subtype.ext h)⟩, rfl⟩
+    ⟨s.val, ⟨lt_of_le_of_ne s.property.1 fun h => h0 (Subtype.ext h.symm),
+      lt_of_le_of_ne s.property.2 fun h => h1 (Subtype.ext h)⟩, rfl⟩
   have hsinpos : ∀ r ∈ Ioo (0 : ℝ) 1, 0 < Real.sin (Real.pi * r) := fun r hr =>
     Real.sin_pos_of_pos_of_lt_pi (mul_pos Real.pi_pos hr.1) (by nlinarith [Real.pi_pos, hr.2])
   have hLoe : Disjoint Lo (range e) := Set.disjoint_left.mpr fun z hz hze => by
@@ -563,8 +563,8 @@ theorem exists_annCut {F : Set ℂ} (φ : Circle ≃ₜ F) (hsub : closedBall (0
       simp [rayP] at him
     · replace hs' : upArc s = cis' (-(Real.pi * x)) := hs'
       rw [← hs', upArc, cis'_im] at him
-      have := Real.sin_nonneg_of_nonneg_of_le_pi (mul_nonneg Real.pi_pos.le s.2.1)
-        (by nlinarith [s.2.2, Real.pi_pos] : Real.pi * s.1 ≤ Real.pi)
+      have := Real.sin_nonneg_of_nonneg_of_le_pi (mul_nonneg Real.pi_pos.le s.property.1)
+        (by nlinarith [s.property.2, Real.pi_pos] : Real.pi * s.val ≤ Real.pi)
       linarith
     · replace hs' : rayM tm s = cis' (-(Real.pi * x)) := hs'
       rw [← hs'] at him

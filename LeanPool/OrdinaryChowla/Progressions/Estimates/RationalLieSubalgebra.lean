@@ -35,7 +35,7 @@ theorem rationalLieStructureHeight_le_exp (d H : ℕ) {p : ℝ} (hp : 0 ≤ p)
     rw [Nat.cast_pow]
     calc
       _ ≤ (Real.exp ((p + 2) ^ a)) ^ 4 := pow_le_pow_left₀ (Nat.cast_nonneg H) hH 4
-      _ = Real.exp (4 * (p + 2) ^ a) := by rw [← Real.exp_nat_mul]; norm_num
+      _ = Real.exp (4 * (p + 2) ^ a) := by rw [← Real.exp_natCast_mul]; norm_num
       _ ≤ _ := by
         apply Real.exp_le_exp.mpr
         rw [pow_add]

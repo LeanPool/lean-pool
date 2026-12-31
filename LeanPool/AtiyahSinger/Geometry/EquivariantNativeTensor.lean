@@ -87,6 +87,27 @@ private abbrev trivial_smooth_complex_bundle_atlas (d : ℕ) :
     linear _ _ _ := ⟨fun _ _ ↦ rfl, fun _ _ ↦ rfl⟩
     contMDiffOn_coordChange _ _ _ := contMDiffOn_const }
 
+private theorem piSingle_finProd {d r : ℕ} (k l : Fin (d * r)) :
+    (Pi.single k 1 : Fin (d * r) → ℂ) l =
+      (Pi.single (finProdFinEquiv.symm k).1 1 : Fin d → ℂ) (finProdFinEquiv.symm l).1 *
+        (Pi.single (finProdFinEquiv.symm k).2 1 : Fin r → ℂ) (finProdFinEquiv.symm l).2 := by
+  classical
+  obtain ⟨⟨a, b⟩, rfl⟩ := finProdFinEquiv.surjective l
+  obtain ⟨⟨c, e⟩, rfl⟩ := finProdFinEquiv.surjective k
+  rw [Pi.single_apply]
+  have index_eq : finProdFinEquiv (a, b) = finProdFinEquiv (c, e) ↔ a = c ∧ b = e :=
+    finProdFinEquiv.injective.eq_iff.trans (Iff.of_eq (Prod.mk.injEq a b c e))
+  by_cases hac : a = c <;> by_cases hbe : b = e <;> simp [index_eq, hac, hbe]
+
+omit [CompactSpace M] [T2Space M] in
+private theorem atlas_frame_basis_point [TopologicalSpace (TotalSpace Unit E)]
+    (B : SmoothComplexBundleAtlas (n := n) E)
+    (i : B.Index) (x : M) (hx : x ∈ (B.chart i).baseSet)
+    (k : Fin (B.rank i)) :
+    (⟨x, (B.frameLinearEquiv i x hx).symm (Pi.single k 1)⟩ : TotalSpace Unit E) =
+      (B.chart i).toPartialEquiv.symm (x, Pi.single k 1) :=
+  TotalSpace.mk_cast (F := Unit) (E := E) ((B.chart i).proj_symm_apply' hx) _
+
 -- One local construction retains both tensor frames and both compatible coordinate maps.
 omit [ContMDiffSMul 𝓘(ℝ, VG) 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ G M] in
 /-- A representation tensor has a compatible native model and smooth original coordinate maps. -/
@@ -163,20 +184,7 @@ theorem exists_equivariant_native_smooth_tensor (ρ : FiniteContinuousRepresenta
       (Pi.single (finProdFinEquiv.symm k).2 1)
     change (B.chart p.2 ⟨x, _⟩).2 = _ at hv
     rw [hv]
-    obtain ⟨⟨a, b⟩, rfl⟩ := finProdFinEquiv.surjective l
-    obtain ⟨⟨c, e⟩, rfl⟩ := finProdFinEquiv.surjective k
-    change (Pi.single (finProdFinEquiv (c, e)) 1 : Fin (d * B.rank p.2) → ℂ)
-      (finProdFinEquiv (a, b)) = _
-    rw [Pi.single_apply]
-    have leftIndex : finProdFinEquiv (a, b) = finProdFinEquiv (c, e) ↔ a = c ∧ b = e :=
-      finProdFinEquiv.injective.eq_iff.trans (Iff.of_eq (Prod.mk.injEq a b c e))
-    by_cases hac : a = c <;> by_cases hbe : b = e <;>
-      simp [leftIndex, hac, hbe]
-  have hBpoint (i : B.Index) (x : M) (hx : x ∈ (B.chart i).baseSet)
-      (k : Fin (B.rank i)) :
-      (⟨x, (B.frameLinearEquiv i x hx).symm (Pi.single k 1)⟩ : TotalSpace Unit E) =
-        (B.chart i).toPartialEquiv.symm (x, Pi.single k 1) :=
-    TotalSpace.mk_cast (F := Unit) (E := E) ((B.chart i).proj_symm_apply' hx) _
+    exact piSingle_finProd k l
   -- Joint smoothness keeps the original representation matrix and the moving bundle action.
   have hB : σ.IsSmoothAtlas 𝓘(ℝ, VG) B := σ.isSmoothAtlas_native 𝓘(ℝ, VG) hσ
   have hθ : θ.IsSmoothAtlas 𝓘(ℝ, VG) C := by
@@ -225,7 +233,7 @@ theorem exists_equivariant_native_smooth_tensor (ρ : FiniteContinuousRepresenta
     intro x hx
     rw [dite_eq_left hx.1]
     change (C.chart q ⟨x, Pi.single i 1 ⊗ₜ[ℂ] _⟩).2 l = _
-    rw [hpure q x ((hbase q) ▸ hx.2), hBpoint p x hx.1 k]
+    rw [hpure q x ((hbase q) ▸ hx.2), atlas_frame_basis_point B p x hx.1 k]
     rfl
   -- Each coefficient projection is smooth; its source-frame value is the matching basis scalar.
   have hproject (i : Fin d) : IsSmoothAtlasBundleMap C B
@@ -255,10 +263,9 @@ theorem exists_equivariant_native_smooth_tensor (ρ : FiniteContinuousRepresenta
     simp only [Pi.smul_apply, smul_eq_mul]
     exact congrArg (fun z : TotalSpace Unit E ↦
       (Pi.single (finProdFinEquiv.symm k).1 1 : Fin d → ℂ) i * (B.chart q z).2 l)
-      (hBpoint p.2 x ((hbase p) ▸ hx.1) (finProdFinEquiv.symm k).2)
+      (atlas_frame_basis_point B p.2 x ((hbase p) ▸ hx.1) (finProdFinEquiv.symm k).2)
   have hrank (x : M) : Module.finrank ℂ ((Fin d → ℂ) ⊗[ℂ] E x) = d * r := by
-    let : FiniteDimensional ℂ (E x) :=
-      VectorBundle.finiteDimensional ℂ (EuclideanSpace ℂ (Fin r)) E x
+    let := VectorBundle.finiteDimensional ℂ (EuclideanSpace ℂ (Fin r)) E x
     rw [Module.finrank_tensorProduct,
       VectorBundle.finrank_eq ℂ (EuclideanSpace ℂ (Fin r)) E x]
     simp

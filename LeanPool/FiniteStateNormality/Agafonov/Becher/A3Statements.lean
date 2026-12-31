@@ -131,7 +131,7 @@ abbrev LegalEdge (M : CompleteDriver a b Q) :=
 
 /-- Destination of a legal tagged transition. -/
 def edgeDestination (M : CompleteDriver a b Q) (e : M.LegalEdge) : Q :=
-  (M.target e.1.1 e.1.2).getD M.start
+  (M.target e.val.1 e.val.2).getD M.start
 
 /-- Lemma 6 line schedule. The unreachable default branch in edgeDestination
 is excluded by LegalEdge. The fresh state none has no incoming edges. -/
@@ -171,7 +171,7 @@ def lineWeightStatement : Prop := by
     ∀ π : Fin q → ℝ, ∀ le : Option M.LegalEdge → ℝ,
       M.ComponentWeight π → M.line.ComponentWeight le →
       le none = 0 ∧ ∀ e : M.LegalEdge,
-        le (some e) = π e.1.1 / (M.degree e.1.1 : ℝ)
+        le (some e) = π e.val.1 / (M.degree e.val.1 : ℝ)
 
 /-- Lemma 7, corrected complete infinite-run scope. Local balance already
 forces entry into a closed class and convergence of all state/edge limits. -/

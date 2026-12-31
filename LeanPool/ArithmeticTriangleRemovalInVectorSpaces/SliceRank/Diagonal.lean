@@ -77,9 +77,10 @@ private lemma exists_forall_sum_mul_eq_zero_card_le [DecidableEq F] {α : Type*}
   refine ⟨w, ?_, ?_⟩
   · intro a ha
     simpa [L, mulVec, dotProduct, mul_comm] using congr_fun (LinearMap.mem_ker.1 hw) ⟨a, ha⟩
-  · have := L.rank_le_card_height
-    rw [Matrix.rank, Fintype.card_coe] at this
-    grind [L.mulVecLin.finrank_range_add_finrank_ker, finrank_fintype_fun_eq_card]
+  · have hheight := L.rank_le_card_height
+    rw [← finrank_range_mulVecLin, Fintype.card_coe] at hheight
+    rw [← finrank_fintype_fun_eq_card F, ← L.mulVecLin.finrank_range_add_finrank_ker]
+    exact Nat.add_le_add hheight hcard
 
 /-- If the diagonal function on `ι × ι × ι` is a sum of products of functions as in
 `card_le_card_add_card_add_card`, and `w` is orthogonal to the functions `f a`, then `w` has at

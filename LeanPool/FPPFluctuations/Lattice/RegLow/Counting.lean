@@ -194,7 +194,7 @@ private theorem regLow_geometric (a : ℝ) (ha : 0 ≤ a) :
     rw [Real.exp_neg, inv_le_iff_one_le_mul₀ (Real.exp_pos _)]
     linarith only [Real.add_one_le_exp (2 : ℝ)]
   have heq (j : ℕ) : Real.exp (-(2 * (j : ℝ))) = Real.exp (-2 : ℝ) ^ j := by
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     congr 1
     ring
   calc
@@ -256,7 +256,7 @@ private theorem regLow_measure_chain {F : Measure ℝ≥0} [IsProbabilityMeasure
       refine (measure_disjointWitnessEvent_le hP (W a)).trans
         ((Finset.prod_le_prod fun l _ => hcell _).trans ?_)
       rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin, ← ENNReal.ofReal_pow
-        (Real.exp_nonneg _), ← Real.exp_nat_mul]
+        (Real.exp_nonneg _), ← Real.exp_natCast_mul]
       exact ENNReal.ofReal_le_ofReal (Real.exp_le_exp.mpr
         (by nlinarith only [mul_le_mul_of_nonneg_left hJ' (show 0 ≤ ρ by linarith)]))
     · dsimp only [E]
@@ -278,7 +278,7 @@ private theorem regLow_measure_chain {F : Measure ℝ≥0} [IsProbabilityMeasure
       calc
         _ ≤ (I.card : ℝ) * (Real.exp (ρ - 2)) ^ j * Real.exp (-(ρ * ((j : ℝ) + k))) := by gcongr
         _ = _ := by
-          rw [← Real.exp_nat_mul, mul_assoc, ← Real.exp_add, mul_assoc, ← Real.exp_add]
+          rw [← Real.exp_natCast_mul, mul_assoc, ← Real.exp_add, mul_assoc, ← Real.exp_add]
           congr 2
           ring
 

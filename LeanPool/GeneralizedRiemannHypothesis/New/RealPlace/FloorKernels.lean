@@ -31,9 +31,11 @@ variable {R ι} {𝔰 : Shape} [CommRing R] [StarRing R] [TopologicalSpace R] [M
   Level ι T m} {x g y s k d} (hk : F.IsPairingKernel j k d)
 
 lemma exists_ne_zero_of_pivotModulus (h : F.pivotModulus l k g y ≠ 0) : ∃ x ∈ GT l,
-  k (x * g) (x * y) ≠ 0 := (exists_ne_zero_of_ae ae_floorMeasure_mem h).elim fun σ
-  h ↦ by grind [exists_ne_zero_of_ae (ae_descConv_mem ae_floorMeasure_mem) (ne_bot_of_le_ne_bot h.2
-  (eNorm_integral_le_lintegral_eNorm _)), mul_mem, =_ mul_assoc, eNorm_zero]
+  k (x * g) (x * y) ≠ 0 := by
+  obtain ⟨σ, hσ, h⟩ := exists_ne_zero_of_ae ae_floorMeasure_mem h
+  obtain ⟨τ, hτ, h⟩ := exists_ne_zero_of_ae (ae_descConv_mem ae_floorMeasure_mem)
+    (ne_bot_of_le_ne_bot h (eNorm_integral_le_lintegral_eNorm _))
+  exact ⟨τ * σ, mul_mem (floorGroup_anti l.le_succ hτ) hσ, fun e ↦ h (by simp [← mul_assoc, e])⟩
 
 lemma lintegral_upperPairing_sq_le (hl : l ≤ 𝔰.ϱ) : ∫⁻ σ, ‖F.upperPairing (l + 1) k (σ * g)
   (σ * (g * x))‖ₑ ^ 2 ∂F.floorMeasure l ≤ F.weightedSquareSum k x l g
@@ -74,11 +76,15 @@ lemma upperPairing_invariant (hl : j ≤ l) (hs : s ∈ unitriGroup l ⊓ GT j) 
     have := @hk.law 𝔰.n s s
     simp_all [upperPairing, descConv, unipotentBelow_eq_besselU, hk.conj_eq_self,
       unitriGroup_top_eq_besselU.le (unitriGroup_anti (by lia) hs.1)]
-  | succ =>
+  | succ _ ih =>
     repeat rw [hk.upperPairing_eq_integral_succ.2]
     apply IdentDistrib.integral_eq ⟨_, _, ext_of_lintegral _ fun _ _ ↦ by
       rw [lintegral_map, eq_comm, lintegral_map, ← lintegral_floorMeasure_mul_right
-        (floorGroup_anti hl) _ hs] <;> first | fun_prop | grind [mul_assoc]⟩ <;> fun_prop
+        (floorGroup_anti hl) _ hs]
+      all_goals try fun_prop
+      · simp only [mul_assoc]
+      · exact fun γ hγ x ↦ congrArg _ (by
+          simpa only [mul_assoc] using ih (hl.trans l.le_succ) hγ (by lia))⟩ <;> fun_prop
 
 @[fun_prop] lemma measurable_weightedSquareSum : Measurable ↿(F.weightedSquareSum k · l ·) := by
   fun_induction F.weightedSquareSum k 1 l 1 <;> unfold weightedSquareSum <;>
@@ -100,8 +106,14 @@ lemma weightedSquareSum_invariant_support x : (unitriGroup j).FixesLeft
       not_le, ite_eq_right, implies_true, and_self]
   use fun s h g ↦ .trans (by simp) (lintegral_floorMeasure_mul_right le_top
     (by simp_all [hk.weightedSquare_invariant_support, hk.mono]) ⟨h, ⟨⟩⟩)
-  grind [exists_ne_zero_of_ae F.ae_floorMeasure_mem, hk.weightedSquare_invariant_support.2, mono,
-    add_zero, IsNear.of_floorGroup_mul]
+  rename_i ih
+  intro g far
+  by_contra nonzero
+  obtain ⟨σ, hσ, h⟩ := exists_ne_zero_of_ae F.ae_floorMeasure_mem nonzero
+  have far' : ¬F.IsNear (_ + 1) (σ * g) := fun near ↦
+    far (IsNear.of_floorGroup_mul near hσ (Nat.le_succ _))
+  exact h (by rw [hk.weightedSquare_invariant_support.2 _ far',
+    (ih (hk.mono (Nat.le_succ _))).2 _ far', add_zero])
 
 /-- Cauchy–Schwarz on floor l, for a kernel k (`Level.IsPairingKernel`). If |k_{l+1}(σg, σy)|² ≤
 u(σg)v(σ) on H_l, with u, v measurable and u of mass ≤ K on near points (`Level.FloorMassLe`),
@@ -112,8 +124,11 @@ lemma pivotModulus_sq_le {u v} (hK : F.FloorMassLe l K u) (h :
   Measurable v := by fun_prop) : F.pivotModulus l k g y ^ 2 ≤ K * ∫⁻ σ, v σ ∂F.floorMeasure l := by
   nth_grw 1 [pivotModulus, ← lintegral_floorMeasure_congr rfl eqOn_indicator,
     ← setLIntegral_eq_of_support_subset, sq_lintegral_le, hK g, restrict_le_self]
-  repeat first | fun_prop | simp [indicator, subset_def]; grind [isNear_of_upperPairing_ne_zero,
-    zero_le]
+  all_goals first
+    | fun_prop
+    | exact fun σ hσ ↦ hk.isNear_of_upperPairing_ne_zero (y := σ * y) fun e ↦
+        hσ (by simp [indicator, e])
+    | exact fun σ ↦ by by_cases hσ : σ ∈ GT l <;> simp [indicator, hσ, h σ]
 
 lemma selfNorm_eq_add_succ (hl : l ≤ 𝔰.ϱ) : F.selfNorm l k x = ∫⁻ g, F.weightedSquare l k x
   g ∂descConv F.floorMeasure 0 (l + 1) + F.selfNorm (l + 1) k x := by erw [← lintegral_add_left,

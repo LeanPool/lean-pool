@@ -401,7 +401,7 @@ theorem oneGrid_lattice_moment_le (d : ℕ) (hd : 2 ≤ d) (γ : ℝ)
     have hp := pow_le_pow_left₀ (norm_nonneg _)
       (Annealed.adaptedMean_order_consequences d hd P γ E Ψ K S hstat hdag
         jStar hjStar metric hmetric j m hj hjm).2.2.2.1 Q
-    simpa only [Real.exp_nat_mul] using! hp
+    simpa only [Real.exp_natCast_mul] using! hp
   have hi : (∫ a, v m z a ∂P) ≤
       Real.exp ((Q : ℝ) * detIncrement P q j m) * ∫ a, v j z a ∂P := by
     rw [← integral_const_mul]

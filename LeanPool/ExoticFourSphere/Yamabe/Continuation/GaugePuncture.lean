@@ -59,7 +59,7 @@ private theorem by_blending [NormalSpace B] [ParacompactSpace B]
   refine ⟨⟨i, decode.comp g, ?_, small g hg₀⟩, fun _ => rfl⟩
   let H : I × A → E := fun p => (1 - (p.1 : ℝ)) • g₀ (i p.2) + (p.1 : ℝ) • enc p.2
   have hH (p) : H p ∈ cell (i p.2) :=
-    cvx _ (hg₀ _) (self_hit _) (sub_nonneg.mpr p.1.2.2) p.1.2.1 (sub_add_cancel _ _)
+    cvx _ (hg₀ _) (self_hit _) (sub_nonneg.mpr p.1.property.2) p.1.property.1 (sub_add_cancel _ _)
   refine ⟨⟨⟨fun p => decode ⟨H p, _, hH p⟩, by unfold H; fun_prop⟩, ?_, ?_⟩⟩
   · intro a
     change decode _ = decode (g (i a))
@@ -178,9 +178,9 @@ public theorem EvaluationModel.split [IsTopologicalGroup G] [PreconnectedSpace G
     apply c.eventually
     exact P.open_tube.mem_nhds (show P.val x (f 1) ∈ _ from one x ▸ P.mem_tube 1)
   obtain ⟨V, hV, oV, mV⟩ := mem_nhds_iff.mp heu
-  have in_tube (v : V) (x) : P.val x (f v.val) ∈ P.tube := hV v.2 x trivial
+  have in_tube (v : V) (x) : P.val x (f v.val) ∈ P.tube := hV v.property x trivial
   refine split_translate _ oV mV ⟨fun v => P.lift (f v.val),
-    P.lift_cont.comp_continuous (cf.comp continuous_subtype_val) in_tube⟩ ?_ _
+    P.lift_cont.comp_continuous (cf.comp continuous_subtypeVal) in_tube⟩ ?_ _
   intro v
   exact (P.lift_spec _ (in_tube v) b).trans (by rw [base, P.retract])
 
@@ -305,7 +305,7 @@ private def decode : C(P.Cells r, (P.ev b).ker) where
   toFun d := ⟨P.lift d.val, show P.ev b _ = 1 from by
     rw [P.lift_spec _ (P.cells_tube cover d), P.cells_center d, P.retract]⟩
   continuous_toFun :=
-    (P.lift_cont.comp_continuous continuous_subtype_val (P.cells_tube cover)).subtype_mk _
+    (P.lift_cont.comp_continuous continuous_subtypeVal (P.cells_tube cover)).subtype_mk _
 
 variable [IsTopologicalGroup G] [CompactSpace X] [T2Space X]
 
@@ -318,7 +318,7 @@ private theorem small (hr : 0 < r) (g : C(BasedMap b G, P.Cells r))
     (1 - (p.1 : ℝ)) • P.val x (g p.2).val + (p.1 : ℝ) • P.ρ (p.2 x)
   have hw (p) (x) : w p x ∈ P.window r p.2 x :=
     P.window_convex _ _ _ (hg _ x) (P.target hr _ _)
-      (sub_nonneg.mpr p.1.2.2) p.1.2.1 (sub_add_cancel _ _)
+      (sub_nonneg.mpr p.1.property.2) p.1.property.1 (sub_add_cancel _ _)
   have cw : Continuous (fun z : (I × BasedMap b G) × X => P.r (w z.1 z.2)) := by
     refine P.cont_r.comp_continuous (f := fun z : (I × BasedMap b G) × X =>
       w z.1 z.2) ?_ (fun z => cover _ _ (hw _ _))
@@ -351,7 +351,7 @@ public theorem model [CompactSpace G] [MetrizableSpace G] :
     P.open_tube (range_subset_iff.mpr P.mem_tube)
   have hcov : ∀ f x, P.window r f x ⊆ P.tube :=
     fun f x _ h => sub (Metric.ball_subset_thickening (mem_range_self (f x)) r h.1)
-  let enc : C((P.ev b).ker, D) := ⟨_, P.encode.continuous.comp continuous_subtype_val⟩
+  let enc : C((P.ev b).ker, D) := ⟨_, P.encode.continuous.comp continuous_subtypeVal⟩
   have self_hit (s) : enc s ∈ P.cell r (P.toBasedMap s) := by
     intro x
     change P.val x (P.encode s.val) ∈ _

@@ -229,7 +229,7 @@ noncomputable def principalKakutaniEquiv
   haveI : Nontrivial ↥(principal e) := by
     refine ⟨⟨0, ⟨e, self_mem_principal e⟩, ?_⟩⟩
     intro h
-    exact (ne_of_gt he) (by simpa using (congrArg Subtype.val h).symm)
+    exact (ne_of_gt he) (congrArg Subtype.val h).symm
   exact AMSpaceWithUnit.kakutaniEquiv ↥(principal e)
 
 end OrderIdeal

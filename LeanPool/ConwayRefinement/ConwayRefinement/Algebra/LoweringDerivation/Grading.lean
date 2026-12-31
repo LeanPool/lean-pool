@@ -135,9 +135,9 @@ theorem exists_decompose_eq_sum_of_mem_span {S : Set R} (e : S → NatOrdinal)
   classical
   obtain ⟨n, c, g, hsum⟩ := Submodule.mem_span_set'.mp hx
   let κ := {i : Fin n // ∃ β, β + e (g i) = δ}
-  choose β hβ using fun k : κ ↦ k.2
-  refine ⟨κ, inferInstance, fun k ↦ g k.1, fun k ↦ (DirectSum.decompose 𝒜 (c k.1) (β k) : R), β,
-    fun k ↦ (DirectSum.decompose 𝒜 (c k.1) (β k)).2, hβ, ?_⟩
+  choose β hβ using fun k : κ ↦ k.property
+  refine ⟨κ, inferInstance, fun k ↦ g k.val, fun k ↦ (DirectSum.decompose 𝒜 (c k.val) (β k) : R), β,
+    fun k ↦ (DirectSum.decompose 𝒜 (c k.val) (β k)).property, hβ, ?_⟩
   let β' : Fin n → NatOrdinal := fun i ↦
     if hP : ∃ β, β + e (g i) = δ then β ⟨i, hP⟩ else 0
   have hterm : ∀ i : Fin n, (DirectSum.decompose 𝒜 (c i • (g i : R)) δ : R) =
@@ -152,7 +152,7 @@ theorem exists_decompose_eq_sum_of_mem_span {S : Set R} (e : S → NatOrdinal)
     Finset.sum_congr rfl fun i _ ↦ hterm i, ← Finset.sum_filter,
     Finset.sum_subtype (Finset.univ.filter fun i : Fin n ↦ ∃ β, β + e (g i) = δ)
       (p := fun i : Fin n ↦ ∃ β, β + e (g i) = δ) (fun i ↦ by simp)]
-  exact Finset.sum_congr rfl fun k _ ↦ by rw [show β' k.1 = β k from dite_eq_left k.2]
+  exact Finset.sum_congr rfl fun k _ ↦ by rw [show β' k.val = β k from dite_eq_left k.property]
 
 /-- A homogeneous element of `I_{≥j} ∩ A_δ` is a finite sum of products `a * b` with `a ∈ A_e`,
 `e ≥ j` finite, and `b` homogeneous of a degree `β` with `e ⊕ β = δ`. -/
@@ -162,7 +162,8 @@ theorem exists_homogeneous_presentation {j : ℕ} {δ : NatOrdinal} {x : R} (hx�
       (∀ k, j ≤ e k) ∧ (∀ k, a k ∈ 𝒜 (e k : NatOrdinal)) ∧
         (∀ k, b k ∈ 𝒜 (β k)) ∧ (∀ k, (e k : NatOrdinal) + β k = δ) ∧
         x = ∑ k, a k * b k := by
-  choose e hje hge using fun g : idealGEGenerators 𝒜 j ↦ (mem_idealGEGenerators_iff 𝒜 j g).mp g.2
+  choose e hje hge using fun g : idealGEGenerators 𝒜 j ↦
+    (mem_idealGEGenerators_iff 𝒜 j g).mp g.property
   obtain ⟨κ, _, g, r, β, hr, hβ, hx'⟩ := exists_decompose_eq_sum_of_mem_span 𝒜
     (fun g ↦ (e g : NatOrdinal)) hge (by rwa [idealGE_eq_span] at hx) δ
   refine ⟨κ, inferInstance, fun k ↦ e (g k), fun k ↦ g k, r, β, fun k ↦ hje (g k),
@@ -279,7 +280,7 @@ theorem fibreGrade_isInternal : DirectSum.IsInternal (fibreGrade 𝒜) := by
   · refine iSupIndep_of_dfinsupp_lsum_injective _ ?_
     rw [injective_iff_map_eq_zero]
     intro v hv
-    choose x hx hxv using fun α ↦ exists_mem_of_mem_fibreGrade 𝒜 (v α).2
+    choose x hx hxv using fun α ↦ exists_mem_of_mem_fibreGrade 𝒜 (v α).property
     -- the sum of the lifts lies in `I`, hence so does each homogeneous component
     have hsum : ∑ α ∈ v.support, x α ∈ fibreIdeal 𝒜 := by
       rw [← fibreMap_eq_zero_iff, map_sum]
@@ -308,7 +309,7 @@ theorem fibreGrade_isInternal : DirectSum.IsInternal (fibreGrade 𝒜) := by
     obtain ⟨x, rfl⟩ := fibreMap_surjective 𝒜 c
     rw [← DirectSum.sum_support_decompose 𝒜 x, map_sum]
     exact Submodule.sum_mem _ fun α _ ↦ Submodule.mem_iSup_of_mem α
-      (fibreMap_mem_fibreGrade 𝒜 (DirectSum.decompose 𝒜 x α).2)
+      (fibreMap_mem_fibreGrade 𝒜 (DirectSum.decompose 𝒜 x α).property)
 
 instance : SetLike.GradedMonoid (fibreGrade 𝒜) where
   one_mem := by

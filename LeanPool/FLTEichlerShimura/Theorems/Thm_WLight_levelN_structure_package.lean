@@ -167,7 +167,7 @@ lemma denomZ_ne_zero (γ : SL(2, ℤ)) (τ : ℍ) : denomZ γ (τ : ℂ) ≠ 0 :
     rw [denomZ, hc0] at this
     simpa using this
   have hdet : γ 0 0 * γ 1 1 - γ 0 1 * γ 1 0 = 1 := by
-    have := γ.2; rwa [Matrix.det_fin_two] at this
+    have := γ.property; rwa [Matrix.det_fin_two] at this
   rw [hc0, hd0] at hdet
   simp at hdet
 
@@ -265,12 +265,12 @@ lemma vecMulSL_ne_zero {N : ℕ} {a : Fin 2 → ZMod N} (ha : a ≠ 0) (γ : SL(
 abbrev FrickeIdx (N : ℕ) : Type := {a : Fin 2 → ZMod N // a ≠ 0}
 
 theorem mdifferentiable_frickeF {N : ℕ} [NeZero N] (i : FrickeIdx N) :
-    MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (frickeF N i.1) :=
-  (r4a_package N).2.2.1 i.1 i.2
+    MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (frickeF N i.val) :=
+  (r4a_package N).2.2.1 i.val i.property
 
 theorem frickeF_eq_imp {N : ℕ} [NeZero N] (a b : FrickeIdx N)
-    (h : frickeF N a.1 = frickeF N b.1) : b.1 = a.1 ∨ b.1 = -a.1 :=
-  (r4a_package N).2.2.2.2.2.1 a.1 b.1 a.2 b.2 h
+    (h : frickeF N a.val = frickeF N b.val) : b.val = a.val ∨ b.val = -a.val :=
+  (r4a_package N).2.2.2.2.2.1 a.val b.val a.property b.property h
 
 theorem mem_Gamma_or_neg_mem_of_vecMulSL {N : ℕ} [NeZero N] (γ : SL(2, ℤ))
     (h : ∀ a : Fin 2 → ZMod N, a ≠ 0 → vecMulSL N a γ = a ∨ vecMulSL N a γ = -a) :
@@ -300,7 +300,7 @@ theorem mem_Gamma_or_neg_mem_of_vecMulSL {N : ℕ} [NeZero N] (γ : SL(2, ℤ))
     simp [CongruenceSubgroup.Gamma_one_top]
 
 theorem frickeF_faithful {N : ℕ} [NeZero N] (γ : SL(2, ℤ))
-    (h : ∀ i : FrickeIdx N, ∀ τ : ℍ, frickeF N i.1 (γ • τ) = frickeF N i.1 τ) :
+    (h : ∀ i : FrickeIdx N, ∀ τ : ℍ, frickeF N i.val (γ • τ) = frickeF N i.val τ) :
     γ ∈ CongruenceSubgroup.Gamma N ∨ -γ ∈ CongruenceSubgroup.Gamma N := by
   refine mem_Gamma_or_neg_mem_of_vecMulSL γ fun a ha ↦ ?_
   have hfun : frickeF N a = frickeF N (vecMulSL N a γ) := by
@@ -319,11 +319,11 @@ open scoped MatrixGroups Manifold
 theorem frickeF_integral_over_j (N : ℕ) [NeZero N] :
     ∃ P : ℕ → Polynomial ℂ,
       ∀ (i : FrickeIdx N) (τ : ℍ),
-        frickeF N i.1 τ ^ (N ^ 2 - 1) +
+        frickeF N i.val τ ^ (N ^ 2 - 1) +
           ∑ k ∈ Finset.range (N ^ 2 - 1),
-            Polynomial.eval (j τ) (P k) * frickeF N i.1 τ ^ k = 0 := by
+            Polynomial.eval (j τ) (P k) * frickeF N i.val τ ^ k = 0 := by
   obtain ⟨P, -, hP⟩ := (r4b_package N).2.2
-  exact ⟨P, fun i τ => hP i.1 i.2 τ⟩
+  exact ⟨P, fun i τ => hP i.val i.property τ⟩
 
 end B6Instance
 
@@ -406,9 +406,9 @@ lemma poleBounded_j : PoleBounded j := by
   exact (r4b_package 1).1
 
 lemma poleBounded_frickeF {N : ℕ} [NeZero N] (i : FrickeIdx N) :
-    PoleBounded (frickeF N i.1) := by
+    PoleBounded (frickeF N i.val) := by
   rw [PoleBounded, CuspForm.coe_discriminant]
-  exact (r4b_package N).2.1 i.1 i.2
+  exact (r4b_package N).2.1 i.val i.property
 
 theorem eq_polynomial_j_of_invariant_of_mem_adjoin {S : Set (ℍ → ℂ)}
     (hS : ∀ f ∈ S, PoleBounded f) {a : ℍ → ℂ} (ha : a ∈ Algebra.adjoin ℂ S)
@@ -499,13 +499,13 @@ lemma smul_frickeF {N : ℕ} [NeZero N] (γ : SL(2, ℤ)) (a : Fin 2 → ZMod N)
     γ • frickeF N a = frickeF N (vecMulSL N a γ⁻¹) := by
   funext τ; rw [sl_smul_apply, frickeF_slash]
 
-def levelGen (N : ℕ) : Set (ℍ → ℂ) := insert j (Set.range fun i : FrickeIdx N ↦ frickeF N i.1)
+def levelGen (N : ℕ) : Set (ℍ → ℂ) := insert j (Set.range fun i : FrickeIdx N ↦ frickeF N i.val)
 
 def levelRing (N : ℕ) : Subalgebra ℂ (ℍ → ℂ) := Algebra.adjoin ℂ (levelGen N)
 
 lemma j_mem_levelRing (N : ℕ) : j ∈ levelRing N := Algebra.subset_adjoin (Set.mem_insert _ _)
 
-lemma frickeF_mem_levelRing {N : ℕ} (i : FrickeIdx N) : frickeF N i.1 ∈ levelRing N :=
+lemma frickeF_mem_levelRing {N : ℕ} (i : FrickeIdx N) : frickeF N i.val ∈ levelRing N :=
   Algebra.subset_adjoin (Set.mem_insert_of_mem _ ⟨i, rfl⟩)
 
 lemma mdifferentiable_j : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) j :=
@@ -521,8 +521,8 @@ lemma levelRing_le_HolFn (N : ℕ) [NeZero N] : levelRing N ≤ HolFn :=
 
 scoped instance (N : ℕ) [NeZero N] : IsDomain ↥(levelRing N) := by
   have : NoZeroDivisors ↥(levelRing N) := ⟨fun {f g} h ↦ by
-    rcases HolFn.eq_zero_or_eq_zero_of_mul_eq_zero (levelRing_le_HolFn N f.2)
-      (levelRing_le_HolFn N g.2) (congrArg Subtype.val h) with e | e
+    rcases HolFn.eq_zero_or_eq_zero_of_mul_eq_zero (levelRing_le_HolFn N f.property)
+      (levelRing_le_HolFn N g.property) (congrArg Subtype.val h) with e | e
     · exact Or.inl (Subtype.ext e)
     · exact Or.inr (Subtype.ext e)⟩
   have : Nontrivial ↥(levelRing N) :=
@@ -534,7 +534,7 @@ lemma smul_mem_levelGen {N : ℕ} [NeZero N] (γ : SL(2, ℤ)) {f : ℍ → ℂ}
   rcases hf with rfl | ⟨i, rfl⟩
   · rw [smul_j]; exact Set.mem_insert _ _
   · rw [smul_frickeF]
-    exact Set.mem_insert_of_mem _ ⟨⟨_, vecMulSL_ne_zero i.2 γ⁻¹⟩, rfl⟩
+    exact Set.mem_insert_of_mem _ ⟨⟨_, vecMulSL_ne_zero i.property γ⁻¹⟩, rfl⟩
 
 theorem smul_mem_levelRing {N : ℕ} [NeZero N] (γ : SL(2, ℤ)) {f : ℍ → ℂ}
     (hf : f ∈ levelRing N) : γ • f ∈ levelRing N := by
@@ -546,13 +546,13 @@ theorem smul_mem_levelRing {N : ℕ} [NeZero N] (γ : SL(2, ℤ)) {f : ℍ → �
   | mul x y _ _ hx hy => rw [smul_mul']; exact Subalgebra.mul_mem _ hx hy
 
 scoped instance levelRingAction (N : ℕ) [NeZero N] : MulSemiringAction SL(2, ℤ) ↥(levelRing N) where
-  smul γ f := ⟨γ • f.1, smul_mem_levelRing γ f.2⟩
-  one_smul f := Subtype.ext (one_smul _ f.1)
-  mul_smul γ δ f := Subtype.ext (mul_smul γ δ f.1)
+  smul γ f := ⟨γ • f.val, smul_mem_levelRing γ f.property⟩
+  one_smul f := Subtype.ext (one_smul _ f.val)
+  mul_smul γ δ f := Subtype.ext (mul_smul γ δ f.val)
   smul_zero γ := Subtype.ext (smul_zero γ)
-  smul_add γ f g := Subtype.ext (smul_add γ f.1 g.1)
+  smul_add γ f g := Subtype.ext (smul_add γ f.val g.val)
   smul_one γ := Subtype.ext (smul_one γ)
-  smul_mul γ f g := Subtype.ext (smul_mul' γ f.1 g.1)
+  smul_mul γ f g := Subtype.ext (smul_mul' γ f.val g.val)
 
 @[scoped simp] lemma levelRing_coe_smul {N : ℕ} [NeZero N] (γ : SL(2, ℤ)) (f : ↥(levelRing N)) :
     ((γ • f : ↥(levelRing N)) : ℍ → ℂ) = γ • (f : ℍ → ℂ) := rfl
@@ -572,11 +572,12 @@ lemma mem_levelFixer_iff {N : ℕ} [NeZero N] (γ : SL(2, ℤ)) :
   rfl
 
 lemma mem_levelFixer_iff_frickeF {N : ℕ} [NeZero N] (γ : SL(2, ℤ)) :
-    γ ∈ levelFixer N ↔ ∀ (i : FrickeIdx N) (τ : ℍ), frickeF N i.1 (γ • τ) = frickeF N i.1 τ := by
+    γ ∈ levelFixer N ↔ ∀ (i : FrickeIdx N) (τ : ℍ), frickeF N i.val (γ • τ) = frickeF N i.val τ :=
+        by
   rw [mem_levelFixer_iff]
   constructor
   · intro h i τ
-    have e := congrArg Subtype.val (h (γ⁻¹ • ⟨frickeF N i.1, frickeF_mem_levelRing i⟩))
+    have e := congrArg Subtype.val (h (γ⁻¹ • ⟨frickeF N i.val, frickeF_mem_levelRing i⟩))
     rw [← mul_smul, mul_inv_cancel, one_smul, levelRing_coe_smul] at e
     have := congrFun e τ
     rw [sl_smul_apply, inv_inv] at this
@@ -599,7 +600,7 @@ lemma mem_levelFixer_iff_frickeF {N : ℕ} [NeZero N] (γ : SL(2, ℤ)) :
     | mul x y _ _ hx hy => rw [smul_mul', hx, hy]
 
 lemma Gamma_le_levelFixer (N : ℕ) [NeZero N] : CongruenceSubgroup.Gamma N ≤ levelFixer N :=
-  fun _ hγ ↦ (mem_levelFixer_iff_frickeF _).mpr fun i τ ↦ frickeF_invariant_Gamma i.1 hγ τ
+  fun _ hγ ↦ (mem_levelFixer_iff_frickeF _).mpr fun i τ ↦ frickeF_invariant_Gamma i.val hγ τ
 
 theorem mem_levelFixer_iff_pm {N : ℕ} [NeZero N] (γ : SL(2, ℤ)) :
     γ ∈ levelFixer N ↔ γ ∈ CongruenceSubgroup.Gamma N ∨ -γ ∈ CongruenceSubgroup.Gamma N := by
@@ -611,7 +612,7 @@ theorem mem_levelFixer_iff_pm {N : ℕ} [NeZero N] (γ : SL(2, ℤ)) :
       rw [this, mem_levelFixer_iff_frickeF]
       intro i τ
       rw [ModularGroup.SL_neg_smul]
-      exact frickeF_invariant_Gamma i.1 h τ
+      exact frickeF_invariant_Gamma i.val h τ
 
 scoped instance (N : ℕ) [NeZero N] : (levelFixer N).FiniteIndex :=
   Subgroup.finiteIndex_of_le (Gamma_le_levelFixer N)
@@ -673,7 +674,8 @@ theorem levelRing_fixed_eq_aeval_j {N : ℕ} [NeZero N] (a : ↥(levelRing N))
     funext τ
     rw [ModularForm.SL_slash_apply, neg_zero, zpow_zero, mul_one]
     exact (sl_smul_eq_self_iff _).mp ha' γ τ
-  obtain ⟨P, hP⟩ := eq_polynomial_j_of_invariant_of_mem_adjoin (levelGen_poleBounded N) a.2 hinv
+  obtain ⟨P, hP⟩ := eq_polynomial_j_of_invariant_of_mem_adjoin (levelGen_poleBounded N) a.property
+      hinv
   exact ⟨P, Subtype.ext (by rw [coe_aeval_jA]; exact hP)⟩
 
 end B5_carrier
@@ -797,14 +799,14 @@ theorem solution
     simp only [A_N]
     congr 1
     refine congrArg (insert j) (Set.ext fun g ↦ ?_)
-    exact ⟨fun ⟨v, hv, hg⟩ ↦ ⟨⟨v, hv⟩, hg.symm⟩, fun ⟨i, hi⟩ ↦ ⟨i.1, i.2, hi.symm⟩⟩
+    exact ⟨fun ⟨v, hv, hg⟩ ↦ ⟨⟨v, hv⟩, hg.symm⟩, fun ⟨i, hi⟩ ↦ ⟨i.val, i.property, hi.symm⟩⟩
   have hvm : vecMul = vecMulSL N := rfl
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
   · rw [hvm]
     ext γ
     simp only [Set.mem_ofPred_eq]
     rw [← mem_levelFixer_iff_pm γ, mem_levelFixer_iff_frickeF γ]
-    exact ⟨fun h i τ ↦ (frickeF_slash i.1 γ τ).trans (congrFun (h i.1 i.2) τ),
+    exact ⟨fun h i τ ↦ (frickeF_slash i.val γ τ).trans (congrFun (h i.val i.property) τ),
       fun h v hv ↦ funext fun τ ↦ (frickeF_slash v γ τ).symm.trans (h ⟨v, hv⟩ τ)⟩
   · intro a b haA hbA hb0 hinv; rw [hAN] at haA hbA
     exact r5_fixed_frac_polynomial haA hbA hb0 hinv

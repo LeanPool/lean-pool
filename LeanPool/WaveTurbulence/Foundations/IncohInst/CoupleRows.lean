@@ -32,7 +32,7 @@ variable {G : Garden 2} {Q : RegCpl}
 theorem coupleNodeRow_eval (hQ : Q.Decodes G) (a : GNode G.tree)
     {V : Type} [AddCommGroup V] (u : MomentumCoordinate Q.links.length → V) :
     momentumRowEval u (coupleNodeRow hQ a) =
-      (decOfParams hQ (u none) (fun j => (u (some (j, 0)), u (some (j, 1))))).1 a := by
+      (decOfParams hQ (u none) (fun j => (u (some (j, 0)), u (some (j, 1))))).val a := by
   rw [(node_linear hQ a).choose_spec.choose_spec]
   change (∑ j, coupleNodeRow hQ a j • u j) = _
   simp only [coupleNodeRow, Fintype.sum_option, one_smul, Fintype.sum_prod_type,
@@ -52,7 +52,7 @@ theorem coupleNodeRow_root (hQ : Q.Decodes G) (i : Fin 2) :
   apply momentumRow_eq_of_eval
   intro u
   rw [coupleNodeRow_eval, momentumRowEval_unit]
-  exact (decOfParams hQ (u none) (fun j => (u (some (j, 0)), u (some (j, 1))))).2.2 i
+  exact (decOfParams hQ (u none) (fun j => (u (some (j, 0)), u (some (j, 1))))).property.2 i
 
 /-- The source alternating parent relation holds as an exact integer row identity. -/
 theorem coupleNodeRow_parent (hQ : Q.Decodes G) (b : GBranch G.tree) :
@@ -62,7 +62,7 @@ theorem coupleNodeRow_parent (hQ : Q.Decodes G) (b : GBranch G.tree) :
   intro u
   rw [map_add, map_sub]
   simp only [coupleNodeRow_eval]
-  exact (decOfParams hQ (u none) (fun j => (u (some (j, 0)), u (some (j, 1))))).2.1.1 b
+  exact (decOfParams hQ (u none) (fun j => (u (some (j, 0)), u (some (j, 1))))).property.1.1 b
 
 /-- Paired source leaves have exactly the same integer momentum row. -/
 theorem coupleNodeRow_pair (hQ : Q.Decodes G) (a : GLeaf G.tree) :
@@ -70,7 +70,7 @@ theorem coupleNodeRow_pair (hQ : Q.Decodes G) (a : GLeaf G.tree) :
   apply momentumRow_eq_of_eval
   intro u
   simp only [coupleNodeRow_eval]
-  exact (decOfParams hQ (u none) (fun j => (u (some (j, 0)), u (some (j, 1))))).2.1.2 a
+  exact (decOfParams hQ (u none) (fun j => (u (some (j, 0)), u (some (j, 1))))).property.1.2 a
 
 /-- The chosen source link's first momentum difference is the first free coordinate. -/
 theorem coupleNodeRow_link_x (hQ : Q.Decodes G) (j : Fin Q.links.length) :
@@ -81,7 +81,7 @@ theorem coupleNodeRow_link_x (hQ : Q.Decodes G) (j : Fin Q.links.length) :
   rw [map_sub, coupleNodeRow_eval, coupleNodeRow_eval, momentumRowEval_unit]
   have he := congrArg (fun θ => (θ j).1) (decParams_decOfParams hQ (u none)
     (fun j => (u (some (j, 0)), u (some (j, 1)))))
-  change xv (extend _) (chosenBranch hQ j).1 = _ at he
+  change xv (extend _) (chosenBranch hQ j).val = _ at he
   rw [xv_extend] at he
   exact he
 
@@ -94,7 +94,7 @@ theorem coupleNodeRow_link_y (hQ : Q.Decodes G) (j : Fin Q.links.length) :
   rw [map_sub, coupleNodeRow_eval, coupleNodeRow_eval, momentumRowEval_unit]
   have he := congrArg (fun θ => (θ j).2) (decParams_decOfParams hQ (u none)
     (fun j => (u (some (j, 0)), u (some (j, 1)))))
-  change yv (extend _) (chosenBranch hQ j).1 = _ at he
+  change yv (extend _) (chosenBranch hQ j).val = _ at he
   rw [yv_extend] at he
   exact he
 

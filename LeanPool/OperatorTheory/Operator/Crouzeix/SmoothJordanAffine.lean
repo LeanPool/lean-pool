@@ -7,7 +7,11 @@ module
 
 
 public import LeanPool.OperatorTheory.Operator.Crouzeix.SmoothApprox
+public import Mathlib.Analysis.Calculus.ContDiff.Basic
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Analysis.Convex.ContinuousLinearEquiv
+import Mathlib.Analysis.Calculus.Deriv.Add
+import Mathlib.Analysis.Calculus.Deriv.Comp
 
 /-!
 # Affine transport of smooth Jordan domains

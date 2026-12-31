@@ -159,12 +159,12 @@ the one-cube a.e. result on each selected index and assemble them with
 theorem exists_countable_sourceAffineCubeCoverIndex_of_isOpen
     {n : ℕ} {Ω : Set (SourceCubeSpace n)} (hΩ : IsOpen Ω) :
     ∃ I : Set (SourceAffineCubeCoverIndex n Ω), I.Countable ∧
-      Ω ⊆ ⋃ i ∈ I, sourceAffineCubeImage n i.1.1 i.1.2 1 := by
+      Ω ⊆ ⋃ i ∈ I, sourceAffineCubeImage n i.val.1 i.val.2 1 := by
   let U : SourceAffineCubeCoverIndex n Ω → Set (SourceCubeSpace n) :=
-    fun i => sourceAffineCubeImage n i.1.1 i.1.2 1
+    fun i => sourceAffineCubeImage n i.val.1 i.val.2 1
   have hUopen : ∀ i, IsOpen (U i) := by
     intro i
-    exact isOpen_sourceAffineCubeImage i.1.1 (ne_of_gt i.2.1)
+    exact isOpen_sourceAffineCubeImage i.val.1 (ne_of_gt i.property.1)
   have hcover : Ω ⊆ ⋃ i, U i := by
     intro x hx
     rcases exists_affine_sourceOpenCube_one_mem_and_three_subset_of_isOpen hΩ hx with
@@ -183,12 +183,12 @@ because it leaves room to bound the pullback on `Q_3`. -/
 theorem exists_countable_sourceAffineCompactCubeCoverIndex_of_isOpen
     {n : ℕ} {Ω : Set (SourceCubeSpace n)} (hΩ : IsOpen Ω) :
     ∃ I : Set (SourceAffineCompactCubeCoverIndex n Ω), I.Countable ∧
-      Ω ⊆ ⋃ i ∈ I, sourceAffineCubeImage n i.1.1 i.1.2 1 := by
+      Ω ⊆ ⋃ i ∈ I, sourceAffineCubeImage n i.val.1 i.val.2 1 := by
   let U : SourceAffineCompactCubeCoverIndex n Ω → Set (SourceCubeSpace n) :=
-    fun i => sourceAffineCubeImage n i.1.1 i.1.2 1
+    fun i => sourceAffineCubeImage n i.val.1 i.val.2 1
   have hUopen : ∀ i, IsOpen (U i) := by
     intro i
-    exact isOpen_sourceAffineCubeImage i.1.1 (ne_of_gt i.2.1)
+    exact isOpen_sourceAffineCubeImage i.val.1 (ne_of_gt i.property.1)
   have hcover : Ω ⊆ ⋃ i, U i := by
     intro x hx
     rcases exists_affine_sourceOpenCube_one_mem_and_four_subset_of_isOpen hΩ hx with
@@ -231,17 +231,17 @@ theorem SourceAffineCompactCubeCoverIndex.convexOn_pullback_sourceOpenCube_three
     {n : ℕ} {Ω : Set (SourceCubeSpace n)} {u : SourceCubeSpace n → ℝ}
     (i : SourceAffineCompactCubeCoverIndex n Ω) (hu : ConvexOn ℝ Ω u) :
     ConvexOn ℝ (sourceOpenCube n 3)
-      (fun y : SourceCubeSpace n => u (i.1.1 + i.1.2 • y)) :=
+      (fun y : SourceCubeSpace n => u (i.val.1 + i.val.2 • y)) :=
   ConvexOn.comp_sourceAffineCube hu
-    ((sourceAffineCubeImage_subset_of_le i.1.1 i.1.2 (by norm_num)).trans i.2.2)
+    ((sourceAffineCubeImage_subset_of_le i.val.1 i.val.2 (by norm_num)).trans i.property.2)
 
 /-- The closed `Q_3` pullback of a compact-room affine cube stays inside the open domain. -/
 theorem SourceAffineCompactCubeCoverIndex.mapsTo_closedCube_three
     {n : ℕ} {Ω : Set (SourceCubeSpace n)} (i : SourceAffineCompactCubeCoverIndex n Ω) :
-    Set.MapsTo (fun y : SourceCubeSpace n => i.1.1 + i.1.2 • y)
+    Set.MapsTo (fun y : SourceCubeSpace n => i.val.1 + i.val.2 • y)
       (sourceClosedCube n 3) Ω := by
   intro y hy
-  exact i.2.2
+  exact i.property.2
     ⟨y, sourceClosedCube_subset_sourceOpenCube_of_lt (n := n) (r := 3) (R := 4)
       (by norm_num) hy, rfl⟩
 
@@ -250,9 +250,9 @@ theorem SourceAffineCompactCubeCoverIndex.continuousOn_pullback_sourceClosedCube
     {n : ℕ} {Ω : Set (SourceCubeSpace n)} {u : SourceCubeSpace n → ℝ}
     (i : SourceAffineCompactCubeCoverIndex n Ω) (hΩ : IsOpen Ω)
     (hu : ConvexOn ℝ Ω u) :
-    ContinuousOn (fun y : SourceCubeSpace n => u (i.1.1 + i.1.2 • y))
+    ContinuousOn (fun y : SourceCubeSpace n => u (i.val.1 + i.val.2 • y))
       (sourceClosedCube n 3) := by
-  have hc : Continuous (fun y : SourceCubeSpace n => i.1.1 + i.1.2 • y) := by fun_prop
+  have hc : Continuous (fun y : SourceCubeSpace n => i.val.1 + i.val.2 • y) := by fun_prop
   exact (hu.continuousOn hΩ).comp' hc.continuousOn i.mapsTo_closedCube_three
 
 /-- Boundedness on `Q_3` inherited from compact containment in an open convex domain. -/
@@ -261,7 +261,7 @@ theorem SourceAffineCompactCubeCoverIndex.boundedOn_pullback_sourceOpenCube_thre
     (i : SourceAffineCompactCubeCoverIndex n Ω) (hΩ : IsOpen Ω)
     (hu : ConvexOn ℝ Ω u) :
     BoundedOn (sourceOpenCube n 3)
-      (fun y : SourceCubeSpace n => u (i.1.1 + i.1.2 • y)) :=
+      (fun y : SourceCubeSpace n => u (i.val.1 + i.val.2 • y)) :=
   BoundedOn.sourceOpenCube_of_continuousOn_sourceClosedCube (n := n) (r := 3)
     (by norm_num) (i.continuousOn_pullback_sourceClosedCube_three hΩ hu)
 
@@ -439,11 +439,11 @@ theorem SourceAffineCompactCubeCoverIndex.ae_volume_restrict_image_secondOrderDi
     {u : SourceCubeSpace n → ℝ} (i : SourceAffineCompactCubeCoverIndex n Ω)
     (hΩ : IsOpen Ω) (hu : ConvexOn ℝ Ω u) :
     ∀ᵐ x ∂((volume : Measure (SourceCubeSpace n)).restrict
-        (sourceAffineCubeImage n i.1.1 i.1.2 1)),
+        (sourceAffineCubeImage n i.val.1 i.val.2 1)),
       SecondOrderDifferentiableAt u x := by
   exact
     ae_volume_restrict_affineImage_sourceOpenCube_secondOrderDifferentiableAt
-      (n := n) hn (u := u) (a := i.1.1) (r := i.1.2) (ne_of_gt i.2.1)
+      (n := n) hn (u := u) (a := i.val.1) (r := i.val.2) (ne_of_gt i.property.1)
       (i.boundedOn_pullback_sourceOpenCube_three hΩ hu)
       (i.convexOn_pullback_sourceOpenCube_three hu)
 
@@ -461,7 +461,7 @@ theorem ae_volume_restrict_open_secondOrderDifferentiableAt_sourceCubeSpace
       (n := n) (Ω := Ω) hΩ with
     ⟨I, hIcount, hcover⟩
   let U : I → Set (SourceCubeSpace n) :=
-    fun i => sourceAffineCubeImage n i.1.1.1 i.1.1.2 1
+    fun i => sourceAffineCubeImage n i.val.val.1 i.val.val.2 1
   have : Countable I := hIcount.to_subtype
   refine ae_restrict_of_subset_iUnion_of_ae_restrict
     (μ := (volume : Measure (SourceCubeSpace n))) (Ω := Ω) (U := U)
@@ -473,7 +473,7 @@ theorem ae_volume_restrict_open_secondOrderDifferentiableAt_sourceCubeSpace
     rcases hxcover_i with ⟨hiI, hxi⟩
     exact ⟨⟨i, hiI⟩, hxi⟩
   · intro i
-    exact i.1.ae_volume_restrict_image_secondOrderDifferentiableAt hn hΩ hu
+    exact i.val.ae_volume_restrict_image_secondOrderDifferentiableAt hn hΩ hu
 
 /-- Positive-dimensional source-coordinate version of the convex Aleksandrov a.e. statement. -/
 theorem convexAleksandrovAEStatement_sourceCubeSpace_of_one_le

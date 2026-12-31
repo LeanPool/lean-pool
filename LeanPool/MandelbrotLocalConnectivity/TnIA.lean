@@ -236,7 +236,7 @@ theorem angle (hy₀ : y₀ ∈ M) (hψ : ∀ s ∈ St ε, ψ (Φ s) = X y₀ s)
   have hj2 := hj (τ₀ - T + T) (by rw [mem_Iic]; linarith)
   have hs := hstep (τ₀ - T) (by linarith)
   have hw2 : exp (w (τ₀ - T + T)) = 2 ^ m * exp (w (τ₀ - T)) := by
-    rw [hwT _ (by linarith), exp_add, ← ofReal_exp, Real.exp_nat_mul, Real.exp_log two_pos];
+    rw [hwT _ (by linarith), exp_add, ← ofReal_exp, Real.exp_natCast_mul, Real.exp_log two_pos];
         push_cast; ring
   rw [hj1, hj2, hw2] at hs
   push_cast at hs

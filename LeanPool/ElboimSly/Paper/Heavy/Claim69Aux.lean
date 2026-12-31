@@ -33,7 +33,7 @@ theorem exists_le_of_latDist_le {A : Set (Fin d → ℤ)} (hA : A.Nonempty) {u :
   have : Nonempty A := hA.to_subtype
   have hge : ∀ a : A, (R : ℝ) + 1 ≤ ‖u - (a : Fin d → ℤ)‖ := by
     intro a
-    have h1 : (R : ℝ) < ‖u - (a : Fin d → ℤ)‖ := hcon a a.2
+    have h1 : (R : ℝ) < ‖u - (a : Fin d → ℤ)‖ := hcon a a.property
     by_contra h2
     push Not at h2
     -- all coordinates have |·| ≤ R, so the norm is ≤ R

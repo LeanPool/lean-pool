@@ -49,27 +49,27 @@ private theorem exists_inv_Icc {a b : ℝ} {f : ℝ → X} (hc : ContinuousOn f 
   classical
   by_cases hne : (Icc a b).Nonempty
   · have hcs : CompactSpace (Icc a b) := isCompact_iff_compactSpace.mp isCompact_Icc
-    have hemb : IsEmbedding (fun x : Icc a b => f x.1) :=
+    have hemb : IsEmbedding (fun x : Icc a b => f x.val) :=
       ((continuousOn_iff_continuous_domRestrict.mp hc).isClosedEmbedding
-        fun x y h => Subtype.ext (hi x.2 y.2 h)).isEmbedding
+        fun x y h => Subtype.ext (hi x.property y.property h)).isEmbedding
     let E := hemb.toHomeomorph
-    have hmem : ∀ y ∈ f '' Icc a b, y ∈ range fun x : Icc a b => f x.1 := by
+    have hmem : ∀ y ∈ f '' Icc a b, y ∈ range fun x : Icc a b => f x.val := by
       rintro _ ⟨x, hx, rfl⟩
       exact ⟨⟨x, hx⟩, rfl⟩
-    refine ⟨fun y => if hy : y ∈ f '' Icc a b then (E.symm ⟨y, hmem y hy⟩).1 else 0, ?_, ?_⟩
+    refine ⟨fun y => if hy : y ∈ f '' Icc a b then (E.symm ⟨y, hmem y hy⟩).val else 0, ?_, ?_⟩
     · rw [continuousOn_iff_continuous_domRestrict]
       have h1 : (f '' Icc a b).domRestrict
-          (fun y => if hy : y ∈ f '' Icc a b then (E.symm ⟨y, hmem y hy⟩).1 else 0) =
-          fun y : f '' Icc a b => (E.symm ⟨y.1, hmem y.1 y.2⟩).1 := by
+          (fun y => if hy : y ∈ f '' Icc a b then (E.symm ⟨y, hmem y hy⟩).val else 0) =
+          fun y : f '' Icc a b => (E.symm ⟨y.val, hmem y.val y.property⟩).val := by
         ext y
-        simp [Set.domRestrict, y.2]
+        simp [Set.domRestrict, y.property]
       rw [h1]
-      exact continuous_subtype_val.comp (E.symm.continuous.comp (Continuous.subtype_mk
-        continuous_subtype_val _))
+      exact continuous_subtypeVal.comp (E.symm.continuous.comp (Continuous.subtype_mk
+        continuous_subtypeVal _))
     · intro x hx
       have hm : f x ∈ f '' Icc a b := mem_image_of_mem f hx
       simp only [hm, dite_true]
-      have h2 : (⟨f x, hmem _ hm⟩ : range fun x : Icc a b => f x.1) = E ⟨x, hx⟩ := rfl
+      have h2 : (⟨f x, hmem _ hm⟩ : range fun x : Icc a b => f x.val) = E ⟨x, hx⟩ := rfl
       rw [h2, E.symm_apply_apply]
   · exact ⟨fun _ => 0, continuousOn_const, fun x hx => absurd ⟨x, hx⟩ hne⟩
 
@@ -275,7 +275,7 @@ theorem exists_arc_join {a b : 𝕀 → X} (ha : IsArcMap a) (hb : IsArcMap b) (
     have hp' : ∀ t, p' t = b t := fun _ => rfl
     intro s t he
     rw [Path.trans_apply, Path.trans_apply] at he
-    by_cases hs : s.1 ≤ 1 / 2 <;> by_cases ht : t.1 ≤ 1 / 2
+    by_cases hs : s.val ≤ 1 / 2 <;> by_cases ht : t.val ≤ 1 / 2
     · simp only [hs, ht, ↓reduceDIte, hp] at he
       have h1 := congrArg Subtype.val (ha.2 he)
       simp only at h1
@@ -283,12 +283,12 @@ theorem exists_arc_join {a b : 𝕀 → X} (ha : IsArcMap a) (hb : IsArcMap b) (
     · simp only [hs, ht, ↓reduceDIte, hp, hp'] at he
       have h1 := congrArg Subtype.val (hm _ _ he).2
       simp only at h1
-      have h2 : (0 : 𝕀).1 = 0 := rfl
+      have h2 : (0 : 𝕀).val = 0 := rfl
       exact absurd ht (by rw [not_le]; linarith)
     · simp only [hs, ht, ↓reduceDIte, hp', hp] at he
       have h1 := congrArg Subtype.val (hm _ _ he.symm).2
       simp only at h1
-      have h2 : (0 : 𝕀).1 = 0 := rfl
+      have h2 : (0 : 𝕀).val = 0 := rfl
       exact absurd hs (by rw [not_le]; linarith)
     · simp only [hs, ht, ↓reduceDIte, hp'] at he
       have h1 := congrArg Subtype.val (hb.2 he)
@@ -301,7 +301,7 @@ theorem exists_arc_join {a b : 𝕀 → X} (ha : IsArcMap a) (hb : IsArcMap b) (
 private noncomputable def toReal (a : 𝕀 → X) (t : ℝ) : X := a (projIcc 0 1 zero_le_one t)
 
 omit [TopologicalSpace X] [T2Space X] in
-private theorem toReal_coe (a : 𝕀 → X) (t : 𝕀) : toReal a t.1 = a t := by
+private theorem toReal_coe (a : 𝕀 → X) (t : 𝕀) : toReal a t.val = a t := by
   rw [toReal, projIcc_val]
 
 private theorem isOpen_range_of_circle {f : Circle → X} (hf : Continuous f)
@@ -346,14 +346,14 @@ private theorem circle_of_two_arcs [ConnectedSpace X] {a b : 𝕀 → X}
     (hch : ∀ x : X, ∃ ψ : ℝ → X, IsCurveChart ψ ∧ x ∈ ψ '' Ioo (-1) 1) : Nonempty (Circle ≃ₜ X)
       := by
   obtain ⟨φ⟩ := oArc_of_two_arcs ha hb h0 h1 hm
-  let f : Circle → X := fun w => (φ w).1
-  have hfc : Continuous f := continuous_subtype_val.comp φ.continuous
+  let f : Circle → X := fun w => (φ w).val
+  have hfc : Continuous f := continuous_subtypeVal.comp φ.continuous
   have hfi : Function.Injective f := fun w w' he => φ.injective (Subtype.ext he)
   have hr : range f = range a ∪ range b := by
     ext x
     constructor
     · rintro ⟨w, rfl⟩
-      exact (φ w).2
+      exact (φ w).property
     · intro hx
       exact ⟨φ.symm ⟨x, hx⟩, by simp [f]⟩
   have hO := isOpen_range_of_circle hfc hfi hch
@@ -421,10 +421,10 @@ private theorem extend_arc [ConnectedSpace X]
     exact isCompact_Icc.of_isClosed_subset hcl inter_subset_left
   have hnear : ∀ s ∈ Ioc 0 r', seg s ∉ range a := fun s hs =>
     (hfree s ⟨hs.1, hs.2.trans (min_le_left _ _)⟩).2
-  have hsmall : ∀ u : 𝕀, 0 ≤ L * u.1 ∧ L * u.1 ≤ L := fun u => by
+  have hsmall : ∀ u : 𝕀, 0 ≤ L * u.val ∧ L * u.val ≤ L := fun u => by
     constructor
-    · exact mul_nonneg hL.le u.2.1
-    · nlinarith [u.2.2]
+    · exact mul_nonneg hL.le u.property.1
+    · nlinarith [u.property.2]
   by_cases hemp : (Icc r' L ∩ seg ⁻¹' range a).Nonempty
   · left
     obtain ⟨s₀, ⟨hs₀, hs₀a⟩, hleast⟩ := hB.exists_isLeast hemp
@@ -444,18 +444,18 @@ private theorem extend_arc [ConnectedSpace X]
       exact hs0pos.ne this
     have ht0 : t = 0 := by
       by_contra ht0
-      have hpos : 0 < t.1 := lt_of_le_of_ne t.2.1 fun h => ht0 (Subtype.ext h.symm)
-      have hlt : t.1 < 1 := lt_of_le_of_ne t.2.2 fun h => ht1 (Subtype.ext h)
+      have hpos : 0 < t.val := lt_of_le_of_ne t.property.1 fun h => ht0 (Subtype.ext h.symm)
+      have hlt : t.val < 1 := lt_of_le_of_ne t.property.2 fun h => ht1 (Subtype.ext h)
       obtain ⟨χ, hχ, s, hs, hse⟩ := hch (a t)
-      let ε := min t.1 (1 - t.1)
+      let ε := min t.val (1 - t.val)
       have hε : 0 < ε := lt_min hpos (by linarith)
-      have hε1 : ε ≤ t.1 := min_le_left _ _
-      have hε2 : ε ≤ 1 - t.1 := min_le_right _ _
-      have hI : Icc (t.1 - ε) (t.1 + ε) ⊆ Icc (0 : ℝ) 1 :=
+      have hε1 : ε ≤ t.val := min_le_left _ _
+      have hε2 : ε ≤ 1 - t.val := min_le_right _ _
+      have hI : Icc (t.val - ε) (t.val + ε) ⊆ Icc (0 : ℝ) 1 :=
         Icc_subset_Icc (by linarith) (by linarith)
-      have hfc : ContinuousOn (toReal a) (Icc (t.1 - ε) (t.1 + ε)) :=
+      have hfc : ContinuousOn (toReal a) (Icc (t.val - ε) (t.val + ε)) :=
         (ha.1.comp continuous_projIcc).continuousOn
-      have hfi : InjOn (toReal a) (Icc (t.1 - ε) (t.1 + ε)) := by
+      have hfi : InjOn (toReal a) (Icc (t.val - ε) (t.val + ε)) := by
         intro x hx y hy he
         have h1 := ha.2 he
         have h2 := congrArg Subtype.val h1
@@ -474,13 +474,13 @@ private theorem extend_arc [ConnectedSpace X]
       obtain ⟨x, -, hx⟩ := hz
       exact ⟨_, hx⟩
     subst ht0
-    let b : 𝕀 → X := fun u => seg (s₀ * (1 - u.1))
-    have hbmem : ∀ u : 𝕀, s₀ * (1 - u.1) ∈ Icc 0 s₀ := fun u =>
-      ⟨mul_nonneg hs0pos.le (by linarith [u.2.2]), by nlinarith [u.2.1]⟩
+    let b : 𝕀 → X := fun u => seg (s₀ * (1 - u.val))
+    have hbmem : ∀ u : 𝕀, s₀ * (1 - u.val) ∈ Icc 0 s₀ := fun u =>
+      ⟨mul_nonneg hs0pos.le (by linarith [u.property.2]), by nlinarith [u.property.1]⟩
     have hb : IsArcMap b := by
       refine ⟨hsegc.comp_continuous (by fun_prop) fun u => hsL (hbmem u), fun u v he => ?_⟩
       have h1 := hsegi (hsL (hbmem u)) (hsL (hbmem v)) he
-      have h2 : 1 - u.1 = 1 - v.1 := mul_left_cancel₀ hs0pos.ne' h1
+      have h2 : 1 - u.val = 1 - v.val := mul_left_cancel₀ hs0pos.ne' h1
       exact Subtype.ext (by linarith)
     refine circle_of_two_arcs ha hb ?_ ?_ ?_ hch
     · change a 0 = seg (s₀ * (1 - (0 : ℝ)))
@@ -491,8 +491,8 @@ private theorem extend_arc [ConnectedSpace X]
       have hu0 : u = 0 ∨ u = 1 := by
         by_contra hn
         push Not at hn
-        have h1 : 0 < u.1 := lt_of_le_of_ne u.2.1 fun h => hn.1 (Subtype.ext h.symm)
-        have h2 : u.1 < 1 := lt_of_le_of_ne u.2.2 fun h => hn.2 (Subtype.ext h)
+        have h1 : 0 < u.val := lt_of_le_of_ne u.property.1 fun h => hn.1 (Subtype.ext h.symm)
+        have h2 : u.val < 1 := lt_of_le_of_ne u.property.2 fun h => hn.2 (Subtype.ext h)
         refine hbefore _ ⟨mul_pos hs0pos (by linarith), ?_⟩ ⟨v, he⟩
         nlinarith
       rcases hu0 with rfl | rfl
@@ -512,7 +512,7 @@ private theorem extend_arc [ConnectedSpace X]
       by_cases hsr : s ≤ r'
       · exact hnear s ⟨hs.1, hsr⟩ hin
       · exact hemp ⟨s, ⟨(not_le.mp hsr).le, hs.2⟩, hin⟩
-    let b : 𝕀 → X := fun u => seg (L * u.1)
+    let b : 𝕀 → X := fun u => seg (L * u.val)
     have hb : IsArcMap b := by
       refine ⟨hsegc.comp_continuous (by fun_prop) fun u => hsmall u, fun u v he => ?_⟩
       have h1 := hsegi (hsmall u) (hsmall v) he
@@ -523,7 +523,7 @@ private theorem extend_arc [ConnectedSpace X]
     obtain ⟨c, hc, hrc, -, -⟩ := exists_arc_join ha hb hb0.symm (fun s t he => by
       have ht : t = 0 := by
         by_contra hn
-        have h1 : 0 < t.1 := lt_of_le_of_ne t.2.1 fun h => hn (Subtype.ext h.symm)
+        have h1 : 0 < t.val := lt_of_le_of_ne t.property.1 fun h => hn (Subtype.ext h.symm)
         exact hoff _ ⟨mul_pos hL h1, (hsmall t).2⟩ ⟨s, he⟩
       subst ht
       exact ⟨ha.2 (he.trans hb0), rfl⟩)
@@ -564,10 +564,10 @@ theorem exists_homeomorph_circle [CompactSpace X] [ConnectedSpace X]
         · exact absurd (hsub h) hz.2
         · exact (h ⟨hyN, hy⟩).2 hy'
   obtain ⟨x₀⟩ := (inferInstance : Nonempty X)
-  let a₀ : 𝕀 → X := fun u => ψ x₀ (2 * u.1 - 1)
+  let a₀ : 𝕀 → X := fun u => ψ x₀ (2 * u.val - 1)
   have ha₀ : IsArcMap a₀ := by
-    have hmemI : ∀ u : 𝕀, 2 * u.1 - 1 ∈ Icc (-1 : ℝ) 1 := fun u => by
-      constructor <;> linarith [u.2.1, u.2.2]
+    have hmemI : ∀ u : 𝕀, 2 * u.val - 1 ∈ Icc (-1 : ℝ) 1 := fun u => by
+      constructor <;> linarith [u.property.1, u.property.2]
     refine ⟨(hψ x₀).1.comp_continuous (by fun_prop) hmemI, fun u v he => ?_⟩
     have h1 := (hψ x₀).2.1 (hmemI u) (hmemI v) he
     exact Subtype.ext (by linarith)

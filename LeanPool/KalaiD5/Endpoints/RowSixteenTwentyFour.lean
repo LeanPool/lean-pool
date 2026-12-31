@@ -105,7 +105,7 @@ theorem vertexSurplus_le_or_isFullFacet_of_ncard_eq_sixteen {X : Set E}
         vertexSurplus (F : Set E) ≤ 2 * facetSurplus (F : Set E)) ∨
       (IsFullFacet F ∧ CombEquiv (F : Set E) (simplexModel 3 ×ˢ simplexModel 1)) := by
   have hFne : (F : Set E).Nonempty := by
-    rw [nonempty_iff_ne_empty, Ne, ← Face.rank_eq_zero_iff, hF]; omega
+    rw [← ne_empty_iff_nonempty, Ne, ← Face.rank_eq_zero_iff, hF]; omega
   have hFf : IsFaceOf (F : Set E) X := F.isFaceOf
   have hFp : PolytopeSet (F : Set E) := hFf.polytopeSet hX
   have h4 : finrank ℝ (vectorSpan ℝ (F : Set E)) = 4 := by
@@ -260,10 +260,11 @@ theorem finsum_pairLift_vertexSurplus_le_of_ncard_eq_sixteen_of_noFullA
     intro σ
     induction σ using Quotient.inductionOn with
     | h G =>
-      obtain ⟨hu, he⟩ := vertexSurplus_le_of_ncard_eq_sixteen_of_noFullA hX hfull hc h5 h16 G.2 hA
-      have hFp : PolytopeSet (G.1 : Set E) := G.1.isFaceOf.polytopeSet hX
+      obtain ⟨hu, he⟩ := vertexSurplus_le_of_ncard_eq_sixteen_of_noFullA hX hfull hc h5 h16
+          G.property hA
+      have hFp : PolytopeSet (G.val : Set E) := G.val.isFaceOf.polytopeSet hX
       have hg := hFp.toricG2_nonneg (by
-        rw [G.1.finrank_vectorSpan_of_rank_eq_add_one (k := 4) G.2]
+        rw [G.val.finrank_vectorSpan_of_rank_eq_add_one (k := 4) G.property]
         norm_num)
       exact ⟨he, by change vertexSurplus _ ≤ toricG2 _ + 2 * charge _; omega⟩
   simp only [chargeSum, finsum_eq_sum_of_fintype]

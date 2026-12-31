@@ -10,6 +10,7 @@ public import Mathlib.Analysis.Normed.Module.Normalize
 public import Mathlib.InformationTheory.KullbackLeibler.KLFun
 public import Mathlib.LinearAlgebra.Matrix.Permutation
 public import Mathlib.NumberTheory.Harmonic.Defs
+import Mathlib.Data.Fin.Tuple.Sort
 import Mathlib.NumberTheory.Harmonic.Bounds
 
 /-! # Quantum parallel repetition, part 02 -/
@@ -1171,6 +1172,16 @@ def spectralPartitionPOVM
         ∑ i : d, positiveMatrixSpectralAtom F hF i := by
           simp only [sum_filter, sum_comm, sum_ite_eq, mem_univ, ↓reduceIte]
       _ = 1 := positiveMatrixSpectralAtom_sum F hF
+
+theorem spectralPartitionPOVM_effect
+    {κ d : Type*}
+    [Fintype κ] [Fintype d] [DecidableEq κ] [DecidableEq d]
+    (F : Matrix d d ℂ) (hF : F.PosSemidef)
+    (bin : d → κ) (k : κ) :
+    (spectralPartitionPOVM F hF bin).effect k =
+      ∑ i ∈ Finset.univ.filter (fun i : d => bin i = k),
+        positiveMatrixSpectralAtom F hF i :=
+  rfl
 
 theorem spectralPartitionPOVM_projective
     {κ d : Type*}
@@ -6109,14 +6120,14 @@ theorem finite_purification_log_entropy_jensen
   let hM : M.PosSemidef := by
     rw [← mean]
     exact weighted_positive_matrix_mean weight F nonnegative positive
-  have h := exact_matrix_log_entropy_filter_jensen
-    weight F M nonnegative normalized mean positive
-  change
+  have h :
     ((∑ i : ι, weight i •
         cfc (fun z : ℝ => z * Real.log z) (F i)) -
       cfc (fun z : ℝ => z * Real.log z) M -
       (∫ s in Ioi (0 : ℝ),
-        weightedSpectralFilterVariance weight F M positive hM s)).PosSemidef at h
+        weightedSpectralFilterVariance weight F M positive hM s)).PosSemidef :=
+    exact_matrix_log_entropy_filter_jensen
+      weight F M nonnegative normalized mean positive
   rw [← weighted_finitePurificationMatrix_difference_gram
     weight F M positive hM] at h
   exact h
@@ -6249,6 +6260,14 @@ def purificationAlicePOVM
       _ = 1 := by
         rw [P.complete]
         exact Matrix.one_kronecker_one
+
+theorem purificationAlicePOVM_effect
+    {ι d k : Type*} [Fintype ι]
+    [Fintype d] [Fintype k] [DecidableEq d] [DecidableEq k]
+    (P : POVM ι d) (a : ι) :
+    (purificationAlicePOVM (k := k) P).effect a =
+      P.effect a ⊗ₖ (1 : Matrix k k ℂ) :=
+  rfl
 
 private theorem purificationJointEffect_submatrix
     {dA dB : Type}

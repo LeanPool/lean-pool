@@ -46,7 +46,7 @@ def axialLiftFromH2 (K : ℤ) : TransverseC3H2 →L[ℂ] ProductC3L2 :=
 /-- The axial lift from the `H²` graph is the `L²` axial lift applied to the stored physical
 field. -/
 @[simp] theorem axialLiftFromH2_apply (K : ℤ) (b : TransverseC3H2) :
-    axialLiftFromH2 K b = axialLiftL2 K b.1.1 :=
+    axialLiftFromH2 K b = axialLiftL2 K b.val.1 :=
   rfl
 
 /--
@@ -63,8 +63,8 @@ theorem axialLiftFromH2_injective (K : ℤ) :
 /-- Lifting an `H²` amplitude into the axial sector preserves the physical `L²` norm. -/
 theorem norm_axialLiftFromH2 (K : ℤ) (b : TransverseC3H2) :
     ‖axialLiftFromH2 K b‖ = ‖transverseH2Embedding b‖ := by
-  change ‖axialLiftL2 K b.1.1‖ = ‖b.1.1‖
-  exact norm_axialLiftL2 K b.1.1
+  change ‖axialLiftL2 K b.val.1‖ = ‖b.val.1‖
+  exact norm_axialLiftL2 K b.val.1
 
 /-- Fourier-defined first axial derivative candidate on a fixed Fourier mode. -/
 def axialDerivFromH2 (K : ℤ) : TransverseC3H2 →L[ℂ] ProductC3L2 :=
@@ -76,7 +76,7 @@ On the fixed axial sector, one axial derivative acts as multiplication by the ex
 -/
 theorem axialDerivFromH2_apply (K : ℤ) (b : TransverseC3H2) :
     axialDerivFromH2 K b =
-      axialMultiplier K • axialLiftL2 K b.1.1 := by
+      axialMultiplier K • axialLiftL2 K b.val.1 := by
   rfl
 
 /-- A Fourier-characterized transverse derivative candidate, lifted into the axial sector. -/

@@ -120,7 +120,7 @@ theorem ginibreConfigurationBrownianContinuousPath_ae {Ω : Type*} [MeasurableSp
   filter_upwards [ginibreConfigurationBrownianNoise_actual n B P hB α] with ω hω
   intro t
   have hc : Continuous (fun t : Icc (-1 : ℝ) 1 => ginibreConfigurationBrownianNoise n B α ω t) :=
-      hω.1.comp continuous_subtype_val
+      hω.1.comp continuous_subtypeVal
   simp [ginibreConfigurationBrownianContinuousPath, ContinuousMap.mkD, hc]
 
 theorem ginibreConfigurationBrownianContinuousPath_measurable {Ω : Type*} [MeasurableSpace Ω]

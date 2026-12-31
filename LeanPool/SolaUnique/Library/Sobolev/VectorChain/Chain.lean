@@ -111,7 +111,7 @@ theorem G2_lipschitzOnWith (hm : 1 ≤ m) {U : Set (Fin m → ℝ)} (hU : IsOpen
   refine ContinuousLinearMap.opNorm_le_bound _ (NNReal.coe_nonneg _) fun b => ?_
   rw [Real.norm_eq_abs]
   calc |fderiv ℝ F z b| ≤ (M : ℝ) * len b := hM z hz b
-    _ ≤ (M : ℝ) * ((m : ℝ) * ‖b‖) := mul_le_mul_of_nonneg_left (G2_len_le hm b) M.2
+    _ ≤ (M : ℝ) * ((m : ℝ) * ‖b‖) := mul_le_mul_of_nonneg_left (G2_len_le hm b) M.val_nonneg
     _ = ((M * m : NNReal) : ℝ) * ‖b‖ := by push_cast; ring
 
 /-- The essential range hypothesis: `v ∈ U` almost everywhere. -/

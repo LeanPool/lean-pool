@@ -29,15 +29,16 @@ variable {μ : PtNorm 1} {t : ℝ} {L m : ℕ} {κ : ℤ} {h : ℝ} {D : EReal} 
 theorem cylinder_band_piece {b : ℤ} {l : ℕ} (hL : 1 ≤ L)
     (hb : κ ≤ b) (hbm : b + l ≤ κ + m)
     (w : CylinderCandidate μ t L m κ h D φ) :
-    ∃ (x y : Vertex 1) (p : (latticeGraph 1).Walk (cutSite L κ w.1.1) x)
-      (q : (latticeGraph 1).Walk x y) (r : (latticeGraph 1).Walk y (cutSite L (κ + m) w.1.2.1)),
-      w.1.2.2 = p.append (q.append r) ∧ IsLayeredWalk L b (b + l) q ∧
+    ∃ (x y : Vertex 1) (p : (latticeGraph 1).Walk (cutSite L κ w.val.1) x)
+      (q : (latticeGraph 1).Walk x y) (r : (latticeGraph 1).Walk y (cutSite L (κ + m) w.val.2.1)),
+      w.val.2.2 = p.append (q.append r) ∧ IsLayeredWalk L b (b + l) q ∧
       IsBandCrossing (b * L) (l * L) q := by
   have hb' : b ≤ b + l := Int.le_add_of_nonneg_right (Int.natCast_nonneg l)
-  obtain ⟨p, s, hs, _, hsl⟩ := exists_append_walkCutHeight hL hb (hb'.trans hbm) w.1.2.2 w.2.1
+  obtain ⟨p, s, hs, _, hsl⟩ :=
+      exists_append_walkCutHeight hL hb (hb'.trans hbm) w.val.2.2 w.property.1
   obtain ⟨q, r, hsr, hq, _⟩ := exists_append_walkCutHeight hL hb' hbm s hsl
-  have happ : w.1.2.2 = p.append (q.append r) := hs.trans (congrArg (p.append ·) hsr)
-  have hp : (p.append (q.append r)).IsPath := happ ▸ w.2.2.1
+  have happ : w.val.2.2 = p.append (q.append r) := hs.trans (congrArg (p.append ·) hsr)
+  have hp : (p.append (q.append r)).IsPath := happ ▸ w.property.2.1
   exact ⟨_, _, p, q, r, happ, hq, cylinder_layered_bandCrossing hL hq
     hp.of_append_right.of_append_left rfl rfl (by rw [Nat.cast_mul, add_mul])⟩
 
@@ -70,28 +71,28 @@ theorem cylinder_same_column_offset (t h : ℝ) {x y : Vertex 1} (hxy : x.1 = y.
 
 private theorem cylinder_visit_control {H v C : ℝ} {M : ℕ} {ω : Config 1}
     (w : CylinderCandidate μ t L m κ h D φ)
-    (hw : IsCylinderTestWalk μ t L m κ h D φ H v ω w.1.2.2)
+    (hw : IsCylinderTestWalk μ t L m κ h D φ H v ω w.val.2.2)
     (hω : ω ∈ visitControlEvent μ t h (κ * L) (m * L) M H C) :
     let a : ℤ := κ * L
     let s := m * L
-    (∀ (u v : Vertex 1) (p : (latticeGraph 1).Walk (cutSite L κ w.1.1) u)
-      (q : (latticeGraph 1).Walk u v) (r : (latticeGraph 1).Walk v (cutSite L (κ + m) w.1.2.1)),
-      w.1.2.2 = p.append (q.append r) →
+    (∀ (u v : Vertex 1) (p : (latticeGraph 1).Walk (cutSite L κ w.val.1) u)
+      (q : (latticeGraph 1).Walk u v) (r : (latticeGraph 1).Walk v (cutSite L (κ + m) w.val.2.1)),
+      w.val.2.2 = p.append (q.append r) →
       a ≤ u.1 → u.1 ≤ a + s → a ≤ v.1 → v.1 ≤ a + s →
       reducedCost μ t (deriv (slopeCost μ) t) ω q ≤ C * H * scaleR μ s t) ∧
-    (∀ z ∈ w.1.2.2.support, ∀ z' ∈ w.1.2.2.support, a ≤ z.1 → z.1 ≤ a + s →
+    (∀ z ∈ w.val.2.2.support, ∀ z' ∈ w.val.2.2.support, a ≤ z.1 → z.1 ≤ a + s →
       a ≤ z'.1 → z'.1 ≤ a + s → |((z.1 - z'.1 : ℤ) : ℝ)| ≤ 2 * (s : ℝ) / M →
       |lineOffset t h z - lineOffset t h z'| ≤ C * H * (M : ℝ) ^ (-(1 / 10 : ℝ)) * scaleW μ s t) :=
         by
   have he : (κ + m) * (L : ℤ) = κ * L + ((m * L : ℕ) : ℤ) := by rw [add_mul, Nat.cast_mul]
   have hl := Int.le_add_of_nonneg_right (a := κ * (L : ℤ)) (Int.natCast_nonneg (m * L))
-  have hl' : κ * (L : ℤ) ≤ (cutSite L (κ + m) w.1.2.1).1 := by
+  have hl' : κ * (L : ℤ) ≤ (cutSite L (κ + m) w.val.2.1).1 := by
     change κ * (L : ℤ) ≤ (κ + m) * L
     rw [he]
     exact hl
-  exact (hω _ _ w.1.2.2 le_rfl hl hl' he.le
-    (by simpa only [Nat.cast_mul] using (hw.2.2.2.2.2.1 _ w.1.2.2.start_mem_support).1)
-    (by simpa only [Nat.cast_mul] using (hw.2.2.2.2.2.1 _ w.1.2.2.end_mem_support).1)
+  exact (hω _ _ w.val.2.2 le_rfl hl hl' he.le
+    (by simpa only [Nat.cast_mul] using (hw.2.2.2.2.2.1 _ w.val.2.2.start_mem_support).1)
+    (by simpa only [Nat.cast_mul] using (hw.2.2.2.2.2.1 _ w.val.2.2.end_mem_support).1)
     (by simpa only [Nat.cast_mul] using hw.2.2.2.2.2.2)).2
 
 private theorem cylinder_with_room {W H δ : ℝ} {D : EReal} (hW : 0 < W)
@@ -119,14 +120,14 @@ theorem cylinder_band_of_separated {b : ℤ} {l M : ℕ} {H v C R d h' δ : ℝ}
     (hd : v * scaleR μ (m * L) t ≤ d)
     (hφ : ∀ a b, φ a b ≠ ⊥)
     (w w' : CylinderCandidate μ t L m κ h D φ)
-    (hw : IsCylinderTestWalk μ t L m κ h D φ H v ω w.1.2.2)
-    (hw' : IsCylinderTestWalk μ t L m κ h D φ H v ω w'.1.2.2)
+    (hw : IsCylinderTestWalk μ t L m κ h D φ H v ω w.val.2.2)
+    (hw' : IsCylinderTestWalk μ t L m κ h D φ H v ω w'.val.2.2)
     (hω : ω ∈ visitControlEvent μ t h (κ * L) (m * L) M H C)
     (hmin : ∀ k : CylinderCandidate μ t L m κ h D φ,
       (cylinderValue μ t L m κ h D φ ω).toReal ≤ cylinderCandidateCost k ω)
     (hatt : ∃ k : CylinderCandidate μ t L m κ h D φ,
       (cylinderCandidateCost k ω : EReal) = cylinderValue μ t L m κ h D φ ω)
-    {z z' : Vertex 1} (hz : z ∈ w.1.2.2.support) (hz' : z' ∈ w'.1.2.2.support)
+    {z z' : Vertex 1} (hz : z ∈ w.val.2.2.support) (hz' : z' ∈ w'.val.2.2.support)
     (hzz' : z.1 = z'.1) (hz₀ : b * L ≤ z.1) (hz₁ : z.1 ≤ (b + l) * L)
     (hcenter : |lineOffset t h' z| ≤ δ)
     (hsep : 100 * δ < |lineOffset t h z - lineOffset t h z'|) :
@@ -164,7 +165,7 @@ theorem cylinder_band_of_separated {b : ℤ} {l M : ℕ} {H v C R d h' δ : ℝ}
   have hctrl' := cylinder_visit_control w' hw' hω
   have hzcol : b * (L : ℤ) ≤ z.1 ∧ z.1 ≤ b * L + s := ⟨hz₀, hface.symm ▸ hz₁⟩
   have hav : w'.avoids S := by
-    have havoid := separate_darts_avoid_bandBox w'.1.2.2 (b := b * L) (s := s)
+    have havoid := separate_darts_avoid_bandBox w'.val.2.2 (b := b * L) (s := s)
       (t := t) (h := h') (w := 2 * R * scaleW μ s t) (by
         intro u hu hu₀ hu₁
         have hu₁' : u.1 ≤ (b + l) * L := hface ▸ hu₁
@@ -180,7 +181,7 @@ theorem cylinder_band_of_separated {b : ℤ} {l M : ℕ} {H v C R d h' δ : ℝ}
         change 2 * R * scaleW μ (l * L : ℕ) t < _
         linarith only [hfar, hfar₁, hdiff, hsep, hcenter, hR, hδ])
     intro e he
-    obtain ⟨j, hj, hj'⟩ := List.mem_map.mp (show e.1 ∈ w'.1.2.2.darts.map Dart.edge from he)
+    obtain ⟨j, hj, hj'⟩ := List.mem_map.mp (show e.val ∈ w'.val.2.2.darts.map Dart.edge from he)
     exact (Subtype.ext hj' : (⟨j.edge, j.edge_mem⟩ : Edge 1) = e) ▸ havoid j hj
   obtain ⟨hUZ, hZw⟩ := separate_inf_bounds (U := U)
     (avail := fun k : CylinderCandidate μ t L m κ h D φ => fun _ => k.avoids S)
@@ -188,7 +189,7 @@ theorem cylinder_band_of_separated {b : ℤ} {l M : ℕ} {H v C R d h' δ : ℝ}
   have h₁ := (cylinder_test_candidate_slack hφ w hw hatt).trans (add_le_add_right hd U)
   have h₂ := (cylinder_test_candidate_slack hφ w' hw' hatt).trans (add_le_add_right hd U)
   obtain ⟨x, y, p, q, r, happ, _, hq⟩ := cylinder_band_piece hL hb hbm w
-  have hmem {j : Vertex 1} (hj : j ∈ q.support) : j ∈ w.1.2.2.support :=
+  have hmem {j : Vertex 1} (hj : j ∈ q.support) : j ∈ w.val.2.2.support :=
     happ ▸ Walk.support_subset_support_append_right p _ (Walk.support_subset_support_append_left q r
     hj)
   have hx := cylinder_columns_in_band hq q.start_mem_support
@@ -214,16 +215,16 @@ theorem cylinder_band_of_separated {b : ℤ} {l M : ℕ} {H v C R d h' δ : ℝ}
 theorem cylinder_twin_of_no_shared {H v C n γ : ℝ} {M l : ℕ} {b : ℤ} {ω : Config 1}
     (hL : 1 ≤ L) (hb : κ ≤ b) (hbm : b + l ≤ κ + m)
     (w w' : CylinderCandidate μ t L m κ h D φ)
-    (hw : IsCylinderTestWalk μ t L m κ h D φ H v ω w.1.2.2)
-    (hw' : IsCylinderTestWalk μ t L m κ h D φ H v ω w'.1.2.2)
+    (hw : IsCylinderTestWalk μ t L m κ h D φ H v ω w.val.2.2)
+    (hw' : IsCylinderTestWalk μ t L m κ h D φ H v ω w'.val.2.2)
     (hω : ω ∈ visitControlEvent μ t h (κ * L) (m * L) M H C)
     (hpos : H * scaleW μ (m * L) t ≤ n ^ γ * scaleW μ (l * L : ℕ) t)
     (hcost : C * H * scaleR μ (m * L) t ≤ n ^ γ * scaleR μ (l * L : ℕ) t)
-    (hclose : ∀ z ∈ w.1.2.2.support ++ w'.1.2.2.support,
-      ∀ z' ∈ w.1.2.2.support ++ w'.1.2.2.support, z.1 = z'.1 →
+    (hclose : ∀ z ∈ w.val.2.2.support ++ w'.val.2.2.support,
+      ∀ z' ∈ w.val.2.2.support ++ w'.val.2.2.support, z.1 = z'.1 →
         |((z.2 0 - z'.2 0 : ℤ) : ℝ)| ≤ scaleW μ (l * L : ℕ) t / n ^ 2)
-    (hdisj : ¬ ∃ e ∈ walkEdgeSet w.1.2.2,
-      e ∈ walkEdgeSet w'.1.2.2 ∧ b ≤ layerOf L e ∧ layerOf L e < b + l) :
+    (hdisj : ¬ ∃ e ∈ walkEdgeSet w.val.2.2,
+      e ∈ walkEdgeSet w'.val.2.2 ∧ b ≤ layerOf L e ∧ layerOf L e < b + l) :
     ω ∈ twinEvent μ t h (b * L) (l * L) n γ := by
   have hcost' : C * H * scaleR μ (↑(m * L : ℕ)) t ≤ n ^ γ * scaleR μ (l * L : ℕ) t := by
     simpa only [Nat.cast_mul] using hcost
@@ -235,10 +236,10 @@ theorem cylinder_twin_of_no_shared {H v C n γ : ℝ} {M l : ℕ} {b : ℤ} {ω 
     exact mul_le_mul_of_nonneg_right hbm (Int.natCast_nonneg L)
   obtain ⟨x, y, p, q, r, happ, hq, hcross⟩ := cylinder_band_piece hL hb hbm w
   obtain ⟨x', y', p', q', r', happ', hq', hcross'⟩ := cylinder_band_piece hL hb hbm w'
-  have hmem {z : Vertex 1} (hz : z ∈ q.support) : z ∈ w.1.2.2.support :=
+  have hmem {z : Vertex 1} (hz : z ∈ q.support) : z ∈ w.val.2.2.support :=
     happ ▸ Walk.support_subset_support_append_right p _ (Walk.support_subset_support_append_left q r
     hz)
-  have hmem' {z : Vertex 1} (hz : z ∈ q'.support) : z ∈ w'.1.2.2.support :=
+  have hmem' {z : Vertex 1} (hz : z ∈ q'.support) : z ∈ w'.val.2.2.support :=
     happ' ▸ Walk.support_subset_support_append_right p' _ (Walk.support_subset_support_append_left
     q' r' hz)
   have hx := cylinder_columns_in_band hcross q.start_mem_support
@@ -270,7 +271,7 @@ theorem cylinder_twin_of_no_shared {H v C n γ : ℝ} {M l : ℕ} {b : ℤ} {ω 
       exact Or.inr (Or.inl he')
   · intro z hz z' hz' hcol
     have transfer {u : Vertex 1} (hu : u ∈ q.support ++ q'.support) :
-        u ∈ w.1.2.2.support ++ w'.1.2.2.support :=
+        u ∈ w.val.2.2.support ++ w'.val.2.2.support :=
       List.mem_append.mpr ((List.mem_append.mp hu).imp hmem hmem')
     exact hclose _ (transfer hz) _ (transfer hz') hcol
 

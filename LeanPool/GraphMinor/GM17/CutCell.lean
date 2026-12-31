@@ -69,11 +69,11 @@ theorem CutMap.mem_bd_iff [Nonempty Y] (h : CutMap ψ F) {y : Y} (hy : ψ y ∉ 
   obtain ⟨σ, h1, h2, h3⟩ := h.exists_sec
   have hW : IsOpen (ψ ⁻¹' Fᶜ) := h.closed.isOpen_compl.preimage h.cont
   let e : (ψ ⁻¹' Fᶜ : Set Y) ≃ₜ (range ψ \ F : Set S) :=
-    { toFun := fun y => ⟨ψ y, mem_range_self _, y.2⟩
-      invFun := fun x => ⟨σ x, show ψ (σ x) ∈ Fᶜ by rw [h2 x x.2]; exact x.2.2⟩
-      left_inv := fun y => Subtype.ext (h3 y y.2)
-      right_inv := fun x => Subtype.ext (h2 x x.2)
-      continuous_toFun := (h.cont.comp continuous_subtype_val).subtype_mk _
+    { toFun := fun y => ⟨ψ y, mem_range_self _, y.property⟩
+      invFun := fun x => ⟨σ x, show ψ (σ x) ∈ Fᶜ by rw [h2 x x.property]; exact x.property.2⟩
+      left_inv := fun y => Subtype.ext (h3 y y.property)
+      right_inv := fun x => Subtype.ext (h2 x x.property)
+      continuous_toFun := (h.cont.comp continuous_subtypeVal).subtype_mk _
       continuous_invFun := (continuousOn_iff_continuous_domRestrict.mp h1).subtype_mk _ }
   have h4 := isInteriorPoint_homeomorph_iff e ⟨y, hy⟩
   have h5 := mem_bd_sub hW (x := ⟨y, hy⟩)
@@ -216,22 +216,22 @@ theorem continuousOn_invFunOn' {A T : Type*} [TopologicalSpace A] [Nonempty A] [
       (f '' Δ) := by
   have hl : LeftInvOn (Function.invFunOn f Δ) f Δ := hi.leftInvOn_invFunOn
   have hcomp : CompactSpace Δ := isCompact_iff_compactSpace.mp hc
-  let g : Δ → f '' Δ := fun x => ⟨f x, x.1, x.2, rfl⟩
+  let g : Δ → f '' Δ := fun x => ⟨f x, x.val, x.property, rfl⟩
   have hg : Continuous g := (continuousOn_iff_continuous_domRestrict.mp hf).subtype_mk _
   have hgb : Function.Bijective g := by
     constructor
     · intro x y h
-      exact Subtype.ext (hi x.2 y.2 (congrArg Subtype.val h))
+      exact Subtype.ext (hi x.property y.property (congrArg Subtype.val h))
     · rintro ⟨_, x, hx, rfl⟩
       exact ⟨⟨x, hx⟩, rfl⟩
   let e : Δ ≃ₜ f '' Δ := hg.homeoOfEquivCompactToT2 (f := Equiv.ofBijective g hgb)
-  have hr : (f '' Δ).domRestrict (Function.invFunOn f Δ) = fun y => (e.symm y).1 := by
+  have hr : (f '' Δ).domRestrict (Function.invFunOn f Δ) = fun y => (e.symm y).val := by
     funext y
     obtain ⟨x, rfl⟩ := e.surjective y
     rw [e.symm_apply_apply]
-    exact hl x.2
+    exact hl x.property
   rw [continuousOn_iff_continuous_domRestrict, hr]
-  exact continuous_subtype_val.comp e.symm.continuous
+  exact continuous_subtypeVal.comp e.symm.continuous
 
 /-- The closure of the preimage of a cell is a copy of the closure of the cell. -/
 theorem CutMap.exists_lift [Nonempty Y] (h : CutMap ψ F) {c : Set S} (hcF : Disjoint c F)

@@ -598,7 +598,7 @@ theorem responseJ_mesoscale_cube_sensitivity [NeZero d] (dimension : 2 ≤ d)
     refine responseJ_eq_ofAEEq ?_ p q
     refine Filter.Eventually.of_forall fun x => ?_
     change (F.coeffOn R).toCoeffField x +
-      (0 : ℝ) • (descendantField hk hR h.toLInfSkewMatrixFieldOn).1.1 x =
+      (0 : ℝ) • (descendantField hk hR h.toLInfSkewMatrixFieldOn).val.val x =
       (F.coeffOn R).toCoeffField x
     simp
   rw [hy0] at hmain

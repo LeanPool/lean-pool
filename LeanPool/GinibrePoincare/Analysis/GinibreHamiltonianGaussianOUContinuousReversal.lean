@@ -82,7 +82,7 @@ theorem ginibreBrownianOUHorizonPath_ae {Ω : Type*} [MeasurableSpace Ω]
   have hc : Continuous (fun t : Icc (0 : ℝ≥0) T =>
       ginibreBrownianOU B rate (Real.sqrt (rate : ℝ)) (Z ω) t.val ω) :=
     (drivenOUPath_continuous rate (Z ω) _ hN).comp
-      (NNReal.continuous_coe.comp continuous_subtype_val)
+      (NNReal.continuous_coe.comp continuous_subtypeVal)
   intro t
   simp [ginibreBrownianOUHorizonPath, ContinuousMap.mkD, hc]
 

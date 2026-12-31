@@ -82,7 +82,7 @@ restriction of $\phi$ to the portion of $I_{i-1}$ between $h$ and $x_i$, concate
 with a curve tracing $e$ from $v_{2i}$ to $v_{2i-1}$". -/
 def IsEntryCurve (f : ℝ → S) (h c : ℝ) (e : Set S) (w : S) (ξ : Curve S) : Prop :=
   ∃ s : unitInterval, 0 < s ∧ s < 1 ∧
-    (∀ t : unitInterval, t ≤ s → ξ t = f (h + t.1 / s.1 * (c - h))) ∧
+    (∀ t : unitInterval, t ≤ s → ξ t = f (h + t.val / s.val * (c - h))) ∧
     InjOn ξ (Ioo s 1) ∧ ξ '' Ioo s 1 = e ∧ ξ 1 = w
 
 /-- The edge `e`, from the vertex `v` to the point `w` of the region `r`, *enters `v` in the same

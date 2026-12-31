@@ -855,7 +855,7 @@ theorem exists_sparse_clusterTripleLP (G : SimpleGraph V) [DecidableRel G.Adj]
   have hzcoe : ∀ i : {th // th ∈ clusterLPSupport y}, z (i : Finset _) = g i := by
     intro i
     rw [hzdef]
-    simp [i.2]
+    simp [i.property]
   have hzne : z (i₀ : Finset _) ≠ 0 := by rw [hzcoe i₀]; exact hi₀
   have hzrel : ∀ S T : {S : Finset V // S ∈ P.parts}, S ≠ T →
       ∑ th ∈ triplesThrough P S T, z th = 0 := by
@@ -1394,7 +1394,7 @@ theorem exists_gridSubTriple_family_of_placement
   have hblksub : ∀ c a, blk c a ⊆ (cl c a : Finset V) := fun c a => cellBlock_subset _ _ _ _
   have hblkcard : ∀ c a, #(blk c a) = bs c a := by
     intro c a
-    refine card_cellBlock _ hl _ (hfitS _ (cl c a).2) ?_
+    refine card_cellBlock _ hl _ (hfitS _ (cl c a).property) ?_
     rw [hcard]
     exact hbs c a
   -- two placed copies have disjoint vertex-pair rectangles
@@ -1407,7 +1407,7 @@ theorem exists_gridSubTriple_family_of_placement
       (fun a => hblksub c a) (fun a => hblksub c' a) ?_ ?_
     · intro a b v hv hv'
       by_contra hcon
-      exact (Finset.disjoint_left.mp (Pp.disjoint (cl c a).2 (cl c' b).2 hcon) hv) hv'
+      exact (Finset.disjoint_left.mp (Pp.disjoint (cl c a).property (cl c' b).property hcon) hv) hv'
     · intro a b a' b' hab hab' hca hcb
       have hca' : cl c a = cl c' a' := Subtype.ext hca
       have hcb' : cl c b = cl c' b' := Subtype.ext hcb
@@ -2265,14 +2265,14 @@ private theorem copied_mass_lower_bound {ι : Type} [DecidableEq ι]
     (hτ : 0 < τ) (hdpos : ∀ th ∈ Gd, 0 < d th) (hdle : ∀ th, d th ≤ 1)
     (hfloor : ∀ th, nc th = ⌊(1 - e / 8) * y th / (τ ^ 2 * d th)⌋₊) :
     (1 - e / 8) * (∑ th ∈ Gd, y th) - (#Gd : ℝ) * τ ^ 2
-      ≤ ∑ c : {p // p ∈ copySet Gd nc}, τ ^ 2 * d c.1.1 := by
+      ≤ ∑ c : {p // p ∈ copySet Gd nc}, τ ^ 2 * d c.val.1 := by
   classical
-  have hall : ∑ c : {p // p ∈ copySet Gd nc}, τ ^ 2 * d c.1.1
+  have hall : ∑ c : {p // p ∈ copySet Gd nc}, τ ^ 2 * d c.val.1
       = ∑ th ∈ Gd, nc th • (τ ^ 2 * d th) := by
     rw [Finset.sum_coe_sort (copySet Gd nc) (fun p => τ ^ 2 * d p.1)]
     exact sum_copySet Gd nc (fun th => τ ^ 2 * d th)
   have hallLB : (1 - e / 8) * (∑ th ∈ Gd, y th) - (#Gd : ℝ) * τ ^ 2
-      ≤ ∑ c : {p // p ∈ copySet Gd nc}, τ ^ 2 * d c.1.1 := by
+      ≤ ∑ c : {p // p ∈ copySet Gd nc}, τ ^ 2 * d c.val.1 := by
     rw [hall]
     have hterm : ∀ th ∈ Gd, (1 - e / 8) * y th - τ ^ 2 ≤ nc th • (τ ^ 2 * d th) := by
       intro th hth
@@ -2366,18 +2366,18 @@ private theorem box_demand_bound {V : Type} [Fintype V] [DecidableEq V]
     (hmmPn : (mmax : ℝ) ≤ ((Pn : ℝ) + 2) * (l : ℝ))
     (hcardle : ∀ S ∈ Pp.parts, #S ≤ mmax) :
     ∀ S T : {S : Finset V // S ∈ Pp.parts}, S ≠ T →
-      boxDemand (fun (c : {p // p ∈ copySet Gd nc}) a => triPos Pp c.1.1 a)
-        (fun (c : {p // p ∈ copySet Gd nc}) a => szf c.1.1 a) S T
+      boxDemand (fun (c : {p // p ∈ copySet Gd nc}) a => triPos Pp c.val.1 a)
+        (fun (c : {p // p ∈ copySet Gd nc}) a => szf c.val.1 a) S T
         ≤ (1 - e / 64) * (Pn : ℝ) ^ 2 := by
   classical
   intro S T hST
-  have hbd : boxDemand (fun (c : {p // p ∈ copySet Gd nc}) a => triPos Pp c.1.1 a)
-      (fun (c : {p // p ∈ copySet Gd nc}) a => szf c.1.1 a) S T
+  have hbd : boxDemand (fun (c : {p // p ∈ copySet Gd nc}) a => triPos Pp c.val.1 a)
+      (fun (c : {p // p ∈ copySet Gd nc}) a => szf c.val.1 a) S T
       = ∑ th ∈ Gd, (nc th) • (∑ a : ZMod 3, ∑ b : ZMod 3,
           if triPos Pp th a = S ∧ triPos Pp th b = T then
             (szf th a : ℝ) * (szf th b : ℝ) else 0) := by
-    have h1 : boxDemand (fun (c : {p // p ∈ copySet Gd nc}) a => triPos Pp c.1.1 a)
-        (fun (c : {p // p ∈ copySet Gd nc}) a => szf c.1.1 a) S T
+    have h1 : boxDemand (fun (c : {p // p ∈ copySet Gd nc}) a => triPos Pp c.val.1 a)
+        (fun (c : {p // p ∈ copySet Gd nc}) a => szf c.val.1 a) S T
         = ∑ p ∈ copySet Gd nc, (∑ a : ZMod 3, ∑ b : ZMod 3,
           if triPos Pp p.1 a = S ∧ triPos Pp p.1 b = T then
             (szf p.1 a : ℝ) * (szf p.1 b : ℝ) else 0) := by
@@ -2493,8 +2493,8 @@ private theorem box_demand_bound {V : Type} [Fintype V] [DecidableEq V]
     refine le_trans hstep1 (le_trans (le_of_eq hstep2) ?_)
     refine le_trans (mul_le_mul_of_nonneg_left (hyLP.2.2 S T hST) hWc0) ?_
     rw [clusterPairCap]
-    have hcS : (#(S : Finset V) : ℝ) ≤ (mmax : ℝ) := by exact_mod_cast hcardle _ S.2
-    have hcT : (#(T : Finset V) : ℝ) ≤ (mmax : ℝ) := by exact_mod_cast hcardle _ T.2
+    have hcS : (#(S : Finset V) : ℝ) ≤ (mmax : ℝ) := by exact_mod_cast hcardle _ S.property
+    have hcT : (#(T : Finset V) : ℝ) ≤ (mmax : ℝ) := by exact_mod_cast hcardle _ T.property
     exact cap_to_Pn he0 he1 hKpos hl0R hc0 hKu hPn0R hPv hmmax0R.le hmmPn hcS hcT
       (Nat.cast_nonneg _)
 
@@ -2519,12 +2519,12 @@ private theorem coarse_cover_clause {V : Type} [Fintype V] [DecidableEq V]
     (hGddef : Gd = clusterLPSupport y \ sparseTriples G Pp δ)
     (hsumGood : (∑ i ∈ Finset.range k, τ ^ 2 * ((G.edgeDensity (U i) (W i) : ℝ)
         * (G.edgeDensity (U i) (X i) : ℝ) * (G.edgeDensity (W i) (X i) : ℝ)))
-      = ∑ c ∈ Good, τ ^ 2 * dProd G Pp c.1.1)
+      = ∑ c ∈ Good, τ ^ 2 * dProd G Pp c.val.1)
     (hτ0 : 0 < τ)
     (hdProd0 : ∀ th ∈ Gd, 0 < dProd G Pp th)
     (hdProdUB : ∀ th, dProd G Pp th ≤ 1)
     (hncdef : nc = fun th => ⌊(1 - e / 8) * y th / (τ ^ 2 * dProd G Pp th)⌋₊)
-    (hbadterm : ∀ c : {p // p ∈ copySet Gd nc}, τ ^ 2 * dProd G Pp c.1.1
+    (hbadterm : ∀ c : {p // p ∈ copySet Gd nc}, τ ^ 2 * dProd G Pp c.val.1
       ≤ (l : ℝ) ^ 2 * ∑ a : ZMod 3, (szc c a : ℝ) * (szc c (a + 1) : ℝ))
     (hIbad : (∑ c ∈ bad, ∑ a : ZMod 3, (szc c a : ℝ) * (szc c (a + 1) : ℝ))
       ≤ e / 64 * (Fintype.card {S : Finset V // S ∈ Pp.parts} : ℝ) ^ 2 * (Pn : ℝ) ^ 2)
@@ -2562,25 +2562,21 @@ private theorem coarse_cover_clause {V : Type} [Fintype V] [DecidableEq V]
     simpa only [hGddef] using dense_support_value_le G Pp δ y hyLP.1
   -- the value of the placed copies
   have hallLB : (1 - e / 8) * (∑ th ∈ Gd, y th) - (#Gd : ℝ) * τ ^ 2
-      ≤ ∑ c : {p // p ∈ copySet Gd nc}, τ ^ 2 * dProd G Pp c.1.1 := by
+      ≤ ∑ c : {p // p ∈ copySet Gd nc}, τ ^ 2 * dProd G Pp c.val.1 := by
     exact copied_mass_lower_bound Gd nc y (dProd G Pp) e τ hτ0 hdProd0 hdProdUB
       (fun th => hncdef ▸ rfl)
   -- the copies that could not be placed
   have hkpcard : (Fintype.card {S : Finset V // S ∈ Pp.parts} : ℝ) = (kp : ℝ) := by
     rw [Fintype.card_coe, hkpdef]
-  have hbadsum : ∑ c ∈ bad, τ ^ 2 * dProd G Pp c.1.1 ≤ e / 64 * (Fintype.card V : ℝ) ^ 2 := by
-    have h1 : ∑ c ∈ bad, τ ^ 2 * dProd G Pp c.1.1
-        ≤ ∑ c ∈ bad, (l : ℝ) ^ 2 * ∑ a : ZMod 3, (szc c a : ℝ) * (szc c (a + 1) : ℝ) :=
-      Finset.sum_le_sum fun c _ => hbadterm c
-    have h1' : ∑ c ∈ bad, (l : ℝ) ^ 2 * ∑ a : ZMod 3, (szc c a : ℝ) * (szc c (a + 1) : ℝ)
-        = (l : ℝ) ^ 2 * ∑ c ∈ bad, ∑ a : ZMod 3, (szc c a : ℝ) * (szc c (a + 1) : ℝ) :=
-      (Finset.mul_sum _ _ _).symm
-    rw [h1'] at h1
+  have hbadsum : ∑ c ∈ bad, τ ^ 2 * dProd G Pp c.val.1 ≤ e / 64 * (Fintype.card V : ℝ) ^ 2 := by
+    have h1 : ∑ c ∈ bad, τ ^ 2 * dProd G Pp c.val.1
+        ≤ (l : ℝ) ^ 2 * ∑ c ∈ bad, ∑ a : ZMod 3, (szc c a : ℝ) * (szc c (a + 1) : ℝ) := by
+      rw [Finset.mul_sum]
+      exact Finset.sum_le_sum fun c _ => hbadterm c
     have h2 : (l : ℝ) ^ 2 * (∑ c ∈ bad, ∑ a : ZMod 3, (szc c a : ℝ) * (szc c (a + 1) : ℝ))
         ≤ (l : ℝ) ^ 2 * (e / 64 * (kp : ℝ) ^ 2 * (Pn : ℝ) ^ 2) := by
-      refine mul_le_mul_of_nonneg_left ?_ (sq_nonneg _)
-      rw [← hkpcard]
-      exact hIbad
+      rw [hkpcard] at hIbad
+      exact mul_le_mul_of_nonneg_left hIbad (sq_nonneg _)
     have hkPl : (kp : ℝ) * ((Pn : ℝ) * (l : ℝ)) ≤ (Fintype.card V : ℝ) := by
       have h : kp * (Pn * l) ≤ Fintype.card V := le_trans (Nat.mul_le_mul_left kp hPnl) hnlo
       exact_mod_cast h
@@ -2592,9 +2588,9 @@ private theorem coarse_cover_clause {V : Type} [Fintype V] [DecidableEq V]
     have h3 : e / 64 * ((kp : ℝ) * ((Pn : ℝ) * (l : ℝ))) ^ 2
         ≤ e / 64 * (Fintype.card V : ℝ) ^ 2 := mul_le_mul_of_nonneg_left hsq (by positivity)
     exact h1.trans (h2.trans h3)
-  have hGoodsum : ∑ c ∈ Good, τ ^ 2 * dProd G Pp c.1.1
-      = (∑ c : {p // p ∈ copySet Gd nc}, τ ^ 2 * dProd G Pp c.1.1)
-        - ∑ c ∈ bad, τ ^ 2 * dProd G Pp c.1.1 := by
+  have hGoodsum : ∑ c ∈ Good, τ ^ 2 * dProd G Pp c.val.1
+      = (∑ c : {p // p ∈ copySet Gd nc}, τ ^ 2 * dProd G Pp c.val.1)
+        - ∑ c ∈ bad, τ ^ 2 * dProd G Pp c.val.1 := by
     rw [hGooddef, Finset.sum_sdiff_eq_sub (Finset.subset_univ bad)]
   -- the feasible point is recovered by the family
   have hGdcardle : (#Gd : ℝ) ≤ (kp : ℝ) ^ 2 := by
@@ -2954,9 +2950,9 @@ private theorem good_copy_properties {V : Type} [Fintype V] [DecidableEq V]
     (clf : {p // p ∈ copySet Gd nc} → ZMod 3 → {S : Finset V // S ∈ Pp.parts})
     (bsc : {p // p ∈ copySet Gd nc} → ZMod 3 → ℕ)
     (bsf : Finset {S : Finset V // S ∈ Pp.parts} → ZMod 3 → ℕ)
-    (hclfdef : clf = fun c a => triPos Pp c.1.1 a)
-    (hbscdef : bsc = fun c a => bsf c.1.1 a)
-    (hcGd : ∀ c : {p // p ∈ copySet Gd nc}, c.1.1 ∈ Gd)
+    (hclfdef : clf = fun c a => triPos Pp c.val.1 a)
+    (hbscdef : bsc = fun c a => bsf c.val.1 a)
+    (hcGd : ∀ c : {p // p ∈ copySet Gd nc}, c.val.1 ∈ Gd)
     (hGdcard : ∀ th ∈ Gd, #th = 3)
     (hGdadj : ∀ th ∈ Gd, ∀ S ∈ th, ∀ T ∈ th, S ≠ T →
       (hostGraph G Pp (ε₁ / 8) (ε₁ / 4)).Adj S T)
@@ -2993,7 +2989,7 @@ private theorem good_copy_properties {V : Type} [Fintype V] [DecidableEq V]
       simp only [hclfdef]
       exact hGddense _ hth _ (triPos_mem Pp h3 a) _ (triPos_mem Pp h3 b)
         (hposne _ h3 a b hab)
-    exact ⟨(clf c 0).2, (clf c 1).2, (clf c 2).2,
+    exact ⟨(clf c 0).property, (clf c 1).property, (clf c 2).property,
       (hadj 0 1 (by decide +kernel)).1, (hadj 0 2 (by decide +kernel)).1,
       (hadj 1 2 (by decide +kernel)).1,
       (hadj 0 1 (by decide +kernel)).2.1, hdens 0 1 (by decide +kernel),
@@ -3001,18 +2997,18 @@ private theorem good_copy_properties {V : Type} [Fintype V] [DecidableEq V]
       (hadj 1 2 (by decide +kernel)).2.1, hdens 1 2 (by decide +kernel)⟩
   · intro c a
     have h1 : (#(clf c a : Finset V) : ℝ) ≤ (mmax : ℝ) := by
-      exact_mod_cast hcardle _ (clf c a).2
+      exact_mod_cast hcardle _ (clf c a).property
     have h2 : α * (#(clf c a : Finset V) : ℝ) ≤ α * (mmax : ℝ) :=
       mul_le_mul_of_nonneg_left h1 hα0.le
     simp only [hbscdef]
     exact le_trans h2 (hbsrel _ (hcGd c) a)
   · intro c a
     have hEq : (G.edgeDensity (clf c (a + 1) : Finset V)
-        (clf c (a + 2) : Finset V) : ℝ) = dOpp G Pp c.1.1 a := by
+        (clf c (a + 2) : Finset V) : ℝ) = dOpp G Pp c.val.1 a := by
       simp only [hclfdef, dOpp]
     simp only [hbscdef]
     rw [hEq, abs_le]
-    exact ⟨by linarith only [hbsLB c.1.1 a], by linarith only [hbsUB c.1.1 a]⟩
+    exact ⟨by linarith only [hbsLB c.val.1 a], by linarith only [hbsUB c.val.1 a]⟩
 
 private theorem bad_copy_mass_bound {V : Type} [Fintype V] [DecidableEq V]
     (G : SimpleGraph V) [DecidableRel G.Adj] (Pp : Finpartition (univ : Finset V))
@@ -3023,16 +3019,16 @@ private theorem bad_copy_mass_bound {V : Type} [Fintype V] [DecidableEq V]
     (szc : {p // p ∈ copySet Gd nc} → ZMod 3 → ℕ)
     (szf : Finset {S : Finset V // S ∈ Pp.parts} → ZMod 3 → ℕ)
     (hτsq : τ ^ 2 = (l : ℝ) ^ 2 * (K : ℝ) ^ 2 / δ ^ 2)
-    (hszcdef : szc = fun c a => szf c.1.1 a)
+    (hszcdef : szc = fun c a => szf c.val.1 a)
     (hdnn : ∀ th a, (0 : ℝ) ≤ dOpp G Pp th a)
     (hszLB : ∀ th a, (K : ℝ) * dOpp G Pp th a / δ ≤ (szf th a : ℝ))
     (hδ0 : 0 < δ) (hKpos : (0 : ℝ) < (K : ℝ)) :
-    ∀ c : {p // p ∈ copySet Gd nc}, τ ^ 2 * dProd G Pp c.1.1
+    ∀ c : {p // p ∈ copySet Gd nc}, τ ^ 2 * dProd G Pp c.val.1
       ≤ (l : ℝ) ^ 2 * ∑ a : ZMod 3,
         (szc c a : ℝ) * (szc c (a + 1) : ℝ) := by
   classical
   intro c
-  have h1 : τ ^ 2 * dProd G Pp c.1.1
+  have h1 : τ ^ 2 * dProd G Pp c.val.1
       ≤ (l : ℝ) ^ 2 * ((szc c 0 : ℝ) * (szc c 1 : ℝ)) := by
     rw [hτsq]
     simp only [dProd, hszcdef]
@@ -3079,12 +3075,9 @@ theorem blockCoverResidualCoupled_of_boxAllocation (hbox : BoxAllocationResidual
   have hm10 : (0 : ℝ) < min 1 ε₂ := lt_min one_pos hε₂0
   have hε₁α : ε₁ / 8 ≤ α * min 1 ε₂ := by linarith only [hε₁le]
   refine ⟨α, ?_, by linarith only [he1, hα0, hαe], ?_, ?_⟩
-  · have h : α * min 1 ε₂ ≤ α * 1 := mul_le_mul_of_nonneg_left hmin1 hα0.le
-    rw [mul_one] at h
-    linarith only [hε₁α, h]
-  · rw [div_le_iff₀ hα0]
-    have h : α * min 1 ε₂ ≤ α * ε₂ := mul_le_mul_of_nonneg_left hmin2 hα0.le
-    linarith only [hε₁α, h]
+  · exact hε₁α.trans (mul_le_of_le_one_right hα0.le hmin1)
+  · rw [div_le_iff₀ hα0, mul_comm ε₂ α]
+    exact hε₁α.trans (mul_le_mul_of_nonneg_left hmin2 hα0.le)
   -- ### the size threshold
   set KB : ℕ := SzemerediRegularity.bound (ε₁ / 8) ⌈4 / ε₁⌉₊ with hKBdef
   set Mmin : ℕ := ⌈2 / α + δ * (T₀ + 192 / (ε * δ ^ 3) + 1) / (2 * α * K) + 800 / e⌉₊ with hMdef
@@ -3118,7 +3111,7 @@ theorem blockCoverResidualCoupled_of_boxAllocation (hbox : BoxAllocationResidual
     dense_triple_geometry G Pp δ y Gd hGddef hGdcard hδ0
   have hGdadj : ∀ th ∈ Gd, ∀ S ∈ th, ∀ T ∈ th, S ≠ T →
       (hostGraph G Pp (ε₁ / 8) (ε₁ / 4)).Adj S T := fun th hth S hS T hT hST =>
-    (SimpleGraph.mem_cliqueFinset_iff.mp (hyLP.2.1 th (hyne th hth))).1
+    (SimpleGraph.mem_cliqueFinset_iff.mp (hyLP.2.1 th (hyne th hth))).isClique
       (Finset.mem_coe.mpr hS) (Finset.mem_coe.mpr hT) hST
   -- ### the prescribed sizes, the block sizes and the number of copies
   obtain ⟨szf, hszfdef⟩ : ∃ f : Finset {S : Finset V // S ∈ Pp.parts} → ZMod 3 → ℕ,
@@ -3171,12 +3164,12 @@ theorem blockCoverResidualCoupled_of_boxAllocation (hbox : BoxAllocationResidual
   -- ### the copies
   obtain ⟨clf, hclfdef⟩ :
       ∃ f : {p // p ∈ copySet Gd nc} → ZMod 3 → {S : Finset V // S ∈ Pp.parts},
-      f = fun c a => triPos Pp c.1.1 a := ⟨_, rfl⟩
+      f = fun c a => triPos Pp c.val.1 a := ⟨_, rfl⟩
   obtain ⟨szc, hszcdef⟩ : ∃ f : {p // p ∈ copySet Gd nc} → ZMod 3 → ℕ,
-      f = fun c a => szf c.1.1 a := ⟨_, rfl⟩
+      f = fun c a => szf c.val.1 a := ⟨_, rfl⟩
   obtain ⟨bsc, hbscdef⟩ : ∃ f : {p // p ∈ copySet Gd nc} → ZMod 3 → ℕ,
-      f = fun c a => bsf c.1.1 a := ⟨_, rfl⟩
-  have hcGd : ∀ c : {p // p ∈ copySet Gd nc}, c.1.1 ∈ Gd := fun c => (mem_copySet.mp c.2).1
+      f = fun c a => bsf c.val.1 a := ⟨_, rfl⟩
+  have hcGd : ∀ c : {p // p ∈ copySet Gd nc}, c.val.1 ∈ Gd := fun c => (mem_copySet.mp c.property).1
   have hclinj : ∀ c, Function.Injective (clf c) := by
     intro c
     rw [hclfdef]
@@ -3241,7 +3234,7 @@ theorem blockCoverResidualCoupled_of_boxAllocation (hbox : BoxAllocationResidual
       (fun c _ => hgoodT c) (fun c _ => hrelG c) (fun c _ => hshapeG c)
   have hsumGood : ∑ i ∈ Finset.range k, τ ^ 2 * ((G.edgeDensity (U i) (W i) : ℝ)
         * (G.edgeDensity (U i) (X i) : ℝ) * (G.edgeDensity (W i) (X i) : ℝ))
-      = ∑ c ∈ Good, τ ^ 2 * dProd G Pp c.1.1 := by
+      = ∑ c ∈ Good, τ ^ 2 * dProd G Pp c.val.1 := by
     rw [hsumF]
     refine Finset.sum_congr rfl fun c _ => ?_
     rw [dProd_eq]

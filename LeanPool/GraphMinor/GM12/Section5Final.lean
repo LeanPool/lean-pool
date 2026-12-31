@@ -66,8 +66,8 @@ theorem curve_null {F : Set P₂} (c : C(Circle, S)) (hc : ∀ x, c x ∈ P₂) 
   have : CompactSpace Y := hY.1
   let c' : C(Circle, P₂) := ⟨fun x => ⟨c x, hc x⟩, c.continuous.subtype_mk _⟩
   obtain ⟨z, -, H, -, h0, h1⟩ := null_of_cut hψ e c' hm
-  refine ⟨z.1, z.2, ⟨fun p => (H p).1, continuous_subtype_val.comp H.continuous⟩,
-    fun p => (H p).2, ?_, ?_⟩
+  refine ⟨z.val, z.property, ⟨fun p => (H p).val, continuous_subtypeVal.comp H.continuous⟩,
+    fun p => (H p).property, ?_, ?_⟩
   · intro x
     exact congrArg Subtype.val (h0 x)
   · intro x
@@ -87,7 +87,7 @@ omit [T2Space T] in
 theorem line_in_two (h : IsCappedSplit C P₁ P₂ ι D) {L : Set S} {s t : S}
   (hl : IsLineWithEnds L s t)
     (hL : L ⊆ P₂) (hmeet : L ∩ ⋃ i, C i = {s, t}) :
-    ∃ u v : P₂, u.1 = s ∧ v.1 = t ∧ IsLineWithEnds ((↑) ⁻¹' L : Set P₂) u v ∧
+    ∃ u v : P₂, u.val = s ∧ v.val = t ∧ IsLineWithEnds ((↑) ⁻¹' L : Set P₂) u v ∧
       ((↑) ⁻¹' L : Set P₂) ∩ bd P₂ = {u, v} := by
   have hr : L ⊆ range ((↑) : P₂ → S) := by
     rw [Subtype.range_coe]
@@ -99,13 +99,13 @@ theorem line_in_two (h : IsCappedSplit C P₁ P₂ ι D) {L : Set S} {s t : S}
     ext x
     constructor
     · rintro ⟨h₁, h₂⟩
-      have : x.1 ∈ L ∩ ⋃ i, C i := ⟨h₁, h₂⟩
+      have : x.val ∈ L ∩ ⋃ i, C i := ⟨h₁, h₂⟩
       rw [hmeet] at this
       rcases this with he | he
       · exact .inl (Subtype.ext (he.trans hu.symm))
       · exact .inr (Subtype.ext (he.trans hv.symm))
     · rintro hx
-      have : x.1 ∈ ({s, t} : Set S) := by
+      have : x.val ∈ ({s, t} : Set S) := by
         rcases hx with rfl | rfl
         · exact .inl hu
         · exact .inr hv
@@ -140,14 +140,14 @@ theorem interSet_U_two {P₂ : Set S} (hP : IsClosed P₂) {θ : ℕ} {P : Fin �
 
 omit [T2Space T] in
 theorem comp_ne (h : IsCappedSplit C P₁ P₂ ι D) {k l : Fin n} (hkl : k ≠ l) {u v : P₂}
-  (hu : u.1 ∈ C k)
-    (hv : v.1 ∈ C l) : connectedComponentIn (bd P₂) u ≠ connectedComponentIn (bd P₂) v := by
+  (hu : u.val ∈ C k)
+    (hv : v.val ∈ C l) : connectedComponentIn (bd P₂) u ≠ connectedComponentIn (bd P₂) v := by
   intro he
-  have hb : ∀ {w : P₂} {m : Fin n}, w.1 ∈ C m → w ∈ bd P₂ := fun {w m} hw => by
+  have hb : ∀ {w : P₂} {m : Fin n}, w.val ∈ C m → w ∈ bd P₂ := fun {w m} hw => by
     rw [bd_two h]
     exact mem_iUnion.mpr ⟨m, hw⟩
   have hcl : ∀ m, IsClosed ((↑) ⁻¹' C m : Set P₂) := fun m =>
-    ((h.isOArc m).isCompact.isClosed).preimage continuous_subtype_val
+    ((h.isOArc m).isCompact.isClosed).preimage continuous_subtypeVal
   have hsub : connectedComponentIn (bd P₂) u ⊆ (↑) ⁻¹' C k ∪ ⋃ m ∈ {m | m ≠ k}, (↑) ⁻¹' C m := by
     intro y hy
     have hyb := connectedComponentIn_subset _ _ hy
@@ -219,8 +219,8 @@ theorem theorem_5_1_proof : GM15.GM12Theorem51Statement.{u} := by
       obtain ⟨e₁⟩ := hM
       have := (modelCriterion.1 0 0 2).2
       exact e₁.symm.surjective.connectedSpace e₁.symm.continuous
-    have hu0 : u.1 ∈ C 0 := by rw [hu]; exact (hpath i).1.2
-    have hv1 : v.1 ∈ C 1 := by rw [hv]; exact (hpath i).2.1.2
+    have hu0 : u.val ∈ C 0 := by rw [hu]; exact (hpath i).1.2
+    have hv1 : v.val ∈ C 1 := by rw [hv]; exact (hpath i).2.1.2
     exact curve_null c hcP (fun x => hi x)
       (exists_cut_annulus h.manifold₂ hne hB hL hM (comp_ne h (by decide) hu0 hv1))
   have hlineall : ∀ k l : Fin 2, k ≠ l → ∀ F : Set S, IsLine F → Γ.IsNormal F → F ⊆ P₁ →
@@ -241,14 +241,14 @@ theorem theorem_5_1_proof : GM15.GM12Theorem51Statement.{u} := by
 omit [T2Space S] in
 /-- The two open arcs of an `O`-arc between two points, read by angle. -/
 theorem two_pieces {Y : Set S} (f : Circle ≃ₜ Y) {α β : ℝ} (h1 : α < β) (h2 : β < α + 2 * Real.pi) :
-    let e : ℝ → S := fun r => (f (Circle.exp r)).1
+    let e : ℝ → S := fun r => (f (Circle.exp r)).val
     IsPreconnected (e '' Ioo α β) ∧ IsPreconnected (e '' Ioo β (α + 2 * Real.pi)) ∧
       (∀ x ∈ Y, x ≠ e α → x ≠ e β → x ∈ e '' Ioo α β ∪ e '' Ioo β (α + 2 * Real.pi)) ∧
       ∀ r, α < r → r < α + 2 * Real.pi → r ≠ β → e r ≠ e α ∧ e r ≠ e β := by
   intro e
   have hpi := Real.pi_pos
   have hc : Continuous e :=
-    continuous_subtype_val.comp (f.continuous.comp Circle.exp.continuous)
+    continuous_subtypeVal.comp (f.continuous.comp Circle.exp.continuous)
   have hinj : ∀ {r s : ℝ}, e r = e s → ∃ m : ℤ, r = s + m * (2 * Real.pi) := fun {r s} he =>
     Circle.exp_eq_exp.mp (f.injective (Subtype.ext he))
   refine ⟨isPreconnected_Ioo.image _ hc.continuousOn, isPreconnected_Ioo.image _ hc.continuousOn,
@@ -269,7 +269,7 @@ theorem two_pieces {Y : Set S} (f : Circle ≃ₜ Y) {α β : ℝ} (h1 : α < β
           exact ⟨toIcoDiv (by positivity : (0 : ℝ) < 2 * Real.pi) α (Complex.arg (z : ℂ)),
             by rw [zsmul_eq_mul]⟩
         rw [← this, hs, Circle.exp_arg]
-      change (f (Circle.exp r)).1 = x
+      change (f (Circle.exp r)).val = x
       rw [hp]
       simp [z]
     rw [← hez] at hxα hxβ ⊢
@@ -313,27 +313,27 @@ theorem theorem_5_2_proof : GM15.GM12Theorem52Statement.{u} := by
   have hsub := interSet_U_two h.isClosed₂ hU
   obtain ⟨f, t, hmono, hlt, hv⟩ := hord
   have hlen : (List.ofFn a ++ List.ofFn b).length = θ + θ := by simp
-  have hat : ∀ i : Fin θ, (f (Circle.exp (t i))).1 = a i := by
+  have hat : ∀ i : Fin θ, (f (Circle.exp (t i))).val = a i := by
     intro i
-    have := hv i.1 (by rw [hlen]; omega)
+    have := hv i.val (by rw [hlen]; omega)
     rw [this, List.getElem_append_left (by simp)]
     simp
-  have hbt : ∀ i : Fin θ, (f (Circle.exp (t (θ + i)))).1 = b i := by
+  have hbt : ∀ i : Fin θ, (f (Circle.exp (t (θ + i)))).val = b i := by
     intro i
-    have := hv (θ + i.1) (by rw [hlen]; omega)
+    have := hv (θ + i.val) (by rw [hlen]; omega)
     rw [this, List.getElem_append_right (by simp)]
     simp
   have hlt' : ∀ k, k < θ + θ → t k < t 0 + 2 * Real.pi := fun k hk => hlt k (by rwa [hlen])
   have hpi := Real.pi_pos
   have hstep : ∀ i : Fin θ, t i < t (θ + i) ∧ t (θ + i) < t i + 2 * Real.pi := by
     intro i
-    have h3 := hlt' (θ + i) (by have := i.2; omega)
+    have h3 := hlt' (θ + i) (by have := i.isLt; omega)
     have h4 : t 0 ≤ t i := hmono.monotone (Nat.zero_le _)
-    exact ⟨hmono (by have := i.2; omega), by linarith⟩
+    exact ⟨hmono (by have := i.isLt; omega), by linarith⟩
   have hne_ab : ∀ i : Fin θ, a i ≠ b i := by
     intro i he
     obtain ⟨h1, h2⟩ := hstep i
-    have h5 : (f (Circle.exp (t i))).1 = (f (Circle.exp (t (θ + i)))).1 := by rw [hat, hbt, he]
+    have h5 : (f (Circle.exp (t i))).val = (f (Circle.exp (t (θ + i)))).val := by rw [hat, hbt, he]
     obtain ⟨m, hm⟩ := Circle.exp_eq_exp.mp (f.injective (Subtype.ext h5))
     have h6 : (m : ℝ) * (2 * Real.pi) < 0 := by linarith
     have h7 : -(2 * Real.pi) < (m : ℝ) * (2 * Real.pi) := by linarith
@@ -346,8 +346,8 @@ theorem theorem_5_2_proof : GM15.GM12Theorem52Statement.{u} := by
     GM14.isLine_of_isPathBetween (hpath i).1 (hne_ab i)
   have ha : ∀ i, a i ∈ (P i).U := fun i => (hl i).left_mem
   have hb : ∀ i, b i ∈ (P i).U := fun i => (hl i).right_mem
-  have haC : ∀ i, a i ∈ C 0 := fun i => by rw [← hat]; exact (f _).2
-  have hbC : ∀ i, b i ∈ C 0 := fun i => by rw [← hbt]; exact (f _).2
+  have haC : ∀ i, a i ∈ C 0 := fun i => by rw [← hat]; exact (f _).property
+  have hbC : ∀ i, b i ∈ C 0 := fun i => by rw [← hbt]; exact (f _).property
   have hmeetV : ∀ i, ∀ x ∈ (P i).U, x ∈ C 0 → x = a i ∨ x = b i := by
     intro i x hx hxC
     have hxV : x ∈ Γ.V := hN0 ⟨hxC, (hsub i).1 hx⟩
@@ -390,25 +390,25 @@ theorem theorem_5_2_proof : GM15.GM12Theorem52Statement.{u} := by
       have : CompactSpace Y := hY.1
       -- A second path has its ends on the two arcs of `C` between the ends of the first.
       obtain ⟨j, hji⟩ : ∃ j : Fin θ, j ≠ i := by
-        by_cases h0 : i.1 = 0
+        by_cases h0 : i.val = 0
         · exact ⟨⟨1, by omega⟩, fun he => by rw [← he] at h0; simp at h0⟩
         · exact ⟨⟨0, by omega⟩, fun he => h0 (by rw [← he])⟩
       obtain ⟨hs1, hs2⟩ := hstep i
       obtain ⟨p1, p2, hcov, hmiss⟩ := two_pieces f hs1 hs2
-      set e : ℝ → S := fun r => (f (Circle.exp r)).1 with he
+      set e : ℝ → S := fun r => (f (Circle.exp r)).val with he
       set A₁ := e '' Ioo (t i) (t (θ + i)) with hA₁
       set A₂ := e '' Ioo (t (θ + i)) (t i + 2 * Real.pi) with hA₂
       have hA₁C : A₁ ⊆ C 0 := by
         rintro _ ⟨r, -, rfl⟩
-        exact (f _).2
+        exact (f _).property
       have hA₂C : A₂ ⊆ C 0 := by
         rintro _ ⟨r, -, rfl⟩
-        exact (f _).2
+        exact (f _).property
       have hmeets : ((P j).U ∩ A₁).Nonempty ∧ ((P j).U ∩ A₂).Nonempty := by
         have h4 : t 0 ≤ t j := hmono.monotone (Nat.zero_le _)
         have h4' : t 0 ≤ t i := hmono.monotone (Nat.zero_le _)
-        have hj := j.2
-        have hii := i.2
+        have hj := j.isLt
+        have hii := i.isLt
         have hneq : (j : ℕ) ≠ i := fun he => hji (Fin.ext he)
         rcases lt_or_gt_of_ne hneq with hlt₁ | hgt₁
         · -- `j` comes first: the end `b j` is on the first arc, and `a j` one turn on is on the
@@ -419,7 +419,7 @@ theorem theorem_5_2_proof : GM15.GM12Theorem52Statement.{u} := by
             linarith
           · have : t j < t i := hmono hlt₁
             linarith
-          · change (f (Circle.exp (t j + 2 * Real.pi))).1 = a j
+          · change (f (Circle.exp (t j + 2 * Real.pi))).val = a j
             rw [← hat j]
             congr 2
             rw [Circle.exp_eq_exp]
@@ -446,10 +446,10 @@ theorem theorem_5_2_proof : GM15.GM12Theorem52Statement.{u} := by
       have hoff : ∀ r, t i < r → r < t i + 2 * Real.pi → r ≠ t (θ + i) → e r ∉ (P i).U := by
         intro r h1 h2 h3 hm
         obtain ⟨h5, h6⟩ := hmiss r h1 h2 h3
-        rcases hmeetV i _ hm (f _).2 with he' | he'
+        rcases hmeetV i _ hm (f _).property with he' | he'
         · exact h5 (he'.trans (hat i).symm)
         · exact h6 (he'.trans (hbt i).symm)
-      refine no_split hY hψ (((hl i).isCompact.isClosed).preimage continuous_subtype_val) hun hX
+      refine no_split hY hψ (((hl i).isCompact.isClosed).preimage continuous_subtypeVal) hun hX
         hX' hX₁ hX₂
         hW₁ hW₂ hUW hdW (G := (↑) ⁻¹' ((P j).U ∪ A₁ ∪ A₂))
         (IsEmbedding.subtypeVal.isInducing.isPreconnected_image.mp (by rw [hGimg]; exact hG)) ?_ ?_
@@ -466,19 +466,19 @@ theorem theorem_5_2_proof : GM15.GM12Theorem52Statement.{u} := by
         rw [bd_two h] at hwb
         obtain ⟨k, hk⟩ := mem_iUnion.mp hwb
         rw [Subsingleton.elim k 0] at hk
-        have hw1 : w.1 ≠ e (t i) := fun hw => hwF (by
-          change w.1 ∈ (P i).U
+        have hw1 : w.val ≠ e (t i) := fun hw => hwF (by
+          change w.val ∈ (P i).U
           rw [hw]
-          change (f (Circle.exp (t i))).1 ∈ (P i).U
+          change (f (Circle.exp (t i))).val ∈ (P i).U
           rw [hat]
           exact ha i)
-        have hw2 : w.1 ≠ e (t (θ + i)) := fun hw => hwF (by
-          change w.1 ∈ (P i).U
+        have hw2 : w.val ≠ e (t (θ + i)) := fun hw => hwF (by
+          change w.val ∈ (P i).U
           rw [hw]
-          change (f (Circle.exp (t (θ + i)))).1 ∈ (P i).U
+          change (f (Circle.exp (t (θ + i)))).val ∈ (P i).U
           rw [hbt]
           exact hb i)
-        rcases hcov w.1 hk hw1 hw2 with hm | hm
+        rcases hcov w.val hk hw1 hw2 with hm | hm
         · exact .inl (.inr hm)
         · exact .inr hm
   have : ConnectedSpace T := hconnT

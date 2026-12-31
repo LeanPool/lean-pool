@@ -113,9 +113,9 @@ theorem continuous_radial : Continuous g.radial := by
   let e := trivializationAt F E z₀.val.proj
   have hz := (FiberBundle.continuousAt_totalSpace F
     (fun z : PuncturedCotangentBundle (n := n) (M := M) ↦ z.val) (x₀ := z₀)).mp
-      continuous_subtype_val.continuousAt
+      continuous_subtypeVal.continuousAt
   have hlength : Continuous (fun z : PuncturedCotangentBundle (n := n) (M := M) ↦
-      g.length z.val.proj z.val.snd) := g.continuous_length.comp continuous_subtype_val
+      g.length z.val.proj z.val.snd) := g.continuous_length.comp continuous_subtypeVal
   have hinv := hlength.continuousAt.inv₀ (g.length_pos z₀.val.proj z₀.val.snd z₀.property).ne'
   apply (FiberBundle.continuousAt_totalSpace F _).mpr
   refine ⟨hz.1, ?_⟩
@@ -130,7 +130,7 @@ theorem continuous_radial : Continuous g.radial := by
 
 /-- The cosphere inclusion is continuous. -/
 theorem continuous_cosphereInclusion : Continuous g.cosphereInclusion := by
-  exact continuous_subtype_val.subtype_mk _
+  exact continuous_subtypeVal.subtype_mk _
 
 /-- The radial map is a retraction of the inclusion. -/
 theorem radial_cosphereInclusion (z : CosphereBundle g) :

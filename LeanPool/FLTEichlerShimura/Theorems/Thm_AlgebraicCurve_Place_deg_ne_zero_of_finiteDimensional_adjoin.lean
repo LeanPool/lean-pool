@@ -99,7 +99,7 @@ theorem solution {K F : Type*} [Field K] [Field F] [Algebra K F]
           rintro y' rfl
           exact ⟨algebraMap (Polynomial K) (RatFunc K) Polynomial.X, (hlift _).trans
             (Polynomial.aeval_X _)⟩
-        obtain ⟨c', hc'⟩ := hrange c.2
+        obtain ⟨c', hc'⟩ := hrange c.property
         have hcc : c • y = c' • y := by
           change (c : F) * y = lift.toRingHom c' * y
           rw [← hc']

@@ -62,7 +62,7 @@ theorem IsLineWithEnds.closure_sdiff [T2Space S] {L : Set S} {u v : S}
   obtain ⟨f, rfl, rfl⟩ := id h
   refine Subset.antisymm (closure_minimal sdiff_subset h.isCompact.isClosed) fun z hz => ?_
   have hd : closure (Ioo (0 : unitInterval) 1) = Icc 0 1 := closure_Ioo (by simp)
-  let g : unitInterval → S := fun t => (f t).1
+  let g : unitInterval → S := fun t => (f t).val
   have hg : Continuous g := by fun_prop
   have h1 : g (f.symm ⟨z, hz⟩) ∈ g '' closure (Ioo 0 1) := mem_image_of_mem g (by
     rw [hd]
@@ -72,18 +72,18 @@ theorem IsLineWithEnds.closure_sdiff [T2Space S] {L : Set S} {u v : S}
   rw [h3] at h2
   refine closure_mono ?_ h2
   rintro _ ⟨t, ht, rfl⟩
-  refine ⟨(f t).2, ?_⟩
+  refine ⟨(f t).property, ?_⟩
   rintro (he | he)
   · exact ht.1.ne' (f.injective (Subtype.ext he))
   · exact ht.2.ne (f.injective (Subtype.ext (mem_singleton_iff.mp he)))
 
 theorem mem_left_of_line {L : Set S} {u v : S} (h : IsLineWithEnds L u v) : u ∈ L := by
   obtain ⟨f, rfl, -⟩ := h
-  exact (f 0).2
+  exact (f 0).property
 
 theorem mem_right_of_line {L : Set S} {u v : S} (h : IsLineWithEnds L u v) : v ∈ L := by
   obtain ⟨f, -, rfl⟩ := h
-  exact (f 1).2
+  exact (f 1).property
 
 /-- **Replacing the edges of a forest.** Let `M e` be a line with the same ends as the edge `e`,
 homotopic to `e`. If these lines meet only at vertices, and meet `V(H)` and `bd(Σ)` only at the ends
@@ -99,52 +99,52 @@ theorem exists_reroute [T2Space S] {H : Drawing S} (hH : IsSurfaceForest H) (M :
         ∧ ∀ e ∈ H.E, ∃ e' ∈ P.E, closure e' = M e := by
   classical
   have hF := hH.2
-  have hends : ∀ e : H.E, ∃ u v, u ≠ v ∧ closure e.1 ∩ H.V = {u, v} := fun e => by
-    obtain ⟨u, v, h1, h2, -⟩ := edge_line_of_forest hF e.2
+  have hends : ∀ e : H.E, ∃ u v, u ≠ v ∧ closure e.val ∩ H.V = {u, v} := fun e => by
+    obtain ⟨u, v, h1, h2, -⟩ := edge_line_of_forest hF e.property
     exact ⟨u, v, h1, h2⟩
   choose u v hne hcap using hends
-  have huV : ∀ e, u e ∈ closure e.1 ∩ H.V := fun e => by rw [hcap]; exact .inl rfl
-  have hvV : ∀ e, v e ∈ closure e.1 ∩ H.V := fun e => by rw [hcap]; exact .inr rfl
-  have hlink : ∀ e : H.E, H.toGraph.IsLink e.1 (u e) (v e) := fun e => ⟨e.2, (huV e).2,
+  have huV : ∀ e, u e ∈ closure e.val ∩ H.V := fun e => by rw [hcap]; exact .inl rfl
+  have hvV : ∀ e, v e ∈ closure e.val ∩ H.V := fun e => by rw [hcap]; exact .inr rfl
+  have hlink : ∀ e : H.E, H.toGraph.IsLink e.val (u e) (v e) := fun e => ⟨e.property, (huV e).2,
     (hvV e).2, hcap e⟩
-  have hlines : ∀ e : H.E, IsLineWithEnds (M e.1) (u e) (v e) := fun e => hline _ _ _ (hlink e)
+  have hlines : ∀ e : H.E, IsLineWithEnds (M e.val) (u e) (v e) := fun e => hline _ _ _ (hlink e)
   have : Finite H.E := H.finite_edges.to_subtype
   obtain ⟨P, hPU, hPV, hPE⟩ := GM12.exists_drawing_of_finite_lines (ι := H.E) H.finite_V (E
-    := univ) (toFinite univ) (fun e => M e.1) u v (fun e _ => hlines e) (fun e _ => hne e)
+    := univ) (toFinite univ) (fun e => M e.val) u v (fun e _ => hlines e) (fun e _ => hne e)
     (fun e _ => by
       ext z
       constructor
       · rintro ⟨h1, h2⟩
-        have : z ∈ closure e.1 ∩ H.V := ⟨hV e.1 e.2 ⟨h1, h2⟩, h2⟩
+        have : z ∈ closure e.val ∩ H.V := ⟨hV e.val e.property ⟨h1, h2⟩, h2⟩
         rwa [hcap] at this
       · rintro (rfl | h)
         · exact ⟨mem_left_of_line (hlines e), (huV e).2⟩
         · obtain rfl : z = v e := h
           exact ⟨mem_right_of_line (hlines e), (hvV e).2⟩)
-    fun e _ f _ hef => hmeet e.1 e.2 f.1 f.2 fun h => hef (Subtype.ext h)
-  have hPeq : ∀ e : H.E, closure (M e.1 \ {u e, v e}) = M e.1 := fun e
+    fun e _ f _ hef => hmeet e.val e.property f.val f.property fun h => hef (Subtype.ext h)
+  have hPeq : ∀ e : H.E, closure (M e.val \ {u e, v e}) = M e.val := fun e
     => IsLineWithEnds.closure_sdiff (hlines e)
-  have hPlink : ∀ e : H.E, P.toGraph.IsLink (M e.1 \ {u e, v e}) (u e) (v e) := fun e => by
+  have hPlink : ∀ e : H.E, P.toGraph.IsLink (M e.val \ {u e, v e}) (u e) (v e) := fun e => by
     refine ⟨by rw [hPE]; exact ⟨e, mem_univ _, rfl⟩,
       by rw [hPV]; exact (huV e).2, by rw [hPV]; exact (hvV e).2, ?_⟩
     rw [hPeq, hPV]
     ext z
     constructor
     · rintro ⟨h1, h2⟩
-      have : z ∈ closure e.1 ∩ H.V := ⟨hV e.1 e.2 ⟨h1, h2⟩, h2⟩
+      have : z ∈ closure e.val ∩ H.V := ⟨hV e.val e.property ⟨h1, h2⟩, h2⟩
       rwa [hcap] at this
     · rintro (rfl | h)
       · exact ⟨mem_left_of_line (hlines e), (huV e).2⟩
       · obtain rfl : z = v e := h
         exact ⟨mem_right_of_line (hlines e), (hvV e).2⟩
-  have hends' : ∀ {e : H.E} {x y : S}, closure e.1 ∩ H.V = {x, y} → (x = u e ∧ y = v e) ∨ (x = v e
+  have hends' : ∀ {e : H.E} {x y : S}, closure e.val ∩ H.V = {x, y} → (x = u e ∧ y = v e) ∨ (x = v e
     ∧ y = u e) := fun {e x y} h => by
     rw [hcap] at h
     rcases pair_eq_pair_iff.mp h with ⟨h1, h2⟩ | ⟨h1, h2⟩
     · exact .inl ⟨h1.symm, h2.symm⟩
     · exact .inr ⟨h2.symm, h1.symm⟩
-  have hPtoH : ∀ {e' : Set S} {x y : S}, P.toGraph.IsLink e' x y → ∃ e : H.E, e' = M e.1 \
-    (closure e.1 ∩ H.V) ∧ H.toGraph.IsLink e.1 x y := by
+  have hPtoH : ∀ {e' : Set S} {x y : S}, P.toGraph.IsLink e' x y → ∃ e : H.E, e' = M e.val \
+    (closure e.val ∩ H.V) ∧ H.toGraph.IsLink e.val x y := by
     rintro e' x y ⟨he', hx, hy, hc⟩
     rw [hPE] at he'
     obtain ⟨e, -, rfl⟩ := he'
@@ -152,17 +152,17 @@ theorem exists_reroute [T2Space S] {H : Drawing S} (hH : IsSurfaceForest H) (M :
     have hc' := hc
     simp only [] at hc'
     rw [hPeq, hPV] at hc'
-    have h1 : M e.1 ∩ H.V = closure e.1 ∩ H.V := by
+    have h1 : M e.val ∩ H.V = closure e.val ∩ H.V := by
       ext z
       constructor
-      · exact fun h => ⟨hV e.1 e.2 h, h.2⟩
+      · exact fun h => ⟨hV e.val e.property h, h.2⟩
       · intro h
         have h2 : z ∈ ({u e, v e} : Set S) := by rw [← hcap]; exact h
         rcases h2 with rfl | h3
         · exact ⟨mem_left_of_line (hlines e), h.2⟩
         · obtain rfl : z = v e := h3
           exact ⟨mem_right_of_line (hlines e), h.2⟩
-    refine ⟨e.2, ?_, ?_, ?_⟩
+    refine ⟨e.property, ?_, ?_, ?_⟩
     · rw [hPV] at hx
       exact hx
     · rw [hPV] at hy
@@ -207,7 +207,7 @@ theorem exists_reroute [T2Space S] {H : Drawing S} (hH : IsSurfaceForest H) (M :
     rcases hzU with h | h
     · exact h
     · obtain ⟨e, -, h⟩ := mem_iUnion₂.mp h
-      exact hbd e.1 e.2 ⟨h, hzb⟩
+      exact hbd e.val e.property ⟨h, hzb⟩
   have hbdV : P.V ∩ bd S = H.V ∩ bd S := by rw [hPV]
   have hPm : ∀ {x : S}, x ∈ H.V → x ∈ P.V := fun h => hPV ▸ h
   have hstep : ∀ {e : Set S} {x y : S}, H.toGraph.IsLink e x y → PushJoined P H x y
@@ -236,7 +236,7 @@ theorem exists_reroute [T2Space S] {H : Drawing S} (hH : IsSurfaceForest H) (M :
   · intro e' he'
     rw [hPE] at he'
     obtain ⟨e, -, rfl⟩ := he'
-    exact ⟨e.1, e.2, hPeq e⟩
+    exact ⟨e.val, e.property, hPeq e⟩
   · intro e he
     let i : H.E := ⟨e, he⟩
     exact ⟨_, (hPlink i).1, hPeq i⟩

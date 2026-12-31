@@ -61,7 +61,7 @@ theorem theorem_2_1_case2_smaller_trace
   obtain ⟨F', Δ', hF', hn', hsmall, hΔ', hbd', hm', hC', hFV', L, hL, hLV, hsub⟩ :=
     theorem_2_1_case2_smaller_inside hS hT hrespect hF hW.1.2 hcount' hr hdisconn hΔ hbd hm hC
   obtain ⟨H⟩ := hF'
-  let ψ : C(Circle, S) := ⟨fun t => (H t).val, continuous_subtype_val.comp H.continuous⟩
+  let ψ : C(Circle, S) := ⟨fun t => (H t).val, continuous_subtypeVal.comp H.continuous⟩
   have hψrange : range ψ = F' := by
     ext x
     constructor

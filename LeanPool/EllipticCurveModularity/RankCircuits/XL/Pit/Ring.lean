@@ -41,7 +41,7 @@ def cut := L.d * (p : ℕ)
 lemma cut_eq : L.cut = L.d + L.e := by
   rw [cut,L.size,← mul_one_add]
   congr 1
-  have := p.2.pos
+  have := p.property.pos
   omega
 
 /-- The subgroup of inertia on which the tame character of level `L.e` vanishes. -/
@@ -88,8 +88,8 @@ lemma refine (S : Set (G p)) (ho : IsOpen S) (hw : (wild p : Set (G p)) ⊆ S) :
   apply joint_tame ho.isClosed_compl (fun _ => 0) (fun _ _ _ _ => map_zero _)
   intro n nd
   have nt : ¬(p : ℕ) ∣ n * ((p : ℕ)-1) := by
-    rw [p.2.dvd_mul]
-    have := p.2.two_le
+    rw [p.property.dvd_mul]
+    have := p.property.two_le
     exact not_or.mpr ⟨nd,Nat.not_dvd_of_pos_of_lt (by omega) (by omega)⟩
   let L : Loop p := ⟨_,n,rfl,nt⟩
   obtain ⟨g,hg,ng⟩ := Set.not_subset.mp (fun h => hn ⟨L,h⟩)

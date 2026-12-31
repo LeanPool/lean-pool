@@ -82,9 +82,9 @@ open Classical in
 private theorem sum_embeddings_eq_sum_places (z : K) :
     (∑ φ : K →+* ℂ, φ z) =
       (∑ w : {w : InfinitePlace K // IsReal w},
-          ((embedding_of_isReal w.2 z : ℝ) : ℂ)) +
+          ((embedding_of_isReal w.property z : ℝ) : ℂ)) +
         ∑ w : {w : InfinitePlace K // IsComplex w},
-          (w.1.embedding z + conj (w.1.embedding z)) := by
+          (w.val.embedding z + conj (w.val.embedding z)) := by
   have hfiber (w : InfinitePlace K) :
       ∑ φ ∈ (Finset.univ.filter fun φ : K →+* ℂ ↦
         InfinitePlace.mk φ = w), φ z =
@@ -166,28 +166,28 @@ theorem mixedTracePairing_mixedEmbedding (x y : K) :
   have htrace :
       ((Algebra.trace ℚ K (x * y) : ℚ) : ℂ) =
         (∑ w : {w : InfinitePlace K // IsReal w},
-            ((embedding_of_isReal w.2 (x * y) : ℝ) : ℂ)) +
+            ((embedding_of_isReal w.property (x * y) : ℝ) : ℂ)) +
           ∑ w : {w : InfinitePlace K // IsComplex w},
-            (w.1.embedding (x * y) +
-              conj (w.1.embedding (x * y))) := by
+            (w.val.embedding (x * y) +
+              conj (w.val.embedding (x * y))) := by
     rw [← sum_embeddings_eq_sum_places K (x * y), ← hemb]
     exact trace_eq_sum_embeddings
       (K := ℚ) (L := K) (E := ℂ) (x := x * y)
   have hre :
       Algebra.trace ℚ K (x * y) =
         (∑ w : {w : InfinitePlace K // IsReal w},
-            embedding_of_isReal w.2 (x * y)) +
+            embedding_of_isReal w.property (x * y)) +
           ∑ w : {w : InfinitePlace K // IsComplex w},
-            (w.1.embedding (x * y) +
-              conj (w.1.embedding (x * y))).re := by
+            (w.val.embedding (x * y) +
+              conj (w.val.embedding (x * y))).re := by
     simpa only [Complex.add_re, Complex.re_sum, Complex.ofReal_re,
       Complex.ratCast_re] using congrArg Complex.re htrace
   have hreal (w : {w : InfinitePlace K // IsReal w}) :
-      embedding_of_isReal w.2 (x * y) =
-        embedding_of_isReal w.2 x * embedding_of_isReal w.2 y := by simp
+      embedding_of_isReal w.property (x * y) =
+        embedding_of_isReal w.property x * embedding_of_isReal w.property y := by simp
   have hcomplex (w : {w : InfinitePlace K // IsComplex w}) :
-      (w.1.embedding (x * y) + conj (w.1.embedding (x * y))).re =
-        2 * (w.1.embedding x * w.1.embedding y).re := by
+      (w.val.embedding (x * y) + conj (w.val.embedding (x * y))).re =
+        2 * (w.val.embedding x * w.val.embedding y).re := by
     rw [map_mul]
     simp only [Complex.add_re, Complex.conj_re]
     ring
@@ -329,18 +329,18 @@ theorem inner_traceEmbedding_traceConjugation (x y : K) :
   rw [← mixedTracePairing_mixedEmbedding K x y]
   suffices
     (∑ w : {w : InfinitePlace K // IsReal w},
-        embedding_of_isReal w.2 y * embedding_of_isReal w.2 x) +
+        embedding_of_isReal w.property y * embedding_of_isReal w.property x) +
       ((∑ w : {w : InfinitePlace K // IsComplex w},
-          Real.sqrt 2 * (w.1.embedding y).re *
-            (Real.sqrt 2 * (w.1.embedding x).re)) -
+          Real.sqrt 2 * (w.val.embedding y).re *
+            (Real.sqrt 2 * (w.val.embedding x).re)) -
         ∑ w : {w : InfinitePlace K // IsComplex w},
-          Real.sqrt 2 * (w.1.embedding y).im *
-            (Real.sqrt 2 * (w.1.embedding x).im)) =
+          Real.sqrt 2 * (w.val.embedding y).im *
+            (Real.sqrt 2 * (w.val.embedding x).im)) =
       (∑ w : {w : InfinitePlace K // IsReal w},
-          embedding_of_isReal w.2 x * embedding_of_isReal w.2 y) +
+          embedding_of_isReal w.property x * embedding_of_isReal w.property y) +
         ∑ w : {w : InfinitePlace K // IsComplex w},
-          2 * ((w.1.embedding x).re * (w.1.embedding y).re -
-            (w.1.embedding x).im * (w.1.embedding y).im) by
+          2 * ((w.val.embedding x).re * (w.val.embedding y).re -
+            (w.val.embedding x).im * (w.val.embedding y).im) by
     -- The extra lemmas unfold the `WithLp.linearEquiv` / `prodCongr` wrappers,
     -- which v4.32's default simp set leaves in place.
     simpa [traceEmbedding, traceToMixed, unscaleComplexCoordinates,

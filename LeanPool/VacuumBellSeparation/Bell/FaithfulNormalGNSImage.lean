@@ -40,11 +40,11 @@ theorem gns_unitBall_image_eq_of_faithful
     gnsStarAlgHom_norm_of_faithful φ hf a
   refine Set.ext fun T => ⟨?_, ?_⟩
   · rintro ⟨X, rfl⟩
-    exact ⟨⟨vnaWOTBallElement X, rfl⟩, (hnormMap (vnaWOTBallElement X)).trans_le X.2.2⟩
+    exact ⟨⟨vnaWOTBallElement X, rfl⟩, (hnormMap (vnaWOTBallElement X)).trans_le X.property.2⟩
   · rintro ⟨⟨a, ha⟩, hnorm⟩
     have hImage : ‖φ.gnsStarAlgHom a‖ ≤ 1 := (congrArg norm ha).trans_le hnorm
     have hOriginal : ‖a‖ ≤ 1 := (hnormMap a).symm.trans_le hImage
-    let X : vnaWOTBall M 1 := ⟨ContinuousLinearMapWOT.ofCLM (a : H →L[ℂ] H), a.2, hOriginal⟩
+    let X : vnaWOTBall M 1 := ⟨ContinuousLinearMapWOT.ofCLM (a : H →L[ℂ] H), a.property, hOriginal⟩
     exact ⟨X, (congrArg ContinuousLinearMapWOT.ofCLM ha).trans
       (ContinuousLinearMapWOT.ofCLM_toCLM T)⟩
 

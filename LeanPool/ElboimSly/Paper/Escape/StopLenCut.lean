@@ -35,31 +35,31 @@ variable {I : Type*} [MeasurableSpace I] {d : ℕ} {β : ℝ}
 
 /-- The set whose infimum is the stopping length. -/
 def stopSet (P : CycPlan I d β) (k : ℕ) (ρ : CycRecN I d k) (p : CycPath d) : Set ℝ≥0∞ :=
-  {t | ∃ a : ℕ, 1 ≤ a ∧ p.1.jt a < ⊤ ∧ P.st k (P.hatRec k ρ p a) = true ∧ t = p.1.jt a} ∪
-    {t | ∃ a : ℕ, p.1.jt a < ⊤ ∧ t = p.1.jt a + P.dl k (P.hatRec k ρ p a) ∧
-      t < p.1.jt (a + 1)}
+  {t | ∃ a : ℕ, 1 ≤ a ∧ p.val.jt a < ⊤ ∧ P.st k (P.hatRec k ρ p a) = true ∧ t = p.val.jt a} ∪
+    {t | ∃ a : ℕ, p.val.jt a < ⊤ ∧ t = p.val.jt a + P.dl k (P.hatRec k ρ p a) ∧
+      t < p.val.jt (a + 1)}
 
 theorem stopLen_eq_sInf_stopSet (P : CycPlan I d β) (k : ℕ) (ρ : CycRecN I d k) (p : CycPath d) :
     P.stopLen k ρ p = sInf (stopSet P k ρ p) := rfl
 
-theorem jt_cut_of_le (p : CycPath d) {r : ℝ≥0∞} {a : ℕ} (ha : p.1.jt a ≤ r) :
-    (p.cut r).1.jt a = p.1.jt a := by
-  change (p.1.cut r).jt a = _
+theorem jt_cut_of_le (p : CycPath d) {r : ℝ≥0∞} {a : ℕ} (ha : p.val.jt a ≤ r) :
+    (p.cut r).val.jt a = p.val.jt a := by
+  change (p.val.cut r).jt a = _
   rw [CPath.jt_cut, ite_eq_left ha]
 
-theorem jt_cut_of_not_le (p : CycPath d) {r : ℝ≥0∞} {a : ℕ} (ha : ¬ p.1.jt a ≤ r) :
-    (p.cut r).1.jt a = ⊤ := by
-  change (p.1.cut r).jt a = _
+theorem jt_cut_of_not_le (p : CycPath d) {r : ℝ≥0∞} {a : ℕ} (ha : ¬ p.val.jt a ≤ r) :
+    (p.cut r).val.jt a = ⊤ := by
+  change (p.val.cut r).jt a = _
   rw [CPath.jt_cut, ite_eq_right ha]
 
 /-- Cutting the path at `r` does not change the record at jump times `≤ r`. -/
 theorem hatRec_cut_of_le (P : CycPlan I d β) (k : ℕ) (ρ : CycRecN I d k) (p : CycPath d)
-    {r : ℝ≥0∞} {a : ℕ} (ha : p.1.jt a ≤ r) :
+    {r : ℝ≥0∞} {a : ℕ} (ha : p.val.jt a ≤ r) :
     P.hatRec k ρ (p.cut r) a = P.hatRec k ρ p a := by
   unfold CycPlan.hatRec
   rw [jt_cut_of_le p ha]
   congr 2
-  exact Subtype.ext (CPath.cut_cut p.1 ha)
+  exact Subtype.ext (CPath.cut_cut p.val ha)
 
 /-- Membership in the set below the cut level does not depend on the cut. -/
 theorem mem_stopSet_cut_iff (P : CycPlan I d β) (k : ℕ) (ρ : CycRecN I d k) (p : CycPath d)
@@ -70,35 +70,35 @@ theorem mem_stopSet_cut_iff (P : CycPlan I d β) (k : ℕ) (ρ : CycRecN I d k) 
   simp only [mem_union, mem_ofPred_eq]
   constructor
   · rintro (⟨a, ha1, hjt, hst, rfl⟩ | ⟨a, hjt, rfl, hlt⟩)
-    · have hle : p.1.jt a ≤ r := by
+    · have hle : p.val.jt a ≤ r := by
         by_contra h
         rw [jt_cut_of_not_le p h] at hjt
         exact lt_irrefl _ hjt
       rw [jt_cut_of_le p hle] at hjt ⊢
       rw [hatRec_cut_of_le P k ρ p hle] at hst
       exact Or.inl ⟨a, ha1, hjt, hst, rfl⟩
-    · have hle : p.1.jt a ≤ r := by
+    · have hle : p.val.jt a ≤ r := by
         by_contra h
         rw [jt_cut_of_not_le p h] at hjt
         exact lt_irrefl _ hjt
       rw [jt_cut_of_le p hle] at hjt ht hlt ⊢
       rw [hatRec_cut_of_le P k ρ p hle] at ht hlt ⊢
       refine Or.inr ⟨a, hjt, rfl, ?_⟩
-      by_cases h2 : p.1.jt (a + 1) ≤ r
+      by_cases h2 : p.val.jt (a + 1) ≤ r
       · rwa [jt_cut_of_le p h2] at hlt
       · rw [not_le] at h2
         exact lt_of_le_of_lt ht h2
   · rintro (⟨a, ha1, hjt, hst, rfl⟩ | ⟨a, hjt, rfl, hlt⟩)
-    · have hle : p.1.jt a ≤ r := ht
+    · have hle : p.val.jt a ≤ r := ht
       refine Or.inl ⟨a, ha1, ?_, ?_, ?_⟩
       · rwa [jt_cut_of_le p hle]
       · rwa [hatRec_cut_of_le P k ρ p hle]
       · rw [jt_cut_of_le p hle]
-    · have hle : p.1.jt a ≤ r := le_trans le_self_add ht
+    · have hle : p.val.jt a ≤ r := le_trans le_self_add ht
       refine Or.inr ⟨a, ?_, ?_, ?_⟩
       · rwa [jt_cut_of_le p hle]
       · rw [jt_cut_of_le p hle, hatRec_cut_of_le P k ρ p hle]
-      · by_cases h2 : p.1.jt (a + 1) ≤ r
+      · by_cases h2 : p.val.jt (a + 1) ≤ r
         · rwa [jt_cut_of_le p h2]
         · rw [jt_cut_of_not_le p h2]
           exact htop
@@ -106,12 +106,12 @@ theorem mem_stopSet_cut_iff (P : CycPlan I d β) (k : ℕ) (ρ : CycRecN I d k) 
 /-- Only finitely many elements of the stopping set lie below any finite level. -/
 theorem finite_stopSet_lt (P : CycPlan I d β) (k : ℕ) (ρ : CycRecN I d k) (p : CycPath d)
     (R : ℝ≥0) : (stopSet P k ρ p ∩ Iio (R : ℝ≥0∞)).Finite := by
-  set c := p.1.cnt R with hc
-  have hle : ∀ a : ℕ, p.1.jt a < (R : ℝ≥0∞) → a ≤ c := fun a ha =>
-    (p.1.jt_le_iff a R).1 ha.le
+  set c := p.val.cnt R with hc
+  have hle : ∀ a : ℕ, p.val.jt a < (R : ℝ≥0∞) → a ≤ c := fun a ha =>
+    (p.val.jt_le_iff a R).1 ha.le
   refine Set.Finite.subset
-    (((Set.finite_Iic c).image fun a => p.1.jt a).union
-      ((Set.finite_Iic c).image fun a => p.1.jt a + P.dl k (P.hatRec k ρ p a))) ?_
+    (((Set.finite_Iic c).image fun a => p.val.jt a).union
+      ((Set.finite_Iic c).image fun a => p.val.jt a + P.dl k (P.hatRec k ρ p a))) ?_
   rintro t ⟨ht, htR⟩
   rcases ht with ⟨a, -, -, -, rfl⟩ | ⟨a, -, rfl, -⟩
   · exact Or.inl ⟨a, hle a htR, rfl⟩

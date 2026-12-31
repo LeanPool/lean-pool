@@ -45,12 +45,12 @@ image of `e`. -/
 structure PeelOutCutData (C : Contraction 1 nA κ) (e : Fin N₁ ⊕ Fin N₂ ≃ Fin N)
     (f : FermionLine C) (T : Fin N → Prop) : Prop where
   lines : ∀ l : Line C, l ≠ .inl f → (T l.ends.1 ↔ T l.ends.2)
-  head : T f.1.1
-  tail : ¬ T f.tail.1
-  out : ∀ x, C.1.1 (.inl 0) = .inr x → T x.1
-  inV : ∀ y, C.1.1 (.inr y) = .inl 0 → ¬ T y.1
-  photon : ∀ j a, C.1.2 (.inl j) = .inr a → ¬ T a.1
-  attached : ∀ i, C.1.1 (.inl 0) ≠ .inl i
+  head : T f.val.val
+  tail : ¬ T f.tail.val
+  out : ∀ x, C.val.1 (.inl 0) = .inr x → T x.val
+  inV : ∀ y, C.val.1 (.inr y) = .inl 0 → ¬ T y.val
+  photon : ∀ j a, C.val.2 (.inl j) = .inr a → ¬ T a.1
+  attached : ∀ i, C.val.1 (.inl 0) ≠ .inl i
   left : ∀ s, ¬ T (e (.inl s))
   right : ∀ r, T (e (.inr r))
 
@@ -66,19 +66,19 @@ variable (C : Contraction 1 nA κ) (e : Fin N₁ ⊕ Fin N₂ ≃ Fin N) (f : Fe
 /-- The fermion pairing of the left piece of an out-leg cut. -/
 def peelOutσ₁fun (z : Fin 1 ⊕ Wick.FermionVertex (leftKinds κ e)) :
     Fin 1 ⊕ Wick.FermionVertex (leftKinds κ e) :=
-  Sum.elim (fun _ => peelDecL (C.1.1 (.inr f.1)))
-    (fun t => peelDecL (C.1.1 (.inr (fvSplit κ e (.inl t))))) z
+  Sum.elim (fun _ => peelDecL (C.val.1 (.inr f.val)))
+    (fun t => peelDecL (C.val.1 (.inr (fvSplit κ e (.inl t))))) z
 
 /-- The fermion pairing of the right piece of an out-leg cut. -/
 def peelOutσ₂fun (z : Fin 1 ⊕ Wick.FermionVertex (rightKinds κ e)) :
     Fin 1 ⊕ Wick.FermionVertex (rightKinds κ e) :=
-  peelDecR (C.1.1 (fR κ e 1 (.inr z)))
+  peelDecR (C.val.1 (fR κ e 1 (.inr z)))
 
 variable {C e f}
 
 theorem peelOutσ₁fun_inr {t : Wick.FermionVertex (leftKinds κ e)}
     {z : Fin 1 ⊕ Wick.FermionVertex (leftKinds κ e)}
-    (h : C.1.1 (.inr (fvSplit κ e (.inl t))) = fL κ e 1 (.inl z)) :
+    (h : C.val.1 (.inr (fvSplit κ e (.inl t))) = fL κ e 1 (.inl z)) :
     peelOutσ₁fun C e f (.inr t) = z := by
   rw [peelOutσ₁fun, Sum.elim_inr, h, peelDecL_fL_inl]
 
@@ -88,7 +88,7 @@ theorem peelOutσ₁fun_inl {a : Wick.FermionVertex (leftKinds κ e)}
 
 theorem peelOutσ₂fun_eq {z : Fin 1 ⊕ Wick.FermionVertex (rightKinds κ e)}
     {r : Wick.FermionVertex (rightKinds κ e)}
-    (h : C.1.1 (fR κ e 1 (.inr z)) = .inr (fvSplit κ e (.inr r))) :
+    (h : C.val.1 (fR κ e 1 (.inr z)) = .inr (fvSplit κ e (.inr r))) :
     peelOutσ₂fun C e z = .inr r := by
   rw [peelOutσ₂fun, h, ← fR_inr_inr, peelDecR_fR_inr]
 
@@ -97,18 +97,18 @@ namespace PeelOutCutData
 variable {T : Fin N → Prop} (H : PeelOutCutData C e f T)
 include H
 
-theorem peelOut_fv_left {t : Wick.FermionVertex κ} (ht : ¬ T t.1) :
+theorem peelOut_fv_left {t : Wick.FermionVertex κ} (ht : ¬ T t.val) :
     ∃ s, t = fvSplit κ e (.inl s) := by
   obtain ⟨x, rfl⟩ := (fvSplit κ e).surjective t
   rcases x with s | r
   · exact ⟨s, rfl⟩
-  · exact absurd (H.right r.1) ht
+  · exact absurd (H.right r.val) ht
 
-theorem peelOut_fv_right {t : Wick.FermionVertex κ} (ht : T t.1) :
+theorem peelOut_fv_right {t : Wick.FermionVertex κ} (ht : T t.val) :
     ∃ r, t = fvSplit κ e (.inr r) := by
   obtain ⟨x, rfl⟩ := (fvSplit κ e).surjective t
   rcases x with s | r
-  · exact absurd ht (H.left s.1)
+  · exact absurd ht (H.left s.val)
   · exact ⟨r, rfl⟩
 
 theorem peelOut_ps_left {a : Wick.PhotonSlot κ} (ha : ¬ T a.1) : ∃ s, a = psSplit κ e (.inl s) := by
@@ -124,8 +124,8 @@ theorem peelOut_ps_right {a : Wick.PhotonSlot κ} (ha : T a.1) : ∃ r, a = psSp
   · exact ⟨r, rfl⟩
 
 /-- The ends of a fermion line other than `f` are on the same side. -/
-theorem peelOut_fermion_cross {v t : Wick.FermionVertex κ} (h : C.1.1 (.inr v) = .inr t)
-    (hv : v ≠ f.1) : T t.1 ↔ T v.1 := by
+theorem peelOut_fermion_cross {v t : Wick.FermionVertex κ} (h : C.val.1 (.inr v) = .inr t)
+    (hv : v ≠ f.val) : T t.val ↔ T v.val := by
   have := H.lines (.inl (peelFLine h))
     (fun hl => hv (congrArg Subtype.val (Sum.inl_injective hl)))
   simp only [Line.ends] at this
@@ -133,7 +133,7 @@ theorem peelOut_fermion_cross {v t : Wick.FermionVertex κ} (h : C.1.1 (.inr v) 
   exact this
 
 /-- The ends of a photon line are on the same side. -/
-theorem peelOut_photon_pair {a b : Wick.PhotonSlot κ} (h : C.1.2 (.inr a) = .inr b) :
+theorem peelOut_photon_pair {a b : Wick.PhotonSlot κ} (h : C.val.2 (.inr a) = .inr b) :
     T a.1 ↔ T b.1 := by
   obtain ⟨l, hl⟩ := tadSide_photon_pair h
   have := H.lines (.inr l) Sum.inr_ne_inl
@@ -144,59 +144,59 @@ theorem peelOut_photon_pair {a b : Wick.PhotonSlot κ} (h : C.1.2 (.inr a) = .in
 
 theorem peelOut_tail_left : ∃ a, f.tail = fvSplit κ e (.inl a) := H.peelOut_fv_left H.tail
 
-theorem peelOut_head_right : ∃ c, f.1 = fvSplit κ e (.inr c) := H.peelOut_fv_right H.head
+theorem peelOut_head_right : ∃ c, f.val = fvSplit κ e (.inr c) := H.peelOut_fv_right H.head
 
 /-- A vertex field of the left piece is contracted with the left piece or the external. -/
 theorem peelOut_left_field (t : Wick.FermionVertex (leftKinds κ e)) :
-    ∃ z, C.1.1 (.inr (fvSplit κ e (.inl t))) = fL κ e 1 (.inl z) := by
-  have hv : ¬ T (fvSplit κ e (.inl t)).1 := H.left t.1
-  rcases h : C.1.1 (.inr (fvSplit κ e (.inl t))) with j | s
+    ∃ z, C.val.1 (.inr (fvSplit κ e (.inl t))) = fL κ e 1 (.inl z) := by
+  have hv : ¬ T (fvSplit κ e (.inl t)).val := H.left t.val
+  rcases h : C.val.1 (.inr (fvSplit κ e (.inl t))) with j | s
   · exact ⟨.inl j, rfl⟩
-  · have hvf : fvSplit κ e (.inl t) ≠ f.1 := fun hvf => hv (hvf ▸ H.head)
+  · have hvf : fvSplit κ e (.inl t) ≠ f.val := fun hvf => hv (hvf ▸ H.head)
     obtain ⟨s', rfl⟩ := H.peelOut_fv_left fun hs => hv ((H.peelOut_fermion_cross h hvf).1 hs)
     exact ⟨.inr s', rfl⟩
 
 /-- A field of the right piece is the field of `f` or is contracted with the right piece. -/
 theorem peelOut_right_field (z : Fin 1 ⊕ Wick.FermionVertex (rightKinds κ e)) :
-    fR κ e 1 (.inr z) = .inr f.1 ∨
-      ∃ r, C.1.1 (fR κ e 1 (.inr z)) = .inr (fvSplit κ e (.inr r)) := by
+    fR κ e 1 (.inr z) = .inr f.val ∨
+      ∃ r, C.val.1 (fR κ e 1 (.inr z)) = .inr (fvSplit κ e (.inr r)) := by
   rcases z with i | r
   · right
     rw [Subsingleton.elim i 0, fR_inr_inl]
-    rcases h : C.1.1 (.inl 0) with j | x
+    rcases h : C.val.1 (.inl 0) with j | x
     · exact absurd h (H.attached j)
     · obtain ⟨r, rfl⟩ := H.peelOut_fv_right (H.out x h)
       exact ⟨r, rfl⟩
   · rw [fR_inr_inr]
-    have hv : T (fvSplit κ e (.inr r)).1 := H.right r.1
-    rcases h : C.1.1 (.inr (fvSplit κ e (.inr r))) with j | t
+    have hv : T (fvSplit κ e (.inr r)).val := H.right r.val
+    rcases h : C.val.1 (.inr (fvSplit κ e (.inr r))) with j | t
     · exact absurd hv (H.inV _ (by rw [h, Subsingleton.elim j 0]))
-    · by_cases hvf : fvSplit κ e (.inr r) = f.1
+    · by_cases hvf : fvSplit κ e (.inr r) = f.val
       · exact .inl (by rw [hvf])
       · obtain ⟨t', rfl⟩ := H.peelOut_fv_right ((H.peelOut_fermion_cross h hvf).2 hv)
         exact .inr ⟨t', rfl⟩
 
 theorem peelOut_photon_left (z : Fin nA ⊕ Wick.PhotonSlot (leftKinds κ e)) :
-    ∃ z', C.1.2 (pL κ e nA (.inl z)) = pL κ e nA (.inl z') := by
+    ∃ z', C.val.2 (pL κ e nA (.inl z)) = pL κ e nA (.inl z') := by
   rcases z with j | s
   · rw [pL_inl_inl]
-    rcases h : C.1.2 (.inl j) with j' | b
+    rcases h : C.val.2 (.inl j) with j' | b
     · exact ⟨.inl j', rfl⟩
     · obtain ⟨b', rfl⟩ := H.peelOut_ps_left (H.photon j b h)
       exact ⟨.inr b', rfl⟩
   · rw [pL_inl_inr]
-    rcases h : C.1.2 (.inr (psSplit κ e (.inl s))) with j' | b
+    rcases h : C.val.2 (.inr (psSplit κ e (.inl s))) with j' | b
     · exact ⟨.inl j', rfl⟩
     · obtain ⟨b', rfl⟩ := H.peelOut_ps_left fun hb => H.left s.1 ((H.peelOut_photon_pair h).2 hb)
       exact ⟨.inr b', rfl⟩
 
 theorem peelOut_photon_right (z : Fin 0 ⊕ Wick.PhotonSlot (rightKinds κ e)) :
-    ∃ z', C.1.2 (pL κ e nA (.inr z)) = pL κ e nA (.inr z') := by
+    ∃ z', C.val.2 (pL κ e nA (.inr z)) = pL κ e nA (.inr z') := by
   rcases z with i | s
   · exact i.elim0
   · rw [pL_inr_inr]
-    rcases h : C.1.2 (.inr (psSplit κ e (.inr s))) with j | b
-    · have h' : C.1.2 (.inl j) = .inr (psSplit κ e (.inr s)) := by rw [← h, (C.2 _).1]
+    rcases h : C.val.2 (.inr (psSplit κ e (.inr s))) with j | b
+    · have h' : C.val.2 (.inl j) = .inr (psSplit κ e (.inr s)) := by rw [← h, (C.property _).1]
       exact absurd (H.right s.1) (H.photon j _ h')
     · obtain ⟨b', rfl⟩ := H.peelOut_ps_right ((H.peelOut_photon_pair h).1 (H.right s.1))
       exact ⟨.inr b', rfl⟩
@@ -204,7 +204,7 @@ theorem peelOut_photon_right (z : Fin 0 ⊕ Wick.PhotonSlot (rightKinds κ e)) :
 /-! ### The pairings of the pieces -/
 
 theorem peelOutσ₂fun_cross {z : Fin 1 ⊕ Wick.FermionVertex (rightKinds κ e)}
-    (hz : fR κ e 1 (.inr z) = .inr f.1) : peelOutσ₂fun C e z = .inl 0 := by
+    (hz : fR κ e 1 (.inr z) = .inr f.val) : peelOutσ₂fun C e z = .inl 0 := by
   obtain ⟨a, ha⟩ := H.peelOut_tail_left
   rw [peelOutσ₂fun, hz, peel_fermion_tail, ha, peelOut_decR_left]
 
@@ -215,9 +215,9 @@ theorem peelOutσ₁fun_injective : Function.Injective (peelOutσ₁fun C e f) :
     obtain ⟨z, hz⟩ := H.peelOut_left_field t
     rw [peelOutσ₁fun_inr hz] at h
     subst h
-    have h1 : fvSplit κ e (.inl t) = f.1 := Sum.inr_injective (C.1.1.injective
+    have h1 : fvSplit κ e (.inl t) = f.val := Sum.inr_injective (C.val.1.injective
       (hz.trans (by rw [fL_inl_inr, ← ha, peel_fermion_tail])))
-    have h2 : ¬ T (fvSplit κ e (.inl t)).1 := H.left t.1
+    have h2 : ¬ T (fvSplit κ e (.inl t)).val := H.left t.val
     rw [h1] at h2
     exact h2 H.head
   rintro (i | t) (i' | t') h
@@ -230,7 +230,7 @@ theorem peelOutσ₁fun_injective : Function.Injective (peelOutσ₁fun C e f) :
     obtain ⟨z', hz'⟩ := H.peelOut_left_field t'
     rw [peelOutσ₁fun_inr hz, peelOutσ₁fun_inr hz'] at h
     subst h
-    have := C.1.1.injective (hz.trans hz'.symm)
+    have := C.val.1.injective (hz.trans hz'.symm)
     exact congrArg Sum.inr (Sum.inl_injective ((fvSplit κ e).injective (Sum.inr_injective this)))
 
 theorem peelOutσ₂fun_injective : Function.Injective (peelOutσ₂fun C e) := by
@@ -244,15 +244,15 @@ theorem peelOutσ₂fun_injective : Function.Injective (peelOutσ₂fun C e) := 
     exact absurd h Sum.inr_ne_inl
   · rw [peelOutσ₂fun_eq hr, peelOutσ₂fun_eq hr'] at h
     cases Sum.inr_injective h
-    exact Sum.inr_injective ((fR κ e 1).injective (C.1.1.injective (hr.trans hr'.symm)))
+    exact Sum.inr_injective ((fR κ e 1).injective (C.val.1.injective (hr.trans hr'.symm)))
 
 theorem peelOutτ₁_invol (z : Fin nA ⊕ Wick.PhotonSlot (leftKinds κ e)) :
     peelτ₁fun C e (peelτ₁fun C e z) = z ∧ peelτ₁fun C e z ≠ z := by
   obtain ⟨z', hz'⟩ := H.peelOut_photon_left z
   rw [peelτ₁fun_eq hz']
-  refine ⟨peelτ₁fun_eq (by rw [← hz', (C.2 _).1]), fun h => ?_⟩
+  refine ⟨peelτ₁fun_eq (by rw [← hz', (C.property _).1]), fun h => ?_⟩
   subst h
-  exact (C.2 _).2 hz'
+  exact (C.property _).2 hz'
 
 theorem peelOutτ₂_invol (z : Fin 0 ⊕ Wick.PhotonSlot (rightKinds κ e)) :
     peelτ₂fun C e z = z → False := by
@@ -260,13 +260,13 @@ theorem peelOutτ₂_invol (z : Fin 0 ⊕ Wick.PhotonSlot (rightKinds κ e)) :
   rw [peelτ₂fun_eq hz']
   intro h
   subst h
-  exact (C.2 _).2 hz'
+  exact (C.property _).2 hz'
 
 theorem peelOutτ₂_invol' (z : Fin 0 ⊕ Wick.PhotonSlot (rightKinds κ e)) :
     peelτ₂fun C e (peelτ₂fun C e z) = z := by
   obtain ⟨z', hz'⟩ := H.peelOut_photon_right z
   rw [peelτ₂fun_eq hz']
-  exact peelτ₂fun_eq (by rw [← hz', (C.2 _).1])
+  exact peelτ₂fun_eq (by rw [← hz', (C.property _).1])
 
 omit H in
 /-- **The left piece of the out-leg cut.** -/
@@ -283,10 +283,10 @@ noncomputable def peelOutC₂ (H : PeelOutCutData C e f T) : Contraction 1 0 (ri
     fun b => ⟨H.peelOutτ₂_invol' b, H.peelOutτ₂_invol b⟩⟩
 
 theorem peelOutC₁_fermion (z : Fin 1 ⊕ Wick.FermionVertex (leftKinds κ e)) :
-    H.peelOutC₁.1.1 z = peelOutσ₁fun C e f z := rfl
+    H.peelOutC₁.val.1 z = peelOutσ₁fun C e f z := rfl
 
 theorem peelOutC₂_fermion (z : Fin 1 ⊕ Wick.FermionVertex (rightKinds κ e)) :
-    H.peelOutC₂.1.1 z = peelOutσ₂fun C e z := rfl
+    H.peelOutC₂.val.1 z = peelOutσ₂fun C e z := rfl
 
 /-- **The pieces of the out-leg cut glue back to `C`.** -/
 theorem glueOut_peelOutC : glueOut e H.peelOutC₁ H.peelOutC₂ = C := by
@@ -313,11 +313,11 @@ theorem glueOut_peelOutC : glueOut e H.peelOutC₁ H.peelOutC₂ = C := by
       exact congrArg (fun y => pL κ e nA (.inr y)) (peelτ₂fun_eq hz')
 
 theorem peelOutC₁_out {a : Wick.FermionVertex (leftKinds κ e)}
-    (ha : f.tail = fvSplit κ e (.inl a)) : H.peelOutC₁.1.1 (.inl 0) = .inr a :=
+    (ha : f.tail = fvSplit κ e (.inl a)) : H.peelOutC₁.val.1 (.inl 0) = .inr a :=
   peelOutσ₁fun_inl ha 0
 
-theorem peelOutC₂_in {c : Wick.FermionVertex (rightKinds κ e)} (hc : f.1 = fvSplit κ e (.inr c)) :
-    H.peelOutC₂.1.1 (.inr c) = .inl 0 :=
+theorem peelOutC₂_in {c : Wick.FermionVertex (rightKinds κ e)} (hc : f.val = fvSplit κ e (.inr c)) :
+    H.peelOutC₂.val.1 (.inr c) = .inl 0 :=
   H.peelOutσ₂fun_cross (by rw [fR_inr_inr, hc])
 
 end PeelOutCutData
@@ -326,14 +326,14 @@ end PeelOutCutData
 split `e`, increasing on each piece and with right image `T`, and pieces that glue back to
 `C`. -/
 theorem peelOut_exists_glueOut (C : Contraction 1 nA κ) (f : FermionLine C) (T : Fin N → Prop)
-    (lines : ∀ l : Line C, l ≠ .inl f → (T l.ends.1 ↔ T l.ends.2)) (hhead : T f.1.1)
-    (htail : ¬ T f.tail.1) (hout : ∀ x, C.1.1 (.inl 0) = .inr x → T x.1)
-    (hinV : ∀ y, C.1.1 (.inr y) = .inl 0 → ¬ T y.1)
-    (hph : ∀ j a, C.1.2 (.inl j) = .inr a → ¬ T a.1) (hatt : ∀ i, C.1.1 (.inl 0) ≠ .inl i) :
+    (lines : ∀ l : Line C, l ≠ .inl f → (T l.ends.1 ↔ T l.ends.2)) (hhead : T f.val.val)
+    (htail : ¬ T f.tail.val) (hout : ∀ x, C.val.1 (.inl 0) = .inr x → T x.val)
+    (hinV : ∀ y, C.val.1 (.inr y) = .inl 0 → ¬ T y.val)
+    (hph : ∀ j a, C.val.2 (.inl j) = .inr a → ¬ T a.1) (hatt : ∀ i, C.val.1 (.inl 0) ≠ .inl i) :
     ∃ (N₁ N₂ : ℕ) (e : Fin N₁ ⊕ Fin N₂ ≃ Fin N) (C₁ : Contraction 1 nA (leftKinds κ e))
       (C₂ : Contraction 1 0 (rightKinds κ e)) (a : Wick.FermionVertex (leftKinds κ e))
       (c : Wick.FermionVertex (rightKinds κ e)), N₁ + N₂ = N ∧ IsShuffle e ∧
-      glueOut e C₁ C₂ = C ∧ C₁.1.1 (.inl 0) = .inr a ∧ C₂.1.1 (.inr c) = .inl 0 ∧
+      glueOut e C₁ C₂ = C ∧ C₁.val.1 (.inl 0) = .inr a ∧ C₂.val.1 (.inr c) = .inl 0 ∧
       ∀ v, T v ↔ ∃ r, e (.inr r) = v := by
   classical
   set s : Finset (Fin N) := univ.filter fun v => ¬ T v

@@ -63,7 +63,7 @@ theorem retainedPricePart : RetainedPricePart := by
   have hbw : 0 < A.bw := hA.2.2.1.1
   have hprices (i : Fin (A.Khat Kout + 1)) :=
     AVRegularity.Construction.Preservation.FullLift.uniform_native_identity_kernel_price
-      X.α X.s X.q X.hα₀ X.hα₁ X.hs₀ X.hs₁ X.hq A.Λ hΛ128 X.ζ X.hζ A.bw hbw i.1 (i.1 + A.Dt)
+      X.α X.s X.q X.hα₀ X.hα₁ X.hs₀ X.hs₁ X.hq A.Λ hΛ128 X.ζ X.hζ A.bw hbw i.val (i.val + A.Dt)
       A.Dt le_rfl kS.cker (fun j _ => hcker j)
   choose Ai hAi mo hmo hunif using hprices
   let C : ℝ := 1 + ∑ i : Fin (A.Khat Kout + 1), Ai i

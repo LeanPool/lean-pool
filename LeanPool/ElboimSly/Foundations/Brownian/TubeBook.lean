@@ -97,7 +97,7 @@ theorem tubeE_errors (hB : IsStandardBrownianMotion d B P) {N : ℕ} (_hN12 : 12
     have h1 := tubeZ_diff_le (x - f 0) k
     have h2 : ‖f (((k + 1 : ℕ) : ℝ≥0) * h : ℝ≥0) - f (((k : ℝ≥0) * h : ℝ≥0))‖ ≤ ρ / 20 := by
       have hk1 : ((k + 1 : ℕ) : ℝ) ≤ N := by exact_mod_cast hk
-      have hh : (0 : ℝ) ≤ h := h.2
+      have hh : (0 : ℝ) ≤ h := h.val_nonneg
       have hk' : (k : ℝ) ≤ N := by exact_mod_cast hk.le
       have ht1 : (↑(((k + 1 : ℕ) : ℝ≥0) * h) : ℝ) ∈ Set.Icc (0 : ℝ) (N * h) := by
         constructor

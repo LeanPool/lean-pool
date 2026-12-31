@@ -254,23 +254,23 @@ theorem skewFluxDualNorm_affinePullback_le {L : Mat d} (hL : IsUnit L.det)
     ENNReal.ofReal (D⁻¹ * q) * skewFluxDualNorm b U F
   unfold skewFluxDualNorm
   refine iSup_le fun f ↦ ?_
-  let ψ : Vec d → ℝ := fun x ↦ f.1 (matVecMul L⁻¹ x)
-  have hψtest : IsLocalTest U ψ := isLocalTest_comp_matVecMul_inv hL f.2.1
+  let ψ : Vec d → ℝ := fun x ↦ f.val (matVecMul L⁻¹ x)
+  have hψtest : IsLocalTest U ψ := isLocalTest_comp_matVecMul_inv hL f.property.1
   have hgrad :
       (fun x ↦ matVecMul (matTranspose L⁻¹)
-        (smoothGrad f.1 (matVecMul L⁻¹ x))) = smoothGrad ψ := by
+        (smoothGrad f.val (matVecMul L⁻¹ x))) = smoothGrad ψ := by
     funext x
-    exact (smoothGrad_comp_matVecMul L⁻¹ f.2.1.contDiff x).symm
-  have hrev := h1sNormSqOn_affinePushforward_le hL hU b f.1 (smoothGrad f.1)
+    exact (smoothGrad_comp_matVecMul L⁻¹ f.property.1.contDiff x).symm
+  have hrev := h1sNormSqOn_affinePushforward_le hL hU b f.val (smoothGrad f.val)
   rw [hgrad] at hrev
   have hψnorm : h1sNormSqOn b U ψ (smoothGrad ψ) ≤ ENNReal.ofReal (q ^ 2) :=
     hrev.trans <| calc
       max ((ENNReal.ofReal D) ^ 2) (ENNReal.ofReal D) *
-          h1sNormSqOn (affineCoefficient L hL b) (matImage L⁻¹ U) f.1
-            (smoothGrad f.1) ≤
+          h1sNormSqOn (affineCoefficient L hL b) (matImage L⁻¹ U) f.val
+            (smoothGrad f.val) ≤
           max ((ENNReal.ofReal D) ^ 2) (ENNReal.ofReal D) * 1 := by
         gcongr
-        exact f.2.2
+        exact f.property.2
       _ = max ((ENNReal.ofReal D) ^ 2) (ENNReal.ofReal D) := mul_one _
       _ ≤ ENNReal.ofReal (q ^ 2) := hK
   let c : ℝ := q⁻¹
@@ -295,13 +295,13 @@ theorem skewFluxDualNorm_affinePullback_le {L : Mat d} (hL : IsUnit L.det)
   let fscaled : {f : Vec d → ℝ //
       IsLocalTest U f ∧ h1sNormSqOn b U f (smoothGrad f) ≤ 1} :=
     ⟨fun x ↦ c * ψ x, isLocalTest_const_mul hψtest c, hscaled⟩
-  have hsup : skewFluxPairing b U F fscaled.1 ≤
+  have hsup : skewFluxPairing b U F fscaled.val ≤
       ⨆ f : {f : Vec d → ℝ //
         IsLocalTest U f ∧ h1sNormSqOn b U f (smoothGrad f) ≤ 1},
-        skewFluxPairing b U F f.1 :=
+        skewFluxPairing b U F f.val :=
     le_iSup (fun f : {f : Vec d → ℝ //
       IsLocalTest U f ∧ h1sNormSqOn b U f (smoothGrad f) ≤ 1} ↦
-        skewFluxPairing b U F f.1) fscaled
+        skewFluxPairing b U F f.val) fscaled
   have hscale := skewFluxPairing_const_mul (b := b) (U := U) F hψtest.contDiff hc
   have hqc : ENNReal.ofReal q * ENNReal.ofReal c = 1 := by
     rw [← ENNReal.ofReal_mul hq.le]
@@ -313,27 +313,27 @@ theorem skewFluxDualNorm_affinePullback_le {L : Mat d} (hL : IsUnit L.det)
       ENNReal.ofReal q *
         ⨆ f : {f : Vec d → ℝ //
           IsLocalTest U f ∧ h1sNormSqOn b U f (smoothGrad f) ≤ 1},
-          skewFluxPairing b U F f.1 := by
+          skewFluxPairing b U F f.val := by
     calc
       skewFluxPairing b U F ψ =
           ENNReal.ofReal q * (ENNReal.ofReal c * skewFluxPairing b U F ψ) := by
         rw [← mul_assoc, hqc, one_mul]
-      _ = ENNReal.ofReal q * skewFluxPairing b U F fscaled.1 := by rw [hscale]
+      _ = ENNReal.ofReal q * skewFluxPairing b U F fscaled.val := by rw [hscale]
       _ ≤ ENNReal.ofReal q *
           ⨆ f : {f : Vec d → ℝ //
             IsLocalTest U f ∧ h1sNormSqOn b U f (smoothGrad f) ≤ 1},
-            skewFluxPairing b U F f.1 := by gcongr
-  rw [skewFluxPairing_affinePullback hL hU b F f.2.1.contDiff]
+            skewFluxPairing b U F f.val := by gcongr
+  rw [skewFluxPairing_affinePullback hL hU b F f.property.1.contDiff]
   calc
     ENNReal.ofReal D⁻¹ * skewFluxPairing b U F ψ ≤
         ENNReal.ofReal D⁻¹ * (ENNReal.ofReal q *
           ⨆ f : {f : Vec d → ℝ //
             IsLocalTest U f ∧ h1sNormSqOn b U f (smoothGrad f) ≤ 1},
-            skewFluxPairing b U F f.1) := by gcongr
+            skewFluxPairing b U F f.val) := by gcongr
     _ = ENNReal.ofReal (D⁻¹ * q) *
           ⨆ f : {f : Vec d → ℝ //
             IsLocalTest U f ∧ h1sNormSqOn b U f (smoothGrad f) ≤ 1},
-            skewFluxPairing b U F f.1 := by
+            skewFluxPairing b U F f.val := by
       rw [ENNReal.ofReal_mul (inv_nonneg.mpr hD.le)]
       ac_rfl
 

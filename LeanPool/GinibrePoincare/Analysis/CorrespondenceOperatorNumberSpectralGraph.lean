@@ -107,6 +107,7 @@ theorem correspondenceOperatorNumberSpectral_domain_iff (n : ℕ) (hn : 0 < n) (
     change ((gaussianHermiteHilbertBasis n hn).repr
       ((gaussianHermiteHilbertBasis n hn).repr.symm c)) pq=_
     rw [LinearIsometryEquiv.apply_symm_apply]
+    rfl
 
 /-- Literal maximal square-root graph domain equals the actual ordinary
 Gaussian dbar form domain. Self-adjoint functional-calculus identification is

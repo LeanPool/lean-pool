@@ -43,12 +43,12 @@ private theorem corCount_terminal_exit {μ : PtNorm 1} {k N : ℤ} {ε C₀ κ :
       ∧
       corExit k N f ω p = (((walkCost ω γ : ℝ) + f j : ℝ) : EReal)) :
     ∃ v : ℝ, corExit k N f ω p = (v : EReal) ∧
-      |v - f (p.2 0)| ≤ 8 * (C₀ + ε + μ.1 (pt2 1 0)) * R := by
+      |v - f (p.2 0)| ≤ 8 * (C₀ + ε + μ.val (pt2 1 0)) * R := by
   obtain ⟨j, γ, hγ, hv⟩ := ht
   let v : ℝ := (walkCost ω γ : ℝ) + f j
   refine ⟨v, hv, abs_le.mpr ⟨?_, ?_⟩⟩
   all_goals have hN₀ : 0 ≤ N := by omega
-  all_goals have hH : (0 : ℝ) ≤ μ.1 (pt2 1 0) := apply_nonneg _ _
+  all_goals have hH : (0 : ℝ) ≤ μ.val (pt2 1 0) := apply_nonneg _ _
   all_goals have hpcol : corColumn k p ≤ N := hp.2
   · let t := (j - p.2 0).natAbs
     let s := max (4 * R) t
@@ -122,7 +122,7 @@ theorem corCount_lintegral_terminal_le (F : Measure ℝ≥0) [IsProbabilityMeasu
           corRegularAbove μ k N ε C₀ K₀ ω p R ∧ N - corColumn k p ≤ 4 * (R : ℤ)}) ≤
           ENNReal.ofReal (C * h * (R : ℝ) ^ 2) := by
   classical
-  let H₀ := μ.1 (pt2 1 0)
+  let H₀ := μ.val (pt2 1 0)
   have hH : 0 ≤ H₀ := apply_nonneg _ _
   let B := 8 * (C₀ + ε + H₀)
   have hB : 0 ≤ B := by dsimp [B]; positivity

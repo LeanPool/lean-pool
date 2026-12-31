@@ -25,7 +25,7 @@ theorem Rough.dvd (h : Rough B n) (hd : m ∣ n) : Rough B m :=
   fun q hq => h q (hq.trans hd)
 
 theorem Rough.mul (hm : Rough B m) (hn : Rough B n) : Rough B (m*n) :=
-  fun q hq => (q.2.dvd_mul.mp hq).elim (hm q) (hn q)
+  fun q hq => (q.property.dvd_mul.mp hq).elim (hm q) (hn q)
 
 theorem rough_mul : Rough B (m*n) ↔ Rough B m ∧ Rough B n :=
   ⟨fun h => ⟨h.dvd (dvd_mul_right ..), h.dvd (dvd_mul_left ..)⟩,
@@ -33,12 +33,12 @@ theorem rough_mul : Rough B (m*n) ↔ Rough B m ∧ Rough B n :=
 
 theorem rough_prime (q : Nat.Primes) : Rough B q.val ↔ B < q.val :=
   ⟨fun h => h _ (dvd_refl q.val),
-    fun h ℓ hd => (Nat.prime_dvd_prime_iff_eq ℓ.2 q.2).mp hd ▸ h⟩
+    fun h ℓ hd => (Nat.prime_dvd_prime_iff_eq ℓ.property q.property).mp hd ▸ h⟩
 
 theorem rough_one (B : ℕ) : Rough B 1 :=
-  fun q hd => (q.2.not_dvd_one hd).elim
+  fun q hd => (q.property.not_dvd_one hd).elim
 
-theorem rough_all (n) : Rough 0 n := fun q _ => q.2.pos
+theorem rough_all (n) : Rough 0 n := fun q _ => q.property.pos
 
 theorem Rough.div (h : Rough B n) (hd : m ∣ n) : Rough B (n/m) :=
   h.dvd (Nat.div_dvd_of_dvd hd)
@@ -80,10 +80,10 @@ theorem pp_fin (n : ℕ) :
   exact (large_val n).mono fun q h => by rw [Nat.factorization_eq_zero_of_lt h, pp_zero]
 
 theorem coeff_pp (q : Nat.Primes) (k : ℕ) : A.coeff (q.val ^ k) = A.pp q k := by
-  rw [coeff, ite_eq_right (pow_ne_zero _ q.2.ne_zero), finprod_eq_single _ q]
-  · rw [q.2.factorization_pow, Finsupp.single_eq_same]
+  rw [coeff, ite_eq_right (pow_ne_zero _ q.property.ne_zero), finprod_eq_single _ q]
+  · rw [q.property.factorization_pow, Finsupp.single_eq_same]
   intro r hr
-  rw [q.2.factorization_pow, Finsupp.single_eq_of_ne, pp_zero]
+  rw [q.property.factorization_pow, Finsupp.single_eq_of_ne, pp_zero]
   exact fun h => hr (Subtype.ext h)
 
 theorem coeff_prime (q) : A.coeff q.val = A.trace q := by
@@ -101,7 +101,7 @@ theorem coeff_mul (h : m.Coprime n) : A.coeff (m*n) = A.coeff m * A.coeff n := b
   by_cases hd : q.val ∣ m
   · have hd' : ¬ q.val ∣ n := by
       intro h'
-      exact q.2.not_dvd_one (h.gcd_eq_one ▸ Nat.dvd_gcd hd h')
+      exact q.property.not_dvd_one (h.gcd_eq_one ▸ Nat.dvd_gcd hd h')
     rw [Nat.factorization_eq_zero_of_not_dvd hd', add_zero, pp_zero, mul_one]
   · rw [Nat.factorization_eq_zero_of_not_dvd hd, zero_add, pp_zero, one_mul]
 
@@ -110,8 +110,8 @@ theorem coeff_rec (q : Nat.Primes) (n : ℕ) :
       A.trace q * A.coeff n - if q.val ∣ n then A.det q * A.coeff (n/q.val) else 0 := by
   rcases eq_or_ne n 0 with rfl | hn
   · simp
-  obtain ⟨k, m, hm, rfl⟩ := Nat.exists_eq_pow_mul_and_not_dvd hn q.val q.2.ne_one
-  have h := q.2.coprime_iff_not_dvd.mpr hm
+  obtain ⟨k, m, hm, rfl⟩ := Nat.exists_eq_pow_mul_and_not_dvd hn q.val q.property.ne_one
+  have h := q.property.coprime_iff_not_dvd.mpr hm
   have he k : A.coeff (q.val ^ k * m) = A.pp q k * A.coeff m := by
     rw [A.coeff_mul (h.pow_left k), coeff_pp]
   rw [← mul_assoc, ← pow_succ', he, he]
@@ -120,7 +120,7 @@ theorem coeff_rec (q : Nat.Primes) (n : ℕ) :
     rw [pp_one, pp_zero, pow_zero, one_mul, one_mul, ite_eq_right hm, sub_zero]
   | succ k =>
     rw [pow_succ', mul_assoc, ite_eq_left (dvd_mul_right ..),
-      Nat.mul_div_cancel_left _ q.2.pos, he, pp]
+      Nat.mul_div_cancel_left _ q.property.pos, he, pp]
     ring
 
 @[simp] theorem cut_zero (B) : A.cut B 0 = 0 := by simp [cut]

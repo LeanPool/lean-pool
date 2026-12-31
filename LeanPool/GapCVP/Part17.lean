@@ -352,7 +352,7 @@ private theorem finitePCompactCanonicalYes_mem
     (p : ℚ) (hp : 1 ≤ p) :
     (finitePGapCVPPromise p hp).yes
       SourceMachineRouting.canonicalYesWord := by
-  simp only [GapCVP.Factor400FinitePNormCorollary.finitePGapCVPPromise, decide_eq_true_eq]
+  apply (@decide_eq_true_iff _ (Classical.propDecidable _)).mpr
   have hp_pos : (0 : ℚ) < p := lt_of_lt_of_le (by norm_num) hp
   have hp_real : (0 : ℝ) < (p : ℝ) := by exact_mod_cast hp_pos
   refine ⟨SourceMachineRouting.canonicalYesInstance, rfl,
@@ -793,7 +793,7 @@ private theorem paperVariableArityFinitePSourceMap_completeness
       (BinaryAffineSystem.effectiveReducedConsistent_iff_solvable
         (paperFinitePPhysicalSystem
           input.length formula)).mpr ⟨vector, solution⟩
-    simp only [GapCVP.Factor400FinitePNormCorollary.finitePGapCVPPromise, decide_eq_true_eq]
+    apply (@decide_eq_true_iff _ (Classical.propDecidable _)).mpr
     refine ⟨paperFinitePPhysicalFormulaInstance
       p hp input.length formula, ?_,
       paperVariableArityFinitePPhysicalFormulaInstance_wellFormed
@@ -845,8 +845,7 @@ private theorem paperVariableArityFinitePSourceMap_soundness
                 apply unsatisfiable
                 exact (paperOriginalThreeSATLanguage_iff input).mpr
                   ⟨formula, canonical, assignment⟩
-              simp only [GapCVP.Factor400FinitePNormCorollary.finitePGapCVPPromise,
-                  decide_eq_true_eq]
+              apply (@decide_eq_true_iff _ (Classical.propDecidable _)).mpr
               refine ⟨paperFinitePPhysicalFormulaInstance
                 p hp input.length formula, ?_,
                 paperVariableArityFinitePPhysicalFormulaInstance_wellFormed
@@ -1304,8 +1303,7 @@ private theorem nearestInstanceOfAffine_completeness
     binaryNearestCodewordPromise.yes
       (encodeBinaryNearestCodewordInstance
         (nearestInstanceOfAffine system radius)) := by
-  simp only [GapCVP.Factor400BinaryDecodingPromiseHardness.binaryNearestCodewordPromise,
-      decide_eq_true_eq]
+  apply (@decide_eq_true_iff _ (Classical.propDecidable _)).mpr
   have representative := system.effectiveAffineRepresentative_solves consistent
   have difference :
       system.InLattice (system.effectiveAffineRepresentative - vector) := by
@@ -1369,8 +1367,7 @@ private theorem nearestInstanceOfAffine_soundness
     binaryNearestCodewordPromise.no
       (encodeBinaryNearestCodewordInstance
         (nearestInstanceOfAffine system radius)) := by
-  simp only [GapCVP.Factor400BinaryDecodingPromiseHardness.binaryNearestCodewordPromise,
-      decide_eq_true_eq]
+  apply (@decide_eq_true_iff _ (Classical.propDecidable _)).mpr
   refine ⟨nearestInstanceOfAffine system radius, rfl,
     dimensionPositive, radiusPositive, ?_⟩
   intro coefficients

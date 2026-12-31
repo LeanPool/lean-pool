@@ -64,9 +64,9 @@ theorem cone_radius_ge_column {z : Vertex 1} (j : ℤ) :
   exact (le_abs_self _).trans h
 
 private theorem cone_triangle_shift (μ : PtNorm 1) (a b c d : Pt 1) :
-    μ.1 (b - a) + μ.1 (d - b) ≤ μ.1 (c - a) + μ.1 (d - c) + 2 * μ.1 (c - b) := by
-  have h₁ := map_add_le_add μ.1 (c - a) (b - c)
-  have h₂ := map_add_le_add μ.1 (d - c) (c - b)
+    μ.val (b - a) + μ.val (d - b) ≤ μ.val (c - a) + μ.val (d - c) + 2 * μ.val (c - b) := by
+  have h₁ := map_add_le_add μ.val (c - a) (b - c)
+  have h₂ := map_add_le_add μ.val (d - c) (c - b)
   rw [show c - a + (b - c) = b - a by abel,
     show b - c = -(c - b) by abel, map_neg_eq_map] at h₁
   rw [show d - c + (c - b) = d - b by abel] at h₂
@@ -89,14 +89,14 @@ theorem cone_exists_interior_chord_bounds (μ : PtNorm 1) (hC1 : IsC1HolderOnCir
       PowNearTerminal n ω f j y Q 3 → PowNearTerminal n ω f i y P 3 →
       ∃ w : Pt 1, w ≠ 0 ∧
         (∀ k, k ≤ r → ‖point (Q.getVert k) - point z‖ ≤ B * S →
-          μ.1 (point z - point (Q.getVert k)) -
-            fderiv ℝ (fun v => μ.1 v) w (point z - point (Q.getVert k)) ≤ ε * S) ∧
+          μ.val (point z - point (Q.getVert k)) -
+            fderiv ℝ (fun v => μ.val v) w (point z - point (Q.getVert k)) ≤ ε * S) ∧
         (∀ k, k ≤ s → ‖point (P.getVert k) - point z‖ ≤ B * S →
-          μ.1 (point (P.getVert s) - point (P.getVert k)) -
-            fderiv ℝ (fun v => μ.1 v) w (point (P.getVert s) - point (P.getVert k)) ≤ ε * S) ∧
+          μ.val (point (P.getVert s) - point (P.getVert k)) -
+            fderiv ℝ (fun v => μ.val v) w (point (P.getVert s) - point (P.getVert k)) ≤ ε * S) ∧
         (∀ k, r ≤ k → ‖point (Q.getVert k) - point z‖ ≤ B * S →
-          μ.1 (point (Q.getVert k) - point z) -
-            fderiv ℝ (fun v => μ.1 v) w (point (Q.getVert k) - point z) ≤ ε * S) := by
+          μ.val (point (Q.getVert k) - point z) -
+            fderiv ℝ (fun v => μ.val v) w (point (Q.getVert k) - point z) ≤ ε * S) := by
   obtain ⟨_, L, _, hL, hμ⟩ := PtNorm.exists_bounds μ
   have hBp : 0 < B := by linarith only [hB]
   obtain ⟨δclose, hδclose, hclose⟩ := cone_exists_deriv_close μ hC1
@@ -154,12 +154,12 @@ theorem cone_exists_interior_chord_bounds (μ : PtNorm 1) (hC1 : IsC1HolderOnCir
       at hkl
     exact hSp.not_ge hkl
   let w := point (Q.getVert (r + k)) - point z
-  let D := fderiv ℝ (fun v => μ.1 v) w
+  let D := fderiv ℝ (fun v => μ.val v) w
   have hw : w ≠ 0 := norm_pos_iff.mp (hSp.trans_le hkl)
   have hwR : ‖w‖ ≤ B * S := hku.trans hrad
   have hwL : S / 4 ≤ ‖w‖ := (by linarith only [hS] : S / 4 ≤ S).trans hkl
   have hpre (m : ℕ) (hm : m ≤ r) (hn : ‖point (Q.getVert m) - point z‖ ≤ B * S) :
-      μ.1 (point z - point (Q.getVert m)) - D (point z - point (Q.getVert m)) ≤ ε₁ * S := by
+      μ.val (point z - point (Q.getVert m)) - D (point z - point (Q.getVert m)) ≤ ε₁ * S := by
     have hh := htri hQ hm (Nat.le_add_right r k) hn hqcut hwR
     have he : point z - point (Q.getVert m) + w =
         point (Q.getVert (r + k)) - point (Q.getVert m) := by dsimp only [w]; abel
@@ -180,20 +180,20 @@ theorem cone_exists_interior_chord_bounds (μ : PtNorm 1) (hC1 : IsC1HolderOnCir
       abel
     have hshift := cone_triangle_shift μ (point (P.getVert m)) (point z)
       (point (P.getVert s)) (point (Q.getVert (r + k)))
-    have herror : μ.1 (point (P.getVert s) - point z) ≤ L :=
+    have herror : μ.val (point (P.getVert s) - point z) ≤ L :=
       (hμ _).2.trans (by simpa only [mul_one] using mul_le_mul_of_nonneg_left hps hL.le)
-    have hg : μ.1 u₀ + μ.1 w - μ.1 (u₀ + w) ≤ d₁ * S := by
+    have hg : μ.val u₀ + μ.val w - μ.val (u₀ + w) ≤ d₁ * S := by
       rw [he]
       have hSp' := mul_le_mul_of_nonneg_right (min_le_left d₁ d₂) hSp.le
       linarith only [hh, herr, hshift, herror, hSp']
     have hbase := hgap₁ hSp (show ‖u₀‖ ≤ B * S by rwa [norm_sub_rev]) hwL hg
-    change μ.1 u₀ - D u₀ ≤ _ at hbase
+    change μ.val u₀ - D u₀ ≤ _ at hbase
     let e := point (P.getVert s) - point z
     have hue : u = u₀ + e := by dsimp only [u, u₀, e]; abel
     have heD := fderiv_apply_le_norm μ hw (hC1.1 _ hw) (-e)
     change D (-e) ≤ _ at heD
     rw [map_neg, map_neg_eq_map] at heD
-    change μ.1 u - D u ≤ _
+    change μ.val u - D u ≤ _
     rw [hue, D.map_add]
     have heps : ε₁ * S ≤ ε * S / 2 := by
       linarith only [mul_le_mul_of_nonneg_right (min_le_left (ε / 2) δclose) hSp.le]
@@ -201,13 +201,13 @@ theorem cone_exists_interior_chord_bounds (μ : PtNorm 1) (hC1 : IsC1HolderOnCir
       have h := (div_le_iff₀ hε).mp
         (((le_max_right (2 * (3 + 2 * L) / δ) (4 * L / ε)).trans (le_max_right M₀ _)).trans hMS)
       linarith only [h]
-    linarith only [map_add_le_add μ.1 u₀ e, hbase, heD, herror, heps, hround]
+    linarith only [map_add_le_add μ.val u₀ e, hbase, heD, herror, heps, hround]
   · intro m hm hn
     obtain ⟨j₀, hj₀, hjL, hjU, _⟩ := cone_last_radius Q hr.le
       (by simpa [z] using hSp) (hleft.trans (cone_radius_ge_column j))
     let v := point z - point (Q.getVert j₀)
     let u := point (Q.getVert m) - point z
-    let F := fderiv ℝ (fun v => μ.1 v) v
+    let F := fderiv ℝ (fun v => μ.val v) v
     have hvL : S / 4 ≤ ‖v‖ := (by linarith only [hS] : S / 4 ≤ S).trans
       (by simpa only [v, norm_sub_rev] using hjL)
     have hbase := hpre j₀ hj₀ (hjU.trans hrad)
@@ -215,17 +215,17 @@ theorem cone_exists_interior_chord_bounds (μ : PtNorm 1) (hC1 : IsC1HolderOnCir
       (hbase.trans (mul_le_mul_of_nonneg_right (min_le_right _ _) hSp.le))
     have hh := htri hQ hj₀ hm (hjU.trans hrad) hqcut hn
     have he : u + v = point (Q.getVert m) - point (Q.getVert j₀) := by dsimp only [u, v]; abel
-    have hg : μ.1 u + μ.1 v - μ.1 (u + v) ≤ d₂ * S := by
+    have hg : μ.val u + μ.val v - μ.val (u + v) ≤ d₂ * S := by
       rw [he]
-      change μ.1 (point (Q.getVert m) - point z) + μ.1 v - _ ≤ _
+      change μ.val (point (Q.getVert m) - point z) + μ.val v - _ ≤ _
       linarith only [hh, herr, hL, mul_le_mul_of_nonneg_right (min_le_right d₁ d₂) hSp.le]
     have hgap := hgap₂ hSp hn hvL hg
-    change μ.1 u - F u ≤ _ at hgap
+    change μ.val u - F u ≤ _ at hgap
     have hop : (F - D) u ≤ ε / (2 * B) * (B * S) :=
       (le_abs_self _).trans (((F - D).le_opNorm u).trans
         (mul_le_mul hclose' hn (norm_nonneg _) (by positivity)))
     rw [sub_apply, show ε / (2 * B) * (B * S) = ε * S / 2 by field_simp] at hop
-    change μ.1 u - D u ≤ _
+    change μ.val u - D u ≤ _
     linarith only [hgap, hop]
 
 end FPPCurvature

@@ -1231,9 +1231,7 @@ theorem morreyDecay_of_thetaDecay
   have hηd : 0 < ηd := by
     dsimp [ηd]
     exact lt_min hη (lt_min (by positivity) (by positivity))
-  have hεStar : 0 < εStar := by
-    dsimp [εStar]
-    exact iterationEpsilonStar_pos hC₂₇
+  have hεStar : 0 < εStar := iterationEpsilonStar_pos hC₂₇
   have hσ := morreyDecay_hσ_1 hq
   have hC₂₉ : 0 < C₂₉ := by dsimp [C₂₉]; exact iterationC₂₉_pos hC₂₇ hC₂₈
   obtain ⟨Ropen, hRopen, hRopenSub⟩ := Metric.mem_nhds_iff.mp
@@ -1244,31 +1242,26 @@ theorem morreyDecay_of_thetaDecay
   let Rbig' : ℝ := 2 * Rbig
   have hRbig' : 0 < Rbig' := by dsimp [Rbig']; positivity
   have hbigSub := morreyDecay_hbigSub_1 Ropen hRopen hRopenSub hRbig'
-  have hforceBig :=
-    sws_force_integral_lt_top hsol hRbig' hbigSub
+  have hforceBig := sws_force_integral_lt_top hsol hRbig' hbigSub
   let Froot : ℝ :=
     (∫⁻ w in parabolicCylinder zbig.1 zbig.2 Rbig',
       ENNReal.ofReal (vec3EuclideanNorm (f w)) ^ q).toReal ^ (1 / q : ℝ)
   have hpowTendsto := @morreyDecay_hpowTendsto_1 q f z₀ hσ Ropen
   have hforceEvent : ∀ᶠ r : ℝ in 𝓝[>] (0 : ℝ),
       r ^ (3 - 5 / q) * Froot < Λ₀ :=
-    (tendsto_order.1 hpowTendsto).2 _
-      (by dsimp [Λ₀]; exact iterationLambda₀_pos hC₂₇ hC₂₈)
-  obtain ⟨rforce, hrforce, hforceBall⟩ :=
-    Metric.mem_nhdsWithin_iff.mp hforceEvent
+    (tendsto_order.1 hpowTendsto).2 _ (iterationLambda₀_pos hC₂₇ hC₂₈)
+  obtain ⟨rforce, hrforce, hforceBall⟩ := Metric.mem_nhdsWithin_iff.mp hforceEvent
   have hquotEvent : ∀ᶠ r : ℝ in 𝓝[>] (0 : ℝ),
       (ENNReal.ofReal r)⁻¹ *
           ∫⁻ w in parabolicCylinder z₀.1 z₀.2 r,
             ENNReal.ofReal (spatialGradientSq u Du w) <
-        ENNReal.ofReal (εStar ^ (2 : ℕ)) := by
-    exact eventually_lt_of_limsup_lt (by simpa [εStar] using hβlim)
+        ENNReal.ofReal (εStar ^ (2 : ℕ)) :=
+    eventually_lt_of_limsup_lt hβlim
   have hβevent := morreyDecay_hβevent_2 hsol hq hεStar Ropen hRopen hRopenSub hquotEvent
   obtain ⟨U, hU, h0U, hUsub⟩ := mem_nhdsWithin.1 hβevent
   obtain ⟨Rβ, hRβ, hRβsub⟩ := Metric.mem_nhds_iff.mp (hU.mem_nhds h0U)
   let rbase : ℝ := min (Ropen / 8) (min (Rβ / 2) (rforce / 2))
-  have hrbase : 0 < rbase := by
-    dsimp [rbase]
-    positivity
+  have hrbase : 0 < rbase := by dsimp [rbase]; positivity
   have hrbaseR := @morreyDecay_hrbaseR_2 Ropen hRopen rforce Rβ
   have hrbaseβ := @morreyDecay_hrbaseβ_2 Ropen rforce Rβ hRβ
   have hbaseSub := morreyDecay_hbaseSub_4 Ropen hRopenSub rforce Rβ hrbase hrbaseR
@@ -1278,9 +1271,7 @@ theorem morreyDecay_of_thetaDecay
   have hκlt : κ < 1 := lt_of_le_of_lt hκle (by norm_num)
   let a : ℝ := κ ^ (3 - 5 / q)
   have ha0 : 0 < a := by dsimp [a]; positivity
-  have ha1 : a < 1 := by
-    dsimp [a]
-    exact Real.rpow_lt_one hκ.le hκlt (by linarith only [hσ])
+  have ha1 : a < 1 := Real.rpow_lt_one hκ.le hκlt (by linarith only [hσ])
   have hlambdaTendsto : Tendsto (fun n : ℕ => a ^ n * lambdaBase)
       atTop (𝓝 (0 : ℝ)) := by
     simpa using (tendsto_pow_atTop_nhds_zero_of_lt_one ha0.le ha1).mul_const lambdaBase
@@ -1290,60 +1281,43 @@ theorem morreyDecay_of_thetaDecay
   let r₄ : ℝ := κ ^ N * rbase
   have hr₄ : 0 < r₄ := by dsimp [r₄]; positivity
   have hr₄base := morreyDecay_hr₄base_4 hκ hκone Ropen rforce Rβ hrbase N
-  have hsub₄ :=
-    (closure_parabolicCylinder_mono hr₄.le hr₄base).trans hbaseSub
+  have hsub₄ := (closure_parabolicCylinder_mono hr₄.le hr₄base).trans hbaseSub
   have hβsmall := @morreyDecay_hβsmall_5 u Du z₀ C₂₇ Ropen rforce U hUsub Rβ hRβsub hrbaseβ
-  have hlambda₄ : lambda q f z₀ r₄ ≤ lambdaSmall := by
-    exact morreyDecay_hlambda₄_3 hsol hκ Ropen rforce Rβ hrbase
-      hbaseSub N hN hr₄ hr₄base
+  have hlambda₄ : lambda q f z₀ r₄ ≤ lambdaSmall :=
+    morreyDecay_hlambda₄_3 hsol hκ Ropen rforce Rβ hrbase hbaseSub N hN hr₄ hr₄base
   let Θ : ℕ → ℝ := fun n => theta κ u Du p z₀ (κ ^ n * r₄)
   let L : ℕ → ℝ := fun n => lambda q f z₀ (κ ^ n * r₄)
   have hΘnonneg := @morreyDecay_hΘnonneg_5 u Du p z₀ C₂₇ hκ Ropen hRopen rforce hrforce Rβ hRβ N
   have hLdecay := morreyDecay_hLdecay_4 hsol hκ hκone Ropen hRopen rforce hrforce Rβ hRβ N hr₄ hsub₄
-  have hL0small : L 0 ≤ lambdaSmall := by
-    simpa [L] using hlambda₄
+  have hL0small : L 0 ≤ lambdaSmall := by simpa [L] using hlambda₄
   have hLsource := morreyDecay_hLsource_5 hκ hκone hηd hσ hC₂₉ Ropen rforce Rβ N hLdecay hL0small
-  have hrec : ∀ n, Θ (n + 1) ≤ (3 / 8 : ℝ) * Θ n + C₂₉ * L n := by
-    exact morreyDecay_hrec_6 hC₂₇ hC₂₈ hThetaDecay hκ hκone Ropen
+  have hrec : ∀ n, Θ (n + 1) ≤ (3 / 8 : ℝ) * Θ n + C₂₉ * L n :=
+    morreyDecay_hrec_6 hC₂₇ hC₂₈ hThetaDecay hκ hκone Ropen
       hRopen rforce hrforce Rβ hRβ N hr₄ hr₄base hsub₄ hβsmall hΘnonneg hLdecay
   obtain ⟨n₀, hn₀⟩ := exists_small_normalized hηd hrec hLsource
   let R₀ : ℝ := κ ^ n₀ * r₄
-  have hR₀ : 0 < R₀ := by
-    dsimp [R₀]
-    positivity
+  have hR₀ : 0 < R₀ := mul_pos (pow_pos hκ _) hr₄
   have hR₀r₄ := morreyDecay_hR₀r₄_6 hκ hκone Ropen rforce Rβ N hr₄ n₀
-  have hsub₀ :=
-    (closure_parabolicCylinder_mono hR₀.le hR₀r₄).trans hsub₄
-  have hθ₀ : theta κ u Du p z₀ R₀ ≤ ηd / 4 := by
-    simpa [R₀, Θ] using hn₀
+  have hsub₀ := (closure_parabolicCylinder_mono hR₀.le hR₀r₄).trans hsub₄
+  have hθ₀ : theta κ u Du p z₀ R₀ ≤ ηd / 4 := hn₀
   have hθ₀η : theta κ u Du p z₀ R₀ ≤ η := by
     have hdη : ηd ≤ η := min_le_left _ _
     nlinarith only [hθ₀, hdη, hηd]
-  have hηd_sq : ηd ≤ η ^ 2 / 8 := by
-    exact (min_le_right η _).trans (min_le_left _ _)
-  have hηd_delta : ηd ≤ κ ^ 4 * η / 8 := by
-    exact (min_le_right η _).trans (min_le_right _ _)
+  have hηd_sq : ηd ≤ η ^ 2 / 8 := (min_le_right η _).trans (min_le_left _ _)
+  have hηd_delta : ηd ≤ κ ^ 4 * η / 8 := (min_le_right η _).trans (min_le_right _ _)
   have hθ₀ηsq := morreyDecay_hθ₀ηsq_7 Ropen rforce Rβ N n₀ hθ₀ hηd_sq
   have hηsqle : η ^ 2 ≤ η := by
     nlinarith only [hη, hηle]
   have hrect₀ := morreyDecay_hrect₀_7 Ropen rforce Rβ N n₀ hR₀ hsub₀
   let ϱ : ℝ := 5 / 7 * R₀
-  have hϱ : 0 < ϱ := by
-    dsimp [ϱ]
-    positivity
-  have hϱR : ϱ < R₀ := by
-    dsimp [ϱ]
-    nlinarith only [hR₀]
+  have hϱ : 0 < ϱ := mul_pos (by norm_num) hR₀
+  have hϱR : ϱ < R₀ := mul_lt_of_lt_one_left hR₀ (by norm_num)
   have hratio : R₀ / ϱ = 7 / 5 := by
     dsimp [ϱ]
     field_simp
   have husc := theta_usc_of_sws_with_alpha_bound hsol hϱ hϱR hrect₀ hz₀.2
-  have hα₀ : 0 ≤ alpha u z₀ R₀ := by
-    unfold alpha
-    positivity
-  have hβ₀ : 0 ≤ beta u Du z₀ R₀ := by
-    unfold beta
-    positivity
+  have hα₀ : 0 ≤ alpha u z₀ R₀ := by unfold alpha; positivity
+  have hβ₀ : 0 ≤ beta u Du z₀ R₀ := by unfold beta; positivity
   have hcomp₀ := max_components_le_theta (p := p) hκ hκone hα₀ hβ₀
   have hα₀le : alpha u z₀ R₀ ≤ theta κ u Du p z₀ R₀ :=
     (le_max_left _ _ |>.trans (le_max_left _ _)).trans hcomp₀
@@ -1353,9 +1327,7 @@ theorem morreyDecay_of_thetaDecay
     (le_max_right _ _).trans hcomp₀
   have hα₀sq := morreyDecay_hα₀sq_8 hηle Ropen rforce Rβ N n₀ hθ₀η hα₀ hα₀le
   have hαlim := morreyDecay_hαlim_6 hη Ropen rforce Rβ N n₀ hθ₀ηsq hratio husc hα₀sq
-  have hθ₀nonneg : 0 ≤ theta κ u Du p z₀ R₀ := by
-    unfold theta
-    positivity
+  have hθ₀nonneg : 0 ≤ theta κ u Du p z₀ R₀ := by unfold theta; positivity
   have hβϱ := morreyDecay_hβϱ_8 hsol hη Ropen rforce Rβ N n₀ hsub₀ hθ₀ηsq
     hηsqle hϱ hϱR hratio hβ₀le hθ₀nonneg
   have hδϱ := morreyDecay_hδϱ_9 hsol hκ hη Ropen rforce Rβ N n₀ hsub₀ hθ₀
@@ -1363,8 +1335,7 @@ theorem morreyDecay_of_thetaDecay
   have hαevent : ∀ᶠ z : ParabolicPoint in 𝓝 z₀,
       alpha u z ϱ ^ 2 < η ^ 2 / 16 := by
     exact eventually_lt_of_limsup_lt hαlim husc.2.2.2
-  have hβeventϱ :=
-    husc.2.1.eventually (eventually_lt_nhds hβϱ)
+  have hβeventϱ := husc.2.1.eventually (eventually_lt_nhds hβϱ)
   have hδeventϱ : ∀ᶠ z : ParabolicPoint in 𝓝 z₀,
       delta p z ϱ ^ 2 < κ ^ 4 * η / 4 := by
     exact (husc.2.2.1.pow 2).eventually (eventually_lt_nhds hδϱ)
@@ -1377,24 +1348,15 @@ theorem morreyDecay_of_thetaDecay
     hδeventϱ hαevent' hκprod
   obtain ⟨rE, hrE, hballE⟩ := Metric.mem_nhds_iff.mp htransfer
   let r₂ : ℝ := min (rE / 2) (min (ϱ / 2) (min (Ropen / 8) (Rbig / 8)))
-  have hr₂ : 0 < r₂ := by
-    dsimp [r₂]
-    positivity
+  have hr₂ : 0 < r₂ := by dsimp [r₂]; positivity
   have hr₂E := @morreyDecay_hr₂E_9 C₂₇ Ropen rforce Rβ N n₀ rE hrE
   have hr₂ϱ := morreyDecay_hr₂ϱ_8 Ropen rforce Rβ N n₀ hϱ rE
   have hr₂Ropen := @morreyDecay_hr₂Ropen_9 C₂₇ Ropen rforce Rβ N n₀ rE
-  have hr₂Rbig : r₂ ≤ Rbig / 8 := by
-    exact morreyDecay_hr₂Rbig_10 Ropen rforce Rβ N n₀ rE
+  have hr₂Rbig : r₂ ≤ Rbig / 8 := morreyDecay_hr₂Rbig_10 Ropen rforce Rβ N n₀ rE
   have hR₀base : R₀ ≤ rbase := hR₀r₄.trans hr₄base
-  have hbaseRopen : rbase ≤ Ropen / 8 := by
-    dsimp [rbase]
-    exact min_le_left _ _
-  have hϱRopen : ϱ ≤ Ropen / 8 := by
-    dsimp [ϱ]
-    nlinarith only [hR₀, hR₀base, hbaseRopen]
-  have hϱRbig : ϱ ≤ Rbig / 2 := by
-    dsimp [Rbig]
-    nlinarith only [hϱRopen]
+  have hbaseRopen : rbase ≤ Ropen / 8 := min_le_left _ _
+  have hϱRopen : ϱ ≤ Ropen / 8 := hϱR.le.trans (hR₀base.trans hbaseRopen)
+  have hϱRbig : ϱ ≤ Rbig / 2 := by dsimp [Rbig]; linarith only [hϱRopen]
   have hsumRbig : ϱ + r₂ < Rbig := by
     nlinarith only [hϱRbig, hr₂Rbig, hRbig]
   have hsumRopen : ϱ + r₂ < Ropen := by

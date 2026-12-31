@@ -71,7 +71,7 @@ private theorem euler_monomial (c : ℂ) (a b : ℕ) :
     rw [MvPolynomial.monomial_add_single, ← MvPolynomial.C_mul_X_pow_eq_monomial]
     rfl
   rw [hm]
-  simp only [Z, W, MvPolynomial.X_mul_pderiv_monomial, Finsupp.add_apply,
+  simp only [Z, W, MvPolynomial.X_mul_pderiv_monomial, add_apply,
     Finsupp.single_eq_same, Finsupp.single_eq_of_ne (by decide : (1 : Fin 2) ≠ 0),
     Finsupp.single_eq_of_ne (by decide : (0 : Fin 2) ≠ 1), add_zero, zero_add,
     nsmul_eq_mul, Nat.cast_add]

@@ -178,15 +178,15 @@ open Yamabe.E4 (quat)
 lemma fieldPlus_quat (v : Fin 2 → E4) :
     ImaginaryQuaternion.quat (axes (fieldPlus v)) =
     star (quat (v 0)) * quat (v 1) - (⟪v 0,v 1⟫ : ℍ) := by
-  simp only [fieldPlus, fieldE, fieldM, ContinuousAlternatingMap.add_apply,
-    packThree_apply, ContinuousAlternatingMap.neg_apply, area_apply]
+  simp only [fieldPlus, fieldE, fieldM, _root_.add_apply,
+    packThree_apply, _root_.neg_apply, area_apply]
   ext <;> simp [E4.inner_eq_sum, Fin.sum_univ_four] <;> ring
 
 lemma fieldMinus_quat (v : Fin 2 → E4) :
     ImaginaryQuaternion.quat (axes (fieldMinus v)) =
     quat (v 1) * star (quat (v 0)) - (⟪v 0,v 1⟫ : ℍ) := by
-  simp only [fieldMinus, fieldE, fieldM, ContinuousAlternatingMap.sub_apply,
-    packThree_apply, ContinuousAlternatingMap.neg_apply, area_apply]
+  simp only [fieldMinus, fieldE, fieldM, _root_.sub_apply,
+    packThree_apply, _root_.neg_apply, area_apply]
   ext <;> simp [E4.inner_eq_sum, Fin.sum_univ_four] <;> ring
 
 private lemma conj_real (g : Sp1) (r : ℝ) :

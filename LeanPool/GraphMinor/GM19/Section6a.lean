@@ -188,7 +188,7 @@ theorem isSphere_model : IsSphere (SurfaceModel 0 0 0) := by
       cases h with
       | handle i hi => exact absurd hi (Nat.not_lt_zero i)
       | crosscap i hi => exact absurd hi (Nat.not_lt_zero i)
-  have hf : Continuous f := continuous_quot_lift _ continuous_subtype_val
+  have hf : Continuous f := continuous_quot_lift _ continuous_subtypeVal
   have hinj : Function.Injective f := by
     rintro ⟨x⟩ ⟨y⟩ h
     exact congrArg (Quot.mk _) (Subtype.ext h)

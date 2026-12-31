@@ -26,7 +26,7 @@ variable {F : ℂ → ℂ} {x₀ : ℂ} {p : ℕ} {K : ZMod p → Set ℂ} {n : 
   (R : Frame F x₀ K n) (o : R.Sheet)
 
 omit [NeZero p] in
-lemma GS_off (x : R.Sg o) : R.GS o x ∉ CV F x₀ n := fun h => R.Fr_sub o x.2 ⟨_, h, rfl⟩
+lemma GS_off (x : R.Sg o) : R.GS o x ∉ CV F x₀ n := fun h => R.Fr_sub o x.property ⟨_, h, rfl⟩
 
 omit [NeZero p] in
 /--
@@ -76,11 +76,11 @@ theorem cov_GS : IsCoveringMapOn (R.GS o) (CV F x₀ n)ᶜ := by
         rwa [hC'.closure_eq] at this
       exact hwC ⟨⟨u, h3⟩, h4, Subtype.ext (R.Ψ.injective e)⟩
     have h5 : ∀ᶠ v : ↥(CV F x₀ n)ᶜ in 𝓝 ⟨w, hw⟩, R.Ψ v ∉ Pw.gp o '' D :=
-      (R.Ψ.continuous.comp continuous_subtype_val).continuousAt.eventually (p := fun v => v ∉
+      (R.Ψ.continuous.comp continuous_subtypeVal).continuousAt.eventually (p := fun v => v ∉
           Pw.gp o '' D) (h1.isOpen_compl.mem_nhds h2)
     filter_upwards [h5] with v hv
     rintro ⟨x, hx, rfl⟩
-    exact hv ⟨x.1, subset_closure ⟨hx, x.2⟩, rfl⟩
+    exact hv ⟨x.val, subset_closure ⟨hx, x.property⟩, rfl⟩
   · have h1 : ((Pw.gp o : R.Fam → ℂ) ⁻¹' {R.Ψ w}).Finite := by
       have h2 : (Set.pi univ fun _ : R.Sheet => R.G ⁻¹' {R.Ψ w}).Finite := Set.Finite.pi fun _ =>
           R.finite_fiber _
@@ -98,15 +98,15 @@ theorem cov_GS : IsCoveringMapOn (R.GS o) (CV F x₀ n)ᶜ := by
       have h1 : IsOpenEmbedding (Subtype.val : ↥(CV F x₀ n)ᶜ → ℂ) := (finite_CV F x₀
           n).isClosed.isOpen_compl.isOpenEmbedding_subtypeVal
       have h2 : IsLocalHomeomorph (R.GS o) := by
-        have h3 : IsLocalHomeomorph fun x : R.Sg o => R.Ψ.symm (Pw.gp o x.1) := by
+        have h3 : IsLocalHomeomorph fun x : R.Sg o => R.Ψ.symm (Pw.gp o x.val) := by
           refine R.Ψ.symm.isLocalHomeomorph.comp ?_
           rw [isLocalHomeomorph_iff_isLocalHomeomorphOn_univ]
           have h4 : IsLocalHomeomorphOn (Pw.gp o : R.Fam → ℂ) (R.Fr o) := fun f hf =>
               Pw.locHomeo_gp R.cont_G R.locHomeo_G o (R.Fr_sub o hf)
           exact h4.comp
             ((R.isOpen_Fr o).isOpenEmbedding_subtypeVal.isLocalHomeomorph.isLocalHomeomorphOn)
-            fun x _ => x.2
-        have e : (fun x : R.Sg o => R.Ψ.symm (Pw.gp o x.1)) = R.GS o :=
+            fun x _ => x.property
+        have e : (fun x : R.Sg o => R.Ψ.symm (Pw.gp o x.val)) = R.GS o :=
             by funext x; rw [R.gp_eq_GS]; simp
         rwa [e] at h3
       exact IsLocalHomeomorph.of_comp (g := Subtype.val) h2 h1.isLocalHomeomorph hf
@@ -116,12 +116,12 @@ variable {R o}
 
 omit [NeZero p] in
 lemma mem_W' {i : ZMod p} {x : R.Sg o} (h : R.GS o x ∈ R.W i) :
-    Pw.gp o x.1 ∈ Sq (R.a i) R.δ \ R.P :=
-  ⟨h, R.Fr_sub o x.2⟩
+    Pw.gp o x.val ∈ Sq (R.a i) R.δ \ R.P :=
+  ⟨h, R.Fr_sub o x.property⟩
 
 omit [NeZero p] in
-lemma ile_eq {I : R.Isl o} {x : R.Sg o} (h : x.1 ∈ I.1.2) :
-    ∃ h1 : R.GS o x ∈ R.W I.1.1, R.island o I.1.1 x.1 x.2 (mem_W' h1) = I :=
+lemma ile_eq {I : R.Isl o} {x : R.Sg o} (h : x.val ∈ I.val.2) :
+    ∃ h1 : R.GS o x ∈ R.W I.val.1, R.island o I.val.1 x.val x.property (mem_W' h1) = I :=
   by
   obtain ⟨⟨i, D⟩, f, hf, hi, e⟩ := I
   simp only at hi e h ⊢
@@ -135,26 +135,26 @@ variable (R o)
 omit [NeZero p] in
 /-- at most `|H i|` points of an island lie over a point -/
 theorem fib_le (I : R.Isl o) (w : ℂ) :
-    ({x : R.Sg o | x.1 ∈ I.1.2} ∩ R.GS o ⁻¹' { w }).encard ≤ Nat.card (R.H I.1.1) :=
+    ({x : R.Sg o | x.val ∈ I.val.2} ∩ R.GS o ⁻¹' { w }).encard ≤ Nat.card (R.H I.val.1) :=
   by
   classical
   set i :=
-    I.1.1
+    I.val.1
       -- the generic case
   have gen :
     ∀ w,
       R.Ψ w ∈ Om R.P →
         w ∈ R.W i →
-          ({x : R.Sg o | x.1 ∈ I.1.2} ∩ R.GS o ⁻¹' { w }).encard ≤ Nat.card (R.H i) :=
+          ({x : R.Sg o | x.val ∈ I.val.2} ∩ R.GS o ⁻¹' { w }).encard ≤ Nat.card (R.H i) :=
     by
     intro w hw hwW
-    set A := {x : R.Sg o | x.1 ∈ I.1.2} ∩ R.GS o ⁻¹' { w }
+    set A := {x : R.Sg o | x.val ∈ I.val.2} ∩ R.GS o ⁻¹' { w }
     rcases A.eq_empty_or_nonempty with h | ⟨a, ha⟩
     · rw [h]; simp
-    have hx : ∀ x ∈ A, ∃ g : R.Mon, R.fp o g (R.Ψ w) = x.1 ∧ R.isl o i g = I := fun x hx =>
+    have hx : ∀ x ∈ A, ∃ g : R.Mon, R.fp o g (R.Ψ w) = x.val ∧ R.isl o i g = I := fun x hx =>
       by
-      have e : Pw.gp o x.1 = R.Ψ w := congrArg R.Ψ hx.2
-      obtain ⟨g, hg⟩ := R.exists_fp o x.2 (e ▸ hw)
+      have e : Pw.gp o x.val = R.Ψ w := congrArg R.Ψ hx.2
+      obtain ⟨g, hg⟩ := R.exists_fp o x.property (e ▸ hw)
       rw [e] at hg
       refine ⟨g, hg, ?_⟩
       obtain ⟨h1, h2⟩ := ile_eq hx.1
@@ -172,9 +172,9 @@ theorem fib_le (I : R.Isl o) (w : ℂ) :
     have hy :
       ∀ x : A,
         ∃ h : R.H i,
-          ∀ g : R.Mon, (g : Equiv.Perm R.Sheet) = h * g₀ → R.fp o g (R.Ψ w) = x.1.1 :=
+          ∀ g : R.Mon, (g : Equiv.Perm R.Sheet) = h * g₀ → R.fp o g (R.Ψ w) = x.val.val :=
       fun x => by
-      obtain ⟨g, h3, h4⟩ := hx x x.2
+      obtain ⟨g, h3, h4⟩ := hx x x.property
       obtain ⟨h, hh, h5⟩ := (R.isl_eq o i g₀ g).1 (h2.trans h4.symm)
       exact
         ⟨⟨h, hh⟩, fun g' hg' => by
@@ -183,8 +183,8 @@ theorem fib_le (I : R.Isl o) (w : ℂ) :
     choose f hf using hy
     have hinj : Injective f := fun x y e =>
       by
-      have h3 := hf x ⟨f x * g₀, R.Mon.mul_mem (R.H_le i (f x).2) g₀.2⟩ rfl
-      have h4 := hf y ⟨f x * g₀, R.Mon.mul_mem (R.H_le i (f x).2) g₀.2⟩ (by rw [e])
+      have h3 := hf x ⟨f x * g₀, R.Mon.mul_mem (R.H_le i (f x).property) g₀.property⟩ rfl
+      have h4 := hf y ⟨f x * g₀, R.Mon.mul_mem (R.H_le i (f x).property) g₀.property⟩ (by rw [e])
       exact Subtype.ext (Subtype.ext (h3.symm.trans h4))
     have : Finite (R.H i) := inferInstance
     have hfA : Finite A := Finite.of_injective f hinj
@@ -193,7 +193,7 @@ theorem fib_le (I : R.Isl o) (w : ℂ) :
     exact_mod_cast Nat.card_le_card_of_injective f hinj
   by_cases hw : w ∈ R.W i \ CV F x₀ n
   swap
-  · have : {x : R.Sg o | x.1 ∈ I.1.2} ∩ R.GS o ⁻¹' { w } = ∅ :=
+  · have : {x : R.Sg o | x.val ∈ I.val.2} ∩ R.GS o ⁻¹' { w } = ∅ :=
       by
       refine eq_empty_of_forall_notMem fun x hx => hw ?_
       have h2 : R.GS o x = w := hx.2
@@ -208,25 +208,25 @@ theorem fib_le (I : R.Isl o) (w : ℂ) :
     (dense_Om R.slit.fin).inter_open_nonempty (R.Ψ '' Metric.ball w r)
       (R.Ψ.isOpenMap _ Metric.isOpen_ball) ⟨_, w, Metric.mem_ball_self hr, rfl⟩
   have hl :
-    ∀ x : ↥({x : R.Sg o | x.1 ∈ I.1.2} ∩ R.GS o ⁻¹' { w }),
+    ∀ x : ↥({x : R.Sg o | x.val ∈ I.val.2} ∩ R.GS o ⁻¹' { w }),
       ∃ s : ℂ → R.Sg o,
         ContinuousOn s (Metric.ball w r) ∧
           s w = x ∧ ∀ u ∈ Metric.ball w r, R.GS o (s u) = u :=
     fun x =>
     exists_lift (cov_GS R o) (convex_ball w r) Metric.isOpen_ball continuousOn_id
-      (fun u hu => (hb hu).2) (Metric.mem_ball_self hr) x.2.2
+      (fun u hu => (hb hu).2) (Metric.mem_ball_self hr) x.property.2
   choose s hs1 hs2 hs3 using hl
-  have hm : ∀ x, s x w' ∈ {x : R.Sg o | x.1 ∈ I.1.2} ∩ R.GS o ⁻¹' { w' } := fun x =>
+  have hm : ∀ x, s x w' ∈ {x : R.Sg o | x.val ∈ I.val.2} ∩ R.GS o ⁻¹' { w' } := fun x =>
     by
     refine ⟨?_, hs3 x w' hw'⟩
-    obtain ⟨h1, h2⟩ := ile_eq x.2.1
-    have h3 : I.1.2 = connectedComponentIn (Pw.gp o ⁻¹' (Sq (R.a i) R.δ \ R.P)) x.1.1 :=
-      congrArg (fun q : R.Isl o => q.1.2) h2.symm
-    change (s x w').1 ∈ I.1.2
+    obtain ⟨h1, h2⟩ := ile_eq x.property.1
+    have h3 : I.val.2 = connectedComponentIn (Pw.gp o ⁻¹' (Sq (R.a i) R.δ \ R.P)) x.val.val :=
+      congrArg (fun q : R.Isl o => q.val.2) h2.symm
+    change (s x w').val ∈ I.val.2
     rw [h3]
-    have h4 : IsPreconnected ((fun u => (s x u).1) '' Metric.ball w r) :=
+    have h4 : IsPreconnected ((fun u => (s x u).val) '' Metric.ball w r) :=
       (convex_ball w r).isPreconnected.image _
-        (continuous_subtype_val.comp_continuousOn (hs1 x))
+        (continuous_subtypeVal.comp_continuousOn (hs1 x))
     refine
       h4.subset_connectedComponentIn
         ⟨w, Metric.mem_ball_self hr, congrArg Subtype.val (hs2 x)⟩ ?_ ⟨w', hw', rfl⟩
@@ -234,7 +234,7 @@ theorem fib_le (I : R.Isl o) (w : ℂ) :
     exact mem_W' (x := s x u) (by rw [hs3 x u hu]; exact (hb hu).1)
   have hinj :
     Injective fun x =>
-      (⟨s x w', hm x⟩ : ↥({x : R.Sg o | x.1 ∈ I.1.2} ∩ R.GS o ⁻¹' { w' })) :=
+      (⟨s x w', hm x⟩ : ↥({x : R.Sg o | x.val ∈ I.val.2} ∩ R.GS o ⁻¹' { w' })) :=
     fun x y e =>
     by
     have :=
@@ -278,20 +278,20 @@ lemma loc_GS : IsLocalHomeomorph (R.GS o) :=
 variable {R} {U : Set ℂ} {h : ZMod p → ℝ} {P : ZMod p → ℂ → ℂ}
 
 omit [NeZero p] in
-lemma ile_isOpen (I : R.Isl o) : IsOpen {x : R.Sg o | x.1 ∈ I.1.2} :=
+lemma ile_isOpen (I : R.Isl o) : IsOpen {x : R.Sg o | x.val ∈ I.val.2} :=
   by
   rw [isOpen_iff_mem_nhds]
   intro x hx
   obtain ⟨h1, h2⟩ := ile_eq hx
-  have h3 : I.1.2 = connectedComponentIn (Pw.gp o ⁻¹' (Sq (R.a I.1.1) R.δ \ R.P)) x.1 :=
-    congrArg (fun q : R.Isl o => q.1.2) h2.symm
+  have h3 : I.val.2 = connectedComponentIn (Pw.gp o ⁻¹' (Sq (R.a I.val.1) R.δ \ R.P)) x.val :=
+    congrArg (fun q : R.Isl o => q.val.2) h2.symm
   obtain ⟨N, hN, hNc, hxN, hNP⟩ := nb_conn R o (isOpen_Sq _ _) (mem_W' h1)
-  filter_upwards [(hN.preimage continuous_subtype_val).mem_nhds hxN] with y hy
-  show y.1 ∈ I.1.2
+  filter_upwards [(hN.preimage continuous_subtypeVal).mem_nhds hxN] with y hy
+  show y.val ∈ I.val.2
   rw [h3]; exact hNc.subset_connectedComponentIn hxN hNP hy
 
 omit [NeZero p] in
-lemma ile_pc (I : R.Isl o) : IsPathConnected {x : R.Sg o | x.1 ∈ I.1.2} :=
+lemma ile_pc (I : R.Isl o) : IsPathConnected {x : R.Sg o | x.val ∈ I.val.2} :=
   by
   have := lpc (loc_GS R o)
   refine ((ile_isOpen o I).isConnected_iff_isPathConnected).1 ?_
@@ -301,7 +301,7 @@ lemma ile_pc (I : R.Isl o) : IsPathConnected {x : R.Sg o | x.1 ∈ I.1.2} :=
     R.Fr_conn o h1.isPreconnected
       (fun u hu => by rw [← e] at hu; exact (connectedComponentIn_subset _ _ hu).2)
       (by rw [← e]; exact mem_connectedComponentIn hi) hf
-  have h3 : Subtype.val '' {x : R.Sg o | x.1 ∈ q.2} = q.2 := by
+  have h3 : Subtype.val '' {x : R.Sg o | x.val ∈ q.2} = q.2 := by
     ext u; exact ⟨by rintro ⟨x, hx, rfl⟩; exact hx, fun hu => ⟨⟨u, h2 hu⟩, hu, rfl⟩⟩
   exact
     ⟨⟨⟨f, hf⟩, by change f ∈ q.2; rw [← e]; exact mem_connectedComponentIn hi⟩,
@@ -326,9 +326,9 @@ def geo (hn : (n : ZMod p) = 0) (T : Strips R U h P) {t₀ η t : ℝ}
   W := R.W
   t := t
   t₀ := t₀
-  own I := I.1.1
-  ile I := {x | x.1 ∈ I.1.2}
-  dg I := Nat.card (R.H I.1.1)
+  own I := I.val.1
+  ile I := {x | x.val ∈ I.val.2}
+  dg I := Nat.card (R.H I.val.1)
   cov := cov_GS R o
   off := GS_off R o
   CV_sub := by rintro _ ⟨k, -, rfl⟩; exact mem_iUnion.2 ⟨_, R.cyc.cv k⟩
@@ -352,14 +352,15 @@ def geo (hn : (n : ZMod p) = 0) (T : Strips R U h P) {t₀ η t : ℝ}
     · exact .inr (by linarith)
   ile_at i x
     hx :=
-    ⟨R.island o i x.1 x.2 (mem_W' hx), rfl,
+    ⟨R.island o i x.val x.property (mem_W' hx), rfl,
       mem_connectedComponentIn (F := Pw.gp o ⁻¹' (Sq (R.a i) R.δ \ R.P)) (mem_W' hx)⟩
   ile_W I x hx := (ile_eq hx).choose
   ile_open := ile_isOpen o
   ile_disj I J x hI
     hJ := by
     obtain ⟨h1, h2⟩ := ile_eq hI; obtain ⟨h3, h4⟩ := ile_eq hJ
-    have h5 : I.1.1 = J.1.1 := by by_contra hne; exact disjoint_left.1 (R.nbds.disj _ _ hne) h1 h3
+    have h5 : I.val.1 = J.val.1 := by
+        by_contra hne; exact disjoint_left.1 (R.nbds.disj _ _ hne) h1 h3
     rw [← h2, ← h4]; congr
   ile_conn := ile_pc o
   fib := fib_le R o
@@ -373,8 +374,8 @@ def mid (hn : (n : ZMod p) = 0) (T : Strips R U h P) {t₀ η t : ℝ}
   vp_cont := R.cont_vp o
   g_cov := R.dbl.cov_iter n
   G_eq _ := rfl
-  ov D := D.1.1
-  dset D := D.1.2
+  ov D := D.val.1
+  dset D := D.val.2
   dset_disj D D' z h1 h2 := disk_unique h1 h2
   down := R.down o
   ov_down I := rfl
@@ -389,22 +390,22 @@ def mid (hn : (n : ZMod p) = 0) (T : Strips R U h P) {t₀ η t : ℝ}
   Q_surj D x hx z hz
     e := by
     replace hz : z ∈ S t₀ := hz
-    replace e : F^[n] x = P D.1.1 z := e
+    replace e : F^[n] x = P D.val.1 z := e
     have h1 : x ∈ C.Q D '' S t₀ :=
       by
       rw [C.low D t₀ H.thin.pos le_rfl]
       refine ⟨⟨hx, ?_⟩, fun h2 => ?_⟩
-      · change F^[n] x ∈ Vt K P t₀ D.1.1; rw [e]; exact .inr ⟨z, hz, rfl⟩
+      · change F^[n] x ∈ Vt K P t₀ D.val.1; rw [e]; exact .inr ⟨z, hz, rfl⟩
       · have h3 : F^[n] x ∈ ⋃ i, K i := h2
         rw [e] at h3
-        exact (T.maps _ (S_mono (by linarith [H.thin.lt D.1.1, T.pos D.1.1]) hz)).2 h3
+        exact (T.maps _ (S_mono (by linarith [H.thin.lt D.val.1, T.pos D.val.1]) hz)).2 h3
     obtain ⟨w, hw, rfl⟩ := h1
-    have hS : ∀ {z : ℂ}, z ∈ S t₀ → z ∈ S (h D.1.1 / 2) := fun hz =>
+    have hS : ∀ {z : ℂ}, z ∈ S t₀ → z ∈ S (h D.val.1 / 2) := fun hz =>
       S_mono (H.thin.lt _).le hz
-    have hS' : ∀ {z : ℂ}, z ∈ S t₀ → z ∈ S (h D.1.1) := fun hz =>
-      S_mono (by linarith [H.thin.lt D.1.1, T.pos D.1.1]) hz
+    have hS' : ∀ {z : ℂ}, z ∈ S t₀ → z ∈ S (h D.val.1) := fun hz =>
+      S_mono (by linarith [H.thin.lt D.val.1, T.pos D.val.1]) hz
     obtain ⟨m, hm⟩ :=
-      (T.cov D.1.1).collar.inj z (hS hz) w (hS hw)
+      (T.cov D.val.1).collar.inj z (hS hz) w (hS hw)
         (by rw [← C.g_Q D w (hS' hw)]; exact e.symm)
     exact ⟨m, by rw [hm]⟩
   k_min := C.k_min

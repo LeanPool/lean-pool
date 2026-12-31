@@ -94,10 +94,10 @@ private def
       right_inv := fun _ => rfl
       continuous_toFun := ?_
       continuous_invFun := ?_ }
-  · exact (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _
+  · exact (continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _
   · apply Continuous.subtype_mk
     apply Continuous.subtype_mk
-    exact continuous_subtype_val
+    exact continuous_subtypeVal
 
 private theorem FibreTopology.restrictPreimage_fibre_isConnected {X Y : Type*} [TopologicalSpace X]
     (f : X → Y) (S : Set Y) (b : S) (h : IsConnected (f ⁻¹' {(b : Y)})) :

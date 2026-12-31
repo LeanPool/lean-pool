@@ -520,6 +520,135 @@ private theorem checkTree2B_sound
           exact lt_of_lt_of_le (ih (boxPinFace cur dim toHi) hpin_sub hchk _ hpin_mem) hle
   | _ => intro _ _ hchk; unfold checkTree2B at hchk; cases hchk
 
+private theorem upsXSquares_partial1 (p q r : Fin 6) (hpq : p ≠ q) (hpr : p ≠ r) (hqr : q ≠ r) :
+    let f : (Fin 6 → ℝ) → ℝ := fun x => upsX (x p * x p) (x q * x q) (x r * x r)
+    ∀ i x, partial1 i f x =
+        (if i = p then 4 * (x p * (x q * x q + x r * x r - x p * x p)) else 0) +
+        (if i = q then 4 * (x q * (x p * x p + x r * x r - x q * x q)) else 0) +
+        (if i = r then 4 * (x r * (x p * x p + x q * x q - x r * x r)) else 0) := by
+  intro f i x
+  have hsq : ∀ k : Fin 6, ∀ x, HasFDerivAt (fun y : Fin 6 → ℝ => y k * y k) _ x :=
+    fun k x => (hasFDerivAtCoord6 k x).mul (hasFDerivAtCoord6 k x)
+  have hf_eq : f = fun y : Fin 6 → ℝ => 4 * ((y p * y p) * (y q * y q)) - (y p * y p + y q * y q -
+    y r * y r) * (y p * y p + y q * y q - y r * y r) := by
+    funext y; dsimp only [f]; unfold upsX; ring
+  have hd : HasFDerivAt (fun y : Fin 6 → ℝ => 4 * (y p * y p * (y q * y q)) - (y p * y p + y q * y
+    q - y r * y r) * (y p * y p + y q * y q - y r * y r)) _ x :=
+    (((hsq p x).mul (hsq q x)).const_mul 4).sub
+      (((hsq p x).add (hsq q x) |>.sub (hsq r x)).mul ((hsq p x).add (hsq q x) |>.sub (hsq r x)))
+  unfold partial1; rw [hf_eq, hd.fderiv]
+  have c_add : ∀ (f g : (Fin 6 → ℝ) →L[ℝ] ℝ) (v), (f + g) v = f v + g v := fun _ _ _ => rfl
+  have c_sub : ∀ (f g : (Fin 6 → ℝ) →L[ℝ] ℝ) (v), (f - g) v = f v - g v := fun _ _ _ => rfl
+  have c_smul : ∀ (c : ℝ) (f : (Fin 6 → ℝ) →L[ℝ] ℝ) (v), (c • f) v = c * f v := fun _ _ _ => rfl
+  have c_proj : ∀ (m : Fin 6) (v : Fin 6 → ℝ), ContinuousLinearMap.proj (R := ℝ) m v = v m := fun
+    _ _ => rfl
+  by_cases h1 : i = p
+  · simp only [h1, ↓reduceIte, coord, c_sub, c_add, c_smul, c_proj, Pi.add_apply, Pi.sub_apply,
+    Pi.single_apply, hpq, hpr, hpq.symm, hpr.symm, mul_one, mul_zero, add_zero, zero_add,
+    sub_zero]; ring
+  · by_cases h2 : i = q
+    · simp only [h2, ↓reduceIte, coord, c_sub, c_add, c_smul, c_proj, Pi.add_apply, Pi.sub_apply,
+      Pi.single_apply, hpq, hpq.symm, hqr, hqr.symm, mul_one, mul_zero, add_zero, zero_add,
+      sub_zero]; ring
+    · by_cases h3 : i = r
+      · simp only [h3, ↓reduceIte, coord, c_sub, c_add, c_smul, c_proj, Pi.add_apply,
+        Pi.sub_apply, Pi.single_apply, hpr, hqr, hpr.symm, hqr.symm, mul_one, mul_zero, add_zero,
+        zero_add, zero_sub]; ring
+      · simp only [h1, h2, h3, ↓reduceIte, coord, c_sub, c_add, c_smul, c_proj, Pi.add_apply,
+        Pi.sub_apply, Pi.single_apply, Ne.symm h1, Ne.symm h2, Ne.symm h3, mul_zero, add_zero,
+        sub_zero]
+
+private theorem upsXSquares_partial2 (p q r : Fin 6) (hpq : p ≠ q) (hpr : p ≠ r) (hqr : q ≠ r) :
+    let f : (Fin 6 → ℝ) → ℝ := fun x => upsX (x p * x p) (x q * x q) (x r * x r)
+    ∀ j i x, partial2 j i f x =
+        if i = p ∧ j = p then 4 * (x q * x q + x r * x r - 3 * (x p * x p))
+        else if i = q ∧ j = q then 4 * (x p * x p + x r * x r - 3 * (x q * x q))
+        else if i = r ∧ j = r then 4 * (x p * x p + x q * x q - 3 * (x r * x r))
+        else if (i = p ∧ j = q) ∨ (i = q ∧ j = p) then 8 * (x p * x q)
+        else if (i = p ∧ j = r) ∨ (i = r ∧ j = p) then 8 * (x p * x r)
+        else if (i = q ∧ j = r) ∨ (i = r ∧ j = q) then 8 * (x q * x r)
+        else 0 := by
+  intro f j i x
+  have hsq : ∀ k : Fin 6, ∀ x, HasFDerivAt (fun y : Fin 6 → ℝ => y k * y k) _ x :=
+    fun k x => (hasFDerivAtCoord6 k x).mul (hasFDerivAtCoord6 k x)
+  have hp1 := upsXSquares_partial1 p q r hpq hpr hqr
+  dsimp only at hp1
+  unfold partial2; rw [show (fun y => partial1 i f y) = _ from funext (hp1 i)]
+  have c_add : ∀ (f g : (Fin 6 → ℝ) →L[ℝ] ℝ) (v), (f + g) v = f v + g v := fun _ _ _ => rfl
+  have c_sub : ∀ (f g : (Fin 6 → ℝ) →L[ℝ] ℝ) (v), (f - g) v = f v - g v := fun _ _ _ => rfl
+  have c_smul : ∀ (c : ℝ) (f : (Fin 6 → ℝ) →L[ℝ] ℝ) (v), (c • f) v = c * f v := fun _ _ _ => rfl
+  have c_proj : ∀ (m : Fin 6) (v : Fin 6 → ℝ), ContinuousLinearMap.proj (R := ℝ) m v = v m := fun
+    _ _ => rfl
+  by_cases h1 : i = p
+  · simp only [h1, ↓reduceIte, hpq, hpr, add_zero]
+    have hd : HasFDerivAt (fun y : Fin 6 → ℝ => 4 * (y p * (y q * y q + y r * y r - y p * y p))) _
+      x :=
+      ((hasFDerivAtCoord6 p x).mul (((hsq q x).add (hsq r x)).sub (hsq p x))).const_mul 4
+    rw [hd.fderiv]
+    by_cases hj1 : j = p
+    · simp only [hj1, ↓reduceIte, coord, c_sub, c_add, c_smul, c_proj, Pi.add_apply, Pi.sub_apply,
+      Pi.single_apply, hpq.symm, hpr.symm, and_self,
+      mul_one, mul_zero, add_zero, zero_sub]; ring
+    · by_cases hj2 : j = q
+      · simp only [hj2, ↓reduceIte, coord, c_sub, c_add, c_smul, c_proj, Pi.add_apply,
+        Pi.sub_apply, Pi.single_apply, hpq, hpq.symm, hqr, hqr.symm, and_self, and_false,
+        false_and, true_or, mul_one, mul_zero, add_zero, sub_zero];
+        ring
+      · by_cases hj3 : j = r
+        · simp only [hj3, ↓reduceIte, coord, c_sub, c_add, c_smul, c_proj, Pi.add_apply,
+          Pi.sub_apply, Pi.single_apply, hpr, hqr, hpr.symm, hqr.symm, and_self, and_false,
+          false_and, true_or, or_self, mul_one, mul_zero, add_zero, zero_add, sub_zero]; ring
+        · simp only [hj1, hj2, hj3, ↓reduceIte, coord, c_sub, c_add, c_smul, c_proj, Pi.add_apply,
+          Pi.sub_apply, Pi.single_apply, Ne.symm hj1, Ne.symm hj2, Ne.symm hj3, and_false,
+          or_self, mul_zero, add_zero, sub_zero]
+  · by_cases h2 : i = q
+    · simp only [h2, hpq.symm, ↓reduceIte, hqr, zero_add, add_zero]
+      have hd : HasFDerivAt (fun y : Fin 6 → ℝ => 4 * (y q * (y p * y p + y r * y r - y q * y q)))
+        _ x :=
+        ((hasFDerivAtCoord6 q x).mul (((hsq p x).add (hsq r x)).sub (hsq q x))).const_mul 4
+      rw [hd.fderiv]
+      by_cases hj1 : j = p
+      · simp only [hj1, ↓reduceIte, coord, c_sub, c_add, c_smul, c_proj, Pi.add_apply,
+        Pi.sub_apply, Pi.single_apply, hpq, hpr, hpq.symm, hpr.symm, and_self,
+        and_false, false_and, or_true, mul_one, mul_zero, add_zero, sub_zero]; ring
+      · by_cases hj2 : j = q
+        · simp only [hj2, ↓reduceIte, coord, c_sub, c_add, c_smul, c_proj, Pi.add_apply,
+          Pi.sub_apply, Pi.single_apply, hpq, hpq.symm, hqr.symm, and_self,
+          mul_one, mul_zero, add_zero, zero_sub]; ring
+        · by_cases hj3 : j = r
+          · simp only [hj3, ↓reduceIte, coord, c_sub, c_add, c_smul, c_proj, Pi.add_apply,
+            Pi.sub_apply, Pi.single_apply, hpr, hqr, hpr.symm, hqr.symm, and_self,
+            and_false, false_and, true_or, or_self, mul_one, mul_zero, add_zero,
+            zero_add, sub_zero]; ring
+          · simp only [hj1, hj2, hj3, ↓reduceIte, coord, c_sub, c_add, c_smul, c_proj,
+            Pi.add_apply, Pi.sub_apply, Pi.single_apply, Ne.symm hj1, Ne.symm hj2, Ne.symm hj3,
+            and_false, or_self, mul_zero, add_zero, sub_zero]
+    · by_cases h3 : i = r
+      · simp only [h3, hpr.symm, hqr.symm, ↓reduceIte, zero_add]
+        have hd : HasFDerivAt (fun y : Fin 6 → ℝ => 4 * (y r * (y p * y p + y q * y q - y r * y
+          r))) _ x :=
+          ((hasFDerivAtCoord6 r x).mul (((hsq p x).add (hsq q x)).sub (hsq r x))).const_mul 4
+        rw [hd.fderiv]
+        by_cases hj1 : j = p
+        · simp only [hj1, ↓reduceIte, coord, c_sub, c_add, c_smul, c_proj, Pi.add_apply,
+          Pi.sub_apply, Pi.single_apply, hpq, hpr, hpq.symm, hpr.symm, and_self,
+          and_false, false_and, or_true, or_self, mul_one, mul_zero, add_zero,
+          sub_zero]; ring
+        · by_cases hj2 : j = q
+          · simp only [hj2, ↓reduceIte, coord, c_sub, c_add, c_smul, c_proj, Pi.add_apply,
+            Pi.sub_apply, Pi.single_apply, hpq, hpq.symm, hqr, hqr.symm, and_self,
+            and_false, false_and, or_true, or_self, mul_one, mul_zero, add_zero,
+            zero_add, sub_zero]; ring
+          · by_cases hj3 : j = r
+            · simp only [hj3, ↓reduceIte, coord, c_sub, c_add, c_smul, c_proj, Pi.add_apply,
+              Pi.sub_apply, Pi.single_apply, hpr, hqr, hpr.symm, hqr.symm,
+              and_self, mul_one, mul_zero, add_zero,
+              zero_sub]; ring
+            · simp only [hj1, hj2, hj3, ↓reduceIte, coord, c_sub, c_add, c_smul, c_proj,
+              Pi.add_apply, Pi.sub_apply, Pi.single_apply, Ne.symm hj1, Ne.symm hj2, Ne.symm hj3,
+              and_false, or_self, mul_zero, add_zero, sub_zero]
+      · simp only [h1, h2, h3, ↓reduceIte, false_and, or_self, add_zero, fderiv_const_apply]; rfl
+
 private theorem mkUps3AJ_encl (p q r : Fin 6) (hpq : p ≠ q) (hpr : p ≠ r) (hqr : q ≠ r)
     {b : CBox6} (hv : boxValidB b.lo b.hi = true) :
     let box := mkSBox56 b
@@ -568,41 +697,11 @@ private theorem mkUps3AJ_encl (p q r : Fin 6) (hpq : p ≠ q) (hpr : p ≠ r) (h
       siMem (siMul56K (ziInfL (box.c.get k) (box.w.get k)) (ziInfL (box.c.get k) (box.w.get k))) (ξ
         k * ξ k) :=
     fun k ξ hξ => siMemMul56K (hY k ξ hξ) (hY k ξ hξ)
-  have hsq : ∀ k : Fin 6, ∀ x, HasFDerivAt (fun y : Fin 6 → ℝ => y k * y k) _ x :=
-    fun k x => (hasFDerivAtCoord6 k x).mul (hasFDerivAtCoord6 k x)
   have hp1 : ∀ i x, partial1 i f x =
       (if i = p then 4 * (x p * (x q * x q + x r * x r - x p * x p)) else 0) +
       (if i = q then 4 * (x q * (x p * x p + x r * x r - x q * x q)) else 0) +
-      (if i = r then 4 * (x r * (x p * x p + x q * x q - x r * x r)) else 0) := by
-    intro i x
-    have hf_eq : f = fun y : Fin 6 → ℝ => 4 * ((y p * y p) * (y q * y q)) - (y p * y p + y q * y q -
-      y r * y r) * (y p * y p + y q * y q - y r * y r) := by
-      funext y; dsimp only [f]; unfold upsX; ring
-    have hd : HasFDerivAt (fun y : Fin 6 → ℝ => 4 * (y p * y p * (y q * y q)) - (y p * y p + y q * y
-      q - y r * y r) * (y p * y p + y q * y q - y r * y r)) _ x :=
-      (((hsq p x).mul (hsq q x)).const_mul 4).sub
-        (((hsq p x).add (hsq q x) |>.sub (hsq r x)).mul ((hsq p x).add (hsq q x) |>.sub (hsq r x)))
-    unfold partial1; rw [hf_eq, hd.fderiv]
-    have c_add : ∀ (f g : (Fin 6 → ℝ) →L[ℝ] ℝ) (v), (f + g) v = f v + g v := fun _ _ _ => rfl
-    have c_sub : ∀ (f g : (Fin 6 → ℝ) →L[ℝ] ℝ) (v), (f - g) v = f v - g v := fun _ _ _ => rfl
-    have c_smul : ∀ (c : ℝ) (f : (Fin 6 → ℝ) →L[ℝ] ℝ) (v), (c • f) v = c * f v := fun _ _ _ => rfl
-    have c_proj : ∀ (m : Fin 6) (v : Fin 6 → ℝ), ContinuousLinearMap.proj (R := ℝ) m v = v m := fun
-      _ _ => rfl
-    by_cases h1 : i = p
-    · simp only [h1, ↓reduceIte, coord, c_sub, c_add, c_smul, c_proj, Pi.add_apply, Pi.sub_apply,
-      Pi.single_apply, hpq, hpr, hpq.symm, hpr.symm, mul_one, mul_zero, add_zero, zero_add,
-      sub_zero]; ring
-    · by_cases h2 : i = q
-      · simp only [h2, ↓reduceIte, coord, c_sub, c_add, c_smul, c_proj, Pi.add_apply, Pi.sub_apply,
-        Pi.single_apply, hpq, hpq.symm, hqr, hqr.symm, mul_one, mul_zero, add_zero, zero_add,
-        sub_zero]; ring
-      · by_cases h3 : i = r
-        · simp only [h3, ↓reduceIte, coord, c_sub, c_add, c_smul, c_proj, Pi.add_apply,
-          Pi.sub_apply, Pi.single_apply, hpr, hqr, hpr.symm, hqr.symm, mul_one, mul_zero, add_zero,
-          zero_add, zero_sub]; ring
-        · simp only [h1, h2, h3, ↓reduceIte, coord, c_sub, c_add, c_smul, c_proj, Pi.add_apply,
-          Pi.sub_apply, Pi.single_apply, Ne.symm h1, Ne.symm h2, Ne.symm h3, mul_zero, add_zero,
-          sub_zero]
+      (if i = r then 4 * (x r * (x p * x p + x q * x q - x r * x r)) else 0) :=
+    upsXSquares_partial1 p q r hpq hpr hqr
   have hp2 : ∀ j i x, partial2 j i f x =
       if i = p ∧ j = p then 4 * (x q * x q + x r * x r - 3 * (x p * x p))
       else if i = q ∧ j = q then 4 * (x p * x p + x r * x r - 3 * (x q * x q))
@@ -610,83 +709,8 @@ private theorem mkUps3AJ_encl (p q r : Fin 6) (hpq : p ≠ q) (hpr : p ≠ r) (h
       else if (i = p ∧ j = q) ∨ (i = q ∧ j = p) then 8 * (x p * x q)
       else if (i = p ∧ j = r) ∨ (i = r ∧ j = p) then 8 * (x p * x r)
       else if (i = q ∧ j = r) ∨ (i = r ∧ j = q) then 8 * (x q * x r)
-      else 0 := by
-    intro j i x
-    unfold partial2; rw [show (fun y => partial1 i f y) = _ from funext (hp1 i)]
-    have c_add : ∀ (f g : (Fin 6 → ℝ) →L[ℝ] ℝ) (v), (f + g) v = f v + g v := fun _ _ _ => rfl
-    have c_sub : ∀ (f g : (Fin 6 → ℝ) →L[ℝ] ℝ) (v), (f - g) v = f v - g v := fun _ _ _ => rfl
-    have c_smul : ∀ (c : ℝ) (f : (Fin 6 → ℝ) →L[ℝ] ℝ) (v), (c • f) v = c * f v := fun _ _ _ => rfl
-    have c_proj : ∀ (m : Fin 6) (v : Fin 6 → ℝ), ContinuousLinearMap.proj (R := ℝ) m v = v m := fun
-      _ _ => rfl
-    by_cases h1 : i = p
-    · simp only [h1, ↓reduceIte, hpq, hpr, add_zero]
-      have hd : HasFDerivAt (fun y : Fin 6 → ℝ => 4 * (y p * (y q * y q + y r * y r - y p * y p))) _
-        x :=
-        ((hasFDerivAtCoord6 p x).mul (((hsq q x).add (hsq r x)).sub (hsq p x))).const_mul 4
-      rw [hd.fderiv]
-      by_cases hj1 : j = p
-      · simp only [hj1, ↓reduceIte, coord, c_sub, c_add, c_smul, c_proj, Pi.add_apply, Pi.sub_apply,
-        Pi.single_apply, hpq.symm, hpr.symm, and_self,
-        mul_one, mul_zero, add_zero, zero_sub]; ring
-      · by_cases hj2 : j = q
-        · simp only [hj2, ↓reduceIte, coord, c_sub, c_add, c_smul, c_proj, Pi.add_apply,
-          Pi.sub_apply, Pi.single_apply, hpq, hpq.symm, hqr, hqr.symm, and_self, and_false,
-          false_and, true_or, mul_one, mul_zero, add_zero, sub_zero];
-          ring
-        · by_cases hj3 : j = r
-          · simp only [hj3, ↓reduceIte, coord, c_sub, c_add, c_smul, c_proj, Pi.add_apply,
-            Pi.sub_apply, Pi.single_apply, hpr, hqr, hpr.symm, hqr.symm, and_self, and_false,
-            false_and, true_or, or_self, mul_one, mul_zero, add_zero, zero_add, sub_zero]; ring
-          · simp only [hj1, hj2, hj3, ↓reduceIte, coord, c_sub, c_add, c_smul, c_proj, Pi.add_apply,
-            Pi.sub_apply, Pi.single_apply, Ne.symm hj1, Ne.symm hj2, Ne.symm hj3, and_false,
-            or_self, mul_zero, add_zero, sub_zero]
-    · by_cases h2 : i = q
-      · simp only [h2, hpq.symm, ↓reduceIte, hqr, zero_add, add_zero]
-        have hd : HasFDerivAt (fun y : Fin 6 → ℝ => 4 * (y q * (y p * y p + y r * y r - y q * y q)))
-          _ x :=
-          ((hasFDerivAtCoord6 q x).mul (((hsq p x).add (hsq r x)).sub (hsq q x))).const_mul 4
-        rw [hd.fderiv]
-        by_cases hj1 : j = p
-        · simp only [hj1, ↓reduceIte, coord, c_sub, c_add, c_smul, c_proj, Pi.add_apply,
-          Pi.sub_apply, Pi.single_apply, hpq, hpr, hpq.symm, hpr.symm, and_self,
-          and_false, false_and, or_true, mul_one, mul_zero, add_zero, sub_zero]; ring
-        · by_cases hj2 : j = q
-          · simp only [hj2, ↓reduceIte, coord, c_sub, c_add, c_smul, c_proj, Pi.add_apply,
-            Pi.sub_apply, Pi.single_apply, hpq, hpq.symm, hqr.symm, and_self,
-            mul_one, mul_zero, add_zero, zero_sub]; ring
-          · by_cases hj3 : j = r
-            · simp only [hj3, ↓reduceIte, coord, c_sub, c_add, c_smul, c_proj, Pi.add_apply,
-              Pi.sub_apply, Pi.single_apply, hpr, hqr, hpr.symm, hqr.symm, and_self,
-              and_false, false_and, true_or, or_self, mul_one, mul_zero, add_zero,
-              zero_add, sub_zero]; ring
-            · simp only [hj1, hj2, hj3, ↓reduceIte, coord, c_sub, c_add, c_smul, c_proj,
-              Pi.add_apply, Pi.sub_apply, Pi.single_apply, Ne.symm hj1, Ne.symm hj2, Ne.symm hj3,
-              and_false, or_self, mul_zero, add_zero, sub_zero]
-      · by_cases h3 : i = r
-        · simp only [h3, hpr.symm, hqr.symm, ↓reduceIte, zero_add]
-          have hd : HasFDerivAt (fun y : Fin 6 → ℝ => 4 * (y r * (y p * y p + y q * y q - y r * y
-            r))) _ x :=
-            ((hasFDerivAtCoord6 r x).mul (((hsq p x).add (hsq q x)).sub (hsq r x))).const_mul 4
-          rw [hd.fderiv]
-          by_cases hj1 : j = p
-          · simp only [hj1, ↓reduceIte, coord, c_sub, c_add, c_smul, c_proj, Pi.add_apply,
-            Pi.sub_apply, Pi.single_apply, hpq, hpr, hpq.symm, hpr.symm, and_self,
-            and_false, false_and, or_true, or_self, mul_one, mul_zero, add_zero,
-            sub_zero]; ring
-          · by_cases hj2 : j = q
-            · simp only [hj2, ↓reduceIte, coord, c_sub, c_add, c_smul, c_proj, Pi.add_apply,
-              Pi.sub_apply, Pi.single_apply, hpq, hpq.symm, hqr, hqr.symm, and_self,
-              and_false, false_and, or_true, or_self, mul_one, mul_zero, add_zero,
-              zero_add, sub_zero]; ring
-            · by_cases hj3 : j = r
-              · simp only [hj3, ↓reduceIte, coord, c_sub, c_add, c_smul, c_proj, Pi.add_apply,
-                Pi.sub_apply, Pi.single_apply, hpr, hqr, hpr.symm, hqr.symm,
-                and_self, mul_one, mul_zero, add_zero,
-                zero_sub]; ring
-              · simp only [hj1, hj2, hj3, ↓reduceIte, coord, c_sub, c_add, c_smul, c_proj,
-                Pi.add_apply, Pi.sub_apply, Pi.single_apply, Ne.symm hj1, Ne.symm hj2, Ne.symm hj3,
-                and_false, or_self, mul_zero, add_zero, sub_zero]
-        · simp only [h1, h2, h3, ↓reduceIte, false_and, or_self, add_zero, fderiv_const_apply]; rfl
+      else 0 :=
+    upsXSquares_partial2 p q r hpq hpr hqr
   refine ⟨hv, fun x _ => by dsimp only [f]; unfold upsX; fun_prop, ?_, ?_, ?_⟩
   · have hm := siMemSubK (siMemDblK (siMemDblK (siMemMul56K (hxc p) (hxc q))))
       (siMemMul56K (siMemSubK (siMemAddK (hxc p) (hxc q)) (hxc r)) (siMemSubK (siMemAddK (hxc

@@ -732,7 +732,7 @@ theorem theorem_4_1_proof :
         omega
       have hVA_empty : A.vertexSet = ∅ := by
         by_contra hne
-        obtain ⟨x, hxA⟩ := Set.nonempty_iff_ne_empty.mpr hne
+        obtain ⟨x, hxA⟩ := Set.ne_empty_iff_nonempty.mp hne
         have hxV : x ∈ H₁.V := hsep.left_le.vertexSet_subset hxA
         have hV_eq : H₁.V = {x} := by
           apply Set.Subset.antisymm _ (Set.singleton_subset_iff.mpr hxV)
@@ -2134,54 +2134,30 @@ private theorem lifted_small_side_belongs_to_original_tangle
         exact ⟨heH, fun heA => hsepAB.notMem_edgeSet_right heA heB⟩
     exact False.elim (GM10.theorem_2_1_proof hT' hAB hBA_in_T')
 
-private theorem compressed_tangle_small_sides_respect_free_set
-    {S : Type w}
-    [TopologicalSpace S]
-    [T2Space S]
-    (H : Drawing S)
-    (H' : Drawing S)
-    (θ : ℕ)
-    (lam : ℕ)
-    (T : Set (Hypergraph S (Set S) × Hypergraph S (Set S)))
-    (T' : Set (Hypergraph S (Set S) × Hypergraph S (Set S)))
-    (d : Set S → Set S → ℕ)
-    (d' : Set S → Set S → ℕ)
-    (z : Set S)
-    (X : Set S)
-    (hS : IsClosedSurface S)
-    [hConn : ConnectedSpace S]
-    (hMetric : HasTangleMetric H θ T d)
-    (hz : z ∈ H.A)
-    (hlam : 2 ≤ lam)
-    (hFree : IsFreeSet H.toHypergraph T θ X)
-    (hDistX : ∀ v ∈ X, 2 * X.ncard + 5 * lam + 2 < d z {v})
-    (hAtoms : ∀ a ∈ H.A, lam < d z a → a ∈ H'.A)
-    (hComp : IsLambdaCompression H H' θ (4 * lam + 2) T T' d d')
-    (hθ : 4 * lam + 2 < θ)
-    (hd_symm : ∀ a ∈ H.A, ∀ b ∈ H.A, d a b = d b a)
-    (hd_tri : ∀ a ∈ H.A, ∀ b ∈ H.A, ∀ c ∈ H.A, d a c ≤ d a b + d b c)
-    (hd_inc : (H.E.Nonempty → ∀ v ∈ H.V, ∀ r ∈ H.R, v ∈ closure r → d {v} r ≤ 1) ∧ ∀ v ∈ H.V, ∀ e
-      ∈ H.E, v ∈ closure e → d {v} e ≤ 2)
-    (hd'_refl : ∀ a ∈ H'.A, d' a a = 0)
-    (hd'_symm : ∀ a ∈ H'.A, ∀ b ∈ H'.A, d' a b = d' b a)
-    (hd'_tri : ∀ a ∈ H'.A, ∀ b ∈ H'.A, ∀ c ∈ H'.A, d' a c ≤ d' a b + d' b c)
-    (hd'_inc : (H'.E.Nonempty → ∀ v ∈ H'.V, ∀ r ∈ H'.R, v ∈ closure r → d' {v} r ≤ 1) ∧ ∀ v ∈
-      H'.V, ∀ e ∈ H'.E, v ∈ closure e → d' {v} e ≤ 2)
-    (v₀ : S)
-    (hv₀_le_θ : d z {v₀} ≤ θ)
-    (hv₀_gt : 2 * X.ncard + 5 * lam + 2 < d z {v₀})
-    (hH₀_eq : (deleteAtomNeighborhood H d z lam) = H.span ∅ {e | e ∈ H.E ∧ lam < d z e})
-    (hSubH₀H : (deleteAtomNeighborhood H d z lam).IsSubdrawing H)
-    (hSubH₀H' : (deleteAtomNeighborhood H d z lam).IsSubdrawing H')
-    (T₀ : Set (Hypergraph S (Set S) × Hypergraph S (Set S)))
-    (hMem₀_710 : ∀ (A B : Hypergraph S (Set S)), (A, B) ∈ T → A.separationOrder B < θ - (4 * lam +
-      2) → (A ∩ (deleteAtomNeighborhood H d z lam).toHypergraph, B ∩ (deleteAtomNeighborhood H d z
-      lam).toHypergraph) ∈ T₀)
-    (hIndEq : T' = inducedTangle H'.toHypergraph (deleteAtomNeighborhood H d z lam).toHypergraph
-      T₀ (θ - (4 * lam + 2)))
-    (hT' : IsTangle H'.toHypergraph (θ - (4 * lam + 2)) T') :
-    ∀ (n : ℕ) (A B : Hypergraph S (Set S)), A.vertexSet.ncard = n → (A, B) ∈ T' → (X ∩
-      A.vertexSet).ncard ≤ A.separationOrder B := by
+private theorem compressed_tangle_small_sides_respect_free_set {S : Type w} [TopologicalSpace S]
+    [T2Space S] (H : Drawing S) (H' : Drawing S) (θ : ℕ) (lam : ℕ) (T : Set (Hypergraph S (Set S)
+    × Hypergraph S (Set S))) (T' : Set (Hypergraph S (Set S) × Hypergraph S (Set S))) (d : Set S →
+    Set S → ℕ) (d' : Set S → Set S → ℕ) (z : Set S) (X : Set S) (hS : IsClosedSurface S) [hConn :
+    ConnectedSpace S] (hMetric : HasTangleMetric H θ T d) (hz : z ∈ H.A) (hlam : 2 ≤ lam) (hFree :
+    IsFreeSet H.toHypergraph T θ X) (hDistX : ∀ v ∈ X, 2 * X.ncard + 5 * lam + 2 < d z {v})
+    (hAtoms : ∀ a ∈ H.A, lam < d z a → a ∈ H'.A) (hComp : IsLambdaCompression H H' θ (4 * lam + 2)
+    T T' d d') (hθ : 4 * lam + 2 < θ) (hd_symm : ∀ a ∈ H.A, ∀ b ∈ H.A, d a b = d b a) (hd_tri : ∀
+    a ∈ H.A, ∀ b ∈ H.A, ∀ c ∈ H.A, d a c ≤ d a b + d b c) (hd_inc : (H.E.Nonempty → ∀ v ∈ H.V, ∀ r
+    ∈ H.R, v ∈ closure r → d {v} r ≤ 1) ∧ ∀ v ∈ H.V, ∀ e ∈ H.E, v ∈ closure e → d {v} e ≤ 2)
+    (hd'_refl : ∀ a ∈ H'.A, d' a a = 0) (hd'_symm : ∀ a ∈ H'.A, ∀ b ∈ H'.A, d' a b = d' b a)
+    (hd'_tri : ∀ a ∈ H'.A, ∀ b ∈ H'.A, ∀ c ∈ H'.A, d' a c ≤ d' a b + d' b c) (hd'_inc :
+    (H'.E.Nonempty → ∀ v ∈ H'.V, ∀ r ∈ H'.R, v ∈ closure r → d' {v} r ≤ 1) ∧ ∀ v ∈ H'.V, ∀ e ∈
+    H'.E, v ∈ closure e → d' {v} e ≤ 2) (v₀ : S) (hv₀_le_θ : d z {v₀} ≤ θ) (hv₀_gt : 2 * X.ncard +
+    5 * lam + 2 < d z {v₀}) (hH₀_eq : (deleteAtomNeighborhood H d z lam) = H.span ∅ {e | e ∈ H.E ∧
+    lam < d z e}) (hSubH₀H : (deleteAtomNeighborhood H d z lam).IsSubdrawing H) (hSubH₀H' :
+    (deleteAtomNeighborhood H d z lam).IsSubdrawing H') (T₀ : Set (Hypergraph S (Set S) ×
+    Hypergraph S (Set S))) (hMem₀_710 : ∀ (A B : Hypergraph S (Set S)), (A, B) ∈ T →
+    A.separationOrder B < θ - (4 * lam + 2) → (A ∩ (deleteAtomNeighborhood H d z
+    lam).toHypergraph, B ∩ (deleteAtomNeighborhood H d z lam).toHypergraph) ∈ T₀) (hIndEq : T' =
+    inducedTangle H'.toHypergraph (deleteAtomNeighborhood H d z lam).toHypergraph T₀ (θ - (4 * lam
+    + 2))) (hT' : IsTangle H'.toHypergraph (θ - (4 * lam + 2)) T') : ∀ (n : ℕ) (A B : Hypergraph S
+    (Set S)), A.vertexSet.ncard = n → (A, B) ∈ T' → (X ∩ A.vertexSet).ncard ≤ A.separationOrder B
+    := by
   let θ' := θ - (4 * lam + 2)
   let H₀ := deleteAtomNeighborhood H d z lam
   intro n
@@ -2197,16 +2173,13 @@ private theorem compressed_tangle_small_sides_respect_free_set
       (Set.ncard_pos (hfinA_V.subset inter_subset_right)).mp (by omega)
     obtain ⟨v, hvX, hvA⟩ := hXA_ne
     have hvH' : v ∈ H'.V := hsepAB.left_le.vertexSet_subset hvA
-    let V₁ : Set S :=
-      {u ∈ A.vertexSet | ∃ W : GraphWalk H'.toGraph u v,
+    let V₁ : Set S := {u ∈ A.vertexSet | ∃ W : GraphWalk H'.toGraph u v,
         (∀ w ∈ W.support, w ∈ A.vertexSet) ∧ (∀ e ∈ W.edges, e ∈ A.edgeSet)}
     have hV₁_sub : V₁ ⊆ A.vertexSet := fun _ h => h.1
     let E₁ : Set (Set S) := {e ∈ A.edgeSet | ∃ w ∈ V₁, H'.toHypergraph.Inc e w}
     let V₂ : Set S := A.vertexSet \ V₁
     let E₂ : Set (Set S) := A.edgeSet \ E₁
-    have hvV₁ : v ∈ V₁ :=
-      ⟨hvA, .nil hvH',
-        fun w hw => (List.mem_singleton.mp hw) ▸ hvA,
+    have hvV₁ : v ∈ V₁ := ⟨hvA, .nil hvH', fun w hw => (List.mem_singleton.mp hw) ▸ hvA,
         fun _ he => False.elim (List.not_mem_nil he)⟩
     have hEndsE₁ : ∀ e ∈ E₁, ∀ u, H'.toHypergraph.Inc e u → u ∈ V₁ := by
       exact walk_component_contains_both_edge_ends (S := S) H' A B hsepAB v V₁ rfl
@@ -2232,8 +2205,7 @@ private theorem compressed_tangle_small_sides_respect_free_set
           exact fun x hx => hW_V x (hW'_sub x hx)
         exact GM12.theorem_4_1_proof H' P θ' T' d' A B u v hS hConn hComp.hasMetric' huH' hvH'
           hP_path hP_sub hAB hP_V
-    have hord_lt_X : separationOrder A B < X.ncard :=
-      lt_of_lt_of_le hlt_ord
+    have hord_lt_X : separationOrder A B < X.ncard := lt_of_lt_of_le hlt_ord
         (Set.ncard_le_ncard inter_subset_left (H.finite_V.subset hFree.1))
     -- Claim (3): every `u ∈ V(A)` is in `V(H)` with `d z {u} > lam + 2`, and every edge of `H'`
     -- incident with `u` is in `H₀.E`.
@@ -2256,8 +2228,7 @@ private theorem compressed_tangle_small_sides_respect_free_set
       exact ⟨⟨heH, by omega⟩, heH⟩
     -- Construct `(A, C)` in `H` such that `A ∩ C = A ∩ B` and `C ∩ H₀ = B ∩ H₀`.
     have hA_le_H : A ≤ H.toHypergraph := by
-      refine ⟨fun u huA => (hClaim3_V u huA).1,
-        fun e heA => ?_, fun e heA => ?_⟩
+      refine ⟨fun u huA => (hClaim3_V u huA).1, fun e heA => ?_, fun e heA => ?_⟩
       · obtain ⟨u, hu_inc⟩ : (A.ends e).Nonempty := by
           have he' : e ∈ H'.E := hsepAB.left_le.edgeSet_subset heA
           obtain ⟨u, hue, huV'⟩ := edge_closure_inter_V_nonempty he'
@@ -2328,8 +2299,7 @@ private theorem compressed_tangle_small_sides_respect_free_set
     have hsepAC : H.toHypergraph.IsSeparation A C := by
       refine (isSeparation_iff_of_le hA_le_H hC_le_H).mpr ⟨?_, ?_, ?_⟩
       · ext x
-        change (x ∈ A.vertexSet ∨ x ∈ (H.V \ A.vertexSet) ∪ (A.vertexSet ∩ B.vertexSet)) ↔
-          x ∈ H.V
+        change (x ∈ A.vertexSet ∨ x ∈ (H.V \ A.vertexSet) ∪ (A.vertexSet ∩ B.vertexSet)) ↔ x ∈ H.V
         constructor
         · rintro (hxA | ⟨hxH, _⟩ | ⟨hxA, _⟩)
           · exact hA_le_H.vertexSet_subset hxA
@@ -2359,8 +2329,7 @@ private theorem compressed_tangle_small_sides_respect_free_set
         x ∈ A.vertexSet ∧ x ∈ B.vertexSet
       exact ⟨fun ⟨hxA, h⟩ => ⟨hxA, (h.resolve_left fun h' => h'.2 hxA).2⟩,
         fun ⟨hxA, hxB⟩ => ⟨hxA, Or.inr ⟨hxA, hxB⟩⟩⟩
-    have hordAC_eq : separationOrder A C = separationOrder A B :=
-      congrArg Set.ncard hinterAC
+    have hordAC_eq : separationOrder A C = separationOrder A B := congrArg Set.ncard hinterAC
     have hordAC_lt : separationOrder A C < θ' := hordAC_eq.symm ▸ hordAB
     have hAC_in_T : (A, C) ∈ T := by
       exact lifted_small_side_belongs_to_original_tangle (S := S) H H' θ lam T T' d z X

@@ -81,11 +81,11 @@ theorem f_le_f_act {J : Set B} {g : W} (hg : g ∈ cs.parabolic J) {k : B} (hk :
     rw [cs.geometricRepresentation_single_pos_iff]
     intro hd
     have h2 := ((cs.geometricRepresentation_single_neg_iff _ _).2 hd).le k
-    rw [h1, Finsupp.coe_zero, Pi.zero_apply] at h2
+    rw [h1, zero_apply] at h2
     linarith
   have h3 : (0 : B →₀ ℝ) ≤ cs.geometricRepresentation g⁻¹ (Finsupp.single k 1) -
       Finsupp.single k 1 := fun j => by
-    rw [Finsupp.sub_apply]
+    rw [sub_apply]
     by_cases hj : k = j
     · subst hj
       rw [h1, Finsupp.single_eq_same, sub_self]

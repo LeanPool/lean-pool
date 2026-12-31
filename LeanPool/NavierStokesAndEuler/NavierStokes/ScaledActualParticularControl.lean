@@ -143,7 +143,7 @@ theorem frame_forcingLinear_jets (hd : FrameJets U d) :
     PolynomialJets U (fun i => frameForcingLinear (d i)) := by
   have hc (k : Fin 3) :=
     (hd.forcing (PolynomialJets.const_fixed (ProblemStatement.coordinateVector k))).clm
-      (ContinuousLinearMap.smulRightL ℝ ProblemStatement.Space PrimaryODE.State
+      (ContinuousLinearMap.smulRightL ℝ ℝ ℝ ProblemStatement.Space PrimaryODE.State
         (EuclideanSpace.proj k))
   apply ((hc 0).add (hc 1) |>.add (hc 2)).congr
   intro i z hz
@@ -564,7 +564,7 @@ theorem finite_harmonic_uniform
     (H : Finset ℤ) (f : ℤ → Label → ℕ → E → V)
     (hf : ∀ j ∈ H, UniformClass s w α (f j)) :
     UniformClass s (fun l : Label × {j : ℤ // j ∈ H} => w l.1) α
-      (fun l => f l.2.1 l.1) := by
+      (fun l => f l.2.val l.1) := by
   have hbounds (N : ℕ) : ∃ C : ℝ, 0 ≤ C ∧ ∃ m : ℕ,
       ∀ j ∈ H, ∀ l n x, x ∈ s.domain → ∀ k ≤ N,
         ‖iteratedFDeriv ℝ k (f j l n) x‖ ≤ majorant s (w l) α C m n x := by
@@ -584,11 +584,11 @@ theorem finite_harmonic_uniform
         · exact (hb k hk l n x hx i hi).trans (majorant_enlarge s (w l) α hB
             (le_add_of_nonneg_left hA) (Nat.le_add_left _ _) n x
             ((hf k (Finset.mem_insert_of_mem hk)).weight_nonneg l n x hx))
-  refine ⟨fun l => (hf l.2.1 l.2.2).weight_nonneg l.1,
-    fun l => (hf l.2.1 l.2.2).smooth l.1, ?_⟩
+  refine ⟨fun l => (hf l.2.val l.2.property).weight_nonneg l.1,
+    fun l => (hf l.2.val l.2.property).smooth l.1, ?_⟩
   intro N
   obtain ⟨C,hC,m,hb⟩ := hbounds N
-  exact ⟨C,hC,m,fun l => hb l.2.1 l.2.2 l.1⟩
+  exact ⟨C,hC,m,fun l => hb l.2.val l.2.property l.1⟩
 
 end FiniteHarmonics
 

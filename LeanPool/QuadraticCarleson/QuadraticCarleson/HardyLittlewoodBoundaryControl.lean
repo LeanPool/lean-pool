@@ -145,6 +145,7 @@ theorem centeredHardyLittlewoodBoundaryOperator_locallyIntegrable
           2 volume ^ 2 < ∞ := by
       simpa only [eLpNorm_two_sq_lintegral_boundary _ hm.aestronglyMeasurable,
         eNorm_eq_self, ENNReal.rpow_two] using hsq
+    rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num : (2 : ℝ≥0∞) ≠ 0)]
     exact (ENNReal.pow_lt_top_iff.mp hp).resolve_right (by decide +kernel)
   have hcomplex : MemLp (centeredHardyLittlewoodBoundaryOperator f) 2 volume := by
     apply hM2.of_le_eNorm

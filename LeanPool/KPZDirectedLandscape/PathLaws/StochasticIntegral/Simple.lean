@@ -24,8 +24,8 @@ variable {a : Matrix ι ι ℝ} {B : Set.Iic T → Ω → EuclideanSpace ℝ ι}
 
 private theorem integral_past_mul_increment
     (hB : IsBrownianVectorOn ℱ a T B P) (s t : Set.Iic T) (hst : s ≤ t)
-    (X ξ : Ω → ℝ) (hX : MemLp X 2 P) (hmX : Measurable[ℱ s.1] X)
-    (hξ : MemLp ξ 2 P) (hmξ : Measurable[ℱ s.1] ξ) (i : ι) :
+    (X ξ : Ω → ℝ) (hX : MemLp X 2 P) (hmX : Measurable[ℱ s.val] X)
+    (hξ : MemLp ξ 2 P) (hmξ : Measurable[ℱ s.val] ξ) (i : ι) :
     (∫ ω, X ω * (ξ ω * (B t ω i - B s ω i)) ∂P) = 0 := by
   have : IsProbabilityMeasure P := hB.probability
   have hY := memLp_weighted_increment hB s t hst i ξ hmξ hξ
@@ -34,8 +34,8 @@ private theorem integral_past_mul_increment
   simp only [Pi.mul_def] at hpull
   have hz := condExp_weighted_increment_zero hB s s t le_rfl hst i ξ hmξ hξ
   calc
-    _ = ∫ ω, P[(fun ω => X ω * (ξ ω * (B t ω i - B s ω i))) | ℱ s.1] ω ∂P :=
-      (integral_condExp (ℱ.le s.1)).symm
+    _ = ∫ ω, P[(fun ω => X ω * (ξ ω * (B t ω i - B s ω i))) | ℱ s.val] ω ∂P :=
+      (integral_condExp (ℱ.le s.val)).symm
     _ = 0 := by
       apply integral_eq_zero_of_ae
       filter_upwards [hpull, hz] with ω hp hzω
@@ -44,10 +44,10 @@ private theorem integral_past_mul_increment
 private theorem integral_same_cell
     (hB : IsBrownianVectorOn ℱ a T B P) (s t : Set.Iic T) (hst : s ≤ t)
     (ξ η : Ω → ℝ) (hξ : MemLp ξ 2 P) (hη : MemLp η 2 P)
-    (hmξ : Measurable[ℱ s.1] ξ) (hmη : Measurable[ℱ s.1] η) (i j : ι) :
+    (hmξ : Measurable[ℱ s.val] ξ) (hmη : Measurable[ℱ s.val] η) (i j : ι) :
     (∫ ω, (ξ ω * (B t ω i - B s ω i)) *
       (η ω * (B t ω j - B s ω j)) ∂P) =
-      a i j * ((t.1 : ℝ) - (s.1 : ℝ)) * ∫ ω, ξ ω * η ω ∂P := by
+      a i j * ((t.val : ℝ) - (s.val : ℝ)) * ∫ ω, ξ ω * η ω ∂P := by
   have : IsProbabilityMeasure P := hB.probability
   let Δ := fun ω => B t ω - B s ω
   have hv : MemLp Δ 2 P := (hB.hasLaw_sub s t hst).memLp IsGaussian.memLp_two_id
@@ -59,11 +59,11 @@ private theorem integral_same_cell
   have hcov := (hB.hasLaw_sub s t hst).covariance_comp
     (EuclideanSpace.proj (𝕜 := ℝ) i).measurable.aemeasurable
     (EuclideanSpace.proj (𝕜 := ℝ) j).measurable.aemeasurable
-  have hpos : (((t.1 : ℝ) - (s.1 : ℝ)) • a).PosSemidef :=
+  have hpos : (((t.val : ℝ) - (s.val : ℝ)) • a).PosSemidef :=
     hB.posSemidef.smul (sub_nonneg.mpr (NNReal.coe_le_coe.mpr hst))
   change cov[fun ω => B t ω i - B s ω i, fun ω => B t ω j - B s ω j; P] =
     cov[fun x : EuclideanSpace ℝ ι => x i, fun x : EuclideanSpace ℝ ι => x j;
-      multivariateGaussian 0 (((t.1 : ℝ) - (s.1 : ℝ)) • a)] at hcov
+      multivariateGaussian 0 (((t.val : ℝ) - (s.val : ℝ)) • a)] at hcov
   rw [covariance_eval_multivariateGaussian hpos] at hcov
   rw [covariance_eq_sub (hcoord i) (hcoord j), hz i, hz j, mul_zero, sub_zero] at hcov
   simp only [Pi.mul_def] at hcov
@@ -89,7 +89,7 @@ private abbrev cell (B : Set.Iic T → Ω → EuclideanSpace ℝ ι)
 
 private theorem measurable_cell (hB : IsBrownianVectorOn ℱ a T B P)
     (s t : Set.Iic T) (hst : s ≤ t) (ξ : Ω → ℝ)
-    (hm : Measurable[ℱ s.1] ξ) (i : ι) : Measurable[ℱ t.1] (cell B s t ξ i) :=
+    (hm : Measurable[ℱ s.val] ξ) (i : ι) : Measurable[ℱ t.val] (cell B s t ξ i) :=
   (hm.mono (ℱ.mono hst) le_rfl).mul
     (((EuclideanSpace.proj i).measurable.comp (hB.adapted t)).sub
       ((EuclideanSpace.proj i).measurable.comp
@@ -99,9 +99,9 @@ private theorem integral_nested_cells
     (hB : IsBrownianVectorOn ℱ a T B P) (s r t : Set.Iic T)
     (hsr : s ≤ r) (hrt : r ≤ t) (ξ η : Ω → ℝ)
     (hξ : MemLp ξ 2 P) (hη : MemLp η 2 P)
-    (hmξ : Measurable[ℱ s.1] ξ) (hmη : Measurable[ℱ s.1] η) (i j : ι) :
+    (hmξ : Measurable[ℱ s.val] ξ) (hmη : Measurable[ℱ s.val] η) (i j : ι) :
     (∫ ω, cell B s r ξ i ω * cell B s t η j ω ∂P) =
-      a i j * ((r.1 : ℝ) - (s.1 : ℝ)) * ∫ ω, ξ ω * η ω ∂P := by
+      a i j * ((r.val : ℝ) - (s.val : ℝ)) * ∫ ω, ξ ω * η ω ∂P := by
   have hX := memLp_weighted_increment hB s r hsr i ξ hmξ hξ
   have hY := memLp_weighted_increment hB s r hsr j η hmη hη
   have hZ := memLp_weighted_increment hB r t hrt j η
@@ -125,9 +125,9 @@ private theorem integral_common_start
     (hB : IsBrownianVectorOn ℱ a T B P) (s r t : Set.Iic T)
     (hsr : s ≤ r) (hst : s ≤ t) (ξ η : Ω → ℝ)
     (hξ : MemLp ξ 2 P) (hη : MemLp η 2 P)
-    (hmξ : Measurable[ℱ s.1] ξ) (hmη : Measurable[ℱ s.1] η) (i j : ι) :
+    (hmξ : Measurable[ℱ s.val] ξ) (hmη : Measurable[ℱ s.val] η) (i j : ι) :
     (∫ ω, cell B s r ξ i ω * cell B s t η j ω ∂P) =
-      a i j * (((min r t).1 : ℝ) - (s.1 : ℝ)) * ∫ ω, ξ ω * η ω ∂P := by
+      a i j * (((min r t).val : ℝ) - (s.val : ℝ)) * ∫ ω, ξ ω * η ω ∂P := by
   obtain hrt | htr := le_total r t
   · simpa only [min_eq_left hrt] using
       integral_nested_cells hB s r t hsr hrt ξ η hξ hη hmξ hmη i j
@@ -135,7 +135,7 @@ private theorem integral_common_start
     calc
       _ = ∫ ω, cell B s t η j ω * cell B s r ξ i ω ∂P := by
         congr 1; ext ω; exact mul_comm _ _
-      _ = a j i * ((t.1 : ℝ) - (s.1 : ℝ)) * ∫ ω, η ω * ξ ω ∂P :=
+      _ = a j i * ((t.val : ℝ) - (s.val : ℝ)) * ∫ ω, η ω * ξ ω ∂P :=
         integral_nested_cells hB s t r hst htr η ξ hη hξ hmη hmξ j i
       _ = _ := by simp only [hsym, min_eq_right htr, mul_comm (η _) (ξ _)]
 
@@ -143,15 +143,15 @@ private theorem integral_cells_ordered
     (hB : IsBrownianVectorOn ℱ a T B P) (l r s t : Set.Iic T)
     (hlr : l ≤ r) (hst : s ≤ t) (hls : l ≤ s) (ξ η : Ω → ℝ)
     (hξ : MemLp ξ 2 P) (hη : MemLp η 2 P)
-    (hmξ : Measurable[ℱ l.1] ξ) (hmη : Measurable[ℱ s.1] η) (i j : ι) :
+    (hmξ : Measurable[ℱ l.val] ξ) (hmη : Measurable[ℱ s.val] η) (i j : ι) :
     (∫ ω, cell B l r ξ i ω * cell B s t η j ω ∂P) =
-      a i j * max 0 (((min r t).1 : ℝ) - (s.1 : ℝ)) * ∫ ω, ξ ω * η ω ∂P := by
+      a i j * max 0 (((min r t).val : ℝ) - (s.val : ℝ)) * ∫ ω, ξ ω * η ω ∂P := by
   by_cases hrs : r ≤ s
   · -- Disjoint cells are orthogonal by conditioning at the later left endpoint.
     have hX := memLp_weighted_increment hB l r hlr i ξ hmξ hξ
     have hz := integral_past_mul_increment hB s t hst (cell B l r ξ i) η hX
       ((measurable_cell hB l r hlr ξ hmξ i).mono (ℱ.mono hrs) le_rfl) hη hmη j
-    have hle : ((min r t).1 : ℝ) ≤ (s.1 : ℝ) :=
+    have hle : ((min r t).val : ℝ) ≤ (s.val : ℝ) :=
       NNReal.coe_le_coe.mpr ((min_le_left r t).trans hrs)
     rw [max_eq_left (sub_nonpos.mpr hle), mul_zero, zero_mul]
     exact hz
@@ -173,16 +173,16 @@ private theorem integral_cells_ordered
     have hz := integral_past_mul_increment hB s t hst (cell B l s ξ i) η hX
       (measurable_cell hB l s hls ξ hmξ i) hη hmη j
     rw [hz, zero_add, integral_common_start hB s r t hsr hst ξ η hξ hη hmξs hmη i j]
-    have hle : (s.1 : ℝ) ≤ ((min r t).1 : ℝ) := NNReal.coe_le_coe.mpr (le_min hsr hst)
+    have hle : (s.val : ℝ) ≤ ((min r t).val : ℝ) := NNReal.coe_le_coe.mpr (le_min hsr hst)
     rw [max_eq_right (sub_nonneg.mpr hle)]
 
 private theorem integral_cells
     (hB : IsBrownianVectorOn ℱ a T B P) (l r s t : Set.Iic T)
     (hlr : l ≤ r) (hst : s ≤ t) (ξ η : Ω → ℝ)
     (hξ : MemLp ξ 2 P) (hη : MemLp η 2 P)
-    (hmξ : Measurable[ℱ l.1] ξ) (hmη : Measurable[ℱ s.1] η) (i j : ι) :
+    (hmξ : Measurable[ℱ l.val] ξ) (hmη : Measurable[ℱ s.val] η) (i j : ι) :
     (∫ ω, cell B l r ξ i ω * cell B s t η j ω ∂P) =
-      a i j * max 0 (((min r t).1 : ℝ) - ((max l s).1 : ℝ)) * ∫ ω, ξ ω * η ω ∂P := by
+      a i j * max 0 (((min r t).val : ℝ) - ((max l s).val : ℝ)) * ∫ ω, ξ ω * η ω ∂P := by
   obtain hls | hsl := le_total l s
   · simpa only [max_eq_right hls] using
       integral_cells_ordered hB l r s t hlr hst hls ξ η hξ hη hmξ hmη i j
@@ -190,7 +190,7 @@ private theorem integral_cells
     calc
       _ = ∫ ω, cell B s t η j ω * cell B l r ξ i ω ∂P := by
         congr 1; ext ω; exact mul_comm _ _
-      _ = a j i * max 0 (((min t r).1 : ℝ) - (l.1 : ℝ)) * ∫ ω, η ω * ξ ω ∂P :=
+      _ = a j i * max 0 (((min t r).val : ℝ) - (l.val : ℝ)) * ∫ ω, η ω * ξ ω ∂P :=
         integral_cells_ordered hB s t l r hst hlr hsl η ξ hη hξ hmη hmξ j i
       _ = _ := by simp only [hsym, min_comm t r, max_eq_left hsl, mul_comm (η _) (ξ _)]
 
@@ -206,7 +206,7 @@ private theorem time_measure_Ioc (u l r : ℝ≥0) :
     simp only [mem_inter_iff, mem_Ioc, mem_Icc, le_min_iff]
     constructor
     · rintro ⟨⟨hl, hr⟩, _, hu⟩; exact ⟨hl, hr, hu⟩
-    · rintro ⟨hl, hr, hu⟩; exact ⟨⟨hl, hr⟩, l.2.trans hl.le, hu⟩
+    · rintro ⟨hl, hr, hu⟩; exact ⟨⟨hl, hr⟩, l.val_nonneg.trans hl.le, hu⟩
   rw [measureReal_def, Measure.map_apply (by fun_prop) measurableSet_Ioc,
     hpre, Measure.restrict_apply measurableSet_Ioc, hinter, Real.volume_Ioc,
     ENNReal.toReal_ofReal']
@@ -244,26 +244,26 @@ private theorem integral_time_cell [IsProbabilityMeasure P]
       rw [integral_indicator_const 1 measurableSet_Ioc, smul_eq_mul, mul_one, time_measure_Ioc]
 
 
-private theorem time_min (x y : Set.Iic T) : (min x y).1 = min x.1 y.1 := by
+private theorem time_min (x y : Set.Iic T) : (min x y).val = min x.val y.val := by
   obtain h | h := le_total x y
-  · rw [min_eq_left h, min_eq_left (show x.1 ≤ y.1 from h)]
-  · rw [min_eq_right h, min_eq_right (show y.1 ≤ x.1 from h)]
+  · rw [min_eq_left h, min_eq_left (show x.val ≤ y.val from h)]
+  · rw [min_eq_right h, min_eq_right (show y.val ≤ x.val from h)]
 
-private theorem time_max (x y : Set.Iic T) : (max x y).1 = max x.1 y.1 := by
+private theorem time_max (x y : Set.Iic T) : (max x y).val = max x.val y.val := by
   obtain h | h := le_total x y
-  · rw [max_eq_right h, max_eq_right (show x.1 ≤ y.1 from h)]
-  · rw [max_eq_left h, max_eq_left (show y.1 ≤ x.1 from h)]
+  · rw [max_eq_right h, max_eq_right (show x.val ≤ y.val from h)]
+  · rw [max_eq_left h, max_eq_left (show y.val ≤ x.val from h)]
 
 private theorem integral_clipped_cells
     (hB : IsBrownianVectorOn ℱ a T B P) (l r s t u : Set.Iic T)
     (hlr : l ≤ r) (hst : s ≤ t) (ξ η : Ω → ℝ)
     (hξ : MemLp ξ 2 P) (hη : MemLp η 2 P)
-    (hmξ : Measurable[ℱ l.1] ξ) (hmη : Measurable[ℱ s.1] η) (i j : ι) :
+    (hmξ : Measurable[ℱ l.val] ξ) (hmη : Measurable[ℱ s.val] η) (i j : ι) :
     (∫ ω, cell B (min l u) (min r u) ξ i ω * cell B (min s u) (min t u) η j ω ∂P) =
-      a i j * ∫ z, (if l.1 < z.1 ∧ z.1 ≤ r.1 then ξ z.2 else 0) *
-        (if s.1 < z.1 ∧ z.1 ≤ t.1 then η z.2 else 0) ∂timeProbabilityMeasure u.1 P := by
+      a i j * ∫ z, (if l.val < z.1 ∧ z.1 ≤ r.val then ξ z.2 else 0) *
+        (if s.val < z.1 ∧ z.1 ≤ t.val then η z.2 else 0) ∂timeProbabilityMeasure u.val P := by
   have : IsProbabilityMeasure P := hB.probability
-  rw [(integral_time_cell u.1 l.1 r.1 s.1 t.1 ξ η (hξ.integrable_mul hη)).2]
+  rw [(integral_time_cell u.val l.val r.val s.val t.val ξ η (hξ.integrable_mul hη)).2]
   by_cases hl : l ≤ u
   · by_cases hs : s ≤ u
     · have hc := integral_cells hB l (min r u) s (min t u)
@@ -271,13 +271,13 @@ private theorem integral_clipped_cells
       simpa only [min_eq_left hl, min_eq_left hs, min_assoc, min_left_comm,
         min_comm, min_self, time_min, time_max, mul_assoc] using hc
     · have hus : u ≤ s := le_of_not_ge hs
-      have hle : min (min r.1 t.1) u.1 ≤ max l.1 s.1 :=
+      have hle : min (min r.val t.val) u.val ≤ max l.val s.val :=
         (min_le_right _ _).trans (hus.trans (le_max_right _ _))
       rw [max_eq_left (sub_nonpos.mpr (NNReal.coe_le_coe.mpr hle))]
       simp only [min_eq_right hus, min_eq_right (hus.trans hst), cell,
         sub_self, mul_zero, integral_zero, zero_mul]
   · have hul : u ≤ l := le_of_not_ge hl
-    have hle : min (min r.1 t.1) u.1 ≤ max l.1 s.1 :=
+    have hle : min (min r.val t.val) u.val ≤ max l.val s.val :=
       (min_le_right _ _).trans (hul.trans (le_max_left _ _))
     rw [max_eq_left (sub_nonpos.mpr (NNReal.coe_le_coe.mpr hle))]
     simp only [min_eq_right hul, min_eq_right (hul.trans hlr), cell,
@@ -285,7 +285,7 @@ private theorem integral_clipped_cells
 
 private theorem memLp_clipped_cell
     (hB : IsBrownianVectorOn ℱ a T B P) (l r u : Set.Iic T) (hlr : l ≤ r)
-    (ξ : Ω → ℝ) (hξ : MemLp ξ 2 P) (hmξ : Measurable[ℱ l.1] ξ) (i : ι) :
+    (ξ : Ω → ℝ) (hξ : MemLp ξ 2 P) (hmξ : Measurable[ℱ l.val] ξ) (i : ι) :
     MemLp (cell B (min l u) (min r u) ξ i) 2 P := by
   change MemLp (fun ω => ξ ω * (B (min r u) ω i - B (min l u) ω i)) 2 P
   have : IsProbabilityMeasure P := hB.probability
@@ -333,25 +333,25 @@ theorem PredictableElementary.integral_brownianSum_mul_provider
     (hB : IsBrownianVectorOn ℱ a T B P) (i j : ι) (u : Set.Iic T) :
     Integrable (fun ω => H.brownianSum B i u ω * K.brownianSum B j u ω) P ∧
       Integrable (fun z => H.process z.1 z.2 * K.process z.1 z.2)
-        (timeProbabilityMeasure u.1 P) ∧
+        (timeProbabilityMeasure u.val P) ∧
       (∫ ω, H.brownianSum B i u ω * K.brownianSum B j u ω ∂P) =
         a i j * ∫ z, H.process z.1 z.2 * K.process z.1 z.2
-          ∂timeProbabilityMeasure u.1 P := by
+          ∂timeProbabilityMeasure u.val P := by
   classical
   have : IsProbabilityMeasure P := hB.probability
   let F := fun k => cell B (min (H.left k) u) (min (H.right k) u) (H.coeff k) i
   let G := fun l => cell B (min (K.left l) u) (min (K.right l) u) (K.coeff l) j
   let U := fun k (z : ℝ≥0 × Ω) =>
-    if (H.left k).1 < z.1 ∧ z.1 ≤ (H.right k).1 then H.coeff k z.2 else 0
+    if (H.left k).val < z.1 ∧ z.1 ≤ (H.right k).val then H.coeff k z.2 else 0
   let V := fun l (z : ℝ≥0 × Ω) =>
-    if (K.left l).1 < z.1 ∧ z.1 ≤ (K.right l).1 then K.coeff l z.2 else 0
+    if (K.left l).val < z.1 ∧ z.1 ≤ (K.right l).val then K.coeff l z.2 else 0
   have hF k : MemLp (F k) 2 P := memLp_clipped_cell hB _ _ u (H.left_le_right k)
     _ (H.memLp_coeff k) (H.measurable_coeff k) i
   have hG l : MemLp (G l) 2 P := memLp_clipped_cell hB _ _ u (K.left_le_right l)
     _ (K.memLp_coeff l) (K.measurable_coeff l) j
-  have hU k : MemLp (U k) 2 (timeProbabilityMeasure u.1 P) :=
+  have hU k : MemLp (U k) 2 (timeProbabilityMeasure u.val P) :=
     memLp_time_cell _ _ _ _ (H.memLp_coeff k)
-  have hV l : MemLp (V l) 2 (timeProbabilityMeasure u.1 P) :=
+  have hV l : MemLp (V l) 2 (timeProbabilityMeasure u.val P) :=
     memLp_time_cell _ _ _ _ (K.memLp_coeff l)
   refine ⟨(H.memLp_brownianSum_provider hB i u).integrable_mul
     (K.memLp_brownianSum_provider hB j u), ?_, ?_⟩
@@ -359,7 +359,7 @@ theorem PredictableElementary.integral_brownianSum_mul_provider
       (memLp_finsetSum _ (fun l _ => hV l))
   · -- Expand both finite sums and apply the refined two-cell covariance calculation.
     change (∫ ω, (∑ k, F k ω) * (∑ l, G l ω) ∂P) =
-      a i j * ∫ z, (∑ k, U k z) * (∑ l, V l z) ∂timeProbabilityMeasure u.1 P
+      a i j * ∫ z, (∑ k, U k z) * (∑ l, V l z) ∂timeProbabilityMeasure u.val P
     rw [integral_sum_mul_sum hF hG, integral_sum_mul_sum hU hV, Finset.mul_sum]
     apply Finset.sum_congr rfl
     intro k _
@@ -414,15 +414,16 @@ theorem PredictableElementary.brownianSum_linear_provider
     rw [process_add, process_add, process_smul, process_smul, hz]
     ring
   -- The shorter-horizon measure is dominated by the full-horizon measure.
-  have hμ : timeProbabilityMeasure u.1 P ≤ timeProbabilityMeasure T P := by
+  have hμ : timeProbabilityMeasure u.val P ≤ timeProbabilityMeasure T P := by
     apply Measure.prod_mono _ le_rfl
     apply Measure.map_mono _ (by fun_prop)
     apply Measure.restrict_mono _ le_rfl
     intro x hx
-    exact ⟨hx.1, hx.2.trans (NNReal.coe_le_coe.mpr u.2)⟩
+    exact ⟨hx.1, hx.2.trans (NNReal.coe_le_coe.mpr u.property)⟩
   have hNu := (MeasureTheory.ae_mono hμ) hN
   obtain ⟨hint, _, hcov⟩ := N.integral_brownianSum_mul_provider N hB i i u
-  have htime : (∫ z, N.process z.1 z.2 * N.process z.1 z.2 ∂timeProbabilityMeasure u.1 P) = 0 := by
+  have htime : (∫ z, N.process z.1 z.2 * N.process z.1 z.2 ∂timeProbabilityMeasure u.val P) = 0 :=
+      by
     apply integral_eq_zero_of_ae
     filter_upwards [hNu] with z hz
     simp only [hz, zero_mul, Pi.zero_apply]

@@ -35,14 +35,14 @@ variable {K : Type v} [Field K]
 ordinal value. -/
 theorem exists_ordinalValue_translatedTruncation_lt (b : SeriesWithOrdinalValueAboveOne K) :
     ∃ η < (0 : ℝ), ∀ γ : ℝ, η < γ → γ < 0 →
-      ordinalValue (translatedTruncation (b.1 : K⟦ℝ⟧) γ) < ordinalValue b.1 := by
+      ordinalValue (translatedTruncation (b.val : K⟦ℝ⟧) γ) < ordinalValue b.val := by
   obtain ⟨η, hη, hcut⟩ := exists_ordinalValue_translatedTruncation_le b
   refine ⟨η, hη, fun γ hlow hhigh ↦ ?_⟩
   obtain ⟨α, hα, hle⟩ := hcut γ hlow hhigh
   have hρpos : 0 < b.residualValue.val := by
     rw [pos_iff_ne_zero]
     exact NatOrdinal.val_ne_zero.mpr b.residualValue_ne_zero
-  have hlt : b.residualValue.val * α < (ordinalValue b.1).val := by
+  have hlt : b.residualValue.val * α < (ordinalValue b.val).val := by
     rw [← b.residualValue_val_mul_principalValue_val]
     exact (Ordinal.isNormal_mul_right hρpos).strictMono hα
   exact NatOrdinal.val.lt_iff_lt.mp (hle.trans_lt hlt)
@@ -51,7 +51,7 @@ theorem exists_ordinalValue_translatedTruncation_lt (b : SeriesWithOrdinalValueA
 least that of the series. -/
 theorem principalValue_le_of_mem_residualPointSet
     (b d : SeriesWithOrdinalValueAboveOne K) {γ : ℝ} (hγ : γ ∈ residualPointSet b)
-    (hd : d.1 = translatedTruncation (b.1 : K⟦ℝ⟧) γ) :
+    (hd : d.val = translatedTruncation (b.val : K⟦ℝ⟧) γ) :
     b.principalValue ≤ d.principalValue := by
   refine b.principalValue_le_of_ordinalValue_eq_residualValue d ?_
   rw [hd]
