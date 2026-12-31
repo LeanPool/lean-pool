@@ -67,6 +67,38 @@ private theorem joint_normalized_bound {h δ cap L R B : ℝ} {defect : ℂ}
   exact (hdefect.trans (mul_le_mul_of_nonneg_left hBound (by positivity))).trans_eq
     (normalize_joint_scale h δ L R)
 
+/-- The translated regulator fourth-derivative bound, with the fixed-point
+weight transferred back to the observation site. -/
+private theorem regulator_fourth_bound {A V : MacroPoint → ℝ} {freq C : ℝ}
+    (profile : StandingWeightedProfile A V freq C) (x : MacroPoint)
+    (k τ T m : ℝ) (hC : 0 ≤ C) (hT : 0 ≤ T) (hT1 : |τ| ≤ T + 1) (hm₁ : m ≤ 1)
+    (d : C19Neighbor) (s : ℝ) (hs : s ∈ Icc (-m) m) :
+    |iteratedDeriv 4 (spatialLine (boostedPotential V k τ) x d) s| ≤
+      C * (1 + (T + 1) * macroTaxicab (boostVelocity k) + 3) ^ 3 /
+        (1 + macroTaxicab x) ^ 2 := by
+  let Q := 1 + (T + 1) * macroTaxicab (boostVelocity k) + 3
+  let R := 1 + macroTaxicab x
+  have hR : 1 ≤ R := le_add_of_nonneg_right (macroTaxicab_nonneg x)
+  have hR0 : 0 < R := by linarith
+  have hR2 : 0 < R ^ 2 := sq_pos_of_pos hR0
+  have hQ : 0 ≤ Q := by dsimp only [Q]; have := macroTaxicab_nonneg (boostVelocity k); positivity
+  let Sχ := C * Q ^ 3
+  change _ ≤ Sχ / R ^ 2
+  have hline : spatialLine (boostedPotential V k τ) x d =
+      spatialLine V (x - τ • boostVelocity k) d := by
+    funext r
+    unfold boostedPotential translatedProfile spatialLine
+    abel_nf
+  rw [hline]
+  have hq : |s| ≤ 1 := (abs_le.mpr hs).trans hm₁
+  refine (profile.fourthRegulator (x - τ • boostVelocity k) d s hq).trans ?_
+  have hc := transfer_fixed_point_weight x k τ T C hT1 hC 3
+  change C / (1 + macroTaxicab (x - τ • boostVelocity k)) ^ 3 ≤ Sχ / R ^ 3 at hc
+  refine hc.trans ?_
+  apply div_le_div_of_nonneg_left (by dsimp only [Sχ]; positivity) hR2
+  rw [pow_succ R 2]
+  simpa only [mul_one] using mul_le_mul_of_nonneg_left hR (sq_nonneg R)
+
 /-- Both native defining defects have order delta to the ninth in the
 whole lattice square norm on any fixed slow-time window. All derivative
 and nonlinear-force coefficients come from the same Choquard witness. -/
@@ -215,19 +247,8 @@ theorem moving_choquard_joint_l2_residual {A V : MacroPoint → ℝ} {freq C : �
     obtain ⟨hfψ, hfχ⟩ := native_force_tails_inverse_square e (v i) M R (p i) K P
       (by rw [abs_of_nonneg he]; exact pow_le_one₀ hm.le hm₁) hM hR hV hA hK hP
     have hSpaceχ (d : C19Neighbor) (s : ℝ) (hs : s ∈ Icc (-m) m) :
-        |iteratedDeriv 4 (spatialLine Pv x d) s| ≤ Sχ / R ^ 2 := by
-      have hline : spatialLine Pv x d = spatialLine V (x - τ • boostVelocity k) d := by
-        funext r
-        unfold Pv boostedPotential translatedProfile spatialLine
-        abel_nf
-      rw [hline]
-      refine (profile.fourthRegulator (x - τ • boostVelocity k) d s (hq s hs)).trans ?_
-      have hc := transfer_fixed_point_weight x k τ T C hT1 hC 3
-      change C / (1 + macroTaxicab (x - τ • boostVelocity k)) ^ 3 ≤ Sχ / R ^ 3 at hc
-      refine hc.trans ?_
-      apply div_le_div_of_nonneg_left (by dsimp only [Sχ]; positivity) hR2
-      rw [pow_succ R 2]
-      simpa only [mul_one] using mul_le_mul_of_nonneg_left hR (sq_nonneg R)
+        |iteratedDeriv 4 (spatialLine Pv x d) s| ≤ Sχ / R ^ 2 :=
+      regulator_fourth_bound profile x k τ T m hC hT hT1 hm₁ d s hs
     have hTimeψ (r : ℝ) (hr : r ∈ Icc (τ - h * m ^ 2) (τ + h * m ^ 2)) :
         ‖iteratedDeriv 2 (fun t => boostedMatter A freq k t x) r‖ ≤ Tψ / R ^ 2 := by
       obtain ⟨hb, _⟩ := boosted_time_second_weights profile k r x
