@@ -1,0 +1,143 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Coupled interface identification: one state, three channels over-determine it, violation kills the model"
+  description: >-
+    Exact rational formalization of one coupled
+    two-fluid interface state whose mass, bounce, and
+    phase channels are defined together and
+    over-determine it, with kill criteria, uniqueness
+    up to scaling degeneracy, and kernel obstruction.
+  authors: ["Joseph Bolle"]
+  responsible_maintainers: ["Joseph Bolle"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "CoupledInterfaceIdentification original Lean formalization"
+    authors: ["Joseph Bolle", "Kai"]
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Original formalization. Joseph Bolle directed the
+      research, designed and selected the model, and reviewed
+      the result; Kai, an AI, wrote most of the Lean proofs.
+      Greg D. Partin's C19 spinor and helicity sector is
+      credited distinctly, not a coauthor; no C19 result used.
+      Background: Joseph Bolle, Zenodo DOI
+      10.5281/zenodo.24525538, CC BY 4.0, distinct from
+      this Apache-2.0 source.
+
+classification:
+  msc2020: ["81Q05", "93B07"]
+
+status:
+  scope: >-
+    Main results are exactly the card main_declarations.
+    Densities, fluxes, compression, spreading, width, and
+    column are declared inputs; carrier, velocity, sharp
+    contrast, equilibrium width, and all three channel
+    readouts are defined from the one state. Sigma and
+    carrier are identified inside the model only, not
+    derived from nature, and no bounce or phase is
+    measured.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "LeanPool.CoupledInterfaceIdentification.equilibrium_characterization"
+      file: "LeanPool/CoupledInterfaceIdentification/Dynamics.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CoupledInterfaceIdentification.transient_closed_form"
+      file: "LeanPool/CoupledInterfaceIdentification/Dynamics.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CoupledInterfaceIdentification.carrier_velocity_decomposition"
+      file: "LeanPool/CoupledInterfaceIdentification/Dynamics.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CoupledInterfaceIdentification.sharp_bounds"
+      file: "LeanPool/CoupledInterfaceIdentification/Dynamics.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CoupledInterfaceIdentification.mass_identifies_width"
+      file: "LeanPool/CoupledInterfaceIdentification/Readouts.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CoupledInterfaceIdentification.bounce_two_wavenumber_identifies_width"
+      file: "LeanPool/CoupledInterfaceIdentification/Readouts.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CoupledInterfaceIdentification.phase_identifies_carrier"
+      file: "LeanPool/CoupledInterfaceIdentification/Readouts.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CoupledInterfaceIdentification.bounce_sign_and_attenuation"
+      file: "LeanPool/CoupledInterfaceIdentification/Readouts.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CoupledInterfaceIdentification.phase_eq_load_iff_carrier_relation"
+      file: "LeanPool/CoupledInterfaceIdentification/Readouts.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CoupledInterfaceIdentification.overdetermination_consistency"
+      file: "LeanPool/CoupledInterfaceIdentification/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CoupledInterfaceIdentification.kill_criteria"
+      file: "LeanPool/CoupledInterfaceIdentification/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CoupledInterfaceIdentification.uniqueness_from_channels"
+      file: "LeanPool/CoupledInterfaceIdentification/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CoupledInterfaceIdentification.scaling_degeneracy"
+      file: "LeanPool/CoupledInterfaceIdentification/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CoupledInterfaceIdentification.kernel_obstruction"
+      file: "LeanPool/CoupledInterfaceIdentification/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "LeanPool.CoupledInterfaceIdentification.coupled_identification_capstone"
+      file: "LeanPool/CoupledInterfaceIdentification/Falsification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Joseph Bolle directed the research, designed and
+        selected the model, and reviewed the result.
+    - method: "agent"
+      tool_setup: >-
+        Kai, an AI, wrote most of the Lean proofs and handled
+        the formalization and port.
+  notes: >-
+    AI provenance. Joseph Bolle is responsible for the
+    submission. Kai is credited in source authors and
+    provenance only, not in the leaderboard author field.
+
+fidelity:
+  divergences: >-
+    All statements are exact rational algebra over the
+    declared coupled state. Phase is carried by its exact
+    dimensionless coordinate w * width / carrier; no
+    arctangent value is asserted. Bounce attenuation is
+    the declared magnitude ansatz kernel, and its
+    obstruction against the Laplace kernel is proved
+    rather than hidden.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Candidate built and compiled locally with Lean core
+    only; not submitted before the LeanPool freeze lifts
+    Dec 31, 2026 19:00 UTC. Challenge statements restate
+    the main declarations with explicit forall telescopes;
+    Submission differs in proof terms. Pool CI, linters,
+    and significance review remain for submission time.

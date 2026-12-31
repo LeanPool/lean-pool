@@ -1,0 +1,141 @@
+slug: coupled-interface-identification
+
+title: "Coupled interface identification: one state, three channels over-determine it, violation kills the model"
+
+summary: >-
+  Exact rational formalization of one coupled
+  two-fluid interface state: sector densities,
+  opposing fluxes, compression, spreading, evolving
+  width, and column scale are declared inputs, and
+  carrier (total flux over total density), interface
+  velocity, and sharp reflection (density contrast)
+  are derived from that same state, never free
+  parameters. Width evolves by spreading against
+  compression, so equilibrium width is forced to
+  spreading over compression and deviation decays by
+  an exact factor. Mass readout, bounce magnitude at
+  two wavenumbers, and phase clock are defined
+  functions of the one state, reading the same
+  evolving width: mass recovers width, two-wavenumber
+  bounce recovers width with no sharp amplitude
+  needed, and phase recovers carrier. At equilibrium
+  the three channels over-determine the state and
+  must satisfy explicit consistency relations with no
+  refit; violating one means no valid equilibrium
+  coupled state produced the readouts, a falsifiable
+  kill criterion. Channel agreement forces equal
+  width, carrier, equilibrium ratio, and sharp
+  contrast, while scaled densities, fluxes,
+  compression, and spreading give identical readouts,
+  so only ratios are identified. The magnitude ansatz
+  kernel and Laplace kernel cannot both be exact at
+  positive load. Candidate model only: sigma and
+  carrier are identified inside the model, not
+  derived from nature, and no bounce or phase is
+  measured. This is the coupled-model identification
+  theorem invited when InterfaceResponseClock closed:
+  observations defined together from one system, not
+  separate stipulated formulas. Greg D. Partin's C19
+  spinor and helicity sector is credited distinctly,
+  not a coauthor; no C19 result is used.
+
+branch: mathematical physics
+
+entry_module: LeanPool.CoupledInterfaceIdentification
+
+license: Apache-2.0
+
+authors:
+  - Joseph Bolle
+source:
+  title: CoupledInterfaceIdentification original Lean formalization
+  authors:
+    - Joseph Bolle
+    - Kai
+  github_repo: malahydeal/lean-pool
+  url: https://github.com/malahydeal/lean-pool/tree/malahydeal/coupled-interface-identification/LeanPool/CoupledInterfaceIdentification
+
+status: verified
+
+provenance: ai
+
+provenance_evidence: >-
+  AI provenance: Joseph Bolle directed the research, designed
+  and selected the model, and reviewed the result; Kai, an AI,
+  wrote most of the Lean proofs and handled the formalization
+  and port. Joseph Bolle is responsible for the submission.
+  Kai is credited in source authors and provenance only, not
+  in the leaderboard author field, at Joseph Bolle's direction.
+
+main_declarations:
+  - LeanPool.CoupledInterfaceIdentification.equilibrium_characterization
+  - LeanPool.CoupledInterfaceIdentification.transient_closed_form
+  - LeanPool.CoupledInterfaceIdentification.carrier_velocity_decomposition
+  - LeanPool.CoupledInterfaceIdentification.sharp_bounds
+  - LeanPool.CoupledInterfaceIdentification.mass_identifies_width
+  - LeanPool.CoupledInterfaceIdentification.bounce_two_wavenumber_identifies_width
+  - LeanPool.CoupledInterfaceIdentification.phase_identifies_carrier
+  - LeanPool.CoupledInterfaceIdentification.bounce_sign_and_attenuation
+  - LeanPool.CoupledInterfaceIdentification.phase_eq_load_iff_carrier_relation
+  - LeanPool.CoupledInterfaceIdentification.overdetermination_consistency
+  - LeanPool.CoupledInterfaceIdentification.kill_criteria
+  - LeanPool.CoupledInterfaceIdentification.uniqueness_from_channels
+  - LeanPool.CoupledInterfaceIdentification.scaling_degeneracy
+  - LeanPool.CoupledInterfaceIdentification.kernel_obstruction
+  - LeanPool.CoupledInterfaceIdentification.coupled_identification_capstone
+
+main_results:
+  - declaration: LeanPool.CoupledInterfaceIdentification.equilibrium_characterization
+    informal: >-
+      Equilibrium exactly at spreading over compression; deviation multiplies by 1-comp per step.
+  - declaration: LeanPool.CoupledInterfaceIdentification.transient_closed_form
+    informal: >-
+      Iterated width deviation and phase drift from equilibrium prediction are exact at every step.
+  - declaration: LeanPool.CoupledInterfaceIdentification.carrier_velocity_decomposition
+    informal: >-
+      Carrier and velocity decompose opposing fluxes; interface speed strictly below carrier.
+  - declaration: LeanPool.CoupledInterfaceIdentification.sharp_bounds
+    informal: >-
+      Sharp density contrast strictly inside (-1,1), sign exactly density ordering.
+  - declaration: LeanPool.CoupledInterfaceIdentification.mass_identifies_width
+    informal: >-
+      Mass channel times column is the evolving width; equal mass at equal column forces equal width.
+  - declaration: LeanPool.CoupledInterfaceIdentification.bounce_two_wavenumber_identifies_width
+    informal: >-
+      Two-wavenumber bounce difference recovers the dynamics width with no sharp amplitude needed.
+  - declaration: LeanPool.CoupledInterfaceIdentification.phase_identifies_carrier
+    informal: >-
+      Phase times carrier is frequency times width; carrier recovered exactly from phase and width.
+  - declaration: LeanPool.CoupledInterfaceIdentification.bounce_sign_and_attenuation
+    informal: >-
+      Bounce keeps sharp sign, strictly attenuated at positive wavenumber, matched densities give the null.
+  - declaration: LeanPool.CoupledInterfaceIdentification.phase_eq_load_iff_carrier_relation
+    informal: >-
+      Phase coordinate equals magnitude load exactly when frequency equals wavenumber times carrier.
+  - declaration: LeanPool.CoupledInterfaceIdentification.overdetermination_consistency
+    informal: >-
+      At equilibrium mass, bounce, and phase obey explicit relations with no free parameter left.
+  - declaration: LeanPool.CoupledInterfaceIdentification.kill_criteria
+    informal: >-
+      Violating a consistency relation means no valid equilibrium coupled state produced the readouts.
+  - declaration: LeanPool.CoupledInterfaceIdentification.uniqueness_from_channels
+    informal: >-
+      Channel agreement forces equal width, carrier, equilibrium ratio, and sharp contrast.
+  - declaration: LeanPool.CoupledInterfaceIdentification.scaling_degeneracy
+    informal: >-
+      Scaled densities, fluxes, compression, and spreading give identical readouts: ratios only are identified.
+  - declaration: LeanPool.CoupledInterfaceIdentification.kernel_obstruction
+    informal: >-
+      Ansatz and Laplace kernel denominators cannot agree at positive load inside the coupled dynamics.
+  - declaration: LeanPool.CoupledInterfaceIdentification.coupled_identification_capstone
+    informal: >-
+      Capstone: forced equilibrium, over-determination, kernel obstruction, sub-carrier interface speed.
+
+tags:
+  - mathematical-physics
+  - identifiability
+  - coupled-model
+
+msc:
+  - 81Q05
+  - 93B07
