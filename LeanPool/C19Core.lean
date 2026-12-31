@@ -70,6 +70,7 @@ public import LeanPool.C19Core.C19Fourier
 public import LeanPool.C19Core.Extensions.CoarseGraining
 public import LeanPool.C19Core.V37Substrate
 public import LeanPool.C19Core.Reversal
+public import LeanPool.C19Core.RestoringEnergySelection
 
 /-!
 # Reciprocal lattice action and native coarse-graining
@@ -82,12 +83,17 @@ Main declarations: `LeanDirac.substrate_action`, `LeanDirac.substrate_action_var
   `C19Core.CoarseGraining.full_spatial_consistency`,
   `C19Core.CoarseGraining.full_vector_convergence`,
   `C19Core.CoarseGraining.polarized_native_step_derivative`,
-  `C19Core.CoarseGraining.twoChi_vector_force`
+  `C19Core.CoarseGraining.twoChi_vector_force`, `C19Core.SixthOrderNative.native_spring_sobolev`,
+  `C19Core.SixthOrderNative.native_radial6_spring_bound`,
+  `C19Core.SixthOrderNative.full_tent_obstruction`
 Tags: lattice-field-theory, reciprocal-action, cubic-lattice, coarse-graining, discrete-dynamics
 MSC: 39A12, 49J40, 65M06
 -/
 
-
+/-
+Additional restoring-energy module source:
+  url:https://github.com/gpartin/C19Core/tree/c76565ae71bdac0f54e02fed66b2f9adaeb013f0
+-/
 /-
 Upstream license for the imported material
 

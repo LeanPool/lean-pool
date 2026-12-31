@@ -21,6 +21,11 @@ sources:
   id: https://github.com/gpartin/C19Core/tree/08d4e14fc0b26857a08f631224cb58794a5abeae
   relationship: other
   note: Primary upstream project. The reviewed Lean Pool port has its own history.
+- title: C19Core restoring energy selection (additive module)
+  id: https://github.com/gpartin/C19Core/tree/c76565ae71bdac0f54e02fed66b2f9adaeb013f0
+  relationship: other
+  note: Exact added RestoringEnergySelection module; original accepted action and coarse-graining
+    provenance above is unchanged.
 related_formalizations:
 - name: gpartin/LeanMetricDerivation
   id: https://github.com/gpartin/LeanMetricDerivation
@@ -72,6 +77,20 @@ status:
     informal: >-
       The two-chi carrier force reduces to native spectral rates for a unit-modulus carrier whose
       profile and pointwise square are both eigenfunctions of the native stencil.
+  - declaration: C19Core.SixthOrderNative.native_spring_sobolev
+    informal: >-
+      Actual C19 weighted spring controls the sixth moment on finite cyclic cubes with one zero
+      plane in each coordinate.
+  - declaration: C19Core.SixthOrderNative.native_radial6_spring_bound
+    informal: >-
+      For aligned scalar near-vacuum deficits with 0 ≤ u ≤ 1 on finite zero-plane cubes, the
+      actual sixth-power well total is bounded by (8192/361) times the cube spring energy cubed.
+  - declaration: C19Core.SixthOrderNative.full_tent_obstruction
+    informal: >-
+      Explicit finite native tent profiles show vanishing spring energy while quadratic
+      transverse and quartic aligned radial totals grow at least as m^4. These are
+      counterprofiles to a finite-energy continuity criterion, not physical equilibrium
+      solutions.
 automation:
   methods:
   - method: other
