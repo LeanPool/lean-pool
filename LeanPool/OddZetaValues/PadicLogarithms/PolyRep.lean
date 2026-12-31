@@ -177,8 +177,15 @@ lemma raw_diag (c : R) :
     raw d c 0 = Matrix.diagonal (fun u => c ^ u.val.degree) := by
   classical
   ext u v
-  by_cases h : u = v <;>
-    simp [raw, coeff_monomial, val_injective.eq_iff, h]
+  by_cases h : u = v
+  · subst v
+    simp [raw]
+  · rw [raw, Matrix.of_apply, Matrix.diagonal_apply, translate_zero]
+    simp only [AlgHom.coe_id, id_eq, coeff_monomial, ite_mul, one_mul, zero_mul]
+    rw [ite_eq_right h]
+    apply ite_eq_right
+    intro huv
+    exact False.elim (h (Box.ext huv.symm))
 
 @[simp] lemma raw_one : raw d (1 : R) 0 = 1 := by
   ext

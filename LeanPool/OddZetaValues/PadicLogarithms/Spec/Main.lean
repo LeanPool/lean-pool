@@ -33,7 +33,7 @@ def Independence : Prop :=
 def Relations : Prop :=
   ∀ (p : ℕ) [Fact p.Prime] (ι : Type) [Fintype ι] (a : ι → ℂ_[p]),
     (∀ i, a i ≠ 0) → (∀ i, IsAlgebraic ℚ (a i)) →
-    RingHom.ker (aeval (R := cpAlg p) (log ∘ a)) =
+    RingHom.ker (aeval (R := cpAlg p) (log ∘ a)).toRingHom =
       Ideal.span {A | ∃ n : ι → ℤ, A = ∑ i : ι, (n i : MvPolynomial ι (cpAlg p)) * X i ∧
         ∃ m : ℕ, 0 < m ∧ ∃ z : ℤ, (∏ i, a i ^ n i)^m = (p : ℂ_[p]) ^ z}
 

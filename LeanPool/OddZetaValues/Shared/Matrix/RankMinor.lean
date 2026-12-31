@@ -12,7 +12,7 @@ public import LeanPool.ABCConjecture.NumberTheory.Transcendence.Shared.Rank
 
 namespace Matrix
 
-variable {m n K : Type*} [Fintype m] [Fintype n] [Field K]
+variable {m n K : Type*} [Fintype m] [Finite n] [Field K]
 variable {R L : Type*} [CommRing R] [Field L]
 
 omit [Fintype m] in
@@ -20,6 +20,7 @@ omit [Fintype m] in
 public lemma rank_map_le_of_ker_le [Finite m] (M : Matrix m n R) (f : R →+* K) (g : R →+* L)
     (h : RingHom.ker f ≤ RingHom.ker g) : (M.map g).rank ≤ (M.map f).rank := by
   let := Fintype.ofFinite m
+  let := Fintype.ofFinite n
   obtain ⟨r, c, hne⟩ := ((M.map g).le_rank_iff_minor _).mp le_rfl
   refine ((M.map f).le_rank_iff_minor _).mpr ⟨r, c, fun he => hne ?_⟩
   exact (g.map_det (M.submatrix r c)).symm.trans (RingHom.mem_ker.mp
@@ -29,6 +30,7 @@ omit [Fintype m] in
 public lemma rank_map_le_of_injective [Finite m] (M : Matrix m n R) (f : R →+* K) (g : R →+* L)
     (h : Function.Injective f) : (M.map g).rank ≤ (M.map f).rank := by
   let := Fintype.ofFinite m
+  let := Fintype.ofFinite n
   exact M.rank_map_le_of_ker_le f g (by
     rw [(RingHom.injective_iff_ker_eq_bot _).mp h]
     exact bot_le)

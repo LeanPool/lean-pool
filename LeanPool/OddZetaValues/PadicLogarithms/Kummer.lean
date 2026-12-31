@@ -61,8 +61,8 @@ theorem cyclotomic {n c : ℕ} (hn : 0 < n) (hc : c.Coprime n) :
     rw [isConjRoot_def, ← Polynomial.cyclotomic_eq_minpoly_rat hζ hn,
       Polynomial.cyclotomic_eq_minpoly_rat (hζ.pow_of_coprime c hc) hn]
   obtain ⟨σ, hσ⟩ := h.exists_algEquiv
-  refine ⟨{ (σ ^ (Module.finrank ℚ F).factorial).toRingEquiv with
-    commutes' := pow_factorial_fixed F L σ }, fun z hz => ?_⟩
+  refine ⟨AlgEquiv.ofCommutes (σ ^ (Module.finrank ℚ F).factorial).toRingEquiv
+    (pow_factorial_fixed F L σ), fun z hz => ?_⟩
   change (σ ^ (Module.finrank ℚ F).factorial) z = _
   obtain ⟨i, -, rfl⟩ := hζ.eq_pow_of_pow_eq_one hz
   suffices ∀ d : ℕ, (σ ^ d) ζ = ζ ^ (c ^ d) from by
@@ -190,7 +190,7 @@ private lemma root_character [CharZero L] [IsAlgClosed L] {n : ℕ} [NeZero n]
     _ = _ := by
       rw [map_prod]
       refine Finset.prod_congr rfl fun i _ => ?_
-      obtain ⟨k, -, hk⟩ := hζ.eq_pow_of_pow_eq_one ((mem_rootsOfUnity' _ _).mp (y i).2)
+      obtain ⟨k, -, hk⟩ := hζ.eq_pow_of_pow_eq_one ((mem_rootsOfUnity' _ _).mp (y i).property)
       have h : z ^ k = y i :=
         rootsOfUnity.coe_injective ((rootsOfUnity.coe_pow z k).trans hk)
       rw [← h, Pi.mulSingle_pow, map_pow, ← he', rootsOfUnity.coe_pow, pow_right_comm]
