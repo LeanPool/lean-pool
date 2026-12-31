@@ -21,7 +21,13 @@ name: Lake cache
 # Set repository variables LAKE_CACHE_URL (the HTTPS container URL),
 # LAKE_CACHE_AZURE_CLIENT_ID and LAKE_CACHE_AZURE_TENANT_ID (the managed identity
 # that trusts tokens from that environment). Set LAKE_CACHE_ENABLED=true after
-# configuring the environment, identity and anonymous blob reads.
+# configuring the environment, identity and anonymous blob reads. Until then,
+# and while it is `false`, every job is skipped and the run shows as skipped,
+# not as a success.
+#
+# From scratch, some shards need more than the six hours a job may last. A shard
+# that is stopped at its time budget, or whose build fails, hands its compiled
+# files to a second job, which compiles the rest.
 
 on:
   pull_request:
@@ -55,7 +61,9 @@ env:
 
 jobs:
   plan:
-    if: github.repository == 'LeanPool/lean-pool' && github.ref == 'refs/heads/main'
+    if: >-
+      github.repository == 'LeanPool/lean-pool' && github.ref == 'refs/heads/main' &&
+      vars.LAKE_CACHE_ENABLED != '' && vars.LAKE_CACHE_ENABLED != 'false'
     runs-on: ubuntu-latest
     outputs:
       publish: ${{ steps.plan.outputs.publish }}
@@ -78,11 +86,10 @@ jobs:
           CLEAN: ${{ inputs.clean }}
         run: |
           set -euo pipefail
-          case "$ENABLED" in
-            ''|false) echo 'publish=false' >> "$GITHUB_OUTPUT"; exit 0 ;;
-            true) ;;
-            *) echo '::error::LAKE_CACHE_ENABLED must be true or false.'; exit 1 ;;
-          esac
+          if [ "$ENABLED" != true ]; then
+            echo '::error::LAKE_CACHE_ENABLED must be true or false.'
+            exit 1
+          fi
           container_url='^https://[a-zA-Z0-9.-]+/[a-z0-9][a-z0-9-]+[a-z0-9]/?$'
           identifier='^[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}$'
           if [[ ! "$PUBLIC_URL" =~ $container_url ]] || [[ ! "$AZURE_CLIENT_ID" =~ $identifier ]] \
@@ -144,12 +151,20 @@ jobs:
     if: needs.plan.outputs.publish == 'true'
     runs-on: ubuntu-latest
     name: Build shard ${{ matrix.shard }}
-    timeout-minutes: 345
+    timeout-minutes: 350
     strategy:
-      # Nothing is published unless every shard succeeds.
-      fail-fast: true
+      # `resume` gives an unfinished shard another job. Nothing is published
+      # unless every shard is complete in the end.
+      fail-fast: false
       matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
-    steps:
+    env:
+      # Counted from the job's start. The rest is for uploading the files.
+      BUILD_MINUTES: 300
+      LAST_ROUND: 'false'
+    steps: &shard-steps
+      - name: Note when this job started
+        run: echo "SHARD_STARTED=$(date +%s)" >> "$GITHUB_ENV"
+
       # The workflow's own commit, which is the planned revision: the plan job
       # read it from the same default checkout.
       - name: Checkout
@@ -203,7 +218,17 @@ jobs:
             echo "::notice::No earlier publication found; the shard is built from scratch."
           fi
 
+      # A pattern may match nothing: a job that died left no files behind.
+      - name: Download the files that the first job compiled
+        if: env.LAST_ROUND == 'true'
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: lake-cache-progress-${{ matrix.shard }}
+          merge-multiple: true
+          path: ${{ runner.temp }}/progress
+
       - name: Build this shard's projects
+        id: build
         env:
           PROJECTS: ${{ matrix.projects }}
           SHARD: ${{ matrix.shard }}
@@ -219,19 +244,55 @@ jobs:
               | tr '\n' ' ')
             modules="$modules $project_modules"
           done
-          # Built alone first, as in Lean Action CI: thousands of module targets
-          # would otherwise race to link the linter plugin they all load.
-          ~/.elan/bin/lake build LeanPoolLinters:shared
-          # Naming the plugin again puts it in this shard's output map.
+          if [ -f "$RUNNER_TEMP/progress/build.tar.zst" ]; then
+            tar --zstd -xf "$RUNNER_TEMP/progress/build.tar.zst"
+            rm "$RUNNER_TEMP/progress/build.tar.zst"
+          fi
+          deadline=$((SHARD_STARTED + BUILD_MINUTES * 60))
+          build() {
+            PYTHONPATH=python python3 -m lean_pool.build_time_limits watch \
+              --deadline "$deadline" -- ~/.elan/bin/lake build "$@"
+          }
+          # The plugin is built alone first, as in Lean Action CI: thousands of
+          # module targets would otherwise race to link the plugin they all load.
+          # Naming it again puts it in this shard's output map.
+          status=0
           # shellcheck disable=SC2086 # modules is a space-separated list on purpose
-          ~/.elan/bin/lake build LeanPoolLinters:shared $modules -o "$RUNNER_TEMP/outputs.jsonl"
+          { build LeanPoolLinters:shared \
+            && build LeanPoolLinters:shared $modules -o "$RUNNER_TEMP/outputs.jsonl"; } || status=$?
+          if [ "$status" -ne 0 ]; then
+            if [ "$LAST_ROUND" = true ]; then
+              echo "::error::Shard $SHARD is still incomplete after its second job (status $status)."
+              exit 1
+            fi
+            echo "::warning::Shard $SHARD is incomplete (status $status); a second job compiles the rest."
+            # Lake writes a module's trace last and compiles a module without
+            # one again, so a file cut short here is never taken as complete.
+            # The setup files (1.6 MB a module) are inputs that it rewrites.
+            mkdir -p .lake/build
+            tar --exclude='*.setup.json' --use-compress-program='zstd -T0 -3' \
+              -cf "$RUNNER_TEMP/build.tar.zst" .lake/build
+            exit 0
+          fi
+          echo 'complete=true' >> "$GITHUB_OUTPUT"
           ~/.elan/bin/lake cache stage "$RUNNER_TEMP/outputs.jsonl" "$RUNNER_TEMP/stage/$SHARD"
           # shellcheck disable=SC2086 # the receipt uses the same module list as the build
           python3 scripts/ci/merge-lake-cache-stages.py record "$RUNNER_TEMP/stage/$SHARD" \
             --trace-root .lake/build/lib/lean $modules
           du -sh "$RUNNER_TEMP/stage/$SHARD"
 
+      - name: Upload the compiled files of an incomplete shard
+        if: steps.build.outputs.complete != 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: lake-cache-progress-${{ matrix.shard }}
+          path: ${{ runner.temp }}/build.tar.zst
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
+
       - name: Upload the staged outputs
+        if: steps.build.outputs.complete == 'true'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: lake-cache-stage-${{ matrix.shard }}
@@ -241,8 +302,53 @@ jobs:
           # Module archives are already compressed.
           compression-level: 0
 
-  publish:
+  unfinished:
     needs: [plan, build]
+    if: ${{ !cancelled() && contains(fromJSON('["success", "failure"]'), needs.build.result) }}
+    runs-on: ubuntu-latest
+    name: Find unfinished shards
+    permissions:
+      actions: read
+    outputs:
+      count: ${{ steps.find.outputs.count }}
+      matrix: ${{ steps.find.outputs.matrix }}
+    steps:
+      - name: List the shards without staged outputs
+        id: find
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MATRIX: ${{ needs.plan.outputs.matrix }}
+        run: |
+          set -euo pipefail
+          names=$(gh api --paginate --jq '.artifacts[].name' \
+            "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100" | jq -Rnc '[inputs]')
+          matrix=$(jq -c --argjson names "$names" \
+            '.include |= map(select("lake-cache-stage-" + .shard | IN($names[]) | not))' <<< "$MATRIX")
+          echo "Unfinished shards: $(jq -r '[.include[].shard] | join(" ")' <<< "$matrix")"
+          {
+            echo "count=$(jq '.include | length' <<< "$matrix")"
+            echo "matrix=$matrix"
+          } >> "$GITHUB_OUTPUT"
+
+  resume:
+    needs: unfinished
+    if: ${{ !cancelled() && needs.unfinished.result == 'success' && needs.unfinished.outputs.count != '0' }}
+    runs-on: ubuntu-latest
+    name: Finish shard ${{ matrix.shard }}
+    timeout-minutes: 350
+    strategy:
+      fail-fast: true
+      matrix: ${{ fromJSON(needs.unfinished.outputs.matrix) }}
+    env:
+      BUILD_MINUTES: 300
+      LAST_ROUND: 'true'
+    steps: *shard-steps
+
+  publish:
+    needs: [plan, unfinished, resume]
+    if: >-
+      ${{ !cancelled() && needs.unfinished.result == 'success' &&
+      (needs.unfinished.outputs.count == '0' || needs.resume.result == 'success') }}
     runs-on: ubuntu-latest
     timeout-minutes: 120
     environment: lake-cache
