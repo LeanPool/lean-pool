@@ -1,0 +1,193 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Four-planar graphs and the crossing lemma
+  description: Let G be a finite simple graph on n vertices with m edges. In a drawing by injective continuous
+    arcs in the plane, count each distinct interior meeting of two edges, including tangencies. If n ≥
+    4 and some admissible drawing has at most four such meetings on each edge, then m ≤ 6n − 12. For n
+    ≥ 3 the minimum crossing count c satisfies 24m ≤ 6c + 103(n − 2). The proofs use one planarization
+    by finite permutations and two discharging arguments. Together the bounds give 30m ≤ 6c + 139(n −
+    2) for n ≥ 4 and the crossing lemma c ≥ (2000/57963)m³/n² ≥ m³/(29n²) for n > 0 and m ≥ 6.95n.
+  authors:
+  - Caius Folkerts
+  responsible_maintainers:
+  - Caius Folkerts
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05C10
+  - 05C35
+sources:
+- title: Four-planar graphs and the crossing lemma
+  id: https://github.com/caiusdfolkerts/crossing-inequalities/tree/d3d8f366d307f2d8d4752aac8058448d5d7fae1c
+  type: repository
+  relationship: adapts
+- title: On topological graphs with at most four crossings per edge
+  authors:
+  - Eyal Ackerman
+  type: paper
+  id: https://doi.org/10.1016/j.comgeo.2019.101574
+  location: arXiv:1509.01932v2, Theorems 4–6, the remark on p. 38, and the calculation on p. 39
+  relationship: adapts
+  note: >-
+    Theorem 4 treats simple topological drawings. The extension announced and qualified in the
+    remark at the end of Section 2 excludes balanced lenses. The Lean variant for simple graphs
+    starts at n = 4, allows balanced lenses between independent edges, and counts tangencies and
+    repeated meetings. It gives the linear estimate and the dense case of the crossing lemma,
+    including its unrounded coefficient.
+- title: Improving the Crossing Lemma by Finding More Crossings in Sparse Graphs
+  authors:
+  - János Pach
+  - Radoš Radoičić
+  - Gábor Tardos
+  - Géza Tóth
+  type: paper
+  id: https://doi.org/10.1007/s00454-006-1264-9
+  location: Corollary 4.1, p. 543
+  relationship: independently-proves
+  note: We prove the slope-four inequality for PaperLib's crossing number. After deletions, a direct discharging
+    argument on a three-plane map supplies the coefficient 103/6.
+- title: A Simplified Proof for the Edge-Density of 4-Planar Graphs
+  authors:
+  - Aaron Büngener
+  type: paper
+  id: https://arxiv.org/abs/2509.20999v3
+  location: Theorem 1 and Section 3, especially Propositions 7, 11 and 12
+  relationship: adapts
+  license: CC-BY-4.0
+  note: We adapt the triangle and pentagon transfers. A separate Euler count on isolated triples replaces
+    the geometric construction for triples. The graph here can be disconnected and has no loops or parallel
+    edges.
+- title: Indecomposable generalized permutahedra
+  authors:
+  - Caius Folkerts
+  type: paper
+  id: https://doi.org/10.5281/zenodo.25635315
+  location: Proof of Theorem 8.5, p. 44
+  relationship: other
+  note: The count of disjoint transition endpoints in a word is adapted to bound the number of transpositions
+    needed to smooth crossings. The paper's results concern Minkowski summands.
+- title: Graphs on Surfaces and Their Applications
+  authors:
+  - Sergei K. Lando
+  - Alexander K. Zvonkin
+  type: book
+  id: https://doi.org/10.1007/978-3-540-38361-1
+  relationship: background
+  note: Combinatorial maps represented by permutations of darts.
+- title: Crossing Number of Simple 3-Plane Drawings
+  authors:
+  - Miriam Goetze
+  - Michael Hoffmann
+  - Ignaz Rutter
+  - Torsten Ueckerdt
+  type: paper
+  id: https://doi.org/10.4230/LIPIcs.GD.2025.15
+  location: Section 2
+  relationship: background
+  note: Related methods for counting cells and trails in three-plane drawings.
+related_formalizations:
+- title: The Formal Papers Authors, PaperLib
+  id: https://github.com/google-deepmind/formal-papers/tree/a83cc06f548cf3e81555fba2de928e8d66fbe8e5
+  relationship: builds-on
+  note: The two main statements are megatheorems at this revision. We prove them here. The definitions
+    and four deductions are from PaperLib. The project includes selected proofs of the planar rotation
+    theorem, existence of minimum drawings, deletion and sampling. THIRD_PARTY.md identifies the sources.
+- title: Caius Folkerts, graphical zonotopes
+  id: https://github.com/caiusdfolkerts/research/tree/90fa9aba5b43b0b7aaddb5b0d375681f7cd474d7/graphical_zonotopes
+  relationship: adapts
+  note: The orientation, subarc, transition and clique arguments adapt Lean proofs from verified parts
+    041, 019, 021 and 023. Parts 025 and 028 inform the construction of a plane graph from indexed arcs.
+    The supplementary subdivision theorem shares the proofs for cuts and oriented pieces.
+- title: Álvaro Begué, Schoenflies
+  id: https://github.com/alonamaloh/schoenflies-lean/blob/e983f268a552838c8a40d7a6bd35f033097f83ab/Schoenflies/Realization.lean
+  relationship: adapts
+  note: The parameter enumeration and gap proofs in PlanarizationDrawing adapt the loop construction to
+    an arc. These proofs also occur in verified part 036 of the graphical zonotopes project.
+- title: Tau Ceti
+  id: https://github.com/TauCetiProject/TauCeti/tree/aa3cfad1274c06cff25f2b58848498b3c3f68d0f
+  relationship: builds-on
+  note: Lean Pool uses the permutation and orbit-counting library at this Lean 4.36.0 revision.
+- title: Tau Ceti at the upstream crossing-inequalities pin
+  id: https://github.com/TauCetiProject/TauCeti/tree/8da081f38942c3b2b4930ac863f772106d6ef9d8
+  relationship: other
+  note: Folkerts's standalone release used this Lean 4.37.0 revision.
+- title: Juan Pablo Traverso Gianini, The crossing lemma for good drawings
+  id: https://palomar-registry.org/entry?id=PALOMAR-2026-11-30-000006&version=1
+  relationship: independent
+  note: A related 1/64 bound for a combinatorial drawing with at most one crossing per pair and a planar
+    rotation supplied for its subdivision. Our construction starts with paths and obtains the rotation.
+- title: Ali Uyar, The Classical Crossing Lemma Below 1/27
+  id: https://doi.org/10.5281/zenodo.24852157
+  relationship: independent
+  note: The related Lean bounds take structural inputs for a drawing class. We address different coefficients,
+    deriving the geometric prerequisites for the specified model.
+automation:
+  methods:
+  - method: agent
+    models:
+    - GPT-6
+    framework: OpenAI Codex
+    tool_setup: Under Caius Folkerts's direction, a coordinating agent and parallel agents researched
+      the sources, devised proof variants, adapted Lean proofs, implemented the arguments and prepared
+      the registry package. Lean and Lake were used throughout for verification.
+review:
+  status: agent-reviewed
+  reviewers:
+  - OpenAI Codex (GPT-6)
+  notes: Separate agent reviews examined the underlying proofs for graph theory, topology, Lean design,
+    contribution requirements and reuse. The standalone adaptation was also checked for statement alignment,
+    dependencies and attribution. This is not human peer review or a Palomar editorial assessment.
+fidelity:
+  divergences: The graph is finite and simple. Independent edges may touch and meet repeatedly,
+    including in balanced lenses. The two orientations of an edge have the same image. All paths are injective, interiors avoid vertices, adjacent
+    interiors are disjoint, pairwise interior intersections are finite and no three distinct edges share
+    an interior point. The four-planar and stronger linear bounds start at n = 4. The slope-four bound
+    starts at n = 3. The unrestricted linear form uses n in place of n − 2. Both cubic bounds require
+    n > 0 and m ≥ 6.95n.
+limitations:
+- These statements use the explicit point-counting definition of the crossing number in Challenge. No
+  equivalence with other drawing conventions is claimed.
+- Only the dense case of Ackerman's crossing lemma is included. The coefficient 2000/57963 is the unrounded
+  value from the sampling calculation. No priority or optimality claim is made.
+- The six statement-only holes in Challenge are Comparator inputs. The separate Solution and its supporting
+  modules have no proof gaps and use only propext, Classical.choice and Quot.sound.
+alignment:
+  namespace: PaperLib.SimpleGraph
+  statements:
+  - source: Variant of Ackerman, Theorem 4 and the balanced-lens remark at the end of Section 2
+    lean: IsKPlanar.ackerman_fourPlanar_ncard_edgeSet_le
+    module: Solution
+    status: proved
+  - source: Pach, Radoičić, Tardos and Tóth, Corollary 4.1
+    lean: pach_radoicic_tardos_toth_linear_crossing_le
+    module: Solution
+    status: proved
+  - source: Ackerman, Theorem 5
+    lean: ackerman_linear_topologicalCrossingNumber_le_of_four_le
+    module: Solution
+    status: proved
+  - source: Ackerman, Section 3, linear estimate for sampling
+    lean: ackerman_linear_topologicalCrossingNumber_ge
+    module: Solution
+    status: proved
+  - source: Ackerman, Section 3, unrounded coefficient in the proof of Theorem 6
+    lean: ackerman_sharp_div_le_topologicalCrossingNumber
+    module: Solution
+    status: proved
+  - source: Ackerman, Theorem 6, dense case
+    lean: ackerman_div_le_topologicalCrossingNumber
+    module: Solution
+    status: proved
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: PaperLib.SimpleGraph.IsKPlanar.ackerman_fourPlanar_ncard_edgeSet_le
+  - declaration: PaperLib.SimpleGraph.pach_radoicic_tardos_toth_linear_crossing_le
+  - declaration: PaperLib.SimpleGraph.ackerman_linear_topologicalCrossingNumber_le_of_four_le
+  - declaration: PaperLib.SimpleGraph.ackerman_linear_topologicalCrossingNumber_ge
+  - declaration: PaperLib.SimpleGraph.ackerman_sharp_div_le_topologicalCrossingNumber
+  - declaration: PaperLib.SimpleGraph.ackerman_div_le_topologicalCrossingNumber

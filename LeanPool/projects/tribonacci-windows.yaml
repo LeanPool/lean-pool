@@ -1,13 +1,15 @@
 slug: tribonacci-windows
-title: Window certificates for 41 shifts of the Tribonacci word
+title: Window certificates for 45 shifts of the Tribonacci word
 summary: For the fixed point starting in a of a ↦ ab, b ↦ ac, c ↦ a, we certify the minimum number
-  of live states for shifts 0–34, 43–45 and 80–82. A partial binary automaton
+  of live states for shifts 0–34, 43–45, 80–82, 149, 274, 504 and 927. A partial binary automaton
   reads the most significant digit first. It outputs one of a, b and c at the position given by
   the numeral plus the shift. Leading zeros are allowed and the empty word represents zero. Words
-  containing 111 have undefined output. No rejecting sink contributes to the count. Each certificate
+  containing 111 have undefined output. The live count excludes a rejecting sink. Each certificate
   pairs an upper bound from factor windows with a lower bound from reachable states and separating
   suffixes. The set of shifts is finite and word lengths are unrestricted. The values also follow
-  from Zixuan He’s general quotient formula.
+  from Zixuan He’s general quotient formula. We also prove that any certified live
+  minimum increases by exactly one when a complete machine must reject illegal inputs
+  with a fourth output. Six shifts illustrate both conventions.
 branch: automata theory
 entry_module: LeanPool.TribonacciWindows
 authors:
@@ -25,13 +27,13 @@ provenance: AI
 provenance_note: OpenAI Codex of the GPT-6 family developed the Lean proofs, finite certificate
   workflow and this adaptation. The first source describes Python generation of the certificate
   data. The six-shift source also credits DeepSeek Flash, MiMo V2.6 Flash and MiMo V2.6 Pro for
-  earlier investigations and checks in the wider project. No model output is an axiom. The 41 generated
-  instance files account for 8160 of 8589 lines in the 44 implementation files, counting comments
-  and blank lines. The tables contain 2063 window rows, 83333 window letters and 1256 live states
-  across the 41 machines. Each instance supplies a projection, access words, suffix tests and a
+  earlier investigations and checks in the wider project. No model output is an axiom. The 99 generated
+  modules account for 30670 of 31291 lines in the 104 implementation files, counting comments
+  and blank lines. The tables encode 5783 rows, 2513859 window letters and 1802 live states
+  across 45 machines. Each instance supplies a projection, access words, suffix tests and a
   recovery table. The Lean library checks these finite witnesses with kernel reduction.
-  Shifts 44 and 81 come from the separate place-value source. The entry module gives commands
-  for regenerating the files and comparing them byte for byte.
+  Six shifts come from the place-value source. The entry module explains byte comparisons for
+  the first 41 files and declaration comparisons for the four larger certificates.
 main_declarations:
 - Tribonacci.numeral_weights
 - Tribonacci.exact_first_33
@@ -44,6 +46,12 @@ main_declarations:
 - Tribonacci.Shift82.exact_count
 - Tribonacci.Shift44.exact_count
 - Tribonacci.Shift81.exact_count
+- Tribonacci.Shift149.exact_count
+- Tribonacci.Shift274.exact_count
+- Tribonacci.Shift504.exact_count
+- Tribonacci.Shift927.exact_count
+- Tribonacci.Exact.complete
+- Tribonacci.six_total
 main_results:
 - declaration: Tribonacci.numeral_weights
   informal: The lengths of the iterated images of a start at 1, 2 and 4. Each subsequent length
@@ -99,6 +107,31 @@ main_results:
     word correctly on all inputs, and every such machine needs at least 65 live states. The rejecting
     sink is excluded.
   source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/c6775483e5bb3b098081a65359f508db0311cdec/Instances/Shift81.lean#L219
+- declaration: Tribonacci.Shift149.exact_count
+  informal: At shift 149, a machine with 90 live states computes the shifted Tribonacci word on
+    every finite binary word. Every such machine needs at least 90 live states, excluding the sink.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/c6775483e5bb3b098081a65359f508db0311cdec/Instances/Shift149.lean#L27
+- declaration: Tribonacci.Shift274.exact_count
+  informal: At shift 274, a machine with 106 live states computes the shifted Tribonacci word on
+    every finite binary word. Every such machine needs at least 106 live states, excluding the sink.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/c6775483e5bb3b098081a65359f508db0311cdec/Instances/Shift274.lean#L30
+- declaration: Tribonacci.Shift504.exact_count
+  informal: At shift 504, a machine with 150 live states computes the shifted Tribonacci word on
+    every finite binary word. Every such machine needs at least 150 live states, excluding the sink.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/c6775483e5bb3b098081a65359f508db0311cdec/Instances/Shift504.lean#L35
+- declaration: Tribonacci.Shift927.exact_count
+  informal: At shift 927, a machine with 200 live states computes the shifted Tribonacci word on
+    every finite binary word. Every such machine needs at least 200 live states, excluding the sink.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/c6775483e5bb3b098081a65359f508db0311cdec/Instances/Shift927.lean#L45
+- declaration: Tribonacci.Exact.complete
+  informal: For any shift with an attained minimum n among partial machines, the minimum
+    among all finite complete Moore machines with a fourth output on illegal words is n + 1.
+    This includes machines with unreachable states or multiple rejecting states.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/cd35e011e9111c0fe92b7388516ea86f775967c8/TotalShift.lean#L29
+- declaration: Tribonacci.six_total
+  informal: For shifts 33, 34, 43, 45, 80 and 82, respectively, the minimum numbers of states
+    including rejection are 38, 45, 56, 56, 79 and 61.
+  source_ref: https://github.com/Ranbaixin/tribonacci-shift-complexity/blob/cd35e011e9111c0fe92b7388516ea86f775967c8/TotalShift.lean#L85
 tags:
 - automata
 - automatic-sequences
