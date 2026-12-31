@@ -54,7 +54,7 @@ rev = "<commit>"
 Run `lake update`, then import the project you need, for example `import LeanPool.RowlandPrimes.Imports`. If a [release](https://github.com/LeanPool/lean-pool/releases) matches your Lean version, you can pin its tag instead of a commit.
 
 - **Dependencies.** Lake takes Mathlib, Tau Ceti and their dependencies at the revisions in Lean Pool's manifest, the ones CI checked the pool against. `lake update` also downloads Mathlib's prebuilt cache.
-- **Build.** Lake compiles only the pool modules you import, plus the pool's small linter plugin. Pool modules have no prebuilt cache.
+- **Build.** Lake compiles only the pool modules you import, plus the pool's small linter plugin. On Linux x86_64 you can download them prebuilt instead: run `.lake/packages/lean-pool/scripts/lake-cache-get.sh YourTarget`, which fetches what `YourTarget` needs and builds it. The cache is published daily from `main`, and each publication is kept for 30 days, so it helps only while your pinned commit is recent.
 - **Your own Mathlib pin.** If your project also requires Mathlib directly, Lake uses your revision for the whole workspace. Pool modules are then compiled against a Mathlib they were not checked with. They treat every warning as an error, so a newer Mathlib can break them.
 - **Module system.** Pool files use Lean's module system. Lake prints a warning for an importing file that does not start with `module`.
 

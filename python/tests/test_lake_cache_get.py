@@ -20,10 +20,12 @@ WORKFLOW = ROOT / ".github/workflows/lake-cache.yml"
 
 FAKE_LAKE = """#!/usr/bin/env bash
 printf '%s\\n' "$*" >> "$CALLS"
+pwd > "$CALLS.directory"
 if [ -n "${LAKE_CONFIG:-}" ]; then cp "$LAKE_CONFIG" "$CALLS.configuration"; fi
 case "$*" in
   *"--package TauCeti"*) exit "${TAU_CETI_STATUS:-0}" ;;
   *"--service lean-pool"*) exit "${POOL_STATUS:-0}" ;;
+  build*) exit "${BUILD_STATUS:-0}" ;;
 esac
 """
 
@@ -36,7 +38,7 @@ def run_script(
 ) -> tuple[subprocess.CompletedProcess[str], list[str]]:
     """Run the script in a scratch repository with fake tools on PATH."""
     repository = tmp_path / "repository"
-    (repository / "scripts").mkdir(parents=True)
+    (repository / "scripts").mkdir(parents=True, exist_ok=True)
     shutil.copy(SCRIPT, repository / "scripts/lake-cache-get.sh")
     subprocess.run(["git", "init", "-q", str(repository)], check=True)
     tools = tmp_path / "bin"
@@ -74,12 +76,56 @@ def test_downloads_mathlib_tau_ceti_and_the_pool(tmp_path: Path) -> None:
     assert calls == [
         "exe cache get",
         "cache get --package TauCeti --service tauceti --repo TauCetiProject/TauCeti",
-        "cache get --service lean-pool --repo LeanPool/lean-pool --max-revs=7",
+        "cache get --package lean-pool --service lean-pool"
+        " --repo LeanPool/lean-pool --max-revs=7",
     ]
     configuration = (tmp_path / "calls.configuration").read_text()
     assert 'artifactEndpoint = "https://cache.example/artifacts"' in configuration
     assert 'revisionEndpoint = "https://cache.example/revisions"' in configuration
     assert "https://cache.taucetiproject.org/artifacts" in configuration
+
+
+def test_uses_the_published_cache_by_default(tmp_path: Path) -> None:
+    """The default location is the container that the workflow publishes to."""
+    result, _ = run_script(tmp_path, LEAN_POOL_CACHE_URL="")
+    assert result.returncode == 0, result.stderr
+    configuration = (tmp_path / "calls.configuration").read_text()
+    assert (
+        'artifactEndpoint = "https://leanpoolcache.blob.core.windows.net/lake/artifacts"'
+        in configuration
+    )
+
+
+def test_targets_are_built_from_only_what_they_need(tmp_path: Path) -> None:
+    """With targets, outputs are left for `lake build` to download on demand."""
+    result, calls = run_script(tmp_path, "LeanPool.Feige.Imports", "LeanPool.Turan")
+    assert result.returncode == 0, result.stderr
+    assert calls == [
+        "exe cache get",
+        "cache get --mappings-only --package TauCeti --service tauceti"
+        " --repo TauCetiProject/TauCeti",
+        "cache get --mappings-only --package lean-pool --service lean-pool"
+        " --repo LeanPool/lean-pool --max-revs=100",
+        "build LeanPool.Feige.Imports LeanPool.Turan",
+    ]
+    # `lake build` needs the services to download from.
+    assert "lean-pool" in (tmp_path / "calls.configuration").read_text()
+
+
+def test_a_failed_build_fails(tmp_path: Path) -> None:
+    """The build's exit status is the script's."""
+    result, _ = run_script(tmp_path, "LeanPool.Feige.Imports", BUILD_STATUS="3")
+    assert result.returncode == 3
+
+
+def test_runs_in_the_project_it_is_called_from(tmp_path: Path) -> None:
+    """A project that depends on the pool need not be the root of its repository."""
+    project = tmp_path / "repository/scripts"
+    project.mkdir(parents=True)
+    (project / "lakefile.toml").touch()
+    result, _ = run_script(tmp_path)
+    assert result.returncode == 0, result.stderr
+    assert (tmp_path / "calls.directory").read_text().strip().endswith("/scripts")
 
 
 def test_a_tau_ceti_miss_is_not_fatal(tmp_path: Path) -> None:
@@ -89,7 +135,7 @@ def test_a_tau_ceti_miss_is_not_fatal(tmp_path: Path) -> None:
     )
     assert result.returncode == 0
     assert "lake build compiles those modules" in result.stderr
-    assert calls[-1].startswith("cache get --service lean-pool")
+    assert "--service lean-pool" in calls[-1]
 
 
 def test_a_pool_miss_fails(tmp_path: Path) -> None:
@@ -106,13 +152,12 @@ def test_a_pool_miss_fails(tmp_path: Path) -> None:
     [
         ("Darwin arm64", {"LEAN_POOL_CACHE_URL": "https://x"}, "Linux x86_64"),
         ("Linux aarch64", {"LEAN_POOL_CACHE_URL": "https://x"}, "Linux x86_64"),
-        ("Linux x86_64", {"LEAN_POOL_CACHE_URL": ""}, "not online yet"),
     ],
 )
 def test_refuses_without_a_matching_cache(
     tmp_path: Path, platform: str, environment: dict[str, str], message: str
 ) -> None:
-    """Other platforms and an unset cache URL stop before downloading."""
+    """Other platforms stop before downloading."""
     result, calls = run_script(tmp_path, platform=platform, **environment)
     assert result.returncode == 1
     assert message in result.stderr
