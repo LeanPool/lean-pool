@@ -181,26 +181,26 @@ variable {S : Scheme.{0}} {π : X ⟶ S} {π' : Y ⟶ S} {s : S.pt ℂ}
 
 private theorem anSectionAux {g : Y.pt ℂ → X.pt ℂ}
     (w : f ≫ π' = π)
-    (hg : HolAt g (f.pt x.1)) (l : g (f.pt x.1) = x.1)
-    (r : f.pt ∘ g =ᶠ[𝓝 (f.pt x.1)] id) :
+    (hg : HolAt g (f.pt x.val)) (l : g (f.pt x.val) = x.val)
+    (r : f.pt ∘ g =ᶠ[𝓝 (f.pt x.val)] id) :
     ∃ h, HolAt h (f.an w x) ∧ h (f.an w x) = x ∧
       f.an w ∘ h =ᶠ[𝓝 (f.an w x)] id ∧
-      ∀ᶠ y in 𝓝 (f.an w x), (h y).1 = g y.1 := by
+      ∀ᶠ y in 𝓝 (f.an w x), (h y).val = g y.val := by
   classical
-  let h := fun y : π'.An s => if hy : π.pt (g y.1) = s then (⟨_,hy⟩ : π.An s) else x
-  have er : ∀ᶠ y in 𝓝 (f.an w x), f.pt (g y.1) = y.1 :=
+  let h := fun y : π'.An s => if hy : π.pt (g y.val) = s then (⟨_,hy⟩ : π.An s) else x
+  have er : ∀ᶠ y in 𝓝 (f.an w x), f.pt (g y.val) = y.val :=
     (continuous_subtypeVal.continuousAt (x := f.an w x)).tendsto.eventually r
-  have eh : ∀ᶠ y in 𝓝 (f.an w x), (h y).1 = g y.1 := by
+  have eh : ∀ᶠ y in 𝓝 (f.an w x), (h y).val = g y.val := by
     filter_upwards [er] with y he
-    have hy : π.pt (g y.1) = s := by rw [← w, pt.pt_comp, he]; exact y.2
+    have hy : π.pt (g y.val) = s := by rw [← w, pt.pt_comp, he]; exact y.property
     simp [h,hy]
   refine ⟨h,regAt_subtype.mpr ((hg.comp (f := Subtype.val) (x := f.an w x) regAt_subtype_val).congr
-      (eh.mono fun _ e => e.symm)),
+    (eh.mono fun _ e => e.symm)),
     Subtype.ext (eh.self_of_nhds.trans l), ?_,eh⟩
   filter_upwards [er,eh] with y er e
   exact Subtype.ext ((congrArg f.pt e).trans er)
 
-public theorem SmoothAt.exists_anSection (h : f.SmoothAt x.1.support)
+public theorem SmoothAt.exists_anSection (h : f.SmoothAt x.val.support)
     (w : f ≫ π' = π) :
     ∃ g, HolAt g (f.an w x) ∧ g (f.an w x) = x ∧
       f.an w ∘ g =ᶠ[𝓝 (f.an w x)] id :=
@@ -208,7 +208,7 @@ public theorem SmoothAt.exists_anSection (h : f.SmoothAt x.1.support)
   let ⟨_,a,b,c,_⟩ := anSectionAux (x := x) w hg l r
   ⟨_,a,b,c⟩
 
-public theorem SmoothAt.map_nhds_an (h : f.SmoothAt x.1.support)
+public theorem SmoothAt.map_nhds_an (h : f.SmoothAt x.val.support)
     (w : f ≫ π' = π) :
     map (f.an w) (𝓝 x) = 𝓝 (f.an w x) := by
   obtain ⟨g,hg,l,r⟩ := h.exists_anSection w
@@ -222,7 +222,7 @@ public theorem isOpenMap_an [Smooth f] (w : f ≫ π' = π) :
     IsOpenMap (f.an (s := s) w) :=
   IsOpenMap.of_nhds_le fun _ => ((f.smoothAt _).map_nhds_an w).ge
 
-public theorem EtaleAt.holIsoAt_an (h : f.EtaleAt x.1.support)
+public theorem EtaleAt.holIsoAt_an (h : f.EtaleAt x.val.support)
     (w : f ≫ π' = π) : HolIsoAt (f.an w) x := by
   obtain ⟨g,hg,l,r⟩ := h.holIsoAt_pt.exists_inverse
   obtain ⟨a,ha,_,r',e⟩ := anSectionAux (x := x) w hg l.self_of_nhds r

@@ -8,6 +8,7 @@ Authors: OpenAI
 module
 
 public import LeanPool.OddZetaValues.Curves.Integrals.Affine
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 
 /-!
 # The straight path

@@ -129,7 +129,7 @@ variable (curveTopology : CurveTopo)
 
 include curveTopology in
 theorem poleHolonomy_map {x y : Sol ι (poleLine p).R} (γ : πpath x y) (b : Bound) :
-    poleHolonomy (poleMap p ι) b (γ.map (poleEquiv p ι)) =
+    poleHolonomy (poleMap p ι) b (γ.map (poleEquiv p ι).toContinuousMap) =
       regularHolonomy (poleDlog p) b γ := by
   have : IsAnalyticCurve (Sol ι (poleLine p).R) := analyticCurve curveTopology
   rw [poleHolonomy, holonomy_map _ _ _ _ (hol_poleEquiv p ι)]
@@ -158,10 +158,12 @@ theorem poleLine_normal :
   have := poleHolonomy_map (curveTopology := curveTopology) p
     ((b.comapHomeo (poleEquiv p ι)).gen x j) .top
   rw [b.map_comapHomeo_gen] at this
-  rw [← h (poleEquiv p ι x)]
+  change _ = (poleHolonomy (poleMap p ι) Bound.top
+    (b.gen ((poleEquiv p ι).toContinuousMap x) j)).get _ at this
+  rw [← h ((poleEquiv p ι).toContinuousMap x)]
   replace this := congrArg (fun s => s [i]) this.symm
   have t : Bound.top.Allows [i].length := trivial
-  rw [regularHolonomy_apply _ _ t, poleHolonomy, holonomy_apply _ _ t] at this
+  rw [regularHolonomy_apply _ _ t, holonomy_apply _ _ t] at this
   exact this
 
 omit [DecidableEq α] in
@@ -219,7 +221,7 @@ theorem ordinaryRat_period (hp : ∀ i, p i ∈ qbar)
   induction hv using Submodule.span_induction with
   | mem _ h =>
     obtain ⟨γ, rfl⟩ := h
-    rw [regularHolonomy_apply _ _ w.2]
+    rw [regularHolonomy_apply _ _ w.isLe]
     exact regularWord.mem_periodField curveTopology iteratedComparison γ _
       (fun a => (x a).property) (fun a => (y a).property)
   | zero => simp
