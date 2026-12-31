@@ -198,7 +198,7 @@ theorem affineHeight_jetCoeffs_aeval [Finite ι] (n : ℕ) (x : ι → PowerSeri
     exact add_nonneg (v.arch_nonneg (by positivity)) (sum_nonneg fun k _ => hb k v)
   · rintro v ⟨i,m⟩
     rw [← add_zero (∑ k ∈ range d, b k v), ← zero_mul (m.val : ℝ)]
-    refine v.abv_coeff_aeval_le (fun k _ => hb k v) ?_ (hd i) (hp i) (Nat.lt_succ_iff.mp m.2)
+    refine v.abv_coeff_aeval_le (fun k _ => hb k v) ?_ (hd i) (hp i) (Nat.lt_succ_iff.mp m.isLt)
     intro k _ i j hj
     rw [zero_mul, add_zero]
     exact v.abv_le_exp_logsAff (Set.finite_range (jetCoeffs (n / (k+1)) x))

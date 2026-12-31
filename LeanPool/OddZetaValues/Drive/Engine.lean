@@ -179,7 +179,7 @@ def Run (_e : Engine V D ρ p A m H) (l : ℕ) (y x : Station D) (w : Cube ι A 
     (∀ a, MatSmall ((l : ℝ) * m) ((M a).map qbar.val)) ∧
     (∀ a, Near 0 ((l : ℝ) * m - (p : ℝ) * m)
       ((M a).map qbar.val) (aimed ρ y x m (w a))) ∧
-    ∀ a {B : ℕ}, 2 ≤ B → B ≤ A → (∀ i, (a.1 i).natAbs ≤ B) →
+    ∀ a {B : ℕ}, 2 ≤ B → B ≤ A → (∀ i, (a.val i).natAbs ≤ B) →
       ∃ L, Localized ρ y x B L ∧
         Near ((l : ℝ) * Fintype.card (D.State m J) / ((p : ℝ) * B))
           ((l : ℝ) * m - (p : ℝ) * B * m) ((M a).map qbar.val) L
@@ -191,7 +191,7 @@ lemma atom {w : Cube ι A → Cmd D}
     (size : ∀ a, MatSmall ((m : ℝ) - 1) (ρ (relative y x (w a).1)))
     (ref : ∀ a, MatSmall (-((p : ℝ) * m))
       ((M a).map qbar.val - aimed ρ y x m (w a)))
-    (loc : ∀ a {B : ℕ}, 2 ≤ B → B ≤ A → (∀ i, (a.1 i).natAbs ≤ B) →
+    (loc : ∀ a {B : ℕ}, 2 ≤ B → B ≤ A → (∀ i, (a.val i).natAbs ≤ B) →
       ∃ L, Localized ρ y x B L ∧
         Near ((Fintype.card (D.State m J) : ℝ) / ((p : ℝ) * B))
           (-((p : ℝ) * B * m)) ((M a).map qbar.val) L) :
@@ -287,7 +287,7 @@ lemma shifts_sum {I : Type*} [Fintype I] {u : I → Cube ι A → ι → ℤ}
     convert (hu i).add ih using 1
     ring
 
-lemma gate {k c d : ℕ} (shift : e.Shifts l (fun a => a.1))
+lemma gate {k c d : ℕ} (shift : e.Shifts l (fun a => a.val))
     (hp : l + k + 1 ≤ p) (hc : l * H ≤ c * m * Real.log ((n : ℝ) * d * A)) :
     Nonempty (Gate V D ρ k c A d m) := by
   obtain ⟨M, cov, ht, -, ref, loc⟩ := shift

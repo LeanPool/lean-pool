@@ -66,7 +66,7 @@ Together with π², these are the generators in the upstream Lean theorem
 `Hoffman.free_generators`. -/
 def genS : ℕ ⊕ Multi → ℂ
   | .inl n => riemannZeta (2 * n + 3)
-  | .inr w => hoffman w.1
+  | .inr w => hoffman w.val
 
 /-- π² together with S. -/
 def generators : Option (ℕ ⊕ Multi) → ℂ
@@ -78,7 +78,7 @@ and the Hoffman word weight for a Lyndon generator. -/
 def generatorsWeight : Option (ℕ ⊕ Multi) → ℕ
   | none => 2
   | some (.inl n) => 2 * n + 3
-  | some (.inr w) => weight w.1
+  | some (.inr w) => weight w.val
 
 variable (E : Type*) [Field E] [Algebra E ℂ]
 

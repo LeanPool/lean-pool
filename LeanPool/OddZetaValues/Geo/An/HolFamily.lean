@@ -50,11 +50,11 @@ variable {A : T → Type*} [∀ t, CommRing (A t)] [∀ t, Algebra ℂ (A t)]
     [∀ t, HolRing (A t)] {x : T} (F : Family A x)
 
 /--
-The `Family` construction `nullIdeal` with data `{u | ∀ᶠ t in 𝓝 x, u.1 t = 0} zero_mem' :=
+The `Family` construction `nullIdeal` with data `{u | ∀ᶠ t in 𝓝 x, u.val t = 0} zero_mem' :=
 Eventually.of_forall fun _ => rfl add_mem' := by intro u v hu …`.
 -/
 def nullIdeal : Ideal F.allowed where
-  carrier := {u | ∀ᶠ t in 𝓝 x, u.1 t = 0}
+  carrier := {u | ∀ᶠ t in 𝓝 x, u.val t = 0}
   zero_mem' := Eventually.of_forall fun _ => rfl
   add_mem' := by
     intro u v hu hv
@@ -82,15 +82,15 @@ theorem germ_repr (a : F.Stalk) : F.germ (F.repr a) = a :=
   (F.germ_surjective a).choose_spec
 
 theorem germ_eq_iff {u v : F.allowed} :
-    F.germ u = F.germ v ↔ ∀ᶠ t in 𝓝 x, u.1 t = v.1 t := by
+    F.germ u = F.germ v ↔ ∀ᶠ t in 𝓝 x, u.val t = v.val t := by
   refine Ideal.Quotient.eq.trans ?_
-  change (∀ᶠ t in 𝓝 x, u.1 t - v.1 t = 0) ↔ _
+  change (∀ᶠ t in 𝓝 x, u.val t - v.val t = 0) ↔ _
   simp only [sub_eq_zero]
 
 /-- The chosen lift used by `Family`, given by `Ideal.Quotient.liftₐ _ φ h`. -/
 def lift {B : Type*} [CommRing B] [Algebra ℂ B]
     (φ : F.allowed →ₐ[ℂ] B)
-    (h : ∀ u : F.allowed, (∀ᶠ t in 𝓝 x, u.1 t = 0) → φ u = 0) :
+    (h : ∀ u : F.allowed, (∀ᶠ t in 𝓝 x, u.val t = 0) → φ u = 0) :
     F.Stalk →ₐ[ℂ] B :=
   Ideal.Quotient.liftₐ _ φ h
 
@@ -107,23 +107,23 @@ def atCenter : F.Stalk →ₐ[ℂ] A x :=
   F.lift ((Pi.evalAlgHom _ _ x).comp F.allowed.val) (fun _ h => h.self_of_nhds)
 
 @[simp]
-theorem atCenter_germ (u : F.allowed) : F.atCenter (F.germ u) = u.1 x := rfl
+theorem atCenter_germ (u : F.allowed) : F.atCenter (F.germ u) = u.val x := rfl
 
 /-- The `Family` value assembled from `value.comp F.atCenter`. -/
 def res : F.Stalk →ₐ[ℂ] ℂ := value.comp F.atCenter
 
 @[simp]
-theorem res_germ (u : F.allowed) : F.res (F.germ u) = value (u.1 x) := rfl
+theorem res_germ (u : F.allowed) : F.res (F.germ u) = value (u.val x) := rfl
 
 section Represents
 
-/-- The `Family` value assembled from `(F.repr a).1 t`. -/
-def valAt (t : T) (a : F.Stalk) : A t := (F.repr a).1 t
+/-- The `Family` value assembled from `(F.repr a).val t`. -/
+def valAt (t : T) (a : F.Stalk) : A t := (F.repr a).val t
 
 theorem ext_eventually {a b : F.Stalk} (h : ∀ᶠ t in 𝓝 x, F.valAt t a = F.valAt t b) :
     a = b := by simpa using F.germ_eq_iff.mpr h
 
-theorem valAt_germ (u : F.allowed) : ∀ᶠ t in 𝓝 x, F.valAt t (F.germ u) = u.1 t :=
+theorem valAt_germ (u : F.allowed) : ∀ᶠ t in 𝓝 x, F.valAt t (F.germ u) = u.val t :=
   F.germ_eq_iff.mp (F.germ_repr _)
 
 theorem valAt_center (a : F.Stalk) : F.valAt x a = F.atCenter a :=
@@ -153,7 +153,7 @@ theorem tendsto_value_valAt (v : ι → F.Stalk) :
   intro i
   dsimp only [Function.comp_apply]
   rw [← F.value_valAt_center]
-  exact F.cont _ (F.repr (v i)).2
+  exact F.cont _ (F.repr (v i)).property
 
 theorem eventually_analyticAt {f : (ι → ℂ) → ℂ} {v : ι → F.Stalk}
     (hf : AnalyticAt ℂ f (F.res ∘ v)) :
@@ -168,7 +168,7 @@ The `Family` value assembled from `if hf : AnalyticAt ℂ f (F.res ∘ v) then F
 def germOp (f : (ι → ℂ) → ℂ) (v : ι → F.Stalk) : F.Stalk :=
   if hf : AnalyticAt ℂ f (F.res ∘ v) then
     F.germ ⟨(fun t => op f (F.valAt t ∘ v)), F.op_mem f
-      (fun i t => F.valAt t (v i)) (fun i => (F.repr (v i)).2)
+      (fun i t => F.valAt t (v i)) (fun i => (F.repr (v i)).property)
       (by simp only [value_valAt_center]; exact hf)⟩
   else 0
 
@@ -249,7 +249,7 @@ instance : HolRing F.Stalk where
 theorem value_eq (a : F.Stalk) : value a = F.res a := rfl
 
 @[simp]
-theorem value_germ (u : F.allowed) : value (F.germ u) = value (u.1 x) := rfl
+theorem value_germ (u : F.allowed) : value (F.germ u) = value (u.val x) := rfl
 
 variable {ι : Type} [Fintype ι]
 
@@ -259,11 +259,11 @@ theorem valAt_op {f : (ι → ℂ) → ℂ} {v : ι → F.Stalk}
   F.valAt_germOp hf
 
 theorem op_germ (f : (ι → ℂ) → ℂ) (u : ι → F.allowed)
-    (hf : AnalyticAt ℂ f (fun i => value ((u i).1 x))) :
+    (hf : AnalyticAt ℂ f (fun i => value ((u i).val x))) :
     op f (fun i => F.germ (u i)) =
-      F.germ ⟨fun t => op f (fun i => (u i).1 t),
-        F.op_mem f _ (fun i => (u i).2) hf⟩ := by
-  let b : F.allowed := ⟨_, F.op_mem f _ (fun i => (u i).2) hf⟩
+      F.germ ⟨fun t => op f (fun i => (u i).val t),
+        F.op_mem f _ (fun i => (u i).property) hf⟩ := by
+  let b : F.allowed := ⟨_, F.op_mem f _ (fun i => (u i).property) hf⟩
   change _ = F.germ b
   apply F.ext_eventually
   filter_upwards [F.valAt_op (v := fun i => F.germ (u i)) hf, F.valAt_germ b,
@@ -277,12 +277,12 @@ F.germ_surjective a; exact hv u) (by intro _ _ f …`.
 -/
 def liftHom {B : Type*} [CommRing B] [Algebra ℂ B] [HolRing B]
     (φ : F.allowed →ₐ[ℂ] B)
-    (h : ∀ u : F.allowed, (∀ᶠ t in 𝓝 x, u.1 t = 0) → φ u = 0)
-    (hv : ∀ u, value (φ u) = value (u.1 x))
+    (h : ∀ u : F.allowed, (∀ᶠ t in 𝓝 x, u.val t = 0) → φ u = 0)
+    (hv : ∀ u, value (φ u) = value (u.val x))
     (ho : ∀ {ι : Type} [Fintype ι] (f : (ι → ℂ) → ℂ) (u : ι → F.allowed)
-      (hf : AnalyticAt ℂ f (fun i => value ((u i).1 x))),
-      φ ⟨fun t => op f (fun i => (u i).1 t),
-        F.op_mem f _ (fun i => (u i).2) hf⟩ = op f (φ ∘ u)) : Hom F.Stalk B :=
+      (hf : AnalyticAt ℂ f (fun i => value ((u i).val x))),
+      φ ⟨fun t => op f (fun i => (u i).val t),
+        F.op_mem f _ (fun i => (u i).property) hf⟩ = op f (φ ∘ u)) : Hom F.Stalk B :=
   .ofAlgHom (F.lift φ h)
     (by intro a; obtain ⟨u, rfl⟩ := F.germ_surjective a; exact hv u)
     (by

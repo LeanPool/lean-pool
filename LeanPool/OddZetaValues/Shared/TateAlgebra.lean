@@ -59,7 +59,7 @@ lemma forget_injective : Function.Injective (forget (K := K) (r := r)) :=
     (h : ∀ i : ℕ, coeff i (forget f) = coeff i (forget g)) : f = g :=
   forget_injective (PowerSeries.ext h)
 
-lemma restricted (f : Tate K r) : IsRestricted r (forget f) := f.2
+lemma restricted (f : Tate K r) : IsRestricted r (forget f) := f.property
 
 @[simp]
 lemma forget_algebraMap (a : K) : forget (algebraMap K (Tate K r) a) = C a := rfl

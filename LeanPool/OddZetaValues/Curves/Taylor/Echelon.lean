@@ -153,7 +153,7 @@ theorem bounds [CharZero K] [Algebra.IsAlgebraic ℚ K] {N : ℝ}
   obtain ⟨u,m,nn,hu⟩ := p.exists_height_bound (P := Emb K)
   have hn := (Nat.cast_nonneg _).trans hd
   have bu : Emb.Budget u (N + N*N) :=
-    ⟨m.1,nn,m.2.le.trans (add_le_add hc (mul_le_mul_of_nonneg
+    ⟨m.light,nn,m.eq.le.trans (add_le_add hc (mul_le_mul_of_nonneg
       hd ((log_le_self (by positivity)).trans hd) (by positivity) hn))⟩
   refine ⟨_,(Emb.budget_arch hn).add bu, fun v w b hw j => ?_⟩
   rw [← a.sum_repr (interpolate hk hf w), map_sum, Finset.sum_apply, add_assoc]

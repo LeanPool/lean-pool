@@ -28,9 +28,9 @@ open scoped NNReal
 variable {k : Type} [Field k] {L : Line k} (A : Cover L)
 variable {Ω : Type*} [NormedField Ω] (ι : k →+* Ω) (c : Ω) (r : ℝ)
 
-/-- The `Cover` value assembled from `max 0 (⨆ p : {p : A.Pt ι // ‖A.z p - c‖ ≤ r}, ‖p.1 x‖)`. -/
+/-- The `Cover` value assembled from `max 0 (⨆ p : {p : A.Pt ι // ‖A.z p - c‖ ≤ r}, ‖p.val x‖)`. -/
 def spectralAt (x : A) : ℝ :=
-  max 0 (⨆ p : {p : A.Pt ι // ‖A.z p - c‖ ≤ r}, ‖p.1 x‖)
+  max 0 (⨆ p : {p : A.Pt ι // ‖A.z p - c‖ ≤ r}, ‖p.val x‖)
 
 /-- Sup norm on the unit disk. -/
 def spectral : A → ℝ := A.spectralAt ι 0 1
@@ -81,14 +81,14 @@ variable {A ι c r}
 theorem spectralAt_le {x : A} {M : ℝ} (hM : 0 ≤ M)
     (h : ∀ p : A.Pt ι, ‖A.z p - c‖ ≤ r → ‖p x‖ ≤ M) :
     A.spectralAt ι c r x ≤ M :=
-  max_le hM (Real.iSup_le (fun p => h p.1 p.2) hM)
+  max_le hM (Real.iSup_le (fun p => h p.val p.property) hM)
 
 theorem le_spectralAt {x : A} (hx : x ∈ A.reg)
     (p : A.Pt ι) (hp : ‖A.z p - c‖ ≤ r) : ‖p x‖ ≤ A.spectralAt ι c r x := by
   refine le_max_of_le_right (le_ciSup
-    (f := fun p : {p : A.Pt ι // ‖A.z p - c‖ ≤ r} => ‖p.1 x‖) ?_ ⟨p,hp⟩)
+    (f := fun p : {p : A.Pt ι // ‖A.z p - c‖ ≤ r} => ‖p.val x‖) ?_ ⟨p,hp⟩)
   obtain ⟨M,hM⟩ := pt_bdd A ι c r hx
-  exact ⟨M, by rintro _ ⟨q,rfl⟩; exact hM q.1 q.2⟩
+  exact ⟨M, by rintro _ ⟨q,rfl⟩; exact hM q.val q.property⟩
 
 theorem spectral_le {x : A} {M : ℝ} (hM : 0 ≤ M)
     (h : ∀ p : A.Pt ι, ‖A.z p‖ ≤ 1 → ‖p x‖ ≤ M) :

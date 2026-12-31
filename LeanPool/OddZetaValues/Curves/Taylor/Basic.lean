@@ -340,35 +340,35 @@ variable (a : k) (l : ℕ)
 
 /-- Window of ordinary jets, truncation length `l`. -/
 @[expose] def jets : A →ₗ[k] (A.Fiber (.id k) a × Fin l → k) where
-  toFun x i := coeff (i.2 : ℕ) (A.taylor i.1.1 x)
+  toFun x i := coeff i.2.val (A.taylor i.1.val x)
   map_add' _ _ := by ext; simp
   map_smul' _ _ := by ext; simp [taylor_smul]
 
 theorem jets_apply (x : A) (i) :
-    A.jets a l x i = coeff (i.2 : ℕ) (A.taylor i.1.1 x) := rfl
+    A.jets a l x i = coeff i.2.val (A.taylor i.1.val x) := rfl
 
 theorem jets_zero_iff (x : A) :
     A.jets a l x = 0 ↔
-      ∀ (p : A.Fiber (.id k) a) (n : ℕ), n < l → coeff n (A.taylor p.1 x) = 0 := by
+      ∀ (p : A.Fiber (.id k) a) (n : ℕ), n < l → coeff n (A.taylor p.val x) = 0 := by
   constructor
   · intro h p n hn
     exact congrFun h (p, ⟨n, hn⟩)
   · intro h
     ext i
-    exact h _ _ i.2.2
+    exact h _ _ i.2.isLt
 
 theorem fiber_taylor_poly (p : A.Fiber (.id k) a) (f : k[X]) :
-    A.taylor p.1 (algebraMap _ _ f) = Polynomial.taylor a f := by
-  rw [taylor_poly, Polynomial.map_id, p.2]
+    A.taylor p.val (algebraMap _ _ f) = Polynomial.taylor a f := by
+  rw [taylor_poly, Polynomial.map_id, p.property]
 
 theorem fiber_taylor_sub (p : A.Fiber (.id k) a) :
-    A.taylor p.1 (A.t - algebraMap k A a) = X := by
-  rw [map_sub, taylor_t, taylor_algebraMap, p.2, RingHom.id_apply, add_sub_cancel_left]
+    A.taylor p.val (A.t - algebraMap k A a) = X := by
+  rw [map_sub, taylor_t, taylor_algebraMap, p.property, RingHom.id_apply, add_sub_cancel_left]
 
 theorem jets_shift (x : A) (m : ℕ) (i) :
     A.jets a l ((A.t - algebraMap k A a)^m * x) i =
       if m ≤ i.2 then
-        A.jets a l x (i.1, ⟨i.2 - m, lt_of_le_of_lt (Nat.sub_le ..) i.2.2⟩)
+        A.jets a l x (i.1, ⟨i.2 - m, lt_of_le_of_lt (Nat.sub_le ..) i.2.isLt⟩)
       else 0 := by
   simp only [jets_apply, map_mul, map_pow, fiber_taylor_sub, coeff_X_pow_mul']
 
