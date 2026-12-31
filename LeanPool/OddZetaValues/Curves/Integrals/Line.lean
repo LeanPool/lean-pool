@@ -158,9 +158,7 @@ theorem poleLine_normal :
   have := poleHolonomy_map (curveTopology := curveTopology) p
     ((b.comapHomeo (poleEquiv p ι)).gen x j) .top
   rw [b.map_comapHomeo_gen] at this
-  change _ = (poleHolonomy (poleMap p ι) Bound.top
-    (b.gen ((poleEquiv p ι).toContinuousMap x) j)).get _ at this
-  rw [← h ((poleEquiv p ι).toContinuousMap x)]
+  rw [← h (poleEquiv p ι x)]
   replace this := congrArg (fun s => s [i]) this.symm
   have t : Bound.top.Allows [i].length := trivial
   rw [regularHolonomy_apply _ _ t, holonomy_apply _ _ t] at this
