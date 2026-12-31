@@ -7,6 +7,7 @@ module
 
 -- Import paths adapted for Lean Pool; local option overrides removed.
 
+public import Mathlib.Algebra.Field.ZMod
 public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 public import Mathlib.RingTheory.WittVector.Complete
 
@@ -253,15 +254,16 @@ theorem exists_isIdempotentElem_ker_lift_rho [𝔭.IsMaximal] [Finite (A ⧸ �
 
 /-! ### `p`-adic completeness of `R` -/
 
-variable [Module.Free ℤ A] [Module.Finite ℤ A]
-
-instance isAdicCompleteSpanP : IsAdicComplete (Ideal.span {(p : R)}) R := by
+instance isAdicCompleteSpanP [Module.Free ℤ A] [Module.Finite ℤ A] :
+    IsAdicComplete (Ideal.span {(p : R)}) R := by
   have hb : IsAdicComplete (Ideal.span {(p : W)}) R :=
     ((Module.Free.chooseBasis ℤ A).baseChange W).isAdicComplete
   have h := (IsAdicComplete.map_algebraMap_iff (Ideal.span {(p : W)}) (M := R) (S := R)).mpr hb
   rwa [Ideal.map_span, Set.image_singleton, map_natCast] at h
 
 /-! ### The idempotent cutting out the local factor -/
+
+variable [Module.Free ℤ A] [Module.Finite ℤ A]
 
 /-- **The idempotent below the corner** (blueprint `lem:idempotent`): given the factorization
 `p·A = 𝔭^e·J` with `𝔭 + J = A`, there is an idempotent `ε ∈ J·R` with

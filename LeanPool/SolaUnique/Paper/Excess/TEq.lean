@@ -48,13 +48,13 @@ The conclusion, in the manuscript's order:
   the `m` fixed in `lem_trunc`, `lem_level`, `no_excessp`: `|m_k|(𝓜) ≤ M₀`; `m_k` is an energy
   measure and every class of `T_k ū` lies in `V` and is an energy solution for `(a, m_k, 0)`;
   `m_k(closure Ω) = 0` in the Neumann problem; `|m_k|` does not charge polar sets; and
-  `(eq:T-eq)`: `∫_Ω a(x, DT_k ū)·Dw = ∫_𝓜 w̃ dm_k` for all `w ∈ V ∩ L^∞(Ω)` and every quasi
-  continuous representative `w̃` of `w` on `𝓜`, with both integrands integrable;
-* `ū̃`, the function of Lemma `lem:finite`: extended-real valued (its finiteness
+  `(eq:T-eq)`: `∫_Ω a(x, DT_k ū)·Dw = ∫_𝓜 w~ dm_k` for all `w ∈ V ∩ L^∞(Ω)` and every quasi
+  continuous representative `w~` of `w` on `𝓜`, with both integrands integrable;
+* `ū~`, the function of Lemma `lem:finite`: extended-real valued (its finiteness
   q.e. is only proved in `lem:trunc` (ts1)), taken Borel (see
-  `energylem-pieces#borel-representative`), with `(T_k ū)~ = T_k(ū̃)` q.e. on `𝓜`, i.e.
-  `T_k(ū̃)` (the clip in `EReal`, read back in `ℝ`, as in `lem_finite`) is the quasi continuous
-  representative on `𝓜` of every class of `T_k ū`. "Sets such as `{ū̃ > ℓ}` are defined up to
+  `energylem-pieces#borel-representative`), with `(T_k ū)~ = T_k(ū~)` q.e. on `𝓜`, i.e.
+  `T_k(ū~)` (the clip in `EReal`, read back in `ℝ`, as in `lem_finite`) is the quasi continuous
+  representative on `𝓜` of every class of `T_k ū`. "Sets such as `{ū~ > ℓ}` are defined up to
   polar sets" is a remark, not a separate clause.
 -/
 
@@ -121,15 +121,15 @@ private theorem exists_smooth_test_restriction (P : Problem)
         convert hφ.2.1.isCompact using 1
         exact Set.inter_eq_right.2 hφ.2.2
       exact hK.of_isClosed_subset (isClosed_tsupport _)
-        (tsupport_comp_subset_preimage φ continuous_subtype_val)
+        (tsupport_comp_subset_preimage φ continuous_subtypeVal)
     let g : C₀(Problem.dirichlet.carrier Ω, ℝ) :=
-      ⟨⟨fun x => φ x, hφ.1.continuous.comp continuous_subtype_val⟩, hs.is_zero_at_infty⟩
+      ⟨⟨fun x => φ x, hφ.1.continuous.comp continuous_subtypeVal⟩, hs.is_zero_at_infty⟩
     exact ⟨⟨g, Submodule.subset_span ⟨φ, hφ, fun _ => rfl⟩⟩, fun _ => rfl⟩
   · have := M5_compactSpace_neumann_carrier Ω hΩb
     have hc : ContDiff ℝ ∞ φ := hφ
     let g : C₀(Problem.neumann.carrier Ω, ℝ) :=
       ZeroAtInftyContinuousMap.ContinuousMap.liftZeroAtInfty
-        ⟨fun x => φ x, hc.continuous.comp continuous_subtype_val⟩
+        ⟨fun x => φ x, hc.continuous.comp continuous_subtypeVal⟩
     exact ⟨⟨g, Submodule.subset_span ⟨φ, hφ, fun _ => rfl⟩⟩, fun _ => rfl⟩
 
 /-- The flux of a Sobolev class acts continuously on the full Sobolev space. -/
@@ -238,11 +238,11 @@ private theorem exists_flux_measure (P : Problem)
     obtain ⟨φ, hφ, hgφ⟩ := M4_exists_of_mem P Ω hΩb g.property
     obtain ⟨w, hv, -⟩ := exists_smooth_test_class P hΩb hφ (p := p)
     have hpoint (x : ↥(Ω : Set (Fin n → ℝ))) : |φ x| ≤ ‖(g : C₀(P.carrier Ω, ℝ))‖ := by
-      rw [← hgφ ⟨x, subset_carrier P Ω x.2⟩, ← Real.norm_eq_abs]
+      rw [← hgφ ⟨x, subset_carrier P Ω x.property⟩, ← Real.norm_eq_abs]
       simpa only [ZeroAtInftyContinuousMap.norm_toBCF_eq_norm,
           ZeroAtInftyContinuousMap.toBCF_apply] using
         BoundedContinuousFunction.norm_coe_le_norm ((g : C₀(P.carrier Ω, ℝ)).toBCF)
-          ⟨x, subset_carrier P Ω x.2⟩
+          ⟨x, subset_carrier P Ω x.property⟩
     have ⟨hsup₀, hsup⟩ :
         0 ≤ (⨆ x : ↥(Ω : Set (Fin n → ℝ)), |φ x|) ∧
         (⨆ x : ↥(Ω : Set (Fin n → ℝ)), |φ x|) ≤ ‖(g : C₀(P.carrier Ω, ℝ))‖ := by
@@ -385,8 +385,8 @@ private theorem exists_borel_truncation_rep (P : Problem)
         exact hnull))
     filter_upwards [hae, hn', ae_restrict_mem Ω.isOpen.measurableSet] with x hx hxN hxΩ
     exact (congrArg EReal.toReal (hagree k hk (subset_closure hxΩ) hxN)).trans hx
-  · intro ŵ F hŵ hF
-    refine isPolar_mono ?_ (isPolar_union hp₁ hNp (hqe ŵ F hŵ hF))
+  · intro wHat F hwHat hF
+    refine isPolar_mono ?_ (isPolar_union hp₁ hNp (hqe wHat F hwHat hF))
     intro x hx
     by_cases hxN : x ∈ N
     · exact Or.inl hxN
@@ -396,7 +396,7 @@ private theorem exists_borel_truncation_rep (P : Problem)
 end
 
 /-- `eq:T-eq`: the measures `m_k` of Assumption (T), `(eq:T-eq)`, and the
-representative `ū̃`. -/
+representative `ū~`. -/
 theorem eq_T_eq {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
     (_hΩc : IsConnected (Ω : Set (Fin n → ℝ)))
@@ -462,7 +462,7 @@ theorem eq_T_eq {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → 
               ∫ x in (Ω : Set (Fin n → ℝ)), dot (a x (WithLp.ofLp (W.grad x)))
                   (WithLp.ofLp ((w : SobolevSpace Ω p).grad x)) =
                 ∫ᵛ x, f (x : Fin n → ℝ) ∂<•(m k)) ∧
-    -- `ū̃`: a Borel extended-real function with `(T_k ū)~ = T_k(ū̃)` q.e. on `𝓜`
+    -- `ū~`: a Borel extended-real function with `(T_k ū)~ = T_k(ū~)` q.e. on `𝓜`
     ∃ ut : (Fin n → ℝ) → EReal, Measurable ut ∧
       ∀ (k : ℝ) (hk : 0 < k) (w : SobolevSpace Ω p),
         w.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] (fun x => trunc k hk (u x)) →

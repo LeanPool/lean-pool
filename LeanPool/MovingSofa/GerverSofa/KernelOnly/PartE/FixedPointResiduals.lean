@@ -49,10 +49,14 @@ private theorem Covers.mul {outerLeft outerRight innerLeft innerRight : Interval
   have hh := IntervalRat.mem_mul leftHi rightHi
   simp only [IntervalRat.mem_def, ← Rat.cast_mul] at ll lh hl hh
   constructor
-  · simp only [IntervalRat.mul, IntervalRat.min4, le_min_iff]
+  · change (outerLeft.mul outerRight).lo ≤ IntervalRat.min4 (innerLeft.lo * innerRight.lo)
+      (innerLeft.lo * innerRight.hi) (innerLeft.hi * innerRight.lo) (innerLeft.hi * innerRight.hi)
+    simp only [IntervalRat.min4, le_min_iff]
     exact ⟨⟨by exact_mod_cast ll.1, by exact_mod_cast lh.1⟩,
       ⟨by exact_mod_cast hl.1, by exact_mod_cast hh.1⟩⟩
-  · simp only [IntervalRat.mul, IntervalRat.max4, max_le_iff]
+  · change IntervalRat.max4 (innerLeft.lo * innerRight.lo) (innerLeft.lo * innerRight.hi)
+      (innerLeft.hi * innerRight.lo) (innerLeft.hi * innerRight.hi) ≤ (outerLeft.mul outerRight).hi
+    simp only [IntervalRat.max4, max_le_iff]
     exact ⟨⟨by exact_mod_cast ll.2, by exact_mod_cast lh.2⟩,
       ⟨by exact_mod_cast hl.2, by exact_mod_cast hh.2⟩⟩
 
@@ -94,16 +98,18 @@ private theorem Encloses.add {outerLeft outerRight : SI} {innerLeft innerRight :
     (left : Encloses outerLeft innerLeft) (right : Encloses outerRight innerRight) :
     Encloses (SI.add outerLeft outerRight) (innerLeft.add innerRight) := by
   constructor
-  · simpa only [SI.add, Int.cast_add, add_div, IntervalRat.add]
-      using add_le_add left.lower right.lower
-  · simpa only [SI.add, Int.cast_add, add_div, IntervalRat.add]
-      using add_le_add left.upper right.upper
+  · change ((outerLeft.lo + outerRight.lo : ℤ) : ℚ) / (M : ℚ) ≤ innerLeft.lo + innerRight.lo
+    simpa only [Int.cast_add, add_div] using add_le_add left.lower right.lower
+  · change innerLeft.hi + innerRight.hi ≤ ((outerLeft.hi + outerRight.hi : ℤ) : ℚ) / (M : ℚ)
+    simpa only [Int.cast_add, add_div] using add_le_add left.upper right.upper
 
 private theorem Encloses.neg {outer : SI} {inner : IntervalRat} (covered : Encloses outer inner) :
     Encloses (SI.neg outer) inner.neg := by
   constructor
-  · simpa only [SI.neg, Int.cast_neg, neg_div, IntervalRat.neg] using neg_le_neg covered.upper
-  · simpa only [SI.neg, Int.cast_neg, neg_div, IntervalRat.neg] using neg_le_neg covered.lower
+  · change ((-outer.hi : ℤ) : ℚ) / (M : ℚ) ≤ -inner.hi
+    simpa only [Int.cast_neg, neg_div] using neg_le_neg covered.upper
+  · change -inner.lo ≤ ((-outer.lo : ℤ) : ℚ) / (M : ℚ)
+    simpa only [Int.cast_neg, neg_div] using neg_le_neg covered.lower
 
 private theorem floor_grid_le (scaled : ℤ) :
     ((scaled / M : ℤ) : ℚ) / (M : ℚ) ≤ (scaled : ℚ) / (M : ℚ) ^ 2 := by
@@ -148,12 +154,18 @@ private theorem Encloses.mul {outerLeft outerRight : SI} {innerLeft innerRight :
   have multiplied := leftCovered.mul rightCovered
   constructor
   · apply le_trans _ multiplied.lower
-    simp only [SI.mul, imin_eq_min, leftInterval, rightInterval, IntervalRat.mul, toInterval,
+    rw [show (leftInterval.mul rightInterval).lo = IntervalRat.min4
+        (leftInterval.lo * rightInterval.lo) (leftInterval.lo * rightInterval.hi)
+        (leftInterval.hi * rightInterval.lo) (leftInterval.hi * rightInterval.hi) from rfl]
+    simp only [SI.mul, imin_eq_min, leftInterval, rightInterval, toInterval,
       IntervalRat.min4, div_mul_div_comm, ← pow_two, ← Int.cast_mul, min_div_div_right
       (sq_nonneg (M : ℚ)), ← Int.cast_min]
     exact floor_grid_le _
   · apply le_trans multiplied.upper
-    simp only [SI.mul, imax_eq_max, leftInterval, rightInterval, IntervalRat.mul, toInterval,
+    rw [show (leftInterval.mul rightInterval).hi = IntervalRat.max4
+        (leftInterval.lo * rightInterval.lo) (leftInterval.lo * rightInterval.hi)
+        (leftInterval.hi * rightInterval.lo) (leftInterval.hi * rightInterval.hi) from rfl]
+    simp only [SI.mul, imax_eq_max, leftInterval, rightInterval, toInterval,
       IntervalRat.max4, div_mul_div_comm, ← pow_two, ← Int.cast_mul, max_div_div_right
       (sq_nonneg (M : ℚ)), ← Int.cast_max]
     exact le_ceil_grid _
@@ -164,9 +176,10 @@ def excludesZero (interval : SI) : Bool := decide (interval.hi < 0 ∨ 0 < inter
 private theorem Encloses.excludesZero {outer : SI} {inner : IntervalRat}
     (enclosed : Encloses outer inner) (excluded : excludesZero outer = true) :
     intervalExcludesZero inner = true := by
-  simp only [FixedPointResiduals.excludesZero, intervalExcludesZero,
-    decide_eq_true_eq] at excluded ⊢
-  rcases excluded with negative | positive
+  have hrat : outer.hi < 0 ∨ 0 < outer.lo := of_decide_eq_true excluded
+  change decide (inner.hi < 0 ∨ 0 < inner.lo) = true
+  rw [decide_eq_true_eq]
+  rcases hrat with negative | positive
   · exact Or.inl (enclosed.upper.trans_lt (div_neg_of_neg_of_pos (by exact_mod_cast negative)
       scale_pos))
   · exact Or.inr ((div_pos (by exact_mod_cast positive) scale_pos).trans_le enclosed.lower)
@@ -754,13 +767,19 @@ private theorem ofRat_encloses (interval : IntervalRat) :
 private theorem Encloses.add {a b : SI} {x y : IntervalRat}
     (left : Encloses a x) (right : Encloses b y) :
     Encloses (SI.add a b) (x.add y) := by
-  simpa only [Encloses, SI.add, IntervalRat.add, Int.cast_add, add_div]
-    using And.intro (add_le_add left.1 right.1) (add_le_add left.2 right.2)
+  constructor
+  · change ((a.lo + b.lo : ℤ) : ℚ) / denominator ≤ x.lo + y.lo
+    simpa only [Int.cast_add, add_div] using add_le_add left.1 right.1
+  · change x.hi + y.hi ≤ ((a.hi + b.hi : ℤ) : ℚ) / denominator
+    simpa only [Int.cast_add, add_div] using add_le_add left.2 right.2
 
 private theorem Encloses.neg {a : SI} {x : IntervalRat} (h : Encloses a x) :
     Encloses (SI.neg a) x.neg := by
-  simpa only [Encloses, SI.neg, IntervalRat.neg, Int.cast_neg, neg_div]
-    using And.intro (neg_le_neg h.2) (neg_le_neg h.1)
+  constructor
+  · change ((-a.hi : ℤ) : ℚ) / denominator ≤ -x.hi
+    simpa only [Int.cast_neg, neg_div] using neg_le_neg h.2
+  · change -x.lo ≤ ((-a.lo : ℤ) : ℚ) / denominator
+    simpa only [Int.cast_neg, neg_div] using neg_le_neg h.1
 
 private theorem Encloses.trans {outer : SI} {middle inner : IntervalRat}
     (first : Encloses outer middle) (second : Covers middle inner) :
@@ -805,12 +824,18 @@ private theorem Encloses.mulFull {a b : SI} {x y : IntervalRat}
   have multiplied := leftCovered.mul rightCovered
   constructor
   · apply le_trans _ multiplied.lower
-    simp only [BinaryGrid.mulFull, imin_eq_min, leftInterval, rightInterval, IntervalRat.mul,
+    rw [show (leftInterval.mul rightInterval).lo = IntervalRat.min4
+        (leftInterval.lo * rightInterval.lo) (leftInterval.lo * rightInterval.hi)
+        (leftInterval.hi * rightInterval.lo) (leftInterval.hi * rightInterval.hi) from rfl]
+    simp only [BinaryGrid.mulFull, imin_eq_min, leftInterval, rightInterval,
       decode, IntervalRat.min4, div_mul_div_comm, ← pow_two, ← Int.cast_mul,
       min_div_div_right (sq_nonneg (denominator : ℚ)), ← Int.cast_min]
     exact round_product_down _
   · apply le_trans multiplied.upper
-    simp only [BinaryGrid.mulFull, imax_eq_max, leftInterval, rightInterval, IntervalRat.mul,
+    rw [show (leftInterval.mul rightInterval).hi = IntervalRat.max4
+        (leftInterval.lo * rightInterval.lo) (leftInterval.lo * rightInterval.hi)
+        (leftInterval.hi * rightInterval.lo) (leftInterval.hi * rightInterval.hi) from rfl]
+    simp only [BinaryGrid.mulFull, imax_eq_max, leftInterval, rightInterval,
       decode, IntervalRat.max4, div_mul_div_comm, ← pow_two, ← Int.cast_mul,
       max_div_div_right (sq_nonneg (denominator : ℚ)), ← Int.cast_max]
     exact round_product_up _
@@ -877,14 +902,18 @@ private theorem Encloses.scaleNonnegative {value : ℚ} {outer : SI} {inner : In
     simpa only [Int.cast_neg, Int.mul_neg, mul_neg, neg_neg] using
       neg_le_neg (floor_bound (-endpoint))
   have ordered := mul_le_mul_of_nonneg_left inner.le nonnegative
-  simp only [Encloses, BinaryGrid.scaleNonnegative, SI.divn, IntervalRat.mul,
-    IntervalRat.singleton,
-    IntervalRat.min4, IntervalRat.max4, min_eq_left ordered, max_eq_right ordered,
-    min_self, max_self]
   constructor
-  · exact (div_le_div_of_nonneg_right (floor_bound _) denominator_pos.le).trans
+  · rw [show ((IntervalRat.singleton value).mul inner).lo = IntervalRat.min4
+        (value * inner.lo) (value * inner.hi) (value * inner.lo) (value * inner.hi) from rfl]
+    simp only [BinaryGrid.scaleNonnegative, SI.divn, IntervalRat.min4, min_eq_left ordered,
+      min_self]
+    exact (div_le_div_of_nonneg_right (floor_bound _) denominator_pos.le).trans
       (by rw [mul_div_assoc]; exact mul_le_mul_of_nonneg_left covered.1 nonnegative)
-  · refine le_trans (mul_le_mul_of_nonneg_left covered.2 nonnegative) ?_
+  · rw [show ((IntervalRat.singleton value).mul inner).hi = IntervalRat.max4
+        (value * inner.lo) (value * inner.hi) (value * inner.lo) (value * inner.hi) from rfl]
+    simp only [BinaryGrid.scaleNonnegative, SI.divn, IntervalRat.max4, max_eq_right ordered,
+      max_self]
+    refine le_trans (mul_le_mul_of_nonneg_left covered.2 nonnegative) ?_
     rw [← mul_div_assoc]
     exact div_le_div_of_nonneg_right (ceil_bound _) denominator_pos.le
 
@@ -1242,10 +1271,14 @@ private theorem unitInterval_covers_square {input : IntervalRat} (nonnegative : 
   have product_le_one {a b : ℚ} (ha : a ≤ 1) (hb : b ≤ 1) (hb0 : 0 ≤ b) :
       a * b ≤ 1 := (mul_le_mul_of_nonneg_right ha hb0).trans (by simpa only [one_mul] using hb)
   constructor
-  · simp only [unitInterval, IntervalRat.mul, IntervalRat.min4, le_min_iff]
+  · change 0 ≤ IntervalRat.min4 (input.lo * input.lo) (input.lo * input.hi)
+      (input.hi * input.lo) (input.hi * input.hi)
+    simp only [IntervalRat.min4, le_min_iff]
     exact ⟨⟨mul_nonneg nonnegative nonnegative, mul_nonneg nonnegative upperNonnegative⟩,
       ⟨mul_nonneg upperNonnegative nonnegative, mul_nonneg upperNonnegative upperNonnegative⟩⟩
-  · simp only [unitInterval, IntervalRat.mul, IntervalRat.max4, max_le_iff]
+  · change IntervalRat.max4 (input.lo * input.lo) (input.lo * input.hi)
+      (input.hi * input.lo) (input.hi * input.hi) ≤ 1
+    simp only [IntervalRat.max4, max_le_iff]
     exact ⟨⟨product_le_one lowerAtMostOne lowerAtMostOne nonnegative,
       product_le_one lowerAtMostOne atMostOne upperNonnegative⟩,
       ⟨product_le_one atMostOne lowerAtMostOne nonnegative,
@@ -1637,23 +1670,31 @@ private theorem Segment.endpoints_bisect (segment : Segment) (high : Bool) :
 
 instance : DyadicCell e24PhiBelowRoot :=
   ⟨100000, by decide, ⟨0, 3910⟩, ⟨0, 80000⟩,
-    (by constructor <;> norm_num [Segment.endpoints, e24PhiBelowRoot]),
-    (by constructor <;> norm_num [Segment.endpoints, e24PhiBelowRoot])⟩
+    ⟨by change ((0 : ℤ) : ℚ) / 100000 = 0; norm_num,
+      by change ((0 + 3910 : ℤ) : ℚ) / 100000 = 391 / 10000; norm_num⟩,
+    ⟨by change ((0 : ℤ) : ℚ) / 100000 = 0; norm_num,
+      by change ((0 + 80000 : ℤ) : ℚ) / 100000 = 4 / 5; norm_num⟩⟩
 
 instance : DyadicCell e24PhiAboveRoot :=
   ⟨100000, by decide, ⟨3925, 76075⟩, ⟨0, 80000⟩,
-    (by constructor <;> norm_num [Segment.endpoints, e24PhiAboveRoot]),
-    (by constructor <;> norm_num [Segment.endpoints, e24PhiAboveRoot])⟩
+    ⟨by change ((3925 : ℤ) : ℚ) / 100000 = 157 / 4000; norm_num,
+      by change ((3925 + 76075 : ℤ) : ℚ) / 100000 = 4 / 5; norm_num⟩,
+    ⟨by change ((0 : ℤ) : ℚ) / 100000 = 0; norm_num,
+      by change ((0 + 80000 : ℤ) : ℚ) / 100000 = 4 / 5; norm_num⟩⟩
 
 instance : DyadicCell e24ThetaBelowRoot :=
   ⟨100000, by decide, ⟨0, 80000⟩, ⟨0, 68113⟩,
-    (by constructor <;> norm_num [Segment.endpoints, e24ThetaBelowRoot]),
-    (by constructor <;> norm_num [Segment.endpoints, e24ThetaBelowRoot])⟩
+    ⟨by change ((0 : ℤ) : ℚ) / 100000 = 0; norm_num,
+      by change ((0 + 80000 : ℤ) : ℚ) / 100000 = 4 / 5; norm_num⟩,
+    ⟨by change ((0 : ℤ) : ℚ) / 100000 = 0; norm_num,
+      by change ((0 + 68113 : ℤ) : ℚ) / 100000 = 68113 / 100000; norm_num⟩⟩
 
 instance : DyadicCell e24ThetaAboveRoot :=
   ⟨100000, by decide, ⟨0, 80000⟩, ⟨68138, 11862⟩,
-    (by constructor <;> norm_num [Segment.endpoints, e24ThetaAboveRoot]),
-    (by constructor <;> norm_num [Segment.endpoints, e24ThetaAboveRoot])⟩
+    ⟨by change ((0 : ℤ) : ℚ) / 100000 = 0; norm_num,
+      by change ((0 + 80000 : ℤ) : ℚ) / 100000 = 4 / 5; norm_num⟩,
+    ⟨by change ((68138 : ℤ) : ℚ) / 100000 = 34069 / 50000; norm_num,
+      by change ((68138 + 11862 : ℤ) : ℚ) / 100000 = 4 / 5; norm_num⟩⟩
 
 instance {cell : AngleCell} [data : DyadicCell cell] : DyadicCell (childLL cell) :=
   data.child false false

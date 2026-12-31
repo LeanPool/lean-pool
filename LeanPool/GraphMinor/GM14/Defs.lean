@@ -227,8 +227,8 @@ def IsHPath {α : Type v} {β : Type w} (G H P : Graph α β) : Prop :=
 def OccurInCircuitOrder (C : Drawing S) (a b c d : S) : Prop :=
   ∃ φ : Circle ≃ₜ C.U,
     ∃ (t₁ t₂ t₃ t₄ : ℝ), 0 ≤ t₁ ∧ t₁ < t₂ ∧ t₂ < t₃ ∧ t₃ < t₄ ∧ t₄ < 2 * Real.pi ∧
-      (φ (Circle.exp t₁)).1 = a ∧ (φ (Circle.exp t₂)).1 = b ∧
-      (φ (Circle.exp t₃)).1 = c ∧ (φ (Circle.exp t₄)).1 = d
+      (φ (Circle.exp t₁)).val = a ∧ (φ (Circle.exp t₂)).val = b ∧
+      (φ (Circle.exp t₃)).val = c ∧ (φ (Circle.exp t₄)).val = d
 
 /-- An embedding `η` of a drawing `H` in `Σ` as a subgraph `imageGraph ≤ G` of an abstract graph
 `G : Graph α β` (Graph Minors XIV, Section 3, page 28; Graph Minors XV, Section 1, page 114). -/

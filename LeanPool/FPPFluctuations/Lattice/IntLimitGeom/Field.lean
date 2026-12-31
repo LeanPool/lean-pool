@@ -109,7 +109,7 @@ private theorem int_limitGeom_measurable_of_open_hit
   have hcontain (U : Set X) (hU : IsOpen U) : MeasurableSet {ω | (f ω : Set X) ⊆ U} := by
     let R := {r : ℚ // 0 < r}
     let miss : R → Set Ω := fun r =>
-      {ω | ((f ω : Set X) ∩ Metric.thickening (r.1 : ℝ) Uᶜ).Nonempty}ᶜ
+      {ω | ((f ω : Set X) ∩ Metric.thickening (r.val : ℝ) Uᶜ).Nonempty}ᶜ
     have heq : {ω | (f ω : Set X) ⊆ U} = ⋃ r, miss r := by
       ext ω
       rw [mem_iUnion]
@@ -126,7 +126,7 @@ private theorem int_limitGeom_measurable_of_open_hit
       · rintro ⟨r, hr⟩
         intro x hx
         by_contra hxU
-        have hrpos : 0 < (r.1 : ℝ) := Rat.cast_pos.mpr r.2
+        have hrpos : 0 < (r.val : ℝ) := Rat.cast_pos.mpr r.property
         exact hr ⟨x, hx, Metric.self_subset_thickening hrpos _ hxU⟩
     rw [heq]
     exact MeasurableSet.iUnion fun _ => (hhit _ Metric.isOpen_thickening).compl

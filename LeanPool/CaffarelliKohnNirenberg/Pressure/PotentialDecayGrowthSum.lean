@@ -71,7 +71,7 @@ theorem memLp_volume_of_memLp_restrict_of_support {h : Vec3 → ℝ} {s : Set Ve
     (hmeas : AEStronglyMeasurable h volume) (hsupp : Function.support h ⊆ s)
     (hh : MemLp h (ENNReal.ofReal (3 / 2 : ℝ)) (volume.restrict s)) :
     MemLp h (ENNReal.ofReal (3 / 2 : ℝ)) volume := by
-  rw [memLp_iff] at hh ⊢
+  rw [memLp_iff_eLpNorm_of_ne_zero (ENNReal.ofReal_pos.mpr (by norm_num)).ne'] at hh ⊢
   rwa [eLpNorm_restrict_eq_of_support_subset hmeas hsupp] at hh
 
 /-- If `f` and `g` obey local `L^{3/2}` growth bounds with constants `C` and

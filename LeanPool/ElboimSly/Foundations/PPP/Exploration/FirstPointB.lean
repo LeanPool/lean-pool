@@ -36,7 +36,7 @@ theorem exists_grid_good (hP : IsProbe μ R h) {δ : ℝ≥0} (hδ : 0 < δ) :
   · rw [hMh, ← ENNReal.coe_mul]
     refine ENNReal.coe_le_coe.2 ?_
     rw [div_mul_eq_mul_div, div_le_iff₀ (by positivity)]
-    nlinarith [M.2]
+    nlinarith [M.val_nonneg]
   · have hi' := Finset.mem_Icc.1 hi
     exact hcell i hi'.1 hi'.2
 

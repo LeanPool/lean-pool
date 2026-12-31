@@ -48,6 +48,6 @@ structure Garden (w : ℕ) where
   pair_pair : ∀ ℓ, pair (pair ℓ) = ℓ
   pair_eq_iff : ∀ ℓ, pair ℓ = ℓ ↔ mark ℓ ≠ none
   /-- paired leaves have opposite signs -/
-  pair_sign : ∀ ℓ, pair ℓ ≠ ℓ → nodeSign sig (pair ℓ).1 = -nodeSign sig ℓ.1
+  pair_sign : ∀ ℓ, pair ℓ ≠ ℓ → nodeSign sig (pair ℓ).val = -nodeSign sig ℓ.val
 
 end WaveTurbulence

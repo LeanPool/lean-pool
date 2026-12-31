@@ -90,7 +90,7 @@ theorem loss_choice {n : ℕ} (hn : 1 ≤ n) {alpha T : ℝ}
         alpha / (2 * p11C n) * ((Real.pi * T) ^ n)⁻¹ := by
       have : -Real.pi * T * d = -(Real.log (2 * p11C n / alpha) + n * Real.log (Real.pi * T)) := by
         rw [← hπTd]; ring
-      rw [this, Real.exp_neg, Real.exp_add, Real.exp_log h2c, Real.exp_nat_mul,
+      rw [this, Real.exp_neg, Real.exp_add, Real.exp_log h2c, Real.exp_natCast_mul,
         Real.exp_log hu0]
       field_simp
     have hX : ((Real.pi * T) ^ n)⁻¹ ≤ 1 :=

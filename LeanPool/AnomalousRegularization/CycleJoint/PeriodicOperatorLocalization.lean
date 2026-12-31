@@ -111,8 +111,8 @@ theorem weighted_dimFlux_joint_measurable (F : ChartedFamily ι h D P Ctx)
       F.weight p t • F.dimFlux ν e E p c v u γ d I t yz.1 yz.2) := by
     change Measurable (fun t : Set.Icc tS tZ => F.weight p t •
       ((ν * e ^ (d - 2)) • F.flux p c v u γ d I t (E⁻¹ • yz.1) yz.2))
-    exact ((hwmeas p).comp measurable_subtype_coe).smul
-      (((hmeas p c v u γ d I (E⁻¹ • yz.1) yz.2).comp measurable_subtype_coe).const_smul
+    exact ((hwmeas p).comp measurable_subtypeVal).smul
+      (((hmeas p c v u γ d I (E⁻¹ • yz.1) yz.2).comp measurable_subtypeVal).const_smul
         (ν * e ^ (d - 2)))
   exact (measurable_uncurry_of_continuous_of_measurable hc hm).comp measurable_swap
 

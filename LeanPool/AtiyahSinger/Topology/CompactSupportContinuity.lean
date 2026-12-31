@@ -122,7 +122,7 @@ theorem compactSupportKZeroOpenExtension_eq_zero_iff (i : ι)
     compactSupportKZeroOpenExtension (U i) (hU i) a = 0 ↔
       ∃ j : ι, ∃ hij : U i ⊆ U j,
         compactSupportKZeroOpenPushforward (Set.inclusion hij)
-          (.inclusion hij ((hU i).preimage continuous_subtype_val)) a = 0 := by
+          (.inclusion hij ((hU i).preimage continuous_subtypeVal)) a = 0 := by
   /- Stage 1: choose a compact window inside U_i representing a. Interpret its
   extension as a class relative to a closed neighborhood of infinity in X-plus.
   Global vanishing and KA II.4.22(b) give zero after shrinking that neighborhood.
@@ -147,11 +147,11 @@ theorem compactSupportKZeroOpenExtension_eq_zero_iff (i : ι)
         v.comp (collapse j) = collapse i ∧
         ∀ z : CompactSupportKZero (U i),
           (compactSupportKZeroOpenPushforward (Set.inclusion hij)
-            (.inclusion hij ((hU i).preimage continuous_subtype_val)) z).val =
+            (.inclusion hij ((hU i).preimage continuous_subtypeVal)) z).val =
               complexKZeroPullback v z.val := by
     let f : U i → U j := Set.inclusion hij
     have hf : IsOpenEmbedding f :=
-      .inclusion hij ((hU i).preimage continuous_subtype_val)
+      .inclusion hij ((hU i).preimage continuous_subtypeVal)
     let := hf.isOpen_range.locallyCompactSpace
     let e := hf.isEmbedding.toHomeomorph
     let inverse : C(Set.range f, U i) := ⟨e.symm, e.symm.continuous⟩

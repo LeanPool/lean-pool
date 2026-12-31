@@ -385,8 +385,7 @@ on an open set `V ⊆ ℂ` and the distributional `∂Bar`-derivative of `f` van
 on `V` — the integral of `f` against `∂Barφ` is zero for every smooth compactly
 supported complex test function `φ` with support in `V` — then `f` is
 holomorphic on `V`. -/
-theorem weyl_lemma_on_of_test {V : Set ℂ} {f : ℂ → ℂ} (hV : IsOpen V)
-    (hf : ContinuousOn f V)
+theorem weyl_lemma_on_of_test {V : Set ℂ} {f : ℂ → ℂ} (hV : IsOpen V) (hf : ContinuousOn f V)
     (htest : ∀ φ : ℂ → ℂ, ContDiff ℝ ∞ φ → HasCompactSupport φ →
       tsupport φ ⊆ V → ∫ z, dzbar φ z * f z = 0) :
     DifferentiableOn ℂ f V := by
@@ -446,8 +445,7 @@ theorem weyl_lemma_on_of_test {V : Set ℂ} {f : ℂ → ℂ} (hV : IsOpen V)
   have hstep : ∀ (n : ℕ) (z v : ℂ), (fderiv ℝ (fn n) z) v
       = ∫ u, ((fderiv ℝ (ρ n) (z - u)) v) • F u := by
     intro n z v
-    have hderiv : HasFDerivAt (fn n)
-        (MeasureTheory.convolution (fderiv ℝ (ρ n)) F (L.precompL ℂ)
+    have hderiv : HasFDerivAt (fn n) (MeasureTheory.convolution (fderiv ℝ (ρ n)) F (L.precompL ℂ)
           MeasureTheory.volume z) z :=
       HasCompactSupport.hasFDerivAt_convolution_left L (hρsupp n) (hρ_one n) hFloc z
     rw [hderiv.fderiv]
@@ -497,29 +495,25 @@ theorem weyl_lemma_on_of_test {V : Set ℂ} {f : ℂ → ℂ} (hV : IsOpen V)
       exact h2.le
     have hψ_tsuppV : tsupport ψ ⊆ V := hψ_tsub.trans ((hcball z hz n).trans hballV)
     -- Chain rule: the Fréchet derivative of the translated coerced bump.
-    have hψ_fderiv : ∀ (u v : ℂ), (fderiv ℝ ψ u) v
-        = -(((fderiv ℝ (ρ n) (z - u)) v : ℝ) : ℂ) := by
+    have hψ_fderiv : ∀ (u v : ℂ), (fderiv ℝ ψ u) v = -(((fderiv ℝ (ρ n) (z - u)) v : ℝ) : ℂ) := by
       intro u v
       have hsub : HasFDerivAt (fun w : ℂ => z - w) (-ContinuousLinearMap.id ℝ ℂ) u := by
         simpa using (hasFDerivAt_id u).const_sub z
       have hcomp : HasFDerivAt (fun w : ℂ => ρ n (z - w))
           ((fderiv ℝ (ρ n) (z - u)).comp (-ContinuousLinearMap.id ℝ ℂ)) u :=
         (hρ_diff n (z - u)).hasFDerivAt.comp u hsub
-      have hψd : HasFDerivAt ψ
-          (Complex.ofRealCLM.comp
+      have hψd : HasFDerivAt ψ (Complex.ofRealCLM.comp
             ((fderiv ℝ (ρ n) (z - u)).comp (-ContinuousLinearMap.id ℝ ℂ))) u :=
         (Complex.ofRealCLM.hasFDerivAt).comp u hcomp
       rw [hψd.fderiv]
       simp
-    have hψ_dzbar : ∀ u : ℂ, dzbar ψ u
-        = -(1/2 : ℂ) * ((((fderiv ℝ (ρ n) (z - u)) 1 : ℝ) : ℂ)
+    have hψ_dzbar : ∀ u : ℂ, dzbar ψ u = -(1/2 : ℂ) * ((((fderiv ℝ (ρ n) (z - u)) 1 : ℝ) : ℂ)
             + Complex.I * (((fderiv ℝ (ρ n) (z - u)) Complex.I : ℝ) : ℂ)) := by
       intro u
       rw [dzbar, hψ_fderiv u 1, hψ_fderiv u Complex.I]
       ring
     -- The derivative of the bump vanishes off the mollification zone.
-    have hoff : ∀ u : ℂ, u ∉ Metric.closedBall z ((φB n).rOut) →
-        fderiv ℝ (ρ n) (z - u) = 0 := by
+    have hoff : ∀ u : ℂ, u ∉ Metric.closedBall z ((φB n).rOut) → fderiv ℝ (ρ n) (z - u) = 0 := by
       intro u hu
       have h1 : z - u ∉ tsupport (ρ n) := by
         simp only [hρdef]

@@ -958,7 +958,7 @@ theorem lpNorm_truncateₗ_u_le_second {S : DyadicCube d} (hS : (D.second R hR h
     (subset_refl _)] at h'
   have hu := D.integral_u_rpow_le hgoodR
   refine TestFun.lpNorm_le_rpow_of_integral_le (TestFun.truncateₗ S D.u) hq0 ?_
-  rw [← lpNorm_rpow_eq_integral hq0 (TestFun.memLp (TestFun.truncateₗ S D.u).2 _),
+  rw [← lpNorm_rpow_eq_integral hq0 (TestFun.memLp (TestFun.truncateₗ S D.u).property _),
     TestFun.lpNorm_truncateₗ_rpow S D.u hq0]
   calc ∫ x in S.toSet, |(D.u : (Fin d → ℝ) → ℝ) x| ^ D.q
       ≤ D.CGs * (S.vol / R.vol) * ∫ x in R.toSet, |(D.u : (Fin d → ℝ) → ℝ) x| ^ D.q := h'
@@ -983,7 +983,8 @@ theorem FP_le_of_avg {S Q' : DyadicCube d} {C : ℝ} (hC : 0 ≤ C)
     have h2 := TestFun.lpNorm_le_rpow_of_integral_le (TestFun.truncateₗ S (D.g j)) (hpj j)
       (C := C * (S.vol / Q'.vol) *
         lpNorm (TestFun.truncateₗ Q' (D.g j) : (Fin d → ℝ) → ℝ) (D.p.p j) ^ D.p.p j) (by
-        rw [← lpNorm_rpow_eq_integral (hpj j) (TestFun.memLp (TestFun.truncateₗ S (D.g j)).2 _),
+        rw [← lpNorm_rpow_eq_integral (hpj j) (TestFun.memLp (TestFun.truncateₗ S (D.g j)).property
+            _),
           TestFun.lpNorm_truncateₗ_rpow S (D.g j) (hpj j),
           TestFun.lpNorm_truncateₗ_rpow Q' (D.g j) (hpj j)]
         exact h j hj)
@@ -2739,8 +2740,8 @@ theorem lpNorm_theta_rpow_le :
   have hr0 : 0 < D.r := zero_lt_one.trans D.hr
   have hε := D.ε_pos
   have hB : 0 ≤ D.B := by linarith [D.hB]
-  rw [lpNorm_rpow_eq_integral hr0 (TestFun.memLp (D.theta hR hRs hFR).2 _),
-    lpNorm_rpow_eq_integral hr0 (TestFun.memLp (D.Theta hR hRs hFR).2 _),
+  rw [lpNorm_rpow_eq_integral hr0 (TestFun.memLp (D.theta hR hRs hFR).property _),
+    lpNorm_rpow_eq_integral hr0 (TestFun.memLp (D.Theta hR hRs hFR).property _),
     D.integral_abs_rpow_eq_sum_partR hR hRs hFR (D.theta_supportedOn hR hRs hFR) hr0,
     D.integral_abs_rpow_eq_sum_partR hR hRs hFR (D.Theta_supportedOn hR hRs hFR) hr0,
     Finset.mul_sum]
@@ -2788,7 +2789,7 @@ theorem lpNorm_theta_le :
   have hC : 0 ≤ 2 ^ d * D.B / D.ε := by positivity
   have h := TestFun.lpNorm_le_rpow_of_integral_le (D.theta hR hRs hFR) hr0
     (C := 2 ^ d * D.B / D.ε * lpNorm (D.Theta hR hRs hFR : (Fin d → ℝ) → ℝ) D.r ^ D.r) (by
-      rw [← lpNorm_rpow_eq_integral hr0 (TestFun.memLp (D.theta hR hRs hFR).2 _)]
+      rw [← lpNorm_rpow_eq_integral hr0 (TestFun.memLp (D.theta hR hRs hFR).property _)]
       exact D.lpNorm_theta_rpow_le hR hRs hFR)
   refine h.trans (le_of_eq ?_)
   rw [Real.mul_rpow hC (Real.rpow_nonneg (lpNorm_nonneg _ _) _), one_div,
@@ -3327,9 +3328,10 @@ theorem outerMeasure_badTrees_le (hf : Integrable f volume) {lam : ℝ} (hlam : 
     refine iSup_le fun s => ?_
     rw [← ENNReal.ofReal_sum_of_nonneg fun Q _ => (DyadicCube.vol_pos _).le]
     apply ENNReal.ofReal_le_ofReal
-    refine sum_vol_le_of_lt_abs_avg s (fun Q => (Q : DyadicCube d)) ?_ hf hlam fun Q _ => Q.2.1
+    refine sum_vol_le_of_lt_abs_avg s (fun Q => (Q : DyadicCube d)) ?_ hf hlam fun Q _ =>
+        Q.property.1
     intro Q _ R _ hne
-    exact maxBad_disjoint Q.2 R.2 fun h => hne (Subtype.ext h)
+    exact maxBad_disjoint Q.property R.property fun h => hne (Subtype.ext h)
 
 /-- (2.69) at `p = 1` in weak form: `μ(S_∞(E f) > λ) ≤ ‖f‖₁/λ` (paper, p. 57–58). [PROVED] -/
 theorem superlevel_martAvg_le (hd : d ≠ 0) (hf : Integrable f volume) {lam : ℝ}
@@ -3343,7 +3345,7 @@ theorem outerWeakL1Norm_martAvg_le (hd : d ≠ 0) (hf : Integrable f volume) :
     outerWeakLpNorm sizeInf 1 (fun T => martAvg T f) ≤ ENNReal.ofReal (∫ x, |f x|) := by
   simp only [outerWeakLpNorm, div_one, Real.rpow_one, ENNReal.rpow_one]
   refine iSup_le fun lam => ?_
-  have hlam : 0 < (lam : ℝ) := lam.2
+  have hlam : 0 < (lam : ℝ) := lam.property
   calc ENNReal.ofReal (lam : ℝ) * superlevel sizeInf (fun T => martAvg T f) lam
       ≤ ENNReal.ofReal (lam : ℝ) * ENNReal.ofReal ((∫ x, |f x|) / lam) := by
         have hb := superlevel_martAvg_le hd hf hlam
@@ -3622,7 +3624,7 @@ theorem sum_dsq_stopped_le_finset (hd : d ≠ 0) (hf : Integrable f volume) {lam
   · refine le_trans (le_of_eq (Finset.sum_eq_zero fun Q _ => ?_)) hC
     obtain ⟨R, hR, hTR⟩ := hT
     have hQ' : (Q : DyadicCube d) ∈ badTrees (fun x => |f x|) lam :=
-      ⟨R, hR, (DyadicCube.mem_tree.mp Q.2).trans hTR⟩
+      ⟨R, hR, (DyadicCube.mem_tree.mp Q.property).trans hTR⟩
     simp [hQ']
   · set F : Finset (DyadicCube d) := s.map (Function.Embedding.subtype _) with hF
     have hsum : ∑ Q ∈ s, (if (Q : DyadicCube d) ∉ badTrees (fun x => |f x|) lam then
@@ -3631,7 +3633,7 @@ theorem sum_dsq_stopped_le_finset (hd : d ≠ 0) (hf : Integrable f volume) {lam
           dsq Q f := by
       rw [Finset.sum_filter, hF, Finset.sum_map]
       refine Finset.sum_congr rfl fun Q _ => ?_
-      have hQT : (Q : DyadicCube d).toSet ⊆ T.toSet := DyadicCube.mem_tree.mp Q.2
+      have hQT : (Q : DyadicCube d).toSet ⊆ T.toSet := DyadicCube.mem_tree.mp Q.property
       simp [hQT]
     rw [hsum]
     have key := sum_dsq_stopped_le hd hf hlam F (F.sup fun Q => (T.m - Q.m).toNat) T hT (by
@@ -3697,7 +3699,7 @@ theorem outerWeakL1Norm_martDiff_le (hd : d ≠ 0) (hf : Integrable f volume) :
   have h2d : (0 : ℝ) < 2 ^ d := by positivity
   simp only [outerWeakLpNorm, div_one, Real.rpow_one, ENNReal.rpow_one]
   refine iSup_le fun mu => ?_
-  have hmu : 0 < (mu : ℝ) := mu.2
+  have hmu : 0 < (mu : ℝ) := mu.property
   have hlam : 0 < (mu : ℝ) / 2 ^ d := div_pos hmu h2d
   have hmu' : (2 : ℝ) ^ d * ((mu : ℝ) / 2 ^ d) = mu := by
     rw [mul_div_assoc', mul_div_cancel_left₀ _ h2d.ne']
@@ -3985,20 +3987,16 @@ theorem marcConst_nonneg {A₁ A₂ p : ℝ} (hA₁ : 0 ≤ A₁) (hA₂ : 0 ≤
 `(1,1)` with constant `A₁` and of strong type `(∞,∞)` with constant `A₂` with respect to a
 monotone subadditive size `S`, satisfies `‖Op f‖_{L^p(X,κ,S)} ≤ C ‖f‖_p` for `1 < p < ∞`.
 [PROVED] -/
-theorem marcinkiewicz_core (S : Size d) (Op : ((Fin d → ℝ) → ℝ) → DyadicCube d → ℝ)
-    (hS_mono : ∀ F G : DyadicCube d → ℝ, ∀ T, (∀ Q, ‖F Q‖ₑ ≤ ‖G Q‖ₑ) → S F T ≤ S G T)
-    (hS_add : ∀ F G : DyadicCube d → ℝ, ∀ T, S (F + G) T ≤ S F T + S G T)
-    (hOp : ∀ f g : (Fin d → ℝ) → ℝ, Integrable f volume → MemLp g ⊤ volume →
-      ∀ Q, |Op (f + g) Q| ≤ |Op f Q| + |Op g Q|)
-    {A₁ A₂ : ℝ} (hA₁ : 0 ≤ A₁) (hA₂ : 0 ≤ A₂)
-    (hweak : ∀ f : (Fin d → ℝ) → ℝ, Integrable f volume → ∀ lam : ℝ, 0 < lam →
-      superlevel S (Op f) lam ≤ ENNReal.ofReal (A₁ * (∫ x, ‖f x‖) / lam))
-    (hstrong : ∀ f : (Fin d → ℝ) → ℝ, MemLp f ⊤ volume → ∀ T,
-      S (Op f) T ≤ ENNReal.ofReal A₂ * eLpNorm f ⊤ volume)
-    {p : ℝ} (hp : 1 < p) (f : (Fin d → ℝ) → ℝ) (hfm : Measurable f)
-    (hf : MemLp f (ENNReal.ofReal p) volume) :
-    outerLpNorm S p (Op f) ≤
-      ENNReal.ofReal (marcConst A₁ A₂ p) * eLpNorm f (ENNReal.ofReal p) volume := by
+theorem marcinkiewicz_core (S : Size d) (Op : ((Fin d → ℝ) → ℝ) → DyadicCube d → ℝ) (hS_mono : ∀ F
+    G : DyadicCube d → ℝ, ∀ T, (∀ Q, ‖F Q‖ₑ ≤ ‖G Q‖ₑ) → S F T ≤ S G T) (hS_add : ∀ F G :
+    DyadicCube d → ℝ, ∀ T, S (F + G) T ≤ S F T + S G T) (hOp : ∀ f g : (Fin d → ℝ) → ℝ, Integrable
+    f volume → MemLp g ⊤ volume → ∀ Q, |Op (f + g) Q| ≤ |Op f Q| + |Op g Q|) {A₁ A₂ : ℝ} (hA₁ : 0
+    ≤ A₁) (hA₂ : 0 ≤ A₂) (hweak : ∀ f : (Fin d → ℝ) → ℝ, Integrable f volume → ∀ lam : ℝ, 0 < lam
+    → superlevel S (Op f) lam ≤ ENNReal.ofReal (A₁ * (∫ x, ‖f x‖) / lam)) (hstrong : ∀ f : (Fin d
+    → ℝ) → ℝ, MemLp f ⊤ volume → ∀ T, S (Op f) T ≤ ENNReal.ofReal A₂ * eLpNorm f ⊤ volume) {p : ℝ}
+    (hp : 1 < p) (f : (Fin d → ℝ) → ℝ) (hfm : Measurable f) (hf : MemLp f (ENNReal.ofReal p)
+    volume) : outerLpNorm S p (Op f) ≤ ENNReal.ofReal (marcConst A₁ A₂ p) * eLpNorm f
+    (ENNReal.ofReal p) volume := by
   set c : ℝ := 1 / (2 * (A₂ + 1)) with hc_def
   have hc : 0 < c := by positivity
   have hA₂c : A₂ * c ≤ 1 / 2 := by
@@ -4011,8 +4009,7 @@ theorem marcinkiewicz_core (S : Size d) (Op : ((Fin d → ℝ) → ℝ) → Dyad
     rw [Ne, ENNReal.ofReal_eq_zero]
     linarith only [hp]
   -- Step 1: the pointwise bound on the superlevel measure
-  have key : ∀ lam : ℝ, 0 < lam →
-      superlevel S (Op f) lam ≤ ENNReal.ofReal (2 * A₁ / lam) *
+  have key : ∀ lam : ℝ, 0 < lam → superlevel S (Op f) lam ≤ ENNReal.ofReal (2 * A₁ / lam) *
         ∫⁻ x, {x | c * lam < ‖f x‖}.indicator (fun x => ‖f x‖ₑ) x := by
     intro lam hlam
     set s : Set (Fin d → ℝ) := {x | c * lam < ‖f x‖} with hs_def
@@ -4026,9 +4023,8 @@ theorem marcinkiewicz_core (S : Size d) (Op : ((Fin d → ℝ) → ℝ) → Dyad
         exact not_lt.mp hx'
       · rw [Set.indicator_of_notMem hx, norm_zero]
         positivity
-    have hsmall : MemLp (sᶜ.indicator f) ⊤ volume :=
-      memLp_top_of_bound (hfm.indicator hs.compl).aestronglyMeasurable _
-        (Filter.Eventually.of_forall hsmall_bound)
+    have hsmall : MemLp (sᶜ.indicator f) ⊤ volume := memLp_top_of_bound (hfm.indicator
+      hs.compl).aestronglyMeasurable _ (Filter.Eventually.of_forall hsmall_bound)
     have hsmall_size : ∀ T, S (Op (sᶜ.indicator f)) T ≤ ENNReal.ofReal (lam / 2) := by
       intro T
       refine (hstrong _ hsmall T).trans ?_
@@ -4184,18 +4180,15 @@ theorem marcinkiewicz_core (S : Size d) (Op : ((Fin d → ℝ) → ℝ) → Dyad
       ENNReal.rpow_one]
   have hcm : marcConst A₁ A₂ p = (p * (2 * A₁ * c ^ (1 - p) / (p - 1))) ^ (1 / p) := by
     rw [marcConst, hc_def]
-  calc outerLpNorm S p (Op f)
-      = (ENNReal.ofReal p * ∫⁻ lam in Set.Ioi (0 : ℝ),
+  calc outerLpNorm S p (Op f) = (ENNReal.ofReal p * ∫⁻ lam in Set.Ioi (0 : ℝ),
           ENNReal.ofReal (lam ^ (p - 1)) * superlevel S (Op f) lam) ^ (1 / p) := rfl
     _ ≤ (ENNReal.ofReal p * (ENNReal.ofReal (2 * A₁ * c ^ (1 - p) / (p - 1)) *
           ∫⁻ x, ‖f x‖ₑ ^ p)) ^ (1 / p) := by gcongr
     _ = ENNReal.ofReal (marcConst A₁ A₂ p) * eLpNorm f (ENNReal.ofReal p) volume := by
-        rw [← hE, ← mul_assoc, ← ENNReal.ofReal_mul hp0.le,
-          ENNReal.mul_rpow_of_nonneg _ _ (by positivity), ← ENNReal.rpow_mul,
-          mul_one_div_cancel hp0.ne', ENNReal.rpow_one, hcm,
-          ENNReal.ofReal_rpow_of_nonneg (mul_nonneg hp0.le (div_nonneg
-            (mul_nonneg (mul_nonneg (by norm_num) hA₁) (Real.rpow_nonneg hc.le _)) hp1.le))
-            (by positivity)]
+        rw [← hE, ← mul_assoc, ← ENNReal.ofReal_mul hp0.le, ENNReal.mul_rpow_of_nonneg _ _ (by
+          positivity), ← ENNReal.rpow_mul, mul_one_div_cancel hp0.ne', ENNReal.rpow_one, hcm,
+          ENNReal.ofReal_rpow_of_nonneg (mul_nonneg hp0.le (div_nonneg (mul_nonneg (mul_nonneg (by
+          norm_num) hA₁) (Real.rpow_nonneg hc.le _)) hp1.le)) (by positivity)]
 
 /-- **Marcinkiewicz interpolation for outer measure spaces.** The same as
 `marcinkiewicz_core` for arbitrary `f ∈ L^p`, provided `Op` only depends on the a.e. class
@@ -5357,10 +5350,10 @@ theorem lemma272 (hd : d ≠ 0) (p q : ℝ) : Lemma272 d p q := by
       ((‖(A * G₃) T‖ₑ + ‖(B * G₃) T‖ₑ + ‖(Cf * G₃) T‖ₑ + ‖(D * G₃) T‖ₑ) *
         ENNReal.ofReal (T : DyadicCube d).vol) := by
     intro T
-    have hT : (T : DyadicCube d).toSet ⊆ R.toSet := DyadicCube.mem_tree.mp T.2
+    have hT : (T : DyadicCube d).toSet ⊆ R.toSet := DyadicCube.mem_tree.mp T.property
     have h : |α T| ≤ C₀ * ((A * G₃) T + (B * G₃) T + (Cf * G₃) T + (D * G₃) T) *
         (T : DyadicCube d).vol := by
-      have h0 := hα T T.2
+      have h0 := hα T T.property
       rw [← martDiff_truncate_of_subset hT f₁, ← martDiff_truncate_of_subset hT f₂,
         ← martAvg_truncate_of_subset hT f₁, ← martAvg_truncate_of_subset hT f₂,
         ← martAvg_truncate_of_subset hT f₃] at h0
@@ -5539,9 +5532,9 @@ theorem lemma272one (hd : d ≠ 0) (p q : ℝ) : Lemma272one d p q := by
   have hpt : ∀ T : R.tree, ‖α T‖ₑ ≤ ENNReal.ofReal C₀ *
       ((‖A T‖ₑ + ‖B T‖ₑ + ‖Cf T‖ₑ + ‖D T‖ₑ) * ENNReal.ofReal (T : DyadicCube d).vol) := by
     intro T
-    have hT : (T : DyadicCube d).toSet ⊆ R.toSet := DyadicCube.mem_tree.mp T.2
+    have hT : (T : DyadicCube d).toSet ⊆ R.toSet := DyadicCube.mem_tree.mp T.property
     have h : |α T| ≤ C₀ * (A T + B T + Cf T + D T) * (T : DyadicCube d).vol := by
-      have h0 := hα T T.2
+      have h0 := hα T T.property
       rw [← martDiff_truncate_of_subset hT f₁, ← martDiff_truncate_of_subset hT f₂,
         ← martAvg_truncate_of_subset hT f₁, ← martAvg_truncate_of_subset hT f₂] at h0
       refine h0.trans_eq ?_

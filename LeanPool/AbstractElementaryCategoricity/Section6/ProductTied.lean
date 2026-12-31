@@ -246,8 +246,7 @@ theorem infra_612_tied_indep_core
     SameGaloisType j₁ j₂ e₁.symm e₂.symm := by
   classical
   have hσlt : σ < μ := (Order.lt_succ σ).trans_le hσμ
-  have hpμ : #p.idx < μ := hpσ.trans_lt hσlt
-  have hqμ : #q.idx < μ := hqσ.trans_lt hσlt
+  have hpμ : #p.idx < μ := hpσ.trans_lt hσlt; have hqμ : #q.idx < μ := hqσ.trans_lt hσlt
   have hpqσ : #(p.idx ⊕ q.idx) ≤ σ := by
     rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
     exact Cardinal.add_le_of_le hσ hpσ hqσ
@@ -262,8 +261,7 @@ theorem infra_612_tied_indep_core
   obtain ⟨β, Y, hβ, hnot⟩ :=
     infra_73_differing_test P σ hσ hμ hrec hσμ j₁ j₂ e₁.symm e₂.symm hj₁ hj₂ hj₁σ
       (hj₁σ.trans_lt hσlt) hneq
-  apply hnot
-  have hβμ : #β < μ := by
+  apply hnot; have hβμ : #β < μ := by
     have hg : P.g σ < μ :=
       (hμ.1.closed P.g (Set.mem_insert_of_mem _ rfl)).below σ hσ hσlt
     exact hβ.trans_lt (add_lt_of_lt (P.aleph0_le hμ) hg (P.ls_lt hμ))
@@ -541,8 +539,7 @@ theorem infra_612_tied_symm_core
     SameGaloisType j₁ j₂ e₁.symm (e₂.symm.trans (Equiv.sumComm _ _)) := by
   classical
   have hσlt : σ < μ := (Order.lt_succ σ).trans_le hσμ
-  have hpμ : #p.idx < μ := hpσ.trans_lt hσlt
-  have hqμ : #q.idx < μ := hqσ.trans_lt hσlt
+  have hpμ : #p.idx < μ := hpσ.trans_lt hσlt; have hqμ : #q.idx < μ := hqσ.trans_lt hσlt
   have hpqσ : #(p.idx ⊕ q.idx) ≤ σ := by
     rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
     exact Cardinal.add_le_of_le hσ hpσ hqσ
@@ -560,8 +557,7 @@ theorem infra_612_tied_symm_core
   obtain ⟨β, Y, hβ, hnot⟩ :=
     infra_73_differing_test P σ hσ hμ hrec hσμ j₁ j₂ e₁.symm
       (e₂.symm.trans (Equiv.sumComm _ _)) hj₁ hj₂ hj₁σ (hj₁σ.trans_lt hσlt) hneq
-  apply hnot
-  have hβμ : #β < μ := by
+  apply hnot; have hβμ : #β < μ := by
     have hg : P.g σ < μ :=
       (hμ.1.closed P.g (Set.mem_insert_of_mem _ rfl)).below σ hσ hσlt
     exact hβ.trans_lt (add_lt_of_lt (P.aleph0_le hμ) hg (P.ls_lt hμ))
@@ -744,14 +740,14 @@ noncomputable def infra612PushSeq
     obtain ⟨W0, hW0⟩ := infra_78_move_query_mixed f hf hνμ b W (hW.trans_lt hbν)
     have ht := hQ b W W0 hb hW (hW.trans_lt hbν) hW0
     refine le_trans ?_ (b.few_exceptions W0 hW)
-    refine Cardinal.mk_le_of_injective (f := fun j => ⟨j.1, fun hgood => j.2 ?_⟩)
+    refine Cardinal.mk_le_of_injective (f := fun j => ⟨j.val, fun hgood => j.property ?_⟩)
       (by
         intro j₁ j₂ hj
         apply Subtype.ext
         have := congrArg Subtype.val hj
         exact this)
     have e3 := P.scheme.diagram_trans _ _ _ _ _ _
-      (P.scheme.diagram_trans _ _ _ _ _ _ (P.scheme.diagram_symm _ _ _ _ ht) hgood) (hW0 j.1)
+      (P.scheme.diagram_trans _ _ _ _ _ _ (P.scheme.diagram_symm _ _ _ _ ht) hgood) (hW0 j.val)
     refine infra_612_dEq_transport e3 (Equiv.sumCongr eQ.symm (Equiv.refl ι)) ?_ ?_
     · rintro (k | c)
       · simp [typeJoint, infra612Anchored]
@@ -937,8 +933,7 @@ theorem infra_612_tied_base_change_level_joints
   classical
   have hσlt : σ < μ := (Order.lt_succ σ).trans_le hσμ
   have hσlt' : σ < μ' := (Order.lt_succ σ).trans_le hσμ'
-  have hpμ : #p.idx < μ := hpσ.trans_lt hσlt
-  have hqμ : #q.idx < μ := hqσ.trans_lt hσlt
+  have hpμ : #p.idx < μ := hpσ.trans_lt hσlt; have hqμ : #q.idx < μ := hqσ.trans_lt hσlt
   have hpqσ : #(p.idx ⊕ q.idx) ≤ σ := by
     rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
     exact Cardinal.add_le_of_le hσ hpσ hqσ
@@ -962,8 +957,7 @@ theorem infra_612_tied_base_change_level_joints
     infra_73_differing_test P σ hσ hμ' hrec' hσμ' jB jB' (eJ.symm.trans e.symm)
       (e'.symm.trans (Equiv.sumCongr eP.symm eQ.symm)) hjB hjB' hjBσ
       (hjBσ.trans_lt hσlt') hneq
-  apply hnot
-  have hβμ : #β < μ := by
+  apply hnot; have hβμ : #β < μ := by
     have hg : P.g σ < μ :=
       (hμ.1.closed P.g (Set.mem_insert_of_mem _ rfl)).below σ hσ hσlt
     exact hβ.trans_lt (add_lt_of_lt (P.aleph0_le hμ) hg (P.ls_lt hμ))
@@ -1161,8 +1155,7 @@ theorem infra_612_tied_assoc_level_joints
   have hpqσ : #pq.idx ≤ σ := (Cardinal.mk_congr epq).symm.trans_le (hsum2 hpσ hqσ)
   have hqrσ : #qr.idx ≤ σ := (Cardinal.mk_congr eqr).symm.trans_le (hsum2 hqσ hrσ)
   have hj₁σ : #j₁.idx ≤ σ := (Cardinal.mk_congr e₁).symm.trans_le (hsum2 hpqσ hrσ)
-  obtain ⟨x, ex, hSx, y, ey, hTy, hJpq⟩ := hPQ
-  obtain ⟨X1, eX1, hSX1, Y1, eY1, hTY1, hJ1⟩ := h₁
+  obtain ⟨x, ex, hSx, y, ey, hTy, hJpq⟩ := hPQ; obtain ⟨X1, eX1, hSX1, Y1, eY1, hTY1, hJ1⟩ := h₁
   obtain ⟨x3, ex3, hSx3, y3, ey3, hTy3, hJqr⟩ := hQR
   obtain ⟨x2, ex2, hSx2, y2, ey2, hTy2, hJ2⟩ := h₂
   have hJpq' := sameGaloisType_unindex (t₂ := x.join y) epq (Equiv.sumCongr ex ey) hJpq
@@ -1175,22 +1168,18 @@ theorem infra_612_tied_assoc_level_joints
       (e₁.symm.trans ((Equiv.sumCongr epq.symm (Equiv.refl _)).trans (Equiv.sumAssoc _ _ _)))
       (e₂.symm.trans (Equiv.sumCongr (Equiv.refl _) eqr.symm)) hj₁ hj₂ hj₁σ
       (hj₁σ.trans_lt hσlt) hneq
-  apply hnot
-  have hβμ : #β < μ := by
+  apply hnot; have hβμ : #β < μ := by
     have hg : P.g σ < μ :=
       (hμ.1.closed P.g (Set.mem_insert_of_mem _ rfl)).below σ hσ hσlt
     exact hβ.trans_lt (add_lt_of_lt (P.aleph0_le hμ) hg (P.ls_lt hμ))
   -- the uniform query bound `s = σ + |β|`
   set s : Cardinal.{u} := σ + #β with hsdef
-  have hsμ : s < μ := add_lt_of_lt (P.aleph0_le hμ) hσlt hβμ
-  have hβs : #β ≤ s := le_add_self
+  have hsμ : s < μ := add_lt_of_lt (P.aleph0_le hμ) hσlt hβμ; have hβs : #β ≤ s := le_add_self
   have hsum : ∀ {U V : Type u}, #U ≤ σ → #V ≤ s → #(U ⊕ V) ≤ s :=
     fun hU hV => sum_card_le_of_infinite (hσ.trans le_self_add) (hU.trans le_self_add) hV
   have hlt : ∀ {U : Type u}, #U ≤ s → #U < μ := fun h => h.trans_lt hsμ
-  have hpμ : #p.idx < μ := hpσ.trans_lt hσlt
-  have hqμ : #q.idx < μ := hqσ.trans_lt hσlt
-  have hpqμ : #pq.idx < μ := hpqσ.trans_lt hσlt
-  set E : Cardinal.{u} := s + aleph0 with hEdef
+  have hpμ : #p.idx < μ := hpσ.trans_lt hσlt; have hqμ : #q.idx < μ := hqσ.trans_lt hσlt
+  have hpqμ : #pq.idx < μ := hpqσ.trans_lt hσlt; set E : Cardinal.{u} := s + aleph0 with hEdef
   have hEinf : aleph0 ≤ E := le_add_self
   have hE : ∀ {U : Type u}, #U ≤ s → #U + aleph0 ≤ E := fun h => add_le_add h le_rfl
   -- sequences: `a` short; `K` for `p ⊗ q`; `b, c, L` longer than `a`
@@ -1213,15 +1202,13 @@ theorem infra_612_tied_assoc_level_joints
     ((le_max_right _ _).trans (h1.trans le_self_add)).trans_lt h2
   have hab : #a.κIndex < #b.κIndex := hlong hbτ hblong
   have hac : #a.κIndex < #c.κIndex := hlong hcτ hclong
-  have haL : #a.κIndex < #L.κIndex := hlong hLτ hLlong
-  have hEa' : E ≤ #a.κIndex := hEa.le
+  have haL : #a.κIndex < #L.κIndex := hlong hLτ hLlong; have hEa' : E ≤ #a.κIndex := hEa.le
   -- the test lists `Z'_k = c_k ⌢ Y` and `Z''_i = a_i ⌢ Y`
   let Z' : c.κIndex → r.idx ⊕ β → Occurrence K oneVertexShape (P.scheme.asSystem hμ A) :=
     fun k => Sum.elim (c.family k) Y
   let Z'' : a.κIndex → p.idx ⊕ β → Occurrence K oneVertexShape (P.scheme.asSystem hμ A) :=
     fun i => Sum.elim (a.family i) Y
-  have hrβ : #(r.idx ⊕ β) ≤ s := hsum hrσ hβs
-  have hpβ : #(p.idx ⊕ β) ≤ s := hsum hpσ hβs
+  have hrβ : #(r.idx ⊕ β) ≤ s := hsum hrσ hβs; have hpβ : #(p.idx ⊕ β) ≤ s := hsum hpσ hβs
   -- `(p ⊗ q) ⊗ r`: columns `k` of `c`
   obtain ⟨C1, hC1, hE1⟩ := infra_612_product_entry pq r X1 eX1 hSX1 Y1 eY1 hTY1 Kq c Y hpqμ
     (hlt (hsum hpqσ hβs)) (hlt hrβ) ((hsum hpqσ hβs).trans hsc) hclong
@@ -1275,8 +1262,7 @@ theorem infra_612_tied_assoc_level_joints
     ((Kq.few_exceptions _ (hrβ.trans hKτ)).trans (hE hrβ)) hEK
   have Gm : P.scheme.DiagramEq (X := pq.host) (Y := A)
       (typeJoint (p := pq) (Z' k)) (seqJoint (Kq.family m) (Z' k)) := not_not.1 hm
-  have E1 := hE1 k hk1 m Gm
-  have E2 := hE2 j hj2 i (not_not.1 hiA)
+  have E1 := hE1 k hk1 m Gm; have E2 := hE2 j hj2 i (not_not.1 hiA)
   have E3 := hE3 n hn3 i (not_not.1 hiB)
   have Xn : P.scheme.DiagramEq (X := qr.host) (Y := A)
       (typeJoint (p := qr) (Z'' i)) (seqJoint (L.family n) (Z'' i)) := not_not.1 (hnX i)
@@ -1284,25 +1270,21 @@ theorem infra_612_tied_assoc_level_joints
   -- the common entry
   let M : p.idx ⊕ (q.idx ⊕ (r.idx ⊕ β)) → Occurrence K oneVertexShape (P.scheme.asSystem hμ A) :=
     seqJoint (a.family i) (Sum.elim (b.family j) (Sum.elim (c.family k) Y))
-  let Φ : (p.idx ⊕ (q.idx ⊕ r.idx)) ⊕ β → p.idx ⊕ (q.idx ⊕ (r.idx ⊕ β)) := fun t =>
-    match t with
+  let Φ : (p.idx ⊕ (q.idx ⊕ r.idx)) ⊕ β → p.idx ⊕ (q.idx ⊕ (r.idx ⊕ β)) := fun t => match t with
     | Sum.inl (Sum.inl u) => Sum.inl u
     | Sum.inl (Sum.inr (Sum.inl u)) => Sum.inr (Sum.inl u)
     | Sum.inl (Sum.inr (Sum.inr u)) => Sum.inr (Sum.inr (Sum.inl u))
     | Sum.inr d => Sum.inr (Sum.inr (Sum.inr d))
   -- side 1: `(p ⊗ q) ⊗ r`
-  let ψ : (p.idx ⊕ (q.idx ⊕ r.idx)) ⊕ β → (pq.idx ⊕ r.idx) ⊕ β := fun t =>
-    match t with
+  let ψ : (p.idx ⊕ (q.idx ⊕ r.idx)) ⊕ β → (pq.idx ⊕ r.idx) ⊕ β := fun t => match t with
     | Sum.inl (Sum.inl u) => Sum.inl (Sum.inl (epq (Sum.inl u)))
     | Sum.inl (Sum.inr (Sum.inl u)) => Sum.inl (Sum.inl (epq (Sum.inr u)))
     | Sum.inl (Sum.inr (Sum.inr u)) => Sum.inl (Sum.inr u)
     | Sum.inr d => Sum.inr d
-  let φ : (p.idx ⊕ (q.idx ⊕ r.idx)) ⊕ β → (p.idx ⊕ q.idx) ⊕ (r.idx ⊕ β) := fun t =>
-    match t with
+  let φ : (p.idx ⊕ (q.idx ⊕ r.idx)) ⊕ β → (p.idx ⊕ q.idx) ⊕ (r.idx ⊕ β) := fun t => match t with
     | Sum.inl (Sum.inl u) => Sum.inl (Sum.inl u)
     | Sum.inl (Sum.inr (Sum.inl u)) => Sum.inl (Sum.inr u)
-    | Sum.inl (Sum.inr (Sum.inr u)) => Sum.inr (Sum.inl u)
-    | Sum.inr d => Sum.inr (Sum.inr d)
+    | Sum.inl (Sum.inr (Sum.inr u)) => Sum.inr (Sum.inl u) | Sum.inr d => Sum.inr (Sum.inr d)
   have DJ1 := infra_612_dEq_of_sameGalois hJ1' Y ((hsum2 hpqσ hrσ).trans_lt hσlt) hβμ
   have Gm' := infra_612_dEq_comp (P.scheme.diagram_symm _ _ _ _ Gm)
     (Equiv.sumAssoc pq.idx r.idx β)
@@ -1330,20 +1312,15 @@ theorem infra_612_tied_assoc_level_joints
   have S1 := P.scheme.diagram_trans _ _ _ _ _ _ A1'
     (P.scheme.diagram_trans _ _ _ _ _ _ D' E2')
   -- side 2: `p ⊗ (q ⊗ r)`
-  let χ : (p.idx ⊕ (q.idx ⊕ r.idx)) ⊕ β → (p.idx ⊕ qr.idx) ⊕ β := fun t =>
-    match t with
+  let χ : (p.idx ⊕ (q.idx ⊕ r.idx)) ⊕ β → (p.idx ⊕ qr.idx) ⊕ β := fun t => match t with
     | Sum.inl (Sum.inl u) => Sum.inl (Sum.inl u)
-    | Sum.inl (Sum.inr u) => Sum.inl (Sum.inr (eqr u))
-    | Sum.inr d => Sum.inr d
-  let ω : (p.idx ⊕ (q.idx ⊕ r.idx)) ⊕ β → qr.idx ⊕ (p.idx ⊕ β) := fun t =>
-    match t with
-    | Sum.inl (Sum.inl u) => Sum.inr (Sum.inl u)
-    | Sum.inl (Sum.inr u) => Sum.inl (eqr u)
+    | Sum.inl (Sum.inr u) => Sum.inl (Sum.inr (eqr u)) | Sum.inr d => Sum.inr d
+  let ω : (p.idx ⊕ (q.idx ⊕ r.idx)) ⊕ β → qr.idx ⊕ (p.idx ⊕ β) := fun t => match t with
+    | Sum.inl (Sum.inl u) => Sum.inr (Sum.inl u) | Sum.inl (Sum.inr u) => Sum.inl (eqr u)
     | Sum.inr d => Sum.inr (Sum.inr d)
   let ω' : (p.idx ⊕ (q.idx ⊕ r.idx)) ⊕ β → (q.idx ⊕ r.idx) ⊕ (p.idx ⊕ β) := fun t =>
     match t with
-    | Sum.inl (Sum.inl u) => Sum.inr (Sum.inl u)
-    | Sum.inl (Sum.inr u) => Sum.inl u
+    | Sum.inl (Sum.inl u) => Sum.inr (Sum.inl u) | Sum.inl (Sum.inr u) => Sum.inl u
     | Sum.inr d => Sum.inr (Sum.inr d)
   have DJ2 := infra_612_dEq_of_sameGalois hJ2' Y ((hsum2 hpσ hqrσ).trans_lt hσlt) hβμ
   have T1 := infra_612_dEq_comp (P.scheme.diagram_trans _ _ _ _ _ _ DJ2 E3) χ
@@ -1891,8 +1868,7 @@ theorem infra_612_tied_finite_perm_level
     infra_73_differing_test P σ hσ hμ hrec hσμ j₁ j₂ E₁.symm
       (E₂.symm.trans (Equiv.sigmaCongrLeft (β := fun i => (b i).idx) π)) hj₁ hj₂ hj₁σ
       (hj₁σ.trans_lt hσlt) hneq
-  apply hnot
-  have hβμ : #β < μ := by
+  apply hnot; have hβμ : #β < μ := by
     have hg : P.g σ < μ :=
       (hμ.1.closed P.g (Set.mem_insert_of_mem _ rfl)).below σ hσ hσlt
     exact hβ.trans_lt (add_lt_of_lt (P.aleph0_le hμ) hg (P.ls_lt hμ))
@@ -1964,8 +1940,7 @@ theorem infra_612_tied_finite_proj_level
     infra_73_differing_test P σ hσ hμ hrec hσμ
       (j.reindex (fun t : (Σ i, (b (sf i)).idx) => E ⟨sf t.1, t.2⟩)) j'
       (Equiv.refl _) E'.symm hj hj' hqσ (hqσ.trans_lt hσlt) hneq
-  apply hnot
-  have hβμ : #β < μ := by
+  apply hnot; have hβμ : #β < μ := by
     have hg : P.g σ < μ :=
       (hμ.1.closed P.g (Set.mem_insert_of_mem _ rfl)).below σ hσ hσlt
     exact hβ.trans_lt (add_lt_of_lt (P.aleph0_le hμ) hg (P.ls_lt hμ))

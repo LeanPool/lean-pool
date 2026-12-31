@@ -76,7 +76,7 @@ theorem shortExact_relativeSingularCochainMayerVietorisSequence (A B : Set X) :
   let C := singularChains R X
   let Q := relativeUnionSingularChainsProjection R A B
   let inc (U : Set X) := TopCat.toSSet.map
-    (TopCat.ofHom (⟨Subtype.val, continuous_subtype_val⟩ : C(U, X)))
+    (TopCat.ofHom (⟨Subtype.val, continuous_subtypeVal⟩ : C(U, X)))
   let J (U : Set X) := Set.range ((inc U).app (op ⦋n⦌))
   -- On the free simplex generators, retain just the complement of both subspace images.
   let P : C.X n ⟶ C.X n := Sigma.desc fun σ ↦
@@ -298,9 +298,9 @@ def relativeSingularMayerVietorisMap {Y : Type u} [TopologicalSpace Y]
       relativeSingularMayerVietorisShortComplex R A' B' := by
   let F := (singularChainsFunctor R).map (TopCat.ofHom f)
   let fA : C(A, A') := ⟨fun x ↦ ⟨f x.val, hfA x.property⟩,
-    (f.continuous.comp continuous_subtype_val).subtype_mk _⟩
+    (f.continuous.comp continuous_subtypeVal).subtype_mk _⟩
   let fB : C(B, B') := ⟨fun x ↦ ⟨f x.val, hfB x.property⟩,
-    (f.continuous.comp continuous_subtype_val).subtype_mk _⟩
+    (f.continuous.comp continuous_subtypeVal).subtype_mk _⟩
   let FA := (singularChainsFunctor R).map (TopCat.ofHom fA)
   let FB := (singularChainsFunctor R).map (TopCat.ofHom fB)
   have hA : singularSubspaceChains R A ≫ F = FA ≫ singularSubspaceChains R A' := by
@@ -314,9 +314,9 @@ def relativeSingularMayerVietorisMap {Y : Type u} [TopologicalSpace Y]
     (singularSubspaceSumChains R A' B') (biprod.map FA FB) F (by
       apply biprod.hom_ext'
       · simpa only [singularSubspaceSumChains, biprod.inl_desc_assoc,
-          biprod.inl_map_assoc, biprod.inl_desc, Category.assoc] using hA
+          biprod.inl_map_assoc, biprod.inl_desc, Category.assoc] using hA.symm
       · simpa only [singularSubspaceSumChains, biprod.inr_desc_assoc,
-          biprod.inr_map_assoc, biprod.inr_desc, Category.assoc] using hB)
+          biprod.inr_map_assoc, biprod.inr_desc, Category.assoc] using hB.symm)
   let a := relativeSingularChainsMap R f hfA
   let b := relativeSingularChainsMap R f hfB
   let c := relativeSingularChainsMap R f

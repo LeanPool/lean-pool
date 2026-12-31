@@ -65,7 +65,7 @@ theorem fourTargetProjection_Mul (i : Fin 7) :
       not_false_eq_true, Pi.single_eq_of_ne, ite_eq_right_iff, imp_false, Matrix.cons_val,
       Fin.reduceEq, Fin.val_succ, zero_add, Nat.add_eq_right, Nat.reduceAdd, Nat.reduceEqDiff,
       Finset.univ_unique, Fin.default_eq_zero, Fin.val_eq_zero, zero_ne_one,
-      MonoidAlgebra.coeff_add, Finsupp.coe_add, Pi.add_apply, add_eq_left,
+      MonoidAlgebra.coeff_add, add_apply, add_eq_left,
       OfNat.zero_ne_ofNat, Finset.sum_ite_irrel, Finset.sum_const, Finset.card_singleton,
       one_smul, OfNat.one_ne_ofNat]
       <;> decide
@@ -125,8 +125,8 @@ theorem affineFourProjection_basis (i : Fin 9) :
       zero_ne_one, imp_false, Decidable.not_not, Fin.mk_one, Matrix.cons_val_one, ne_eq,
       one_ne_zero, not_false_eq_true, Pi.single_eq_of_ne, ite_eq_right_iff, Fin.reduceFinMk,
       Matrix.cons_val, Fin.reduceEq, MonoidAlgebra.coeff_single, Monomial.mk.injEq,
-      Finset.empty_ne_singleton, Finsupp.single_eq_of_ne, Finsupp.single_eq_same,
-      Finset.singleton_inj] <;> decide
+      fun a : Fin 8 => (Finset.singleton_nonempty a).ne_empty.symm,
+      Finsupp.single_eq_of_ne, Finsupp.single_eq_same, Finset.singleton_inj] <;> decide
 
 theorem affineFourBasis_linearIndependent :
     LinearIndependent F₂ affineFourBasis := by

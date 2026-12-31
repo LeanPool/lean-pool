@@ -129,7 +129,7 @@ private theorem seminorm_integral_le {𝕜 : Type*} [RCLike 𝕜] {X : Type*}
       rw [← hcoe x, map_smul_eq_mul]
     rw [hx, hg₀_def]
     simp only [LinearMap.smul_apply, smul_eq_mul, norm_mul, RCLike.norm_ofReal,
-      abs_of_nonneg hpos.le, LinearEquiv.coe_coe]
+      abs_of_nonneg hpos.le, LinearEquiv.coe_toLinearMap]
     rw [mul_comm]
   obtain ⟨g, hgext, hgle⟩ :=
     Module.Dual.exists_extension_of_le_seminorm (Submodule.span 𝕜 {v}) g₀ hg₀
@@ -146,7 +146,7 @@ private theorem seminorm_integral_le {𝕜 : Type*} [RCLike 𝕜] {X : Type*}
       · exact sub_eq_zero.mp h
       · exact absurd h hvne
     have h := hgext ⟨v, hmem⟩
-    simp only [hg₀_def, LinearMap.smul_apply, LinearEquiv.coe_coe, hone, smul_eq_mul,
+    simp only [hg₀_def, LinearMap.smul_apply, LinearEquiv.coe_toLinearMap, hone, smul_eq_mul,
       mul_one] at h
     simpa [hφ_def] using h
   calc

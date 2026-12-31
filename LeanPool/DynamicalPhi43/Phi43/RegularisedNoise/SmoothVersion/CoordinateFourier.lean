@@ -50,7 +50,7 @@ theorem mFourierCoeff_eq_coordinateIntegral {n : ℕ} (i : Fin (n + 1))
     rw [norm_smul]
     have hmode : ‖UnitAddTorus.mFourier (-k) (e p)‖ = 1 := by
       simp only [UnitAddTorus.mFourier, ContinuousMap.coe_mk, norm_prod,
-        fourier_apply, Circle.norm_coe, Finset.prod_const_one]
+        AddCircle.fourier_apply, Circle.norm_coe, Finset.prod_const_one]
     rw [hmode, one_mul]
     exact hC _ (Set.mem_univ _)
   have hcircle : (volume : Measure UnitAddCircle) = AddCircle.haarAddCircle := by

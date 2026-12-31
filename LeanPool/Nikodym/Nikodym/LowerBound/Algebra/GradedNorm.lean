@@ -113,7 +113,7 @@ theorem coeff_scaleEquiv (F : MvPolynomial σ K) (α : σ →₀ ℕ) :
   classical
   conv_lhs => rw [F.as_sum, map_sum]
   simp_rw [scaleEquiv_monomial, coeff_sum, coeff_monomial]
-  rw [Finset.sum_ite_eq', ← mul_ite_zero]
+  rw [Finset.sum_ite_eq, ← mul_ite_zero]
   split_ifs with h
   · rfl
   · rw [notMem_support_iff.mp h, mul_zero]

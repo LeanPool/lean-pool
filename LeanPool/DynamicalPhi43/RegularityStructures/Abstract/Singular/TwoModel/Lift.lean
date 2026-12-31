@@ -123,8 +123,8 @@ theorem singularBoundOn_liftSum (h₁ : M₁.IsPolyCompatible P) (h₂ : M₂.Is
   · have hw : 0 ≤ singularWeight ρ x ^ min (η - (structSumU P).deg s) 0 :=
       Real.rpow_nonneg (singularWeight_pos hρ).le _
     rcases s with i | j
-    · have hi : 𝒯.deg i.1 < γ := hs
-      exact abs_mul_le_aux' hlam hw (hf.1 x hx hρ i.1 hi) (le_max_left _ _)
+    · have hi : 𝒯.deg i.val < γ := hs
+      exact abs_mul_le_aux' hlam hw (hf.1 x hx hρ i.val hi) (le_max_left _ _)
     · have hj : 𝒯.deg j < γ := hs
       exact (hfd.1 x hx hρ j hj).trans (mul_le_mul_of_nonneg_right (le_max_right _ _) hw)
   · have hmin : 0 < min (singularWeight ρ x) (singularWeight ρ y) :=
@@ -136,8 +136,8 @@ theorem singularBoundOn_liftSum (h₁ : M₁.IsPolyCompatible P) (h₂ : M₂.Is
       Real.rpow_nonneg hmin.le _
     rw [gammaMap_modelSum, liftSum_sub_gammaSum h₁ h₂ hlam.ne']
     rcases s with i | j
-    · have hi : 𝒯.deg i.1 < γ := hs
-      exact abs_mul_le_aux hlam ha hb (hf.2 x hx y hy hρx hρy hd i.1 hi) (le_max_left _ _)
+    · have hi : 𝒯.deg i.val < γ := hs
+      exact abs_mul_le_aux hlam ha hb (hf.2 x hx y hy hρx hρy hd i.val hi) (le_max_left _ _)
     · have hj : 𝒯.deg j < γ := hs
       exact (hfd.2 x hx y hy hρx hρy hd j hj).trans (mul_le_mul_of_nonneg_right
         (mul_le_mul_of_nonneg_right (le_max_right _ _) ha) hb)

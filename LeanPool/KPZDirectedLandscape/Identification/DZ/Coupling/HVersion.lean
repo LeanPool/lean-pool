@@ -198,7 +198,7 @@ theorem exists_profile_version {P : ProbabilityMeasure C(DirectedLandscapeDomain
     refine Measure.map_congr ?_
     filter_upwards [ae_of_ae_map hid.aemeasurable hae] with p hp
     funext z
-    simp only [Function.comp_apply, ContinuousMap.sub_apply, ContinuousMap.const_apply, hp]
+    simp only [Function.comp_apply, sub_apply, ContinuousMap.const_apply, hp]
     rfl
 
 end KPZIdentification.DZ.Coupling

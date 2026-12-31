@@ -402,17 +402,17 @@ theorem sum_pi_prod {ι : Type*} [Fintype ι] [DecidableEq ι] {β : ι → Type
 
 /-- The sign response of a model at a vertex: `E[sgn O_v | sources]`. -/
 def sResp (M : GModel Γ) (v : Γ.V) (x : ∀ e : Γ.Edge, M.L e) : ℝ :=
-  2 * M.resp v (fun e => x e.1) - 1
+  2 * M.resp v (fun e => x e.val) - 1
 
 theorem sResp_congr (M : GModel Γ) (v : Γ.V) {x x' : ∀ e : Γ.Edge, M.L e}
     (h : ∀ e ∈ Γ.inc v, x e = x' e) : sResp M v x = sResp M v x' := by
-  have hf : (fun e : Γ.inc v => x e.1) = (fun e : Γ.inc v => x' e.1) :=
-    funext fun e => h e.1 e.2
+  have hf : (fun e : Γ.inc v => x e.val) = (fun e : Γ.inc v => x' e.val) :=
+    funext fun e => h e.val e.property
   simp only [sResp, hf]
 
 theorem sResp_bound (M : GModel Γ) (hM : M.Valid) (v : Γ.V) (x : ∀ e : Γ.Edge, M.L e) :
     -1 ≤ sResp M v x ∧ sResp M v x ≤ 1 := by
-  obtain ⟨h1, h2⟩ := hM.2 v (fun e => x e.1)
+  obtain ⟨h1, h2⟩ := hM.2 v (fun e => x e.val)
   exact ⟨by simp only [sResp]; linarith, by simp only [sResp]; linarith⟩
 
 /-- The latent measure of a model. -/
@@ -435,21 +435,21 @@ theorem moment_eq (M : GModel Γ) (F : Finset Γ.V) :
       = ∑ x : (∀ e : Γ.Edge, M.L e), lat M x * ∏ v ∈ F, sResp M v x := by
   have key : ∀ x : (∀ e : Γ.Edge, M.L e),
       (∑ w : Γ.V → Bool,
-          (∏ v : Γ.V, respMass (M.resp v (fun e => x e.1)) (w v)) * ∏ v ∈ F, sgn (w v))
+          (∏ v : Γ.V, respMass (M.resp v (fun e => x e.val)) (w v)) * ∏ v ∈ F, sgn (w v))
         = ∏ v ∈ F, sResp M v x := by
     intro x
     have e1 : ∀ w : Γ.V → Bool,
-        (∏ v : Γ.V, respMass (M.resp v (fun e => x e.1)) (w v)) * ∏ v ∈ F, sgn (w v)
+        (∏ v : Γ.V, respMass (M.resp v (fun e => x e.val)) (w v)) * ∏ v ∈ F, sgn (w v)
           = ∏ v : Γ.V, ((if v ∈ F then sgn (w v) else 1) *
-              respMass (M.resp v (fun e => x e.1)) (w v)) := by
+              respMass (M.resp v (fun e => x e.val)) (w v)) := by
       intro w
       rw [Finset.prod_mul_distrib, prod_sgn_eq_prod_univ F w]
       ring
     simp only [e1]
     rw [sum_pi_prod (β := fun _ : Γ.V => Bool)
-      (fun v β => (if v ∈ F then sgn β else 1) * respMass (M.resp v (fun e => x e.1)) β)]
+      (fun v β => (if v ∈ F then sgn β else 1) * respMass (M.resp v (fun e => x e.val)) β)]
     have e2 : ∀ v : Γ.V,
-        (∑ β : Bool, (if v ∈ F then sgn β else 1) * respMass (M.resp v (fun e => x e.1)) β)
+        (∑ β : Bool, (if v ∈ F then sgn β else 1) * respMass (M.resp v (fun e => x e.val)) β)
           = if v ∈ F then sResp M v x else 1 := by
       intro v
       by_cases h : v ∈ F
@@ -462,8 +462,8 @@ theorem moment_eq (M : GModel Γ) (F : Finset Γ.V) :
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun x _ => ?_
   have : ∀ w : Γ.V → Bool,
-      (lat M x * ∏ v : Γ.V, respMass (M.resp v (fun e => x e.1)) (w v)) * ∏ v ∈ F, sgn (w v)
-        = lat M x * ((∏ v : Γ.V, respMass (M.resp v (fun e => x e.1)) (w v)) *
+      (lat M x * ∏ v : Γ.V, respMass (M.resp v (fun e => x e.val)) (w v)) * ∏ v ∈ F, sgn (w v)
+        = lat M x * ((∏ v : Γ.V, respMass (M.resp v (fun e => x e.val)) (w v)) *
             ∏ v ∈ F, sgn (w v)) := fun w => by ring
   simp only [lat] at this ⊢
   rw [Finset.sum_congr rfl fun w _ => this w, ← Finset.mul_sum, key x]
@@ -553,10 +553,10 @@ def cEdge (m : ℕ) (hm : 3 ≤ m) (i : Fin m) : (cycle m hm).Edge :=
   CycleWitnessAux.ce hm i
 
 theorem cEdge_val (hm : 3 ≤ m) (i : Fin m) :
-    ((cEdge m hm i).1 : Sym2 (Fin m)) = s(i, cycleNext i) := rfl
+    ((cEdge m hm i).val : Sym2 (Fin m)) = s(i, cycleNext i) := rfl
 
 theorem mem_inc {hm : 3 ≤ m} (v : (cycle m hm).V) (e : (cycle m hm).Edge) :
-    e ∈ (cycle m hm).inc v ↔ v ∈ (e.1 : Sym2 (cycle m hm).V) :=
+    e ∈ (cycle m hm).inc v ↔ v ∈ (e.val : Sym2 (cycle m hm).V) :=
   CycleWitnessAux.mem_inc_iff v e
 
 /-- Every source incident to `v` is recorded either by `v` or by a predecessor of `v`. -/

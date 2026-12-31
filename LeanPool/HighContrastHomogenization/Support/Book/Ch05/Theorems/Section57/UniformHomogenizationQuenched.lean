@@ -584,10 +584,7 @@ theorem exists_quenchedLocalizedEstimate_uniformEndpoint_expLogSq_parameterAlpha
               (∀ aω, 1 ≤ X aω) ∧
                 ∀ (e : FullBlockVec d), dotProduct e e ≤ 1 →
                   ∀ᵐ aω ∂P,
-                    ∀ {m n : ℕ},
-                      X aω ≤ (3 : ℝ) ^ m →
-                      n < m →
-                      (3 : ℝ) ^ (-t * ((m - n : ℕ) : ℝ)) *
+                    ∀ {m n : ℕ}, X aω ≤ (3 : ℝ) ^ m → n < m → (3 : ℝ) ^ (-t * ((m - n : ℕ) : ℝ)) *
                           localizedLimitNormalizedJMax hP hStruct m n e aω ≤
                         ((3 : ℝ) ^ m / X aω) ^ (-α) := by
   obtain ⟨Centry, α, hCentry, hα_pos, hαs0, habove⟩ :=
@@ -668,11 +665,7 @@ theorem exists_quenchedLocalizedEstimate_uniformEndpoint_expLogSq_parameterAlpha
     dsimp [G]
     exact one_le_mul_of_one_le_of_one_le
       (one_le_pow₀ (by norm_num : (1 : ℝ) ≤ 3)) hDsmall_one
-  have hG_bound :
-      G ≤
-        Real.exp
-          ((CentryEntry + Cextra) *
-            (Real.log (2 + θ)) ^ (2 : ℕ)) := by
+  have hG_bound : G ≤ Real.exp ((CentryEntry + Cextra) * (Real.log (2 + θ)) ^ (2 : ℕ)) := by
     let L2 : ℝ := (Real.log (2 + θ)) ^ (2 : ℕ)
     calc
       G = (3 : ℝ) ^ N0 * Dsmall := rfl

@@ -87,8 +87,8 @@ private theorem goodAt_residualValue (b : SeriesWithOrdinalValueAboveOne K) :
     fun _ ht ↦ b.log_principalValue_le_of_mem_terms_residualValue ht⟩
 
 private theorem goodAt_ordinalValue (b : SeriesWithOrdinalValueAboveOne K) :
-    GoodAt (log omega0 b.principalValue.val) (ordinalValue b.1) :=
-  ⟨ordinalValue_isAdditivelyPrincipal_of_one_lt b.2,
+    GoodAt (log omega0 b.principalValue.val) (ordinalValue b.val) :=
+  ⟨ordinalValue_isAdditivelyPrincipal_of_one_lt b.property,
     fun _ ht ↦ b.log_principalValue_le_of_mem_terms_ordinalValue ht⟩
 
 private theorem GoodAt.mono {w w' : Ordinal} {Y : NatOrdinal} (hY : GoodAt w Y)
@@ -162,8 +162,8 @@ theorem exists_le_mul_of_lt_powerRemainderBound_mul
   exact ⟨α, hα, hlt'.le⟩
 
 private theorem goodAt_prod {w : Ordinal} (l : Multiset (SeriesWithOrdinalValueAboveOne K))
-    (hl : ∀ y ∈ l, GoodAt w (ordinalValue y.1)) :
-    GoodAt w (l.map fun y ↦ ordinalValue y.1).prod := by
+    (hl : ∀ y ∈ l, GoodAt w (ordinalValue y.val)) :
+    GoodAt w (l.map fun y ↦ ordinalValue y.val).prod := by
   induction l using Multiset.induction with
   | empty => simpa using GoodAt.one w
   | cons a s ih =>
@@ -176,7 +176,7 @@ product. This supplies the hypothesis of Lemma 8.2 when the second factor is its
 theorem principalValue_le_of_forall_mem (b c : SeriesWithOrdinalValueAboveOne K)
     (l : Multiset (SeriesWithOrdinalValueAboveOne K))
     (hl : ∀ y ∈ l, b.principalValue ≤ y.principalValue)
-    (hc : ordinalValue c.1 = (l.map fun y ↦ ordinalValue y.1).prod) :
+    (hc : ordinalValue c.val = (l.map fun y ↦ ordinalValue y.val).prod) :
     b.principalValue ≤ c.principalValue := by
   have hgood := goodAt_prod (w := log omega0 b.principalValue.val) l
     fun y hy ↦ (goodAt_ordinalValue y).mono (log_principalValue_mono (hl y hy))

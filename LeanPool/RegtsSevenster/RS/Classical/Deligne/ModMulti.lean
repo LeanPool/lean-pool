@@ -311,7 +311,7 @@ noncomputable abbrev modMultiSrc
     [Category.{v} D] [MonoidalCategory D] (A : D) [MonObj A] [Preadditive D]
     [HasFiniteBiproducts D]
     (Xs : List (Mod D A)) : D :=
-  ⨁ fun i : Fin (modSlots A Xs).length => (modSlots A Xs)[i.1].mid
+  ⨁ fun i : Fin (modSlots A Xs).length => (modSlots A Xs)[i.val].mid
 
 /-- The first leg of the relation pair, assembled over all slots. -/
 noncomputable def modMultiLegFst
@@ -319,7 +319,7 @@ noncomputable def modMultiLegFst
     [BraidedCategory D] [Preadditive D] [HasFiniteBiproducts D]
     (Xs : List (Mod D A)) :
     modMultiSrc A Xs ⟶ modList A Xs :=
-  biproduct.desc fun i => (modSlots A Xs)[i.1].legM
+  biproduct.desc fun i => (modSlots A Xs)[i.val].legM
 
 /-- The second leg of the relation pair, assembled over all slots. -/
 noncomputable def modMultiLegSnd
@@ -327,7 +327,7 @@ noncomputable def modMultiLegSnd
     [HasFiniteBiproducts D]
     (Xs : List (Mod D A)) :
     modMultiSrc A Xs ⟶ modList A Xs :=
-  biproduct.desc fun i => (modSlots A Xs)[i.1].legN
+  biproduct.desc fun i => (modSlots A Xs)[i.val].legN
 
 end ModMultiDefs
 
@@ -390,10 +390,10 @@ lemma modMulti_rel [Category.{v} D] [MonoidalCategory D] (A : D) [MonObj A]
     mem_modSlots _
   obtain ⟨i, hi, hget⟩ := List.getElem_of_mem hmem
   have h2 : biproduct.ι
-        (fun j : Fin (modSlots A Xs).length => (modSlots A Xs)[j.1].mid)
+        (fun j : Fin (modSlots A Xs).length => (modSlots A Xs)[j.val].mid)
         ⟨i, hi⟩ ≫ modMultiLegFst A Xs ≫ modMultiπ A Xs =
       biproduct.ι
-        (fun j : Fin (modSlots A Xs).length => (modSlots A Xs)[j.1].mid)
+        (fun j : Fin (modSlots A Xs).length => (modSlots A Xs)[j.val].mid)
         ⟨i, hi⟩ ≫ modMultiLegSnd A Xs ≫ modMultiπ A Xs := by
     rw [modMulti_condition]
   simp only [modMultiLegFst, modMultiLegSnd, biproduct.ι_desc_assoc]
@@ -428,9 +428,9 @@ noncomputable def modMultiDesc
     apply biproduct.hom_ext'
     intro i
     simp only [modMultiLegFst, modMultiLegSnd, biproduct.ι_desc_assoc]
-    have hs := h (modSlots A Xs)[i.1].pre (modSlots A Xs)[i.1].fst
-      (modSlots A Xs)[i.1].snd (modSlots A Xs)[i.1].post
-      (modSlots A Xs)[i.1].eq
+    have hs := h (modSlots A Xs)[i.val].pre (modSlots A Xs)[i.val].fst
+      (modSlots A Xs)[i.val].snd (modSlots A Xs)[i.val].post
+      (modSlots A Xs)[i.val].eq
     simpa [ModSlot.legM, ModSlot.legN] using hs)
 
 /-- The descent factors the given morphism through the
@@ -973,9 +973,9 @@ noncomputable def modMultiWhiskerRDesc
       rw [← Category.assoc, ← MonoidalCategory.comp_whiskerRight,
         ← Category.assoc, ← MonoidalCategory.comp_whiskerRight]
       simp only [modMultiLegFst, modMultiLegSnd, biproduct.ι_desc]
-      have hs := h (modSlots A Xs)[j.1].pre (modSlots A Xs)[j.1].fst
-        (modSlots A Xs)[j.1].snd (modSlots A Xs)[j.1].post
-        (modSlots A Xs)[j.1].eq
+      have hs := h (modSlots A Xs)[j.val].pre (modSlots A Xs)[j.val].fst
+        (modSlots A Xs)[j.val].snd (modSlots A Xs)[j.val].post
+        (modSlots A Xs)[j.val].eq
       simpa [ModSlot.legM, ModSlot.legN] using hs)
 
 /-- The right-whiskered descent factors the given morphism through
@@ -1057,9 +1057,9 @@ noncomputable def modMultiWhiskerLDesc
       rw [← Category.assoc, ← MonoidalCategory.whiskerLeft_comp,
         ← Category.assoc, ← MonoidalCategory.whiskerLeft_comp]
       simp only [modMultiLegFst, modMultiLegSnd, biproduct.ι_desc]
-      have hs := h (modSlots A Xs)[j.1].pre (modSlots A Xs)[j.1].fst
-        (modSlots A Xs)[j.1].snd (modSlots A Xs)[j.1].post
-        (modSlots A Xs)[j.1].eq
+      have hs := h (modSlots A Xs)[j.val].pre (modSlots A Xs)[j.val].fst
+        (modSlots A Xs)[j.val].snd (modSlots A Xs)[j.val].post
+        (modSlots A Xs)[j.val].eq
       simpa [ModSlot.legM, ModSlot.legN] using hs)
 
 /-- The left-whiskered descent factors the given morphism through

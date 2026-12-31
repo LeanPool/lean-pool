@@ -48,7 +48,7 @@ private theorem baseLoss_numerator_nonneg (d : ℕ) :
 
 /-- The multiscale parameter of the base loss is strictly positive. -/
 private theorem coe_param_pos (s : {s : ℝ // s ∈ Set.Ioo 0 1}) : (0 : ℝ) < (s : ℝ) :=
-  (Set.mem_Ioo.mp s.2).1
+  (Set.mem_Ioo.mp s.property).1
 
 /-- The Option-A base loss is a genuine loss: it is at least one. -/
 theorem one_le_baseLoss (d : ℕ) (s : {s : ℝ // s ∈ Set.Ioo 0 1}) :

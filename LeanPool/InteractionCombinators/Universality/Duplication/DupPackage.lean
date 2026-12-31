@@ -301,14 +301,12 @@ theorem dup_package
       -- the net reduces, up to wires, to `N`,
       StepsE system (s(mkDup u v, π) ::ₘ Δ) N ∧
       -- and `N` is the same graph as: the copy renamed by `f` on `u`, by `g` on `v`; and `Δ`
-      Equiv N
-        (s(u, π.bind (fun x => var (f x))) ::ₘ
+      Equiv N (s(u, π.bind (fun x => var (f x))) ::ₘ
           s(v, π.bind (fun x => var (g x))) ::ₘ Δ) := by
   classical
   -- Lemma 3 (i), with new names from a bound `n` on the names of the net
   obtain ⟨n, hn⟩ : ∃ n, Net.Below n (s(mkDup u v, π) ::ₘ Δ) :=
-    ⟨(Net.vars (s(mkDup u v, π) ::ₘ Δ)).sup + 1, fun x hx => by
-      have := Multiset.le_sup hx; omega⟩
+    ⟨(Net.vars (s(mkDup u v, π) ::ₘ Δ)).sup + 1, fun x hx => by have := Multiset.le_sup hx; omega⟩
   obtain ⟨hred, hnK, hbelK⟩ := dup_tree π hd n u v Δ hn
   have hN1lin := Steps.linear system_wellFormed.linear hred hlin
   obtain ⟨E1, -, -⟩ := flat_equiv_nested π hd n (dupNet n u v π).2 u v Δ hN1lin hbelK
@@ -329,19 +327,16 @@ theorem dup_package
     simp [hL, Multiset.bind_singleton]
   -- the two leaves of each wire of `π`
   set D := π.vars.dedup with hD
-  have hcard : ∀ x ∈ D, (L.filter (fun y => x = σ y)).card = 2 := by
-    intro x hx
+  have hcard : ∀ x ∈ D, (L.filter (fun y => x = σ y)).card = 2 := fun x hx => by
     rw [← Multiset.count_map, ← hπv]
     exact hπ x (Multiset.mem_dedup.1 hx)
-  have hpair : ∀ x, ∃ a b, x ∈ D → L.filter (fun y => x = σ y) = {a, b} := by
-    intro x
+  have hpair : ∀ x, ∃ a b, x ∈ D → L.filter (fun y => x = σ y) = {a, b} := fun x => by
     by_cases hx : x ∈ D
     · obtain ⟨a, b, hab⟩ := Multiset.card_eq_two.1 (hcard x hx)
       exact ⟨a, b, fun _ => hab⟩
     · exact ⟨0, 0, fun h => absurd h hx⟩
   choose p q hpq using hpair
-  have hmem : ∀ x ∈ D, ∀ y, (y ∈ L ∧ x = σ y) ↔ (y = p x ∨ y = q x) := by
-    intro x hx y
+  have hmem : ∀ x ∈ D, ∀ y, (y ∈ L ∧ x = σ y) ↔ (y = p x ∨ y = q x) := fun x hx y => by
     have h := (Multiset.mem_filter (p := fun y => x = σ y) (s := L) (a := y)).symm
     rw [hpq x hx] at h
     refine h.trans ?_
@@ -352,13 +347,11 @@ theorem dup_package
   have hqL : ∀ x ∈ D, q x ∈ L ∧ σ (q x) = x := fun x hx => by
     have := (hmem x hx (q x)).2 (Or.inr rfl)
     exact ⟨this.1, this.2.symm⟩
-  have hpq_ne : ∀ x ∈ D, p x ≠ q x := by
-    intro x hx h
+  have hpq_ne : ∀ x ∈ D, p x ≠ q x := fun x hx h => by
     have hnd : (L.filter (fun y => x = σ y)).Nodup := hLnd.filter _
     rw [hpq x hx, h] at hnd
     simp at hnd
-  have hpq' : ∀ x ∈ D, ∀ x' ∈ D, p x ≠ q x' := by
-    intro x hx x' hx' h
+  have hpq' : ∀ x ∈ D, ∀ x' ∈ D, p x ≠ q x' := fun x hx x' hx' h => by
     have : x' = x := by rw [← (hqL x' hx').2, ← h, (hpL x hx).2]
     subst this
     exact hpq_ne x' hx h
@@ -415,9 +408,8 @@ theorem dup_package
     simp only [hρ, Multiset.mem_map_of_mem q hx, ite_true, (hqL x hx).2]
   have hρq1 : ∀ x ∈ D, ρ (q x + 1) = p x + 1 := fun x hx => by
     simp only [hρ, hq1 x hx, ite_false, Nat.add_sub_cancel, (hqL x hx).2]
-  have eY : D.map (fun x => s(var (p x), var (q x))) +
-      D.map (fun x => s(var (p x + 1), var (q x + 1))) + M =
-      Q.map (fun y => s(var (ρ y), var y)) + M := by
+  have eY : D.map (fun x => s(var (p x), var (q x))) + D.map (fun x => s(var (p x + 1), var (q x +
+      1))) + M = Q.map (fun y => s(var (ρ y), var y)) + M := by
     rw [hQ, Multiset.map_add, Multiset.map_map, Multiset.map_map]
     congr 2
     · exact Multiset.map_congr rfl fun x hx => by simp only [Function.comp, hρq x hx]
@@ -435,8 +427,7 @@ theorem dup_package
     rcases Multiset.mem_add.1 hy with h | h <;> obtain ⟨x, hx, rfl⟩ := Multiset.mem_map.1 h
     · exact (h5 _ (hqL x hx).1).1
     · have := (h5 _ (hqL x hx).1).1; omega
-  have EW := equiv_wires_var Q ρ M (hYlin.cast eY)
-    (by
+  have EW := equiv_wires_var Q ρ M (hYlin.cast eY) (by
       intro y hy
       rw [hM]
       simp only [Net.vars_cons, eqVars_mk, Multiset.mem_add]

@@ -107,7 +107,7 @@ theorem aeval_jq_of_map_eq {p : Polynomial ℤ} {g : Polynomial ℚ} {d : ℤ}
 
 theorem exists_eq_div (z : K) :
     ∃ x y : Polynomial ℤ, z = algebraMap (Polynomial ℤ) K x / algebraMap (Polynomial ℤ) K y := by
-  obtain ⟨r, s, hrs⟩ := (IntermediateField.mem_adjoin_simple_iff ℚ (α := jq) z.1).mp z.2
+  obtain ⟨r, s, hrs⟩ := (IntermediateField.mem_adjoin_simple_iff ℚ (α := jq) z.val).mp z.property
   obtain ⟨dR, hdR0, hR⟩ := IsLocalization.integerNormalization_spec (nonZeroDivisors ℤ) r
   obtain ⟨dS, hdS0, hS⟩ := IsLocalization.integerNormalization_spec (nonZeroDivisors ℤ) s
   set R : Polynomial ℤ := IsLocalization.integerNormalization (nonZeroDivisors ℤ) r
@@ -116,7 +116,8 @@ theorem exists_eq_div (z : K) :
   have hS' : S.map (Int.castRingHom ℚ) = dS • s := hS
   refine ⟨Polynomial.C dS * R, Polynomial.C dR * S, ?_⟩
   apply Subtype.ext
-  change z.1 = algebraMap K LS (evalAtJGen (Polynomial.C dS * R) / evalAtJGen (Polynomial.C dR * S))
+  change z.val = algebraMap K LS (evalAtJGen (Polynomial.C dS * R) / evalAtJGen (Polynomial.C dR *
+      S))
   rw [map_div₀, algebraMap_evalAtJGen, algebraMap_evalAtJGen, map_mul, map_mul, Polynomial.aeval_C,
     Polynomial.aeval_C, aeval_jq_of_map_eq hR', aeval_jq_of_map_eq hS', hrs]
   have hinj : Function.Injective (algebraMap ℚ LS) := (algebraMap ℚ LS).injective

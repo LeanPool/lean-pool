@@ -131,22 +131,22 @@ noncomputable instance instQuotientLattice :
   letI : Min (X ⧸ J.toSubmodule) := ⟨quotInf J⟩
   exact Lattice.mk'
     (fun a b => by
-      induction a, b using Quotient.inductionOn₂'
+      induction a, b using Quotient.inductionOn₂
       exact congr_arg Submodule.Quotient.mk (sup_comm _ _))
     (fun a b c => by
-      induction a, b, c using Quotient.inductionOn₃'
+      induction a, b, c using Quotient.inductionOn₃
       exact congr_arg Submodule.Quotient.mk (sup_assoc _ _ _))
     (fun a b => by
-      induction a, b using Quotient.inductionOn₂'
+      induction a, b using Quotient.inductionOn₂
       exact congr_arg Submodule.Quotient.mk (inf_comm _ _))
     (fun a b c => by
-      induction a, b, c using Quotient.inductionOn₃'
+      induction a, b, c using Quotient.inductionOn₃
       exact congr_arg Submodule.Quotient.mk (inf_assoc _ _ _))
     (fun a b => by
-      induction a, b using Quotient.inductionOn₂'
+      induction a, b using Quotient.inductionOn₂
       exact congr_arg Submodule.Quotient.mk sup_inf_self)
     (fun a b => by
-      induction a, b using Quotient.inductionOn₂'
+      induction a, b using Quotient.inductionOn₂
       exact congr_arg Submodule.Quotient.mk inf_sup_self)
 
 /-- `a ≤ b` in the quotient lattice iff `a ⊔ b = b`. -/
@@ -160,7 +160,7 @@ instance instQuotientIsOrderedAddMonoid :
     IsOrderedAddMonoid (X ⧸ J.toSubmodule) where
   add_le_add_left := fun a b hab c => by
     rw [quot_le_iff] at hab ⊢
-    induction a, b, c using Quotient.inductionOn₃'
+    induction a, b, c using Quotient.inductionOn₃
     rename_i x y z
     change Quotient.mk'' (x ⊔ y) = Quotient.mk'' y at hab
     change Quotient.mk'' ((x + z) ⊔ (y + z)) =
@@ -180,7 +180,7 @@ noncomputable instance instQuotientVectorLattice :
   { (inferInstance : Module ℝ (X ⧸ J.toSubmodule)) with
     smul_le_smul_of_nonneg_left := fun c hc a b hab => by
       rw [quot_le_iff] at hab ⊢
-      induction a, b using Quotient.inductionOn₂'
+      induction a, b using Quotient.inductionOn₂
       rename_i x y
       change Quotient.mk'' (x ⊔ y) = Quotient.mk'' y at hab
       change Quotient.mk'' ((c • x) ⊔ (c • y)) =
@@ -317,14 +317,14 @@ theorem lift_increasing_seq
     fun n => Nat.rec
       ⟨x₀, hx₀_nn, hx₀_eq⟩
       (fun k (prev : {x : X // 0 ≤ x ∧ J.mkQ x = φ k}) =>
-        ⟨(step k prev.1 prev.2.1 prev.2.2).choose,
-          (step k prev.1 prev.2.1 prev.2.2).choose_spec.1,
-          (step k prev.1 prev.2.1 prev.2.2).choose_spec.2.1⟩)
+        ⟨(step k prev.val prev.property.1 prev.property.2).choose,
+          (step k prev.val prev.property.1 prev.property.2).choose_spec.1,
+          (step k prev.val prev.property.1 prev.property.2).choose_spec.2.1⟩)
       n
-  refine ⟨fun n => (F n).1, fun n => (F n).2.2, fun n => (F n).2.1, ?_⟩
+  refine ⟨fun n => (F n).val, fun n => (F n).property.2, fun n => (F n).property.1, ?_⟩
   apply monotone_nat_of_le_succ
   intro n
-  exact (step n (F n).1 (F n).2.1 (F n).2.2).choose_spec.2.2
+  exact (step n (F n).val (F n).property.1 (F n).property.2).choose_spec.2.2
 
 /-! ### Factoring operators through the quotient -/
 
@@ -351,14 +351,14 @@ noncomputable def liftQVecLatHom {Y : Type*}
     VecLatHom (X ⧸ J.toSubmodule) Y :=
   { Submodule.liftQ J.toSubmodule T.toLinearMap hker with
     map_sup' := fun a b => by
-      induction a, b using Quotient.inductionOn₂'
+      induction a, b using Quotient.inductionOn₂
       change Submodule.liftQ J.toSubmodule T.toLinearMap hker
         (J.mkQ (_ ⊔ _)) = _
       rw [J.mkQ_sup]
       change T (_ ⊔ _) = T _ ⊔ T _
       exact T.map_sup' _ _
     map_inf' := fun a b => by
-      induction a, b using Quotient.inductionOn₂'
+      induction a, b using Quotient.inductionOn₂
       change Submodule.liftQ J.toSubmodule T.toLinearMap hker
         (J.mkQ (_ ⊓ _)) = _
       rw [J.mkQ_inf]

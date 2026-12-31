@@ -89,7 +89,7 @@ omit [CompactSpace K] in
   classical
   simp only [packPaths, sum_apply, comp_apply, proj_apply, compLeftContinuous_apply,
       ZeroHom.toFun_eq_coe,
-    AddMonoidHom.toZeroHom_coe, ContinuousMap.coe_sum, Finset.sum_apply]
+    AddMonoidHom.toZeroHom_coe, Finset.sum_apply]
   change (∑ j : ι, Pi.single j (p j t) i) = p i t
   simp only [Pi.single_apply, Finset.sum_ite_eq, Finset.mem_univ, ↓reduceIte]
 

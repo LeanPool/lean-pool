@@ -82,7 +82,7 @@ private lemma coordinateDerivative_affine_smul {n : ℕ} {G : (Fin n → ℝ) �
   have houter := (hG.differentiable_one (x + c • ξ)).hasFDerivAt
   have hinner : HasFDerivAt (fun y : Fin n → ℝ => x + c • y)
       (c • ContinuousLinearMap.id ℝ (Fin n → ℝ)) ξ := by
-    convert (hasFDerivAt_id ξ).const_smul c |>.const_add x using 1; simp
+    exact ((hasFDerivAt_id (𝕜 := ℝ) ξ).const_smul c).const_add x
   have hcomp := houter.comp ξ hinner
   have hderiv := congrArg (fun L : (Fin n → ℝ) →L[ℝ] ℝ => L (Pi.single j 1)) hcomp.fderiv
   simpa [Function.comp_def, coordinateDerivative, ContinuousLinearMap.comp_apply,

@@ -475,14 +475,14 @@ theorem three_core_ref_bound {Cj CA CT CK : ℕ} {δs W : ℝ} (hV : D.S.Valid C
     (a : Fin 4 → ℝ)
     {xs : ℝ} (hxs : xs ∈ dyadicGridCell A.G I.1 I.2)
     (hform : ∀ j, j ≠ l → ∀ y ∈ dyadicGridCell A.G I.1 I.2,
-      ‖∑ x ∈ Fsel j, D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.1 * (D.Ms j G).wave x.1 y -
+      ‖∑ x ∈ Fsel j, D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.val * (D.Ms j G).wave x.val y -
         (Real.fourierChar (((D.Ms j G).cl : ℝ) * centerPhase (D.Ms j G).zc (D.Ms j G).ρ y) : ℂ) *
           (Real.fourierChar (a j * (y - xs)) : ℂ) *
           (D.Ms j G).torusG D.S (h - D.SP.Δ) xs (Fsel j)
-            (fun x => D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.1) (n j)
+            (fun x => D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.val) (n j)
             (fun i => (D.Ms j G).torusξ D.S (h - D.SP.Δ) i * (y - xs))‖ ≤
         (D.S.Dstar ^ 150)⁻¹ *
-          ∑ x ∈ Fsel j, ‖D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.1‖)
+          ∑ x ∈ Fsel j, ‖D.c j G (A.blkStart D.S.K I.1) (D.preAt I) x.val‖)
     (hne : (D.threeRefSet G I xs (h - D.SP.Δ) l a).Nonempty)
     (X : ColumnL2 (bf.Lab ⊕ Fin fp.Mc))
     (Aw Iw : ℕ) (hAw : 1 ≤ Aw) (hIw : D.U0 ≤ 2 ^ (Iw + 1)) :

@@ -119,7 +119,7 @@ private theorem subline_between {L : Set S} (hl : IsLine L)
     ∃ P ⊆ L, IsLineWithEnds P a b := by
   obtain ⟨f⟩ := hl
   let g : unitInterval → S := fun t => (f t).val
-  have hg : IsArcMap g := ⟨continuous_subtype_val.comp f.continuous,
+  have hg : IsArcMap g := ⟨continuous_subtypeVal.comp f.continuous,
     Subtype.val_injective.comp f.injective⟩
   obtain ⟨s, hs⟩ := f.surjective ⟨a, ha⟩
   obtain ⟨t, ht⟩ := f.surjective ⟨b, hb⟩

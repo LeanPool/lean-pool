@@ -165,18 +165,18 @@ theorem EdgeParam.line [T2Space S] (h : EdgeParam H f γ) (hf : f ∈ H.E) {τ :
 theorem EdgeParam.isPathConnected_Ioo (h : EdgeParam H f γ) {τ : I} (h0 : 0 < τ) : IsPathConnected
   (γ '' Ioo 0 τ) := by
   have hc : Continuous fun x : ℝ => γ (projIcc 0 1 zero_le_one x) := h.cont.comp continuous_projIcc
-  have hconv : IsPathConnected (Ioo (0 : ℝ) τ.1) := (convex_Ioo _ _).isPathConnected
+  have hconv : IsPathConnected (Ioo (0 : ℝ) τ.val) := (convex_Ioo _ _).isPathConnected
     (nonempty_Ioo.mpr h0)
   have himg := hconv.image hc
   convert himg using 1
   ext x
   constructor
   · rintro ⟨y, hy, rfl⟩
-    refine ⟨y.1, ⟨hy.1, hy.2⟩, ?_⟩
-    change γ (projIcc 0 1 zero_le_one y.1) = _
+    refine ⟨y.val, ⟨hy.1, hy.2⟩, ?_⟩
+    change γ (projIcc 0 1 zero_le_one y.val) = _
     rw [projIcc_val]
   · rintro ⟨y, hy, rfl⟩
-    have hmem : y ∈ Icc (0 : ℝ) 1 := ⟨hy.1.le, hy.2.le.trans τ.2.2⟩
+    have hmem : y ∈ Icc (0 : ℝ) 1 := ⟨hy.1.le, hy.2.le.trans τ.property.2⟩
     refine ⟨⟨y, hmem⟩, ⟨hy.1, hy.2⟩, ?_⟩
     change _ = γ (projIcc 0 1 zero_le_one y)
     rw [projIcc_of_mem zero_le_one hmem]

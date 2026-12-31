@@ -80,15 +80,15 @@ theorem circle_global_every_power (f : C(AddCircle T, ℂ)) (hunit : ∀ x, ‖f
     (Ne.symm (fun hzero=>hn ((global_zero_iff_affine p hp hB).mp hzero)))
   refine ⟨p,hp,hlift,hB,hD,?_⟩
   intro n hl
-  by_cases hs : Summable (fun k=>‖fourierCoeff (f^n) k‖)
-  · let c : ℤ→ℂ := fourierCoeff (f^n)
+  by_cases hs : Summable (fun k=>‖AddCircle.fourierCoeff (f^n) k‖)
+  · let c : ℤ→ℂ := AddCircle.fourierCoeff (f^n)
     let μ := spectralMeasure c
     let : IsFiniteMeasure μ := spectralMeasure_finite c hs
     let M := ∑' k,‖c k‖
     let q := fun x=>(n:ℝ)*p x
     have hf (x:ℝ) : phaseExp (q x)=∑' k,c k*χ x (k:ℝ) := by
       unfold q c
-      rw [phaseExp_nsmul,hlift,←ContinuousMap.pow_apply]
+      rw [phaseExp_nsmul,hlift,←pow_apply]
       exact circle_series_identity (f^n) hs x
     have hM : 1≤M :=
         norm_sum_ge_one c hs (by rw [←hf 0]; unfold phaseExp; rw [Complex.norm_exp]; simp)

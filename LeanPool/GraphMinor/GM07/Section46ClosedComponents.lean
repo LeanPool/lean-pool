@@ -33,7 +33,7 @@ theorem finite_componentsIn_of_finite_preconnected_cover {S : Type*} [Topologica
     (hcover : B = ⋃₀ 𝒜) : (componentsIn B).Finite := by
   classical
   have : Finite 𝒜 := hfin.to_subtype
-  choose p hp using fun A : 𝒜 => hne A.1 A.2
+  choose p hp using fun A : 𝒜 => hne A.val A.property
   apply (finite_range (fun A : 𝒜 => connectedComponentIn B (p A))).subset
   rintro C ⟨x, hx, rfl⟩
   obtain ⟨A, hA, hxA⟩ := (congrArg (fun Z => x ∈ Z) hcover).mp hx

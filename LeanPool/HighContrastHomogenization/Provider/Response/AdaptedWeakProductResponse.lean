@@ -71,12 +71,10 @@ private theorem originCube_halfWeight_sq (t : ℤ) :
   rw [← Real.sqrt_eq_rpow, Real.sq_sqrt (by positivity)]
   exact inv_mul_cancel₀ (zpow_ne_zero t (by norm_num : (3 : ℝ) ≠ 0))
 
-private theorem adaptedResponse_weakProduct_sample
-    {l t : ℤ} {m0 : Mat d} (hm0 : m0.PosDef)
+private theorem adaptedResponse_weakProduct_sample {l t : ℤ} {m0 : Mat d} (hm0 : m0.PosDef)
     (hgrid : IsRoundedGrid l (roundedGrid l m0))
     (b : CoeffSpace d) (p r : Vec d) (center : BlockVec d)
-    (hfinite :
-      ENNReal.ofReal ((3 : ℝ) ^ (-(1 / 2 : ℝ) * (t : ℝ))) *
+    (hfinite : ENNReal.ofReal ((3 : ℝ) ^ (-(1 / 2 : ℝ) * (t : ℝ))) *
         adaptedWeakSeminorm (roundedGrid l m0) t (1 / 2) (fun x ↦
           blockMatVecMul (blockDiag (matSqrt m0) (matSqrt m0)⁻¹)
             (diagonalWeakState (Recurrence.posDef_of_isRoundedGrid hgrid) t b p r x -
@@ -87,15 +85,11 @@ private theorem adaptedResponse_weakProduct_sample
         blockMatVecMul (blockDiag (matSqrt m0) (matSqrt m0)⁻¹)
           (diagonalWeakState hq t b p r x - center))
     let term := Book.Ch02.average (adaptedDomain hq t) (fun x ↦
-      adaptedPreYoungCutoff (roundedGrid l m0) hq t x * ((1 / 2 : ℝ) *
-        vecDot
-          ((centeredResponseOptimizer (adaptedDomain hq t) b p r).toH1.grad x -
-            center.1)
-          (matVecMul ((b.coeffOn (adaptedDomain hq t)).toCoeffField x)
-            ((centeredResponseOptimizer
+      adaptedPreYoungCutoff (roundedGrid l m0) hq t x * ((1 / 2 : ℝ) * vecDot
+          ((centeredResponseOptimizer (adaptedDomain hq t) b p r).toH1.grad x - center.1)
+          (matVecMul ((b.coeffOn (adaptedDomain hq t)).toCoeffField x) ((centeredResponseOptimizer
               (adaptedDomain hq t) b p r).toH1.grad x) - center.2)))
-    ENNReal.ofReal |term| ≤
-        ENNReal.ofReal
+    ENNReal.ofReal |term| ≤ ENNReal.ofReal
           (divCurlDimensionCoeff d * adaptedCutoffDerivativeCoeff d *
             ((51 / 50 : ℝ) * (d : ℝ) ^ 2)) *
           ENNReal.ofReal (W.toReal ^ 2) ∧
@@ -103,13 +97,10 @@ private theorem adaptedResponse_weakProduct_sample
   let q := roundedGrid l m0
   let hq : q.PosDef := Recurrence.posDef_of_isRoundedGrid hgrid
   let S := matSqrt m0
-  let F : Vec d → BlockVec d := fun x ↦
-    diagonalWeakState hq t b p r x - center
+  let F : Vec d → BlockVec d := fun x ↦ diagonalWeakState hq t b p r x - center
   let W : ℝ≥0∞ := ENNReal.ofReal ((3 : ℝ) ^ (-(1 / 2 : ℝ) * (t : ℝ))) *
-    adaptedWeakSeminorm q t (1 / 2) (fun x ↦
-      blockMatVecMul (blockDiag S S⁻¹) (F x))
-  let A : ℝ := Real.sqrt
-    (matrixFrobeniusNormSq (matTranspose q * S⁻¹))
+    adaptedWeakSeminorm q t (1 / 2) (fun x ↦ blockMatVecMul (blockDiag S S⁻¹) (F x))
+  let A : ℝ := Real.sqrt (matrixFrobeniusNormSq (matTranspose q * S⁻¹))
   let B : ℝ := Real.sqrt (matrixFrobeniusNormSq (q⁻¹ * S))
   have hS : S.PosDef := posDef_matSqrt hm0
   obtain ⟨hstate₁, hstate₂⟩ := diagonalWeakState_memVectorL2 hq t b p r
@@ -228,9 +219,7 @@ private theorem adaptedResponse_weakProduct_sample
           (ENNReal.ofReal A * W).toReal) *
         (cubeBesovScaleWeight (-(1 / 2 : ℝ)) (originCube d t) *
           (ENNReal.ofReal B * W).toReal) :=
-    mul_nonneg
-      (mul_nonneg (cubeBesovScaleWeight_nonneg _ _)
-        ENNReal.toReal_nonneg)
+    mul_nonneg (mul_nonneg (cubeBesovScaleWeight_nonneg _ _) ENNReal.toReal_nonneg)
       (mul_nonneg (cubeBesovScaleWeight_nonneg _ _)
         ENNReal.toReal_nonneg)
   have hreal :
@@ -259,9 +248,7 @@ private theorem adaptedResponse_weakProduct_sample
             (cubeBesovScaleWeight (-(1 / 2 : ℝ)) (originCube d t) *
               (ENNReal.ofReal B * W).toReal)) :=
         mul_le_mul_of_nonneg_right hcoeff hprod0
-      _ = (divCurlDimensionCoeff d * adaptedCutoffDerivativeCoeff d) *
-          (A * B) *
-            ((3 : ℝ) ^ (-t) *
+      _ = (divCurlDimensionCoeff d * adaptedCutoffDerivativeCoeff d) * (A * B) * ((3 : ℝ) ^ (-t) *
               cubeBesovScaleWeight (-(1 / 2 : ℝ)) (originCube d t) ^ 2) *
             W.toReal ^ 2 := by rw [hAt, hBt]; ring
       _ = (divCurlDimensionCoeff d * adaptedCutoffDerivativeCoeff d) *

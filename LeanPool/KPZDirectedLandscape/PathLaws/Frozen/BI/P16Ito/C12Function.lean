@@ -26,16 +26,16 @@ structure C12Function (ι : Type*) [Fintype ι] (T : ℝ≥0) where
   toFun : ℝ → EuclideanSpace ℝ ι → ℝ
   /-- The specified time derivative of the function. -/
   timeDeriv : ℝ → EuclideanSpace ℝ ι → ℝ
-  spatialC2 : IsSpatialC2 (fun u : Set.Iic T => toFun (u.1 : ℝ))
+  spatialC2 : IsSpatialC2 (fun u : Set.Iic T => toFun (u.val : ℝ))
   continuous : Continuous (fun z : Set.Iic T × EuclideanSpace ℝ ι =>
-    toFun (z.1.1 : ℝ) z.2)
+    toFun (z.1.val : ℝ) z.2)
   continuous_gradient : Continuous (fun z : Set.Iic T × EuclideanSpace ℝ ι =>
-    fderiv ℝ (toFun (z.1.1 : ℝ)) z.2)
+    fderiv ℝ (toFun (z.1.val : ℝ)) z.2)
   continuous_timeDeriv : Continuous (fun z : Set.Iic T × EuclideanSpace ℝ ι =>
-    timeDeriv (z.1.1 : ℝ) z.2)
+    timeDeriv (z.1.val : ℝ) z.2)
   hasDerivWithinAt : ∀ (u : Set.Iic T) (x : EuclideanSpace ℝ ι),
-    HasDerivWithinAt (fun t => toFun t x) (timeDeriv (u.1 : ℝ) x)
-      (Set.Icc (0 : ℝ) (T : ℝ)) (u.1 : ℝ)
+    HasDerivWithinAt (fun t => toFun t x) (timeDeriv (u.val : ℝ) x)
+      (Set.Icc (0 : ℝ) (T : ℝ)) (u.val : ℝ)
 
 end PathLaws
 

@@ -532,8 +532,7 @@ private theorem norm_toLp_mul_cutoff_le
     refine Lp.ext ?_
     filter_upwards [hTz, hTw₁, hw₁_ae, hp_ae, hq_ae,
       L2.coeFn_bddSmulL (H := V) hχm hχb p, L2.coeFn_bddSmulL (H := V) hχm hχb q,
-      Lp.coeFn_add (L2.bddSmulL (H := V) hχm hχb p)
-        ((2 : ℝ) • L2.bddSmulL (H := V) hχm hχb q),
+      Lp.coeFn_add (L2.bddSmulL (H := V) hχm hχb p) ((2 : ℝ) • L2.bddSmulL (H := V) hχm hχb q),
       Lp.coeFn_smul (2 : ℝ) (L2.bddSmulL (H := V) hχm hχb q)] with
       y e1 e2 e3 e4 e5 e6 e7 e8 e9
     rw [e1, e8, Pi.add_apply, e6, e9, Pi.smul_apply, e7, e4, e5, e2, e3, apply_id]
@@ -544,8 +543,7 @@ private theorem norm_toLp_mul_cutoff_le
       (hν.closedWeightedOperator m (ContinuousLinearMap.id ℝ V) hi) (⟨_, hwmem⟩ :
         (hν.closedWeightedOperator m (ContinuousLinearMap.id ℝ V) hi).domain)⟫
       = ‖p‖ ^ 2 + 2 * ⟪q, p⟫ := by
-    rw [hA, inner_add_left, real_inner_smul_left,
-      L2.inner_bddSmulL_left (E := V) hχm hχb p
+    rw [hA, inner_add_left, real_inner_smul_left, L2.inner_bddSmulL_left (E := V) hχm hχb p
         ((hν.closedWeightedOperator m (ContinuousLinearMap.id ℝ V) hi) (⟨_, hwmem⟩ :
           (hν.closedWeightedOperator m (ContinuousLinearMap.id ℝ V) hi).domain)),
       L2.inner_bddSmulL_left (E := V) hχm hχb q
@@ -568,12 +566,10 @@ private theorem norm_toLp_mul_cutoff_le
     filter_upwards [hw_ae, L2.coeFn_bddSmulL (H := ℝ) hζm hζb u] with y e1 e2
     rw [e1, e2, smul_eq_mul]
   have hz_eq : (((⟨_, hzmem⟩ : (hν.closedWeightedOperator m (ContinuousLinearMap.id ℝ V)
-    hi).domain)) : (Lp ℝ 2 (ν : Measure V)))
-      = L2.bddSmulL (H := ℝ) hχm hχb
+    hi).domain)) : (Lp ℝ 2 (ν : Measure V))) = L2.bddSmulL (H := ℝ) hχm hχb
         ((memLp_mul_of_contDiff_hasCompactSupport (ν := ν) hχs hχc u).toLp _) := by
     refine Lp.ext ?_
-    filter_upwards [hz_ae, hw₁_ae, hw_ae, hcu_ae,
-      L2.coeFn_bddSmulL (H := ℝ) hχm hχb
+    filter_upwards [hz_ae, hw₁_ae, hw_ae, hcu_ae, L2.coeFn_bddSmulL (H := ℝ) hχm hχb
         ((memLp_mul_of_contDiff_hasCompactSupport (ν := ν) hχs hχc u).toLp _)] with y e1 e2 e3 e4 e5
     rw [e1, e5, e4, e2, e3, smul_eq_mul]
     by_cases hy : y ∈ tsupport (cutoff (V := V) r)
@@ -596,8 +592,7 @@ private theorem norm_toLp_mul_cutoff_le
         y ∉ tsupport (cutoff (V := V) r) → (z.val : V → ℝ) y = 0 := by
       filter_upwards [hz_ae] with y hy hz
       rw [hy, image_eq_zero_of_notMem_tsupport hz, zero_mul]
-    have hTz_support : ∀ᵐ y ∂(ν : Measure V),
-        y ∉ tsupport (cutoff (V := V) r) →
+    have hTz_support : ∀ᵐ y ∂(ν : Measure V), y ∉ tsupport (cutoff (V := V) r) →
           ((hν.closedWeightedOperator m (ContinuousLinearMap.id ℝ V) hi z :
             Lp V 2 (ν : Measure V)) : V → V) y = 0 := by
       filter_upwards [hTz] with y hy hz

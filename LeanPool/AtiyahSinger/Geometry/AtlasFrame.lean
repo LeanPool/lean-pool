@@ -35,13 +35,13 @@ def frameLinearEquiv (A : SmoothComplexBundleAtlas (n := n) E) (i : A.Index)
     (x : M) (hx : x ∈ (A.chart i).baseSet) : E x ≃ₗ[ℂ] (Fin (A.rank i) → ℂ) where
   toFun v := (A.chart i ⟨x, v⟩).2
   invFun v := cast (congrArg E ((A.chart i).proj_symm_apply' hx))
-    ((A.chart i).toOpenPartialHomeomorph.symm (x, v)).2
+    ((A.chart i).toOpenPartialHomeomorph.symm (x, v)).snd
   left_inv := by
     intro v
     -- The chart inverse returns the original total-space point and hence its fiber vector.
     dsimp only
     rw [cast_eq_iff_heq]
-    exact congr_arg_heq (fun z : TotalSpace Unit E ↦ z.2)
+    exact congr_arg_heq (fun z : TotalSpace Unit E ↦ z.snd)
       ((A.chart i).symm_apply_mk_proj (x := ⟨x, v⟩)
         ((A.chart i).mem_source.mpr hx))
   right_inv := by
@@ -50,7 +50,7 @@ def frameLinearEquiv (A : SmoothComplexBundleAtlas (n := n) E) (i : A.Index)
     dsimp only
     have hpoint := TotalSpace.mk_cast (F := Unit) (E := E)
       ((A.chart i).proj_symm_apply' (x := v) hx)
-      ((A.chart i).toOpenPartialHomeomorph.symm (x, v)).2
+      ((A.chart i).toOpenPartialHomeomorph.symm (x, v)).snd
     exact (congrArg (fun z : TotalSpace Unit E ↦ (A.chart i z).2) hpoint).trans
       (congrArg Prod.snd ((A.chart i).apply_symm_apply' hx))
   map_add' := (A.linear i x hx).map_add

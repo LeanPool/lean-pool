@@ -39,7 +39,7 @@ private theorem regularizedMildTrajectory_forcedEquation
     (hU : IsRegularizedMildTrajectory ρ ε hε b T U) :
     ∀ t : RegularizedMildTimeInterval T,
       U t = forcedMildRHS b (fun _ => 0)
-        (regularizedMildClampedTensorTrajectory ρ ε hε T hT U) t.1 t.2.1 := by
+        (regularizedMildClampedTensorTrajectory ρ ε hε T hT U) t.val t.property.1 := by
   intro t
   rw [hU t]
   simp only [forcedMildRHS, forcedForceDuhamel_zero, add_zero,
@@ -48,7 +48,7 @@ private theorem regularizedMildTrajectory_forcedEquation
   apply regularizedMildStokesIntegral_congr_Icc
   intro s hs
   have hsT : s ∈ RegularizedMildTimeInterval T :=
-    ⟨hs.1, hs.2.trans t.2.2⟩
+    ⟨hs.1, hs.2.trans t.property.2⟩
   simp only [regularizedMildClampedTensorTrajectory, dite_eq_left hsT,
     regularizedMildTimeClamp_eq_of_mem T hT hsT]
 
@@ -61,11 +61,11 @@ theorem regularizedMildIntervalPath_eq_global
     (U : C(RegularizedMildTimeInterval T, RealVectorL2))
     (hU : IsRegularizedMildTrajectory ρ ε hε b T U) :
     ∀ t : RegularizedMildTimeInterval T,
-      U t = regularizedGlobalMildCurve ρ ε hε b hb t.1 := by
+      U t = regularizedGlobalMildCurve ρ ε hε b hb t.val := by
   let V : C(RegularizedMildTimeInterval T, RealVectorL2) :=
-    ⟨fun t => regularizedGlobalMildCurve ρ ε hε b hb t.1,
+    ⟨fun t => regularizedGlobalMildCurve ρ ε hε b hb t.val,
       (regularizedGlobalMildCurve_continuous ρ ε hε b hb).comp
-        continuous_subtype_val⟩
+        continuous_subtypeVal⟩
   have hV : IsRegularizedMildTrajectory ρ ε hε b T V := by
     exact regularizedGlobalMildCurve_isTrajectory ρ ε hε b hb T
   have hUnique := forcedMildSolution_unique ρ ε hε b stronglyMeasurable_const
@@ -87,7 +87,7 @@ theorem regularizedMildIntervalField_slice_eq_global
       MemLp (fun x : Vec3 => u (x, t)) 2 volume)
     (hL2Continuous : Continuous (fun t : Set.Icc (0 : ℝ) T =>
       realVectorL2OfCoordinateFunction
-        (fun x : Vec3 => u (x, t.1)) (hSlice t.1 t.2)))
+        (fun x : Vec3 => u (x, t.val)) (hSlice t.val t.property)))
     (hMild : ∀ t : ℝ, (ht : t ∈ Set.Icc 0 T) →
       realVectorL2OfCoordinateFunction
         (fun x : Vec3 => u (x, t)) (hSlice t ht) =
@@ -99,10 +99,10 @@ theorem regularizedMildIntervalField_slice_eq_global
         (regularizedMildTensorTrajectory ρ ε hε
           (fun s => realVectorL2OfCoordinateFunction
             (fun x : Vec3 => u
-              (x, (regularizedMildTimeClamp T hT s : Set.Icc 0 T).1))
+              (x, (regularizedMildTimeClamp T hT s : Set.Icc 0 T).val))
             (hSlice
-              (regularizedMildTimeClamp T hT s : Set.Icc 0 T).1
-              (regularizedMildTimeClamp T hT s : Set.Icc 0 T).2))) t) :
+              (regularizedMildTimeClamp T hT s : Set.Icc 0 T).val
+              (regularizedMildTimeClamp T hT s : Set.Icc 0 T).property))) t) :
     ∀ t : ℝ, (ht : t ∈ Set.Icc 0 T) →
       realVectorL2OfCoordinateFunction
         (fun x : Vec3 => u (x, t)) (hSlice t ht) =
@@ -117,21 +117,21 @@ theorem regularizedMildIntervalField_slice_eq_global
   let hb : RegularizedMildJData b := regUniformMollifiedInitial_mildJData ρ ε hε ha
   let U : C(RegularizedMildTimeInterval T, RealVectorL2) :=
     ⟨fun t => realVectorL2OfCoordinateFunction
-        (fun x : Vec3 => u (x, t.1)) (hSlice t.1 t.2), hL2Continuous⟩
+        (fun x : Vec3 => u (x, t.val)) (hSlice t.val t.property), hL2Continuous⟩
   have hTrajectory : IsRegularizedMildTrajectory ρ ε hε b T U := by
     intro t
     change realVectorL2OfCoordinateFunction
-        (fun x : Vec3 => u (x, t.1)) (hSlice t.1 t.2) =
+        (fun x : Vec3 => u (x, t.val)) (hSlice t.val t.property) =
       regularizedMildRightHandSide b
         (fun s => if hs : s ∈ RegularizedMildTimeInterval T then
-          regularizedMildTensor ρ ε hε (U ⟨s, hs⟩) else 0) t.1 t.2.1
-    rw [hMild t.1 t.2]
+          regularizedMildTensor ρ ε hε (U ⟨s, hs⟩) else 0) t.val t.property.1
+    rw [hMild t.val t.property]
     unfold regularizedMildRightHandSide
     congr 1
     apply regularizedMildStokesIntegral_congr_Icc
     intro s hs
     have hsT : s ∈ RegularizedMildTimeInterval T :=
-      ⟨hs.1, hs.2.trans t.2.2⟩
+      ⟨hs.1, hs.2.trans t.property.2⟩
     simp only [regularizedMildTensorTrajectory, dite_eq_left hsT]
     rw [regularizedMildTimeClamp_eq_of_mem T hT hsT]
     rfl

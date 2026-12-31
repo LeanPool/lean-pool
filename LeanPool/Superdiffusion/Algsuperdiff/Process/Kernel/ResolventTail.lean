@@ -276,8 +276,7 @@ theorem measure_compl_ball_le_of_hasResolventTail (R : PositiveC0ContractiveReso
     refine ENNReal.ofReal_le_ofReal ?_
     calc (1 : ℝ) ≤ 2 * 2 * (1 / 2) := by norm_num
       _ ≤ 2 * Real.exp 1 * phi (Real.sqrt (mu : ℝ) * r) :=
-        mul_le_mul (by linarith only [hexp]) hbig (by norm_num)
-          (by linarith only [hexp])
+        mul_le_mul (by linarith only [hexp]) hbig (by norm_num) (by linarith only [hexp])
   push Not at hbig
   -- the two radial cutoffs
   have hr2 : r < 2 * r := by linarith only [hr]
@@ -303,8 +302,7 @@ theorem measure_compl_ball_le_of_hasResolventTail (R : PositiveC0ContractiveReso
   have hchi_zero : ∀ z, 4 * r ≤ dist z x → chi z = 0 := fun z hz ↦ by
     rw [hchi z]; exact radialCutoff_eq_zero hr34 hz
   -- the compactified observables
-  obtain ⟨ghat, hghat_coe, hghat_infty, hres_coe, hres_infty⟩ :
-      ∃ ghat : C₀(OnePoint X, ℝ),
+  obtain ⟨ghat, hghat_coe, hghat_infty, hres_coe, hres_infty⟩ : ∃ ghat : C₀(OnePoint X, ℝ),
         (∀ z : X, ghat (z : OnePoint X) = 1 - psi z) ∧ ghat OnePoint.infty = 1 ∧
         (∀ y : X, (mu : ℝ) *
             R.onePointResolvent.toContractiveResolvent.operator mu ghat (y : OnePoint X) =
@@ -315,8 +313,7 @@ theorem measure_compl_ball_le_of_hasResolventTail (R : PositiveC0ContractiveReso
       mul_onePointResolvent_assemble_coe R mu psi, mul_onePointResolvent_assemble_infty R mu psi⟩
     rw [onePointAssemble_coe, neg_apply]
     ring
-  obtain ⟨fhat, hfhat_coe, hfhat_infty⟩ :
-      ∃ fhat : C₀(OnePoint X, ℝ),
+  obtain ⟨fhat, hfhat_coe, hfhat_infty⟩ : ∃ fhat : C₀(OnePoint X, ℝ),
         (∀ z : X, fhat (z : OnePoint X) = 1 - chi z) ∧ fhat OnePoint.infty = 1 := by
     refine ⟨onePointAssemble (-chi) 1, fun z ↦ ?_, onePointAssemble_infty _ _⟩
     rw [onePointAssemble_coe, neg_apply]
@@ -327,8 +324,7 @@ theorem measure_compl_ball_le_of_hasResolventTail (R : PositiveC0ContractiveReso
     | infty => rw [hghat_infty]; norm_num
     | coe y => rw [hghat_coe]; linarith only [hpsi1 y]
   -- the tail bound away from the starting point
-  have hfar : ∀ y : X, 3 * r ≤ dist y x →
-      (mu : ℝ) * R.toContractiveResolvent.operator mu psi y ≤
+  have hfar : ∀ y : X, 3 * r ≤ dist y x → (mu : ℝ) * R.toContractiveResolvent.operator mu psi y ≤
         phi (Real.sqrt (mu : ℝ) * r) := by
     intro y hy
     refine mul_operator_le_of_hasResolventTail R hphi htail hpsi0 hpsi1 y hr fun z hz ↦ ?_
@@ -367,8 +363,7 @@ theorem measure_compl_ball_le_of_hasResolventTail (R : PositiveC0ContractiveReso
   have hcentreE : (1 : ℝ≥0∞) ≤
       ENNReal.ofReal ((mu : ℝ) * R.toContractiveResolvent.operator mu psi x) +
         ENNReal.ofReal (phi (Real.sqrt (mu : ℝ) * r)) := by
-    calc (1 : ℝ≥0∞)
-        = ENNReal.ofReal (mu : ℝ) *
+    calc (1 : ℝ≥0∞) = ENNReal.ofReal (mu : ℝ) *
             R.kernelSemigroup.resolventPotential (mu : ℝ) x Set.univ := hunit.symm
       _ = ENNReal.ofReal (mu : ℝ) *
             R.kernelSemigroup.resolventPotential (mu : ℝ) x (Metric.ball x r) +

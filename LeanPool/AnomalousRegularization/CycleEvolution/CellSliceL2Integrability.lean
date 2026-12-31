@@ -88,19 +88,20 @@ namespace AVRegularity.CycleEvolution
 /-- Addition fibres are exactly the finite convolution rectangles. -/
 def fibreCoefficientConvolutionFibreEquiv (p : ℕ × ℕ) :
     {q : (ℕ × ℕ) × (ℕ × ℕ) // q.1 + q.2 = p} ≃ ↥(fibreCoefficientPairs p) where
-  toFun q := ⟨q.1.1, by
-    have h₁ := congrArg Prod.fst q.2
-    have h₂ := congrArg Prod.snd q.2
+  toFun q := ⟨q.val.1, by
+    have h₁ := congrArg Prod.fst q.property
+    have h₂ := congrArg Prod.snd q.property
     simp only [Prod.add_def] at h₁ h₂
     simp only [fibreCoefficientPairs, Finset.mem_product, Finset.mem_range]
     omega⟩
-  invFun a := ⟨(a.1, fibreCoefficientComplement p a.1), fibreCoefficientPairs_recover a.2⟩
+  invFun a :=
+    ⟨(a.val, fibreCoefficientComplement p a.val), fibreCoefficientPairs_recover a.property⟩
   left_inv q := by
     apply Subtype.ext
     apply Prod.ext
     · rfl
-    · have h₁ := congrArg Prod.fst q.2
-      have h₂ := congrArg Prod.snd q.2
+    · have h₁ := congrArg Prod.fst q.property
+      have h₂ := congrArg Prod.snd q.property
       apply Prod.ext <;> simp only [fibreCoefficientComplement, Prod.add_def] at h₁ h₂ ⊢ <;> omega
   right_inv a := by
     apply Subtype.ext
@@ -109,12 +110,13 @@ def fibreCoefficientConvolutionFibreEquiv (p : ℕ × ℕ) :
 /-- The first index of the inverse convolution fibre is unchanged. -/
 theorem fibreCoefficientConvolutionFibreEquiv_symm_fst (p : ℕ × ℕ)
     (a : ↥(fibreCoefficientPairs p)) :
-    ((fibreCoefficientConvolutionFibreEquiv p).symm a).1.1 = a.1 := rfl
+    ((fibreCoefficientConvolutionFibreEquiv p).symm a).val.1 = a.val := rfl
 
 /-- The second index of the inverse convolution fibre is its literal complement. -/
 theorem fibreCoefficientConvolutionFibreEquiv_symm_snd (p : ℕ × ℕ)
     (a : ↥(fibreCoefficientPairs p)) :
-    ((fibreCoefficientConvolutionFibreEquiv p).symm a).1.2 = fibreCoefficientComplement p a.1 := rfl
+    ((fibreCoefficientConvolutionFibreEquiv p).symm a).val.2 =
+      fibreCoefficientComplement p a.val := rfl
 
 /-! Exact inverse indices for frequency shifts of coefficient series. -/
 
@@ -397,9 +399,11 @@ theorem cellMean_double_series_summable_norm {J K : Type*}
     (hf : (∑' j, cellL2Norm (f j)) < ⊤) (hg : (∑' k, cellL2Norm (g k)) < ⊤) :
     Summable (fun q : J × K => ‖cellMean (fun x => f q.1 x * g q.2 x)‖) := by
   have hfm j : MemLp (f j) 2 (volume.restrict AVenhance.unitCube) :=
-    (le_tsum _ j).trans_lt hf
+    (memLp_iff_eLpNorm_of_ne_zero (by norm_num : (2 : ENNReal) ≠ 0)).2
+      ((le_tsum _ j).trans_lt hf)
   have hgm k : MemLp (g k) 2 (volume.restrict AVenhance.unitCube) :=
-    (le_tsum _ k).trans_lt hg
+    (memLp_iff_eLpNorm_of_ne_zero (by norm_num : (2 : ENNReal) ≠ 0)).2
+      ((le_tsum _ k).trans_lt hg)
   have hb (q : J × K) : ‖cellMean (fun x => f q.1 x * g q.2 x)‖ₑ ≤
       cellL2Norm (f q.1) * cellL2Norm (g q.2) :=
     (eNorm_integral_le_lintegral_eNorm _).trans
@@ -743,7 +747,7 @@ theorem cellUlNorm_le_uniform_cellL2Norm {E : Type*} [NormedAddCommGroup E]
   simp only [Set.inter_univ]
   calc
     _ ≤ ∫⁻ _ in Set.Icc a (a + 1), B ^ 2 :=
-      lintegral_mono (fun t => pow_le_pow_left' (hb t) 2)
+      lintegral_mono (fun t => pow_le_pow_left (hb t) 2)
     _ = _ := by
       rw [lintegral_const, Measure.restrict_apply_univ, Real.volume_Icc,
         show a + 1 - a = 1 by ring]
@@ -769,9 +773,9 @@ theorem fibreCoefficient_cauchy_product (f g : ℕ × ℕ → ℂ)
   have hH : Summable H := summable_mul_of_summable_norm hf hg
   have hsum := hH.hasSum.tsum_fiberwise (fun q => q.1 + q.2)
   have he (p : ℕ × ℕ) :
-      (∑' q : {q : (ℕ × ℕ) × (ℕ × ℕ) // q.1 + q.2 = p}, H q.1) =
+      (∑' q : {q : (ℕ × ℕ) × (ℕ × ℕ) // q.1 + q.2 = p}, H q.val) =
         ∑ a ∈ fibreCoefficientPairs p, f a * g (fibreCoefficientComplement p a) := by
-    rw [← (fibreCoefficientConvolutionFibreEquiv p).symm.tsum_eq (fun q => H q.1)]
+    rw [← (fibreCoefficientConvolutionFibreEquiv p).symm.tsum_eq (fun q => H q.val)]
     simp only [H, fibreCoefficientConvolutionFibreEquiv_symm_fst,
       fibreCoefficientConvolutionFibreEquiv_symm_snd]
     rw [tsum_fintype]
@@ -779,7 +783,7 @@ theorem fibreCoefficient_cauchy_product (f g : ℕ × ℕ → ℂ)
       (fibreCoefficientPairs p)
   calc
     _ = ∑' q, H q := tsum_mul_tsum_of_summable_norm hf hg
-    _ = ∑' p, ∑' q : {q : (ℕ × ℕ) × (ℕ × ℕ) // q.1 + q.2 = p}, H q.1 := hsum.tsum_eq.symm
+    _ = ∑' p, ∑' q : {q : (ℕ × ℕ) × (ℕ × ℕ) // q.1 + q.2 = p}, H q.val := hsum.tsum_eq.symm
     _ = _ := tsum_congr he
 
 /-! The constructed scalar reciprocal coefficients satisfy their literal convolution equation. -/
@@ -876,7 +880,9 @@ namespace AVRegularity.CycleEvolution
 theorem cellL1Series_integrable {J X : Type*} [Countable J] [MeasurableSpace X]
     (μ : Measure X) (f : J → X → ℂ) (hs : (∑' j, eLpNorm (f j) 1 μ) < ⊤) :
     Integrable (fun x => ∑' j, f j x) μ := by
-  have hf j : MemLp (f j) 1 μ := (le_tsum _ j).trans_lt hs
+  have hf j : MemLp (f j) 1 μ :=
+    (memLp_iff_eLpNorm_of_ne_zero (by norm_num : (1 : ENNReal) ≠ 0)).2
+      ((le_tsum _ j).trans_lt hs)
   let u := fun j => (hf j).toLp (f j)
   have hu : (∑' j, ‖u j‖ₑ) < ⊤ := by simpa only [u, Lp.eNorm_toLp] using hs
   have hall : ∀ᵐ x ∂μ, ∀ j, u j x = f j x :=
@@ -890,7 +896,9 @@ theorem cellL1Series_integrable {J X : Type*} [Countable J] [MeasurableSpace X]
 theorem cellL1Series_integral_tsum {J X : Type*} [Countable J] [MeasurableSpace X]
     (μ : Measure X) (f : J → X → ℂ) (hs : (∑' j, eLpNorm (f j) 1 μ) < ⊤) :
     (∫ x, ∑' j, f j x ∂μ) = ∑' j, ∫ x, f j x ∂μ := by
-  have hf j : MemLp (f j) 1 μ := (le_tsum _ j).trans_lt hs
+  have hf j : MemLp (f j) 1 μ :=
+    (memLp_iff_eLpNorm_of_ne_zero (by norm_num : (1 : ENNReal) ≠ 0)).2
+      ((le_tsum _ j).trans_lt hs)
   apply integral_tsum (fun j => (hf j).aestronglyMeasurable)
   have he j : (∫⁻ x, ‖f j x‖ₑ ∂μ) = eLpNorm (f j) 1 μ :=
     (eLpNorm_one_eq_lintegral_eNorm (hf j).aestronglyMeasurable).symm
@@ -915,7 +923,8 @@ theorem cellMean_product_tsum {J : Type*} [Countable J]
     (f : J → Vec 2 → ℂ) (hs : (∑' j, cellL2Norm (f j)) < ⊤) :
     cellMean (fun x => b x * ∑' j, f j x) = ∑' j, cellMean (fun x => b x * f j x) := by
   have hf j : MemLp (f j) 2 (volume.restrict AVenhance.unitCube) :=
-    (le_tsum _ j).trans_lt hs
+    (memLp_iff_eLpNorm_of_ne_zero (by norm_num : (2 : ENNReal) ≠ 0)).2
+      ((le_tsum _ j).trans_lt hs)
   have he := cellL2_product_series_integral (volume.restrict AVenhance.unitCube) f b
     (fun j => (hf j).aestronglyMeasurable) hb hs
   simpa only [cellMean, mul_comm] using he
@@ -926,7 +935,8 @@ theorem cellMean_product_series_enorm_lt_top {J : Type*}
     (f : J → Vec 2 → ℂ) (hs : (∑' j, cellL2Norm (f j)) < ⊤) :
     (∑' j, ‖cellMean (fun x => b x * f j x)‖ₑ) < ⊤ := by
   have hf j : MemLp (f j) 2 (volume.restrict AVenhance.unitCube) :=
-    (le_tsum _ j).trans_lt hs
+    (memLp_iff_eLpNorm_of_ne_zero (by norm_num : (2 : ENNReal) ≠ 0)).2
+      ((le_tsum _ j).trans_lt hs)
   have hl := cellL2_product_series_lintegral_lt_top (volume.restrict AVenhance.unitCube) f b
     (fun j => (hf j).aestronglyMeasurable) hb hs
   apply (tsum_le_tsum (fun j => ?_)).trans_lt hl

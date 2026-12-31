@@ -147,9 +147,9 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
   {t₀ t₁ ρ B a B₀ lam : ℝ} {b : ℝ → Vec 2 → Vec 2} {D H p J k L N : ℕ}
   {Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ}
   {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-    PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+    PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
   {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-    (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h v))}
+    (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h v))}
   {π : ι → ℝ} {Aedge : Matrix ι ι ℝ} {Cstar Θ : ℝ}
 
 omit [Fintype ι] [DecidableEq ι] [∀ i, FiniteDimensional ℝ (h i)] [∀ (i : ι), BorelSpace (h i)]
@@ -217,7 +217,7 @@ theorem fcOrd_le : k + (6 * p + D) + 1 ≤ N ∧ 6 * p + D ≤ 2 * L := by
 def fcT1 {s : ℝ} (hs : s ∈ Set.Icc t₀ t₁) (v : ι) (Bb : ℕ → ℝ)
     (hBb : ∀ l, l + 1 ≤ N → ∀ s ∈ Set.Icc t₀ t₁, ∀ x, ‖iteratedFDeriv ℝ (l + 1) (b s) x‖ ≤ Bb l)
     (BA : ℕ → ℕ → ℝ) (hBA : ∀ d : Finset.Icc 2 D, ∀ l, l ≤ N → ∀ s ∈ Set.Icc t₀ t₁, ∀ x,
-      ‖coefficientDerivativeArray (AD d s) l x‖ ≤ BA d.1 l) :
+      ‖coefficientDerivativeArray (AD d s) l x‖ ≤ BA d.val l) :
     TorusAdj (fun ψ : Vec 2 → PiLp 2 (fun _ : Fin 2 => h v) =>
       AVRegularity.coarseFluxAdjoint D b AD (covarianceMatrix Jm B t₀ s) p s
         (ψ - AVRegularity.covPolyQ (covarianceMatrix Jm B t₀ s) p
@@ -240,7 +240,7 @@ def fcT1 {s : ℝ} (hs : s ∈ Set.Icc t₀ t₁) (v : ι) (Bb : ℕ → ℝ)
 def fcT3 {s : ℝ} (hs : s ∈ Set.Icc t₀ t₁) (v : ι) (Bb : ℕ → ℝ)
     (hBb : ∀ l, l + 1 ≤ N → ∀ s ∈ Set.Icc t₀ t₁, ∀ x, ‖iteratedFDeriv ℝ (l + 1) (b s) x‖ ≤ Bb l)
     (BA : ℕ → ℕ → ℝ) (hBA : ∀ d : Finset.Icc 2 D, ∀ l, l ≤ N → ∀ s ∈ Set.Icc t₀ t₁, ∀ x,
-      ‖coefficientDerivativeArray (AD d s) l x‖ ≤ BA d.1 l) :
+      ‖coefficientDerivativeArray (AD d s) l x‖ ≤ BA d.val l) :
     TorusAdj (fun ψ : Vec 2 → PiLp 2 (fun _ : Fin 2 => h v) =>
       AVRegularity.coarseFluxAdjoint D b AD (covarianceMatrix Jm B t₀ s) p s ψ) (6 * p + D) 0
       (k + (6 * p + D))
@@ -256,7 +256,7 @@ def fcT3 {s : ℝ} (hs : s ∈ Set.Icc t₀ t₁) (v : ι) (Bb : ℕ → ℝ)
 /-- The adjoint of the `(v,u)` block of `P_p F_E^*` at a time of the window. -/
 def fcT4 {s : ℝ} (hs : s ∈ Set.Icc t₀ t₁) (v u : ι) (BE : ℕ → ℕ → ℕ → ℝ)
     (hBE : ∀ r (d : Finset.Icc 2 D), ∀ l, l ≤ N → ∀ s ∈ Set.Icc t₀ t₁, ∀ x,
-      ‖coefficientDerivativeArray (edgeExt H CE r v u d s) l x‖ ≤ BE r d.1 l) :
+      ‖coefficientDerivativeArray (edgeExt H CE r v u d s) l x‖ ≤ BE r d.val l) :
     TorusAdj (fun ψ : Vec 2 → PiLp 2 (fun _ : Fin 2 => h v) =>
       AVRegularity.covPolyP (covarianceMatrix Jm B t₀ s) p (edgeBlock D H CE s v u ψ))
       (6 * p + D) 0 (k + (6 * p + D))
@@ -270,7 +270,7 @@ def fcT4 {s : ℝ} (hs : s ∈ Set.Icc t₀ t₁) (v u : ι) (BE : ℕ → ℕ �
 /-- The adjoint of the `(v,u)` block of `P_p F_E^*(I - Q_pP_p)` at a time of the window. -/
 def fcT2 {s : ℝ} (hs : s ∈ Set.Icc t₀ t₁) (v u : ι) (BE : ℕ → ℕ → ℕ → ℝ)
     (hBE : ∀ r (d : Finset.Icc 2 D), ∀ l, l ≤ N → ∀ s ∈ Set.Icc t₀ t₁, ∀ x,
-      ‖coefficientDerivativeArray (edgeExt H CE r v u d s) l x‖ ≤ BE r d.1 l) :
+      ‖coefficientDerivativeArray (edgeExt H CE r v u d s) l x‖ ≤ BE r d.val l) :
     TorusAdj (fun ψ : Vec 2 → PiLp 2 (fun _ : Fin 2 => h v) =>
       AVRegularity.covPolyP (covarianceMatrix Jm B t₀ s) p (edgeBlock D H CE s v u
         (ψ - AVRegularity.covPolyQ (covarianceMatrix Jm B t₀ s) p
@@ -334,9 +334,9 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
   {t₀ t₁ ρ B a B₀ lam : ℝ} {b : ℝ → Vec 2 → Vec 2} {D H p J k L N : ℕ}
   {Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ}
   {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-    PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+    PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
   {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-    (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h v))}
+    (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h v))}
   {π : ι → ℝ} {Aedge : Matrix ι ι ℝ} {Cstar Θ : ℝ}
 
 section
@@ -413,7 +413,7 @@ theorem edgeBlock_regular {s : ℝ} (hs : s ∈ Set.Icc t₀ t₁) (v u : ι)
     (BE v u) (fun r d l hl x => hBE v u r d l (by omega) s hs x)).maps (2 * p) le_rfl ψ
     (hψ.of_le (WithTop.coe_le_coe.mpr le_top)) hp
   have e : (fun x => ∑ r ∈ Finset.Icc 1 H, ∑ d : Finset.Icc 2 D,
-      AVRegularity.wordAdjoint (d.1 - 1)
+      AVRegularity.wordAdjoint (d.val - 1)
         (fun y => ContinuousLinearMap.adjoint (edgeExt H CE r v u d s y) (ψ y)) x) =
       edgeBlock D H CE s v u ψ := by
     funext x
@@ -436,9 +436,9 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
   {t₀ t₁ ρ B a B₀ lam : ℝ} {b : ℝ → Vec 2 → Vec 2} {D H p J k L N : ℕ}
   {Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ}
   {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-    PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+    PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
   {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-    (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h v))}
+    (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h v))}
   {π : ι → ℝ} {Aedge : Matrix ι ι ℝ} {Cstar Θ : ℝ}
 
 /-- The norm of a signed combination. -/
@@ -513,10 +513,10 @@ theorem witness_Fc_norm_le
     (Bb : ℕ → ℝ)
     (hBb : ∀ l, l + 1 ≤ N → ∀ s ∈ Set.Icc t₀ t₁, ∀ x, ‖iteratedFDeriv ℝ (l + 1) (b s) x‖ ≤ Bb l)
     (BA : ℕ → ℕ → ℝ) (hBA : ∀ d : Finset.Icc 2 D, ∀ l, l ≤ N → ∀ s ∈ Set.Icc t₀ t₁, ∀ x,
-      ‖coefficientDerivativeArray (AD d s) l x‖ ≤ BA d.1 l)
+      ‖coefficientDerivativeArray (AD d s) l x‖ ≤ BA d.val l)
     (BE : ι → ι → ℕ → ℕ → ℕ → ℝ)
     (hBE : ∀ v u r (d : Finset.Icc 2 D), ∀ l, l ≤ N → ∀ s ∈ Set.Icc t₀ t₁, ∀ x,
-      ‖coefficientDerivativeArray (edgeExt H CE r v u d s) l x‖ ≤ BE v u r d.1 l)
+      ‖coefficientDerivativeArray (edgeExt H CE r v u d s) l x‖ ≤ BE v u r d.val l)
     {Mj : ℝ} (hMj : ∀ t ∈ Set.Icc t₀ t₁, ∀ i j, |Jm t i j| ≤ Mj) {MU : ℝ}
     (hMU : ∀ s ∈ Set.Icc t₀ t₁, ∀ w, ∀ S ⊆ cellBox J H, ‖respSum k J H L U S w s‖ ≤ MU)
     {s : ℝ} (hs : s ∈ Set.Icc t₀ t₁) (v : ι) :
@@ -586,9 +586,9 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
   {t₀ t₁ ρ B a B₀ lam : ℝ} {b : ℝ → Vec 2 → Vec 2} {D H p J k L N : ℕ}
   {Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ}
   {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-    PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+    PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
   {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-    (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h v))}
+    (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h v))}
   {π : ι → ℝ} {Aedge : Matrix ι ι ℝ} {Cstar Θ : ℝ}
 
 omit [Fintype ι] [DecidableEq ι] [∀ i, FiniteDimensional ℝ (h i)] [∀ (i : ι), BorelSpace (h i)]
@@ -633,10 +633,10 @@ def candFcAt (U : ∀ (i j : ℕ) (v : ι), ℝ → TorusHk (coarseSlot k J H L 
     (Bb : ℕ → ℝ)
     (hBb : ∀ l, l + 1 ≤ N → ∀ s ∈ Set.Icc t₀ t₁, ∀ x, ‖iteratedFDeriv ℝ (l + 1) (b s) x‖ ≤ Bb l)
     (BA : ℕ → ℕ → ℝ) (hBA : ∀ d : Finset.Icc 2 D, ∀ l, l ≤ N → ∀ s ∈ Set.Icc t₀ t₁, ∀ x,
-      ‖coefficientDerivativeArray (AD d s) l x‖ ≤ BA d.1 l)
+      ‖coefficientDerivativeArray (AD d s) l x‖ ≤ BA d.val l)
     (BE : ι → ι → ℕ → ℕ → ℕ → ℝ)
     (hBE : ∀ v u r (d : Finset.Icc 2 D), ∀ l, l ≤ N → ∀ s ∈ Set.Icc t₀ t₁, ∀ x,
-      ‖coefficientDerivativeArray (edgeExt H CE r v u d s) l x‖ ≤ BE v u r d.1 l)
+      ‖coefficientDerivativeArray (edgeExt H CE r v u d s) l x‖ ≤ BE v u r d.val l)
     {Mj : ℝ} (hMj : ∀ t ∈ Set.Icc t₀ t₁, ∀ i j, |Jm t i j| ≤ Mj) {s : ℝ}
     (hs : s ∈ Set.Icc t₀ t₁) (v : ι) : TorusHk k (PiLp 2 (fun _ : Fin 2 => h v)) :=
   adjCombo le_rfl (fcT1 P hs v Bb hBb BA hBA) (fun u => fcT2 P hs v u (BE v u) (hBE v u))
@@ -656,10 +656,10 @@ def candFc (U : ∀ (i j : ℕ) (v : ι), ℝ → TorusHk (coarseSlot k J H L i 
     (Bb : ℕ → ℝ)
     (hBb : ∀ l, l + 1 ≤ N → ∀ s ∈ Set.Icc t₀ t₁, ∀ x, ‖iteratedFDeriv ℝ (l + 1) (b s) x‖ ≤ Bb l)
     (BA : ℕ → ℕ → ℝ) (hBA : ∀ d : Finset.Icc 2 D, ∀ l, l ≤ N → ∀ s ∈ Set.Icc t₀ t₁, ∀ x,
-      ‖coefficientDerivativeArray (AD d s) l x‖ ≤ BA d.1 l)
+      ‖coefficientDerivativeArray (AD d s) l x‖ ≤ BA d.val l)
     (BE : ι → ι → ℕ → ℕ → ℕ → ℝ)
     (hBE : ∀ v u r (d : Finset.Icc 2 D), ∀ l, l ≤ N → ∀ s ∈ Set.Icc t₀ t₁, ∀ x,
-      ‖coefficientDerivativeArray (edgeExt H CE r v u d s) l x‖ ≤ BE v u r d.1 l)
+      ‖coefficientDerivativeArray (edgeExt H CE r v u d s) l x‖ ≤ BE v u r d.val l)
     {Mj : ℝ} (hMj : ∀ t ∈ Set.Icc t₀ t₁, ∀ i j, |Jm t i j| ≤ Mj) (v : ι) (s : ℝ) :
     TorusHk k (PiLp 2 (fun _ : Fin 2 => h v)) :=
   if hs : s ∈ Set.Icc t₀ t₁ then candFcAt P U Bb hBb BA hBA BE hBE hMj hs v else 0
@@ -669,10 +669,10 @@ theorem candFc_eq (U : ∀ (i j : ℕ) (v : ι), ℝ → TorusHk (coarseSlot k J
     (Bb : ℕ → ℝ)
     (hBb : ∀ l, l + 1 ≤ N → ∀ s ∈ Set.Icc t₀ t₁, ∀ x, ‖iteratedFDeriv ℝ (l + 1) (b s) x‖ ≤ Bb l)
     (BA : ℕ → ℕ → ℝ) (hBA : ∀ d : Finset.Icc 2 D, ∀ l, l ≤ N → ∀ s ∈ Set.Icc t₀ t₁, ∀ x,
-      ‖coefficientDerivativeArray (AD d s) l x‖ ≤ BA d.1 l)
+      ‖coefficientDerivativeArray (AD d s) l x‖ ≤ BA d.val l)
     (BE : ι → ι → ℕ → ℕ → ℕ → ℝ)
     (hBE : ∀ v u r (d : Finset.Icc 2 D), ∀ l, l ≤ N → ∀ s ∈ Set.Icc t₀ t₁, ∀ x,
-      ‖coefficientDerivativeArray (edgeExt H CE r v u d s) l x‖ ≤ BE v u r d.1 l)
+      ‖coefficientDerivativeArray (edgeExt H CE r v u d s) l x‖ ≤ BE v u r d.val l)
     {Mj : ℝ} (hMj : ∀ t ∈ Set.Icc t₀ t₁, ∀ i j, |Jm t i j| ≤ Mj) {s : ℝ}
     (hs : s ∈ Set.Icc t₀ t₁) (v : ι) :
     candFc P U Bb hBb BA hBA BE hBE hMj v s = candFcAt P U Bb hBb BA hBA BE hBE hMj hs v :=
@@ -684,10 +684,10 @@ theorem cellInner_candFc (U : ∀ (i j : ℕ) (v : ι), ℝ → TorusHk (coarseS
     (Bb : ℕ → ℝ)
     (hBb : ∀ l, l + 1 ≤ N → ∀ s ∈ Set.Icc t₀ t₁, ∀ x, ‖iteratedFDeriv ℝ (l + 1) (b s) x‖ ≤ Bb l)
     (BA : ℕ → ℕ → ℝ) (hBA : ∀ d : Finset.Icc 2 D, ∀ l, l ≤ N → ∀ s ∈ Set.Icc t₀ t₁, ∀ x,
-      ‖coefficientDerivativeArray (AD d s) l x‖ ≤ BA d.1 l)
+      ‖coefficientDerivativeArray (AD d s) l x‖ ≤ BA d.val l)
     (BE : ι → ι → ℕ → ℕ → ℕ → ℝ)
     (hBE : ∀ v u r (d : Finset.Icc 2 D), ∀ l, l ≤ N → ∀ s ∈ Set.Icc t₀ t₁, ∀ x,
-      ‖coefficientDerivativeArray (edgeExt H CE r v u d s) l x‖ ≤ BE v u r d.1 l)
+      ‖coefficientDerivativeArray (edgeExt H CE r v u d s) l x‖ ≤ BE v u r d.val l)
     {Mj : ℝ} (hMj : ∀ t ∈ Set.Icc t₀ t₁, ∀ i j, |Jm t i j| ≤ Mj) {s : ℝ}
     (hs : s ∈ Set.Icc t₀ t₁) (v : ι) {ψ : Vec 2 → PiLp 2 (fun _ : Fin 2 => h v)}
     (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ) (hp : AVenhance.IsZ2Periodic ψ) :
@@ -788,9 +788,9 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
   {t₀ t₁ ρ B a B₀ lam : ℝ} {b : ℝ → Vec 2 → Vec 2} {D H p J k L N : ℕ}
   {Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ}
   {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-    PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+    PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
   {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-    (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h v))}
+    (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h v))}
   {π : ι → ℝ} {Aedge : Matrix ι ι ℝ} {Cstar Θ : ℝ}
 
 omit [Fintype ι] [DecidableEq ι] [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableSpace (h i)]
@@ -847,9 +847,9 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {h : ι → Type*}
 vanishing source term). -/
 def wIntegrand {K₀ : ℕ} (B : ℝ) (b : ℝ → Vec 2 → Vec 2) (D H : ℕ)
     (AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h v)))
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h v)))
     (Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ) {K : ℕ} (W : ∀ v, ℝ → TorusHk K (h v))
     (Fc : ∀ v, ℝ → TorusHk K₀ (PiLp 2 (fun _ : Fin 2 => h v))) (v : ι) (ψ : Vec 2 → h v)
     (s : ℝ) (x : Vec 2) : ℝ :=
@@ -869,9 +869,9 @@ omit [DecidableEq ι] [∀ (i : ι), BorelSpace (h i)] [(i : ι) → MeasurableS
 /-- **The pairing form of the retained-field integrand.** -/
 theorem integral_wIntegrand {K₀ : ℕ} {B : ℝ} {b : ℝ → Vec 2 → Vec 2} {D H : ℕ}
     {AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ)}
     {CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h v))}
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ] (PiLp 2 (fun _ : Fin 2 => h v))}
     {Jm : ℝ → Matrix (Fin 2) (Fin 2) ℝ} {K : ℕ} (W : ∀ v, ℝ → TorusHk K (h v))
     (Fc : ∀ v, ℝ → TorusHk K₀ (PiLp 2 (fun _ : Fin 2 => h v))) (hDK : D ≤ K + 1) (hK : 1 ≤ K)
     (hD1 : 1 ≤ D) (v : ι) {s : ℝ}
@@ -940,12 +940,12 @@ theorem integral_wIntegrand {K₀ : ℕ} {B : ℝ} {b : ℝ → Vec 2 → Vec 2}
     funext x
     rfl
   rw [hrate]
-  have hdiag : (fun x => ∑ d : Finset.Icc 2 D, AVRegularity.wordAdjoint (d.1 - 1)
+  have hdiag : (fun x => ∑ d : Finset.Icc 2 D, AVRegularity.wordAdjoint (d.val - 1)
       (fun y => AVRegularity.tensorFluxAdjoint (AD d s y) (gradField ψ y)) x) =
       AVRegularity.diagonalFluxAdjoint D AD s (gradField ψ) := rfl
   rw [hdiag]
   have hedge : ∀ u, (fun x => ∑ r ∈ Finset.Icc 1 H, ∑ d : Finset.Icc 2 D,
-      AVRegularity.wordAdjoint (d.1 - 1)
+      AVRegularity.wordAdjoint (d.val - 1)
         (fun y => ContinuousLinearMap.adjoint (CE r v u d s y) (gradField ψ y)) x) =
       edgeBlock D H CE s v u (gradField ψ) := fun u => rfl
   simp only [hedge]

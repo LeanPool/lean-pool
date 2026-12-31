@@ -105,7 +105,7 @@ theorem boxCode_density_lower {n : ℕ} (T : Fin n → ℕ) [∀ i, NeZero (T i)
   have h4 : (4 : ℝ) ≤ Real.exp 4 := by linarith [Real.add_one_le_exp (4 : ℝ)]
   have hpow : (4 : ℝ) ^ n ≤ Real.exp (4 * (n : ℝ)) := by
     have h := pow_le_pow_left₀ (by norm_num : (0 : ℝ) ≤ 4) h4 n
-    rw [← Real.exp_nat_mul] at h
+    rw [← Real.exp_natCast_mul] at h
     simpa only [mul_comm] using h
   rw [boxCode_density, ← one_div]
   apply (le_div_iff₀ (by positivity : (0 : ℝ) < 4 ^ n)).mpr

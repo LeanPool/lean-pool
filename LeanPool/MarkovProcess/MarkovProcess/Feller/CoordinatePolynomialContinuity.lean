@@ -45,7 +45,7 @@ theorem IsFellerKernelSemigroup.tendsto_integral_coordinatePolynomial_finiteTime
         ∂finiteTimeKernel P times0 x)) := by
   induction terms with
   | nil =>
-      simp only [PiContinuousMap.coordinatePolynomial_nil, ContinuousMap.zero_apply,
+      simp only [PiContinuousMap.coordinatePolynomial_nil, zero_apply,
         integral_zero]
       exact tendsto_const_nhds
   | cons term terms ih =>

@@ -458,7 +458,7 @@ theorem coefficients_realChartSubstitute (f : σ → MvPolynomial τ ℝ)
       ∑ β ∈ (coefficients p).support,
         (MvPolynomial.aeval f (MvPolynomial.monomial β (1 : ℝ))).coeff α •
           coefficients p β := by
-  simp only [realChartSubstitute, LinearMap.comp_apply, LinearEquiv.coe_coe,
+  simp only [realChartSubstitute, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     LinearMap.restrictScalars_apply, coefficients_realCoefficientEquiv_symm,
     coefficients_substitute, coefficients_realCoefficientEquiv]
 
@@ -466,7 +466,7 @@ theorem eval₂_realChartSubstitute (f : σ → MvPolynomial τ ℝ)
     (x : τ → ℝ) (p : VectorPolynomial σ ℚ V) :
     eval₂ x (realChartSubstitute f p) =
       eval₂ (fun i => MvPolynomial.eval x (f i)) p := by
-  simp only [realChartSubstitute, LinearMap.comp_apply, LinearEquiv.coe_coe,
+  simp only [realChartSubstitute, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     LinearMap.restrictScalars_apply, eval₂_realCoefficientEquiv_symm,
     eval_substitute, MvPolynomial.aeval_eq_eval, eval_realCoefficientEquiv]
 

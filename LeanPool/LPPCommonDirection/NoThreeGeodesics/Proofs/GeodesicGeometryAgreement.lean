@@ -37,9 +37,9 @@ recovering cocycle, equation `eq:calibration`.
 theorem Proof.mem_fieldGeodesics_iff
     (ω : WeightEnvironment) (B : RecoveringCocycle ω)
     (u : Lattice) (π : ℕ → Lattice) :
-    π ∈ fieldGeodesics ω B.1 u ↔ IsBusemannGeodesic ω B u π := by
-  change (π 0 = u ∧ IsUpRightRay π ∧ CalibratesRay ω B.1 π) ↔
-    (π 0 = u ∧ IsUpRightRay π ∧ CalibratesRay ω B.1 π)
+    π ∈ fieldGeodesics ω B.val u ↔ IsBusemannGeodesic ω B u π := by
+  change (π 0 = u ∧ IsUpRightRay π ∧ CalibratesRay ω B.val π) ↔
+    (π 0 = u ∧ IsUpRightRay π ∧ CalibratesRay ω B.val π)
   exact Iff.rfl
 
 /--
@@ -48,11 +48,11 @@ used in `eq:face` and Theorem 3.5(h).
 -/
 theorem Proof.directionFaceInterval_selectedGeodesic_agree
     (μ : Measure ℝ) [IsProbabilityMeasure μ]
-    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.1)
+    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.val)
     (P : DirectionIndexedBusemannProcess μ g) :
     (∀ ξ : Direction,
       𝒰[g, ξ] =
-        GeodesicGeometry.directionFaceInterval μ g.1 hShape ξ) ∧
+        GeodesicGeometry.directionFaceInterval μ g.val hShape ξ) ∧
     (∀ ω ∈ P.event, ∀ (ξ : Direction) (plus : Bool) (u : Lattice),
       selectedCocycleGeodesic (branchField P ξ plus ω) plus u =
         GeodesicGeometry.selectedGeodesic
@@ -61,15 +61,15 @@ theorem Proof.directionFaceInterval_selectedGeodesic_agree
   constructor
   · intro ξ
     -- Each one-sided support has the same contact face as the gradient face.
-    let hMinus := GeodesicGeometry.oneSidedSupportTilt μ g.1 hShape ξ false
-    let hPlus := GeodesicGeometry.oneSidedSupportTilt μ g.1 hShape ξ true
+    let hMinus := GeodesicGeometry.oneSidedSupportTilt μ g.val hShape ξ false
+    let hPlus := GeodesicGeometry.oneSidedSupportTilt μ g.val hShape ξ true
     have hSupports :=
-      GeodesicGeometry.oneSidedSupportTilt_supports_and_extreme μ g.1 hShape ξ
+      GeodesicGeometry.oneSidedSupportTilt_supports_and_extreme μ g.val hShape ξ
     have hMinusFace :=
       Proof.gFace_eq_supportFace μ g hShape ξ hMinus hSupports.1
     have hPlusFace :=
       Proof.gFace_eq_supportFace μ g hShape ξ hPlus hSupports.2.1
-    change 𝒰[g, ξ] = supportFace g.1 hMinus ∪ supportFace g.1 hPlus
+    change 𝒰[g, ξ] = supportFace g.val hMinus ∪ supportFace g.val hPlus
     rw [← hMinusFace, ← hPlusFace]
     exact (Set.union_self _).symm
   · intro ω hω ξ plus u

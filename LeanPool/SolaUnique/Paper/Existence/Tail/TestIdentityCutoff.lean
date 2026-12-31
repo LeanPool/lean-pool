@@ -166,6 +166,49 @@ private noncomputable abbrev tailVolume (Ω : TopologicalSpace.Opens (Fin n → 
 private noncomputable abbrev signedRamp (κ ℓ : ℝ) (hℓ : 0 < ℓ) (σ : ℝ) : ℝ → ℝ :=
   fun s => ramp κ ℓ hℓ (σ * s)
 
+private theorem isLipc_cutoff {h : ℝ → ℝ} {L : NNReal} (hL : LipschitzWith L h)
+    {hplus hminus k N : ℝ} (hk : k ≤ N) (hN : 0 < N)
+    (hhp : ∀ t, k ≤ t → h t = hplus) (hhm : ∀ t, t ≤ -k → h t = hminus)
+    (hRampLipschitz : ∀ (κ ℓ : ℝ) (hℓ : 0 < ℓ) (σ : ℝ),
+      ∃ L, LipschitzWith L (fun s => ramp κ ℓ hℓ (σ * s))) :
+    IsLipc fun s => h s - hplus * signedRamp N N hN 1 s - hminus * signedRamp N N hN (-1) s := by
+  obtain ⟨LP, hLP⟩ := hRampLipschitz N N hN 1
+  obtain ⟨LM, hLM⟩ := hRampLipschitz N N hN (-1)
+  refine ⟨⟨_, (hL.sub ((lipschitzWith_smul (β := ℝ) hplus).comp hLP)).sub
+    ((lipschitzWith_smul (β := ℝ) hminus).comp hLM)⟩, ?_⟩
+  refine (isCompact_Icc (a := -(N + N)) (b := N + N)).of_isClosed_subset
+    (isClosed_tsupport _) ?_
+  apply closure_minimal _ isClosed_Icc
+  intro s hs
+  obtain ⟨h0, h1, -⟩ := ramp_spec N N hN
+  by_contra ht
+  apply hs
+  have ho : s < -(N + N) ∨ N + N < s := by
+    simpa only [mem_Icc, not_and_or, not_le] using ht
+  rcases ho with h | h
+  · simp only [signedRamp, one_mul, neg_mul]
+    rw [hhm s (by linarith), h0 s (by linarith), h1 (-s) (by linarith)]
+    ring
+  · simp only [signedRamp, one_mul, neg_mul]
+    rw [hhp s (by linarith), h1 s h.le, h0 (-s) (by linarith)]
+    ring
+
+private theorem tendsto_integral_mul_zero {m : Measure (Fin n → ℝ)} {u D : (Fin n → ℝ) → ℝ}
+    (hD : Integrable D m) (q : ℕ → ℝ → ℝ)
+    (hqI : ∀ j, Integrable (fun x => q j (u x) * D x) m)
+    (hqb : ∀ j s, |q j s| ≤ 1) (hqz : ∀ s, ∀ᶠ j in atTop, q j s = 0) :
+    Tendsto (fun j => ∫ x, q j (u x) * D x ∂m) atTop (𝓝 0) := by
+  have h := tendsto_integral_of_dominated_convergence (fun x => ‖D x‖)
+    (f := fun _ => 0) (fun j => (hqI j).1) hD.norm
+    (fun j => Eventually.of_forall fun x => by
+      rw [norm_mul, Real.norm_eq_abs (q j (u x))]
+      exact mul_le_of_le_one_left (norm_nonneg _) (hqb j _))
+    (Eventually.of_forall fun x => tendsto_const_nhds.congr'
+      ((hqz (u x)).mono fun j hj => by
+        change 0 = q j (u x) * D x
+        rw [hj, zero_mul]))
+  simpa only [integral_zero] using h
+
 /-- `lem:tail#test-identity`: pass from compact-value tests to the
 signed tail identity using convergence of the two one-sided cutoff ramps. -/
 theorem lem_tail.test_identity.cutoff_limit {P : Problem} (hΩb : Bornology.IsBounded (Ω : Set
@@ -263,28 +306,9 @@ theorem lem_tail.test_identity.cutoff_limit {P : Problem} (hΩb : Bornology.IsBo
   choose vM hvM hgM using fun j => hRampJet (N j) (hn₀ j) (-1) (Or.inr rfl)
   let wN (j : ℕ) := w - hplus • T (vP j) - hminus • T (vM j)
   let f (j : ℕ) (s : ℝ) := h s - hplus * rp j s - hminus * rm j s
-  have hf (j : ℕ) : IsLipc (f j) := by
-    obtain ⟨LP, hLP⟩ := hRampLipschitz (N j) (N j) (hn₀ j) 1
-    obtain ⟨LM, hLM⟩ := hRampLipschitz (N j) (N j) (hn₀ j) (-1)
-    refine ⟨⟨_, (hL.sub ((lipschitzWith_smul (β := ℝ) hplus).comp hLP)).sub
-      ((lipschitzWith_smul (β := ℝ) hminus).comp hLM)⟩, ?_⟩
-    refine (isCompact_Icc (a := -(N j + N j)) (b := N j + N j)).of_isClosed_subset
-      (isClosed_tsupport _) ?_
-    apply closure_minimal _ isClosed_Icc
-    intro s hs
-    have hNlarge : k ≤ N j := by dsimp [N]; linarith [Nat.cast_nonneg (α := ℝ) j]
-    obtain ⟨h0, h1, -⟩ := ramp_spec (N j) (N j) (hn₀ j)
-    by_contra ht
-    apply hs
-    have ho : s < -(N j + N j) ∨ N j + N j < s := by
-      simpa only [mem_Icc, not_and_or, not_le] using ht
-    rcases ho with h | h
-    · simp only [f, rp, rm, R, signedRamp, one_mul, neg_mul]
-      rw [hhm s (by linarith [hn₀ j]), h0 s (by linarith [hn₀ j]), h1 (-s) (by linarith)]
-      ring
-    · simp only [f, rp, rm, R, signedRamp, one_mul, neg_mul]
-      rw [hhp s (by linarith [hn₀ j]), h1 s h.le, h0 (-s) (by linarith [hn₀ j])]
-      ring
+  have hf (j : ℕ) : IsLipc (f j) :=
+    isLipc_cutoff hL (by dsimp [N]; linarith [Nat.cast_nonneg (α := ℝ) j]) (hn₀ j) hhp hhm
+      hRampLipschitz
   have hwN (j : ℕ) : (wN j : SobolevSpace Ω p).value =ᵐ[m] fun x => f j (u x) * φ x := by
     let W := (w : SobolevSpace Ω p).value
     let Pj := (T (vP j) : SobolevSpace Ω p).value
@@ -366,24 +390,10 @@ theorem lem_tail.test_identity.cutoff_limit {P : Problem} (hΩb : Bornology.IsBo
     have h := (hw'.sub (h₁.const_smul hplus)).sub (h₂.const_smul hminus)
     simpa only [Function.comp_apply, hTzero, smul_zero, sub_zero] using h
   have hLoadLim := (ℒ.continuous.tendsto w).comp hwLim
-  have hDlim (q : ℕ → ℝ → ℝ)
-      (hqI : ∀ j, Integrable (fun x => q j (u x) * D x) m)
-      (hqb : ∀ j s, |q j s| ≤ 1) (hqz : ∀ s, ∀ᶠ j in atTop, q j s = 0) :
-      Tendsto (fun j => ∫ x, q j (u x) * D x ∂m) atTop (𝓝 0) := by
-    have h := tendsto_integral_of_dominated_convergence (fun x => ‖D x‖)
-      (f := fun _ => 0) (fun j => (hqI j).1) hD.norm
-      (fun j => Eventually.of_forall fun x => by
-        rw [norm_mul, Real.norm_eq_abs (q j (u x))]
-        exact mul_le_of_le_one_left (norm_nonneg _) (hqb j _))
-      (Eventually.of_forall fun x => tendsto_const_nhds.congr'
-        ((hqz (u x)).mono fun j hj => by
-          change 0 = q j (u x) * D x
-          rw [hj, zero_mul]))
-    simpa only [integral_zero] using h
-  have hDlimP := hDlim rp (fun j => hRD _ _ (hn₀ j) 1) (fun j s => hRampBound _ _ _ (1 * s))
-    (fun s => (hpoint s).mono fun _ h => h.1)
-  have hDlimM := hDlim rm (fun j => hRD _ _ (hn₀ j) (-1)) (fun j s => hRampBound _ _ _ (-1 * s))
-    (fun s => (hpoint s).mono fun _ h => h.2)
+  have hDlimP := tendsto_integral_mul_zero hD rp (fun j => hRD _ _ (hn₀ j) 1)
+    (fun j s => hRampBound _ _ _ (1 * s)) (fun s => (hpoint s).mono fun _ h => h.1)
+  have hDlimM := tendsto_integral_mul_zero hD rm (fun j => hRD _ _ (hn₀ j) (-1))
+    (fun j s => hRampBound _ _ _ (-1 * s)) (fun s => (hpoint s).mono fun _ h => h.2)
   have hbandP := hbP.comp hN
   have hbandM := hbM.comp hN
   have hlimP := (hbandP.add hDlimP).congr fun j => by simpa only [Function.comp_apply, rp, R,

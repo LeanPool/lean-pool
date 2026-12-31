@@ -35,9 +35,9 @@ noncomputable def brownianMeshTime (n k : ℕ) : ℝ≥0 :=
 noncomputable def brownianMeshCutoff (n : ℕ) : ℝ := (1 / 2 : ℝ) ^ n
 
 private theorem brownianMeshTime_adjacent_gap (n k : ℕ) :
-    (nndist (brownianMeshTime n (k + 1) : ℝ) (brownianMeshTime n k : ℝ) : ℝ) =
+    (nnDist (brownianMeshTime n (k + 1) : ℝ) (brownianMeshTime n k : ℝ) : ℝ) =
       (1 / 32 : ℝ) ^ n := by
-  rw [coe_nndist, Real.dist_eq]
+  rw [coe_nnDist, Real.dist_eq]
   change |((k + 1 : ℕ) : ℝ) / (32 : ℝ) ^ n - (k : ℝ) / (32 : ℝ) ^ n| = _
   rw [← sub_div, Nat.cast_succ, add_sub_cancel_left, abs_of_nonneg (by positivity),
     div_pow, one_pow]

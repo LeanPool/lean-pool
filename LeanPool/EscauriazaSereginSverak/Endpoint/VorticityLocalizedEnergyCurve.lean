@@ -72,7 +72,7 @@ theorem vl_sq_setIntegral_le {u v : ℝ} (huv : u ≤ v) {g : ℝ → ℝ}
 /-- The mollified primitive as an `L²` curve on `[a, τ]`. -/
 @[expose] def vlCurve (sol : VlHeatSolution a τ w H f w₀) (n : ℕ) (t : Icc a τ) :
     Lp ℝ 2 (volume : Measure Vec3) :=
-  (vlPrim_energy_le sol (vlMoll_kernel n) t.2).1.toLp
+  (vlPrim_energy_le sol (vlMoll_kernel n) t.property).1.toLp
     (fun x => vlPrim a (vlMoll n) w₀ w H f x t)
 
 theorem vlCurve_norm_sq (sol : VlHeatSolution a τ w H f w₀) (n : ℕ) (t : Icc a τ) :
@@ -83,15 +83,15 @@ theorem vlCurve_norm_sq (sol : VlHeatSolution a τ w H f w₀) (n : ℕ) (t : Ic
 theorem vlCurve_sub_norm_sq (sol : VlHeatSolution a τ w H f w₀) (n m : ℕ) (t : Icc a τ) :
     ‖vlCurve sol n t - vlCurve sol m t‖ ^ 2 =
       ∫ x, (vlPrim a (vlMoll n - vlMoll m) w₀ w H f x t) ^ 2 := by
-  have hn := (vlPrim_energy_le sol (vlMoll_kernel n) t.2).1
-  have hm := (vlPrim_energy_le sol (vlMoll_kernel m) t.2).1
+  have hn := (vlPrim_energy_le sol (vlMoll_kernel n) t.property).1
+  have hm := (vlPrim_energy_le sol (vlMoll_kernel m) t.property).1
   have hsub : vlCurve sol n t - vlCurve sol m t = (hn.sub hm).toLp _ := by
     simp only [vlCurve]
     exact (MemLp.toLp_sub hn hm).symm
   rw [hsub, vl_norm_toLp_sq]
   congr 1
   funext x
-  rw [vlPrim_sub_kernel sol (vlMoll_kernel n) (vlMoll_kernel m) x t.2]
+  rw [vlPrim_sub_kernel sol (vlMoll_kernel n) (vlMoll_kernel m) x t.property]
   rfl
 
 /-- The uniform Cauchy estimate. -/
@@ -99,23 +99,23 @@ theorem vlCurve_dist_sq_le (sol : VlHeatSolution a τ w H f w₀) (n m : ℕ) (t
     ‖vlCurve sol n t - vlCurve sol m t‖ ^ 2 ≤
       2 * vlErr w₀ w H f a τ n + 2 * vlErr w₀ w H f a τ m := by
   have hk : IsVlKernel (vlMoll n - vlMoll m) := (vlMoll_kernel n).sub (vlMoll_kernel m)
-  have hE := (vlPrim_energy_le sol hk t.2).2
-  have hgrad : 0 ≤ ∫ s in Ioo a t.1, ∑ j : Fin 3,
+  have hE := (vlPrim_energy_le sol hk t.property).2
+  have hgrad : 0 ≤ ∫ s in Ioo a t.val, ∑ j : Fin 3,
       ∫ x, (vlConvT (vlDeriv (vlMoll n - vlMoll m) j) w x s) ^ 2 :=
     setIntegral_nonneg measurableSet_Ioo fun s _ =>
       Finset.sum_nonneg fun j _ => integral_nonneg fun x => sq_nonneg _
-  have hrhs := vlMoll_diff_rhs_le sol n m t.2
+  have hrhs := vlMoll_diff_rhs_le sol n m t.property
   rw [vlCurve_sub_norm_sq]
   linarith only [hE, hgrad, hrhs]
 
 /-- Each mollified curve is Hölder continuous in time. -/
 theorem vlCurve_dist_sq_le_time (sol : VlHeatSolution a τ w H f w₀) (n : ℕ)
-    {t t' : Icc a τ} (htt : t'.1 ≤ t.1) :
+    {t t' : Icc a τ} (htt : t'.val ≤ t.val) :
     ‖vlCurve sol n t - vlCurve sol n t'‖ ^ 2 ≤
-      (t.1 - t'.1) * ∫ p in vlSlab a τ, (vlSource (vlMoll n) w H f p.1 p.2) ^ 2 := by
+      (t.val - t'.val) * ∫ p in vlSlab a τ, (vlSource (vlMoll n) w H f p.1 p.2) ^ 2 := by
   have hk := vlMoll_kernel n
-  have hn := (vlPrim_energy_le sol hk t.2).1
-  have hn' := (vlPrim_energy_le sol hk t'.2).1
+  have hn := (vlPrim_energy_le sol hk t.property).1
+  have hn' := (vlPrim_energy_le sol hk t'.property).1
   have hsub : vlCurve sol n t - vlCurve sol n t' = (hn.sub hn').toLp _ := by
     simp only [vlCurve]
     exact (MemLp.toLp_sub hn hn').symm
@@ -124,16 +124,17 @@ theorem vlCurve_dist_sq_le_time (sol : VlHeatSolution a τ w H f w₀) (n : ℕ)
   have hG2 := hG.integrable_sq
   rw [vlSlab_measure] at hG2
   have hdiff : ∀ x, vlPrim a (vlMoll n) w₀ w H f x t - vlPrim a (vlMoll n) w₀ w H f x t' =
-      ∫ s in Ioo t'.1 t.1, vlSource (vlMoll n) w H f x s := by
+      ∫ s in Ioo t'.val t.val, vlSource (vlMoll n) w H f x s := by
     intro x
     simp only [vlPrim]
     rw [add_sub_add_left_eq_sub, intervalIntegral.integral_interval_sub_left
-      (vlSource_intervalIntegrable sol hk x t.2) (vlSource_intervalIntegrable sol hk x t'.2),
+      (vlSource_intervalIntegrable sol hk x t.property) (vlSource_intervalIntegrable sol hk x
+          t'.property),
       intervalIntegral.integral_of_le htt, integral_Ioc_eq_integral_Ioo]
-  have hsubI : Ioo t'.1 t.1 ⊆ Ioo a τ := Ioo_subset_Ioo t'.2.1 t.2.2
+  have hsubI : Ioo t'.val t.val ⊆ Ioo a τ := Ioo_subset_Ioo t'.property.1 t.property.2
   have hpoint : ∀ᵐ x ∂(volume : Measure Vec3),
       (vlPrim a (vlMoll n) w₀ w H f x t - vlPrim a (vlMoll n) w₀ w H f x t') ^ 2 ≤
-        (t.1 - t'.1) * ∫ s in Ioo a τ, (vlSource (vlMoll n) w H f x s) ^ 2 := by
+        (t.val - t'.val) * ∫ s in Ioo a τ, (vlSource (vlMoll n) w H f x s) ^ 2 := by
     filter_upwards [hG2.prod_right_ae] with x hx
     rw [hdiff x]
     have hxJ : IntegrableOn (fun s => (vlSource (vlMoll n) w H f x s) ^ 2) (Ioo a τ) volume :=
@@ -143,7 +144,7 @@ theorem vlCurve_dist_sq_le_time (sol : VlHeatSolution a τ w H f w₀) (n : ℕ)
     refine mul_le_mul_of_nonneg_left ?_ (sub_nonneg.2 htt)
     exact setIntegral_mono_set hxJ (Eventually.of_forall fun s => sq_nonneg _)
       (Eventually.of_forall hsubI)
-  have hRint : Integrable (fun x => (t.1 - t'.1) *
+  have hRint : Integrable (fun x => (t.val - t'.val) *
       ∫ s in Ioo a τ, (vlSource (vlMoll n) w H f x s) ^ 2) volume :=
     hG2.integral_prod_left.const_mul _
   refine (integral_mono_ae (hn.sub hn').integrable_sq hRint hpoint).trans_eq ?_
@@ -156,10 +157,10 @@ theorem vlCurve_continuous (sol : VlHeatSolution a τ w H f w₀) (n : ℕ) :
   set K := ∫ p in vlSlab a τ, (vlSource (vlMoll n) w H f p.1 p.2) ^ 2 with hK
   have hK0 : 0 ≤ K := integral_nonneg fun p => sq_nonneg _
   have hbound : ∀ t t' : Icc a τ, dist (vlCurve sol n t) (vlCurve sol n t') ≤
-      Real.sqrt (K * |t.1 - t'.1|) := by
+      Real.sqrt (K * |t.val - t'.val|) := by
     intro t t'
     rw [dist_eq_norm]
-    rcases le_total t'.1 t.1 with h | h
+    rcases le_total t'.val t.val with h | h
     · have := vlCurve_dist_sq_le_time sol n h
       rw [abs_of_nonneg (sub_nonneg.2 h)]
       apply Real.le_sqrt_of_sq_le
@@ -170,9 +171,9 @@ theorem vlCurve_continuous (sol : VlHeatSolution a τ w H f w₀) (n : ℕ) :
       linarith only [this]
   refine continuous_iff_continuousAt.2 fun t₀ => ?_
   refine tendsto_iff_dist_tendsto_zero.2 ?_
-  have hlim : Tendsto (fun t : Icc a τ => Real.sqrt (K * |t.1 - t₀.1|)) (𝓝 t₀) (𝓝 0) := by
-    have hc : Continuous (fun t : Icc a τ => Real.sqrt (K * |t.1 - t₀.1|)) :=
-      (continuous_const.mul ((continuous_subtype_val.sub continuous_const).abs)).sqrt
+  have hlim : Tendsto (fun t : Icc a τ => Real.sqrt (K * |t.val - t₀.val|)) (𝓝 t₀) (𝓝 0) := by
+    have hc : Continuous (fun t : Icc a τ => Real.sqrt (K * |t.val - t₀.val|)) :=
+      (continuous_const.mul ((continuous_subtypeVal.sub continuous_const).abs)).sqrt
     have := hc.tendsto t₀
     simpa using this
   exact squeeze_zero (fun t => dist_nonneg) (fun t => hbound t t₀) hlim

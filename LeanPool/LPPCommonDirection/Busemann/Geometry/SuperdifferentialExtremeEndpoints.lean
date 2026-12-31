@@ -35,20 +35,20 @@ theorem extremePoint_quadrantSuperdifferential_of_support_coordinate_endpoint
     (hEndpoint :
       (∀ k : ℝ × ℝ, SupportsAt g ξ k → h.1 ≤ k.1) ∨
       (∀ k : ℝ × ℝ, SupportsAt g ξ k → k.1 ≤ h.1)) :
-    -h ∈ Set.extremePoints ℝ (quadrantSuperdifferential g ξ.1) := by
+    -h ∈ Set.extremePoints ℝ (quadrantSuperdifferential g ξ.val) := by
   -- Read support membership as membership in the full quadrant superdifferential.
-  have hTargetMember : -h ∈ quadrantSuperdifferential g ξ.1 := by
+  have hTargetMember : -h ∈ quadrantSuperdifferential g ξ.val := by
     change SupportsAt g ξ h
     exact hSupport
   have hSupportOfMember : ∀ x : ℝ × ℝ,
-      x ∈ quadrantSuperdifferential g ξ.1 → SupportsAt g ξ (-x) := by
+      x ∈ quadrantSuperdifferential g ξ.val → SupportsAt g ξ (-x) := by
     intro x hx
-    change (-(-x.1), -(-x.2)) ∈ quadrantSuperdifferential g ξ.1
+    change (-(-x.1), -(-x.2)) ∈ quadrantSuperdifferential g ξ.val
     simpa only [neg_neg] using hx
   -- Homogeneity gives contact uniqueness for supports with a fixed first coordinate.
   have hFirstEndpoint :
-      (∀ x : ℝ × ℝ, x ∈ quadrantSuperdifferential g ξ.1 → x.1 ≤ -h.1) ∨
-      (∀ x : ℝ × ℝ, x ∈ quadrantSuperdifferential g ξ.1 → -h.1 ≤ x.1) := by
+      (∀ x : ℝ × ℝ, x ∈ quadrantSuperdifferential g ξ.val → x.1 ≤ -h.1) ∨
+      (∀ x : ℝ × ℝ, x ∈ quadrantSuperdifferential g ξ.val → -h.1 ≤ x.1) := by
     rcases hEndpoint with hLeast | hGreatest
     · left
       intro x hx
@@ -62,8 +62,8 @@ theorem extremePoint_quadrantSuperdifferential_of_support_coordinate_endpoint
       linarith
   -- A positive convex combination at the endpoint forces each first coordinate to agree.
   have hFirstEqOfSegment : ∀ x₁ x₂ : ℝ × ℝ,
-      x₁ ∈ quadrantSuperdifferential g ξ.1 →
-      x₂ ∈ quadrantSuperdifferential g ξ.1 →
+      x₁ ∈ quadrantSuperdifferential g ξ.val →
+      x₂ ∈ quadrantSuperdifferential g ξ.val →
       -h ∈ openSegment ℝ x₁ x₂ → x₁.1 = -h.1 := by
     intro x₁ x₂ hx₁ hx₂ hSegment
     rcases hSegment with ⟨a, b, ha, hb, hab, hCombination⟩

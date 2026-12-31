@@ -175,7 +175,7 @@ structure DynInv (DV : ℕ → GensData → D.denote → Prop) (N : ℕ) (xy : S
 theorem dyn_orbit_inv {N : ℕ} {H : Subgroup (Perm (Fin N))} {O : List ℕ}
     (hO : ∀ i ∈ O, ∀ j, j ∈ O ↔ SameOrbit H i j) : IsInvariant H (ptsSet N O) := by
   intro g hg u hu
-  exact (hO u.val hu _).2 ⟨u.2, (g u).2, g, hg, rfl⟩
+  exact (hO u.val hu _).2 ⟨u.isLt, (g u).isLt, g, hg, rfl⟩
 
 /-- `caseList` on a list known to be a cons. -/
 theorem dyn_caseList_cons {a' t : Ty} {l : (Ty.list a').denote} {x : a'.denote}

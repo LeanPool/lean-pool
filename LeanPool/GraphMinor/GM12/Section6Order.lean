@@ -40,19 +40,19 @@ theorem exp_inj_of_lt {x y : ℝ} (hxy : x < y) (hlt : y < x + 2 * Real.pi) :
 
 /-- The arc of the circle from `x` to `y`, pushed into `F`, is a line, when `y - x < 2π`. -/
 theorem isLine_arc {F : Set X} (f : Circle ≃ₜ F) {x y : ℝ} (hxy : x < y)
-    (hlt : y ≤ x + 2 * Real.pi) (hne : (f (Circle.exp x)).1 ≠ (f (Circle.exp y)).1) :
-    IsLineWithEnds ((fun t => (f (Circle.exp t)).1) '' Icc x y) (f (Circle.exp x)).1
-      (f (Circle.exp y)).1 := by
-  let g : ℝ → X := fun t => (f (Circle.exp t)).1
+    (hlt : y ≤ x + 2 * Real.pi) (hne : (f (Circle.exp x)).val ≠ (f (Circle.exp y)).val) :
+    IsLineWithEnds ((fun t => (f (Circle.exp t)).val) '' Icc x y) (f (Circle.exp x)).val
+      (f (Circle.exp y)).val := by
+  let g : ℝ → X := fun t => (f (Circle.exp t)).val
   have hg : Continuous g := by
     have := f.continuous
     fun_prop
-  let c : 𝕀 → ℝ := fun s => x + s.1 * (y - x)
+  let c : 𝕀 → ℝ := fun s => x + s.val * (y - x)
   have hc : Continuous c := by fun_prop
   have hd : 0 < y - x := by linarith
   have hcm : ∀ s, c s ∈ Icc x y := fun s => by
-    have h0 := s.2.1
-    have h1 := s.2.2
+    have h0 := s.property.1
+    have h1 := s.property.2
     constructor
     · have := mul_nonneg h0 hd.le
       simp only [c]
@@ -63,11 +63,11 @@ theorem isLine_arc {F : Set X} (f : Circle ≃ₜ F) {x y : ℝ} (hxy : x < y)
   have hinj : Function.Injective (g ∘ c) := by
     intro s s' hss
     by_contra hne'
-    have hval : s.1 ≠ s'.1 := fun h => hne' (Subtype.ext h)
+    have hval : s.val ≠ s'.val := fun h => hne' (Subtype.ext h)
     have hfe : Circle.exp (c s) = Circle.exp (c s') := by
       have : f (Circle.exp (c s)) = f (Circle.exp (c s')) := Subtype.ext hss
       exact f.injective this
-    wlog hlts : s.1 < s'.1 generalizing s s'
+    wlog hlts : s.val < s'.val generalizing s s'
     · exact this hss.symm (Ne.symm hne') hval.symm hfe.symm
         (lt_of_le_of_ne (not_lt.mp hlts) hval.symm)
     have hcc : c s < c s' := by
@@ -106,8 +106,8 @@ theorem isLine_arc {F : Set X} (f : Circle ≃ₜ F) {x y : ℝ} (hxy : x < y)
         ring
       simp only [Function.comp, this]
   rw [hr] at hl
-  have h0 : (g ∘ c) 0 = (f (Circle.exp x)).1 := by simp [g, c]
-  have h1 : (g ∘ c) 1 = (f (Circle.exp y)).1 := by simp [g, c]
+  have h0 : (g ∘ c) 0 = (f (Circle.exp x)).val := by simp [g, c]
+  have h1 : (g ∘ c) 1 = (f (Circle.exp y)).val := by simp [g, c]
   rwa [h0, h1] at hl
 
 /-- Every point of the circle has a parameter in a given window of one full turn. -/
@@ -118,12 +118,12 @@ theorem exists_param (u : ℝ) (z : Circle) :
 /-- Two parameters `u < v` less than a turn apart cut `F` into two lines. -/
 theorem exists_two_lines {F : Set X} (f : Circle ≃ₜ F) {u v : ℝ} (huv : u < v)
     (hvu : v < u + 2 * Real.pi) :
-    ∃ M N : Set X, IsLineWithEnds M (f (Circle.exp u)).1 (f (Circle.exp v)).1 ∧
-      IsLineWithEnds N (f (Circle.exp u)).1 (f (Circle.exp v)).1 ∧ M ∪ N = F ∧
-      M ∩ N = {(f (Circle.exp u)).1, (f (Circle.exp v)).1} ∧
-      (∀ w ∈ Icc u v, (f (Circle.exp w)).1 ∈ M) ∧
-      (∀ w ∈ Icc v (u + 2 * Real.pi), (f (Circle.exp w)).1 ∈ N) := by
-  let g : ℝ → X := fun t => (f (Circle.exp t)).1
+    ∃ M N : Set X, IsLineWithEnds M (f (Circle.exp u)).val (f (Circle.exp v)).val ∧
+      IsLineWithEnds N (f (Circle.exp u)).val (f (Circle.exp v)).val ∧ M ∪ N = F ∧
+      M ∩ N = {(f (Circle.exp u)).val, (f (Circle.exp v)).val} ∧
+      (∀ w ∈ Icc u v, (f (Circle.exp w)).val ∈ M) ∧
+      (∀ w ∈ Icc v (u + 2 * Real.pi), (f (Circle.exp w)).val ∈ N) := by
+  let g : ℝ → X := fun t => (f (Circle.exp t)).val
   have hne : g u ≠ g v := fun h => exp_inj_of_lt huv hvu (f.injective (Subtype.ext h))
   have hp : Circle.exp (u + 2 * Real.pi) = Circle.exp u := by simp
   have hgp : g (u + 2 * Real.pi) = g u := by simp only [g, hp]
@@ -139,7 +139,7 @@ theorem exists_two_lines {F : Set X} (f : Circle ≃ₜ F) {u v : ℝ} (huv : u 
     fun w hw => ⟨w, hw, rfl⟩, fun w hw => ⟨w, hw, rfl⟩⟩
   · ext z
     constructor
-    · rintro (⟨w, -, rfl⟩ | ⟨w, -, rfl⟩) <;> exact (f _).2
+    · rintro (⟨w, -, rfl⟩ | ⟨w, -, rfl⟩) <;> exact (f _).property
     · intro hz
       obtain ⟨w, hw, he⟩ := exists_param u (f.symm ⟨z, hz⟩)
       have hgw : g w = z := by simp [g, he]
@@ -174,17 +174,17 @@ theorem exists_chord_arcs {F : Set X} {k : ℕ} {a b : Fin k → X}
   obtain ⟨f, t, hmono, hlt, hl⟩ := hord
   set l := List.ofFn a ++ (List.ofFn b).reverse with hldef
   have hlen : l.length = 2 * k := by simp [hldef]; omega
-  have hA : ∀ j : Fin k, (f (Circle.exp (t j))).1 = a j := by
+  have hA : ∀ j : Fin k, (f (Circle.exp (t j))).val = a j := by
     intro j
-    have hj : j.1 < l.length := by have := j.2; omega
-    rw [hl j.1 hj]
+    have hj : j.val < l.length := by have := j.isLt; omega
+    rw [hl j.val hj]
     simp only [hldef]
     rw [List.getElem_append_left (by simp)]
     simp
-  have hB : ∀ j : Fin k, (f (Circle.exp (t (2 * k - 1 - j.1)))).1 = b j := by
+  have hB : ∀ j : Fin k, (f (Circle.exp (t (2 * k - 1 - j.val)))).val = b j := by
     intro j
-    have hj' := j.2
-    have hj : 2 * k - 1 - j.1 < l.length := by omega
+    have hj' := j.isLt
+    have hj : 2 * k - 1 - j.val < l.length := by omega
     rw [hl _ hj]
     simp only [hldef]
     rw [List.getElem_append_right (by simp; omega)]
@@ -193,36 +193,36 @@ theorem exists_chord_arcs {F : Set X} {k : ℕ} {a b : Fin k → X}
     apply Fin.ext
     simp only
     omega
-  have hi := i.2
-  have hlast : t (2 * k - 1 - i.1) < t 0 + 2 * Real.pi := hlt _ (by omega)
-  have ht0 : t 0 ≤ t i.1 := hmono.monotone (Nat.zero_le _)
-  have huv : t i.1 < t (2 * k - 1 - i.1) := hmono (by omega)
+  have hi := i.isLt
+  have hlast : t (2 * k - 1 - i.val) < t 0 + 2 * Real.pi := hlt _ (by omega)
+  have ht0 : t 0 ≤ t i.val := hmono.monotone (Nat.zero_le _)
+  have huv : t i.val < t (2 * k - 1 - i.val) := hmono (by omega)
   obtain ⟨M, N, hM, hN, hu, hc, hin, hout⟩ := exists_two_lines f huv (by linarith)
   rw [hA i, hB i] at hM hN hc
   refine ⟨M, N, hM, hN, hu, hc, ?_, ?_⟩
   · intro j hj
-    have hij : i.1 < j.1 := hj
-    have hj' := j.2
+    have hij : i.val < j.val := hj
+    have hj' := j.isLt
     constructor
     · rw [← hA j]
       exact hin _ ⟨(hmono hij).le, (hmono (by omega)).le⟩
     · rw [← hB j]
       exact hin _ ⟨(hmono (by omega)).le, (hmono (by omega)).le⟩
   · intro j hj
-    have hij : j.1 < i.1 := hj
-    have hj' := j.2
-    have hper : ∀ w : ℝ, (f (Circle.exp (w + 2 * Real.pi))).1 = (f (Circle.exp w)).1 := by
+    have hij : j.val < i.val := hj
+    have hj' := j.isLt
+    have hper : ∀ w : ℝ, (f (Circle.exp (w + 2 * Real.pi))).val = (f (Circle.exp w)).val := by
       intro w
       simp
     constructor
     · rw [← hA j, ← hper]
       refine hout _ ⟨?_, ?_⟩
-      · have : t 0 ≤ t j.1 := hmono.monotone (Nat.zero_le _)
+      · have : t 0 ≤ t j.val := hmono.monotone (Nat.zero_le _)
         linarith
-      · have : t j.1 < t i.1 := hmono hij
+      · have : t j.val < t i.val := hmono hij
         linarith
     · rw [← hB j]
-      have h2 : 2 * k - 1 - j.1 < l.length := by omega
+      have h2 : 2 * k - 1 - j.val < l.length := by omega
       refine hout _ ⟨(hmono (by omega)).le, ?_⟩
       have := hlt _ h2
       linarith

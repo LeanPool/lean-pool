@@ -42,7 +42,8 @@ lemma eventually_mem_span_closure (f : ι → D) z (h : z ∈ span A (range f)) 
     (k (Finset.mem_image_of_mem a h)))) (subset_span ⟨i, l h, rfl⟩)
 
 private lemma eventually_zpow_mul_mem_range (τ : Dˣ) (h : (t : D) = τ) x : ∀ᶠ j : ℤ in atTop,
-  IsInteger B ((τ ^ j).1 * x) := (Away.surj t x).elim fun n ⟨a, H⟩ ↦ .mono (mem_atTop ↑n) fun _ l ↦
+  IsInteger B ((τ ^ j).val * x) := (Away.surj t x).elim fun n ⟨a, H⟩ ↦
+      .mono (mem_atTop ↑n) fun _ l ↦
   (Int.le.dest l).imp' (a * t ^ ·) (by rintro _ ⟨⟩; simp [zpow_add]; grind)
 
 include hts hD
@@ -58,16 +59,17 @@ lemma exists_noetherian_fg_filtration (G : Set D) [Finite G] : ∃ (R : Subring 
   have hT a b : T '' a * T '' b ⊆ T '' (a + b) := (image_mul F).ge
   obtain ⟨S, hS⟩ := fg_adjoin_of_finite ‹_› fun g _ ↦ hD g
   choose r hr using fun x : ↥(insert 1 G ∪ S * S) ↦ mem_span_finset'.1
-    (mem_of_mem_of_subset x.2 (by grw [hS, span_le.1 hS.le]; simp [insert_subset]))
+    (mem_of_mem_of_subset x.property (by grw [hS, span_le.1 hS.le]; simp [insert_subset]))
   have ⟨k, l, H⟩ := ((eventually_forall_ge_atTop.2 (S.eventually_all.2 fun x _ ↦
     (eventually_zpow_mul_mem_range t τ rfl x).and (eventually_zpow_mul_mem_range s τ⁻¹ rfl x))).and
     (Finset.tendsto_Icc_neg_atTop_atTop (eventually_all.2 fun p ↦
     eventually_mem_span_closure T _ (span_mono ((MonoidHom.mrange F).closure_le.2 (pair_subset
-    ⟨.ofAdd 1, pow_one _⟩ ⟨.ofAdd (-1), pow_one _⟩)) ((adjoin_eq_span ..).le (↿r p).2))))).exists
+    ⟨.ofAdd 1, pow_one _⟩ ⟨.ofAdd (-1), pow_one _⟩)) ((adjoin_eq_span ..).le
+    (↿r p).property))))).exists
   have ⟨U, H⟩ := (eventually_all.2 H).exists
   let M a b := span (@closure A _ U) (T '' Icc a b * S :)
   have ⟨o, hk⟩ := union_subset_iff.1 (Subtype.forall'.2 fun x ↦ hr x ▸ (span_mul_span ..).le
-    (sum_mem fun g _ ↦ mul_mem_mul (Finset.coe_Icc _ k ▸ H (x, g)) (subset_span g.2)))
+    (sum_mem fun g _ ↦ mul_mem_mul (Finset.coe_Icc _ k ▸ H (x, g)) (subset_span g.property)))
   have m a b c d : M a b * M c d ≤ M (a + c + -k) (b + d + k) := by
     grw [span_mul_span, mul_mul_mul_comm, ← span_mul_span, hk, span_eq, span_mul_span,
       ← mul_assoc, hT, hT, Icc_add_Icc_subset, Icc_add_Icc_subset]
@@ -111,7 +113,7 @@ private lemma glue_basicOpen_of_common_multiple
   let n := k.succ
   obtain ⟨⟨j, l⟩, e⟩ := mul_dvd_mul (one_sub_dvd_one_sub_pow (1 - ((⟨_, u⟩, ⟨_, v⟩) : E × E) ^ n)
     n) (pow_dvd_pow_of_dvd (one_sub_dvd_one_sub_pow (⟨_, v⟩, ⟨_, u⟩) n) n)
-  obtain ⟨⟨_, w, rfl⟩, z, o⟩ := mem_sup'.1 (hN (j * ⟨_, c⟩ ^ n - l * ⟨_, d⟩ ^ n).2)
+  obtain ⟨⟨_, w, rfl⟩, z, o⟩ := mem_sup'.1 (hN (j * ⟨_, c⟩ ^ n - l * ⟨_, d⟩ ^ n).property)
   have r : φ (1 - (1 - (x, y) ^ n) ^ n - ϖ ^ n • w) = ϖ ^ n • z := by
     let left := E.val.toRingHom.comp (RingHom.fst E E)
     let right := E.val.toRingHom.comp (RingHom.snd E E)
@@ -274,16 +276,17 @@ private lemma line_mayer_vietoris_locallyConstant [IsDomain A] [IsDomain D]
     obtain ⟨P, hP, Q, hQ, _, ⟨hN, h'⟩, ⟨e, ⟨⟩⟩, hPQ⟩ := H _
     rw [← map_comap_eq_self hP, ← map_comap_eq_self hQ] at h'
     choose a ha b hb y hy he using fun k :
-      e ↦ by simpa [Submodule.mem_sup] using h' (subset_span k.2)
+      e ↦ by simpa [Submodule.mem_sup] using h' (subset_span k.property)
     let κ := toAlgHom U D (MvPolynomial e D); let T N := span (MvPolynomial e A) (κ '' N)
     have hL {N} {v : e → D} (h : ∀ k, _) :=
       (T N).sum_smul_mem (t := .univ) .X fun k _ ↦ subset_span ⟨v k, h k, rfl⟩
     obtain ⟨o, z⟩ := by simpa using (span_le.1 (refl (T N)) ⟨·, hG ·, rfl⟩)
     let c : T N := u • ⟨_, add_mem z (hL hy)⟩
-    have ⟨Φ, r, K⟩ : ∃ Φ ∈ T N ^ (ℓ + 1), (1 + ϖ • c.1) ^ ℓ * (1 + ϖ • κ G) = 1 + ϖ •
-      (κ G + ℓ • c.1 + ϖ • Φ) := ℓ.rec ⟨0, by simp⟩ fun m ⟨Φ, r, ih⟩ ↦ ⟨_, add_mem (mul_mem_mul r
-      (add_mem o (ϖ • c).2)) (mul_mem_mul (mul_mem_mul (pow_mem_pow _ o m) c.2) (add_mem z
-      (m • c).2)), by
+    have ⟨Φ, r, K⟩ : ∃ Φ ∈ T N ^ (ℓ + 1), (1 + ϖ • c.val) ^ ℓ * (1 + ϖ • κ G) = 1 + ϖ •
+      (κ G + ℓ • c.val + ϖ • Φ) := ℓ.rec ⟨0, by simp⟩ fun m ⟨Φ, r, ih⟩ ↦ ⟨_, add_mem (mul_mem_mul r
+      (add_mem o (ϖ • c).property)) (mul_mem_mul (mul_mem_mul (pow_mem_pow _ o m) c.property)
+      (add_mem z
+      (m • c).property)), by
         simp only [Nat.succ_eq_add_one, pow_succ', mul_assoc, ih, nsmul_eq_mul, smul_add,
           Nat.cast_add, Nat.cast_one, SetLike.val_smul_of_tower, one_pow, one_mul]
         algebra⟩
@@ -310,19 +313,19 @@ private lemma line_mayer_vietoris_locallyConstant [IsDomain A] [IsDomain D]
   · choose a l ha using fun p ↦ P.eq_pow_of_pow_eq_one
       (ξ := Ideal.Quotient.mk (asIdeal p) y) congr($k)
     use ⟨a, fun s ↦ ?_⟩, (Ideal.Quotient.eq.1 <| ha · |>.symm)
-    convert (Iio ℓ \ s).toFinite.isOpen_biInter fun i _ ↦ (basicOpen (y - ζ ^ i)).2
+    convert (Iio ℓ \ s).toFinite.isOpen_biInter fun i _ ↦ (basicOpen (y - ζ ^ i)).is_open'
     ext; simp [← mk_eq_mk_iff_sub_mem]; grind [IsPrimitiveRoot.pow_inj]
   let ⟨x, y, W, E, k₁, k₂, k₃⟩ := H (φ (v.map (ζ ^ ·.val))) (by
     rw [← map_pow, ← φ.map_one]; congr with _
-    apply ((powMonoidHom ℓ).eqLocusM 1).pow_mem P.1)
+    apply ((powMonoidHom ℓ).eqLocusM 1).pow_mem P.pow_eq_one)
   obtain ⟨⟨x, rfl⟩, y, rfl⟩ := exists_pow_eq ℓ x, exists_pow_eq ℓ y
   simp only [map_pow, ← mul_pow, NeZero.pos, ← mem_nthRoots, P.nthRoots_eq rfl,
     Multiset.mem_map, Multiset.mem_range] at E k₁ k₂
   obtain ⟨⟨i, -, rfl⟩, ⟨a, ha⟩, b, hb⟩ := E, a k₁, a k₂
   use a.map (i + ↑·), -b.map (↑), LocallyConstant.ext fun p ↦ ?_
   obtain _ := ha (p.comap r), hb (p.comap q)
-  apply_fun algebraMap _ p.1.ResidueField at k₃
-  simp_all +zetaDelta [← p.1.algebraMap_residueField_eq_zero, ← pow_add,
+  apply_fun algebraMap _ p.asIdeal.ResidueField at k₃
+  simp_all +zetaDelta [← p.asIdeal.algebraMap_residueField_eq_zero, ← pow_add,
     ← IsScalarTower.algebraMap_apply]
   erw [congr(residue _ $(hφ ..)), map_pow, (P.isOfFinOrder NeZero.out).pow_inj_mod] at k₃
   simpa [← add_assoc, ← ZMod.natCast_eq_natCast_iff', ← sub_neg_eq_add, ← P.eq_orderOf] using! k₃

@@ -128,10 +128,11 @@ theorem range_reindex_projectionMatrix {σ β : Type*} [Fintype σ] [DecidableEq
 /-- Reindexing the projection matrix of a subspace preserves its matrix rank, which equals the
 dimension of the subspace. -/
 theorem rank_reindex_projectionMatrix {σ β : Type*} [Fintype σ] [DecidableEq σ]
-    [Fintype β] (e : β ≃ σ) (W : Submodule ℂ (EuclideanSpace ℂ σ)) :
+    (e : β ≃ σ) (W : Submodule ℂ (EuclideanSpace ℂ σ)) :
     (((toEuclideanCLM (n := σ) (𝕜 := ℂ)).symm W.starProjection).reindex
       e.symm e.symm).rank = Module.finrank ℂ W := by
   classical
+  let : Fintype β := Fintype.ofEquiv σ e.symm
   rw [Matrix.rank_eq_finrank_range_toLin _
       (EuclideanSpace.basisFun β ℂ).toBasis (EuclideanSpace.basisFun β ℂ).toBasis,
     ← Matrix.toEuclideanLin_eq_toLin_orthonormal, range_reindex_projectionMatrix e W,

@@ -373,10 +373,10 @@ theorem exists_elliptic_convex_neighborhood [T2Space M] [CompactSpace M]
     have hl : Continuous (fun p : P × CosphereBundle g ↦
         ((1 - (p.1.2 : ℝ) : ℝ) : ℂ)) :=
       Complex.continuous_ofReal.comp
-        (continuous_const.sub (continuous_subtype_val.comp (continuous_snd.comp continuous_fst)))
+        (continuous_const.sub (continuous_subtypeVal.comp (continuous_snd.comp continuous_fst)))
     have hr : Continuous (fun p : P × CosphereBundle g ↦ ((p.1.2 : ℝ) : ℂ)) :=
       Complex.continuous_ofReal.comp
-        (continuous_subtype_val.comp (continuous_snd.comp continuous_fst))
+        (continuous_subtypeVal.comp (continuous_snd.comp continuous_fst))
     apply continuous_iff_continuousAt.mpr
     intro p
     let e := trivializationAt H V p.2.val.proj
@@ -388,8 +388,8 @@ theorem exists_elliptic_convex_neighborhood [T2Space M] [CompactSpace M]
       (hr.continuousAt.smul h₂.2)).congr_of_eventuallyEq
     filter_upwards [h₁.1.eventually (e.open_baseSet.mem_nhds
       (mem_baseSet_trivializationAt H V p.2.val.proj))] with y hy
-    exact ((e.linear ℂ hy).1 _ _).trans
-      (congrArg₂ (· + ·) ((e.linear ℂ hy).2 _ _) ((e.linear ℂ hy).2 _ _))
+    exact ((e.linear ℂ hy).map_add _ _).trans
+      (congrArg₂ (· + ·) ((e.linear ℂ hy).map_smul _ _) ((e.linear ℂ hy).map_smul _ _))
   let f : P → S := fun p ↦
     ⟨cosphereInterpolation g p.1.1.val p.1.2.val p.2,
       hfamily.comp (continuous_const.prodMk continuous_id)⟩

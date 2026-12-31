@@ -1143,13 +1143,13 @@ theorem isSubdivision_of_iso_with_maps
     {α : Type u} {β : Type v} {α' : Type u'} {β' : Type v'}
     {G : Graph α β} {G' : Graph α' β'}
     (h : IsSubdivisionOfSimpleThreeConnected G) (ι : Iso G G') (f : α → α') (g : β → β')
-    (hfv : ∀ x : V(G), f x.1 = (ι.vertexEquiv x).1)
-    (hge : ∀ e : E(G), g e.1 = (ι.edgeEquiv e).1) :
+    (hfv : ∀ x : V(G), f x.val = (ι.vertexEquiv x).val)
+    (hge : ∀ e : E(G), g e.val = (ι.edgeEquiv e).val) :
     IsSubdivisionOfSimpleThreeConnected G' := by
   classical
   obtain ⟨G₀, P, hd⟩ := exists_subData h
   have hfm : ∀ {x}, x ∈ V(G) → f x ∈ V(G') := fun {x} hx => by
-    rw [hfv ⟨x, hx⟩]; exact (ι.vertexEquiv _).2
+    rw [hfv ⟨x, hx⟩]; exact (ι.vertexEquiv _).property
   have hfi : InjOn f V(G) := by
     intro x hx y hy hxy
     rw [hfv ⟨x, hx⟩, hfv ⟨y, hy⟩] at hxy
@@ -1168,16 +1168,16 @@ theorem isSubdivision_of_iso_with_maps
     constructor
     · intro hy
       obtain ⟨x, hx⟩ := ι.vertexEquiv.surjective ⟨y, hy⟩
-      exact ⟨x.1, x.2, by rw [hfv x, hx]⟩
+      exact ⟨x.val, x.property, by rw [hfv x, hx]⟩
     · rintro ⟨x, hx, rfl⟩; exact hfm hx
   have hEim : E(G') = g '' E(G) := by
     ext y
     constructor
     · intro hy
       obtain ⟨x, hx⟩ := ι.edgeEquiv.surjective ⟨y, hy⟩
-      exact ⟨x.1, x.2, by rw [hge x, hx]⟩
+      exact ⟨x.val, x.property, by rw [hge x, hx]⟩
     · rintro ⟨x, hx, rfl⟩
-      rw [hge ⟨x, hx⟩]; exact (ι.edgeEquiv _).2
+      rw [hge ⟨x, hx⟩]; exact (ι.edgeEquiv _).property
   have hPV : ∀ e, ∀ {x}, e ∈ E(G₀) → x ∈ V(P e) → x ∈ V(G) := by
     intro e x he hx
     obtain ⟨u, v, -, hp, -⟩ := hd.path e he
@@ -1283,10 +1283,10 @@ theorem isSubdivision_of_iso_het {α : Type u} {β : Type v} {α' : Type u'} {β
   classical
   let a₀ : α' := Classical.arbitrary α'
   let b₀ : β' := Classical.arbitrary β'
-  let f : α → α' := fun x => if hx : x ∈ V(G) then (ι.vertexEquiv ⟨x, hx⟩).1 else a₀
-  let g : β → β' := fun e => if he : e ∈ E(G) then (ι.edgeEquiv ⟨e, he⟩).1 else b₀
-  have hfv : ∀ x : V(G), f x.1 = (ι.vertexEquiv x).1 := fun x => by simp [f]
-  have hge : ∀ e : E(G), g e.1 = (ι.edgeEquiv e).1 := fun e => by simp [g]
+  let f : α → α' := fun x => if hx : x ∈ V(G) then (ι.vertexEquiv ⟨x, hx⟩).val else a₀
+  let g : β → β' := fun e => if he : e ∈ E(G) then (ι.edgeEquiv ⟨e, he⟩).val else b₀
+  have hfv : ∀ x : V(G), f x.val = (ι.vertexEquiv x).val := fun x => by simp [f]
+  have hge : ∀ e : E(G), g e.val = (ι.edgeEquiv e).val := fun e => by simp [g]
   exact isSubdivision_of_iso_with_maps h ι f g hfv hge
 
 end GraphMinor.GM14
@@ -1314,10 +1314,10 @@ theorem exists_walk_map {P P' : Graph α β} {f : α → α} {g : β → β}
 theorem isSubdivision_of_iso {G G' : Graph α β} (h : IsSubdivisionOfSimpleThreeConnected G)
     (ι : Iso G G') : IsSubdivisionOfSimpleThreeConnected G' := by
   classical
-  let f : α → α := fun x => if hx : x ∈ V(G) then (ι.vertexEquiv ⟨x, hx⟩).1 else x
-  let g : β → β := fun e => if he : e ∈ E(G) then (ι.edgeEquiv ⟨e, he⟩).1 else e
-  have hfv : ∀ x : V(G), f x.1 = (ι.vertexEquiv x).1 := fun x => by simp [f]
-  have hge : ∀ e : E(G), g e.1 = (ι.edgeEquiv e).1 := fun e => by simp [g]
+  let f : α → α := fun x => if hx : x ∈ V(G) then (ι.vertexEquiv ⟨x, hx⟩).val else x
+  let g : β → β := fun e => if he : e ∈ E(G) then (ι.edgeEquiv ⟨e, he⟩).val else e
+  have hfv : ∀ x : V(G), f x.val = (ι.vertexEquiv x).val := fun x => by simp [f]
+  have hge : ∀ e : E(G), g e.val = (ι.edgeEquiv e).val := fun e => by simp [g]
   exact GraphMinor.GM14.isSubdivision_of_iso_with_maps h ι f g hfv hge
 
 end GraphMinor.GM14.Whitney

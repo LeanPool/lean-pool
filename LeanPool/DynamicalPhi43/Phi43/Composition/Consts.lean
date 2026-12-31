@@ -89,10 +89,10 @@ theorem chainG_nonneg (B : ℝ) : 0 ≤ chainG B := gammaChainConst_nonneg' _ _ 
 
 theorem chainΓ_nonneg (c B : ℝ) : 0 ≤ chainΓ c B := gammaChainConst_nonneg' _ _ _
 
-theorem theta_pos (κ : Kappa) {η : ℝ} (hη₁ : -2 / 3 < η) (hκη : κ.1 < -1 / 2 - η) :
+theorem theta_pos (κ : Kappa) {η : ℝ} (hη₁ : -2 / 3 < η) (hκη : κ.val < -1 / 2 - η) :
     0 < theta κ η := by
-  have h0 := κ.2.1
-  have h1 := κ.2.2
+  have h0 := κ.property.1
+  have h1 := κ.property.2
   unfold theta
   have : η < min (min (phi43Zeta κ) (3 * η) + 2) (gamma κ) := by
     refine lt_min ?_ ?_

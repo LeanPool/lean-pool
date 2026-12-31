@@ -71,10 +71,9 @@ def candidate27KernelGrouped20254Genus1Factor19ClassesSet0 : List ℕ :=
       0x0601077fa08fd6a0c0000a3278480de8efa3defc9e9496ac62670577bd7ec6fb],
     freelyPackedNat%[0x900000001840281a43fffff04c30005ffff000002ca33400,
       0x0601077fa08fd6a0c00ffffffffb7de8efa3defc9e9496ac62670577bd7ec6fb]]
-/-- The residue classes or their indices for candidate 27 kernel grouped 20254 genus 1 factor 19
-classes set 1.
--/
-def candidate27KernelGrouped20254Genus1Factor19ClassesSet1 : List ℕ :=
+
+/-- Chunk 0 of the table `candidate27KernelGrouped20254Genus1Factor19ClassesSet1`. -/
+def candidate27KernelGrouped20254Genus1Factor19ClassesSet1Chunk0 : List ℕ :=
   [freelyPackedNat%[0x40201a03fffff04c30005ffff000c02ca33400,
       0x0601077fa08fd6a0c0000a3278480de8efa3defc9e9496ac62670577bd7ec6fb],
     freelyPackedNat%[0x40201a03fffff0cc30005ffff000402ca33400,
@@ -200,8 +199,11 @@ def candidate27KernelGrouped20254Genus1Factor19ClassesSet1 : List ℕ :=
     freelyPackedNat%[0x48201a03fffff24c30005ffff000002ca33400,
       0x0601077fa08fd6a0c0000a3278480de8efa3defc9ebfffffff670577bd7ec6fb],
     freelyPackedNat%[0x48201a03fffff44c30005ffff000002ca33400,
-      0x0601077fa08fd6a0c0000a3278480de8efa3defc9ebfffffff670577bd7ec6fb],
-    freelyPackedNat%[0x43174fa00040201a03fffff04c30005ffff192402ca33400,
+      0x0601077fa08fd6a0c0000a3278480de8efa3defc9ebfffffff670577bd7ec6fb]]
+
+/-- Chunk 1 of the table `candidate27KernelGrouped20254Genus1Factor19ClassesSet1`. -/
+def candidate27KernelGrouped20254Genus1Factor19ClassesSet1Chunk1 : List ℕ :=
+  [freelyPackedNat%[0x43174fa00040201a03fffff04c30005ffff192402ca33400,
       0x0601077fa08fd6a0c0000a3278480de8efa3defc9e9496ac62670577bd7ec6fb],
     freelyPackedNat%[0x43174fa00040201a03fffff04c30005ffff192802ca33400,
       0x0601077fa08fd6a0c0000a3278480de8efa3defc9e9496ac62670577bd7ec6fb],
@@ -328,8 +330,11 @@ def candidate27KernelGrouped20254Genus1Factor19ClassesSet1 : List ℕ :=
     freelyPackedNat%[0x43174fa00240221a03fffff04c30005ffff192002ca33400,
       0x068b4fffe2ffd6a0c2000a32784c8de8efa3defc9e9496ac62670577bd7ec6fb],
     freelyPackedNat%[0x900000001840281a43fffff04c30005ffff000402ca33400,
-      0x0601077fa08fd6a0c00ffffffffb7de8efa3defc9e9496ac62670577bd7ec6fb],
-    freelyPackedNat%[0x900000001840281a43fffff04c30005ffff000802ca33400,
+      0x0601077fa08fd6a0c00ffffffffb7de8efa3defc9e9496ac62670577bd7ec6fb]]
+
+/-- Chunk 2 of the table `candidate27KernelGrouped20254Genus1Factor19ClassesSet1`. -/
+def candidate27KernelGrouped20254Genus1Factor19ClassesSet1Chunk2 : List ℕ :=
+  [freelyPackedNat%[0x900000001840281a43fffff04c30005ffff000802ca33400,
       0x0601077fa08fd6a0c00ffffffffb7de8efa3defc9e9496ac62670577bd7ec6fb],
     freelyPackedNat%[0x900000001840281a43fffff0cc30005ffff000002ca33400,
       0x0601077fa08fd6a0c00ffffffffb7de8efa3defc9e9496ac62670577bd7ec6fb],
@@ -455,6 +460,14 @@ def candidate27KernelGrouped20254Genus1Factor19ClassesSet1 : List ℕ :=
       0x0601077fa08fd6a0c00ffffffffb7de8efa3defc9e9496ac62670577bd7ec6fb],
     freelyPackedNat%[0x2b40810103850285e5bfffff05f79435ffff209002ca33400,
       0x0601077fa08fd6a0c00ffffffffb7de8efa3defc9e9496ac62670577bd7ec6fb]]
+
+/-- The residue classes or their indices for candidate 27 kernel grouped 20254 genus 1 factor 19
+classes set 1.
+-/
+def candidate27KernelGrouped20254Genus1Factor19ClassesSet1 : List ℕ :=
+  candidate27KernelGrouped20254Genus1Factor19ClassesSet1Chunk0 ++
+    candidate27KernelGrouped20254Genus1Factor19ClassesSet1Chunk1 ++
+    candidate27KernelGrouped20254Genus1Factor19ClassesSet1Chunk2
 /-- The residue classes or their indices for candidate 27 kernel grouped 20254 genus 1 factor 19
 classes set 2.
 -/
@@ -579,10 +592,9 @@ classes set 1.
 -/
 def candidate27KernelGrouped20254Genus1Factor26ClassesSet1 : List ℕ :=
   [0]
-/-- The residue classes or their indices for candidate 27 kernel grouped 20254 genus 1 factor 26
-classes set 2.
--/
-def candidate27KernelGrouped20254Genus1Factor26ClassesSet2 : List ℕ :=
+
+/-- Chunk 0 of the table `candidate27KernelGrouped20254Genus1Factor26ClassesSet2`. -/
+def candidate27KernelGrouped20254Genus1Factor26ClassesSet2Chunk0 : List ℕ :=
   [freelyPackedNat%[0x300080800120002c0000100f780000000018c00c000010400,
       0x00000000000700a0c00000000018000000000000000000000000000000000481],
     freelyPackedNat%[0x300080800120002c0000100f780000000018c00c000010400,
@@ -718,8 +730,11 @@ def candidate27KernelGrouped20254Genus1Factor26ClassesSet2 : List ℕ :=
     freelyPackedNat%[0x350080804124002c0000110f780000040018c80c0000104d0,
       0x00000000000700a0c00000000018000000000000000000000000000000000001],
     freelyPackedNat%[0x300080800120002c0010502f780000000018c03c000010400,
-      0x20010000000714a0c20000000018000000000000000000000000000000000081],
-    freelyPackedNat%[0x300080800120002c0010502f780000000018c03c000010400,
+      0x20010000000714a0c20000000018000000000000000000000000000000000081]]
+
+/-- Chunk 1 of the table `candidate27KernelGrouped20254Genus1Factor26ClassesSet2`. -/
+def candidate27KernelGrouped20254Genus1Factor26ClassesSet2Chunk1 : List ℕ :=
+  [freelyPackedNat%[0x300080800120002c0010502f780000000018c03c000010400,
       0x20010000000714a0c20000000018000000000000000000000000000000000401],
     freelyPackedNat%[0x300080800120002c0010502f780000000018c03c000010400,
       0x20010000000714a0c20000000018000000000000000000000200000000000001],
@@ -854,8 +869,11 @@ def candidate27KernelGrouped20254Genus1Factor26ClassesSet2 : List ℕ :=
     freelyPackedNat%[0x302094a00128103c0804100f782090200018e00c412d18724,
       0x440e48800a1700a0c000908d05380fc9dddab54a030000000100000000000004],
     freelyPackedNat%[0x302094a001a8103c0800125f782090200098c00c412518704,
-      0x400e48800a1700a0c100908d053807c9dddab54a100000000100000000000084],
-    freelyPackedNat%[0x302094a001a8103c0800125f782090200098c00c412518704,
+      0x400e48800a1700a0c100908d053807c9dddab54a100000000100000000000084]]
+
+/-- Chunk 2 of the table `candidate27KernelGrouped20254Genus1Factor26ClassesSet2`. -/
+def candidate27KernelGrouped20254Genus1Factor26ClassesSet2Chunk2 : List ℕ :=
+  [freelyPackedNat%[0x302094a001a8103c0800125f782090200098c00c412518704,
       0x400e48800a1700a0c100908d053807c9dddab54a100000000100000000000404],
     freelyPackedNat%[0x302094a001a8103c0800125f782090200098c00c412518704,
       0x400e48800a1700a0c100908d053807c9dddab54a100000000300000000000004],
@@ -992,8 +1010,11 @@ def candidate27KernelGrouped20254Genus1Factor26ClassesSet2 : List ℕ :=
     freelyPackedNat%[0x3a07c39731e084ac1400325f780008800cbfc00c000090408,
       0x18102000000729ffc18b0260809880000000000020096153c0962e4fadf56400],
     freelyPackedNat%[0x302094a00128303c881458aff82090220018e03e416d18726,
-      0x640fc8800a9714a0c204d08d053807c9dfdabd4e020000000100000000000004],
-    freelyPackedNat%[0x3a07c39731e084ac1400325f780008800cbfc00c000090408,
+      0x640fc8800a9714a0c204d08d053807c9dfdabd4e020000000100000000000004]]
+
+/-- Chunk 3 of the table `candidate27KernelGrouped20254Genus1Factor26ClassesSet2`. -/
+def candidate27KernelGrouped20254Genus1Factor26ClassesSet2Chunk3 : List ℕ :=
+  [freelyPackedNat%[0x3a07c39731e084ac1400325f780008800cbfc00c000090408,
       0x18102000000729ffc18b0260809880000000000020096153c2962e4fadf56100],
     freelyPackedNat%[0x3a07c39731e084ac1400325f780008800cbfc00c000090408,
       0x18102000000729ffc18b0260809880000000000028096153c0962e4fadf56010],
@@ -1129,6 +1150,15 @@ def candidate27KernelGrouped20254Genus1Factor26ClassesSet2 : List ℕ :=
       0x3871244101073dffd21b0040809ac000000000002008615398ffffffffffc000],
     freelyPackedNat%[0x3d05c8935b60066c54c0910f7c806a840018c38d2400b04c1,
       0x18502440010729ffd00b2840889a800000000000203effffb0dfffffefffd000]]
+
+/-- The residue classes or their indices for candidate 27 kernel grouped 20254 genus 1 factor 26
+classes set 2.
+-/
+def candidate27KernelGrouped20254Genus1Factor26ClassesSet2 : List ℕ :=
+  candidate27KernelGrouped20254Genus1Factor26ClassesSet2Chunk0 ++
+    candidate27KernelGrouped20254Genus1Factor26ClassesSet2Chunk1 ++
+    candidate27KernelGrouped20254Genus1Factor26ClassesSet2Chunk2 ++
+    candidate27KernelGrouped20254Genus1Factor26ClassesSet2Chunk3
 
 /-- The residue classes or their indices for candidate 27 kernel grouped 20254 genus 1 factor 26
 classes group.

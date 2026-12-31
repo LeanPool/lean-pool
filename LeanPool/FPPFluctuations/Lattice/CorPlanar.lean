@@ -62,7 +62,7 @@ private theorem ae_corContact_dist_le_zero_chart (F : Measure ℝ≥0) [IsProbab
   obtain ⟨hS, hT⟩ := corOrderedOffers_nonempty hST
   have hW := (⟨hexp, hzero⟩ : AssumptionW 1 F)
   have hn : (0 : ℤ) + 2 ≤ N := by simpa only [zero_add] using hN
-  have hf' : ∀ i j : ℤ, |f i - f j| ≤ (μ.1 (pt2 0 1) - κ) * |(i : ℝ) - j| := by
+  have hf' : ∀ i j : ℤ, |f i - f j| ≤ (μ.val (pt2 0 1) - κ) * |(i : ℝ) - j| := by
     simpa only [cor_contact_zero_vertical] using hf
   filter_upwards [ae_corContact_zero_chart_iff F hexp hzero P hP μ hμ κ hκ K hN hS hT hf,
     ae_exists_isStripWalk_isPath_walkCost_eq_stripTime F hW.2 P hP,

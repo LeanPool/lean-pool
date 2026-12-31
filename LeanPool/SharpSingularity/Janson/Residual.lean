@@ -142,12 +142,13 @@ theorem badFree_iff_restrict {σ : Equiv.Perm α} (hσ : IsFPFInv σ) (hc : Cont
     (H3 : ∀ x y, s(x, y) ∈ R → (∀ z, f z = f x → z ∈ matchSupport R) ∨
       (∀ z, f z = f y → z ∈ matchSupport R)) :
     BadFree f σ ↔
-      ((∀ x : {x // x ∉ matchSupport R}, f (σ x.1) ≠ f x.1) ∧
-        ∀ x y : {x // x ∉ matchSupport R}, f x.1 = f y.1 → f (σ x.1) = f (σ y.1) → x = y) := by
+      ((∀ x : {x // x ∉ matchSupport R}, f (σ x.val) ≠ f x.val) ∧
+        ∀ x y : {x // x ∉ matchSupport R},
+          f x.val = f y.val → f (σ x.val) = f (σ y.val) → x = y) := by
   classical
   constructor
   · rintro ⟨hl, hd⟩
-    exact ⟨fun x => hl x.1, fun x y hf hf' => Subtype.ext (hd _ _ hf hf')⟩
+    exact ⟨fun x => hl x.val, fun x y hf hf' => Subtype.ext (hd _ _ hf hf')⟩
   · rintro ⟨hl, hd⟩
     have hloop : ∀ x, f (σ x) ≠ f x := by
       intro x
@@ -187,21 +188,22 @@ theorem card_residual (hR : IsMatching R)
       (∀ z, f z = f y → z ∈ matchSupport R)) :
     ((allPairings α).filter fun σ => ContainsPairs σ R ∧ badCount f σ = 0).card =
       ((allPairings {x // x ∉ matchSupport R}).filter
-        fun σ' => badCount (fun x => f x.1) σ' = 0).card := by
+        fun σ' => badCount (fun x => f x.val) σ' = 0).card := by
   classical
   unfold allPairings
   rw [filter_filter, filter_filter, ← Fintype.card_subtype, ← Fintype.card_subtype]
   have e2 := Equiv.subtypeEquiv
     (p := fun s : {σ : Equiv.Perm α // IsFPFInv σ ∧
-      ∀ x (hx : x ∈ matchSupport R), σ x = (partnerPerm hR ⟨x, hx⟩).1} => BadFree f s.1)
+      ∀ x (hx : x ∈ matchSupport R), σ x = (partnerPerm hR ⟨x, hx⟩).val} => BadFree f s.val)
     (q := fun r : {ρ : Equiv.Perm {x // x ∉ matchSupport R} // IsFPFInv ρ} =>
-      BadFree (fun x : {x // x ∉ matchSupport R} => f x.1) r.1)
+      BadFree (fun x : {x // x ∉ matchSupport R} => f x.val) r.val)
     (extensionEquiv (fun x => x ∈ matchSupport R) (partnerPerm hR)
       (partnerPerm_isFPFInv hR))
-    (fun s => badFree_iff_restrict s.2.1 ((containsPairs_iff hR _).mpr s.2.2) H1 H2 H3)
+    (fun s => badFree_iff_restrict s.property.1 ((containsPairs_iff hR _).mpr s.property.2)
+      H1 H2 H3)
   have e1 : {σ : Equiv.Perm α // IsFPFInv σ ∧ (ContainsPairs σ R ∧ badCount f σ = 0)} ≃
       {s : {σ : Equiv.Perm α // IsFPFInv σ ∧
-        ∀ x (hx : x ∈ matchSupport R), σ x = (partnerPerm hR ⟨x, hx⟩).1} // BadFree f s.1} :=
+        ∀ x (hx : x ∈ matchSupport R), σ x = (partnerPerm hR ⟨x, hx⟩).val} // BadFree f s.val} :=
     (Equiv.subtypeEquivRight fun σ => by
       constructor
       · rintro ⟨h1, h2, h3⟩
@@ -210,9 +212,9 @@ theorem card_residual (hR : IsMatching R)
         exact ⟨h1, (containsPairs_iff hR σ).mpr h2, (badCount_eq_zero_iff_badFree h1).mpr h3⟩).trans
       (Equiv.subtypeSubtypeEquivSubtypeInter _ (BadFree f)).symm
   have e3 : {r : {ρ : Equiv.Perm {x // x ∉ matchSupport R} // IsFPFInv ρ} //
-      BadFree (fun x : {x // x ∉ matchSupport R} => f x.1) r.1} ≃
+      BadFree (fun x : {x // x ∉ matchSupport R} => f x.val) r.val} ≃
       {ρ : Equiv.Perm {x // x ∉ matchSupport R} //
-        IsFPFInv ρ ∧ badCount (fun x : {x // x ∉ matchSupport R} => f x.1) ρ = 0} :=
+        IsFPFInv ρ ∧ badCount (fun x : {x // x ∉ matchSupport R} => f x.val) ρ = 0} :=
     (Equiv.subtypeSubtypeEquivSubtypeInter _ _).trans
       (Equiv.subtypeEquivRight fun ρ =>
         and_congr_right fun h => (badCount_eq_zero_iff_badFree h).symm)

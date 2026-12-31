@@ -308,7 +308,7 @@ theorem not_isSolvable_freeGroup_two : ¬ Group.IsSolvable (FreeGroup (Fin 2)) :
   let f : FreeGroup (Fin 2) →* Equiv.Perm (Fin 5) := FreeGroup.lift ![σ, Equiv.swap 0 (σ 0)]
   have hf : Function.Surjective f := by
     rw [← MonoidHom.range_eq_top, eq_top_iff, ← Equiv.Perm.closure_cycle_adjacent_swap
-      (isCycle_finRotate (n := 3)) (support_finRotate (n := 3)) 0, Subgroup.closure_le]
+      (isCycle_finRotate (n := 3)) (supportFinset_finRotate (n := 3)) 0, Subgroup.closure_le]
     rintro _ (rfl | rfl)
     · exact ⟨FreeGroup.of 0, by simp [f, σ]⟩
     · exact ⟨FreeGroup.of 1, by simp [f, σ]⟩

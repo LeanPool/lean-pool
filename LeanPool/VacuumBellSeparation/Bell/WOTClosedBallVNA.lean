@@ -68,8 +68,8 @@ theorem mem_starSubalgebra_of_wot_closed_unitBall
     rw [imaginaryPart_apply_coe]
     exact N.smul_mem
       (starSubalgebra_real_smul_mem N (N.sub_mem hA (N.star_mem' hA)) _) _
-  have hrS := hsa _ hr (realPart A).2
-  have hiS := hsa _ hi (imaginaryPart A).2
+  have hrS := hsa _ hr (realPart A).property
+  have hiS := hsa _ hi (imaginaryPart A).property
   rw [← realPart_add_I_smul_imaginaryPart A]
   exact S.add_mem hrS (S.smul_mem hiS _)
 

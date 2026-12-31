@@ -34,9 +34,9 @@ def IsCoarseWitness {ι : Type*} [Fintype ι] {h : ι → Type*}
     [∀ i, CompleteSpace (h i)]
     (t₀ t₁ B : ℝ) (b : ℝ → Vec 2 → Vec 2) (D H p k J L : ℕ)
     (AD : ∀ d : Finset.Icc 2 D, ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => ℝ) →L[ℝ] PiLp 2 (fun _ : Fin 2 => ℝ))
     (CE : ℕ → ∀ (v u : ι) (d : Finset.Icc 2 D), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h u)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h u)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h v)))
     (Jm Hcov : ℝ → Matrix (Fin 2) (Fin 2) ℝ)
     (U : ∀ (i j : ℕ) (v : ι), ℝ → TorusHk (coarseSlot k J H L i j) (h v))

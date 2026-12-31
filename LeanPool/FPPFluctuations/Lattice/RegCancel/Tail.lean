@@ -40,7 +40,7 @@ private theorem regCancel_vtx_add (a i x : ℤ) :
 
 private theorem regCancel_round_charge (μ : PtNorm 1) (t : ℝ) (n : ℕ) :
     |regLinear μ t (deriv (slopeCost μ) t) 0 (regTarget n t) - n * slopeCost μ t|
-      ≤ μ.1 (pt2 0 1) / 2 := by
+      ≤ μ.val (pt2 0 1) / 2 := by
   rw [regTarget, show (0 : Vertex 1) = vtx 0 0 from rfl, regLow_linear_eq]
   simp only [Int.cast_zero, sub_zero, mul_comm t (n : ℝ)]
   rw [show slopeCost μ t * n +
@@ -107,7 +107,7 @@ theorem regCancel_firstHit_good_bound (μ : PtNorm 1) {t : ℝ}
     ω ∉ regLowFailure μ t b m 0 (c / Q₁) (D * v * Q₁) →
     translate (vtx i 0) ω ∉ regLowTerminalFailure μ t b k z (c / Q₂) (D * v * Q₂) →
     |(passageTime ω 0 (regTarget n t) : ℝ) - n * slopeCost μ t| ≤ U * q →
-    let B := U + μ.1 (pt2 0 1) / (2 * ρ) + 2 * D * v
+    let B := U + μ.val (pt2 0 1) / (2 * ρ) + 2 * D * v
     |regPrefixCost μ t b i ω w| ≤ B * q ∧
       (c * |(y : ℝ) - t * i|) ≤ B * q ^ 2 := by
   intro b m k q Q₁ Q₂ z hp hs hf B
@@ -150,26 +150,26 @@ theorem regCancel_firstHit_good_bound (μ : PtNorm 1) {t : ℝ}
       ← regCancel_linear_add μ t b 0 (vtx i y) (regTarget n t)]
     ring
   have hrnd := regCancel_round_charge μ t n
-  have hround : μ.1 (pt2 0 1) / 2 ≤ μ.1 (pt2 0 1) / (2 * ρ) * q := by
-    have hnon : 0 ≤ μ.1 (pt2 0 1) / (2 * ρ) := by positivity
+  have hround : μ.val (pt2 0 1) / 2 ≤ μ.val (pt2 0 1) / (2 * ρ) * q := by
+    have hnon : 0 ≤ μ.val (pt2 0 1) / (2 * ρ) := by positivity
     calc
-      _ = μ.1 (pt2 0 1) / (2 * ρ) * ρ := by field_simp
+      _ = μ.val (pt2 0 1) / (2 * ρ) * ρ := by field_simp
       _ ≤ _ := mul_le_mul_of_nonneg_left hQ hnon
-  have hfinal : A + R ≤ (U + μ.1 (pt2 0 1) / (2 * ρ)) * q := by
+  have hfinal : A + R ≤ (U + μ.val (pt2 0 1) / (2 * ρ)) * q := by
     rw [hAR, add_mul]
     linarith only [le_abs_self ((passageTime ω 0 (regTarget n t) : ℝ) - n * slopeCost μ t),
       neg_le_abs (regLinear μ t b 0 (regTarget n t) - n * slopeCost μ t), hf, hrnd, hround]
   have hD₁ : D * v * Q₁ ≤ D * v * q := mul_le_mul_of_nonneg_left h₁ (by positivity)
   have hB : 0 ≤ B := by dsimp [B]; positivity
-  have hAt : A ≤ (U + μ.1 (pt2 0 1) / (2 * ρ) + D * v) * q := by
-    linarith only [hR, hfinal, show (U + μ.1 (pt2 0 1) / (2 * ρ) + D * v) * q =
-      (U + μ.1 (pt2 0 1) / (2 * ρ)) * q + D * v * q by ring]
+  have hAt : A ≤ (U + μ.val (pt2 0 1) / (2 * ρ) + D * v) * q := by
+    linarith only [hR, hfinal, show (U + μ.val (pt2 0 1) / (2 * ρ) + D * v) * q =
+      (U + μ.val (pt2 0 1) / (2 * ρ)) * q + D * v * q by ring]
   change |A| ≤ B * q ∧ _
   refine ⟨abs_le.mpr ⟨?_, ?_⟩, ?_⟩
   · have hNon : 0 ≤ c / Q₁ * |(y : ℝ) - t * i| := by positivity
     dsimp [B]
     linarith only [hP, hNon, hD₁, mul_nonneg hU hq.le, show 0 ≤ D * v * q by positivity,
-      show 0 ≤ μ.1 (pt2 0 1) / (2 * ρ) * q by positivity]
+      show 0 ≤ μ.val (pt2 0 1) / (2 * ρ) * q by positivity]
   · dsimp [B]
     linarith only [hAt, show 0 ≤ D * v * q by positivity]
   · have hP' : c * |(y : ℝ) - t * i| / Q₁ ≤ B * q := by
@@ -207,7 +207,7 @@ theorem regCancel_firstHit_tail {F : Measure ℝ≥0} [IsProbabilityMeasure F]
         ∃ y : ℤ, regFirstHit i (γ ω) = some (vtx i y) ∧
           B * x ^ 2 * scaleR μ n t ^ 2 < |(y : ℝ) - t * i|} ≤
         ENNReal.ofReal (K * Real.exp (-x)) := by
-  let L : ℝ := U + μ.1 (pt2 0 1) / (2 * ρ) + 2 * D * (1 + a⁻¹)
+  let L : ℝ := U + μ.val (pt2 0 1) / (2 * ρ) + 2 * D * (1 + a⁻¹)
   have hL : 0 < L := by dsimp [L]; positivity
   let B := max L (L / c)
   refine ⟨B, 2 * D + 1, hL.trans_le (le_max_left _ _), by positivity, ?_⟩
@@ -240,11 +240,12 @@ theorem regCancel_firstHit_tail {F : Measure ℝ≥0} [IsProbabilityMeasure F]
     ((IsIIDWeights.measurePreserving_translate hP (vtx i 0)).measure_preimage_le G).trans
       ((hlow t ht k hk _ v hv).2.trans (ENNReal.ofReal_le_ofReal hex))
   have hT : P T ≤ ENNReal.ofReal (Real.exp (-x)) := hprior t ht n hn x hx
-  have hcoef : U * x ^ 2 + μ.1 (pt2 0 1) / (2 * ρ) + 2 * D * v ≤ L * x ^ 2 := by
+  have hcoef : U * x ^ 2 + μ.val (pt2 0 1) / (2 * ρ) + 2 * D * v ≤ L * x ^ 2 := by
     have hxx : x ≤ x ^ 2 := by nlinarith only [mul_nonneg hx₀ (sub_nonneg.mpr hx)]
     have hxx' : 1 ≤ x ^ 2 := hx.trans hxx
     dsimp [L, v]
-    nlinarith only [mul_le_mul_of_nonneg_left hxx' (show 0 ≤ μ.1 (pt2 0 1) / (2 * ρ) by positivity),
+    nlinarith only [mul_le_mul_of_nonneg_left hxx' (show 0 ≤ μ.val (pt2 0 1) / (2 *
+        ρ) by positivity),
       mul_le_mul_of_nonneg_left hxx (show 0 ≤ 2 * D * (1 + a⁻¹) by positivity)]
   calc
     _ ≤ P (E ∪ S ∪ T) := by

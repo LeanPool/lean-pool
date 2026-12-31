@@ -238,6 +238,32 @@ private theorem integral_local_convolution_mass_le
       _ = (Real.sqrt Cball * R / Real.sqrt cE) * (Rcore / J) := by rfl
   exact ⟨hlocalRep, hlocalInt, hlocalIntegral⟩
 
+private theorem finiteWalkConvolution_nonneg (d : ℕ) (S : Finset Site) {U : Site → ℝ}
+    (hU : ∀ w, 0 ≤ U w) (y : Site) : 0 ≤ finiteWalkConvolution d S U y := by
+  unfold finiteWalkConvolution
+  apply Finset.sum_nonneg
+  intro w hw
+  exact mul_nonneg (hU w) (Polymer.kernel_nonneg d (y - w))
+
+private theorem abs_tsum_mul_le {q f : Site → ℝ} {M : ℝ} (hq : Summable (fun y => |q y|))
+    (hf : ∀ y, |f y| ≤ M) : |∑' y, q y * f y| ≤ M * ∑' y, |q y| := by
+  have hpoint (y : Site) : |q y * f y| ≤ M * |q y| := by
+    rw [abs_mul]
+    calc
+      |q y| * |f y| ≤ |q y| * M := mul_le_mul_of_nonneg_left (hf y) (abs_nonneg _)
+      _ = M * |q y| := by ring
+  have hqf : Summable (fun y => q y * f y) := by
+    apply (hq.mul_left M).of_norm_bounded
+    intro y
+    rw [Real.norm_eq_abs]
+    exact hpoint y
+  calc
+    _ = ‖∑' y, q y * f y‖ := by rw [Real.norm_eq_abs]
+    _ ≤ ∑' y, ‖q y * f y‖ := norm_tsum_le_tsum_norm hqf.norm
+    _ = ∑' y, |q y * f y| := by simp only [Real.norm_eq_abs]
+    _ ≤ ∑' y, M * |q y| := hqf.norm.tsum_le_tsum hpoint (hq.mul_left M)
+    _ = M * ∑' y, |q y| := by rw [tsum_mul_left]
+
 /-- The mean drift of the weighted profile comparison is controlled by its local squared
 convolution energy and the smoothed endpoint tail. Integrability of the tail is supplied separately
 by `integral_smoothedEndpointTailMass_le`. -/
@@ -285,16 +311,10 @@ theorem weighted_origin_drift_le (β : ℝ) (m n N : ℕ) (S : Finset Site)
   have hqHasSum₁ (ω : Disorder) : HasSum (finiteWalkConvolution d S (U₁ ω)) 1 := by
     change HasSum (fun y => ∑ w ∈ S, U₁ ω w * srwKernel d (y - w)) 1
     exact hasSum_walk_convolution_one d S (U₁ ω) (hU₁mass ω)
-  have hμ₀nonneg (ω y : _) : 0 ≤ finiteWalkConvolution d S (U₀ ω) y := by
-    unfold finiteWalkConvolution
-    apply Finset.sum_nonneg
-    intro w hw
-    exact mul_nonneg (hU₀nonneg ω w) (Polymer.kernel_nonneg d (y - w))
-  have hμ₁nonneg (ω y : _) : 0 ≤ finiteWalkConvolution d S (U₁ ω) y := by
-    unfold finiteWalkConvolution
-    apply Finset.sum_nonneg
-    intro w hw
-    exact mul_nonneg (hU₁nonneg ω w) (Polymer.kernel_nonneg d (y - w))
+  have hμ₀nonneg (ω : Disorder) (y : Site) : 0 ≤ finiteWalkConvolution d S (U₀ ω) y :=
+    finiteWalkConvolution_nonneg d S (hU₀nonneg ω) y
+  have hμ₁nonneg (ω : Disorder) (y : Site) : 0 ≤ finiteWalkConvolution d S (U₁ ω) y :=
+    finiteWalkConvolution_nonneg d S (hU₁nonneg ω) y
   have hμdiff (ω y : _) :
       finiteWalkConvolution d S (U₀ ω) y - finiteWalkConvolution d S (U₁ ω) y = q ω y := by
     change (∑ w ∈ S, U₀ ω w * srwKernel d (y - w)) -
@@ -311,13 +331,6 @@ theorem weighted_origin_drift_le (β : ℝ) (m n N : ℕ) (S : Finset Site)
       hCardBall hN hcE hCball hR hηmeas hRootInt hRootBound hEnergy
   change ∀ ω, localTerm ω = ∑' y, B.indicator (fun y => |q ω y|) y at hlocalRep
   let tailTerm : Disorder → ℝ := weightedTailConvolution d S U₁ B
-  have hμ₁tsum (ω : Disorder) (y : Site) :
-      finiteWalkConvolution d S (U₁ ω) y =
-        ∑' w, U₁ ω w * srwKernel d (y - w) := by
-    symm
-    apply tsum_eq_sum
-    intro w hw
-    rw [hU₁support ω w hw, zero_mul]
   have htailEq (ω : Disorder) :
       tailTerm ω = smoothedEndpointTailMass β m n N R ω := by
     unfold tailTerm weightedTailConvolution smoothedEndpointTailMass
@@ -385,28 +398,8 @@ theorem weighted_origin_drift_le (β : ℝ) (m n N : ℕ) (S : Finset Site)
       M * (2 * localTerm ω + 2 * tailTerm ω) := by
     have hprob := smoothed_l1_le_ball_add_tail (μ₀ ω) (μ₁ ω)
       (hμ₀nonneg ω) (hμ₁nonneg ω) (hqHasSum₀ ω) (hqHasSum₁ ω) B
-    have hqNorm : Summable (fun y => |q ω y|) := (summable_walk_convolution d S (η ω)).abs
-    have hqf : Summable (fun y => q ω y * f y) := by
-      apply (hqNorm.mul_left M).of_norm_bounded
-      intro y
-      rw [Real.norm_eq_abs, abs_mul]
-      calc
-        |q ω y| * |f y| ≤ |q ω y| * M :=
-          mul_le_mul_of_nonneg_left (hf y) (abs_nonneg _)
-        _ = M * |q ω y| := by ring
-    have htsumBound : |∑' y, q ω y * f y| ≤ M * ∑' y, |q ω y| := by
-      calc
-        _ = ‖∑' y, q ω y * f y‖ := by rw [Real.norm_eq_abs]
-        _ ≤ ∑' y, ‖q ω y * f y‖ := norm_tsum_le_tsum_norm hqf.norm
-        _ = ∑' y, |q ω y * f y| := by simp only [Real.norm_eq_abs]
-        _ ≤ ∑' y, M * |q ω y| := hqf.norm.tsum_le_tsum (fun y => by
-          rw [abs_mul]
-          calc
-            |q ω y| * |f y| ≤ |q ω y| * M :=
-              mul_le_mul_of_nonneg_left (hf y) (abs_nonneg _)
-            _ = M * |q ω y| := by ring)
-            (hqNorm.mul_left M)
-        _ = M * ∑' y, |q ω y| := by rw [tsum_mul_left]
+    have htsumBound : |∑' y, q ω y * f y| ≤ M * ∑' y, |q ω y| :=
+      abs_tsum_mul_le (summable_walk_convolution d S (η ω)).abs hf
     have hlocal :
         (∑' y, B.indicator (fun y => |μ₀ ω y - μ₁ ω y|) y) = localTerm ω := by
       rw [show (fun y => B.indicator (fun y => |μ₀ ω y - μ₁ ω y|) y) =

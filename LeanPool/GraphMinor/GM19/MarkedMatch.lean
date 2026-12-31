@@ -45,11 +45,11 @@ def IsBdParam (D : Set T) (p : Circle → T) : Prop :=
   Continuous p ∧ Function.Injective p ∧ range p = discBd D
 
 theorem IsBdParam.exists_homeo {D : Set T} {p : Circle → T} (h : IsBdParam D p) : ∃ ψ : Circle ≃ₜ
-  discBd D, ∀ w, (ψ w).1 = p w := by
+  discBd D, ∀ w, (ψ w).val = p w := by
   obtain ⟨hc, hi, hr⟩ := h
   let f : Circle → discBd D := fun w => ⟨p w, by rw [← hr]; exact mem_range_self w⟩
   have hfb : Function.Bijective f := ⟨fun a b h => hi (congrArg Subtype.val h), fun x => by
-    obtain ⟨w, hw⟩ : x.1 ∈ range p := by rw [hr]; exact x.2
+    obtain ⟨w, hw⟩ : x.val ∈ range p := by rw [hr]; exact x.property
     exact ⟨w, Subtype.ext hw⟩⟩
   have hfc : Continuous f := hc.subtype_mk _
   exact ⟨hfc.homeoOfEquivCompactToT2 (f := Equiv.ofBijective f hfb), fun w => rfl⟩
@@ -113,10 +113,10 @@ theorem preserved_of_fix (hT : IsClosedSurface T) [ConnectedSpace T] (ω : Surfa
   obtain ⟨a, ha, b, hb, c, hc, hab, hbc, hac⟩ : ∃ a ∈ discBd Q, ∃ b ∈ discBd Q, ∃ c ∈ discBd Q, a ≠
     b ∧ b ≠ c ∧ a ≠ c := by
     obtain ⟨ψ⟩ := hQ.isOArc_discBd
-    exact exists_three_bd (p := fun w => (ψ w).1) ⟨continuous_subtype_val.comp ψ.continuous,
+    exact exists_three_bd (p := fun w => (ψ w).val) ⟨continuous_subtypeVal.comp ψ.continuous,
       fun a b h => ψ.injective (Subtype.ext h), by
       ext y
-      exact ⟨fun ⟨w, hw⟩ => hw ▸ (ψ w).2, fun hy => ⟨ψ.symm ⟨y, hy⟩, by simp⟩⟩⟩
+      exact ⟨fun ⟨w, hw⟩ => hw ▸ (ψ w).property, fun hy => ⟨ψ.symm ⟨y, hy⟩, by simp⟩⟩⟩
   have himg : e '' Q = Q := by
     ext x
     constructor
@@ -254,10 +254,10 @@ theorem exists_family_param_match [ConnectedSpace T] (hT : IsClosedSurface T) {�
     ∃ e : T ≃ₜ T, (∀ k, ∀ z ∈ Q k, e z = z) ∧ (∀ i, e '' A i = A' i) ∧ ∀ i w, e (p i w) = p' i w
       := by
   classical
-  suffices S : ∀ m ≤ n, ∃ e : T ≃ₜ T, (∀ k, ∀ z ∈ Q k, e z = z) ∧ ∀ i : Fin n, i.1 < m → e '' A i
+  suffices S : ∀ m ≤ n, ∃ e : T ≃ₜ T, (∀ k, ∀ z ∈ Q k, e z = z) ∧ ∀ i : Fin n, i.val < m → e '' A i
     = A' i ∧ ∀ w, e (p i w) = p' i w by
     obtain ⟨e, h1, h2⟩ := S n le_rfl
-    exact ⟨e, h1, fun i => (h2 i i.2).1, fun i => (h2 i i.2).2⟩
+    exact ⟨e, h1, fun i => (h2 i i.isLt).1, fun i => (h2 i i.isLt).2⟩
   intro m
   induction m with
   | zero => exact fun _ => ⟨Homeomorph.refl T, fun _ _ _ => rfl, fun i h => absurd h
@@ -266,22 +266,22 @@ theorem exists_family_param_match [ConnectedSpace T] (hT : IsClosedSurface T) {�
     intro hm
     obtain ⟨e, h1, h2⟩ := ih (by omega)
     let c : Fin n := ⟨m, by omega⟩
-    let P : κ ⊕ {i : Fin n // i.1 < m} → Set T := fun x => match x with
+    let P : κ ⊕ {i : Fin n // i.val < m} → Set T := fun x => match x with
       | .inl k => Q k
-      | .inr i => A' i.1
+      | .inr i => A' i.val
     have hP : ∀ i, IsClosedDisc (P i) := by
       rintro (k | i)
       · exact hQ k
-      · exact hA' i.1
+      · exact hA' i.val
     have hPP : Pairwise fun i j => Disjoint (P i) (P j) := by
       rintro (k | i) (l | j) hne
       · exact hQQ fun h => hne (by rw [h])
-      · exact (hAQ' j.1 k).symm
-      · exact hAQ' i.1 l
+      · exact (hAQ' j.val k).symm
+      · exact hAQ' i.val l
       · exact hAA' fun h => hne (by rw [Subtype.ext h])
-    have hne : ∀ i : {i : Fin n // i.1 < m}, c ≠ i.1 := fun i h => by
+    have hne : ∀ i : {i : Fin n // i.val < m}, c ≠ i.val := fun i h => by
       have := congrArg Fin.val h
-      have hi := i.2
+      have hi := i.property
       simp only [c] at this
       omega
     have hmA : Disjoint (e '' A c) (⋃ i, P i) := by
@@ -293,15 +293,15 @@ theorem exists_family_param_match [ConnectedSpace T] (hT : IsClosedSurface T) {�
           have : x = e x := (e.injective (h1 k (e x) hy)).symm
           exact this ▸ hy
         exact Set.disjoint_left.mp (hAQ c k) hx hx'
-      · change Disjoint (e '' A c) (A' i.1)
-        rw [← (h2 i.1 i.2).1]
+      · change Disjoint (e '' A c) (A' i.val)
+        rw [← (h2 i.val i.property).1]
         exact (Set.disjoint_image_iff e.injective).mpr (hAA (hne i))
     have hmA' : Disjoint (A' c) (⋃ i, P i) := by
       refine Set.disjoint_iUnion_right.mpr ?_
       rintro (k | i)
       · exact hAQ' c k
       · exact hAA' (hne i)
-    have hH : ¬ IsOrientableSurface T ∨ ∃ (_ : κ ⊕ {i : Fin n // i.1 < m})
+    have hH : ¬ IsOrientableSurface T ∨ ∃ (_ : κ ⊕ {i : Fin n // i.val < m})
       (ω : SurfaceOrientation T), ∀ a b c', a ≠ b → b ≠ c' → a ≠ c' →
         (ω.pos (e '' A c) (e (p c a)) (e (p c b)) (e (p c c')) ↔ ω.pos (A' c) (p' c a) (p' c b)
           (p' c c')) := by
@@ -320,11 +320,11 @@ theorem exists_family_param_match [ConnectedSpace T] (hT : IsClosedSurface T) {�
     obtain ⟨f, hf, hfix, hfw⟩ := exists_param_match hT hP hPP (image_disc e (hA c)).1
       (hA' c) hmA hmA' ((hp c).image e (hA c)) (hp' c) hH
     have hQf : ∀ k, ∀ z ∈ Q k, f z = z := fun k => hfix (.inl k)
-    have hAf : ∀ i : {i : Fin n // i.1 < m}, ∀ z ∈ A' i.1, f z = z := fun i => hfix (.inr i)
+    have hAf : ∀ i : {i : Fin n // i.val < m}, ∀ z ∈ A' i.val, f z = z := fun i => hfix (.inr i)
     refine ⟨e.trans f, fun k z hz => ?_, fun i hi => ?_⟩
     · change f (e z) = z
       rw [h1 k z hz, hQf k z hz]
-    by_cases him : i.1 < m
+    by_cases him : i.val < m
     · obtain ⟨h3, h4⟩ := h2 i him
       constructor
       · change (fun x => f (e x)) '' A i = _
@@ -356,19 +356,19 @@ theorem nonempty_compl_iUnion [ConnectedSpace T] (hT : IsClosedSurface T) {ι : 
   obtain ⟨x⟩ : Nonempty T := inferInstance
   obtain ⟨i, hi⟩ := mem_iUnion.mp (hn ▸ mem_univ x)
   have hop : IsOpen (D i) := by
-    have : D i = (⋃ j : {j // j ≠ i}, D j.1)ᶜ := by
+    have : D i = (⋃ j : {j // j ≠ i}, D j.val)ᶜ := by
       ext y
       constructor
       · intro hy hu
         obtain ⟨j, hj⟩ := mem_iUnion.mp hu
-        exact Set.disjoint_left.mp (hdd j.2.symm) hy hj
+        exact Set.disjoint_left.mp (hdd j.property.symm) hy hj
       · intro hy
         obtain ⟨j, hj⟩ := mem_iUnion.mp (hn ▸ mem_univ y)
         by_cases hji : j = i
         · exact hji ▸ hj
         · exact absurd (mem_iUnion.mpr ⟨⟨j, hji⟩, hj⟩) hy
     rw [this]
-    exact (isClosed_iUnion_of_finite fun j : {j // j ≠ i} => (hD j.1).isClosed).isOpen_compl
+    exact (isClosed_iUnion_of_finite fun j : {j // j ≠ i} => (hD j.val).isClosed).isOpen_compl
   have := IsClopen.eq_univ ⟨(hD i).isClosed, hop⟩ ⟨x, hi⟩
   obtain ⟨y, hy⟩ := nonempty_compl_disc hT (hD i)
   exact hy (this ▸ mem_univ y)

@@ -43,8 +43,8 @@ theorem existsUnique_factor_of_denseRange_bound (A : E →L[ℂ] E)
   let L : E →L[ℂ] F := lc.extend A.range.subtypeL
   have hdom : Dense (A.range : Set E) := hd
   have hext (z : E) : L (A z) = T z := by
-    have hh := lc.extend_eq (e := A.range.subtypeL) hdom.denseRange_val
-      isUniformEmbedding_subtype_val.isUniformInducing (e z)
+    have hh := lc.extend_eq (e := A.range.subtypeL) hdom.denseRange_subtypeVal
+      isUniformEmbedding_subtypeVal.isUniformInducing (e z)
     exact hh.trans (hl z)
   have hbound (x : E) : ‖L x‖ ≤ C * ‖x‖ := by
     refine hd.induction_on (p := fun y => ‖L y‖ ≤ C * ‖y‖) x

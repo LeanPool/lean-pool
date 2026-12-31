@@ -45,11 +45,11 @@ theorem GAt.finite_clocks {rl : PathRule I d} (h : GAt P rl k r ρ) :
   refine finite_clock_ringSet _ (fun i => ?_)
   refine Fin.lastCases ?_ (fun j => ?_) i
   · simp only [CycRec.snoc, Fin.snoc_last]
-    change ((gpth P rl k).1.cut (r : ℝ≥0∞)).len ≠ ⊤
+    change ((gpth P rl k).val.cut (r : ℝ≥0∞)).len ≠ ⊤
     rw [CPath.cut_len]; exact ENNReal.coe_ne_top
   · simp only [CycRec.snoc, Fin.snoc_castSucc]
     rw [P.ideal_apply]
-    have := h.allFin j j.2
+    have := h.allFin j j.isLt
     exact this.ne
 
 omit [Countable I] [MeasurableSingletonClass I] in
@@ -108,8 +108,8 @@ theorem leastEdge_min {Q : Edge d → Prop} {e : Edge d} (h : leastEdge Q = some
     exact absurd h (by simp)
 
 theorem edgeOther_spec {w : Fin d → ℤ} {e : Edge d} (h : Edge.Mem w e) :
-    e.1 = s(w, edgeOther w e) := by
-  have hw : w ∈ e.1 := h
+    e.val = s(w, edgeOther w e) := by
+  have hw : w ∈ e.val := h
   unfold edgeOther
   rw [dite_eq_left hw]
   exact (Sym2.other_spec hw).symm
@@ -120,10 +120,10 @@ omit [Countable I] [MeasurableSingletonClass I] in
 theorem dirac_data (hj : ∀ k, Measurable (jx k)) (h : GAt P (drl P jx Ñ) k r ρ)
     (hg : DrvGood jx j0 P sc Ñ (ρ, false) o') (hz : o'.2 Set.univ ≠ 0) :
     ∃ (v : Dir d) (t : ℝ≥0), 0 < t ∧ t ≤ CycScheme.hOf P sc (ρ, false) ∧
-      CycSchemeEnv.fp P ρ (stepEdge ((gpth P (drl P jx Ñ) k).1.fn r) v) t ∉ ρ.region β ∧
+      CycSchemeEnv.fp P ρ (stepEdge ((gpth P (drl P jx Ñ) k).val.fn r) v) t ∉ ρ.region β ∧
       o'.1 = t ∧ AtomAt P jx Ñ k r v t ∧
       (drvPsiOut (jx := jx) (β := β) j0 P sc (ρ, false) o').2 =
-        Measure.dirac (CycSchemeEnv.fp P ρ (stepEdge ((gpth P (drl P jx Ñ) k).1.fn r) v) t) := by
+        Measure.dirac (CycSchemeEnv.fp P ρ (stepEdge ((gpth P (drl P jx Ñ) k).val.fn r) v) t) := by
   obtain ⟨q, hq, hRq⟩ := hg.dirac hz
   have hne : drvProbeR (β := β) jx j0 P sc (ρ, false) q ≠ ⊤ := by
     rw [hRq]; exact ne_top_of_le_ne_top ENNReal.coe_ne_top hg.le_h

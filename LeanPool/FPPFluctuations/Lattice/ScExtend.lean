@@ -183,11 +183,11 @@ private theorem chord_residual {s S k t τ : ℝ} (hS : |s - S| ≤ 1) (ht : |t|
 
 private theorem shape_rounding (μ : PtNorm 1) {s S k t τ b : ℝ}
     (hs : 0 < s) (hS : |s - S| ≤ 1) (ht : |t| ≤ 2) (hτ : |τ| ≤ 5 / 2)
-    (he : |k - t * s - (τ - t) * S| ≤ 3) (hb : |b| ≤ μ.1 (pt2 0 1)) :
+    (he : |k - t * s - (τ - t) * S| ≤ 3) (hb : |b| ≤ μ.val (pt2 0 1)) :
     S * (slopeCost μ τ - slopeCost μ t - b * (τ - t)) -
-      15 * μ.1 (pt2 0 1) ≤ s * slopeCost μ (k / s) -
+      15 * μ.val (pt2 0 1) ≤ s * slopeCost μ (k / s) -
         (s * slopeCost μ t + b * (k - t * s)) := by
-  let L := μ.1 (pt2 0 1)
+  let L := μ.val (pt2 0 1)
   have hL : 0 ≤ L := apply_nonneg _ _
   have hdist : |τ - t| ≤ 9 / 2 := (abs_sub _ _).trans (by linarith only [ht, hτ])
   have he' := chord_residual hS ht hτ he
@@ -290,11 +290,9 @@ private theorem extension_pair_error {ρ r n s y z c Q D B : ℝ}
       _ = _ := by dsimp [M]; ring
   exact hpairError
 
-private theorem extend_core (F : Measure ℝ≥0) [IsProbabilityMeasure F]
-    (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
-    (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (ρ : ℝ) (hρ : 0 < ρ)
-    (hρ' : ρ < 1 / 2) (c₁ : ℝ) (hc₁ : 0 < c₁) :
+/-- The conclusion of `extend_core`. -/
+private abbrev ExtendCoreConclusion (P : Measure (Config 1)) (μ : PtNorm 1) (ρ : ℝ)
+    (c₁ : ℝ) : Prop :=
     ∃ C θ₀ : ℝ, 0 < C ∧ 0 < θ₀ ∧ ∀ θ a₀ : ℝ, 0 < θ → θ ≤ θ₀ → 0 < a₀ → a₀ ≤ 1 →
       ∃ (n₁ : ℕ) (ε₁ : ℝ), 2 ≤ n₁ ∧ 0 < ε₁ ∧
         ∀ (n : ℕ) (A x t a : ℝ), n₁ ≤ n → a₀ ≤ a → a ≤ 1 → 1 ≤ A → 1 ≤ x → |t| ≤ 2 →
@@ -316,81 +314,82 @@ private theorem extend_core (F : Measure ℝ≥0) [IsProbabilityMeasure F]
             ((passageTime ω q₁ q₂ : ℝ) - scLinear μ t b (q₂ - q₁)) / Q <
               r * ((slopeCost μ τ - slopeCost μ t - b * (τ - t)) / secondDiff μ t (w / n)) -
               C * θ * a - C * max (v / x) ((v / x) ^ 2) * (a ^ ρ + scPairWeight ρ r y) - C / Q} ≤
-            ENNReal.ofReal (C * Real.exp (-v)) := by
-  obtain ⟨K, θK, hK, hθK, hconnect⟩ := sc_connect_of_atom_lt_half F hexp hatom P hP μ hμ ρ hρ hρ'
-  obtain ⟨D, hD, hpair⟩ := sc_rounded_pair_of_atom_lt_half F hexp hatom P hP μ hμ ρ hρ hρ'
-  obtain ⟨c, hc, hwidth⟩ := scWidth_bounds μ hρ hρ'.le
-  let L := μ.1 (pt2 0 1)
-  have hL : 0 ≤ L := apply_nonneg _ _
-  let M := 2 * D * (1 + c⁻¹)
-  have hM : 0 < M := by positivity
-  let C := 4 * K + M + 15 * L + 1
-  have hC : 0 < C := by dsimp [C]; positivity
-  have hCK : 4 * K ≤ C := by dsimp [C]; linarith only [hM, hL]
-  have hCM : M ≤ C := by dsimp [C]; linarith only [hK, hL]
-  have hCL : 15 * L ≤ C := by dsimp [C]; linarith only [hK, hM]
-  refine ⟨C, θK / 2, hC, by positivity, ?_⟩
-  intro θ a₀ hθ hθ' ha₀ ha₀'
-  obtain ⟨N₀, ε, hN₀, hε, hconn⟩ :=
-    hconnect (2 * θ) a₀ (by positivity) (by linarith only [hθ']) ha₀ ha₀'
-  let T := max (20 / (c₁ * a₀)) (2 / (θ * a₀))
-  obtain ⟨N, hN⟩ := thresholds (T := T) hρ hc
-  refine ⟨max N₀ N, ε, hN₀.trans (le_max_left _ _), hε, ?_⟩
-  intro n A x t a hn ha₀a ha₁ hA hx ht hreg Q w hwε b hb o r₁ y₁ r₂ y₂ r y τ hr hτ v hv
-  have hn₀ := (le_max_left N₀ N).trans hn
-  have hn₁ : 1 ≤ n := by omega
-  have hnR : 0 < (n : ℝ) := by exact_mod_cast (show 0 < n by omega)
-  have ha := ha₀.trans_le ha₀a
-  have hr₀ := (mul_pos hc₁ ha).trans_le hr
-  let z := A * x
-  have hz : 1 ≤ z := one_le_mul_of_one_le_of_one_le hA hx
-  obtain ⟨hQlow, hwlow, _, hp⟩ := hwidth n z t hn₁ hz (ht.trans (by norm_num))
-  have hz₀ := zero_lt_one.trans_le hz
-  have hQ : 0 < Q := (by positivity : 0 < c * z ^ 2 * (n : ℝ) ^ ρ).trans_le hQlow
-  obtain ⟨hw, heq⟩ := scWidth_spec μ hnR hQ t
-  have hboundB : |b| ≤ L := by
-    rcases hb with rfl | hsupp
-    · linarith only [hp, div_pos hQ hw]
-    · have hgap := abs_symmSecant_sub_le μ (div_pos hw hnR) hsupp
-      rw [div_div_eq_mul_div, mul_comm _ (n : ℝ), heq] at hgap
-      have htri := abs_sub (symmSecant μ t (w / n)) (symmSecant μ t (w / n) - b)
-      rw [sub_sub_cancel] at htri
-      linarith only [htri, hgap, hp]
-  obtain ⟨hnT, hwT'⟩ := hN n ((le_max_right N₀ N).trans hn)
-  have hwT : T ≤ w := calc
-    T ≤ _ := hwT'
-    _ ≤ c * Q := by
-      apply mul_le_mul_of_nonneg_left _ hc.le
-      refine le_trans ?_ hQlow
-      have hz₂ : 1 ≤ z ^ 2 := one_le_pow₀ hz
-      nlinarith only [mul_le_mul_of_nonneg_right hz₂
-        (mul_nonneg hc.le (Real.rpow_nonneg hnR.le ρ))]
-    _ ≤ w := hwlow
-  let S : ℝ := n * r
-  obtain ⟨hroundR, hroundY, hS⟩ := extension_rounding hnR hw hθ ha₀ ha₀a hc₁ hr hnT hwT
-  let p₁ := scCellRound n t w (r₁ - a, y₁)
-  let p₂ := scCellRound n t w (r₂ + a, y₂)
-  let d := p₂ - p₁
-  let k := d.2 0
-  let s := d.1.toNat
-  have hΔ : (r₂ + a) - (r₁ - a) = r := by dsimp [r]; ring
-  obtain ⟨hR, hY⟩ := rounded_chord (n := n) (w := w) (r₁ := r₁ - a) (y₁ := y₁)
-    (r₂ := r₂ + a) (y₂ := y₂) ht
-  change |(d.1 : ℝ) - n * ((r₂ + a) - (r₁ - a))| ≤ 1 at hR
-  change |(k : ℝ) - t * d.1 - w * y| ≤ 3 at hY
-  rw [hΔ] at hR
-  have hdR : 19 ≤ (d.1 : ℝ) := by linarith only [(abs_le.mp hR).1, hS]
-  have hdZ : 1 ≤ d.1 := by exact_mod_cast (show 1 ≤ (d.1 : ℝ) by linarith only [hdR])
-  have hsZ : (s : ℤ) = d.1 := Int.toNat_of_nonneg (by omega)
-  have hsR : (s : ℝ) = d.1 := by exact_mod_cast hsZ
-  have hs₁ : 1 ≤ s := by omega
-  have hsR₁ : 1 ≤ (s : ℝ) := by exact_mod_cast hs₁
-  have hspos := zero_lt_one.trans_le hsR₁
-  have hp₂ : (o + p₁) + vtx s k = o + p₂ := by
-    rw [hsZ, show vtx d.1 k = d from scCell_vtx_self d]
-    dsimp only [d]
-    abel
-  rw [← hsR] at hR hY hdR
+            ENNReal.ofReal (C * Real.exp (-v))
+
+private theorem extend_core_core_part1 (P : Measure (Config (1 : ℕ))) (μ : PtNorm (1 : ℕ)) (ρ : ℝ)
+    (hρ : (0 : ℝ) < ρ) (hρ' : ρ < (1 / 2 : ℝ)) (c₁ : ℝ) (_hc₁ : (0 : ℝ) < c₁) (K : ℝ)
+    (hK : (0 : ℝ) < K) (D : ℝ) (hD : (0 : ℝ) < D)
+    (hpair : ∀ (n : ℕ) (A x t : ℝ), (1 : ℕ) ≤ n → (1 : ℝ) ≤ A → (1 : ℝ) ≤ x → |t| ≤ (2 : ℝ) →
+        ScRecordTail P μ ρ n A →
+        have Q := envelopeB μ ρ (A * x) (↑n : ℝ) t;
+        have w := scWidth μ (↑n : ℝ) t Q;
+        ∀ (o : Vertex (1 : ℕ)) (s : ℕ) (k : ℤ) (y : ℝ), (1 : ℕ) ≤ s → |(↑k : ℝ)| ≤ (3 : ℝ) * (↑s :
+        ℝ) → |(↑k : ℝ) - t * (↑s : ℝ) - w * y| ≤ (10 : ℝ) → ∀ (v : ℝ), (1 : ℝ) ≤ v → (P : Set
+        (Config (1 : ℕ)) → ℝ≥0∞) {ω : Config (1 : ℕ) | D * max (v / x) ((v / x) ^ (2 : ℕ)) *
+        (scPairWeight ρ ((↑s : ℝ) / (↑n : ℝ)) y * Q + A * x * max (1 : ℝ) (((↑s : ℝ) / (↑n : ℝ)) ^
+        (((1 : ℝ) - ρ) / (4 : ℝ)))) < |(↑(passageTime ω o (o + vtx (↑s : ℤ) k)) : ℝ) - (↑s : ℝ) *
+        slopeCost μ ((↑k : ℝ) / (↑s : ℝ))|} ≤ ENNReal.ofReal (Real.exp (-v))) (c : ℝ)
+    (hc : (0 : ℝ) < c) :
+    let L : ℝ := ((↑μ : Seminorm ℝ (Pt (1 : ℕ))) : Pt (1 : ℕ) → ℝ) (pt2 (0 : ℝ) (1 : ℝ))
+    ∀ (_hL : (0 : ℝ) ≤ L),
+    let M : ℝ := (2 : ℝ) * D * ((1 : ℝ) + c⁻¹)
+    ∀ (_hM : (0 : ℝ) < M),
+    let C : ℝ := (4 : ℝ) * K + M + (15 : ℝ) * L + (1 : ℝ)
+    ∀ (_hCK : (4 : ℝ) * K ≤ C) (_hCM : M ≤ C) (_hCL : (15 : ℝ) * L ≤ C) (θ : ℝ) (a₀ : ℝ)
+      (_hθ : (0 : ℝ) < θ) (_ha₀ : (0 : ℝ) < a₀) (N₀ : ℕ) (ε : ℝ) (_hN₀ : (2 : ℕ) ≤ N₀)
+      (_hconn : ∀ (n : ℕ) (A x t a : ℝ), N₀ ≤ n → a₀ ≤ a → a ≤ (1 : ℝ) → (1 : ℝ) ≤ A → (1 : ℝ) ≤ x
+          → |t| ≤ (2 : ℝ) → ScRecordTail P μ ρ n A → scWidth μ (↑n : ℝ) t (envelopeB μ ρ (A * x)
+          (↑n : ℝ) t) ≤ ε * (↑n : ℝ) → ∀ (b : ℝ), (b = symmSecant μ t (scWidth μ (↑n : ℝ) t
+          (envelopeB μ ρ (A * x) (↑n : ℝ) t) / (↑n : ℝ)) ∨ ∀ (s : ℝ), slopeCost μ t + b * (s - t)
+          ≤ slopeCost μ s) → ∀ (o : Vertex (1 : ℕ)) (σ : ℝ), σ = (1 : ℝ) ∨ σ = (-1 : ℝ) → ∀ (v :
+          ℝ), (1 : ℝ) ≤ v → (P : Set (Config (1 : ℕ)) → ℝ≥0∞) {ω : Config (1 : ℕ) | ∃ (q : Vertex
+          (1 : ℕ)), |σ * scCoordR (↑n : ℝ) (q - o) - a| ≤ (2 : ℝ) * θ * a ∧ |σ * scCoordY t
+          (scWidth μ (↑n : ℝ) t (envelopeB μ ρ (A * x) (↑n : ℝ) t)) (q - o)| ≤ (2 : ℝ) * θ * a ∧
+          (K * ((2 : ℝ) * θ) * a + K * a ^ ρ * max (v / x) ((v / x) ^ (2 : ℕ))) * envelopeB μ ρ (A
+          * x) (↑n : ℝ) t < (↑(passageTime ω o q) : ℝ) - σ * scLinear μ t b (q - o)} ≤
+          ENNReal.ofReal (K * Real.exp (-v))) (N : ℕ) (n : ℕ) (A : ℝ) (x : ℝ) (t : ℝ) (a : ℝ)
+      (_hn : max N₀ N ≤ n) (_ha₀a : a₀ ≤ a) (_ha₁ : a ≤ (1 : ℝ)) (_hA : (1 : ℝ) ≤ A)
+      (_hx : (1 : ℝ) ≤ x) (_ht : |t| ≤ (2 : ℝ)) (_hreg : ScRecordTail P μ ρ n A),
+    let Q : ℝ := envelopeB μ ρ (A * x) (↑n : ℝ) t
+    let w : ℝ := scWidth μ (↑n : ℝ) t Q
+    ∀ (_hwε : w ≤ ε * (↑n : ℝ)) (b : ℝ)
+      (_hb : b = symmSecant μ t (w / (↑n : ℝ)) ∨ ∀ (j : ℝ), slopeCost μ t + b * (j - t) ≤ slopeCost
+          μ j) (o : Vertex (1 : ℕ)) (r₁ : ℝ) (y₁ : ℝ) (r₂ : ℝ) (y₂ : ℝ),
+    let r : ℝ := r₂ - r₁ + (2 : ℝ) * a
+    let y : ℝ := y₂ - y₁
+    let τ : ℝ := t + w / (↑n : ℝ) * (y / r)
+    ∀ (_hr : c₁ * a ≤ r) (_hτ : |τ| ≤ (5 / 2 : ℝ)) (v : ℝ) (_hv : (1 : ℝ) ≤ v) (_hn₀ : N₀ ≤ n)
+      (_hn₁ : (1 : ℕ) ≤ n) (_hnR : (0 : ℝ) < (↑n : ℝ)) (_ha : (0 : ℝ) < a) (_hr₀ : (0 : ℝ) < r),
+    let z : ℝ := A * x
+    ∀ (_hz : (1 : ℝ) ≤ z) (_hQlow : c * z ^ (2 : ℕ) * (↑n : ℝ) ^ ρ ≤ envelopeB μ ρ z (↑n : ℝ) t)
+      (_hp : |symmSecant μ t (scWidth μ (↑n : ℝ) t (envelopeB μ ρ z (↑n : ℝ) t) / (↑n : ℝ))| +
+          envelopeB μ ρ z (↑n : ℝ) t / scWidth μ (↑n : ℝ) t (envelopeB μ ρ z (↑n : ℝ) t) ≤ ((↑μ :
+          Seminorm ℝ (Pt (1 : ℕ))) : Pt (1 : ℕ) → ℝ) (pt2 (0 : ℝ) (1 : ℝ))) (_hQ : (0 : ℝ) < Q)
+      (_hw : (0 : ℝ) < scWidth μ (↑n : ℝ) t Q)
+      (_heq : (↑n : ℝ) * secondDiff μ t (scWidth μ (↑n : ℝ) t Q / (↑n : ℝ)) = Q)
+      (_hboundB : |b| ≤ L),
+    let _S : ℝ := (↑n : ℝ) * r
+    ∀ (_hroundR : (1 / 2 : ℝ) / (↑n : ℝ) ≤ θ * a)
+      (_hroundY : (3 / 2 : ℝ) / scWidth μ (↑n : ℝ) t Q ≤ θ * a) (_hS : (20 : ℝ) ≤ (↑n : ℝ) * r),
+    let p₁ : Vertex (1 : ℕ) := scCellRound (↑n : ℝ) t w (r₁ - a, y₁)
+    let p₂ : Vertex (1 : ℕ) := scCellRound (↑n : ℝ) t w (r₂ + a, y₂)
+    let d : Vertex (1 : ℕ) := p₂ - p₁
+    let k : ℤ := d.2 (0 : Fin (1 : ℕ))
+    let s : ℕ := d.1.toNat
+    ∀ (_hR : |(↑s : ℝ) - (↑n : ℝ) * r| ≤ (1 : ℝ))
+      (_hY : |(↑k : ℝ) - t * (↑s : ℝ) - w * y| ≤ (3 : ℝ)) (_hdR : (19 : ℝ) ≤ (↑s : ℝ))
+      (_hsR : (↑s : ℝ) = (↑d.1 : ℝ)) (_hs₁ : (1 : ℕ) ≤ s) (_hsR₁ : (1 : ℝ) ≤ (↑s : ℝ))
+      (_hspos : (0 : ℝ) < (↑s : ℝ)) (_hp₂ : o + p₁ + vtx (↑s : ℤ) k = o + p₂),
+    (P : Set (Config (1 : ℕ)) → ℝ≥0∞) {ω : Config (1 : ℕ) | ∃ (q₁ : Vertex (1 : ℕ)) (q₂ : Vertex
+        (1 : ℕ)), |scCoordR (↑n : ℝ) (q₁ - o) - r₁| ≤ θ * a ∧ |scCoordY t w (q₁ - o) - y₁| ≤ θ * a
+        ∧ |scCoordR (↑n : ℝ) (q₂ - o) - r₂| ≤ θ * a ∧ |scCoordY t w (q₂ - o) - y₂| ≤ θ * a ∧
+        ((↑(passageTime ω q₁ q₂) : ℝ) - scLinear μ t b (q₂ - q₁)) / Q < r * ((slopeCost μ τ -
+        slopeCost μ t - b * (τ - t)) / secondDiff μ t (w / (↑n : ℝ))) - C * θ * a - C * max (v /
+        x) ((v / x) ^ (2 : ℕ)) * (a ^ ρ + scPairWeight ρ r y) - C / Q} ≤ ENNReal.ofReal (C *
+        Real.exp (-v)) := by
+  intro L hL M hM C hCK hCM hCL θ a₀ hθ ha₀ N₀ ε hN₀ hconn N n A x t a hn ha₀a ha₁ hA hx ht hreg Q
+    w hwε b hb o r₁ y₁ r₂ y₂ r y τ hr hτ v hv hn₀ hn₁ hnR ha hr₀ z hz hQlow hp hQ hw heq hboundB S
+      hroundR hroundY hS p₁ p₂ d k s hR hY hdR hsR hs₁ hsR₁ hspos hp₂
   have hτS : (τ - t) * S = w * y := by dsimp [τ, S]; field_simp; ring
   have hsteep : |(k : ℝ)| ≤ 3 * s := calc
     _ ≤ |(k : ℝ) - (s : ℝ) * τ| + |(s : ℝ) * τ| := by
@@ -511,6 +510,122 @@ private theorem extend_core (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     linarith only [h₁, h₂, h₃, hCL]
   change S * E - 15 * L ≤ _ at hshape
   linarith only [hshape, htri, hcostPair, hcost₁, hcost₂, hbad', hsum]
+
+/-- The proof of `extend_core`, stated with names for its long hypotheses and its conclusion. -/
+private theorem extend_core_core (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (ρ : ℝ) (hρ : 0 < ρ)
+    (hρ' : ρ < 1 / 2) (c₁ : ℝ) (hc₁ : 0 < c₁) :
+    ExtendCoreConclusion P μ ρ c₁ := by
+  unfold ExtendCoreConclusion
+  obtain ⟨K, θK, hK, hθK, hconnect⟩ := sc_connect_of_atom_lt_half F hexp hatom P hP μ hμ ρ hρ hρ'
+  obtain ⟨D, hD, hpair⟩ := sc_rounded_pair_of_atom_lt_half F hexp hatom P hP μ hμ ρ hρ hρ'
+  obtain ⟨c, hc, hwidth⟩ := scWidth_bounds μ hρ hρ'.le
+  let L := μ.val (pt2 0 1)
+  have hL : 0 ≤ L := apply_nonneg _ _
+  let M := 2 * D * (1 + c⁻¹)
+  have hM : 0 < M := by positivity
+  let C := 4 * K + M + 15 * L + 1
+  have hC : 0 < C := by dsimp [C]; positivity
+  have hCK : 4 * K ≤ C := by dsimp [C]; linarith only [hM, hL]
+  have hCM : M ≤ C := by dsimp [C]; linarith only [hK, hL]
+  have hCL : 15 * L ≤ C := by dsimp [C]; linarith only [hK, hM]
+  refine ⟨C, θK / 2, hC, by positivity, ?_⟩
+  intro θ a₀ hθ hθ' ha₀ ha₀'
+  obtain ⟨N₀, ε, hN₀, hε, hconn⟩ :=
+    hconnect (2 * θ) a₀ (by positivity) (by linarith only [hθ']) ha₀ ha₀'
+  let T := max (20 / (c₁ * a₀)) (2 / (θ * a₀))
+  obtain ⟨N, hN⟩ := thresholds (T := T) hρ hc
+  refine ⟨max N₀ N, ε, hN₀.trans (le_max_left _ _), hε, ?_⟩
+  intro n A x t a hn ha₀a ha₁ hA hx ht hreg Q w hwε b hb o r₁ y₁ r₂ y₂ r y τ hr hτ v hv
+  have hn₀ := (le_max_left N₀ N).trans hn
+  have hn₁ : 1 ≤ n := by omega
+  have hnR : 0 < (n : ℝ) := by exact_mod_cast (show 0 < n by omega)
+  have ha := ha₀.trans_le ha₀a
+  have hr₀ := (mul_pos hc₁ ha).trans_le hr
+  let z := A * x
+  have hz : 1 ≤ z := one_le_mul_of_one_le_of_one_le hA hx
+  obtain ⟨hQlow, hwlow, _, hp⟩ := hwidth n z t hn₁ hz (ht.trans (by norm_num))
+  have hz₀ := zero_lt_one.trans_le hz
+  have hQ : 0 < Q := (by positivity : 0 < c * z ^ 2 * (n : ℝ) ^ ρ).trans_le hQlow
+  obtain ⟨hw, heq⟩ := scWidth_spec μ hnR hQ t
+  have hboundB : |b| ≤ L := by
+    rcases hb with rfl | hsupp
+    · linarith only [hp, div_pos hQ hw]
+    · have hgap := abs_symmSecant_sub_le μ (div_pos hw hnR) hsupp
+      rw [div_div_eq_mul_div, mul_comm _ (n : ℝ), heq] at hgap
+      have htri := abs_sub (symmSecant μ t (w / n)) (symmSecant μ t (w / n) - b)
+      rw [sub_sub_cancel] at htri
+      linarith only [htri, hgap, hp]
+  obtain ⟨hnT, hwT'⟩ := hN n ((le_max_right N₀ N).trans hn)
+  have hwT : T ≤ w := calc
+    T ≤ _ := hwT'
+    _ ≤ c * Q := by
+      apply mul_le_mul_of_nonneg_left _ hc.le
+      refine le_trans ?_ hQlow
+      have hz₂ : 1 ≤ z ^ 2 := one_le_pow₀ hz
+      nlinarith only [mul_le_mul_of_nonneg_right hz₂
+        (mul_nonneg hc.le (Real.rpow_nonneg hnR.le ρ))]
+    _ ≤ w := hwlow
+  let S : ℝ := n * r
+  obtain ⟨hroundR, hroundY, hS⟩ := extension_rounding hnR hw hθ ha₀ ha₀a hc₁ hr hnT hwT
+  let p₁ := scCellRound n t w (r₁ - a, y₁)
+  let p₂ := scCellRound n t w (r₂ + a, y₂)
+  let d := p₂ - p₁
+  let k := d.2 0
+  let s := d.1.toNat
+  have hΔ : (r₂ + a) - (r₁ - a) = r := by dsimp [r]; ring
+  obtain ⟨hR, hY⟩ := rounded_chord (n := n) (w := w) (r₁ := r₁ - a) (y₁ := y₁)
+    (r₂ := r₂ + a) (y₂ := y₂) ht
+  change |(d.1 : ℝ) - n * ((r₂ + a) - (r₁ - a))| ≤ 1 at hR
+  change |(k : ℝ) - t * d.1 - w * y| ≤ 3 at hY
+  rw [hΔ] at hR
+  have hdR : 19 ≤ (d.1 : ℝ) := by linarith only [(abs_le.mp hR).1, hS]
+  have hdZ : 1 ≤ d.1 := by exact_mod_cast (show 1 ≤ (d.1 : ℝ) by linarith only [hdR])
+  have hsZ : (s : ℤ) = d.1 := Int.toNat_of_nonneg (by omega)
+  have hsR : (s : ℝ) = d.1 := by exact_mod_cast hsZ
+  have hs₁ : 1 ≤ s := by omega
+  have hsR₁ : 1 ≤ (s : ℝ) := by exact_mod_cast hs₁
+  have hspos := zero_lt_one.trans_le hsR₁
+  have hp₂ : (o + p₁) + vtx s k = o + p₂ := by
+    rw [hsZ, show vtx d.1 k = d from scCell_vtx_self d]
+    dsimp only [d]
+    abel
+  rw [← hsR] at hR hY hdR
+  exact extend_core_core_part1 P μ ρ hρ hρ' c₁ hc₁ K hK D hD hpair c hc hL hM hCK hCM hCL θ a₀ hθ
+    ha₀ N₀ ε hN₀ hconn N n A x t a hn ha₀a ha₁ hA hx ht hreg hwε b hb o r₁ y₁ r₂ y₂ hr hτ v hv hn₀
+    hn₁ hnR ha hr₀ hz hQlow hp hQ hw heq hboundB hroundR hroundY hS hR hY hdR hsR hs₁ hsR₁ hspos
+    hp₂
+
+private theorem extend_core (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (ρ : ℝ) (hρ : 0 < ρ)
+    (hρ' : ρ < 1 / 2) (c₁ : ℝ) (hc₁ : 0 < c₁) :
+    ∃ C θ₀ : ℝ, 0 < C ∧ 0 < θ₀ ∧ ∀ θ a₀ : ℝ, 0 < θ → θ ≤ θ₀ → 0 < a₀ → a₀ ≤ 1 →
+      ∃ (n₁ : ℕ) (ε₁ : ℝ), 2 ≤ n₁ ∧ 0 < ε₁ ∧
+        ∀ (n : ℕ) (A x t a : ℝ), n₁ ≤ n → a₀ ≤ a → a ≤ 1 → 1 ≤ A → 1 ≤ x → |t| ≤ 2 →
+        ScRecordTail P μ ρ n A →
+        let Q := envelopeB μ ρ (A * x) n t
+        let w := scWidth μ n t Q
+        w ≤ ε₁ * n →
+        ∀ b : ℝ, (b = symmSecant μ t (w / n) ∨ ∀ j : ℝ, slopeCost μ t + b * (j - t) ≤
+          slopeCost μ j) →
+        ∀ (o : Vertex 1) (r₁ y₁ r₂ y₂ : ℝ),
+          let r := r₂ - r₁ + 2 * a
+          let y := y₂ - y₁
+          let τ := t + w / n * (y / r)
+          c₁ * a ≤ r → |τ| ≤ 5 / 2 →
+          ∀ v : ℝ, 1 ≤ v →
+          P {ω | ∃ q₁ q₂ : Vertex 1,
+            |scCoordR n (q₁ - o) - r₁| ≤ θ * a ∧ |scCoordY t w (q₁ - o) - y₁| ≤ θ * a ∧
+            |scCoordR n (q₂ - o) - r₂| ≤ θ * a ∧ |scCoordY t w (q₂ - o) - y₂| ≤ θ * a ∧
+            ((passageTime ω q₁ q₂ : ℝ) - scLinear μ t b (q₂ - q₁)) / Q <
+              r * ((slopeCost μ τ - slopeCost μ t - b * (τ - t)) / secondDiff μ t (w / n)) -
+              C * θ * a - C * max (v / x) ((v / x) ^ 2) * (a ^ ρ + scPairWeight ρ r y) - C / Q} ≤
+            ENNReal.ofReal (C * Real.exp (-v)) :=
+  extend_core_core F hexp hatom P hP μ hμ ρ hρ hρ' c₁ hc₁
 
 /-- The uniform lower cell estimate after subtracting the symmetric secant. -/
 theorem sc_extend_of_atom_lt_half (F : Measure ℝ≥0) [IsProbabilityMeasure F]

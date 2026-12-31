@@ -26,13 +26,11 @@ open NFChoice.SemanticCore
 open NFChoice.ReplaySupport
 open NFChoice.Compiler.CompactSourceSyntax
 
-/-- Checked nominal proof certificate identified upstream as `g_imadif`. -/
+/-- Stage 1 of the certificate `gImadif`, deriving `fresh_y_not_A` through `fresh_y_ne_x`. -/
 @[expose]
-noncomputable def gImadif (A : Class) (B : Class) (F : Class) :
-    Nominal.NPrf
-      (.imp (synWfun (synCcnv F)) (.classEq (synCima F (synCdif A B))
-          (synCdif (synCima F A) (synCima F B)))) :=
-  by
+noncomputable def gImadifStage1 (A B F : Class) {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
   let proofSupport : Finset Var := A.fv ∪ B.fv ∪ F.fv
   let y : Var := freshVar proofSupport 0
   let x : Var := freshVar proofSupport 1
@@ -40,6 +38,10 @@ noncomputable def gImadif (A : Class) (B : Class) (F : Class) :
     by
     change freshVar proofSupport 0 ∉ proofSupport
     exact freshVar_not_mem proofSupport 0
+  have fresh_x : x ∉ proofSupport :=
+    by
+    change freshVar proofSupport 1 ∉ proofSupport
+    exact freshVar_not_mem proofSupport 1
   have fresh_y_not_A : y ∉ A.fv := by
     intro h
     exact fresh_y (Finset.mem_union_left _ (Finset.mem_union_left _ (h)))
@@ -49,10 +51,6 @@ noncomputable def gImadif (A : Class) (B : Class) (F : Class) :
   have fresh_y_not_F : y ∉ F.fv := by
     intro h
     exact fresh_y (Finset.mem_union_right _ (h))
-  have fresh_x : x ∉ proofSupport :=
-    by
-    change freshVar proofSupport 1 ∉ proofSupport
-    exact freshVar_not_mem proofSupport 1
   have fresh_x_not_A : x ∉ A.fv := by
     intro h
     exact fresh_x (Finset.mem_union_left _ (Finset.mem_union_left _ (h)))
@@ -66,6 +64,16 @@ noncomputable def gImadif (A : Class) (B : Class) (F : Class) :
     by
     change freshVar proofSupport 0 ≠ freshVar proofSupport 1
     exact freshVar_injective proofSupport (i := 0) (j := 1) (by decide)
+  exact continuation fresh_y_not_A fresh_y_not_B fresh_y_not_F fresh_x_not_A fresh_x_not_B
+      fresh_x_not_F fresh_y_ne_x
+
+/-- Stage 2 of the certificate `gImadif`, deriving `fresh_x_ne_y` through `p0020`. -/
+@[expose]
+noncomputable def gImadifStage2 (A B F : Class) (y x : Var) (fresh_y_not_A : y ∉ A.fv)
+    (fresh_y_not_B : y ∉ B.fv) (fresh_y_not_F : y ∉ F.fv) (fresh_x_not_A : x ∉ A.fv)
+    (fresh_x_not_B : x ∉ B.fv) (fresh_x_not_F : x ∉ F.fv) (fresh_y_ne_x : y ≠ x) {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
   have fresh_x_ne_y : x ≠ y := Ne.symm fresh_y_ne_x
   have dv_cache_0001 : x ∉ ((synWfun (synCcnv F))).fv := by
     exact
@@ -79,7 +87,6 @@ noncomputable def gImadif (A : Class) (B : Class) (F : Class) :
           not_false_eq_true])
   have dv_cache_0002 : x ∉ ((Class.cv y)).fv :=
     by
-    clear dv_cache_0001
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -90,7 +97,6 @@ noncomputable def gImadif (A : Class) (B : Class) (F : Class) :
           fresh_x_ne_y, not_false_eq_true])
   have dv_cache_0003 : x ∉ ((synCcnv F)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -101,7 +107,6 @@ noncomputable def gImadif (A : Class) (B : Class) (F : Class) :
           not_false_eq_true])
   have dv_cache_0004 : x ∉ (F).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -111,7 +116,6 @@ noncomputable def gImadif (A : Class) (B : Class) (F : Class) :
         simp only [fresh_x_not_F, not_false_eq_true])
   have dv_cache_0005 : x ∉ ((synCdif A B)).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -122,7 +126,6 @@ noncomputable def gImadif (A : Class) (B : Class) (F : Class) :
           Finset.mem_union, fresh_x_not_A, fresh_x_not_B, or_false, not_false_eq_true])
   have dv_cache_0006 : x ∉ (A).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -132,8 +135,6 @@ noncomputable def gImadif (A : Class) (B : Class) (F : Class) :
         simp only [fresh_x_not_A, not_false_eq_true])
   have dv_cache_0007 : x ∉ (B).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006
     exact
       (by
         have compact_fv_not_mem_empty : x ∉ (∅ : Finset Var) :=
@@ -143,8 +144,6 @@ noncomputable def gImadif (A : Class) (B : Class) (F : Class) :
         simp only [fresh_x_not_B, not_false_eq_true])
   have dv_cache_0008 : y ∉ ((synCima F (synCdif A B))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -156,8 +155,6 @@ noncomputable def gImadif (A : Class) (B : Class) (F : Class) :
           fresh_y_not_F, fresh_y_not_A, fresh_y_not_B, or_false, not_false_eq_true])
   have dv_cache_0009 : y ∉ ((synCdif (synCima F A) (synCima F B))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -169,8 +166,6 @@ noncomputable def gImadif (A : Class) (B : Class) (F : Class) :
           fresh_y_not_F, fresh_y_not_A, fresh_y_not_B, or_false, not_false_eq_true])
   have dv_cache_0010 : y ∉ ((synWfun (synCcnv F))).fv :=
     by
-    clear dv_cache_0001 dv_cache_0002 dv_cache_0003 dv_cache_0004 dv_cache_0005
-      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009
     exact
       (by
         have compact_fv_not_mem_empty : y ∉ (∅ : Finset Var) :=
@@ -251,6 +246,19 @@ noncomputable def gImadif (A : Class) (B : Class) (F : Class) :
       (synWex x (synWa (.neg (.classMem (.cv x) B)) (synWbr (.cv x) F (.cv y))))
       (.neg (synWex x (synWa (.classMem (.cv x) B) (synWbr (.cv x) F (.cv y))))) p0017
       p0018 p0019
+  exact continuation dv_cache_0002 dv_cache_0004 dv_cache_0005 dv_cache_0006 dv_cache_0007
+      dv_cache_0008 dv_cache_0009 dv_cache_0010 p0003 p0019 p0020
+
+/-- Stage 3 of the certificate `gImadif`, deriving `p0021` through `p0051`. -/
+@[expose]
+noncomputable def gImadifStage3 (A B F : Class) (y x : Var) (dv_cache_0002 : x ∉ ((Class.cv y)).fv)
+    (dv_cache_0004 : x ∉ (F).fv) (dv_cache_0005 : x ∉ ((synCdif A B)).fv)
+    (dv_cache_0006 : x ∉ (A).fv) (dv_cache_0007 : x ∉ (B).fv)
+    (dv_cache_0008 : y ∉ ((synCima F (synCdif A B))).fv)
+    (dv_cache_0009 : y ∉ ((synCdif (synCima F A) (synCima F B))).fv)
+    (dv_cache_0010 : y ∉ ((synWfun (synCcnv F))).fv) (p0003 : _) (p0019 : _) (p0020 : _)
+    {Result : Type} (continuation : _ → Result) :=
+  show Result from by
   have p0021 :=
     @gAnim2d (synWfun (synCcnv F))
       (synWex x (synWa (.neg (.classMem (.cv x) B)) (synWbr (.cv x) F (.cv y))))
@@ -403,6 +411,25 @@ noncomputable def gImadif (A : Class) (B : Class) (F : Class) :
     @gEqrdv (synWfun (synCcnv F)) y (synCima F (synCdif A B))
       (synCdif (synCima F A) (synCima F B)) dv_cache_0008 dv_cache_0009 dv_cache_0010
       p0050
+  exact continuation p0051
+
+/-- Checked nominal proof certificate identified upstream as `g_imadif`. -/
+@[expose]
+noncomputable def gImadif (A : Class) (B : Class) (F : Class) :
+    Nominal.NPrf
+      (.imp (synWfun (synCcnv F)) (.classEq (synCima F (synCdif A B))
+          (synCdif (synCima F A) (synCima F B)))) :=
+  by
+  let proofSupport : Finset Var := A.fv ∪ B.fv ∪ F.fv
+  let y : Var := freshVar proofSupport 0
+  let x : Var := freshVar proofSupport 1
+  refine gImadifStage1 A B F fun fresh_y_not_A fresh_y_not_B fresh_y_not_F fresh_x_not_A
+      fresh_x_not_B fresh_x_not_F fresh_y_ne_x ↦ ?_
+  refine gImadifStage2 A B F y x fresh_y_not_A fresh_y_not_B fresh_y_not_F fresh_x_not_A
+      fresh_x_not_B fresh_x_not_F fresh_y_ne_x fun dv_cache_0002 dv_cache_0004 dv_cache_0005
+      dv_cache_0006 dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 p0003 p0019 p0020 ↦ ?_
+  refine gImadifStage3 A B F y x dv_cache_0002 dv_cache_0004 dv_cache_0005 dv_cache_0006
+      dv_cache_0007 dv_cache_0008 dv_cache_0009 dv_cache_0010 p0003 p0019 p0020 fun p0051 ↦ ?_
   exact p0051
 
 /-- Checked nominal proof certificate identified upstream as `g_imain`. -/

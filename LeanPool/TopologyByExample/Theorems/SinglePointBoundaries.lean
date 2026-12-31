@@ -41,12 +41,12 @@ structure PointBoundary (U : Set X) (c : X) : Prop where
 /-- A branch with a single boundary point is clopen in the punctured space. -/
 theorem PointBoundary.isClopen_puncture {U : Set X} {c : X} (h : PointBoundary U c) :
     IsClopen ((Subtype.val : ({c}ᶜ : Set X) → X) ⁻¹' U) := by
-  refine ⟨?_, h.isOpen.preimage continuous_subtype_val⟩
+  refine ⟨?_, h.isOpen.preimage continuous_subtypeVal⟩
   apply isClosed_of_closure_subset
   intro x hx
   have hc : x.val ∈ closure U :=
     (closure_minimal (preimage_mono subset_closure)
-      (isClosed_closure.preimage continuous_subtype_val)) hx
+      (isClosed_closure.preimage continuous_subtypeVal)) hx
   rcases h.closure_subset hc with he | hm
   · exact False.elim (x.property (mem_singleton_iff.mpr he))
   · exact hm

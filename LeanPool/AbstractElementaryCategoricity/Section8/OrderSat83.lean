@@ -245,10 +245,10 @@ bounded. -/
 theorem succ_toType_bdd {κ : Cardinal.{u}} (hκ : aleph0 ≤ κ) (s : Set (Order.succ κ).ord.ToType)
     (hs : #s < κ) : ∃ γ, ∀ j ∈ s, j < γ := by
   have hcof : (Order.succ κ).ord.cof = Order.succ κ := (isRegular_succ hκ).cof_ord
-  let f : s → Ordinal.{u} := fun x => Ordinal.typein (α := (Order.succ κ).ord.ToType) (· < ·) x.1
+  let f : s → Ordinal.{u} := fun x => Ordinal.typein (α := (Order.succ κ).ord.ToType) (· < ·) x.val
   have hf : ∀ x, f x < (Order.succ κ).ord := fun x => by
     simpa [f, Ordinal.type_toType] using
-      Ordinal.typein_lt_type (α := (Order.succ κ).ord.ToType) (· < ·) x.1
+      Ordinal.typein_lt_type (α := (Order.succ κ).ord.ToType) (· < ·) x.val
   have hlt : ⨆ x, f x + 1 < (Order.succ κ).ord :=
     Ordinal.iSup_add_one_lt_of_lt_cof (by
       rw [hcof]; exact hs.trans (Order.lt_succ_of_not_isMax (not_isMax κ))) hf
@@ -368,7 +368,7 @@ theorem exists_saturated_padded {κ μ : Cardinal.{u}} (hκ : aleph0 ≤ κ) (h�
   obtain ⟨J₀, _, hJ₀, hcard₀⟩ := exists_orderSaturated hκ
   have hμ0 : aleph0 ≤ μ := hμ.aleph0_le
   have hsucc : Order.succ κ < μ := hμ.isSuccLimit.succ_lt hκμ
-  have hsmall : #J₀ < μ := hcard₀ ▸ hμ.2 hsucc
+  have hsmall : #J₀ < μ := hcard₀ ▸ hμ.isStrongPrelimit hsucc
   have hne₀ : Nonempty J₀ := by
     rw [← Cardinal.mk_ne_zero_iff, hcard₀]
     exact (power_ne_zero _ two_ne_zero)
@@ -435,9 +435,9 @@ theorem extend_strictMono_linear {κ : Cardinal.{u}} {J H : Type u}
     by_contra hno
     simp only [not_exists] at hno
     have hcard : #m ≤ #H := by
-      refine Cardinal.mk_le_of_injective (f := fun p : m => p.1.1) ?_
+      refine Cardinal.mk_le_of_injective (f := fun p : m => p.val.1) ?_
       intro p q hpq
-      exact Subtype.ext (Prod.ext hpq (hfun m hmC p.1 p.2 q.1 q.2 hpq))
+      exact Subtype.ext (Prod.ext hpq (hfun m hmC p.val p.property q.val q.property hpq))
     obtain ⟨y, hyA, hyB⟩ := hJ ((fun p : H × J => p.2) '' {p ∈ m | p.1 < h})
       ((fun p : H × J => p.2) '' {p ∈ m | h < p.1})
       ((Cardinal.mk_image_le.trans ((Cardinal.mk_le_mk_of_subset

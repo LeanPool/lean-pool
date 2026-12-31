@@ -107,13 +107,13 @@ theorem exists_onePointSections_of_le_card_strictLevels
   let e : Fin m ↪ I :=
     Classical.choice (Function.Embedding.nonempty_of_card_le hcard)
   let f : Fin m → L := fun i => F (e i)
-  let d : Fin m → ℕ := fun i => (e i).1 + 1
+  let d : Fin m → ℕ := fun i => (e i).val + 1
   have hdPositive (i : Fin m) : 0 < d i := by
     simp [d]
   have hdLe (i : Fin m) : d i ≤ N := by
-    have hiRange : (e i).1 ∈ Finset.range N :=
-      (Finset.mem_filter.mp (e i).2).1
-    have hiLt : (e i).1 < N := Finset.mem_range.mp hiRange
+    have hiRange : (e i).val ∈ Finset.range N :=
+      (Finset.mem_filter.mp (e i).property).1
+    have hiLt : (e i).val < N := Finset.mem_range.mp hiRange
     simp only [d]
     omega
   have hfMem (i : Fin m) :
@@ -121,7 +121,7 @@ theorem exists_onePointSections_of_le_card_strictLevels
     apply finiteExtensionOnePointRiemannSpace_mono K L P (hdLe i)
     exact (hF (e i)).1
   have hfNotMem (i : Fin m) :
-      f i ∉ finiteExtensionOnePointRiemannSpace K L P (e i).1 :=
+      f i ∉ finiteExtensionOnePointRiemannSpace K L P (e i).val :=
     (hF (e i)).2.1
   have hfNe (i : Fin m) : f i ≠ 0 := by
     intro hzero

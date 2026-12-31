@@ -325,7 +325,7 @@ theorem exists_cPoint : ∃ y : NStar, IsMultiPoint (ℕ → Bool) y := by
   -- (8) the open sets
   refine ⟨⟨y, mem_nStar.2 hyfree⟩, fun g => Subtype.val ⁻¹' (⋃ a, {u : Ultrafilter ℕ | B a g ∈ u}),
     fun g => ?_, ?_, ?_⟩
-  · exact (isOpen_iUnion fun a => ultrafilter_isOpen_basic _).preimage continuous_subtype_val
+  · exact (isOpen_iUnion fun a => ultrafilter_isOpen_basic _).preimage continuous_subtypeVal
   · intro g g' hgg'
     rw [Set.disjoint_left]
     rintro ⟨u, hu⟩ h1 h2
@@ -530,7 +530,7 @@ theorem exists_isClosedEmbedding_nStar_of_infinite_closed {C : Set (Ultrafilter 
   have : CompactSpace NStar := isCompact_iff_compactSpace.mp isCompact_nStar
   refine ⟨fun p => ⟨f ↑p, hCsub (hrange ⟨↑p, rfl⟩)⟩, ?_, fun p => hrange ⟨↑p, rfl⟩⟩
   refine Continuous.isClosedEmbedding ?_ ?_
-  · exact Continuous.subtype_mk (hemb.continuous.comp continuous_subtype_val) _
+  · exact Continuous.subtype_mk (hemb.continuous.comp continuous_subtypeVal) _
   · intro p q h
     exact Subtype.ext (hemb.injective (congrArg Subtype.val h))
 
@@ -540,7 +540,7 @@ theorem infinite_basic_nStar {A₀ : Set ℕ} (hA₀ : A₀.Infinite) :
   rw [← Set.not_finite]
   intro hfin
   have := continuum_le_mk_basic hA₀
-  rw [← Cardinal.lt_aleph0_iff_set_finite] at hfin
+  rw [← Cardinal.mk_set_lt_aleph0_iff] at hfin
   exact absurd (lt_of_le_of_lt this hfin) (not_lt.2 (le_of_lt Cardinal.aleph0_lt_continuum))
 
 end DartLean.Hindman

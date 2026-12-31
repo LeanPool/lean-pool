@@ -175,10 +175,10 @@ of its endpoints.
 -/
 theorem mem_edgeSet_of_midpoint (s : ℝ) (tube : Set Plane) (e : Edge) (h : s • edgeMidpoint e ∈
   tube) :
-    ∃ x y : ℤ × ℤ, e.1 = s(x, y) ∧ ∃ t : unitInterval,
+    ∃ x y : ℤ × ℤ, e.val = s(x, y) ∧ ∃ t : unitInterval,
       s • ((1 - (t : ℝ)) • toPlane x + (t : ℝ) • toPlane y) ∈ tube := by
-  obtain ⟨x, y, hxy⟩ : ∃ x y : ℤ × ℤ, e.1 = s(x, y) := by
-    induction h : e.1 using Sym2.ind with
+  obtain ⟨x, y, hxy⟩ : ∃ x y : ℤ × ℤ, e.val = s(x, y) := by
+    induction h : e.val using Sym2.ind with
     | _ x y => exact ⟨x, y, rfl⟩
   refine ⟨x, y, hxy, ⟨1 / 2, by norm_num, by norm_num⟩, ?_⟩
   have hm : edgeMidpoint e = midpoint ℝ (toPlane x) (toPlane y) := by

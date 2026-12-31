@@ -55,7 +55,7 @@ theorem line_neg (v : d → ℝ) (t : ℝ) : line v (-t)= -line v t := by
 theorem line_fourier (v : d → ℝ) (n : d → ℤ) (t : ℝ) :
     mFourier n (line v t)=phaseExp (2*Real.pi*t*frequency v n) := by
   unfold mFourier line phaseExp frequency
-  simp only [ContinuousMap.coe_mk,fourier_coe_apply]
+  simp only [ContinuousMap.coe_mk,AddCircle.fourier_coe_apply]
   rw [←Complex.exp_sum]
   congr 1
   push_cast
@@ -123,7 +123,8 @@ theorem invariant_coeff_zero (v : d → ℝ) (hv : IndependentDirection v) (f : 
     funext x
     have hmul : mFourier (-n) (x+line v t)=mFourier (-n) x*mFourier (-n) (line v t) := by
       unfold mFourier
-      simp only [ContinuousMap.coe_mk,Pi.add_apply,fourier_apply,zsmul_add,AddCircle.toCircle_add,
+      simp only [ContinuousMap.coe_mk,Pi.add_apply,AddCircle.fourier_apply,zsmul_add,
+        AddCircle.toCircle_add,
           Circle.coe_mul,←Finset.prod_mul_distrib]
     rw [hmul,ht,hinv]
     simp

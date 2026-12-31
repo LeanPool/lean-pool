@@ -50,7 +50,7 @@ abbrev V : Type := Ix →₀ ℚ
 noncomputable def δ (q : Ix) : V := Finsupp.single q 1
 
 @[simp] theorem δ_apply (q p : Ix) : δ q p = if q = p then 1 else 0 := by
-  simp [δ, Finsupp.single_apply]
+  simp [δ, Finsupp.single_apply, eq_comm]
 
 theorem δ_ne_zero (q : Ix) : δ q ≠ 0 := by
   intro h
@@ -81,7 +81,7 @@ theorem exists_mem_support_of_mem_sum {w : V} {p : Ix} (F : Ix → V)
   have hz : (F r) p = 0 := by
     by_contra h
     exact (hcon r hr) (Finsupp.mem_support_iff.mpr h)
-  simp [Finsupp.smul_apply, hz]
+  simp [smul_apply, hz]
 
 /-- `AtLeast n v` says every index in the support of `v` is `≥ n`. -/
 def AtLeast (n : ℕ) (v : V) : Prop := ∀ p ∈ v.support, (n : Ix) ≤ p
@@ -176,7 +176,8 @@ theorem Lower.mul {f g : Module.End ℚ V} (hf : Lower f) (hg : Lower g) : Lower
 /-! ### Matrix units -/
 
 /-- The matrix unit `e p q : δ q ↦ δ p`, zero on the other basis vectors. -/
-noncomputable def mUnit (p q : Ix) : Module.End ℚ V := Finsupp.lsingle p ∘ₗ Finsupp.lapply q
+noncomputable def mUnit (p q : Ix) : Module.End ℚ V :=
+  Finsupp.lsingle p ∘ₗ FunLike.evalLinearMap ℚ (Ix →₀ ℚ) q
 
 theorem mUnit_apply (p q : Ix) (v : V) : mUnit p q v = Finsupp.single p (v q) := rfl
 
@@ -449,7 +450,7 @@ theorem coeff_apply_δ_succ (s : ↥BassR) (n : ℕ) :
   have hsplit : (s : Module.End ℚ V) = ((s : Module.End ℚ V) - c • 1) + c • 1 := by abel
   rw [hsplit]
   have h1 : (c • (1 : Module.End ℚ V)) (δ ((n + 1 : ℕ) : Ix)) = c • δ ((n + 1 : ℕ) : Ix) := rfl
-  rw [LinearMap.add_apply, h1, Finsupp.add_apply, Finsupp.smul_apply, δ_apply,
+  rw [LinearMap.add_apply, h1, add_apply, smul_apply, δ_apply,
     ite_eq_right (by exact_mod_cast Nat.succ_ne_self n)]
   have h2 : ((n : Ix)) ∉ (((s : Module.End ℚ V) - c • 1) (δ ((n + 1 : ℕ) : Ix))).support := by
     intro hmem

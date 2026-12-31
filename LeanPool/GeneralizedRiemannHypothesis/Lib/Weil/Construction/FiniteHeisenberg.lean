@@ -32,7 +32,7 @@ def _root_.GRH.stdLattice (E ι : Type _) [Field E] [NumberField E] :
 
 /-- The complex-valued additive character u ↦ ψ_f(jααBaru) of the finite adeles of E, with j and α
 from the Weil data. -/
-def psi₀ := coeHom.compAddChar ((ψf E).mulShift (algebraMap E _ j * α.1 * star α.1))
+def psi₀ := coeHom.compAddChar ((ψf E).mulShift (algebraMap E _ j * α.val * star α.val))
 
 variable {E ι}
 
@@ -42,12 +42,12 @@ def traceOneAdele : 𝔸f E := (WeilData.traceOne : E)
 /-- The number ½, viewed as a finite adele of E. -/
 def half {E : Type _} [Field E] [NumberField E] : 𝔸f E := (2⁻¹ : E)
 
-lemma psi₀_apply z : psi₀ E z = ψf E (algebraMap E _ j * α.1 * star α.1 * z) := rfl
+lemma psi₀_apply z : psi₀ E z = ψf E (algebraMap E _ j * α.val * star α.val * z) := rfl
 
 @[simp] lemma norm_psi₀ z : ‖psi₀ E z‖ = 1 := norm_coe _
 
 @[fun_prop] lemma continuous_psi₀ : Continuous (psi₀ E) :=
-  continuous_ψf.subtype_val.comp (continuous_const_mul _)
+  continuous_ψf.subtypeVal.comp (continuous_const_mul _)
 
 lemma psi₀_star z : psi₀ E (star z) = psi₀ E (-z) := by simp [psi₀, ψf_star (-_), mul_right_comm]
 
@@ -91,7 +91,7 @@ variable (E ι)
 /-- The Heisenberg datum on finite adelic vectors indexed by ι with bicharacter β(x,y) =
 ψ_f(½jααBar y*x). -/
 def finHeis : Heisenberg (ι → 𝔸f E) := by refine ⟨fun x y ↦ psi₀ E (half * star y ⬝ᵥ x), ?_, ?_,
-  fun x ↦ (psi₀ E).2 ▸ psi₀_congr (traceOneAdele * half * star x ⬝ᵥ x) (zero_mem
+  fun x ↦ (psi₀ E).map_zero_eq_one' ▸ psi₀_congr (traceOneAdele * half * star x ⬝ᵥ x) (zero_mem
   _) ?_, ?_, by fun_prop⟩ <;> simp [mul_add, map_add_eq_mul, half, ← star_dotProduct, ← add_mul]
 
 end stdLattice

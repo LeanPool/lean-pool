@@ -179,35 +179,26 @@ private theorem annealed_cutoff_readout_split
   · intro w hw
     exact ((hparent w (by simpa only [Z] using hw)).const_mul _).add
       (hosc w (by simpa only [Z] using hw))
-private theorem vecDot_annealed_cutoff_split
-    {P : Measure (CoeffSpace d)} {q : Mat d} (hq : q.PosDef) {s t : ℤ}
-    (hst : s ≤ t) (X : CoeffSpace d → Vec d → BlockVec d)
-    (Y : (Fin d → ℤ) → CoeffSpace d → Vec d → BlockVec d)
-    (coord : Fin d → BlockCoord d) (c : Vec d)
-    (hspace : ∀ a i, IntegrableOn (fun x ↦ toFullBlockVec (X a x) (coord i))
-      (adaptedCell q t) volume)
-    (hcutSpace : ∀ a i, IntegrableOn (fun x ↦ adaptedPreYoungCutoff q hq t x *
-      toFullBlockVec (X a x) (coord i)) (adaptedCell q t) volume)
-    (hparent : ∀ w ∈ alignedIndex q s t, ∀ i, Integrable (fun a ↦ toFullBlockVec
-      (blockCellAverage (adaptedCellAt q s w) (X a)) (coord i)) P)
-    (hosc : ∀ w ∈ alignedIndex q s t, ∀ i, Integrable (fun a ↦ volumeAverage
-      (adaptedCellAt q s w) (fun x ↦ (adaptedPreYoungCutoff q hq t x -
-        volumeAverage (adaptedCellAt q s w) (adaptedPreYoungCutoff q hq t)) *
-          toFullBlockVec (X a x) (coord i))) P)
-    (hzero : ∀ i, avsum (alignedIndex q s t) (fun w ↦
-      (1 - volumeAverage (adaptedCellAt q s w) (adaptedPreYoungCutoff q hq t)) *
-        ∫ a, toFullBlockVec (blockCellAverage (adaptedCellAt q s w) (Y w a)) (coord i) ∂P) = 0) :
-    vecDot c (fun i ↦ ∫ a, volumeAverage (adaptedCell q t) (fun x ↦
-      (adaptedPreYoungCutoff q hq t x - 1) * toFullBlockVec (X a x) (coord i)) ∂P) =
-      avsum (alignedIndex q s t) (fun w ↦
-        (1 - volumeAverage (adaptedCellAt q s w) (adaptedPreYoungCutoff q hq t)) *
-          ∑ i, c i * ((∫ a, toFullBlockVec (blockCellAverage (adaptedCellAt q s w)
-            (Y w a)) (coord i) ∂P) - ∫ a, toFullBlockVec
-              (blockCellAverage (adaptedCellAt q s w) (X a)) (coord i) ∂P)) +
-        avsum (alignedIndex q s t) (fun w ↦ ∑ i, c i * ∫ a, volumeAverage
-          (adaptedCellAt q s w) (fun x ↦ (adaptedPreYoungCutoff q hq t x -
-            volumeAverage (adaptedCellAt q s w) (adaptedPreYoungCutoff q hq t)) *
-              toFullBlockVec (X a x) (coord i)) ∂P) := by
+private theorem vecDot_annealed_cutoff_split {P : Measure (CoeffSpace d)} {q : Mat d} (hq :
+    q.PosDef) {s t : ℤ} (hst : s ≤ t) (X : CoeffSpace d → Vec d → BlockVec d) (Y : (Fin d → ℤ) →
+    CoeffSpace d → Vec d → BlockVec d) (coord : Fin d → BlockCoord d) (c : Vec d) (hspace : ∀ a i,
+    IntegrableOn (fun x ↦ toFullBlockVec (X a x) (coord i)) (adaptedCell q t) volume) (hcutSpace :
+    ∀ a i, IntegrableOn (fun x ↦ adaptedPreYoungCutoff q hq t x * toFullBlockVec (X a x) (coord
+    i)) (adaptedCell q t) volume) (hparent : ∀ w ∈ alignedIndex q s t, ∀ i, Integrable (fun a ↦
+    toFullBlockVec (blockCellAverage (adaptedCellAt q s w) (X a)) (coord i)) P) (hosc : ∀ w ∈
+    alignedIndex q s t, ∀ i, Integrable (fun a ↦ volumeAverage (adaptedCellAt q s w) (fun x ↦
+    (adaptedPreYoungCutoff q hq t x - volumeAverage (adaptedCellAt q s w) (adaptedPreYoungCutoff q
+    hq t)) * toFullBlockVec (X a x) (coord i))) P) (hzero : ∀ i, avsum (alignedIndex q s t) (fun w
+    ↦ (1 - volumeAverage (adaptedCellAt q s w) (adaptedPreYoungCutoff q hq t)) * ∫ a,
+    toFullBlockVec (blockCellAverage (adaptedCellAt q s w) (Y w a)) (coord i) ∂P) = 0) : vecDot c
+    (fun i ↦ ∫ a, volumeAverage (adaptedCell q t) (fun x ↦ (adaptedPreYoungCutoff q hq t x - 1) *
+    toFullBlockVec (X a x) (coord i)) ∂P) = avsum (alignedIndex q s t) (fun w ↦ (1 - volumeAverage
+    (adaptedCellAt q s w) (adaptedPreYoungCutoff q hq t)) * ∑ i, c i * ((∫ a, toFullBlockVec
+    (blockCellAverage (adaptedCellAt q s w) (Y w a)) (coord i) ∂P) - ∫ a, toFullBlockVec
+    (blockCellAverage (adaptedCellAt q s w) (X a)) (coord i) ∂P)) + avsum (alignedIndex q s t)
+    (fun w ↦ ∑ i, c i * ∫ a, volumeAverage (adaptedCellAt q s w) (fun x ↦ (adaptedPreYoungCutoff q
+    hq t x - volumeAverage (adaptedCellAt q s w) (adaptedPreYoungCutoff q hq t)) * toFullBlockVec
+    (X a x) (coord i)) ∂P) := by
   simp only [vecDot]
   have hi := fun i ↦ annealed_cutoff_readout_split hq hst X Y (coord i)
     (fun a ↦ hspace a i) (fun a ↦ hcutSpace a i)
@@ -224,8 +215,7 @@ private theorem vecDot_annealed_cutoff_split
     {P : Measure (CoeffSpace d)} [IsProbabilityMeasure P]
     (hstat : HCPoly.Frozen.IsStationaryLaw P) {l s t : ℤ} {q : Mat d}
     (hgrid : IsRoundedGrid l q) (hls : l ≤ s) (hst : s ≤ t)
-    (hint : HasFiniteAdaptedMean P q s) (g : Mat d) (hg : IsSkewMat g)
-    (p r Qcen : Vec d) :
+    (hint : HasFiniteAdaptedMean P q s) (g : Mat d) (hg : IsSkewMat g) (p r Qcen : Vec d) :
     let hq := Recurrence.posDef_of_isRoundedGrid hgrid;
     let X := fun a ↦ diagonalWeakState hq t (a.subSkew g hg) p r;
     let Y := fun w a ↦ diagonalWeakChildState hq s w (a.subSkew g hg) p r;
@@ -265,8 +255,7 @@ private theorem vecDot_annealed_cutoff_split
     {P : Measure (CoeffSpace d)} [IsProbabilityMeasure P]
     (hstat : HCPoly.Frozen.IsStationaryLaw P) {l s t : ℤ} {q : Mat d}
     (hgrid : IsRoundedGrid l q) (hls : l ≤ s) (hst : s ≤ t)
-    (hint : HasFiniteAdaptedMean P q s) (g : Mat d) (hg : IsSkewMat g)
-    (p r Pcen : Vec d) :
+    (hint : HasFiniteAdaptedMean P q s) (g : Mat d) (hg : IsSkewMat g) (p r Pcen : Vec d) :
     let hq := Recurrence.posDef_of_isRoundedGrid hgrid;
     let X := fun a ↦ diagonalWeakState hq t (a.subSkew g hg) p r;
     let Y := fun w a ↦ diagonalWeakChildState hq s w (a.subSkew g hg) p r;
@@ -306,8 +295,7 @@ private theorem vecDot_annealed_cutoff_split
     {P : Measure (CoeffSpace d)} [IsProbabilityMeasure P]
     (hstat : HCPoly.Frozen.IsStationaryLaw P) {l s t : ℤ} {q : Mat d}
     (hgrid : IsRoundedGrid l q) (hls : l ≤ s) (hst : s ≤ t)
-    (hint : HasFiniteAdaptedMean P q s) (g : Mat d) (hg : IsSkewMat g)
-    (p r Qcen : Vec d) :
+    (hint : HasFiniteAdaptedMean P q s) (g : Mat d) (hg : IsSkewMat g) (p r Qcen : Vec d) :
     let hq := Recurrence.posDef_of_isRoundedGrid hgrid;
     let X := fun a ↦ diagonalWeakState hq t (a.subSkew g hg).transpose p r;
     let Y := fun w a ↦ diagonalWeakChildState hq s w (a.subSkew g hg).transpose p r;
@@ -347,8 +335,7 @@ private theorem vecDot_annealed_cutoff_split
     {P : Measure (CoeffSpace d)} [IsProbabilityMeasure P]
     (hstat : HCPoly.Frozen.IsStationaryLaw P) {l s t : ℤ} {q : Mat d}
     (hgrid : IsRoundedGrid l q) (hls : l ≤ s) (hst : s ≤ t)
-    (hint : HasFiniteAdaptedMean P q s) (g : Mat d) (hg : IsSkewMat g)
-    (p r Pcen : Vec d) :
+    (hint : HasFiniteAdaptedMean P q s) (g : Mat d) (hg : IsSkewMat g) (p r Pcen : Vec d) :
     let hq := Recurrence.posDef_of_isRoundedGrid hgrid;
     let X := fun a ↦ diagonalWeakState hq t (a.subSkew g hg).transpose p r;
     let Y := fun w a ↦ diagonalWeakChildState hq s w (a.subSkew g hg).transpose p r;

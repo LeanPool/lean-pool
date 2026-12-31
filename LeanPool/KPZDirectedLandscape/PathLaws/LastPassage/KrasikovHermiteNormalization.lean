@@ -277,7 +277,7 @@ theorem hermiteMode_bound_of_krasikov
   have hsquare : physicistsHermiteMode k y ^ 2 =
       (physicistsHermite k y ^ 2 * Real.exp (-y ^ 2)) / D := by
     have hexp : Real.exp (-(y ^ 2 / 2)) ^ 2 = Real.exp (-y ^ 2) := by
-      rw [← Real.exp_nat_mul]
+      rw [← Real.exp_natCast_mul]
       congr 1
       push_cast
       ring

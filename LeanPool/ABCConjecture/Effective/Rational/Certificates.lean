@@ -13,6 +13,7 @@ public import LeanPool.ABCConjecture.Certificate
 import LeanPool.ABCConjecture.Vanishing.Stability
 import LeanPool.ABCConjecture.Rational.Residual
 import LeanPool.ABCConjecture.Rational.Split
+public import Mathlib.Algebra.Field.ZMod
 
 /-! # Certificates for Rational -/
 

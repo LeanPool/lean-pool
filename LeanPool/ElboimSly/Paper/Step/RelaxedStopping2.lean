@@ -67,11 +67,11 @@ theorem isStoppingTime_stepNextIn {U : Ω → Set ℝ}
       rcases hRu.lt_or_eq with hlt | heq
       · rcases hut.lt_or_eq with hut' | hut'
         · right
-          obtain ⟨ε, hε, hsub⟩ := (hloc ω).exists_Ico u.2 huU
+          obtain ⟨ε, hε, hsub⟩ := (hloc ω).exists_Ico u.val_nonneg huU
           have hutR : (u : ℝ) < t := by exact_mod_cast hut'
           obtain ⟨q, hq1, hq2⟩ := exists_rat_btwn (show (u : ℝ) < min (u + ε) t from
             lt_min (by linarith) hutR)
-          have hq0 : 0 ≤ (q : ℝ) := u.2.trans hq1.le
+          have hq0 : 0 ≤ (q : ℝ) := u.val_nonneg.trans hq1.le
           have hq0' : 0 ≤ q := by exact_mod_cast hq0
           refine ⟨q, ⟨hq0', lt_of_lt_of_le hq2 (min_le_right _ _)⟩, ?_, ?_⟩
           · refine lt_of_lt_of_le hlt (WithTop.coe_le_coe.2 ?_)

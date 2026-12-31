@@ -65,9 +65,9 @@ theorem mem_smul_lattice_iff (z : ℂ) :
 
 /-- Multiplication by `a` as an equivalence between the lattice of `L` and that of `a•L`. -/
 def smulLatticeEquiv : L.lattice ≃ (a • L).lattice where
-  toFun l := ⟨(a : ℂ) * l, (mem_smul_lattice_iff a L _).mpr ⟨(l : ℂ), l.2, rfl⟩⟩
+  toFun l := ⟨(a : ℂ) * l, (mem_smul_lattice_iff a L _).mpr ⟨(l : ℂ), l.property, rfl⟩⟩
   invFun z := ⟨(a : ℂ)⁻¹ * z, by
-    obtain ⟨w, hw, hz⟩ := (mem_smul_lattice_iff a L _).mp z.2
+    obtain ⟨w, hw, hz⟩ := (mem_smul_lattice_iff a L _).mp z.property
     rw [hz, ← mul_assoc, inv_mul_cancel₀ a.ne_zero, one_mul]; exact hw⟩
   left_inv l := by
     apply Subtype.ext; simp only; rw [← mul_assoc, inv_mul_cancel₀ a.ne_zero, one_mul]
@@ -86,7 +86,7 @@ def smulLatticeEquiv' :
     simp only [ne_eq, ← Submodule.coe_eq_zero, smulLatticeEquiv_coe, mul_eq_zero, ha, false_or]
 
 @[simp] lemma smulLatticeEquiv'_coe (l : {l : L.lattice // l ≠ 0}) :
-    (((smulLatticeEquiv' a L l).1 : (a • L).lattice) : ℂ) = (a : ℂ) * ((l : L.lattice) : ℂ) :=
+    (((smulLatticeEquiv' a L l).val : (a • L).lattice) : ℂ) = (a : ℂ) * ((l : L.lattice) : ℂ) :=
   rfl
 
 /-! ### Termwise scaling identities (helpers) -/
@@ -184,14 +184,15 @@ theorem weierstrassZeta_smul (z : ℂ) :
   · simp only [one_div, mul_inv]
   · refine tsum_congr fun l => ?_
     rw [smulLatticeEquiv'_coe]
-    exact zetaTerm_aux a.ne_zero (Submodule.coe_eq_zero.not.mpr l.2) z
+    exact zetaTerm_aux a.ne_zero (Submodule.coe_eq_zero.not.mpr l.property) z
 
 /-- Scaling law for the σ-function: `σ(az; aL) = a·σ(z; L)`. -/
 theorem weierstrassSigma_smul (z : ℂ) :
     (a • L).weierstrassSigma ((a : ℂ) * z) = (a : ℂ) * L.weierstrassSigma z := by
   have hprod :
       ∏' l : {l : L.lattice // l ≠ 0},
-          weierstrassSigmaTerm ((a : ℂ) * z) (((smulLatticeEquiv' a L l).1 : (a • L).lattice) : ℂ)
+          weierstrassSigmaTerm ((a : ℂ) * z)
+            (((smulLatticeEquiv' a L l).val : (a • L).lattice) : ℂ)
         = ∏' l : {l : L.lattice // l ≠ 0}, weierstrassSigmaTerm z ((l : L.lattice) : ℂ) := by
     refine tprod_congr fun l => ?_
     rw [smulLatticeEquiv'_coe]

@@ -162,10 +162,10 @@ def differentialFormInnerCore (g : SmoothTangentMetric (n := n) (M := M))
     rw [hself]
     exact mul_nonneg hfactor.le (Finset.sum_nonneg (fun _ _ ↦ Complex.normSq_nonneg _))
   · intro a b c
-    simp only [hpair, ContinuousAlternatingMap.add_apply, map_add, add_mul,
+    simp only [hpair, add_apply, map_add, add_mul,
       Finset.sum_add_distrib, mul_add]
   · intro a b c
-    simp only [hpair, ContinuousAlternatingMap.smul_apply, smul_eq_mul, map_mul]
+    simp only [hpair, smul_apply, smul_eq_mul, map_mul]
     simp only [Finset.mul_sum]
     apply Finset.sum_congr rfl
     intro i hi
@@ -256,6 +256,48 @@ private theorem finiteDimensional_alternatingForm (n p : ℕ) : FiniteDimensiona
     exact congrFun h i
   ext v
   exact congrArg (fun f : EuclideanSpace ℝ (Fin n) [⋀^Fin p]→ₗ[ℝ] ℂ ↦ f v) heq
+
+private def alternatingFormCoordChange {n p R : ℕ}
+    (e : (EuclideanSpace ℝ (Fin n) [⋀^Fin p]→L[ℝ] ℂ) ≃L[ℂ] EuclideanSpace ℂ (Fin R))
+    (L : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin n)) :
+    EuclideanSpace ℂ (Fin R) →L[ℂ] EuclideanSpace ℂ (Fin R) := by
+  exact LinearMap.toContinuousLinearMap
+    { toFun := fun a ↦ e ((e.symm a).compContinuousLinearMap L)
+      map_add' := by
+        intro a b
+        rw [e.symm.map_add, ← e.map_add]
+        apply congrArg e
+        ext v
+        rfl
+      map_smul' := by
+        intro c a
+        rw [e.symm.map_smul, RingHom.id_apply, ← e.map_smul]
+        apply congrArg e
+        ext v
+        rfl }
+
+private theorem contDiff_alternatingFormCoordChange {n p R : ℕ}
+    (e : (EuclideanSpace ℝ (Fin n) [⋀^Fin p]→L[ℝ] ℂ) ≃L[ℂ] EuclideanSpace ℂ (Fin R)) :
+    ContDiff ℝ ∞ (alternatingFormCoordChange e) := by
+  let V := EuclideanSpace ℝ (Fin n)
+  let W := V [⋀^Fin p]→L[ℝ] ℂ
+  let C := alternatingFormCoordChange e
+  let B (L : V →L[ℝ] V) : W →L[ℝ] W :=
+    ContinuousAlternatingMap.compContinuousLinearMapCLM L
+  have hB : ContDiff ℝ ∞ B := contDiff_iff_contDiffAt.mpr fun L ↦
+    (ContinuousAlternatingMap.analyticAt_compContinuousLinearMapCLM L).contDiffAt
+  -- Complex linear maps are smooth exactly when their real coordinate columns are.
+  let e₀ := EuclideanSpace.equiv (Fin R) ℂ
+  let cols := (e₀.arrowCongr (ContinuousLinearEquiv.refl ℂ
+    (EuclideanSpace ℂ (Fin R)))).trans (ContinuousLinearEquiv.piRing (Fin R))
+  have hc : ContDiff ℝ ∞ (fun L ↦ cols (C L)) := by
+    apply contDiff_pi.mpr
+    intro i
+    exact (e.toContinuousLinearMap.restrictScalars ℝ).contDiff.comp
+      (hB.clm_apply contDiff_const)
+  convert (cols.symm.toContinuousLinearMap.restrictScalars ℝ).contDiff.comp hc using 1
+  funext L
+  exact (cols.symm_apply_apply (C L)).symm
 
 omit [SecondCountableTopology M] [MeasurableSpace M] [BorelSpace M] in
 private theorem exists_alternatingFormModelMetric {p R : ℕ}
@@ -349,39 +391,8 @@ private theorem exists_alternatingFormModel (p : ℕ) :
     (Module.finBasis ℂ W).equivFun.toContinuousLinearEquiv.trans
       (EuclideanSpace.equiv (Fin R) ℂ).symm
   let T := tangentBundleCore I₀ M
-  let C (L : V →L[ℝ] V) : (EuclideanSpace ℂ (Fin R)) →L[ℂ]
-      EuclideanSpace ℂ (Fin R) :=
-    LinearMap.toContinuousLinearMap
-      { toFun := fun a ↦ e ((e.symm a).compContinuousLinearMap L)
-        map_add' := by
-          intro a b
-          rw [e.symm.map_add, ← e.map_add]
-          apply congrArg e
-          ext v
-          rfl
-        map_smul' := by
-          intro c a
-          rw [e.symm.map_smul, RingHom.id_apply, ← e.map_smul]
-          apply congrArg e
-          ext v
-          rfl }
-  have hCsmooth : ContDiff ℝ ∞ C := by
-    let B (L : V →L[ℝ] V) : W →L[ℝ] W :=
-      ContinuousAlternatingMap.compContinuousLinearMapCLM L
-    have hB : ContDiff ℝ ∞ B := contDiff_iff_contDiffAt.mpr fun L ↦
-      (ContinuousAlternatingMap.analyticAt_compContinuousLinearMapCLM L).contDiffAt
-    -- Complex linear maps are smooth exactly when their real coordinate columns are.
-    let e₀ := EuclideanSpace.equiv (Fin R) ℂ
-    let cols := (e₀.arrowCongr (ContinuousLinearEquiv.refl ℂ
-      (EuclideanSpace ℂ (Fin R)))).trans (ContinuousLinearEquiv.piRing (Fin R))
-    have hc : ContDiff ℝ ∞ (fun L ↦ cols (C L)) := by
-      apply contDiff_pi.mpr
-      intro i
-      exact (e.toContinuousLinearMap.restrictScalars ℝ).contDiff.comp
-        (hB.clm_apply contDiff_const)
-    convert (cols.symm.toContinuousLinearMap.restrictScalars ℝ).contDiff.comp hc using 1
-    funext L
-    exact (cols.symm_apply_apply (C L)).symm
+  let C := alternatingFormCoordChange e
+  have hCsmooth := contDiff_alternatingFormCoordChange e
   let Z : VectorBundleCore ℂ M (EuclideanSpace ℂ (Fin R)) (atlas V M) :=
     { baseSet := T.baseSet
       isOpen_baseSet := T.isOpen_baseSet
@@ -695,13 +706,13 @@ private theorem isDifferentialOperator_exteriorDerivativeModel {p r q : ℕ}
     have hinner :=
       ((ContinuousLinearMap.compL ℂ S W W' (K a)).restrictScalars ℝ).contDiff
         |>.comp_contDiffOn hDa
-    let μ := (ContinuousLinearMap.compL ℂ S W' T).bilinearRestrictScalars ℝ
+    let μ := (ContinuousLinearMap.compL ℂ S W' T).bilinearRestrictScalars ℝ ℝ
     exact (μ.contDiff.comp_contDiffOn hB).clm_apply hinner
   have hC₁ (a : Fin n) : ContDiffOn ℝ ∞ (C₁ a) O := by
     have hinner :=
       ((ContinuousLinearMap.compL ℂ S W W' (K a)).restrictScalars ℝ).contDiff
         |>.comp_contDiffOn hA
-    let μ := (ContinuousLinearMap.compL ℂ S W' T).bilinearRestrictScalars ℝ
+    let μ := (ContinuousLinearMap.compL ℂ S W' T).bilinearRestrictScalars ℝ ℝ
     exact (μ.contDiff.comp_contDiffOn hB).clm_apply hinner
   let Q : CoordinateDifferentialOperator n r q 1 (c '' U) :=
     { coefficient := Fin.cases (fun _ ↦ C₀)

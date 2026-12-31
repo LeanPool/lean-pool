@@ -136,12 +136,12 @@ theorem cubeTorsionRepresentative_ae (v : ℕ) :
   have hU : IsOpenBoundedConvexDomain (wholeSpaceCube d v) :=
     isOpenBoundedConvexDomain_wholeSpaceCube d v
   have hdatum : boundedMeasurableToScalarL2 hU
-      ((A.measurable_cubeTorsionDatum v).comp measurable_subtype_coe)
+      ((A.measurable_cubeTorsionDatum v).comp measurable_subtypeVal)
       (fun y => A.abs_cubeTorsionDatum_le v y) =
       cubeOneL2 d v + (unitShift : ℝ) • A.cubeTorsionL2 v := by
     apply MeasureTheory.Lp.ext
     filter_upwards [boundedMeasurableToScalarL2_coeFn hU
-        ((A.measurable_cubeTorsionDatum v).comp measurable_subtype_coe)
+        ((A.measurable_cubeTorsionDatum v).comp measurable_subtypeVal)
         (fun y => A.abs_cubeTorsionDatum_le v y),
       MeasureTheory.Lp.coeFn_add (cubeOneL2 d v)
         ((unitShift : ℝ) • A.cubeTorsionL2 v),

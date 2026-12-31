@@ -90,21 +90,21 @@ private theorem tail_snoc_eq_snoc_tail {C : Type*} {n : ℕ}
 private def stateAfter {m n : ℕ} (v : Fin m → Bool)
     (y : Fin n → Bool) : Fin m → Bool :=
   fun i =>
-    if h : i.1 + n < m then
-      v ⟨i.1 + n, h⟩
+    if h : i.val + n < m then
+      v ⟨i.val + n, h⟩
     else
-      y ⟨i.1 + n - m, by omega⟩
+      y ⟨i.val + n - m, by omega⟩
 
 private theorem stateAfter_zero {m : ℕ} (v : Fin m → Bool)
     (y : Fin 0 → Bool) : stateAfter v y = v := by
   funext i
-  have hi : i.1 + 0 < m := by simp
+  have hi : i.val + 0 < m := by simp
   simp [stateAfter]
 
 private theorem stateAfter_memory {m : ℕ} (v y : Fin m → Bool) :
     stateAfter v y = y := by
   funext i
-  have hnot : ¬i.1 + m < m := by omega
+  have hnot : ¬i.val + m < m := by omega
   simp [stateAfter, hnot]
 
 private theorem stateAfter_cons {m n : ℕ} (v : Fin m → Bool)
@@ -115,45 +115,45 @@ private theorem stateAfter_cons {m n : ℕ} (v : Fin m → Bool)
   | zero => exact Subsingleton.elim _ _
   | succ k =>
       funext i
-      by_cases hdeep : i.1 + (n + 1) < k + 1
-      · have houter : i.1 + n < k + 1 := by omega
+      by_cases hdeep : i.val + (n + 1) < k + 1
+      · have houter : i.val + n < k + 1 := by omega
         have hidx :
-            (⟨i.1 + n, houter⟩ : Fin (k + 1)).succ =
-              (⟨i.1 + (n + 1), hdeep⟩ : Fin (k + 1)).castSucc := by
+            (⟨i.val + n, houter⟩ : Fin (k + 1)).succ =
+              (⟨i.val + (n + 1), hdeep⟩ : Fin (k + 1)).castSucc := by
           apply Fin.ext
           simp only [Fin.val_succ, Fin.val_castSucc]
           omega
         simp only [stateAfter, hdeep, houter, dite_eq_left, shiftState]
-        change v ⟨i.1 + (n + 1), hdeep⟩ =
+        change v ⟨i.val + (n + 1), hdeep⟩ =
           (Fin.snoc v y : Fin (k + 2) → Bool)
-            (⟨i.1 + n, houter⟩ : Fin (k + 1)).succ
+            (⟨i.val + n, houter⟩ : Fin (k + 1)).succ
         rw [hidx, Fin.snoc_castSucc]
-      · by_cases houter : i.1 + n < k + 1
-        · have heq : i.1 + n = k := by omega
+      · by_cases houter : i.val + n < k + 1
+        · have heq : i.val + n = k := by omega
           have hleftIndex :
-              (⟨i.1 + (n + 1) - (k + 1), by omega⟩ : Fin (n + 1)) = 0 := by
+              (⟨i.val + (n + 1) - (k + 1), by omega⟩ : Fin (n + 1)) = 0 := by
             apply Fin.ext
-            change i.1 + (n + 1) - (k + 1) = 0
+            change i.val + (n + 1) - (k + 1) = 0
             omega
           have hrightIndex :
-              (⟨i.1 + n, houter⟩ : Fin (k + 1)).succ = Fin.last (k + 1) := by
+              (⟨i.val + n, houter⟩ : Fin (k + 1)).succ = Fin.last (k + 1) := by
             apply Fin.ext
-            change i.1 + n + 1 = k + 1
+            change i.val + n + 1 = k + 1
             omega
           simp only [stateAfter, hdeep, houter, dite_eq_left, shiftState]
           simp only [dite_eq_right not_false]
           rw [hleftIndex, Fin.cons_zero]
           change y = (Fin.snoc v y : Fin (k + 2) → Bool)
-            (⟨i.1 + n, houter⟩ : Fin (k + 1)).succ
+            (⟨i.val + n, houter⟩ : Fin (k + 1)).succ
           rw [hrightIndex, Fin.snoc_last]
-        · have hleft : ¬i.1 + (n + 1) < k + 1 := by omega
-          let j : Fin n := ⟨i.1 + n - (k + 1), by omega⟩
+        · have hleft : ¬i.val + (n + 1) < k + 1 := by omega
+          let j : Fin n := ⟨i.val + n - (k + 1), by omega⟩
           have hindex :
-              (⟨i.1 + (n + 1) - (k + 1), by omega⟩ : Fin (n + 1)) =
+              (⟨i.val + (n + 1) - (k + 1), by omega⟩ : Fin (n + 1)) =
                 j.succ := by
             apply Fin.ext
-            change i.1 + (n + 1) - (k + 1) =
-              (i.1 + n - (k + 1)) + 1
+            change i.val + (n + 1) - (k + 1) =
+              (i.val + n - (k + 1)) + 1
             omega
           simp only [stateAfter, hleft, houter]
           simp only [dite_eq_right not_false]

@@ -67,7 +67,7 @@ theorem DL2_inner_toLp {n : ℕ} (z : Fin n → ℝ) (e : EuclideanSpace ℝ (Fi
     map_add' := fun _ _ => rfl
     map_smul' := fun _ _ => rfl
     cont := (continuous_snd.comp (WithLp.prod_continuous_ofLp _ _ _)).comp
-      continuous_subtype_val }
+      continuous_subtypeVal }
 
 theorem DL2_gradCLM_apply {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {p : ℝ}
     [Fact (1 ≤ p)] (w : SobolevSpace Ω p) : dl2GradCLM Ω p w = w.grad :=
@@ -204,7 +204,7 @@ theorem levelDatum_in_dual {n : ℕ} (hn : 2 ≤ n) (Ω : TopologicalSpace.Opens
           L w = ∫ᵛ x, wt (x : Fin n → ℝ) ∂<•α := by
     intro w hw wt hwt hwte
     obtain ⟨-, hId, hIp, hIm, heq⟩ :=
-      hlaw k hk (w : SobolevSpace Ω p) w.2 hw wt hwt hwte
+      hlaw k hk (w : SobolevSpace Ω p) w.property hw wt hwt hwte
     have hIp' : (βp k : Measure ↥(Problem.dirichlet.carrier Ω)).toSignedMeasure.Integrable
         (fun x => wt (x : Fin n → ℝ)) := by
       simpa [VectorMeasure.Integrable] using hIp

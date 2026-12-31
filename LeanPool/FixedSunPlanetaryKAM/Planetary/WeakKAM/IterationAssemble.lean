@@ -39,27 +39,27 @@ theorem selectionIteration_of_step (d : SelectionData n) (f : SelectionPhaseC n 
       ∃ c' : SelectionChain n, ChainAgree ν c c' ∧ IterPrefix d f a c' (ν + 1)) :
     Nonempty (SelectionIteration d f a) := by
   let seq : (ν : ℕ) → {c : SelectionChain n // IterPrefix d f a c ν} := fun ν =>
-    Nat.rec ⟨c₀, h0⟩ (fun ν p => ⟨Classical.choose (hstep ν p.1 p.2),
-      (Classical.choose_spec (hstep ν p.1 p.2)).2⟩) ν
-  have hag : ∀ ν, ChainAgree ν (seq ν).1 (seq (ν + 1)).1 := fun ν =>
-    (Classical.choose_spec (hstep ν (seq ν).1 (seq ν).2)).1
-  have hle : ∀ m m', m ≤ m' → ChainAgree m (seq m).1 (seq m').1 := by
+    Nat.rec ⟨c₀, h0⟩ (fun ν p => ⟨Classical.choose (hstep ν p.val p.property),
+      (Classical.choose_spec (hstep ν p.val p.property)).2⟩) ν
+  have hag : ∀ ν, ChainAgree ν (seq ν).val (seq (ν + 1)).val := fun ν =>
+    (Classical.choose_spec (hstep ν (seq ν).val (seq ν).property)).1
+  have hle : ∀ m m', m ≤ m' → ChainAgree m (seq m).val (seq m').val := by
     intro m m' h
     induction m', h using Nat.le_induction with
     | base => exact ChainAgree.refl _ _
     | succ m' hm ih => exact ih.trans ((hag m').mono hm)
   let F : SelectionChain n :=
-    { K := fun j => (seq j).1.K j
-      Δω := fun j => (seq (j + 1)).1.Δω j
-      Δh := fun j => (seq (j + 1)).1.Δh j
-      X := fun j => (seq (j + 1)).1.X j
-      R := fun j => (seq j).1.R j }
-  have hF : ∀ m, ChainAgree m (seq m).1 F := fun m =>
+    { K := fun j => (seq j).val.K j
+      Δω := fun j => (seq (j + 1)).val.Δω j
+      Δh := fun j => (seq (j + 1)).val.Δh j
+      X := fun j => (seq (j + 1)).val.X j
+      R := fun j => (seq j).val.R j }
+  have hF : ∀ m, ChainAgree m (seq m).val F := fun m =>
     ⟨fun j hj => ((hle j m hj).K j le_rfl).symm, fun j hj => ((hle j m hj).R j le_rfl).symm,
       fun j hj => ((hle (j + 1) m hj).Δω j (Nat.lt_succ_self j)).symm,
       fun j hj => ((hle (j + 1) m hj).Δh j (Nat.lt_succ_self j)).symm,
       fun j hj => ((hle (j + 1) m hj).X j (Nat.lt_succ_self j)).symm⟩
-  have hP : ∀ m, IterPrefix d f a F m := fun m => (seq m).2.transfer (hF m)
+  have hP : ∀ m, IterPrefix d f a F m := fun m => (seq m).property.transfer (hF m)
   have hpre : ∀ ν, IterPre d f a F ν := fun ν => ((hP ν) ν le_rfl).1
   have hpost : ∀ ν, IterPost d a F ν := fun ν =>
     (((hP (ν + 1)) ν (Nat.le_succ ν)).2 (Nat.lt_succ_self ν))

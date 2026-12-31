@@ -53,7 +53,7 @@ theorem FourierCalculus.unitTorusRepresentative_mem_closedCell {d : ℕ}
   simp only [FourierCalculus.closedCell, Set.mem_pi, mem_univ, forall_true_left]
   intro i
   have hi : unitTorusRepresentative d x i ∈ Set.Ioc (0 : ℝ) 1 := by
-    simpa [unitTorusRepresentative] using (AddCircle.equivIoc (1 : ℝ) 0 (x i)).2
+    simpa [unitTorusRepresentative] using (AddCircle.equivIoc (1 : ℝ) 0 (x i)).property
   exact ⟨le_of_lt hi.1, hi.2⟩
 
 /-- The canonical torus representative is measurable as a map to Euclidean coordinates. -/
@@ -64,7 +64,7 @@ theorem measurable_unitTorusRepresentative (d : ℕ) :
     funext x i
     rfl
   rw [heq]
-  exact measurable_subtype_coe.comp
+  exact measurable_subtypeVal.comp
     (UnitAddTorus.measurableEquivPiIoc (fun _ : Fin d => (0 : ℝ))).measurable
 
 theorem measurable_periodicToTorus {d : ℕ} {f : Vec d → ℂ} (hf : Continuous f) :
@@ -107,7 +107,7 @@ theorem torusCharacter_contDiff {d : ℕ} (k : Fin d → ℤ) :
       ∏ i : Fin d, Complex.exp (2 * Real.pi * Complex.I * (-(k i : ℂ)) * x i) := by
     funext x
     simp only [torusCharacter, UnitAddTorus.mFourier, ContinuousMap.coe_mk,
-      toUnitTorus, fourier_coe_apply]
+      toUnitTorus, AddCircle.fourier_coe_apply]
     apply Finset.prod_congr rfl
     intro i hi
     congr 1
@@ -194,8 +194,8 @@ theorem hasSum_sq_smoothFourierCoeff {d : ℕ} {f : Vec d → ℂ}
 theorem FourierCalculus.torusCharacter_line_eq {n : ℕ} (i : Fin (n + 1))
     (k : Fin (n + 1) → ℤ) (z : Vec n) (t : ℝ) :
     torusCharacter k (i.insertNth t z) =
-      fourier (-(k i)) (t : UnitAddCircle) *
-        ∏ j : Fin n, fourier (-(k (i.succAbove j))) (z j : UnitAddCircle) := by
+      AddCircle.fourier (-(k i)) (t : UnitAddCircle) *
+        ∏ j : Fin n, AddCircle.fourier (-(k (i.succAbove j))) (z j : UnitAddCircle) := by
   simp [torusCharacter, UnitAddTorus.mFourier, ContinuousMap.coe_mk,
     toUnitTorus, i.prod_univ_succAbove]
 
@@ -205,12 +205,12 @@ theorem FourierCalculus.torusCharacter_line_hasDerivAt {n : ℕ} (i : Fin (n + 1
       ((-2 * Real.pi * Complex.I * (k i : ℂ)) *
         torusCharacter k (i.insertNth t z)) t := by
   let c : ℂ := ∏ j : Fin n,
-    fourier (-(k (i.succAbove j))) (z j : UnitAddCircle)
+    AddCircle.fourier (-(k (i.succAbove j))) (z j : UnitAddCircle)
   have hline : ∀ s, torusCharacter k (i.insertNth s z) =
-      fourier (-(k i)) (s : UnitAddCircle) * c := by
+      AddCircle.fourier (-(k i)) (s : UnitAddCircle) * c := by
     intro s
     simpa [c] using FourierCalculus.torusCharacter_line_eq i k z s
-  have h := (hasDerivAt_fourier_neg (T := 1) (k i) t).mul_const c
+  have h := (AddCircle.hasDerivAt_fourier_neg (T := 1) (k i) t).mul_const c
   convert h using 1
   · exact funext hline
   · rw [hline t]

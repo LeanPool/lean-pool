@@ -55,13 +55,13 @@ theorem degree (L : IntermediateField C F) (g : J → F)
   intro T
   apply le_of_not_gt
   intro small
-  have card : ((Fintype.card J+1:ℕ):Cardinal) ≤ #T.1 := by
+  have card : ((Fintype.card J+1:ℕ):Cardinal) ≤ #T.val := by
     rw [Nat.cast_add_one]
     exact Cardinal.add_one_le_of_lt small
   obtain ⟨e⟩ := (Cardinal.le_def _ _).mp
-    (show #(Fin (Fintype.card J+1))≤#T.1 from by simpa only [Cardinal.mk_fin] using card)
+    (show #(Fin (Fintype.card J+1))≤#T.val from by simpa only [Cardinal.mk_fin] using card)
   let x : Fin (Fintype.card J+1) → L := fun i => (e i).val
-  have independent : AlgebraicIndependent C x := T.2.comp e e.injective
+  have independent : AlgebraicIndependent C x := T.property.comp e e.injective
   have inAmbient : AlgebraicIndependent C (L.val ∘ x) :=
     independent.map' (f:=L.val) L.val.injective
   have n : Fintype.card (Fin (Fintype.card J+1)) ≤ Fintype.card J :=

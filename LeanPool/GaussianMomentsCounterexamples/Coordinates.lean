@@ -80,8 +80,7 @@ theorem naturalP3_support : naturalP3.support =
   · subst d; norm_num [mem_support_iff, map_add, coeff_monomial, exp3_inj]
   by_cases h₅ : d = exp3 0 2 2
   · subst d; norm_num [mem_support_iff, map_add, coeff_monomial, exp3_inj]
-  simp [mem_support_iff, coeff_monomial, h₁, h₂, h₃, h₄, h₅,
-    Ne.symm h₁, Ne.symm h₂, Ne.symm h₃, Ne.symm h₄, Ne.symm h₅]
+  simp [mem_support_iff, coeff_monomial, h₁, h₂, h₃, h₄, h₅]
 
 theorem naturalP3_support_card : naturalP3.support.card = 5 := by
   rw [naturalP3_support]
@@ -123,8 +122,7 @@ theorem naturalP4_support : naturalP4.support =
   · subst d; norm_num [mem_support_iff, map_add, coeff_monomial, exp4_inj]
   by_cases h5 : d = exp4 0 0 1 1
   · subst d; norm_num [mem_support_iff, map_add, coeff_monomial, exp4_inj]
-  simp [mem_support_iff, coeff_monomial, h0, h1, h2, h3, h4, h5,
-    Ne.symm h0, Ne.symm h1, Ne.symm h2, Ne.symm h3, Ne.symm h4, Ne.symm h5]
+  simp [mem_support_iff, coeff_monomial, h0, h1, h2, h3, h4, h5]
 
 theorem naturalP4_support_card : naturalP4.support.card = 6 := by
   rw [naturalP4_support]

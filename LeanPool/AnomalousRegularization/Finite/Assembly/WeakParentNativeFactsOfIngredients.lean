@@ -131,24 +131,24 @@ quantitative source jets. These are the four analytic fields of
 `WeakParentNativeFactsStatement`. -/
 structure WeakParentNativeCoefficientFacts {B : WeakParentBase} {R : WeakParentMenu B}
     {sX sZ : ℕ} (C : WeakParentCase R sX sZ) (Cj : ℕ → ℕ → ℝ) : Prop where
-  transverse : ∀ slot v u d, ∀ γ ∈ windowEdges (weakSlotLeft C.D C.i slot.1)
-      (weakSlotRight C.D C.i slot.1) (weakPositiveNativeData C.i C.G slot).edge v u d,
-    ∀ α, IsTransverseOn (pulseParallel slot.1)
-      (Set.Icc (weakSlotLeft C.D C.i slot.1) (weakSlotRight C.D C.i slot.1)) (γ.coeff α)
-  measurable : ∀ slot v u d, ∀ γ ∈ windowEdges (weakSlotLeft C.D C.i slot.1)
-      (weakSlotRight C.D C.i slot.1) (weakPositiveNativeData C.i C.G slot).edge v u d,
+  transverse : ∀ slot v u d, ∀ γ ∈ windowEdges (weakSlotLeft C.D C.i slot.val)
+      (weakSlotRight C.D C.i slot.val) (weakPositiveNativeData C.i C.G slot).edge v u d,
+    ∀ α, IsTransverseOn (pulseParallel slot.val)
+      (Set.Icc (weakSlotLeft C.D C.i slot.val) (weakSlotRight C.D C.i slot.val)) (γ.coeff α)
+  measurable : ∀ slot v u d, ∀ γ ∈ windowEdges (weakSlotLeft C.D C.i slot.val)
+      (weakSlotRight C.D C.i slot.val) (weakPositiveNativeData C.i C.G slot).edge v u d,
     ∀ α X z, Measurable fun t => γ.coeff α t X z
-  smooth : ∀ slot v u d, ∀ γ ∈ windowEdges (weakSlotLeft C.D C.i slot.1)
-      (weakSlotRight C.D C.i slot.1) (weakPositiveNativeData C.i C.G slot).edge v u d,
-    ∀ α, ∀ t ∈ Set.Icc (weakSlotLeft C.D C.i slot.1) (weakSlotRight C.D C.i slot.1),
+  smooth : ∀ slot v u d, ∀ γ ∈ windowEdges (weakSlotLeft C.D C.i slot.val)
+      (weakSlotRight C.D C.i slot.val) (weakPositiveNativeData C.i C.G slot).edge v u d,
+    ∀ α, ∀ t ∈ Set.Icc (weakSlotLeft C.D C.i slot.val) (weakSlotRight C.D C.i slot.val),
       IsBoxSmooth (weakParentSlow R + 4 * (R.J * R.R + 1) * (R.N + weakParentCap R) ^ 2)
         (max (weakParentFast R) (weakParentFast R + 2) + R.J * R.R * weakParentCap R +
           2 * R.N + 2 * weakParentCap R) (γ.coeff α t)
   source : ∀ S : ℝ, HasRealSchurBudget (weakParentPrice C) S → ∀ slot,
     IsScaledJetEnvelope (weakParentMass C)
-      (windowEdges (weakSlotLeft C.D C.i slot.1) (weakSlotRight C.D C.i slot.1)
+      (windowEdges (weakSlotLeft C.D C.i slot.val) (weakSlotRight C.D C.i slot.val)
         (weakPositiveNativeData C.i C.G slot).edge)
-      (Set.Icc (weakSlotLeft C.D C.i slot.1) (weakSlotRight C.D C.i slot.1)) 1 Cj
+      (Set.Icc (weakSlotLeft C.D C.i slot.val) (weakSlotRight C.D C.i slot.val)) 1 Cj
       (weakParentSlow R + 4 * (R.J * R.R + 1) * (R.N + weakParentCap R) ^ 2)
       (max (weakParentFast R) (weakParentFast R + 2) + R.J * R.R * weakParentCap R +
         2 * R.N + 2 * weakParentCap R) (weakParentPrice C) S
@@ -168,7 +168,7 @@ theorem weak_parent_native_facts_of_coefficients {B : WeakParentBase} {R : WeakP
   refine {
     cap_nonempty := weak_parent_case_cap C
     empty_zero := weak_parent_case_empty_zero C
-    mass_pos := fun v => WeakEntryProofs.weakMass_pos C.D R.N R.J R.η R.hN R.hJ heps v.1
+    mass_pos := fun v => WeakEntryProofs.weakMass_pos C.D R.N R.J R.η R.hN R.hJ heps v.val
     depth := WeakEntryProofs.weakConstruction_depth C.PW
       (⟨R.N, R.R, sX, sZ, R.η, C.M + R.J⟩ : WeakMenu) C.M R.J 0
       (C.D.termRW R.σ C.M) C.stage C.construction C.i C.hi.le C.hiJ

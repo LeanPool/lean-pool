@@ -41,7 +41,7 @@ theorem phaseExp_zsmul (p : ℝ) (n : ℤ) :
     phaseExp ((n:ℝ)*p)=(phaseExp p)^n := by
   unfold phaseExp
   push_cast
-  rw [mul_assoc,Complex.exp_int_mul]
+  rw [mul_assoc,Complex.exp_intCast_mul]
 
 /-- Pointwise integer powers satisfy the actual logarithmic-power lower
 bound with the global defect of the single original phase. No summability
@@ -57,8 +57,8 @@ theorem circle_global_integer_of_lift (f : C(AddCircle T, ℂ))
             (intPower f hf n)^8 := by
   classical
   intro n hl
-  by_cases hs : Summable (fun k=>‖fourierCoeff (intPower f hf n) k‖)
-  · let c : ℤ→ℂ := fourierCoeff (intPower f hf n)
+  by_cases hs : Summable (fun k=>‖AddCircle.fourierCoeff (intPower f hf n) k‖)
+  · let c : ℤ→ℂ := AddCircle.fourierCoeff (intPower f hf n)
     let μ := spectralMeasure c
     let : IsFiniteMeasure μ := spectralMeasure_finite c hs
     let M := ∑' k,‖c k‖
@@ -123,7 +123,7 @@ theorem phaseExp_add (a b : ℝ) : phaseExp (a+b)=phaseExp a*phaseExp b := by
   rw [add_mul,Complex.exp_add]
 
 theorem phaseExp_character (k : ℤ) (x : ℝ) :
-    phaseExp ((k:ℝ)*x)=fourier k (x:AddCircle T) := by
+    phaseExp ((k:ℝ)*x)=AddCircle.fourier k (x:AddCircle T) := by
   rw [fourier_circle_char]
   unfold χ phaseExp
   congr 1
@@ -134,7 +134,7 @@ theorem phaseExp_character (k : ℤ) (x : ℝ) :
 the actual Haar Fourier character on the quotient circle. -/
 theorem integer_affine_iff_scalar_character (f : C(AddCircle T, ℂ)) :
     (∃ k : ℤ,∃ b : ℝ,∀ x:ℝ,f (x:AddCircle T)=phaseExp ((k:ℝ)*x+b)) ↔
-    (∃ k : ℤ,∃ z:ℂ,‖z‖=1 ∧ ∀ y:AddCircle T,f y=z*fourier k y) := by
+    (∃ k : ℤ,∃ z:ℂ,‖z‖=1 ∧ ∀ y:AddCircle T,f y=z*AddCircle.fourier k y) := by
   constructor
   · rintro ⟨k,b,h⟩
     refine ⟨k,phaseExp b,?_,?_⟩

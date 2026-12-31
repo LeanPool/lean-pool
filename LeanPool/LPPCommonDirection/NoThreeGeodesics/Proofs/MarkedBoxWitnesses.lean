@@ -42,7 +42,7 @@ structure MarkedBoxWitness
     (hpos : HasPositivePartMomentAbove μ 4) (g : DifferentiableShape)
     (Q : GeodesicBusemannProcess μ g hμ
       (has_absolute_moment_above_two_of_part_moments μ hneg hpos))
-    (hShape : IsShapeFunction μ g.1) (D : Set Direction)
+    (hShape : IsShapeFunction μ g.val) (D : Set Direction)
     (ζ₁ ζ₂ : Direction) (δ : ℚ) (ω : WeightEnvironment)
     (hω : ω ∈ signEqualityEvent Q.toDirectionIndexedBusemannProcess D)
     (z : Lattice) where
@@ -53,16 +53,16 @@ The geodesic ray escapes in both coordinates, so its Busemann function A_π exis
   ray : GeodesicBusemannRay ω
   /-- The gradient face that directs this ray, equation `eq:mark`. -/
   direction : Direction
-  face_directed : IsFaceDirected g direction ray.1
+  face_directed : IsFaceDirected g direction ray.val
   /-- Strict bracketing of the witness face, equation `eq:mark`. -/
   before : TiltStrictlyBefore (directionTilt g ζ₁) (directionTilt g direction)
   after : TiltStrictlyBefore (directionTilt g direction) (directionTilt g ζ₂)
   /-- The recovering cocycle associated to this ray, equation `eq:Api`. -/
   field : RecoveringCocycle ω
-  version_eq_field : geodesicBusemannVersion ω ray.1 = field.1
+  version_eq_field : geodesicBusemannVersion ω ray.val = field.val
   /-- The marked Jacobian inequality with the same `A_π` field, equation `eq:mark`. -/
   lt_jacobian : (δ : ℝ) <
-    J[B⁻[Q.toDirectionIndexedBusemannProcess,direction] ω, field.1,
+    J[B⁻[Q.toDirectionIndexedBusemannProcess,direction] ω, field.val,
       B⁺[Q.toDirectionIndexedBusemannProcess, direction] ω] z
 
 /-- A witness to `eq:mark` determines a ray, its directing face, and its Busemann function A_π. -/
@@ -72,7 +72,7 @@ theorem markedBoxWitness_of_mem
     (hpos : HasPositivePartMomentAbove μ 4) (g : DifferentiableShape)
     (Q : GeodesicBusemannProcess μ g hμ
       (has_absolute_moment_above_two_of_part_moments μ hneg hpos))
-    (hShape : IsShapeFunction μ g.1) (D : Set Direction)
+    (hShape : IsShapeFunction μ g.val) (D : Set Direction)
     (ζ₁ ζ₂ : Direction) (δ : ℚ) (ω : WeightEnvironment)
     (hω : ω ∈ signEqualityEvent Q.toDirectionIndexedBusemannProcess D)
     (z : Lattice)
@@ -109,9 +109,9 @@ theorem markedBoxWitness_of_mem
   let field : RecoveringCocycle ω :=
     ⟨geodesicBusemannAlong env ray,
       ⟨hCharacterization.1.2.1, hCharacterization.1.2.2.1⟩⟩
-  have hFieldVersion : geodesicBusemannVersion ω πσ = field.1 := hVersion
+  have hFieldVersion : geodesicBusemannVersion ω πσ = field.val := hVersion
   have hJacobian : (δ : ℝ) <
-      J[B⁻[Q.toDirectionIndexedBusemannProcess,ξ] ω, field.1,
+      J[B⁻[Q.toDirectionIndexedBusemannProcess,ξ] ω, field.val,
         B⁺[Q.toDirectionIndexedBusemannProcess, ξ] ω] z := by
     rw [← hFieldVersion]
     exact hJ
@@ -122,11 +122,11 @@ theorem gFace_left_eq_implies_eq
     (g : DifferentiableShape) (left right : Direction → Direction)
     (hFace : ∀ ξ : Direction,
       IsCompact (gFace g ξ) ∧
-        gFace g ξ = {ζ | (left ξ).1.1 ≤ ζ.1.1 ∧ ζ.1.1 ≤ (right ξ).1.1} ∧
-        (left ξ).1.1 ≤ ξ.1.1 ∧ ξ.1.1 ≤ (right ξ).1.1)
+        gFace g ξ = {ζ | (left ξ).val.1 ≤ ζ.val.1 ∧ ζ.val.1 ≤ (right ξ).val.1} ∧
+        (left ξ).val.1 ≤ ξ.val.1 ∧ ξ.val.1 ≤ (right ξ).val.1)
     (hSeparate : ∀ ξ ζ : Direction,
       gFace g ξ = gFace g ζ ∨ Disjoint (gFace g ξ) (gFace g ζ))
-    (ξ ζ : Direction) (hleft : (left ξ).1.1 = (left ζ).1.1) :
+    (ξ ζ : Direction) (hleft : (left ξ).val.1 = (left ζ).val.1) :
     gFace g ξ = gFace g ζ := by
   rcases hFace ξ with ⟨_, hIntervalξ, hBoundsξ⟩
   rcases hFace ζ with ⟨_, hIntervalζ, hBoundsζ⟩
@@ -137,9 +137,9 @@ theorem gFace_left_eq_implies_eq
       refine ⟨?_, ?_⟩
       · exact le_of_eq hleft
       · calc
-          (left ζ).1.1 = (left ξ).1.1 := hleft.symm
-          _ ≤ ξ.1.1 := hBoundsξ.1
-          _ ≤ (right ξ).1.1 := hBoundsξ.2
+          (left ζ).val.1 = (left ξ).val.1 := hleft.symm
+          _ ≤ ξ.val.1 := hBoundsξ.1
+          _ ≤ (right ξ).val.1 := hBoundsξ.2
     have hLeftζInζ : left ζ ∈ gFace g ζ := by
       rw [hIntervalζ]
       exact ⟨le_rfl, le_trans hBoundsζ.1 hBoundsζ.2⟩
@@ -151,16 +151,16 @@ theorem gFace_eq_implies_left_eq
     (g : DifferentiableShape) (left right : Direction → Direction)
     (hFace : ∀ ξ : Direction,
       IsCompact (gFace g ξ) ∧
-        gFace g ξ = {ζ | (left ξ).1.1 ≤ ζ.1.1 ∧ ζ.1.1 ≤ (right ξ).1.1} ∧
-        (left ξ).1.1 ≤ ξ.1.1 ∧ ξ.1.1 ≤ (right ξ).1.1)
+        gFace g ξ = {ζ | (left ξ).val.1 ≤ ζ.val.1 ∧ ζ.val.1 ≤ (right ξ).val.1} ∧
+        (left ξ).val.1 ≤ ξ.val.1 ∧ ξ.val.1 ≤ (right ξ).val.1)
     (ξ ζ : Direction) (heq : gFace g ξ = gFace g ζ) :
-    (left ξ).1.1 = (left ζ).1.1 := by
+    (left ξ).val.1 = (left ζ).val.1 := by
   have hIntervalξ (η : Direction) :
-      η ∈ gFace g ξ ↔ (left ξ).1.1 ≤ η.1.1 ∧ η.1.1 ≤ (right ξ).1.1 := by
+      η ∈ gFace g ξ ↔ (left ξ).val.1 ≤ η.val.1 ∧ η.val.1 ≤ (right ξ).val.1 := by
     rw [(hFace ξ).2.1]
     rfl
   have hIntervalζ (η : Direction) :
-      η ∈ gFace g ξ ↔ (left ζ).1.1 ≤ η.1.1 ∧ η.1.1 ≤ (right ζ).1.1 := by
+      η ∈ gFace g ξ ↔ (left ζ).val.1 ≤ η.val.1 ∧ η.val.1 ≤ (right ζ).val.1 := by
     rw [heq, (hFace ζ).2.1]
     rfl
   have hNonempty : ∃ η : Direction, η ∈ gFace g ξ :=
@@ -174,18 +174,18 @@ theorem gFace_right_lt_left_of_left_lt
     (g : DifferentiableShape) (left right : Direction → Direction)
     (hFace : ∀ ξ : Direction,
       IsCompact (gFace g ξ) ∧
-        gFace g ξ = {ζ | (left ξ).1.1 ≤ ζ.1.1 ∧ ζ.1.1 ≤ (right ξ).1.1} ∧
-        (left ξ).1.1 ≤ ξ.1.1 ∧ ξ.1.1 ≤ (right ξ).1.1)
+        gFace g ξ = {ζ | (left ξ).val.1 ≤ ζ.val.1 ∧ ζ.val.1 ≤ (right ξ).val.1} ∧
+        (left ξ).val.1 ≤ ξ.val.1 ∧ ξ.val.1 ≤ (right ξ).val.1)
     (hSeparate : ∀ ξ ζ : Direction,
       gFace g ξ = gFace g ζ ∨ Disjoint (gFace g ξ) (gFace g ζ))
-    (ξ ζ : Direction) (hleft : (left ξ).1.1 < (left ζ).1.1) :
-    (right ξ).1.1 < (left ζ).1.1 := by
+    (ξ ζ : Direction) (hleft : (left ξ).val.1 < (left ζ).val.1) :
+    (right ξ).val.1 < (left ζ).val.1 := by
   rcases hFace ξ with ⟨_, hIntervalξ, _hBoundsξ⟩
   rcases hSeparate ξ ζ with heq | hdisjoint
   · have hleftEq := gFace_eq_implies_left_eq g left right hFace ξ ζ heq
     exact False.elim ((ne_of_lt hleft) hleftEq)
   · by_contra hnot
-    have hleftLe : (left ζ).1.1 ≤ (right ξ).1.1 := le_of_not_gt hnot
+    have hleftLe : (left ζ).val.1 ≤ (right ξ).val.1 := le_of_not_gt hnot
     have hLeftζInξ : left ζ ∈ gFace g ξ := by
       rw [hIntervalξ]
       exact ⟨le_of_lt hleft, hleftLe⟩
@@ -201,21 +201,21 @@ theorem direction_coordinate_lt_of_tilt
     (g : DifferentiableShape) (left right : Direction → Direction)
     (hFace : ∀ ξ : Direction,
       IsCompact (gFace g ξ) ∧
-        gFace g ξ = {ζ | (left ξ).1.1 ≤ ζ.1.1 ∧ ζ.1.1 ≤ (right ξ).1.1} ∧
-        (left ξ).1.1 ≤ ξ.1.1 ∧ ξ.1.1 ≤ (right ξ).1.1)
+        gFace g ξ = {ζ | (left ξ).val.1 ≤ ζ.val.1 ∧ ζ.val.1 ≤ (right ξ).val.1} ∧
+        (left ξ).val.1 ≤ ξ.val.1 ∧ ξ.val.1 ≤ (right ξ).val.1)
     (hTilt : ∀ ξ ζ : Direction,
       (((directionTilt g ξ).1 ≤ (directionTilt g ζ).1 ∧
           (directionTilt g ζ).2 ≤ (directionTilt g ξ).2) ∧
         directionTilt g ξ ≠ directionTilt g ζ) ↔
-      (right ξ).1.1 < (left ζ).1.1)
+      (right ξ).val.1 < (left ζ).val.1)
     (ξ ζ : Direction)
     (h : TiltStrictlyBefore (directionTilt g ξ) (directionTilt g ζ)) :
-    ξ.1.1 < ζ.1.1 := by
+    ξ.val.1 < ζ.val.1 := by
   have hEndpoints := (hTilt ξ ζ).mp ⟨⟨h.1, h.2.1⟩, h.2.2⟩
   calc
-    ξ.1.1 ≤ (right ξ).1.1 := (hFace ξ).2.2.2
-    _ < (left ζ).1.1 := hEndpoints
-    _ ≤ ζ.1.1 := (hFace ζ).2.2.1
+    ξ.val.1 ≤ (right ξ).val.1 := (hFace ξ).2.2.2
+    _ < (left ζ).val.1 := hEndpoints
+    _ ≤ ζ.val.1 := (hFace ζ).2.2.1
 
 /--
 The sum of spans of finitely many ordered disjoint face intervals is at most the bracket span,
@@ -226,26 +226,26 @@ theorem sum_face_spans_le
     (n : ℕ) (indices : Finset ι)
     (faceLeft faceRight : ι → RecoveringCocycle ω)
     (lower upper : RecoveringCocycle ω)
-    (hEndpoints : cocycleSoutheastLE lower.1 upper.1)
-    (hStart : ∀ i ∈ indices, cocycleSoutheastLE lower.1 (faceLeft i).1)
+    (hEndpoints : cocycleSoutheastLE lower.val upper.val)
+    (hStart : ∀ i ∈ indices, cocycleSoutheastLE lower.val (faceLeft i).val)
     (hWithin : ∀ i ∈ indices,
-      cocycleSoutheastLE (faceLeft i).1 (faceRight i).1)
-    (hEnd : ∀ i ∈ indices, cocycleSoutheastLE (faceRight i).1 upper.1)
+      cocycleSoutheastLE (faceLeft i).val (faceRight i).val)
+    (hEnd : ∀ i ∈ indices, cocycleSoutheastLE (faceRight i).val upper.val)
     (hCross : ∀ i ∈ indices, ∀ j ∈ indices, i < j →
-      cocycleSoutheastLE (faceRight i).1 (faceLeft j).1) :
-    (∑ i ∈ indices, cocycleSpan (faceLeft i).1 (faceRight i).1 n) ≤
-      cocycleSpan lower.1 upper.1 n := by
+      cocycleSoutheastLE (faceRight i).val (faceLeft j).val) :
+    (∑ i ∈ indices, cocycleSpan (faceLeft i).val (faceRight i).val n) ≤
+      cocycleSpan lower.val upper.val n := by
   classical
   suffices hAll : ∀ k, ∀ (s : Finset ι), s.card = k →
       ∀ (lo hi : RecoveringCocycle ω),
-        cocycleSoutheastLE lo.1 hi.1 →
-        (∀ i ∈ s, cocycleSoutheastLE lo.1 (faceLeft i).1) →
-        (∀ i ∈ s, cocycleSoutheastLE (faceLeft i).1 (faceRight i).1) →
-        (∀ i ∈ s, cocycleSoutheastLE (faceRight i).1 hi.1) →
+        cocycleSoutheastLE lo.val hi.val →
+        (∀ i ∈ s, cocycleSoutheastLE lo.val (faceLeft i).val) →
+        (∀ i ∈ s, cocycleSoutheastLE (faceLeft i).val (faceRight i).val) →
+        (∀ i ∈ s, cocycleSoutheastLE (faceRight i).val hi.val) →
         (∀ i ∈ s, ∀ j ∈ s, i < j →
-          cocycleSoutheastLE (faceRight i).1 (faceLeft j).1) →
-        (∑ i ∈ s, cocycleSpan (faceLeft i).1 (faceRight i).1 n) ≤
-          cocycleSpan lo.1 hi.1 n from
+          cocycleSoutheastLE (faceRight i).val (faceLeft j).val) →
+        (∑ i ∈ s, cocycleSpan (faceLeft i).val (faceRight i).val n) ≤
+          cocycleSpan lo.val hi.val n from
     hAll indices.card indices rfl lower upper hEndpoints hStart hWithin hEnd hCross
   intro k
   induction k using Nat.strong_induction_on with
@@ -263,12 +263,12 @@ theorem sum_face_spans_le
           have hle := Finset.min'_le s b hb'.2
           exact lt_of_le_of_ne hle hb'.1.symm
         have hsum :
-            (∑ i ∈ s, cocycleSpan (faceLeft i).1 (faceRight i).1 n) =
-              cocycleSpan (faceLeft a).1 (faceRight a).1 n +
-                ∑ i ∈ rest, cocycleSpan (faceLeft i).1 (faceRight i).1 n := by
+            (∑ i ∈ s, cocycleSpan (faceLeft i).val (faceRight i).val n) =
+              cocycleSpan (faceLeft a).val (faceRight a).val n +
+                ∑ i ∈ rest, cocycleSpan (faceLeft i).val (faceRight i).val n := by
           simpa only [rest] using
             (Finset.add_sum_erase s
-              (fun i => cocycleSpan (faceLeft i).1 (faceRight i).1 n) ha).symm
+              (fun i => cocycleSpan (faceLeft i).val (faceRight i).val n) ha).symm
         have hRest := ih rest.card hrestCard rest rfl
           (faceRight a) hi (hend a ha)
           (by
@@ -284,14 +284,14 @@ theorem sum_face_spans_le
             intro b hb c hc hbc
             exact hcross b (Finset.mem_of_mem_erase hb)
               c (Finset.mem_of_mem_erase hc) hbc)
-        have hStartNonneg := cocycleSpan_nonneg lo.1 (faceLeft a).1
-          lo.2.1 (faceLeft a).2.1 (hstart a ha) n
-        have hSpan1 := cocycleSpan_add lo.1 (faceLeft a).1 (faceRight a).1 n
-        have hSpan2 := cocycleSpan_add lo.1 (faceRight a).1 hi.1 n
-        have hDecompose : cocycleSpan lo.1 hi.1 n =
-            cocycleSpan lo.1 (faceLeft a).1 n +
-              cocycleSpan (faceLeft a).1 (faceRight a).1 n +
-              cocycleSpan (faceRight a).1 hi.1 n := by
+        have hStartNonneg := cocycleSpan_nonneg lo.val (faceLeft a).val
+          lo.property.1 (faceLeft a).property.1 (hstart a ha) n
+        have hSpan1 := cocycleSpan_add lo.val (faceLeft a).val (faceRight a).val n
+        have hSpan2 := cocycleSpan_add lo.val (faceRight a).val hi.val n
+        have hDecompose : cocycleSpan lo.val hi.val n =
+            cocycleSpan lo.val (faceLeft a).val n +
+              cocycleSpan (faceLeft a).val (faceRight a).val n +
+              cocycleSpan (faceRight a).val hi.val n := by
           rw [hSpan2, hSpan1]
         rw [hsum]
         rw [hDecompose]
@@ -299,6 +299,6 @@ theorem sum_face_spans_le
       · have hEmpty : s = ∅ := Finset.not_nonempty_iff_eq_empty.mp hne
         rw [hEmpty]
         simp only [Finset.sum_empty]
-        exact cocycleSpan_nonneg lo.1 hi.1 lo.2.1 hi.2.1 hlohi n
+        exact cocycleSpan_nonneg lo.val hi.val lo.property.1 hi.property.1 hlohi n
 
 end LPP.NoThreeGeodesics

@@ -200,7 +200,7 @@ theorem SatisfiesKLConditions.exists_recombine_diagonal [DecidableEq ι]
     ∃ F : ι → H →L[ℂ] H, krausSumₗ F = krausSumₗ E ∧
       SatisfiesKLConditions P F (Matrix.diagonal (RCLike.ofReal ∘ hα.eigenvalues)) := by
   set U : Matrix ι ι ℂ := ↑hα.eigenvectorUnitary with hU
-  have hUmem : U ∈ Matrix.unitaryGroup ι ℂ := by rw [hU]; exact hα.eigenvectorUnitary.2
+  have hUmem : U ∈ Matrix.unitaryGroup ι ℂ := by rw [hU]; exact hα.eigenvectorUnitary.property
   have hdiag : Uᴴ * α * U = Matrix.diagonal (RCLike.ofReal ∘ hα.eigenvalues) := by
     simpa only [Unitary.conjStarAlgAut_apply, Unitary.coe_star, Matrix.star_eq_conjTranspose,
       Matrix.conjTranspose_conjTranspose, ← hU] using hα.conjStarAlgAut_star_eigenvectorUnitary

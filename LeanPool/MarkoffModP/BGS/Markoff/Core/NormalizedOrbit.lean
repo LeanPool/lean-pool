@@ -31,7 +31,7 @@ abbrev NormalizedMarkoffSurface (R : Type u) [CommRing R] :=
 /-- The fundamental rotation, restricted to the original-coordinate Markoff surface. -/
 def rotate1Surface {R : Type u} [CommRing R] (x : MarkoffSurface R) :
     MarkoffSurface R :=
-  ⟨rotate1 x.1, (isMarkoff_rotate1 x.1).2 x.property⟩
+  ⟨rotate1 x.val, (isMarkoff_rotate1 x.val).2 x.property⟩
 
 @[simp]
 theorem coe_rotate1Surface {R : Type u} [CommRing R] (x : MarkoffSurface R) :
@@ -178,16 +178,16 @@ theorem sameNormalizedComponent_trans
 /-- Exchange the first two normalized coordinates on the normalized surface. -/
 def normalizedSwap12Surface {R : Type u} [CommRing R]
     (x : NormalizedMarkoffSurface R) : NormalizedMarkoffSurface R :=
-  ⟨normalizedSwap12 x.1, by
-    change normalizedPolynomial (normalizedSwap12 x.1) = 0
+  ⟨normalizedSwap12 x.val, by
+    change normalizedPolynomial (normalizedSwap12 x.val) = 0
     rw [normalizedPolynomial_swap12]
     exact x.property⟩
 
 /-- Exchange the last two normalized coordinates on the normalized surface. -/
 def normalizedSwap23Surface {R : Type u} [CommRing R]
     (x : NormalizedMarkoffSurface R) : NormalizedMarkoffSurface R :=
-  ⟨normalizedSwap23 x.1, by
-    change normalizedPolynomial (normalizedSwap23 x.1) = 0
+  ⟨normalizedSwap23 x.val, by
+    change normalizedPolynomial (normalizedSwap23 x.val) = 0
     rw [normalizedPolynomial_swap23]
     exact x.property⟩
 
@@ -276,7 +276,7 @@ theorem sameNormalizedComponent_swap23Surface
 /-- The fundamental normalized rotation, restricted to the normalized surface. -/
 def normalizedRotate1Surface {R : Type u} [CommRing R]
     (x : NormalizedMarkoffSurface R) : NormalizedMarkoffSurface R :=
-  ⟨normalizedRotate1 x.1, (isNormalizedMarkoff_rotate1 x.1).2 x.property⟩
+  ⟨normalizedRotate1 x.val, (isNormalizedMarkoff_rotate1 x.val).2 x.property⟩
 
 @[simp]
 theorem coe_normalizedRotate1Surface {R : Type u} [CommRing R]

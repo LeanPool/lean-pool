@@ -68,8 +68,8 @@ theorem safety_isAdmissible :
     refine ⟨n, t, ⟨i, ?_⟩, hpt⟩
     exact AdaptiveSafety.carrier_subset (K := K) (U := C.set i) ht
   · intro _ p
-    obtain ⟨i, hpi⟩ := C.covers p.2
-    obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.mp (C.isOpen i) p.1 hpi
+    obtain ⟨i, hpi⟩ := C.covers p.property
+    obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.mp (C.isOpen i) p.val hpi
     have hε2 : 0 < ε / 2 := half_pos hε
     obtain ⟨N, hN⟩ := exists_pow_lt_of_lt_one hε2
       (by norm_num : (1 / 2 : ℝ) < 1)
@@ -85,8 +85,8 @@ theorem safety_isAdmissible :
     apply hball
     rw [Metric.mem_ball]
     calc
-      dist y p.1 ≤ dist y z + dist z p.1 := dist_triangle _ _ _
-      _ ≤ (1 / 2 : ℝ) ^ n + dist z p.1 := by
+      dist y p.val ≤ dist y z + dist z p.val := dist_triangle _ _ _
+      _ ≤ (1 / 2 : ℝ) ^ n + dist z p.val := by
         gcongr
         exact K.dist_le_pow_of_mem_levelFaceCarrier
           (K.levelParentFace n t) hy hzParent
@@ -120,8 +120,8 @@ theorem exists_cover_set_of_adaptiveFace
     ∃ i, @IntrinsicTwoComplex.adaptiveFaceCarrier K U C.safety t ⊆ C.set i := by
   let : K.AdaptiveSafety U := C.safety
   rcases t with ⟨(_ | n), t⟩
-  · exact t.2
-  · exact t.2.1
+  · exact t.property
+  · exact t.property.1
 
 /-- Every closed triangle of the conforming fan triangulation lies in one cover member. -/
 theorem exists_cover_set_of_complex_face (hU : IsOpen U)

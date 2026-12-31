@@ -47,11 +47,11 @@ variable {s t a b : ℝ}
 
 /-- The inclusion `[a, b] → [s, t]`. -/
 @[expose] def dau24SplitIncl (hsa : s ≤ a) (hbt : b ≤ t) : C(Set.Icc a b, Set.Icc s t) :=
-  ⟨fun ρ => ⟨ρ.1, hsa.trans ρ.2.1, ρ.2.2.trans hbt⟩, by fun_prop⟩
+  ⟨fun ρ => ⟨ρ.val, hsa.trans ρ.property.1, ρ.property.2.trans hbt⟩, by fun_prop⟩
 
 /-- The clamp `[s, t] → [a, b]`, `u ↦ max a (min u b)`. -/
 @[expose] def dau24SplitClamp (hab : a < b) : C(Set.Icc s t, Set.Icc a b) :=
-  ⟨fun u => ⟨max a (min u.1 b), le_max_left _ _, max_le hab.le (min_le_right _ _)⟩, by fun_prop⟩
+  ⟨fun u => ⟨max a (min u.val b), le_max_left _ _, max_le hab.le (min_le_right _ _)⟩, by fun_prop⟩
 
 /-- The restriction of a path on `[s, t]` to `[a, b]`. -/
 @[expose] def dau24SplitMid (hsa : s ≤ a) (hbt : b ≤ t) (X : C(Set.Icc s t, ℝ)) :
@@ -62,7 +62,7 @@ variable {s t a b : ℝ}
 @[expose] noncomputable def dau24SplitNoise (hsa : s ≤ a) (hab : a < b) (hbt : b ≤ t)
     (X : C(Set.Icc s t, ℝ)) : C(Set.Icc a b, ℝ) :=
   ⟨fun ρ => X (dau24SplitIncl hsa hbt ρ) - X (dau24PtA hsa hab hbt) -
-    (ρ.1 - a) / (b - a) * (X (dau24PtB hsa hab hbt) - X (dau24PtA hsa hab hbt)), by fun_prop⟩
+    (ρ.val - a) / (b - a) * (X (dau24PtB hsa hab hbt) - X (dau24PtA hsa hab hbt)), by fun_prop⟩
 
 /-- The path with its piece on `[a, b]` replaced by the chord from `X a` to `X b`. -/
 @[expose] noncomputable def dau24SplitOuter (hsa : s ≤ a) (hab : a < b) (hbt : b ≤ t)
@@ -73,7 +73,7 @@ variable {s t a b : ℝ}
 theorem dau24SplitNoise_apply (hsa : s ≤ a) (hab : a < b) (hbt : b ≤ t)
     (X : C(Set.Icc s t, ℝ)) (ρ : Set.Icc a b) :
     dau24SplitNoise hsa hab hbt X ρ = X (dau24SplitIncl hsa hbt ρ) - X (dau24PtA hsa hab hbt) -
-      (ρ.1 - a) / (b - a) * (X (dau24PtB hsa hab hbt) - X (dau24PtA hsa hab hbt)) := rfl
+      (ρ.val - a) / (b - a) * (X (dau24PtB hsa hab hbt) - X (dau24PtA hsa hab hbt)) := rfl
 
 theorem dau24SplitOuter_apply (hsa : s ≤ a) (hab : a < b) (hbt : b ≤ t)
     (X : C(Set.Icc s t, ℝ)) (u : Set.Icc s t) :
@@ -82,7 +82,7 @@ theorem dau24SplitOuter_apply (hsa : s ≤ a) (hab : a < b) (hbt : b ≤ t)
 
 /-- Left of `a` the outer path is the path. -/
 theorem dau24SplitOuter_apply_of_le (hsa : s ≤ a) (hab : a < b) (hbt : b ≤ t)
-    (X : C(Set.Icc s t, ℝ)) (u : Set.Icc s t) (hu : u.1 ≤ a) :
+    (X : C(Set.Icc s t, ℝ)) (u : Set.Icc s t) (hu : u.val ≤ a) :
     dau24SplitOuter hsa hab hbt X u = X u := by
   have hcl : dau24SplitIncl hsa hbt (dau24SplitClamp hab u) = dau24PtA hsa hab hbt :=
     Subtype.ext (by simp [dau24SplitIncl, dau24SplitClamp, dau24PtA, min_eq_left (hu.trans hab.le),
@@ -94,7 +94,7 @@ theorem dau24SplitOuter_apply_of_le (hsa : s ≤ a) (hab : a < b) (hbt : b ≤ t
 
 /-- Right of `b` the outer path is the path. -/
 theorem dau24SplitOuter_apply_of_ge (hsa : s ≤ a) (hab : a < b) (hbt : b ≤ t)
-    (X : C(Set.Icc s t, ℝ)) (u : Set.Icc s t) (hu : b ≤ u.1) :
+    (X : C(Set.Icc s t, ℝ)) (u : Set.Icc s t) (hu : b ≤ u.val) :
     dau24SplitOuter hsa hab hbt X u = X u := by
   have hcl : dau24SplitIncl hsa hbt (dau24SplitClamp hab u) = dau24PtB hsa hab hbt :=
     Subtype.ext (by simp [dau24SplitIncl, dau24SplitClamp, dau24PtB, min_eq_right hu,
@@ -119,8 +119,8 @@ theorem dau24SplitMid_eq (hsa : s ≤ a) (hab : a < b) (hbt : b ≤ t) (X : C(Se
     dau24SplitMid hsa hbt X = brownianBridgePath hab (X (dau24PtA hsa hab hbt))
       (X (dau24PtB hsa hab hbt)) 0 + dau24SplitNoise hsa hab hbt X := by
   ext ρ
-  change X (dau24SplitIncl hsa hbt ρ) = ((0 : ℝ) - (ρ.1 - a) / (b - a) * 0 +
-    X (dau24PtA hsa hab hbt) + (ρ.1 - a) / (b - a) *
+  change X (dau24SplitIncl hsa hbt ρ) = ((0 : ℝ) - (ρ.val - a) / (b - a) * 0 +
+    X (dau24PtA hsa hab hbt) + (ρ.val - a) / (b - a) *
       (X (dau24PtB hsa hab hbt) - X (dau24PtA hsa hab hbt))) + dau24SplitNoise hsa hab hbt X ρ
   rw [dau24SplitNoise_apply]
   ring

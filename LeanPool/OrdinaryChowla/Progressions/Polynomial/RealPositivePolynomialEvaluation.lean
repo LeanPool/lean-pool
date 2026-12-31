@@ -161,7 +161,7 @@ theorem positivePolynomialDegreeLayer_one : F.positivePolynomialDegreeLayer 1 = 
     ext i
     have hi : a i ≤ ∑ j, a j := Finset.single_le_sum (fun j _ => Nat.zero_le (a j))
       (Finset.mem_univ i)
-    simpa only [hs, Nat.le_zero_eq, Finsupp.zero_apply] using hi
+    simpa only [hs, Nat.le_zero_eq, zero_apply] using hi
   subst a
   exact p.property.2
 
@@ -173,7 +173,7 @@ theorem positivePolynomialDegreeLayer_lie {n m : ℕ} {p q : F.positivePolynomia
     (T := {a : σ →₀ ℕ | m ≤ ∑ i, a i}) _ hp hq
   intro a ha b hb
   change n + m ≤ ∑ i, (a + b) i
-  simpa only [Finsupp.add_apply, Finset.sum_add_distrib] using add_le_add ha hb
+  simpa only [add_apply, Finset.sum_add_distrib] using add_le_add ha hb
 
 theorem positivePolynomialDegreeLayer_terminal :
     F.positivePolynomialDegreeLayer ((∑ i, bound i) + 1) = ⊥ := by
@@ -314,7 +314,7 @@ theorem realPositivePolynomialMap_adapted (x : ℝ ⊗[ℚ] F.positivePolynomial
     rw [F.realPositivePolynomialMap_coefficient_tmul]
     exact Submodule.tmul_mem_baseChange_of_mem r (p.property.1 a)
   | add x y hx hy =>
-    rw [map_add, map_add, Finsupp.add_apply]
+    rw [map_add, map_add, add_apply]
     exact Submodule.add_mem _ hx hy
 
 theorem realPositivePolynomialMap_constant (x : ℝ ⊗[ℚ] F.positivePolynomialAlgebra) :
@@ -322,7 +322,7 @@ theorem realPositivePolynomialMap_constant (x : ℝ ⊗[ℚ] F.positivePolynomia
   induction x using TensorProduct.inductionOn with
   | tmul r p =>
     rw [F.realPositivePolynomialMap_coefficient_tmul, p.property.2, TensorProduct.tmul_zero]
-  | add x y hx hy => simp only [map_add, Finsupp.add_apply, hx, hy, add_zero]
+  | add x y hx hy => simp only [map_add, add_apply, hx, hy, add_zero]
 
 /-- Map the realified positive polynomial algebra into that of the realified filtration. -/
 noncomputable def realPositivePolynomialTensor :
@@ -528,7 +528,7 @@ theorem positivePolynomialComponent_eq_zero (a : σ →₀ ℕ) (p : F.positiveP
     change coefficients (monomial a (coefficients p.val a)) a =
       coefficients (0 : VectorPolynomial σ ℚ L) a at he
     simpa only [coefficients_monomial,
-      Finsupp.single_eq_same, map_zero, Finsupp.zero_apply] using he
+      Finsupp.single_eq_same, map_zero, zero_apply] using he
   · intro h
     apply Subtype.ext
     change monomial a (coefficients p.val a) = 0

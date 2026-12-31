@@ -103,7 +103,7 @@ theorem exists_root_degree_equivalence {σ : Type*} [Fintype σ]
     have hroot : (R.outputDim : ℝ) ≤ Real.exp (tensorPowerBudget n p) := R₀.output_bound
     calc
       _ ≤ Real.exp (tensorPowerBudget n p) ^ q := pow_le_pow_left₀ (Nat.cast_nonneg _) hroot _
-      _ = Real.exp ((q : ℝ) * tensorPowerBudget n p) := (Real.exp_nat_mul _ _).symm
+      _ = Real.exp ((q : ℝ) * tensorPowerBudget n p) := (Real.exp_natCast_mul _ _).symm
       _ ≤ Real.exp ((p + C) ^ C) := Real.exp_le_exp.mpr hqBr
   refine ⟨R, rfl, ?_⟩
   exact (hdilation V).of_coordinate_maps W.eval (tensorVector R.eval q) id
@@ -209,7 +209,7 @@ theorem exists_uniform_root_degree_equivalence (s q : ℕ) (hq : 0 < q) :
     have hroot : (R.outputDim : ℝ) ≤ Real.exp (tensorPowerBudget n p) := R₀.output_bound
     calc
       _ ≤ Real.exp (tensorPowerBudget n p) ^ q := pow_le_pow_left₀ (Nat.cast_nonneg _) hroot _
-      _ = Real.exp ((q : ℝ) * tensorPowerBudget n p) := (Real.exp_nat_mul _ _).symm
+      _ = Real.exp ((q : ℝ) * tensorPowerBudget n p) := (Real.exp_natCast_mul _ _).symm
       _ ≤ Real.exp ((p + C) ^ C) := Real.exp_le_exp.mpr hqBr
   refine ⟨R, rfl, ?_⟩
   exact (hdilation bound hs V).of_coordinate_maps W.eval (tensorVector R.eval q) id

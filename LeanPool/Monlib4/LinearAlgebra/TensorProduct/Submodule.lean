@@ -349,7 +349,7 @@ noncomputable def TensorProduct.lidLinearIsometryEquiv
     rw [norm_eq_sqrt_re_inner (𝕜 := 𝕜)]
     simp only [← LinearEquiv.coe_toLinearMap, ← LinearMap.adjoint_inner_left,
       TensorProduct.lid_adjoint]
-    simp only [LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply, ← norm_eq_sqrt_re_inner]
+    simp only [LinearEquiv.coe_toLinearMap, LinearEquiv.symm_apply_apply, ← norm_eq_sqrt_re_inner]
 
 /-- Tensor product equivalence for finite Euclidean spaces, using `R ⊗[R] R ≃ R`. -/
 noncomputable abbrev euclideanSpaceTensor' {R : Type*} [RCLike R] {ι₁ ι₂ : Type*}

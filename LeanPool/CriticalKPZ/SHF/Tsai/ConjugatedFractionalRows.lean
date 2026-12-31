@@ -41,21 +41,21 @@ theorem lintegral_swapping_fractionalPotential_row_le {n : ℕ}
     (α β : CollisionPair n) (hne : α ≠ β) {b : ℝ} (hb : 0 < b) (hb1 : b < 1)
     {t : ℝ} (ht : 0 < t) (z : FusedConfiguration α) :
     (∫⁻ w : FusedConfiguration β, ENNReal.ofReal (swappingKernel α β t z w) *
-      heatPotential ((collisionEmbedding β w) α.1.1 - (collisionEmbedding β w) α.1.2) ^ b) ≤
+      heatPotential ((collisionEmbedding β w) α.val.1 - (collisionEmbedding β w) α.val.2) ^ b) ≤
       heatPotentialRowBound t ^ b * ENNReal.ofReal (heatKernel (2 * t)
-        ((collisionEmbedding α z) β.1.2 - (collisionEmbedding α z) β.1.1)) := by
+        ((collisionEmbedding α z) β.val.2 - (collisionEmbedding α z) β.val.1)) := by
   let k : FusedConfiguration β → ℝ≥0∞ := fun w => ENNReal.ofReal (swappingKernel α β t z w)
   let W : FusedConfiguration β → ℝ≥0∞ := fun w =>
-    heatPotential ((collisionEmbedding β w) α.1.1 - (collisionEmbedding β w) α.1.2)
+    heatPotential ((collisionEmbedding β w) α.val.1 - (collisionEmbedding β w) α.val.2)
   let G : ℝ≥0∞ := ENNReal.ofReal (heatKernel (2 * t)
-    ((collisionEmbedding α z) β.1.2 - (collisionEmbedding α z) β.1.1))
+    ((collisionEmbedding α z) β.val.2 - (collisionEmbedding α z) β.val.1))
   have hk : Measurable k := by
     exact (((measurable_swappingKernel α β).comp
       (measurable_const.prodMk (measurable_const.prodMk measurable_id))).ennreal_ofReal)
   have hW : Measurable W := by
     exact measurable_heatPotential.comp
-      (((measurable_pi_apply α.1.1).comp (measurable_collisionEmbedding β)).sub
-        ((measurable_pi_apply α.1.2).comp (measurable_collisionEmbedding β)))
+      (((measurable_pi_apply α.val.1).comp (measurable_collisionEmbedding β)).sub
+        ((measurable_pi_apply α.val.2).comp (measurable_collisionEmbedding β)))
   have hmass : (∫⁻ w, k w) = G := by
     change (∫⁻ w, ENNReal.ofReal (incomingKernel β t w (collisionEmbedding α z))) = _
     exact lintegral_incomingKernel_fused β ht _

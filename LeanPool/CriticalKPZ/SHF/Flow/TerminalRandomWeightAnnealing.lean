@@ -150,7 +150,7 @@ theorem integral_sixth_randomWeightedBoundaryProfile_le (β : ℝ) (n : ℕ)
     have hpow (z : Site) (ω : Disorder) :
         Real.exp (β * ω (n + 1, z) - β ^ 2 / 2) ^ 6 =
           Real.exp (6 * β * ω (n + 1, z) - 3 * β ^ 2) := by
-      rw [← Real.exp_nat_mul]
+      rw [← Real.exp_natCast_mul]
       congr 1
       ring
     have hWshape : W ω =

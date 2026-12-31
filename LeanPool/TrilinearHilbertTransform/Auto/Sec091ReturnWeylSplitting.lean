@@ -1753,14 +1753,14 @@ theorem multivariableQuadraticChartAtom_measurable {k d : ℕ}
     Measurable (multivariableQuadraticChartAtom A) := by
   unfold multivariableQuadraticChartAtom
   apply Measurable.mul
-  · exact (continuous_subtype_val.comp (Real.continuous_fourierChar.comp
+  · exact (continuous_subtypeVal.comp (Real.continuous_fourierChar.comp
       (by fun_prop))).measurable
   · apply Measurable.tsum
     intro n
     apply Measurable.mul
     · exact A.smooth.continuous.measurable.comp (by fun_prop)
     · unfold chartMatrixPhase
-      exact (continuous_subtype_val.comp (Real.continuous_fourierChar.comp
+      exact (continuous_subtypeVal.comp (Real.continuous_fourierChar.comp
         (by fun_prop))).measurable
 
 /-- Localization adds only the cutoff's translation error to a modulation error. -/
@@ -1869,7 +1869,7 @@ theorem localized_multivariableChart_return_error {k d c₀ : ℕ} {H R : ℝ}
     · exact (hθm.comp (by fun_prop)).mul (hQm.comp (by fun_prop))
     · apply Measurable.mul
       · unfold dotProduct
-        exact (continuous_subtype_val.comp (Real.continuous_fourierChar.comp
+        exact (continuous_subtypeVal.comp (Real.continuous_fourierChar.comp
           (by fun_prop))).measurable
       · exact hθm.mul hQm
   have hEb (z) : ‖E z‖ ≤ K * (‖h‖ + ‖e‖) := by
@@ -2934,7 +2934,7 @@ theorem phase_height_budget {H X : ℝ} {d Dw : ℕ} (hDw : 1 ≤ Dw) (hH1 : 1 �
     have! this : (16 : ℝ) ≤ Real.exp 3 := by
       have! he := Real.exp_one_gt_d9
       have! h2 : Real.exp 3 = Real.exp 1 ^ 3 := by
-        rw [← Real.exp_nat_mul]; norm_num
+        rw [← Real.exp_natCast_mul]; norm_num
       rw [h2]
       have! this : (2.7 : ℝ) ^ 3 ≤ Real.exp 1 ^ 3 := pow_le_pow_left₀ (by norm_num) (by linarith) 3
       norm_num at this ⊢

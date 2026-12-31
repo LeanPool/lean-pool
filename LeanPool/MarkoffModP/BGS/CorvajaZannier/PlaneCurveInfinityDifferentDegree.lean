@@ -57,10 +57,10 @@ theorem discr_powerBasis_eq_minpoly_discr
           {x : E // x ∈ (minpoly K pb.gen).aroots E})
     calc
       _ = ∏ x : {x : E // x ∈ f.aroots E},
-          (f.derivative.map (algebraMap K E)).eval x.1 := by
+          (f.derivative.map (algebraMap K E)).eval x.val := by
         apply Fintype.prod_equiv e
         intro σ
-        have he : (e σ).1 = σ pb.gen := by
+        have he : (e σ).val = σ pb.gen := by
           simp [e, f]
         rw [he, ← aeval_algHom_apply, ← eval_map_algebraMap]
       _ = _ := by
@@ -172,8 +172,8 @@ infinity place of `K(X)`. -/
 def infinityDifferentDegree : ℕ :=
   ∑ P : (ratFuncInfinityPlace K).asIdeal.primesOver
       (RatFuncInfinityIntegralClosure K L),
-    P.1.inertiaDeg (RatFuncInfinityIntegers K) *
-      multiplicity P.1
+    P.val.inertiaDeg (RatFuncInfinityIntegers K) *
+      multiplicity P.val
         (differentIdeal (RatFuncInfinityIntegers K)
           (RatFuncInfinityIntegralClosure K L))
 
@@ -263,9 +263,9 @@ theorem infinityDifferentDegree_le_discriminantOrder_of_primitiveElement
     rw [(ratFuncInfinityIntegralClosureFractionRingEquiv K L).apply_symm_apply]
     exact (ratFuncInfinityIntegralClosureFractionRingEquiv K L).commutes d |>.symm
   have hpoint : ∀ P : (ratFuncInfinityPlace K).asIdeal.primesOver B,
-      ((P.1.inertiaDeg A *
-        multiplicity P.1 (differentIdeal A B) : ℕ) : ℤ) ≤
-        (P.1.inertiaDeg A : ℤ) *
+      ((P.val.inertiaDeg A *
+        multiplicity P.val (differentIdeal A B) : ℕ) : ℤ) ≤
+        (P.val.inertiaDeg A : ℤ) *
           finitePlaceOrder
             (primeOverHeightOne (ratFuncInfinityPlace K) P)
             ((ratFuncInfinityIntegralClosureFractionRingEquiv K L).symm dL) := by
@@ -273,7 +273,7 @@ theorem infinityDifferentDegree_le_discriminantOrder_of_primitiveElement
     have hmul := differentIdeal_multiplicity_le_finitePlaceOrder_minpolyDerivative
       (A := A) (K := RatFunc K) (L := L) (B := B)
       z hzPrimitive (primeOverHeightOne (ratFuncInfinityPlace K) P)
-    change (multiplicity P.1 (differentIdeal A B) : ℤ) ≤
+    change (multiplicity P.val (differentIdeal A B) : ℤ) ≤
       finitePlaceOrder (primeOverHeightOne (ratFuncInfinityPlace K) P)
         (algebraMap B L d) at hmul
     have horder :
@@ -309,7 +309,7 @@ theorem infinityDifferentDegree_le_discriminantOrder_of_primitiveElement
       mul_le_mul_of_nonneg_left hmul (Int.natCast_nonneg _)
   have hsum : (infinityDifferentDegree K L : ℤ) ≤
       ∑ P : (ratFuncInfinityPlace K).asIdeal.primesOver B,
-        (P.1.inertiaDeg A : ℤ) *
+        (P.val.inertiaDeg A : ℤ) *
           finitePlaceOrder
             (primeOverHeightOne (ratFuncInfinityPlace K) P)
             ((ratFuncInfinityIntegralClosureFractionRingEquiv K L).symm dL) := by

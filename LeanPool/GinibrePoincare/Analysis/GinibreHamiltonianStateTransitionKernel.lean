@@ -59,7 +59,7 @@ theorem ginibreDrivenMaximalValue_collisionFree {n : ℕ} (α : ℝ)
     CollisionFree (ginibreDrivenMaximalValue n α N.val z.val t) := by
   by_cases ht : (t : ℝ≥0∞) < ginibreDrivenMaximalLifetime n α N.val z.val
   · have hd : (t : ℝ) ∈ ginibreDrivenMaximalDomain n α N.val z.val :=
-      ⟨t.property, by simpa using ht⟩
+      ⟨t.val_nonneg, by simpa using ht⟩
     simpa only [ginibreDrivenMaximalPath, Real.toNNReal_coe] using
       (ginibreDrivenMaximalPath_equation hd).1
   · rw [show ginibreDrivenMaximalValue n α N.val z.val t=z.val from dite_eq_right ht]

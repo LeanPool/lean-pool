@@ -21,19 +21,19 @@ import LeanPool.SolaUnique.Library.Sobolev.Product.CompactSupport
 
 In the paper: under (L), "by density and Lemma `energylem-measure`, (eq:L-eq)
 extends to all bounded `φ ∈ W^{1,p}(Q)` with compact support in `Q`, and to all bounded
-`φ ∈ W^{1,p}_0(B)`, `B ⋐ Q`, in the form `∫_Q b(x,Dv_{i,j})·Dφ dx = ∫_Q φ̃ dm_{i,j}`."
+`φ ∈ W^{1,p}_0(B)`, `B ⋐ Q`, in the form `∫_Q b(x,Dv_{i,j})·Dφ dx = ∫_Q φ~ dm_{i,j}`."
 
 * The setting is (L) (`SatisfiesLocalFluxAssumptions`). `Dv_{i,j}` is any weak gradient of
-  `v_{i,j}` in `W^{1,p}_loc(Q)` (gradients are unique a.e.), and `∫_Q φ̃ dm = ∫ φ̃ dm⁺ - ∫ φ̃ dm⁻`
-  for the Jordan pair of `m_{i,j}`, as in (L1). `φ̃` is every quasi continuous representative of
+  `v_{i,j}` in `W^{1,p}_loc(Q)` (gradients are unique a.e.), and `∫_Q φ~ dm = ∫ φ~ dm⁺ - ∫ φ~ dm⁻`
+  for the Jordan pair of `m_{i,j}`, as in (L1). `φ~` is every quasi continuous representative of
   `φ` on `Q` (quasi continuous on `Q`, equal to `φ` a.e. in `Q`).
 * First clause: `φ ∈ W^{1,p}(Q)` with weak gradient `Dφ`, bounded on `Q`, vanishing a.e. outside
   a compact `K ⊂ Q` (the compact support as in `energylem_measure`).
 * Second clause: `B = B_R(x₀)` with closed ball in `Q` (as in `lem_comp`), `φ ∈ W^{1,p}(B)` with
   weak gradient `Dφ`, bounded on `B`, and `φ ∈ W^{1,p}_0(B)` (some element of `zeroTraceSubspace`
   has value `φ` a.e. on `B`), extended by zero to `Q`: the left side is the integral over `B`, and
-  `φ̃` represents the extension `1_B φ`.
-* Each clause states that the integrand on the left is integrable and that `φ̃` is integrable for
+  `φ~` represents the extension `1_B φ`.
+* Each clause states that the integrand on the left is integrable and that `φ~` is integrable for
   `m⁺` and `m⁻`, so no side reads a filled-in value.
 -/
 
@@ -254,7 +254,7 @@ private theorem integrable_smooth_on_opens {n : ℕ} {Q : TopologicalSpace.Opens
     rw [Subtype.isCompact_iff, Set.image_preimage_eq_of_subset
       (fun x hx => ⟨⟨x, hφQ hx⟩, rfl⟩)]
     exact hc
-  exact (hφ.continuous.comp continuous_subtype_val).integrable_of_hasCompactSupport
+  exact (hφ.continuous.comp continuous_subtypeVal).integrable_of_hasCompactSupport
     (HasCompactSupport.of_support_subset_isCompact hK fun _ h => subset_tsupport _ h)
 
 /-- The indicator of a zero-trace jet and its gradient form a Sobolev jet on every larger open
@@ -403,7 +403,7 @@ private theorem compact_flux_approx {n : ℕ} {Q : TopologicalSpace.Opens (Fin n
   simp_rw [hej, he] at hflux
   exact ⟨hI, L, ψ, hL, hLQ, hψ, hvalQ, hgradQ, hflux⟩
 
-/-- `eq:L-eq2`: under (L), `∫_Q b(x,Dv_{i,j})·Dφ dx = ∫_Q φ̃ dm_{i,j}` for
+/-- `eq:L-eq2`: under (L), `∫_Q b(x,Dv_{i,j})·Dφ dx = ∫_Q φ~ dm_{i,j}` for
 every bounded `φ ∈ W^{1,p}(Q)` with compact support in `Q`, and for every bounded
 `φ ∈ W^{1,p}_0(B)`, `B ⋐ Q`, extended by zero. -/
 theorem eq_L_eq2 {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ)) (p : ℝ) (hp : 2 < p)
@@ -498,7 +498,7 @@ theorem eq_L_eq2 {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ)) (p : ℝ
       rw [Measure.variation_toSignedMeasure]
       obtain ⟨C, hC⟩ := hφ.continuous.bounded_above_of_compact_support hφc
       exact (integrable_const C).mono' (hφ.continuous.comp
-          continuous_subtype_val).aestronglyMeasurable
+          continuous_subtypeVal).aestronglyMeasurable
         (Eventually.of_forall fun y => hC (y : Fin n → ℝ))
     change |∫ᵛ y : B, φ y ∂<•((m.pos.comap incl).toSignedMeasure -
       (m.neg.comap incl).toSignedMeasure)| ≤ c * ‖w‖ at hbound

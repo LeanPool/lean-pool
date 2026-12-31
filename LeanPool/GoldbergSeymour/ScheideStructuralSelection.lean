@@ -40,7 +40,7 @@ theorem ScheideStructuralSelection {V E : Type*}
     exact ⟨⟨q.val, q.isLt.trans_le hp⟩, Finset.mem_univ _, rfl⟩
   have hOldColorUnique (i : Fin C.s) :
       ∃! v : {v : V // v ∈ X},
-        C.gamma i ∈ MissingColors G phi v.1 := by
+        C.gamma i ∈ MissingColors G phi v.val := by
     rcases C.block_color_missing_on_base i with ⟨q, hmissing⟩
     refine ⟨⟨C.y q, hBaseMem q⟩, hmissing, ?_⟩
     intro v hv
@@ -57,17 +57,17 @@ theorem ScheideStructuralSelection {V E : Type*}
     have ev : (⟨v, hv⟩ : {x : V // x ∈ X}) = w := hunique _ hmv
     exact congrArg Subtype.val (eu.trans ev.symm)
   have hExitMem (v : {v : V // v ∈ ScheideExitVertices T phi}) :
-      v.1 ∈ X := by
-    have hexit : ScheideExitVertex T phi v.1 := by
+      v.val ∈ X := by
+    have hexit : ScheideExitVertex T phi v.val := by
       simpa [ScheideExitVertices] using v.property
     rcases hexit with
       ⟨u, gamma, delta, hu, hgamma, hdelta, z, P, hP, i, hi, hv, hlast⟩
     exact hv
   let chosen : {v : V // v ∈ ScheideExitVertices T phi} → Fin C.s :=
-    fun v => Classical.choose (C.exit_covered v.1 v.2)
+    fun v => Classical.choose (C.exit_covered v.val v.property)
   have hChosenMissing (v : {v : V // v ∈ ScheideExitVertices T phi}) :
-      C.gamma (chosen v) ∈ MissingColors G phi v.1 := by
-    exact Classical.choose_spec (C.exit_covered v.1 v.2)
+      C.gamma (chosen v) ∈ MissingColors G phi v.val := by
+    exact Classical.choose_spec (C.exit_covered v.val v.property)
   have hChosenInjective : Function.Injective chosen := by
     intro v w heq
     apply Subtype.ext
@@ -83,11 +83,11 @@ theorem ScheideStructuralSelection {V E : Type*}
   have hRetainedInjective : Function.Injective retained :=
     hChosenInjective.comp exitEquiv.injective
   have hRetainedMissing (t : Fin retainedCount) :
-      C.gamma (retained t) ∈ MissingColors G phi (exitEquiv t).1 := by
+      C.gamma (retained t) ∈ MissingColors G phi (exitEquiv t).val := by
     exact hChosenMissing (exitEquiv t)
   have hSelectedUnique (t t' : Fin retainedCount)
       (hmissing : C.gamma (retained t') ∈
-        MissingColors G phi (exitEquiv t).1) : t' = t := by
+        MissingColors G phi (exitEquiv t).val) : t' = t := by
     apply exitEquiv.injective
     apply Subtype.ext
     exact (hSameOldColor (retained t') (hExitMem (exitEquiv t))
@@ -107,12 +107,12 @@ theorem ScheideStructuralSelection {V E : Type*}
     have hnotCard : Fintype.card {i : Fin C.s // i ∉ Set.range retained} =
         Fintype.card ↥((Set.range retained)ᶜ) := by
       apply Fintype.card_congr
-      exact ⟨(fun i => ⟨i.1, i.2⟩), (fun i => ⟨i.1, i.2⟩),
+      exact ⟨(fun i => ⟨i.val, i.property⟩), (fun i => ⟨i.val, i.property⟩),
         (fun _ => rfl), (fun _ => rfl)⟩
     have hrangeCard : Fintype.card {i : Fin C.s // i ∈ Set.range retained} =
         Fintype.card (Set.range retained) := by
       apply Fintype.card_congr
-      exact ⟨(fun i => ⟨i.1, i.2⟩), (fun i => ⟨i.1, i.2⟩),
+      exact ⟨(fun i => ⟨i.val, i.property⟩), (fun i => ⟨i.val, i.property⟩),
         (fun _ => rfl), (fun _ => rfl)⟩
     rw [hrangeCard, hnotCard]
     simpa only [Fintype.card_sum, Fintype.card_fin] using
@@ -121,7 +121,7 @@ theorem ScheideStructuralSelection {V E : Type*}
     dsimp [absorbedCount]
     omega
   have hPartition (i : Fin C.s) :
-      (∃! h : Fin absorbedCount, (absorbedEquiv h).1 = i) ∨
+      (∃! h : Fin absorbedCount, (absorbedEquiv h).val = i) ∨
         (∃! t : Fin retainedCount, retained t = i) := by
     by_cases hi : i ∈ Set.range retained
     · right

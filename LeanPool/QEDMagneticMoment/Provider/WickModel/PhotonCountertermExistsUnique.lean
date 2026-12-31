@@ -43,7 +43,7 @@ theorem photonCounterterm_existsUnique {P : Params} (hm : 0 < P.m := by assumpti
       d = vacuumPolarizationLoop P 0 := by
     intro d
     have hPol : vacuumPolarization { P with δ₃ := d } hm hM₁ hM₂ hPV₁ hPV₂ =
-        fun s => -(d : ℂ) + (vacuumPolarizationLoop P s.1 : ℂ) :=
+        fun s => -(d : ℂ) + (vacuumPolarizationLoop P s.val : ℂ) :=
       eq_vacuumPolarizationLoop_of_tendsto { P with δ₃ := d } hm hM₁ hM₂ hPV₁ hPV₂
         (QED.WickModel.vacuumPolarization_spec { P with δ₃ := d } hm hM₁ hM₂ hPV₁ hPV₂).1
     unfold IsPhotonOnShell

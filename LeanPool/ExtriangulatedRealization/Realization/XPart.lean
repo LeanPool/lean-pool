@@ -214,7 +214,7 @@ lemma xLin_q (hR : R.IsCompatible) (i : I) (hi : i ∈ J) (w : R.W) :
   have : (LinearMap.quotKerEquivOfSurjective _ (hR.surj i hi)).symm ((R.q i hi).hom w) =
       Submodule.Quotient.mk w :=
     (LinearMap.quotKerEquivOfSurjective _ (hR.surj i hi)).symm_apply_eq.mpr rfl
-  simp only [xLin, LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply, this]
+  simp only [xLin, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply, this]
   rfl
 
 lemma xLin_comp_aMap (hR : R.IsCompatible) {i j : I} (hi : i ∈ J) (hj : j ∈ J) (h : i ≤ j)

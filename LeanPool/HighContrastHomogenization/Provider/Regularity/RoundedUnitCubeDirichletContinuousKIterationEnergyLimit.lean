@@ -424,8 +424,8 @@ theorem unitCubeNormalizedContinuousKEnergy_limit_le_two_mul
   let L : UnitCubeEuclideanL2Field d → ℝ≥0∞ := fun H ↦
     (unitCenteredCubeDomain d).normalizedEuclideanLpENorm (2 : ℝ≥0∞) H
   let I : UnitCubeEuclideanL2Field d → ℝ≥0∞ := fun H ↦
-    ∫⁻ t in Set.Ioo (0 : ℝ) 1, continuousKSeminormIntegrand s.1 H t
-  let p : ℝ≥0∞ := ENNReal.ofReal (2 * s.1)
+    ∫⁻ t in Set.Ioo (0 : ℝ) 1, continuousKSeminormIntegrand s.val H t
+  let p : ℝ≥0∞ := ENNReal.ofReal (2 * s.val)
   have hpPos : 0 < p := by
     exact ENNReal.ofReal_pos.mpr
       (mul_pos (by norm_num) (FractionalOrder.pos s))
@@ -455,19 +455,19 @@ theorem unitCubeNormalizedContinuousKEnergy_limit_le_two_mul
     isClosed_Iic.mem_of_tendsto hLsqTendsto
       (_root_.Filter.Eventually.of_forall hLbound)
   have hItendsto : ∀ t : ℝ,
-      Tendsto (fun n ↦ continuousKSeminormIntegrand s.1 (F n) t) atTop
-        (nhds (continuousKSeminormIntegrand s.1 G t)) :=
-    tendsto_continuousKSeminormIntegrand_of_tendsto_hilbertL2 s.1 F G hFG
+      Tendsto (fun n ↦ continuousKSeminormIntegrand s.val (F n) t) atTop
+        (nhds (continuousKSeminormIntegrand s.val G t)) :=
+    tendsto_continuousKSeminormIntegrand_of_tendsto_hilbertL2 s.val F G hFG
   have hIfatou : I G ≤ liminf (fun n ↦ I (F n)) atTop := by
     calc
       I G = ∫⁻ t in Set.Ioo (0 : ℝ) 1,
-          liminf (fun n ↦ continuousKSeminormIntegrand s.1 (F n) t) atTop := by
+          liminf (fun n ↦ continuousKSeminormIntegrand s.val (F n) t) atTop := by
             apply lintegral_congr_ae
             filter_upwards [] with t
             exact (hItendsto t).liminf_eq.symm
       _ ≤ liminf (fun n ↦ I (F n)) atTop := by
         exact lintegral_liminf_le' fun n ↦
-          continuousKSeminormIntegrand_aemeasurable s.1 (F n)
+          continuousKSeminormIntegrand_aemeasurable s.val (F n)
   have hpIbound : ∀ n : ℕ, p * I (F n) ≤ M := by
     intro n
     calc
@@ -504,13 +504,13 @@ theorem exists_roundedUnitCubeDirichletContinuousKIterationEnergyLimit
     (d : ℕ) [NeZero d] :
     ∃ A : ℝ, 1 ≤ A ∧
       ∃ s : FractionalOrder,
-        s.1 < (1 : ℝ) / 12 ∧
-          (ENNReal.ofReal A) ^ (2 * s.1) <
+        s.val < (1 : ℝ) / 12 ∧
+          (ENNReal.ofReal A) ^ (2 * s.val) <
             ENNReal.ofReal ((101 : ℝ) / 100) ∧
-          (ENNReal.ofReal A) ^ (2 * s.1) *
+          (ENNReal.ofReal A) ^ (2 * s.val) *
               ENNReal.ofReal ((1 / 100 : ℝ) ^ 2) <
             ENNReal.ofReal ((101 : ℝ) / 1000000) ∧
-          (ENNReal.ofReal A) ^ (2 * s.1) *
+          (ENNReal.ofReal A) ^ (2 * s.val) *
               ENNReal.ofReal ((1 / 100 : ℝ) ^ 2) < 1 ∧
           ∃ B : ℝ, 1 ≤ B ∧
             ∀ (abar : Mat d) (hS : (symmPart abar).PosDef)
@@ -526,7 +526,7 @@ theorem exists_roundedUnitCubeDirichletContinuousKIterationEnergyLimit
                     (openCubeSet (originCube d 0)) u (fun x ↦ -h x) ∧
                   unitCubeNormalizedContinuousKEnergy s
                       (unitCubeGradientEuclideanL2Field u) ≤
-                    8 * ((ENNReal.ofReal B) ^ (2 * s.1) *
+                    8 * ((ENNReal.ofReal B) ^ (2 * s.val) *
                       unitCubeNormalizedContinuousKEnergy s h) ∧
                   unitCubeNormalizedContinuousKEnergy s
                       (unitCubeGradientEuclideanL2Field u) < ∞ := by
@@ -539,7 +539,7 @@ theorem exists_roundedUnitCubeDirichletContinuousKIterationEnergyLimit
   rcases hlimit abar hS h hhFinite with
     ⟨hfirst, hfirstFinite, hincrements, u, hlim, hweak⟩
   let q : ℝ≥0∞ :=
-    (ENNReal.ofReal A) ^ (2 * s.1) *
+    (ENNReal.ofReal A) ^ (2 * s.val) *
       ENNReal.ofReal ((1 / 100 : ℝ) ^ 2)
   let E0 : ℝ≥0∞ :=
     unitCubeNormalizedContinuousKEnergy s
@@ -589,7 +589,7 @@ theorem exists_roundedUnitCubeDirichletContinuousKIterationEnergyLimit
   have henergy :
       unitCubeNormalizedContinuousKEnergy s
           (unitCubeGradientEuclideanL2Field u) ≤
-        8 * ((ENNReal.ofReal B) ^ (2 * s.1) *
+        8 * ((ENNReal.ofReal B) ^ (2 * s.val) *
           unitCubeNormalizedContinuousKEnergy s h) := by
     calc
       unitCubeNormalizedContinuousKEnergy s
@@ -598,19 +598,19 @@ theorem exists_roundedUnitCubeDirichletContinuousKIterationEnergyLimit
       _ = 8 * E0 := by
         simp only [M]
         ring
-      _ ≤ 8 * ((ENNReal.ofReal B) ^ (2 * s.1) *
+      _ ≤ 8 * ((ENNReal.ofReal B) ^ (2 * s.val) *
           unitCubeNormalizedContinuousKEnergy s h) :=
         (by
           have hE0 : E0 ≤
-              (ENNReal.ofReal B) ^ (2 * s.1) *
+              (ENNReal.ofReal B) ^ (2 * s.val) *
                 unitCubeNormalizedContinuousKEnergy s h := by
             simpa only [E0] using hfirst
           simpa only [mul_comm] using mul_le_mul_left hE0 8)
-  have hBfinite : (ENNReal.ofReal B) ^ (2 * s.1) < ∞ :=
+  have hBfinite : (ENNReal.ofReal B) ^ (2 * s.val) < ∞ :=
     ENNReal.rpow_lt_top_of_nonneg
-      (mul_nonneg (by norm_num) s.2.1.le) ENNReal.ofReal_ne_top
+      (mul_nonneg (by norm_num) s.property.1.le) ENNReal.ofReal_ne_top
   have hrightFinite :
-      8 * ((ENNReal.ofReal B) ^ (2 * s.1) *
+      8 * ((ENNReal.ofReal B) ^ (2 * s.val) *
         unitCubeNormalizedContinuousKEnergy s h) < ∞ :=
     ENNReal.mul_lt_top (by norm_num)
       (ENNReal.mul_lt_top hBfinite hhFinite)

@@ -122,7 +122,7 @@ def AZ : Subalgebra ℤ ℂ := Algebra.adjoin ℤ {zetaN N}
 
 abbrev Idx : Type := Option {v : Fin 2 → ZMod N // v ≠ 0}
 
-def gen : Idx N → ℍ → ℂ := fun o => o.elim jf fun v => fricke N v.1
+def gen : Idx N → ℍ → ℂ := fun o => o.elim jf fun v => fricke N v.val
 
 def ev (R : MvPolynomial (Idx N) (kN N)) : ℍ → ℂ :=
   MvPolynomial.aeval (gen N) (MvPolynomial.map (algebraMap (kN N) ℂ) R)
@@ -306,9 +306,9 @@ variable (N) in
 def qE : nice N →ₐ[ℂ] PowerSeries ℂ where
   toFun g := qExpansion N (g : ℍ → ℂ)
   map_one' := qExpansion_one _
-  map_mul' a b := qExpansion_mul (analyticAt_of_mem a.2) (analyticAt_of_mem b.2)
+  map_mul' a b := qExpansion_mul (analyticAt_of_mem a.property) (analyticAt_of_mem b.property)
   map_zero' := qExpansion_zero _
-  map_add' a b := qExpansion_add (analyticAt_of_mem a.2) (analyticAt_of_mem b.2)
+  map_add' a b := qExpansion_add (analyticAt_of_mem a.property) (analyticAt_of_mem b.property)
   commutes' c := by
     change qExpansion N ((algebraMap ℂ (ℍ → ℂ)) c) = PowerSeries.C c
     have h1 : (algebraMap ℂ (ℍ → ℂ)) c = c • (1 : ℍ → ℂ) := by
@@ -318,7 +318,7 @@ def qE : nice N →ₐ[ℂ] PowerSeries ℂ where
       mul_one]
 
 theorem qE_eq_zero_iff (g : nice N) : qE N g = 0 ↔ (g : ℍ → ℂ) = 0 :=
-  qExpansion_eq_zero_iff (natCast_pos N) g.2.2.1 g.2.1 g.2.2.2
+  qExpansion_eq_zero_iff (natCast_pos N) g.property.2.1 g.property.1 g.property.2.2
 
 theorem mdifferentiable_disc : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (Δ : ℍ → ℂ) := by
   rw [← CuspForm.coe_discriminant]; exact CuspForm.discriminant.holo'
@@ -365,7 +365,7 @@ theorem mdifferentiable_fricke {v : Fin 2 → ZMod N} (hv : v ≠ 0) :
 theorem gen_disc_mem (o : Idx N) : gen N o * Δ ∈ nice N := by
   cases o with
   | none => exact jf_disc_mem
-  | some v => exact fricke_disc_mem v.2
+  | some v => exact fricke_disc_mem v.property
 
 theorem mdifferentiable_gen (o : Idx N) : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (gen N o) := by
   cases o with
@@ -373,7 +373,7 @@ theorem mdifferentiable_gen (o : Idx N) : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (g
       intro τ
       have h1 : MDifferentiableAt 𝓘(ℂ) 𝓘(ℂ) (fun τ => E₄ τ ^ 3) τ := (E₄.holo' τ).pow 3
       exact h1.div (mdifferentiable_disc τ) (discriminant_ne_zero τ)
-  | some v => exact mdifferentiable_fricke v.2
+  | some v => exact mdifferentiable_fricke v.property
 
 end Nice
 
@@ -516,7 +516,7 @@ theorem qExpansion_coeff_unique' {h : ℝ} (hh : 0 < h) {g : ℍ → ℂ} {c : �
 variable (N) in
 theorem qParam_one_eq_pow (τ : ℍ) : Periodic.qParam 1 τ = Periodic.qParam N τ ^ N := by
   simp only [Periodic.qParam]
-  rw [← Complex.exp_nat_mul]
+  rw [← Complex.exp_natCast_mul]
   congr 1
   have : (N : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (NeZero.ne N)
   push_cast
@@ -577,7 +577,7 @@ theorem map_P4 : P4.map (Int.castRingHom ℂ) = qExpansion 1 (E₄ : ℍ → ℂ
   split_ifs with h
   · simp
   · rw [show _root_.bernoulli 4 = -1 / 30 by
-      rw [bernoulli_eq_bernoulli'_of_ne_one (by norm_num), bernoulli'_four]]
+      rw [bernoulli_eq_bernoulli'_of_ne_one (by norm_num), bernoulli'_four]; norm_num]
     push_cast
     ring
 
@@ -650,7 +650,7 @@ theorem bddA_fricke {v : Fin 2 → ZMod N} (hv : v ≠ 0) : BddA N (qExpansion N
 theorem bddA_gen (o : Idx N) : BddA N (qExpansion N (gen N o * Δ)) := by
   cases o with
   | none => exact bddA_jf
-  | some v => exact bddA_fricke v.2
+  | some v => exact bddA_fricke v.property
 
 end Generators
 
@@ -724,7 +724,7 @@ theorem exists_goodAt_ev (R : MvPolynomial (Idx N) (kN N)) :
       have : ev N (MvPolynomial.C κ) = fun _ : ℍ => (κ : ℂ) := by
         funext τ; simp [ev]
       rw [this]
-      exact goodAt_const κ.2
+      exact goodAt_const κ.property
   | add p q hp hq =>
       obtain ⟨e, he⟩ := hp
       obtain ⟨e', he'⟩ := hq
@@ -835,7 +835,7 @@ theorem exists_rat_monic (m : ℕ) {G : ℍ → ℂ} (hG : MDifferentiable 𝓘(
     rw [heq]
     set a : nice N := ⟨jf * Δ, hjm⟩
     set g : nice N := ⟨G * Δ ^ m, hGm⟩
-    have hmem : (jf * Δ) ^ l * (G * Δ ^ m) ^ i * Δ ^ r ∈ nice N := (a ^ l * g ^ i * dN ^ r).2
+    have hmem : (jf * Δ) ^ l * (G * Δ ^ m) ^ i * Δ ^ r ∈ nice N := (a ^ l * g ^ i * dN ^ r).property
     refine ⟨hmem, ?_⟩
     have : qExpansion N ((jf * Δ) ^ l * (G * Δ ^ m) ^ i * Δ ^ r) = qE N (a ^ l * g ^ i * dN ^ r) :=
       rfl
@@ -843,8 +843,8 @@ theorem exists_rat_monic (m : ℕ) {G : ℍ → ℂ} (hG : MDifferentiable 𝓘(
     exact ((isRat_jf.pow l).mul (hrat.pow i)).mul (isRat_disc.pow r)
   have hexp : ∀ (i : Fin d) (l : Fin (L + 1)), (l : ℕ) + m * i ≤ M := by
     intro i l
-    have h1 : (l : ℕ) ≤ L := Nat.lt_succ_iff.mp l.2
-    have h2 : m * (i : ℕ) ≤ m * d := Nat.mul_le_mul_left m i.2.le
+    have h1 : (l : ℕ) ≤ L := Nat.lt_succ_iff.mp l.isLt
+    have h2 : m * (i : ℕ) ≤ m * d := Nat.mul_le_mul_left m i.isLt.le
     omega
   have hGiRat : ∀ il, RatAt N (⊥ : IntermediateField ℚ ℂ) M (Gi il) := by
     rintro ⟨i, l⟩
@@ -879,7 +879,7 @@ theorem exists_rat_monic (m : ℕ) {G : ℍ → ℂ} (hG : MDifferentiable 𝓘(
   obtain ⟨κ, hκ⟩ := exists_rat_combination (N := N) ⊥ hGiRat hGdRat hmem
   have hb : ∀ il, ∃ r : ℚ, (κ il : ℂ) = (r : ℂ) := by
     intro il
-    obtain ⟨r, hr⟩ := IntermediateField.mem_bot.mp (κ il).2
+    obtain ⟨r, hr⟩ := IntermediateField.mem_bot.mp (κ il).property
     exact ⟨r, hr.symm⟩
   choose b hb using hb
   refine ⟨L, fun i l => b (i, l), ?_⟩
@@ -1023,10 +1023,10 @@ theorem exists_series_data (m : ℕ) (G : ℍ → ℂ) (hG : MDifferentiable �
   have hy_coe : ((y : nice N) : ℍ → ℂ) = G * Δ ^ m * Δ ^ L := rfl
   have hexp : ∀ (i : Fin d) (l : Fin (L + 1)), E * d = (l : ℕ) + E * i + (E * (d - i) - l) := by
     intro i l
-    have hl : (l : ℕ) ≤ L := Nat.lt_succ_iff.mp l.2
-    have hdi : 1 ≤ d - i := by have := i.2; omega
+    have hl : (l : ℕ) ≤ L := Nat.lt_succ_iff.mp l.isLt
+    have hdi : 1 ≤ d - i := by have := i.isLt; omega
     have h1 : E ≤ E * (d - i) := Nat.le_mul_of_pos_right E hdi
-    have h2 : E * d = E * i + E * (d - i) := by rw [← Nat.mul_add, Nat.add_sub_cancel' i.2.le]
+    have h2 : E * d = E * i + E * (d - i) := by rw [← Nat.mul_add, Nat.add_sub_cancel' i.isLt.le]
     omega
   set kk : Fin d → Fin (L + 1) → ℕ := fun i l => E * (d - i) - l with hkk
   set Z : nice N := ∑ i : Fin d, ∑ l : Fin (L + 1), ((b i l : ℚ) : ℂ) • (jn ^ (l : ℕ) * y ^ (i : ℕ)
@@ -1305,7 +1305,7 @@ theorem exists_int_multiple {d : ℕ} (y₀ : PowerSeries ℚ) (c₀ : Fin d →
     intro i
     have h1 : (∏ j ∈ Finset.univ.erase i, D j) * D i = c := by
       rw [hcdef, Finset.prod_erase_mul _ _ (Finset.mem_univ i)]
-    have h2 : d - 1 - (i : ℕ) + 1 + i = d := by have := i.2; omega
+    have h2 : d - 1 - (i : ℕ) + 1 + i = d := by have := i.isLt; omega
     calc z i * D i * c ^ (i : ℕ) = c ^ (d - 1 - i) * ((∏ j ∈ Finset.univ.erase i, D j) * D i) * c ^
       (i : ℕ) := by
           rw [hz]; ring

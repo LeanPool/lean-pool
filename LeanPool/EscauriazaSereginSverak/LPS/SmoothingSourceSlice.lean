@@ -53,14 +53,14 @@ first partial derivatives (index `some k`) (`prop:lps-smoothing`). -/
     funext o
     cases o with
     | none => rfl
-    | some k => exact spatialDeriv_add_smooth φ.2.1 φ'.2.1 k
+    | some k => exact spatialDeriv_add_smooth φ.property.1 φ'.property.1 k
   map_smul' a φ := by
     funext o
     cases o with
     | none => rfl
     | some k =>
       funext x
-      have hd : DifferentiableAt ℝ (φ : Vec3 → ℝ) x := (φ.2.1.differentiable (by simp)) x
+      have hd : DifferentiableAt ℝ (φ : Vec3 → ℝ) x := (φ.property.1.differentiable (by simp)) x
       change (fderiv ℝ (fun x => a * (φ : Vec3 → ℝ) x) x) (basisVec k) =
         a * (fderiv ℝ (φ : Vec3 → ℝ) x) (basisVec k)
       rw [fderiv_const_mul hd]
@@ -70,10 +70,10 @@ first partial derivatives (index `some k`) (`prop:lps-smoothing`). -/
 theorem lpsScalarTestData_memLp (φ : lpsScalarTests) (o : Option (Fin 3)) :
     MemLp (lpsScalarTestData φ o) 2 volume := by
   cases o with
-  | none => exact φ.2.1.continuous.memLp_of_hasCompactSupport φ.2.2
+  | none => exact φ.property.1.continuous.memLp_of_hasCompactSupport φ.property.2
   | some k =>
-    exact (contDiff_spatialDeriv_smooth φ.2.1 k).continuous.memLp_of_hasCompactSupport
-      (φ.2.2.fderiv_apply (𝕜 := ℝ) (basisVec k))
+    exact (contDiff_spatialDeriv_smooth φ.property.1 k).continuous.memLp_of_hasCompactSupport
+      (φ.property.2.fderiv_apply (𝕜 := ℝ) (basisVec k))
 
 /-- Slice identities for a linear family of tests: if each identity holds for almost every
 time and the slice data are square integrable for almost every time, then almost every time
@@ -91,7 +91,7 @@ theorem lps_ae_forall_test_of_forall_ae {ν : Measure ℝ} {κ : Type*} [Fintype
   have hR : TopologicalSpace.IsSeparable (Set.range ιL) :=
     TopologicalSpace.IsSeparable.of_separableSpace _
   obtain ⟨C, hCR, hCcount, hCdense⟩ := hR.exists_countable_dense_subset
-  choose ψc hψc using fun c : C => hCR c.2
+  choose ψc hψc using fun c : C => hCR c.property
   have hae_count : ∀ᵐ t ∂ν, ∀ c : C, ∫ x, ∑ k, A t k x * ι (ψc c) k x = 0 := by
     have : Countable C := hCcount.to_subtype
     rw [ae_all_iff]
@@ -456,8 +456,8 @@ theorem lps_strong_slice_pressure_equation {t₀ T : ℝ} {u : ParabolicPoint �
         · simp only [A, hk, ↓reduceIte]
           exact MemLp.zero
     · intro φ
-      have hφ : ContDiff ℝ (⊤ : ℕ∞) (φ : Vec3 → ℝ) := φ.2.1
-      have hφc : HasCompactSupport (φ : Vec3 → ℝ) := φ.2.2
+      have hφ : ContDiff ℝ (⊤ : ℕ∞) (φ : Vec3 → ℝ) := φ.property.1
+      have hφc : HasCompactSupport (φ : Vec3 → ℝ) := φ.property.2
       let ψ : Vec3 → Vec3 := fun x i' => if i' = i then (φ : Vec3 → ℝ) x else 0
       have hψi : ∀ i', (fun x => ψ x i') = if i' = i then (φ : Vec3 → ℝ) else fun _ => 0 := by
         intro i'

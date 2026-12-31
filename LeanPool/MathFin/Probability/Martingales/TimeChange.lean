@@ -57,12 +57,12 @@ when the time change `φ` has a monotone right inverse `ψ`: read the martingale
 theorem Martingale.of_comp {𝓕 : Filtration ι m} {f : ι → Ω → E} {φ : κ → ι} (hφ : Monotone φ)
     {ψ : ι → κ} (hψ : Monotone ψ) (hφψ : ∀ i, φ (ψ i) = i)
     (hf : Martingale (fun t ↦ f (φ t)) (𝓕.comp hφ) μ) : Martingale f 𝓕 μ := by
-  refine ⟨fun i ↦ ?_, fun i j hij ↦ ?_⟩
-  · have h := hf.1 (ψ i)
+  refine ⟨fun i ↦ ?_, fun {i j} hij ↦ ?_⟩
+  · have h := hf.stronglyAdapted (ψ i)
     beta_reduce at h
     rw [Filtration.comp_apply, hφψ] at h
     exact h
-  · have h := hf.2 (ψ i) (ψ j) (hψ hij)
+  · have h := hf.condExp_ae_eq (hψ hij)
     beta_reduce at h
     rw [Filtration.comp_apply, hφψ, hφψ] at h
     exact h

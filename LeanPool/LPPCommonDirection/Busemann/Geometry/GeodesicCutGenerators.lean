@@ -34,7 +34,7 @@ theorem geodesic_lower_cuts_generate_borel (ω : Environment) (u : Lattice) :
   let C : Set (Set G) :=
     {S | ∃ ρ : ℕ → Lattice, IsLocallyRightmostGeodesic ω u ρ ∧
       S = {γ | pathSoutheastLE γ.val ρ}}
-  have hCoeOriginal : Measurable (fun γ : G => γ.val) := measurable_subtype_coe
+  have hCoeOriginal : Measurable (fun γ : G => γ.val) := measurable_subtypeVal
   let m : MeasurableSpace G := MeasurableSpace.generateFrom C
   suffices h : (Subtype.instMeasurableSpace : MeasurableSpace G) = m by
     exact h

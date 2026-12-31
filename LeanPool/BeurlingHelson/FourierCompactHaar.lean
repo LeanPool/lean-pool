@@ -174,7 +174,7 @@ theorem haar_series_pointwise (hi : Function.Injective χ)
     (hs : Summable (fun γ=>‖haarCoeff χ hc f γ‖)) (x : G) :
     f x=∑' γ,haarCoeff χ hc f γ*charMap χ hc γ x := by
   have h := (ContinuousMap.evalCLM ℂ x).hasSum (haar_series_uniform χ hc hi hsep f hs)
-  simpa only [ContinuousMap.evalCLM_apply,ContinuousMap.smul_apply,smul_eq_mul] using h.tsum_eq.symm
+  simpa only [ContinuousMap.evalCLM_apply,smul_apply,smul_eq_mul] using h.tsum_eq.symm
 
 end FourierCompactHaar
 

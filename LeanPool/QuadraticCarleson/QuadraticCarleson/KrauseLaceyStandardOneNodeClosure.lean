@@ -49,7 +49,7 @@ noncomputable def energyStandardPhysicalTailMaximal
     (S : Finset RealInterval) (f : ℝ → ℂ) (I₀ : RealInterval) (k₀ : ℤ)
     (scale : RealInterval → ℤ) (x : ℝ) : ℝ :=
   ⨆ ell : {ell : ℤ // k₀ ≤ ell},
-    ‖energyStandardPhysicalTailAction S f I₀ k₀ scale ell.1 x‖
+    ‖energyStandardPhysicalTailAction S f I₀ k₀ scale ell.val x‖
 
 private theorem integrable_energyStandardPhysicalLayerAction
     (S : Finset RealInterval) {f : ℝ → ℂ} (hf : Integrable f)
@@ -79,19 +79,19 @@ private theorem aestronglyMeasurable_standardPhysicalTailMaximal
 private theorem norm_energyStandardPhysicalTailAction_le_sum
     (S : Finset RealInterval) (f : ℝ → ℂ) (I₀ : RealInterval) (k₀ : ℤ)
     (scale : RealInterval → ℤ) (ell : {ell : ℤ // k₀ ≤ ell}) (x : ℝ) :
-    ‖energyStandardPhysicalTailAction S f I₀ k₀ scale ell.1 x‖ ≤
+    ‖energyStandardPhysicalTailAction S f I₀ k₀ scale ell.val x‖ ≤
       ∑ j ∈ standardHighPhysicalScaleSupport S k₀ scale,
         ‖energyStandardPhysicalLayerAction S f I₀ k₀ scale j x‖ := by
   unfold energyStandardPhysicalTailAction standardHighPhysicalScaleSupport
   calc
-    _ ≤ ∑ j ∈ (standardPhysicalScaleSupport S scale).filter (fun j ↦ ell.1 ≤ j),
+    _ ≤ ∑ j ∈ (standardPhysicalScaleSupport S scale).filter (fun j ↦ ell.val ≤ j),
         ‖energyStandardPhysicalLayerAction S f I₀ k₀ scale j x‖ :=
       norm_sum_le _ _
     _ ≤ _ := by
       apply Finset.sum_le_sum_of_subset_of_nonneg
       · intro j hj
         have h := Finset.mem_filter.mp hj
-        exact Finset.mem_filter.mpr ⟨h.1, ell.2.trans h.2⟩
+        exact Finset.mem_filter.mpr ⟨h.1, ell.property.trans h.2⟩
       · intro j hj hnot
         exact norm_nonneg _
 
@@ -102,7 +102,7 @@ theorem energyStandardPhysicalTailMaximal_nonneg
   let M := ∑ j ∈ standardHighPhysicalScaleSupport S k₀ scale,
     ‖energyStandardPhysicalLayerAction S f I₀ k₀ scale j x‖
   have hb : BddAbove (Set.range fun ell : {ell : ℤ // k₀ ≤ ell} ↦
-      ‖energyStandardPhysicalTailAction S f I₀ k₀ scale ell.1 x‖) := by
+      ‖energyStandardPhysicalTailAction S f I₀ k₀ scale ell.val x‖) := by
     refine ⟨M, ?_⟩
     rintro _ ⟨ell, rfl⟩
     exact norm_energyStandardPhysicalTailAction_le_sum S f I₀ k₀ scale ell x
@@ -114,6 +114,7 @@ theorem energyStandardPhysicalTailMaximal_le_sum
     energyStandardPhysicalTailMaximal S f I₀ k₀ scale x ≤
       ∑ j ∈ standardHighPhysicalScaleSupport S k₀ scale,
         ‖energyStandardPhysicalLayerAction S f I₀ k₀ scale j x‖ := by
+  have : Nonempty {ell : ℤ // k₀ ≤ ell} := ⟨⟨k₀, le_rfl⟩⟩
   apply ciSup_le
   intro ell
   exact norm_energyStandardPhysicalTailAction_le_sum S f I₀ k₀ scale ell x

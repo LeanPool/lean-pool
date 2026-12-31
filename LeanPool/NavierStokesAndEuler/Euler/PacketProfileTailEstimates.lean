@@ -58,16 +58,16 @@ theorem PrefixFields.tailSum_bound_of_grades (F : PrefixFields P T (N + 1) a)
       (F.tailGradeField C hT Ct hCt pressure ha n hn).WordBound q R (B ^ (n + 1)) 0) :
     (F.tailSumField C hT Ct hCt pressure ha κ).WordBound q R (2*B*(κ*B)^(N+1)) 0 := by
   let W := fun r : {n // n ∈ tailGrades N} =>
-    (F.tailGradeField C hT Ct hCt pressure ha r.1 (Finset.mem_Ico.mp r.2).1).smul (κ^r.1)
+    (F.tailGradeField C hT Ct hCt pressure ha r.val (Finset.mem_Ico.mp r.property).1).smul (κ^r.val)
   have hw : ∀ r ∈ (tailGrades N).attach,
-      (W r).WordBound q R (κ^r.1*B^(r.1+1)) 0 := by
+      (W r).WordBound q R (κ^r.val*B^(r.val+1)) 0 := by
     intro r _
-    have hm := Finset.mem_Ico.mp r.2
-    have hb := (hgrade r.1 hm.1 (by omega)).smul (κ^r.1)
-    simpa only [abs_of_nonneg (pow_nonneg hκ r.1)] using hb
+    have hm := Finset.mem_Ico.mp r.property
+    have hb := (hgrade r.val hm.1 (by omega)).smul (κ^r.val)
+    simpa only [abs_of_nonneg (pow_nonneg hκ r.val)] using hb
   have hs := Field.wordBound_finsetSum (tailGrades N).attach _ W
-    (fun r => κ^r.1*B^(r.1+1)) hw
-  have hsum : (∑ r ∈ (tailGrades N).attach, κ^r.1*B^(r.1+1)) =
+    (fun r => κ^r.val*B^(r.val+1)) hw
+  have hsum : (∑ r ∈ (tailGrades N).attach, κ^r.val*B^(r.val+1)) =
       ∑ n ∈ tailGrades N, κ^n*B^(n+1) :=
     Finset.sum_attach (tailGrades N) (fun n => κ^n*B^(n+1))
   rw [hsum] at hs

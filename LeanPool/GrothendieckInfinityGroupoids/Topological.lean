@@ -54,11 +54,11 @@ instance : Subsingleton (TopCat.disk.{0} 0) :=
     exact Subsingleton.elim a b⟩
 
 /-- The first coordinate of a point of `D^1`. -/
-noncomputable def disk1Coord (y : TopCat.disk.{0} 1) : ℝ := y.down.1 0
+noncomputable def disk1Coord (y : TopCat.disk.{0} 1) : ℝ := y.down.val 0
 
 theorem continuous_disk1Coord : Continuous disk1Coord :=
   (PiLp.continuous_apply 2 (fun _ : Fin 1 => ℝ) 0).comp
-    (continuous_subtype_val.comp continuous_uliftDown)
+    (continuous_subtypeVal.comp continuous_uliftDown)
 
 theorem disk1Coord_hemisphere (ε : Bool) :
     disk1Coord (hemisphere 0 ε disk0Point) = if ε then -1 else 1 := by
@@ -70,7 +70,7 @@ theorem disk1Coord_hemisphere (ε : Bool) :
 theorem joined_disk1 (y z : TopCat.disk.{0} 1) : Joined y z := by
   have hc : IsPathConnected (Metric.closedBall (0 : EuclideanSpace ℝ (Fin 1)) 1) :=
     (convex_closedBall _ _).isPathConnected ⟨0, Metric.mem_closedBall_self zero_le_one⟩
-  have := (hc.joinedIn y.down.1 y.down.2 z.down.1 z.down.2).joined_subtype
+  have := (hc.joinedIn y.down.val y.down.property z.down.val z.down.property).joined_subtype
   exact this.map continuous_uliftUp
 
 end Disks

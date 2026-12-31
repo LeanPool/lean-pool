@@ -497,13 +497,13 @@ theorem exists_tensor_power_budget (n : ℕ) :
     simp only [Fintype.card_fun, Fintype.card_fin, Nat.cast_pow]
     calc
       _ ≤ (Real.exp p) ^ n := pow_le_pow_left₀ (Nat.cast_nonneg _) E.left_dimension n
-      _ = Real.exp ((n : ℝ) * p) := (Real.exp_nat_mul p n).symm
+      _ = Real.exp ((n : ℝ) * p) := (Real.exp_natCast_mul n p).symm
       _ ≤ _ := Real.exp_le_exp.mpr hnp
   have hJ : (Fintype.card (Fin n → J) : ℝ) ≤ Real.exp ((p + C) ^ C) := by
     simp only [Fintype.card_fun, Fintype.card_fin, Nat.cast_pow]
     calc
       _ ≤ (Real.exp p) ^ n := pow_le_pow_left₀ (Nat.cast_nonneg _) E.right_dimension n
-      _ = Real.exp ((n : ℝ) * p) := (Real.exp_nat_mul p n).symm
+      _ = Real.exp ((n : ℝ) * p) := (Real.exp_natCast_mul n p).symm
       _ ≤ _ := Real.exp_le_exp.mpr hnp
   refine ⟨hI, hJ, ?_⟩
   intro a b

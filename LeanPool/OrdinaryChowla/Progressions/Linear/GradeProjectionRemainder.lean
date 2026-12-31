@@ -44,7 +44,7 @@ theorem sub_basisGradeProjection_mem_higher (b : Basis ι K V)
   apply (basis_mem_span_image_iff b _ _).mpr
   intro i hi
   change ¬ k + 1 ≤ w i at hi
-  rw [map_sub, Finsupp.sub_apply, basisGradeProjection_repr]
+  rw [map_sub, sub_apply, basisGradeProjection_repr]
   by_cases hki : w i = k
   · simp only [hki, ↓reduceIte, sub_self]
   · rw [ite_eq_right hki, sub_zero]

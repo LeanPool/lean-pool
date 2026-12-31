@@ -30,7 +30,7 @@ theorem eventually_scaled_pairRun_gaussian_interior (ϑ η T : ℝ)
       (Real.sqrt ((N : ℝ) / 2))⁻¹ ≤ 1 → ∀ r : ℕ,
       η * N ≤ (r : ℝ) → (r : ℝ) ≤ T * N → ∀ k l : ℕ,
       ∀ p q : FusedConfiguration α, ∀ a : LatticeConfiguration h,
-      a α.1.1 = a α.1.2 →
+      a α.val.1 = a α.val.2 →
       |4 * (N : ℝ) * ((N : ℝ) / 4) ^ (h - 1) *
         collisionWordUndampedPairRunFactor (criticalBeta ϑ N) α r
           (wordCollisionPhaseSample N k α p + a)
@@ -56,10 +56,10 @@ theorem eventually_scaled_pairRun_gaussian_interior (ϑ η T : ℝ)
   intro hmesh r hr hrT k l p q a ha
   let u := wordCollisionPhaseSample N k α p + a
   let v := wordCollisionPhaseSample N l α q + a
-  have hu : u α.1.1 = u α.1.2 := by
+  have hu : u α.val.1 = u α.val.2 := by
     simp only [u, Pi.add_apply, wordCollisionPhaseSample_apply,
       collisionEmbedding_pair_left, collisionEmbedding_pair_right, ha]
-  have hv : v α.1.1 = v α.1.2 := by
+  have hv : v α.val.1 = v α.val.2 := by
     simp only [v, Pi.add_apply, wordCollisionPhaseSample_apply,
       collisionEmbedding_pair_left, collisionEmbedding_pair_right, ha]
   have hdiff (i : Fin h) : v i - u i =
@@ -70,9 +70,9 @@ theorem eventually_scaled_pairRun_gaussian_interior (ϑ η T : ℝ)
   have hNp : 0 < N := by omega
   have hbcenter :
       ((N : ℝ) / 4) * (N / Real.log N) *
-        Collision.spatialRenewal (criticalSigmaSq ϑ N) r (v α.1.1 - u α.1.1) ≤
+        Collision.spatialRenewal (criticalSigmaSq ϑ N) r (v α.val.1 - u α.val.1) ≤
       B' * Real.exp (-(2 * c) * ‖q.1 - p.1‖ ^ 2) := by
-    have hh := hg r hr hrT (v α.1.1 - u α.1.1)
+    have hh := hg r hr hrT (v α.val.1 - u α.val.1)
     have he := norm_sub_sample_increment_le hNp k l p.1 q.1 hmesh
     have hs := exp_neg_norm_sq_le_of_norm_sub_le hb.le (by norm_num : (0 : ℝ) ≤ 2)
       (q.1 - p.1) (latticeRepresentative N
@@ -90,9 +90,9 @@ theorem eventually_scaled_pairRun_gaussian_interior (ϑ η T : ℝ)
         simpa only [neg_mul] using
           (neg_le_neg (mul_le_mul_of_nonneg_right hcb (sq_nonneg ‖q.1 - p.1‖)))
   have hspec (i : Spectator α) :
-      ((N : ℝ) / 4) * srwKernel r (v i.1 - u i.1) ≤
+      ((N : ℝ) / 4) * srwKernel r (v i.val - u i.val) ≤
         Q' * Real.exp (-c * ‖q.2 i - p.2 i‖ ^ 2) := by
-    have hh := hwalk (show 1 ≤ N by omega) r hr hrT (v i.1 - u i.1)
+    have hh := hwalk (show 1 ≤ N by omega) r hr hrT (v i.val - u i.val)
     have he := norm_sub_sample_increment_le hNp k l (p.2 i) (q.2 i) hmesh
     have hs := exp_neg_norm_sq_le_of_norm_sub_le hd.le (by norm_num : (0 : ℝ) ≤ 2)
       (q.2 i - p.2 i) (latticeRepresentative N
@@ -109,7 +109,7 @@ theorem eventually_scaled_pairRun_gaussian_interior (ϑ η T : ℝ)
         apply Real.exp_le_exp.mpr
         simpa only [neg_mul] using
           (neg_le_neg (mul_le_mul_of_nonneg_right hcd (sq_nonneg ‖q.2 i - p.2 i‖)))
-  have hprod : (∏ i : Spectator α, ((N : ℝ) / 4) * srwKernel r (v i.1 - u i.1)) ≤
+  have hprod : (∏ i : Spectator α, ((N : ℝ) / 4) * srwKernel r (v i.val - u i.val)) ≤
       Q' ^ (h - 2) * (∏ i : Spectator α, Real.exp (-c * ‖q.2 i - p.2 i‖ ^ 2)) := by
     calc
       _ ≤ ∏ i : Spectator α, Q' * Real.exp (-c * ‖q.2 i - p.2 i‖ ^ 2) := by
@@ -130,7 +130,7 @@ theorem eventually_scaled_pairRun_gaussian_interior (ϑ η T : ℝ)
     (Real.log_pos (by exact_mod_cast hN)).ne' hu hv]
   have hσ0 : 0 ≤ criticalSigmaSq ϑ N := hσ ▸ sigmaSq_nonneg (criticalBeta ϑ N)
   have hcenter0 : 0 ≤ ((N : ℝ) / 4) * (N / Real.log N) *
-      Collision.spatialRenewal (criticalSigmaSq ϑ N) r (v α.1.1 - u α.1.1) := by
+      Collision.spatialRenewal (criticalSigmaSq ϑ N) r (v α.val.1 - u α.val.1) := by
     have hl := Real.log_pos (show (1 : ℝ) < N by exact_mod_cast hN)
     exact mul_nonneg (mul_nonneg (by positivity) (by positivity)) (Blocks.spatialRenewal_nonneg hσ0
       _ _)

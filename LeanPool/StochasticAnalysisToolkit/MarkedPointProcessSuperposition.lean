@@ -133,7 +133,7 @@ omit mΩ [MeasurableSpace E] in
 theorem mem_thinKeep_of_le {T : ℕ → Ω → ℝ≥0∞} {Z : ℕ → Ω → E} {lam : (ℝ≥0∞ × Ω) × E → ℝ≥0}
     {K : ℝ≥0} {n : ℕ} {x : Ω × (ℕ → I)} (hl : lam ((T n x.1, x.1), Z n x.1) ≤ K) :
     x ∈ thinKeep T Z lam K n :=
-  (mul_le_of_le_one_left (NNReal.coe_nonneg _) (x.2 n).2.2).trans (NNReal.coe_le_coe.2 hl)
+  (mul_le_of_le_one_left (NNReal.coe_nonneg _) (x.2 n).property.2).trans (NNReal.coe_le_coe.2 hl)
 
 /-- The probability that a point is kept, times the intensity, is `min(λ, K)`. -/
 theorem volume_thinKeep_mul (l K : ℝ≥0) :
@@ -142,7 +142,7 @@ theorem volume_thinKeep_mul (l K : ℝ≥0) :
   · have e : {v : I | (v : ℝ) * l ≤ K} = univ := by
       ext v
       simp only [mem_ofPred_eq, mem_univ, iff_true]
-      exact (mul_le_of_le_one_left l.coe_nonneg v.2.2).trans (NNReal.coe_le_coe.2 h)
+      exact (mul_le_of_le_one_left l.coe_nonneg v.property.2).trans (NNReal.coe_le_coe.2 h)
     rw [e, measure_univ, one_mul, min_eq_left h]
   · have hl : (0 : ℝ) < l := K.coe_nonneg.trans_lt (NNReal.coe_lt_coe.2 h)
     have hK : (K : ℝ) / l ≤ 1 := (div_le_one hl).2 (NNReal.coe_le_coe.2 h.le)
@@ -182,7 +182,7 @@ theorem thin [SFinite P] [SFinite ν] (H : HasPredictableIntensity P 𝓕 T Z ν
         (y.2.2 : ℝ) * lam ((y.1.1, y.1.2.1), y.2.1) ≤ K} := by
     let mp : MeasurableSpace (ℝ≥0∞ × (Ω × (ℕ → I))) := (markFiltration 𝓕 T).predictable
     exact _root_.measurableSet_le
-      ((measurable_subtype_coe.comp measurable_snd.snd).mul hl.coe_nnreal_real) measurable_const
+      ((measurable_subtypeVal.comp measurable_snd.snd).mul hl.coe_nnreal_real) measurable_const
   refine HM.select hD measurable_fst
     ((measurable_comp_fst_markFiltration H.measurable_intensity).min
       (@measurable_const _ _ _ (predictableMark (markFiltration 𝓕 T)) _)) fun G hG => ?_
@@ -204,7 +204,7 @@ theorem thin [SFinite P] [SFinite ν] (H : HasPredictableIntensity P 𝓕 T Z ν
   refine lintegral_congr fun q => ?_
   set y := lam ((ENNReal.ofReal q.1, x.1), q.2)
   have hS : MeasurableSet {v : I | (v : ℝ) * y ≤ K} :=
-    _root_.measurableSet_le (measurable_subtype_coe.mul_const _) measurable_const
+    _root_.measurableSet_le (measurable_subtypeVal.mul_const _) measurable_const
   have e : ∀ v : I, {y : (ℝ≥0∞ × (Ω × (ℕ → I))) × (E × I) |
         (y.2.2 : ℝ) * lam ((y.1.1, y.1.2.1), y.2.1) ≤ K}.indicator (fun x => G (x.1, x.2.1))
           ((ENNReal.ofReal q.1, x), (q.2, v)) * (y : ℝ≥0∞) =

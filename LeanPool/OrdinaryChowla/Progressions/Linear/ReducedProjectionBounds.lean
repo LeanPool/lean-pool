@@ -52,7 +52,7 @@ theorem reducedSquareSnd_basis_repr [DecidableEq ι]
     change e.repr ((F.adaptedSquareBasis e ω (hF 2) (Sum.inl i)).val.2) b.val = _
     rw [F.adaptedSquareBasis_inl]
     simp [reducedSquareDiagonalIndex, Basis.repr_self, Finsupp.single_apply,
-      Subtype.ext_iff]
+      Subtype.ext_iff, eq_comm]
   | inr i =>
     change e.repr ((F.adaptedSquareBasis e ω (hF 2) (Sum.inr i)).val.2) b.val = _
     rw [F.adaptedSquareBasis_inr]
@@ -87,7 +87,7 @@ theorem reducedSquareSndSymbolMap_repr (w : σ → ℕ)
     change (F.quotientTopSymbolBasis e ω hF w).repr
       (F.reducedSquareSndSymbolMap w (F.reducedSquareSymbolBasis e ω hF w a)) b = _
     rw [F.reducedSquareSndSymbolMap_basis_repr e ω hF]
-    simp [Basis.coord_apply, Basis.repr_self, Finsupp.single_apply]
+    simp [Basis.coord_apply, Basis.repr_self, Finsupp.single_apply, eq_comm]
   exact DFunLike.congr_fun h x
 
 theorem reducedSquareRealSymbolHom_repr (w : σ → ℕ)
@@ -111,7 +111,7 @@ theorem reducedSquareRealSymbolHom_repr (w : σ → ℕ)
     change ((F.quotientTopSymbolBasis e ω hF w).repr
       (F.reducedSquareSndSymbolMap w (F.reducedSquareSymbolBasis e ω hF w a)) b : ℝ) = _
     rw [F.reducedSquareSndSymbolMap_basis_repr e ω hF]
-    simp [Basis.coord_apply, Basis.repr_self, Finsupp.single_apply]
+    simp [Basis.coord_apply, Basis.repr_self, Finsupp.single_apply, eq_comm]
     split_ifs <;> norm_num
   exact DFunLike.congr_fun h g.coord
 

@@ -158,8 +158,8 @@ theorem bienayme_trunc_gen_eq (μ : PMF ℕ) (k : ℕ) (S : PlaneTree) (ts : Lis
         simp [hsz]
       have hset : {T : PlaneTree | trunc (k + 1) T = node ss ∧ gen (k + 1) T = ts} =
           {T | ∃ f : Fin ss.length → PlaneTree, T = node (List.ofFn f) ∧
-            ∀ i, f i ∈ {U : PlaneTree | trunc k U = ss[i.1] ∧
-              gen k U = cs[i.1]'(hlt i.1 i.2)}} := by
+            ∀ i, f i ∈ {U : PlaneTree | trunc k U = ss[i.val] ∧
+              gen k U = cs[i.val]'(hlt i.val i.isLt)}} := by
         ext T
         cases T with
         | node us =>
@@ -173,7 +173,7 @@ theorem bienayme_trunc_gen_eq (μ : PMF ℕ) (k : ℕ) (S : PlaneTree) (ts : Lis
               funext U
               exact genCount_trunc k U
             rw [this, ← List.map_map, splitLengths_flatten]
-          refine ⟨fun i => us[i.1]'(by rw [hus]; exact i.2), ?_, fun i => ⟨?_, ?_⟩⟩
+          refine ⟨fun i => us[i.val]'(by rw [hus]; exact i.isLt), ?_, fun i => ⟨?_, ?_⟩⟩
           · exact List.ext_getElem (by simp [hus]) (fun j h1 h2 => by simp)
           · simp [← hmap]
           · simp [← hL]
@@ -186,23 +186,25 @@ theorem bienayme_trunc_gen_eq (μ : PMF ℕ) (k : ℕ) (S : PlaneTree) (ts : Lis
           exact List.ext_getElem (by simp [hcs_len]) (fun j h1 h2 => by
             simpa using (hfA ⟨j, by simpa using h1⟩).2)
       have hA : ∀ i : Fin ss.length,
-          bienayme μ {U : PlaneTree | trunc k U = ss[i.1] ∧ gen k U = cs[i.1]'(hlt i.1 i.2)} =
-            if trunc k ss[i.1] = ss[i.1] then
-              skelWeight μ k ss[i.1] * ((cs[i.1]'(hlt i.1 i.2)).map (weight μ)).prod else 0 := by
+          bienayme μ {U : PlaneTree | trunc k U = ss[i.val] ∧ gen k U =
+              cs[i.val]'(hlt i.val i.isLt)} =
+            if trunc k ss[i.val] = ss[i.val] then
+              skelWeight μ k ss[i.val] * ((cs[i.val]'(hlt i.val i.isLt)).map (weight μ)).prod else
+                  0 := by
         intro i
-        rw [ih, hcs_get i.1 i.2]
+        rw [ih, hcs_get i.val i.isLt]
         simp only [and_true]
       rw [hset, bienayme_node_ofFn_mem, Finset.prod_congr rfl (fun i _ => hA i)]
       have htrunc : trunc (k + 1) (node ss) = node ss ↔
-          ∀ i : Fin ss.length, trunc k ss[i.1] = ss[i.1] := by
+          ∀ i : Fin ss.length, trunc k ss[i.val] = ss[i.val] := by
         rw [trunc_succ_node, node.injEq]
         constructor
         · intro h i
-          have := List.getElem_of_eq h (by simp : i.1 < (ss.map (trunc k)).length)
+          have := List.getElem_of_eq h (by simp : i.val < (ss.map (trunc k)).length)
           simpa using this
         · intro h
           exact List.ext_getElem (by simp) (fun j h1 h2 => by simpa using h ⟨j, h2⟩)
-      by_cases hall : ∀ i : Fin ss.length, trunc k ss[i.1] = ss[i.1]
+      by_cases hall : ∀ i : Fin ss.length, trunc k ss[i.val] = ss[i.val]
       · rw [ite_eq_left ⟨htrunc.mpr hall, hlen.trans hgc.symm⟩]
         rw [Finset.prod_congr rfl (fun i _ => ite_eq_left (hall i)), Finset.prod_mul_distrib,
           skelWeight, rootDegree_node, children_node, mul_assoc,
@@ -210,7 +212,7 @@ theorem bienayme_trunc_gen_eq (μ : PMF ℕ) (k : ℕ) (S : PlaneTree) (ts : Lis
         congr 2
         rw [← hcs_flat, List.map_flatten, List.prod_flatten, List.map_map]
         rw [← Fin.prod_univ_fun_getElem cs (List.prod ∘ List.map (weight μ))]
-        exact Fin.prod_congr' (fun i : Fin cs.length => (List.prod ∘ List.map (weight μ)) cs[i.1])
+        exact Fin.prod_congr' (fun i : Fin cs.length => (List.prod ∘ List.map (weight μ)) cs[i.val])
           hcs_len.symm
       · rw [ite_eq_right (fun h => hall (htrunc.mp h.1))]
         push Not at hall

@@ -32,55 +32,55 @@ theorem Finset.card_biUnion_ge_card_add {V A : Type*} [DecidableEq A]
   let M := Z.biUnion parts
   let domain := Sum {v : V // v ∈ Z} {v : V // v ∈ ends0}
   let color : domain → A := fun q => match q with
-    | Sum.inl v => firstColor v.1 v.2
-    | Sum.inr v => extraColor v.1 v.2
+    | Sum.inl v => firstColor v.val v.property
+    | Sum.inr v => extraColor v.val v.property
   have hmap : ∀ q : domain, color q ∈ M := by
     intro q
     rcases q with q | q
     · apply Finset.mem_biUnion.mpr
-      exact ⟨q.1, q.2, firstMem q.1 q.2⟩
+      exact ⟨q.val, q.property, firstMem q.val q.property⟩
     · apply Finset.mem_biUnion.mpr
-      exact ⟨q.1, hendsSubZ q.2,
-        Finset.mem_erase.mp (extraMem q.1 q.2) |>.2⟩
+      exact ⟨q.val, hendsSubZ q.property,
+        Finset.mem_erase.mp (extraMem q.val q.property) |>.2⟩
   have hinj : Function.Injective color := by
     intro a b hab
     rcases a with a | a <;> rcases b with b | b
-    · have huv : a.1 = b.1 := by
+    · have huv : a.val = b.val := by
         by_contra hn
-        have hd := hdisj a.2 b.2 hn
-        have hc : firstColor a.1 a.2 = firstColor b.1 b.2 := by
+        have hd := hdisj a.property b.property hn
+        have hc : firstColor a.val a.property = firstColor b.val b.property := by
           simpa [color] using hab
-        exact (Finset.disjoint_left.mp hd) (firstMem a.1 a.2)
-          (by simpa only [hc] using firstMem b.1 b.2)
+        exact (Finset.disjoint_left.mp hd) (firstMem a.val a.property)
+          (by simpa only [hc] using firstMem b.val b.property)
       cases Subtype.ext huv
       rfl
-    · have huv : a.1 = b.1 := by
+    · have huv : a.val = b.val := by
         by_contra hn
-        have hd := hdisj a.2 (hendsSubZ b.2) hn
-        have hc : firstColor a.1 a.2 = extraColor b.1 b.2 := by
+        have hd := hdisj a.property (hendsSubZ b.property) hn
+        have hc : firstColor a.val a.property = extraColor b.val b.property := by
           simpa [color] using hab
-        exact (Finset.disjoint_left.mp hd) (firstMem a.1 a.2)
-          (by simpa only [hc] using Finset.mem_erase.mp (extraMem b.1 b.2) |>.2)
-      have he := Finset.mem_erase.mp (extraMem b.1 b.2)
+        exact (Finset.disjoint_left.mp hd) (firstMem a.val a.property)
+          (by simpa only [hc] using Finset.mem_erase.mp (extraMem b.val b.property) |>.2)
+      have he := Finset.mem_erase.mp (extraMem b.val b.property)
       exact False.elim (he.1 (by simpa [color, huv] using hab.symm))
-    · have huv : a.1 = b.1 := by
+    · have huv : a.val = b.val := by
         by_contra hn
-        have hd := hdisj (hendsSubZ a.2) b.2 hn
-        have hc : extraColor a.1 a.2 = firstColor b.1 b.2 := by
+        have hd := hdisj (hendsSubZ a.property) b.property hn
+        have hc : extraColor a.val a.property = firstColor b.val b.property := by
           simpa [color] using hab
         exact (Finset.disjoint_left.mp hd)
-          (Finset.mem_erase.mp (extraMem a.1 a.2) |>.2)
-          (by simpa only [hc] using firstMem b.1 b.2)
-      have he := Finset.mem_erase.mp (extraMem a.1 a.2)
+          (Finset.mem_erase.mp (extraMem a.val a.property) |>.2)
+          (by simpa only [hc] using firstMem b.val b.property)
+      have he := Finset.mem_erase.mp (extraMem a.val a.property)
       exact False.elim (he.1 (by simpa [color, huv] using hab))
-    · have huv : a.1 = b.1 := by
+    · have huv : a.val = b.val := by
         by_contra hn
-        have hd := hdisj (hendsSubZ a.2) (hendsSubZ b.2) hn
-        have hc : extraColor a.1 a.2 = extraColor b.1 b.2 := by
+        have hd := hdisj (hendsSubZ a.property) (hendsSubZ b.property) hn
+        have hc : extraColor a.val a.property = extraColor b.val b.property := by
           simpa [color] using hab
         exact (Finset.disjoint_left.mp hd)
-          (Finset.mem_erase.mp (extraMem a.1 a.2) |>.2)
-          (by simpa only [hc] using Finset.mem_erase.mp (extraMem b.1 b.2) |>.2)
+          (Finset.mem_erase.mp (extraMem a.val a.property) |>.2)
+          (by simpa only [hc] using Finset.mem_erase.mp (extraMem b.val b.property) |>.2)
       cases Subtype.ext huv
       rfl
   let A : Finset domain :=

@@ -290,7 +290,7 @@ the first chord. -/
 theorem Pieces61.U_sub_first (hp : Pieces61 Γ F Δ a b P X Y A B E r) (h : Setup61 Γ F Δ k a b P)
     (hS : IsClosedSurface S) {K : Drawing S}
     (hK : (PaintingOrDrawing.drawing Γ).IsPreRadialDrawing K) {C : Drawing S} (hC : C.IsCircuit)
-    (hCK : C.IsSubdrawing K) (hCΔ : C.U ⊆ Δ) {i₀ : Fin k} (hi₀ : i₀.1 = 0)
+    (hCK : C.IsSubdrawing K) (hCΔ : C.U ⊆ Δ) {i₀ : Fin k} (hi₀ : i₀.val = 0)
     (hno : ∀ x ∈ C.V, lev61 X Y x ≠ 0) : C.U ⊆ Y i₀ := by
   have hedge : ∀ t ∈ C.E, closure t ⊆ Y i₀ := by
     intro t htC
@@ -328,7 +328,7 @@ the last chord. -/
 theorem Pieces61.U_sub_last (hp : Pieces61 Γ F Δ a b P X Y A B E r) (h : Setup61 Γ F Δ k a b P)
     (hS : IsClosedSurface S) {K : Drawing S}
     (hK : (PaintingOrDrawing.drawing Γ).IsPreRadialDrawing K) {C : Drawing S} (hC : C.IsCircuit)
-    (hCK : C.IsSubdrawing K) (hCΔ : C.U ⊆ Δ) {i₁ : Fin k} (hi₁ : i₁.1 + 1 = k)
+    (hCK : C.IsSubdrawing K) (hCΔ : C.U ⊆ Δ) {i₁ : Fin k} (hi₁ : i₁.val + 1 = k)
     (hno : ∀ x ∈ C.V, lev61 X Y x ≠ 2 * k) : C.U ⊆ X i₁ := by
   have hedge : ∀ t ∈ C.E, closure t ⊆ X i₁ := by
     intro t htC
@@ -343,14 +343,14 @@ theorem Pieces61.U_sub_last (hp : Pieces61 Γ F Δ a b P X Y A B E r) (h : Setup
     by_contra hnot
     have hj : j = i₁ := by
       by_contra hne
-      exact hnot (hgt i₁ (Fin.lt_def.mpr (by have := Fin.val_ne_of_ne hne; have := j.2; omega)))
+      exact hnot (hgt i₁ (Fin.lt_def.mpr (by have := Fin.val_ne_of_ne hne; have := j.isLt; omega)))
     subst hj
     have hY : closure t ⊆ Y j := (hside j).resolve_left hnot
     refine hno w hwC (lev_eq_top fun i => ?_)
     have hYi : w ∈ Y i := by
       by_cases hij : i = j
       · exact hij ▸ hY hwt.1
-      · exact hlt i (Fin.lt_def.mpr (by have := Fin.val_ne_of_ne hij; have := i.2; omega)) hwt.1
+      · exact hlt i (Fin.lt_def.mpr (by have := Fin.val_ne_of_ne hij; have := i.isLt; omega)) hwt.1
     exact ⟨fun hXi => hwU ((h.isSub i).U_subset ((hp.side i).inter ▸ ⟨hXi, hYi⟩)), hYi⟩
   intro x hx
   rw [C.U_eq] at hx
@@ -376,7 +376,7 @@ theorem Pieces61.exists_low (hp : Pieces61 Γ F Δ a b P X Y A B E r) (h : Setup
     (hIb : discBd I = C.U)
     (hIT : ((PaintingOrDrawing.drawing Γ).inter I, (PaintingOrDrawing.drawing Γ).interOutside I) ∈
       T)
-    {i₀ : Fin k} (hi₀ : i₀.1 = 0) {p : S} (hpI : p ∈ I) (hpC : p ∉ C.U) (hpR : p ∈ (P i₀).U) :
+    {i₀ : Fin k} (hi₀ : i₀.val = 0) {p : S} (hpI : p ∈ I) (hpC : p ∉ C.U) (hpR : p ∈ (P i₀).U) :
     ∃ x ∈ C.V, lev61 X Y x = 0 := by
   by_contra hno
   push Not at hno
@@ -403,7 +403,7 @@ theorem Pieces61.exists_high (hp : Pieces61 Γ F Δ a b P X Y A B E r) (h : Setu
     (hIb : discBd I = C.U)
     (hIT : ((PaintingOrDrawing.drawing Γ).inter I, (PaintingOrDrawing.drawing Γ).interOutside I) ∈
       T)
-    {i₁ : Fin k} (hi₁ : i₁.1 + 1 = k) {p : S} (hpI : p ∈ I) (hpC : p ∉ C.U) (hpR : p ∈ (P i₁).U) :
+    {i₁ : Fin k} (hi₁ : i₁.val + 1 = k) {p : S} (hpI : p ∈ I) (hpC : p ∉ C.U) (hpR : p ∈ (P i₁).U) :
     ∃ x ∈ C.V, lev61 X Y x = 2 * k := by
   by_contra hno
   push Not at hno

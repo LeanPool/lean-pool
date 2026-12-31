@@ -39,7 +39,7 @@ theorem not_completelyPaired_subtree (a : GNode G.tree) :
   have hs := sum_rule G.sig (fun _ => (1 : ℤ)) (fun _ => by norm_num) a
   have hz := sum_signed_completelyPaired hc (fun _ => (1 : ℤ)) (fun _ => rfl)
   rw [hz] at hs
-  have he : ((nodeSign G.sig a.1 : ℤˣ) : ℤ) = 0 := by
+  have he : ((nodeSign G.sig a.val : ℤˣ) : ℤ) = 0 := by
     simpa only [smul_eq_mul, mul_one] using hs
   exact Units.ne_zero _ he
 
@@ -70,7 +70,7 @@ theorem disjoint_leavesBelow_of_incomparable {a b : GNode G.tree} (h : a.Incompa
   intro ℓ ha hb
   have ha' := (Finset.mem_filter.mp ha).2
   have hb' := (Finset.mem_filter.mp hb).2
-  have hj : a.1.1 = b.1.1 := ha'.1.trans hb'.1.symm
+  have hj : a.val.1 = b.val.1 := ha'.1.trans hb'.1.symm
   rcases List.prefix_or_prefix_of_prefix ha'.2 hb'.2 with hab | hba
   · exact h.1 ⟨hj, hab⟩
   · exact h.2 ⟨hj.symm, hba⟩
@@ -86,7 +86,7 @@ theorem subCouple_sign {a b : GNode G.tree} (h : IsSubCouple G a b) :
   rw [← ha, ← hb] at hz
   simp only [smul_eq_mul, mul_one] at hz
   apply Units.ext
-  change ((nodeSign G.sig b.1 : ℤˣ) : ℤ) = -((nodeSign G.sig a.1 : ℤˣ) : ℤ)
+  change ((nodeSign G.sig b.val : ℤˣ) : ℤ) = -((nodeSign G.sig a.val : ℤˣ) : ℤ)
   omega
 
 /-- The source condition for an embedded paired tree, with lower root `b`. -/
@@ -104,7 +104,7 @@ theorem subPairedTree_sign {a b : GNode G.tree} (h : IsSubPairedTree G a b) :
   have hb := sum_rule G.sig (fun _ => (1 : ℤ)) (fun _ => by norm_num) b
   have hz := sum_signed_completelyPaired h.2 (fun _ => (1 : ℤ)) (fun _ => rfl)
   have he := Finset.sum_sdiff (f := fun ℓ : GLeaf G.tree =>
-    ((nodeSign G.sig ℓ.1 : ℤˣ) : ℤ) • (1 : ℤ)) (leavesBelow_subset_of_isDesc h.1)
+    ((nodeSign G.sig ℓ.val : ℤˣ) : ℤ) • (1 : ℤ)) (leavesBelow_subset_of_isDesc h.1)
   rw [hz, zero_add, ← ha, ← hb] at he
   simp only [smul_eq_mul, mul_one] at he
   exact Units.ext he.symm

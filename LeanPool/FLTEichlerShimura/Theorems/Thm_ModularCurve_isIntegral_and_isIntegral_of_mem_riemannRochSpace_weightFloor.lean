@@ -120,7 +120,7 @@ theorem isIntegral_adjoin_coe {K : Type*} {L : Type*} [Field K] [Field L] [Algeb
   have hcoef : ∀ i, ∃ c : Polynomial K, Polynomial.aeval t c = (P.coeff i : ↥E) := by
     intro i
     have hm : (P.coeff i : ↥E) ∈ (Polynomial.aeval (R := K) t).range := by
-      rw [← Algebra.adjoin_singleton_eq_range_aeval]; exact (P.coeff i).2
+      rw [← Algebra.adjoin_singleton_eq_range_aeval]; exact (P.coeff i).property
     exact (AlgHom.mem_range _).1 hm
   choose c hc using hcoef
   set n := P.natDegree with hn

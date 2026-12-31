@@ -175,10 +175,10 @@ theorem rescaledMelonProperBridgeKernel_eq_windowLaw {N k : ℕ} (hk : k ≤ N +
     {A B : ℝ} (X : Fin (N + 1) → C(Icc A B, ℝ))
     (p : {p : ℝ × ℝ // A ≤ p.1 ∧ p.1 < p.2 ∧ p.2 ≤ B}) (hb : k < N + 1) :
     let q := ⟨p.val, p.property.1, p.property.2.1.le, p.property.2.2⟩
-    let rows := fun i => rescaledMelonAffineReadout (X (rescaledMelonTopRow hk i).1) q
+    let rows := fun i => rescaledMelonAffineReadout (X (rescaledMelonTopRow hk i).val) q
     let x := fun i => rows i ⟨0, by norm_num⟩
     let y := fun i => rows i ⟨1, by norm_num⟩
-    let wall := rescaledMelonAffineReadout (X (rescaledMelonLowerRow hb).1) q
+    let wall := rescaledMelonAffineReadout (X (rescaledMelonLowerRow hb).val) q
     rescaledMelonProperBridgeKernel k ((⟨p.val.2 - p.val.1, sub_pos.mpr p.property.2.1⟩,
       (x, y)), wall) = rescaledMelonTopBlockBridgeLaw hk X p := by
   -- Evaluate the free product at the endpoints and substitute the proper event.
@@ -193,7 +193,7 @@ theorem rescaledMelonFullBridgeKernel_eq_windowLaw {N k : ℕ} (hk : k ≤ N + 1
     {A B : ℝ} (X : Fin (N + 1) → C(Icc A B, ℝ))
     (p : {p : ℝ × ℝ // A ≤ p.1 ∧ p.1 < p.2 ∧ p.2 ≤ B}) (hb : ¬ k < N + 1) :
     let q := ⟨p.val, p.property.1, p.property.2.1.le, p.property.2.2⟩
-    let rows := fun i => rescaledMelonAffineReadout (X (rescaledMelonTopRow hk i).1) q
+    let rows := fun i => rescaledMelonAffineReadout (X (rescaledMelonTopRow hk i).val) q
     let x := fun i => rows i ⟨0, by norm_num⟩
     let y := fun i => rows i ⟨1, by norm_num⟩
     rescaledMelonFullBridgeKernel k (⟨p.val.2 - p.val.1, sub_pos.mpr p.property.2.1⟩,

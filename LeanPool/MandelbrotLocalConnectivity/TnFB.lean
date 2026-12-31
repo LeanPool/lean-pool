@@ -366,7 +366,7 @@ theorem yoc (hΦ : Boettcher c Φ) {l N : ℕ} {ν : ℤ} (hl : 0 < l) (hN : 0 <
     (fun i j ⟨m, hm⟩ => by
       rw [← hth] at hm
       have h4 := hR.mono.injective hm
-      have h5 := i.2; have h6 := j.2
+      have h5 := i.isLt; have h6 := j.isLt
       have h7 : m = 0 := by
         rcases lt_trichotomy m 0 with h | h | h
         · have : (N : ℤ) * m ≤ N * (-1) := mul_le_mul_of_nonneg_left (by omega) (by omega)
@@ -379,7 +379,8 @@ theorem yoc (hΦ : Boettcher c Φ) {l N : ℕ} {ν : ℤ} (hl : 0 < l) (hN : 0 <
         π * I * ν) (fun i => by
       refine (h2 i).congr fun s => ?_
       push_cast; rw [show (N : ℝ) * (l * Real.log 2) = l * N * Real.log 2 by ring])
-    (fun i => by rw [exp_sub, exp_nat_mul, hL, show 2 * π * I * (ν : ℂ) = ν * (2 * π * I) by ring,
+    (fun i => by rw [exp_sub, exp_natCast_mul, hL,
+        show 2 * π * I * (ν : ℂ) = ν * (2 * π * I) by ring,
         exp_int_mul_two_pi_mul_I, div_one])
   rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, norm_pow, Real.log_pow]
       at h3

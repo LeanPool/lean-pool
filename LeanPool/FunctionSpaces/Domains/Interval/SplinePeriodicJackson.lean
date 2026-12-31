@@ -7,6 +7,7 @@ module
 
 public import LeanPool.FunctionSpaces.Domains.Interval.SplinePeriodic
 public import LeanPool.FunctionSpaces.Domains.Interval.SplineJackson
+public import Mathlib.Topology.Algebra.Order.Floor
 
 /-
 Modified for Lean Pool: module names and imports adapted.

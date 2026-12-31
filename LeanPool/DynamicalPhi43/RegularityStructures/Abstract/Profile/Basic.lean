@@ -33,7 +33,7 @@ parabolic ball, with vanishing moments up to parabolic degree `< N` (cf. [Hai14,
 structure ShellProfile (h : ParabolicSpace → ℝ) (N : ℕ) : Prop where
   contDiff : ContDiff ℝ ∞ h
   eq_zero : ∀ z, 1 < parabolicNorm z → h z = 0
-  moment : ∀ k : PolyIndex N, ∫ z, monoFn k.1 z * h z = 0
+  moment : ∀ k : PolyIndex N, ∫ z, monoFn k.val z * h z = 0
 
 end RegularityStructures
 

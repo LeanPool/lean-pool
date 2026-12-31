@@ -63,8 +63,8 @@ private theorem strictCmp_continuous_pt2 : Continuous (fun q : ℝ × ℝ => pt2
   exact (WithLp.prod_continuous_toLp 2 ℝ (EuclideanSpace ℝ (Fin 1))).comp
     (continuous_fst.prodMk h')
 
-private theorem strictCmp_continuous_norm (μ : PtNorm 1) : Continuous (fun x => μ.1 x) :=
-  continuousOn_univ.mp (μ.1.convexOn.continuousOn isOpen_univ)
+private theorem strictCmp_continuous_norm (μ : PtNorm 1) : Continuous (fun x => μ.val x) :=
+  continuousOn_univ.mp (μ.val.convexOn.continuousOn isOpen_univ)
 
 -- A common denominator scales each rational pair to a lattice point.
 private theorem strictCmp_le_of_lattice (f g : ℝ → ℝ → ℝ)
@@ -94,10 +94,10 @@ private theorem strictCmp_le_of_lattice (f g : ℝ → ℝ → ℝ)
 
 private theorem timeConstant_add_norm_le_of_l1Dist {θ : ℝ} (hθ : 0 ≤ θ)
     {μ μp : PtNorm 1}
-    (h : ∀ z : Vertex 1, μ.1 (point z) + θ * (l1Dist 0 z : ℝ) ≤ μp.1 (point z)) :
-    ∀ x : Pt 1, μ.1 x + θ * ‖x‖ ≤ μp.1 x := by
-  let f (a b : ℝ) := μ.1 (pt2 a b) + θ * ‖pt2 a b‖
-  let g (a b : ℝ) := μp.1 (pt2 a b)
+    (h : ∀ z : Vertex 1, μ.val (point z) + θ * (l1Dist 0 z : ℝ) ≤ μp.val (point z)) :
+    ∀ x : Pt 1, μ.val x + θ * ‖x‖ ≤ μp.val x := by
+  let f (a b : ℝ) := μ.val (pt2 a b) + θ * ‖pt2 a b‖
+  let g (a b : ℝ) := μp.val (pt2 a b)
   have hle : ∀ a b : ℝ, f a b ≤ g a b := by
     refine strictCmp_le_of_lattice f g
       (((strictCmp_continuous_norm μ).comp strictCmp_continuous_pt2).add
@@ -112,7 +112,7 @@ private theorem timeConstant_add_norm_le_of_l1Dist {θ : ℝ} (hθ : 0 ≤ θ)
       rw [strictCmp_pt2_mul, map_smul_eq_mul, Real.norm_of_nonneg ht.le]
     · intro a b
       let z := vtx a b
-      change μ.1 (pt2 z.1 (z.2 0)) + θ * ‖pt2 z.1 (z.2 0)‖ ≤ μp.1 (pt2 z.1 (z.2 0))
+      change μ.val (pt2 z.1 (z.2 0)) + θ * ‖pt2 z.1 (z.2 0)‖ ≤ μp.val (pt2 z.1 (z.2 0))
       rw [strictCmp_point_coords]
       exact (add_le_add_right (mul_le_mul_of_nonneg_left (strictCmp_norm_point_le_l1Dist z) hθ)
         _).trans
@@ -121,9 +121,9 @@ private theorem timeConstant_add_norm_le_of_l1Dist {θ : ℝ} (hθ : 0 ≤ θ)
   simpa only [f, g, strictCmp_pt2_coords] using hle x.fst (x.snd 0)
 
 private theorem mul_abs_add_le_timeConstant_of_l1Dist {k : ℝ} {μ : PtNorm 1}
-    (h : ∀ z : Vertex 1, k * (l1Dist 0 z : ℝ) ≤ μ.1 (point z)) :
-    ∀ a b : ℝ, k * (|a| + |b|) ≤ μ.1 (pt2 a b) := by
-  refine strictCmp_le_of_lattice (fun a b => k * (|a| + |b|)) (fun a b => μ.1 (pt2 a b))
+    (h : ∀ z : Vertex 1, k * (l1Dist 0 z : ℝ) ≤ μ.val (point z)) :
+    ∀ a b : ℝ, k * (|a| + |b|) ≤ μ.val (pt2 a b) := by
+  refine strictCmp_le_of_lattice (fun a b => k * (|a| + |b|)) (fun a b => μ.val (pt2 a b))
     (continuous_const.mul (continuous_fst.abs.add continuous_snd.abs))
     ((strictCmp_continuous_norm μ).comp strictCmp_continuous_pt2) ?_ ?_ ?_
   · intro t a b ht
@@ -133,7 +133,7 @@ private theorem mul_abs_add_le_timeConstant_of_l1Dist {k : ℝ} {μ : PtNorm 1}
     rw [strictCmp_pt2_mul, map_smul_eq_mul, Real.norm_of_nonneg ht.le]
   · intro a b
     let z := vtx a b
-    change k * (|(z.1 : ℝ)| + |(z.2 0 : ℝ)|) ≤ μ.1 (pt2 z.1 (z.2 0))
+    change k * (|(z.1 : ℝ)| + |(z.2 0 : ℝ)|) ≤ μ.val (pt2 z.1 (z.2 0))
     rw [strictCmp_point_coords, ← strictCmp_l1Dist_eq]
     exact h z
 
@@ -162,7 +162,7 @@ theorem exists_strictComparison_of_atom_lt_half (F : Measure ℝ≥0) [IsProbabi
                 m ≤ γ.length ∧ (heavyCount v ω γ : ℝ) < θ * γ.length} ≤
               ENNReal.ofReal (C * V.card * Real.exp (-(c * m)))) ∧
           (∀ μ μp : PtNorm 1, IsTimeConstant P μ → IsTimeConstant (P.map (bumpConfig v)) μp →
-            ∀ x : Pt 1, μ.1 x + θ * ‖x‖ ≤ μp.1 x) ∧
+            ∀ x : Pt 1, μ.val x + θ * ‖x‖ ≤ μp.val x) ∧
           (∀ z : Vertex 1, z ≠ 0 →
             P {ω | ∃ γ : (latticeGraph 1).Walk 0 z, γ.IsPath ∧
                 walkCost ω γ = passageTime ω 0 z ∧
@@ -189,7 +189,7 @@ theorem exists_gap_of_atom_lt_half (F : Measure ℝ≥0) [IsProbabilityMeasure F
     (hatom : F {minWeight F} < 1 / 2) :
     ∃ c : ℝ, 0 < c ∧ ∀ (P : Measure (Config 1)) [IsProbabilityMeasure P], IsIIDWeights P F →
       ∀ μ : PtNorm 1, IsTimeConstant P μ → ∀ a b : ℝ,
-        ((minWeight F : ℝ) + c) * (|a| + |b|) ≤ μ.1 (pt2 a b) := by
+        ((minWeight F : ℝ) + c) * (|a| + |b|) ≤ μ.val (pt2 a b) := by
   obtain ⟨v, hv, _, θ, c₀, C₀, hθ, hc₀, hC₀, hbound⟩ := exists_fewHeavy_bound F hatom
   refine ⟨θ * ((v : ℝ) - minWeight F), mul_pos hθ (sub_pos.mpr (NNReal.coe_lt_coe.mpr hv)),
     fun P _ hP μ hμ => ?_⟩

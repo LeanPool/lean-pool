@@ -88,10 +88,10 @@ theorem infra_78s_sb_step {W : WorkingScheme K S} (_hW : IsWorkingPackage W) {μ
   have hJ0 : #J0 ≤ μ := by
     simp only [J0, Cardinal.mk_prod, Cardinal.lift_id, Cardinal.mk_out]
     exact (mul_le_mul' hcB le_rfl).trans (Cardinal.mul_eq_self hμ0).le
-  let d0 : J0 → Occurrence K S (W.asSystem hκ (M.Ys i)) := fun x => x.1.1
-  obtain ⟨κI0, fam0, hκ0, -, hfamR, hexc0⟩ := h2 d0 hJ0 (fun x => hB x.1.2)
+  let d0 : J0 → Occurrence K S (W.asSystem hκ (M.Ys i)) := fun x => x.1.val
+  obtain ⟨κI0, fam0, hκ0, -, hfamR, hexc0⟩ := h2 d0 hJ0 (fun x => hB x.1.property)
   obtain ⟨κs, hκs⟩ := Cardinal.le_mk_iff_exists_set.1 hκ0
-  let A0' := A0 ∪ Set.range (fun x : κs × J0 => fam0 x.1.1 x.2)
+  let A0' := A0 ∪ Set.range (fun x : κs × J0 => fam0 x.1.val x.2)
   have hcA' : #A0' ≤ μ := by
     refine (Cardinal.mk_union_le _ _).trans ?_
     refine (add_le_add hcA (Cardinal.mk_range_le.trans ?_)).trans (Cardinal.add_eq_self hμ0).le
@@ -108,7 +108,7 @@ theorem infra_78s_sb_step {W : WorkingScheme K S} (_hW : IsWorkingPackage W) {μ
   obtain ⟨g⟩ := Cardinal.le_def _ _ |>.1 hJμ
   let e : J → J0 := fun a => (⟨d a, hd a⟩, g a)
   have he : Function.Injective e := fun a b h => g.injective (Prod.mk.inj h).2
-  refine ⟨κs, fun k a => fam0 k.1 (e a), hκs.ge, fun k a => hA0 (Or.inr ⟨(k, e a), rfl⟩), ?_⟩
+  refine ⟨κs, fun k a => fam0 k.val (e a), hκs.ge, fun k a => hA0 (Or.inr ⟨(k, e a), rfl⟩), ?_⟩
   intro ι Z hι
   refine le_trans ?_ (hexc0 Z hι)
   have himp : ∀ k : κI0,
@@ -127,8 +127,9 @@ theorem infra_78s_sb_step {W : WorkingScheme K S} (_hW : IsWorkingPackage W) {μ
         seqJoint (fun a => fam0 k (e a)) Z := by
       funext x; cases x <;> rfl
     exact cast (congrArg₂ (fun a b => W.DiagramEq (X := M.Ys i) (Y := M.Xs i) a b) hL hR) hpre
-  exact Cardinal.mk_le_of_injective (f := fun k => ⟨k.1.1, fun hgood => k.2 (himp _ hgood)⟩)
-    (fun k l h => Subtype.ext (Subtype.ext (congrArg (fun x => x.1) h)))
+  exact Cardinal.mk_le_of_injective
+    (f := fun k => ⟨k.val.val, fun hgood => k.property (himp _ hgood)⟩)
+    (fun k l h => Subtype.ext (Subtype.ext (congrArg (fun x => x.val) h)))
 
 end
 end AEC

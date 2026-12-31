@@ -347,6 +347,30 @@ private theorem cyclicWrapInterval_center_ne_of_between
   rw [cyclicOffset_cyclicAdvance base (by omega : t < n)] at hk
   omega
 
+private theorem cyclicWrapInterval_strictConvexQuad
+    {n : ℕ} [NeZero n] {P : Fin n → Point ℝ}
+    (hConvex : CyclicStrictConvex P) (base : Fin n)
+    {v t s : ℕ} (hv_t : v < t) (ht_s : t < s) (hs_n : s < n)
+    {j : Fin n} (hj : j ∈ cyclicWrapInterval base s v) :
+    StrictConvexQuad
+      (P (cyclicAdvance base t)) (P (cyclicAdvance base s)) (P j)
+      (P (cyclicAdvance base v)) := by
+  let k := cyclicOffset base j
+  have hk : k < n := (j - base).isLt
+  have hjEq : j = cyclicAdvance base k := eq_cyclicAdvance_of_cyclicOffset_eq rfl
+  rw [hjEq]
+  rcases mem_cyclicWrapInterval.mp hj with hkHigh | hkLow
+  · change s < k at hkHigh
+    have h := cyclic_strict_convex_quad_unwrapped hConvex base
+      (a := t) (b := s) (c := k) (d := v + n)
+      ht_s hkHigh (by omega) (by omega)
+    rwa [cyclicAdvance_period] at h
+  · change k < v at hkLow
+    have h := cyclic_strict_convex_quad_unwrapped hConvex base
+      (a := t) (b := s) (c := k + n) (d := v + n)
+      ht_s (by omega) (by omega) (by omega)
+    rwa [cyclicAdvance_period, cyclicAdvance_period] at h
+
 /-- A six-label cyclic pattern with the displayed two-rung distances is the
 raw shared-tip realization consumed by the full-two-rung kernel. -/
 theorem fullTwoRungGeometry_of_cyclic_offsets
@@ -462,26 +486,7 @@ theorem fullTwoRungGeometry_of_cyclic_offsets
   have hNegativeQuad : ∀ j ∈ negativeArc,
       StrictConvexQuad (P T) (P S) (P j) (P V) := by
     intro j hj
-    have hkCases := mem_cyclicWrapInterval.mp hj
-    let k := cyclicOffset base j
-    have hk : k < n := by
-      dsimp [k, cyclicOffset]
-      exact (j - base).isLt
-    have hjEq : j = cyclicAdvance base k :=
-      eq_cyclicAdvance_of_cyclicOffset_eq rfl
-    rcases hkCases with hkHigh | hkLow
-    · change s < k at hkHigh
-      have h := cyclic_strict_convex_quad_unwrapped hConvex base
-        (a := t) (b := s) (c := k) (d := v + n)
-        (by omega) (by omega) (by omega) (by omega)
-      rw [cyclicAdvance_period] at h
-      simpa [T, S, V, hjEq] using h
-    · change k < v at hkLow
-      have h := cyclic_strict_convex_quad_unwrapped hConvex base
-        (a := t) (b := s) (c := k + n) (d := v + n)
-        (by omega) (by omega) (by omega) (by omega)
-      rw [cyclicAdvance_period, cyclicAdvance_period] at h
-      simpa [T, S, V, hjEq] using h
+    exact cyclicWrapInterval_strictConvexQuad hConvex base hv_t (by omega) (by omega) hj
   have hAnti : StrictConvexQuad (P T) (P W) (P S) (P V) := by
     have h := cyclic_strict_convex_quad_unwrapped hConvex base
       (a := t) (b := w) (c := s) (d := v + n)
@@ -985,6 +990,29 @@ private theorem reflected_cyclic_strictConvexQuad_unwrapped
   reflectAcrossXAxis_strictConvexQuad_reverse
     (cyclic_strict_convex_quad_unwrapped hConvex base hab hbc hcd hwindow)
 
+private theorem reflected_cyclicWrapInterval_strictConvexQuad
+    {n : ℕ} [NeZero n] {P : Fin n → Point ℝ}
+    (hConvex : CyclicStrictConvex P) (base : Fin n)
+    {v x s w : ℕ} (hv_x : v < x) (hx_s : x < s) (hs_w : s ≤ w) (hw_n : w < n)
+    {j : Fin n} (hj : j ∈ cyclicWrapInterval base w v) :
+    StrictConvexQuad
+      (reflectAcrossXAxis (P (cyclicAdvance base v)))
+      (reflectAcrossXAxis (P j))
+      (reflectAcrossXAxis (P (cyclicAdvance base s)))
+      (reflectAcrossXAxis (P (cyclicAdvance base x))) := by
+  let k := cyclicOffset base j
+  have hk : k < n := (j - base).isLt
+  have hjEq : j = cyclicAdvance base k := eq_cyclicAdvance_of_cyclicOffset_eq rfl
+  rw [hjEq]
+  rcases mem_cyclicWrapInterval.mp hj with hkHigh | hkLow
+  · change w < k at hkHigh
+    exact reflected_cyclic_strictConvexQuad_unwrapped hConvex base
+      hv_x hx_s (by omega) (by omega)
+  · change k < v at hkLow
+    have h := reflected_cyclic_strictConvexQuad_unwrapped hConvex base
+      (d := k + n) hv_x hx_s (by omega) (by omega)
+    rwa [cyclicAdvance_period] at h
+
 private theorem reflected_terminal_central_quads
     {n : ℕ} [NeZero n] {P : Fin n → Point ℝ}
     (hConvex : CyclicStrictConvex P) (base : Fin n)
@@ -1106,27 +1134,8 @@ theorem reflectedRow1B32Geometry_of_cyclic_offsets
         (reflectAcrossXAxis (P j)) (reflectAcrossXAxis (P S))
         (reflectAcrossXAxis (P X)) := by
     intro j hj
-    have hkCases := mem_cyclicWrapInterval.mp hj
-    let k := cyclicOffset base j
-    have hk : k < n := by
-      dsimp [k, cyclicOffset]
-      exact (j - base).isLt
-    have hjEq : j = cyclicAdvance base k :=
-      eq_cyclicAdvance_of_cyclicOffset_eq rfl
-    rcases hkCases with hkHigh | hkLow
-    · change w < k at hkHigh
-      have h := cyclic_strict_convex_quad_unwrapped hConvex base
-        (a := v) (b := x) (c := s) (d := k)
-        (by omega) (by omega) (by omega) (by omega)
-      have hr := reflectAcrossXAxis_strictConvexQuad_reverse h
-      simpa [V, X, S, hjEq] using hr
-    · change k < v at hkLow
-      have h := cyclic_strict_convex_quad_unwrapped hConvex base
-        (a := v) (b := x) (c := s) (d := k + n)
-        (by omega) (by omega) (by omega) (by omega)
-      rw [cyclicAdvance_period] at h
-      have hr := reflectAcrossXAxis_strictConvexQuad_reverse h
-      simpa [V, X, S, hjEq] using hr
+    exact reflected_cyclicWrapInterval_strictConvexQuad hConvex base
+      hv_x hx_s (by omega) hw_n hj
   have hRightQuad : ∀ j ∈ rightArc,
       StrictConvexQuad (reflectAcrossXAxis (P T))
         (reflectAcrossXAxis (P S)) (reflectAcrossXAxis (P j))
@@ -1149,27 +1158,8 @@ theorem reflectedRow1B32Geometry_of_cyclic_offsets
         (reflectAcrossXAxis (P j)) (reflectAcrossXAxis (P W))
         (reflectAcrossXAxis (P X)) := by
     intro j hj
-    have hkCases := mem_cyclicWrapInterval.mp hj
-    let k := cyclicOffset base j
-    have hk : k < n := by
-      dsimp [k, cyclicOffset]
-      exact (j - base).isLt
-    have hjEq : j = cyclicAdvance base k :=
-      eq_cyclicAdvance_of_cyclicOffset_eq rfl
-    rcases hkCases with hkHigh | hkLow
-    · change w < k at hkHigh
-      have h := cyclic_strict_convex_quad_unwrapped hConvex base
-        (a := v) (b := x) (c := w) (d := k)
-        (by omega) (by omega) (by omega) (by omega)
-      have hr := reflectAcrossXAxis_strictConvexQuad_reverse h
-      simpa [V, X, W, hjEq] using hr
-    · change k < v at hkLow
-      have h := cyclic_strict_convex_quad_unwrapped hConvex base
-        (a := v) (b := x) (c := w) (d := k + n)
-        (by omega) (by omega) (by omega) (by omega)
-      rw [cyclicAdvance_period] at h
-      have hr := reflectAcrossXAxis_strictConvexQuad_reverse h
-      simpa [V, X, W, hjEq] using hr
+    exact reflected_cyclicWrapInterval_strictConvexQuad hConvex base
+      hv_x (by omega) le_rfl hw_n hj
   refine ⟨{
     pointsInjective := hInjective
     classes := reflectAcrossXAxis_top_three_classes hClasses

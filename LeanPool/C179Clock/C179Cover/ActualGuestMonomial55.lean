@@ -31,7 +31,7 @@ theorem c179_cover_feature_card : Fintype.card CoverFeatureIndex = 55 := by
 def c179CoverFeature (x : Fin 9 → ℝ) : CoverFeatureIndex → ℝ
   | .inl _ => 1
   | .inr (.inl i) => x i
-  | .inr (.inr p) => x p.1.1 * x p.1.2
+  | .inr (.inr p) => x p.val.1 * x p.val.2
 
 /-- The feature index for the product of two coordinates, ordered by their indices. -/
 def c179CoverPair (i j : Fin 9) : CoverFeatureIndex :=
@@ -94,7 +94,7 @@ def c179CoverFeatureAction (L : (Fin 9 → ℝ) →ₗ[ℝ] (Fin 9 → ℝ)) :
     | .inl _ => LinearMap.proj (Sum.inl ())
     | .inr (.inl i) => c179CoverFeatureLinear ((LinearMap.proj i).comp L)
     | .inr (.inr p) =>
-      c179CoverFeatureProduct ((LinearMap.proj p.1.1).comp L) ((LinearMap.proj p.1.2).comp L))
+      c179CoverFeatureProduct ((LinearMap.proj p.val.1).comp L) ((LinearMap.proj p.val.2).comp L))
 
 theorem c179_cover_feature_action (L : (Fin 9 → ℝ) →ₗ[ℝ] (Fin 9 → ℝ)) (x : Fin 9 → ℝ) :
     c179CoverFeatureAction L (c179CoverFeature x) = c179CoverFeature (L x) := by
@@ -105,7 +105,7 @@ theorem c179_cover_feature_action (L : (Fin 9 → ℝ) →ₗ[ℝ] (Fin 9 → �
   · rcases k with i | p
     · exact c179_cover_feature_linear_read ((LinearMap.proj i).comp L) x
     · exact c179_cover_feature_product_read
-        ((LinearMap.proj p.1.1).comp L) ((LinearMap.proj p.1.2).comp L) x
+        ((LinearMap.proj p.val.1).comp L) ((LinearMap.proj p.val.2).comp L) x
 
 /-- The equivalence between pairs of three-dimensional matrix indices and nine coordinate
 slots. -/

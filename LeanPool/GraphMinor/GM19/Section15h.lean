@@ -52,7 +52,8 @@ theorem IsLineWithEnds.exists_path {T : Type} [TopologicalSpace T] {L : Set T} {
   (h : IsLineWithEnds L u v) :
     ∃ p : Path u v, ∀ t, p t ∈ L := by
   obtain ⟨f, h0, h1⟩ := h
-  exact ⟨⟨⟨fun t => (f t).1, continuous_subtype_val.comp f.continuous⟩, h0, h1⟩, fun t => (f t).2⟩
+  exact ⟨⟨⟨fun t => (f t).val, continuous_subtypeVal.comp f.continuous⟩, h0, h1⟩,
+      fun t => (f t).property⟩
 
 /-- **A path beside an edge.** If an edge of a drawing lies on the boundary of a region, then the
 line of the edge is homotopic to

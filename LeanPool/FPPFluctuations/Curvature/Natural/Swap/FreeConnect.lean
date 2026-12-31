@@ -189,7 +189,7 @@ theorem measure_free_connect_of_abs_le_of_inputs
       ∀ (F : Measure ℝ≥0) [_instF : IsProbabilityMeasure F]
             (_hU : UsefulLaw F) (P : Measure (Config 1)) [_instP : IsProbabilityMeasure P]
             (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
-        StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1})
+        StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1})
     (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hF : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (T : ℝ) (hT : 1 ≤ T) (hT₂ : T ≤ 2)
@@ -251,7 +251,7 @@ theorem measure_free_connect_of_abs_le_of_inputs
     rw [mul_comm K q] at hh
     have hh' := (div_le_iff₀ hK₀).2 hh
     simpa only [one_mul, one_pow, div_mul_eq_mul_div, mul_one] using hh'
-  have hb : |b| + q / w ≤ μ.1 (pt2 0 1) :=
+  have hb : |b| + q / w ≤ μ.val (pt2 0 1) :=
     intCaps_abs_secant_add_le μ hn₀ hw heq
   let threshold := 2 * C * a ^ (1 / 10 : ℝ) * v ^ 2
   have hcore (back : Bool) :

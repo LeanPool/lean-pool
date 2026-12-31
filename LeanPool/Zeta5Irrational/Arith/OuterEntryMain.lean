@@ -377,12 +377,36 @@ lemma pole_case_zero (hp7 : 7 ≤ p) (hK3 : 40 * n < 3 * p) (hK : 2 * (40 * n) <
 
 lemma jc_small {i : ℕ} (hi : i < p) :
     ((jc hm i : ℕ) = i ∧ i ≤ m) ∨ ((jc hm i : ℕ) = p - i ∧ m < i) := by
-  have hv : (((i : ℤ) : ZMod p)).val = i := by
-    rw [Int.cast_natCast, ZMod.val_natCast, Nat.mod_eq_of_lt hi]
-  unfold jc ccls
-  split_ifs with h
-  · left; rw [hv] at h; exact ⟨by simp [Nat.mod_eq_of_lt hi], h⟩
-  · right; rw [hv] at h; exact ⟨by simp [Nat.mod_eq_of_lt hi], by omega⟩
+  have hc : (jc hm i : ℕ) < p := by
+    have hci := (jc hm i).isLt
+    omega
+  have hs := ccls_spec hm (((i : ℤ) : ZMod p))
+  change
+    (((jc hm i : ℕ) : ℤ) : ZMod p) = (((i : ℤ) : ZMod p)) ∨
+      (((jc hm i : ℕ) : ℤ) : ZMod p) = -((i : ℤ) : ZMod p) at hs
+  rcases hs with hs | hs
+  · left
+    have hval := congrArg ZMod.val hs
+    rw [Int.cast_natCast, ZMod.val_natCast, Nat.mod_eq_of_lt hc,
+      Int.cast_natCast, ZMod.val_natCast, Nat.mod_eq_of_lt hi] at hval
+    exact ⟨hval, by omega⟩
+  · by_cases hi0 : i = 0
+    · subst i
+      left
+      have hval := congrArg ZMod.val hs
+      rw [Int.cast_natCast, ZMod.val_natCast, Nat.mod_eq_of_lt hc] at hval
+      simpa using hval
+    · right
+      have hi0z : (((i : ℤ) : ZMod p)) ≠ 0 := by
+        intro hzero
+        have hval := congrArg ZMod.val hzero
+        rw [Int.cast_natCast, ZMod.val_natCast, Nat.mod_eq_of_lt hi] at hval
+        exact hi0 (by simpa using hval)
+      have hval := congrArg ZMod.val hs
+      rw [Int.cast_natCast, ZMod.val_natCast, Nat.mod_eq_of_lt hc,
+        ZMod.neg_val, ite_eq_right hi0z, Int.cast_natCast, ZMod.val_natCast,
+        Nat.mod_eq_of_lt hi] at hval
+      exact ⟨hval, by have hci := (jc hm i).isLt; omega⟩
 
 lemma jc_small_eq {c : Fin (m + 1)} {i : ℕ} (hi : i < p) (h : jc hm i = c) : i = c ∨ i = p - c := by
   have hc := c.isLt

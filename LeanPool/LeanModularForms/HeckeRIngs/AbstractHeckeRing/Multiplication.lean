@@ -116,15 +116,15 @@ lemma leftCoset_eq_of_not_disjoint (f g : G)
 private lemma mul_mem_delta (a : H) (g : Δ)
     (h₀ : H.toSubmonoid ≤ Δ) :
     (a : G) * (g : G) ∈ Δ :=
-  Submonoid.mul_mem _ (h₀ a.2) g.2
+  Submonoid.mul_mem _ (h₀ a.property) g.property
 
 /-- The map sending a pair of coset representatives `(σ_i, τ_j)` to the double coset
 of their product `H(σ_i τ_j)H`. -/
 noncomputable def mulMap (g₁ g₂ : P.Δ)
     (i : decompQuot P g₁ × decompQuot P g₂) : HeckeCoset P :=
   ⟦⟨i.1.out * g₁ * (i.2.out * g₂),
-    Submonoid.mul_mem _ (by exact mul_mem_delta P.H P.Δ i.1.out g₁ P.h₀)
-      (by exact mul_mem_delta P.H P.Δ i.2.out g₂ P.h₀)⟩⟧
+    Submonoid.mul_mem _ (Submonoid.mul_mem _ (P.h₀ i.1.out.property) g₁.property)
+      (Submonoid.mul_mem _ (P.h₀ i.2.out.property) g₂.property)⟩⟧
 
 /-- Shimura's multiplicity (Proposition 3.2): `heckeMultiplicity(g₁, g₂, d)` counts pairs
 `(i,j)` such that `σᵢ τⱼ H = ξ H`. -/
@@ -312,21 +312,21 @@ lemma heckeMultiplicity_pos_of_mem_mulSupport (g₁ g₂ : P.Δ) (d : HeckeCoset
   set α := (↑g₁ : G) with hα_def
   set β := (↑g₂ : G) with hβ_def
   set K₁ := (ConjAct.toConjAct α • P.H).subgroupOf P.H
-  set i' : decompQuot P g₁ := ⟦⟨h₁ * ↑i₀.out, P.H.mul_mem hh₁ i₀.out.2⟩⟧
+  set i' : decompQuot P g₁ := ⟦⟨h₁ * ↑i₀.out, P.H.mul_mem hh₁ i₀.out.property⟩⟧
   obtain ⟨κ₁, hκ₁_eq⟩ := QuotientGroup.mk_out_eq_mul K₁
-    ⟨h₁ * ↑i₀.out, P.H.mul_mem hh₁ i₀.out.2⟩
+    ⟨h₁ * ↑i₀.out, P.H.mul_mem hh₁ i₀.out.property⟩
   have hκ₁_conj : α⁻¹ * (κ₁.val : G) * α ∈ P.H := by
-    have := κ₁.2; rw [Subgroup.mem_subgroupOf, Subgroup.mem_pointwise_smul_iff_inv_smul_mem,
+    have := κ₁.property; rw [Subgroup.mem_subgroupOf, Subgroup.mem_pointwise_smul_iff_inv_smul_mem,
       ConjAct.smul_def] at this
     simpa [ConjAct.ofConjAct_toConjAct] using this
   set K₂ := (ConjAct.toConjAct β • P.H).subgroupOf P.H
   set j' : decompQuot P g₂ := ⟦⟨(α⁻¹ * (κ₁.val : G) * α)⁻¹ * ↑j₀.out,
-    P.H.mul_mem (P.H.inv_mem hκ₁_conj) j₀.out.2⟩⟧
+    P.H.mul_mem (P.H.inv_mem hκ₁_conj) j₀.out.property⟩⟧
   obtain ⟨κ₂, hκ₂_eq⟩ := QuotientGroup.mk_out_eq_mul K₂
     ⟨(α⁻¹ * (κ₁.val : G) * α)⁻¹ * ↑j₀.out,
-      P.H.mul_mem (P.H.inv_mem hκ₁_conj) j₀.out.2⟩
+      P.H.mul_mem (P.H.inv_mem hκ₁_conj) j₀.out.property⟩
   have hκ₂_conj : β⁻¹ * (κ₂.val : G) * β ∈ P.H := by
-    have := κ₂.2; rw [Subgroup.mem_subgroupOf, Subgroup.mem_pointwise_smul_iff_inv_smul_mem,
+    have := κ₂.property; rw [Subgroup.mem_subgroupOf, Subgroup.mem_pointwise_smul_iff_inv_smul_mem,
       ConjAct.smul_def] at this
     simpa [ConjAct.ofConjAct_toConjAct] using this
   have hi'_coe : (↑i'.out : G) = h₁ * ↑i₀.out * (κ₁.val : G) := by
@@ -387,22 +387,22 @@ lemma mem_mulSupport_of_product_mem (g₁ g₂ d : P.Δ) (h₁ h₂ : P.H)
     (⟦d⟧ : HeckeCoset P) ∈ mulSupport P g₁ g₂ := by
   rw [mulSupport]; simp only [Finset.top_eq_univ, Finset.mem_image, Finset.mem_univ,
     true_and, Prod.exists]
-  refine ⟨⟦⟨h₁, h₁.2⟩⟧, ⟦⟨h₂, h₂.2⟩⟧, ?_⟩
+  refine ⟨⟦⟨h₁, h₁.property⟩⟧, ⟦⟨h₂, h₂.property⟩⟧, ?_⟩
   -- mulMap returns ⟦⟨i.out * g₁ * (j.out * g₂)⟩⟧; need = ⟦d⟧ (double coset equality)
   unfold mulMap; rw [HeckeCoset.eq_iff]; dsimp only
   obtain ⟨n₁, hn₁⟩ := QuotientGroup.mk_out_eq_mul
-    ((ConjAct.toConjAct (g₁ : G) • P.H).subgroupOf P.H) ⟨(h₁ : G), h₁.2⟩
+    ((ConjAct.toConjAct (g₁ : G) • P.H).subgroupOf P.H) ⟨(h₁ : G), h₁.property⟩
   obtain ⟨n₂, hn₂⟩ := QuotientGroup.mk_out_eq_mul
-    ((ConjAct.toConjAct (g₂ : G) • P.H).subgroupOf P.H) ⟨(h₂ : G), h₂.2⟩
-  have hi : ((⟦⟨(h₁ : G), h₁.2⟩⟧ : decompQuot P g₁).out : G) = h₁ * n₁ := by
+    ((ConjAct.toConjAct (g₂ : G) • P.H).subgroupOf P.H) ⟨(h₂ : G), h₂.property⟩
+  have hi : ((⟦⟨(h₁ : G), h₁.property⟩⟧ : decompQuot P g₁).out : G) = h₁ * n₁ := by
     have := congr_arg (Subtype.val : P.H → G) hn₁; simpa [Subgroup.coe_mul]
-  have hj : ((⟦⟨(h₂ : G), h₂.2⟩⟧ : decompQuot P g₂).out : G) = h₂ * n₂ := by
+  have hj : ((⟦⟨(h₂ : G), h₂.property⟩⟧ : decompQuot P g₂).out : G) = h₂ * n₂ := by
     have := congr_arg (Subtype.val : P.H → G) hn₂; simpa [Subgroup.coe_mul]
   have hn₁c : (g₁ : G)⁻¹ * ↑n₁ * g₁ ∈ P.H := by
-    have := n₁.2; rw [Subgroup.mem_subgroupOf, Subgroup.mem_pointwise_smul_iff_inv_smul_mem,
+    have := n₁.property; rw [Subgroup.mem_subgroupOf, Subgroup.mem_pointwise_smul_iff_inv_smul_mem,
       ConjAct.smul_def] at this; simpa [ConjAct.ofConjAct_toConjAct]
   have hn₂c : (g₂ : G)⁻¹ * ↑n₂ * g₂ ∈ P.H := by
-    have := n₂.2; rw [Subgroup.mem_subgroupOf, Subgroup.mem_pointwise_smul_iff_inv_smul_mem,
+    have := n₂.property; rw [Subgroup.mem_subgroupOf, Subgroup.mem_pointwise_smul_iff_inv_smul_mem,
       ConjAct.smul_def] at this; simpa [ConjAct.ofConjAct_toConjAct]
   rw [hi, hj]
   -- Goal: H((h₁↑↑n₁)g₁((h₂↑↑n₂)g₂))H = HdH
@@ -412,7 +412,8 @@ lemma mem_mulSupport_of_product_mem (g₁ g₂ d : P.Δ) (h₁ h₂ : P.H)
   rw [DoubleCoset.mem_doubleCoset] at hmem; obtain ⟨a, ha, b, hb, hab⟩ := hmem
   rw [DoubleCoset.mem_doubleCoset]
   exact ⟨(h₁ : G) * ↑↑n₁ * (h₁ : G)⁻¹ * a,
-    P.H.mul_mem (P.H.mul_mem (P.H.mul_mem h₁.2 (SetLike.coe_mem n₁.val)) (P.H.inv_mem h₁.2)) ha,
+    P.H.mul_mem (P.H.mul_mem (P.H.mul_mem h₁.property (SetLike.coe_mem n₁.val))
+        (P.H.inv_mem h₁.property)) ha,
     b * ((g₂ : G)⁻¹ * ↑↑n₂ * g₂),
     P.H.mul_mem hb hn₂c,
     by
@@ -459,14 +460,14 @@ lemma heckeMultiplicity_one_mul (g₁ d : P.Δ) :
         Subgroup.mul_mem _ (SetLike.coe_mem i₀.out) (HeckeCoset.one_rep_mem_H P)
       set h₀ := ↑i₀.out * ((HeckeCoset.one P).rep : G) with hh₀_def
       set j₀ : decompQuot P g₁ :=
-        ⟦⟨h₀⁻¹ * ↑j'.out, P.H.mul_mem (P.H.inv_mem h₀_mem) j'.out.2⟩⟧
+        ⟦⟨h₀⁻¹ * ↑j'.out, P.H.mul_mem (P.H.inv_mem h₀_mem) j'.out.property⟩⟧
       obtain ⟨n, hn_eq⟩ := QuotientGroup.mk_out_eq_mul
         ((ConjAct.toConjAct (↑g₁ : G) • P.H).subgroupOf P.H)
-        ⟨h₀⁻¹ * ↑j'.out, P.H.mul_mem (P.H.inv_mem h₀_mem) j'.out.2⟩
+        ⟨h₀⁻¹ * ↑j'.out, P.H.mul_mem (P.H.inv_mem h₀_mem) j'.out.property⟩
       have hn_coe : (j₀.out : G) = h₀⁻¹ * ↑j'.out * (n : G) := by
         simpa [Subgroup.coe_mul] using congr_arg (Subtype.val : ↥P.H → G) hn_eq
       have hn_conj : (↑g₁ : G)⁻¹ * (n : G) * ↑g₁ ∈ P.H := by
-        have := n.2
+        have := n.property
         rw [Subgroup.mem_subgroupOf, Subgroup.mem_pointwise_smul_iff_inv_smul_mem,
           ConjAct.smul_def] at this
         simpa [ConjAct.ofConjAct_toConjAct] using this
@@ -505,9 +506,8 @@ noncomputable def m (g₁ g₂ : P.Δ) : (HeckeCoset P) →₀ ℤ :=
     fun d => heckeMultiplicity P g₁ g₂ (HeckeCoset.rep d),
     fun a =>
       ⟨heckeMultiplicity_pos_of_mem_mulSupport P g₁ g₂ a,
-        fun hm => by
-          by_contra hemp
-          exact hm (heckeMultiplicity_eq_zero_of_nmem_mulSupport P g₁ g₂ a hemp)⟩⟩
+        fun hm => Classical.byContradiction fun hemp =>
+          hm (heckeMultiplicity_eq_zero_of_nmem_mulSupport P g₁ g₂ a hemp)⟩⟩
 
 /-- The multiplication on the Hecke ring, defined via the multiplicity function `m`. -/
 noncomputable instance (P : HeckePair G) : Mul (𝕋 P ℤ) where
@@ -566,7 +566,7 @@ lemma m_eq_single (g₁ g₂ : P.Δ) (D_out : HeckeCoset P)
       heckeMultiplicity P g₁ g₂ (HeckeCoset.rep A) = 0) :
     m P g₁ g₂ = Finsupp.single D_out 1 := by
   ext A; simp only [m, Finsupp.coe_mk, Finsupp.single_apply]
-  split_ifs with h1 <;> [exact h1 ▸ h_one; exact h_zero A (ne_comm.mp h1)]
+  split_ifs with h1 <;> [exact h1 ▸ h_one; exact h_zero A h1]
 
 /-- The off-diagonal multiplicity for right multiplication by `HeckeCoset.one` is zero. -/
 lemma heckeMultiplicity_mul_one_eq_zero (g₁ : P.Δ) (A : HeckeCoset P)

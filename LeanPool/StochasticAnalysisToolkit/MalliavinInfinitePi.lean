@@ -132,10 +132,11 @@ theorem sigmaExcept_eq_iSup (a : ι) : sigmaExcept Ω a =
 theorem comap_restrict_le_sigmaExcept {a : ι} {T : Finset ι} (ha : a ∉ T) :
     MeasurableSpace.comap (T.restrict (π := Ω)) MeasurableSpace.pi ≤ sigmaExcept Ω a := by
   have he : Measurable fun (y : ∀ j : {j // j ≠ a}, Ω j) (j : T) =>
-      y ⟨j, fun h => ha (h ▸ j.2)⟩ :=
+      y ⟨j, fun h => ha (h ▸ j.property)⟩ :=
     Measurable.of_eval fun j => measurable_pi_apply _
   rw [show T.restrict (π := Ω) = (fun (y : ∀ j : {j // j ≠ a}, Ω j) (j : T) =>
-      y ⟨j, fun h => ha (h ▸ j.2)⟩) ∘ (fun (x : ∀ i, Ω i) (j : {j // j ≠ a}) => x j) from rfl,
+      y ⟨j, fun h => ha (h ▸ j.property)⟩) ∘
+        (fun (x : ∀ i, Ω i) (j : {j // j ≠ a}) => x j) from rfl,
     ← MeasurableSpace.comap_comp]
   exact MeasurableSpace.comap_mono he.comap_le
 
@@ -165,7 +166,8 @@ theorem sigmaExcept_eq_generateFrom (a : ι) :
     MeasurableSpace.comap_comp]
   refine iSup_le fun j => ?_
   rintro _ ⟨C, hC, rfl⟩
-  refine MeasurableSpace.measurableSet_generateFrom ⟨{(j : ι)}, by simpa using Ne.symm j.2, ?_⟩
+  refine MeasurableSpace.measurableSet_generateFrom
+    ⟨{(j : ι)}, by simpa using Ne.symm j.property, ?_⟩
   exact ⟨(fun z : ∀ k : ({(j : ι)} : Finset ι), Ω k => z ⟨j, mem_singleton_self _⟩) ⁻¹' C,
     measurable_pi_apply _ hC, rfl⟩
 
@@ -203,7 +205,7 @@ theorem setIntegral_hoeffdingKeep_eq_zero {F : (∀ i, Ω i) → ℝ}
       intro x y
       have hR : T.restrict (T.piecewise x y) = T.restrict x := by
         ext j
-        exact piecewise_eq_of_mem _ _ _ j.2
+        exact piecewise_eq_of_mem _ _ _ j.property
       by_cases hx : T.restrict x ∈ C
       · rw [hGdef, Set.indicator_of_mem (show x ∈ T.restrict ⁻¹' C from hx),
           Set.indicator_of_mem (show T.piecewise x y ∈ T.restrict ⁻¹' C by
@@ -438,7 +440,7 @@ theorem ofReal_variance_le_tsum_norm_sq_gradInfL2 (F : Lp ℝ 2 (Measure.infinit
   · simp
   · rw [Function.update_of_ne hS]
     have h1 : (1 : ENNReal) ≤ #S := by
-      exact_mod_cast Finset.card_pos.2 (Finset.nonempty_iff_ne_empty.2 hS)
+      exact_mod_cast Finset.card_pos.2 (Finset.nonempty_of_ne_empty hS)
     calc ENNReal.ofReal (‖chaosL2 μ S F‖ ^ 2)
         = 1 * ENNReal.ofReal (‖chaosL2 μ S F‖ ^ 2) := (one_mul _).symm
       _ ≤ _ := by gcongr

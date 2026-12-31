@@ -734,17 +734,12 @@ Route, given `H`, then `σ`, then the law and `jStar`:
 5. `run_exists_stop` produces the stopping state, and `run_stop_output` turns it into
    `SelectedOutput`. Every source threshold is the bound `⌈C' * Real.logb 3 (2 * K)⌉ ≤
    (jStar : ℤ)` at a constant `0 < C' ≤ Csrc`. -/
-theorem global_run_residue (d : ℕ) (hd : 2 ≤ d) (γ : ℝ) (hγ : γ ∈ Set.Ico (0 : ℝ) 1)
-    (S : SelectionData) (hS : S.Selects d γ)
-    (hh : 2 * bigQ d γ ≤ S.h)
-    (hL : ∀ ε σ : ℝ, ε ∈ Set.Ioc (0 : ℝ) S.eps0 → σ ∈ Set.Ioc (0 : ℝ) ε → 1 ≤ S.L ε σ) :
-    ∃ CS : ℝ, 1 ≤ CS ∧
-      ∃ Csrc : ℝ, 0 < Csrc ∧
-        ∀ ε : ℝ, ε ∈ Set.Ioc (0 : ℝ) S.eps0 →
-          (∀ σ : ℝ, σ ∈ Set.Ioc (0 : ℝ) ε →
-            1 / 2 * Real.log ((1 + Real.sqrt ε * σ) / (1 - Real.sqrt ε * σ)) +
-                2 * CS * ((S.h : ℝ) + 2) * Real.log (1 + Real.sqrt ε * σ) ≤
-              min (ε / 2) (CS * σ / 4)) →
+theorem global_run_residue (d : ℕ) (hd : 2 ≤ d) (γ : ℝ) (hγ : γ ∈ Set.Ico (0 : ℝ) 1) (S :
+    SelectionData) (hS : S.Selects d γ) (hh : 2 * bigQ d γ ≤ S.h) (hL : ∀ ε σ : ℝ, ε ∈ Set.Ioc (0
+    : ℝ) S.eps0 → σ ∈ Set.Ioc (0 : ℝ) ε → 1 ≤ S.L ε σ) : ∃ CS : ℝ, 1 ≤ CS ∧ ∃ Csrc : ℝ, 0 < Csrc ∧
+    ∀ ε : ℝ, ε ∈ Set.Ioc (0 : ℝ) S.eps0 → (∀ σ : ℝ, σ ∈ Set.Ioc (0 : ℝ) ε → 1 / 2 * Real.log ((1 +
+    Real.sqrt ε * σ) / (1 - Real.sqrt ε * σ)) + 2 * CS * ((S.h : ℝ) + 2) * Real.log (1 + Real.sqrt
+    ε * σ) ≤ min (ε / 2) (CS * σ / 4)) →
             GlobalRunGapObligation d γ S ε Csrc := by
   classical
   have : NeZero d := ⟨by omega⟩
@@ -759,16 +754,14 @@ theorem global_run_residue (d : ℕ) (hd : 2 ≤ d) (γ : ℝ) (hγ : γ ∈ Set
     have h4 := Real.log_lt_log (Real.exp_pos 1) h3
     rwa [Real.log_exp] at h4
   obtain ⟨Csel, hCsel, CsrcS, hCsrcS, hsel, -⟩ := id hS.1
-  obtain ⟨Cstep, hCstep, Cbase, hCbase, hstepany⟩ :=
-    run_step_any hd γ hγ S hS hh hL
+  obtain ⟨Cstep, hCstep, Cbase, hCbase, hstepany⟩ := run_step_any hd γ hγ S hS hh hL
   obtain ⟨Cgeom, hCgeom, hip1⟩ := initial_provider_input d hd
   obtain ⟨CsrcI, hCsrcI, hip2⟩ := hip1 γ hγ S hS
   obtain ⟨Cini, hCini, hip3⟩ := hip2 1 ⟨one_pos, le_rfl⟩
   obtain ⟨CsrcP, hCsrcP, hprofAll⟩ := run_output_profile d hd γ hγ
   clear hip1 hip2
   refine ⟨max (max 1 (d : ℝ)) Cbase, le_trans (le_max_left _ _) (le_max_left _ _),
-    max (max Cstep CsrcI) (max CsrcP CsrcS),
-    lt_max_of_lt_left (lt_max_of_lt_left hCstep), ?_⟩
+    max (max Cstep CsrcI) (max CsrcP CsrcS), lt_max_of_lt_left (lt_max_of_lt_left hCstep), ?_⟩
   set CS : ℝ := max (max 1 (d : ℝ)) Cbase with hCSdef
   set Csrc : ℝ := max (max Cstep CsrcI) (max CsrcP CsrcS) with hCsrcdef
   have hCS1 : (1 : ℝ) ≤ CS := le_trans (le_max_left _ _) (le_max_left _ _)
@@ -869,16 +862,14 @@ theorem global_run_residue (d : ℕ) (hd : 2 ≤ d) (γ : ℝ) (hγ : γ ∈ Set
     containment_threshold_of_bundled C Cct Csrc B K (aspectRatio E) jStar hCct.le hCctC hB1
       hAR0.le hKgt (lt_max_of_lt_left (lt_max_of_lt_left hCstep)) hthr
   have hctRaw := hctA x hx B (by linarith only [hB1]) (jStar : ℤ) hctThr
-  have hcontA : ∀ j : ℤ,
-      j ≤ n₀ + (2 * (S.L ε σ : ℤ) + (H : ℤ) + (S.h : ℤ)) * ((J : ℤ) + 2) →
+  have hcontA : ∀ j : ℤ, j ≤ n₀ + (2 * (S.L ε σ : ℤ) + (H : ℤ) + (S.h : ℤ)) * ((J : ℤ) + 2) →
       (j : ℝ) + (Real.logb 3 (2 * Real.sqrt (4 * (d : ℝ))) + ε * ((J : ℝ) + 1) / Real.log 3) ≤
         2 * (jStar : ℝ) :=
     run_containment_budget S ε σ B Cini x H jStar n₀ J hn₀' (by
       rw [← hJR] at hctRaw
       push_cast at hctRaw
       exact hctRaw)
-  have hbudget : ∀ j : ℤ,
-      j + 1 ≤ n₀ + (2 * (S.L ε σ : ℤ) + (H : ℤ) + (S.h : ℤ)) * ((J : ℤ) + 2) →
+  have hbudget : ∀ j : ℤ, j + 1 ≤ n₀ + (2 * (S.L ε σ : ℤ) + (H : ℤ) + (S.h : ℤ)) * ((J : ℤ) + 2) →
       (j : ℝ) + (Real.logb 3 (2 * Real.sqrt (4 * (d : ℝ))) + ε * ((J : ℝ) + 2) / Real.log 3) ≤
         2 * (jStar : ℝ) := by
     intro j hj
@@ -891,14 +882,12 @@ theorem global_run_residue (d : ℕ) (hd : 2 ≤ d) (γ : ℝ) (hγ : γ ∈ Set
   obtain ⟨hcontRun, hstepRun⟩ :=
     hstepany P E Ψ K Src hP hstat hunit hce ε σ B hε hσ hB H jStar hH hjStar hsrcStep
       n₀ hn₀ Cini hCini.le hn₀' a c CS w hCS1 hCSd hCSbase ha1 ha hwdef hcdef
-      (by rw [← hwdef]; exact hwq) hwh hwL
-      hlogH (hcmp σ hσ) J hcontA
+      (by rw [← hwdef]; exact hwq) hwh hwL hlogH (hcmp σ hσ) J hcontA
   clear hstepany hcmp hcontA hctA hctRaw hsrcStep hsrcI
   -- the initial state
   obtain ⟨hstart, hone0⟩ :=
     run_initial_startup_bound hd γ P E Ψ K Src hstat hce S ε σ B Csel H jStar n₀ J
-      hjStar hH4 hh1 hL1 hεpos hLR hB1 (by rwa [hxdef] at hx0)
-      (by rwa [hxdef] at hn₀) hbudget (by
+      hjStar hH4 hh1 hL1 hεpos hLR hB1 (by rwa [hxdef] at hx0) (by rwa [hxdef] at hn₀) hbudget (by
         intro hjn₀ hecc1 hcont1
         have hinitG : profile P γ (Geometry.explicitRoundedGrid jStar (1 : Mat d)) jStar n₀ n₀ +
             determinantDrift P γ (Geometry.explicitRoundedGrid jStar (1 : Mat d)) jStar n₀ ≤ 1 := by
@@ -941,8 +930,7 @@ theorem global_run_residue (d : ℕ) (hd : 2 ≤ d) (γ : ℝ) (hγ : γ ∈ Set
   -- the upper scale bound
   have hscales : ⌈B * x⌉ + ⌈Cini * x⌉ +
       (2 * (S.L ε σ : ℤ) + (H : ℤ) + (S.h : ℤ)) * ((J : ℤ) + 2) + (S.L ε σ : ℤ) + (H : ℤ) ≤
-    ⌈(B + C) * x⌉ :=
-    run_integer_scale_budget S ε σ B Cini Csc C x H J hx0 hCscC (by
+    ⌈(B + C) * x⌉ := run_integer_scale_budget S ε σ B Cini Csc C x H J hx0 hCscC (by
       have hsc := hscA x hx B
       rwa [← hJR] at hsc)
   -- assemble

@@ -120,7 +120,7 @@ theorem tensorSectionOperator_integral_adjoint
   -- Canonical reconstruction identifies finite tensors with the prescribed tensor sections.
   obtain ⟨s, rfl⟩ := (tensorSectionEquiv U X).surjective s
   obtain ⟨t, rfl⟩ := (tensorSectionEquiv U Y).surjective t
-  simpa only [tensorSectionOperator, LinearMap.comp_apply, LinearEquiv.coe_coe,
+  simpa only [tensorSectionOperator, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     LinearEquiv.symm_apply_apply, tensorSectionEquiv_apply] using hadj s t
 
 end AtiyahSinger

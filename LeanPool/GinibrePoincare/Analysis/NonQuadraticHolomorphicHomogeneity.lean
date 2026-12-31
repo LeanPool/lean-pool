@@ -96,7 +96,8 @@ is exactly that monomial everywhere, independently of any weighted norm. -/
 theorem entire_eq_monomial_of_unit_circle (f : ℂ → ℂ) (hf : Differentiable ℂ f)
     (d : ℕ) (c : ℂ) (hphase : ∀ u : ℂ, ‖u‖ = 1 → f u = u ^ d * c) :
     ∀ z : ℂ, f z = z ^ d * c := by
-  have hg : Differentiable ℂ (fun z : ℂ => z ^ d * c) := differentiable_id.pow d |>.mul_const c
+  have hg : Differentiable ℂ (fun z : ℂ => z ^ d * c) := fun z =>
+    ((analyticAt_id (𝕜 := ℂ) (z := z)).pow d).differentiableAt.mul_const c
   have ha : AnalyticOnNhd ℂ f univ := fun z _ => hf.analyticAt z
   have hb : AnalyticOnNhd ℂ (fun z : ℂ => z ^ d * c) univ := fun z _ => hg.analyticAt z
   have he := ha.eqOn_of_preconnected_of_frequently_eq hb
@@ -200,7 +201,8 @@ theorem entire_negative_phase_eq_zero (f : ℂ → ℂ) (hf : Differentiable ℂ
     (k : ℕ) (hk : 0 < k)
     (hp : ∀ a : ℂ, ‖a‖ = 1 → f a = a ^ (-(k : ℤ)) * f 1) :
     ∀ z, f z = 0 := by
-  have hg : Differentiable ℂ (fun z : ℂ => z ^ k * f z) := (differentiable_id.pow k).mul hf
+  have hg : Differentiable ℂ (fun z : ℂ => z ^ k * f z) := fun z =>
+    ((analyticAt_id (𝕜 := ℂ) (z := z)).pow k).differentiableAt.mul (hf z)
   have hu (a : ℂ) (ha : ‖a‖ = 1) : a ^ k * f a = a ^ 0 * f 1 := by
     have hn : a ≠ 0 := by intro h; simp [h] at ha
     rw [hp a ha, ← mul_assoc, zpow_neg, zpow_natCast, mul_inv_cancel₀ (pow_ne_zero _ hn), one_mul,

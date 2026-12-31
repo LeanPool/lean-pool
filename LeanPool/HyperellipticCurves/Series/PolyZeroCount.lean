@@ -70,7 +70,7 @@ private theorem rootMultiplicity_map_algebraMap_eq_zero {q : O[X]} (hq : IsUnit 
     (q.map (algebraMap O K)).rootMultiplicity (algebraMap O K ↑z) = 0 := by
   refine rootMultiplicity_eq_zero fun hroot ↦ ?_
   rw [IsRoot, eval_map_apply] at hroot
-  exact (isUnit_eval_of_isUnit_coeff_zero hq z.2).ne_zero
+  exact (isUnit_eval_of_isUnit_coeff_zero hq z.property).ne_zero
     ((map_eq_zero_iff _ (IsFractionRing.injective O K)).mp hroot)
 
 /-- Counting tail: for a split polynomial `P` over `K` all of whose roots lie in the range of an

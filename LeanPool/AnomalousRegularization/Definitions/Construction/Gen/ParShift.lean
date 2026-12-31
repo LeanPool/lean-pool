@@ -1058,7 +1058,7 @@ def ctxSize (D : OCData) (b : ℝ) (j₀ i : ℕ)
     (F : {k : ℤ // Odd k} → ChainData → (n : ℕ) → ℝ → ChainParamsC n → ℂ) (mres : ℝ) (L : ℕ) :
     ℝ≥0∞ :=
   ∑' h : ℤ, ENNReal.ofReal (Real.exp (3 * Real.pi * b * |(h : ℝ)|) * (1 + |(h : ℝ)|) ^ L) *
-    ⨆ p : {k : ℤ // Odd k}, ctxModeSup D b j₀ i p.1 (F p) mres h
+    ⨆ p : {k : ℤ // Odd k}, ctxModeSup D b j₀ i p.val (F p) mres h
 
 end AVRegularity
 end

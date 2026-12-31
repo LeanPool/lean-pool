@@ -609,7 +609,7 @@ theorem cosAngleExtendedC_ker_bot_range_top (U V : Submodule ℂ E)
       (((cosAngleExtendedC U V).range : Submodule ℂ E) : Set E) := by
     convert hclosed using 1
     ext y
-    simp [SetLike.mem_coe, Set.mem_range, LinearMap.mem_range]
+    simp [SetLike.mem_coe, Set.mem_range]
   have : CompleteSpace
       ((cosAngleExtendedC U V).range : Submodule ℂ E) :=
     hclosed'.completeSpace_coe
@@ -700,7 +700,7 @@ theorem ker_bot_range_top_of_isSelfAdjoint_of_bounded_below
   have hclosed' : IsClosed ((T.range : Submodule ℂ E) : Set E) := by
     convert hclosed using 1
     ext y
-    simp [SetLike.mem_coe, Set.mem_range, LinearMap.mem_range]
+    simp [SetLike.mem_coe, Set.mem_range]
   have : CompleteSpace (T.range : Submodule ℂ E) :=
     hclosed'.completeSpace_coe
   have : (T.range : Submodule ℂ E).HasOrthogonalProjection :=

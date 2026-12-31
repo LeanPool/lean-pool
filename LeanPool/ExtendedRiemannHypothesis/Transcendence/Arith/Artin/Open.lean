@@ -31,7 +31,7 @@ variable [IsTopologicalGroup G] [CompactSpace G] {H : Subgroup G}
 /-- Induction from an open subgroup. -/
 abbrev fromOpen {H : Subgroup G} (W : Artin k H)
     (ho : IsOpen (H : Set G)) : Artin k G :=
-  W.coind H.subtype ho.isOpenMap_subtype_val
+  W.coind H.subtype ho.isOpenMap_subtypeVal
 
 variable (k) in
 /-- Permutation module of an open subgroup. -/
@@ -40,28 +40,28 @@ abbrev perm {H : Subgroup G} (ho : IsOpen (H : Set G)) : Artin k G :=
 
 @[simp] theorem dim_fromOpen :
     (W.fromOpen ho).dim = H.index * W.dim := by
-  simpa using W.dim_coind H.subtype ho.isOpenMap_subtype_val H.subtype_injective
+  simpa using W.dim_coind H.subtype ho.isOpenMap_subtypeVal H.subtype_injective
 
 theorem dim_perm : (perm k ho).dim = H.index := by simp [perm]
 
 theorem pair_fromOpen_left :
     (W.fromOpen ho).pair A = W.pair (A.restrict H) :=
-  W.pair_coind_left A H.subtype _ continuous_subtype_val H.subtype_injective
+  W.pair_coind_left A H.subtype _ continuous_subtypeVal H.subtype_injective
 
 theorem pair_fromOpen_right :
     A.pair (W.fromOpen ho) = (A.restrict H).pair W :=
-  W.pair_coind_right A H.subtype _ continuous_subtype_val
+  W.pair_coind_right A H.subtype _ continuous_subtypeVal
 
 
 variable (k) in
 /-- Distinguished coset vector. -/
 def permPoint (ho : IsOpen (H : Set G)) : (perm k ho).V :=
-  (triv k H).generator H.subtype ho.isOpenMap_subtype_val H.subtype_injective (1 : k)
+  (triv k H).generator H.subtype ho.isOpenMap_subtypeVal H.subtype_injective (1 : k)
 
 /-- Equivariant maps from a permutation representation give subgroup invariants. -/
 def homPerm : (perm k ho).Hom A ≃ₗ[k] (A.restrict H).ρ.invariants :=
-  ((triv k H).homFromCoind A H.subtype ho.isOpenMap_subtype_val
-      continuous_subtype_val H.subtype_injective).trans
+  ((triv k H).homFromCoind A H.subtype ho.isOpenMap_subtypeVal
+      continuous_subtypeVal H.subtype_injective).trans
     (A.restrict H).homTriv
 
 @[simp] theorem homPerm_apply (p : (perm k ho).Hom A) :

@@ -104,6 +104,34 @@ private lemma forcedHeat_smooth_difference
   rw [hsource] at hadd
   exact eq_sub_of_add_eq hadd.symm
 
+/-- The tensor norm of an approximation error on a subset is bounded by the sum of the
+entrywise errors. -/
+private lemma forcedHeat_error_tensor_le {q : ℝ≥0∞} (hq : 1 ≤ q)
+    {G H : Fin 3 → Fin 3 → ParabolicPoint → ℝ} (Q : Set ParabolicPoint)
+    (hG : ∀ i j, AEStronglyMeasurable (G i j) volume)
+    (hH : ∀ i j, AEStronglyMeasurable (H i j) volume) :
+    eLpNorm (fun z : ParabolicPoint => fun i j => G i j z - H i j z) q (volume.restrict Q) ≤
+      ∑ i : Fin 3, ∑ j : Fin 3,
+        eLpNorm (fun z : ParabolicPoint => G i j z - H i j z) q volume :=
+  (eLpNorm_mono_measure _ Measure.restrict_le_self).trans
+    (eLpNorm_tensor_le_sum hq _ fun i j => (hG i j).sub (hH i j))
+
+/-- The tensor norm of the difference of two approximations of the same tensor is bounded by
+the sum of all their entrywise errors. -/
+private lemma forcedHeat_difference_tensor_le {q : ℝ≥0∞} (hq : 1 ≤ q)
+    {G H A : Fin 3 → Fin 3 → ParabolicPoint → ℝ} (Q : Set ParabolicPoint)
+    (hG : ∀ i j, AEStronglyMeasurable (G i j) volume)
+    (hH : ∀ i j, AEStronglyMeasurable (H i j) volume) :
+    eLpNorm (fun z : ParabolicPoint => fun i j => G i j z - H i j z) q (volume.restrict Q) ≤
+      (∑ i : Fin 3, ∑ j : Fin 3,
+          eLpNorm (fun z : ParabolicPoint => G i j z - A i j z) q volume) +
+        ∑ i : Fin 3, ∑ j : Fin 3,
+          eLpNorm (fun z : ParabolicPoint => H i j z - A i j z) q volume := by
+  refine (forcedHeat_error_tensor_le hq Q hG hH).trans ?_
+  simp only [← Finset.sum_add_distrib]
+  exact Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j _ =>
+    forcedHeat_eLpNorm_difference_triangle hq (G i j) (H i j) (A i j)
+
 /-- The strong-continuity theorem for a generic smooth-data slice estimate. -/
 private theorem forcedHeat_lp_approx_limit {τ : ℝ}
     {r : ℝ} (hr : 2 ≤ r) [Fact (1 ≤ ENNReal.ofReal r)]
@@ -167,17 +195,9 @@ private theorem forcedHeat_lp_approx_limit {τ : ℝ}
     exact (hGq i j).restrict Q
   have hGtensorTop : eLpNorm Gt q μQ < ⊤ := hGtensor.eLpNorm_lt_top
   have hErrTensor (n : ℕ) :
-      eLpNorm (fun z : ParabolicPoint => fun i j => Gn n i j z - G i j z) q μQ ≤ err n := by
-    have hEm (i j : Fin 3) : AEStronglyMeasurable
-        (fun z : ParabolicPoint => Gn n i j z - G i j z) volume :=
-      (hGn n i j).continuous.aestronglyMeasurable.sub (hGq i j).aestronglyMeasurable
-    calc
-      _ ≤ eLpNorm (fun z : ParabolicPoint => fun i j => Gn n i j z - G i j z) q volume :=
-        eLpNorm_mono_measure _ Measure.restrict_le_self
-      _ ≤ ∑ i : Fin 3, ∑ j : Fin 3,
-          eLpNorm (fun z : ParabolicPoint => Gn n i j z - G i j z) q volume :=
-        eLpNorm_tensor_le_sum hq _ fun i j => hEm i j
-      _ = err n := by simp [err]
+      eLpNorm (fun z : ParabolicPoint => fun i j => Gn n i j z - G i j z) q μQ ≤ err n :=
+    forcedHeat_error_tensor_le hq Q (fun i j => (hGnMem n i j).aestronglyMeasurable)
+      (fun i j => (hGq i j).aestronglyMeasurable)
   have hApproxTensor (n : ℕ) :
       eLpNorm (fun z : ParabolicPoint => fun i j => Gn n i j z) q μQ ≤
         eLpNorm Gt q μQ + err n := by
@@ -189,11 +209,6 @@ private theorem forcedHeat_lp_approx_limit {τ : ℝ}
     rw [hsplit]
     refine (eLpNorm_add_le hq).trans (add_le_add le_rfl ?_)
     exact hErrTensor n
-  have hErrorSq (n m : ℕ) (i j : Fin 3) :
-      eLpNorm (fun z : ParabolicPoint => Gn n i j z - Gn m i j z) q volume ≤
-        eLpNorm (fun z : ParabolicPoint => Gn n i j z - G i j z) q volume +
-        eLpNorm (fun z : ParabolicPoint => Gn m i j z - G i j z) q volume := by
-    exact forcedHeat_eLpNorm_difference_triangle hq (Gn n i j) (Gn m i j) (G i j)
   let H : ℕ → ℕ → Fin 3 → Fin 3 → ParabolicPoint → ℝ :=
     fun n m i j z => Gn n i j z - Gn m i j z
   let Hprod : ℕ → ℕ → Fin 3 → Fin 3 → Vec3 × ℝ → ℝ :=
@@ -213,24 +228,9 @@ private theorem forcedHeat_lp_approx_limit {τ : ℝ}
     change tsupport (fun z : Vec3 × ℝ => Gn n i j z - Gn m i j z) ⊆ _
     exact hsub.trans (union_subset (hGnpos n i j) (hGnpos m i j))
   have hHtensor (n m : ℕ) :
-      eLpNorm (fun z : ParabolicPoint => fun i j => H n m i j z) q μQ ≤ err n + err m := by
-    have hEntryMeas (i j : Fin 3) : AEStronglyMeasurable
-        (fun z : ParabolicPoint => H n m i j z) volume :=
-      ((hGn n i j).continuous.sub (hGn m i j).continuous).aestronglyMeasurable
-    calc
-      _ ≤ eLpNorm (fun z : ParabolicPoint => fun i j => H n m i j z) q volume :=
-        eLpNorm_mono_measure _ Measure.restrict_le_self
-      _ ≤ ∑ i : Fin 3, ∑ j : Fin 3,
-          eLpNorm (fun z : ParabolicPoint => H n m i j z) q volume :=
-        eLpNorm_tensor_le_sum hq _ hEntryMeas
-      _ ≤ err n + err m := by
-        calc
-          _ ≤ ∑ i : Fin 3, ∑ j : Fin 3,
-              (eLpNorm (fun z : ParabolicPoint => Gn n i j z - G i j z) q volume +
-                eLpNorm (fun z : ParabolicPoint => Gn m i j z - G i j z) q volume) := by
-            exact Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j _ => by
-              simpa [H] using hErrorSq n m i j
-          _ = err n + err m := by simp [err, Finset.sum_add_distrib]
+      eLpNorm (fun z : ParabolicPoint => fun i j => H n m i j z) q μQ ≤ err n + err m :=
+    forcedHeat_difference_tensor_le hq Q (fun i j => (hGnMem n i j).aestronglyMeasurable)
+      (fun i j => (hGnMem m i j).aestronglyMeasurable)
   have hHrep (n m : ℕ) (z : ParabolicPoint) :
       forcedHeat (H n m) z = forcedHeat (Gn n) z - forcedHeat (Gn m) z := by
     exact forcedHeat_smooth_difference (hGn n) (hGnc n) (hGn m) (hGnc m) z

@@ -79,7 +79,7 @@ theorem respMass_affine {ι : Type*} [Fintype ι] (w : ι → ℝ) (q : ι → �
 
 /-- Splitting a product over a finite type along a predicate. -/
 theorem prod_split {ι : Type*} [Fintype ι] (p : ι → Prop) [DecidablePred p] (F : ι → ℝ) :
-    ∏ i, F i = (∏ i : {x : ι // p x}, F i.1) * (∏ i : {x : ι // ¬ p x}, F i.1) := by
+    ∏ i, F i = (∏ i : {x : ι // p x}, F i.val) * (∏ i : {x : ι // ¬ p x}, F i.val) := by
   rw [← Finset.prod_filter_mul_prod_filter_not Finset.univ p F]
   congr 1
   · exact Finset.prod_subtype _ (by intro x; simp) _
@@ -136,7 +136,7 @@ theorem sum_pi_prod_indep {ι : Type*} [Fintype ι] [DecidableEq ι] {α : ι �
 /-- The edge map induced by an induced embedding. -/
 def edgeMap (G H : PairGraph) (φ : H.V → G.V)
     (hind : ∀ u v : H.V, H.G.Adj u v ↔ G.G.Adj (φ u) (φ v)) : H.Edge → G.Edge := fun e =>
-  ⟨Sym2.map φ e.1, by
+  ⟨Sym2.map φ e.val, by
     obtain ⟨e, he⟩ := e
     rw [SimpleGraph.mem_edgeFinset] at he ⊢
     induction e using Sym2.ind with
@@ -146,7 +146,7 @@ def edgeMap (G H : PairGraph) (φ : H.V → G.V)
 
 @[simp] theorem edgeMap_val (G H : PairGraph) (φ : H.V → G.V)
     (hind : ∀ u v : H.V, H.G.Adj u v ↔ G.G.Adj (φ u) (φ v)) (e : H.Edge) :
-    (edgeMap G H φ hind e).1 = Sym2.map φ e.1 := rfl
+    (edgeMap G H φ hind e).val = Sym2.map φ e.val := rfl
 
 theorem edgeMap_injective (G H : PairGraph) (φ : H.V → G.V) (hφ : Function.Injective φ)
     (hind : ∀ u v : H.V, H.G.Adj u v ↔ G.G.Adj (φ u) (φ v)) :
@@ -179,9 +179,9 @@ theorem cross_unique (G H : PairGraph) (φ : H.V → G.V) (hφ : Function.Inject
   by_contra hne
   have hne' : φ u ≠ φ u' := fun h => hne (hφ h)
   simp only [PairGraph.inc, Finset.mem_filter, Finset.mem_univ, true_and] at hu hu'
-  have hz : (g : G.Edge).1 = s(φ u, φ u') := (Sym2.mem_and_mem_iff hne').1 ⟨hu, hu'⟩
+  have hz : (g : G.Edge).val = s(φ u, φ u') := (Sym2.mem_and_mem_iff hne').1 ⟨hu, hu'⟩
   have hadjG : G.G.Adj (φ u) (φ u') := by
-    have := g.2
+    have := g.property
     rw [SimpleGraph.mem_edgeFinset, hz, SimpleGraph.mem_edgeSet] at this
     exact this
   have hadjH : H.G.Adj u u' := (hind u u').2 hadjG
@@ -193,21 +193,21 @@ theorem cross_unique (G H : PairGraph) (φ : H.V → G.V) (hφ : Function.Inject
 /-- Merge the `H`-edge values `c` at `u` with the values `z` of the remaining `G`-edges. -/
 noncomputable def mergeVals (G H : PairGraph) (φ : H.V → G.V) (hφ : Function.Injective φ)
     (hind : ∀ u v : H.V, H.G.Adj u v ↔ G.G.Adj (φ u) (φ v)) (M : GModel G) (u : H.V)
-    (c : (f : H.inc u) → M.L (edgeMap G H φ hind f.1))
-    (z : ∀ r : Rest G H φ hind, M.L r.1) :
-    (g : G.inc (φ u)) → M.L g.1 := fun g =>
-  if h : ∃ f : H.Edge, edgeMap G H φ hind f = g.1 then
+    (c : (f : H.inc u) → M.L (edgeMap G H φ hind f.val))
+    (z : ∀ r : Rest G H φ hind, M.L r.val) :
+    (g : G.inc (φ u)) → M.L g.val := fun g =>
+  if h : ∃ f : H.Edge, edgeMap G H φ hind f = g.val then
     cast (congrArg M.L h.choose_spec)
       (c ⟨h.choose, by
         rw [← edgeMap_mem_inc_iff G H φ hφ hind u h.choose, h.choose_spec]
-        exact g.2⟩)
-  else z ⟨g.1, h⟩
+        exact g.property⟩)
+  else z ⟨g.val, h⟩
 
 theorem mergeVals_eq (G H : PairGraph) (φ : H.V → G.V) (hφ : Function.Injective φ)
     (hind : ∀ u v : H.V, H.G.Adj u v ↔ G.G.Adj (φ u) (φ v)) (M : GModel G) (u : H.V)
     (X : ∀ g : G.Edge, M.L g) :
-    (fun g : G.inc (φ u) => X g.1)
-      = mergeVals G H φ hφ hind M u (fun f => X (edgeMap G H φ hind f.1)) (fun r => X r.1) := by
+    (fun g : G.inc (φ u) => X g.val)
+      = mergeVals G H φ hφ hind M u (fun f => X (edgeMap G H φ hind f.val)) (fun r => X r.val) := by
   funext g
   simp only [mergeVals]
   split
@@ -221,24 +221,24 @@ noncomputable def restrictModel (G H : PairGraph) (φ : H.V → G.V) (hφ : Func
   L := fun f => M.L (edgeMap G H φ hind f)
   fintypeL := fun _ => M.fintypeL _
   μ := fun f => M.μ (edgeMap G H φ hind f)
-  resp := fun u c => ∑ z : (∀ r : Rest G H φ hind, M.L r.1),
-    (∏ r : Rest G H φ hind, M.μ r.1 (z r)) * M.resp (φ u) (mergeVals G H φ hφ hind M u c z)
+  resp := fun u c => ∑ z : (∀ r : Rest G H φ hind, M.L r.val),
+    (∏ r : Rest G H φ hind, M.μ r.val (z r)) * M.resp (φ u) (mergeVals G H φ hφ hind M u c z)
 
 theorem restrictModel_valid (G H : PairGraph) (φ : H.V → G.V) (hφ : Function.Injective φ)
     (hind : ∀ u v : H.V, H.G.Adj u v ↔ G.G.Adj (φ u) (φ v)) (M : GModel G) (hM : M.Valid) :
     (restrictModel G H φ hφ hind M).Valid := by
-  have hnn : ∀ (z : ∀ r : Rest G H φ hind, M.L r.1),
-      0 ≤ ∏ r : Rest G H φ hind, M.μ r.1 (z r) :=
-    fun z => Finset.prod_nonneg (fun r _ => (hM.1 r.1).1 _)
-  have htot : ∑ z : (∀ r : Rest G H φ hind, M.L r.1),
-      (∏ r : Rest G H φ hind, M.μ r.1 (z r)) = 1 := by
-    rw [sum_prod_pi (fun r : Rest G H φ hind => M.μ r.1)]
-    exact Finset.prod_eq_one (fun r _ => (hM.1 r.1).2)
+  have hnn : ∀ (z : ∀ r : Rest G H φ hind, M.L r.val),
+      0 ≤ ∏ r : Rest G H φ hind, M.μ r.val (z r) :=
+    fun z => Finset.prod_nonneg (fun r _ => (hM.1 r.val).1 _)
+  have htot : ∑ z : (∀ r : Rest G H φ hind, M.L r.val),
+      (∏ r : Rest G H φ hind, M.μ r.val (z r)) = 1 := by
+    rw [sum_prod_pi (fun r : Rest G H φ hind => M.μ r.val)]
+    exact Finset.prod_eq_one (fun r _ => (hM.1 r.val).2)
   refine ⟨fun _ => hM.1 _, fun u c => ⟨?_, ?_⟩⟩
   · exact Finset.sum_nonneg (fun z _ => mul_nonneg (hnn z) (hM.2 _ _).1)
   · calc (restrictModel G H φ hφ hind M).resp u c
-        ≤ ∑ z : (∀ r : Rest G H φ hind, M.L r.1),
-            (∏ r : Rest G H φ hind, M.μ r.1 (z r)) * 1 :=
+        ≤ ∑ z : (∀ r : Rest G H φ hind, M.L r.val),
+            (∏ r : Rest G H φ hind, M.μ r.val (z r)) * 1 :=
           Finset.sum_le_sum (fun z _ => mul_le_mul_of_nonneg_left (hM.2 _ _).2 (hnn z))
       _ = 1 := by simpa using htot
 
@@ -248,12 +248,12 @@ theorem restrictModel_valid (G H : PairGraph) (φ : H.V → G.V) (hφ : Function
 noncomputable def imgEquiv {A B : Type*} (F : A → B) (hF : Function.Injective F) :
     A ≃ {b : B // ∃ a, F a = b} where
   toFun a := ⟨F a, a, rfl⟩
-  invFun b := b.2.choose
+  invFun b := b.property.choose
   left_inv a := hF (Exists.choose_spec (⟨a, rfl⟩ : ∃ a', F a' = F a))
-  right_inv b := Subtype.ext b.2.choose_spec
+  right_inv b := Subtype.ext b.property.choose_spec
 
 @[simp] theorem imgEquiv_val {A B : Type*} (F : A → B) (hF : Function.Injective F) (a : A) :
-    (imgEquiv F hF a).1 = F a := rfl
+    (imgEquiv F hF a).val = F a := rfl
 
 theorem card_img {A B : Type*} [Fintype A] [Fintype B] [DecidableEq B] (F : A → B)
     (hF : Function.Injective F) :
@@ -271,7 +271,7 @@ theorem card_compl_img {A B : Type*} [Fintype A] [Fintype B] [DecidableEq B] (F 
 noncomputable def vtxEquiv (G H : PairGraph) (φ : H.V → G.V) (hφ : Function.Injective φ) :
     ((H.V → Bool) × ({v : G.V // ¬ ∃ u, φ u = v} → Bool)) ≃ (G.V → Bool) where
   toFun q := fun v => if h : ∃ u, φ u = v then q.1 h.choose else q.2 ⟨v, h⟩
-  invFun w := (fun u => w (φ u), fun v => w v.1)
+  invFun w := (fun u => w (φ u), fun v => w v.val)
   left_inv := by
     rintro ⟨a, b⟩
     simp only [Prod.mk.injEq]
@@ -280,7 +280,7 @@ noncomputable def vtxEquiv (G H : PairGraph) (φ : H.V → G.V) (hφ : Function.
       have h : ∃ u', φ u' = φ u := ⟨u, rfl⟩
       rw [dite_eq_left h, hφ h.choose_spec]
     · funext v
-      rw [dite_eq_right v.2]
+      rw [dite_eq_right v.property]
   right_inv := by
     intro w
     funext v
@@ -299,9 +299,9 @@ theorem vtxEquiv_phi (G H : PairGraph) (φ : H.V → G.V) (hφ : Function.Inject
 theorem vtxEquiv_out (G H : PairGraph) (φ : H.V → G.V) (hφ : Function.Injective φ)
     (a : H.V → Bool) (b : {v : G.V // ¬ ∃ u, φ u = v} → Bool)
     (v : {v : G.V // ¬ ∃ u, φ u = v}) :
-    vtxEquiv G H φ hφ (a, b) v.1 = b v := by
-  change (if h : ∃ u', φ u' = v.1 then a h.choose else b ⟨v.1, h⟩) = b v
-  rw [dite_eq_right v.2]
+    vtxEquiv G H φ hφ (a, b) v.val = b v := by
+  change (if h : ∃ u', φ u' = v.val then a h.choose else b ⟨v.val, h⟩) = b v
+  rw [dite_eq_right v.property]
 
 /-- Marginalizing a product over the vertices of `G` down to the vertices of `H`. -/
 theorem vtx_marginal (G H : PairGraph) (φ : H.V → G.V) (hφ : Function.Injective φ)
@@ -312,19 +312,19 @@ theorem vtx_marginal (G H : PairGraph) (φ : H.V → G.V) (hφ : Function.Inject
   have hsplit : ∀ b : ({v : G.V // ¬ ∃ u, φ u = v} → Bool),
       (∏ v : G.V, respMass (q v) (vtxEquiv G H φ hφ (wH, b) v))
         = (∏ u : H.V, respMass (q (φ u)) (wH u))
-            * ∏ v : {v : G.V // ¬ ∃ u, φ u = v}, respMass (q v.1) (b v) := by
+            * ∏ v : {v : G.V // ¬ ∃ u, φ u = v}, respMass (q v.val) (b v) := by
     intro b
     rw [prod_split (fun v : G.V => ∃ u, φ u = v)
       (fun v => respMass (q v) (vtxEquiv G H φ hφ (wH, b) v))]
     congr 1
     · exact (Fintype.prod_equiv (imgEquiv φ hφ) (fun u => respMass (q (φ u)) (wH u))
-        (fun v : {v : G.V // ∃ u, φ u = v} => respMass (q v.1) (vtxEquiv G H φ hφ (wH, b) v.1))
+        (fun v : {v : G.V // ∃ u, φ u = v} => respMass (q v.val) (vtxEquiv G H φ hφ (wH, b) v.val))
         (fun u => by rw [imgEquiv_val, vtxEquiv_phi])).symm
     · refine Finset.prod_congr rfl (fun v _ => ?_)
       rw [vtxEquiv_out]
   rw [Finset.sum_congr rfl (fun b _ => hsplit b), ← Finset.mul_sum,
-    sum_prod_pi (fun (v : {v : G.V // ¬ ∃ u, φ u = v}) => fun c : Bool => respMass (q v.1) c),
-    Finset.prod_eq_one (fun (v : {v : G.V // ¬ ∃ u, φ u = v}) _ => sum_respMass (q v.1)),
+    sum_prod_pi (fun (v : {v : G.V // ¬ ∃ u, φ u = v}) => fun c : Bool => respMass (q v.val) c),
+    Finset.prod_eq_one (fun (v : {v : G.V // ¬ ∃ u, φ u = v}) _ => sum_respMass (q v.val)),
     mul_one]
 
 /-! ## The edge-side splitting -/
@@ -333,11 +333,11 @@ theorem vtx_marginal (G H : PairGraph) (φ : H.V → G.V) (hφ : Function.Inject
 the values on the rest. -/
 noncomputable def edgeValEquiv (G H : PairGraph) (φ : H.V → G.V) (hφ : Function.Injective φ)
     (hind : ∀ u v : H.V, H.G.Adj u v ↔ G.G.Adj (φ u) (φ v)) (M : GModel G) :
-    ((∀ f : H.Edge, M.L (edgeMap G H φ hind f)) × (∀ r : Rest G H φ hind, M.L r.1))
+    ((∀ f : H.Edge, M.L (edgeMap G H φ hind f)) × (∀ r : Rest G H φ hind, M.L r.val))
       ≃ (∀ g : G.Edge, M.L g) where
   toFun q := fun g => if h : ∃ f : H.Edge, edgeMap G H φ hind f = g then
       cast (congrArg M.L h.choose_spec) (q.1 h.choose) else q.2 ⟨g, h⟩
-  invFun X := (fun f => X (edgeMap G H φ hind f), fun r => X r.1)
+  invFun X := (fun f => X (edgeMap G H φ hind f), fun r => X r.val)
   left_inv := by
     rintro ⟨x, z⟩
     simp only [Prod.mk.injEq]
@@ -347,7 +347,7 @@ noncomputable def edgeValEquiv (G H : PairGraph) (φ : H.V → G.V) (hφ : Funct
       rw [dite_eq_left h]
       exact cast_inj_apply (edgeMap G H φ hind) (edgeMap_injective G H φ hφ hind) x h.choose_spec
     · funext r
-      rw [dite_eq_right r.2]
+      rw [dite_eq_right r.property]
   right_inv := by
     intro X
     funext g
@@ -358,7 +358,7 @@ noncomputable def edgeValEquiv (G H : PairGraph) (φ : H.V → G.V) (hφ : Funct
 
 theorem edgeValEquiv_left (G H : PairGraph) (φ : H.V → G.V) (hφ : Function.Injective φ)
     (hind : ∀ u v : H.V, H.G.Adj u v ↔ G.G.Adj (φ u) (φ v)) (M : GModel G)
-    (x : ∀ f : H.Edge, M.L (edgeMap G H φ hind f)) (z : ∀ r : Rest G H φ hind, M.L r.1)
+    (x : ∀ f : H.Edge, M.L (edgeMap G H φ hind f)) (z : ∀ r : Rest G H φ hind, M.L r.val)
     (f : H.Edge) :
     edgeValEquiv G H φ hφ hind M (x, z) (edgeMap G H φ hind f) = x f := by
   have h : ∃ f' : H.Edge, edgeMap G H φ hind f' = edgeMap G H φ hind f := ⟨f, rfl⟩
@@ -369,42 +369,42 @@ theorem edgeValEquiv_left (G H : PairGraph) (φ : H.V → G.V) (hφ : Function.I
 
 theorem edgeValEquiv_right (G H : PairGraph) (φ : H.V → G.V) (hφ : Function.Injective φ)
     (hind : ∀ u v : H.V, H.G.Adj u v ↔ G.G.Adj (φ u) (φ v)) (M : GModel G)
-    (x : ∀ f : H.Edge, M.L (edgeMap G H φ hind f)) (z : ∀ r : Rest G H φ hind, M.L r.1)
+    (x : ∀ f : H.Edge, M.L (edgeMap G H φ hind f)) (z : ∀ r : Rest G H φ hind, M.L r.val)
     (r : Rest G H φ hind) :
-    edgeValEquiv G H φ hφ hind M (x, z) r.1 = z r := by
-  change (if h : ∃ f' : H.Edge, edgeMap G H φ hind f' = r.1 then
-      cast (congrArg M.L h.choose_spec) (x h.choose) else z ⟨r.1, h⟩) = z r
-  rw [dite_eq_right r.2]
+    edgeValEquiv G H φ hφ hind M (x, z) r.val = z r := by
+  change (if h : ∃ f' : H.Edge, edgeMap G H φ hind f' = r.val then
+      cast (congrArg M.L h.choose_spec) (x h.choose) else z ⟨r.val, h⟩) = z r
+  rw [dite_eq_right r.property]
 
 theorem edgeValEquiv_prod (G H : PairGraph) (φ : H.V → G.V) (hφ : Function.Injective φ)
     (hind : ∀ u v : H.V, H.G.Adj u v ↔ G.G.Adj (φ u) (φ v)) (M : GModel G)
-    (x : ∀ f : H.Edge, M.L (edgeMap G H φ hind f)) (z : ∀ r : Rest G H φ hind, M.L r.1) :
+    (x : ∀ f : H.Edge, M.L (edgeMap G H φ hind f)) (z : ∀ r : Rest G H φ hind, M.L r.val) :
     (∏ g : G.Edge, M.μ g (edgeValEquiv G H φ hφ hind M (x, z) g))
       = (∏ f : H.Edge, M.μ (edgeMap G H φ hind f) (x f))
-        * ∏ r : Rest G H φ hind, M.μ r.1 (z r) := by
+        * ∏ r : Rest G H φ hind, M.μ r.val (z r) := by
   have h1 : (∏ g : {g : G.Edge // ∃ f : H.Edge, edgeMap G H φ hind f = g},
-      M.μ g.1 (edgeValEquiv G H φ hφ hind M (x, z) g.1))
+      M.μ g.val (edgeValEquiv G H φ hφ hind M (x, z) g.val))
       = ∏ f : H.Edge, M.μ (edgeMap G H φ hind f) (x f) :=
     (Fintype.prod_equiv (imgEquiv (edgeMap G H φ hind) (edgeMap_injective G H φ hφ hind))
       (fun f => M.μ (edgeMap G H φ hind f) (x f))
       (fun g : {g : G.Edge // ∃ f : H.Edge, edgeMap G H φ hind f = g} =>
-        M.μ g.1 (edgeValEquiv G H φ hφ hind M (x, z) g.1))
+        M.μ g.val (edgeValEquiv G H φ hφ hind M (x, z) g.val))
       (fun f => by rw [imgEquiv_val, edgeValEquiv_left])).symm
-  have h2 : (∏ r : Rest G H φ hind, M.μ r.1 (edgeValEquiv G H φ hφ hind M (x, z) r.1))
-      = ∏ r : Rest G H φ hind, M.μ r.1 (z r) :=
+  have h2 : (∏ r : Rest G H φ hind, M.μ r.val (edgeValEquiv G H φ hφ hind M (x, z) r.val))
+      = ∏ r : Rest G H φ hind, M.μ r.val (z r) :=
     Finset.prod_congr rfl (fun r _ => by rw [edgeValEquiv_right])
   rw [prod_split (fun g : G.Edge => ∃ f : H.Edge, edgeMap G H φ hind f = g)
     (fun g => M.μ g (edgeValEquiv G H φ hφ hind M (x, z) g)), h1, h2]
 
 theorem mergeVals_edgeVal (G H : PairGraph) (φ : H.V → G.V) (hφ : Function.Injective φ)
     (hind : ∀ u v : H.V, H.G.Adj u v ↔ G.G.Adj (φ u) (φ v)) (M : GModel G) (u : H.V)
-    (x : ∀ f : H.Edge, M.L (edgeMap G H φ hind f)) (z : ∀ r : Rest G H φ hind, M.L r.1) :
-    (fun g : G.inc (φ u) => edgeValEquiv G H φ hφ hind M (x, z) g.1)
-      = mergeVals G H φ hφ hind M u (fun f => x f.1) z := by
-  have e1 : (fun f : H.inc u => edgeValEquiv G H φ hφ hind M (x, z) (edgeMap G H φ hind f.1))
-      = (fun f : H.inc u => x f.1) :=
-    funext (fun f => edgeValEquiv_left G H φ hφ hind M x z f.1)
-  have e2 : (fun r : Rest G H φ hind => edgeValEquiv G H φ hφ hind M (x, z) r.1) = z :=
+    (x : ∀ f : H.Edge, M.L (edgeMap G H φ hind f)) (z : ∀ r : Rest G H φ hind, M.L r.val) :
+    (fun g : G.inc (φ u) => edgeValEquiv G H φ hφ hind M (x, z) g.val)
+      = mergeVals G H φ hφ hind M u (fun f => x f.val) z := by
+  have e1 : (fun f : H.inc u => edgeValEquiv G H φ hφ hind M (x, z) (edgeMap G H φ hind f.val))
+      = (fun f : H.inc u => x f.val) :=
+    funext (fun f => edgeValEquiv_left G H φ hφ hind M x z f.val)
+  have e2 : (fun r : Rest G H φ hind => edgeValEquiv G H φ hφ hind M (x, z) r.val) = z :=
     funext (fun r => edgeValEquiv_right G H φ hφ hind M x z r)
   rw [mergeVals_eq G H φ hφ hind M u (edgeValEquiv G H φ hφ hind M (x, z)), e1, e2]
 
@@ -414,10 +414,10 @@ theorem restrictModel_law (G H : PairGraph) (φ : H.V → G.V) (hφ : Function.I
     (hind : ∀ u v : H.V, H.G.Adj u v ↔ G.G.Adj (φ u) (φ v)) (P : GTarget H) (M : GModel G)
     (hM : M.Valid) (hlaw : M.law = transportTarget G H φ P) :
     (restrictModel G H φ hφ hind M).law = P := by
-  have htot : ∑ z : (∀ r : Rest G H φ hind, M.L r.1),
-      (∏ r : Rest G H φ hind, M.μ r.1 (z r)) = 1 := by
-    rw [sum_prod_pi (fun r : Rest G H φ hind => M.μ r.1)]
-    exact Finset.prod_eq_one (fun r _ => (hM.1 r.1).2)
+  have htot : ∑ z : (∀ r : Rest G H φ hind, M.L r.val),
+      (∏ r : Rest G H φ hind, M.μ r.val (z r)) = 1 := by
+    rw [sum_prod_pi (fun r : Rest G H φ hind => M.μ r.val)]
+    exact Finset.prod_eq_one (fun r _ => (hM.1 r.val).2)
   funext wH
   -- Step 1: marginalize the hypothesis over the vertices outside the image of `φ`.
   have step1 : (∑ b : ({v : G.V // ¬ ∃ u, φ u = v} → Bool),
@@ -443,71 +443,71 @@ theorem restrictModel_law (G H : PairGraph) (φ : H.V → G.V) (hφ : Function.I
     norm_num
   -- Step 2: the resulting identity for `M`, with the outside vertices integrated away.
   have step2 : (∑ X : (∀ g : G.Edge, M.L g), (∏ g : G.Edge, M.μ g (X g))
-      * ∏ u : H.V, respMass (M.resp (φ u) (fun e => X e.1)) (wH u)) = P wH := by
+      * ∏ u : H.V, respMass (M.resp (φ u) (fun e => X e.val)) (wH u)) = P wH := by
     rw [← step1, show (∑ b : ({v : G.V // ¬ ∃ u, φ u = v} → Bool),
         M.law (vtxEquiv G H φ hφ (wH, b)))
         = ∑ b : ({v : G.V // ¬ ∃ u, φ u = v} → Bool), ∑ X : (∀ g : G.Edge, M.L g),
             (∏ g : G.Edge, M.μ g (X g))
-              * ∏ v : G.V, respMass (M.resp v (fun e => X e.1)) (vtxEquiv G H φ hφ (wH, b) v)
+              * ∏ v : G.V, respMass (M.resp v (fun e => X e.val)) (vtxEquiv G H φ hφ (wH, b) v)
       from rfl, Finset.sum_comm]
     refine Finset.sum_congr rfl (fun X _ => ?_)
-    rw [← Finset.mul_sum, vtx_marginal G H φ hφ (fun v => M.resp v (fun e => X e.1)) wH]
+    rw [← Finset.mul_sum, vtx_marginal G H φ hφ (fun v => M.resp v (fun e => X e.val)) wH]
   -- Step 3: split the sum over the `G`-sources.
   have hterm : ∀ (x : ∀ f : H.Edge, M.L (edgeMap G H φ hind f))
-      (z : ∀ r : Rest G H φ hind, M.L r.1),
+      (z : ∀ r : Rest G H φ hind, M.L r.val),
       (∏ g : G.Edge, M.μ g (edgeValEquiv G H φ hφ hind M (x, z) g))
         * ∏ u : H.V, respMass (M.resp (φ u)
-            (fun e => edgeValEquiv G H φ hφ hind M (x, z) e.1)) (wH u)
+            (fun e => edgeValEquiv G H φ hφ hind M (x, z) e.val)) (wH u)
       = ((∏ f : H.Edge, M.μ (edgeMap G H φ hind f) (x f))
-          * ∏ r : Rest G H φ hind, M.μ r.1 (z r))
+          * ∏ r : Rest G H φ hind, M.μ r.val (z r))
         * ∏ u : H.V, respMass (M.resp (φ u)
-            (mergeVals G H φ hφ hind M u (fun f => x f.1) z)) (wH u) := by
+            (mergeVals G H φ hφ hind M u (fun f => x f.val) z)) (wH u) := by
     intro x z
-    have hu : ∀ u : H.V, (fun e : G.inc (φ u) => edgeValEquiv G H φ hφ hind M (x, z) e.1)
-        = mergeVals G H φ hφ hind M u (fun f => x f.1) z :=
+    have hu : ∀ u : H.V, (fun e : G.inc (φ u) => edgeValEquiv G H φ hφ hind M (x, z) e.val)
+        = mergeVals G H φ hφ hind M u (fun f => x f.val) z :=
       fun u => mergeVals_edgeVal G H φ hφ hind M u x z
     simp only [hu]
     rw [edgeValEquiv_prod]
   rw [← step2, ← Equiv.sum_comp (edgeValEquiv G H φ hφ hind M)
       (fun X : (∀ g : G.Edge, M.L g) => (∏ g : G.Edge, M.μ g (X g))
-        * ∏ u : H.V, respMass (M.resp (φ u) (fun e => X e.1)) (wH u)),
+        * ∏ u : H.V, respMass (M.resp (φ u) (fun e => X e.val)) (wH u)),
     Fintype.sum_prod_type,
     Finset.sum_congr rfl (fun x _ => Finset.sum_congr rfl (fun z _ => hterm x z))]
   change (∑ x : (∀ f : H.Edge, M.L (edgeMap G H φ hind f)),
       (∏ f : H.Edge, M.μ (edgeMap G H φ hind f) (x f))
-        * ∏ u : H.V, respMass ((restrictModel G H φ hφ hind M).resp u (fun e => x e.1)) (wH u))
+        * ∏ u : H.V, respMass ((restrictModel G H φ hφ hind M).resp u (fun e => x e.val)) (wH u))
     = _
   refine Finset.sum_congr rfl (fun x _ => ?_)
   have hdisj : ∀ u u' : H.V, u ≠ u' → ∀ r : Rest G H φ hind,
-      r.1 ∈ G.inc (φ u) → ¬ (r.1 ∈ G.inc (φ u')) := by
+      r.val ∈ G.inc (φ u) → ¬ (r.val ∈ G.inc (φ u')) := by
     intro u u' hne r h1 h2
-    exact hne (cross_unique G H φ hφ hind r.1 r.2 u u' h1 h2)
-  have hgdep : ∀ (u : H.V) (z z' : ∀ r : Rest G H φ hind, M.L r.1),
-      (∀ r : Rest G H φ hind, r.1 ∈ G.inc (φ u) → z r = z' r) →
-      respMass (M.resp (φ u) (mergeVals G H φ hφ hind M u (fun f => x f.1) z)) (wH u)
-        = respMass (M.resp (φ u) (mergeVals G H φ hφ hind M u (fun f => x f.1) z')) (wH u) := by
+    exact hne (cross_unique G H φ hφ hind r.val r.property u u' h1 h2)
+  have hgdep : ∀ (u : H.V) (z z' : ∀ r : Rest G H φ hind, M.L r.val),
+      (∀ r : Rest G H φ hind, r.val ∈ G.inc (φ u) → z r = z' r) →
+      respMass (M.resp (φ u) (mergeVals G H φ hφ hind M u (fun f => x f.val) z)) (wH u)
+        = respMass (M.resp (φ u) (mergeVals G H φ hφ hind M u (fun f => x f.val) z')) (wH u) := by
     intro u z z' hzz'
-    have hmm : mergeVals G H φ hφ hind M u (fun f => x f.1) z
-        = mergeVals G H φ hφ hind M u (fun f => x f.1) z' := by
+    have hmm : mergeVals G H φ hφ hind M u (fun f => x f.val) z
+        = mergeVals G H φ hφ hind M u (fun f => x f.val) z' := by
       funext g
       simp only [mergeVals]
       split
       · rfl
-      · next h => exact hzz' ⟨g.1, h⟩ g.2
+      · next h => exact hzz' ⟨g.val, h⟩ g.property
     rw [hmm]
   have haff : ∀ u : H.V,
-      respMass ((restrictModel G H φ hφ hind M).resp u (fun e => x e.1)) (wH u)
-        = ∑ z : (∀ r : Rest G H φ hind, M.L r.1), (∏ r : Rest G H φ hind, M.μ r.1 (z r))
+      respMass ((restrictModel G H φ hφ hind M).resp u (fun e => x e.val)) (wH u)
+        = ∑ z : (∀ r : Rest G H φ hind, M.L r.val), (∏ r : Rest G H φ hind, M.μ r.val (z r))
             * respMass (M.resp (φ u)
-                (mergeVals G H φ hφ hind M u (fun f => x f.1) z)) (wH u) :=
-    fun u => (respMass_affine (fun z : (∀ r : Rest G H φ hind, M.L r.1) =>
-        ∏ r : Rest G H φ hind, M.μ r.1 (z r))
-      (fun z => M.resp (φ u) (mergeVals G H φ hφ hind M u (fun f => x f.1) z)) (wH u) htot).symm
+                (mergeVals G H φ hφ hind M u (fun f => x f.val) z)) (wH u) :=
+    fun u => (respMass_affine (fun z : (∀ r : Rest G H φ hind, M.L r.val) =>
+        ∏ r : Rest G H φ hind, M.μ r.val (z r))
+      (fun z => M.resp (φ u) (mergeVals G H φ hφ hind M u (fun f => x f.val) z)) (wH u) htot).symm
   rw [Finset.prod_congr rfl (fun u (_ : u ∈ (Finset.univ : Finset H.V)) => haff u),
-    ← sum_pi_prod_indep (fun (u : H.V) (r : Rest G H φ hind) => r.1 ∈ G.inc (φ u))
-      (fun r : Rest G H φ hind => M.μ r.1) (fun r => (hM.1 r.1).2)
-      (fun (u : H.V) (z : ∀ r : Rest G H φ hind, M.L r.1) =>
-        respMass (M.resp (φ u) (mergeVals G H φ hφ hind M u (fun f => x f.1) z)) (wH u))
+    ← sum_pi_prod_indep (fun (u : H.V) (r : Rest G H φ hind) => r.val ∈ G.inc (φ u))
+      (fun r : Rest G H φ hind => M.μ r.val) (fun r => (hM.1 r.val).2)
+      (fun (u : H.V) (z : ∀ r : Rest G H φ hind, M.L r.val) =>
+        respMass (M.resp (φ u) (mergeVals G H φ hφ hind M u (fun f => x f.val) z)) (wH u))
       hdisj hgdep Finset.univ,
     Finset.mul_sum]
   exact Finset.sum_congr rfl (fun z _ => by ring)
@@ -625,8 +625,8 @@ copy indices of the sources coming from `H`. -/
 def pullObs (G H : PairGraph) (φ : H.V → G.V)
     (hind : ∀ u v : H.V, H.G.Adj u v ↔ G.G.Adj (φ u) (φ v)) (t : ℕ)
     (o : GObs G t) (u : H.V) (h : φ u = o.1) : GObs H t :=
-  ⟨u, fun f => o.2 ⟨edgeMap G H φ hind f.1, by
-      have hm := edgeMap_mem_inc G H φ hind u f.1 f.2
+  ⟨u, fun f => o.2 ⟨edgeMap G H φ hind f.val, by
+      have hm := edgeMap_mem_inc G H φ hind u f.val f.property
       rwa [h] at hm⟩⟩
 
 theorem pullObs_congr (G H : PairGraph) (φ : H.V → G.V)
@@ -686,7 +686,7 @@ theorem transportWitness_isLaw (G H : PairGraph) (φ : H.V → G.V)
 
 /-- The diagonal copied observation of an outside vertex in row `r`. -/
 def diagOutObs (G H : PairGraph) (φ : H.V → G.V) (t : ℕ)
-    (q : Fin t × OutVert G H φ) : OutObs G H φ t := ⟨⟨q.2.1, fun _ => q.1⟩, q.2.2⟩
+    (q : Fin t × OutVert G H φ) : OutObs G H φ t := ⟨⟨q.2.val, fun _ => q.1⟩, q.2.property⟩
 
 theorem diagOutObs_injective (G H : PairGraph) (φ : H.V → G.V) (t : ℕ) :
     Function.Injective (diagOutObs G H φ t) := by
@@ -710,8 +710,8 @@ theorem extAssign_diag_in (G H : PairGraph) (φ : H.V → G.V) (hφ : Function.I
 theorem extAssign_diag_out (G H : PairGraph) (φ : H.V → G.V)
     (hind : ∀ u v : H.V, H.G.Adj u v ↔ G.G.Adj (φ u) (φ v)) (t : ℕ)
     (p : GAssign H t × (OutObs G H φ t → Bool)) (r : Fin t) (w : OutVert G H φ) :
-    extAssign G H φ hind t p (copyObs (fun _ => r) w.1) = p.2 (diagOutObs G H φ t (r, w)) := by
-  rw [extAssign_out G H φ hind t p _ w.2]
+    extAssign G H φ hind t p (copyObs (fun _ => r) w.val) = p.2 (diagOutObs G H φ t (r, w)) := by
+  rw [extAssign_out G H φ hind t p _ w.property]
   rfl
 
 theorem readDiag_extAssign_iff (G H : PairGraph) (φ : H.V → G.V) (hφ : Function.Injective φ)
@@ -719,7 +719,8 @@ theorem readDiag_extAssign_iff (G H : PairGraph) (φ : H.V → G.V) (hφ : Funct
     (p : GAssign H t × (OutObs G H φ t → Bool)) (v : Fin t → G.V → Bool) :
     readDiag (extAssign G H φ hind t p) = v ↔
       (readDiag p.1 = fun r u => v r (φ u)) ∧
-        ((fun q : Fin t × OutVert G H φ => p.2 (diagOutObs G H φ t q)) = fun q => v q.1 q.2.1) := by
+        ((fun q : Fin t × OutVert G H φ => p.2 (diagOutObs G H φ t q)) =
+            fun q => v q.1 q.2.val) := by
   constructor
   · intro h
     refine ⟨?_, ?_⟩
@@ -729,7 +730,7 @@ theorem readDiag_extAssign_iff (G H : PairGraph) (φ : H.V → G.V) (hφ : Funct
     · funext q
       obtain ⟨r, w⟩ := q
       rw [← extAssign_diag_out G H φ hind t p r w]
-      exact congrFun (congrFun h r) w.1
+      exact congrFun (congrFun h r) w.val
   · rintro ⟨h1, h2⟩
     funext r w
     by_cases hw : InRange G H φ w
@@ -765,7 +766,7 @@ theorem transport_diag (G H : PairGraph) (φ : H.V → G.V) (hφ : Function.Inje
           ΔH p.1 * unifLaw (OutObs G H φ t) p.2 else 0)
       = pushforward ΔH readDiag (fun r u => v r (φ u))
         * pushforward (unifLaw (OutObs G H φ t))
-            (fun ξ => fun q => ξ (diagOutObs G H φ t q)) (fun q => v q.1 q.2.1) := by
+            (fun ξ => fun q => ξ (diagOutObs G H φ t q)) (fun q => v q.1 q.2.val) := by
     rw [← pushforward_prod_apply]
     exact Finset.sum_congr rfl fun p _ =>
       if_congr (readDiag_extAssign_iff G H φ hφ hind t p v) rfl rfl
@@ -780,7 +781,7 @@ theorem transport_diag (G H : PairGraph) (φ : H.V → G.V) (hφ : Function.Inje
 /-- The action of a per-source permutation of copy indices, as an equivalence. -/
 def gPermEquiv {Γ : PairGraph} {t : ℕ} (π : Γ.Edge → Equiv.Perm (Fin t)) :
     GObs Γ t ≃ GObs Γ t :=
-  Equiv.sigmaCongrRight (fun _ => Equiv.piCongrRight (fun e => π e.1))
+  Equiv.sigmaCongrRight (fun _ => Equiv.piCongrRight (fun e => π e.val))
 
 theorem gPermEquiv_apply {Γ : PairGraph} {t : ℕ} (π : Γ.Edge → Equiv.Perm (Fin t))
     (o : GObs Γ t) : gPermEquiv π o = gPerm π o := rfl
@@ -908,29 +909,29 @@ def injPart (G H : PairGraph) (φ : H.V → G.V)
 
 /-- The outside part of a set of copied observations of `G`. -/
 def outPart (G H : PairGraph) (φ : H.V → G.V) (t : ℕ) (S : Finset (GObs G t)) :
-    Finset (OutObs G H φ t) := Finset.univ.filter (fun x => x.1 ∈ S)
+    Finset (OutObs G H φ t) := Finset.univ.filter (fun x => x.val ∈ S)
 
 /-- The outside vertices read by an injectable set of copied observations of `G`. -/
 def outVertPart (G H : PairGraph) (φ : H.V → G.V) (t : ℕ) (S : Finset (GObs G t))
     (ι : G.Edge → Fin t) : Finset (OutVert G H φ) :=
-  Finset.univ.filter (fun v => copyObs ι v.1 ∈ S)
+  Finset.univ.filter (fun v => copyObs ι v.val ∈ S)
 
 /-- The outcome pattern that the `H`-part inherits. -/
 def readInjPart (G H : PairGraph) (φ : H.V → G.V)
     (hind : ∀ u v : H.V, H.G.Adj u v ↔ G.G.Adj (φ u) (φ v)) (t : ℕ)
     (S : Finset (GObs G t)) (ι : G.Edge → Fin t) (ψ : S → Bool) :
     (injPart G H φ hind t S ι) → Bool :=
-  fun y => if h : copyObs ι (φ y.1.1) ∈ S then ψ ⟨copyObs ι (φ y.1.1), h⟩ else false
+  fun y => if h : copyObs ι (φ y.val.1) ∈ S then ψ ⟨copyObs ι (φ y.val.1), h⟩ else false
 
 /-- The outcome pattern that the outside part inherits. -/
 def readOutPart (G H : PairGraph) (φ : H.V → G.V) (t : ℕ) (S : Finset (GObs G t))
     (ψ : S → Bool) : (outPart G H φ t S) → Bool :=
-  fun x => if h : x.1.1 ∈ S then ψ ⟨x.1.1, h⟩ else false
+  fun x => if h : x.val.val ∈ S then ψ ⟨x.val.val, h⟩ else false
 
 /-- The outcome pattern that the outside vertices inherit. -/
 def readOutVertPart (G H : PairGraph) (φ : H.V → G.V) (t : ℕ) (S : Finset (GObs G t))
     (ι : G.Edge → Fin t) (ψ : S → Bool) : (outVertPart G H φ t S ι) → Bool :=
-  fun x => if h : copyObs ι x.1.1 ∈ S then ψ ⟨copyObs ι x.1.1, h⟩ else false
+  fun x => if h : copyObs ι x.val.val ∈ S then ψ ⟨copyObs ι x.val.val, h⟩ else false
 
 theorem readInjPart_apply (G H : PairGraph) (φ : H.V → G.V)
     (hind : ∀ u v : H.V, H.G.Adj u v ↔ G.G.Adj (φ u) (φ v)) (t : ℕ)
@@ -955,21 +956,21 @@ theorem card_outPart_eq (G H : PairGraph) (φ : H.V → G.V) (t : ℕ)
     (S : Finset (GObs G t)) (ι : G.Edge → Fin t) (hS : S ⊆ copySet ι) :
     (outPart G H φ t S).card = (outVertPart G H φ t S ι).card := by
   refine Finset.card_bij (fun (x : OutObs G H φ t) (_ : x ∈ outPart G H φ t S) =>
-    (⟨x.1.1, x.2⟩ : OutVert G H φ)) ?_ ?_ ?_
+    (⟨x.val.1, x.property⟩ : OutVert G H φ)) ?_ ?_ ?_
   · intro x hx
-    have hmem : x.1 ∈ S := (Finset.mem_filter.1 hx).2
+    have hmem : x.val ∈ S := (Finset.mem_filter.1 hx).2
     simp only [outVertPart, Finset.mem_filter, Finset.mem_univ, true_and]
-    rw [← mem_copySet_self ι x.1 (hS hmem)]
+    rw [← mem_copySet_self ι x.val (hS hmem)]
     exact hmem
   · intro x hx y hy hxy
-    have hmx : x.1 ∈ S := (Finset.mem_filter.1 hx).2
-    have hmy : y.1 ∈ S := (Finset.mem_filter.1 hy).2
-    have hv : x.1.1 = y.1.1 := congrArg Subtype.val hxy
+    have hmx : x.val ∈ S := (Finset.mem_filter.1 hx).2
+    have hmy : y.val ∈ S := (Finset.mem_filter.1 hy).2
+    have hv : x.val.1 = y.val.1 := congrArg Subtype.val hxy
     apply Subtype.ext
-    rw [mem_copySet_self ι x.1 (hS hmx), mem_copySet_self ι y.1 (hS hmy), hv]
+    rw [mem_copySet_self ι x.val (hS hmx), mem_copySet_self ι y.val (hS hmy), hv]
   · intro v hv
-    have hmem : copyObs ι v.1 ∈ S := (Finset.mem_filter.1 hv).2
-    refine ⟨⟨copyObs ι v.1, v.2⟩, ?_, rfl⟩
+    have hmem : copyObs ι v.val ∈ S := (Finset.mem_filter.1 hv).2
+    refine ⟨⟨copyObs ι v.val, v.property⟩, ?_, rfl⟩
     simp only [outPart, Finset.mem_filter, Finset.mem_univ, true_and]
     exact hmem
 
@@ -979,7 +980,7 @@ theorem gRestrict_extAssign_iff (G H : PairGraph) (φ : H.V → G.V) (hφ : Func
     (p : GAssign H t × (OutObs G H φ t → Bool)) :
     (gRestrict S (extAssign G H φ hind t p) = ψ) ↔
       (gRestrict (injPart G H φ hind t S ι) p.1 = readInjPart G H φ hind t S ι ψ
-        ∧ (fun x : (outPart G H φ t S) => p.2 x.1) = readOutPart G H φ t S ψ) := by
+        ∧ (fun x : (outPart G H φ t S) => p.2 x.val) = readOutPart G H φ t S ψ) := by
   constructor
   · intro h
     constructor
@@ -995,9 +996,9 @@ theorem gRestrict_extAssign_iff (G H : PairGraph) (φ : H.V → G.V) (hφ : Func
       exact hval
     · funext x
       obtain ⟨x, hx⟩ := x
-      have hmem : x.1 ∈ S := (Finset.mem_filter.1 hx).2
-      have hval : extAssign G H φ hind t p x.1 = ψ ⟨x.1, hmem⟩ := congrFun h ⟨x.1, hmem⟩
-      rw [extAssign_out G H φ hind t p x.1 x.2] at hval
+      have hmem : x.val ∈ S := (Finset.mem_filter.1 hx).2
+      have hval : extAssign G H φ hind t p x.val = ψ ⟨x.val, hmem⟩ := congrFun h ⟨x.val, hmem⟩
+      rw [extAssign_out G H φ hind t p x.val x.property] at hval
       change p.2 x = _
       simp only [readOutPart]
       rw [dite_eq_left hmem]
@@ -1040,7 +1041,7 @@ theorem gPartyRead_mergeVert_iff (G H : PairGraph) (φ : H.V → G.V) (hφ : Fun
     (q : (H.V → Bool) × (OutVert G H φ → Bool)) :
     (gPartyRead S (mergeVert G H φ q) = ψ) ↔
       (gPartyRead (injPart G H φ hind t S ι) q.1 = readInjPart G H φ hind t S ι ψ
-        ∧ (fun x : (outVertPart G H φ t S ι) => q.2 x.1)
+        ∧ (fun x : (outVertPart G H φ t S ι) => q.2 x.val)
             = readOutVertPart G H φ t S ι ψ) := by
   constructor
   · intro h
@@ -1057,10 +1058,10 @@ theorem gPartyRead_mergeVert_iff (G H : PairGraph) (φ : H.V → G.V) (hφ : Fun
       exact hval
     · funext x
       obtain ⟨x, hx⟩ := x
-      have hmem : copyObs ι x.1 ∈ S := (Finset.mem_filter.1 hx).2
-      have hval : mergeVert G H φ q x.1 = ψ ⟨copyObs ι x.1, hmem⟩ :=
-        congrFun h ⟨copyObs ι x.1, hmem⟩
-      rw [mergeVert_out G H φ q x.1 x.2] at hval
+      have hmem : copyObs ι x.val ∈ S := (Finset.mem_filter.1 hx).2
+      have hval : mergeVert G H φ q x.val = ψ ⟨copyObs ι x.val, hmem⟩ :=
+        congrFun h ⟨copyObs ι x.val, hmem⟩
+      rw [mergeVert_out G H φ q x.val x.property] at hval
       change q.2 x = _
       simp only [readOutVertPart]
       rw [dite_eq_left hmem]
@@ -1109,7 +1110,7 @@ theorem transportTarget_partyRead_split (G H : PairGraph) (φ : H.V → G.V)
       = pushforward P (gPartyRead (injPart G H φ hind t S ι))
           (readInjPart G H φ hind t S ι ψ)
         * unifLaw (outVertPart G H φ t S ι) (readOutVertPart G H φ t S ι ψ) := by
-    rw [← unifLaw_restrict (A := OutVert G H φ) (fun x : (outVertPart G H φ t S ι) => x.1)
+    rw [← unifLaw_restrict (A := OutVert G H φ) (fun x : (outVertPart G H φ t S ι) => x.val)
       Subtype.coe_injective, ← pushforward_prod_apply]
     simp only [pushforward]
     rw [← Equiv.sum_comp (vertEquiv G H φ hφ)
@@ -1139,7 +1140,7 @@ theorem gAncestors_copyObs_mem {Γ : PairGraph} {t : ℕ} (ι : Γ.Edge → Fin 
     (z : GLatent Γ t) (hz : z ∈ gAncestors (copyObs ι v)) : z.1 ∈ Γ.inc v ∧ z.2 = ι z.1 := by
   simp only [gAncestors, Finset.mem_image] at hz
   obtain ⟨e, -, rfl⟩ := hz
-  exact ⟨e.2, rfl⟩
+  exact ⟨e.property, rfl⟩
 
 /-- Ancestrally independent sets are disjoint: no copied observation is parentless. -/
 theorem ai_disjoint {Γ : PairGraph} {t : ℕ} (S T : Finset (GObs Γ t))
@@ -1213,7 +1214,7 @@ theorem transport_injectableMarginals (G H : PairGraph) (φ : H.V → G.V)
       = pushforward ΔH (gRestrict (injPart G H φ hind t S ι))
           (readInjPart G H φ hind t S ι ψ)
         * unifLaw (outPart G H φ t S) (readOutPart G H φ t S ψ) := by
-    rw [← unifLaw_restrict (A := OutObs G H φ t) (fun x : (outPart G H φ t S) => x.1)
+    rw [← unifLaw_restrict (A := OutObs G H φ t) (fun x : (outPart G H φ t S) => x.val)
       Subtype.coe_injective, ← pushforward_prod_apply]
     simp only [pushforward, Function.comp_apply, transportSource]
     exact Finset.sum_congr rfl fun p _ =>
@@ -1239,28 +1240,28 @@ theorem transport_ancestralProducts (G H : PairGraph) (φ : H.V → G.V)
       (injPart G H φ hind t (S m) (ι m)) (injPart G H φ hind t (S m') (ι m')) :=
     fun m m' hmm => injPart_ai G H φ hind t (S m) (S m') (ι m) (ι m') (hAIfam m m' hmm)
   have hρinj : Function.Injective
-      (fun x : (Σ m : Fin n, (outPart G H φ t (S m))) => x.2.1) := by
+      (fun x : (Σ m : Fin n, (outPart G H φ t (S m))) => x.2.val) := by
     rintro ⟨m, x, hx⟩ ⟨m', x', hx'⟩ hxx
     have hxx' : x = x' := hxx
     have hm : m = m' := by
       by_contra hne
-      have h1 : x.1 ∈ S m := (Finset.mem_filter.1 hx).2
-      have h2 : x.1 ∈ S m' := by rw [hxx']; exact (Finset.mem_filter.1 hx').2
+      have h1 : x.val ∈ S m := (Finset.mem_filter.1 hx).2
+      have h2 : x.val ∈ S m' := by rw [hxx']; exact (Finset.mem_filter.1 hx').2
       exact (Finset.disjoint_left.1 (ai_disjoint (S m) (S m') (hAIfam m m' hne)) h1) h2
     subst hm
     subst hxx'
     rfl
   have hunif : pushforward (unifLaw (OutObs G H φ t))
-      (fun ξ => fun (m : Fin n) (b : (outPart G H φ t (S m))) => ξ b.1)
+      (fun ξ => fun (m : Fin n) (b : (outPart G H φ t (S m))) => ξ b.val)
       (fun m => readOutPart G H φ t (S m) (ψ m))
       = (1 / 2 : ℝ) ^ (∑ m : Fin n, Fintype.card ((outPart G H φ t (S m)))) :=
-    unifLaw_restrictPi (fun x : (Σ m : Fin n, (outPart G H φ t (S m))) => x.2.1) hρinj _
+    unifLaw_restrictPi (fun x : (Σ m : Fin n, (outPart G H φ t (S m))) => x.2.val) hρinj _
   have hL : pushforward (transportSource G H φ t ΔH)
         ((fun ω m => gRestrict (S m) ω) ∘ extAssign G H φ hind t) ψ
       = pushforward ΔH (fun ω m => gRestrict (injPart G H φ hind t (S m) (ι m)) ω)
           (fun m => readInjPart G H φ hind t (S m) (ι m) (ψ m))
         * pushforward (unifLaw (OutObs G H φ t))
-            (fun ξ => fun (m : Fin n) (b : (outPart G H φ t (S m))) => ξ b.1)
+            (fun ξ => fun (m : Fin n) (b : (outPart G H φ t (S m))) => ξ b.val)
             (fun m => readOutPart G H φ t (S m) (ψ m)) := by
     rw [← pushforward_prod_apply]
     simp only [pushforward, Function.comp_apply, transportSource]
@@ -1366,14 +1367,14 @@ private theorem arc_isPath {V : Type} {G : SimpleGraph V} {a : V} {w : G.Walk a 
   have hp0 : ((w.drop n).take (k - n)).IsPath := by
     rw [← SimpleGraph.Walk.IsPath.getVert_injOn_iff]
     intro c hc d hd hcd
-    simp only [Set.mem_ofPred_eq, hlen] at hc hd
+    simp only [Set.mem_Iic, hlen] at hc hd
     rw [SimpleGraph.Walk.take_getVert, SimpleGraph.Walk.take_getVert,
       SimpleGraph.Walk.drop_getVert, SimpleGraph.Walk.drop_getVert] at hcd
     have e1 : (k - n) ⊓ c = c := by omega
     have e2 : (k - n) ⊓ d = d := by omega
     rw [e1, e2] at hcd
-    have := hw.getVert_injOn' (by simp only [Set.mem_ofPred_eq]; omega)
-      (by simp only [Set.mem_ofPred_eq]; omega) hcd
+    have := hw.getVert_injOn' (by simp only [Set.mem_Iio]; omega)
+      (by simp only [Set.mem_Iio]; omega) hcd
     omega
   refine ⟨((w.drop n).take (k - n)).copy rfl hend, ?_, ?_⟩
   · rwa [SimpleGraph.Walk.isPath_copy]
@@ -1419,8 +1420,8 @@ theorem induced_cycle_of_not_acyclic {V : Type} [Finite V]
     omega
   refine ⟨w.length, hm3, fun i => w.getVert i.val, ?_, ?_⟩
   · intro i j hij
-    have := hw.getVert_injOn' (by simp only [Set.mem_ofPred_eq]; omega)
-      (by simp only [Set.mem_ofPred_eq]; omega) hij
+    have := hw.getVert_injOn' (by simp only [Set.mem_Iio]; omega)
+      (by simp only [Set.mem_Iio]; omega) hij
     exact Fin.ext this
   · intro i j
     rw [cycleAdj_adj_iff]

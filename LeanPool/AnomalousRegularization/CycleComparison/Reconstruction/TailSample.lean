@@ -208,9 +208,9 @@ theorem sourceOp_lift_eq_label_of_contDiff (F : ChartedFamily ι h D P Ctx) (ν 
   refine (sample_sourceOp_label (liftEdges cℓ lam (F.fiber p c)) he hscale s hΓ hΦ y).trans ?_
   refine congrArg (e • ·) (Finset.sum_congr rfl fun k _ => ?_)
   have hfun : (fun (y' : Vec 2) (v : ι) => ∑ u : ι, ∑ d : Finset.Icc 2 D,
-        ((liftEdges cℓ lam (F.fiber p c) v u d).map fun γ => ∑ α : DerivativeWord2 (d.1 - 1),
+        ((liftEdges cℓ lam (F.fiber p c) v u d).map fun γ => ∑ α : DerivativeWord2 (d.val - 1),
           (γ.coeff α s (ρ⁻¹ • y') (e⁻¹ • y') k) •
-            γ.map (e ^ (d.1 - 1) • orderedDerivative α (twoScaleSample ρ e Φ) y' u)).sum) =
+            γ.map (e ^ (d.val - 1) • orderedDerivative α (twoScaleSample ρ e Φ) y' u)).sum) =
       fun (y' : Vec 2) (v : ι) =>
         (e / ν) • labelEdgeFlux F ν e E p c (cℓ * s) (twoScaleSample ρ e Φ) v y' k :=
     funext fun y' => funext fun v =>
@@ -416,7 +416,7 @@ theorem edgeFlux_quiet_overlap_of_contDiff (F : ChartedFamily ι h D P Ctx) (ν 
     (x : Vec 2) (hov : (t, ((F.piece q).material t).symm x) ∈ tr.overlap) (a₀ : Fin 2) :
     ∑ i' : ι, ∑ d : admissibleOrders K D i i',
         edgeCoefficient F ν e E actual K i i' d t x
-          (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+          (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
             orderedDerivative word (fun y => U y i') x) a₀ =
       ∑ j : Fin 2, chartInvJacobian ⇑((F.piece p).material t).symm x a₀ j •
         labelEdgeFlux F ν e E p (actual p) t (fun y => U ((F.piece p).material t y)) i
@@ -445,7 +445,7 @@ theorem edgeFlux_quiet_overlap_atlas_of_contDiff (F : ChartedFamily ι h D P Ctx
     (x : Vec 2) (a₀ : Fin 2) :
     ∑ i' : ι, ∑ d : admissibleOrders K D i i',
         edgeCoefficient F ν e E actual K i i' d t x
-          (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+          (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
             orderedDerivative word (fun y => U y i') x) a₀ =
       ∑ j : Fin 2, chartInvJacobian ⇑((F.piece p).material t).symm x a₀ j •
         labelEdgeFlux F ν e E p (actual p) t (fun y => U ((F.piece p).material t y)) i
@@ -498,7 +498,7 @@ def physEdgeFluxVec (F : ChartedFamily ι h D P Ctx) (ν e E : ℝ) (actual : �
     (K : ι → ℕ) (t : ℝ) (U : Vec 2 → ∀ i, h i) (v : ι) (x : Vec 2) :
     PiLp 2 (fun _ : Fin 2 => h v) :=
   ∑ i' : ι, ∑ d : admissibleOrders K D v i', edgeCoefficient F ν e E actual K v i' d t x
-    (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+    (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
       orderedDerivative word (fun y => U y i') x)
 
 /-- A component of the physical edge flux. -/
@@ -507,7 +507,7 @@ theorem physEdgeFluxVec_apply (F : ChartedFamily ι h D P Ctx) (ν e E : ℝ)
     (a : Fin 2) :
     physEdgeFluxVec F ν e E actual K t U v x a =
       ∑ i' : ι, ∑ d : admissibleOrders K D v i', edgeCoefficient F ν e E actual K v i' d t x
-        (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+        (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
           orderedDerivative word (fun y => U y i') x) a := by
   simp only [physEdgeFluxVec, WithLp.ofLp_sum, Finset.sum_apply]
 
@@ -519,26 +519,26 @@ theorem physEdgeFluxVec_weighted_sum (F : ChartedFamily ι h D P Ctx) (ν e E : 
     physEdgeFluxVec F ν e E actual K t (fun y => ∑ k ∈ S, w k • T k y) v x =
       ∑ k ∈ S, w k • physEdgeFluxVec F ν e E actual K t (T k) v x := by
   have hjet : ∀ i' (d : admissibleOrders K D v i'),
-      (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+      (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
         orderedDerivative word (fun y => (∑ k ∈ S, w k • T k y) i') x) =
-      ∑ k ∈ S, w k • (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+      ∑ k ∈ S, w k • (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
         orderedDerivative word (fun y => T k y i') x) := fun i' d => by
-    have hd : d.1 - 1 ≤ D := by
-      have h1 := (Finset.mem_filter.1 d.2).1
+    have hd : d.val - 1 ≤ D := by
+      have h1 := (Finset.mem_filter.1 d.property).1
       have h2 := Finset.mem_Icc.1 h1
       omega
     have hfun : (fun y => (∑ k ∈ S, w k • T k y) i') = fun y => ∑ k ∈ S, w k • T k y i' :=
       funext fun y => by simp only [Finset.sum_apply, Pi.smul_apply]
-    have hw : ∀ word : DerivativeWord2 (d.1 - 1),
+    have hw : ∀ word : DerivativeWord2 (d.val - 1),
         orderedDerivative word (fun y => (∑ k ∈ S, w k • T k y) i') x =
           ∑ k ∈ S, w k • orderedDerivative word (fun y => T k y i') x := fun word => by
       rw [hfun]
       refine orderedDerivative_weighted_sum S w word (fun k y => T k y i') (fun k hk hwk => ?_) x
       exact ((ContinuousLinearMap.proj (R := ℝ) (φ := h) i').contDiff.comp (hT k hk hwk)).of_le
         (by exact_mod_cast hd)
-    have hfun' : (fun word : DerivativeWord2 (d.1 - 1) =>
+    have hfun' : (fun word : DerivativeWord2 (d.val - 1) =>
         orderedDerivative word (fun y => (∑ k ∈ S, w k • T k y) i') x) =
-        ∑ k ∈ S, w k • (fun word : DerivativeWord2 (d.1 - 1) =>
+        ∑ k ∈ S, w k • (fun word : DerivativeWord2 (d.val - 1) =>
           orderedDerivative word (fun y => T k y i') x) := by
       funext word
       rw [hw word, Finset.sum_apply]

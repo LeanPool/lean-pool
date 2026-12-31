@@ -531,7 +531,7 @@ lemma exists_root {m : ℝ} (hm : 0 < m) {G : ℂ → ℂ} (hG : DifferentiableO
       (by rintro ⟨z, hz, h⟩; exact h0 z hz h)
   have hLe : ∀ z ∈ S m, exp (L z) = G z := fun z hz => hLe hz
   have hsq : ∀ z ∈ S m, exp (L z / 2) ^ 2 = G z := fun z hz => by
-    rw [← exp_nat_mul, ← hLe z hz]; congr 1; push_cast; ring
+    rw [← exp_natCast_mul, ← hLe z hz]; congr 1; push_cast; ring
   have hc : ∀ z ∈ S m, ∀ w ∈ S m, L (z + 1) - L z = L (w + 1) - L w := fun z hz w hw =>
     const_of_exp_eq_one (f := fun z => L (z + 1) - L z) (convex_S m).isPreconnected
       ((hL.comp (by fun_prop) fun z hz => add_one_mem hz).sub hL)
@@ -542,7 +542,7 @@ lemma exists_root {m : ℝ} (hm : 0 < m) {G : ℂ → ℂ} (hG : DifferentiableO
   have hz₀ : z₀ ∈ S m := mid_mem hm
   set k := L (z₀ + 1) - L z₀ with hk
   have hk1 : exp (k / 2) ^ 2 = 1 := by
-    rw [← exp_nat_mul,
+    rw [← exp_natCast_mul,
       show ((2 : ℕ) : ℂ) * (k / 2) = L (z₀ + 1) - L z₀ by rw [← hk]; push_cast; ring,
       exp_sub, hLe _ (add_one_mem hz₀), hLe _ hz₀, hp _ hz₀, div_self (h0 _ hz₀)]
   refine
@@ -2453,7 +2453,7 @@ lemma ex_lift {C : Set ℂ} (hC : Convex ℝ C) {g : ℂ → ℂ} (hg : Continuo
   obtain ⟨L, ⟨h1, h2⟩, -⟩ :=
     isCoveringMapOn_exp.existsUnique_continuousMap_lifts
       (⟨fun y : C => g y, continuousOn_iff_continuous_domRestrict.1 hg⟩ : C(C, ℂ)) (a₀ :=
-      ⟨y₀, hy⟩) (e₀ := -(2 * π * I) * a) ha (fun y => h0 y y.2)
+      ⟨y₀, hy⟩) (e₀ := -(2 * π * I) * a) ha (fun y => h0 y y.property)
   have h2 : ∀ y : C, exp (L y) = g y := fun y => congrFun h2 y
   have hn := neg_ne_zero.2 tpi
   refine ⟨fun y => if h : y ∈ C then L ⟨y, h⟩ / -(2 * π * I) else 0, ?_, fun y hy => ?_, ?_⟩

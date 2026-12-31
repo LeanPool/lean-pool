@@ -10,6 +10,7 @@ module
 
 public import LeanPool.OrdinaryChowla.Progressions.Fourier.RectangularGridCharacter
 public import Mathlib.Topology.Separation.CompletelyRegular
+import Mathlib.MeasureTheory.Group.Integral
 
 /-! # Circle Fejer Kernel -/
 
@@ -171,7 +172,7 @@ private lemma integral_character (h : ℤ) :
     simp
   · simp only [hh, ↓reduceIte]
     exact integral_eq_zero_of_add_right_eq_neg (μ := circleHaar)
-      (fourier_add_half_inv_index hh (by norm_num))
+      (AddCircle.fourier_add_half_inv_index hh (by norm_num))
 
 lemma integral_fejerPolynomial {N : ℕ} (hN : 0 < N) :
     ∫ x : Circle, fejerPolynomial N x ∂circleHaar = 1 := by
@@ -181,7 +182,7 @@ lemma integral_fejerPolynomial {N : ℕ} (hN : 0 < N) :
         (fejerCoefficient N h : ℂ) * character (h • x)) circleHaar := by
     intro h hh
     apply Integrable.const_mul
-    apply Integrable.of_bound (fourier h).continuous.aestronglyMeasurable 1
+    apply Integrable.of_bound (AddCircle.fourier h).continuous.aestronglyMeasurable 1
     exact ae_of_all _ fun x => (norm_character (h • x)).le
   have hint : Integrable (fun x : Circle =>
       ∑ h ∈ fejerFrequencies N,
@@ -282,7 +283,7 @@ lemma continuous_fejerPolynomial (N : ℕ) : Continuous (fejerPolynomial N) := b
   apply continuous_finsetSum
   intro n hn
   unfold character
-  exact continuous_subtype_val.comp
+  exact continuous_subtypeVal.comp
     (AddCircle.continuous_toCircle.comp (continuous_nsmul n))
 
 lemma norm_geometricCharacterSum_le_card (N : ℕ) (x : Circle) :

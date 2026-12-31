@@ -28,7 +28,7 @@ open Polynomial
 noncomputable def conjSigmaEquiv
     (F L : Type*) [Field F] [Field L] [Algebra F L] :
     (Σ c : ConjRootClass F L, c.carrier) ≃ L where
-  toFun z := z.2.1
+  toFun z := z.2.val
   invFun x := ⟨ConjRootClass.mk F x, ⟨x, rfl⟩⟩
   left_inv z := by
     rcases z with ⟨c, ⟨x, hx⟩⟩
@@ -44,12 +44,12 @@ theorem sum_eq_sum_conjRootClass
     [∀ c : ConjRootClass F L, Fintype c.carrier]
     [AddCommMonoid M] (f : L → M) :
     (∑ x : L, f x) =
-      ∑ c : ConjRootClass F L, ∑ x : c.carrier, f x.1 := by
+      ∑ c : ConjRootClass F L, ∑ x : c.carrier, f x.val := by
   classical
   symm
   rw [← Fintype.sum_sigma']
   exact Fintype.sum_equiv (conjSigmaEquiv F L)
-    (fun z => f z.2.1) f (fun _ => rfl)
+    (fun z => f z.2.val) f (fun _ => rfl)
 
 
 end KloostermanWeil.Carlitz

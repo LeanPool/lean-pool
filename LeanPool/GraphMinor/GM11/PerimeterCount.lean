@@ -169,8 +169,9 @@ theorem no_single_pass [T2Space S] (hS : IsClosedSurface S) {Γ : Drawing S}
   have hvsub : Iio δ' ⊆ v := by
     intro t ht
     refine hball ?_
-    have ht' : t.1 < min (δ / 2) 1 := ht
-    rw [Metric.mem_ball, Subtype.dist_eq, Icc.coe_zero, Real.dist_eq, sub_zero, abs_of_nonneg t.2.1]
+    have ht' : t.val < min (δ / 2) 1 := ht
+    rw [Metric.mem_ball, Subtype.dist_eq, Icc.coe_zero, Real.dist_eq, sub_zero,
+        abs_of_nonneg t.property.1]
     linarith [min_le_left (δ / 2) (1 : ℝ)]
   let B : Set (Circle × I) := J ×ˢ Iio δ'
   have hBo : IsOpen B := hJo.prod isOpen_Iio
@@ -245,7 +246,7 @@ theorem exists_collar_time (z : Circle) : ∃ t : ℝ, t ∈ Ico (0 : ℝ) 1 ∧
   (2 * Real.pi * t) := by
   obtain ⟨i, hi, u, hu, hz⟩ := exists_circle_param one_pos z
   obtain rfl : i = 0 := by omega
-  refine ⟨u.1, ⟨u.2.1, hu⟩, ?_⟩
+  refine ⟨u.val, ⟨u.property.1, hu⟩, ?_⟩
   simpa using hz
 
 variable [T2Space S] [ConnectedSpace S]

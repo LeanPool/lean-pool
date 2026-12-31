@@ -46,9 +46,9 @@ lemma measurable_limUnder {ι X E : Type*} [MeasurableSpace X] [TopologicalSpace
     · rw [Function.extend_val_apply hx]
     · rw [Function.extend_val_apply' hx, limUnder_of_not_tendsto hx]
   rw [this]
-  refine (MeasurableEmbedding.subtype_coe mconv).measurable_extend ?_ measurable_const
-  exact measurable_limUnder_of_exists_tendsto (fun x ↦ x.2)
-    (fun i ↦ (hf i).comp measurable_subtype_coe)
+  refine (MeasurableEmbedding.subtypeVal mconv).measurable_extend ?_ measurable_const
+  exact measurable_limUnder_of_exists_tendsto (fun x ↦ x.property)
+    (fun i ↦ (hf i).comp measurable_subtypeVal)
 
 lemma limUnder_prod {α β X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     [Nonempty X] [Nonempty Y] [T2Space X] [T2Space Y] {f : Filter α} {f' : Filter β}

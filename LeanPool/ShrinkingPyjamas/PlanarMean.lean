@@ -428,8 +428,8 @@ noncomputable def uRep {δ : ℝ} (hδ0 : 0 < δ) (hδ : δ ≤ 1 / 48) (L : ℕ
     TrigRep (fun z : ℂ ↦ uSmooth δ L (ψ * z).re) where
   idx := ↥(Finset.Icc (-(L : ℤ)) (L : ℤ))
   fintypeIdx := inferInstance
-  a k := uCoeff δ L k.1
-  ω k := (k.1 : ℂ) * ψ
+  a k := uCoeff δ L k.val
+  ω k := (k.val : ℂ) * ψ
   eval_eq z := by
     rw [uSmooth_eq_exp_sum hδ0 hδ L (ψ * z).re]
     symm
@@ -437,7 +437,7 @@ noncomputable def uRep {δ : ℝ} (hδ0 : 0 < δ) (hδ : δ ≤ 1 / 48) (L : ℕ
       (fun k : ℤ ↦ (uCoeff δ L k : ℂ) *
         Complex.exp (((2 * Real.pi * (k : ℝ) * (ψ * z).re : ℝ) : ℂ) * Complex.I))]
     refine Finset.sum_congr rfl (fun k _ ↦ ?_)
-    have hre : (((k.1 : ℂ) * ψ) * z).re = (k.1 : ℝ) * (ψ * z).re := by
+    have hre : (((k.val : ℂ) * ψ) * z).re = (k.val : ℝ) * (ψ * z).re := by
       rw [mul_assoc, Complex.mul_re, Complex.intCast_re, Complex.intCast_im, zero_mul, sub_zero]
     rw [hre]
     congr 2
@@ -449,8 +449,8 @@ noncomputable def oneSubURep {δ : ℝ} (hδ0 : 0 < δ) (hδ : δ ≤ 1 / 48) (L
     TrigRep (fun z : ℂ ↦ 1 - uSmooth δ L (ψ * z).re) where
   idx := ↥(Finset.Icc (-(L : ℤ)) (L : ℤ))
   fintypeIdx := inferInstance
-  a k := uTildeCoeff δ L k.1
-  ω k := (k.1 : ℂ) * ψ
+  a k := uTildeCoeff δ L k.val
+  ω k := (k.val : ℂ) * ψ
   eval_eq z := by
     rw [one_sub_uSmooth_eq_exp_sum hδ0 hδ L (ψ * z).re]
     symm
@@ -458,7 +458,7 @@ noncomputable def oneSubURep {δ : ℝ} (hδ0 : 0 < δ) (hδ : δ ≤ 1 / 48) (L
       (fun k : ℤ ↦ (uTildeCoeff δ L k : ℂ) *
         Complex.exp (((2 * Real.pi * (k : ℝ) * (ψ * z).re : ℝ) : ℂ) * Complex.I))]
     refine Finset.sum_congr rfl (fun k _ ↦ ?_)
-    have hre : (((k.1 : ℂ) * ψ) * z).re = (k.1 : ℝ) * (ψ * z).re := by
+    have hre : (((k.val : ℂ) * ψ) * z).re = (k.val : ℝ) * (ψ * z).re := by
       rw [mul_assoc, Complex.mul_re, Complex.intCast_re, Complex.intCast_im, zero_mul, sub_zero]
     rw [hre]
     congr 2

@@ -73,25 +73,25 @@ theorem corTube_exists_types {F : Measure ℝ≥0} [IsProbabilityMeasure F]
     {P : Measure (Config 1)} [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     {k : ℤ} (hk : |k| ≤ 1) (z : {z : Vertex 1 // z ≠ 0}) {m K : ℕ}
     (hm : 0 < m) (b r M ε : ℝ)
-    (hb : b ≤ M * corRadius k z.1)
+    (hb : b ≤ M * corRadius k z.val)
     (hmε : ((K : ℝ) + 2) / m ≤ ε)
     (hmRate : (12 * ((K : ℝ) + 1) + (M + K + 2)) / Real.sqrt m ≤ ε)
     (hRay : ∀ᶠ n : ℕ in atTop,
-      ENNReal.ofReal (Real.exp (-((n : ℝ) * corRadius k z.1) * (r + ε))) ≤
-        P (corTubeShortEvent (n • z.1) (K * (n * corRadius k z.1)) ((n : ℝ) * b))) :
+      ENNReal.ofReal (Real.exp (-((n : ℝ) * corRadius k z.val) * (r + ε))) ≤
+        P (corTubeShortEvent (n • z.val) (K * (n * corRadius k z.val)) ((n : ℝ) * b))) :
     ∃ (d : ℕ) (_ : d ≤ 5) (u : Fin d → Vertex 1) (w t ρ : Fin d → ℝ),
       (∀ i, u i ∈ corBox k 0 m) ∧ (∀ i, 0 ≤ w i) ∧ (∀ i, 0 ≤ t i) ∧
       (∀ i, 0 ≤ ρ i ∧ ENNReal.ofReal (Real.exp (-(ρ i))) =
         P (corTubeSegment k m 0 (u i) (t i))) ∧
       (∑ i, w i) ≤ ((K : ℝ) + 1) / m ∧
-      (∑ i, w i • point (u i)) = (corRadius k z.1 : ℝ)⁻¹ • point z.1 ∧
-      (∑ i, w i * t i) ≤ b / corRadius k z.1 + ε ∧
+      (∑ i, w i • point (u i)) = (corRadius k z.val : ℝ)⁻¹ • point z.val ∧
+      (∑ i, w i * t i) ≤ b / corRadius k z.val + ε ∧
       (∑ i, w i * ρ i) ≤ r + 2 * ε := by
   classical
-  have hradN := corRadius_pos k z.2
-  have hrad : 0 < (corRadius k z.1 : ℝ) := by exact_mod_cast hradN
+  have hradN := corRadius_pos k z.property
+  have hrad : 0 < (corRadius k z.val : ℝ) := by exact_mod_cast hradN
   obtain ⟨n, hn, hprob⟩ := ((eventually_ge_atTop m).and hRay).exists
-  let N₀ := n * corRadius k z.1
+  let N₀ := n * corRadius k z.val
   let N : ℝ := N₀
   let L := K * N₀
   let Q := L / m + 1
@@ -102,7 +102,7 @@ theorem corTube_exists_types {F : Measure ℝ≥0} [IsProbabilityMeasure F]
     dsimp only [N]
     exact_mod_cast h
   have hN : 0 < N := (by exact_mod_cast hm : 0 < (m : ℝ)).trans_le hN_m
-  have hN_def : N = (n : ℝ) * corRadius k z.1 := by simp [N, N₀]
+  have hN_def : N = (n : ℝ) * corRadius k z.val := by simp [N, N₀]
   have hQ : (Q : ℝ) ≤ ((K : ℝ) + 1) * N / m := by
     have hdiv : ((L / m : ℕ) : ℝ) * m ≤ (K : ℝ) * N := by
       simpa only [Nat.cast_mul, L, N] using
@@ -114,9 +114,9 @@ theorem corTube_exists_types {F : Measure ℝ≥0} [IsProbabilityMeasure F]
   have hp : 0 < p := ENNReal.ofReal_pos.mpr (Real.exp_pos _)
   rw [← hN_def] at hprob
   have hb₀ : 0 ≤ (n : ℝ) * b := by
-    have hnon : (corTubeShortEvent (n • z.1) L ((n : ℝ) * b)).Nonempty := by
+    have hnon : (corTubeShortEvent (n • z.val) L ((n : ℝ) * b)).Nonempty := by
       by_contra! h
-      rw [show K * (n * corRadius k z.1) = L from rfl, h, measure_empty] at hprob
+      rw [show K * (n * corRadius k z.val) = L from rfl, h, measure_empty] at hprob
       exact hp.not_ge hprob
     obtain ⟨ω, γ, _, _, hcost⟩ := hnon
     exact (NNReal.coe_nonneg _).trans hcost
@@ -138,7 +138,7 @@ theorem corTube_exists_types {F : Measure ℝ≥0} [IsProbabilityMeasure F]
     rw [mul_left_comm, ← hN_def] at hnb
     linarith only [hT', hQ1, hQ', hnb, show (M + K + 2) * N = M * N + (K + 2) * N by ring]
   obtain ⟨q, U, t, hqQ, hu, ht, hprod⟩ := corTube_exists_record hP hk hm (Q := Q)
-    (L := L) (T := T) le_rfl (n • z.1) ((n : ℝ) * b) hT hp hprob
+    (L := L) (T := T) le_rfl (n • z.val) ((n : ℝ) * b) hT hp hprob
   let S (i : Fin q) := P (corTubeSegment k m 0 (U i).val (t i))
   have hSi (i : Fin q) : 0 < S i := by
     by_contra! hi
@@ -167,7 +167,7 @@ theorem corTube_exists_types {F : Measure ℝ≥0} [IsProbabilityMeasure F]
   have hq : 0 < q := by
     by_contra! h
     obtain rfl : q = 0 := by omega
-    exact corRate_nsmul_ne_zero z.2 hn' (by simpa using hu.symm)
+    exact corRate_nsmul_ne_zero z.property hn' (by simpa using hu.symm)
   obtain ⟨d, hd, j, w, hw, hwm, hwp, hwt, hwr⟩ :=
     corTube_compress_segments hq (fun i => (U i).val) (fun i => (t i : ℝ)) R hN
   refine ⟨d, hd, fun i => (U (j i)).val, w, fun i => t (j i), fun i => R (j i),

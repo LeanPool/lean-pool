@@ -136,11 +136,11 @@ theorem correspondenceOperator_endpoint_absolutelyContinuous_OU {Ω : Type*}
     (hind : iIndepFun (fun i ω t => B i t ω) P) (α : ℝ≥0)
     (z : Configuration n) (hz : CollisionFree z) (T : ℝ≥0) (hT : 0 < T) :
     P.map (fun ω => ginibreCanonicalJointHorizonPath α T
-      (⟨z, hz⟩, ginibreBrownianFullContinuousNoise n B α ω) ⟨T, ⟨T.property, le_rfl⟩⟩) ≪
+      (⟨z, hz⟩, ginibreBrownianFullContinuousNoise n B α ω) ⟨T, ⟨T.val_nonneg, le_rfl⟩⟩) ≪
       P.map (fun ω => ginibreHamiltonianOUReferenceHorizon n α z B T ω
-        ⟨T, ⟨T.property, le_rfl⟩⟩) := by
+        ⟨T, ⟨T.val_nonneg, le_rfl⟩⟩) := by
   let e : C(Icc (0 : ℝ) (T : ℝ), Configuration n) → Configuration n :=
-    fun x => x ⟨T, ⟨T.property, le_rfl⟩⟩
+    fun x => x ⟨T, ⟨T.val_nonneg, le_rfl⟩⟩
   have he : Measurable e := (continuous_eval_const _).measurable
   have hX : Measurable (fun ω => ginibreCanonicalJointHorizonPath α T
       (⟨z, hz⟩, ginibreBrownianFullContinuousNoise n B α ω)) :=

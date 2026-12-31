@@ -37,7 +37,7 @@ def SeededNonsplitTraceCoverEquation (k : (ZMod p)ˣ)
     (s : ↑(quadraticNormFiber p k)) (d e : ℕ)
     (w : quadraticNormOneTorus p) (u : (ZMod p)ˣ) : Prop :=
   Algebra.trace (ZMod p) (quadraticFiniteField p)
-      ((s.1 : quadraticFiniteField p) *
+      ((s.val : quadraticFiniteField p) *
         (((w ^ d : quadraticNormOneTorus p) : (quadraticFiniteField p)ˣ) :
           quadraticFiniteField p)) =
     splitTorusTrace (u ^ e)
@@ -49,12 +49,12 @@ theorem algebraMap_seededQuadraticTrace_eq_weightedSplitTorusTrace
     (d : ℕ) (w : quadraticNormOneTorus p) :
     algebraMap (ZMod p) (quadraticFiniteField p)
         (Algebra.trace (ZMod p) (quadraticFiniteField p)
-          ((s.1 : quadraticFiniteField p) *
+          ((s.val : quadraticFiniteField p) *
             (((w ^ d : quadraticNormOneTorus p) : (quadraticFiniteField p)ˣ) :
               quadraticFiniteField p))) =
       weightedSplitTorusTrace
-        (s.1 : quadraticFiniteField p)
-        ((s.1 : quadraticFiniteField p) ^ p)
+        (s.val : quadraticFiniteField p)
+        ((s.val : quadraticFiniteField p) ^ p)
         ((w : (quadraticFiniteField p)ˣ) ^ d) := by
   have hwcoe :
       ((((w ^ d : quadraticNormOneTorus p) : (quadraticFiniteField p)ˣ) :
@@ -74,8 +74,8 @@ theorem seededNonsplitTraceCoverEquation_iff_weightedSplitTraceCover
     (d e : ℕ) (w : quadraticNormOneTorus p) (u : (ZMod p)ˣ) :
     SeededNonsplitTraceCoverEquation p k s d e w u ↔
       SplitTraceCurveEquation
-        (s.1 : quadraticFiniteField p)
-        ((s.1 : quadraticFiniteField p) ^ p) e d
+        (s.val : quadraticFiniteField p)
+        ((s.val : quadraticFiniteField p) ^ p) e d
         (seededBaseUnitInQuadraticField p u)
         (w : (quadraticFiniteField p)ˣ) := by
   unfold SeededNonsplitTraceCoverEquation SplitTraceCurveEquation
@@ -93,7 +93,7 @@ theorem seededNonsplitTraceCoverEquation_iff_weightedSplitTraceCover
 /-- The product of the scalar-extended weights is exactly the prescribed seed norm. -/
 theorem seededNonsplitWeights_mul
     (k : (ZMod p)ˣ) (s : ↑(quadraticNormFiber p k)) :
-    (s.1 : quadraticFiniteField p) * (s.1 : quadraticFiniteField p) ^ p =
+    (s.val : quadraticFiniteField p) * (s.val : quadraticFiniteField p) ^ p =
       algebraMap (ZMod p) (quadraticFiniteField p) (k : ZMod p) := by
   rw [quadraticNormFiber_frobenius_eq_norm_mul_inv p k s]
   field_simp
@@ -102,10 +102,10 @@ theorem seededNonsplitWeights_mul
 the weighted split-cover irreducibility theorem. -/
 theorem seededNonsplitWeights_nondegenerate
     (k : (ZMod p)ˣ) (hk : k ≠ 1) (s : ↑(quadraticNormFiber p k)) :
-    (s.1 : quadraticFiniteField p) ≠ 0 ∧
-      (s.1 : quadraticFiniteField p) ^ p ≠ 0 ∧
-      (s.1 : quadraticFiniteField p) * (s.1 : quadraticFiniteField p) ^ p ≠ 1 := by
-  refine ⟨Units.ne_zero s.1, pow_ne_zero p (Units.ne_zero s.1), ?_⟩
+    (s.val : quadraticFiniteField p) ≠ 0 ∧
+      (s.val : quadraticFiniteField p) ^ p ≠ 0 ∧
+      (s.val : quadraticFiniteField p) * (s.val : quadraticFiniteField p) ^ p ≠ 1 := by
+  refine ⟨Units.ne_zero s.val, pow_ne_zero p (Units.ne_zero s.val), ?_⟩
   rw [seededNonsplitWeights_mul p k s]
   intro hmap
   apply hk
@@ -149,9 +149,9 @@ whose product is the embedded invariant `kappa(t)`, and this product is not one.
 theorem existingConicSeed_nonsplitWeights_nondegenerate
     (hpTwo : p ≠ 2) (t : ZMod p) (ht : t ^ 2 ≠ 4) (ht0 : t ≠ 0)
     (s : ↑(quadraticConicNormFiber p t ht ht0)) :
-    (s.1 : quadraticFiniteField p) ≠ 0 ∧
-      (s.1 : quadraticFiniteField p) ^ p ≠ 0 ∧
-      (s.1 : quadraticFiniteField p) * (s.1 : quadraticFiniteField p) ^ p ≠ 1 := by
+    (s.val : quadraticFiniteField p) ≠ 0 ∧
+      (s.val : quadraticFiniteField p) ^ p ≠ 0 ∧
+      (s.val : quadraticFiniteField p) * (s.val : quadraticFiniteField p) ^ p ≠ 1 := by
   exact seededNonsplitWeights_nondegenerate p
     (quadraticFiberProductUnit p t ht ht0)
     (quadraticFiberProductUnit_ne_one p hpTwo t ht ht0) s
@@ -169,12 +169,12 @@ theorem existingConicSeed_weightedCover_absolutelyIrreducible
       (MvPolynomial.map
         (algebraMap (quadraticFiniteField p) (AlgebraicClosure (quadraticFiniteField p)))
         (splitTraceCoverPolynomial
-          (s.1 : quadraticFiniteField p)
-          ((s.1 : quadraticFiniteField p) ^ p) e d)) := by
+          (s.val : quadraticFiniteField p)
+          ((s.val : quadraticFiniteField p) ^ p) e d)) := by
   obtain ⟨halpha, hbeta, hproduct⟩ :=
     existingConicSeed_nonsplitWeights_nondegenerate p hpTwo t ht ht0 s
   exact splitTraceCoverPolynomial_absolutelyIrreducible_of_positiveExponents
-    (s.1 : quadraticFiniteField p) ((s.1 : quadraticFiniteField p) ^ p)
+    (s.val : quadraticFiniteField p) ((s.val : quadraticFiniteField p) ^ p)
     halpha hbeta hproduct d e hd he hdChar
 
 /-- The endgame equation specialized to the seed type already constructed by the conic
@@ -192,8 +192,8 @@ theorem existingConicSeedNonsplitTraceCoverEquation_iff_weightedSplitTraceCover
     (d e : ℕ) (w : quadraticNormOneTorus p) (u : (ZMod p)ˣ) :
     ExistingConicSeedNonsplitTraceCoverEquation p t ht ht0 s d e w u ↔
       SplitTraceCurveEquation
-        (s.1 : quadraticFiniteField p)
-        ((s.1 : quadraticFiniteField p) ^ p) e d
+        (s.val : quadraticFiniteField p)
+        ((s.val : quadraticFiniteField p) ^ p) e d
         (seededBaseUnitInQuadraticField p u)
         (w : (quadraticFiniteField p)ˣ) := by
   exact seededNonsplitTraceCoverEquation_iff_weightedSplitTraceCover p

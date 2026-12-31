@@ -155,7 +155,7 @@ theorem certIsoL_of_relabel {x y : Fin n → ℕ} (g : strGroup hC) (hg : ∀ j,
   refine ⟨h, h', ?_⟩
   have e : tupleD (N - n) k l' h' = φ g ∘ tupleD (N - n) k l h := by
     funext i
-    exact Fin.ext (hl' i i.2)
+    exact Fin.ext (hl' i i.isLt)
   rw [e]
   exact certIso_of_relabel φ g hg _
 
@@ -279,7 +279,7 @@ theorem c3c_tupD_lt {vl : List ℕ} {k m : ℕ} (hvl : vl.length = m) (hlt : ∀
     (T : Coherent.Tup k m) : ∀ i < k, (tupD vl (Coherent.digits T)).getD i 0 < N - n := by
   intro i hi
   rw [getD_tupD_digits T hi]
-  have : (T ⟨i, hi⟩ : ℕ) < vl.length := by rw [hvl]; exact (T ⟨i, hi⟩).2
+  have : (T ⟨i, hi⟩ : ℕ) < vl.length := by rw [hvl]; exact (T ⟨i, hi⟩).isLt
   rw [List.getD_eq_getElem _ _ this]
   exact hlt _ (List.getElem_mem _)
 

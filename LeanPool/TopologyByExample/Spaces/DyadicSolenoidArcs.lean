@@ -127,7 +127,7 @@ theorem proper_subcontinuum_is_arc {K : Set Space} (hK : IsCompact K)
   let q : K → Circle := fun x ↦ x.val.val n / (-a)
   have hq : Continuous q :=
     ((projection (X := fun _ ↦ Circle) (fun _ ↦ square) n).continuous.comp
-      continuous_subtype_val).div_const (-a)
+      continuous_subtypeVal).div_const (-a)
   have hqne (x : K) : q x ≠ -1 := by
     intro he
     have hx : x.val.val n = a := by
@@ -139,7 +139,7 @@ theorem proper_subcontinuum_is_arc {K : Set Space} (hK : IsCompact K)
   · rw [continuous_iff_continuousAt]
     intro x
     exact ((Complex.continuousAt_arg (mem_slitPlane_of_ne_neg_one (hqne x))).comp
-      continuous_subtype_val.continuousAt).comp hq.continuousAt
+      continuous_subtypeVal.continuousAt).comp hq.continuousAt
   · intro x y he
     apply Subtype.ext
     apply hinj x.property y.property

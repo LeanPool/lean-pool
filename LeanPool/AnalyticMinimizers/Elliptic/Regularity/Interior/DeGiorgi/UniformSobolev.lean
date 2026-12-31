@@ -94,10 +94,12 @@ private theorem exists_uniform_eLpNorm_le_gradient_on_subdomains_of_isOpen
   intro V hV hVΩ u
   obtain ⟨hmem, hs⟩ := hSob (ZeroTrace.zeroExtendH10ToSuperset hV hΩ hVΩ u)
   refine ⟨?_, ?_⟩
-  · change eLpNorm (wkpCoordinateCLM (baseIndex n 1) (u : H¹(V)))
+  · have hqpos : 0 < q := lt_of_lt_of_le (by norm_num) hq2
+    rw [memLp_iff_eLpNorm_of_pos hqpos]
+    change eLpNorm (wkpCoordinateCLM (baseIndex n 1) (u : H¹(V)))
       q (domainMeasure n V) < ∞
     rw [← eLpNorm_zeroExtend_coordinate hV hΩ hVΩ]
-    exact hmem
+    exact (memLp_iff_eLpNorm_of_pos hqpos).1 hmem
   change eLpNorm (wkpCoordinateCLM (baseIndex n 1)
     (ZeroTrace.zeroExtendH10ToSuperset hV hΩ hVΩ u : H¹(Ω))) q
       (domainMeasure n Ω) ≤ ENNReal.ofReal

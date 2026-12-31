@@ -387,7 +387,7 @@ theorem coe_space_mem_domD12 (h : Space μ) :
   refine mem_domD12_of_tendsto μ (F := fun n ↦ (ofDual μ (L n) : Lp ℝ 2 μ))
     (fun n ↦ (hmem n).1) ?_ ?_
   · have : Tendsto (fun n ↦ ((x n : Space μ) : Lp ℝ 2 μ)) atTop (𝓝 (h : Lp ℝ 2 μ)) :=
-      (continuous_subtype_val.tendsto h).comp hlim
+      (continuous_subtypeVal.tendsto h).comp hlim
     refine this.congr fun n ↦ ?_
     rw [← hL n]
   · simp_rw [(hmem _).2]

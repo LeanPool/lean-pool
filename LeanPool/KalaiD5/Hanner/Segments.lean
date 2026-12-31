@@ -156,7 +156,7 @@ theorem CentralAt.hannerIn_of_ncard_extremePoints_eq {A : Set E} (hA : PolytopeS
     · change ((e.symm (e ⟨x, hx⟩) : S) : E) = x
       rw [Equiv.symm_apply_apply]
     rintro ⟨i, rfl⟩
-    exact (e.symm i).2
+    exact (e.symm i).property
   have hspan : Submodule.span ℝ A = Submodule.span ℝ (Set.range b) := by
     refine le_antisymm ?_ (Submodule.span_mono ?_)
     · refine Submodule.span_le.2 ?_

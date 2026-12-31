@@ -38,14 +38,15 @@ private theorem annular_dist_le {E : Type*} [PseudoMetricSpace E] {z x y : E} {r
 private noncomputable def freeArcCost (X : Setting.{u} 1) (ω : X.Ω)
     (γ : RectifiableCurve (Pt 1)) (t : ℝ) : ℝ :=
   let v := projIcc (0 : ℝ) 1 zero_le_one t
-  ((γ.subcurve 0 v le_rfl v.2.1 v.2.2).cost fun x => ENNReal.ofReal (X.ρ ω x)).toReal
+  ((γ.subcurve 0 v le_rfl v.property.1 v.property.2).cost fun x => ENNReal.ofReal (X.ρ ω x)).toReal
 
 private theorem freeArcCost_of_mem (X : Setting.{u} 1) (ω : X.Ω) (γ : RectifiableCurve (Pt 1))
     {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
     freeArcCost X ω γ t =
       ((γ.subcurve 0 t le_rfl ht.1 ht.2).cost fun x => ENNReal.ofReal (X.ρ ω x)).toReal := by
   let cost (v : Icc (0 : ℝ) 1) :=
-    ((γ.subcurve 0 v le_rfl v.2.1 v.2.2).cost fun x => ENNReal.ofReal (X.ρ ω x)).toReal
+    ((γ.subcurve 0 v le_rfl v.property.1 v.property.2).cost fun x =>
+      ENNReal.ofReal (X.ρ ω x)).toReal
   change cost (projIcc 0 1 zero_le_one t) = cost ⟨t, ht⟩
   rw [projIcc_of_mem zero_le_one ht]
 

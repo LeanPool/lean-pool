@@ -371,6 +371,68 @@ private theorem ha13At390 :
       dsimp [pd]
       ext <;> simp
 
+private theorem semi_proper_of_rotated_successor :
+    ∀ (Q : FordFareyParameter),
+      ∀ (hgtq : ¬Q.q₁ > Q.q₂),
+        let pd : Int := Q.p₂ - Q.p₁
+        let qd : Nat := Q.q₂ - Q.q₁
+        0 < Q.q₁ →
+          ∀ (hqdpos : 0 < qd),
+            ∀ (hd1 : Q.p₁ * (Q.q₂ : Int) - (Q.q₁ : Int) * Q.p₂ = 1),
+              ∀ (hd2 : pd * (Q.q₂ : Int) - (qd : Int) * Q.p₂ = -1),
+                ∀ (hred : Nat.Coprime Q.q₂ Q.p₂.natAbs),
+                  ∀ (hq2gt : 1 < Q.q₂),
+                    let R : FordFareyParameter :=
+                      { p := Q.p₂, q := Q.q₂, q_pos := Q.q₂_pos, reduced := hred,
+                        p₁ := Q.p₁, q₁ := Q.q₁, p₂ := pd, q₂ := qd,
+                        sum_p := by dsimp [pd]; ring, sum_q := by dsimp [qd]; omega,
+                        det₁ := hd1, det₂ := hd2, q₁_lt := by omega, q₂_pos := hqdpos,
+                        unit_case := by intro hu; omega }
+                    let rotatedTuple : Fin 4 → CircleCoordinates :=
+                      ![FordRecursiveQuadruple R 0, FordRecursiveQuadruple R 2,
+                        FordRecursiveQuadruple R 3, FordRecursiveQuadruple R 1]
+                    let updatedTuple : Fin 4 → CircleCoordinates :=
+                      ![((2 : ℤ) * (rotatedTuple 0).1 + 2 * (rotatedTuple 2).1 +
+                          2 * (rotatedTuple 3).1 - (rotatedTuple 1).1,
+                        (2 : GaussianInt) * (rotatedTuple 0).2 + 2 * (rotatedTuple 2).2 +
+                          2 * (rotatedTuple 3).2 - (rotatedTuple 1).2),
+                        rotatedTuple 0, rotatedTuple 2, rotatedTuple 3]
+                    let onceRotated : Fin 4 → CircleCoordinates :=
+                      ![updatedTuple 0, updatedTuple 2, updatedTuple 3, updatedTuple 1]
+                    SemiProperQuadruple
+                        ![onceRotated 0, onceRotated 2, onceRotated 3, onceRotated 1] →
+                      SemiProperQuadruple (FordRecursiveQuadruple Q) := by
+  classical
+  intro Q hgtq pd qd q1pos' hqdpos hd1 hd2 hred hq2gt R rotatedTuple updatedTuple onceRotated hfinal
+  dsimp only [onceRotated, updatedTuple] at hfinal
+  have rcond : R.q₁ ≠ 0 := by simp [R, q1pos'.ne']
+  have rentry : FordRecursiveQuadruple R 1 =
+      FordCircleCoordinate Q.p₁ Q.q₁ := by
+    simp [FordRecursiveQuadruple, R, q1pos'.ne']
+  convert hfinal using 1;
+    simp only [FordRecursiveQuadruple, FordCircleCoordinate, Q.sum_q, Nat.cast_mul,
+        Nat.cast_add, Int.reduceNeg, Q.sum_p, rcond, ↓reduceIte, Fin.isValue, Matrix.cons_val_zero,
+        Matrix.cons_val,
+        Matrix.cons_val_one, Matrix.vecCons_inj, Prod.mk.injEq, and_true, R]
+  simp only [Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val,
+      Matrix.cons_val_one, Int.reduceNeg, rotatedTuple]
+  repeat' first | constructor | (ext <;> simp only [Fin.isValue, Int.reduceNeg, Zsqrtd.im_sub,
+      Zsqrtd.im_add, Zsqrtd.im_mul, Zsqrtd.re_ofNat, Nat.cast_ofNat, Zsqrtd.im_ofNat,
+      zero_mul, add_zero, Zsqrtd.re_sub, Zsqrtd.re_add, Zsqrtd.re_mul, mul_zero] <;> ring_nf)
+  all_goals try ring_nf
+  all_goals rw [rentry]
+  all_goals simp only [Fin.isValue, FordCircleCoordinate, Nat.cast_mul, Int.reduceNeg,
+      one_mul]
+  all_goals try simp only [FordRecursiveQuadruple, q1pos'.ne', ↓reduceIte, Fin.isValue,
+      Matrix.cons_val_zero, Matrix.cons_val, zero_mul, add_zero, R, Int.reduceNeg,
+      Zsqrtd.im_neg, Zsqrtd.im_one, neg_zero, Zsqrtd.re_neg, Zsqrtd.re_one, neg_mul, one_mul,
+      neg_add_cancel_right]
+  all_goals try simp only [FordCircleCoordinate, Nat.cast_mul, Int.reduceNeg, qd, pd, one_mul,
+      Int.reduceSub]
+  all_goals try rw [Nat.cast_sub (by omega)]
+  all_goals ring
+
+
 private theorem hsemiAt448 :
     ∀ (Q : FordFareyParameter),
       ∀ (hgtq : ¬Q.q₁ > Q.q₂),
@@ -401,8 +463,7 @@ private theorem hsemiAt448 :
                             (2 : GaussianInt) * (rotatedTuple (3 : Fin (4 : ℕ))).2 -
                             (rotatedTuple (1 : Fin (4 : ℕ))).2),
                             rotatedTuple (0 : Fin (4 : ℕ)), rotatedTuple (2 : Fin (4 : ℕ)),
-                            rotatedTuple (3 : Fin (4 : ℕ))]
-                            (0 : Fin (4 : ℕ)),
+                            rotatedTuple (3 : Fin (4 : ℕ))] (0 : Fin (4 : ℕ)),
                             ![((2 : ℤ) * (rotatedTuple (0 : Fin (4 : ℕ))).1 +
                             (2 : ℤ) * (rotatedTuple (2 : Fin (4 : ℕ))).1 +
                             (2 : ℤ) * (rotatedTuple (3 : Fin (4 : ℕ))).1 -
@@ -412,8 +473,7 @@ private theorem hsemiAt448 :
                             (2 : GaussianInt) * (rotatedTuple (3 : Fin (4 : ℕ))).2 -
                             (rotatedTuple (1 : Fin (4 : ℕ))).2),
                             rotatedTuple (0 : Fin (4 : ℕ)), rotatedTuple (2 : Fin (4 : ℕ)),
-                            rotatedTuple (3 : Fin (4 : ℕ))]
-                            (2 : Fin (4 : ℕ)),
+                            rotatedTuple (3 : Fin (4 : ℕ))] (2 : Fin (4 : ℕ)),
                             ![((2 : ℤ) * (rotatedTuple (0 : Fin (4 : ℕ))).1 +
                             (2 : ℤ) * (rotatedTuple (2 : Fin (4 : ℕ))).1 +
                             (2 : ℤ) * (rotatedTuple (3 : Fin (4 : ℕ))).1 -
@@ -423,8 +483,7 @@ private theorem hsemiAt448 :
                             (2 : GaussianInt) * (rotatedTuple (3 : Fin (4 : ℕ))).2 -
                             (rotatedTuple (1 : Fin (4 : ℕ))).2),
                             rotatedTuple (0 : Fin (4 : ℕ)), rotatedTuple (2 : Fin (4 : ℕ)),
-                            rotatedTuple (3 : Fin (4 : ℕ))]
-                            (3 : Fin (4 : ℕ)),
+                            rotatedTuple (3 : Fin (4 : ℕ))] (3 : Fin (4 : ℕ)),
                             ![((2 : ℤ) * (rotatedTuple (0 : Fin (4 : ℕ))).1 +
                             (2 : ℤ) * (rotatedTuple (2 : Fin (4 : ℕ))).1 +
                             (2 : ℤ) * (rotatedTuple (3 : Fin (4 : ℕ))).1 -
@@ -434,8 +493,7 @@ private theorem hsemiAt448 :
                             (2 : GaussianInt) * (rotatedTuple (3 : Fin (4 : ℕ))).2 -
                             (rotatedTuple (1 : Fin (4 : ℕ))).2),
                             rotatedTuple (0 : Fin (4 : ℕ)), rotatedTuple (2 : Fin (4 : ℕ)),
-                            rotatedTuple (3 : Fin (4 : ℕ))]
-                            (1 : Fin (4 : ℕ))]
+                            rotatedTuple (3 : Fin (4 : ℕ))] (1 : Fin (4 : ℕ))]
                             (0 : Fin (4 : ℕ)),
                           ![![((2 : ℤ) * (rotatedTuple (0 : Fin (4 : ℕ))).1 +
                             (2 : ℤ) * (rotatedTuple (2 : Fin (4 : ℕ))).1 +
@@ -446,8 +504,7 @@ private theorem hsemiAt448 :
                             (2 : GaussianInt) * (rotatedTuple (3 : Fin (4 : ℕ))).2 -
                             (rotatedTuple (1 : Fin (4 : ℕ))).2),
                             rotatedTuple (0 : Fin (4 : ℕ)), rotatedTuple (2 : Fin (4 : ℕ)),
-                            rotatedTuple (3 : Fin (4 : ℕ))]
-                            (0 : Fin (4 : ℕ)),
+                            rotatedTuple (3 : Fin (4 : ℕ))] (0 : Fin (4 : ℕ)),
                             ![((2 : ℤ) * (rotatedTuple (0 : Fin (4 : ℕ))).1 +
                             (2 : ℤ) * (rotatedTuple (2 : Fin (4 : ℕ))).1 +
                             (2 : ℤ) * (rotatedTuple (3 : Fin (4 : ℕ))).1 -
@@ -457,8 +514,7 @@ private theorem hsemiAt448 :
                             (2 : GaussianInt) * (rotatedTuple (3 : Fin (4 : ℕ))).2 -
                             (rotatedTuple (1 : Fin (4 : ℕ))).2),
                             rotatedTuple (0 : Fin (4 : ℕ)), rotatedTuple (2 : Fin (4 : ℕ)),
-                            rotatedTuple (3 : Fin (4 : ℕ))]
-                            (2 : Fin (4 : ℕ)),
+                            rotatedTuple (3 : Fin (4 : ℕ))] (2 : Fin (4 : ℕ)),
                             ![((2 : ℤ) * (rotatedTuple (0 : Fin (4 : ℕ))).1 +
                             (2 : ℤ) * (rotatedTuple (2 : Fin (4 : ℕ))).1 +
                             (2 : ℤ) * (rotatedTuple (3 : Fin (4 : ℕ))).1 -
@@ -468,8 +524,7 @@ private theorem hsemiAt448 :
                             (2 : GaussianInt) * (rotatedTuple (3 : Fin (4 : ℕ))).2 -
                             (rotatedTuple (1 : Fin (4 : ℕ))).2),
                             rotatedTuple (0 : Fin (4 : ℕ)), rotatedTuple (2 : Fin (4 : ℕ)),
-                            rotatedTuple (3 : Fin (4 : ℕ))]
-                            (3 : Fin (4 : ℕ)),
+                            rotatedTuple (3 : Fin (4 : ℕ))] (3 : Fin (4 : ℕ)),
                             ![((2 : ℤ) * (rotatedTuple (0 : Fin (4 : ℕ))).1 +
                             (2 : ℤ) * (rotatedTuple (2 : Fin (4 : ℕ))).1 +
                             (2 : ℤ) * (rotatedTuple (3 : Fin (4 : ℕ))).1 -
@@ -479,8 +534,7 @@ private theorem hsemiAt448 :
                             (2 : GaussianInt) * (rotatedTuple (3 : Fin (4 : ℕ))).2 -
                             (rotatedTuple (1 : Fin (4 : ℕ))).2),
                             rotatedTuple (0 : Fin (4 : ℕ)), rotatedTuple (2 : Fin (4 : ℕ)),
-                            rotatedTuple (3 : Fin (4 : ℕ))]
-                            (1 : Fin (4 : ℕ))]
+                            rotatedTuple (3 : Fin (4 : ℕ))] (1 : Fin (4 : ℕ))]
                             (2 : Fin (4 : ℕ)),
                           ![![((2 : ℤ) * (rotatedTuple (0 : Fin (4 : ℕ))).1 +
                             (2 : ℤ) * (rotatedTuple (2 : Fin (4 : ℕ))).1 +
@@ -491,8 +545,7 @@ private theorem hsemiAt448 :
                             (2 : GaussianInt) * (rotatedTuple (3 : Fin (4 : ℕ))).2 -
                             (rotatedTuple (1 : Fin (4 : ℕ))).2),
                             rotatedTuple (0 : Fin (4 : ℕ)), rotatedTuple (2 : Fin (4 : ℕ)),
-                            rotatedTuple (3 : Fin (4 : ℕ))]
-                            (0 : Fin (4 : ℕ)),
+                            rotatedTuple (3 : Fin (4 : ℕ))] (0 : Fin (4 : ℕ)),
                             ![((2 : ℤ) * (rotatedTuple (0 : Fin (4 : ℕ))).1 +
                             (2 : ℤ) * (rotatedTuple (2 : Fin (4 : ℕ))).1 +
                             (2 : ℤ) * (rotatedTuple (3 : Fin (4 : ℕ))).1 -
@@ -502,8 +555,7 @@ private theorem hsemiAt448 :
                             (2 : GaussianInt) * (rotatedTuple (3 : Fin (4 : ℕ))).2 -
                             (rotatedTuple (1 : Fin (4 : ℕ))).2),
                             rotatedTuple (0 : Fin (4 : ℕ)), rotatedTuple (2 : Fin (4 : ℕ)),
-                            rotatedTuple (3 : Fin (4 : ℕ))]
-                            (2 : Fin (4 : ℕ)),
+                            rotatedTuple (3 : Fin (4 : ℕ))] (2 : Fin (4 : ℕ)),
                             ![((2 : ℤ) * (rotatedTuple (0 : Fin (4 : ℕ))).1 +
                             (2 : ℤ) * (rotatedTuple (2 : Fin (4 : ℕ))).1 +
                             (2 : ℤ) * (rotatedTuple (3 : Fin (4 : ℕ))).1 -
@@ -513,8 +565,7 @@ private theorem hsemiAt448 :
                             (2 : GaussianInt) * (rotatedTuple (3 : Fin (4 : ℕ))).2 -
                             (rotatedTuple (1 : Fin (4 : ℕ))).2),
                             rotatedTuple (0 : Fin (4 : ℕ)), rotatedTuple (2 : Fin (4 : ℕ)),
-                            rotatedTuple (3 : Fin (4 : ℕ))]
-                            (3 : Fin (4 : ℕ)),
+                            rotatedTuple (3 : Fin (4 : ℕ))] (3 : Fin (4 : ℕ)),
                             ![((2 : ℤ) * (rotatedTuple (0 : Fin (4 : ℕ))).1 +
                             (2 : ℤ) * (rotatedTuple (2 : Fin (4 : ℕ))).1 +
                             (2 : ℤ) * (rotatedTuple (3 : Fin (4 : ℕ))).1 -
@@ -524,8 +575,7 @@ private theorem hsemiAt448 :
                             (2 : GaussianInt) * (rotatedTuple (3 : Fin (4 : ℕ))).2 -
                             (rotatedTuple (1 : Fin (4 : ℕ))).2),
                             rotatedTuple (0 : Fin (4 : ℕ)), rotatedTuple (2 : Fin (4 : ℕ)),
-                            rotatedTuple (3 : Fin (4 : ℕ))]
-                            (1 : Fin (4 : ℕ))]
+                            rotatedTuple (3 : Fin (4 : ℕ))] (1 : Fin (4 : ℕ))]
                             (3 : Fin (4 : ℕ)),
                           ![![((2 : ℤ) * (rotatedTuple (0 : Fin (4 : ℕ))).1 +
                             (2 : ℤ) * (rotatedTuple (2 : Fin (4 : ℕ))).1 +
@@ -536,8 +586,7 @@ private theorem hsemiAt448 :
                             (2 : GaussianInt) * (rotatedTuple (3 : Fin (4 : ℕ))).2 -
                             (rotatedTuple (1 : Fin (4 : ℕ))).2),
                             rotatedTuple (0 : Fin (4 : ℕ)), rotatedTuple (2 : Fin (4 : ℕ)),
-                            rotatedTuple (3 : Fin (4 : ℕ))]
-                            (0 : Fin (4 : ℕ)),
+                            rotatedTuple (3 : Fin (4 : ℕ))] (0 : Fin (4 : ℕ)),
                             ![((2 : ℤ) * (rotatedTuple (0 : Fin (4 : ℕ))).1 +
                             (2 : ℤ) * (rotatedTuple (2 : Fin (4 : ℕ))).1 +
                             (2 : ℤ) * (rotatedTuple (3 : Fin (4 : ℕ))).1 -
@@ -547,8 +596,7 @@ private theorem hsemiAt448 :
                             (2 : GaussianInt) * (rotatedTuple (3 : Fin (4 : ℕ))).2 -
                             (rotatedTuple (1 : Fin (4 : ℕ))).2),
                             rotatedTuple (0 : Fin (4 : ℕ)), rotatedTuple (2 : Fin (4 : ℕ)),
-                            rotatedTuple (3 : Fin (4 : ℕ))]
-                            (2 : Fin (4 : ℕ)),
+                            rotatedTuple (3 : Fin (4 : ℕ))] (2 : Fin (4 : ℕ)),
                             ![((2 : ℤ) * (rotatedTuple (0 : Fin (4 : ℕ))).1 +
                             (2 : ℤ) * (rotatedTuple (2 : Fin (4 : ℕ))).1 +
                             (2 : ℤ) * (rotatedTuple (3 : Fin (4 : ℕ))).1 -
@@ -558,8 +606,7 @@ private theorem hsemiAt448 :
                             (2 : GaussianInt) * (rotatedTuple (3 : Fin (4 : ℕ))).2 -
                             (rotatedTuple (1 : Fin (4 : ℕ))).2),
                             rotatedTuple (0 : Fin (4 : ℕ)), rotatedTuple (2 : Fin (4 : ℕ)),
-                            rotatedTuple (3 : Fin (4 : ℕ))]
-                            (3 : Fin (4 : ℕ)),
+                            rotatedTuple (3 : Fin (4 : ℕ))] (3 : Fin (4 : ℕ)),
                             ![((2 : ℤ) * (rotatedTuple (0 : Fin (4 : ℕ))).1 +
                             (2 : ℤ) * (rotatedTuple (2 : Fin (4 : ℕ))).1 +
                             (2 : ℤ) * (rotatedTuple (3 : Fin (4 : ℕ))).1 -
@@ -569,39 +616,10 @@ private theorem hsemiAt448 :
                             (2 : GaussianInt) * (rotatedTuple (3 : Fin (4 : ℕ))).2 -
                             (rotatedTuple (1 : Fin (4 : ℕ))).2),
                             rotatedTuple (0 : Fin (4 : ℕ)), rotatedTuple (2 : Fin (4 : ℕ)),
-                            rotatedTuple (3 : Fin (4 : ℕ))]
-                            (1 : Fin (4 : ℕ))]
+                            rotatedTuple (3 : Fin (4 : ℕ))] (1 : Fin (4 : ℕ))]
                             (1 : Fin (4 : ℕ))] →
                       SemiProperQuadruple (FordRecursiveQuadruple Q) := by
-  classical
-  intro Q hgtq pd qd q1pos' hqdpos hd1 hd2 hred hq2gt R rotatedTuple hfinal
-  have rcond : R.q₁ ≠ 0 := by simp [R, q1pos'.ne']
-  have rentry : FordRecursiveQuadruple R 1 =
-      FordCircleCoordinate Q.p₁ Q.q₁ := by
-    simp [FordRecursiveQuadruple, R, q1pos'.ne']
-  convert hfinal using 1;
-    simp only [FordRecursiveQuadruple, FordCircleCoordinate, Q.sum_q, Nat.cast_mul,
-        Nat.cast_add, Int.reduceNeg, Q.sum_p, rcond, ↓reduceIte, Nat.succ_eq_add_one,
-        Nat.reduceAdd, Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val,
-        Matrix.cons_val_one, Matrix.vecCons_inj, Prod.mk.injEq, and_true, R]
-  simp only [Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val,
-      Matrix.cons_val_one, Int.reduceNeg, rotatedTuple]
-  repeat' first | constructor | (ext <;> simp only [Fin.isValue, Int.reduceNeg, Zsqrtd.im_sub,
-      Zsqrtd.im_add, Zsqrtd.im_mul, Zsqrtd.re_ofNat, Nat.cast_ofNat, Zsqrtd.im_ofNat,
-      zero_mul, add_zero, Zsqrtd.re_sub, Zsqrtd.re_add, Zsqrtd.re_mul, mul_zero] <;> ring_nf)
-  all_goals try ring_nf
-  all_goals rw [rentry]
-  all_goals simp only [Fin.isValue, FordCircleCoordinate, Nat.cast_mul, Int.reduceNeg,
-      one_mul]
-  all_goals try simp only [FordRecursiveQuadruple, q1pos'.ne', ↓reduceIte, Fin.isValue,
-      Matrix.cons_val_zero, Matrix.cons_val, zero_mul, add_zero, R, Int.reduceNeg,
-      Zsqrtd.im_neg, Zsqrtd.im_one, neg_zero, Zsqrtd.re_neg, Zsqrtd.re_one, neg_mul, one_mul,
-      neg_add_cancel_right]
-  all_goals try simp only [FordCircleCoordinate, Nat.cast_mul, Int.reduceNeg, qd, pd, one_mul,
-      Int.reduceSub]
-  all_goals try rw [Nat.cast_sub (by omega)]
-  all_goals ring
-
+  exact semi_proper_of_rotated_successor
 
 private theorem hv32At473 :
     ∀ (Q : FordFareyParameter),
@@ -768,7 +786,7 @@ private theorem circleExists :
         GaussianInt) ∧ BandVectors.2 ((FordRecursiveQuadruple Q) 3) ((FordRecursiveQuadruple Q)
         2) = -(Q.p₂ : GaussianInt) ∧ BandVectors.2 ((FordRecursiveQuadruple Q) 1)
         ((FordRecursiveQuadruple Q) 3) = (⟨0, 1⟩ : GaussianInt) * (Q.p₁ : GaussianInt)) → (∃ C :
-        BandCircle, C.1.1 = FordCircleCoordinate P.p P.q) := by
+        BandCircle, C.val.val = FordCircleCoordinate P.p P.q) := by
   classical
   intro P claim
   by_cases hu : P.q = 1
@@ -1024,8 +1042,149 @@ private theorem hq2lt :
 
 end FordConfigurationDetails
 
+private theorem recursive_ford_coordinates : ∀ n : Nat, ∀ Q : FordFareyParameter, Q.q = n →
+    1 < Q.q → SemiProperQuadruple (FordRecursiveQuadruple Q) ∧
+      BandVectors.1 ((FordRecursiveQuadruple Q) 3)
+          ((FordRecursiveQuadruple Q) 2) =
+        -((⟨0, 1⟩ : GaussianInt) * (Q.q₂ : GaussianInt)) ∧
+      BandVectors.1 ((FordRecursiveQuadruple Q) 1)
+          ((FordRecursiveQuadruple Q) 3) = (Q.q₁ : GaussianInt) ∧
+      BandVectors.2 ((FordRecursiveQuadruple Q) 3)
+          ((FordRecursiveQuadruple Q) 2) = -(Q.p₂ : GaussianInt) ∧
+      BandVectors.2 ((FordRecursiveQuadruple Q) 1)
+          ((FordRecursiveQuadruple Q) 3) =
+        (⟨0, 1⟩ : GaussianInt) * (Q.p₁ : GaussianInt) := by
+  have systemLaw : RecursiveVectorSystem BandVectors :=
+    by simpa [BandVectors] using (Classical.choose_spec RecursiveVectorsExistUnique).1
+  rcases systemLaw with ⟨zeroLaw, baseLaw, stepLaw, flipLaw⟩
+  intro n
+  induction n using Nat.strong_induction_on with
+  | ind n ih =>
+    intro Q hQ hgt
+    have q1pos := FordConfigurationDetails.q1pos n Q hQ hgt
+    have q2lt := FordConfigurationDetails.q2lt n Q hQ q1pos
+    have cross := FordConfigurationDetails.cross Q
+    have determinantCoprime := FordConfigurationProof.determinantCoprime
+    by_cases heq : Q.q₁ = Q.q₂
+    · have qone : Q.q₁ = 1 := FordConfigurationDetails.qone Q q1pos cross heq
+      have hqone : Q.q₂ = 1 := by omega
+      have hp := FordConfigurationDetails.hp Q q1pos cross heq
+      have hq := FordConfigurationDetails.hq n Q hQ heq qone
+      let z : GaussianInt := ⟨0, Q.p₂⟩
+      have hb := SemiProperQuadruple.base z
+      have hr := SemiProperQuadruple.rotate hb
+      have hs := SemiProperQuadruple.successor hr
+      have ht := SemiProperQuadruple.rotate (SemiProperQuadruple.rotate hs)
+      have coord1 := FordConfigurationDetails.coord1 Q
+      have coord2 := FordConfigurationDetails.coord2 Q
+      have hsemi : SemiProperQuadruple (FordRecursiveQuadruple Q) := by
+        convert ht using 1;
+          simp only [FordRecursiveQuadruple, FordCircleCoordinate, hq, Nat.reduceMul,
+              Nat.cast_ofNat, Int.reduceNeg, Q.sum_p, hp, qone, one_ne_zero, ↓reduceIte,
+              mul_one, Nat.cast_one, hqone, Fin.isValue, Matrix.cons_val_zero,
+              Matrix.cons_val, Matrix.cons_val_one, mul_zero, add_zero, Int.reduceAdd,
+              sub_zero, mul_neg, Matrix.vecCons_inj, Prod.mk.injEq, true_and, and_true, z]
+        constructor
+        · ext <;> simp; ring
+        constructor
+        · ext <;> simp; ring
+        · ext <;> simp
+      have b1 := baseLaw z
+      simp only [Int.reduceNeg, Fin.isValue, Matrix.cons_val, Matrix.cons_val_one,
+          Matrix.cons_val_zero] at b1
+      have b2 := baseLaw ⟨0, Q.p₂ - 1⟩
+      simp only [Int.reduceNeg, Fin.isValue, Matrix.cons_val, Matrix.cons_val_one,
+          Matrix.cons_val_zero, Zsqrtd.add_def, add_zero, sub_add_cancel] at b2
+      have f1 := flipLaw _ _ (PrimitiveVectorOrientation.base31 ⟨0, Q.p₂ - 1⟩)
+      have hv13 := FordConfigurationDetails.hv13At868 Q qone hqone hp hq coord1 b1
+      have hv32 := FordConfigurationProof.hv32At253 Q qone hqone hp hq coord2 b2 f1
+      have ha13 := FordConfigurationProof.ha13At278 Q
+                qone hqone hp hq coord1 b1
+      have ha32 := FordConfigurationProof.ha32At288 Q qone hqone hp hq coord2 b2 f1
+      exact ⟨hsemi, hv32, hv13, ha32, ha13⟩
+    · by_cases hgtq : Q.q₁ > Q.q₂
+      · let pd : Int := Q.p₁ - Q.p₂
+        let qd : Nat := Q.q₁ - Q.q₂
+        have q2pos : 0 < Q.q₂ := Q.q₂_pos
+        have hqdpos : 0 < qd := by dsimp [qd]; omega
+        have hqdlt : qd < Q.q₁ := by dsimp [qd]; omega
+        have hd1 := FordConfigurationDetails.hd1At883 Q cross hgtq
+        have hd2 : Q.p₂ * (Q.q₁ : Int) - (Q.q₂ : Int) * Q.p₁ = -1 := by
+          nlinarith [cross]
+        have hred : Nat.Coprime Q.q₁ Q.p₁.natAbs :=
+          determinantCoprime Q.p₁ Q.q₁ Q.q₂ Q.p₂ cross
+        have hq1gt : 1 < Q.q₁ := by omega
+        have hq1ltN := FordConfigurationDetails.hq1ltN n Q hQ
+        let R : FordFareyParameter := {
+          p := Q.p₁, q := Q.q₁, q_pos := q1pos, reduced := hred,
+          p₁ := pd, q₁ := qd, p₂ := Q.p₂, q₂ := Q.q₂,
+          sum_p := by dsimp [pd]; ring,
+          sum_q := by dsimp [qd]; omega,
+          det₁ := hd1, det₂ := hd2, q₁_lt := hqdlt,
+          q₂_pos := Q.q₂_pos,
+          unit_case := by intro hu; omega }
+        have hrec := ih Q.q₁ hq1ltN R (by simp [R]) (by simpa [R] using hq1gt)
+        rcases hrec with ⟨rsemi, rv32, rv13, ra32, ra13⟩
+        have hsucc := SemiProperQuadruple.successor rsemi
+        have hsemi := FordConfigurationProof.hsemiAt342 Q q1pos hgtq hqdpos hqdlt hd1 hd2
+            hred hq1gt hsucc
+        have direct := stepLaw (FordRecursiveQuadruple R) rsemi
+        have hv32 : BandVectors.1 (FordRecursiveQuadruple Q 3) (FordRecursiveQuadruple Q 2) =
+            -((⟨0, 1⟩ : GaussianInt) * (Q.q₂ : GaussianInt)) := by
+          simpa [FordRecursiveQuadruple, R] using rv32
+        have hv13 := FordConfigurationProof.hv13At359 Q q1pos hgtq hqdlt hd1 hd2 hred hq1gt rv32
+                  rv13 direct
+        have ha32 : BandVectors.2 (FordRecursiveQuadruple Q 3) (FordRecursiveQuadruple Q 2) =
+            -(Q.p₂ : GaussianInt) := by
+          simpa [FordRecursiveQuadruple, R] using ra32
+        have ha13 := FordConfigurationProof.ha13At390 Q q1pos hgtq hqdlt hd1 hd2 hred hq1gt
+            ra32 ra13 direct
+        exact ⟨hsemi, hv32, hv13, ha32, ha13⟩
+      · let pd : Int := Q.p₂ - Q.p₁
+        let qd : Nat := Q.q₂ - Q.q₁
+        have q1pos' : 0 < Q.q₁ := q1pos
+        have hqdpos : 0 < qd := by dsimp [qd]; omega
+        have hd1 : Q.p₁ * (Q.q₂ : Int) - (Q.q₁ : Int) * Q.p₂ = 1 := cross
+        have hd2 := FordConfigurationDetails.hd2At925 Q cross hgtq
+        have hred := FordConfigurationDetails.hredAt929 Q
+            determinantCoprime hd2
+        have hq2gt : 1 < Q.q₂ := by omega
+        have hq2ltN := FordConfigurationDetails.hq2ltN n Q hQ q2lt
+        let R : FordFareyParameter := {
+          p := Q.p₂, q := Q.q₂, q_pos := Q.q₂_pos, reduced := hred,
+          p₁ := Q.p₁, q₁ := Q.q₁, p₂ := pd, q₂ := qd,
+          sum_p := by dsimp [pd]; ring,
+          sum_q := by dsimp [qd]; omega,
+          det₁ := hd1, det₂ := hd2, q₁_lt := by omega,
+          q₂_pos := hqdpos,
+          unit_case := by intro hu; omega }
+        have hrec := ih Q.q₂ hq2ltN R (by simp [R])
+          (by simpa [R] using hq2gt)
+        rcases hrec with ⟨rsemi, rv32, rv13, ra32, ra13⟩
+        let rotatedTuple : Fin 4 → CircleCoordinates :=
+          ![FordRecursiveQuadruple R 0, FordRecursiveQuadruple R 2,
+            FordRecursiveQuadruple R 3, FordRecursiveQuadruple R 1]
+        have trot : SemiProperQuadruple rotatedTuple := by
+          simpa [rotatedTuple] using SemiProperQuadruple.rotate rsemi
+        have hsucc := SemiProperQuadruple.successor trot
+        have hfinal := SemiProperQuadruple.rotate (SemiProperQuadruple.rotate hsucc)
+        have hsemi := FordConfigurationProof.hsemiAt448 Q hgtq q1pos' hqdpos hd1 hd2 hred
+            hq2gt hfinal
+        have direct := stepLaw _ trot
+        have hv13 : BandVectors.1 (FordRecursiveQuadruple Q 1) (FordRecursiveQuadruple Q 3) =
+            (Q.q₁ : GaussianInt) := by
+          simpa [FordRecursiveQuadruple, R] using rv13
+        have hv32 := FordConfigurationProof.hv32At473 Q hgtq q1pos' hqdpos hd1 hd2 hred hq2gt
+                  rv32 rv13 direct
+        have ha13 : BandVectors.2 (FordRecursiveQuadruple Q 1) (FordRecursiveQuadruple Q 3) =
+            (⟨0, 1⟩ : GaussianInt) * (Q.p₁ : GaussianInt) := by
+          simpa [FordRecursiveQuadruple, R] using ra13
+        have ha32 := FordConfigurationProof.ha32At503 Q hgtq q1pos' hqdpos hd1 hd2 hred hq2gt
+                  ra32 ra13 direct
+        exact ⟨hsemi, hv32, hv13, ha32, ha13⟩
+
 theorem FordCoordinateConfiguration (P : FordFareyParameter) :
-    (∃ C : BandCircle, C.1.1 = FordCircleCoordinate P.p P.q) ∧
+    (∃ C : BandCircle, C.val.val = FordCircleCoordinate P.p P.q) ∧
     (1 < P.q →
       ProperBandQuadruple (FordRecursiveQuadruple P) ∧
       BandVectors.1 ((FordRecursiveQuadruple P) 1)
@@ -1053,146 +1212,7 @@ theorem FordCoordinateConfiguration (P : FordFareyParameter) :
           ((FordRecursiveQuadruple P) 3) =
         ⟨0, P.p₁⟩) := by
 -- BODY
-  have claim : ∀ n : Nat, ∀ Q : FordFareyParameter, Q.q = n →
-      1 < Q.q → SemiProperQuadruple (FordRecursiveQuadruple Q) ∧
-        BandVectors.1 ((FordRecursiveQuadruple Q) 3)
-            ((FordRecursiveQuadruple Q) 2) =
-          -((⟨0, 1⟩ : GaussianInt) * (Q.q₂ : GaussianInt)) ∧
-        BandVectors.1 ((FordRecursiveQuadruple Q) 1)
-            ((FordRecursiveQuadruple Q) 3) = (Q.q₁ : GaussianInt) ∧
-        BandVectors.2 ((FordRecursiveQuadruple Q) 3)
-            ((FordRecursiveQuadruple Q) 2) = -(Q.p₂ : GaussianInt) ∧
-        BandVectors.2 ((FordRecursiveQuadruple Q) 1)
-            ((FordRecursiveQuadruple Q) 3) =
-          (⟨0, 1⟩ : GaussianInt) * (Q.p₁ : GaussianInt) := by
-    have systemLaw : RecursiveVectorSystem BandVectors :=
-      by simpa [BandVectors] using (Classical.choose_spec RecursiveVectorsExistUnique).1
-    rcases systemLaw with ⟨zeroLaw, baseLaw, stepLaw, flipLaw⟩
-    intro n
-    induction n using Nat.strong_induction_on with
-    | ind n ih =>
-      intro Q hQ hgt
-      have q1pos := FordConfigurationDetails.q1pos n Q hQ hgt
-      have q2lt := FordConfigurationDetails.q2lt n Q hQ q1pos
-      have cross := FordConfigurationDetails.cross Q
-      have determinantCoprime := FordConfigurationProof.determinantCoprime
-      by_cases heq : Q.q₁ = Q.q₂
-      · have qone : Q.q₁ = 1 := FordConfigurationDetails.qone Q q1pos cross heq
-        have hqone : Q.q₂ = 1 := by omega
-        have hp := FordConfigurationDetails.hp Q q1pos cross heq
-        have hq := FordConfigurationDetails.hq n Q hQ heq qone
-        let z : GaussianInt := ⟨0, Q.p₂⟩
-        have hb := SemiProperQuadruple.base z
-        have hr := SemiProperQuadruple.rotate hb
-        have hs := SemiProperQuadruple.successor hr
-        have ht := SemiProperQuadruple.rotate (SemiProperQuadruple.rotate hs)
-        have coord1 := FordConfigurationDetails.coord1 Q
-        have coord2 := FordConfigurationDetails.coord2 Q
-        have hsemi : SemiProperQuadruple (FordRecursiveQuadruple Q) := by
-          convert ht using 1;
-            simp only [FordRecursiveQuadruple, FordCircleCoordinate, hq, Nat.reduceMul,
-                Nat.cast_ofNat, Int.reduceNeg, Q.sum_p, hp, qone, one_ne_zero, ↓reduceIte,
-                mul_one, Nat.cast_one, hqone, Fin.isValue, Matrix.cons_val_zero,
-                Matrix.cons_val, Matrix.cons_val_one, mul_zero, add_zero, Int.reduceAdd,
-                sub_zero, mul_neg, Matrix.vecCons_inj, Prod.mk.injEq, true_and, and_true, z]
-          constructor
-          · ext <;> simp; ring
-          constructor
-          · ext <;> simp; ring
-          · ext <;> simp
-        have b1 := baseLaw z
-        simp only [Int.reduceNeg, Fin.isValue, Matrix.cons_val, Matrix.cons_val_one,
-            Matrix.cons_val_zero] at b1
-        have b2 := baseLaw ⟨0, Q.p₂ - 1⟩
-        simp only [Int.reduceNeg, Fin.isValue, Matrix.cons_val, Matrix.cons_val_one,
-            Matrix.cons_val_zero, Zsqrtd.add_def, add_zero, sub_add_cancel] at b2
-        have f1 := flipLaw _ _ (PrimitiveVectorOrientation.base31 ⟨0, Q.p₂ - 1⟩)
-        have hv13 := FordConfigurationDetails.hv13At868 Q qone hqone hp hq coord1 b1
-        have hv32 := FordConfigurationProof.hv32At253 Q qone hqone hp hq coord2 b2 f1
-        have ha13 := FordConfigurationProof.ha13At278 Q
-                  qone hqone hp hq coord1 b1
-        have ha32 := FordConfigurationProof.ha32At288 Q qone hqone hp hq coord2 b2 f1
-        exact ⟨hsemi, hv32, hv13, ha32, ha13⟩
-      · by_cases hgtq : Q.q₁ > Q.q₂
-        · let pd : Int := Q.p₁ - Q.p₂
-          let qd : Nat := Q.q₁ - Q.q₂
-          have q2pos : 0 < Q.q₂ := Q.q₂_pos
-          have hqdpos : 0 < qd := by dsimp [qd]; omega
-          have hqdlt : qd < Q.q₁ := by dsimp [qd]; omega
-          have hd1 := FordConfigurationDetails.hd1At883 Q cross hgtq
-          have hd2 : Q.p₂ * (Q.q₁ : Int) - (Q.q₂ : Int) * Q.p₁ = -1 := by
-            nlinarith [cross]
-          have hred : Nat.Coprime Q.q₁ Q.p₁.natAbs :=
-            determinantCoprime Q.p₁ Q.q₁ Q.q₂ Q.p₂ cross
-          have hq1gt : 1 < Q.q₁ := by omega
-          have hq1ltN := FordConfigurationDetails.hq1ltN n Q hQ
-          let R : FordFareyParameter := {
-            p := Q.p₁, q := Q.q₁, q_pos := q1pos, reduced := hred,
-            p₁ := pd, q₁ := qd, p₂ := Q.p₂, q₂ := Q.q₂,
-            sum_p := by dsimp [pd]; ring,
-            sum_q := by dsimp [qd]; omega,
-            det₁ := hd1, det₂ := hd2, q₁_lt := hqdlt,
-            q₂_pos := Q.q₂_pos,
-            unit_case := by intro hu; omega }
-          have hrec := ih Q.q₁ hq1ltN R (by simp [R]) (by simpa [R] using hq1gt)
-          rcases hrec with ⟨rsemi, rv32, rv13, ra32, ra13⟩
-          have hsucc := SemiProperQuadruple.successor rsemi
-          have hsemi := FordConfigurationProof.hsemiAt342 Q q1pos hgtq hqdpos hqdlt hd1 hd2
-              hred hq1gt hsucc
-          have direct := stepLaw (FordRecursiveQuadruple R) rsemi
-          have hv32 : BandVectors.1 (FordRecursiveQuadruple Q 3) (FordRecursiveQuadruple Q 2) =
-              -((⟨0, 1⟩ : GaussianInt) * (Q.q₂ : GaussianInt)) := by
-            simpa [FordRecursiveQuadruple, R] using rv32
-          have hv13 := FordConfigurationProof.hv13At359 Q q1pos hgtq hqdlt hd1 hd2 hred hq1gt rv32
-                    rv13 direct
-          have ha32 : BandVectors.2 (FordRecursiveQuadruple Q 3) (FordRecursiveQuadruple Q 2) =
-              -(Q.p₂ : GaussianInt) := by
-            simpa [FordRecursiveQuadruple, R] using ra32
-          have ha13 := FordConfigurationProof.ha13At390 Q q1pos hgtq hqdlt hd1 hd2 hred hq1gt
-              ra32 ra13 direct
-          exact ⟨hsemi, hv32, hv13, ha32, ha13⟩
-        · let pd : Int := Q.p₂ - Q.p₁
-          let qd : Nat := Q.q₂ - Q.q₁
-          have q1pos' : 0 < Q.q₁ := q1pos
-          have hqdpos : 0 < qd := by dsimp [qd]; omega
-          have hd1 : Q.p₁ * (Q.q₂ : Int) - (Q.q₁ : Int) * Q.p₂ = 1 := cross
-          have hd2 := FordConfigurationDetails.hd2At925 Q cross hgtq
-          have hred := FordConfigurationDetails.hredAt929 Q
-              determinantCoprime hd2
-          have hq2gt : 1 < Q.q₂ := by omega
-          have hq2ltN := FordConfigurationDetails.hq2ltN n Q hQ q2lt
-          let R : FordFareyParameter := {
-            p := Q.p₂, q := Q.q₂, q_pos := Q.q₂_pos, reduced := hred,
-            p₁ := Q.p₁, q₁ := Q.q₁, p₂ := pd, q₂ := qd,
-            sum_p := by dsimp [pd]; ring,
-            sum_q := by dsimp [qd]; omega,
-            det₁ := hd1, det₂ := hd2, q₁_lt := by omega,
-            q₂_pos := hqdpos,
-            unit_case := by intro hu; omega }
-          have hrec := ih Q.q₂ hq2ltN R (by simp [R])
-            (by simpa [R] using hq2gt)
-          rcases hrec with ⟨rsemi, rv32, rv13, ra32, ra13⟩
-          let rotatedTuple : Fin 4 → CircleCoordinates :=
-            ![FordRecursiveQuadruple R 0, FordRecursiveQuadruple R 2,
-              FordRecursiveQuadruple R 3, FordRecursiveQuadruple R 1]
-          have trot : SemiProperQuadruple rotatedTuple := by
-            simpa [rotatedTuple] using SemiProperQuadruple.rotate rsemi
-          have hsucc := SemiProperQuadruple.successor trot
-          have hfinal := SemiProperQuadruple.rotate (SemiProperQuadruple.rotate hsucc)
-          have hsemi := FordConfigurationProof.hsemiAt448 Q hgtq q1pos' hqdpos hd1 hd2 hred
-              hq2gt hfinal
-          have direct := stepLaw _ trot
-          have hv13 : BandVectors.1 (FordRecursiveQuadruple Q 1) (FordRecursiveQuadruple Q 3) =
-              (Q.q₁ : GaussianInt) := by
-            simpa [FordRecursiveQuadruple, R] using rv13
-          have hv32 := FordConfigurationProof.hv32At473 Q hgtq q1pos' hqdpos hd1 hd2 hred hq2gt
-                    rv32 rv13 direct
-          have ha13 : BandVectors.2 (FordRecursiveQuadruple Q 1) (FordRecursiveQuadruple Q 3) =
-              (⟨0, 1⟩ : GaussianInt) * (Q.p₁ : GaussianInt) := by
-            simpa [FordRecursiveQuadruple, R] using ra13
-          have ha32 := FordConfigurationProof.ha32At503 Q hgtq q1pos' hqdpos hd1 hd2 hred hq2gt
-                    ra32 ra13 direct
-          exact ⟨hsemi, hv32, hv13, ha32, ha13⟩
+  have claim := recursive_ford_coordinates
   have circleExists := FordConfigurationProof.circleExists P claim
   refine ⟨circleExists, ?_⟩
   intro hgt

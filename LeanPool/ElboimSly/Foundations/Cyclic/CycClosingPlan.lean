@@ -33,21 +33,21 @@ variable {d : ℕ}
 /-- The decision of the closing rule for a path: `ς ∈ βℤ_{≥1}` and `p(ς) = 0`. -/
 noncomputable def closeSt (β : ℝ) (p : CycPath d) : Bool :=
   open scoped Classical in
-  decide (∃ j : ℕ, 1 ≤ j ∧ p.1.len = ENNReal.ofReal (j * β) ∧ p.1.fn p.1.len.toNNReal = 0)
+  decide (∃ j : ℕ, 1 ≤ j ∧ p.val.len = ENNReal.ofReal (j * β) ∧ p.val.fn p.val.len.toNNReal = 0)
 
 /-- The deadline of the closing rule for a path. -/
 noncomputable def closeDl (β : ℝ) (p : CycPath d) : ℝ≥0∞ :=
   open scoped Classical in
-  if p.1.len ≠ ⊤ ∧ p.1.fn p.1.len.toNNReal = 0 then
-    ENNReal.ofReal (β * (⌈max p.1.len.toReal β / β⌉₊ : ℕ)) - p.1.len
+  if p.val.len ≠ ⊤ ∧ p.val.fn p.val.len.toNNReal = 0 then
+    ENNReal.ofReal (β * (⌈max p.val.len.toReal β / β⌉₊ : ℕ)) - p.val.len
   else ⊤
 
 theorem measurable_closeSt (β : ℝ) : Measurable (closeSt (d := d) β) := by
   classical
   refine measurable_to_bool ?_
   have : closeSt (d := d) β ⁻¹' {true} = ⋃ j : ℕ, ⋃ (_ : 1 ≤ j),
-      ({p : CycPath d | p.1.len = ENNReal.ofReal (j * β)} ∩
-        {p : CycPath d | p.1.fn (ENNReal.ofReal (j * β)).toNNReal = 0}) := by
+      ({p : CycPath d | p.val.len = ENNReal.ofReal (j * β)} ∩
+        {p : CycPath d | p.val.fn (ENNReal.ofReal (j * β)).toNNReal = 0}) := by
     ext p
     simp only [closeSt, mem_preimage, mem_singleton_iff, decide_eq_true_eq, mem_iUnion,
       mem_inter_iff,
@@ -60,16 +60,16 @@ theorem measurable_closeSt (β : ℝ) : Measurable (closeSt (d := d) β) := by
   rw [this]
   refine MeasurableSet.iUnion fun j => MeasurableSet.iUnion fun _ => ?_
   refine MeasurableSet.inter ?_ ?_
-  · exact (CPath.measurable_len.comp measurable_subtype_coe) (measurableSet_singleton _)
-  · exact ((CPath.measurable_eval _).comp measurable_subtype_coe) (measurableSet_singleton _)
+  · exact (CPath.measurable_len.comp measurable_subtypeVal) (measurableSet_singleton _)
+  · exact ((CPath.measurable_eval _).comp measurable_subtypeVal) (measurableSet_singleton _)
 
 theorem measurable_closeDl (β : ℝ) : Measurable (closeDl (d := d) β) := by
   classical
   unfold closeDl
-  have hlen : Measurable fun p : CycPath d => p.1.len :=
-    CPath.measurable_len.comp measurable_subtype_coe
-  have hev : Measurable fun p : CycPath d => p.1.fn p.1.len.toNNReal :=
-    measurable_fn_at (fun p : CycPath d => p.1) measurable_subtype_coe _
+  have hlen : Measurable fun p : CycPath d => p.val.len :=
+    CPath.measurable_len.comp measurable_subtypeVal
+  have hev : Measurable fun p : CycPath d => p.val.fn p.val.len.toNNReal :=
+    measurable_fn_at (fun p : CycPath d => p.val) measurable_subtypeVal _
       (ENNReal.measurable_toNNReal.comp hlen)
   refine Measurable.ite ?_ ?_ measurable_const
   · exact (hlen (measurableSet_singleton _).compl).inter (hev (measurableSet_singleton _))

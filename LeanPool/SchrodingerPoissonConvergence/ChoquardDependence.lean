@@ -117,7 +117,7 @@ theorem choquard_maximal_dependence {x : ChoquardState} {t₀ t : ℝ}
     have hn : Ioo ((s : ℝ) - ε) ((s : ℝ) + ε) ∈ 𝓝 (s : ℝ) := Ioo_mem_nhds (by linarith) (by
       linarith)
     have hn' : ∀ᶠ r : D in 𝓝 s, (r : ℝ) ∈ Ioo ((s : ℝ) - ε) ((s : ℝ) + ε) :=
-      continuous_subtype_val.continuousAt.eventually hn
+      continuous_subtypeVal.continuousAt.eventually hn
     exact hn'.mono fun r hr => continuousShotNear_of_restart hε hr hReach hStart
       (mem_ball_self hR) hF hODE
   have hClosed : IsClosed S := by
@@ -125,10 +125,10 @@ theorem choquard_maximal_dependence {x : ChoquardState} {t₀ t : ℝ}
     intro r hr
     obtain ⟨R, ε, hR, hε, h⟩ := local_flow_uniform (g r)
     have hNear : ∀ᶠ s : D in 𝓝 r, (s : ℝ) ∈ Ioo ((r : ℝ) - ε) ((r : ℝ) + ε) := by
-      exact continuous_subtype_val.continuousAt.eventually (Ioo_mem_nhds (by linarith) (by
+      exact continuous_subtypeVal.continuousAt.eventually (Ioo_mem_nhds (by linarith) (by
         linarith))
     have hBall : ∀ᶠ s : D in 𝓝 r, g s ∈ ball (g r) R :=
-      ((hc r r.property).comp continuous_subtype_val.continuousAt).eventually (ball_mem_nhds _ hR)
+      ((hc r r.property).comp continuous_subtypeVal.continuousAt).eventually (ball_mem_nhds _ hR)
     obtain ⟨s, hs, hns, hbs⟩ := ((mem_closure_iff_frequently.mp hr).and_eventually (hNear.and
       hBall)).exists
     obtain ⟨hReach, hStart⟩ := fixed_time_of_continuousShotNear (show continuousShotNear t₀ x s

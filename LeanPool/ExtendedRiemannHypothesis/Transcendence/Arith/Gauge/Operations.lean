@@ -217,18 +217,18 @@ open scoped Classical in
 private lemma tensor_bdd (z : V ⊗[K] W) :
     BddAbove (Set.range (fun r : Candidates v g h => r.val z)) := by
   induction z with
-  | tmul x y => exact ⟨g x * h y, by rintro _ ⟨r, rfl⟩; exact r.2.2 ..⟩
+  | tmul x y => exact ⟨g x * h y, by rintro _ ⟨r, rfl⟩; exact r.property.2 ..⟩
   | add x y hx hy =>
     obtain ⟨a, ha⟩ := hx
     obtain ⟨b, hb⟩ := hy
     refine ⟨a + b, ?_⟩
     rintro _ ⟨r, rfl⟩
-    exact (r.2.1.add_le ..).trans (add_le_add (ha ⟨r,rfl⟩) (hb ⟨r,rfl⟩))
+    exact (r.property.1.add_le ..).trans (add_le_add (ha ⟨r,rfl⟩) (hb ⟨r,rfl⟩))
 
 open scoped Classical in
 theorem isSeminorm_tensor (v : P) (g : V → ℝ) (h : W → ℝ) : IsSeminorm v (tensor v g h) := by
   rw [tensor_eq]
-  exact isSeminorm_iSup (fun r => r.2.1) tensor_bdd
+  exact isSeminorm_iSup (fun r => r.property.1) tensor_bdd
 
 open scoped Classical in
 theorem tensor_nonneg (v : P) (g : V → ℝ) (h : W → ℝ) (z) :
@@ -241,7 +241,7 @@ open scoped Classical in
 theorem tensor_tmul_le (hg : IsSeminorm v g) (hh : IsSeminorm v h) (x y) :
     tensor v g h (x ⊗ₜ y) ≤ g x * h y := by
   rw [tensor_eq]
-  exact Real.iSup_le (fun r => r.2.2 ..) (mul_nonneg (hg.nonneg _) (hh.nonneg _))
+  exact Real.iSup_le (fun r => r.property.2 ..) (mul_nonneg (hg.nonneg _) (hh.nonneg _))
 
 open scoped Classical in
 theorem le_tensor {r : V ⊗[K] W → ℝ} (hr : IsSeminorm v r)

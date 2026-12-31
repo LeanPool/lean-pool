@@ -60,7 +60,7 @@ theorem heavyEntSeq_le_of_agree (j m : ℕ) (D : ℝ≥0∞) (ι : Fin d → ℤ
   have hS : {x ∈ heavyEntrances v j m ι | heavyEntSeq v j m D ι i + D ≤ x}.Finite :=
     (heavyEntrances_finite v j m ι).subset fun x hx => hx.1
   have hne : {x ∈ heavyEntrances v j m ι | heavyEntSeq v j m D ι i + D ≤ x}.Nonempty := by
-    rw [Set.nonempty_iff_ne_empty]
+    rw [← Set.ne_empty_iff_nonempty]
     intro hemp
     have : heavyEntSeq v j m D ι (i + 1) = ⊤ := by
       change sInf _ = _

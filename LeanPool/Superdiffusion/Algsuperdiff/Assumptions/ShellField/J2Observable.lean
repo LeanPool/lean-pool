@@ -62,7 +62,7 @@ records zero explicitly, including in dimension zero. -/
 def matrixDerivativeNormValue (D : MatrixDerivative d) :
     Option (EuclideanUnitVector d) → ℝ
   | none => 0
-  | some v => matrixOperatorNorm (D v.1)
+  | some v => matrixOperatorNorm (D v.val)
 
 /-- The range of first-derivative norm samples, including the zero sample. -/
 def matrixDerivativeNormValueSet (D : MatrixDerivative d) : Set ℝ :=
@@ -143,17 +143,17 @@ private theorem matrixDerivativeNormValue_le_sq_mul_norm (D : MatrixDerivative d
   | none => positivity
   | some v =>
       calc
-        matrixOperatorNorm (D v.1) ≤ (d : ℝ) ^ 2 * ‖D v.1‖ :=
+        matrixOperatorNorm (D v.val) ≤ (d : ℝ) ^ 2 * ‖D v.val‖ :=
           matrixOperatorNorm_le_sq_mul_norm _
-        _ ≤ (d : ℝ) ^ 2 * (‖D‖ * ‖v.1‖) :=
+        _ ≤ (d : ℝ) ^ 2 * (‖D‖ * ‖v.val‖) :=
           mul_le_mul_of_nonneg_left (D.le_opNorm _) (sq_nonneg _)
-        _ ≤ (d : ℝ) ^ 2 * (‖D‖ * vecNorm v.1) :=
+        _ ≤ (d : ℝ) ^ 2 * (‖D‖ * vecNorm v.val) :=
           mul_le_mul_of_nonneg_left
-            (mul_le_mul_of_nonneg_left (norm_vec_le_vecNorm v.1) (norm_nonneg D))
+            (mul_le_mul_of_nonneg_left (norm_vec_le_vecNorm v.val) (norm_nonneg D))
             (sq_nonneg _)
         _ ≤ (d : ℝ) ^ 2 * (‖D‖ * 1) :=
           mul_le_mul_of_nonneg_left
-            (mul_le_mul_of_nonneg_left v.2 (norm_nonneg D)) (sq_nonneg _)
+            (mul_le_mul_of_nonneg_left v.property (norm_nonneg D)) (sq_nonneg _)
         _ = (d : ℝ) ^ 2 * ‖D‖ := by ring
 
 private theorem matrixDerivativeNormValueSet_bddAbove (D : MatrixDerivative d) :
@@ -192,13 +192,13 @@ theorem matrixDerivativeNorm_add_le (D E : MatrixDerivative d) :
   | none => exact add_nonneg (matrixDerivativeNorm_nonneg D) (matrixDerivativeNorm_nonneg E)
   | some v =>
       calc
-        matrixOperatorNorm ((D + E) v.1) =
-            matrixOperatorNorm (D v.1 + E v.1) := rfl
-        _ ≤ matrixOperatorNorm (D v.1) + matrixOperatorNorm (E v.1) := by
+        matrixOperatorNorm ((D + E) v.val) =
+            matrixOperatorNorm (D v.val + E v.val) := rfl
+        _ ≤ matrixOperatorNorm (D v.val) + matrixOperatorNorm (E v.val) := by
           simpa only [matrixOperatorNorm, map_add] using
             norm_add_le
-              (Matrix.toEuclideanCLM (n := Fin d) (𝕜 := ℝ) (D v.1))
-              (Matrix.toEuclideanCLM (n := Fin d) (𝕜 := ℝ) (E v.1))
+              (Matrix.toEuclideanCLM (n := Fin d) (𝕜 := ℝ) (D v.val))
+              (Matrix.toEuclideanCLM (n := Fin d) (𝕜 := ℝ) (E v.val))
         _ ≤ matrixDerivativeNorm D + matrixDerivativeNorm E :=
           add_le_add (matrixDerivativeNormValue_le D (some v))
             (matrixDerivativeNormValue_le E (some v))
@@ -277,7 +277,7 @@ branch records zero explicitly, including in dimension zero. -/
 def matrixSecondDerivativeNormValue (H : MatrixSecondDerivative d) :
     Option (EuclideanUnitVector d) → ℝ
   | none => 0
-  | some u => matrixDerivativeNorm (H u.1)
+  | some u => matrixDerivativeNorm (H u.val)
 
 /-- The range of second-derivative norm samples, including the zero sample. -/
 def matrixSecondDerivativeNormValueSet (H : MatrixSecondDerivative d) : Set ℝ :=
@@ -301,17 +301,17 @@ private theorem matrixSecondDerivativeNormValue_le_sq_mul_norm
   | none => positivity
   | some u =>
       calc
-        matrixDerivativeNorm (H u.1) ≤ (d : ℝ) ^ 2 * ‖H u.1‖ :=
+        matrixDerivativeNorm (H u.val) ≤ (d : ℝ) ^ 2 * ‖H u.val‖ :=
           matrixDerivativeNorm_le_sq_mul_norm _
-        _ ≤ (d : ℝ) ^ 2 * (‖H‖ * ‖u.1‖) :=
+        _ ≤ (d : ℝ) ^ 2 * (‖H‖ * ‖u.val‖) :=
           mul_le_mul_of_nonneg_left (H.le_opNorm _) (sq_nonneg _)
-        _ ≤ (d : ℝ) ^ 2 * (‖H‖ * vecNorm u.1) :=
+        _ ≤ (d : ℝ) ^ 2 * (‖H‖ * vecNorm u.val) :=
           mul_le_mul_of_nonneg_left
-            (mul_le_mul_of_nonneg_left (norm_vec_le_vecNorm u.1) (norm_nonneg H))
+            (mul_le_mul_of_nonneg_left (norm_vec_le_vecNorm u.val) (norm_nonneg H))
             (sq_nonneg _)
         _ ≤ (d : ℝ) ^ 2 * (‖H‖ * 1) :=
           mul_le_mul_of_nonneg_left
-            (mul_le_mul_of_nonneg_left u.2 (norm_nonneg H)) (sq_nonneg _)
+            (mul_le_mul_of_nonneg_left u.property (norm_nonneg H)) (sq_nonneg _)
         _ = (d : ℝ) ^ 2 * ‖H‖ := by ring
 
 private theorem matrixSecondDerivativeNormValueSet_bddAbove
@@ -350,9 +350,9 @@ theorem matrixSecondDerivativeNorm_add_le
         (matrixSecondDerivativeNorm_nonneg K)
   | some u =>
       calc
-        matrixDerivativeNorm ((H + K) u.1) =
-            matrixDerivativeNorm (H u.1 + K u.1) := rfl
-        _ ≤ matrixDerivativeNorm (H u.1) + matrixDerivativeNorm (K u.1) :=
+        matrixDerivativeNorm ((H + K) u.val) =
+            matrixDerivativeNorm (H u.val + K u.val) := rfl
+        _ ≤ matrixDerivativeNorm (H u.val) + matrixDerivativeNorm (K u.val) :=
           matrixDerivativeNorm_add_le _ _
         _ ≤ matrixSecondDerivativeNorm H + matrixSecondDerivativeNorm K :=
           add_le_add
@@ -371,27 +371,27 @@ private theorem matrixSecondDerivativeNorm_le_add_norm_sub
         (mul_nonneg (sq_nonneg (d : ℝ)) (norm_nonneg (H - K)))
   | some u =>
       calc
-        matrixDerivativeNorm (H u.1) ≤
-            matrixDerivativeNorm (H u.1 - K u.1) + matrixDerivativeNorm (K u.1) := by
+        matrixDerivativeNorm (H u.val) ≤
+            matrixDerivativeNorm (H u.val - K u.val) + matrixDerivativeNorm (K u.val) := by
           simpa only [sub_add_cancel] using
-            matrixDerivativeNorm_add_le (H u.1 - K u.1) (K u.1)
-        _ ≤ (d : ℝ) ^ 2 * ‖H u.1 - K u.1‖ + matrixSecondDerivativeNorm K :=
+            matrixDerivativeNorm_add_le (H u.val - K u.val) (K u.val)
+        _ ≤ (d : ℝ) ^ 2 * ‖H u.val - K u.val‖ + matrixSecondDerivativeNorm K :=
           add_le_add (matrixDerivativeNorm_le_sq_mul_norm _)
             (matrixSecondDerivativeNormValue_le K (some u))
-        _ = (d : ℝ) ^ 2 * ‖(H - K) u.1‖ + matrixSecondDerivativeNorm K := rfl
-        _ ≤ (d : ℝ) ^ 2 * (‖H - K‖ * ‖u.1‖) + matrixSecondDerivativeNorm K :=
+        _ = (d : ℝ) ^ 2 * ‖(H - K) u.val‖ + matrixSecondDerivativeNorm K := rfl
+        _ ≤ (d : ℝ) ^ 2 * (‖H - K‖ * ‖u.val‖) + matrixSecondDerivativeNorm K :=
           add_le_add_left
             (mul_le_mul_of_nonneg_left ((H - K).le_opNorm _) (sq_nonneg _)) _
-        _ ≤ (d : ℝ) ^ 2 * (‖H - K‖ * vecNorm u.1) +
+        _ ≤ (d : ℝ) ^ 2 * (‖H - K‖ * vecNorm u.val) +
               matrixSecondDerivativeNorm K :=
           add_le_add_left
             (mul_le_mul_of_nonneg_left
-              (mul_le_mul_of_nonneg_left (norm_vec_le_vecNorm u.1)
+              (mul_le_mul_of_nonneg_left (norm_vec_le_vecNorm u.val)
                 (norm_nonneg (H - K))) (sq_nonneg _)) _
         _ ≤ (d : ℝ) ^ 2 * (‖H - K‖ * 1) + matrixSecondDerivativeNorm K :=
           add_le_add_left
             (mul_le_mul_of_nonneg_left
-              (mul_le_mul_of_nonneg_left u.2 (norm_nonneg (H - K)))
+              (mul_le_mul_of_nonneg_left u.property (norm_nonneg (H - K)))
               (sq_nonneg _)) _
         _ = matrixSecondDerivativeNorm K + (d : ℝ) ^ 2 * ‖H - K‖ := by ring
 
@@ -441,7 +441,7 @@ theorem matrixSecondDerivativeNorm_le_iff
     rintro r ⟨o, rfl⟩
     cases o with
     | none => exact hC
-    | some u => exact h u.1 u.2
+    | some u => exact h u.val u.property
 
 /-- Points of the literal open manuscript cube `cu₀ = (-1/2, 1/2)^d`. -/
 abbrev UnitOpenCubePoint (d : ℕ) :=
@@ -451,19 +451,19 @@ abbrev UnitOpenCubePoint (d : ℕ) :=
 def unitCubeValueAtIndex (j : ShellField d) :
     Option (UnitOpenCubePoint d) → ℝ
   | none => 0
-  | some x => matrixOperatorNorm (j x.1)
+  | some x => matrixOperatorNorm (j x.val)
 
 /-- First-derivative norm samples on the open unit cube, with zero at `none`. -/
 def unitCubeDerivAtIndex (j : ShellField d) :
     Option (UnitOpenCubePoint d) → ℝ
   | none => 0
-  | some x => matrixDerivativeNorm (ShellField.deriv j x.1)
+  | some x => matrixDerivativeNorm (ShellField.deriv j x.val)
 
 /-- Second-derivative norm samples on the open unit cube, with zero at `none`. -/
 def unitCubeSecondDerivAtIndex (j : ShellField d) :
     Option (UnitOpenCubePoint d) → ℝ
   | none => 0
-  | some x => matrixSecondDerivativeNorm (ShellField.secondDeriv j x.1)
+  | some x => matrixSecondDerivativeNorm (ShellField.secondDeriv j x.val)
 
 /-- Exact Euclidean matrix-operator `L∞` norm of the shell values on the
 literal open unit cube.  The defining range includes zero explicitly. -/
@@ -481,11 +481,11 @@ def unitCubeSecondDerivNorm (j : ShellField d) : ℝ :=
   sSup (Set.range (unitCubeSecondDerivAtIndex j))
 
 private theorem unitOpenCubePoint_mem_closedBall (x : UnitOpenCubePoint d) :
-    x.1 ∈ Metric.closedBall
+    x.val ∈ Metric.closedBall
       (cubeCenter (originCube d 0)) (cubeRadius (originCube d 0)) := by
   apply Metric.ball_subset_closedBall
   rw [ball_cubeCenter_eq_openCubeSet]
-  exact x.2
+  exact x.property
 
 private theorem unitCubeValueAtIndex_range_bddAbove (j : ShellField d) :
     BddAbove (Set.range (unitCubeValueAtIndex j)) := by
@@ -495,16 +495,16 @@ private theorem unitCubeValueAtIndex_range_bddAbove (j : ShellField d) :
     simpa only [K] using isCompact_closedBall
       (cubeCenter (originCube d 0)) (cubeRadius (originCube d 0))
   have hcont : Continuous (fun x : Vec d => matrixOperatorNorm (j x)) :=
-    matrixOperatorNorm_continuous.comp j.1.1.continuous
+    matrixOperatorNorm_continuous.comp j.val.1.continuous
   obtain ⟨C, hC⟩ := hK.exists_bound_of_continuousOn hcont.continuousOn
   refine ⟨max 0 C, ?_⟩
   rintro r ⟨o, rfl⟩
   cases o with
   | none => exact le_max_left _ _
   | some x =>
-      have hx : x.1 ∈ K := unitOpenCubePoint_mem_closedBall x
-      have h := hC x.1 hx
-      have hop : matrixOperatorNorm (j x.1) ≤ C := by
+      have hx : x.val ∈ K := unitOpenCubePoint_mem_closedBall x
+      have h := hC x.val hx
+      have hop : matrixOperatorNorm (j x.val) ≤ C := by
         simpa only [Real.norm_eq_abs,
           abs_of_nonneg (matrixOperatorNorm_nonneg _)] using h
       exact hop.trans (le_max_right _ _)
@@ -525,14 +525,14 @@ private theorem unitCubeDerivAtIndex_range_bddAbove (j : ShellField d) :
   cases o with
   | none => exact le_max_left _ _
   | some x =>
-      have hx : x.1 ∈ K := unitOpenCubePoint_mem_closedBall x
-      have h := hC x.1 hx
-      have hD : matrixDerivativeNorm (ShellField.deriv j x.1) ≤ C := by
+      have hx : x.val ∈ K := unitOpenCubePoint_mem_closedBall x
+      have h := hC x.val hx
+      have hD : matrixDerivativeNorm (ShellField.deriv j x.val) ≤ C := by
         calc
-          matrixDerivativeNorm (ShellField.deriv j x.1) =
-              |matrixDerivativeNorm (ShellField.deriv j x.1)| :=
+          matrixDerivativeNorm (ShellField.deriv j x.val) =
+              |matrixDerivativeNorm (ShellField.deriv j x.val)| :=
             (abs_of_nonneg (matrixDerivativeNorm_nonneg _)).symm
-          _ = ‖matrixDerivativeNorm (ShellField.deriv j x.1)‖ :=
+          _ = ‖matrixDerivativeNorm (ShellField.deriv j x.val)‖ :=
             (Real.norm_eq_abs _).symm
           _ ≤ C := h
       exact hD.trans (le_max_right _ _)
@@ -553,14 +553,14 @@ private theorem unitCubeSecondDerivAtIndex_range_bddAbove (j : ShellField d) :
   cases o with
   | none => exact le_max_left _ _
   | some x =>
-      have hx : x.1 ∈ K := unitOpenCubePoint_mem_closedBall x
-      have h := hC x.1 hx
-      have hD : matrixSecondDerivativeNorm (ShellField.secondDeriv j x.1) ≤ C := by
+      have hx : x.val ∈ K := unitOpenCubePoint_mem_closedBall x
+      have h := hC x.val hx
+      have hD : matrixSecondDerivativeNorm (ShellField.secondDeriv j x.val) ≤ C := by
         calc
-          matrixSecondDerivativeNorm (ShellField.secondDeriv j x.1) =
-              |matrixSecondDerivativeNorm (ShellField.secondDeriv j x.1)| :=
+          matrixSecondDerivativeNorm (ShellField.secondDeriv j x.val) =
+              |matrixSecondDerivativeNorm (ShellField.secondDeriv j x.val)| :=
             (abs_of_nonneg (matrixSecondDerivativeNorm_nonneg _)).symm
-          _ = ‖matrixSecondDerivativeNorm (ShellField.secondDeriv j x.1)‖ :=
+          _ = ‖matrixSecondDerivativeNorm (ShellField.secondDeriv j x.val)‖ :=
             (Real.norm_eq_abs _).symm
           _ ≤ C := h
       exact hD.trans (le_max_right _ _)
@@ -572,7 +572,7 @@ theorem unitCubeValueNorm_nonneg (j : ShellField d) : 0 ≤ unitCubeValueNorm j 
 of the literal open unit cube. -/
 theorem matrixOperatorNorm_apply_le_unitCubeValueNorm
     (j : ShellField d) (x : UnitOpenCubePoint d) :
-    matrixOperatorNorm (j x.1) ≤ unitCubeValueNorm j := by
+    matrixOperatorNorm (j x.val) ≤ unitCubeValueNorm j := by
   exact le_csSup (unitCubeValueAtIndex_range_bddAbove j) ⟨some x, rfl⟩
 
 /-- Continuity of the exact Euclidean matrix-operator norm used by the J2
@@ -595,7 +595,7 @@ theorem unitCubeSecondDerivNorm_le_iff (j : ShellField d) (C : ℝ) :
     unitCubeSecondDerivNorm j ≤ C ↔
       0 ≤ C ∧
         ∀ x : UnitOpenCubePoint d,
-          matrixSecondDerivativeNorm (ShellField.secondDeriv j x.1) ≤ C := by
+          matrixSecondDerivativeNorm (ShellField.secondDeriv j x.val) ≤ C := by
   constructor
   · intro h
     refine ⟨(unitCubeSecondDerivNorm_nonneg j).trans h, ?_⟩
@@ -632,7 +632,7 @@ private theorem unitCubeValueAtIndex_continuous (o : Option (UnitOpenCubePoint d
   | none => exact continuous_const
   | some x =>
       exact matrixOperatorNorm_continuous.comp
-        (ShellField.continuous_eval x.1)
+        (ShellField.continuous_eval x.val)
 
 private theorem unitCubeDerivAtIndex_continuous (o : Option (UnitOpenCubePoint d)) :
     Continuous (fun j : ShellField d => unitCubeDerivAtIndex j o) := by
@@ -640,7 +640,7 @@ private theorem unitCubeDerivAtIndex_continuous (o : Option (UnitOpenCubePoint d
   | none => exact continuous_const
   | some x =>
       exact matrixDerivativeNorm_continuous.comp
-        (ShellField.continuous_eval_deriv x.1)
+        (ShellField.continuous_eval_deriv x.val)
 
 private theorem unitCubeSecondDerivAtIndex_continuous
     (o : Option (UnitOpenCubePoint d)) :
@@ -649,7 +649,7 @@ private theorem unitCubeSecondDerivAtIndex_continuous
   | none => exact continuous_const
   | some x =>
       exact matrixSecondDerivativeNorm_continuous.comp
-        (ShellField.continuous_eval_secondDeriv x.1)
+        (ShellField.continuous_eval_secondDeriv x.val)
 
 theorem unitCubeValueNorm_lowerSemicontinuous :
     LowerSemicontinuous (unitCubeValueNorm : ShellField d → ℝ) := by

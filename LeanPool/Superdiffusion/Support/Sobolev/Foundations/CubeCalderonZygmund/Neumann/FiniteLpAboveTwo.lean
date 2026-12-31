@@ -1016,9 +1016,9 @@ theorem centeredCubeH1MeanZeroNeumannDivergence_cz_of_two_lt
         (by norm_num) q.lt_top.ne).mp
       simpa using hq
     have hg2zero : eLpNorm g 2 μ = 0 :=
-      le_zero_iff.mp ((MeasureTheory.eLpNorm_le_eLpNorm_of_exponent_le
+      nonpos_iff_eq_zero.mp ((MeasureTheory.eLpNorm_le_eLpNorm_of_exponent_le
         htwoq).trans_eq hYzero)
-    have hf2zero : eLpNorm f 2 μ = 0 := le_zero_iff.mp (henergy.trans_eq hg2zero)
+    have hf2zero : eLpNorm f 2 μ = 0 := nonpos_iff_eq_zero.mp (henergy.trans_eq hg2zero)
     have hfae : f =ᵐ[μ] 0 :=
       (MeasureTheory.eLpNorm_eq_zero_iff (by norm_num)).mp hf2zero
     have hfqzero : eLpNorm f q.exponent μ = 0 :=

@@ -561,17 +561,17 @@ lemma va_zero {γ : ℝ → ℂ} (h : VA D γ) : va γ h 0 = γ 0 := va_of h one
 lemma va_congr {γ γ' : ℝ → ℂ} (h : VA D γ) (h' : VA D γ') (e : EqOn γ γ' (Ico 0 1)) :
     va γ h = va γ' h' := by
   ext t
-  rcases lt_or_eq_of_le t.2.2 with h1 | h1
-  · rw [va_of h h1, va_of h' h1, e ⟨t.2.1, h1⟩]
+  rcases lt_or_eq_of_le t.property.2 with h1 | h1
+  · rw [va_of h h1, va_of h' h1, e ⟨t.property.1, h1⟩]
   · obtain rfl : t = 1 := Subtype.ext h1
     rw [va_one, va_one]
 
 lemma va_proper {γ : ℝ → ℂ} (h : VA D γ) : Proper (Fs D) (va γ h) :=
   ⟨by rw [va_zero]; exact coe_Fs.2 h.zero, by rw [va_one]; exact infty_Fs, fun t h0 h1 =>
     by
-    have h2 : (t : ℝ) < 1 := lt_of_le_of_ne t.2.2 fun h => h1 (Subtype.ext h)
+    have h2 : (t : ℝ) < 1 := lt_of_le_of_ne t.property.2 fun h => h1 (Subtype.ext h)
     rw [va_of h h2, coe_Fs];
-    exact h.avoid t ⟨lt_of_le_of_ne t.2.1 fun h => h0 (Subtype.ext h.symm), h2⟩⟩
+    exact h.avoid t ⟨lt_of_le_of_ne t.property.1 fun h => h0 (Subtype.ext h.symm), h2⟩⟩
 
 /-- a homotopy of vertical arcs is a homotopy in the sense of `AmpFinal` -/
 lemma VL.hom {K : ℝ × ℝ → ℂ} (h : VL D K) {γ γ' : ℝ → ℂ} (hγ : VA D γ) (hγ' : VA D γ')
@@ -626,8 +626,8 @@ lemma va_dn {a : C(I, Sph)} (h : Proper (Fs D) a) (h0 : a 0 ∈ ((↑) '' D : Se
           ⟨dn (op a t), mem_closedBall_zero_iff.2 h5,
             coe_dn (hne t (Ioo_subset_Ico_self ht))⟩
   refine ⟨hv, ContinuousMap.ext fun t => ?_⟩
-  rcases lt_or_eq_of_le t.2.2 with h2 | h2
-  · rw [va_of hv h2, coe_dn (hne t ⟨t.2.1, h2⟩), op_coe]
+  rcases lt_or_eq_of_le t.property.2 with h2 | h2
+  · rw [va_of hv h2, coe_dn (hne t ⟨t.property.1, h2⟩), op_coe]
   · obtain rfl : t = 1 := Subtype.ext h2
     rw [va_one, h1]
 
@@ -1136,8 +1136,8 @@ lemma fS_va {γ g : ℝ → ℂ} {D : Set ℂ} (h : VA D γ) (h' : VA D g)
   by
   ext t
   rw [ContinuousMap.comp_apply]
-  rcases lt_or_eq_of_le t.2.2 with h1 | h1
-  · rw [va_of h' h1, va_of h h1, fS_coe, e t ⟨t.2.1, h1⟩]
+  rcases lt_or_eq_of_le t.property.2 with h1 | h1
+  · rw [va_of h' h1, va_of h h1, fS_coe, e t ⟨t.property.1, h1⟩]
   · obtain rfl : t = 1 := Subtype.ext h1
     rw [va_one, va_one]; rfl
 
@@ -2020,7 +2020,7 @@ lemma rad_inj (hDT : D ⊆ T) {θ : ℝ} (h : Ψ (pt 0 θ) ∈ D) :
   have key : ∀ s t : I, (s : ℝ) < 1 → va _ hv s = va _ hv t → (s : ℝ) = t := fun s t hs e =>
     by
     have ht : (t : ℝ) < 1 :=
-      lt_of_le_of_ne t.2.2 fun h =>
+      lt_of_le_of_ne t.property.2 fun h =>
         by
         obtain rfl : t = 1 := Subtype.ext h
         rw [va_of hv hs, va_one] at e; exact OnePoint.coe_ne_infty _ e
@@ -2028,7 +2028,8 @@ lemma rad_inj (hDT : D ⊆ T) {θ : ℝ} (h : Ψ (pt 0 θ) ∈ D) :
     have e := OnePoint.coe_injective e
     have s1 : 0 < 1 - (s : ℝ) := by linarith
     have t1 : 0 < 1 - (t : ℝ) := by linarith
-    rcases eq_or_lt_of_le s.2.1 with h2 | h2 <;> rcases eq_or_lt_of_le t.2.1 with h3 | h3
+    rcases eq_or_lt_of_le s.property.1 with h2 | h2 <;>
+        rcases eq_or_lt_of_le t.property.1 with h3 | h3
     · rw [← h2, ← h3]
     · exfalso
       have h5 : rad Ψ θ s ∈ T := by rw [← h2]; simpa [rad] using hDT h
@@ -2042,9 +2043,9 @@ lemma rad_inj (hDT : D ⊆ T) {θ : ℝ} (h : Ψ (pt 0 θ) ∈ D) :
       rw [div_eq_div_iff s1.ne' t1.ne'] at h6
       linarith
   intro s t e
-  rcases lt_or_eq_of_le s.2.2 with h1 | h1
+  rcases lt_or_eq_of_le s.property.2 with h1 | h1
   · exact Subtype.ext (key s t h1 e)
-  · rcases lt_or_eq_of_le t.2.2 with h2 | h2
+  · rcases lt_or_eq_of_le t.property.2 with h2 | h2
     · exact Subtype.ext (key t s h2 e.symm).symm
     · exact Subtype.ext (h1.trans h2.symm)
 
@@ -3214,7 +3215,7 @@ theorem Un.retract (hD : IsClosed D) (hDT : D ⊆ T) {b : C(I, ℂ)} (h0 : b 0 �
   obtain ⟨C, hC⟩ := X.box B
   let H : C(I × I, ℂ) :=
     ⟨fun q => R (q.1, b q.2),
-      r0.comp_continuous (by fun_prop) fun q => ⟨q.1.2, mem_closedBall_zero_iff.2 (hB _)⟩⟩
+      r0.comp_continuous (by fun_prop) fun q => ⟨q.1.property, mem_closedBall_zero_iff.2 (hB _)⟩⟩
   have hH : ∀ s t : I, H (s, t) = R ((s : ℝ), b t) := fun _ _ => rfl
   have e0 : ∀ t, H (0, t) = b t := fun t =>
     by
@@ -3234,7 +3235,7 @@ theorem Un.retract (hD : IsClosed D) (hDT : D ⊆ T) {b : C(I, ℂ)} (h0 : b 0 �
       · rw [hH, r1 _ _ h2] at h; exact hi t t0 t1 h
       · obtain ⟨x, θ, x0, -, -, e⟩ := hC _ h2 (hB t)
         rw [hH, ← e, r2 _ _ _ x0.le] at h
-        have hs1 : (s : ℝ) < 1 := lt_of_le_of_ne s.2.2 fun h => hs (Subtype.ext h)
+        have hs1 : (s : ℝ) < 1 := lt_of_le_of_ne s.property.2 fun h => hs (Subtype.ext h)
         exact
           X.out _ (mul_pos (sub_pos.2 hs1) x0 : 0 < (pt ((1 - (s : ℝ)) * x) θ).re) (hDT h)
   have e1 : ∀ t x θ, 0 ≤ x → Ψ (pt x θ) = b t → H (1, t) = Ψ (pt 0 θ) := fun t x θ hx e =>
@@ -3553,16 +3554,16 @@ theorem last (hp : 2 ≤ p) (b : C(I, Sph)) (hb : (sys hS hBJ a p φ H).HArc 0 b
   have hF := Fs_eq (φ := φ) hS hBJ H
   have hDl := Dl_eq (φ := φ) hS hBJ H
   have hm : ∀ θ : ↥(frontier (ang Ψ (𝒟 a p)) ∩ Icc 0 (2 * Real.pi)), Ψ (pt 0 θ) ∈ 𝒟 a p :=
-    fun θ => (X.ang_closed hDc).frontier_subset θ.2.1
+    fun θ => (X.ang_closed hDc).frontier_subset θ.property.1
   let c : ↥(frontier (ang Ψ (𝒟 a p)) ∩ Icc 0 (2 * Real.pi)) → C(I, Sph) := fun θ =>
     va (rad Ψ θ) (rad_VA X hDT (hm θ))
   have hfin := bd_fin M H hJ hAF X hJan
   have : Finite ↥(frontier (ang Ψ (𝒟 a p)) ∩ Icc 0 (2 * Real.pi)) := hfin
   have cv : ∀ θ (t : I), t ≠ 1 → c θ t = ((rad Ψ θ t : ℂ) : Sph) := fun θ t h =>
-    va_of _ (lt_of_le_of_ne t.2.2 fun h' => h (Subtype.ext h'))
+    va_of _ (lt_of_le_of_ne t.property.2 fun h' => h (Subtype.ext h'))
   have It : ∀ t : I, t ≠ 0 → t ≠ 1 → (t : ℝ) ∈ Ioo (0 : ℝ) 1 := fun t h0 h1 =>
-    ⟨lt_of_le_of_ne t.2.1 fun h => h0 (Subtype.ext h.symm),
-      lt_of_le_of_ne t.2.2 fun h => h1 (Subtype.ext h)⟩
+    ⟨lt_of_le_of_ne t.property.1 fun h => h0 (Subtype.ext h.symm),
+      lt_of_le_of_ne t.property.2 fun h => h1 (Subtype.ext h)⟩
   have ni : ∀ {x : Sph}, x ∈ (sys hS hBJ a p φ H).Dl 0 → x ≠ OnePoint.infty := fun h h' =>
     by rw [hDl] at h; obtain ⟨w, -, rfl⟩ := h; exact OnePoint.coe_ne_infty w h'
   obtain ⟨b', b1, b2⟩ :=
@@ -3577,9 +3578,9 @@ theorem last (hp : 2 ≤ p) (b : C(I, Sph)) (hb : (sys hS hBJ a p φ H).HArc 0 b
         rintro _ ⟨θ, rfl⟩ _ ⟨θ', rfl⟩ hne s t s0 s1 t0 t1 h
         rw [cv θ s s1, cv θ' t t1] at h
         have h := OnePoint.coe_injective h
-        have k1 := θ.2.2;
+        have k1 := θ.property.2;
         have k2 :=
-          θ'.2.2
+          θ'.property.2
             -- different angles give disjoint rays, and the angles `0`, `2π` give the same ray
         obtain ⟨n, hn⟩ := X.inj _ _ (q_pos (It s s0 s1)) (q_pos (It t t0 t1)) h
         rw [← pt_shift] at hn

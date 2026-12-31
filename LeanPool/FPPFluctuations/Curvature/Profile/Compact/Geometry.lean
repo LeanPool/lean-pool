@@ -50,17 +50,17 @@ theorem compact_tangentLine_apply (μ : PtNorm 1) (t p : ℝ) (x y : Vertex 1) :
   simp only [Int.cast_sub]
 
 theorem compact_slopeCost_upper (μ : PtNorm 1) (t T : ℝ) (ht : |t| ≤ T) :
-    |slopeCost μ t| ≤ slopeCost μ 0 + μ.1 (pt2 0 1) * T := by
+    |slopeCost μ t| ≤ slopeCost μ 0 + μ.val (pt2 0 1) * T := by
   rw [abs_of_nonneg (show 0 ≤ slopeCost μ t from apply_nonneg _ _)]
   have h := (le_abs_self (slopeCost μ t - slopeCost μ 0)).trans
     (abs_slopeCost_sub_le μ t 0)
   rw [sub_zero] at h
-  linarith only [h, mul_le_mul_of_nonneg_left ht (show 0 ≤ μ.1 (pt2 0 1) from apply_nonneg _ _)]
+  linarith only [h, mul_le_mul_of_nonneg_left ht (show 0 ≤ μ.val (pt2 0 1) from apply_nonneg _ _)]
 
 theorem compact_tangentLine_sub_bound (μ : PtNorm 1) {t : ℝ} (ht : |t| ≤ 5 / 4) (x y : Vertex 1) :
     |tangentLine μ t (deriv (slopeCost μ) t) (y - x)| ≤
-      (slopeCost μ 0 + 4 * μ.1 (pt2 0 1)) * l1Norm (y - x) := by
-  let L := μ.1 (pt2 0 1)
+      (slopeCost μ 0 + 4 * μ.val (pt2 0 1)) * l1Norm (y - x) := by
+  let L := μ.val (pt2 0 1)
   have hL : 0 ≤ L := apply_nonneg _ _
   have hg : 0 ≤ slopeCost μ 0 := apply_nonneg _ _
   let a := |(y.1 : ℝ) - x.1|

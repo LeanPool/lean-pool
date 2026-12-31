@@ -80,8 +80,9 @@ instance {G} [AddCommMonoid G] [Module ℚ≥0 G] : PerfectRing (Multiplicative 
 = 1 lifts to the tilt: some homomorphism χ: ℚ → O^♭ has χ(s)^♯ = a(s) for all s. -/
 lemma exists_tilt_lift_of_character (a : Multiplicative ℚ →* ℂ_[p]) (k : a (.ofAdd 1) = 1) : ∃ χ : _
   →* OFlat, ∀ s, (χ s).untilt = a s := ⟨.comp (mapMonoidHom ..) (liftMonoidHom _ _ _ (a.codRestrict
-  _ fun s ↦ mem_OC.2 (of_pow (by simp [← map_pow, show s ^ s.toAdd.den = .ofAdd 1 ^ s.1 by aesop,
-  k]) s.toAdd.3).norm_eq_one.le)), fun _ ↦ by erw [teichmuller₀_mapMonoidHom_idealQuotientMk]; simp⟩
+  _ fun s ↦ mem_OC.2 (of_pow (by simp [← map_pow, show s ^ s.toAdd.den = .ofAdd 1 ^ s.num by aesop,
+  k]) s.toAdd.den_nz).norm_eq_one.le)), fun _ ↦ by
+    erw [teichmuller₀_mapMonoidHom_idealQuotientMk]; simp⟩
 
 /-- The map s ↦ ε^s: a chosen homomorphism from ℚ to the multiplicative monoid of O^♭ with
 (ε^s)^♯ a primitive root of unity of order the denominator of s. -/
@@ -130,7 +131,7 @@ lemma OFlat.isAIC : IsAIC OFlat := ⟨fun f hf h ↦ by
       n)) ∧ g.eval (w.coeff n) ∣ (w - a).coeff n ^ d := d.rec (by simp) fun _ ih _ g ⟨k, m⟩ ↦ by
     obtain ⟨b : OFlat, q, rfl⟩ := by
       simpa [(coeff_surjective ((IsAIC.of_surjective mk_surjective).exists_pow_eq p) n).exists,
-        ↓← dvd_iff_isRoot, k] using (IsAIC.of_surjective mk_surjective).1 g m
+        ↓← dvd_iff_isRoot, k] using (IsAIC.of_surjective mk_surjective).exists_root g m
     obtain ⟨a, ha, e⟩ := ih b ((isMonicOfDegree_X_sub_one _).of_mul_left ⟨by omega, m⟩)
     have product (z : OFlat) :
         ((X - C (Perfection.coeff (ModP OC p) p n b)) * q).eval (z.coeff n) =
@@ -253,14 +254,15 @@ lemma wittVector_map_algebraMap [CharP S p] (f : R →+* S) (a : ℤ_[p]) : map 
   algebraMap _ _ a := congr(map $((f.comp _).ext_zmod _) _)
 
 instance [MulSemiringAction M R] : SMulCommClass M ℤ_[p] (WittVector p R) :=
-  ⟨fun _ ↦ map_smul (AlgHom.mk _ (wittVector_map_algebraMap _))⟩
+  ⟨fun m ↦ map_smul ({ toRingHom := WittVector.map (MulSemiringAction.toRingHom M R m)
+                       commutes' := wittVector_map_algebraMap _ } : _ →ₐ[ℤ_[p]] WittVector p R)⟩
 
 instance [MulSemiringAction M Ainf] [MulSemiringAction M S] [Algebra ℤ_[p] S] [Algebra Ainf S]
     [IsScalarTower ℤ_[p] Ainf S] [SMulCommClass M ℤ_[p] Ainf] [SMulDistribClass M Ainf S] :
     SMulCommClass M ℤ_[p] S := ⟨by simp [← algebraMap_smul Ainf, smul_distrib_smul]⟩
 
 instance [CharP S p] [Algebra R S] : IsScalarTower ℤ_[p] (WittVector p R) (WittVector p S) :=
-  .of_algHom ⟨_, wittVector_map_algebraMap _⟩
+  .of_algHom { toRingHom := _, commutes' := wittVector_map_algebraMap _ }
 
 lemma OFlat.frobEnd_apply : frobEnd x = x ^ p := (pow_mul ..).trans congr($(one_smul FrobGal x) ^ p)
 

@@ -60,17 +60,17 @@ theorem harmonic_le_reciprocal_prime_product (N : ℕ) :
     have := mem_range.mp hi
     omega
   let e : {i : ℕ // i ∈ range N} → Nat.factoredNumbers s :=
-    fun i => ⟨i.1 + 1, hmem i.1 i.2⟩
+    fun i => ⟨i.val + 1, hmem i.val i.property⟩
   have he : Function.Injective e := by
     intro i j h
     apply Subtype.ext
     have H := congrArg (fun n : Nat.factoredNumbers s => (n : ℕ)) h
-    change i.1 + 1 = j.1 + 1 at H
+    change i.val + 1 = j.val + 1 at H
     omega
   have H := reciprocal_smooth_hasSum s
   have hb := H.summable.sum_le_tsum ((range N).attach.image e) (fun _ _ => by positivity)
   rw [H.tsum_eq, sum_image (fun i _ j _ h => he h)] at hb
-  change (∑ i ∈ (range N).attach, ((i.1 + 1 : ℕ) : ℝ)⁻¹) ≤ _ at hb
+  change (∑ i ∈ (range N).attach, ((i.val + 1 : ℕ) : ℝ)⁻¹) ≤ _ at hb
   rw [sum_attach (range N) (fun i : ℕ => ((i + 1 : ℕ) : ℝ)⁻¹)] at hb
   simpa only [harmonic, Rat.cast_sum, Rat.cast_inv, Rat.cast_natCast] using hb
 

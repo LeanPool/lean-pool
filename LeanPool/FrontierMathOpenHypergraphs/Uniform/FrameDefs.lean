@@ -77,9 +77,14 @@ def FrameSpec.supports (spec : FrameSpec) : Multiset (SupportPattern spec.t) :=
 def FrameSpec.bonus (spec : FrameSpec) : ℕ :=
   spec.rawSupports.length
 
+theorem FrameSpec.supportList_length (spec : FrameSpec) :
+    spec.supportList.length = spec.bonus := by
+  change (spec.rawSupports.pmap _ _).length = spec.rawSupports.length
+  exact List.length_pmap
+
 /-- Decide whether a support pattern contributes to the frame inequality for `T` and `I`. -/
 def frameWitnesses {t : ℕ} (T I : Finset (Fin t)) (S : SupportPattern t) : Bool :=
-  decide (S.1 ⊆ T ∧ ((S.1 ∩ I).card = 1))
+  decide (S.val ⊆ T ∧ ((S.val ∩ I).card = 1))
 
 /-- The computable count of support occurrences contributing to the frame inequality. -/
 def FrameSpec.countWitnesses (spec : FrameSpec)
@@ -182,20 +187,10 @@ def core4Spec : FrameSpec :=
 
 /-- The exact small frames listed in Appendix A. -/
 def exactSmallFrames : List FrameSpec :=
-[
-  frame! [2, 2, 2] [
-    s2 0 1,
-    s2 0 2,
-    s2 1 2,
-    s3 0 1 2,
-    s3 0 1 2
+[ frame! [2, 2, 2] [ s2 0 1, s2 0 2, s2 1 2, s3 0 1 2, s3 0 1 2 ], frame! [4, 4, 6] [ s2 0 1,
+    s2 0 1, s2 0 1, s2 0 2, s2 1 2, s3 0 1 2, s3 0 1 2, s3 0 1 2, s3 0 1 2, s3 0 1 2, s3 0 1 2
   ],
-  frame! [4, 4, 6] [
-    s2 0 1,
-    s2 0 1,
-    s2 0 1,
-    s2 0 2,
-    s2 1 2,
+  frame! [6, 6, 6] [ s2 0 1, s2 0 1, s2 0 1, s2 0 2, s2 0 2, s2 0 2, s2 1 2, s2 1 2, s2 1 2,
     s3 0 1 2,
     s3 0 1 2,
     s3 0 1 2,
@@ -203,305 +198,64 @@ def exactSmallFrames : List FrameSpec :=
     s3 0 1 2,
     s3 0 1 2
   ],
-  frame! [6, 6, 6] [
-    s2 0 1,
-    s2 0 1,
-    s2 0 1,
-    s2 0 2,
-    s2 0 2,
-    s2 0 2,
-    s2 1 2,
-    s2 1 2,
-    s2 1 2,
-    s3 0 1 2,
-    s3 0 1 2,
-    s3 0 1 2,
-    s3 0 1 2,
-    s3 0 1 2,
-    s3 0 1 2
-  ],
-  frame! [2, 2, 2, 3] [
-    s2 0 1,
-    s2 0 2,
-    s2 1 2,
-    s3 0 1 2,
-    s3 0 1 3,
-    s3 0 2 3,
-    s3 1 2 3,
+  frame! [2, 2, 2, 3] [ s2 0 1, s2 0 2, s2 1 2, s3 0 1 2, s3 0 1 3, s3 0 2 3, s3 1 2 3,
     s4 0 1 2 3,
     s4 0 1 2 3
   ],
-  frame! [2, 2, 2, 4] [
-    s2 0 1,
-    s2 0 2,
-    s2 1 2,
-    s3 0 1 2,
-    s3 0 1 3,
-    s3 0 2 3,
-    s3 1 2 3,
+  frame! [2, 2, 2, 4] [ s2 0 1, s2 0 2, s2 1 2, s3 0 1 2, s3 0 1 3, s3 0 2 3, s3 1 2 3,
     s4 0 1 2 3,
     s4 0 1 2 3,
     s4 0 1 2 3
   ],
-  frame! [4, 4, 6, 9] [
-    s2 0 1,
-    s2 0 1,
-    s2 0 1,
-    s2 0 2,
-    s2 1 2,
-    s3 0 1 2,
-    s3 0 1 2,
-    s3 0 1 2,
-    s3 0 1 3,
-    s3 0 1 3,
-    s3 0 2 3,
-    s3 0 2 3,
-    s3 0 2 3,
-    s3 1 2 3,
-    s3 1 2 3,
-    s4 0 1 2 3,
-    s4 0 1 2 3,
+  frame! [4, 4, 6, 9] [ s2 0 1, s2 0 1, s2 0 1, s2 0 2, s2 1 2, s3 0 1 2, s3 0 1 2, s3 0 1 2,
+    s3 0 1 3, s3 0 1 3, s3 0 2 3, s3 0 2 3, s3 0 2 3, s3 1 2 3, s3 1 2 3, s4 0 1 2 3, s4 0 1 2 3,
     s4 0 1 2 3,
     s4 0 1 2 3,
     s4 0 1 2 3,
     s4 0 1 2 3,
     s4 0 1 2 3
   ],
-  frame! [6, 6, 6, 6] [
-    s2 0 1,
-    s2 0 1,
-    s2 0 2,
-    s2 0 2,
-    s2 0 3,
-    s2 0 3,
-    s2 1 2,
-    s2 1 2,
-    s2 1 3,
-    s2 1 3,
-    s2 2 3,
-    s2 2 3,
-    s3 0 1 2,
-    s3 0 1 2,
-    s3 0 1 3,
-    s3 0 1 3,
-    s3 0 2 3,
-    s3 0 2 3,
-    s3 1 2 3,
-    s3 1 2 3,
+  frame! [6, 6, 6, 6] [ s2 0 1, s2 0 1, s2 0 2, s2 0 2, s2 0 3, s2 0 3, s2 1 2, s2 1 2, s2 1 3,
+    s2 1 3, s2 2 3, s2 2 3, s3 0 1 2, s3 0 1 2, s3 0 1 3, s3 0 1 3, s3 0 2 3, s3 0 2 3, s3 1 2 3,
+    s3 1 2 3, s4 0 1 2 3, s4 0 1 2 3, s4 0 1 2 3, s4 0 1 2 3, s4 0 1 2 3, s4 0 1 2 3
+  ],
+  frame! [6, 6, 6, 7] [ s2 0 1, s2 0 1, s2 0 1, s2 0 2, s2 0 2, s2 0 3, s2 1 2, s2 1 2, s2 1 3,
+    s2 2 3, s2 2 3, s3 0 1 2, s3 0 1 3, s3 0 1 3, s3 0 2 3, s3 0 2 3, s3 1 2 3, s3 1 2 3,
+    s3 1 2 3, s4 0 1 2 3, s4 0 1 2 3, s4 0 1 2 3, s4 0 1 2 3, s4 0 1 2 3, s4 0 1 2 3, s4 0 1 2 3
+  ],
+  frame! [6, 6, 6, 8] [ s2 0 1, s2 0 1, s2 0 1, s2 0 2, s2 0 2, s2 0 2, s2 1 2, s2 1 2, s2 1 2,
+    s3 0 1 2, s3 0 1 2, s3 0 1 3, s3 0 1 3, s3 0 1 3, s3 0 1 3, s3 0 2 3, s3 0 2 3, s3 0 2 3,
+    s3 0 2 3, s3 1 2 3, s3 1 2 3, s3 1 2 3, s3 1 2 3, s4 0 1 2 3, s4 0 1 2 3, s4 0 1 2 3,
+    s4 0 1 2 3
+  ],
+  frame! [6, 6, 6, 9] [ s2 0 1, s2 0 1, s2 0 1, s2 0 2, s2 0 2, s2 0 2, s2 1 2, s2 1 2, s2 1 2,
+    s3 0 1 2, s3 0 1 2, s3 0 1 3, s3 0 1 3, s3 0 1 3, s3 0 1 3, s3 0 2 3, s3 0 2 3, s3 0 2 3,
+    s3 0 2 3, s3 1 2 3, s3 1 2 3, s3 1 2 3, s3 1 2 3, s4 0 1 2 3, s4 0 1 2 3, s4 0 1 2 3,
     s4 0 1 2 3,
-    s4 0 1 2 3,
-    s4 0 1 2 3,
+    s4 0 1 2 3
+  ],
+  frame! [6, 6, 6, 10] [ s2 0 1, s2 0 1, s2 0 1, s2 0 2, s2 0 2, s2 0 2, s2 1 2, s2 1 2, s2 1 2,
+    s3 0 1 2, s3 0 1 2, s3 0 1 3, s3 0 1 3, s3 0 1 3, s3 0 1 3, s3 0 2 3, s3 0 2 3, s3 0 2 3,
+    s3 0 2 3, s3 1 2 3, s3 1 2 3, s3 1 2 3, s3 1 2 3, s4 0 1 2 3, s4 0 1 2 3, s4 0 1 2 3,
     s4 0 1 2 3,
     s4 0 1 2 3,
     s4 0 1 2 3
   ],
-  frame! [6, 6, 6, 7] [
-    s2 0 1,
-    s2 0 1,
-    s2 0 1,
-    s2 0 2,
-    s2 0 2,
-    s2 0 3,
-    s2 1 2,
-    s2 1 2,
-    s2 1 3,
-    s2 2 3,
-    s2 2 3,
-    s3 0 1 2,
-    s3 0 1 3,
-    s3 0 1 3,
-    s3 0 2 3,
-    s3 0 2 3,
-    s3 1 2 3,
-    s3 1 2 3,
-    s3 1 2 3,
-    s4 0 1 2 3,
-    s4 0 1 2 3,
-    s4 0 1 2 3,
-    s4 0 1 2 3,
-    s4 0 1 2 3,
-    s4 0 1 2 3,
-    s4 0 1 2 3
+  frame! [2, 2, 2, 3, 4] [ s2 0 1, s2 0 2, s2 1 2, s3 0 1 3, s3 0 1 4, s3 0 2 3, s3 0 2 4,
+    s3 0 3 4, s3 1 2 3, s3 1 2 3, s4 1 2 3 4, s4 1 2 3 4, s5 0 1 2 3 4, s5 0 1 2 3 4, s5 0 1 2 3 4
   ],
-  frame! [6, 6, 6, 8] [
-    s2 0 1,
-    s2 0 1,
-    s2 0 1,
-    s2 0 2,
-    s2 0 2,
-    s2 0 2,
-    s2 1 2,
-    s2 1 2,
-    s2 1 2,
-    s3 0 1 2,
-    s3 0 1 2,
-    s3 0 1 3,
-    s3 0 1 3,
-    s3 0 1 3,
-    s3 0 1 3,
-    s3 0 2 3,
-    s3 0 2 3,
-    s3 0 2 3,
-    s3 0 2 3,
-    s3 1 2 3,
-    s3 1 2 3,
-    s3 1 2 3,
-    s3 1 2 3,
-    s4 0 1 2 3,
-    s4 0 1 2 3,
-    s4 0 1 2 3,
-    s4 0 1 2 3
-  ],
-  frame! [6, 6, 6, 9] [
-    s2 0 1,
-    s2 0 1,
-    s2 0 1,
-    s2 0 2,
-    s2 0 2,
-    s2 0 2,
-    s2 1 2,
-    s2 1 2,
-    s2 1 2,
-    s3 0 1 2,
-    s3 0 1 2,
-    s3 0 1 3,
-    s3 0 1 3,
-    s3 0 1 3,
-    s3 0 1 3,
-    s3 0 2 3,
-    s3 0 2 3,
-    s3 0 2 3,
-    s3 0 2 3,
-    s3 1 2 3,
-    s3 1 2 3,
-    s3 1 2 3,
-    s3 1 2 3,
-    s4 0 1 2 3,
-    s4 0 1 2 3,
-    s4 0 1 2 3,
-    s4 0 1 2 3,
-    s4 0 1 2 3
-  ],
-  frame! [6, 6, 6, 10] [
-    s2 0 1,
-    s2 0 1,
-    s2 0 1,
-    s2 0 2,
-    s2 0 2,
-    s2 0 2,
-    s2 1 2,
-    s2 1 2,
-    s2 1 2,
-    s3 0 1 2,
-    s3 0 1 2,
-    s3 0 1 3,
-    s3 0 1 3,
-    s3 0 1 3,
-    s3 0 1 3,
-    s3 0 2 3,
-    s3 0 2 3,
-    s3 0 2 3,
-    s3 0 2 3,
-    s3 1 2 3,
-    s3 1 2 3,
-    s3 1 2 3,
-    s3 1 2 3,
-    s4 0 1 2 3,
-    s4 0 1 2 3,
-    s4 0 1 2 3,
-    s4 0 1 2 3,
-    s4 0 1 2 3,
-    s4 0 1 2 3
-  ],
-  frame! [2, 2, 2, 3, 4] [
-    s2 0 1,
-    s2 0 2,
-    s2 1 2,
-    s3 0 1 3,
-    s3 0 1 4,
-    s3 0 2 3,
-    s3 0 2 4,
-    s3 0 3 4,
-    s3 1 2 3,
-    s3 1 2 3,
-    s4 1 2 3 4,
-    s4 1 2 3 4,
-    s5 0 1 2 3 4,
-    s5 0 1 2 3 4,
+  frame! [3, 4, 4, 4, 6] [ s2 0 1, s2 0 2, s2 0 3, s2 1 2, s2 2 3, s2 2 3, s2 3 4, s3 0 1 2,
+    s3 0 1 3, s3 0 1 3, s3 0 1 4, s3 0 2 4, s3 2 3 4, s3 2 3 4, s3 2 3 4, s4 0 1 2 3, s4 0 1 2 4,
+    s4 0 1 2 4, s4 0 1 3 4, s4 0 1 3 4, s4 1 2 3 4, s5 0 1 2 3 4, s5 0 1 2 3 4, s5 0 1 2 3 4,
     s5 0 1 2 3 4
   ],
-  frame! [3, 4, 4, 4, 6] [
-    s2 0 1,
-    s2 0 2,
-    s2 0 3,
-    s2 1 2,
-    s2 2 3,
-    s2 2 3,
-    s2 3 4,
-    s3 0 1 2,
-    s3 0 1 3,
-    s3 0 1 3,
-    s3 0 1 4,
-    s3 0 2 4,
-    s3 2 3 4,
-    s3 2 3 4,
-    s3 2 3 4,
-    s4 0 1 2 3,
-    s4 0 1 2 4,
-    s4 0 1 2 4,
-    s4 0 1 3 4,
-    s4 0 1 3 4,
-    s4 1 2 3 4,
-    s5 0 1 2 3 4,
-    s5 0 1 2 3 4,
-    s5 0 1 2 3 4,
+  frame! [4, 4, 4, 4, 4] [ s2 0 1, s2 0 2, s2 0 3, s2 0 4, s2 1 2, s2 1 3, s2 1 4, s2 2 3, s2 2 4,
+    s2 3 4, s3 1 2 3, s3 1 2 4, s3 1 3 4, s3 2 3 4, s4 0 1 2 3, s4 0 1 2 3, s4 0 1 2 4,
+    s4 0 1 2 4, s4 0 1 3 4, s4 0 1 3 4, s4 0 2 3 4, s4 0 2 3 4, s4 1 2 3 4, s5 0 1 2 3 4,
     s5 0 1 2 3 4
   ],
-  frame! [4, 4, 4, 4, 4] [
-    s2 0 1,
-    s2 0 2,
-    s2 0 3,
-    s2 0 4,
-    s2 1 2,
-    s2 1 3,
-    s2 1 4,
-    s2 2 3,
-    s2 2 4,
-    s2 3 4,
-    s3 1 2 3,
-    s3 1 2 4,
-    s3 1 3 4,
-    s3 2 3 4,
-    s4 0 1 2 3,
-    s4 0 1 2 3,
-    s4 0 1 2 4,
-    s4 0 1 2 4,
-    s4 0 1 3 4,
-    s4 0 1 3 4,
-    s4 0 2 3 4,
-    s4 0 2 3 4,
-    s4 1 2 3 4,
-    s5 0 1 2 3 4,
-    s5 0 1 2 3 4
-  ],
-  frame! [4, 4, 4, 4, 6] [
-    s2 0 1,
-    s2 0 2,
-    s2 0 3,
-    s2 0 3,
-    s2 1 2,
-    s2 1 3,
-    s2 2 3,
-    s3 0 1 2,
-    s3 0 1 2,
-    s3 0 1 4,
-    s3 0 2 4,
-    s3 0 3 4,
-    s3 1 2 3,
-    s3 1 2 4,
-    s3 1 3 4,
-    s3 2 3 4,
-    s4 0 1 2 3,
+  frame! [4, 4, 4, 4, 6] [ s2 0 1, s2 0 2, s2 0 3, s2 0 3, s2 1 2, s2 1 3, s2 2 3, s3 0 1 2,
+    s3 0 1 2, s3 0 1 4, s3 0 2 4, s3 0 3 4, s3 1 2 3, s3 1 2 4, s3 1 3 4, s3 2 3 4, s4 0 1 2 3,
     s4 0 1 2 4,
     s4 0 1 3 4,
     s4 0 1 3 4,
@@ -513,34 +267,9 @@ def exactSmallFrames : List FrameSpec :=
     s5 0 1 2 3 4,
     s5 0 1 2 3 4
   ],
-  frame! [5, 6, 6, 6, 6] [
-    s2 0 1,
-    s2 0 1,
-    s2 0 2,
-    s2 0 3,
-    s2 0 4,
-    s2 1 2,
-    s2 1 2,
-    s2 1 3,
-    s2 2 3,
-    s2 2 3,
-    s2 2 4,
-    s2 3 4,
-    s3 0 1 3,
-    s3 0 1 3,
-    s3 0 1 4,
-    s3 0 2 4,
-    s3 0 3 4,
-    s3 1 3 4,
-    s3 1 3 4,
-    s3 2 3 4,
-    s3 2 3 4,
-    s3 2 3 4,
-    s4 0 1 2 3,
-    s4 0 1 2 3,
-    s4 0 1 2 4,
-    s4 0 1 2 4,
-    s4 0 1 2 4,
+  frame! [5, 6, 6, 6, 6] [ s2 0 1, s2 0 1, s2 0 2, s2 0 3, s2 0 4, s2 1 2, s2 1 2, s2 1 3, s2 2 3,
+    s2 2 3, s2 2 4, s2 3 4, s3 0 1 3, s3 0 1 3, s3 0 1 4, s3 0 2 4, s3 0 3 4, s3 1 3 4, s3 1 3 4,
+    s3 2 3 4, s3 2 3 4, s3 2 3 4, s4 0 1 2 3, s4 0 1 2 3, s4 0 1 2 4, s4 0 1 2 4, s4 0 1 2 4,
     s5 0 1 2 3 4,
     s5 0 1 2 3 4,
     s5 0 1 2 3 4,
@@ -550,35 +279,9 @@ def exactSmallFrames : List FrameSpec :=
     s5 0 1 2 3 4,
     s5 0 1 2 3 4
   ],
-  frame! [6, 6, 6, 6, 6] [
-    s2 0 1,
-    s2 0 2,
-    s2 0 3,
-    s2 0 4,
-    s2 0 4,
-    s2 0 4,
-    s2 1 2,
-    s2 1 3,
-    s2 1 4,
-    s2 2 3,
-    s2 2 4,
-    s2 3 4,
-    s3 0 1 2,
-    s3 0 1 2,
-    s3 0 1 3,
-    s3 0 1 3,
-    s3 0 2 3,
-    s3 0 2 3,
-    s3 1 2 3,
-    s3 1 2 3,
-    s3 1 2 4,
-    s3 1 2 4,
-    s3 1 3 4,
-    s3 1 3 4,
-    s3 2 3 4,
-    s3 2 3 4,
-    s4 0 1 2 4,
-    s4 0 1 2 4,
+  frame! [6, 6, 6, 6, 6] [ s2 0 1, s2 0 2, s2 0 3, s2 0 4, s2 0 4, s2 0 4, s2 1 2, s2 1 3, s2 1 4,
+    s2 2 3, s2 2 4, s2 3 4, s3 0 1 2, s3 0 1 2, s3 0 1 3, s3 0 1 3, s3 0 2 3, s3 0 2 3, s3 1 2 3,
+    s3 1 2 3, s3 1 2 4, s3 1 2 4, s3 1 3 4, s3 1 3 4, s3 2 3 4, s3 2 3 4, s4 0 1 2 4, s4 0 1 2 4,
     s4 0 1 3 4,
     s4 0 1 3 4,
     s4 0 2 3 4,
@@ -590,34 +293,9 @@ def exactSmallFrames : List FrameSpec :=
     s5 0 1 2 3 4,
     s5 0 1 2 3 4
   ],
-  frame! [6, 6, 6, 6, 10] [
-    s2 0 1,
-    s2 0 1,
-    s2 0 2,
-    s2 0 2,
-    s2 0 3,
-    s2 0 3,
-    s2 1 2,
-    s2 1 2,
-    s2 1 3,
-    s2 1 3,
-    s2 2 3,
-    s2 2 3,
-    s3 0 1 2,
-    s3 0 1 3,
-    s3 0 1 3,
-    s3 0 1 4,
-    s3 0 2 3,
-    s3 0 2 4,
-    s3 0 3 4,
-    s3 1 2 3,
-    s3 1 2 4,
-    s3 1 2 4,
-    s3 1 3 4,
-    s3 2 3 4,
-    s3 2 3 4,
-    s4 0 1 2 3,
-    s4 0 1 2 4,
+  frame! [6, 6, 6, 6, 10] [ s2 0 1, s2 0 1, s2 0 2, s2 0 2, s2 0 3, s2 0 3, s2 1 2, s2 1 2,
+    s2 1 3, s2 1 3, s2 2 3, s2 2 3, s3 0 1 2, s3 0 1 3, s3 0 1 3, s3 0 1 4, s3 0 2 3, s3 0 2 4,
+    s3 0 3 4, s3 1 2 3, s3 1 2 4, s3 1 2 4, s3 1 3 4, s3 2 3 4, s3 2 3 4, s4 0 1 2 3, s4 0 1 2 4,
     s4 0 1 2 4,
     s4 0 1 2 4,
     s4 0 1 3 4,
@@ -634,33 +312,9 @@ def exactSmallFrames : List FrameSpec :=
     s5 0 1 2 3 4,
     s5 0 1 2 3 4
   ],
-  frame! [6, 6, 6, 6, 11] [
-    s2 0 1,
-    s2 0 1,
-    s2 0 2,
-    s2 0 2,
-    s2 0 3,
-    s2 0 3,
-    s2 1 2,
-    s2 1 2,
-    s2 1 3,
-    s2 1 3,
-    s2 2 3,
-    s2 2 3,
-    s3 0 1 2,
-    s3 0 1 2,
-    s3 0 1 3,
-    s3 0 1 3,
-    s3 0 2 3,
-    s3 1 2 3,
-    s3 1 2 3,
-    s4 0 1 2 4,
-    s4 0 1 2 4,
-    s4 0 1 2 4,
-    s4 0 1 2 4,
-    s4 0 1 2 4,
-    s4 0 1 3 4,
-    s4 0 1 3 4,
+  frame! [6, 6, 6, 6, 11] [ s2 0 1, s2 0 1, s2 0 2, s2 0 2, s2 0 3, s2 0 3, s2 1 2, s2 1 2,
+    s2 1 3, s2 1 3, s2 2 3, s2 2 3, s3 0 1 2, s3 0 1 2, s3 0 1 3, s3 0 1 3, s3 0 2 3, s3 1 2 3,
+    s3 1 2 3, s4 0 1 2 4, s4 0 1 2 4, s4 0 1 2 4, s4 0 1 2 4, s4 0 1 2 4, s4 0 1 3 4, s4 0 1 3 4,
     s4 0 1 3 4,
     s4 0 1 3 4,
     s4 0 1 3 4,
@@ -678,33 +332,9 @@ def exactSmallFrames : List FrameSpec :=
     s5 0 1 2 3 4,
     s5 0 1 2 3 4
   ],
-  frame! [6, 6, 6, 6, 12] [
-    s2 0 1,
-    s2 0 1,
-    s2 0 2,
-    s2 0 2,
-    s2 0 3,
-    s2 0 3,
-    s2 1 2,
-    s2 1 2,
-    s2 1 3,
-    s2 1 3,
-    s2 2 3,
-    s2 2 3,
-    s3 0 1 2,
-    s3 0 1 2,
-    s3 0 1 3,
-    s3 0 1 3,
-    s3 0 2 3,
-    s3 0 2 3,
-    s3 1 2 3,
-    s3 1 2 3,
-    s4 0 1 2 4,
-    s4 0 1 2 4,
-    s4 0 1 2 4,
-    s4 0 1 2 4,
-    s4 0 1 2 4,
-    s4 0 1 2 4,
+  frame! [6, 6, 6, 6, 12] [ s2 0 1, s2 0 1, s2 0 2, s2 0 2, s2 0 3, s2 0 3, s2 1 2, s2 1 2,
+    s2 1 3, s2 1 3, s2 2 3, s2 2 3, s3 0 1 2, s3 0 1 2, s3 0 1 3, s3 0 1 3, s3 0 2 3, s3 0 2 3,
+    s3 1 2 3, s3 1 2 3, s4 0 1 2 4, s4 0 1 2 4, s4 0 1 2 4, s4 0 1 2 4, s4 0 1 2 4, s4 0 1 2 4,
     s4 0 1 3 4,
     s4 0 1 3 4,
     s4 0 1 3 4,
@@ -724,33 +354,9 @@ def exactSmallFrames : List FrameSpec :=
     s4 1 2 3 4,
     s4 1 2 3 4
   ],
-  frame! [6, 6, 6, 6, 13] [
-    s2 0 1,
-    s2 0 1,
-    s2 0 2,
-    s2 0 2,
-    s2 0 3,
-    s2 0 3,
-    s2 1 2,
-    s2 1 2,
-    s2 1 3,
-    s2 1 3,
-    s2 2 3,
-    s2 2 3,
-    s3 0 1 2,
-    s3 0 1 2,
-    s3 0 1 3,
-    s3 0 1 3,
-    s3 0 2 3,
-    s3 0 2 3,
-    s3 1 2 3,
-    s3 1 2 3,
-    s4 0 1 2 4,
-    s4 0 1 2 4,
-    s4 0 1 2 4,
-    s4 0 1 2 4,
-    s4 0 1 2 4,
-    s4 0 1 2 4,
+  frame! [6, 6, 6, 6, 13] [ s2 0 1, s2 0 1, s2 0 2, s2 0 2, s2 0 3, s2 0 3, s2 1 2, s2 1 2,
+    s2 1 3, s2 1 3, s2 2 3, s2 2 3, s3 0 1 2, s3 0 1 2, s3 0 1 3, s3 0 1 3, s3 0 2 3, s3 0 2 3,
+    s3 1 2 3, s3 1 2 3, s4 0 1 2 4, s4 0 1 2 4, s4 0 1 2 4, s4 0 1 2 4, s4 0 1 2 4, s4 0 1 2 4,
     s4 0 1 3 4,
     s4 0 1 3 4,
     s4 0 1 3 4,
@@ -774,15 +380,7 @@ def exactSmallFrames : List FrameSpec :=
 
 /-- The explicit boosters listed in Appendix B. -/
 def boosters : List FrameSpec :=
-[
-  frame! [2, 2, 2, 2, 2, 2, 3] [
-    s2 0 2,
-    s2 0 4,
-    s2 1 3,
-    s2 1 5,
-    s2 2 4,
-    s2 3 5,
-    s4 0 1 2 6,
+[ frame! [2, 2, 2, 2, 2, 2, 3] [ s2 0 2, s2 0 4, s2 1 3, s2 1 5, s2 2 4, s2 3 5, s4 0 1 2 6,
     s4 0 1 3 4,
     s4 0 1 5 6,
     s4 0 2 3 5,
@@ -799,14 +397,7 @@ def boosters : List FrameSpec :=
     s7 0 1 2 3 4 5 6,
     s7 0 1 2 3 4 5 6
   ],
-  frame! [2, 2, 2, 2, 2, 2, 2, 2] [
-    s2 0 4,
-    s2 1 5,
-    s2 2 6,
-    s2 3 7,
-    s3 0 1 6,
-    s3 0 2 3,
-    s3 0 5 7,
+  frame! [2, 2, 2, 2, 2, 2, 2, 2] [ s2 0 4, s2 1 5, s2 2 6, s2 3 7, s3 0 1 6, s3 0 2 3, s3 0 5 7,
     s3 1 2 7,
     s3 1 3 4,
     s3 2 4 5,
@@ -827,14 +418,7 @@ def boosters : List FrameSpec :=
     s8 0 1 2 3 4 5 6 7,
     s8 0 1 2 3 4 5 6 7
   ],
-  frame! [2, 2, 2, 3, 4, 4] [
-    s2 0 1,
-    s2 0 2,
-    s2 1 2,
-    s3 0 1 3,
-    s3 0 1 4,
-    s3 0 2 3,
-    s3 1 2 3,
+  frame! [2, 2, 2, 3, 4, 4] [ s2 0 1, s2 0 2, s2 1 2, s3 0 1 3, s3 0 1 4, s3 0 2 3, s3 1 2 3,
     s3 1 2 5,
     s3 1 3 4,
     s3 1 4 5,
@@ -851,14 +435,7 @@ def boosters : List FrameSpec :=
     s6 0 1 2 3 4 5,
     s6 0 1 2 3 4 5
   ],
-  frame! [2, 2, 2, 3, 4, 6] [
-    s2 0 1,
-    s2 0 2,
-    s2 1 2,
-    s2 3 4,
-    s3 0 1 3,
-    s3 0 2 3,
-    s3 1 2 3,
+  frame! [2, 2, 2, 3, 4, 6] [ s2 0 1, s2 0 2, s2 1 2, s2 3 4, s3 0 1 3, s3 0 2 3, s3 1 2 3,
     s4 0 1 2 4,
     s4 0 1 2 4,
     s4 0 1 3 4,
@@ -877,32 +454,9 @@ def boosters : List FrameSpec :=
     s5 1 2 3 4 5,
     s5 1 2 3 4 5
   ],
-  frame! [3, 4, 4, 4, 4, 4, 4, 4] [
-    s2 1 2,
-    s2 1 7,
-    s2 2 3,
-    s2 3 4,
-    s2 4 5,
-    s2 5 6,
-    s2 6 7,
-    s3 0 1 3,
-    s3 0 1 4,
-    s3 0 1 5,
-    s3 0 1 6,
-    s3 0 2 4,
-    s3 0 2 5,
-    s3 0 2 6,
-    s3 0 2 7,
-    s3 0 3 5,
-    s3 0 3 6,
-    s3 0 3 7,
-    s3 0 4 6,
-    s3 0 4 7,
-    s3 0 5 7,
-    s3 1 2 4,
-    s3 1 3 7,
-    s3 1 5 6,
-    s3 2 3 5,
+  frame! [3, 4, 4, 4, 4, 4, 4, 4] [ s2 1 2, s2 1 7, s2 2 3, s2 3 4, s2 4 5, s2 5 6, s2 6 7,
+    s3 0 1 3, s3 0 1 4, s3 0 1 5, s3 0 1 6, s3 0 2 4, s3 0 2 5, s3 0 2 6, s3 0 2 7, s3 0 3 5,
+    s3 0 3 6, s3 0 3 7, s3 0 4 6, s3 0 4 7, s3 0 5 7, s3 1 2 4, s3 1 3 7, s3 1 5 6, s3 2 3 5,
     s3 2 6 7,
     s3 3 4 6,
     s3 4 5 7,
@@ -929,24 +483,8 @@ def boosters : List FrameSpec :=
     s7 0 2 3 4 5 6 7,
     s7 1 2 3 4 5 6 7
   ],
-  frame! [4, 4, 4, 4, 4, 4, 4, 4] [
-    s2 0 2,
-    s2 0 4,
-    s2 0 4,
-    s2 0 6,
-    s2 1 3,
-    s2 1 5,
-    s2 1 5,
-    s2 1 7,
-    s2 2 4,
-    s2 2 6,
-    s2 2 6,
-    s2 3 5,
-    s2 3 7,
-    s2 3 7,
-    s2 4 6,
-    s2 5 7,
-    s4 0 1 2 3,
+  frame! [4, 4, 4, 4, 4, 4, 4, 4] [ s2 0 2, s2 0 4, s2 0 4, s2 0 6, s2 1 3, s2 1 5, s2 1 5,
+    s2 1 7, s2 2 4, s2 2 6, s2 2 6, s2 3 5, s2 3 7, s2 3 7, s2 4 6, s2 5 7, s4 0 1 2 3,
     s4 0 1 2 7,
     s4 0 1 3 6,
     s4 0 1 4 5,
@@ -984,13 +522,7 @@ def boosters : List FrameSpec :=
     s8 0 1 2 3 4 5 6 7,
     s8 0 1 2 3 4 5 6 7
   ],
-  frame! [1, 4, 4, 4, 4, 4, 4, 4, 4] [
-    s2 1 5,
-    s2 2 6,
-    s2 3 7,
-    s2 4 8,
-    s3 0 1 3,
-    s3 0 1 7,
+  frame! [1, 4, 4, 4, 4, 4, 4, 4, 4] [ s2 1 5, s2 2 6, s2 3 7, s2 4 8, s3 0 1 3, s3 0 1 7,
     s3 0 2 4,
     s3 0 2 8,
     s3 0 3 5,
@@ -1344,27 +876,27 @@ lemma card_filter_univ_get_eq_countP_prop {α : Type*} (l : List α)
 lemma card_filter_univ_multiset_toList_eq_countP_prop {α : Type*}
     (m : Multiset α) (p : α → Prop) [DecidablePred p] :
     ((Finset.univ : Finset (Fin m.card)).filter fun i =>
-      p (m.toList.get ⟨i.1, by rw [Multiset.length_toList]; exact i.2⟩)).card =
+      p (m.toList.get ⟨i.val, by rw [Multiset.length_toList]; exact i.isLt⟩)).card =
         m.toList.countP (fun a => decide (p a)) := by
   have hcard :
       ((Finset.univ : Finset (Fin m.card)).filter fun i =>
-        p (m.toList.get ⟨i.1, by rw [Multiset.length_toList]; exact i.2⟩)).card =
+        p (m.toList.get ⟨i.val, by rw [Multiset.length_toList]; exact i.isLt⟩)).card =
       ((Finset.univ : Finset (Fin m.toList.length)).filter fun i =>
         p (m.toList.get i)).card := by
     apply Finset.card_bij
-      (fun i _ => (⟨i.1, by rw [Multiset.length_toList]; exact i.2⟩ :
+      (fun i _ => (⟨i.val, by rw [Multiset.length_toList]; exact i.isLt⟩ :
         Fin m.toList.length))
     · simp_all
     · intro i _ j _ hij
       apply Fin.ext
-      exact congrArg (fun x : Fin m.toList.length => x.1) hij
+      exact congrArg (fun x : Fin m.toList.length => x.val) hij
     · intro j hj
-      refine ⟨(⟨j.1, by rw [← Multiset.length_toList]; exact j.2⟩ : Fin m.card), ?_, ?_⟩
+      refine ⟨(⟨j.val, by rw [← Multiset.length_toList]; exact j.isLt⟩ : Fin m.card), ?_, ?_⟩
       · simpa using hj
       · rfl
   calc
     ((Finset.univ : Finset (Fin m.card)).filter fun i =>
-      p (m.toList.get ⟨i.1, by rw [Multiset.length_toList]; exact i.2⟩)).card
+      p (m.toList.get ⟨i.val, by rw [Multiset.length_toList]; exact i.isLt⟩)).card
         = ((Finset.univ : Finset (Fin m.toList.length)).filter fun i =>
             p (m.toList.get i)).card := hcard
     _ = m.toList.countP (fun a => decide (p a)) :=
@@ -1373,9 +905,17 @@ lemma card_filter_univ_multiset_toList_eq_countP_prop {α : Type*}
 private lemma card_filter_univ_get_eq_countP_cast {α : Type*} (l : List α)
     {n : ℕ} (h : n = l.length) (p : α → Bool) :
     ((Finset.univ : Finset (Fin n)).filter fun i =>
-      p (l.get ⟨i.1, by simpa [h] using i.2⟩)).card = l.countP p := by
+      p (l.get ⟨i.val, by simpa [h] using i.isLt⟩)).card = l.countP p := by
   subst h
   simpa using card_filter_univ_get_eq_countP l p
+
+private lemma omegaCount_eq_filter_supportPatternAt {t : ℕ}
+    (F : Multiset (SupportPattern t)) (T I : Finset (Fin t)) :
+    omegaCount F T I =
+      ((Finset.univ : Finset (Fin F.card)).filter fun s =>
+        (supportPatternAt F s).val ⊆ T ∧
+          (((supportPatternAt F s).val ∩ I).card = 1)).card := by
+  rfl
 
 lemma omegaCount_coe_eq_countP {t : ℕ} (l : List (SupportPattern t))
     (T I : Finset (Fin t)) :
@@ -1388,17 +928,16 @@ lemma omegaCount_coe_eq_countP {t : ℕ} (l : List (SupportPattern t))
   calc
     omegaCount (l : Multiset (SupportPattern t)) T I =
         m.toList.countP
-          (fun S : SupportPattern t => decide (S.1 ⊆ T ∧ ((S.1 ∩ I).card = 1))) := by
-      unfold omegaCount supportSetAt
-      unfold supportPatternAt
+          (fun S : SupportPattern t => decide (S.val ⊆ T ∧ ((S.val ∩ I).card = 1))) := by
+      rw [omegaCount_eq_filter_supportPatternAt]
       change ((Finset.univ : Finset (Fin m.card)).filter fun i =>
-        (m.toList.get ⟨i.1, by rw [Multiset.length_toList]; exact i.2⟩).1 ⊆ T ∧
+        (m.toList.get ⟨i.val, by rw [Multiset.length_toList]; exact i.isLt⟩).val ⊆ T ∧
           (((m.toList.get
-            ⟨i.1, by rw [Multiset.length_toList]; exact i.2⟩).1 ∩ I).card = 1)).card =
+            ⟨i.val, by rw [Multiset.length_toList]; exact i.isLt⟩).val ∩ I).card = 1)).card =
         m.toList.countP
-          (fun S : SupportPattern t => decide (S.1 ⊆ T ∧ ((S.1 ∩ I).card = 1)))
+          (fun S : SupportPattern t => decide (S.val ⊆ T ∧ ((S.val ∩ I).card = 1)))
       exact card_filter_univ_multiset_toList_eq_countP_prop m
-        (fun S : SupportPattern t => S.1 ⊆ T ∧ ((S.1 ∩ I).card = 1))
+        (fun S : SupportPattern t => S.val ⊆ T ∧ ((S.val ∩ I).card = 1))
     _ = m.toList.countP (frameWitnesses T I) := by
       unfold frameWitnesses
       simp
@@ -1433,14 +972,14 @@ private theorem FrameSpec.isValid_of_complement_checks (spec : FrameSpec)
       unfold FrameSpec.countWitnesses
       apply List.countP_mono_left
       intro S _ hS
-      have hWitness : S.1 ⊆ T ∧ (S.1 ∩ I).card = 1 := by
+      have hWitness : S.val ⊆ T ∧ (S.val ∩ I).card = 1 := by
         simpa [frameWitnesses] using of_decide_eq_true hS
       apply decide_eq_true
       constructor
-      · exact Finset.subset_univ S.1
-      · rw [show S.1 ∩ Uᶜ = S.1 ∩ I by
+      · exact Finset.subset_univ S.val
+      · rw [show S.val ∩ Uᶜ = S.val ∩ I by
           ext i
-          by_cases hi : i ∈ S.1
+          by_cases hi : i ∈ S.val
           · simp [hi, U, hWitness.1 hi]
           · simp [hi]]
         exact hWitness.2
@@ -1467,7 +1006,7 @@ private theorem bit_testBit_gt {n i : Nat} (hi : n < i) :
 
 /-- The frame coordinates selected by a natural-number bit mask. -/
 def maskFinset (spec : FrameSpec) (mask : Nat) : Finset (Fin spec.t) :=
-  Finset.univ.filter fun i => mask.testBit i.1
+  Finset.univ.filter fun i => mask.testBit i.val
 
 /-- Recursively check the maximal witness set for each right-hand side support mask. -/
 def checkComplementMasksDown (spec : FrameSpec) : Nat → Nat → Bool
@@ -1483,7 +1022,7 @@ private theorem checkComplementMasksDown_sound (spec : FrameSpec) :
       (∀ i < n, mask.testBit i = false) →
       checkComplementMasksDown spec n mask = true →
       ∀ U : Finset (Fin spec.t),
-        (∀ i : Fin spec.t, n ≤ i.1 → mask.testBit i.1 = decide (i ∈ U)) →
+        (∀ i : Fin spec.t, n ≤ i.val → mask.testBit i.val = decide (i ∈ U)) →
         spec.countWitnesses Finset.univ Uᶜ ≤ U.sum spec.cap := by
   intro n
   induction n with
@@ -1510,14 +1049,14 @@ private theorem checkComplementMasksDown_sound (spec : FrameSpec) :
           simp
         · exact hcases.2
         · intro j hj
-          by_cases hEq : j.1 = n
+          by_cases hEq : j.val = n
           · have hj0 : j = i0 := by
               apply Fin.ext
               simpa using hEq
             subst hj0
             rw [Nat.testBit_lor, hzero n (Nat.lt_succ_self n), bit_testBit_self]
             simp [hi]
-          · have hgt : n < j.1 := by omega
+          · have hgt : n < j.val := by omega
             rw [Nat.testBit_lor, hrep j (by omega), bit_testBit_gt hgt]
             simp
       · apply ih mask hn'
@@ -1525,7 +1064,7 @@ private theorem checkComplementMasksDown_sound (spec : FrameSpec) :
           exact hzero i (Nat.lt_trans hil (Nat.lt_succ_self n))
         · exact hcases.1
         · intro j hj
-          by_cases hEq : j.1 = n
+          by_cases hEq : j.val = n
           · have hj0 : j = i0 := by
               apply Fin.ext
               simpa using hEq

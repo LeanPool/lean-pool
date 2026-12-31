@@ -185,14 +185,14 @@ theorem finite_torus_every_power (r : ℕ) (p : C(UnitAddTorus (Fin r), ℝ))
     exact mul_left_cancel₀ (by positivity : (2*Real.pi)≠0) he
   have H : ∀ x,phaseExp ((n:ℝ)*q x)=∑' k,c k*χ x (F k) := by
     intro x
-    rw [phaseExp_nsmul,show phaseExp (q x)=f (line v x) from hlift _,←ContinuousMap.pow_apply]
+    rw [phaseExp_nsmul,show phaseExp (q x)=f (line v x) from hlift _,←pow_apply]
     exact torus_series_identity (f^n) v hs x
   have he := real_frequency_bound c F hF hs _ (uniform_scaled q hq (n:ℝ)) H t
   rw [defect_scale q hq,abs_of_nonneg (Nat.cast_nonneg n)] at he
   have hM : 1≤∑' k,‖c k‖ := by
     have hnorm : ∀ k, ‖c k*χ 0 (F k)‖=‖c k‖ := by intro k; rw [norm_mul,χ_norm,mul_one]
     have hh := norm_tsum_le_tsum_norm (show Summable (fun k=>‖c k*χ 0 (F k)‖) by
-        simpa only [hnorm,c,ContinuousMap.coe_pow] using hs)
+        simpa only [hnorm,c,FunLike.coe_pow] using hs)
     rw [←H 0] at hh
     unfold phaseExp at hh
     simp only [Complex.norm_exp,Complex.mul_re,Complex.ofReal_re,Complex.ofReal_im,Complex.I_re,

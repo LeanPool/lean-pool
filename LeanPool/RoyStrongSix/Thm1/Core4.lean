@@ -53,10 +53,10 @@ theorem exists_nf : ∃ K : IntermediateField ℚ ℂ, FiniteDimensional ℚ K �
     |>.to_subtype
     refine IntermediateField.finiteDimensional_adjoin fun z hz => ?_
     obtain ⟨x, rfl⟩ := hz
-    exact (mem_algebraicClosure_iff.mp (dataFam D wb x).2).isIntegral
+    exact (mem_algebraicClosure_iff.mp (dataFam D wb x).property).isIntegral
   · rw [IntermediateField.adjoin_le_iff]
     rintro _ ⟨x, rfl⟩
-    exact (dataFam D wb x).2
+    exact (dataFam D wb x).property
 
 section K
 
@@ -126,7 +126,7 @@ theorem Row.word_length {TJ S : ℕ} (r : Row t ℓ TJ S) : r.word.length < TJ :
   simp [Row.word]
 
 theorem Row.pt_le {TJ S : ℕ} (r : Row t ℓ TJ S) (i : Fin ℓ) : r.pt i ≤ S :=
-  Nat.lt_succ_iff.mp (r.2 i).2
+  Nat.lt_succ_iff.mp (r.2 i).isLt
 
 /-- **Arithmetic of the entries.** With a common denominator `δ` and a house bound `Hd ≥ 1` of
 the data, each entry `A` of the `K`-matrix satisfies:
@@ -149,7 +149,8 @@ theorem KMatrix_bounds [NumberField K] (δ : ℕ) {Hd : ℝ} (hHd : 1 ≤ Hd)
   have hlen : l.length < TJ := by rw [hl, List.length_map]; exact r.word_length
   have hA : (0 : ℝ) ≤ Hd := by linarith
   have hgood := good_invDers (good_monomial (K := K) m.exps (D0 := L0) (D1 := L1)
-      (by simpa [Mono.exps_inl] using m.2.1) (by simpa [Mono.exps_inr] using m.2.2) δ) l hA
+      (by simpa [Mono.exps_inl] using m.property.1) (by simpa [Mono.exps_inr] using m.property.2) δ)
+          l hA
     (fun w hw i => by
       obtain ⟨j, -, rfl⟩ := List.mem_map.mp hw; exact hδw1 j i)
     (fun w hw i => by

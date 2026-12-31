@@ -39,7 +39,7 @@ theorem drivenWalk_eq_self_of_cycCF (hx : x ∈ CycCF β) (hβ : 0 < β) :
   obtain ⟨hdr, -, hno⟩ := hx
   refine ⟨?_, ?_⟩
   · refine le_iInf fun k => ?_
-    have hk := k.2.1
+    have hk := k.property.1
     exact_mod_cast le_nat_mul hk
   · have hβx : β ∉ CDisc x := by simpa using hno 1 le_rfl
     have hD : ∀ t, 0 < t → t ≤ β →

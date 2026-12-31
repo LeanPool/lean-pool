@@ -41,7 +41,7 @@ theorem coeff_aeval_positiveSeries (p : Polynomial ℚ) (u : ℕ → A) (n : ℕ
   | monomial j r =>
     rw [Polynomial.aeval_monomial, ← Algebra.smul_def, coeff_smul, coeff_positiveSeries_pow]
     simp only [Polynomial.coeff_monomial_apply, ite_smul, zero_smul]
-    rw [sum_ite_eq]
+    rw [sum_ite_eq']
     split_ifs with hj
     · rfl
     · rw [positivePowerCoeff_eq_zero_of_lt u j n (by

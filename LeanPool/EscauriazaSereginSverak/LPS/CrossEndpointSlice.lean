@@ -51,7 +51,7 @@ theorem lps_endpoint_relative_convection_slice
   have htri := lps_slice_trilinear_bound_infinite hw2
     huMeas hDw2.aestronglyMeasurable
     (fun i j => (hDw2.eval i).eval j)
-    (by simpa only [memLp_iff] using huInf.eLpNorm_lt_top)
+    huInf.eLpNorm_lt_top
   exact ⟨hrelative, htri⟩
 
 end ESS

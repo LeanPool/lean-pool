@@ -189,18 +189,18 @@ theorem remote_of_mem_two_exterior (hX : PolytopeSet X) (h4 : finrank ℝ (vecto
   obtain ⟨hxG₀, hyG₀, -, -⟩ := remote_spec hX h4 hR hxy hext hG₀.1 hG₀.2.1 hG₀.2.2
   obtain ⟨i₀, hi₀⟩ := e.surjective ⟨G₀, le_of_mem_of_mem hKseg hxG₀ hyG₀, hG₀.1⟩
   -- remoteness propagates from `H_i` to `H_{i+1}`
-  have step : ∀ i, ((e i).1.rank = 4 ∧ (e i).1 ≠ R ∧
-        ∀ C : Face X, C.rank = 3 → C ≤ R → ¬ C ≤ (e i).1) →
-      ((e (i + 1)).1.rank = 4 ∧ (e (i + 1)).1 ≠ R ∧
-        ∀ C : Face X, C.rank = 3 → C ≤ R → ¬ C ≤ (e (i + 1)).1) := by
+  have step : ∀ i, ((e i).val.rank = 4 ∧ (e i).val ≠ R ∧
+        ∀ C : Face X, C.rank = 3 → C ≤ R → ¬ C ≤ (e i).val) →
+      ((e (i + 1)).val.rank = 4 ∧ (e (i + 1)).val ≠ R ∧
+        ∀ C : Face X, C.rank = 3 → C ≤ R → ¬ C ≤ (e (i + 1)).val) := by
     intro i hi
     obtain ⟨hH4, hHR, hrem⟩ := hi
     obtain ⟨T, hKT, hT, hTeq⟩ := he i
-    have hTH : T ≤ (e i).1 := fun z hz ↦ (hTeq ▸ hz : z ∈ ((e i).1 : Set E) ∩ (e (i + 1)).1).1
-    have hTH' : T ≤ (e (i + 1)).1 := fun z hz ↦ (hTeq ▸ hz : z ∈ ((e i).1 : Set E) ∩ (e
-      (i + 1)).1).2
-    have hT3 : T.rank = 3 := by have := (e i).2.2; omega
-    have hTne : T ≠ (e i).1 := fun h ↦ by rw [h] at hT3; omega
+    have hTH : T ≤ (e i).val := fun z hz ↦ (hTeq ▸ hz : z ∈ ((e i).val : Set E) ∩ (e (i + 1)).val).1
+    have hTH' : T ≤ (e (i + 1)).val := fun z hz ↦ (hTeq ▸ hz : z ∈ ((e i).val : Set E) ∩ (e
+      (i + 1)).val).2
+    have hT3 : T.rank = 3 := by have := (e i).property.2; omega
+    have hTne : T ≠ (e i).val := fun h ↦ by rw [h] at hT3; omega
     obtain ⟨a, b, hab, haU, hbU, -, hV, -⟩ :=
       exists_selectedEdge_of_remote hX h4 hR hxy hext hH4 hHR hrem
     have hxT : x ∈ (T : Set E) := hKT hxK
@@ -212,11 +212,11 @@ theorem remote_of_mem_two_exterior (hX : PolytopeSet X) (h4 : finrank ℝ (vecto
       exact mem_extremePoints_face.2 ⟨hTH hvT, hvX⟩
     have hnot : ¬ (a ∈ extremePoints ℝ (T : Set E) ∧ b ∈ extremePoints ℝ (T : Set E)) := by
       rintro ⟨haT, hbT⟩
-      have hsub : extremePoints ℝ ((e i).1 : Set E) ⊆ (T : Set E) := by
+      have hsub : extremePoints ℝ ((e i).val : Set E) ⊆ (T : Set E) := by
         rw [hV]
         rintro v (rfl | rfl | rfl | rfl)
         exacts [hxT, hyT, mem_extremePoints_face.1 haT |>.1, mem_extremePoints_face.1 hbT |>.1]
-      have hle : (e i).1 ≤ T := coe_le_of_extremePoints_subset hX (e i).1 T.isFaceOf.convex hsub
+      have hle : (e i).val ≤ T := coe_le_of_extremePoints_subset hX (e i).val T.isFaceOf.convex hsub
       exact hTne (le_antisymm hTH hle)
     obtain ⟨c, hcU, hcab, hVTc⟩ : ∃ c ∈ U, (c = a ∨ c = b) ∧
         extremePoints ℝ (T : Set E) ⊆ {x, y, c} := by
@@ -234,31 +234,32 @@ theorem remote_of_mem_two_exterior (hX : PolytopeSet X) (h4 : finrank ℝ (vecto
         · exact Or.inr (Or.inl h)
         · exact absurd (h ▸ hv) haT
         · exact Or.inr (Or.inr h)
-    have hcH : c ∈ ((e i).1 : Set E) := by
-      have : c ∈ extremePoints ℝ ((e i).1 : Set E) := by
+    have hcH : c ∈ ((e i).val : Set E) := by
+      have : c ∈ extremePoints ℝ ((e i).val : Set E) := by
         rw [hV]
         rcases hcab with rfl | rfl
         exacts [Or.inr (Or.inr (Or.inl rfl)), Or.inr (Or.inr (Or.inr rfl))]
       exact this.1
     -- a second remote facet `G'` through `c`
     have hcard := natCard_remote_mem_eq_two hX h4 hR hxy hext hsat hU hcU
-    obtain ⟨G', hG'ne, -⟩ := (Nat.card_eq_two_iff' (⟨(e i).1, ⟨hH4, hHR, hrem⟩, hcH⟩ :
+    obtain ⟨G', hG'ne, -⟩ := (Nat.card_eq_two_iff' (⟨(e i).val, ⟨hH4, hHR, hrem⟩, hcH⟩ :
       {G : Face X // (G.rank = 4 ∧ G ≠ R ∧ ∀ C : Face X, C.rank = 3 → C ≤ R → ¬ C ≤ G) ∧
         c ∈ (G : Set E)})).1 hcard
-    obtain ⟨⟨hG'4, hG'R, hG'rem⟩, hcG'⟩ := G'.2
+    obtain ⟨⟨hG'4, hG'R, hG'rem⟩, hcG'⟩ := G'.property
     obtain ⟨hxG', hyG', -, -⟩ := remote_spec hX h4 hR hxy hext hG'4 hG'R hG'rem
-    have hTG' : T ≤ G'.1 := coe_le_of_extremePoints_subset hX T G'.1.isFaceOf.convex (fun v hv ↦ by
+    have hTG' : T ≤ G'.val := coe_le_of_extremePoints_subset hX T G'.val.isFaceOf.convex
+        (fun v hv ↦ by
       rcases hVTc hv with rfl | rfl | rfl
       exacts [hxG', hyG', hcG'])
-    have hH' : (e i).1 ≠ (e (i + 1)).1 := fun h ↦ by
+    have hH' : (e i).val ≠ (e (i + 1)).val := fun h ↦ by
       have := e.injective (Subtype.ext h)
       exact one_ne_zero (left_eq_add.1 this)
-    have hHG' : (e i).1 ≠ G'.1 := fun h ↦ hG'ne (Subtype.ext h.symm)
-    have heq := eq_of_le_facets hX h4 hT3 hTH hTG' hTH' hH4 hG'4 (e (i + 1)).2.2 hHG' hH'
-    exact ⟨(e (i + 1)).2.2, heq ▸ hG'R, heq ▸ hG'rem⟩
+    have hHG' : (e i).val ≠ G'.val := fun h ↦ hG'ne (Subtype.ext h.symm)
+    have heq := eq_of_le_facets hX h4 hT3 hTH hTG' hTH' hH4 hG'4 (e (i + 1)).property.2 hHG' hH'
+    exact ⟨(e (i + 1)).property.2, heq ▸ hG'R, heq ▸ hG'rem⟩
   -- every `H_j` is remote
-  have hall : ∀ k : ℕ, ((e (i₀ + k)).1.rank = 4 ∧ (e (i₀ + k)).1 ≠ R ∧
-      ∀ C : Face X, C.rank = 3 → C ≤ R → ¬ C ≤ (e (i₀ + k)).1) := fun k ↦ by
+  have hall : ∀ k : ℕ, ((e (i₀ + k)).val.rank = 4 ∧ (e (i₀ + k)).val ≠ R ∧
+      ∀ C : Face X, C.rank = 3 → C ≤ R → ¬ C ≤ (e (i₀ + k)).val) := fun k ↦ by
     induction k with
     | zero =>
       rw [Nat.cast_zero, add_zero, hi₀]

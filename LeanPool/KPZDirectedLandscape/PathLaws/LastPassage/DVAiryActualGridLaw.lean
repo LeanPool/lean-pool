@@ -367,13 +367,13 @@ theorem parabolicAiry_grid_slab {k ℓ : ℕ} (hk : 0 < k) (hℓ : 0 < ℓ)
     intro i
     apply Measurable.of_eval
     intro r
-    exact (measurable_pi_apply i).comp ((measurable_pi_apply r).comp measurable_subtype_coe)
+    exact (measurable_pi_apply i).comp ((measurable_pi_apply r).comp measurable_subtypeVal)
   have hg : Measurable g :=
     (measurable_concatenateRows (2 * k) t ht ℓ hℓ).comp htranspose.subtype_mk
   -- Extend the measurable concatenation from its matching subtype for kernel mapping.
   let glue := Function.extend (Subtype.val : M → _) g (fun _ => 0)
   have hglue : Measurable glue :=
-    (MeasurableEmbedding.subtype_coe (measurableSet_matchingGridCells k ℓ t ht
+    (MeasurableEmbedding.subtypeVal (measurableSet_matchingGridCells k ℓ t ht
       hℓ)).measurable_extend
       hg measurable_const
   have hrec (f) (hf : f ∈ M) :
@@ -454,12 +454,12 @@ theorem parabolicAiry_grid_legal {k ℓ : ℕ} (hk : 0 < k) (hℓ : 0 < ℓ)
     exact (Measure.map_apply hH MeasurableSet.univ).trans measure_univ
   -- Compare the included grid marginals and use injectivity of subtype inclusion.
   let p : S → legalGrids k ℓ := fun h => ⟨h.val.1, h.property.1⟩
-  have hp : Measurable p := (measurable_fst.comp measurable_subtype_coe).subtype_mk
-  apply (MeasurableEmbedding.subtype_coe (measurableSet_legalGrids k ℓ)).map_injective
-  rw [Measure.map_map measurable_subtype_coe hp,
+  have hp : Measurable p := (measurable_fst.comp measurable_subtypeVal).subtype_mk
+  apply (MeasurableEmbedding.subtypeVal (measurableSet_legalGrids k ℓ)).map_injective
+  rw [Measure.map_map measurable_subtypeVal hp,
     show Subtype.val ∘ p = Prod.fst ∘ Subtype.val from rfl,
-    ← Measure.map_map measurable_fst measurable_subtype_coe,
-    map_comap_subtype_coe hS, hfull,
+    ← Measure.map_map measurable_fst measurable_subtypeVal,
+    map_comap_subtypeVal hS, hfull,
     map_legalObservationLaw k ℓ t _ (ae_legal_grid k ℓ t _ hstrict),
     Measure.map_map measurable_fst hH]
   rfl

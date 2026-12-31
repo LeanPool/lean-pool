@@ -106,9 +106,9 @@ theorem profileRoot_exists_unit_walk :
 /-- A uniform bound on the unit horizontal tangent charge in the slope chart. -/
 theorem profileRoot_abs_unit_charge_le (μ : PtNorm 1) (t : ℝ) (ht : |t| ≤ 5 / 4) :
     |tangentLine μ t (deriv (slopeCost μ) t) (vtx 1 0 - vtx 0 0)| ≤
-      |slopeCost μ 0| + (5 / 2) * μ.1 (pt2 0 1) := by
-  have hm : 0 ≤ μ.1 (pt2 0 1) := apply_nonneg μ.1 _
-  have hLip : LipschitzWith (μ.1 (pt2 0 1)).toNNReal (slopeCost μ) := by
+      |slopeCost μ 0| + (5 / 2) * μ.val (pt2 0 1) := by
+  have hm : 0 ≤ μ.val (pt2 0 1) := apply_nonneg μ.val _
+  have hLip : LipschitzWith (μ.val (pt2 0 1)).toNNReal (slopeCost μ) := by
     apply LipschitzWith.of_dist_le'
     intro x y
     simpa only [Real.dist_eq] using abs_slopeCost_sub_le μ x y

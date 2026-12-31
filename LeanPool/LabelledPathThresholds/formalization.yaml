@@ -1,0 +1,116 @@
+version: v0.4
+project:
+  name: Fault thresholds for simple paths with prescribed values
+  description: >-
+    A directed traversal carries a binary relation on an arbitrary set of
+    values. Start at a fixed terminal value and apply the relations from
+    the last step of a vertex-simple path back to its start. Call a network
+    full if all values are realized between every ordered pair of different
+    vertices. Fullness on every transversal of a partition into at least
+    two nonempty parts implies fullness after discarding all traversals
+    inside parts. On n vertices, testing every deletion of exactly f vertices
+    for f at most n-2 suffices on any survivor set meeting at least n-f parts,
+    using only traversals between parts. For n at least two and finitely
+    many traversals, the least total number of vertices and failure names
+    whose removal destroys fullness is min(v,n-2+mu). Here v is the least
+    destructive vertex count or infinity, and mu minimizes the number of
+    distinct direct names realizing one query. Traversals sharing a name
+    must share their unordered endpoints.
+  authors:
+  - Ran Baixin
+  responsible_maintainers:
+  - Ranbaixin
+  license: MIT
+classification:
+  arxiv:
+  - math.CO
+automation:
+  methods:
+  - method: agent
+    tool_setup: OpenAI Codex GPT-6 with native subagents
+  notes: >-
+    Ran Baixin (Ranbaixin), Independent Researcher, set the research direction and goals,
+    organized the work, allocated resources, made project decisions, selected results and took
+    responsibility for maintenance and publication. OpenAI Codex running GPT-6 with native
+    research agents produced the mathematical derivations, Lean implementation, exposition,
+    literature search and automated reviews. No human mathematical verification or human peer
+    review is claimed.
+    This port targets Lean 4.36.0 and retains all four independent universe levels.
+review:
+  status: agent-reviewed
+  reviewers:
+  - OpenAI Codex (GPT-6) with native subagents
+  notes: >-
+    Checked the endpoint exchange, arbitrary relations, direct quotas, empty
+    sets of direct names and small-order cases. Local Lean and con-ron
+    replays of the source version accepted the proof. Two local source
+    comparisons matched all three targets. No human mathematical verification or peer review is claimed.
+sources:
+- title: Fault thresholds for simple paths with prescribed values
+  type: original-proof
+  relationship: other
+  note: >-
+    First presentation by this project of the statements about arbitrary
+    traversal relations and grouped failures. Priority is unknown.
+- title: Sparse certificates and removable cycles in l-mixed p-connected graphs
+  type: paper
+  relationship: background
+  note: >-
+    Ordinary mixed connectivity has related special cases without
+    prescribed values. https://egres.elte.hu/tr/egres-04-04.pdf
+- title: Packing paths in digraphs and the Beineke-Harary conjecture
+  type: paper
+  relationship: background
+  note: >-
+    Path packing and mixed connectivity between specified ends.
+    https://arxiv.org/abs/2612.40711v1
+- title: Finding a Path with Two Labels Forbidden in Group-Labeled Graphs
+  type: paper
+  relationship: background
+  note: >-
+    Forbidden path values in group-labeled graphs.
+    https://arxiv.org/abs/1807.00109v2
+- title: The k-disjoint paths problem for group-labelled graphs
+  type: paper
+  relationship: background
+  note: >-
+    Disjoint paths with gains in a fixed finite abelian group.
+    https://arxiv.org/abs/2611.34307v1
+- title: Minimum simple-path parity certificates on complete split supports
+  type: other
+  relationship: background
+  note: >-
+    Lemma 5 already uses the first-step exchange for an undirected
+    low-budget parity case. Here we allow arbitrary traversal relations
+    and test a fixed network without optimizing a certificate.
+    https://github.com/Ranbaixin/split-parity-quotas/tree/c90191b1daaa6d270f3a4d2abca7abdc36625482
+related_formalizations:
+- name: Original relation-labelled paths project
+  id: https://github.com/Ranbaixin/labelled-path-thresholds/tree/f32a93e0aa01b5bb36c91b95187157b51051a814
+  relationship: adapts
+scope:
+  compared_claims:
+  - LabelTransversal.full_after_deleting_internal_arcs
+  - LabelTransversal.full_on_partition
+  - LabelAll.finite_threshold
+  definitions: >-
+    Path removes its source before recursing. Its base value is the
+    terminal value. Traversal names are distinct within each charged
+    failure list in a minimum witness. The vertex list is exhaustive
+    and has no duplicates. No finiteness of the value set is needed.
+  permitted_axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+known_gaps:
+- No claim of path packing or of robustness for a restricted set of queries.
+- Component rank is a mathematical corollary and has no separate comparison target.
+- The examples delimiting the assumptions are outside the three formal targets.
+
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: LabelTransversal.full_after_deleting_internal_arcs
+  - declaration: LabelTransversal.full_on_partition
+  - declaration: LabelAll.finite_threshold

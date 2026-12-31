@@ -45,7 +45,7 @@ theorem map_comp_of_regular {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpa
     {P' : Measure Ω'} {Y : Ω → PathSpace d} {Z : Ω' → PathSpace d} (hY : Measurable Y)
     (hZ : Measurable Z) (hYr : ∀ ω, IsRegPath (Y ω)) (hZr : ∀ ω, IsRegPath (Z ω))
     (hlaw : P.map Y = P'.map Z) (F : (ℝ≥0 → Fin d → ℤ) → (ℝ≥0 → Fin d → ℤ))
-    (hF : Measurable fun x : {x : ℝ≥0 → Fin d → ℤ // IsRegPath x} => F x.1) :
+    (hF : Measurable fun x : {x : ℝ≥0 → Fin d → ℤ // IsRegPath x} => F x.val) :
     P.map (fun ω => F (Y ω)) = P'.map (fun ω => F (Z ω)) := by
   have hYs : Measurable fun ω => (⟨Y ω, hYr ω⟩ : {x : ℝ≥0 → Fin d → ℤ // IsRegPath x}) :=
     hY.subtype_mk
@@ -76,7 +76,7 @@ theorem stepReg_law {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {Y : Ω �
   obtain ⟨Ω', _, Pd, N₀, hPd, hN₀, -⟩ := exists_isPoissonPointProcess (clockIntensity (Dir d))
   have hZ := canonical_isSRW hN₀
   have hΦ : Measurable fun x : {x : ℝ≥0 → Fin d → ℤ // IsRegPath x} =>
-      drivenRegenFrom β.toNNReal x.1 :=
+      drivenRegenFrom β.toNNReal x.val :=
     measurable_pi_iff.2 (measurable_drivenRegenFrom_subtype hb)
   have h1 := map_comp_of_regular (P := P) (P' := Pd) hY.1 hZ.1 (fun ω => (hYp ω).toIsRegPath)
     (fun ω => walkPath_isRegPath (N₀ ω))

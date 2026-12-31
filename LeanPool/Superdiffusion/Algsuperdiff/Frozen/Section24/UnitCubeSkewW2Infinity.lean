@@ -41,7 +41,7 @@ structure Algsuperdiff.Frozen.Section24.UnitCubeSkewW2Infinity (d : ℕ) where
       (volumeMeasureOn ((cubeDomain (originCube d 0) : Domain d) : Set (Vec d)))
   hasWeakPartialDeriv_value : ∀ k i j : Fin d,
     HasWeakPartialDerivOn ((cubeDomain (originCube d 0) : Domain d) : Set (Vec d)) k
-      (fun x => toLInfSkewMatrixFieldOn.1.1 x i j)
+      (fun x => toLInfSkewMatrixFieldOn.val.val x i j)
       (fun x => firstDeriv x (basisVec k) i j)
   hasWeakPartialDeriv_firstDeriv : ∀ l k i j : Fin d,
     HasWeakPartialDerivOn ((cubeDomain (originCube d 0) : Domain d) : Set (Vec d)) l

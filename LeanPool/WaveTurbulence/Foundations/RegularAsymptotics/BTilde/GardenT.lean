@@ -36,8 +36,8 @@ theorem fin_one_eq_zero' (j : Fin 1) : j = 0 := Subsingleton.elim _ _
 
 /-- The branching nodes of a one-tree garden are those of its tree. -/
 def gbEquiv1 : GBranch G.tree ≃ TB (G.tree 0) where
-  toFun b := ⟨b.1.2, by have h := b.2; rwa [fin_one_eq_zero' b.1.1] at h⟩
-  invFun p := ⟨(0, p.1), p.2⟩
+  toFun b := ⟨b.val.2, by have h := b.property; rwa [fin_one_eq_zero' b.val.1] at h⟩
+  invFun p := ⟨(0, p.val), p.property⟩
   left_inv b := by
     rcases b with ⟨⟨j, p⟩, h⟩
     obtain rfl := fin_one_eq_zero' j
@@ -51,7 +51,7 @@ def treeDomG (t s : ℝ) : Set (GBranch G.tree → ℝ) :=
 
 /-- The phase `∏_𝔫 e^{πiζ_𝔫α_𝔫t_𝔫}` of a one-tree garden. -/
 noncomputable def treePhaseG (α : Fin 1 × TTree.Path → ℝ) (τ : GBranch G.tree → ℝ) : ℂ :=
-  ∏ b : GBranch G.tree, cexp (π * I * (((nodeSign G.sig b.1 : ℤˣ) : ℤ) * α b.1 * τ b))
+  ∏ b : GBranch G.tree, cexp (π * I * (((nodeSign G.sig b.val : ℤˣ) : ℤ) * α b.val * τ b))
 
 /-- **DH21's `𝒜*_𝒯(t, s, α[𝒩])`** (varat). -/
 noncomputable def treeAstar (t s : ℝ) (α : Fin 1 × TTree.Path → ℝ) : ℂ :=
@@ -64,8 +64,8 @@ def treeBetaG (α : Fin 1 × TTree.Path → ℝ) (p : TTree.Path) : ℝ :=
 variable {G}
 
 theorem isLoneParent_iff {lp : TTree.Path} (hlp : lp ∈ (G.tree 0).leaves)
-    (hlone : ∀ ℓ : GLeaf G.tree, G.IsLone ℓ ↔ ℓ.1.2 = lp) (b : GBranch G.tree) :
-    G.IsLoneParent b ↔ ∃ i : Fin 3, lp = b.1.2 ++ [i] := by
+    (hlone : ∀ ℓ : GLeaf G.tree, G.IsLone ℓ ↔ ℓ.val.2 = lp) (b : GBranch G.tree) :
+    G.IsLoneParent b ↔ ∃ i : Fin 3, lp = b.val.2 ++ [i] := by
   constructor
   · rintro ⟨ℓ, hℓ, -, i, hi⟩
     exact ⟨i, ((hlone ℓ).1 hℓ).symm.trans hi⟩
@@ -74,7 +74,7 @@ theorem isLoneParent_iff {lp : TTree.Path} (hlp : lp ∈ (G.tree 0).leaves)
     exact (fin_one_eq_zero' _).trans (fin_one_eq_zero' _).symm
 
 theorem treeDomG_reindex {lp : TTree.Path} (hlp : lp ∈ (G.tree 0).leaves)
-    (hlone : ∀ ℓ : GLeaf G.tree, G.IsLone ℓ ↔ ℓ.1.2 = lp) {t s : ℝ} (hts : LoneOK (some lp) s t)
+    (hlone : ∀ ℓ : GLeaf G.tree, G.IsLone ℓ ↔ ℓ.val.2 = lp) {t s : ℝ} (hts : LoneOK (some lp) s t)
     (σ : TB (G.tree 0) → ℝ) :
     (fun b => σ (gbEquiv1 G b)) ∈ treeDomG G t s ↔ σ ∈ treeDomFL (G.tree 0) (some lp) s t := by
   simp only [treeDomG, treeDomFL, Set.mem_ofPred_eq]
@@ -105,7 +105,7 @@ theorem treePhaseG_reindex (α : Fin 1 × TTree.Path → ℝ) (σ : TB (G.tree 0
 
 /-- **`𝒜*_𝒯` is the iterated integral with the lone leaf at `lp`.** -/
 theorem treeAstar_eq {lp : TTree.Path} (hlp : lp ∈ (G.tree 0).leaves)
-    (hlone : ∀ ℓ : GLeaf G.tree, G.IsLone ℓ ↔ ℓ.1.2 = lp) {t s : ℝ} (ht : 0 ≤ t)
+    (hlone : ∀ ℓ : GLeaf G.tree, G.IsLone ℓ ↔ ℓ.val.2 = lp) {t s : ℝ} (ht : 0 ≤ t)
     (hts : LoneOK (some lp) s t) (α : Fin 1 × TTree.Path → ℝ) :
     treeAstar G t s α = treeIntL (G.tree 0) (some lp) (treeBetaG G α) s t := by
   unfold treeAstar
@@ -152,7 +152,7 @@ theorem phaseIntegral_eq_treeAstar {d : ℕ} (L γ δ : ℝ) {G : Garden 1}
     funext τ
     unfold phaseProd treePhaseG alphaOmegaT
     refine Finset.prod_congr rfl fun b _ => ?_
-    rw [dite_eq_left b.2, show (⟨b.1, b.2⟩ : GBranch G.tree) = b from rfl]
+    rw [dite_eq_left b.property, show (⟨b.val, b.property⟩ : GBranch G.tree) = b from rfl]
     congr 1
     push_cast
     simp only [Garden.sign, GBranch.toNode]

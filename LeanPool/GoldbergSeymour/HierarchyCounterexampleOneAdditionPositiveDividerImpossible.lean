@@ -37,331 +37,194 @@ namespace GoldbergSeymour
 open OneAdditionPreparatoryLemmas
 
 private abbrev helperContinuation2177Conditions.{u_1, u_2} : Prop :=
- open scoped Classical in
-  ∀ {V : Type u_1} {E : Type u_2} [ Fintype V] [ Fintype E] [ DecidableEq V]
-   [ DecidableEq E] (G : LooplessMultigraph V E) (k : ℕ) (e0 : E)
-   (input : PartialEdgeColoring E k) (T : TreeSequence G e0) (phi : PartialEdgeColoring E k)
-   (ett : ExtendedTashkinovTree G k e0 input T phi) (base : HierarchyBase ett phi)
-   (C : HierarchyCounterexample base) (_ : IsProperEdgeColoring G phi)
-   (_ : LowerRoundInductionHypothesis G k e0 ett.rounds)
-   (_ :
-    (∀ {input' : PartialEdgeColoring E k} {T' : TreeSequence G e0}
-     {generating' : PartialEdgeColoring E k}
-     (other : ExtendedTashkinovTree G k e0 input' T' generating') (_ : other.rounds = ett.rounds)
-     (_ : MaximumProperty other) (base' : HierarchyBase other generating')
-     (K : TashkinovHierarchy other base') (_ : GoodHierarchy K)
-     (_ : K.dividerCount < C.hierarchy.dividerCount),
-     ColoredVertexSetElementary G generating' (TreeSequenceVertexSet T')))
-   (_ :
-    (∀ {input' : PartialEdgeColoring E k} {T' : TreeSequence G e0}
-     {generating' : PartialEdgeColoring E k}
-     {other : ExtendedTashkinovTree G k e0 input' T' generating'}
-     {base' : HierarchyBase other generating'} (C' : HierarchyCounterexample base')
-     (_ : other.rounds = ett.rounds) (_ : C'.hierarchy.dividerCount = C.hierarchy.dividerCount),
-     ¬HierarchyCounterexampleLess (HierarchyCounterexampleMeasure C')
-       (HierarchyCounterexampleMeasure C)))
-   (_ :
-    (let n : Fin (ett.rounds + (1 : ℕ)) := Fin.last ett.rounds;
-    let Tn : TreeSequence G e0 := ett.series.data.tree n.castSucc;
-    (2 : ℕ) * ett.rounds + (11 : ℕ) ≤ (TreeMissingColors phi Tn).card))
-   (hpositive : (0 : ℕ) < C.hierarchy.dividerCount),
-   let H : TashkinovHierarchy ett base := C.hierarchy;
-   let q : Fin (H.dividerCount + (1 : ℕ)) := Fin.last H.dividerCount;
-   let i : Fin H.dividerCount :=
-    (⟨H.dividerCount - (1 : ℕ),
-      id
-       (fun (hpositive : (0 : ℕ) < H.dividerCount) ↦
-        Decidable.byContradiction fun (a : ¬H.dividerCount - (1 : ℕ) < H.dividerCount) ↦ by omega)
-       hpositive⟩ :
-     Fin H.dividerCount);
-   let A : TreeSequence G e0 := HierarchyStarredStage H q;
-   let n : Fin (ett.rounds + (1 : ℕ)) := Fin.last ett.rounds;
-   let Tn : TreeSequence G e0 := ett.series.data.tree n.castSucc;
-   ∀ (hlen : T.length = A.length + (1 : ℕ))
+  open scoped Classical in
+  ∀ {V : Type u_1} {E : Type u_2} [Fintype V] [Fintype E] [DecidableEq V] [DecidableEq E]
+    (G : LooplessMultigraph V E) (k : ℕ) (e0 : E) (input : PartialEdgeColoring E k)
+    (T : TreeSequence G e0) (phi : PartialEdgeColoring E k)
+    (ett : ExtendedTashkinovTree G k e0 input T phi) (base : HierarchyBase ett phi)
+    (C : HierarchyCounterexample base) (_ : IsProperEdgeColoring G phi)
+    (_ : LowerRoundInductionHypothesis G k e0 ett.rounds)
+    (_ : (∀ {input' : PartialEdgeColoring E k} {T' : TreeSequence G e0} {generating' :
+      PartialEdgeColoring E k} (other : ExtendedTashkinovTree G k e0 input' T' generating') (_ :
+      other.rounds = ett.rounds) (_ : MaximumProperty other) (base' : HierarchyBase other
+      generating') (K : TashkinovHierarchy other base') (_ : GoodHierarchy K) (_ : K.dividerCount
+      < C.hierarchy.dividerCount), ColoredVertexSetElementary G generating' (TreeSequenceVertexSet
+      T')))
+    (_ : (∀ {input' : PartialEdgeColoring E k} {T' : TreeSequence G e0} {generating' :
+      PartialEdgeColoring E k} {other : ExtendedTashkinovTree G k e0 input' T' generating'} {base'
+      : HierarchyBase other generating'} (C' : HierarchyCounterexample base') (_ : other.rounds =
+      ett.rounds) (_ : C'.hierarchy.dividerCount = C.hierarchy.dividerCount),
+      ¬HierarchyCounterexampleLess (HierarchyCounterexampleMeasure C')
+      (HierarchyCounterexampleMeasure C)))
     (_ :
-     (∀ {X Y Z : TreeSequence G e0} (_ : TreeSequenceInitialSegment X Z)
-      (_ : TreeSequenceInitialSegment Y Z) (_ : X.length ≤ Y.length),
-      TreeSequenceInitialSegment X Y))
-    (_ :
-     (∀ {X Y : TreeSequence G e0} (_ : TreeSequenceInitialSegment X Y) (_ : X.length = Y.length),
-      X = Y))
-    (_ : TreeSequenceInitialSegment A T)
-    (_ :
-     (∀ (a b : Fin (H.dividerCount + (2 : ℕ))) (_ : (↑a : ℕ) ≤ (↑b : ℕ)),
-      TreeSequenceInitialSegment (H.stage a) (H.stage b)))
-    (_ : TreeSequenceInitialSegment Tn A)
-    (_ :
-     (∀ (m : ℕ) (hm : (1 : ℕ) ≤ m) (hmT : m ≤ T.length),
-      TreeSequenceInitialSegment (TreeSequencePrefix T m hm hmT) T))
+      (let n : Fin (ett.rounds + (1 : ℕ)) := Fin.last ett.rounds;
+      let Tn : TreeSequence G e0 := ett.series.data.tree n.castSucc; (2 : ℕ) * ett.rounds + (11 :
+        ℕ) ≤ (TreeMissingColors phi Tn).card)) (hpositive : (0 : ℕ) < C.hierarchy.dividerCount),
+  let H : TashkinovHierarchy ett base := C.hierarchy;
+  let q : Fin (H.dividerCount + (1 : ℕ)) := Fin.last H.dividerCount;
+  let i : Fin H.dividerCount := (⟨H.dividerCount - (1 : ℕ), id (fun (hpositive : (0 : ℕ) <
+    H.dividerCount) ↦ Decidable.byContradiction fun (a : ¬H.dividerCount - (1 : ℕ) <
+    H.dividerCount) ↦ by omega) hpositive⟩ : Fin H.dividerCount);
+  let A : TreeSequence G e0 := HierarchyStarredStage H q;
+  let n : Fin (ett.rounds + (1 : ℕ)) := Fin.last ett.rounds;
+  let Tn : TreeSequence G e0 := ett.series.data.tree n.castSucc;
+  ∀ (hlen : T.length = A.length + (1 : ℕ))
+    (_ : (∀ {X Y Z : TreeSequence G e0} (_ : TreeSequenceInitialSegment X Z) (_ :
+      TreeSequenceInitialSegment Y Z) (_ : X.length ≤ Y.length), TreeSequenceInitialSegment X Y))
+    (_ : (∀ {X Y : TreeSequence G e0} (_ : TreeSequenceInitialSegment X Y) (_ : X.length =
+      Y.length), X = Y)) (_ : TreeSequenceInitialSegment A T)
+    (_ : (∀ (a b : Fin (H.dividerCount + (2 : ℕ))) (_ : (↑a : ℕ) ≤ (↑b : ℕ)),
+      TreeSequenceInitialSegment (H.stage a) (H.stage b))) (_ : TreeSequenceInitialSegment Tn A)
+    (_ : (∀ (m : ℕ) (hm : (1 : ℕ) ≤ m) (hmT : m ≤ T.length), TreeSequenceInitialSegment
+      (TreeSequencePrefix T m hm hmT) T))
     (_ : ColoredVertexSetElementary G phi (TreeSequenceVertexSet A)),
-    let r : Fin T.length := (⟨A.length, by omega⟩ : Fin T.length);
-    let f : E := T.edge r;
-    let y : V := T.vertex (Fin.last T.length);
-    ∀ (_ : y ∉ TreeSequenceVertexSet A),
-     ∀ alpha ∈ TreeMissingColors phi A,
-      alpha ∈ MissingColors G phi y →
-       ∀ gamma ∈ TreeMissingColors phi A,
-        phi f = some gamma →
-         (∃ u ∈ TreeSequenceVertexSet A, G.ends f = s(u, y)) →
-          ∀ (eta : Fin k),
-           (C.good.gamma i.succ eta).card = (2 : ℕ) →
-            ∀ theta ∈ C.good.gamma i.succ eta,
-             (theta ∈
-               (TreeSequenceVertexSet (C.hierarchy.stage i.succ.castSucc) \
-                  TreeSequenceVertexSet (HierarchyStarredStage C.hierarchy i.castSucc)).biUnion
-                fun (v : V) ↦ MissingColors G phi v) →
-              ∀ (x : V),
-               theta ∈ MissingColors G phi x →
-                theta ∈ TreeMissingColors phi A →
-                 TreeColorSetClosed G phi A { theta } →
-                  theta ≠ gamma →
-                   (∀ (psi : PartialEdgeColoring E k),
-                     IsProperEdgeColoring G psi →
-                      ∀ (c d : Fin k),
-                       c ≠ d →
-                        c ∈ TreeMissingColors psi A →
-                         d ∈ TreeMissingColors psi A →
-                          ∀ w ∉ TreeSequenceVertexSet A,
-                           c ∈ MissingColors G psi w ∨ d ∈ MissingColors G psi w →
-                            TreeInterchangeable G A psi c d →
-                             ∀ v ∈ TreeSequenceVertexSet A,
-                              Sum.inl v ∉ TwoColorComponent G psi c d (Sum.inl w)) →
-                    (∀ (beta : Fin k), theta ≠ beta → TreeInterchangeable G A phi theta beta) →
-                     theta ≠ alpha →
-                      (∀ v ∈ TreeSequenceVertexSet A,
-                        Sum.inl v ∉ TwoColorComponent G phi theta alpha (Sum.inl y)) →
-                       let sigma : PartialEdgeColoring E k :=
-                        TwoColorComponentSwap G phi theta alpha (Sum.inl y);
-                       OutsideKempeRecoloring A phi sigma theta alpha →
-                        (IsProperEdgeColoring G sigma ∧
-                          IsOneEdgeUncolored sigma e0 ∧
-                           StableColoring A (TashkinovStoredColors ett.series.data n) phi sigma ∧
-                            TreeColoringInvariant A phi sigma ∧
-                             ∀ (f : E), TreeIncidentEdge A f → sigma f = phi f) →
-                         (∀ c ∈ TreeMissingColors phi A,
-                           c ∈
-                             MissingColors G phi
-                              (T.vertex (HierarchyFirstMissingPosition phi T c)) ∧
-                            T.vertex (HierarchyFirstMissingPosition phi T c) ∈
-                             TreeSequenceVertexSet A) →
-                          StableColoring Tn (TashkinovStoredColors ett.series.data n)
-                            (ett.series.data.coloring n) sigma →
-                           ModColoring ett sigma →
-                            (∀ (t : Fin T.length), sigma (T.edge t) = phi (T.edge t)) →
-                             (ett.series.data.kind n = some TashkinovExtensionKind.PE ∧
-                                TashkinovAugmentationSequence sigma Tn T ∨
-                               (ett.series.data.kind n = some TashkinovExtensionKind.SE ∨
-                                 ett.series.data.kind n = some TashkinovExtensionKind.RE) ∧
-                                ∃ (edge : E) (seed : TreeSequence G e0),
-                                 ett.series.data.connectingEdges n = { edge } ∧
-                                  TreeSequenceAdjoinEdge Tn edge seed ∧
-                                   TashkinovAugmentationSequence sigma seed T) →
-                              ∀ (corrT : CorrespondingExtendedTashkinovTree G k e0 ett sigma T),
-                               MaximumProperty corrT.replacementETT →
-                                ¬ColoredVertexSetElementary G sigma (TreeSequenceVertexSet T) →
-                                 OutsideKempeRecoloring (H.stage q.castSucc) phi sigma theta alpha →
-                                  ∀ (positivePrefix : (1 : ℕ) ≤ ett.rounds)
-                                   (abovePrefix :
-                                    TreeSequenceInitialSegment
-                                     (ett.series.data.tree
-                                      (⟨ett.rounds, by omega⟩ : Fin (ett.rounds + (2 : ℕ))))
-                                     (H.stage q.castSucc))
-                                   (strictPrefix :
-                                    (ett.series.data.tree
-                                       (⟨ett.rounds, by omega⟩ :
-                                        Fin (ett.rounds + (2 : ℕ)))).length <
-                                     (H.stage q.castSucc).length)
-                                   (belowPrefix :
-                                    TreeSequenceInitialSegment (H.stage q.castSucc)
-                                     (ett.series.data.tree (Fin.last (ett.rounds + (1 : ℕ)))))
-                                   (generatingPrefix :
-                                    phi = ett.series.data.coloring (Fin.last ett.rounds))
-                                   (basePrefix :
-                                    HierarchyBase
-                                     {
-                                      rounds := ett.rounds, roundsPositive := positivePrefix,
-                                      series := ett.series, abovePenultimate := abovePrefix,
-                                      strictAbovePenultimate := strictPrefix,
-                                      belowFinal := belowPrefix,
-                                      generatingColoring := generatingPrefix :
-                                      ExtendedTashkinovTree G k e0 input (H.stage q.castSucc) phi }
-                                     phi),
-                                   basePrefix.closure = base.closure →
-                                    ∀
-                                     (HP :
-                                      TashkinovHierarchy
-                                       {
-                                        rounds := ett.rounds, roundsPositive := positivePrefix,
-                                        series := ett.series, abovePenultimate := abovePrefix,
-                                        strictAbovePenultimate := strictPrefix,
-                                        belowFinal := belowPrefix,
-                                        generatingColoring := generatingPrefix :
-                                        ExtendedTashkinovTree G k e0 input (H.stage q.castSucc)
-                                         phi }
-                                       basePrefix)
-                                     (goodPrefix : GoodHierarchy HP),
-                                     (have n :
-                                       Fin
-                                        ({ rounds := ett.rounds, roundsPositive := positivePrefix,
-                                           series := ett.series, abovePenultimate := abovePrefix,
-                                           strictAbovePenultimate := strictPrefix,
-                                           belowFinal := belowPrefix,
-                                           generatingColoring := generatingPrefix :
-                                           ExtendedTashkinovTree G k e0 input (H.stage q.castSucc)
-                                            phi }.rounds +
-                                         (1 : ℕ)) :=
-                                       Fin.last
-                                        { rounds := ett.rounds, roundsPositive := positivePrefix,
-                                          series := ett.series, abovePenultimate := abovePrefix,
-                                          strictAbovePenultimate := strictPrefix,
-                                          belowFinal := belowPrefix,
-                                          generatingColoring := generatingPrefix :
-                                          ExtendedTashkinovTree G k e0 input (H.stage q.castSucc)
-                                           phi }.rounds;
-                                      have Dn : Finset (Fin k) :=
-                                       TashkinovStoredColors
-                                        { rounds := ett.rounds, roundsPositive := positivePrefix,
-                                          series := ett.series, abovePenultimate := abovePrefix,
-                                          strictAbovePenultimate := strictPrefix,
-                                          belowFinal := belowPrefix,
-                                          generatingColoring := generatingPrefix :
-                                          ExtendedTashkinovTree G k e0 input (H.stage q.castSucc)
-                                           phi }.series.data
-                                        n;
-                                      IsProperEdgeColoring G sigma ∧
-                                       IsOneEdgeUncolored sigma e0 ∧
-                                        StableColoring (H.stage q.castSucc) Dn phi sigma ∧
-                                         TreeColoringInvariant (H.stage q.castSucc) phi sigma ∧
-                                          ∃ (corr :
-                                           CorrespondingExtendedTashkinovTree G k e0
-                                            {
-                                             rounds := ett.rounds,
-                                             roundsPositive := positivePrefix, series := ett.series,
-                                             abovePenultimate := abovePrefix,
-                                             strictAbovePenultimate := strictPrefix,
-                                             belowFinal := belowPrefix,
-                                             generatingColoring := generatingPrefix :
-                                             ExtendedTashkinovTree G k e0 input (H.stage q.castSucc)
-                                              phi }
-                                            sigma (H.stage q.castSucc)),
-                                           MaximumProperty corr.replacementETT ∧
-                                            ∃ (baseSigma : HierarchyBase corr.replacementETT sigma)
-                                             (K : TashkinovHierarchy corr.replacementETT baseSigma)
-                                             (goodSigma : GoodHierarchy K),
-                                             SameGoodHierarchy goodPrefix goodSigma ∧
-                                              (TreeColorSetMinusClosed G phi (H.stage q.castSucc)
-                                                ((HierarchyTerminalStoredColors HP).biUnion
-                                                 (goodPrefix.gamma (Fin.last HP.dividerCount))) →
-                                               TreeColorSetMinusClosed G sigma (H.stage q.castSucc)
-                                                ((HierarchyTerminalStoredColors HP).biUnion
-                                                 (goodPrefix.gamma (Fin.last HP.dividerCount))))) →
-                                      ∀
-                                       (corrPrefix :
-                                        CorrespondingExtendedTashkinovTree G k e0
-                                         {
-                                          rounds := ett.rounds, roundsPositive := positivePrefix,
-                                          series := ett.series, abovePenultimate := abovePrefix,
-                                          strictAbovePenultimate := strictPrefix,
-                                          belowFinal := belowPrefix,
-                                          generatingColoring := generatingPrefix :
-                                          ExtendedTashkinovTree G k e0 input (H.stage q.castSucc)
-                                           phi }
-                                         sigma (H.stage q.castSucc)),
-                                       MaximumProperty corrPrefix.replacementETT →
-                                        ∀
-                                         (basePrefixSigma :
-                                          HierarchyBase corrPrefix.replacementETT sigma)
-                                         (KP :
-                                          TashkinovHierarchy corrPrefix.replacementETT
-                                           basePrefixSigma)
-                                         (goodPrefixSigma : GoodHierarchy KP),
-                                         SameGoodHierarchy goodPrefix goodPrefixSigma →
-                                          (TreeColorSetMinusClosed G phi (H.stage q.castSucc)
-                                             ((HierarchyTerminalStoredColors HP).biUnion
-                                              (goodPrefix.gamma (Fin.last HP.dividerCount))) →
-                                            TreeColorSetMinusClosed G sigma (H.stage q.castSucc)
-                                             ((HierarchyTerminalStoredColors HP).biUnion
-                                              (goodPrefix.gamma (Fin.last HP.dividerCount)))) →
-                                           let _ :
-                                            CorrespondingExtendedTashkinovTree G k e0 ett sigma
-                                             (H.stage q.castSucc) :=
-                                            {
-                                             replacementInput := corrPrefix.replacementInput,
-                                             replacementSeries := corrPrefix.replacementSeries,
-                                             replacementETT := corrPrefix.replacementETT,
-                                             rungAgreement := corrPrefix.rungAgreement,
-                                             seriesPresentation := corrPrefix.seriesPresentation,
-                                             finalGeneratingColoring :=
-                                              corrPrefix.finalGeneratingColoring,
-                                             ladderTreesAgree := corrPrefix.ladderTreesAgree,
-                                             storedColorsAgree := corrPrefix.storedColorsAgree,
-                                             connectingEdgesAgree :=
-                                              corrPrefix.connectingEdgesAgree,
-                                             extensionKindsAgree := corrPrefix.extensionKindsAgree,
-                                             replacementProper := corrPrefix.replacementProper,
-                                             replacementOneUncolored :=
-                                              corrPrefix.replacementOneUncolored,
-                                             replacementStable := corrPrefix.replacementStable :
-                                             CorrespondingExtendedTashkinovTree G k e0 ett sigma
-                                              (H.stage q.castSucc) };
-                                           ∀ (baseT : HierarchyBase corrT.replacementETT sigma),
-                                            baseT.core = basePrefixSigma.core →
-                                             baseT.closure = basePrefixSigma.closure →
-                                              (↑baseT.supportPosition : ℕ) =
-                                                (↑basePrefixSigma.supportPosition : ℕ) →
-                                               ∀ (hcoreT : baseT.core = base.core)
-                                                (hterminalTree :
-                                                 corrT.replacementETT.series.data.tree
-                                                   (Fin.last corrT.replacementETT.rounds).castSucc =
-                                                  Tn),
-                                                let K :
-                                                 TashkinovHierarchy corrT.replacementETT baseT :=
-                                                 {
-                                                  dividerCount := H.dividerCount, stage := H.stage,
-                                                  baseStage :=
-                                                   Eq.trans H.baseStage (Eq.symm hterminalTree),
-                                                  terminalStage := H.terminalStage,
-                                                  nested := H.nested, strict := H.strict,
-                                                  dividerPosition := H.dividerPosition,
-                                                  dividerPositive := H.dividerPositive,
-                                                  dividerIncreasing := H.dividerIncreasing,
-                                                  dividerStage := H.dividerStage,
-                                                  coreInsideFirst :=
-                                                   Eq.mpr
-                                                    (id
-                                                     (congrArg
-                                                      (fun (_a : TreeSequence G e0) ↦
-                                                       TreeSequenceInitialSegment _a
-                                                        (H.stage
-                                                         (⟨(1 : ℕ), by omega⟩ :
-                                                          Fin (H.dividerCount + (2 : ℕ)))))
-                                                      hcoreT))
-                                                    H.coreInsideFirst :
-                                                  TashkinovHierarchy corrT.replacementETT baseT };
-                                                (∀ (B : TreeSequence G e0),
-                                                  TreeSequenceVertexSet B ⊆
-                                                    TreeSequenceVertexSet A →
-                                                   TreeMissingColors sigma B =
-                                                    TreeMissingColors phi B) →
-                                                 (∀ (j : Fin (H.dividerCount + (1 : ℕ))),
-                                                   TreeSequenceInitialSegment (H.stage j.castSucc)
-                                                    A) →
-                                                  TreeSequenceVertexSet base.core ⊆
-                                                    TreeSequenceVertexSet A →
-                                                   (∀ (j : Fin (H.dividerCount + (1 : ℕ))),
-                                                     HierarchyStarredStage K j =
-                                                      HierarchyStarredStage H j) →
-                                                    corrT.replacementETT.series.data.kind
-                                                        (Fin.last corrT.replacementETT.rounds) =
-                                                       ett.series.data.kind n ∧
-                                                      TashkinovStoredColors
-                                                        corrT.replacementETT.series.data
-                                                        (Fin.last corrT.replacementETT.rounds) =
-                                                       TashkinovStoredColors ett.series.data n →
-                                                     (∀ (j : Fin (H.dividerCount + (1 : ℕ))),
-                                                       HierarchyStoredColorsAt K j =
-                                                        HierarchyStoredColorsAt H j) →
-                                                      False
+  let r : Fin T.length := (⟨A.length, by omega⟩ : Fin T.length);
+  let f : E := T.edge r;
+  let y : V := T.vertex (Fin.last T.length);
+  ∀ (_ : y ∉ TreeSequenceVertexSet A),
+  ∀ alpha ∈ TreeMissingColors phi A,
+  alpha ∈ MissingColors G phi y →
+  ∀ gamma ∈ TreeMissingColors phi A,
+  phi f = some gamma →
+  (∃ u ∈ TreeSequenceVertexSet A, G.ends f = s(u, y)) →
+  ∀ (eta : Fin k),
+  (C.good.gamma i.succ eta).card = (2 : ℕ) →
+  ∀ theta ∈ C.good.gamma i.succ eta,
+  (theta ∈ (TreeSequenceVertexSet (C.hierarchy.stage i.succ.castSucc) \ TreeSequenceVertexSet
+    (HierarchyStarredStage C.hierarchy i.castSucc)).biUnion fun (v : V) ↦ MissingColors G phi v) →
+  ∀ (x : V),
+  theta ∈ MissingColors G phi x →
+  theta ∈ TreeMissingColors phi A →
+  TreeColorSetClosed G phi A { theta } →
+  theta ≠ gamma →
+  (∀ (psi : PartialEdgeColoring E k), IsProperEdgeColoring G psi → ∀ (c d : Fin k), c ≠ d → c ∈
+    TreeMissingColors psi A → d ∈ TreeMissingColors psi A → ∀ w ∉ TreeSequenceVertexSet A, c ∈
+    MissingColors G psi w ∨ d ∈ MissingColors G psi w → TreeInterchangeable G A psi c d → ∀ v ∈
+    TreeSequenceVertexSet A, Sum.inl v ∉ TwoColorComponent G psi c d (Sum.inl w)) →
+  (∀ (beta : Fin k), theta ≠ beta → TreeInterchangeable G A phi theta beta) →
+  theta ≠ alpha →
+  (∀ v ∈ TreeSequenceVertexSet A, Sum.inl v ∉ TwoColorComponent G phi theta alpha (Sum.inl y)) →
+  let sigma : PartialEdgeColoring E k := TwoColorComponentSwap G phi theta alpha (Sum.inl y);
+  OutsideKempeRecoloring A phi sigma theta alpha →
+  (IsProperEdgeColoring G sigma ∧ IsOneEdgeUncolored sigma e0 ∧ StableColoring A
+      (TashkinovStoredColors ett.series.data n) phi sigma ∧ TreeColoringInvariant A phi sigma ∧ ∀
+      (f : E), TreeIncidentEdge A f → sigma f = phi f) →
+  (∀ c ∈ TreeMissingColors phi A, c ∈ MissingColors G phi (T.vertex (HierarchyFirstMissingPosition
+    phi T c)) ∧ T.vertex (HierarchyFirstMissingPosition phi T c) ∈ TreeSequenceVertexSet A) →
+  StableColoring Tn (TashkinovStoredColors ett.series.data n) (ett.series.data.coloring n) sigma →
+  ModColoring ett sigma →
+  (∀ (t : Fin T.length), sigma (T.edge t) = phi (T.edge t)) →
+  (ett.series.data.kind n = some TashkinovExtensionKind.PE ∧ TashkinovAugmentationSequence sigma
+    Tn T ∨ (ett.series.data.kind n = some TashkinovExtensionKind.SE ∨ ett.series.data.kind n =
+    some TashkinovExtensionKind.RE) ∧ ∃ (edge : E) (seed : TreeSequence G e0),
+    ett.series.data.connectingEdges n = { edge } ∧ TreeSequenceAdjoinEdge Tn edge seed ∧
+    TashkinovAugmentationSequence sigma seed T) →
+  ∀ (corrT : CorrespondingExtendedTashkinovTree G k e0 ett sigma T),
+  MaximumProperty corrT.replacementETT →
+  ¬ColoredVertexSetElementary G sigma (TreeSequenceVertexSet T) →
+  OutsideKempeRecoloring (H.stage q.castSucc) phi sigma theta alpha →
+  ∀ (positivePrefix : (1 : ℕ) ≤ ett.rounds)
+    (abovePrefix : TreeSequenceInitialSegment (ett.series.data.tree (⟨ett.rounds, by omega⟩ : Fin
+      (ett.rounds + (2 : ℕ)))) (H.stage q.castSucc))
+    (strictPrefix : (ett.series.data.tree (⟨ett.rounds, by omega⟩ : Fin (ett.rounds + (2 :
+      ℕ)))).length < (H.stage q.castSucc).length)
+    (belowPrefix : TreeSequenceInitialSegment (H.stage q.castSucc) (ett.series.data.tree (Fin.last
+      (ett.rounds + (1 : ℕ)))))
+    (generatingPrefix : phi = ett.series.data.coloring (Fin.last ett.rounds))
+    (basePrefix : HierarchyBase
+        { rounds := ett.rounds, roundsPositive := positivePrefix, series := ett.series,
+          abovePenultimate := abovePrefix, strictAbovePenultimate := strictPrefix,
+          belowFinal := belowPrefix, generatingColoring := generatingPrefix :
+            ExtendedTashkinovTree G k e0 input (H.stage q.castSucc) phi } phi),
+  basePrefix.closure = base.closure →
+  ∀ (HP : TashkinovHierarchy
+      { rounds := ett.rounds, roundsPositive := positivePrefix, series := ett.series,
+        abovePenultimate := abovePrefix, strictAbovePenultimate := strictPrefix,
+        belowFinal := belowPrefix, generatingColoring := generatingPrefix :
+          ExtendedTashkinovTree G k e0 input (H.stage q.castSucc) phi } basePrefix)
+    (goodPrefix : GoodHierarchy HP),
+  (have n : Fin (
+      { rounds := ett.rounds, roundsPositive := positivePrefix, series := ett.series,
+        abovePenultimate := abovePrefix, strictAbovePenultimate := strictPrefix,
+        belowFinal := belowPrefix, generatingColoring := generatingPrefix :
+          ExtendedTashkinovTree G k e0 input (H.stage q.castSucc) phi }.rounds + (1 : ℕ)) :=
+            Fin.last
+              { rounds := ett.rounds, roundsPositive := positivePrefix, series := ett.series,
+                abovePenultimate := abovePrefix, strictAbovePenultimate := strictPrefix,
+                belowFinal := belowPrefix, generatingColoring := generatingPrefix :
+                  ExtendedTashkinovTree G k e0 input (H.stage q.castSucc) phi }.rounds;
+    have Dn : Finset (Fin k) := TashkinovStoredColors
+        { rounds := ett.rounds, roundsPositive := positivePrefix, series := ett.series,
+          abovePenultimate := abovePrefix, strictAbovePenultimate := strictPrefix,
+          belowFinal := belowPrefix, generatingColoring := generatingPrefix :
+            ExtendedTashkinovTree G k e0 input (H.stage q.castSucc) phi }.series.data n;
+      IsProperEdgeColoring G sigma ∧ IsOneEdgeUncolored sigma e0 ∧ StableColoring (H.stage
+      q.castSucc) Dn phi sigma ∧ TreeColoringInvariant (H.stage q.castSucc) phi sigma ∧ ∃ (corr :
+      CorrespondingExtendedTashkinovTree G k e0
+          { rounds := ett.rounds, roundsPositive := positivePrefix, series := ett.series,
+            abovePenultimate := abovePrefix, strictAbovePenultimate := strictPrefix,
+            belowFinal := belowPrefix, generatingColoring := generatingPrefix :
+              ExtendedTashkinovTree G k e0 input (H.stage q.castSucc) phi } sigma
+      (H.stage q.castSucc)), MaximumProperty corr.replacementETT ∧ ∃ (baseSigma : HierarchyBase
+      corr.replacementETT sigma) (K : TashkinovHierarchy corr.replacementETT baseSigma) (goodSigma
+      : GoodHierarchy K), SameGoodHierarchy goodPrefix goodSigma ∧ (TreeColorSetMinusClosed G phi
+      (H.stage q.castSucc) ((HierarchyTerminalStoredColors HP).biUnion (goodPrefix.gamma (Fin.last
+      HP.dividerCount))) → TreeColorSetMinusClosed G sigma (H.stage q.castSucc)
+      ((HierarchyTerminalStoredColors HP).biUnion (goodPrefix.gamma (Fin.last HP.dividerCount)))))
+      →
+  ∀ (corrPrefix : CorrespondingExtendedTashkinovTree G k e0
+      { rounds := ett.rounds, roundsPositive := positivePrefix, series := ett.series,
+        abovePenultimate := abovePrefix, strictAbovePenultimate := strictPrefix,
+        belowFinal := belowPrefix, generatingColoring := generatingPrefix :
+          ExtendedTashkinovTree G k e0 input (H.stage q.castSucc) phi } sigma
+      (H.stage q.castSucc)),
+  MaximumProperty corrPrefix.replacementETT →
+  ∀ (basePrefixSigma : HierarchyBase corrPrefix.replacementETT sigma)
+    (KP : TashkinovHierarchy corrPrefix.replacementETT basePrefixSigma)
+    (goodPrefixSigma : GoodHierarchy KP),
+  SameGoodHierarchy goodPrefix goodPrefixSigma →
+  (TreeColorSetMinusClosed G phi (H.stage q.castSucc) ((HierarchyTerminalStoredColors HP).biUnion
+    (goodPrefix.gamma (Fin.last HP.dividerCount))) → TreeColorSetMinusClosed G sigma (H.stage
+    q.castSucc) ((HierarchyTerminalStoredColors HP).biUnion (goodPrefix.gamma (Fin.last
+    HP.dividerCount)))) →
+  let _ : CorrespondingExtendedTashkinovTree G k e0 ett sigma (H.stage q.castSucc) := {
+    replacementInput := corrPrefix.replacementInput, replacementSeries :=
+    corrPrefix.replacementSeries, replacementETT := corrPrefix.replacementETT, rungAgreement :=
+    corrPrefix.rungAgreement, seriesPresentation := corrPrefix.seriesPresentation,
+    finalGeneratingColoring := corrPrefix.finalGeneratingColoring, ladderTreesAgree :=
+    corrPrefix.ladderTreesAgree, storedColorsAgree := corrPrefix.storedColorsAgree,
+    connectingEdgesAgree := corrPrefix.connectingEdgesAgree, extensionKindsAgree :=
+    corrPrefix.extensionKindsAgree, replacementProper := corrPrefix.replacementProper,
+    replacementOneUncolored := corrPrefix.replacementOneUncolored, replacementStable :=
+    corrPrefix.replacementStable : CorrespondingExtendedTashkinovTree G k e0 ett sigma (H.stage
+    q.castSucc) };
+  ∀ (baseT : HierarchyBase corrT.replacementETT sigma),
+  baseT.core = basePrefixSigma.core →
+  baseT.closure = basePrefixSigma.closure →
+  (↑baseT.supportPosition : ℕ) = (↑basePrefixSigma.supportPosition : ℕ) →
+  ∀ (hcoreT : baseT.core = base.core)
+    (hterminalTree : corrT.replacementETT.series.data.tree (Fin.last
+      corrT.replacementETT.rounds).castSucc = Tn),
+  let K : TashkinovHierarchy corrT.replacementETT baseT :=
+    { dividerCount := H.dividerCount, stage := H.stage,
+      baseStage := Eq.trans H.baseStage (Eq.symm hterminalTree), terminalStage := H.terminalStage,
+      nested := H.nested, strict := H.strict, dividerPosition := H.dividerPosition,
+      dividerPositive := H.dividerPositive, dividerIncreasing := H.dividerIncreasing,
+      dividerStage := H.dividerStage,
+      coreInsideFirst := by rw [hcoreT]; exact H.coreInsideFirst };
+  (∀ (B : TreeSequence G e0), TreeSequenceVertexSet B ⊆ TreeSequenceVertexSet A →
+    TreeMissingColors sigma B = TreeMissingColors phi B) →
+  (∀ (j : Fin (H.dividerCount + (1 : ℕ))), TreeSequenceInitialSegment (H.stage j.castSucc) A) →
+  TreeSequenceVertexSet base.core ⊆ TreeSequenceVertexSet A →
+  (∀ (j : Fin (H.dividerCount + (1 : ℕ))), HierarchyStarredStage K j = HierarchyStarredStage H j)
+    →
+  corrT.replacementETT.series.data.kind (Fin.last corrT.replacementETT.rounds) =
+    ett.series.data.kind n ∧
+  TashkinovStoredColors corrT.replacementETT.series.data (Fin.last corrT.replacementETT.rounds) =
+    TashkinovStoredColors ett.series.data n →
+  (∀ (j : Fin (H.dividerCount + (1 : ℕ))), HierarchyStoredColorsAt K j = HierarchyStoredColorsAt H
+    j) →
+  False
 
 private abbrev helperContinuation2110Conditions.{u_1, u_2} : Prop :=
  open scoped Classical in
@@ -1357,16 +1220,14 @@ private theorem helper_continuation_2074.{u_1, u_2} :
       (base : HierarchyBase ett phi) (C : HierarchyCounterexample base)
       (_ : IsProperEdgeColoring G phi) (_ : IsOneEdgeUncolored phi e0)
       (_ : LowerRoundInductionHypothesis G k e0 ett.rounds)
-      (_ :
-        (∀ {input' : PartialEdgeColoring E k} {T' : TreeSequence G e0}
+      (_ : (∀ {input' : PartialEdgeColoring E k} {T' : TreeSequence G e0}
           {generating' : PartialEdgeColoring E k}
           (other : ExtendedTashkinovTree G k e0 input' T' generating')
           (_ : other.rounds = ett.rounds) (_ : MaximumProperty other)
           (base' : HierarchyBase other generating') (K : TashkinovHierarchy other base')
           (_ : GoodHierarchy K) (_ : K.dividerCount < C.hierarchy.dividerCount),
           ColoredVertexSetElementary G generating' (TreeSequenceVertexSet T')))
-      (_ :
-        (∀ {input' : PartialEdgeColoring E k} {T' : TreeSequence G e0}
+      (_ : (∀ {input' : PartialEdgeColoring E k} {T' : TreeSequence G e0}
           {generating' : PartialEdgeColoring E k}
           {other : ExtendedTashkinovTree G k e0 input' T' generating'}
           {base' : HierarchyBase other generating'} (C' : HierarchyCounterexample base')
@@ -1374,18 +1235,14 @@ private theorem helper_continuation_2074.{u_1, u_2} :
           (_ : C'.hierarchy.dividerCount = C.hierarchy.dividerCount),
           ¬HierarchyCounterexampleLess (HierarchyCounterexampleMeasure C')
               (HierarchyCounterexampleMeasure C)))
-      (_ :
-        (let n : Fin (ett.rounds + (1 : ℕ)) := Fin.last ett.rounds;
+      (_ : (let n : Fin (ett.rounds + (1 : ℕ)) := Fin.last ett.rounds;
         let Tn : TreeSequence G e0 := ett.series.data.tree n.castSucc;
         (2 : ℕ) * ett.rounds + (11 : ℕ) ≤ (TreeMissingColors phi Tn).card))
       (hpositive : (0 : ℕ) < C.hierarchy.dividerCount),
     let H : TashkinovHierarchy ett base := C.hierarchy;
     let q : Fin (H.dividerCount + (1 : ℕ)) := Fin.last H.dividerCount;
-    let i : Fin H.dividerCount :=
-      (⟨H.dividerCount - (1 : ℕ),
-          id
-            (fun (hpositive : (0 : ℕ) < H.dividerCount) ↦
-              Decidable.byContradiction
+    let i : Fin H.dividerCount := (⟨H.dividerCount - (1 : ℕ), id
+            (fun (hpositive : (0 : ℕ) < H.dividerCount) ↦ Decidable.byContradiction
                 fun (a : ¬H.dividerCount - (1 : ℕ) < H.dividerCount) ↦ by omega)
             hpositive⟩ :
         Fin H.dividerCount);
@@ -1395,11 +1252,9 @@ private theorem helper_continuation_2074.{u_1, u_2} :
     let Tnext : TreeSequence G e0 := ett.series.data.tree n.succ;
     ∀ (_ : (0 : ℕ) < H.dividerCount) (_ : i.succ = q) (_ : A = H.stage q.castSucc)
       (hlen : T.length = A.length + (1 : ℕ))
-      (_ :
-        (∀ {X Y Z : TreeSequence G e0} (_ : TreeSequenceInitialSegment X Y)
+      (_ : (∀ {X Y Z : TreeSequence G e0} (_ : TreeSequenceInitialSegment X Y)
           (_ : TreeSequenceInitialSegment Y Z), TreeSequenceInitialSegment X Z))
-      (_ :
-        (∀ {X Y Z : TreeSequence G e0} (_ : TreeSequenceInitialSegment X Z)
+      (_ : (∀ {X Y Z : TreeSequence G e0} (_ : TreeSequenceInitialSegment X Z)
           (_ : TreeSequenceInitialSegment Y Z) (_ : X.length ≤ Y.length),
           TreeSequenceInitialSegment X Y))
       (_ :

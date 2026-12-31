@@ -35,8 +35,8 @@ homotopy in the subspace containing its image. -/
 theorem paths_homotopic_of_curvesHomotopicIn {S : Type*} [TopologicalSpace S]
     {Z : Set S} {x y : Z} (p q : Path x y)
     (h : CurvesHomotopicIn Z
-      ⟨fun t => (p t).val, continuous_subtype_val.comp p.continuous⟩
-      ⟨fun t => (q t).val, continuous_subtype_val.comp q.continuous⟩) : p.Homotopic q := by
+      ⟨fun t => (p t).val, continuous_subtypeVal.comp p.continuous⟩
+      ⟨fun t => (q t).val, continuous_subtypeVal.comp q.continuous⟩) : p.Homotopic q := by
   obtain ⟨H, hZ, h0, h1, hleft, _, hright, _⟩ := h
   refine ⟨{
     toFun := fun z => ⟨H (z.2, z.1), hZ (z.2, z.1)⟩
@@ -56,11 +56,11 @@ homotopy of ambient curves. -/
 theorem curvesHomotopicIn_of_paths_homotopic {S : Type*} [TopologicalSpace S]
     {Z : Set S} {x y : Z} {p q : Path x y} (h : p.Homotopic q) :
     CurvesHomotopicIn Z
-      ⟨fun t => (p t).val, continuous_subtype_val.comp p.continuous⟩
-      ⟨fun t => (q t).val, continuous_subtype_val.comp q.continuous⟩ := by
+      ⟨fun t => (p t).val, continuous_subtypeVal.comp p.continuous⟩
+      ⟨fun t => (q t).val, continuous_subtypeVal.comp q.continuous⟩ := by
   obtain ⟨H⟩ := h
   refine ⟨⟨fun z => (H (z.2, z.1)).val,
-    continuous_subtype_val.comp (H.continuous.comp (continuous_snd.prodMk continuous_fst))⟩,
+    continuous_subtypeVal.comp (H.continuous.comp (continuous_snd.prodMk continuous_fst))⟩,
     fun z => (H (z.2, z.1)).property, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro t
     exact congrArg Subtype.val (H.apply_zero t)
@@ -104,7 +104,7 @@ theorem paths_homotopic_of_range_in_simplyConnected {X : Type*} [TopologicalSpac
     continuous_toFun := q.continuous.subtype_mk _
     source' := Subtype.ext q.source
     target' := Subtype.ext q.target }
-  have h := (hR.pathsHomotopic pR qR).map (⟨Subtype.val, continuous_subtype_val⟩ : C(R, X))
+  have h := (hR.pathsHomotopic pR qR).map (⟨Subtype.val, continuous_subtypeVal⟩ : C(R, X))
   exact h
 
 /-- The normalized entry curves may start at different times along one
@@ -184,9 +184,9 @@ theorem openDisc_in_subspace {S : Type*} [TopologicalSpace S] {r Z : Set S}
     invFun := fun x => ⟨x.val.val, x.property⟩
     left_inv := fun _ => rfl
     right_inv := fun _ => rfl
-    continuous_toFun := (continuous_subtype_val.subtype_mk _).subtype_mk _
-    continuous_invFun := (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _ }
-  refine ⟨hr.1.preimage continuous_subtype_val, ?_⟩
+    continuous_toFun := (continuous_subtypeVal.subtype_mk _).subtype_mk _
+    continuous_invFun := (continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _ }
+  refine ⟨hr.1.preimage continuous_subtypeVal, ?_⟩
   obtain ⟨f⟩ := hr.2
   exact ⟨f.trans e⟩
 

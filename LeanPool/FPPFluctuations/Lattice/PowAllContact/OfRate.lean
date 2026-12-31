@@ -34,7 +34,7 @@ theorem pow_all_contact_of_rate
     (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1))
     (hgap : ∃ c : ℝ, 0 < c ∧ ∀ (P : Measure (Config 1)) [IsProbabilityMeasure P], IsIIDWeights P F →
       ∀ μ : PtNorm 1, IsTimeConstant P μ → ∀ a b : ℝ,
-        ((minWeight F : ℝ) + c) * (|a| + |b|) ≤ μ.1 (pt2 a b))
+        ((minWeight F : ℝ) + c) * (|a| + |b|) ≤ μ.val (pt2 a b))
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
     (κ : ℝ) (hκ : 0 < κ)

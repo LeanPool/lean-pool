@@ -56,7 +56,7 @@ def SmallMeanStatement (m : ℕ) : Prop :=
       evariance (fun ω => passageTimeReal ω 0 ((s : ℤ), y) / Q M K A s) M.P ≤
         ENNReal.ofReal c) →
     ∀ y₀ : Fin m → ℤ, ‖transversePoint y₀ - (s : ℝ) • M.t₀‖ ≤ s * (N : ℝ) ^ (M.δ / 100 - 1 / 4) →
-      (∫ ω, passageTimeReal ω 0 ((s : ℤ), y₀) ∂M.P) - M.μ.1 (point ((s : ℤ), y₀)) ≤
+      (∫ ω, passageTimeReal ω 0 ((s : ℤ), y₀) ∂M.P) - M.μ.val (point ((s : ℤ), y₀)) ≤
         Q M K A s / 100
 
 /-- **The classical range** (the text before equation `eq:regime`): there is `C_*` such that, for
@@ -71,7 +71,7 @@ def ClassicalRangeStatement (m : ℕ) : Prop :=
   ∀ N : ℕ, N₀ ≤ N → ∀ A : ℝ, 1 ≤ A →
   ¬ RangeA M K A N Cstar → ∀ y ∈ premiseDomain M N,
     IsAbsOs M.P 1 (Q M K A N / 2)
-      (fun ω => passageTimeReal ω 0 ((N : ℤ), y) - M.μ.1 (point ((N : ℤ), y)))
+      (fun ω => passageTimeReal ω 0 ((N : ℤ), y) - M.μ.val (point ((N : ℤ), y)))
 
 /-- **Proposition `prop:induction`**: there are an integer `K ≥ 10⁴` and `N₁` such that equation
 `eq:premise` implies equation `eq:improvement` for every `A ≥ 1` and every integer `N ≥ N₁`.
@@ -83,7 +83,7 @@ def ImprovementStatement (m : ℕ) : Prop :=
   ∀ M : Model m, M.Standing → M.Fits bd →
   ∀ N : ℕ, N₁ ≤ N → ∀ A : ℝ, 1 ≤ A → Premise M K A N → ∀ y ∈ premiseDomain M N,
     IsAbsOs M.P 1 (Q M K A N / 2)
-      (fun ω => passageTimeReal ω 0 ((N : ℤ), y) - M.μ.1 (point ((N : ℤ), y)))
+      (fun ω => passageTimeReal ω 0 ((N : ℤ), y) - M.μ.val (point ((N : ℤ), y)))
 
 /-- **Proposition `prop:induction` for every large `K`**: there is `K₀` such that, for every
 `K ≥ K₀` with `K ≥ 10⁴`, there is `N₁` such that equation `eq:premise` implies equation
@@ -104,7 +104,7 @@ def ImprovementAllKStatement (m : ℕ) : Prop :=
   ∀ M : Model m, M.Standing → M.Fits bd →
   ∀ N : ℕ, N₁ ≤ N → ∀ A : ℝ, 1 ≤ A → Premise M K A N → ∀ y ∈ premiseDomain M N,
     IsAbsOs M.P 1 (Q M K A N / 2)
-      (fun ω => passageTimeReal ω 0 ((N : ℤ), y) - M.μ.1 (point ((N : ℤ), y)))
+      (fun ω => passageTimeReal ω 0 ((N : ℤ), y) - M.μ.val (point ((N : ℤ), y)))
 
 /-- The internal form gives Proposition `prop:induction`, at `K = max K₀ 10⁴`. -/
 theorem improvementStatement_of_allK {m : ℕ} (h : ImprovementAllKStatement m) :

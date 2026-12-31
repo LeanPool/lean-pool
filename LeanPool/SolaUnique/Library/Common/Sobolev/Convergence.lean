@@ -92,12 +92,12 @@ theorem tendsto_of_sobolev_components {Ω : TopologicalSpace.Opens (Fin n → �
 /-- The gradient map of the graph is continuous. -/
 theorem continuous_sobolev_grad {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {r : ℝ} [Fact (1 ≤ r)] :
     Continuous fun w : SobolevSpace Ω r => w.grad :=
-  continuous_snd.comp ((WithLp.prod_continuous_ofLp _ _ _).comp continuous_subtype_val)
+  continuous_snd.comp ((WithLp.prod_continuous_ofLp _ _ _).comp continuous_subtypeVal)
 
 /-- The value map of the graph is continuous. -/
 theorem continuous_sobolev_value {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {r : ℝ} [Fact (1 ≤ r)] :
     Continuous fun w : SobolevSpace Ω r => w.value :=
-  continuous_fst.comp ((WithLp.prod_continuous_ofLp _ _ _).comp continuous_subtype_val)
+  continuous_fst.comp ((WithLp.prod_continuous_ofLp _ _ _).comp continuous_subtypeVal)
 
 end
 

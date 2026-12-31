@@ -54,7 +54,8 @@ variable {P : Measure Config} [IsProbabilityMeasure P] {μ : PlaneNorm} {f : Fla
   {g : RoadGeometry f} {n : ℕ+}
 
 /-- A walk point at an integer occurrence is the lattice vertex. -/
-theorem walkPoint_intCast' (p : ParametrizedWalk) (a : ℤ) : walkPoint p (a : ℝ) = toPlane (p.1.1 a)
+theorem walkPoint_intCast' (p : ParametrizedWalk) (a : ℤ) : walkPoint p (a : ℝ) =
+    toPlane (p.val.1 a)
   := by
   simp [walkPoint]
 
@@ -64,25 +65,25 @@ region.
 theorem copy_transport (hn : latticeConstant g ≤ n) (π : RoadPair P g n) (c : RoadCopy (Bool × ℤ))
     (z : ℤ × ℤ) {K rObs : ℕ} (hobs : 3 * (K : ℝ) + 48 ≤ rObs) (x y : World π.U (Bool × ℤ))
     (htrack : ∀ u : ℝ, ‖g.frame ((1 / (n : ℝ)) • walkPoint (copyWalk π c x) u -
-      (1 / (n : ℝ)) • toPlane c.shift - (copyWalk π c x).1.2 u • copyDirection g c)‖ ≤
+      (1 / (n : ℝ)) • toPlane c.shift - (copyWalk π c x).val.2 u • copyDirection g c)‖ ≤
         (g.s : ℝ) / 1000)
     (a : ℤ)
-    (hv : ∀ i : Fin 2, |abCoord g ((1 / (n : ℝ)) • toPlane ((copyWalk π c x).1.1 a)) i - cellCoord
+    (hv : ∀ i : Fin 2, |abCoord g ((1 / (n : ℝ)) • toPlane ((copyWalk π c x).val.1 a)) i - cellCoord
       z i| ≤
       3 * (K : ℝ)) :
     ∃ κ : ℤ,
-      (copyWalk π c (mergeWorld (observationRegion g n rObs z) x y)).1.1 (a + κ) = (copyWalk π c
-        x).1.1 a ∧
-      ∀ u : ℝ, |(copyWalk π c x).1.2 u - (copyWalk π c x).1.2 a| ≤ 3 →
-        (copyWalk π c (mergeWorld (observationRegion g n rObs z) x y)).1.2 (u + κ) = (copyWalk π c
-          x).1.2 u ∧
+      (copyWalk π c (mergeWorld (observationRegion g n rObs z) x y)).val.1 (a + κ) = (copyWalk π c
+        x).val.1 a ∧
+      ∀ u : ℝ, |(copyWalk π c x).val.2 u - (copyWalk π c x).val.2 a| ≤ 3 →
+        (copyWalk π c (mergeWorld (observationRegion g n rObs z) x y)).val.2 (u + κ) = (copyWalk π c
+          x).val.2 u ∧
         gaugeAt π c (mergeWorld (observationRegion g n rObs z) x y) (u + κ) = gaugeAt π c x u ∧
-        ∀ u' : ℝ, |(copyWalk π c x).1.2 u' - (copyWalk π c x).1.2 a| ≤ 3 →
+        ∀ u' : ℝ, |(copyWalk π c x).val.2 u' - (copyWalk π c x).val.2 a| ≤ 3 →
           signedExcess f.h n (mergeWorld (observationRegion g n rObs z) x y).1
               (copyWalk π c (mergeWorld (observationRegion g n rObs z) x y)) (u + κ) (u' + κ) =
             signedExcess f.h n x.1 (copyWalk π c x) u u' := by
   set I := observationRegion g n rObs z with hI
-  set τ := (copyWalk π c x).1.2 a with hτ
+  set τ := (copyWalk π c x).val.2 a with hτ
   set k : ℤ := ⌊τ⌋ with hk
   have hk1 : (k : ℝ) ≤ τ := Int.floor_le τ
   have hk2 : τ < (k : ℝ) + 1 := Int.lt_floor_add_one τ
@@ -94,7 +95,8 @@ theorem copy_transport (hn : latticeConstant g ≤ n) (π : RoadPair P g n) (c :
   have hnear : ∀ t : ℝ, |t - τ| ≤ 7 → ∀ i : Fin 2,
       |abCoord g (copyNominal g n c t) i - cellCoord z i| ≤ (rObs : ℝ) - 40 := by
     intro t ht i
-    have h := nominal_near (g := g) (n := n) c ((1 / (n : ℝ)) • toPlane ((copyWalk π c x).1.1 a)) τ
+    have h := nominal_near (g := g) (n := n) c ((1 / (n : ℝ)) • toPlane ((copyWalk π c x).val.1 a))
+        τ
       t (cellCoord z)
       (3 * (K : ℝ)) (by simpa [walkPoint_intCast'] using htrack (a : ℝ)) hv i
     linarith
@@ -119,14 +121,14 @@ theorem copy_transport (hn : latticeConstant g ≤ n) (π : RoadPair P g n) (c :
     (mergeWorld I x y) htrack
   rw [mergeWorld_mergeWorld_of_subset hT] at hκ
   -- the occurrences of level in the window
-  have hmem : ∀ u : ℝ, |(copyWalk π c x).1.2 u - τ| ≤ 3 →
+  have hmem : ∀ u : ℝ, |(copyWalk π c x).val.2 u - τ| ≤ 3 →
       cutParameter (copyWalk π c x) (lo - 1) ≤ u ∧ u < lastParameter (copyWalk π c x) (hi + 1 + 1)
         := by
     intro u hu
     obtain ⟨hu1, hu2⟩ := abs_le.mp hu
     exact occurrence_mem_window (copyWalk π c x) (by linarith) (by linarith)
-  have hlev : ∀ u : ℝ, |(copyWalk π c x).1.2 u - τ| ≤ 3 →
-      lo ≤ (copyWalk π c x).1.2 u ∧ (copyWalk π c x).1.2 u ≤ hi := by
+  have hlev : ∀ u : ℝ, |(copyWalk π c x).val.2 u - τ| ≤ 3 →
+      lo ≤ (copyWalk π c x).val.2 u ∧ (copyWalk π c x).val.2 u ≤ hi := by
     intro u hu
     obtain ⟨hu1, hu2⟩ := abs_le.mp hu
     constructor <;> linarith

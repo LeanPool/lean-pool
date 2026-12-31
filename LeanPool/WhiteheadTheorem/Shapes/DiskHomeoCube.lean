@@ -276,10 +276,10 @@ def largeCubeHomeoPDisk (n : ℕ) : (Fin n → Set.Icc (-1 : ℝ) (1 : ℝ)) ≃
   continuous_toFun := by
     refine continuous_uliftUp.comp (Continuous.subtype_mk ?_ _)
     refine (PiLp.continuous_toLp ∞ _).comp ?_
-    exact continuous_pi fun i ↦ Continuous.subtype_val (continuous_apply i)
+    exact continuous_pi fun i ↦ Continuous.subtypeVal (continuous_apply i)
   continuous_invFun := continuous_pi fun i ↦
     ((continuous_apply i).comp <| (PiLp.continuous_ofLp ∞ _).comp <|
-      continuous_uliftDown.subtype_val).subtype_mk _
+      continuous_uliftDown.subtypeVal).subtype_mk _
 
 /-- The large cube $[-1, 1]^n$ is homeomorphic to the cube $[0, 1]^n$. -/
 noncomputable def largeCubeHomeoCube (n : ℕ) :
@@ -329,13 +329,13 @@ noncomputable def largeCubeBoundaryHomeoPDiskBoundary (n : ℕ) :
   continuous_toFun := by
     refine continuous_uliftUp.comp (Continuous.subtype_mk ?_ _)
     refine (PiLp.continuous_toLp ∞ _).comp ?_
-    refine continuous_pi fun i ↦ Continuous.subtype_val ?_
-    exact (continuous_apply i).comp continuous_subtype_val
+    refine continuous_pi fun i ↦ Continuous.subtypeVal ?_
+    exact (continuous_apply i).comp continuous_subtypeVal
   continuous_invFun := by
     refine Continuous.subtype_mk ?_ _
     refine continuous_pi fun i ↦ Continuous.subtype_mk ?_ _
     exact (continuous_apply i).comp <| (PiLp.continuous_ofLp ∞ _).comp <|
-      continuous_uliftDown.subtype_val
+      continuous_uliftDown.subtypeVal
 
 /-- `largeCubeBoundaryHomeoCubeBoundary` -/
 noncomputable def largeCubeBoundaryHomeoCubeBoundary (n : ℕ) :
@@ -356,11 +356,11 @@ noncomputable def largeCubeBoundaryHomeoCubeBoundary (n : ℕ) :
   continuous_toFun := by
     refine Continuous.subtype_mk (continuous_pi fun i ↦ ?_) _
     apply (Homeomorph.continuous _).comp
-    exact (continuous_apply i).comp continuous_subtype_val
+    exact (continuous_apply i).comp continuous_subtypeVal
   continuous_invFun := by
     refine Continuous.subtype_mk (continuous_pi fun i ↦ ?_) _
     apply (Homeomorph.continuous_symm _).comp
-    exact (continuous_apply i).comp continuous_subtype_val
+    exact (continuous_apply i).comp continuous_subtypeVal
 
 /-- `diskBoundaryHomeoCubeBoundary` -/
 noncomputable def diskBoundaryHomeoCubeBoundary (n : ℕ) :

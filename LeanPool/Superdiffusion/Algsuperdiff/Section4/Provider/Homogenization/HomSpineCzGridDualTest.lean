@@ -333,7 +333,7 @@ theorem depthEnergy_eq_ofReal (Q : TriadicCube d) (s : FractionalOrder)
     (p : FiniteLpExponent) (F : CubeEuclideanLpField Q FiniteLpExponent.two) (j : ℕ) :
     cubeEuclideanNegativeBesovDepthEnergy Q s p F j =
       ENNReal.ofReal
-        ((3 : ℝ) ^ (s.1 * p.exponent.toReal * (((Q.scale - (j : ℤ) : ℤ)) : ℝ)) *
+        ((3 : ℝ) ^ (s.val * p.exponent.toReal * (((Q.scale - (j : ℤ) : ℤ)) : ℝ)) *
           descendantsAverage Q j
             (fun R => ‖cubeAverageVec R F.toField‖ ^ p.exponent.toReal)) := by
   classical
@@ -358,7 +358,7 @@ theorem depthEnergy_eq_ofReal (Q : TriadicCube d) (s : FractionalOrder)
     ← ENNReal.ofReal_mul (Real.rpow_nonneg (by norm_num) _),
     ← ENNReal.ofReal_mul (by positivity)]
   congr 1
-  change _ = (3 : ℝ) ^ (s.1 * p.exponent.toReal * (((Q.scale - (j : ℤ) : ℤ)) : ℝ)) *
+  change _ = (3 : ℝ) ^ (s.val * p.exponent.toReal * (((Q.scale - (j : ℤ) : ℤ)) : ℝ)) *
     ((D.card : ℝ)⁻¹ * ∑ R ∈ D, ‖cubeAverageVec R F.toField‖ ^ p.exponent.toReal)
   ring
 

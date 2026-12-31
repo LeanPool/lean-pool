@@ -36,7 +36,7 @@ lemma landsIn_iff_mem : LandsIn z U ↔ z (closedPoint B) ∈ U :=
   top_le_iff.trans closed_point_mem_iff.symm
 
 lemma LineBundle.exists_landsIn t : ∃ i,
-  @LandsIn Y (Spec B) t (M.opens i) := by simp [landsIn_iff_mem, ← mem_iSup, M.3]
+  @LandsIn Y (Spec B) t (M.opens i) := by simp [landsIn_iff_mem, ← mem_iSup, M.cover]
 
 lemma landsIn_fromSpec t : @LandsIn X Y (t ≫ hU.fromSpec) U := by aesop_cat
 
@@ -49,7 +49,8 @@ lemma landsIn_iInf [Finite κ] : LandsIn p (iInf V) ↔ ∀ a,
   LandsIn p (V a) := by simp [LandsIn, ← coe_inj, coe_iInf]
 
 lemma hom_ext_of_cover {f g : Y ⟶ X} (h : ∀ i A t, @LandsIn Y (Spec A) t (M.opens i) → t ≫ f =
-  t ≫ g) : f = g := (Y.openCoverOfIsOpenCover _ M.3).affineRefinement.openCover.hom_ext _ _ fun _ ↦
+  t ≫ g) : f = g := (Y.openCoverOfIsOpenCover _ M.cover).affineRefinement.openCover.hom_ext _ _
+  fun _ ↦
   h _ _ _ landsIn_comp_incl
 
 /-- Gluing: let U_i be the cover of a line bundle M on Y, and F_i(t): Spec A → X be given for
@@ -61,7 +62,8 @@ lemma exists_hom_of_cover (F : ∀ i _ t, LandsIn t (M.opens i) → (_ ⟶ X)) (
     .one (by simp_all [homEquiv.surjective.forall]; grind [LandsIn.comp, condition, =_ h _ j])
   ⟨_, fun _ _ t _ ↦ Cover.hom_ext (.pullback₁ t _) _ _ fun _ ↦ by
     erw [condition_assoc, (Y.openCoverOfIsOpenCover _
-      M.3).affineRefinement.openCover.ι_glueMorphisms _ fun _ _ ↦ K landsIn_comp_incl _, K]; rfl⟩
+      M.cover).affineRefinement.openCover.ι_glueMorphisms _ fun _ _ ↦ K landsIn_comp_incl _, K];
+      rfl⟩
 
 lemma le_of_cover {U W} (h : ∀ i A t, @LandsIn Y (Spec A) t (M.opens i) → LandsIn t U →
   LandsIn t W) : U ≤ W := fun
@@ -125,7 +127,8 @@ lemma exists_ofSection_glue [Flat p] [Surjective p] [QuasiCompact p] (f : _ → 
     rw [← hf, h] <;> simp_all [LandsIn.comp, condition, landsIn_comp_incl])).elim
   fun q e ↦ ⟨inv (appLE ..) (appTop (desc (snd p U.ι) q fun a b E ↦
   hom_ext_of_cover ((M.pull (a ≫ fst ..)).mul (M.pull (b ≫ fst ..))) (by simp_all [← assoc]; grind
-  [condition, landsIn_comp_incl])) ((ΓSpecIso _).2 (.of 0))), fun a A t _ _ ↦ by erw [← lift_fac U.ι
+  [condition, landsIn_comp_incl])) ((ΓSpecIso _).inv (.of 0))), fun a A t _ _ ↦ by
+  erw [← lift_fac U.ι
   (t ≫ p) (by aesop), ← ofSection_appLE, IsIso.inv_hom_id_apply, ofSection_appTop, ← lift_snd_assoc
   (f := p) t, fac, e a, ofSection_eq, evalSection, ΓSpecIso_naturality] <;> simp [*]⟩
 

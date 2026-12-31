@@ -176,7 +176,7 @@ private theorem hqa :
         let q' := BandPackingSymmetryQuadrupleAction raw ![q (0 : Fin (4 : ℕ)), q a.succ, q (a +
             (1 : Fin (3 : ℕ))).succ, q (a + (2 : Fin (3 : ℕ))).succ]; Xor (∃ (P :
             FordFareyParameter), (1 : ℕ) < P.q ∧ q' = FordRecursiveQuadruple P) (Xor (∃ (K :
-            DiamondParameter), (1 : ℕ) < K.1 ∧ q' = DiamondRecursiveQuadruple K) (Nonempty
+            DiamondParameter), (1 : ℕ) < K.val ∧ q' = DiamondRecursiveQuadruple K) (Nonempty
             (BandOrderedGeneralConfiguration q')))) → (
         let qa : Fin 4 → CircleCoordinates :=
           ![q 0, q a.succ, q (a + 1).succ, q (a + 2).succ]
@@ -207,7 +207,7 @@ private theorem hregimes :
         let q' := BandPackingSymmetryQuadrupleAction raw ![q (0 : Fin (4 : ℕ)), q a.succ, q (a +
             (1 : Fin (3 : ℕ))).succ, q (a + (2 : Fin (3 : ℕ))).succ]; Xor (∃ (P :
             FordFareyParameter), (1 : ℕ) < P.q ∧ q' = FordRecursiveQuadruple P) (Xor (∃ (K :
-            DiamondParameter), (1 : ℕ) < K.1 ∧ q' = DiamondRecursiveQuadruple K) (Nonempty
+            DiamondParameter), (1 : ℕ) < K.val ∧ q' = DiamondRecursiveQuadruple K) (Nonempty
             (BandOrderedGeneralConfiguration q')))) → (
         let qa : Fin 4 → CircleCoordinates :=
           ![q 0, q a.succ, q (a + 1).succ, q (a + 2).succ]
@@ -215,7 +215,7 @@ private theorem hregimes :
             BandPackingSymmetryQuadrupleAction g p = BandPackingSymmetryQuadrupleAction raw p) → (
         let qg := BandPackingSymmetryQuadrupleAction g qa
         Xor (∃ F : FordFareyParameter, 1 < F.q ∧ qg = FordRecursiveQuadruple F) (Xor (∃ K :
-            DiamondParameter, 1 < K.1 ∧ qg = DiamondRecursiveQuadruple K) (Nonempty
+            DiamondParameter, 1 < K.val ∧ qg = DiamondRecursiveQuadruple K) (Nonempty
             (BandOrderedGeneralConfiguration qg))))) ) := by
   classical
   intro q a raw regimes qa g htuple qg
@@ -256,7 +256,7 @@ private theorem normalized :
         let qg := BandPackingSymmetryQuadrupleAction g qa
         let Tg := BandPackingSymmetryTileAction g T
         (BandPrototile (qg 0) Tg) → ((Int.toNat (qg 0).1 = n) → ((Xor (∃ F : FordFareyParameter,
-            1 < F.q ∧ qg = FordRecursiveQuadruple F) (Xor (∃ K : DiamondParameter, 1 < K.1 ∧ qg =
+            1 < F.q ∧ qg = FordRecursiveQuadruple F) (Xor (∃ K : DiamondParameter, 1 < K.val ∧ qg =
             DiamondRecursiveQuadruple K) (Nonempty (BandOrderedGeneralConfiguration qg)))) →
             ((LatticeTile Tg ∧ TileArea Tg = Int.toNat (qg 0).1 ∧
           (∀ (S : Fin 3 → Bool → ProtoTile), (∀ i, ∀ s, BandSubtileOccurrence qg Tg i s (S i s)) →
@@ -506,19 +506,8 @@ theorem BandTileSimultaneousInduction (q : Fin 4 → CircleCoordinates)
   generalize hn : Int.toNat (q 0).1 = n
   induction n using Nat.strong_induction_on generalizing q T with
   | ind n ih =>
-    have smallT1 : ∀ (p : Fin 4 → CircleCoordinates) (U : ProtoTile)
-        (S : Fin 3 → Bool → ProtoTile), ProperBandQuadruple p →
-        BandPrototile (p 0) U →
-        (∀ i s, BandSubtileOccurrence p U i s (S i s)) →
-        (∀ x, x ∈ U.cells ↔ ∃ i s, x ∈ (S i s).cells) →
-        Int.toNat (p 0).1 < n →
-        LatticeTile U ∧ TileArea U = Int.toNat (p 0).1 ∧
-          ∀ i s, LatticeTile (TileCellComplement U (S i s)) ∧
-            TileTouching (TileCellComplement U (S i s)) (S i s) := TileInductionGeometry.smallT1
-                n ih
-    have smallT2 : ∀ (D : CircleCoordinates) (U : ProtoTile),
-        BandPrototile D U → Int.toNat D.1 < n →
-        QuarterTurnSymmetric U := TileInductionGeometry.smallT2 n ih
+    have smallT1 := TileInductionGeometry.smallT1 n ih
+    have smallT2 := TileInductionGeometry.smallT2 n ih
     have smallT4 : ∀ (p : Fin 4 → CircleCoordinates)
         (U V : ProtoTile), ProperBandQuadruple p →
         BandPrototile (p 0) U → Int.toNat (p 0).1 < n →
@@ -559,91 +548,21 @@ theorem BandTileSimultaneousInduction (q : Fin 4 → CircleCoordinates)
     have hcurv : (qg 0).1 = (q 0).1 :=
       (BandPackingSymmetryCovariance g).1 (q 0)
     have hng : Int.toNat (qg 0).1 = n := hcurv ▸ hn
-    have hregimes :
-        Xor (∃ F : FordFareyParameter, 1 < F.q ∧ qg = FordRecursiveQuadruple F)
-          (Xor (∃ K : DiamondParameter, 1 < K.1 ∧ qg = DiamondRecursiveQuadruple K)
-            (Nonempty (BandOrderedGeneralConfiguration qg))) := TileInductionGeometry.hregimes q
-                a raw regimes g htuple
-    have normalized :
-        (LatticeTile Tg ∧ TileArea Tg = Int.toNat (qg 0).1 ∧
-        (∀ (S : Fin 3 → Bool → ProtoTile),
-          (∀ i s, BandSubtileOccurrence qg Tg i s (S i s)) →
-          (∀ x, x ∈ Tg.cells ↔ ∃ i s, x ∈ (S i s).cells) →
-          ∀ i s, LatticeTile (TileCellComplement Tg (S i s)) ∧
-            TileTouching (TileCellComplement Tg (S i s)) (S i s)) ∧
-        QuarterTurnSymmetric Tg ∧
-        (1 < (qg 0).1 → ∀ i : Fin 3,
-          TouchingTriple Tg
-            (TileTranslation Tg (BandVectors.1 (qg i.succ) (qg 0)))
-            (TileTranslation Tg
-              (-BandVectors.1 (qg ((i + 1).succ)) (qg 0)))) ∧
-        (1 < (qg 0).1 → ∀ (i : Fin 3) (U : ProtoTile),
-          BandPrototile (qg i.succ) U →
-          TileCentroid U - TileCentroid Tg = (1 / 2 : Real) •
-            (GaussianRealPoint (BandVectors.1 (qg i.succ) (qg 0)) +
-              GaussianRealPoint (BandVectors.1 (qg 0) (qg i.succ))) →
-          TouchingTriple Tg
-            (TileTranslation Tg (BandVectors.1 (qg i.succ) (qg 0))) U) ∧
-        (∀ (i : Fin 3) (U V : ProtoTile),
-          BandPrototile (qg i.succ) U →
-          BandPrototile (qg ((i + 1).succ)) V →
-          TileCentroid U - TileCentroid Tg = (1 / 2 : Real) •
-            (GaussianRealPoint (BandVectors.1 (qg i.succ) (qg 0)) +
-              GaussianRealPoint (BandVectors.1 (qg 0) (qg i.succ))) →
-          TileCentroid V - TileCentroid Tg = (1 / 2 : Real) •
-            (GaussianRealPoint (BandVectors.1 (qg ((i + 1).succ)) (qg 0)) -
-              GaussianRealPoint (BandVectors.1 (qg 0) (qg ((i + 1).succ)))) →
-          TouchingTriple Tg U V)) ∧
-        (∀ (r : Fin 4 → CircleCoordinates), ProperBandQuadruple r →
-        r 0 = q 1 → r 2 = q 2 → r 3 = q 3 →
-        (q 2).1 ≤ (q 1).1 → (q 3).1 ≤ (q 2).1 →
-        1 < (q 2).1 →
-        ∀ (P Q S : Fin 3 → Bool → ProtoTile),
-        (∀ i s, BandSubtileOccurrence q T i s (P i s)) →
-        (∀ x, x ∈ T.cells ↔ ∃ i s, x ∈ (P i s).cells) →
-        (∀ i s, BandSubtileOccurrence r (P 0 true) i s (Q i s)) →
-        (∀ x, x ∈ (P 0 true).cells ↔ ∃ i s, x ∈ (Q i s).cells) →
-        (∀ i s, BandSubtileOccurrence r (P 0 false) i s (S i s)) →
-        (∀ x, x ∈ (P 0 false).cells ↔ ∃ i s, x ∈ (S i s).cells) →
-        (let u := BandVectors.1 (q 0) (q 1)
-         let v := BandVectors.1 (q 0) (q 2)
-         (∀ a b : PeriodicSubtileIndex, a ≠ b →
-           ((FootprintEdges (SubtileOccurrenceInterpretation P u v a) ∩
-               FootprintEdges
-                 (SubtileOccurrenceInterpretation P u v b)).Nonempty →
-             AllowedSubtileIncidence a b) ∧
-           (¬ AllowedSubtileIncidence a b →
-             FootprintVertices (SubtileOccurrenceInterpretation P u v a) ∩
-                 FootprintVertices
-                   (SubtileOccurrenceInterpretation P u v b) = ∅ ∨
-               (FootprintVertices
-                    (SubtileOccurrenceInterpretation P u v a) ∩
-                  FootprintVertices
-                    (SubtileOccurrenceInterpretation P u v b)).Subsingleton)) ∧
-         FootprintVertices (P 0 true) ∩ FootprintVertices (P 1 true) ⊆
-           FootprintVertices (Q 1 true) ∩ FootprintVertices (P 1 true) ∧
-         FootprintVertices (P 0 true) ∩ FootprintVertices (P 0 false) ⊆
-           (FootprintVertices (Q 1 true) ∩ FootprintVertices (S 2 false)) ∪
-             FootprintVertices (Q 0 false) ∪
-             (FootprintVertices (Q 2 true) ∩
-               FootprintVertices (S 1 false)))) := TileInductionGeometry.normalized n q hq T hT
-                   smallT1 smallT2 smallT4 smallT5 a g hphase hpred hTg hng hregimes
-    obtain ⟨geometry, hT6⟩ := normalized
+    have hregimes := TileInductionGeometry.hregimes q a raw regimes g htuple
+    obtain ⟨geometry, hT6⟩ :=
+      TileInductionGeometry.normalized n q hq T hT smallT1 smallT2 smallT4 smallT5
+        a g hphase hpred hTg hng hregimes
     have disks := P4564T2GeometryPullback q hq T hT a g
       ⟨geometry.1, geometry.2.1, geometry.2.2.1, geometry.2.2.2.1⟩
-    have parentQuarter : ∀ (i : Fin 3) (U : ProtoTile),
-        BandPrototile (qa i.succ) U → QuarterTurnSymmetric U :=
-            TileInductionGeometry.parentQuarter n q hn smallT2 a hqa
+    have parentQuarter := TileInductionGeometry.parentQuarter n q hn smallT2 a hqa
     have touching := (BandPackingSymmetryT3T5Covariance g qa hqa hphase
       T hT disks.2.2.2 parentQuarter).mpr
         ⟨geometry.2.2.2.2.1, geometry.2.2.2.2.2.1, geometry.2.2.2.2.2.2⟩
     have childIndex : qa 0 = q 0 := rfl
-    have parentIndex : ∀ i : Fin 3, qa i.succ = q (a + i).succ :=
-        TileInductionGeometry.parentIndex q a
+    have parentIndex := TileInductionGeometry.parentIndex q a
     have cyclicIndices : ∀ i : Fin 3,
-        qa (i - a).succ = q i.succ ∧
-          qa ((i - a + 1).succ) = q ((i + 1).succ) := TileInductionGeometry.cyclicIndices q a
-              parentIndex
+        qa (i - a).succ = q i.succ ∧ qa ((i - a + 1).succ) = q ((i + 1).succ) :=
+      TileInductionGeometry.cyclicIndices q a parentIndex
     refine ⟨disks.1, disks.2.1.trans hn, disks.2.2.1, disks.2.2.2,
       ?_, ?_, ?_, hT6⟩
     · intro hc i

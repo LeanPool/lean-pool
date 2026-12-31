@@ -124,6 +124,9 @@ theorem MemLp.kernelIntegral
     (hκμ : κ ∘ₘ μ ≤ μ) {f : α → ℝ} {p : NNReal}
     (hp : 1 ≤ p) (hf : MemLp f p μ) :
     MemLp (kernelIntegral κ f) p μ := by
-  exact (eLpNorm_kernelIntegral_le hκ hκμ hp hf).trans_lt hf.eLpNorm_lt_top
+  have hp0 : (p : ℝ≥0∞) ≠ 0 := by
+    exact_mod_cast ne_of_gt (zero_lt_one.trans_le hp)
+  exact (memLp_iff_eLpNorm_of_ne_zero hp0).2
+    ((eLpNorm_kernelIntegral_le hκ hκμ hp hf).trans_lt hf.eLpNorm_lt_top)
 
 end MarkovProcess

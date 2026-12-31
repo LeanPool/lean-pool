@@ -31,7 +31,7 @@ def pull (U : K → Set Y) : C(Nerve (fun k => f ⁻¹' U k),Nerve U) where
   toFun y := ⟨y.val,y.property.1,y.property.2.1,by
     obtain ⟨x,hx⟩ := y.property.2.2
     exact ⟨f x,hx⟩⟩
-  continuous_toFun := continuous_subtype_val.subtype_mk _
+  continuous_toFun := continuous_subtypeVal.subtype_mk _
 
 /-- Push a nerve point along a continuous map and a compatible assignment of cover indices. -/
 def along (h : ∀ j, V j ⊆ f ⁻¹' U (φ j)) : C(Nerve V,Nerve U) :=

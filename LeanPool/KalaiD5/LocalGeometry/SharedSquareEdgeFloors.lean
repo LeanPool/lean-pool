@@ -81,16 +81,16 @@ private theorem natCard_edges_mem_eq_of_flagDefect_eq_zero (hX : PolytopeSet X)
   classical
   have := hX.finite_face
   have := Fintype.ofFinite {K : Face X // K.rank = 2}
-  have hnn : ∀ K : {K : Face X // K.rank = 2}, 0 ≤ edgeDefect X (K.1 : Set E) := fun K ↦ by
-    obtain ⟨v, hv, v', -, -, hK⟩ := (Face.rank_eq_two_iff hX K.1).1 K.2
+  have hnn : ∀ K : {K : Face X // K.rank = 2}, 0 ≤ edgeDefect X (K.val : Set E) := fun K ↦ by
+    obtain ⟨v, hv, v', -, -, hK⟩ := (Face.rank_eq_two_iff hX K.val).1 K.property
     rw [hK]
-    exact hX.edgeDefect_nonneg h4 hv ⟨K.1, K.2, hK⟩
+    exact hX.edgeDefect_nonneg h4 hv ⟨K.val, K.property, hK⟩
   have hsum := hX.finsum_edgeDefect h4
   rw [hz, finsum_eq_sum_of_fintype] at hsum
   have h0 := (Finset.sum_eq_zero_iff_of_nonneg fun K _ ↦ hnn K).1 hsum
   have hK0 : ∑ᶠ K : {K : Face X // K.rank = 2 ∧ w ∈ (K : Set E)},
-      edgeDefect X (K.1 : Set E) = 0 :=
-    finsum_eq_zero_of_forall_eq_zero fun K ↦ h0 ⟨K.1, K.2.1⟩ (Finset.mem_univ _)
+      edgeDefect X (K.val : Set E) = 0 :=
+    finsum_eq_zero_of_forall_eq_zero fun K ↦ h0 ⟨K.val, K.property.1⟩ (Finset.mem_univ _)
   have hc := hX.two_mul_facetExcess_sub_degreeExcess h4 hw
   rw [hK0, degreeExcess] at hc
   linarith

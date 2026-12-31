@@ -47,11 +47,11 @@ variable {ι H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] (S : Sp
 /-- Truncation is additive. -/
 theorem truncate_add (n : ℕ) (f g : H) : S.truncate n (f + g) = S.truncate n f + S.truncate n g :=
 by
-  simp only [truncate, map_add, lp.coeFn_add, Pi.add_apply, add_smul, Finset.sum_add_distrib]
+  simp only [truncate, map_add, FunLike.coe_add, Pi.add_apply, add_smul, Finset.sum_add_distrib]
 
 /-- Truncation is homogeneous. -/
 theorem truncate_smul (n : ℕ) (c : ℂ) (f : H) : S.truncate n (c • f) = c • S.truncate n f := by
-  simp only [truncate, map_smul, lp.coeFn_smul, Pi.smul_apply, smul_eq_mul, mul_smul,
+  simp only [truncate, map_smul, FunLike.coe_smul, Pi.smul_apply, smul_eq_mul, mul_smul,
     Finset.smul_sum]
 
 /-- Truncation does not increase the norm, by Bessel's inequality. -/
@@ -118,7 +118,7 @@ theorem closure_iUnion_toScheme : closure (⋃ n, S.toScheme n) = Set.univ := by
 theorem repr_block (k : ℕ) (f : H) (i : ι) :
     S.basis.repr (S.projectionScheme.block k f) i =
       if 2 ^ k ≤ S.level i ∧ S.level i < 2 ^ (k + 1) then S.basis.repr f i else 0 := by
-  rw [ProjectionScheme.block, S.projectionScheme_P, S.projectionScheme_P, map_sub, lp.coeFn_sub,
+  rw [ProjectionScheme.block, S.projectionScheme_P, S.projectionScheme_P, map_sub, FunLike.coe_sub,
     Pi.sub_apply, repr_truncate, repr_truncate]
   by_cases h1 : S.level i < 2 ^ k
   · have h2 : S.level i < 2 ^ (k + 1) := h1.trans (Nat.pow_lt_pow_right one_lt_two

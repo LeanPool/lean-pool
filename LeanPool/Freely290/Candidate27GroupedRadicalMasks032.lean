@@ -299,7 +299,8 @@ private def candidate27GroupedRadical413Option0 :
         candidate27_represents_of_even_adjugate_coset candidate27GroupedRadical413Code
           (d := 520) (by decide +kernel) (by decide +kernel) w y hy)
 
-private def candidate27GroupedRadical413Masks : List ShiftMaskRow :=
+/-- Chunk 0 of the table `candidate27GroupedRadical413Masks`. -/
+private def candidate27GroupedRadical413MasksChunk0 : List ShiftMaskRow :=
   [⟨1,
       freelyPackedNat%[
           0xa88e8888a8c888a8ca888ac8e88888c88c88a,
@@ -406,8 +407,11 @@ private def candidate27GroupedRadical413Masks : List ShiftMaskRow :=
           0x0000000000000000000000040040000000040000000000000000000000000200,
           0x0000000002000400000000400000000000000000000000002002000000002000,
           0x0000000000000000000000000000000000000020000000020000000000004000
-        ]⟩,
-    ⟨13,
+        ]⟩]
+
+/-- Chunk 1 of the table `candidate27GroupedRadical413Masks`. -/
+private def candidate27GroupedRadical413MasksChunk1 : List ShiftMaskRow :=
+  [⟨13,
       freelyPackedNat%[
           0x4000000000000000000000000000,
           0x0000000000000000000200000000000000000000000000000000000000000200,
@@ -520,6 +524,9 @@ private def candidate27GroupedRadical413Masks : List ShiftMaskRow :=
           0x0000000000000000000000000000000000200000000000000000000000000000,
           2 × 0x0000000000000000000000000000000000000000000000000000000000000000
         ]⟩]
+
+private def candidate27GroupedRadical413Masks : List ShiftMaskRow :=
+  candidate27GroupedRadical413MasksChunk0 ++ candidate27GroupedRadical413MasksChunk1
 private def candidate27GroupedRadical413Rows (r : Fin 1428) : Fin 1 × ℕ :=
   (0, ShiftMaskRow.select candidate27GroupedRadical413Masks r.val)
 private def candidate27GroupedRadical413Tail :=

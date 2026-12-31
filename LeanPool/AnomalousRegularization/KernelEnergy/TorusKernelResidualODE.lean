@@ -257,9 +257,9 @@ labels and orders. -/
 def kernelRawFlux (w : ∀ i, ℝ → TorusHk (k + 1) (h i)) (i : ι) (t : ℝ) (x : Vec 2) :
     PiLp 2 (fun _ : Fin 2 => h i) :=
   ∑ j : ι, ∑ α : Γ i j, ∑ d : ↥(Finset.Icc 2 D),
-    P.B i j α d t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+    P.B i j α d t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
       (P.higherInput w i j α t).toFunction.jet
-        ⟨⟨d.1 - 1, by have := Finset.mem_Icc.1 d.2; omega⟩, word⟩ x)
+        ⟨⟨d.val - 1, by have := Finset.mem_Icc.1 d.property; omega⟩, word⟩ x)
 
 omit [DecidableEq ι] in
 theorem carrierFlux_of_mem (w : ∀ i, ℝ → TorusHk (k + 1) (h i))
@@ -345,9 +345,9 @@ variable (P : TorusKernelOperator (h := h) (Γ := Γ) (G := G) a b ρ ν k D)
 def inputRawFlux (y : ∀ i j (α : Γ i j), ℝ → TorusHk (k + D - 1) (G i j α))
     (i : ι) (t : ℝ) (x : Vec 2) : PiLp 2 (fun _ : Fin 2 => h i) :=
   ∑ j : ι, ∑ α : Γ i j, ∑ d : ↥(Finset.Icc 2 D),
-    P.B i j α d t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.1 - 1) =>
+    P.B i j α d t x (WithLp.toLp 2 fun word : DerivativeWord2 (d.val - 1) =>
       (y i j α t).toFunction.jet
-        ⟨⟨d.1 - 1, by have := Finset.mem_Icc.1 d.2; omega⟩, word⟩ x)
+        ⟨⟨d.val - 1, by have := Finset.mem_Icc.1 d.property; omega⟩, word⟩ x)
 
 omit [DecidableEq ι] in
 theorem higherInput_unique_ae (w : ∀ i, ℝ → TorusHk (k + 1) (h i))
@@ -1047,7 +1047,8 @@ theorem noLocalPeriodicOnInterval (t : ℝ) (_ht : t ∈ Set.Icc a b) (i j : ι)
 omit [DecidableEq ι] [Fintype ι] [∀ i, FiniteDimensional ℝ (h i)]
   [∀ i, BorelSpace (h i)] [∀ i, CompleteSpace (h i)] [∀ i, MeasurableSpace (h i)] in
 theorem noLocalMeasurable (i j : ι) (d : admissibleOrders (fun _ => k) 0 i j) :
-    Measurable (fun p : Set.Icc a b × Vec 2 => noLocalCoefficient (h := h) i j d p.1 p.2) :=
+    Measurable (fun p : Set.Icc a b × Vec 2 => noLocalCoefficient (h
+      := h) i j d p.1 p.2) :=
   (noLocalOrders (k := k) i j d).elim
 
 /-- The torus diffusion residual written as a spatial flux with zero local coefficient contribution.

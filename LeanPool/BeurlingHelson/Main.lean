@@ -37,7 +37,7 @@ def circlePower (f : C(AddCircle T, ℂ)) (hu : ∀ x, ‖f x‖ = 1) (n : ℤ) 
     C(AddCircle T, ℂ) := intPower f (nonzero_of_unit f hu) n
 
 /-- Genuine normalized-circle Haar Fourier coefficient. -/
-def circleFourierCoeff (f : C(AddCircle T, ℂ)) (k : ℤ) : ℂ := fourierCoeff f k
+def circleFourierCoeff (f : C(AddCircle T, ℂ)) (k : ℤ) : ℂ := AddCircle.fourierCoeff f k
 
 /-- Genuine normalized-Haar Fourier coefficient at a continuous compact-group character. -/
 def nativeHaarCoeff {G : Type*} [AddCommGroup G] [TopologicalSpace G]

@@ -59,7 +59,7 @@ variable {n u b hlog ν}
 
 theorem escWalkE_eq_envPath (hν : CycGood ν) (ℓ : ℕ) (s : ℝ) :
     escWalkE n u b ν ℓ s =
-      (envPath ν (0, escPoint n (escJ n) u ℓ, (b : ℝ), true)).1.fn s.toNNReal := by
+      (envPath ν (0, escPoint n (escJ n) u ℓ, (b : ℝ), true)).val.fn s.toNNReal := by
   unfold escWalkE envWalk
   rw [ite_eq_left hν]
   exact (congrFun (envPath_len (δ := (0, escPoint n (escJ n) u ℓ, (b : ℝ), true))
@@ -93,7 +93,7 @@ theorem escEntry_len_ne_top (m : ℕ) : (escEntry n u b hlog ν m).len ≠ ⊤ :
 omit [Fact (0 < β)] in
 theorem escEntry_fn (m : ℕ) (s : ℝ≥0) :
     (escEntry n u b hlog ν m).path.fn s =
-      (envPath ν (0, escPoint n (escJ n) u (m + 1), (b : ℝ), true)).1.fn
+      (envPath ν (0, escPoint n (escJ n) u (m + 1), (b : ℝ), true)).val.fn
         (min (s : ℝ≥0∞) (escEntry n u b hlog ν m).len).toNNReal := by
   rw [escEntry_len]
   conv_lhs => rw [escEntry_eq]
@@ -175,7 +175,7 @@ theorem escBefore_planA (hν : CycGood ν) :
   · obtain ⟨m, rfl⟩ : ∃ m, i = m + 1 := ⟨i - 1, by omega⟩
     have hag := escAgree_ideal (n := n) (u := u) (b := b) (hlog := hlog) hν (m := m) (by omega)
     have hWi : ∀ s : ℝ, 0 ≤ s → escWalkE n u b ν (m + 1) s =
-        (envPath ν (0, escPoint n (escJ n) u (m + 1), (b : ℝ), true)).1.fn s.toNNReal :=
+        (envPath ν (0, escPoint n (escJ n) u (m + 1), (b : ℝ), true)).val.fn s.toNNReal :=
       fun s _ => escWalkE_eq_envPath hν _ s
     have hcany := EscStopCond_imp_Cany n β u (escWalkE n u b ν) (escTauE n u b hlog ν)
       ((planA n β u b hlog).ideal (envRuleA n u b hlog ν) m) hag

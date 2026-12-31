@@ -290,11 +290,11 @@ theorem theorem_10_5_proof {S_comp S₀ : Society α β} {N : Neighborhood α β
       ∀ P : Graph α β, IsFromToPath S_comp.G P S_comp.Ω.bar Y → (V(P) ∩ W).Nonempty) := by
   let s := (p + 1) / 2
   obtain ⟨P_pres, C', hC'⟩ := hbreadth
-  let C : Fin s → Graph α β := fun j => C' ⟨j.1, by omega⟩
+  let C : Fin s → Graph α β := fun j => C' ⟨j.val, by omega⟩
   have hC_disj_bar : ∀ j : Fin s, Disjoint V(C j) S_comp.Ω.bar := by
     intro j
     rw [← hcomp.2.1]
-    exact disjoint_vertexSet_bar_of_isNest_lt hC' (k := ⟨s, Nat.lt_succ_self s⟩) j.2
+    exact disjoint_vertexSet_bar_of_isNest_lt hC' (k := ⟨s, Nat.lt_succ_self s⟩) j.isLt
   have hC_disj : Pairwise (fun i j : Fin s => Disjoint V(C i) V(C j)) :=
     fun i j hij => hC'.2.1 (by intro h; exact hij (Fin.ext (Fin.mk.inj h)))
   let G' := deleteVertices S_comp.G (S_comp.Ω.bar \ X)
@@ -352,7 +352,7 @@ theorem theorem_10_5_proof {S_comp S₀ : Society α β} {N : Neighborhood α β
     have hZ_lt_2s : Z.ncard < 2 * s := lt_of_lt_of_le hZ_lt hp_le_2s
     obtain ⟨j₀, hj₀⟩ :=
       exists_ncard_inter_le_one_of_pairwise_disjoint hC_disj hZ_fin hZ_lt_2s
-    let j₀' : Fin (s + 1) := ⟨j₀.1, by omega⟩
+    let j₀' : Fin (s + 1) := ⟨j₀.val, by omega⟩
     -- Step 3: P₁ meets C j₀ at some u₁.
     obtain ⟨hP₁_N, W_P₁, _, hVP₁, _⟩ := hP₁_ends.1
     obtain ⟨WN_P₁, hs_P₁, _⟩ := exists_walk_up_of_le hP₁_N W_P₁

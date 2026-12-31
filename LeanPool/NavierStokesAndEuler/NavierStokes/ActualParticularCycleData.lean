@@ -871,7 +871,7 @@ theorem gaussian_eq_source_of_cutoff_germ (a : PeriodizedWaveBounds.CopyData D I
   change along (d.fastField n) (a.cutoff n i) y • a.amplitude n i y +
     (1-a.cutoff n i y) • a.source n y = a.source n y
   rw [hdy,hy]
-  simp only [along, fderiv_fun_const, Pi.zero_apply, zero_apply, zero_smul, sub_zero, one_smul,
+  simp only [along, fderiv_fun_const, zero_apply, zero_smul, sub_zero, one_smul,
       zero_add]
 
 theorem cancellation_of_cutoff_germ (a : PeriodizedWaveBounds.CopyData D I)
@@ -1536,7 +1536,7 @@ theorem update_smooth {x : CycleState (Label B N0)} (Hc : PreservesCarriers x)
     change ContDiffOn ℝ ∞ ((∑ j ∈ modes N,
       ErrorHarmonics.conjugatePair j (fun z => (actualWave x l j).amplitude n (angleShuffle (z,0))
           i)) m) _
-    rw [AddMonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply, Finset.sum_fn]
+    rw [AddMonoidAlgebra.coeff_sum, sum_apply, Finset.sum_fn]
     exact ContDiffOn.sum (fun j h => pair_smooth
       ((contDiffOn_pi.mp (common_smooth Hc j (hj j h) (Hs j h) l (S j h) n).1 i).comp
         hsection.contDiffOn hmap) j m)
@@ -1544,7 +1544,7 @@ theorem update_smooth {x : CycleState (Label B N0)} (Hc : PreservesCarriers x)
     change ContDiffOn ℝ ∞ ((∑ j ∈ modes N,
       ErrorHarmonics.conjugatePair j (fun z => (actualWave x l j).pressure n (angleShuffle (z,0))))
           m) _
-    rw [AddMonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply, Finset.sum_fn]
+    rw [AddMonoidAlgebra.coeff_sum, sum_apply, Finset.sum_fn]
     exact ContDiffOn.sum (fun j h => pair_smooth
       ((common_smooth Hc j (hj j h) (Hs j h) l (S j h) n).2.comp
         hsection.contDiffOn hmap) j m)
@@ -2666,7 +2666,7 @@ theorem assembled_velocity_smooth {U : Set D} (N : ℕ) (k : ℕ → ℝ)
       (fun x => ∑ j ∈ ParticularWaveAssembly.modes N,
         ErrorHarmonics.conjugatePair j (fun y => v j n y i) m x) := by
     funext x
-    rw [AddMonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply, Finset.sum_apply]
+    rw [AddMonoidAlgebra.coeff_sum, sum_apply, Finset.sum_apply]
   rw [he]
   apply ContDiffOn.sum
   intro j hj
@@ -2687,7 +2687,7 @@ theorem assembled_pressure_smooth {U : Set D} (N : ℕ) (k : ℕ → ℝ)
       (fun x => ∑ j ∈ ParticularWaveAssembly.modes N,
         ErrorHarmonics.conjugatePair j (p j n) m x) := by
     funext x
-    rw [AddMonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply, Finset.sum_apply]
+    rw [AddMonoidAlgebra.coeff_sum, sum_apply, Finset.sum_apply]
   rw [he]
   apply ContDiffOn.sum
   intro j hj

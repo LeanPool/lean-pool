@@ -141,9 +141,9 @@ theorem read_disjoint {j : ℕ} (hj : 4 ≤ j) {u : EscV k} {I i : ℕ} (hi : 1 
     (HD : ∀ m, 1 ≤ m → m ≤ I → m ≠ i → ∀ r'' : ℝ≥0, 0 < r'' → (r'' : ℝ≥0∞) ≤ (E m).len →
       (n : ℝ) ^ 17 / 6 - 2 < ‖(E m).path.left r'' - p i‖)
     (q : CycPath (k + 2)) (r : ℝ≥0)
-    (hQ : ∀ r' : ℝ≥0, 0 < r' → r' ≤ r → q.1.left r' ∈ escQ j u)
-    (hav : ∀ r' : ℝ≥0, 0 < r' → r' ≤ r → q.1.left r' ∉ avoidSet (p i) L7 E I)
-    (hfar : ∀ r' : ℝ≥0, 0 < r' → r' ≤ r → t7 < r' → L7 + 1 ≤ ‖q.1.left r' - p i‖)
+    (hQ : ∀ r' : ℝ≥0, 0 < r' → r' ≤ r → q.val.left r' ∈ escQ j u)
+    (hav : ∀ r' : ℝ≥0, 0 < r' → r' ≤ r → q.val.left r' ∉ avoidSet (p i) L7 E I)
+    (hfar : ∀ r' : ℝ≥0, 0 < r' → r' ≤ r → t7 < r' → L7 + 1 ≤ ‖q.val.left r' - p i‖)
     (hL7 : max (Real.log β) 10 ≤ L7 + 1)
     (hβ : t7 + 4 * (L7 + 1) ^ 2 * Real.log (L7 + 1) ^ 2 < β) (hn : L7 + 1 < (n : ℝ) ^ 17 / 6 - 2) :
     Disjoint (CycEntry.region β ((((0 : ℕ), p i, β', false) : CycData ℕ (k + 2)),
@@ -161,9 +161,9 @@ theorem read_disjoint {j : ℕ} (hj : 4 ≤ j) {u : EscV k} {I i : ℕ} (hi : 1 
   rw [hlen] at hl₁
   have hr₁r : r₁ ≤ r := by exact_mod_cast hl₁
   have hleft : (CycEntry.path ((((0 : ℕ), p i, β', false) : CycData ℕ (k + 2)),
-      q.cut (r : ℝ≥0∞))).left r₁ = q.1.left r₁ := by
+      q.cut (r : ℝ≥0∞))).left r₁ = q.val.left r₁ := by
     unfold CycEntry.path CycPath.cut
-    exact CPath.left_cut q.1 _ hr₁ hl₁
+    exact CPath.left_cut q.val _ hr₁ hl₁
   rw [hleft] at hnorm
   have hy := hQ r₁ hr₁ hr₁r
   rcases Nat.eq_zero_or_pos m with rfl | hm1
@@ -177,7 +177,7 @@ theorem read_disjoint {j : ℕ} (hj : 4 ≤ j) {u : EscV k} {I i : ℕ} (hi : 1 
       rw [← hdata]; exact hclock
     have hsum := clock_bwd_fwd hr₁ hr₂ hclock'
     have hv := left_mem_entVisited (E m) hr₂ hl₂
-    set y := q.1.left r₁ with hydef
+    set y := q.val.left r₁ with hydef
     set z := (E m).path.left r₂ with hzdef
     by_cases hfar' : L7 ≤ ‖y - p i‖
     · exact hav r₁ hr₁ hr₁r ⟨hfar', m, hm1, hmI', z, hv, hnorm⟩

@@ -104,7 +104,7 @@ lemma mem_preimage_support {B : Set Y} (i : IsEmbedding f) (x : Chains R X n)
  exact fwd_inj R f i.injective n v ▸ h
 variable (A)
 /-- Incl defined by `⟨Subtype.val, continuous_subtype_val⟩`. -/
-def incl : C(A, X) := ⟨Subtype.val, continuous_subtype_val⟩
+def incl : C(A, X) := ⟨Subtype.val, continuous_subtypeVal⟩
 -- MapsTo implicit
 lemma inclusion_mem_supportedIn (x : Chains R A n) : pushforward R (incl A) n x ∈ supportedIn R
   A n := pushforward_support R (incl A) (fun _ _=> Subtype.property _) n (mem_supportedIn_univ x)

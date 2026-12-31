@@ -243,9 +243,9 @@ theorem gradedPieceProjection_basis (j : ℕ) (i : ι) :
   apply (F.associatedGradedBasis e ω hF).repr.injective
   ext k
   rw [F.gradedPieceProjection_coordinate]
-  by_cases hi : i = k <;> by_cases hj : ω i = j <;>
+  by_cases hi : k = i <;> by_cases hj : ω i = j <;>
     simp_all only [Basis.repr_self, Finsupp.single_apply, ite_true, ite_false,
-      map_zero, Finsupp.zero_apply, ite_self]
+      map_zero, zero_apply, ite_self]
 
 end Projection
 

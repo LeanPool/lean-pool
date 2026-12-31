@@ -332,9 +332,8 @@ theorem traversedBy_of_text_eq [DecidableEq S] (hfr : ∀ i, T.Fresh W i)
   obtain ⟨hnt1, -, hnpos⟩ := m.upperCutLength_spec ho₁ hth
   have hE₁ := (upperOcc_spec ho₁).2.1
   have hbn := (m.edge.through_iff.mp hth).1
-  have hin : m.minDepth <
-      lowerBlockCount W t o₁ := by have := m.minDepth_lt_maxDepth;
-                                   have := m.maxDepth_lt_endDepth; omega
+  have hin : m.minDepth < lowerBlockCount W t o₁ := by
+    have := m.minDepth_lt_maxDepth; have := m.maxDepth_lt_endDepth; omega
   obtain ⟨hall₁, -⟩ := depthCut_spec ho₁
   have hs₁c : o₁.2.1 < depthCut W t o₁ m.minDepth := (hall₁ m.minDepth hin).2.1
   have hcnt : anchorCount (anchors W t o₁.1) (depthCut W t o₁ m.minDepth) o₁.2.2 = m.minDepth :=

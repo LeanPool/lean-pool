@@ -465,7 +465,7 @@ theorem constControlG_vertex (i : Fin 3) (X : Mat2) (hX : X.trace = 0) (hdetX : 
     neg_neg, controlP_vertex, tangentFactor, vertexFrame, Real.cosh_eq, Real.sinh_eq]
   have hw0 : 0 < Real.exp (t / margin i X) := Real.exp_pos _
   have hq : Real.exp (2 * t / margin i X) = Real.exp (t / margin i X) ^ 2 := by
-    rw [← Real.exp_nat_mul]; congr 1; push_cast; ring
+    rw [← Real.exp_natCast_mul]; congr 1; push_cast; ring
   have hneg' : Real.exp (-(t * (1 / margin i X))) = (Real.exp (t / margin i X))⁻¹ := by
     rw [← Real.exp_neg]; congr 1; ring
   have hpos' : Real.exp (t * (1 / margin i X)) = Real.exp (t / margin i X) := by
@@ -681,7 +681,7 @@ theorem vertexPiece_margin {T : ℝ} {u : ℝ → Fin 3 → ℝ} {g X : ℝ → 
   have hw : Real.exp ((t - s₀) / margin i (X s₀)) ≠ 0 := (Real.exp_pos _).ne'
   have hq : Real.exp (2 * (t - s₀) / margin i (X s₀)) =
       Real.exp ((t - s₀) / margin i (X s₀)) ^ 2 := by
-    rw [← Real.exp_nat_mul]; congr 1; push_cast; ring
+    rw [← Real.exp_natCast_mul]; congr 1; push_cast; ring
   rw [(vertexPiece_eq h h0 h01 h1 hu t ht).1, hq]
   exact margin_halfFlow _ hst.1 i hw
 

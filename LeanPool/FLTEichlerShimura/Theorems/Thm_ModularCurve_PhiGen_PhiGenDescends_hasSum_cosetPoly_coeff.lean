@@ -248,7 +248,7 @@ lemma realL_conjC_zero :
 omit hℓ in
 lemma expRoot_pow_zpow (b : ℕ) (m : ℤ) :
     (expRoot ℓ ^ b) ^ m = Complex.exp (2 * Real.pi * Complex.I * b * m / ℓ) := by
-  rw [expRoot, ← Complex.exp_nat_mul, ← Complex.exp_int_mul]
+  rw [expRoot, ← Complex.exp_natCast_mul, ← Complex.exp_intCast_mul]
   congr 1
   ring
 
@@ -295,7 +295,7 @@ lemma realL_one_of_realL_qExpand (x : LaurentSeries ℂ) (F : ℍ → ℂ) (hx :
     rw [zpow_mul, zpow_natCast]
     congr 1
     simp only [Periodic.qParam, Complex.ofReal_one, div_one, Complex.ofReal_natCast]
-    rw [← Complex.exp_nat_mul]
+    rw [← Complex.exp_natCast_mul]
     congr 1
     field_simp [(Nat.cast_ne_zero.mpr hℓ.out.ne_zero : (ℓ : ℂ) ≠ 0)]
   · intro m hm

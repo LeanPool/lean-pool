@@ -164,28 +164,17 @@ theorem exists_circuit_in_lifted_walk_through_hub
   have hgg : g ≠ g' := by
     intro hgg
     exact hee (hfg.symm.trans ((congrArg (image f) hgg).trans hfg'))
-  have heW : e ∈ W.edges := by
-    have heC : e ∈ C.E := by rw [hCE]; exact Or.inl rfl
-    have heD := hCW.2 heC
-    rw [walkDrawing_E] at heD
-    exact heD
-  have heW' : e' ∈ W.edges := by
-    have heC : e' ∈ C.E := by rw [hCE]; exact Or.inr (Or.inl rfl)
-    have heD := hCW.2 heC
-    rw [walkDrawing_E] at heD
-    exact heD
-  have hgN : g ∈ (walkDrawing K W').E := by
-    rw [walkDrawing_E]
-    exact hedges e heW g ⟨x, g, p, hel, hvg, hfg, hgl, Or.inl rfl⟩
-  have hkN : k ∈ (walkDrawing K W').E := by
-    rw [walkDrawing_E]
-    exact hedges e heW k ⟨x, g, p, hel, hvg, hfg, hgl, Or.inr hkl⟩
-  have hgN' : g' ∈ (walkDrawing K W').E := by
-    rw [walkDrawing_E]
-    exact hedges e' heW' g' ⟨y, g', q, hel'.symm, hvg', hfg', hgl', Or.inl rfl⟩
-  have hkN' : k' ∈ (walkDrawing K W').E := by
-    rw [walkDrawing_E]
-    exact hedges e' heW' k' ⟨y, g', q, hel'.symm, hvg', hfg', hgl', Or.inr hkl'⟩
+  have heC : e ∈ C.E := by rw [hCE]; exact Or.inl rfl
+  have heC' : e' ∈ C.E := by rw [hCE]; exact Or.inr (Or.inl rfl)
+  have hlift : ∀ c ∈ C.E, ∀ d ∈ spokeReplacementEdges K J v f c, d ∈ (walkDrawing K W').E := by
+    intro c hc d hd
+    have hcW := hCW.2 hc
+    rw [walkDrawing_E] at hcW ⊢
+    exact hedges c hcW d hd
+  have hgN := hlift e heC g ⟨x, g, p, hel, hvg, hfg, hgl, Or.inl rfl⟩
+  have hkN := hlift e heC k ⟨x, g, p, hel, hvg, hfg, hgl, Or.inr hkl⟩
+  have hgN' := hlift e' heC' g' ⟨y, g', q, hel'.symm, hvg', hfg', hgl', Or.inl rfl⟩
+  have hkN' := hlift e' heC' k' ⟨y, g', q, hel'.symm, hvg', hfg', hgl', Or.inr hkl'⟩
   have hPD : (walkDrawing J P).IsSubdrawing C := by
     constructor
     · rw [walkDrawing_V, hCV]
@@ -225,10 +214,7 @@ theorem exists_circuit_in_lifted_walk_through_hub
     ⟨k', ⟨hk', (hkl'.2.2.2.superset (Or.inl rfl)).1⟩,
       (hkl'.2.2.2.superset (Or.inr rfl)).1⟩))
   have hfv : f v = v := hcollapse v (Or.inl rfl)
-  have hQV : ∀ z ∈ Q.support, z ∈ D.V := by
-    intro z hz
-    rw [hDV]
-    exact Or.inl (Or.inl hz)
+  have hQV : ∀ z ∈ Q.support, z ∈ D.V := fun z hz => by rw [hDV]; exact Or.inl (Or.inl hz)
   have hQE_D : ∀ d ∈ Q.edges, d ∈ D.E := by
     intro d hd
     rw [hDE]
@@ -239,12 +225,7 @@ theorem exists_circuit_in_lifted_walk_through_hub
   have hgD' : g' ∈ D.E := by
     rw [hDE]
     split_ifs <;> simp only [mem_insert_iff, mem_ofPred_eq] <;> tauto
-  have heC : e ∈ C.E := by rw [hCE]; exact Or.inl rfl
-  have heC' : e' ∈ C.E := by rw [hCE]; exact Or.inr (Or.inl rfl)
-  have hQV_C : ∀ z ∈ Q.support, z ∈ C.V := by
-    intro z hz
-    rw [hCV]
-    exact Or.inr (hQS ▸ hz)
+  have hQV_C : ∀ z ∈ Q.support, z ∈ C.V := fun z hz => by rw [hCV]; exact Or.inr (hQS ▸ hz)
   have hQimg : f '' (walkDrawing K Q).U ⊆ C.U := by
     rintro z ⟨w, hw, rfl⟩
     rw [hQfix w hw]

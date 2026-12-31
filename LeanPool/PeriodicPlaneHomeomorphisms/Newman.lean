@@ -110,7 +110,7 @@ theorem norm_logMean {g : ℂ ≃ₜ ℂ} (hp : 0 < p) (ha : g a = a)
     ‖logMean g l a p w‖ ^ p = ∏ k ∈ Finset.range p, ‖g^[k] w - a‖ := by
   have h1 : (logMean g l a p w) ^ p = ∏ k ∈ Finset.range p, (g^[k] w - a) := by
     rw [Finset.prod_congr rfl fun k _ => iterate_eq ha hl k hw, Finset.prod_mul_distrib,
-      Finset.prod_const, Finset.card_range, ← exp_sum, logMean, mul_pow, ← exp_nat_mul,
+      Finset.prod_const, Finset.card_range, ← exp_sum, logMean, mul_pow, ← exp_natCast_mul,
       mul_inv_cancel_left₀ (Nat.cast_ne_zero.2 hp.ne')]
   rw [← norm_pow, h1, norm_prod]
 

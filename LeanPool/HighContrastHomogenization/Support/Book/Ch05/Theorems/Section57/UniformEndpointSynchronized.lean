@@ -336,9 +336,7 @@ theorem shiftedHighBottomPairMeasure_le_rowGammaInfinity_of_bounds
     (params : QuantitativeCoarseGrainedEllipticityParams d)
     (hCfluct : 0 < Cfluct) (hCcrude : 0 < Ccrude)
     (_hCentry : 0 < Centry) (_ha : 0 < a)
-    (hhigh :
-      ∀ {t αbad : ℝ},
-      ∀ {P : Ch04.RestrictionCoeffLaw d}
+    (hhigh : ∀ {t αbad : ℝ}, ∀ {P : Ch04.RestrictionCoeffLaw d}
         (hP : Ch04.RestrictionLawCarrier P)
         (hStruct : Ch04.RestrictionStructuralLaw P)
         (hInf : GammaInfinityCoarseGrainedEllipticity P hP hStruct),
@@ -351,25 +349,19 @@ theorem shiftedHighBottomPairMeasure_le_rowGammaInfinity_of_bounds
         let Hshift : ℕ → ℕ → RegCoeffField d → ℝ :=
           fun M N aω =>
             quenchedProbeEnvelope hP hStruct (N0 + M) (N0 + N) aω
-        let D : Finset (TriadicCube d) :=
-          descendantsAtScale
-            (originCube d (((N0 + m : ℕ) : ℤ)))
+        let D : Finset (TriadicCube d) := descendantsAtScale (originCube d (((N0 + m : ℕ) : ℤ)))
             (((N0 + n : ℕ) : ℤ))
         let S : Finset (NormalizedProbeIndex d) := Finset.univ
         let b : ℝ := (d : ℝ) / 2
         let L : ℝ := (a * Real.log 3)⁻¹ * Real.log (max (2 * K) 1)
         let pref : ℝ := (S.card : ℝ) * (D.card : ℝ)
-        let highA : ℝ :=
-          (3 : ℝ) ^
-              (b * (q : ℝ) - (b - t) * ((q - n : ℕ) : ℝ) +
+        let highA : ℝ := (3 : ℝ) ^ (b * (q : ℝ) - (b - t) * ((q - n : ℕ) : ℝ) +
                 (t - αbad) * ((m - q : ℕ) : ℝ) - b * (L + 1)) /
             (2 * K * Cfluct * hInf.thetaHat ^ (2 : ℕ))
         n < m → q ≤ m → 0 < t → αbad < t →
         P.real (highBottomPairEvent Hshift K a t αbad q m n) ≤
           softPairTail pref highA 2)
-    (hzero :
-      ∀ {Centry' a' t αbad : ℝ},
-      ∀ {P : Ch04.RestrictionCoeffLaw d}
+    (hzero : ∀ {Centry' a' t αbad : ℝ}, ∀ {P : Ch04.RestrictionCoeffLaw d}
         (hP : Ch04.RestrictionLawCarrier P)
         (hStruct : Ch04.RestrictionStructuralLaw P)
         (hInf : GammaInfinityCoarseGrainedEllipticity P hP hStruct),
@@ -382,10 +374,7 @@ theorem shiftedHighBottomPairMeasure_le_rowGammaInfinity_of_bounds
         let Hshift : ℕ → ℕ → RegCoeffField d → ℝ :=
           fun M N aω =>
             quenchedProbeEnvelope hP hStruct (N0 + M) (N0 + N) aω
-        let crudeA : ℝ :=
-          (3 : ℝ) ^
-              (t * ((q - n : ℕ) : ℝ) +
-                (t - αbad) * ((m - q : ℕ) : ℝ)) /
+        let crudeA : ℝ := (3 : ℝ) ^ (t * ((q - n : ℕ) : ℝ) + (t - αbad) * ((m - q : ℕ) : ℝ)) /
             (K * Ccrude * hInf.thetaHat ^ (2 : ℕ))
         n < m → q ≤ m → n ≤ q → αbad < t → 1 ≤ crudeA →
         P.real (highBottomPairEvent Hshift K a' t αbad q m n) = 0) :
@@ -458,11 +447,7 @@ theorem shiftedHighBottomPairMeasure_le_rowGammaInfinity_of_bounds
         (b * (q : ℝ) - (b - t) * ((q - n : ℕ) : ℝ) +
           (t - αbad) * ((m - q : ℕ) : ℝ) - b * (L + 1)) /
       Dhigh
-  let crudeA : ℝ :=
-    (3 : ℝ) ^
-        (t * ((q - n : ℕ) : ℝ) +
-          (t - αbad) * ((m - q : ℕ) : ℝ)) /
-      Dcrude
+  let crudeA : ℝ := (3 : ℝ) ^ (t * ((q - n : ℕ) : ℝ) + (t - αbad) * ((m - q : ℕ) : ℝ)) / Dcrude
   have hK_pos : 0 < K := by
     simpa [K] using quenchedProbeEnvelopeConst_pos d
   have hDhigh_pos : 0 < Dhigh := by

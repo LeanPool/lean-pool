@@ -1247,7 +1247,7 @@ theorem chartTranslationBase_le_budget {d c₀ : ℕ} {H : ℝ} {A : QuadraticCh
   rw [← pow_mul]
   calc
     _ = Real.exp (((d ^ 2 + 6) * 6 : ℕ) * Real.log H) := by
-      rw [Real.exp_nat_mul, Real.exp_log hHp]
+      rw [Real.exp_natCast_mul, Real.exp_log hHp]
     _ ≤ _ := by
       apply Real.exp_le_exp.mpr
       simp only [logarithmicSize]

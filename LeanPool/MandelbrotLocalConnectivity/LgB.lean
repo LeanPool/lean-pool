@@ -45,7 +45,7 @@ theorem exists_cls {g : ℂ → ℂ} {U V : Set ℂ} (hQ : QL g U V) (h0 : 0 ∈
   refine ⟨y, h0, ?_, G.hyb hQ⟩
   have h1 : Kf g U = H.symm '' FJ y := by rw [← G.img, H.image_symm, H.preimage_image]
   rw [h1]
-  exact (fj_conn y.2).image _ H.symm.continuous.continuousOn
+  exact (fj_conn y.property).image _ H.symm.continuous.continuousOn
 
 lemma kf_iter {g : ℂ → ℂ} {U : Set ℂ} {z : ℂ} (hz : z ∈ Kf g U) (n : ℕ) : g^[n] z ∈ Kf g U := by
   induction n with
@@ -76,7 +76,7 @@ theorem joint (hU : IsOpen U) (k : Tan U) {a : ℂ} (ha : a ∈ U) :
   by
   obtain ⟨ρ, hρ, hρU⟩ := Metric.nhds_basis_closedBall.mem_iff.1 (hU.mem_nhds ha)
   let e : Tan U → ℂ → ℂ := fun h z => fn h z - z ^ 2
-  have hev : ∀ h : Tan U, ∀ z (hz : z ∈ closure U), e h z = h.1 ⟨z, hz⟩ := fun h z hz => by
+  have hev : ∀ h : Tan U, ∀ z (hz : z ∈ closure U), e h z = h.val ⟨z, hz⟩ := fun h z hz => by
     simp only [e]; rw [fn_of h hz, add_sub_cancel_right]
   have hed : ∀ h, DifferentiableOn ℂ (e h) U := fun h => (fn_diff h).1.sub (by fun_prop)
   have hcd : ∀ h (j : ℕ), ContDiffAt ℂ j (e h) a := fun h j =>
@@ -107,7 +107,7 @@ theorem joint (hU : IsOpen U) (k : Tan U) {a : ℂ} (ha : a ∈ U) :
       (norm_iteratedDeriv_le_of_forall_mem_sphere_norm_le j hρ hd fun z hz => ?_).trans_eq
         (by ring : (j.factorial : ℝ) * ‖h‖ / ρ ^ j = _)
     rw [hev _ z (subset_closure (hρU (sphere_subset_closedBall hz)))];
-    exact h.1.norm_coe_le_norm _
+    exact h.val.norm_coe_le_norm _
   let C : ℕ → Tan U →L[ℂ] ℂ := fun j =>
     LinearMap.mkContinuous
       { toFun := fun h => iteratedDeriv j (e h) a, map_add' := hadd j,
@@ -227,7 +227,7 @@ theorem Good.local_eq (hU : IsOpen U) (hQU : Q ⊆ U) (hT : IsCompact T) (hTQ : 
     obtain rfl : x' = y := Str.strUnique _ _ _ _ _ hm.ql h1 hy
     -- the classes are in a finite set
     have hfin : ({c : ℂ | (f c)^[n] 0 = 0} \ {(x' : ℂ)}).Finite := (centers_fin hn).sdiff
-    have h2 := ((continuous_subtype_val.tendsto x').comp hl).eventually_mem
+    have h2 := ((continuous_subtypeVal.tendsto x').comp hl).eventually_mem
         (hfin.isClosed.isOpen_compl.mem_nhds fun h => h.2 rfl)
     obtain ⟨j, hj⟩ := h2.exists
     have h3 : (x (φ j) : ℂ) = x' := by

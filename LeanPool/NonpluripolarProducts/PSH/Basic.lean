@@ -249,10 +249,10 @@ theorem pshOn_univ_iff_real_const [Subsingleton E] [Nonempty E] (u : E → EReal
 canonically equivalent to the real numbers by evaluation and constants. -/
 noncomputable def zeroDimensionalEquiv :
     {u : (Fin 0 → ℂ) → EReal // PSHOn u univ} ≃ ℝ where
-  toFun u := (u.1 0).toReal
+  toFun u := (u.val 0).toReal
   invFun a := ⟨fun _ ↦ (a : EReal), pshOn_real_const a univ_nonempty⟩
   left_inv u := by
-    obtain ⟨a, ha⟩ := (pshOn_univ_iff_real_const u.1).mp u.2
+    obtain ⟨a, ha⟩ := (pshOn_univ_iff_real_const u.val).mp u.property
     apply Subtype.ext
     funext t
     simp [ha]

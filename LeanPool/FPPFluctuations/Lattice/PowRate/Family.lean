@@ -196,7 +196,7 @@ theorem powRate_exists_cover_family (μ : PtNorm 1) {C M : ℝ} (hC : 0 < C) (hM
             (s : ℝ) ≤ ‖point v - point u‖ → ‖point v - point u‖ ≤ (s : ℝ) + 1 →
             (∀ i : ℕ, i < γ.length → ‖point (γ.getVert i) - point u‖ ≤ s) →
             (∀ x ∈ γ.support, ∀ y ∈ γ.support,
-              |(passageTime ω x y : ℝ) - μ.1 (point y - point x)| ≤ (s : ℝ) ^ (3 / 4 : ℝ)) →
+              |(passageTime ω x y : ℝ) - μ.val (point y - point x)| ≤ (s : ℝ) ^ (3 / 4 : ℝ)) →
             ∀ x ∈ γ.support, ∃ d ∈ segment ℝ (point u) (point v), ‖point x - d‖ ≤ r) →
           powRateShape μ S s ω → ∀ (w : Vertex 1) (γ : (latticeGraph 1).Walk 0 w),
           walkCost ω γ = passageTime ω 0 w → (γ.length : ℝ) ≤ C * n →

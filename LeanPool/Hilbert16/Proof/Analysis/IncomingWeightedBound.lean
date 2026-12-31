@@ -19,6 +19,18 @@ noncomputable section
 open Set
 namespace Hilbert16
 
+private theorem abs_mul_one_add_sub_one_le (f e errorBound factorBound : ℝ)
+    (herror : |1 + e| ≤ 1 + errorBound) (hfactor : 1 ≤ factorBound) :
+    |f * (1 + e) - 1| ≤ (1 + errorBound) * |f - 1| + factorBound * |e| := by
+  have heq : f * (1 + e) - 1 = (f - 1) * (1 + e) + e := by ring
+  rw [heq]
+  calc
+    _ ≤ |(f - 1) * (1 + e)| + |e| := abs_add_le _ _
+    _ ≤ _ := by
+      rw [abs_mul, mul_comm (1 + errorBound) |f - 1|]
+      apply add_le_add (mul_le_mul_of_nonneg_left herror (abs_nonneg _))
+      simpa only [one_mul] using mul_le_mul_of_nonneg_right hfactor (abs_nonneg e)
+
 /-- Incoming normalized regular coordinates preserve a weighted error bound.
 
 Source: source §2.4, lines 269–274; `coord/PROOF_ROUTE.md`, Section 2 items 4–5.
@@ -209,15 +221,8 @@ theorem incoming_weighted_bound
     calc
       _ ≤ |1| + |E₁ p t| := abs_add_le _ _
       _ ≤ 1 + E₀ := by simpa using add_le_add_left hEb'.2 1
-  have hv : |u p t| ≤ (1 + E₀) * |F p t - 1| + F₀ * |E₁ p t| := by
-    have hid : u p t = (F p t - 1) * (1 + E₁ p t) + E₁ p t := by dsimp [u]; ring
-    rw [hid]
-    calc
-      _ ≤ |(F p t - 1) * (1 + E₁ p t)| + |E₁ p t| := abs_add_le _ _
-      _ ≤ _ := by
-        rw [abs_mul]
-        have hF₀1 : 1 ≤ F₀ := by dsimp [F₀]; linarith
-        nlinarith [abs_nonneg (F p t - 1), abs_nonneg (E₁ p t)]
+  have hv : |u p t| ≤ (1 + E₀) * |F p t - 1| + F₀ * |E₁ p t| :=
+    abs_mul_one_add_sub_one_le (F p t) (E₁ p t) E₀ F₀ hEp (by dsimp [F₀]; linarith)
   have hd : |t * deriv (u p) t| ≤
       (1 + E₀) * |t * deriv (F p) t| + F₀ * |t * deriv (E₁ p) t| := by
     rw [(huder p hp t ht).deriv]

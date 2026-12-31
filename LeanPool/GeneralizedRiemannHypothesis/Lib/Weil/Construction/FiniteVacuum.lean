@@ -47,7 +47,7 @@ noncomputable def _root_.GRH.latticeMeasure n [Fintype n] : Measure (n → 𝔸f
 @[simp] lemma _root_.GRH.latticeMeasure_stdLattice : latticeMeasure E ι (stdLattice E ι) = 1 :=
   addHaarMeasure_self
 
-@[simp] lemma star_mulVec_dot_mulVec (g : Gf E ι) x y : star (g.1.1 *ᵥ x) ⬝ᵥ g.1.1 *ᵥ y =
+@[simp] lemma star_mulVec_dot_mulVec (g : Gf E ι) x y : star (g.val.val *ᵥ x) ⬝ᵥ g.val.val *ᵥ y =
   star x ⬝ᵥ y := by simpa using U.form_mulVec_mulVec g ..
 
 attribute [local simp] mul_mem star_mem_Ô finVac add_mem_cancel_right add_left add_right

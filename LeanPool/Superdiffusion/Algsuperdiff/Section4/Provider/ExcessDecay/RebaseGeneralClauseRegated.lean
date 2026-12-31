@@ -193,7 +193,7 @@ theorem exists_generalClauseReal_frontierEmpty_regated (d : ℕ) :
   have h3sn : (0 : ℝ) ≤ Real.rpow (3 : ℝ) ((1 + s) * (n : ℝ)) :=
     Real.rpow_nonneg (by norm_num) _
   have hsgn : (0 : ℝ) ≤ ((Annealed.sigmaBar M n : ℝ))⁻¹ :=
-    inv_nonneg.mpr (Annealed.sigmaBar M n).2.le
+    inv_nonneg.mpr (Annealed.sigmaBar M n).property.le
   filter_upwards [hclause M s hsrange (regime_le_of_const_le hC hCle hregime)
     (funding_le_of_epsilon_le hs hephalf hfund) hs L m n hmL hnm x z hx hz hgeom hfr]
     with omega hom

@@ -43,17 +43,17 @@ theorem measurable_cycPathSpace_mk {m : MeasurableSpace Ω} {W : Ω → ℝ → 
     Measurable[m, (cycPathFiltration d) Tn] (fun ω => (⟨W ω, hW ω⟩ : CycPathSpace d)) := by
   rw [measurable_iff_comap_le]
   change MeasurableSpace.comap _ (⨆ s : {s : ℝ≥0 // s ≤ Tn},
-    MeasurableSpace.comap (fun p : CycPathSpace d => p.1 s) inferInstance) ≤ m
+    MeasurableSpace.comap (fun p : CycPathSpace d => p.val s) inferInstance) ≤ m
   rw [MeasurableSpace.comap_iSup]
   refine iSup_le fun s => ?_
   rw [MeasurableSpace.comap_comp]
-  exact (hmeas s s.2).comap_le
+  exact (hmeas s s.property).comap_le
 
 /-- `τ̂` is a stopping time of the canonical filtration of the cyclic-path space. -/
 theorem isStoppingTime_heavyTauHat_cycPath {β : ℝ} (t₀ : ℝ) {n : ℕ} (hβ : 0 < β)
     (htk : 0 ≤ heavyTkPrime d t₀ n) (hn : 1 ≤ n) :
     IsStoppingTime (cycPathFiltration d)
-      (fun p : CycPathSpace d => (heavyTauHat d β t₀ n p.1 : WithTop ℝ≥0)) := by
+      (fun p : CycPathSpace d => (heavyTauHat d β t₀ n p.val : WithTop ℝ≥0)) := by
   have hL : (0 : ℝ) < (n : ℝ) ^ 3 := by positivity
   have hA := adaptedCyclic_cycPathSpace (d := d)
   unfold heavyTauHat heavyTauCheck pathTfastCube pathTjumpCube

@@ -112,7 +112,7 @@ theorem mk_eq_mk {f g : X → ℂ} {hf : MeromorphicOnX f U} {hg : MeromorphicOn
     exact Subtype.ext (Filter.Germ.coe_eq.2 h)
 
 theorem exists_rep (φ : MeroGermOn X U) : ∃ f, ∃ hf : MeromorphicOnX f U, mk f hf = φ := by
-  obtain ⟨f, hf, hfeq⟩ := φ.2
+  obtain ⟨f, hf, hfeq⟩ := φ.property
   exact ⟨f, hf, Subtype.ext hfeq.symm⟩
 
 @[elab_as_elim]
@@ -211,14 +211,15 @@ namespace MeroGermOn
 
 /-- Restriction to a smaller open set (Čech's structure maps). -/
 noncomputable def restrict (h : V ⊆ U) : MeroGermOn X U →ₐ[ℂ] MeroGermOn X V where
-  toFun φ := ⟨restrictGerm h φ.1, restrictGerm_mem h φ.2⟩
+  toFun φ := ⟨restrictGerm h φ.val, restrictGerm_mem h φ.property⟩
   map_one' := Subtype.ext (restrictGerm_one h)
-  map_mul' φ ψ := Subtype.ext (restrictGerm_mul h φ.1 ψ.1)
+  map_mul' φ ψ := Subtype.ext (restrictGerm_mul h φ.val ψ.val)
   map_zero' := Subtype.ext (restrictGerm_zero h)
-  map_add' φ ψ := Subtype.ext (restrictGerm_add h φ.1 ψ.1)
+  map_add' φ ψ := Subtype.ext (restrictGerm_add h φ.val ψ.val)
   commutes' c := by
     apply Subtype.ext
-    change restrictGerm h (algebraMap ℂ (MeroGermOn X U) c).1 = (algebraMap ℂ (MeroGermOn X V) c).1
+    change restrictGerm h (algebraMap ℂ (MeroGermOn X U) c).val =
+        (algebraMap ℂ (MeroGermOn X V) c).val
     rw [MeroGermOn.algebraMap_mk, MeroGermOn.algebraMap_mk]
     exact restrictGerm_coe h (fun _ => c)
 

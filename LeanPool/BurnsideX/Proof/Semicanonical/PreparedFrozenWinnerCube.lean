@@ -288,7 +288,10 @@ open ART -- Pinned upstream proof declarations
 
 open scoped symmDiff
 
-theorem exists_rank_winner_frozen_base_cube_with_missing_labels (m n : ℕ) (hm : 2 ≤ m) (hn : Odd n)
+section
+
+variable
+    (m n : ℕ) (hm : 2 ≤ m) (hn : Odd n)
     (hbound : 491 ≤ n) (s : ℕ) (hs : 2 ≤ s)
     (triangles : ℕ → FreeGroup (Fin m) → FreeGroup (Fin m) →
       FreeGroup (Fin m) × FreeGroup (Fin m) × FreeGroup (Fin m) ×
@@ -353,7 +356,403 @@ theorem exists_rank_winner_frozen_base_cube_with_missing_labels (m n : ℕ) (hm 
     (hSourceCost : ∀ j, cost j false false false ≤ (n : ℚ) / 2 + 92)
     (hUniqueLarge : ∀ i j, (n : ℚ) - 169 < cost i false false false →
       (n : ℚ) - 169 < cost j false false false → i = j)
-    (hWinnerRows : ∀ j ∈ base, ∀ l q, 78 ≤ cost j l false q) :
+    (hWinnerRows : ∀ j ∈ base, ∀ l q, 78 ≤ cost j l false q)
+
+namespace exists_rank_winner_frozen_base_cube_with_missing_labels
+
+include m n hm hn hbound s hs triangles hprev B N M lengths words signedOcc signedRoots cost
+    otherLengths otherCores otherCoreRoots otherWords otherFamilyOcc otherFamilyRoots
+    otherFamilyLeft otherFamilyRight otherSideOcc otherSideRoots otherSignedOcc otherSignedRoots
+    otherSignedLeft otherSignedRight otherSideCores otherSideCoreRoots otherCost otherInteracts
+    otherAllowedLeft otherAllowedRight otherMinimum otherCorners hOtherData base hforward in
+private theorem transport_singleton_rebase
+    (K : ℕ) (f : Fin K → Fin N) (g : Fin K → Fin M) (frozen : Finset (Fin N))
+    (S : Finset (Fin K))
+    (hFrozen : frozen = base \ Finset.image f Finset.univ)
+    (hRange : ∀ (i : Fin N), i ∈ Set.range f ↔ 78 * lengths i ≤ (signedOcc base i).2.1.length)
+    (hImg : ∀ (i : Fin N), i ∈ Finset.image f Finset.univ ↔ i ∈ Set.range f)
+    (hNewSmallOfRoundtrip : ∀ {P H : ℕ} {midBase : Finset (Fin P)}
+      {middleOcc : Finset (Fin P) → Fin P → List (Fin m × Bool) × List (Fin m × Bool) × List
+      (Fin m × Bool)}
+      (α : Fin H → Fin P) (β : Fin H → Fin M) (T : Finset (Fin H)),
+      Finset.image α T = midBase →
+        ∀ (q : Fin P → Fin N),
+          (∀ (i : Fin P), middleOcc midBase i = signedOcc base (q i)) →
+            (∀ (j : Fin P), q j ∈ base ∧ q j ∉ frozen ↔ j ∈ midBase) →
+              (∀ (k : Fin H), middleOcc midBase (α k) = otherFamilyOcc ∅ (β k)) →
+                (∀ i ∉ frozen, 78 * lengths i ≤ (signedOcc base i).2.1.length → ∃ j ∈
+      Set.range α, q j = i) →
+                  (∀ (k : Fin H), 78 * lengths (q (α k)) ≤ (signedOcc base (q (α
+      k))).2.1.length) →
+                    (∀ (y : Fin M),
+                        (∀ (k : Fin H), β k ≠ y) → (otherSignedOcc (Finset.image β T)
+      y).2.1.length < 78 * otherLengths y) →
+                      ∀ (y : Fin M),
+                        (∀ (k : Fin K), g k ≠ y) → (otherSignedOcc (Finset.image g S)
+      y).2.1.length < 78 * otherLengths y)
+    (e : Fin N) (he : frozen = {e}) (heBase : e ∈ base) (l : Fin N) (q : Fin N) :
+    let fresh : FreeGroup (Fin m) := words {e}
+    ∀ (_ : ¬HasLargeRankPower n s ((↑n : ℚ) - 123) fresh),
+    ∀ (P : ℕ),
+    ∀ (midLengths : Fin P → ℕ),
+    ∀ (midCores : Fin P → List (Fin m × Bool)),
+    ∀ (midCoreRoots : Fin P → FreeGroup (Fin m)),
+    ∀ (midWords : Finset (Fin P) → FreeGroup (Fin m)),
+    ∀ (midOcc : Finset (Fin P) → Fin P → List (Fin m × Bool) × List (Fin m × Bool) × List (Fin
+      m × Bool)),
+    ∀ (midRoots : Finset (Fin P) → Fin P → FreeGroup (Fin m)),
+    ∀ (midLeft : Finset (Fin P) → Fin P → List (Fin m × Bool)),
+    ∀ (midRight : Finset (Fin P) → Fin P → List (Fin m × Bool)),
+    ∀ (midSideOcc : Finset (Fin P) → Fin P → List (Fin m × Bool) × List (Fin m × Bool) × List
+      (Fin m × Bool)),
+    ∀ (midSideRoots : Finset (Fin P) → Fin P → FreeGroup (Fin m)),
+    ∀ (midSigned : Finset (Fin P) → Fin P → List (Fin m × Bool) × List (Fin m × Bool) × List
+      (Fin m × Bool)),
+    ∀ (midSignedRoots : Finset (Fin P) → Fin P → FreeGroup (Fin m)),
+    ∀ (midSignedLeft : Finset (Fin P) → Fin P → List (Fin m × Bool)),
+    ∀ (midSignedRight : Finset (Fin P) → Fin P → List (Fin m × Bool)),
+    ∀ (midSideCores : Fin P → Bool → List (Fin m × Bool)),
+    ∀ (midSideCoreRoots : Fin P → Bool → FreeGroup (Fin m)),
+    ∀ (midCost : Fin P → Bool → Bool → Bool → ℚ),
+    ∀ (midInteracts : Fin P → Fin P → Prop),
+    ∀ (midAllowedLeft : Fin P → Bool → Prop),
+    ∀ (midAllowedRight : Fin P → Bool → Prop),
+    ∀ (midMinimum : Fin P → Bool → Bool × Bool),
+    ∀ (midCorners : Fin P → Bool → Finset (Fin P)),
+    ∀ (midChoice : ℕ → Bool),
+    ∀ (_ : RankWinnerRunHypotheses m n s P fresh midLengths midCores midCoreRoots midWords
+      midOcc midRoots midLeft midRight
+      midSideOcc midSideRoots midSigned midSignedRoots midSignedLeft midSignedRight
+      midSideCores midSideCoreRoots midCost
+      midInteracts midAllowedLeft midAllowedRight midMinimum midCorners midChoice),
+    ∀ (J : ℕ),
+    ∀ (a : Fin J → Fin N),
+    ∀ (b : Fin J → Fin P),
+    ∀ (back : Finset (Fin P)),
+    ∀ (_ : StrictMono a),
+    ∀ (_ : StrictMono b),
+    ∀ (U : Finset (Fin J)),
+    ∀ (_ : Finset.image a U = {e}),
+    ∀ (_ : Finset.image b U = back),
+    ∀ (_ : ∀ (T : Finset (Fin J)),
+      words (Finset.image a T) = midWords (back ∆ Finset.image b T) ∧
+        ∀ (k : Fin J),
+          signedOcc (Finset.image a T) (a k) = midSigned (back ∆ Finset.image b T) (b k) ∧
+            signedRoots (Finset.image a T) (a k) = midSignedRoots (back ∆ Finset.image b T) (b
+      k)),
+    ∀ (_ : ∀ (k : Fin J), lengths (a k) = midLengths (b k)),
+    ∀ (_ : ∀ (i : Fin N), (∀ (k : Fin J), a k ≠ i) → ∃ l q, cost i l false q < 78),
+    ∀ (_ : ∀ (i : Fin P), (∀ (k : Fin J), b k ≠ i) → ∃ l q, midCost i l false q < 78),
+    ∀ (_ : ∀ (i : Fin N), i ∈ Set.range a ↔ 78 * lengths i ≤ (signedOcc {e} i).2.1.length),
+    ∀ (_ : ∀ (i : Fin P), (∀ (k : Fin J), b k ≠ i) → (midSigned back i).2.1.length < 78 *
+      midLengths i),
+    ∀ (_ : Function.Surjective a),
+    ∀ (c : Fin J),
+    ∀ (_ : a c = e),
+    ∀ (lc : Fin J),
+    ∀ (_ : a lc = l),
+    ∀ (qc : Fin J),
+    ∀ (_ : a qc = q),
+    ∀ (_ : U = {c}),
+    ∀ (_ : back = {b c}),
+    ∀ (_ : ∀ i ∈ ({lc, qc} : Finset (Fin J)),
+      ∃ V,
+        i ∉ V ∧ (signedOcc (Finset.image a (insert i V)) (a c)).2.1.length ≠ (signedOcc
+      (Finset.image a V) (a c)).2.1.length),
+    ∀ (_ : RankCertificationSignedFamilyHypotheses m n s P (fun x y => x ⋖ y ∨ y ⋖ x)
+      midLengths midWords midOcc midRoots midSigned
+      midSignedRoots midSignedLeft midSignedRight midSideCores midSideCoreRoots),
+    ∀ (_ : Function.Surjective b),
+    (∀ (y : Fin M), (∀ (k : Fin K), g k ≠ y) → (otherSignedOcc (Finset.image g S)
+      y).2.1.length < 78 * otherLengths y) ∧
+      (frozen = ∅ ∨ ∃ e : Fin N, frozen = {e}) ∧
+        ∃ mid : RankRephasedScanSource m n s N,
+          ¬HasLargeRankPower n s ((↑n : ℚ) - 123) mid.source ∧
+            (∀ (j : Fin N), lengths j = mid.lengths j) ∧
+              ∀ (T : Finset (Fin N)),
+                words T = mid.words (frozen ∆ T) ∧
+                  ∀ (j : Fin N),
+                    signedOcc T j = mid.signedOcc (frozen ∆ T) j ∧ signedRoots T j =
+      mid.signedRoots (frozen ∆ T) j := by
+  classical
+  intro fresh hFreshSmall P midLengths midCores midCoreRoots midWords midOcc midRoots midLeft
+    midRight midSideOcc midSideRoots midSigned midSignedRoots midSignedLeft midSignedRight
+    midSideCores midSideCoreRoots midCost midInteracts midAllowedLeft midAllowedRight
+    midMinimum midCorners midChoice midRun J a b back ha hb U hU hU' hTransport hPeriodA _ _
+    hRangeA hMissingA haSurj c hc lc hlc qc hqc hUMap hBack hEffects hAdj hbSurj
+  let iota : Fin P → Fin J := fun y => Classical.choose (hbSurj y)
+  have hbIota (y : Fin P) : b (iota y) = y := Classical.choose_spec (hbSurj y)
+  have hIotaB (i : Fin J) : iota (b i) = i := hb.injective (hbIota (b i))
+  let qOld := fun y => a (iota y)
+  have hBaseSub : base ⊆ Finset.univ.image a := by
+    intro j _
+    obtain ⟨k, rfl⟩ := haSurj j
+    exact Finset.mem_image_of_mem a (Finset.mem_univ k)
+  let baseIdx := Classical.choose (Finset.subset_univ_image_iff.mp hBaseSub)
+  have hBaseIdx : baseIdx.image a = base :=
+    Classical.choose_spec (Finset.subset_univ_image_iff.mp hBaseSub)
+  have hcIdx : c ∈ baseIdx := by
+    obtain ⟨c', hc', heq⟩ := Finset.mem_image.mp (hBaseIdx.symm ▸ (hc.symm ▸ heBase))
+    exact ha.injective heq ▸ hc'
+  let midBase : Finset (Fin P) := (baseIdx.erase c).image b
+  have hMidMask : back ∆ baseIdx.image b = midBase := by
+    have hMidMem : b c ∈ baseIdx.image b := Finset.mem_image_of_mem b hcIdx
+    change back ∆ baseIdx.image b = (baseIdx.erase c).image b
+    rw [hBack, symmDiff_of_le (Finset.singleton_subset_iff.mpr hMidMem),
+      Finset.sdiff_singleton_eq_erase, Finset.image_erase hb.injective]
+  have hMidWord : midWords midBase = B := by
+    simpa only [hBaseIdx, hMidMask, hforward] using (hTransport baseIdx).1.symm
+  have hMidOcc (y : Fin P) : midSigned midBase y = signedOcc base (qOld y) := by
+    have hx := ((hTransport baseIdx).2 (iota y)).1
+    rw [hBaseIdx, hMidMask, hbIota] at hx
+    exact hx.symm
+  have hMidLen (y : Fin P) : midLengths y = lengths (qOld y) := by
+    simpa only [qOld, hbIota] using (hPeriodA (iota y)).symm
+  have hMidBit (y : Fin P) : qOld y ∈ base ∧ qOld y ∉ frozen ↔ y ∈ midBase := by
+    have hy : b (iota y) ∈ midBase ↔ iota y ∈ baseIdx.erase c :=
+      hb.injective.mem_finset_image
+    rw [hbIota] at hy
+    rw [he, ← hBaseIdx, hy, Finset.mem_erase, Finset.mem_singleton, ← hc]
+    simp only [qOld, ha.injective.mem_finset_image, ha.injective.eq_iff, and_comm]
+  have hMidBase (i : Fin P) (hi : i ∈ midBase) : 78 * midLengths i ≤ (midSigned midBase
+      i).2.1.length := by
+    rw [hMidLen, hMidOcc]
+    obtain ⟨hB, hNot⟩ := (hMidBit i).mpr hi
+    apply (hRange _).mp
+    apply (hImg _).mp
+    by_contra hOut
+    exact hNot (hFrozen.symm ▸ Finset.mem_sdiff.mpr ⟨hB, hOut⟩)
+  obtain ⟨H, α, β, revBase, _, _, ⟨T, hT, hT'⟩, hLast, _, _, _, hLastRange, hSmall⟩ :=
+    exists_rank_prepared_base_rebased_corners_with_eligible_ranges m n hm hn hbound s hs
+        triangles hprev
+      (hData := midRun.toRankWinnerComparisonDataHypotheses) (hOtherData := hOtherData)
+      (base := midBase) (hforward := hMidWord) (hbase := hMidBase)
+  have hMark (k : Fin H) : midSigned midBase (α k) = otherFamilyOcc ∅ (β k) := by
+    have hMark := ((hLast T).2 k).1
+    rw [hT, hT', symmDiff_self] at hMark
+    exact hMark.trans ((hOtherData.signed.side ∅ (β k)).unprocessed (Finset.notMem_empty _)).1
+  refine ⟨?_, Or.inr ⟨e, he⟩, ?_⟩
+  · apply hNewSmallOfRoundtrip (middleOcc := midSigned) α β T hT qOld hMidOcc hMidBit
+    · exact hMark
+    · intro i _ hi
+      obtain ⟨k, hk⟩ := haSurj i
+      have hMatch : qOld (b k) = i := by simpa only [qOld, hIotaB] using hk
+      refine ⟨b k, (hLastRange _).mpr ?_, hMatch⟩
+      rwa [hMidLen, hMidOcc, hMatch]
+    · intro k
+      have h := (hLastRange _).mp ⟨k, rfl⟩
+      rwa [hMidLen, hMidOcc] at h
+    · simpa only [hT'] using hSmall
+  · obtain ⟨hJN, haVal⟩ := strictMono_fin_surjective_values_eq a ha haSurj
+    obtain ⟨hJP, hbVal⟩ := strictMono_fin_surjective_values_eq b hb hbSurj
+    subst J
+    subst P
+    have haId : a = id := funext (fun j => Fin.ext (haVal j))
+    have hbId : b = id := funext (fun j => Fin.ext (hbVal j))
+    have hBackE : back = {e} := by
+      simpa only [hbId, id_eq, show c = e from by simpa only [haId, id_eq] using hc] using hBack
+    refine ⟨⟨fresh, midLengths, midCores, midCoreRoots, midWords, midOcc, midRoots, midLeft,
+        midRight,
+        midSideOcc, midSideRoots, midSigned, midSignedRoots, midSignedLeft, midSignedRight,
+        midSideCores, midSideCoreRoots, midCost, midInteracts, midAllowedLeft, midAllowedRight,
+        midMinimum, midCorners, midRun.toRankWinnerComparisonDataHypotheses⟩, hFreshSmall, ?_, ?_⟩
+    · simpa only [haId, hbId, id_eq] using hPeriodA
+    · intro T
+      simpa only [haId, hbId, id_eq, Finset.image_id, hBackE, he] using hTransport T
+
+include m n hm hn hbound s hs triangles hprev A B N M lengths cores coreRoots words familyOcc
+    familyRoots familyLeft familyRight sideOcc sideRoots signedOcc signedRoots signedLeft
+    signedRight sideCores sideCoreRoots cost interacts allowedLeft allowedRight minimum corners
+    otherLengths otherCores otherCoreRoots otherWords otherFamilyOcc otherFamilyRoots
+    otherFamilyLeft otherFamilyRight otherSideOcc otherSideRoots otherSignedOcc otherSignedRoots
+    otherSignedLeft otherSignedRight otherSideCores otherSideCoreRoots otherCost otherInteracts
+    otherAllowedLeft otherAllowedRight otherMinimum otherCorners hData hOtherData base hforward
+    hSourceSmall hSourceCost hUniqueLarge hWinnerRows in
+private theorem frozen_cube_of_at_most_one_exception
+    (K : ℕ) (f : Fin K → Fin N) (g : Fin K → Fin M) (frozen : Finset (Fin N))
+    (S : Finset (Fin K))
+    (hFrozen : frozen = base \ Finset.image f Finset.univ)
+    (hRange : ∀ (i : Fin N), i ∈ Set.range f ↔ 78 * lengths i ≤ (signedOcc base i).2.1.length)
+    (hImg : ∀ (i : Fin N), i ∈ Finset.image f Finset.univ ↔ i ∈ Set.range f)
+    (hNewSmallOfRoundtrip : ∀ {P H : ℕ} {midBase : Finset (Fin P)}
+      {middleOcc : Finset (Fin P) → Fin P → List (Fin m × Bool) × List (Fin m × Bool) × List
+      (Fin m × Bool)}
+      (α : Fin H → Fin P) (β : Fin H → Fin M) (T : Finset (Fin H)),
+      Finset.image α T = midBase →
+        ∀ (q : Fin P → Fin N),
+          (∀ (i : Fin P), middleOcc midBase i = signedOcc base (q i)) →
+            (∀ (j : Fin P), q j ∈ base ∧ q j ∉ frozen ↔ j ∈ midBase) →
+              (∀ (k : Fin H), middleOcc midBase (α k) = otherFamilyOcc ∅ (β k)) →
+                (∀ i ∉ frozen, 78 * lengths i ≤ (signedOcc base i).2.1.length → ∃ j ∈
+      Set.range α, q j = i) →
+                  (∀ (k : Fin H), 78 * lengths (q (α k)) ≤ (signedOcc base (q (α
+      k))).2.1.length) →
+                    (∀ (y : Fin M),
+                        (∀ (k : Fin H), β k ≠ y) → (otherSignedOcc (Finset.image β T)
+      y).2.1.length < 78 * otherLengths y) →
+                      ∀ (y : Fin M),
+                        (∀ (k : Fin K), g k ≠ y) → (otherSignedOcc (Finset.image g S)
+      y).2.1.length < 78 * otherLengths y)
+    (hFrozenSmall : ∀ j ∈ frozen, j ∈ base ∧ (signedOcc base j).2.1.length < 78 * lengths j)
+    (hFrozenEmptyOrSingleton : frozen = ∅ ∨ ∃ e, frozen = {e}) :
+    (∀ (y : Fin M), (∀ (k : Fin K), g k ≠ y) → (otherSignedOcc (Finset.image g S)
+      y).2.1.length < 78 * otherLengths y) ∧
+      (frozen = ∅ ∨ ∃ e : Fin N, frozen = {e}) ∧
+        ∃ mid : RankRephasedScanSource m n s N,
+          ¬HasLargeRankPower n s ((↑n : ℚ) - 123) mid.source ∧
+            (∀ (j : Fin N), lengths j = mid.lengths j) ∧
+              ∀ (T : Finset (Fin N)),
+                words T = mid.words (frozen ∆ T) ∧
+                  ∀ (j : Fin N),
+                    signedOcc T j = mid.signedOcc (frozen ∆ T) j ∧ signedRoots T j =
+      mid.signedRoots (frozen ∆ T) j := by
+  classical
+  rcases hFrozenEmptyOrSingleton with hZero | ⟨e, he⟩
+  · have hbase : ∀ i ∈ base, 78 * lengths i ≤ (signedOcc base i).2.1.length := by
+      intro i hi
+      by_contra hNo
+      have hMem : i ∈ frozen := by
+        rw [hFrozen]
+        exact Finset.mem_sdiff.mpr ⟨hi, fun h => hNo ((hRange i).mp ((hImg i).mp h))⟩
+      rw [hZero] at hMem
+      exact Finset.notMem_empty _ hMem
+    obtain ⟨H, α, β, revBase, _, _, ⟨T, hT, hT'⟩, hComparison, _, _, _, hRange', hSmall⟩ :=
+      exists_rank_prepared_base_rebased_corners_with_eligible_ranges m n hm hn hbound s hs
+          triangles hprev
+        (hData := hData) (hOtherData := hOtherData) (base := base) (hforward := hforward)
+            (hbase := hbase)
+    have hStart (k : Fin H) : signedOcc base (α k) = otherFamilyOcc ∅ (β k) := by
+      have hMark := ((hComparison T).2 k).1
+      rw [hT, hT', symmDiff_self] at hMark
+      exact hMark.trans ((hOtherData.signed.side ∅ (β k)).unprocessed (Finset.notMem_empty _)).1
+    refine ⟨?_, Or.inl hZero, ?_⟩
+    · apply hNewSmallOfRoundtrip (middleOcc := signedOcc) α β T hT id (fun _ => rfl)
+      · intro j
+        simp only [id_eq, hZero, Finset.notMem_empty, not_false_eq_true, and_true]
+      · exact hStart
+      · intro i _ hi
+        exact ⟨i, (hRange' i).mpr hi, rfl⟩
+      · exact fun k => (hRange' _).mp ⟨k, rfl⟩
+      · simpa only [hT'] using hSmall
+    · refine ⟨⟨A, lengths, cores, coreRoots, words, familyOcc, familyRoots, familyLeft,
+        familyRight,
+          sideOcc, sideRoots, signedOcc, signedRoots, signedLeft, signedRight, sideCores,
+              sideCoreRoots,
+          cost, interacts, allowedLeft, allowedRight, minimum, corners, hData⟩, hSourceSmall,
+              fun _ => rfl, ?_⟩
+      intro T
+      have hEmpty : (∅ : Finset (Fin N)) ∆ T = T := by
+        simp only [Finset.symmDiff_def, Finset.empty_sdiff, Finset.sdiff_empty,
+            Finset.empty_union]
+      rw [hZero, hEmpty]
+      exact ⟨rfl, fun _ => ⟨rfl, rfl⟩⟩
+  · have heFrozen : e ∈ frozen := he.symm ▸ Finset.mem_singleton_self e
+    obtain ⟨heBase, heSmall⟩ := hFrozenSmall e heFrozen
+    have heLarge := rank_ineligible_processed_original_gt hData.tables base e heBase heSmall false
+        false
+    have hInit (i : Fin N) : 78 * lengths i ≤ (signedOcc ∅ i).2.1.length := by
+      rw [((hData.signed.side ∅ i).unprocessed (Finset.notMem_empty _)).1]
+      exact (hData.family.original_bounds i).1
+    have hNeighbors : ∀ i j : Fin N, (i.val + 1 = j.val ∨ j.val + 1 = i.val) ↔ i ⋖ j ∨ j ⋖ i := by
+      intro i j
+      simp only [Fin.covBy_iff, Nat.covBy_iff_add_one_eq]
+    have hAll := prepared_singleton_exception_all_source_labels_eligible hData.signed hData.tables
+        hNeighbors
+      hbound e (hSourceCost e) base heBase heSmall hInit hWinnerRows
+    obtain ⟨l, hl, q, hq, hLeft, hRight, hLeftChange, hRightChange⟩ :=
+      prepared_ineligible_processed_has_two_effective_neighbours hData.signed hData.tables
+          hNeighbors
+        hbound e (hSourceCost e) base heBase heSmall
+    let fresh := words ({e} : Finset (Fin N))
+    have hCores : ∀ i, i ≤ s - 1 → RankCoreHypotheses m n i triangles := fun i hi =>
+      (hprev i hi).toRankCoreHypotheses
+    have hFreshSmall : ¬HasLargeRankPower n s ((n : ℚ) - 123) fresh :=
+      rank_prepared_singleton_source_bounded hm hn hbound ((Nat.zero_lt_succ 1).trans_le hs)
+          hCores
+        hData.family hData.signed hData.tables e hUniqueLarge heLarge
+    obtain ⟨P, midLengths, midCores, midCoreRoots, midWords, midOcc, midRoots,
+      midLeft, midRight, midSideOcc, midSideRoots, midSigned, midSignedRoots,
+      midSignedLeft, midSignedRight, midSideCores, midSideCoreRoots, midCost, midInteracts,
+      midAllowedLeft, midAllowedRight, midMinimum, midCorners, midChoice, midRun⟩ :=
+      exists_rank_winner_run_succ m n hm hn hbound s hs triangles hprev fresh
+        (hData.family.stage {e}).canonical hFreshSmall
+    obtain ⟨J, a, b, back, ha, hb, ⟨U, hU, hU'⟩, hTransport, hPeriodA, _, _, hRangeA, hMissingA⟩
+        :=
+      exists_rank_prepared_base_rebased_corners_with_eligible_ranges m n hm hn hbound s hs
+          triangles hprev
+        (hData := hData) (hOtherData := midRun.toRankWinnerComparisonDataHypotheses)
+        (base := ({e} : Finset (Fin N))) (hforward := rfl) (hbase := fun j _ => hAll j)
+    have haSurj : Function.Surjective a := fun j => (hRangeA j).mpr (hAll j)
+    obtain ⟨c, hc⟩ := haSurj e
+    obtain ⟨lc, hlc⟩ := haSurj l
+    obtain ⟨qc, hqc⟩ := haSurj q
+    have hUMap : U = {c} := by
+      apply Finset.image_injective ha.injective
+      rw [hU, Finset.image_singleton, hc]
+    have hBack : back = {b c} := by rw [← hU', hUMap, Finset.image_singleton]
+    have hEffects (i : Fin J) (hi : i ∈ ({lc, qc} : Finset (Fin J))) :
+        ∃ V : Finset (Fin J), i ∉ V ∧
+          (signedOcc ((insert i V).image a) (a c)).2.1.length ≠ (signedOcc (V.image a)
+              (a c)).2.1.length := by
+      have hB : base ⊆ Finset.univ.image a := by
+        intro j _
+        obtain ⟨k, rfl⟩ := haSurj j
+        exact Finset.mem_image_of_mem a (Finset.mem_univ k)
+      obtain ⟨B', hB'⟩ := Finset.subset_univ_image_iff.mp hB
+      have hMem : a i ∈ base ∧
+          (signedOcc (base.erase (a i)) e).2.1.length ≠ (signedOcc base e).2.1.length := by
+        rcases Finset.mem_insert.mp hi with hiL | hiR
+        · rw [hiL, hlc]; exact ⟨hl, hLeftChange⟩
+        · rw [Finset.mem_singleton.mp hiR, hqc]; exact ⟨hq, hRightChange⟩
+      have hiB : i ∈ B' := by
+        obtain ⟨i', hi', heq⟩ := Finset.mem_image.mp (hB'.symm ▸ hMem.1)
+        exact ha.injective heq ▸ hi'
+      refine ⟨B'.erase i, Finset.notMem_erase _ _, ?_⟩
+      rw [Finset.insert_erase hiB, hB', Finset.image_erase ha.injective, hB', hc]
+      exact Ne.symm hMem.2
+    have hAdj : RankCertificationSignedFamilyHypotheses m n s P (fun x y => x ⋖ y ∨ y ⋖ x)
+        midLengths midWords midOcc midRoots midSigned midSignedRoots midSignedLeft midSignedRight
+            midSideCores midSideCoreRoots := by
+      convert midRun.signed using 1
+      funext i j
+      apply propext
+      simp only [Fin.covBy_iff, Nat.covBy_iff_add_one_eq]
+    have hbSurj :=
+      rank_singleton_rebase_surjective_of_two_effective_neighbours hAdj a b hb lc c qc
+      (ha.lt_iff_lt.mp (by rw [hlc, hc]; exact hLeft.lt))
+      (ha.lt_iff_lt.mp (by rw [hc, hqc]; exact hRight.lt))
+      (fun V k => by rw [← hBack]; exact ((hTransport V).2 k).1) hEffects
+      (fun j => by
+        rw [((midRun.signed.side ∅ j).unprocessed (Finset.notMem_empty _)).1]
+        exact (midRun.family.original_bounds j).1)
+      (by rw [← hBack]; exact hMissingA)
+    exact transport_singleton_rebase
+      m n hm hn hbound s hs triangles hprev B N M lengths words signedOcc signedRoots cost
+      otherLengths otherCores otherCoreRoots otherWords otherFamilyOcc otherFamilyRoots
+      otherFamilyLeft otherFamilyRight otherSideOcc otherSideRoots otherSignedOcc
+      otherSignedRoots otherSignedLeft otherSignedRight otherSideCores otherSideCoreRoots
+      otherCost otherInteracts otherAllowedLeft otherAllowedRight otherMinimum otherCorners
+      hOtherData base hforward K f g frozen S hFrozen hRange hImg hNewSmallOfRoundtrip e
+      he heBase l q hFreshSmall P midLengths midCores midCoreRoots midWords midOcc midRoots
+      midLeft midRight midSideOcc midSideRoots midSigned midSignedRoots midSignedLeft
+      midSignedRight midSideCores midSideCoreRoots midCost midInteracts midAllowedLeft
+      midAllowedRight midMinimum midCorners midChoice midRun J a b back ha hb U hU hU'
+      hTransport hPeriodA (by assumption) (by assumption) hRangeA hMissingA haSurj c hc lc hlc
+      qc hqc hUMap hBack hEffects hAdj hbSurj
+
+end exists_rank_winner_frozen_base_cube_with_missing_labels
+
+open exists_rank_winner_frozen_base_cube_with_missing_labels
+
+include m n hm hn hbound s hs triangles hprev A B N M lengths cores coreRoots words familyOcc
+    familyRoots familyLeft familyRight sideOcc sideRoots signedOcc signedRoots signedLeft
+    signedRight sideCores sideCoreRoots cost interacts allowedLeft allowedRight minimum corners
+    otherLengths otherCores otherCoreRoots otherWords otherFamilyOcc otherFamilyRoots
+    otherFamilyLeft otherFamilyRight otherSideOcc otherSideRoots otherSignedOcc otherSignedRoots
+    otherSignedLeft otherSignedRight otherSideCores otherSideCoreRoots otherCost otherInteracts
+    otherAllowedLeft otherAllowedRight otherMinimum otherCorners hData hOtherData base hforward
+    hSourceSmall hSourceCost hUniqueLarge hWinnerRows in
+theorem exists_rank_winner_frozen_base_cube_with_missing_labels :
     ∃ (K : ℕ) (oldIndex : Fin K → Fin N) (newIndex : Fin K → Fin M)
       (frozen : Finset (Fin N)) (S : Finset (Fin K)),
       StrictMono oldIndex ∧ StrictMono newIndex ∧
@@ -480,389 +879,19 @@ theorem exists_rank_winner_frozen_base_cube_with_missing_labels (m n : ℕ) (hm 
             hiSmall false false)
           (rank_ineligible_processed_original_gt hData.tables base j hjBase hjSmall false false)
       exact Finset.card_eq_one.mp (le_antisymm hOne
-        (Nat.succ_le_of_lt (Finset.card_pos.mpr (Finset.nonempty_iff_ne_empty.mpr hZero))))
-  exact frozen_cube_of_at_most_one_exception K f g frozen S hFrozen hRange hImg
+        (Nat.succ_le_of_lt (Finset.card_pos.mpr (Finset.ne_empty_iff_nonempty.mp hZero))))
+  exact frozen_cube_of_at_most_one_exception
+    m n hm hn hbound s hs triangles hprev A B N M lengths cores coreRoots words familyOcc
+    familyRoots familyLeft familyRight sideOcc sideRoots signedOcc signedRoots signedLeft
+    signedRight sideCores sideCoreRoots cost interacts allowedLeft allowedRight minimum
+    corners otherLengths otherCores otherCoreRoots otherWords otherFamilyOcc
+    otherFamilyRoots otherFamilyLeft otherFamilyRight otherSideOcc otherSideRoots
+    otherSignedOcc otherSignedRoots otherSignedLeft otherSignedRight otherSideCores
+    otherSideCoreRoots otherCost otherInteracts otherAllowedLeft otherAllowedRight
+    otherMinimum otherCorners hData hOtherData base hforward hSourceSmall hSourceCost
+    hUniqueLarge hWinnerRows K f g frozen S hFrozen hRange hImg
     hNewSmallOfRoundtrip hFrozenSmall hFrozenEmptyOrSingleton
-where
-  transport_singleton_rebase
-      (K : ℕ) (f : Fin K → Fin N) (g : Fin K → Fin M) (frozen : Finset (Fin N))
-      (S : Finset (Fin K))
-      (hFrozen : frozen = base \ Finset.image f Finset.univ)
-      (hRange : ∀ (i : Fin N), i ∈ Set.range f ↔ 78 * lengths i ≤ (signedOcc base i).2.1.length)
-      (hImg : ∀ (i : Fin N), i ∈ Finset.image f Finset.univ ↔ i ∈ Set.range f)
-      (hNewSmallOfRoundtrip : ∀ {P H : ℕ} {midBase : Finset (Fin P)}
-        {middleOcc : Finset (Fin P) → Fin P → List (Fin m × Bool) × List (Fin m × Bool) × List
-        (Fin m × Bool)}
-        (α : Fin H → Fin P) (β : Fin H → Fin M) (T : Finset (Fin H)),
-        Finset.image α T = midBase →
-          ∀ (q : Fin P → Fin N),
-            (∀ (i : Fin P), middleOcc midBase i = signedOcc base (q i)) →
-              (∀ (j : Fin P), q j ∈ base ∧ q j ∉ frozen ↔ j ∈ midBase) →
-                (∀ (k : Fin H), middleOcc midBase (α k) = otherFamilyOcc ∅ (β k)) →
-                  (∀ i ∉ frozen, 78 * lengths i ≤ (signedOcc base i).2.1.length → ∃ j ∈
-        Set.range α, q j = i) →
-                    (∀ (k : Fin H), 78 * lengths (q (α k)) ≤ (signedOcc base (q (α
-        k))).2.1.length) →
-                      (∀ (y : Fin M),
-                          (∀ (k : Fin H), β k ≠ y) → (otherSignedOcc (Finset.image β T)
-        y).2.1.length < 78 * otherLengths y) →
-                        ∀ (y : Fin M),
-                          (∀ (k : Fin K), g k ≠ y) → (otherSignedOcc (Finset.image g S)
-        y).2.1.length < 78 * otherLengths y)
-      (e : Fin N) (he : frozen = {e}) (heBase : e ∈ base) (l : Fin N) (q : Fin N) :
-      let fresh : FreeGroup (Fin m) := words {e}
-      ∀ (_ : ¬HasLargeRankPower n s ((↑n : ℚ) - 123) fresh),
-      ∀ (P : ℕ),
-      ∀ (midLengths : Fin P → ℕ),
-      ∀ (midCores : Fin P → List (Fin m × Bool)),
-      ∀ (midCoreRoots : Fin P → FreeGroup (Fin m)),
-      ∀ (midWords : Finset (Fin P) → FreeGroup (Fin m)),
-      ∀ (midOcc : Finset (Fin P) → Fin P → List (Fin m × Bool) × List (Fin m × Bool) × List (Fin
-        m × Bool)),
-      ∀ (midRoots : Finset (Fin P) → Fin P → FreeGroup (Fin m)),
-      ∀ (midLeft : Finset (Fin P) → Fin P → List (Fin m × Bool)),
-      ∀ (midRight : Finset (Fin P) → Fin P → List (Fin m × Bool)),
-      ∀ (midSideOcc : Finset (Fin P) → Fin P → List (Fin m × Bool) × List (Fin m × Bool) × List
-        (Fin m × Bool)),
-      ∀ (midSideRoots : Finset (Fin P) → Fin P → FreeGroup (Fin m)),
-      ∀ (midSigned : Finset (Fin P) → Fin P → List (Fin m × Bool) × List (Fin m × Bool) × List
-        (Fin m × Bool)),
-      ∀ (midSignedRoots : Finset (Fin P) → Fin P → FreeGroup (Fin m)),
-      ∀ (midSignedLeft : Finset (Fin P) → Fin P → List (Fin m × Bool)),
-      ∀ (midSignedRight : Finset (Fin P) → Fin P → List (Fin m × Bool)),
-      ∀ (midSideCores : Fin P → Bool → List (Fin m × Bool)),
-      ∀ (midSideCoreRoots : Fin P → Bool → FreeGroup (Fin m)),
-      ∀ (midCost : Fin P → Bool → Bool → Bool → ℚ),
-      ∀ (midInteracts : Fin P → Fin P → Prop),
-      ∀ (midAllowedLeft : Fin P → Bool → Prop),
-      ∀ (midAllowedRight : Fin P → Bool → Prop),
-      ∀ (midMinimum : Fin P → Bool → Bool × Bool),
-      ∀ (midCorners : Fin P → Bool → Finset (Fin P)),
-      ∀ (midChoice : ℕ → Bool),
-      ∀ (_ : RankWinnerRunHypotheses m n s P fresh midLengths midCores midCoreRoots midWords
-        midOcc midRoots midLeft midRight
-        midSideOcc midSideRoots midSigned midSignedRoots midSignedLeft midSignedRight
-        midSideCores midSideCoreRoots midCost
-        midInteracts midAllowedLeft midAllowedRight midMinimum midCorners midChoice),
-      ∀ (J : ℕ),
-      ∀ (a : Fin J → Fin N),
-      ∀ (b : Fin J → Fin P),
-      ∀ (back : Finset (Fin P)),
-      ∀ (_ : StrictMono a),
-      ∀ (_ : StrictMono b),
-      ∀ (U : Finset (Fin J)),
-      ∀ (_ : Finset.image a U = {e}),
-      ∀ (_ : Finset.image b U = back),
-      ∀ (_ : ∀ (T : Finset (Fin J)),
-        words (Finset.image a T) = midWords (back ∆ Finset.image b T) ∧
-          ∀ (k : Fin J),
-            signedOcc (Finset.image a T) (a k) = midSigned (back ∆ Finset.image b T) (b k) ∧
-              signedRoots (Finset.image a T) (a k) = midSignedRoots (back ∆ Finset.image b T) (b
-        k)),
-      ∀ (_ : ∀ (k : Fin J), lengths (a k) = midLengths (b k)),
-      ∀ (_ : ∀ (i : Fin N), (∀ (k : Fin J), a k ≠ i) → ∃ l q, cost i l false q < 78),
-      ∀ (_ : ∀ (i : Fin P), (∀ (k : Fin J), b k ≠ i) → ∃ l q, midCost i l false q < 78),
-      ∀ (_ : ∀ (i : Fin N), i ∈ Set.range a ↔ 78 * lengths i ≤ (signedOcc {e} i).2.1.length),
-      ∀ (_ : ∀ (i : Fin P), (∀ (k : Fin J), b k ≠ i) → (midSigned back i).2.1.length < 78 *
-        midLengths i),
-      ∀ (_ : Function.Surjective a),
-      ∀ (c : Fin J),
-      ∀ (_ : a c = e),
-      ∀ (lc : Fin J),
-      ∀ (_ : a lc = l),
-      ∀ (qc : Fin J),
-      ∀ (_ : a qc = q),
-      ∀ (_ : U = {c}),
-      ∀ (_ : back = {b c}),
-      ∀ (_ : ∀ i ∈ ({lc, qc} : Finset (Fin J)),
-        ∃ V,
-          i ∉ V ∧ (signedOcc (Finset.image a (insert i V)) (a c)).2.1.length ≠ (signedOcc
-        (Finset.image a V) (a c)).2.1.length),
-      ∀ (_ : RankCertificationSignedFamilyHypotheses m n s P (fun x y => x ⋖ y ∨ y ⋖ x)
-        midLengths midWords midOcc midRoots midSigned
-        midSignedRoots midSignedLeft midSignedRight midSideCores midSideCoreRoots),
-      ∀ (_ : Function.Surjective b),
-      (∀ (y : Fin M), (∀ (k : Fin K), g k ≠ y) → (otherSignedOcc (Finset.image g S)
-        y).2.1.length < 78 * otherLengths y) ∧
-        (frozen = ∅ ∨ ∃ e : Fin N, frozen = {e}) ∧
-          ∃ mid : RankRephasedScanSource m n s N,
-            ¬HasLargeRankPower n s ((↑n : ℚ) - 123) mid.source ∧
-              (∀ (j : Fin N), lengths j = mid.lengths j) ∧
-                ∀ (T : Finset (Fin N)),
-                  words T = mid.words (frozen ∆ T) ∧
-                    ∀ (j : Fin N),
-                      signedOcc T j = mid.signedOcc (frozen ∆ T) j ∧ signedRoots T j =
-        mid.signedRoots (frozen ∆ T) j := by
-    classical
-    intro fresh hFreshSmall P midLengths midCores midCoreRoots midWords midOcc midRoots midLeft
-      midRight midSideOcc midSideRoots midSigned midSignedRoots midSignedLeft midSignedRight
-      midSideCores midSideCoreRoots midCost midInteracts midAllowedLeft midAllowedRight
-      midMinimum midCorners midChoice midRun J a b back ha hb U hU hU' hTransport hPeriodA _ _
-      hRangeA hMissingA haSurj c hc lc hlc qc hqc hUMap hBack hEffects hAdj hbSurj
-    let iota : Fin P → Fin J := fun y => Classical.choose (hbSurj y)
-    have hbIota (y : Fin P) : b (iota y) = y := Classical.choose_spec (hbSurj y)
-    have hIotaB (i : Fin J) : iota (b i) = i := hb.injective (hbIota (b i))
-    let qOld := fun y => a (iota y)
-    have hBaseSub : base ⊆ Finset.univ.image a := by
-      intro j _
-      obtain ⟨k, rfl⟩ := haSurj j
-      exact Finset.mem_image_of_mem a (Finset.mem_univ k)
-    let baseIdx := Classical.choose (Finset.subset_univ_image_iff.mp hBaseSub)
-    have hBaseIdx : baseIdx.image a = base :=
-      Classical.choose_spec (Finset.subset_univ_image_iff.mp hBaseSub)
-    have hcIdx : c ∈ baseIdx := by
-      obtain ⟨c', hc', heq⟩ := Finset.mem_image.mp (hBaseIdx.symm ▸ (hc.symm ▸ heBase))
-      exact ha.injective heq ▸ hc'
-    let midBase : Finset (Fin P) := (baseIdx.erase c).image b
-    have hMidMask : back ∆ baseIdx.image b = midBase := by
-      rw [hBack]
-      have hMidMem : b c ∈ baseIdx.image b := Finset.mem_image_of_mem b hcIdx
-      ext y
-      by_cases hEq : y = b c
-      · subst y
-        simp [Finset.mem_symmDiff, hMidMem, midBase, hb.injective.eq_iff, Finset.mem_image]
-      · simp only [Finset.mem_symmDiff, Finset.mem_singleton, hEq, Finset.mem_image, not_exists,
-          not_and, false_and, not_false_eq_true, and_true, false_or, Finset.mem_erase, ne_eq,
-              midBase]
-        constructor
-        · rintro ⟨i, hi, rfl⟩
-          exact ⟨i, ⟨fun h => hEq (congrArg b h), hi⟩, rfl⟩
-        · rintro ⟨i, ⟨_, hi⟩, rfl⟩
-          exact ⟨i, hi, rfl⟩
-    have hMidWord : midWords midBase = B := by
-      have hx := (hTransport baseIdx).1
-      rw [hBaseIdx, hMidMask, hforward] at hx
-      exact hx.symm
-    have hMidOcc (y : Fin P) : midSigned midBase y = signedOcc base (qOld y) := by
-      have hx := ((hTransport baseIdx).2 (iota y)).1
-      rw [hBaseIdx, hMidMask, hbIota] at hx
-      exact hx.symm
-    have hMidLen (y : Fin P) : midLengths y = lengths (qOld y) := by
-      simpa only [qOld, hbIota] using (hPeriodA (iota y)).symm
-    have hMidBit (y : Fin P) : qOld y ∈ base ∧ qOld y ∉ frozen ↔ y ∈ midBase := by
-      rw [he]
-      constructor
-      · rintro ⟨hB, hE⟩
-        have hI : iota y ∈ baseIdx := by
-          obtain ⟨j, hj, heq⟩ := Finset.mem_image.mp (hBaseIdx.symm ▸ hB)
-          exact (ha.injective heq) ▸ hj
-        have hNe : iota y ≠ c := fun hv => hE (Finset.mem_singleton.mpr ((congrArg a hv).trans hc))
-        exact Finset.mem_image.mpr ⟨iota y, Finset.mem_erase.mpr ⟨hNe, hI⟩, hbIota y⟩
-      · intro hB
-        obtain ⟨j, hj, rfl⟩ := Finset.mem_image.mp hB
-        simp only [qOld, hIotaB]
-        refine ⟨hBaseIdx ▸ Finset.mem_image_of_mem a (Finset.mem_of_mem_erase hj), ?_⟩
-        intro hNot
-        exact (Finset.ne_of_mem_erase hj) (ha.injective ((Finset.mem_singleton.mp hNot).trans
-            hc.symm))
-    have hMidBase (i : Fin P) (hi : i ∈ midBase) : 78 * midLengths i ≤ (midSigned midBase
-        i).2.1.length := by
-      rw [hMidLen, hMidOcc]
-      obtain ⟨hB, hNot⟩ := (hMidBit i).mpr hi
-      apply (hRange _).mp
-      apply (hImg _).mp
-      by_contra hOut
-      exact hNot (hFrozen.symm ▸ Finset.mem_sdiff.mpr ⟨hB, hOut⟩)
-    obtain ⟨H, α, β, revBase, _, _, ⟨T, hT, hT'⟩, hLast, _, _, _, hLastRange, hSmall⟩ :=
-      exists_rank_prepared_base_rebased_corners_with_eligible_ranges m n hm hn hbound s hs
-          triangles hprev
-        (hData := midRun.toRankWinnerComparisonDataHypotheses) (hOtherData := hOtherData)
-        (base := midBase) (hforward := hMidWord) (hbase := hMidBase)
-    have hMark (k : Fin H) : midSigned midBase (α k) = otherFamilyOcc ∅ (β k) := by
-      have hMark := ((hLast T).2 k).1
-      rw [hT, hT', symmDiff_self] at hMark
-      exact hMark.trans ((hOtherData.signed.side ∅ (β k)).unprocessed (Finset.notMem_empty _)).1
-    refine ⟨?_, Or.inr ⟨e, he⟩, ?_⟩
-    · apply hNewSmallOfRoundtrip (middleOcc := midSigned) α β T hT qOld hMidOcc hMidBit
-      · exact hMark
-      · intro i _ hi
-        obtain ⟨k, hk⟩ := haSurj i
-        have hMatch : qOld (b k) = i := by simpa only [qOld, hIotaB] using hk
-        refine ⟨b k, (hLastRange _).mpr ?_, hMatch⟩
-        rwa [hMidLen, hMidOcc, hMatch]
-      · intro k
-        have h := (hLastRange _).mp ⟨k, rfl⟩
-        rwa [hMidLen, hMidOcc] at h
-      · simpa only [hT'] using hSmall
-    · obtain ⟨hJN, haVal⟩ := strictMono_fin_surjective_values_eq a ha haSurj
-      obtain ⟨hJP, hbVal⟩ := strictMono_fin_surjective_values_eq b hb hbSurj
-      subst J
-      subst P
-      have haId : a = id := funext (fun j => Fin.ext (haVal j))
-      have hbId : b = id := funext (fun j => Fin.ext (hbVal j))
-      have hBackE : back = {e} := by
-        simpa only [hbId, id_eq, show c = e from by simpa only [haId, id_eq] using hc] using hBack
-      refine ⟨⟨fresh, midLengths, midCores, midCoreRoots, midWords, midOcc, midRoots, midLeft,
-          midRight,
-          midSideOcc, midSideRoots, midSigned, midSignedRoots, midSignedLeft, midSignedRight,
-          midSideCores, midSideCoreRoots, midCost, midInteracts, midAllowedLeft, midAllowedRight,
-          midMinimum, midCorners, midRun.toRankWinnerComparisonDataHypotheses⟩, hFreshSmall, ?_, ?_⟩
-      · simpa only [haId, hbId, id_eq] using hPeriodA
-      · intro T
-        simpa only [haId, hbId, id_eq, Finset.image_id, hBackE, he] using hTransport T
-  frozen_cube_of_at_most_one_exception
-      (K : ℕ) (f : Fin K → Fin N) (g : Fin K → Fin M) (frozen : Finset (Fin N))
-      (S : Finset (Fin K))
-      (hFrozen : frozen = base \ Finset.image f Finset.univ)
-      (hRange : ∀ (i : Fin N), i ∈ Set.range f ↔ 78 * lengths i ≤ (signedOcc base i).2.1.length)
-      (hImg : ∀ (i : Fin N), i ∈ Finset.image f Finset.univ ↔ i ∈ Set.range f)
-      (hNewSmallOfRoundtrip : ∀ {P H : ℕ} {midBase : Finset (Fin P)}
-        {middleOcc : Finset (Fin P) → Fin P → List (Fin m × Bool) × List (Fin m × Bool) × List
-        (Fin m × Bool)}
-        (α : Fin H → Fin P) (β : Fin H → Fin M) (T : Finset (Fin H)),
-        Finset.image α T = midBase →
-          ∀ (q : Fin P → Fin N),
-            (∀ (i : Fin P), middleOcc midBase i = signedOcc base (q i)) →
-              (∀ (j : Fin P), q j ∈ base ∧ q j ∉ frozen ↔ j ∈ midBase) →
-                (∀ (k : Fin H), middleOcc midBase (α k) = otherFamilyOcc ∅ (β k)) →
-                  (∀ i ∉ frozen, 78 * lengths i ≤ (signedOcc base i).2.1.length → ∃ j ∈
-        Set.range α, q j = i) →
-                    (∀ (k : Fin H), 78 * lengths (q (α k)) ≤ (signedOcc base (q (α
-        k))).2.1.length) →
-                      (∀ (y : Fin M),
-                          (∀ (k : Fin H), β k ≠ y) → (otherSignedOcc (Finset.image β T)
-        y).2.1.length < 78 * otherLengths y) →
-                        ∀ (y : Fin M),
-                          (∀ (k : Fin K), g k ≠ y) → (otherSignedOcc (Finset.image g S)
-        y).2.1.length < 78 * otherLengths y)
-      (hFrozenSmall : ∀ j ∈ frozen, j ∈ base ∧ (signedOcc base j).2.1.length < 78 * lengths j)
-      (hFrozenEmptyOrSingleton : frozen = ∅ ∨ ∃ e, frozen = {e}) :
-      (∀ (y : Fin M), (∀ (k : Fin K), g k ≠ y) → (otherSignedOcc (Finset.image g S)
-        y).2.1.length < 78 * otherLengths y) ∧
-        (frozen = ∅ ∨ ∃ e : Fin N, frozen = {e}) ∧
-          ∃ mid : RankRephasedScanSource m n s N,
-            ¬HasLargeRankPower n s ((↑n : ℚ) - 123) mid.source ∧
-              (∀ (j : Fin N), lengths j = mid.lengths j) ∧
-                ∀ (T : Finset (Fin N)),
-                  words T = mid.words (frozen ∆ T) ∧
-                    ∀ (j : Fin N),
-                      signedOcc T j = mid.signedOcc (frozen ∆ T) j ∧ signedRoots T j =
-        mid.signedRoots (frozen ∆ T) j := by
-    classical
-    rcases hFrozenEmptyOrSingleton with hZero | ⟨e, he⟩
-    · have hbase : ∀ i ∈ base, 78 * lengths i ≤ (signedOcc base i).2.1.length := by
-        intro i hi
-        by_contra hNo
-        have hMem : i ∈ frozen := by
-          rw [hFrozen]
-          exact Finset.mem_sdiff.mpr ⟨hi, fun h => hNo ((hRange i).mp ((hImg i).mp h))⟩
-        rw [hZero] at hMem
-        exact Finset.notMem_empty _ hMem
-      obtain ⟨H, α, β, revBase, _, _, ⟨T, hT, hT'⟩, hComparison, _, _, _, hRange', hSmall⟩ :=
-        exists_rank_prepared_base_rebased_corners_with_eligible_ranges m n hm hn hbound s hs
-            triangles hprev
-          (hData := hData) (hOtherData := hOtherData) (base := base) (hforward := hforward)
-              (hbase := hbase)
-      have hStart (k : Fin H) : signedOcc base (α k) = otherFamilyOcc ∅ (β k) := by
-        have hMark := ((hComparison T).2 k).1
-        rw [hT, hT', symmDiff_self] at hMark
-        exact hMark.trans ((hOtherData.signed.side ∅ (β k)).unprocessed (Finset.notMem_empty _)).1
-      refine ⟨?_, Or.inl hZero, ?_⟩
-      · apply hNewSmallOfRoundtrip (middleOcc := signedOcc) α β T hT id (fun _ => rfl)
-        · intro j
-          simp only [id_eq, hZero, Finset.notMem_empty, not_false_eq_true, and_true]
-        · exact hStart
-        · intro i _ hi
-          exact ⟨i, (hRange' i).mpr hi, rfl⟩
-        · exact fun k => (hRange' _).mp ⟨k, rfl⟩
-        · simpa only [hT'] using hSmall
-      · refine ⟨⟨A, lengths, cores, coreRoots, words, familyOcc, familyRoots, familyLeft,
-          familyRight,
-            sideOcc, sideRoots, signedOcc, signedRoots, signedLeft, signedRight, sideCores,
-                sideCoreRoots,
-            cost, interacts, allowedLeft, allowedRight, minimum, corners, hData⟩, hSourceSmall,
-                fun _ => rfl, ?_⟩
-        intro T
-        have hEmpty : (∅ : Finset (Fin N)) ∆ T = T := by
-          simp only [Finset.symmDiff_def, Finset.empty_sdiff, Finset.sdiff_empty,
-              Finset.empty_union]
-        rw [hZero, hEmpty]
-        exact ⟨rfl, fun _ => ⟨rfl, rfl⟩⟩
-    · have heFrozen : e ∈ frozen := he.symm ▸ Finset.mem_singleton_self e
-      obtain ⟨heBase, heSmall⟩ := hFrozenSmall e heFrozen
-      have heLarge := rank_ineligible_processed_original_gt hData.tables base e heBase heSmall false
-          false
-      have hInit (i : Fin N) : 78 * lengths i ≤ (signedOcc ∅ i).2.1.length := by
-        rw [((hData.signed.side ∅ i).unprocessed (Finset.notMem_empty _)).1]
-        exact (hData.family.original_bounds i).1
-      have hNeighbors : ∀ i j : Fin N, (i.val + 1 = j.val ∨ j.val + 1 = i.val) ↔ i ⋖ j ∨ j ⋖ i := by
-        intro i j
-        simp only [Fin.covBy_iff, Nat.covBy_iff_add_one_eq]
-      have hAll := prepared_singleton_exception_all_source_labels_eligible hData.signed hData.tables
-          hNeighbors
-        hbound e (hSourceCost e) base heBase heSmall hInit hWinnerRows
-      obtain ⟨l, hl, q, hq, hLeft, hRight, hLeftChange, hRightChange⟩ :=
-        prepared_ineligible_processed_has_two_effective_neighbours hData.signed hData.tables
-            hNeighbors
-          hbound e (hSourceCost e) base heBase heSmall
-      let fresh := words ({e} : Finset (Fin N))
-      have hCores : ∀ i, i ≤ s - 1 → RankCoreHypotheses m n i triangles := fun i hi =>
-        (hprev i hi).toRankCoreHypotheses
-      have hFreshSmall : ¬HasLargeRankPower n s ((n : ℚ) - 123) fresh :=
-        rank_prepared_singleton_source_bounded hm hn hbound ((Nat.zero_lt_succ 1).trans_le hs)
-            hCores
-          hData.family hData.signed hData.tables e hUniqueLarge heLarge
-      obtain ⟨P, midLengths, midCores, midCoreRoots, midWords, midOcc, midRoots,
-        midLeft, midRight, midSideOcc, midSideRoots, midSigned, midSignedRoots,
-        midSignedLeft, midSignedRight, midSideCores, midSideCoreRoots, midCost, midInteracts,
-        midAllowedLeft, midAllowedRight, midMinimum, midCorners, midChoice, midRun⟩ :=
-        exists_rank_winner_run_succ m n hm hn hbound s hs triangles hprev fresh
-          (hData.family.stage {e}).canonical hFreshSmall
-      obtain ⟨J, a, b, back, ha, hb, ⟨U, hU, hU'⟩, hTransport, hPeriodA, _, _, hRangeA, hMissingA⟩
-          :=
-        exists_rank_prepared_base_rebased_corners_with_eligible_ranges m n hm hn hbound s hs
-            triangles hprev
-          (hData := hData) (hOtherData := midRun.toRankWinnerComparisonDataHypotheses)
-          (base := ({e} : Finset (Fin N))) (hforward := rfl) (hbase := fun j _ => hAll j)
-      have haSurj : Function.Surjective a := fun j => (hRangeA j).mpr (hAll j)
-      obtain ⟨c, hc⟩ := haSurj e
-      obtain ⟨lc, hlc⟩ := haSurj l
-      obtain ⟨qc, hqc⟩ := haSurj q
-      have hUMap : U = {c} := by
-        apply Finset.image_injective ha.injective
-        rw [hU, Finset.image_singleton, hc]
-      have hBack : back = {b c} := by rw [← hU', hUMap, Finset.image_singleton]
-      have hEffects (i : Fin J) (hi : i ∈ ({lc, qc} : Finset (Fin J))) :
-          ∃ V : Finset (Fin J), i ∉ V ∧
-            (signedOcc ((insert i V).image a) (a c)).2.1.length ≠ (signedOcc (V.image a)
-                (a c)).2.1.length := by
-        have hB : base ⊆ Finset.univ.image a := by
-          intro j _
-          obtain ⟨k, rfl⟩ := haSurj j
-          exact Finset.mem_image_of_mem a (Finset.mem_univ k)
-        obtain ⟨B', hB'⟩ := Finset.subset_univ_image_iff.mp hB
-        have hMem : a i ∈ base ∧
-            (signedOcc (base.erase (a i)) e).2.1.length ≠ (signedOcc base e).2.1.length := by
-          rcases Finset.mem_insert.mp hi with hiL | hiR
-          · rw [hiL, hlc]; exact ⟨hl, hLeftChange⟩
-          · rw [Finset.mem_singleton.mp hiR, hqc]; exact ⟨hq, hRightChange⟩
-        have hiB : i ∈ B' := by
-          obtain ⟨i', hi', heq⟩ := Finset.mem_image.mp (hB'.symm ▸ hMem.1)
-          exact ha.injective heq ▸ hi'
-        refine ⟨B'.erase i, Finset.notMem_erase _ _, ?_⟩
-        rw [Finset.insert_erase hiB, hB', Finset.image_erase ha.injective, hB', hc]
-        exact Ne.symm hMem.2
-      have hAdj : RankCertificationSignedFamilyHypotheses m n s P (fun x y => x ⋖ y ∨ y ⋖ x)
-          midLengths midWords midOcc midRoots midSigned midSignedRoots midSignedLeft midSignedRight
-              midSideCores midSideCoreRoots := by
-        convert midRun.signed using 1
-        funext i j
-        apply propext
-        simp only [Fin.covBy_iff, Nat.covBy_iff_add_one_eq]
-      have hbSurj :=
-        rank_singleton_rebase_surjective_of_two_effective_neighbours hAdj a b hb lc c qc
-        (ha.lt_iff_lt.mp (by rw [hlc, hc]; exact hLeft.lt))
-        (ha.lt_iff_lt.mp (by rw [hc, hqc]; exact hRight.lt))
-        (fun V k => by rw [← hBack]; exact ((hTransport V).2 k).1) hEffects
-        (fun j => by
-          rw [((midRun.signed.side ∅ j).unprocessed (Finset.notMem_empty _)).1]
-          exact (midRun.family.original_bounds j).1)
-        (by rw [← hBack]; exact hMissingA)
-      exact transport_singleton_rebase K f g frozen S hFrozen hRange hImg hNewSmallOfRoundtrip e
-        he heBase l q hFreshSmall P midLengths midCores midCoreRoots midWords midOcc midRoots
-        midLeft midRight midSideOcc midSideRoots midSigned midSignedRoots midSignedLeft
-        midSignedRight midSideCores midSideCoreRoots midCost midInteracts midAllowedLeft
-        midAllowedRight midMinimum midCorners midChoice midRun J a b back ha hb U hU hU'
-        hTransport hPeriodA (by assumption) (by assumption) hRangeA hMissingA haSurj c hc lc hlc
-        qc hqc hUMap hBack hEffects hAdj hbSurj
+
+end
+
 end BurnsideX.Proof

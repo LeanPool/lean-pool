@@ -227,23 +227,18 @@ private theorem harmonic_tail_scaled_moment_le
 /-- The complete one-stopping-ball weighted comparison estimate.  The
 harmonic comparison is constructed from the weak equation, rather than
 supplied as a hypothesis. -/
-theorem sqWeightedMeasure_oneStoppingBall_le
-    {d : ℕ} [NeZero d] {q : FiniteLpExponent} {depth : ℕ}
+theorem sqWeightedMeasure_oneStoppingBall_le {d : ℕ} [NeZero d] {q : FiniteLpExponent} {depth : ℕ}
     (G : INTERNAL.HarmonicEuclideanGradientGain d q depth)
-    (hq : 2 < q.exponent.toReal) (x : Vec d)
-    {r R sigma0 eps M level : ℝ}
+    (hq : 2 < q.exponent.toReal) (x : Vec d) {r R sigma0 eps M level : ℝ}
     (hr : 0 < r) (hsigma0 : 0 < sigma0) (heps : 0 < eps)
     (heps_one : eps ≤ 1) (hM : 0 < M) (hlevel : 0 < level)
-    (hcutoff : r ≤ R / (10 * (3 : ℝ) ^ depth))
-    (f : Vec d → HilbertVec d) (H : Vec d → Vec d)
+    (hcutoff : r ≤ R / (10 * (3 : ℝ) ^ depth)) (f : Vec d → HilbertVec d) (H : Vec d → Vec d)
     (hf : MemLp f 2 volume) (hH : MemLp (hilbertifyVecField H) 2 volume)
     (u : H1Function (axisCube (stoppingComparisonParentCorner x r depth)
       (stoppingComparisonParentSide r depth)))
-    (hfu : f =ᵐ[volume.restrict
-      (axisCube (stoppingComparisonParentCorner x r depth)
+    (hfu : f =ᵐ[volume.restrict (axisCube (stoppingComparisonParentCorner x r depth)
         (stoppingComparisonParentSide r depth))] hilbertifyVecField u.grad)
-    (hweak : ∀ phi : Vec d → ℝ,
-      ContDiff ℝ (⊤ : ℕ∞) phi → HasCompactSupport phi →
+    (hweak : ∀ phi : Vec d → ℝ, ContDiff ℝ (⊤ : ℕ∞) phi → HasCompactSupport phi →
       tsupport phi ⊆ axisCube (stoppingComparisonParentCorner x r depth)
         (stoppingComparisonParentSide r depth) →
       sigma0 * ∫ y in axisCube (stoppingComparisonParentCorner x r depth)
@@ -252,13 +247,11 @@ theorem sqWeightedMeasure_oneStoppingBall_le
           -∫ y in axisCube (stoppingComparisonParentCorner x r depth)
             (stoppingComparisonParentSide r depth),
             vecDot (H y) (euclideanGradient phi y) ∂volume)
-    (hstop : goodLambdaCombinedEnergy f (sigma0⁻¹ • hilbertifyVecField H)
-      eps x r = level)
+    (hstop : goodLambdaCombinedEnergy f (sigma0⁻¹ • hilbertifyVecField H) eps x r = level)
     (hlast : ∀ s ∈ Icc r R,
       goodLambdaCombinedEnergy f (sigma0⁻¹ • hilbertifyVecField H) eps x s ≤ level) :
     sqWeightedMeasure f volume ({y | M * level < ‖f y‖} ∩ Metric.closedBall x (5 * r)) ≤
-      oneStoppingBallCoefficient depth G *
-        (ENNReal.ofReal ((M / 2) ^ (2 - q.exponent.toReal)) +
+      oneStoppingBallCoefficient depth G * (ENNReal.ofReal ((M / 2) ^ (2 - q.exponent.toReal)) +
           ENNReal.ofReal (eps ^ (2 : ℕ))) *
         (sqWeightedMeasure f volume ({y | level / 2 < ‖f y‖} ∩ Metric.closedBall x r) +
           ENNReal.ofReal ((eps⁻¹) ^ (2 : ℕ)) *
@@ -276,8 +269,7 @@ theorem sqWeightedMeasure_oneStoppingBall_le
       hcutoff f H hf hH u hfu hweak hlast
   let v : Vec d → HilbertVec d := hilbertifyVecField (u - w.toH1Function).grad
   have hchild_subset : child ⊆ parent := by
-    simpa only [child, z, L, parent] using
-      stoppingComparison_descendant_subset_parent x hr depth
+    simpa only [child, z, L, parent] using stoppingComparison_descendant_subset_parent x hr depth
   have hfu_child : f =ᵐ[volume.restrict child] hilbertifyVecField u.grad :=
     Filter.Eventually.filter_mono
       (MeasureTheory.ae_mono (Measure.restrict_mono hchild_subset le_rfl)) hfu
@@ -294,10 +286,8 @@ theorem sqWeightedMeasure_oneStoppingBall_le
     simpa only [v, z, L] using hvBound
   have hvmeas : AEStronglyMeasurable v (volume.restrict child) := by
     rw [axisCubeNormalizedMeasure_eq_smul_volume_restrict z L hL] at hvMem'
-    exact hvMem'.aestronglyMeasurable.mono_ac
-      (Measure.absolutelyContinuous_smul hnormc)
-  have htail := sqWeightedMeasure_tail_le_comparison_restrict
-    (μ := volume) (B := child) (by
+    exact hvMem'.aestronglyMeasurable.mono_ac (Measure.absolutelyContinuous_smul hnormc)
+  have htail := sqWeightedMeasure_tail_le_comparison_restrict (μ := volume) (B := child) (by
       rw [show child = Metric.ball x (5 * r) by
         simpa only [child, z, L] using
           stoppingComparison_concentricDepth_axisCube_eq_ball x hr depth]
@@ -305,34 +295,26 @@ theorem sqWeightedMeasure_oneStoppingBall_le
     (hf.aestronglyMeasurable.restrict) hvmeas hq (mul_pos hM hlevel)
   rw [sqWeightedMeasure_tail_descendant_eq_closedBall f x hr depth
     {y | M * level < ‖f y‖}] at htail
-  have hfvw : f =ᵐ[volume.restrict child]
-      v + hilbertifyVecField w.toH1Function.grad := by
+  have hfvw : f =ᵐ[volume.restrict child] v + hilbertifyVecField w.toH1Function.grad := by
     filter_upwards [hfu_child] with y hy
     rw [hy]
-    change HilbertVec.ofVec (u.grad y) =
-      HilbertVec.ofVec ((u - w.toH1Function).grad y) +
+    change HilbertVec.ofVec (u.grad y) = HilbertVec.ofVec ((u - w.toH1Function).grad y) +
         HilbertVec.ofVec (w.toH1Function.grad y)
     rw [H1Function.sub_grad]
-    change WithLp.toLp 2 (u.grad y) =
-      WithLp.toLp 2 (u.grad y - w.toH1Function.grad y) +
+    change WithLp.toLp 2 (u.grad y) = WithLp.toLp 2 (u.grad y - w.toH1Function.grad y) +
         WithLp.toLp 2 (w.toH1Function.grad y)
     rw [WithLp.toLp_sub]
     abel
-  have herror :
-      (∫⁻ y in child, ENNReal.ofReal (‖f y - v y‖ ^ (2 : ℕ)) ∂volume) =
-        ∫⁻ y in child,
+  have herror : (∫⁻ y in child, ENNReal.ofReal (‖f y - v y‖ ^ (2 : ℕ)) ∂volume) = ∫⁻ y in child,
           ENNReal.ofReal (‖hilbertifyVecField w.toH1Function.grad y‖ ^ (2 : ℕ)) ∂volume :=
     local_lintegral_error_eq_harmonicCorrection hfvw
-  have hcorrection_raw :
-      (∫⁻ y in child,
+  have hcorrection_raw : (∫⁻ y in child,
         ENNReal.ofReal (‖hilbertifyVecField w.toH1Function.grad y‖ ^ (2 : ℕ)) ∂volume) ≤
         ENNReal.ofReal ((stoppingComparisonParentSide r depth) ^ d) *
           (ENNReal.ofReal (eps * level)) ^ (2 : ℝ) := by
     simpa only [child, z, L] using
       (stoppingComparison_correction_descendant_le_parent x hr depth w hwL2)
-  have hcorrection_scale :
-      6 * (∫⁻ y in child,
-        ENNReal.ofReal (‖f y - v y‖ ^ (2 : ℕ)) ∂volume) ≤
+  have hcorrection_scale : 6 * (∫⁻ y in child, ENNReal.ofReal (‖f y - v y‖ ^ (2 : ℕ)) ∂volume) ≤
         6 * (5 * (3 : ℝ≥0∞) ^ depth) ^ d * ENNReal.ofReal (eps ^ (2 : ℕ)) *
           ENNReal.ofReal (level ^ (2 : ℕ)) * volume (Metric.closedBall x r) := by
     rw [herror]
@@ -349,57 +331,47 @@ theorem sqWeightedMeasure_oneStoppingBall_le
               rw [ENNReal.rpow_two]
               simpa only [mul_assoc] using
                 (oneBall_correction_tail_scale_factor x hr.le heps.le hlevel.le depth)
-  have hharmonic_raw :
-      (∫⁻ y in child, ENNReal.ofReal (‖v y‖ ^ q.exponent.toReal) ∂volume) ≤
+  have hharmonic_raw : (∫⁻ y in child, ENNReal.ofReal (‖v y‖ ^ q.exponent.toReal) ∂volume) ≤
         ENNReal.ofReal ((10 * r) ^ d) *
           ((2 * (G.constantValue * (d : ℝ≥0∞))) * ENNReal.ofReal level) ^
             q.exponent.toReal := by
-    simpa only [child, z, L] using
-      (stoppingComparison_harmonic_raw_bound x hr depth v hvBound')
+    simpa only [child, z, L] using (stoppingComparison_harmonic_raw_bound x hr depth v hvBound')
   have hA : 2 * (G.constantValue * (d : ℝ≥0∞)) ≠ ∞ := by
     apply ENNReal.mul_ne_top
     · norm_num
     · exact axisCube_harmonicEuclideanGradientGain_coefficient_ne_top G
-  have hharmonic_scale :
-      2 * ENNReal.ofReal ((M * level / 2) ^ (2 - q.exponent.toReal)) *
+  have hharmonic_scale : 2 * ENNReal.ofReal ((M * level / 2) ^ (2 - q.exponent.toReal)) *
           (∫⁻ y in child, ENNReal.ofReal (‖v y‖ ^ q.exponent.toReal) ∂volume) ≤
         2 * (5 : ℝ≥0∞) ^ d * (2 * (G.constantValue * (d : ℝ≥0∞))) ^ q.exponent.toReal *
           ENNReal.ofReal ((M / 2) ^ (2 - q.exponent.toReal)) *
           ENNReal.ofReal (level ^ (2 : ℝ)) * volume (Metric.closedBall x r) := by
     exact harmonic_tail_scaled_moment_le x hr.le hM hlevel hA child v hharmonic_raw
-  let Kh : ℝ≥0∞ :=
-    2 * (5 : ℝ≥0∞) ^ d * (2 * (G.constantValue * (d : ℝ≥0∞))) ^ q.exponent.toReal
+  let Kh : ℝ≥0∞ := 2 * (5 : ℝ≥0∞) ^ d * (2 * (G.constantValue * (d : ℝ≥0∞))) ^ q.exponent.toReal
   let Kc : ℝ≥0∞ := 6 * (5 * (3 : ℝ≥0∞) ^ depth) ^ d
   let m : ℝ≥0∞ := ENNReal.ofReal ((M / 2) ^ (2 - q.exponent.toReal))
   let e : ℝ≥0∞ := ENNReal.ofReal (eps ^ (2 : ℕ))
   let Q : ℝ≥0∞ := ENNReal.ofReal (level ^ (2 : ℕ)) * volume (Metric.closedBall x r)
-  have hharmonic_local :
-      2 * ENNReal.ofReal ((M * level / 2) ^ (2 - q.exponent.toReal)) *
+  have hharmonic_local : 2 * ENNReal.ofReal ((M * level / 2) ^ (2 - q.exponent.toReal)) *
           (∫⁻ y in child, ENNReal.ofReal (‖v y‖ ^ q.exponent.toReal) ∂volume) ≤
         Kh * m * Q := by
     simpa only [Kh, m, Q, Real.rpow_two, mul_assoc] using hharmonic_scale
-  have hcorrection_local :
-      6 * (∫⁻ y in child,
+  have hcorrection_local : 6 * (∫⁻ y in child,
         ENNReal.ofReal (‖f y - v y‖ ^ (2 : ℕ)) ∂volume) ≤ Kc * e * Q := by
     simpa only [Kc, e, Q, mul_assoc] using hcorrection_scale
   have hlocal :
       sqWeightedMeasure f volume ({y | M * level < ‖f y‖} ∩ Metric.closedBall x (5 * r)) ≤
         (Kh * m + Kc * e) * Q := by
     calc
-      sqWeightedMeasure f volume
-          ({y | M * level < ‖f y‖} ∩ Metric.closedBall x (5 * r)) ≤
+      sqWeightedMeasure f volume ({y | M * level < ‖f y‖} ∩ Metric.closedBall x (5 * r)) ≤
           2 * ENNReal.ofReal ((M * level / 2) ^ (2 - q.exponent.toReal)) *
               (∫⁻ y in child, ENNReal.ofReal (‖v y‖ ^ q.exponent.toReal) ∂volume) +
-            6 * (∫⁻ y in child,
-              ENNReal.ofReal (‖f y - v y‖ ^ (2 : ℕ)) ∂volume) := htail
-      _ ≤ Kh * m * Q + Kc * e * Q :=
-        add_le_add hharmonic_local hcorrection_local
+            6 * (∫⁻ y in child, ENNReal.ofReal (‖f y - v y‖ ^ (2 : ℕ)) ∂volume) := htail
+      _ ≤ Kh * m * Q + Kc * e * Q := add_le_add hharmonic_local hcorrection_local
       _ = (Kh * m + Kc * e) * Q := by ring
   let g : Vec d → HilbertVec d := sigma0⁻¹ • hilbertifyVecField H
   have hg : MemLp g 2 volume := by
     simpa only [g] using hH.const_smul sigma0⁻¹
-  have htransfer : Q ≤
-      2 * sqWeightedMeasure f volume
+  have htransfer : Q ≤ 2 * sqWeightedMeasure f volume
           ({y | level / 2 < ‖f y‖} ∩ Metric.closedBall x r) +
         2 * ENNReal.ofReal ((eps⁻¹) ^ (2 : ℕ)) * sqWeightedMeasure g volume
           ({y | eps * level / 2 < ‖g y‖} ∩ Metric.closedBall x r) := by
@@ -410,36 +382,30 @@ theorem sqWeightedMeasure_oneStoppingBall_le
       (hg.integrable_norm_pow (by norm_num)) x (by simpa only [g] using hstop)
   have hpropagated :
       sqWeightedMeasure f volume ({y | M * level < ‖f y‖} ∩ Metric.closedBall x (5 * r)) ≤
-        (Kh * m + Kc * e) *
-          (2 * sqWeightedMeasure f volume
+        (Kh * m + Kc * e) * (2 * sqWeightedMeasure f volume
               ({y | level / 2 < ‖f y‖} ∩ Metric.closedBall x r) +
             2 * ENNReal.ofReal ((eps⁻¹) ^ (2 : ℕ)) * sqWeightedMeasure g volume
               ({y | eps * level / 2 < ‖g y‖} ∩ Metric.closedBall x r)) :=
     hlocal.trans (by
       calc
         (Kh * m + Kc * e) * Q = Q * (Kh * m + Kc * e) := by ring
-        _ ≤ (2 * sqWeightedMeasure f volume
-              ({y | level / 2 < ‖f y‖} ∩ Metric.closedBall x r) +
+        _ ≤ (2 * sqWeightedMeasure f volume ({y | level / 2 < ‖f y‖} ∩ Metric.closedBall x r) +
             2 * ENNReal.ofReal ((eps⁻¹) ^ (2 : ℕ)) * sqWeightedMeasure g volume
               ({y | eps * level / 2 < ‖g y‖} ∩ Metric.closedBall x r)) *
               (Kh * m + Kc * e) := by
-                simpa only [mul_comm] using
-                  (mul_le_mul_right htransfer (Kh * m + Kc * e))
+                simpa only [mul_comm] using (mul_le_mul_right htransfer (Kh * m + Kc * e))
         _ = _ := by ring)
-  let Tf : ℝ≥0∞ := sqWeightedMeasure f volume
-    ({y | level / 2 < ‖f y‖} ∩ Metric.closedBall x r)
+  let Tf : ℝ≥0∞ := sqWeightedMeasure f volume ({y | level / 2 < ‖f y‖} ∩ Metric.closedBall x r)
   let Tg : ℝ≥0∞ := ENNReal.ofReal ((eps⁻¹) ^ (2 : ℕ)) * sqWeightedMeasure g volume
     ({y | eps * level / 2 < ‖g y‖} ∩ Metric.closedBall x r)
-  have hfactor :
-      (Kh * m + Kc * e) * (2 * Tf + 2 * Tg) ≤
+  have hfactor : (Kh * m + Kc * e) * (2 * Tf + 2 * Tg) ≤
         (2 * Kh + 2 * Kc) * (m + e) * (Tf + Tg) :=
     oneBall_tail_coefficient_factor Kh Kc m e Tf Tg
   have hKc : 2 * Kc = 12 * ENNReal.ofReal ((5 * (3 : ℝ) ^ depth) ^ d) := by
     simpa only [Kc] using correction_tail_coefficient_eq d depth
   calc
     sqWeightedMeasure f volume ({y | M * level < ‖f y‖} ∩ Metric.closedBall x (5 * r)) ≤
-        (Kh * m + Kc * e) *
-          (2 * sqWeightedMeasure f volume
+        (Kh * m + Kc * e) * (2 * sqWeightedMeasure f volume
               ({y | level / 2 < ‖f y‖} ∩ Metric.closedBall x r) +
             2 * ENNReal.ofReal ((eps⁻¹) ^ (2 : ℕ)) * sqWeightedMeasure g volume
               ({y | eps * level / 2 < ‖g y‖} ∩ Metric.closedBall x r)) := hpropagated
@@ -447,8 +413,7 @@ theorem sqWeightedMeasure_oneStoppingBall_le
           dsimp only [Tf, Tg]
           ring
     _ ≤ (2 * Kh + 2 * Kc) * (m + e) * (Tf + Tg) := hfactor
-    _ = oneStoppingBallCoefficient depth G *
-        (ENNReal.ofReal ((M / 2) ^ (2 - q.exponent.toReal)) +
+    _ = oneStoppingBallCoefficient depth G * (ENNReal.ofReal ((M / 2) ^ (2 - q.exponent.toReal)) +
           ENNReal.ofReal (eps ^ (2 : ℕ))) *
         (sqWeightedMeasure f volume ({y | level / 2 < ‖f y‖} ∩ Metric.closedBall x r) +
           ENNReal.ofReal ((eps⁻¹) ^ (2 : ℕ)) *

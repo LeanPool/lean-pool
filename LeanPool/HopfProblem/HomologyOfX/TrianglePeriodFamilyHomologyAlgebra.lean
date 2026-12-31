@@ -81,7 +81,7 @@ private theorem TrianglePeriodFamilyHomologyAlgebra.middleToKernel_surjective {C
     (δ : C →ₗ[ℤ] D) (d : D →ₗ[ℤ] E) (hδd : Function.Exact δ d) :
     Function.Surjective (middleToKernel δ d hδd) := by
   intro y
-  obtain ⟨c, hc⟩ := (hδd y.1).mp y.2
+  obtain ⟨c, hc⟩ := (hδd y.val).mp y.property
   exact ⟨c, Subtype.ext hc⟩
 
 attribute [local instance] TrianglePeriodFamilyHomologyAlgebra.cokernelQuotientModule
@@ -230,7 +230,7 @@ private theorem TrianglePeriodFamilyHomologyAlgebra.inverseSecondCoordinate_appl
 private theorem TrianglePeriodFamilyHomologyAlgebra.delta_inverse_first {H : Type*} [AddCommGroup H]
     [Module ℤ H] (P : H ≃ₗ[ℤ] H) (Q : H →ₗ[ℤ] H) (x : H × H) :
     delta P.toLinearMap Q (inverseFirstCoordinate P x) = delta P.symm.toLinearMap Q x := by
-  simp only [delta_apply, inverseFirstCoordinate_apply, LinearEquiv.coe_coe, map_neg,
+  simp only [delta_apply, inverseFirstCoordinate_apply, LinearEquiv.coe_toLinearMap, map_neg,
     LinearEquiv.apply_symm_apply]
   abel
 
@@ -238,7 +238,7 @@ private theorem
     TrianglePeriodFamilyHomologyAlgebra.delta_inverse_second {H : Type*} [AddCommGroup H]
     [Module ℤ H] (P : H →ₗ[ℤ] H) (Q : H ≃ₗ[ℤ] H) (x : H × H) :
     delta P Q.toLinearMap (inverseSecondCoordinate Q x) = delta P Q.symm.toLinearMap x := by
-  simp only [delta_apply, inverseSecondCoordinate_apply, LinearEquiv.coe_coe, map_neg,
+  simp only [delta_apply, inverseSecondCoordinate_apply, LinearEquiv.coe_toLinearMap, map_neg,
     LinearEquiv.apply_symm_apply]
   abel
 

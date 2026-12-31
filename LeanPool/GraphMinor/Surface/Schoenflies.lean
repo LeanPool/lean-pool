@@ -167,19 +167,19 @@ theorem exists_disc_push {c : ℂ} (hc : ‖c‖ < 1) :
 
 /-- A homeomorphism of subsets is given by a pair of functions on the plane. -/
 theorem exists_bdMatch {A B : Set ℂ} (e : A ≃ₜ B) :
-    ∃ h k : ℂ → ℂ, BdMatch A B h k ∧ ∀ x : A, h x.1 = (e x).1 := by
+    ∃ h k : ℂ → ℂ, BdMatch A B h k ∧ ∀ x : A, h x.val = (e x).val := by
   classical
-  let h : ℂ → ℂ := fun z => if hz : z ∈ A then (e ⟨z, hz⟩).1 else 0
-  let k : ℂ → ℂ := fun z => if hz : z ∈ B then (e.symm ⟨z, hz⟩).1 else 0
-  have hv : ∀ x : A, h x.1 = (e x).1 := fun x => by simp [h]
-  have kv : ∀ x : B, k x.1 = (e.symm x).1 := fun x => by simp [k]
+  let h : ℂ → ℂ := fun z => if hz : z ∈ A then (e ⟨z, hz⟩).val else 0
+  let k : ℂ → ℂ := fun z => if hz : z ∈ B then (e.symm ⟨z, hz⟩).val else 0
+  have hv : ∀ x : A, h x.val = (e x).val := fun x => by simp [h]
+  have kv : ∀ x : B, k x.val = (e.symm x).val := fun x => by simp [k]
   refine ⟨h, k, ⟨?_, ?_, ?_, ?_, ?_, ?_⟩, hv⟩
   · intro z hz
     rw [hv ⟨z, hz⟩]
-    exact (e _).2
+    exact (e _).property
   · intro z hz
     rw [kv ⟨z, hz⟩]
-    exact (e.symm _).2
+    exact (e.symm _).property
   · intro z hz
     show k (h z) = z
     rw [hv ⟨z, hz⟩, kv]
@@ -189,13 +189,13 @@ theorem exists_bdMatch {A B : Set ℂ} (e : A ≃ₜ B) :
     rw [kv ⟨z, hz⟩, hv]
     simp
   · rw [continuousOn_iff_continuous_domRestrict]
-    have : A.domRestrict h = fun x => (e x).1 := funext hv
+    have : A.domRestrict h = fun x => (e x).val := funext hv
     rw [this]
-    exact continuous_subtype_val.comp e.continuous
+    exact continuous_subtypeVal.comp e.continuous
   · rw [continuousOn_iff_continuous_domRestrict]
-    have : B.domRestrict k = fun x => (e.symm x).1 := funext kv
+    have : B.domRestrict k = fun x => (e.symm x).val := funext kv
     rw [this]
-    exact continuous_subtype_val.comp e.symm.continuous
+    exact continuous_subtypeVal.comp e.symm.continuous
 
 /-- `exists_homeomorph_closedInner` in terms of functions on the plane. -/
 theorem exists_extension {F F' : Set ℂ} (hF : Nonempty (Circle ≃ₜ F))
@@ -236,13 +236,13 @@ private theorem continuousOn_invAt (a : ℂ) {A : Set ℂ} (hA : (0 : ℂ) ∉ A
 /-- The image of a curve under inversion about a point off it. -/
 private theorem oArc_preimage_invAt {F : Set ℂ} (φ : Circle ≃ₜ F) {a : ℂ} (ha : a ∉ F) :
     Nonempty (Circle ≃ₜ invAt a ⁻¹' F) := by
-  let f : Circle → ℂ := fun w => ((φ w).1 - a)⁻¹
-  have hne : ∀ w, (φ w).1 - a ≠ 0 := fun w h => ha (sub_eq_zero.mp h ▸ (φ w).2)
+  let f : Circle → ℂ := fun w => ((φ w).val - a)⁻¹
+  have hne : ∀ w, (φ w).val - a ≠ 0 := fun w h => ha (sub_eq_zero.mp h ▸ (φ w).property)
   have hc : Continuous f :=
-    ((continuous_subtype_val.comp φ.continuous).sub continuous_const).inv₀ hne
+    ((continuous_subtypeVal.comp φ.continuous).sub continuous_const).inv₀ hne
   have hi : Function.Injective f := by
     intro w w' h
-    have h1 : (φ w).1 - a = (φ w').1 - a := inv_injective h
+    have h1 : (φ w).val - a = (φ w').val - a := inv_injective h
     exact φ.injective (Subtype.ext (sub_left_inj.mp h1))
   have hr : range f = invAt a ⁻¹' F := by
     ext w
@@ -250,11 +250,11 @@ private theorem oArc_preimage_invAt {F : Set ℂ} (φ : Circle ≃ₜ F) {a : �
     · rintro ⟨v, rfl⟩
       change invAt a _ ∈ F
       rw [invAt_invAt]
-      exact (φ v).2
+      exact (φ v).property
     · intro hw
       obtain ⟨v, hv⟩ := φ.surjective ⟨_, hw⟩
       refine ⟨v, ?_⟩
-      change ((φ v).1 - a)⁻¹ = w
+      change ((φ v).val - a)⁻¹ = w
       rw [hv]
       exact (invAt_eq_iff.mp rfl).symm
   exact ⟨(hc.isClosedEmbedding hi).isEmbedding.toHomeomorph.trans (Homeomorph.setCongr hr)⟩
@@ -554,20 +554,20 @@ theorem schoenflies_theorem : SchoenfliesStatement := by
   obtain ⟨h₀, k₀, m, hv⟩ := exists_bdMatch t
   obtain ⟨G, hG⟩ := exists_homeomorph_of_bdMatch ⟨φ₀.trans t⟩ m
   refine ⟨e.symm.trans (G.trans e), fun x => ?_⟩
-  have hx : e.symm x.1 ∈ sphere (0 : ℂ) 1 := by
-    have h1 : x.1 ∈ e '' sphere 0 1 := by
+  have hx : e.symm x.val ∈ sphere (0 : ℂ) 1 := by
+    have h1 : x.val ∈ e '' sphere 0 1 := by
       rw [hsph]
-      exact x.2
+      exact x.property
     obtain ⟨z, hz, h2⟩ := h1
     rw [← h2, e.symm_apply_apply]
     exact hz
-  change e (G (e.symm x.1)) = _
+  change e (G (e.symm x.val)) = _
   rw [hG hx, hv ⟨_, hx⟩]
-  have h3 : t ⟨e.symm x.1, hx⟩ = e.symm.image F (f x) := by
+  have h3 : t ⟨e.symm x.val, hx⟩ = e.symm.image F (f x) := by
     change e.symm.image F (f _) = _
     congr 2
     apply Subtype.ext
-    exact e.apply_symm_apply x.1
+    exact e.apply_symm_apply x.val
   rw [h3]
   exact e.apply_symm_apply _
 

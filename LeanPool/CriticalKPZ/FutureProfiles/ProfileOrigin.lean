@@ -720,32 +720,26 @@ for endpoint and smoothed-endpoint partition functions.
 The integral statements are nonvacuous by `integrable_randomTerminalProfilePolymer`,
 `integrable_sqrt_futureEnergy`,
 `integrableOn_profileP2Fun_sq_eq` and `integrableOn_abs_profileP2Fun_weighted_le`. -/
-theorem prop_PF_origin_of (hDiscrepancyStringInput : OpenStringBound) (hPE : ProfileEstimatesBound)
-  (A : ℝ) :
-    ∃ δ₀ C : ℝ, 0 < δ₀ ∧ δ₀ < 1 ∧ ∀ δ : ℝ, 0 < δ → δ ≤ δ₀ → ∀ᶠ N : ℕ in atTop,
-      ∀ ϑ ∈ Set.Icc (-A) A, ∃ G : Set Disorder,
-        MeasurableSet[disorderPast (evenCeil (Real.sqrt δ * N))] G ∧
-        (disorderLaw Gᶜ).toReal ≤ C / |Real.log δ| ∧
-        ∫ ω in G, |profileP2Fun (criticalBeta ϑ N) (evenCeil (Real.sqrt δ * N)) N
-            (endpointDist (criticalBeta ϑ N) (evenCeil (Real.sqrt δ * N)) 0 ω) (fun _ => 1) ω -
-          profileP2Fun (criticalBeta ϑ N) (evenCeil (Real.sqrt δ * N)) N
-            (smoothedEndpointDist (criticalBeta ϑ N) (evenCeil (δ * N)) (evenCeil (Real.sqrt δ * N))
-              0 ω)
-            (fun _ => 1) ω| ∂disorderLaw ≤ C / |Real.log δ| ∧
-        (∫ ω in G, profileP2Fun (criticalBeta ϑ N) (evenCeil (Real.sqrt δ * N)) N
-            (endpointDist (criticalBeta ϑ N) (evenCeil (Real.sqrt δ * N)) 0 ω) (fun _ => 1) ω ^ 2
-            ∂disorderLaw ≤ C * |Real.log δ|) ∧
-        (∫ ω in G, profileP2Fun (criticalBeta ϑ N) (evenCeil (Real.sqrt δ * N)) N
-            (smoothedEndpointDist (criticalBeta ϑ N) (evenCeil (δ * N)) (evenCeil (Real.sqrt δ * N))
-              0 ω)
-            (fun _ => 1) ω ^ 2 ∂disorderLaw ≤ C * |Real.log δ|) ∧
-        ∀ (f : Site → ℝ) (M : ℝ), (∀ z, |f z| ≤ M) →
-          ∫ ω in G, |profileP2Fun (criticalBeta ϑ N) (evenCeil (Real.sqrt δ * N)) N
-              (endpointDist (criticalBeta ϑ N) (evenCeil (Real.sqrt δ * N)) 0 ω) f ω -
-            profileP2Fun (criticalBeta ϑ N) (evenCeil (Real.sqrt δ * N)) N
-              (smoothedEndpointDist (criticalBeta ϑ N) (evenCeil (δ * N)) (evenCeil (Real.sqrt δ *
-                N)) 0 ω)
-              f ω| ∂disorderLaw ≤ C * M * Real.sqrt (Real.log |Real.log δ|) / |Real.log δ| := by
+theorem prop_PF_origin_of (hDiscrepancyStringInput : OpenStringBound)
+  (hPE : ProfileEstimatesBound) (A : ℝ) : ∃ δ₀ C : ℝ, 0 < δ₀ ∧ δ₀ < 1 ∧ ∀ δ : ℝ, 0 < δ → δ ≤ δ₀ →
+  ∀ᶠ N : ℕ in atTop, ∀ ϑ ∈ Set.Icc (-A) A, ∃ G : Set Disorder,
+  MeasurableSet[disorderPast (evenCeil (Real.sqrt δ * N))] G ∧ (disorderLaw Gᶜ).toReal ≤ C /
+  |Real.log δ| ∧ ∫ ω in G, |profileP2Fun (criticalBeta ϑ N) (evenCeil (Real.sqrt δ * N)) N
+  (endpointDist (criticalBeta ϑ N) (evenCeil (Real.sqrt δ * N)) 0 ω) (fun _ => 1) ω - profileP2Fun
+  (criticalBeta ϑ N) (evenCeil (Real.sqrt δ * N)) N
+  (smoothedEndpointDist (criticalBeta ϑ N) (evenCeil (δ * N)) (evenCeil (Real.sqrt δ * N)) 0 ω)
+  (fun _ => 1) ω| ∂disorderLaw ≤ C / |Real.log δ| ∧ (∫ ω in G, profileP2Fun (criticalBeta ϑ N)
+  (evenCeil (Real.sqrt δ * N)) N
+  (endpointDist (criticalBeta ϑ N) (evenCeil (Real.sqrt δ * N)) 0 ω) (fun _ => 1) ω ^ 2
+  ∂disorderLaw ≤ C * |Real.log δ|) ∧ (∫ ω in G, profileP2Fun (criticalBeta ϑ N)
+  (evenCeil (Real.sqrt δ * N)) N
+  (smoothedEndpointDist (criticalBeta ϑ N) (evenCeil (δ * N)) (evenCeil (Real.sqrt δ * N)) 0 ω)
+  (fun _ => 1) ω ^ 2 ∂disorderLaw ≤ C * |Real.log δ|) ∧ ∀ (f : Site → ℝ) (M : ℝ), (∀ z, |f z| ≤ M)
+  → ∫ ω in G, |profileP2Fun (criticalBeta ϑ N) (evenCeil (Real.sqrt δ * N)) N
+  (endpointDist (criticalBeta ϑ N) (evenCeil (Real.sqrt δ * N)) 0 ω) f ω - profileP2Fun
+  (criticalBeta ϑ N) (evenCeil (Real.sqrt δ * N)) N
+  (smoothedEndpointDist (criticalBeta ϑ N) (evenCeil (δ * N)) (evenCeil (Real.sqrt δ * N)) 0 ω) f
+  ω| ∂disorderLaw ≤ C * M * Real.sqrt (Real.log |Real.log δ|) / |Real.log δ| := by
   classical
   obtain ⟨ρK, θ, hρK, hθ0, hθ1, hDiscrepancyStringInputA⟩ :=
     setIntegral_futureEnergy_openCorrector_le_of hDiscrepancyStringInput A
@@ -755,8 +749,7 @@ theorem prop_PF_origin_of (hDiscrepancyStringInput : OpenStringBound) (hPE : Pro
   let ρupper : ℝ := ρbase ^ 2
   obtain ⟨Cpe, ell, hPEupper⟩ := hPEA ρupper
   obtain ⟨Copen, hDiscrepancyStringInputUpper⟩ := hDiscrepancyStringInputA ρupper
-  obtain ⟨δtail, Ctail, ctail, hδtail, hctail, htail⟩ :=
-    integral_smoothedEndpoint_tail_le A
+  obtain ⟨δtail, Ctail, ctail, hδtail, hctail, htail⟩ := integral_smoothedEndpoint_tail_le A
   obtain ⟨cE, hcE, henergy⟩ := futureEnergy_ge_smoothed_sq A
   obtain ⟨Minv, hMinv, hInv⟩ := smoothedEndpoint_inverseMoment_smallDelta A
   obtain ⟨cwalk, hcwalk, hwalk⟩ := exists_srwKernel_tail_le_gaussian_constant
@@ -766,8 +759,7 @@ theorem prop_PF_origin_of (hDiscrepancyStringInput : OpenStringBound) (hPE : Pro
     have hcard : 0 ≤ (((Critical2DKPZ.MomentBounds.boxSites 1).filter
         fun y => ‖siteToPlane y‖ ≤ (1 : ℝ)).card : ℝ) := Nat.cast_nonneg _
     nlinarith
-  obtain ⟨δ₀, hδ₀pos, hδ₀lt, hWidth⟩ :=
-    origin_width_constraints ρbase δtail ell hρbase hδtail
+  obtain ⟨δ₀, hδ₀pos, hδ₀lt, hWidth⟩ := origin_width_constraints ρbase δtail ell hρbase hδtail
   let D : ℝ := max 1 (Real.sqrt (1 / ctail))
   have hD : 1 ≤ D := le_max_left _ _
   have hDtail : 1 ≤ ctail * D ^ 2 := by
@@ -776,16 +768,14 @@ theorem prop_PF_origin_of (hDiscrepancyStringInput : OpenStringBound) (hPE : Pro
     rw [Real.sq_sqrt (by positivity : 0 ≤ 1 / ctail)] at hs
     exact ((div_le_iff₀ hctail).1 hs).trans_eq (mul_comm _ _)
   let Rcore : ℝ := 2 * |Cpe| + Real.sqrt |Copen| / (1 - θ) ^ 2
-  let C : ℝ := 1 + 32 * Real.log ρbase * Rcore +
-      8 * Real.log ρbase * |Cpe| +
+  let C : ℝ := 1 + 32 * Real.log ρbase * Rcore + 8 * Real.log ρbase * |Cpe| +
       |Cpe| / (2 * Real.log ρbase) +
       16 * Real.log ρbase * D * Real.sqrt Cball / Real.sqrt cE * Rcore +
       2 * |Ctail| + 2
   refine ⟨δ₀, C, hδ₀pos, hδ₀lt, ?_⟩
   intro δ hδ hδsmall
   obtain ⟨hδρ, hδtail', hδlog, hLpos, hJell, hδ512⟩ := hWidth δ hδ hδsmall
-  have hgrid : gridRatio δ ρbase ∈ Set.Icc ρbase ρupper :=
-    gridRatio_mem hρbase hδ hδρ
+  have hgrid : gridRatio δ ρbase ∈ Set.Icc ρbase ρupper := gridRatio_mem hρbase hδ hδρ
   let γ : ℝ := gridRatio δ ρbase
   let J : ℕ := gridBlocks δ ρbase
   have hJbounds := gridBlocks_bounds hρbase hδ hδρ
@@ -794,15 +784,12 @@ theorem prop_PF_origin_of (hDiscrepancyStringInput : OpenStringBound) (hPE : Pro
   have hγgt : 1 < γ := lt_of_lt_of_le hρbase hgrid.1
   have hmon := blockTime_monotone hγgt
   have hNinv := hInv δ hδ (by norm_num at hδ512 ⊢; linarith)
-  have hγK : γ ∈ Set.Icc ρK ρupper :=
-    ⟨le_trans (le_max_left _ _) hgrid.1, hgrid.2⟩
-  have hγPE : γ ∈ Set.Icc ρPE ρupper :=
-    ⟨le_trans (le_max_right _ _) hgrid.1, hgrid.2⟩
+  have hγK : γ ∈ Set.Icc ρK ρupper := ⟨le_trans (le_max_left _ _) hgrid.1, hgrid.2⟩
+  have hγPE : γ ∈ Set.Icc ρPE ρupper := ⟨le_trans (le_max_right _ _) hgrid.1, hgrid.2⟩
   have hOpenEvent := hDiscrepancyStringInputUpper γ hγK
   have hPEEvent := hPEupper γ hγPE
-  filter_upwards [htime, hmon, hNinv, hOpenEvent, hPEEvent,
-      henergy, htail δ hδ hδtail', Filter.eventually_ge_atTop 32]
-      with N htimeN hmonN hInvN hOpenN hPEN hEnergyN hTailN hNlarge
+  filter_upwards [htime, hmon, hNinv, hOpenEvent, hPEEvent, henergy, htail δ hδ hδtail',
+      Filter.eventually_ge_atTop 32] with N htimeN hmonN hInvN hOpenN hPEN hEnergyN hTailN hNlarge
   intro ϑ hϑ
   let K : ℕ := blockCount N γ
   let a : ℕ := K - 2 * J
@@ -839,17 +826,13 @@ theorem prop_PF_origin_of (hDiscrepancyStringInput : OpenStringBound) (hPE : Pro
     exact hNat
   have hprofile0 := hPEN ϑ hϑ 1 b (by omega) (by omega) hlength
   have hprofile1 := hPEN ϑ hϑ (a + 1) b (by omega) (by omega) hlength
-  have hopen (u : ℕ) (hu : 1 ≤ u) (hus : u ≤ b) :
-      ∫ ω in blockGoodSet (criticalBeta ϑ N) t u b,
-        futureEnergy (criticalBeta ϑ N) (t b) N
-          (openCorrector (criticalBeta ϑ N) t u b ω) ∂disorderLaw ≤
-        Copen * θ ^ (2 * (b - u)) / ((K : ℝ) - u) := by
+  have hopen (u : ℕ) (hu : 1 ≤ u) (hus : u ≤ b) : ∫ ω in blockGoodSet (criticalBeta ϑ N) t u b,
+      futureEnergy (criticalBeta ϑ N) (t b) N (openCorrector (criticalBeta ϑ N) t u b ω)
+      ∂disorderLaw ≤ Copen * θ ^ (2 * (b - u)) / ((K : ℝ) - u) := by
     exact hOpenN ϑ hϑ u b hu hus (by omega)
-  have hGridset0 :=
-    LogNormality.measurableSet_profileGoodSet_past (criticalBeta ϑ N) htmono
+  have hGridset0 := LogNormality.measurableSet_profileGoodSet_past (criticalBeta ϑ N) htmono
       (by omega : 1 ≤ 1) (by omega : 1 ≤ b)
-  have hGridset1 :=
-    LogNormality.measurableSet_profileGoodSet_past (criticalBeta ϑ N) htmono
+  have hGridset1 := LogNormality.measurableSet_profileGoodSet_past (criticalBeta ϑ N) htmono
       (by omega : 1 ≤ a + 1) (by omega : a + 1 ≤ b)
   let PG0 := profileGoodSet (criticalBeta ϑ N) t 1 b
   let PG1 := profileGoodSet (criticalBeta ϑ N) t (a + 1) b
@@ -858,10 +841,9 @@ theorem prop_PF_origin_of (hDiscrepancyStringInput : OpenStringBound) (hPE : Pro
     simpa [G, PG0, PG1, n] using hGridset0.inter hGridset1
   have hG0 : G ⊆ PG0 := Set.inter_subset_left
   have hG1 : G ⊆ PG1 := Set.inter_subset_right
-  have hRoot := endpoint_root_comparison_integral_le (criticalBeta ϑ N) t N K a b J
-    htmono ht0 (by omega) hKrel hba hts θ Copen Cpe hθ0 hθ1 hopen G
-    (by simpa [PG0] using hG0) (by simpa [PG1] using hG1)
-    (by simpa [PG0, t, n, ht0] using hprofile0.2.2.2.1)
+  have hRoot := endpoint_root_comparison_integral_le (criticalBeta ϑ N) t N K a b J htmono ht0
+    (by omega) hKrel hba hts θ Copen Cpe hθ0 hθ1 hopen G (by simpa [PG0] using hG0)
+    (by simpa [PG1] using hG1) (by simpa [PG0, t, n, ht0] using hprofile0.2.2.2.1)
     (by simpa [PG1, t, m, n] using hprofile1.2.2.2.1)
   rcases hInvN ϑ hϑ with ⟨hNpos, hmnInv, hnN, hInvMoment⟩
   have h4n : 4 * n ≤ N := by
@@ -876,8 +858,7 @@ theorem prop_PF_origin_of (hDiscrepancyStringInput : OpenStringBound) (hPE : Pro
     rw [← Nat.cast_sub (by omega : b ≤ K)]
     exact_mod_cast hNat
   have hJrealpos : 0 < (J : ℝ) := by exact_mod_cast hJpos
-  have hJprob : |Real.log δ| / (4 * Real.log ρbase) ≤ J := by
-    simpa [J] using hJbounds.2.1
+  have hJprob : |Real.log δ| / (4 * Real.log ρbase) ≤ J := by simpa [J] using hJbounds.2.1
   have hJrecip : (1 : ℝ) / J ≤ (4 * Real.log ρbase) / |Real.log δ| := by
     apply (div_le_div_iff₀ hJrealpos hLpos).2
     have hJcross : |Real.log δ| ≤ (J : ℝ) * (4 * Real.log ρbase) :=
@@ -888,17 +869,14 @@ theorem prop_PF_origin_of (hDiscrepancyStringInput : OpenStringBound) (hPE : Pro
   have hdenBlock : 0 < (K : ℝ) - b := by rw [hdenJ]; exact hJrealpos
   have hprob0' : (disorderLaw PG0ᶜ).toReal ≤ |Cpe| / J := by
     calc
-      (disorderLaw PG0ᶜ).toReal ≤ Cpe / ((K : ℝ) - b) := by
-        simpa [PG0, β, t, n, b] using hprob0
-      _ ≤ |Cpe| / ((K : ℝ) - b) :=
-        div_le_div_of_nonneg_right (le_abs_self Cpe) hdenBlock.le
+      (disorderLaw PG0ᶜ).toReal ≤ Cpe / ((K : ℝ) - b) := by simpa [PG0, β, t, n, b] using hprob0
+      _ ≤ |Cpe| / ((K : ℝ) - b) := div_le_div_of_nonneg_right (le_abs_self Cpe) hdenBlock.le
       _ = |Cpe| / J := by simp [hdenJ]
   have hprob1' : (disorderLaw PG1ᶜ).toReal ≤ |Cpe| / J := by
     calc
       (disorderLaw PG1ᶜ).toReal ≤ Cpe / ((K : ℝ) - b) := by
         simpa [PG1, β, t, m, n, a, b] using hprob1
-      _ ≤ |Cpe| / ((K : ℝ) - b) :=
-        div_le_div_of_nonneg_right (le_abs_self Cpe) hdenBlock.le
+      _ ≤ |Cpe| / ((K : ℝ) - b) := div_le_div_of_nonneg_right (le_abs_self Cpe) hdenBlock.le
       _ = |Cpe| / J := by simp [hdenJ]
   have hGcompl := origin_good_set_compl_le PG0 PG1 ρbase Cpe _ J hprob0' hprob1' hJrecip
   have hRcore : 0 ≤ Rcore := by
@@ -912,32 +890,28 @@ theorem prop_PF_origin_of (hDiscrepancyStringInput : OpenStringBound) (hPE : Pro
   have hU₀energyPG : ∫ ω in PG0, futureEnergy β n N (smoothedEndpointDist β 0 n 0 ω) ∂disorderLaw ≤
       |Cpe| * (J : ℝ) := by
     calc
-      _ ≤ Cpe * ((K : ℝ) - b) := by
-        simpa [PG0, β, t, n, ht0, b] using hprofile0.2.2.2.2
+      _ ≤ Cpe * ((K : ℝ) - b) := by simpa [PG0, β, t, n, ht0, b] using hprofile0.2.2.2.2
       _ ≤ |Cpe| * (J : ℝ) := by rw [hdenJ]; exact
         mul_le_mul_of_nonneg_right (le_abs_self Cpe) (Nat.cast_nonneg _)
   have hU₁energyPG : ∫ ω in PG1, futureEnergy β n N (smoothedEndpointDist β m n 0 ω) ∂disorderLaw ≤
       |Cpe| * (J : ℝ) := by
     calc
-      _ ≤ Cpe * ((K : ℝ) - b) := by
-        simpa [PG1, β, t, n, m, a, b] using hprofile1.2.2.2.2
+      _ ≤ Cpe * ((K : ℝ) - b) := by simpa [PG1, β, t, n, m, a, b] using hprofile1.2.2.2.2
       _ ≤ |Cpe| * (J : ℝ) := by rw [hdenJ]; exact
         mul_le_mul_of_nonneg_right (le_abs_self Cpe) (Nat.cast_nonneg _)
   have hnN' : n ≤ N := hts
   have hEnergyLocal := hEnergyN ϑ hϑ n h4n
-  have hTailEvent (R : ℝ) (hR : 1 ≤ R) :
-      ∫ ω, ∑' y, {y : Site | R * Real.sqrt N < ‖siteToPlane y‖}.indicator
-        (fun y => ∑' w, smoothedEndpointDist β m n 0 ω w *
-          srwKernel (N - n) (y - w)) y ∂disorderLaw ≤
-        Ctail * Real.exp (-ctail * R ^ 2) := by
+  have hTailEvent (R : ℝ) (hR : 1 ≤ R) : ∫ ω, ∑' y,
+      {y : Site | R * Real.sqrt N < ‖siteToPlane y‖}.indicator
+      (fun y => ∑' w, smoothedEndpointDist β m n 0 ω w * srwKernel (N - n) (y - w)) y ∂disorderLaw
+      ≤ Ctail * Real.exp (-ctail * R ^ 2) := by
     simpa [β, m, n, t, htimea, htimeb] using hTailN ϑ hϑ R hR
-  obtain ⟨hflatBound, hfirstSq, hsecondSq, hWeighted⟩ :=
-    origin_profile_bounds_of_root_comparison β ρbase D C Cball Ctail ctail cE Rcore Cpe δ
-      m n N J G PG0 PG1 hρbase hD hDtail hδlog hLpos hRcore hnN' hNpos hmn
-      (by dsimp [β, criticalBeta]; positivity) hcE hCball hGmeas hG0 hG1
-      hU₀energyPG hU₁energyPG hJbounds.2.2 hJrecip hCoeffs.1 hCoeffs.2.2.1 hCoeffs.2.1
-      hRoot.1 hRoot.2 hEnergyLocal hball Minv hMinv
-      (by simpa [β, m, n, t, htimea, htimeb] using hInvMoment) cwalk hcwalk hwalk hTailEvent
+  obtain ⟨hflatBound, hfirstSq, hsecondSq, hWeighted⟩ := origin_profile_bounds_of_root_comparison
+    β ρbase D C Cball Ctail ctail cE Rcore Cpe δ m n N J G PG0 PG1 hρbase hD hDtail hδlog hLpos
+    hRcore hnN' hNpos hmn (by dsimp [β, criticalBeta]; positivity) hcE hCball hGmeas hG0 hG1
+    hU₀energyPG hU₁energyPG hJbounds.2.2 hJrecip hCoeffs.1 hCoeffs.2.2.1 hCoeffs.2.1 hRoot.1
+    hRoot.2 hEnergyLocal hball Minv hMinv (by simpa [β, m, n, t, htimea, htimeb] using hInvMoment)
+    cwalk hcwalk hwalk hTailEvent
   refine ⟨G, ?_, hGcompl', ?_, ?_, ?_, ?_⟩
   · rw [← htimeb]
     exact hGmeas

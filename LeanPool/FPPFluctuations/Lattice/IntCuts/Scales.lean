@@ -68,7 +68,7 @@ theorem intCut_width_ratio (μ : PtNorm 1) {n N s t l r : ℝ} (hn : 1 ≤ n) (h
     _ ≤ _ := mul_le_mul_of_nonneg_left hlow (by positivity)
 
 theorem intCut_abs_secant_le (μ : PtNorm 1) (t : ℝ) {u : ℝ} (hu : 0 < u) :
-    |symmSecant μ t u| ≤ μ.1 (pt2 0 1) := by
+    |symmSecant μ t u| ≤ μ.val (pt2 0 1) := by
   rw [symmSecant, abs_div, abs_of_pos (by positivity : 0 < 2 * u), div_le_iff₀ (by positivity)]
   have h := abs_slopeCost_sub_le μ (t + u) (t - u)
   rw [show t + u - (t - u) = 2 * u by ring, abs_of_pos (by positivity : 0 < 2 * u)] at h
@@ -80,9 +80,9 @@ theorem intCut_round_error (n : ℕ) (t : ℝ) :
   exact abs_sub_round _
 
 theorem intCut_centered_le (μ : PtNorm 1) (n : ℕ) (t b cost H : ℝ)
-    (hb : |b| ≤ μ.1 (pt2 0 1))
+    (hb : |b| ≤ μ.val (pt2 0 1))
     (hcost : cost - n * slopeCost μ t ≤ H) :
-    cost - scLinear μ t b (vtx n (round ((n : ℝ) * t))) ≤ H + μ.1 (pt2 0 1) / 2 := by
+    cost - scLinear μ t b (vtx n (round ((n : ℝ) * t))) ≤ H + μ.val (pt2 0 1) / 2 := by
   have h := mul_le_mul hb (intCut_round_error n t) (abs_nonneg _) (apply_nonneg _ _)
   rw [← abs_mul] at h
   have hh := neg_le_abs (b * ((round ((n : ℝ) * t) : ℝ) - t * n))

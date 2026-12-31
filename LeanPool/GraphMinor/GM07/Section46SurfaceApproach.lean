@@ -30,36 +30,36 @@ namespace GraphMinor.GM07
 
 open Set Topology Metric GraphMinor.Surface
 
-private theorem isInteriorPoint_halfSpace (q : EuclideanHalfSpace 2) (hq : 0 < q.1 0) :
+private theorem isInteriorPoint_halfSpace (q : EuclideanHalfSpace 2) (hq : 0 < q.val 0) :
     IsInteriorPoint q := by
   have hc : Continuous fun p : EuclideanPlane => p 0 := by fun_prop
   have hopen : IsOpen {p : EuclideanPlane | 0 < p 0} := isOpen_lt continuous_const hc
-  obtain ⟨ρ, hρ, hball⟩ := Metric.isOpen_iff.mp hopen q.1 hq
-  have hind : IsInducing (fun x : EuclideanHalfSpace 2 => x.1) := ⟨rfl⟩
-  have hinj : Function.Injective (fun x : EuclideanHalfSpace 2 => x.1) := Subtype.val_injective
-  have hemb : IsEmbedding (fun x : EuclideanHalfSpace 2 => x.1) := ⟨hind, hinj⟩
-  let U : Set (EuclideanHalfSpace 2) := (fun x : EuclideanHalfSpace 2 => x.1) ⁻¹' ball q.1 ρ
-  have hUimg : (fun x : EuclideanHalfSpace 2 => x.1) '' U = ball q.1 ρ := by
+  obtain ⟨ρ, hρ, hball⟩ := Metric.isOpen_iff.mp hopen q.val hq
+  have hind : IsInducing (fun x : EuclideanHalfSpace 2 => x.val) := ⟨rfl⟩
+  have hinj : Function.Injective (fun x : EuclideanHalfSpace 2 => x.val) := Subtype.val_injective
+  have hemb : IsEmbedding (fun x : EuclideanHalfSpace 2 => x.val) := ⟨hind, hinj⟩
+  let U : Set (EuclideanHalfSpace 2) := (fun x : EuclideanHalfSpace 2 => x.val) ⁻¹' ball q.val ρ
+  have hUimg : (fun x : EuclideanHalfSpace 2 => x.val) '' U = ball q.val ρ := by
     ext p
     constructor
     · rintro ⟨x, hx, rfl⟩
       exact hx
     · intro hp
       exact ⟨⟨p, (hball hp).le⟩, hp, rfl⟩
-  have e₁ : U ≃ₜ ball q.1 ρ :=
+  have e₁ : U ≃ₜ ball q.val ρ :=
     (hemb.homeomorphImage U).trans (Homeomorph.setCongr hUimg)
   have hρ' : ρ ≠ 0 := hρ.ne'
-  let e₂ : ball q.1 ρ ≃ₜ OpenUnitDisc :=
-    { toFun := fun p => ⟨ρ⁻¹ • (p.1 - q.1), by
-        have hp : ‖p.1 - q.1‖ < ρ := by
-          have h := p.2
+  let e₂ : ball q.val ρ ≃ₜ OpenUnitDisc :=
+    { toFun := fun p => ⟨ρ⁻¹ • (p.val - q.val), by
+        have hp : ‖p.val - q.val‖ < ρ := by
+          have h := p.property
           rwa [mem_ball, dist_eq_norm] at h
         simp only [OpenUnitDisc, mem_ball_zero_iff, norm_smul, norm_inv, Real.norm_eq_abs,
           abs_of_pos hρ]
         rw [inv_mul_lt_iff₀ hρ]
         simpa using hp⟩
-      invFun := fun y => ⟨q.1 + ρ • y.1, by
-        have hy : ‖y.1‖ < 1 := by simpa [OpenUnitDisc] using y.2
+      invFun := fun y => ⟨q.val + ρ • y.val, by
+        have hy : ‖y.val‖ < 1 := by simpa [OpenUnitDisc] using y.property
         simp only [mem_ball, dist_eq_norm, add_sub_cancel_left, norm_smul, Real.norm_eq_abs,
           abs_of_pos hρ]
         nlinarith⟩
@@ -79,9 +79,9 @@ theorem surface_connected_approach {Y : Type*} [TopologicalSpace Y] {x : Y}
     ∃ W : Set Y, IsOpen W ∧ x ∈ W ∧ W ⊆ O ∧ IsPreconnected (W ∩ (bd Y)ᶜ) := by
   classical
   obtain ⟨U, V, hU, hV, hxU, ⟨e⟩⟩ := hx
-  have hind : IsInducing (fun x : EuclideanHalfSpace 2 => x.1) := ⟨rfl⟩
+  have hind : IsInducing (fun x : EuclideanHalfSpace 2 => x.val) := ⟨rfl⟩
   -- The open embedding of the chart domain.
-  let c : V → Y := fun p => (e.symm p).1
+  let c : V → Y := fun p => (e.symm p).val
   have hc : IsOpenEmbedding c := hU.isOpenEmbedding_subtypeVal.comp e.symm.isOpenEmbedding
   let b : V → EuclideanHalfSpace 2 := Subtype.val
   have hb : IsOpenEmbedding b := hV.isOpenEmbedding_subtypeVal
@@ -89,17 +89,17 @@ theorem surface_connected_approach {Y : Type*} [TopologicalSpace Y] {x : Y}
   have hcx : c vx = x := by simp [c, vx]
   have hopen : IsOpen (b '' (c ⁻¹' O)) := hb.isOpenMap _ (hO.preimage hc.continuous)
   obtain ⟨O₁, hO₁, hO₁e⟩ := hind.isOpen_iff.mp hopen
-  have hmem : (vx.1).1 ∈ O₁ := by
-    have : vx.1 ∈ (fun x : EuclideanHalfSpace 2 => x.1) ⁻¹' O₁ := by
+  have hmem : (vx.val).val ∈ O₁ := by
+    have : vx.val ∈ (fun x : EuclideanHalfSpace 2 => x.val) ⁻¹' O₁ := by
       rw [hO₁e]
       exact ⟨vx, by simpa [hcx] using hxO, rfl⟩
     exact this
   obtain ⟨r, hr, hball⟩ := Metric.isOpen_iff.mp hO₁ _ hmem
-  let B : Set V := b ⁻¹' ((fun x : EuclideanHalfSpace 2 => x.1) ⁻¹' ball (vx.1).1 r)
+  let B : Set V := b ⁻¹' ((fun x : EuclideanHalfSpace 2 => x.val) ⁻¹' ball (vx.val).val r)
   have hBo : IsOpen B := (isOpen_ball.preimage hind.continuous).preimage hb.continuous
   have hBO : ∀ p ∈ B, c p ∈ O := by
     intro p hp
-    have h1 : p.1 ∈ (fun x : EuclideanHalfSpace 2 => x.1) ⁻¹' O₁ := hball hp
+    have h1 : p.val ∈ (fun x : EuclideanHalfSpace 2 => x.val) ⁻¹' O₁ := hball hp
     rw [hO₁e] at h1
     obtain ⟨p', hp', hpp⟩ := h1
     rw [← hb.injective hpp]
@@ -108,30 +108,32 @@ theorem surface_connected_approach {Y : Type*} [TopologicalSpace Y] {x : Y}
   · rintro _ ⟨p, hp, rfl⟩
     exact hBO p hp
   -- The open half ball.
-  let P : Set EuclideanPlane := ball (vx.1).1 r ∩ {p | 0 < p 0}
+  let P : Set EuclideanPlane := ball (vx.val).val r ∩ {p | 0 < p 0}
   have hPc : Convex ℝ P := by
     apply (convex_ball _ _).inter
     exact convex_halfSpace_gt (f := fun p : EuclideanPlane => p 0) ⟨fun _ _ => rfl,
       fun _ _ => rfl⟩ 0
-  let A : Set V := (fun p : V => (p.1).1) ⁻¹' P
-  have hvalemb : IsEmbedding (fun p : V => (p.1).1) := IsEmbedding.subtypeVal.comp hb.isEmbedding
-  have hAimg : (fun p : V => (p.1).1) '' A = P ∩ {p | ∃ h : 0 ≤ p 0, (⟨p, h⟩ : EuclideanHalfSpace
+  let A : Set V := (fun p : V => (p.val).val) ⁻¹' P
+  have hvalemb : IsEmbedding (fun p : V => (p.val).val) :=
+      IsEmbedding.subtypeVal.comp hb.isEmbedding
+  have hAimg : (fun p : V => (p.val).val) '' A = P ∩ {p | ∃ h : 0 ≤ p 0, (⟨p,
+      h⟩ : EuclideanHalfSpace
     2) ∈ V} := by
     ext p
     constructor
     · rintro ⟨q, hq, rfl⟩
-      exact ⟨hq, q.1.2, q.2⟩
+      exact ⟨hq, q.val.property, q.property⟩
     · rintro ⟨hp, h, hV'⟩
       exact ⟨⟨⟨p, h⟩, hV'⟩, hp, rfl⟩
   have hPV : P ⊆ {p | ∃ h : 0 ≤ p 0, (⟨p, h⟩ : EuclideanHalfSpace 2) ∈ V} := by
     intro p hp
     have h0 : 0 ≤ p 0 := hp.2.le
     refine ⟨h0, ?_⟩
-    have h1 : (⟨p, h0⟩ : EuclideanHalfSpace 2) ∈ (fun x : EuclideanHalfSpace 2 => x.1) ⁻¹' O₁ :=
+    have h1 : (⟨p, h0⟩ : EuclideanHalfSpace 2) ∈ (fun x : EuclideanHalfSpace 2 => x.val) ⁻¹' O₁ :=
       hball hp.1
     rw [hO₁e] at h1
     obtain ⟨p', -, hpp⟩ := h1
-    exact hpp ▸ p'.2
+    exact hpp ▸ p'.property
   have hApre : IsPreconnected A := by
     rw [← hvalemb.isInducing.isPreconnected_image, hAimg, inter_eq_left.mpr hPV]
     exact hPc.isPreconnected
@@ -145,27 +147,27 @@ theorem surface_connected_approach {Y : Type*} [TopologicalSpace Y] {x : Y}
     -- Push `p` upward by small amounts inside the ball and inside `V`.
     let e₀ : EuclideanPlane := EuclideanSpace.single 0 1
     have he₀ : e₀ 0 = 1 := by simp [e₀]
-    let u : ℝ → EuclideanHalfSpace 2 := fun δ => ⟨(p.1).1 + max δ 0 • e₀, by
-      have h0 : 0 ≤ (p.1).1 0 := p.1.2
+    let u : ℝ → EuclideanHalfSpace 2 := fun δ => ⟨(p.val).val + max δ 0 • e₀, by
+      have h0 : 0 ≤ (p.val).val 0 := p.val.property
       have hm : 0 ≤ max δ 0 := le_max_right _ _
       simp only [PiLp.add_apply, PiLp.smul_apply, smul_eq_mul, he₀, mul_one]
       linarith⟩
     have huc : Continuous u := by
       apply Continuous.subtype_mk
       fun_prop
-    have hu0 : u 0 = p.1 := by
+    have hu0 : u 0 = p.val := by
       apply Subtype.ext
       simp [u]
     have hB' : IsOpen (b '' B) := hb.isOpenMap _ hBo
-    have hmemB : p.1 ∈ b '' B := ⟨p, hp, rfl⟩
+    have hmemB : p.val ∈ b '' B := ⟨p, hp, rfl⟩
     have hev : ∀ᶠ δ in 𝓝 (0 : ℝ), u δ ∈ b '' B := by
       apply huc.continuousAt.eventually_mem
       rw [hu0]
       exact hB'.mem_nhds hmemB
-    have hev' : ∀ᶠ δ in 𝓝[>] (0 : ℝ), u δ ∈ b '' B ∧ 0 < (u δ).1 0 := by
+    have hev' : ∀ᶠ δ in 𝓝[>] (0 : ℝ), u δ ∈ b '' B ∧ 0 < (u δ).val 0 := by
       filter_upwards [hev.filter_mono nhdsWithin_le_nhds, self_mem_nhdsWithin] with δ h1 h2
       refine ⟨h1, ?_⟩
-      have h0 : 0 ≤ (p.1).1 0 := p.1.2
+      have h0 : 0 ≤ (p.val).val 0 := p.val.property
       have hδ : (0 : ℝ) < δ := h2
       simp only [u, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul, he₀, mul_one, max_eq_left hδ.le]
       linarith
@@ -183,10 +185,10 @@ theorem surface_connected_approach {Y : Type*} [TopologicalSpace Y] {x : Y}
     have hqq : q = q' := hb.injective (hq.trans hq'.symm)
     subst hqq
     refine ⟨q, hqG, ?_⟩
-    have hqball : (q.1).1 ∈ ball (vx.1).1 r := hq'B
+    have hqball : (q.val).val ∈ ball (vx.val).val r := hq'B
     refine ⟨hqball, ?_⟩
-    have : (q.1).1 = (u δ).1 := congrArg Subtype.val hq
-    change 0 < (q.1).1 0
+    have : (q.val).val = (u δ).val := congrArg Subtype.val hq
+    change 0 < (q.val).val 0
     rw [this]
     exact hδpos
   have hsub1 : c '' A ⊆ c '' B ∩ (bd Y)ᶜ := fun y hy => by

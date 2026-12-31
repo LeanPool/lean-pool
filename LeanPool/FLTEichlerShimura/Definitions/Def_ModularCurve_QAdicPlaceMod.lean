@@ -222,8 +222,8 @@ theorem irreducible_uniformizerMod (hF : jqModC K ∈ F) :
       exact jModInvElt_ne_zero K hF (by rw [hab', h, mul_zero])
     have hsum : (qSeriesBar K F (a : F)).order + (qSeriesBar K F (b : F)).order = 1 := by
       rw [← order_qSeriesBar_mul ha0 hb0, ← hab', order_jModInvElt]
-    have ha' : (0 : ℤ) ≤ (qSeriesBar K F (a : F)).order := a.2
-    have hb' : (0 : ℤ) ≤ (qSeriesBar K F (b : F)).order := b.2
+    have ha' : (0 : ℤ) ≤ (qSeriesBar K F (a : F)).order := a.property
+    have hb' : (0 : ℤ) ≤ (qSeriesBar K F (b : F)).order := b.property
     rcases eq_or_lt_of_le ha' with ha0' | hapos
     · exact Or.inl ((isUnit_qIntegersBar_iff ha0).mpr ha0'.symm)
     rcases eq_or_lt_of_le hb' with hb0' | hbpos
@@ -237,7 +237,7 @@ theorem qIntegersBar_isPrincipalIdealRing_of_jqModC_mem (hF : jqModC K ∈ F) :
     ⟨uniformizerMod K hF, irreducible_uniformizerMod K hF, ?_⟩).toIsPrincipalIdealRing
   rintro x hx
   have hf : (x : F) ≠ 0 := fun h => hx (Subtype.ext h)
-  have hmnonneg : (0 : ℤ) ≤ (qSeriesBar K F (x : F)).order := x.2
+  have hmnonneg : (0 : ℤ) ≤ (qSeriesBar K F (x : F)).order := x.property
   set n : ℕ := (qSeriesBar K F (x : F)).order.toNat with hn
   have hmn : (n : ℤ) = (qSeriesBar K F (x : F)).order := Int.toNat_of_nonneg hmnonneg
   refine ⟨n, ?_⟩
@@ -330,7 +330,7 @@ theorem algebraMap_coeff_zero_sub_not_isUnit_mod (hF : jqModC K ∈ F)
     rw [hcoe, HahnSeries.coeff_sub]
     rcases lt_or_eq_of_le hk with hk' | hk'
     · rw [HahnSeries.coeff_single_of_ne (by omega : k ≠ 0),
-        HahnSeries.coeff_eq_zero_of_lt_order (lt_of_lt_of_le hk' f.2), sub_zero]
+        HahnSeries.coeff_eq_zero_of_lt_order (lt_of_lt_of_le hk' f.property), sub_zero]
     · subst hk'
       rw [HahnSeries.coeff_single_same, hc, sub_self]
   intro hunit

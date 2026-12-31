@@ -88,7 +88,7 @@ theorem IsDeg3.exists_col_ne_zero {A : Matrix (Fin n) (Fin n) ℤ} (hA : IsDeg3 
 
 /-- The integer `n × Z` submatrix `B_Z`. -/
 def subZ (A : Matrix (Fin n) (Fin n) ℤ) (Z : Finset (Fin n)) : Matrix (Fin n) Z ℤ :=
-  Matrix.of fun i j => A i j.1
+  Matrix.of fun i j => A i j.val
 
 /-- `B_Z` modulo `ℓ`. -/
 abbrev subZm (A : Matrix (Fin n) (Fin n) ℤ) (Z : Finset (Fin n)) (ℓ : ℕ) :
@@ -97,7 +97,7 @@ abbrev subZm (A : Matrix (Fin n) (Fin n) ℤ) (Z : Finset (Fin n)) (ℓ : ℕ) :
 
 theorem mulVec_eq_subZm {A : Matrix (Fin n) (Fin n) ℤ} {Z : Finset (Fin n)} {ℓ : ℕ}
     (x : Fin n → ZMod ℓ) (hx : ∀ i, i ∉ Z → x i = 0) :
-    A.map (Int.cast : ℤ → ZMod ℓ) *ᵥ x = subZm A Z ℓ *ᵥ fun j => x j.1 := by
+    A.map (Int.cast : ℤ → ZMod ℓ) *ᵥ x = subZm A Z ℓ *ᵥ fun j => x j.val := by
   ext i
   simp only [mulVec, dotProduct, map_apply, subZ, of_apply]
   rw [sum_coe_sort Z (fun j => ((A i j : ℤ) : ZMod ℓ) * x j)]
@@ -111,23 +111,23 @@ theorem kerOn_eq_card_ker (A : Matrix (Fin n) (Fin n) ℤ) (Z : Finset (Fin n)) 
   unfold kerOn
   rw [← Fintype.card_subtype, ← Nat.card_eq_fintype_card]
   refine Nat.card_congr
-    { toFun := fun x => ⟨fun j => x.1 j.1, ?_⟩
-      invFun := fun y => ⟨fun i => if h : i ∈ Z then y.1 ⟨i, h⟩ else 0, ?_⟩
+    { toFun := fun x => ⟨fun j => x.val j.val, ?_⟩
+      invFun := fun y => ⟨fun i => if h : i ∈ Z then y.val ⟨i, h⟩ else 0, ?_⟩
       left_inv := fun x => ?_
       right_inv := fun y => ?_ }
-  · rw [LinearMap.mem_ker, mulVecLin_apply, ← mulVec_eq_subZm _ x.2.1]
-    exact x.2.2
-  · have hs : ∀ i, i ∉ Z → (fun i => if h : i ∈ Z then y.1 ⟨i, h⟩ else 0) i = 0 :=
+  · rw [LinearMap.mem_ker, mulVecLin_apply, ← mulVec_eq_subZm _ x.property.1]
+    exact x.property.2
+  · have hs : ∀ i, i ∉ Z → (fun i => if h : i ∈ Z then y.val ⟨i, h⟩ else 0) i = 0 :=
       fun i hi => by simp [hi]
     refine ⟨hs, ?_⟩
     rw [mulVec_eq_subZm _ hs]
-    have := y.2
+    have := y.property
     rw [LinearMap.mem_ker, mulVecLin_apply] at this
     simpa using this
   · ext i
     by_cases h : i ∈ Z
     · simp [h]
-    · simp [h, x.2.1 i h]
+    · simp [h, x.property.1 i h]
   · ext j
     simp
 
@@ -139,8 +139,7 @@ theorem kerOn_eq_pow (A : Matrix (Fin n) (Fin n) ℤ) (Z : Finset (Fin n)) {ℓ 
   rw [kerOn_eq_card_ker, Module.natCard_eq_pow_finrank (K := ZMod ℓ), Nat.card_zmod]
   congr 1
   have h := LinearMap.finrank_range_add_finrank_ker (subZm A Z ℓ).mulVecLin
-  rw [Module.finrank_fintype_fun_eq_card, Fintype.card_coe] at h
-  unfold Matrix.rank
+  rw [Module.finrank_fintype_fun_eq_card, Fintype.card_coe, Matrix.finrank_range_mulVecLin] at h
   omega
 
 theorem rank_subZm_le (A : Matrix (Fin n) (Fin n) ℤ) (Z : Finset (Fin n)) {ℓ : ℕ}
@@ -152,7 +151,7 @@ theorem rank_subZm_le (A : Matrix (Fin n) (Fin n) ℤ) (Z : Finset (Fin n)) {ℓ
 /-! ### `3 rank ≥ |Z|` -/
 
 /-- Over a field, there is a set of row indices of size `rank` whose rows span the row space. -/
-theorem exists_row_basis {F m k : Type*} [Field F] [Finite m] [Fintype k]
+theorem exists_row_basis {F m k : Type*} [Field F] [Finite m] [Finite k]
     (M : Matrix m k F) :
     ∃ b : Finset m, b.card = M.rank ∧
       Set.range M.row ⊆ Submodule.span F (M.row '' (b : Set m)) := by
@@ -161,7 +160,7 @@ theorem exists_row_basis {F m k : Type*} [Field F] [Finite m] [Fintype k]
   obtain ⟨b, -, -, hsp, hli⟩ := exists_linearIndepOn_extension (K := F) (v := M.row)
     (s := (∅ : Set m)) (t := Set.univ) (linearIndepOn_empty F M.row) (Set.empty_subset _)
   refine ⟨b.toFinset, ?_, by simpa using hsp⟩
-  rw [rank_eq_finrank_span_row]
+  rw [← finrank_span_range_row]
   have heq : Submodule.span F (Set.range M.row) = Submodule.span F (M.row '' b) :=
     le_antisymm (Submodule.span_le.mpr (by simpa using hsp))
       (Submodule.span_mono (Set.image_subset_range _ _))
@@ -199,13 +198,13 @@ theorem card_le_three_mul_rank {A : Matrix (Fin n) (Fin n) ℤ} (hA : IsDeg3 A)
 /-! ### A nonsingular minor of size `rank` -/
 
 /-- The rows indexed by a spanning set `b` of size `rank` form a full-rank submatrix. -/
-theorem exists_row_basis' {F m k : Type*} [Field F] [Finite m] [Fintype k]
+theorem exists_row_basis' {F m k : Type*} [Field F] [Finite m] [Finite k]
     (M : Matrix m k F) :
     ∃ b : Finset m, b.card = M.rank ∧ (M.submatrix ((↑) : b → m) id).rank = b.card := by
   classical
   obtain ⟨b, hb, hsp⟩ := exists_row_basis M
   refine ⟨b, hb, ?_⟩
-  rw [rank_eq_finrank_span_row, hb, rank_eq_finrank_span_row]
+  rw [← finrank_span_range_row, hb, ← finrank_span_range_row]
   have hr : Set.range (M.submatrix ((↑) : b → m) id).row = M.row '' (b : Set m) := by
     ext w
     simp only [Set.mem_range, Set.mem_image, mem_coe, Subtype.exists]
@@ -219,11 +218,12 @@ theorem exists_row_basis' {F m k : Type*} [Field F] [Finite m] [Fintype k]
       (Submodule.span_le.mpr hsp)
 
 /-- **A `rank × rank` nonsingular minor** (over a field). -/
-theorem exists_minor {F m k : Type*} [Field F] [Finite m] [Fintype k] (M : Matrix m k F) :
+theorem exists_minor {F m k : Type*} [Field F] [Finite m] [Finite k] (M : Matrix m k F) :
     ∃ (rr : Fin M.rank → m) (cc : Fin M.rank → k), Function.Injective rr ∧
       (M.submatrix rr cc).det ≠ 0 := by
   classical
   have : Fintype m := Fintype.ofFinite m
+  have : Fintype k := Fintype.ofFinite k
   obtain ⟨c, hc, hcr⟩ := exists_row_basis' Mᵀ
   rw [rank_transpose] at hc
   set N : Matrix m c F := M.submatrix id ((↑) : c → k) with hN
@@ -235,9 +235,9 @@ theorem exists_minor {F m k : Type*} [Field F] [Finite m] [Fintype k] (M : Matri
   set Q : Matrix b c F := N.submatrix ((↑) : b → m) id with hQ
   have eb : Fin M.rank ≃ b := (b.equivFin.trans (finCongr (hb.trans hc))).symm
   have ec : Fin M.rank ≃ c := (c.equivFin.trans (finCongr hc)).symm
-  refine ⟨fun i => (eb i).1, fun j => (ec j).1,
+  refine ⟨fun i => (eb i).val, fun j => (ec j).val,
     Subtype.val_injective.comp eb.injective, ?_⟩
-  have hQ' : M.submatrix (fun i => (eb i).1) (fun j => (ec j).1) = Q.submatrix eb ec := rfl
+  have hQ' : M.submatrix (fun i => (eb i).val) (fun j => (ec j).val) = Q.submatrix eb ec := rfl
   have hrank : (Q.submatrix eb ec).rank = Fintype.card (Fin M.rank) := by
     rw [rank_submatrix, Fintype.card_fin, hbr, hb, hc]
   have hu : IsUnit (Q.submatrix eb ec) :=
@@ -330,10 +330,10 @@ theorem natAbs_det_minor_le {A : Matrix (Fin n) (Fin n) ℤ} (hA : IsDeg3 A) (Z 
   have hcol : ∀ j, ∑ i, |(subZ A Z).submatrix rr cc i j| ≤ 3 := by
     intro j
     simp only [submatrix_apply, subZ, of_apply]
-    calc ∑ i, |A (rr i) (cc j).1| = ∑ i, A (rr i) (cc j).1 :=
+    calc ∑ i, |A (rr i) (cc j).val| = ∑ i, A (rr i) (cc j).val :=
           sum_congr rfl fun i _ => abs_of_nonneg (hA.1 _ _)
-      _ = ∑ i' ∈ univ.map ⟨rr, hrr⟩, A i' (cc j).1 := by rw [sum_map]; rfl
-      _ ≤ ∑ i', A i' (cc j).1 :=
+      _ = ∑ i' ∈ univ.map ⟨rr, hrr⟩, A i' (cc j).val := by rw [sum_map]; rfl
+      _ ≤ ∑ i', A i' (cc j).val :=
           sum_le_sum_of_subset_of_nonneg (subset_univ _) fun i _ _ => hA.1 _ _
       _ = 3 := hA.col_sum _
   have h := (abs_det_le_prod_col ((subZ A Z).submatrix rr cc)).trans

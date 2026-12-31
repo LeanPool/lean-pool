@@ -51,7 +51,7 @@ theorem extend_nullhomotopic_family {k : SquareBoundary → unitInterval → Cir
      unfold RadialCoordinates.direction; exact Continuous.subtype_mk
        (by fun_prop (disch := intros t; exact norm_ne_zero_iff.mpr t.prop)) _
    exact (c.comp ((boundaryEquivSphere.symm.continuous.comp d).prodMk
-      (Continuous.subtype_mk (c_clamp.comp continuous_subtype_val.norm) _))).congr fun p =>
+      (Continuous.subtype_mk (c_clamp.comp continuous_subtypeVal.norm) _))).congr fun p =>
       Eq.symm (dite_eq_right p.prop)
  intro x; unfold f; split_ifs with n
  · have := norm_ring x; simp [n] at this

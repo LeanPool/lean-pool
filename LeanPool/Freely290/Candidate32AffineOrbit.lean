@@ -49,7 +49,7 @@ private theorem candidate32OrbitAction (e s t u : ℤ) (x : Fin 4 → ℤ) :
     (candidate32OrbitShift e s t u).toLin' x =
       ![x 0 + s * x 3, e * x 1 + t * x 3, e * x 2 + u * x 3, x 3] :=
   by
-  rw [Matrix.toLin'_apply]
+  rw [Matrix.toLin'_apply', Matrix.mulVecLin_apply]
   ext i
   change dotProduct ((candidate32OrbitShift e s t u) i) x = _
   fin_cases i <;> simp [candidate32OrbitShift, dotProduct, Fin.sum_univ_succ]

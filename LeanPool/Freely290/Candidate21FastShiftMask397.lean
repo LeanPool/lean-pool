@@ -822,8 +822,9 @@ private def candidate21FastShiftMask397MultipleStep : List Bool :=
   [false, false, true, false, false, true, false, false, true, true, true, false, true,
     false, true, true, true]
 
-private def candidate21FastShiftMask397MultipleStartPacked : Array ℕ :=
-  #[freelyPackedNat%[0xe00000000000,
+/-- Chunk 0 of the table `candidate21FastShiftMask397MultipleStartPacked`. -/
+private def candidate21FastShiftMask397MultipleStartPackedChunk0 : List ℕ :=
+  [freelyPackedNat%[0xe00000000000,
       0x34000000b02800024000200001c0500000010030000000800004000000000000],
     freelyPackedNat%[0x7800074000001c0,
       0x6c00000000680006400060000000005800054140000000013044000001003c00],
@@ -956,8 +957,11 @@ private def candidate21FastShiftMask397MultipleStartPacked : Array ℕ :=
     freelyPackedNat%[0xa20000,
       0x00000000000000a1c0000000000000000000286a140000000000000000000000],
     freelyPackedNat%[0x28b0,
-      0x000000000000000028a000000000000000002890000000000000000000000000],
-    freelyPackedNat%[0x29300000002920,
+      0x000000000000000028a000000000000000002890000000000000000000000000]]
+
+/-- Chunk 1 of the table `candidate21FastShiftMask397MultipleStartPacked`. -/
+private def candidate21FastShiftMask397MultipleStartPackedChunk1 : List ℕ :=
+  [freelyPackedNat%[0x29300000002920,
       0x000000000000000000000000000000000000000a3c00000000000000000a3800],
     1142239020393838306820453038617572591020139914421224780995682908034301952,
     freelyPackedNat%[0xa7000000000,
@@ -1103,6 +1107,10 @@ private def candidate21FastShiftMask397MultipleStartPacked : Array ℕ :=
       0x00000000000000000000000000000f8800000000000000000f8400003dd00000],
     freelyPackedNat%[0xf98000,
       0x00000000000000f940000000003e400000000000000000000000000000000000]]
+
+private def candidate21FastShiftMask397MultipleStartPacked : Array ℕ :=
+    (candidate21FastShiftMask397MultipleStartPackedChunk0 ++
+      candidate21FastShiftMask397MultipleStartPackedChunk1).toArray
 private def candidate21FastShiftMask397MultipleStart (r : Fin 5244) : ℕ :=
   ((candidate21FastShiftMask397MultipleStartPacked.getD (r.val / 32) 0) >>>
       (10 * (r.val % 32))) %

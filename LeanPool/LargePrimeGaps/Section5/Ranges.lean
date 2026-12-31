@@ -223,7 +223,7 @@ theorem range3_theoremA_hyps {h x : ℕ} {t s : ℝ} (h16 : 16 ≤ h) (hx : h < 
     have hLexp : log M ≤ exp L := by
       linarith [add_one_le_exp L]
     have h40 : (40 : ℝ) ≤ exp 6 := by
-      have e6 : exp 6 = exp 1 ^ 6 := by rw [← exp_nat_mul]; norm_num
+      have e6 : exp 6 = exp 1 ^ 6 := by rw [← exp_natCast_mul]; norm_num
       have h2 : (2 : ℝ) ≤ exp 1 := by linarith [add_one_le_exp (1 : ℝ)]
       rw [e6]; nlinarith [pow_le_pow_left₀ (by norm_num) h2 6]
     have hL : 6 + L + L + L ≤ t ^ 3 := by

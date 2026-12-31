@@ -82,7 +82,7 @@ theorem sym2Equiv_mk (e : V ≃ W) (x y : V) : sym2Equiv e s(x, y) = s(e x, e y)
 theorem sym2Equiv_mem_edgeSet_iff {G : SimpleGraph V} {G' : SimpleGraph W} (φ : G ≃g G')
     (z : Sym2 V) : sym2Equiv φ.toEquiv z ∈ G'.edgeSet ↔ z ∈ G.edgeSet := by
   induction z using Sym2.ind with
-  | h x y => simp [φ.map_adj_iff]
+  | mk x y => simp [φ.map_adj_iff]
 
 end Sym2
 

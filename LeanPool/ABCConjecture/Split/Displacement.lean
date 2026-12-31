@@ -9,6 +9,7 @@ module
 
 public import LeanPool.ABCConjecture.Split.Rect
 public import LeanPool.ABCConjecture.Split.Taylor
+public import Mathlib.Algebra.CharP.Lemmas
 
 /-! # Displacement for Split -/
 

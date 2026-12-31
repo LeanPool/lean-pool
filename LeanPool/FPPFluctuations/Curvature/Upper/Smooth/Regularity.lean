@@ -97,8 +97,8 @@ private theorem smooth_rpow_le_scaleR (μ : PtNorm 1) {ρ : ℝ} (hρ : 0 < ρ)
     ← div_eq_mul_inv] at hroot
 
 private theorem smooth_rpow_le_scaleR_of_reciprocal (μ : PtNorm 1)
-    (hswap : ∀ a b : ℝ, μ.1 (pt2 a b) = μ.1 (pt2 b a))
-    (hrefl : ∀ a b : ℝ, μ.1 (pt2 a b) = μ.1 (pt2 a (-b)))
+    (hswap : ∀ a b : ℝ, μ.val (pt2 a b) = μ.val (pt2 b a))
+    (hrefl : ∀ a b : ℝ, μ.val (pt2 a b) = μ.val (pt2 a (-b)))
     {ρ β a : ℝ} (hρ : 0 < ρ) (ha : 0 < a)
     (hlower : ∀ n : ℕ, 1 ≤ n → ∀ t : ℝ, |t| ≤ 1 → a * (n : ℝ) ^ β ≤ scaleR μ n t) :
     ∃ b : ℝ, 0 < b ∧ ∀ n : ℕ, 1 ≤ n → ∀ t : ℝ, |t| ≤ 2 →
@@ -208,14 +208,14 @@ private theorem smooth_deriv_slopeCost_neg (μ : PtNorm 1)
   linarith only [h.deriv]
 
 private theorem smooth_slopeCost_one_lt_twice_vertical (μ : PtNorm 1)
-    (haxis : slopeCost μ 0 = μ.1 (pt2 0 1))
+    (haxis : slopeCost μ 0 = μ.val (pt2 0 1))
     (hd : DifferentiableAt ℝ (slopeCost μ) 0) (hdzero : deriv (slopeCost μ) 0 = 0) :
-    slopeCost μ 1 < 2 * μ.1 (pt2 0 1) := by
-  let m := μ.1 (pt2 0 1)
+    slopeCost μ 1 < 2 * μ.val (pt2 0 1) := by
+  let m := μ.val (pt2 0 1)
   have hm : 0 < m := by
-    refine lt_of_le_of_ne (apply_nonneg μ.1 _) (Ne.symm ?_)
+    refine lt_of_le_of_ne (apply_nonneg μ.val _) (Ne.symm ?_)
     intro hz
-    have hzcoord := congrArg (fun x : Pt 1 => x.snd 0) (μ.2 _ hz)
+    have hzcoord := congrArg (fun x : Pt 1 => x.snd 0) (μ.property _ hz)
     exact one_ne_zero (show (1 : ℝ) = 0 from hzcoord)
   have hle := le_abs_self (slopeCost μ 1 - slopeCost μ 0) |>.trans (abs_slopeCost_sub_le μ 1 0)
   rw [sub_zero, abs_one, mul_one, haxis] at hle
@@ -262,7 +262,7 @@ theorem exists_abs_deriv_slopeCost_le_vertical_of_inputs
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
     ∃ κ : ℝ, 0 < κ ∧ ∀ t : ℝ, |t| ≤ 1 →
       DifferentiableAt ℝ (slopeCost μ) t ∧
-      |deriv (slopeCost μ) t| ≤ μ.1 (pt2 0 1) - 4 * κ := by
+      |deriv (slopeCost μ) t| ≤ μ.val (pt2 0 1) - 4 * κ := by
   obtain ⟨_, _, hd, _⟩ := secondDiff_le_rpow_and_isC1HolderOnCircle_of_inputs
     h_le_mul_scaleR_mul_envelopeB_pow_three F hF P hP μ hμ (1 / 4) (by norm_num) (by norm_num)
   have hodd := smooth_deriv_slopeCost_neg μ (slopeCost_neg F P hP μ hμ) hd
@@ -270,14 +270,14 @@ theorem exists_abs_deriv_slopeCost_le_vertical_of_inputs
     have h := hodd 0
     rw [neg_zero] at h
     linarith only [h]
-  have haxis : slopeCost μ 0 = μ.1 (pt2 0 1) := timeConstant_swap F P hP μ hμ 1 0
+  have haxis : slopeCost μ 0 = μ.val (pt2 0 1) := timeConstant_swap F P hP μ hμ 1 0
   have hstrict := smooth_slopeCost_one_lt_twice_vertical μ haxis (hd 0) hzero
   have hone := smooth_deriv_slopeCost_one μ
     (fun {_} ht => slopeCost_eq_abs_mul_slopeCost_inv F P hP μ hμ ht) (hd 1)
   have hmono : Monotone (deriv (slopeCost μ)) :=
     fun s t hst => (slopeCost_convexOn μ).monotoneOn_deriv (fun u _ => hd u)
       (mem_univ s) (mem_univ t) hst
-  refine ⟨(μ.1 (pt2 0 1) - slopeCost μ 1 / 2) / 4, by linarith only [hstrict], ?_⟩
+  refine ⟨(μ.val (pt2 0 1) - slopeCost μ 1 / 2) / 4, by linarith only [hstrict], ?_⟩
   intro t ht
   refine ⟨hd t, ?_⟩
   have ⟨hleft, hright⟩ := abs_le.mp ht

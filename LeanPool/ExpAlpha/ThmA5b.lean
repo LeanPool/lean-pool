@@ -190,7 +190,7 @@ theorem measure_Ek (hα : IsIntegral ℚ α) (ε1 : ℝ) (hε1 : 0 < ε1) :
   · obtain ⟨D, hD, hDint⟩ := exists_denominator Pα
     have hbIex : ∀ β : BK Pα, ∃ y : 𝓞 Kα,
         algebraMap (𝓞 Kα) Kα y = (D : Kα) * (β : Kα) := fun β =>
-      (IsIntegralClosure.isIntegral_iff (A := 𝓞 Kα)).mp (hDint β β.2)
+      (IsIntegralClosure.isIntegral_iff (A := 𝓞 Kα)).mp (hDint β β.property)
     choose bI hbI using hbIex
     exact measure_theorem (K := Kα) (𝔅 := BK Pα) hn2 bI D hD (fun β => (β : Kα))
       (fun β => (hbI β).symm) Subtype.val_injective

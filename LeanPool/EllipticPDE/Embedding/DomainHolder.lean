@@ -166,8 +166,9 @@ theorem exists_const_holderOnWith_of_gradClosed_domain (hd : 1 < d)
   have hGP : ∀ k, MemLp (G k) (ENNReal.ofReal (P : ℝ))
       (volume.restrict (ball (0 : EuclideanSpace ℝ (Fin d)) rb')) := by
     intro k
-    have hm : MemLp (G k) (P : ℝ≥0∞) volume :=
-      lt_of_le_of_lt (hGtot k) ENNReal.coe_lt_top
+    have hm : MemLp (G k) (P : ℝ≥0∞) volume := by
+      rw [memLp_iff, inhmgELpNorm_eq_eLpNorm hP1E]
+      exact (hGtot k).trans_lt ENNReal.coe_lt_top
     have := hm.restrict (ball (0 : EuclideanSpace ℝ (Fin d)) rb')
     rwa [hcast] at this
   -- Morrey on the outer ball

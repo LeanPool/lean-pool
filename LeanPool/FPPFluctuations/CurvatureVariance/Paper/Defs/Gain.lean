@@ -54,14 +54,14 @@ structure IsSlabReplacement (M : Model m) {Ω : Type*} [MeasurableSpace Ω] (Pr 
   measurable_old : Measurable old
   law_old : Pr.map old = M.P
   measurable_new : ∀ i g, Measurable (new i g)
-  agree : ∀ i g ω (e : Edge m), e.1 ∉ block n w L t i (o i) g → new i g ω e = old ω e
+  agree : ∀ i g ω (e : Edge m), e.val ∉ block n w L t i (o i) g → new i g ω e = old ω e
   exchangeable : ∀ i g,
     Pr.map (fun ω => (old ω, new i g ω)) = Pr.map (fun ω => (new i g ω, old ω))
   indep_slabs : iIndepFun (fun (i : Fin K) (ω : Ω) =>
-    ((fun e : {e : Edge m // e.1 ∈ slabEdges ((i : ℤ) * n) (((i : ℤ) + 1) * n)} => old ω e.1),
+    ((fun e : {e : Edge m // e.val ∈ slabEdges ((i : ℤ) * n) (((i : ℤ) + 1) * n)} => old ω e.val),
       fun (g : Fin m → ℤ)
-          (e : {e : Edge m // e.1 ∈ block n w L t ((i : ℕ) + 1) (o ((i : ℕ) + 1)) g}) =>
-        new ((i : ℕ) + 1) g ω e.1)) Pr
+          (e : {e : Edge m // e.val ∈ block n w L t ((i : ℕ) + 1) (o ((i : ℕ) + 1)) g}) =>
+        new ((i : ℕ) + 1) g ω e.val)) Pr
 
 /-- The block sum `Q_n^{-2} ∑_G (sup_{I_{i−1}(j)×I_i(k)} (D_i^G − D_i)_+)²` of a replacement (as in
 [AB26], before [AB26, Lemma 6.1]), over the blocks `G = (i, g)` of slab `i`, the cubes those of

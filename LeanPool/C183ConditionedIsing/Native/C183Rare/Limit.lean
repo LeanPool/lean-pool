@@ -79,7 +79,7 @@ private theorem telescoped_power {z : ℕ → ℂ} {m : ℕ → ℕ} {v : ℂ}
       z n=(1+z n)-1 := by ring
       _=-1 := by rw [h,zero_sub]
   change Complex.exp ((m n:ℂ)*Complex.log (1+z n))=_
-  rw [Complex.exp_nat_mul,Complex.exp_log q]
+  rw [Complex.exp_natCast_mul,Complex.exp_log q]
 
 open scoped Classical ENNReal NNReal in
 open C183Bias C183BiasLimit C183Blocks C183Gradient C183Fair C183Screened C183Dipole in

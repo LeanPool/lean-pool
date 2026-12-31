@@ -48,7 +48,7 @@ def volterra : PathSpace E →L[ℝ] PathSpace E := by
   let op (f : PathSpace E) : PathSpace E :=
     ⟨fun s => ∫ t in (0:ℝ)..(s:ℝ), f (clamp t),
       (continuous_iff_continuousAt.mpr fun b =>
-        (primitive f b).continuousAt).comp continuous_subtype_val⟩
+        (primitive f b).continuousAt).comp continuous_subtypeVal⟩
   let L : PathSpace E →ₗ[ℝ] PathSpace E :=
     { toFun := op
       map_add' := by

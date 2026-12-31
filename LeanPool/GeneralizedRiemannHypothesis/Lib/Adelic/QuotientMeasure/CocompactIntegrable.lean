@@ -58,9 +58,9 @@ lemma integral_quotMeasure_stages {Z} [MeasurableSpace Z] {m μ} [@SFinite Z _ m
   let f x := ∫ h, F (i h * T x) ∂Λ.qms ν
   Integrable f m ∧ (Γ.qms μ)[F] = integral m f := (fun I ↦ have J := I.integrable_snd hI
   ⟨J.integral_prod_left, I.integral_eq ▸ integral_prod _ J⟩) (identDistrib_orbitMeasure_of_unfold
-  (measurePreserving_count ((Λ.equivMapOfInjective _ hi).trans (.subgroupCongr hΓ)).1)
+  (measurePreserving_count ((Λ.equivMapOfInjective _ hi).trans (.subgroupCongr hΓ)).toEquiv)
   (by simpa [subgroup_smul_def] using! h.comp (.comp (.prod (.id _) measurePreserving_orbitMeasure)
-  (measurePreserving_prodAssoc ..))) hF h.1 (by simpa))
+  (measurePreserving_prodAssoc ..))) hF h.measurable (by simpa))
 
 /-- Unfolding in stages: i : L × H → G closed, L, H unimodular, Λ ⊂ H discrete, Γ = i(Λ), Re ρ ≥ 0,
 nonzero near a point. Some R ≠ 0 gives ∫_{Γ\G} F = Rc for continuous integrable F whenever each g
@@ -74,10 +74,11 @@ lemma exists_integral_stages_eq_mul {L} [Group L] [TopologicalSpace L] [IsTopolo
   intro Γ
   let := compHom G i
   obtain ⟨_ : SMulInvariantMeasure (L × H) G μ, _, j⟩ := ⟨by simp [compHom_smul_def]⟩,
-    properSMul_of_isClosedEmbedding (X := G) i hi (by tauto), hi.1.comp (isEmbedding_prodMkRight 1)
+    properSMul_of_isClosedEmbedding (X := G) i hi (by
+        tauto), hi.toIsEmbedding.comp (isEmbedding_prodMkRight 1)
   use update id 0 1 (orbitMeasure (κ.prod ν) μ)[ρ], by grind, fun F hF hΓ hI c h ↦ ?_
   obtain ⟨_ : DiscreteTopology Γ, _⟩ := (j.homeomorphImage Λ).discreteTopology, hi.measurable
-  obtain ⟨I, J⟩ := integral_quotMeasure_stages _ _ (fun (g, y) ↦ i (y, 1) * g) j.2 (by
+  obtain ⟨I, J⟩ := integral_quotMeasure_stages _ _ (fun (g, y) ↦ i (y, 1) * g) j.injective (by
     simpa using! measurePreserving_orbitMeasure (c := hasCutoff_of_proper).comp
       (measurePreserving_prodAssoc _ κ ν)) rfl hF.measurable hΓ hI
   have K := I.integral_prod_left.div_const c
@@ -128,7 +129,7 @@ lemma integral_tsum_block (h : ∫⁻ x, ∑' y : D, ‖k y x‖ₑ ∂Γ.qms μ
   have := measurable_from_prod_countable_right (f := delta% k.uncurry) hm
   have I : IdentDistrib (fun (x, (y : D)) ↦ k y x) (fun (x, (y : C)) ↦ k y x) ((Γ.qms μ).prod
       count) ((S.qms μ).prod count) := ⟨by fun_prop, by fun_prop, ext_of_lintegral _ fun f _ ↦ by
-    obtain ⟨⟨⟩, ⟨⟩⟩ := Classical.epsilon_spec (inf_of_le_right hS ▸ hasCutoff_count (_ ⊓ _)).1, hΓ
+    obtain ⟨⟨⟩, ⟨⟩⟩ := Classical.epsilon_spec (inf_of_le_right hS ▸ hasCutoff_count (_ ⊓ _)).out, hΓ
     simp (disch := fun_prop) only [lintegral_map, lintegral_prod, lintegral_count,
       lintegral_withDensity_eq_lintegral_mul, Pi.mul_apply,
       ← lintegral_orbitMeasure_lintegral (ν := @count i.range _) (μ := μ),
@@ -140,7 +141,7 @@ lemma integral_tsum_block (h : ∫⁻ x, ∑' y : D, ‖k y x‖ₑ ∂Γ.qms μ
     congr!
     split
     · cases ‹_›
-      rw [← ((i.ofInjective hi).symm.1.trans (.mulRight ‹_›)).tsum_eq,
+      rw [← ((i.ofInjective hi).symm.toEquiv.trans (.mulRight ‹_›)).tsum_eq,
         ← (S.inclusion_injective hS).tsum_eq]
       all_goals repeat aesop
     repeat aesop⟩
@@ -201,9 +202,9 @@ lemma integral_quotMeasure_eq_zero_of_mean (hi : Γ.FixesLeft F) (hF :
     funext integratesToOne
   have unfoldMeasure :
       MeasurePreserving (fun p : G × H ↦ (p.2 : G) * p.1) ((μ.withDensity cutoff).prod haar) μ :=
-    ⟨(measurable_subtype_coe.comp measurable_snd).mul measurable_fst, by
+    ⟨(measurable_subtypeVal.comp measurable_snd).mul measurable_fst, by
       have mapEq := (measurePreserving_smul_prod measurableCutoff
-        (ν := haar (G := H)) (μ := μ)).2
+        (ν := haar (G := H)) (μ := μ)).map_eq
       rw [density, withDensity_const, one_smul] at mapEq
       simpa only [subgroup_smul_def, smul_eq_mul] using mapEq⟩
   have unfolded : (Γ.qms μ)[F] = ∫ x, ∫ s, F (s * x) ∂σ ∂μ.withDensity cutoff :=
@@ -251,7 +252,7 @@ lemma integral_quotMeasure_eq_zero_of_twist (hi : Γ.FixesLeft F) (hF :
   let v : S := ⟨u, funext₂ (by grind [dist_smul₀])⟩
   integral_quotMeasure_eq_zero_of_mean μ hi hF (fun _ _ ↦ funext₂ (by grind [mul_assoc])) (dirac u)
     (a := c) (fun _ _ ↦ v) _ (fun _ _ ↦ isMulLeftInvariant_eq_smul ..) (fun _ ↦ by
-    simp_all [← hc]) (by simpa [ψ, v, *] using congrFun₂ ·.2 1)
+    simp_all [← hc]) (by simpa [ψ, v, *] using congrFun₂ ·.property 1)
 
 variable {H : Type*} [Group H] [TopologicalSpace H] [TopologicalSpace Λ] {Γ : Subgroup Λ}
 

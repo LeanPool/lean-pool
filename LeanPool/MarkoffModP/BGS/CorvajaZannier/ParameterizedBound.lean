@@ -288,6 +288,41 @@ private theorem propositionTwo_numerical_bound
       add_le_add (add_le_add hFirstTerm hSecondTerm) hThirdTerm
     _ = (4 / t + t ^ 2 / 2) * baseRoot := by ring
 
+/-- If the scaled `k`-parameter is below two, then the smaller degree is below `2 / t` times the
+cube root of the product of the degrees and the Euler characteristic. -/
+private theorem degree_lt_of_scaled_parameter_lt_two {A B C t kScale baseRoot : ℝ}
+    (hAPos : 0 < A) (hBPos : 0 < B) (hCPos : 0 < C) (ht : 0 < t)
+    (hbaseRootPos : 0 < baseRoot) (hbaseRootCube : baseRoot ^ 3 = A * B * C)
+    (hkScaleCube : kScale ^ 3 = A ^ 2 / (B * C))
+    (hxKPos : 0 < t * kScale) (hxKTwo : t * kScale < 2) :
+    A < 2 / t * baseRoot := by
+  have hxKCubeLt : (t * kScale) ^ 3 < (2 : ℝ) ^ 3 :=
+    pow_lt_pow_left₀ hxKTwo hxKPos.le (by norm_num)
+  have htkCube : t ^ 3 * A ^ 2 / (B * C) < 8 := by
+    calc
+      t ^ 3 * A ^ 2 / (B * C) = (t * kScale) ^ 3 := by
+        rw [mul_pow, hkScaleCube]
+        ring
+      _ < (2 : ℝ) ^ 3 := hxKCubeLt
+      _ = 8 := by norm_num
+  have htA : t ^ 3 * A ^ 2 < 8 * (B * C) :=
+    (div_lt_iff₀ (by positivity : 0 < B * C)).mp htkCube
+  have htACube : t ^ 3 * A ^ 3 < 8 * (A * B * C) := by
+    calc
+      t ^ 3 * A ^ 3 = (t ^ 3 * A ^ 2) * A := by rw [pow_succ A 2, mul_assoc]
+      _ < (8 * (B * C)) * A := mul_lt_mul_of_pos_right htA hAPos
+      _ = 8 * (A * B * C) := by ac_rfl
+  have hACube : A ^ 3 < 8 * (A * B * C) / t ^ 3 := by
+    apply (lt_div_iff₀ (by positivity : 0 < t ^ 3)).2
+    simpa [mul_comm] using htACube
+  have hsmallCube : (2 / t * baseRoot) ^ 3 = 8 * (A * B * C) / t ^ 3 := by
+    rw [mul_pow, div_pow, hbaseRootCube]
+    norm_num
+    field_simp [ht.ne']
+  have hsmallNonneg : 0 ≤ 2 / t * baseRoot := by positivity
+  apply lt_of_pow_lt_pow_left₀ 3 hsmallNonneg
+  rwa [hsmallCube]
+
 /-- The floor-parameter optimization in Corvaja--Zannier Theorem 4.
 
 The hypothesis `hPropositionTwo` is exactly the numerical alternative of
@@ -391,34 +426,9 @@ theorem theoremFour_parameterizedBound_of_propositionTwo
   · have hkZero : k = 0 := by omega
     have hxKTwo : xK < 2 := by
       simpa [k, hkZero] using lt_natFloor_sub_one_add_two xK
-    have hxKCubeLt : xK ^ 3 < (2 : ℝ) ^ 3 :=
-      pow_lt_pow_left₀ hxKTwo hxKPos.le (by norm_num)
-    have htkCube : t ^ 3 * A ^ 2 / (B * C) < 8 := by
-      calc
-        t ^ 3 * A ^ 2 / (B * C) = xK ^ 3 := by
-          dsimp [xK]
-          rw [mul_pow, hkScaleCube]
-          ring
-        _ < (2 : ℝ) ^ 3 := hxKCubeLt
-        _ = 8 := by norm_num
-    have htA : t ^ 3 * A ^ 2 < 8 * (B * C) :=
-      (div_lt_iff₀ (by positivity : 0 < B * C)).mp htkCube
-    have htACube : t ^ 3 * A ^ 3 < 8 * base := by
-      calc
-        t ^ 3 * A ^ 3 = (t ^ 3 * A ^ 2) * A := by rw [pow_succ A 2, mul_assoc]
-        _ < (8 * (B * C)) * A := mul_lt_mul_of_pos_right htA hAPos
-        _ = 8 * base := by unfold base; ac_rfl
-    have hACube : A ^ 3 < 8 * base / t ^ 3 := by
-      apply (lt_div_iff₀ (by positivity : 0 < t ^ 3)).2
-      simpa [mul_comm] using htACube
-    have hsmallCube : (2 / t * baseRoot) ^ 3 = 8 * base / t ^ 3 := by
-      rw [mul_pow, div_pow, hbaseRootCube]
-      norm_num
-      field_simp [ht.ne']
-    have hASmall : A < 2 / t * baseRoot := by
-      have hsmallNonneg : 0 ≤ 2 / t * baseRoot := by positivity
-      apply lt_of_pow_lt_pow_left₀ 3 hsmallNonneg
-      rwa [hsmallCube]
+    have hASmall : A < 2 / t * baseRoot :=
+      degree_lt_of_scaled_parameter_lt_two hAPos hBPos hCPos ht hbaseRootPos
+        hbaseRootCube hkScaleCube hxKPos hxKTwo
     calc
       G ≤ A := by simpa [A] using hGTrivial
       _ ≤ 2 / t * baseRoot := hASmall.le

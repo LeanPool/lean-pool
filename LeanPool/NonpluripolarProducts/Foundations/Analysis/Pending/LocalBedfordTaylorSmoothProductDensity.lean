@@ -49,7 +49,7 @@ theorem contDiffOn_wedgeProd : ∀ (q : ℕ) (β : Fin q → ComplexModel n → 
 /-- Every finite product of full one-one span forms lies in the full prescribed span. -/
 theorem wedgeProd_mem_formSpan : ∀ (q : ℕ) (β : Fin q → RealForm n 2),
     (∀ i, β i ∈ formSpan n 1) → wedgeProd q β ∈ formSpan n q
-  | 0, _, _ => (kahlerPower n 0).2
+  | 0, _, _ => (kahlerPower n 0).property
   | q + 1, β, hβ =>
     wedgeTo_mem_formSpan (wedgeProd_mem_formSpan q (fun i => β i.castSucc)
       (fun i => hβ i.castSucc)) (hβ (Fin.last q)) rfl
@@ -61,7 +61,7 @@ private theorem wedgeForm_unit {r : ℕ} (T : LocalProductCurrent n U r) :
   ext γ φ
   rw [wedgeForm_apply_eq (r := r) (k := 0) rfl T
     (α := fun _ : ComplexModel n => (coordinateWedgeUnit : RealForm n 0))
-    contDiffOn_const (fun _ _ => (kahlerPower n 0).2)
+    contDiffOn_const (fun _ _ => (kahlerPower n 0).property)
     (fun _ : Unit => fun _ : ComplexModel n => (1 : ℝ))
     (fun _ => contDiffOn_const) (fun _ => kahlerPower n 0)
     (fun _ _ => by

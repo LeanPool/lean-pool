@@ -28,12 +28,12 @@ open scoped ENNReal
 /-- Complex test shell wave given by `complexSourceWave u z.1 + Complex.I * complexSourceWave v
 z.1`. -/
 noncomputable def complexTestShellWave (m : ℝ) (u v : TimeZeroSource)
-    (z : complexShell m) : ℂ := complexSourceWave u z.1 + Complex.I * complexSourceWave v z.1
+    (z : complexShell m) : ℂ := complexSourceWave u z.val + Complex.I * complexSourceWave v z.val
 
 theorem continuous_complexTestShellWave (m : ℝ) (u v : TimeZeroSource) :
     Continuous (complexTestShellWave m u v) :=
-  ((differentiable_complexSourceWave u).continuous.comp continuous_subtype_val).add
-    (((differentiable_complexSourceWave v).continuous.comp continuous_subtype_val).const_mul
+  ((differentiable_complexSourceWave u).continuous.comp continuous_subtypeVal).add
+    (((differentiable_complexSourceWave v).continuous.comp continuous_subtypeVal).const_mul
       Complex.I)
 
 theorem complexTestShellChartWave_patch_submean {m R d : ℝ}

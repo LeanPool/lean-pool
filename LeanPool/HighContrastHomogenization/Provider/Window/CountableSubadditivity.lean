@@ -142,7 +142,7 @@ theorem blockQuadratic_le_tsum_weight_of_countable_aePartition [NeZero d]
       ∑' i, (volume (c i)).toReal / (volume U).toReal *
         (1 / 2 * blockVecDot X (blockMatVecMul (coarseBlock (c i) a) X)) := by
   obtain ⟨lam, Lam, f, _hlam, _hle, hfm, hfell, hae⟩ :=
-    exists_pointwise_elliptic_representative a.2 hU.isBoundedDomain.isBounded
+    exists_pointwise_elliptic_representative a.property hU.isBoundedDomain.isBounded
   have hrep : ∀ V : Set (Vec d), coarseBlock V a = coarseBlockMatrix V f :=
     fun V => coarseBlock_eq_of_ae_eq a hae
   have hEll : IsEllipticFieldOn lam Lam U f :=

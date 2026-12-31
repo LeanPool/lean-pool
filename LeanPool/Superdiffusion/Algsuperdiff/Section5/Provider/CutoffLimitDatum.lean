@@ -102,14 +102,14 @@ theorem tendsto_sqrt_energy_grad_cutoff_of_h10Diff (M : ABKModel d)
     {u : ℤ → H1Function (cubeSetAt y n)} {v : H1Function (cubeSetAt y n)}
     (hu : ∀ L : ℤ, HasZeroTraceDifferenceOn (cubeSetAt y n) (u L) h)
     (huw : ∀ L : ℤ, IsDivFormWeakSolutionOn
-      ((Cutoff.coefficientCutoff M.nu L omega.1).toCoeffField) (cubeSetAt y n) (u L) g)
+      ((Cutoff.coefficientCutoff M.nu L omega.val).toCoeffField) (cubeSetAt y n) (u L) g)
     (hv : HasZeroTraceDifferenceOn (cubeSetAt y n) v h)
     (hvw : IsDivFormWeakSolutionOn (streamCoefficient M.nu omega) (cubeSetAt y n) v g) :
     Tendsto (fun L : ℤ =>
         Real.sqrt (∫ x in cubeSetAt y n, ‖(u L).grad x - v.grad x‖ ^ (2 : ℕ) ∂volume))
       atTop (𝓝 0) := by
   have : NeZero d := Algsuperdiff.Section3.Provider.Orlicz.neZero_of_model M
-  obtain ⟨C, hC⟩ := fullTailGood_sharp omega.2
+  obtain ⟨C, hC⟩ := fullTailGood_sharp omega.property
   obtain ⟨ell, hell⟩ := exists_cubeSetAt_subset_openCubeSet y n
   have hgamma : M.gamma < 1 := by
     have := M.shellPrefix.gamma_le_quarter
@@ -132,17 +132,17 @@ theorem tendsto_sqrt_energy_grad_cutoff_of_h10Diff (M : ABKModel d)
       rw [hwLg x, hwvg x]
       abel
     obtain ⟨Lam, hEll⟩ :=
-      exists_isEllipticFieldOn_normalizedCoefficientCutoff M.nu_pos L omega.1 y n
+      exists_isEllipticFieldOn_normalizedCoefficientCutoff M.nu_pos L omega.val y n
     have hab : ∀ x ∈ cubeSetAt y n, ∀ i j,
-        |normalizedCoefficientCutoff M.nu L omega.1 x i j -
+        |normalizedCoefficientCutoff M.nu L omega.val x i j -
           streamCoefficient M.nu omega x i j| ≤ cutoffLimitGap d M.gamma C ell L := by
       intro x hx i j
       rw [abs_sub_comm]
       exact abs_streamCoefficient_sub_normalizedCoefficientCutoff_le_gap M.nu hgamma omega hC
         ell L (hell hx) i j
-    have huw' : IsDivFormWeakSolutionOn (normalizedCoefficientCutoff M.nu L omega.1)
+    have huw' : IsDivFormWeakSolutionOn (normalizedCoefficientCutoff M.nu L omega.val)
         (cubeSetAt y n) (u L) g :=
-      (isDivFormWeakSolutionOn_normalizedCoefficientCutoff_iff M.nu L omega.1).2 (huw L)
+      (isDivFormWeakSolutionOn_normalizedCoefficientCutoff_iff M.nu L omega.val).2 (huw L)
     exact sqrt_energy_grad_sub_le_of_h10Diff (cutoffLimitGap_nonneg d M.gamma C ell L)
       hEll hab hbv (wL - wv) hwg huw' hvw
   have hlim : Tendsto (fun L : ℤ =>
@@ -164,7 +164,7 @@ theorem tendsto_l2_cutoff_of_h10Diff (M : ABKModel d) (omega : FullSample d M.ga
     {u : ℤ → H1Function (cubeSetAt y n)} {v : H1Function (cubeSetAt y n)}
     (hu : ∀ L : ℤ, HasZeroTraceDifferenceOn (cubeSetAt y n) (u L) h)
     (huw : ∀ L : ℤ, IsDivFormWeakSolutionOn
-      ((Cutoff.coefficientCutoff M.nu L omega.1).toCoeffField) (cubeSetAt y n) (u L) g)
+      ((Cutoff.coefficientCutoff M.nu L omega.val).toCoeffField) (cubeSetAt y n) (u L) g)
     (hv : HasZeroTraceDifferenceOn (cubeSetAt y n) v h)
     (hvw : IsDivFormWeakSolutionOn (streamCoefficient M.nu omega) (cubeSetAt y n) v g) :
     Tendsto (fun L : ℤ =>
@@ -209,7 +209,7 @@ theorem ae_abs_sub_le_of_cutoff_bounds (M : ABKModel d) (omega : FullSample d M.
     {K : ℝ} {m₀ : ℤ}
     (hbound : ∀ L : ℤ, m₀ ≤ L → ∀ uL : H1Function (cubeSetAt y n),
       HasZeroTraceDifferenceOn (cubeSetAt y n) uL h →
-      IsDivFormWeakSolutionOn ((Cutoff.coefficientCutoff M.nu L omega.1).toCoeffField)
+      IsDivFormWeakSolutionOn ((Cutoff.coefficientCutoff M.nu L omega.val).toCoeffField)
         (cubeSetAt y n) uL g →
       ∀ᵐ x ∂(volume.restrict (cubeSetAt y n)), |uL.toFun x - f x| ≤ K)
     {v : H1Function (cubeSetAt y n)} (hv : HasZeroTraceDifferenceOn (cubeSetAt y n) v h)
@@ -220,10 +220,10 @@ theorem ae_abs_sub_le_of_cutoff_bounds (M : ABKModel d) (omega : FullSample d M.
   have hne := cubeSetAt_nonempty y n
   have hex : ∀ L : ℤ, ∃ uL : H1Function (cubeSetAt y n),
       HasZeroTraceDifferenceOn (cubeSetAt y n) uL h ∧
-        IsDivFormWeakSolutionOn ((Cutoff.coefficientCutoff M.nu L omega.1).toCoeffField)
+        IsDivFormWeakSolutionOn ((Cutoff.coefficientCutoff M.nu L omega.val).toCoeffField)
           (cubeSetAt y n) uL g := by
     intro L
-    obtain ⟨Lam, hEll⟩ := exists_isEllipticFieldOn_cutoff M L n y omega.1
+    obtain ⟨Lam, hEll⟩ := exists_isEllipticFieldOn_cutoff M L n y omega.val
     obtain ⟨w, hw⟩ := exists_h10_isDivFormWeakSolutionOn_add hU hne hEll h hg
     exact ⟨h + w.toH1Function, ⟨w, fun _ => rfl, fun _ => rfl⟩, hw⟩
   choose u hu huw using hex

@@ -19,6 +19,7 @@ import Mathlib.RingTheory.RegularLocalRing.Defs
 import Mathlib.RingTheory.SimpleRing.Principal
 import Mathlib.Topology.Algebra.InfiniteSum.Order
 import Mathlib.Topology.MetricSpace.Bounded
+public import Mathlib.Algebra.MvPolynomial.Basic
 /-!
 # Common zeros on products of projective planes
 
@@ -119,7 +120,7 @@ theorem isMultiHomogeneous_monomial {d : Vars N →₀ ℕ} {r : Fin N → ℕ}
   by_cases h : d = e
   · subst e
     exact hd
-  · simp [coeff_monomial, h] at he
+  · simp [coeff_monomial, Ne.symm h] at he
 
 theorem IsMultiHomogeneous.add {p q : MvPolynomial (Vars N) k} {r : Fin N → ℕ}
     (hp : IsMultiHomogeneous p r) (hq : IsMultiHomogeneous q r) :
@@ -134,7 +135,8 @@ theorem IsMultiHomogeneous.smul {p : MvPolynomial (Vars N) k} {r : Fin N → ℕ
     (hp : IsMultiHomogeneous p r) (a : k) : IsMultiHomogeneous (a • p) r := by
   intro d hd
   apply hp d
-  exact right_ne_zero_of_mul (by simpa only [coeff_smul, smul_eq_mul] using hd)
+  exact right_ne_zero_of_mul
+    (by simpa only [ne_eq, AddMonoidAlgebra.coeff_smul, smul_apply, smul_eq_mul] using hd)
 
 theorem IsMultiHomogeneous.mul {p q : MvPolynomial (Vars N) k} {r s : Fin N → ℕ}
     (hp : IsMultiHomogeneous p r) (hq : IsMultiHomogeneous q s) :
@@ -185,7 +187,7 @@ theorem hasBalancedSupport_monomial {d : Vars N →₀ ℕ} (hd : Balanced d) (a
   intro e he
   by_cases h : d = e
   · simpa [← h] using hd
-  · simp [coeff_monomial, h] at he
+  · simp [coeff_monomial, Ne.symm h] at he
 
 theorem hasBalancedSupport_add {p q : MvPolynomial (Vars N) k}
     (hp : HasBalancedSupport p) (hq : HasBalancedSupport q) :
@@ -228,9 +230,9 @@ def segreExponent (j : Fin N → Fin 3) : Vars N →₀ ℕ :=
 @[simp] theorem segreExponent_apply (j : Fin N → Fin 3) (b : Fin N) (c : Fin 3) :
     segreExponent j (b, c) = if j b = c then 1 else 0 := by
   classical
-  simp only [segreExponent, Finsupp.finsetSum_apply]
+  simp only [segreExponent, sum_apply]
   rw [Finset.sum_eq_single b]
-  · simp [Finsupp.single_apply, Prod.mk.injEq]
+  · simp [Finsupp.single_apply, Prod.mk.injEq, eq_comm]
   · intro a _ ha
     simp [Prod.mk.injEq, ha]
   · simp
@@ -381,7 +383,7 @@ theorem balancedPart_mem (p : MvPolynomial (Vars N) k) :
   rw [coeff_balancedPart]
   rcases eq_or_ne d e with rfl | hde
   · split_ifs <;> simp [coeff_monomial]
-  · simp [coeff_monomial, hde,
+  · simp [coeff_monomial, hde.symm,
       apply_ite (fun p : MvPolynomial (Vars N) k => p.coeff e)]
 
 theorem balancedPart_monomial_mul {d : Vars N →₀ ℕ} (hd : Balanced d)

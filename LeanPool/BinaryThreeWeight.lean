@@ -31,6 +31,7 @@ module
 public import LeanPool.BinaryThreeWeight.Arbitrary
 public import LeanPool.BinaryThreeWeight.SelfSharp
 public import LeanPool.BinaryThreeWeight.CubicClasses.ExactFour
+public import LeanPool.BinaryThreeWeight.Motion
 
 /-!
 # Length-48 binary codes, affine classes of nine-bit cubic signs and six-dimensional sections
@@ -46,7 +47,9 @@ Main declarations: `LeanPool.BinaryThreeWeight.maximum_arbitrary_columns`,
   `LeanPool.BinaryThreeWeight.Unrestricted.Twist.six_split`,
   `LeanPool.BinaryThreeWeight.Unrestricted.Twist.profiles_at`,
   `LeanPool.BinaryThreeWeight.Unrestricted.Twist.triples`,
-  `LeanPool.BinaryThreeWeight.Unrestricted.Twist.bias`
+  `LeanPool.BinaryThreeWeight.Unrestricted.Twist.bias`,
+  `LeanPool.BinaryThreeWeight.Bias.cubic_minimum`, `LeanPool.BinaryThreeWeight.fixed_motion_upper`,
+  `LeanPool.BinaryThreeWeight.fixed_motion_lower`
 Tags: coding-theory, binary-codes, weight-distributions, boolean-functions, affine-equivalence
 MSC: 94B05, 05B25
 -/
@@ -55,7 +58,7 @@ MSC: 94B05, 05B25
 Source map for the card above
 
 The revision 07725e89 covers only the first three declarations (the dimension-eight
-results). The six additions come from three later revisions of the same repository.
+results). The other nine results use four more revisions of the same repository.
 The source_ref fields in LeanPool/projects/codes48.yaml identify the original statements.
 
 * maximum_self_complementary_arbitrary (dimension nine)
@@ -64,4 +67,6 @@ The source_ref fields in LeanPool/projects/codes48.yaml identify the original st
   20f65804df4f29a3df11abf5afcaf6beea2726ee, results/exact48/ExactFour.lean
 * Twist.six_split, Twist.profiles_at, Twist.triples and Twist.bias
   eb1a92e5d3e83e8ee8245fb05d8d3264d148740d, results/twist48/TwistChallenge.lean
+* Bias.cubic_minimum, fixed_motion_upper and fixed_motion_lower
+  3e260cf97782e51205a4e58e0ae245c63331e6f3, Motion.lean
 -/

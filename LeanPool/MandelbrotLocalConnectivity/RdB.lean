@@ -50,8 +50,8 @@ variable {B X : Set ℂ} {p : ℂ → ℂ}
 
 lemma Cv.loc (h : Cv B X p) : IsLocalHomeomorph (fun z : B => p z) := by
   refine IsLocalHomeomorph.mk _ fun z => ?_
-  have hs := (h.diff.analyticAt (h.op.mem_nhds z.2)).hasStrictDerivAt
-  let e := (hs.hasStrictFDerivAt_equiv (h.dne z z.2)).toOpenPartialHomeomorph p
+  have hs := (h.diff.analyticAt (h.op.mem_nhds z.property)).hasStrictDerivAt
+  let e := (hs.hasStrictFDerivAt_equiv (h.dne z z.property)).toOpenPartialHomeomorph p
   have : Nonempty B := ⟨z⟩
   let i := h.op.isOpenEmbedding_subtypeVal.toOpenPartialHomeomorph (Subtype.val : B → ℂ)
   exact ⟨i.trans e, by
@@ -77,7 +77,7 @@ lemma Cv.path_lift (h : Cv B X p) (hX : IsOpen X) {γ : I → ℂ} (hγ : Contin
   choose! r hr hrX using fun x (hx : x ∈ X) => Metric.isOpen_iff.1 hX x hx
   obtain ⟨t, t0, tm, ⟨N, hN⟩, ht⟩ :=
     exists_monotone_Icc_subset_open_cover_unitInterval (ι := X) (c := fun x =>
-      γ ⁻¹' ball x.1 (r x.1)) (fun x => isOpen_ball.preimage hγ)
+      γ ⁻¹' ball x.val (r x.val)) (fun x => isOpen_ball.preimage hγ)
       (fun s _ =>
         mem_iUnion.2
           ⟨⟨γ s, hγX s⟩, show γ s ∈ ball (γ s) (r (γ s)) from mem_ball_self (hr _ (hγX s))⟩)
@@ -101,7 +101,7 @@ lemma Cv.path_lift (h : Cv B X p) (hX : IsOpen X) {γ : I → ℂ} (hγ : Contin
       have hm : t m ∈ Icc 0 (t m) := ⟨bot_le, le_rfl⟩
       have hmm : t m ≤ t (m + 1) := tm m.le_succ
       obtain ⟨s, k1, k2, k3, k4⟩ :=
-        h.sec _ _ (hr _ x.2) (hrX _ x.2) _ (h2 _ hm).1
+        h.sec _ _ (hr _ x.property) (hrX _ x.property) _ (h2 _ hm).1
           (by rw [(h2 _ hm).2]; exact hx ⟨le_rfl, hmm⟩)
       rw [(h2 _ hm).2] at k4
       refine ⟨fun u => if u ≤ t m then δ u else s (γ u), ?_, fun u hu => ?_, by simp [h3]⟩
@@ -148,7 +148,7 @@ theorem Cv.lift_param (h : Cv B X p) (hX : IsOpen X) {Y : Type*} [TopologicalSpa
         rw [this]; exact hf.subtype_mk _)
       (fun y => (h1 y).subtype_mk _)
   exact
-    ⟨fun x => δ x.2 x.1, continuous_subtype_val.comp hcont, fun x => h2 _ _, fun x =>
+    ⟨fun x => δ x.2 x.1, continuous_subtypeVal.comp hcont, fun x => h2 _ _, fun x =>
       h3 _ _, h4⟩
 
 /-- a map of a convex set lifts -/
@@ -161,7 +161,7 @@ theorem Cv.lift_on (h : Cv B X p) (hX : IsOpen X) {K : Set ℂ} (hK : Convex ℝ
   classical
   have hmem : ∀ x : I × K, y₀ + ((x.1 : ℝ) : ℂ) * (x.2 - y₀) ∈ K := fun x =>
     by
-    have := hK hy₀ x.2.2 (sub_nonneg.2 x.1.2.2) x.1.2.1 (by ring)
+    have := hK hy₀ x.2.property (sub_nonneg.2 x.1.property.2) x.1.property.1 (by ring)
     convert this using 1
     simp only [Complex.real_smul]; push_cast; ring
   have hc : Continuous fun x : I × K => g (y₀ + ((x.1 : ℝ) : ℂ) * (x.2 - y₀)) :=
@@ -177,7 +177,7 @@ theorem Cv.lift_on (h : Cv B X p) (hX : IsOpen X) {K : Set ℂ} (hK : Convex ℝ
     have :
       K.domRestrict (fun y => if hy : y ∈ K then L (1, ⟨y, hy⟩) else 0) =
         fun y => L (1, y) :=
-      funext fun y => dite_eq_left y.2
+      funext fun y => dite_eq_left y.property
     rw [this]; exact l1.comp (Continuous.prodMk_right (1 : I))
   · simp only [hy₀, dite_true]
     have :=

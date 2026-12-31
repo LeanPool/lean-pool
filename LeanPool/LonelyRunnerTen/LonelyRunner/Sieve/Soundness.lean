@@ -56,7 +56,7 @@ theorem dirichlet_step {n : ℕ} (v : Fin n → ℕ) (i0 : Fin n) (Q N : ℕ) (h
     have h1 : j * v m % V < V := Nat.mod_lt _ hV
     exact Nat.div_lt_of_lt_mul (by nlinarith)
   let f : Fin (N + 1) → ({m : Fin n // m ≠ i0} → Fin Q) :=
-    fun j m => ⟨box j.1 m.1, hbox_lt _ _⟩
+    fun j m => ⟨box j.val m.val, hbox_lt _ _⟩
   have hcard : Fintype.card ({m : Fin n // m ≠ i0} → Fin Q) < Fintype.card (Fin (N + 1)) := by
     rw [Fintype.card_fun, Fintype.card_fin, Fintype.card_fin]
     have h1 : Fintype.card {m : Fin n // m ≠ i0} = n - 1 := by
@@ -65,7 +65,7 @@ theorem dirichlet_step {n : ℕ} (v : Fin n → ℕ) (i0 : Fin n) (Q N : ℕ) (h
     omega
   obtain ⟨a, b, hab, hfab⟩ := Fintype.exists_ne_map_eq_of_card_lt f hcard
   -- same boxes for `a` and `b`
-  have hsame : ∀ m, box a.1 m = box b.1 m := by
+  have hsame : ∀ m, box a.val m = box b.val m := by
     intro m
     by_cases hm : m = i0
     · have h0 : ∀ j : ℕ, box j m = 0 := by
@@ -114,8 +114,8 @@ theorem dirichlet_step {n : ℕ} (v : Fin n → ℕ) (i0 : Fin n) (Q N : ℕ) (h
             rw [← sub_mul, abs_mul, abs_of_pos hQZ]
         _ < V := hc
   rcases lt_or_gt_of_ne (Fin.val_ne_of_ne hab) with h | h
-  · exact key a.1 b.1 hsame h (by omega)
-  · exact key b.1 a.1 (fun m => (hsame m).symm) h (by omega)
+  · exact key a.val b.val hsame h (by omega)
+  · exact key b.val a.val (fun m => (hsame m).symm) h (by omega)
 
 
 /-! ## Mediant combination -/
@@ -736,7 +736,7 @@ theorem dfs_sound (leafOk : List ℕ → Cert → Bool) (pk M full : ℕ)
 
 theorem clsN_eq_classOf (q n : ℕ) : clsN q n = classOf q (n : ℤ) := by
   unfold clsN classOf
-  rw [← Int.natCast_mod, Int.toNat_natCast]
+  rw [← Int.natCast_emod, Int.toNat_natCast]
 
 theorem testBit_patO_aux (j δ : ℕ) : ∀ (l : List ℕ) (acc : ℕ),
     Nat.testBit (l.foldl (fun acc δ => if Nat.testBit δ j then acc ||| (1 <<< δ) else acc) acc) δ
@@ -938,25 +938,25 @@ theorem dchk_sound (K q : ℕ) (hq : 0 < q) :
       have h2 : (2 : ℤ) ∣ ((2 ^ e * q : ℕ) : ℤ) := by
         push_cast
         exact Dvd.dvd.mul_right (dvd_pow_self 2 (by omega)) _
-      have hxev : ∀ j : Fin K, j.1 ≠ j0 → (2 : ℤ) ∣ x j := by
+      have hxev : ∀ j : Fin K, j.val ≠ j0 → (2 : ℤ) ∣ x j := by
         intro j hj
-        have hjl : j.1 < w.length := by rw [hlen]; exact j.2
+        have hjl : j.val < w.length := by rw [hlen]; exact j.isLt
         have hx2 : x j ≡ (w.getD j 0 : ℤ) [ZMOD 2] := Int.ModEq.of_dvd h2 (hx j)
         have hw2 : (2 : ℤ) ∣ (w.getD j 0 : ℤ) := by
-          rcases hev j.1 hjl with h | h
+          rcases hev j.val hjl with h | h
           · exact absurd h hj
           · exact Int.natCast_dvd_natCast.mpr (Nat.dvd_of_mod_eq_zero h)
         have := dvd_sub hw2 hx2.dvd
         simpa using this
       by_cases hj0 : j0 < K
       · exact hodd1 ⟨j0, hj0⟩ (fun j hj => hxev j (fun h => hj (Fin.ext h)))
-      · exact hodd (fun j => hxev j (by have := j.2; omega))
+      · exact hodd (fun j => hxev j (by have := j.isLt; omega))
     | even =>
       simp only [dchk, Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true, beq_iff_eq] at hd
       obtain ⟨he, hev⟩ := hd
       apply hodd
       intro j
-      have hjl : j.1 < w.length := by rw [hlen]; exact j.2
+      have hjl : j.val < w.length := by rw [hlen]; exact j.isLt
       have h2 : (2 : ℤ) ∣ ((2 ^ e * q : ℕ) : ℤ) := by
         push_cast
         exact Dvd.dvd.mul_right (dvd_pow_self 2 (by omega)) _
@@ -986,30 +986,30 @@ theorem dchk_sound (K q : ℕ) (hq : 0 < q) :
         rw [List.getD_eq_getElem _ _ (by simp)]
         simp
       -- `x ≡ child` modulo `2N`
-      have hchild : ∀ j : Fin K, ∀ (hj : j.1 < w.length),
-          x j ≡ ((w[j.1] + N * (if Nat.testBit δ j then 1 else 0) : ℕ) : ℤ)
+      have hchild : ∀ j : Fin K, ∀ (hj : j.val < w.length),
+          x j ≡ ((w[j.val] + N * (if Nat.testBit δ j then 1 else 0) : ℕ) : ℤ)
             [ZMOD ((2 * N : ℕ) : ℤ)] := by
         intro j hj
         set r₁ : ℤ := x j % ((2 * N : ℕ) : ℤ) with hr₁
         have hr₁_lo : 0 ≤ r₁ := Int.emod_nonneg _ h2NZ.ne'
         have hr₁_hi : r₁ < 2 * (N : ℤ) := by
           have := Int.emod_lt_of_pos (x j) h2NZ; push_cast at this; exact this
-        have hwlt : w[j.1] < N := hlt j.1 hj
-        have hr₁N : r₁ ≡ (w[j.1] : ℤ) [ZMOD (N : ℤ)] := by
+        have hwlt : w[j.val] < N := hlt j.val hj
+        have hr₁N : r₁ ≡ (w[j.val] : ℤ) [ZMOD (N : ℤ)] := by
           have h1 : r₁ ≡ x j [ZMOD ((2 * N : ℕ) : ℤ)] := Int.emod_emod (x j) _
           have h2 : r₁ ≡ x j [ZMOD (N : ℤ)] :=
             Int.ModEq.of_dvd ⟨2, by push_cast; ring⟩ h1
           have h3 := hx j
           rw [List.getD_eq_getElem _ _ hj] at h3
           exact h2.trans h3
-        have hval : r₁ = ((w[j.1] + N * (if Nat.testBit δ j then 1 else 0) : ℕ) : ℤ) := by
+        have hval : r₁ = ((w[j.val] + N * (if Nat.testBit δ j then 1 else 0) : ℕ) : ℤ) := by
           rw [hδbit j]
           by_cases hge : (N : ℤ) ≤ r₁
           · have hbj : b j = true := decide_eq_true hge
             rw [hbj]
             simp only [↓reduceIte, mul_one]
             push_cast
-            have h4 : (r₁ - N) % (N : ℤ) = (w[j.1] : ℤ) % (N : ℤ) := by
+            have h4 : (r₁ - N) % (N : ℤ) = (w[j.val] : ℤ) % (N : ℤ) := by
               rw [Int.sub_emod_right]; exact hr₁N
             rw [Int.emod_eq_of_lt (by linarith) (by linarith),
               Int.emod_eq_of_lt (by positivity) (by exact_mod_cast hwlt)] at h4
@@ -1036,9 +1036,9 @@ theorem dchk_sound (K q : ℕ) (hq : 0 < q) :
         rw [testBit_maskT K N T δ hδlt] at hT
         obtain ⟨-, hgood⟩ := hT
         obtain ⟨j, hj⟩ := hWF (2 * N) (by omega) (T : ℤ)
-        have hjl : j.1 < w.length := by rw [hlen]; exact j.2
+        have hjl : j.val < w.length := by rw [hlen]; exact j.isLt
         have hb := isBad_eq_true_of_badAt (by omega) (hchild j hjl) hj
-        have := hgood j.1 hjl
+        have := hgood j.val hjl
         simp only [Nat.zero_add] at this
         rw [this] at hb
         exact Bool.false_ne_true hb
@@ -1055,9 +1055,9 @@ theorem dchk_sound (K q : ℕ) (hq : 0 < q) :
           have := hlt m hm
           split_ifs <;> omega
         · intro j
-          have hjl : j.1 < w.length := by rw [hlen]; exact j.2
+          have hjl : j.val < w.length := by rw [hlen]; exact j.isLt
           rw [List.getD_eq_getElem _ _ (by rw [childOf_length]; exact hjl),
-            childOf_getElem w N δ j.1 hjl, h2N]
+            childOf_getElem w N δ j.val hjl, h2N]
           exact hchild j hjl
         · exact hWF
         · exact hodd
@@ -1312,13 +1312,13 @@ private theorem tightOrbitLift_of_goodLeaf {K q a : ℕ} (hq : q.Prime) (hq3 : 3
     ((Nat.Prime.coprime_iff_not_dvd hq).mpr hqu).symm (by omega : 1 < q)
   have hav : ((v i0 : ℤ) * (a : ℤ)) ≡ 1 [ZMOD (q : ℤ)] := by
     have : ((v i0 * a : ℕ) : ℤ) % (q : ℤ) = 1 := by
-      rw [← Int.natCast_mod, ha]; rfl
+      rw [← Int.natCast_emod, ha]; rfl
     change _ % _ = 1 % (q : ℤ)
     rw [Int.emod_eq_of_lt (by norm_num) (by omega : (1 : ℤ) < q)]
     exact_mod_cast this
   have huu : ((u : ℤ) * (u' : ℤ)) ≡ 1 [ZMOD (q : ℤ)] := by
     have : ((u * u' : ℕ) : ℤ) % (q : ℤ) = 1 := by
-      rw [← Int.natCast_mod, hu']; rfl
+      rw [← Int.natCast_emod, hu']; rfl
     change _ % _ = 1 % (q : ℤ)
     rw [Int.emod_eq_of_lt (by norm_num) (by omega : (1 : ℤ) < q)]
     exact_mod_cast this
@@ -1497,8 +1497,8 @@ theorem prime_dvd_of_checkPrime {K q : ℕ} (H : HypH K) (hq : q.Prime) (hq3 : 3
 /-- Per-modulus check of the tight-orbit hypothesis at level `d`: every non-diagonal lift has a
 witness time among `Ts`. -/
 def checkHypOrbitQ (K Q d : ℕ) (w : Fin K → ℕ) (Ts : List ℕ) : Bool :=
-  allVec K d fun m => isDiagOrbitMod K d w (fun i => (m i).1) ||
-    Ts.any (fun T => isIntGridWitnessAt K (d * Q) (liftVecOrbit Q w (fun i => ((m i).1 : ℤ))) T)
+  allVec K d fun m => isDiagOrbitMod K d w (fun i => (m i).val) ||
+    Ts.any (fun T => isIntGridWitnessAt K (d * Q) (liftVecOrbit Q w (fun i => ((m i).val : ℤ))) T)
 
 theorem diagOrbitLift_of_checkHypOrbitQ {K Q d : ℕ} (hd : 0 < d) (hQ : 0 < Q)
     {w : Fin K → ℕ} {Ts : List ℕ} (hc : checkHypOrbitQ K Q d w Ts = true)
@@ -1509,10 +1509,10 @@ theorem diagOrbitLift_of_checkHypOrbitQ {K Q d : ℕ} (hd : 0 < d) (hQ : 0 < Q)
       have h0 : 0 ≤ m i % (d : ℤ) := Int.emod_nonneg _ hdZ.ne'
       have h1 : m i % (d : ℤ) < (d : ℤ) := Int.emod_lt_of_pos _ hdZ
       omega⟩
-  have hm₀_mod : ∀ i : Fin K, ((m₀ i).1 : ℤ) ≡ m i [ZMOD (d : ℤ)] := by
+  have hm₀_mod : ∀ i : Fin K, ((m₀ i).val : ℤ) ≡ m i [ZMOD (d : ℤ)] := by
     intro i
     have h0 : 0 ≤ m i % (d : ℤ) := Int.emod_nonneg _ hdZ.ne'
-    change ((m₀ i).1 : ℤ) % (d : ℤ) = m i % (d : ℤ)
+    change ((m₀ i).val : ℤ) % (d : ℤ) = m i % (d : ℤ)
     rw [Int.toNat_of_nonneg h0, Int.emod_emod]
   unfold checkHypOrbitQ at hc
   rw [allVec_eq_true] at hc
@@ -1522,16 +1522,16 @@ theorem diagOrbitLift_of_checkHypOrbitQ {K Q d : ℕ} (hd : 0 < d) (hQ : 0 < Q)
   · unfold isDiagOrbitMod at hdiag
     simp only [anyFin_eq_true, allFin_eq_true, beq_iff_eq] at hdiag
     obtain ⟨j, hj⟩ := hdiag
-    refine ⟨(j.1 : ℤ), fun i => ?_⟩
-    have hi : ((m₀ i).1 : ℤ) = (((j.1 * w i) % d : ℕ) : ℤ) := by exact_mod_cast hj i
-    have hmod_j : (((j.1 * w i) % d : ℕ) : ℤ) ≡ (j.1 : ℤ) * (w i : ℤ) [ZMOD (d : ℤ)] := by
-      change (((j.1 * w i) % d : ℕ) : ℤ) % (d : ℤ) = ((j.1 : ℤ) * (w i : ℤ)) % (d : ℤ)
+    refine ⟨(j.val : ℤ), fun i => ?_⟩
+    have hi : ((m₀ i).val : ℤ) = (((j.val * w i) % d : ℕ) : ℤ) := by exact_mod_cast hj i
+    have hmod_j : (((j.val * w i) % d : ℕ) : ℤ) ≡ (j.val : ℤ) * (w i : ℤ) [ZMOD (d : ℤ)] := by
+      change (((j.val * w i) % d : ℕ) : ℤ) % (d : ℤ) = ((j.val : ℤ) * (w i : ℤ)) % (d : ℤ)
       rw [Int.natCast_emod, Int.emod_emod]
       push_cast; rfl
     exact (hm₀_mod i).symm.trans (hi ▸ hmod_j)
   · exfalso
     obtain ⟨T, -, hT⟩ := List.any_eq_true.mp hwit
-    have hm₀_wf : WitnessFreeOrbitLift K Q d w (fun i => ((m₀ i).1 : ℤ)) :=
+    have hm₀_wf : WitnessFreeOrbitLift K Q d w (fun i => ((m₀ i).val : ℤ)) :=
       (witnessFreeOrbitLift_congr hd hQ hm₀_mod).mpr hm
     exact not_witnessFree_of_isIntGridWitnessAt hT hm₀_wf
 

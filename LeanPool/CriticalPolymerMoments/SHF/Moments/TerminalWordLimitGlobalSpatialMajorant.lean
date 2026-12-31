@@ -113,7 +113,7 @@ theorem exists_integrable_majorant_wordConsScaledSummand_interior :
         htailChain
     let B : FusedConfiguration α × FusedConfiguration α → ℝ := fun p =>
       (A * (M * D)) * (wordEmbeddingGaussian α c p.1 * wordEmbeddingGaussian α c p.2 *
-        (1 + ‖collisionEmbedding α p.2 β.1.2 - collisionEmbedding α p.2 β.1.1‖⁻¹))
+        (1 + ‖collisionEmbedding α p.2 β.val.2 - collisionEmbedding α p.2 β.val.1‖⁻¹))
     refine ⟨B, (integrable_wordEmbeddingGaussian_pair_inverse_gap α β hne hc).const_mul _, ?_, ?_⟩
     · intro p
       exact mul_nonneg (mul_nonneg hA.le (mul_nonneg hM hDpos.le))
@@ -123,7 +123,7 @@ theorem exists_integrable_majorant_wordConsScaledSummand_interior :
     · filter_upwards [hbounds, htail, hclock] with N hb ht hnN
       intro s r hs hr hfit _hremain a ha
       have hae : ∀ᵐ p : FusedConfiguration α × FusedConfiguration α,
-          collisionEmbedding α p.2 β.1.1 ≠ collisionEmbedding α p.2 β.1.2 := by
+          collisionEmbedding α p.2 β.val.1 ≠ collisionEmbedding α p.2 β.val.2 := by
         rw [Measure.volume_eq_prod]
         exact Measure.quasiMeasurePreserving_snd.ae (ae_collisionEmbedding_pair_ne α β hne)
       filter_upwards [hae] with p hp
@@ -132,12 +132,13 @@ theorem exists_integrable_majorant_wordConsScaledSummand_interior :
       have htt := ht (nN N - s - r) hremainT (nN N - s - r) p.2 hp a ha Ψ M hM hΨ
       have htt' : |wordTerminalTest N (sigmaSq (criticalBeta ϑ N)) (β :: w)
           (nN N - s - r) (wordCollisionPhaseSample N (nN N - s - r) α p.2 + a) Ψ| ≤
-          (M * D) * (1 + ‖collisionEmbedding α p.2 β.1.2 - collisionEmbedding α p.2 β.1.1‖⁻¹) := by
+          (M * D) * (1 +
+            ‖collisionEmbedding α p.2 β.val.2 - collisionEmbedding α p.2 β.val.1‖⁻¹) := by
         apply htt.trans
         rw [div_eq_mul_inv]
         exact mul_le_mul_of_nonneg_left (by linarith :
-          ‖collisionEmbedding α p.2 β.1.2 - collisionEmbedding α p.2 β.1.1‖⁻¹ ≤
-            1 + ‖collisionEmbedding α p.2 β.1.2 - collisionEmbedding α p.2 β.1.1‖⁻¹)
+          ‖collisionEmbedding α p.2 β.val.2 - collisionEmbedding α p.2 β.val.1‖⁻¹ ≤
+            1 + ‖collisionEmbedding α p.2 β.val.2 - collisionEmbedding α p.2 β.val.1‖⁻¹)
           (mul_nonneg hM hDpos.le)
       have he := hb s r hs hr hfit a ha p
       unfold wordConsScaledSummand

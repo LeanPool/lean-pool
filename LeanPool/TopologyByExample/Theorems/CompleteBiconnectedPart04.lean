@@ -509,7 +509,7 @@ theorem exists_core_same_color (hdet : DetectsColors e) (F : Set (Space e he))
   have hP : P.Finite := hF.preimage (isometry_ofPiece e he i).injective.injOn
   let into : ↥(Pᶜ) → ↥(Fᶜ) := fun z ↦ ⟨ofPiece e he i z, z.property⟩
   have hi : Continuous into :=
-    ((isometry_ofPiece e he i).continuous.comp continuous_subtype_val).subtype_mk _
+    ((isometry_ofPiece e he i).continuous.comp continuous_subtypeVal).subtype_mk _
   have hyP : y ∉ P := by
     change ofPiece e he i y ∉ F
     rw [hy]
@@ -555,7 +555,7 @@ theorem preconnectedSpace_compl_finite (hdet : DetectsColors e)
     exact z.property ⟨k, (show k ∈ P by simpa [P, hki] using hz), hki'⟩
   let into : ↥((e i '' P)ᶜ) → ↥(Fᶜ) := fun z ↦ ⟨ofPiece e he i z, hsafe z⟩
   have hinto : Continuous into :=
-    ((isometry_ofPiece e he i).continuous.comp continuous_subtype_val).subtype_mk _
+    ((isometry_ofPiece e he i).continuous.comp continuous_subtypeVal).subtype_mk _
   apply hIo i hiI (f ∘ into) (hf.comp hinto)
   intro k
   have hk : core e he k ∉ F := k.property
@@ -1053,7 +1053,7 @@ theorem detectsPortColors (hX : ∀ x y : X, dist x y ≤ 1)
   let P : Set X := inc ⁻¹' F
   have hP : P.Finite := hF.preimage hi.injective.injOn
   let into : ↥(Pᶜ) → ↥(Fᶜ) := fun z ↦ ⟨inc z, z.property⟩
-  have hinto : Continuous into := (hi.continuous.comp continuous_subtype_val).subtype_mk _
+  have hinto : Continuous into := (hi.continuous.comp continuous_subtypeVal).subtype_mk _
   rcases x with ⟨⟨x | x⟩, hx⟩
   · obtain ⟨k, hk, heq⟩ := hdet P hP (f ∘ into) (hf.comp hinto) ⟨x, hx⟩
     have hport : port L p ⟨k.val⟩ = inc (p k) := port_mem L p k.val k.property
@@ -1259,7 +1259,7 @@ def projection (x : d.Space) : Horizontal := x.val.1
 
 /-- The seed coordinate map is continuous. -/
 theorem continuous_projection : Continuous d.projection :=
-  continuous_fst.comp continuous_subtype_val
+  continuous_fst.comp continuous_subtypeVal
 
 /-- Every thin-seed point belongs to the full strip. -/
 theorem thin_subset_strip : d.thin ⊆ d.strip := by

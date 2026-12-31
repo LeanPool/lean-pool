@@ -123,7 +123,7 @@ private theorem three_pow_rpow_mul_exp_le {a p : ℝ} (ha : 0 < a)
       Real.rpow_def_of_pos (by norm_num : (0 : ℝ) < 3)]
     ring_nf
   have hgeom : Real.exp (-(a / 2)) ^ N = Real.exp (-(a / 2) * N) := by
-    rw [← Real.exp_nat_mul]; ring_nf
+    rw [← Real.exp_natCast_mul]; ring_nf
   rw [hrpow, hgeom, ← Real.exp_add]
   refine Real.exp_le_exp.mpr ?_
   have hN : (N : ℝ) ≤ (3 : ℝ) ^ N := natCast_le_three_pow N

@@ -229,7 +229,7 @@ The regime gives `γ^{1/5} ≤ E⁻²`, hence `γ^{−1/5} ≥ E² ≥ E`. -/
 theorem le_rpow_neg_fifth_of_regime (M : ABKModel d) {E : {E : ℝ // 1 ≤ E}}
     (hreg : M.gamma ≤ (((E : ℝ))⁻¹) ^ 10) :
     (E : ℝ) ≤ M.gamma ^ (-(1 / 5 : ℝ)) :=
-  le_rpow_neg_fifth_core M.shellPrefix.gamma_pos E.2 hreg
+  le_rpow_neg_fifth_core M.shellPrefix.gamma_pos E.property hreg
 
 /-- **The `E`-side hypotheses of the `coarse_ellipticity_bounds`.**
 

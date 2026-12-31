@@ -210,8 +210,7 @@ theorem degreeOfIso_well_defined {n : ℕ}
       (degreeRingEquivOfIso _ e).toRingHom.comp (degreeRingEquivOfIso _ e').symm.toRingHom
         = RingHom.id ℤ := Subsingleton.elim _ _
   have h := RingHom.ext_iff.mp key (degreeRingEquivOfIso _ e' (inducedOnTopHomology f))
-  rw [RingHom.comp_apply, RingHom.id_apply, RingEquiv.toRingHom_eq_coe,
-    RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom, RingEquiv.coe_toRingHom,
+  rw [RingHom.comp_apply, RingHom.id_apply, RingEquiv.coe_toRingHom, RingEquiv.coe_toRingHom,
     RingEquiv.symm_apply_apply, degreeRingEquivOfIso_apply,
     degreeRingEquivOfIso_apply] at h
   exact h

@@ -49,7 +49,7 @@ theorem measure_abs_passageTime_sub_gt_le_of_useful_of_inputs
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
     ∃ C : ℝ, 0 < C ∧ ∀ z : Vertex 1, z ≠ 0 → ∀ v : ℝ, 1 ≤ v →
       P {ω | C * v ^ 2 * ‖point z‖ ^ ((1 : ℝ) / 3) <
-          |(passageTime ω 0 z : ℝ) - μ.1 (point z)|} ≤ ENNReal.ofReal (Real.exp (-v)) := by
+          |(passageTime ω 0 z : ℝ) - μ.val (point z)|} ≤ ENNReal.ofReal (Real.exp (-v)) := by
   have hU := UsefulLaw.mk' hexp huse₀ huse
   obtain ⟨_, CR, _, hCR, hthird⟩ :=
     scaleR_oneThird_of_useful_of_inputs h_contDiff_two_slopeCost_of_useful F hU P hP μ hμ
@@ -79,7 +79,7 @@ theorem measure_abs_passageTime_sub_gt_le_of_useful_of_inputs
       _ ≤ CT * v ^ 2 * ((CB * CR) * q) :=
         mul_le_mul_of_nonneg_left hB (mul_nonneg hCT.le (sq_nonneg v))
       _ = cutoff := by dsimp [cutoff]; ring
-  let A : Set ℝ := {r | cutoff < |r - μ.1 (point z)|}
+  let A : Set ℝ := {r | cutoff < |r - μ.val (point z)|}
   have hA : MeasurableSet A :=
     measurableSet_lt measurable_const
       (continuous_abs.comp (continuous_id.sub continuous_const)).measurable
@@ -87,7 +87,7 @@ theorem measure_abs_passageTime_sub_gt_le_of_useful_of_inputs
   rw [hlaw.measure_mem_eq hA]
   refine (measure_mono ?_).trans (htail n hn y hy' v hv)
   intro ω hω
-  change cutoff < |(passageTime ω 0 (vtx n y) : ℝ) - μ.1 (point z)| at hω
+  change cutoff < |(passageTime ω 0 (vtx n y) : ℝ) - μ.val (point z)| at hω
   rw [hcenter] at hω
   exact hcut.trans_lt hω
 
@@ -101,7 +101,7 @@ theorem measure_abs_passageTime_sub_gt_le_of_useful (F : Measure ℝ≥0)
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
     ∃ C : ℝ, 0 < C ∧ ∀ z : Vertex 1, z ≠ 0 → ∀ v : ℝ, 1 ≤ v →
       P {ω | C * v ^ 2 * ‖point z‖ ^ ((1 : ℝ) / 3) <
-          |(passageTime ω 0 z : ℝ) - μ.1 (point z)|} ≤ ENNReal.ofReal (Real.exp (-v)) := by
+          |(passageTime ω 0 z : ℝ) - μ.val (point z)|} ≤ ENNReal.ofReal (Real.exp (-v)) := by
   refine measure_abs_passageTime_sub_gt_le_of_useful_of_inputs ?_ F hexp huse₀ huse P hP μ hμ
   intro F _ hexp huse₀ huse P _ hP μ hμ
   obtain ⟨hg, _, hbounds⟩ :=

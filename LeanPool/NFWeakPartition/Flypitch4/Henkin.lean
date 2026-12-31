@@ -250,7 +250,7 @@ lemma is_consistent_henkin_theory_step {L : Language.{u}} {T : SentTheory L}
     show henkinTheoryStep T = _
     unfold henkinTheoryStep
     congr 1
-    apply Set.image_congr'
+    apply Set.image_congr' rfl
     intro f
     apply BoundedPreformula.eq
     simp only [witProperty, subst0_bounded_formula_fst, Lhom.onBoundedFormula,
@@ -1695,7 +1695,7 @@ private lemma realize_closed_preterm_term_model {L : Language.{u}} {T : SentTheo
   by
   intro l ts t
   induction t with
-  | bd_var k => exact absurd k.2 (Nat.not_lt_zero k.1)
+  | bd_var k => exact absurd k.isLt (Nat.not_lt_zero k.val)
   | bd_func f =>
     -- realize_bounded_term [] (bd_func f) (ts.map term_mk) =
         -- (term_model).fun_map f (ts.map term_mk)
@@ -1753,11 +1753,11 @@ private lemma realize_subst_preterm {L : Language.{u}} {S : Structure L} {n l}
   induction t with
   | bd_var k =>
     cases xs
-    by_cases h : k.1 < n
+    by_cases h : k.val < n
     · rw [substmax_var_lt k s h]
       simp only [realizeBoundedTerm]
-      rw [DVec.concat_nth v _ k.1 k.2 h]
-    · have h' : k.1 = n := Nat.le_antisymm (Nat.lt_succ_iff.mp k.2) (Nat.le_of_not_lt h)
+      rw [DVec.concat_nth v _ k.val k.isLt h]
+    · have h' : k.val = n := Nat.le_antisymm (Nat.lt_succ_iff.mp k.isLt) (Nat.le_of_not_lt h)
       rw [substmax_var_eq k s h']
       simp only [realizeBoundedTerm]
       rw [realize_bounded_term_irrel _ s (closedPreterm.cast0_fst (n := n) s)]

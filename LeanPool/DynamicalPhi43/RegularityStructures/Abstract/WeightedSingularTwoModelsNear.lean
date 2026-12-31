@@ -319,16 +319,12 @@ theorem abs_truncMul_diffIncrement_le_singular_near {V W : Submodule ℝ (ι →
       have : 0 ≤ 2 * C₁ * C₂ * δΓ := by positivity
       linarith
     have h2 : Y ≤ Y * (1 + CΓ) ^ 2 := le_mul_of_one_le_right (by positivity) hGG
-    have h3 := mul_le_mul_of_nonneg_left (h1.trans h2) hcd
-    calc _ = (P.const * V₀) * (δ₁ * C₂ + C₁ * δ₂) := by ring
-      _ ≤ (P.const * V₀) * (Y * (1 + CΓ) ^ 2) := h3
-      _ = _ := by ring
+    simpa only [mul_assoc, mul_left_comm, mul_comm] using
+      mul_le_mul_of_nonneg_left (h1.trans h2) hcd
   have hWT : P.const * B * V₀ ≤ P.const * (Y * (1 + CΓ) ^ 2) * V₀ := by
-    have h3 := mul_le_mul_of_nonneg_left
-      (twoModels_const_le (δ₁ := δ₁) (δ₂ := δ₂) hC₁ hC₂ hCΓ hδΓ) hcd
-    calc _ = (P.const * V₀) * B := by ring
-      _ ≤ _ := h3
-      _ = _ := by ring
+    have hB' : B ≤ Y * (1 + CΓ) ^ 2 :=
+      twoModels_const_le (δ₁ := δ₁) (δ₂ := δ₂) hC₁ hC₂ hCΓ hδΓ
+    simpa only [mul_assoc, mul_left_comm, mul_comm] using mul_le_mul_of_nonneg_left hB' hcd
   have hNX : N * (N * X) = N ^ 4 * (P.const * B * V₀) := by
     rw [hX_def]
     ring

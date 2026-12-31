@@ -285,7 +285,7 @@ private theorem display_of_branch {d : ℕ} {a C : ℝ} (ha : 0 < a) (haC : 2 * 
   have hs0 : (0 : ℝ) < s :=
     (mul_pos (by norm_num : (0 : ℝ) < 8) hgam).trans_le hsWindow.1
   have hsinv : (0 : ℝ) ≤ s⁻¹ := (inv_pos.mpr hs0).le
-  have hEnn : (0 : ℝ) ≤ (E : ℝ) := le_trans zero_le_one E.2
+  have hEnn : (0 : ℝ) ≤ (E : ℝ) := le_trans zero_le_one E.property
   have hEs : (0 : ℝ) ≤ (E : ℝ) * s⁻¹ := mul_nonneg hEnn hsinv
   have hEsg : (0 : ℝ) ≤ (E : ℝ) * s⁻¹ * Real.sqrt M.gamma :=
     mul_nonneg hEs (Real.sqrt_nonneg _)

@@ -143,7 +143,7 @@ structure Fine (R : Frame F x₀ K n) (hn : (n : ZMod p) = 0) (U : Set ℂ) (h :
   /-- preimages of the disks in the annular covers are low or high -/
   sep : ∀ i j, ∀ z ∈ S (h i), P i z ∈ Vt K P (2 * t) j → z.im < η ∨ h i - η < z.im
   /-- the primary disks are close to the `K i` -/
-  prim : ∀ j, ∀ z ∈ (R.prim hn j).1.2, F^[n] z ∈ Vt K P (2 * t) j → z ∈ Vt K P η j
+  prim : ∀ j, ∀ z ∈ (R.prim hn j).val.2, F^[n] z ∈ Vt K P (2 * t) j → z ∈ Vt K P η j
 
 namespace Strips
 variable {R : Frame F x₀ K n} {U : Set ℂ} {h : ZMod p → ℝ} {P : ZMod p → ℂ → ℂ} (T : Strips R U h P)
@@ -154,11 +154,11 @@ lemma exists_fine [NeZero p] (hn : (n : ZMod p) = 0) {t₀ : ℝ} (H : ThinAt R 
   classical
   obtain ⟨t₁, ht₁, h1⟩ := T.sep hη
   have hg : Continuous F^[n] := R.dbl.cont.iterate n
-  have h2 : ∀ j, ∃ ε > 0, ε ≤ t₀ ∧ ∀ z ∈ (R.prim hn j).1.2, F^[n] z ∈ Vt K P ε j → z ∈ Vt K P η j
+  have h2 : ∀ j, ∃ ε > 0, ε ≤ t₀ ∧ ∀ z ∈ (R.prim hn j).val.2, F^[n] z ∈ Vt K P ε j → z ∈ Vt K P η j
       := by
     intro j
     have hO : IsOpen (Vt K P η j) := (T.cov j).collar.nhd η hη (by linarith [H.lt j])
-    set Y := (R.prim hn j).1.2
+    set Y := (R.prim hn j).val.2
     have hYo : IsOpen Y := ((R.nbds.cell j).isOpen.preimage hg).connectedComponentIn
     -- points of the disk over the closed disk of height `t₀ / 2` form a compact set
     set C := Vc K P (t₀ / 2) j
@@ -179,7 +179,7 @@ lemma exists_fine [NeZero p] (hn : (n : ZMod p) = 0) {t₀ : ℝ} (H : ThinAt R 
       (((R.dbl.proper_iter n).isCompact_preimage hC).of_isClosed_subset hcl
           inter_subset_right).diff hO
     have hYK : ∀ z ∈ Y, F^[n] z ∈ K j → z ∈ K j := fun z hz h3 => by
-      have h4 : (R.comp (R.prim hn j)).1 = K j := by rw [R.comp_prim]; rfl
+      have h4 : (R.comp (R.prim hn j)).val = K j := by rw [R.comp_prim]; rfl
       rw [← h4, R.comp_val]; exact ⟨hz, mem_iUnion.2 ⟨j, h3⟩⟩
     obtain ⟨ε, hε, h3⟩ := (T.cov j).collar.low (F^[n] '' ((Y ∩ F^[n] ⁻¹' C) \ Vt K P η j))ᶜ
         (hcp.image hg).isClosed.isOpen_compl (by
@@ -203,19 +203,19 @@ lemma exists_fine [NeZero p] (hn : (n : ZMod p) = 0) {t₀ : ℝ} (H : ThinAt R 
 
 omit T in
 /-- the part of a disk of the frame over a compact subset of `B_i` is closed -/
-lemma closed_part (Y : R.Disk) {C : Set ℂ} (hC : IsCompact C) (hCW : C ⊆ R.W Y.1.1) :
-    IsClosed (Y.1.2 ∩ F^[n] ⁻¹' C) :=
+lemma closed_part (Y : R.Disk) {C : Set ℂ} (hC : IsCompact C) (hCW : C ⊆ R.W Y.val.1) :
+    IsClosed (Y.val.2 ∩ F^[n] ⁻¹' C) :=
   by
   have hg : Continuous F^[n] := R.dbl.cont.iterate n
   refine isClosed_of_closure_subset fun y hy => ?_
   have h3 : y ∈ F^[n] ⁻¹' C :=
     (hC.isClosed.preimage hg).closure_subset (closure_mono inter_subset_right hy)
   refine ⟨?_, h3⟩
-  have h4 : IsOpen (connectedComponentIn (F^[n] ⁻¹' R.W Y.1.1) y) :=
+  have h4 : IsOpen (connectedComponentIn (F^[n] ⁻¹' R.W Y.val.1) y) :=
     ((R.nbds.cell _).isOpen.preimage hg).connectedComponentIn
   obtain ⟨w, hw, hw'⟩ := mem_closure_iff.1 hy _ h4 (mem_connectedComponentIn (hCW h3))
-  obtain ⟨u, hu, h1⟩ := Y.2
-  have h5 : Y.1.2 = connectedComponentIn (F^[n] ⁻¹' R.W Y.1.1) w := by
+  obtain ⟨u, hu, h1⟩ := Y.property
+  have h5 : Y.val.2 = connectedComponentIn (F^[n] ⁻¹' R.W Y.val.1) w := by
     have h6 := hw'.1; rw [← h1] at h6 ⊢; exact connectedComponentIn_eq h6
   rw [h5, ← connectedComponentIn_eq hw]; exact mem_connectedComponentIn (hCW h3)
 
@@ -251,16 +251,16 @@ structure Trim (R : Frame F x₀ K n) (hn : (n : ZMod p) = 0) (E : D.Quads h P) 
   b_lt : b < 1
   dom : ∀ y ∈ Ioo 0 b, F^[n] (lp D.qh (ℓ, y)) ∈ U
   start :
-    lp D.qh (ℓ, a) ∈ (R.prim hn (D.hs ℓ.1)).1.2 ∧
+    lp D.qh (ℓ, a) ∈ (R.prim hn (D.hs ℓ.1)).val.2 ∧
       F^[n] (lp D.qh (ℓ, a)) ∈ Vc K P t (D.hs ℓ.1)
   start_low : (E.zt ℓ a).im < η
   avoid :
     ∀ y ∈ Ioo a b,
-      ∀ j, lp D.qh (ℓ, y) ∈ (R.prim hn j).1.2 → F^[n] (lp D.qh (ℓ, y)) ∉ Vc K P t j
+      ∀ j, lp D.qh (ℓ, y) ∈ (R.prim hn j).val.2 → F^[n] (lp D.qh (ℓ, y)) ∉ Vc K P t j
   stop :
     F^[n] (lp D.qh (ℓ, b)) ∉ U ∨
       ∃ j,
-        lp D.qh (ℓ, b) ∈ (R.prim hn j).1.2 ∧
+        lp D.qh (ℓ, b) ∈ (R.prim hn j).val.2 ∧
           F^[n] (lp D.qh (ℓ, b)) ∈ Vc K P t j ∧ (j = D.hs ℓ.1 → t₀ ≤ (E.zt ℓ b).im)
 
 lemma leaf_mem {ℓ : Fin D.m × ℝ} (hℓ : ℓ ∈ Lv D.XH) {y : ℝ} (hy : y ∈ Ioo (0 : ℝ) 1) :
@@ -302,7 +302,7 @@ omit hℓ in
 /-- the primary disks, over the closed thin disks -/
 def PR (R : Frame F x₀ K n) (hn : (n : ZMod p) = 0) (P : ZMod p → ℂ → ℂ) (t : ℝ)
     (j : ZMod p) : Set ℂ :=
-  (R.prim hn j).1.2 ∩ F^[n] ⁻¹' Vc K P t j
+  (R.prim hn j).val.2 ∩ F^[n] ⁻¹' Vc K P t j
 
 omit hℓ in
 /-- the low visits of the leaf `ℓ` to its initial primary disk, before it leaves `U_N` -/
@@ -358,7 +358,7 @@ theorem exists_trim (T : Strips R U h P) (hn : (n : ZMod p) = 0) {t₀ η t : �
   have hPRη : ∀ j, PR j ⊆ Vt K P η j := fun j z hz => H.prim j z hz.1 (Strips.Vc_sub_Vt (by
       linarith) j hz.2)
   have hnear : ∀ j, ∃ O, IsOpen O ∧ K j ⊆ O ∧ O ⊆ PR j := fun j =>
-    ⟨(R.prim hn j).1.2 ∩ F^[n] ⁻¹' Vt K P t j, (((R.nbds.cell j).isOpen.preimage
+    ⟨(R.prim hn j).val.2 ∩ F^[n] ⁻¹' Vt K P t j, (((R.nbds.cell j).isOpen.preimage
         hg).connectedComponentIn).inter
       (((T.cov j).collar.nhd t ht (by linarith [H.thin.lt j])).preimage hg), fun z hz =>
           ⟨R.prim_sub hn j hz, .inl (by
@@ -481,7 +481,7 @@ variable [NeZero p] {R : Frame F x₀ K n} {U : Set ℂ} {h : ZMod p → ℝ} {P
 inside `Y`.
 -/
 def InDisk (R : Frame F x₀ K n) (P : ZMod p → ℂ → ℂ) (t : ℝ) (Y : R.Disk) (z : ℂ) : Prop :=
-  z ∈ Y.1.2 ∧ F^[n] z ∈ Vc K P t Y.1.1
+  z ∈ Y.val.2 ∧ F^[n] z ∈ Vc K P t Y.val.1
 
 /--
 `φ` lifts the curve `γ` over `J` to the annular cover at the disk `Y`, with the covering `Q`.
@@ -489,7 +489,7 @@ def InDisk (R : Frame F x₀ K n) (P : ZMod p → ℂ → ℂ) (t : ℝ) (Y : R.
 structure LiftOn (h : ZMod p → ℝ) {R : Frame F x₀ K n} (Q : R.Disk → ℂ → ℂ) (Y : R.Disk)
     (γ : ℝ → ℂ) (J : Set ℝ) (φ : ℝ → ℂ) : Prop where
   cont : ContinuousOn φ J
-  mem : ∀ y ∈ J, φ y ∈ S (h Y.1.1)
+  mem : ∀ y ∈ J, φ y ∈ S (h Y.val.1)
   eq : ∀ y ∈ J, Q Y (φ y) = γ y
 
 /--
@@ -500,12 +500,12 @@ structure Covers (R : Frame F x₀ K n) (h : ZMod p → ℝ) (P : ZMod p → ℂ
   Q : R.Disk → ℂ → ℂ
   /-- its period -/
   k : R.Disk → ℕ
-  cont : ∀ Y, ContinuousOn (Q Y) (S (h Y.1.1))
-  g_Q : ∀ Y, ∀ z ∈ S (h Y.1.1), F^[n] (Q Y z) = P Y.1.1 z
-  low : ∀ Y t, 0 < t → t ≤ t₀ → Q Y '' S t = (Y.1.2 ∩ F^[n] ⁻¹' Vt K P t Y.1.1) \ Tn F K n
+  cont : ∀ Y, ContinuousOn (Q Y) (S (h Y.val.1))
+  g_Q : ∀ Y, ∀ z ∈ S (h Y.val.1), F^[n] (Q Y z) = P Y.val.1 z
+  low : ∀ Y t, 0 < t → t ≤ t₀ → Q Y '' S t = (Y.val.2 ∩ F^[n] ⁻¹' Vt K P t Y.val.1) \ Tn F K n
   k_pos : ∀ Y, 0 < k Y
   k_le : ∀ Y, k Y ≤ R.tow.deg n (R.comp Y)
-  period : ∀ Y (m : ℤ), ∀ z ∈ S (h Y.1.1), Q Y (z + k Y * m) = Q Y z
+  period : ∀ Y (m : ℤ), ∀ z ∈ S (h Y.val.1), Q Y (z + k Y * m) = Q Y z
   /-- the period is minimal -/
   k_min : ∀ Y, ∀ z ∈ S t₀, ∀ w ∈ S t₀, Q Y z = Q Y w → ∃ m : ℤ, w = z + k Y * m
 
@@ -587,7 +587,7 @@ structure SegData (R : Frame F x₀ K n) (hn : (n : ZMod p) = 0) (E : D.Quads h 
   /-- it starts on the lower circle -/
   lift_start : ∀ ℓ ∈ L, ∀ i < N ℓ, (lift ℓ i (c ℓ i)).im = t
   /-- the segment is not trivial: its lift does not end near the lower circle -/
-  lift_end : ∀ ℓ ∈ L, ∀ i < N ℓ, (tgt ℓ i).isSome → h (src ℓ i).1.1 - η < (lift ℓ i (d ℓ i)).im
+  lift_end : ∀ ℓ ∈ L, ∀ i < N ℓ, (tgt ℓ i).isSome → h (src ℓ i).val.1 - η < (lift ℓ i (d ℓ i)).im
 
 namespace SegData
 variable {hn : (n : ZMod p) = 0} {E : D.Quads h P} {t₀ η t : ℝ} (Z : SegData R hn E t₀ η t)
@@ -609,7 +609,7 @@ def cls (ℓ : Fin D.m × ℝ) (i : ℕ) : R.Disk × Option (Set ℂ) :=
       {z |
         ∃ m : ℤ,
           z + Z.k (Z.src ℓ i) * m ∈
-            connectedComponentIn (Pre h K P t (Z.src ℓ i).1.1) (Z.lift ℓ i (Z.d ℓ i))})
+            connectedComponentIn (Pre h K P t (Z.src ℓ i).val.1) (Z.lift ℓ i (Z.d ℓ i))})
 
 end SegData
 end Data

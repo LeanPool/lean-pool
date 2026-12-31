@@ -80,10 +80,10 @@ theorem airySheet_actual_dyadic_edge_bounds_of_deps
       ∃ A : DyadicLandscape → ℝ, Measurable A ∧ (∀ f, 0 ≤ A f) ∧
         (∀ᵐ f ∂P.toMeasure, ∀ (i : Fin 4) (n : ℕ) (e : compactEdgeFamily B K i n),
           compactEdgeIncrement B K hK i n e f ≤
-            A f * (compactEdgeMesh B K i e.1.1 n) ^
-              (if e.1.1.val < 2 then (1 : ℝ) / 2 else (1 : ℝ) / 3) *
+            A f * (compactEdgeMesh B K i e.val.1 n) ^
+              (if e.val.1.val < 2 then (1 : ℝ) / 2 else (1 : ℝ) / 3) *
               ((n : ℝ) + 1) ^
-                (1 / (if e.1.1.val < 2 then (2 : ℝ) else (3 : ℝ) / 2))) ∧
+                (1 / (if e.val.1.val < 2 then (2 : ℝ) else (3 : ℝ) / 2))) ∧
         ∀ m : ℝ, 0 < m → P.toMeasure.real {f | m < A f} ≤
           C * B.b ^ 10 * B.ε⁻¹ ^ 6 * Real.exp (-D * m ^ ((3 : ℝ) / 2)) := by
   -- The ordered rectangle limit identifies the unit one-point tail at the supplied line law.

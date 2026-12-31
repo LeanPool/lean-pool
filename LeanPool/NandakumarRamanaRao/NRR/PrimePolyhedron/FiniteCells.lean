@@ -35,15 +35,15 @@ instance (d : ℕ) : TopologicalSpace (StandardSimplex d) :=
   TopologicalSpace.induced Subtype.val inferInstance
 
 instance (d : ℕ) : CoeFun (StandardSimplex d) (fun _ => Fin (d + 1) → ℝ) :=
-  ⟨fun w => w.1⟩
+  ⟨fun w => w.val⟩
 
 @[simp] theorem nonneg {d : ℕ} (w : StandardSimplex d) (i : Fin (d + 1)) :
     0 ≤ w i :=
-  w.2.1 i
+  w.property.1 i
 
 @[simp] theorem sum_eq_one {d : ℕ} (w : StandardSimplex d) :
     ∑ i, w i = 1 :=
-  w.2.2
+  w.property.2
 
 /-- The relative interior of the standard simplex. -/
 def IsInterior {d : ℕ} (w : StandardSimplex d) : Prop :=

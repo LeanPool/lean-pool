@@ -44,7 +44,7 @@ theorem proj_real (G : Geometry s d) (x : ℝ ⊗[ℚ] (Bool → G.L)) (i : Bool
     rw [realificationLieHom_tmul, Basis.baseChange_repr_tmul, Basis.baseChange_repr_tmul,
       proj_rat]
     rfl
-  | add x y hx hy => simp only [map_add, Finsupp.add_apply, hx, hy]
+  | add x y hx hy => simp only [map_add, add_apply, hx, hy]
 
 theorem proj_slow {E : JointPath G} (hH : 0 < H)
     (hE : (square G).filtration.PolynomialSlowBound (square G).basis wt (fun _ => H)

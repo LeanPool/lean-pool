@@ -49,7 +49,7 @@ def tauIntegerPart (c : FiniteArchimedeanClass G) (Z : Subring R)
     refine ⟨support_subset _, ?_⟩
     rw [coeff_tau_of_mem c _ (zero_mem _),
       CardSuppLTTruncationIntegerPart.coe_toNonpositiveRingHom]
-    exact ((mem_cardSuppLTTruncationIntegerPart (Z := Z)).mp x.2).2⟩
+    exact ((mem_cardSuppLTTruncationIntegerPart (Z := Z)).mp x.property).2⟩
 
 @[simp]
 theorem toNonpositive_tauIntegerPart (c : FiniteArchimedeanClass G) (Z : Subring R)

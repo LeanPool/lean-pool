@@ -39,7 +39,7 @@ private theorem finrank_vectorSpan_insert_of_notMem_affineSpan {Y : Set E} {v y�
     (hY : Y.Finite) (hy₀ : y₀ ∈ Y) (hv : v ∉ affineSpan ℝ Y) :
     finrank ℝ (vectorSpan ℝ (insert v Y)) = finrank ℝ (vectorSpan ℝ Y) + 1 := by
   have hfd : FiniteDimensional ℝ (vectorSpan ℝ (insert v Y)) :=
-    finiteDimensional_vectorSpan_of_finite ℝ (hY.insert v)
+    finite_vectorSpan_of_finite ℝ (hY.insert v)
   have hlt : vectorSpan ℝ Y < vectorSpan ℝ (insert v Y) := by
     refine lt_of_le_of_ne (vectorSpan_mono ℝ (Set.subset_insert v Y)) fun h => ?_
     have hmem : v -ᵥ y₀ ∈ vectorSpan ℝ (insert v Y) :=
@@ -99,8 +99,8 @@ theorem rowspace_cone_eq_eqLoads {Y : Set E} (hY : Y.Finite) {v : E} (hv : v ∉
   have hTle : T ≤ rowspace (B ∪ {e | ∃ y ∈ Y, e = s(v, y)}) := by
     refine Submodule.span_le.2 ?_
     rintro _ ⟨i | y, rfl⟩
-    · exact rowspace_mono Set.subset_union_left (b i).2
-    · exact Submodule.subset_span ⟨s(v, (y : E)), Or.inr ⟨y, y.2, rfl⟩, by
+    · exact rowspace_mono Set.subset_union_left (b i).property
+    · exact Submodule.subset_span ⟨s(v, (y : E)), Or.inr ⟨y, y.property, rfl⟩, by
         rw [Sum.elim_inr, Sym2.eq_swap]⟩
   have hTrank : finrank ℝ T = finrank ℝ (eqLoads (insert v Y)) := by
     rw [finrank_eqLoads_insert_of_notMem_affineSpan hY hv, ← hrow, finrank_span_eq_card hLI',

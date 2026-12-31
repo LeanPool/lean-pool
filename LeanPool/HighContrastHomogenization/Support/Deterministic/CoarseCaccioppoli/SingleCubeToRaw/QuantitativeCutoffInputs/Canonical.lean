@@ -158,44 +158,31 @@ theorem
     (Acirc1 AcircS U A1 AS : ℝ → ℝ → ℝ)
     (hEll : IsEllipticFieldOn lam Lam (openCubeSet Q) a)
     (n : ℕ)
-    (hlower :
-      F (coarseCaccioppoliRadiusSequence n) ≤
-        cubeAverage Q
-          (fun x =>
+    (hlower : F (coarseCaccioppoliRadiusSequence n) ≤ cubeAverage Q (fun x =>
             QuantitativeCubeCutoff.canonicalFun Q
               (coarseCaccioppoliRadiusSequence n)
               (coarseCaccioppoliRadiusSequence (n + 1)) x *
               scalarVariationEnergyIntegrand a
                 (w (coarseCaccioppoliRadiusSequence n)
                   (coarseCaccioppoliRadiusSequence (n + 1))) x))
-    (henergyAvg :
-      cubeAverage Q
-        (fun x =>
+    (henergyAvg : cubeAverage Q (fun x =>
           scalarVariationEnergyIntegrand a
             (w (coarseCaccioppoliRadiusSequence n)
               (coarseCaccioppoliRadiusSequence (n + 1))) x) =
         F (coarseCaccioppoliRadiusSequence (n + 1)))
-    (hfluxMem :
-      MeasureTheory.MemLp
-        (fun x =>
+    (hfluxMem : MeasureTheory.MemLp (fun x =>
           matVecMul (a x)
             ((w (coarseCaccioppoliRadiusSequence n)
               (coarseCaccioppoliRadiusSequence (n + 1))).toH1.grad x))
         (2 : ℝ≥0∞) (normalizedCubeMeasure Q))
-    (huMem :
-      MeasureTheory.MemLp
-        (fun x =>
+    (huMem : MeasureTheory.MemLp (fun x =>
           (w (coarseCaccioppoliRadiusSequence n)
             (coarseCaccioppoliRadiusSequence (n + 1))).toH1 x)
         (2 : ℝ≥0∞) (normalizedCubeMeasure Q))
-    (hgMem :
-      MeasureTheory.MemLp
-        (g (coarseCaccioppoliRadiusSequence n)
+    (hgMem : MeasureTheory.MemLp (g (coarseCaccioppoliRadiusSequence n)
           (coarseCaccioppoliRadiusSequence (n + 1)))
         (2 : ℝ≥0∞) (normalizedCubeMeasure Q))
-    (hfluxEnergy :
-      CoarseCaccioppoliFluxEnergyControls Q a s
-        (fun x =>
+    (hfluxEnergy : CoarseCaccioppoliFluxEnergyControls Q a s (fun x =>
           matVecMul (a x)
             ((w (coarseCaccioppoliRadiusSequence n)
               (coarseCaccioppoliRadiusSequence (n + 1))).toH1.grad x))
@@ -203,9 +190,7 @@ theorem
           scalarVariationEnergyIntegrand a
             (w (coarseCaccioppoliRadiusSequence n)
               (coarseCaccioppoliRadiusSequence (n + 1))) x))
-    (hscalar :
-      CoarseCaccioppoliScalarCutoffControls Q s
-        (fun x =>
+    (hscalar : CoarseCaccioppoliScalarCutoffControls Q s (fun x =>
           (w (coarseCaccioppoliRadiusSequence n)
             (coarseCaccioppoliRadiusSequence (n + 1))).toH1 x)
         (g (coarseCaccioppoliRadiusSequence n)
@@ -232,16 +217,12 @@ theorem
     (hAcircS_nonneg :
       0 ≤ AcircS (coarseCaccioppoliRadiusSequence n)
         (coarseCaccioppoliRadiusSequence (n + 1)))
-    (hU :
-      cubeLpNorm Q (2 : ℝ≥0∞)
-        (fun x =>
+    (hU : cubeLpNorm Q (2 : ℝ≥0∞) (fun x =>
           (w (coarseCaccioppoliRadiusSequence n)
             (coarseCaccioppoliRadiusSequence (n + 1))).toH1 x) ≤
         U (coarseCaccioppoliRadiusSequence n)
           (coarseCaccioppoliRadiusSequence (n + 1)))
-    (hA1 :
-      Acirc1 (coarseCaccioppoliRadiusSequence n)
-        (coarseCaccioppoliRadiusSequence (n + 1)) ≤
+    (hA1 : Acirc1 (coarseCaccioppoliRadiusSequence n) (coarseCaccioppoliRadiusSequence (n + 1)) ≤
         A1 (coarseCaccioppoliRadiusSequence n)
           (coarseCaccioppoliRadiusSequence (n + 1)))
     (hAS :

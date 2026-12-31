@@ -48,9 +48,9 @@ private theorem pow_direct_constant_test (μ : PtNorm 1) (A B : ℝ) (hA : 0 < A
         ‖point (γ.getVert i₁) - point (γ.getVert j)‖ ≤ 3 * r →
         ‖point (γ.getVert i₂) - point (γ.getVert j)‖ ≤ 3 * r →
         ‖point (γ.getVert i₃) - point (γ.getVert j)‖ ≤ 3 * r →
-        μ.1 (point (γ.getVert i₂) - point (γ.getVert i₁)) +
-          μ.1 (point (γ.getVert i₃) - point (γ.getVert i₂)) -
-          μ.1 (point (γ.getVert i₃) - point (γ.getVert i₁)) ≤
+        μ.val (point (γ.getVert i₂) - point (γ.getVert i₁)) +
+          μ.val (point (γ.getVert i₃) - point (γ.getVert i₂)) -
+          μ.val (point (γ.getVert i₃) - point (γ.getVert i₁)) ≤
             r * ((18 * A + 3) * (1 / Real.log r ^ (20 : ℕ))) := by
   have hB₀ : 0 < B := zero_lt_one.trans_le hB
   have hlim : Tendsto (fun r : ℝ => (Real.log r) ^ (-20 : ℝ)) atTop (𝓝 0) :=
@@ -112,11 +112,11 @@ private theorem pow_direct_constant_test (μ : PtNorm 1) (A B : ℝ) (hA : 0 < A
 /-- Constant-cutoff orientation uses the regularity tests centered at the visited vertex
 at every scale, including the macroscopic comparison (pl:1378–1385). -/
 theorem forwardAt_of_regularFrom (μ : PtNorm 1) (hC1 : IsC1HolderOnCircle μ (1 / 4))
-    (hrefl : ∀ a b : ℝ, μ.1 (pt2 a b) = μ.1 (pt2 a (-b)))
+    (hrefl : ∀ a b : ℝ, μ.val (pt2 a b) = μ.val (pt2 a (-b)))
     (K : ℕ) (A : ℝ) (hA : 0 < A) (κ : ℝ) (hκ : 0 < κ) :
     ∃ β η : ℝ, 0 < β ∧ 0 < η ∧ ∃ m₀ : ℕ, 1 ≤ m₀ ∧ ∀ m : ℕ, m₀ ≤ m →
       ∃ n₀ : ℕ, 2 ≤ n₀ ∧ ∀ n : ℕ, n₀ ≤ n →
-      ∀ p : ℝ, |p| ≤ μ.1 (pt2 0 1) - 2 * κ →
+      ∀ p : ℝ, |p| ≤ μ.val (pt2 0 1) - 2 * κ →
       ∀ ψ : ℤ → ℝ, (∀ a b : ℤ, |ψ a - ψ b| ≤ η * |(a : ℝ) - b|) →
       ∀ (ω : Config 1) (k y : ℤ) (γ : (latticeGraph 1).Walk (vtx 0 k) (vtx n y)),
         PowNearTerminal n ω (fun a => -p * a + ψ a) k y γ 3 →
@@ -154,7 +154,7 @@ theorem forwardAt_of_regularFrom (μ : PtNorm 1) (hC1 : IsC1HolderOnCircle μ (1
   have hn₂ : 2 ≤ n₀ := by exact_mod_cast (show (2 : ℝ) ≤ n₀ from (le_max_left _ _).trans hn₀)
   refine ⟨n₀, hn₂, ?_⟩
   intro n hn p hp ψ hψ ω k y γ hnear j hj hreg
-  have hp' : |p| ≤ μ.1 (pt2 0 1) - κ := by linarith only [hp, hκ]
+  have hp' : |p| ≤ μ.val (pt2 0 1) - κ := by linarith only [hp, hκ]
   obtain ⟨⟨t, htp⟩, ht⟩ := hslope p hp'
   let R := (m : ℝ) / 4
   have hm' : (m₀ : ℝ) ≤ m := by exact_mod_cast hm
@@ -177,7 +177,7 @@ theorem forwardAt_of_regularFrom (μ : PtNorm 1) (hC1 : IsC1HolderOnCircle μ (1
       exact (hψ u v).trans (mul_le_mul_of_nonneg_right
         (by linarith only [min_le_right (κ / 2) η₀, hη₀]) (abs_nonneg _))) hnear hbox'
   let v (i : ℕ) := point (γ.getVert (max i j)) - point (γ.getVert (min i j))
-  let L := fderiv ℝ (fun w => μ.1 w)
+  let L := fderiv ℝ (fun w => μ.val w)
   have ht₀ : pt2 1 t ≠ 0 := by
     intro ht'
     have hh := congrArg (fun w : Pt 1 => w.fst) ht'
@@ -187,7 +187,7 @@ theorem forwardAt_of_regularFrom (μ : PtNorm 1) (hC1 : IsC1HolderOnCircle μ (1
       ‖L (v i) - L (pt2 1 t)‖ ≤ θ / 2 := by
     have hnpos : 0 < (n : ℝ) := by exact_mod_cast (show 0 < n by omega)
     have hv : 0 < ‖v i‖ := by linarith only [hnpos, hi']
-    have hupper : (μ.1 (v i) - L (pt2 1 t) (v i)) / ‖v i‖ ≤ 4 * δ := by
+    have hupper : (μ.val (v i) - L (pt2 1 t) (v i)) / ‖v i‖ ≤ 4 * δ := by
       apply (div_le_iff₀ hv).mpr
       exact (hmacro' i).trans (by nlinarith only [mul_le_mul_of_nonneg_left hi' hδ.le])
     have hlo := sub_nonneg.mpr (fderiv_apply_le_norm μ ht₀ (hC1.1 _ ht₀) (v i))

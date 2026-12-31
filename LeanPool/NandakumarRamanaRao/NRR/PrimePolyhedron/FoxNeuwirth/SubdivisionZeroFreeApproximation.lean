@@ -201,8 +201,8 @@ structure RegularApproximation
   zeroFreeStraightLine :
     ∀ (q : TopCell hp level) (w : StandardSimplex (p - 1))
       (u : Set.Icc (0 : Real) 1),
-      (1 - u.1) • F (chart hp level q (StandardSimplex.toDelta w)) +
-        u.1 • value hp level map q w ≠ 0
+      (1 - u.val) • F (chart hp level q (StandardSimplex.toDelta w)) +
+        u.val • value hp level map q w ≠ 0
 
 namespace RegularApproximation
 
@@ -275,7 +275,7 @@ theorem exists_regularApproximation
         t • value hp N (R - F) q w := by
       funext i
       simp only [G, segment, value, vertexValue, Pi.sub_apply, Pi.smul_apply,
-        ContinuousMap.sub_apply, smul_eq_mul]
+        sub_apply, smul_eq_mul]
       rw [← Finset.sum_sub_distrib, Finset.mul_sum]
       apply Finset.sum_congr rfl
       intro j hj
@@ -324,25 +324,25 @@ theorem exists_regularApproximation
                 dist_triangle (value hp N G q w) (value hp N F q w) (F x)
         _ < m / 2 := by linarith [hpert, happ]
     intro hzero
-    have hu0 : 0 ≤ u.1 := u.2.1
-    have hu1 : u.1 ≤ 1 := u.2.2
-    have hzero' : (1 - u.1) • F x + u.1 • value hp N G q w = 0 := by
+    have hu0 : 0 ≤ u.val := u.property.1
+    have hu1 : u.val ≤ 1 := u.property.2
+    have hzero' : (1 - u.val) • F x + u.val • value hp N G q w = 0 := by
       simpa [x] using hzero
     have hFx : ‖F x‖ ≤ ‖value hp N G q w - F x‖ := by
-      have hbase : (1 - u.1) • F x = -u.1 • value hp N G q w := by
+      have hbase : (1 - u.val) • F x = -u.val • value hp N G q w := by
         calc
-          (1 - u.1) • F x =
-              ((1 - u.1) • F x + u.1 • value hp N G q w) -
-                u.1 • value hp N G q w := by module
-          _ = -u.1 • value hp N G q w := by rw [hzero']; simp
-      have heq : F x = -u.1 • (value hp N G q w - F x) := by
+          (1 - u.val) • F x =
+              ((1 - u.val) • F x + u.val • value hp N G q w) -
+                u.val • value hp N G q w := by module
+          _ = -u.val • value hp N G q w := by rw [hzero']; simp
+      have heq : F x = -u.val • (value hp N G q w - F x) := by
         calc
-          F x = (1 - u.1) • F x + u.1 • F x := by module
-          _ = -u.1 • value hp N G q w + u.1 • F x := by rw [hbase]
-          _ = -u.1 • (value hp N G q w - F x) := by module
+          F x = (1 - u.val) • F x + u.val • F x := by module
+          _ = -u.val • value hp N G q w + u.val • F x := by rw [hbase]
+          _ = -u.val • (value hp N G q w - F x) := by module
       calc
-        ‖F x‖ = ‖-u.1 • (value hp N G q w - F x)‖ := congrArg norm heq
-        _ = u.1 * ‖value hp N G q w - F x‖ := by
+        ‖F x‖ = ‖-u.val • (value hp N G q w - F x)‖ := congrArg norm heq
+        _ = u.val * ‖value hp N G q w - F x‖ := by
           rw [norm_smul, Real.norm_eq_abs, abs_neg, abs_of_nonneg hu0]
         _ ≤ ‖value hp N G q w - F x‖ :=
           mul_le_of_le_one_left (norm_nonneg _) hu1

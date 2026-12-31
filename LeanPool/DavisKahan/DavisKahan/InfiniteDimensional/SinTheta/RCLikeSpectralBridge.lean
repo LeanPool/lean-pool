@@ -187,7 +187,7 @@ theorem isUnit_sub_smul_one_of_im_ne_zero
     have h := hanti.isClosed_range T.uniformContinuous
     have hset : ((LinearMap.range (T : E →ₗ[𝕜] E)) : Set E) = Set.range ⇑T := by
       ext y
-      simp [LinearMap.mem_range]
+      simp
     rw [hset]
     exact h
   have hbot : (LinearMap.range (T : E →ₗ[𝕜] E))ᗮ = ⊥ := by
@@ -320,7 +320,7 @@ theorem norm_le_of_selfAdjoint_spectrum_subset_closedBall
     {T : E →L[𝕜] E} (hSelf : T.IsSymmetric) {ρ : ℝ} (hρ : 0 ≤ ρ)
     (hspec : spectrum 𝕜 T ⊆ Metric.closedBall 0 ρ) : ‖T‖ ≤ ρ := by
   have hSA : IsSelfAdjoint T := ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric.mpr hSelf
-  have hrad : spectralRadius 𝕜 T = ‖T‖₊ := ContinuousLinearMap.spectralRadius_eq_nnNorm T hSA
+  have hrad : spectralRadius 𝕜 T = ‖T‖ₑ := T.spectralRadius_eq_eNorm hSA
   have hbound : spectralRadius 𝕜 T ≤ (ρ.toNNReal : ENNReal) := by
     rw [spectralRadius_eq_of_unital]
     refine iSup₂_le fun z hz => ?_

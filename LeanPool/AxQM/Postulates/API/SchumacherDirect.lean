@@ -162,7 +162,7 @@ theorem State.reliablyCompressible_of_vonNeumannEntropy_lt (ρ : State S) {R : �
         (Real.typicalSeq ρ.eigenvalueDist n ε).card ≤ 2 ^ ⌊(n : ℝ) * R⌋₊ := by
     intro n hn
     refine ⟨?_, hNcard n (le_trans (le_max_left _ _) hn)⟩
-    rw [Finset.nonempty_iff_ne_empty]
+    rw [← Finset.ne_empty_iff_nonempty]
     intro he
     have := hNne n (le_trans (le_max_right _ _) hn)
     rw [he, Finset.sum_empty] at this

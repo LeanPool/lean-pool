@@ -298,7 +298,7 @@ theorem axisWave_power_stencil (N : ℕ) [NeZero N] (m : ℕ) (i : PeriodicCubic
       -(axisStencilRate (m*axisAngle N) : ℝ) • axisWave N i ^ m := by
   apply periodic_axis_stencil
   intro j n
-  rw [axisWave_neighbor, mul_pow, ← Complex.exp_nat_mul]
+  rw [axisWave_neighbor, mul_pow, ← Complex.exp_natCast_mul]
   push_cast
   ring_nf
 

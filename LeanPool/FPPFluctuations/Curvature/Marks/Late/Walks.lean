@@ -123,7 +123,7 @@ theorem late_edgeMidpoint_bounds {L : ℕ} (hL : 1 ≤ L) {e : Edge 1} {i : ℤ}
   have he := (inLayer_iff_mem_stripEdgeSet hL i e).mp h
   obtain ⟨e, heMem⟩ := e
   induction e using Sym2.ind with
-  | h u v =>
+  | mk u v =>
     have hu := he.1 u (Sym2.mem_mk_left _ _)
     have hv := he.1 v (Sym2.mem_mk_right _ _)
     change _ ≤ (((u.1 + v.1 : ℤ) : ℝ) / 2) ∧ (((u.1 + v.1 : ℤ) : ℝ) / 2) ≤ _
@@ -180,8 +180,8 @@ theorem late_cutHeight_eq_of_common_edge (μ : PtNorm 1) (t : ℝ) (pr : LayerPr
   have heq₂ := late_mem_middle (i := i) le_rfl (lt_add_one i) pB qB rB hpB hrB (heqB ▸ heB)
   have hvertex (a : Sym2 (Vertex 1)) : ∃ z, z ∈ a := by
     induction a using Sym2.ind with
-    | h x y => exact ⟨x, Sym2.mem_mk_left x y⟩
-  obtain ⟨z, hz⟩ := hvertex e.1
+    | mk x y => exact ⟨x, Sym2.mem_mk_left x y⟩
+  obtain ⟨z, hz⟩ := hvertex e.val
   have hzA : z ∈ qA.support := Walk.mem_support_of_mem_edges heq₁ hz
   have hzB : z ∈ qB.support := Walk.mem_support_of_mem_edges heq₂ hz
   let a := pA.append (qA.takeUntil z hzA)

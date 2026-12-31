@@ -148,7 +148,7 @@ private lemma torque_sub (θ : E →L[ℝ] E4) (a b : Alternating E ℂ 3) :
   change _ = TwistedAlmostKahler.wedgeCoefficients θ a i - TwistedAlmostKahler.wedgeCoefficients
     θ b i
   simp only [TwistedAlmostKahler.wedgeCoefficients_apply, Alternating.scalarWedge_sub_right,
-    ContinuousAlternatingMap.sub_apply]
+    sub_apply]
   ring
 
 lemma Representable.τ_bare_le (hw : w.Representable) (hl : UnitBallBound w.metric C
@@ -184,7 +184,7 @@ lemma short_torque_mkQuad (e f : Alternating E ℂ 1) (m : Alternating E ℂ 3) 
       -((z ⋏ᵢ m) (TwistedAlmostKahler.frame (mkQuad e f))) := by
     rw [TwistedAlmostKahler.wedgeCoefficients_apply,
       TwistedAlmostKahler.wedgeCoefficients_apply, hi, hj, complexWedge_decomp_left,
-        ContinuousAlternatingMap.add_apply, ContinuousAlternatingMap.smul_apply,
+        add_apply, smul_apply,
         smul_eq_mul, mul_neg, neg_add]
   rw [Calibration.short, h 0 1 e, h 2 3 f, norm_neg, norm_neg]
   all_goals rw [co_mkQuad]; rfl

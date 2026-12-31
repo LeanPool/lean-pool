@@ -48,20 +48,14 @@ theorem realSpectrum_nonempty_of_selfAdjoint [Nontrivial E]
     (realSpectrum T).Nonempty := by
   have hTsa : IsSelfAdjoint T :=
     ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric.mpr hT
-  have hrad : spectralRadius ℂ T = ‖T‖₊ :=
-    T.spectralRadius_eq_nnNorm hTsa
+  have hrad : spectralRadius ℂ T = ‖T‖ₑ := T.spectralRadius_eq_eNorm hTsa
   obtain ⟨z, hz⟩ : (spectrum ℂ T).Nonempty := by
     by_contra hempty
     rw [Set.not_nonempty_iff_eq_empty] at hempty
     have hzeroRadius : spectralRadius ℂ T = 0 := by
       rw [spectralRadius_eq_of_unital, hempty]
       simp
-    have hTzero : T = 0 := by
-      have hnormZero : ((‖T‖₊ : ENNReal)) = 0 := by
-        rw [← hrad]
-        exact hzeroRadius
-      rw [ENNReal.coe_eq_zero, nnNorm_eq_zero] at hnormZero
-      exact hnormZero
+    have hTzero : T = 0 := eNorm_eq_zero.mp (hrad.symm.trans hzeroRadius)
     have hzeroMem : (0 : ℂ) ∈ spectrum ℂ T := by
       rw [hTzero, spectrum.zero_mem_iff]
       exact not_isUnit_zero

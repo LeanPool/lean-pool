@@ -31,7 +31,7 @@ namespace ApollonianSuperharmonic
 
 theorem BandCanonicalPeriodicExtension (C : BandCircle)
     (q : Fin 4 → CircleCoordinates) (hq : ProperBandQuadruple q)
-    (hqC : q 0 = C.1.1) (T : ProtoTile) (h : PartialOdometer)
+    (hqC : q 0 = C.val.val) (T : ProtoTile) (h : PartialOdometer)
     (g : IntegerLatticeFunction) (hT : BandPrototile (q 0) T)
     (hodo : TileOdometer (q 0) T h)
     (hdom : (h.domain : Set GaussianInt) = FootprintVertices T)
@@ -51,10 +51,10 @@ theorem BandCanonicalPeriodicExtension (C : BandCircle)
         FourNeighborLaplacian g₀ x = FourNeighborLaplacian g x) := by
 -- BODY
   classical
-  obtain ⟨U, k, G, hU, hk, hG, hcocycle, hperiod⟩ := BandPeriodicOdometer C
+  obtain ⟨U, k, G, hU, hk, hG, hcocycle, _⟩ := BandPeriodicOdometer C
   have hpos : 0 < (q 0).1 := (ProperBandCurvatureStructure q hq).1
-  have hTC : BandPrototile C.1.1 T := by simpa [hqC] using hT
-  have hodoC : TileOdometer C.1.1 T h := by simpa [hqC] using hodo
+  have hTC : BandPrototile C.val.val T := by simpa [hqC] using hT
+  have hodoC : TileOdometer C.val.val T h := by simpa [hqC] using hodo
   obtain ⟨u, hu, hunique⟩ := TileOdometerTranslationUniqueness
     (q 0) T U h k hpos hodo (by simpa [hqC] using hk)
   obtain ⟨a, d, hdomu, hval⟩ := hu.2.2
@@ -99,11 +99,7 @@ theorem BandCanonicalPeriodicExtension (C : BandCircle)
     rw [hz]
     simpa [GaussianTranslation] using hx
   refine ⟨g₀, hext₀, htile, htop, hboundary, ?_, ?_⟩
-  · obtain ⟨b, hb⟩ := hperiod
-    obtain ⟨b0, hb0⟩ := PeriodicQuadraticRemainder C g₀ hcocycle₀
-    refine ⟨b0, ?_⟩
-    intro v hv x
-    exact hb0 v hv x
+  · exact PeriodicQuadraticRemainder C g₀ hcocycle₀
   · intro x hx hxb
     have hfoot : x ∈ FootprintVertices T := by
       rw [← hdom]

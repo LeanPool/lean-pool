@@ -114,12 +114,12 @@ theorem exists_common_binary_continuity_code
         {x | List.ofFn (fun i : Fin p.length => b x i.val) = p}) = 0 := by
     -- Choose a level strictly beyond every coordinate occurring in this prefix.
     let f : Fin p.length → ℕ := fun i =>
-      match Encodable.decode (α := Σ k, Fin (d k)) i.1 with
+      match Encodable.decode (α := Σ k, Fin (d k)) i.val with
       | some q => q.1 + 1
       | none => 0
     let K : ℕ := Finset.univ.sup f + 1
     have hK : ∀ i : Fin p.length, ∀ q : Σ k, Fin (d k),
-        Encodable.decode (α := Σ k, Fin (d k)) i.1 = some q → q.1 < K := by
+        Encodable.decode (α := Σ k, Fin (d k)) i.val = some q → q.1 < K := by
       intro i q hq
       have hi : f i ≤ Finset.univ.sup f :=
         Finset.le_sup (f := f) (Finset.mem_univ i)
@@ -151,8 +151,8 @@ theorem exists_common_binary_continuity_code
     -- The value of any tested bit is constant on a full atom.
     have hb_of_mem {v : V} {x y : S}
         (hx : x ∈ atom v) (hy : y ∈ atom v) (i : Fin p.length) :
-        b x i.1 = b y i.1 := by
-      cases hdec : Encodable.decode (α := Σ k, Fin (d k)) i.1 with
+        b x i.val = b y i.val := by
+      cases hdec : Encodable.decode (α := Σ k, Fin (d k)) i.val with
       | none =>
           simp only [b, hdec]
       | some q =>
@@ -162,10 +162,10 @@ theorem exists_common_binary_continuity_code
           simp only [b, hdec, hxq, hyq]
     let good : V → Prop := fun v =>
       ∃ z, z ∈ atom v ∧
-        List.ofFn (fun i : Fin p.length => b z i.1) = p
+        List.ofFn (fun i : Fin p.length => b z i.val) = p
     let T : Finset V := Finset.univ.filter good
     have hE :
-        {x | List.ofFn (fun i : Fin p.length => b x i.1) = p} =
+        {x | List.ofFn (fun i : Fin p.length => b x i.val) = p} =
           ⋃ v ∈ T, atom v := by
       ext x
       constructor
@@ -184,11 +184,11 @@ theorem exists_common_binary_continuity_code
         rcases Set.mem_iUnion.mp hx with ⟨hvT, hxv⟩
         have hvg : good v := (Finset.mem_filter.mp hvT).2
         rcases hvg with ⟨z, hzv, hz⟩
-        have hfun : (fun i : Fin p.length => b x i.1) =
-            (fun i : Fin p.length => b z i.1) := by
+        have hfun : (fun i : Fin p.length => b x i.val) =
+            (fun i : Fin p.length => b z i.val) := by
           funext i
           exact hb_of_mem hxv hzv i
-        change List.ofFn (fun i : Fin p.length => b x i.1) = p
+        change List.ofFn (fun i : Fin p.length => b x i.val) = p
         rw [hfun]
         exact hz
     rw [hE]

@@ -339,14 +339,14 @@ private theorem measureDense_finiteOrderedBoxUnions (n : ℕ) :
       intro x hxK
       exact (hKC hxK).2
     have hlocal : ∀ x : K, ∃ a : OrderedBoxIndex (n + 1),
-        x.1 ∈ Set.univ.pi (fun i ↦ Set.Ioo (a.u i) (a.v i)) ∧
+        x.val ∈ Set.univ.pi (fun i ↦ Set.Ioo (a.u i) (a.v i)) ∧
           orderedBox a.u a.v ⊆ U := by
       intro x
-      have hx0 : 0 < x.1 0 := pos_iff_ne_zero.mpr fun hxzero ↦
-        hKnotZ x.1 x.2 hxzero
-      have hxpos : ∀ i, 0 < x.1 i := fun i ↦
-        hx0.trans_le ((mem_simplex.mp (hKsimplex x.2)).monotone (Fin.zero_le i))
-      exact exists_orderedBox_subset_open x.1 (hKsimplex x.2) hxpos hU (hKopen x.2)
+      have hx0 : 0 < x.val 0 := pos_iff_ne_zero.mpr fun hxzero ↦
+        hKnotZ x.val x.property hxzero
+      have hxpos : ∀ i, 0 < x.val i := fun i ↦
+        hx0.trans_le ((mem_simplex.mp (hKsimplex x.property)).monotone (Fin.zero_le i))
+      exact exists_orderedBox_subset_open x.val (hKsimplex x.property) hxpos hU (hKopen x.property)
     choose a hxa haU using hlocal
     let V : K → Set (Fin (n + 1) → ℝ≥0) := fun x ↦
       Set.univ.pi (fun i ↦ Set.Ioo ((a x).u i) ((a x).v i))

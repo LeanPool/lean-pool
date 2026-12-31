@@ -89,7 +89,7 @@ theorem tendsto_log_pow_pntE :
     rw [pntE_rpow_one_div_xi hy, sub_eq_add_neg, exp_add, ← neg_mul]
     gcongr
     calc log y ^ 5 ≤ exp (log (log (3 * y))) ^ 5 := by gcongr
-      _ = _ := by rw [← exp_nat_mul]; norm_num
+      _ = _ := by rw [← exp_natCast_mul]; norm_num
 
 theorem eventually_one_le_loglog : ∀ᶠ y : ℝ in atTop, 1 ≤ log (log y) :=
   (tendsto_log_atTop.comp tendsto_log_atTop).eventually (eventually_ge_atTop 1)

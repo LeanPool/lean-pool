@@ -91,11 +91,11 @@ theorem map_surjective_of_surjOn
     (hs : ∀ P' : G', N • P' = 0 → ∃ P : G, N • P = 0 ∧ f P = P') :
     Function.Surjective (map f hf) := by
   intro T
-  obtain ⟨g', hg', hT⟩ := T.2
+  obtain ⟨g', hg', hT⟩ := T.property
   obtain ⟨g, hgN, hgg'⟩ := hs g' (by rw [← hg']; exact addOrderOf_nsmul_eq_zero g')
   have hg : addOrderOf g = N := by rw [← addOrderOf_map_eq_of_injOn f hf hgN, hgg', hg']
   refine ⟨⟨AddSubgroup.zmultiples g, g, hg, rfl⟩, Subtype.ext ?_⟩
-  change (AddSubgroup.zmultiples g).map f = T.1
+  change (AddSubgroup.zmultiples g).map f = T.val
   rw [hT, AddMonoidHom.map_zmultiples, hgg']
 
 end CycSubOf

@@ -84,10 +84,10 @@ theorem exists_nhds_edge (hT : IsClosedSurface S) (G : Drawing S) (hl : LoopFree
   have hptilde : p ∈ tilde e ∧ q ∈ tilde e := by rw [hti]; simp
   have h0e : a 0 ∉ e := by rw [ha0]; exact hptilde.1.2
   have h1e : a 1 ∉ e := by rw [ha1]; exact hptilde.2.2
-  have ht0 : (0 : ℝ) < t := lt_of_le_of_ne t.2.1 fun h => h0e (by
+  have ht0 : (0 : ℝ) < t := lt_of_le_of_ne t.property.1 fun h => h0e (by
     have : t = 0 := Subtype.ext h.symm
     rwa [this] at hxe)
-  have ht1 : (t : ℝ) < 1 := lt_of_le_of_ne t.2.2 fun h => h1e (by
+  have ht1 : (t : ℝ) < 1 := lt_of_le_of_ne t.property.2 fun h => h1e (by
     have : t = 1 := Subtype.ext h
     rwa [this] at hxe)
   let t₁ : 𝕀 := ⟨t / 2, by constructor <;> linarith⟩

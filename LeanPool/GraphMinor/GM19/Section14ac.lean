@@ -36,7 +36,7 @@ include s
 
 /-- An edge of `M(Γ, ℒ)` misses each wheel. -/
 theorem off_wheels {e : Set S} (he : e ∈ (coverLoc s.𝒲 s.cut.finite s.cut.disj s.fr).M.edgeSet) {x
-  : S} (hx : x ∈ e) (W : ↥s.𝒲) : cap.emb x ∉ W.1 := by
+  : S} (hx : x ∈ e) (W : ↥s.𝒲) : cap.emb x ∉ W.val := by
   have hT := cap.isClosedSurface
   intro hin
   have hE : e ∈ D.P.Γ.E := he.1
@@ -110,7 +110,7 @@ theorem down_mem (ε : Set ↥Tᶜ → Bool) {e : Set S} (he : e ∈ (coverLoc s
   · refine disjoint_left.mpr ?_
     rintro y ⟨z, hz, ez⟩ hyb
     obtain ⟨W, hW, hi⟩ := mem_iUnion₂.mp (s.mem_bd.mp hyb)
-    have hi' : cap.emb (s.f y.1) ∈ discBd W := hi
+    have hi' : cap.emb (s.f y.val) ∈ discBd W := hi
     rw [← ez, s.f.apply_symm_apply] at hi'
     exact s.off_wheels he hz ⟨W, hW⟩ (Surface.discBd_subset _ hi')
   · have hsub : s.f.symm '' e ⊆ range (Subtype.val : ↥Tᶜ → S) := by
@@ -124,7 +124,7 @@ theorem internal_up (ε : Set ↥Tᶜ → Bool) {e₁ : Set ↥Tᶜ} (he₁ : e�
   (hi : Painting.IsInternal e₁) :
     s.up e₁ ∈ D.P.Γ.E ∧ (∀ (col : ↥s.𝒲 → ℕ → α) (a₀ : α) (Z : Set ↥Tᶜ), s.cutφ col a₀ Z e₁ = D.P.φ
       (s.up e₁)) ∧ (tilde (s.up e₁)).ncard = (tilde e₁).ncard ∧
-      D.P.Γ.γ (s.up e₁) = ((s.paint ε).γ e₁).map (fun x ↦ s.f x.1) ∧ ∀ x ∈ tilde e₁, s.f x.1 ∈
+      D.P.Γ.γ (s.up e₁) = ((s.paint ε).γ e₁).map (fun x ↦ s.f x.val) ∧ ∀ x ∈ tilde e₁, s.f x.val ∈
         tilde (s.up e₁) := by
   classical
   obtain ⟨e₂, he₂, hb, hne, rfl⟩ := s.fd.exists_lift_of_internal _ he₁ hi
@@ -154,12 +154,12 @@ theorem internal_up (ε : Set ↥Tᶜ → Bool) {e₁ : Set ↥Tᶜ} (he₁ : e�
     rw [h₃] at h₂
     exact h₂.symm
   · intro x hx
-    have h₁ : x.1 ∈ tilde (s.f.symm '' c) := by
+    have h₁ : x.val ∈ tilde (s.f.symm '' c) := by
       rw [← s.fd.pull.frag.image_tilde_preimage hsub]
       exact mem_image_of_mem _ hx
     rw [tilde_image_homeo] at h₁
     obtain ⟨z, hz, ez⟩ := h₁
-    have : s.f x.1 = z := by
+    have : s.f x.val = z := by
       rw [← ez]
       simp
     rw [this]
@@ -173,7 +173,7 @@ theorem up_mem_M {c : Set ↥Tᶜ} (hc : s.up c ∈ D.P.Γ.E) : s.up c ∈ (cove
   have hcl : IsClosed (s.f '' Tᶜ) := s.f.isClosed_image.mpr s.facts.1
   have hsub : closure (s.up c) ⊆ s.f '' Tᶜ := closure_minimal (by
     rintro _ ⟨_, ⟨x, -, rfl⟩, rfl⟩
-    exact ⟨x.1, x.2, rfl⟩) hcl
+    exact ⟨x.val, x.property, rfl⟩) hcl
   refine ⟨hc, fun A hA ↦ ?_⟩
   obtain ⟨W, hW⟩ := mem_iUnion.mp hA
   obtain ⟨Δ, X, hd⟩ := (s.fr W).exists_disc hW
@@ -182,11 +182,12 @@ theorem up_mem_M {c : Set ↥Tᶜ} (hc : s.up c ∈ D.P.Γ.E) : s.up c ∈ (cove
     rw [closure_compl_disc hT hd.disc]
     obtain ⟨z, hz, rfl⟩ := hsub hx
     intro hi
-    have hW' : cap.emb (s.f z) ∈ W.1 := hd.sub (.inl (Surface.discInt_subset _ hi))
-    have hbd := discInt_off_bd hT (s.cut.disc W W.2) hd.disc (subset_union_left.trans hd.sub) hi
+    have hW' : cap.emb (s.f z) ∈ W.val := hd.sub (.inl (Surface.discInt_subset _ hi))
+    have hbd := discInt_off_bd hT (s.cut.disc W W.property) hd.disc (subset_union_left.trans hd.sub)
+        hi
     have hr : cap.emb (s.f z) ∈ range s.e := ⟨⟨z, hz⟩, rfl⟩
     rw [s.range_e] at hr
-    exact hr (mem_iUnion₂.mpr ⟨W, W.2, hW', hbd⟩)
+    exact hr (mem_iUnion₂.mpr ⟨W, W.property, hW', hbd⟩)
   rw [hd.compl]
   exact ⟨hc, fun x hx ↦ key x (subset_closure hx), fun x hx ↦ key x hx.1.1⟩
 
@@ -208,7 +209,7 @@ theorem image_internal {e : Set ↥Tᶜ} (he : e ∈ (sa.paint ε).E) (hi : Pain
   obtain ⟨C, hC, hxC⟩ := sUnion_cuffs (S := ↥Tᶜ) ▸ hxb
   obtain ⟨y, hy, hyC⟩ := (h.infl.borders_iff e he C hC).mpr ⟨x, hx, hxC⟩
   obtain ⟨W, hW⟩ := sa.exists_wheel ⟨C, hC⟩
-  exact disjoint_left.mp hi hy (sa.cf_sub_bd W.2 (hW ▸ hyC))
+  exact disjoint_left.mp hi hy (sa.cf_sub_bd W.property (hW ▸ hyC))
 
 /-- The map on edges of `M(Γ, ℒ)`. -/
 def _root_.GraphMinor.GM19.CutPair.edgeMap (_ : CutPair sa sb ε Φ' Z σv σe Ω ξa ξb cola colb a₀ Ωc)
@@ -262,7 +263,7 @@ theorem step_of_adj {x' u w : ↥Tᶜ} (hx : x' ∈ sa.N) (hu : u ∈ σv x') (h
   refine ⟨⟨x', u, rfl, rfl, hx, hu⟩, ⟨x', w, rfl, rfl, hx, hw⟩, ?_⟩
   by_cases hi : Painting.IsInternal c
   · obtain ⟨-, -, -, -, ht⟩ := sb.internal_up ε hc hi
-    have hN : ∀ {y}, y ∈ (sb.paint ε).V → sb.f y.1 ∈ Db.P.Γ.V := fun {y} hy ↦ by
+    have hN : ∀ {y}, y ∈ (sb.paint ε).V → sb.f y.val ∈ Db.P.Γ.V := fun {y} hy ↦ by
       rw [sb.paint_V] at hy
       obtain ⟨v, hv, ev⟩ := (show sb.e y ∈ Db.P.Γ.hatV cap from hy)
       exact (cap.isEmbedding.injective ev) ▸ hv
@@ -294,11 +295,11 @@ theorem outlineData : OutlineData sa.fr sb.fr (sa.wmap sb) (Slice.Out sa sb σv)
   · rintro _ _ ⟨x, y, rfl, rfl, -, -⟩ W hi
     have hr : sb.e y ∈ range sb.e := ⟨y, rfl⟩
     rw [sb.range_e] at hr
-    exact hr (mem_iUnion₂.mpr ⟨W.1, W.2, hi⟩)
+    exact hr (mem_iUnion₂.mpr ⟨W.val, W.property, hi⟩)
   · rintro _ _ ⟨x, y, rfl, rfl, -, -⟩ W hi
     have hr : sa.e x ∈ range sa.e := ⟨x, rfl⟩
     rw [sa.range_e] at hr
-    exact hr (mem_iUnion₂.mpr ⟨W.1, W.2, hi⟩)
+    exact hr (mem_iUnion₂.mpr ⟨W.val, W.property, hi⟩)
   · intro x hx hoff
     have hr : x ∈ range sa.e := by
       rw [sa.range_e]
@@ -314,8 +315,8 @@ theorem outlineData : OutlineData sa.fr sb.fr (sa.wmap sb) (Slice.Out sa sb σv)
     have hconn := h.infl.vertex_connected x (by rwa [sa.paint_V])
     have hr := hconn ⟨y, hy⟩ ⟨y', hy'⟩
     rw [SimpleGraph.reachable_iff_reflTransGen] at hr
-    exact hr.lift (fun u : ↥(σv x) ↦ sb.e u.1) fun u w hadj ↦
-      step_of_adj (sa := sa) (sb := sb) (ε := ε) hx u.2 w.2 hadj
+    exact hr.lift (fun u : ↥(σv x) ↦ sb.e u.val) fun u w hadj ↦
+      step_of_adj (sa := sa) (sb := sb) (ε := ε) hx u.property w.property hadj
 
 /-- **The outline given by an inflation.** -/
 theorem exists_outline (hd : χ.IsDisjoint) : ∃ τ : Arm Da.P.Γ → Arm Db.P.Γ,

@@ -41,7 +41,7 @@ private theorem high_transfer
     (U : Opens X) (f : C(U, Y)) (hf : IsOpenEmbedding f) :
     (spread X).VanishesAbove d U := by
   intro n hn a ha hp hd
-  let i : C(U, X) := ⟨Subtype.val, continuous_subtype_val⟩
+  let i : C(U, X) := ⟨Subtype.val, continuous_subtypeVal⟩
   have hi : IsOpenEmbedding i := U.isOpen.isOpenEmbedding_subtypeVal
   have range_i : range i = (U : Set X) := Subtype.range_val
   have hs : supp a ⊆ range i := range_i.symm ▸ ha.2
@@ -97,7 +97,7 @@ theorem LocalDimension.vanishesAbove (h : LocalDimension d X) (U : Opens X) :
   refine ⟨U ⊓ ⟨V, hv⟩, ?_, ⟨hx, hxv⟩, inf_le_left⟩
   intro W hw
   have hwv : (W : Set X) ⊆ V := hw.trans inf_le_right
-  have emb := hg.comp (.inclusion hwv (W.isOpen.preimage continuous_subtype_val))
+  have emb := hg.comp (.inclusion hwv (W.isOpen.preimage continuous_subtypeVal))
   exact high_transfer high_normed W ⟨_, emb.continuous⟩ emb
 
 /-- Global high-degree compact-support vanishing. -/

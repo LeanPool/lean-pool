@@ -51,9 +51,9 @@ theorem twoSkeleton_restrict_subset {P : Set E} (hP : PolytopeSet P) (a : ApexCh
 /-- `δ_B ω` vanishes at a point which is an endpoint of no bar in the support of `ω`. -/
 theorem equilibriumMap_apply_eq_zero {B : Set (Sym2 E)} {ω : B →₀ ℝ} {x : E}
     (h : ∀ e ∈ ω.support, x ∉ (e : Sym2 E)) : equilibriumMap B ω x = 0 := by
-  rw [equilibriumMap, Finsupp.linearCombination_apply, Finsupp.sum, Finsupp.finsetSum_apply]
+  rw [equilibriumMap, Finsupp.linearCombination_apply, Finsupp.sum, sum_apply]
   refine Finset.sum_eq_zero fun e he ↦ ?_
-  rw [Finsupp.smul_apply, barRow_apply_of_notMem (h e he), smul_zero]
+  rw [smul_apply, barRow_apply_of_notMem (h e he), smul_zero]
 
 open Classical in
 /-- **Splitting a stress along vertex-disjoint pieces**:
@@ -69,10 +69,10 @@ theorem filter_mem_stressSpace {B H : Set (Sym2 E)} {ω : B →₀ ℝ} (hω : �
       -equilibriumMap B (ω.filter fun e : B => (e : Sym2 E) ∉ H) := by
     rw [eq_neg_iff_add_eq_zero, ← map_add, Finsupp.filter_add_filter_not, hω]
   ext x
-  rw [Finsupp.coe_zero, Pi.zero_apply]
+  rw [FunLike.coe_zero, Pi.zero_apply]
   by_cases hx : ∃ e' ∈ H, x ∈ e'
   · obtain ⟨e', he', hxe'⟩ := hx
-    rw [h0, Finsupp.neg_apply, neg_eq_zero]
+    rw [h0, neg_apply, neg_eq_zero]
     refine equilibriumMap_apply_eq_zero fun e he hxe ↦ ?_
     rw [Finsupp.support_filter, Finset.mem_filter, Finsupp.mem_support_iff] at he
     exact hsep e he.1 he.2 x hxe e' he' hxe'
@@ -146,7 +146,7 @@ theorem apply_eq_zero_of_facets (hP : PolytopeSet P) (hc : CentralAt 0 P)
   have hmemX : ∀ e : twoSkeleton P a, (e : Sym2 E) ∈ twoSkeleton (X : Set E) (a.restrict X) ↔
       ∀ z ∈ (e : Sym2 E), z ∈ (S : Set E) ∧ z ∈ (T : Set E) := fun e ↦ by
     rw [twoSkeleton_restrict hP a X]
-    exact ⟨fun h ↦ h.2, fun h ↦ ⟨e.2, h⟩⟩
+    exact ⟨fun h ↦ h.2, fun h ↦ ⟨e.property, h⟩⟩
   have hdisj : ∀ (U : Face P), U.rank = finrank ℝ (vectorSpan ℝ P) →
       ∀ z, z ∈ (U : Set E) → z ∈ -(U : Set E) → False := fun U hU z hz hz' ↦ by
     have := hc.inter_neg_eq_empty U.isFaceOf (U.coe_ne_of_rank_eq_finrank hU (by omega))
@@ -172,7 +172,7 @@ theorem apply_eq_zero_of_facets (hP : PolytopeSet P) (hc : CentralAt 0 P)
   have h₀ : (e₀ : Sym2 E) ∈ twoSkeleton (X : Set E) (a.restrict X) :=
     (hmemX e₀).2 fun z hz ↦ ⟨hS₀ z hz, hT₀ z hz⟩
   rw [← Finsupp.filter_apply_pos (fun e : twoSkeleton P a => (e : Sym2 E) ∈
-    twoSkeleton (X : Set E) (a.restrict X)) ω h₀, hzero, Finsupp.coe_zero, Pi.zero_apply]
+    twoSkeleton (X : Set E) (a.restrict X)) ω h₀, hzero, FunLike.coe_zero, Pi.zero_apply]
 
 omit [Module ℝ E] in
 /-- Exchanging the roles of `U` and `-U` in "both endpoints in `U` or both in `-U`". -/

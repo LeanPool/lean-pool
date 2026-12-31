@@ -45,7 +45,7 @@ theorem hdat_port {y : M} (hp : 2 ≤ p) (D : HDat c p y U V N ψ β) (hy : y �
     refine
       ⟨A.mem, A.fix,
         conn_pull (K_compact hyps.riem hp0 A.ql) (A.cont.mono A.sub) (A.inj.mono A.sub)
-          (by rw [A.img]; exact hyps.mcm.beta y y.2 _ A.land) A.mem,
+          (by rw [A.img]; exact hyps.mcm.beta y y.property _ A.land) A.mem,
         fun i k hik hk => A.rule i (hik.trans hk) k hk hik.ne, 0, d, h1, h2,
         not_disjoint_iff.2 ⟨β, ⟨β, A.mem, rfl⟩, ⟨β, A.mem, h3⟩⟩⟩
   have hD : ¬Function.minimalPeriod (f c) β < p → Dis c p U := fun h i k hik hk =>
@@ -163,7 +163,7 @@ lemma off_conn : IsPreconnected {y : M | y ≠ q4} := by
   refine IsInducing.subtypeVal.isPreconnected_image.1 ?_
   convert hyps.mil.limb using 1
   ext z; constructor
-  · rintro ⟨y, hy, rfl⟩; exact ⟨y.2, fun h => hy (Subtype.ext h)⟩
+  · rintro ⟨y, hy, rfl⟩; exact ⟨y.property, fun h => hy (Subtype.ext h)⟩
   · rintro ⟨h1, h2⟩; exact ⟨⟨z, h1⟩, fun h => h2 (congrArg Subtype.val h), rfl⟩
 
 lemma off_dense : Dense {y : M | y ≠ q4} := fun y =>
@@ -211,7 +211,7 @@ theorem comp_of (hT : Tun.DHT) : Tun.Comp := fun n t t' r τ m s s' u σ P T P�
       h2 (T.inj (Subtype.ext (h.trans T.root.symm)))
     obtain ⟨U, V, N, ψ, β, A, -⟩ := exists_hdat P (hτ (σ y)) h3 (T.cls (σ y) (Or.inl h2))
     obtain ⟨U', V', N', φ, β', B, hB⟩ := exists_hdat P₂ (hσ y) h1 (T₂.cls y (Or.inl hy))
-    obtain ⟨W, W', N₃, γ, D, hD⟩ := hdat_comp hn hm (σ y).2 y.2 A B
+    obtain ⟨W, W', N₃, γ, D, hD⟩ := hdat_comp hn hm (σ y).property y.property A B
     obtain ⟨a, a', v, P₃, h4, h5, h6⟩ :=
       hdat_port (hm.trans (Nat.le_mul_of_pos_left m hn)) D hy
     exact
@@ -221,7 +221,7 @@ theorem comp_of (hT : Tun.DHT) : Tun.Comp := fun n t t' r τ m s s' u σ P T P�
     have h1 : (0 : ℂ) = 1 / 4 := congrArg Subtype.val h; norm_num at h1
   obtain ⟨a, a', v, P₃, h1⟩ :=
     one_copy (p := n * m) off_conn ⟨_, hz⟩
-      (continuous_subtype_val.comp (T.cont.comp T₂.cont)) fun y hy => by
+      (continuous_subtypeVal.comp (T.cont.comp T₂.cont)) fun y hy => by
       obtain ⟨-, a, a', v, h2, h3, -⟩ := key y hy; exact ⟨a, a', v, h2, h3⟩
   have h2 : ∀ y : M, y ≠ q4 → ((τ (σ y) : M) : ℂ) ≠ v ∧ (SameOrb a a' ↔ SameOrb s s') :=
     fun y hy => by

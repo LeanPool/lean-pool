@@ -100,7 +100,7 @@ theorem pow_endpoint_uniform_lower
     have hr : 0 < r := by linarith only [hnr, hnr']
     have hv : point (vtx n a) - point (vtx 0 (a - d)) = pt2 (n : ℝ) (d : ℝ) := by
       simpa only [sub_add_cancel, Int.cast_natCast] using pow_point_vtx_sub (n : ℤ) d (a - d)
-    have hshape : μ.1 (point (vtx n a) - point (vtx 0 (a - d))) =
+    have hshape : μ.val (point (vtx n a) - point (vtx 0 (a - d))) =
         n * slopeCost μ ((d : ℝ) / n) := by
       rw [hv, ← norm_point_vtx_eq_mul_slopeCost μ n (by omega) d]
       congr 1
@@ -186,7 +186,7 @@ theorem pow_endpoint_strip_upper
   have hd : (d : ℝ) = (a : ℝ) - k := Int.cast_sub ..
   have hv : point (vtx n a) - point (vtx 0 k) = pt2 (n : ℝ) (d : ℝ) := by
     simpa only [d, add_sub_cancel, Int.cast_natCast] using pow_point_vtx_sub (n : ℤ) d k
-  have hshape : μ.1 (point (vtx n a) - point (vtx 0 k)) =
+  have hshape : μ.val (point (vtx n a) - point (vtx 0 k)) =
       n * slopeCost μ (((a : ℝ) - k) / n) := by
     rw [hv, ← hd, ← norm_point_vtx_eq_mul_slopeCost μ n (by omega) d]
     congr 1

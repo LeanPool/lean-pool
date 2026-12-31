@@ -98,23 +98,27 @@ private theorem cancel_sum_failure_integrals (F : Measure ℝ≥0)
   intro z
   rw [ENNReal.ofReal_mul (hA _ _)]
 
-
-/-- The exchange contract (pl:3533–3537), conditional on the published inputs. -/
-theorem exchange_identity_of_useful_of_inputs
-    (h_scaleR_growth : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+private abbrev CancelScaleGrowth : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       (_hF : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
       (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (K : ℝ) (_hK : 1 ≤ K),
       ∃ c : ℝ, 0 < c ∧ ∀ t : ℝ, |t| ≤ K → ∀ r s : ℝ, 1 ≤ r → r ≤ s →
         c * (s / r) ^ (1 / 10 : ℝ) * scaleR μ r t ≤ scaleR μ s t ∧
         scaleR μ s t ≤ Real.sqrt (s / r) * scaleR μ r t ∧
-        c * s ^ (1 / 4 : ℝ) ≤ scaleR μ s t)
-    (h_measurable_siteX : ∀ (μ : PtNorm 1) (t : ℝ) (L d n : ℕ) (pr : LayerProblem) (bL : ℝ) (o :
+        c * s ^ (1 / 4 : ℝ) ≤ scaleR μ s t
+
+private abbrev CancelSiteXMeasurability : Prop :=
+    ∀ (μ : PtNorm 1) (t : ℝ) (L d n : ℕ) (pr : LayerProblem) (bL : ℝ) (o :
       Site),
       Measurable (fun ω : RSample => siteX μ t L d n pr bL ω o) ∧
-        Measurable (fun ω : RSample => siteXabs μ t L d n pr bL ω o))
-    (h_measurable_siteY : ∀ (μ : PtNorm 1) (t : ℝ) (L d : ℕ) (pr : LayerProblem) (o : Site),
-      Measurable (fun ω : RSample => siteY μ t L d pr ω o))
-    (h_mass_bound_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+        Measurable (fun ω : RSample => siteXabs μ t L d n pr bL ω o)
+
+private abbrev CancelSiteYMeasurability : Prop :=
+    ∀ (μ : PtNorm 1) (t : ℝ) (L d : ℕ) (pr : LayerProblem) (o : Site),
+      Measurable (fun ω : RSample => siteY μ t L d pr ω o)
+
+private abbrev CancelMassBound : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
       (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
       ∃ h₁ : ℝ, 0 < h₁ ∧ ∀ h₀ : ℝ, 0 < h₀ → h₀ < h₁ → ∃ B₁ : ℝ, ∀ B₀ : ℝ, B₁ ≤ B₀ →
@@ -134,8 +138,10 @@ theorem exchange_identity_of_useful_of_inputs
         ∑ o ∈ siteSet h₀ (k ^ 20) (k ^ 19) (respShift μ k t) pr.m,
             ∫ ω, siteLambda μ t (k ^ 19) (respShift μ k t) (k ^ 20) pr (lagWindow μ t B₀ (k ^ 20)
               (k ^ 19)) ω o ∂sampleLaw F ≤
-          C * ((k : ℝ) ^ 20) ^ ε)
-    (h_exists_list_none_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+          C * ((k : ℝ) ^ 20) ^ ε
+
+private abbrev CancelListSelection : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
       (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
       ∃ c₁ uStar : ℝ, 0 < c₁ ∧ 0 < uStar ∧ uStar ≤ 1 / 4 ∧
@@ -174,8 +180,10 @@ theorem exchange_identity_of_useful_of_inputs
           exchangeMass F μ t k h₀ B₀ pr (fun o ō => {z | firstSuccess (listLength h₀ k B) (fun j =>
             exchangeDecision F μ t k h₀ B₀ pr c₁ uStar ε Cε lam Z D h b o ō (pickedRadius h₀ k B s
             j)) z = listLength h₀ k B}.indicator 1) ≤
-            ENNReal.ofReal (C * ((k : ℝ) ^ 20) ^ (-c₄)))
-    (h_exchangeDecision_swap_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+            ENNReal.ofReal (C * ((k : ℝ) ^ 20) ^ (-c₄))
+
+private abbrev CancelDecisionSwap : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
       (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ)
       (h₀ : ℝ) (_hh₀ : 0 < h₀) (_hh₀' : h₀ < 1 / 10000)
@@ -211,8 +219,10 @@ theorem exchange_identity_of_useful_of_inputs
               pairVector μ t k h₀ B₀ pr o ō false (sampleOf false z) ∧
           |levelGap μ t (k ^ 19) pr (primaryField (sampleOf false (regionSwap (swapRegion μ t k D o
             r) (siteShift (k ^ 19) (respShift μ k t) o ō) z))) -
-              levelGap μ t (k ^ 19) pr (primaryField (sampleOf false z))| ≤ 4 * scaleR μ r t)
-    (h_matchChange_exists_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+              levelGap μ t (k ^ 19) pr (primaryField (sampleOf false z))| ≤ 4 * scaleR μ r t
+
+private abbrev CancelMatchingChanges : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
       (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
       ∀ c₁ uStar : ℝ, 0 < c₁ → 0 < uStar → uStar ≤ 1 / 4 → ∃ ε₀ : ℝ, 0 < ε₀ ∧
@@ -242,10 +252,9 @@ theorem exchange_identity_of_useful_of_inputs
               (siteShift (k ^ 19) (respShift μ k t) o ō)) CT)
           (E : Set (PairSample × Fresh)),
           IsMatchChange F μ t k h₀ B₀ pr c₁ uStar ε Cε lam Z Cpl Bpl D₁ D₀ D ξ ξ' b
-            ((2 : ℝ)⁻¹ ^ j) η pstar CT Sstar r o ō Test T E)
-    (F : Measure ℝ≥0) [IsProbabilityMeasure F]
-    (hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
-    (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
+            ((2 : ℝ)⁻¹ ^ j) η pstar CT Sstar r o ō Test T E
+
+private abbrev CancelIdentityEstimate (F : Measure ℝ≥0) (μ : PtNorm 1) : Prop :=
     ∃ h₁ : ℝ, 0 < h₁ ∧ ∀ h₀ : ℝ, 0 < h₀ → h₀ < h₁ → ∃ B₁ : ℝ, ∀ B₀ : ℝ, B₁ ≤ B₀ →
       ∃ c₂ C : ℝ, 0 < c₂ ∧ 0 < C ∧ ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 1 → ∀ x : ℝ, |x| ≤
         1 → ∀ pr : LayerProblem,
@@ -268,7 +277,18 @@ theorem exchange_identity_of_useful_of_inputs
             siteY μ t (k ^ 19) (respShift μ k t) pr (sampleOf false x) o *
               siteX μ t (k ^ 19) (respShift μ k t) (k ^ 20) (refProblem μ t (h₀ / 100) k)
                 (lagWindow μ t B₀ (k ^ 20) (k ^ 19)) (sampleOf true x) o') ∂pairLaw F| ≤
-        C * ((k : ℝ) ^ 20) ^ (-c₂) := by
+        C * ((k : ℝ) ^ 20) ^ (-c₂)
+
+private theorem cancel_identity_of_inputs
+    (h_scaleR_growth : CancelScaleGrowth)
+    (h_measurable_siteX : CancelSiteXMeasurability) (h_measurable_siteY : CancelSiteYMeasurability)
+    (h_mass_bound_of_useful : CancelMassBound) (h_exists_list_none_of_useful : CancelListSelection)
+    (h_exchangeDecision_swap_of_useful : CancelDecisionSwap)
+    (h_matchChange_exists_of_useful : CancelMatchingChanges)
+    (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
+    CancelIdentityEstimate F μ := by
   classical
   let : IsProbabilityMeasure (pairLaw F) := by unfold pairLaw; infer_instance
   obtain ⟨c, hc, growth⟩ := h_scaleR_growth F hU P hP μ hμ 1 le_rfl
@@ -452,5 +472,179 @@ theorem exchange_identity_of_useful_of_inputs
     (fun o ō => ∫ z in Bad o ō, W o ō z ∂pairLaw F)
     (by positivity : 0 ≤ δ / 2) hpair hProd hFailure).trans
       (cancel_pow_budget hn hc₄ hc hCM hC₄)
+
+/-- The exchange contract (pl:3533–3537), conditional on the published inputs. -/
+theorem exchange_identity_of_useful_of_inputs
+    (h_scaleR_growth : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+      (_hF : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+      (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (K : ℝ) (_hK : 1 ≤ K),
+      ∃ c : ℝ, 0 < c ∧ ∀ t : ℝ, |t| ≤ K → ∀ r s : ℝ, 1 ≤ r → r ≤ s →
+        c * (s / r) ^ (1 / 10 : ℝ) * scaleR μ r t ≤ scaleR μ s t ∧
+        scaleR μ s t ≤ Real.sqrt (s / r) * scaleR μ r t ∧
+        c * s ^ (1 / 4 : ℝ) ≤ scaleR μ s t)
+    (h_measurable_siteX : ∀ (μ : PtNorm 1) (t : ℝ) (L d n : ℕ) (pr : LayerProblem) (bL : ℝ) (o :
+      Site),
+      Measurable (fun ω : RSample => siteX μ t L d n pr bL ω o) ∧
+        Measurable (fun ω : RSample => siteXabs μ t L d n pr bL ω o))
+    (h_measurable_siteY : ∀ (μ : PtNorm 1) (t : ℝ) (L d : ℕ) (pr : LayerProblem) (o : Site),
+      Measurable (fun ω : RSample => siteY μ t L d pr ω o))
+    (h_mass_bound_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+      (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+      (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+      ∃ h₁ : ℝ, 0 < h₁ ∧ ∀ h₀ : ℝ, 0 < h₀ → h₀ < h₁ → ∃ B₁ : ℝ, ∀ B₀ : ℝ, B₁ ≤ B₀ →
+        ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, 0 < C ∧ ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 1 → ∀ x : ℝ,
+          |x| ≤ 1 → ∀ pr : LayerProblem,
+        pr.q = respTilt μ k t x →
+        respLayers (h₀ / 100) k ≤ pr.m → pr.m < 2 * respLayers (h₀ / 100) k →
+        (∀ J, (pr.grp J).Nonempty) →
+        (∀ J, ∀ y ∈ pr.grp J, |(y : ℝ)| ≤ ((k : ℝ) ^ 20) ^ (h₀ / 20000) * scaleW μ ((k : ℝ) ^ 20)
+          t) →
+        (∀ y ∈ pr.grp .A, ∀ y' ∈ pr.grp .B,
+          ((k : ℝ) ^ 20) ^ (-(h₀ / 20000)) * scaleW μ ((k : ℝ) ^ 20) t ≤ (y' : ℝ) - y) →
+        (∀ J, ∀ y ∈ pr.grp J, 0 ≤ pr.price J y) → (∀ J, ∃ y ∈ pr.grp J, pr.price J y = 0) →
+        (∀ o ∈ siteSet h₀ (k ^ 20) (k ^ 19) (respShift μ k t) pr.m,
+          Integrable (fun ω => siteLambda μ t (k ^ 19) (respShift μ k t) (k ^ 20) pr (lagWindow μ t
+            B₀ (k ^ 20) (k ^ 19)) ω o) (sampleLaw F)) ∧
+        ∑ o ∈ siteSet h₀ (k ^ 20) (k ^ 19) (respShift μ k t) pr.m,
+            ∫ ω, siteLambda μ t (k ^ 19) (respShift μ k t) (k ^ 20) pr (lagWindow μ t B₀ (k ^ 20)
+              (k ^ 19)) ω o ∂sampleLaw F ≤
+          C * ((k : ℝ) ^ 20) ^ ε)
+    (h_exists_list_none_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+      (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+      (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+      ∃ c₁ uStar : ℝ, 0 < c₁ ∧ 0 < uStar ∧ uStar ≤ 1 / 4 ∧
+      ∃ ε₀ : ℝ, 0 < ε₀ ∧ ε₀ ≤ 1 ∧ ∀ ε : ℝ, 0 < ε → ε < ε₀ →
+      ∃ Cε₀ : ℝ, 0 < Cε₀ ∧ ∀ Cε : ℝ, Cε₀ ≤ Cε →
+      ∃ lam₀ : ℝ, 0 < lam₀ ∧ ∀ lam : ℝ, 0 < lam → lam ≤ lam₀ →
+      ∃ h₁ : ℝ, 0 < h₁ ∧ h₁ ≤ 1 / 10000 ∧ ∀ h₀ : ℝ, 0 < h₀ → h₀ < h₁ →
+      ∃ B₀bar : ℝ, 0 < B₀bar ∧ ∀ B₀ : ℝ, B₀bar ≤ B₀ →
+      ∃ Z : ℝ, 1 ≤ Z ∧ ∃ Cpl Bpl D₁ : ℝ, 0 < Cpl ∧ 0 < Bpl ∧ 1 ≤ D₁ ∧
+      ∀ D₀ D : ℝ, D₁ ≤ D₀ → D₀ + 2 ≤ D → ∃ ξ : ℝ, 0 < ξ ∧ ξ ≤ 1 ∧ ∀ b : ℝ, 0 < b → b < 1 / 4 →
+      ∃ ξ' : ℝ, 0 < ξ' ∧ ξ' ≤ 1 ∧ ∃ hbar : ℝ, 0 < hbar ∧ ∀ h : ℝ, 0 < h → h ≤ hbar → h < 1 / 16 →
+        (∃ j : ℕ, h = (2 : ℝ)⁻¹ ^ j) →
+      ∃ η : ℝ, 0 < η ∧ ∀ (pstar : ℝ) (CT : ℝ≥0∞), 0 < pstar → CT ≠ ⊤ → ∃ B₁ : ℕ, 1 ≤ B₁ ∧
+      ∀ B : ℕ, B₁ ≤ B →
+      ∃ c₄ C : ℝ, 0 < c₄ ∧ 0 < C ∧ ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 1 → ∀ x : ℝ, |x| ≤
+        1 → ∀ pr : LayerProblem,
+        pr.q = respTilt μ k t x →
+        respLayers (h₀ / 100) k ≤ pr.m → pr.m < 2 * respLayers (h₀ / 100) k →
+        (∀ J, (pr.grp J).Nonempty) →
+        (∀ J, ∀ y ∈ pr.grp J, |(y : ℝ)| ≤ ((k : ℝ) ^ 20) ^ (h₀ / 20000) * scaleW μ ((k : ℝ) ^ 20)
+          t) →
+        (∀ y ∈ pr.grp .A, ∀ y' ∈ pr.grp .B,
+          ((k : ℝ) ^ 20) ^ (-(h₀ / 20000)) * scaleW μ ((k : ℝ) ^ 20) t ≤ (y' : ℝ) - y) →
+        (∀ J, ∀ y ∈ pr.grp J, 0 ≤ pr.price J y) → (∀ J, ∃ y ∈ pr.grp J, pr.price J y = 0) →
+        ∀ (Test : Site → Site → ℕ → Set PairSample)
+          (T : (o ō : Site) → (r : ℕ) → LocalChange (fun c : Bool × RCoord => coordLaw F c.2.1)
+            (pairRegion (changeRegion t r (scaleW μ r t) D (siteVertex (k ^ 19) (respShift μ k t)
+              o))
+              (siteShift (k ^ 19) (respShift μ k t) o ō)) CT)
+          (E : Site → Site → ℕ → Set (PairSample × Fresh)) (Sstar : ℕ → ℝ),
+          (∀ o ∈ siteSet h₀ (k ^ 20) (k ^ 19) (respShift μ k t) pr.m, ∀ ō ∈ siteSet h₀ (k ^ 20) (k
+            ^ 19) (respShift μ k t) (respLayers (h₀ / 100) k),
+            ∀ r ∈ markRadii h₀ k, IsMatchChange F μ t k h₀ B₀ pr c₁ uStar ε Cε lam Z Cpl Bpl D₁ D₀ D
+              ξ ξ' b h η pstar CT (Sstar r) r o ō (Test o ō r) (T o ō r) (E o ō r)) →
+        ∃ s : Fin (listLength h₀ k B) → Fin B,
+          exchangeMass F μ t k h₀ B₀ pr (fun o ō => {z | firstSuccess (listLength h₀ k B) (fun j =>
+            exchangeDecision F μ t k h₀ B₀ pr c₁ uStar ε Cε lam Z D h b o ō (pickedRadius h₀ k B s
+            j)) z = listLength h₀ k B}.indicator 1) ≤
+            ENNReal.ofReal (C * ((k : ℝ) ^ 20) ^ (-c₄)))
+    (h_exchangeDecision_swap_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+      (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+      (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ)
+      (h₀ : ℝ) (_hh₀ : 0 < h₀) (_hh₀' : h₀ < 1 / 10000)
+      (B₀ : ℝ) (_hB₀ : 0 < B₀),
+      ∀ c₁ uStar ε Cε lam Z Cpl Bpl D₁ D₀ D ξ ξ' b h : ℝ, 0 < c₁ → 0 < uStar → 0 < ε → 0 < Cε →
+      0 < lam → 1 ≤ Z → 0 < Cpl → 0 < Bpl → 1 ≤ D₁ → D₁ ≤ D₀ → D₀ + 2 ≤ D → 0 < ξ → 0 < ξ' →
+      0 < b → b < 1 / 4 → 0 < h → h < 1 / 16 → ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 1 →
+        ∀ x : ℝ, |x| ≤ 1 → ∀ pr : LayerProblem,
+        pr.q = respTilt μ k t x →
+        respLayers (h₀ / 100) k ≤ pr.m → pr.m < 2 * respLayers (h₀ / 100) k →
+        (∀ J, (pr.grp J).Nonempty) →
+        (∀ J, ∀ y ∈ pr.grp J, |(y : ℝ)| ≤ ((k : ℝ) ^ 20) ^ (h₀ / 20000) * scaleW μ ((k : ℝ) ^ 20)
+          t) →
+        (∀ y ∈ pr.grp .A, ∀ y' ∈ pr.grp .B,
+          ((k : ℝ) ^ 20) ^ (-(h₀ / 20000)) * scaleW μ ((k : ℝ) ^ 20) t ≤ (y' : ℝ) - y) →
+        (∀ J, ∀ y ∈ pr.grp J, 0 ≤ pr.price J y) → (∀ J, ∃ y ∈ pr.grp J, pr.price J y = 0) →
+      ∀ o ∈ siteSet h₀ (k ^ 20) (k ^ 19) (respShift μ k t) pr.m,
+      ∀ ō ∈ siteSet h₀ (k ^ 20) (k ^ 19) (respShift μ k t) (respLayers (h₀ / 100) k),
+      ∀ r ∈ markRadii h₀ k,
+        (∀ᵐ z ∂pairLaw F, regionSwap (swapRegion μ t k D o r) (siteShift (k ^ 19) (respShift μ k t)
+          o ō) z ∈ exchangeDecision F μ t k h₀ B₀ pr c₁ uStar ε Cε lam Z D h b o ō (r) ↔
+          z ∈ exchangeDecision F μ t k h₀ B₀ pr c₁ uStar ε Cε lam Z D h b o ō (r)) ∧
+        (∀ l ∈ markRadii h₀ k, (l : ℝ) ≤ h * r → ∀ᵐ z ∂pairLaw F,
+          regionSwap (swapRegion μ t k D o l) (siteShift (k ^ 19) (respShift μ k t) o ō) z ∈
+              exchangeDecision F μ t k h₀ B₀ pr c₁ uStar ε Cε lam Z D h b o ō (r) ↔
+            z ∈ exchangeDecision F μ t k h₀ B₀ pr c₁ uStar ε Cε lam Z D h b o ō (r)) ∧
+        ∀ᵐ z ∂pairLaw F, z ∈ exchangeDecision F μ t k h₀ B₀ pr c₁ uStar ε Cε lam Z D h b o ō (r) →
+          pairVector μ t k h₀ B₀ pr o ō false (sampleOf false (regionSwap (swapRegion μ t k D o r)
+            (siteShift (k ^ 19) (respShift μ k t) o ō) z)) =
+              pairVector μ t k h₀ B₀ pr o ō true (sampleOf true z) ∧
+          pairVector μ t k h₀ B₀ pr o ō true (sampleOf true (regionSwap (swapRegion μ t k D o r)
+            (siteShift (k ^ 19) (respShift μ k t) o ō) z)) =
+              pairVector μ t k h₀ B₀ pr o ō false (sampleOf false z) ∧
+          |levelGap μ t (k ^ 19) pr (primaryField (sampleOf false (regionSwap (swapRegion μ t k D o
+            r) (siteShift (k ^ 19) (respShift μ k t) o ō) z))) -
+              levelGap μ t (k ^ 19) pr (primaryField (sampleOf false z))| ≤ 4 * scaleR μ r t)
+    (h_matchChange_exists_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+      (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+      (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+      ∀ c₁ uStar : ℝ, 0 < c₁ → 0 < uStar → uStar ≤ 1 / 4 → ∃ ε₀ : ℝ, 0 < ε₀ ∧
+      ∀ ε : ℝ, 0 < ε → ε < ε₀ → ∀ Cε : ℝ, 0 < Cε → ∃ lam₀ : ℝ, 0 < lam₀ ∧
+      ∀ lam : ℝ, 0 < lam → lam ≤ lam₀ →
+      ∀ h₀ : ℝ, 0 < h₀ → h₀ < 1 / 10000 → ∀ B₀ : ℝ, 0 < B₀ → ∀ Cpl Bpl : ℝ, 0 < Cpl → 0 < Bpl →
+      ∀ Z : ℝ, 1 ≤ Z → ∀ D₁ : ℝ, 1 ≤ D₁ → ∃ D₀ D : ℝ, D₁ ≤ D₀ ∧ D₀ + 2 ≤ D ∧ 2 * D₁ + 2 < D ∧
+      ∀ ξ : ℝ, 0 < ξ → ξ ≤ 1 → ∃ b : ℝ, 0 < b ∧ b < 1 / 4 ∧
+      ∀ ξ' : ℝ, 0 < ξ' → ξ' ≤ 1 → ∃ j₀ : ℕ, 4 ≤ j₀ ∧ ∀ j : ℕ, j₀ ≤ j →
+      ∀ η : ℝ, 0 < η → ∃ (pstar : ℝ) (CT : ℝ≥0∞) (k₀ : ℕ), 0 < pstar ∧ CT ≠ ⊤ ∧
+      ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 1 → ∀ r ∈ markRadii h₀ k, ∃ Sstar : ℝ,
+      ∀ x : ℝ, |x| ≤ 1 → ∀ pr : LayerProblem,
+        pr.q = respTilt μ k t x →
+        respLayers (h₀ / 100) k ≤ pr.m → pr.m < 2 * respLayers (h₀ / 100) k →
+        (∀ J, (pr.grp J).Nonempty) →
+        (∀ J, ∀ y ∈ pr.grp J, |(y : ℝ)| ≤ ((k : ℝ) ^ 20) ^ (h₀ / 20000) * scaleW μ ((k : ℝ) ^ 20)
+          t) →
+        (∀ y ∈ pr.grp .A, ∀ y' ∈ pr.grp .B,
+          ((k : ℝ) ^ 20) ^ (-(h₀ / 20000)) * scaleW μ ((k : ℝ) ^ 20) t ≤ (y' : ℝ) - y) →
+        (∀ J, ∀ y ∈ pr.grp J, 0 ≤ pr.price J y) → (∀ J, ∃ y ∈ pr.grp J, pr.price J y = 0) →
+      ∀ o ∈ siteSet h₀ (k ^ 20) (k ^ 19) (respShift μ k t) pr.m,
+      ∀ ō ∈ siteSet h₀ (k ^ 20) (k ^ 19) (respShift μ k t) (respLayers (h₀ / 100) k),
+        ∃ (Test : Set PairSample)
+          (T : LocalChange (fun c : Bool × RCoord => coordLaw F c.2.1)
+            (pairRegion (changeRegion t r (scaleW μ r t) D (siteVertex (k ^ 19) (respShift μ k t)
+              o))
+              (siteShift (k ^ 19) (respShift μ k t) o ō)) CT)
+          (E : Set (PairSample × Fresh)),
+          IsMatchChange F μ t k h₀ B₀ pr c₁ uStar ε Cε lam Z Cpl Bpl D₁ D₀ D ξ ξ' b
+            ((2 : ℝ)⁻¹ ^ j) η pstar CT Sstar r o ō Test T E)
+    (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
+    ∃ h₁ : ℝ, 0 < h₁ ∧ ∀ h₀ : ℝ, 0 < h₀ → h₀ < h₁ → ∃ B₁ : ℝ, ∀ B₀ : ℝ, B₁ ≤ B₀ →
+      ∃ c₂ C : ℝ, 0 < c₂ ∧ 0 < C ∧ ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 1 → ∀ x : ℝ, |x| ≤
+        1 → ∀ pr : LayerProblem,
+      pr.q = respTilt μ k t x →
+      respLayers (h₀ / 100) k ≤ pr.m → pr.m < 2 * respLayers (h₀ / 100) k →
+      (∀ J, (pr.grp J).Nonempty) →
+      (∀ J, ∀ y ∈ pr.grp J, |(y : ℝ)| ≤ ((k : ℝ) ^ 20) ^ (h₀ / 20000) * scaleW μ ((k : ℝ) ^ 20) t) →
+      (∀ y ∈ pr.grp .A, ∀ y' ∈ pr.grp .B,
+        ((k : ℝ) ^ 20) ^ (-(h₀ / 20000)) * scaleW μ ((k : ℝ) ^ 20) t ≤ (y' : ℝ) - y) →
+      (∀ J, ∀ y ∈ pr.grp J, 0 ≤ pr.price J y) → (∀ J, ∃ y ∈ pr.grp J, pr.price J y = 0) →
+      ∀ φ : ℝ → ℝ, (∀ c, |φ c| ≤ 1) → LipschitzWith 1 φ →
+      |∑ o ∈ siteSet h₀ (k ^ 20) (k ^ 19) (respShift μ k t) pr.m, ∑ o' ∈ siteSet h₀ (k ^ 20) (k ^
+        19) (respShift μ k t) (respLayers (h₀ / 100) k),
+        ∫ x, φ (levelGap μ t (k ^ 19) pr (primaryField (sampleOf false x)) / scaleR μ ((k : ℝ) ^
+          20) t) *
+          (siteX μ t (k ^ 19) (respShift μ k t) (k ^ 20) pr (lagWindow μ t B₀ (k ^ 20) (k ^ 19))
+            (sampleOf false x) o *
+              siteY μ t (k ^ 19) (respShift μ k t) (refProblem μ t (h₀ / 100) k) (sampleOf true x)
+                o' -
+            siteY μ t (k ^ 19) (respShift μ k t) pr (sampleOf false x) o *
+              siteX μ t (k ^ 19) (respShift μ k t) (k ^ 20) (refProblem μ t (h₀ / 100) k)
+                (lagWindow μ t B₀ (k ^ 20) (k ^ 19)) (sampleOf true x) o') ∂pairLaw F| ≤
+        C * ((k : ℝ) ^ 20) ^ (-c₂) := by
+  exact cancel_identity_of_inputs h_scaleR_growth h_measurable_siteX h_measurable_siteY
+    h_mass_bound_of_useful h_exists_list_none_of_useful h_exchangeDecision_swap_of_useful
+    h_matchChange_exists_of_useful F hU P hP μ hμ
 
 end FPPCurvature

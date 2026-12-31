@@ -33,13 +33,13 @@ def closedBallIn {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ)) (x : Q) 
   Subtype.val ⁻¹' {y | len (y - (x : Fin n → ℝ)) ≤ r}
 
 /-- A good radius at `x` for the pair `m, ν`: `r > 0`, and the relative closed ball
-`B̄(x, r) ∩ Q` has positive finite `m`-mass and finite `ν`-mass. -/
+`B‾(x, r) ∩ Q` has positive finite `m`-mass and finite `ν`-mass. -/
 def GoodClosedBallRadius {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ))
     (m ν : Measure Q) (x : Q) (r : ℝ) : Prop :=
   0 < r ∧ 0 < m (Radon.closedBallIn Q x r) ∧
   m (Radon.closedBallIn Q x r) < ⊤ ∧ ν (Radon.closedBallIn Q x r) < ⊤
 
-/-- The real ratio `ν(B̄(x, r) ∩ Q) / m(B̄(x, r) ∩ Q)` on good radii `r` (spec `ratio`). -/
+/-- The real ratio `ν(B‾(x, r) ∩ Q) / m(B‾(x, r) ∩ Q)` on good radii `r` (spec `ratio`). -/
 noncomputable def closedBallRatio {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ))
     (m ν : Measure Q) (x : Q) (r : {r : ℝ // GoodClosedBallRadius Q m ν x r}) : ℝ :=
   ν.real (Radon.closedBallIn Q x r) / m.real (Radon.closedBallIn Q x r)

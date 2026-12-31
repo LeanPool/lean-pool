@@ -73,11 +73,12 @@ theorem longRoad_walk_agree
         ∀ᵐ x ∂(worldLaw P π.U BlockLabel),
           ∀ e ∈ ({(pairEnds L m c).1, (pairEnds L m c).2} : Set ℤ),
             ∀ u : ℝ,
-              (e : ℝ) - 2 ≤ (copyWalk π (longRoad g n) (completionWorld π L .primary x)).1.2 u →
-              (copyWalk π (longRoad g n) (completionWorld π L .primary x)).1.2 u ≤ (e : ℝ) + 2 →
-              (copyWalk π (longRoad g n) (completionWorld π L (.offer m c) x)).1.2 (u + longShift π
+              (e : ℝ) - 2 ≤ (copyWalk π (longRoad g n) (completionWorld π L .primary x)).val.2 u →
+              (copyWalk π (longRoad g n) (completionWorld π L .primary x)).val.2 u ≤ (e : ℝ) + 2 →
+              (copyWalk π (longRoad g n) (completionWorld π L (.offer m c) x)).val.2 (u +
+                  longShift π
                 L (.offer m c) e x) = (copyWalk π (longRoad g n) (completionWorld π L .primary
-                x)).1.2 u ∧
+                x)).val.2 u ∧
               walkPoint (copyWalk π (longRoad g n) (completionWorld π L (.offer m c) x)) (u +
                 longShift π L (.offer m c) e x) = walkPoint (copyWalk π (longRoad g n)
                 (completionWorld π L .primary x)) u := by

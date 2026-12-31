@@ -8,6 +8,7 @@ module
 public import LeanPool.ExoticFourSphere.Yamabe.Sobolev.HartleyKernel
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Analysis.Calculus.ParametricIntegral
+import Mathlib.MeasureTheory.Group.Integral
 
 /-!
 # Hartley coefficients of a partial derivative

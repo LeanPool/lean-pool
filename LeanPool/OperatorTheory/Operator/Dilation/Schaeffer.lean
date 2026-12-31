@@ -240,11 +240,11 @@ private def lpPointwiseEquiv
   map_add' _ _ := by
     apply lp.ext
     funext i
-    simp only [lpPointwiseForward_apply, lp.coeFn_add, Pi.add_apply, map_add]
+    simp only [lpPointwiseForward_apply, FunLike.coe_add, Pi.add_apply, map_add]
   map_smul' _ _ := by
     apply lp.ext
     funext i
-    simp only [lpPointwiseForward_apply, lp.coeFn_smul, Pi.smul_apply, map_smul,
+    simp only [lpPointwiseForward_apply, FunLike.coe_smul, Pi.smul_apply, map_smul,
       RingHom.id_apply]
   norm_map' := norm_lpPointwiseForward W
 
@@ -474,7 +474,9 @@ private theorem schaeffer_power_state
           pow_succ', mul_apply_eq_comp]
       · rw [schaefferOrbit_succ_apply, WithLp.toLp_snd]
         have hm1 : schaefferIntShift.symm (0 : ℤ) = -1 := rfl
-        rw [hm1, ihneg (-1) (by omega), map_zero]
+        have hJ_zero : (J : SchaefferNetworkFiber E →L[ℂ] SchaefferNetworkFiber E) 0 = 0 :=
+          map_zero _
+        rw [hm1, ihneg (-1) (by omega), hJ_zero]
         rfl
       · intro i hi
         rw [schaefferOrbit_succ_apply]

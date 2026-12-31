@@ -32,7 +32,7 @@ variable {p d : ℕ} [Fact p.Prime] {f : FpCoord p d → ℕ}
 
 theorem refined_space_le_original (x : (D.split hp hδ hsmall).flag.Node) :
     (D.refined hp hδ hsmall C hmod hcenter).representation.space x ≤
-      Φ.representation.space x.1.1.1.1 :=
+      Φ.representation.space x.val.val.1.val :=
   Augmented.representation_space_le_original (D.split hp hδ hsmall)
     (D.extra hp hδ hsmall) D.chain.direction hp (D.extra_antitone hp hδ hsmall) C hmod x
 
@@ -41,15 +41,15 @@ theorem refined_forget_map (x : (D.split hp hδ hsmall).flag.Node) (v : FpCoord 
     (Augmented.forget (D.split hp hδ hsmall) (D.extra hp hδ hsmall) D.chain.direction hp
       (D.extra_antitone hp hδ hsmall) C x).modp p
         ((D.refined hp hδ hsmall C hmod hcenter).representation.map x v) =
-      Φ.representation.map x.1.1.1.1 v :=
+      Φ.representation.map x.val.val.1.val v :=
   Augmented.forget_representation_map (D.split hp hδ hsmall)
     (D.extra hp hδ hsmall) D.chain.direction hp (D.extra_antitone hp hδ hsmall) C hmod x v hv
 
 /-- Every output node has level at least that of its original base. -/
 theorem refined_level_le (x : (D.split hp hδ hsmall).flag.Node) :
-    Φ.level x.1.1.1.1 ≤ (D.refined hp hδ hsmall C hmod hcenter).level x := by
+    Φ.level x.val.val.1.val ≤ (D.refined hp hδ hsmall C hmod hcenter).level x := by
   apply Φ.representation.level_le_of_space_le_of_factor
-    (D.refined hp hδ hsmall C hmod hcenter).representation x.1.1.1.1 x
+    (D.refined hp hδ hsmall C hmod hcenter).representation x.val.val.1.val x
     ((Augmented.forget (D.split hp hδ hsmall) (D.extra hp hδ hsmall) D.chain.direction hp
       (D.extra_antitone hp hδ hsmall) C x).modp p)
     (D.refined_space_le_original hp hδ hsmall C hmod hcenter x)
@@ -88,11 +88,11 @@ theorem first_direction_nonconstant (hcount : 0 < D.count) :
 /-- Each surviving lower node has strictly greater level than the old
 anchor as soon as at least one thin direction was selected. -/
 theorem lower_refined_level_lt (hcount : 0 < D.count)
-    (x : (D.split hp hδ hsmall).flag.Node) (hx : x.1.1.2 = 0) :
+    (x : (D.split hp hδ hsmall).flag.Node) (hx : x.val.val.2 = 0) :
     Φ.level anchor < (D.refined hp hδ hsmall C hmod hcenter).level x := by
-  have hbase : x.1.1.1.1 ≤ anchor := x.1.2 hx
+  have hbase : x.val.val.1.val ≤ anchor := x.val.property hx
   have hextra : 0 < D.extra hp hδ hsmall x := by
-    change 0 < (if x.1.1.2 = 0 then D.count else 0)
+    change 0 < (if x.val.val.2 = 0 then D.count else 0)
     rwa [ite_eq_left hx]
   apply Φ.representation.level_lt_of_nonconstant_factor_at_upper
     (D.refined hp hδ hsmall C hmod hcenter).representation hbase x

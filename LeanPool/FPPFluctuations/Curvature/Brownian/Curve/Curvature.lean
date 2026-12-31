@@ -84,9 +84,9 @@ private theorem curve_holder_mul {f g : ℝ → ℝ} {a b K : ℝ≥0} {s : Set 
   let B : ℝ≥0 := ⟨|g v|, abs_nonneg _⟩
   refine ⟨A * K + B * a, ?_⟩
   intro x hx y hy
-  rw [edist_nndist, edist_nndist x y, ← ENNReal.coe_rpow_of_nonneg _ b.coe_nonneg,
+  rw [eDist_nnDist, eDist_nnDist x y, ← ENNReal.coe_rpow_of_nonneg _ b.coe_nonneg,
     ← ENNReal.coe_mul, ENNReal.coe_le_coe, ← NNReal.coe_le_coe]
-  simp only [NNReal.coe_mul, NNReal.coe_add, NNReal.coe_rpow, coe_nndist, Real.dist_eq]
+  simp only [NNReal.coe_mul, NNReal.coe_add, NNReal.coe_rpow, coe_nnDist, Real.dist_eq]
   have hfd := hf.dist_le hx hy
   have hgd := hg.dist_le hx hy
   simp only [Real.dist_eq] at hfd hgd

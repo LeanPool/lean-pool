@@ -97,8 +97,8 @@ theorem exists_principalSymbols_openExtension {m : ℝ}
   have hD' : IsCompact D' := by
     let : CompactSpace D := isCompact_iff_compactSpace.mp hD
     apply isCompact_range
-    exact continuous_subtype_val.comp (e.continuous.comp
-      (continuous_subtype_val.subtype_mk (fun x : D ↦ hDU x.property)))
+    exact continuous_subtypeVal.comp (e.continuous.comp
+      (continuous_subtypeVal.subtype_mk (fun x : D ↦ hDU x.property)))
   have hD'V : D' ⊆ (V : Set N) := by
     rintro y ⟨x, rfl⟩
     exact (e ⟨x.val, hDU x.property⟩).property
@@ -125,7 +125,7 @@ theorem exists_principalSymbols_openExtension {m : ℝ}
   have hχUone : ∀ᶠ x : U in 𝓝ˢ ((Subtype.val : U → M) ⁻¹' D), χ x.val = 1 := by
     apply eventually_nhdsSet_iff_forall.mpr
     intro x hx
-    exact (continuous_subtype_val.tendsto x).eventually
+    exact (continuous_subtypeVal.tendsto x).eventually
       (eventually_nhdsSet_iff_forall.mp hχone x.val hx)
   have hmatch (v : smoothSections (n := n) (r := G.rank) G.Fiber) :
       ∀ᶠ x : U in 𝓝ˢ ((Subtype.val : U → M) ⁻¹' D),

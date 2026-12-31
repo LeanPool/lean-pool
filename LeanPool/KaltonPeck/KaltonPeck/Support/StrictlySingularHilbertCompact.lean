@@ -329,7 +329,7 @@ private theorem not_strictlySingular_of_uniform_orthogonal_tail
     intro n
     apply ContinuousLinearMap.ext
     intro c
-    apply Subtype.ext
+    apply lp.ext
     funext k
     by_cases hkn : k = n
     · subst k
@@ -350,7 +350,7 @@ private theorem not_strictlySingular_of_uniform_orthogonal_tail
     rw [map_smul]
     have hDsingle :
         D (lp.single 2 n c) = lp.single 2 n (c * a n) := by
-      apply Subtype.ext
+      apply lp.ext
       funext k
       by_cases hkn : k = n
       · subst k

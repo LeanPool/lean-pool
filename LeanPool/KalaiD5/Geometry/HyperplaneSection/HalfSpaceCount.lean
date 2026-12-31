@@ -72,7 +72,7 @@ private theorem natCard_rank_inter_halfSpace_aux (hX : PolytopeSet X)
     have : y ∈ (Q : Set E) := h ▸ ⟨hy, hgy.le⟩
     exact hgy.ne' (Q.isFaceOf.isExtreme.subset this).2
   have hcoe : ∀ {a b : {Q : Face (X ∩ {x | δ ≤ g x}) // Q.rank = k ∧ φ Q}}, a = b →
-      (a.1 : Set E) = b.1 := fun h ↦ by rw [h]
+      (a.val : Set E) = b.val := fun h ↦ by rw [h]
   constructor
   · rintro (⟨K₁, hk₁, hup₁, hφ₁⟩ | ⟨Q₁, hk₁, hφ₁⟩) (⟨K₂, hk₂, hup₂, hφ₂⟩ | ⟨Q₂, hk₂, hφ₂⟩) h
     · have := K₁.isFaceOf.eq_of_inter_halfSpace_eq K₂.isFaceOf hup₁ (hcoe h)

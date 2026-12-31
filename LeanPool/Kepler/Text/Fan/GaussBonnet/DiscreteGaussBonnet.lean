@@ -1701,7 +1701,7 @@ theorem numberOfComponents_hypermapOfFan_eq_one {V : Set V3} {E : Set (Set V3)}
     (hfan : FAN 0 V E) (hcard : ∀ v ∈ V, 1 < (setOfEdge v V E).ncard) (h80 : fan80 0 V E) :
     (hypermapOfFan 0 V E hfan).numberOfComponents = 1 := by
   set H := hypermapOfFan 0 V E hfan
-  obtain ⟨v0, hv0⟩ := Set.nonempty_iff_ne_empty.mpr hfan.2.2.1.2
+  obtain ⟨v0, hv0⟩ := Set.ne_empty_iff_nonempty.mp hfan.2.2.1.2
   obtain ⟨w0, hw0⟩ := (Set.ncard_pos (remark_finite_fan1 v0 V E hfan.2.2.1.1)).mp (by
     have hcount := hcard v0 hv0
     omega)

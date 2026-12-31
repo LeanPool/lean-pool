@@ -36,15 +36,15 @@ private theorem profileP2Fun_eq_finitePathMass_terminal
     (A : Finset Site) (hνA : ∀ w ∉ A, ν w = 0) (ω : Disorder) :
     profileP2Fun β a b ν f ω =
       PolymerCalculus.finitePathMass β a (b - a)
-        (fun w : {y // y ∈ A} => w.1)
+        (fun w : {y // y ∈ A} => w.val)
         (fun p : {y // y ∈ A} × (Fin (b - a) → Fin 4) =>
-          (ν p.1.1 * ((4 : ℝ)⁻¹ ^ (b - a)) *
-            f (walkPosition p.1.1 p.2 (b - a)))) ω := by
+          (ν p.1.val * ((4 : ℝ)⁻¹ ^ (b - a)) *
+            f (walkPosition p.1.val p.2 (b - a)))) ω := by
   classical
   let Starts := {y // y ∈ A}
-  let w : Starts → Site := fun y => y.1
+  let w : Starts → Site := fun y => y.val
   let c : Starts × (Fin (b - a) → Fin 4) → ℝ := fun p =>
-    ν p.1.1 * ((4 : ℝ)⁻¹ ^ (b - a)) * f (walkPosition p.1.1 p.2 (b - a))
+    ν p.1.val * ((4 : ℝ)⁻¹ ^ (b - a)) * f (walkPosition p.1.val p.2 (b - a))
   have hprofile : profileP2Fun β a b ν f ω =
       ∑ y ∈ A, ν y * ∑ s : Fin (b - a) → Fin 4,
         (4 : ℝ)⁻¹ ^ (b - a) * Polymer.pathWeight β a y s ω *
@@ -64,16 +64,16 @@ private theorem profileP2Fun_eq_finitePathMass_terminal
     (∑ y ∈ A, ν y * ∑ s : Fin (b - a) → Fin 4,
         (4 : ℝ)⁻¹ ^ (b - a) * Polymer.pathWeight β a y s ω *
           f (walkPosition y s (b - a))) =
-      ∑ y ∈ A.attach, ν y.1 * ∑ s : Fin (b - a) → Fin 4,
-        (4 : ℝ)⁻¹ ^ (b - a) * Polymer.pathWeight β a y.1 s ω *
-          f (walkPosition y.1 s (b - a)) := by
+      ∑ y ∈ A.attach, ν y.val * ∑ s : Fin (b - a) → Fin 4,
+        (4 : ℝ)⁻¹ ^ (b - a) * Polymer.pathWeight β a y.val s ω *
+          f (walkPosition y.val s (b - a)) := by
             exact (Finset.sum_attach A (fun y => ν y *
               ∑ s : Fin (b - a) → Fin 4,
                 (4 : ℝ)⁻¹ ^ (b - a) * Polymer.pathWeight β a y s ω *
                   f (walkPosition y s (b - a)))).symm
-    _ = ∑ y : Starts, ν y.1 * ∑ s : Fin (b - a) → Fin 4,
-          (4 : ℝ)⁻¹ ^ (b - a) * Polymer.pathWeight β a y.1 s ω *
-          f (walkPosition y.1 s (b - a)) := by
+    _ = ∑ y : Starts, ν y.val * ∑ s : Fin (b - a) → Fin 4,
+          (4 : ℝ)⁻¹ ^ (b - a) * Polymer.pathWeight β a y.val s ω *
+          f (walkPosition y.val s (b - a)) := by
             rw [← hstart]
     _ = ∑ y : Starts, ∑ s : Fin (b - a) → Fin 4,
         c (y, s) * Real.exp (PolymerCalculus.pathEnergy β a (w y) s ω) := by
@@ -95,9 +95,9 @@ private theorem integrable_log_profileP2Fun_terminal
     Integrable (fun ω => Real.log (profileP2Fun β a b ν f ω)) disorderLaw := by
   classical
   let Starts := {y // y ∈ A}
-  let w : Starts → Site := fun y => y.1
+  let w : Starts → Site := fun y => y.val
   let c : Starts × (Fin (b - a) → Fin 4) → ℝ := fun p =>
-    ν p.1.1 * ((4 : ℝ)⁻¹ ^ (b - a)) * f (walkPosition p.1.1 p.2 (b - a))
+    ν p.1.val * ((4 : ℝ)⁻¹ ^ (b - a)) * f (walkPosition p.1.val p.2 (b - a))
   have hc : ∀ p, 0 ≤ c p := by
     intro p
     dsimp [c]
@@ -168,9 +168,9 @@ theorem profileP2Fun_pos_terminal
     0 < profileP2Fun β a b ν f ω := by
   classical
   let Starts := {y // y ∈ A}
-  let w : Starts → Site := fun y => y.1
+  let w : Starts → Site := fun y => y.val
   let c : Starts × (Fin (b - a) → Fin 4) → ℝ := fun p =>
-    ν p.1.1 * ((4 : ℝ)⁻¹ ^ (b - a)) * f (walkPosition p.1.1 p.2 (b - a))
+    ν p.1.val * ((4 : ℝ)⁻¹ ^ (b - a)) * f (walkPosition p.1.val p.2 (b - a))
   have hc : ∀ p, 0 ≤ c p := by
     intro p
     dsimp [c]

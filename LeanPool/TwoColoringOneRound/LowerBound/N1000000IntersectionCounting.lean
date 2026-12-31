@@ -60,7 +60,7 @@ abbrev DirIdx := N1000000StructureConstants.DirIdx
 
 /-- The actual intersection fiber: vertices `v` with base-type `a` and relative-type `d` to `u`. -/
 def Inter {k : DirIdx} (u : BaseOrbit k) (a d : DirIdx) : Type :=
-  { v : V // dirMask baseVertex v = maskAt a ∧ dirMask v u.1 = maskAt d }
+  { v : V // dirMask baseVertex v = maskAt a ∧ dirMask v u.val = maskAt d }
 
 noncomputable instance {k : DirIdx} (u : BaseOrbit k) (a d : DirIdx) : Fintype (Inter u a d) := by
   dsimp [Inter]
@@ -84,7 +84,7 @@ theorem card_freeCoord (a d : DirIdx) :
 
 /-- The symbols occupying the free coordinates of a base orbit. -/
 noncomputable def freeSyms {k : DirIdx} (u : BaseOrbit k) : Finset SymN :=
-  (Finset.univ : Finset (FreeCol k)).image (fun j => u.1.1 j.1)
+  (Finset.univ : Finset (FreeCol k)).image (fun j => u.val.val j.val)
 
 private lemma freeSyms_disjoint_baseSet {k : DirIdx} (u : BaseOrbit k) :
     Disjoint (freeSyms (k := k) u) baseSet := by
@@ -92,22 +92,22 @@ private lemma freeSyms_disjoint_baseSet {k : DirIdx} (u : BaseOrbit k) :
   refine Finset.disjoint_left.2 ?_
   intro x hxFree hxBase
   -- If `x ∈ baseSet`, then `x.1 < 3`.
-  have hxlt : x.1 < 3 := by
+  have hxlt : x.val < 3 := by
     have : x = s0 ∨ x = s1 ∨ x = s2 := by simpa [baseSet] using hxBase
     rcases this with rfl | rfl | rfl <;> decide
   -- But `x ∈ freeSyms` comes from some free column, hence `x.1 ≥ 3`.
   rcases Finset.mem_image.1 hxFree with ⟨j, _hjUniv, rfl⟩
-  have hxge : 3 ≤ (u.1.1 j.1).1 := baseOrbit_freeCoord_outside (u := u) j
+  have hxge : 3 ≤ (u.val.val j.val).val := baseOrbit_freeCoord_outside (u := u) j
   exact (Nat.not_lt_of_ge hxge hxlt).elim
 
 private lemma card_freeSyms {k : DirIdx} (u : BaseOrbit k) :
     (freeSyms (k := k) u).card = Fintype.card (FreeCol k) := by
   classical
   -- The map `j ↦ u_j` is injective on `FreeCol k` since `u` is an injective triple.
-  have hinj : Function.Injective (fun j : FreeCol k => u.1.1 j.1) := fun a b hab =>
-    Subtype.ext (u.1.2 hab)
+  have hinj : Function.Injective (fun j : FreeCol k => u.val.val j.val) := fun a b hab =>
+    Subtype.ext (u.val.property hab)
   simpa [freeSyms] using Finset.card_image_of_injective
-    (s := (Finset.univ : Finset (FreeCol k))) (f := fun j : FreeCol k => u.1.1 j.1) hinj
+    (s := (Finset.univ : Finset (FreeCol k))) (f := fun j : FreeCol k => u.val.val j.val) hinj
 
 private lemma card_usedSet {k : DirIdx} (u : BaseOrbit k) :
     (baseSet ∪ freeSyms (k := k) u).card = 3 + freeCols (maskAt k) := by
@@ -161,14 +161,14 @@ For `u : BaseOrbit k`, we show `card (Inter u a d) = N k a d`, where `N` is the 
 structure-constant formula from `N1000000StructureConstants`.
 -/
 
-private lemma not_mem_baseSet_of_ge_three {x : SymN} (hx : 3 ≤ x.1) : x ∉ baseSet := by
+private lemma not_mem_baseSet_of_ge_three {x : SymN} (hx : 3 ≤ x.val) : x ∉ baseSet := by
   intro hxmem
   have hmem : x = s0 ∨ x = s1 ∨ x = s2 := by simpa [baseSet] using hxmem
-  have hxlt : x.1 < 3 := by rcases hmem with rfl | rfl | rfl <;> decide
+  have hxlt : x.val < 3 := by rcases hmem with rfl | rfl | rfl <;> decide
   exact (Nat.not_lt_of_ge hx hxlt).elim
 
-private lemma sym_mem_baseSet_of_lt_three {x : SymN} (hx : x.1 < 3) : x ∈ baseSet := by
-  have hx3 : x.1 = 0 ∨ x.1 = 1 ∨ x.1 = 2 := by omega
+private lemma sym_mem_baseSet_of_lt_three {x : SymN} (hx : x.val < 3) : x ∈ baseSet := by
+  have hx3 : x.val = 0 ∨ x.val = 1 ∨ x.val = 2 := by omega
   rcases hx3 with h | h | h
   · have : x = s0 := Fin.ext (by simp [h])
     simp [this, baseSet]
@@ -177,55 +177,55 @@ private lemma sym_mem_baseSet_of_lt_three {x : SymN} (hx : x.1 < 3) : x ∈ base
   · have : x = s2 := Fin.ext (by simp [h])
     simp [this, baseSet]
 
-private lemma ge_three_of_not_mem_baseSet {x : SymN} (hx : x ∉ baseSet) : 3 ≤ x.1 := by
+private lemma ge_three_of_not_mem_baseSet {x : SymN} (hx : x ∉ baseSet) : 3 ≤ x.val := by
   by_contra hge
-  have hxlt : x.1 < 3 := Nat.lt_of_not_ge hge
+  have hxlt : x.val < 3 := Nat.lt_of_not_ge hge
   exact hx (sym_mem_baseSet_of_lt_three (x := x) hxlt)
 
 /-- Bridge the `(i,j)` bit of `dirMask u v = maskAt d` to the `rowMatch`/coordinate relation. -/
 private lemma decide_eq_decide_of_dirMask {u v : V} {d : DirIdx} (h : dirMask u v = maskAt d)
-    (i j : Fin 3) : decide (u.1 i = v.1 j) = decide (rowMatch (maskAt d) i = some j) := by
-  have hd : (dirMask u v).testBit (i.1 * 3 + j.1) = decide (u.1 i = v.1 j) := by
+    (i j : Fin 3) : decide (u.val i = v.val j) = decide (rowMatch (maskAt d) i = some j) := by
+  have hd : (dirMask u v).testBit (i.val * 3 + j.val) = decide (u.val i = v.val j) := by
     simp [dirMask_testBit]
-  have hm : (maskAt d).testBit (i.1 * 3 + j.1) = decide (rowMatch (maskAt d) i = some j) :=
+  have hm : (maskAt d).testBit (i.val * 3 + j.val) = decide (rowMatch (maskAt d) i = some j) :=
     maskAt_testBit_eq_decide_rowMatch (d := d) (i := i) (j := j)
   rw [← hd, ← hm, h]
 
 private lemma eq_of_dirMask_rowMatch {u v : V} {d : DirIdx} (h : dirMask u v = maskAt d)
-    {i j : Fin 3} (hrow : rowMatch (maskAt d) i = some j) : u.1 i = v.1 j := by
+    {i j : Fin 3} (hrow : rowMatch (maskAt d) i = some j) : u.val i = v.val j := by
   apply of_decide_eq_true
   simp [decide_eq_decide_of_dirMask h i j, hrow]
 
 private lemma ne_of_dirMask_rowMatch_none {u v : V} {d : DirIdx} (h : dirMask u v = maskAt d)
-    {i : Fin 3} (hrow : rowMatch (maskAt d) i = none) : ∀ j : Fin 3, u.1 i ≠ v.1 j := by
+    {i : Fin 3} (hrow : rowMatch (maskAt d) i = none) : ∀ j : Fin 3, u.val i ≠ v.val j := by
   intro j
-  have : decide (u.1 i = v.1 j) = false := by simp [decide_eq_decide_of_dirMask h i j, hrow]
+  have : decide (u.val i = v.val j) = false := by simp [decide_eq_decide_of_dirMask h i j, hrow]
   exact decide_eq_false_iff_not.1 this
 
 private lemma u_coord_mem_usedSet {k : DirIdx} (u : BaseOrbit k) (j : Fin 3) :
-    u.1.1 j ∈ (baseSet ∪ freeSyms (k := k) u) := by
+    u.val.val j ∈ (baseSet ∪ freeSyms (k := k) u) := by
   classical
   by_cases hcol : colMatch (maskAt k) j = none
   · -- `j` is a free column, so `u_j ∈ freeSyms`.
-    have : u.1.1 j ∈ freeSyms (k := k) u := by
+    have : u.val.val j ∈ freeSyms (k := k) u := by
       let jf : FreeCol k := ⟨j, hcol⟩
       refine Finset.mem_image.2 ?_
       exact ⟨jf, Finset.mem_univ jf, rfl⟩
     exact Finset.mem_union_right _ this
   · -- `j` is fixed, so `u_j` is one of the base symbols.
     rcases (Option.ne_none_iff_exists').1 hcol with ⟨i, hi⟩
-    have hEq : u.1.1 j = baseVertex.1 i := by
+    have hEq : u.val.val j = baseVertex.val i := by
       simpa using (base_eq_of_colMatch (k := k) (u := u) (j := j) (i := i) (h := hi))
-    have hmem : baseVertex.1 i ∈ baseSet := by
+    have hmem : baseVertex.val i ∈ baseSet := by
       fin_cases i <;> simp [baseVertex, baseTuple, baseSet, s0, s1, s2]
     simp_all
 
 private lemma availFor_ne_u_coord {k : DirIdx} (u : BaseOrbit k) (x : AvailFor u) (j : Fin 3) :
-    x.1 ≠ u.1.1 j := by
+    x.val ≠ u.val.val j := by
   intro hEq
-  have hxmem : x.1 ∈ (baseSet ∪ freeSyms (k := k) u) := by
+  have hxmem : x.val ∈ (baseSet ∪ freeSyms (k := k) u) := by
     simpa [hEq] using u_coord_mem_usedSet (k := k) u j
-  exact x.2 hxmem
+  exact x.property hxmem
 
 private lemma consistentAt_of_consistent {k a d : DirIdx}
     (h : consistent (maskAt k) (maskAt a) (maskAt d) = true) (j : Fin 3) :
@@ -241,9 +241,9 @@ private lemma consistentAt_of_consistent {k a d : DirIdx}
   · simpa using h'.2
 
 private lemma rowMatch_baseOrbit_of_eq {k : DirIdx} (u : BaseOrbit k) {i j : Fin 3}
-    (hEq : baseVertex.1 i = u.1.1 j) : rowMatch (maskAt k) i = some j := by
+    (hEq : baseVertex.val i = u.val.val j) : rowMatch (maskAt k) i = some j := by
   apply of_decide_eq_true
-  simp [← decide_eq_decide_of_dirMask u.2 i j, hEq]
+  simp [← decide_eq_decide_of_dirMask u.property i j, hEq]
 
 private lemma consistent_of_inter {k : DirIdx} (u : BaseOrbit k) (a d : DirIdx) (w : Inter u a d) :
     consistent (maskAt k) (maskAt a) (maskAt d) = true := by
@@ -251,38 +251,39 @@ private lemma consistent_of_inter {k : DirIdx} (u : BaseOrbit k) (a d : DirIdx) 
   -- Show `consistentAt ... j = true` for each coordinate.
   have hAt : ∀ j : Fin 3, consistentAt (maskAt k) (maskAt a) (maskAt d) j = true := by
     intro j
-    have hbase : dirMask baseVertex w.1 = maskAt a := w.2.1
-    have hrel : dirMask w.1 u.1 = maskAt d := w.2.2
+    have hbase : dirMask baseVertex w.val = maskAt a := w.property.1
+    have hrel : dirMask w.val u.val = maskAt d := w.property.2
     cases hcol : colMatch (maskAt a) j with
     | some i =>
         cases hrow : rowMatch (maskAt d) j with
         | none =>
             -- Need `rowMatch k i = none`.
-            have hvj : w.1.1 j = baseVertex.1 i := by
+            have hvj : w.val.val j = baseVertex.val i := by
               simpa using
-                (base_eq_of_colMatch (k := a) (u := ⟨w.1, hbase⟩) (j := j) (i := i) (h := hcol))
+                (base_eq_of_colMatch (k := a) (u := ⟨w.val, hbase⟩) (j := j) (i := i) (h := hcol))
             by_cases hk : rowMatch (maskAt k) i = none
             · simp [consistentAt, hcol, hrow, hk]
             · exfalso
               rcases (Option.ne_none_iff_exists').1 hk with ⟨l, hl⟩
-              have hubase : baseVertex.1 i = u.1.1 l := by
+              have hubase : baseVertex.val i = u.val.val l := by
                 have :=
-                  eq_of_dirMask_rowMatch (u := baseVertex) (v := u.1) (d := k)
-                    (h := u.2) (i := i) (j := l) hl
+                  eq_of_dirMask_rowMatch (u := baseVertex) (v := u.val) (d := k)
+                    (h := u.property) (i := i) (j := l) hl
                 simpa [eq_comm] using this
-              have hwul : w.1.1 j = u.1.1 l := by simp [hvj, hubase]
+              have hwul : w.val.val j = u.val.val l := by simp [hvj, hubase]
               have hne :=
-                ne_of_dirMask_rowMatch_none (u := w.1) (v := u.1) (d := d) (h := hrel) (i := j) hrow
+                ne_of_dirMask_rowMatch_none (u := w.val) (v := u.val) (d := d) (h := hrel) (i :=
+                    j) hrow
               exact (hne l) hwul
         | some l =>
             -- Need `rowMatch k i = some l`.
-            have hvj : w.1.1 j = baseVertex.1 i := by
+            have hvj : w.val.val j = baseVertex.val i := by
               simpa using
-                (base_eq_of_colMatch (k := a) (u := ⟨w.1, hbase⟩) (j := j) (i := i) (h := hcol))
-            have hvu : w.1.1 j = u.1.1 l :=
-              eq_of_dirMask_rowMatch (u := w.1) (v := u.1) (d := d) (h := hrel)
+                (base_eq_of_colMatch (k := a) (u := ⟨w.val, hbase⟩) (j := j) (i := i) (h := hcol))
+            have hvu : w.val.val j = u.val.val l :=
+              eq_of_dirMask_rowMatch (u := w.val) (v := u.val) (d := d) (h := hrel)
                 (i := j) (j := l) hrow
-            have hubase : baseVertex.1 i = u.1.1 l := by simpa [hvj] using hvu
+            have hubase : baseVertex.val i = u.val.val l := by simpa [hvj] using hvu
             have hk : rowMatch (maskAt k) i = some l := rowMatch_baseOrbit_of_eq (u := u) hubase
             simp [consistentAt, hcol, hrow, hk]
     | none =>
@@ -294,16 +295,16 @@ private lemma consistent_of_inter {k : DirIdx} (u : BaseOrbit k) (a d : DirIdx) 
             by_cases hk : colMatch (maskAt k) l = none
             · simp [consistentAt, hcol, hrow, hk]
             · rcases (Option.ne_none_iff_exists').1 hk with ⟨i, hi⟩
-              have hubase : u.1.1 l = baseVertex.1 i := by
+              have hubase : u.val.val l = baseVertex.val i := by
                 simpa using (base_eq_of_colMatch (k := k) (u := u) (j := l) (i := i) (h := hi))
-              have hvu : w.1.1 j = u.1.1 l :=
-                eq_of_dirMask_rowMatch (u := w.1) (v := u.1) (d := d)
+              have hvu : w.val.val j = u.val.val l :=
+                eq_of_dirMask_rowMatch (u := w.val) (v := u.val) (d := d)
                   (h := hrel) (i := j) (j := l) hrow
-              have hvbase : w.1.1 j = baseVertex.1 i := by simp [hvu, hubase]
-              have hwge : 3 ≤ (w.1.1 j).1 := by
-                exact baseOrbit_freeCoord_outside (u := ⟨w.1, hbase⟩) ⟨j, hcol⟩
-              have hlt : (baseVertex.1 i).1 < 3 := by fin_cases i <;> decide
-              have : (w.1.1 j).1 < 3 := by simpa [hvbase] using hlt
+              have hvbase : w.val.val j = baseVertex.val i := by simp [hvu, hubase]
+              have hwge : 3 ≤ (w.val.val j).val := by
+                exact baseOrbit_freeCoord_outside (u := ⟨w.val, hbase⟩) ⟨j, hcol⟩
+              have hlt : (baseVertex.val i).val < 3 := by fin_cases i <;> decide
+              have : (w.val.val j).val < 3 := by simpa [hvbase] using hlt
               exact (Nat.not_lt_of_ge hwge this).elim
   -- Combine the three coordinate facts into `consistent = true`.
   simpa [consistent] using
@@ -315,11 +316,12 @@ private lemma consistent_of_inter {k : DirIdx} (u : BaseOrbit k) (a d : DirIdx) 
 /-- Imported auxiliary declaration for the 2-coloring one-round formalization. -/
 abbrev AvailFrom3 := N1000000OrbitCounting.AvailFrom3
 
-private lemma availFor_ge_three {k : DirIdx} (u : BaseOrbit k) (x : AvailFor u) : 3 ≤ x.1.1 := by
-  have hx : x.1 ∉ baseSet := by
+private lemma availFor_ge_three {k : DirIdx} (u : BaseOrbit k) (x : AvailFor u) : 3 ≤
+    x.val.val := by
+  have hx : x.val ∉ baseSet := by
     intro hxMem
-    exact x.2 (by simp [hxMem])
-  exact ge_three_of_not_mem_baseSet (x := x.1) hx
+    exact x.property (by simp [hxMem])
+  exact ge_three_of_not_mem_baseSet (x := x.val) hx
 
 private theorem rowMatch_maskAt_inj (d : DirIdx) {i₁ i₂ j : Fin 3} :
     rowMatch (maskAt d) i₁ = some j → rowMatch (maskAt d) i₂ = some j → i₁ = i₂ := by
@@ -336,28 +338,28 @@ noncomputable def encodeInter {k : DirIdx} (u : BaseOrbit k) (a d : DirIdx) (w :
     FreeCoord a d ↪ AvailFor u := by
   classical
   refine ⟨fun j => ?_, ?_⟩
-  · refine ⟨w.1.1 j.1, ?_⟩
-    have hbase : dirMask baseVertex w.1 = maskAt a := w.2.1
-    have hrel : dirMask w.1 u.1 = maskAt d := w.2.2
-    have hwge : 3 ≤ (w.1.1 j.1).1 :=
-      baseOrbit_freeCoord_outside (u := ⟨w.1, hbase⟩) ⟨j.1, j.2.1⟩
-    have hnotBase : w.1.1 j.1 ∉ baseSet :=
-      private_decl% (not_mem_baseSet_of_ge_three (x := w.1.1 j.1) hwge)
+  · refine ⟨w.val.val j.val, ?_⟩
+    have hbase : dirMask baseVertex w.val = maskAt a := w.property.1
+    have hrel : dirMask w.val u.val = maskAt d := w.property.2
+    have hwge : 3 ≤ (w.val.val j.val).val :=
+      baseOrbit_freeCoord_outside (u := ⟨w.val, hbase⟩) ⟨j.val, j.property.1⟩
+    have hnotBase : w.val.val j.val ∉ baseSet :=
+      private_decl% (not_mem_baseSet_of_ge_three (x := w.val.val j.val) hwge)
     have hneAll :
-        ∀ t : Fin 3, w.1.1 j.1 ≠ u.1.1 t :=
-      private_decl% (ne_of_dirMask_rowMatch_none (u := w.1) (v := u.1) (d := d)
-        (h := hrel) (i := j.1) j.2.2)
-    have hnotFree : w.1.1 j.1 ∉ freeSyms (k := k) u := by
+        ∀ t : Fin 3, w.val.val j.val ≠ u.val.val t :=
+      private_decl% (ne_of_dirMask_rowMatch_none (u := w.val) (v := u.val) (d := d)
+        (h := hrel) (i := j.val) j.property.2)
+    have hnotFree : w.val.val j.val ∉ freeSyms (k := k) u := by
       intro hmem
       rcases Finset.mem_image.1 hmem with ⟨jf, _hjfUniv, hjf⟩
-      exact (hneAll jf.1) (by simp [hjf])
+      exact (hneAll jf.val) (by simp [hjf])
     -- Combine both exclusions.
     simp [Finset.mem_union, hnotBase, hnotFree]
   · intro j₁ j₂ hEq
     apply Subtype.ext
     -- Equality in `AvailFor u` implies equality in `SymN`.
-    have hVal : w.1.1 j₁.1 = w.1.1 j₂.1 := by simpa using congrArg Subtype.val hEq
-    exact w.1.2 hVal
+    have hVal : w.val.val j₁.val = w.val.val j₂.val := by simpa using congrArg Subtype.val hEq
+    exact w.val.property hVal
 
 /-- Imported auxiliary declaration for the 2-coloring one-round formalization. -/
 noncomputable def gOfEmbeddingVal {k : DirIdx} (u : BaseOrbit k) (a d : DirIdx)
@@ -365,26 +367,26 @@ noncomputable def gOfEmbeddingVal {k : DirIdx} (u : BaseOrbit k) (a d : DirIdx)
     (e : FreeCoord a d ↪ AvailFor u) : FreeCol a → AvailFrom3 :=
   fun j => by
     classical
-    refine dite (rowMatch (maskAt d) j.1 = none) (fun hnone => ?_) (fun hne => ?_)
-    · let x : AvailFor u := e ⟨j.1, ⟨j.2, hnone⟩⟩
-      exact ⟨x.1, private_decl% (availFor_ge_three (u := u) x)⟩
+    refine dite (rowMatch (maskAt d) j.val = none) (fun hnone => ?_) (fun hne => ?_)
+    · let x : AvailFor u := e ⟨j.val, ⟨j.property, hnone⟩⟩
+      exact ⟨x.val, private_decl% (availFor_ge_three (u := u) x)⟩
     · let l : Fin 3 := Classical.choose ((Option.ne_none_iff_exists').1 hne)
-      have hl : rowMatch (maskAt d) j.1 = some l :=
+      have hl : rowMatch (maskAt d) j.val = some l :=
         Classical.choose_spec ((Option.ne_none_iff_exists').1 hne)
-      have hAt : consistentAt (maskAt k) (maskAt a) (maskAt d) j.1 = true :=
-        private_decl% (consistentAt_of_consistent (k := k) (a := a) (d := d) hcons j.1)
+      have hAt : consistentAt (maskAt k) (maskAt a) (maskAt d) j.val = true :=
+        private_decl% (consistentAt_of_consistent (k := k) (a := a) (d := d) hcons j.val)
       have hkFree : colMatch (maskAt k) l = none :=
-        of_decide_eq_true (by simpa [consistentAt, j.2, hl] using hAt)
-      exact ⟨u.1.1 l, baseOrbit_freeCoord_outside (u := u) ⟨l, hkFree⟩⟩
+        of_decide_eq_true (by simpa [consistentAt, j.property, hl] using hAt)
+      exact ⟨u.val.val l, baseOrbit_freeCoord_outside (u := u) ⟨l, hkFree⟩⟩
 
 theorem gOfEmbeddingVal_val_of_rowMatch_some {k : DirIdx} (u : BaseOrbit k) (a d : DirIdx)
     (hcons : consistent (maskAt k) (maskAt a) (maskAt d) = true)
     (e : FreeCoord a d ↪ AvailFor u) (j : FreeCol a) (l : Fin 3)
-    (hrow : rowMatch (maskAt d) j.1 = some l) :
-    (gOfEmbeddingVal (u := u) (a := a) (d := d) hcons e j).1 = u.1.1 l := by
+    (hrow : rowMatch (maskAt d) j.val = some l) :
+    (gOfEmbeddingVal (u := u) (a := a) (d := d) hcons e j).val = u.val.val l := by
   classical
-  have hne : rowMatch (maskAt d) j.1 ≠ none := by rw [hrow]; exact Option.some_ne_none l
-  have hspec : rowMatch (maskAt d) j.1 =
+  have hne : rowMatch (maskAt d) j.val ≠ none := by rw [hrow]; exact Option.some_ne_none l
+  have hspec : rowMatch (maskAt d) j.val =
       some (Classical.choose ((Option.ne_none_iff_exists').1 hne)) :=
     Classical.choose_spec ((Option.ne_none_iff_exists').1 hne)
   have hchoose : Classical.choose ((Option.ne_none_iff_exists').1 hne) = l :=
@@ -396,9 +398,9 @@ theorem gOfEmbeddingVal_val_of_rowMatch_some {k : DirIdx} (u : BaseOrbit k) (a d
 theorem gOfEmbeddingVal_val_of_rowMatch_none {k : DirIdx} (u : BaseOrbit k) (a d : DirIdx)
     (hcons : consistent (maskAt k) (maskAt a) (maskAt d) = true)
     (e : FreeCoord a d ↪ AvailFor u) (j : FreeCol a)
-    (hrow : rowMatch (maskAt d) j.1 = none) :
-    (gOfEmbeddingVal (u := u) (a := a) (d := d) hcons e j).1 =
-      (e ⟨j.1, ⟨j.2, hrow⟩⟩).1 := by
+    (hrow : rowMatch (maskAt d) j.val = none) :
+    (gOfEmbeddingVal (u := u) (a := a) (d := d) hcons e j).val =
+      (e ⟨j.val, ⟨j.property, hrow⟩⟩).val := by
   classical
   dsimp [gOfEmbeddingVal]
   rw [dite_eq_left hrow]
@@ -410,10 +412,10 @@ private theorem gOfEmbeddingVal_injective {k : DirIdx} (u : BaseOrbit k) (a d : 
   classical
   intro j₁ j₂ hj
   have hjVal :
-      (gOfEmbeddingVal (u := u) (a := a) (d := d) hcons e j₁).1 =
-        (gOfEmbeddingVal (u := u) (a := a) (d := d) hcons e j₂).1 :=
+      (gOfEmbeddingVal (u := u) (a := a) (d := d) hcons e j₁).val =
+        (gOfEmbeddingVal (u := u) (a := a) (d := d) hcons e j₂).val :=
     congrArg Subtype.val hj
-  cases hrow₁ : rowMatch (maskAt d) j₁.1 <;> cases hrow₂ : rowMatch (maskAt d) j₂.1
+  cases hrow₁ : rowMatch (maskAt d) j₁.val <;> cases hrow₂ : rowMatch (maskAt d) j₂.val
   · have h₁ :=
       gOfEmbeddingVal_val_of_rowMatch_none (u := u) (a := a) (d := d)
         (hcons := hcons) (e := e) (j := j₁) hrow₁
@@ -421,13 +423,13 @@ private theorem gOfEmbeddingVal_injective {k : DirIdx} (u : BaseOrbit k) (a d : 
       gOfEmbeddingVal_val_of_rowMatch_none (u := u) (a := a) (d := d)
         (hcons := hcons) (e := e) (j := j₂) hrow₂
     have he :
-        e ⟨j₁.1, ⟨j₁.2, hrow₁⟩⟩ = e ⟨j₂.1, ⟨j₂.2, hrow₂⟩⟩ := by
+        e ⟨j₁.val, ⟨j₁.property, hrow₁⟩⟩ = e ⟨j₂.val, ⟨j₂.property, hrow₂⟩⟩ := by
       apply Subtype.ext
       simpa [h₁, h₂] using hjVal
     have harg :
-        (⟨j₁.1, ⟨j₁.2, hrow₁⟩⟩ : FreeCoord a d) = ⟨j₂.1, ⟨j₂.2, hrow₂⟩⟩ :=
+        (⟨j₁.val, ⟨j₁.property, hrow₁⟩⟩ : FreeCoord a d) = ⟨j₂.val, ⟨j₂.property, hrow₂⟩⟩ :=
       e.injective he
-    exact Subtype.ext (by simpa using congrArg (fun x : FreeCoord a d => x.1) harg)
+    exact Subtype.ext (by simpa using congrArg (fun x : FreeCoord a d => x.val) harg)
   · rename_i l
     exfalso
     have h₁ :=
@@ -436,8 +438,8 @@ private theorem gOfEmbeddingVal_injective {k : DirIdx} (u : BaseOrbit k) (a d : 
     have h₂ :=
       gOfEmbeddingVal_val_of_rowMatch_some (u := u) (a := a) (d := d)
         (hcons := hcons) (e := e) (j := j₂) (l := l) hrow₂
-    have : (e ⟨j₁.1, ⟨j₁.2, hrow₁⟩⟩).1 = u.1.1 l := by simpa [h₁, h₂] using hjVal
-    exact (availFor_ne_u_coord (k := k) u (e ⟨j₁.1, ⟨j₁.2, hrow₁⟩⟩) l) this
+    have : (e ⟨j₁.val, ⟨j₁.property, hrow₁⟩⟩).val = u.val.val l := by simpa [h₁, h₂] using hjVal
+    exact (availFor_ne_u_coord (k := k) u (e ⟨j₁.val, ⟨j₁.property, hrow₁⟩⟩) l) this
   · rename_i l
     exfalso
     have h₁ :=
@@ -446,8 +448,9 @@ private theorem gOfEmbeddingVal_injective {k : DirIdx} (u : BaseOrbit k) (a d : 
     have h₂ :=
       gOfEmbeddingVal_val_of_rowMatch_none (u := u) (a := a) (d := d)
         (hcons := hcons) (e := e) (j := j₂) hrow₂
-    have : (e ⟨j₂.1, ⟨j₂.2, hrow₂⟩⟩).1 = u.1.1 l := by simpa [h₁, h₂, eq_comm] using hjVal
-    exact (availFor_ne_u_coord (k := k) u (e ⟨j₂.1, ⟨j₂.2, hrow₂⟩⟩) l) this
+    have : (e ⟨j₂.val, ⟨j₂.property, hrow₂⟩⟩).val = u.val.val l := by simpa [h₁, h₂,
+                                                                        eq_comm] using hjVal
+    exact (availFor_ne_u_coord (k := k) u (e ⟨j₂.val, ⟨j₂.property, hrow₂⟩⟩) l) this
   · rename_i l₁ l₂
     have h₁ :=
       gOfEmbeddingVal_val_of_rowMatch_some (u := u) (a := a) (d := d)
@@ -455,12 +458,12 @@ private theorem gOfEmbeddingVal_injective {k : DirIdx} (u : BaseOrbit k) (a d : 
     have h₂ :=
       gOfEmbeddingVal_val_of_rowMatch_some (u := u) (a := a) (d := d)
         (hcons := hcons) (e := e) (j := j₂) (l := l₂) hrow₂
-    have hul : u.1.1 l₁ = u.1.1 l₂ := by simpa [h₁, h₂] using hjVal
-    have hl : l₁ = l₂ := u.1.2 hul
-    have hrow₂' : rowMatch (maskAt d) j₂.1 = some l₁ := by simpa [hl] using hrow₂
+    have hul : u.val.val l₁ = u.val.val l₂ := by simpa [h₁, h₂] using hjVal
+    have hl : l₁ = l₂ := u.val.property hul
+    have hrow₂' : rowMatch (maskAt d) j₂.val = some l₁ := by simpa [hl] using hrow₂
     exact
       Subtype.ext
-        (rowMatch_maskAt_inj (d := d) (i₁ := j₁.1) (i₂ := j₂.1) (j := l₁) hrow₁ hrow₂')
+        (rowMatch_maskAt_inj (d := d) (i₁ := j₁.val) (i₂ := j₂.val) (j := l₁) hrow₁ hrow₂')
 
 /-- Imported auxiliary declaration for the 2-coloring one-round formalization. -/
 noncomputable def gOfEmbedding {k : DirIdx} (u : BaseOrbit k) (a d : DirIdx)
@@ -478,18 +481,18 @@ noncomputable def decodeInter {k : DirIdx} (u : BaseOrbit k) (a d : DirIdx)
   let v : V := decodeVertex (k := a) g
   have hvBase : dirMask baseVertex v = maskAt a := decodeVertex_mask (k := a) g
   have hDecide :
-      ∀ i j : Fin 3, decide (v.1 i = u.1.1 j) = decide (rowMatch (maskAt d) i = some j) := by
+      ∀ i j : Fin 3, decide (v.val i = u.val.val j) = decide (rowMatch (maskAt d) i = some j) := by
     intro i j
     classical
     cases hrow : rowMatch (maskAt d) i with
     | some l =>
-        have hvEq : v.1 i = u.1.1 l := by
+        have hvEq : v.val i = u.val.val l := by
           cases hcol : colMatch (maskAt a) i with
           | none =>
-              have hv0 : v.1 i = (g ⟨i, hcol⟩).1 := by
+              have hv0 : v.val i = (g ⟨i, hcol⟩).val := by
                 simpa [v, decodeVertex] using
                   (decodeTuple_of_colMatch_none (k := a) (g := g) (j := i) hcol)
-              have hg0 : (g ⟨i, hcol⟩).1 = u.1.1 l := by
+              have hg0 : (g ⟨i, hcol⟩).val = u.val.val l := by
                 have :=
                   gOfEmbeddingVal_val_of_rowMatch_some (u := u) (a := a) (d := d)
                     (hcons := hcons) (e := e)
@@ -497,47 +500,47 @@ noncomputable def decodeInter {k : DirIdx} (u : BaseOrbit k) (a d : DirIdx)
                 simpa [g, gOfEmbedding] using this
               simp [hv0, hg0]
           | some ib =>
-              have hv0 : v.1 i = baseVertex.1 ib := by
+              have hv0 : v.val i = baseVertex.val ib := by
                 simpa [v, decodeVertex] using
                   (decodeTuple_of_colMatch_some (k := a) (g := g) (j := i) (i := ib) hcol)
               have hAti : consistentAt (maskAt k) (maskAt a) (maskAt d) i = true :=
                 (private_decl% (consistentAt_of_consistent (k := k) (a := a) (d := d) hcons i))
               have hk : rowMatch (maskAt k) ib = some l :=
                 of_decide_eq_true (by simpa [consistentAt, hcol, hrow] using hAti)
-              have hubase : baseVertex.1 ib = u.1.1 l :=
-                (private_decl% (eq_of_dirMask_rowMatch (u := baseVertex) (v := u.1) (d := k)
-                  (h := u.2) (i := ib) (j := l) hk))
+              have hubase : baseVertex.val ib = u.val.val l :=
+                (private_decl% (eq_of_dirMask_rowMatch (u := baseVertex) (v := u.val) (d := k)
+                  (h := u.property) (i := ib) (j := l) hk))
               simp [hv0, hubase]
         by_cases hj : j = l
         · simp_all
-        · have hne : v.1 i ≠ u.1.1 j := by
+        · have hne : v.val i ≠ u.val.val j := by
             intro hEq
-            have : u.1.1 l = u.1.1 j := by
+            have : u.val.val l = u.val.val j := by
               simp_all
-            have : l = j := u.1.2 this
+            have : l = j := u.val.property this
             exact hj this.symm
           have hj' : l ≠ j := by simpa [eq_comm] using hj
           simp [hj', hne]
     | none =>
-        have hneAll : ∀ j' : Fin 3, v.1 i ≠ u.1.1 j' := by
+        have hneAll : ∀ j' : Fin 3, v.val i ≠ u.val.val j' := by
           intro j'
           cases hcol : colMatch (maskAt a) i with
           | none =>
-              have hv0 : v.1 i = (g ⟨i, hcol⟩).1 := by
+              have hv0 : v.val i = (g ⟨i, hcol⟩).val := by
                 simpa [v, decodeVertex] using
                   (decodeTuple_of_colMatch_none (k := a) (g := g) (j := i) hcol)
               have hg0 :
-                  (g ⟨i, hcol⟩).1 = (e ⟨i, ⟨hcol, hrow⟩⟩).1 := by
+                  (g ⟨i, hcol⟩).val = (e ⟨i, ⟨hcol, hrow⟩⟩).val := by
                 have :=
                   gOfEmbeddingVal_val_of_rowMatch_none (u := u) (a := a) (d := d)
                     (hcons := hcons) (e := e)
                     (j := (⟨i, hcol⟩ : FreeCol a)) (by simpa using hrow)
                 simpa [g, gOfEmbedding] using this
               intro hEq
-              have : (e ⟨i, ⟨hcol, hrow⟩⟩).1 = u.1.1 j' := by simpa [hv0, hg0] using hEq
+              have : (e ⟨i, ⟨hcol, hrow⟩⟩).val = u.val.val j' := by simpa [hv0, hg0] using hEq
               exact ((private_decl% (availFor_ne_u_coord (k := k) u (e ⟨i, ⟨hcol, hrow⟩⟩) j'))) this
           | some ib =>
-              have hv0 : v.1 i = baseVertex.1 ib := by
+              have hv0 : v.val i = baseVertex.val ib := by
                 simpa [v, decodeVertex] using
                   (decodeTuple_of_colMatch_some (k := a) (g := g) (j := i) (i := ib) hcol)
               have hAti : consistentAt (maskAt k) (maskAt a) (maskAt d) i = true :=
@@ -545,11 +548,11 @@ noncomputable def decodeInter {k : DirIdx} (u : BaseOrbit k) (a d : DirIdx)
               have hkNone : rowMatch (maskAt k) ib = none :=
                 of_decide_eq_true (by simpa [consistentAt, hcol, hrow] using hAti)
               have hne :=
-                (private_decl% (ne_of_dirMask_rowMatch_none (u := baseVertex) (v := u.1) (d := k)
-                  (h := u.2) (i := ib) hkNone j'))
+                (private_decl% (ne_of_dirMask_rowMatch_none (u := baseVertex) (v := u.val) (d := k)
+                  (h := u.property) (i := ib) hkNone j'))
               simpa [hv0, eq_comm] using hne
         simp_all
-  have hvRel : dirMask v u.1 = maskAt d := by
+  have hvRel : dirMask v u.val = maskAt d := by
     classical
     apply Nat.eq_of_testBit_eq
     intro t
@@ -564,13 +567,13 @@ noncomputable def decodeInter {k : DirIdx} (u : BaseOrbit k) (a d : DirIdx)
         simpa [jNat] using Nat.mod_lt t this
       let i : Fin 3 := ⟨iNat, hi⟩
       let j : Fin 3 := ⟨jNat, hj⟩
-      have htDecomp : i.1 * 3 + j.1 = t := by
+      have htDecomp : i.val * 3 + j.val = t := by
         simpa [iNat, jNat, Nat.mul_comm] using (Nat.div_add_mod t 3)
       have hL :
-          (dirMask v u.1).testBit (i.1 * 3 + j.1) = decide (v.1 i = u.1.1 j) := by
-        exact dirMask_testBit (u := v) (v := u.1) (i := i) (j := j)
+          (dirMask v u.val).testBit (i.val * 3 + j.val) = decide (v.val i = u.val.val j) := by
+        exact dirMask_testBit (u := v) (v := u.val) (i := i) (j := j)
       have hR :
-          (maskAt d).testBit (i.1 * 3 + j.1) = decide (rowMatch (maskAt d) i = some j) := by
+          (maskAt d).testBit (i.val * 3 + j.val) = decide (rowMatch (maskAt d) i = some j) := by
         simpa using (maskAt_testBit_eq_decide_rowMatch (d := d) (i := i) (j := j))
       -- Prove `decide (v_i = u_j)` matches `rowMatch`.
       simp_all
@@ -578,11 +581,11 @@ noncomputable def decodeInter {k : DirIdx} (u : BaseOrbit k) (a d : DirIdx)
       have h9t : 9 ≤ t := Nat.le_of_not_gt ht
       have hPow : (2 : Nat) ^ 9 ≤ (2 : Nat) ^ t :=
         Nat.pow_le_pow_right (by decide : 0 < (2 : Nat)) h9t
-      have hLtL : dirMask v u.1 < (2 : Nat) ^ 9 := by
-        simpa [Nat.shiftLeft_eq] using (dirMask_lt (u := v) (v := u.1))
+      have hLtL : dirMask v u.val < (2 : Nat) ^ 9 := by
+        simpa [Nat.shiftLeft_eq] using (dirMask_lt (u := v) (v := u.val))
       have hLtR : maskAt d < (2 : Nat) ^ 9 := by
         simpa [Nat.shiftLeft_eq] using (maskAt_lt_512 (d := d))
-      have hLtL' : dirMask v u.1 < (2 : Nat) ^ t := lt_of_lt_of_le hLtL hPow
+      have hLtL' : dirMask v u.val < (2 : Nat) ^ t := lt_of_lt_of_le hLtL hPow
       have hLtR' : maskAt d < (2 : Nat) ^ t := lt_of_lt_of_le hLtR hPow
       simp [Nat.testBit_eq_false_of_lt hLtL', Nat.testBit_eq_false_of_lt hLtR']
   exact ⟨v, ⟨hvBase, hvRel⟩⟩
@@ -596,31 +599,31 @@ theorem encode_decodeInter {k : DirIdx} (u : BaseOrbit k) (a d : DirIdx)
   apply Function.Embedding.ext
   intro j
   apply Subtype.ext
-  have hjcol : colMatch (maskAt a) j.1 = none := j.2.1
-  have hjrow : rowMatch (maskAt d) j.1 = none := j.2.2
+  have hjcol : colMatch (maskAt a) j.val = none := j.property.1
+  have hjrow : rowMatch (maskAt d) j.val = none := j.property.2
   -- Reduce to the decoded vertex coordinate, then use the explicit evaluation lemma for
   -- `gOfEmbeddingVal`.
   simp only [encodeInter]
   calc
-    (decodeInter (u := u) (a := a) (d := d) hcons e).1.1 j.1
+    (decodeInter (u := u) (a := a) (d := d) hcons e).val.val j.val
         = (N1000000OrbitCounting.decodeVertex (k := a)
-              (gOfEmbedding (u := u) (a := a) (d := d) hcons e)).1 j.1 := by
+              (gOfEmbedding (u := u) (a := a) (d := d) hcons e)).val j.val := by
             simp [decodeInter]
-    _ = (gOfEmbedding (u := u) (a := a) (d := d) hcons e ⟨j.1, hjcol⟩).1 := by
+    _ = (gOfEmbedding (u := u) (a := a) (d := d) hcons e ⟨j.val, hjcol⟩).val := by
           simpa [N1000000OrbitCounting.decodeVertex] using
             (decodeTuple_of_colMatch_none (k := a)
-              (g := gOfEmbedding (u := u) (a := a) (d := d) hcons e) (j := j.1) hjcol)
-    _ = (e j).1 := by
+              (g := gOfEmbedding (u := u) (a := a) (d := d) hcons e) (j := j.val) hjcol)
+    _ = (e j).val := by
           have h0 :
-              (gOfEmbeddingVal (u := u) (a := a) (d := d) hcons e ⟨j.1, hjcol⟩).1 =
-                (e ⟨j.1, ⟨hjcol, hjrow⟩⟩).1 :=
+              (gOfEmbeddingVal (u := u) (a := a) (d := d) hcons e ⟨j.val, hjcol⟩).val =
+                (e ⟨j.val, ⟨hjcol, hjrow⟩⟩).val :=
             gOfEmbeddingVal_val_of_rowMatch_none (u := u) (a := a) (d := d) (hcons := hcons)
-              (e := e) (j := (⟨j.1, hjcol⟩ : FreeCol a)) hjrow
-          have hj : (⟨j.1, ⟨hjcol, hjrow⟩⟩ : FreeCoord a d) = j := Subtype.ext rfl
+              (e := e) (j := (⟨j.val, hjcol⟩ : FreeCol a)) hjrow
+          have hj : (⟨j.val, ⟨hjcol, hjrow⟩⟩ : FreeCoord a d) = j := Subtype.ext rfl
           rw [hj] at h0
           change
-            (gOfEmbeddingVal (u := u) (a := a) (d := d) hcons e ⟨j.1, hjcol⟩).1 =
-              (e j).1
+            (gOfEmbeddingVal (u := u) (a := a) (d := d) hcons e ⟨j.val, hjcol⟩).val =
+              (e j).val
           exact h0
 
 theorem decode_encodeInter {k : DirIdx} (u : BaseOrbit k) (a d : DirIdx)
@@ -638,22 +641,23 @@ theorem decode_encodeInter {k : DirIdx} (u : BaseOrbit k) (a d : DirIdx)
   · -- free column: evaluate via `decodeTuple_of_colMatch_none` and expand `gOfEmbedding`
     have hv0 :
         (decodeInter (u := u) (a := a) (d := d) hcons
-          (encodeInter (u := u) (a := a) (d := d) w)).1.1 j =
+          (encodeInter (u := u) (a := a) (d := d) w)).val.val j =
           (gOfEmbedding (u := u) (a := a) (d := d) hcons
             (encodeInter (u := u) (a := a) (d := d) w) ⟨j,
-            hcol⟩).1 := by
+            hcol⟩).val := by
       -- Unfold `decodeInter`/`decodeVertex` and evaluate the decoded tuple at a free column.
       simp [decodeInter, N1000000OrbitCounting.decodeVertex, decodeTuple_of_colMatch_none, hcol]
     -- Now split on `rowMatch d j`.
     cases hrow : rowMatch (maskAt d) j with
     | some l =>
-        have hwul : w.1.1 j = u.1.1 l :=
-          eq_of_dirMask_rowMatch (u := w.1) (v := u.1) (d := d) (h := w.2.2) (i := j) (j := l) hrow
+        have hwul : w.val.val j = u.val.val l :=
+          eq_of_dirMask_rowMatch (u := w.val) (v := u.val) (d := d) (h := w.property.2) (i :=
+              j) (j := l) hrow
         -- In this branch, `gOfEmbedding` is forced to `u_l`.
         have hg : (gOfEmbedding (u := u) (a := a) (d := d) hcons
           (encodeInter (u := u) (a := a) (d := d) w) ⟨j,
-          hcol⟩).1 =
-            u.1.1 l := by
+          hcol⟩).val =
+            u.val.val l := by
           simpa [gOfEmbedding] using
             (gOfEmbeddingVal_val_of_rowMatch_some (u := u) (a := a) (d := d) (hcons := hcons)
               (e := encodeInter (u := u) (a := a) (d := d) w) (j := (⟨j, hcol⟩ : FreeCol a))
@@ -663,28 +667,28 @@ theorem decode_encodeInter {k : DirIdx} (u : BaseOrbit k) (a d : DirIdx)
         -- In this branch, `gOfEmbedding` uses the encoded value, which is `w_j`.
         have hg : (gOfEmbedding (u := u) (a := a) (d := d) hcons
           (encodeInter (u := u) (a := a) (d := d) w) ⟨j,
-          hcol⟩).1 =
-            (encodeInter (u := u) (a := a) (d := d) w ⟨j, ⟨hcol, hrow⟩⟩).1 := by
+          hcol⟩).val =
+            (encodeInter (u := u) (a := a) (d := d) w ⟨j, ⟨hcol, hrow⟩⟩).val := by
           simpa [gOfEmbedding] using
             (gOfEmbeddingVal_val_of_rowMatch_none (u := u) (a := a) (d := d) (hcons := hcons)
               (e := encodeInter (u := u) (a := a) (d := d) w) (j := (⟨j, hcol⟩ : FreeCol a)) hrow)
         rw [hv0, hg]
         change
           (encodeInter (u := u) (a := a) (d := d) w
-            (⟨j, ⟨hcol, hrow⟩⟩ : FreeCoord a d)).1 = w.1.1 j
+            (⟨j, ⟨hcol, hrow⟩⟩ : FreeCoord a d)).val = w.val.val j
         rfl
   · -- fixed column: evaluate via `decodeTuple_of_colMatch_some` and use
     -- `base_eq_of_colMatch` for `w`.
     rcases (Option.ne_none_iff_exists').1 hcol with ⟨i, hi⟩
     have hv0 :
         (decodeInter (u := u) (a := a) (d := d) hcons
-          (encodeInter (u := u) (a := a) (d := d) w)).1.1 j =
-          baseVertex.1 i := by
+          (encodeInter (u := u) (a := a) (d := d) w)).val.val j =
+          baseVertex.val i := by
       -- Unfold `decodeInter`/`decodeVertex` and evaluate the decoded tuple at a fixed column.
       simp [decodeInter, N1000000OrbitCounting.decodeVertex, decodeTuple_of_colMatch_some, hi]
     -- `w` lies in the base orbit `a`.
-    have hw0 : w.1.1 j = baseVertex.1 i :=
-      base_eq_of_colMatch (k := a) (u := ⟨w.1, w.2.1⟩) (j := j) (i := i) (h := hi)
+    have hw0 : w.val.val j = baseVertex.val i :=
+      base_eq_of_colMatch (k := a) (u := ⟨w.val, w.property.1⟩) (j := j) (i := i) (h := hi)
     simp [hv0, hw0]
 
 /-- Imported auxiliary declaration for the 2-coloring one-round formalization. -/

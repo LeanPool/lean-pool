@@ -83,13 +83,13 @@ theorem kGammaS_apply_emb_growth (M : Model 𝒯 parabolicSemigroup) (hh : Shell
     (P : PolynomialSector 𝒯 N') (I : (ι → ℝ) →ₗ[ℝ] (ι → ℝ)) {f : ParabolicSpace → ι → ℝ}
     {x : ParabolicSpace} (hfx : f x ∈ lowerSubspace 𝒯.deg γ) (kk : PolyIndex N')
     (hI0 : I (f x) (P.emb kk) = 0) (hkk : polyDeg N' kk < γ + 2)
-    (hsum : Summable (fun n => M.shellTerm h f x kk.1 n)) :
+    (hsum : Summable (fun n => M.shellTerm h f x kk.val n)) :
     M.kGammaS h P I γ f x (P.emb kk) =
-      (∑' n, M.shellTerm h f x kk.1 n) / multiFactorial kk.1 := by
+      (∑' n, M.shellTerm h f x kk.val n) / multiFactorial kk.val := by
   classical
-  set Pp : Finset ι := Finset.univ.filter (fun i => (multiDeg kk.1 : ℝ) < 𝒯.deg i + 2) with hPp
+  set Pp : Finset ι := Finset.univ.filter (fun i => (multiDeg kk.val : ℝ) < 𝒯.deg i + 2) with hPp
   set b : ι → ℕ → ℝ := fun i n => f x i * parabolicSemigroup.pairing (M.regPi x (Pi.single i 1))
-    (fun y => lineIter (multiDirs kk.1) (scaledShell h n) (x - y)) with hb
+    (fun y => lineIter (multiDirs kk.val) (scaledShell h n) (x - y)) with hb
   have hbsum : ∀ i ∈ Pp, Summable (b i) := by
     intro i hi
     by_cases hfi : f x i = 0
@@ -98,12 +98,13 @@ theorem kGammaS_apply_emb_growth (M : Model 𝒯 parabolicSemigroup) (hh : Shell
     · have hi' : 𝒯.deg i < γ := by
         by_contra hge
         exact hfi ((mem_lowerSubspace).1 hfx i (not_lt.1 hge))
-      exact (summable_jCoeffTermsP_of_growth M hh x i kk.1 G hi' hdeg
+      exact (summable_jCoeffTermsP_of_growth M hh x i kk.val G hi' hdeg
         (Finset.mem_filter.1 hi).2).mul_left (f x i)
-  have hsing := summable_singShellPairing_of_shellTerm_growth M hh G hdeg hfx kk.1 hsum
-  have htsum : ∑' n, M.shellTerm h f x kk.1 n =
-      M.nCoeffS h f x kk.1 + ∑ i ∈ Pp, f x i * jCoeffP M h x i kk.1 := by
-    have e1 : ∀ n, M.shellTerm h f x kk.1 n = M.singShellPairing h f x kk.1 n + ∑ i ∈ Pp, b i n :=
+  have hsing := summable_singShellPairing_of_shellTerm_growth M hh G hdeg hfx kk.val hsum
+  have htsum : ∑' n, M.shellTerm h f x kk.val n =
+      M.nCoeffS h f x kk.val + ∑ i ∈ Pp, f x i * jCoeffP M h x i kk.val := by
+    have e1 : ∀ n, M.shellTerm h f x kk.val n =
+        M.singShellPairing h f x kk.val n + ∑ i ∈ Pp, b i n :=
       fun n => rfl
     simp only [e1]
     rw [hsing.tsum_add (summable_sum hbsum), Summable.tsum_finsetSum hbsum]
@@ -113,10 +114,10 @@ theorem kGammaS_apply_emb_growth (M : Model 𝒯 parabolicSemigroup) (hh : Shell
     simp only [hb]
     rw [tsum_mul_left]
     rfl
-  have hpd : polyDeg N' kk = (multiDeg kk.1 : ℝ) := rfl
+  have hpd : polyDeg N' kk = (multiDeg kk.val : ℝ) := rfl
   have hJ : ∑ i, f x i * (if polyDeg N' kk < 𝒯.deg i + 2 then
-      jCoeffP M h x i kk.1 / multiFactorial kk.1 else 0) =
-      (∑ i ∈ Pp, f x i * jCoeffP M h x i kk.1) / multiFactorial kk.1 := by
+      jCoeffP M h x i kk.val / multiFactorial kk.val else 0) =
+      (∑ i ∈ Pp, f x i * jCoeffP M h x i kk.val) / multiFactorial kk.val := by
     rw [Finset.sum_div, hPp, Finset.sum_filter]
     refine Finset.sum_congr rfl fun i _ => ?_
     simp only [hpd]

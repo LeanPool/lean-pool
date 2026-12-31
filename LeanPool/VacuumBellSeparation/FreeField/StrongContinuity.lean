@@ -81,7 +81,7 @@ theorem subset_generatedVNA (S : Set (H →L[ℂ] H)) : S ⊆ generatedVNA S := 
   exact (Set.mem_centralizer_iff.mp hb T (Set.mem_union_left _ hT)).symm
 
 theorem FreeFieldVacuum.weyl_mem_localAlgebra (V : FreeFieldVacuum m H)
-    {O : Set Spacetime} (F : RealTestFunction) (hF : tsupport F.1 ⊆ O) :
+    {O : Set Spacetime} (F : RealTestFunction) (hF : tsupport F.val ⊆ O) :
     V.weyl F ∈ localAlgebra V O :=
   subset_generatedVNA _ ⟨F, hF, rfl⟩
 
@@ -91,7 +91,7 @@ theorem FreeFieldVacuum.weyl_mem_localAlgebra_of_oneParticleL2_tendsto
     (V : FreeFieldVacuum m H) (hm : 0 < m)
     {α : Type*} {l : Filter α} [l.NeBot] {O : Set Spacetime}
     {Fs : α → RealTestFunction} {F : RealTestFunction}
-    (hsupp : ∀ᶠ i in l, tsupport (Fs i).1 ⊆ O)
+    (hsupp : ∀ᶠ i in l, tsupport (Fs i).val ⊆ O)
     (hF : Tendsto (fun i => oneParticleL2 hm (Fs i)) l (𝓝 (oneParticleL2 hm F))) :
     V.weyl F ∈ localAlgebra V O := by
   apply mem_vonNeumannAlgebra_of_strong_tendsto (localAlgebra V O)

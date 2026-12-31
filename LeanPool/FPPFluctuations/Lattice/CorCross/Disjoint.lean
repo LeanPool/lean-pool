@@ -46,14 +46,14 @@ theorem corCross_measure_pair_le {F : Measure ℝ≥0} [IsProbabilityMeasure F]
     {P : Measure (Config 1)} (hP : IsIIDWeights P F) (μ : PtNorm 1)
     {B : Set (Vertex 1)} (hB : B.Finite) (s : ℝ) {ε : ℝ} (hε : 0 < ε)
     {p : ℝ≥0∞}
-    (hp : ∀ u v : B, P (corFreeEvent u.1 v.1 (μ.1 (point (v.1 - u.1)) - s + ε)) ≤ p) :
+    (hp : ∀ u v : B, P (corFreeEvent u.val v.val (μ.val (point (v.val - u.val)) - s + ε)) ≤ p) :
     P (corCheapPair μ univ B s) ≤ ((B.ncard : ℕ) : ℝ≥0∞) ^ 4 * p ^ 2 := by
   classical
   let : Fintype B := hB.fintype
   let J := B × B × B × B
-  let x (j : J) : Fin 2 → Vertex 1 := ![j.1.1, j.2.2.1.1]
-  let y (j : J) : Fin 2 → Vertex 1 := ![j.2.1.1, j.2.2.2.1]
-  let t (j : J) (i : Fin 2) := μ.1 (point (y j i - x j i)) - s + ε
+  let x (j : J) : Fin 2 → Vertex 1 := ![j.1.val, j.2.2.1.val]
+  let y (j : J) : Fin 2 → Vertex 1 := ![j.2.1.val, j.2.2.2.val]
+  let t (j : J) (i : Fin 2) := μ.val (point (y j i - x j i)) - s + ε
   let A (j : J) := corCross_pairEvent (x j) (y j) (t j)
   have hsub : corCheapPair μ univ B s ⊆ ⋃ j, A j := by
     rintro ω ⟨u, v, u', v', γ, γ', _, _, _, _, hd, hc, hc'⟩

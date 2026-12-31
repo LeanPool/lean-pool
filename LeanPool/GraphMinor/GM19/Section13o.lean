@@ -387,6 +387,30 @@ private theorem sector_supported_by_closed_walk
   · exact .inr ⟨f₁, hRe _ (.inl rfl), hx⟩
   · exact .inr ⟨f₂, hRe _ (.inr (.inl rfl)), hx⟩
 
+omit [T2Space S] [T2Space Shat] in
+private theorem step_six_path_aux (h₁ h₂ : Shat) (K₀ : GraphWalk (Drawing.toGraph D.rad.G) h₁ h₂)
+    (a b : Shat) (M : GraphWalk (Drawing.toGraph D.rad.G) a b)
+    (A : GraphWalk (Drawing.toGraph D.rad.G) b h₁) (B : GraphWalk (Drawing.toGraph D.rad.G) h₂ a)
+    (ho : D.IsOuterPath W C M (A.append (K₀.append B))) :
+    ∃ (x₁ : Shat) (x₂ : Shat) (X₁ : GraphWalk (Drawing.toGraph D.rad.G) x₁ h₁) (X₂ : GraphWalk
+      (Drawing.toGraph D.rad.G) x₂ h₂), (x₁ = a ∧ x₂ = b ∨ x₁ = b ∧ x₂ = a) ∧ X₁.IsSimple ∧
+      X₂.IsSimple ∧ (∀ (e : Set Shat), e ∈ (A.append (K₀.append B)).edges ↔ e ∈ X₁.edges ∨ e ∈
+      X₂.edges ∨ e ∈ K₀.edges) ∧ D.tb.walkWeight (A.append (K₀.append B)) = D.tb.walkWeight X₁ +
+      D.tb.walkWeight X₂ + D.tb.walkWeight K₀ ∧ (A.append (K₀.append B)).length = X₁.length +
+      X₂.length + K₀.length := by
+  classical
+  have hs₁ := (And.intro (isSimple_of_append ho.splits.s₂).1 (isSimple_of_append
+    ho.splits.s₂).2)
+  have hs₂ := (And.intro (isSimple_of_append hs₁.2).1 (isSimple_of_append hs₁.2).2)
+  refine ⟨b, a, A, B.reverse, .inr ⟨rfl, rfl⟩, hs₁.1, hs₂.2.reverse, fun e ↦ ?_, ?_, ?_⟩
+  · simp only [GraphWalk.edges_append, GraphWalk.edges_reverse, List.mem_append,
+      List.mem_reverse]
+    tauto
+  · simp only [TieBreaker.walkWeight_append, TieBreaker.walkWeight_reverse]
+    ring
+  · simp only [GraphWalk.length_append, GraphWalk.length_reverse]
+    omega
+
 /-- **Step (6) of the proof of (13.6) when the spokes do not meet.** -/
 theorem IsRound.step_six_path (hr : D.IsRound W H ρ r Δv Dv ord' 𝒯' F Δ₀ C Δ) {v₁ v₂ h₁ h₂ : Shat}
   {f₁ f₂ : Set Shat} {K₁ : GraphWalk D.rad.G.toGraph v₁ h₁}
@@ -497,17 +521,7 @@ theorem IsRound.step_six_path (hr : D.IsRound W H ρ r Δv Dv ord' 𝒯' F Δ₀
           = D.tb.walkWeight X₁ + D.tb.walkWeight X₂ + D.tb.walkWeight K₀ ∧
         Q.length = X₁.length + X₂.length + K₀.length := by
       rcases hform with ⟨A, B, rfl⟩ | ⟨A, B, rfl⟩
-      · have hs₁ := (And.intro (isSimple_of_append ho.splits.s₂).1 (isSimple_of_append
-          ho.splits.s₂).2)
-        have hs₂ := (And.intro (isSimple_of_append hs₁.2).1 (isSimple_of_append hs₁.2).2)
-        refine ⟨b, a, A, B.reverse, .inr ⟨rfl, rfl⟩, hs₁.1, hs₂.2.reverse, fun e ↦ ?_, ?_, ?_⟩
-        · simp only [GraphWalk.edges_append, GraphWalk.edges_reverse, List.mem_append,
-            List.mem_reverse]
-          tauto
-        · simp only [TieBreaker.walkWeight_append, TieBreaker.walkWeight_reverse]
-          ring
-        · simp only [GraphWalk.length_append, GraphWalk.length_reverse]
-          omega
+      · exact step_six_path_aux h₁ h₂ K₀ a b M A B ho
       · have hs₁ := (And.intro (isSimple_of_append ho.splits.s₂).1 (isSimple_of_append
           ho.splits.s₂).2)
         have hs₂ := (And.intro (isSimple_of_append hs₁.2).1 (isSimple_of_append hs₁.2).2)

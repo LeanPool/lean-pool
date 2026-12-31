@@ -2162,8 +2162,8 @@ theorem quotient_covering (z : Plane) :
 `(1/14)[[5,-1],[-1,3]]` before projecting to the torus. -/
 theorem torusCovering_surjective : Surjective torusCovering := by
   rintro ⟨x, y⟩
-  refine Quotient.inductionOn' x (fun a => ?_)
-  refine Quotient.inductionOn' y (fun b => ?_)
+  refine Quotient.inductionOn x (fun a => ?_)
+  refine Quotient.inductionOn y (fun b => ?_)
   refine ⟨quotientPoint ((5 * a - b) / 14, (-a + 3 * b) / 14), ?_⟩
   rw [← quotient_covering]
   have heq : covering ((5 * a - b) / 14, (-a + 3 * b) / 14) = (a, b) := by

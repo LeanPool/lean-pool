@@ -52,9 +52,9 @@ private theorem facet_facts {X : Set E} (hX : PolytopeSet X) (hc : CentralAt 0 X
     (hd : finrank ℝ (vectorSpan ℝ X) = 5) (G : {G : Face X // G.rank = 5}) :
     PolytopeSet ((G : Face X) : Set E) ∧ finrank ℝ (vectorSpan ℝ ((G : Face X) : Set E)) = 4 ∧
       2 * (extremePoints ℝ ((G : Face X) : Set E)).ncard ≤ (extremePoints ℝ X).ncard :=
-  ⟨G.1.isFaceOf.polytopeSet hX, Face.finrank_vectorSpan_of_rank_eq_add_one G.1 G.2,
-    hc.two_mul_ncard_extremePoints_le_of_isFaceOf hX G.1.isFaceOf
-      (G.1.coe_ne_of_rank_eq_finrank (by rw [G.2, hd]) (by omega))⟩
+  ⟨G.val.isFaceOf.polytopeSet hX, Face.finrank_vectorSpan_of_rank_eq_add_one G.val G.property,
+    hc.two_mul_ncard_extremePoints_le_of_isFaceOf hX G.val.isFaceOf
+      (G.val.coe_ne_of_rank_eq_finrank (by rw [G.property, hd]) (by omega))⟩
 
 /-- If the charge sum of a polytope `X` centred at `0` of dimension five vanishes, every facet has
 charge `0`: the charge of a four-polytope is nonnegative. -/
@@ -135,7 +135,7 @@ theorem fv_five_ne_twenty_of_fv_one_eq_twentyTwo {P : Set E} (hP : PolytopeSet P
       by_contra hg
       obtain ⟨hG, h4, h2⟩ := facet_facts hQ hcQ hdQ G
       exact hnoD _ ((isTypeDPair_mk_iff G).2
-        (hG.combEquiv_typeD_of_toricG2_pos h4 (huQ G.1 G.2) (by omega) (by omega)).1)
+        (hG.combEquiv_typeD_of_toricG2_pos h4 (huQ G.val G.property) (by omega) (by omega)).1)
   -- the common stress ledger at `V = 0`: `G_P + G_Q = 10 + 2k`
   have hGP := finsum_pairLift_toricG2_eq_toricTau_sub hP hfull hc h5
   have hGQ' := finsum_pairLift_toricG2_polar_eq_toricTau_sub hP hfull hc h5
@@ -155,7 +155,7 @@ theorem fv_five_ne_twenty_of_fv_one_eq_twentyTwo {P : Set E} (hP : PolytopeSet P
     | h G =>
       rw [pairLift_mk]
       obtain ⟨hG, h4, h2⟩ := facet_facts hP hc hd G
-      exact hG.toricG2_le_one_of_charge_eq_zero h4 (huP G.1 G.2) (by omega)
+      exact hG.toricG2_le_one_of_charge_eq_zero h4 (huP G.val G.property) (by omega)
   have hsum1 : ∑ π : AntipodalPairs P 5, (1 : ℤ) = 10 := by
     rw [Finset.sum_const, Finset.card_univ, nsmul_one, hcard]
   -- so `k = 0` and every node has `g = 1`
@@ -178,7 +178,7 @@ theorem fv_five_ne_twenty_of_fv_one_eq_twentyTwo {P : Set E} (hP : PolytopeSet P
     | h G =>
       rw [pairLift_mk] at hπ ⊢
       obtain ⟨hG, h4, h2⟩ := facet_facts hP hc hd G
-      exact (hG.combEquiv_typeD_of_toricG2_pos h4 (huP G.1 G.2) (by omega) (by omega)).2.1
+      exact (hG.combEquiv_typeD_of_toricG2_pos h4 (huP G.val G.property) (by omega) (by omega)).2.1
   have hBP : ∑ᶠ π : AntipodalPairs P 5, pairLift vertexSurplus vertexSurplus_neg π = 40 := by
     rw [finsum_eq_sum_of_fintype, Finset.sum_congr rfl fun π _ ↦ hv4 π, Finset.sum_const,
       Finset.card_univ, nsmul_eq_mul]

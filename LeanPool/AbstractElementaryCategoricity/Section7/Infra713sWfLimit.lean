@@ -46,7 +46,7 @@ def infra713sBelowChain {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ �
   let r : α → α → Prop := (· < ·)
   let e : (k : Ordinal.{u}) → k < Ordinal.type r → α := fun k hk => Ordinal.enum r ⟨k, hk⟩
   have emono : ∀ {k k' : Ordinal.{u}} (hk : k < Ordinal.type r) (hk' : k' < Ordinal.type r),
-      k ≤ k' → (e k hk).1 ≤ (e k' hk').1 := by
+      k ≤ k' → (e k hk).val ≤ (e k' hk').val := by
     intro k k' hk hk' hkk'
     have := (Ordinal.enum_le_enum r (o₁ := ⟨k', hk'⟩) (o₂ := ⟨k, hk⟩)).2 hkk'
     exact not_lt.1 this
@@ -60,21 +60,21 @@ def infra713sBelowChain {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ �
       refine ⟨hpos, (Order.isSuccLimit_iff _).2 ⟨not_isMin_iff.2 ⟨0, hpos⟩, ?_⟩⟩
       intro b hb
       let m : α := e b hb.lt
-      apply hnc m.1
-      refine ⟨m.2, fun y hmy hyj => ?_⟩
+      apply hnc m.val
+      refine ⟨m.property, fun y hmy hyj => ?_⟩
       let a : α := ⟨y, hyj⟩
       have hta : Ordinal.typein r a ≤ b := hb.le_of_lt (Ordinal.typein_lt_type r a)
-      have h1 : (e _ (Ordinal.typein_lt_type r a)).1 ≤ m.1 := emono _ _ hta
+      have h1 : (e _ (Ordinal.typein_lt_type r a)).val ≤ m.val := emono _ _ hta
       have h2 : e _ (Ordinal.typein_lt_type r a) = a := Ordinal.enum_typein r a
       rw [h2] at h1
       exact absurd hmy (not_lt.2 h1)
-    obj := fun k hk => C.stage (e k hk).1
+    obj := fun k hk => C.stage (e k hk).val
     le := fun hk hk' hkk' => C.step (emono hk hk' hkk')
     le_arrow := fun hk hk' hkk' => C.step_arrow _
     le_comp := fun hi hj hk hij hjk => by
       apply SystemArrow.ext; intro v; exact C.step_comp _ _ v
     unionObj := C.stage j
-    toUnion := fun k hk => C.step (e k hk).2.le
+    toUnion := fun k hk => C.step (e k hk).property.le
     toUnion_arrow := fun k hk => C.step_arrow _
     toUnion_comp := fun hi hj hij => by
       apply SystemArrow.ext; intro v; exact C.step_comp _ _ v
@@ -83,8 +83,8 @@ def infra713sBelowChain {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ �
       obtain ⟨i, h, y', hy⟩ := C.continuous j hnc hex v y
       let a : α := ⟨i, h⟩
       refine ⟨Ordinal.typein r a, Ordinal.typein_lt_type r a, ?_⟩
-      have key : ∀ b : α, b = a → ∃ z : Occurrence K S (W.asSystem hμ (C.stage b.1)),
-          (C.step b.2.le).mapOcc z = ⟨v, y⟩ := by
+      have key : ∀ b : α, b = a → ∃ z : Occurrence K S (W.asSystem hμ (C.stage b.val)),
+          (C.step b.property.le).mapOcc z = ⟨v, y⟩ := by
         rintro b rfl
         exact ⟨⟨v, y'⟩, by rw [← hy]; rfl⟩
       exact key _ (Ordinal.enum_typein r a) }
@@ -105,20 +105,20 @@ theorem infra_713s_wf_limit (W : WorkingScheme K S) (hW : IsWorkingPackage W)
   let p := x.restrict (C.step (le_top : j ≤ ⊤)) (C.step_arrow _)
   have : Finite p.idx := hfin
   let D := infra713sBelowChain C j hnc hex
-  have hpμ : #p.idx < μ := (Cardinal.lt_aleph0_of_finite _).trans_le (W.eligible_infinite μ hμ)
-  have hcof : #p.idx < D.δ.cof := (Cardinal.lt_aleph0_of_finite _).trans_le
+  have hpμ : #p.idx < μ := (Cardinal.mk_lt_aleph0 _).trans_le (W.eligible_infinite μ hμ)
+  have hcof : #p.idx < D.δ.cof := (Cardinal.mk_lt_aleph0 _).trans_le
     (Ordinal.aleph0_le_cof_iff.mpr (Ordinal.one_lt_cof_iff.mpr D.hlim.2))
   obtain ⟨k, hk, hloc⟩ := H μ hμT hμ D p hxν hpμ hcof
   let ek := Ordinal.enum (α := {i : WithTop L.δ // i < j}) (· < ·) ⟨k, hk⟩
-  have hc := IH ek.1 ek.2 x hfin hxν (C.prodBelow_mono ek.2.le hprod)
-  have hXA : General.IsTiedFree (C.into ek.1)
-      ((p.restrict (C.step ek.2.le) (C.step_arrow _)).restrict (C.into _) (C.into_arrow _))
-      (p.restrict (C.step ek.2.le) (C.step_arrow _)) (Equiv.refl _) := by
+  have hc := IH ek.val ek.property x hfin hxν (C.prodBelow_mono ek.property.le hprod)
+  have hXA : General.IsTiedFree (C.into ek.val)
+      ((p.restrict (C.step ek.property.le) (C.step_arrow _)).restrict (C.into _) (C.into_arrow _))
+      (p.restrict (C.step ek.property.le) (C.step_arrow _)) (Equiv.refl _) := by
     refine infra_713s_tiedFree_transport ?_ rfl (C.into_arrow _) (C.into_arrow _) hc
     refine (infra_713s_restrict_restrict x _ _ _ _ _ _ ?_).symm
     apply SystemArrow.ext; intro v; exact C.step_comp _ _ v
-  have htr := infra_613s_trans hW (C.into ek.1) (C.into_arrow _)
-    (C.step ek.2.le) (C.step_arrow _) p hXA hloc
+  have htr := infra_613s_trans hW (C.into ek.val) (C.into_arrow _)
+    (C.step ek.property.le) (C.step_arrow _) p hXA hloc
   refine infra_713s_tiedFree_transport rfl ?_ _ (C.into_arrow j) htr
   apply SystemArrow.ext; intro v; exact C.into_step _ v
 

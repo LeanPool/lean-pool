@@ -9,6 +9,7 @@ public import LeanPool.MetricCodes.HighestWeights
 public import Mathlib.Algebra.Polynomial.Degree.IsMonicOfDegree
 public import Mathlib.Algebra.Polynomial.Homogenize
 public import Mathlib.LinearAlgebra.Vandermonde
+import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
 import Mathlib.Algebra.Lie.OfAssociative
 import Mathlib.Algebra.MvPolynomial.Monad
 import Mathlib.RingTheory.MvPolynomial.EulerIdentity
@@ -173,7 +174,7 @@ theorem weighted_coefficient_smul_X_lt
     (hd : ((c • MvPolynomial.X u : MvPolynomial σ ℂ)).coeff d ≠ 0) :
     Finsupp.weight weight d + 1 ≤ weight v := by
   classical
-  rw [MvPolynomial.coeff_smul, MvPolynomial.coeff_X] at hd
+  rw [AddMonoidAlgebra.coeff_smul_apply, MvPolynomial.coeff_X] at hd
   split_ifs at hd with heq
   · subst d
     simpa only [Finsupp.weight_single, smul_eq_mul, one_mul, Order.add_one_le_iff] using huv
@@ -412,15 +413,15 @@ theorem isotropicOrthogonalPositiveRoot_strict_even
           (variableIndex a (evenCoordinate h p))
           (variableIndex a (evenCoordinate h q)) (2 : ℂ) _ d hd
         simpa only [isotropicCoordinateCoheight_even, Fin.val_fin_lt] using hpq
-      · simp only [AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply, ne_eq,
+      · simp only [AddMonoidAlgebra.coeff_zero, zero_apply, ne_eq,
           not_true_eq_false] at hd
   | sum p q hpq =>
       rw [conjugatedSumRoot_X_even h p q hpq a j] at hd
-      simp only [AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply, ne_eq,
+      simp only [AddMonoidAlgebra.coeff_zero, zero_apply, ne_eq,
           not_true_eq_false] at hd
   | short p t ht =>
       rw [conjugatedShortRoot_X_even h p t ht a j] at hd
-      simp only [AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply, ne_eq,
+      simp only [AddMonoidAlgebra.coeff_zero, zero_apply, ne_eq,
           not_true_eq_false] at hd
 
 theorem isotropicOrthogonalPositiveRoot_strict_odd
@@ -444,20 +445,20 @@ theorem isotropicOrthogonalPositiveRoot_strict_odd
         have hp' := p.isLt
         have hq' := q.isLt
         omega
-      · simp only [AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply, ne_eq,
+      · simp only [AddMonoidAlgebra.coeff_zero, zero_apply, ne_eq,
           not_true_eq_false] at hd
   | sum p q hpq =>
       rw [conjugatedSumRoot_X_odd h p q hpq a j] at hd
       by_cases hq : q = j
       · subst j
         have hp : p ≠ q := ne_of_lt hpq
-        simp only [↓reduceIte, hp, sub_zero, MvPolynomial.coeff_smul, smul_eq_mul, ne_eq,
+        simp only [↓reduceIte, hp, sub_zero, AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul, ne_eq,
           mul_eq_zero, OfNat.ofNat_ne_zero, false_or] at hd
         have hd' : ((2 : ℂ) •
             (MvPolynomial.X (variableIndex a (evenCoordinate h p)) :
               MvPolynomial (Fin ((r + 1) * n)) ℂ)).coeff d ≠ 0 := by
-          simpa only [MvPolynomial.coeff_smul, smul_eq_mul, ne_eq, mul_eq_zero, OfNat.ofNat_ne_zero,
-            false_or] using hd
+          simpa only [AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul, ne_eq, mul_eq_zero,
+            OfNat.ofNat_ne_zero, false_or] using hd
         apply weighted_coefficient_smul_X_lt
           (isotropicCoordinateCoheight (r := r) (n := n))
           (variableIndex a (evenCoordinate h p))
@@ -472,9 +473,9 @@ theorem isotropicOrthogonalPositiveRoot_strict_odd
           have hd' : ((-2 : ℂ) •
               (MvPolynomial.X (variableIndex a (evenCoordinate h q)) :
                 MvPolynomial (Fin ((r + 1) * n)) ℂ)).coeff d ≠ 0 := by
-            simpa only [neg_smul, MvPolynomial.coeff_neg, MvPolynomial.coeff_smul, smul_eq_mul,
-              ne_eq, neg_eq_zero, mul_eq_zero, OfNat.ofNat_ne_zero, false_or, hq, ↓reduceIte,
-              zero_sub] using hd
+            simpa only [neg_smul, AddMonoidAlgebra.coeff_neg, neg_apply,
+              AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul, ne_eq, neg_eq_zero, mul_eq_zero,
+              OfNat.ofNat_ne_zero, false_or, hq, ↓reduceIte, zero_sub] using hd
           apply weighted_coefficient_smul_X_lt
             (isotropicCoordinateCoheight (r := r) (n := n))
             (variableIndex a (evenCoordinate h q))
@@ -485,7 +486,7 @@ theorem isotropicOrthogonalPositiveRoot_strict_odd
           have hq' := q.isLt
           omega
         · simp only [hq, ↓reduceIte, hp, sub_self, AddMonoidAlgebra.coeff_zero,
-            Finsupp.zero_apply, ne_eq, not_true_eq_false] at hd
+            zero_apply, ne_eq, not_true_eq_false] at hd
   | short p t ht =>
       rw [conjugatedShortRoot_X_odd h p t ht a j] at hd
       split_ifs at hd with hp
@@ -498,7 +499,7 @@ theorem isotropicOrthogonalPositiveRoot_strict_odd
           isotropicCoordinateCoheight_odd]
         have hp' := p.isLt
         omega
-      · simp only [AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply, ne_eq,
+      · simp only [AddMonoidAlgebra.coeff_zero, zero_apply, ne_eq,
           not_true_eq_false] at hd
 
 theorem isotropicOrthogonalPositiveRoot_strict_unused
@@ -514,11 +515,11 @@ theorem isotropicOrthogonalPositiveRoot_strict_unused
   cases α with
   | difference p q hpq =>
       rw [conjugatedDifferenceRoot_X_unused h p q hpq a t ht] at hd
-      simp only [AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply, ne_eq,
+      simp only [AddMonoidAlgebra.coeff_zero, zero_apply, ne_eq,
           not_true_eq_false] at hd
   | sum p q hpq =>
       rw [conjugatedSumRoot_X_unused h p q hpq a t ht] at hd
-      simp only [AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply, ne_eq,
+      simp only [AddMonoidAlgebra.coeff_zero, zero_apply, ne_eq,
           not_true_eq_false] at hd
   | short p u hu =>
       rw [conjugatedShortRoot_X_unused h p u t hu ht a] at hd
@@ -534,7 +535,7 @@ theorem isotropicOrthogonalPositiveRoot_strict_unused
         rw [isotropicCoordinateCoheight_even,
           isotropicCoordinateCoheight_unused a t ht]
         exact p.isLt
-      · simp only [AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply, ne_eq,
+      · simp only [AddMonoidAlgebra.coeff_zero, zero_apply, ne_eq,
           not_true_eq_false] at hd
 
 theorem isotropicOrthogonalPositiveRoot_strict
@@ -643,8 +644,7 @@ theorem adjoin_isotropicVariable_eq_nullSubstitution_range
   congr 1
   ext ap
   rcases ap with ⟨a, p⟩
-  simp only [isotropicVariable_eq_nullRowLinearForm, MvPolynomial.aeval_eq_bind₁,
-    MvPolynomial.bind₁_X_right, nullSubstitution_X]
+  simp only [isotropicVariable_eq_nullRowLinearForm, MvPolynomial.aeval_X, nullSubstitution_X]
 
 theorem exists_nullSubstitution_of_mem_adjoin_isotropicVariable
     {r n : ℕ} (h : 2 * (r + 1) ≤ n)
@@ -784,11 +784,11 @@ theorem coeff_X_mul_pderiv {ι : Type*} (p : MvPolynomial ι ℂ)
   classical
   induction p using MvPolynomial.induction_on' with
   | add p q hp hq =>
-      simp only [map_add, mul_add, AddMonoidAlgebra.coeff_add, Finsupp.add_apply, hp, hq]
+      simp only [map_add, mul_add, AddMonoidAlgebra.coeff_add, add_apply, hp, hq]
   | monomial m c =>
       rw [MvPolynomial.X_mul_pderiv_monomial]
       rw [← Nat.cast_smul_eq_nsmul ℂ]
-      rw [MvPolynomial.coeff_smul, MvPolynomial.coeff_monomial]
+      rw [AddMonoidAlgebra.coeff_smul_apply, MvPolynomial.coeff_monomial]
       split_ifs with heq
       · subst d
         simp only [smul_eq_mul]
@@ -837,7 +837,7 @@ theorem naturalDiagonalDerivation_coeff {ι : Type*} [Fintype ι]
     (naturalDiagonalDerivation w p).coeff d =
       ((∑ i : ι, w i * d i : ℕ) : ℂ) * p.coeff d := by
   rw [naturalDiagonalDerivation_apply]
-  simp_rw [MvPolynomial.coeff_sum, MvPolynomial.coeff_smul,
+  simp_rw [MvPolynomial.coeff_sum, AddMonoidAlgebra.coeff_smul_apply,
     coeff_X_mul_pderiv, smul_eq_mul]
   push_cast
   rw [Finset.sum_mul]
@@ -1837,8 +1837,8 @@ def rootBracket {r : ℕ} (α β : PositiveRoot r) : RootVector r :=
 @[simp] theorem rootBracket_apply {r : ℕ} (α β γ : PositiveRoot r) :
     rootBracket α β γ = rootStructureConstant α β γ := by
   classical
-  simp only [rootBracket, Finsupp.smul_single, smul_eq_mul, mul_one, Finsupp.coe_finsetSum,
-    Finset.sum_apply, Finsupp.single_apply, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
+  simp only [rootBracket, Finsupp.smul_single, smul_eq_mul, mul_one, FunLike.coe_sum,
+    Finset.sum_apply, Finsupp.single_apply, Finset.sum_ite_eq, Finset.mem_univ, ↓reduceIte]
 
 /-- The linear extension of positive-root operators from finitely supported root vectors. -/
 def rootAction {r : ℕ} (n : ℕ) :
@@ -2874,7 +2874,7 @@ theorem youngWeightedComponent_gram_mul_eq_zero_of_overweight
   classical
   ext d
   rw [MvPolynomial.coeff_weightedHomogeneousComponent,
-    AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]
+    AddMonoidAlgebra.coeff_zero, zero_apply]
   by_cases hd : Finsupp.weight (youngVariableRowWeight r n) d = lam
   · rw [ite_eq_left hd, MvPolynomial.coeff_mul]
     apply Finset.sum_eq_zero
@@ -4681,8 +4681,8 @@ def rootSelectedExponent {r : ℕ}
       (∑ α ∈ (Finset.univ \ S),
         if positiveRootSecond α = i then 1 else 0) +
         ∑ α ∈ S, if positiveRootFirst α = i then 1 else 0 := by
-  simp only [rootSelectedExponent, Finsupp.coe_add, Finsupp.coe_finsetSum, Pi.add_apply,
-    Finset.sum_apply, Finsupp.single_apply, Finset.sum_boole, Nat.cast_id]
+  simp only [rootSelectedExponent, FunLike.coe_add, FunLike.coe_sum, Pi.add_apply,
+    Finset.sum_apply, Finsupp.single_apply, Finset.sum_boole, Nat.cast_id, eq_comm (a := i)]
 
 theorem positiveRootSecond_card {r : ℕ} (i : Fin (r + 1)) :
     (Finset.univ.filter
@@ -4975,7 +4975,7 @@ theorem rootAction_X_coefficient {r n : ℕ}
       (Finsupp.single (variableIndex α.val.2 k) 1) = x α := by
   classical
   rw [rootAction_apply_X]
-  simp_rw [MvPolynomial.coeff_sum, MvPolynomial.coeff_smul]
+  simp_rw [MvPolynomial.coeff_sum, AddMonoidAlgebra.coeff_smul_apply]
   by_cases hα : α ∈ x.support
   · rw [Finset.sum_eq_single α]
     · simp only [↓reduceIte, MvPolynomial.coeff_X, smul_eq_mul, mul_one]
@@ -4996,8 +4996,8 @@ theorem rootAction_X_coefficient {r n : ℕ}
               Finsupp.single (variableIndex α.val.2 k) 1 := by
           intro h
           exact hvar (Finsupp.single_left_injective (by norm_num : (1 : ℕ) ≠ 0) h)
-        simp only [hsource, ↓reduceIte, MvPolynomial.coeff_X, hsingle, smul_eq_mul, mul_zero]
-      · simp only [hsource, ↓reduceIte, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply,
+        simp only [hsource, ↓reduceIte, MvPolynomial.coeff_X, hsingle.symm, smul_eq_mul, mul_zero]
+      · simp only [hsource, ↓reduceIte, AddMonoidAlgebra.coeff_zero, zero_apply,
           smul_eq_mul, mul_zero]
     · exact fun h => (h hα).elim
   · have hx : x α = 0 := Finsupp.notMem_support_iff.mp hα
@@ -5022,8 +5022,8 @@ theorem rootAction_X_coefficient {r n : ℕ}
             Finsupp.single (variableIndex α.val.2 k) 1 := by
         intro h
         exact hvar (Finsupp.single_left_injective (by norm_num : (1 : ℕ) ≠ 0) h)
-      simp only [hsource, ↓reduceIte, MvPolynomial.coeff_X, hsingle, smul_eq_mul, mul_zero]
-    · simp only [hsource, ↓reduceIte, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply,
+      simp only [hsource, ↓reduceIte, MvPolynomial.coeff_X, hsingle.symm, smul_eq_mul, mul_zero]
+    · simp only [hsource, ↓reduceIte, AddMonoidAlgebra.coeff_zero, zero_apply,
           smul_eq_mul, mul_zero]
 
 theorem rootAction_injective {r n : ℕ}

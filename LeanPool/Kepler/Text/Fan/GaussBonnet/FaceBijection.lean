@@ -716,7 +716,7 @@ theorem component_eq_iInter_FU {V : Set V3} {E : Set (Set V3)}
     exact connectedComponentIn_subset _ b0
   obtain ⟨p, hpU⟩ : U.Nonempty := by obtain ⟨b0, hb0, rfl⟩ := hU; exact ⟨b0,
     mem_connectedComponentIn hb0⟩
-  obtain ⟨v0, hv0⟩ := Set.nonempty_iff_ne_empty.mpr hfan.2.2.1.2
+  obtain ⟨v0, hv0⟩ := Set.ne_empty_iff_nonempty.mp hfan.2.2.1.2
   obtain ⟨w0, hw0⟩ := (Set.ncard_pos (remark_finite_fan1 v0 V E hfan.2.2.1.1)).mp (by
     have hcount := hcard v0 hv0
     omega)

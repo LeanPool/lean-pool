@@ -154,7 +154,7 @@ def Gamma0Upper (ℓ : ℕ) : Subgroup SL(2, ℤ) where
   mul_mem' := by
     intro a b ha hb
     simp only [Set.mem_ofPred_eq] at *
-    have h := (Matrix.two_mul_expl a.1 b.1).2.1
+    have h := (Matrix.two_mul_expl a.val b.val).2.1
     simp only [coe_mul] at *
     rw [h]
     simp [ha, hb]
@@ -169,10 +169,10 @@ theorem mem_Gamma0Upper {ℓ : ℕ} {A : SL(2, ℤ)} : A ∈ Gamma0Upper ℓ ↔
   Iff.rfl
 
 theorem Gamma0_d_mul_a (γ : Gamma0 M) :
-    ((γ.1 1 1 : ℤ) : ZMod M) * ((γ.1 0 0 : ℤ) : ZMod M) = 1 := by
-  have hdet := Matrix.SpecialLinearGroup.det_coe γ.1
+    ((γ.val 1 1 : ℤ) : ZMod M) * ((γ.val 0 0 : ℤ) : ZMod M) = 1 := by
+  have hdet := Matrix.SpecialLinearGroup.det_coe γ.val
   rw [Matrix.det_fin_two] at hdet
-  have hc : ((γ.1 1 0 : ℤ) : ZMod M) = 0 := Gamma0_mem.mp γ.2
+  have hc : ((γ.val 1 0 : ℤ) : ZMod M) = 0 := Gamma0_mem.mp γ.property
   have h := congrArg (fun z : ℤ => (z : ZMod M)) hdet
   simp only [Int.cast_sub, Int.cast_mul, Int.cast_one, hc, mul_zero, sub_zero] at h
   rw [mul_comm]
@@ -182,7 +182,7 @@ theorem Gamma0_d_mul_a (γ : Gamma0 M) :
 def gamma0Units : Gamma0 M →* (ZMod M)ˣ where
   toFun γ :=
     { val := Gamma0Map M γ
-      inv := ((γ.1 0 0 : ℤ) : ZMod M)
+      inv := ((γ.val 0 0 : ℤ) : ZMod M)
       val_inv := Gamma0_d_mul_a M γ
       inv_val := by rw [mul_comm]; exact Gamma0_d_mul_a M γ }
   map_one' := by ext; simp
@@ -201,7 +201,7 @@ theorem mem_GammaH_iff {H : Subgroup (ZMod M)ˣ} {A : SL(2, ℤ)} :
     A ∈ GammaH M H ↔ ∃ hA : A ∈ Gamma0 M, gamma0Units M ⟨A, hA⟩ ∈ H := by
   constructor
   · rintro ⟨γ, hγ, rfl⟩
-    exact ⟨γ.2, hγ⟩
+    exact ⟨γ.property, hγ⟩
   · rintro ⟨hA, h⟩
     exact ⟨⟨A, hA⟩, h, rfl⟩
 
@@ -279,13 +279,13 @@ theorem conjUpperMat_mul (A B : SL(2, ℤ)) (hA : (ℓ : ℤ) ∣ A 0 1) (hB : (
 abbrev GammaHUpper : Subgroup ↥(GammaH M H) := (Gamma0Upper ℓ).subgroupOf (GammaH M H)
 
 theorem dvd_of_mem_GammaHUpper (γ : ↥(GammaHUpper M H ℓ)) : (ℓ : ℤ) ∣ (γ : SL(2, ℤ)) 0 1 := by
-  have h : ((γ : ↥(GammaH M H)) : SL(2, ℤ)) ∈ Gamma0Upper ℓ := Subgroup.mem_subgroupOf.mp γ.2
+  have h : ((γ : ↥(GammaH M H)) : SL(2, ℤ)) ∈ Gamma0Upper ℓ := Subgroup.mem_subgroupOf.mp γ.property
   rw [mem_Gamma0Upper] at h
   exact (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mp h
 
 theorem conjUpperMat_mem (γ : ↥(GammaHUpper M H ℓ)) :
     conjUpperMat ℓ (γ : SL(2, ℤ)) (dvd_of_mem_GammaHUpper M H ℓ γ) ∈ GammaH M H := by
-  obtain ⟨hγ0, hγH⟩ := mem_GammaH_iff.mp (γ : ↥(GammaH M H)).2
+  obtain ⟨hγ0, hγH⟩ := mem_GammaH_iff.mp (γ : ↥(GammaH M H)).property
   rw [mem_GammaH_iff]
   refine ⟨?_, ?_⟩
   · rw [Gamma0_mem, conjUpperMat_apply_10, Int.cast_mul, Gamma0_mem.mp hγ0, zero_mul]
@@ -335,19 +335,19 @@ theorem GammaH_normal_in_Gamma0 :
   rw [Subgroup.mem_subgroupOf] at hn ⊢
   obtain ⟨_, hnH⟩ := mem_GammaH_iff.mp hn
   rw [mem_GammaH_iff]
-  refine ⟨(g * n * g⁻¹).2, ?_⟩
-  have e1 : (⟨((g * n * g⁻¹ : ↥(Gamma0 M)) : SL(2, ℤ)), (g * n * g⁻¹).2⟩ : ↥(Gamma0 M)) =
+  refine ⟨(g * n * g⁻¹).property, ?_⟩
+  have e1 : (⟨((g * n * g⁻¹ : ↥(Gamma0 M)) : SL(2, ℤ)), (g * n * g⁻¹).property⟩ : ↥(Gamma0 M)) =
       g * n * g⁻¹ := Subtype.coe_eta _ _
-  have e2 : (⟨(n : SL(2, ℤ)), n.2⟩ : ↥(Gamma0 M)) = n := Subtype.coe_eta _ _
+  have e2 : (⟨(n : SL(2, ℤ)), n.property⟩ : ↥(Gamma0 M)) = n := Subtype.coe_eta _ _
   rw [e2] at hnH
   rw [e1, map_mul, map_mul, map_inv, mul_inv_cancel_comm]
   exact hnH
 
 theorem conj_mem_GammaH (σ : Gamma0 M) (γ : ↥(GammaH M H)) :
     (σ : SL(2, ℤ)) * (γ : SL(2, ℤ)) * (σ : SL(2, ℤ))⁻¹ ∈ GammaH M H := by
-  obtain ⟨hγ0, _⟩ := mem_GammaH_iff.mp γ.2
+  obtain ⟨hγ0, _⟩ := mem_GammaH_iff.mp γ.property
   have hmem : (⟨(γ : SL(2, ℤ)), hγ0⟩ : Gamma0 M) ∈ (GammaH M H).subgroupOf (Gamma0 M) := by
-    rw [Subgroup.mem_subgroupOf]; exact γ.2
+    rw [Subgroup.mem_subgroupOf]; exact γ.property
   have := (GammaH_normal_in_Gamma0 M H).conj_mem _ hmem σ
   rw [Subgroup.mem_subgroupOf] at this
   exact this
@@ -423,7 +423,7 @@ theorem LevelLE.exists_eq (h : LevelLE M M' H H' d) : ∃ e : ℕ, M' = M * (d *
 
 theorem LevelLE.dvd_entry (h : LevelLE M M' H H' d) (γ : ↥(GammaH M' H')) :
     (d : ℤ) ∣ (γ : SL(2, ℤ)) 1 0 := by
-  obtain ⟨hγ0, _⟩ := mem_GammaH_iff.mp γ.2
+  obtain ⟨hγ0, _⟩ := mem_GammaH_iff.mp γ.property
   have hM' : ((M' : ℕ) : ℤ) ∣ (γ : SL(2, ℤ)) 1 0 :=
     (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mp (Gamma0_mem.mp hγ0)
   obtain ⟨e, he⟩ := h.exists_eq
@@ -434,7 +434,7 @@ theorem LevelLE.dvd_entry (h : LevelLE M M' H H' d) (γ : ↥(GammaH M' H')) :
 
 theorem LevelLE.conjLowerMat_mem [NeZero d] (h : LevelLE M M' H H' d) (γ : ↥(GammaH M' H')) :
     conjLowerMat d (γ : SL(2, ℤ)) (h.dvd_entry γ) ∈ GammaH M H := by
-  obtain ⟨hγ0, hγH⟩ := mem_GammaH_iff.mp γ.2
+  obtain ⟨hγ0, hγH⟩ := mem_GammaH_iff.mp γ.property
   have hM' : ((M' : ℕ) : ℤ) ∣ (γ : SL(2, ℤ)) 1 0 :=
     (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mp (Gamma0_mem.mp hγ0)
   obtain ⟨e, he⟩ := h.exists_eq

@@ -34,21 +34,22 @@ variable {k : ℕ}
 
 /-- A foundational `CycPath` is a cyclic path (on `[0, ∞)`) after translation to start at `0`. -/
 theorem isCyclicPath_shift {d : ℕ} (p : CycPath d) :
-    IsCyclicPath (fun t : ℝ => p.1.fn t.toNNReal - p.1.fn 0) := by
-  set w : ℝ → Fin d → ℤ := fun t => p.1.fn t.toNNReal - p.1.fn 0 with hwdef
-  have hw : ∀ s : ℝ, 0 ≤ s → w s = p.1.fn s.toNNReal - p.1.fn 0 := fun s _ => rfl
-  have hcancel : ∀ x y : Fin d → ℤ, x = y → x - p.1.fn 0 = y - p.1.fn 0 := fun x y h => by rw [h]
-  have hdiff : ∀ x y : Fin d → ℤ, (x - p.1.fn 0) - (y - p.1.fn 0) = x - y := fun x y => by abel
+    IsCyclicPath (fun t : ℝ => p.val.fn t.toNNReal - p.val.fn 0) := by
+  set w : ℝ → Fin d → ℤ := fun t => p.val.fn t.toNNReal - p.val.fn 0 with hwdef
+  have hw : ∀ s : ℝ, 0 ≤ s → w s = p.val.fn s.toNNReal - p.val.fn 0 := fun s _ => rfl
+  have hcancel : ∀ x y : Fin d → ℤ, x = y → x - p.val.fn 0 = y - p.val.fn 0 :=
+    fun x y h => by rw [h]
+  have hdiff : ∀ x y : Fin d → ℤ, (x - p.val.fn 0) - (y - p.val.fn 0) = x - y := fun x y => by abel
   refine
     { zero := by simp [hwdef]
       rc := fun s hs => ?_
       fin := fun T => ?_
       jump_size := fun r hr => ?_ }
-  · have := eventually_nhdsGE_toNNReal (r := s) (p.1.rc s.toNNReal)
+  · have := eventually_nhdsGE_toNNReal (r := s) (p.val.rc s.toNNReal)
     filter_upwards [this] with u hu
     exact hcancel _ _ hu
   · have hsub : cycJumpSet w ∩ Iic T ⊆
-        (fun x : ℝ≥0 => (x : ℝ)) '' (CDisc p.1.fn ∩ Iic T.toNNReal) := by
+        (fun x : ℝ≥0 => (x : ℝ)) '' (CDisc p.val.fn ∩ Iic T.toNNReal) := by
       rintro r ⟨⟨hr0, hr⟩, hrT⟩
       refine ⟨r.toNNReal, ⟨⟨?_, ?_⟩, Real.toNNReal_le_toNNReal hrT⟩, Real.coe_toNNReal r hr0.le⟩
       · exact Real.toNNReal_pos.2 hr0
@@ -57,19 +58,19 @@ theorem isCyclicPath_shift {d : ℕ} (p : CycPath d) :
         have := eventually_nhdsLT_toNNReal hr0 hev
         filter_upwards [this] with u hu
         exact hcancel _ _ hu
-    exact ((p.1.fin T.toNNReal).image _).subset hsub
+    exact ((p.val.fin T.toNNReal).image _).subset hsub
   · obtain ⟨hr0, hnev⟩ := hr
     have hr' : 0 < r.toNNReal := Real.toNNReal_pos.2 hr0
-    have hmem : r.toNNReal ∈ CDisc p.1.fn := by
+    have hmem : r.toNNReal ∈ CDisc p.val.fn := by
       refine ⟨hr', fun hev => hnev ?_⟩
       have := eventually_nhdsLT_toNNReal hr0 hev
       filter_upwards [this] with u hu
       exact hcancel _ _ hu
-    have hsum := p.2 _ hmem
-    have hev := eventually_nhdsLT_toNNReal hr0 (p.1.eventually_left hr')
+    have hsum := p.property _ hmem
+    have hev := eventually_nhdsLT_toNNReal hr0 (p.val.eventually_left hr')
     filter_upwards [hev, Ioo_mem_nhdsLT hr0] with u hu hu0
-    have e1 : w r = p.1.fn r.toNNReal - p.1.fn 0 := rfl
-    have e2 : w u = p.1.fn u.toNNReal - p.1.fn 0 := rfl
+    have e1 : w r = p.val.fn r.toNNReal - p.val.fn 0 := rfl
+    have e2 : w u = p.val.fn u.toNNReal - p.val.fn 0 := rfl
     rw [e1, e2]
     simp only [Pi.sub_apply, sub_sub_sub_cancel_right]
     rw [hu]
@@ -86,7 +87,7 @@ theorem measurableSet_pair {α V : Type*} [MeasurableSpace α] [MeasurableSpace 
   exact MeasurableSet.iUnion fun v => (hg (measurableSet_singleton v)).inter (hh (hS v))
 
 theorem measurable_entPath {d : ℕ} : Measurable fun e : CycEntry ℕ d => e.path :=
-  measurable_subtype_coe.comp measurable_snd
+  measurable_subtypeVal.comp measurable_snd
 
 theorem measurable_entEval {d : ℕ} (s : ℝ≥0) : Measurable fun e : CycEntry ℕ d => e.path.fn s :=
   (CPath.measurable_eval s).comp measurable_entPath
@@ -159,8 +160,8 @@ theorem C3_iff_rational (hlog : 1 < Real.log D.β) (e : CycEntry ℕ (k + 2)) :
   have hC3 : D.C3 e ↔ pathTfast (fun t : ℝ => e.path.fn t.toNNReal - e.path.fn 0)
       (escL D.β (escTm e)) ≤ ENNReal.ofReal (escTm e) := Iff.rfl
   refine hC3.trans (key.trans ?_)
-  have hsub : ∀ a b : Fin (k + 2) → ℤ, a - e.2.1.fn 0 - (b - e.2.1.fn 0) = a - b := fun a b => by
-    abel
+  have hsub : ∀ a b : Fin (k + 2) → ℤ, a - e.2.val.fn 0 - (b - e.2.val.fn 0) = a - b :=
+    fun a b => by abel
   simp only [hsub]
   constructor
   · rintro ⟨t, ht, q, hq1, hq2, hL⟩

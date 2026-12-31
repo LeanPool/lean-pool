@@ -126,7 +126,7 @@ theorem exists_exp_bound [CompleteSpace X] :
   -- `M ^ k = exp (k log M) ≤ exp (ω t)` since `k ≤ t / τ`
   have h4 : M ^ k ≤ Real.exp (Real.log M / τ * t) := by
     calc M ^ k = Real.exp (Real.log M) ^ k := by rw [Real.exp_log hMpos]
-      _ = Real.exp (k * Real.log M) := (Real.exp_nat_mul _ _).symm
+      _ = Real.exp (k * Real.log M) := (Real.exp_natCast_mul _ _).symm
       _ ≤ Real.exp (Real.log M / τ * t) := by
         apply Real.exp_le_exp.2
         calc (k : ℝ) * Real.log M ≤ t / τ * Real.log M :=

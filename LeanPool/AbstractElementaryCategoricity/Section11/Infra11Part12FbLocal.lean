@@ -110,7 +110,7 @@ theorem infra_11_12_fb_local {K : AbstractElementaryClass.{u}} {S : SystemShape.
       toUnion_arrow := fun i hi => C.step_arrow _
       toUnion_comp := fun hi hj hij => SystemArrow.ext fun v => C.step_comp _ _ v
       joint := hjoint }
-  have hfinlt : #p.idx < ℵ₀ := Cardinal.lt_aleph0_of_finite _
+  have hfinlt : #p.idx < ℵ₀ := Cardinal.mk_lt_aleph0 _
   have hcof : #p.idx < Ch.δ.cof := by
     change #p.idx < (Ordinal.omega0).cof
     rw [Ordinal.cof_omega0]; exact hfinlt

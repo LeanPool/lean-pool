@@ -43,14 +43,14 @@ theorem coeff_planeCurveLogarithmicPDeriv
   induction f using MvPolynomial.induction_on' with
   | add p q hp hq =>
       simp only [planeCurveLogarithmicPDeriv, map_add, mul_add,
-        AddMonoidAlgebra.coeff_add, Finsupp.add_apply]
+        AddMonoidAlgebra.coeff_add, add_apply]
       change (planeCurveLogarithmicPDeriv i p).coeff m +
           (planeCurveLogarithmicPDeriv i q).coeff m = _
       rw [hp, hq]
   | monomial n a =>
       rw [planeCurveLogarithmicPDeriv,
         MvPolynomial.X_mul_pderiv_monomial]
-      simp only [MvPolynomial.coeff_smul, MvPolynomial.coeff_monomial]
+      simp only [AddMonoidAlgebra.coeff_smul_apply, MvPolynomial.coeff_monomial]
       split_ifs with h
       · subst n
         simp [nsmul_eq_mul]
@@ -67,7 +67,7 @@ theorem coeff_planeCurveLogarithmicDirection
     (f : MvPolynomial (Fin 2) K) (m : Fin 2 →₀ ℕ) :
     (planeCurveLogarithmicDirection a b f).coeff m =
       (a * (m 0 : K) + b * (m 1 : K)) * f.coeff m := by
-  simp only [planeCurveLogarithmicDirection, AddMonoidAlgebra.coeff_add, Finsupp.add_apply,
+  simp only [planeCurveLogarithmicDirection, AddMonoidAlgebra.coeff_add, add_apply,
     MvPolynomial.coeff_C_mul, coeff_planeCurveLogarithmicPDeriv]
   ring
 
@@ -113,8 +113,7 @@ private theorem eq_C_coeff_zero_of_degreeOf_zero
       · have := MvPolynomial.le_degreeOf_of_mem_support 1 hmem
         omega
     rw [MvPolynomial.notMem_support_iff.mp hmnot]
-    have hm' : (0 : Fin 2 →₀ ℕ) ≠ m := Ne.symm hm
-    simp [hm']
+    simp [hm]
 
 /-- A nonzero logarithmic direction divisible by `f` is only a constant
 multiple of `f`; the coordinate degree bounds force the quotient to be
@@ -168,7 +167,7 @@ private theorem logWeights_eq_of_logarithmicPDeriv_eq
       (m 0 : K) - c * (m 1 : K) = d := by
   intro m hm
   have hcoeff := congrArg (fun p ↦ p.coeff m) hrelation
-  simp only [AddMonoidAlgebra.coeff_add, Finsupp.add_apply, MvPolynomial.coeff_C_mul,
+  simp only [AddMonoidAlgebra.coeff_add, add_apply, MvPolynomial.coeff_C_mul,
     coeff_planeCurveLogarithmicPDeriv] at hcoeff
   have hm0 : f.coeff m ≠ 0 :=
     MvPolynomial.mem_support_iff.mp hm

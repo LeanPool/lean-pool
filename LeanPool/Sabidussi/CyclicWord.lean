@@ -62,7 +62,7 @@ instance (v : V) : Fintype (W.Occurrence v) :=
 
 /-- The two gap colours incident with an occurrence. -/
 def incidentColor (x : W.Pos → Color) {v : V} (o : W.Occurrence v) (s : Fin 2) : Color :=
-  if s = 0 then x (W.prev o.1) else x o.1
+  if s = 0 then x (W.prev o.val) else x o.val
 
 /-- The desired output of the cyclic-word construction. -/
 structure Coloring where
@@ -169,14 +169,14 @@ theorem frameDifference_localQuadratic
     (hmin : ∀ v, 2 ≤ Fintype.card (W.Occurrence v)) (v : V) (c : Fin 3) :
     (∑ o, quadratic (W.frameDifference hmin v c o)) +
       (∑ o, ∑ p,
-        if p.1 < o.1 then
+        if p.val < o.val then
           bracket (W.frameDifference hmin v c o) (W.frameDifference hmin v c p)
         else 0) = 0 := by
   let k := Fintype.card (W.Occurrence v) - 2
   let e := W.occurrenceOrderIsoFin hmin v
   change (∑ o, quadratic (localDifference k c (e o))) +
       (∑ o, ∑ p,
-        if p.1 < o.1 then bracket (localDifference k c (e o)) (localDifference k c (e p))
+        if p.val < o.val then bracket (localDifference k c (e o)) (localDifference k c (e p))
         else 0) = 0
   have hq :
       (∑ o, quadratic (localDifference k c (e o))) =
@@ -187,7 +187,7 @@ theorem frameDifference_localQuadratic
   rw [hq]
   have hpairs :
       (∑ o, ∑ p,
-        if p.1 < o.1 then bracket (localDifference k c (e o)) (localDifference k c (e p))
+        if p.val < o.val then bracket (localDifference k c (e o)) (localDifference k c (e p))
         else 0) =
       ∑ i : Fin (k + 2), ∑ j : Fin (k + 2),
         if j < i then bracket (localDifference k c i) (localDifference k c j) else 0 := by
@@ -216,7 +216,7 @@ noncomputable def interaction
     (v u : V) (cv cu : Fin 3) : F₂ :=
   if v = u then 0 else
     ∑ i : W.Occurrence v, ∑ j : W.Occurrence u,
-      if j.1 < i.1 then
+      if j.val < i.val then
         bracket (W.frameDifference hmin v cv i) (W.frameDifference hmin u cu j)
       else 0
 
@@ -230,11 +230,11 @@ theorem interaction_symm
     simp [interaction]
   · have hswap :
         (∑ i : W.Occurrence u, ∑ j : W.Occurrence v,
-          if j.1 < i.1 then
+          if j.val < i.val then
             bracket (W.frameDifference hmin u cu i) (W.frameDifference hmin v cv j)
           else 0) =
         ∑ i : W.Occurrence v, ∑ j : W.Occurrence u,
-          if i.1 < j.1 then
+          if i.val < j.val then
             bracket (W.frameDifference hmin u cu j) (W.frameDifference hmin v cv i)
           else 0 := by
       exact Finset.sum_comm
@@ -245,10 +245,10 @@ theorem interaction_symm
       simp_rw [← Finset.sum_add_distrib]
       calc
         (∑ i : W.Occurrence v, ∑ j : W.Occurrence u,
-          ((if j.1 < i.1 then
+          ((if j.val < i.val then
               bracket (W.frameDifference hmin v cv i) (W.frameDifference hmin u cu j)
             else 0) +
-           if i.1 < j.1 then
+           if i.val < j.val then
               bracket (W.frameDifference hmin u cu j) (W.frameDifference hmin v cv i)
             else 0)) =
             ∑ i : W.Occurrence v, ∑ j : W.Occurrence u,
@@ -257,14 +257,14 @@ theorem interaction_symm
                 intro i
                 apply Fintype.sum_congr
                 intro j
-                have hij : i.1 ≠ j.1 := by
+                have hij : i.val ≠ j.val := by
                   intro h
                   apply hvu
                   calc
-                    v = W.letter i.1 := i.2.symm
-                    _ = W.letter j.1 := congrArg W.letter h
-                    _ = u := j.2
-                rcases lt_trichotomy j.1 i.1 with hji | heq | hij'
+                    v = W.letter i.val := i.property.symm
+                    _ = W.letter j.val := congrArg W.letter h
+                    _ = u := j.property
+                rcases lt_trichotomy j.val i.val with hji | heq | hij'
                 · simp [hji, not_lt_of_ge hji.le]
                 · exact (hij heq.symm).elim
                 · rw [ite_eq_right (not_lt_of_ge hij'.le), ite_eq_left hij', zero_add]
@@ -298,7 +298,7 @@ theorem sum_interaction_choices
     rw [Finset.sum_comm]
     apply Fintype.sum_eq_zero
     intro j
-    by_cases hji : j.1 < i.1
+    by_cases hji : j.val < i.val
     · simp only [hji, ite_eq_left]
       calc
         (∑ cu, bracket (W.frameDifference hmin v cv i)
@@ -340,7 +340,7 @@ omit [Fintype V] in
 theorem chosenDifference_at_occurrence
     (hmin : ∀ v, 2 ≤ Fintype.card (W.Occurrence v))
     (choice : V → Fin 3) (v : V) (o : W.Occurrence v) :
-    W.chosenDifference hmin choice o.1 = W.frameDifference hmin v (choice v) o := by
+    W.chosenDifference hmin choice o.val = W.frameDifference hmin v (choice v) o := by
   rcases o with ⟨i, hi⟩
   subst v
   rfl
@@ -349,9 +349,9 @@ omit [Fintype V] in
 theorem sum_chosenDifference_occurrences
     (hmin : ∀ v, 2 ≤ Fintype.card (W.Occurrence v))
     (choice : V → Fin 3) (v : V) :
-    ∑ o : W.Occurrence v, W.chosenDifference hmin choice o.1 = 0 := by
+    ∑ o : W.Occurrence v, W.chosenDifference hmin choice o.val = 0 := by
   calc
-    (∑ o : W.Occurrence v, W.chosenDifference hmin choice o.1) =
+    (∑ o : W.Occurrence v, W.chosenDifference hmin choice o.val) =
         ∑ o : W.Occurrence v, W.frameDifference hmin v (choice v) o := by
           apply Fintype.sum_congr
           rintro ⟨i, hi⟩
@@ -368,10 +368,10 @@ theorem sum_chosenDifference [Finite V]
   let e := Equiv.sigmaFiberEquiv W.letter
   calc
     (∑ i, W.chosenDifference hmin choice i) =
-        ∑ p : Σ v, W.Occurrence v, W.chosenDifference hmin choice p.2.1 := by
+        ∑ p : Σ v, W.Occurrence v, W.chosenDifference hmin choice p.2.val := by
           symm
           simpa [e] using e.sum_comp (W.chosenDifference hmin choice)
-    _ = ∑ v, ∑ o : W.Occurrence v, W.chosenDifference hmin choice o.1 := by
+    _ = ∑ v, ∑ o : W.Occurrence v, W.chosenDifference hmin choice o.val := by
           exact Fintype.sum_sigma _
     _ = 0 := by
           apply Fintype.sum_eq_zero
@@ -426,12 +426,12 @@ theorem prefixColor_prev_eq_strictPrefix
 /-- Contribution of all earlier occurrences of `u` to occurrences of `v`. -/
 def orderedLetterInteraction (y : W.Pos → Color) (v u : V) : F₂ :=
   ∑ i : W.Occurrence v, ∑ j : W.Occurrence u,
-    if j.1 < i.1 then bracket (y i.1) (y j.1) else 0
+    if j.val < i.val then bracket (y i.val) (y j.val) else 0
 
 /-- Partitioning earlier word positions according to their letter. -/
 theorem sum_orderedLetterInteraction (y : W.Pos → Color) (v : V) :
     (∑ u, W.orderedLetterInteraction y v u) =
-      ∑ i : W.Occurrence v, ∑ j ∈ Finset.Iio i.1, bracket (y i.1) (y j) := by
+      ∑ i : W.Occurrence v, ∑ j ∈ Finset.Iio i.val, bracket (y i.val) (y j) := by
   unfold orderedLetterInteraction
   rw [Finset.sum_comm]
   apply Fintype.sum_congr
@@ -439,16 +439,16 @@ theorem sum_orderedLetterInteraction (y : W.Pos → Color) (v : V) :
   let e := Equiv.sigmaFiberEquiv W.letter
   calc
     (∑ u, ∑ j : W.Occurrence u,
-        if j.1 < i.1 then bracket (y i.1) (y j.1) else 0) =
+        if j.val < i.val then bracket (y i.val) (y j.val) else 0) =
         ∑ p : Σ u, W.Occurrence u,
-          if p.2.1 < i.1 then bracket (y i.1) (y p.2.1) else 0 := by
+          if p.2.val < i.val then bracket (y i.val) (y p.2.val) else 0 := by
             symm
             exact Fintype.sum_sigma _
-    _ = ∑ j : W.Pos, if j < i.1 then bracket (y i.1) (y j) else 0 := by
+    _ = ∑ j : W.Pos, if j < i.val then bracket (y i.val) (y j) else 0 := by
           apply Fintype.sum_equiv e
           rintro ⟨u, ⟨j, hj⟩⟩
           rfl
-    _ = ∑ j ∈ Finset.Iio i.1, bracket (y i.1) (y j) := by
+    _ = ∑ j ∈ Finset.Iio i.val, bracket (y i.val) (y j) := by
           rw [← Finset.sum_filter]
           apply Finset.sum_congr
           · ext j
@@ -475,7 +475,7 @@ omit [Fintype V] in
 theorem chosen_localQuadratic
     (hmin : ∀ v, 2 ≤ Fintype.card (W.Occurrence v))
     (choice : V → Fin 3) (v : V) :
-    (∑ i : W.Occurrence v, quadratic (W.chosenDifference hmin choice i.1)) +
+    (∑ i : W.Occurrence v, quadratic (W.chosenDifference hmin choice i.val)) +
       W.orderedLetterInteraction (W.chosenDifference hmin choice) v v = 0 := by
   unfold orderedLetterInteraction
   simp_rw [W.chosenDifference_at_occurrence hmin choice v]
@@ -539,14 +539,14 @@ theorem quadratic_incident_sum_eq_zero
   let x := W.prefixColor y
   have htotal : ∑ i, y i = 0 := W.sum_chosenDifference hmin choice
   have hstrict :
-      (∑ i : W.Occurrence v, bracket (y i.1) (x (W.prev i.1))) =
-        ∑ i : W.Occurrence v, ∑ j ∈ Finset.Iio i.1, bracket (y i.1) (y j) := by
+      (∑ i : W.Occurrence v, bracket (y i.val) (x (W.prev i.val))) =
+        ∑ i : W.Occurrence v, ∑ j ∈ Finset.Iio i.val, bracket (y i.val) (y j) := by
     apply Fintype.sum_congr
     intro i
-    rw [show x (W.prev i.1) = ∑ j ∈ Finset.Iio i.1, y j from
-      W.prefixColor_prev_eq_strictPrefix y htotal i.1]
-    change bracketRightHom (y i.1) (∑ j ∈ Finset.Iio i.1, y j) = _
-    exact map_sum (bracketRightHom (y i.1)) y (Finset.Iio i.1)
+    rw [show x (W.prev i.val) = ∑ j ∈ Finset.Iio i.val, y j from
+      W.prefixColor_prev_eq_strictPrefix y htotal i.val]
+    change bracketRightHom (y i.val) (∑ j ∈ Finset.Iio i.val, y j) = _
+    exact map_sum (bracketRightHom (y i.val)) y (Finset.Iio i.val)
   have hsplit :
       (∑ u, W.orderedLetterInteraction y v u) =
         (∑ u ∈ Finset.univ.erase v, W.orderedLetterInteraction y v u) +
@@ -556,30 +556,30 @@ theorem quadratic_incident_sum_eq_zero
   calc
     (∑ os : W.Occurrence v × Fin 2, quadratic (W.incidentColor x os.1 os.2)) =
         ∑ i : W.Occurrence v,
-          (quadratic (x (W.prev i.1)) + quadratic (x i.1)) := by
+          (quadratic (x (W.prev i.val)) + quadratic (x i.val)) := by
             rw [Fintype.sum_prod_type]
             apply Fintype.sum_congr
             intro i
             rw [Fin.sum_univ_two]
             rfl
     _ = ∑ i : W.Occurrence v,
-          (quadratic (y i.1) + bracket (y i.1) (x (W.prev i.1))) := by
+          (quadratic (y i.val) + bracket (y i.val) (x (W.prev i.val))) := by
             apply Fintype.sum_congr
             intro i
-            exact W.quadratic_prefix_pair y htotal i.1
-    _ = (∑ i : W.Occurrence v, quadratic (y i.1)) +
-          ∑ i : W.Occurrence v, bracket (y i.1) (x (W.prev i.1)) := by
+            exact W.quadratic_prefix_pair y htotal i.val
+    _ = (∑ i : W.Occurrence v, quadratic (y i.val)) +
+          ∑ i : W.Occurrence v, bracket (y i.val) (x (W.prev i.val)) := by
             exact Finset.sum_add_distrib
-    _ = (∑ i : W.Occurrence v, quadratic (y i.1)) +
+    _ = (∑ i : W.Occurrence v, quadratic (y i.val)) +
           ∑ u, W.orderedLetterInteraction y v u := by
             rw [hstrict, W.sum_orderedLetterInteraction y v]
-    _ = ((∑ i : W.Occurrence v, quadratic (y i.1)) +
+    _ = ((∑ i : W.Occurrence v, quadratic (y i.val)) +
           W.orderedLetterInteraction y v v) +
           ∑ u ∈ Finset.univ.erase v, W.orderedLetterInteraction y v u := by
             rw [hsplit]
             abel
     _ = 0 := by
-      rw [show (∑ i : W.Occurrence v, quadratic (y i.1)) +
+      rw [show (∑ i : W.Occurrence v, quadratic (y i.val)) +
           W.orderedLetterInteraction y v v = 0 from
             W.chosen_localQuadratic hmin choice v]
       rw [show (∑ u ∈ Finset.univ.erase v, W.orderedLetterInteraction y v u) = 0 from
@@ -599,16 +599,16 @@ theorem incident_sum_eq_zero [Finite V]
   have htotal : ∑ i, y i = 0 := W.sum_chosenDifference hmin choice
   calc
     (∑ os : W.Occurrence v × Fin 2, W.incidentColor x os.1 os.2) =
-        ∑ i : W.Occurrence v, (x (W.prev i.1) + x i.1) := by
+        ∑ i : W.Occurrence v, (x (W.prev i.val) + x i.val) := by
           rw [Fintype.sum_prod_type]
           apply Fintype.sum_congr
           intro i
           rw [Fin.sum_univ_two]
           rfl
-    _ = ∑ i : W.Occurrence v, y i.1 := by
+    _ = ∑ i : W.Occurrence v, y i.val := by
           apply Fintype.sum_congr
           intro i
-          exact W.prefixColor_transition y htotal i.1
+          exact W.prefixColor_transition y htotal i.val
     _ = 0 := W.sum_chosenDifference_occurrences hmin choice v
 
 omit [Fintype V] in

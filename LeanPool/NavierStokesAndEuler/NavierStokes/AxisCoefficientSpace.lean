@@ -766,21 +766,21 @@ instance coefficientSpace_complete (I : Window) (w : ℕ → ℕ → ℝ) :
 
 /-- A coefficient is the zeroth actual jet. -/
 def coefficient (I : Window) (w : ℕ → ℕ → ℝ) (A : CoefficientSpace I w) (n : ℕ) : ℝ → ℝ :=
-  jet I w A.1 n 0
+  jet I w A.val n 0
 
 /-- FTC compatibility identifies the derivative within the closed interval;
 this includes the corresponding one-sided endpoint derivatives. -/
 theorem hasDerivWithinAt_jet (I : Window) (w : ℕ → ℕ → ℝ)
     (A : CoefficientSpace I w) (n m : ℕ) {x : ℝ} (hx : x ∈ I.interval) :
-    HasDerivWithinAt (jet I w A.1 n m) (jet I w A.1 n (m + 1) x) I.interval x := by
-  have h := ((continuous_jet I w A.1 n (m + 1)).integral_hasStrictDerivAt I.left
+    HasDerivWithinAt (jet I w A.val n m) (jet I w A.val n (m + 1) x) I.interval x := by
+  have h := ((continuous_jet I w A.val n (m + 1)).integral_hasStrictDerivAt I.left
       x).hasDerivAt.const_add
-    (jet I w A.1 n m I.left)
-  exact h.hasDerivWithinAt.congr_of_mem (fun y hy => A.2 n m y hy) hx
+    (jet I w A.val n m I.left)
+  exact h.hasDerivWithinAt.congr_of_mem (fun y hy => A.property n m y hy) hx
 
 theorem derivWithin_jet (I : Window) (w : ℕ → ℕ → ℝ)
     (A : CoefficientSpace I w) (n m : ℕ) {x : ℝ} (hx : x ∈ I.interval) :
-    derivWithin (jet I w A.1 n m) I.interval x = jet I w A.1 n (m + 1) x :=
+    derivWithin (jet I w A.val n m) I.interval x = jet I w A.val n (m + 1) x :=
   (hasDerivWithinAt_jet I w A n m hx).derivWithin
     (uniqueDiffOn_Icc I.nondegenerate x hx)
 
@@ -788,14 +788,14 @@ theorem derivWithin_jet (I : Window) (w : ℕ → ℕ → ℝ)
 theorem hasDerivAt_jet_interior (I : Window) (w : ℕ → ℕ → ℝ)
     (A : CoefficientSpace I w) (n m : ℕ) {x : ℝ}
     (hx : x ∈ Ioo I.left I.right) :
-    HasDerivAt (jet I w A.1 n m) (jet I w A.1 n (m + 1) x) x :=
+    HasDerivAt (jet I w A.val n m) (jet I w A.val n (m + 1) x) x :=
   (hasDerivWithinAt_jet I w A n m ⟨hx.1.le, hx.2.le⟩).hasDerivAt
     (Icc_mem_nhds hx.1 hx.2)
 
 /-- Every stored jet is the corresponding iterated derivative of the actual function. -/
 theorem iteratedDerivWithin_jet (I : Window) (w : ℕ → ℕ → ℝ)
     (A : CoefficientSpace I w) (n q m : ℕ) {x : ℝ} (hx : x ∈ I.interval) :
-    iteratedDerivWithin m (jet I w A.1 n q) I.interval x = jet I w A.1 n (q + m) x := by
+    iteratedDerivWithin m (jet I w A.val n q) I.interval x = jet I w A.val n (q + m) x := by
   induction m generalizing x with
   | zero => simp only [iteratedDerivWithin_zero, add_zero]
   | succ m ih =>
@@ -805,13 +805,13 @@ theorem iteratedDerivWithin_jet (I : Window) (w : ℕ → ℕ → ℝ)
 
 theorem iteratedDerivWithin_coefficient (I : Window) (w : ℕ → ℕ → ℝ)
     (A : CoefficientSpace I w) (n m : ℕ) {x : ℝ} (hx : x ∈ I.interval) :
-    iteratedDerivWithin m (coefficient I w A n) I.interval x = jet I w A.1 n m x := by
+    iteratedDerivWithin m (coefficient I w A n) I.interval x = jet I w A.val n m x := by
   simpa only [coefficient, Nat.zero_add] using iteratedDerivWithin_jet I w A n 0 m hx
 
 /-- Genuine infinite smoothness on the full compact interval. -/
 theorem contDiffOn_jet (I : Window) (w : ℕ → ℕ → ℝ)
     (A : CoefficientSpace I w) (n q : ℕ) :
-    ContDiffOn ℝ ∞ (jet I w A.1 n q) I.interval := by
+    ContDiffOn ℝ ∞ (jet I w A.val n q) I.interval := by
   apply contDiffOn_of_differentiableOn_deriv
   intro m hm x hx
   exact ((hasDerivWithinAt_jet I w A n (q + m) hx).congr_of_mem
@@ -834,10 +834,10 @@ theorem contDiffAt_coefficient_interior (I : Window) (w : ℕ → ℕ → ℝ)
 /-- The inherited norm controls every actual parameter derivative with its weight. -/
 theorem abs_jet_le (I : Window) (w : ℕ → ℕ → ℝ) (A : CoefficientSpace I w)
     (n m : ℕ) (x : ℝ) :
-    |jet I w A.1 n m x| ≤ |w n m| * ‖A‖ := by
+    |jet I w A.val n m x| ≤ |w n m| * ‖A‖ := by
   rw [jet, abs_mul]
   exact mul_le_mul_of_nonneg_left
-    (A.1.norm_coe_le_norm ((n, m), I.project x)) (abs_nonneg _)
+    (A.val.norm_coe_le_norm ((n, m), I.project x)) (abs_nonneg _)
 
 theorem abs_iteratedDerivWithin_coefficient_le (I : Window) (w : ℕ → ℕ → ℝ)
     (A : CoefficientSpace I w) (n m : ℕ) {x : ℝ} (hx : x ∈ I.interval) :
@@ -848,7 +848,7 @@ theorem abs_iteratedDerivWithin_coefficient_le (I : Window) (w : ℕ → ℕ →
 /-- Norm convergence controls every derivative uniformly in the parameter. -/
 theorem abs_jet_sub_le (I : Window) (w : ℕ → ℕ → ℝ) (A B : CoefficientSpace I w)
     (n m : ℕ) (x : ℝ) :
-    |jet I w A.1 n m x - jet I w B.1 n m x| ≤ |w n m| * ‖A - B‖ := by
+    |jet I w A.val n m x - jet I w B.val n m x| ≤ |w n m| * ‖A - B‖ := by
   simpa only [Submodule.coe_sub, jet_sub] using abs_jet_le I w (A - B) n m x
 
 /-- For nonzero weights, the normalized actual derivative recovers exactly
@@ -857,7 +857,7 @@ theorem normalized_derivative (I : Window) (w : ℕ → ℕ → ℝ)
     (hw : ∀ n m, w n m ≠ 0) (A : CoefficientSpace I w)
     (n m : ℕ) (x : I.interval) :
     iteratedDerivWithin m (coefficient I w A n) I.interval x / w n m =
-      A.1 ((n, m), x) := by
+      A.val ((n, m), x) := by
   rw [iteratedDerivWithin_coefficient I w A n m x.property,
     jet, I.project_of_mem x.property]
   exact mul_div_cancel_left₀ _ (hw n m)
@@ -866,7 +866,7 @@ theorem quotient_abs_derivative (I : Window) (w : ℕ → ℕ → ℝ)
     (hw : ∀ n m, 0 < w n m) (A : CoefficientSpace I w)
     (n m : ℕ) (x : I.interval) :
     |iteratedDerivWithin m (coefficient I w A n) I.interval x| / w n m =
-      |A.1 ((n, m), x)| := by
+      |A.val ((n, m), x)| := by
   calc
     _ = |iteratedDerivWithin m (coefficient I w A n) I.interval x / w n m| := by
       rw [abs_div, abs_of_pos (hw n m)]
@@ -878,7 +878,7 @@ theorem norm_le_iff_derivative_bound (I : Window) (w : ℕ → ℕ → ℝ)
     (hw : ∀ n m, 0 < w n m) (A : CoefficientSpace I w) (C : ℝ) (hC : 0 ≤ C) :
     ‖A‖ ≤ C ↔ ∀ (n m : ℕ) (x : I.interval),
       |iteratedDerivWithin m (coefficient I w A n) I.interval x| / w n m ≤ C := by
-  change ‖A.1‖ ≤ C ↔ _
+  change ‖A.val‖ ≤ C ↔ _
   rw [BoundedContinuousFunction.norm_le hC]
   constructor
   · intro h n m x
@@ -975,7 +975,7 @@ theorem jet_ofJetFamily (I : Window) (w : ℕ → ℕ → ℝ) (hw : ∀ n m, 0 
     (C : ℝ) (hC : 0 ≤ C)
     (hbound : ∀ n m x, x ∈ I.interval → |J n m x| ≤ C * w n m)
     (n m : ℕ) {x : ℝ} (hx : x ∈ I.interval) :
-    jet I w (ofJetFamily I w hw J hcont hderiv C hC hbound).1 n m x = J n m x :=
+    jet I w (ofJetFamily I w hw J hcont hderiv C hC hbound).val n m x = J n m x :=
   jet_rawOfJetFamily I w hw J hcont C hbound n m hx
 
 theorem coefficient_ofJetFamily (I : Window) (w : ℕ → ℕ → ℝ) (hw : ∀ n m, 0 < w n m)
@@ -1033,7 +1033,7 @@ theorem jet_ofSmoothFamily (I : Window) (w : ℕ → ℕ → ℝ) (hw : ∀ n m,
     (hbound : ∀ n m x, x ∈ I.interval →
       |iteratedDerivWithin m (F n) I.interval x| ≤ C * w n m)
     (n m : ℕ) {x : ℝ} (hx : x ∈ I.interval) :
-    jet I w (ofSmoothFamily I w hw F hF C hC hbound).1 n m x =
+    jet I w (ofSmoothFamily I w hw F hF C hC hbound).val n m x =
       iteratedDerivWithin m (F n) I.interval x := by
   unfold ofSmoothFamily
   exact jet_ofJetFamily I w hw _ _ _ C hC hbound n m hx

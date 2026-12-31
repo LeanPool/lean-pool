@@ -30,10 +30,10 @@ theorem exists_unique_left_extreme_tilt
       g (c • z) = (c : ℝ) * g z)
     (ξ : InteriorDirection) :
     ∃! h : SupportTilt g,
-      SupportsAt g ξ h.1 ∧
+      SupportsAt g ξ h.val ∧
       ∀ k : SupportTilt g,
-        SupportsAt g ξ k.1 → h.1.1 ≤ k.1.1 := by
-  let a : ℝ := (ξ.1.1 : ℝ)
+        SupportsAt g ξ k.val → h.val.1 ≤ k.val.1 := by
+  let a : ℝ := (ξ.val.1 : ℝ)
   let U1 : ℝ → ℝ := fun t => quadrantExtension g (a + t, 1 - a)
   let U2 : ℝ → ℝ := fun t => quadrantExtension g (a, 1 - a + t)
   let pair : ℝ × ℝ :=
@@ -41,16 +41,16 @@ theorem exists_unique_left_extreme_tilt
   have hpair := coordinate_extreme_tilts_support_and_order g hconc hhom ξ
   -- Package the literal coordinate-gradient pair using its actual contact at ξ.
   let h : SupportTilt g := ⟨pair, ⟨ξ, hpair.1⟩⟩
-  have hproperty : SupportsAt g ξ h.1 ∧
-      ∀ k : SupportTilt g, SupportsAt g ξ k.1 → h.1.1 ≤ k.1.1 := by
+  have hproperty : SupportsAt g ξ h.val ∧
+      ∀ k : SupportTilt g, SupportsAt g ξ k.val → h.val.1 ≤ k.val.1 := by
     refine ⟨hpair.1, ?_⟩
     intro k hk
-    exact (hpair.2.2 k.1 hk).1
+    exact (hpair.2.2 k.val hk).1
   refine ⟨h, hproperty, ?_⟩
   -- Extremality fixes the first coordinate; Euler contact fixes the second.
   intro k hk
   apply Subtype.ext
-  apply supporting_tilts_eq_of_first_coord_eq g ξ k.1 h.1 hhom hk.1 hproperty.1
+  apply supporting_tilts_eq_of_first_coord_eq g ξ k.val h.val hhom hk.1 hproperty.1
   exact le_antisymm (hk.2 h hproperty.1) (hproperty.2 k hk.1)
 
 end LPP.Busemann.Proof

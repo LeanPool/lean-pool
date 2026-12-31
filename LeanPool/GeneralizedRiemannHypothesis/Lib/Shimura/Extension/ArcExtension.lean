@@ -45,32 +45,33 @@ lemma exists_section_of_hasThetaCoords π [IsAdditive π] {f ν m} (m0 : n ^ 2 =
   ∃ e, (∀ z, u.expMap z ≫ e = s' z) ∧ (M.pull e.left).picClass = N.picClass ∧ e ≫ π = 𝟙 A := by
   have hν (z : V) : atGeneric s' ((n : V →L[ℂ] V) z) = atGeneric s' z ≫ ν := by
     simp [atGeneric, ← g]
-  have F' (z : V) : atGeneric u.expMap z = atGeneric s' z ≫ π.1 := by
+  have F' (z : V) : atGeneric u.expMap z = atGeneric s' z ≫ π.left := by
     simp [atGeneric, F]
   have degreeNonzero : m ≠ 0 := m0.symm.trans_ne (pow_ne_zero 2 fun hz ↦ by simp [hz] at hn)
   obtain ⟨w, hw⟩ := picClass_eq_iff.1 hw
   obtain ⟨Γ, p, P, _, hP, D⟩ := exists_reduced_closure (atGeneric s')
-  have d := isSeparatingFamily_atGeneric u.4
+  have d := isSeparatingFamily_atGeneric u.surjective
   have v := h.pull 1 F' fun _ ↦ id
-  have surjective : AlgebraicGeometry.Surjective (p ≫ π.1) :=
-    d.2.surjective (p ≫ π.1) P (by grind)
+  have surjective : AlgebraicGeometry.Surjective (p ≫ π.left) :=
+    d.2.surjective (p ≫ π.left) P (by grind)
   obtain ⟨γ, γ0, r, e, Z⟩ := exists_sections_of_translation_stable (N := ⊤) u h hn
-    (by simp_all) (by simp) t.3 _ (ne_of_apply_ne (· 0) (t.4 0).ne_zero.choose_spec)
+    (by simp_all) (by
+        simp) t.mem_thetaSpace _ (ne_of_apply_ne (· 0) (t.hasFieldCoords 0).ne_zero.choose_spec)
   obtain ⟨_, _, multiplier, G⟩ := ((v.pull _ hν).mul (t.pow _)).riemannForm_eq_of_isFrame
     ((t.pull _ hν).mul (v.pow _)) hw (t.holomorphicAt hM)
   have nonzeroSection (i : ι) (K : Type) [Field K] (ζ : Spec (.of K) ⟶ Γ)
-      (o : LandsIn (ζ ≫ p ≫ π.1) (N.opens i)) :
-      ∃ j : _, (r j).1.1 i (.of K) (ζ ≫ p ≫ π.1) ≠ 0 := by
+      (o : LandsIn (ζ ≫ p ≫ π.left) (N.opens i)) :
+      ∃ j : _, (r j).val.val i (.of K) (ζ ≫ p ≫ π.left) ≠ 0 := by
     by_contra noSection
-    have vanishes (j : _) : (r j).1.1 i (.of K) (ζ ≫ p ≫ π.1) = 0 :=
+    have vanishes (j : _) : (r j).val.val i (.of K) (ζ ≫ p ≫ π.left) = 0 :=
       not_ne_iff.mp (fun hn ↦ noSection ⟨j, hn⟩)
-    refine Z K (ζ ≫ p ≫ π.1) fun z₀ hz j a ↦ ?_
-    by_cases ha : LandsIn ((ζ ≫ p ≫ π.1) ≫ (translation (u.expMap z₀)).1) (N.opens a)
+    refine Z K (ζ ≫ p ≫ π.left) fun z₀ hz j a ↦ ?_
+    by_cases ha : LandsIn ((ζ ≫ p ≫ π.left) ≫ (translation (u.expMap z₀)).left) (N.opens a)
     · have ⟨T, E, shift, C⟩ : ∃ T, T ≫ ν = ν ∧
           (∀ x, atGeneric s' x ≫ T = atGeneric s' (x + z₀)) ∧
-          π.1 ≫ (translation (u.expMap z₀)).1 = T ≫ π.1 :=
-        ⟨(translation (s' z₀)).1, by simp [atGeneric, ← g, ← comp_nsmul _, ← map_nsmul, *, -g]⟩
-      let Q := M.mul (N.pull π.1)
+          π.left ≫ (translation (u.expMap z₀)).left = T ≫ π.left :=
+        ⟨(translation (s' z₀)).left, by simp [atGeneric, ← g, ← comp_nsmul _, ← map_nsmul, *, -g]⟩
+      let Q := M.mul (N.pull π.left)
       obtain ⟨⟨b, b₁, b', i'⟩, cover⟩ :=
         (M.mul ((M.pull T).mul (Q.pull ν))).exists_landsIn (ζ ≫ p)
       have unit (x) := hw.2 x (.of K)
@@ -78,7 +79,7 @@ lemma exists_section_of_hasThetaCoords π [IsAdditive π] {f ν m} (m0 : n ^ 2 =
       let frameBundle :=
         (((N.pull π.left).pull ν).mul (M.pow m)).mul ((M.pull ν).mul ((N.pull π.left).pow m)).inv
       have wRegular x := hw.1.1 x
-      have rRegular j a := (r j).1.2.1.1 a
+      have rRegular j a := (r j).val.property.1.1 a
       have transitionRegular b j := (linearSystem.1 b j).1
       obtain ⟨coverLeft, coverRight, coverScale, coverPull⟩ :
           LandsIn (ζ ≫ p) (M.opens b) ∧ LandsIn (ζ ≫ p ≫ T) (M.opens b₁) ∧
@@ -91,7 +92,7 @@ lemma exists_section_of_hasThetaCoords π [IsAdditive π] {f ν m} (m0 : n ^ 2 =
           simpa [Q, E, reassoc_of% E, C] using
             And.intro ⟨coverPull, fun _ : Fin m ↦ coverRight⟩
               ⟨coverScale, fun _ : Fin m ↦ haT⟩)
-      let φ b i j := w ((i', fun _ ↦ b), b', fun _ ↦ i) * ((r j).1.1 i ^ m).pull π.1
+      let φ b i j := w ((i', fun _ ↦ b), b', fun _ ↦ i) * ((r j).val.val i ^ m).pull π.left
       have key :
           ((φ b i b * (M.transition b₁ j ^ m).pull T).pull p) (.of K) ζ =
             ((φ b₁ a j).pull (p ≫ T)) (.of K) ζ := by
@@ -117,19 +118,22 @@ lemma exists_section_of_hasThetaCoords π [IsAdditive π] {f ν m} (m0 : n ^ 2 =
             simpa [frameBundle, Q, reassoc_of% E, E] using
               And.intro ⟨hnv, fun _ : Fin m ↦ hmt⟩ ⟨hmv, fun _ : Fin m ↦ hnt⟩
           rw [wRegular _ f (point ≫ p ≫ T) chart, rRegular j a f (point ≫ p ≫ T ≫ π.left) hnt]
-        · simp +contextual [Q, φ, G, e, ← assoc, hP, shift, ← hν, h.4 .., X', ← F', (h.3 _).2,
+        · simp +contextual [Q, φ, G, e, ← assoc, hP, shift, ← hν, h.hasFieldCoords .., X', ← F',
+            (h.mem_thetaSpace _).2,
             (J _).2, H _ hz, Y.ne_zero, mul_pow, div_pow, field]
         · simp [Q, ha, o, cover]
       simpa [φ, unit, vanishes, ha, cover, o, degreeNonzero, C, E, reassoc_of% E, Q,
         frameUnit.ne_zero] using key
-    · exact (r j).1.2.2 a _ _ ha
-  obtain ⟨W, c, I⟩ := exists_picClass_eq_pull_hyperplane (p ≫ π.1) (r · |>.1.2.1) nonzeroSection
+    · exact (r j).val.property.2 a _ _ ha
+  obtain ⟨W, c, I⟩ := exists_picClass_eq_pull_hyperplane (p ≫ π.left)
+      (r · |>.val.property.1) nonzeroSection
   have coordinates (z : V) :
       ((ProjSpace.hyperplaneBundle κ).pull W).IsHomogCoords (atGeneric u.expMap z) (f z) := by
-    obtain ⟨i, hi⟩ := (h.4 z).ne_zero
-    simpa [IsHomogCoords, e, γ0, hi, field] using I i _ _ ((h.4 z i).1.2 hi.isUnit)
+    obtain ⟨i, hi⟩ := (h.hasFieldCoords z).ne_zero
+    simpa [IsHomogCoords, e, γ0, hi, field] using I i _ _ ((h.hasFieldCoords z i).1.2 hi.isUnit)
   obtain ⟨e, hCoordinates, hClass⟩ :=
-    d.exists_map_of_coords (ProjSpace.isLinearSystem_hyperplaneBundle.pull W) hM coordinates t.4
+    d.exists_map_of_coords (ProjSpace.isLinearSystem_hyperplaneBundle.pull W) hM coordinates
+        t.hasFieldCoords
   have atPoint (z : V) : u.expMap z ≫ e = s' z := bijective_restrict_genericPt.1 (hCoordinates z)
   refine ⟨e, atPoint, hClass ▸ c.symm, d.hom_ext ?_⟩
   intro z
@@ -153,8 +157,8 @@ lemma exists_hom_of_hasThetaCoords (hN : N.IsProjEmbedding A.hom) (c : N.picClas
   have hm0 : m ≠ 0 := Nat.succ_ne_zero k
   let : NeZero (μ + m) := ⟨Nat.ne_of_gt (Nat.succ_pos k |>.trans_le (Nat.le_add_left ..))⟩
   let S := AddMonoidHom.mk' (fun z ↦ lift (u.expMap z) (s' z)) (by bound)
-  let Q := (M.pull (snd A A').1).mul ((N.pow m).pull (fst A A').1)
-  have embedding : Q.IsProjEmbedding ((fst A A').1 ≫ A.hom) :=
+  let Q := (M.pull (snd A A').left).mul ((N.pow m).pull (fst A A').left)
+  have embedding : Q.IsProjEmbedding ((fst A A').left ≫ A.hom) :=
     (hM.of_isPullback (.flip (.of_hasPullback ..))).mul (hN.pow hm0)
   have thetaCoordinates : HasThetaCoords u.L (atGeneric S) Q ((μ + m) • B) (χ ^ (μ + m))
       fun z i ↦ θ' z i.1 * ∏ a, θ z (i.2 a) := by
@@ -168,13 +172,13 @@ lemma exists_hom_of_hasThetaCoords (hN : N.IsProjEmbedding A.hom) (c : N.picClas
     clear * - H c
     simp_all [exists_isTranslationLift_iff, mem_dualLattice_nsmul, mul_nsmul, c.nsmul_class_pairing,
       ← comp_nsmul, ← map_nsmul]
-  let N' := (N.pow (μ + m)).pull (fst A A').1
+  let N' := (N.pow (μ + m)).pull (fst A A').left
   let multiplication (d : ℕ) := (d • 𝟙 (MonoidalCategoryStruct.tensorObj A A')).left
   have lineClasses (d : ℕ) :
       ((N'.pull (multiplication d)).mul (Q.pow (d ^ 2))).picClass =
         ((Q.pull (multiplication d)).mul (N'.pow (d ^ 2))).picClass := by
-    have squareN := congrArg (·.pull (fst A A').1) (pull_nsmul_eq_sq_smul c d)
-    have squareM := congrArg (·.pull (snd A A').1) (pull_nsmul_eq_sq_smul c' d)
+    have squareN := congrArg (·.pull (fst A A').left) (pull_nsmul_eq_sq_smul c d)
+    have squareM := congrArg (·.pull (snd A A').left) (pull_nsmul_eq_sq_smul c' d)
     linear_combination (norm := (simp [Q, N', multiplication, ← Pic.pull_picClass, ← Pic.pull_comp,
       ← comp_left, nsmul_comp, comp_nsmul, sub_eq_zero, -fst_left, -snd_left]; module))
       μ • squareN - squareM
@@ -189,7 +193,7 @@ lemma exists_hom_of_hasThetaCoords (hN : N.IsProjEmbedding A.hom) (c : N.picClas
     simpa [Q, add_smul, projection, ← Pic.pull_picClass, ← Pic.pull_comp, ← comp_left, -snd_left,
       -fst_left] using pullback⟩
   refine (isSeparatingFamily_atGeneric
-    (homEquivToProd.symm.surjective.comp (u.4.prodMap u.4))).hom_ext ?_
+    (homEquivToProd.symm.surjective.comp (u.surjective.prodMap u.surjective))).hom_ext ?_
   simp [reassoc_of% comp_add, ← comp_add _, ← map_add, reassoc_of% equation, S, comp_add]
 
 end GRH

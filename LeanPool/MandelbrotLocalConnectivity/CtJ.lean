@@ -63,20 +63,20 @@ lemma lift_eqOn (hV : IsOpen V) (hd : DifferentiableOn ℂ φ V) (hi : ∀ z ∈
     (h : ∀ x ∈ s, φ (f x) = φ (g x)) {a : X} (ha : a ∈ s) (hfg : f a = g a) : EqOn f g s :=
   by
   have := isPreconnected_iff_preconnectedSpace.1 hs
-  let f' : s → V := fun x => ⟨f x, mf x.2⟩
-  let g' : s → V := fun x => ⟨g x, mg x.2⟩
+  let f' : s → V := fun x => ⟨f x, mf x.property⟩
+  let g' : s → V := fun x => ⟨g x, mg x.property⟩
   have cf : Continuous f' := (continuousOn_iff_continuous_domRestrict.1 hf).subtype_mk _
   have cg : Continuous g' := (continuousOn_iff_continuous_domRestrict.1 hg).subtype_mk _
   have hinj : IsLocallyInjective fun v : V => φ v :=
     by
     intro v
-    obtain ⟨O, h1, h2, h3, h4⟩ := imm_inj hV hd hi v.2
+    obtain ⟨O, h1, h2, h3, h4⟩ := imm_inj hV hd hi v.property
     exact
-      ⟨Subtype.val ⁻¹' O, h1.preimage continuous_subtype_val, h2, fun a ha b hb e =>
+      ⟨Subtype.val ⁻¹' O, h1.preimage continuous_subtypeVal, h2, fun a ha b hb e =>
         Subtype.ext (h4 ha hb e)⟩
   have hsep : IsSeparatedMap fun v : V => φ v := T2Space.isSeparatedMap _
   have h1 : f' = g' :=
-    hsep.eq_of_comp_eq hinj cf cg (funext fun x => h x x.2) ⟨a, ha⟩ (Subtype.ext hfg)
+    hsep.eq_of_comp_eq hinj cf cg (funext fun x => h x x.property) ⟨a, ha⟩ (Subtype.ext hfg)
   intro x hx
   exact congrArg Subtype.val (congrFun h1 ⟨x, hx⟩)
 

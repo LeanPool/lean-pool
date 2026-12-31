@@ -35,13 +35,13 @@ lemma upTo (hV : ∀ i o, MeasurableSet {ℓ | i ≤ N ℓ ∧ V ℓ i = o}) (n 
   have e :
     {ℓ | n ≤ N ℓ ∧ Φ (V ℓ)} =
       ⋃ f : { f : Fin (n + 1) → Option W // Φ (ext f) },
-        ⋂ i : Fin (n + 1), {ℓ | n ≤ N ℓ} ∩ {ℓ | (i : ℕ) ≤ N ℓ ∧ V ℓ i = f.1 i} :=
+        ⋂ i : Fin (n + 1), {ℓ | n ≤ N ℓ} ∩ {ℓ | (i : ℕ) ≤ N ℓ ∧ V ℓ i = f.val i} :=
     by
     ext ℓ; simp only [mem_iUnion, mem_iInter]; constructor
     · rintro ⟨h1, h2⟩
       refine
         ⟨⟨fun i => V ℓ i, hΦ _ _ (fun i hi => ?_) h2⟩, fun i =>
-          ⟨h1, by have := i.2; omega, rfl⟩⟩
+          ⟨h1, by have := i.isLt; omega, rfl⟩⟩
       simp only [ext, show i < n + 1 by omega, dite_true]
     · rintro ⟨⟨f, hf⟩, h⟩
       refine ⟨(h 0).1, hΦ _ _ (fun i hi => ?_) hf⟩
@@ -175,31 +175,31 @@ theorem act : Act (𝐘).arch R.Mon
     h' := by
     refine (𝐘).sym (fun x => R.GS_smul o σ x) (fun I x => ?_) fun I => rfl
     change
-      (σ : Equiv.Perm R.Sheet) • x.1 ∈
-          (fun f : R.Fam => (σ : Equiv.Perm R.Sheet) • f) '' I.1.2 ↔
-        x.1 ∈ I.1.2
+      (σ : Equiv.Perm R.Sheet) • x.val ∈
+          (fun f : R.Fam => (σ : Equiv.Perm R.Sheet) • f) '' I.val.2 ↔
+        x.val ∈ I.val.2
     exact (MulAction.injective (σ : Equiv.Perm R.Sheet)).mem_set_image
 
 /-! ## 34. Measurability of the walks of the lifted leaves -/
 
 include T H in
 lemma N_lt_meas (i : ℕ) : MeasurableSet {ℓ : Z.L | i < Z.N ℓ} := by
-  convert measurable_subtype_coe (Z.meas_N T H i) using 1
-  ext ℓ; exact ⟨fun h => ⟨ℓ.2, h⟩, fun h => h.2⟩
+  convert measurable_subtypeVal (Z.meas_N T H i) using 1
+  ext ℓ; exact ⟨fun h => ⟨ℓ.property, h⟩, fun h => h.2⟩
 
 include T H in
 lemma cls_meas (i : ℕ) (A : Set (R.Disk × Option (Set ℂ))) :
     MeasurableSet {ℓ : Z.L | i < Z.N ℓ ∧ Z.cls ℓ i ∈ A} :=
   by
-  convert measurable_subtype_coe (Z.meas_cls T H i A) using 1
-  ext ℓ; exact ⟨fun h => ⟨ℓ.2, h⟩, fun h => h.2⟩
+  convert measurable_subtypeVal (Z.meas_cls T H i A) using 1
+  ext ℓ; exact ⟨fun h => ⟨ℓ.property, h⟩, fun h => h.2⟩
 
 include T H in
 lemma c_meas (i : ℕ) : Measurable fun ℓ : Z.L => if i < Z.N ℓ then Z.c ℓ i else 0 := by
   refine measurable_of_Iio fun w => ?_
   have h1 : MeasurableSet {ℓ : Z.L | i < Z.N ℓ ∧ Z.c ℓ i < w} := by
-    convert measurable_subtype_coe (Z.meas_c T H i w) using 1
-    ext ℓ; exact ⟨fun h => ⟨ℓ.2, h⟩, fun h => h.2⟩
+    convert measurable_subtypeVal (Z.meas_c T H i w) using 1
+    ext ℓ; exact ⟨fun h => ⟨ℓ.property, h⟩, fun h => h.2⟩
   convert h1.union ((N_lt_meas T H Z i).compl.inter (MeasurableSet.const ((0 : ℝ) < w))) using 1
   ext ℓ
   by_cases h : i < Z.N ℓ <;> simp [h]
@@ -208,8 +208,8 @@ include T H in
 lemma d_meas (i : ℕ) : Measurable fun ℓ : Z.L => if i < Z.N ℓ then Z.d ℓ i else 0 := by
   refine measurable_of_Ioi fun w => ?_
   have h1 : MeasurableSet {ℓ : Z.L | i < Z.N ℓ ∧ w < Z.d ℓ i} := by
-    convert measurable_subtype_coe (Z.meas_d T H i w) using 1
-    ext ℓ; exact ⟨fun h => ⟨ℓ.2, h⟩, fun h => h.2⟩
+    convert measurable_subtypeVal (Z.meas_d T H i w) using 1
+    ext ℓ; exact ⟨fun h => ⟨ℓ.property, h⟩, fun h => h.2⟩
   convert h1.union ((N_lt_meas T H Z i).compl.inter (MeasurableSet.const (w < (0 : ℝ)))) using 1
   ext ℓ
   by_cases h : i < Z.N ℓ <;> simp [h]
@@ -258,7 +258,7 @@ lemma vv_meas (i : ℕ) (q : Option (R.Isl o)) :
       ∀ ℓ : Z.L × Fin (R.deg o),
         ∀ I, vv T H hRU hpos ℓ 0 = some I ↔ gm o Z pos ℓ (Z.c ℓ.1 0) ∈ (𝐘).arch.isle I :=
       fun ℓ I => by
-      have h0 := Z.N_pos ℓ.1 ℓ.1.2
+      have h0 := Z.N_pos ℓ.1 ℓ.1.property
       obtain ⟨J, -, hJ⟩ := exists_src T H hRU hpos ℓ h0
       have h2 : vv T H hRU hpos ℓ 0 = some J :=
         congrArg some (useg_src T H hRU hpos ℓ h0 hJ)
@@ -270,7 +270,7 @@ lemma vv_meas (i : ℕ) (q : Option (R.Isl o)) :
       ext ℓ; simp [vv, vis]
     · convert atc_meas o T H Z hmp 0 (hI I) using 1
       ext ℓ; rw [mem_ofPred_eq, h1];
-      exact ⟨fun h => ⟨Z.N_pos ℓ.1 ℓ.1.2, h.2⟩, fun h => ⟨Nat.zero_le _, h.2⟩⟩
+      exact ⟨fun h => ⟨Z.N_pos ℓ.1 ℓ.1.property, h.2⟩, fun h => ⟨Nat.zero_le _, h.2⟩⟩
   | succ
     i =>
     have h0 :

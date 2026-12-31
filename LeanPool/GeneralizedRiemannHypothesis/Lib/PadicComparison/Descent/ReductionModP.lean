@@ -108,7 +108,7 @@ abbrev Comparison.restrict := of φ (𝟙 (φ ⋙ N))
 
 /-- Base change along S → T: the functor B ↦ T ⊗_S B from commutative S-algebras to commutative
 T-algebras. -/
-def algBaseChange : CommAlg S ⥤ CommAlg T := .mk _ (ofHom <| Algebra.TensorProduct.lTensor T ·.1)
+def algBaseChange : CommAlg S ⥤ CommAlg T := .mk _ (ofHom <| Algebra.TensorProduct.lTensor T ·.hom')
 
 /-- p is not a unit in a non-zero p-complete ring -/
 instance not_isUnit_p [Nontrivial S] [IsAdicComplete (span {(p : S)}) S] : Fact ¬IsUnit (p : S) :=
@@ -162,7 +162,8 @@ instance : Algebra OFlat c.TiltRing := (tiltMap c.structureMap).toAlgebra
 /-- For g in G_p, the endofunctor of p-adic tests that keeps the ring S and precomposes its
 structure map O_C → S with the action of g. -/
 def twist (g : Gp p) : PadicTest ⥤ PadicTest :=
-  .mk (⟨_, _, ·.structureMap.comp (MulSemiringAction.toRingHom _ _ g)⟩) (⟨_, ·.2 ∘' _⟩)
+  .mk (⟨_, _, ·.structureMap.comp (MulSemiringAction.toRingHom _ _ g)⟩)
+    (fun f ↦ { toRingHom := f.toRingHom, commutes' := f.commutes' ∘' _ })
 
 /-- The functor from p-adic tests to commutative O_C-algebras sending a test to its product ring
 S with its structure map. -/
@@ -173,8 +174,9 @@ ring S. -/
 abbrev ringFunctor := algFunctor ⋙ forget₂ _ CommRingCat
 
 /-- The functor from p-adic tests to commutative O^♭-algebras sending a test S to its tilt S^♭. -/
-def tilt : PadicTest ⥤ CommAlg OFlat := ⟨_, fun f ↦ ofHom ⟨_, (f.comp_algebraMap ▸ tiltMap_comp
-  _ _ · |>.symm)⟩, by intro; ext; apply tiltMap_id, by intros; ext; apply tiltMap_comp⟩
+def tilt : PadicTest ⥤ CommAlg OFlat := ⟨_, fun f ↦ ofHom
+  { toRingHom := _, commutes' := (f.comp_algebraMap ▸ tiltMap_comp _ _ · |>.symm) }, by
+  intro; ext; apply tiltMap_id, by intros; ext; apply tiltMap_comp⟩
 
 end PadicTest
 
@@ -183,7 +185,9 @@ open PadicTest Int PrimeSpectrum Function Module LinearMap Flat Ainf AlgebraTens
 
 /-- The functor sending a commutative S-algebra to its p-adic completion. -/
 def algCompletion : CommAlg S ⥤ CommAlg S := by
-  refine ⟨_, (ofHom ⟨adicMap (I := span {↑p}) ·.hom.1 (by simp), ?_⟩), ?_, ?_⟩ <;> intros <;>
+  refine ⟨_, (ofHom {
+      toRingHom := adicMap (I := span {↑p}) ·.hom.toRingHom (by simp)
+      commutes' := ?_ }), ?_, ?_⟩ <;> intros <;>
     (try ext x : 2; cases x using induction_on) <;> apply ext_evalₐ <;> simp
 
 variable {p S}
@@ -201,9 +205,12 @@ def wittFunctor {k : Type} [CommRing k] (S : Type := WittVector p k) [CommRing S
   -- `W(b)` is an `S`-algebra through `S → W(k) → W(b)`.
   obj b := @CommAlgCat.of S _ (WittVector p b) _
     ((WittVector.map (algebraMap k b)).comp (algebraMap S (WittVector p k))).toAlgebra
-  map f := by
-    use map f.hom
-    exact fun s ↦ WittVector.ext fun n ↦ f.hom.commutes' _
+  map {b b'} f :=
+    letI := ((WittVector.map (algebraMap k b)).comp (algebraMap S (WittVector p k))).toAlgebra
+    letI := ((WittVector.map (algebraMap k b')).comp (algebraMap S (WittVector p k))).toAlgebra
+    CommAlgCat.ofHom
+      { toRingHom := WittVector.map f.hom
+        commutes' := fun s ↦ WittVector.ext fun n ↦ f.hom.commutes' _ }
   map_id b := by
     ext
     rfl
@@ -223,9 +230,9 @@ def testPoints {R : CommRingCat} [Algebra R OC] :=
 /-- If S is absolutely integrally closed, then for every unit x of S there is a homomorphism χ from
 ℚ to Sˣ with χ(1) = x, that is, a compatible system of roots of x. -/
 lemma exists_compatible_roots [h : IsAIC S] x : ∃ χ : ℚ →+ Additive Sˣ, χ 1 = x :=
-  have := @AddGroup.divisibleByIntOfDivisibleByNat _ _ (divisibleByOfSMulRightSurj (Additive _) _
-    fun k y ↦ (@h.exists_pow_eq _ _ _ ⟨k⟩ _).rec (⟨.ofPow _ · k ·, Units.ext ‹_›⟩))
-  ((Module.Baer.of_divisible _).extension_property_addMonoidHom (castAddHom ℚ)
+  have : IsDivisibleBy (Additive Sˣ) ℕ := (isDivisibleBy_iff_smul_surjective _ _).2
+    fun k y ↦ (@h.exists_pow_eq _ _ _ ⟨k⟩ _).rec (⟨.ofPow _ · k ·, Units.ext ‹_›⟩)
+  ((Module.Baer.of_isDivisibleBy _).extension_property_addMonoidHom (castAddHom ℚ)
     Int.cast_injective (zmultiplesHom _ x)).imp (by simp [AddMonoidHom.ext_int_iff])
 
 variable (M S : _) {S' Λ} [CommRing M] [CommRing S] [CommRing S'] [Algebra M S] [AddCommGroup Λ] {f
@@ -235,10 +242,13 @@ variable (M S : _) {S' Λ} [CommRing M] [CommRing S] [CommRing S'] [Algebra M S]
 such that, for every prime q, f(x) and x(q) have the same image in the localisation S_q. -/
 lemma exists_ringHom_of_locallyConstant : ∃ f : LocallyConstant (PrimeSpectrum S) M →+* S, ∀ x q,
   algebraMap _
-  (Localization.AtPrime q.1) (f x) = algebraMap _ _ (x q) := let e := globalSectionsIso S
-  ⟨e.2.1.comp (.codRestrict (.pi ((algebraMap M (Localization _)).comp <| evalRingHom ·.1))
-  (sectionsSubalgebra ..) fun x ↦ (⟨⟨_, x.2 {x ·.1}⟩, rfl, default, _, 1, (⟨_, congrArg (algebraMap
-  ..) ·.2⟩)⟩)), fun _ q ↦ congrArg (·.1 ⟨q, ⟨⟩⟩) (e.inv_hom_id_apply _)⟩
+  (Localization.AtPrime q.asIdeal) (f x) = algebraMap _ _ (x q) := let e := globalSectionsIso S
+  ⟨e.inv.hom'.comp (.codRestrict
+  (.pi ((algebraMap M (Localization _)).comp <|
+    FunLike.evalRingHom (LocallyConstant (PrimeSpectrum S) M) ·.val))
+  (sectionsSubalgebra ..) fun x ↦ (⟨⟨_, x.isLocallyConstant {x ·.val}⟩, rfl, default, _, 1,
+      (⟨_, congrArg (algebraMap
+  ..) ·.property⟩)⟩)), fun _ q ↦ congrArg (·.val ⟨q, ⟨⟩⟩) (e.inv_hom_id_apply _)⟩
 
 /-- Let f: S → S' be such that for all a, b in S' some idempotent e of S has a ∣ f(e)b and b ∣
 (1 − f(e))a. Then pull-back of locally constant Λ-valued functions from Spec S to Spec S' is
@@ -273,8 +283,8 @@ def IsReductionMod {R A B} [SMul R A] [Zero B] (m : R) (f : A → B) := Surjecti
 W(S) → S is reduction modulo p, W(S) is p-torsion-free and p-complete, and x lies in p^k W(S)
 exactly when its first k coordinates vanish. -/
 lemma witt_reduction_spec [IsDomain M] [CharP M p] [PerfectRing S p] : IsReductionMod p
-  (@constantCoeff p S _ _) ∧ IsCompleteTorsionFree (WittVector p S) ∧ RingHom.ker (@constantCoeff p
-  S ..) = span {↑p} ∧ ∀ k x, (∀ i < k, @coeff p S x i = 0) ↔ ∃ y, p ^ k • y = x := by
+  (@constantCoeff p _ S _) ∧ IsCompleteTorsionFree (WittVector p S) ∧ RingHom.ker (@constantCoeff p
+  _ S _) = span {↑p} ∧ ∀ k x, (∀ i < k, @coeff p _ S _ x i = 0) ↔ ∃ y, p ^ k • y = x := by
   by_cases! Subsingleton S <;> [have : Subsingleton (WittVector p S) := ⟨by cat_disch⟩;
     have := CharP.of_ringHom_of_ne_zero (algebraMap M S) p NeZero.out] <;> use ⟨by tauto, ?_⟩,
     ⟨.of_right_eq_zero_of_smul ?_, {}⟩

@@ -47,7 +47,7 @@ theorem eq_of_forall_testFunction_integral_eq {μ ν : Measure E}
     obtain ⟨K, hK, hKn⟩ := exists_compact_mem_nhds x
     refine ⟨K, hKn, ?_⟩
     rw [hemb.comap_apply]
-    exact hρ _ (hK.image continuous_subtype_val) (image_subset_iff.mpr fun y _ => y.2)
+    exact hρ _ (hK.image continuous_subtypeVal) (image_subset_iff.mpr fun y _ => y.property)
   have hmap : ∀ (ρ : Measure E), ρ ((U : Set E)ᶜ) = 0 →
       (ρ.comap (Subtype.val : U → E)).map Subtype.val = ρ := by
     intro ρ hρ

@@ -52,18 +52,18 @@ abbrev Mask := Distributed2Coloring.LowerBound.Mask
 abbrev DirIdx := N1000000StructureConstants.DirIdx
 
 /-- Imported auxiliary declaration for the 2-coloring one-round formalization. -/
-abbrev i0 : Fin 3 := ⟨0, by decide⟩
+abbrev i0 : Fin 3 := ⟨0, of_decide_eq_true rfl⟩
 /-- Imported auxiliary declaration for the 2-coloring one-round formalization. -/
-abbrev i1 : Fin 3 := ⟨1, by decide⟩
+abbrev i1 : Fin 3 := ⟨1, of_decide_eq_true rfl⟩
 /-- Imported auxiliary declaration for the 2-coloring one-round formalization. -/
-abbrev i2 : Fin 3 := ⟨2, by decide⟩
+abbrev i2 : Fin 3 := ⟨2, of_decide_eq_true rfl⟩
 
 /-- Imported auxiliary declaration for the 2-coloring one-round formalization. -/
-abbrev s0 : SymN := ⟨0, by decide⟩
+abbrev s0 : SymN := ⟨0, of_decide_eq_true rfl⟩
 /-- Imported auxiliary declaration for the 2-coloring one-round formalization. -/
-abbrev s1 : SymN := ⟨1, by decide⟩
+abbrev s1 : SymN := ⟨1, of_decide_eq_true rfl⟩
 /-- Imported auxiliary declaration for the 2-coloring one-round formalization. -/
-abbrev s2 : SymN := ⟨2, by decide⟩
+abbrev s2 : SymN := ⟨2, of_decide_eq_true rfl⟩
 
 /-- Imported auxiliary declaration for the 2-coloring one-round formalization. -/
 def baseTuple : Tuple 3 n
@@ -103,15 +103,16 @@ def A (d : DirIdx) : Matrix V V Q :=
 @[simp] theorem A_apply (d : DirIdx) (u v : V) :
     A d u v = (if dirMask v u = maskAt d then 1 else 0) := rfl
 
+-- `tTr` is a permutation of the 34 indices.
+private theorem tTr_lt (d : DirIdx) : tTr[d.val]! < masks.size := by fin_cases d <;> decide
+
 -- The symmetric orbital basis element corresponding to a directed type `d`.
 /-- Imported auxiliary declaration for the 2-coloring one-round formalization. -/
 def ASymm (d : DirIdx) : Matrix V V Q :=
-  if h : tTr[d.1]! = d.1 then
+  if _ : tTr[d.val]! = d.val then
     A d
   else
-    A d + A ⟨tTr[d.1]!, by
-      -- `tTr` is a permutation of the 34 indices.
-      fin_cases d <;> decide⟩
+    A d + A ⟨tTr[d.val]!, private_decl% (tTr_lt d)⟩
 
 end N1000000OrbitalBasis
 

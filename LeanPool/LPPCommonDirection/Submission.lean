@@ -24,7 +24,7 @@ public theorem problem_all_directed_geodesics_are_busemann :
     (_ : NotAPointMass μ)
     (_ : HasNegativePartMomentAbove μ 2)
     (_ : HasPositivePartMomentAbove μ 4)
-    (g : DifferentiableShape) (_ : IsShapeFunction μ g.1)
+    (g : DifferentiableShape) (_ : IsShapeFunction μ g.val)
     (P : DirectionIndexedBusemannProcess μ g),
     ∃ Ω₂ : Set WeightEnvironment, ∃ h₂ : Ω₂ ⊆ P.event,
       MeasurableSet Ω₂ ∧ weightLaw μ Ω₂ = 1 ∧
@@ -44,7 +44,7 @@ public theorem problem_exists_multiplicity_event :
     (_ : NotAPointMass μ)
     (_ : HasNegativePartMomentAbove μ 2)
     (_ : HasPositivePartMomentAbove μ 4)
-    (g : DifferentiableShape) (_ : IsShapeFunction μ g.1)
+    (g : DifferentiableShape) (_ : IsShapeFunction μ g.val)
     (P : DirectionIndexedBusemannProcess μ g)
     (E₂ : Set WeightEnvironment)
     (_ : MeasurableSet E₂)
@@ -59,7 +59,7 @@ public theorem problem_at_most_two_geodesics_in_each_direction :
     (_ : NotAPointMass μ)
     (_ : HasNegativePartMomentAbove μ 2)
     (_ : HasPositivePartMomentAbove μ 4)
-    (g : DifferentiableShape) (_ : IsShapeFunction μ g.1)
+    (g : DifferentiableShape) (_ : IsShapeFunction μ g.val)
     (P : DirectionIndexedBusemannProcess μ g)
     (E₂ : Set WeightEnvironment) (E₃ : MultiplicityEvent P E₂)
     (ω : WeightEnvironment) (_ : ω ∈ E₃.event),

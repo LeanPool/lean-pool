@@ -38,7 +38,7 @@ theorem exists_retained_edge_at_old_vertex {S : Type*} [TopologicalSpace S]
     {μ w : ℕ} (s t : longSeamEdges G J μ w → unitInterval)
     (W : longSeamEdges G J μ w → Set S)
     (hcuts : ∀ e, s e ∈ Ioo 0 1 ∧ t e ∈ Ioo 0 1 ∧ s e < t e ∧
-      W e = {γ e.1 (s e), γ e.1 (t e)})
+      W e = {γ e.val (s e), γ e.val (t e)})
     (hsmall : (G.V ∩ bd S).ncard < 2 * μ + w + 2)
     (hU : J'.U = J.U) (hV : J'.V = J.V ∪ ⋃ e, W e)
     {v : S} (hvV : v ∈ J.V) {e : Set S} (he : e ∈ J.E)
@@ -47,26 +47,26 @@ theorem exists_retained_edge_at_old_vertex {S : Type*} [TopologicalSpace S]
   have : T2Space S := hS.2.1
   have hcpos : ∀ e, s e ∈ Ioo 0 1 ∧ t e ∈ Ioo 0 1 ∧ s e < t e :=
     fun e => ⟨(hcuts e).1, (hcuts e).2.1, (hcuts e).2.2.1⟩
-  have hW : ∀ e : longSeamEdges G J μ w, W e ⊆ e.1 := by
+  have hW : ∀ e : longSeamEdges G J μ w, W e ⊆ e.val := by
     intro e x hx
     rw [(hcuts e).2.2.2] at hx
     rcases hx with rfl | rfl
-    · exact (congrArg (fun A => γ e.1 (s e) ∈ A) (hγ.image e.1 e.2.1)).mp
+    · exact (congrArg (fun A => γ e.val (s e) ∈ A) (hγ.image e.val e.property.1)).mp
         ⟨s e, (hcuts e).1, rfl⟩
-    · exact (congrArg (fun A => γ e.1 (t e) ∈ A) (hγ.image e.1 e.2.1)).mp
+    · exact (congrArg (fun A => γ e.val (t e) ∈ A) (hγ.image e.val e.property.1)).mp
         ⟨t e, (hcuts e).2.1, rfl⟩
   by_cases hlong : e ∈ longSeamEdges G J μ w
   · let e' : longSeamEdges G J μ w := ⟨e, hlong⟩
     have hc := hcuts e'
-    have hp : v ∈ ({γ e'.1 0, γ e'.1 1} : Set S) := by
+    have hp : v ∈ ({γ e'.val 0, γ e'.val 1} : Set S) := by
       rw [← edge_parameter_old_vertices hγ he]
       exact ⟨hvcl, hvV⟩
     rcases hp with rfl | rfl
-    · refine ⟨γ e'.1 '' Ioo 0 (s e'),
+    · refine ⟨γ e'.val '' Ioo 0 (s e'),
         linking_edge_mem_forestSeamEdges hS N hJ hγ s t W hcuts hsmall hU hV (.inl ⟨e', rfl⟩), ?_⟩
       rw [closure_image_Ioo_eq_Icc hγ he hc.1.1 (.inr hc.1.2)]
       exact ⟨0, ⟨le_rfl, hc.1.1.le⟩, rfl⟩
-    · refine ⟨γ e'.1 '' Ioo (t e') 1,
+    · refine ⟨γ e'.val '' Ioo (t e') 1,
         linking_edge_mem_forestSeamEdges hS N hJ hγ s t W hcuts hsmall hU hV (.inr ⟨e', rfl⟩), ?_⟩
       rw [closure_image_Ioo_eq_Icc hγ he hc.2.1.2 (.inl hc.2.1.1)]
       exact ⟨1, ⟨hc.2.1.2.le, le_rfl⟩, rfl⟩

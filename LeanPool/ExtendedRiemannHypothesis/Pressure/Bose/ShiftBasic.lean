@@ -74,7 +74,7 @@ lemma subst_shiftVar (l : L) (p : Signal R L (X ⊕ Y)) :
     subst (fun i => (↑(shiftVar z i l) : MvPowerSeries (X ⊕ Y) R)) (p l : MvPowerSeries _ R) =
       (↑(shift z p l) : MvPowerSeries (X ⊕ Y) R) := by
   rw [subst_coe, shift_apply]
-  simpa using (MvPolynomial.comp_aeval_apply (fun i => shiftVar z i l)
+  simpa using (MvPolynomial.comp_aeval_apply (f := fun i => shiftVar z i l)
     (MvPolynomial.coeToMvPowerSeries.algHom R) (p l)).symm
 
 lemma hasSubst_shiftVar [Finite X] [Finite Y] {z : Y → Signal R L X}

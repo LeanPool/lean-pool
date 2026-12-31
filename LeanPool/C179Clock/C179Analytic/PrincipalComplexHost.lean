@@ -96,7 +96,7 @@ private theorem fractional_difference (A : GL (Fin 2) ℝ) (u v : ℍ) :
       (A.det.val : ℂ)*((u:ℂ)-(v:ℂ))/(UpperHalfPlane.denom A u*UpperHalfPlane.denom A v) := by
   field_simp [UpperHalfPlane.denom_ne_zero A u,UpperHalfPlane.denom_ne_zero A v]
   simp only [UpperHalfPlane.num,UpperHalfPlane.denom,GeneralLinearGroup.val_det_apply,
-    A.1.det_fin_two,Complex.ofReal_sub,Complex.ofReal_mul]
+    A.val.det_fin_two,Complex.ofReal_sub,Complex.ofReal_mul]
   ring
 
 private theorem moved_plane_dist (A : GL (Fin 2) ℝ) (u v : ℍ) :

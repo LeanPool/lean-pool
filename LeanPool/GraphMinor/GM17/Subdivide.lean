@@ -139,7 +139,7 @@ theorem subdiv_inr {ha : ∀ e, a e ∈ H.vertexSet} {hb : ∀ e, b e ∈ H.vert
   Or.inr (mem_range_self x)
 
 /-- A minor of the double subdivision gives a minor of `H` in the simple graph of `G`. -/
-theorem controlsMinor_of_subdiv [Nonempty α] (hH : H.IsGraph) (hab : ∀ e : ↥H.edgeSet, H.ends e.1
+theorem controlsMinor_of_subdiv [Nonempty α] (hH : H.IsGraph) (hab : ∀ e : ↥H.edgeSet, H.ends e.val
   = {a e, b e}) (ha : ∀ e, a e ∈ H.vertexSet) (hb : ∀ e, b e ∈ H.vertexSet)
     {G : Graph α β} (hV : V(G).Finite) (hE : E(G).Finite) {T : Set (Hypergraph α β × Hypergraph α
       β)}
@@ -171,7 +171,7 @@ theorem controlsMinor_of_subdiv [Nonempty α] (hH : H.IsGraph) (hab : ∀ e : �
   let av : α' → Set α := fun v => {x | ∃ w ∈ V(L), own H a b w = v ∧ x ∈ V(αv w)}
   let o : α := Classical.arbitrary α
   let ae : β' → Sym2 α := fun e => if he : e ∈ H.edgeSet then s(p ⟨e, he⟩, q ⟨e, he⟩) else s(o, o)
-  have hae : ∀ e : ↥H.edgeSet, ae e.1 = s(p e, q e) := fun e => by simp [ae, e.2]
+  have hae : ∀ e : ↥H.edgeSet, ae e.val = s(p e, q e) := fun e => by simp [ae, e.property]
   let ae' : α' → Set (Sym2 α) := fun v => {z | z ∈ K.skeleton.edgeSet ∧ (∀ u ∈ z, u ∈ av v)
     ∧ ∀ e ∈ H.edgeSet, z ≠ ae e}
   have hadj : ∀ {f : β} {x y : α}, G.IsLink f x y → x ≠ y → s(x, y) ∈ K.skeleton.edgeSet

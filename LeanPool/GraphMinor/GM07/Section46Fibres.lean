@@ -41,9 +41,9 @@ theorem Net.fibre_card_le_endpoint_pairs {S : Type u} [TopologicalSpace S]
   let X := N.φ ⁻¹' {z}
   let I := {p : Fin N.r × Bool //
     N.φ (N.f p.1 (if p.2 then 1 else 0)) = z}
-  let f : I → X := fun p => ⟨N.f p.1.1 (if p.1.2 then 1 else 0), p.2⟩
-  let g : I → X := fun p => ⟨N.g p.1.1 (if p.1.2 then 1 else 0),
-    (N.pasting_eq _ _).symm.trans p.2⟩
+  let f : I → X := fun p => ⟨N.f p.val.1 (if p.val.2 then 1 else 0), p.property⟩
+  let g : I → X := fun p => ⟨N.g p.val.1 (if p.val.2 then 1 else 0),
+    (N.pasting_eq _ _).symm.trans p.property⟩
   have hfin : X.Finite := N.finite_fiber z
   have : Finite X := hfin.to_subtype
   have hne : Nonempty X := by
@@ -83,7 +83,7 @@ theorem Net.fibre_card_le_endpoint_pairs {S : Type u} [TopologicalSpace S]
       exact .trans _ _ _ (ih₁ hx hy) (ih₂ hy hz')
   have hc : ∀ x y : X, Relation.EqvGen R' x y := by
     intro x y
-    exact hlift x y ((N.bd_eq_iff x y).mp (x.2.trans y.2.symm)) x.2 y.2
+    exact hlift x y ((N.bd_eq_iff x y).mp (x.property.trans y.property.symm)) x.property y.property
   exact card_le_pairs_add_one f g hc
 
 end GraphMinor.GM07

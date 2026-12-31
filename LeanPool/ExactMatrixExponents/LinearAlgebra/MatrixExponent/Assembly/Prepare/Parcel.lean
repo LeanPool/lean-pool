@@ -405,7 +405,8 @@ private theorem slice (z : G.E) (t : Bool) :
       (congrArg (fun t : S.Pin r => t.2.val) h))
   have surj : Function.Surjective f := by
     intro w
-    obtain ⟨h₁, h₂, h₃⟩ := (p.same_pair hd hr z t _).mpr ⟨w.val, Prod.ext w.2.1 w.2.2, rfl⟩
+    obtain ⟨h₁, h₂, h₃⟩ := (p.same_pair hd hr z t _).mpr ⟨w.val, Prod.ext w.property.1 w.property.2,
+        rfl⟩
     obtain ⟨i, hi⟩ := local_bit (p.tip w.val t) s.1 h₁
     rw [← hi] at h₂ h₃
     let k : Slice (r := r) s := ⟨i, h₂, h₃.trans (p.dir_tip hd z t).symm⟩

@@ -268,20 +268,23 @@ private theorem exists_state_seq {F F' : Set ℂ} (hF : Nonempty (Circle ≃ₜ 
     · rintro _ rfl z hz
       exact hz.2
   let St := {x : Set (Set ℂ × Set ℂ) × (ℂ → ℂ) × (ℂ → ℂ) // IsPairing F F' h₀ k₀ x.1 x.2.1 x.2.2}
-  have hstep : ∀ (n : ℕ) (x : St), ∃ y : St, Refines y.1.1 x.1.1 ∧ Mesh (1 / ((n : ℝ) + 1)) y.1.1
+  have hstep : ∀ (n : ℕ) (x : St), ∃ y : St, Refines y.val.1 x.val.1 ∧ Mesh (1 / ((n : ℝ) +
+      1)) y.val.1
     := by
     intro n x
-    obtain ⟨S', h', k', P', r, hm⟩ := x.2.exists_mesh (ε := 1 / ((n : ℝ) + 1)) (by positivity)
+    obtain ⟨S', h', k', P', r,
+        hm⟩ := x.property.exists_mesh (ε := 1 / ((n : ℝ) + 1)) (by positivity)
     exact ⟨⟨(S', h', k'), P'⟩, r, hm⟩
   choose next hnext1 hnext2 using hstep
   let X : ℕ → St := fun n => Nat.rec ⟨({(F, F')}, h₀, k₀), P₀⟩ next n
   have hXs : ∀ n, X (n + 1) = next n (X n) := fun n => rfl
-  refine ⟨fun n => (X n).1.1, fun n => (X n).1.2.1, fun n => (X n).1.2.2, fun n => (X n).2,
+  refine ⟨fun n => (X n).val.1, fun n => (X n).val.2.1, fun n => (X n).val.2.2,
+      fun n => (X n).property,
     fun n => ?_, fun n => ?_⟩
-  · change Refines (X (n + 1)).1.1 (X n).1.1
+  · change Refines (X (n + 1)).val.1 (X n).val.1
     rw [hXs]
     exact hnext1 n (X n)
-  · change Mesh _ (X (n + 1)).1.1
+  · change Mesh _ (X (n + 1)).val.1
     rw [hXs]
     exact hnext2 n (X n)
 
@@ -289,7 +292,8 @@ private theorem exists_state_seq {F F' : Set ℂ} (hF : Nonempty (Circle ≃ₜ 
 extends to a homeomorphism between their closed domains. See the module docstring for the route. -/
 theorem exists_homeomorph_closedInner {F F' : Set ℂ} (hF : Nonempty (Circle ≃ₜ F))
     (hF' : Nonempty (Circle ≃ₜ F')) {h₀ k₀ : ℂ → ℂ} (m : BdMatch F F' h₀ k₀) :
-    ∃ Ψ : closedInner F ≃ₜ closedInner F', ∀ x : closedInner F, x.1 ∈ F → (Ψ x).1 = h₀ x.1 := by
+    ∃ Ψ : closedInner F ≃ₜ closedInner F', ∀ x : closedInner F, x.val ∈ F → (Ψ x).val = h₀ x.val :=
+        by
   classical
   obtain ⟨S, hs, ks, hP, hRef, hMesh⟩ := exists_state_seq hF hF' m
   let R : ℕ → Set (ℂ × ℂ) := fun n => stateRel (S n)
@@ -342,14 +346,14 @@ theorem exists_homeomorph_closedInner {F F' : Set ℂ} (hF : Nonempty (Circle �
     subst this
     exact ⟨z1, hz⟩
   have : CompactSpace Rinf := isCompact_iff_compactSpace.mp hRinfc
-  have hmem₀ : ∀ z : Rinf, z.1.1 ∈ closedInner F ∧ z.1.2 ∈ closedInner F' := fun z =>
-    hsub 0 z.1 (hmemR z.2 0)
-  let π₁ : Rinf → closedInner F := fun z => ⟨z.1.1, (hmem₀ z).1⟩
-  let π₂ : Rinf → closedInner F' := fun z => ⟨z.1.2, (hmem₀ z).2⟩
+  have hmem₀ : ∀ z : Rinf, z.val.1 ∈ closedInner F ∧ z.val.2 ∈ closedInner F' := fun z =>
+    hsub 0 z.val (hmemR z.property 0)
+  let π₁ : Rinf → closedInner F := fun z => ⟨z.val.1, (hmem₀ z).1⟩
+  let π₂ : Rinf → closedInner F' := fun z => ⟨z.val.2, (hmem₀ z).2⟩
   have hπ₁c : Continuous π₁ :=
-    Continuous.subtype_mk (continuous_fst.comp continuous_subtype_val) _
+    Continuous.subtype_mk (continuous_fst.comp continuous_subtypeVal) _
   have hπ₂c : Continuous π₂ :=
-    Continuous.subtype_mk (continuous_snd.comp continuous_subtype_val) _
+    Continuous.subtype_mk (continuous_snd.comp continuous_subtypeVal) _
   have hπ₁b : Function.Bijective π₁ := by
     constructor
     · rintro ⟨⟨x, y⟩, hz⟩ ⟨⟨x', y'⟩, hz'⟩ he
@@ -380,13 +384,13 @@ theorem exists_homeomorph_closedInner {F F' : Set ℂ} (hF : Nonempty (Circle �
     Continuous.homeoOfEquivCompactToT2 (f := Equiv.ofBijective π₂ hπ₂b) hπ₂c
   refine ⟨E₁.symm.trans E₂, fun x hxF => ?_⟩
   -- A point of `F` and its image lie in the limit relation.
-  have hin : (x.1, h₀ x.1) ∈ Rinf := by
+  have hin : (x.val, h₀ x.val) ∈ Rinf := by
     refine mem_iInter.mpr fun n => ?_
-    have hx : x.1 ∈ ⋃ q ∈ S n, closedInner q.1 := by
+    have hx : x.val ∈ ⋃ q ∈ S n, closedInner q.1 := by
       rw [(hP n).cov]
-      exact x.2
+      exact x.property
     obtain ⟨q, hq, hxq⟩ := mem_iUnion₂.mp hx
-    have hxq1 : x.1 ∈ q.1 := (hP n).top q hq ⟨hxq, hxF⟩
+    have hxq1 : x.val ∈ q.1 := (hP n).top q hq ⟨hxq, hxF⟩
     have h1 := (hP n).bd q hq |>.1 hxq1
     rw [(hP n).ext hxF] at h1
     exact mem_iUnion₂.mpr ⟨q, hq, hxq, Or.inr h1⟩
@@ -395,10 +399,10 @@ theorem exists_homeomorph_closedInner {F F' : Set ℂ} (hF : Nonempty (Circle �
     apply E₁.injective
     rw [E₁.apply_symm_apply]
     exact hz.symm
-  change (E₂ (E₁.symm x)).1 = h₀ x.1
+  change (E₂ (E₁.symm x)).val = h₀ x.val
   rw [hzs]
-  have h1 : z.1.1 = x.1 := congrArg Subtype.val hz
-  have h2 : (z.1.1, z.1.2) ∈ Rinf := z.2
+  have h1 : z.val.1 = x.val := congrArg Subtype.val hz
+  have h2 : (z.val.1, z.val.2) ∈ Rinf := z.property
   rw [h1] at h2
   exact huniq h2 hin
 

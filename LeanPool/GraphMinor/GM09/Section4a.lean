@@ -1021,18 +1021,13 @@ private theorem disjoint_from_replacement {P_set : Set (Graph α β)} {P₁ P R_
 
 /-- If `StatementS` holds and `Q ∈ Q_set` satisfies none of (4.3)(i), (ii), (iii), then some end
 `w` of `Q` belongs to `W(Q_set)` and has a non-exchangeable corresponding attachment `P ≤ Q`. -/
-private theorem exists_nonExchangeable_correspondingAttachment_of_not_4_3
-    {p : ℕ} {P_set Q_set : Set (Graph α β)} {A B : Set α}
-    (hS : S.StatementS p P_set Q_set A B)
-    {Q : Graph α β} (hQ_in : Q ∈ Q_set)
-    (h_not_i : (V(Q) ∩ V(S.transactionUnion P_set)).Nonempty)
-    (h_not_ii : ¬ pathEnds S.G Q ⊆ S.transactionEnds P_set)
-    (h_not_iii : ¬ S.IsHalfCovered P_set Q) :
-    ∃ w ∈ pathEnds S.G Q, ∃ P : Graph α β,
-      S.IsCorrespondingAttachment P_set Q_set w P ∧
-      ¬ S.IsExchangeableAttachment P_set P := by
-  obtain ⟨a_raw, b_raw, hQ_ends_raw⟩ :=
-    hS.isTransaction_Q.choose_spec.choose_spec.1.1 Q hQ_in
+private theorem exists_nonExchangeable_correspondingAttachment_of_not_4_3 {p : ℕ}
+    {P_set Q_set : Set (Graph α β)} {A B : Set α} (hS : S.StatementS p P_set Q_set A B)
+    {Q : Graph α β} (hQ_in : Q ∈ Q_set) (h_not_i : (V(Q) ∩ V(S.transactionUnion P_set)).Nonempty)
+    (h_not_ii : ¬ pathEnds S.G Q ⊆ S.transactionEnds P_set) (h_not_iii : ¬ S.IsHalfCovered P_set
+    Q) : ∃ w ∈ pathEnds S.G Q, ∃ P : Graph α β, S.IsCorrespondingAttachment P_set Q_set w P ∧ ¬
+    S.IsExchangeableAttachment P_set P := by
+  obtain ⟨a_raw, b_raw, hQ_ends_raw⟩ := hS.isTransaction_Q.choose_spec.choose_spec.1.1 Q hQ_in
   -- Ensure the first end `w` of `Q` is not in `S.transactionEnds P_set`.
   have hex_ends : ∃ w t : α, S.IsOmegaPathWithEnds Q w t ∧ w ∉ S.transactionEnds P_set := by
     rw [hQ_ends_raw.1.pathEnds_eq] at h_not_ii
@@ -1046,10 +1041,8 @@ private theorem exists_nonExchangeable_correspondingAttachment_of_not_4_3
   -- Extract a minimal `V(⋃ P_set) → (S.Ω.bar \ V(P_set))` subpath `P ≤ Q`.
   obtain ⟨x₀, hx₀Q, hx₀U⟩ := h_not_i
   obtain ⟨Q₁, hQ₁Q, _, hQ₁_path⟩ := hQ_ends.1.exists_subpath hx₀Q hQ_ends.1.left_mem
-  obtain ⟨s, hs_U, u, hu_bar_diff, P, hPQ₁, hP_ft⟩ :=
-    hQ₁_path.exists_isFromToPathWithEnds
-      (X := V(S.transactionUnion P_set))
-      (Y := S.Ω.bar \ S.transactionEnds P_set)
+  obtain ⟨s, hs_U, u, hu_bar_diff, P, hPQ₁, hP_ft⟩ := hQ₁_path.exists_isFromToPathWithEnds
+      (X := V(S.transactionUnion P_set)) (Y := S.Ω.bar \ S.transactionEnds P_set)
       hx₀U ⟨hQ_ends.2.2.1, hw_not_P⟩
   have hPQ : P ≤ Q := hPQ₁.trans hQ₁Q
   have hatt_su : S.IsAttachmentWithEnds P_set P s u := hP_ft
@@ -1088,8 +1081,7 @@ private theorem exists_nonExchangeable_correspondingAttachment_of_not_4_3
   obtain ⟨e₁, e₂, hP₁_ends, hR_e₁⟩ := hex_P₁
   obtain ⟨R_a_rev, R_b, hRa_P₁, hRb_P₁, hRa_rev, hRb, _, hinter_Rab, hdisj_ERab⟩ :=
     hP₁_ends.1.exists_split_at hb_sw_P₁
-  have hRa_eq_R : R_a_rev = R :=
-    hP₁_ends.1.subpath_unique_of_left hRa_rev hR_e₁.symm
+  have hRa_eq_R : R_a_rev = R := hP₁_ends.1.subpath_unique_of_left hRa_rev hR_e₁.symm
   subst hRa_eq_R
   let L' := subgraphUnion S.G P R_a_rev
   let P_set' := (P_set \ {P₁}) ∪ {L'}
@@ -1117,8 +1109,7 @@ private theorem exists_nonExchangeable_correspondingAttachment_of_not_4_3
     have hset_eq : P_set' = insert L' (P_set \ {P₁}) := by ext M; simp [P_set', or_comm]
     rw [hset_eq, ncard_insert_of_notMem hL'_not_diff hfin_P.sdiff,
       ncard_sdiff_singleton_add_one hP₁_in hfin_P]
-  have hunion_sub :
-      subgraphUnion S.G (S.transactionUnion P_set') (S.transactionUnion Q_set) ≤
+  have hunion_sub : subgraphUnion S.G (S.transactionUnion P_set') (S.transactionUnion Q_set) ≤
         subgraphUnion S.G (S.transactionUnion P_set) (S.transactionUnion Q_set) := by
     rw [subgraphUnion_le_iff hUP'_le hUQ_le (subgraphUnion_le hUP_le hUQ_le)]
     refine ⟨?_, le_subgraphUnion_right hUP_le hUQ_le⟩
@@ -1133,8 +1124,7 @@ private theorem exists_nonExchangeable_correspondingAttachment_of_not_4_3
         · exact Or.inr (mem_iUnion₂.mpr ⟨Q, hQ_in, hPQ.vertexSet_mono hxP⟩)
         · exact Or.inl (mem_iUnion₂.mpr ⟨P₁, hP₁_in, hRa_P₁.vertexSet_mono hxRa⟩)
     · rw [show E(S.transactionUnion P_set') = ⋃ M ∈ P_set', E(M) from edgeSet_subgraphSUnion
-      hP_set'_le,
-        edgeSet_subgraphUnion hUP_le hUQ_le,
+      hP_set'_le, edgeSet_subgraphUnion hUP_le hUQ_le,
         show E(S.transactionUnion P_set) = ⋃ M ∈ P_set, E(M) from edgeSet_subgraphSUnion hP_set_le,
         show E(S.transactionUnion Q_set) = ⋃ M ∈ Q_set, E(M) from edgeSet_subgraphSUnion hQ_set_le]
       intro e he
@@ -1145,14 +1135,12 @@ private theorem exists_nonExchangeable_correspondingAttachment_of_not_4_3
         rcases heM with heP | heRa
         · exact Or.inr (mem_iUnion₂.mpr ⟨Q, hQ_in, hPQ.edgeSet_mono heP⟩)
         · exact Or.inl (mem_iUnion₂.mpr ⟨P₁, hP₁_in, hRa_P₁.edgeSet_mono heRa⟩)
-  have hunion_eq :
-      subgraphUnion S.G (S.transactionUnion P_set') (S.transactionUnion Q_set) =
+  have hunion_eq : subgraphUnion S.G (S.transactionUnion P_set') (S.transactionUnion Q_set) =
         subgraphUnion S.G (S.transactionUnion P_set) (S.transactionUnion Q_set) :=
     hS.minimal_union P_set' hcrooked' (hcard' ▸ hS.card_P_ge) hunion_sub
   -- `R_b` is edge-disjoint from `⋃ P_set'`, so `E(R_b) ⊆ E(⋃ Q_set)`.
-  have hdisj_ERb_UP' : Disjoint E(R_b) E(S.transactionUnion P_set') :=
-    disjoint_from_replacement S hS.isFenceFor_P.1 hP₁_in hRb_P₁ (hRb.mono hP₁_le)
-      hP_le hRa_le hdisj_ERab (by
+  have hdisj_ERb_UP' : Disjoint E(R_b) E(S.transactionUnion P_set') := disjoint_from_replacement S
+    hS.isFenceFor_P.1 hP₁_in hRb_P₁ (hRb.mono hP₁_le) hP_le hRa_le hdisj_ERab (by
         rw [← hatt_su.inter_leg_eq_singleton S hP₁_in hb_sw_P₁, inter_comm V(P) V(P₁)]
         exact inter_subset_inter_left _ hRb_P₁.vertexSet_mono)
   have hERb_sub_UQ : E(R_b) ⊆ E(S.transactionUnion Q_set) := by
@@ -1168,8 +1156,7 @@ private theorem exists_nonExchangeable_correspondingAttachment_of_not_4_3
   -- Since `R_b` starts at `s ∈ V(Q)` and `Q_set` is pairwise vertex-disjoint, `R_b ≤ Q`.
   have hRb_le_Q : R_b ≤ Q :=
     path_le_member_of_transaction S hS.isTransaction_Q.choose_spec.choose_spec.1 hQ_in
-      (hRb.mono hP₁_le)
-      (hPQ.vertexSet_mono hatt_su.1.left_mem) hERb_sub_UQ
+      (hRb.mono hP₁_le) (hPQ.vertexSet_mono hatt_su.1.left_mem) hERb_sub_UQ
   -- `e₂ ∈ V(R_b) ⊆ V(Q)` and `e₂ ∈ S.Ω.bar`, so `e₂ ∈ pathEnds S.G Q` and `e₂ ≠ u`.
   have he₂_in_Q : e₂ ∈ V(Q) := hRb_le_Q.vertexSet_mono hRb.right_mem
   have he₂_ends_Q : e₂ ∈ pathEnds S.G Q := by

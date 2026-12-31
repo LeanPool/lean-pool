@@ -91,30 +91,30 @@ Sources: `map_orderedBridgeRestricted_prefix_density`,
 theorem orderedBrownianBridgeKernel_prefix_doob_density {n : ℕ} (T s : ℝ≥0)
     (hT : (0 : ℝ) < T) (hsT : s < T) (x : BrownianChamber n)
     (y : {y : Fin n → ℝ // StrictMono y}) :
-    (orderedBrownianBridgeKernel T hT x.1 y).map
+    (orderedBrownianBridgeKernel T hT x.val y).map
       (fun X i => prefixPath hsT.le (X i)) =
     (brownianChamberDoobPathLaw s x).withDensity (fun p => ENNReal.ofReal
       ((Matrix.det (fun i j => gaussianPDFReal
-        (p i ⟨s, s.coe_nonneg, le_rfl⟩) (T - s) (y.1 j)) /
-        Matrix.det (fun i j => gaussianPDFReal (x.1 i) T (y.1 j))) *
-        ((Matrix.vandermonde x.1).det /
+        (p i ⟨s, s.coe_nonneg, le_rfl⟩) (T - s) (y.val j)) /
+        Matrix.det (fun i j => gaussianPDFReal (x.val i) T (y.val j))) *
+        ((Matrix.vandermonde x.val).det /
           (Matrix.vandermonde (brownianChamberEndpoint s p)).det))) := by
   classical
-  let μ := (brownianChamberPathsKernel n s x.1).restrict (brownianChamberSurvival s)
+  let μ := (brownianChamberPathsKernel n s x.val).restrict (brownianChamberSurvival s)
   let e := brownianChamberEndpoint (n := n) s
-  let b := fun p => Matrix.det (fun i j => gaussianPDFReal (e p i) (T - s) (y.1 j))
-  let d := Matrix.det (fun i j => gaussianPDFReal (x.1 i) T (y.1 j))
-  let G := ENNReal.ofReal (∏ i, gaussianPDFReal (x.1 i) T (y.1 i))
-  let g := fun p => (Matrix.vandermonde (e p)).det / (Matrix.vandermonde x.1).det
+  let b := fun p => Matrix.det (fun i j => gaussianPDFReal (e p i) (T - s) (y.val j))
+  let d := Matrix.det (fun i j => gaussianPDFReal (x.val i) T (y.val j))
+  let G := ENNReal.ofReal (∏ i, gaussianPDFReal (x.val i) T (y.val i))
+  let g := fun p => (Matrix.vandermonde (e p)).det / (Matrix.vandermonde x.val).det
   let f := fun p => b p / d
-  have hd : 0 < d := brownian_chamber_det_pos T hT x.1 y.1 x.2 y.2
+  have hd : 0 < d := brownian_chamber_det_pos T hT x.val y.val x.property y.property
   have hG : G ≠ 0 := (ENNReal.ofReal_pos.mpr (Finset.prod_pos fun i _ =>
     gaussianPDFReal_pos _ _ _ (by exact_mod_cast hT.ne'))).ne'
   have he : Measurable e := .of_eval fun i =>
     (ContinuousMap.measurable_eval _).comp (measurable_pi_apply i)
   have hb : Measurable b := by
     have hc : Continuous (fun z : Fin n → ℝ =>
-        Matrix.det (fun i j => gaussianPDFReal (z i) (T - s) (y.1 j))) := by
+        Matrix.det (fun i j => gaussianPDFReal (z i) (T - s) (y.val j))) := by
       unfold gaussianPDFReal
       fun_prop
     exact hc.measurable.comp he
@@ -128,44 +128,44 @@ theorem orderedBrownianBridgeKernel_prefix_doob_density {n : ℕ} (T s : ℝ≥0
       fun_prop
     exact hv.measurable.comp he
   have hf : Measurable f := hb.div_const _
-  have hmass : orderedBridgeRestricted T hT x.1 y.1 univ = ENNReal.ofReal d / G := by
+  have hmass : orderedBridgeRestricted T hT x.val y.val univ = ENNReal.ofReal d / G := by
     rw [orderedBridgeRestricted, Measure.restrict_apply_univ]
-    exact brownian_chamber_bridge_ratio T hT x.1 y.1 x.2 y.2
+    exact brownian_chamber_bridge_ratio T hT x.val y.val x.property y.property
   have hp : Measurable (fun X : Fin n → C(Icc (0 : ℝ) (T : ℝ), ℝ) =>
       fun i => prefixPath hsT.le (X i)) := .of_eval fun i =>
     (BrownianBridgeGibbs.measurable_prefixPath hsT.le).comp (measurable_pi_apply i)
   -- Normalize the killed prefix using the whole bridge survival probability.
-  change (((orderedBridgeRestricted T hT x.1 y.1 univ)⁻¹ •
-    orderedBridgeRestricted T hT x.1 y.1).map _) = _
+  change (((orderedBridgeRestricted T hT x.val y.val univ)⁻¹ •
+    orderedBridgeRestricted T hT x.val y.val).map _) = _
   rw [Measure.map_smul (hf := hp.aemeasurable),
-    map_orderedBridgeRestricted_prefix_density T s hT hsT x.1 y.1 y.2,
+    map_orderedBridgeRestricted_prefix_density T s hT hsT x.val y.val y.property,
     hmass, ENNReal.inv_div (Or.inl ENNReal.ofReal_ne_top) (Or.inl hG)]
   rw [brownianChamberDoobPathLaw]
   have hpaths : (Measure.pi fun i => (standardWienerPathLaw : Measure NonnegativePath).map
-      (brownianSegment s (x.1 i))) = brownianChamberPathsKernel n s x.1 := by
+      (brownianSegment s (x.val i))) = brownianChamberPathsKernel n s x.val := by
     rw [brownianChamberPathsKernel_apply]
     congr 1
   rw [hpaths]
   have hfg (p : Fin n → C(Icc (0 : ℝ) (s : ℝ), ℝ)) :
-      f p / g p = (b p / d) * ((Matrix.vandermonde x.1).det /
+      f p / g p = (b p / d) * ((Matrix.vandermonde x.val).det /
         (Matrix.vandermonde (e p)).det) := by
     dsimp [f, g]
     simp only [div_eq_mul_inv, mul_inv_rev, inv_inv]
   change (G / ENNReal.ofReal d) • (μ.withDensity (fun p => ENNReal.ofReal (b p) / G)) =
     (μ.withDensity (fun p => ENNReal.ofReal (g p))).withDensity
-      (fun p => ENNReal.ofReal ((b p / d) * ((Matrix.vandermonde x.1).det /
+      (fun p => ENNReal.ofReal ((b p / d) * ((Matrix.vandermonde x.val).det /
         (Matrix.vandermonde (e p)).det)))
   simp_rw [← hfg]
   rw [← withDensity_smul _ (hb.ennreal_ofReal.div_const G),
     ← withDensity_mul μ hg.ennreal_ofReal (show Measurable (fun p => ENNReal.ofReal (f p / g p))
       from (hf.div hg).ennreal_ofReal)]
   apply withDensity_congr_ae
-  filter_upwards [ae_restrict_mem (μ := brownianChamberPathsKernel n s x.1) (show MeasurableSet
+  filter_upwards [ae_restrict_mem (μ := brownianChamberPathsKernel n s x.val) (show MeasurableSet
     (brownianChamberSurvival (n := n) s) from measurableSet_ordered_paths)] with p hp0
   have hp' : StrictMono (e p) := hp0 ⟨s, s.coe_nonneg, le_rfl⟩
   -- Strict survival makes the terminal Vandermonde positive, so the tilt cancels.
   have hgpos : 0 < g p := div_pos (vandermonde_det_pos_of_strictMono _ hp')
-    (vandermonde_det_pos_of_strictMono _ x.2)
+    (vandermonde_det_pos_of_strictMono _ x.property)
   have heq : g p * (f p / g p) = f p := mul_div_cancel₀ _ (ne_of_gt hgpos)
   change (G / ENNReal.ofReal d) * (ENNReal.ofReal (b p) / G) =
     ENNReal.ofReal (g p) * ENNReal.ofReal (f p / g p)

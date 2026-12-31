@@ -374,7 +374,7 @@ lemma nonTree (robust : RobustPrice) :
     intro z m
     obtain ⟨c,rfl⟩ := (Submodule.mem_span_range_iff_exists_fun _).mp m
     rw [Finset.sum_fn]
-    apply (TP.sum (width n) (fun w : W => (hm _ w.2).2.smul (c w))).mono
+    apply (TP.sum (width n) (fun w : W => (hm _ w.property).2.smul (c w))).mono
     have b : bits W ≤ 1/8*n := by
       cases isEmpty_or_nonempty (↥W)
       · rw [bits_subsingleton]; positivity

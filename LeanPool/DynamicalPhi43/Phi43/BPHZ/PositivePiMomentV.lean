@@ -32,11 +32,11 @@ private theorem lintegral_le_of_le' {Ω : Type*} [MeasurableSpace Ω] {P : Measu
     {q : ℕ} {C₀ a b : ℝ} (hC₀ : 0 ≤ C₀) (hab : a ≤ b)
     (h : ∫⁻ ω, ‖f ω‖ₑ ^ q ∂P ≤ ENNReal.ofReal (C₀ * a) ^ q) :
     ∫⁻ ω, ‖f ω‖ₑ ^ q ∂P ≤ ENNReal.ofReal (C₀ * b) ^ q :=
-  h.trans (pow_le_pow_left' (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_left hab hC₀)) q)
+  h.trans (pow_le_pow_left (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_left hab hC₀)) q)
 
 /-- **`q`-th moment of `v₂` on `ℝ⁴`, all pairs.** -/
 theorem gammaWickSq_lintegral_enorm_pow_le_all (N : ℕ) {ρ : ℝ × (Fin 3 → ℝ) → ℝ}
-    (hρ : IsMollifier ρ) {κ : Kappa} {κbar : ℝ} (hκb0 : 0 ≤ κbar) (hκb : κbar ≤ κ.1 / 2)
+    (hρ : IsMollifier ρ) {κ : Kappa} {κbar : ℝ} (hκb0 : 0 ≤ κbar) (hκb : κbar ≤ κ.val / 2)
     {q : ℕ} (hq : 1 ≤ q) :
     ∃ C₀ : ℝ, 0 ≤ C₀ ∧ ∀ {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω}
       {W : (SpaceTime → ℝ) → Ω → ℝ} {ε : ℝ} {ξ : Ω → SpaceTime → ℝ},
@@ -45,14 +45,14 @@ theorem gammaWickSq_lintegral_enorm_pow_le_all (N : ℕ) {ρ : ℝ × (Fin 3 →
         ∫⁻ ω, ‖gammaWickSq N ρ ε ξ (spaceTimeProj x) (spaceTimeProj y) ω‖ₑ ^ q ∂P ≤
           ENNReal.ofReal (C₀ * parabolicSemigroup.scaleDist y x ^
             (homogeneity κ .iPsiSq + κbar)) ^ q := by
-  have hk0 := κ.2.1
-  have hk1 := κ.2.2
+  have hk0 := κ.property.1
+  have hk1 := κ.property.2
   obtain ⟨Cn, hCn, hn⟩ := gammaWickSq_lintegral_enorm_pow_le_kappa N hρ hk0 (by linarith) hκb0 hκb
     hq
   obtain ⟨Cf, hCf, hf⟩ := gammaWickSq_lintegral_enorm_pow_le_uniform.{u} N hρ hq
   refine ⟨max Cn Cf, le_max_of_le_left hCn, ?_⟩
   intro Ω _ P W ε ξ hW hε hξ x y
-  have hexp : homogeneity κ .iPsiSq + κbar = 1 - 2 * κ.1 + κbar := by
+  have hexp : homogeneity κ .iPsiSq + κbar = 1 - 2 * κ.val + κbar := by
     simp only [homogeneity]
   have he : 0 ≤ homogeneity κ .iPsiSq + κbar := by rw [hexp]; linarith
   have := moment_near_far_bound (P := P)
@@ -64,7 +64,7 @@ theorem gammaWickSq_lintegral_enorm_pow_le_all (N : ℕ) {ρ : ℝ × (Fin 3 →
       rw [hexp]
       simpa using lintegral_le_of_le' hCn
         (Real.rpow_le_rpow (torusParabolicSize_nonneg _)
-          (torusParabolicSize_spaceTimeProj_sub_le y x) (by linarith : (0 : ℝ) ≤ 1 - 2 * κ.1 +
+          (torusParabolicSize_spaceTimeProj_sub_le y x) (by linarith : (0 : ℝ) ≤ 1 - 2 * κ.val +
             κbar))
         (hn hW hε hξ _ _ ((torusParabolicSize_spaceTimeProj_sub_le y x).trans hd)))
     (by simpa using hf hW hε hξ (spaceTimeProj x) (spaceTimeProj y))
@@ -72,7 +72,7 @@ theorem gammaWickSq_lintegral_enorm_pow_le_all (N : ℕ) {ρ : ℝ × (Fin 3 →
 
 /-- **`q`-th moment of `v₃` on `ℝ⁴`, all pairs.** -/
 theorem gammaWickCube_lintegral_enorm_pow_le_all (N : ℕ) {ρ : ℝ × (Fin 3 → ℝ) → ℝ}
-    (hρ : IsMollifier ρ) {κ : Kappa} {κbar : ℝ} (hκb0 : 0 ≤ κbar) (hκb : κbar ≤ κ.1 / 2)
+    (hρ : IsMollifier ρ) {κ : Kappa} {κbar : ℝ} (hκb0 : 0 ≤ κbar) (hκb : κbar ≤ κ.val / 2)
     {q : ℕ} (hq : 1 ≤ q) :
     ∃ C₀ : ℝ, 0 ≤ C₀ ∧ ∀ {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω}
       {W : (SpaceTime → ℝ) → Ω → ℝ} {ε : ℝ} {ξ : Ω → SpaceTime → ℝ},
@@ -81,14 +81,14 @@ theorem gammaWickCube_lintegral_enorm_pow_le_all (N : ℕ) {ρ : ℝ × (Fin 3 �
         ∫⁻ ω, ‖gammaWickCube N ρ ε ξ (spaceTimeProj x) (spaceTimeProj y) ω‖ₑ ^ q ∂P ≤
           ENNReal.ofReal (C₀ * parabolicSemigroup.scaleDist y x ^
             (homogeneity κ .iPsiCube + κbar)) ^ q := by
-  have hk0 := κ.2.1
-  have hk1 := κ.2.2
+  have hk0 := κ.property.1
+  have hk1 := κ.property.2
   obtain ⟨Cn, hCn, hn⟩ := gammaWickCube_lintegral_enorm_pow_le_kappa N hρ hk0 (by linarith) hκb0
     hκb hq
   obtain ⟨Cf, hCf, hf⟩ := gammaWickCube_lintegral_enorm_pow_le_uniform.{u} N hρ hq
   refine ⟨max Cn Cf, le_max_of_le_left hCn, ?_⟩
   intro Ω _ P W ε ξ hW hε hξ x y
-  have hexp : homogeneity κ .iPsiCube + κbar = 1 / 2 - 3 * κ.1 + κbar := by
+  have hexp : homogeneity κ .iPsiCube + κbar = 1 / 2 - 3 * κ.val + κbar := by
     simp only [homogeneity]
   have he : 0 ≤ homogeneity κ .iPsiCube + κbar := by rw [hexp]; linarith
   have := moment_near_far_bound (P := P)
@@ -101,7 +101,7 @@ theorem gammaWickCube_lintegral_enorm_pow_le_all (N : ℕ) {ρ : ℝ × (Fin 3 �
       simpa using lintegral_le_of_le' hCn
         (Real.rpow_le_rpow (torusParabolicSize_nonneg _)
           (torusParabolicSize_spaceTimeProj_sub_le y x)
-          (by linarith : (0 : ℝ) ≤ 1 / 2 - 3 * κ.1 + κbar))
+          (by linarith : (0 : ℝ) ≤ 1 / 2 - 3 * κ.val + κbar))
         (hn hW hε hξ _ _ ((torusParabolicSize_spaceTimeProj_sub_le y x).trans hd)))
     (by simpa using hf hW hε hξ (spaceTimeProj x) (spaceTimeProj y))
   simpa using this
@@ -109,8 +109,8 @@ theorem gammaWickCube_lintegral_enorm_pow_le_all (N : ℕ) {ρ : ℝ × (Fin 3 �
 /-- **Two-scale difference of `v_n` on `ℝ⁴`, all pairs.** -/
 theorem gammaWickSq_sub_lintegral_enorm_pow_le_all (N : ℕ)
     {ρ ρ' : ℝ × (Fin 3 → ℝ) → ℝ} (hρ : IsMollifier ρ) (hρ' : IsMollifier ρ')
-    {κ : Kappa} {κbar θ : ℝ} (hκb0 : 0 ≤ κbar) (hκb : κbar ≤ κ.1 / 2) (hθ : 0 < θ)
-    (hθκ : θ ≤ κ.1) {q : ℕ} (hq : 1 ≤ q) :
+    {κ : Kappa} {κbar θ : ℝ} (hκb0 : 0 ≤ κbar) (hκb : κbar ≤ κ.val / 2) (hθ : 0 < θ)
+    (hθκ : θ ≤ κ.val) {q : ℕ} (hq : 1 ≤ q) :
     ∃ C₀ : ℝ, 0 ≤ C₀ ∧ ∀ {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω}
       {W : (SpaceTime → ℝ) → Ω → ℝ} {ε ε' : ℝ} {ξ ξ' : Ω → SpaceTime → ℝ},
       IsWhiteNoise P W → ε ∈ Set.Ioc (0 : ℝ) 1 → ε' ∈ Set.Ioc (0 : ℝ) 1 →
@@ -120,15 +120,15 @@ theorem gammaWickSq_sub_lintegral_enorm_pow_le_all (N : ℕ)
             gammaWickSq N ρ' ε' ξ' (spaceTimeProj x) (spaceTimeProj y) ω‖ₑ ^ q ∂P ≤
           ENNReal.ofReal (C₀ * (max ε ε') ^ θ * parabolicSemigroup.scaleDist y x ^
             (homogeneity κ .iPsiSq + κbar)) ^ q := by
-  have hk0 := κ.2.1
-  have hk1 := κ.2.2
+  have hk0 := κ.property.1
+  have hk1 := κ.property.2
   obtain ⟨Cn, hCn, hn⟩ := gammaWickSq_sub_lintegral_enorm_pow_le_kappa N hρ hρ' hk0 (by linarith)
     hκb0 hκb hθ hθκ hq
   obtain ⟨Cf, hCf, hf⟩ := gammaWickSq_sub_lintegral_enorm_pow_le_uniform.{u} N hρ hρ' hθ
     (by linarith) hq
   refine ⟨max Cn Cf, le_max_of_le_left hCn, ?_⟩
   intro Ω _ P W ε ε' ξ ξ' hW hε hε' hξ hξ' x y
-  have hexp : homogeneity κ .iPsiSq + κbar = 1 - 2 * κ.1 + κbar := by
+  have hexp : homogeneity κ .iPsiSq + κbar = 1 - 2 * κ.val + κbar := by
     simp only [homogeneity]
   have he : 0 ≤ homogeneity κ .iPsiSq + κbar := by rw [hexp]; linarith
   have hMx : 0 ≤ (max ε ε') ^ θ := Real.rpow_nonneg (le_max_of_le_left hε.1.le) _
@@ -144,7 +144,7 @@ theorem gammaWickSq_sub_lintegral_enorm_pow_le_all (N : ℕ)
       have h1 := hn hW hε hε' hξ hξ' _ _ ((torusParabolicSize_spaceTimeProj_sub_le y x).trans hd)
       exact lintegral_le_of_le' (C₀ := Cn * (max ε ε') ^ θ) hm
         (Real.rpow_le_rpow (torusParabolicSize_nonneg _)
-          (torusParabolicSize_spaceTimeProj_sub_le y x) (by linarith : (0 : ℝ) ≤ 1 - 2 * κ.1 +
+          (torusParabolicSize_spaceTimeProj_sub_le y x) (by linarith : (0 : ℝ) ≤ 1 - 2 * κ.val +
             κbar))
         h1)
     (hf hW hε hε' hξ hξ' (spaceTimeProj x) (spaceTimeProj y))
@@ -153,8 +153,8 @@ theorem gammaWickSq_sub_lintegral_enorm_pow_le_all (N : ℕ)
 /-- **Two-scale difference of `v_n` on `ℝ⁴`, all pairs.** -/
 theorem gammaWickCube_sub_lintegral_enorm_pow_le_all (N : ℕ)
     {ρ ρ' : ℝ × (Fin 3 → ℝ) → ℝ} (hρ : IsMollifier ρ) (hρ' : IsMollifier ρ')
-    {κ : Kappa} {κbar θ : ℝ} (hκb0 : 0 ≤ κbar) (hκb : κbar ≤ κ.1 / 2) (hθ : 0 < θ)
-    (hθκ : θ ≤ κ.1) {q : ℕ} (hq : 1 ≤ q) :
+    {κ : Kappa} {κbar θ : ℝ} (hκb0 : 0 ≤ κbar) (hκb : κbar ≤ κ.val / 2) (hθ : 0 < θ)
+    (hθκ : θ ≤ κ.val) {q : ℕ} (hq : 1 ≤ q) :
     ∃ C₀ : ℝ, 0 ≤ C₀ ∧ ∀ {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω}
       {W : (SpaceTime → ℝ) → Ω → ℝ} {ε ε' : ℝ} {ξ ξ' : Ω → SpaceTime → ℝ},
       IsWhiteNoise P W → ε ∈ Set.Ioc (0 : ℝ) 1 → ε' ∈ Set.Ioc (0 : ℝ) 1 →
@@ -164,15 +164,15 @@ theorem gammaWickCube_sub_lintegral_enorm_pow_le_all (N : ℕ)
             gammaWickCube N ρ' ε' ξ' (spaceTimeProj x) (spaceTimeProj y) ω‖ₑ ^ q ∂P ≤
           ENNReal.ofReal (C₀ * (max ε ε') ^ θ * parabolicSemigroup.scaleDist y x ^
             (homogeneity κ .iPsiCube + κbar)) ^ q := by
-  have hk0 := κ.2.1
-  have hk1 := κ.2.2
+  have hk0 := κ.property.1
+  have hk1 := κ.property.2
   obtain ⟨Cn, hCn, hn⟩ := gammaWickCube_sub_lintegral_enorm_pow_le_kappa N hρ hρ' hk0 (by linarith)
     hκb0 hκb hθ hθκ hq
   obtain ⟨Cf, hCf, hf⟩ := gammaWickCube_sub_lintegral_enorm_pow_le_uniform.{u} N hρ hρ' hθ
     (by linarith) hq
   refine ⟨max Cn Cf, le_max_of_le_left hCn, ?_⟩
   intro Ω _ P W ε ε' ξ ξ' hW hε hε' hξ hξ' x y
-  have hexp : homogeneity κ .iPsiCube + κbar = 1 / 2 - 3 * κ.1 + κbar := by
+  have hexp : homogeneity κ .iPsiCube + κbar = 1 / 2 - 3 * κ.val + κbar := by
     simp only [homogeneity]
   have he : 0 ≤ homogeneity κ .iPsiCube + κbar := by rw [hexp]; linarith
   have hMx : 0 ≤ (max ε ε') ^ θ := Real.rpow_nonneg (le_max_of_le_left hε.1.le) _
@@ -188,7 +188,7 @@ theorem gammaWickCube_sub_lintegral_enorm_pow_le_all (N : ℕ)
       have h1 := hn hW hε hε' hξ hξ' _ _ ((torusParabolicSize_spaceTimeProj_sub_le y x).trans hd)
       exact lintegral_le_of_le' (C₀ := Cn * (max ε ε') ^ θ) hm
         (Real.rpow_le_rpow (torusParabolicSize_nonneg _)
-          (torusParabolicSize_spaceTimeProj_sub_le y x) (by linarith : (0 : ℝ) ≤ 1 / 2 - 3 * κ.1 +
+          (torusParabolicSize_spaceTimeProj_sub_le y x) (by linarith : (0 : ℝ) ≤ 1 / 2 - 3 * κ.val +
             κbar))
         h1)
     (hf hW hε hε' hξ hξ' (spaceTimeProj x) (spaceTimeProj y))

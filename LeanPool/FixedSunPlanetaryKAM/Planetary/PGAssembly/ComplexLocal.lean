@@ -111,7 +111,7 @@ theorem le_radius_complexSeries (p : FormalMultilinearSeries ℝ (Fin N → ℝ)
   have hs : (((t / (N + 1) : ℝ≥0)) : ℝ) = t / (N + 1) := by simp
   have hN : (N : ℝ) * (t / (N + 1)) ≤ t := by
     rw [mul_div_assoc', div_le_iff₀ (by positivity)]
-    calc (N : ℝ) * t ≤ (N + 1) * t := mul_le_mul_of_nonneg_right (by linarith) t.2
+    calc (N : ℝ) * t ≤ (N + 1) * t := mul_le_mul_of_nonneg_right (by linarith) t.val_nonneg
       _ = t * (N + 1) := mul_comm ..
   calc ‖complexSeries p n‖ * (((t / (N + 1) : ℝ≥0)) : ℝ) ^ n
       ≤ (N : ℝ) ^ n * ‖p n‖ * (t / (N + 1)) ^ n := by
@@ -144,7 +144,7 @@ theorem local_real_complexification {N : ℕ} {f : (Fin N → ℝ) → ℝ} {x :
   have hst : (s : ℝ) ≤ t := by
     rw [hsdef]; push_cast
     rw [div_le_iff₀ (by positivity)]
-    exact le_mul_of_one_le_right t.2 (by norm_num)
+    exact le_mul_of_one_le_right t.val_nonneg (by norm_num)
   set F : (Fin N → ℂ) → ℂ := fun z => q.sum (z - KAM.realInclusion N x) with hF
   have hdiff : DifferentiableOn ℂ F (ball (KAM.realInclusion N x) s) := by
     intro z hz

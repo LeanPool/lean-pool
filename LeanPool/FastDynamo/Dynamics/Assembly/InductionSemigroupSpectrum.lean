@@ -76,7 +76,7 @@ theorem exists_isResolvent_generator_solenoidalInductionSemigroup :
       productSolenoidalSubspace.subtypeL)
   have hmem : ∀ x, T x ∈ productSolenoidalSubspace := fun x ↦
     stateResolvent_productHilleYosidaRay_mem_productSolenoidalSubspace u hu hε _
-      (by linarith) x x.2
+      (by linarith) x x.property
   have hfun : (R : productSolenoidalSubspace → productSolenoidalSubspace) =
       Set.codRestrict T productSolenoidalSubspace hmem :=
     funext fun x ↦ Subtype.ext (hRx x)
@@ -114,7 +114,7 @@ theorem zero_mem_spectrum_generator_solenoidalInductionSemigroup :
   obtain ⟨hdom, heq⟩ := hR.1 ⟨productH2Embedding c, hx⟩
   obtain ⟨B, hB⟩ := (mem_generator_solenoidalInductionSemigroup_domain_iff u hu hε _).1 hdom
   have hBdiv : productDivergenceFromH2 B = 0 :=
-    (productH2Embedding_mem_productSolenoidalSubspace_iff B).1 (hB ▸ (R _).2)
+    (productH2Embedding_mem_productSolenoidalSubspace_iff B).1 (hB ▸ (R _).property)
   have hG := coe_generator_solenoidalInductionSemigroup u hu hε ⟨R ⟨productH2Embedding c, hx⟩, hdom⟩
     B hB
   have hmean := (hasZeroMean_iff _).1 (hasZeroMean_productInductionAction u hu ε B hBdiv) 0

@@ -51,7 +51,7 @@ theorem classify_gC : ∀ σ : Equiv.Perm (Fin 1 ⊕ Wick.FermionVertex kindsGC)
 
 /-- A contraction of `gC` is 1PI iff it is one of the 2 listed. -/
 theorem isOnePI_iff_gC (C : Contraction 1 0 kindsGC) : IsOnePI C ↔ C ∈ onePIGC :=
-  (classify_gC C.1.1 C (mem_withSigma0 _ invs_gC_complete C)).trans (by simp)
+  (classify_gC C.val.1 C (mem_withSigma0 _ invs_gC_complete C)).trans (by simp)
 
 /-! ### `Cg` -/
 
@@ -86,7 +86,7 @@ theorem classify_Cg : ∀ σ : Equiv.Perm (Fin 1 ⊕ Wick.FermionVertex kindsCg)
 
 /-- A contraction of `Cg` is 1PI iff it is one of the 2 listed. -/
 theorem isOnePI_iff_Cg (C : Contraction 1 0 kindsCg) : IsOnePI C ↔ C ∈ onePICg :=
-  (classify_Cg C.1.1 C (mem_withSigma0 _ invs_Cg_complete C)).trans (by simp)
+  (classify_Cg C.val.1 C (mem_withSigma0 _ invs_Cg_complete C)).trans (by simp)
 
 /-! ### `ff` -/
 
@@ -116,7 +116,7 @@ theorem classify_ff : ∀ σ : Equiv.Perm (Fin 1 ⊕ Wick.FermionVertex kindsFf)
 
 /-- A contraction of `ff` is 1PI iff it is one of the 0 listed. -/
 theorem isOnePI_iff_ff (C : Contraction 1 0 kindsFf) : IsOnePI C ↔ C ∈ onePIFf :=
-  (classify_ff C.1.1 C (mem_withSigma0 _ invs_ff_complete C)).trans (by simp)
+  (classify_ff C.val.1 C (mem_withSigma0 _ invs_ff_complete C)).trans (by simp)
 
 /-! ### `fp` -/
 
@@ -146,7 +146,7 @@ theorem classify_fp : ∀ σ : Equiv.Perm (Fin 1 ⊕ Wick.FermionVertex kindsFp)
 
 /-- A contraction of `fp` is 1PI iff it is one of the 0 listed. -/
 theorem isOnePI_iff_fp (C : Contraction 1 0 kindsFp) : IsOnePI C ↔ C ∈ onePIFp :=
-  (classify_fp C.1.1 C (mem_withSigma0 _ invs_fp_complete C)).trans (by simp)
+  (classify_fp C.val.1 C (mem_withSigma0 _ invs_fp_complete C)).trans (by simp)
 
 /-! ### `pf` -/
 
@@ -176,7 +176,7 @@ theorem classify_pf : ∀ σ : Equiv.Perm (Fin 1 ⊕ Wick.FermionVertex kindsPf)
 
 /-- A contraction of `pf` is 1PI iff it is one of the 0 listed. -/
 theorem isOnePI_iff_pf (C : Contraction 1 0 kindsPf) : IsOnePI C ↔ C ∈ onePIPf :=
-  (classify_pf C.1.1 C (mem_withSigma0 _ invs_pf_complete C)).trans (by simp)
+  (classify_pf C.val.1 C (mem_withSigma0 _ invs_pf_complete C)).trans (by simp)
 
 /-! ### `pp` -/
 
@@ -213,7 +213,7 @@ theorem classify_pp : ∀ σ : Equiv.Perm (Fin 1 ⊕ Wick.FermionVertex kindsPp)
 
 /-- A contraction of `pp` is 1PI iff it is one of the 0 listed. -/
 theorem isOnePI_iff_pp (C : Contraction 1 0 kindsPp) : IsOnePI C ↔ C ∈ onePIPp :=
-  (classify_pp C.1.1 C (mem_withSigma0 _ invs_pp_complete C)).trans (by simp)
+  (classify_pp C.val.1 C (mem_withSigma0 _ invs_pp_complete C)).trans (by simp)
 
 /-! ### `ggf` -/
 
@@ -248,7 +248,7 @@ theorem classify_ggf : ∀ σ : Equiv.Perm (Fin 1 ⊕ Wick.FermionVertex kindsGg
 
 /-- A contraction of `ggf` is 1PI iff it is one of the 2 listed. -/
 theorem isOnePI_iff_ggf (C : Contraction 1 0 kindsGgf) : IsOnePI C ↔ C ∈ onePIGgf :=
-  (classify_ggf C.1.1 C (mem_withSigma0 _ invs_ggf_complete C)).trans (by simp)
+  (classify_ggf C.val.1 C (mem_withSigma0 _ invs_ggf_complete C)).trans (by simp)
 
 /-! ### `ggp` -/
 
@@ -300,7 +300,7 @@ theorem classify_ggp : ∀ σ : Equiv.Perm (Fin 1 ⊕ Wick.FermionVertex kindsGg
 
 /-- A contraction of `ggp` is 1PI iff it is one of the 4 listed. -/
 theorem isOnePI_iff_ggp (C : Contraction 1 0 kindsGgp) : IsOnePI C ↔ C ∈ onePIGgp :=
-  (classify_ggp C.1.1 C (mem_withSigma0 _ invs_ggp_complete C)).trans (by simp)
+  (classify_ggp C.val.1 C (mem_withSigma0 _ invs_ggp_complete C)).trans (by simp)
 
 /-! ### `gfg` -/
 
@@ -335,7 +335,7 @@ theorem classify_gfg : ∀ σ : Equiv.Perm (Fin 1 ⊕ Wick.FermionVertex kindsGf
 
 /-- A contraction of `gfg` is 1PI iff it is one of the 2 listed. -/
 theorem isOnePI_iff_gfg (C : Contraction 1 0 kindsGfg) : IsOnePI C ↔ C ∈ onePIGfg :=
-  (classify_gfg C.1.1 C (mem_withSigma0 _ invs_gfg_complete C)).trans (by simp)
+  (classify_gfg C.val.1 C (mem_withSigma0 _ invs_gfg_complete C)).trans (by simp)
 
 /-! ### `gpg` -/
 
@@ -387,7 +387,7 @@ theorem classify_gpg : ∀ σ : Equiv.Perm (Fin 1 ⊕ Wick.FermionVertex kindsGp
 
 /-- A contraction of `gpg` is 1PI iff it is one of the 4 listed. -/
 theorem isOnePI_iff_gpg (C : Contraction 1 0 kindsGpg) : IsOnePI C ↔ C ∈ onePIGpg :=
-  (classify_gpg C.1.1 C (mem_withSigma0 _ invs_gpg_complete C)).trans (by simp)
+  (classify_gpg C.val.1 C (mem_withSigma0 _ invs_gpg_complete C)).trans (by simp)
 
 /-! ### `fgg` -/
 
@@ -422,7 +422,7 @@ theorem classify_fgg : ∀ σ : Equiv.Perm (Fin 1 ⊕ Wick.FermionVertex kindsFg
 
 /-- A contraction of `fgg` is 1PI iff it is one of the 2 listed. -/
 theorem isOnePI_iff_fgg (C : Contraction 1 0 kindsFgg) : IsOnePI C ↔ C ∈ onePIFgg :=
-  (classify_fgg C.1.1 C (mem_withSigma0 _ invs_fgg_complete C)).trans (by simp)
+  (classify_fgg C.val.1 C (mem_withSigma0 _ invs_fgg_complete C)).trans (by simp)
 
 /-! ### `pgg` -/
 
@@ -474,7 +474,7 @@ theorem classify_pgg : ∀ σ : Equiv.Perm (Fin 1 ⊕ Wick.FermionVertex kindsPg
 
 /-- A contraction of `pgg` is 1PI iff it is one of the 4 listed. -/
 theorem isOnePI_iff_pgg (C : Contraction 1 0 kindsPgg) : IsOnePI C ↔ C ∈ onePIPgg :=
-  (classify_pgg C.1.1 C (mem_withSigma0 _ invs_pgg_complete C)).trans (by simp)
+  (classify_pgg C.val.1 C (mem_withSigma0 _ invs_pgg_complete C)).trans (by simp)
 
 end QED.GradedProof.SE2
 

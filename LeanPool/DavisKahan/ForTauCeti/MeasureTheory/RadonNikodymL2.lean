@@ -173,8 +173,8 @@ theorem memLp_two_rnDerivSqrt_mul [SigmaFinite μ] [SigmaFinite ν] (hμν : μ 
     {f : α → ℂ} (hf : MemLp f 2 μ) :
     MemLp (fun x => ((rnDerivSqrt μ ν x : ℝ) : ℂ) * f x) 2 ν := by
   have hfν : AEStronglyMeasurable f ν := hf.aestronglyMeasurable.mono_ac hνμ
-  change eLpNorm (fun x => ((rnDerivSqrt μ ν x : ℝ) : ℂ) * f x) 2 ν < ∞
-  rw [eLpNorm_rnDerivSqrt_mul hμν hfν.aemeasurable]
+  rw [memLp_iff_eLpNorm_of_pos (by norm_num : (0 : ℝ≥0∞) < 2),
+    eLpNorm_rnDerivSqrt_mul hμν hfν.aemeasurable]
   exact hf.eLpNorm_lt_top
 
 end ChangeOfVariables

@@ -10,6 +10,7 @@ module
 public import Mathlib.LinearAlgebra.Matrix.Block
 public import Mathlib.LinearAlgebra.Matrix.Kronecker
 public import Mathlib.RingTheory.Nilpotent.Basic
+import Mathlib.Algebra.Ring.GeomSum
 
 /-!
 # Upper block-unitriangular matrices

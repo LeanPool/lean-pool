@@ -38,7 +38,7 @@ variable {I : Type*} [MeasurableSpace I] {K : ℕ∞} {start : ∀ k : ℕ, CycR
 
 omit [Fact (0 < β)] in
 theorem closing_hat_path (k : ℕ) (ρ : CycRecN I d k) (p : CycPath d) (a : ℕ) :
-    ((closingPlan β K start hs).hatRec k ρ p a (Fin.last k)).2 = p.cut (p.1.jt a) := by
+    ((closingPlan β K start hs).hatRec k ρ p a (Fin.last k)).2 = p.cut (p.val.jt a) := by
   simp [CycPlan.hatRec, CycRec.snoc]
 
 end
@@ -54,7 +54,7 @@ theorem fn_eq_of_jt (f : CPath (Fin d → ℤ)) {a : ℕ} {s : ℝ≥0} (h1 : f.
 omit [Fact (0 < β)] in
 theorem closeSt_cut_iff (p : CycPath d) {ℓ : ℝ≥0∞} (_hℓ : ℓ < ⊤) :
     closeSt β (p.cut ℓ) = true ↔
-      ∃ j : ℕ, 1 ≤ j ∧ ℓ = ENNReal.ofReal (j * β) ∧ p.1.fn ℓ.toNNReal = 0 := by
+      ∃ j : ℕ, 1 ≤ j ∧ ℓ = ENNReal.ofReal (j * β) ∧ p.val.fn ℓ.toNNReal = 0 := by
   classical
   unfold closeSt
   simp only [decide_eq_true_eq, CycPath.cut, CPath.cut_len, CPath.cut_fn]
@@ -65,7 +65,7 @@ theorem closeSt_cut_iff (p : CycPath d) {ℓ : ℝ≥0∞} (_hℓ : ℓ < ⊤) :
 omit [Fact (0 < β)] in
 theorem closeDl_cut (p : CycPath d) {ℓ : ℝ≥0∞} (hℓ : ℓ < ⊤) :
     closeDl β (p.cut ℓ) =
-      if p.1.fn ℓ.toNNReal = 0 then
+      if p.val.fn ℓ.toNNReal = 0 then
         ENNReal.ofReal (β * (⌈max ℓ.toReal β / β⌉₊ : ℕ)) - ℓ else ⊤ := by
   classical
   unfold closeDl
@@ -101,13 +101,13 @@ theorem jt_zero' (f : CPath (Fin d → ℤ)) : f.jt 0 = 0 := by
 theorem closingPlan_stopLen {I : Type*} [MeasurableSpace I] {K : ℕ∞}
     {start : ∀ k : ℕ, CycRecN I d k → CycData I d} {hs : ∀ k, Measurable (start k)}
     (k : ℕ) (ρ : CycRecN I d k) (p : CycPath d) :
-    (closingPlan β K start hs).stopLen k ρ p = pathTreg β.toNNReal p.1.fn := by
+    (closingPlan β K start hs).stopLen k ρ p = pathTreg β.toNNReal p.val.fn := by
   classical
   have hβ : 0 < β := Fact.out
   have hβ' : (0 : ℝ≥0) < β.toNNReal := Real.toNNReal_pos.2 hβ
   have hcoe : ((β.toNNReal : ℝ≥0) : ℝ) = β := Real.coe_toNNReal β hβ.le
-  have hT : pathTreg β.toNNReal p.1.fn = sInf {t : ℝ≥0∞ | ∃ j : ℕ, 1 ≤ j ∧
-      p.1.fn ((j : ℝ≥0) * β.toNNReal) = 0 ∧ t = (((j : ℝ≥0) * β.toNNReal : ℝ≥0) : ℝ≥0∞)} := by
+  have hT : pathTreg β.toNNReal p.val.fn = sInf {t : ℝ≥0∞ | ∃ j : ℕ, 1 ≤ j ∧
+      p.val.fn ((j : ℝ≥0) * β.toNNReal) = 0 ∧ t = (((j : ℝ≥0) * β.toNNReal : ℝ≥0) : ℝ≥0∞)} := by
     unfold pathTreg
     rw [← sInf_range]
     congr 1
@@ -120,11 +120,11 @@ theorem closingPlan_stopLen {I : Type*} [MeasurableSpace I] {K : ℕ∞}
   rw [hT]
   unfold CycPlan.stopLen
   have hdl : ∀ a : ℕ, (closingPlan β K start hs).dl k
-      ((closingPlan β K start hs).hatRec k ρ p a) = closeDl β (p.cut (p.1.jt a)) := fun a => by
+      ((closingPlan β K start hs).hatRec k ρ p a) = closeDl β (p.cut (p.val.jt a)) := fun a => by
     change closeDl β _ = _
     rw [closing_hat_path]
   have hst : ∀ a : ℕ, (closingPlan β K start hs).st k
-      ((closingPlan β K start hs).hatRec k ρ p a) = closeSt β (p.cut (p.1.jt a)) := fun a => by
+      ((closingPlan β K start hs).hatRec k ρ p a) = closeSt β (p.cut (p.val.jt a)) := fun a => by
     change closeSt β _ = _
     rw [closing_hat_path]
   apply le_antisymm
@@ -133,16 +133,16 @@ theorem closingPlan_stopLen {I : Type*} [MeasurableSpace I] {K : ℕ∞}
     set s : ℝ≥0 := (j : ℝ≥0) * β.toNNReal with hs_def
     have hspos : 0 < s := by
       rw [hs_def]; exact mul_pos (by exact_mod_cast hj) hβ'
-    set a := p.1.cnt s with ha
-    have hja : p.1.jt a ≤ s := (p.1.jt_le_iff a s).2 le_rfl
-    have hjb : (s : ℝ≥0∞) < p.1.jt (a + 1) := by
+    set a := p.val.cnt s with ha
+    have hja : p.val.jt a ≤ s := (p.val.jt_le_iff a s).2 le_rfl
+    have hjb : (s : ℝ≥0∞) < p.val.jt (a + 1) := by
       by_contra h
       rw [not_lt] at h
-      have := (p.1.jt_le_iff (a + 1) s).1 h
+      have := (p.val.jt_le_iff (a + 1) s).1 h
       omega
-    have hfa : p.1.fn (p.1.jt a).toNNReal = 0 := by
-      rw [← fn_eq_of_jt p.1 hja hjb]; exact h0
-    have hlt : p.1.jt a < ⊤ := lt_of_le_of_lt hja ENNReal.coe_lt_top
+    have hfa : p.val.fn (p.val.jt a).toNNReal = 0 := by
+      rw [← fn_eq_of_jt p.val hja hjb]; exact h0
+    have hlt : p.val.jt a < ⊤ := lt_of_le_of_lt hja ENNReal.coe_lt_top
     rcases hja.eq_or_lt with heq | hlt'
     · have ha1 : 1 ≤ a := by
         rcases Nat.eq_zero_or_pos a with h | h
@@ -154,7 +154,7 @@ theorem closingPlan_stopLen {I : Type*} [MeasurableSpace I] {K : ℕ∞}
       rw [hst, closeSt_cut_iff p hlt]
       refine ⟨j, hj, ?_, hfa⟩
       rw [heq, hs_def, ofReal_nat_mul]
-    · set σ := p.1.jt a with hσ
+    · set σ := p.val.jt a with hσ
       have hσr : σ.toReal < (s : ℝ) := by
         have : σ.toNNReal < s := by
           rw [← ENNReal.coe_lt_coe, ENNReal.coe_toNNReal hlt.ne]; exact hlt'
@@ -173,7 +173,7 @@ theorem closingPlan_stopLen {I : Type*} [MeasurableSpace I] {K : ℕ∞}
       have hc : σ + closeDl β (p.cut σ) = ENNReal.ofReal (β * (⌈max σ.toReal β / β⌉₊ : ℕ)) := by
         rw [closeDl_cut p hlt, ite_eq_left hfa]
         exact add_tsub_cancel_of_le hX
-      refine (sInf_le (a := p.1.jt a + (closingPlan β K start hs).dl k
+      refine (sInf_le (a := p.val.jt a + (closingPlan β K start hs).dl k
         ((closingPlan β K start hs).hatRec k ρ p a)) ?_).trans ?_
       · refine Or.inr ⟨a, hlt, rfl, ?_⟩
         rw [hdl, hc]; exact lt_of_le_of_lt hXs hjb
@@ -182,14 +182,14 @@ theorem closingPlan_stopLen {I : Type*} [MeasurableSpace I] {K : ℕ∞}
     rintro t (⟨a, ha, hlt, hst', rfl⟩ | ⟨a, hlt, rfl, hlt2⟩)
     · rw [hst, closeSt_cut_iff p hlt] at hst'
       obtain ⟨j, hj, h1, h2⟩ := hst'
-      have h3 : (p.1.jt a).toNNReal = (j : ℝ≥0) * β.toNNReal := by
+      have h3 : (p.val.jt a).toNNReal = (j : ℝ≥0) * β.toNNReal := by
         rw [h1, ofReal_nat_mul, ENNReal.toNNReal_coe]
       refine sInf_le ⟨j, hj, ?_, ?_⟩
       · rw [← h3]; exact h2
       · rw [h1, ofReal_nat_mul]
     · rw [hdl] at hlt2 ⊢
-      by_cases hf : p.1.fn (p.1.jt a).toNNReal = 0
-      · set σ := p.1.jt a with hσ
+      by_cases hf : p.val.fn (p.val.jt a).toNNReal = 0
+      · set σ := p.val.jt a with hσ
         obtain ⟨hn1, hn2, -⟩ := dl_facts (β := β) σ.toReal ENNReal.toReal_nonneg
         have hX : σ ≤ ENNReal.ofReal (β * (⌈max σ.toReal β / β⌉₊ : ℕ)) := by
           rw [← ENNReal.ofReal_toReal hlt.ne, mul_comm]
@@ -202,7 +202,7 @@ theorem closingPlan_stopLen {I : Type*} [MeasurableSpace I] {K : ℕ∞}
         refine sInf_le ⟨⌈max σ.toReal β / β⌉₊, hn1, ?_, rfl⟩
         have hle : σ ≤ (((⌈max σ.toReal β / β⌉₊ : ℝ≥0) * β.toNNReal : ℝ≥0) : ℝ≥0∞) := by
           rw [← hc]; exact le_self_add
-        rw [fn_eq_of_jt p.1 hle hlt2, hf]
+        rw [fn_eq_of_jt p.val hle hlt2, hf]
       · rw [closeDl_cut p hlt, ite_eq_right hf] at hlt2
         simp at hlt2
 

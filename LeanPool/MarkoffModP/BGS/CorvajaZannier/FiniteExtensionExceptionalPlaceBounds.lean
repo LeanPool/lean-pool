@@ -87,7 +87,7 @@ theorem finiteExtensionPrincipalDivisor_gridProduct_eq_zero_off_propositionTwoEx
   have hvP :=
     finiteExtensionPrincipalDivisor_v_eq_zero_outside_propositionTwoExceptionalPlaces
       K L u v P hP
-  simp only [Finset.sum_apply', Finsupp.add_apply, Finsupp.smul_apply,
+  simp only [sum_apply, add_apply, smul_apply,
     huP, hvP, nsmul_zero, add_zero, Finset.sum_const_zero]
 
 /-- On any finite set of exhaustive places, the weighted order sum of a

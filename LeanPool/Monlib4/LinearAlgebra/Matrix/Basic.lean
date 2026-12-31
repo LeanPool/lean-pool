@@ -340,8 +340,9 @@ theorem Matrix.single.hMul_stdBasis_matrix' {R p : Type _} [Fintype n] [Decidabl
     eq_comm, and_comm]
 
 theorem Matrix.transposeAlgEquiv_symm_op_apply {n R α : Type _} [CommSemiring R]
-    [CommSemiring α] [Fintype n] [DecidableEq n] [Algebra R α] (x : Matrix n n α) :
+    [CommSemiring α] [Fintype n] [Algebra R α] (x : Matrix n n α) :
     (Matrix.transposeAlgEquiv n R α).symm (MulOpposite.op x) = xᵀ := by
+  classical
   simp_all
 
 open Matrix

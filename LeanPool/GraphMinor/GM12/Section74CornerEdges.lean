@@ -59,10 +59,11 @@ theorem halfedge_eq_of_same_nonloop_edge
     {S : Type*} [TopologicalSpace S] [T2Space S] {Γ : Drawing S}
     {γ : Set S → unitInterval → S} (hγ : EdgePar Γ γ) {v : S}
     (keep k : halfEdges Γ γ v) {u : S} (huv : u ≠ v)
-    (hcap : closure keep.1.1 ∩ Γ.V = {u, v}) (hEdge : k.1.1 = keep.1.1) : k = keep := by
-  have hk : γ keep.1.1 (endOf k.1.2) = v := by rw [← hEdge]; exact k.2.2
-  have hb : k.1.2 = keep.1.2 :=
-    endpoint_parameter_injective_of_distinct_ends hγ keep.2.1 huv hcap (hk.trans keep.2.2.symm)
+    (hcap : closure keep.val.1 ∩ Γ.V = {u, v}) (hEdge : k.val.1 = keep.val.1) : k = keep := by
+  have hk : γ keep.val.1 (endOf k.val.2) = v := by rw [← hEdge]; exact k.property.2
+  have hb : k.val.2 = keep.val.2 :=
+    endpoint_parameter_injective_of_distinct_ends hγ keep.property.1 huv hcap
+        (hk.trans keep.property.2.symm)
   exact Subtype.ext (Prod.ext hEdge hb)
 
 /-- If corner regions are distinct and one edge has a singleton
@@ -74,19 +75,19 @@ theorem corner_edges_injective_of_single_fibre
     {next : halfEdges Γ γ v → halfEdges Γ γ v}
     {ρ : halfEdges Γ γ v → Set S} (hcor : IsCorners Γ γ v next ρ)
     (hρ : Function.Injective ρ) (keep : halfEdges Γ γ v)
-    (hkeep : ∀ k : halfEdges Γ γ v, k.1.1 = keep.1.1 → k = keep) :
-    Function.Injective (fun k : halfEdges Γ γ v => k.1.1) := by
+    (hkeep : ∀ k : halfEdges Γ γ v, k.val.1 = keep.val.1 → k = keep) :
+    Function.Injective (fun k : halfEdges Γ γ v => k.val.1) := by
   intro a b hab
   by_contra hne
   have hsurj := next_surjective hcor
-  have hcl : ∀ k : halfEdges Γ γ v, k.1.1 ⊆ closure (ρ k) := by
+  have hcl : ∀ k : halfEdges Γ γ v, k.val.1 ⊆ closure (ρ k) := by
     intro k
     obtain ⟨p, hp⟩ := hsurj k
     exact hp ▸ hcor.right p
-  have hnext : ∀ i j : halfEdges Γ γ v, i ≠ j → i.1.1 = j.1.1 → next j = i := by
+  have hnext : ∀ i j : halfEdges Γ γ v, i ≠ j → i.val.1 = j.val.1 → next j = i := by
     intro i j hij hEdge
     obtain ⟨p, hp⟩ := hsurj i
-    have hecl : (next p).1.1 ⊆ closure (ρ j) := by rw [hp, hEdge]; exact hcl j
+    have hecl : (next p).val.1 ⊆ closure (ρ j) := by rw [hp, hEdge]; exact hcl j
     rcases hcor.sides p (ρ j) (hcor.region j) hecl with h | h
     · have hjp : j = p := hρ h
       exact hjp.symm ▸ hp
@@ -103,11 +104,11 @@ theorem corner_edges_injective_of_single_fibre
       rcases ih with h | h
       · exact Or.inr (hs.trans ((congrArg next h).trans hab'))
       · exact Or.inl (hs.trans ((congrArg next h).trans hba))
-  have haKeep : a.1.1 = keep.1.1 := by
+  have haKeep : a.val.1 = keep.val.1 := by
     rcases hall keep with hk | hk
-    · exact congrArg (fun j : halfEdges Γ γ v => j.1.1) hk.symm
-    · exact hab.trans (congrArg (fun j : halfEdges Γ γ v => j.1.1) hk.symm)
-  have hbKeep : b.1.1 = keep.1.1 := hab.symm.trans haKeep
+    · exact congrArg (fun j : halfEdges Γ γ v => j.val.1) hk.symm
+    · exact hab.trans (congrArg (fun j : halfEdges Γ γ v => j.val.1) hk.symm)
+  have hbKeep : b.val.1 = keep.val.1 := hab.symm.trans haKeep
   exact hne ((hkeep a haKeep).trans (hkeep b hbKeep).symm)
 
 end GraphMinor.GM12

@@ -35,8 +35,8 @@ private theorem finrank_restrictScalars_intermediateField
     (A : IntermediateField E L) :
     Module.finrank (A.restrictScalars K) L = Module.finrank A L := by
   let e : (A.restrictScalars K) ≃+* A :=
-    { toFun := fun z => ⟨z.1, z.2⟩
-      invFun := fun z => ⟨z.1, z.2⟩
+    { toFun := fun z => ⟨z.val, z.property⟩
+      invFun := fun z => ⟨z.val, z.property⟩
       left_inv := fun _ => rfl
       right_inv := fun _ => rfl
       map_add' := fun _ _ => rfl

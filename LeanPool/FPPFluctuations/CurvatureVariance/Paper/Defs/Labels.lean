@@ -78,7 +78,7 @@ structure IsBlockLabel (M : Model m) (K : ℕ) (A : ℝ) (L n : ℕ) (t : Euclid
     Prop where
   /-- `λ` is a function of the weights of the block. -/
   dep : ∀ ω ω' : Config m,
-    (∀ e : Edge m, e.1 ∈ block n (wInt M K A n) L t i o g → ω e = ω' e) → lam ω = lam ω'
+    (∀ e : Edge m, e.val ∈ block n (wInt M K A n) L t i o g → ω e = ω' e) → lam ω = lam ω'
   /-- `λ` has finitely many values. -/
   finite : (Set.range lam).Finite
   /-- The level sets of `λ` are measurable. -/
@@ -209,7 +209,7 @@ noncomputable def blockEnergy (P : Measure (Config m)) (X : Config m → ℝ) (n
 values and measurable level sets. -/
 structure IsLabelOf (G : Set (Sym2 (Vertex m))) {β : Type*} (lam : Config m → β) : Prop where
   /-- `λ` is a function of the weights of `G`. -/
-  dep : ∀ ω ω' : Config m, (∀ e : Edge m, e.1 ∈ G → ω e = ω' e) → lam ω = lam ω'
+  dep : ∀ ω ω' : Config m, (∀ e : Edge m, e.val ∈ G → ω e = ω' e) → lam ω = lam ω'
   /-- `λ` has finitely many values. -/
   finite : (Set.range lam).Finite
   /-- The level sets of `λ` are measurable. -/

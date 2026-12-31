@@ -466,7 +466,7 @@ def WonPos := {u | ∃ S, (H.extend S).PreWonPos u}
   tree := subAt G.tree (H.x.val.take (2 * k + 1))
   payoff := Subtype.val ⁻¹' ⋃ u ∈ H.WonPos, principalOpen u
 lemma game_open : IsOpen H.game.payoff := IsOpen.preimage
-  continuous_subtype_val (isOpen_iUnion fun _ ↦ isOpen_iUnion fun _ ↦ principalOpen_isOpen _)
+  continuous_subtypeVal (isOpen_iUnion fun _ ↦ isOpen_iUnion fun _ ↦ principalOpen_isOpen _)
 lemma extend_take h S : (H.take n h).extend S =
   (H.extend (cast (by simp [List.take_take, h]) S)).take n h := by
   ext1

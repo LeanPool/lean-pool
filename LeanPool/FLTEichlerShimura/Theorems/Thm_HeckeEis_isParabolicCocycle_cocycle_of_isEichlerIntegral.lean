@@ -122,7 +122,8 @@ theorem solution (N n : ℕ) [NeZero N]
       ((HeckeEis.binaryFormRepSL ℂ n).comp (CongruenceSubgroup.Gamma0 N).subtype) F) :
     HeckeEis.IsParabolicCocycle
       ((HeckeEis.binaryFormRepSL ℂ n).comp (CongruenceSubgroup.Gamma0 N).subtype) hF.cocycle := by
-  have : (Gamma0 N).FiniteIndex := Subgroup.finiteIndex_of_le (Gamma_le_Gamma0 N)
+  have : (Gamma0 N).FiniteIndex :=
+      Subgroup.finiteIndex_of_le (HeckeEis.ParabolicSol.Gamma_le_Gamma0 N)
   set ρ := (binaryFormRepSL ℂ n).comp (Gamma0 N).subtype with hρ
   set R := binaryFormRepSL ℂ n with hR
   have hρapp : ∀ γ : Gamma0 N, ρ γ = R (γ : SL(2, ℤ)) := fun γ => rfl
@@ -150,10 +151,10 @@ theorem solution (N n : ℕ) [NeZero N]
       · intro x τ; rw [neg_one_mul]; exact ModularGroup.SL_neg_smul x τ
     have hσ : δ * ModularGroup.T ^ h * δ⁻¹ ∈ Gamma0 N := by
       rcases hε with rfl | rfl
-      · rw [one_mul] at hγeq; rw [← hγeq]; exact γ.2
+      · rw [one_mul] at hγeq; rw [← hγeq]; exact γ.property
       · have e : δ * ModularGroup.T ^ h * δ⁻¹ = -1 * (γ : SL(2, ℤ)) :=
           by rw [hγeq, ← mul_assoc, neg_one_mul, neg_neg, one_mul]
-        rw [e]; exact Subgroup.mul_mem _ hneg1 γ.2
+        rw [e]; exact Subgroup.mul_mem _ hneg1 γ.property
     set g : ℍ → ℂ := (f : ℍ → ℂ) ∣[((n : ℤ) + 2)] δ with hg
     set G : ℍ → ↥(BinaryForm ℂ n) := fun τ => R δ⁻¹ (F (δ • τ)) with hGdef
     have hGEI : IsEichlerIntegral n g G := hEI.slash δ
@@ -162,8 +163,9 @@ theorem solution (N n : ℕ) [NeZero N]
     have hgper : Function.Periodic (g ∘ ofComplex) ((h : ℝ) : ℂ) :=
       periodic_slash_comp_ofComplex_of_conj_T_zpow_mem f δ hσ
     have hFG : ∀ u : ℍ, F (δ • u) = R δ (G u) := fun u => by rw [hGdef, hRinv']
-    have hcoc : hF.cocycle γ = R δ (G (ModularGroup.T ^ h • I) - R (ModularGroup.T ^ h) (G I)) := by
-      rw [← hF.sub_eq_cocycle γ (δ • I), hρapp, hγeq, hεsmul, hRεx, ← mul_smul,
+    have hcoc : hF.cocycle γ = R δ (G (ModularGroup.T ^ h • UpperHalfPlane.I) -
+        R (ModularGroup.T ^ h) (G UpperHalfPlane.I)) := by
+      rw [← hF.sub_eq_cocycle γ (δ • UpperHalfPlane.I), hρapp, hγeq, hεsmul, hRεx, ← mul_smul,
         inv_mul_cancel_right, mul_smul,
         hFG, hFG, map_mul, map_mul, mul_apply_eq_comp, mul_apply_eq_comp, hRinv, map_sub]
     have htrans : ∀ y ∈ LinearMap.range (R (ModularGroup.T ^ h) - 1), R δ y ∈ LinearMap.range (ρ γ -
@@ -179,7 +181,7 @@ theorem solution (N n : ℕ) [NeZero N]
     rcases eq_or_ne h 0 with rfl | hh
     · simp
     · rw [UpperHalfPlane.modular_T_zpow_smul]
-      exact hGEI.vadd_sub_T_zpow_apply_mem_range hh hgper hghol hgzero I
+      exact hGEI.vadd_sub_T_zpow_apply_mem_range hh hgper hghol hgzero UpperHalfPlane.I
   · set m : Gamma0 N := ⟨-1, hneg1⟩ with hm
     have hρm : ∀ v, ρ m v = -v := fun v => by
       rw [hρapp]

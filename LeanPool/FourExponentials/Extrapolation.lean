@@ -125,7 +125,7 @@ theorem extrapolation
     (fun z : ℂ => ∑ i : Fin S, ∑ j : Fin (2 * N), ∑ k' : Fin (2 * N),
       c i j k' * z ^ (i : ℕ) * Complex.exp ((((j : ℕ) : ℂ) * x₁ + ((k' : ℕ) : ℂ) * x₂) * z))
     (fun z => by simp only [Fintype.sum_prod_type]) (2 * N * X) S
-    (fun p _ => ?_) (fun p _ => p.1.2.le) ![t₁, t₂] ![14 * t₁, 14 * t₂]
+    (fun p _ => ?_) (fun p _ => p.1.isLt.le) ![t₁, t₂] ![14 * t₁, 14 * t₂]
     (fun j => by fin_cases j <;> simp <;> omega) S (fun m hm i hi => ?_) N (Y * ((N : ℝ) ^ 2 * q))
     (by linarith) ?_ ![a, b] (fun j => by fin_cases j <;> simpa) s
   · simp only [Fin.sum_univ_two, Fin.prod_univ_two, Matrix.cons_val_zero,
@@ -140,8 +140,8 @@ theorem extrapolation
     gcongr
   · refine (norm_add_le _ _).trans ?_
     rw [norm_mul, norm_mul, Complex.norm_natCast, Complex.norm_natCast, hX]
-    have h1 : ((p.2.1 : ℕ) : ℝ) ≤ 2 * N := by exact_mod_cast p.2.1.2.le
-    have h2 : ((p.2.2 : ℕ) : ℝ) ≤ 2 * N := by exact_mod_cast p.2.2.2.le
+    have h1 : ((p.2.1 : ℕ) : ℝ) ≤ 2 * N := by exact_mod_cast p.2.1.isLt.le
+    have h2 : ((p.2.2 : ℕ) : ℝ) ≤ 2 * N := by exact_mod_cast p.2.2.isLt.le
     nlinarith [norm_nonneg x₁, norm_nonneg x₂]
   · simp only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one]
     exact hvan (m 0) (m 1) i (by simpa using hm 0) (by simpa using hm 1) hi

@@ -37,20 +37,20 @@ noncomputable def linkOf (hQ : Q.Decodes G) (b : GBranch G.tree) :
   (exists_unique_link hQ b).exists.choose
 
 theorem linkOf_spec (hQ : Q.Decodes G) (b : GBranch G.tree) :
-    linkOf hQ b ∈ Q.links ∧ (b.1 = (linkOf hQ b).1 ∨ b.1 = (linkOf hQ b).2) :=
+    linkOf hQ b ∈ Q.links ∧ (b.val = (linkOf hQ b).1 ∨ b.val = (linkOf hQ b).2) :=
   (exists_unique_link hQ b).exists.choose_spec
 
 theorem linkOf_eq (hQ : Q.Decodes G) (b : GBranch G.tree) {l : (Fin 2 × Path) × (Fin 2 × Path)}
-    (hl : l ∈ Q.links) (hb : b.1 = l.1 ∨ b.1 = l.2) : linkOf hQ b = l :=
+    (hl : l ∈ Q.links) (hb : b.val = l.1 ∨ b.val = l.2) : linkOf hQ b = l :=
   (exists_unique_link hQ b).unique (linkOf_spec hQ b) ⟨hl, hb⟩
 
 /-- **The link partner** of a branching node (TARGET Prop `deflink`). -/
 noncomputable def linkPartner (hQ : Q.Decodes G) (b : GBranch G.tree) : GBranch G.tree :=
-  if b.1 = (linkOf hQ b).1 then ⟨(linkOf hQ b).2, (link_branching hQ (linkOf_spec hQ b).1).2.1⟩
+  if b.val = (linkOf hQ b).1 then ⟨(linkOf hQ b).2, (link_branching hQ (linkOf_spec hQ b).1).2.1⟩
   else ⟨(linkOf hQ b).1, (link_branching hQ (linkOf_spec hQ b).1).1⟩
 
 theorem linkPartner_of_fst (hQ : Q.Decodes G) {l : (Fin 2 × Path) × (Fin 2 × Path)}
-    (hl : l ∈ Q.links) (b : GBranch G.tree) (hb : b.1 = l.1) : (linkPartner hQ b).1 = l.2 := by
+    (hl : l ∈ Q.links) (b : GBranch G.tree) (hb : b.val = l.1) : (linkPartner hQ b).val = l.2 := by
   have e := linkOf_eq hQ b hl (Or.inl hb)
   unfold linkPartner
   split_ifs with h
@@ -58,7 +58,7 @@ theorem linkPartner_of_fst (hQ : Q.Decodes G) {l : (Fin 2 × Path) × (Fin 2 × 
   · exact absurd (by rw [e]; exact hb) h
 
 theorem linkPartner_of_snd (hQ : Q.Decodes G) {l : (Fin 2 × Path) × (Fin 2 × Path)}
-    (hl : l ∈ Q.links) (b : GBranch G.tree) (hb : b.1 = l.2) : (linkPartner hQ b).1 = l.1 := by
+    (hl : l ∈ Q.links) (b : GBranch G.tree) (hb : b.val = l.2) : (linkPartner hQ b).val = l.1 := by
   have e := linkOf_eq hQ b hl (Or.inr hb)
   have hne := (link_branching hQ hl).2.2
   unfold linkPartner
@@ -89,8 +89,8 @@ theorem chosenSet_link (hQ : Q.Decodes G) {l : (Fin 2 × Path) × (Fin 2 × Path
 
 /-- Every branching node or its link partner is chosen, not both. -/
 theorem chosen_xor (hQ : Q.Decodes G) (b : GBranch G.tree) :
-    (b.1 ∈ chosenSet Q.links ∧ (linkPartner hQ b).1 ∉ chosenSet Q.links) ∨
-      (b.1 ∉ chosenSet Q.links ∧ (linkPartner hQ b).1 ∈ chosenSet Q.links) := by
+    (b.val ∈ chosenSet Q.links ∧ (linkPartner hQ b).val ∉ chosenSet Q.links) ∨
+      (b.val ∉ chosenSet Q.links ∧ (linkPartner hQ b).val ∈ chosenSet Q.links) := by
   obtain ⟨hl, hb⟩ := linkOf_spec hQ b
   have hc := chosenSet_link hQ hl
   rcases hb with hb | hb

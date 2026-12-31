@@ -73,7 +73,7 @@ theorem relativeEvaluation_dist_le {P : Type u} {N : Type v} [MetricSpace P]
     dist (relativeEvaluation j p) (relativeEvaluation j q) ≤ dist p q := by
   rw [dist_eq_norm]
   refine lp.norm_le_of_forall_le dist_nonneg fun φ => ?_
-  simp only [lp.coeFn_sub, Pi.sub_apply, relativeEvaluation_apply]
+  simp only [FunLike.coe_sub, Pi.sub_apply, relativeEvaluation_apply]
   calc
     ‖(φ.value p - φ.value (j 0)) - (φ.value q - φ.value (j 0))‖ =
         |φ.value p - φ.value q| := by
@@ -216,7 +216,7 @@ theorem relativeEvaluation_dist_eq_of_attains {P : Type u} {N : Type v}
   rw [dist_eq_norm]
   have heval := lp.norm_apply_le_norm ENNReal.top_ne_zero
     (relativeEvaluation j p - relativeEvaluation j q) φ
-  simp only [lp.coeFn_sub, Pi.sub_apply, relativeEvaluation_apply] at heval
+  simp only [FunLike.coe_sub, Pi.sub_apply, relativeEvaluation_apply] at heval
   calc
     dist p q = |φ.value p - φ.value q| := by rw [hφ, abs_of_nonneg dist_nonneg]
     _ = ‖(φ.value p - φ.value (j 0)) - (φ.value q - φ.value (j 0))‖ := by

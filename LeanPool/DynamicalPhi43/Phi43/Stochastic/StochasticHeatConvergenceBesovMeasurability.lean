@@ -29,7 +29,7 @@ theorem continuous_holderBesovENorm_negative (η : NegExponent) :
   have he : (holderBesovENorm η : C(Torus3, ℝ) → ℝ≥0∞) =
       fun f => ENNReal.ofReal ‖toHolderBesov η f‖ := by
     funext f
-    rw [norm_toHolderBesov, ENNReal.ofReal_toReal (holderBesovENorm_lt_top η.2.le f).ne]
+    rw [norm_toHolderBesov, ENNReal.ofReal_toReal (holderBesovENorm_lt_top η.property.le f).ne]
   rw [he]
   exact ENNReal.continuous_ofReal.comp (toHolderBesov_lipschitzWith η).continuous.norm
 

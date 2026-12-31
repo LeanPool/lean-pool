@@ -109,7 +109,7 @@ theorem actual_std_list_compression (ν : Measure ℝ) [IsFiniteMeasure ν] (U :
     (hsize : (20 : ℝ) ≤ (levelCount L old : ℝ) * stdCompressFrac M lam ε)
     (hCounts : ∀ j < ⌊M / m8eta M⌋₊ + 1, levelCount L j ≤ R)
     (hRoom : ∀ j, old < j → j < ⌊M / m8eta M⌋₊ + 1 → levelCount L j < R)
-    (hRows : ∀ j, StdRowWitness ν M lam ε (L.get j.1) (p j) (q j) (s j)) :
+    (hRows : ∀ j, StdRowWitness ν M lam ε (L.get j.val) (p j) (q j) (s j)) :
     ∃ T : Finset (LevelIndex L old),T.Nonempty ∧ 20≤T.card ∧
       let e : MaskRow:=⟨old+1,selectedMask L old T⟩
       let P:=joint (uniformOn T) p
@@ -133,19 +133,19 @@ theorem actual_std_list_compression (ν : Measure ℝ) [IsFiniteMeasure ν] (U :
     rw [hcount,Nat.cast_zero,zero_mul] at hsize
     linarith
   let _ : Nonempty A:=Fintype.card_pos_iff.mp hnon
-  let w : A→ℝ→ℝ:=fun i=>(L.get i.1).mask
-  let Rw : A→ℝ×ℝ→ℝ:=fun i=>rowResidual M (L.get i.1)
-  have hrow (i : A) : MaskGood ν U M γ η (L.get i.1):=hL.each _ (List.get_mem _ _)
+  let w : A→ℝ→ℝ:=fun i=>(L.get i.val).mask
+  let Rw : A→ℝ×ℝ→ℝ:=fun i=>rowResidual M (L.get i.val)
+  have hrow (i : A) : MaskGood ν U M γ η (L.get i.val):=hL.each _ (List.get_mem _ _)
   have hwm (i : A) : Measurable (w i):=(hrow i).cont.measurable
   have hwb (i : A) (x : ℝ):0≤w i x ∧ w i x≤1:=(hrow i).bounds x
   have hR (i : A):Continuous (Rw i) ∧ (∀ xy,0≤Rw i xy ∧ Rw i xy≤1):=
-    maskResidual_properties M (L.get i.1) hm (hrow i).cont (hrow i).bounds
+    maskResidual_properties M (L.get i.val) hm (hrow i).cont (hrow i).bounds
   have hself (i : A) : rootNovelty ν (Rw i) (fun x=>Real.sqrt (w i x))≤1/10000:=(hrow i).self
   have hnew (i j : A) (hij : i<j):1/1000≤rootNovelty ν (Rw i) (fun x=>Real.sqrt (w j x)):=
     hL.novelty.rel_get_of_lt hij
   have hpot (i : A):(old:ℝ)*η≤rootPotential ν (w i):=by
-    have h:((L.get i.1).level:ℝ)*η≤rootPotential ν (w i):=(hrow i).potential
-    rw [i.2] at h
+    have h:((L.get i.val).level:ℝ)*η≤rootPotential ν (w i):=(hrow i).potential
+    rw [i.property] at h
     exact h
   obtain ⟨T,hT,hTsub,hStd,hfrac⟩:=standardized_entropy_selection ν
     (fun i x=>(w i x:ℂ)) (Finset.univ : Finset A) Finset.univ_nonempty M lam ε
@@ -186,8 +186,8 @@ theorem actual_std_list_compression (ν : Measure ℝ) [IsFiniteMeasure ν] (U :
   have hcapReal := hpotNew.trans (rootPotential_bounds ν W M hν hWm hWb).2
   have hCapNat : old+1≤⌊M/η⌋₊:= Nat.le_floor ((le_div_iff₀ hη).mpr hcapReal)
   have hHistory : StdRowWitness ν M lam ε e P Q Z:=
-    selected_history_promotion ν M lam ε hm hlam.le hε old (fun i:A=>L.get i.1) T hT p q s
-        (fun i=>i.2) hRows hwm hwb hStd
+    selected_history_promotion ν M lam ε hm hlam.le hε old (fun i:A=>L.get i.val) T hT p q s
+        (fun i=>i.property) hRows hwm hwb hStd
   have hclip' : (e.level:ℝ)*ε≤m8delta M:=by
     exact (mul_le_mul_of_nonneg_right (by exact_mod_cast hCapNat) hε.le).trans hclip
   have hselfNew:=std_row_self_charge ν M lam ε hm hlam.le hε.le hε1 hν e P Q Z hd hclip' hHistory
@@ -207,11 +207,11 @@ theorem actual_std_list_compression (ν : Measure ℝ) [IsFiniteMeasure ν] (U :
     change e.mask 0=1
     rw [←hHistory.mask]
     exact primitive_mask_zero P Q Z hHistory.psum hHistory.qsum
-  have hdrop : γ≤massDrop ν U W:=compressed_row_drop ν U M γ η L hL T hT (fun i:A=>i.1) hUm hUb
+  have hdrop : γ≤massDrop ν U W:=compressed_row_drop ν U M γ η L hL T hT (fun i:A=>i.val) hUm hUb
   have heGood : MaskGood ν U M γ η e:=⟨hWc,hWb,hW0,hpotNew,hSelfLe,hdrop,hCapNat⟩
   have hjump : old<e.level:=by change old<old+1;omega
-  have hlist:=compressAt_preserves ν U M γ η hm L hL e heGood old hjump T hT (fun i:A=>i.1)
-    (fun i _=>i.2) rfl
+  have hlist:=compressAt_preserves ν U M γ η hm L hL e heGood old hjump T hT (fun i:A=>i.val)
+    (fun i _=>i.property) rfl
   have htarget : e.level<⌊M/η⌋₊+1:=by change old+1<_;omega
   obtain ⟨hcount',hmono⟩:=compressAt_count_mono L e R (⌊M/η⌋₊+1) htarget hCounts
       (hRoom _ hjump htarget)
@@ -245,7 +245,7 @@ theorem complete_std_compression_step (ν : Measure ℝ) [IsFiniteMeasure ν] (U
   let _ : Fintype β:=fβ
   let A:=LevelIndex L old
   have hall (j : A):∃ (p : α→ℝ) (q : α→β→ℝ) (s : α→β→ℝ),
-      StdRowWitness ν M lam ε (L.get j.1) p q s :=
+      StdRowWitness ν M lam ε (L.get j.val) p q s :=
     hRows _ (List.get_mem _ _)
   choose p q s hRow using hall
   obtain ⟨T,hT,hT20,hLG,hNew,hCounts,hmono⟩:=

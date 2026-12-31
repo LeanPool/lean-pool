@@ -49,8 +49,8 @@ theorem compLp_toLp (L : H →L[ℂ] K) (f : 𝓢(V, H)) :
       (f.postcompCLM L).toLp 2 (volume : Measure V) := by
   apply Lp.ext
   filter_upwards [L.coeFn_compLp (f.toLp 2 (volume : Measure V)),
-    f.coeFn_toLp 2 (volume : Measure V),
-    (f.postcompCLM L).coeFn_toLp 2 (volume : Measure V)] with x hx hf hg
+    f.coeFn_toLp (p := 2) two_ne_zero (volume : Measure V),
+    (f.postcompCLM L).coeFn_toLp (p := 2) two_ne_zero (volume : Measure V)] with x hx hf hg
   rw [hx, hf, hg, SchwartzMap.postcompCLM_apply]
 
 /-- Fourier on L² commutes with every bounded complex map on the target. -/

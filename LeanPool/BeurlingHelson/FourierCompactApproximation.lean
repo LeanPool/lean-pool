@@ -109,7 +109,7 @@ theorem span_finite_sum (χ : Γ →+ (G →+ UnitAddCircle)) (hc : ∀ γ, Cont
     obtain ⟨L,hL⟩:=ih
     refine ⟨L.map (fun b=>(b.1,a*b.2)),?_⟩
     intro x
-    rw [ContinuousMap.smul_apply,smul_eq_mul,hL,List.map_map]
+    rw [smul_apply,smul_eq_mul,hL,List.map_map]
     clear hL hf f
     induction L with
     | nil => simp
@@ -161,7 +161,7 @@ theorem finite_character_factor (χ : Γ →+ (G →+ UnitAddCircle)) (hi : Func
       toFun := fun γ=>∑ i,(b.repr γ i) • x i
       map_zero':=by simp
       map_add' := fun u v=>by
-          simp only [map_add,Finsupp.add_apply,add_zsmul,Finset.sum_add_distrib] }
+          simp only [map_add,add_apply,add_zsmul,Finset.sum_add_distrib] }
     obtain ⟨g,hg⟩ := finite_character_realization (χ.comp W.subtype.toAddMonoidHom) hχ
       (fun γ=>hc γ) b v
     refine ⟨g,?_⟩

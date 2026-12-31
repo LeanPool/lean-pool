@@ -35,7 +35,7 @@ scoped instance contractibleInterval : ContractibleSpace I :=
 -- General subspace operations
 
 /-- Into defined by `⟨Subtype.val, continuous_subtype_val⟩`. -/
-def into (U : Set X) : C(U, X) := ⟨Subtype.val, continuous_subtype_val⟩
+def into (U : Set X) : C(U, X) := ⟨Subtype.val, continuous_subtypeVal⟩
 @[simp] lemma into_apply (U : Set X) (x : U) : into U x = x.val := rfl
 
 -- paths staying in U

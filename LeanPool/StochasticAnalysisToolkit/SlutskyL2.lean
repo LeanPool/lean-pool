@@ -82,8 +82,8 @@ theorem tendstoInDistribution_of_integral_sq_sub {U W : (i : ι) → Ω i → �
   have hmapU : ∀ i, ∫ x, f x ∂((μ i).map (U i)) = ∫ ω, f (U i ω) ∂μ i := fun i =>
     integral_map (hU.forall_aemeasurable i) hcont.aestronglyMeasurable
   have hU' := hUt f ⟨C, hC⟩ ⟨L, hL⟩
-  simp only [ProbabilityMeasure.coe_mk, hmapU] at hU'
-  simp only [ProbabilityMeasure.coe_mk, hmapW]
+  simp only [Measure.coe_toProbabilityMeasure, hmapU] at hU'
+  simp only [Measure.coe_toProbabilityMeasure, hmapW]
   -- the difference tends to `0`
   have hdiff : Tendsto (fun i => ∫ ω, f (W i ω) ∂μ i - ∫ ω, f (U i ω) ∂μ i) l (𝓝 0) := by
     rw [Metric.tendsto_nhds]
@@ -100,7 +100,7 @@ theorem tendstoInDistribution_of_integral_sq_sub {U W : (i : ι) → Ω i → �
         have := hL.dist_le_mul (W i ω) (U i ω)
         simpa [Real.dist_eq] using this
       have h2 := abs_le_add_sq_div hδ0 (W i ω - U i ω)
-      have h3 : (0 : ℝ) ≤ L := L.2
+      have h3 : (0 : ℝ) ≤ L := L.val_nonneg
       nlinarith [abs_nonneg (W i ω - U i ω)]
     rw [← integral_sub (hiW i) (hiU i)]
     calc |∫ ω, (f (W i ω) - f (U i ω)) ∂μ i| ≤ ∫ ω, |f (W i ω) - f (U i ω)| ∂μ i :=

@@ -235,7 +235,7 @@ theorem exists_forcePressure (f : ParabolicPoint → Vec3)
         rw [not_lt, top_le_iff] at hcon
         rw [hcon, ENNReal.top_rpow_of_pos (by norm_num)] at htfin
         exact lt_irrefl _ htfin
-      exact h2
+      exact (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).2 h2
     have hft : MemLp (fun x : Vec3 => f (x, t)) 2 volume := hFt.ae_eq ht
     refine ⟨hft, ?_⟩
     have hclass : realVectorL2OfCoordinateFunction (fun x : Vec3 => F (x, t)) hFt =

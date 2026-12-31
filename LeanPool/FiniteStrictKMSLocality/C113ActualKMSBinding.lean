@@ -7,6 +7,7 @@ Authors: Mark Gladden
 module
 
 public import LeanPool.FiniteStrictKMSLocality.C113KMSPositivity
+public import Mathlib.LinearAlgebra.Matrix.Vec
 
 /-! DRE20 BR12 §5: actual finite GKSL superoperator in KMS/GNS
 coordinates, conditional source-faithful Dirichlet PSD, and the conditional

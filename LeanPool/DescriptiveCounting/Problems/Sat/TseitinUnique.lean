@@ -106,8 +106,8 @@ theorem litSem_varCanon (s : Bool) :
       | inr r =>
           rcases hlit with ⟨rfl, rfl, -⟩ | ⟨rfl, hat, -⟩
           · exact hcl.1
-          · change Canon (B.arity r.1) _
-            rw [r.2]
+          · change Canon (B.arity r.val) _
+            rw [r.property]
             exact hat.1
   | _, .imp f₁ f₂, h, _, p, k, u, v, x, hcl, hlit => by
       obtain ⟨⟨rfl⟩⟩ | q | q := p

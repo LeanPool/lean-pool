@@ -35,7 +35,7 @@ private theorem selectedFamilyFiber_countable (ω : WeightEnvironment)
     (u : Lattice) (d : ℕ × ℕ) : (selectedFamilyFiber ω u d).Countable := by
   classical
   let f : {σ : Path u d // IsExtendablePrefix ω σ} → ℕ → Lattice :=
-    fun σ => eastFirstExtension σ.1 ⟨ω, σ.2⟩
+    fun σ => eastFirstExtension σ.val ⟨ω, σ.property⟩
   have hRange : (Set.range f).Countable := Set.countable_range f
   apply hRange.mono
   intro π hπ
@@ -77,45 +77,45 @@ a routine consequence of the selection in Lemma 6.2(a).
 theorem eastFirstExtension_eq_of_greedyPrefix {u : Lattice} {d : ℕ × ℕ}
     (σ : Path u d) (ω : ExtendableEnvironment σ) (m : ℕ) :
     eastFirstExtension
-      (((greedyPathStep ω.1)^[m] (⟨d, σ⟩ : ExtensionPath u)).2)
-      ⟨ω.1, greedyPathIter_extendable ω.1 (⟨d, σ⟩ : ExtensionPath u) ω.2 m⟩ =
+      (((greedyPathStep ω.val)^[m] (⟨d, σ⟩ : ExtensionPath u)).2)
+      ⟨ω.val, greedyPathIter_extendable ω.val (⟨d, σ⟩ : ExtensionPath u) ω.property m⟩ =
     eastFirstExtension σ ω := by
-  let q : ExtensionPath u := (greedyPathStep ω.1)^[m] (⟨d, σ⟩ : ExtensionPath u)
-  have hq : IsExtendablePrefix ω.1 q.2 :=
-    greedyPathIter_extendable ω.1 (⟨d, σ⟩ : ExtensionPath u) ω.2 m
-  change eastFirstExtension q.2 ⟨ω.1, hq⟩ = eastFirstExtension σ ω
+  let q : ExtensionPath u := (greedyPathStep ω.val)^[m] (⟨d, σ⟩ : ExtensionPath u)
+  have hq : IsExtendablePrefix ω.val q.2 :=
+    greedyPathIter_extendable ω.val (⟨d, σ⟩ : ExtensionPath u) ω.property m
+  change eastFirstExtension q.2 ⟨ω.val, hq⟩ = eastFirstExtension σ ω
   funext n
   have hLength : q.1.1 + q.1.2 + 1 = d.1 + d.2 + 1 + m := by
-    have h := greedyPathIter_trace_length ω.1 (⟨d, σ⟩ : ExtensionPath u) m
+    have h := greedyPathIter_trace_length ω.val (⟨d, σ⟩ : ExtensionPath u) m
     simpa only [List.length_ofFn, q] using h
   by_cases hn : n < q.1.1 + q.1.2 + 1
   · have hBound : n < d.1 + d.2 + 1 + m := by omega
     have hSelected := eastFirstExtension_trace σ ω m n hBound
-    have hRestart : eastFirstExtension q.2 ⟨ω.1, hq⟩ n = q.2.vertex ⟨n, hn⟩ := by
+    have hRestart : eastFirstExtension q.2 ⟨ω.val, hq⟩ n = q.2.vertex ⟨n, hn⟩ := by
       simp only [eastFirstExtension, hn, ↓reduceDIte]
     have hSameVertex : q.2.vertex ⟨n, hn⟩ = eastFirstExtension σ ω n := by
       simpa only [q] using hSelected.symm
     exact hRestart.trans hSameVertex
   · have hnBase : ¬ n < d.1 + d.2 + 1 := by rw [hLength] at hn; omega
-    have hRestart := eastFirstExtension_after_prefix q.2 ⟨ω.1, hq⟩ n hn
+    have hRestart := eastFirstExtension_after_prefix q.2 ⟨ω.val, hq⟩ n hn
     have hOriginal := eastFirstExtension_after_prefix σ ω n hnBase
-    have hqdef : q = (greedyPathStep ω.1)^[m] (⟨d, σ⟩ : ExtensionPath u) := rfl
+    have hqdef : q = (greedyPathStep ω.val)^[m] (⟨d, σ⟩ : ExtensionPath u) := rfl
     have hqsum : q.1.1 + q.1.2 = d.1 + d.2 + m := by omega
     have hIterations :
-        (greedyPathStep ω.1)^[n - (d.1 + d.2)] ⟨d, σ⟩ =
-          (greedyPathStep ω.1)^[n - (q.1.1 + q.1.2)] q := by
+        (greedyPathStep ω.val)^[n - (d.1 + d.2)] ⟨d, σ⟩ =
+          (greedyPathStep ω.val)^[n - (q.1.1 + q.1.2)] q := by
       rw [hqdef, ← Function.iterate_add_apply]
       congr 1
       rw [hqsum]
       omega
     calc
-      eastFirstExtension q.2 ⟨ω.1, hq⟩ n =
-          (((greedyPathStep ω.1)^[n - (q.1.1 + q.1.2)] q).2).vertex
-            (Fin.last (((greedyPathStep ω.1)^[n - (q.1.1 + q.1.2)] q).1.1 +
-              ((greedyPathStep ω.1)^[n - (q.1.1 + q.1.2)] q).1.2)) := hRestart
-      _ = (((greedyPathStep ω.1)^[n - (d.1 + d.2)] ⟨d, σ⟩).2).vertex
-            (Fin.last (((greedyPathStep ω.1)^[n - (d.1 + d.2)] ⟨d, σ⟩).1.1 +
-              ((greedyPathStep ω.1)^[n - (d.1 + d.2)] ⟨d, σ⟩).1.2)) := by
+      eastFirstExtension q.2 ⟨ω.val, hq⟩ n =
+          (((greedyPathStep ω.val)^[n - (q.1.1 + q.1.2)] q).2).vertex
+            (Fin.last (((greedyPathStep ω.val)^[n - (q.1.1 + q.1.2)] q).1.1 +
+              ((greedyPathStep ω.val)^[n - (q.1.1 + q.1.2)] q).1.2)) := hRestart
+      _ = (((greedyPathStep ω.val)^[n - (d.1 + d.2)] ⟨d, σ⟩).2).vertex
+            (Fin.last (((greedyPathStep ω.val)^[n - (d.1 + d.2)] ⟨d, σ⟩).1.1 +
+              ((greedyPathStep ω.val)^[n - (d.1 + d.2)] ⟨d, σ⟩).1.2)) := by
         rw [hIterations]
       _ = eastFirstExtension σ ω n := hOriginal.symm
 

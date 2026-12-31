@@ -114,10 +114,10 @@ theorem infra_11_9_sc_transport (Gd : GLSchemeData W D n L) (_hD : D.ProductAxio
     rw [this]
     exact (hψZb t).comp ((hg'b t).comp (hφYb t))
   · rw [hgx, ← hfY'x, hg'c, hfZ'x, hψφZ]
-  · have hy : φY.onVertex s y.1 ∈ φY.onVertex s '' CY s hs := ⟨y.1, y.2, rfl⟩
-    have h1 := hg'e s hs ⟨φY.onVertex s y.1, hy⟩
+  · have hy : φY.onVertex s y.val ∈ φY.onVertex s '' CY s hs := ⟨y.val, y.property, rfl⟩
+    have h1 := hg'e s hs ⟨φY.onVertex s y.val, hy⟩
     have h2 : (Equiv.Set.image (φY.onVertex s) (CY s hs) (φY.onVertex s).injective).symm
-        ⟨φY.onVertex s y.1, hy⟩ = y := (Equiv.symm_apply_eq _).mpr (Subtype.ext rfl)
+        ⟨φY.onVertex s y.val, hy⟩ = y := (Equiv.symm_apply_eq _).mpr (Subtype.ext rfl)
     rw [hgx]
     simp only [h1, e', Equiv.trans_apply, h2, Equiv.Set.image_apply, hψφZ]
 

@@ -76,23 +76,23 @@ theorem exists_moment_bump_of_bump {χ : ParabolicSpace → ℝ} (hχ : ContDiff
     (hpos : ∃ U : Set ParabolicSpace, IsOpen U ∧ U.Nonempty ∧ ∀ z ∈ U, 0 < χ z)
     (N : ℕ) (c : PolyIndex N → ℝ) :
     ∃ ψ : ParabolicSpace → ℝ, ContDiff ℝ ∞ ψ ∧ (∀ z, χ z = 0 → ψ z = 0) ∧
-      ∀ k : PolyIndex N, ∫ z, evalParabolic (MvPolynomial.monomial k.1 1) z * ψ z = c k := by
+      ∀ k : PolyIndex N, ∫ z, evalParabolic (MvPolynomial.monomial k.val 1) z * ψ z = c k := by
   have hU : IsUnit (momentGram N χ).det := isUnit_det_momentGram hχ hnn hsupp hpos
   set a : PolyIndex N → ℝ := (momentGram N χ)⁻¹ *ᵥ c with ha
   have hGa : momentGram N χ *ᵥ a = c := by
     rw [ha, Matrix.mulVec_mulVec, Matrix.mul_nonsing_inv _ hU, Matrix.one_mulVec]
-  refine ⟨fun z => (∑ j, a j * momentMono j.1 z) * χ z, ?_, ?_, fun k => ?_⟩
+  refine ⟨fun z => (∑ j, a j * momentMono j.val z) * χ z, ?_, ?_, fun k => ?_⟩
   · refine (ContDiff.sum fun j _ => ?_).mul hχ
-    exact contDiff_const.mul (contDiff_momentMono j.1)
+    exact contDiff_const.mul (contDiff_momentMono j.val)
   · intro z hz
     simp [hz]
   · have hint : ∀ j : PolyIndex N,
-        Integrable fun z => a j * (momentMono k.1 z * momentMono j.1 z * χ z) :=
-      fun j => (integrable_momentMono_mul_mul hχ hsupp k.1 j.1).const_mul (a j)
-    have : ∀ z, evalParabolic (MvPolynomial.monomial k.1 1) z *
-        ((∑ j, a j * momentMono j.1 z) * χ z) =
-        ∑ j, a j * (momentMono k.1 z * momentMono j.1 z * χ z) := fun z => by
-      change momentMono k.1 z * _ = _
+        Integrable fun z => a j * (momentMono k.val z * momentMono j.val z * χ z) :=
+      fun j => (integrable_momentMono_mul_mul hχ hsupp k.val j.val).const_mul (a j)
+    have : ∀ z, evalParabolic (MvPolynomial.monomial k.val 1) z *
+        ((∑ j, a j * momentMono j.val z) * χ z) =
+        ∑ j, a j * (momentMono k.val z * momentMono j.val z * χ z) := fun z => by
+      change momentMono k.val z * _ = _
       rw [Finset.sum_mul, Finset.mul_sum]
       refine Finset.sum_congr rfl fun j _ => ?_
       ring
@@ -107,7 +107,7 @@ theorem exists_moment_bump_of_bump {χ : ParabolicSpace → ℝ} (hχ : ContDiff
 theorem exists_moment_bump_causal (N : ℕ) (c : PolyIndex N → ℝ) :
     ∃ ψ : ParabolicSpace → ℝ, ContDiff ℝ ∞ ψ ∧ (∀ z, 1 < parabolicNorm z → ψ z = 0) ∧
       (∀ z, z.1 ≤ 0 → ψ z = 0) ∧
-      ∀ k : PolyIndex N, ∫ z, evalParabolic (MvPolynomial.monomial k.1 1) z * ψ z = c k := by
+      ∀ k : PolyIndex N, ∫ z, evalParabolic (MvPolynomial.monomial k.val 1) z * ψ z = c k := by
   have hχ : ContDiff ℝ ∞ (causalBump : ParabolicSpace → ℝ) := causalBump.contDiff
   obtain ⟨ψ, hψ, hψ0, hψm⟩ := exists_moment_bump_of_bump hχ (fun z => causalBump.nonneg)
     (fun z hz => by

@@ -83,7 +83,7 @@ theorem le_add_principal_of_memRRspace {D₀ D₁ : DivisorA k K} {f : K} (hf : 
     D₀ ≤ D₁ + principalDivisorA k K (Additive.ofMul (Units.mk0 f hf)) := by
   rw [le_iff_sub_effective]
   intro v
-  dsimp only [Finsupp.add_apply, Finsupp.sub_apply]
+  simp only [add_apply, sub_apply]
   have hv := hmem v
   have hxval := placeValuation_eq_exp_neg_principalDivisor k K (Additive.ofMul (Units.mk0 f hf)) v
   change placeValuation k K v f ≤ WithZero.exp ((D₁ - D₀) v) at hv
@@ -103,7 +103,7 @@ theorem ell_sub_effective_sub_ge {D E : DivisorA k K} (hE : IsEffective k K E) :
     (ell k K (D + E) : ℤ) - deg k K E ≤ ell k K D := by
   have hle : D ≤ D + E := by
     intro v
-    simp only [Finsupp.add_apply]
+    simp only [add_apply]
     linarith [hE v]
   have hsum := finrankRRspaceDiff_add_ell (k := k) (K := K) hle
   have hq := finrankRRspaceDiff_add_effective_le (k := k) (K := K) D E hE
@@ -177,7 +177,7 @@ theorem defect_le_chart_family (D : DivisorA k K) :
     · refine ⟨0, ?_⟩
       have h0le : (0 : DivisorA k K) ≤ C + 0 • B := fun v =>
         show 0 ≤ (C + 0 • B) v by
-          simpa [Finsupp.add_apply, Finsupp.nsmul_apply] using
+          simpa [add_apply, smul_apply] using
             basisPoleBound_nonneg (k := k) (K := K) b v
       have hmono0 : (ell k K (0 : DivisorA k K) : ℤ) ≤ ell k K (C + 0 • B) := by
         exact_mod_cast Submodule.finrank_mono (RRspace_mono (k := k) (K := K) h0le)
@@ -294,7 +294,7 @@ theorem genus_ratFunc : genus k (RatFunc k) = 0 := by
     have hpol : polarDivisor k K (1 : K) = 0 :=
       polarDivisor_eq_zero_of_algebraic (k := k) (K := K) isAlgebraic_one
     ext v
-    simp only [basisPoleBound, C, Finsupp.zero_apply]
+    simp only [basisPoleBound, C, zero_apply]
     rw [Finset.sum_fin_eq_sum_range, Finset.sum_range_one]
     dsimp [hb]
     simp only [Module.Basis.singleton_apply, hpol]

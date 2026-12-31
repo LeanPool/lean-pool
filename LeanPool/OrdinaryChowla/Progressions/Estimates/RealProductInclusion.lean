@@ -141,7 +141,7 @@ theorem productInclusion_matrix_height (i : ι) (j : Fin (d i))
   · subst a
     rw [Pi.single_eq_same, Module.Basis.repr_self]
     by_cases hjl : j = l <;> simp [hjl, RationalHeightLE]
-  · rw [Pi.single_eq_of_ne hai, map_zero, Finsupp.zero_apply]
+  · rw [Pi.single_eq_of_ne hai, map_zero, zero_apply]
     exact rationalHeightLE_zero le_rfl
 
 theorem productSpaceEquiv_symm_update_mk (g : ∀ i, (D i).RealGroup) (i : ι) (a : (D i).RealGroup) :

@@ -78,7 +78,7 @@ theorem increment_apply_eq_zero_of_mem {γ : ℝ} {f : E → ι → ℝ} {x y : 
 
 theorem increment_mem_of_mem {V : Submodule ℝ (ι → ℝ)} (hV : 𝒯.IsSector V) {f : E → ι → ℝ}
     {x y : E} (hx : f x ∈ V) (hy : f y ∈ V) : f y - M.gammaMap y x (f x) ∈ V :=
-  V.sub_mem hy (hV.invariant _ (M.gamma y x).2 _ hx)
+  V.sub_mem hy (hV.invariant _ (M.gamma y x).property _ hx)
 
 end Model
 

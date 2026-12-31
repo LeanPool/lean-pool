@@ -175,29 +175,21 @@ private theorem abs_log_sub_log_le_of_mul_bounds {a b H : ℝ} (ha : 0 < a) (hb 
   exact abs_le.mpr ⟨by linarith only [hleft], by linarith only [hright]⟩
 
 /-- Lattice log tails with the constant displayed in terms of a horizon bound. -/
-theorem measure_abs_log_profileP2Fun_heatStart_gt_le_of_horizon_bound_constants
-    (ϑ : ℝ) {s T δ U : ℝ}
-    (hs : 0 ≤ s) (hsT : s < T) (hδ : 0 < δ) (hU : δ + (T - s) + 2 ≤ U)
-    (C₂ D : ℝ)
-    (hC₂ : ∀ᶠ N : ℕ in atTop, ∀ θ ∈ Set.Icc (-|ϑ|) |ϑ|, ∀ m n : ℕ,
-      m ≤ n → 1 ≤ n → (n : ℝ) ≤ U * N →
-      ∫ ω, smoothedP2Plane (criticalBeta θ N) m n 0 ω ^ 2 ∂disorderLaw ≤
-        1 + C₂ * (replicaOverlap n - replicaOverlap m) /
-          Real.log (1 + (N : ℝ) / n))
-    (hD : ∀ m n : ℕ, m ≤ n →
+theorem measure_abs_log_profileP2Fun_heatStart_gt_le_of_horizon_bound_constants (ϑ : ℝ)
+    {s T δ U : ℝ} (hs : 0 ≤ s) (hsT : s < T) (hδ : 0 < δ) (hU : δ + (T - s) + 2 ≤ U) (C₂ D : ℝ)
+    (hC₂ : ∀ᶠ N : ℕ in atTop, ∀ θ ∈ Set.Icc (-|ϑ|) |ϑ|, ∀ m n : ℕ, m ≤ n → 1 ≤ n → (n : ℝ) ≤ U * N
+    → ∫ ω, smoothedP2Plane (criticalBeta θ N) m n 0 ω ^ 2 ∂disorderLaw ≤ 1 + C₂ *
+    (replicaOverlap n - replicaOverlap m) / Real.log (1 + (N : ℝ) / n)) (hD : ∀ m n : ℕ, m ≤ n →
       |Real.pi * (replicaOverlap n - replicaOverlap m) -
         Real.log (((max n 1 : ℕ) : ℝ) / ((max m 1 : ℕ) : ℝ))| ≤ D)
     (H : ℝ) :
-    ∀ᶠ N : ℕ in atTop, ∀ x : Plane, ∀ h₀ : Plane →ᵇ ℝ, ‖h₀‖ ≤ H →
-      ∀ u : ℝ, 0 ≤ u →
-      (disorderLaw {ω | u < |Real.log (profileP2Fun (criticalBeta ϑ N)
-          (evenCeil (N * s)) (evenCeil (N * T))
-          (fun w => srwKernel (evenCeil (N * δ)) (w - latticePoint N x))
-          (cellAverage N fun y => Real.exp (h₀ y)) ω)|}).toReal ≤
-        (Real.exp H * (1 + |1 + |C₂| *
-          ((Real.log (U / δ) + D) / Real.pi) / Real.log (1 + 1 / U)|)) * Real.exp (-u) := by
-  let Cinv : ℝ := 1 + |C₂| * ((Real.log (U / δ) + D) / Real.pi) /
-    Real.log (1 + 1 / U)
+    ∀ᶠ N : ℕ in atTop, ∀ x : Plane, ∀ h₀ : Plane →ᵇ ℝ, ‖h₀‖ ≤ H → ∀ u : ℝ, 0 ≤ u → (disorderLaw {ω
+      | u < |Real.log (profileP2Fun (criticalBeta ϑ N) (evenCeil (N * s)) (evenCeil (N * T))
+      (fun w => srwKernel (evenCeil (N * δ)) (w - latticePoint N x))
+      (cellAverage N fun y => Real.exp (h₀ y)) ω)|}).toReal ≤ (Real.exp H *
+      (1 + |1 + |C₂| * ((Real.log (U / δ) + D) / Real.pi) / Real.log (1 + 1 / U)|)) * Real.exp
+      (-u) := by
+  let Cinv : ℝ := 1 + |C₂| * ((Real.log (U / δ) + D) / Real.pi) / Real.log (1 + 1 / U)
   have hDnonneg : 0 ≤ D := by
     have h := hD 1 1 (by omega)
     simpa using h
@@ -244,8 +236,7 @@ theorem measure_abs_log_profileP2Fun_heatStart_gt_le_of_horizon_bound_constants
   have hν0 : ∀ w, 0 ≤ ν w := by
     intro w
     exact Polymer.kernel_nonneg m (w - x₀)
-  have hν1 : ∑ w ∈ A₀, ν w = 1 := by
-    simpa [A₀, ν] using Polymer.sum_srwKernel_endpoints m x₀
+  have hν1 : ∑ w ∈ A₀, ν w = 1 := by simpa [A₀, ν] using Polymer.sum_srwKernel_endpoints m x₀
   have htermLow : ∀ w ∈ A₀, ∀ z ∈ Polymer.endpoints w d, Real.exp (-H) ≤ f z := by
     intro w hw z hz
     have hwEven : w ∈ evenLattice := evenLattice_of_even_duration hx₀Even hmEven hw
@@ -270,8 +261,7 @@ theorem measure_abs_log_profileP2Fun_heatStart_gt_le_of_horizon_bound_constants
       (Real.exp H) ω] using hmono
   have hBpos : ∀ ω, 0 < B ω := by
     intro ω
-    exact OnePoint.profileP2Fun_pos_of_normalized (criticalBeta ϑ N) a b ν A₀
-      hνA hν0 hν1 ω
+    exact OnePoint.profileP2Fun_pos_of_normalized (criticalBeta ϑ N) a b ν A₀ hνA hν0 hν1 ω
   have hFpos : ∀ ω, 0 < F ω := by
     intro ω
     have h := hprofileLow ω
@@ -285,22 +275,18 @@ theorem measure_abs_log_profileP2Fun_heatStart_gt_le_of_horizon_bound_constants
       _ ≤ |Real.log (B ω)| + |Real.log (F ω) - Real.log (B ω)| := abs_add_le _ _
       _ ≤ |Real.log (B ω)| + H := add_le_add le_rfl (hlogDistance ω)
   have hBint : Integrable B disorderLaw := by
-    exact memLp_one_iff_integrable.mp
-      (Polymer.memLp_profileP2Fun_finset (criticalBeta ϑ N) a b ν
+    exact memLp_one_iff_integrable.mp (Polymer.memLp_profileP2Fun_finset (criticalBeta ϑ N) a b ν
         (fun _ => 1) A₀ hνA 1 (by norm_num))
   have hBmean : ∫ ω, B ω ∂disorderLaw = 1 := by
     change ∫ ω, profileP2Fun (criticalBeta ϑ N) a b ν (fun _ => 1) ω ∂disorderLaw = 1
-    rw [Polymer.integral_profileP2Fun_finset (criticalBeta ϑ N) a b ν
-      (fun _ => 1) A₀ hνA]
+    rw [Polymer.integral_profileP2Fun_finset (criticalBeta ϑ N) a b ν (fun _ => 1) A₀ hνA]
     simp_rw [mul_one, Polymer.tsum_srwKernel]
     simpa only [mul_one] using hν1
   have hBInvInt : Integrable (fun ω => (B ω)⁻¹) disorderLaw := by
-    have h := OnePoint.integrable_rpow_profileP2Fun (criticalBeta ϑ N) a b ν A₀
-      hνA hν0 hν1 (-1)
+    have h := OnePoint.integrable_rpow_profileP2Fun (criticalBeta ϑ N) a b ν A₀ hνA hν0 hν1 (-1)
     simpa only [B, Real.rpow_neg_one] using h
   have hBInv := hInvN x
-  have hBInvAbs : ∫ ω, (B ω)⁻¹ ∂disorderLaw ≤ |Cinv| :=
-    hBInv.trans (le_abs_self Cinv)
+  have hBInvAbs : ∫ ω, (B ω)⁻¹ ∂disorderLaw ≤ |Cinv| := hBInv.trans (le_abs_self Cinv)
   have hGint : Integrable (fun ω => B ω + (B ω)⁻¹) disorderLaw := hBint.add hBInvInt
   have hGnonneg : ∀ ω, 0 ≤ B ω + (B ω)⁻¹ := by
     intro ω
@@ -320,8 +306,7 @@ theorem measure_abs_log_profileP2Fun_heatStart_gt_le_of_horizon_bound_constants
         _ ≤ Real.exp H * (1 + |Cinv|) * Real.exp (-u) := by
           have hfactor1 : 1 ≤ 1 + |Cinv| := by nlinarith [abs_nonneg Cinv]
           calc
-            Real.exp H * Real.exp (-u) =
-                Real.exp H * (1 * Real.exp (-u)) := by ring
+            Real.exp H * Real.exp (-u) = Real.exp H * (1 * Real.exp (-u)) := by ring
             _ ≤ Real.exp H * ((1 + |Cinv|) * Real.exp (-u)) := by
               apply mul_le_mul_of_nonneg_left
               · exact mul_le_mul_of_nonneg_right hfactor1 (Real.exp_nonneg _)
@@ -348,8 +333,7 @@ theorem measure_abs_log_profileP2Fun_heatStart_gt_le_of_horizon_bound_constants
       intro ω hω
       change v < |Real.log (B ω)| at hω
       dsimp [G]
-      have hlarge : Real.exp v < Real.exp |Real.log (B ω)| :=
-        Real.exp_lt_exp.mpr hω
+      have hlarge : Real.exp v < Real.exp |Real.log (B ω)| := Real.exp_lt_exp.mpr hω
       have hexpAbs : Real.exp |Real.log (B ω)| ≤ B ω + (B ω)⁻¹ := by
         by_cases hlog : 0 ≤ Real.log (B ω)
         · rw [abs_of_nonneg hlog, Real.exp_log (hBpos ω)]
@@ -366,26 +350,22 @@ theorem measure_abs_log_profileP2Fun_heatStart_gt_le_of_horizon_bound_constants
       exact hmul.le
     have hreal : (disorderLaw {ω | v < |Real.log (B ω)|}).toReal ≤
         (ENNReal.ofReal (∫ ω, G ω ∂disorderLaw)).toReal :=
-      ENNReal.toReal_mono (ENNReal.ofReal_ne_top
-        (r := ∫ ω, G ω ∂disorderLaw)) hmark
+      ENNReal.toReal_mono (ENNReal.ofReal_ne_top (r := ∫ ω, G ω ∂disorderLaw)) hmark
     have hGmean : ∫ ω, G ω ∂disorderLaw ≤ Real.exp (-v) * (1 + |Cinv|) := by
       change ∫ ω, Real.exp (-v) * (B ω + (B ω)⁻¹) ∂disorderLaw ≤ _
       rw [integral_const_mul]
       exact mul_le_mul_of_nonneg_left hGmean (Real.exp_nonneg _)
     have hGnonnegInt : 0 ≤ ∫ ω, G ω ∂disorderLaw := integral_nonneg_of_ae
       (Filter.Eventually.of_forall hGnonneg')
-    have htail :
-        (disorderLaw {ω | v < |Real.log (B ω)|}).toReal ≤
+    have htail : (disorderLaw {ω | v < |Real.log (B ω)|}).toReal ≤
           Real.exp (-v) * (1 + |Cinv|) := by
       calc
         _ ≤ (∫ ω, G ω ∂disorderLaw) := by
           simpa only [ENNReal.toReal_ofReal (integral_nonneg_of_ae
             (Filter.Eventually.of_forall hGnonneg'))] using hreal
         _ ≤ _ := hGmean
-    have htailF :
-        (disorderLaw {ω | u < |Real.log (F ω)|}).toReal ≤
-          Real.exp (-v) * (1 + |Cinv|) :=
-      (measureReal_mono hsubset).trans htail
+    have htailF : (disorderLaw {ω | u < |Real.log (F ω)|}).toReal ≤ Real.exp (-v) * (1 + |Cinv|)
+      := (measureReal_mono hsubset).trans htail
     have hexpShift : Real.exp (-v) = Real.exp H * Real.exp (-u) := by
       dsimp [v]
       rw [show -(u - H) = H + (-u) by ring, Real.exp_add]

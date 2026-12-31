@@ -47,7 +47,7 @@ noncomputable def extendedVectorOverlapBesovEnergy {d : ℕ}
     (s : FractionalOrder) (F : UnitCubeEuclideanL2Field d) : ℝ≥0∞ :=
   ⨆ N : ℕ, ENNReal.ofReal
     ((cubeBesovOverlappingPositiveVectorPartialSeminormTwo
-      (originCube d 0) s.1 N F) ^ 2)
+      (originCube d 0) s.val N F) ^ 2)
 
 /-- The explicit dimension factor in the overlap-to-Gagliardo estimate is finite. -/
 theorem overlapBesovEnergy_gagliardoConstant_lt_top (d : ℕ) :
@@ -76,11 +76,11 @@ theorem ofReal_sq_vectorPartialSeminorm_le_extendedVectorOverlapBesovEnergy {d :
     (s : FractionalOrder) (F : UnitCubeEuclideanL2Field d) (N : ℕ) :
     ENNReal.ofReal
         ((cubeBesovOverlappingPositiveVectorPartialSeminormTwo
-          (originCube d 0) s.1 N F) ^ 2) ≤
+          (originCube d 0) s.val N F) ^ 2) ≤
       extendedVectorOverlapBesovEnergy s F := by
   exact le_iSup (fun M : ℕ => ENNReal.ofReal
     ((cubeBesovOverlappingPositiveVectorPartialSeminormTwo
-      (originCube d 0) s.1 M F) ^ 2)) N
+      (originCube d 0) s.val M F) ^ 2)) N
 
 /-- The extended corrected-vector overlap energy vanishes in dimension zero. -/
 theorem extendedVectorOverlapBesovEnergy_zero_dim
@@ -102,28 +102,28 @@ private theorem iSup_scalarPartialSeminorm_le_extendedVectorOverlapBesovEnergy {
     (s : FractionalOrder) (F : UnitCubeEuclideanL2Field d) (i : Fin d)
     (hF : MemLp F (2 : ℝ≥0∞) (normalizedCubeMeasure (originCube d 0))) :
     (⨆ N : ℕ, ENNReal.ofReal
-        ((cubeBesovOverlapPartialSeminorm (originCube d 0) s.1
+        ((cubeBesovOverlapPartialSeminorm (originCube d 0) s.val
           (2 : ℝ≥0∞) (2 : ℝ≥0∞) N (fun x => F x i)) ^ 2)) ≤
       extendedVectorOverlapBesovEnergy s F := by
   refine iSup_le fun N => ?_
   have hpartial :
-      cubeBesovOverlapPartialSeminorm (originCube d 0) s.1
+      cubeBesovOverlapPartialSeminorm (originCube d 0) s.val
           (2 : ℝ≥0∞) (2 : ℝ≥0∞) N (fun x => F x i) ≤
         cubeBesovOverlappingPositiveVectorPartialSeminormTwo
-          (originCube d 0) s.1 N F := by
+          (originCube d 0) s.val N F := by
     simpa only [cubeBesovScaleWeight_originCube_zero, one_mul] using
       cubeBesovOverlapPartialSeminorm_two_coordinate_le_vector
-        (originCube d 0) s.1 F i N hF
+        (originCube d 0) s.val F i N hF
   have hsquare :
-      (cubeBesovOverlapPartialSeminorm (originCube d 0) s.1
+      (cubeBesovOverlapPartialSeminorm (originCube d 0) s.val
           (2 : ℝ≥0∞) (2 : ℝ≥0∞) N (fun x => F x i)) ^ 2 ≤
         (cubeBesovOverlappingPositiveVectorPartialSeminormTwo
-          (originCube d 0) s.1 N F) ^ 2 :=
+          (originCube d 0) s.val N F) ^ 2 :=
     (sq_le_sq₀
-      (cubeBesovOverlapPartialSeminorm_nonneg (originCube d 0) s.1
+      (cubeBesovOverlapPartialSeminorm_nonneg (originCube d 0) s.val
         (2 : ℝ≥0∞) (2 : ℝ≥0∞) N (fun x => F x i))
       (cubeBesovOverlappingPositiveVectorPartialSeminormTwo_nonneg
-        (originCube d 0) s.1 N F)).2 hpartial
+        (originCube d 0) s.val N F)).2 hpartial
   exact (ENNReal.ofReal_le_ofReal hsquare).trans
     (ofReal_sq_vectorPartialSeminorm_le_extendedVectorOverlapBesovEnergy s F N)
 
@@ -139,7 +139,7 @@ theorem coordinateGagliardoEnergy_le_mul_extendedVectorOverlapBesovEnergy {d : �
   rw [coordinateGagliardoEnergy]
   calc
     (∑ i : Fin d,
-        (Gagliardo.cubeGagliardoESeminorm (originCube d 0) s.1
+        (Gagliardo.cubeGagliardoESeminorm (originCube d 0) s.val
           (2 : ℝ≥0∞) (fun x => F x i)) ^ (2 : ℝ)) ≤
       ∑ _i : Fin d,
         (Gagliardo.gagliardoBesovLowerConstant d) ^ (2 : ℝ) *
@@ -147,15 +147,15 @@ theorem coordinateGagliardoEnergy_le_mul_extendedVectorOverlapBesovEnergy {d : �
       refine Finset.sum_le_sum ?_
       intro i _hi
       have hscalar :
-          (Gagliardo.cubeGagliardoESeminorm (originCube d 0) s.1
+          (Gagliardo.cubeGagliardoESeminorm (originCube d 0) s.val
             (2 : ℝ≥0∞) (fun x => F x i)) ^ (2 : ℝ) ≤
             (Gagliardo.gagliardoBesovLowerConstant d) ^ (2 : ℝ) *
               ⨆ N : ℕ, ENNReal.ofReal
-                ((cubeBesovOverlapPartialSeminorm (originCube d 0) s.1
+                ((cubeBesovOverlapPartialSeminorm (originCube d 0) s.val
                   (2 : ℝ≥0∞) (2 : ℝ≥0∞) N (fun x => F x i)) ^ 2) := by
         simpa only [ENNReal.toReal_ofNat, Real.rpow_two] using!
           Gagliardo.gagliardo_rpow_le_iSup_partialSeminorm
-            (originCube d 0) s.2.1.le s.2.2.le (p := (2 : ℝ≥0∞))
+            (originCube d 0) s.property.1.le s.property.2.le (p := (2 : ℝ≥0∞))
             (by norm_num) (by norm_num)
             ((measurable_pi_apply i).comp hFmeas) (hF.eval i)
       exact hscalar.trans (mul_le_mul_right
@@ -171,32 +171,32 @@ private theorem ofReal_sq_vectorPartialSeminorm_le_mul_coordinateGagliardoEnergy
     (hF : MemLp F (2 : ℝ≥0∞) (normalizedCubeMeasure (originCube d 0))) :
     ENNReal.ofReal
         ((cubeBesovOverlappingPositiveVectorPartialSeminormTwo
-          (originCube d 0) s.1 N F) ^ 2) ≤
+          (originCube d 0) s.val N F) ^ 2) ≤
       ((d : ℝ≥0∞) * (2 * 3 ^ d)) * coordinateGagliardoEnergy s F := by
   let P : Fin d → ℝ := fun i =>
-    cubeBesovOverlapPartialSeminorm (originCube d 0) s.1
+    cubeBesovOverlapPartialSeminorm (originCube d 0) s.val
       (2 : ℝ≥0∞) (2 : ℝ≥0∞) N (fun x => F x i)
   have hP_nonneg : ∀ i : Fin d, 0 ≤ P i := fun i =>
-    cubeBesovOverlapPartialSeminorm_nonneg (originCube d 0) s.1
+    cubeBesovOverlapPartialSeminorm_nonneg (originCube d 0) s.val
       (2 : ℝ≥0∞) (2 : ℝ≥0∞) N (fun x => F x i)
   have hvector_le :
       cubeBesovOverlappingPositiveVectorPartialSeminormTwo
-          (originCube d 0) s.1 N F ≤
+          (originCube d 0) s.val N F ≤
         ∑ i : Fin d, P i := by
     simpa only [cubeBesovScaleWeight_originCube_zero, one_mul] using
       scaleWeight_mul_vectorPartialSeminorm_le_sum_coordinates
-        (originCube d 0) s.1 F N hF
+        (originCube d 0) s.val F N hF
   have hsquare_le :
       (cubeBesovOverlappingPositiveVectorPartialSeminormTwo
-          (originCube d 0) s.1 N F) ^ 2 ≤
+          (originCube d 0) s.val N F) ^ 2 ≤
         (d : ℝ) * ∑ i : Fin d, (P i) ^ 2 := by
     calc
       (cubeBesovOverlappingPositiveVectorPartialSeminormTwo
-          (originCube d 0) s.1 N F) ^ 2 ≤
+          (originCube d 0) s.val N F) ^ 2 ≤
           (∑ i : Fin d, P i) ^ 2 :=
         (sq_le_sq₀
           (cubeBesovOverlappingPositiveVectorPartialSeminormTwo_nonneg
-            (originCube d 0) s.1 N F)
+            (originCube d 0) s.val N F)
           (Finset.sum_nonneg fun i _hi => hP_nonneg i)).2 hvector_le
       _ ≤ (d : ℝ) * ∑ i : Fin d, (P i) ^ 2 := by
         simpa using
@@ -205,18 +205,18 @@ private theorem ofReal_sq_vectorPartialSeminorm_le_mul_coordinateGagliardoEnergy
   have hscalar : ∀ i : Fin d,
       ENNReal.ofReal ((P i) ^ 2) ≤
         2 * 3 ^ d *
-          (Gagliardo.cubeGagliardoESeminorm (originCube d 0) s.1
+          (Gagliardo.cubeGagliardoESeminorm (originCube d 0) s.val
             (2 : ℝ≥0∞) (fun x => F x i)) ^ (2 : ℝ) := by
     intro i
     simpa only [P, ENNReal.toReal_ofNat, Real.rpow_two] using!
       Gagliardo.ofReal_partialSeminorm_rpow_le_gagliardo
-        (originCube d 0) s.2.1.le (p := (2 : ℝ≥0∞))
+        (originCube d 0) s.property.1.le (p := (2 : ℝ≥0∞))
         (by norm_num) (by norm_num)
         ((measurable_pi_apply i).comp hFmeas) (hF.eval i) N
   calc
     ENNReal.ofReal
         ((cubeBesovOverlappingPositiveVectorPartialSeminormTwo
-          (originCube d 0) s.1 N F) ^ 2) ≤
+          (originCube d 0) s.val N F) ^ 2) ≤
       ENNReal.ofReal ((d : ℝ) * ∑ i : Fin d, (P i) ^ 2) :=
         ENNReal.ofReal_le_ofReal hsquare_le
     _ = (d : ℝ≥0∞) * ∑ i : Fin d, ENNReal.ofReal ((P i) ^ 2) := by
@@ -225,7 +225,7 @@ private theorem ofReal_sq_vectorPartialSeminorm_le_mul_coordinateGagliardoEnergy
       simp
     _ ≤ (d : ℝ≥0∞) * ∑ i : Fin d,
         2 * 3 ^ d *
-          (Gagliardo.cubeGagliardoESeminorm (originCube d 0) s.1
+          (Gagliardo.cubeGagliardoESeminorm (originCube d 0) s.val
             (2 : ℝ≥0∞) (fun x => F x i)) ^ (2 : ℝ) := by
       exact mul_le_mul_right (Finset.sum_le_sum fun i _hi => hscalar i) _
     _ = ((d : ℝ≥0∞) * (2 * 3 ^ d)) * coordinateGagliardoEnergy s F := by

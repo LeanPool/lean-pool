@@ -42,7 +42,7 @@ open QED.TwoLoop.Enumeration (withSigmaK mem_withSigmaK IsInvolK lineData reachE
 `ClosedCrit`.** -/
 theorem closedCrit_of_order_five {N : ℕ} (κ : Fin N → Wick.VertexKind) (C : Contraction 1 1 κ)
     (h5 : ∑ t, (κ t).order = 5) (hA : ExternalsAttached C) (hV : VerticesConnected C)
-    (hL : loopCount C = 1) (hcyc : ¬ ∀ x, Equiv.Perm.SameCycle C.1.1 x (.inl 0)) :
+    (hL : loopCount C = 1) (hcyc : ¬ ∀ x, Equiv.Perm.SameCycle C.val.1 x (.inl 0)) :
     ClosedCrit C := by
   have hN : 0 < N := by
     rcases Nat.eq_zero_or_pos N with rfl | h
@@ -107,7 +107,7 @@ theorem oneLoopGoal (P : Params) {F : Type} [Fintype F] [DecidableEq F] (Φ : Le
       D.dm f 0 = D.dm (rep f) 0) :
     OneLoopGoal P Φ D := by
   intro N κ C h5 hA hV hL pOut pIn kIn _ αOut βIn μ
-  by_cases hcyc : ∀ x, Equiv.Perm.SameCycle C.1.1 x (.inl 0)
+  by_cases hcyc : ∀ x, Equiv.Perm.SameCycle C.val.1 x (.inl 0)
   · exact jointEnergyFirstIntegrable_openCt_five P Φ D hε κ C h5 hA hV hL hcyc pOut pIn kIn αOut
       βIn μ
   obtain ⟨h1, h2, h3, h4, h5'⟩ := closedCrit_of_order_five κ C h5 hA hV hL hcyc

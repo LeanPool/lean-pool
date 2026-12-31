@@ -54,7 +54,7 @@ theorem map_physical_topBlock_order_only_to_unit {m : ℕ} {a b : ℝ} (hab : a 
       exact mul_lt_mul_of_pos_left (hz (bridgeUnitTime hab u) (Fin.rev_lt_rev.mpr hij)) hr
     · intro hz t i j hij
       have h := hz (topBlockInverseClock hab t) (Fin.rev_lt_rev.mpr hij)
-      simpa only [T, ContinuousMap.smul_apply, smul_eq_mul, Fin.rev_rev,
+      simpa only [T, smul_apply, smul_eq_mul, Fin.rev_rev,
         bridgeTimeChange, ContinuousMap.comp_apply, bridgeUnitTime_topBlockInverseClock] using
         (mul_lt_mul_iff_right₀ hr).mp h
   have hG : G.map T = H := map_physical_topBlock_free_to_unit hab x y
@@ -141,7 +141,7 @@ theorem translated_scaled_wall {a b : ℝ} (hab : a < b) (wall : C(Set.Icc a b, 
   let w := (Real.sqrt 2)⁻¹ • wall.comp clock
   refine ⟨w, ?_, ?_, ?_⟩
   · ext u
-    simp only [w, bridgeTimeChange, ContinuousMap.comp_apply, ContinuousMap.smul_apply,
+    simp only [w, bridgeTimeChange, ContinuousMap.comp_apply, smul_apply,
       smul_eq_mul]
     congr 2
     apply Subtype.ext

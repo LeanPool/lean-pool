@@ -68,9 +68,9 @@ theorem regularised_smooth_L2_lineDerivative
       ((hDfL2.toLp (fun x => fderiv ℝ f x v) : ComplexVectorL2) :
         𝓢'(L2Vec3, ComplexVec3)) := by
   ext ψ i
-  have hψ : MemLp (ψ : L2Vec3 → ℂ) 2 volume := ψ.memLp 2 volume
+  have hψ : MemLp (ψ : L2Vec3 → ℂ) 2 volume := ψ.memLp 2 (by norm_num) volume
   have hψ' : MemLp (fun x : L2Vec3 => fderiv ℝ ψ x v) 2 volume := by
-    convert (∂_{v} ψ).memLp 2 volume using 1
+    convert (∂_{v} ψ).memLp 2 (by norm_num) volume using 1
     funext x
     exact SchwartzMap.lineDerivOp_apply_eq_fderiv v ψ x
   have hA : Integrable

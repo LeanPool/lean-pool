@@ -9,7 +9,6 @@ import stat
 import subprocess
 import sys
 import tarfile
-import zipfile
 from pathlib import Path
 
 import pytest
@@ -450,64 +449,46 @@ def test_duplicate_member_cannot_overwrite_shared_cache(repository: Path):
     assert output.stat().st_nlink == 1
 
 
-@pytest.mark.parametrize(
-    "name", [ci_artifacts.ARCHIVE_NAME, ci_artifacts.LEGACY_ARCHIVE_NAME]
-)
-def test_download_accepts_current_and_previous_compression(
-    repository: Path, monkeypatch, name: str
-) -> None:
-    """Documentation can consume builds produced on either side of the rollout."""
-    archive = repository / name
-    ci_artifacts.pack_build(repository, archive)
-    zipped = io.BytesIO()
-    with zipfile.ZipFile(zipped, "w") as bundle:
-        bundle.write(archive, arcname=name)
-    output = repository / ".lake/build/lib/lean/LeanPool.olean"
-    output.write_bytes(b"old")
-
+def _serve(monkeypatch, content: bytes) -> list[list[str]]:
+    """Answer the downloader's command with this file; return the commands seen."""
+    commands = []
     original_run = subprocess.run
 
-    def download(command, *, stdout, **kwargs):
-        if command[0] != "gh":
-            return original_run(command, stdout=stdout, **kwargs)
-        assert command == ["gh", "api", "repos/owner/repo/actions/artifacts/7/zip"]
-        stdout.write(zipped.getvalue())
+    def run(command, **kwargs):
+        if str(ci_artifacts.FETCH) not in command:
+            return original_run(command, **kwargs)
+        commands.append(command)
+        assert kwargs["check"] and kwargs["timeout"] >= 1800
+        assert kwargs["env"]["GITHUB_REPOSITORY"] == "owner/repo"
+        Path(command[-1]).write_bytes(content)
 
-    monkeypatch.setattr(subprocess, "run", download)
-    original_restore = ci_artifacts._restore_archive
+    monkeypatch.setattr(subprocess, "run", run)
+    return commands
 
-    def restore(root, payload):
-        downloads = list((root / ".lake").glob("lean-ci-download-*"))
-        assert len(downloads) == 1
-        assert [path.name for path in downloads[0].iterdir()] == ["artifact.zip"]
-        return original_restore(root, payload)
 
-    monkeypatch.setattr(ci_artifacts, "_restore_archive", restore)
+def test_download_installs_the_build_and_leaves_no_archive(
+    repository: Path, monkeypatch
+) -> None:
+    """One copy of the archive fits beside the build, and only while it is read."""
+    archive = repository / ci_artifacts.ARCHIVE_NAME
+    ci_artifacts.pack_build(repository, archive)
+    output = repository / ".lake/build/lib/lean/LeanPool.olean"
+    output.write_bytes(b"old")
+    commands = _serve(monkeypatch, archive.read_bytes())
+    assert ci_artifacts.FETCH.is_file()
     assert ci_artifacts.download_build(repository, "owner/repo", 7)
+    assert [command[2:4] for command in commands] == [["fetch", "7"]]
     assert output.read_bytes() == b"compiled"
     assert not list((repository / ".lake").glob("lean-ci-download-*"))
 
 
-@pytest.mark.parametrize(
-    "name", [ci_artifacts.ARCHIVE_NAME, ci_artifacts.LEGACY_ARCHIVE_NAME]
-)
-def test_download_rejects_truncated_payload(repository: Path, monkeypatch, name):
+def test_download_rejects_truncated_payload(repository: Path, monkeypatch):
     """Decompression must finish before streamed download replaces cached output."""
-    archive = repository / name
+    archive = repository / ci_artifacts.ARCHIVE_NAME
     ci_artifacts.pack_build(repository, archive)
-    zipped = io.BytesIO()
-    with zipfile.ZipFile(zipped, "w") as bundle:
-        bundle.writestr(name, archive.read_bytes()[:-8])
     output = repository / ".lake/build/lib/lean/LeanPool.olean"
     output.write_bytes(b"old")
-    original_run = subprocess.run
-
-    def download(command, *, stdout, **kwargs):
-        if command[0] != "gh":
-            return original_run(command, stdout=stdout, **kwargs)
-        stdout.write(zipped.getvalue())
-
-    monkeypatch.setattr(subprocess, "run", download)
+    _serve(monkeypatch, archive.read_bytes()[:-8])
     with pytest.raises((subprocess.SubprocessError, tarfile.TarError, EOFError)):
         ci_artifacts.download_build(repository, "owner/repo", 7)
     assert output.read_bytes() == b"old"

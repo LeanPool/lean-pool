@@ -39,7 +39,7 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {𝒯 : RegularityStructure 
 theorem regPi_single_mem_distributions (M : Model 𝒯 parabolicSemigroup) (x : ParabolicSpace)
     (i : ι) :
     (fun t z => M.regPi x (Pi.single i 1) t z) ∈ parabolicSemigroup.distributions :=
-  (M.pi x (Pi.single i 1)).2
+  (M.pi x (Pi.single i 1)).property
 
 end RegularityStructures
 

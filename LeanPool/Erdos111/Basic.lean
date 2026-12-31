@@ -132,7 +132,7 @@ theorem monoCount_congr {E : Finset (Sym2 V)} {τ τ' : V → Bool}
   congr 1
   refine Finset.filter_congr fun e he => ?_
   induction e using Sym2.ind with
-  | h a b => simp [mono, h _ he a (Sym2.mem_mk_left a b), h _ he b (Sym2.mem_mk_right a b)]
+  | mk a b => simp [mono, h _ he a (Sym2.mem_mk_left a b), h _ he b (Sym2.mem_mk_right a b)]
 
 open Classical in
 /-- The extension cost depends only on the signs off `S` at the ends of the edges. -/

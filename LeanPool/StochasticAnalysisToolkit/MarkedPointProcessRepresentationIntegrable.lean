@@ -439,7 +439,8 @@ theorem exists_martingale_mppRepresentation (hT : ∀ n, Measurable (T n))
   obtain ⟨W, hWm, hWi, hrep⟩ :=
     exists_condExp_mppRepresentation_of_integrable hT hZ hinc hatom hexpl (hM.integrable ⊤)
   refine ⟨W, hWm, hWi, fun t ht => ?_⟩
-  filter_upwards [hT0, hM.2 t ⊤ le_top, hM.2 0 ⊤ zero_le, hrep t ht,
+  filter_upwards [hT0, hM.condExp_ae_eq (i := t) (j := ⊤) le_top,
+    hM.condExp_ae_eq (i := 0) (j := ⊤) zero_le, hrep t ht,
     hrep 0 ENNReal.zero_ne_top] with ω h0 h1 h2 h3 h4
   rw [← h1, ← h2, h3 (h0 ▸ zero_le), h4 h0.le, mppCompensatedIntegral_Iic_zero (hinc ω), add_zero]
 

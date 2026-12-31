@@ -119,7 +119,7 @@ theorem matrixUnitaryFlagSaturation_isOpen (n : ℕ) (V : Set (SchurLowerIndex n
         _ = matrixUnitaryPhaseParameter n p * D := by rw [he]
         _ = _ := by rw [matrixUnitaryPhaseParameter, Matrix.mul_assoc]; rfl
   have hcoe : ContinuousAt (fun Z : Matrix.unitaryGroup (Fin n) ℂ => (Z : M)) U :=
-    continuous_subtype_val.continuousAt
+    continuous_subtypeVal.continuousAt
   filter_upwards [hcoe hevent] with Z hZ
   exact hZ Z.property
 

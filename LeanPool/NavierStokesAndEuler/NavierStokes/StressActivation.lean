@@ -10,6 +10,7 @@ public import LeanPool.NavierStokesAndEuler.NavierStokes.OutgoingSchedule
 public import LeanPool.NavierStokesAndEuler.NavierStokes.ParametricFlatFactor
 public import LeanPool.NavierStokesAndEuler.NavierStokes.ReferencePath
 import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 /-!
 # Actual initial stress activation

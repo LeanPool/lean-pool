@@ -177,7 +177,7 @@ theorem row_segment {c : SmoothRepresentation G V} (r s : X → V)
       (contDiff_fst.smul (ss.comp contDiff_snd))
   have hc (t : ℝ) (x : X) : SmoothFamilyAt m t x := .of_contDiffAt sm.contDiffAt
   have h := F.row_family (fun t : unitInterval => m t) (fun t => e t)
-    (fun t x => (hc t x).comp_param continuous_subtype_val.continuousAt)
+    (fun t x => (hc t x).comp_param continuous_subtypeVal.continuousAt)
     (fun t => ht t t.property) 0 1
   change F.rowDeg c (m 0) = F.rowDeg c (m 1) at h
   rw [← show m 0 = r by funext x; simp [m],

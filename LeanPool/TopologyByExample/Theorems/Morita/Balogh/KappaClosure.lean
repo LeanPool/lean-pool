@@ -128,7 +128,7 @@ theorem exists_kappa_closed_unary {κ : Cardinal.{u}} (hκ : ℵ₀ ≤ κ) (op 
   classical
   let op' : ι → Finset α → Set α := fun i F ↦ ⋃ a : F, op i a
   have hop' : ∀ i F, #(op' i F) ≤ κ := fun i F ↦
-    mk_iUnion_le_of_le hκ _ ((lt_aleph0_of_finite _).le.trans hκ) fun a ↦ hop i a
+    mk_iUnion_le_of_le hκ _ ((mk_lt_aleph0 _).le.trans hκ) fun a ↦ hop i a
   obtain ⟨M, hSM, hM, hcl⟩ := exists_kappa_closed hκ op' hι hop' hS
   refine ⟨M, hSM, hM, fun i a ha x hx ↦ hcl i {a} (by simpa using ha) ?_⟩
   exact mem_iUnion.2 ⟨⟨a, Finset.mem_singleton_self a⟩, hx⟩
@@ -141,7 +141,7 @@ theorem exists_kappa_closed_binary {κ : Cardinal.{u}} (hκ : ℵ₀ ≤ κ) (op
   classical
   let op' : ι → Finset α → Set α := fun i F ↦ ⋃ p : F × F, op i p.1 p.2
   have hop' : ∀ i F, #(op' i F) ≤ κ := fun i F ↦
-    mk_iUnion_le_of_le hκ _ ((lt_aleph0_of_finite _).le.trans hκ) fun p ↦ hop i _ _
+    mk_iUnion_le_of_le hκ _ ((mk_lt_aleph0 _).le.trans hκ) fun p ↦ hop i _ _
   obtain ⟨M, hSM, hM, hcl⟩ := exists_kappa_closed hκ op' hι hop' hS
   refine ⟨M, hSM, hM, fun i a ha b hb x hx ↦ hcl i {a, b} ?_ ?_⟩
   · simp [insert_subset_iff, ha, hb]

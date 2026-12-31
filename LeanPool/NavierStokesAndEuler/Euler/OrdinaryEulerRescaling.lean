@@ -28,7 +28,7 @@ def scaleTimeMap (S T c : ℝ) (hc : 0 ≤ c) (hct : c * T ≤ S) :
     C(Icc (0 : ℝ) T,Icc (0 : ℝ) S) where
   toFun t := ⟨c*t,mul_nonneg hc t.property.1,
     (mul_le_mul_of_nonneg_left t.property.2 hc).trans hct⟩
-  continuous_toFun := (continuous_subtype_val.const_mul c).subtype_mk _
+  continuous_toFun := (continuous_subtypeVal.const_mul c).subtype_mk _
 
 @[simp] theorem scaleTimeMap_val (S T c : ℝ) (hc : 0 ≤ c) (hct : c * T ≤ S)
     (t : Icc (0 : ℝ) T) : ((scaleTimeMap S T c hc hct t) : ℝ)=c*t := rfl

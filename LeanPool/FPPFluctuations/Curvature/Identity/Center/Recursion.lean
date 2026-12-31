@@ -149,7 +149,7 @@ abbrev CenterStepInput (μ : PtNorm 1) (q E c₂ K p e B D us ρ₂ Ci H : ℝ) 
                     D * ((1 + Y) ^ p + a ^ 2) * scaleU μ l t ≤ us →
                       (|w₁| ≤ us * l →
                           |w₂| ≤ us * l →
-                            (1 - 3 * e) * profileK μ t l w₁ - (2 * Err + 2 * μ.1 (pt2 0 1)) ≤ A₁ ∧
+                            (1 - 3 * e) * profileK μ t l w₁ - (2 * Err + 2 * μ.val (pt2 0 1)) ≤ A₁ ∧
                               (1 - 3 * e) * profileK μ t l w₂ - Err ≤ A₂) →
                         (∀ (E₁ E₂ E₃ b : ℝ),
                             0 ≤ E₁ →

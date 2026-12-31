@@ -39,11 +39,11 @@ private theorem measure_all_sites_in_set_on_finset
     (environmentLaw μ) {ω : Environment | ∀ z ∈ S, ω z ∈ A} = μ A ^ S.card := by
   classical
   let I := {z : Lattice // z ∈ S}
-  let coords : Environment → I → ℝ := fun ω z => ω z.1
+  let coords : Environment → I → ℝ := fun ω z => ω z.val
   let rectangle : Set (I → ℝ) := Set.univ.pi fun _ => A
   have hIcard : Fintype.card I = S.card := Fintype.card_coe S
   have hcoords : Measurable coords :=
-    measurable_pi_iff.mpr fun z => measurable_environment_eval z.1
+    measurable_pi_iff.mpr fun z => measurable_environment_eval z.val
   have hrectangle : MeasurableSet rectangle := by
     exact MeasurableSet.univ_pi fun _ => hA
   have hpre : coords ⁻¹' rectangle = {ω : Environment | ∀ z ∈ S, ω z ∈ A} := by
@@ -54,9 +54,9 @@ private theorem measure_all_sites_in_set_on_finset
     · intro h z hz
       exact h ⟨z, hz⟩
     · intro h z
-      exact h z.1 z.2
+      exact h z.val z.property
   have hlaw := environmentLaw_map_finite_coordinates μ
-    (fun z : I => z.1) (fun z z' h => Subtype.ext h)
+    (fun z : I => z.val) (fun z z' h => Subtype.ext h)
   calc
     (environmentLaw μ) {ω : Environment | ∀ z ∈ S, ω z ∈ A} =
         (environmentLaw μ).map coords rectangle := by

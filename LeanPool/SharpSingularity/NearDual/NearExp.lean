@@ -608,7 +608,7 @@ theorem half_pow_floor_le (x : ℝ) :
     (1 / 2 : ℝ) ^ ⌊x⌋₊ ≤ 2 * Real.exp (-(Real.log 2) * x) := by
   have hl : 0 < Real.log 2 := Real.log_pos (by norm_num)
   have h1 : (1 / 2 : ℝ) ^ ⌊x⌋₊ = Real.exp (⌊x⌋₊ * -(Real.log 2)) := by
-    rw [Real.exp_nat_mul, Real.exp_neg, Real.exp_log (by norm_num)]; norm_num
+    rw [Real.exp_natCast_mul, Real.exp_neg, Real.exp_log (by norm_num)]; norm_num
   have h2 : x - 1 < (⌊x⌋₊ : ℝ) := Nat.sub_one_lt_floor x
   rw [h1]
   calc Real.exp (⌊x⌋₊ * -(Real.log 2)) ≤ Real.exp ((x - 1) * -(Real.log 2)) :=

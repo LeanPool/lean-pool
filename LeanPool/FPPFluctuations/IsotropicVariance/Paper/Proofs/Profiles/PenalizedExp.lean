@@ -256,7 +256,8 @@ theorem isOs_sup_penalized {Ω β : Type*} [MeasurableSpace Ω] [MeasurableSpace
   have hsum : ∑ k ∈ S, ∏ i : Fin M, (2 * Real.exp (-pen k i)) ≤ (2 * gaussSum1 c ^ m) ^ M :=
     sum_prod_two_exp_le hc S
   have hconst : Real.exp (-(M * penaltyLog c m)) * (2 * gaussSum1 c ^ m) ^ M = 1 := by
-    rw [← exp_penaltyLog hc m, ← Real.exp_nat_mul, ← Real.exp_add, neg_add_cancel, Real.exp_zero]
+    rw [← exp_penaltyLog hc m, ← Real.exp_natCast_mul, ← Real.exp_add, neg_add_cancel,
+        Real.exp_zero]
   calc ∫⁻ ω, ENNReal.ofReal (Real.exp ((S.sup' hS (fun k => A k ω) -
         θ * M * penaltyLog c m) / θ)) ∂P
       ≤ ∫⁻ ω, ENNReal.ofReal (Real.exp (-(M * penaltyLog c m))) *

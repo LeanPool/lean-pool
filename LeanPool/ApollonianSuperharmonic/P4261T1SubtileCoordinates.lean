@@ -103,7 +103,7 @@ private theorem hsuppliedCentroid :
         ∀ (q : Fin 4 → CircleCoordinates), ∀ (cfg : BandOrderedGeneralConfiguration q), ∀ (C₀ :
             BandCircle), ∀ (T₀ : ProtoTile), ∀ (cert : BandOrderedGeneralLayoutCertificate q cfg
             C₀ T₀), ∀ (T : ProtoTile), ∀ (q' : Fin (4 : ℕ) → CircleCoordinates), ∀ (i' : Fin (3 :
-            ℕ)), ∀ (s : Fin (4 : ℕ)), (q' (0 : Fin (4 : ℕ)) = C₀.1.1) → ((TileCentroid T -
+            ℕ)), ∀ (s : Fin (4 : ℕ)), (q' (0 : Fin (4 : ℕ)) = C₀.val.val) → ((TileCentroid T -
             TileCentroid T₀ = (1 / 2 : ℝ) • GaussianRealPoint ((⟨(0 : ℤ), (1 : ℤ)⟩ : GaussianInt)
             ^ (↑s : ℕ) * (BandVectors.1 (q' i'.succ) (q' (0 : Fin (4 : ℕ))) + BandVectors.1 (q'
             (0 : Fin (4 : ℕ))) (q' i'.succ)))) → (∀ (r : Fin (3 : ℕ)),
@@ -166,13 +166,14 @@ private theorem hbandT :
       classical
       exact
         ∀ (q : Fin 4 → CircleCoordinates), ∀ (C : BandCircle), ∀ (T : ProtoTile), ∀ (h :
-            PartialOdometer), (TileOdometer C.1.1 T h) → (∀ (q' : Fin (4 : ℕ) →
-            CircleCoordinates), ∀ (i' : Fin (3 : ℕ)), (q' i'.succ = C.1.1) → (∀ (r : Fin (3 : ℕ)),
+            PartialOdometer), (TileOdometer C.val.val T h) → (∀ (q' : Fin (4 : ℕ) →
+            CircleCoordinates), ∀ (i' : Fin (3 : ℕ)), (q' i'.succ = C.val.val) →
+            (∀ (r : Fin (3 : ℕ)),
         let j : Fin 3 := i' + r
         (q' i'.succ = q j.succ) → (BandPrototile (q j.succ) T))) ) := by
   classical
   intro q C T h hchild q' i' hqi r j hparent
-  have heq : C.1.1 = q j.succ := hqi.symm.trans hparent
+  have heq : C.val.val = q j.succ := hqi.symm.trans hparent
   rw [← heq]
   exact TileOdometerBandPrototile _ _ _ hchild
 
@@ -258,7 +259,7 @@ private theorem hdomain :
         ∀ (q : Fin 4 → CircleCoordinates), ∀ (cfg : BandOrderedGeneralConfiguration q), ∀ (C₀ :
             BandCircle), ∀ (T₀ : ProtoTile), ∀ (cert : BandOrderedGeneralLayoutCertificate q cfg
             C₀ T₀), ∀ (C : BandCircle), ∀ (T : ProtoTile), ∀ (h : PartialOdometer), (TileOdometer
-            C.1.1 T h) → (∀ (i' : Fin (3 : ℕ)), ∀ (s : Fin (4 : ℕ)), ∀ (r : Fin (3 : ℕ)),
+            C.val.val T h) → (∀ (i' : Fin (3 : ℕ)), ∀ (s : Fin (4 : ℕ)), ∀ (r : Fin (3 : ℕ)),
         let j : Fin 3 := i' + r
         let makeIndex : Fin 3 → Fin 4 → PeriodicSubtileIndex := SubtileRowIndices.source
         let a : PeriodicSubtileIndex := makeIndex j s
@@ -269,7 +270,7 @@ private theorem hdomain :
   intro q cfg C₀ T₀ cert C T h hchild i' s r j makeIndex a hfoot
   calc
     (h.domain : Set GaussianInt) = FootprintVertices T :=
-      PositiveCurvatureTileOdometerDomain C.1.1 T h C.property hchild
+      PositiveCurvatureTileOdometerDomain C.val.val T h C.property hchild
     _ = FootprintVertices (SubtileOccurrenceInterpretation cert.P cert.u cert.v a) := hfoot
 
 private theorem hcircle :
@@ -277,7 +278,8 @@ private theorem hcircle :
       classical
       exact
         ∀ (q : Fin 4 → CircleCoordinates), ∀ (C : BandCircle), ∀ (q' : Fin (4 : ℕ) →
-            CircleCoordinates), ∀ (i' : Fin (3 : ℕ)), ∀ (s : Fin (4 : ℕ)), (q' i'.succ = C.1.1) →
+            CircleCoordinates), ∀ (i' : Fin (3 : ℕ)), ∀ (s : Fin (4 : ℕ)),
+            (q' i'.succ = C.val.val) →
             (∀ (r : Fin (3 : ℕ)),
         let j : Fin 3 := i' + r
         (q' i'.succ = q j.succ) → (
@@ -285,7 +287,7 @@ private theorem hcircle :
         let a : PeriodicSubtileIndex := makeIndex j s
         let slot : SixSubtileLabel → Fin 3 × Bool := SubtileRowIndices.labelSlot
         ((slot a.label).1 = j ∧ (slot a.label).2 = (if a.label = .A ∨ a.label = .C ∨ a.label = .E
-            then true else false)) → (C.1.1 = q (slot a.label).1.succ))) ) := by
+            then true else false)) → (C.val.val = q (slot a.label).1.succ))) ) := by
   classical
   intro q C q' i' s hqi r j hparent makeIndex a slot hslot
   rw [hslot.1]

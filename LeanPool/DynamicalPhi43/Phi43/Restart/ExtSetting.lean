@@ -36,27 +36,27 @@ variable {κ : Kappa} {N : ℕ} {M' : Model (phi43RegularityStructureF κ) parab
 
 /-- The non-polynomial `Ξ`-free symbols of degree `< κ`. -/
 @[expose] def ExtSource (κ : Kappa) (i : SymbolF) : Prop :=
-  ∃ τ : Symbol, i = .old τ ∧ τ ≠ .noise ∧ τ ≠ .one ∧ homogeneity κ τ < κ.1
+  ∃ τ : Symbol, i = .old τ ∧ τ ≠ .noise ∧ τ ≠ .one ∧ homogeneity κ τ < κ.val
 
 theorem old_one_mem_range : SymbolF.old .one ∈ Set.range (phi43PolynomialSectorF κ).emb := by
   obtain ⟨k, hk⟩ := (phi43QuadraticPolyEmb_range Symbol.one).2 (Or.inl rfl)
   exact ⟨k, by change SymbolF.old (phi43QuadraticPolyEmb k) = _; rw [hk]⟩
 
 theorem ExtSource.mem {i : SymbolF} (h : ExtSource κ i) :
-    (Pi.single i 1 : SymbolF → ℝ) ∈ blockSpan phi43XiFreeF ∧ phi43DegreeF κ i < κ.1 := by
+    (Pi.single i 1 : SymbolF → ℝ) ∈ blockSpan phi43XiFreeF ∧ phi43DegreeF κ i < κ.val := by
   obtain ⟨τ, rfl, hn, -, hd⟩ := h
   exact ⟨Submodule.subset_span ⟨.old τ, by simpa [phi43XiFreeF] using hn, rfl⟩, hd⟩
 
-theorem extSetting (hN : 3 ≤ N) (hreal : M'.IsRealisingP (annKernel0C N) κ.1
+theorem extSetting (hN : 3 ≤ N) (hreal : M'.IsRealisingP (annKernel0C N) κ.val
       (phi43PolynomialSectorF κ) phi43IntegrationF (blockSpan phi43XiFreeF))
     (hgr : ∃ (C' C'' : ℝ) (ρP ρG : ParabolicSpace → ℝ) (p q : ℝ),
-      M'.GrowthModel κ.1 C' C'' ρP ρG p q)
-    {CPi CGam₁ : ℝ} (hCPi : 0 ≤ CPi) (hPi : M'.PiBoundOn κ.1 CPi hairerTimeWindow)
-    (hGam : M'.GammaBoundNearOn κ.1 CGam₁ 1 hairerTimeWindow) :
-    M'.ExtSettingWNear (annKernel0C N) N κ.1 (phi43PolynomialSectorF κ) phi43IntegrationF
+      M'.GrowthModel κ.val C' C'' ρP ρG p q)
+    {CPi CGam₁ : ℝ} (hCPi : 0 ≤ CPi) (hPi : M'.PiBoundOn κ.val CPi hairerTimeWindow)
+    (hGam : M'.GammaBoundNearOn κ.val CGam₁ 1 hairerTimeWindow) :
+    M'.ExtSettingWNear (annKernel0C N) N κ.val (phi43PolynomialSectorF κ) phi43IntegrationF
       (blockSpan phi43XiFreeF) CPi (gammaChainConst (Fintype.card SymbolF) CGam₁ 16) := by
-  have hk : 0 < κ.1 := κ.2.1
-  have hk' : κ.1 < 1 / 16 := κ.2.2
+  have hk : 0 < κ.val := κ.property.1
+  have hk' : κ.val < 1 / 16 := κ.property.2
   exact
   { profile := shellProfile_annKernel0C N
     realising := hreal

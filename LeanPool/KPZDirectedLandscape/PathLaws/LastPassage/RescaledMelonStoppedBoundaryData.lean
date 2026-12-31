@@ -30,12 +30,12 @@ theorem rescaledMelonStoppingExterior_complement_measurable {N : ℕ}
         inferInstance] {X | left X ≤ l ∧ r ≤ right X})
     (i : {i // i ∉ I}) :
     Measurable[rescaledMelonStoppingExterior I A B left right hstop]
-      (fun X => X i.1) := by
+      (fun X => X i.val) := by
   -- On every containment event the complementary path is an observed coordinate.
   intro S hS l r hl hlr hr
   have hcoord : Measurable[MeasurableSpace.comap
       (rescaledMelonSubwindowObserve I A B l r) inferInstance]
-      (fun X => X i.1) := by
+      (fun X => X i.val) := by
     have hobs : Measurable[MeasurableSpace.comap
         (rescaledMelonSubwindowObserve I A B l r) inferInstance]
         (rescaledMelonSubwindowObserve I A B l r) := measurable_iff_comap_le.mpr le_rfl
@@ -57,7 +57,7 @@ theorem measurable_rescaledMelonAffineReadout_joint {Ω : Type*} [MeasurableSpac
         rescaledMelonAffineReadout z.1 z.2 u) := by
     change Continuous (fun z : C(Set.Icc A B, ℝ) ×
       {p : ℝ × ℝ // A ≤ p.1 ∧ p.1 ≤ p.2 ∧ p.2 ≤ B} =>
-      z.1 ⟨z.2.1.1 + (z.2.1.2 - z.2.1.1) * u.1, _⟩)
+      z.1 ⟨z.2.val.1 + (z.2.val.2 - z.2.val.1) * u.val, _⟩)
     fun_prop
   exact hc.measurable.comp (hX.prodMk hp)
 
@@ -74,7 +74,7 @@ theorem rescaledMelonStoppingExterior_lowerWall_measurable {N k : ℕ}
         (rescaledMelonSubwindowObserve (rescaledMelonTopBlock N k) A B l r)
         inferInstance] {X | left X ≤ l ∧ r ≤ right X}) :
     Measurable[rescaledMelonStoppingExterior (rescaledMelonTopBlock N k) A B left right hstop]
-      (fun X => rescaledMelonAffineReadout (X (rescaledMelonLowerRow hproper).1)
+      (fun X => rescaledMelonAffineReadout (X (rescaledMelonLowerRow hproper).val)
         ⟨(left X, right X), (hguard X).1.le, (hguard X).2.1.le, (hguard X).2.2.le⟩) := by
   -- The endpoints and the entire complementary row are stopped-measurable.
   let : MeasurableSpace (Fin (N + 1) → C(Set.Icc A B, ℝ)) := rescaledMelonStoppingExterior
@@ -101,7 +101,7 @@ theorem rescaledMelonStoppingInterior_readout_measurable {N k : ℕ}
         (rescaledMelonSubwindowObserve (rescaledMelonTopBlock N k) A B l r)
         inferInstance] {X | left X ≤ l ∧ r ≤ right X}) :
     Measurable (fun (X : Fin (N + 1) → C(Set.Icc A B, ℝ)) (i : Fin k) => rescaledMelonAffineReadout
-      (X (rescaledMelonTopRow hk i).1)
+      (X (rescaledMelonTopRow hk i).val)
       ⟨(left X, right X), (hguard X).1.le, (hguard X).2.1.le, (hguard X).2.2.le⟩) := by
   -- The stopped endpoint field lies inside the ambient field.
   let I := rescaledMelonTopBlock N k
@@ -115,7 +115,7 @@ theorem rescaledMelonStoppingInterior_readout_measurable {N k : ℕ}
   apply Measurable.of_eval
   intro i
   have hx : Measurable (fun X : Fin (N + 1) → C(Set.Icc A B, ℝ) =>
-      X (rescaledMelonTopRow hk i).1) := measurable_pi_apply _
+      X (rescaledMelonTopRow hk i).val) := measurable_pi_apply _
   apply measurable_rescaledMelonAffineReadout_joint _ _ hx
   exact Measurable.subtype_mk (hl.prodMk hr)
 
@@ -131,7 +131,7 @@ theorem rescaledMelonStoppingExterior_leftValue_measurable {N : ℕ}
         inferInstance] {X | left X ≤ l ∧ r ≤ right X})
     (i : {i // i ∈ I}) :
     Measurable[rescaledMelonStoppingExterior I A B left right hstop]
-      (fun X => X i.1 ⟨left X, (hguard X).1.le,
+      (fun X => X i.val ⟨left X, (hguard X).1.le,
         ((hguard X).2.1.trans (hguard X).2.2).le⟩) := by
   classical
   intro S hS l r hl hlr hr
@@ -160,7 +160,7 @@ theorem rescaledMelonStoppingExterior_leftValue_measurable {N : ℕ}
     (measurable_pi_apply i).comp (measurable_fst.comp hobs)
   have heval : Measurable (fun X => (rescaledMelonSubwindowObserve I A B l r X).1 i (y X)) := by
     exact continuous_eval.measurable.comp (hrow.prodMk hy)
-  have heq : (fun X => X i.1 ⟨left X, (hguard X).1.le,
+  have heq : (fun X => X i.val ⟨left X, (hguard X).1.le,
       ((hguard X).2.1.trans (hguard X).2.2).le⟩) ⁻¹' S ∩ E =
       (fun X => (rescaledMelonSubwindowObserve I A B l r X).1 i (y X)) ⁻¹' S ∩ E := by
     ext X
@@ -185,7 +185,7 @@ theorem rescaledMelonStoppingExterior_rightValue_measurable {N : ℕ}
         inferInstance] {X | left X ≤ l ∧ r ≤ right X})
     (i : {i // i ∈ I}) :
     Measurable[rescaledMelonStoppingExterior I A B left right hstop]
-      (fun X => X i.1 ⟨right X, ((hguard X).1.trans (hguard X).2.1).le,
+      (fun X => X i.val ⟨right X, ((hguard X).1.trans (hguard X).2.1).le,
         (hguard X).2.2.le⟩) := by
   classical
   intro S hS l r hl hlr hr
@@ -215,7 +215,7 @@ theorem rescaledMelonStoppingExterior_rightValue_measurable {N : ℕ}
     (measurable_pi_apply i).comp (measurable_fst.comp hobs)
   have heval : Measurable (fun X => (rescaledMelonSubwindowObserve I A B l r X).1 i (y X)) := by
     exact continuous_eval.measurable.comp (hrow.prodMk hy)
-  have heq : (fun X => X i.1 ⟨right X, ((hguard X).1.trans (hguard X).2.1).le,
+  have heq : (fun X => X i.val ⟨right X, ((hguard X).1.trans (hguard X).2.1).le,
       (hguard X).2.2.le⟩) ⁻¹' S ∩ E =
       (fun X => (rescaledMelonSubwindowObserve I A B l r X).1 i (y X)) ⁻¹' S ∩ E := by
     ext X
@@ -240,9 +240,9 @@ theorem rescaledMelonStoppingExterior_endpointVectors_measurable {N k : ℕ}
         (rescaledMelonSubwindowObserve (rescaledMelonTopBlock N k) A B l r)
         inferInstance] {X | left X ≤ l ∧ r ≤ right X}) :
     Measurable[rescaledMelonStoppingExterior (rescaledMelonTopBlock N k) A B left right hstop]
-      (fun X => (fun i : Fin k => X (rescaledMelonTopRow hk i).1
+      (fun X => (fun i : Fin k => X (rescaledMelonTopRow hk i).val
         ⟨left X, (hguard X).1.le, ((hguard X).2.1.trans (hguard X).2.2).le⟩,
-        fun i : Fin k => X (rescaledMelonTopRow hk i).1
+        fun i : Fin k => X (rescaledMelonTopRow hk i).val
         ⟨right X, ((hguard X).1.trans (hguard X).2.1).le, (hguard X).2.2.le⟩)) := by
   -- Assemble the two finite vectors from their stopped-measurable coordinates.
   let : MeasurableSpace (Fin (N + 1) → C(Set.Icc A B, ℝ)) :=

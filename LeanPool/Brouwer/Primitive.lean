@@ -1391,41 +1391,41 @@ omit [Inhabited T] in
 /-- The induced subgraph on the vertices reachable from a fixed base vertex. -/
 def reachableComponentGraph {α : Type*} (G : SimpleGraph α) (v₀ : α) :
     SimpleGraph {v : α // G.Reachable v₀ v} where
-  Adj a b := G.Adj a.1 b.1
-  symm := ⟨fun a b h => G.symm.symm a.1 b.1 h⟩
-  loopless := ⟨fun a h => G.loopless.1 a.1 h⟩
+  Adj a b := G.Adj a.val b.val
+  symm := ⟨fun a b h => G.symm.symm a.val b.val h⟩
+  loopless := ⟨fun a h => G.loopless.irrefl a.val h⟩
 
 omit [Inhabited T] in
 lemma reachableComponentGraph_degree_eq
     {α : Type*} [Fintype α] (G : SimpleGraph α) (v₀ : α)
     (x : {v : α // G.Reachable v₀ v}) :
-    (reachableComponentGraph G v₀).degree x = G.degree x.1 := by
+    (reachableComponentGraph G v₀).degree x = G.degree x.val := by
   classical
   let H : SimpleGraph {v : α // G.Reachable v₀ v} := reachableComponentGraph G v₀
-  change H.degree x = G.degree x.1
+  change H.degree x = G.degree x.val
   have hImage :
-      (H.neighborFinset x).image (fun y : {v : α // G.Reachable v₀ v} => y.1) =
-        G.neighborFinset x.1 := by
+      (H.neighborFinset x).image (fun y : {v : α // G.Reachable v₀ v} => y.val) =
+        G.neighborFinset x.val := by
     ext y
     constructor
     · intro hy
       rcases Finset.mem_image.mp hy with ⟨z, hz, rfl⟩
-      exact (SimpleGraph.mem_neighborFinset G x.1 z.1).2
+      exact (SimpleGraph.mem_neighborFinset G x.val z.val).2
         ((SimpleGraph.mem_neighborFinset H x z).1 hz)
     · intro hy
-      have hAdj : G.Adj x.1 y := (SimpleGraph.mem_neighborFinset G x.1 y).1 hy
+      have hAdj : G.Adj x.val y := (SimpleGraph.mem_neighborFinset G x.val y).1 hy
       have hReachY : G.Reachable v₀ y := by
-        rcases x.2 with ⟨p⟩
+        rcases x.property with ⟨p⟩
         exact ⟨p.concat hAdj⟩
       exact Finset.mem_image.mpr
         ⟨⟨y, hReachY⟩, (SimpleGraph.mem_neighborFinset H x ⟨y, hReachY⟩).2 hAdj, rfl⟩
   calc
     H.degree x = (H.neighborFinset x).card := rfl
-    _ = ((H.neighborFinset x).image (fun y : {v : α // G.Reachable v₀ v} => y.1)).card := by
+    _ = ((H.neighborFinset x).image (fun y : {v : α // G.Reachable v₀ v} => y.val)).card := by
       rw [Finset.card_image_of_injOn]
       simp_all
-    _ = (G.neighborFinset x.1).card := by rw [hImage]
-    _ = G.degree x.1 := rfl
+    _ = (G.neighborFinset x.val).card := by rw [hImage]
+    _ = G.degree x.val := rfl
 
 theorem scarfAlgorithmTrace_exists (c : T → I) (i : I) :
     Nonempty (ScarfAlgorithmTrace (IST := IST) c i) := by
@@ -1449,42 +1449,42 @@ theorem scarfAlgorithmTrace_exists (c : T → I) (i : I) :
   have hOddOutside : Odd (H.degree outsideSub) := by rw [hOutsideSubDegree]; exact odd_one
   obtain ⟨w, hwNe, hwOdd⟩ :=
     SimpleGraph.exists_ne_odd_degree_of_exists_odd_degree H outsideSub hOddOutside
-  have hwOddG : Odd (G.degree w.1) := by
+  have hwOddG : Odd (G.degree w.val) := by
     rw [← reachableComponentGraph_degree_eq G outside w]
     exact hwOdd
-  have hwLe : G.degree w.1 ≤ 2 := by
+  have hwLe : G.degree w.val ≤ 2 := by
     exact (GiPathStructure_of_degreeCharacterization
-      (IST := IST) (GiDegreeCharacterization_holds (IST := IST) c i)).2 w.1
-  have hwDegreeOne : G.degree w.1 = 1 := by
+      (IST := IST) (GiDegreeCharacterization_holds (IST := IST) c i)).2 w.val
+  have hwDegreeOne : G.degree w.val = 1 := by
     rcases hwOddG with ⟨k, hk⟩
     omega
-  have hwGiDegreeOne : GiDegree (IST := IST) c i w.1 = 1 := by
+  have hwGiDegreeOne : GiDegree (IST := IST) c i w.val = 1 := by
     rw [← hwDegreeOne]
     rfl
-  have hwEndpoint : GiEndpoint (IST := IST) c i w.1 :=
+  have hwEndpoint : GiEndpoint (IST := IST) c i w.val :=
     ⟨giVertex_of_GiDegree_eq_one (IST := IST) hwGiDegreeOne, hwGiDegreeOne⟩
-  have hwEndpointKind := (GiDegreeCharacterization_holds (IST := IST) c i).2 w.1 |>.mp hwEndpoint
-  have hwColorful : IST.isColorful c w.1.1 w.1.2 := by
+  have hwEndpointKind := (GiDegreeCharacterization_holds (IST := IST) c i).2 w.val |>.mp hwEndpoint
+  have hwColorful : IST.isColorful c w.val.1 w.val.2 := by
     rcases hwEndpointKind with hOutside | hColorful
     · have hwEqOutside := outsideDoor_endpoint_cell_eq_slackBoundary
         (IST := IST) hOutside.1 hOutside.2
       have hwEq : w = outsideSub := by
         apply Subtype.ext
-        change w.1 = outside
+        change w.val = outside
         simpa [outside] using hwEqOutside
       exact False.elim (hwNe hwEq)
     · exact hColorful
-  let X : Finset (ExtendedGoods T I) := toPrimitiveSet (I := I) w.1.1 w.1.2
-  have hRoom : IST.isRoom w.1.1 w.1.2 := IST.room_of_colorful hwColorful
+  let X : Finset (ExtendedGoods T I) := toPrimitiveSet (I := I) w.val.1 w.val.2
+  have hRoom : IST.isRoom w.val.1 w.val.2 := IST.room_of_colorful hwColorful
   have hPrim : isPrimitive (IST := IST) X := room_to_primitive hRoom
   have hFull :
       X.image (extendedColoring (T := T) (I := I) c) = (Finset.univ : Finset I) :=
     (full_color_primitive_iff_colorful_room c hRoom).2 hwColorful
   apply scarfAlgorithmTrace_of_reachable_fullyColoredPrimitive (IST := IST) ⟨hPrim, hFull⟩
-  have hReach : G.Reachable outside w.1 := w.2
+  have hReach : G.Reachable outside w.val := w.property
   rcases hReach with ⟨p⟩
   change (GiGraph (IST := IST) c i).Reachable outside (associatedCell (T := T) (I := I) X)
-  have hAssoc : associatedCell (T := T) (I := I) X = w.1 := by
+  have hAssoc : associatedCell (T := T) (I := I) X = w.val := by
     simp [X, associatedCell]
   rw [hAssoc]
   exact ⟨p⟩
@@ -1640,7 +1640,7 @@ noncomputable def utilityImageEquiv [Inhabited I] (u : I → T → ℝ)
     (hu : UtilityRealization (IST := IST) u) :
     T ≃ {v : I → ℝ // v ∈ utilityImage (T := T) (I := I) u} where
   toFun x := ⟨utilityVector (I := I) u x, by simp [utilityImage]⟩
-  invFun v := Classical.choose (Finset.mem_image.mp v.2)
+  invFun v := Classical.choose (Finset.mem_image.mp v.property)
   left_inv x := by
     have hmem : (utilityVector (I := I) u x) ∈ utilityImage (T := T) (I := I) u := by
       simp [utilityImage]
@@ -1801,7 +1801,7 @@ noncomputable def extendedCoordinateEquivCoordinateEnlargedSet
   toFun z := ⟨extendedCoordinatePoint (T := T) (I := I) u M z,
     extendedCoordinatePoint_mem_coordinateEnlargedSet u M z⟩
   invFun v := Classical.choose
-    (coordinateEnlargedSet_exists_preimage (T := T) (I := I) u M v.2)
+    (coordinateEnlargedSet_exists_preimage (T := T) (I := I) u M v.property)
   left_inv z := by
     apply extendedCoordinatePoint_injective_of_realization (IST := IST) hu hM
     exact Classical.choose_spec
@@ -1811,7 +1811,7 @@ noncomputable def extendedCoordinateEquivCoordinateEnlargedSet
     ext j
     exact congrFun
       (Classical.choose_spec
-        (coordinateEnlargedSet_exists_preimage (T := T) (I := I) u M v.2)) j
+        (coordinateEnlargedSet_exists_preimage (T := T) (I := I) u M v.property)) j
 
 omit [Inhabited T] [Fintype T] [Fintype I] [DecidableEq T] IST in
 @[simp] lemma extendedCoordinatePoint_good (u : I → T → ℝ) (M : I → ℝ) (x : T) :

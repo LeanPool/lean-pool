@@ -937,8 +937,8 @@ def transportProperCone (Cost : m → n → ℝ) :
           simp_rw [mul_add, Finset.sum_add_distrib]; ring
       smul_mem' := by
         rintro c x ⟨P, s, hP, hs, rfl⟩
-        refine ⟨(c : ℝ) • P, (c : ℝ) • s, fun i j => mul_nonneg c.2 (hP i j),
-          mul_nonneg c.2 hs, ?_⟩
+        refine ⟨(c : ℝ) • P, (c : ℝ) • s, fun i j => mul_nonneg c.val_nonneg (hP i j),
+          mul_nonneg c.val_nonneg hs, ?_⟩
         refine Prod.ext (funext fun i => ?_) (Prod.ext (funext fun j => ?_) ?_)
         · change (c : ℝ) * (∑ j, P i j) = ∑ j, (c : ℝ) * P i j
           rw [Finset.mul_sum]
@@ -1222,7 +1222,7 @@ theorem finiteRange_transportation_dual
       · intro h; exact absurd (Finset.mem_attach _ _) h
     · rw [dite_eq_right hx]
       refine (Finset.sum_eq_zero fun i _ => ?_).symm
-      rw [ite_eq_right (fun (h : x = (↑i : α)) => hx (h.symm ▸ i.2))]
+      rw [ite_eq_right (fun (h : x = (↑i : α)) => hx (h.symm ▸ i.property))]
   have hvlift_eq : vlift = fun y => ∑ j ∈ hSfin.toFinset.attach,
       Set.indicator {(j : α)} (fun _ => v j) y := by
     funext y
@@ -1234,7 +1234,7 @@ theorem finiteRange_transportation_dual
       · intro h; exact absurd (Finset.mem_attach _ _) h
     · rw [dite_eq_right hy]
       refine (Finset.sum_eq_zero fun j _ => ?_).symm
-      rw [ite_eq_right (fun (h : y = (↑j : α)) => hy (h.symm ▸ j.2))]
+      rw [ite_eq_right (fun (h : y = (↑j : α)) => hy (h.symm ▸ j.property))]
   have hulift_meas : Measurable ulift := by
     rw [hulift_eq]
     exact Finset.measurable_sum _ fun i _ =>

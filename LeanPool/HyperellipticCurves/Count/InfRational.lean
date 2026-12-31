@@ -171,7 +171,7 @@ theorem encard_inter_residueDisk_le_inf
   have hpar : ∀ P ∈ D, ∃ z, ∃ hz : z ∈ maximalIdeal O,
       diskPointInf C.f C.monic_f hodd hz = P := fun P hP ↦ by
     obtain ⟨z, hz⟩ := diskPointInf_surjective C.f C.monic_f hodd (mem_residueDisk.mp hP.2)
-    exact ⟨z.1, z.2, hz⟩
+    exact ⟨z.val, z.property, hz⟩
   choose! ζ hζm hζP using hpar
   have hinjζ : Set.InjOn ζ D := fun P hP Q hQ h ↦ by
     rw [← hζP P hP, ← hζP Q hQ, diskPointInf_congr C.monic_f hodd (hζm P hP) (hζm Q hQ) h]

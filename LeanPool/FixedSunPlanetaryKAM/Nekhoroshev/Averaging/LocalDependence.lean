@@ -55,16 +55,16 @@ theorem continuousOn_intervalIntegral_param {V : Type*} [NormedAddCommGroup V] [
       g (Set.projIcc (-a) a (neg_le_self ha) q.2 : ℝ) (q.1 : ℝ × E).2 := by
     refine hg.comp_continuous (f := fun q : ↥(Icc (-a) a ×ˢ closedBall x₀ r) × ℝ =>
       ((Set.projIcc (-a) a (neg_le_self ha) q.2 : ℝ), (q.1 : ℝ × E).2)) ?_ fun q =>
-      ⟨(Set.projIcc (-a) a (neg_le_self ha) q.2).2, (mem_prod.1 q.1.2).2⟩
-    exact ((continuous_subtype_val.comp continuous_projIcc).comp continuous_snd).prodMk
-      (continuous_snd.comp (continuous_subtype_val.comp continuous_fst))
+      ⟨(Set.projIcc (-a) a (neg_le_self ha) q.2).property, (mem_prod.1 q.1.property).2⟩
+    exact ((continuous_subtypeVal.comp continuous_projIcc).comp continuous_snd).prodMk
+      (continuous_snd.comp (continuous_subtypeVal.comp continuous_fst))
   have h2 := intervalIntegral.continuous_parametric_intervalIntegral_of_continuous
     (μ := MeasureTheory.volume)
     (f := fun (q : ↥(Icc (-a) a ×ˢ closedBall x₀ r)) τ =>
       g (Set.projIcc (-a) a (neg_le_self ha) τ : ℝ) (q : ℝ × E).2) (a₀ := 0) hc
-    (continuous_fst.comp continuous_subtype_val)
+    (continuous_fst.comp continuous_subtypeVal)
   refine h2.congr fun q => ?_
-  have hq := (mem_prod.1 q.2).1
+  have hq := (mem_prod.1 q.property).1
   refine intervalIntegral.integral_congr fun τ hτ => ?_
   have hτ' : τ ∈ Icc (-a) a :=
     uIcc_subset_Icc ⟨by linarith [hq.1, hq.2], by linarith [hq.1, hq.2]⟩ hq hτ
@@ -395,7 +395,7 @@ theorem ext_dep {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   set L0 : ℝ := max L 0 with hL0
   set Λn : ℝ≥0 := Real.toNNReal Λ with hΛn
   have hL0n : 0 ≤ L0 := le_max_right _ _
-  have hΛn0 : (0 : ℝ) ≤ (Λn : ℝ) := Λn.2
+  have hΛn0 : (0 : ℝ) ≤ (Λn : ℝ) := Λn.val_nonneg
   have hLb : ∀ z ∈ closedBall x₀ δ, ‖F z‖ ≤ L0 := fun z hz => (hL z hz).trans (le_max_left _ _)
   have hΛb : ∀ z ∈ closedBall x₀ δ, ‖fderiv ℝ F z‖ ≤ (Λn : ℝ) := fun z hz =>
     (hΛ z hz).trans (Real.le_coe_toNNReal Λ)

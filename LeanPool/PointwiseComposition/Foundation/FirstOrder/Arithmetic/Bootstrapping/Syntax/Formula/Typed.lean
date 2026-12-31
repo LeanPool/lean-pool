@@ -76,14 +76,20 @@ lemma Semiformula.isSemiformula_succ (φ : Semiformula V L (n + 1)) :
 lemma Semiformula.isUFormula (φ : Semiformula V L n) : IsUFormula L φ.val :=
   φ.isSemiformula.isUFormula
 
+lemma Semiformula.isSemiformula_rel (R : L.Rel k) (v : SemitermVec V L k n) :
+    IsSemiformula L (n : V) (^rel ↑k ⌜R⌝ v.val) := by simp
+
+lemma Semiformula.isSemiformula_nrel (R : L.Rel k) (v : SemitermVec V L k n) :
+    IsSemiformula L (n : V) (^nrel ↑k ⌜R⌝ v.val) := by simp
+
 /-- The rel construction in `FFL.FirstOrder.Arithmetic.Bootstrapping.Semiformula`. -/
 noncomputable def Semiformula.rel (R : L.Rel k) (v : SemitermVec V L k n) : Semiformula V L n :=
-  ⟨^rel ↑k ⌜R⌝ v.val, by simp⟩
+  ⟨^rel ↑k ⌜R⌝ v.val, Semiformula.isSemiformula_rel R v⟩
 
 /-- The nrel construction in `FFL.FirstOrder.Arithmetic.Bootstrapping.Semiformula`. -/
 noncomputable def Semiformula.nrel (R : L.Rel k) (v : SemitermVec V L k n) :
     Semiformula V L n :=
-  ⟨^nrel ↑k ⌜R⌝ v.val, by simp⟩
+  ⟨^nrel ↑k ⌜R⌝ v.val, Semiformula.isSemiformula_nrel R v⟩
 
 @[simp]
 lemma Semiformula.rel_val (R : L.Rel k) (v : SemitermVec V L k n) :

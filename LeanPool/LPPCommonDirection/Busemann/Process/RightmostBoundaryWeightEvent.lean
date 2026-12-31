@@ -61,41 +61,30 @@ theorem exists_positive_three_ray_boundary_weight_event_of_coordinate_escape
     (hShift : ∀ z : Lattice, MeasurePreserving (T z) P P)
     (hWeightsMeas : Measurable weights)
     (hMarginal : P.map weights = environmentLaw μ)
-    (hWeightsShift : ∀ z x : Lattice, ∀ ω : Ω,
-      weights (T z ω) x = weights ω (z + x))
+    (hWeightsShift : ∀ z x : Lattice, ∀ ω : Ω, weights (T z ω) x = weights ω (z + x))
     (B : Lattice → Lattice → Ω → ℝ)
     (hB : isShiftCovariantCocycle P T B)
     (hEscape : ∀ᵐ ω ∂P, ∀ x : Lattice,
       Tendsto (fun n => (rightmostCocyclePath (fun y z => B y z ω) x n).1) atTop atTop ∧
       Tendsto (fun n => (rightmostCocyclePath (fun y z => B y z ω) x n).2) atTop atTop)
     (a b : Lattice)
-    (hPositive : 0 < P {ω : Ω | ∀ r s : ℕ,
-      rightmostCocyclePath (fun x y => B x y ω) a r ≠
+    (hPositive : 0 < P {ω : Ω | ∀ r s : ℕ, rightmostCocyclePath (fun x y => B x y ω) a r ≠
         rightmostCocyclePath (fun x y => B x y ω) b s})
     :
-    ∃ (m ell M1 M2 : ℕ) (K : ℝ) (A : Set Ω),
-      0 < m ∧ m < ell ∧ 0 < M1 ∧ ell < M2 ∧
+    ∃ (m ell M1 M2 : ℕ) (K : ℝ) (A : Set Ω), 0 < m ∧ m < ell ∧ 0 < M1 ∧ ell < M2 ∧
       0 < μ (Set.Iic K) ∧ MeasurableSet A ∧ 0 < P A ∧
-      ∀ ω ∈ A,
-        (∀ r s : ℕ, rightmostCocyclePath (fun x y => B x y ω) 0 r ≠
+      ∀ ω ∈ A, (∀ r s : ℕ, rightmostCocyclePath (fun x y => B x y ω) 0 r ≠
           rightmostCocyclePath (fun x y => B x y ω) (0, (m : ℤ)) s) ∧
         (∀ r s : ℕ, rightmostCocyclePath (fun x y => B x y ω) (0, (m : ℤ)) r ≠
           rightmostCocyclePath (fun x y => B x y ω) (0, (ell : ℤ)) s) ∧
         rightmostCocycleSuccessor (fun x y => B x y ω) 0 = (1, 0) ∧
-        rightmostCocycleSuccessor (fun x y => B x y ω) (0, (ell : ℤ)) =
-          (1, (ell : ℤ)) ∧
-        rightmostCocyclePath (fun x y => B x y ω) 0 (M1 + M2) =
-          ((M1 : ℤ), (M2 : ℤ)) ∧
-        rightmostCocyclePath (fun x y => B x y ω) 0 (M1 + M2 - 1) =
-          ((M1 : ℤ), ((M2 : ℤ) - 1)) ∧
-        (∃ (a1 a2 H : ℤ) (nM nU nEast : ℕ),
-          0 < a1 ∧ a1 < a2 ∧ a2 < (M1 : ℤ) ∧ (ell : ℤ) ≤ H ∧
-          rightmostCocyclePath (fun x y => B x y ω) (0, (m : ℤ)) nM =
-            (a2, (M2 : ℤ)) ∧
-          rightmostCocyclePath (fun x y => B x y ω) (0, (ell : ℤ)) nU =
-            (a1, (M2 : ℤ)) ∧
-          rightmostCocyclePath (fun x y => B x y ω) (0, (ell : ℤ)) nEast =
-            ((M1 : ℤ), H)) ∧
+        rightmostCocycleSuccessor (fun x y => B x y ω) (0, (ell : ℤ)) = (1, (ell : ℤ)) ∧
+        rightmostCocyclePath (fun x y => B x y ω) 0 (M1 + M2) = ((M1 : ℤ), (M2 : ℤ)) ∧
+        rightmostCocyclePath (fun x y => B x y ω) 0 (M1 + M2 - 1) = ((M1 : ℤ), ((M2 : ℤ) - 1)) ∧
+        (∃ (a1 a2 H : ℤ) (nM nU nEast : ℕ), 0 < a1 ∧ a1 < a2 ∧ a2 < (M1 : ℤ) ∧ (ell : ℤ) ≤ H ∧
+          rightmostCocyclePath (fun x y => B x y ω) (0, (m : ℤ)) nM = (a2, (M2 : ℤ)) ∧
+          rightmostCocyclePath (fun x y => B x y ω) (0, (ell : ℤ)) nU = (a1, (M2 : ℤ)) ∧
+          rightmostCocyclePath (fun x y => B x y ω) (0, (ell : ℤ)) nEast = ((M1 : ℤ), H)) ∧
         (∀ j : ℤ, 0 ≤ j → j < (ell : ℤ) → K ≤ weights ω (0, j)) ∧
         (((M2 : ℤ) - (ell : ℤ) : ℤ) : ℝ) * K <
           ∑ j ∈ Finset.Ico (ell : ℤ) (M2 : ℤ), weights ω (0, j) ∧
@@ -103,8 +92,7 @@ theorem exists_positive_three_ray_boundary_weight_event_of_coordinate_escape
   classical
   -- Measurable cocycle sections and eastward escape support the normalization steps.
   have hBmeas (x y : Lattice) : Measurable (B x y) := by
-    have hSection : Measurable (fun s : Ω => ((x, y), s)) :=
-      measurable_const.prodMk measurable_id
+    have hSection : Measurable (fun s : Ω => ((x, y), s)) := measurable_const.prodMk measurable_id
     exact hB.1.comp hSection
   have hEast : ∀ᵐ ω ∂P, ∀ x : Lattice,
       Tendsto (fun n => (rightmostCocyclePath (fun y z => B y z ω) x n).1) atTop atTop :=
@@ -141,16 +129,13 @@ theorem exists_positive_three_ray_boundary_weight_event_of_coordinate_escape
     have hCutPos : 0 < μ (Set.Iic K) :=
       lt_of_lt_of_le hAtomPos (measure_mono (Set.singleton_subset_iff.mpr (by simp)))
     -- Normalize the positive nonintersection event with a late high-weight column.
-    obtain ⟨m, hm, hDMeas, hDPos⟩ :=
-      exists_high_weight_pair_of_coordinate_escape μ P T weights
+    obtain ⟨m, hm, hDMeas, hDPos⟩ := exists_high_weight_pair_of_coordinate_escape μ P T weights
         hShift hWeightsMeas hMarginal hWeightsShift B hB hEast
         a b hPositive K hHigh
-    let D : Set Ω := {ω |
-      (∀ r s : ℕ, rightmostCocyclePath (fun x y => B x y ω) 0 r ≠
+    let D : Set Ω := {ω | (∀ r s : ℕ, rightmostCocyclePath (fun x y => B x y ω) 0 r ≠
         rightmostCocyclePath (fun x y => B x y ω) (0, (m : ℤ)) s) ∧
       rightmostCocycleSuccessor (fun x y => B x y ω) 0 = (1, 0) ∧
-      rightmostCocycleSuccessor (fun x y => B x y ω) (0, (m : ℤ)) =
-        (0, (m : ℤ)) + (1, 0) ∧
+      rightmostCocycleSuccessor (fun x y => B x y ω) (0, (m : ℤ)) = (0, (m : ℤ)) + (1, 0) ∧
       ∃ r : ℕ, m < r ∧ K < weights ω (0, (r : ℤ))}
     -- Stationary recurrence moves this event to a fixed positive height.
     obtain ⟨i, hmi, E, hEMeas, hEPos, hSub, hGeometry⟩ :=
@@ -180,8 +165,7 @@ theorem exists_positive_three_ray_boundary_weight_event_of_coordinate_escape
       intro ω hω
       obtain ⟨r, hr, hHighR⟩ := hHighPoint ω hω
       exact Set.mem_iUnion.mpr ⟨r, hω, hr, hHighR⟩
-    have hUnionPos : 0 < P (⋃ r : ℕ, F r) :=
-      lt_of_lt_of_le hEPos (measure_mono hCover)
+    have hUnionPos : 0 < P (⋃ r : ℕ, F r) := lt_of_lt_of_le hEPos (measure_mono hCover)
     obtain ⟨r, hrPos⟩ := exists_measure_pos_of_not_measure_iUnion_null hUnionPos.ne'
     obtain ⟨ω₀, hω₀⟩ := nonempty_of_measure_ne_zero hrPos.ne'
     have hr : ell < r := hω₀.2.1
@@ -216,8 +200,7 @@ theorem exists_positive_three_ray_boundary_weight_event_of_coordinate_escape
     obtain ⟨hLM, hMU, hEL, hEU⟩ := hGeometry ω hOld.2.1
     obtain ⟨hNorth, hPred, hWitness⟩ := hHits ω hω
     -- The high site makes the west-boundary sum strict; the lower bounds cover both sides.
-    have hTail := strict_west_boundary_sum (weights ω) K ell M2 hTop
-      (fun j _ => hOld.1 (0, j))
+    have hTail := strict_west_boundary_sum (weights ω) K ell M2 hTop (fun j _ => hOld.1 (0, j))
       ⟨(r : ℤ), Finset.mem_Ico.mpr ⟨by exact_mod_cast hr.le, by dsimp only [M2]; omega⟩,
         hOld.2.2.2⟩
     exact ⟨hLM, hMU, hEL, hEU, hNorth, hPred, hWitness,
@@ -226,12 +209,10 @@ theorem exists_positive_three_ray_boundary_weight_event_of_coordinate_escape
     -- First obtain the positive normalized pair and recurrent three-ray geometry.
     obtain ⟨m, hm, hDMeas, hDPos⟩ :=
       exists_normalized_pair_of_coordinate_escape P T hShift B hB hEast a b hPositive
-    let D : Set Ω := {ω |
-      (∀ r s : ℕ, rightmostCocyclePath (fun x y => B x y ω) 0 r ≠
+    let D : Set Ω := {ω | (∀ r s : ℕ, rightmostCocyclePath (fun x y => B x y ω) 0 r ≠
         rightmostCocyclePath (fun x y => B x y ω) (0, (m : ℤ)) s) ∧
       rightmostCocycleSuccessor (fun x y => B x y ω) 0 = (1, 0) ∧
-      rightmostCocycleSuccessor (fun x y => B x y ω) (0, (m : ℤ)) =
-        (0, (m : ℤ)) + (1, 0)}
+      rightmostCocycleSuccessor (fun x y => B x y ω) (0, (m : ℤ)) = (0, (m : ℤ)) + (1, 0)}
     obtain ⟨i, hmi, E, hEMeas, hEPos, _, hGeometry⟩ :=
       exists_positive_three_ray_event_of_recurrence P T hzero hadd hShift B hB m hm
         D hDMeas hDPos (fun _ hω => hω.1) (fun _ hω => hω.2.1)
@@ -245,8 +226,7 @@ theorem exists_positive_three_ray_boundary_weight_event_of_coordinate_escape
         hmell
         hTop E hEMeas hEPos hGeometry
     -- The finite boundary cut supplies a strict lower weight on both sides.
-    let F : Finset Lattice :=
-      (Finset.Icc (0 : ℤ) (M2 : ℤ)).image (fun j => (0, j)) ∪
+    let F : Finset Lattice := (Finset.Icc (0 : ℤ) (M2 : ℤ)).image (fun j => (0, j)) ∪
         (Finset.Icc (0 : ℤ) (M1 : ℤ)).image (fun j => (j, (M2 : ℤ)))
     rcases ProbabilityBasics.exists_lower_bound_atom_or_positive_finite_boundary_cut μ P
       (fun z ω => weights ω z) hCoordMeas hCoordLaw A hAMeas hAPos F with
@@ -258,13 +238,11 @@ theorem exists_positive_three_ray_boundary_weight_event_of_coordinate_escape
         simp only [Set.ofPred_forall]
         exact MeasurableSet.iInter fun z => MeasurableSet.iInter fun _ =>
           measurableSet_lt measurable_const (hCoordMeas z)
-      refine ⟨m, ell, M1, M2, K, A', hm, hmell, hM1, hTop, hCutPos,
-        hA'Meas, hCutEventPos, ?_⟩
+      refine ⟨m, ell, M1, M2, K, A', hm, hmell, hM1, hTop, hCutPos, hA'Meas, hCutEventPos, ?_⟩
       intro ω hω
       obtain ⟨hLM, hMU, hEL, hEU⟩ := hGeometry ω (hASub hω.1)
       obtain ⟨hNorth, hPred, hWitness⟩ := hHits ω hω.1
-      have hWest (j : ℤ) (hj : 0 ≤ j) (hjTop : j ≤ (M2 : ℤ)) :
-          K < weights ω (0, j) := by
+      have hWest (j : ℤ) (hj : 0 ≤ j) (hjTop : j ≤ (M2 : ℤ)) : K < weights ω (0, j) := by
         apply hω.2 (0, j)
         exact Finset.mem_union_left _ (Finset.mem_image.mpr ⟨j, Finset.mem_Icc.mpr ⟨hj, hjTop⟩,
           rfl⟩)

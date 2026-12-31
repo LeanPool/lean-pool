@@ -247,7 +247,7 @@ private theorem starProjection_eq_sum_onb (K : Submodule ℝ (EuclideanSpace ℝ
   congr 1
   have hcore := rounding_core K v (K.starProjection v)
     ((b j : K) : EuclideanSpace ℝ (Fin n)) (Submodule.starProjection_apply_mem K v)
-    (starProjection_perp K v) (b j).2
+    (starProjection_perp K v) (b j).property
   exact hcore.1.symm
 
 /-- Trace identity for any subspace `K` of `EuclideanSpace ℝ (Fin n)`:
@@ -280,7 +280,7 @@ theorem sum_inner_starProjection_single (K : Submodule ℝ (EuclideanSpace ℝ (
 
 /-- Coordinate restriction `x ↦ x|_F` as a linear map `(Fin n → ℝ) →ₗ[ℝ] (F → ℝ)`. -/
 def restrictToF (F : Finset (Fin n)) : (Fin n → ℝ) →ₗ[ℝ] (F → ℝ) where
-  toFun x i := x i.1
+  toFun x i := x i.val
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 

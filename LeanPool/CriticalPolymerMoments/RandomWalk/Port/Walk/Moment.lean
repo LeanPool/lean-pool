@@ -72,7 +72,7 @@ theorem sum_indicator_cnt_le (hd : 0 < d) (r : ℕ) (i : Fin d) :
   set a : ℕ := r / (4 * d) with ha
   have hrw : ∀ n : ℕ, Real.exp (a : ℝ) * Real.exp (-1) ^ n = Real.exp ((a : ℝ) - (n : ℝ)) := by
     intro n
-    rw [← Real.exp_nat_mul, ← Real.exp_add]
+    rw [← Real.exp_natCast_mul, ← Real.exp_add]
     ring_nf
   -- Markov's inequality for the exponential moment: the indicator of `N_i ≤ a` is at most
   -- `e^{a - N_i}`, since that exponent is nonnegative exactly on the indicated event.
@@ -120,7 +120,7 @@ theorem sum_indicator_cnt_le (hd : 0 < d) (r : ℕ) (i : Fin d) :
     pow_le_pow_left₀ hbase_nonneg hbase_le r
   have hRHS : ((d : ℝ) * Real.exp (-(1 / (2 * (d : ℝ))))) ^ r
       = (d : ℝ) ^ r * Real.exp (-(r : ℝ) / (2 * (d : ℝ))) := by
-    rw [mul_pow, ← Real.exp_nat_mul]
+    rw [mul_pow, ← Real.exp_natCast_mul]
     congr 1
     field_simp
   -- Natural division only shrinks: `a ≤ r/(4d)` over the reals.

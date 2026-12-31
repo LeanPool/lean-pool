@@ -32,7 +32,7 @@ private theorem phase_add (a b p : V) :
 private theorem phase_nat (a p : V) (n : ℕ) :
     eq10ShiftPhase ((n : ℝ) • a) p = eq10ShiftPhase a p ^ n := by
   unfold eq10ShiftPhase
-  rw [real_inner_smul_right, ← Complex.exp_nat_mul]
+  rw [real_inner_smul_right, ← Complex.exp_natCast_mul]
   congr 1
   push_cast
   ring

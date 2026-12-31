@@ -1662,11 +1662,7 @@ theorem P4250T1OrdinaryCompatibility
     simpa [Fin.add_def, U] using cent 2 true
   have hc2m : TileCentroid (cert.P 2 false) - TileCentroid T = -cOff U := by
     simpa [Fin.add_def, U] using cent 2 false
-  have slope (i : Fin 3) (e : Bool) :
-      PartialOdometerSlope (h i e) = some
-        (s0 + (if e then (1 : Real) else -1) •
-          sOff (BandVectors.2 (q ((i + 2).succ)) (q ((i + 1).succ)))) :=
-              OrdinaryCompatibilityGeometry.slope q h s0 hp i e
+  have slope := OrdinaryCompatibilityGeometry.slope q h s0 hp
   have hs0p : PartialOdometerSlope (h 0 true) = some (s0 + sOff B) := by
     simpa [Fin.add_def, B, sOff] using slope 0 true
   have hs0m : PartialOdometerSlope (h 0 false) = some (s0 - sOff B) := by
@@ -1707,8 +1703,7 @@ theorem P4250T1OrdinaryCompatibility
       q cfg)))) (OrdinaryCompatibilityGeometry.hflip03A q cfg hflip03)
   have slopeCoord := OrdinaryCompatibilityGeometry.slopeCoord
   have hnegI3 := OrdinaryCompatibilityGeometry.hnegI3 (OrdinaryCompatibilityGeometry.hI3 hI2)
-  have compatSelf (a : PartialOdometer) : OdometerCompatibility a a :=
-      OrdinaryCompatibilityGeometry.compatSelf a
+  have compatSelf := OrdinaryCompatibilityGeometry.compatSelf
   have compatSymm {a b : PartialOdometer} (hab : OdometerCompatibility a b) :=
       OrdinaryCompatibilityGeometry.compatSymm (a := a) (b := b) hab
   have smallCompat := OrdinaryCompatibilityGeometry.smallCompat
@@ -1757,8 +1752,7 @@ theorem P4250T1OrdinaryCompatibility
       (h i e).domain = FootprintVertices (cert.P i e) :=
     PositiveCurvatureTileOdometerDomain (q i.succ) (cert.P i e) (h i e) (hpos i)
       (ho i e)
-  have htransZero (Z : ProtoTile) : TileTranslation Z 0 = Z :=
-      OrdinaryCompatibilityGeometry.htransZero Z
+  have htransZero := OrdinaryCompatibilityGeometry.htransZero
   let ia : PeriodicSubtileIndex := ⟨.A, 0, 0⟩
   let ib : PeriodicSubtileIndex := ⟨.B, 0, 0⟩
   let ic : PeriodicSubtileIndex := ⟨.C, 0, 0⟩

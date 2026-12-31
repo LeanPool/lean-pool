@@ -103,7 +103,7 @@ private theorem shiftedClock_apply_succ {n : ℕ} (s : ℝ) (hs : 0 ≤ s) (u : 
 
 private theorem shiftedClock_head_gap {n : ℕ} (s : ℝ) (u : Fin n → ℝ) :
     brownianClockGap (nativeClock (Fin.cons s (fun j => s + u j))) 0 = s.toNNReal := by
-  apply Subtype.ext
+  apply NNReal.eq
   simp [brownianClockGap, nativeClock]
 
 private theorem shiftedClock_tail_gap {n : ℕ} (s : ℝ) (hs : 0 ≤ s) (u : Fin n → ℝ)
@@ -112,15 +112,15 @@ private theorem shiftedClock_tail_gap {n : ℕ} (s : ℝ) (hs : 0 ≤ s) (u : Fi
       brownianClockGap (nativeClock u) := by
   let c := nativeClock (Fin.cons s (fun j => s + u j))
   funext j
-  change nndist (c (j.succ.succ) : ℝ) (c (j.succ.castSucc) : ℝ) =
-    nndist (nativeClock u j.succ : ℝ) (nativeClock u j.castSucc : ℝ)
+  change nnDist (c (j.succ.succ) : ℝ) (c (j.succ.castSucc) : ℝ) =
+    nnDist (nativeClock u j.succ : ℝ) (nativeClock u j.castSucc : ℝ)
   rw [← Fin.succ_castSucc]
   have hl : c (j.succ.succ) = s.toNNReal + nativeClock u j.succ :=
     shiftedClock_apply_succ s hs u hu0 j.succ
   have hr : c (j.castSucc.succ) = s.toNNReal + nativeClock u j.castSucc :=
     shiftedClock_apply_succ s hs u hu0 j.castSucc
   rw [hl, hr]
-  apply Subtype.ext
+  apply NNReal.eq
   change dist (↑(s.toNNReal + nativeClock u j.succ) : ℝ)
       (↑(s.toNNReal + nativeClock u j.castSucc) : ℝ) =
     dist (nativeClock u j.succ : ℝ) (nativeClock u j.castSucc : ℝ)

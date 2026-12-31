@@ -1664,20 +1664,20 @@ theorem exists_compressedDoubleAngleEigenfamily_of_invariantSubspace
     intro i j
     rw [hsq i]
     exact hgram0 i j
-  refine ⟨fun i => ⟨((e i : W) : H), hWdom (e i).2⟩, fun i => √(μ i),
-    fun i => (e i).2, fun i => hWU (e i).2, hyon,
+  refine ⟨fun i => ⟨((e i : W) : H), hWdom (e i).property⟩, fun i => √(μ i),
+    fun i => (e i).property, fun i => hWU (e i).property, hyon,
     fun i => Real.sqrt_nonneg _, hgramq, ?_⟩
   intro i
-  have hAmem : (A ⟨((e i : W) : H), hWdom (e i).2⟩) ∈ W :=
-    hWinv ⟨((e i : W) : H), hWdom (e i).2⟩ (e i).2
-  have hsum : A ⟨((e i : W) : H), hWdom (e i).2⟩ =
-      ∑ j, (e.repr ⟨A ⟨((e i : W) : H), hWdom (e i).2⟩, hAmem⟩ j) •
+  have hAmem : (A ⟨((e i : W) : H), hWdom (e i).property⟩) ∈ W :=
+    hWinv ⟨((e i : W) : H), hWdom (e i).property⟩ (e i).property
+  have hsum : A ⟨((e i : W) : H), hWdom (e i).property⟩ =
+      ∑ j, (e.repr ⟨A ⟨((e i : W) : H), hWdom (e i).property⟩, hAmem⟩ j) •
         ((e j : W) : H) := by
-    have h := e.sum_repr ⟨A ⟨((e i : W) : H), hWdom (e i).2⟩, hAmem⟩
+    have h := e.sum_repr ⟨A ⟨((e i : W) : H), hWdom (e i).property⟩, hAmem⟩
     have h2 := congrArg (fun w : W => (w : H)) h
     simpa using h2.symm
   exact re_inner_compressedResidual_eq_zero_of_apply_eq_sum
-    (U := U) (Z := Z) (fun i => ⟨((e i : W) : H), hWdom (e i).2⟩) hyon hgramq
+    (U := U) (Z := Z) (fun i => ⟨((e i : W) : H), hWdom (e i).property⟩) hyon hgramq
     hsum
 
 /-- **The unbounded, residual-form `tan 2Θ` estimate on an `A`-invariant trial
@@ -1754,7 +1754,7 @@ theorem gap_mul_sum_tangent_le_kyFan_of_invariantSubspace
       Subtype.ext h
     simpa using hsub
   have hσmem : ∀ j, 0 < q (σ j) := fun j =>
-    (hsmem _).mp (s.equivFin.symm j).2
+    (hsmem _).mp (s.equivFin.symm j).property
   have hgram' : ∀ i j, ⟪((y (σ j) : A.domain) : H), U.offDiagonalPart Z
       (U.offDiagonalPart Z ((y (σ i) : A.domain) : H))⟫_ℂ =
       (((q (σ i)) ^ 2 : ℝ) : ℂ) * (if j = i then (1 : ℂ) else 0) := by
@@ -2288,7 +2288,7 @@ theorem sum_tangent_le_kyFan_of_invariantSubspace
       Subtype.ext h
     simpa using hsub
   have hσmem : ∀ j, 0 < q (σ j) := fun j =>
-    (hsmem _).mp (s.equivFin.symm j).2
+    (hsmem _).mp (s.equivFin.symm j).property
   have hgram' : ∀ i j, ⟪((y (σ j) : A.domain) : H), U.offDiagonalPart Z
       (U.offDiagonalPart Z ((y (σ i) : A.domain) : H))⟫_ℂ =
       (((q (σ i)) ^ 2 : ℝ) : ℂ) * (if j = i then (1 : ℂ) else 0) := by

@@ -266,11 +266,11 @@ def freeFirst {n : ℕ} : ∀ {k : ℕ}, ZFCLanguage.BoundedFormula Empty (n + k
   | _, .falsum => .falsum
   | k, .equal t₁ t₂ =>
       let cvt : Fin (n + k) → ZFCLanguage.Term (Fin n ⊕ Fin k) := fun i =>
-        if h : i.1 < n then .var (Sum.inl ⟨i.1, h⟩) else .var (Sum.inr ⟨i.1 - n, by omega⟩)
+        if h : i.val < n then .var (Sum.inl ⟨i.val, h⟩) else .var (Sum.inr ⟨i.val - n, by omega⟩)
       .equal (cvt (termVarIdx t₁)) (cvt (termVarIdx t₂))
   | k, .rel (l := 2) _ ts =>
       let cvt : Fin (n + k) → ZFCLanguage.Term (Fin n ⊕ Fin k) := fun i =>
-        if h : i.1 < n then .var (Sum.inl ⟨i.1, h⟩) else .var (Sum.inr ⟨i.1 - n, by omega⟩)
+        if h : i.val < n then .var (Sum.inl ⟨i.val, h⟩) else .var (Sum.inr ⟨i.val - n, by omega⟩)
       memRel.boundedFormula₂ (cvt (termVarIdx (ts 0))) (cvt (termVarIdx (ts 1)))
   | _, .rel (l := 0) r _ => PEmpty.elim r
   | _, .rel (l := 1) r _ => PEmpty.elim r
@@ -279,9 +279,9 @@ def freeFirst {n : ℕ} : ∀ {k : ℕ}, ZFCLanguage.BoundedFormula Empty (n + k
   | _, .all φ => .all (freeFirst φ)
 
 lemma append_val {α : Type*} {n k : ℕ} (v : Fin n → α) (xs : Fin k → α) (i : Fin (n + k)) :
-    Fin.append v xs i = if h : i.1 < n then v ⟨i.1, h⟩ else xs ⟨i.1 - n, by omega⟩ := by
+    Fin.append v xs i = if h : i.val < n then v ⟨i.val, h⟩ else xs ⟨i.val - n, by omega⟩ := by
   cases i using Fin.addCases with
-  | left j => simp [Fin.append, j.2]
+  | left j => simp [Fin.append, j.isLt]
   | right j => simp [Fin.append]
 
 lemma realize_freeFirst {N : Type*} [ZFCLanguage.Structure N] {n : ℕ} :
@@ -291,7 +291,8 @@ lemma realize_freeFirst {N : Type*} [ZFCLanguage.Structure N] {n : ℕ} :
   | k, .equal t₁ t₂, v, xs => by
       have hcvt : ∀ i : Fin (n + k),
           Term.realize (L := ZFCLanguage) (Sum.elim v xs)
-            (if h : i.1 < n then .var (Sum.inl ⟨i.1, h⟩) else .var (Sum.inr ⟨i.1 - n, by omega⟩)) =
+            (if h : i.val < n then .var (Sum.inl ⟨i.val, h⟩)
+            else .var (Sum.inr ⟨i.val - n, by omega⟩)) =
           Fin.append v xs i := by
         intro i; rw [append_val]; split_ifs with h <;> rfl
       cases t₁ with
@@ -309,7 +310,8 @@ lemma realize_freeFirst {N : Type*} [ZFCLanguage.Structure N] {n : ℕ} :
       cases r
       have hcvt : ∀ i : Fin (n + k),
           Term.realize (L := ZFCLanguage) (Sum.elim v xs)
-            (if h : i.1 < n then .var (Sum.inl ⟨i.1, h⟩) else .var (Sum.inr ⟨i.1 - n, by omega⟩)) =
+            (if h : i.val < n then .var (Sum.inl ⟨i.val, h⟩)
+            else .var (Sum.inr ⟨i.val - n, by omega⟩)) =
           Fin.append v xs i := by
         intro i; rw [append_val]; split_ifs with h <;> rfl
       cases h0 : ts 0 with
@@ -323,9 +325,9 @@ lemma realize_freeFirst {N : Type*} [ZFCLanguage.Structure N] {n : ℕ} :
               simp only [BoundedFormula.Realize, Relations.boundedFormula₂,
                 Relations.boundedFormula, termVarIdx, h0, h1]
               have hfunL : (fun a : Fin 2 => Term.realize (L := ZFCLanguage) (Sum.elim v xs)
-                  (![if h : i.1 < n then .var (Sum.inl ⟨i.1, h⟩) else .var (Sum.inr ⟨i.1 - n,
+                  (![if h : i.val < n then .var (Sum.inl ⟨i.val, h⟩) else .var (Sum.inr ⟨i.val - n,
                     by omega⟩),
-                     if h : j.1 < n then .var (Sum.inl ⟨j.1, h⟩) else .var (Sum.inr ⟨j.1 - n,
+                     if h : j.val < n then .var (Sum.inl ⟨j.val, h⟩) else .var (Sum.inr ⟨j.val - n,
                        by omega⟩)] a)) =
                   ![Fin.append v xs i, Fin.append v xs j] := by
                 funext a; match a with | ⟨0, _⟩ => exact hcvt i | ⟨1, _⟩ => exact hcvt j
@@ -350,11 +352,11 @@ lemma realize_freeFirst {N : Type*} [ZFCLanguage.Structure N] {n : ℕ} :
         (Fin.append v xs) y := by
         funext i
         rw [append_val, snoc_val]
-        by_cases h1 : i.1 < n
-        · simp [h1, show i.1 < n + k by omega, append_val]
-        · by_cases h2 : i.1 < n + k
-          · simp [h1, h2, snoc_val, append_val, show i.1 - n < k by omega]
-          · simp [h1, h2, snoc_val, show ¬ (i.1 - n < k) by omega]
+        by_cases h1 : i.val < n
+        · simp [h1, show i.val < n + k by omega, append_val]
+        · by_cases h2 : i.val < n + k
+          · simp [h1, h2, snoc_val, append_val, show i.val - n < k by omega]
+          · simp [h1, h2, snoc_val, show ¬ (i.val - n < k) by omega]
       rw [heq]
 
 section InLClosure
@@ -373,32 +375,32 @@ lemma InL_sep_delta0 {n : ℕ} {φ : ZFCLanguage.BoundedFormula Empty (n + 1)} (
     z0, z1, z2, Fin.snoc_last, Fin.snoc_castSucc, LModel_mem_iff] at hsep
   let psL : Fin n → LModel M := fun i => ⟨ps i, hps i⟩
   have hψ_iff : ∀ x : LModel M, ψ.Realize (Fin.snoc psL x) ↔ φ.Realize Empty.elim (Fin.snoc ps
-    x.1) := by
+    x.val) := by
     intro x
     have h1 := realize_freeFirst (N := LModel M) (n := n + 1) (k := 0) φ (Fin.snoc (α :=
       fun _ => LModel M) psL x) default
     have happ : Fin.append (Fin.snoc (α := fun _ => LModel M) psL x) (default : Fin 0 → LModel M) =
         Fin.snoc (α := fun _ => LModel M) psL x := by
-      funext i; rw [append_val]; simp [i.2]
+      funext i; rw [append_val]; simp [i.isLt]
     rw [happ] at h1
     have h2 := realize_subStructure InL φ (Fin.snoc (α := fun _ => LModel M) psL x)
-    have hfn : (fun i => (Fin.snoc (α := fun _ => LModel M) psL x i).1) = Fin.snoc (α :=
-      fun _ => M) ps x.1 := by
+    have hfn : (fun i => (Fin.snoc (α := fun _ => LModel M) psL x i).val) = Fin.snoc (α :=
+      fun _ => M) ps x.val := by
       funext i; cases i using Fin.lastCases <;> simp [psL]
     rw [hfn] at h2
-    have hsnocL : ∀ i : Fin (n + 1), InL (Fin.snoc (α := fun _ => M) ps x.1 i) := fun i => by
-      cases i using Fin.lastCases <;> simp [x.2, hps]
+    have hsnocL : ∀ i : Fin (n + 1), InL (Fin.snoc (α := fun _ => M) ps x.val i) := fun i => by
+      cases i using Fin.lastCases <;> simp [x.property, hps]
     exact h1.trans (h2.trans (hd.abs InL (fun _ _ => InL_trans) _ hsnocL))
   obtain ⟨B, hB_spec⟩ := hsep psL ⟨A, hA⟩
-  refine ⟨B.1, B.2, fun x => ?_⟩
+  refine ⟨B.val, B.property, fun x => ?_⟩
   constructor
   · intro hxB
-    have hxL : InL x := InL_trans B.2 hxB
+    have hxL : InL x := InL_trans B.property hxB
     have h1 := (hB_spec ⟨x, hxL⟩).mp hxB
     refine ⟨h1.1, (hψ_iff ⟨x, hxL⟩).mp ?_⟩
     convert h1.2 using 1
     funext i; dsimp only [Function.comp]
-    by_cases h : i.1 < n <;> simp [h, snoc_val, show i.1 < n + 2 by omega, show i.1 < n
+    by_cases h : i.val < n <;> simp [h, snoc_val, show i.val < n + 2 by omega, show i.val < n
       + 1 by omega]
   · rintro ⟨hxA, hreal⟩
     have hxL : InL x := InL_trans hA hxA
@@ -406,7 +408,7 @@ lemma InL_sep_delta0 {n : ℕ} {φ : ZFCLanguage.BoundedFormula Empty (n + 1)} (
     have h2 := (hψ_iff ⟨x, hxL⟩).mpr hreal
     convert h2 using 1
     funext i; dsimp only [Function.comp]
-    by_cases h : i.1 < n <;> simp [h, snoc_val, show i.1 < n + 2 by omega, show i.1 < n
+    by_cases h : i.val < n <;> simp [h, snoc_val, show i.val < n + 2 by omega, show i.val < n
       + 1 by omega]
 
 /-- `InL` is closed under Replacement for EVERY `IsDelta0 φ` (functional on `A` into `InL`)! -/
@@ -426,8 +428,8 @@ lemma InL_rep_delta0 {n : ℕ} {φ : ZFCLanguage.BoundedFormula Empty (n + 2)} (
     z0, z1, z2, Fin.snoc_last, Fin.snoc_castSucc, LModel_mem_iff] at hrep
   let psL : Fin n → LModel M := fun i => ⟨ps i, hps i⟩
   have hψ_iff : ∀ (x y : LModel M),
-      ψ.Realize (Fin.snoc (Fin.snoc psL x) y) ↔ φ.Realize Empty.elim (Fin.snoc (Fin.snoc ps x.1)
-        y.1) := by
+      ψ.Realize (Fin.snoc (Fin.snoc psL x) y) ↔ φ.Realize Empty.elim (Fin.snoc (Fin.snoc ps x.val)
+        y.val) := by
     intro x y
     have h1 := realize_freeFirst (N := LModel M) (n := n + 2) (k := 0) φ
       (Fin.snoc (α := fun _ => LModel M) (Fin.snoc (α := fun _ => LModel M) psL x) y) default
@@ -435,73 +437,76 @@ lemma InL_rep_delta0 {n : ℕ} {φ : ZFCLanguage.BoundedFormula Empty (n + 2)} (
       psL x) y)
         (default : Fin 0 → LModel M) =
         Fin.snoc (α := fun _ => LModel M) (Fin.snoc (α := fun _ => LModel M) psL x) y := by
-      funext i; rw [append_val]; simp [i.2]
+      funext i; rw [append_val]; simp [i.isLt]
     rw [happ] at h1
     have h2 := realize_subStructure InL φ (Fin.snoc (α := fun _ => LModel M) (Fin.snoc (α :=
       fun _ => LModel M) psL x) y)
     have hfn : (fun i => (Fin.snoc (α := fun _ => LModel M) (Fin.snoc (α := fun _ => LModel M) psL
-      x) y i).1) =
-        Fin.snoc (α := fun _ => M) (Fin.snoc (α := fun _ => M) ps x.1) y.1 := by
+      x) y i).val) =
+        Fin.snoc (α := fun _ => M) (Fin.snoc (α := fun _ => M) ps x.val) y.val := by
       funext i; cases i using Fin.lastCases with
       | last => simp
       | cast j => cases j using Fin.lastCases <;> simp [psL]
     rw [hfn] at h2
     have hsnocL : ∀ i : Fin (n + 2), InL (Fin.snoc (α := fun _ => M) (Fin.snoc (α :=
-      fun _ => M) ps x.1) y.1 i) := fun i => by
+      fun _ => M) ps x.val) y.val i) := fun i => by
       cases i using Fin.lastCases with
-      | last => simp [y.2]
-      | cast j => cases j using Fin.lastCases <;> simp [x.2, hps]
+      | last => simp [y.property]
+      | cast j => cases j using Fin.lastCases <;> simp [x.property, hps]
     exact h1.trans (h2.trans (hd.abs InL (fun _ _ => InL_trans) _ hsnocL))
-  have hfuncL : ∀ a : LModel M, a.1 ∈ₘ A → ∀ y z : LModel M,
+  have hfuncL : ∀ a : LModel M, a.val ∈ₘ A → ∀ y z : LModel M,
       ψ.Realize (Fin.snoc (Fin.snoc (Fin.snoc (Fin.snoc psL ⟨A, hA⟩) a) y) z ∘
-        fun i : Fin (n + 2) => if h : i.1 < n then ⟨i.1, by omega⟩ else if h2 : i.1 = n then ⟨n
-          + 1, by omega⟩ else ⟨n + 2, by omega⟩) ∧
+        fun i : Fin (n + 2) =>
+          if h : i.val < n then ⟨i.val, by omega⟩
+          else if h2 : i.val = n then ⟨n + 1, by omega⟩ else ⟨n + 2, by omega⟩) ∧
       ψ.Realize (Fin.snoc (Fin.snoc (Fin.snoc (Fin.snoc psL ⟨A, hA⟩) a) y) z ∘
-        fun i : Fin (n + 2) => if h : i.1 < n then ⟨i.1, by omega⟩ else if h2 : i.1 = n then ⟨n
-          + 1, by omega⟩ else ⟨n + 3, by omega⟩) →
+        fun i : Fin (n + 2) =>
+          if h : i.val < n then ⟨i.val, by omega⟩
+          else if h2 : i.val = n then ⟨n + 1, by omega⟩ else ⟨n + 3, by omega⟩) →
       y = z := by
     intro a ha y z ⟨h1, h2⟩
     have h1' : ψ.Realize (Fin.snoc (Fin.snoc psL a) y) := by
       convert h1 using 1; funext i; dsimp only [Function.comp]
       split_ifs with hlt heq
-      · simp [snoc_val, hlt, show i.1 < n + 3 by omega, show i.1 < n + 2 by omega, show i.1 < n
-        + 1 by omega]
+      · simp [snoc_val, hlt, show i.val < n + 3 by omega, show i.val < n + 2 by omega,
+          show i.val < n + 1 by omega]
       · simp [snoc_val, heq]
-      · have hi : i.1 = n + 1 := by omega
+      · have hi : i.val = n + 1 := by omega
         simp [snoc_val, hi, show n + 2 < n + 3 by omega]
     have h2' : ψ.Realize (Fin.snoc (Fin.snoc psL a) z) := by
       convert h2 using 1; funext i; dsimp only [Function.comp]
       split_ifs with hlt heq
-      · simp [snoc_val, hlt, show i.1 < n + 3 by omega, show i.1 < n + 2 by omega, show i.1 < n
-        + 1 by omega]
+      · simp [snoc_val, hlt, show i.val < n + 3 by omega, show i.val < n + 2 by omega,
+          show i.val < n + 1 by omega]
       · simp [snoc_val, heq]
-      · have hi : i.1 = n + 1 := by omega
+      · have hi : i.val = n + 1 := by omega
         simp [snoc_val, hi]
-    exact Subtype.ext (hfunc a.1 ha y.1 z.1 y.2 z.2 ((hψ_iff a y).mp h1') ((hψ_iff a z).mp h2'))
+    exact Subtype.ext (hfunc a.val ha y.val z.val y.property z.property
+      ((hψ_iff a y).mp h1') ((hψ_iff a z).mp h2'))
   obtain ⟨B, hB_spec⟩ := hrep psL ⟨A, hA⟩ hfuncL
-  refine ⟨B.1, B.2, fun y => ?_⟩
+  refine ⟨B.val, B.property, fun y => ?_⟩
   constructor
   · intro hyB
-    have hyL : InL y := InL_trans B.2 hyB
+    have hyL : InL y := InL_trans B.property hyB
     obtain ⟨x, hxA, hxψ⟩ := (hB_spec ⟨y, hyL⟩).mp hyB
     have hψ' : ψ.Realize (Fin.snoc (Fin.snoc psL x) ⟨y, hyL⟩) := by
       convert hxψ using 1; funext i; dsimp only [Function.comp]
       split_ifs with hlt heq
-      · simp [snoc_val, hlt, show i.1 < n + 3 by omega, show i.1 < n + 2 by omega, show i.1 < n
-        + 1 by omega]
+      · simp [snoc_val, hlt, show i.val < n + 3 by omega, show i.val < n + 2 by omega,
+          show i.val < n + 1 by omega]
       · simp [snoc_val, heq]
-      · have hi : i.1 = n + 1 := by omega
+      · have hi : i.val = n + 1 := by omega
         simp [snoc_val, hi, show n + 2 < n + 3 by omega]
-    exact ⟨hyL, x.1, hxA, (hψ_iff x ⟨y, hyL⟩).mp hψ'⟩
+    exact ⟨hyL, x.val, hxA, (hψ_iff x ⟨y, hyL⟩).mp hψ'⟩
   · rintro ⟨hyL, x, hxA, hreal⟩
     refine (hB_spec ⟨y, hyL⟩).mpr ⟨⟨x, InL_trans hA hxA⟩, hxA, ?_⟩
     have hψ' := (hψ_iff ⟨x, InL_trans hA hxA⟩ ⟨y, hyL⟩).mpr hreal
     convert hψ' using 1; funext i; dsimp only [Function.comp]
     split_ifs with hlt heq
-    · simp [snoc_val, hlt, show i.1 < n + 3 by omega, show i.1 < n + 2 by omega, show i.1 < n
+    · simp [snoc_val, hlt, show i.val < n + 3 by omega, show i.val < n + 2 by omega, show i.val < n
       + 1 by omega]
     · simp [snoc_val, heq]
-    · have hi : i.1 = n + 1 := by omega
+    · have hi : i.val = n + 1 := by omega
       simp [snoc_val, hi, show n + 2 < n + 3 by omega]
 
 end InLClosure

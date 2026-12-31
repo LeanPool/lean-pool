@@ -24,7 +24,7 @@ private theorem restore_observable_layer_shift {L d : ℕ} (hL : 1 ≤ L) (o o' 
     layerOf L (edgeShift (siteShift L d o o') x) = layerOf L x + ((o'.1 : ℤ) - o.1) := by
   obtain ⟨x, hx⟩ := x
   induction x using Sym2.ind with
-  | h u v =>
+  | mk u v =>
     let k : ℤ := (o'.1 : ℤ) - o.1
     let s : ℤ := k * L
     change min (u.1 + s) (v.1 + s) / L = min u.1 v.1 / L + k

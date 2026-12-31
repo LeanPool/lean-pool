@@ -161,80 +161,41 @@ private theorem ledger :
   | symm _ ih =>
     dsimp only [R] at ih ⊢
     rcases ih with h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h
-    · rcases h with h | h
-      · exact Or.inl (Or.inr h)
-      · exact Or.inl (Or.inl h)
-    · rcases h with h | h
-      · exact Or.inr (Or.inl (Or.inr h))
-      · exact Or.inr (Or.inl (Or.inl h))
-    · rcases h with h | h
-      · exact Or.inr (Or.inr (Or.inl (Or.inr h)))
-      · exact Or.inr (Or.inr (Or.inl (Or.inl h)))
-    · rcases h with h | h
-      · exact Or.inr (Or.inr (Or.inr (Or.inl (Or.inr h))))
-      · exact Or.inr (Or.inr (Or.inr (Or.inl (Or.inl h))))
-    · rcases h with h | h
-      · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl (Or.inr h)))))
-      · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl (Or.inl h)))))
-    · rcases h with h | h
-      · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl (Or.inr h))))))
-      · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl (Or.inl h))))))
-    · rcases h with h | h
-      · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl (Or.inr h)))))))
-      · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl (Or.inl h)))))))
-    · rcases h with h | h
-      · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl (Or.inr h))))))))
-      · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl (Or.inl h))))))))
-    · rcases h with h | h
-      · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl (Or.inr
-          h)))))))))
-      · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl (Or.inl
-          h)))))))))
-    · rcases h with h | h
-      · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl
-          (Or.inr h))))))))))
-      · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl
-          (Or.inl h))))))))))
-    · rcases h with h | h
-      · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr
-          (Or.inl (Or.inr h)))))))))))
-      · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr
-          (Or.inl (Or.inl h)))))))))))
-    · rcases h with h | h
-      · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr
-          (Or.inr (Or.inl (Or.inr h))))))))))))
-      · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr
-          (Or.inr (Or.inl (Or.inl h))))))))))))
-    · rcases h with h | h
-      · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr
-          (Or.inr (Or.inr (Or.inl (Or.inr h)))))))))))))
-      · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr
-          (Or.inr (Or.inr (Or.inl (Or.inl h)))))))))))))
-    · rcases h with h | h
-      · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr
-          (Or.inr (Or.inr (Or.inr (Or.inl (Or.inr h))))))))))))))
-      · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr
-          (Or.inr (Or.inr (Or.inr (Or.inl (Or.inl h))))))))))))))
-    · rcases h with h | h
-      · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr
-          (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl (Or.inr h)))))))))))))))
-      · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr
-          (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl (Or.inl h)))))))))))))))
-    · rcases h with h | h
-      · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr
-          (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl (Or.inr h))))))))))))))))
-      · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr
-          (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl (Or.inl h))))))))))))))))
-    · rcases h with h | h
-      · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr
-          (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl (Or.inr h)))))))))))))))))
-      · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr
-          (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl (Or.inl h)))))))))))))))))
-    · rcases h with h | h
-      · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr
-          (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr h)))))))))))))))))
-      · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr
-          (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h)))))))))))))))))
+    · exact Or.inl h.symm
+    · right
+      exact Or.inl h.symm
+    · iterate 2 right
+      exact Or.inl h.symm
+    · iterate 3 right
+      exact Or.inl h.symm
+    · iterate 4 right
+      exact Or.inl h.symm
+    · iterate 5 right
+      exact Or.inl h.symm
+    · iterate 6 right
+      exact Or.inl h.symm
+    · iterate 7 right
+      exact Or.inl h.symm
+    · iterate 8 right
+      exact Or.inl h.symm
+    · iterate 9 right
+      exact Or.inl h.symm
+    · iterate 10 right
+      exact Or.inl h.symm
+    · iterate 11 right
+      exact Or.inl h.symm
+    · iterate 12 right
+      exact Or.inl h.symm
+    · iterate 13 right
+      exact Or.inl h.symm
+    · iterate 14 right
+      exact Or.inl h.symm
+    · iterate 15 right
+      exact Or.inl h.symm
+    · iterate 16 right
+      exact Or.inl h.symm
+    · iterate 17 right
+      exact h.symm
 
 end ExteriorCentralProof
 

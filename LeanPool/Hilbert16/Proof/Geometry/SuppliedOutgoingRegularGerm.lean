@@ -31,6 +31,37 @@ namespace Hilbert16.HostCyclicPassage
 open HostSourceFamily HostSectionGaps ForwardDulac
 open Hilbert16Target (Plane)
 
+private theorem exists_common_germ_domain {s : ℕ} {W V C : Set (Parameters s)} {a b : ℝ}
+    {f : Parameters s → ℝ → ℝ} (hW : IsOpen W) (h0W : (0 : Parameters s) ∈ W)
+    (hV : IsOpen V) (h0V : (0 : Parameters s) ∈ V) (hC : IsOpen C) (h0C : (0 : Parameters s) ∈ C)
+    (ha : 0 < a) (hb : 0 < b)
+    (hf : ContinuousAt (fun z : Parameters s × ℝ ↦ f z.1 z.2) (0, 0)) (hf0 : f 0 0 = 0) :
+    ∃ (U : Set (Parameters s)) (r : ℝ), IsOpen U ∧ (0 : Parameters s) ∈ U ∧ 0 < r ∧
+      ∀ p ∈ U, ∀ y ∈ Ioo (-r) r,
+        p ∈ W ∧ p ∈ V ∧ p ∈ C ∧ y ∈ Ioo (-a) a ∧ f p y ∈ Ioo (-b) b := by
+  have hsmall : {z : Parameters s × ℝ | z.1 ∈ W ∧ z.1 ∈ V ∧ z.1 ∈ C ∧
+      z.2 ∈ Ioo (-a) a ∧ f z.1 z.2 ∈ Ioo (-b) b} ∈ nhds (0, 0) := by
+    have h1 : {z : Parameters s × ℝ | z.1 ∈ W} ∈ nhds (0, 0) :=
+      continuousAt_fst (hW.mem_nhds h0W)
+    have h2 : {z : Parameters s × ℝ | z.1 ∈ V} ∈ nhds (0, 0) :=
+      continuousAt_fst (hV.mem_nhds h0V)
+    have h3 : {z : Parameters s × ℝ | z.1 ∈ C} ∈ nhds (0, 0) :=
+      continuousAt_fst (hC.mem_nhds h0C)
+    have h4 : {z : Parameters s × ℝ | z.2 ∈ Ioo (-a) a} ∈ nhds (0, 0) :=
+      continuousAt_snd (Ioo_mem_nhds (neg_neg_of_pos ha) ha)
+    have h5 : {z : Parameters s × ℝ | f z.1 z.2 ∈ Ioo (-b) b} ∈ nhds (0, 0) :=
+      hf (by simpa only [hf0] using Ioo_mem_nhds (neg_neg_of_pos hb) hb)
+    filter_upwards [h1, h2, h3, h4, h5] with z hz1 hz2 hz3 hz4 hz5
+    exact ⟨hz1, hz2, hz3, hz4, hz5⟩
+  rw [nhds_prod_eq] at hsmall
+  obtain ⟨P, hP, I, hI, hPI⟩ := Filter.mem_prod_iff.mp hsmall
+  obtain ⟨U, hUP, hU, h0U⟩ := mem_nhds_iff.mp hP
+  obtain ⟨l, r₀, ⟨hl, hr₀⟩, hIoo⟩ := mem_nhds_iff_exists_Ioo_subset.mp hI
+  refine ⟨U, min (-l) r₀, hU, h0U, lt_min (neg_pos.mpr hl) hr₀, fun p hp y hy ↦ ?_⟩
+  apply hPI (a := (p, y))
+  refine ⟨hUP hp, hIoo ⟨?_, hy.2.trans_le (min_le_right _ _)⟩⟩
+  linarith [hy.1, min_le_left (-l) r₀]
+
 /-- A smooth outgoing germ starts at the specified internal unstable face.
 Its zero is the prescribed outgoing gap, its nominal derivative is positive,
 and its original outgoing-support seam is strictly inside the regular flight.
@@ -202,34 +233,8 @@ theorem suppliedOutgoingRegularGerm {s : ℕ} {d : HostSourceFamily.Data s} {T :
   have hfcont : ContinuousAt (fun z : Parameters s × ℝ ↦ f z.1 z.2) (0, 0) :=
     hf.continuousOn.continuousAt ((hW.prod isOpen_Ioo).mem_nhds
       ⟨h0W, neg_neg_of_pos ha, ha⟩)
-  have hsmall : {z : Parameters s × ℝ | z.1 ∈ W ∧ z.1 ∈ V ∧ z.1 ∈ C.W ∧
-      z.2 ∈ Ioo (-a) a ∧ f z.1 z.2 ∈ Ioo (-b) b} ∈ nhds (0, 0) := by
-    have h1 : {z : Parameters s × ℝ | z.1 ∈ W} ∈ nhds (0, 0) :=
-      continuousAt_fst (hW.mem_nhds h0W)
-    have h2 : {z : Parameters s × ℝ | z.1 ∈ V} ∈ nhds (0, 0) :=
-      continuousAt_fst (hV.mem_nhds h0V)
-    have h3 : {z : Parameters s × ℝ | z.1 ∈ C.W} ∈ nhds (0, 0) :=
-      continuousAt_fst (C.W_open.mem_nhds C.zero_mem)
-    have h4 : {z : Parameters s × ℝ | z.2 ∈ Ioo (-a) a} ∈ nhds (0, 0) :=
-      continuousAt_snd (Ioo_mem_nhds (neg_neg_of_pos ha) ha)
-    have h5 : {z : Parameters s × ℝ | f z.1 z.2 ∈ Ioo (-b) b} ∈ nhds (0, 0) :=
-      hfcont (by simpa only [hfzero 0 h0W] using
-        Ioo_mem_nhds (neg_neg_of_pos hb) hb)
-    filter_upwards [h1, h2, h3, h4, h5] with z hz1 hz2 hz3 hz4 hz5
-    exact ⟨hz1, hz2, hz3, hz4, hz5⟩
-  rw [nhds_prod_eq] at hsmall
-  obtain ⟨P, hP, I, hI, hPI⟩ := Filter.mem_prod_iff.mp hsmall
-  obtain ⟨U, hUP, hU, h0U⟩ := mem_nhds_iff.mp hP
-  obtain ⟨l, r₀, ⟨hl, hr₀⟩, hIoo⟩ := mem_nhds_iff_exists_Ioo_subset.mp hI
-  let r := min (-l) r₀
-  have hr : 0 < r := lt_min (neg_pos.mpr hl) hr₀
-  have hgood (p : Parameters s) (hp : p ∈ U) (y : ℝ) (hy : y ∈ Ioo (-r) r) :
-      p ∈ W ∧ p ∈ V ∧ p ∈ C.W ∧ y ∈ Ioo (-a) a ∧ f p y ∈ Ioo (-b) b := by
-    apply hPI (a := (p, y))
-    refine ⟨hUP hp, hIoo ⟨?_, hy.2.trans_le (min_le_right _ _)⟩⟩
-    have := min_le_left (-l) r₀
-    dsimp [r] at hy
-    linarith [hy.1]
+  obtain ⟨U, r, hU, h0U, hr, hgood⟩ := exists_common_germ_domain hW h0W hV h0V
+    C.W_open C.zero_mem ha hb hfcont (hfzero 0 h0W)
   let g : Parameters s → ℝ → ℝ := fun p y ↦ g₀ p (f p y)
   have hfs : ContDiffOn ℝ ∞ (fun z : Parameters s × ℝ ↦ f z.1 z.2)
       (U ×ˢ Ioo (-r) r) :=

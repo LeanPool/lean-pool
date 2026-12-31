@@ -65,7 +65,7 @@ The rows agree with the bulk coordinates in `shortExitBulkProfiles_apply`. -/
 noncomputable def forwardRowsPassage {n : ℕ} (T : ℝ≥0)
     (g : Fin (n + 1) → C(ℝ≥0, ℝ)) : ℝ :=
   lastPassage (fun i => (g i).comp ⟨Real.toNNReal, continuous_real_toNNReal⟩)
-    (horizontalInterval T T.2)
+    (horizontalInterval T T.val_nonneg)
 
 /-- The common passage readout is measurable by `measurable_lastPassage_profiles`. -/
 theorem measurable_forwardRowsPassage {n : ℕ} (T : ℝ≥0) :
@@ -76,8 +76,8 @@ theorem measurable_forwardRowsPassage {n : ℕ} (T : ℝ≥0) :
 
 private theorem passage_eq_on_nonnegative {n : ℕ} (T : ℝ≥0) (f g : RowProfiles n)
     (h : ∀ i t, 0 ≤ t → f i t = g i t) :
-    lastPassage f (horizontalInterval T T.2) =
-      lastPassage g (horizontalInterval T T.2) := by
+    lastPassage f (horizontalInterval T T.val_nonneg) =
+      lastPassage g (horizontalInterval T T.val_nonneg) := by
   have hunit (i : Fin (n + 1)) (t : ℝ) (ht : 0 ≤ t) :
       f i t = g i (((1 : ℝ≥0) : ℝ) * t) / 1 := by
     simpa only [NNReal.coe_one, one_mul, div_one] using h i t ht
@@ -91,7 +91,7 @@ theorem brownian_rows_passage_ae_eq_forward {Ω : Type*} [MeasurableSpace Ω]
     (μ : Measure Ω) (n : ℕ)
     (W : Fin (n + 1) → Ω → C(ℝ, ℝ))
     (hW : ∀ i, IsTwoSidedBrownianReal (W i) μ) (T : ℝ≥0) :
-    (fun ω => lastPassage (fun i => W i ω) (horizontalInterval T T.2)) =ᵐ[μ]
+    (fun ω => lastPassage (fun i => W i ω) (horizontalInterval T T.val_nonneg)) =ᵐ[μ]
       (fun ω => forwardRowsPassage T (fun i => forwardIncrementHalfPath 0 (W i ω))) := by
   have hz : ∀ᵐ ω ∂μ, ∀ i, W i ω 0 = 0 :=
     ae_all_iff.mpr fun i => (hW i).aemeasurable_and_zero_provider.2
@@ -107,8 +107,8 @@ theorem forwardRowsPassage_eq_rectangle_bulk (n : ℕ) (T : ℝ≥0)
     (g : Fin (n + 2) → C(ℝ≥0, ℝ)) :
     forwardRowsPassage T (fun i : Fin (n + 1) => g i.succ) =
       shortExitBulkValue ⟨n + 1, Nat.succ_pos n⟩ 0 T zero_le g := by
-  change lastPassage _ (horizontalInterval T T.2) =
-    lastPassage _ (horizontalInterval T T.2)
+  change lastPassage _ (horizontalInterval T T.val_nonneg) =
+    lastPassage _ (horizontalInterval T T.val_nonneg)
   apply passage_eq_on_nonnegative
   intro i t ht
   have hrow := shortExitBulkProfiles_apply ⟨n + 1, Nat.succ_pos n⟩ g i t.toNNReal
@@ -126,7 +126,7 @@ theorem brownian_rows_passage_eq_rectangle_bulk_law
     (hP : ∀ i, IsTwoSidedBrownianReal (fun M => M.val i) P)
     (hPi : iIndepFun (fun i => fun M : StationaryOCY.LastPassageModel (n + 1) => M.val i) P)
     (T : ℝ≥0) :
-    μ.map (fun ω => lastPassage (fun i => W i ω) (horizontalInterval T T.2)) =
+    μ.map (fun ω => lastPassage (fun i => W i ω) (horizontalInterval T T.val_nonneg)) =
       (rectangleBrownianInputLaw ⟨n + 1, Nat.succ_pos n⟩ P).map
         (shortExitBulkValue ⟨n + 1, Nat.succ_pos n⟩ 0 T zero_le) := by
   obtain ⟨_, hgi, hG, _⟩ := @rectangle_input_law ⟨n + 1, Nat.succ_pos n⟩ P hprob hP hPi
@@ -168,7 +168,7 @@ theorem lastPassage_positive_smul {n : ℕ} (f : RowProfiles n) (xy : TimeInterv
   rcases xy with ⟨⟨a, b⟩, hab⟩
   have hprofile (i : Fin (n + 1)) (u : ℝ) :
       f i u = (c • f i) (0 + 1 * u) / c - 0 := by
-    simp only [ContinuousMap.smul_apply, smul_eq_mul, one_mul, zero_add, sub_zero]
+    simp only [smul_apply, smul_eq_mul, one_mul, zero_add, sub_zero]
     rw [mul_comm, mul_div_cancel_right₀ _ hc.ne']
   simpa only [one_mul, zero_add] using
     brownian_fixed_slab_lastPassage_affine (fun i => c • f i) f
@@ -188,7 +188,7 @@ theorem brownian_actual_rows_one_point_tail :
       iIndepFun (fun i => fun M : StationaryOCY.LastPassageModel (n + 1) => M.val i) P →
       ∀ (T : ℝ≥0), 0 < T → ∀ m : ℝ, 0 ≤ m →
       μ.real {ω | m * (Real.sqrt (T : ℝ) * (n + 1 : ℝ) ^ (-(1 : ℝ) / 6)) ≤
-        |lastPassage (fun i => W i ω) (horizontalInterval T T.2) -
+        |lastPassage (fun i => W i ω) (horizontalInterval T T.val_nonneg) -
           2 * Real.sqrt ((n + 1 : ℝ) * (T : ℝ))|} ≤
         K * Real.exp (-c * m ^ ((3 : ℝ) / 2)) := by
   obtain ⟨K, c, hK, hc, htail⟩ := brownian_bulk_general_one_point_tail
@@ -198,7 +198,8 @@ theorem brownian_actual_rows_one_point_tail :
     |z - 2 * Real.sqrt ((n + 1 : ℝ) * (T : ℝ))|}
   have hS : MeasurableSet S := measurableSet_le measurable_const
     (continuous_abs.measurable.comp (measurable_id.sub measurable_const))
-  have hF : AEMeasurable (fun ω => lastPassage (fun i => W i ω) (horizontalInterval T T.2)) μ := by
+  have hF : AEMeasurable (fun ω => lastPassage (fun i => W i ω) (horizontalInterval T T.val_nonneg))
+      μ := by
     apply AEMeasurable.congr
       ((measurable_forwardRowsPassage T).comp_aemeasurable (AEMeasurable.of_eval fun i =>
         brownian_continuousPath_aemeasurable μ _ ((isBrownianReal_increment_half_families hW 0).1
@@ -210,7 +211,8 @@ theorem brownian_actual_rows_one_point_tail :
   simp only [measureReal_def, Measure.map_apply_of_aemeasurable hF hS,
     Measure.map_apply hG hS] at he
   change μ.real _ = (rectangleBrownianInputLaw ⟨n + 1, Nat.succ_pos n⟩ P).real _ at he
-  change μ.real ((fun ω => lastPassage (fun i => W i ω) (horizontalInterval T T.2)) ⁻¹' S) ≤ _
+  change μ.real ((fun ω => lastPassage (fun i => W i ω) (horizontalInterval T T.val_nonneg)) ⁻¹' S)
+      ≤ _
   rw [he]
   have ht := @htail ⟨n + 1, Nat.succ_pos n⟩ T hT P hprob hP hPi m hm
   change (rectangleBrownianInputLaw ⟨n + 1, Nat.succ_pos n⟩ P).real
@@ -233,7 +235,7 @@ theorem brownian_varianceTwo_rows_one_point_tail :
       iIndepFun (fun i => fun M : StationaryOCY.LastPassageModel (n + 1) => M.val i) P →
       ∀ (T : ℝ≥0), 0 < T → ∀ m : ℝ, 0 ≤ m →
       μ.real {ω | m * (Real.sqrt (2 * (T : ℝ)) * (n + 1 : ℝ) ^ (-(1 : ℝ) / 6)) ≤
-        |lastPassage (fun i => Real.sqrt 2 • W i ω) (horizontalInterval T T.2) -
+        |lastPassage (fun i => Real.sqrt 2 • W i ω) (horizontalInterval T T.val_nonneg) -
           2 * Real.sqrt (2 * (n + 1 : ℝ) * (T : ℝ))|} ≤
         K * Real.exp (-c * m ^ ((3 : ℝ) / 2)) := by
   obtain ⟨K, c, hK, hc, htail⟩ := brownian_actual_rows_one_point_tail
@@ -248,10 +250,10 @@ theorem brownian_varianceTwo_rows_one_point_tail :
   have hscale : Real.sqrt (2 * (T : ℝ)) = Real.sqrt 2 * Real.sqrt (T : ℝ) :=
     Real.sqrt_mul (by norm_num) _
   have hevent : {ω | m * (Real.sqrt (2 * (T : ℝ)) * (n + 1 : ℝ) ^ (-(1 : ℝ) / 6)) ≤
-        |lastPassage (fun i => Real.sqrt 2 • W i ω) (horizontalInterval T T.2) -
+        |lastPassage (fun i => Real.sqrt 2 • W i ω) (horizontalInterval T T.val_nonneg) -
           2 * Real.sqrt (2 * (n + 1 : ℝ) * (T : ℝ))|} =
       {ω | m * (Real.sqrt (T : ℝ) * (n + 1 : ℝ) ^ (-(1 : ℝ) / 6)) ≤
-        |lastPassage (fun i => W i ω) (horizontalInterval T T.2) -
+        |lastPassage (fun i => W i ω) (horizontalInterval T T.val_nonneg) -
           2 * Real.sqrt ((n + 1 : ℝ) * (T : ℝ))|} := by
     ext ω
     simp only [Set.mem_ofPred_eq, lastPassage_positive_smul _ _ _ htwo, hcenter, hscale,
@@ -285,7 +287,7 @@ theorem brownian_varianceTwo_passage_tail :
       (∀ i, IsTwoSidedBrownianReal (W i) μ) → iIndepFun W μ →
       ∀ (T : ℝ≥0), 0 < T → ∀ m : ℝ, 0 ≤ m →
       μ.real {ω | m * (Real.sqrt (2 * (T : ℝ)) * (n + 1 : ℝ) ^ (-(1 : ℝ) / 6)) ≤
-        |lastPassage (fun i => Real.sqrt 2 • W i ω) (horizontalInterval T T.2) -
+        |lastPassage (fun i => Real.sqrt 2 • W i ω) (horizontalInterval T T.val_nonneg) -
           2 * Real.sqrt (2 * (n + 1 : ℝ) * (T : ℝ))|} ≤
         K * Real.exp (-c * m ^ ((3 : ℝ) / 2)) := by
   obtain ⟨K, c, hK, hc, ht⟩ := brownian_varianceTwo_rows_one_point_tail
@@ -303,7 +305,7 @@ theorem brownian_varianceTwo_passage_threshold_one :
       (∀ i, IsTwoSidedBrownianReal (W i) μ) → iIndepFun W μ →
       ∀ (T : ℝ≥0), 0 < T →
       μ.real {ω | 1 ≤ |lastPassage (fun i => Real.sqrt 2 • W i ω)
-        (horizontalInterval T T.2) - 2 * Real.sqrt (2 * (n + 1 : ℝ) * (T : ℝ))|} ≤
+        (horizontalInterval T T.val_nonneg) - 2 * Real.sqrt (2 * (n + 1 : ℝ) * (T : ℝ))|} ≤
         K * Real.exp (-c * ((Real.sqrt (2 * (T : ℝ)) *
           (n + 1 : ℝ) ^ (-(1 : ℝ) / 6))⁻¹) ^ ((3 : ℝ) / 2)) := by
   obtain ⟨K, c, hK, hc, ht⟩ := brownian_varianceTwo_passage_tail
@@ -357,7 +359,7 @@ theorem brownian_varianceTwo_passage_error_sum {Ω : Type*} [MeasurableSpace Ω]
     (hW : ∀ n i, IsTwoSidedBrownianReal (W n i) (μ n))
     (hi : ∀ n, iIndepFun (W n) (μ n)) (T : ℝ≥0) (hT : 0 < T) :
     (∑' n, μ n {ω | 1 < |lastPassage (fun i => Real.sqrt 2 • W n i ω)
-      (horizontalInterval T T.2) - 2 * Real.sqrt (2 * (n + 1 : ℝ) * (T : ℝ))|}) < ⊤ := by
+      (horizontalInterval T T.val_nonneg) - 2 * Real.sqrt (2 * (n + 1 : ℝ) * (T : ℝ))|}) < ⊤ := by
   obtain ⟨K, c, hK, hc, ht⟩ := brownian_varianceTwo_passage_threshold_one
   let a : ℝ := c * (Real.sqrt (2 * (T : ℝ)))⁻¹ ^ ((3 : ℝ) / 2)
   have ha : 0 < a := by
@@ -366,11 +368,11 @@ theorem brownian_varianceTwo_passage_error_sum {Ω : Type*} [MeasurableSpace Ω]
   have hsum : Summable (fun n : ℕ => K * Real.exp (-a * ((n : ℝ) + 1) ^ ((1 : ℝ) / 4))) :=
     (summable_quarter_exp a ha).mul_left K
   have hbound (n : ℕ) : μ n {ω | 1 < |lastPassage (fun i => Real.sqrt 2 • W n i ω)
-      (horizontalInterval T T.2) - 2 * Real.sqrt (2 * (n + 1 : ℝ) * (T : ℝ))|} ≤
+      (horizontalInterval T T.val_nonneg) - 2 * Real.sqrt (2 * (n + 1 : ℝ) * (T : ℝ))|} ≤
       ENNReal.ofReal (K * Real.exp (-a * ((n : ℝ) + 1) ^ ((1 : ℝ) / 4))) := by
     let : IsProbabilityMeasure (μ n) := hμ n
     let E := {ω | 1 ≤ |lastPassage (fun i => Real.sqrt 2 • W n i ω)
-      (horizontalInterval T T.2) - 2 * Real.sqrt (2 * (n + 1 : ℝ) * (T : ℝ))|}
+      (horizontalInterval T T.val_nonneg) - 2 * Real.sqrt (2 * (n + 1 : ℝ) * (T : ℝ))|}
     have hreal := @ht Ω _ (μ n) (hμ n) n (W n) (hW n) (hi n) T hT
     have hk : 0 < (n + 1 : ℝ) := by positivity
     rw [reciprocal_scale_rpow (T : ℝ) (n + 1 : ℝ) hk] at hreal
@@ -378,7 +380,8 @@ theorem brownian_varianceTwo_passage_error_sum {Ω : Type*} [MeasurableSpace Ω]
       convert hreal using 1; dsimp [a, E]; ring_nf
     calc
       μ n {ω | 1 < |lastPassage (fun i => Real.sqrt 2 • W n i ω)
-        (horizontalInterval T T.2) - 2 * Real.sqrt (2 * (n + 1 : ℝ) * (T : ℝ))|} ≤ μ n E := by
+        (horizontalInterval T T.val_nonneg) - 2 * Real.sqrt (2 * (n + 1 : ℝ) *
+            (T : ℝ))|} ≤ μ n E := by
           apply measure_mono
           intro ω h
           simp only [Set.mem_ofPred_eq] at h
@@ -396,7 +399,7 @@ theorem brownian_varianceTwo_passage_optimized_hH {Ω : Type*} [MeasurableSpace 
     (hW : ∀ n i, IsTwoSidedBrownianReal (W n i) (μ n))
     (hi : ∀ n, iIndepFun (W n) (μ n)) (T : ℝ≥0) (hT : 0 < T) (d : ℕ) :
     (∑' n, μ n {ω | (n : ℝ) ^ ((3 : ℝ) / 7) * Real.log n ^ d <
-      |lastPassage (fun i => Real.sqrt 2 • W n i ω) (horizontalInterval T T.2) -
+      |lastPassage (fun i => Real.sqrt 2 • W n i ω) (horizontalInterval T T.val_nonneg) -
         2 * Real.sqrt (2 * (n + 1 : ℝ) * (T : ℝ))|}) < ⊤ := by
   have hsum := brownian_varianceTwo_passage_error_sum μ hμ W hW hi T hT
   -- Both factors in the optimized threshold are eventually at least one.
@@ -405,10 +408,10 @@ theorem brownian_varianceTwo_passage_optimized_hH {Ω : Type*} [MeasurableSpace 
   obtain ⟨N, hN⟩ := Filter.eventually_atTop.1
     ((hlog.eventually_ge_atTop 1).and (eventually_ge_atTop (1 : ℕ)))
   let E : ℕ → Set Ω := fun n => {ω | (n : ℝ) ^ ((3 : ℝ) / 7) * Real.log n ^ d <
-    |lastPassage (fun i => Real.sqrt 2 • W n i ω) (horizontalInterval T T.2) -
+    |lastPassage (fun i => Real.sqrt 2 • W n i ω) (horizontalInterval T T.val_nonneg) -
       2 * Real.sqrt (2 * (n + 1 : ℝ) * (T : ℝ))|}
   let F : ℕ → Set Ω := fun n => {ω | 1 < |lastPassage (fun i => Real.sqrt 2 • W n i ω)
-    (horizontalInterval T T.2) - 2 * Real.sqrt (2 * (n + 1 : ℝ) * (T : ℝ))|}
+    (horizontalInterval T T.val_nonneg) - 2 * Real.sqrt (2 * (n + 1 : ℝ) * (T : ℝ))|}
   have hEF : ∀ n ≥ N, E n ⊆ F n := by
     intro n hn ω hω
     obtain ⟨hnlog, hn1⟩ := hN n hn

@@ -38,8 +38,8 @@ open scoped NNReal ENNReal Topology
 open CurvatureVariance FPPLattice
 
 private theorem angle_rotate_to_chart (μ : PtNorm 1)
-    (hs : ∀ a b : ℝ, μ.1 (pt2 a b) = μ.1 (pt2 b a))
-    (hr : ∀ a b : ℝ, μ.1 (pt2 a b) = μ.1 (pt2 a (-b))) (z : ℂ) :
+    (hs : ∀ a b : ℝ, μ.val (pt2 a b) = μ.val (pt2 b a))
+    (hr : ∀ a b : ℝ, μ.val (pt2 a b) = μ.val (pt2 a (-b))) (z : ℂ) :
     ∃ R : ℂ ≃ₗᵢ[ℝ] ℂ, latticeComplexNorm μ ∘ R = latticeComplexNorm μ ∧ |(R z).im| ≤ (R z).re := by
   have hn (w : ℂ) : latticeComplexNorm μ (-w) = latticeComplexNorm μ w := by
     rw [← neg_one_smul ℝ w, latticeComplexNorm_smul, abs_neg, abs_one, one_mul]
@@ -117,13 +117,13 @@ private theorem angle_fderiv_eq_support (μ : PtNorm 1) (L : ℂ →L[ℝ] ℝ)
   exact sub_eq_zero.mp (hmin.hasFDerivAt_eq_zero (hd.hasFDerivAt.sub L.hasFDerivAt))
 
 private theorem angle_flat_slopes_of_boundary_combo (μ : PtNorm 1)
-    (hs : ∀ a b : ℝ, μ.1 (pt2 a b) = μ.1 (pt2 b a))
-    (hr : ∀ a b : ℝ, μ.1 (pt2 a b) = μ.1 (pt2 a (-b)))
+    (hs : ∀ a b : ℝ, μ.val (pt2 a b) = μ.val (pt2 b a))
+    (hr : ∀ a b : ℝ, μ.val (pt2 a b) = μ.val (pt2 a (-b)))
     (hC1 : IsC1HolderOnCircle μ (1 / 4))
     (hd : ∀ t : ℝ, DifferentiableAt ℝ (slopeCost μ) t)
-    {x y : Pt 1} (hx : μ.1 x ≤ 1) (hy : μ.1 y ≤ 1) (hxy : x ≠ y)
+    {x y : Pt 1} (hx : μ.val x ≤ 1) (hy : μ.val y ≤ 1) (hxy : x ≠ y)
     {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (hab : a + b = 1)
-    (hz : μ.1 (a • x + b • y) = 1) :
+    (hz : μ.val (a • x + b • y) = 1) :
     ∃ t v : ℝ, |t| ≤ 1 ∧ t ≠ v ∧ deriv (slopeCost μ) t = deriv (slopeCost μ) v := by
   obtain ⟨u, rfl⟩ := latticeComplexToPt.surjective x
   obtain ⟨v, rfl⟩ := latticeComplexToPt.surjective y
@@ -145,7 +145,7 @@ private theorem angle_flat_slopes_of_boundary_combo (μ : PtNorm 1)
     · exact abs_eq_zero.mp (le_antisymm (hcone.trans_eq heq) (abs_nonneg _))
   have hhd := ((isC1HolderOnCircle_iff_complex μ (1 / 4)).mp hC1).1
   let L := fderiv ℝ (latticeComplexNorm μ) z
-  have hLp : L = (fderiv ℝ (fun w => μ.1 w) (latticeComplexToPt z)).comp
+  have hLp : L = (fderiv ℝ (fun w => μ.val w) (latticeComplexToPt z)).comp
       latticeComplexToPt.toLinearIsometry.toContinuousLinearMap :=
     latticeComplexNorm_fderiv μ z (hhd z hzne)
   have hzp : latticeComplexToPt z ≠ 0 := (map_ne_zero_iff latticeComplexToPt
@@ -235,7 +235,7 @@ theorem strictConvex_timeConstant_of_useful_of_inputs
             BddBelow (derivWindow μ q l) ∧
             deriv (slopeCost μ) (sSup (derivWindow μ q l)) = q + Real.exp (-l) ∧
             deriv (slopeCost μ) (sInf (derivWindow μ q l)) = q - Real.exp (-l) ∧
-            (∀ s ∈ derivWindow μ q l, |deriv (slopeCost μ) s| ≤ μ.1 (pt2 0 1) - 3 * κ) ∧
+            (∀ s ∈ derivWindow μ q l, |deriv (slopeCost μ) s| ≤ μ.val (pt2 0 1) - 3 * κ) ∧
             c * Real.exp (-4 * l) ≤ windowWidth μ q l ∧ windowWidth μ q l ≤ C ∧
             windowWidth μ q l ≤ windowEnvelope μ q l₀ l ∧ windowEnvelope μ q l₀ l ≤ C ∧
             ∀ l' : ℝ, l₀ ≤ l' → l' ≤ l →
@@ -256,20 +256,20 @@ theorem strictConvex_timeConstant_of_useful_of_inputs
     (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
-    StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1} := by
+    StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1} := by
   obtain ⟨_, hC1, hd, _⟩ := h_secondDiff_le_rpow_and_isC1HolderOnCircle F hU P hP μ hμ
     (1 / 4) (by norm_num) (by norm_num)
   norm_num at hC1
   obtain ⟨C, c, _, hc, hinit⟩ := h_windowWidth_initial_of_useful F hU P hP μ hμ
   obtain ⟨_, l₀, _, _, _, _, _, _, hwindow⟩ := h_windowWidth_bounds_of_useful F hU P hP μ hμ
-  have hcont : Continuous fun x => μ.1 x :=
-    continuousOn_univ.mp (μ.1.convexOn.continuousOn isOpen_univ)
+  have hcont : Continuous fun x => μ.val x :=
+    continuousOn_univ.mp (μ.val.convexOn.continuousOn isOpen_univ)
   intro x hx y hy hxy a b ha hb hab
-  have hle : μ.1 (a • x + b • y) ≤ 1 := by
-    exact ((μ.1.convexOn.2 (mem_univ x) (mem_univ y) ha.le hb.le hab).trans
+  have hle : μ.val (a • x + b • y) ≤ 1 := by
+    exact ((μ.val.convexOn.2 (mem_univ x) (mem_univ y) ha.le hb.le hab).trans
       (add_le_add (mul_le_mul_of_nonneg_left hx ha.le)
         (mul_le_mul_of_nonneg_left hy hb.le))).trans_eq (by simpa only [mul_one] using hab)
-  suffices hh : μ.1 (a • x + b • y) < 1 by
+  suffices hh : μ.val (a • x + b • y) < 1 by
     exact mem_interior_iff_mem_nhds.mpr (mem_of_superset
       ((isOpen_lt hcont continuous_const).mem_nhds hh) fun _ h => le_of_lt h)
   by_contra! hh
@@ -320,7 +320,7 @@ theorem exists_abs_deriv_slopeCost_le_of_useful_of_inputs
             BddBelow (derivWindow μ q l) ∧
             deriv (slopeCost μ) (sSup (derivWindow μ q l)) = q + Real.exp (-l) ∧
             deriv (slopeCost μ) (sInf (derivWindow μ q l)) = q - Real.exp (-l) ∧
-            (∀ s ∈ derivWindow μ q l, |deriv (slopeCost μ) s| ≤ μ.1 (pt2 0 1) - 3 * κ) ∧
+            (∀ s ∈ derivWindow μ q l, |deriv (slopeCost μ) s| ≤ μ.val (pt2 0 1) - 3 * κ) ∧
             c * Real.exp (-4 * l) ≤ windowWidth μ q l ∧ windowWidth μ q l ≤ C ∧
             windowWidth μ q l ≤ windowEnvelope μ q l₀ l ∧ windowEnvelope μ q l₀ l ≤ C ∧
             ∀ l' : ℝ, l₀ ≤ l' → l' ≤ l →
@@ -342,7 +342,7 @@ theorem exists_abs_deriv_slopeCost_le_of_useful_of_inputs
     (hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (T : ℝ) :
     ∃ κ : ℝ, 0 < κ ∧ ∀ t : ℝ, |t| ≤ T →
-      |deriv (slopeCost μ) t| ≤ μ.1 (pt2 0 1) - κ := by
+      |deriv (slopeCost μ) t| ≤ μ.val (pt2 0 1) - κ := by
   have hS := strictConvex_timeConstant_of_useful_of_inputs h_windowWidth_initial_of_useful
     h_windowWidth_bounds_of_useful h_secondDiff_le_rpow_and_isC1HolderOnCircle F hU P hP μ hμ
   obtain ⟨_, _, hd, _⟩ := h_secondDiff_le_rpow_and_isC1HolderOnCircle F hU P hP μ hμ
@@ -419,7 +419,7 @@ theorem direction_le_log_of_useful_of_inputs
             BddBelow (derivWindow μ q l) ∧
             deriv (slopeCost μ) (sSup (derivWindow μ q l)) = q + Real.exp (-l) ∧
             deriv (slopeCost μ) (sInf (derivWindow μ q l)) = q - Real.exp (-l) ∧
-            (∀ s ∈ derivWindow μ q l, |deriv (slopeCost μ) s| ≤ μ.1 (pt2 0 1) - 3 * κ) ∧
+            (∀ s ∈ derivWindow μ q l, |deriv (slopeCost μ) s| ≤ μ.val (pt2 0 1) - 3 * κ) ∧
             c * Real.exp (-4 * l) ≤ windowWidth μ q l ∧ windowWidth μ q l ≤ C ∧
             windowWidth μ q l ≤ windowEnvelope μ q l₀ l ∧ windowEnvelope μ q l₀ l ≤ C ∧
             ∀ l' : ℝ, l₀ ≤ l' → l' ≤ l →
@@ -442,7 +442,7 @@ theorem direction_le_log_of_useful_of_inputs
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
     ∀ γ K : ℝ, 0 < γ → 0 < K →
       ∀ᶠ s : ℝ in atTop, ∀ e e' : Pt 1, ‖e‖ = 1 → ‖e'‖ = 1 →
-        μ.1 e - fderiv ℝ (fun z => μ.1 z) e' e ≤ s ^ (-γ) → ‖e - e'‖ ≤ (Real.log s) ^ (-K) := by
+        μ.val e - fderiv ℝ (fun z => μ.val z) e' e ≤ s ^ (-γ) → ‖e - e'‖ ≤ (Real.log s) ^ (-K) := by
   have hS := strictConvex_timeConstant_of_useful_of_inputs h_windowWidth_initial_of_useful
     h_windowWidth_bounds_of_useful h_secondDiff_le_rpow_and_isC1HolderOnCircle F hU P hP μ hμ
   obtain ⟨_, hC1, _, _⟩ := h_secondDiff_le_rpow_and_isC1HolderOnCircle F hU P hP μ hμ

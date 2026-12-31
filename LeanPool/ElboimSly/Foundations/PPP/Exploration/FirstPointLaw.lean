@@ -27,12 +27,12 @@ variable {S : Type*} [MeasurableSpace S] {μ : Measure S} [SigmaFinite μ] {R : 
 theorem measure_lt_rho_eq_zero {ν : Measure S} (hν : ν ∈ lfSet μ)
     (hreg : Reg R h Set.univ ν) : ν {x | R x < probeRho μ R h ν} = 0 := by
   refine measure_mono_null (t := ⋃ q : {q : ℚ // 0 ≤ q ∧ ratTime q < probeRho μ R h ν},
-    probeRegion R (ratTime q.1)) ?_ (measure_iUnion_null fun q => ?_)
+    probeRegion R (ratTime q.val)) ?_ (measure_iUnion_null fun q => ?_)
   · intro x hx
     obtain ⟨q, hq0, hq1, hq2⟩ := exists_ratTime_btwn hx
     simp only [Set.mem_iUnion]
     exact ⟨⟨q, hq0, hq2⟩, hq1.le⟩
-  · exact measure_region_eq_zero_of_lt hν hreg q.2.2
+  · exact measure_region_eq_zero_of_lt hν hreg q.property.2
 
 theorem lintegral_probeV (hR : Measurable R) {ν : Measure S} (hν : ν ∈ lfSet μ)
     (hreg : Reg R h Set.univ ν) (hV : probeV μ R h ν Set.univ = 1) :

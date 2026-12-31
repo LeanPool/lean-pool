@@ -47,7 +47,7 @@ theorem locTest_free_localized {μ : PtNorm 1} {v : ℝ≥0} {θ aS C c₁ Cs R 
     {N : ℤ} {p x y : Vertex 1} {ω : Config 1} {m : ℕ} (hR : 0 ≤ R)
     (hCs : 10 ≤ Cs) (hm₁ : R ^ aS ≤ m) (hm₂ : (m : ℝ) + 2 * R ≤ Cs * R)
     (hm₃ : B * (4 * R) + R ^ aS < c₁ * m) (hB : 0 ≤ B)
-    (hnorm : μ.1 (point y - point x) ≤ B * ‖point y - point x‖)
+    (hnorm : μ.val (point y - point x) ≤ B * ‖point y - point x‖)
     (hgood : LocGood μ v θ aS C c₁ Cs N p R ω)
     (hx : ‖point x - point p‖ ≤ 2 * R) (hy : ‖point y - point p‖ ≤ 2 * R) :
     squareTime Cs p R N false ω x y = passageTime ω x y := by
@@ -66,17 +66,17 @@ theorem locTest_free_consequences {μ : PtNorm 1} {v : ℝ≥0} {θ aS C c₁ Cs
     (hm₁ : R ^ aS ≤ m) (hm₂ : (m : ℝ) + 2 * R ≤ Cs * R)
     (hm₃ : B * (4 * R) + R ^ aS < c₁ * m) (hB : 0 ≤ B)
     (hL₀ : 1 ≤ L) (hL₁ : B ≤ c₁ * L) (hL₂ : 1 ≤ c₁ * L)
-    (hnorm : μ.1 (point y - point x) ≤ B * ‖point y - point x‖)
+    (hnorm : μ.val (point y - point x) ≤ B * ‖point y - point x‖)
     (hgood : LocGood μ v θ aS C c₁ Cs N p R ω)
     (hx : ‖point x - point p‖ ≤ 2 * R) (hy : ‖point y - point p‖ ≤ 2 * R) :
-    |(passageTime ω x y : ℝ) - μ.1 (point y - point x)| ≤ R ^ aS ∧
+    |(passageTime ω x y : ℝ) - μ.val (point y - point x)| ≤ R ^ aS ∧
       ∀ γ : (latticeGraph 1).Walk x y, γ.IsPath → walkCost ω γ = passageTime ω x y →
         (γ.length : ℝ) ≤ L * (‖point y - point x‖ + R ^ aS) := by
   have hshape := hgood.1 x y hx hy
   rw [locTest_free_localized hR hCs hm₁ hm₂ hm₃ hB hnorm hgood hx hy, ENNReal.coe_toReal] at hshape
   refine ⟨hshape, ?_⟩
   intro γ hg hcost
-  have htop : (walkCost ω γ : ℝ) ≤ μ.1 (point y - point x) + R ^ aS := by
+  have htop : (walkCost ω γ : ℝ) ≤ μ.val (point y - point x) + R ^ aS := by
     rw [hcost]
     linarith only [(abs_le.mp hshape).2]
   have hm : (walkCost ω γ : ℝ) < c₁ * m := by
@@ -105,16 +105,16 @@ theorem locTest_strip_consequences {μ : PtNorm 1} {v : ℝ≥0} {θ aS C c₁ C
     {N : ℤ} {p x y : Vertex 1} {ω : Config 1}
     (hR : 1 ≤ R) (haS : aS ≤ (0.85 : ℝ)) (hC : 1 ≤ C)
     (hgood : LocGood μ v θ aS C c₁ Cs N p R ω)
-    (hfree : |(passageTime ω x y : ℝ) - μ.1 (point y - point x)| ≤ R ^ aS)
+    (hfree : |(passageTime ω x y : ℝ) - μ.val (point y - point x)| ≤ R ^ aS)
     (hx : ‖point x - point p‖ ≤ 2 * R) (hy : ‖point y - point p‖ ≤ 2 * R)
     (hxs : InStrip 0 N x) (hys : InStrip 0 N y) :
     (stripTime 0 N ω x y).toReal ≤ C * (‖point y - point x‖ + R ^ aS) ∧
       (‖point x - point p‖ ≤ R → ‖point y - point p‖ ≤ R → R ^ (0.9 : ℝ) ≤ N →
-        |(stripTime 0 N ω x y).toReal - μ.1 (point y - point x)| ≤ C * R ^ (0.85 : ℝ)) ∧
+        |(stripTime 0 N ω x y).toReal - μ.val (point y - point x)| ≤ C * R ^ (0.85 : ℝ)) ∧
       (‖point x - point p‖ ≤ R → ‖point y - point p‖ ≤ R →
         R ≤ C * ‖point y - point x‖ →
         |((y.2 0 - x.2 0 : ℤ) : ℝ)| ≤ 2 * |((y.1 - x.1 : ℤ) : ℝ)| →
-        (stripTime 0 N ω x y).toReal ≤ μ.1 (point y - point x) + C * R ^ aS * Real.log R) := by
+        (stripTime 0 N ω x y).toReal ≤ μ.val (point y - point x) + C * R ^ aS * Real.log R) := by
   obtain ⟨hcrude, hshape, hchord, hfin⟩ := hgood.2.2.1 x y hx hy hxs hys
   have hle := stripTime_le_squareTime Cs p R N ω x y
   have hup := ENNReal.toReal_mono hfin.ne hle

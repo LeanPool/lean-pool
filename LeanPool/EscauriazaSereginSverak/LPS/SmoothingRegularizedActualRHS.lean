@@ -49,7 +49,7 @@ theorem lps_regR12Velocity_slice_isInJ
         CKN.Leray.regularisedBesselSobolevToL2CLM
           ((2 * 2 : ℕ) : ℝ) (by positivity) (v s) =
           CKN.Leray.complexifyVectorL2
-            (CKN.Leray.regR12Curve ρ ε hε a ha s.1) := by
+            (CKN.Leray.regR12Curve ρ ε hε a ha s.val) := by
     intro T hT
     obtain ⟨v, hv⟩ := CKN.Leray.regUniformMollifiedInitial_global_bessel_path
       ρ ε hε a ha 2 T hT

@@ -8,6 +8,7 @@ module
 
 public import Mathlib.Analysis.Complex.Hadamard
 public import Mathlib.Analysis.Convex.Deriv
+public import Mathlib.Analysis.Analytic.Uniqueness
 
 -- Adapted from QuanyuTang/three-im-one-cm-formalization (Apache-2.0).
 
@@ -103,7 +104,7 @@ theorem wvMaximumModulus_pos {H : ℂ → ℂ} (hH : Differentiable ℂ H)
     rw [hzero] at hh
     exact le_antisymm hh (norm_nonneg _)
   have hHa : AnalyticOnNhd ℂ H univ := fun z _ => hH.analyticAt z
-  have hall := hHa.eqOn_zero_of_preconnected_of_eventuallyEq_zero
+  have hall := AnalyticOnNhd.eqOn_zero_of_preconnected_of_eventuallyEq_zero hHa
     isPreconnected_univ (mem_univ (0 : ℂ)) hevent
   obtain ⟨z, hz⟩ := hne
   exact hz (hall (mem_univ z))

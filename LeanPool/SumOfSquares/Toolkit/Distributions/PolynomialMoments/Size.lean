@@ -108,7 +108,7 @@ theorem iterCoeffNorm1_genericPoly_le (A : Finset (ι →₀ ℕ)) :
 private theorem totalDegree_coeff_genericPoly_sub_le (β : ι →₀ ℕ) :
     ((genericPoly A - C (momentExpect M (genericPoly A))).coeff β).totalDegree ≤ 1 := by
   classical
-  rw [MvPolynomial.coeff_sub, coeff_C]
+  rw [← lcoeff_apply, map_sub, lcoeff_apply, lcoeff_apply, coeff_C]
   refine (totalDegree_sub_le_of_le (totalDegree_coeff_genericPoly_le A β) ?_).trans_eq
     (max_self 1)
   split_ifs

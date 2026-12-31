@@ -84,7 +84,7 @@ theorem abs_mollify_sub_le (b : ContDiffBump (0 : ℂ)) {φ : ℂ → ℝ} {K : 
   have h := b.dist_normed_convolution_le (μ := volume) (x₀ := x) (ε := K * b.rOut)
     hφ.continuous.aestronglyMeasurable fun y hy => by
       refine (hφ.dist_le_mul y x).trans ?_
-      exact mul_le_mul_of_nonneg_left (mem_ball.1 hy).le K.2
+      exact mul_le_mul_of_nonneg_left (mem_ball.1 hy).le K.val_nonneg
   rwa [Real.dist_eq] at h
 
 theorem integrable_normed_sub (b : ContDiffBump (0 : ℂ)) (x : ℂ) :

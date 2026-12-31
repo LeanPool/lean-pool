@@ -57,7 +57,7 @@ private theorem measurableSet_collision_hit {n : ℕ} {a b : ℝ}
       (fun X : Fin n → C(Icc a b, ℝ) => fun i => (X i).restrict (Iic u)) := by
     let : MeasurableSpace (Fin n → C(Icc a b, ℝ)) := ℱ u
     refine measurable_pi_iff.mpr fun i => ContinuousMap.measurable_iff_eval.mpr fun v => ?_
-    exact (measurable_pi_apply i).comp (hev u v.1 v.2)
+    exact (measurable_pi_apply i).comp (hev u v.val v.property)
   -- Projection along compact time preserves the closed collision event.
   have hclosed : IsClosed
       {f : Fin n → C(Iic u, ℝ) | ∃ v, ∃ i j : Fin n, i ≠ j ∧ f i v = f j v} := by
@@ -76,7 +76,7 @@ private theorem measurableSet_collision_hit {n : ℕ} {a b : ℝ}
   convert hm using 1
   ext X
   exact ⟨fun ⟨v, hv, hc⟩ => ⟨⟨v, hv⟩, hc⟩,
-    fun ⟨v, hc⟩ => ⟨v.1, v.2, hc⟩⟩
+    fun ⟨v, hc⟩ => ⟨v.val, v.property, hc⟩⟩
 
 /-- The first collision, capped at the endpoint, is a stopping time and attains
 any collision on the observed interval, as used in `prop:KMG`. -/
@@ -132,7 +132,7 @@ theorem exists_capped_collision_stop {n : ℕ} {a b : ℝ} (h : a ≤ b)
     rw [hall]
     exact MeasurableSet.univ
   · have hlt : u < (⟨b, h, le_rfl⟩ : Icc a b) :=
-      lt_of_le_of_ne (show u ≤ (⟨b, h, le_rfl⟩ : Icc a b) from u.2.2) hu
+      lt_of_le_of_ne (show u ≤ (⟨b, h, le_rfl⟩ : Icc a b) from u.property.2) hu
     rw [hsub u hlt]
     exact measurableSet_collision_hit ℱ hev u
 

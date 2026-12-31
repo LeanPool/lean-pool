@@ -110,13 +110,13 @@ theorem ginibreHamiltonian_original_killed_gaussian_initial_identity {Ω : Type*
       (ginibreGaussianInitialOriginalPath n α T B)).restrict (ginibreHamiltonianCompactSurvival n (T
           : ℝ) R)) =
       ((γ.prod P).map (ginibreGaussianInitialOUPath n α T B)).withDensity
-        (fun x => ENNReal.ofReal (ginibreHamiltonianKilledOUActionWeight n α (T : ℝ) R T.property
+        (fun x => ENNReal.ofReal (ginibreHamiltonianKilledOUActionWeight n α (T : ℝ) R T.val_nonneg
             x)) := by
   let γ := Measure.pi (fun _ : Fin n × Fin 2 => gaussianReal 0 (1/2))
   let C := ginibreGaussianInitialOriginalPath n α T B
   let O := ginibreGaussianInitialOUPath n α T B
   let S := ginibreHamiltonianCompactSurvival n (T : ℝ) R
-  let a := fun x => ENNReal.ofReal (ginibreHamiltonianOUActionWeight n α (T : ℝ) T.property x)
+  let a := fun x => ENNReal.ofReal (ginibreHamiltonianOUActionWeight n α (T : ℝ) T.val_nonneg x)
   let w := fun x => vandermondeDensity (ginibreHamiltonianOUCoordinateAssembly n x)
   let e := fun x => ENNReal.ofReal (Real.exp (ginibreInteractionPotential n
       (ginibreHamiltonianOUCoordinateAssembly n x)))
@@ -124,7 +124,7 @@ theorem ginibreHamiltonian_original_killed_gaussian_initial_identity {Ω : Type*
   have hO := ginibreGaussianInitialOUPath_measurable n α T B P hB
   have hS := ginibreHamiltonianCompactSurvival_measurableSet n (T : ℝ) R
   have ha : Measurable a := ENNReal.measurable_ofReal.comp
-    (ginibreHamiltonianOUActionWeight_measurable n α (T : ℝ) T.property)
+    (ginibreHamiltonianOUActionWeight_measurable n α (T : ℝ) T.val_nonneg)
   have hw : Measurable w := measurable_vandermondeDensity.comp
     (ginibreHamiltonianOUCoordinateAssembly n).continuous.measurable
   have he : Measurable e := ENNReal.measurable_ofReal.comp (Real.measurable_exp.comp
@@ -147,14 +147,14 @@ theorem ginibreHamiltonian_original_killed_gaussian_initial_identity {Ω : Type*
         x) hx
     have hDensity : (fun ω => ENNReal.ofReal (Real.exp (ginibreInteractionPotential n
         (ginibreHamiltonianOUCoordinateAssembly n x)) *
-        ginibreHamiltonianKilledOUActionWeight n α (T : ℝ) R T.property
+        ginibreHamiltonianKilledOUActionWeight n α (T : ℝ) R T.val_nonneg
           (ginibreHamiltonianOUReferenceHorizon n α (ginibreHamiltonianOUCoordinateAssembly n x) B T
               ω))) =
         (fun ω => e x * S.indicator a (O (x, ω))) := by
       funext ω
       rw [ENNReal.ofReal_mul (Real.exp_pos _).le]
       congr 1
-      change ENNReal.ofReal (S.indicator (ginibreHamiltonianOUActionWeight n α (T : ℝ) T.property)
+      change ENNReal.ofReal (S.indicator (ginibreHamiltonianOUActionWeight n α (T : ℝ) T.val_nonneg)
           (O (x, ω))) =
         S.indicator a (O (x, ω))
       by_cases hs : O (x, ω) ∈ S
@@ -170,7 +170,7 @@ theorem ginibreHamiltonian_original_killed_gaussian_initial_identity {Ω : Type*
       ginibreHamiltonianOUReferenceHorizon] using h
   have hMix := ginibre_killed_product_mixture γ P C O hC hO S hS a ha w e hw he hCancel hFiber
   have hKilled : S.indicator a = (fun x => ENNReal.ofReal (ginibreHamiltonianKilledOUActionWeight n
-      α (T : ℝ) R T.property x)) := by
+      α (T : ℝ) R T.val_nonneg x)) := by
     funext x
     by_cases hx : x ∈ S <;> simp [S, a, ginibreHamiltonianKilledOUActionWeight, hx]
   rw [hKilled] at hMix

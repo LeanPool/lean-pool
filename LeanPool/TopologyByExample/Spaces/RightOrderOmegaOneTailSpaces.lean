@@ -97,7 +97,7 @@ private theorem locallyPathConnectedSpace_of_locallyArcConnectedSpace {X : Type*
   · subst hxy; exact JoinedIn.refl hxV
   · obtain ⟨p, -⟩ :=
       hVarc.exists_injective_path ⟨x, hxV⟩ ⟨y, hy⟩ (fun h ↦ hxy (congrArg Subtype.val h))
-    exact ⟨p.map continuous_subtype_val, fun t ↦ (p t).property⟩
+    exact ⟨p.map continuous_subtypeVal, fun t ↦ (p t).property⟩
 
 private theorem not_t0Space_sum_left {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     (h : ¬T0Space X) : ¬T0Space (X ⊕ Y) := fun hT ↦

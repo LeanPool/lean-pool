@@ -100,7 +100,7 @@ theorem gaussDist_triangle (φ : T → P → ℝ) (s t u : T) :
 
 theorem sq_gaussDist (φ : T → P → ℝ) (s t : T) :
     gaussDist φ s t ^ 2 = (gaussDistSq φ s t : ℝ) :=
-  Real.sq_sqrt (gaussDistSq φ s t).property
+  Real.sq_sqrt (gaussDistSq φ s t).val_nonneg
 
 theorem mem_gaussBall [Fintype T] {φ : T → P → ℝ} {c t : T} {r : ℝ} :
     t ∈ gaussBall φ c r ↔ gaussDist φ c t ≤ r := by

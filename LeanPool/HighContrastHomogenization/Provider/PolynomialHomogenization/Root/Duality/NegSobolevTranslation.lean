@@ -157,7 +157,7 @@ theorem negSobolevNorm_translateSet_le (z : Vec d) (V : Set (Vec d)) (s : ℝ)
     rwa [hpsi] at h
   rw [hpair]
   exact le_iSup (fun t : {psi' : Vec d → Vec d //
-      IsLocalVecTest V psi' ∧ hsNormSq V s psi' ≤ 1} => dualPairing V F t.1)
+      IsLocalVecTest V psi' ∧ hsNormSq V s psi' ≤ 1} => dualPairing V F t.val)
     ⟨_, htest', hnorm'⟩
 
 /-- **The dual fractional norm is translation invariant.** -/

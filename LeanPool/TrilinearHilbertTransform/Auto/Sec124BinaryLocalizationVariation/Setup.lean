@@ -832,15 +832,15 @@ theorem ColumnDepthFamily.proj_commute_restrict (Φ : ColumnDepthFamily V) (h : 
   unfold ColumnDepthFamily.proj
   rw [partitionColumnProjection_eq_sum, partitionColumnProjection_eq_sum, map_sum]
   refine Finset.sum_congr rfl fun c _ => ?_
-  have hc1 := ((Φ.mem_partition h c.1).mp c.2).1
-  have hcQ : dyadicGridCell Φ.D.grid c.1.1 c.1.2 ⊆ dyadicGridCell Φ.D.grid Q.1 Q.2 ∨
-      Disjoint (dyadicGridCell Φ.D.grid c.1.1 c.1.2) (dyadicGridCell Φ.D.grid Q.1 Q.2) := by
-    rcases dyadicGridCell_nested_or_disjoint_of_le Φ.D.grid (show Q.1 ≤ c.1.1 by omega) Q.2
-      c.1.2 with hd | hs
+  have hc1 := ((Φ.mem_partition h c.val).mp c.property).1
+  have hcQ : dyadicGridCell Φ.D.grid c.val.1 c.val.2 ⊆ dyadicGridCell Φ.D.grid Q.1 Q.2 ∨
+      Disjoint (dyadicGridCell Φ.D.grid c.val.1 c.val.2) (dyadicGridCell Φ.D.grid Q.1 Q.2) := by
+    rcases dyadicGridCell_nested_or_disjoint_of_le Φ.D.grid (show Q.1 ≤ c.val.1 by omega) Q.2
+      c.val.2 with hd | hs
     · exact Or.inr hd.symm
     · exact Or.inl hs
   exact DFunLike.congr_fun (cellColumnProjection_commute_restrict Φ.D Φ.A
-    ((Φ.partition h).subset c.2) (dyadicGridCell_measurable _ _ _) hcQ) z
+    ((Φ.partition h).subset c.property) (dyadicGridCell_measurable _ _ _) hcQ) z
 
 end DepthLocality
 
@@ -1422,7 +1422,7 @@ variable {κ : LocalKernelClass} {c₀ : ℕ} {A : ActiveSetup κ c₀} (bf : A.
 
 /-- A present vertex is available at its admission cell. -/
 theorem occAvail_of_mem {c : bf.admT.Cell} {x : bf.Vtx} (hx : x ∈ bf.admT.X c) :
-    bf.occAvail x.2.1 x.1 := by
+    bf.occAvail x.2.val x.1 := by
   classical
   rcases c with _ | I
   · exact absurd hx (Finset.notMem_empty x)
@@ -1438,9 +1438,9 @@ theorem vtxAt_fst (I : ℤ × ℤ) (x : bf.Lab) : (bf.vtxAt I x).1 = x := by
 /-- The vertex of an original column available at a cell of the setup is available at its
 admission cell, which contains the cell. -/
 theorem vtxAt_spec {I : ℤ × ℤ} {x : bf.Lab} (h : bf.occAvail I x) :
-    bf.occAvail (bf.vtxAt I x).2.1 x ∧
+    bf.occAvail (bf.vtxAt I x).2.val x ∧
       dyadicGridCell A.G I.1 I.2 ⊆
-        dyadicGridCell A.G (bf.vtxAt I x).2.1.1 (bf.vtxAt I x).2.1.2 := by
+        dyadicGridCell A.G (bf.vtxAt I x).2.val.1 (bf.vtxAt I x).2.val.2 := by
   classical
   have hI := h.1
   have hne : (admAnc (G := A.G) (R := A.R) (N := A.treeDepth) bf.occAvail
@@ -1476,7 +1476,7 @@ theorem origCol_source (l : Fin 4) {I : ℤ × ℤ} {x : bf.Lab} (hx : (bf.origC
   obtain ⟨hl, hav⟩ := hx
   obtain ⟨hav', hsub⟩ := bf.vtxAt_spec hav
   have hfst := bf.vtxAt_fst I x
-  have hav'' : bf.occAvail (bf.vtxAt I x).2.1 (bf.vtxAt I x).1 := by rw [hfst]; exact hav'
+  have hav'' : bf.occAvail (bf.vtxAt I x).2.val (bf.vtxAt I x).1 := by rw [hfst]; exact hav'
   obtain ⟨hc, hb, he⟩ := bf.vchart_spec (bf.vtxAt I x) hav''
   obtain ⟨h1, h2, h3⟩ := bf.vchart_tag (bf.vtxAt I x)
   have hsl : (bf.vtxAt I x).1.1 = l := by rw [hfst]; exact hl
@@ -1488,7 +1488,7 @@ theorem origCol_source (l : Fin 4) {I : ℤ × ℤ} {x : bf.Lab} (hx : (bf.origC
 
 /-- The templates of the tag of an available vertex in any slot are pure sources of that tag in
 that slot, of the common source complexity. -/
-theorem templateCol_source {x : bf.Vtx} (hx : bf.occAvail x.2.1 x.1) (t : Fin 4)
+theorem templateCol_source {x : bf.Vtx} (hx : bf.occAvail x.2.val x.1) (t : Fin 4)
     {R : Fin (bf.vtag x).dim → ℕ} (hR : R ∈ residueBox (bf.vtag x).dim 9) (γ : ℝ) (I : ℤ × ℤ)
     (r : ℕ) :
     ∃ A' : QuadraticChartData (bf.vtag x).dim, QuadraticChartComplexity A.csrc A.Hsrc A' ∧
@@ -1603,7 +1603,7 @@ def layerEntries (I : ℤ × ℤ) (ls : List (ℕ × Bool)) (hls : ∀ e ∈ ls,
   (⟨fp.crank ls[i].1, by unfold crank; omega⟩,
     Sum.inl (⟨ls[i].1, Nat.lt_succ_of_le (hls _ (List.getElem_mem _))⟩,
       ⟨fp.cbase ls[i].1 + (c i : ℕ) + 1, by
-        have := fp.cbase_le (m := ls[i].1) (c i).2.le; omega⟩),
+        have := fp.cbase_le (m := ls[i].1) (c i).isLt.le; omega⟩),
     ls[i].2)
 
 /-- The name of the test with target rank `r + 1`, target mask name `Mt`, and the history of the
@@ -2004,7 +2004,7 @@ template (blueprint lines 1676, 1798). -/
 theorem mainLabel_source (l : Fin 4) {Mc : ℕ} (s : List (CatCol bf.Vtx))
     (hT : ∀ e ∈ s, ∃ R ∈ residueBox (bf.vtag e.tag).dim 9, ∃ γ : ℝ,
       e = templateCol (bf.vtag e.tag) l R γ e.birth e.rank e.tag)
-    (htag : ∀ e ∈ s, bf.occAvail e.tag.2.1 e.tag.1) (I : ℤ × ℤ) (r : ℕ) (M : bf.Vtx → Prop)
+    (htag : ∀ e ∈ s, bf.occAvail e.tag.2.val e.tag.1) (I : ℤ × ℤ) (r : ℕ) (M : bf.Vtx → Prop)
     (d : bf.Vtx) {v : bf.Lab ⊕ Fin Mc} (hv : v ∈ mainLabelsM A.G Mc (bf.origCols l) s I r M d) :
     M (labelTag (bf.origCols l) s I d v) ∧
       ∃ A' : QuadraticChartData (bf.vtag (labelTag (bf.origCols l) s I d v)).dim,

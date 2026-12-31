@@ -56,11 +56,11 @@ theorem weightedMean_continuousOn (c : ℕ) {R : ℝ} {f : ℝ → E}
     (hf : ContinuousOn f (radialDomain R)) :
     ContinuousOn (weightedMean c f) (radialDomain R) := by
   let q : ℝ → ℝ := fun t => (projIcc 0 1 zero_le_one t : ℝ)
-  have hq : Continuous q := continuous_subtype_val.comp continuous_projIcc
+  have hq : Continuous q := continuous_subtypeVal.comp continuous_projIcc
   have hqmem (t : ℝ) : q t ∈ Icc (0 : ℝ) 1 :=
     (projIcc 0 1 zero_le_one t).property
   have harg : Continuous (fun p : radialDomain R × ℝ => q p.2 * (p.1 : ℝ)) :=
-    (hq.comp continuous_snd).mul (continuous_subtype_val.comp continuous_fst)
+    (hq.comp continuous_snd).mul (continuous_subtypeVal.comp continuous_fst)
   have hjoint : Continuous (fun p : radialDomain R × ℝ =>
       p.2 ^ c • f (q p.2 * (p.1 : ℝ))) :=
     (continuous_snd.pow c).smul
@@ -383,7 +383,7 @@ theorem regularPrimitive_evaluate (c : ℕ) {R : ℝ} {f : ℝ → C(K, E)}
         (fun t ht => scaled_mem_radialDomain hr ht))
   have hi : IntervalIntegrable (fun t : ℝ => t ^ c • f (t * r)) volume 0 1 :=
     hc.intervalIntegrable_of_Icc zero_le_one
-  simp only [regularPrimitive, ContinuousMap.smul_apply]
+  simp only [regularPrimitive, smul_apply]
   congr 1
   exact ((ContinuousMap.evalCLM ℝ (M := E) z).intervalIntegral_comp_comm hi).symm
 
@@ -422,7 +422,7 @@ noncomputable def fieldDiskCurve (R : ℝ) (hR : 0 ≤ R) {U : Set ℂ}
   toFun z := W (radiusProjection R hR r) z i
   continuous_toFun :=
     (continuous_apply i).comp
-      (hW.comp_continuous (continuous_const.prodMk continuous_subtype_val)
+      (hW.comp_continuous (continuous_const.prodMk continuous_subtypeVal)
         (fun z => ⟨(radiusProjection R hR r).property, hDisk z.property⟩))
 
 theorem fieldDiskCurve_continuous (R : ℝ) (hR : 0 ≤ R) {U : Set ℂ}
@@ -433,8 +433,8 @@ theorem fieldDiskCurve_continuous (R : ℝ) (hR : 0 ≤ R) {U : Set ℂ}
   apply ContinuousMap.continuous_of_continuous_uncurry
   exact (continuous_apply i).comp
     (hW.comp_continuous
-      (((continuous_subtype_val.comp (radiusProjection_continuous R hR)).comp continuous_fst).prodMk
-        (continuous_subtype_val.comp continuous_snd))
+      (((continuous_subtypeVal.comp (radiusProjection_continuous R hR)).comp continuous_fst).prodMk
+        (continuous_subtypeVal.comp continuous_snd))
       (fun p => ⟨(radiusProjection R hR p.1).property, hDisk p.2.property⟩))
 
 theorem fieldDiskCurve_apply (R : ℝ) (hR : 0 ≤ R) {U : Set ℂ}
@@ -514,7 +514,7 @@ theorem symmetric_solution_disk_curves_contDiffOn
         ((D j).continuous.comp (hV (j + 1) k)).continuousOn)
   have hgval (j : ℕ) (r : ℝ) (hr : r ∈ radialDomain R) (i : Fin 6)
       (z : Disk center (ρ j)) : g j r i z = NilpotentVolterra.equationRHS A₀ A₁ f W r z i := by
-    simp only [g, ContinuousMap.add_apply, ContinuousMap.sum_apply, ContinuousMap.mul_apply,
+    simp only [g, add_apply, sum_apply, mul_apply,
       NilpotentVolterra.equationRHS, matrixAction, parameterDeriv, Pi.add_apply,
       Matrix.mulVec, dotProduct]
     simp only [hbval j r hr, ha₀val j r hr, ha₁val j r hr, hVval j r hr, hDval j r hr,

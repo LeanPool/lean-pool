@@ -66,41 +66,41 @@ private theorem rowSlice_full {N : ℕ} (f : RowProfiles N) :
 
 private theorem bulk_suffix_exchange {N : ℕ} (f : RowProfiles N)
     (l : Fin (N + 1)) (s T : ℝ≥0) (hs : s ≤ T) :
-    lastPassage f (horizontalInterval s s.2) +
+    lastPassage f (horizontalInterval s s.val_nonneg) +
         lastPassage (rowSlice f l (Fin.last N) (Fin.le_last l))
-          (horizontalInterval T T.2) ≤
-      lastPassage f (horizontalInterval T T.2) +
+          (horizontalInterval T T.val_nonneg) ≤
+      lastPassage f (horizontalInterval T T.val_nonneg) +
         lastPassage (rowSlice f l (Fin.last N) (Fin.le_last l))
-          (horizontalInterval s s.2) := by
+          (horizontalInterval s s.val_nonneg) := by
   let full := rowSlice f 0 (Fin.last N) (Fin.zero_le _)
   let suffix := rowSlice f l (Fin.last N) (Fin.le_last l)
   -- Compactness supplies the earlier full path and terminal suffix path.
-  obtain ⟨A, hA, _⟩ := lastPassage_attained_ordinary full (horizontalInterval s s.2)
-  obtain ⟨B, hB, _⟩ := lastPassage_attained_ordinary suffix (horizontalInterval T T.2)
+  obtain ⟨A, hA, _⟩ := lastPassage_attained_ordinary full (horizontalInterval s s.val_nonneg)
+  obtain ⟨B, hB, _⟩ := lastPassage_attained_ordinary suffix (horizontalInterval T T.val_nonneg)
   obtain ⟨j, hj⟩ := pathOccupies_nonempty (Fin.le_last l) B
-    (show (s : ℝ) ∈ Set.Icc 0 (T : ℝ) from ⟨s.2, hs⟩)
+    (show (s : ℝ) ∈ Set.Icc 0 (T : ℝ) from ⟨s.val_nonneg, hs⟩)
   -- Starting rows have the first weak order; at s the full path ends on the last row.
   obtain ⟨v, _, q, hOA, hOB⟩ := finite_paths_cross (Fin.zero_le (Fin.last N))
-    (Fin.le_last l) (horizontalInterval s s.2) (horizontalInterval T T.2) A B
-    s.2 (fun _ h => h) (fun _ h => ⟨h.1, h.2.trans hs⟩)
+    (Fin.le_last l) (horizontalInterval s s.val_nonneg) (horizontalInterval T T.val_nonneg) A B
+    s.val_nonneg (fun _ h => h) (fun _ h => ⟨h.1, h.2.trans hs⟩)
     (occupies_start 0 (Fin.last N) _ A) (occupies_start l (Fin.last N) _ B)
     (Fin.zero_le l) (occupies_end 0 (Fin.last N) (Fin.zero_le _) _ A) hj (Fin.le_last j)
   -- Exchange at the completed-graph intersection, retaining simultaneous jumps.
   obtain ⟨_, _, _, _, A', B', _, _, _, _, hex⟩ :=
     finite_paths_exchange f (Fin.zero_le (Fin.last N)) (Fin.le_last l)
-      (horizontalInterval s s.2) (horizontalInterval T T.2) A B hOA hOB
-  have hA' : pathLength full (horizontalInterval T T.2) A' ≤
-      lastPassage full (horizontalInterval T T.2) :=
+      (horizontalInterval s s.val_nonneg) (horizontalInterval T T.val_nonneg) A B hOA hOB
+  have hA' : pathLength full (horizontalInterval T T.val_nonneg) A' ≤
+      lastPassage full (horizontalInterval T T.val_nonneg) :=
     le_csSup (pathLength_range_compact_bounded_ordinary full
-      (horizontalInterval T T.2)).2.2.1 (Set.mem_range_self A')
-  have hB' : pathLength suffix (horizontalInterval s s.2) B' ≤
-      lastPassage suffix (horizontalInterval s s.2) :=
+      (horizontalInterval T T.val_nonneg)).2.2.1 (Set.mem_range_self A')
+  have hB' : pathLength suffix (horizontalInterval s s.val_nonneg) B' ≤
+      lastPassage suffix (horizontalInterval s s.val_nonneg) :=
     le_csSup (pathLength_range_compact_bounded_ordinary suffix
-      (horizontalInterval s s.2)).2.2.1 (Set.mem_range_self B')
-  have hsum : lastPassage full (horizontalInterval s s.2) +
-      lastPassage suffix (horizontalInterval T T.2) ≤
-      lastPassage full (horizontalInterval T T.2) +
-      lastPassage suffix (horizontalInterval s s.2) := by
+      (horizontalInterval s s.val_nonneg)).2.2.1 (Set.mem_range_self B')
+  have hsum : lastPassage full (horizontalInterval s s.val_nonneg) +
+      lastPassage suffix (horizontalInterval T T.val_nonneg) ≤
+      lastPassage full (horizontalInterval T T.val_nonneg) +
+      lastPassage suffix (horizontalInterval s s.val_nonneg) := by
     rw [← hA, ← hB, ← hex]
     exact add_le_add hA' hB'
   have hf : full = f := rowSlice_full f
@@ -140,7 +140,7 @@ theorem coupledRectangleValue_increment_le_bulk_of_vertical_winner
   let Q := {q : Fin (n.val + 1) // q < Fin.last n.val}
   let V := fun (t : ℝ≥0) (q : Q) =>
     (∑ i : Fin (n.val - q.val.val), eg.1 ⟨i.val, by omega⟩ / b) +
-      lastPassage (rateOneVerticalProfiles n eg.2 q.val) (horizontalInterval t t.2)
+      lastPassage (rateOneVerticalProfiles n eg.2 q.val) (horizontalInterval t t.val_nonneg)
   have hQ : Nonempty Q := ⟨⟨0, by change 0 < n.val; exact n.pos⟩⟩
   -- The finite nonempty vertical branch set attains the terminal maximum.
   obtain ⟨q, hq⟩ := (Set.finite_range (V T)).isCompact.sSup_mem
@@ -156,21 +156,21 @@ theorem coupledRectangleValue_increment_le_bulk_of_vertical_winner
   -- The same branch prefix occurs at both times and cancels after exchange.
   have hex := bulk_suffix_exchange (shortExitBulkProfiles n eg.2)
     ⟨n.val - 1 - q.val.val, by have := n.pos; omega⟩ s T hs
-  rw [← vertical_eq_bulk_slice n eg.2 q (horizontalInterval T T.2),
-    ← vertical_eq_bulk_slice n eg.2 q (horizontalInterval s s.2)] at hex
+  rw [← vertical_eq_bulk_slice n eg.2 q (horizontalInterval T T.val_nonneg),
+    ← vertical_eq_bulk_slice n eg.2 q (horizontalInterval s s.val_nonneg)] at hex
   change lastPassage _ _ + _ ≤ lastPassage _ _ + _ at hex
   rw [hterminal]
   dsimp only [V] at hearlier ⊢
-  change _ ≤ lastPassage (shortExitBulkProfiles n eg.2) (horizontalInterval T T.2) -
-    lastPassage (shortExitBulkProfiles n eg.2) (horizontalInterval s s.2)
+  change _ ≤ lastPassage (shortExitBulkProfiles n eg.2) (horizontalInterval T T.val_nonneg) -
+    lastPassage (shortExitBulkProfiles n eg.2) (horizontalInterval s s.val_nonneg)
   linarith only [hex, hearlier]
 
 private theorem pathLength_eq_of_window {k : ℕ} (f g : RowProfiles k)
     (T w : ℝ≥0) (hw : w ≤ T)
     (hfg : ∀ (i : Fin (k + 1)) (t : ℝ≥0), t ≤ T → f i (t : ℝ) = g i (t : ℝ))
-    (γ : jumpSimplex k (horizontalInterval w w.2)) :
-    pathLength f (horizontalInterval w w.2) γ =
-      pathLength g (horizontalInterval w w.2) γ := by
+    (γ : jumpSimplex k (horizontalInterval w w.val_nonneg)) :
+    pathLength f (horizontalInterval w w.val_nonneg) γ =
+      pathLength g (horizontalInterval w w.val_nonneg) γ := by
   -- Every extended endpoint, including both fixed endpoints, lies in [0,T].
   have he (j : Fin (k + 2)) (i : Fin (k + 1)) :
       f i (Simplex.withEndpoints k 0 (w : ℝ) γ.val j) =
@@ -184,8 +184,8 @@ private theorem pathLength_eq_of_window {k : ℕ} (f g : RowProfiles k)
 private theorem lastPassage_eq_of_window {k : ℕ} (f g : RowProfiles k)
     (T w : ℝ≥0) (hw : w ≤ T)
     (hfg : ∀ (i : Fin (k + 1)) (t : ℝ≥0), t ≤ T → f i (t : ℝ) = g i (t : ℝ)) :
-    lastPassage f (horizontalInterval w w.2) =
-      lastPassage g (horizontalInterval w w.2) := by
+    lastPassage f (horizontalInterval w w.val_nonneg) =
+      lastPassage g (horizontalInterval w w.val_nonneg) := by
   -- Equality for every tuple identifies the literal ranges and their suprema.
   exact congrArg (fun v => sSup (Set.range v))
     (funext (pathLength_eq_of_window f g T w hw hfg))
@@ -199,7 +199,7 @@ private theorem bulk_reverse_window (n : ℕ+) (T : ℝ≥0)
     shortExitBulkValue n u T hu g = shortExitBulkValue n 0 (T - u) zero_le eg := by
   -- Ordered NNReal subtraction gives exactly the reflected real interval.
   have hxy : (⟨(0, (T : ℝ) - u), sub_nonneg.mpr hu⟩ : TimeInterval) =
-      horizontalInterval ((T - u : ℝ≥0) : ℝ) (T - u).2 := by
+      horizontalInterval ((T - u : ℝ≥0) : ℝ) (T - u).val_nonneg := by
     apply Subtype.ext
     change (0, (T : ℝ) - u) = (0, ((T - u : ℝ≥0) : ℝ))
     rw [NNReal.coe_sub hu]

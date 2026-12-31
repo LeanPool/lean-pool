@@ -40,11 +40,11 @@ namespace MarmorQ51
 `w_0^2 + ∑_{t=0}^{n-2} (w_t + ε w_{t+1})^2 + w_{n-1}^2`. -/
 def edgeSOS {n : ℕ} (hn : 1 ≤ n) (ε : ℚ) (w : Fin n → ℚ) : ℚ :=
   w ⟨0, by omega⟩ ^ 2 +
-  (∑ t : Fin (n - 1), (w ⟨t.1, by omega⟩ + ε * w ⟨t.1 + 1, by omega⟩) ^ 2) +
+  (∑ t : Fin (n - 1), (w ⟨t.val, by omega⟩ + ε * w ⟨t.val + 1, by omega⟩) ^ 2) +
   w ⟨n - 1, by omega⟩ ^ 2
 
 private lemma sum_eq_head_add_tail {n : ℕ} (hn : 1 ≤ n) (f : Fin n → ℚ) :
-    ∑ i : Fin n, f i = f ⟨0, by omega⟩ + ∑ t : Fin (n - 1), f ⟨t.1 + 1, by omega⟩ := by
+    ∑ i : Fin n, f i = f ⟨0, by omega⟩ + ∑ t : Fin (n - 1), f ⟨t.val + 1, by omega⟩ := by
   cases n with
   | zero => omega
   | succ m =>
@@ -52,7 +52,7 @@ private lemma sum_eq_head_add_tail {n : ℕ} (hn : 1 ≤ n) (f : Fin n → ℚ) 
     rfl
 
 private lemma sum_eq_init_add_last {n : ℕ} (hn : 1 ≤ n) (f : Fin n → ℚ) :
-    ∑ i : Fin n, f i = (∑ t : Fin (n - 1), f ⟨t.1, by omega⟩) + f ⟨n - 1, by omega⟩ := by
+    ∑ i : Fin n, f i = (∑ t : Fin (n - 1), f ⟨t.val, by omega⟩) + f ⟨n - 1, by omega⟩ := by
   cases n with
   | zero => omega
   | succ m =>
@@ -65,24 +65,24 @@ theorem pathQuad_eq_sos {n : ℕ} (hn : 1 ≤ n) (a d absD ε : ℚ)
     pathQuad a d w =
       (a - 2 * absD) * (∑ i : Fin n, w i ^ 2) + absD * edgeSOS hn ε w := by
   have hexp :
-      ∑ t : Fin (n - 1), (w ⟨t.1, by omega⟩ + ε * w ⟨t.1 + 1, by omega⟩) ^ 2 =
-        (∑ t : Fin (n - 1), w ⟨t.1, by omega⟩ ^ 2) +
+      ∑ t : Fin (n - 1), (w ⟨t.val, by omega⟩ + ε * w ⟨t.val + 1, by omega⟩) ^ 2 =
+        (∑ t : Fin (n - 1), w ⟨t.val, by omega⟩ ^ 2) +
         2 * ε * adjSum w +
-        (∑ t : Fin (n - 1), w ⟨t.1 + 1, by omega⟩ ^ 2) := by
+        (∑ t : Fin (n - 1), w ⟨t.val + 1, by omega⟩ ^ 2) := by
     have hterm : ∀ t : Fin (n - 1),
-        (w ⟨t.1, by omega⟩ + ε * w ⟨t.1 + 1, by omega⟩) ^ 2 =
-          w ⟨t.1, by omega⟩ ^ 2 +
-          2 * ε * (w ⟨t.1, by omega⟩ * w ⟨t.1 + 1, by omega⟩) +
-          w ⟨t.1 + 1, by omega⟩ ^ 2 := by
+        (w ⟨t.val, by omega⟩ + ε * w ⟨t.val + 1, by omega⟩) ^ 2 =
+          w ⟨t.val, by omega⟩ ^ 2 +
+          2 * ε * (w ⟨t.val, by omega⟩ * w ⟨t.val + 1, by omega⟩) +
+          w ⟨t.val + 1, by omega⟩ ^ 2 := by
       intro t
       calc
-        (w ⟨t.1, by omega⟩ + ε * w ⟨t.1 + 1, by omega⟩) ^ 2
-            = w ⟨t.1, by omega⟩ ^ 2 +
-              2 * ε * (w ⟨t.1, by omega⟩ * w ⟨t.1 + 1, by omega⟩) +
-              ε ^ 2 * w ⟨t.1 + 1, by omega⟩ ^ 2 := by ring
-        _ = w ⟨t.1, by omega⟩ ^ 2 +
-              2 * ε * (w ⟨t.1, by omega⟩ * w ⟨t.1 + 1, by omega⟩) +
-              w ⟨t.1 + 1, by omega⟩ ^ 2 := by rw [hε]; ring
+        (w ⟨t.val, by omega⟩ + ε * w ⟨t.val + 1, by omega⟩) ^ 2
+            = w ⟨t.val, by omega⟩ ^ 2 +
+              2 * ε * (w ⟨t.val, by omega⟩ * w ⟨t.val + 1, by omega⟩) +
+              ε ^ 2 * w ⟨t.val + 1, by omega⟩ ^ 2 := by ring
+        _ = w ⟨t.val, by omega⟩ ^ 2 +
+              2 * ε * (w ⟨t.val, by omega⟩ * w ⟨t.val + 1, by omega⟩) +
+              w ⟨t.val + 1, by omega⟩ ^ 2 := by rw [hε]; ring
     simp_rw [hterm, Finset.sum_add_distrib]
     rw [adjSum, Finset.mul_sum]
   have h1 := sum_eq_head_add_tail hn (fun i => w i ^ 2)
@@ -100,7 +100,7 @@ theorem edgeSOS_pos_of_ne_zero {n : ℕ} (hn : 1 ≤ n) (ε : ℚ) (hε : ε ^ 2
     0 < edgeSOS hn ε w := by
   have h0 : 0 ≤ w ⟨0, by omega⟩ ^ 2 := sq_nonneg _
   have hmid :
-      0 ≤ ∑ t : Fin (n - 1), (w ⟨t.1, by omega⟩ + ε * w ⟨t.1 + 1, by omega⟩) ^ 2 :=
+      0 ≤ ∑ t : Fin (n - 1), (w ⟨t.val, by omega⟩ + ε * w ⟨t.val + 1, by omega⟩) ^ 2 :=
     Finset.sum_nonneg fun _ _ => sq_nonneg _
   have hlast : 0 ≤ w ⟨n - 1, by omega⟩ ^ 2 := sq_nonneg _
   have hge : 0 ≤ edgeSOS hn ε w := by
@@ -115,12 +115,12 @@ theorem edgeSOS_pos_of_ne_zero {n : ℕ} (hn : 1 ≤ n) (ε : ℚ) (hε : ε ^ 2
       unfold edgeSOS at heq
       linarith
     have hmid_zero :
-        ∑ t : Fin (n - 1), (w ⟨t.1, by omega⟩ + ε * w ⟨t.1 + 1, by omega⟩) ^ 2 = 0 := by
+        ∑ t : Fin (n - 1), (w ⟨t.val, by omega⟩ + ε * w ⟨t.val + 1, by omega⟩) ^ 2 = 0 := by
       unfold edgeSOS at heq
       linarith
     have hw0 : w ⟨0, by omega⟩ = 0 := sq_eq_zero_iff.mp hw0_sq
     have hstep : ∀ t : Fin (n - 1),
-        w ⟨t.1, by omega⟩ + ε * w ⟨t.1 + 1, by omega⟩ = 0 := by
+        w ⟨t.val, by omega⟩ + ε * w ⟨t.val + 1, by omega⟩ = 0 := by
       intro t
       have hsq0 := (Finset.sum_eq_zero_iff_of_nonneg (fun _ _ => sq_nonneg _)).mp
         hmid_zero t (Finset.mem_univ t)
@@ -140,7 +140,7 @@ theorem edgeSOS_pos_of_ne_zero {n : ℕ} (hn : 1 ≤ n) (ε : ℚ) (hε : ε ^ 2
         have ht := hstep ⟨m, by omega⟩
         rw [ih (by omega), zero_add] at ht
         exact (mul_eq_zero.mp ht).resolve_left hε_ne
-    exact hall i.1 i.2
+    exact hall i.val i.isLt
 
 /-- Whenever `0 < |d|` and `2|d| ≤ a`, the quadratic form `q` is strictly positive definite
 on `ℚ^n`. -/
@@ -247,8 +247,8 @@ theorem edgeSOS_pos_cs {n : ℕ} (hn : 1 ≤ n) (w : Fin n → ℚ) :
   | zero => omega
   | succ m =>
     let u : Fin (m + 2) → ℚ := fun j =>
-      if hj0 : j.1 = 0 then w ⟨0, by omega⟩
-      else if hjm : j.1 < m + 1 then w ⟨j.1 - 1, by omega⟩ + w ⟨j.1, hjm⟩
+      if hj0 : j.val = 0 then w ⟨0, by omega⟩
+      else if hjm : j.val < m + 1 then w ⟨j.val - 1, by omega⟩ + w ⟨j.val, hjm⟩
       else w ⟨m, by omega⟩
     have hu0 : u 0 = w 0 := by
       simp [u]
@@ -280,7 +280,7 @@ theorem edgeSOS_pos_cs {n : ℕ} (hn : 1 ≤ n) (w : Fin n → ℚ) :
       have hmid :
           ∑ t : Fin m, (w t.castSucc + w t.succ) ^ 2 =
             ∑ t : Fin (m + 1 - 1),
-              (w ⟨t.1, by omega⟩ + 1 * w ⟨t.1 + 1, by omega⟩) ^ 2 := by
+              (w ⟨t.val, by omega⟩ + 1 * w ⟨t.val + 1, by omega⟩) ^ 2 := by
         refine Finset.sum_congr rfl fun t _ => ?_
         simp only [one_mul]
         rfl

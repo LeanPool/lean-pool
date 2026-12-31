@@ -101,7 +101,7 @@ theorem edFinalDelta_nonneg {M : ABKModel d} {Cdel Kg : ℝ} (hC : 0 ≤ Cdel)
     (hK : 0 ≤ Kg) (n : ℤ) : 0 ≤ edFinalDelta M Cdel Kg n := by
   have h1 : (0 : ℝ) ≤ (3 : ℝ) ^ ((n : ℝ) / 2) := Real.rpow_nonneg (by norm_num) _
   have h2 : (0 : ℝ) ≤ ((Annealed.sigmaBar M n : ℝ))⁻¹ :=
-    inv_nonneg.mpr (Annealed.sigmaBar M n).2.le
+    inv_nonneg.mpr (Annealed.sigmaBar M n).property.le
   exact mul_nonneg (mul_nonneg (mul_nonneg hC h1) h2) hK
 
 /-- The produced `δ` at the interior instantiation (no `∇h` legs) is

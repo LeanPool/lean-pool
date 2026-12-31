@@ -73,7 +73,7 @@ theorem adjacent_free_mass {ι : Type*} (S : Finset ι)
     simp only [hz, Nat.cast_zero, zero_div]
   have bound (a b : ℕ) (i : ι) (hi : i ∈ S) (h : intersection (l i) (r i) a b < 15 * p i) :
       w a b i ≤ 15 := by
-    apply (div_le_iff₀ (Nat.cast_pos.mpr (hp i hi))).mpr
+    apply (div_le_iff₀ (Nat.cast_pos'.mpr (hp i hi))).mpr
     exact_mod_cast h.le
   have position {a b : ℕ} {i : ι} (hi : i ∈ F a b) : l i < b ∧ a < r i ∧ a < b := by
     have hh := (mem_filter.mp hi).2
@@ -104,8 +104,8 @@ theorem adjacent_free_mass {ι : Type*} (S : Finset ι)
     have hparts := crossing_parts_le_overlap (x := x) (z := z) horder hend.le
       (position hUj).1.le (position hVi).2.1.le
     simp only [w, ← add_div]
-    apply two_crossing_charge (Nat.cast_nonneg _) (Nat.cast_nonneg _)
-      (Nat.cast_pos.mpr (hp i hi)) (Nat.cast_pos.mpr (hp j hj))
+    apply two_crossing_charge (Nat.cast_nonneg' _) (Nat.cast_nonneg' _)
+      (Nat.cast_pos'.mpr (hp i hi)) (Nat.cast_pos'.mpr (hp j hj))
       (bound x y i hi (hshort i hi).1) (bound y z j hj (hshort j hj).2)
     · exact_mod_cast hparts.trans hov.1.le
     · exact_mod_cast hparts.trans hov.2.le

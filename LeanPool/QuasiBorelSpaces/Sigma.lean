@@ -278,7 +278,7 @@ lemma chain_apply [∀ i, Preorder (P i)] (φ : Chain (Var I P)) (r)
     : (chain φ).apply r = Chain.Sigma.distrib (φ.map ⟨fun φ ↦ φ r, fun _ _ h ↦ h r⟩) := by
   classical
   simp only [
-    chain, apply_fst, apply_mk', Set.rangeFactorization_coe, Function.comp_apply,
+    chain, apply_fst, apply_mk', Set.subtypeVal_rangeFactorization, Function.comp_apply,
     Chain.Sigma.distrib, Chain.coe_map]
   apply Sigma.ext
   · rfl

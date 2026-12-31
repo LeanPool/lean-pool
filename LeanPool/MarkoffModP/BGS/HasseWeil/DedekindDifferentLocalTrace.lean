@@ -62,7 +62,7 @@ theorem count_coeIdeal_eq_multiplicity (I : Ideal R) (hI : I ≠ ⊥)
     count K v (I : FractionalIdeal R⁰ K) = (multiplicity v.asIdeal I : ℤ) := by
   rw [count_coeIdeal K v hI,
     Ideal.count_associates_factors_eq hI v.isPrime v.ne_bot,
-    HeightOneSpectrum.count_normalizedFactors_eq_multiplicity hI]
+    Ideal.count_normalizedFactors_eq_multiplicity]
 
 theorem mem_iff_count_ge {I : FractionalIdeal R⁰ K} (hI : I ≠ 0)
     {x : K} (hx : x ≠ 0) :
@@ -99,7 +99,7 @@ theorem algebraMap_mem_pow_of_mem_under_pow
         Ideal.map (algebraMap A B) ((q.under A).asIdeal ^ n) :=
     Ideal.mem_map_of_mem (algebraMap A B) hc
   rw [Ideal.map_pow] at hmap
-  exact (pow_le_pow_left'
+  exact (pow_le_pow_left
     (Ideal.map_le_iff_le_comap.mpr (show
       (q.under A).asIdeal ≤ q.asIdeal.comap (algebraMap A B) from le_rfl)) n) hmap
 

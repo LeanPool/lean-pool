@@ -55,7 +55,7 @@ theorem exists_smooth_partition_of_unity_of_isCompact {d : ℕ} {ι : Type*}
   · -- Each point of the compact set has a small ball inside some member of the cover.
     have hb : ∀ a : K, ∃ (b : ι) (e : ℝ), 0 < e ∧ Metric.ball (a : Vec d) e ⊆ V b := by
       intro a
-      obtain ⟨b, hb⟩ := mem_iUnion.mp (hcover a.2)
+      obtain ⟨b, hb⟩ := mem_iUnion.mp (hcover a.property)
       obtain ⟨e, he0, hesub⟩ := Metric.isOpen_iff.mp (hV b) (a : Vec d) hb
       exact ⟨b, e, he0, hesub⟩
     choose bb ee hee0 heesub using hb

@@ -45,7 +45,7 @@ theorem exists_drvSol (hE : EvtSet β Q δ X a E) :
   swap
   · -- no events: the constant path
     rw [Set.not_nonempty_iff_eq_empty] at hF
-    let p : CPath (Fin d → ℤ) := (CycPath.const δ.start).1
+    let p : CPath (Fin d → ℤ) := (CycPath.const δ.start).val
     have hpfn : ∀ r, p.fn r = δ.start := fun _ => rfl
     have hdisc : ∀ s ∈ CDisc p.fn, s ∈ E := fun s hs =>
       absurd (Filter.Eventually.of_forall fun u => rfl) hs.2

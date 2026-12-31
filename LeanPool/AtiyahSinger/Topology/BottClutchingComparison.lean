@@ -281,7 +281,7 @@ theorem complexDiskRelativeKZeroEquiv_bottMatrixLoop {X : Type*} [TopologicalSpa
   let f : C(Z, X) := ContinuousMap.fst
   let g : C(Z, Complex.UnitClosedDisc) := ContinuousMap.snd
   let a := bottDiskTriple.pullback g
-  let fU : C((Aᶜ : Set Z), X) := f.comp ⟨Subtype.val, continuous_subtype_val⟩
+  let fU : C((Aᶜ : Set Z), X) := f.comp ⟨Subtype.val, continuous_subtypeVal⟩
   let e := complexDiskComplementHomeomorph X
   let eD := complexDiskInteriorHomeomorph
   let qA := PointedQuotient.onePointHomeomorph A hA

@@ -60,24 +60,24 @@ theorem reaches_of_one_one {N : ℕ} {κ : Fin N → Wick.VertexKind}
   have hC : Wick.IsOnePI C := QED.WickModel.isOnePI_contractionEquiv_iff.1 hC'
   obtain ⟨s, hs⟩ := Option.ne_none_iff_exists'.mp hC.1
   have hstep : ∀ {x : Option (Wick.FermionVertex κ)} {y : Wick.FermionVertex κ},
-      C.1.1 x = some y → (QED.WickModel.contractionEquiv κ C).1.1
+      C.val.1 x = some y → (QED.WickModel.contractionEquiv κ C).val.1
         (QED.WickModel.optionEquivFinOneSum _ x) = .inr y := by
     intro x y h
     rw [QED.WickModel.contractionEquiv_fst, Equiv.permCongr_apply, Equiv.symm_apply_apply, h]
     rfl
-  have h0 : ∀ {y : Wick.FermionVertex κ}, C.1.1 none = some y →
-      (QED.WickModel.contractionEquiv κ C).1.1.SameCycle (.inl 0) (.inr y) := fun h =>
+  have h0 : ∀ {y : Wick.FermionVertex κ}, C.val.1 none = some y →
+      (QED.WickModel.contractionEquiv κ C).val.1.SameCycle (.inl 0) (.inr y) := fun h =>
     QED.Lepton.Proof.sameCycle_of_apply_eq (hstep h)
-  have h1 : ∀ {x y : Wick.FermionVertex κ}, C.1.1 (some x) = some y →
-      (QED.WickModel.contractionEquiv κ C).1.1.SameCycle (.inr x) (.inr y) := fun h =>
+  have h1 : ∀ {x y : Wick.FermionVertex κ}, C.val.1 (some x) = some y →
+      (QED.WickModel.contractionEquiv κ C).val.1.SameCycle (.inr x) (.inr y) := fun h =>
     QED.Lepton.Proof.sameCycle_of_apply_eq (hstep h)
   intro t
   refine ⟨0, ?_⟩
   obtain rfl | rfl | rfl | rfl : N = 0 ∨ N = 1 ∨ N = 2 ∨ N = 3 := by
     have := QED.WickModel.le_three_of_sum_order_le hκ
     omega
-  · exact t.1.elim0
-  · rw [(Subtype.ext (Subsingleton.elim t.1 s.1) : t = s)]
+  · exact t.val.elim0
+  · rw [(Subtype.ext (Subsingleton.elim t.val s.val) : t = s)]
     exact h0 hs
   · exact absurd hC (Wick.not_isOnePI_of_fin_two κ hκ C)
   · obtain rfl := Wick.eq_gauge3_of_sum_order_le hκ

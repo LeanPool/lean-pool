@@ -523,33 +523,22 @@ private theorem essLocal_reflectedCylinderGeometry
 
 /-- The terminal vorticity extension vanishes on a fixed exterior half-space
 throughout its two-unit past slab, by two applications of backward uniqueness. -/
-theorem essLocal_exteriorVorticityZero_halfSpace
-    (R C : ℝ) (hR : 0 < R) (hC : 0 ≤ C)
-    (ω : ParabolicPoint → Vec3)
-    (Dω : ParabolicPoint → Fin 3 → Vec3)
-    (D2ω : ParabolicPoint → Fin 3 → Fin 3 → Vec3)
-    (Dtω : ParabolicPoint → Vec3)
-    (hωCont : ContinuousOn ω
-      (spaceTimeSet {x : Vec3 | R < vec3EuclideanNorm x}
-        (Ioc (-2 : ℝ) 0)))
+theorem essLocal_exteriorVorticityZero_halfSpace (R C : ℝ) (hR : 0 < R) (hC : 0 ≤ C)
+    (ω : ParabolicPoint → Vec3) (Dω : ParabolicPoint → Fin 3 → Vec3)
+    (D2ω : ParabolicPoint → Fin 3 → Fin 3 → Vec3) (Dtω : ParabolicPoint → Vec3)
+    (hωCont : ContinuousOn ω (spaceTimeSet {x : Vec3 | R < vec3EuclideanNorm x} (Ioc (-2 : ℝ) 0)))
     (hωtop : ∀ x : Vec3, R < vec3EuclideanNorm x → ω (x, 0) = 0)
     (hωbound : ∀ x : Vec3, R < vec3EuclideanNorm x → ∀ t ∈ Ioc (-2 : ℝ) 0,
       vec3EuclideanNorm (ω (x, t)) ≤ C)
-    (hωderiv : HasSpaceTimeWeakDerivs
-      {x : Vec3 | R < vec3EuclideanNorm x} (Ioo (-2 : ℝ) 0)
+    (hωderiv : HasSpaceTimeWeakDerivs {x : Vec3 | R < vec3EuclideanNorm x} (Ioo (-2 : ℝ) 0)
       ω Dω D2ω Dtω)
-    (hωL2 : ∀ S : Set ParabolicPoint,
-      S ⊆ spaceTimeSet {x : Vec3 | R < vec3EuclideanNorm x}
+    (hωL2 : ∀ S : Set ParabolicPoint, S ⊆ spaceTimeSet {x : Vec3 | R < vec3EuclideanNorm x}
         (Ioo (-2 : ℝ) 0) → Bornology.IsBounded S →
-      (∫⁻ z in S,
-        ‖ω z‖ₑ ^ (2 : ℝ) + ‖Dω z‖ₑ ^ (2 : ℝ) +
+      (∫⁻ z in S, ‖ω z‖ₑ ^ (2 : ℝ) + ‖Dω z‖ₑ ^ (2 : ℝ) +
           ‖D2ω z‖ₑ ^ (2 : ℝ) + ‖Dtω z‖ₑ ^ (2 : ℝ)) < ⊤)
-    (hωineq : ∀ᵐ z ∂(volume.restrict
-      (spaceTimeSet {x : Vec3 | R < vec3EuclideanNorm x}
+    (hωineq : ∀ᵐ z ∂(volume.restrict (spaceTimeSet {x : Vec3 | R < vec3EuclideanNorm x}
         (Ioo (-2 : ℝ) 0))),
-      vec3EuclideanNorm
-        (fun i => Dtω z i - ∑ j, D2ω z i j j) ≤
-          C * (vec3EuclideanNorm (ω z) +
+      vec3EuclideanNorm (fun i => Dtω z i - ∑ j, D2ω z i j j) ≤ C * (vec3EuclideanNorm (ω z) +
             Real.sqrt (spatialGradientSq ω Dω z))) :
     ∀ x : Vec3, R < x 2 → ∀ t ∈ Ioo (-2 : ℝ) 0, ω (x, t) = 0 := by
   let Ω : Set Vec3 := {x | R < vec3EuclideanNorm x}
@@ -562,8 +551,7 @@ theorem essLocal_exteriorVorticityZero_halfSpace
     essLocalTimeReflection.trans (essLocalSpatialTranslate c)
   let g : ParabolicPoint → Vec3 := fun z => ω (e z)
   let dg : ParabolicPoint → Fin 3 → Vec3 := fun z i j => Dω (e z) i j
-  let d2g : ParabolicPoint → Fin 3 → Fin 3 → Vec3 :=
-    fun z i j k => D2ω (e z) i j k
+  let d2g : ParabolicPoint → Fin 3 → Fin 3 → Vec3 := fun z i j k => D2ω (e z) i j k
   let dtg : ParabolicPoint → Vec3 := fun z i => -Dtω (e z) i
   have hΩopen : IsOpen Ω := by
     dsimp [Ω]
@@ -571,8 +559,7 @@ theorem essLocal_exteriorVorticityZero_halfSpace
   have hΩ'open : IsOpen Ω' := by
     dsimp [Ω']
     exact hΩopen.preimage (continuous_const.add continuous_id)
-  have hHopen : IsOpen H :=
-    isOpen_lt continuous_const (continuous_apply (2 : Fin 3))
+  have hHopen : IsOpen H := isOpen_lt continuous_const (continuous_apply (2 : Fin 3))
   have hHsub : H ⊆ Ω' := by
     intro y hy
     change R < vec3EuclideanNorm (c + y)
@@ -589,20 +576,16 @@ theorem essLocal_exteriorVorticityZero_halfSpace
   have hQtargetMeas : MeasurableSet Qtarget :=
     (isOpen_spaceTimeSet Ω' (Ioo (0 : ℝ) 2) hΩ'open isOpen_Ioo).measurableSet
   have hweakG : HasSpaceTimeWeakDerivs H (Ioo (0 : ℝ) 2) g dg d2g dtg := by
-    have hrestr := essLocal_weakDerivs_restrict hHsub (subset_rfl)
-      hQtargetMeas hrefWeak
-    simpa [g, dg, d2g, dtg, e, essLocalTimeReflection,
-      essLocalSpatialTranslate] using hrestr
+    have hrestr := essLocal_weakDerivs_restrict hHsub (subset_rfl) hQtargetMeas hrefWeak
+    simpa [g, dg, d2g, dtg, e, essLocalTimeReflection, essLocalSpatialTranslate] using hrestr
   have hmp : MeasurePreserving e
       (volume : Measure ParabolicPoint) (volume : Measure ParabolicPoint) := by
     exact (essLocalSpatialTranslate_measurePreserving c).comp
       essLocalTimeReflection_measurePreserving
   have hEcoord (z : ParabolicPoint) : e z = (c + z.1, -z.2) := by
-    change essLocalSpatialTranslate c (essLocalTimeReflection z) =
-      (c + z.1, -z.2)
+    change essLocalSpatialTranslate c (essLocalTimeReflection z) = (c + z.1, -z.2)
     rw [essLocalTimeReflection_apply]
-    simpa only [Prod.fst, Prod.snd] using
-      (essLocalSpatialTranslate_apply c (z.1, -z.2))
+    simpa only [Prod.fst, Prod.snd] using (essLocalSpatialTranslate_apply c (z.1, -z.2))
   have hQsourceMeas : MeasurableSet Qsource :=
     (isOpen_spaceTimeSet Ω (Ioo (-2 : ℝ) 0) hΩopen isOpen_Ioo).measurableSet
   have ⟨hpointMap, hEbounded, hspaceTimeMap⟩ :=
@@ -616,8 +599,7 @@ theorem essLocal_exteriorVorticityZero_halfSpace
   have hGcont : ContinuousOn g (spaceTimeSet H (Ico (0 : ℝ) 2)) := by
     change ContinuousOn (fun z => ω (e z)) _
     exact hωCont.comp heContinuous.continuousOn hspaceTimeMap
-  have hQtargetHalfMeas : MeasurableSet
-      (spaceTimeSet H (Ioo (0 : ℝ) 2)) :=
+  have hQtargetHalfMeas : MeasurableSet (spaceTimeSet H (Ioo (0 : ℝ) 2)) :=
     (isOpen_spaceTimeSet H (Ioo (0 : ℝ) 2) hHopen isOpen_Ioo).measurableSet
   have hsubset : spaceTimeSet H (Ioo (0 : ℝ) 2) ⊆ Qtarget := by
     rintro z ⟨hz, ht⟩
@@ -642,8 +624,7 @@ theorem essLocal_exteriorVorticityZero_halfSpace
     change ω (e (y, 0)) = 0
     rw [hEcoord (y, 0)]
     simpa only [Prod.fst, Prod.snd, neg_zero] using hωtop (c + y) hxy
-  have hGfirstBound : ∀ z ∈ spaceTimeSet H (Ioo (0 : ℝ) 2),
-      vec3EuclideanNorm (g z) ≤ C := by
+  have hGfirstBound : ∀ z ∈ spaceTimeSet H (Ioo (0 : ℝ) 2), vec3EuclideanNorm (g z) ≤ C := by
     intro z hz
     have htime : -z.2 ∈ Ioc (-2 : ℝ) 0 := by
       constructor <;> linarith only [hz.2.1, hz.2.2]
@@ -652,21 +633,18 @@ theorem essLocal_exteriorVorticityZero_halfSpace
     rw [hEcoord z]
     exact hbound
   have hfirstg := essLocal_backwardUniqueness_firstSlabFromTwoUnitData hC g dg d2g dtg
-    hGcont hGfirstInit hweakG
-    (fun S hS hSb => hGsumL2 S (fun z hz => hsubset (hS hz)) hSb)
+    hGcont hGfirstInit hweakG (fun S hS hSb => hGsumL2 S (fun z hz => hsubset (hS hz)) hSb)
     (by simpa only [add_comm] using hGineq) hGfirstBound
   have hlineCont (y : Vec3) (hy : 0 < y 2) :
       ContinuousOn (fun s : ℝ => g (y, s)) (Ico (0 : ℝ) 2) := by
     have hline : Continuous (show ℝ → ParabolicPoint from fun s => (y, s)) :=
-      continuous_prod_to_parabolicPoint.comp
-        (continuous_const.prodMk continuous_id)
+      continuous_prod_to_parabolicPoint.comp (continuous_const.prodMk continuous_id)
     have hmaps : ∀ s ∈ Ico (0 : ℝ) 2,
         (y, s) ∈ spaceTimeSet H (Ico (0 : ℝ) 2) := fun s hs => ⟨hy, hs⟩
     exact hGcont.comp hline.continuousOn hmaps
   have hzeroAtOne : ∀ y : Vec3, 0 < y 2 → g (y, 1) = 0 := by
     intro y hy
-    exact essLocal_continuousZero_at_one (fun s => g (y, s))
-      (hlineCont y hy) (hfirstg y hy)
+    exact essLocal_continuousZero_at_one (fun s => g (y, s)) (hlineCont y hy) (hfirstg y hy)
   let g2 : ParabolicPoint → Vec3 := buAffineField 1 1 g
   let dg2 : ParabolicPoint → Fin 3 → Vec3 := buAffineDw 1 1 dg
   let d2g2 : ParabolicPoint → Fin 3 → Fin 3 → Vec3 := buAffineD2w 1 1 d2g
@@ -680,8 +658,7 @@ theorem essLocal_exteriorVorticityZero_halfSpace
     exact essLocal_weakDerivs_restrict (subset_rfl) hI12 hQmeas hweakG
   have hGsumL2_12 : ∀ S : Set ParabolicPoint,
       S ⊆ spaceTimeSet H (Ioo (1 : ℝ) 2) → Bornology.IsBounded S →
-      (∫⁻ z in S,
-        ‖dg z‖ₑ ^ (2 : ℝ) + ‖d2g z‖ₑ ^ (2 : ℝ) + ‖dtg z‖ₑ ^ (2 : ℝ)) < ⊤ := by
+      (∫⁻ z in S, ‖dg z‖ₑ ^ (2 : ℝ) + ‖d2g z‖ₑ ^ (2 : ℝ) + ‖dtg z‖ₑ ^ (2 : ℝ)) < ⊤ := by
     intro S hS hSb
     apply hGsumL2 S ?_ hSb
     intro z hz
@@ -694,15 +671,13 @@ theorem essLocal_exteriorVorticityZero_halfSpace
     rcases hz with ⟨hzH, hzt⟩
     refine ⟨?_, ?_⟩
     · simpa [buAffinePoint, H] using hzH
-    · have htime : 1 + z.2 ∈ Ico (0 : ℝ) 2 :=
-        ⟨by linarith only [hzt.1], by linarith only [hzt.2]⟩
+    · have htime : 1 + z.2 ∈ Ico (0 : ℝ) 2 := ⟨by linarith only [hzt.1], by linarith only [hzt.2]⟩
       simpa [buAffinePoint] using htime
   have hinitG2 : ∀ y : Vec3, 0 < y 2 → g2 (y, 0) = 0 := by
     intro y hy
     change g (buAffinePoint 1 1 (y, 0)) = 0
     simpa [buAffinePoint] using hzeroAtOne y hy
-  have hQ12 : spaceTimeSet H (Ioo (1 : ℝ) 2) ⊆
-      spaceTimeSet H (Ioo (0 : ℝ) 2) := by
+  have hQ12 : spaceTimeSet H (Ioo (1 : ℝ) 2) ⊆ spaceTimeSet H (Ioo (0 : ℝ) 2) := by
     intro z hz
     exact ⟨hz.1, hI12 hz.2⟩
   have hineqG12 : ∀ᵐ z ∂(volume.restrict (spaceTimeSet H (Ioo (1 : ℝ) 2))),
@@ -711,8 +686,7 @@ theorem essLocal_exteriorVorticityZero_halfSpace
     by
       have h := ae_restrict_of_ae_restrict_of_subset hQ12 hGineq
       simpa only [add_comm] using h
-  have hG2Bound : ∀ z ∈ spaceTimeSet H (Ioo (0 : ℝ) 1),
-      vec3EuclideanNorm (g2 z) ≤ C := by
+  have hG2Bound : ∀ z ∈ spaceTimeSet H (Ioo (0 : ℝ) 1), vec3EuclideanNorm (g2 z) ≤ C := by
     intro z hz
     have htime : -(1 + z.2) ∈ Ioc (-2 : ℝ) 0 := by
       constructor <;> linarith only [hz.2.1, hz.2.2]

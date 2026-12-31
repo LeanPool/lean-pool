@@ -56,8 +56,8 @@ def openProductDiffeomorph (U : Opens M) (V : Opens N) :
   let a (z : U × V) : M × N := (z.1.val, z.2.val)
   have ha : ContMDiff I I ∞ a := by
     rw [show I = (𝓡 n).prod (𝓡 m) from modelWithCornersSelf_prod]
-    exact (contMDiff_subtype_val.comp contMDiff_fst).prodMk
-      (contMDiff_subtype_val.comp contMDiff_snd)
+    exact (contMDiff_subtypeVal.comp contMDiff_fst).prodMk
+      (contMDiff_subtypeVal.comp contMDiff_snd)
   let d := linearModelDiffeomorph c.symm (M × N)
   let e := linearModelDiffeomorph c.symm (U × V)
   let := euclideanProductChartedSpace (n := n) (m := m) M N
@@ -65,7 +65,7 @@ def openProductDiffeomorph (U : Opens M) (V : Opens N) :
   -- The same linear model change is used on both sides of the actual inclusion.
   have ha' : ContMDiff J J ∞ a := d.contMDiff.comp (ha.comp e.symm.contMDiff)
   have hv : ContMDiff J I ∞ (fun z : W ↦ (z.val : M × N)) :=
-    d.symm.contMDiff.comp contMDiff_subtype_val
+    d.symm.contMDiff.comp contMDiff_subtypeVal
   have hb₀ : ContMDiff J (𝓡 n) ∞ (fun z : W ↦ (⟨z.val.1, z.property.1⟩ : U)) := by
     apply (ContMDiff.subtypeVal_comp_iff U _).mp
     rw [show I = (𝓡 n).prod (𝓡 m) from modelWithCornersSelf_prod] at hv
@@ -117,13 +117,13 @@ theorem cotangent_openProductDiffeomorph_split (U : Opens M) (V : Opens N) :
   let a (z : U × V) : M × N := (z.1.val, z.2.val)
   have ha : ContMDiff I I ∞ a := by
     rw [show I = (𝓡 n).prod (𝓡 m) from modelWithCornersSelf_prod]
-    exact (contMDiff_subtype_val.comp contMDiff_fst).prodMk
-      (contMDiff_subtype_val.comp contMDiff_snd)
+    exact (contMDiff_subtypeVal.comp contMDiff_fst).prodMk
+      (contMDiff_subtypeVal.comp contMDiff_snd)
   have hDa (z : U × V) : mfderiv I I a z = ContinuousLinearMap.id ℝ (X × Y) := by
     have h₀ : MDifferentiableAt (𝓡 n) (𝓡 n) (Subtype.val : U → M) z.1 :=
-      (contMDiff_subtype_val (n := ∞)).mdifferentiableAt (by simp)
+      (contMDiff_subtypeVal (n := ∞)).mdifferentiableAt (by simp)
     have h₁ : MDifferentiableAt (𝓡 m) (𝓡 m) (Subtype.val : V → N) z.2 :=
-      (contMDiff_subtype_val (n := ∞)).mdifferentiableAt (by simp)
+      (contMDiff_subtypeVal (n := ∞)).mdifferentiableAt (by simp)
     have h := mfderiv_prodMap h₀ h₁
     rw [mfderiv_openSubtype_val, mfderiv_openSubtype_val] at h
     change mfderiv ((𝓡 n).prod (𝓡 m)) ((𝓡 n).prod (𝓡 m)) a z = _ at h
@@ -152,7 +152,7 @@ theorem cotangent_openProductDiffeomorph_split (U : Opens M) (V : Opens N) :
     exact h.trans (by ext v; exact c.symm_apply_apply v)
   have hf (z : U × V) :
       mfderiv J J f z = ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin (n + m))) := by
-    have h := mfderiv_comp z ((contMDiff_subtype_val (n := ∞)).mdifferentiableAt (by simp))
+    have h := mfderiv_comp z ((contMDiff_subtypeVal (n := ∞)).mdifferentiableAt (by simp))
       (f.contMDiff.mdifferentiableAt (by simp))
     change mfderiv J J a z = _ at h
     rw [hDaNative, mfderiv_openSubtype_val] at h

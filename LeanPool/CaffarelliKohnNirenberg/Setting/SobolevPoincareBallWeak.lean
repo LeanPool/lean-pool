@@ -188,8 +188,8 @@ private theorem mollify_memLp_two
     (mollifier_integral_one hε)
     (mollifier_contDiff hε (n := 0)).continuous.measurable
     hf.aestronglyMeasurable.aemeasurable
-  rw [memLp_iff]
-  simpa [mollify] using hconv.trans_lt hf
+  rw [memLp_iff_eLpNorm_of_ne_zero (by norm_num)]
+  simpa [mollify] using hconv.trans_lt hf.eLpNorm_lt_top
 
 private lemma sobolevPoincare_L6_ball_weak_inner_hclosed_subset_1 :
     ∀ (x₀ : Vec 3) {r s : ℝ},
@@ -509,13 +509,8 @@ theorem sobolevPoincare_L6_ball_weak_inner
   let ε₀ : ℝ := (r - s) / (2 * Real.sqrt 3)
   let ε : ℕ → ℝ := fun n => ε₀ / ((n : ℝ) + 1)
   have hsqrt : 0 < Real.sqrt 3 := by positivity
-  have hε₀ : 0 < ε₀ := by
-    dsimp [ε₀]
-    positivity
-  have hε_pos : ∀ n, 0 < ε n := by
-    intro n
-    dsimp [ε]
-    exact div_pos hε₀ (by positivity)
+  have hε₀ : 0 < ε₀ := by dsimp [ε₀]; positivity
+  have hε_pos : ∀ n, 0 < ε n := by intro n; dsimp [ε]; exact div_pos hε₀ (by positivity)
   have hε_le : ∀ n, ε n ≤ ε₀ := by
     intro n
     dsimp [ε]
@@ -612,16 +607,13 @@ theorem sobolevPoincare_L6_ball_weak_inner
       simp only [Pi.sub_apply, D]
       simpa using congrArg (fun z => z - u.grad x i)
         (hderiv n i (hBsubK hx)).symm)
-  have hgradTendsto : Tendsto
-      (fun n => eLpNorm (D n) 2 μB) atTop
-        (nhds (eLpNorm u.grad 2 μB)) :=
-    eLpNorm_tendsto_of_diff_weak hGmem (fun n => hDmem n) hDerr
+  have hgradTendsto : Tendsto (fun n => eLpNorm (D n) 2 μB) atTop
+      (nhds (eLpNorm u.grad 2 μB)) := eLpNorm_tendsto_of_diff_weak hGmem (fun n => hDmem n) hDerr
   have huB : MemLp u.toFun 2 μB :=
     u.memL2.mono_measure (Measure.restrict_mono_set volume (hBsubK.trans hKsubU))
   have hvB (n : ℕ) : MemLp (v n) 2 μB :=
     (hvMem n).mono_measure Measure.restrict_le_self
-  have hInt : Tendsto
-      (fun n => ∫ x, v n x - u.toFun x ∂μB) atTop (nhds 0) :=
+  have hInt : Tendsto (fun n => ∫ x, v n x - u.toFun x ∂μB) atTop (nhds 0) :=
     integral_sub_tendsto_zero_of_eLpNorm_two huB hvB hvalLocal
   have havgDiff (n : ℕ) :
       average μB (v n) - average μB u.toFun =
@@ -636,8 +628,8 @@ theorem sobolevPoincare_L6_ball_weak_inner
   obtain ⟨ns, hns_mono, hns_ae⟩ :=
     (tendstoInMeasure_of_tendsto_eLpNorm (μ := μB) (p := (2 : ENNReal))
       (by norm_num) hvalLocal).exists_seq_tendsto_ae
-  have havg_sub : Tendsto (fun k => average μB (v (ns k))) atTop
-      (nhds (average μB u.toFun)) := havg.comp hns_mono.tendsto_atTop
+  have havg_sub : Tendsto (fun k => average μB (v (ns k))) atTop (nhds (average μB u.toFun)) :=
+    havg.comp hns_mono.tendsto_atTop
   have hFae : ∀ᵐ x ∂μB, Tendsto (fun k => F (ns k) x) atTop (nhds (F₀ x)) := by
     filter_upwards [hns_ae] with x hx
     simpa [F, F₀] using hx.sub havg_sub

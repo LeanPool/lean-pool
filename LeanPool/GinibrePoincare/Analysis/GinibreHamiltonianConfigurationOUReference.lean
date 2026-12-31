@@ -58,7 +58,7 @@ local instance instBorelGinibreHamiltonianConfigurationOUReference3 (n : ℕ) (T
 local instance instBorelGinibreHamiltonianConfigurationOUReference4 (n : ℕ) (T : ℝ≥0) : BorelSpace
     C(Icc (0 : ℝ) (T : ℝ), Configuration n) := ⟨rfl⟩
 local instance instBorelGinibreHamiltonianConfigurationOUReference5 (T : ℝ≥0) : Nonempty (Icc (0 :
-    ℝ) (T : ℝ)) := ⟨⟨0, ⟨le_rfl, T.property⟩⟩⟩
+    ℝ) (T : ℝ)) := ⟨⟨0, ⟨le_rfl, T.val_nonneg⟩⟩⟩
 
 /-- The continuous map from the real interval `[0, T]` to the interval `[0, T]` in `ℝ≥0`,
 `t ↦ t.toNNReal`. -/
@@ -93,7 +93,7 @@ theorem ginibreConfigurationOUAssemble_measurable (n : ℕ) (T : ℝ≥0) :
 theorem ginibreOURealHorizonToNNReal_reverse (T : ℝ≥0)
     (t : Icc (0 : ℝ) (T : ℝ)) :
     ginibreOURealHorizonToNNReal T
-      (ginibreHamiltonianCompactReverseTime (T : ℝ) T.property t) =
+      (ginibreHamiltonianCompactReverseTime (T : ℝ) T.val_nonneg t) =
     ginibreOUHorizonReverseTime T (ginibreOURealHorizonToNNReal T t) := by
   apply Subtype.ext
   apply NNReal.eq
@@ -107,7 +107,7 @@ theorem ginibreConfigurationOUAssemble_reverse (n : ℕ) (T : ℝ≥0)
     ginibreConfigurationOUAssemble n T
       (fun i => (x i).comp (ginibreOUHorizonReverseTime T)) =
     (ginibreConfigurationOUAssemble n T x).comp
-      (ginibreHamiltonianCompactReverseTime (T : ℝ) T.property) := by
+      (ginibreHamiltonianCompactReverseTime (T : ℝ) T.val_nonneg) := by
   ext t j
   simp only [ginibreConfigurationOUAssemble, ContinuousMap.coe_mk, ContinuousMap.comp_apply,
     ginibreOURealHorizonToNNReal_reverse]
@@ -125,7 +125,7 @@ theorem ginibreConfigurationOUReferenceLaw_reverse {Ω : Type*} [MeasurableSpace
     (hB : IsBrownianReal B P) (Z : Ω → ℝ) (hZ : HasLaw Z (gaussianReal 0 (1 / 2)) P)
     (hind : IndepFun Z (fun ω t => B t ω) P) (rate T : ℝ≥0) :
     (ginibreConfigurationOUReferenceLaw n B P Z rate T).map
-      (fun x => x.comp (ginibreHamiltonianCompactReverseTime (T : ℝ) T.property)) =
+      (fun x => x.comp (ginibreHamiltonianCompactReverseTime (T : ℝ) T.val_nonneg)) =
     ginibreConfigurationOUReferenceLaw n B P Z rate T := by
   let μ := P.map (ginibreBrownianOUHorizonPath B Z rate T)
   let R : C(Icc (0 : ℝ≥0) T, ℝ) → C(Icc (0 : ℝ≥0) T, ℝ) :=
@@ -145,19 +145,19 @@ theorem ginibreConfigurationOUReferenceLaw_reverse {Ω : Type*} [MeasurableSpace
     simp_rw [hμ]
   have ha := ginibreConfigurationOUAssemble_measurable n T
   have hr : Measurable (fun x : C(Icc (0 : ℝ) (T : ℝ), Configuration n) =>
-      x.comp (ginibreHamiltonianCompactReverseTime (T : ℝ) T.property)) :=
+      x.comp (ginibreHamiltonianCompactReverseTime (T : ℝ) T.val_nonneg)) :=
     (ContinuousMap.continuous_precomp (ginibreHamiltonianCompactReverseTime (T : ℝ)
-        T.property)).measurable
+        T.val_nonneg)).measurable
   unfold ginibreConfigurationOUReferenceLaw
   rw [Measure.map_map hr ha]
   have he : (fun x => (ginibreConfigurationOUAssemble n T x).comp
-      (ginibreHamiltonianCompactReverseTime (T : ℝ) T.property)) =
+      (ginibreHamiltonianCompactReverseTime (T : ℝ) T.val_nonneg)) =
       (ginibreConfigurationOUAssemble n T) ∘ (fun x i => R (x i)) := by
     funext x
     exact (ginibreConfigurationOUAssemble_reverse n T x).symm
   change (Measure.pi (fun _ : Fin n × Fin 2 => μ)).map (fun x =>
     (ginibreConfigurationOUAssemble n T x).comp (ginibreHamiltonianCompactReverseTime (T : ℝ)
-        T.property)) =
+        T.val_nonneg)) =
     (Measure.pi (fun _ : Fin n × Fin 2 => μ)).map (ginibreConfigurationOUAssemble n T)
   rw [he]
   have hh : Measurable (fun x : (Fin n × Fin 2) → C(Icc (0 : ℝ≥0) T, ℝ) => fun i => R (x i)) :=

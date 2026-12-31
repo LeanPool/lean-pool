@@ -94,7 +94,7 @@ theorem exists_equivariant_cotangent_zeroSection_iso :
   let H : ContinuousMap.Homotopy (z₀.comp πV) (ContinuousMap.id Z) := {
     toFun p := ⟨p.2.proj, (p.1 : ℝ) • p.2.snd⟩
     continuous_toFun := (RealBundle.continuous_scaling C W).comp
-      ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd)
+      ((continuous_subtypeVal.comp continuous_fst).prodMk continuous_snd)
     map_zero_left v := by change (⟨v.proj, (0 : ℝ) • v.snd⟩ : Z) = ⟨v.proj, 0⟩; simp
     map_one_left v := by change (⟨v.proj, (1 : ℝ) • v.snd⟩ : Z) = v; simp }
   have hH (t : unitInterval) (g : G) (v : Z) : H (t, g • v) = g • H (t, v) := by

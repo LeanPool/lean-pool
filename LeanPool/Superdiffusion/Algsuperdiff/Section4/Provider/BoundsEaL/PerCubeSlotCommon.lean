@@ -101,7 +101,7 @@ theorem gradSlotMajorant_mul_lambdaSlotMajorant_le (d : ℕ) (M : ABKModel d) {E
   have hgauge0 : (0 : ℝ) ≤ (3 : ℝ) ^ (M.gamma * (j : ℝ)) *
       ((Annealed.sigmaBar M (j - 1) : ℝ))⁻¹ :=
     mul_nonneg (Real.rpow_nonneg (by norm_num) _)
-      (inv_nonneg.mpr (Annealed.sigmaBar M (j - 1)).2.le)
+      (inv_nonneg.mpr (Annealed.sigmaBar M (j - 1)).property.le)
   have hpre : (0 : ℝ) ≤ gammaMomentConst 2 * Real.sqrt r :=
     mul_nonneg (gammaMomentConst_pos (by norm_num)).le (Real.sqrt_nonneg _)
   have hprod : fullGradConst M * lambdaSlotFactor d M E r ≤
@@ -197,7 +197,7 @@ theorem lambdaSlotMajorant_le_weight (d : ℕ) (M : ABKModel d) {E : ℝ} (hE : 
     exact mul_nonneg (by norm_num)
       (mul_nonneg (inv_nonneg.mpr (Real.sqrt_nonneg _)) (Real.sqrt_nonneg _))
   have hsig0 : (0 : ℝ) ≤ ((Annealed.sigmaBar M (j - 1) : ℝ))⁻¹ :=
-    inv_nonneg.mpr (Annealed.sigmaBar M (j - 1)).2.le
+    inv_nonneg.mpr (Annealed.sigmaBar M (j - 1)).property.le
   rw [lambdaSlotMajorant_eq_mul]
   have hstep := mul_le_mul hinv hF hF0 hw0
   have hid : (3 : ℝ) ^ (-(M.gamma * (j : ℝ))) *

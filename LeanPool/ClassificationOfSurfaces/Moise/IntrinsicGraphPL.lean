@@ -36,7 +36,7 @@ variable {K : IntrinsicTwoComplex} {h : K.realization → Plane}
 /-- On the first quarter-piece of Moise's concatenated parameterization, the intrinsic edge
 replacement is the affine spoke from the first vertex image to the left exit point. -/
 theorem edgeReplacementMap_eq_left {x : K.realization}
-    (hx : x ∈ K.faceCarrier e.1)
+    (hx : x ∈ K.faceCarrier e.val)
     (ht : (K.edgeParameter e x hx : ℝ) ≤ (1 / 2 : ℝ)) :
     K.edgeReplacementMap hcont hinj D C e x =
       AffineMap.lineMap (h (K.edgeFirstPoint e))
@@ -51,7 +51,7 @@ theorem edgeReplacementMap_eq_left {x : K.realization}
     show K.replacementArc hcont hinj D C e = A by rfl,
     show A.completePath = first.trans tail by rfl,
     Path.extend_trans_of_le_half first tail ht]
-  have hp := (K.edgeParameter e x hx).2
+  have hp := (K.edgeParameter e x hx).property
   have h2t : 2 * (K.edgeParameter e x hx : ℝ) ∈ Set.Icc (0 : ℝ) 1 := by
     constructor <;> linarith [hp.1, hp.2]
   rw [Path.extend_apply first h2t]
@@ -60,7 +60,7 @@ theorem edgeReplacementMap_eq_left {x : K.realization}
 /-- On the middle quarter-piece, the intrinsic edge replacement is the finite PL segment model
 evaluated at an affine function of the barycentric edge parameter. -/
 theorem edgeReplacementMap_eq_middle {x : K.realization}
-    (hx : x ∈ K.faceCarrier e.1)
+    (hx : x ∈ K.faceCarrier e.val)
     (ht0 : (1 / 2 : ℝ) ≤ (K.edgeParameter e x hx : ℝ))
     (ht1 : (K.edgeParameter e x hx : ℝ) ≤ (3 / 4 : ℝ)) :
     K.edgeReplacementMap hcont hinj D C e x =
@@ -74,7 +74,7 @@ theorem edgeReplacementMap_eq_middle {x : K.realization}
   let A := K.replacementArc hcont hinj D C e
   let first := Path.segment (h (K.edgeFirstPoint e)) A.leftEndpoint
   let last := Path.segment A.rightEndpoint (h (K.edgeSecondPoint e))
-  have hp := (K.edgeParameter e x hx).2
+  have hp := (K.edgeParameter e x hx).property
   rw [IntrinsicTwoComplex.edgeReplacementMap,
     ← K.edgeParameter_eq_secondCoordinate e x hx,
     show K.replacementArc hcont hinj D C e = A by rfl,
@@ -102,7 +102,7 @@ theorem edgeReplacementMap_eq_middle {x : K.realization}
 /-- On the final quarter-piece of Moise's concatenated parameterization, the intrinsic edge
 replacement is the affine spoke from the right exit point to the second vertex image. -/
 theorem edgeReplacementMap_eq_right {x : K.realization}
-    (hx : x ∈ K.faceCarrier e.1)
+    (hx : x ∈ K.faceCarrier e.val)
     (ht : (3 / 4 : ℝ) ≤ (K.edgeParameter e x hx : ℝ)) :
     K.edgeReplacementMap hcont hinj D C e x =
       AffineMap.lineMap (K.replacementArc hcont hinj D C e).rightEndpoint
@@ -111,7 +111,7 @@ theorem edgeReplacementMap_eq_right {x : K.realization}
   let A := K.replacementArc hcont hinj D C e
   let first := Path.segment (h (K.edgeFirstPoint e)) A.leftEndpoint
   let last := Path.segment A.rightEndpoint (h (K.edgeSecondPoint e))
-  have hp := (K.edgeParameter e x hx).2
+  have hp := (K.edgeParameter e x hx).property
   have houter : (1 / 2 : ℝ) ≤ (K.edgeParameter e x hx : ℝ) := by linarith
   rw [IntrinsicTwoComplex.edgeReplacementMap,
     ← K.edgeParameter_eq_secondCoordinate e x hx,
@@ -262,8 +262,8 @@ theorem edgeBreakpointParameter_mem
 /-- The simultaneous intrinsic graph replacement is affine on any source subset contained in
 the first spoke piece of one edge. -/
 theorem graphReplacementMap_affineOn_left {E : Set K.realization}
-    (hE : E ⊆ K.faceCarrier e.1)
-    (hle : ∀ x ∈ E, x.1 (K.edgeSecond e) ≤ (1 / 2 : ℝ)) :
+    (hE : E ⊆ K.faceCarrier e.val)
+    (hle : ∀ x ∈ E, x.val (K.edgeSecond e) ≤ (1 / 2 : ℝ)) :
     K.IsAffineOnSet (K.graphReplacementMap hcont hinj D C) E := by
   let A := K.replacementArc hcont hinj D C e
   let scalar : (K.Vertex → ℝ) →ᵃ[ℝ] ℝ := (2 : ℝ) • K.edgeCoordinateAffine e
@@ -283,8 +283,8 @@ theorem graphReplacementMap_affineOn_left {E : Set K.realization}
 /-- The simultaneous intrinsic graph replacement is affine on any source subset contained in
 the final spoke piece of one edge. -/
 theorem graphReplacementMap_affineOn_right {E : Set K.realization}
-    (hE : E ⊆ K.faceCarrier e.1)
-    (hge : ∀ x ∈ E, (3 / 4 : ℝ) ≤ x.1 (K.edgeSecond e)) :
+    (hE : E ⊆ K.faceCarrier e.val)
+    (hge : ∀ x ∈ E, (3 / 4 : ℝ) ≤ x.val (K.edgeSecond e)) :
     K.IsAffineOnSet (K.graphReplacementMap hcont hinj D C) E := by
   let A := K.replacementArc hcont hinj D C e
   let scalar : (K.Vertex → ℝ) →ᵃ[ℝ] ℝ :=
@@ -306,12 +306,12 @@ theorem graphReplacementMap_affineOn_right {E : Set K.realization}
 finite segment model.  The named intrinsic edge subdivision will provide exactly this
 hypothesis on each of its middle faces. -/
 theorem graphReplacementMap_affineOn_middle {E : Set K.realization}
-    (hE : E ⊆ K.faceCarrier e.1)
-    (hmid0 : ∀ x ∈ E, (1 / 2 : ℝ) ≤ x.1 (K.edgeSecond e))
-    (hmid1 : ∀ x ∈ E, x.1 (K.edgeSecond e) ≤ (3 / 4 : ℝ))
+    (hE : E ⊆ K.faceCarrier e.val)
+    (hmid0 : ∀ x ∈ E, (1 / 2 : ℝ) ≤ x.val (K.edgeSecond e))
+    (hmid1 : ∀ x ∈ E, x.val (K.edgeSecond e) ≤ (3 / 4 : ℝ))
     (hsource : ∃ s ∈ (K.replacementArc hcont hinj D C e).parameterization.source.simplexes,
       Set.MapsTo (fun x : K.realization =>
-        edgeMiddleSourceMap (K.replacementArc hcont hinj D C e) x.1) E
+        edgeMiddleSourceMap (K.replacementArc hcont hinj D C e) x.val) E
         ((K.replacementArc hcont hinj D C e).parameterization.source.cellCarrier s)) :
     K.IsAffineOnSet (K.graphReplacementMap hcont hinj D C) E := by
   let A := K.replacementArc hcont hinj D C e
@@ -335,7 +335,7 @@ theorem graphReplacementMap_affineOn_middle {E : Set K.realization}
 /-- The edgewise replacement map has exactly the complete polygonal replacement carrier as its
 image. -/
 theorem edgeReplacementMap_image_faceCarrier :
-    K.edgeReplacementMap hcont hinj D C e '' K.faceCarrier e.1 =
+    K.edgeReplacementMap hcont hinj D C e '' K.faceCarrier e.val =
       (K.replacementArc hcont hinj D C e).completeCarrier := by
   let A := K.replacementArc hcont hinj D C e
   rw [← A.range_completePath]
@@ -345,7 +345,7 @@ theorem edgeReplacementMap_image_faceCarrier :
     exact (K.edgeReplacementMap_eq_path hcont hinj D C e x hx).symm
   · rintro y ⟨t, rfl⟩
     let x := K.edgePath e t
-    have hx : x ∈ K.faceCarrier e.1 := by
+    have hx : x ∈ K.faceCarrier e.val := by
       rw [← K.range_edgePath e]
       exact ⟨t, rfl⟩
     refine ⟨x, hx, ?_⟩
@@ -356,7 +356,7 @@ theorem edgeReplacementMap_image_faceCarrier :
 
 /-- The simultaneous graph replacement has the same exact edge image as the edgewise formula. -/
 theorem graphReplacementMap_image_faceCarrier :
-    K.graphReplacementMap hcont hinj D C '' K.faceCarrier e.1 =
+    K.graphReplacementMap hcont hinj D C '' K.faceCarrier e.val =
       (K.replacementArc hcont hinj D C e).completeCarrier := by
   rw [← K.edgeReplacementMap_image_faceCarrier
     (hcont := hcont) (hinj := hinj) (D := D) (C := C) (e := e)]
@@ -594,9 +594,9 @@ theorem trimActive_support :
 
 theorem trimActive_vertex_mem_support (v : A.trimActive.Vertex) :
     A.trimActive.position v ∈ A.trimActive.support := by
-  change A.trimSource.position v.1 ∈ (PlaneComplex.active A.trimSource).support
+  change A.trimSource.position v.val ∈ (PlaneComplex.active A.trimSource).support
   rw [A.trimSource.active_support]
-  exact v.2
+  exact v.property
 
 theorem trimActive_card_le_two :
     ∀ s ∈ A.trimActive.simplexes, s.card ≤ 2 := by
@@ -950,7 +950,7 @@ theorem exists_completeTarget_face {x : Plane} (hx : x ∈ A.completeCarrier) :
         calc
           segment ℝ (A.trimTarget.edgeChain.vertex q.castSucc)
               (A.trimTarget.edgeChain.vertex q.succ) =
-              A.trimTarget.cellCarrier (A.trimTarget.edgeAt j).1 := by
+              A.trimTarget.cellCarrier (A.trimTarget.edgeAt j).val := by
                 simpa [q] using A.trimTarget.edgeChain_segment j
           _ = A.trimTarget.cellCarrier s := by rw [hj]
       obtain ⟨u, hu, hxu, huSegment⟩ :=

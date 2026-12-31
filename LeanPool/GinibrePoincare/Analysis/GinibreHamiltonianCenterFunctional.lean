@@ -54,7 +54,7 @@ theorem ginibreContinuousNoiseCenter_continuous (n : ℕ) : Continuous (ginibreC
      n) :=
   (⟨coordinateSumCLM n, (coordinateSumCLM n).continuous⟩ : C(Configuration n,
       ℂ)).continuous_postcomp.comp
-    continuous_subtype_val
+    continuous_subtypeVal
 
 /-- The value at time `t` of the complex Ornstein–Uhlenbeck path with rate `2α/n`, started at
 `coordinateSum z` and driven by `N`. -/

@@ -72,16 +72,16 @@ abbrev HasCanonicalDirectionalLaws
       (∀ q ∈ C, ∀ (ξ : InteriorDirection) (x : Lattice),
         BL ξ true x (x + (1, 0)) q ≤ BL ξ false x (x + (1, 0)) q ∧
         BL ξ false x (x + (0, 1)) q ≤ BL ξ true x (x + (0, 1)) q) ∧
-      (∀ q ∈ C, ∀ (ξ ζ : InteriorDirection), ξ.1.1 < ζ.1.1 → ∀ x : Lattice,
+      (∀ q ∈ C, ∀ (ξ ζ : InteriorDirection), ξ.val.1 < ζ.val.1 → ∀ x : Lattice,
         BL ζ false x (x + (1, 0)) q ≤ BL ξ true x (x + (1, 0)) q ∧
         BL ξ true x (x + (0, 1)) q ≤ BL ζ false x (x + (0, 1)) q) ∧
       (∀ q ∈ C, ∀ (ξ : InteriorDirection) (sign : Bool) (x y : Lattice),
         Tendsto (fun ζ => BL ζ sign x y q)
-          (nhdsWithin ξ {ζ : InteriorDirection | ζ.1.1 < ξ.1.1})
+          (nhdsWithin ξ {ζ : InteriorDirection | ζ.val.1 < ξ.val.1})
           (𝓝 (BL ξ false x y q))) ∧
       (∀ q ∈ C, ∀ (ξ : InteriorDirection) (sign : Bool) (x y : Lattice),
         Tendsto (fun ζ => BL ζ sign x y q)
-          (nhdsWithin ξ {ζ : InteriorDirection | ξ.1.1 < ζ.1.1})
+          (nhdsWithin ξ {ζ : InteriorDirection | ξ.val.1 < ζ.val.1})
           (𝓝 (BL ξ true x y q)))
 
 /-- A canonical realization of the process properties in Theorem A.1 of arXiv:1908.09040v3.

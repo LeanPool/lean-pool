@@ -93,7 +93,8 @@ theorem One.only (h : O.One J) (hJ : ∀ v, O.σ v ∈ J ↔ v ∈ J) :
     (O.only hJ).One Finset.univ := by
   classical
   intro α g hg u v _
-  have h1 := h (fun v => if h : v ∈ J then some (g ⟨v, h⟩) else none) (fun v => ?_) u v ⟨u.2, v.2⟩
+  have h1 := h (fun v => if h : v ∈ J then some (g ⟨v, h⟩) else none) (fun v => ?_) u v ⟨u.property,
+      v.property⟩
   · simpa using h1
   · by_cases hv : v ∈ J
     · have := hg ⟨v, hv⟩
@@ -131,12 +132,12 @@ theorem outer_sum (hI : ∀ v, O.σ v ∈ I ↔ v ∈ I) (hr : Rim O.p (O.W I)) 
   refine Finset.sum_congr rfl fun v _ => ?_
   have hU : ∀ v, (O.only hJ).σ v ∈ (Finset.univ : Finset J) ↔ v ∈ (Finset.univ : Finset J) := by
     simp
-  have a1 := tot_lt hI hr T (hJI v.2)
-  have a2 := tot_pos hr T (hJI v.2)
+  have a1 := tot_lt hI hr T (hJI v.property)
+  have a2 := tot_pos hr T (hJI v.property)
   have b1 := tot_lt hU hr' T' (Finset.mem_univ v)
   have b2 := tot_pos hr' T' (Finset.mem_univ v)
   refine eq_of_coe ?_ (by linarith) (by linarith)
-  rw [tot_coe hI hr T (hJI v.2), tot_coe hU hr' T' (Finset.mem_univ v)]
+  rw [tot_coe hI hr T (hJI v.property), tot_coe hU hr' T' (Finset.mem_univ v)]
   simp only [Loops.only, ← O.only_symm hJ]
   rfl
 
@@ -149,8 +150,8 @@ theorem hole_turn (hI : ∀ v, O.σ v ∈ I ↔ v ∈ I) (hr : Rim O.p (O.W I)) 
     T.tot v + T'.tot v = 2 * π := by
   have hU : ∀ v, (O.only hJ).rev.σ v ∈ (Finset.univ : Finset J) ↔ v ∈ (Finset.univ : Finset J) :=
     by simp
-  have a1 := tot_lt hI hr T (hJI v.2)
-  have a2 := tot_pos hr T (hJI v.2)
+  have a1 := tot_lt hI hr T (hJI v.property)
+  have a2 := tot_pos hr T (hJI v.property)
   have b1 := tot_lt hU hr' T' (Finset.mem_univ v)
   have b2 := tot_pos hr' T' (Finset.mem_univ v)
   refine eq_of_coe ?_ (by linarith) (by linarith)
@@ -160,7 +161,7 @@ theorem hole_turn (hI : ∀ v, O.σ v ∈ I ↔ v ∈ I) (hr : Rim O.p (O.W I)) 
       rw [Equiv.symm_apply_eq, Loops.rev_σ, Equiv.symm_apply_apply]
     rw [this]; rfl
   have e3 : ∀ u : J, (O.only hJ).rev.p u = O.p u := fun _ => rfl
-  rw [Real.Angle.coe_add, tot_coe hI hr T (hJI v.2), tot_coe hU hr' T' (Finset.mem_univ v),
+  rw [Real.Angle.coe_add, tot_coe hI hr T (hJI v.property), tot_coe hU hr' T' (Finset.mem_univ v),
     Real.Angle.coe_two_pi, e3, e3, e3, e1, e2]
   abel
 

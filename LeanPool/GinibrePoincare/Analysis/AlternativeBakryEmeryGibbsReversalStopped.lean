@@ -68,8 +68,8 @@ theorem bakryEmeryGibbsOU_reference_compact_stopped_exists {Ω : Type*} [mAmbien
       IsStoppingTime (ginibreBrownianAugmentedFiltration B P (fun i => (hB i).toIsPreBrownianReal))
         (fun ω => (θ ω : WithTop ℝ≥0)) ∧ (∀ ω, 0 < θ ω ∧ θ ω ≤ T) ∧
       (∀ t ω, Y t ω = ginibreHamiltonianOUReferenceProcess n α z B (min t (θ ω)) ω) ∧
-      θ = hittingBtwn (fun t sample => ginibreHamiltonianOUReferenceProcess n α z B t sample-z)
-        {x | r ≤ ‖x‖} 0 T ∧
+      θ = (fun sample => Function.hittingBtwn
+        (fun t => ginibreHamiltonianOUReferenceProcess n α z B t sample-z) {x | r ≤ ‖x‖} 0 T) ∧
       ∀ᵐ ω ∂P, ∀ t ≤ θ ω, Y t ω = z+ginibreConfigurationBrownianNoise n B α ω t+
         ∫ s in (0 : ℝ)..t, (-2*α/(n : ℝ)) • Y s.toNNReal ω := by
   let K := Metric.closedBall z r
@@ -81,9 +81,9 @@ theorem bakryEmeryGibbsOU_reference_compact_stopped_exists {Ω : Type*} [mAmbien
   have hVA : StronglyAdapted (ginibreBrownianAugmentedFiltration B P (fun i => (hB
       i).toIsPreBrownianReal)) V :=
     fun t => (hUA t).sub stronglyMeasurable_const
-  let θ := hittingBtwn V {x | r ≤ ‖x‖} 0 T
+  let θ := fun ω => Function.hittingBtwn (V · ω) {x | r ≤ ‖x‖} 0 T
   have hStop := ginibreContinuous_norm_exit_isStoppingTime _ V hVA hVC r T
-  have hθT (ω : Ω) : θ ω ≤ T := hittingBtwn_le ω
+  have hθT (ω : Ω) : θ ω ≤ T := Function.hittingBtwn_le _ _ _ _
   have hθpos (ω : Ω) : 0 < θ ω :=
     drivenContinuous_closed_hitting_pos V _ (isClosed_le continuous_const continuous_norm) T hT ω
       (hVC ω) (by simpa [V, U, ginibreHamiltonianOUReferenceProcess_zero] using not_le_of_gt hr)
@@ -122,7 +122,7 @@ theorem bakryEmeryGibbsOU_reference_compact_stopped_exists {Ω : Type*} [mAmbien
     apply intervalIntegral.integral_congr
     intro s hs
     have hsI : s ∈ Icc (0 : ℝ) (t : ℝ) := by
-      simpa only [uIcc_of_le (show (0 : ℝ) ≤ (t : ℝ) from t.property)] using hs
+      simpa only [uIcc_of_le (show (0 : ℝ) ≤ (t : ℝ) from t.val_nonneg)] using hs
     have hst : s.toNNReal ≤ t := Real.toNNReal_le_iff_le_coe.mpr hsI.2
     change (-2*α/(n : ℝ)) • U s.toNNReal ω = (-2*α/(n : ℝ)) • U (min s.toNNReal (θ ω)) ω
     rw [min_eq_left (hst.trans ht)]
@@ -147,9 +147,9 @@ theorem bakryEmeryGibbsOU_relative_ito_exists {Ω : Type*} [MeasurableSpace Ω]
       (∀ sample, 0 < θ sample ∧ θ sample ≤ T) ∧
       (∀ t sample, Y t sample = ginibreHamiltonianOUReferenceProcess n ((n : ℝ)^2) z B
         (min t (θ sample)) sample) ∧
-      θ = hittingBtwn (fun t sample => ginibreHamiltonianOUReferenceProcess n ((n : ℝ)^2) z B t
-          sample-z)
-        {x | r ≤ ‖x‖} 0 T ∧
+      θ = (fun sample => Function.hittingBtwn
+        (fun t => ginibreHamiltonianOUReferenceProcess n ((n : ℝ)^2) z B t sample-z)
+        {x | r ≤ ‖x‖} 0 T) ∧
       ∃ J : ℝ≥0 → Ω → ℝ,
       Martingale J (ginibreBrownianAugmentedFiltration B P (fun i => (hB i).toIsPreBrownianReal)) P
           ∧
@@ -434,9 +434,9 @@ theorem bakryEmeryGibbsOU_relative_action_density_exists {Ω : Type*} [Measurabl
       (∀ sample, 0 < θ sample ∧ θ sample ≤ T) ∧
       (∀ t sample, Y t sample = ginibreHamiltonianOUReferenceProcess n ((n : ℝ)^2) z B
         (min t (θ sample)) sample) ∧
-      θ = hittingBtwn (fun t sample => ginibreHamiltonianOUReferenceProcess n ((n : ℝ)^2) z B t
-          sample-z)
-        {x | r ≤ ‖x‖} 0 T ∧
+      θ = (fun sample => Function.hittingBtwn
+        (fun t => ginibreHamiltonianOUReferenceProcess n ((n : ℝ)^2) z B t sample-z)
+        {x | r ≤ ‖x‖} 0 T) ∧
       ∃ M : (Fin n × Fin 2) → ℝ≥0 → Ω → ℝ,
       (∀ i, Martingale (M i) (ginibreBrownianAugmentedFiltration B P
         (fun i => (hB i).toIsPreBrownianReal)) P ∧

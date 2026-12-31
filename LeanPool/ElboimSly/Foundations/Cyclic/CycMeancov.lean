@@ -174,7 +174,7 @@ theorem integrable_sq_regen (_hd : 1 ≤ d)
       drivenRegenWalkCut β.toNNReal (canonical d N₀ ω) u)) Pd := by
     have hmeas : Measurable fun ω => T (fun u : ℝ≥0 =>
         drivenRegenWalkCut β.toNNReal (canonical d N₀ ω) u) := hTm.comp hVm
-    have hwin := hasLaw_winCount hN₀ (a := 0) (b := (t : ℝ)) le_rfl t.2
+    have hwin := hasLaw_winCount hN₀ (a := 0) (b := (t : ℝ)) le_rfl t.val_nonneg
     have hsq := poisson_integrable_sq hwin
     refine (hsq.const_mul 4).mono' hmeas.aestronglyMeasurable ?_
     filter_upwards [ae_canonical_mem_cycCF hN₀ β.toNNReal hb] with ω hω

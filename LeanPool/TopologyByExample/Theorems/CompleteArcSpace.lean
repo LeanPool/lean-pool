@@ -196,8 +196,8 @@ theorem isOpen_halfEdgeNbhd {U : Set X} {N : X → Set X} {ε : X → X → ℝ}
       exact or_assoc.symm
     rw [hset]
     exact (isOpen_const.union
-      (isOpen_const.inter (isOpen_lt continuous_subtype_val continuous_const))).union
-      (isOpen_const.inter (isOpen_lt continuous_const continuous_subtype_val))
+      (isOpen_const.inter (isOpen_lt continuous_subtypeVal continuous_const))).union
+      (isOpen_const.inter (isOpen_lt continuous_const continuous_subtypeVal))
   · exact ⟨⟨ε x y, hε x hx y hxy, fun _ ht ↦ Or.inr (Or.inl ⟨hx, ht⟩)⟩,
       ⟨ε x y, hε x hx y hxy, fun _ ht ↦ Or.inr (Or.inr ⟨hx, ht⟩)⟩⟩
   · exact ⟨N x, hN_open x hx, hN_mem x hx, hN_sub x hx,
@@ -316,8 +316,8 @@ private theorem t2Separation_vertex_edgePt [T2Space X] (x : X) (e : Edge X) (t :
     linarith
   let P : Set OpenI := { s : OpenI | r < s.val ∧ s.val < 1 - r }
   have hP : IsOpen P :=
-    (isOpen_lt continuous_const continuous_subtype_val).inter
-      (isOpen_lt continuous_subtype_val continuous_const)
+    (isOpen_lt continuous_const continuous_subtypeVal).inter
+      (isOpen_lt continuous_subtypeVal continuous_const)
   refine ⟨openLiftWith U r, edgePt e '' P, isOpen_openLiftWith hU hr_pos,
     (isOpenEmbedding_edgePt e).isOpenMap P hP, hxU, ⟨t, ⟨hr_lt, hlt_sub⟩, rfl⟩, ?_⟩
   rw [disjoint_left]
@@ -486,8 +486,8 @@ private theorem exists_disjoint_open_of_separated_and_vertex_sep
         ({ t : OpenI | e.val.1 ∈ U_B } ∩ { t : OpenI | t.val ≤ εB e.val.1 e.val.2 }) ∪
         ({ t : OpenI | e.val.2 ∈ U_B } ∩ { t : OpenI | 1 - εB e.val.2 e.val.1 ≤ t.val })
       have hF_closed : IsClosed F :=
-        (isClosed_const.inter (isClosed_le continuous_subtype_val continuous_const)).union
-          (isClosed_const.inter (isClosed_le continuous_const continuous_subtype_val))
+        (isClosed_const.inter (isClosed_le continuous_subtypeVal continuous_const)).union
+          (isClosed_const.inter (isClosed_le continuous_const continuous_subtypeVal))
       have hsub_F : edgePt e ⁻¹' O_B ⊆ F := by
         intro t ht
         rcases ht with hboth | ⟨huB, hlt⟩ | ⟨hvB, hgt⟩
@@ -509,8 +509,8 @@ private theorem exists_disjoint_open_of_separated_and_vertex_sep
         ({ t : OpenI | e.val.1 ∈ U_A } ∩ { t : OpenI | t.val ≤ εA e.val.1 e.val.2 }) ∪
         ({ t : OpenI | e.val.2 ∈ U_A } ∩ { t : OpenI | 1 - εA e.val.2 e.val.1 ≤ t.val })
       have hF_closed : IsClosed F :=
-        (isClosed_const.inter (isClosed_le continuous_subtype_val continuous_const)).union
-          (isClosed_const.inter (isClosed_le continuous_const continuous_subtype_val))
+        (isClosed_const.inter (isClosed_le continuous_subtypeVal continuous_const)).union
+          (isClosed_const.inter (isClosed_le continuous_const continuous_subtypeVal))
       have hsub_F : edgePt e ⁻¹' O_A ⊆ F := by
         intro t ht
         rcases ht with hboth | ⟨huA, hlt⟩ | ⟨hvA, hgt⟩
@@ -618,7 +618,7 @@ theorem continuous_edgeArcFun (e : Edge X) : Continuous (edgeArcFun e) := by
   · have hv : vertex e.val.1 ∈ W := by simpa [edgeArcFun, h0] using ht
     obtain ⟨⟨ε, hε, hout⟩, _⟩ := hW.2.2.1 e.val.1 hv e.val.2 e.property
     let S : Set unitInterval := { s : unitInterval | s.val < min ε 1 }
-    have hS : IsOpen S := isOpen_lt continuous_subtype_val continuous_const
+    have hS : IsOpen S := isOpen_lt continuous_subtypeVal continuous_const
     have htS : t ∈ S := by
       change t.val < min ε 1
       rw [h0]
@@ -636,7 +636,7 @@ theorem continuous_edgeArcFun (e : Edge X) : Continuous (edgeArcFun e) := by
     · have hv : vertex e.val.2 ∈ W := by simpa [edgeArcFun, h0, h1] using ht
       obtain ⟨_, ⟨ε, hε, hin⟩⟩ := hW.2.2.1 e.val.2 hv e.val.1 e.property.symm
       let S : Set unitInterval := { s : unitInterval | max 0 (1 - ε) < s.val }
-      have hS : IsOpen S := isOpen_lt continuous_const continuous_subtype_val
+      have hS : IsOpen S := isOpen_lt continuous_const continuous_subtypeVal
       have htS : t ∈ S := by
         change max 0 (1 - ε) < t.val
         rw [h1]
@@ -661,9 +661,9 @@ theorem continuous_edgeArcFun (e : Edge X) : Continuous (edgeArcFun e) := by
         exact this
       let S : Set unitInterval :=
         (Subtype.val ⁻¹' U) ∩ { s : unitInterval | 0 < s.val ∧ s.val < 1 }
-      have hS : IsOpen S := (hU.preimage continuous_subtype_val).inter
-        ((isOpen_lt continuous_const continuous_subtype_val).inter
-          (isOpen_lt continuous_subtype_val continuous_const))
+      have hS : IsOpen S := (hU.preimage continuous_subtypeVal).inter
+        ((isOpen_lt continuous_const continuous_subtypeVal).inter
+          (isOpen_lt continuous_subtypeVal continuous_const))
       refine Filter.mem_of_superset (hS.mem_nhds ⟨htU, hpos, hlt1⟩) fun s ⟨hsU, hs0', hs1'⟩ ↦ ?_
       have hs0 : s.val ≠ 0 := hs0'.ne'
       have hs1 : s.val ≠ 1 := hs1'.ne
@@ -685,7 +685,7 @@ private theorem joinedIn_vertex_left_edgePt {C : Set (CompleteArcSpace X)} (e : 
     ⟨r.val * t.val, mul_nonneg r.property.1 t.property.1.le,
       (mul_le_of_le_one_left t.property.1.le r.property.2).trans t.property.2.le⟩
   have hg : Continuous g :=
-    (continuous_subtype_val.mul continuous_const).subtype_mk _
+    (continuous_subtypeVal.mul continuous_const).subtype_mk _
   let p : Path (vertex e.val.1) (edgePt e t) :=
     { toFun := fun r ↦ edgeArcFun e (g r)
       continuous_toFun := (continuous_edgeArcFun e).comp hg
@@ -722,7 +722,7 @@ private theorem joinedIn_vertex_right_edgePt {C : Set (CompleteArcSpace X)} (e :
         have h1 : 0 ≤ r.val * (1 - t.val) := mul_nonneg r.property.1 (sub_nonneg.2 t.property.2.le)
         linarith⟩
   have hg : Continuous g :=
-    (continuous_const.sub (continuous_subtype_val.mul continuous_const)).subtype_mk _
+    (continuous_const.sub (continuous_subtypeVal.mul continuous_const)).subtype_mk _
   let p : Path (vertex e.val.2) (edgePt e t) :=
     { toFun := fun r ↦ edgeArcFun e (g r)
       continuous_toFun := (continuous_edgeArcFun e).comp hg
@@ -857,7 +857,7 @@ instance locallyPathConnectedSpace : LocallyPathConnectedSpace (CompleteArcSpace
     obtain ⟨δ, hδ_pos, hδ_sub⟩ := Metric.isOpen_iff.1 (hU.inter isOpen_Ioo) t.val ⟨htU, t.property⟩
     let B : Set ℝ := Metric.ball t.val δ
     let P : Set OpenI := Subtype.val ⁻¹' B
-    have hP_open : IsOpen P := Metric.isOpen_ball.preimage continuous_subtype_val
+    have hP_open : IsOpen P := Metric.isOpen_ball.preimage continuous_subtypeVal
     have hP_sub : P ⊆ edgePt e ⁻¹' W := fun s hs ↦ by
       have : s.val ∈ U := (hδ_sub hs).1
       exact hpre ▸ this

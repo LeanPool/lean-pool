@@ -296,7 +296,7 @@ theorem VGood.real {lo hi δ B ε : ℝ} {w : AnyWalk} (hw : VGood g n lo hi δ 
 /-! ### Segments of a parametrized walk -/
 
 theorem occWalk_getVert (p : ParametrizedWalk) (a : ℤ) :
-    ∀ (k i : ℕ), i ≤ k → (occWalk p a k).getVert i = p.1.1 (a + i) := by
+    ∀ (k i : ℕ), i ≤ k → (occWalk p a k).getVert i = p.val.1 (a + i) := by
   intro k
   induction k with
   | zero =>
@@ -315,12 +315,12 @@ theorem occWalk_getVert (p : ParametrizedWalk) (a : ℤ) :
       subst this
       simp only [occWalk_length, hik, ↓reduceIte]
       rw [show k + 1 - k = 1 by omega]
-      exact congrArg p.1.1 (by push_cast; ring)
+      exact congrArg p.val.1 (by push_cast; ring)
 
 /-- A segment is a walk through the occurrences of the parametrized walk, in order. -/
 theorem occSegment_getVert {p : ParametrizedWalk} {a b : ℤ} {w : AnyWalk} (h : occSegment p a b =
 some w) :
-    a ≤ b ∧ ∀ i : ℕ, i ≤ w.length → w.2.2.getVert i = p.1.1 (a + i) := by
+    a ≤ b ∧ ∀ i : ℕ, i ≤ w.length → w.2.2.getVert i = p.val.1 (a + i) := by
   have hab : a ≤ b := by
     by_contra hlt
     rw [not_le] at hlt

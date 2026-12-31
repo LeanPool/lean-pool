@@ -548,20 +548,21 @@ private lemma shellSubtype_injects
     {d : ℕ} (hd : d ≠ 0) (ℓ : MultiIndex d) {r : ℕ} (hr : 1 ≤ r) :
     ∃ f : {j : MultiIndex d // blockDistance j ℓ = r} → {x // x ∈ shellFinset d r},
       Function.Injective f := by
-  refine ⟨fun j => ⟨(fun q => (j.1 q : ℤ) - ℓ q), by
-      simpa [shellFinset, Finset.mem_sdiff] using shell_offset_mem_cube_sdiff hd j.2 hr⟩, ?_⟩
+  refine ⟨fun j => ⟨(fun q => (j.val q : ℤ) - ℓ q), by
+      simpa [shellFinset, Finset.mem_sdiff] using shell_offset_mem_cube_sdiff hd j.property hr⟩, ?_⟩
   intro a b hab
   apply Subtype.ext
   funext q
-  have hq : (a.1 q : ℤ) - ℓ q = (b.1 q : ℤ) - ℓ q := by simpa using congrArg (fun x => x.1 q) hab
+  have hq : (a.val q : ℤ) - ℓ q = (b.val q : ℤ) - ℓ q := by
+      simpa using congrArg (fun x => x.val q) hab
   omega
 
 private lemma shellSubtype_isEmpty
     (ℓ : MultiIndex 0) {r : ℕ} (hr : 1 ≤ r) :
     IsEmpty {j : MultiIndex 0 // blockDistance j ℓ = r} := by
   refine ⟨fun j => ?_⟩
-  have hd0 : blockDistance j.1 ℓ = 0 := by simp [blockDistance]
-  have hjr := j.2
+  have hd0 : blockDistance j.val ℓ = 0 := by simp [blockDistance]
+  have hjr := j.property
   omega
 
 private lemma finiteShellSubtype
@@ -605,7 +606,7 @@ private lemma shell_cardinality_bound_filter
   · let f :
         {j // j ∈ s.filter fun j => blockDistance j ℓ = r} →
         {j : MultiIndex d // blockDistance j ℓ = r} :=
-      fun j => ⟨j.1, (Finset.mem_filter.mp j.2).2⟩
+      fun j => ⟨j.val, (Finset.mem_filter.mp j.property).2⟩
     have hf : Function.Injective f := by
       intro a b hab
       cases a

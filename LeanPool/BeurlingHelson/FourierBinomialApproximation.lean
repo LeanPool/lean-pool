@@ -173,7 +173,7 @@ theorem power_arc_re (x : ℝ) (hx : 0 ≤ x) (hx1 : x ≤ 1) (i j : ℕ) :
   rw [←hcos,T_real_cos]
   unfold unitArc
   change (Complex.exp ((t:ℂ)*Complex.I)^i*(starRingEnd ℂ) (Complex.exp ((t:ℂ)*Complex.I)^j)).re=_
-  rw [←Complex.exp_nat_mul,←Complex.exp_nat_mul,←Complex.exp_conj,←Complex.exp_add]
+  rw [←Complex.exp_natCast_mul,←Complex.exp_natCast_mul,←Complex.exp_conj,←Complex.exp_add]
   have he : ((i:ℂ)*((t:ℂ)*Complex.I))+(starRingEnd ℂ) ((j:ℂ)*((t:ℂ)*Complex.I))=
       (((((i:ℤ)-(j:ℤ)):ℝ)*t:ℝ):ℂ)*Complex.I:=by
     simp only [map_mul,Complex.conj_natCast,Complex.conj_ofReal,Complex.conj_I]

@@ -108,7 +108,7 @@ theorem vp_multinomial_le (hp : p.Prime) {ι : Type} (s : Finset ι) (f : ι →
   have e := congrArg (fun n => n.factorization p) (Nat.multinomial_spec s f)
   have hne (i) (_ : i ∈ s) := Nat.factorial_ne_zero (f i)
   rw [Nat.factorization_mul (prod_ne_zero_iff.mpr hne) (Nat.multinomial_pos ..).ne',
-    Finsupp.add_apply, Nat.factorization_prod_apply hne] at e
+    add_apply, Nat.factorization_prod_apply hne] at e
   simp only [Nat.factorization_def _ hp] at e
   have e' := congrArg (Nat.cast (R := ℝ)) e
   push_cast at e'
@@ -130,6 +130,6 @@ theorem av_multinomial {K : Type} [Field K] [CharZero K] {v : AbsoluteValue K �
   have hvp := v.pos (Nat.cast_ne_zero.mpr hp.ne_zero)
   rw [av_nat hv hp hl (Nat.multinomial_pos ..).ne']
   have := mul_le_mul_of_nonpos_right (vp_multinomial_le hp s f ht) (log_nonpos hvp.le hl.le)
-  simpa only [exp_nat_mul, exp_log hvp] using exp_le_exp.mpr this
+  simpa only [exp_natCast_mul, exp_log hvp] using exp_le_exp.mpr this
 
 end OAI.NumberTheory.Beal.Degree

@@ -132,7 +132,7 @@ theorem stepOne_gradedPieceProjection (j : ℕ) (x : L) :
   rw [F.gradedPieceProjection_coordinate, F.stepOne_basis_weight b ω hlayers i]
   by_cases hj : j = 1
   · simp only [hj, ite_true, F.stepOneGradedEquiv_coordinate]
-  · simp only [hj, Ne.symm hj, ite_false, map_zero, Finsupp.zero_apply]
+  · simp only [hj, Ne.symm hj, ite_false, map_zero, zero_apply]
 
 theorem stepOne_graded_submodule (U : Submodule ℚ F.AssociatedGraded) :
     BasisGradedSubmodule (F.associatedGradedBasis b ω hlayers) ω U := by
@@ -145,7 +145,7 @@ theorem stepOne_graded_submodule (U : Submodule ℚ F.AssociatedGraded) :
     rw [basisGradeProjection_repr, F.stepOne_basis_weight b ω hlayers i]
     by_cases hj : j = 1
     · simp only [hj, ite_true]
-    · simp only [hj, Ne.symm hj, ite_false, map_zero, Finsupp.zero_apply]
+    · simp only [hj, Ne.symm hj, ite_false, map_zero, zero_apply]
   rw [he]
   split_ifs
   · exact hx

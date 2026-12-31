@@ -57,7 +57,7 @@ theorem oneSidedSupportTilt_axis_gaps
       Integrable (B ξ right x y) P)
     (hMean : ∀ (ξ : InteriorDirection) (right : Bool) (x : Lattice) (i : Fin 2),
       (∫ s, B ξ right x (x + finiteEdgeStep i) s ∂P) =
-        -finiteTiltCoordinate (oneSidedSupportTilt μ g hShape ξ right).1 i)
+        -finiteTiltCoordinate (oneSidedSupportTilt μ g hShape ξ right).val i)
     (hEqualGradients : ∀ (ξ ζ : InteriorDirection) (right : Bool),
       oneSidedSupportTilt μ g hShape ξ right =
         oneSidedSupportTilt μ g hShape ζ right →
@@ -73,19 +73,19 @@ theorem oneSidedSupportTilt_axis_gaps
     (hSignOrder : ∀ s ∈ C, ∀ (ξ : InteriorDirection) (x : Lattice),
       B ξ true x (x + (1, 0)) s ≤ B ξ false x (x + (1, 0)) s ∧
       B ξ false x (x + (0, 1)) s ≤ B ξ true x (x + (0, 1)) s)
-    (hDirectionOrder : ∀ s ∈ C, ∀ (ξ ζ : InteriorDirection), ξ.1.1 < ζ.1.1 →
+    (hDirectionOrder : ∀ s ∈ C, ∀ (ξ ζ : InteriorDirection), ξ.val.1 < ζ.val.1 →
       ∀ x : Lattice, B ζ false x (x + (1, 0)) s ≤ B ξ true x (x + (1, 0)) s ∧
         B ξ true x (x + (0, 1)) s ≤ B ζ false x (x + (0, 1)) s)
     (hLeftLimits : ∀ s ∈ C, ∀ (ξ : InteriorDirection) (right : Bool) (x y : Lattice),
       Tendsto (fun ζ => B ζ right x y s)
-        (nhdsWithin ξ {ζ : InteriorDirection | ζ.1.1 < ξ.1.1}) (𝓝 (B ξ false x y s)))
+        (nhdsWithin ξ {ζ : InteriorDirection | ζ.val.1 < ξ.val.1}) (𝓝 (B ξ false x y s)))
     (hRightLimits : ∀ s ∈ C, ∀ (ξ : InteriorDirection) (right : Bool) (x y : Lattice),
       Tendsto (fun ζ => B ζ right x y s)
-        (nhdsWithin ξ {ζ : InteriorDirection | ξ.1.1 < ζ.1.1}) (𝓝 (B ξ true x y s))) :
+        (nhdsWithin ξ {ζ : InteriorDirection | ξ.val.1 < ζ.val.1}) (𝓝 (B ξ true x y s))) :
     let tilt := oneSidedSupportTilt μ g hShape
     ∀ (ξ : InteriorDirection) (sign : Bool),
-      g (1, 0) < -(tilt ξ sign).1.1 ∧
-      g (0, 1) < -(tilt ξ sign).1.2 := by
+      g (1, 0) < -(tilt ξ sign).val.1 ∧
+      g (0, 1) < -(tilt ξ sign).val.2 := by
   intro tilt ξ sign
   -- The moment assumptions give a finite mean and identify the shape on both axes.
   have hPositiveMomentForHelpers := hpos
@@ -110,20 +110,20 @@ theorem oneSidedSupportTilt_axis_gaps
     hMeasurePreserving (fun x y => B ξ sign x y) hFixed.2.1
     (fun x i => hIntegrable ξ sign x (x + finiteEdgeStep i)) hFixed.2.2.1
   -- The prescribed edge means turn the strict mean inequalities into both gaps.
-  have hEast : g (1, 0) < -(tilt ξ sign).1.1 := by
+  have hEast : g (1, 0) < -(tilt ξ sign).val.1 := by
     have h := hEdgeMean 0
     have hPrescribed :
         (∫ s, B ξ sign 0 (finiteEdgeStep 0) s ∂P) =
-          -finiteTiltCoordinate (oneSidedSupportTilt μ g hShape ξ sign).1 0 := by
+          -finiteTiltCoordinate (oneSidedSupportTilt μ g hShape ξ sign).val 0 := by
       simpa only [zero_add] using hMean ξ sign 0 0
     rw [hPrescribed] at h
     rw [hAxes.1]
     exact h
-  have hNorth : g (0, 1) < -(tilt ξ sign).1.2 := by
+  have hNorth : g (0, 1) < -(tilt ξ sign).val.2 := by
     have h := hEdgeMean 1
     have hPrescribed :
         (∫ s, B ξ sign 0 (finiteEdgeStep 1) s ∂P) =
-          -finiteTiltCoordinate (oneSidedSupportTilt μ g hShape ξ sign).1 1 := by
+          -finiteTiltCoordinate (oneSidedSupportTilt μ g hShape ξ sign).val 1 := by
       simpa only [zero_add] using hMean ξ sign 0 1
     rw [hPrescribed] at h
     rw [hAxes.2]
@@ -153,7 +153,7 @@ theorem exists_supportFace_endpoints
       Integrable (B ξ right x y) P)
     (hMean : ∀ (ξ : InteriorDirection) (right : Bool) (x : Lattice) (i : Fin 2),
       (∫ s, B ξ right x (x + finiteEdgeStep i) s ∂P) =
-        -finiteTiltCoordinate (oneSidedSupportTilt μ g hShape ξ right).1 i)
+        -finiteTiltCoordinate (oneSidedSupportTilt μ g hShape ξ right).val i)
     (hEqualGradients : ∀ (ξ ζ : InteriorDirection) (right : Bool),
       oneSidedSupportTilt μ g hShape ξ right =
         oneSidedSupportTilt μ g hShape ζ right →
@@ -169,27 +169,27 @@ theorem exists_supportFace_endpoints
     (hSignOrder : ∀ s ∈ C, ∀ (ξ : InteriorDirection) (x : Lattice),
       B ξ true x (x + (1, 0)) s ≤ B ξ false x (x + (1, 0)) s ∧
       B ξ false x (x + (0, 1)) s ≤ B ξ true x (x + (0, 1)) s)
-    (hDirectionOrder : ∀ s ∈ C, ∀ (ξ ζ : InteriorDirection), ξ.1.1 < ζ.1.1 →
+    (hDirectionOrder : ∀ s ∈ C, ∀ (ξ ζ : InteriorDirection), ξ.val.1 < ζ.val.1 →
       ∀ x : Lattice, B ζ false x (x + (1, 0)) s ≤ B ξ true x (x + (1, 0)) s ∧
         B ξ true x (x + (0, 1)) s ≤ B ζ false x (x + (0, 1)) s)
     (hLeftLimits : ∀ s ∈ C, ∀ (ξ : InteriorDirection) (right : Bool) (x y : Lattice),
       Tendsto (fun ζ => B ζ right x y s)
-        (nhdsWithin ξ {ζ : InteriorDirection | ζ.1.1 < ξ.1.1}) (𝓝 (B ξ false x y s)))
+        (nhdsWithin ξ {ζ : InteriorDirection | ζ.val.1 < ξ.val.1}) (𝓝 (B ξ false x y s)))
     (hRightLimits : ∀ s ∈ C, ∀ (ξ : InteriorDirection) (right : Bool) (x y : Lattice),
       Tendsto (fun ζ => B ζ right x y s)
-        (nhdsWithin ξ {ζ : InteriorDirection | ξ.1.1 < ζ.1.1}) (𝓝 (B ξ true x y s))) :
+        (nhdsWithin ξ {ζ : InteriorDirection | ξ.val.1 < ζ.val.1}) (𝓝 (B ξ true x y s))) :
     let tilt := oneSidedSupportTilt μ g hShape
     ∃ left right : InteriorDirection → Bool → InteriorDirection,
       ∀ (ξ : InteriorDirection) (sign : Bool),
         left ξ sign ∈ supportFace g (tilt ξ sign) ∧
         right ξ sign ∈ supportFace g (tilt ξ sign) ∧
         (∀ η ∈ supportFace g (tilt ξ sign),
-          ((left ξ sign).1.1 : ℝ) ≤ (η.1.1 : ℝ)) ∧
+          ((left ξ sign).val.1 : ℝ) ≤ (η.val.1 : ℝ)) ∧
         (∀ η ∈ supportFace g (tilt ξ sign),
-          (η.1.1 : ℝ) ≤ ((right ξ sign).1.1 : ℝ)) ∧
+          (η.val.1 : ℝ) ≤ ((right ξ sign).val.1 : ℝ)) ∧
         (∀ η : InteriorDirection,
           η ∈ supportFace g (tilt ξ sign) ↔
-            (left ξ sign).1.1 ≤ η.1.1 ∧ η.1.1 ≤ (right ξ sign).1.1) := by
+            (left ξ sign).val.1 ≤ η.val.1 ∧ η.val.1 ≤ (right ξ sign).val.1) := by
   classical
   intro tilt
   have hGaps := oneSidedSupportTilt_axis_gaps
@@ -199,16 +199,16 @@ theorem exists_supportFace_endpoints
   have hAll : ∀ ξ sign, ∃ left right : InteriorDirection,
       left ∈ supportFace g (tilt ξ sign) ∧ right ∈ supportFace g (tilt ξ sign) ∧
       (∀ η ∈ supportFace g (tilt ξ sign),
-        ((left.1.1 : ℝ) ≤ (η.1.1 : ℝ))) ∧
+        ((left.val.1 : ℝ) ≤ (η.val.1 : ℝ))) ∧
       (∀ η ∈ supportFace g (tilt ξ sign),
-        (η.1.1 : ℝ) ≤ ((right.1.1 : ℝ))) ∧
+        (η.val.1 : ℝ) ≤ ((right.val.1 : ℝ))) ∧
       (∀ η : InteriorDirection, η ∈ supportFace g (tilt ξ sign) ↔
-        left.1.1 ≤ η.1.1 ∧ η.1.1 ≤ right.1.1) := by
+        left.val.1 ≤ η.val.1 ∧ η.val.1 ≤ right.val.1) := by
     intro ξ sign
     have hGap := hGaps ξ sign
     have hSupports := oneSidedSupportTilt_supports_and_extreme μ g hShape ξ
     let h := tilt ξ sign
-    have hAt : SupportsAt g ξ h.1 := by
+    have hAt : SupportsAt g ξ h.val := by
       cases sign
       · exact hSupports.1
       · exact hSupports.2.1
@@ -221,10 +221,10 @@ theorem exists_supportFace_endpoints
       simpa [supportFacesUnion] using hleft.1
     have hrightFace : right ∈ supportFace g h := by
       simpa [supportFacesUnion] using hright.1
-    have hleftMin : ∀ η ∈ supportFace g h, (left.1.1 : ℝ) ≤ (η.1.1 : ℝ) := by
+    have hleftMin : ∀ η ∈ supportFace g h, (left.val.1 : ℝ) ≤ (η.val.1 : ℝ) := by
       intro η hη
       exact hleft.2 η (by simpa [supportFacesUnion] using hη)
-    have hrightMax : ∀ η ∈ supportFace g h, (η.1.1 : ℝ) ≤ (right.1.1 : ℝ) := by
+    have hrightMax : ∀ η ∈ supportFace g h, (η.val.1 : ℝ) ≤ (right.val.1 : ℝ) := by
       intro η hη
       exact hright.2 η (by simpa [supportFacesUnion] using hη)
     -- The equal-face union interval lemma gives the membership equivalence.
@@ -235,11 +235,11 @@ theorem exists_supportFace_endpoints
       hleft.2 hright.2
     have hCharacterization : ∀ η : InteriorDirection,
         η ∈ supportFace g h ↔
-          (left.1.1 : ℝ) ≤ (η.1.1 : ℝ) ∧ (η.1.1 : ℝ) ≤ (right.1.1 : ℝ) := by
+          (left.val.1 : ℝ) ≤ (η.val.1 : ℝ) ∧ (η.val.1 : ℝ) ≤ (right.val.1 : ℝ) := by
       intro η
       simpa [supportFacesUnion] using hInterval η
     have hCharacterizationNN : ∀ η : InteriorDirection,
-        η ∈ supportFace g h ↔ left.1.1 ≤ η.1.1 ∧ η.1.1 ≤ right.1.1 := by
+        η ∈ supportFace g h ↔ left.val.1 ≤ η.val.1 ∧ η.val.1 ≤ right.val.1 := by
       intro η
       constructor
       · intro hη
@@ -277,7 +277,7 @@ theorem exists_supportFacesUnion_endpoints
       Integrable (B ξ right x y) P)
     (hMean : ∀ (ξ : InteriorDirection) (right : Bool) (x : Lattice) (i : Fin 2),
       (∫ s, B ξ right x (x + finiteEdgeStep i) s ∂P) =
-        -finiteTiltCoordinate (oneSidedSupportTilt μ g hShape ξ right).1 i)
+        -finiteTiltCoordinate (oneSidedSupportTilt μ g hShape ξ right).val i)
     (hEqualGradients : ∀ (ξ ζ : InteriorDirection) (right : Bool),
       oneSidedSupportTilt μ g hShape ξ right =
         oneSidedSupportTilt μ g hShape ζ right →
@@ -293,25 +293,25 @@ theorem exists_supportFacesUnion_endpoints
     (hSignOrder : ∀ s ∈ C, ∀ (ξ : InteriorDirection) (x : Lattice),
       B ξ true x (x + (1, 0)) s ≤ B ξ false x (x + (1, 0)) s ∧
       B ξ false x (x + (0, 1)) s ≤ B ξ true x (x + (0, 1)) s)
-    (hDirectionOrder : ∀ s ∈ C, ∀ (ξ ζ : InteriorDirection), ξ.1.1 < ζ.1.1 →
+    (hDirectionOrder : ∀ s ∈ C, ∀ (ξ ζ : InteriorDirection), ξ.val.1 < ζ.val.1 →
       ∀ x : Lattice, B ζ false x (x + (1, 0)) s ≤ B ξ true x (x + (1, 0)) s ∧
         B ξ true x (x + (0, 1)) s ≤ B ζ false x (x + (0, 1)) s)
     (hLeftLimits : ∀ s ∈ C, ∀ (ξ : InteriorDirection) (right : Bool) (x y : Lattice),
       Tendsto (fun ζ => B ζ right x y s)
-        (nhdsWithin ξ {ζ : InteriorDirection | ζ.1.1 < ξ.1.1}) (𝓝 (B ξ false x y s)))
+        (nhdsWithin ξ {ζ : InteriorDirection | ζ.val.1 < ξ.val.1}) (𝓝 (B ξ false x y s)))
     (hRightLimits : ∀ s ∈ C, ∀ (ξ : InteriorDirection) (right : Bool) (x y : Lattice),
       Tendsto (fun ζ => B ζ right x y s)
-        (nhdsWithin ξ {ζ : InteriorDirection | ξ.1.1 < ζ.1.1}) (𝓝 (B ξ true x y s))) :
+        (nhdsWithin ξ {ζ : InteriorDirection | ξ.val.1 < ζ.val.1}) (𝓝 (B ξ true x y s))) :
     let tilt := oneSidedSupportTilt μ g hShape
     let U := fun ξ : InteriorDirection => supportFacesUnion g (tilt ξ false) (tilt ξ true)
     ∃ left right : InteriorDirection → InteriorDirection,
       ∀ ξ : InteriorDirection,
         left ξ ∈ U ξ ∧
         right ξ ∈ U ξ ∧
-        (∀ η ∈ U ξ, ((left ξ).1.1 : ℝ) ≤ (η.1.1 : ℝ)) ∧
-        (∀ η ∈ U ξ, (η.1.1 : ℝ) ≤ ((right ξ).1.1 : ℝ)) ∧
+        (∀ η ∈ U ξ, ((left ξ).val.1 : ℝ) ≤ (η.val.1 : ℝ)) ∧
+        (∀ η ∈ U ξ, (η.val.1 : ℝ) ≤ ((right ξ).val.1 : ℝ)) ∧
         (∀ η : InteriorDirection,
-          η ∈ U ξ ↔ (left ξ).1.1 ≤ η.1.1 ∧ η.1.1 ≤ (right ξ).1.1) := by
+          η ∈ U ξ ↔ (left ξ).val.1 ≤ η.val.1 ∧ η.val.1 ≤ (right ξ).val.1) := by
   classical
   intro tilt U
   have hGaps := oneSidedSupportTilt_axis_gaps
@@ -322,12 +322,12 @@ theorem exists_supportFacesUnion_endpoints
       left ∈ supportFacesUnion g (tilt ξ false) (tilt ξ true) ∧
       right ∈ supportFacesUnion g (tilt ξ false) (tilt ξ true) ∧
       (∀ η ∈ supportFacesUnion g (tilt ξ false) (tilt ξ true),
-        ((left.1.1 : ℝ) ≤ (η.1.1 : ℝ))) ∧
+        ((left.val.1 : ℝ) ≤ (η.val.1 : ℝ))) ∧
       (∀ η ∈ supportFacesUnion g (tilt ξ false) (tilt ξ true),
-        (η.1.1 : ℝ) ≤ ((right.1.1 : ℝ))) ∧
+        (η.val.1 : ℝ) ≤ ((right.val.1 : ℝ))) ∧
       (∀ η : InteriorDirection,
         η ∈ supportFacesUnion g (tilt ξ false) (tilt ξ true) ↔
-          left.1.1 ≤ η.1.1 ∧ η.1.1 ≤ right.1.1) := by
+          left.val.1 ≤ η.val.1 ∧ η.val.1 ≤ right.val.1) := by
     intro ξ
     have hGapMinus := hGaps ξ false
     have hGapPlus := hGaps ξ true
@@ -340,18 +340,18 @@ theorem exists_supportFacesUnion_endpoints
       hGapMinus.1 hGapMinus.2 hGapPlus.1 hGapPlus.2
     obtain ⟨left, hleft, _⟩ := hExtrema.2.2.1
     obtain ⟨right, hright, _⟩ := hExtrema.2.2.2
-    have hAtMinus : SupportsAt g ξ hMinus.1 := hSupports.1
-    have hAtPlus : SupportsAt g ξ hPlus.1 := hSupports.2.1
+    have hAtMinus : SupportsAt g ξ hMinus.val := hSupports.1
+    have hAtPlus : SupportsAt g ξ hPlus.val := hSupports.2.1
     -- The two-face interval lemma fills every direction between these extrema.
     have hInterval := supportFacesUnion_mem_iff_between_extrema
       g hShape.2.2.1 hShape.2.1 hMinus hPlus ξ left right
       hAtMinus hAtPlus hleft.1 hright.1 hleft.2 hright.2
     have hCharacterization : ∀ η : InteriorDirection,
         η ∈ supportFacesUnion g hMinus hPlus ↔
-          (left.1.1 : ℝ) ≤ (η.1.1 : ℝ) ∧ (η.1.1 : ℝ) ≤ (right.1.1 : ℝ) :=
+          (left.val.1 : ℝ) ≤ (η.val.1 : ℝ) ∧ (η.val.1 : ℝ) ≤ (right.val.1 : ℝ) :=
       hInterval
     have hCharacterizationNN : ∀ η : InteriorDirection,
-        η ∈ supportFacesUnion g hMinus hPlus ↔ left.1.1 ≤ η.1.1 ∧ η.1.1 ≤ right.1.1 := by
+        η ∈ supportFacesUnion g hMinus hPlus ↔ left.val.1 ≤ η.val.1 ∧ η.val.1 ≤ right.val.1 := by
       intro η
       constructor
       · intro hη
@@ -364,18 +364,18 @@ theorem exists_supportFacesUnion_endpoints
       simpa [U, supportFacesUnion, hMinus, hPlus] using hleft.1
     have hrightU : right ∈ U ξ := by
       simpa [U, supportFacesUnion, hMinus, hPlus] using hright.1
-    have hleftMin : ∀ η ∈ U ξ, (left.1.1 : ℝ) ≤ (η.1.1 : ℝ) := by
+    have hleftMin : ∀ η ∈ U ξ, (left.val.1 : ℝ) ≤ (η.val.1 : ℝ) := by
       intro η hη
       have hη' : η ∈ supportFacesUnion g hMinus hPlus := by
         simpa [U, hMinus, hPlus] using hη
       exact hleft.2 η hη'
-    have hrightMax : ∀ η ∈ U ξ, (η.1.1 : ℝ) ≤ (right.1.1 : ℝ) := by
+    have hrightMax : ∀ η ∈ U ξ, (η.val.1 : ℝ) ≤ (right.val.1 : ℝ) := by
       intro η hη
       have hη' : η ∈ supportFacesUnion g hMinus hPlus := by
         simpa [U, hMinus, hPlus] using hη
       exact hright.2 η hη'
     have hCharacterizationU : ∀ η : InteriorDirection,
-        η ∈ U ξ ↔ left.1.1 ≤ η.1.1 ∧ η.1.1 ≤ right.1.1 := by
+        η ∈ U ξ ↔ left.val.1 ≤ η.val.1 ∧ η.val.1 ≤ right.val.1 := by
       intro η
       simpa [U, hMinus, hPlus] using hCharacterizationNN η
     exact ⟨left, right, hleftU, hrightU, hleftMin, hrightMax, hCharacterizationU⟩

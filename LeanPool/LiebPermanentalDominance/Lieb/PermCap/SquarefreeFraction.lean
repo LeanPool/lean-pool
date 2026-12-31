@@ -128,7 +128,7 @@ theorem wt_tilt (t : Fin N → ℝ) (W : Matrix (Fin d) (Fin N) ℂ) (h : ℕ) (
     rw [hM, det_mul_row, norm_mul, mul_pow, norm_prod, mul_comm]
     congr 1
     simp_rw [Complex.norm_real, Real.norm_eq_abs, abs_of_pos (Real.exp_pos _)]
-    rw [← Real.exp_sum, ← Real.exp_nat_mul, ← sum_orderEmbOfFin S hh.2, Finset.mul_sum]
+    rw [← Real.exp_sum, ← Real.exp_natCast_mul, ← sum_orderEmbOfFin S hh.2, Finset.mul_sum]
     congr 1
     refine sum_congr rfl fun k _ => ?_
     push_cast
@@ -227,7 +227,7 @@ theorem det_G (W : Matrix (Fin d) (Fin N) ℂ) {h : ℕ} (hh : h ≤ d) (C : Fin
     (G W hh C).det = ((Z W h C : ℝ) : ℂ) := by
   rw [G, det_submatrix_colGramSum_eq_sum]
   have h1 : Z W h C = ∑ S : {s : Finset (Fin N) // s.card = h},
-      if S.1 ⊆ C then wt W h S.1 else 0 := by
+      if S.val ⊆ C then wt W h S.val else 0 := by
     rw [← Finset.sum_subtype (univ.filter fun s : Finset (Fin N) => s.card = h)
       (fun s => by simp) (fun s => if s ⊆ C then wt W h s else 0), sum_filter, Z]
     rw [← sum_filter_add_sum_filter_not univ (fun s : Finset (Fin N) => s ⊆ C)]
@@ -249,7 +249,7 @@ theorem det_G (W : Matrix (Fin d) (Fin N) ℂ) {h : ℕ} (hh : h ≤ d) (C : Fin
   rw [h1, Complex.ofReal_sum]
   refine Fintype.sum_congr _ _ fun S => ?_
   split_ifs
-  · simp [wt, hh, S.2]
+  · simp [wt, hh, S.property]
   · simp
 
 theorem G_posSemidef (W : Matrix (Fin d) (Fin N) ℂ) {h : ℕ} (hh : h ≤ d) (C : Finset (Fin N)) :
@@ -843,15 +843,16 @@ theorem disjointMinorSum_eq_E (p : Nat.Partition n) (d : ℕ)
   set G : (Fin (μ.rowLen 0) → Finset (Fin n)) → ℝ := fun S =>
     if univ.biUnion S = univ then ∏ j, wt W (c j) (S j) else 0
   have h1 : disjointMinorSum p d hcol W =
-      ∑ S : {S : Fin (μ.rowLen 0) → Finset (Fin n) // ∀ j, (S j).card = c j}, G S.1 := by
+      ∑ S : {S : Fin (μ.rowLen 0) → Finset (Fin n) // ∀ j, (S j).card = c j}, G S.val := by
     unfold disjointMinorSum
-    refine Fintype.sum_equiv Equiv.subtypePiEquivPi.symm _ (fun S => G S.1) fun S => ?_
-    change _ = G (fun j => (S j).1)
+    refine Fintype.sum_equiv Equiv.subtypePiEquivPi.symm _ (fun S => G S.val) fun S => ?_
+    change _ = G (fun j => (S j).val)
     simp only [G]
     split_ifs
     · refine prod_congr rfl fun j _ => ?_
       simp only [wt]
-      rw [dite_eq_left (show c j ≤ d ∧ ((S j) : Finset (Fin n)).card = c j from ⟨hc j, (S j).2⟩)]
+      rw [dite_eq_left (show c j ≤ d ∧ ((S j) : Finset (Fin n)).card = c j from ⟨hc j,
+          (S j).property⟩)]
     · rfl
   rw [h1, ← Finset.sum_subtype (univ.filter fun S : Fin (μ.rowLen 0) → Finset (Fin n) =>
     ∀ j, (S j).card = c j) (fun S => by simp) G, sum_filter, E]

@@ -74,8 +74,7 @@ theorem samplePreliminarySheet_tendstoInDistribution
   refine ⟨aemeasurable_samplePreliminarySheet μ W hW, aemeasurable_id, ?_⟩
   have hlim := preliminaryAirySheet_law_tendsto_of_isAirySheet (environmentLaw μ W hW)
     (environmentLaw_brownian μ W hW) (environmentLaw_iIndepFun μ W hW hind) σ hσ
-  have hσeq : (⟨σ.toMeasure.map (fun f => f), inferInstance⟩ :
-      ProbabilityMeasure C(ℝ × ℝ, ℝ)) = σ := by
+  have hσeq : (σ.toMeasure.map (fun f => f)).toProbabilityMeasure = σ := by
     apply Subtype.ext
     exact Measure.map_id
   rw [hσeq]

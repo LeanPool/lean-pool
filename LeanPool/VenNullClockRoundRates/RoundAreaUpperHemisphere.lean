@@ -56,7 +56,7 @@ theorem contDiffOn_graphHeight : ContDiffOn ℝ ⊤ graphHeight graphDisk :=
 
 /-- Embed the open disk as the sphere's upper hemisphere. -/
 def upperGraph (p : graphDisk) : VenMask.UnitSphere :=
-  ⟨(p.1.1, p.1.2, graphHeight p.1), by rw [graphHeight_sq p.property]; ring⟩
+  ⟨(p.val.1, p.val.2, graphHeight p.val), by rw [graphHeight_sq p.property]; ring⟩
 
 /-- Euclidean surface Jacobian of the Cartesian graph. -/
 def graphAreaDensity (p : ℝ × ℝ) : ℝ := (graphHeight p)⁻¹
@@ -145,7 +145,7 @@ def upperHemisphere : Set VenMask.UnitSphere := {q | 0 < q.val.2.2}
 def graphProjection (q : VenMask.UnitSphere) : ℝ × ℝ := (q.val.1, q.val.2.1)
 
 theorem continuous_graphProjection : Continuous graphProjection := by
-  have hc : Continuous (fun q : VenMask.UnitSphere ↦ q.val) := continuous_subtype_val
+  have hc : Continuous (fun q : VenMask.UnitSphere ↦ q.val) := continuous_subtypeVal
   exact hc.fst.prodMk hc.snd.fst
 
 /-- The image of a measurable subpatch is its inverse image under the coordinate projection,
@@ -175,7 +175,7 @@ theorem upperGraph_image (U : Set (ℝ × ℝ)) :
 theorem measurableSet_upperGraph_image {U : Set (ℝ × ℝ)} (hU : MeasurableSet U) :
     MeasurableSet (upperGraph '' (Subtype.val ⁻¹' U)) := by
   rw [upperGraph_image]
-  have hc : Continuous (fun q : VenMask.UnitSphere ↦ q.val) := continuous_subtype_val
+  have hc : Continuous (fun q : VenMask.UnitSphere ↦ q.val) := continuous_subtypeVal
   exact (isOpen_lt continuous_const hc.snd.snd).measurableSet.inter
     (continuous_graphProjection.measurable hU)
 

@@ -569,7 +569,7 @@ theorem machineRationalMatrixColumnReversedCode_encode
 
 theorem rationalMatrixRows_haveColumn {d : ℕ}
     (A : Matrix (Fin d) (Fin d) ℚ) (j : Fin d) :
-    RationalRowsHaveColumn (rationalMatrixRows A) j.1 := by
+    RationalRowsHaveColumn (rationalMatrixRows A) j.val := by
   intro row hrow
   rw [rationalMatrixRows] at hrow
   obtain ⟨i, hi⟩ := List.mem_ofFn.mp hrow
@@ -578,14 +578,14 @@ theorem rationalMatrixRows_haveColumn {d : ℕ}
 
 theorem rationalColumnOfRows_matrix {d : ℕ}
     (A : Matrix (Fin d) (Fin d) ℚ) (j : Fin d) :
-    rationalColumnOfRows (rationalMatrixRows A) j.1 =
+    rationalColumnOfRows (rationalMatrixRows A) j.val =
       List.ofFn (fun i : Fin d => A i j) := by
   apply List.ext_getElem
   · simp [rationalColumnOfRows, rationalMatrixRows]
   · intro i hiLeft hiRight
     simp only [rationalColumnOfRows, rationalMatrixRows,
       List.getElem_map, List.getElem_ofFn]
-    have hj : j.1 <
+    have hj : j.val <
         (List.ofFn fun j' : Fin d => A ⟨i, by simpa using! hiRight⟩ j').length := by
       simp
     rw [List.getD_eq_getElem _ _ hj]
@@ -594,12 +594,12 @@ theorem rationalColumnOfRows_matrix {d : ℕ}
 @[simp] theorem machineRationalMatrixColumnCode_encode {d : ℕ}
     (A : Matrix (Fin d) (Fin d) ℚ) (j : Fin d) :
     machineRationalMatrixColumnCode
-        (pair (List.replicate j.1 true)
+        (pair (List.replicate j.val true)
           (rationalSquareMatrixRowsCode A)) =
       rationalFiniteVectorCode (fun i : Fin d => A i j) := by
   rw [rationalSquareMatrixRowsCode,
     machineRationalMatrixColumnCode_rows_encode
-      (rationalMatrixRows A) j.1 (rationalMatrixRows_haveColumn A j),
+      (rationalMatrixRows A) j.val (rationalMatrixRows_haveColumn A j),
     rationalColumnOfRows_matrix]
   rfl
 
@@ -636,7 +636,7 @@ theorem machineRationalMatrixTransposeMulVectorEntryCode_mem_FP :
     machineRationalMatrixTransposeMulVectorEntryCode_encode {d : ℕ}
     (A : Matrix (Fin d) (Fin d) ℚ) (v : Fin d → ℚ) (j : Fin d) :
     machineRationalMatrixTransposeMulVectorEntryCode
-        (pair (List.replicate j.1 true)
+        (pair (List.replicate j.val true)
           (pair (rationalSquareMatrixRowsCode A)
             (rationalFiniteVectorCode v))) =
       rationalEntryBinaryCode (∑ i, A i j * v i) := by

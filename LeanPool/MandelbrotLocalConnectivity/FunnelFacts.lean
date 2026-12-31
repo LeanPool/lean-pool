@@ -52,7 +52,7 @@ theorem AC_of {U 𝒦 K₀ : Set ℂ} {h : ℝ} {P : ℂ → ℂ} (C : Height.An
     obtain ⟨e, he, heq⟩ := cov.isLocalHomeomorph ⟨z, hz⟩
     refine
       ⟨(↑) '' e.source, (isOpen_S h).isOpenEmbedding_subtypeVal.isOpenMap _ e.open_source,
-        ⟨_, he, rfl⟩, by rintro _ ⟨y, -, rfl⟩; exact y.2, ?_⟩
+        ⟨_, he, rfl⟩, by rintro _ ⟨y, -, rfl⟩; exact y.property, ?_⟩
     rintro _ ⟨x, hx, rfl⟩ _ ⟨y, hy, rfl⟩ hxy
     exact congrArg _ (e.injOn hx hy (by rw [← heq]; exact Subtype.ext hxy))
   refine
@@ -70,12 +70,12 @@ theorem AC_of {U 𝒦 K₀ : Set ℂ} {h : ℝ} {P : ℂ → ℂ} (C : Height.An
       PathConnectedSpace.somePath _ _
     obtain ⟨Γ, h1, -⟩ := cov.exists_path_lifts γ.toContinuousMap ⟨_, hz₀⟩ γ.source
     have h2 := congrFun h1 1
-    exact ⟨Γ 1, (Γ 1).2, (congrArg Subtype.val h2).trans (congrArg Subtype.val γ.target)⟩
+    exact ⟨Γ 1, (Γ 1).property, (congrArg Subtype.val h2).trans (congrArg Subtype.val γ.target)⟩
   · have : ContractibleSpace D := hD.contractibleSpace ⟨_, hy⟩
     have : LocallyPathConnectedSpace D := hD.locallyPathConnectedSpace
     obtain ⟨L, ⟨h1, h2⟩, -⟩ :=
       cov.existsUnique_continuousMap_lifts
-        (⟨fun y : D => (⟨g y, hgm y.2⟩ : ↥(U \ 𝒦)),
+        (⟨fun y : D => (⟨g y, hgm y.property⟩ : ↥(U \ 𝒦)),
             (continuousOn_iff_continuous_domRestrict.1 hg).subtype_mk _⟩ :
           C(D, ↥(U \ 𝒦)))
         (⟨y₀, hy⟩ : D) ⟨a, ha⟩ (Subtype.ext hPa)
@@ -87,8 +87,8 @@ theorem AC_of {U 𝒦 K₀ : Set ℂ} {h : ℝ} {P : ℂ → ℂ} (C : Height.An
         (D.domRestrict fun y => if h : y ∈ D then (L ⟨y, h⟩ : ℂ) else 0) = fun y =>
           (L y : ℂ) :=
         by ext y; simp [Set.domRestrict]
-      rw [this]; exact continuous_subtype_val.comp L.continuous
-    · simp only [hy, dite_true]; exact (L ⟨y, hy⟩).2
+      rw [this]; exact continuous_subtypeVal.comp L.continuous
+    · simp only [hy, dite_true]; exact (L ⟨y, hy⟩).property
     · simp only [hy, dite_true]; rw [h2]
     · simp only [hy, dite_true]; rw [h1]
   · obtain ⟨ε, hε, k⟩ := C.collar.low O hO hKO

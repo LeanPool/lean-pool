@@ -39,7 +39,7 @@ theorem exists_measurable_shifted_graph_decoder {H : ℝ} (hH : 0 ≤ H)
   have hπ : MeasurableEmbedding π :=
     ContinuousOn.measurableEmbedding hS continuous_fst.continuousOn
       (shiftedSolutionGraph_injOn hH K g h hg)
-  have hξ : Measurable ξ := measurable_snd.comp measurable_subtype_coe
+  have hξ : Measurable ξ := measurable_snd.comp measurable_subtypeVal
   obtain ⟨d, hd, hExt⟩ := hπ.exists_measurable_extend hξ (fun _ ↦ ⟨0⟩)
   refine ⟨d, hd, fun z y hy ↦ ?_⟩
   exact congrFun hExt (⟨(z,y), hy⟩ : S)
@@ -91,7 +91,7 @@ theorem native_mixed_noExit_restricted_law [IsProbabilityMeasure P] [IsProbabili
     apply ContinuousMap.ext
     intro s
     change (d (V w) + target.forcingSegment H w) s = target.stateSegment H w s
-    rw [hdec _ _ hg, ContinuousMap.add_apply, hy s, hz s]
+    rw [hdec _ _ hg, add_apply, hy s, hz s]
     have he := hs s.val s.property
     simpa only [extendPath, projIcc_val, GibbsQuarticPath.state] using he.symm
   have hFLawOnTarget : HasLaw (F ∘ V) ν P' :=

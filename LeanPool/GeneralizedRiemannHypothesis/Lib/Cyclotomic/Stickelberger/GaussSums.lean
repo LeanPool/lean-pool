@@ -54,13 +54,14 @@ valuation ring and has absolute value one in every complex embedding is a root o
 lemma isOfFinOrder_of_norm_eq_one {x} (h : ∀ A : ClosurePlace, x ∈ A) (N : ∀ τ : Ω →+* ℂ, ‖τ
   x‖ = 1) : IsOfFinOrder x := by simpa [isOfFinOrder_iff_pow_eq_one, Subtype.ext_iff] using (
   pow_eq_one_of_norm_eq_one (fixedFieldOf (id (OpenSubgroup.mk _ (stabilizer_isOpen_of_isIntegral
-  (K := ℚ) x))).1) ℂ (x := ⟨x, (·.2)⟩) (IntermediateField.coe_isIntegral_iff.1 ((integralClosure ..
+  (K := ℚ) x))).toSubgroup) ℂ (x := ⟨x, (·.property)⟩) (IntermediateField.coe_isIntegral_iff.1
+  ((integralClosure ..
   ).toSubring.eq_iInf_of_isIntegrallyClosedIn.ge (by aesop))) (lift_algebraMap_apply Ω · _ ▸ N _))
 
 /-- Galois action on non-zero Gauss sums g(t) of χ_t and ψ over 𝔽_p, with t ↦ χ_t a homomorphism
 on ℤ/r: there are homomorphisms K_σ from ℤ/r to Ω^× with σg(t) = K_σ(at)·g(at), where a is
 the cyclotomic character of σ modulo r. -/
-lemma smul_gaussSum (hg : ∀ t, (g t).toMul.1 = gaussSum (χ t) ψ) : ∃ K :
+lemma smul_gaussSum (hg : ∀ t, (g t).toMul.val = gaussSum (χ t) ψ) : ∃ K :
     _ → ZMod r →+ DiscreteUnits Ω, ∀ σ t, galUnitsRep σ (g t) = (K σ + g) (cycCharMod Ω r σ * t) :=
     ⟨fun σ ↦ AddMonoidHom.mk' (fun t ↦ .ofNeZero ((χ t)⁻¹ (cycCharMod Ω p σ))
   (by simp [apply_eq_zero_iff])) (by simp [DiscreteUnits.ext_iff, field]), fun σ t ↦
@@ -73,14 +74,14 @@ include hB
 1 modulo the prime ideal that B defines. -/
 lemma residue_eq_one_of_pow_prime_eq_one {x : 𝓞 Ω} (e : x ^ p = 1) : ↑x =
   (1 : _ ⧸ centrePrime Ω B) := by_contra (orderOf_eq_prime (congrArg _ e) · ▸
-  IsPrimitiveRoot.orderOf _ |>.neZero'.1 (Ideal.mk_ker.ge (mem_centrePrime.2 hB)))
+  IsPrimitiveRoot.orderOf _ |>.neZero'.out (Ideal.mk_ker.ge (mem_centrePrime.2 hB)))
 
 /-- Weak form of Stickelberger's theorem: for the Gauss sums g(t) of χ^t over 𝔽_p (χ of order r
 prime to p, ψ non-trivial) and B above p with ord p = 1, 0 ≤ ord g(t) < 1, and t ↦ ord g(t)
 is an injective homomorphism ℤ/r → ℚ/ℤ.
 
 Known result: Stickelberger's factorisation of Gauss sums; Davenport–Hasse product relation. -/
-lemma stickelberger (hg : ∀ t, (g t).toMul.1 = gaussSum (χ t) ψ) (hψ : ψ.IsPrimitive)
+lemma stickelberger (hg : ∀ t, (g t).toMul.val = gaussSum (χ t) ψ) (hψ : ψ.IsPrimitive)
     (w : χ.IsPrimitive) (cp : p.Coprime r) : ∃ S :
     _ →+ QZ, (⇑S).Injective ∧ ∀ t, (S t).fracRep = ordRat ℚ B (g t) := by
   obtain ⟨⟨v, hv, _⟩, K, H⟩ := exists_isPlaceOver_prime hB, smul_gaussSum g hg
@@ -108,20 +109,20 @@ J(x+b/r)/J(rx) is a root of unity for r ∣ M prime to c.
 Known result: Stickelberger's factorisation of Gauss sums; Davenport–Hasse product relation. -/
 lemma exists_jacobi_family : ∃ J : _ → _, ∀ {M} [NeZero M], p ≡ 1 [MOD M] → ∀ ⦃x⦄, M • x = 0 →
   (∀ r [NeZero r], r ∣ M → c.Coprime r → IsOfFinAddOrder (∑ b, J (x + ofZMod r b) - J (r • x))) ∧
-  (∀ σ (a : ℕ), (cycCharMod Ω M σ).1 = a → galUnitsRep σ (J x) = J (a • x)) ∧ (∀ A : ClosurePlace,
-  A.valuation p = 1 → A.valuation (J x).toMul.1 = 1) ∧ ordRat ℚ B (J x) = floorDiff c x ∧ (∀ τ :
-  Ω →+* ℂ, ‖τ (J x).toMul.1‖ = 1) ∧ ∀ q [Fact q.Prime] A b, q • b = 0 → q ∣ p - 1 →
+  (∀ σ (a : ℕ), (cycCharMod Ω M σ).val = a → galUnitsRep σ (J x) = J (a • x)) ∧ (∀ A : ClosurePlace,
+  A.valuation p = 1 → A.valuation (J x).toMul.val = 1) ∧ ordRat ℚ B (J x) = floorDiff c x ∧ (∀ τ :
+  Ω →+* ℂ, ‖τ (J x).toMul.val‖ = 1) ∧ ∀ q [Fact q.Prime] A b, q • b = 0 → q ∣ p - 1 →
   A.valuation q < 1 → J (x + b) - J x ∈ principalUnits A := by
-  let n := p.pred; have := of_pos hp.1.pred_pos
+  let n := p.pred; have := of_pos hp.out.pred_pos
   have {m} [NeZero m] := (@HasEnoughRootsOfUnity.prim Ω _ m).choose_spec.toInteger_isPrimitiveRoot
   obtain ⟨hψ, ⟨χ, w⟩, cp, _, _, _, R⟩ := zmodChar_primitive_of_primitive_root p this, PSigma.mk _
     (zmodChar_primitive_of_primitive_root n (.iff_orderOf.2 (exists_mulChar_orderOf (ZMod p)
     (by aesop) this).choose_spec)), n.coprime_of_lt_prime out (p.pred_lt out) Fact.out,
-    exists_rat_place_of_prime hp.1
+    exists_rat_place_of_prime hp.out
   have := gaussSum_one_left (@hψ 1 out)
   have gn t := by_cases (by aesop) (Dvd.intro _ <| gaussSum_mul_gaussSum_eq_card (χ := χ t) · hψ)
   let G t := DiscreteUnits.ofNeZero _ (RingOfIntegers.ext.mt (ne_zero_of_dvd_ne_zero out (gn t)))
-  have {A} h t : valuation A (G t).toMul.1 = 1 := (valuation_eq_one_iff ..).1
+  have {A} h t : valuation A (G t).toMul.val = 1 := (valuation_eq_one_iff ..).1
     (by_contra (h ∘ mem_centrePrime.1 ∘ (centrePrime ..).mem_of_dvd (gn t)))
   obtain ⟨⟨K, H⟩, S, hS, L⟩ := smul_gaussSum G (by tauto), stickelberger hB G (by tauto) hψ w cp
   have {x m} h d : x ∈ S.range := ((bijective_ofZMod_comp (by simp)).2 S).rec (fun _ e ↦ e ▸
@@ -133,7 +134,7 @@ lemma exists_jacobi_family : ∃ J : _ → _, ∀ {M} [NeZero M], p ≡ 1 [MOD M
     obtain ⟨t, ⟨⟩⟩ := this h hM.symm.dvd'
     simp_rw [← map_nsmul, hS.extend_apply]
     and_intros <;> intros
-    · simp [j, H, (rootPowHom ..).2.1 ((map_cycCharMod_mul _ _ t).trans (by
+    · simp [j, H, (rootPowHom ..).property.1 ((map_cycCharMod_mul _ _ t).trans (by
         rw [cycCharMod_eq_iff_unitsRep.1 ‹_› (by simp_all), map_nsmul])), -nsmul_eq_mul]
     · simp [*, j, valuationVia]
     · simp [floorDiff, map_nsmul, ← nsmul_eq_mul, ← L, j]

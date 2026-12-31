@@ -71,13 +71,13 @@ variable {κ : Kappa} {M M₁ M₂ : Model (phi43RegularityStructureF κ) parabo
 
 /-- The constant of the potential bound at the restart. -/
 @[expose] noncomputable def l8Const (N : ℕ) (κ : Kappa) : ℝ :=
-  max (r4ModelConst (phi43RegularityStructureF κ) κ.1)
-      (r4ModelConst (TwoModel.structSumU (phi43PolynomialSectorF κ)) κ.1) *
+  max (r4ModelConst (phi43RegularityStructureF κ) κ.val)
+      (r4ModelConst (TwoModel.structSumU (phi43PolynomialSectorF κ)) κ.val) *
     (potKernelConst (potTail N) + potK1Const N ((phi43RegularityStructureF κ).deg (.old .noise)))
 
 /-- **The potential bound at a restart.** -/
 theorem holderBesovENorm_psiSlice_le (N : ℕ) {CPi CGam : ℝ}
-    (H : NoiseModelHyp M κ.1 CPi CGam (.old .noise) (potShift s noise.zeta))
+    (H : NoiseModelHyp M κ.val CPi CGam (.old .noise) (potShift s noise.zeta))
     {f : SpaceTime → ℝ} (hfz : ∀ z : ParabolicSpace, noise.zeta z = f (z.1, torusProj z.2))
     (hgf : Statements.HasPhi43NoiseGrowth f) {ψ : ℝ → C(Torus3, ℝ)}
     (hψ : RegularityStructures.IsMassivePotential f ψ) (C : RenormalisationConstants) (η : ℝ) (hη :
@@ -85,7 +85,7 @@ theorem holderBesovENorm_psiSlice_le (N : ℕ) {CPi CGam : ℝ}
     {N' : ℝ} (hN' : 0 ≤ N') (hψN : ∀ r ∈ Icc (s - 1 / 4) s, holderBesovENorm η (ψ r) ≤
       ENNReal.ofReal N') :
     holderBesovENorm η (psiSlice N κ noise C s) ≤ ENNReal.ofReal
-      (r4ModelConst (phi43RegularityStructureF κ) κ.1 * (max 1 CGam * CPi) *
+      (r4ModelConst (phi43RegularityStructureF κ) κ.val * (max 1 CGam * CPi) *
         (potKernelConst (potTail N) + potK1Const N ((phi43RegularityStructureF κ).deg (.old
           .noise))) + 2 * N') :=
   holderBesovENorm_conv_le H N (potForcing_of_growth hfz hgf) hfz noise.smooth.continuous hψ η hη
@@ -105,12 +105,12 @@ private theorem le_of_forall_pos_ofReal_le {x : ENNReal} {a b : ℝ} (hb : 0 ≤
 /-- **The potential bound for two noises at a restart**, linear in the window differences `d` of the
 two enlarged models. -/
 theorem holderBesovENorm_psiSlice_sub_le (N : ℕ) {CPi CG CdPi CdGam d : ℝ}
-    (H₁ : NoiseModelHyp M₁ κ.1 CPi CG (.old .noise) (potShift s noise₁.zeta))
-    (H₂ : NoiseModelHyp M₂ κ.1 CPi CG (.old .noise) (potShift s noise₂.zeta))
+    (H₁ : NoiseModelHyp M₁ κ.val CPi CG (.old .noise) (potShift s noise₁.zeta))
+    (H₂ : NoiseModelHyp M₂ κ.val CPi CG (.old .noise) (potShift s noise₂.zeta))
     (h₁ : M₁.IsPolyCompatible (phi43PolynomialSectorF κ))
     (h₂ : M₂.IsPolyCompatible (phi43PolynomialSectorF κ))
-    (hdPi : M₁.PiDiffBoundOn M₂ κ.1 CdPi hairerTimeWindow)
-    (hdGam : M₁.GammaDiffNearOn M₂ κ.1 CdGam hairerTimeWindow)
+    (hdPi : M₁.PiDiffBoundOn M₂ κ.val CdPi hairerTimeWindow)
+    (hdGam : M₁.GammaDiffNearOn M₂ κ.val CdGam hairerTimeWindow)
     (hCG : 0 ≤ CG) (hCdPi : CdPi ≤ d) (hCdGam : CdGam ≤ d) (hd : 0 ≤ d)
     {f₁ f₂ : SpaceTime → ℝ} (hfz₁ : ∀ z : ParabolicSpace, noise₁.zeta z = f₁ (z.1, torusProj z.2))
     (hfz₂ : ∀ z : ParabolicSpace, noise₂.zeta z = f₂ (z.1, torusProj z.2))
@@ -150,24 +150,24 @@ theorem holderBesovENorm_psiSlice_sub_le (N : ℕ) {CPi CG CdPi CdGam d : ℝ}
     exact max_le (le_max_left _ _) (max_le (le_max_right _ _) (hq1.trans (le_max_left _ _)))
   have hm2 : max CPi (lam⁻¹ * CdPi) ≤ max CPi 1 := max_le_max le_rfl hq2
   have hr := r4ModelConst_sum_nonneg κ
-  have hrm : r4ModelConst (TwoModel.structSumU (phi43PolynomialSectorF κ)) κ.1 ≤
-      max (r4ModelConst (phi43RegularityStructureF κ) κ.1)
-        (r4ModelConst (TwoModel.structSumU (phi43PolynomialSectorF κ)) κ.1) := le_max_right _ _
+  have hrm : r4ModelConst (TwoModel.structSumU (phi43PolynomialSectorF κ)) κ.val ≤
+      max (r4ModelConst (phi43RegularityStructureF κ) κ.val)
+        (r4ModelConst (TwoModel.structSumU (phi43PolynomialSectorF κ)) κ.val) := le_max_right _ _
   have hA : 0 ≤ max 1 (max (max CG CG) (lam⁻¹ * CdGam)) := zero_le_one.trans (le_max_left _ _)
   have hB : 0 ≤ max CPi (lam⁻¹ * CdPi) := by
     rcases le_or_gt 0 CPi with h | h
     · exact h.trans (le_max_left _ _)
     · exact (mul_nonneg (inv_nonneg.2 hlam0.le) (le_trans (by
         have := H₁.cpi; linarith) (le_refl CdPi))).trans (le_max_right _ _)
-  have hstep : r4ModelConst (TwoModel.structSumU (phi43PolynomialSectorF κ)) κ.1 *
+  have hstep : r4ModelConst (TwoModel.structSumU (phi43PolynomialSectorF κ)) κ.val *
       (max 1 (max (max CG CG) (lam⁻¹ * CdGam)) * max CPi (lam⁻¹ * CdPi)) *
       (potKernelConst (potTail N) + potK1Const N ((phi43RegularityStructureF κ).deg (.old .noise)))
         ≤
       max 1 CG * max CPi 1 * l8Const N κ := by
     unfold l8Const
     have := mul_le_mul hm1 hm2 hB (zero_le_one.trans (le_max_left _ _))
-    calc _ ≤ max (r4ModelConst (phi43RegularityStructureF κ) κ.1)
-            (r4ModelConst (TwoModel.structSumU (phi43PolynomialSectorF κ)) κ.1) *
+    calc _ ≤ max (r4ModelConst (phi43RegularityStructureF κ) κ.val)
+            (r4ModelConst (TwoModel.structSumU (phi43PolynomialSectorF κ)) κ.val) *
           (max 1 CG * max CPi 1) *
           (potKernelConst (potTail N) + potK1Const N ((phi43RegularityStructureF κ).deg (.old
             .noise))) := by

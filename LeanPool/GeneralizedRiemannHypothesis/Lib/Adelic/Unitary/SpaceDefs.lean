@@ -74,22 +74,22 @@ lemma isOpen_congruenceGL {m} {e : m → n} [Finite m] {M : Submodule O R} (h : 
 subgroups of level M_i eventually lie in any given neighbourhood of 1 in GL_n(R). -/
 lemma eventually_congruenceGL_subset {ι l s} {M : ι → Submodule O R} (h : @Tendsto _ (Set R) (M ·) l
   (nhds 0).smallSets) (k : s ∈ nhds (1 : GL n R)) : ∀ᶠ i in l, ∀ g ∈ congruenceGL (M i) id, g ∈ s :=
-  have H : (l.bind fun i ↦ 𝓟 (congruenceGL (M i) id).carrier).Tendsto (·.1) (nhds 1) :=
+  have H : (l.bind fun i ↦ 𝓟 (congruenceGL (M i) id).carrier).Tendsto (·.val) (nhds 1) :=
     tendsto_sub_nhds_zero_iff.1 (tendsto_pi_nhds.2 fun _ ↦ tendsto_pi_nhds.2 fun _ _ u ↦
-    l.3 (h (mem_lift' u)) fun _ a _ b ↦ a (b.2 ..))
-  (H.prodMk_nhds fun _ u ↦ l.3 (H (MulOpposite.continuous_op.tendsto _ u))
+    l.sets_of_superset (h (mem_lift' u)) fun _ a _ b ↦ a (b.2 ..))
+  (H.prodMk_nhds fun _ u ↦ l.sets_of_superset (H (MulOpposite.continuous_op.tendsto _ u))
     fun _ a ↦ (@a ·⁻¹ ∘ by simp)).le_comap ((nhds_induced ..).ge k)
 
 variable (n)
 
 /-- For a finite place w of E, the subgroup GL_n(O_w) of GL_n(E_w) of matrices that, with their
 inverses, have entries in the local integers. -/
-abbrev Kw : Subgroup (GL n (LocField w)) := intGL n (LocInt w).1
+abbrev Kw : Subgroup (GL n (LocField w)) := intGL n (LocInt w).toSubring
 
 /-- The g in GL_n(E_w) with g and ϖg⁻¹ integral and det g of order j (ϖ a uniformiser); for j ≤
 n, the GL_n(O_w)-double coset of diag(ϖ1_j, 1). -/
 def basicDoubleCoset (j : ℕ) := {g : GL n (LocField w) | (∀ a b, v (g a b) ≤ 1) ∧
-  (∀ a b, v (g⁻¹ a b) ≤ exp 1) ∧ v g.1.det = exp (-↑j)}
+  (∀ a b, v (g⁻¹ a b) ≤ exp 1) ∧ v g.val.det = exp (-↑j)}
 
 variable (E) [IsCMField E]
 
@@ -103,20 +103,20 @@ instance : ContinuousSMul (Gf E n) (n → 𝔸f E) := ⟨.matrix_mulVec (by fun_
 variable [IsEmpty n] in
 deriving instance Subsingleton for Gf E n
 
-@[simp] lemma Gf.coe_mul (g k : Gf E n) : (g * k).1 = g.1 * k.1 := rfl
+@[simp] lemma Gf.coe_mul (g k : Gf E n) : (g * k).val = g.val * k.val := rfl
 
-@[simp] lemma Gf.coe_mul' (g : Gf E n) (k : U 1) : (g * k).1 = g.1 * k.1 := rfl
+@[simp] lemma Gf.coe_mul' (g : Gf E n) (k : U 1) : (g * k).val = g.val * k.val := rfl
 
-@[simp] lemma Gf.coe_inv (g : Gf E n) : g⁻¹.1 = g.1⁻¹ := rfl
+@[simp] lemma Gf.coe_inv (g : Gf E n) : g⁻¹.val = g.val⁻¹ := rfl
 
-@[simp] lemma Gf.coe_one : (1 : Gf E n).1 = 1 := rfl
+@[simp] lemma Gf.coe_one : (1 : Gf E n).val = 1 := rfl
 
-@[simp] lemma Gf.subtype_apply g : DFunLike.coe (F := Gf E n →* _) (U 1).subtype g = g.1 := rfl
+@[simp] lemma Gf.subtype_apply g : DFunLike.coe (F := Gf E n →* _) (U 1).subtype g = g.val := rfl
 
 @[simp] lemma Gf.codRestrict_apply {M} [Monoid M] (f : M →* _) h x :
   DFunLike.coe (F := M →* Gf E n) (f.codRestrict (U 1) h) x = ⟨f x, h x⟩ := rfl
 
-@[ext] lemma Gf.val_ext {g k : Gf E n} : g.1 = k → g = k := by simp
+@[ext] lemma Gf.val_ext {g k : Gf E n} : g.val = k → g = k := by simp
 
 /-- The subgroup K_0 = G_f ∩ GL_n(Ô) of the finite adelic unitary group, the stabiliser of the
 standard lattice Ô^n. -/
@@ -151,8 +151,8 @@ the indicator function of `basicDoubleCoset` j, for K = GL_n(O_w). -/
 def heckeGL {A W} [CommSemiring A] [AddCommMonoid W] [Module A W] (π : Representation A
   (GL n (LocField w)) W) j := heckeFun π (Kw ..) ((basicDoubleCoset n w j).indicator 1)
 
-lemma evalAt_star_GL h (g : GL n _) : (map (evalAt w) (star g)).1 =
-  ((map (evalAt u) g).1.map (conjLoc h))ᵀ := by ext1; apply adeleMap_apply
+lemma evalAt_star_GL h (g : GL n _) : (map (evalAt w) (star g)).val =
+  ((map (evalAt u) g).val.map (conjLoc h))ᵀ := by ext1; apply adeleMap_apply
 
 @[local simp] lemma evalAt_star_locGL (h : star u ≠ w) (g : GL n _) :
     (star (locGL w g)).map (evalAt u) = 1 := by ext1; simp_all [evalAt_star_GL (star_star u)]
@@ -200,7 +200,7 @@ def Kf.reduceAt := map n (_root_.GRH.reduceAt w)
 
 lemma mem_localLevel {K g} : g ∈ localLevel n S K ↔ ∀ w ∈ S, g.atPlace w ∈ K w := .rfl
 
-lemma mem_Kf {g} : g ∈ Kf E n ↔ ∀ i j, g.1 i j ∈ Ô E :=
+lemma mem_Kf {g} : g ∈ Kf E n ↔ ∀ i j, g.val i j ∈ Ô E :=
   mem_intGL.trans (U.inv_val_eq_conjTranspose g ▸ by simp_all [star_mem_Ô])
 
 lemma isOpen_Kf : (Kf E n).IsOpen := (isOpen_intGL isOpen_Ô).preimage_val
@@ -233,36 +233,36 @@ def G.toUnitary : G E s ≃* U (stdForm E s) where
   toFun g := ⟨mkAdelicGL (_, g.2), by
     apply matrix_ext_𝔸
     · intro w
-      let G := (mkAdelicGL (fun v ↦ (g.1 v).1, g.2.1)).1
-      have value : G.map (evalInf w) = (g.1 w).1.1 := by
+      let G := (mkAdelicGL (fun v ↦ (g.1 v).val, g.2.val)).val
+      have value : G.map (evalInf w) = (g.1 w).val.val := by
         ext i j
         rfl
-      have adjoint : Gᴴ.map (evalInf w) = (g.1 w).1.1ᴴ := by
+      have adjoint : Gᴴ.map (evalInf w) = (g.1 w).val.valᴴ := by
         ext i j
         rfl
       have form : (stdForm E s).map (evalInf w) = signMatrix s := by
         simp [stdForm, signMatrix]
       change (Gᴴ * stdForm E s * G).map (evalInf w) = _
       rw [Matrix.map_mul, Matrix.map_mul, value, adjoint, form]
-      exact (g.1 w).2
-    · let G := (mkAdelicGL (fun v ↦ (g.1 v).1, g.2.1)).1
+      exact (g.1 w).property
+    · let G := (mkAdelicGL (fun v ↦ (g.1 v).val, g.2.val)).val
       let projection : 𝔸 E →+* 𝔸f E := RingHom.snd _ _
-      have value : G.map projection = g.2.1.1 := by ext i j; rfl
-      have adjoint : Gᴴ.map projection = g.2.1.1ᴴ := by ext i j; rfl
+      have value : G.map projection = g.2.val.val := by ext i j; rfl
+      have adjoint : Gᴴ.map projection = g.2.val.valᴴ := by ext i j; rfl
       have form : (stdForm E s).map projection = 1 := by simp [stdForm, projection]
       change (Gᴴ * stdForm E s * G).map projection = _
       rw [Matrix.map_mul, Matrix.map_mul, value, adjoint, form]
-      exact g.2.2⟩
+      exact g.2.property⟩
   invFun g := by refine (fun w ↦ U.map (evalInf w) ?_ ?_ g, U.map (.snd ..) ?_ ?_ g) <;>
     simp [stdForm, signMatrix]
   map_mul' _ _ := Subtype.ext (.symm (map_mul ..).symm)
 
 /-- The n×n matrix over the adeles of an element g of the adelic unitary group G. -/
-@[local simp] def G.mat := g.toUnitary.1.1
+@[local simp] def G.mat := g.toUnitary.val.val
 
-@[simp] lemma G.mat_fst i j w : (g.mat i j).1 w = (g.1 w).1 i j := rfl
+@[simp] lemma G.mat_fst i j w : (g.mat i j).1 w = (g.1 w).val i j := rfl
 
-@[simp] lemma G.mat_snd i j : (g.mat i j).2 = g.2.1 i j := rfl
+@[simp] lemma G.mat_snd i j : (g.mat i j).2 = g.2.val i j := rfl
 
 @[simp] lemma G.mat_one : mat (1 : G E s) = 1 := by simp
 
@@ -270,7 +270,7 @@ def G.toUnitary : G E s ≃* U (stdForm E s) where
 
 @[fun_prop] lemma G.continuous_mat : Continuous (mat : G E s → _) := by
   change Continuous (fun (g : G E s) ↦
-    Matrix.of fun i j ↦ (fun w ↦ (g.1 w).1 i j, g.2.1 i j))
+    Matrix.of fun i j ↦ (fun w ↦ (g.1 w).val i j, g.2.val i j))
   fun_prop
 
 instance : PolishSpace (GL n (𝔸f E)) where
@@ -278,7 +278,7 @@ instance : PolishSpace (GL n (𝔸f E)) where
 deriving instance LocallyCompactSpace, BorelSpace, IsTopologicalGroup for Gf E n, G E s
 
 lemma IsLevel.isCompact [h : IsLevel K] : IsCompact K.carrier :=
-  isCompact_Kf.of_isClosed_subset (K.isClosed_of_isOpen h.2) h.1
+  isCompact_Kf.of_isClosed_subset (K.isClosed_of_isOpen h.isOpen) h.le
 
 instance [h : IsLevel K] : CompactSpace K := h.isCompact.compactSpace
 
@@ -307,7 +307,7 @@ structure Space n [Fintype n] s where
   J : Matrix n n E
   /-- The adelic basis in which the form has the fixed local Gram matrices. -/
   x : GL n (𝔸 E)
-  gram_point : x.1ᴴ * J.map toAdele * x.1 = stdForm E s
+  gram_point : x.valᴴ * J.map toAdele * x.val = stdForm E s
 
 namespace Space
 
@@ -334,7 +334,7 @@ abbrev Γf := V.embFin.range
 
 /-- For a space (J, x), the adelic vector x⁻¹y attached to a rational vector y in E^n. -/
 def vecAtPoint :=
-  V.x⁻¹.1.mulVecLin ∘ₛₗ .mk (σ := toAdele) ⟨(toAdele ∘ ·), by simp⟩ (by simp [funext_iff])
+  V.x⁻¹.val.mulVecLin ∘ₛₗ .mk (σ := toAdele) ⟨(toAdele ∘ ·), by simp⟩ (by simp [funext_iff])
 
 /-- For a space V = (J, x), the lattice E^n ∩ x_f Ô^n of rational vectors y with x⁻¹y integral
 at all finite places, as an additive subgroup. -/

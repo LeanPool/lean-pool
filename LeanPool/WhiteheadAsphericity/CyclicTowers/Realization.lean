@@ -85,7 +85,7 @@ the exact same cell indices and the same open cells. -/
     exact funext fun y => chart_val i y.property
   continuousOn_symm := by
     intro n i
-    apply (RelCWComplex.continuousOn_symm n i).comp continuous_subtype_val.continuousOn
+    apply (RelCWComplex.continuousOn_symm n i).comp continuous_subtypeVal.continuousOn
     rintro x ⟨z,hz,he⟩
     rw [← he]
     exact (RelCWComplex.map n i).map_source (by rwa [RelCWComplex.source_eq])
@@ -110,7 +110,7 @@ the exact same cell indices and the same open cells. -/
     have hu : IsClosed (Subtype.val '' K : Set A.ambient) := by
       apply (CWComplex.closed A.carrier _ (by rintro _ ⟨x,_,rfl⟩; exact x.property)).mpr
       intro n i
-      have hh := (RelCWComplex.isClosed (C := A.carrier)).isClosedMap_subtype_val _ (hK n i)
+      have hh := (RelCWComplex.isClosed (C := A.carrier)).isClosedMap_subtypeVal _ (hK n i)
       have he : Subtype.val '' (K ∩ A.internalMap i '' closedBall 0 1) =
           Subtype.val '' K ∩ RelCWComplex.closedCell n i := by
         ext z
@@ -122,7 +122,7 @@ the exact same cell indices and the same open cells. -/
       rw [← he]
       exact hh
     simpa only [Set.preimage_image_eq _ Subtype.val_injective] using
-      hu.preimage (continuous_subtype_val : Continuous (Subtype.val : A.carrier → A.ambient))
+      hu.preimage (continuous_subtypeVal : Continuous (Subtype.val : A.carrier → A.ambient))
   union' := by
     apply Set.eq_univ_of_forall
     intro x
@@ -160,14 +160,14 @@ theorem sheet_homeo (hp : IsCoveringMap p) {n : ℕ} (c : LiftedCell (p := p) n)
     exact u.map_target (ht x)
   let a : C(T,Disk n) :=
     ⟨fun x => ⟨u.symm x.val,ball_subset_closedBall (hu x)⟩,
-      ((RelCWComplex.continuousOn_symm n c.1).comp_continuous continuous_subtype_val
+      ((RelCWComplex.continuousOn_symm n c.1).comp_continuous continuous_subtypeVal
         ht).subtype_mk _⟩
   have project (z : S) : p z.val.val ∈ T := by
     change p z.val.val ∈ RelCWComplex.openCell n c.1
     rw [← projection_liftedOpenCell hp c]
     exact ⟨_,z.property,rfl⟩
   let toBase : C(S,T) := ⟨fun z => ⟨p z.val.val,project z⟩,
-    (hp.continuous.comp (continuous_subtype_val.comp continuous_subtype_val)).subtype_mk project⟩
+    (hp.continuous.comp (continuous_subtypeVal.comp continuous_subtypeVal)).subtype_mk project⟩
   let up : C(T,S) := ⟨fun x => ⟨⟨cellLift hp c (a x),trivial⟩,a x,hu x,rfl⟩,by fun_prop⟩
   have right (x : T) : toBase (up x) = x :=
     Subtype.ext ((cellLift_project hp c (a x)).trans (u.right_inv (ht x)))
@@ -193,7 +193,7 @@ variable {X E : Type*} [TopologicalSpace X] [TopologicalSpace E]
 
 /-- Regard a continuous map as a map on the universal subtype of its domain. -/
 def onUniv (p : C(E, X)) : C((Set.univ : Set E), X) :=
-  ⟨fun z => p z.val,p.continuous.comp continuous_subtype_val⟩
+  ⟨fun z => p z.val,p.continuous.comp continuous_subtypeVal⟩
 
 theorem CyclicCover.on_univ {p : C(E, X)} (hp : CyclicCover p) : CyclicCover (onUniv p) := by
   obtain ⟨hc,hs,hE,D,h0,ha,hd,hu⟩ := hp
@@ -218,7 +218,7 @@ theorem range_onUniv {p : C(E, X)} {x : X} {e : E} (he : p e = x) :
     (FundamentalGroup.mapOfEq p he).range := by
   apply le_antisymm
   · rintro _ ⟨⟨⟨γ⟩⟩,rfl⟩
-    exact ⟨FundamentalGroup.fromPath (.mk (γ.map continuous_subtype_val)),rfl⟩
+    exact ⟨FundamentalGroup.fromPath (.mk (γ.map continuous_subtypeVal)),rfl⟩
   · rintro _ ⟨⟨⟨γ⟩⟩,rfl⟩
     exact ⟨FundamentalGroup.fromPath (.mk (γ.map (Homeomorph.Set.univ E).symm.continuous)),rfl⟩
 

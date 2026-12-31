@@ -104,7 +104,7 @@ theorem eq_selfEnergyLoop_of_tendsto (P : Params) (hm : 0 < P.m) (hmγ : 0 < P.m
         (𝓝[>] 0)
         (𝓝 (((AB ⟨_, hp⟩).1 • Dirac.slash p
           + ((AB ⟨_, hp⟩).2 * P.m) • (1 : Matrix (Fin 4) (Fin 4) ℂ)) α β))) :
-    AB = fun s => (selfEnergyLoopA P s.1 - P.δ₂, selfEnergyLoopB P s.1 - P.δm) :=
+    AB = fun s => (selfEnergyLoopA P s.val - P.δ₂, selfEnergyLoopB P s.val - P.δm) :=
   (selfEnergy_existsUnique_of_twoPoint P hm hmγ hΛ).2.unique hAB
     (tendsto_onePIFunction_selfEnergyLoop P hm hmγ hΛ)
 

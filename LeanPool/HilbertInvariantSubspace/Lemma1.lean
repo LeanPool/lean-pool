@@ -362,7 +362,7 @@ theorem exists_multipliers (q : ℕ) (r : ℝ) (hr : 0 < r) :
     · rw [hlprod]; simp
   -- `u = (-1, L, 1)` and `∏ (1 - u_j z) = (1 + z)(1 - z) g^ν ≡ 1 (mod z^q)`.
   refine ⟨L.length + 1, by omega, by omega,
-    Fin.cons (-1) (Fin.snoc (α := fun _ => ℂ) (fun i : Fin L.length => L[i.1]) 1), ?_, ?_, ?_, ?_⟩
+    Fin.cons (-1) (Fin.snoc (α := fun _ => ℂ) (fun i : Fin L.length => L[i.val]) 1), ?_, ?_, ?_, ?_⟩
   · simp
   · rw [← Fin.succ_last, Fin.cons_succ, Fin.snoc_last]
   · intro t

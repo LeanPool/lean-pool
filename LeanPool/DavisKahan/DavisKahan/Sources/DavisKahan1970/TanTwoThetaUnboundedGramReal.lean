@@ -471,7 +471,7 @@ theorem re_inner_complexifyReal_le_of_forall_mem {a : ℝ}
   intro y hy
   rw [mem_complexifySubmodule] at hy
   have hcoord := (TauCeti.LinearPMap.mem_complexifyReal_domain_iff A
-    (y : RealComplexification E)).mp y.2
+    (y : RealComplexification E)).mp y.property
   have h1 := hUa ⟨re (y : RealComplexification E), hcoord.1⟩ hy.1
   have h2 := hUa ⟨im (y : RealComplexification E), hcoord.2⟩ hy.2
   have hsplit : RCLike.re ⟪TauCeti.LinearPMap.complexifyReal A y,
@@ -495,7 +495,7 @@ theorem le_re_inner_complexifyReal_of_forall_mem_orthogonal {b : ℝ}
   intro y hy
   rw [← complexifySubmodule_orthogonal, mem_complexifySubmodule] at hy
   have hcoord := (TauCeti.LinearPMap.mem_complexifyReal_domain_iff A
-    (y : RealComplexification E)).mp y.2
+    (y : RealComplexification E)).mp y.property
   have h1 := hUb ⟨re (y : RealComplexification E), hcoord.1⟩ hy.1
   have h2 := hUb ⟨im (y : RealComplexification E), hcoord.2⟩ hy.2
   have hsplit : RCLike.re ⟪TauCeti.LinearPMap.complexifyReal A y,
@@ -603,7 +603,7 @@ theorem gap_mul_kyFan_reflectionTangentCorner_le_two_mul_kyFan_real
         complexify Z (complexify B (x : RealComplexification E)) := by
     intro x
     have hcoord := (TauCeti.LinearPMap.mem_complexifyReal_domain_iff A
-      (x : RealComplexification E)).mp x.2
+      (x : RealComplexification E)).mp x.property
     refine RealComplexification.ext ?_ ?_
     · exact hZcomm ⟨re (x : RealComplexification E), hcoord.1⟩
     · exact hZcomm ⟨im (x : RealComplexification E), hcoord.2⟩
@@ -615,7 +615,7 @@ theorem gap_mul_kyFan_reflectionTangentCorner_le_two_mul_kyFan_real
     intro x hx
     rw [mem_complexifySubmodule] at hx
     have hcoord := (TauCeti.LinearPMap.mem_complexifyReal_domain_iff A
-      (x : RealComplexification E)).mp x.2
+      (x : RealComplexification E)).mp x.property
     have h1 := hUa ⟨re (x : RealComplexification E), hcoord.1⟩ hx.1
     have h2 := hUa ⟨im (x : RealComplexification E), hcoord.2⟩ hx.2
     have hsplit : RCLike.re ⟪TauCeti.LinearPMap.complexifyReal A x,
@@ -634,7 +634,7 @@ theorem gap_mul_kyFan_reflectionTangentCorner_le_two_mul_kyFan_real
     intro x hx
     rw [← complexifySubmodule_orthogonal, mem_complexifySubmodule] at hx
     have hcoord := (TauCeti.LinearPMap.mem_complexifyReal_domain_iff A
-      (x : RealComplexification E)).mp x.2
+      (x : RealComplexification E)).mp x.property
     have h1 := hUb ⟨re (x : RealComplexification E), hcoord.1⟩ hx.1
     have h2 := hUb ⟨im (x : RealComplexification E), hcoord.2⟩ hx.2
     have hsplit : RCLike.re ⟪TauCeti.LinearPMap.complexifyReal A x,
@@ -855,7 +855,7 @@ theorem tanTwoTheta_unbounded_residual_opNorm_real
         complexify Z (complexify B (x : RealComplexification E)) := by
     intro y
     have hcoord := (TauCeti.LinearPMap.mem_complexifyReal_domain_iff A
-      (y : RealComplexification E)).mp y.2
+      (y : RealComplexification E)).mp y.property
     refine RealComplexification.ext ?_ ?_
     · exact hZcomm ⟨re (y : RealComplexification E), hcoord.1⟩
     · exact hZcomm ⟨im (y : RealComplexification E), hcoord.2⟩
@@ -868,7 +868,7 @@ theorem tanTwoTheta_unbounded_residual_opNorm_real
     intro y hy
     rw [← hUeq, mem_complexifySubmodule] at hy
     have hcoord := (TauCeti.LinearPMap.mem_complexifyReal_domain_iff A
-      (y : RealComplexification E)).mp y.2
+      (y : RealComplexification E)).mp y.property
     have h1 := hUa ⟨re (y : RealComplexification E), hcoord.1⟩ hy.1
     have h2 := hUa ⟨im (y : RealComplexification E), hcoord.2⟩ hy.2
     have hsplit : (⟪TauCeti.LinearPMap.complexifyReal A y,
@@ -888,7 +888,7 @@ theorem tanTwoTheta_unbounded_residual_opNorm_real
     intro y hy
     rw [← hUeq, ← complexifySubmodule_orthogonal, mem_complexifySubmodule] at hy
     have hcoord := (TauCeti.LinearPMap.mem_complexifyReal_domain_iff A
-      (y : RealComplexification E)).mp y.2
+      (y : RealComplexification E)).mp y.property
     have h1 := hUb ⟨re (y : RealComplexification E), hcoord.1⟩ hy.1
     have h2 := hUb ⟨im (y : RealComplexification E), hcoord.2⟩ hy.2
     have hsplit : (⟪TauCeti.LinearPMap.complexifyReal A y,

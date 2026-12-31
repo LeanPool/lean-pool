@@ -117,7 +117,8 @@ theorem selected_assigned (R : ActivePetalRecord M i cut) (v : Fin n) (hv : R.se
       rw [hp]
       exact R.invariant.rootAssigned R.right k hk
   have hh := R.invariant.path_assigned (R.input.liftPath p) hfirst j
-  simpa only [ActiveSearchState.liftPath, hj] using hh
+  rw [← hj]
+  exact hh
 
 /-- Live levels agree with original stored minlevels throughout the region. -/
 theorem selected_rank (R : ActivePetalRecord M i cut) (v : Fin n) (hv : R.selected v) :
@@ -200,8 +201,15 @@ theorem after_root_inactive (R : ActivePetalRecord M i cut) (v : Fin n)
 
 theorem starts_selected (R : ActivePetalRecord M i cut) :
     R.selected (R.forest.root R.left) ∧ R.selected (R.forest.root R.right) := by
-  obtain ⟨p, hpf, hpb, _⟩ := R.trees.red.path R.bottleneck (Or.inl rfl)
-  obtain ⟨q, hqf, hqb, _⟩ := R.trees.green.path R.bottleneck (Or.inl rfl)
+  obtain ⟨p, hpf, hpb, _⟩ : ∃ p : DDFS.Path R.graph, p.first = R.forest.root R.left ∧
+      p.last = R.bottleneck ∧ ∀ j : Fin p.length,
+        R.trees.red.parent (p.vertex ⟨j.val + 1, by omega⟩) = some (p.vertex ⟨j.val, by omega⟩) :=
+    R.trees.red.path R.bottleneck (Or.inl rfl)
+  obtain ⟨q, hqf, hqb, _⟩ : ∃ q : DDFS.Path R.graph, q.first = R.forest.root R.right ∧
+      q.last = R.bottleneck ∧ ∀ j : Fin q.length,
+        R.trees.green.parent (q.vertex ⟨j.val + 1, by omega⟩) =
+          some (q.vertex ⟨j.val, by omega⟩) :=
+    R.trees.green.path R.bottleneck (Or.inl rfl)
   exact ⟨(R.region _).2 ⟨p, Or.inl hpf, hpb, ⟨0, by omega⟩, hpf⟩,
     (R.region _).2 ⟨q, Or.inr hqf, hqb, ⟨0, by omega⟩, hqf⟩⟩
 
@@ -285,12 +293,13 @@ def firstSuccessor (R : ActivePetalRecord M i cut) (v : Fin n)
       change R.graph.level p.last = 0 at hpb
       have hlen : 0 < p.length := by
         by_cases hl : p.length = 0
-        · have hfl : p.first = p.last := congrArg p.vertex (Fin.ext (by exact hl.symm))
+        · have hi : (⟨p.length, by omega⟩ : Fin (p.length + 1)) = ⟨0, by omega⟩ := Fin.ext hl
+          have hlf := congrArg p.vertex hi
+          have hfl : p.first = p.last := hlf.symm
           rw [← hfl, hpf] at hpb
           omega
         · omega
-      have he := p.adjacent ⟨0, hlen⟩
-      change R.graph.Edge p.first (p.vertex ⟨1, by omega⟩) at he
+      have he : R.graph.Edge p.first (p.vertex ⟨1, by omega⟩) := p.adjacent ⟨0, hlen⟩
       rw [hpf] at he
       have hn := List.find?_eq_none.mp hh _ he.2.1
       simp only [decide_eq_true_eq] at hn

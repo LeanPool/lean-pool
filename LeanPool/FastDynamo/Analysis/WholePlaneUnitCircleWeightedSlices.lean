@@ -769,7 +769,7 @@ theorem integral_wholePlaneUnitCircle_coordinate_smul_eq_intervalIntegral
     (j : Fin 2) (J : WholePlane → E)
     (hJ : Continuous J) :
     (∫ y : WholePlaneUnitCircle,
-        (y.1 j) • J y.1 ∂wholePlaneUnitCircleMeasure) =
+        (y.val j) • J y.val ∂wholePlaneUnitCircleMeasure) =
       ∫ x in (-1 : ℝ)..1,
         (J (wholePlaneUnitCircleUpperPoint j x) -
           J (wholePlaneUnitCircleLowerPoint j x)) := by
@@ -784,7 +784,7 @@ theorem integral_wholePlaneUnitCircle_coordinate_smul_eq_setIntegral
     (j : Fin 2) (J : WholePlane → E)
     (hJ : Continuous J) :
     (∫ y : WholePlaneUnitCircle,
-        (y.1 j) • J y.1 ∂wholePlaneUnitCircleMeasure) =
+        (y.val j) • J y.val ∂wholePlaneUnitCircleMeasure) =
       ∫ x in Set.Ioo (-1 : ℝ) 1,
         (J (wholePlaneUnitCircleUpperPoint j x) -
           J (wholePlaneUnitCircleLowerPoint j x)) := by

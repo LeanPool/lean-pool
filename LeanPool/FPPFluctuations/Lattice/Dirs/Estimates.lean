@@ -48,9 +48,9 @@ theorem dirs_exists_dyadic {R : ℝ} (hR : 1 ≤ R) :
       linarith
 
 theorem dirs_exists_norm_upper (μ : PtNorm 1) :
-    ∃ B : ℝ, 1 ≤ B ∧ ∀ w : Pt 1, μ.1 w ≤ B * ‖w‖ := by
-  refine ⟨1 + μ.1 (pt2 1 0) + μ.1 (pt2 0 1), by
-    linarith [apply_nonneg μ.1 (pt2 1 0), apply_nonneg μ.1 (pt2 0 1)], ?_⟩
+    ∃ B : ℝ, 1 ≤ B ∧ ∀ w : Pt 1, μ.val w ≤ B * ‖w‖ := by
+  refine ⟨1 + μ.val (pt2 1 0) + μ.val (pt2 0 1), by
+    linarith [apply_nonneg μ.val (pt2 1 0), apply_nonneg μ.val (pt2 0 1)], ?_⟩
   intro w
   have hw : w = w.fst • pt2 1 0 + (w.snd 0) • pt2 0 1 := by
     apply pt_ext
@@ -59,15 +59,15 @@ theorem dirs_exists_norm_upper (μ : PtNorm 1) :
       fin_cases j
       simp [pt2]
   calc
-    μ.1 w ≤ μ.1 (w.fst • pt2 1 0) + μ.1 ((w.snd 0) • pt2 0 1) := by
+    μ.val w ≤ μ.val (w.fst • pt2 1 0) + μ.val ((w.snd 0) • pt2 0 1) := by
       conv_lhs => rw [hw]
-      exact map_add_le_add μ.1 _ _
+      exact map_add_le_add μ.val _ _
     _ ≤ _ := by
       rw [map_smul_eq_mul, map_smul_eq_mul, Real.norm_eq_abs, Real.norm_eq_abs]
       have h₁ := mul_le_mul_of_nonneg_right (stripCompare_abs_fst_le_norm w)
-        (apply_nonneg μ.1 (pt2 1 0))
+        (apply_nonneg μ.val (pt2 1 0))
       have h₂ := mul_le_mul_of_nonneg_right (stripCompare_abs_snd_le_norm w)
-        (apply_nonneg μ.1 (pt2 0 1))
+        (apply_nonneg μ.val (pt2 0 1))
       linarith only [h₁, h₂, norm_nonneg w]
 
 private theorem dirs_in_square {Cs S R : ℝ} {p x y : Vertex 1}
@@ -86,13 +86,13 @@ private theorem dirs_in_square {Cs S R : ℝ} {p x y : Vertex 1}
 private theorem dirs_free_at_scale {μ : PtNorm 1} {v : ℝ≥0} {θ aS C c₁ Cs S R B L : ℝ}
     {N : ℤ} {p x y : Vertex 1} {ω : Config 1} {m : ℕ}
     (hR : 0 < R) (hS : R ≤ S) (hc₁ : 0 < c₁) (hB : 0 ≤ B)
-    (hμ : ∀ w : Pt 1, μ.1 w ≤ B * ‖w‖)
+    (hμ : ∀ w : Pt 1, μ.val w ≤ B * ‖w‖)
     (hL : 1 ≤ L) (hLB : B ≤ c₁ * L) (hL₁ : 1 ≤ c₁ * L)
     (hm₁ : S ^ aS ≤ m) (hm₂ : (m : ℝ) + R ≤ Cs * S)
     (hm₃ : B * (2 * R) + S ^ aS < c₁ * m) (hwidth : 5 * R ≤ Cs * S)
     (hgood : LocGood μ v θ aS C c₁ Cs N p S ω)
     (hx : ‖point x - point p‖ ≤ R) (hy : ‖point y - point p‖ ≤ R) :
-    |(passageTime ω x y : ℝ) - μ.1 (point y - point x)| ≤ S ^ aS ∧
+    |(passageTime ω x y : ℝ) - μ.val (point y - point x)| ≤ S ^ aS ∧
       ∀ γ : (latticeGraph 1).Walk x y, γ.IsPath → walkCost ω γ = passageTime ω x y →
         (γ.length : ℝ) ≤ L * (‖point y - point x‖ + S ^ aS) := by
   have hxS : ‖point x - point p‖ ≤ 2 * S := by linarith
@@ -170,7 +170,7 @@ theorem exists_regAbove_estimates (μ : PtNorm 1) (v : ℝ≥0) (θ aS C c₁ Cs
       RegAbove μ v θ aS C c₁ Cs N p l ω →
       ∀ R : ℝ, l ≤ R → ∀ x y : Vertex 1,
         ‖point x - point p‖ ≤ R → ‖point y - point p‖ ≤ R →
-        |(passageTime ω x y : ℝ) - μ.1 (point y - point x)| ≤ A * R ^ aS ∧
+        |(passageTime ω x y : ℝ) - μ.val (point y - point x)| ≤ A * R ^ aS ∧
         (∀ γ : (latticeGraph 1).Walk x y, γ.IsPath → walkCost ω γ = passageTime ω x y →
           (γ.length : ℝ) ≤ A * (‖point y - point x‖ + R ^ aS)) ∧
         (∀ γ : (latticeGraph 1).Walk x y, γ.IsPath →
@@ -179,7 +179,7 @@ theorem exists_regAbove_estimates (μ : PtNorm 1) (v : ℝ≥0) (θ aS C c₁ Cs
         (InStrip 0 N x → InStrip 0 N y →
           (stripTime 0 N ω x y).toReal ≤ A * (‖point y - point x‖ + R ^ aS) ∧
           ((A * R) ^ (0.9 : ℝ) ≤ N →
-            |(stripTime 0 N ω x y).toReal - μ.1 (point y - point x)| ≤ A * R ^ (0.85 : ℝ))) := by
+            |(stripTime 0 N ω x y).toReal - μ.val (point y - point x)| ≤ A * R ^ (0.85 : ℝ))) := by
   obtain ⟨B, hB, hμ⟩ := dirs_exists_norm_upper μ
   have hB₀ : 0 ≤ B := by linarith
   have ha : 0 ≤ aS := by linarith

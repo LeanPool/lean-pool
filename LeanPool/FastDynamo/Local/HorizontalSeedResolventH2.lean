@@ -255,7 +255,7 @@ def formProdFst (a : ComplexForm WholePlaneC2H1) :
 
 /-- Value of the `H¹` coordinate map. -/
 @[simp] theorem formProdFst_apply (a : ComplexForm WholePlaneC2H1)
-    (u : AssociatedFormProdDomain (wholePlaneH1Embedding C2) a) : formProdFst a u = u.1.1 := rfl
+    (u : AssociatedFormProdDomain (wholePlaneH1Embedding C2) a) : formProdFst a u = u.val.1 := rfl
 
 variable (N delta : ℝ) (v : WholePlaneVelocityCoefficients) (a : ComplexForm WholePlaneC2H1)
 
@@ -264,16 +264,16 @@ theorem horizontalAssociatedDomain_weakDelta
     (hform : ∀ b phi : WholePlaneC2H1,
       a b phi = horizontalWeakFormDelta N delta v.value b phi)
     (u : AssociatedFormProdDomain (wholePlaneH1Embedding C2) a) (phi : WholePlaneC2H1) :
-    horizontalWeakFormDelta N delta v.value u.1.1 phi =
+    horizontalWeakFormDelta N delta v.value u.val.1 phi =
       -inner ℂ (wholePlaneH1Embedding C2 phi) ((horizontalAssociatedOperator a).op u) := by
-  have hop : (horizontalAssociatedOperator a).op u = -u.1.2 :=
+  have hop : (horizontalAssociatedOperator a).op u = -u.val.2 :=
     associatedFormProdOperator_op_apply (wholePlaneH1Embedding C2)
       wholePlaneC2H1Embedding_injective denseRange_wholePlaneC2H1Embedding a u
-  calc horizontalWeakFormDelta N delta v.value u.1.1 phi
-      = a u.1.1 phi := (hform u.1.1 phi).symm
-    _ = inner ℂ (wholePlaneH1Embedding C2 phi) u.1.2 :=
+  calc horizontalWeakFormDelta N delta v.value u.val.1 phi
+      = a u.val.1 phi := (hform u.val.1 phi).symm
+    _ = inner ℂ (wholePlaneH1Embedding C2 phi) u.val.2 :=
         associatedFormProdDomain_relation_apply (wholePlaneH1Embedding C2) a u phi
-    _ = -inner ℂ (wholePlaneH1Embedding C2 phi) (-u.1.2) := by
+    _ = -inner ℂ (wholePlaneH1Embedding C2 phi) (-u.val.2) := by
         simp only [inner_neg_right, neg_neg]
     _ = -inner ℂ (wholePlaneH1Embedding C2 phi) ((horizontalAssociatedOperator a).op u) :=
         congrArg (fun t => -inner ℂ (wholePlaneH1Embedding C2 phi) t) hop.symm
@@ -284,7 +284,7 @@ theorem exists_horizontalAssociatedDomain_of_wholePlaneC2H2 (hv : v.HasWeakGradi
       a b phi = horizontalWeakFormDelta N delta v.value b phi)
     (h : WholePlaneC2H2) :
     ∃ u : AssociatedFormProdDomain (wholePlaneH1Embedding C2) a,
-      u.1.1 = wholePlaneC2H2ToH1 h ∧
+      u.val.1 = wholePlaneC2H2ToH1 h ∧
         (horizontalAssociatedOperator a).op u = wholePlaneC2LocalAction v delta N h := by
   refine ⟨⟨(wholePlaneC2H2ToH1 h, -(wholePlaneC2LocalAction v delta N h)), ?_⟩, rfl, ?_⟩
   · rw [mem_associatedFormProdDomain_iff_forall]
@@ -312,9 +312,9 @@ def horizontalStrongPairMap :
 @[simp] theorem horizontalStrongPairMap_apply
     (u : AssociatedFormProdDomain (wholePlaneH1Embedding C2) a) :
     horizontalStrongPairMap N delta v a u =
-      (wholePlaneH1Embedding C2 u.1.1,
+      (wholePlaneH1Embedding C2 u.val.1,
         ((delta : ℂ)⁻¹) • ((horizontalAssociatedOperator a).op u +
-          horizontalLaplacianDatum N delta v u.1.1)) := rfl
+          horizontalLaplacianDatum N delta v u.val.1)) := rfl
 
 /-- The pair attached to a graph element lies in the `L²` Laplacian pair space. -/
 theorem horizontalStrongPairMap_mem (hdelta : delta ≠ 0) (hv : v.HasWeakGradient)
@@ -323,7 +323,7 @@ theorem horizontalStrongPairMap_mem (hdelta : delta ≠ 0) (hv : v.HasWeakGradie
     (u : AssociatedFormProdDomain (wholePlaneH1Embedding C2) a) :
     horizontalStrongPairMap N delta v a u ∈ wholePlaneLaplacianPair C2 := by
   rw [mem_wholePlaneLaplacianPair_iff]
-  exact laplacian_toTempered_of_horizontalWeak N delta hdelta v hv u.1.1
+  exact laplacian_toTempered_of_horizontalWeak N delta hdelta v hv u.val.1
     ((horizontalAssociatedOperator a).op u)
     (horizontalAssociatedDomain_weakDelta N delta v a hform u)
 
@@ -344,7 +344,7 @@ theorem wholePlaneH2Embedding_horizontalStrongLift (hdelta : delta ≠ 0)
       a b phi = horizontalWeakFormDelta N delta v.value b phi)
     (u : AssociatedFormProdDomain (wholePlaneH1Embedding C2) a) :
     wholePlaneH2Embedding C2 (horizontalStrongLift N delta v a hdelta hv hform u) =
-      wholePlaneH1Embedding C2 u.1.1 :=
+      wholePlaneH1Embedding C2 u.val.1 :=
   wholePlaneH2Embedding_wholePlaneH2OfPair C2 _
 
 /-- The lifted field solves the strong equation of the graph element. -/
@@ -354,16 +354,16 @@ theorem horizontalStrongLift_action (hdelta : delta ≠ 0) (hv : v.HasWeakGradie
     (u : AssociatedFormProdDomain (wholePlaneH1Embedding C2) a) :
     wholePlaneC2LocalAction v delta N (horizontalStrongLift N delta v a hdelta hv hform u) =
       (horizontalAssociatedOperator a).op u := by
-  have hex : ∃ h : WholePlaneC2H2, wholePlaneC2H2ToH1 h = u.1.1 ∧
+  have hex : ∃ h : WholePlaneC2H2, wholePlaneC2H2ToH1 h = u.val.1 ∧
       wholePlaneC2LocalAction v delta N h = (horizontalAssociatedOperator a).op u :=
-    exists_wholePlaneC2H2_of_horizontalWeak N delta hdelta v hv u.1.1
+    exists_wholePlaneC2H2_of_horizontalWeak N delta hdelta v hv u.val.1
       ((horizontalAssociatedOperator a).op u)
       (horizontalAssociatedDomain_weakDelta N delta v a hform u)
   obtain ⟨h, htrace, haction⟩ := hex
   have heq : horizontalStrongLift N delta v a hdelta hv hform u = h := by
     apply wholePlaneH2Embedding_injective C2
     calc wholePlaneH2Embedding C2 (horizontalStrongLift N delta v a hdelta hv hform u)
-        = wholePlaneH1Embedding C2 u.1.1 :=
+        = wholePlaneH1Embedding C2 u.val.1 :=
           wholePlaneH2Embedding_horizontalStrongLift N delta v a hdelta hv hform u
       _ = wholePlaneH1Embedding C2 (wholePlaneC2H2ToH1 h) :=
           congrArg (fun t => wholePlaneH1Embedding C2 t) htrace.symm
@@ -421,7 +421,7 @@ theorem horizontalStrongInv_right (hdelta : delta ≠ 0) (hv : v.HasWeakGradient
     congrArg (fun T => T f) (hres.right_inv z hz)
   have h1 : wholePlaneH2Embedding C2
         (horizontalStrongLift N delta v a hdelta hv hform (hres.inv z f)) =
-      wholePlaneH1Embedding C2 (hres.inv z f).1.1 :=
+      wholePlaneH1Embedding C2 (hres.inv z f).val.1 :=
     wholePlaneH2Embedding_horizontalStrongLift N delta v a hdelta hv hform (hres.inv z f)
   have h2 : wholePlaneC2LocalAction v delta N
         (horizontalStrongLift N delta v a hdelta hv hform (hres.inv z f)) =
@@ -433,7 +433,7 @@ theorem horizontalStrongInv_right (hdelta : delta ≠ 0) (hv : v.HasWeakGradient
             (horizontalStrongLift N delta v a hdelta hv hform (hres.inv z f)) -
           wholePlaneC2LocalAction v delta N
             (horizontalStrongLift N delta v a hdelta hv hform (hres.inv z f)) := rfl
-    _ = z • wholePlaneH1Embedding C2 (hres.inv z f).1.1 -
+    _ = z • wholePlaneH1Embedding C2 (hres.inv z f).val.1 -
           (horizontalAssociatedOperator a).op (hres.inv z f) :=
         congrArg₂ (fun x y => z • x - y) h1 h2
     _ = (horizontalAssociatedOperator a).pencil z (hres.inv z f) := rfl
@@ -452,7 +452,7 @@ theorem horizontalStrongInv_left (hdelta : delta ≠ 0) (hv : v.HasWeakGradient)
   have hpencil : (horizontalAssociatedOperator a).pencil z u =
       (horizontalLocalOperator N delta v).pencil z h := by
     calc (horizontalAssociatedOperator a).pencil z u
-        = z • wholePlaneH1Embedding C2 u.1.1 - (horizontalAssociatedOperator a).op u := rfl
+        = z • wholePlaneH1Embedding C2 u.val.1 - (horizontalAssociatedOperator a).op u := rfl
       _ = z • wholePlaneH1Embedding C2 (wholePlaneC2H2ToH1 h) -
             wholePlaneC2LocalAction v delta N h :=
           congrArg₂ (fun x y => z • wholePlaneH1Embedding C2 x - y) hu1 hu2
@@ -471,7 +471,7 @@ theorem horizontalStrongInv_left (hdelta : delta ≠ 0) (hv : v.HasWeakGradient)
     _ = wholePlaneH2Embedding C2 (horizontalStrongLift N delta v a hdelta hv hform u) :=
         congrArg (fun t => wholePlaneH2Embedding C2
           (horizontalStrongLift N delta v a hdelta hv hform t)) hinv
-    _ = wholePlaneH1Embedding C2 u.1.1 :=
+    _ = wholePlaneH1Embedding C2 u.val.1 :=
         wholePlaneH2Embedding_horizontalStrongLift N delta v a hdelta hv hform u
     _ = wholePlaneH1Embedding C2 (wholePlaneC2H2ToH1 h) :=
         congrArg (fun t => wholePlaneH1Embedding C2 t) hu1

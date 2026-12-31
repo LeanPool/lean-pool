@@ -78,10 +78,10 @@ theorem spectral_character_separates {G : Type*} [AddCommGroup G] [TopologicalSp
     rw [hcomm,H,map_smul]
   let V : G→W→ₗᵢ[ℂ]W := fun x=>
     { toLinearMap := (U x).toLinearMap.restrict (hInv x)
-      norm_map' := by intro y; exact (U x).norm_map y.1 }
-  have hVzero (y:W) : V 0 y=y := Subtype.ext (hzero y.1)
-  have hVadd (x y:G) (z:W) : V (x+y) z=V x (V y z) := Subtype.ext (hadd x y z.1)
-  have hVcont (y:W) : Continuous (fun x=>V x y) := (hcont y.1).subtype_mk _
+      norm_map' := by intro y; exact (U x).norm_map y.val }
+  have hVzero (y:W) : V 0 y=y := Subtype.ext (hzero y.val)
+  have hVadd (x y:G) (z:W) : V (x+y) z=V x (V y z) := Subtype.ext (hadd x y z.val)
+  have hVcont (y:W) : Continuous (fun x=>V x y) := (hcont y.val).subtype_mk _
   have hVmoved : ∃ y:W,V a y≠y := by
     refine ⟨⟨v,hv⟩,?_⟩
     intro H

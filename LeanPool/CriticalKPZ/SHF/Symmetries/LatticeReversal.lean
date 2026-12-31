@@ -518,8 +518,7 @@ clock rounding. -/
 theorem tendstoInMeasure_rescaledP2P_pairing_sub_reversed (ϑ T : ℝ) {s t : ℝ}
     (hs : 0 ≤ s) (hst : s < t) (htT : t ≤ T)
     (φ : C_c(Plane × Plane, ℝ)) :
-    TendstoInMeasure disorderLaw
-      (fun (N : ℕ) ω =>
+    TendstoInMeasure disorderLaw (fun (N : ℕ) ω =>
         (∫ p, φ p * rescaledP2P ϑ N s t p ω) -
           ∫ p, φ (p.2, p.1) * rescaledP2P ϑ N (T - t) (T - s) p
             (PolymerCalculus.reversedDisorder (evenCeil (N * T)) ω))
@@ -554,13 +553,11 @@ theorem tendstoInMeasure_rescaledP2P_pairing_sub_reversed (ϑ T : ℝ) {s t : �
   have hab : ∀ N, a N ≤ b N := by
     intro N
     dsimp [a, b]
-    exact Critical2DKPZ.evenCeil_mono
-      (mul_le_mul_of_nonneg_left hst.le (Nat.cast_nonneg N))
+    exact Critical2DKPZ.evenCeil_mono (mul_le_mul_of_nonneg_left hst.le (Nat.cast_nonneg N))
   have hbL : ∀ N, b N ≤ L N := by
     intro N
     dsimp [b, L]
-    exact Critical2DKPZ.evenCeil_mono
-      (mul_le_mul_of_nonneg_left htT (Nat.cast_nonneg N))
+    exact Critical2DKPZ.evenCeil_mono (mul_le_mul_of_nonneg_left htT (Nat.cast_nonneg N))
   have haL : ∀ N, a N ≤ L N := fun N => (hab N).trans (hbL N)
   have hra : ∀ N, Even (ra N) := by
     intro N
@@ -591,16 +588,12 @@ theorem tendstoInMeasure_rescaledP2P_pairing_sub_reversed (ϑ T : ℝ) {s t : �
     omega
   have hcCases (N : ℕ) : c N = ra N ∨ c N = ra N + 2 := by
     have ht : 0 ≤ t := hs.trans hst.le
-    simpa [c, ra, L, b] using
-      (evenCeil_reflected_clock_cases (N := N) (t := t) (T := T) ht htT)
+    simpa [c, ra, L, b] using (evenCeil_reflected_clock_cases (N := N) (t := t) (T := T) ht htT)
   have hdCases (N : ℕ) : d N = rb N ∨ d N = rb N + 2 := by
     have hsT : s ≤ T := hst.le.trans htT
-    simpa [d, rb, L, a] using
-      (evenCeil_reflected_clock_cases (N := N) (t := s) (T := T) hs hsT)
-  have hgapRatio : Tendsto
-      (fun N : ℕ => ((b N - a N : ℕ) : ℝ) / (N : ℝ)) atTop (𝓝 Δ) := by
-    simpa [a, b, Δ] using
-      (Critical2DKPZ.SHF.Moments.tendsto_evenCeil_gap_div hs hst.le)
+    simpa [d, rb, L, a] using (evenCeil_reflected_clock_cases (N := N) (t := s) (T := T) hs hsT)
+  have hgapRatio : Tendsto (fun N : ℕ => ((b N - a N : ℕ) : ℝ) / (N : ℝ)) atTop (𝓝 Δ) := by
+    simpa [a, b, Δ] using (Critical2DKPZ.SHF.Moments.tendsto_evenCeil_gap_div hs hst.le)
   obtain ⟨hgapOrigReal, hgapRef, hgapTwoStep, hgapTerminal⟩ :=
     eventually_reversal_clock_gaps hΔ a b ra rb c hab hclockGap hcCases hgapRatio
   let forwardPair (N : ℕ) (ω : Disorder) : ℝ :=

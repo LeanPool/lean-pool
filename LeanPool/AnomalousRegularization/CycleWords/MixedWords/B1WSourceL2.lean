@@ -235,7 +235,7 @@ theorem envelope_real_sum_le (π : ι → ℝ) (L : CycleLetter ι h D) (dom : S
     (hL : IsCycleLetter π L dom J H) (x x' : ι) :
     Real.sqrt (π x' / π x) * ∑ o : Finset.Icc 2 D, ∑ k : Fin (L.edge x x' o).length,
       ‖((L.edge x x' o).get k).map‖ *
-        ∑ w : DerivativeWord2 (o.1 - 1), ∑ s ∈ Finset.range (L.slow + 1),
+        ∑ w : DerivativeWord2 (o.val - 1), ∑ s ∈ Finset.range (L.slow + 1),
           ∑ q ∈ Finset.range (J + 1),
             (jetSupOn dom s q (((L.edge x x' o).get k).coeff w)).toReal ≤ L.majorant x x' := by
   have hE := hL.analytic.2 x x'
@@ -243,17 +243,18 @@ theorem envelope_real_sum_le (π : ι → ℝ) (L : CycleLetter ι h D) (dom : S
   rw [← ENNReal.ofReal_le_ofReal_iff (by simpa using hm)]
   refine le_trans ?_ (by simpa using hE)
   have hs0 : 0 ≤ Real.sqrt (π x' / π x) := Real.sqrt_nonneg _
-  have hj0 : ∀ (o : Finset.Icc 2 D) (k : Fin (L.edge x x' o).length) (w : DerivativeWord2 (o.1 - 1))
+  have hj0 : ∀ (o : Finset.Icc 2 D) (k : Fin (L.edge x x' o).length) (w : DerivativeWord2
+    (o.val - 1))
       (s q : ℕ), 0 ≤ (jetSupOn dom s q (((L.edge x x' o).get k).coeff w)).toReal :=
     fun _ _ _ _ _ => ENNReal.toReal_nonneg
   have e1 : ENNReal.ofReal (Real.sqrt (π x' / π x) * ∑ o : Finset.Icc 2 D,
       ∑ k : Fin (L.edge x x' o).length, ‖((L.edge x x' o).get k).map‖ *
-        ∑ w : DerivativeWord2 (o.1 - 1), ∑ s ∈ Finset.range (L.slow + 1),
+        ∑ w : DerivativeWord2 (o.val - 1), ∑ s ∈ Finset.range (L.slow + 1),
           ∑ q ∈ Finset.range (J + 1),
             (jetSupOn dom s q (((L.edge x x' o).get k).coeff w)).toReal) =
       ENNReal.ofReal (Real.sqrt (π x' / π x)) * ∑ o : Finset.Icc 2 D,
       ∑ k : Fin (L.edge x x' o).length, ENNReal.ofReal ‖((L.edge x x' o).get k).map‖ *
-        ∑ w : DerivativeWord2 (o.1 - 1), ∑ s ∈ Finset.range (L.slow + 1),
+        ∑ w : DerivativeWord2 (o.val - 1), ∑ s ∈ Finset.range (L.slow + 1),
           ∑ q ∈ Finset.range (J + 1),
             ENNReal.ofReal (jetSupOn dom s q (((L.edge x x' o).get k).coeff w)).toReal := by
     rw [ENNReal.ofReal_mul hs0, ENNReal.ofReal_sum_of_nonneg (fun o _ =>
@@ -280,8 +281,8 @@ theorem envelope_real_sum_le (π : ι → ℝ) (L : CycleLetter ι h D) (dom : S
   rw [hs]
   refine Finset.sum_le_sum fun o _ => Finset.sum_le_sum fun k _ => ?_
   refine mul_le_mul' (ofReal_norm _).le ?_
-  have hmem : o.1 ∈ Finset.Icc 2 ((ChartedFamily.ofFiber L.edge).identity x x' ⟨o, k⟩).maxOrder :=
-    Finset.mem_Icc.2 ⟨(Finset.mem_Icc.1 o.2).1, le_rfl⟩
+  have hmem : o.val ∈ Finset.Icc 2 ((ChartedFamily.ofFiber L.edge).identity x x' ⟨o, k⟩).maxOrder :=
+    Finset.mem_Icc.2 ⟨(Finset.mem_Icc.1 o.property).1, le_rfl⟩
   refine le_trans ?_ (Finset.single_le_sum (f := fun d => ∑ I : DerivativeWord2 (d - 1),
     ∑ r ∈ Finset.range (L.slow + 1), ∑ q ∈ Finset.range (J + 1),
       jetSupFam (fun _ : (ChartedFamily.ofFiber L.edge).Index => dom) r q
@@ -294,7 +295,7 @@ theorem envelope_real_sum_le (π : ι → ℝ) (L : CycleLetter ι h D) (dom : S
 /-- The almost-every-time bounds of all the reserved jets of the constituents of a letter. -/
 def LetterGood (L : CycleLetter ι h D) (I : Set ℝ) (J : ℕ) (r : ℝ) : Prop :=
   ∀ (v u : ι) (o : Finset.Icc 2 D) (k : Fin (L.edge v u o).length),
-    ((L.edge v u o).get k).map ≠ 0 → ∀ (w : DerivativeWord2 (o.1 - 1)) (s q : ℕ),
+    ((L.edge v u o).get k).map ≠ 0 → ∀ (w : DerivativeWord2 (o.val - 1)) (s q : ℕ),
       s ≤ L.slow → q ≤ J → ∀ X z : Vec 2,
         ‖iteratedFDeriv ℝ s (fun X' => iteratedFDeriv ℝ q
           (((L.edge v u o).get k).coeff w r X') z) X‖ ≤
@@ -304,7 +305,7 @@ theorem letterGood_ae (π : ι → ℝ) (hπ : ∀ i, 0 < π i) (L : CycleLetter
     (J H : ℕ) (hL : IsCycleLetter π L (I ×ˢ Set.univ) J H) :
     ∀ᵐ r ∂(volume : Measure ℝ), r ∈ I → LetterGood L I J r := by
   have per : ∀ (v u : ι) (o : Finset.Icc 2 D) (k : Fin (L.edge v u o).length)
-      (w : DerivativeWord2 (o.1 - 1)) (s q : ℕ), ∀ᵐ r ∂(volume : Measure ℝ), r ∈ I →
+      (w : DerivativeWord2 (o.val - 1)) (s q : ℕ), ∀ᵐ r ∂(volume : Measure ℝ), r ∈ I →
         ((L.edge v u o).get k).map ≠ 0 → s ≤ L.slow → q ≤ J → ∀ X z : Vec 2,
           ‖iteratedFDeriv ℝ s (fun X' => iteratedFDeriv ℝ q
             (((L.edge v u o).get k).coeff w r X') z) X‖ ≤
@@ -336,7 +337,7 @@ theorem letter_term_facts (π : ι → ℝ) (L : CycleLetter ι h D) (a b : ℝ)
     (hL : IsCycleLetter π L (Set.Icc a b ×ˢ Set.univ) J H) (r : ℝ) (hr : r ∈ Set.Icc a b)
     (hg : LetterGood L (Set.Icc a b) J r) (v u : ι) (o : Finset.Icc 2 D)
     (k : Fin (L.edge v u o).length) (hk : ((L.edge v u o).get k).map ≠ 0)
-    (w : DerivativeWord2 (o.1 - 1)) (s : ℕ) (hs : s ≤ L.slow) (ω : DerivativeWord2 s)
+    (w : DerivativeWord2 (o.val - 1)) (s : ℕ) (hs : s ≤ L.slow) (ω : DerivativeWord2 s)
     (X₀ : Vec 2) (c : Fin 2) :
     ContDiff ℝ (J : ℕ∞) (tbTermCoef (((L.edge v u o).get k).coeff w r) s ω X₀ c) ∧
     AVenhance.IsZ2Periodic (tbTermCoef (((L.edge v u o).get k).coeff w r) s ω X₀ c) ∧
@@ -872,10 +873,10 @@ omit [∀ i, FiniteDimensional ℝ (h i)] [∀ i, MeasurableSpace (h i)] [∀ i,
 /-- The coupling flux of a combination of jets is the combination of the coupling fluxes. -/
 theorem flux_sum_combination_of_jets {D : ℕ} {K : ι → ℕ} (i : ι)
     (A : ∀ (i' : ι) (d : admissibleOrders K D i i'),
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i')) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i')) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (a b : ℝ)
-    (J J₁ J₂ : ∀ (i' : ι) (d : admissibleOrders K D i i'), DerivativeWord2 (d.1 - 1) → h i')
+    (J J₁ J₂ : ∀ (i' : ι) (d : admissibleOrders K D i i'), DerivativeWord2 (d.val - 1) → h i')
     (hJ : ∀ i' d word, J i' d word = a • J₁ i' d word + b • J₂ i' d word) :
     ∑ i' : ι, ∑ d : admissibleOrders K D i i', A i' d (WithLp.toLp 2 (J i' d)) =
       a • (∑ i' : ι, ∑ d : admissibleOrders K D i i', A i' d (WithLp.toLp 2 (J₁ i' d))) +
@@ -893,7 +894,7 @@ omit [∀ (i : ι), FiniteDimensional ℝ (h i)] [∀ (i : ι), BorelSpace (h i)
 theorem isCoupledWeakSolutionPlane_combination {ν t₀ t₁ : ℝ} {v : ℝ → Vec 2 → Vec 2} {D : ℕ}
     {K : ι → ℕ}
     {A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i')) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i')) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i))}
     {f f' : ∀ i, PlaneHk Set.univ (K i) (h i)}
     {F F' : ∀ i, ℝ → PlaneHk Set.univ (K i) (PiLp 2 (fun _ : Fin 2 => h i))}
@@ -1006,7 +1007,7 @@ omit [∀ (i : ι), FiniteDimensional ℝ (h i)] [∀ (i : ι), BorelSpace (h i)
 theorem isCoupledWeakSolutionPlane_combination_of_eq {ν t₀ t₁ : ℝ} {v : ℝ → Vec 2 → Vec 2}
     {D : ℕ} {K : ι → ℕ}
     {A : ∀ (i i' : ι) (d : admissibleOrders K D i i'), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i')) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i')) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i))}
     {f f' f'' : ∀ i, PlaneHk Set.univ (K i) (h i)}
     {F F' F'' : ∀ i, ℝ → PlaneHk Set.univ (K i) (PiLp 2 (fun _ : Fin 2 => h i))}
@@ -1080,7 +1081,7 @@ theorem chainCombination : ChainCombinationStatement.{u, v} := by
     intro j x y o hne
     have h1 := hκ j x y o hne
     have h2 := hκ' j x y o hne
-    change min (κ j.succ x) (κ' j.succ x) + o.1 ≤ min (κ j.castSucc y) (κ' j.castSucc y) + 2
+    change min (κ j.succ x) (κ' j.succ x) + o.val ≤ min (κ j.castSucc y) (κ' j.castSucc y) + 2
     omega
   have hT := wordChainFrom_truncate hD G letters κ (fun j x => min (κ j x) (κ' j x)) hle hκ hκ''
     X₀ δ t₀ t₁ v (chainDatum κ f) (fun _ _ _ => 0) u w hs

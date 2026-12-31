@@ -47,7 +47,7 @@ private def
       change f ((h i).symm (⟨b, hb⟩, t)).val = b
       rw [← hbase i]
       simp⟩
-  have hlift : Continuous lift := continuous_subtype_val.subtype_mk _
+  have hlift : Continuous lift := continuous_subtypeVal.subtype_mk _
   have hpair (x : (f ⁻¹' { b })) : ((⟨b, hb⟩ : U i), (h i (lift x)).2) = h i (lift x) := by
     apply Prod.ext
     · apply Subtype.ext
@@ -71,7 +71,7 @@ private def
       rfl
     rw [hinv, (h i).apply_symm_apply]
   · exact
-      (continuous_subtype_val.comp
+      (continuous_subtypeVal.comp
             ((h i).symm.continuous.comp (continuous_const.prodMk continuous_id))).subtype_mk
         _
 
@@ -104,7 +104,7 @@ private theorem
   obtain ⟨i, hi⟩ := hU.exists_mem b
   have hc :=
     ((hp i).isCompact_preimage (isCompact_singleton (x := (⟨b, hi⟩ : U i)))).image
-      continuous_subtype_val
+      continuous_subtypeVal
   simpa only [Set.image_val_preimage_restrictPreimage, Set.image_singleton] using hc
 
 private theorem
@@ -129,8 +129,8 @@ private theorem
     obtain ⟨V, W, hV, hW, ha, hb', hVW⟩ := t2_separation hab
     have hopen : IsOpen (f ⁻¹' (U i : Set B)) := (U i).isOpen.preimage hf
     refine
-      ⟨Subtype.val '' V, Subtype.val '' W, hopen.isOpenMap_subtype_val _ hV,
-        hopen.isOpenMap_subtype_val _ hW, ⟨a, ha, rfl⟩, ⟨b, hb', rfl⟩, ?_⟩
+      ⟨Subtype.val '' V, Subtype.val '' W, hopen.isOpenMap_subtypeVal _ hV,
+        hopen.isOpenMap_subtypeVal _ hW, ⟨a, ha, rfl⟩, ⟨b, hb', rfl⟩, ?_⟩
     apply Set.disjoint_left.mpr
     rintro z ⟨a', ha', hza⟩ ⟨b', hb'', hzb⟩
     have hab' : a' = b' := Subtype.ext (hza.trans hzb.symm)

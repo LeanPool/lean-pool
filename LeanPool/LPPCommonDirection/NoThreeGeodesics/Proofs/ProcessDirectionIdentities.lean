@@ -31,20 +31,20 @@ In Theorem 3.5(d), convergence of the first coordinate determines convergence to
 direction, including either axis.
 -/
 theorem process_axis_filter_le (q : Quadrant) (hq : q.1 + q.2 = 1) :
-    comap (fun ξ : Direction => (ξ.1.1 : ℝ)) (𝓝 (q.1 : ℝ)) ≤
+    comap (fun ξ : Direction => (ξ.val.1 : ℝ)) (𝓝 (q.1 : ℝ)) ≤
       approachDirection q := by
   -- The second coordinate is one minus the first on the unit segment.
   apply map_le_iff_le_comap.mp
-  have hFirst : Tendsto (fun ξ : Direction => (ξ.1.1 : ℝ))
-      (comap (fun ξ : Direction => (ξ.1.1 : ℝ)) (𝓝 (q.1 : ℝ)))
+  have hFirst : Tendsto (fun ξ : Direction => (ξ.val.1 : ℝ))
+      (comap (fun ξ : Direction => (ξ.val.1 : ℝ)) (𝓝 (q.1 : ℝ)))
       (𝓝 (q.1 : ℝ)) := tendsto_comap
-  have hSecond : Tendsto (fun ξ : Direction => (ξ.1.2 : ℝ))
-      (comap (fun ξ : Direction => (ξ.1.1 : ℝ)) (𝓝 (q.1 : ℝ)))
+  have hSecond : Tendsto (fun ξ : Direction => (ξ.val.2 : ℝ))
+      (comap (fun ξ : Direction => (ξ.val.1 : ℝ)) (𝓝 (q.1 : ℝ)))
       (𝓝 (q.2 : ℝ)) := by
-    have hFun : (fun ξ : Direction => (ξ.1.2 : ℝ)) =
-        (fun ξ : Direction => 1 - (ξ.1.1 : ℝ)) := by
+    have hFun : (fun ξ : Direction => (ξ.val.2 : ℝ)) =
+        (fun ξ : Direction => 1 - (ξ.val.1 : ℝ)) := by
       funext ξ
-      have hs : (ξ.1.1 : ℝ) + (ξ.1.2 : ℝ) = 1 := by exact_mod_cast ξ.2.2.2
+      have hs : (ξ.val.1 : ℝ) + (ξ.val.2 : ℝ) = 1 := by exact_mod_cast ξ.property.2.2
       linarith only [hs]
     have hTarget : (q.2 : ℝ) = 1 - (q.1 : ℝ) := by
       have hs : (q.1 : ℝ) + (q.2 : ℝ) = 1 := by exact_mod_cast hq
@@ -92,16 +92,16 @@ Theorem 3.5(c): a limit at the left face endpoint and constancy inside the face 
 limit at each point of the face.
 -/
 theorem tendsto_left_of_face_endpoint (f : Direction → ℝ) (l ξ : Direction)
-    (c : ℝ) (hBound : l.1.1 ≤ ξ.1.1)
-    (hConstant : ∀ ζ : Direction, l.1.1 < ζ.1.1 → ζ.1.1 < ξ.1.1 → f ζ = c)
-    (hLimit : Tendsto f (𝓝[{ζ : Direction | ζ.1.1 < l.1.1}] l) (𝓝 c)) :
-    Tendsto f (𝓝[{ζ : Direction | ζ.1.1 < ξ.1.1}] ξ) (𝓝 c) := by
+    (c : ℝ) (hBound : l.val.1 ≤ ξ.val.1)
+    (hConstant : ∀ ζ : Direction, l.val.1 < ζ.val.1 → ζ.val.1 < ξ.val.1 → f ζ = c)
+    (hLimit : Tendsto f (𝓝[{ζ : Direction | ζ.val.1 < l.val.1}] l) (𝓝 c)) :
+    Tendsto f (𝓝[{ζ : Direction | ζ.val.1 < ξ.val.1}] ξ) (𝓝 c) := by
   -- At the endpoint use the given limit; otherwise the function is locally constant.
   rcases hBound.eq_or_lt with hEq | hLt
   · have hDirection : l = ξ := interiorDirection_eq_of_first_coordinate (by exact_mod_cast hEq)
     simpa only [hDirection] using hLimit
-  · have hNear : ∀ᶠ ζ : Direction in 𝓝 ξ, l.1.1 < ζ.1.1 :=
-      (continuous_fst.comp continuous_subtype_val).continuousAt.eventually
+  · have hNear : ∀ᶠ ζ : Direction in 𝓝 ξ, l.val.1 < ζ.val.1 :=
+      (continuous_fst.comp continuous_subtypeVal).continuousAt.eventually
         (Ioi_mem_nhds hLt)
     apply tendsto_const_nhds.congr'
     filter_upwards [hNear.filter_mono nhdsWithin_le_nhds,
@@ -113,16 +113,16 @@ Theorem 3.5(c): the right endpoint formulation likewise gives the right limit at
 in its face.
 -/
 theorem tendsto_right_of_face_endpoint (f : Direction → ℝ) (ξ r : Direction)
-    (c : ℝ) (hBound : ξ.1.1 ≤ r.1.1)
-    (hConstant : ∀ ζ : Direction, ξ.1.1 < ζ.1.1 → ζ.1.1 < r.1.1 → f ζ = c)
-    (hLimit : Tendsto f (𝓝[{ζ : Direction | r.1.1 < ζ.1.1}] r) (𝓝 c)) :
-    Tendsto f (𝓝[{ζ : Direction | ξ.1.1 < ζ.1.1}] ξ) (𝓝 c) := by
+    (c : ℝ) (hBound : ξ.val.1 ≤ r.val.1)
+    (hConstant : ∀ ζ : Direction, ξ.val.1 < ζ.val.1 → ζ.val.1 < r.val.1 → f ζ = c)
+    (hLimit : Tendsto f (𝓝[{ζ : Direction | r.val.1 < ζ.val.1}] r) (𝓝 c)) :
+    Tendsto f (𝓝[{ζ : Direction | ξ.val.1 < ζ.val.1}] ξ) (𝓝 c) := by
   -- The interior case is constant on a one-sided neighborhood.
   rcases hBound.eq_or_lt with hEq | hLt
   · have hDirection : ξ = r := interiorDirection_eq_of_first_coordinate (by exact_mod_cast hEq)
     simpa only [hDirection] using hLimit
-  · have hNear : ∀ᶠ ζ : Direction in 𝓝 ξ, ζ.1.1 < r.1.1 :=
-      (continuous_fst.comp continuous_subtype_val).continuousAt.eventually
+  · have hNear : ∀ᶠ ζ : Direction in 𝓝 ξ, ζ.val.1 < r.val.1 :=
+      (continuous_fst.comp continuous_subtypeVal).continuousAt.eventually
         (Iio_mem_nhds hLt)
     apply tendsto_const_nhds.congr'
     filter_upwards [hNear.filter_mono nhdsWithin_le_nhds,

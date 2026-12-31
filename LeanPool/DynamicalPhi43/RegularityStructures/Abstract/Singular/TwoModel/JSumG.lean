@@ -37,10 +37,10 @@ theorem jVecP_modelSum_inl_growth (hh : ShellProfile h N) (h₁ : M₁.IsPolyCom
     (hVb : ∀ a ∈ V, ∀ j, a j ≠ 0 → (Pi.single j 1 : ι → ℝ) ∈ V)
     (G₁ : M₁.GrowthModel γ CPi₁ CGam₁ ρP ρG p qG) (G₂ : M₂.GrowthModel γ CPi₂ CGam₂ ρP ρG p qG)
     (hdeg : ∀ j, (Pi.single j 1 : ι → ℝ) ∈ V → 𝒯.deg j < γ → -4 < 𝒯.deg j) (i : NonPoly P)
-    (hVi : (Pi.single i.1 1 : ι → ℝ) ∈ V) (hi : 𝒯.deg i.1 < γ) (x : ParabolicSpace) :
+    (hVi : (Pi.single i.val 1 : ι → ℝ) ∈ V) (hi : 𝒯.deg i.val < γ) (x : ParabolicSpace) :
     leftPart P (jVecP (modelSum (lam := lam) h₁ h₂) h (polySectorSum P) x (Sum.inl i)) = 0 ∧
       rightPart P (jVecP (modelSum (lam := lam) h₁ h₂) h (polySectorSum P) x (Sum.inl i)) =
-        lam⁻¹ • (jVecP M₁ h P x i.1 - jVecP M₂ h P x i.1) := by
+        lam⁻¹ • (jVecP M₁ h P x i.val - jVecP M₂ h P x i.val) := by
   classical
   unfold jVecP
   refine ⟨?_, ?_⟩
@@ -53,14 +53,14 @@ theorem jVecP_modelSum_inl_growth (hh : ShellProfile h N) (h₁ : M₁.IsPolyCom
   · rw [map_sum, smul_sub, Finset.smul_sum, Finset.smul_sum, ← Finset.sum_sub_distrib]
     refine Finset.sum_congr rfl fun kk _ => ?_
     by_cases hk : polyDeg N' kk < (structSumU P).deg (Sum.inl i) + 2
-    · have hk' : (multiDeg kk.1 : ℝ) < 𝒯.deg i.1 + 2 := hk
-      have hk'' : polyDeg N' kk < 𝒯.deg i.1 + 2 := hk
+    · have hk' : (multiDeg kk.val : ℝ) < 𝒯.deg i.val + 2 := hk
+      have hk'' : polyDeg N' kk < 𝒯.deg i.val + 2 := hk
       simp only [hk, hk'', ite_true]
       change rightPart P (_ • Pi.single (Sum.inr (P.emb kk)) 1) = _
       rw [map_smul, rightPart_single_inr,
         jCoeffP_modelSum_inl_growth hh h₁ h₂ hV hVb G₁ G₂ hdeg i hVi hi x hk']
       module
-    · have hk'' : ¬ polyDeg N' kk < 𝒯.deg i.1 + 2 := hk
+    · have hk'' : ¬ polyDeg N' kk < 𝒯.deg i.val + 2 := hk
       simp [hk, hk'']
 
 theorem jMapP_modelSum_liftVec_growth (hh : ShellProfile h N) (hlam : lam ≠ 0)
@@ -73,17 +73,17 @@ theorem jMapP_modelSum_liftVec_growth (hh : ShellProfile h N) (hlam : lam ≠ 0)
       rightPart P (jMapP (modelSum (lam := lam) h₁ h₂) h (polySectorSum P) x
         (liftVec P lam u v)) = jMapP M₁ h P x u - jMapP M₂ h P x v := by
   classical
-  have hli : ∀ i : NonPoly P, u i.1 ≠ 0 →
-      (Pi.single i.1 1 : ι → ℝ) ∈ V ∧ 𝒯.deg i.1 < γ := fun i hu0 =>
-    ⟨hVb u hu i.1 hu0, by
+  have hli : ∀ i : NonPoly P, u i.val ≠ 0 →
+      (Pi.single i.val 1 : ι → ℝ) ∈ V ∧ 𝒯.deg i.val < γ := fun i hu0 =>
+    ⟨hVb u hu i.val hu0, by
       by_contra hc
-      exact hu0 (huγ i.1 (not_lt.1 hc))⟩
+      exact hu0 (huγ i.val (not_lt.1 hc))⟩
   have hl : ∀ s : NonPoly P ⊕ ι, leftPart P (liftVec P lam u v s •
       jVecP (modelSum (lam := lam) h₁ h₂) h (polySectorSum P) x s) = 0 := by
     intro s
     rw [map_smul]
     rcases s with i | j
-    · by_cases hi : u i.1 = 0
+    · by_cases hi : u i.val = 0
       · have : liftVec P lam u v (Sum.inl i) = 0 := by
           change lam * restrictNP P u i = 0
           rw [restrictNP_apply, hi, mul_zero]
@@ -94,10 +94,10 @@ theorem jMapP_modelSum_liftVec_growth (hh : ShellProfile h N) (hlam : lam ≠ 0)
     · rw [(jVecP_modelSum_inr h₁ h₂ j x).1, smul_zero]
   have hr : ∀ i : NonPoly P, rightPart P (liftVec P lam u v (Sum.inl i) •
       jVecP (modelSum (lam := lam) h₁ h₂) h (polySectorSum P) x (Sum.inl i)) =
-      u i.1 • (jVecP M₁ h P x i.1 - jVecP M₂ h P x i.1) := by
+      u i.val • (jVecP M₁ h P x i.val - jVecP M₂ h P x i.val) := by
     intro i
     rw [map_smul]
-    by_cases hi : u i.1 = 0
+    by_cases hi : u i.val = 0
     · have : liftVec P lam u v (Sum.inl i) = 0 := by
         change lam * restrictNP P u i = 0
         rw [restrictNP_apply, hi, mul_zero]
@@ -105,7 +105,7 @@ theorem jMapP_modelSum_liftVec_growth (hh : ShellProfile h N) (hlam : lam ≠ 0)
     · obtain ⟨hVi, hdi⟩ := hli i hi
       rw [(jVecP_modelSum_inl_growth hh h₁ h₂ hV hVb G₁ G₂ hdeg i hVi hdi
         x).2]
-      change (lam * u i.1) • lam⁻¹ • _ = _
+      change (lam * u i.val) • lam⁻¹ • _ = _
       rw [smul_smul, mul_comm lam, mul_assoc, mul_inv_cancel₀ hlam, mul_one]
   refine ⟨?_, ?_⟩
   · rw [jMapP_apply, map_sum]
@@ -119,10 +119,10 @@ theorem jMapP_modelSum_liftVec_growth (hh : ShellProfile h N) (hlam : lam ≠ 0)
       rw [map_smul, (jVecP_modelSum_inr h₁ h₂ j x).2]
       rfl
     simp only [hj]
-    have hpoly : ∑ i : NonPoly P, u i.1 • (jVecP M₁ h P x i.1 - jVecP M₂ h P x i.1) =
+    have hpoly : ∑ i : NonPoly P, u i.val • (jVecP M₁ h P x i.val - jVecP M₂ h P x i.val) =
         ∑ k, u k • (jVecP M₁ h P x k - jVecP M₂ h P x k) := by
       set F : ι → ι → ℝ := fun k => u k • (jVecP M₁ h P x k - jVecP M₂ h P x k) with hF
-      have e1 : ∑ i : NonPoly P, F i.1 =
+      have e1 : ∑ i : NonPoly P, F i.val =
           ∑ k ∈ Finset.univ.filter (fun k => k ∉ Set.range P.emb), F k :=
         (Finset.sum_subtype (Finset.univ.filter fun k => k ∉ Set.range P.emb)
           (fun k => by simp) F).symm

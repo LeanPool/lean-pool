@@ -40,7 +40,13 @@ theorem abs_coefficient_polynomialOfCoefficients_le {n N : ℕ}
     rw [coefficient_polynomialOfCoefficients mon hmon]
     exact hv j
   · have hz : (polynomialOfCoefficients mon v).coeff e = 0 := by
-      simp [polynomialOfCoefficients, MvPolynomial.coeff_monomial, not_exists.mp he]
+      rw [polynomialOfCoefficients, MvPolynomial.coeff_sum]
+      apply Finset.sum_eq_zero
+      intro j hj
+      simp only [MvPolynomial.coeff_monomial]
+      split_ifs with h
+      · exact (he ⟨j, h.symm⟩).elim
+      · rfl
     simpa [hz] using hR
 
 end CCDN

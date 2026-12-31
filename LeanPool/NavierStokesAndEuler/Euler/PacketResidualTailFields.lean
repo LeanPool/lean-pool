@@ -198,13 +198,13 @@ def PrefixFields.tailSumField (F : PrefixFields P T (N + 1) a)
     (pressure : Field P T (pressureGradient (a N).highPressure)) (ha : a 0 = 0) (κ : ℝ) :
     Field P T (fun z => ∑ n ∈ tailGrades N, κ^n • recursiveGrade O N a z n) := by
   let term := fun q : {n // n ∈ tailGrades N} =>
-    (F.tailGradeField C hT Ct hCt pressure ha q.1 (Finset.mem_Ico.mp q.2).1).smul (κ^q.1)
+    (F.tailGradeField C hT Ct hCt pressure ha q.val (Finset.mem_Ico.mp q.property).1).smul (κ^q.val)
   let G := Field.finsetSum (tailGrades N).attach _ term
   refine G.congr ?_
   intro t x θ
   change (∑ n ∈ tailGrades N, κ^n • recursiveGrade O N a (t,(x,θ)) n) =
     (∑ q ∈ (tailGrades N).attach,
-      (κ^q.1 • (fun z => recursiveGrade O N a z q.1) : VectorField)) (t,(x,θ))
+      (κ^q.val • (fun z => recursiveGrade O N a z q.val) : VectorField)) (t,(x,θ))
   rw [Finset.sum_apply]
   simpa only [Pi.smul_apply] using (Finset.sum_attach (tailGrades N)
     (fun n => κ^n • recursiveGrade O N a (t,(x,θ)) n)).symm

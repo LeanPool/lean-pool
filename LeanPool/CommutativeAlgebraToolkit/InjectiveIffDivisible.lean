@@ -80,7 +80,7 @@ theorem Injective.smul_surjective [IsDomain R] [Small.{v} R] [Module.Injective R
     ext; simp [e, LinearEquiv.toSpanNonzeroSingleton]
   have : e.symm ⟨r, Ideal.mem_span_singleton_self r⟩ = 1 := by
     rw [← he, LinearEquiv.symm_apply_apply]
-  simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply, this,
+  simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply, this,
     LinearMap.toSpanSingleton_apply, one_smul] at h1
   simp only
   rw [← h1, ← map_smul, smul_eq_mul, mul_one]
@@ -115,7 +115,7 @@ theorem Baer.exact_comp (hQ : Module.Baer R Q) {E' E E'' : Type*} [AddCommGroup 
       (((LinearMap.ker g).liftQ φ hle).comp g.quotKerEquivRange.symm.toLinearMap)
     refine ⟨ψ, LinearMap.ext fun x ↦ ?_⟩
     have := LinearMap.congr_fun hψ ⟨g x, LinearMap.mem_range_self g x⟩
-    simp only [LinearMap.comp_apply, Submodule.subtype_apply, LinearEquiv.coe_coe,
+    simp only [LinearMap.comp_apply, Submodule.subtype_apply, LinearEquiv.coe_toLinearMap,
       LinearMap.quotKerEquivRange_symm_apply_image, Submodule.mkQ_apply,
       Submodule.liftQ_apply] at this
     exact this

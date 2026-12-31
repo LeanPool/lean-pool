@@ -40,7 +40,7 @@ theorem le_smul_iff_kernel_le_and_norm_supportInvSqrt
     calc
       A ≤ s • B ↔ s⁻¹ • A ≤ B := by
         simpa only [inv_inv] using
-          (le_inv_smul_iff_of_pos (b₁ := A) (b₂ := B) (inv_pos.mpr hs))
+          (le_inv_smul_iff_of_pos (b₁ := B) (b₂ := A) (inv_pos.mpr hs))
       _ ↔ s⁻¹ * ‖K * A * K‖ ≤ 1 := by
         rw [Matrix.le_iff]
         exact hB.sub_smul_posSemidef_iff hA (inv_pos.mpr hs) hk

@@ -1979,7 +1979,7 @@ def fiveFamilyRowMajorWindows (T : ℕ) : List (Window T) :=
       if specification.allowed symbols = false then
         transitionClause window symbols
       else
-        atLeastOneClause window.1.1 window.1.2
+        atLeastOneClause window.val.1 window.val.2
 
 /-- GapCVP reduction support. -/
 @[expose] def fiveFamilyRowMajorSourceClauses {T S : ℕ}
@@ -2032,7 +2032,7 @@ private theorem fiveFamilyRowMajorForbidden_mem_tableauFormula
   · simp only [hvalid, Bool.true_eq_false, ↓reduceIte] at hvalue
     subst clause
     exact atLeastOneClause_mem_tableauFormula
-      specification window.1.1 window.1.2
+      specification window.val.1 window.val.2
 
 theorem fiveFamilyRowMajorSourceClauses_toFinset
     {T S : ℕ} (specification : Specification T S) :

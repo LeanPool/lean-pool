@@ -160,10 +160,10 @@ theorem IsFirstIntegralFamily.wedge_leadingActionDifferential_eq_zero_of_collisi
       hδ hanalytic heccentricity heccentricityOne hcandidate
   let bandAction := Classical.choice
     (collisionBandInteriorPositiveAction_nonempty heccentricity heccentricityOne)
-  let center := bandAction.1.1.1
+  let center := bandAction.val.val.val
   have hcenterDomain : center ∈ domain := by
-    exact ⟨bandAction.1.1.2, bandAction.1.2⟩
-  have hcenterBand : (1 / 2 : ℝ) < center ^ 2 := bandAction.2
+    exact ⟨bandAction.val.val.property, bandAction.val.property⟩
+  have hcenterBand : (1 / 2 : ℝ) < center ^ 2 := bandAction.property
   have heventuallyZero : obstruction =ᶠ[𝓝 center] 0 := by
     have hopen : IsOpen (domain ∩ {candidate : ℝ | 1 / 2 < candidate ^ 2}) :=
       (isOpen_interiorFirstActionSet eccentricity).inter

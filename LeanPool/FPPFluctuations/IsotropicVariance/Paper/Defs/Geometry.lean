@@ -79,7 +79,7 @@ def IsOneOptimal {m : ℕ} (σ : Pt m → ℝ) (S : Set (Pt m)) (u v : Pt m)
 `R_i(j, k)` of Section `sec:gain`). -/
 noncomputable def maxDeviation {m : ℕ} (σ : Pt m → ℝ) (S I I' : Set (Pt m)) (p q : Pt m) : ℝ :=
   ⨆ (u : I) (v : I') (γ : {γ : RectifiableCurve (Pt m) // IsOneOptimal σ S u v γ})
-    (t : Icc (0 : ℝ) 1), infDist (γ.1.toFun t) (segment ℝ p q)
+    (t : Icc (0 : ℝ) 1), infDist (γ.val.toFun t) (segment ℝ p q)
 
 /-! ## Slabs -/
 

@@ -51,8 +51,8 @@ theorem ostep_conc (hS : OIter D c K α h f ε M) {i : ℕ} (hi : i ≤ M)
   have hg : ∀ j : Fin i, oscClass D (c.x.R j) (c.p.R j) (c.q.R j) (c.x.S j) (c.inc D K h f j) ∧
       oscBound D (c.x.R j) (c.p.R j) (c.q.R j) (c.x.S j) (c.inc D K h f j) (ε j) ∧
       c.x.R i ≤ c.x.R j ∧ c.p.R i ≤ c.p.R j ∧ c.q.R i ≤ c.q.R j ∧ c.x.S i ≤ c.x.S j :=
-    fun j => ⟨(hsc j j.2).inc_cls, (hsc j j.2).inc_bound,
-      (hS.R_anti (le_of_lt j.2) (by omega))⟩
+    fun j => ⟨(hsc j j.isLt).inc_cls, (hsc j j.isLt).inc_bound,
+      (hS.R_anti (le_of_lt j.isLt) (by omega))⟩
   have hGa : ∀ w, ∑ j : Fin i, c.inc D K h f j w = c.G D K h f i w :=
     fun w => by rw [OSched.G_eq_sum]
   have H := osc_iter (n := n) (m := m) (J := i) (D := D) (r := c.x.R i) (rp := c.p.R i)

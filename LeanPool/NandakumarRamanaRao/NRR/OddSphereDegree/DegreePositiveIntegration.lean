@@ -103,14 +103,14 @@ theorem degreePos_const (o : SphereOrientationPos) {n : ℕ} (hn : 1 ≤ n)
 /-- The degree of a self-homeomorphism is `±1`. -/
 theorem degreePos_homeomorph_eq_one_or_neg_one (o : SphereOrientationPos) {n : ℕ}
     (hn : 1 ≤ n) (h : Sphere n ≃ₜ Sphere n) :
-    degreePos o hn (h : C(Sphere n, Sphere n)) = 1
-      ∨ degreePos o hn (h : C(Sphere n, Sphere n)) = -1 :=
+    degreePos o hn (h.toContinuousMap : C(Sphere n, Sphere n)) = 1
+      ∨ degreePos o hn (h.toContinuousMap : C(Sphere n, Sphere n)) = -1 :=
   degreeOfIso_homeomorph_eq_one_or_neg_one (o.iso n hn) h
 
 /-- The degree of a self-homeomorphism is odd. -/
 theorem odd_degreePos_homeomorph (o : SphereOrientationPos) {n : ℕ} (hn : 1 ≤ n)
     (h : Sphere n ≃ₜ Sphere n) :
-    Odd (degreePos o hn (h : C(Sphere n, Sphere n))) :=
+    Odd (degreePos o hn (h.toContinuousMap : C(Sphere n, Sphere n))) :=
   odd_degreeOfIso_homeomorph (o.iso n hn) h
 
 /-- The degree of the antipodal map is `±1`. -/

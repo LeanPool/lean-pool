@@ -55,24 +55,18 @@ theorem entry_lagged_variance_supply_of_block_split [NeZero d]
     (hDbc : boundaryConst Cd g mAl ≤ (3 : ℝ) ^ (Gacc + 1 : ℕ))
     (hmeso : ∀ᵐ a ∂P, ∀ m : ℤ, S a ≤ (3 : ℝ) ^ m → ∀ k : ℤ, k ≤ m →
       ∀ w : Fin d → ℤ, standardCellCenter k w ∈ centeredCube d m →
-        BlockMatLoewnerLE (coarseBlock (standardCell d k w) a)
-          (blockScale
-            ((3 : ℝ) ^ (g * max ((m : ℝ) - 2 * ((Gacc + 1 : ℕ) : ℝ) -
-              (k : ℝ)) 0)) E))
+        BlockMatLoewnerLE (coarseBlock (standardCell d k w) a) (blockScale
+            ((3 : ℝ) ^ (g * max ((m : ℝ) - 2 * ((Gacc + 1 : ℕ) : ℝ) - (k : ℝ)) 0)) E))
     {sKw : ℤ} (hsKw : growthBar K ≤ (3 : ℝ) ^ sKw)
     {jb p t : ℤ} (hjb : lAl ≤ jb) (hjbp : jb ≤ p) (hpt : p ≤ t)
     (hsKjb : sKw ≤ jb)
     (M : ℕ)
     (hburn : 1 + 2 * ((2 + M : ℕ) : ℝ) * (1 + Real.log (growthBar K)) *
         growthBar K ^ IndependentSums.natTriangular (2 + M) ≤
-      (3 : ℝ) ^ ((M : ℝ) *
-        ((jb + ((Gacc + 1 : ℕ) : ℤ) - 1 - sKw : ℤ) : ℝ)))
-    (hsmjb : (d : ℝ) *
-      (adaptedHattedContrast P (roundedGrid lAl mAl) jb - 1) ≤ 1 / 2)
-    (hsmp : (d : ℝ) *
-      (adaptedHattedContrast P (roundedGrid lAl mAl) p - 1) ≤ 1 / 2)
-    (hdropB : 4 * (d : ℝ) *
-      (adaptedHattedContrast P (roundedGrid lAl mAl) jb -
+      (3 : ℝ) ^ ((M : ℝ) * ((jb + ((Gacc + 1 : ℕ) : ℤ) - 1 - sKw : ℤ) : ℝ)))
+    (hsmjb : (d : ℝ) * (adaptedHattedContrast P (roundedGrid lAl mAl) jb - 1) ≤ 1 / 2)
+    (hsmp : (d : ℝ) * (adaptedHattedContrast P (roundedGrid lAl mAl) p - 1) ≤ 1 / 2)
+    (hdropB : 4 * (d : ℝ) * (adaptedHattedContrast P (roundedGrid lAl mAl) jb -
         adaptedHattedContrast P (roundedGrid lAl mAl) t) ≤ 1)
     {F : BlockMat d} (hFsym : IsSymmetricBlockMat F)
     (hFpd : Book.Ch02.BlockPosDef F)
@@ -84,40 +78,26 @@ theorem entry_lagged_variance_supply_of_block_split [NeZero d]
             {w | adaptedCellCenter (roundedGrid lAl mAl) j' w ∈
               adaptedCell (roundedGrid lAl mAl) p'} ∧
           Z.card = 3 ^ (d * (p' - j').toNat) ∧ Z.Nonempty ∧
-          lqSchattenSize P 2
-              (fun a ↦ blockSub
-                (ofFullBlockMat ((Z.card : ℝ)⁻¹ •
-                  ∑ w ∈ Z,
-                    toFullBlockMat
-                      (coarseBlock
-                        (adaptedCellAt (roundedGrid lAl mAl) j' w) a)))
+          lqSchattenSize P 2 (fun a ↦ blockSub (ofFullBlockMat ((Z.card : ℝ)⁻¹ • ∑ w ∈ Z,
+                    toFullBlockMat (coarseBlock (adaptedCellAt (roundedGrid lAl mAl) j' w) a)))
                 (adaptedMean P (roundedGrid lAl mAl) j'))
                 (adaptedMean P (roundedGrid lAl mAl) p') ≤
-            ENNReal.ofReal
-                (Csub * (Z.card : ℝ) ^ (-(2 : ℝ)⁻¹)) *
-              lqSchattenSize P 2
+            ENNReal.ofReal (Csub * (Z.card : ℝ) ^ (-(2 : ℝ)⁻¹)) * lqSchattenSize P 2
                 (fun a ↦ blockSub
                   (coarseBlock (adaptedCell (roundedGrid lAl mAl) j') a)
                   (adaptedMean P (roundedGrid lAl mAl) j'))
                 (adaptedMean P (roundedGrid lAl mAl) p')) :
-    scaleVariance P (roundedGrid lAl mAl)
-        F p ≤
-      ENNReal.ofReal
-        (Real.sqrt (2 * d) * 1 *
+    scaleVariance P (roundedGrid lAl mAl) F p ≤ ENNReal.ofReal (Real.sqrt (2 * d) * 1 *
           ((2 + 4 * (1 + 4 * (d : ℝ) *
               (adaptedHattedContrast P (roundedGrid lAl mAl) jb -
                 adaptedHattedContrast P (roundedGrid lAl mAl) p)) ^ 2) *
             (Csub *
               ((3 ^ (d * (p - jb).toNat) : ℕ) : ℝ) ^ (-(2 : ℝ)⁻¹) *
-              ((2 * d : ℝ) ^ (2 : ℝ)⁻¹ *
-                (kappaRef E * 4) * (2 * (4 : ℝ)) *
-                Real.sqrt 2)) +
+              ((2 * d : ℝ) ^ (2 : ℝ)⁻¹ * (kappaRef E * 4) * (2 * (4 : ℝ)) * Real.sqrt 2)) +
           4 * (1 + 4 * (d : ℝ) *
               (adaptedHattedContrast P (roundedGrid lAl mAl) jb -
                 adaptedHattedContrast P (roundedGrid lAl mAl) p)) ^ 2 *
-            (36 * ((d : ℝ) *
-              (adaptedHattedContrast P (roundedGrid lAl mAl) jb - 1) +
-              (1 / 2) *
+            (36 * ((d : ℝ) * (adaptedHattedContrast P (roundedGrid lAl mAl) jb - 1) + (1 / 2) *
                 (3 : ℝ) ^ (-(((p - jb).toNat : ℕ) : ℝ)))) +
           4 * (d : ℝ) *
             (adaptedHattedContrast P (roundedGrid lAl mAl) jb -
@@ -250,9 +230,7 @@ theorem entry_lagged_variance_supply_of_block_split [NeZero d]
     rw [one_smul]
     exact h1
   -- the pathwise burn-split envelope at the base cell
-  have hpt' : ∀ᵐ a ∂P,
-      BlockMatLoewnerLE
-        (coarseBlock (adaptedCell (roundedGrid lAl mAl) jb) a)
+  have hpt' : ∀ᵐ a ∂P, BlockMatLoewnerLE (coarseBlock (adaptedCell (roundedGrid lAl mAl) jb) a)
         (blockScale ((2 : ℝ) *
           normalizedSourceScale S (jb + ((Gacc + 1 : ℕ) : ℤ) - 1) a ^ g)
           E) := by

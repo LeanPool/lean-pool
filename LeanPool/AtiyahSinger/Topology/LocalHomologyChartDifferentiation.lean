@@ -60,11 +60,11 @@ theorem localHomologyChartEquiv_transition_derivative
     change e x + 0 ∈ e.target ∧ e.symm (e x + 0) ∈ f.source
     simpa only [add_zero, e.left_inv he] using And.intro (e.map_source he) hf
   let A : Set U := {v | v.val ≠ 0}
-  let i : C(U, V) := ⟨Subtype.val, continuous_subtype_val⟩
+  let i : C(U, V) := ⟨Subtype.val, continuous_subtypeVal⟩
   have hi : Set.MapsTo i A {v | v ≠ 0} := fun _ hv ↦ hv
   let j : C(U, X) := ⟨fun v ↦ e.symm (e x + v.val),
     e.symm.continuousOn.comp_continuous
-      (continuous_const.add continuous_subtype_val) (fun v ↦ v.property.1)⟩
+      (continuous_const.add continuous_subtypeVal) (fun v ↦ v.property.1)⟩
   have hje : ∀ v, j v ∈ e.source := fun v ↦ e.symm.map_source v.property.1
   have hjf : ∀ v, j v ∈ f.source := fun v ↦ v.property.2
   have hj : Set.MapsTo j A ({x}ᶜ : Set X) := by

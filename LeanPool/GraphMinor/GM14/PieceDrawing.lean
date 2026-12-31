@@ -47,13 +47,13 @@ theorem place_boundary_drawing {K : Graph α β} (hV : V(K).Finite)
     (hXK : X ⊆ V(K)) (hX : X.ncard ≤ 3) {g : α → S} (hg : InjOn g X)
     (hgD : MapsTo g X (discBd D)) :
     ∃ Γ : GraphDrawing K S, Γ.drawing.U ⊆ D ∧ Γ.drawing.U ∩ discBd D = g '' X ∧
-      ∀ v : V(K), v.1 ∈ X → (Γ.iso.vertexEquiv v).1 = g v.1 := by
+      ∀ v : V(K), v.val ∈ X → (Γ.iso.vertexEquiv v).val = g v.val := by
   classical
-  have hpt : ∀ v (hv : v ∈ V(K)), vertexPt Y v = (Y.iso.vertexEquiv ⟨v, hv⟩).1 := fun v hv => by
+  have hpt : ∀ v (hv : v ∈ V(K)), vertexPt Y v = (Y.iso.vertexEquiv ⟨v, hv⟩).val := fun v hv => by
     simp [vertexPt, hv]
   have hptV : ∀ v ∈ V(K), vertexPt Y v ∈ Y.drawing.V := fun v hv => by
     rw [hpt v hv]
-    exact (Y.iso.vertexEquiv ⟨v, hv⟩).2
+    exact (Y.iso.vertexEquiv ⟨v, hv⟩).property
   have hptinj : InjOn (vertexPt Y) V(K) := vertexPt_injOn Y
   let F : Set EuclideanPlane := vertexPt Y '' X
   have hXf : X.Finite := hV.subset hXK
@@ -113,8 +113,8 @@ theorem place_boundary_drawing {K : Graph α β} (hV : V(K).Finite)
     · rintro _ ⟨v, hv', rfl⟩
       refine ⟨⟨vertexPt Y v, ?_, hfF v hv'⟩, hgD hv'⟩
       exact Y.drawing.V_subset_U (hptV v (hXK hv'))
-  · rw [hv v, ← hpt v.1 v.2]
-    exact hfF v.1 hvX
+  · rw [hv v, ← hpt v.val v.property]
+    exact hfF v.val hvX
 
 /-- A graph with at most one circuit can be drawn in a closed disc, with at most three chosen
 vertices at given points of the boundary, and with nothing else on the boundary. -/
@@ -123,7 +123,7 @@ theorem exists_disc_drawing {K : Graph α β} (hV : V(K).Finite) (hE : E(K).Fini
     (hXK : X ⊆ V(K)) (hX : X.ncard ≤ 3) {g : α → S} (hg : InjOn g X)
     (hgD : MapsTo g X (discBd D)) :
     ∃ Γ : GraphDrawing K S, Γ.drawing.U ⊆ D ∧ Γ.drawing.U ∩ discBd D = g '' X ∧
-      ∀ v : V(K), v.1 ∈ X → (Γ.iso.vertexEquiv v).1 = g v.1 := by
+      ∀ v : V(K), v.val ∈ X → (Γ.iso.vertexEquiv v).val = g v.val := by
   classical
   obtain ⟨Y, Δ, hΔ, hYU, hYV⟩ := exists_boundary_drawing hV hE hc
   exact place_boundary_drawing hV Y hΔ hYU hYV hD hXK hX hg hgD
@@ -141,8 +141,8 @@ def isoTrans {α₁ β₁ α₂ β₂ α₃ β₃ : Type*} {G₁ : Graph α₁ �
 omit [T2Space S] in
 /-- A `SpanEmbedding` is an isomorphism onto its image. -/
 theorem SpanEmbedding.exists_iso {H : Drawing S} {G : Graph α β} (η : SpanEmbedding H G) :
-    ∃ ι : Iso H.toGraph η.imageGraph, (∀ v, (ι.vertexEquiv v).1 = η.vMap v.1) ∧
-      ∀ e, (ι.edgeEquiv e).1 = η.eMap e.1 := by
+    ∃ ι : Iso H.toGraph η.imageGraph, (∀ v, (ι.vertexEquiv v).val = η.vMap v.val) ∧
+      ∀ e, (ι.edgeEquiv e).val = η.eMap e.val := by
   classical
   let vE : V(H.toGraph) ≃ V(η.imageGraph) := η.bijOn_v.equiv η.vMap
   let eE : E(H.toGraph) ≃ E(η.imageGraph) := η.bijOn_e.equiv η.eMap
@@ -179,7 +179,8 @@ theorem SpanEmbedding.exists_iso {H : Drawing S} {G : Graph α β} (η : SpanEmb
       · rintro w (rfl | rfl)
         · exact ⟨(η.inc_iff e he w hx).mp h.inc_left, hx⟩
         · exact ⟨(η.inc_iff e he w hy).mp h.inc_right, hy⟩
-  exact ⟨⟨vE, eE, fun e x y => hlink e.1 e.2 x.1 y.1 x.2 y.2⟩, fun _ => rfl, fun _ => rfl⟩
+  exact ⟨⟨vE, eE, fun e x y => hlink e.val e.property x.val y.val x.property y.property⟩,
+      fun _ => rfl, fun _ => rfl⟩
 
 /-- Align a disc drawing of `K` with the prescribed drawing of its subgraph. -/
 theorem extend_piece_drawing {H₁ : Drawing S} {K : Graph α β} (η : SpanEmbedding H₁ K)
@@ -191,9 +192,9 @@ theorem extend_piece_drawing {H₁ : Drawing S} {K : Graph α β} (η : SpanEmbe
     (hrigid : ∀ F : Set S, F ⊆ D → IsOArc F → F ∩ H₁.U ⊆ H₁.V →
       (F ∩ H₁.V).ncard ≤ 2 → ∃ Δ' : Set S, Δ' ⊆ D ∧ IsDial H₁ F Δ')
     (Y : GraphDrawing K S) (hYU : Y.drawing.U ⊆ D) (hYbd : Y.drawing.U ∩ subBd D = g '' X)
-    (hYg : ∀ v : V(K), v.1 ∈ X → (Y.iso.vertexEquiv v).1 = g v.1) :
+    (hYg : ∀ v : V(K), v.val ∈ X → (Y.iso.vertexEquiv v).val = g v.val) :
     ∃ Γ : GraphDrawing K S, Γ.drawing.U ⊆ D ∧ Γ.drawing.U ∩ subBd D = g '' X ∧
-      (∀ v : V(K), v.1 ∈ X → (Γ.iso.vertexEquiv v).1 = g v.1) ∧
+      (∀ v : V(K), v.val ∈ X → (Γ.iso.vertexEquiv v).val = g v.val) ∧
       (∀ v ∈ H₁.V, graphDrawingVertexSet Γ (η.vMap v) = {v}) ∧
       ∀ e ∈ H₁.E, graphDrawingEdgeSet Γ (η.eMap e) = e := by
   classical
@@ -203,37 +204,37 @@ theorem extend_piece_drawing {H₁ : Drawing S} {K : Graph α β} (η : SpanEmbe
   have hle := η.imageGraph_le
   have hmem : ∀ v ∈ H₁.V, η.vMap v ∈ V(K) := fun v hv =>
     hle.vertexSet_mono (η.bijOn_v.mapsTo hv)
-  have hφv : ∀ v : V(H₁.toGraph), (φ.vertexEquiv v).1 =
-      (Y.iso.vertexEquiv ⟨η.vMap v.1, hmem v.1 v.2⟩).1 := by
+  have hφv : ∀ v : V(H₁.toGraph), (φ.vertexEquiv v).val =
+      (Y.iso.vertexEquiv ⟨η.vMap v.val, hmem v.val v.property⟩).val := by
     intro v
-    have h1 : (φ.vertexEquiv v).1 = (Y₀.iso.vertexEquiv (ι.vertexEquiv v)).1 := rfl
+    have h1 : (φ.vertexEquiv v).val = (Y₀.iso.vertexEquiv (ι.vertexEquiv v)).val := rfl
     rw [h1, hY₀v]
     congr 3
     exact hιv v
-  have hφe : ∀ e : E(H₁.toGraph), (φ.edgeEquiv e).1 = graphDrawingEdgeSet Y (η.eMap e.1) := by
+  have hφe : ∀ e : E(H₁.toGraph), (φ.edgeEquiv e).val = graphDrawingEdgeSet Y (η.eMap e.val) := by
     intro e
-    have h1 : (φ.edgeEquiv e).1 = (Y₀.iso.edgeEquiv (ι.edgeEquiv e)).1 := rfl
-    have hm : η.eMap e.1 ∈ E(η.imageGraph) := η.bijOn_e.mapsTo e.2
+    have h1 : (φ.edgeEquiv e).val = (Y₀.iso.edgeEquiv (ι.edgeEquiv e)).val := rfl
+    have hm : η.eMap e.val ∈ E(η.imageGraph) := η.bijOn_e.mapsTo e.property
     rw [← hY₀e _ hm, graphDrawingEdgeSet_eq Y₀ hm, h1]
     congr 3
     exact Subtype.ext (hιe e)
   have hbar : ∀ v (hv : v ∈ H₁.V), v ∈ subBd D →
-      (Y.iso.vertexEquiv ⟨η.vMap v, hmem v hv⟩).1 = v := by
+      (Y.iso.vertexEquiv ⟨η.vMap v, hmem v hv⟩).val = v := by
     intro v hv hb
     have hX' := (hXH v hv).mp hb
     rw [hYg ⟨_, hmem v hv⟩ hX']
     exact hgH v hv hX'
   have hY₀V : ∀ x ∈ Y₀.drawing.V, ∃ (v : S) (hv : v ∈ H₁.V),
-      x = (Y.iso.vertexEquiv ⟨η.vMap v, hmem v hv⟩).1 := by
+      x = (Y.iso.vertexEquiv ⟨η.vMap v, hmem v hv⟩).val := by
     intro x hx
-    obtain ⟨v, hv, hw⟩ := η.bijOn_v.surjOn (Y₀.iso.vertexEquiv.symm ⟨x, hx⟩).2
+    obtain ⟨v, hv, hw⟩ := η.bijOn_v.surjOn (Y₀.iso.vertexEquiv.symm ⟨x, hx⟩).property
     refine ⟨v, hv, ?_⟩
     have h := hY₀v (Y₀.iso.vertexEquiv.symm ⟨x, hx⟩)
     rw [Equiv.apply_symm_apply] at h
     refine h.trans ?_
     congr 3
     exact hw.symm
-  have hYpt : ∀ a (ha : a ∈ X), (Y.iso.vertexEquiv ⟨a, hXK ha⟩).1 = g a := fun a ha => hYg _ ha
+  have hYpt : ∀ a (ha : a ∈ X), (Y.iso.vertexEquiv ⟨a, hXK ha⟩).val = g a := fun a ha => hYg _ ha
   have hH₂bd : Y₀.drawing.U ∩ subBd D ⊆ Y₀.drawing.V := by
     rintro x ⟨hxU, hxb⟩
     by_contra hxV
@@ -242,7 +243,7 @@ theorem extend_piece_drawing {H₁ : Drawing S} {K : Graph α β} (η : SpanEmbe
     have hx' : x ∈ Y.drawing.U ∩ subBd D := ⟨hY₀U hxU, hxb⟩
     rw [hYbd] at hx'
     obtain ⟨a, ha, rfl⟩ := hx'
-    have hgaV : g a ∈ Y.drawing.V := hYpt a ha ▸ (Y.iso.vertexEquiv ⟨a, hXK ha⟩).2
+    have hgaV : g a ∈ Y.drawing.V := hYpt a ha ▸ (Y.iso.vertexEquiv ⟨a, hXK ha⟩).property
     exact (heY.2.1 hxe).2 hgaV
   have hbdV : H₁.V ∩ subBd D = Y₀.drawing.V ∩ subBd D := by
     ext x
@@ -250,11 +251,11 @@ theorem extend_piece_drawing {H₁ : Drawing S} {K : Graph α β} (η : SpanEmbe
     · rintro ⟨hxV, hxb⟩
       have h1 := hφv ⟨x, hxV⟩
       rw [hbar x hxV hxb] at h1
-      exact ⟨h1 ▸ (φ.vertexEquiv ⟨x, hxV⟩).2, hxb⟩
+      exact ⟨h1 ▸ (φ.vertexEquiv ⟨x, hxV⟩).property, hxb⟩
     · rintro ⟨hxV, hxb⟩
       obtain ⟨v, hv, rfl⟩ := hY₀V x hxV
-      have hx' : (Y.iso.vertexEquiv ⟨η.vMap v, hmem v hv⟩).1 ∈ Y.drawing.U ∩ subBd D :=
-        ⟨Y.drawing.V_subset_U (Y.iso.vertexEquiv _).2, hxb⟩
+      have hx' : (Y.iso.vertexEquiv ⟨η.vMap v, hmem v hv⟩).val ∈ Y.drawing.U ∩ subBd D :=
+        ⟨Y.drawing.V_subset_U (Y.iso.vertexEquiv _).property, hxb⟩
       rw [hYbd] at hx'
       obtain ⟨a, ha, hax⟩ := hx'
       have hinj : (⟨a, hXK ha⟩ : V(K)) = ⟨η.vMap v, hmem v hv⟩ := by
@@ -265,9 +266,9 @@ theorem extend_piece_drawing {H₁ : Drawing S} {K : Graph α β} (η : SpanEmbe
       have hvb : v ∈ subBd D := (hXH v hv).mpr (hav ▸ ha)
       rw [hbar v hv hvb]
       exact ⟨hv, hvb⟩
-  have hφbd : ∀ v : V(H₁.toGraph), v.1 ∈ subBd D → (φ.vertexEquiv v).1 = v.1 := fun v hb => by
+  have hφbd : ∀ v : V(H₁.toGraph), v.val ∈ subBd D → (φ.vertexEquiv v).val = v.val := fun v hb => by
     rw [hφv v]
-    exact hbar v.1 v.2 hb
+    exact hbar v.val v.property hb
   obtain ⟨ψ, hψD, hψv, hψe, -, -, -, hψbd⟩ := theorem_6_4_proof hD hbdD hH₁D
     (hY₀U.trans hYU) hH₁bd
     hH₂bd hbdV φ hφbd hrigid
@@ -320,19 +321,19 @@ theorem exists_piece_drawing {H₁ : Drawing S} {K : Graph α β} (η : SpanEmbe
       (F ∩ H₁.V).ncard ≤ 2 → ∃ Δ' : Set S, Δ' ⊆ D ∧ IsDial H₁ F Δ')
     (hc : η.imageGraph = K ∨ {C | IsGraphCircuit K C}.ncard ≤ 1) :
     ∃ Γ : GraphDrawing K S, Γ.drawing.U ⊆ D ∧ Γ.drawing.U ∩ subBd D = g '' X ∧
-      (∀ v : V(K), v.1 ∈ X → (Γ.iso.vertexEquiv v).1 = g v.1) ∧
+      (∀ v : V(K), v.val ∈ X → (Γ.iso.vertexEquiv v).val = g v.val) ∧
       (∀ v ∈ H₁.V, graphDrawingVertexSet Γ (η.vMap v) = {v}) ∧
       ∀ e ∈ H₁.E, graphDrawingEdgeSet Γ (η.eMap e) = e := by
   classical
   by_cases hK : η.imageGraph = K
   · -- Here `K` is `η(H₁)`, so the drawing `H₁` itself is the answer.
     have key : ∀ K' : Graph α β, η.imageGraph = K' → ∃ ι : Iso H₁.toGraph K',
-        (∀ v, (ι.vertexEquiv v).1 = η.vMap v.1) ∧ ∀ e, (ι.edgeEquiv e).1 = η.eMap e.1 := by
+        (∀ v, (ι.vertexEquiv v).val = η.vMap v.val) ∧ ∀ e, (ι.edgeEquiv e).val = η.eMap e.val := by
       rintro _ rfl
       exact η.exists_iso
     obtain ⟨ι, hιv, hιe⟩ := key K hK
     let Γ : GraphDrawing K S := ⟨H₁, isoSymm ι⟩
-    have hsv : ∀ (v : α) (hv : v ∈ V(K)), η.vMap (Γ.iso.vertexEquiv ⟨v, hv⟩).1 = v := by
+    have hsv : ∀ (v : α) (hv : v ∈ V(K)), η.vMap (Γ.iso.vertexEquiv ⟨v, hv⟩).val = v := by
       intro v hv
       have := hιv (ι.vertexEquiv.symm ⟨v, hv⟩)
       rw [Equiv.apply_symm_apply] at this
@@ -342,9 +343,9 @@ theorem exists_piece_drawing {H₁ : Drawing S} {K : Graph α β} (η : SpanEmbe
     have hmem : ∀ v ∈ H₁.V, η.vMap v ∈ V(K) := fun v hv =>
       hVeq.subset (η.bijOn_v.mapsTo hv)
     have hsv' : ∀ v (hv : v ∈ H₁.V) (hk : η.vMap v ∈ V(K)),
-        (Γ.iso.vertexEquiv ⟨η.vMap v, hk⟩).1 = v := by
+        (Γ.iso.vertexEquiv ⟨η.vMap v, hk⟩).val = v := by
       intro v hv hk
-      exact η.bijOn_v.injOn (Γ.iso.vertexEquiv ⟨η.vMap v, hk⟩).2 hv (hsv _ hk)
+      exact η.bijOn_v.injOn (Γ.iso.vertexEquiv ⟨η.vMap v, hk⟩).property hv (hsv _ hk)
     refine ⟨Γ, hH₁D, ?_, ?_, ?_, ?_⟩
     · refine subset_antisymm ?_ ?_
       · rintro x ⟨hxU, hxb⟩
@@ -357,8 +358,8 @@ theorem exists_piece_drawing {H₁ : Drawing S} {K : Graph α β} (η : SpanEmbe
         rw [hgH v hv ha]
         exact ⟨H₁.V_subset_U hv, (hXH v hv).mpr ha⟩
     · intro v hvX
-      have h := hsv v.1 v.2
-      have hx : (Γ.iso.vertexEquiv v).1 ∈ H₁.V := (Γ.iso.vertexEquiv v).2
+      have h := hsv v.val v.property
+      have hx : (Γ.iso.vertexEquiv v).val ∈ H₁.V := (Γ.iso.vertexEquiv v).property
       have h' := hgH _ hx (by rw [h]; exact hvX)
       rw [h] at h'
       exact h'.symm
@@ -375,7 +376,7 @@ theorem exists_piece_drawing {H₁ : Drawing S} {K : Graph α β} (η : SpanEmbe
       rw [graphDrawingEdgeSet_eq Γ hk]
       have h1 := hιe (ι.edgeEquiv.symm ⟨η.eMap e, hk⟩)
       rw [Equiv.apply_symm_apply] at h1
-      exact η.bijOn_e.injOn (ι.edgeEquiv.symm ⟨η.eMap e, hk⟩).2 he h1.symm
+      exact η.bijOn_e.injOn (ι.edgeEquiv.symm ⟨η.eMap e, hk⟩).property he h1.symm
   · -- Otherwise we draw `K` from scratch and move the drawing of `η(H₁)` onto `H₁` by (6.4).
     have hc' := hc.resolve_left hK
     obtain ⟨Y, hYU, hYbd, hYg⟩ := exists_disc_drawing hV hE hc' hD hXK hX hg

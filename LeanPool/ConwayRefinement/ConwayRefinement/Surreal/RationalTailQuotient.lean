@@ -111,7 +111,7 @@ theorem exists_nonzeroSupportClass_bound
     (T : Set (FiniteArchimedeanClass Surreal.{u}))
     (q : FiniteArchimedeanClass (RationalTailQuotient T))
     (S W : Set Surreal.{u})
-    (hqocc : q.1 ∈ ArchimedeanClass.mk ''
+    (hqocc : q.val ∈ ArchimedeanClass.mk ''
       (Submodule.Quotient.mk (p := FiniteArchimedeanClass.tailSubmodule ℚ T) '' S))
     (hW : ∀ g ∈ W, g ≠ 0 →
       Submodule.Quotient.mk g ∉ FiniteArchimedeanClass.closedBallAddSubgroup q)
@@ -123,10 +123,10 @@ theorem exists_nonzeroSupportClass_bound
   have hy0 : y ≠ 0 := by
     intro hy
     subst y
-    have hqtop : q.1 = ⊤ := by
+    have hqtop : q.val = ⊤ := by
       rw [← hyq]
       exact ArchimedeanClass.mk_eq_top_iff.mpr (Submodule.Quotient.mk_zero _)
-    exact q.2 hqtop
+    exact q.property hqtop
   refine ⟨ArchimedeanClass.mk y, ⟨y, ⟨hyS, by simpa using hy0⟩, rfl⟩, ?_⟩
   rintro c ⟨g, ⟨hgW, hg0⟩, rfl⟩
   rw [Set.mem_singleton_iff] at hg0
@@ -145,7 +145,7 @@ theorem exists_nonzeroSupportClass_bound
     apply hW g hgW hg0
     apply FiniteArchimedeanClass.mem_closedBallAddSubgroup_iff.mpr
     intro hgq0
-    change q.1 ≤ ArchimedeanClass.mk (Submodule.Quotient.mk g : RationalTailQuotient T)
+    change q.val ≤ ArchimedeanClass.mk (Submodule.Quotient.mk g : RationalTailQuotient T)
     rw [← hyq]
     exact ArchimedeanClass.mem_closedBallAddSubgroup_iff.mp hmem
   exact archimedeanClass_mk_lt_of_rationalTailQuotient_mk_lt T hgq
@@ -200,7 +200,7 @@ def rationalTailQuotientScale
     (i : Shrink.{u} T) :
     RationalTailQuotient T :=
   Submodule.Quotient.mk
-    (FiniteArchimedeanClass.positiveRepresentative ((equivShrink T).symm i).1)
+    (FiniteArchimedeanClass.positiveRepresentative ((equivShrink T).symm i).val)
 
 /-- The canonical quotient scale is represented by the positive representative of its class. -/
 @[simp]
@@ -208,7 +208,7 @@ theorem rationalTailQuotientScale_apply
     (T : Set (FiniteArchimedeanClass Surreal.{u})) [Small.{u} T]
     (i : Shrink.{u} T) :
     rationalTailQuotientScale T i = Submodule.Quotient.mk
-      (FiniteArchimedeanClass.positiveRepresentative ((equivShrink T).symm i).1) :=
+      (FiniteArchimedeanClass.positiveRepresentative ((equivShrink T).symm i).val) :=
   (rfl)
 
 /-- At a limit family, every canonical tail-quotient scale is positive. -/
@@ -221,7 +221,7 @@ theorem rationalTailQuotientScale_pos
   constructor
   · exact FiniteArchimedeanClass.positiveRepresentative_pos _
   · intro hmem
-    have htail : FiniteArchimedeanClass.positiveRepresentative ((equivShrink T).symm i).1 ∈
+    have htail : FiniteArchimedeanClass.positiveRepresentative ((equivShrink T).symm i).val ∈
         FiniteArchimedeanClass.tailKernel T := by
       rw [← FiniteArchimedeanClass.tailSubmodule_toAddSubgroup ℚ T]
       simpa using hmem

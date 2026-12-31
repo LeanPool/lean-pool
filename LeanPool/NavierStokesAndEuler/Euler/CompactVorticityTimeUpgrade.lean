@@ -255,7 +255,7 @@ theorem comparator_weak_pairings_continuous
     (hA : ∀ t, (A t).field = (v · (t : ℝ))) (φ : L2) :
     Continuous (fun t => inner ℝ φ (A t).toLp) := by
   let ι : Icc (0 : ℝ) T → Ici (0 : ℝ) := fun t => ⟨t, t.property.1⟩
-  have hi : Continuous ι := continuous_subtype_val.subtype_mk _
+  have hi : Continuous ι := continuous_subtypeVal.subtype_mk _
   have he (t : Icc (0 : ℝ) T) : (A t).toLp = h.velocityLp (ι t) := by
     apply Lp.ext
     filter_upwards [(A t).toLp_ae,
@@ -399,7 +399,7 @@ theorem isSmoothScalarEuler_of_weak_projectedEquation
   have hu : Continuous (fun t : Icc (0 : ℝ) T => u t) :=
     continuousOn_iff_continuous_domRestrict.mp hl.continuousOn
   have h0 : Continuous (fun t => (A t).toLp) := by
-    apply (continuous_subtype_val.comp hu).congr
+    apply (continuous_subtypeVal.comp hu).congr
     intro t
     change (A (projIcc 0 T hT.le (t : ℝ))).toLp = (A t).toLp
     rw [projIcc_of_mem hT.le t.property]

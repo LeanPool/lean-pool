@@ -59,9 +59,9 @@ theorem lintegral_sq_le_bieleckiNorm_sq_weighted (β T : ℝ) (Z : ℝ → Ω �
         rw [← ENNReal.rpow_natCast _ 2, ← ENNReal.rpow_mul]
         norm_num
     _ ≤ (ENNReal.ofReal (Real.exp (β * s)) * bieleckiNorm (P := P) β T Z) ^ (2 : ℕ) :=
-        pow_le_pow_left' hmul 2
+        pow_le_pow_left hmul 2
     _ = ENNReal.ofReal (Real.exp (2 * β * s)) * (bieleckiNorm (P := P) β T Z) ^ (2 : ℕ) := by
-        rw [mul_pow, ← ENNReal.ofReal_pow (Real.exp_nonneg _), ← Real.exp_nat_mul]
+        rw [mul_pow, ← ENNReal.ofReal_pow (Real.exp_nonneg _), ← Real.exp_natCast_mul]
         ring_nf
 
 omit [MeasurableSpace E] in

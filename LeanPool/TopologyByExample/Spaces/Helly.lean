@@ -74,7 +74,7 @@ instance : FirstCountableTopology Space := by
   let _ := hS.to_subtype
   let p (g : Space) : S → unitInterval := fun t ↦ g.val t
   have hp : Continuous p :=
-    continuous_pi fun t ↦ (continuous_apply t.val).comp continuous_subtype_val
+    continuous_pi fun t ↦ (continuous_apply t.val).comp continuous_subtypeVal
   have hf : p ⁻¹' {p f} = {f} := by
     ext g
     constructor
@@ -231,7 +231,7 @@ instance : DiscreteTopology (range jump) := by
   rintro ⟨_, t, rfl⟩
   let v (f : range jump) := f.val.val t
   have hv : Continuous v :=
-    ((continuous_apply t).comp continuous_subtype_val).comp continuous_subtype_val
+    ((continuous_apply t).comp continuous_subtypeVal).comp continuous_subtypeVal
   have he : {⟨jump t, mem_range_self t⟩} = v ⁻¹' Ioo 0 1 := by
     ext ⟨_, s, rfl⟩
     change (⟨jump s, mem_range_self s⟩ : range jump) = ⟨jump t, mem_range_self t⟩ ↔

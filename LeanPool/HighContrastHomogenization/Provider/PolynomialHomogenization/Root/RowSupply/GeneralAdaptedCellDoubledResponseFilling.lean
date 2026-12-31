@@ -57,16 +57,16 @@ theorem exists_coeffSpaceDoubledResponse_adaptedCellTranslate_le_tsum_filling
         ∑ w ∈ Z r, (volume (adaptedCellAt q r w)).toReal /
             (volume (adaptedCellTranslate p j y)).toReal ≤ 1) ∧
       (Summable (fun i : Σ u : ℕ, {w // w ∈ Z (n - (u : ℤ))} ↦
-        (volume (adaptedCellAt q (n - (i.1 : ℤ)) i.2.1)).toReal /
+        (volume (adaptedCellAt q (n - (i.1 : ℤ)) i.2.val)).toReal /
             (volume (adaptedCellTranslate p j y)).toReal *
           Transport.coeffSpaceDoubledResponse
-            (adaptedCellAt q (n - (i.1 : ℤ)) i.2.1) a P Q) →
+            (adaptedCellAt q (n - (i.1 : ℤ)) i.2.val) a P Q) →
         Transport.coeffSpaceDoubledResponse (adaptedCellTranslate p j y) a P Q ≤
           ∑' i : Σ u : ℕ, {w // w ∈ Z (n - (u : ℤ))},
-            (volume (adaptedCellAt q (n - (i.1 : ℤ)) i.2.1)).toReal /
+            (volume (adaptedCellAt q (n - (i.1 : ℤ)) i.2.val)).toReal /
               (volume (adaptedCellTranslate p j y)).toReal *
             Transport.coeffSpaceDoubledResponse
-              (adaptedCellAt q (n - (i.1 : ℤ)) i.2.1) a P Q) := by
+              (adaptedCellAt q (n - (i.1 : ℤ)) i.2.val) a P Q) := by
   classical
   obtain ⟨Z, hZ, hsub, hdom, _hvol, hdisj, _hrow, _hrowOne, hnull⟩ :=
     Transport.maximal_filling hp hq n j y
@@ -78,15 +78,15 @@ theorem exists_coeffSpaceDoubledResponse_adaptedCellTranslate_le_tsum_filling
   · intro hsum
     let I := Σ u : ℕ, {w // w ∈ Z (n - (u : ℤ))}
     let c : I → Set (Vec d) := fun i ↦
-      adaptedCellAt q (n - (i.1 : ℤ)) i.2.1
+      adaptedCellAt q (n - (i.1 : ℤ)) i.2.val
     let : Countable I := inferInstance
     have hc : ∀ i : I, IsOpenBoundedConvexDomain (c i) := fun i ↦
-      hdom _ _ i.2.2
+      hdom _ _ i.2.property
     have hcsub : ∀ i : I, c i ⊆ adaptedCellTranslate p j y := fun i ↦
-      hsub _ _ i.2.2
+      hsub _ _ i.2.property
     have hcpair : Pairwise fun i k : I ↦ Disjoint (c i) (c k) := by
       intro i k hik
-      apply hdisj _ _ _ i.2.2 _ k.2.2
+      apply hdisj _ _ _ i.2.property _ k.2.property
       intro heq
       apply hik
       rcases i with ⟨u, w⟩
@@ -110,7 +110,7 @@ theorem exists_coeffSpaceDoubledResponse_adaptedCellTranslate_le_tsum_filling
         obtain ⟨⟨u, w⟩, hx⟩ := Set.mem_iUnion.mp hx
         refine Set.mem_iUnion.mpr ⟨n - (u : ℤ), Set.mem_iUnion.mpr ⟨?_, ?_⟩⟩
         · exact Set.mem_Iic.mpr (by omega)
-        · exact Set.mem_iUnion.mpr ⟨w.1, Set.mem_iUnion.mpr ⟨w.2, hx⟩⟩
+        · exact Set.mem_iUnion.mpr ⟨w.val, Set.mem_iUnion.mpr ⟨w.property, hx⟩⟩
       · intro hx
         obtain ⟨r, hr⟩ := Set.mem_iUnion.mp hx
         obtain ⟨hrn, hr⟩ := Set.mem_iUnion.mp hr

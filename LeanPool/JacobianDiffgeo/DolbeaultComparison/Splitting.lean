@@ -56,7 +56,7 @@ theorem Z1.repr_contMDiffOn {𝒰 : FinCover (⊤ : Opens X)} (f : Z1 (0 : RS.Di
   apply RS.MeroGermOn.holoRepr_contMDiffOn (𝒰.U p.1 ⊓ 𝒰.U p.2).isOpen
   intro x hx
   exact (RS.mem_linSysOn_iff_of_isOpen (𝒰.U p.1 ⊓ 𝒰.U p.2).isOpen).1
-    ((f : C1 (0 : RS.Divisor X) 𝒰) p).2 x hx
+    ((f : C1 (0 : RS.Divisor X) 𝒰) p).property x hx
 
 omit [IsManifold 𝓘(ℂ, ℂ) ω X] in
 /-- Pointwise cocycle identity (via `evalAt` rigidity; same pattern as dbar DiskAcyclic's
@@ -64,7 +64,7 @@ member-splitting computation). -/
 theorem Z1.repr_cocycle {𝒰 : FinCover (⊤ : Opens X)} (f : Z1 (0 : RS.Divisor X) 𝒰)
     {a b c : Fin 𝒰.n} {x : X} (hx : x ∈ (𝒰.U a ⊓ 𝒰.U b ⊓ 𝒰.U c : Opens X)) :
     Z1.repr f (b, c) x - Z1.repr f (a, c) x + Z1.repr f (a, b) x = 0 := by
-  have hmem : (f : C1 (0 : RS.Divisor X) 𝒰) ∈ Z1 (0 : RS.Divisor X) 𝒰 := f.2
+  have hmem : (f : C1 (0 : RS.Divisor X) 𝒰) ∈ Z1 (0 : RS.Divisor X) 𝒰 := f.property
   have hbc : 𝒰.U a ⊓ 𝒰.U b ⊓ 𝒰.U c ≤ 𝒰.U b ⊓ 𝒰.U c :=
     le_inf (inf_le_left.trans inf_le_right) inf_le_right
   have hac : 𝒰.U a ⊓ 𝒰.U b ⊓ 𝒰.U c ≤ 𝒰.U a ⊓ 𝒰.U c :=
@@ -82,12 +82,12 @@ theorem Z1.repr_cocycle {𝒰 : FinCover (⊤ : Opens X)} (f : Z1 (0 : RS.Diviso
   have hordbc : 0 ≤ ((f : C1 (0 : RS.Divisor X) 𝒰) (b, c) :
       RS.MeroGermOn X (𝒰.U b ⊓ 𝒰.U c : Set X)).ord x := by
     have h := (RS.mem_linSysOn_iff_of_isOpen (𝒰.U b ⊓ 𝒰.U c).isOpen).1
-      ((f : C1 (0 : RS.Divisor X) 𝒰) (b, c)).2 x (hbc hx)
+      ((f : C1 (0 : RS.Divisor X) 𝒰) (b, c)).property x (hbc hx)
     simpa using h
   have hordab : 0 ≤ ((f : C1 (0 : RS.Divisor X) 𝒰) (a, b) :
       RS.MeroGermOn X (𝒰.U a ⊓ 𝒰.U b : Set X)).ord x := by
     have h := (RS.mem_linSysOn_iff_of_isOpen (𝒰.U a ⊓ 𝒰.U b).isOpen).1
-      ((f : C1 (0 : RS.Divisor X) 𝒰) (a, b)).2 x (hab hx)
+      ((f : C1 (0 : RS.Divisor X) 𝒰) (a, b)).property x (hab hx)
     simpa using h
   have hordbc_r : 0 ≤ (RS.MeroGermOn.restrict hbc
       ((f : C1 (0 : RS.Divisor X) 𝒰) (b, c) :
@@ -128,11 +128,11 @@ theorem Z1.repr_add {𝒰 : FinCover (⊤ : Opens X)} (f f' : Z1 (0 : RS.Divisor
   have hordf : 0 ≤ ((f : C1 (0 : RS.Divisor X) 𝒰) p :
       RS.MeroGermOn X (𝒰.U p.1 ⊓ 𝒰.U p.2 : Set X)).ord x :=
     (RS.mem_linSysOn_iff_of_isOpen (𝒰.U p.1 ⊓ 𝒰.U p.2).isOpen).1
-      ((f : C1 (0 : RS.Divisor X) 𝒰) p).2 x hx
+      ((f : C1 (0 : RS.Divisor X) 𝒰) p).property x hx
   have hordf' : 0 ≤ ((f' : C1 (0 : RS.Divisor X) 𝒰) p :
       RS.MeroGermOn X (𝒰.U p.1 ⊓ 𝒰.U p.2 : Set X)).ord x :=
     (RS.mem_linSysOn_iff_of_isOpen (𝒰.U p.1 ⊓ 𝒰.U p.2).isOpen).1
-      ((f' : C1 (0 : RS.Divisor X) 𝒰) p).2 x hx
+      ((f' : C1 (0 : RS.Divisor X) 𝒰) p).property x hx
   have hpeq : (((f + f' : Z1 (0 : RS.Divisor X) 𝒰) : C1 (0 : RS.Divisor X) 𝒰) p :
       RS.MeroGermOn X (𝒰.U p.1 ⊓ 𝒰.U p.2 : Set X)) =
       (f : C1 (0 : RS.Divisor X) 𝒰) p + (f' : C1 (0 : RS.Divisor X) 𝒰) p := by
@@ -152,7 +152,7 @@ theorem Z1.repr_smul {𝒰 : FinCover (⊤ : Opens X)} (c : ℂ) (f : Z1 (0 : RS
   have hordf : 0 ≤ ((f : C1 (0 : RS.Divisor X) 𝒰) p :
       RS.MeroGermOn X (𝒰.U p.1 ⊓ 𝒰.U p.2 : Set X)).ord x :=
     (RS.mem_linSysOn_iff_of_isOpen (𝒰.U p.1 ⊓ 𝒰.U p.2).isOpen).1
-      ((f : C1 (0 : RS.Divisor X) 𝒰) p).2 x hx
+      ((f : C1 (0 : RS.Divisor X) 𝒰) p).property x hx
   have hpeq : (((c • f : Z1 (0 : RS.Divisor X) 𝒰) : C1 (0 : RS.Divisor X) 𝒰) p :
       RS.MeroGermOn X (𝒰.U p.1 ⊓ 𝒰.U p.2 : Set X)) =
       c • (f : C1 (0 : RS.Divisor X) 𝒰) p := by
@@ -368,7 +368,7 @@ theorem dolbForm_mem_range_of_mem_B1 [T2Space X] [CompactSpace X] {𝒰 : FinCov
   obtain ⟨c, hc⟩ := hf
   have hordc : ∀ i, ∀ x ∈ (𝒰.U i : Set X), 0 ≤ (c i : RS.MeroGermOn X (𝒰.U i : Set X)).ord x :=
     fun i x hx => by
-      have h := (RS.mem_linSysOn_iff_of_isOpen (𝒰.U i).isOpen).1 (c i).2 x hx
+      have h := (RS.mem_linSysOn_iff_of_isOpen (𝒰.U i).isOpen).1 (c i).property x hx
       simpa using h
   set g : Fin 𝒰.n → X → ℂ :=
     fun i => RS.MeroGermOn.holoRepr (c i : RS.MeroGermOn X (𝒰.U i : Set X)) with hg_def
@@ -396,7 +396,7 @@ theorem dolbForm_mem_range_of_mem_B1 [T2Space X] [CompactSpace X] {𝒰 : FinCov
     have hordf : 0 ≤ ((f : C1 (0 : RS.Divisor X) 𝒰) (i, j) :
         RS.MeroGermOn X (𝒰.U i ⊓ 𝒰.U j : Set X)).ord x :=
       (RS.mem_linSysOn_iff_of_isOpen (𝒰.U i ⊓ 𝒰.U j).isOpen).1
-        ((f : C1 (0 : RS.Divisor X) 𝒰) (i, j)).2 x hx
+        ((f : C1 (0 : RS.Divisor X) 𝒰) (i, j)).property x hx
     have hsum : RS.MeroGermOn.restrict (inf_le_left : 𝒰.U i ⊓ 𝒰.U j ≤ 𝒰.U i)
           (c i : RS.MeroGermOn X (𝒰.U i : Set X)) +
         ((f : C1 (0 : RS.Divisor X) 𝒰) (i, j) : RS.MeroGermOn X (𝒰.U i ⊓ 𝒰.U j : Set X)) =

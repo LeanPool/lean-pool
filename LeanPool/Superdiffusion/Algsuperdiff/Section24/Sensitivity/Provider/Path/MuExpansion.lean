@@ -55,20 +55,20 @@ theorem doubledMuValue_perturbCoeffOn {U : Domain d} (a : CoeffOn U)
     (hpot : MemVectorL2 (U : Set (Vec d)) X.potential)
     (hflux : MemVectorL2 (U : Set (Vec d)) X.flux) :
     doubledMuValue U (perturbCoeffOn U a h t) X =
-      doubledMuValue U a X + t * pathLinearTerm a h.1.1 X
-        + t ^ 2 * pathQuadraticTerm a h.1.1 X := by
-  have hL := integrableOn_pathLinearDensity a h.1 hpot hflux
-  have hQ := integrableOn_pathQuadraticDensity a h.1 hpot
+      doubledMuValue U a X + t * pathLinearTerm a h.val.val X
+        + t ^ 2 * pathQuadraticTerm a h.val.val X := by
+  have hL := integrableOn_pathLinearDensity a h.val hpot hflux
+  have hQ := integrableOn_pathQuadraticDensity a h.val hpot
   have hE := integrableOn_blockEnergyDensity a hpot hflux
   change volumeAverage (U : Set (Vec d))
       (fun x => blockEnergyDensityAt (perturbCoeffOn U a h t) (X.eval x) x) = _
   rw [volumeAverage_congr_ae (blockEnergyDensity_expansion_ae a h t X)]
   rw [show (fun x => blockEnergyDensityAt a (X.eval x) x
-        + t * pathLinearDensity a h.1.1 X x
-        + t ^ 2 * pathQuadraticDensity a h.1.1 X x)
+        + t * pathLinearDensity a h.val.val X x
+        + t ^ 2 * pathQuadraticDensity a h.val.val X x)
       = ((fun x => blockEnergyDensityAt a (X.eval x) x)
-          + t • pathLinearDensity a h.1.1 X)
-        + t ^ 2 • pathQuadraticDensity a h.1.1 X from rfl]
+          + t • pathLinearDensity a h.val.val X)
+        + t ^ 2 • pathQuadraticDensity a h.val.val X from rfl]
   rw [volumeAverage_add (hE.add (hL.smul t)) (hQ.smul (t ^ 2)),
     volumeAverage_add hE (hL.smul t),
     volumeAverage_smul, volumeAverage_smul]
@@ -99,8 +99,8 @@ theorem doubledMu_perturbCoeffOn_expansion_upper {U : Domain d}
     (a : CoeffOn U) (h : LInfSkewMatrixFieldOn U) (t : ℝ) (P : BlockVec d)
     {X : DoubledField d} (hX : IsDoubledMuMinimizer U a P X) :
     doubledMu U (perturbCoeffOn U a h t) P - doubledMu U a P
-        - t * pathLinearTerm a h.1.1 X
-      ≤ t ^ 2 * pathQuadraticTerm a h.1.1 X := by
+        - t * pathLinearTerm a h.val.val X
+      ≤ t ^ 2 * pathQuadraticTerm a h.val.val X := by
   have hpot := memVectorL2_potential_of_isDoubledMuAdmissible hX.1
   have hflux := memVectorL2_flux_of_isDoubledMuAdmissible hX.1
   have h1 : doubledMu U (perturbCoeffOn U a h t) P ≤
@@ -117,7 +117,7 @@ theorem doubledMu_perturbCoeffOn_expansion_lower {U : Domain d}
     (a : CoeffOn U) (h : LInfSkewMatrixFieldOn U) (t : ℝ) (P : BlockVec d)
     {X : DoubledField d}
     (hX : IsDoubledMuMinimizer U (perturbCoeffOn U a h t) P X) :
-    t * pathLinearTerm a h.1.1 X + t ^ 2 * pathQuadraticTerm a h.1.1 X
+    t * pathLinearTerm a h.val.val X + t ^ 2 * pathQuadraticTerm a h.val.val X
       ≤ doubledMu U (perturbCoeffOn U a h t) P - doubledMu U a P := by
   have hpot := memVectorL2_potential_of_isDoubledMuAdmissible hX.1
   have hflux := memVectorL2_flux_of_isDoubledMuAdmissible hX.1

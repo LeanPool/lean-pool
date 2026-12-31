@@ -350,15 +350,15 @@ theorem finitePowerNormalForm_length (n : ℕ) :
     exact finitePowerConwayExponentAtIndex_strictAnti n hpq
   let eRange : ConwayIndex n ≃o Set.range f := hf.orderIso f
   let eSupport : (finitePowerNormalForm n).support ≃ Set.range f := {
-    toFun x := ⟨OrderDual.toDual x.1, by
-      have hx : x.1 ∈ Set.range (finitePowerConwayExponentAtIndex n) := by
+    toFun x := ⟨OrderDual.toDual x.val, by
+      have hx : x.val ∈ Set.range (finitePowerConwayExponentAtIndex n) := by
         rw [← finitePowerNormalForm_support]
-        exact x.2
+        exact x.property
       obtain ⟨p, hp⟩ := hx
       exact ⟨p, congrArg OrderDual.toDual hp⟩⟩
-    invFun x := ⟨OrderDual.ofDual x.1, by
+    invFun x := ⟨OrderDual.ofDual x.val, by
       rw [finitePowerNormalForm_support]
-      obtain ⟨p, hp⟩ := x.2
+      obtain ⟨p, hp⟩ := x.property
       exact ⟨p, congrArg OrderDual.ofDual hp⟩⟩
     left_inv x := Subtype.ext rfl
     right_inv x := Subtype.ext rfl }
@@ -414,24 +414,24 @@ def finitePowerOz (n : ℕ) : Oz.OmnificInteger.{0} :=
 
 @[simp]
 theorem finitePowerOz_val (n : ℕ) :
-    (finitePowerOz n).1 = finitePowerNormalForm n := by
+    (finitePowerOz n).val = finitePowerNormalForm n := by
   rfl
 
 theorem finitePowerOz_support (n : ℕ) :
-    (finitePowerOz n).1.support =
+    (finitePowerOz n).val.support =
       Set.range (finitePowerConwayExponentAtIndex n) := by
   rw [finitePowerOz_val, finitePowerNormalForm_support]
 
 /-- The `n`-th member of the family has Conway length exactly `ω ^ n + 1`. -/
 theorem finitePowerOz_length (n : ℕ) :
-    (finitePowerOz n).1.length =
+    (finitePowerOz n).val.length =
       (Ordinal.omega0 : Ordinal.{0}) ^ (n : Ordinal.{0}) + 1 := by
   rw [finitePowerOz_val, finitePowerNormalForm_length]
 
 /-- Distinct natural numbers give distinct omnific integers in the family. -/
 theorem finitePowerOz_injective : Function.Injective finitePowerOz := by
   intro m n hmn
-  have hlength := congrArg (fun x : Oz.OmnificInteger ↦ x.1.length) hmn
+  have hlength := congrArg (fun x : Oz.OmnificInteger ↦ x.val.length) hmn
   rw [finitePowerOz_length, finitePowerOz_length] at hlength
   change Order.succ (Ordinal.omega0 ^ (m : Ordinal)) =
     Order.succ (Ordinal.omega0 ^ (n : Ordinal)) at hlength
@@ -442,7 +442,7 @@ theorem finitePowerOz_injective : Function.Injective finitePowerOz := by
 
 /-- Subtracting one removes the constant exponent from the `n`-th normal form. -/
 theorem zero_not_mem_finitePowerOz_sub_one_support (n : ℕ) :
-    0 ∉ ((finitePowerOz n).1 - 1).support := by
+    0 ∉ ((finitePowerOz n).val - 1).support := by
   rw [SurrealHahnSeries.mem_support_iff,
     SurrealHahnSeries.coeff_sub_apply, finitePowerOz_val,
     finitePowerNormalForm_coeff_zero,
@@ -461,7 +461,7 @@ theorem finitePowerOz_not_isOrdinaryInteger (n : ℕ) :
     change ((finitePowerConwayExponent n p : ℝ) : Surreal) ≠ 0
     exact_mod_cast (finitePowerConwayExponent_pos n p).ne'
   have hcoeff := congrArg (fun q : SurrealHahnSeries ↦ q.coeff e) hz
-  have hleft : (finitePowerOz n).1.coeff e = 1 := by
+  have hleft : (finitePowerOz n).val.coeff e = 1 := by
     rw [finitePowerOz_val]
     exact finitePowerNormalForm_coeff_exponent n p
   have hright : (z : SurrealHahnSeries).coeff e = 0 := by
@@ -557,12 +557,12 @@ def finitePowerFoil (n : ℕ) : Oz.OmnificInteger :=
 
 @[simp]
 theorem finitePowerFoil_val (n : ℕ) :
-    (finitePowerFoil n).1 = 2 * finitePowerNormalForm n := by
+    (finitePowerFoil n).val = 2 * finitePowerNormalForm n := by
   rfl
 
 /-- Doubling all nonzero coefficients leaves the exponent support unchanged. -/
 theorem finitePowerFoil_support (n : ℕ) :
-    (finitePowerFoil n).1.support = (finitePowerOz n).1.support := by
+    (finitePowerFoil n).val.support = (finitePowerOz n).val.support := by
   rw [finitePowerFoil_val, finitePowerOz_val, two_mul]
   ext i
   simp only [SurrealHahnSeries.mem_support_iff,
@@ -585,23 +585,23 @@ theorem finitePowerFoil_not_isReduced (n : ℕ) :
   have he0 : e ≠ 0 := by
     change ((finitePowerConwayExponent n p : ℝ) : Surreal) ≠ 0
     exact_mod_cast (finitePowerConwayExponent_pos n p).ne'
-  have hzeroFoil : 0 ∈ (finitePowerFoil n).1.support := by
+  have hzeroFoil : 0 ∈ (finitePowerFoil n).val.support := by
     rw [finitePowerFoil_support, finitePowerOz_support]
     exact ⟨⊤, rfl⟩
-  have hzeroSub : 0 ∈ ((finitePowerFoil n).1 - 1).support := by
+  have hzeroSub : 0 ∈ ((finitePowerFoil n).val - 1).support := by
     rw [SurrealHahnSeries.mem_support_iff,
       SurrealHahnSeries.coeff_sub_apply, finitePowerFoil_val, two_mul,
       SurrealHahnSeries.coeff_add_apply, finitePowerNormalForm_coeff_zero,
       Oz.one_eq_single_zero,
       SurrealHahnSeries.coeff_single_self]
     norm_num
-  have heFoil : e ∈ (finitePowerFoil n).1.support := by
+  have heFoil : e ∈ (finitePowerFoil n).val.support := by
     rw [finitePowerFoil_support, finitePowerOz_support]
     exact ⟨(↑p : ConwayIndex n), rfl⟩
   have hone : (1 : SurrealHahnSeries).coeff e = 0 := by
     rw [Oz.one_eq_single_zero]
     exact SurrealHahnSeries.coeff_single_of_ne he0.symm _
-  have heSub : e ∈ ((finitePowerFoil n).1 - 1).support := by
+  have heSub : e ∈ ((finitePowerFoil n).val - 1).support := by
     rw [SurrealHahnSeries.mem_support_iff,
       SurrealHahnSeries.coeff_sub_apply, finitePowerFoil_val, two_mul,
       SurrealHahnSeries.coeff_add_apply,

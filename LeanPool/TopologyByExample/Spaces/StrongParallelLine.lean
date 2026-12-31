@@ -637,8 +637,8 @@ theorem baireSpace_upperLine : BaireSpace upperLine := by
   let f : upperLine → Ico (0 : ℝ) 1 := fun p ↦
     ⟨proj (toDoubleArrow p), (proj (toDoubleArrow p)).property.1, by
       exact_mod_cast proj_lt_one_of_mem p.property⟩
-  have hf : Continuous f := ((continuous_subtype_val.comp
-    (continuous_proj.comp continuous_toDoubleArrow)).comp continuous_subtype_val).subtype_mk _
+  have hf : Continuous f := ((continuous_subtypeVal.comp
+    (continuous_proj.comp continuous_toDoubleArrow)).comp continuous_subtypeVal).subtype_mk _
   refine baireSpace_of_continuous_of_surjective hf (fun y ↦ ?_) fun U hU ⟨q, hq⟩ ↦ ?_
   · have hy1 : (⟨y, y.property.1, y.property.2.le⟩ : unitInterval) < 1 := by
       change (y : ℝ) < 1
@@ -653,7 +653,7 @@ theorem baireSpace_upperLine : BaireSpace upperLine := by
       obtain ⟨u, hu, huU⟩ := exists_Ico_of_mem_nhds (hU'.mem_nhds hq)
       obtain ⟨w, hxw, hwu⟩ := exists_between (lt_proj_of_upper_lt hu)
       refine ⟨{y | (x : ℝ) < y ∧ (y : ℝ) < proj u},
-        (isOpen_Ioo (a := (x : ℝ)) (b := proj u)).preimage continuous_subtype_val,
+        (isOpen_Ioo (a := (x : ℝ)) (b := proj u)).preimage continuous_subtypeVal,
         ⟨⟨w, w.property.1, by exact_mod_cast hwu.trans_le unitInterval.le_one'⟩, hxw, hwu⟩,
         fun r ⟨hr1, hr2⟩ ↦ huU ⟨⟨(lt_of_proj_lt (by exact_mod_cast hr1)).le,
           lt_of_proj_lt (by exact_mod_cast hr2)⟩, r.property⟩⟩

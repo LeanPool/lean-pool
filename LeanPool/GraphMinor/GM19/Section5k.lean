@@ -254,7 +254,7 @@ theorem eq_of_not_V {y a : S₁} (hy : y ∈ pullV Γ K ψ) (hyF : y ∈ pullFra
     obtain ⟨hne, -, -, e, he, hae, hbe⟩ := hadj
     rcases ends_image he hae hbe with ⟨e', he', hy', -⟩ | ⟨-, h₂⟩
     · exact hyV ((G.same_V _ hyK).mpr (Γ'.tilde_subset_V he' hy'))
-    · exact hne (G.eq_of_mem_frame h₂ hy c.2).symm
+    · exact hne (G.eq_of_mem_frame h₂ hy c.property).symm
 
 end FragInflation
 

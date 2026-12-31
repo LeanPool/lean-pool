@@ -82,7 +82,8 @@ theorem memLp_of_eLpNormEssSup_ne_top_of_support {μ : ℂ → ℂ} {p : ℝ≥0
       exact (isCompact_closedBall _ _).measure_lt_top⟩
   -- `μ` is `L^∞` for the restricted measure, hence `L^p` there by finiteness.
   have htop : MemLp μ ⊤ (volume.restrict (Metric.closedBall (0 : ℂ) R)) := by
-    rw [MemLp, eLpNorm_exponent_top hμmeas.aestronglyMeasurable.restrict]
+    rw [memLp_iff_eLpNorm_of_ne_zero ENNReal.top_ne_zero,
+      eLpNorm_exponent_top hμmeas.aestronglyMeasurable.restrict]
     exact lt_of_le_of_lt
       (eLpNormEssSup_mono_measure μ
         (Measure.absolutelyContinuous_of_le Measure.restrict_le_self))
@@ -228,7 +229,8 @@ theorem integrable_div_sub_of_memLp_of_support {h : ℂ → ℂ} {p : ℝ≥0∞
     have hkm : AEStronglyMeasurable (fun ζ : ℂ => (ζ - z)⁻¹)
         (volume.restrict (Metric.closedBall (0 : ℂ) R)) :=
       ((measurable_id.sub_const z).inv).aestronglyMeasurable
-    rw [MemLp, eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top hq0 hqtop hkm]
+    rw [memLp_iff_eLpNorm_of_ne_zero hq0,
+      eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top hq0 hqtop hkm]
     calc ∫⁻ ζ in Metric.closedBall (0 : ℂ) R, ‖(ζ - z)⁻¹‖ₑ ^ q.toReal
         ≤ ∫⁻ ζ in Metric.ball z r', ‖(ζ - z)⁻¹‖ₑ ^ q.toReal := lintegral_mono_set hBsub
       _ = ∫⁻ w in Metric.ball (0 : ℂ) r', ‖w⁻¹‖ₑ ^ q.toReal := htransl

@@ -326,7 +326,7 @@ theorem isPGroup_galoisGroup (n : ℕ) : IsPGroup 2 (GaloisGroup a n) := by
   ext β
   simp only [Equiv.Perm.one_apply]
   exact (Gal.galActionHom_restrict F (AlgebraicClosure ℚ) (ϕ ^ 2 ^ n) β).trans
-    (pow_two_pow_apply_root a ϕ β.2)
+    (pow_two_pow_apply_root a ϕ β.property)
 
 /-- Odoni's embedding theorem: `Ω_n` embeds into `[C_2]^n`. -/
 theorem odoni_embedding (n : ℕ) :
@@ -412,9 +412,9 @@ theorem relfinrank_succ_eq_finrank_adjoin (n : ℕ) (g : AlgebraicClosure ℚ �
         rw [hg (β ^ 2 + (a : AlgebraicClosure ℚ)), add_sub_cancel_right]
       rcases sq_eq_sq_iff_eq_or_eq_neg.mp hsq with h | h
       · rw [h]
-        exact IsConcreteLE.le_iff.mp le_sup_right hgmem
+        exact IsMemLE.le_iff_mem_imp_mem.mp le_sup_right hgmem
       · rw [h]
-        exact neg_mem (IsConcreteLE.le_iff.mp le_sup_right hgmem)
+        exact neg_mem (IsMemLE.le_iff_mem_imp_mem.mp le_sup_right hgmem)
     · refine IntermediateField.adjoin_le_iff.mpr ?_
       rintro x ⟨α, hα, rfl⟩
       exact IntermediateField.subset_adjoin ℚ _

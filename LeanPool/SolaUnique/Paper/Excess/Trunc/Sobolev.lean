@@ -164,7 +164,8 @@ private theorem truncFluxLp {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → �
   have he : ENNReal.ofReal ((p - 1) * q) / ENNReal.ofReal (p - 1) = ENNReal.ofReal q := by
     rw [mul_comm, ENNReal.ofReal_mul (by linarith : 0 ≤ q),
       ENNReal.mul_div_cancel_right (ENNReal.ofReal_pos.2 hp1).ne' ENNReal.ofReal_ne_top]
-  have hpow := hMG.norm_rpow_div (ENNReal.ofReal (p - 1))
+  have hpow := hMG.norm_rpow_div (q := ENNReal.ofReal (p - 1))
+    (.inr (ENNReal.ofReal_pos.2 (by linarith)).ne') ENNReal.ofReal_ne_top
   rw [ENNReal.toReal_ofReal hp1.le, he] at hpow
   refine (((memLp_const (1 : ℝ)).add hpow).const_mul Λ).mono' hm ?_
   filter_upwards [hg] with x hx
@@ -225,7 +226,7 @@ theorem lem_trunc.sobolev {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (
       -- (ts1): `a(·, Dū) ∈ L^q`, `1 ≤ q < n/(n-1)`
       (∀ q : ℝ, 1 ≤ q → q < (n : ℝ) / ((n : ℝ) - 1) →
         MemLp (fun x => a x (G x)) (ENNReal.ofReal q) (volume.restrict (Ω : Set (Fin n → ℝ)))) ∧
-      -- (ts1): `ū̃` is finite q.e. on `𝓜`
+      -- (ts1): `ū~` is finite q.e. on `𝓜`
       (∃ ut : (Fin n → ℝ) → ℝ, Measurable ut ∧
         ∀ (k : ℝ) (hk : 0 < k) (w : SobolevSpace Ω p),
           w.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] (fun x => trunc k hk (u x)) →

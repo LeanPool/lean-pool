@@ -205,8 +205,8 @@ theorem gen_union {A B : Set X} (hA : IsOpen A) (hB : IsOpen B)
       ?_⟩
   refine
     vk (U := Subtype.val ⁻¹' A) (V := Subtype.val ⁻¹' B)
-      (hA.preimage continuous_subtype_val) (hB.preimage continuous_subtype_val)
-      (eq_univ_of_forall fun x => x.2) ⟨ha, hb⟩
+      (hA.preimage continuous_subtypeVal) (hB.preimage continuous_subtypeVal)
+      (eq_univ_of_forall fun x => x.property) ⟨ha, hb⟩
       (hc.preimage_coe (inter_subset_left.trans subset_union_left)) fun γ hγ => ?_
   rcases hγ with hγ | hγ
   · exact

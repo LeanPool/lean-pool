@@ -45,10 +45,10 @@ theorem measurable_entryEnd : Measurable (entryEnd (d := d)) := by
   have h1 : Measurable fun e : CycEntry ℕ d => (⌈e.len.toNNReal⌉₊ : ℕ) := by
     refine (Nat.measurable_ceil (R := ℝ≥0)).comp ?_
     exact ENNReal.measurable_toNNReal.comp
-      (CPath.measurable_len.comp (measurable_subtype_coe.comp measurable_snd))
+      (CPath.measurable_len.comp (measurable_subtypeVal.comp measurable_snd))
   have h2 : Measurable fun q : CycEntry ℕ d × ℕ => q.1.path.fn (q.2 : ℝ≥0) :=
     measurable_from_prod_countable_left fun n =>
-      (CPath.measurable_eval (n : ℝ≥0)).comp (measurable_subtype_coe.comp measurable_snd)
+      (CPath.measurable_eval (n : ℝ≥0)).comp (measurable_subtypeVal.comp measurable_snd)
   exact h2.comp (measurable_id.prodMk h1)
 
 theorem measurable_recZ (junk : CycEntry ℕ d) : Measurable (recZ junk) := by
@@ -61,7 +61,7 @@ theorem measurable_recZ (junk : CycEntry ℕ d) : Measurable (recZ junk) := by
     exact this.comp (measurable_id.prodMk hn)
   refine hn.prodMk ((measurable_entryEnd.comp hcoord).prodMk ?_)
   exact measurable_coe_nnreal_real.comp (ENNReal.measurable_toNNReal.comp
-    (CPath.measurable_len.comp (measurable_subtype_coe.comp (measurable_snd.comp hcoord))))
+    (CPath.measurable_len.comp (measurable_subtypeVal.comp (measurable_snd.comp hcoord))))
 
 variable {β : ℝ} [Fact (0 < β)] {ν : Measure (ℕ × RingSpace d β)}
 

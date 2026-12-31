@@ -805,7 +805,7 @@ private theorem exists_minimal_edge_pair_ne {h : ℕ} {α : CollisionPair h}
   classical
   let T := A.image Prod.fst
   have hTne : T.Nonempty := by
-    rcases Finset.nonempty_iff_ne_empty.mpr hne with ⟨e, he⟩
+    rcases Finset.ne_empty_iff_nonempty.mp hne with ⟨e, he⟩
     exact ⟨e.1, Finset.mem_image.mpr ⟨e, he, rfl⟩⟩
   let t := T.min' hTne
   have htT : t ∈ T := Finset.min'_mem T hTne

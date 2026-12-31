@@ -36,7 +36,7 @@ theorem exists_dense_directions_from_left
     (D : ℕ → InteriorDirection) (hDense : DenseRange D)
     (ξ : InteriorDirection) :
     ∃ i : ℕ → ℕ,
-      (∀ n, (D (i n)).1.1 < ξ.1.1) ∧
+      (∀ n, (D (i n)).val.1 < ξ.val.1) ∧
       Tendsto (fun n => D (i n)) atTop (𝓝 ξ) := by
   -- Choose explicit comparison directions that approach ξ from the left.
   obtain ⟨l, _, hside, hl, _⟩ :=
@@ -49,8 +49,8 @@ theorem exists_dense_directions_from_left
     simpa only [radius] using
       (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ))
   let U (n : ℕ) : Set InteriorDirection :=
-    {ζ | ζ.1.1 < ξ.1.1} ∩ Metric.ball (l n) (radius n)
-  have hcoord : Continuous (fun ζ : InteriorDirection => ζ.1.1) := by
+    {ζ | ζ.val.1 < ξ.val.1} ∩ Metric.ball (l n) (radius n)
+  have hcoord : Continuous (fun ζ : InteriorDirection => ζ.val.1) := by
     fun_prop
   have hOpen (n : ℕ) : IsOpen (U n) :=
     (isOpen_Iio.preimage hcoord).inter Metric.isOpen_ball
@@ -77,7 +77,7 @@ theorem exists_dense_directions_from_right
     (D : ℕ → InteriorDirection) (hDense : DenseRange D)
     (ξ : InteriorDirection) :
     ∃ i : ℕ → ℕ,
-      (∀ n, ξ.1.1 < (D (i n)).1.1) ∧
+      (∀ n, ξ.val.1 < (D (i n)).val.1) ∧
       Tendsto (fun n => D (i n)) atTop (𝓝 ξ) := by
   exact LPP.Busemann.exists_dense_directions_from_right D hDense ξ
 
@@ -89,8 +89,8 @@ theorem exists_dense_directions_from_both_sides
     (D : ℕ → InteriorDirection) (hDense : DenseRange D)
     (ξ : InteriorDirection) :
     ∃ iLeft iRight : ℕ → ℕ,
-      (∀ n, (D (iLeft n)).1.1 < ξ.1.1) ∧
-      (∀ n, ξ.1.1 < (D (iRight n)).1.1) ∧
+      (∀ n, (D (iLeft n)).val.1 < ξ.val.1) ∧
+      (∀ n, ξ.val.1 < (D (iRight n)).val.1) ∧
       Tendsto (fun n => D (iLeft n)) atTop (𝓝 ξ) ∧
       Tendsto (fun n => D (iRight n)) atTop (𝓝 ξ) := by
   -- Choose a sequence on each side using the one-sided results.

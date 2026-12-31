@@ -55,9 +55,9 @@ theorem secondMoment_quenched_of_moments (M : ABKModel d) (cstar t C0 : ℝ)
     (hEBnn : ∀ n eta, 0 ≤ EB n eta)
     (hexitProbability : 0 ≤ exitProbability)
     (hscaleSq : 0 ≤ ((3 : ℝ) ^
-      (confinementScale S L omega.1)) ^ (2 : ℕ))
+      (confinementScale S L omega.val)) ^ (2 : ℕ))
     (hsigmaTime_le : (d : ℝ) * (sigmaBar * t) ≤
-      ((3 : ℝ) ^ (confinementScale S L omega.1)) ^ (2 : ℕ))
+      ((3 : ℝ) ^ (confinementScale S L omega.val)) ^ (2 : ℕ))
     (hC3 : letI := (streamExhaustionTailInput M omega).toOnePointRegular.metricSpace
       letI := (streamExhaustionTailInput M omega).toOnePointRegular.completeSpace
       ∀ i : Fin d,
@@ -65,13 +65,13 @@ theorem secondMoment_quenched_of_moments (M : ABKModel d) (cstar t C0 : ℝ)
               (fun z => c z * quadraticObservable (basisVec i) z)
               (path (ContinuousPath.exitTimeTrunc
                 (((↑) : Vec d → OnePoint (Vec d)) ''
-                  cubeSetAt (0 : Vec d) (confinementScale S L omega.1))
+                  cubeSetAt (0 : Vec d) (confinementScale S L omega.val))
                 t.toNNReal path))
           ∂((streamExhaustionTailInput M omega).wholeSpaceProcess
               ((0 : Vec d) : OnePoint (Vec d)))) -
             (2 * sigmaBar) * (t.toNNReal : ℝ)| ≤
-          Ccube * ((3 : ℝ) ^ (confinementScale S L omega.1)) ^ (2 : ℕ) *
-              EB (confinementScale S L omega.1) omega.1 +
+          Ccube * ((3 : ℝ) ^ (confinementScale S L omega.val)) ^ (2 : ℕ) *
+              EB (confinementScale S L omega.val) omega.val +
             2 * (sigmaBar * (t.toNNReal : ℝ)) * exitProbability)
     (hQmeas : ∀ i : Fin d,
       Measurable fun z => c z * quadraticObservable (basisVec i) z)
@@ -85,16 +85,16 @@ theorem secondMoment_quenched_of_moments (M : ABKModel d) (cstar t C0 : ℝ)
         (∫ path, onePointRealExtension (fun z => c z * vecNormSq z)
             (path (ContinuousPath.exitTimeTrunc
               (((↑) : Vec d → OnePoint (Vec d)) ''
-                cubeSetAt (0 : Vec d) (confinementScale S L omega.1))
+                cubeSetAt (0 : Vec d) (confinementScale S L omega.val))
               t.toNNReal path))
           ∂((streamExhaustionTailInput M omega).wholeSpaceProcess
               ((0 : Vec d) : OnePoint (Vec d))))) ≤
         Cremove * M.gamma ^ (50 : ℕ) *
-          ((3 : ℝ) ^ (confinementScale S L omega.1)) ^ (2 : ℕ))
+          ((3 : ℝ) ^ (confinementScale S L omega.val)) ^ (2 : ℕ))
     (hprofile : |(d : ℝ) * intrinsicScale M.nu cstar M.gamma t ^ 2 -
         (d : ℝ) * (sigmaBar * t)| ≤
       Cscale * Real.sqrt M.gamma * |Real.log M.gamma| *
-        ((3 : ℝ) ^ (confinementScale S L omega.1)) ^ (2 : ℕ))
+        ((3 : ℝ) ^ (confinementScale S L omega.val)) ^ (2 : ℕ))
     (hearlyExit : exitProbability ≤ M.gamma ^ (100 : ℕ))
     (hCstopped : (d : ℝ) * Ccube ≤ C0)
     (hCtail : Cremove + 2 + 2 * Cscale ≤ C0) :
@@ -104,16 +104,16 @@ theorem secondMoment_quenched_of_moments (M : ABKModel d) (cstar t C0 : ℝ)
           ∂((streamExhaustionTailInput M omega).wholeSpaceProcess
               ((0 : Vec d) : OnePoint (Vec d)))) -
         2 * (d : ℝ) * intrinsicScale M.nu cstar M.gamma t ^ 2|) ≤
-      C0 * (EB (confinementScale S L omega.1) omega.1 +
+      C0 * (EB (confinementScale S L omega.val) omega.val +
         Real.sqrt M.gamma * |Real.log M.gamma|) *
-          ((3 : ℝ) ^ (confinementScale S L omega.1)) ^ 2 := by
+          ((3 : ℝ) ^ (confinementScale S L omega.val)) ^ 2 := by
   let input := streamExhaustionTailInput M omega
   let instMetric : MetricSpace (OnePoint (Vec d)) := input.toOnePointRegular.metricSpace
   let instComplete : CompleteSpace (OnePoint (Vec d)) :=
     input.toOnePointRegular.completeSpace
-  let m := confinementScale S L omega.1
+  let m := confinementScale S L omega.val
   let scaleSq : ℝ := ((3 : ℝ) ^ m) ^ (2 : ℕ)
-  let err : ℝ := EB m omega.1
+  let err : ℝ := EB m omega.val
   let stoppedSecondMoment : ℝ :=
     ∫ path, onePointRealExtension (fun z => c z * vecNormSq z)
         (path (ContinuousPath.exitTimeTrunc
@@ -156,11 +156,11 @@ theorem secondMoment_quenched_of_moments (M : ABKModel d) (cstar t C0 : ℝ)
             ∂(streamExhaustionTailInput M omega).wholeSpaceProcess
                 ((0 : Vec d) : OnePoint (Vec d))) -
             (d : ℝ) * (2 * sigmaBar * t)| := by congr 1; ring
-      _ ≤ (d : ℝ) * (Ccube * ((3 : ℝ) ^ m) ^ (2 : ℕ) * EB m omega.1 +
+      _ ≤ (d : ℝ) * (Ccube * ((3 : ℝ) ^ m) ^ (2 : ℕ) * EB m omega.val +
             2 * (sigmaBar * t) * exitProbability) := by
         simp only [htNN] at hsum
         exact hsum
-      _ = ((d : ℝ) * Ccube) * ((3 : ℝ) ^ m) ^ (2 : ℕ) * EB m omega.1 +
+      _ = ((d : ℝ) * Ccube) * ((3 : ℝ) ^ m) ^ (2 : ℕ) * EB m omega.val +
             2 * ((d : ℝ) * (sigmaBar * t)) * exitProbability := by ring
   have hraw := abs_fullSecondMoment_sub_two_mul_intrinsicSq_le_of_components
     M.shellPrefix.gamma_pos hgamma4 hscaleSq hsigmaTime_le hCremove hexitProbability
@@ -194,11 +194,11 @@ theorem meanSq_quenched_of_moments (M : ABKModel d) (t C0 : ℝ)
     (stoppedMean : Vec d) (Cstopped Cremove : ℝ)
     (hgamma4 : M.gamma ≤ 1 / 4)
     (hscaleSq : 0 ≤ ((3 : ℝ) ^
-      (confinementScale S L omega.1)) ^ (2 : ℕ))
+      (confinementScale S L omega.val)) ^ (2 : ℕ))
     (hCremove : 0 ≤ Cremove)
     (hC5 : vecNormSq stoppedMean ≤
-      Cstopped * ((3 : ℝ) ^ (confinementScale S L omega.1)) ^ (2 : ℕ) *
-        EB (confinementScale S L omega.1) omega.1 ^ (2 : ℕ))
+      Cstopped * ((3 : ℝ) ^ (confinementScale S L omega.val)) ^ (2 : ℕ) *
+        EB (confinementScale S L omega.val) omega.val ^ (2 : ℕ))
     (hC4 : letI := (streamExhaustionTailInput M omega).toOnePointRegular.metricSpace
       letI := (streamExhaustionTailInput M omega).toOnePointRegular.completeSpace
       vecNormSq
@@ -206,22 +206,22 @@ theorem meanSq_quenched_of_moments (M : ABKModel d) (t C0 : ℝ)
             ∂((streamExhaustionTailInput M omega).wholeSpaceProcess
                 ((0 : Vec d) : OnePoint (Vec d)))) - stoppedMean) ≤
           Cremove * M.gamma ^ (100 : ℕ) *
-            ((3 : ℝ) ^ (confinementScale S L omega.1)) ^ (2 : ℕ))
+            ((3 : ℝ) ^ (confinementScale S L omega.val)) ^ (2 : ℕ))
     (hCstopped : 2 * Cstopped ≤ C0) (hCtail : 2 * Cremove ≤ C0) :
     (letI := (streamExhaustionTailInput M omega).toOnePointRegular.metricSpace
      letI := (streamExhaustionTailInput M omega).toOnePointRegular.completeSpace
      vecNormSq (∫ path, onePointRetract (0 : Vec d) (path t.toNNReal)
           ∂((streamExhaustionTailInput M omega).wholeSpaceProcess
               ((0 : Vec d) : OnePoint (Vec d))))) ≤
-      C0 * (EB (confinementScale S L omega.1) omega.1 ^ 2 +
+      C0 * (EB (confinementScale S L omega.val) omega.val ^ 2 +
         M.gamma ^ (80 : ℕ)) *
-          ((3 : ℝ) ^ (confinementScale S L omega.1)) ^ 2 := by
+          ((3 : ℝ) ^ (confinementScale S L omega.val)) ^ 2 := by
   let input := streamExhaustionTailInput M omega
   let instMetric : MetricSpace (OnePoint (Vec d)) := input.toOnePointRegular.metricSpace
   let instComplete : CompleteSpace (OnePoint (Vec d)) :=
     input.toOnePointRegular.completeSpace
-  let m := confinementScale S L omega.1
-  let err : ℝ := EB m omega.1
+  let m := confinementScale S L omega.val
+  let err : ℝ := EB m omega.val
   have hraw := vecNormSq_fullMean_le_of_stopped_and_removal
     M.shellPrefix.gamma_pos hgamma4 hscaleSq hCremove hC5 hC4
   have herrSq : 0 ≤ err ^ (2 : ℕ) := sq_nonneg err

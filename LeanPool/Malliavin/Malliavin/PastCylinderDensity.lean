@@ -174,7 +174,7 @@ theorem adaptedIndicator_pastCylinder_mem_closure
   rcases hs with ⟨C, hC, rfl⟩
   rcases (mem_measurableCylinders C).mp hC with ⟨I, A, hA, rfl⟩
   let L : W →L[ℝ] (I → ℝ) :=
-    ContinuousLinearMap.pi fun i ↦ coordinate i.1
+    ContinuousLinearMap.pi fun i ↦ coordinate i.val
   let ν : Measure (I → ℝ) := P.map L
   let _ : IsGaussian ν := by
     dsimp only [ν]
@@ -194,17 +194,17 @@ theorem adaptedIndicator_pastCylinder_mem_closure
       Set (lpMeas ℝ ℝ (𝓕 a) 2 P))
   refine Metric.mem_closure_iff.mpr fun ε hε ↦ ?_
   have hY : Y ∈ closure
-      (Set.range fun G : {G : (I → ℝ) → ℝ // IsSmoothBounded G} ↦ G.2.toLp ν) :=
+      (Set.range fun G : {G : (I → ℝ) → ℝ // IsSmoothBounded G} ↦ G.property.toLp ν) :=
     (denseRange_toLp ν) Y
   rcases Metric.mem_closure_iff.mp hY ε hε with ⟨g, ⟨G, rfl⟩, hdist⟩
   let e : Fin (Fintype.card I) ≃ I := (Fintype.equivFin I).symm
   let Q : (Fin (Fintype.card I) → ℝ) ≃L[ℝ] (I → ℝ) :=
     ContinuousLinearEquiv.piCongrLeft ℝ (fun _ : I ↦ ℝ) e
-  let f : (Fin (Fintype.card I) → ℝ) → ℝ := G.1 ∘ Q
+  let f : (Fin (Fintype.card I) → ℝ) → ℝ := G.val ∘ Q
   have hf : IsSmoothBounded f :=
-    G.2.comp_continuousLinearMap Q.toContinuousLinearMap
-  let t : Fin (Fintype.card I) → ℝ≥0 := fun j ↦ (e j).1
-  have ht : ∀ j, t j ≤ a := fun j ↦ (e j).1.2
+    G.property.comp_continuousLinearMap Q.toContinuousLinearMap
+  let t : Fin (Fintype.card I) → ℝ≥0 := fun j ↦ (e j).val
+  have ht : ∀ j, t j ≤ a := fun j ↦ (e j).val.property
   let Z := pastCylinderLpMeas hB coordinate coordinate_apply hsm hnat
     f hf.contDiff hf.bounded hf.bounded_fderiv t a ht
   refine ⟨Z, ?_, ?_⟩
@@ -212,25 +212,25 @@ theorem adaptedIndicator_pastCylinder_mem_closure
     apply Submodule.subset_span
     exact ⟨Fintype.card I, f, hf.contDiff, hf.bounded, hf.bounded_fderiv,
       t, ht, rfl⟩
-  · have hfun : (fun w ↦ f (fun j ↦ B (t j) w)) = G.1 ∘ L := by
+  · have hfun : (fun w ↦ f (fun j ↦ B (t j) w)) = G.val ∘ L := by
       funext w
       simp only [f, Function.comp_apply, t, L, ContinuousLinearMap.coe_pi',
         coordinate_apply]
-      apply congrArg G.1
-      have hy : (fun j ↦ coordinate (e j).1 w) =
-          Q.symm (fun i ↦ coordinate i.1 w) := by
+      apply congrArg G.val
+      have hy : (fun j ↦ coordinate (e j).val w) =
+          Q.symm (fun i ↦ coordinate i.val w) := by
         rfl
       rw [hy, Q.apply_symm_apply]
     have hZ : (Z : Lp ℝ 2 P) =
-        Lp.compMeasurePreserving L hmp (G.2.toLp ν) := by
+        Lp.compMeasurePreserving L hmp (G.property.toLp ν) := by
       let hG := isSmoothBounded_cylinder coordinate coordinate_apply
         f hf.contDiff hf.bounded hf.bounded_fderiv t
-      change hG.toLp P = Lp.compMeasurePreserving L hmp (G.2.toLp ν)
+      change hG.toLp P = Lp.compMeasurePreserving L hmp (G.property.toLp ν)
       unfold IsSmoothBounded.toLp
       rw [Lp.toLp_compMeasurePreserving]
       apply Lp.ext
       filter_upwards [MemLp.coeFn_toLp (hG.memLp P 2),
-        MemLp.coeFn_toLp ((G.2.memLp ν 2).comp_measurePreserving hmp)] with w hw₁ hw₂
+        MemLp.coeFn_toLp ((G.property.memLp ν 2).comp_measurePreserving hmp)] with w hw₁ hw₂
       rw [hw₁, hw₂]
       exact congrFun hfun w
     have hI :
@@ -345,7 +345,7 @@ theorem naturalItoDuality_natural
     {𝓕 : Filtration ℝ≥0 ‹MeasurableSpace W›}
     (hnat : 𝓕 = Filtration.natural B hsm)
     (F : D12 P) (U : PredictableProcessL2 𝓕 P) :
-    inner ℝ (F.1 - expectationL2 F.1) (naturalItoIntegral hB hsm hnat U) =
+    inner ℝ (F.val - expectationL2 F.val) (naturalItoIntegral hB hsm hnat U) =
       inner ℝ
         (predictableProjection 𝓕
           (Malliavin.timeDerivative hB coordinate coordinate_apply generated

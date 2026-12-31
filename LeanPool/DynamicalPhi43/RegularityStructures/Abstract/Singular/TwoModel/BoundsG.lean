@@ -57,13 +57,13 @@ theorem piBoundGrowth_modelSum (h₁ : M₁.IsPolyCompatible P) (h₂ : M₂.IsP
       C * (ρP x * t ^ ((structSumU P).deg s / parabolicSemigroup.order)) := fun C => by ring
   rw [e]
   rcases s with j | j
-  · have hj : 𝒯.deg j.1 < γ := hs
+  · have hj : 𝒯.deg j.val < γ := hs
     rw [Model.regPi, show ((modelSum (lam := lam) h₁ h₂).pi x (Pi.single (Sum.inl j) 1) :
-        ℝ → ParabolicSpace → ℝ) t x = lam⁻¹ * (M₁.regPi x (Pi.single j.1 1) t x -
-          M₂.regPi x (Pi.single j.1 1) t x) from coe_piSum_single_inl x j t x]
+        ℝ → ParabolicSpace → ℝ) t x = lam⁻¹ * (M₁.regPi x (Pi.single j.val 1) t x -
+          M₂.regPi x (Pi.single j.val 1) t x) from coe_piSum_single_inl x j t x]
     refine abs_inv_mul_le_growth hlam hw ?_ (le_max_right _ _)
     rw [← e]
-    exact hd j.1 hj t ht x
+    exact hd j.val hj t ht x
   · have hj : 𝒯.deg j < γ := hs
     rw [Model.regPi, show ((modelSum (lam := lam) h₁ h₂).pi x (Pi.single (Sum.inr j) 1) :
         ℝ → ParabolicSpace → ℝ) t x = M₂.regPi x (Pi.single j 1) t x from
@@ -91,18 +91,18 @@ theorem gammaBoundGrowth_modelSum (h₁ : M₁.IsPolyCompatible P) (h₂ : M₂.
     fun C => by ring
   rw [e, gammaMap_modelSum]
   rcases s with i | i <;> rcases r with j | j
-  · have hi : 𝒯.deg i.1 < γ := hs
-    have hj : 𝒯.deg j.1 < 𝒯.deg i.1 := hr
+  · have hi : 𝒯.deg i.val < γ := hs
+    have hj : 𝒯.deg j.val < 𝒯.deg i.val := hr
     rw [gammaSum_single_inl_inl]
     refine (?_ : _ ≤ CGam₁ * _).trans (mul_le_mul_of_nonneg_right (le_gamConstSum_left _ _ _ _) hw)
     rw [← e]
-    exact G₁.gammaBound i.1 j.1 hi hj x y
-  · have hi : 𝒯.deg i.1 < γ := hs
-    have hj : 𝒯.deg j < 𝒯.deg i.1 := hr
+    exact G₁.gammaBound i.val j.val hi hj x y
+  · have hi : 𝒯.deg i.val < γ := hs
+    have hj : 𝒯.deg j < 𝒯.deg i.val := hr
     rw [gammaSum_single_inl_inr]
     refine abs_inv_mul_le_growth hlam hw ?_ (le_gamConstSum_diff _ _ _ _)
     rw [← e]
-    exact hd i.1 j hi hj x y
+    exact hd i.val j hi hj x y
   · rw [gammaSum_single_inr_inl, abs_zero]
     exact mul_nonneg (gamConstSum_nonneg _ _ _ _) hw
   · have hi : 𝒯.deg i < γ := hs

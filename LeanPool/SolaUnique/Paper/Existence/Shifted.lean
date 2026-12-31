@@ -32,13 +32,13 @@ defining properties of `lift2` (`exists_dirichletEnergyLiftShift`, `IsEnergyLift
   `κ₀ ∈ L^{p'}(Ω)`. Moreover `a₀(x, 0) = 0` for a.e. `x ∈ Ω`.
 * "Consequently, (eq:shifted) has a renormalized solution in the sense of Definition `def:DMOP`."
 * "Let `v` be any such solution, let `β_m^±`, `m ∈ ℕ`, be the measures of Proposition `thm:DMOP`
-  (D-c)": every `v`, and every tuple `(G, ṽ, μ_d, μ_c^±, β^±)` with the properties of
+  (D-c)": every `v`, and every tuple `(G, v~, μ_d, μ_c^±, β^±)` with the properties of
   `thm:DMOP#fixed-height` (`thm_DMOP.fixed_height`): the capacitary decomposition, the truncation
-  representatives (`G = Dv`, `ṽ` the quasi continuous representative with values in `EReal`) and
+  representatives (`G = Dv`, `v~` the quasi continuous representative with values in `EReal`) and
   the level laws of (D-c). The level measures are indexed by real heights there; `β_m^±` is the
   value at the height `m`.
-* (eq:alpha-m): `α_m = 1_{|ṽ| < m} μ_d + β_m^+ − β_m^-`, `U_m = u₀ + T_m v`, `u = u₀ + v`. These are
-  arguments with their defining identities; `U_m` is any element of `W^{1,p}(Ω)` with value
+* (eq:alpha-m): `α_m = 1_{|v~| < m} μ_d + β_m^+ − β_m^-`, `U_m = u₀ + T_m v`, `u = u₀ + v`. These
+  are arguments with their defining identities; `U_m` is any element of `W^{1,p}(Ω)` with value
   `u₀ + T_m v`, for `m ≥ 1` (`T_0` is not defined). `u` enters through its formula, and its
   gradient `Du = Du₀ + Dv` through the gradient `G = Dv` of the representative tuple.
 * (sh1) for every `m ≥ 1`: `α_m` is an energy measure on `Ω` and `U_m` is the energy solution for

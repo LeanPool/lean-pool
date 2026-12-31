@@ -37,10 +37,10 @@ lemma Gridded.progression (h : Gridded F e q r) (b : Fin p) :
     Gridded F e q (Transport.progression F.realification p b r) := by
   intro α i
   rw [Transport.progression, F.realification.polynomialOrbitSubstitute_log, coefficients_substitute]
-  simp only [realCoords, map_sum, Finsupp.finsetSum_apply, Finset.mul_sum]
+  simp only [realCoords, map_sum, sum_apply, Finset.mul_sum]
   apply Whole.sum
   intro β _
-  rw [map_rat_smul, Finsupp.smul_apply, Rat.smul_def, mul_left_comm]
+  rw [map_rat_smul, smul_apply, Rat.smul_def, mul_left_comm]
   exact (affine_integral p b.val α β).mul (h β i)
 
 end Chowla.Transport

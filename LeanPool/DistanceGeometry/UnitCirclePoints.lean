@@ -193,7 +193,7 @@ theorem exists_unit_roots {σ w : ℂ} (hσ : ‖σ‖ < 1) (hw : ‖w‖ = 1) :
       have := norm_mul_exp_arg_mul_I w
       rwa [hw, ofReal_one, one_mul] at this
     have e2 : exp (F t * Complex.I) * exp (arg (g t) * Complex.I) ^ 2 = z ^ 3 := by
-      rw [hz, ← exp_nat_mul, ← exp_nat_mul, ← exp_add]
+      rw [hz, ← exp_natCast_mul, ← exp_natCast_mul, ← exp_add]
       congr 1; simp only [F]; push_cast; ring
     have e3 := norm_mul_exp_arg_mul_I (g t)
     have e4 : g t * conj (g t) = (‖g t‖ : ℂ) ^ 2 := by

@@ -64,7 +64,7 @@ theorem vectorDual_commutant_le (M : VonNeumannAlgebra H) (Ω : H)
   have hc : (R : H →L[ℂ] H) (S Ω) = S ((R : H →L[ℂ] H) Ω) := by
     simpa only [mul_apply_eq_comp] using congrArg
       (fun A : H →L[ℂ] H => A Ω)
-      ((VonNeumannAlgebra.mem_commutant_iff.mp hS) (R : H →L[ℂ] H) R.2)
+      ((VonNeumannAlgebra.mem_commutant_iff.mp hS) (R : H →L[ℂ] H) R.property)
   rw [he (S Ω), he Ω, hc, Complex.real_smul, ← Complex.ofReal_mul]
   apply Complex.real_le_real.mpr
   have hn := S.le_opNorm ((R : H →L[ℂ] H) Ω)

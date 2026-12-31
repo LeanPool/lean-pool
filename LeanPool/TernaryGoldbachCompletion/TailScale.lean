@@ -33,7 +33,7 @@ theorem tail_scale {N : ℝ} (hn : 0 < N) (hL : 56 ≤ Real.log N) :
   have hs : Real.sqrt N = Real.exp (L / 2) := by
     rw [Real.sqrt_eq_rpow, Real.rpow_def_of_pos hn]; congr 1; unfold L; ring
   have he : (27182818283 / 10000000000 : ℝ) ^ 28 ≤ Real.exp 28 := by
-    rw [show (28 : ℝ) = (28 : ℕ) * (1 : ℝ) by norm_num, Real.exp_nat_mul]
+    rw [show (28 : ℝ) = (28 : ℕ) * (1 : ℝ) by norm_num, Real.exp_natCast_mul]
     apply pow_le_pow_left₀ (by norm_num)
     linarith only [Real.exp_one_gt_d9]
   have hnum : (56 : ℝ) ^ 4 ≤ 0.00000681 * Real.exp 28 := by

@@ -901,7 +901,7 @@ theorem cellMean_box_bound [MeasurableSpace E] [BorelSpace E] [SecondCountableTo
       rw [iteratedFDeriv_const_of_ne hs.ne']
       rfl
     rw [h0]
-    simp only [iteratedFDeriv_fun_zero, Pi.zero_apply, norm_zero]
+    simp only [iteratedFDeriv_fun_zero, norm_zero]
     positivity
 
 /-- The fast divergence costs one fast order. -/

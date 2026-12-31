@@ -38,11 +38,11 @@ lemma exists_inf_trivialOn_le {H} (hH : H.IsOpen) : ∃ S : Finset _,
     Set.mem_iUnion, Set.mem_ofPred_eq, exists_prop, and_imp]
   use fun w _ ↦ (?_ ∘ @m (S \ {w, star w}) (Gf.exists_supportedOn_mul_trivialOn
     {w} · |>.rec ?_)) ?_ <;> grind [Gf.mem_trivialOn, Gf.mem_supportedOn,
-    Gf.atPlace_star_eq_one_iff, star_star, Subgroup.mem_inf, mul_mem, IsConcreteLE.le_iff]
+    Gf.atPlace_star_eq_one_iff, star_star, Subgroup.mem_inf, mul_mem, le_iff_mem_imp_mem]
 
 /-- A form f has Hecke polynomial P at a split place w if and only if K_w fixes f and there are
 scalars t_j with T_{w,j} f = t_j f for all j and P = Σ(−1)^j q_w^{j(j−1)/2} t_j X^{n−j}. -/
-lemma hasHeckePolyAt_iff {f w} hw {P} : HasHeckePolyAt f.1 w hw P ↔
+lemma hasHeckePolyAt_iff {f w} hw {P} : HasHeckePolyAt f.val w hw P ↔
   f ∈ sphericalAt (V.formTranslation κ) w ∧ ∃ t, P
   = heckePoly w.q (Fintype.card n) t ∧ ∀ j, heckeSplit (V.formTranslation κ) hw j f = t j • f := by
   simp only [HasHeckePolyAt, mem_levelSpace, MonoidHom.one_apply, one_smul, Subtype.forall,
@@ -63,7 +63,8 @@ under all T_{w,j} at split w with w, wBar ∉ S, is spanned by its elements that
 eigenvectors off S (`IsSphericalOff`). -/
 lemma le_span_isSphericalOff {S : Finset _} M (h : M ≤ levelSpace (V.formTranslation κ) (Kf .. ⊓
   Gf.trivialOn n S)) [Module.Finite ℂ M] (T : ∀ w hw, w ∉ S → star w ∉ S → ∀ j, ∀ f ∈ M, heckeSplit
-  (V.formTranslation κ) (w := w) hw j f ∈ M) : M ≤ .span ℂ {f ∈ M | ∃ P, IsSphericalOff S f.1 P} :=
+  (V.formTranslation κ) (w := w) hw j f ∈ M) : M ≤ .span ℂ {f ∈ M | ∃ P,
+  IsSphericalOff S f.val P} :=
   ((V.exists_isUnitary_formTranslation κ).choose_spec.le_span_hecke_eigenvectors (by grind
   [star_star]) (fun w (o : w.IsSplit ∧ _) ↦ h.trans (And.elim levelSpace_le_sphericalAt o.2)) (by
   tauto)).trans (Submodule.span_le.2 fun _ ⟨m, c, _⟩ ↦ by_cases (by aesop) (Submodule.subset_span
@@ -94,18 +95,19 @@ instance : IsSmoothRep (localFormRep V κ hw).ρ := ⟨fun x ↦ .mono ((((conti
       simp only [RingEquiv.toMulEquiv_eq_coe, MulEquiv.toMonoidHom_eq_coe, MonoidHom.coe_ofClass,
         RingEquiv.coe_coe_toMulEquiv_symm, Matrix.symm_reindexRingEquiv,
         Matrix.coe_reindexRingEquiv]
-      fun_prop))).1 _ x.2.1).mem_nhds (by simp)) fun _ ↦ Subtype.ext ∘ funext⟩
+      fun_prop))).isOpen_preimage _ x.property.1).mem_nhds (by simp)) fun _ ↦ Subtype.ext ∘ funext⟩
 
 instance : Module.Finite ℂ ((cyclicSpan (localFormRep V κ hw).ρ x).submoduleOf (levelSpace
   (localFormRep V κ hw).ρ proIwahori)) := .of_fg (fg_of_fg_map _ (by simp) ((Finite.iff_fg.1
-  (V.finite_formTranslation_levelSpace κ (offPartComap hw ⟨_, x.2.1⟩ ⊓ .comap _ (continuous_atPlace
+  (V.finite_formTranslation_levelSpace κ (offPartComap hw ⟨_,
+  x.property.1⟩ ⊓ .comap _ (continuous_atPlace
   w) (.comap (reindexGL (equivFin n)).toMonoidHom (.units_map _ (by
       simp only [RingEquiv.toMulEquiv_eq_coe, MulEquiv.toMonoidHom_eq_coe, MonoidHom.coe_ofClass,
         RingEquiv.coe_toMulEquiv, Matrix.coe_reindexRingEquiv]
       fun_prop)) ⟨_,
-  isOpen_proIwahori⟩)).2)).of_le (image_subset_iff.2 fun z h ⟨_, a, b⟩ ↦ (LinearMap.eqOn_span
+  isOpen_proIwahori⟩)).isOpen')).of_le (image_subset_iff.2 fun z h ⟨_, a, b⟩ ↦ (LinearMap.eqOn_span
   (eqOn_range.2 (by ext : 3; exact .trans (by simp [(commute_supportedOn_trivialOn
-  (atSplit_mem_supportedOn _ _) _).right_comm, ← mul_assoc]) (a _))) h).trans (z.2 ⟨_, b⟩))))
+  (atSplit_mem_supportedOn _ _) _).right_comm, ← mul_assoc]) (a _))) h).trans (z.property ⟨_, b⟩))))
 
 lemma isUnitary_localFormRep : IsUnitary (localFormRep V κ hw).ρ (V.exists_isUnitary_formTranslation
   κ).choose := (V.exists_isUnitary_formTranslation κ).choose_spec.imp id (by tauto)
@@ -113,9 +115,9 @@ lemma isUnitary_localFormRep : IsUnitary (localFormRep V κ hw).ρ (V.exists_isU
 /-- If a form x on V is an eigenform for the system P of Hecke polynomials, then so is every
 non-zero y in the span of the translates of x under the local group GL_n(E_w) at a split
 place w. -/
-lemma IsEigenform.of_mem_cyclicSpan {y P} (h : IsEigenform x.1 P) (hy :
+lemma IsEigenform.of_mem_cyclicSpan {y P} (h : IsEigenform x.val P) (hy :
   y ∈ cyclicSpan (localFormRep V κ hw).ρ x) (_ : y ≠ 0) : IsEigenform
-  y.1 P := by
+  y.val P := by
   refine ⟨by simpa, h.2.mp (.mono ((toFinite {w}).star.insert w).compl_mem_cofinite
     fun v hv atPlace prime ↦ ?_)⟩
   obtain ⟨split, specification⟩ := atPlace prime
@@ -152,7 +154,7 @@ lemma IsEigenform.of_mem_cyclicSpan {y P} (h : IsEigenform x.1 P) (hy :
 /-- At a split place w, a form x has Hecke polynomial P if and only if, in the local
 representation of GL_n(E_w) on forms, GL_n(O_w) fixes x, the j-th Hecke operator scales x by
 t_j, and P = Σ (−1)^j q_w^{j(j−1)/2} t_j X^{n−j}. -/
-lemma hasHeckePolyAt_iff_localFormRep {P} : HasHeckePolyAt x.1 w hw P ↔
+lemma hasHeckePolyAt_iff_localFormRep {P} : HasHeckePolyAt x.val w hw P ↔
   x ∈ levelSpace (localFormRep V κ hw).ρ (Kw ..) ∧
   ∃ t, P = heckePoly w.q (card n) t ∧ ∀ j, heckeGL (localFormRep V κ hw).ρ j x = t j • x := by
   rw [hasHeckePolyAt_iff, mem_sphericalAt_iff, and_congr_left', and_congr_right]

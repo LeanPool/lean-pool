@@ -907,13 +907,13 @@ theorem measurable_cutLetter {G : Type*} [NormedAddCommGroup G] [MeasurableSpace
     · change Measurable (fun s : Set.Icc s₀ s₁ => cutLetter s₀ s₁ L s X)
       have he : (fun s : Set.Icc s₀ s₁ => cutLetter s₀ s₁ L s X) =
           fun s : Set.Icc s₀ s₁ => L s X :=
-        funext fun s => cutLetter_of_mem L s.2 X
+        funext fun s => cutLetter_of_mem L s.property X
       rw [he]
       exact hLm X
     · change Measurable (fun s : ((Set.Icc s₀ s₁)ᶜ : Set ℝ) => cutLetter s₀ s₁ L s X)
       have he : (fun s : ((Set.Icc s₀ s₁)ᶜ : Set ℝ) => cutLetter s₀ s₁ L s X) =
           fun _ => (0 : G) :=
-        funext fun s => cutLetter_of_notMem L (show (s : ℝ) ∉ Set.Icc s₀ s₁ from s.2) X
+        funext fun s => cutLetter_of_notMem L (show (s : ℝ) ∉ Set.Icc s₀ s₁ from s.property) X
       rw [he]
       exact measurable_const
   have hu : Measurable (Function.uncurry fun (X : Vec 2) (s : ℝ) => cutLetter s₀ s₁ L s X) :=
@@ -968,9 +968,10 @@ theorem norm_iteratedFDeriv_const_smul_le (a : ℝ) (f : Vec 2 → G) (i : ℕ) 
     rw [h0, norm_zero]
     exact mul_nonneg (abs_nonneg a) (norm_nonneg _)
   · obtain ⟨g, hg⟩ : ∃ g : G ≃L[ℝ] G, ∀ y, g y = a • y :=
-      ⟨ContinuousLinearEquiv.equivOfInverse (a • ContinuousLinearMap.id ℝ G)
-        (a⁻¹ • ContinuousLinearMap.id ℝ G) (fun y => inv_smul_smul₀ ha y)
-        (fun y => smul_inv_smul₀ ha y), fun y => rfl⟩
+      ⟨ContinuousLinearEquiv.ofContinuousLinearMap (a • ContinuousLinearMap.id ℝ G)
+        (a⁻¹ • ContinuousLinearMap.id ℝ G)
+        (ContinuousLinearMap.ext fun y => smul_inv_smul₀ ha y)
+        (ContinuousLinearMap.ext fun y => inv_smul_smul₀ ha y), fun y => rfl⟩
     have hfun : (fun Y : Vec 2 => a • f Y) = (g : G → G) ∘ f :=
       funext fun Y => (hg (f Y)).symm
     have hder := g.iteratedFDeriv_comp_left (f := f) (x := X) (i := i)

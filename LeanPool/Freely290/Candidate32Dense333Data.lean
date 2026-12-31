@@ -29,9 +29,10 @@ def candidate32Dense333Matrix : Matrix (Fin 4) (Fin 4) ℤ :=
 /-- The candidate 32 dense 333 coeffs data used in the quadratic-form certificates. -/
 def candidate32Dense333Coeffs : CompactQuaternaryCoefficients :=
   ⟨1, 2, 5, 13, 0, 0, -3, -1, -4, 1⟩
-/-- The candidate 32 dense 333 coordinates data used in the quadratic-form certificates. -/
-def candidate32Dense333Coordinates : BitPlane.Vector :=
-  ⟨⟨[freelyPackedNat%[
+
+/-- Chunk 0 of the table `candidate32Dense333Coordinates`. -/
+def candidate32Dense333CoordinatesChunk0 : Words :=
+  [freelyPackedNat%[
       0x328538ea8a669ae3aaac0e468acec2,
       0x8e6ac42aff3aa28fffaeae2bb2eebb080f225ea81a8a4aae8a06aebab8ab4aca,
       0xba2d2ba3ebbace63b62aacabee2a7a8ae2ba8f6c5e8bed8ace28ae8a5fe80b26,
@@ -129,8 +130,11 @@ def candidate32Dense333Coordinates : BitPlane.Vector :=
             0x295004403535484200bb08a2d331e046e4010ff0cbc872d8669e7bbabfcfe53a,
             0x7d6d9c7f7f8cbe06eb59bf14816d40e4d20010ca07220829c3d1694060cb7e02,
             0xd5ff36faf9fc9e5c7b17cf16a9bf144000912082e9602818d7cbbdd6cb250000
-          ],
-        freelyPackedNat%[
+          ]]
+
+/-- Chunk 1 of the table `candidate32Dense333Coordinates`. -/
+def candidate32Dense333CoordinatesChunk1 : Words :=
+  [freelyPackedNat%[
             0x1450e0be57c8de5b8a20638b21d0caa,
             0x1300c0f97ca0162410100204c1247084cf5590291c89870d932d811a46801700,
             0x08aa0182037666b469206079c250a898ca811013185bc205244225e4436c089b,
@@ -243,9 +247,11 @@ def candidate32Dense333Coordinates : BitPlane.Vector :=
             0x00f10a25980b3ca48b34064f2c92cb30c00e785045861611204c2039c049d476,
             0x4004860a00b0c32c20884416482922db24004004000801801804820105148165,
             16 × 0x0000000000000000000000000000000000000000000000000000000000000000
-          ]],
-      []⟩,
-    ⟨[freelyPackedNat%[
+          ]]
+
+/-- Chunk 2 of the table `candidate32Dense333Coordinates`. -/
+def candidate32Dense333CoordinatesChunk2 : Words :=
+  [freelyPackedNat%[
         0x1210000140000828424000800108001,
         0x80000108b008a00000000800a010440012200060085004804800610040000004,
         0x4430400081080810e020a080900c040002a08000009400880040000000004000,
@@ -343,8 +349,11 @@ def candidate32Dense333Coordinates : BitPlane.Vector :=
             0x0090040100002480108061000c000400a0200400800020000480048000142008,
             0x80a0000880401400103400201080804000242000202000001412000020800400,
             0x500028000004000082a000000080040014806000002020002000000000000000
-          ],
-        freelyPackedNat%[
+          ]]
+
+/-- Chunk 3 of the table `candidate32Dense333Coordinates`. -/
+def candidate32Dense333CoordinatesChunk3 : Words :=
+  [freelyPackedNat%[
             0x108019000200082c4200008c4308021,
             0x008000083410082000000400a010408205001440005004800800011040010004,
             0x04120000810800d080202000000c80204280848200b0400004400000e4400080,
@@ -434,8 +443,11 @@ def candidate32Dense333Coordinates : BitPlane.Vector :=
             0x0400000000000000482000000000000000400000000000000100000420080000,
             0x0000000000000000000000004000000000000000000000000000004000000000,
             8 × 0x0000000000000000000000000000000000000000000000000000000000000000
-          ]],
-      [freelyPackedNat%[
+          ]]
+
+/-- Chunk 4 of the table `candidate32Dense333Coordinates`. -/
+def candidate32Dense333CoordinatesChunk4 : Words :=
+  [freelyPackedNat%[
           0x44c06c88dd304c3049cc4012cc0884,
           0x490f9064086546dc88f8e16c44a8a84c4854088d448d0869944a8aecaefe0c89,
           0x29480cc43ce58024015c484e29d228cc954d48380848a844983ce8cc088c0c40,
@@ -533,8 +545,11 @@ def candidate32Dense333Coordinates : BitPlane.Vector :=
             0x160012a814ea903c0e05020d2246038000043a0f6200165a281a31430940c436,
             0x2c0f48a53f858245000390c92a121f1a4041053d0c0e61aec2050975100a1a02,
             0x014604300fa0020614091021064a11f80037090721411e920c25022100000000
-          ],
-        freelyPackedNat%[
+          ]]
+
+/-- Chunk 5 of the table `candidate32Dense333Coordinates`. -/
+def candidate32Dense333CoordinatesChunk5 : Words :=
+  [freelyPackedNat%[
             0x823c2022401600184bdb72128f6d1c,
             0x79418235006153060301129641202a5dc8d5219f3605822b924d8a2b0f84dc02,
             0x988421863eb5462006135f4b0202481598421301394b86441036c1d0023d2a67,
@@ -626,8 +641,11 @@ def candidate32Dense333Coordinates : BitPlane.Vector :=
             0x1065800300000000000000008805044801000000201220000000001040000021,
             0x0000003000000000000000000000000000000000000000000000000000000000,
             7 × 0x0000000000000000000000000000000000000000000000000000000000000000
-          ]]⟩,
-    ⟨[],
+          ]]
+
+/-- Chunk 6 of the table `candidate32Dense333Coordinates`. -/
+def candidate32Dense333CoordinatesChunk6 : Signed :=
+  ⟨[],
       [freelyPackedNat%[
           0x1f9a792d438fcfadda4c6acecb0e4ed,
           0xa5c2eda8f5b9eee55534ede1f8d4d5aab7a8f463f871e485f8a4e5f0d411ecec,
@@ -790,8 +808,11 @@ def candidate32Dense333Coordinates : BitPlane.Vector :=
         freelyPackedNat%[
             0x400000000000000000000000,
             30 × 0x0000000000000000000000000000000000000000000000000000000000000000
-          ]]⟩,
-    ⟨[],
+          ]]⟩
+
+/-- Chunk 7 of the table `candidate32Dense333Coordinates`. -/
+def candidate32Dense333CoordinatesChunk7 : Signed :=
+  ⟨[],
       [freelyPackedNat%[
           0x800000200000080040000000000,
           0x0000020010000004000001000000400200000000000000010008000002000000,
@@ -824,7 +845,14 @@ def candidate32Dense333Coordinates : BitPlane.Vector :=
           0x0000000001000800000200000080000020010000000000000000800400000100,
           0x0000400000100080040000000000004002000000800000200000080040000000,
           0x0000000020010000004000001000000400200000080000000010008000802000
-        ]]⟩⟩
+        ]]⟩
+
+/-- The candidate 32 dense 333 coordinates data used in the quadratic-form certificates. -/
+def candidate32Dense333Coordinates : BitPlane.Vector :=
+  ⟨⟨candidate32Dense333CoordinatesChunk0 ++ candidate32Dense333CoordinatesChunk1, []⟩,
+   ⟨candidate32Dense333CoordinatesChunk2 ++ candidate32Dense333CoordinatesChunk3,
+    candidate32Dense333CoordinatesChunk4 ++ candidate32Dense333CoordinatesChunk5⟩,
+   candidate32Dense333CoordinatesChunk6, candidate32Dense333CoordinatesChunk7⟩
 /-- The candidate 32 dense 333 targets data used in the quadratic-form certificates. -/
 def candidate32Dense333Targets : Words :=
   [freelyPackedNat%[

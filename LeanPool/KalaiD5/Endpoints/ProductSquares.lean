@@ -445,7 +445,7 @@ theorem CentralAt.simpleRidgeCount_le_two_mul_natCard_nontriangular
   -- the choice `R ↦ C_R`
   have hex : ∀ R : {R : Face X // R.rank = 4 ∧ R ≤ F ∧
       ∀ G : Face X, G.rank = 5 → R ≤ G → G ≠ F → charge (G : Set E) = 0},
-      ∃ C : Face X, C.rank = 3 ∧ C ≤ R.1 ∧ (extremePoints ℝ (C : Set E)).ncard = 4 ∧
+      ∃ C : Face X, C.rank = 3 ∧ C ≤ R.val ∧ (extremePoints ℝ (C : Set E)).ncard = 4 ∧
         facetMult X (C : Set E) ≠ 3 := by
     rintro ⟨R, hR, hRF, hsimple⟩
     obtain ⟨G, ⟨hG, hRG, hGF⟩, -⟩ := CentralAt.existsUnique_ridge_neighbour hX hfull
@@ -457,7 +457,7 @@ theorem CentralAt.simpleRidgeCount_le_two_mul_natCard_nontriangular
       ∀ G : Face X, G.rank = 5 → R ≤ G → G ≠ F → charge (G : Set E) = 0} →
       {C : Face X // C.rank = 3 ∧ C ≤ F ∧ (extremePoints ℝ (C : Set E)).ncard = 4 ∧
         facetMult X (C : Set E) ≠ 3} := fun R ↦
-    ⟨f R, (hf R).1, (hf R).2.1.trans R.2.2.1, (hf R).2.2.1, (hf R).2.2.2⟩
+    ⟨f R, (hf R).1, (hf R).2.1.trans R.property.2.1, (hf R).2.2.1, (hf R).2.2.2⟩
   have := Fintype.ofFinite {R : Face X // R.rank = 4 ∧ R ≤ F ∧
       ∀ G : Face X, G.rank = 5 → R ≤ G → G ≠ F → charge (G : Set E) = 0}
   have := Fintype.ofFinite {C : Face X // C.rank = 3 ∧ C ≤ F ∧
@@ -468,19 +468,19 @@ theorem CentralAt.simpleRidgeCount_le_two_mul_natCard_nontriangular
   refine Finset.card_le_mul_card_image_of_maps_to (f := g) (fun _ _ ↦ Finset.mem_univ _) 2
     fun C _ ↦ ?_
   -- a fibre of `g` lies in the two ridges of `F` through the square `C`
-  obtain ⟨hIoo, -⟩ := Face.ncard_Ioo_eq_two hX C.2.2.1 (by rw [hF, C.2.1])
+  obtain ⟨hIoo, -⟩ := Face.ncard_Ioo_eq_two hX C.property.2.1 (by rw [hF, C.property.1])
   rw [← hIoo, ← ncard_coe_finset]
-  refine ncard_le_ncard_of_injOn (fun R ↦ R.1) (fun R hR ↦ ?_) Subtype.val_injective.injOn
+  refine ncard_le_ncard_of_injOn (fun R ↦ R.val) (fun R hR ↦ ?_) Subtype.val_injective.injOn
   have hgR : g R = C := (Finset.mem_filter.1 (Finset.mem_coe.1 hR)).2
-  have hCR : C.1 ≤ R.1 := by
+  have hCR : C.val ≤ R.val := by
     rw [← hgR]
     exact (hf R).2.1
-  refine ⟨lt_of_le_of_ne hCR fun h ↦ ?_, lt_of_le_of_ne R.2.2.1 fun h ↦ ?_⟩
-  · have h3 := C.2.1
-    have h4 := R.2.1
+  refine ⟨lt_of_le_of_ne hCR fun h ↦ ?_, lt_of_le_of_ne R.property.2.1 fun h ↦ ?_⟩
+  · have h3 := C.property.1
+    have h4 := R.property.1
     rw [h] at h3
     omega
-  · have h4 := R.2.1
+  · have h4 := R.property.1
     rw [h, hF] at h4
     omega
 

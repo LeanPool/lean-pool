@@ -212,14 +212,18 @@ theorem finite_stateConstraint_solution (R : S → ℕ) (d : S) (k : ℕ)
     ext x
     by_cases hx : x ∈ H
     · have heq := hn ⟨x, hx⟩
-      by_cases hx1 : (1 : S) = x <;>
-        simpa [A, u, Finsupp.coe_finsetSum, Finset.sum_apply,
-          Finsupp.smul_apply, nsmul_eq_mul, zsmul_eq_mul, Finsupp.single_apply, hx1] using heq
+      by_cases hx1 : (1 : S) = x
+      · simpa [A, u, FunLike.coe_sum, Finset.sum_apply,
+          smul_apply, nsmul_eq_mul, zsmul_eq_mul, Finsupp.single_apply, hx1] using heq
+      · have hx1' : x ≠ (1 : S) := Ne.symm hx1
+        simpa [A, u, FunLike.coe_sum, Finset.sum_apply,
+          smul_apply, nsmul_eq_mul, zsmul_eq_mul, Finsupp.single_apply, hx1,
+          hx1'] using heq
     · have hz : ∀ i, stateConstraintVector R d k (cs i) x = 0 := by
         intro i
         apply Finsupp.notMem_support_iff.mp
         exact fun h ↦ hx (hH i h)
-      simp only [Finsupp.coe_finsetSum, Finset.sum_apply, Finsupp.smul_apply,
+      simp only [FunLike.coe_sum, Finset.sum_apply, smul_apply,
         hz, smul_zero, Finset.sum_const_zero]
       have hx1 : x ≠ 1 := by
         rintro rfl

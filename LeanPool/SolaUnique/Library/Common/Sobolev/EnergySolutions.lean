@@ -96,7 +96,8 @@ theorem continuous_flux_pairing_along_line {Ω : TopologicalSpace.Opens (Fin n �
     (Lp.memLp G).norm.add ((Lp.memLp H).norm.const_mul _)
   have hRp : MemLp (fun x => ‖R x‖ ^ (p - 1)) (ENNReal.ofReal (p / (p - 1)))
       (volume.restrict (Ω : Set (Fin n → ℝ))) := by
-    have h := hR.norm_rpow_div (ENNReal.ofReal (p - 1))
+    have h := hR.norm_rpow_div (q := ENNReal.ofReal (p - 1))
+      (.inr (ENNReal.ofReal_pos.2 (by linarith)).ne') ENNReal.ofReal_ne_top
     rw [ENNReal.toReal_ofReal hp1.le, ← ENNReal.ofReal_div_of_pos hp1] at h
     exact h
   have hB : Integrable (fun x => (c₁ * ‖R x‖ ^ (p - 1) + a₁ x) * ‖W x‖)
@@ -374,7 +375,8 @@ theorem exists_dual_of_flux {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {p : �
     exact hc.comp_aestronglyMeasurable hAm
   have hpow : MemLp (fun x => ‖T.grad x‖ ^ (p - 1)) (ENNReal.ofReal (p / (p - 1)))
       (volume.restrict (Ω : Set (Fin n → ℝ))) := by
-    have h := (Lp.memLp T.grad).norm_rpow_div (ENNReal.ofReal (p - 1))
+    have h := (Lp.memLp T.grad).norm_rpow_div (q := ENNReal.ofReal (p - 1))
+      (.inr (ENNReal.ofReal_pos.2 (by linarith)).ne') ENNReal.ofReal_ne_top
     rw [ENNReal.toReal_ofReal hp1.le, ← ENNReal.ofReal_div_of_pos hp1] at h
     exact h
   have hbd : MemLp (fun x => c₁ * ‖T.grad x‖ ^ (p - 1) + a₁ x) (ENNReal.ofReal (p / (p - 1)))

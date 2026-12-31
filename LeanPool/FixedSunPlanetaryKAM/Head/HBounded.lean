@@ -52,7 +52,7 @@ theorem isometry_ofReal_pi :
   refine Isometry.of_dist_eq fun J J' => ?_
   rw [dist_pi_def, dist_pi_def]
   norm_cast
-  exact congrArg _ (funext fun i => Complex.isometry_ofReal.nndist_eq _ _)
+  exact congrArg _ (funext fun i => Complex.isometry_ofReal.nnDist_eq _ _)
 
 /-- Blueprint `step:p4:hbdd-compact`: `Q` is closed. -/
 theorem isClosed_hbddCompact (B : Set (Fin n → ℝ)) (r₀ : ℝ) : IsClosed (hbddCompact B r₀) :=

@@ -1010,8 +1010,7 @@ private noncomputable abbrev scS135 (x : Fin 6 → ℝ) : ℝ :=
 
 private theorem fold_scoutHead31 (cTan : QR) (u0 u1 u2 u3 v0 v1 v2 v3 p0 p1 p2 p3 q0 q1 q2 q3 : QR)
     (acc0 : List ((Fin 6 → ℝ) → ℝ)) (hlen0 : acc0.length = 24) (hinv0 : LpPreludeInv acc0) :
-    ∃ mH : List ((Fin 6 → ℝ) → ℝ),
-      FoldI evalLpFunI
+    ∃ mH : List ((Fin 6 → ℝ) → ℝ), FoldI evalLpFunI
         [mk2 2 6 8, mk2 3 24 10, mk2 2 6 7, mk2 3 26 11, mk2 4 16 6, mk2 4 28 7, mk2 4 27 27, mk2 3
             29 30,
          mk2 4 16 6, mk2 4 32 8, mk2 4 25 25, mk2 3 33 34, mks 31 u0 u1 u2 u3, mks 35 v0 v1 v2 v3,
@@ -1021,13 +1020,11 @@ private theorem fold_scoutHead31 (cTan : QR) (u0 u1 u2 u3 v0 v1 v2 v3 p0 p1 p2 p
            = some (mH ++ acc0) ∧ mH.length = 31 ∧
       idxGetG (mH ++ acc0) 41 = some (fun _ => Real.sqrt (qrToQ cTan : ℝ)) ∧
       idxGetG (mH ++ acc0) 47 = some (fun x => Real.sqrt (1 + (qrToQ cTan : ℝ)) * ((x 0 * x 0 + x 2
-        * x 2 - x 4 * x 4) * scS126 x) -
-        (x 0 * x 0 + x 1 * x 1 - x 5 * x 5) * scS135 x) ∧
+        * x 2 - x 4 * x 4) * scS126 x) - (x 0 * x 0 + x 1 * x 1 - x 5 * x 5) * scS135 x) ∧
       idxGetG (mH ++ acc0) 50 = some (fun x => 2 * Real.sqrt (qrToQ cTan : ℝ) * (x 0 * x 1) * scS135
         x) ∧
       idxGetG (mH ++ acc0) 51 = some (fun x => Real.sqrt (1 + (qrToQ cTan : ℝ)) * ((x 0 * x 0 + x 1
-        * x 1 - x 5 * x 5) * scS135 x) -
-        (x 0 * x 0 + x 2 * x 2 - x 4 * x 4) * scS126 x) ∧
+        * x 1 - x 5 * x 5) * scS135 x) - (x 0 * x 0 + x 2 * x 2 - x 4 * x 4) * scS126 x) ∧
       idxGetG (mH ++ acc0) 54 = some (fun x => 2 * Real.sqrt (qrToQ cTan : ℝ) * (x 0 * x 2) * scS126
         x) := by
   have hcTanP1 : (qrToQ (cTan.add ⟨1, 0⟩) : ℝ) = 1 + (qrToQ cTan : ℝ) := by
@@ -1045,27 +1042,20 @@ private theorem fold_scoutHead31 (cTan : QR) (u0 u1 u2 u3 v0 v1 v2 v3 p0 p1 p2 p
       24 ≤ k → k < 24 + m.length → nthOptG m (m.length - 1 - (k - 24)) = some f →
       idxGetG (m ++ acc0) k = some f := by
     intro m k f h1 h2 hf; rw [idxG_app_ge hlen0 h1 h2]; exact hf
-  have hfold : ∃ mH : List ((Fin 6 → ℝ) → ℝ),
-      FoldI evalLpFunI
-        [mk2 2 6 8, mk2 3 24 10, mk2 2 6 7, mk2 3 26 11, mk2 4 16 6, mk2 4 28 7, mk2 4 27 27, mk2 3
-            29 30,
-         mk2 4 16 6, mk2 4 32 8, mk2 4 25 25, mk2 3 33 34, mks 31 u0 u1 u2 u3, mks 35 v0 v1 v2 v3,
-         mkc (cTan.add ⟨1, 0⟩), mks 38 p0 p1 p2 p3, mkc cTan, mks 40 q0 q1 q2 q3,
-         mk2 4 14 41, mk2 4 25 36, mk2 4 39 43, mk2 4 27 37, mk2 4 39 45, mk2 3 44 45,
-         mk2 4 0 1, mk2 4 42 48, mk2 4 49 37, mk2 3 46 43, mk2 4 0 2, mk2 4 42 52, mk2 4 53 36] ([]
-           ++ acc0) = some (mH ++ acc0) ∧
-      mH.length = 31 ∧
-      idxGetG (mH ++ acc0) 41 = some (fun _ => Real.sqrt (qrToQ cTan : ℝ)) ∧
-      idxGetG (mH ++ acc0) 47 = some (fun x => Real.sqrt (1 + (qrToQ cTan : ℝ)) * ((x 0 * x 0 + x 2
-        * x 2 - x 4 * x 4) * scS126 x) -
-        (x 0 * x 0 + x 1 * x 1 - x 5 * x 5) * scS135 x) ∧
-      idxGetG (mH ++ acc0) 50 = some (fun x => 2 * Real.sqrt (qrToQ cTan : ℝ) * (x 0 * x 1) * scS135
-        x) ∧
-      idxGetG (mH ++ acc0) 51 = some (fun x => Real.sqrt (1 + (qrToQ cTan : ℝ)) * ((x 0 * x 0 + x 1
-        * x 1 - x 5 * x 5) * scS135 x) -
-        (x 0 * x 0 + x 2 * x 2 - x 4 * x 4) * scS126 x) ∧
-      idxGetG (mH ++ acc0) 54 = some (fun x => 2 * Real.sqrt (qrToQ cTan : ℝ) * (x 0 * x 2) * scS126
-        x) := by
+  have hfold : ∃ mH : List ((Fin 6 → ℝ) → ℝ), FoldI evalLpFunI [mk2 2 6 8, mk2 3 24 10, mk2 2 6 7,
+      mk2 3 26 11, mk2 4 16 6, mk2 4 28 7, mk2 4 27 27, mk2 3 29 30, mk2 4 16 6, mk2 4 32 8, mk2 4
+      25 25, mk2 3 33 34, mks 31 u0 u1 u2 u3, mks 35 v0 v1 v2 v3, mkc (cTan.add ⟨1, 0⟩), mks 38 p0
+      p1 p2 p3, mkc cTan, mks 40 q0 q1 q2 q3, mk2 4 14 41, mk2 4 25 36, mk2 4 39 43, mk2 4 27 37,
+      mk2 4 39 45, mk2 3 44 45, mk2 4 0 1, mk2 4 42 48, mk2 4 49 37, mk2 3 46 43, mk2 4 0 2, mk2 4
+      42 52, mk2 4 53 36] ([] ++ acc0) = some (mH ++ acc0) ∧ mH.length = 31 ∧ idxGetG (mH ++ acc0)
+      41 = some (fun _ => Real.sqrt (qrToQ cTan : ℝ)) ∧ idxGetG (mH ++ acc0) 47 = some (fun x =>
+      Real.sqrt (1 + (qrToQ cTan : ℝ)) * ((x 0 * x 0 + x 2 * x 2 - x 4 * x 4) * scS126 x) -
+      (x 0 * x 0 + x 1 * x 1 - x 5 * x 5) * scS135 x) ∧ idxGetG (mH ++ acc0) 50 = some
+      (fun x => 2 * Real.sqrt (qrToQ cTan : ℝ) * (x 0 * x 1) * scS135 x) ∧ idxGetG (mH ++ acc0) 51
+      = some (fun x => Real.sqrt (1 + (qrToQ cTan : ℝ)) *
+      ((x 0 * x 0 + x 1 * x 1 - x 5 * x 5) * scS135 x) - (x 0 * x 0 + x 2 * x 2 - x 4 * x 4) *
+      scS126 x) ∧ idxGetG (mH ++ acc0) 54 = some
+      (fun x => 2 * Real.sqrt (qrToQ cTan : ℝ) * (x 0 * x 2) * scS126 x) := by
     let f24 : (Fin 6 → ℝ) → ℝ := fun x => x 0 * x 0 + x 2 * x 2
     let f25 : (Fin 6 → ℝ) → ℝ := fun x => f24 x - x 4 * x 4
     let f26 : (Fin 6 → ℝ) → ℝ := fun x => x 0 * x 0 + x 1 * x 1

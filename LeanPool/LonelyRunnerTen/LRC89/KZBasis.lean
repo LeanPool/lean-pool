@@ -1085,8 +1085,7 @@ theorem exists_kz_projected_basis {n : ℕ} (hn : 3 ≤ n)
           have hnot : ¬ (tailIdx s).val < r := by dsimp [tailIdx]; omega
           have hsub : (tailIdx s).val - r = s.val := by dsimp [tailIdx]; omega
           dsimp only [z']
-          simp only [hnot, ↓reduceDIte, Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
-          push_cast
+          simp only [hnot, ↓reduceDIte, Finset.sum_apply, Pi.smul_apply, smul_eq_mul]; push_cast
           refine Finset.sum_congr rfl fun t _ => ?_
           have hfin : (⟨(tailIdx s).val - r, by omega⟩ : Fin (d + 1)) = s := Fin.ext hsub
           rw [hfin]
@@ -1115,8 +1114,7 @@ theorem exists_kz_projected_basis {n : ℕ} (hn : 3 ≤ n)
         rw [← hidx0, hwVec'_ge 0]
         refine Finset.sum_congr rfl fun t _ => ?_
         rw [congrFun hU0 t]
-      have hbNew_ne0 : bNew ≠ 0 := by
-        intro h0
+      have hbNew_ne0 : bNew ≠ 0 := fun h0 => by
         have hΨ0 : Ψ (fun t => (aMin t : ℝ)) = 0 := by
           change Φ (gsResidual q bStar r (∑ t : Fin (d + 1), (aMin t : ℝ) • wVec (tailIdx t))) = 0
           rw [← hwVec'_r]
@@ -1299,8 +1297,8 @@ private theorem step_pos_rat_collision {n s : ℕ} (hn : 1 ≤ n)
   let Ψ0 : V →ₗ[ℚ] (Option ↥(Pᶜ) → ℚ) :=
     { toFun := fun u o =>
         match o with
-        | none => u.1 i0
-        | some k => u.1 k.1 - u.1 (rep (w k.1))
+        | none => u.val i0
+        | some k => u.val k.val - u.val (rep (w k.val))
       map_add' := fun u₁ u₂ => by
         ext o; cases o
         · simp
@@ -1321,8 +1319,8 @@ private theorem step_pos_rat_collision {n s : ℕ} (hn : 1 ≤ n)
     rw [hbot, finrank_bot] at hker_pos
     omega
   obtain ⟨uSub, hu_ker, hu_ne0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hker_ne_bot
-  set u0 : Fin n → ℚ := uSub.1
-  have hu0V : u0 ∈ V := uSub.2
+  set u0 : Fin n → ℚ := uSub.val
+  have hu0V : u0 ∈ V := uSub.property
   have hu0_ne0 : u0 ≠ 0 := fun h0 => hu_ne0 (Subtype.ext h0)
   have hu0_i0 : u0 i0 = 0 := congrFun (LinearMap.mem_ker.mp hu_ker) none
   have hu0_not_smul : ∀ μ : ℚ, u0 ≠ μ • w := by

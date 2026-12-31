@@ -75,7 +75,7 @@ theorem corFill_measure_not_short_path_le (F : Measure ℝ≥0) [IsProbabilityMe
         |k| ≤ 1 → corFillInterior k N p r m x → 1 ≤ m → 1 ≤ v → 0 ≤ d →
         ‖point y - point x‖ ≤ d → B * d + δ ≤ a * m →
         B * (Real.sqrt (d * v) + v + (1 + d) ^ (3 / 4 : ℝ)) ≤ δ →
-        P (corCheapPath (corFillEdges k N p r) x y (μ.1 (point (y - x)) + δ))ᶜ ≤
+        P (corCheapPath (corFillEdges k N p r) x y (μ.val (point (y - x)) + δ))ᶜ ≤
           ENNReal.ofReal (Real.exp (-v)) + ENNReal.ofReal (B * Real.exp (-(c * m))) := by
   have hW := (⟨hexp, hzero⟩ : AssumptionW 1 F)
   obtain ⟨a, c, K, ha, hc, hK, hkesten⟩ :=
@@ -96,16 +96,16 @@ theorem corFill_measure_not_short_path_le (F : Measure ℝ≥0) [IsProbabilityMe
     (1 + d) ^ (3 / 4 : ℝ))).trans hthreshold
   by_cases hxy : x = y
   · subst y
-    have hgood : corCheapPath (corFillEdges k N p r) x x (μ.1 (point (x - x)) + δ) = univ := by
+    have hgood : corCheapPath (corFillEdges k N p r) x x (μ.val (point (x - x)) + δ) = univ := by
       ext ω
       refine ⟨fun _ => mem_univ _, fun _ => ⟨.nil, SimpleGraph.Walk.IsPath.nil, corWalkIn.nil
         (corFillEdges k N p r) x, ?_⟩⟩
-      change (0 : ℝ) ≤ μ.1 (point (x - x)) + δ
+      change (0 : ℝ) ≤ μ.val (point (x - x)) + δ
       simpa only [sub_self, point_zero, map_zero, zero_add] using hδ
     rw [hgood, compl_univ, measure_empty]
     exact bot_le
   let n₀ := ‖point y - point x‖
-  let T := μ.1 (point (y - x)) + δ
+  let T := μ.val (point (y - x)) + δ
   let E := {ω | T < (passageTime ω x y : ℝ)}
   let G := {ω | ∃ (z : Vertex 1) (γ : (latticeGraph 1).Walk x z), γ.IsPath ∧
     m ≤ γ.length ∧ (walkCost ω γ : ℝ) ≤ a * γ.length}
@@ -124,13 +124,13 @@ theorem corFill_measure_not_short_path_le (F : Measure ℝ≥0) [IsProbabilityMe
     rw [← Real.sqrt_eq_rpow]
     exact Real.sqrt_le_sqrt (by linarith)
   have hmeanerr : (∫ ω, (passageTime ω x y : ℝ) ∂P) ≤
-      μ.1 (point (y - x)) + B * (1 + d) ^ (3 / 4 : ℝ) := by
+      μ.val (point (y - x)) + B * (1 + d) ^ (3 / 4 : ℝ) := by
     have hterm := mul_le_mul hroot hlog
       (Real.log_nonneg (by linarith [norm_nonneg (point y - point x)])) (by positivity)
     rw [mul_left_comm, ← Real.rpow_add (by linarith : 0 < 1 + d),
       show (1 / 2 + 1 / 4 : ℝ) = 3 / 4 by norm_num] at hterm
     have h := (hmean P hP μ hμ x y hxy).2
-    change _ ≤ μ.1 (point y - point x) + M * Real.sqrt n₀ * Real.log (2 + n₀) at h
+    change _ ≤ μ.val (point y - point x) + M * Real.sqrt n₀ * Real.log (2 + n₀) at h
     rw [← point_sub y x, mul_assoc] at h
     have h₁ := mul_le_mul_of_nonneg_left hterm hM.le
     have h₂ := mul_le_mul_of_nonneg_right hBM (Real.rpow_nonneg (by linarith : 0 ≤ 1 + d) (3 / 4))
@@ -140,7 +140,7 @@ theorem corFill_measure_not_short_path_le (F : Measure ℝ≥0) [IsProbabilityMe
     intro ω hω
     have hroot' := Real.sqrt_le_sqrt (mul_le_mul_of_nonneg_right hdist hv₀)
     have hcoef := mul_le_mul hBA (add_le_add_right hroot' v) (by positivity) hB.le
-    change μ.1 (point (y - x)) + δ < (passageTime ω x y : ℝ) at hω
+    change μ.val (point (y - x)) + δ < (passageTime ω x y : ℝ) at hω
     change A * (Real.sqrt (n₀ * v) + v) <
       |(passageTime ω x y : ℝ) - ∫ ω', (passageTime ω' x y : ℝ) ∂P|
     have habs := le_abs_self ((passageTime ω x y : ℝ) - ∫ ω', (passageTime ω' x y : ℝ) ∂P)

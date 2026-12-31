@@ -211,16 +211,16 @@ theorem exists_class_outer (hS : IsSurface S) (hd : χ.IsDisjoint)
   let Q : ColouredPainting χ := D.P.image α.symm hα.symm
   have hQ : IsColouredImage α.symm D.P Q := ColouredPainting.isImage_image _ _ _
   have I : IsColouredImage α Q D.P := hQ.symm
-  have hrange : range (fun x : connectedComponent y ↦ ψ x.1) = α ⁻¹' ⋂ p ∈ discPairs cap 𝓓,
+  have hrange : range (fun x : connectedComponent y ↦ ψ x.val) = α ⁻¹' ⋂ p ∈ discPairs cap 𝓓,
     Prod.snd p := by
-    have : range (fun x : connectedComponent y ↦ ψ x.1) = ψ '' connectedComponent y := by
+    have : range (fun x : connectedComponent y ↦ ψ x.val) = ψ '' connectedComponent y := by
       ext z
       simp
     rw [this, hy, iInter_discPairs]
     ext x
     simp [IsCappedSurface.ofHomeo]
   obtain ⟨_, hinter, hanc, hl⟩ := hQ.exists_feature_placement_data hαU hαV hK.inter hK.anchored
-  have hr : ∀ v, v ∈ Kc.U → v ∈ range (fun x : connectedComponent y ↦ ψ x.1) := fun v hv ↦ by
+  have hr : ∀ v, v ∈ Kc.U → v ∈ range (fun x : connectedComponent y ↦ ψ x.val) := fun v hv ↦ by
     rw [hrange]
     have hvK : α v ∈ K.U := hαU ▸ mem_image_of_mem _ hv
     rw [mem_preimage, iInter_discPairs]

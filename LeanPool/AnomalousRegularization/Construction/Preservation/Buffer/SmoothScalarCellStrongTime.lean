@@ -32,15 +32,15 @@ namespace AVRegularity.Construction.Preservation.Buffer
 variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerProductSpace ℝ (hr r)]
 
 theorem component_hilbert_dichotomy (S : Finset Comp) :
-    (∀ v : CompIn S, Subsingleton (hr v.1.root)) ∨
-      ∃ (v : CompIn S) (e : hr v.1.root), ‖e‖ = 1 := by
+    (∀ v : CompIn S, Subsingleton (hr v.val.root)) ∨
+      ∃ (v : CompIn S) (e : hr v.val.root), ‖e‖ = 1 := by
   classical
-  by_cases h : ∀ v : CompIn S, Subsingleton (hr v.1.root)
+  by_cases h : ∀ v : CompIn S, Subsingleton (hr v.val.root)
   · exact Or.inl h
   · push Not at h
     obtain ⟨v, hv⟩ := h
-    have componentNontrivial : Nontrivial (hr v.1.root) := hv
-    obtain ⟨e, he⟩ := exists_norm_eq (hr v.1.root) (by norm_num : (0 : ℝ) ≤ 1)
+    have componentNontrivial : Nontrivial (hr v.val.root) := hv
+    obtain ⟨e, he⟩ := exists_norm_eq (hr v.val.root) (by norm_num : (0 : ℝ) ≤ 1)
     exact Or.inr ⟨v, e, he⟩
 
 end AVRegularity.Construction.Preservation.Buffer
@@ -60,7 +60,7 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerPro
 
 omit [∀ (r : ℕ), BorelSpace (hr r)] [(r : ℕ) → MeasurableSpace (hr r)] in
 theorem weightedNorm_order_zero_radius {S : Finset Comp} (ρ R : ℝ)
-    (π w : CompIn S → ℝ) (f : ∀ v : CompIn S, TorusHk 0 (hr v.1.root)) :
+    (π w : CompIn S → ℝ) (f : ∀ v : CompIn S, TorusHk 0 (hr v.val.root)) :
     weightedNorm ρ π w f = weightedNorm R π w f := by
   unfold weightedNorm massNormSq
   simp only [factorialNormSq_zero_eq_derivative]
@@ -74,8 +74,8 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerPro
 
 omit [∀ (r : ℕ), BorelSpace (hr r)] [(r : ℕ) → MeasurableSpace (hr r)] in
 theorem weighted_buffer_readout {S : Finset Comp} (ρ : ℝ) (j : ℕ)
-    (π w : CompIn S → ℝ) (f : ∀ v : CompIn S, TorusHk 0 (hr v.1.root))
-    (W : ∀ v : CompIn S, TorusHk j (hr v.1.root))
+    (π w : CompIn S → ℝ) (f : ∀ v : CompIn S, TorusHk 0 (hr v.val.root))
+    (W : ∀ v : CompIn S, TorusHk j (hr v.val.root))
     (hW : Real.sqrt (massNormSq ρ (fun v => π v / w v ^ 2) (fun v => (W v).val)) ≤
       Real.sqrt (bufferEnergyCost j *
         massNormSq ρ (fun v => π v / w v ^ 2) (fun v => (f v).val))) :
@@ -116,17 +116,17 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerPro
 
 omit [∀ (r : ℕ), BorelSpace (hr r)] [(r : ℕ) → MeasurableSpace (hr r)] in
 theorem weightedNorm_zero {S : Finset Comp} (K : ℕ) (ρ : ℝ) (π w : CompIn S → ℝ) :
-    weightedNorm ρ π w (fun v => (0 : TorusHk K (hr v.1.root))) = 0 := by
+    weightedNorm ρ π w (fun v => (0 : TorusHk K (hr v.val.root))) = 0 := by
   unfold weightedNorm
-  rw [show (fun v : CompIn S => (0 : TorusHk K (hr v.1.root)).val) = 0 from rfl,
+  rw [show (fun v : CompIn S => (0 : TorusHk K (hr v.val.root)).val) = 0 from rfl,
     CycleJointProofs.massNormSq_zero, Real.sqrt_zero]
 
 omit [∀ (r : ℕ), BorelSpace (hr r)] [(r : ℕ) → MeasurableSpace (hr r)] in
 theorem subsingleton_carrier_buffer {S : Finset Comp}
-    (hS : ∀ v : CompIn S, Subsingleton (hr v.1.root))
+    (hS : ∀ v : CompIn S, Subsingleton (hr v.val.root))
     (K : ℕ) (ρ : ℝ) (π w : CompIn S → ℝ)
-    (U : ∀ v : CompIn S, TorusHk 0 (hr v.1.root)) :
-    ∃ W : ∀ v : CompIn S, TorusHk K (hr v.1.root),
+    (U : ∀ v : CompIn S, TorusHk 0 (hr v.val.root)) :
+    ∃ W : ∀ v : CompIn S, TorusHk K (hr v.val.root),
       (∀ v, truncateTorusHk (Nat.zero_le K) (W v) = U v) ∧ weightedNorm ρ π w W = 0 := by
   refine ⟨fun _ => 0, ?_, weightedNorm_zero K ρ π w⟩
   intro v
@@ -183,16 +183,16 @@ theorem native_context_sem_periodic
     (I : DerivativeWord2 (d - 1)) (c : Fin 2) (t : ℝ) (f : GenSort.Sem .ctx)
     (he : ∀ (ctx : StageCtx D bw j₀ G.level p) (X z : Vec 2),
       G.fam.flux p ctx v u γ d I t X z c =
-        if IsAdmissibleChain D bw j₀ G.level p.1
-            (ctx.1.recenter D (D.eps (G.level - 1) • X))
-        then f t (ctx.1.recenter D (D.eps (G.level - 1) • X)) z else 0)
+        if IsAdmissibleChain D bw j₀ G.level p.val
+            (ctx.val.recenter D (D.eps (G.level - 1) • X))
+        then f t (ctx.val.recenter D (D.eps (G.level - 1) • X)) z else 0)
     (Y : Vec 2) :
-    IsZ2Periodic (fun z => f t ⟨G.level - 1, [p.1], Y, []⟩ z) := by
-  let ch : RealChain := ⟨G.level - 1, [p.1], Y, []⟩
-  have ha : IsAdmissibleChain D bw j₀ G.level p.1 ch :=
-    nativeChain_isCarrier D bw j₀ G.level p.1 2 hi hj p.2 Y
+    IsZ2Periodic (fun z => f t ⟨G.level - 1, [p.val], Y, []⟩ z) := by
+  let ch : RealChain := ⟨G.level - 1, [p.val], Y, []⟩
+  have ha : IsAdmissibleChain D bw j₀ G.level p.val ch :=
+    nativeChain_isCarrier D bw j₀ G.level p.val 2 hi hj p.property Y
   let ctx : StageCtx D bw j₀ G.level p := ⟨ch, ha⟩
-  have hrec : ctx.1.recenter D (D.eps (G.level - 1) • (0 : Vec 2)) = ch := by
+  have hrec : ctx.val.recenter D (D.eps (G.level - 1) • (0 : Vec 2)) = ch := by
     simp only [ctx, ch, RealChain.recenter, smul_zero, add_zero]
     rfl
   have heq (z : Vec 2) : G.fam.flux p ctx v u γ d I t 0 z c = f t ch z := by
@@ -219,23 +219,23 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerPro
 
 theorem cascade_component_grade_le
     {P : ProvParams} {Mn : SuccMenu} {seed G : GenStage D hr Dm bw j₀}
-    (hseed : ∀ v : CompIn seed.comps, v.1.births = [])
+    (hseed : ∀ v : CompIn seed.comps, v.val.births = [])
     (hc : IsCascadeStage D P Mn seed G) (v : CompIn G.comps) :
-    compGrade v.1 ≤ Mn.H := by
+    compGrade v.val ≤ Mn.H := by
   induction hc with
   | seed =>
     simp only [compGrade, hseed v, List.length_nil]
     exact Nat.zero_le _
   | @step G G' _ _ _ =>
-    exact (Finset.mem_filter.mp v.2).2.1
+    exact (Finset.mem_filter.mp v.property).2.1
 
 theorem cascade_component_reserve_pos
     {P : ProvParams} {Mn : SuccMenu} {seed G : GenStage D hr Dm bw j₀}
-    (hseed : ∀ v : CompIn seed.comps, v.1.births = [])
+    (hseed : ∀ v : CompIn seed.comps, v.val.births = [])
     (hc : IsCascadeStage D P Mn seed G) (k : InvConsts)
     (hk : k.Hprod = k.G0 + Mn.H + 1) (v : CompIn G.comps) :
-    0 < compReserve k v.1 := by
-  have hgap := compReserve_ge_allocated_gap k Mn.H hk v.1
+    0 < compReserve k v.val := by
+  have hgap := compReserve_ge_allocated_gap k Mn.H hk v.val
     ((cascade_component_grade_le hseed hc v).trans (Nat.le_succ _))
   exact (by positivity : 0 < 1 / ((k.Hprod : ℝ) + 1)).trans_le hgap
 
@@ -258,22 +258,22 @@ theorem contextCertified_flux_time_measurable {k : InvConsts}
     (p : OddSlot) (ctx : StageCtx D b j₀ G.level p)
     (v u : CompIn G.comps) (γ : G.fam.Γ v u) (d : ℕ)
     (α : AVRegularity.Sobolev.DerivativeWord2 (d - 1)) (c : Fin 2) (X z : Vec 2) :
-    Measurable (fun t : ocPulseWindow D.α D.q D.Λ G.level p.1 =>
+    Measurable (fun t : ocPulseWindow D.α D.q D.Λ G.level p.val =>
       G.fam.flux p ctx v u γ d α t X z c) := by
   obtain ⟨_, _, _, hforms⟩ := hG v u γ
   obtain ⟨f, F, hslots, _⟩ := hforms d α c
   obtain ⟨_, hF, heq⟩ := hslots p
-  let ch := ctx.1.recenter D (D.eps (G.level - 1) • X)
-  by_cases hch : IsAdmissibleChain D b j₀ G.level p.1 ch
+  let ch := ctx.val.recenter D (D.eps (G.level - 1) • X)
+  by_cases hch : IsAdmissibleChain D b j₀ G.level p.val ch
   · have hm := holExtension_time_measurable hF ch hch z
-    have he : (fun t : ocPulseWindow D.α D.q D.Λ G.level p.1 =>
-        G.fam.flux p ctx v u γ d α t X z c) = (fun t : ocPulseWindow D.α D.q D.Λ G.level p.1 => f p
-          t ch z) := by
+    have he : (fun t : ocPulseWindow D.α D.q D.Λ G.level p.val =>
+        G.fam.flux p ctx v u γ d α t X z c) =
+        (fun t : ocPulseWindow D.α D.q D.Λ G.level p.val => f p t ch z) := by
       funext t
       simpa only [ch, ite_eq_left hch] using heq ctx t t.property X z
     rw [he]
     exact hm
-  · have he : (fun t : ocPulseWindow D.α D.q D.Λ G.level p.1 =>
+  · have he : (fun t : ocPulseWindow D.α D.q D.Λ G.level p.val =>
         G.fam.flux p ctx v u γ d α t X z c) = (fun _ => (0 : ℝ)) := by
       funext t
       simpa only [ch, ite_eq_right hch] using heq ctx t t.property X z
@@ -285,7 +285,7 @@ theorem contextCertified_flux_time_measurable_vec {k : InvConsts}
     (p : OddSlot) (ctx : StageCtx D b j₀ G.level p)
     (v u : CompIn G.comps) (γ : G.fam.Γ v u) (d : ℕ)
     (α : AVRegularity.Sobolev.DerivativeWord2 (d - 1)) (X z : Vec 2) :
-    Measurable (fun t : ocPulseWindow D.α D.q D.Λ G.level p.1 =>
+    Measurable (fun t : ocPulseWindow D.α D.q D.Λ G.level p.val =>
       G.fam.flux p ctx v u γ d α t X z) := by
   exact Measurable.of_eval (fun c =>
     contextCertified_flux_time_measurable hG p ctx v u γ d α c X z)
@@ -307,7 +307,7 @@ theorem measurable_weighted_local_field {S : Set ℝ} (hS : MeasurableSet S)
     (hf : Measurable (fun t : S => f t)) :
     Measurable (fun t => w t • f t) := by
   apply measurable_of_restrict_of_restrict_compl hS
-  · exact (hw.comp measurable_subtype_coe).smul hf
+  · exact (hw.comp measurable_subtypeVal).smul hf
   · have he : (fun t : (Sᶜ : Set ℝ) => w t • f t) = (fun _ => (0 : Vec 2)) := by
       funext t
       rw [hzero t t.property, zero_smul]
@@ -400,7 +400,7 @@ theorem weighted_dimFlux_joint_measurable_on_domain
     have hscaled : Measurable (fun t : Set.Icc tS tZ =>
         (ν * e ^ (d - 2)) • (F.weight p t •
           F.flux p c v u γ d I t (E⁻¹ • yz.1) yz.2)) :=
-      (hf.const_smul (ν * e ^ (d - 2))).comp measurable_subtype_coe
+      (hf.const_smul (ν * e ^ (d - 2))).comp measurable_subtypeVal
     simpa only [ChartedFamily.dimFlux, ChartedFamily.slowFlux, smul_smul,
       mul_comm] using hscaled
   exact (measurable_uncurry_of_continuous_of_measurable hc ht).comp measurable_swap
@@ -688,17 +688,17 @@ theorem native_weighted_dimFlux_joint_measurable
     Measurable (fun z : Set.Icc tS tZ × (Vec 2 × Vec 2) =>
       G.fam.weight p z.1 • G.fam.dimFlux ν e E p (G.actual p) v u γ d I
         z.1 z.2.1 z.2.2) := by
-  have hp : (G.fam.piece p).output = ocPulseWindow D.α D.q D.Λ G.level p.1 :=
+  have hp : (G.fam.piece p).output = ocPulseWindow D.α D.q D.Λ G.level p.val :=
     (hnat.1 p).2.1
   have hw : Measurable (G.fam.weight p) := by
-    have he : G.fam.weight p = ocCutoff D.α D.q D.Λ G.level p.1 :=
+    have he : G.fam.weight p = ocCutoff D.α D.q D.Λ G.level p.val :=
       funext (hnat.2.1 p)
     rw [he]
-    exact (CycleReference.ocCutoff_contDiff hΛ p.1).continuous.measurable
+    exact (CycleReference.ocCutoff_contDiff hΛ p.val).continuous.measurable
   apply weighted_dimFlux_joint_measurable_on_domain G.fam ν e E tS tZ n
     (G.innerDomain (Set.Icc tS tZ) mres) hs p (G.actual p) v u γ d I
     (fun t ht Y => G.innerDomain_native (Set.Icc tS tZ) mres p (hnat.2.2.1 p) hi hj t ht Y)
-    (S := ocPulseWindow D.α D.q D.Λ G.level p.1)
+    (S := ocPulseWindow D.α D.q D.Λ G.level p.val)
   · exact measurableSet_Icc
   · exact hw
   · intro t ht

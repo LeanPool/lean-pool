@@ -121,8 +121,8 @@ theorem smul_eq_map {G β : Type*} [Group G] [MulAction G β] [DecidableEq β] (
 /-- The equivalence `↥S ≃ ↥(g • S)` given by `g`. -/
 def eS {G β : Type*} [Group G] [MulAction G β] [DecidableEq β] (g : G) (S : Finset β) :
     S ≃ ↥(g • S) where
-  toFun u := ⟨g • u.val, smul_mem_smul_finset u.2⟩
-  invFun u := ⟨g⁻¹ • u.val, mem_smul_iff.1 u.2⟩
+  toFun u := ⟨g • u.val, smul_mem_smul_finset u.property⟩
+  invFun u := ⟨g⁻¹ • u.val, mem_smul_iff.1 u.property⟩
   left_inv u := Subtype.ext (inv_smul_smul g u.val)
   right_inv u := Subtype.ext (smul_inv_smul g u.val)
 

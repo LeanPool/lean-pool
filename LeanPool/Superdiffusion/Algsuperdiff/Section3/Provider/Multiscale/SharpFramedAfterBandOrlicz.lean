@@ -188,8 +188,9 @@ theorem probeSharpAfterBandBaseGoodMassScale_eq_profileHalf
     rw [← Real.rpow_add (by norm_num : (0 : ℝ) < 3), hheight, hD]
     congr 1
     ring
-  rw [probeSharpAfterBandBaseGoodMassScale,
-    probeSharpAfterBandExactScale_sq_eq_min M hL]
+  rw [probeSharpAfterBandBaseGoodMassScale]
+  dsimp only
+  rw [probeSharpAfterBandExactScale_sq_eq_min M hL]
   change
     probeSharpAfterBandGoodMassCoeff d n * (3 : ℝ) ^ (-(M.gamma * D)) *
         (waveSharpUpperConst d ^ 2 *

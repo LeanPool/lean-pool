@@ -43,9 +43,9 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerPro
 /-- The mean flux of order `n` and grade `0` of the native family of the pulse `k` (without the
 cut-off), the summand of `menuGluedMeanFlux`. -/
 def fsPulseRaw (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) (n : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (t : ℝ) (z : Vec 2)
-    (v : CompIn G.comps) (k : ℤ) : Fin 2 → hr v.1.root :=
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (t : ℝ) (z : Vec 2)
+    (v : CompIn G.comps) (k : ℤ) : Fin 2 → hr v.val.root :=
   if hk : Odd k then
     pulseMeanFluxEuler (D.cellScaleSq G.level) (Mn.lenFactor * liftLength D G.level)
       (ocDStar D.q D.Λ G.level (D.κ G.level) (D.κ (G.level - 1)) / (Mn.lenFactor * liftLength D
@@ -59,8 +59,8 @@ def fsPulseRaw (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) (n : ℕ)
 omit [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)] [∀ r, BorelSpace (hr r)]
   [∀ r, CompleteSpace (hr r)] in
 theorem fsDiag_glued_eq (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) (n : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (t : ℝ) (z : Vec 2)
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (t : ℝ) (z : Vec 2)
     (v : CompIn G.comps) :
     menuGluedMeanFlux Mn G G.level {0} {n} CcT a t z v =
       ∑ k ∈ ocObsPulses D.α D.q D.Λ G.level t t,
@@ -77,11 +77,11 @@ omit [∀ (r : ℕ), FiniteDimensional ℝ (hr r)] in
 mean flux of order `n` at the recentred actual context is `ℓ` of the Hilbert mean flux. -/
 theorem fsDiag_mean_of_term {minimumDegree : ℕ} {P : ProvParams} {Mn : SuccMenu}
     {G G' : GenStage D hr Dm b j₀}
-    {depth : ℕ} {CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)}
+    {depth : ℕ} {CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root)}
     (hin : SourceInput minimumDegree P Mn G G' depth CcT) (W : SplitWitness P Mn G G')
     (p : OddSlot) (t : ℝ)
-    (hp : G'.fam.weight p t ≠ 0) (x : Vec 2) (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
-    (v : CompIn G.comps) (ℓ : hr v.1.root →L[ℝ] ℝ) (x' : Vec 2) (j : Fin 2) (n : ℕ)
+    (hp : G'.fam.weight p t ≠ 0) (x : Vec 2) (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
+    (v : CompIn G.comps) (ℓ : hr v.val.root →L[ℝ] ℝ) (x' : Vec 2) (j : Fin 2) (n : ℕ)
     (hterm : ∀ k : ℤ, Odd k → ocCutoff D.α D.q D.Λ G.level k t ≠ 0 →
       (if IsAdmissibleChain D b j₀ G.level k
           ((fsCtx G' p t x).appendChild D k t
@@ -104,8 +104,8 @@ theorem fsDiag_mean_of_term {minimumDegree : ℕ} {P : ProvParams} {Mn : SuccMen
   have hnat : G'.IsNatural Mn.M := hin.successor.2.2.2.1
   have hΛ : 1 ≤ D.Λ := hin.stage.base
   have hτ : 0 < ocTau D.α D.q D.Λ G'.level := Construction.Stream.ocTau_pos hΛ
-  have hcp : ocCutoff D.α D.q D.Λ G'.level p.1 t ≠ 0 := by rw [← hnat.2.1 p t]; exact hp
-  have htc : t ∈ ocPulseWindow D.α D.q D.Λ (G.level - 1) p.1 := by
+  have hcp : ocCutoff D.α D.q D.Λ G'.level p.val t ≠ 0 := by rw [← hnat.2.1 p t]; exact hp
+  have htc : t ∈ ocPulseWindow D.α D.q D.Λ (G.level - 1) p.val := by
     rw [← hL]; exact Providers.GenSem.mem_ocPulseWindow_of_ocCutoff_ne_zero hτ hcp
   have hlev : G.level - 1 + 1 = G.level := by omega
   set X : ℤ → Vec 2 := fun k =>
@@ -121,13 +121,13 @@ theorem fsDiag_mean_of_term {minimumDegree : ℕ} {P : ProvParams} {Mn : SuccMen
               ((D.eps G'.level)⁻¹ • ((G'.fam.piece p).material t).symm x)) n t)
           (fun y => ℓ (a t (x + y) v)) x'
     else 0 with hX
-  have e1 := finsum_sched_eq_sum (D := D) hΛ (m := G.level - 1) (c := p.1) htc X
+  have e1 := finsum_sched_eq_sum (D := D) hΛ (m := G.level - 1) (c := p.val) htc X
   rw [hlev] at e1
-  have hslot : (fsCtx G' p t x).slot = p.1 := by rw [fsAlg_ctx_native hin]; rfl
+  have hslot : (fsCtx G' p t x).slot = p.val := by rw [fsAlg_ctx_native hin]; rfl
   have e2 : diagMeanFluxCtx D b j₀ Dm G.level (Mn.lenFactor * liftLength D G.level) W.Cc0 t
         (fsCtx G' p t x) ((D.eps G'.level)⁻¹ • ((G'.fam.piece p).material t).symm x) n
         (fun y => ℓ (a t (x + y) v)) x' =
-      ∑ᶠ (k : ℤ) (_ : Odd k ∧ IsScheduledIn D (G.level - 1) k p.1),
+      ∑ᶠ (k : ℤ) (_ : Odd k ∧ IsScheduledIn D (G.level - 1) k p.val),
         ocCutoff D.α D.q D.Λ G.level k t • X k := by
     unfold diagMeanFluxCtx
     rw [hslot]
@@ -141,17 +141,17 @@ theorem fsDiag_mean_of_term {minimumDegree : ℕ} {P : ProvParams} {Mn : SuccMen
   simp only [Finset.sum_apply, Pi.smul_apply, map_sum, map_smul, smul_eq_mul] at e3 ⊢
   rw [e3]
   refine Finset.sum_congr rfl fun k hk => ?_
-  by_cases hc : ocCutoff D.α D.q D.Λ G.level k.1 t = 0
+  by_cases hc : ocCutoff D.α D.q D.Λ G.level k.val t = 0
   · simp [hc]
   · congr 1
-    exact hterm k.1 k.2 hc
+    exact hterm k.val k.property hc
 
 omit [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)] [∀ r, BorelSpace (hr r)]
   [∀ r, CompleteSpace (hr r)] in
 /-- The glued mean flux of several degrees is the sum over the degrees. -/
 theorem fsDiag_gm_split (Mn : SuccMenu) (G : GenStage D hr Dm b j₀) (rs ns : Finset ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root))
-    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (t : ℝ) (z : Vec 2)
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root))
+    (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (t : ℝ) (z : Vec 2)
     (v : CompIn G.comps) :
     menuGluedMeanFlux Mn G G.level rs ns CcT a t z v =
       ∑ n ∈ ns, menuGluedMeanFlux Mn G G.level rs {n} CcT a t z v := by
@@ -177,12 +177,12 @@ def FSDiagTerm : Prop :=
     [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)] [∀ r, BorelSpace (hr r)]
     [∀ r, CompleteSpace (hr r)] {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
     (P : ProvParams) (Mn : SuccMenu) (G G' : GenStage D hr Dm b j₀) (depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)),
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root)),
     SplitInput P Mn G G' depth CcT →
     ∀ (W : SplitWitness P Mn G G') (p : OddSlot) (t : ℝ), G'.fam.weight p t ≠ 0 →
-    ∀ (x : Vec 2) (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root),
+    ∀ (x : Vec 2) (a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root),
       (∀ v, ContDiff ℝ ((Mn.N + Dm : ℕ) : ℕ∞) (fun y => a t y v)) →
-    ∀ (v : CompIn G.comps) (ℓ : hr v.1.root →L[ℝ] ℝ) (x' : Vec 2) (j : Fin 2) (n : ℕ),
+    ∀ (v : CompIn G.comps) (ℓ : hr v.val.root →L[ℝ] ℝ) (x' : Vec 2) (j : Fin 2) (n : ℕ),
       2 ≤ n → n ≤ Mn.N + 1 → ∀ k : ℤ, Odd k → ocCutoff D.α D.q D.Λ G.level k t ≠ 0 →
       (open scoped Classical in
         if IsAdmissibleChain D b j₀ G.level k
@@ -287,7 +287,7 @@ theorem rightPathReg : RightPathRegStatement := by
   have hwin := mem_ocPulseWindow_of_ocCutoff_ne_zero hτ hcut
   have ht' := clock_mem_window D G.level k t hτ hcc hcut
   have hadm : IsAdmissibleChain D b j₀ G.level k (nativeChain G.level k) := by
-    have := (G.actual ⟨k, hk⟩).2
+    have := (G.actual ⟨k, hk⟩).property
     rwa [hin.stage.natural.2.2.1 ⟨k, hk⟩] at this
   have hA : IsAdmissibleChain D b j₀ G.level k (nativeChain G.level k) ∧ Odd k := ⟨hadm, hk⟩
   have hE : ActualFluxJointSmooth G := actualFluxJointSmooth P Mn G G' depth CcT hin
@@ -398,7 +398,7 @@ def FSPiolaSmooth : Prop :=
     [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)] [∀ r, BorelSpace (hr r)]
     [∀ r, CompleteSpace (hr r)] {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
     (P : ProvParams) (Mn : SuccMenu) (G G' : GenStage D hr Dm b j₀) (depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)),
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root)),
     SplitInput P Mn G G' depth CcT →
     ∀ (W : SplitWitness P Mn G G') (p : OddSlot) (t : ℝ), G'.fam.weight p t ≠ 0 →
     ∀ (x : Vec 2) (u : Vec 2 → ℝ), ContDiff ℝ (⊤ : ℕ∞) u →
@@ -413,7 +413,7 @@ def FSLabelOpJet : Prop :=
     [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)] [∀ r, BorelSpace (hr r)]
     [∀ r, CompleteSpace (hr r)] {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
     (P : ProvParams) (Mn : SuccMenu) (G G' : GenStage D hr Dm b j₀) (depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)),
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root)),
     SplitInput P Mn G G' depth CcT →
     ∀ (W : SplitWitness P Mn G G') (p : OddSlot) (t : ℝ), G'.fam.weight p t ≠ 0 →
     ∀ (x : Vec 2) (K : ℕ), Mn.N + Dm + 4 * Mn.p ≤ K →
@@ -511,12 +511,12 @@ def FSDiagSmooth : Prop :=
     [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)] [∀ r, BorelSpace (hr r)]
     [∀ r, CompleteSpace (hr r)] {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
     (P : ProvParams) (Mn : SuccMenu) (G G' : GenStage D hr Dm b j₀) (depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)),
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root)),
     SplitInput P Mn G G' depth CcT →
     ∀ (W : SplitWitness P Mn G G') (p : OddSlot) (t : ℝ), G'.fam.weight p t ≠ 0 →
-    ∀ (x : Vec 2) (T : Vec 2 → ∀ v : CompIn G.comps, hr v.1.root),
+    ∀ (x : Vec 2) (T : Vec 2 → ∀ v : CompIn G.comps, hr v.val.root),
       (∀ v, ContDiff ℝ (⊤ : ℕ∞) (fun y => T y v)) →
-    ∀ (v : CompIn G.comps) (ℓ : hr v.1.root →L[ℝ] ℝ) (x' : Vec 2) (j : Fin 2) (n : ℕ),
+    ∀ (v : CompIn G.comps) (ℓ : hr v.val.root →L[ℝ] ℝ) (x' : Vec 2) (j : Fin 2) (n : ℕ),
       2 ≤ n → n ≤ Mn.N + 1 → ∀ k : ℤ, Odd k → ocCutoff D.α D.q D.Λ G.level k t ≠ 0 →
       fsDiagLhs Mn G G' W.Cc0 p t x k n (fun y => ℓ (T (x + y) v)) x' j =
         ℓ (fsPulseRaw Mn G n CcT (fun _ => T) t (x + x') v k j)
@@ -527,7 +527,7 @@ def FSDiagJetL : Prop :=
     [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)] [∀ r, BorelSpace (hr r)]
     [∀ r, CompleteSpace (hr r)] {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
     (P : ProvParams) (Mn : SuccMenu) (G G' : GenStage D hr Dm b j₀) (depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)),
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root)),
     SplitInput P Mn G G' depth CcT →
     ∀ (W : SplitWitness P Mn G G') (p : OddSlot) (t : ℝ) (x : Vec 2) (f₁ f₂ : Vec 2 → ℝ),
       ContDiff ℝ ((Mn.N + Dm : ℕ) : ℕ∞) f₁ → ContDiff ℝ ((Mn.N + Dm : ℕ) : ℕ∞) f₂ →
@@ -541,9 +541,9 @@ def FSDiagJetR : Prop :=
     [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)] [∀ r, BorelSpace (hr r)]
     [∀ r, CompleteSpace (hr r)] {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
     (P : ProvParams) (Mn : SuccMenu) (G G' : GenStage D hr Dm b j₀) (depth : ℕ)
-    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)),
+    (CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root)),
     SplitInput P Mn G G' depth CcT →
-    ∀ (t : ℝ) (z : Vec 2) (a₁ a₂ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root),
+    ∀ (t : ℝ) (z : Vec 2) (a₁ a₂ : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root),
       (∀ v, ContDiff ℝ ((Mn.N + Dm : ℕ) : ℕ∞) (fun y => a₁ t y v)) →
       (∀ v, ContDiff ℝ ((Mn.N + Dm : ℕ) : ℕ∞) (fun y => a₂ t y v)) →
       (∀ v, SameJetAt (Mn.N + Dm) z (fun y => a₁ t y v) (fun y => a₂ t y v)) →
@@ -554,7 +554,7 @@ def FSDiagJetR : Prop :=
 theorem fsDiagTerm_of_steps (S : FSDiagSmooth) (JL : FSDiagJetL) (JR : FSDiagJetR) :
     FSDiagTerm := by
   intro hr _ _ _ _ _ _ D Dm b j₀ P Mn G G' depth CcT hin W p t hp x a ha v ℓ x' j n h2 hn k hk hc
-  have hex : ∀ w : CompIn G.comps, ∃ Tw : Vec 2 → hr w.1.root, ContDiff ℝ (⊤ : ℕ∞) Tw ∧
+  have hex : ∀ w : CompIn G.comps, ∃ Tw : Vec 2 → hr w.val.root, ContDiff ℝ (⊤ : ℕ∞) Tw ∧
       ∀ (r : ℕ) (I : DerivativeWord2 r), r ≤ Mn.N + Dm →
         orderedDerivative I Tw (x + x') = orderedDerivative I (fun y => a t y w) (x + x') :=
     fun w => smoothJetRealization (Mn.N + Dm) (fun y => a t y w) (by exact_mod_cast ha w) (x + x')
@@ -604,7 +604,8 @@ omit [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)] [∀ 
   [∀ r, CompleteSpace (hr r)] in
 /-- The composite field of a pulse is smooth in the slow variable. -/
 theorem right_menuField_smooth (Mn : SuccMenu) {G : GenStage D hr Dm b j₀}
-    (g : Vec 2 → ∀ v : CompIn G.comps, hr v.1.root) (hg : ∀ v, ContDiff ℝ (⊤ : ℕ∞) (fun y => g y v))
+    (g : Vec 2 → ∀ v : CompIn G.comps, hr v.val.root) (hg : ∀ v, ContDiff ℝ (⊤ : ℕ∞)
+      (fun y => g y v))
     (ρ : ℝ) (k : ℤ) (s : ℝ) :
     ContDiff ℝ (⊤ : ℕ∞) (fun X' : Vec 2 => menuCovPRep Mn D G.level Mn.p (fun _ => g) s
       (D.flowOf (G.level - 1) s (ρ • X') (D.slotAnchor G.level k))) := by
@@ -632,7 +633,7 @@ theorem rightPulseRead : RightPulseReadStatement := by
   have hτ : 0 < ocTau D.α D.q D.Λ G.level := Construction.Stream.ocTau_pos hΛ
   have ht' := clock_mem_window D G.level k t hτ hcc hcut
   have hadm : IsAdmissibleChain D b j₀ G.level k (nativeChain G.level k) := by
-    have := (G.actual ⟨k, hk⟩).2
+    have := (G.actual ⟨k, hk⟩).property
     rwa [hin.stage.natural.2.2.1 ⟨k, hk⟩] at this
   have hA : IsAdmissibleChain D b j₀ G.level k (nativeChain G.level k) ∧ Odd k := ⟨hadm, hk⟩
   have hE : ActualFluxJointSmooth G := actualFluxJointSmooth P Mn G G' depth CcT hin
@@ -655,12 +656,12 @@ theorem rightPulseRead : RightPulseReadStatement := by
       (fun s' y' => menuCovPRep Mn D G.level Mn.p (fun _ => g) (c * s')
         (D.flowOf (G.level - 1) (c * s') (ρ • y') (D.slotAnchor G.level k))) r n (c⁻¹ * t)
       (ρ⁻¹ • (fun s' y => D.flowOf (G.level - 1) (D.slotAnchor G.level k) y s') t y) z k') v) =
-      ∑ π : StagePath G r, if hπ : π.tgt = v.1 ∧ π.src ∈ G.comps then
+      ∑ π : StagePath G r, if hπ : π.tgt = v.val ∧ π.src ∈ G.comps then
         fieldCellMean (fun z => liftFluxX (familyLiftData D G.level k (nativeChain G.level k) ρ
           (pathEdges G π ⟨k, hk⟩ ⟨nativeChain G.level k, hadm⟩))
           (W.Cc (SuccSource.copyQuad [] r π) k (nativeChain G.level k))
           (fun s' X' => Pi.single (0 : Fin (r + 1))
-            (ℓ (rootPathMap hr π.src.root π.mapList v.1.root
+            (ℓ (rootPathMap hr π.src.root π.mapList v.val.root
               (menuCovPRep Mn D G.level Mn.p (fun _ => g) (c * s')
                 (D.flowOf (G.level - 1) (c * s') (ρ • X') (D.slotAnchor G.level k))
                 ⟨π.src, hπ.2⟩))))
@@ -676,9 +677,9 @@ theorem rightPulseRead : RightPulseReadStatement := by
       (fun h' π' => W.Cc (SuccSource.copyQuad [] h' π') k (nativeChain G.level k))
       (fun h' _ _ π' => (W.lifts (SuccSource.copyQuad [] h' π')) k (nativeChain G.level k) hA)
     rw [key, finsum_eq_sum_of_fintype]
-  have hpj : ∀ (π : StagePath G r) (hπ : π.tgt = v.1 ∧ π.src ∈ G.comps),
+  have hpj : ∀ (π : StagePath G r) (hπ : π.tgt = v.val ∧ π.src ∈ G.comps),
       pathJ Mn G π (W.Cc (SuccSource.copyQuad [] r π)) n k t
-        (fun z => ℓ (rootPathMap hr π.src.root π.mapList v.1.root
+        (fun z => ℓ (rootPathMap hr π.src.root π.mapList v.val.root
           (menuCovPRep Mn D G.level Mn.p (fun _ => g) t z ⟨π.src, hπ.2⟩))) y j =
       ∑ k' : Fin 2, jacMatrix (fun y => D.flowOf (G.level - 1) t y (D.slotAnchor G.level k))
           ((fun s' y => D.flowOf (G.level - 1) (D.slotAnchor G.level k) y s') t y) j k' *
@@ -687,7 +688,7 @@ theorem rightPulseRead : RightPulseReadStatement := by
             (pathEdges G π ⟨k, hk⟩ ⟨nativeChain G.level k, hadm⟩))
             (W.Cc (SuccSource.copyQuad [] r π) k (nativeChain G.level k))
             (fun s' X' => Pi.single (0 : Fin (r + 1))
-              (ℓ (rootPathMap hr π.src.root π.mapList v.1.root
+              (ℓ (rootPathMap hr π.src.root π.mapList v.val.root
                 (menuCovPRep Mn D G.level Mn.p (fun _ => g) (c * s')
                   (D.flowOf (G.level - 1) (c * s') (ρ • X') (D.slotAnchor G.level k))
                   ⟨π.src, hπ.2⟩))))
@@ -705,11 +706,11 @@ theorem rightPulseRead : RightPulseReadStatement := by
         (pathEdges G π ⟨k, hk⟩ ⟨nativeChain G.level k, hadm⟩))
       (W.Cc (SuccSource.copyQuad [] r π) k (nativeChain G.level k))
       (fun s' X' => (fun _ z => (Pi.single (0 : Fin (r + 1))
-        (ℓ (rootPathMap hr π.src.root π.mapList v.1.root
+        (ℓ (rootPathMap hr π.src.root π.mapList v.val.root
           (menuCovPRep Mn D G.level Mn.p (fun _ => g) t z ⟨π.src, hπ.2⟩))) : Fin (r + 1) → ℝ))
         (c * s') (D.flowOf (G.level - 1) (c * s') (ρ • X') (D.slotAnchor G.level k)))
       (fun s' X' => Pi.single (0 : Fin (r + 1))
-        (ℓ (rootPathMap hr π.src.root π.mapList v.1.root
+        (ℓ (rootPathMap hr π.src.root π.mapList v.val.root
           (menuCovPRep Mn D G.level Mn.p (fun _ => g) (c * s')
             (D.flowOf (G.level - 1) (c * s') (ρ • X') (D.slotAnchor G.level k))
             ⟨π.src, hπ.2⟩))))
@@ -736,7 +737,7 @@ theorem rightPulseRead : RightPulseReadStatement := by
   simp only [hpath, Finset.mul_sum]
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun π _ => ?_
-  by_cases hπ : π.tgt = v.1 ∧ π.src ∈ G.comps
+  by_cases hπ : π.tgt = v.val ∧ π.src ∈ G.comps
   · simp only [hπ, and_self, dite_true]
     rw [hpj π hπ]
   · simp [hπ]
@@ -876,16 +877,16 @@ variable {hr : ℕ → Type} [∀ r, NormedAddCommGroup (hr r)] [∀ r, InnerPro
   [∀ r, FiniteDimensional ℝ (hr r)] [∀ r, MeasurableSpace (hr r)] [∀ r, BorelSpace (hr r)]
   [∀ r, CompleteSpace (hr r)] {D : OCData} {Dm : ℕ} {b : ℝ} {j₀ : ℕ}
   {P : ProvParams} {Mn : SuccMenu} {G G' : GenStage D hr Dm b j₀} {depth : ℕ}
-  {CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.1.root)}
+  {CcT : ℤ → ℕ → ℕ → LiftCoeff (CompIn G.comps) (fun v => hr v.val.root)}
 
 /-- **`ℓ` of the Hilbert pulse flux of a smooth frozen field is the pushed scalar label flux of
 the native chain.** -/
 theorem fsd_hilbert_pulse {minimumDegree : ℕ}
     (hin : SourceInput minimumDegree P Mn G G' depth CcT) (W : SplitWitness P Mn G G')
     (t : ℝ) {k : ℤ} (hk : Odd k) (hc : ocCutoff D.α D.q D.Λ G.level k t ≠ 0)
-    (T : Vec 2 → ∀ v : CompIn G.comps, hr v.1.root)
+    (T : Vec 2 → ∀ v : CompIn G.comps, hr v.val.root)
     (hT : ∀ v, ContDiff ℝ (⊤ : ℕ∞) (fun y => T y v)) (n : ℕ) (v : CompIn G.comps)
-    (ℓ : hr v.1.root →L[ℝ] ℝ) (z₀ : Vec 2) (j : Fin 2) :
+    (ℓ : hr v.val.root →L[ℝ] ℝ) (z₀ : Vec 2) (j : Fin 2) :
     ℓ (fsPulseRaw Mn G n CcT (fun _ => T) t z₀ v k j) =
       pushFlux (fun y => D.flowOf (G.level - 1) t y (D.slotAnchor G.level k))
         (fun y => D.flowOf (G.level - 1) (D.slotAnchor G.level k) y t)
@@ -1009,7 +1010,7 @@ theorem fsDiagJetR : FSDiagJetR := by
     hin.stage.band G.level
   obtain ⟨hX, hZ⟩ := CovFluxReg.floors' P Mn G G' depth CcT hin
   have hle : 0 + Dm + Mn.N ≤ Mn.N + Dm := by omega
-  have ha : ∀ a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.1.root,
+  have ha : ∀ a : ℝ → Vec 2 → ∀ v : CompIn G.comps, hr v.val.root,
       (∀ v, ContDiff ℝ ((Mn.N + Dm : ℕ) : ℕ∞) (fun y => a t y v)) →
       ContDiff ℝ ((0 + Dm + Mn.N : ℕ) : ℕ∞) (a t) := fun a h =>
     (contDiff_pi.2 h).of_le (by exact_mod_cast hle)

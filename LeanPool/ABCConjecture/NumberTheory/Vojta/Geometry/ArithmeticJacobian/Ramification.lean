@@ -122,8 +122,9 @@ private lemma diff_le (v : FinPlace K) : δ ≤ v.asIdeal ^ (v.e - 1) := by
   have hp := Ideal.under_ne_bot ℤ v.ne_bot
   apply Ideal.dvd_iff_le.1
   apply pow_sub_one_dvd_differentIdeal ℤ _ _ hp
-  rw [Ideal.dvd_iff_le, FinPlace.e, ← Ideal.ramificationIdx'_eq_ramificationIdx _ _ hp]
-  exact Ideal.le_pow_ramificationIdx'
+  rw [FinPlace.e, Ideal.IsDedekindDomain.ramificationIdx_eq_multiplicity (v.asIdeal.under ℤ) _
+    (Ideal.map_ne_bot_of_ne_bot hp)]
+  exact pow_multiplicity_dvd _ _
 
 private lemma ram_le (v : FinPlace K) : ram v.place ≤ -Real.log (v.radius δ) := by
   have hd := Real.log_le_log (v.radius_pos diff_ne)

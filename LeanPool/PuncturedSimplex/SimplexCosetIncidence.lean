@@ -69,7 +69,7 @@ theorem mask_split (g : I → V) :
       have m := mask_small hf
       by_cases h : F = ∅
       · exact Or.inl h
-      have p := card_pos.mpr (nonempty_iff_ne_empty.mpr h)
+      have p := card_pos.mpr (ne_empty_iff_nonempty.mp h)
       rcases (show F.card = 1 ∨ F.card = 2 by omega) with one | two
       · exact Or.inr (Or.inl ⟨hf, one⟩)
       · exact Or.inr (Or.inr ⟨hf, two⟩)
@@ -95,7 +95,7 @@ theorem single_point_iff (few : (missing g).card < Module.finrank (ZMod 2) V) (x
   rw [← flip_span_one_rank few x, singles_iff, mem_masks]
   constructor
   · rintro ⟨⟨_, h | ⟨top, _⟩⟩, _⟩
-    · exact (singleton_ne_empty x h).elim
+    · exact ((singleton_nonempty x).ne_empty h).elim
     · exact top
   · intro top
     have out := ((flip_span_one_rank few x).mp top).2

@@ -24,6 +24,7 @@ import LeanPool.PhaseRetrieval.Constant.Internal.MissingMathlib.Poincare
 import LeanPool.PhaseRetrieval.Constant.Internal.RotationalAveraging
 import LeanPool.PhaseRetrieval.Constant.Internal.SafeSquare
 import Mathlib.Analysis.Real.Pi.Bounds
+import Mathlib.MeasureTheory.Group.Integral
 import Mathlib.Tactic.NormNum.Parity
 
 /-! # HighFreqBandEstimate -/
@@ -42,34 +43,35 @@ namespace FockSPR
 /-- The slow factor Q(t) = ∑ b(m) fourier(m)(t). -/
 private def slowFactor {L : ℕ} (b : Fin L → ℂ) :
     AddCircle T → ℂ :=
-  fun t => ∑ m : Fin L, b m * fourier (m.val : ℤ) t
+  fun t => ∑ m : Fin L, b m * AddCircle.fourier (m.val : ℤ) t
 
 /-- P(t) = fourier(N)(t) · Q(t). -/
 private lemma P_eq_fourier_mul_Q {N L : ℕ}
     (b : Fin L → ℂ) (P : AddCircle T → ℂ)
     (hP : P = fun t =>
       ∑ m : Fin L,
-        b m * fourier ((N + m.val : ℕ) : ℤ) t) :
+        b m * AddCircle.fourier ((N + m.val : ℕ) : ℤ) t) :
     P = fun t =>
-      fourier (N : ℤ) t * slowFactor b t := by
+      AddCircle.fourier (N : ℤ) t * slowFactor b t := by
   ext t; rw [hP]
   simp only [slowFactor, Finset.mul_sum]
   congr 1; ext m
-  rw [mul_comm (fourier (↑↑N) t), mul_assoc,
-    ← fourier_add]
+  rw [mul_comm (AddCircle.fourier (↑↑N) t), mul_assoc,
+    ← AddCircle.fourier_add]
   congr 1; push_cast; ring_nf
 
 -- to_mathlib: Mathlib.Analysis.Fourier.AddCircle
 /-- Pointwise norm of a Fourier character is 1. -/
 private lemma norm_fourier_apply (n : ℤ)
-    (t : AddCircle T) : ‖fourier n t‖ = 1 := by rw [fourier_apply]; exact Circle.norm_coe _
+    (t : AddCircle T) : ‖AddCircle.fourier n t‖ = 1 := by
+        rw [AddCircle.fourier_apply]; exact Circle.norm_coe _
 
 /-- circleNormSq P = circleNormSq Q. -/
 private lemma circleNormSq_P_eq_Q {N L : ℕ}
     (b : Fin L → ℂ) (P : AddCircle T → ℂ)
     (hP : P = fun t =>
       ∑ m : Fin L,
-        b m * fourier ((N + m.val : ℕ) : ℤ) t) :
+        b m * AddCircle.fourier ((N + m.val : ℕ) : ℤ) t) :
     circleNormSq P = circleNormSq (slowFactor b) := by
   unfold circleNormSq; congr 1; ext t
   have hPQ := P_eq_fourier_mul_Q b P hP
@@ -270,7 +272,7 @@ private lemma slowFactor_continuous {L : ℕ} (b : Fin L → ℂ) :
     Continuous (slowFactor b) := by
   apply continuous_finsetSum
   intro m _
-  exact continuous_const.mul (fourier (m.val : ℤ)).continuous
+  exact continuous_const.mul (AddCircle.fourier (m.val : ℤ)).continuous
 
 private lemma parseval_partition {N L : ℕ}
     (hN : 1 ≤ N) (b : Fin L → ℂ) :
@@ -353,7 +355,7 @@ private lemma parseval_partition {N L : ℕ}
 
 private lemma parseval_fin_fourier {L : ℕ} (c : Fin L → ℂ) :
     circleNormSq (fun t : AddCircle T =>
-      ∑ m : Fin L, c m * fourier (m.val : ℤ) t) =
+      ∑ m : Fin L, c m * AddCircle.fourier (m.val : ℤ) t) =
     ∑ m : Fin L, ‖c m‖ ^ 2 := by
   let frequencies : Fin L ↪ ℤ :=
     ⟨fun i => (i.val : ℤ), fun i j h => Fin.ext (Nat.cast_injective h)⟩
@@ -369,20 +371,20 @@ private lemma deriv_norm_le_circleNormSq {N L : ℕ} (hN : 1 ≤ N)
       ∫ t in iLeft N k.val..iLeft N (k.val + 1),
         ‖(fun t => ∑ m : Fin L,
           b m * ((2 * Real.pi * Complex.I * ↑(m.val : ℤ) / (T : ℂ)) *
-          fourier (m.val : ℤ) (↑t : AddCircle T))) t‖ ^ 2 ≤
+          AddCircle.fourier (m.val : ℤ) (↑t : AddCircle T))) t‖ ^ 2 ≤
     (↑L - 1) ^ 2 * circleNormSq (slowFactor b) := by
   set Q := slowFactor b
   set Q' : ℝ → ℂ := fun t => ∑ m : Fin L,
     b m * ((2 * Real.pi * Complex.I * ↑(m.val : ℤ) / (T : ℂ)) *
-    fourier (m.val : ℤ) (↑t : AddCircle T))
+    AddCircle.fourier (m.val : ℤ) (↑t : AddCircle T))
   -- Define Q'_circle on AddCircle T
   set Q'_circle : AddCircle T → ℂ := fun t => ∑ m : Fin L,
     b m * ((2 * Real.pi * Complex.I * ↑(m.val : ℤ) / (T : ℂ)) *
-    fourier (m.val : ℤ) t)
+    AddCircle.fourier (m.val : ℤ) t)
   have hQ'_eq : ∀ t : ℝ, Q' t = Q'_circle (↑t : AddCircle T) := fun _ => rfl
   have hQ'_cont : Continuous Q'_circle := by
     apply continuous_finsetSum; intro m _
-    exact continuous_const.mul (continuous_const.mul (fourier (m.val : ℤ)).continuous)
+    exact continuous_const.mul (continuous_const.mul (AddCircle.fourier (m.val : ℤ)).continuous)
   have h_haar := haar_eq_sum_intervals hN (hQ'_cont.norm.pow 2)
   have h_lhs : (1 / T) * ∑ k : Fin N,
       ∫ t in iLeft N k.val..iLeft N (k.val + 1), ‖Q' t‖ ^ 2 =
@@ -396,7 +398,7 @@ private lemma deriv_norm_le_circleNormSq {N L : ℕ} (hN : 1 ≤ N)
       Q'_circle = fun t => ∑ m : Fin L,
         (b m * (2 * Real.pi * Complex.I *
           ↑(m.val : ℤ) / (T : ℂ))) *
-        fourier (m.val : ℤ) t := by
+        AddCircle.fourier (m.val : ℤ) t := by
     ext t; apply Finset.sum_congr rfl; intro m _
     ring
   have h_parseval_Q' : circleNormSq Q'_circle =
@@ -406,7 +408,7 @@ private lemma deriv_norm_le_circleNormSq {N L : ℕ} (hN : 1 ≤ N)
   have h_parseval_Q :
       circleNormSq Q = ∑ m : Fin L, ‖b m‖ ^ 2 := by
     change circleNormSq
-      (fun t => ∑ m : Fin L, b m * fourier (↑↑m : ℤ) t) = _
+      (fun t => ∑ m : Fin L, b m * AddCircle.fourier (↑↑m : ℤ) t) = _
     exact parseval_fin_fourier b
   have h_coeff_norm : ∀ m : Fin L,
       ‖b m * (2 * Real.pi * Complex.I *
@@ -445,18 +447,18 @@ private lemma hasDerivAt_slowFactor_shift {L : ℕ} (b : Fin L → ℂ) (a x : �
     HasDerivAt (fun x : ℝ => slowFactor b (↑(x + a) : AddCircle T))
       (∑ m : Fin L,
         b m * (2 * Real.pi * Complex.I * ↑(m.val : ℤ) / (T : ℂ) *
-          fourier (m.val : ℤ) (↑(x + a) : AddCircle T))) x := by
+          AddCircle.fourier (m.val : ℤ) (↑(x + a) : AddCircle T))) x := by
   have hterm : ∀ m : Fin L,
-      HasDerivAt (fun y : ℝ => b m * fourier (m.val : ℤ) (↑(y + a) : AddCircle T))
+      HasDerivAt (fun y : ℝ => b m * AddCircle.fourier (m.val : ℤ) (↑(y + a) : AddCircle T))
         (b m * (2 * Real.pi * Complex.I * ↑(m.val : ℤ) / (T : ℂ) *
-          fourier (m.val : ℤ) (↑(x + a) : AddCircle T))) x := by
+          AddCircle.fourier (m.val : ℤ) (↑(x + a) : AddCircle T))) x := by
     intro m
     have hd :=
       HasDerivAt.scomp
         (x := x)
         (h := fun y : ℝ => y + a)
-        (g₁ := fun y : ℝ => (fourier (m.val : ℤ) (↑y : AddCircle T) : ℂ))
-        (hasDerivAt_fourier T (m.val : ℤ) (x + a))
+        (g₁ := fun y : ℝ => (AddCircle.fourier (m.val : ℤ) (↑y : AddCircle T) : ℂ))
+        (AddCircle.hasDerivAt_fourier T (m.val : ℤ) (x + a))
         (hasDerivAt_id x |>.add (hasDerivAt_const x a))
     simp only [add_zero, one_smul] at hd
     exact hd.const_mul _
@@ -473,13 +475,13 @@ private lemma poincare_per_interval {N L : ℕ} (hN : 1 ≤ N)
       ‖∑ m : Fin L,
           b m * ((2 * Real.pi * Complex.I *
             ↑(m.val : ℤ) / (T : ℂ)) *
-            fourier (m.val : ℤ) (↑t : AddCircle T))‖ ^ 2 := by
+            AddCircle.fourier (m.val : ℤ) (↑t : AddCircle T))‖ ^ 2 := by
   set Q := slowFactor b
   set h := T / ↑N
   set Q' : ℝ → ℂ := fun t => ∑ m : Fin L,
     b m * ((2 * Real.pi * Complex.I *
       ↑(m.val : ℤ) / (T : ℂ)) *
-      fourier (m.val : ℤ) (↑t : AddCircle T))
+      AddCircle.fourier (m.val : ℤ) (↑t : AddCircle T))
   have hT_pos : (0 : ℝ) < T := T_pos
   have hN_pos : (0 : ℝ) < (↑N : ℝ) :=
     Nat.cast_pos.mpr (by omega)
@@ -519,11 +521,11 @@ private lemma poincare_per_interval {N L : ℕ} (hN : 1 ≤ N)
     have hcont :
         Continuous (fun x : ℝ => ∑ m : Fin L,
           b m * ((2 * Real.pi * Complex.I * ↑(m.val : ℤ) / (T : ℂ)) *
-            fourier (m.val : ℤ) (↑(x + a) : AddCircle T))) :=
+            AddCircle.fourier (m.val : ℤ) (↑(x + a) : AddCircle T))) :=
       continuous_finsetSum Finset.univ fun m _ =>
         continuous_const.mul
           (continuous_const.mul
-            ((fourier (m.val : ℤ)).continuous.comp
+            ((AddCircle.fourier (m.val : ℤ)).continuous.comp
               ((AddCircle.continuous_mk' T).comp
                 (continuous_id.add continuous_const))))
     exact hcont
@@ -566,7 +568,7 @@ private lemma poincare_bound {N L : ℕ} (hN : 1 ≤ N)
   set h := T / ↑N with hh_def
   set Q' : ℝ → ℂ := fun t => ∑ m : Fin L,
     b m * ((2 * Real.pi * Complex.I * ↑(m.val : ℤ) / (T : ℂ)) *
-    fourier (m.val : ℤ) (↑t : AddCircle T))
+    AddCircle.fourier (m.val : ℤ) (↑t : AddCircle T))
   have h_per_k : ∀ k : Fin N,
       ∫ t in iLeft N k.val..iLeft N (k.val + 1),
         ‖Q (↑t : AddCircle T) - qAvg b N k‖ ^ 2 ≤
@@ -624,7 +626,7 @@ private lemma frozen_rotation {N L : ℕ} (hN : 1 ≤ N)
     (b : Fin L → ℂ) (k : Fin N) :
     (1 / T) *
       ∫ t in iLeft N k.val..iLeft N (k.val + 1),
-        (rho (fourier (N : ℤ)
+        (rho (AddCircle.fourier (N : ℤ)
           (↑t : AddCircle T) *
             qAvg b N k)) ^ 2 ≥
       ‖qAvg b N k‖ ^ 2 / (8 * ↑N) := by
@@ -637,20 +639,20 @@ private lemma frozen_rotation {N L : ℕ} (hN : 1 ≤ N)
   -- via change of variables + periodicity + intervalIntegral_preimage.
   -- A1: fourier(N)(↑(s/N)) = fourier(1)(↑s) via explicit formula
   have fourier_rescale : ∀ s : ℝ,
-      fourier (N : ℤ) (↑(s / ↑N) : AddCircle T) =
-      fourier (1 : ℤ) (↑s : AddCircle T) := by
-    intro s; simp only [fourier_coe_apply]
+      AddCircle.fourier (N : ℤ) (↑(s / ↑N) : AddCircle T) =
+      AddCircle.fourier (1 : ℤ) (↑s : AddCircle T) := by
+    intro s; simp only [AddCircle.fourier_coe_apply]
     congr 1
     have : (↑N : ℂ) ≠ 0 := by exact_mod_cast hN_ne
     have : (↑T : ℂ) ≠ 0 := by exact_mod_cast hT_ne
     push_cast; field_simp
   -- A2: Setup functions
-  set g : ℝ → ℝ := fun t => (rho (fourier (N : ℤ) (↑t : AddCircle T) * q)) ^ 2
+  set g : ℝ → ℝ := fun t => (rho (AddCircle.fourier (N : ℤ) (↑t : AddCircle T) * q)) ^ 2
   -- A3: Change of variables + periodicity + preimage to get Haar integral
   have h_eq_haar_int : ∫ t in iLeft N k.val..iLeft N (k.val + 1), g t =
       (↑N : ℝ)⁻¹ * (T *
         ∫ t : AddCircle T,
-          (rho (fourier (1 : ℤ) t * q)) ^ 2
+          (rho (AddCircle.fourier (1 : ℤ) t * q)) ^ 2
             ∂AddCircle.haarAddCircle) := by
     -- integral_comp_mul_left: ∫ x in a..b, f(c*x) = c⁻¹ • ∫ x in c*a..c*b, f(x)
     have key := intervalIntegral.integral_comp_mul_left
@@ -664,16 +666,16 @@ private lemma frozen_rotation {N L : ℕ} (hN : 1 ≤ N)
     rw [h_el, h_er] at key; rw [key, smul_eq_mul]; congr 1
     -- Replace g(s/N) by ρ(fourier(1)·q)²
     have h_congr : ∀ s ∈ Set.uIcc (T * ↑k.val) (T * (↑k.val + 1)),
-        g (s / ↑N) = (rho (fourier (1 : ℤ) (↑s : AddCircle T) * q)) ^ 2 := by
+        g (s / ↑N) = (rho (AddCircle.fourier (1 : ℤ) (↑s : AddCircle T) * q)) ^ 2 := by
       intro s _;
-      change (rho (fourier (N : ℤ) (↑(s / ↑N) : AddCircle T) * q)) ^ 2 = _
+      change (rho (AddCircle.fourier (N : ℤ) (↑(s / ↑N) : AddCircle T) * q)) ^ 2 = _
       rw [fourier_rescale]
     rw [intervalIntegral.integral_congr h_congr]
     -- Periodicity: ∫_{T·k}^{T·(k+1)} = ∫_0^{0+T}
-    set g₁ : ℝ → ℝ := fun s => (rho (fourier (1 : ℤ) (↑s : AddCircle T) * q)) ^ 2
+    set g₁ : ℝ → ℝ := fun s => (rho (AddCircle.fourier (1 : ℤ) (↑s : AddCircle T) * q)) ^ 2
     have hg₁_periodic : Function.Periodic g₁ T := by
-      intro s; change (rho (fourier (1 : ℤ) (↑(s + T) : AddCircle T) * q)) ^ 2 =
-        (rho (fourier (1 : ℤ) (↑s : AddCircle T) * q)) ^ 2
+      intro s; change (rho (AddCircle.fourier (1 : ℤ) (↑(s + T) : AddCircle T) * q)) ^ 2 =
+        (rho (AddCircle.fourier (1 : ℤ) (↑s : AddCircle T) * q)) ^ 2
       simp only [QuotientAddGroup.mk_add_of_mem _ (AddSubgroup.mem_zmultiples T)]
     rw [show T * (↑k.val + 1) = T * ↑k.val + T from by ring]
     rw [hg₁_periodic.intervalIntegral_add_eq (T * ↑k.val) 0]
@@ -681,16 +683,16 @@ private lemma frozen_rotation {N L : ℕ} (hN : 1 ≤ N)
     -- g₁ s = (fun t => (rho (fourier 1 t * q))^2) (↑s)
     -- Use intervalIntegral_preimage and integral_haarAddCircle
     have h_preimage := AddCircle.intervalIntegral_preimage T 0
-      (fun t : AddCircle T => (rho (fourier (1 : ℤ) t * q)) ^ 2)
+      (fun t : AddCircle T => (rho (AddCircle.fourier (1 : ℤ) t * q)) ^ 2)
     -- h_preimage : ∫ a in 0..0+T, f(↑a) = ∫ f d(volume)
     have h_haar := @AddCircle.integral_haarAddCircle T _ ℝ _ _
-      (fun t => (rho (fourier (1 : ℤ) t * q)) ^ 2)
+      (fun t => (rho (AddCircle.fourier (1 : ℤ) t * q)) ^ 2)
     -- h_haar : ∫ f d(haar) = T⁻¹ • ∫ f d(volume)
     -- So ∫ f d(volume) = T • ∫ f d(haar)
     -- And ∫_0^{0+T} g₁ = ∫ f d(volume) = T * ∫ f d(haar)
     calc ∫ x in (0:ℝ)..(0+T), g₁ x
-        = ∫ t : AddCircle T, (rho (fourier (1 : ℤ) t * q)) ^ 2 := h_preimage
-      _ = T * ∫ t : AddCircle T, (rho (fourier (1 : ℤ) t * q)) ^ 2
+        = ∫ t : AddCircle T, (rho (AddCircle.fourier (1 : ℤ) t * q)) ^ 2 := h_preimage
+      _ = T * ∫ t : AddCircle T, (rho (AddCircle.fourier (1 : ℤ) t * q)) ^ 2
           ∂AddCircle.haarAddCircle := by
         -- ∫ f = T * ∫ f ∂haar  <==  ∫ f ∂haar = T⁻¹ • ∫ f
         simp_all
@@ -698,7 +700,7 @@ private lemma frozen_rotation {N L : ℕ} (hN : 1 ≤ N)
   -- Use rotation invariance: fourier(1)(t) * q = ‖q‖ * fourier(1)(t + s)
   -- where s is chosen so that fourier(1)(s) = q/‖q‖
   have h_rot_avg : ∫ t : AddCircle T,
-      (rho (fourier (1 : ℤ) t * q)) ^ 2
+      (rho (AddCircle.fourier (1 : ℤ) t * q)) ^ 2
         ∂AddCircle.haarAddCircle ≥ ‖q‖ ^ 2 / 8 := by
     by_cases hq : q = 0
     · simp [hq, rho, norm_zero]
@@ -712,10 +714,10 @@ private lemma frozen_rotation {N L : ℕ} (hN : 1 ≤ N)
         exact inv_mul_cancel₀ (ne_of_gt hr_pos)
       -- fourier(1)(t) * q = r * (fourier(1)(t) * α)
       have h_rw : ∀ t : AddCircle T,
-          (rho (fourier (1 : ℤ) t * q)) ^ 2 =
-          (rho (↑r * (fourier (1 : ℤ) t * α))) ^ 2 := by
+          (rho (AddCircle.fourier (1 : ℤ) t * q)) ^ 2 =
+          (rho (↑r * (AddCircle.fourier (1 : ℤ) t * α))) ^ 2 := by
         intro t; congr 2
-        show fourier (1 : ℤ) t * q = ↑r * (fourier (1 : ℤ) t * α)
+        show AddCircle.fourier (1 : ℤ) t * q = ↑r * (AddCircle.fourier (1 : ℤ) t * α)
         simp only [α]
         have hr_ne' : (r : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (ne_of_gt hr_pos)
         field_simp
@@ -727,24 +729,24 @@ private lemma frozen_rotation {N L : ℕ} (hN : 1 ≤ N)
             Metric.mem_sphere, dist_zero_right]
           exact hα_norm⟩
       rw [AddCircle.homeomorphCircle_apply] at hs
-      have hα_eq : (fourier (1 : ℤ) s : ℂ) = α := by
+      have hα_eq : (AddCircle.fourier (1 : ℤ) s : ℂ) = α := by
         simp_all
       -- fourier(1)(t) * α = fourier(1)(t + s)
       have h_shift : ∀ t : AddCircle T,
-          fourier (1 : ℤ) t * α = fourier (1 : ℤ) (t + s) := by
+          AddCircle.fourier (1 : ℤ) t * α = AddCircle.fourier (1 : ℤ) (t + s) := by
         intro t; rw [← hα_eq]
         -- fourier(n)(x+y) = fourier(n)(x) * fourier(n)(y)
-        simp only [fourier_apply, smul_add, AddCircle.toCircle_add, Circle.coe_mul]
+        simp only [AddCircle.fourier_apply, smul_add, AddCircle.toCircle_add, Circle.coe_mul]
       simp_rw [h_shift]
       -- ∫ f(t + s) d(haar) = ∫ f(t) d(haar) by translation invariance
-      set F : AddCircle T → ℝ := fun u => (rho (↑r * fourier (1 : ℤ) u)) ^ 2
+      set F : AddCircle T → ℝ := fun u => (rho (↑r * AddCircle.fourier (1 : ℤ) u)) ^ 2
       change ∫ t, F (t + s) ∂AddCircle.haarAddCircle ≥ r ^ 2 / 8
       simp_rw [show ∀ t : AddCircle T, t + s = s + t from fun t => add_comm t s]
       rw [MeasureTheory.integral_add_left_eq_self]
       exact rotational_averaging_bound (norm_nonneg q)
   -- Step C: Combine
   rw [h_eq_haar_int]
-  set I := ∫ t : AddCircle T, (rho (fourier (1 : ℤ) t * q)) ^ 2
+  set I := ∫ t : AddCircle T, (rho (AddCircle.fourier (1 : ℤ) t * q)) ^ 2
     ∂AddCircle.haarAddCircle
   have : 1 / T * ((↑N)⁻¹ * (T * I)) = (↑N)⁻¹ * I := by field_simp
   rw [this]
@@ -776,7 +778,7 @@ private lemma assembly {N L : ℕ} (hN : 1 ≤ N)
     (b : Fin L → ℂ) (P : AddCircle T → ℂ)
     (hP : P = fun t =>
       ∑ m : Fin L,
-        b m * fourier ((N + m.val : ℕ) : ℤ) t) :
+        b m * AddCircle.fourier ((N + m.val : ℕ) : ℤ) t) :
     ∫ t : AddCircle T,
         (rho (P t)) ^ 2
           ∂AddCircle.haarAddCircle ≥
@@ -785,7 +787,7 @@ private lemma assembly {N L : ℕ} (hN : 1 ≤ N)
   -- Use haar_eq_sum_intervals to decompose the Haar integral
   have hP_cont : Continuous P := by
     rw [hP]; exact continuous_finsetSum _ (fun m _ =>
-      (continuous_const.mul ((fourier _).continuous)))
+      (continuous_const.mul ((AddCircle.fourier _).continuous)))
   have hρP_cont : Continuous (fun t => (rho (P t)) ^ 2) :=
     (rho_continuous.comp hP_cont).pow 2
   rw [haar_eq_sum_intervals hN hρP_cont]
@@ -805,12 +807,12 @@ private lemma assembly {N L : ℕ} (hN : 1 ≤ N)
     have hab : iLeft N k.val ≤ iLeft N (k.val + 1) := le_of_lt (iLeft_lt_iLeft N hN k.val)
     -- Pointwise bound
     have h_pw : ∀ t ∈ Set.Icc (iLeft N k.val) (iLeft N (k.val + 1)),
-        (1 / 2) * (rho (fourier (N : ℤ) (↑t : AddCircle T) * qAvg b N k)) ^ 2 -
+        (1 / 2) * (rho (AddCircle.fourier (N : ℤ) (↑t : AddCircle T) * qAvg b N k)) ^ 2 -
           ‖slowFactor b (↑t : AddCircle T) - qAvg b N k‖ ^ 2 ≤
         (rho (P (↑t : AddCircle T))) ^ 2 := by
       intro t _
-      rw [hPQ]; change _ ≤ (rho (fourier (↑↑N) ↑t * slowFactor b ↑t)) ^ 2
-      have := rho_sq_lower (fourier (N : ℤ) (↑t : AddCircle T))
+      rw [hPQ]; change _ ≤ (rho (AddCircle.fourier (↑↑N) ↑t * slowFactor b ↑t)) ^ 2
+      have := rho_sq_lower (AddCircle.fourier (N : ℤ) (↑t : AddCircle T))
         (slowFactor b (↑t : AddCircle T)) (qAvg b N k) (norm_fourier_apply _ _)
       linarith only [this]
     -- Integrate the pointwise bound
@@ -819,21 +821,21 @@ private lemma assembly {N L : ℕ} (hN : 1 ≤ N)
         volume (iLeft N k.val) (iLeft N (k.val + 1)) :=
       (hρP_cont.comp (AddCircle.continuous_mk' T)).intervalIntegrable _ _
     have hi2 : IntervalIntegrable (fun t =>
-        (1/2) * (rho (fourier (N : ℤ) (↑t : AddCircle T) * qAvg b N k)) ^ 2 -
+        (1/2) * (rho (AddCircle.fourier (N : ℤ) (↑t : AddCircle T) * qAvg b N k)) ^ 2 -
           ‖slowFactor b (↑t : AddCircle T) - qAvg b N k‖ ^ 2)
         volume (iLeft N k.val) (iLeft N (k.val + 1)) := by
       apply IntervalIntegrable.sub
       · apply IntervalIntegrable.const_mul
-        exact ((rho_continuous.comp (((fourier _).continuous.comp
+        exact ((rho_continuous.comp (((AddCircle.fourier _).continuous.comp
             (AddCircle.continuous_mk' T)).mul continuous_const)).pow 2).intervalIntegrable _ _
       · exact ((((slowFactor_continuous b).comp (AddCircle.continuous_mk' T)).sub
             continuous_const).norm.pow 2).intervalIntegrable _ _
     have h_int_bound := intervalIntegral.integral_mono_on hab hi2 hi1 h_pw
     -- Split the integral on the RHS
     have hi_rho : IntervalIntegrable (fun t =>
-        (rho (fourier (N : ℤ) (↑t : AddCircle T) * qAvg b N k)) ^ 2)
+        (rho (AddCircle.fourier (N : ℤ) (↑t : AddCircle T) * qAvg b N k)) ^ 2)
         volume (iLeft N k.val) (iLeft N (k.val + 1)) :=
-      ((rho_continuous.comp (((fourier _).continuous.comp
+      ((rho_continuous.comp (((AddCircle.fourier _).continuous.comp
           (AddCircle.continuous_mk' T)).mul continuous_const)).pow 2).intervalIntegrable _ _
     have hi_norm : IntervalIntegrable (fun t =>
         ‖slowFactor b (↑t : AddCircle T) - qAvg b N k‖ ^ 2)
@@ -842,11 +844,11 @@ private lemma assembly {N L : ℕ} (hN : 1 ≤ N)
           continuous_const).norm.pow 2).intervalIntegrable _ _
     -- Name the key integrals first
     set A := ∫ t in iLeft N k.val..iLeft N (k.val + 1),
-      (rho (fourier (N : ℤ) (↑t : AddCircle T) * qAvg b N k)) ^ 2 with hA_def
+      (rho (AddCircle.fourier (N : ℤ) (↑t : AddCircle T) * qAvg b N k)) ^ 2 with hA_def
     set B := ∫ t in iLeft N k.val..iLeft N (k.val + 1),
       ‖slowFactor b (↑t : AddCircle T) - qAvg b N k‖ ^ 2 with hB_def
     have h_split : ∫ t in iLeft N k.val..iLeft N (k.val + 1),
-        ((1/2) * (rho (fourier (N : ℤ) (↑t : AddCircle T) * qAvg b N k)) ^ 2 -
+        ((1/2) * (rho (AddCircle.fourier (N : ℤ) (↑t : AddCircle T) * qAvg b N k)) ^ 2 -
           ‖slowFactor b (↑t : AddCircle T) - qAvg b N k‖ ^ 2) =
       (1/2) * A - B := by
       simp_all
@@ -922,7 +924,7 @@ private lemma rho_integral_lower_bound {N L : ℕ}
     (b : Fin L → ℂ) (P : AddCircle T → ℂ)
     (hP : P = fun t =>
       ∑ m : Fin L,
-        b m * fourier ((N + m.val : ℕ) : ℤ) t) :
+        b m * AddCircle.fourier ((N + m.val : ℕ) : ℤ) t) :
     ∫ t : AddCircle T,
         (rho (P t)) ^ 2
           ∂AddCircle.haarAddCircle ≥
@@ -976,7 +978,7 @@ theorem high_freq_band_estimate {N L : ℕ}
     (b : Fin L → ℂ) (P : AddCircle T → ℂ)
     (hP : P = fun t =>
       ∑ m : Fin L,
-        b m * fourier ((N + m.val : ℕ) : ℤ) t) :
+        b m * AddCircle.fourier ((N + m.val : ℕ) : ℤ) t) :
     circleNormSq P ≤ 32 *
       (∫ t : AddCircle T,
         (rho (P t)) ^ 2

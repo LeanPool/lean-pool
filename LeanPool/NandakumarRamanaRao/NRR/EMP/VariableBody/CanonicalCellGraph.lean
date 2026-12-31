@@ -56,8 +56,8 @@ theorem mem_canonicalCell_iff
     y ∈ ((canonicalCell sites hA hn z i).body : Set Plane) ↔
       y ∈ (z.1.body : Set Plane) ∧
       ∀ j : {j : Fin n // j ≠ i},
-        ⟪sepNormal (sites z.2) i j.1, y⟫ ≤
-          sepOffset (sites z.2) (normalizedWeight hA hn z.1 (sites z.2)) i j.1 := by
+        ⟪sepNormal (sites z.2) i j.val, y⟫ ≤
+          sepOffset (sites z.2) (normalizedWeight hA hn z.1 (sites z.2)) i j.val := by
   rw [canonicalCell_carrier, cellSet_eq_offDiag_halfspaces]
   simp only [Set.mem_inter_iff, Set.mem_iInter, Geometry.mem_lowerClosedHalfspace]
 
@@ -99,8 +99,8 @@ theorem isClosed_canonicalCellLowerGraph
     exact ( a m ) ( hyseq.1 m ) |> fun h => by simpa using h.1;
   refine mem_canonicalCell_iff sites hA hn hf.1 i y |>.2 ⟨ h_parent, ?_ ⟩;
   intro j
-  have h_wall : ∀ m, ⟪sepNormal (sites (f m).1.2) i j.1, yseq m⟫ ≤ sepOffset (sites (f m).1.2)
-    (normalizedWeight hA hn (f m).1.1 (sites (f m).1.2)) i j.1 := by
+  have h_wall : ∀ m, ⟪sepNormal (sites (f m).1.2) i j.val, yseq m⟫ ≤ sepOffset (sites (f m).1.2)
+    (normalizedWeight hA hn (f m).1.1 (sites (f m).1.2)) i j.val := by
     intro m
     have h_wall : yseq m ∈ ((canonicalCell sites hA hn (f m).1 i).body : Set Plane) := by
       exact a m ( hyseq.1 m );
@@ -111,7 +111,7 @@ theorem isClosed_canonicalCellLowerGraph
       continuous_snd.continuousAt.tendsto.comp ( continuous_fst.continuousAt.tendsto.comp hlim )
       ) );
   · convert Filter.Tendsto.comp
-        (continuous_sepOffset i j.1 |>.tendsto
+        (continuous_sepOffset i j.val |>.tendsto
           (sites hf.1.2, normalizedWeight hA hn hf.1.1 (sites hf.1.2)))
         (Filter.Tendsto.prodMk_nhds
           (Filter.Tendsto.comp (sites.continuous.tendsto hf.1.2)

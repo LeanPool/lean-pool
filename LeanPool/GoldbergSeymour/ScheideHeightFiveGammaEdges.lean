@@ -1883,18 +1883,15 @@ private theorem helper_caseContinuation_4022.{u_1, u_2} :
         (@hp1div) (@hp1bound) (@hC1root) (@support_of_C1) (@edge_step_C1) (@vertex_step_C1)
         (@hqinc0) (@hqinc4) (@hqC1) (@hy4C1) (@hy1C1) (@helem) (@hy0T) (@hy1T)
 
-theorem ScheideHeightFiveGammaEdges {V E : Type*}
-    [Fintype V] [Fintype E] [DecidableEq E]
+theorem ScheideHeightFiveGammaEdges {V E : Type*} [Fintype V] [Fintype E] [DecidableEq E]
     (G : LooplessMultigraph V E) (k : ℕ) (e0 : E)
     (phi : PartialEdgeColoring E k) (T : TreeSequence G e0)
     (N : NormalGlobalMaximumTriple G k e0 phi T)
     (hNheight : N.height = 5) (hGheight : ScheideGraphHeight G = 5)
     (gamma : Fin k)
-    (hgamma : gamma ∈ MissingColors G phi
-      (T.vertex ⟨0, Nat.zero_lt_succ T.length⟩))
+    (hgamma : gamma ∈ MissingColors G phi (T.vertex ⟨0, Nat.zero_lt_succ T.length⟩))
     (g : E) (v : V) (hgcolor : phi g = some gamma)
-    (hgends :
-      G.ends g = s(T.vertex ⟨0, by have := N.height_upper; omega⟩, v) ∨
+    (hgends : G.ends g = s(T.vertex ⟨0, by have := N.height_upper; omega⟩, v) ∨
       G.ends g = s(T.vertex ⟨1, by have := N.height_upper; omega⟩, v) ∨
       G.ends g = s(T.vertex ⟨2, by have := N.height_upper; omega⟩, v) ∨
       G.ends g = s(T.vertex ⟨3, by have := N.height_upper; omega⟩, v) ∨
@@ -1946,10 +1943,8 @@ theorem ScheideHeightFiveGammaEdges {V E : Type*}
     have := T.vertex_injective h
     simp [] at this
   have horder := ScheideGlobalMaximumOrder G k e0 phi T N.global
-  have helem : ColoredVertexSetElementary G phi (TreeSequenceVertexSet T) :=
-    horder.2.2.2.1
-  have hclosed : ColoredVertexSetClosed G phi (TreeSequenceVertexSet T) :=
-    horder.2.2.2.2
+  have helem : ColoredVertexSetElementary G phi (TreeSequenceVertexSet T) := horder.2.2.2.1
+  have hclosed : ColoredVertexSetClosed G phi (TreeSequenceVertexSet T) := horder.2.2.2.2
   have hy0T : y0 ∈ TreeSequenceVertexSet T := by
     simp [y0, TreeSequenceVertexSet]
   have hy1T : y1 ∈ TreeSequenceVertexSet T := by
@@ -1981,9 +1976,7 @@ theorem ScheideHeightFiveGammaEdges {V E : Type*}
   obtain ⟨z2, hf2ends⟩ := Sym2.mem_iff_exists.mp hf2inc
   obtain ⟨z3, hf3ends⟩ := Sym2.mem_iff_exists.mp hf3inc
   obtain ⟨z4, hf4ends⟩ := Sym2.mem_iff_exists.mp hf4inc
-  have middle_no_escape (r : E) (w : V)
-      (hrcolor : phi r = some gamma)
-      (hrends :
+  have middle_no_escape (r : E) (w : V) (hrcolor : phi r = some gamma) (hrends :
         G.ends r = s(T.vertex ⟨2, by have := N.height_upper; omega⟩, w) ∨
         G.ends r = s(T.vertex ⟨3, by have := N.height_upper; omega⟩, w)) :
       w = T.vertex ⟨0, by have := N.height_upper; omega⟩ ∨

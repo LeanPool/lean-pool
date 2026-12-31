@@ -50,8 +50,8 @@ private theorem count_convex {s : Set (ι → ℝ)} (hk : IsCompact s) (hc : Con
   have haf := (Nat.card_pos_iff.mp
     (Nat.cast_pos.mp ((mul_nonneg hL (pow_pos ht _).le).trans_lt ha))).2
   let := Fintype.ofFinite A
-  have key (x : A) (i : ι) : ∃ n : ℤ, (n : ℝ) = (t • x.1) i := by
-    have hx := (Set.mem_inv_smul_set_iff₀ ht.ne' _ _).mp x.2.2
+  have key (x : A) (i : ι) : ∃ n : ℤ, (n : ℝ) = (t • x.val) i := by
+    have hx := (Set.mem_inv_smul_set_iff₀ ht.ne' _ _).mp x.property.2
     simpa using ((Pi.basisFun ℝ ι).mem_span_iff_repr_mem ℤ _).mp hx i
   choose a he using key
   have inj : Function.Injective a := by
@@ -61,7 +61,7 @@ private theorem count_convex {s : Set (ι → ℝ)} (hk : IsCompact s) (hc : Con
   refine ⟨Finset.univ.map ⟨a, inj⟩, by simpa [Nat.card_eq_fintype_card] using ha, ?_⟩
   intro z hz
   obtain ⟨x, -, rfl⟩ := Finset.mem_map.mp hz
-  exact ⟨x, x.2.1, (funext (he x)).symm⟩
+  exact ⟨x, x.property.1, (funext (he x)).symm⟩
 
 variable [Nonempty ι] [DecidableEq ι]
 
@@ -70,8 +70,9 @@ private theorem volume_ellipsoid {M : Matrix ι ι ℝ} (hM : M.det ≠ 0)
     volume.real ((toLin' M) ⁻¹' (WithLp.toLp 2 ⁻¹'
       (Metric.closedBall (0 : EuclideanSpace ℝ ι) r))) =
         |M.det|⁻¹ * (r ^ (2 * k) * (π ^ k / k.factorial)) := by
-  rw [Measure.real, Measure.addHaar_preimage_linearMap _ (by rwa [LinearMap.det_toLin']),
-    LinearMap.det_toLin', abs_inv,
+  rw [Measure.real, Matrix.toLin'_apply',
+    Measure.addHaar_preimage_linearMap _ (by rwa [Matrix.det_mulVecLin]),
+    Matrix.det_mulVecLin, abs_inv,
     (PiLp.volume_preserving_toLp ι).measure_preimage measurableSet_closedBall.nullMeasurableSet,
     InnerProductSpace.volume_closedBall_of_dim_even (E := EuclideanSpace ℝ ι)
       (finrank_euclideanSpace.trans hk),
@@ -247,13 +248,13 @@ private theorem volume_eq [DecidableEq ΣK] (k : ℕ) (ε : ℝ) :
       normalizedVol ε (k * eK) := by
   have h : |(discr K : ℝ)| ^ k = exp (OAI.NumberTheory.ABC.logRootDiscriminant K) ^ (k * eK) := by
     have he : (eK : ℝ) ≠ 0 := (Nat.cast_pos.mpr Module.finrank_pos).ne'
-    rw [mul_comm k, pow_mul, ← exp_nat_mul, OAI.NumberTheory.ABC.logRootDiscriminant,
+    rw [mul_comm k, pow_mul, ← exp_natCast_mul, OAI.NumberTheory.ABC.logRootDiscriminant,
       mul_div_cancel₀ _ he,
       exp_log (abs_discr_pos K)]
   rw [block_det, h, pow_mul _ 2, ← mul_div_assoc, ← mul_div_assoc, ← inv_pow, ← mul_pow,
     ← mul_pow, normalizedVol]
   congr 2
-  rw [radius, mul_pow, sq_sqrt (by positivity), ← exp_nat_mul,
+  rw [radius, mul_pow, sq_sqrt (by positivity), ← exp_natCast_mul,
     show ((2 : ℕ) : ℝ) * (sphereTerm K + ε) =
       OAI.NumberTheory.ABC.logRootDiscriminant K + (2 * ε - 1) - log (2 * π) by
         rw [sphereTerm, log_mul (by positivity) (exp_ne_zero _), log_exp]; push_cast; ring,

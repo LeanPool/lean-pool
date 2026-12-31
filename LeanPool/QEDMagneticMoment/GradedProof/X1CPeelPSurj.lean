@@ -45,9 +45,9 @@ open Relation Finset
 
 variable {N N₁ N₂ : ℕ} {κ : Fin N → Wick.VertexKind} {e : Fin N₁ ⊕ Fin N₂ ≃ Fin N}
   (C₁ : Contraction 1 1 (leftKinds κ e)) (C₂ : Contraction 0 2 (rightKinds κ e))
-  {w₂ : Wick.PhotonSlot (rightKinds κ e)} (hw : C₂.1.2 (.inl 1) = .inr w₂)
+  {w₂ : Wick.PhotonSlot (rightKinds κ e)} (hw : C₂.val.2 (.inl 1) = .inr w₂)
   (he : IsShuffle e) {b : PhotonLine (glueP e C₁ C₂)}
-  (hbl : b.1 = psSplit κ e (.inl (extSlot C₁)) ∨ b.1 = psSplit κ e (.inr w₂))
+  (hbl : b.val = psSplit κ e (.inl (extSlot C₁)) ∨ b.val = psSplit κ e (.inr w₂))
 include hw he hbl
 
 omit hw he hbl in
@@ -57,7 +57,7 @@ theorem peelP_attached_left (hA : ExternalsAttached (glueP e C₁ C₂)) : Exter
     rw [h] at h'
     exact hA.1 i j h'
   · rw [Subsingleton.elim i 0, Subsingleton.elim j 0] at h
-    exact (C₁.2 _).2 h
+    exact (C₁.property _).2 h
 
 /-- **No fermion line of the vacuum polarization is a bridge of the glue.** -/
 theorem peelP_right_fermion_not_bridge (hA₁ : ExternalsAttached C₁)
@@ -71,7 +71,7 @@ theorem peelP_right_fermion_not_bridge (hA₁ : ExternalsAttached C₁)
   obtain ⟨y₁, hy₁⟩ := count_exists_in hA₁
   have hS : ∀ l, L.equiv (.inl l) ∉ ({.inl F} : Set (Line (glueP e C₁ C₂))) := fun l hl =>
     Sum.inl_ne_inr (L.equiv.injective ((Set.mem_singleton_iff.1 hl).trans hF.symm))
-  have hxy := L.peel_lift_left' hS (hV₁ y₁.1 x₁.1)
+  have hxy := L.peel_lift_left' hS (hV₁ y₁.val x₁.val)
   have hx := peel_head_reach_out F hb (peelP_glue_out C₁ C₂ hx₁)
   have hy := peel_tail_reach_in F hb (peelP_glue_in C₁ C₂ hy₁)
   exact hb ((hy.trans hxy).trans (peel_reach_symm hx))
@@ -79,7 +79,7 @@ theorem peelP_right_fermion_not_bridge (hA₁ : ExternalsAttached C₁)
 /-- **The vacuum polarization of a minimal photon-leg cut is 1PI.** -/
 theorem peelP_onePI_right (hN : N₁ + N₂ = N) (hA : ExternalsAttached (glueP e C₁ C₂))
     (hV : VerticesConnected (glueP e C₁ C₂))
-    {w₁ : Wick.PhotonSlot (rightKinds κ e)} (hw₁ : C₂.1.2 (.inl 0) = .inr w₁)
+    {w₁ : Wick.PhotonSlot (rightKinds κ e)} (hw₁ : C₂.val.2 (.inl 0) = .inr w₁)
     (hmin : ∀ g' w', PeelPCut (glueP e C₁ C₂) g' w' →
       N₂ ≤ (peelSide (glueP e C₁ C₂) (.inr g') w').card) : IsOnePI C₂ := by
   set L := lineSplitP C₁ C₂ hw he hbl with hL
@@ -100,12 +100,12 @@ theorem peelP_onePI_right (hN : N₁ + N₂ = N) (hA : ExternalsAttached (glueP 
   have he' := L.ends_right (.inr p₂)
   rw [hg'] at he'
   simp only [Line.ends, Prod.mk.injEq] at he'
-  set X := e (.inl x₁.1)
+  set X := e (.inl x₁.val)
   have hS₁ : ∀ l, L.equiv (.inl l) ∉ ({.inr g'} : Set (Line (glueP e C₁ C₂))) := fun l hl =>
     Sum.inl_ne_inr (L.equiv.injective ((Set.mem_singleton_iff.1 hl).trans hg'.symm))
-  obtain ⟨E, E', hEE', hE⟩ : ∃ E E', ((E = g'.1.1 ∧ E' = g'.head.1) ∨
-      (E = g'.head.1 ∧ E' = g'.1.1)) ∧ ¬ ReflTransGen (Joined (glueP e C₁ C₂) {.inr g'}) E X := by
-    by_cases h1 : ReflTransGen (Joined (glueP e C₁ C₂) {.inr g'}) g'.1.1 X
+  obtain ⟨E, E', hEE', hE⟩ : ∃ E E', ((E = g'.val.1 ∧ E' = g'.head.1) ∨
+      (E = g'.head.1 ∧ E' = g'.val.1)) ∧ ¬ ReflTransGen (Joined (glueP e C₁ C₂) {.inr g'}) E X := by
+    by_cases h1 : ReflTransGen (Joined (glueP e C₁ C₂) {.inr g'}) g'.val.1 X
     · refine ⟨_, _, .inr ⟨rfl, rfl⟩, fun h2 => hbG ?_⟩
       exact h1.trans (peel_reach_symm h2)
     · exact ⟨_, _, .inl ⟨rfl, rfl⟩, h1⟩
@@ -114,7 +114,7 @@ theorem peelP_onePI_right (hN : N₁ + N₂ = N) (hA : ExternalsAttached (glueP 
     · exact hbG
     · exact fun h => hbG (peel_reach_symm h)
   have hleft : ∀ s, ¬ tadComp (glueP e C₁ C₂) g' E (e (.inl s)) := fun s hs =>
-    hE (hs.trans (L.peel_lift_left' hS₁ (hV₁ s x₁.1)))
+    hE (hs.trans (L.peel_lift_left' hS₁ (hV₁ s x₁.val)))
   have hcut : PeelPCut (glueP e C₁ C₂) g' E := by
     refine ⟨hbG, ?_, fun hF => ?_⟩
     · rcases hEE' with ⟨rfl, -⟩ | ⟨rfl, -⟩
@@ -147,10 +147,10 @@ theorem peelP_surj {M : ℕ} {κ' : Fin M → Wick.VertexKind} (g : Grading κ')
       glueP x.2.1 x.2.2.1 x.2.2.2 = C := by
   obtain ⟨⟨⟨hA, hV, hT⟩, hI⟩, hO⟩ := hS
   obtain ⟨g₀, w, ⟨hgb, hw, hF⟩, hmin⟩ := peelP_exists_minCut C hR
-  obtain ⟨p, q, hpq, hqw, hpq'⟩ : ∃ p q, C.1.2 (.inr p) = .inr q ∧ q.1 = w ∧
-      ((p = g₀.1 ∧ q = g₀.head) ∨ (p = g₀.head ∧ q = g₀.1)) := by
+  obtain ⟨p, q, hpq, hqw, hpq'⟩ : ∃ p q, C.val.2 (.inr p) = .inr q ∧ q.1 = w ∧
+      ((p = g₀.val ∧ q = g₀.head) ∨ (p = g₀.head ∧ q = g₀.val)) := by
     rcases hw with rfl | rfl
-    · exact ⟨_, _, by rw [← apply_inr_photonLine g₀, (C.2 _).1], rfl, .inr ⟨rfl, rfl⟩⟩
+    · exact ⟨_, _, by rw [← apply_inr_photonLine g₀, (C.property _).1], rfl, .inr ⟨rfl, rfl⟩⟩
     · exact ⟨_, _, apply_inr_photonLine g₀, rfl, .inl ⟨rfl, rfl⟩⟩
   have hcross := tadComp_bridge hgb hw
   have hq : tadComp C g₀ w q.1 := by rw [hqw]; exact .refl
@@ -187,7 +187,7 @@ theorem peelP_surj {M : ℕ} {κ' : Fin M → Wick.VertexKind} (g : Grading κ')
         · rw [Subsingleton.elim j 0, ha] at hj
           rwa [Sum.inr_injective hj])
   subst hglue
-  have hbl : g₀.1 = psSplit κ' e (.inl (extSlot C₁)) ∨ g₀.1 = psSplit κ' e (.inr w₂) := by
+  have hbl : g₀.val = psSplit κ' e (.inl (extSlot C₁)) ∨ g₀.val = psSplit κ' e (.inr w₂) := by
     rcases hpq' with ⟨rfl, -⟩ | ⟨-, rfl⟩
     · exact .inl hp'
     · exact .inr hq'

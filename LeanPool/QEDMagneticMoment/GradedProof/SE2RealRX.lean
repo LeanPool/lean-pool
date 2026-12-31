@@ -78,7 +78,7 @@ theorem sharp_numG_repX (Q : Params) (p : Fin 4 → ℝ) (ℓ : Fin 2 → Fin 4 
 /-- **A two-loop contraction of four `gauge` vertices with a `♯`-symmetric numerator has a
 `♯`-symmetric limit.** -/
 theorem hasSharpLim_gggg (C : Contraction 1 0 kindsGggg)
-    (hcyc : ∀ x, Equiv.Perm.SameCycle C.1.1 x (.inl 0)) (hL : loopCount C = 2)
+    (hcyc : ∀ x, Equiv.Perm.SameCycle C.val.1 x (.inl 0)) (hL : loopCount C = 2)
     (hcard : Fintype.card (FermionLine C) = 3) (a : Fin 7 → Fin 2 → ℤ)
     (hcrit : IntNoSubdivergenceRefined 2 {0, 1, 2} a) (Q : Params) (cs : Fin 7 → ℝ)
     (e : FermionLine C → Fin 7) (he : Function.Injective e)

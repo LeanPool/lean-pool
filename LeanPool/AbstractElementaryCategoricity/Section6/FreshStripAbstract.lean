@@ -83,20 +83,20 @@ theorem bse_ycl (n : ℕ) : (T.bse n).trans (T.ycl n) = T.emb :=
   RelEmbedding.ext fun _ => rfl
 
 /-- The fresh substrip added at step `n`, inside stage `n + 1`. -/
-def fresh (n : ℕ) : Set ↥(T.X (n + 1)) := {y | y.1 ∉ T.X n}
+def fresh (n : ℕ) : Set ↥(T.X (n + 1)) := {y | y.val ∉ T.X n}
 
 theorem fresh_card (n : ℕ) : #(↥(T.fresh n)) = μ := by
   refine (Cardinal.mk_congr
-    { toFun := fun y => ⟨y.1.1, y.1.2, y.2⟩
-      invFun := fun a => ⟨⟨a.1, a.2.1⟩, a.2.2⟩
+    { toFun := fun y => ⟨y.val.val, y.val.property, y.property⟩
+      invFun := fun a => ⟨⟨a.val, a.property.1⟩, a.property.2⟩
       left_inv := fun _ => rfl
       right_inv := fun _ => rfl }).trans (T.fresh_cardX n)
 
 theorem fresh_side (n : ℕ) (x : ↥(T.X n)) :
     (∀ a ∈ T.fresh n, T.inc n x < a) ∨ (∀ a ∈ T.fresh n, a < T.inc n x) := by
-  rcases T.side n x.1 x.2 with h | h
-  · exact Or.inl fun a ha => h a.1 ⟨a.2, ha⟩
-  · exact Or.inr fun a ha => h a.1 ⟨a.2, ha⟩
+  rcases T.side n x.val x.property with h | h
+  · exact Or.inl fun a ha => h a.val ⟨a.property, ha⟩
+  · exact Or.inr fun a ha => h a.val ⟨a.property, ha⟩
 
 theorem push_step (P : SingleModelData K) (n : ℕ) [Nonempty J] [Nonempty Γ]
     (x : (P.E.obj ↥(T.X (n + 1))).carrier) :
@@ -287,30 +287,30 @@ theorem infra_615_tower_exhaust
           (fun x => j n x) s})
       ⟨s0, hs0, hlift0⟩
       (fun n P =>
-        let e := hstep n P.1 P.2.1 P.2.2
+        let e := hstep n P.val P.property.1 P.property.2
         ⟨Classical.choose e, (Classical.choose_spec e).1, (Classical.choose_spec e).2.1⟩) n
-  have hS : ∀ n x, (S (n + 1)).1 (ι n x) =
-      P.E.map (T.inc (n + 1)) ((S n).1 x) :=
-    fun n x => (Classical.choose_spec (hstep n (S n).1 (S n).2.1 (S n).2.2)).2.2 x
+  have hS : ∀ n x, (S (n + 1)).val (ι n x) =
+      P.E.map (T.inc (n + 1)) ((S n).val x) :=
+    fun n x => (Classical.choose_spec (hstep n (S n).val (S n).property.1 (S n).property.2)).2.2 x
   let h : ∀ n, Language.Embedding K.τ (M n).carrier
       (P.E.obj Γ).carrier :=
-    fun n => (P.E.map (T.ycl (n + 1))).comp (S n).1
+    fun n => (P.E.map (T.ycl (n + 1))).comp (S n).val
   have hh : ∀ n, K.Strong (h n) := fun n =>
-    K.strong_trans _ _ (S n).2.1 (P.E.map_strong _)
+    K.strong_trans _ _ (S n).property.1 (P.E.map_strong _)
   have hcoh : ∀ n x y, j (n + 1) y = j n x → (h (n + 1)) y = (h n) x := by
     intro n x y hxy
     have hy : y = ι n x := (j (n + 1)).injective (hxy.trans (hι n x).symm)
     rw [hy]
-    change P.E.map (T.ycl (n + 2)) ((S (n + 1)).1 (ι n x)) =
-      P.E.map (T.ycl (n + 1)) ((S n).1 x)
+    change P.E.map (T.ycl (n + 2)) ((S (n + 1)).val (ι n x)) =
+      P.E.map (T.ycl (n + 1)) ((S n).val x)
     rw [hS n x]
-    exact T.push_step P n ((S n).1 x)
+    exact T.push_step P n ((S n).val x)
   obtain ⟨F, hF, hFj⟩ := exists_strong_of_nat_exhaustion hB (P.hE Γ) M j hj
     (fun n x => ⟨ι n x, hι n x⟩) hcov h hh hcoh
   refine ⟨F, hF, fun a => ?_⟩
   obtain ⟨n, x, hx⟩ := hcov (f a)
   rw [← hx, hFj]
-  have hfix : (S n).1 x = P.E.map (T.bse (n + 1)) a := by
+  have hfix : (S n).val x = P.E.map (T.bse (n + 1)) a := by
     have hρinf : ℵ₀ ≤ Model.card (M n) ⊔ ℵ₀ := le_sup_right
     have hρμ : Model.card (M n) ⊔ ℵ₀ < μ := max_lt (hMc n) (P.aleph0_lt hμel)
     have hjρ : #((M n).carrier ⊕ PUnit.{u + 1}) ≤ Model.card (M n) ⊔ ℵ₀ := by
@@ -322,11 +322,11 @@ theorem infra_615_tower_exhaust
         Model.card (P.E.obj ↥(T.X (n + 1))) :=
       (hL.t_lt hρinf hρμ).le.trans
         (le_of_eq (P.card_obj_eq hμel _ (T.card (n + 1))).symm)
-    have hsame := (S n).2.2 (Model.card (M n) ⊔ ℵ₀) hρinf hρμ
+    have hsame := (S n).property.2 (Model.card (M n) ⊔ ℵ₀) hρinf hρμ
       (fun _ : PUnit.{u + 1} => a) hjρ hBc hGc
     exact (P.D.preserves_atomic hjρ hB (P.hE _) hBc hGc _ _ hsame
       (Sum.inl x) (Sum.inr PUnit.unit)).mp hx
-  change P.E.map (T.ycl (n + 1)) ((S n).1 x) =
+  change P.E.map (T.ycl (n + 1)) ((S n).val x) =
     P.E.map T.emb a
   rw [hfix]
   exact T.push_base P n a

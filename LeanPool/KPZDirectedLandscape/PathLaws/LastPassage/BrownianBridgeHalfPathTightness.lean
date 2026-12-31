@@ -51,7 +51,7 @@ theorem bridgeHalfPaths_isometry {n : ℕ} (T : ℝ≥0) : Isometry (bridgeHalfP
     apply (ContinuousMap.dist_le dist_nonneg).2
     intro u
     by_cases hu : (u : ℝ) ≤ (T : ℝ) / 2
-    · let v : Icc (0 : ℝ) ((T / 2 : ℝ≥0) : ℝ) := ⟨u, u.2.1, by simpa using hu⟩
+    · let v : Icc (0 : ℝ) ((T / 2 : ℝ≥0) : ℝ) := ⟨u, u.property.1, by simpa using hu⟩
       have h : dist ((bridgeHalfPaths T X).1 i v) ((bridgeHalfPaths T Y).1 i v) ≤
           dist (bridgeHalfPaths T X) (bridgeHalfPaths T Y) := by
         rw [Prod.dist_eq]
@@ -63,7 +63,7 @@ theorem bridgeHalfPaths_isometry {n : ℕ} (T : ℝ≥0) : Isometry (bridgeHalfP
     · let v : Icc (0 : ℝ) ((T / 2 : ℝ≥0) : ℝ) :=
         ⟨(T : ℝ) - u, by
           constructor
-          · linarith [u.2.2]
+          · linarith [u.property.2]
           · change (T : ℝ) - u ≤ (T : ℝ) / 2
             linarith⟩
       have h : dist ((bridgeHalfPaths T X).2 i v) ((bridgeHalfPaths T Y).2 i v) ≤
@@ -117,9 +117,9 @@ by `map_orderedBrownianBridgeKernel_reverse` and `isTightMeasureSet_of_bridgeHal
 theorem isTightMeasureSet_orderedBrownianBridgeKernel_of_prefix {n : ℕ} (T : ℝ≥0)
     (hT : (0 : ℝ) < T) (S : Set {x : Fin n → ℝ // StrictMono x})
     (h : IsTightMeasureSet ((fun x =>
-      (orderedBrownianBridgeKernel T hT x.1 x).map
+      (orderedBrownianBridgeKernel T hT x.val x).map
         (fun X i => prefixPath (half_le_self (show (0 : ℝ≥0) ≤ T from zero_le)) (X i))) '' S)) :
-    IsTightMeasureSet ((fun x => orderedBrownianBridgeKernel T hT x.1 x) '' S) := by
+    IsTightMeasureSet ((fun x => orderedBrownianBridgeKernel T hT x.val x) '' S) := by
   let P := fun X : Fin n → C(Icc (0 : ℝ) (T : ℝ), ℝ) =>
     fun i => prefixPath (half_le_self (show (0 : ℝ≥0) ≤ T from zero_le)) (X i)
   let R := fun X : Fin n → C(Icc (0 : ℝ) (T : ℝ), ℝ) =>
@@ -138,11 +138,12 @@ theorem isTightMeasureSet_orderedBrownianBridgeKernel_of_prefix {n : ℕ} (T : �
   · simpa only [Set.image_image, Function.comp_def, bridgeHalfPaths] using h
   · -- Reversal leaves each equal-endpoint law unchanged, so its prefix law agrees.
     have heq : (fun x : {x : Fin n → ℝ // StrictMono x} =>
-        (orderedBrownianBridgeKernel T hT x.1 x).map (fun X => (bridgeHalfPaths T X).2)) =
-        (fun x => (orderedBrownianBridgeKernel T hT x.1 x).map P) := by
+        (orderedBrownianBridgeKernel T hT x.val x).map (fun X => (bridgeHalfPaths T X).2)) =
+        (fun x => (orderedBrownianBridgeKernel T hT x.val x).map P) := by
       funext x
-      change (orderedBrownianBridgeKernel T hT x.1 x).map (P ∘ R) = _
-      rw [← Measure.map_map hP hR, map_orderedBrownianBridgeKernel_reverse T hT x.1 x.1 x.2 x.2]
+      change (orderedBrownianBridgeKernel T hT x.val x).map (P ∘ R) = _
+      rw [← Measure.map_map hP hR,
+          map_orderedBrownianBridgeKernel_reverse T hT x.val x.val x.property x.property]
     simpa only [Set.image_image, Function.comp_def, heq] using h
 
 end PathLaws.DL

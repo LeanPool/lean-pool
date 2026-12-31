@@ -167,7 +167,7 @@ theorem eLpNorm_sub_volumeAverage_le_two_mul {A : Set (Vec d)} (h0 : volume A �
   have hgmeas : AEStronglyMeasurable (fun y => f y - c) mu :=
     hf.sub aestronglyMeasurable_const
   have hg : MemLp (fun y => f y - c) 2 mu :=
-    (lt_top_iff_ne_top.mpr hinf)
+    (MeasureTheory.memLp_iff_eLpNorm_of_ne_zero two_ne_zero).mpr (lt_top_iff_ne_top.mpr hinf)
   have hgint : Integrable (fun y => f y - c) mu := hg.integrable (by norm_num)
   have hfint : Integrable f mu := by
     have hsum := hgint.add (integrable_const c)
@@ -320,7 +320,7 @@ theorem volume_anchorWindowInner_ne_zero {n m : ℤ} {x z : Vec d}
   intro hzero
   have hchild := measure_mono (μ := (volume : Measure (Vec d)))
     (child_subset_anchorWindowInner hgeom)
-  rw [hzero, le_zero_iff] at hchild
+  rw [hzero, nonpos_iff_eq_zero] at hchild
   exact volume_image_add_openCubeSet_ne_zero x (originCube d n) hchild
 
 /-- Both windows have finite volume. -/

@@ -295,16 +295,17 @@ theorem pick {P : D → Prop} {f : D → V} (As : Finset V) (h : ∀ a ∈ As, �
     ∃ F : Finset D, F.card ≤ As.card ∧ (∀ w ∈ F, P w) ∧ ∀ a ∈ As, ∃ w ∈ F, f w = a := by
   classical
   choose c hc using h
-  refine ⟨As.attach.image fun a => c a.1 a.2, ?_, ?_, ?_⟩
-  · have h1 : (As.attach.image fun a => c a.1 a.2).card ≤ As.attach.card := Finset.card_image_le
+  refine ⟨As.attach.image fun a => c a.val a.property, ?_, ?_, ?_⟩
+  · have h1 : (As.attach.image fun a => c a.val a.property).card ≤ As.attach.card :=
+        Finset.card_image_le
     have h2 : As.attach.card = As.card := Finset.card_attach
     omega
   · intro w hw
     obtain ⟨a, _, ha⟩ := Finset.mem_image.1 hw
     rw [← ha]
-    exact (hc a.1 a.2).1
+    exact (hc a.val a.property).1
   · intro a ha
-    have h1 : c a ha ∈ As.attach.image fun a => c a.1 a.2 :=
+    have h1 : c a ha ∈ As.attach.image fun a => c a.val a.property :=
       Finset.mem_image.2 ⟨⟨a, ha⟩, Finset.mem_attach As ⟨a, ha⟩, rfl⟩
     exact ⟨c a ha, h1, (hc a ha).2⟩
 

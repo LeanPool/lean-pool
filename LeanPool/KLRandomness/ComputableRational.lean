@@ -179,7 +179,7 @@ def ratCodeEquiv : ℚ ≃ RationalCode where
 instance instPrimcodableRational : Primcodable ℚ := Primcodable.ofEquiv RationalCode ratCodeEquiv
 
 theorem primrec_rat_numDen : Primrec (fun q : ℚ => (q.num, q.den)) :=
-  (Primrec.subtype_val (hp := primrec_isCanonical)).comp (Primrec.of_equiv
+  (Primrec.subtypeVal (hp := primrec_isCanonical)).comp (Primrec.of_equiv
     (e := ratCodeEquiv))
 
 theorem primrec_rat_num : Primrec Rat.num := Primrec.fst.comp primrec_rat_numDen

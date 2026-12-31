@@ -1774,16 +1774,11 @@ open NFChoice.SemanticCore
 open NFChoice.ReplaySupport
 open NFChoice.Compiler.CompactSourceSyntax
 
-/-- Checked nominal proof certificate identified upstream as `g_cfbliteralp17hncardboundndv`. -/
+/-- Stage 1 of the certificate `gCfbliteralp17hncardboundndv`, deriving `p0000` through `p0138`. -/
 @[expose]
-noncomputable def gCfbliteralp17hncardboundndv :
-    Nominal.NPrf
-      (synWbr (synChncard (synCxp (synCxpk (synCpw1 (synCpw1
-                  (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCvv)))))))) (synCpw1
-                (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCvv)))))))))
-            (synCnnc))) (synClec) (synCtc (synCtc (synChncard (synCpw1 (synCpw1 (synCpw1
-                    (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCvv)))))))))))) :=
-  by
+noncomputable def gCfbliteralp17hncardboundndvStage1 {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
   have p0000 := @gCfbliteralunivhncardboundndv
   have p0001 := @gVvex
   have p0003 := @gXpkex (synCvv) (synCvv) p0001 p0001
@@ -1957,6 +1952,14 @@ noncomputable def gCfbliteralp17hncardboundndv :
             (synCnnc))) (synCncs))
       (.classMem (synChncard (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCvv)))))) (synCncs))
       p0130 p0137
+  exact continuation p0004 p0010 p0066 p0097 p0119 p0135 p0138
+
+/-- Stage 2 of the certificate `gCfbliteralp17hncardboundndv`, deriving `p0139` through `p0280`. -/
+@[expose]
+noncomputable def gCfbliteralp17hncardboundndvStage2 (p0004 : _) (p0010 : _) (p0066 : _) (p0097 : _)
+    (p0119 : _) (p0135 : _) (p0138 : _) {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → Result) :=
+  show Result from by
   have p0139 :=
     @gTlecg
       (synChncard (synCxp
@@ -2131,6 +2134,14 @@ noncomputable def gCfbliteralp17hncardboundndv :
       (synCxp (synCxpk (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCvv)))))
           (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCvv)))))) (synCnnc))
       p0247 p0260 p0279
+  exact continuation p0217 p0223 p0235 p0260 p0280
+
+/-- Stage 3 of the certificate `gCfbliteralp17hncardboundndv`, deriving `p0281` through `p0422`. -/
+@[expose]
+noncomputable def gCfbliteralp17hncardboundndvStage3 (p0004 : _) (p0135 : _) (p0217 : _) (p0223 : _)
+    (p0235 : _) (p0260 : _) (p0280 : _) {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → _ → Result) :=
+  show Result from by
   have p0281 :=
     @gEqtri
       (synCtc (synChncard (synCxp (synCxpk (synCpw1 (synCpw1 (synCpw1 (synCvv))))
@@ -2303,6 +2314,13 @@ noncomputable def gCfbliteralp17hncardboundndv :
     @gHncardnc
       (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCvv))))))))
   have p0422 := Nominal.mp p0420 p0421
+  exact continuation p0312 p0361 p0395 p0412 p0420 p0422
+
+/-- Stage 4 of the certificate `gCfbliteralp17hncardboundndv`, deriving `p0423` through `p0539`. -/
+@[expose]
+noncomputable def gCfbliteralp17hncardboundndvStage4 (p0004 : _) (p0217 : _) (p0312 : _) (p0361 : _)
+    (p0395 : _) (p0412 : _) (p0422 : _) {Result : Type} (continuation : _ → _ → Result) :=
+  show Result from by
   have p0423 :=
     @gPm32i
       (.classMem (synChncard (synCxp
@@ -2474,6 +2492,13 @@ noncomputable def gCfbliteralp17hncardboundndv :
               (synCnnc)))) (synClec) (synCtc (synCtc (synChncard (synCpw1 (synCpw1
                   (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCvv))))))))))))
       p0504 p0538
+  exact continuation p0475 p0539
+
+/-- Stage 5 of the certificate `gCfbliteralp17hncardboundndv`, deriving `p0557` through `p0626`. -/
+@[expose]
+noncomputable def gCfbliteralp17hncardboundndvStage5 (p0004 : _) (p0312 : _) (p0420 : _) (p0475 : _)
+    (p0539 : _) {Result : Type} (continuation : _ → Result) :=
+  show Result from by
   have p0557 :=
     @gHncardtcshiftndv
       (synCxp (synCxpk
@@ -2584,6 +2609,26 @@ noncomputable def gCfbliteralp17hncardboundndv :
             (synCnnc))) (synClec) (synCtc (synCtc (synChncard (synCpw1 (synCpw1
                   (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCvv))))))))))))
       p0539 p0625
+  exact continuation p0626
+
+/-- Checked nominal proof certificate identified upstream as `g_cfbliteralp17hncardboundndv`. -/
+@[expose]
+noncomputable def gCfbliteralp17hncardboundndv :
+    Nominal.NPrf
+      (synWbr (synChncard (synCxp (synCxpk (synCpw1 (synCpw1
+                  (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCvv)))))))) (synCpw1
+                (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCvv)))))))))
+            (synCnnc))) (synClec) (synCtc (synCtc (synChncard (synCpw1 (synCpw1 (synCpw1
+                    (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synCvv)))))))))))) :=
+  by
+  refine gCfbliteralp17hncardboundndvStage1 fun p0004 p0010 p0066 p0097 p0119 p0135 p0138 ↦ ?_
+  refine gCfbliteralp17hncardboundndvStage2 p0004 p0010 p0066 p0097 p0119 p0135 p0138 fun p0217
+      p0223 p0235 p0260 p0280 ↦ ?_
+  refine gCfbliteralp17hncardboundndvStage3 p0004 p0135 p0217 p0223 p0235 p0260 p0280 fun p0312
+      p0361 p0395 p0412 p0420 p0422 ↦ ?_
+  refine gCfbliteralp17hncardboundndvStage4 p0004 p0217 p0312 p0361 p0395 p0412 p0422 fun p0475
+      p0539 ↦ ?_
+  refine gCfbliteralp17hncardboundndvStage5 p0004 p0312 p0420 p0475 p0539 fun p0626 ↦ ?_
   exact p0626
 
 

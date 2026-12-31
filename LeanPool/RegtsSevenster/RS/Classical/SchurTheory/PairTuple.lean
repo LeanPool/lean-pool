@@ -82,15 +82,15 @@ multisets matching the column margins. -/
 theorem pair_tuple_card {n k : ℕ} (α β : Fin k → ℕ)
     (hα : ∑ a : Fin k, α a = n) :
     Fintype.card {s : Sym (Fin k × Fin k) n //
-      (∀ a, (∑ b : Fin k, s.1.count (a, b)) = α a) ∧
-      (∀ b, (∑ a : Fin k, s.1.count (a, b)) = β b)} =
+      (∀ a, (∑ b : Fin k, s.val.count (a, b)) = α a) ∧
+      (∀ b, (∑ a : Fin k, s.val.count (a, b)) = β b)} =
     Fintype.card {W : ∀ a : Fin k, Sym (Fin k) (α a) //
-      ∀ b : Fin k, (∑ a : Fin k, (W a).1.count b) = β b} := by
+      ∀ b : Fin k, (∑ a : Fin k, (W a).val.count b) = β b} := by
   apply Fintype.card_congr
   -- Forward map: s ↦ (W, proof)
   -- W a = ⟨(s.1.filter (·.1 = a)).map Prod.snd, card_proof⟩
   -- Backward map: W ↦ (s, proof)
-  -- s = ⟨∑ a, (W a).1.map (Prod.mk a), card_proof⟩
+  -- s = ⟨∑ a, (W a).val.map (Prod.mk a), card_proof⟩
   refine {
     toFun := fun ⟨s, hs₁, hs₂⟩ => ?_
     invFun := fun ⟨W, hW⟩ => ?_
@@ -98,29 +98,29 @@ theorem pair_tuple_card {n k : ℕ} (α β : Fin k → ℕ)
     right_inv := fun ⟨W, hW⟩ => ?_
   }
   · -- Forward map
-    refine ⟨fun a => ⟨(s.1.filter (fun c => c.1 = a)).map Prod.snd, ?_⟩, fun b
+    refine ⟨fun a => ⟨(s.val.filter (fun c => c.1 = a)).map Prod.snd, ?_⟩, fun b
       => ?_⟩
     · -- card proof: card = α a
       rw [Multiset.card_map, filter_fst_card]
       exact hs₁ a
     · -- column margin
-      rw [Finset.sum_congr rfl (fun a _ => filter_fst_map_snd_count s.1 a b)]
+      rw [Finset.sum_congr rfl (fun a _ => filter_fst_map_snd_count s.val a b)]
       exact hs₂ b
   · -- Backward map
-    refine ⟨⟨∑ a : Fin k, (W a).1.map (Prod.mk a), ?_⟩, fun a₀ => ?_, fun b₀
+    refine ⟨⟨∑ a : Fin k, (W a).val.map (Prod.mk a), ?_⟩, fun a₀ => ?_, fun b₀
       => ?_⟩
     · -- card proof: card = n
       rw [Multiset.card_sum]
       rw [Finset.sum_congr rfl (fun a _ => Multiset.card_map (Prod.mk a) (W
-        a).1)]
+        a).val)]
       conv_rhs => rw [← hα]
-      exact Finset.sum_congr rfl fun a _ => (W a).2
+      exact Finset.sum_congr rfl fun a _ => (W a).property
     · -- row margin
-      rw [Finset.sum_congr rfl (fun b _ => count_sum_map_mk (fun a => (W a).1)
+      rw [Finset.sum_congr rfl (fun b _ => count_sum_map_mk (fun a => (W a).val)
         a₀ b)]
-      exact sum_count_univ_gen (W a₀).1 |>.trans (W a₀).2
+      exact sum_count_univ_gen (W a₀).val |>.trans (W a₀).property
     · -- column margin
-      rw [Finset.sum_congr rfl (fun a _ => count_sum_map_mk (fun a => (W a).1) a
+      rw [Finset.sum_congr rfl (fun a _ => count_sum_map_mk (fun a => (W a).val) a
         b₀)]
       exact hW b₀
   · -- Left inverse: backward (forward s) = s
@@ -131,7 +131,7 @@ theorem pair_tuple_card {n k : ℕ} (α β : Fin k → ℕ)
     -- count (a₀, b₀) in backward (forward s) = count (a₀, b₀) in s
     simp only
     rw [count_sum_map_mk]
-    exact filter_fst_map_snd_count s.1 a₀ b₀
+    exact filter_fst_map_snd_count s.val a₀ b₀
   · -- Right inverse: forward (backward W) = W
     apply Subtype.ext
     funext a₀
@@ -141,6 +141,6 @@ theorem pair_tuple_card {n k : ℕ} (α β : Fin k → ℕ)
     -- count b₀ in forward (backward W) a₀ = count b₀ in W a₀
     simp only
     rw [filter_fst_map_snd_count]
-    exact count_sum_map_mk (fun a => (W a).1) a₀ b₀
+    exact count_sum_map_mk (fun a => (W a).val) a₀ b₀
 
 end RS

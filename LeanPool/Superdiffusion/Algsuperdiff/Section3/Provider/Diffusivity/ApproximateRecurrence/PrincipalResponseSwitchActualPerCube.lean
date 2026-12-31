@@ -235,12 +235,12 @@ def switchCubeQuad (M : ABKModel d) (lowScale highScale : ℤ) (R : TriadicCube 
     (X : BlockVec d) (omega : CutoffSample d) : ℝ :=
   blockVecDot
     (blockMatVecMul
-      (blockGauge (-freshShellCubeAverage R omega.1 lowScale highScale)) X)
+      (blockGauge (-freshShellCubeAverage R omega.val lowScale highScale)) X)
     (blockMatVecMul
       (Ch02.coarseBlockMatrix (Ch02.cubeDomain R)
         ((coefficientCutoffTriadicCoeffFamily M lowScale omega).coeffOn R))
       (blockMatVecMul
-        (blockGauge (-freshShellCubeAverage R omega.1 lowScale highScale)) X))
+        (blockGauge (-freshShellCubeAverage R omega.val lowScale highScale)) X))
 
 /-- `shom_{m-h} |p_z|^2 + shom_{m-h}^{-1} |q_z|^2`, the ellipticity load, with the
 manuscript's `shom_{m-h}` carried as the free positive real `S`. -/

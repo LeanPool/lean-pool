@@ -80,7 +80,7 @@ lemma ee_im (x : ℝ) : (ee x).im = Real.sin (2 * Real.pi * x) := by
 
 lemma ee_mul_intCast (x : ℝ) (n : ℤ) : ee (x * n) = ee x ^ n := by
   unfold ee
-  rw [← Complex.exp_int_mul]
+  rw [← Complex.exp_intCast_mul]
   congr 1; push_cast; ring
 
 lemma fourier_eq_ee (f : ℝ → ℂ) (w : ℝ) : 𝓕 f w = ∫ v, ee (-(v * w)) * f v := by

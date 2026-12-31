@@ -73,7 +73,7 @@ theorem exists_circle_embedding_graphCurve (f g : C(ℝ, ℝ)) (hfg : ∀ x, f x
     ∃ e : C(Circle, ℝ × ℝ), IsClosedEmbedding e ∧ range e = graphCurve f g hfg a b := by
   obtain ⟨h⟩ := nonempty_circle_homeomorph_graphCurve f g hfg hab
   let e : C(Circle, ℝ × ℝ) :=
-    ⟨fun z ↦ (h z).val, continuous_subtype_val.comp h.continuous⟩
+    ⟨fun z ↦ (h z).val, continuous_subtypeVal.comp h.continuous⟩
   have hinj : Function.Injective e := Subtype.val_injective.comp h.injective
   refine ⟨e, e.continuous.isClosedEmbedding hinj, ?_⟩
   apply Subset.antisymm

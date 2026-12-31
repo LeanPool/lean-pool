@@ -126,16 +126,17 @@ open AddCircle
 
 theorem continuous_phase_norm_le_fourier_norm_sum
     {T : ℝ} [Fact (0 < T)] (f : C(AddCircle T, ℂ))
-    (hs : Summable (fun n : ℤ => ‖fourierCoeff f n‖)) :
-    ‖f‖ ≤ ∑' n : ℤ, ‖fourierCoeff f n‖ := by
-  have hh := hasSum_fourier_series_of_summable hs.of_norm
-  have hsn : Summable (fun n : ℤ => ‖fourierCoeff f n • (fourier n : C(AddCircle T, ℂ))‖) := by
-    simpa only [norm_smul, fourier_norm, mul_one] using hs
+    (hs : Summable (fun n : ℤ => ‖AddCircle.fourierCoeff f n‖)) :
+    ‖f‖ ≤ ∑' n : ℤ, ‖AddCircle.fourierCoeff f n‖ := by
+  have hh := AddCircle.hasSum_fourier_series_of_summable hs.of_norm
+  have hsn : Summable (fun n : ℤ =>
+    ‖AddCircle.fourierCoeff f n • (AddCircle.fourier n : C(AddCircle T, ℂ))‖) := by
+    simpa only [norm_smul, AddCircle.fourier_norm, mul_one] using hs
   calc
-    ‖f‖ = ‖∑' n : ℤ, fourierCoeff f n • (fourier n : C(AddCircle T, ℂ))‖ :=
+    ‖f‖ = ‖∑' n : ℤ, AddCircle.fourierCoeff f n • (AddCircle.fourier n : C(AddCircle T, ℂ))‖ :=
       congrArg norm hh.tsum_eq.symm
-    _ ≤ ∑' n : ℤ, ‖fourierCoeff f n‖ := by
-      simpa only [norm_smul, fourier_norm, mul_one] using norm_tsum_le_tsum_norm hsn
+    _ ≤ ∑' n : ℤ, ‖AddCircle.fourierCoeff f n‖ := by
+      simpa only [norm_smul, AddCircle.fourier_norm, mul_one] using norm_tsum_le_tsum_norm hsn
 end
 
 end AVRegularity.Construction.Preservation.Buffer
@@ -363,9 +364,9 @@ theorem scalar_component_common_scaled_jet_budget (T : Set ℝ) (n : ℕ)
     ∃ M : ℝ, 0 ≤ M ∧ ∀ t ∈ T, ∀ i j, j ≤ n → ∀ x,
       ρ ^ j * ‖iteratedFDeriv ℝ j (fun y => g t y i) x‖ ≤ M := by
   choose C hC hb using h
-  let M := ∑ i : Fin 2, ∑ j : Fin (n + 1), ρ ^ j.1 * C i j.1
-  have hterm (i : Fin 2) (j : Fin (n + 1)) : 0 ≤ ρ ^ j.1 * C i j.1 :=
-    mul_nonneg (pow_nonneg hρ _) (hC i j.1)
+  let M := ∑ i : Fin 2, ∑ j : Fin (n + 1), ρ ^ j.val * C i j.val
+  have hterm (i : Fin 2) (j : Fin (n + 1)) : 0 ≤ ρ ^ j.val * C i j.val :=
+    mul_nonneg (pow_nonneg hρ _) (hC i j.val)
   have hM : 0 ≤ M := Finset.sum_nonneg (fun i _ =>
     Finset.sum_nonneg (fun j _ => hterm i j))
   refine ⟨M, hM, ?_⟩

@@ -29,19 +29,19 @@ structure IsBrownianVectorOn {Ω : Type*} {ι : Type*} {mΩ : MeasurableSpace Ω
     (P : Measure Ω) : Prop where
   probability : IsProbabilityMeasure P
   posSemidef : a.PosSemidef
-  zero : ∀ᵐ ω ∂P, B ⟨0, T.2⟩ ω = 0
-  adapted : ∀ u : Set.Iic T, Measurable[ℱ u.1] (B u)
+  zero : ∀ᵐ ω ∂P, B ⟨0, T.val_nonneg⟩ ω = 0
+  adapted : ∀ u : Set.Iic T, Measurable[ℱ u.val] (B u)
   continuous : ∀ᵐ ω ∂P,
     Continuous (fun u : Set.Iic T => B u ω)
   hasLaw_sub : ∀ s t : Set.Iic T, s ≤ t →
     HasLaw (fun ω => B t ω - B s ω)
       (multivariateGaussian 0
-        (((t.1 : ℝ) - (s.1 : ℝ)) • a)) P
+        (((t.val : ℝ) - (s.val : ℝ)) • a)) P
   indep_past : ∀ s t : Set.Iic T, s ≤ t →
     Indep
       (MeasurableSpace.comap (fun ω => B t ω - B s ω)
         (inferInstance : MeasurableSpace (EuclideanSpace ℝ ι)))
-      (ℱ s.1) P
+      (ℱ s.val) P
 
 end PathLaws
 

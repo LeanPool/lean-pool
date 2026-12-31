@@ -73,7 +73,7 @@ theorem internalPairCount_eq_two_mul {n : ℕ} (G : SimpleGraph (Fin n))
     apply Finset.card_bij (fun d _ => ((d.fst : Fin n), (d.snd : Fin n)))
     · intro d _
       rw [Finset.mem_filter, Finset.mem_product]
-      exact ⟨⟨Finset.mem_coe.mp d.fst.2, Finset.mem_coe.mp d.snd.2⟩, d.adj⟩
+      exact ⟨⟨Finset.mem_coe.mp d.fst.property, Finset.mem_coe.mp d.snd.property⟩, d.adj⟩
     · intro d₁ _ d₂ _ heq
       rw [Prod.mk.injEq] at heq
       exact SimpleGraph.Dart.ext _ _ (Prod.ext (Subtype.ext heq.1) (Subtype.ext heq.2))

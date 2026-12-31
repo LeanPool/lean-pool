@@ -53,12 +53,12 @@ private theorem two_le_abs_scaled_int_of_notMem {n : ℕ} {k : ℤ}
 theorem torusTensorFiniteKernel_apply (m : Fin 3 → 𝓢(ℝ, ℂ))
     (hm : ∀ i u, 2 ≤ |u| → m i u = 0) (n : ℕ) (x : Torus3) :
     torusTensorFiniteKernel m n x =
-      ∏ i : Fin 3, ∑' k : ℤ, m i ((k : ℝ) / (2 : ℝ) ^ n) * fourier k (x i) := by
-  simp only [torusTensorFiniteKernel, ContinuousMap.sum_apply, ContinuousMap.smul_apply,
+      ∏ i : Fin 3, ∑' k : ℤ, m i ((k : ℝ) / (2 : ℝ) ^ n) * AddCircle.fourier k (x i) := by
+  simp only [torusTensorFiniteKernel, sum_apply, smul_apply,
     smul_eq_mul, mFourier, ContinuousMap.coe_mk, ← Finset.prod_mul_distrib, torusLPFrequencyBox]
   have hfactor := Finset.sum_prod_piFinset (ι := Fin 3)
     (Finset.Icc (-((2 ^ (n + 1) : ℕ) : ℤ)) ((2 ^ (n + 1) : ℕ) : ℤ))
-    (fun i : Fin 3 => fun k : ℤ => m i ((k : ℝ) / (2 : ℝ) ^ n) * fourier k (x i))
+    (fun i : Fin 3 => fun k : ℤ => m i ((k : ℝ) / (2 : ℝ) ^ n) * AddCircle.fourier k (x i))
   rw [hfactor]
   apply Finset.prod_congr rfl
   intro i _

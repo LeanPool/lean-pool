@@ -34,6 +34,21 @@ open _root_.FunctionField
 
 namespace FunctionField.Chart
 
+/-- For a prime `q` over `p` in a Dedekind domain, the largest exponent `n` with `p S ≤ q ^ n` is
+the ramification index of `q`. -/
+private theorem sSup_map_le_pow_eq_ramificationIdx
+    {R S : Type*} [CommRing R] [CommRing S] [IsDedekindDomain S] [Algebra R S]
+    (p : Ideal R) (q : Ideal S) [q.IsPrime] [q.LiesOver p]
+    (hmap : p.map (algebraMap R S) ≠ ⊥) :
+    sSup {n : ℕ | p.map (algebraMap R S) ≤ q ^ n} = q.ramificationIdx R := by
+  have hq : q ≠ ⊥ :=
+    ne_bot_of_le_ne_bot hmap (Ideal.map_le_of_le_comap (q.over_def p).le)
+  have hfinite : FiniteMultiplicity q (p.map (algebraMap R S)) :=
+    FiniteMultiplicity.of_prime_left (Ideal.prime_of_isPrime hq inferInstance) hmap
+  rw [Ideal.IsDedekindDomain.ramificationIdx_eq_multiplicity p q hmap]
+  simp_rw [← Ideal.dvd_iff_le, hfinite.pow_dvd_iff_le_multiplicity]
+  exact csSup_Iic
+
 private theorem ramificationSum_eq_fractionField_finrank
     (R S K L : Type*) [CommRing R] [IsDomain R] [CommRing S]
     [IsDedekindDomain S] [Field K] [Field L]
@@ -43,19 +58,11 @@ private theorem ramificationSum_eq_fractionField_finrank
     [IsFractionRing R K] [IsFractionRing S L]
     (p : Ideal R) [p.IsMaximal] (hp : p ≠ ⊥) :
     (∑ q ∈ IsDedekindDomain.primesOverFinset p S,
-      p.ramificationIdx' q * q.inertiaDeg R) = Module.finrank K L := by
+      q.ramificationIdx R * q.inertiaDeg R) = Module.finrank K L := by
   classical
   rw [Finset.sum_subtype _ (fun q => IsDedekindDomain.mem_primesOverFinset_iff hp S)]
-  calc
-    (∑ q : p.primesOver S, p.ramificationIdx' q.1 * q.1.inertiaDeg R) =
-        ∑ q : p.primesOver S, q.1.ramificationIdx R * q.1.inertiaDeg R := by
-      apply Finset.sum_congr rfl
-      intro q _
-      let : q.1.IsPrime := q.2.1
-      let : q.1.LiesOver p := q.2.2
-      rw [Ideal.ramificationIdx'_eq_ramificationIdx p q.1 hp]
-    _ = Module.finrank R S := Ideal.sum_ramification_inertia_eq_finrank p S
-    _ = Module.finrank K L := (IsFractionRing.finrank_eq R K S L).symm
+  exact (Ideal.sum_ramification_inertia_eq_finrank p S).trans
+    (IsFractionRing.finrank_eq R K S L).symm
 
 
 variable (k K : Type*) [Field k] [Field K]
@@ -108,8 +115,9 @@ local notation "maxIdealInfty" => IsLocalRing.maximalIdeal (inftyValuationSubrin
 
 /-- Ramification index of the infinite place above `k(X)`. -/
 noncomputable def ramIdxInfty (P : Ideal (infiniteIntegers k K)) : ℕ :=
-  Ideal.ramificationIdx'
-    (IsLocalRing.maximalIdeal (inftyValuationSubring k)) P
+  sSup {n : ℕ |
+    (IsLocalRing.maximalIdeal (inftyValuationSubring k)).map
+      (algebraMap (inftyValuationSubring k) (infiniteIntegers k K)) ≤ P ^ n}
 
 /-- Its image `t_K` in the function field. -/
 noncomputable def tK : K := algebraMap k⟮X⟯ K (tRatFunc k)
@@ -237,8 +245,9 @@ theorem principalDivisorA_tK_at_infinite
       FractionalIdeal.count_coeIdeal (K := K) v (Ideal.span_singleton_eq_bot.not.mpr htS),
       ← map_maximalIdeal_infty k]
     rw [Ideal.count_associates_factors_eq hmap v.isPrime v.ne_bot]
-  rw [hcount, ← IsDedekindDomain.ramificationIdx'_eq_normalizedFactors_count hmap v.isPrime
-      v.ne_bot, ramIdxInfty]
+  have hPp : v.asIdeal.LiesOver p := ⟨(IsLocalRing.eq_maximalIdeal inferInstance).symm⟩
+  rw [hcount, ← IsDedekindDomain.ramificationIdx_eq_normalizedFactors_count p v.asIdeal hmap,
+    ramIdxInfty, sSup_map_le_pow_eq_ramificationIdx p v.asIdeal hmap]
 
 omit [IsFullConstantField k K] in
 theorem principalDivisorA_XK_at_infinite
@@ -260,7 +269,7 @@ theorem principalDivisorA_XK_at_infinite
       ofMul_mul, (principalDivisorA k K).map_add]
   have hone : principalDivisorA k K (Additive.ofMul hunit) = 0 := by
     ext w
-    simp only [Finsupp.zero_apply]
+    simp only [zero_apply]
     have hv := placeValuation_eq_exp_neg_principalDivisor k K (Additive.ofMul hunit) w
     have hval' : placeValuation k K w ↑(Additive.toMul (Additive.ofMul hunit)) = 1 := by
       rw [toMul_ofMul, show (↑hunit : K) = 1 by simp [hunit, XK_mul_tK k K]]
@@ -288,10 +297,10 @@ theorem ramificationIdx_pos_over_infty
     Ring.ne_bot_of_isMaximal_of_not_isField (IsLocalRing.maximalIdeal.isMaximal A)
       (IsDiscreteValuationRing.not_isField A)
   have hPp : v.asIdeal.LiesOver p := ⟨(IsLocalRing.eq_maximalIdeal inferInstance).symm⟩
-  exact Nat.cast_pos.mpr <|
-    Nat.pos_iff_ne_zero.mpr <|
-      IsDedekindDomain.ramificationIdx'_ne_zero_of_liesOver (S := infiniteIntegers k K)
-        v.asIdeal hpne
+  have hmap : p.map (algebraMap A (infiniteIntegers k K)) ≠ ⊥ :=
+    Ideal.map_ne_bot_of_ne_bot hpne
+  rw [ramIdxInfty, sSup_map_le_pow_eq_ramificationIdx p v.asIdeal hmap]
+  exact Ideal.ramificationIdx_pos_of_isDedekindDomain v.asIdeal hmap
 
 omit [IsFullConstantField k K] in
 theorem polarDivisor_XK_at_infinite
@@ -399,8 +408,14 @@ theorem deg_polarX_le_finrank :
       (∑ P ∈ IsDedekindDomain.primesOverFinset p S,
           (ramIdxInfty k K P : ℤ) * (P.inertiaDeg A : ℤ)) =
         Module.finrank k⟮X⟯ K := by
-    dsimp [ramIdxInfty]
-    exact_mod_cast hsum
+    rw [← hsum]
+    push_cast
+    apply Finset.sum_congr rfl
+    intro P hP
+    have hmem := (IsDedekindDomain.mem_primesOverFinset_iff hp (P := P)).mp hP
+    let : P.IsPrime := hmem.1
+    let : P.LiesOver p := hmem.2
+    rw [ramIdxInfty, sSup_map_le_pow_eq_ramificationIdx p P (Ideal.map_ne_bot_of_ne_bot hp)]
   exact le_of_eq heq
 
 end FunctionField.Chart

@@ -251,7 +251,7 @@ theorem hasSum_hermiteMode_mehler (d x y : ℝ) (hd : 0 < d) :
     have hm : Real.sqrt (m.factorial : ℝ) ^ 2 = (m.factorial : ℝ) :=
       Real.sq_sqrt (by positivity)
     have hclock : Real.exp (-(m : ℝ) * d) = r ^ m := by
-      rw [show -(m : ℝ) * d = (m : ℝ) * (-d) by ring, Real.exp_nat_mul]
+      rw [show -(m : ℝ) * d = (m : ℝ) * (-d) by ring, Real.exp_natCast_mul]
     rw [hclock, hermiteMode_normalization, hermiteMode_normalization]
     change _ = (S ^ 2)⁻¹ * Real.exp (-(x ^ 2 / 4) - y ^ 2 / 4) * _
     rw [sub_eq_add_neg, Real.exp_add, ← neg_div]

@@ -382,20 +382,15 @@ private lemma unitArc_arc_eq_seg4_at_three (H : ℝ) (s : ℂ) :
       exp_real_angle_I, cos_two_pi_div_three, sin_two_pi_div_three]
   push_cast; ring
 
-lemma unitArc_ftc_value (H : ℝ) (hH : 1 < H) (s : ℂ)
-    (hs_norm : ‖s‖ = 1) (hs_re : |s.re| < 1 / 2) (hs_im_pos : 0 < s.im)
-    (δ : ℝ) (hδ_pos : 0 < δ) (t₀ : ℝ) (ht₀_Ioo : t₀ ∈ Ioo (1 : ℝ) 3)
-    (h_s_arc : s = exp (↑(Real.pi * (1 + t₀) / 6) * I))
-    (hδ_left : 1 < t₀ - δ) (hδ_right : t₀ + δ < 3) :
-    IntervalIntegrable (fun t => deriv (fun u => fdBoundaryH H u - s) t / (fdBoundaryH H t - s))
-      volume 0 (t₀ - δ) ∧
-    IntervalIntegrable (fun t => deriv (fun u => fdBoundaryH H u - s) t / (fdBoundaryH H t - s))
-      volume (t₀ + δ) 5 ∧
-    ((∫ t in (0 : ℝ)..(t₀ - δ),
-      deriv (fun u => fdBoundaryH H u - s) t / (fdBoundaryH H t - s)) +
-    (∫ t in (t₀ + δ)..5, deriv (fun u => fdBoundaryH H u - s) t / (fdBoundaryH H t - s)) =
-    Complex.log ((fdBoundaryH H (t₀ - δ) - s) / (-(fdBoundaryH H (t₀ + δ) - s))) -
-    ↑Real.pi * I) := by
+lemma unitArc_ftc_value (H : ℝ) (hH : 1 < H) (s : ℂ) (hs_norm : ‖s‖ = 1) (hs_re : |s.re| < 1 / 2)
+    (hs_im_pos : 0 < s.im) (δ : ℝ) (hδ_pos : 0 < δ) (t₀ : ℝ) (ht₀_Ioo : t₀ ∈ Ioo (1 : ℝ) 3)
+    (h_s_arc : s = exp (↑(Real.pi * (1 + t₀) / 6) * I)) (hδ_left : 1 < t₀ - δ) (hδ_right : t₀ + δ
+    < 3) : IntervalIntegrable (fun t => deriv (fun u => fdBoundaryH H u - s) t / (fdBoundaryH H t
+    - s)) volume 0 (t₀ - δ) ∧ IntervalIntegrable (fun t => deriv (fun u => fdBoundaryH H u - s) t
+    / (fdBoundaryH H t - s)) volume (t₀ + δ) 5 ∧ ((∫ t in (0 : ℝ)..(t₀ - δ), deriv (fun u =>
+    fdBoundaryH H u - s) t / (fdBoundaryH H t - s)) + (∫ t in (t₀ + δ)..5, deriv (fun u =>
+    fdBoundaryH H u - s) t / (fdBoundaryH H t - s)) = Complex.log ((fdBoundaryH H (t₀ - δ) - s) /
+    (-(fdBoundaryH H (t₀ + δ) - s))) - ↑Real.pi * I) := by
   set g : ℝ → ℂ := fun t => fdBoundaryH H t - s with hg_def
   set h₀ : ℝ → ℂ := fun t => fdBoundarySeg1H H t - s
   set h_arc : ℝ → ℂ := fun t => exp (↑(Real.pi * (1 + t) / 6) * I) - s
@@ -439,8 +434,7 @@ lemma unitArc_ftc_value (H : ℝ) (hH : 1 < H) (s : ℂ)
     unitArc_deriv_eq_on_Ioo ht (fun s hs => hg_h₅ s hs.1)
   have hslit_seg1 : ∀ t ∈ Icc (0 : ℝ) 1, h₀ t ∈ Complex.slitPlane := by
     intro t ht
-    have : (fdBoundaryH H t - s) ∈ Complex.slitPlane :=
-      unitArc_g_slitPlane_seg1 s hs_re H t ht
+    have : (fdBoundaryH H t - s) ∈ Complex.slitPlane := unitArc_g_slitPlane_seg1 s hs_re H t ht
     rwa [← hg_h₀ t ht.2]
   have hslit_arc_before : ∀ t ∈ Icc (1 : ℝ) (t₀ - δ), h_arc t ∈ Complex.slitPlane := by
     intro t ⟨ht1, ht_td⟩
@@ -558,10 +552,8 @@ lemma unitArc_ftc_value (H : ℝ) (hH : 1 < H) (s : ℂ)
       rw [← intervalIntegral.integral_add_adjacent_intervals (hint_td_3.trans hint_34) hint_45]
     rw [← h2, ← h1]
   simp_rw [show ∀ t, fdBoundaryH H t - s = g t from fun _ => rfl]
-  rw [h_split_left, h_ftc_01, h_ftc_1_td,
-      h_split_right, h_ftc_td_3, h_ftc_34, h_ftc_45]
-  have h_telescope :
-    Complex.log (h₀ 1) - Complex.log (h₀ 0) +
+  rw [h_split_left, h_ftc_01, h_ftc_1_td, h_split_right, h_ftc_td_3, h_ftc_34, h_ftc_45]
+  have h_telescope : Complex.log (h₀ 1) - Complex.log (h₀ 0) +
     (Complex.log (h_arc (t₀ - δ)) - Complex.log (h_arc 1)) +
     ((Complex.log (-(h_arc 3)) - Complex.log (-(h_arc (t₀ + δ)))) +
      (Complex.log (-(h₃ 4)) - Complex.log (-(h₃ 3))) +

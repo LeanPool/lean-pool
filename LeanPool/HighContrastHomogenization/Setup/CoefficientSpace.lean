@@ -347,7 +347,7 @@ theorem aeUniformlyEllipticField_translateField {d : ℕ} (z : Fin d → ℤ)
 /-- The integer translation action `T_z` on the coefficient space. -/
 @[expose]
 def translateCoeff (z : Fin d → ℤ) (a : CoeffSpace d) : CoeffSpace d :=
-  ⟨Source.AKL.translateField z a.1, aeUniformlyEllipticField_translateField z a.2⟩
+  ⟨Source.AKL.translateField z a.val, aeUniformlyEllipticField_translateField z a.property⟩
 
 /-! ## Essential boundedness and pointwise representatives -/
 
@@ -408,9 +408,9 @@ coefficient space is supported on one. -/
 theorem ne_of_not_integrableOn_sq
     {a : Source.AKL.Field d} {U : Set (Vec d)} (hU : Bornology.IsBounded U)
     (i j : Fin d) (h : ¬ IntegrableOn (fun x => (a x i j) ^ 2) U volume) :
-    ∀ b : CoeffSpace d, b.1 ≠ a := by
+    ∀ b : CoeffSpace d, b.val ≠ a := by
   intro b hb
-  exact not_aeUniformlyEllipticField_of_not_integrableOn_sq hU i j h (hb ▸ b.2)
+  exact not_aeUniformlyEllipticField_of_not_integrableOn_sq hU i j h (hb ▸ b.property)
 
 private theorem vecDot_matVecMul_smul (c : ℝ) (A : Mat d) (x : Vec d) :
     vecDot x (matVecMul (c • A) x) = c * vecDot x (matVecMul A x) := by

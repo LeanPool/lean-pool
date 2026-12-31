@@ -37,7 +37,7 @@ the product of the Grassmann-even pairs `Ψ_a Ψ_bar_a` over all fermion slots `
 and vertex `t ↔ t`). Its complete contraction with pairing `σ` carries `sign σ` relative to the
 reference pairing `a ↔ a`. A closed loop of `k` vertices thus has sign `(-1)^k (-1)^{k-1} = -1`. -/
 def fermionSign {nf nA N : ℕ} {κ : Fin N → Wick.VertexKind} (C : Contraction nf nA κ) : ℤ :=
-  (-1) ^ Fintype.card (Wick.FermionVertex κ) * (Equiv.Perm.sign C.1.1 : ℤ)
+  (-1) ^ Fintype.card (Wick.FermionVertex κ) * (Equiv.Perm.sign C.val.1 : ℤ)
 
 end QED.WickModel
 

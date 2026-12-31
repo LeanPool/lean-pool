@@ -198,7 +198,7 @@ theorem factorial_ge (N : ℕ) : ((N : ℝ) / Real.exp 1) ^ N ≤ (N.factorial :
   have hf : (0 : ℝ) < (N.factorial : ℝ) := by exact_mod_cast N.factorial_pos
   rw [div_le_iff₀ hf] at this
   have e : Real.exp (N : ℝ) = Real.exp 1 ^ N := by
-    rw [← Real.exp_nat_mul]; simp
+    rw [← Real.exp_natCast_mul]; simp
   rw [e] at this
   rw [div_pow, div_le_iff₀ (by positivity)]
   linarith

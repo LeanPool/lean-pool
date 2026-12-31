@@ -125,7 +125,7 @@ theorem adaptedCellAt_eq_image (q : Mat d) (k : ℤ) (w : Fin d → ℤ) :
     adaptedCellAt q k w = matVecMul q '' standardCell d k w := by
   rw [standardCell_eq_image, Set.image_image, adaptedCellAt, adaptedCell,
     Set.image_image]
-  refine Set.image_congr' fun y => ?_
+  refine Set.image_congr' rfl fun y => ?_
   rw [matVecMul_add, ← adaptedCellCenter_eq]
   rfl
 

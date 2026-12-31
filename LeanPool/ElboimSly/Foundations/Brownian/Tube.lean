@@ -78,13 +78,13 @@ theorem mem_tube2Set_iff {d : ℕ} {w : PathSpace d} (hw : Continuous w) (σ : �
       (∀ u : ℝ≥0, u ≤ T → ‖x + σ • w u - f u‖ ≤ ρ) ∧
       (∀ u : ℝ≥0, T / 2 ≤ u → u ≤ T → ‖x + σ • w u - f u‖ ≤ ρ / 5) := by
   have hTT : (T / 2 : ℝ≥0) ≤ T := by
-    rw [← NNReal.coe_le_coe]; push_cast; linarith [T.2]
+    rw [← NNReal.coe_le_coe]; push_cast; linarith [T.val_nonneg]
   have hcoe : ((T / 2 : ℝ≥0) : ℝ) + ((T / 2 : ℝ≥0) : ℝ) = T := by push_cast; ring
   constructor
   · rintro ⟨H1, H2⟩
     -- continuity of the two comparison functions
     have hc1 : ContinuousOn (fun u : ℝ≥0 => f (u : ℝ)) (Set.Icc 0 (T / 2)) :=
-      hfc.comp NNReal.continuous_coe.continuousOn (fun u hu => ⟨u.2, by
+      hfc.comp NNReal.continuous_coe.continuousOn (fun u hu => ⟨u.val_nonneg, by
         have := hu.2; rw [← NNReal.coe_le_coe] at this; exact this.trans (by exact_mod_cast hTT)⟩)
     have hg1 := cont_aux hw σ x hc1
     have hc2 : ContinuousOn (fun v : ℝ≥0 => f ((T / 2 + v : ℝ≥0) : ℝ)) (Set.Icc 0 (T / 2)) :=
@@ -198,8 +198,8 @@ theorem tube_lemma [IsProbabilityMeasure P] (hB : IsStandardBrownianMotion d B P
     calc _ ≤ 1 * ‖f u - f v‖ := mul_le_mul_of_nonneg_right
           (inv_le_one_of_one_le₀ hσ1) (norm_nonneg _)
       _ ≤ _ := by rw [one_mul]; exact hf u hu v hv
-  have ht0 : (0 : ℝ) ≤ t := t.2
-  have htle : (t : ℝ) ≤ T := by linarith [T.2]
+  have ht0 : (0 : ℝ) ≤ t := t.val_nonneg
+  have htle : (t : ℝ) ≤ T := by linarith [T.val_nonneg]
   have hρ4 : ρ ^ 2 ≤ 4 * ρ' ^ 2 := by nlinarith
   have hρ2le : ρ' ^ 2 ≤ ρ ^ 2 := pow_le_pow_left₀ hρ'0.le hρ'1 2
   have hT1' : ρ ^ 2 ≤ K * T := by

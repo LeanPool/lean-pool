@@ -198,104 +198,69 @@ private theorem cutoff_weighted_path_bounds {E : ℕ → Param n → ℝ}
     exact mul_le_mul (hw s hs) (hw' s hs) (abs_nonneg _) ((abs_nonneg _).trans (hw s hs))
   exact ⟨hGbd, hfbd, hffbd⟩
 
-theorem energy_integral_le_of_generator_ge (hiso : KLS.Isotropic μ) (hLC : KLS.LogConcave μ)
-    {ρ : ℝ} (hρ : 0 ≤ ρ)
-    (hsupp : (μ : Measure (EuclideanSpace ℝ (Fin n))).support ⊆ Metric.closedBall 0 ρ)
-    (hγ : IsCutoff γ) (hℱ0 : ∀ t : ℝ, t ≤ 0 → ℱ 0 ≤ ℱ t)
-    (hnull : ∀ s : Set Ω, MeasurableSet s → P s = 0 → MeasurableSet[ℱ 0] s)
-    (h : IsEldanCutoff μ hc W ℱ hW γ p) {r : ℕ} (hr : 2 ≤ r) (u : EuclideanSpace ℝ (Fin n))
-    (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j)
-    (h51 :
-      ∀ q : Param n,
-        IsSelfAdjoint q.2 →
-          (∀ x, 0 ≤ ⟪q.2 x, x⟫) →
-            (1 / 2 : ℝ) *
-                    cumulantEnergy
-                      (compactPosterior μ hc q.1 q.2 : Measure (EuclideanSpace ℝ (Fin n)))
-                      (r + 1) u -
-                  17 * ((r : ℝ) + 1) ^ 2 *
-                    cumulantEnergy
-                      (compactPosterior μ hc q.1 q.2 : Measure (EuclideanSpace ℝ (Fin n))) r u -
-                2 *
-                  ∑ K : Fin r → Fin n,
-                    cumulant
-                        (compactPosterior μ hc q.1 q.2 : Measure (EuclideanSpace ℝ (Fin n)))
-                        (r + 1)
-                        (Fin.cons u fun s =>
+theorem energy_integral_le_of_generator_ge (hiso : KLS.Isotropic μ) (hLC : KLS.LogConcave μ) {ρ :
+    ℝ} (hρ : 0 ≤ ρ) (hsupp : (μ : Measure (EuclideanSpace ℝ (Fin n))).support ⊆ Metric.closedBall
+    0 ρ) (hγ : IsCutoff γ) (hℱ0 : ∀ t : ℝ, t ≤ 0 → ℱ 0 ≤ ℱ t) (hnull : ∀ s : Set Ω, MeasurableSet
+    s → P s = 0 → MeasurableSet[ℱ 0] s) (h : IsEldanCutoff μ hc W ℱ hW γ p) {r : ℕ} (hr : 2 ≤ r)
+    (u : EuclideanSpace ℝ (Fin n)) (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (h51 : ∀ q : Param n,
+    IsSelfAdjoint q.2 → (∀ x, 0 ≤ ⟪q.2 x, x⟫) → (1 / 2 : ℝ) * cumulantEnergy (compactPosterior μ
+    hc q.1 q.2 : Measure (EuclideanSpace ℝ (Fin n))) (r + 1) u - 17 * ((r : ℝ) + 1) ^ 2 *
+    cumulantEnergy (compactPosterior μ hc q.1 q.2 : Measure (EuclideanSpace ℝ (Fin n))) r u - 2 *
+    ∑ K : Fin r → Fin n, cumulant (compactPosterior μ hc q.1 q.2 : Measure (EuclideanSpace ℝ (Fin
+    n))) (r + 1) (Fin.cons u fun s =>
                           inverseSqrt (cov μ hc q) (EuclideanSpace.basisFun (Fin n) ℝ (K s))) *
                       lowerDrift
                         (compactPosterior μ hc q.1 q.2 : Measure (EuclideanSpace ℝ (Fin n)))
                         (Fin.cons u fun s =>
                           inverseSqrt (cov μ hc q) (EuclideanSpace.basisFun (Fin n) ℝ (K s)))
                         0 ≤
-              generator μ hc
-                (fun q' : Param n =>
+              generator μ hc (fun q' : Param n =>
                   cumulantEnergy
                     (compactPosterior μ hc q'.1 q'.2 : Measure (EuclideanSpace ℝ (Fin n))) r u)
                 q)
-    (hL :
-      ∀ q : Param n,
-        IsSelfAdjoint q.2 →
-          (∀ x, 0 ≤ ⟪q.2 x, x⟫) →
-            Real.sqrt
-                (∑ K : Fin r → Fin n,
-                  lowerDrift
+    (hL : ∀ q : Param n, IsSelfAdjoint q.2 → (∀ x, 0 ≤ ⟪q.2 x, x⟫) → Real.sqrt
+                (∑ K : Fin r → Fin n, lowerDrift
                       (compactPosterior μ hc q.1 q.2 : Measure (EuclideanSpace ℝ (Fin n)))
                       (Fin.cons u fun s =>
                         inverseSqrt (cov μ hc q) (EuclideanSpace.basisFun (Fin n) ℝ (K s)))
                       0 ^
                     2) ≤
-              ∑ a ∈ Finset.Icc 2 (r + 1 - 2),
-                ((r + 1 - 1).choose (a - 1) : ℝ) *
-                  Real.sqrt
-                    (b (r + 1 - a + 1) *
-                      cumulantEnergy
-                        (compactPosterior μ hc q.1 q.2 : Measure (EuclideanSpace ℝ (Fin n))) a
-                        u))
+              ∑ a ∈ Finset.Icc 2 (r + 1 - 2), ((r + 1 - 1).choose (a - 1) : ℝ) * Real.sqrt
+                    (b (r + 1 - a + 1) * cumulantEnergy
+                        (compactPosterior μ hc q.1 q.2 : Measure (EuclideanSpace ℝ (Fin n))) a u))
     {T : ℝ} (hT : 0 ≤ T) :
     cumulantEnergy (μ : Measure (EuclideanSpace ℝ (Fin n))) r u +
         (1 / 2 : ℝ) * weightedEnergyIntegral μ hc P γ p (r + 1) u T ≤
-      (∫ w,
-            cumulantEnergy
+      (∫ w, cumulantEnergy
               (compactPosterior μ hc (p T w).1 (p T w).2 : Measure (EuclideanSpace ℝ (Fin n))) r
               u ∂P) +
           17 * ((r : ℝ) + 1) ^ 2 * weightedEnergyIntegral μ hc P γ p r u T +
-        2 *
-          ∑ a ∈ Finset.Icc 2 (r + 1 - 2),
+        2 * ∑ a ∈ Finset.Icc 2 (r + 1 - 2),
             ((r + 1 - 1).choose (a - 1) : ℝ) * Real.sqrt (b (r + 1 - a + 1)) *
               (Real.sqrt (weightedEnergyIntegral μ hc P γ p r u T) *
                 Real.sqrt (weightedEnergyIntegral μ hc P γ p a u T)) := by
   classical
-  have _hr :=
-    hr
+  have _hr := hr
   -- Opaque names for the energies and the two tensor fields.
 
 
   -- Introduce the tensor energy fields and their smoothness.
-  obtain ⟨E, hE⟩ :
-    ∃ E : ℕ → Param n → ℝ,
-      E = fun d q =>
+  obtain ⟨E, hE⟩ : ∃ E : ℕ → Param n → ℝ, E = fun d q =>
         cumulantEnergy (compactPosterior μ hc q.1 q.2 : Measure (EuclideanSpace ℝ (Fin n))) d
           u :=
     ⟨_, rfl⟩
-  obtain ⟨Tt, hTt⟩ :
-    ∃ Tt : Param n → (Fin r → Fin n) → ℝ,
-      Tt = fun q K =>
+  obtain ⟨Tt, hTt⟩ : ∃ Tt : Param n → (Fin r → Fin n) → ℝ, Tt = fun q K =>
         cumulant (compactPosterior μ hc q.1 q.2 : Measure (EuclideanSpace ℝ (Fin n))) (r + 1)
           (Fin.cons u fun s =>
             inverseSqrt (cov μ hc q) (EuclideanSpace.basisFun (Fin n) ℝ (K s))) :=
     ⟨_, rfl⟩
-  obtain ⟨Lt, hLt⟩ :
-    ∃ Lt : Param n → (Fin r → Fin n) → ℝ,
-      Lt = fun q K =>
+  obtain ⟨Lt, hLt⟩ : ∃ Lt : Param n → (Fin r → Fin n) → ℝ, Lt = fun q K =>
         lowerDrift (compactPosterior μ hc q.1 q.2 : Measure (EuclideanSpace ℝ (Fin n)))
           (Fin.cons u fun s =>
             inverseSqrt (cov μ hc q) (EuclideanSpace.basisFun (Fin n) ℝ (K s)))
           0 :=
     ⟨_, rfl⟩
-  have hEapp :
-    ∀ d (q : Param n),
-      E d q =
+  have hEapp : ∀ d (q : Param n), E d q =
         cumulantEnergy (compactPosterior μ hc q.1 q.2 : Measure (EuclideanSpace ℝ (Fin n))) d
           u := by
     intro d q
@@ -313,22 +278,15 @@ theorem energy_integral_le_of_generator_ge (hiso : KLS.Isotropic μ) (hLC : KLS.
   have hE0 : cumulantEnergy (μ : Measure (EuclideanSpace ℝ (Fin n))) r u = E r 0 := by
     rw [hEapp]
     simp only [Prod.fst_zero, Prod.snd_zero, compactPosterior_zero]
-  have h51' :
-    ∀ q : Param n,
-      IsSelfAdjoint q.2 →
-        (∀ x, 0 ≤ ⟪q.2 x, x⟫) →
+  have h51' : ∀ q : Param n, IsSelfAdjoint q.2 → (∀ x, 0 ≤ ⟪q.2 x, x⟫) →
           (1 / 2 : ℝ) * E (r + 1) q - 17 * ((r : ℝ) + 1) ^ 2 * E r q -
               2 * ∑ K : Fin r → Fin n, Tt q K * Lt q K ≤
             generator μ hc (E r) q := by
     intro q h1 h2
     rw [hE, hTt, hLt]
     exact h51 q h1 h2
-  have hL' :
-    ∀ q : Param n,
-      IsSelfAdjoint q.2 →
-        (∀ x, 0 ≤ ⟪q.2 x, x⟫) →
-          Real.sqrt (∑ K : Fin r → Fin n, Lt q K ^ 2) ≤
-            ∑ a ∈ Finset.Icc 2 (r + 1 - 2),
+  have hL' : ∀ q : Param n, IsSelfAdjoint q.2 → (∀ x, 0 ≤ ⟪q.2 x, x⟫) →
+          Real.sqrt (∑ K : Fin r → Fin n, Lt q K ^ 2) ≤ ∑ a ∈ Finset.Icc 2 (r + 1 - 2),
               ((r + 1 - 1).choose (a - 1) : ℝ) * Real.sqrt (b (r + 1 - a + 1) * E a q) := by
     intro q h1 h2
     rw [hE, hLt]
@@ -341,21 +299,15 @@ theorem energy_integral_le_of_generator_ge (hiso : KLS.Isotropic μ) (hLC : KLS.
 
 
   -- Apply the pointwise generator lower bound.
-  have hpt :
-    ∀ q : Param n,
-      IsSelfAdjoint q.2 →
-        (∀ x, 0 ≤ ⟪q.2 x, x⟫) →
-          (1 / 2 : ℝ) * (γ q ^ 2 * E (r + 1) q) - 17 * ((r : ℝ) + 1) ^ 2 * (γ q ^ 2 * E r q) -
-              2 *
+  have hpt : ∀ q : Param n, IsSelfAdjoint q.2 → (∀ x, 0 ≤ ⟪q.2 x, x⟫) →
+          (1 / 2 : ℝ) * (γ q ^ 2 * E (r + 1) q) - 17 * ((r : ℝ) + 1) ^ 2 * (γ q ^ 2 * E r q) - 2 *
                 ∑ a ∈ Finset.Icc 2 (r + 1 - 2),
                   ((r + 1 - 1).choose (a - 1) : ℝ) * Real.sqrt (b (r + 1 - a + 1)) *
                     ((γ q * Real.sqrt (E r q)) * (γ q * Real.sqrt (E a q))) ≤
             γ q ^ 2 * generator μ hc (E r) q := by
     intro q h1 h2
-    exact
-      cutoff_tensor_energy_lower_bound r (γ q) (fun d => E d q) b (Tt q) (Lt q)
-        (generator μ hc (E r) q) hb (hTsq q) (h51' q h1 h2)
-        (hL' q h1 h2)
+    exact cutoff_tensor_energy_lower_bound r (γ q) (fun d => E d q) b (Tt q) (Lt q)
+        (generator μ hc (E r) q) hb (hTsq q) (h51' q h1 h2) (hL' q h1 h2)
   -- Bounds along the path.
   have hQ := IsEldanCutoff.ae_Q_posSemidef hiso hγ h
   have hγc : Continuous γ := by
@@ -372,9 +324,7 @@ theorem energy_integral_le_of_generator_ge (hiso : KLS.Isotropic μ) (hLC : KLS.
     exact hC (p s w) (hw s hs).1 (hw s hs).2 u
   have hGcont : ∀ d, Continuous (fun q => γ q ^ 2 * E d q) := fun d =>
     (hγc.pow 2).mul (hEcont d)
-  obtain ⟨hGbd, hfbd, hffbd⟩ :=
-    cutoff_weighted_path_bounds hγ01 hEnn
-      hEbd
+  obtain ⟨hGbd, hfbd, hffbd⟩ := cutoff_weighted_path_bounds hγ01 hEnn hEbd
   -- The generator term is bounded (compact support of the cutoff).
   have hF3 : ContDiff ℝ 3 (E r) := (hEsmooth r).of_le (WithTop.coe_le_coe.mpr le_top)
   have hgen_cont : Continuous (generator μ hc (E r)) :=
@@ -388,19 +338,14 @@ theorem energy_integral_le_of_generator_ge (hiso : KLS.Isotropic μ) (hLC : KLS.
   obtain ⟨Bg, hBg⟩ := hgc.bounded_above_of_compact_support hgsupp
   have hgB : ∀ᵐ w ∂P, ∀ s : ℝ, 0 ≤ s → |γ (p s w) ^ 2 * generator μ hc (E r) (p s w)| ≤ Bg :=
     Filter.Eventually.of_forall fun w s _ => by
-      simpa only [Real.norm_eq_abs] using
-        hBg
-          (p s w)
+      simpa only [Real.norm_eq_abs] using hBg (p s w)
   -- Product measure.
   obtain ⟨Pr, hPr⟩ :
     ∃ Pr : Measure (Ω × ℝ), Pr = P.prod (volume.restrict (Set.Ioc (0 : ℝ) T)) := ⟨_, rfl⟩
   have : IsFiniteMeasure Pr := by
     rw [hPr]
     infer_instance
-  have hprod :
-    ∀ {φ : Param n → ℝ},
-      Continuous φ →
-        ∀ {B : ℝ},
+  have hprod : ∀ {φ : Param n → ℝ}, Continuous φ → ∀ {B : ℝ},
           (∀ᵐ w ∂P, ∀ s : ℝ, 0 ≤ s → |φ (p s w)| ≤ B) →
             Integrable (fun z : Ω × ℝ => φ (p z.2 z.1)) Pr ∧
               ∫ w, ∫ s in Set.Ioc (0 : ℝ) T, φ (p s w) ∂volume ∂P = ∫ z, φ (p z.2 z.1) ∂Pr := by
@@ -413,9 +358,7 @@ theorem energy_integral_le_of_generator_ge (hiso : KLS.Isotropic μ) (hLC : KLS.
     rw [hPr]
     exact ae_prod_restrict_Ioc_of_ae hQ' T
   have hae : ∀ᵐ z ∂Pr, IsSelfAdjoint (p z.2 z.1).2 ∧ ∀ x, 0 ≤ ⟪(p z.2 z.1).2 x, x⟫ := hprodae hQ
-  have hI :
-    ∀ d,
-      ∫ w, ∫ s in Set.Ioc (0 : ℝ) T, γ (p s w) ^ 2 * E d (p s w) ∂volume ∂P =
+  have hI : ∀ d, ∫ w, ∫ s in Set.Ioc (0 : ℝ) T, γ (p s w) ^ 2 * E d (p s w) ∂volume ∂P =
         ∫ z, γ (p z.2 z.1) ^ 2 * E d (p z.2 z.1) ∂Pr := by
     intro d
     obtain ⟨C, hC⟩ := hGbd d
@@ -429,8 +372,7 @@ theorem energy_integral_le_of_generator_ge (hiso : KLS.Isotropic μ) (hLC : KLS.
     intro d
     obtain ⟨C, hC⟩ := hfbd d
     exact (hprod (hγc.mul (hEcont d).sqrt) hC).1
-  have hfmem :
-    ∀ d,
+  have hfmem : ∀ d,
       MemLp (fun z : Ω × ℝ => γ (p z.2 z.1) * Real.sqrt (E d (p z.2 z.1))) (ENNReal.ofReal 2)
         Pr := by
     intro d
@@ -438,10 +380,7 @@ theorem energy_integral_le_of_generator_ge (hiso : KLS.Isotropic μ) (hLC : KLS.
     refine MemLp.of_bound (hfint d).aestronglyMeasurable C ?_
     filter_upwards [hprodae hC] with z hz
     simpa only [Real.norm_eq_abs] using hz
-  have hterm :
-    ∀ a ∈ Finset.Icc 2 (r + 1 - 2),
-      Integrable
-        (fun z : Ω × ℝ =>
+  have hterm : ∀ a ∈ Finset.Icc 2 (r + 1 - 2), Integrable (fun z : Ω × ℝ =>
           ((r + 1 - 1).choose (a - 1) : ℝ) * Real.sqrt (b (r + 1 - a + 1)) *
             ((γ (p z.2 z.1) * Real.sqrt (E r (p z.2 z.1))) *
               (γ (p z.2 z.1) * Real.sqrt (E a (p z.2 z.1)))))

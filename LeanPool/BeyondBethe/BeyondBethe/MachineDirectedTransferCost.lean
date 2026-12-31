@@ -224,8 +224,8 @@ def rawDirectedTransferCostUpper {n : ℕ}
 @[simp] theorem machineTransferEntryCode_encode {n : ℕ}
     (X : Matrix (Fin n) (Fin n) ℚ) (R C : Fin n → ℚ) (i j : Fin n) :
     machineTransferEntryCode
-        (pair (List.replicate i.1 true)
-          (pair (List.replicate j.1 true)
+        (pair (List.replicate i.val true)
+          (pair (List.replicate j.val true)
             (rationalOptimizerOutputCode ⟨X, R, C⟩))) =
       rationalEntryBinaryCode (X i j) := by
   simp [machineTransferEntryCode, machineTransferRowRuler,
@@ -235,8 +235,8 @@ def rawDirectedTransferCostUpper {n : ℕ}
 @[simp] theorem machineTransferComplementCode_encode {n : ℕ}
     (X : Matrix (Fin n) (Fin n) ℚ) (R C : Fin n → ℚ) (i j : Fin n) :
     machineTransferComplementCode
-        (pair (List.replicate i.1 true)
-          (pair (List.replicate j.1 true)
+        (pair (List.replicate i.val true)
+          (pair (List.replicate j.val true)
             (rationalOptimizerOutputCode ⟨X, R, C⟩))) =
       rawRatBinaryCode (rawRatOfRat (1 - X i j)) := by
   rw [machineTransferComplementCode, machineTransferComplementInput]
@@ -248,8 +248,8 @@ def rawDirectedTransferCostUpper {n : ℕ}
 @[simp] theorem machineTransferLogXRawCode_encode {n : ℕ}
     (X : Matrix (Fin n) (Fin n) ℚ) (R C : Fin n → ℚ) (i j : Fin n) :
     machineTransferLogXRawCode
-        (pair (List.replicate i.1 true)
-          (pair (List.replicate j.1 true)
+        (pair (List.replicate i.val true)
+          (pair (List.replicate j.val true)
             (rationalOptimizerOutputCode ⟨X, R, C⟩))) =
       rawRatBinaryCode
         (rawScheduledLogLower (X i j) (directedCertificatePrecision n)) := by
@@ -262,8 +262,8 @@ def rawDirectedTransferCostUpper {n : ℕ}
 @[simp] theorem machineTransferLogComplementRawCode_encode {n : ℕ}
     (X : Matrix (Fin n) (Fin n) ℚ) (R C : Fin n → ℚ) (i j : Fin n) :
     machineTransferLogComplementRawCode
-        (pair (List.replicate i.1 true)
-          (pair (List.replicate j.1 true)
+        (pair (List.replicate i.val true)
+          (pair (List.replicate j.val true)
             (rationalOptimizerOutputCode ⟨X, R, C⟩))) =
       rawRatBinaryCode
         (rawScheduledLogLower (1 - X i j)
@@ -277,8 +277,8 @@ def rawDirectedTransferCostUpper {n : ℕ}
 @[simp] theorem machineTransferOnePlusTauRawCode_encode {n : ℕ}
     (X : Matrix (Fin n) (Fin n) ℚ) (R C : Fin n → ℚ) (i j : Fin n) :
     machineTransferOnePlusTauRawCode
-        (pair (List.replicate i.1 true)
-          (pair (List.replicate j.1 true)
+        (pair (List.replicate i.val true)
+          (pair (List.replicate j.val true)
             (rationalOptimizerOutputCode ⟨X, R, C⟩))) =
       rawRatBinaryCode
         (RawRat.one.add (rawCertificateRegularizationScale n)) := by
@@ -291,8 +291,8 @@ def rawDirectedTransferCostUpper {n : ℕ}
 @[simp] theorem machineTransferRowUpperRawCode_encode {n : ℕ}
     (X : Matrix (Fin n) (Fin n) ℚ) (R C : Fin n → ℚ) (i j : Fin n) :
     machineTransferRowUpperRawCode
-        (pair (List.replicate i.1 true)
-          (pair (List.replicate j.1 true)
+        (pair (List.replicate i.val true)
+          (pair (List.replicate j.val true)
             (rationalOptimizerOutputCode ⟨X, R, C⟩))) =
       rawRatBinaryCode
         (rawRowComplementUpperSum (directedCertificatePrecision n)
@@ -303,8 +303,8 @@ def rawDirectedTransferCostUpper {n : ℕ}
 @[simp] theorem machineDirectedTransferCostUpperRawCode_encode {n : ℕ}
     (X : Matrix (Fin n) (Fin n) ℚ) (R C : Fin n → ℚ) (i j : Fin n) :
     machineDirectedTransferCostUpperRawCode
-        (pair (List.replicate i.1 true)
-          (pair (List.replicate j.1 true)
+        (pair (List.replicate i.val true)
+          (pair (List.replicate j.val true)
             (rationalOptimizerOutputCode ⟨X, R, C⟩))) =
       rawRatBinaryCode (rawDirectedTransferCostUpper X i j) := by
   rw [machineDirectedTransferCostUpperRawCode,
@@ -323,8 +323,8 @@ theorem rawDirectedTransferCostUpper_value {n : ℕ}
     (rawDirectedTransferCostUpper X i j).value =
       directedTransferCostUpper (explicitRegularizationScale n) X i j
         (directedCertificatePrecision n) := by
-  rw [rawDirectedTransferCostUpper, directedTransferCostUpper,
-    RawRat.value_add, RawRat.value_add, RawRat.value_neg,
+  dsimp only [rawDirectedTransferCostUpper, directedTransferCostUpper]
+  rw [RawRat.value_add, RawRat.value_add, RawRat.value_neg,
     RawRat.value_neg, RawRat.value_mul, RawRat.value_add,
     RawRat.value_one, rawCertificateRegularizationScale_value,
     rawScheduledLogLower_value, rawScheduledLogLower_value,

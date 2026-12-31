@@ -33,7 +33,7 @@ open CurvatureVariance
 
 /-- The time constant in the slope chart, `g(t) = μ(1, t)` (all drafts, e.g. regularity.tex
 l.93, intrinsic.tex l.87). -/
-def slopeCost (μ : PtNorm 1) (t : ℝ) : ℝ := μ.1 (pt2 1 t)
+def slopeCost (μ : PtNorm 1) (t : ℝ) : ℝ := μ.val (pt2 1 t)
 
 end FPPLattice
 

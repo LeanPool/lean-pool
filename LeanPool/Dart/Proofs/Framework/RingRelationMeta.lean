@@ -8,6 +8,7 @@ Authors: Vlad Tsyrklevich
 module
 
 public import Mathlib.RingTheory.Congruence.Hom
+public import Mathlib.RingTheory.TwoSidedIdeal.Kernel
 public import LeanPool.Dart.RingMetaProperty
 public import LeanPool.Dart.Proofs.Framework.RingRelation
 public import LeanPool.Dart.Proofs.Matrix.Morita

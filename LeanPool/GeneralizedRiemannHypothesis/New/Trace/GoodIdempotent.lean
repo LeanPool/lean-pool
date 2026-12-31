@@ -44,15 +44,18 @@ instance {u} : D.HasLogBound u D.ϱ (D.logX / 2 + ite u 2 (-4)) := .of_mem_Icc (
 
 open Ideal
 
-lemma levelNorm_mem_and_notMem_of_mem_Q {w} : w ∈ ϑ.Q ∨ star w ∈ ϑ.Q → ↑ϑ.levelNorm ∈ w.1 ∧ D.piGBar
-  ∉ w.1 ∧ ↑D.N ∉ w.1 := by grind [mem_of_dvd, Dvd.dvd.natCast, absNorm_mem, Finset.dvd_prod_of_mem,
-  q_star, piGBar_mul_star, w.2.notMem_of_isCoprime_of_mem ϑ.7.cast, mul_mem_left, mul_mem_right]
+lemma levelNorm_mem_and_notMem_of_mem_Q {w} : w ∈ ϑ.Q ∨ star w ∈ ϑ.Q → ↑ϑ.levelNorm ∈ w.asIdeal ∧
+    D.piGBar
+  ∉ w.asIdeal ∧ ↑D.N ∉ w.asIdeal := by
+      grind [mem_of_dvd, Dvd.dvd.natCast, absNorm_mem, Finset.dvd_prod_of_mem,
+  q_star, piGBar_mul_star, w.isPrime.notMem_of_isCoprime_of_mem ϑ.coprime.cast, mul_mem_left,
+  mul_mem_right]
 
 /-- The system of places (`LevelPlaces`) formed by the chosen places above g₀, g₁ and the places of
 the modulus Q of ϑ. -/
 def levelPlaces := LevelPlaces.mk _ ϑ.Q D.chosen (↑) (by
-  use D.isConjApart_chosen.1.sumElim (by simp) ?_ <;> grind [D.isConjApart_chosen.2, →
-    levelNorm_mem_and_notMem_of_mem_Q, chosen, ϑ.6, star_star])
+  use D.isConjApart_chosen.injective.sumElim (by simp) ?_ <;> grind [D.isConjApart_chosen.star_ne, →
+    levelNorm_mem_and_notMem_of_mem_Q, chosen, ϑ.star_notMem, star_star])
 
 /-- The modulus M^c Q, or M^c if b is false; M is the product of the chosen places, Q the
 product of the places of the tame character ϑ. -/
@@ -91,15 +94,16 @@ def indexEquivY : ∀ j < D.m, D.X j ⊕ Fin (2 * D.ϱ + 1 - j) ≃ D.Y j
 Gram matrix `gradedGram` and finite frame `gradedLatticeBasis`·k, with k integral and ≡ 1 at the
 chosen places above g. -/
 lemma exists_spaceY : ∃ V : Space D.E _ (D.signsY j), (D.m ≤ j → V.IsStd) ∧ ∀ h, V.J = gradedGram
-  (D.indexEquivY j h) ↑D.N ∧ ∃ k, (∀ x, intGL.map (reduceAt (D.chosen x)) k = 1) ∧ V.xFin.1 =
-  gradedLatticeBasis (D.indexEquivY j h) D.ideleA D.piIdele (D.latticeScale j) * k.1.1 := if a :
+  (D.indexEquivY j h) ↑D.N ∧ ∃ k, (∀ x, intGL.map (reduceAt (D.chosen x)) k = 1) ∧ V.xFin.val =
+  gradedLatticeBasis (D.indexEquivY j h) D.ideleA D.piIdele (D.latticeScale j) * k.val.val := if a :
   j < D.m then have (w : D.Φ) := (exists_frame_gradedGram (D.indexEquivY j a) _ D.N_prime.pos
     (D.card_neg_gridSigns .. ▸ by grind)).choose_spec.1
   (exists_orthonormal_Ô (isUnimodular_gradedLatticeBasis_gram _ D.piIdele_spec.1)).elim fun l
     h ↦ have H := (gram_mul ..).trans h.2
     ⟨⟨_, mkAdelicGL ((.mkOfMulEqOne _ _ <| (mul_assoc ..).trans <|
       this · ▸ signMatrix_mul_self _)⁻¹, (Units.mkOfMulEqOne _ _ H)⁻¹ * _),
-      gram_mkAdelicGL this (gram_mul_of_gram_eq H (liftResidue ..).1.2)⟩, by lia, fun _ ↦ ⟨rfl,
+      gram_mkAdelicGL this (gram_mul_of_gram_eq H (liftResidue ..).val.property)⟩, by
+      lia, fun _ ↦ ⟨rfl,
       ⟨l, h.1⟩ * _, by simpa [mul_eq_one_iff_eq_inv'] using! congrFun (reduceFamily_liftResidue
       _), by apply mul_assoc⟩⟩ else ⟨_, isStd_signedSpace ∘ gridSigns_eq_one _, by lia⟩
 
@@ -140,7 +144,7 @@ def auxPair := AuxPair.mk (D.levelPlaces ϑ) _ (D.spaceW j) (.inl (β := Fin D.t
   (D.rowParameter τ (h - 1) - D.rowParameter τ h ⊔ (D.t / 2 - D.w j τ) - 1).toNat)
   (fun τ h ↦ (D.rowParameter τ (D.r - h - 1) ⊓ (-D.w j τ - D.t / 2) - D.rowParameter τ
   (D.r - h) - 1).toNat) (D.liftChar ϑ j) _ _ D.hasWeight_liftChar (by simp_all [liftTamePart,
-  levelPlaces, ϑ.5, range_chosen]) (by simp [D.t_odd.pos])
+  levelPlaces, ϑ.ψ_eq_one, range_chosen]) (by simp [D.t_odd.pos])
 
 variable {P : _} (D : Data P) (j : _) (v) {s : _} [hs : ∀ v, (toHCParam s (D.paramW v)).HasGap D.h]
 

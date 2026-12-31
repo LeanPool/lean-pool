@@ -320,7 +320,7 @@ theorem limit_closure {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin 
         ∫ x in (Ω : Set (Fin n → ℝ)), dot (a x (WithLp.ofLp (w.grad x)))
             (fun i => fderiv ℝ φ x (Pi.single i 1)) =
           ∫ᵛ x, φ (x : Fin n → ℝ) ∂<•(m k))
-    -- `ū̃`
+    -- `ū~`
     (ut : (Fin n → ℝ) → ℝ) (_hutm : Measurable ut)
     (_hut : ∀ (k : ℝ) (hk : 0 < k) (w : SobolevSpace Ω p),
       w.value =ᵐ[volume.restrict (Ω : Set (Fin n → ℝ))] (fun x => trunc k hk (u x)) →
@@ -410,7 +410,7 @@ theorem limit_closure {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin 
     have ho : IsOpenEmbedding (Set.inclusion i) := by
       apply IsOpenEmbedding.inclusion
       cases P with
-      | dirichlet => exact Ω.isOpen.preimage continuous_subtype_val
+      | dirichlet => exact Ω.isOpen.preimage continuous_subtypeVal
       | neumann =>
         have he : (Subtype.val ⁻¹' Problem.neumann.carrier Ω :
             Set ↥(closure (Ω : Set (Fin n → ℝ)))) = Set.univ :=

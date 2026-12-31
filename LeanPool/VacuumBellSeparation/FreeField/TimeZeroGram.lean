@@ -85,15 +85,15 @@ theorem timeZeroGram_identity {m : ℝ} (hm : 0 < m) (u v : TimeZeroSource) :
     rw [integral_sub hfg hgf, integral_spatialFourier_product,
       integral_spatialFourier_product, ← mul_sub]
     congr 1
-    have hi1 := u.1.2.1.continuous.mul v.2.2.1.continuous
-    have hi2 := u.2.2.1.continuous.mul v.1.2.1.continuous
-    have hint1 := hi1.integrable_of_hasCompactSupport (μ := volume) u.1.2.2.mul_right
-    have hint2 := hi2.integrable_of_hasCompactSupport (μ := volume) u.2.2.2.mul_right
+    have hi1 := u.1.property.1.continuous.mul v.2.property.1.continuous
+    have hi2 := u.2.property.1.continuous.mul v.1.property.1.continuous
+    have hint1 := hi1.integrable_of_hasCompactSupport (μ := volume) u.1.property.2.mul_right
+    have hint2 := hi2.integrable_of_hasCompactSupport (μ := volume) u.2.property.2.mul_right
     simp_rw [← Complex.ofReal_mul]
-    change (∫ x, ((u.1.1 x * v.2.1 x : ℝ) : ℂ)) -
-      (∫ x, ((u.2.1 x * v.1.1 x : ℝ) : ℂ)) = (timeZeroSymplectic u v : ℂ)
-    rw [integral_complex_ofReal (f := fun x => u.1.1 x * v.2.1 x),
-      integral_complex_ofReal (f := fun x => u.2.1 x * v.1.1 x), ← Complex.ofReal_sub]
+    change (∫ x, ((u.1.val x * v.2.val x : ℝ) : ℂ)) -
+      (∫ x, ((u.2.val x * v.1.val x : ℝ) : ℂ)) = (timeZeroSymplectic u v : ℂ)
+    rw [integral_complex_ofReal (f := fun x => u.1.val x * v.2.val x),
+      integral_complex_ofReal (f := fun x => u.2.val x * v.1.val x), ← Complex.ofReal_sub]
     congr 1
     exact (integral_sub hint1 hint2).symm
   unfold timeZeroOneParticleInner

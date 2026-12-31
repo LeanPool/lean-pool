@@ -77,12 +77,12 @@ theorem windowQuantities_le_aux
                 (occurrencePotential f.h n x.1 (copyWalk π c x) (copyCut π c x i)).toReal)|
       ∀ᵐ x ∂(worldLaw P π.U Λ),
         (∀ c ∈ S, ∀ u u' : ℝ,
-          lo c ≤ (copyWalk π c x).1.2 u → (copyWalk π c x).1.2 u ≤ hi c →
-          lo c ≤ (copyWalk π c x).1.2 u' → (copyWalk π c x).1.2 u' ≤ hi c →
+          lo c ≤ (copyWalk π c x).val.2 u → (copyWalk π c x).val.2 u ≤ hi c →
+          lo c ≤ (copyWalk π c x).val.2 u' → (copyWalk π c x).val.2 u' ≤ hi c →
           ENNReal.ofReal |correctedCost π c x u u'| ≤ A x) ∧
         (∀ c ∈ S, ∀ c' ∈ S, ∀ u u' : ℝ,
-          lo c ≤ (copyWalk π c x).1.2 u → (copyWalk π c x).1.2 u ≤ hi c →
-          lo c' ≤ (copyWalk π c' x).1.2 u' → (copyWalk π c' x).1.2 u' ≤ hi c' →
+          lo c ≤ (copyWalk π c x).val.2 u → (copyWalk π c x).val.2 u ≤ hi c →
+          lo c' ≤ (copyWalk π c' x).val.2 u' → (copyWalk π c' x).val.2 u' ≤ hi c' →
           walkPoint (copyWalk π c x) u = walkPoint (copyWalk π c' x) u' →
           ENNReal.ofReal |gaugeAt π c x u - gaugeAt π c' x u'| ≤ A x) := by
   refine ⟨1, fun n _ π Λ S lo hi => ?_⟩

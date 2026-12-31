@@ -75,12 +75,12 @@ theorem TwoSides.mem_of_mem (T : TwoSides ψ F W₁ W₂ X X') {y : Y} (hy : y �
   exact h.resolve_right fun h' => disjoint_left.mp T.hd hy (T.hX' h')
 
 omit [T2Space S] [T2Space Y] [CompactSpace Y] in
-theorem TwoSides.inj (T : TwoSides ψ F W₁ W₂ X X') : Function.Injective fun y : W₁ => ψ y.1 := by
+theorem TwoSides.inj (T : TwoSides ψ F W₁ W₂ X X') : Function.Injective fun y : W₁ => ψ y.val := by
   intro a b he
   simp only at he
-  by_cases h : ψ a.1 ∈ F
-  · exact Subtype.ext (T.b.injOn (T.mem_of_mem a.2 h) (T.mem_of_mem b.2 (he ▸ h)) he)
-  · exact Subtype.ext (T.hψ.2.2.1 h (show ψ b.1 ∈ Fᶜ from he ▸ h) he)
+  by_cases h : ψ a.val ∈ F
+  · exact Subtype.ext (T.b.injOn (T.mem_of_mem a.property h) (T.mem_of_mem b.property (he ▸ h)) he)
+  · exact Subtype.ext (T.hψ.2.2.1 h (show ψ b.val ∈ Fᶜ from he ▸ h) he)
 
 omit [T2Space S] [T2Space Y] [CompactSpace Y] in
 theorem TwoSides.mem_cross (T : TwoSides ψ F W₁ W₂ X X') {a b : Y} (ha : a ∈ W₁) (hb : b ∈ W₂)
@@ -93,11 +93,11 @@ theorem TwoSides.mem_cross (T : TwoSides ψ F W₁ W₂ X X') {a b : Y} (ha : a 
 omit [T2Space Y] in
 /-- If one piece is a disc, then its image is a closed disc bounded by `F`. -/
 theorem TwoSides.disc (T : TwoSides ψ F W₁ W₂ X X') (hO : IsOArc F) (e : W₁ ≃ₜ ClosedUnitDisc) :
-    IsClosedDisc (ψ '' W₁) ∧ discBd (ψ '' W₁) = F ∧ ∀ x : W₁, x ∈ bd W₁ ↔ ψ x.1 ∈ F := by
+    IsClosedDisc (ψ '' W₁) ∧ discBd (ψ '' W₁) = F ∧ ∀ x : W₁, x ∈ bd W₁ ↔ ψ x.val ∈ F := by
   have hcW : CompactSpace W₁ := isCompact_iff_compactSpace.mp T.c₁.1.isCompact
   have cψ := T.hψ.1
-  let j : W₁ → ψ '' W₁ := fun y => ⟨ψ y.1, mem_image_of_mem _ y.2⟩
-  have cj : Continuous j := Continuous.subtype_mk (cψ.comp continuous_subtype_val) _
+  let j : W₁ → ψ '' W₁ := fun y => ⟨ψ y.val, mem_image_of_mem _ y.property⟩
+  have cj : Continuous j := Continuous.subtype_mk (cψ.comp continuous_subtypeVal) _
   have bj : Function.Bijective j := by
     refine ⟨fun a b he => T.inj (congrArg Subtype.val he), ?_⟩
     rintro ⟨_, y, hy, rfl⟩
@@ -105,7 +105,7 @@ theorem TwoSides.disc (T : TwoSides ψ F W₁ W₂ X X') (hO : IsOArc F) (e : W�
   let e₂ : W₁ ≃ₜ ψ '' W₁ := cj.homeoOfEquivCompactToT2 (f := Equiv.ofBijective j bj)
   have hD : IsClosedDisc (ψ '' W₁) := ⟨e.symm.trans e₂⟩
   have himg := image_bd_homeomorph e₂
-  have hto : ∀ x : W₁, x ∈ bd W₁ → ψ x.1 ∈ discBd (ψ '' W₁) := fun x hx =>
+  have hto : ∀ x : W₁, x ∈ bd W₁ → ψ x.val ∈ discBd (ψ '' W₁) := fun x hx =>
     ⟨e₂ x, himg ▸ mem_image_of_mem _ hx, rfl⟩
   have hsub : F ⊆ discBd (ψ '' W₁) := by
     intro x hx
@@ -114,19 +114,19 @@ theorem TwoSides.disc (T : TwoSides ψ F W₁ W₂ X X') (hO : IsOArc F) (e : W�
   obtain ⟨φ⟩ := hD.isOArc_discBd
   have hF := oarc_eq φ hO hsub
   refine ⟨hD, hF.symm, fun x => ⟨fun hx => hF ▸ hto x hx, fun hx => ?_⟩⟩
-  exact (mem_bd_sub T.c₁.2).mpr (T.hbd (T.mem_of_mem x.2 hx))
+  exact (mem_bd_sub T.c₁.2).mpr (T.hbd (T.mem_of_mem x.property hx))
 
 omit [T2Space Y] in
 /-- If one piece is a disc, a null-homotopy that misses a point of the disc moves to the other
 piece. -/
 theorem TwoSides.move (T : TwoSides ψ F W₁ W₂ X X') (hO : IsOArc F) (e : W₁ ≃ₜ ClosedUnitDisc)
   (φ : Circle ≃ₜ F)
-    {H : C(Circle × unitInterval, S)} {c₀ : S} (h0 : ∀ x, H (x, 0) = (φ x).1) (h1 : ∀ x, H (x, 1)
-      = c₀) {z : W₁} (hz : ∀ p, H p ≠ ψ z.1)
-    (hzF : ψ z.1 ∉ F) {C : Set W₂} (φC : Circle ≃ₜ C) (hC : ∀ x : C, ψ x.1.1 ∈ F) (hne :
+    {H : C(Circle × unitInterval, S)} {c₀ : S} (h0 : ∀ x, H (x, 0) = (φ x).val) (h1 : ∀ x, H (x, 1)
+      = c₀) {z : W₁} (hz : ∀ p, H p ≠ ψ z.val)
+    (hzF : ψ z.val ∉ F) {C : Set W₂} (φC : Circle ≃ₜ C) (hC : ∀ x : C, ψ x.val.val ∈ F) (hne :
       (Nonempty W₂)) :
-    ∃ (H' : C(Circle × unitInterval, W₂)) (c : W₂), (∀ x, H' (x, 0) = (φC x).1) ∧ (∀ x, H' (x, 1)
-      = c) ∧ ∀ p, ψ (H' p).1 ∈ F ∨ ∃ q, ψ (H' p).1 = H q := by
+    ∃ (H' : C(Circle × unitInterval, W₂)) (c : W₂), (∀ x, H' (x, 0) = (φC x).val) ∧ (∀ x, H' (x, 1)
+      = c) ∧ ∀ p, ψ (H' p).val ∈ F ∨ ∃ q, ψ (H' p).val = H q := by
   have hcW : CompactSpace W₁ := isCompact_iff_compactSpace.mp T.c₁.1.isCompact
   have hcW' : CompactSpace W₂ := isCompact_iff_compactSpace.mp T.c₂.1.isCompact
   obtain ⟨hD, hbdF, hb⟩ := T.disc hO e
@@ -134,46 +134,46 @@ theorem TwoSides.move (T : TwoSides ψ F W₁ W₂ X X') (hO : IsOArc F) (e : W�
   have hzb : z ∉ bd W₁ := fun h => hzF ((hb z).mp h)
   obtain ⟨R, cR, hR, hfix⟩ := exists_ret (e.trans d) hzb
   have hzn : Nonempty W₁ := ⟨z⟩
-  have c₁ : Continuous fun y : W₁ => ψ y.1 := T.hψ.1.comp continuous_subtype_val
-  have c₂ : Continuous fun y : W₂ => ψ y.1 := T.hψ.1.comp continuous_subtype_val
-  have hu : range (fun y : W₁ => ψ y.1) ∪ range (fun y : W₂ => ψ y.1) = univ := by
+  have c₁ : Continuous fun y : W₁ => ψ y.val := T.hψ.1.comp continuous_subtypeVal
+  have c₂ : Continuous fun y : W₂ => ψ y.val := T.hψ.1.comp continuous_subtypeVal
+  have hu : range (fun y : W₁ => ψ y.val) ∪ range (fun y : W₂ => ψ y.val) = univ := by
     refine eq_univ_of_forall fun x => ?_
     obtain ⟨y, rfl⟩ := T.hψ.2.1 x
     have : y ∈ W₁ ∪ W₂ := T.hU ▸ mem_univ y
     rcases this with h | h
     · exact .inl ⟨⟨y, h⟩, rfl⟩
     · exact .inr ⟨⟨y, h⟩, rfl⟩
-  have hB : ∀ x ∈ bd W₁, ψ x.1 ∈ range fun y : W₂ => ψ y.1 := fun x hx => by
+  have hB : ∀ x ∈ bd W₁, ψ x.val ∈ range fun y : W₂ => ψ y.val := fun x hx => by
     obtain ⟨y, hy, he⟩ := T.b'.surjOn ((hb x).mp hx)
     exact ⟨⟨y, T.hX' hy⟩, he⟩
-  have hB' : ∀ (x : W₁) (y : W₂), ψ x.1 = ψ y.1 → x ∈ bd W₁ := fun x y he =>
-    (mem_bd_sub T.c₁.2).mpr (T.hbd (T.mem_cross x.2 y.2 he))
+  have hB' : ∀ (x : W₁) (y : W₂), ψ x.val = ψ y.val → x ∈ bd W₁ := fun x y he =>
+    (mem_bd_sub T.c₁.2).mpr (T.hbd (T.mem_cross x.property y.property he))
   obtain ⟨g, g1, g2, g3⟩ := retract_two c₁ c₂ T.inj T.symm.inj hu hB hB' cR hR hfix
   have cG := g3 H H.continuous hz
-  have cθ : Continuous fun x => φ.symm ⟨ψ (φC x).1.1, hC _⟩ :=
+  have cθ : Continuous fun x => φ.symm ⟨ψ (φC x).val.val, hC _⟩ :=
     φ.symm.continuous.comp (Continuous.subtype_mk
-      (T.hψ.1.comp (continuous_subtype_val.comp (continuous_subtype_val.comp φC.continuous))) _)
-  refine ⟨⟨fun p => g (H (φ.symm ⟨ψ (φC p.1).1.1, hC _⟩, p.2)), ?_⟩, g c₀, fun x => ?_,
+      (T.hψ.1.comp (continuous_subtypeVal.comp (continuous_subtypeVal.comp φC.continuous))) _)
+  refine ⟨⟨fun p => g (H (φ.symm ⟨ψ (φC p.1).val.val, hC _⟩, p.2)), ?_⟩, g c₀, fun x => ?_,
     fun x => ?_, fun p => ?_⟩
   · exact cG.comp (Continuous.prodMk (cθ.comp continuous_fst) continuous_snd)
-  · change g (H (φ.symm ⟨ψ (φC x).1.1, hC _⟩, 0)) = _
+  · change g (H (φ.symm ⟨ψ (φC x).val.val, hC _⟩, 0)) = _
     rw [h0, φ.apply_symm_apply]
     exact g1 _
-  · change g (H (φ.symm ⟨ψ (φC x).1.1, hC _⟩, 1)) = _
+  · change g (H (φ.symm ⟨ψ (φC x).val.val, hC _⟩, 1)) = _
     rw [h1]
   · obtain ⟨x, t⟩ := p
-    change ψ (g (H (φ.symm ⟨ψ (φC x).1.1, hC _⟩, t))).1 ∈ F ∨ ∃ q, ψ (g (H (φ.symm ⟨ψ
-      (φC x).1.1, hC _⟩, t))).1 = H q
-    obtain ⟨q, hq⟩ : ∃ q, q = (φ.symm ⟨ψ (φC x).1.1, hC _⟩, t) := ⟨_, rfl⟩
+    change ψ (g (H (φ.symm ⟨ψ (φC x).val.val, hC _⟩, t))).val ∈ F ∨ ∃ q, ψ (g (H (φ.symm ⟨ψ
+      (φC x).val.val, hC _⟩, t))).val = H q
+    obtain ⟨q, hq⟩ : ∃ q, q = (φ.symm ⟨ψ (φC x).val.val, hC _⟩, t) := ⟨_, rfl⟩
     rw [← hq]
-    by_cases h : H q ∈ range fun y : W₂ => ψ y.1
+    by_cases h : H q ∈ range fun y : W₂ => ψ y.val
     · obtain ⟨y, hy⟩ := h
       right
       refine ⟨q, ?_⟩
       rw [← hy, g1]
     · left
       obtain ⟨y, hy, he⟩ := g2 _ h (hz q)
-      show ψ (g (H q)).1 ∈ F
+      show ψ (g (H q)).val ∈ F
       have := (hb y).mp hy
       simp only at he
       rwa [he] at this
@@ -182,7 +182,7 @@ theorem TwoSides.move (T : TwoSides ψ F W₁ W₂ X X') (hO : IsOArc F) (e : W�
 theorem TwoSides.of_disc (_hS : IsSurface Y) (T : TwoSides ψ F W₁ W₂ X X') (hO : IsOArc F)
   (hOX' : IsOArc X') (e : W₁ ≃ₜ ClosedUnitDisc) (φ : Circle ≃ₜ F)
     {Z : Set S} (hFZ : F ⊆ Z) {H : C(Circle × unitInterval, S)} {c₀ : S} (h0 : ∀ x, H (x, 0) =
-      (φ x).1) (h1 : ∀ x, H (x, 1) = c₀) (hHZ : ∀ p, H p ∈ Z)
+      (φ x).val) (h1 : ∀ x, H (x, 1) = c₀) (hHZ : ∀ p, H p ∈ Z)
     {a b c : ℕ} (e₂ : W₂ ≃ₜ SurfaceModel a b c) : ∃ Δ, Δ ⊆ Z ∧ IsClosedDisc Δ ∧ discBd Δ = F := by
   obtain ⟨hD, hbdF, hb⟩ := T.disc hO e
   by_cases h₁ : ψ '' W₁ ⊆ Z
@@ -190,18 +190,18 @@ theorem TwoSides.of_disc (_hS : IsSurface Y) (T : TwoSides ψ F W₁ W₂ X X') 
   obtain ⟨_, ⟨y, hy, rfl⟩, hzZ⟩ := not_subset.mp h₁
   have hne' : X'.Nonempty := by
     obtain ⟨e'⟩ := id hOX'
-    exact ⟨_, (e' 1).2⟩
+    exact ⟨_, (e' 1).property⟩
   obtain ⟨C, hC, hsub⟩ := exists_cuff_sub T.c₂.2 hOX'.isPreconnected hne' T.hX' T.hbd'
   obtain ⟨i, hi, φC, g, hg, hs⟩ := exists_one_hole e₂ hC
   have eX' := oarc_eq (hatC φC) hOX' (by
     intro x hx
     exact hsub hx)
-  have hCF : ∀ x : C, ψ x.1.1 ∈ F := fun x => T.b'.mapsTo (by
+  have hCF : ∀ x : C, ψ x.val.val ∈ F := fun x => T.b'.mapsTo (by
     rw [eX']
-    exact mem_image_of_mem _ x.2)
+    exact mem_image_of_mem _ x.property)
   obtain ⟨H', c', h0', h1', hH'⟩ := T.move hO e φ h0 h1 (z := ⟨y, hy⟩) (fun p he => hzZ
     (he ▸ hHZ p)) (fun h => hzZ (hFZ h)) φC hCF
-    ⟨(φC 1).1⟩
+    ⟨(φC 1).val⟩
   by_cases hd : a = 0 ∧ b = 0 ∧ c = 1
   · obtain ⟨rfl, rfl, rfl⟩ := hd
     obtain ⟨d⟩ := nonempty_disc_homeo
@@ -214,7 +214,7 @@ theorem TwoSides.of_disc (_hS : IsSurface Y) (T : TwoSides ψ F W₁ W₂ X X') 
     obtain ⟨R, cR, hR, hfix⟩ := exists_ret (t := (⟨y₂, hy₂⟩ : W₂)) ((e₂.trans d).trans d') fun h
       => hzZ₂ (hFZ ((hb₂ _).mp h))
     have hmem : ∀ x : W₂, x ∈ bd W₂ → x ∈ C := fun x hx => by
-      have h3 : x.1 ∈ X' := T.symm.mem_of_mem x.2 ((hb₂ x).mp hx)
+      have h3 : x.val ∈ X' := T.symm.mem_of_mem x.property ((hb₂ x).mp hx)
       rw [eX'] at h3
       obtain ⟨x', hx', he⟩ := h3
       rwa [← Subtype.ext he]
@@ -227,7 +227,7 @@ theorem TwoSides.of_disc (_hS : IsSurface Y) (T : TwoSides ψ F W₁ W₂ X X') 
     have cR' : Continuous fun p => R (H' p) := cR.comp_continuous H'.continuous hav
     let G : C(Circle × unitInterval, Circle) := ⟨fun p => φC.symm ⟨R (H' p), hmem _ (hR _ (hav p))⟩,
       φC.symm.continuous.comp (Continuous.subtype_mk cR' _)⟩
-    have hC' : ∀ x, (φC x).1 ∈ bd W₂ := fun x => (hb₂ _).mpr (hCF _)
+    have hC' : ∀ x, (φC x).val ∈ bd W₂ := fun x => (hb₂ _).mpr (hCF _)
     refine circle_not_null G (c := G (1, 1)) (fun x => ?_) fun x => ?_
     · change φC.symm ⟨R (H' (x, 0)), _⟩ = x
       rw [φC.symm_apply_eq]
@@ -248,8 +248,8 @@ theorem TwoSides.of_disc (_hS : IsSurface Y) (T : TwoSides ψ F W₁ W₂ X X') 
       exact hd ⟨by omega, by omega, by omega⟩
     exact not_null_C hi hN hL hne hg hs ⟨φC, H', c', h0', h1'⟩ (by
       refine ContinuousOn.comp_continuous continuousOn_id ?_ (fun _ => mem_univ _) |>.continuousOn
-      exact continuous_subtype_val.comp (φC.continuous.comp continuous_ee))
-      (by simp only [ee_one]) fun u _ => (φC (ee u)).2
+      exact continuous_subtypeVal.comp (φC.continuous.comp continuous_ee))
+      (by simp only [ee_one]) fun u _ => (φC (ee u)).property
 
 end two
 
@@ -269,10 +269,10 @@ theorem epstein_first {S : Type u} [TopologicalSpace S] [ConnectedSpace S] {Z F 
   rcases hcase with ⟨X, X', hdX, hunX, hOX, hOX', b1, b2⟩ | hQ
   · have ne₁ : X.Nonempty := by
       obtain ⟨e⟩ := id hOX
-      exact ⟨_, (e 1).2⟩
+      exact ⟨_, (e 1).property⟩
     have ne₂ : X'.Nonempty := by
       obtain ⟨e⟩ := id hOX'
-      exact ⟨_, (e 1).2⟩
+      exact ⟨_, (e 1).property⟩
     obtain ⟨x, hx⟩ := ne₁
     obtain ⟨y, hy⟩ := ne₂
     have hXb : X ⊆ bd Y := fun z hz => hψ.2.2.2.2 (hunX ▸ Or.inl hz)
@@ -284,8 +284,8 @@ theorem epstein_first {S : Type u} [TopologicalSpace S] [ConnectedSpace S] {Z F 
         connected_two_cuff_presentation hY hYc hψ hOX hOX' hdX hunX b1 b2
       obtain ⟨hN, hLf⟩ := erase_erase_facts c i j
       refine not_null_E hij hi' hj hN hLf hp hs₂ hNS ?_ (by simp only [ee_one]) fun u _
-        => b1.mapsTo (φ (ee u)).2
-      exact (hψ.1.comp (continuous_subtype_val.comp (φ.continuous.comp continuous_ee))).continuousOn
+        => b1.mapsTo (φ (ee u)).property
+      exact (hψ.1.comp (continuous_subtypeVal.comp (φ.continuous.comp continuous_ee))).continuousOn
     · have T : TwoSides ψ F W₁ W₂ X X' := ⟨hψ, hW₁, hW₂, hU, hdW, hX₁, hX₂, hunX, b1, b2, hXb, hXb'⟩
       obtain ⟨a₁, b₁, c₁, ⟨e₁⟩⟩ := classification.{u} W₁ (isSurface_sub hY hW₁) hc₁
       obtain ⟨a₂, b₂, c₂, ⟨e₂⟩⟩ := classification.{u} W₂ (isSurface_sub hY hW₂) hc₂

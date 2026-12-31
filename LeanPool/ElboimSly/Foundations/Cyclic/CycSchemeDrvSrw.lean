@@ -43,7 +43,7 @@ noncomputable def srwPath (Ñ : Measure ((Dir d × J) × ℝ)) (j : J) : CycPath
 
 omit [MeasurableSingletonClass J] [Countable J] in
 theorem srwPath_fn (Ñ : Measure ((Dir d × J) × ℝ)) (j : J) (s : ℝ≥0) :
-    (srwPath Ñ j).1.fn s = walk d (relabel {x : Dir d × J | x.2 = j} Prod.fst Ñ) (s : ℝ) := rfl
+    (srwPath Ñ j).val.fn s = walk d (relabel {x : Dir d × J | x.2 = j} Prod.fst Ñ) (s : ℝ) := rfl
 
 theorem relabel_singleton (Ñ : Measure ((Dir d × J) × ℝ)) (j : J) (v : Dir d) (y : ℝ) :
     relabel {x : Dir d × J | x.2 = j} Prod.fst Ñ (({v} : Set (Dir d)) ×ˢ {y}) =
@@ -64,14 +64,14 @@ variable {Ñ : Measure ((Dir d × J) × ℝ)} {j : J}
 theorem srw_left_eq (hν : relabel {x : Dir d × J | x.2 = j} Prod.fst Ñ ∈ goodSet d) {y : ℝ≥0}
     (hy : 0 < y) :
     ∃ δ : ℝ, 0 < δ ∧ δ < y ∧
-      (srwPath Ñ j).1.left y = walk d (relabel {x : Dir d × J | x.2 = j} Prod.fst Ñ) (y - δ) ∧
-      (srwPath Ñ j).1.fn y - (srwPath Ñ j).1.left y =
+      (srwPath Ñ j).val.left y = walk d (relabel {x : Dir d × J | x.2 = j} Prod.fst Ñ) (y - δ) ∧
+      (srwPath Ñ j).val.fn y - (srwPath Ñ j).val.left y =
         ∑ v : Dir d, ((natOf (Ñ ({(v, j)} ×ˢ {(y : ℝ)})) : ℕ) : ℤ) • v.vec := by
   set ν := relabel {x : Dir d × J | x.2 = j} Prod.fst Ñ with hνdef
   have hy' : (0 : ℝ) < y := by exact_mod_cast hy
   obtain ⟨δ, hδ, hδt, hconst, hjump⟩ := left_jump_formula hν hy'
-  have hl : (srwPath Ñ j).1.left y = walk d ν ((y : ℝ) - δ) := by
-    have hl : (srwPath Ñ j).1.left y = leftVal (srwPath Ñ j).1.fn y :=
+  have hl : (srwPath Ñ j).val.left y = walk d ν ((y : ℝ) - δ) := by
+    have hl : (srwPath Ñ j).val.left y = leftVal (srwPath Ñ j).val.fn y :=
       CPath.left_eq_leftVal_of_pos _ hy
     rw [hl]
     refine leftVal_eq_of_eventually hy ?_
@@ -107,7 +107,7 @@ theorem natOf_sum_le_one {ν : Measure (Dir d × ℝ)} (hν : ν ∈ goodSet d) 
 /-- A jump of the canonical walk at `y > 0`: it is the direction of the unique atom at time `y`. -/
 theorem srw_jump_dir (hν : relabel {x : Dir d × J | x.2 = j} Prod.fst Ñ ∈ goodSet d) {y : ℝ≥0}
     (hy : 0 < y) {v : Dir d} (hat : Ñ ({(v, j)} ×ˢ {(y : ℝ)}) ≠ 0) :
-    (srwPath Ñ j).1.fn y - (srwPath Ñ j).1.left y = v.vec := by
+    (srwPath Ñ j).val.fn y - (srwPath Ñ j).val.left y = v.vec := by
   classical
   obtain ⟨δ, -, -, -, hjump⟩ := srw_left_eq hν hy
   rw [hjump]
@@ -145,7 +145,7 @@ theorem srw_jump_dir (hν : relabel {x : Dir d × J | x.2 = j} Prod.fst Ñ ∈ g
 /-- No atom at time `y` in copy `j`: no jump. -/
 theorem srw_no_jump (hν : relabel {x : Dir d × J | x.2 = j} Prod.fst Ñ ∈ goodSet d) {y : ℝ≥0}
     (hy : 0 < y) (hno : ∀ v : Dir d, Ñ ({(v, j)} ×ˢ {(y : ℝ)}) = 0) :
-    (srwPath Ñ j).1.left y = (srwPath Ñ j).1.fn y := by
+    (srwPath Ñ j).val.left y = (srwPath Ñ j).val.fn y := by
   obtain ⟨δ, -, -, -, hjump⟩ := srw_left_eq hν hy
   have : ∑ v : Dir d, ((natOf (Ñ ({(v, j)} ×ˢ {(y : ℝ)})) : ℕ) : ℤ) • v.vec = 0 :=
     Finset.sum_eq_zero fun v _ => by
@@ -158,7 +158,7 @@ theorem srw_no_jump (hν : relabel {x : Dir d × J | x.2 = j} Prod.fst Ñ ∈ go
 in copy `j`, and then the jump is the direction of the atom. -/
 theorem srw_jump_iff (hν : relabel {x : Dir d × J | x.2 = j} Prod.fst Ñ ∈ goodSet d) {y : ℝ≥0}
     (hy : 0 < y) :
-    (srwPath Ñ j).1.left y ≠ (srwPath Ñ j).1.fn y ↔
+    (srwPath Ñ j).val.left y ≠ (srwPath Ñ j).val.fn y ↔
       ∃ v : Dir d, Ñ ({(v, j)} ×ˢ {(y : ℝ)}) ≠ 0 := by
   constructor
   · intro h

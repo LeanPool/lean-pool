@@ -473,14 +473,14 @@ noncomputable def
           infinityPlaceGalSmul C (RatFunc C) T
             (exactConstantExtensionFrobeniusTwist
               C (RatFunc C) N S g) Q = Q} :=
-    { toFun := fun Q => ⟨Q.1,
-        Q.2.1.trans hfinrank,
+    { toFun := fun Q => ⟨Q.val,
+        Q.property.1.trans hfinrank,
         (exactConstantExtensionFrobeniusTwist_infinityPlaceGalSmul_eq_overFixedField
-          C N S hExact g Q.1).symm.trans Q.2.2⟩
-      invFun := fun Q => ⟨Q.1,
-        Q.2.1.trans hfinrank.symm,
+          C N S hExact g Q.val).symm.trans Q.property.2⟩
+      invFun := fun Q => ⟨Q.val,
+        Q.property.1.trans hfinrank.symm,
         (exactConstantExtensionFrobeniusTwist_infinityPlaceGalSmul_eq_overFixedField
-          C N S hExact g Q.1).trans Q.2.2⟩
+          C N S hExact g Q.val).trans Q.property.2⟩
       left_inv := fun Q => Subtype.ext rfl
       right_inv := fun Q => Subtype.ext rfl }
   exact eFixed.trans eCompare

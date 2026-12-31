@@ -66,7 +66,7 @@ theorem hanner_of_eighty_one_le_faceCount_facet (hP : PolytopeSet P)
   obtain ⟨hFull, hs81⟩ :=
     isFullFacet_and_faceCount_eq_of_faceCount_le hP hfull hc h5 hF5 h243 h81
   have hFne : (F : Set E).Nonempty := by
-    rw [nonempty_iff_ne_empty, Ne, ← Face.rank_eq_zero_iff, hF5]; omega
+    rw [← ne_empty_iff_nonempty, Ne, ← Face.rank_eq_zero_iff, hF5]; omega
   have hFP := coe_ne_of_rank_eq_five hfull h5 hF5 hFne
   have hFpoly : PolytopeSet (F : Set E) := F.isFaceOf.polytopeSet hP
   -- `s(F - F) = 81`
@@ -142,7 +142,7 @@ theorem faceCount_facet_le_seventy_nine (hP : PolytopeSet P)
     by_contra h
     exact hnot (hanner_of_eighty_one_le_faceCount_facet hP hfull hc h5 h243 hF5 (not_lt.1 h))
   have hFne : (F : Set E).Nonempty := by
-    rw [nonempty_iff_ne_empty, Ne, ← Face.rank_eq_zero_iff, hF5]; omega
+    rw [← ne_empty_iff_nonempty, Ne, ← Face.rank_eq_zero_iff, hF5]; omega
   have h4 : finrank ℝ (vectorSpan ℝ (F : Set E)) = 4 := by
     have := Face.rank_eq_finrank_vectorSpan_add_one F hFne
     omega
@@ -162,7 +162,7 @@ theorem faceCount_polar_facet_le_seventy_nine [FiniteDimensional ℝ E] (hP : Po
       (not_lt.1 h))
   have hPol := hP.polytopeSet_polar (core_zero hP hfull hc)
   have hGne : (G : Set (Module.Dual ℝ E)).Nonempty := by
-    rw [nonempty_iff_ne_empty, Ne, ← Face.rank_eq_zero_iff, hG5]; omega
+    rw [← ne_empty_iff_nonempty, Ne, ← Face.rank_eq_zero_iff, hG5]; omega
   have h4 : finrank ℝ (vectorSpan ℝ (G : Set (Module.Dual ℝ E))) = 4 := by
     have := Face.rank_eq_finrank_vectorSpan_add_one G hGne
     omega

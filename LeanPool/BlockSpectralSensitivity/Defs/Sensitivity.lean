@@ -153,7 +153,7 @@ lemma card_le_bs_of_blocks {ι : Type*} {f : Input V → Bool} {x : Input V} {B 
     {s : Finset ι} (hsens : ∀ i ∈ s, IsSensitiveBlock f x (B i))
     (hdisj : (s : Set ι).PairwiseDisjoint B) : s.card ≤ bs f := by
   rw [← Finset.card_image_of_injOn
-    (hdisj.injOn fun i hi ↦ Finset.nonempty_iff_ne_empty.1 (hsens i hi).nonempty)]
+    (hdisj.injOn fun i hi ↦ Finset.ne_empty_iff_nonempty.2 (hsens i hi).nonempty)]
   exact le_bs_of_family (isBlockFamily_image hsens hdisj)
 
 end BSLambda

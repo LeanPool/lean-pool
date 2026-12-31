@@ -27,12 +27,12 @@ namespace IrregularRegular
 noncomputable def endpoints {V : Type*} (e : Sym2 V) : V × V :=
   Classical.choose (show ∃ p : V × V, s(p.1, p.2) = e from by
     induction e using Sym2.ind with
-    | h x y => exact ⟨(x, y), rfl⟩)
+    | mk x y => exact ⟨(x, y), rfl⟩)
 
 theorem endpoints_mk {V : Type*} (e : Sym2 V) : s((endpoints e).1, (endpoints e).2) = e :=
   Classical.choose_spec (show ∃ p : V × V, s(p.1, p.2) = e from by
     induction e using Sym2.ind with
-    | h x y => exact ⟨(x, y), rfl⟩)
+    | mk x y => exact ⟨(x, y), rfl⟩)
 
 /-- Candidate event on each unordered edge. -/
 @[expose] noncomputable def edgeCandidateEvent {V : Type*} [Fintype V] [DecidableEq V]

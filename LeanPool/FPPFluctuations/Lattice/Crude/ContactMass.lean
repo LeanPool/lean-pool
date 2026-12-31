@@ -43,7 +43,7 @@ theorem exists_contactMass_le_cubic_of_vertical_gap (F : Measure ℝ≥0) [IsPro
     (κ : ℝ) (hκ : 0 < κ) (N : ℤ) (hN : 2 ≤ N) (m : ℕ) :
     ∃ C : ℝ, 0 < C ∧ ∀ K : StripCompetition, K.N = N →
       K.I₁.Nonempty → K.I₂.Nonempty → K.I₁.card + K.I₂.card ≤ m →
-      (∀ j k : ℤ, |K.F j - K.F k| ≤ (μ.1 (pt2 0 1) - κ) * |(j : ℝ) - k|) →
+      (∀ j k : ℤ, |K.F j - K.F k| ≤ (μ.val (pt2 0 1) - κ) * |(j : ℝ) - k|) →
       ∀ h : ℝ, 1 ≤ h → K.contactMass P h ≤ ENNReal.ofReal (C * (1 + h) ^ 3) := by
   classical
   obtain ⟨R, _, hR, _, hrad⟩ := crude_exists_radius F hexp hzero P hP μ hμ κ hκ

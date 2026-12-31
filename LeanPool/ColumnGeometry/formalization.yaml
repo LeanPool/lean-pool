@@ -12,6 +12,8 @@ project:
     linear code of length 48 and dimension eight with nonzero weights in {20, 24, 28}, two
     identities count triples of positions whose column labels sum to a specified additive
     functional.
+    For the same codes, pair sums satisfy upper bounds at each nonzero target
+    and over each two-dimensional subspace of the dual.
   authors:
   - Ranbaixin
   responsible_maintainers:
@@ -128,6 +130,14 @@ sources:
   - Ranbaixin
   note: This MIT source states both counts in one theorem. The port reuses the shared coordinate
     and character lemmas and splits the counting proofs.
+- title: Pair sums and a puncturing test for binary codes of length 48
+  type: other
+  relationship: adapts
+  id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/65cef70985da4de3a410b1ee483a101c30137399
+  authors:
+  - Ranbaixin
+  note: The MIT source supplies the two bounds on sums of column labels. The proof uses
+    the shared character identities. The separate puncturing test is outside this project.
 automation:
   methods:
   - method: agent
@@ -138,6 +148,7 @@ automation:
       comparisons and preparation of this adaptation. The weight check uses groups of sixteen messages.
       Both applications use the same eight generator rows. The translated triple argument uses the
       same binary character and was checked numerically on the existing generator.
+      Codex also ported the one-label and four-label proofs from the MIT source.
   - method: agent
     models:
     - DeepSeek Flash
@@ -145,19 +156,23 @@ automation:
     - MiMo V2.6 Pro
     prompting_notes: Earlier project-level mathematical investigations and checks. No model output
       is an axiom.
+      DeepSeek Flash considered the hypothetical case of ten equal-column pairs in
+      earlier exploratory work. The sharp collision theorem excludes that case.
   notes: OpenAI Codex wrote most of the Lean proofs and assisted with mathematical arguments, finite
     checks, source comparisons, verification, editing and this adaptation. Earlier project-level
     exploration and auxiliary checks involved DeepSeek Flash, MiMo V2.6 Flash and MiMo V2.6 Pro.
     No model output is a proof premise. Codex also adapted the translated triple proof to the shared
     character sums and checked both counts by direct enumeration on the existing eight-row example.
+    Codex adapted the pair bounds to the same columns and characters.
 review:
   status: agent-reviewed
   reviewers:
   - OpenAI Codex
-  notes: Independent Codex sessions compared the six claims with their source statements. They checked
+  notes: Independent Codex sessions compared the original six claims with their source statements. They checked
     the extremal examples, the length-43 assumptions and the nested flags. The triple counts were
     recomputed for all 256 targets on two column orderings of the documented example. The fixtures
     distinguish repeated positions from repeated column labels. No human peer review is claimed.
+    The pair bounds were compared with the original definitions of labels and pair counts.
 fidelity:
   divergences: The three length-48 extremal statements use binary submodules with weights restricted
     to {20, 24, 28} and no symmetry, projectivity or exact-occurrence hypothesis. A collision counts
@@ -171,8 +186,12 @@ fidelity:
     for ordered triples with repetition and one for strictly increasing triples excluding the target
     label in all three slots. The target may be zero or absent. No full support or projectivity
     is required for these counts.
+    The pair bounds concern integer counts of positions i < j grouped by label sum. Both
+    permit zero and repeated columns. The sum over four labels counts pairs across all cosets
+    of the same two-dimensional subspace. Neither pair bound asserts sharpness. The lower
+    bound for one label is vacuous given the sharper bound of four equal-column pairs.
 status:
-  notes: Six source statements. One of them gives both translated triple counts. The paired exercise
+  notes: Eight source statements. One of them gives both translated triple counts. The paired exercise
     file is outside the verified library. The metadata does not certify the migration.
   sorry_count: 0
   sorry_in_definitions: 0
@@ -188,6 +207,10 @@ status:
   - declaration: Flag48.two_flags
     sorry_count: 0
   - declaration: Triple48.totals
+    sorry_count: 0
+  - declaration: LeanPool.ColumnGeometry.PairEnergy.oneLabel
+    sorry_count: 0
+  - declaration: LeanPool.ColumnGeometry.PairEnergy.fourLabels
     sorry_count: 0
 related_formalizations:
 - name: Palomar registration of sharp-line
@@ -241,7 +264,7 @@ related_formalizations:
   relationship: builds-on
   note: The rank-five argument uses this bound from the affine three-space development. The common
     example uses the existing eight rows. The separate three-space extremum and its witness are
-    outside the six targets.
+    outside the eight targets.
 - name: Translated column triples in binary codes of length 48 and dimension eight
   id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/a9e42d8936228455bd95b872dfe47c54418d71a0/results/triple-count
   relationship: adapts
@@ -252,3 +275,8 @@ related_formalizations:
   id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/38ab7fa5e2b6672a8a1fb0cc45fc3fe16574b366
   relationship: adapts
   note: The translated triple argument reuses the binary character and its orthogonality.
+- name: Pair sums and a puncturing test for binary codes of length 48
+  id: https://github.com/Ranbaixin/three-weight-code-involutions/tree/65cef70985da4de3a410b1ee483a101c30137399
+  relationship: adapts
+  note: The MIT source supplies the two bounds on sums of column labels. The proof uses
+    the shared character identities. The separate puncturing test is outside this project.

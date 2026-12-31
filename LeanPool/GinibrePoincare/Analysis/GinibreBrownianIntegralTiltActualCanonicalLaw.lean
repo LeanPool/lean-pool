@@ -104,7 +104,7 @@ theorem ginibreActualFiniteNoise_canonical_whole_path_law {Ω : Type*}
       EqOn (E (ContinuousMap.mkD (fun t : Icc (0 : ℝ) (T : ℝ) => L t.val) 0)) L (Icc 0 (T : ℝ)) :=
           by
     intro s hs
-    have hc : Continuous (fun t : Icc (0 : ℝ) (T : ℝ) => L t.val) := hLc.comp continuous_subtype_val
+    have hc : Continuous (fun t : Icc (0 : ℝ) (T : ℝ) => L t.val) := hLc.comp continuous_subtypeVal
     simp [E, ginibreFiniteNoiseExtension_apply n T _ s hs, ContinuousMap.mkD, hc, hL0]
   have hYmAlive : ∀ᵐ ω ∂P, (T : ℝ≥0∞)<ginibreDrivenMaximalLifetime n α (E (Y ω)) z := by
     filter_upwards [hM, hAliveM] with ω hω hA

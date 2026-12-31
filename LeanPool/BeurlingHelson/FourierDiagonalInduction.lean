@@ -98,7 +98,7 @@ theorem actual_depth_bound_of_nearunit (M c : ℝ) (hM : 1 ≤ M) (hc : 0 < c) (
         exact ⟨q,hq,by simpa only [rawMask_empty] using harg⟩
       · obtain ⟨p,hp,ha,_,_⟩:=robust_depth_base_phase_exists ν M c (d+1) hM hc hc1 hdnext hν θ hθm
             hθ ω hω hω1 hne
-          (rawMask base L V) (child V hv (Finset.nonempty_iff_ne_empty.mpr hV))
+          (rawMask base L V) (child V hv (Finset.ne_empty_iff_nonempty.mp hV))
         exact ⟨p,hp,ha⟩
     let p (V : Finset (Fin L.length)) : ℝ→ℝ :=
       if V=∅ then q else if hV : V.card≤diagonalQ0 M then Classical.choose (existsPhase V hV) else
@@ -126,7 +126,7 @@ theorem actual_depth_bound_of_nearunit (M c : ℝ) (hM : 1 ≤ M) (hc : 0 < c) (
       · subst V
         simpa only [rawMask_empty] using (hgood x).1
       · exact (robust_depth_base_signal_good ν M c (d+1) hM hc hc1 hdnext hν θ hθm hθ ω hω hω1 hne _
-          (child V hv (Finset.nonempty_iff_ne_empty.mpr hV)) x).1
+          (child V hv (Finset.ne_empty_iff_nonempty.mp hV)) x).1
     have hnormalized (V : Finset (Fin L.length)) (hv : V.card≤diagonalQ0 M) (x : ℝ) :
         phaseExp (p V x)=maskedFourier ν θ (fun y=>(rawMask base L V y:ℂ)) x /
           (‖maskedFourier ν θ (fun y=>(rawMask base L V y:ℂ)) x‖:ℂ) := by
@@ -142,7 +142,7 @@ theorem actual_depth_bound_of_nearunit (M c : ℝ) (hM : 1 ≤ M) (hc : 0 < c) (
       let V:=accepted ν base L (1/20) A
       have hv : V.card≤diagonalQ0 M:=(rank A).trans hq0
       exact ih (d+1) (by omega) (rawMask base L V)
-        (child V hv (Finset.nonempty_iff_ne_empty.mpr hA)) (p V) (hp V) (hpr V hv)
+        (child V hv (Finset.ne_empty_iff_nonempty.mp hA)) (p V) (hp V) (hpr V hv)
     have hr : M/(1/20:ℝ)≤(diagonalDepth M:ℝ) := by
       unfold diagonalDepth
       push_cast

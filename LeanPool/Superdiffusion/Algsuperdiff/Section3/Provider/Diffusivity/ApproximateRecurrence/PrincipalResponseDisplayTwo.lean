@@ -797,7 +797,7 @@ theorem exists_const_fourthMoment_annealedSqrtNormSq_principalPz_le
   have hgamma : 0 < M.gamma := M.shellPrefix.gamma_pos
   have hquarter : M.gamma ≤ 1 / 4 := M.shellPrefix.gamma_le_quarter
   have hsigpos : (0 : ℝ) < (Annealed.sigmaBar M (m - (h : ℤ)) : ℝ) :=
-    (Annealed.sigmaBar M (m - (h : ℤ))).2
+    (Annealed.sigmaBar M (m - (h : ℤ))).property
   have hsigInvnn : (0 : ℝ) ≤ ((Annealed.sigmaBar M (m - (h : ℤ)) : ℝ))⁻¹ :=
     (inv_pos.2 hsigpos).le
   have hmK : m ≤ K := by

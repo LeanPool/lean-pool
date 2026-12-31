@@ -459,8 +459,8 @@ theorem weakGen_stage_slot_laws (plan : WeakCoefficientPlan)
   funext k
   obtain ⟨f, _F, hf, hc⟩ := hG v u γ d I k
   rw [hc p ctx t ht X _, hc p ctx t ht X z]
-  by_cases hctx : IsAdmissibleChain c.inst.D c.inst.physical.bw c.inst.j₀ (c.stage i).level p.1
-      (ctx.1.recenter c.inst.D (c.inst.D.eps ((c.stage i).level - 1) • X))
+  by_cases hctx : IsAdmissibleChain c.inst.D c.inst.physical.bw c.inst.j₀ (c.stage i).level p.val
+      (ctx.val.recenter c.inst.D (c.inst.D.eps ((c.stage i).level - 1) • X))
   · rw [ite_eq_left hctx, ite_eq_left hctx]
     exact Providers.GenSem.slotTransverse_of_generated hΛ hζ c.inst.physical.bw_pos hstart
       (fun e he => (he : False).elim) (hf p).1 t ht _ hctx z s
@@ -486,7 +486,7 @@ theorem weakGenEncoding_certificate_at_reserve (plan : WeakCoefficientPlan) (Kc 
     (hcert : WeakPassageCertStatement plan Kc) (c : WeakCoefficientCase plan)
     (k : InvConsts) (hL : k.Lstar = (plan.constants c.inst.request).kW.Lstar)
     (hμ : ∀ v : CompIn (weakGenEncodingChoice plan Kc c).stage.comps,
-      compReserve k v.1 ≤ 1) :
+      compReserve k v.val ≤ 1) :
     (weakGenEncodingChoice plan Kc c).stage.IsContextCertified k := by
   obtain ⟨hC0, hW⟩ := weakCertified_stage c hcert c.inst.physical.Jw le_rfl
   rw [Nat.add_sub_cancel] at hW
@@ -655,10 +655,10 @@ theorem weak_envelope_input (plan : WeakCoefficientPlan) (Kc : WeakConstFn)
     (EntryWeakProofs.weakConstruction_level c.inst.P c.inst.menu c.inst.M c.inst.physical.Jw 0 _
       c.stage
       c.construction c.inst.M le_rfl (by omega))
-  have hroot (v : CompIn G.comps) : v.1.births = [] := by
+  have hroot (v : CompIn G.comps) : v.val.births = [] := by
     obtain ⟨v, rfl⟩ := (weakGenEncodingChoice plan Kc c).relabel.surjective v
     exact he.2.1 v
-  have hreserve (v : CompIn G.comps) : compReserve (weakEnvelopeConsts k) v.1 = 1 := by
+  have hreserve (v : CompIn G.comps) : compReserve (weakEnvelopeConsts k) v.val = 1 := by
     simp only [compReserve, weakEnvelopeConsts, compGrade, hroot, List.length_nil,
       Nat.add_zero, Nat.cast_zero, zero_div, sub_zero]
   have hpos := EntryWeakProofs.weakData_kap_pos c.inst.D
@@ -772,7 +772,7 @@ theorem weak_stage_envelopes (plan : WeakCoefficientPlan) (Kc : WeakConstFn)
   rw [hid] at h1
   simp only [div_self (by norm_num : (1 : ℝ) ≠ 0), one_mul] at h1
   have hm := h (G.marker w.law) (fun v =>
-    Buffer.birth_compMarker_pos hinput.q_pos hinput.large w.law v.1)
+    Buffer.birth_compMarker_pos hinput.q_pos hinput.large w.law v.val)
   constructor
   · intro K hK
     exact ⟨⟨(h1 K hK).1, (h1 K hK).2.1⟩, ⟨(hm K hK).1, (hm K hK).2.1⟩⟩

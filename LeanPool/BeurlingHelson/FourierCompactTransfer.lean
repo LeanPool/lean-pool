@@ -123,7 +123,7 @@ def torusPoly (r : ℕ) (s : Finset (Fin r → ℤ)) (c : (Fin r → ℤ) → �
 theorem torusPoly_apply (r : ℕ) (s : Finset (Fin r → ℤ)) (c : (Fin r → ℤ) → ℂ)
     (x : UnitAddTorus (Fin r)) :
     torusPoly r s c x=∑ k∈s,c k*mFourier k x := by
-  simp [torusPoly,ContinuousMap.sum_apply,smul_eq_mul]
+  simp [torusPoly,smul_eq_mul]
 
 theorem mFourierCoeff_monomial (r : ℕ) (m n : Fin r → ℤ) :
     mFourierCoeff (mFourier m) n=if n=m then 1 else 0 := by

@@ -49,10 +49,10 @@ lemma Finsupp.cons_add' {n : ℕ} {a b : ℕ} {s t : Fin n →₀ ℕ} :
 lemma Finsupp.tail_add' {n : ℕ} (s t : Fin (n + 1) →₀ ℕ) :
     Finsupp.tail (s + t) = Finsupp.tail s + Finsupp.tail t := by
   ext i
-  simp [Finsupp.tail_apply, Finsupp.add_apply]
+  simp [Finsupp.tail_apply, add_apply]
 
 lemma Finsupp.add_cons_zero {n : ℕ} (s t : Fin (n + 1) →₀ ℕ) :
-    (s + t) 0 = s 0 + t 0 := by simp [Finsupp.add_apply]
+    (s + t) 0 = s 0 + t 0 := by simp [add_apply]
 
 lemma Finsupp.mem_antidiagonal_cons_iff {n : ℕ} {k : ℕ} {s : Fin n →₀ ℕ}
     {a b : Fin (n + 1) →₀ ℕ} :
@@ -64,18 +64,18 @@ lemma Finsupp.mem_antidiagonal_cons_iff {n : ℕ} {k : ℕ} {s : Fin n →₀ �
   · intro h
     constructor
     · have := DFunLike.congr_fun h 0
-      simp only [Finsupp.add_apply, Finsupp.cons_zero] at this
+      simp only [add_apply, Finsupp.cons_zero] at this
       exact this
     · ext i
       have := DFunLike.congr_fun h i.succ
-      simp only [coe_add, Pi.add_apply] at this
+      simp only [add_apply] at this
       exact this
   · rintro ⟨h1, h2⟩
     ext i
     refine Fin.cases ?_ (fun j => ?_) i
-    · simp [Finsupp.add_apply, Finsupp.cons_zero, h1]
+    · simp [add_apply, Finsupp.cons_zero, h1]
     · have := DFunLike.congr_fun h2 j
-      simp only [coe_add, Pi.add_apply] at this
+      simp only [add_apply] at this
       exact this
 
 /-- The ring equivalence `MvPowerSeries (Fin 0) R ≃+* R` given by taking the
@@ -162,7 +162,7 @@ noncomputable def mvPowerSeriesFinSuccRingEquiv :
       intro i
       have : i = (0 : Fin 1) := Subsingleton.elim i 0
       subst this
-      simp [Finsupp.single_eq_same, Finsupp.add_apply, hab.1]
+      simp [Finsupp.single_eq_same, add_apply, hab.1]
     · -- backward maps into antidiagonal
       intro ⟨⟨u₁, u₂⟩, ⟨v₁, v₂⟩⟩ hpq
       rw [Finset.mem_product] at hpq
@@ -174,7 +174,7 @@ noncomputable def mvPowerSeriesFinSuccRingEquiv :
       rw [Finset.mem_antidiagonal] at hpq
       simp only [Fin.isValue, Finsupp.cons_zero]
       have := DFunLike.congr_fun hpq.1 (0 : Fin 1)
-      simp only [Finsupp.add_apply] at this
+      simp only [add_apply] at this
       exact this
     · -- left inverse
       intro ⟨a, b⟩ _
@@ -309,8 +309,7 @@ private lemma mvPowerSeries_eq_sum_X_mul {k : Type*} [CommRing k]
     rw [hd₀_add, coeff_apply]
     have h0_ne (s : Fin 3) (hs : s ≠ 0) :
         (m - single s 1 : Fin 3 →₀ ℕ) 0 ≠ 0 := by
-      rw [tsub_val s 0, single_apply, ite_eq_right hs]
-      simpa only [tsub_zero] using Nat.ne_of_gt hm0v
+      simpa only [tsub_val, single_eq_of_ne' hs, tsub_zero] using Nat.ne_of_gt hm0v
     have t1 : g₁ (m - single (1 : Fin 3) 1) = 0 := h_g1_van _ (h0_ne 1 (by decide))
     have t2 : g₂ (m - single (2 : Fin 3) 1) = 0 := h_g2_van_0 _ (h0_ne 2 (by decide))
     simp only [t1, t2, ite_self, add_zero]
@@ -324,13 +323,13 @@ private lemma mvPowerSeries_eq_sum_X_mul {k : Type*} [CommRing k]
       have hm1v := single_le_iff.mp hm1
       have hd₁_0 : d₁ 0 = 0 := by
         change (m - single (1 : Fin 3) 1 : Fin 3 →₀ ℕ) 0 = 0
-        rw [tsub_val 1 0, single_apply]
-        simpa only [Fin.isValue, one_ne_zero, ↓reduceIte, tsub_zero] using hm0v
+        simpa only [tsub_val, single_eq_of_ne (by decide : (0 : Fin 3) ≠ 1), tsub_zero]
+          using hm0v
       change f m = (if d₁ 0 = 0 then coeff (d₁ + single 1 1) f else 0) + _
       rw [ite_eq_left hd₁_0, hd₁_add, coeff_apply]
       have h1_ne : (m - single (2 : Fin 3) 1 : Fin 3 →₀ ℕ) 1 ≠ 0 := by
-        rw [tsub_val 2 1, single_apply, ite_eq_right (by decide : (2 : Fin 3) ≠ 1)]
-        simpa only [tsub_zero] using Nat.ne_of_gt hm1v
+        simpa only [tsub_val, single_eq_of_ne (by decide : (1 : Fin 3) ≠ 2), tsub_zero]
+          using Nat.ne_of_gt hm1v
       simp only [h_g2_van_1 _ h1_ne, ite_self, add_zero]
     · rw [ite_eq_right hm1, zero_add]
       have hm1v : m 1 = 0 := by simp [single_le_iff] at hm1

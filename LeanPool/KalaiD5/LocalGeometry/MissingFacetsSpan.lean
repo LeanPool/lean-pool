@@ -113,7 +113,7 @@ private theorem eq_setOf_eq_zero_of_pos (hp : p ∈ depBody ν) (hpos : ∀ i, 0
     (L : Set (ι → ℝ)) = {z ∈ depBody ν | z i = 0} := by
   have hK := polytopeSet_depBody hp hpos
   set Ki : Face (depBody ν) := ⟨_, isFaceOf_setOf_eq_zero hK.convex i⟩
-  have hLK : L ≤ Ki := fun z hz ↦ ⟨L.isFaceOf.isExtreme.1 hz, hi z hz⟩
+  have hLK : L ≤ Ki := fun z hz ↦ ⟨L.isFaceOf.isExtreme.subset hz, hi z hz⟩
   have hKi : Ki.rank ≤ L.rank := by
     rw [hL]
     refine rank_le_of_ne hp hpos Ki fun h ↦ ?_
@@ -150,7 +150,7 @@ private theorem polytopeSet_preimage_depTransl (hp : p ∈ depBody ν) (hpos : �
 /-- `0` is a core point of `K' = T ⁻¹' K` (`exists_add_smul_mem_depBody`). -/
 private theorem core_preimage_depTransl (hp : p ∈ depBody ν) (hpos : ∀ i, 0 < p i)
     (t : depDir ν) : ∃ s : ℝ, 0 < s ∧ s • t ∈ depTransl ν p ⁻¹' depBody ν :=
-  exists_add_smul_mem_depBody hp hpos t.2
+  exists_add_smul_mem_depBody hp hpos t.property
 
 /-- Part (a), last claim: for a facet `G` of `K' = T ⁻¹' K`, the image
 `L = T '' G` is a facet of `K`, and some `i ∈ z(L)` has `β_i = -γ_i / p i` as the facet normal of
@@ -288,12 +288,12 @@ theorem depCoord_ne_zero_of_facet (hF : PolytopeSet F) (h0 : ∀ x : W, ∃ t : 
   have hdim := finrank_depDir_add e hF h0
   rw [vectorSpan_depBody hp hpos] at hL
   obtain ⟨z, hz⟩ : (L : Set (ι → ℝ)).Nonempty := by
-    rw [nonempty_iff_ne_empty]
+    rw [← ne_empty_iff_nonempty]
     intro hemp
     have := (Face.rank_eq_zero_iff L).2 hemp
     omega
   intro h
-  have := LinearMap.congr_fun h ⟨z - p, sub_mem_depDir (L.isFaceOf.isExtreme.1 hz) hp⟩
+  have := LinearMap.congr_fun h ⟨z - p, sub_mem_depDir (L.isFaceOf.isExtreme.subset hz) hp⟩
   simp only [depCoord_apply, Pi.sub_apply, hi z hz, zero_sub, LinearMap.zero_apply,
     neg_eq_zero] at this
   exact (hpos i).ne' this

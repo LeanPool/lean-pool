@@ -8,6 +8,7 @@ module
 
 public import Mathlib.Analysis.Complex.OpenMapping
 public import LeanPool.MandelbrotLocalConnectivity.Linearize
+public import Mathlib.Topology.Maps.Proper.CompactlyGenerated
 
 /-! # Inequality (1.1) of [Jas26b] and the exponent of the first step
 
@@ -330,7 +331,7 @@ theorem exists_ccw {p : ℕ} (hp : 0 < p) {a : ℤ} (ha : IsCoprime a (p : ℤ))
       rw [show lam ^ (-(k : ℤ) - 1) * lam * v = lam * (lam ^ (-(k : ℤ) - 1) * v) by ring]
       congr! 2; ring
   obtain ⟨n₀, hn₀⟩ : ∃ n : ℤ, ν = p * Λ + n * (2 * π * I) := by
-    rw [← exp_eq_exp_iff_exists_int, hν, exp_nat_mul, hΛ]
+    rw [← exp_eq_exp_iff_exists_int, hν, exp_natCast_mul, hΛ]
   -- the period is primitive
   have hco : IsCoprime (-n₀) (p : ℤ) := by
     rw [Int.isCoprime_iff_gcd_eq_one]
@@ -351,7 +352,7 @@ theorem exists_ccw {p : ℕ} (hp : 0 < p) {a : ℤ} (ha : IsCoprime a (p : ℤ))
       rw [add_mul, div_mul_cancel₀ _ hν0, div_mul_cancel₀ _ hν0, hn₀, hpc', hnc'] at this
       rw [this]; push_cast; field_simp
     have e2 : exp (s t) = lam ^ p' * exp (s t') := by
-      rw [e1, exp_add, exp_add, exp_int_mul_two_pi_mul_I, exp_int_mul, hΛ]; ring
+      rw [e1, exp_add, exp_add, exp_int_mul_two_pi_mul_I, exp_intCast_mul, hΛ]; ring
     have m1 : exp (s t) ∈ S 0 := hS0 ▸ ⟨t, rfl⟩
     have m2 : exp (s t) ∈ S (0 + p' * a) := by
       rw [e2, ← hmulk]; exact hS0 ▸ ⟨t', rfl⟩
@@ -375,7 +376,7 @@ theorem exists_ccw {p : ℕ} (hp : 0 < p) {a : ℤ} (ha : IsCoprime a (p : ℤ))
   let ω : ℂ := x * Λ + 2 * π * I * y
   have hω : exp ω = lam ^ x := by
     simp only [ω]
-    rw [exp_add, exp_int_mul, hΛ, mul_comm (2 * π * I : ℂ), exp_int_mul_two_pi_mul_I, mul_one]
+    rw [exp_add, exp_intCast_mul, hΛ, mul_comm (2 * π * I : ℂ), exp_int_mul_two_pi_mul_I, mul_one]
   have hpω : (p : ℂ) * ω = x * ν + 2 * π * I := by
     simp only [ω]; rw [hn₀, hn₀c]; linear_combination (2 * π * I) * hxyc
   have hhtω : ht ν ω = 2 * π / p := by
@@ -389,7 +390,7 @@ theorem exists_ccw {p : ℕ} (hp : 0 < p) {a : ℤ} (ha : IsCoprime a (p : ℤ))
   have hxp : IsCoprime x (p : ℤ) := ⟨a', y, by rw [← hxy]; ring⟩
   have hup : IsCoprime (x * a) (p : ℤ) := hxp.mul_left ha
   have hexpω : ∀ j : ℤ, exp (j * ω) = lam ^ (x * j) := fun j => by
-    rw [exp_int_mul, hω, ← zpow_mul]
+    rw [exp_intCast_mul, hω, ← zpow_mul]
   -- the lifts of `S (x a j)`
   have hmem : ∀ (j : ℤ) v, v ∈ S 0 ↔ exp (j * ω) * v ∈ S (x * a * j) := fun j v => by
     rw [hexpω, hmulk (x * j) 0 v]; congr! 2; ring

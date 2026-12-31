@@ -44,9 +44,9 @@ Dirichlet estimates. -/
 noncomputable def unitCubeNormalizedContinuousKEnergy
     (s : FractionalOrder) (F : UnitCubeEuclideanL2Field d) : ℝ≥0∞ :=
   ((unitCenteredCubeDomain d).normalizedEuclideanLpENorm (2 : ℝ≥0∞) F) ^ 2 +
-    ENNReal.ofReal (2 * s.1) *
+    ENNReal.ofReal (2 * s.val) *
       ∫⁻ t in Set.Ioo (0 : ℝ) 1,
-        continuousKSeminormIntegrand s.1 F t
+        continuousKSeminormIntegrand s.val F t
 
 /-- Evaluation formula for the normalized quadratic continuous `K`-energy. -/
 theorem unitCubeNormalizedContinuousKEnergy_eq
@@ -54,9 +54,9 @@ theorem unitCubeNormalizedContinuousKEnergy_eq
     unitCubeNormalizedContinuousKEnergy s F =
       ((unitCenteredCubeDomain d).normalizedEuclideanLpENorm
           (2 : ℝ≥0∞) F) ^ 2 +
-        ENNReal.ofReal (2 * s.1) *
+        ENNReal.ofReal (2 * s.val) *
           ∫⁻ t in Set.Ioo (0 : ℝ) 1,
-            continuousKSeminormIntegrand s.1 F t :=
+            continuousKSeminormIntegrand s.val F t :=
   rfl
 
 /-- Pointwise addition, packaged on the unit-cube Euclidean `L2` carrier. -/
@@ -288,32 +288,32 @@ private theorem continuousKFunctionalCompetitorValue_add_le
     simpa only [rOut, rF, rH] using continuousKResidualNorm_add_le F H G V
   have hg : gOut ≤ gG + gV := by
     simpa only [gOut, gG, gV] using continuousKGradientNorm_add_le G V
-  have ht : 0 ≤ t.1 := (ContinuousKScale.pos t).le
+  have ht : 0 ≤ t.val := (ContinuousKScale.pos t).le
   unfold continuousKFunctionalCompetitorValue
-  change Real.sqrt (rOut ^ 2 + t.1 ^ 2 * gOut ^ 2) ≤
-    Real.sqrt (rF ^ 2 + t.1 ^ 2 * gG ^ 2) +
-      Real.sqrt (rH ^ 2 + t.1 ^ 2 * gV ^ 2)
+  change Real.sqrt (rOut ^ 2 + t.val ^ 2 * gOut ^ 2) ≤
+    Real.sqrt (rF ^ 2 + t.val ^ 2 * gG ^ 2) +
+      Real.sqrt (rH ^ 2 + t.val ^ 2 * gV ^ 2)
   calc
-    Real.sqrt (rOut ^ 2 + t.1 ^ 2 * gOut ^ 2) ≤
+    Real.sqrt (rOut ^ 2 + t.val ^ 2 * gOut ^ 2) ≤
         Real.sqrt ((rF + rH) ^ 2 +
-          (t.1 * gG + t.1 * gV) ^ 2) := by
+          (t.val * gG + t.val * gV) ^ 2) := by
       apply Real.sqrt_le_sqrt
       calc
-        rOut ^ 2 + t.1 ^ 2 * gOut ^ 2 ≤
-            (rF + rH) ^ 2 + t.1 ^ 2 * (gG + gV) ^ 2 :=
+        rOut ^ 2 + t.val ^ 2 * gOut ^ 2 ≤
+            (rF + rH) ^ 2 + t.val ^ 2 * (gG + gV) ^ 2 :=
           add_le_add
             ((sq_le_sq₀ hrOut (add_nonneg hrF hrH)).mpr hr)
             (mul_le_mul_of_nonneg_left
               ((sq_le_sq₀ hgOut (add_nonneg hgG hgV)).mpr hg)
-              (sq_nonneg t.1))
-        _ = (rF + rH) ^ 2 + (t.1 * gG + t.1 * gV) ^ 2 := by
+              (sq_nonneg t.val))
+        _ = (rF + rH) ^ 2 + (t.val * gG + t.val * gV) ^ 2 := by
           ring
-    _ ≤ Real.sqrt (rF ^ 2 + (t.1 * gG) ^ 2) +
-        Real.sqrt (rH ^ 2 + (t.1 * gV) ^ 2) :=
+    _ ≤ Real.sqrt (rF ^ 2 + (t.val * gG) ^ 2) +
+        Real.sqrt (rH ^ 2 + (t.val * gV) ^ 2) :=
       sqrt_sq_add_sq_add_le hrF (mul_nonneg ht hgG)
         hrH (mul_nonneg ht hgV)
-    _ = Real.sqrt (rF ^ 2 + t.1 ^ 2 * gG ^ 2) +
-        Real.sqrt (rH ^ 2 + t.1 ^ 2 * gV ^ 2) := by
+    _ = Real.sqrt (rF ^ 2 + t.val ^ 2 * gG ^ 2) +
+        Real.sqrt (rH ^ 2 + t.val ^ 2 * gV ^ 2) := by
       ring_nf
 
 /-- Pointwise addition obeys the triangle inequality for the continuous
@@ -495,13 +495,13 @@ theorem unitCubeNormalizedContinuousKEnergy_add_le
     (unitCenteredCubeDomain d).normalizedEuclideanLpENorm (2 : ℝ≥0∞) H
   let Iout : ℝ≥0∞ :=
     ∫⁻ t in Set.Ioo (0 : ℝ) 1,
-      continuousKSeminormIntegrand s.1
+      continuousKSeminormIntegrand s.val
         (unitCubeEuclideanL2FieldAdd F H) t
   let IF : ℝ≥0∞ :=
-    ∫⁻ t in Set.Ioo (0 : ℝ) 1, continuousKSeminormIntegrand s.1 F t
+    ∫⁻ t in Set.Ioo (0 : ℝ) 1, continuousKSeminormIntegrand s.val F t
   let IH : ℝ≥0∞ :=
-    ∫⁻ t in Set.Ioo (0 : ℝ) 1, continuousKSeminormIntegrand s.1 H t
-  let p : ℝ≥0∞ := ENNReal.ofReal (2 * s.1)
+    ∫⁻ t in Set.Ioo (0 : ℝ) 1, continuousKSeminormIntegrand s.val H t
+  let p : ℝ≥0∞ := ENNReal.ofReal (2 * s.val)
   have hL : Lout ≤ LF + LH := by
     simpa only [Lout, LF, LH] using unitCubeNormalizedEuclideanLpENorm_add_le F H
   have hLsq : Lout ^ 2 ≤ 2 * LF ^ 2 + 2 * LH ^ 2 := by
@@ -510,7 +510,7 @@ theorem unitCubeNormalizedContinuousKEnergy_add_le
       _ ≤ 2 * LF ^ 2 + 2 * LH ^ 2 :=
         ennreal_add_sq_le_two_sq_add_two_sq LF LH
   have hI : Iout ≤ 2 * IF + 2 * IH := by
-    simpa only [Iout, IF, IH] using continuousKSeminormIntegral_add_le s.1 F H
+    simpa only [Iout, IF, IH] using continuousKSeminormIntegral_add_le s.val F H
   change Lout ^ 2 + p * Iout ≤
     2 * (LF ^ 2 + p * IF) + 2 * (LH ^ 2 + p * IH)
   calc

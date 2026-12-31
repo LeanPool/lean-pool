@@ -104,7 +104,7 @@ theorem int_secondDiff_quadratic_of_scaleR_le (μ : PtNorm 1) {C s₀ : ℝ} (hC
     ∃ c u₀ : ℝ, 0 < c ∧ 0 < u₀ ∧ ∀ t : ℝ, |t| ≤ 1 →
       (∀ s : ℝ, s₀ ≤ s → scaleR μ s t ≤ C * s ^ (1 / 3 : ℝ)) →
       ∀ u : ℝ, 0 < u → u ≤ u₀ → c * u ^ 2 ≤ secondDiff μ t u := by
-  let L : ℝ := μ.1 (pt2 0 1) + 1
+  let L : ℝ := μ.val (pt2 0 1) + 1
   let M := max 1 s₀
   have hL : 0 < L := add_pos_of_nonneg_of_pos (apply_nonneg _ _) zero_lt_one
   have hM : 0 < M := zero_lt_one.trans_le (le_max_left ..)
@@ -151,7 +151,7 @@ theorem int_secondDiff_quadratic_of_scaleR_le (μ : PtNorm 1) {C s₀ : ℝ} (hC
   exact (div_le_iff₀ (pow_pos hC 3)).2 (hbound.trans_eq (mul_comm _ _))
 
 theorem int_scaleR_displacement_small (μ : PtNorm 1)
-    (hS : StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1}) {u₀ : ℝ} (hu₀ : 0 < u₀) :
+    (hS : StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1}) {u₀ : ℝ} (hu₀ : 0 < u₀) :
     ∃ s₀ : ℝ, 1 ≤ s₀ ∧ ∀ t : ℝ, |t| ≤ 1 → ∀ s : ℝ, s₀ ≤ s →
       0 < scaleR μ s t ^ 2 / s ∧ scaleR μ s t ^ 2 / s ≤ u₀ := by
   obtain ⟨m, hm, hmin⟩ := exists_le_secondDiff_of_strictConvex μ hS 1 u₀ hu₀

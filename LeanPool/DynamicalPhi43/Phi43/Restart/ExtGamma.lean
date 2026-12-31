@@ -33,7 +33,7 @@ theorem extSource_nat {i : SymbolF} (h : ExtSource κ i) (m : ℕ) :
 theorem exists_extGamma_const (N : ℕ) :
     ∃ c : ℝ, 0 ≤ c ∧ ∀ (M' : Model (phi43RegularityStructureF κ) parabolicSemigroup)
       {CPi CGam : ℝ},
-      M'.ExtSettingWNear (annKernel0C N) N κ.1 (phi43PolynomialSectorF κ) phi43IntegrationF
+      M'.ExtSettingWNear (annKernel0C N) N κ.val (phi43PolynomialSectorF κ) phi43IntegrationF
         (blockSpan phi43XiFreeF) CPi CGam →
       ∀ i, ExtSource κ i → ∀ {x y : ParabolicSpace}, x ∈ timeSlab 1 → y ∈ timeSlab 1 →
       parabolicNorm (y - x) ≤ gammaNearRadius → ∀ j, phi43DegreeF κ j < phi43DegreeF κ i + 2 →
@@ -41,11 +41,11 @@ theorem exists_extGamma_const (N : ℕ) :
         c * (1 + CPi * max CGam 1) * max CGam 1 *
           parabolicNorm (y - x) ^ (phi43DegreeF κ i + 2 - phi43DegreeF κ j) := by
   classical
-  have hk : 0 < κ.1 := κ.2.1
-  have hk' : κ.1 < 1 / 16 := κ.2.2
+  have hk : 0 < κ.val := κ.property.1
+  have hk' : κ.val < 1 / 16 := κ.property.2
   have hone : ∀ i : SymbolF, ∃ c : ℝ, 0 ≤ c ∧ (ExtSource κ i →
       ∀ (M' : Model (phi43RegularityStructureF κ) parabolicSemigroup) {CPi CGam : ℝ},
-      M'.ExtSettingWNear (annKernel0C N) N κ.1 (phi43PolynomialSectorF κ) phi43IntegrationF
+      M'.ExtSettingWNear (annKernel0C N) N κ.val (phi43PolynomialSectorF κ) phi43IntegrationF
         (blockSpan phi43XiFreeF) CPi CGam →
       ∀ {x y : ParabolicSpace}, x ∈ timeSlab 1 → y ∈ timeSlab 1 →
       parabolicNorm (y - x) ≤ gammaNearRadius → ∀ j, phi43DegreeF κ j < phi43DegreeF κ i + 2 →
@@ -59,8 +59,8 @@ theorem exists_extGamma_const (N : ℕ) :
         (shellProfile_annKernel0C N) (blockSpan phi43XiFreeF)
         (fun j _ => phi43DegreeF_gt_neg_four κ j) (phi43PolynomialSectorF κ) hid hVi
         (fun k _ l hl => by
-          have hl' : (multiDeg l : ℝ) = phi43DegreeF κ i + 2 - multiDeg k.1 := hl
-          apply extSource_nat hc (multiDeg l + multiDeg k.1)
+          have hl' : (multiDeg l : ℝ) = phi43DegreeF κ i + 2 - multiDeg k.val := hl
+          apply extSource_nat hc (multiDeg l + multiDeg k.val)
           push_cast
           linarith)
         (fun k _ j hj hjV hjd hkj => by
@@ -69,7 +69,7 @@ theorem exists_extGamma_const (N : ℕ) :
           cases j with
           | planted p =>
               have := phi43DegreeF_planted_ge κ p
-              change homogeneity κ τ < κ.1 at hid
+              change homogeneity κ τ < κ.val at hid
               change phi43DegreeF κ (.planted p) ≤ homogeneity κ τ at hjd
               linarith
           | old σ =>

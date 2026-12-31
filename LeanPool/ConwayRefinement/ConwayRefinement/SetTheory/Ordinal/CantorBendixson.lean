@@ -144,11 +144,11 @@ private theorem derivedSet_positivePrincipalMultiples (a : Ordinal.{u}) :
       rw [Ordinal.opow_add_one, mul_assoc]
 
 private theorem iInter_positivePrincipalMultiples {a : Ordinal.{u}} (ha : IsSuccLimit a) :
-    (⋂ i : Iio a, positivePrincipalMultiples i.1) = positivePrincipalMultiples a := by
+    (⋂ i : Iio a, positivePrincipalMultiples i.val) = positivePrincipalMultiples a := by
   ext x
   constructor
   · intro hx
-    have hxi (i : Iio a) : x ∈ positivePrincipalMultiples i.1 := mem_iInter.mp hx i
+    have hxi (i : Iio a) : x ∈ positivePrincipalMultiples i.val := mem_iInter.mp hx i
     have hx0 : x ≠ 0 := by
       let i : Iio a := ⟨0, ha.bot_lt⟩
       obtain ⟨y, hy, hxy⟩ := hxi i
@@ -192,10 +192,10 @@ private theorem iInter_positivePrincipalMultiples {a : Ordinal.{u}} (ha : IsSucc
     apply mem_iInter.mpr
     intro i
     obtain ⟨y, hy, hxy⟩ := hx
-    refine ⟨(omega0 ^ (a - i.1)) * y, ?_, ?_⟩
+    refine ⟨(omega0 ^ (a - i.val)) * y, ?_, ?_⟩
     · exact mul_pos (opow_pos _ omega0_pos) hy
-    · change omega0 ^ i.1 * (omega0 ^ (a - i.1) * y) = x
-      rw [← mul_assoc, ← opow_add, Ordinal.add_sub_cancel_of_le i.2.le]
+    · change omega0 ^ i.val * (omega0 ^ (a - i.val) * y) = x
+      rw [← mul_assoc, ← opow_add, Ordinal.add_sub_cancel_of_le i.property.le]
       exact hxy
 
 private theorem positivePrincipalMultiples_zero :
@@ -235,7 +235,7 @@ theorem cantorBendixson_top_eq (a : Ordinal.{u}) :
         apply (Set.ext_iff.mp (iInter_positivePrincipalMultiples ha) x).mp
         apply mem_iInter.mpr
         intro i
-        by_cases hi : i.1 = 0
+        by_cases hi : i.val = 0
         · rw [hi, positivePrincipalMultiples_zero]
           have h1a : (1 : Ordinal.{u}) < a := by
             simpa using ha.succ_lt ha.bot_lt
@@ -246,10 +246,10 @@ theorem cantorBendixson_top_eq (a : Ordinal.{u}) :
           exact pos_iff_ne_zero.mpr fun hx0 ↦ by
             rw [hx0] at hxy
             exact (mul_ne_zero (opow_ne_zero _ omega0_ne_zero) hy.ne') hxy
-        · simpa only [ih i.1 i.2, ite_eq_right hi] using hx i
+        · simpa only [ih i.val i.property, ite_eq_right hi] using hx i
       · intro hx i
-        rw [ih i.1 i.2]
-        by_cases hi : i.1 = 0
+        rw [ih i.val i.property]
+        by_cases hi : i.val = 0
         · simp [hi]
         · rw [ite_eq_right hi]
           have hall := (Set.ext_iff.mp (iInter_positivePrincipalMultiples ha) x).mpr hx

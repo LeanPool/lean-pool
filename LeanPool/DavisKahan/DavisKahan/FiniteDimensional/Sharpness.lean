@@ -944,8 +944,8 @@ theorem sinTwoTheta_model_equality
     have hba : ‖((b - a : ℝ) : 𝕜)‖ = b - a := by
       rw [RCLike.norm_ofReal, abs_of_pos (sub_pos.mpr hab)]
     ext i
-    simp only [pairSingularValues, h2, hba, Finsupp.smul_apply,
-      Finsupp.add_apply, Finsupp.single_apply, smul_eq_mul]
+    simp only [pairSingularValues, h2, hba, _root_.smul_apply,
+      _root_.add_apply, Finsupp.single_apply, smul_eq_mul]
     split_ifs <;> ring
   calc
     (b - a) * N (sinAngleOperator (modelSubspace (𝕜 := 𝕜))
@@ -1011,8 +1011,8 @@ theorem tanTwoTheta_model_equality
     have htcomm : Real.tan (2 * θ) = Real.tan (θ * 2) := by rw [mul_comm]
     ext i
     simp only [pairSingularValues, h2, hba,
-      htcomm, Finsupp.smul_apply,
-      Finsupp.add_apply, Finsupp.single_apply, smul_eq_mul]
+      htcomm, _root_.smul_apply,
+      _root_.add_apply, Finsupp.single_apply, smul_eq_mul]
     split_ifs <;> ring
   calc
     (b - a) * N (tanTwoAngleOperator (modelSubspace (𝕜 := 𝕜))
@@ -1211,7 +1211,7 @@ private theorem singularValues_smul_of_pair_eq
   rw [TauCeti.singularValues_smul, hS, hP,
     RCLike.norm_ofReal, abs_of_nonneg hc]
   ext i
-  simp only [pairSingularValues, Finsupp.smul_apply, Finsupp.add_apply,
+  simp only [pairSingularValues, _root_.smul_apply, _root_.add_apply,
     Finsupp.single_apply, smul_eq_mul]
   split_ifs <;> ring
 

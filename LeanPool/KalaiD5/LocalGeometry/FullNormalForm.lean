@@ -71,7 +71,7 @@ noncomputable def normalFormEquiv (hp : φ p = 1) : (LinearMap.ker φ × ℝ) �
   map_smul' c x := by simp [smul_add, smul_smul]
   invFun x := (⟨x - φ x • p, by simp [hp]⟩, φ x)
   left_inv x := by
-    have hx : φ x.1 = 0 := x.1.2
+    have hx : φ x.1 = 0 := x.1.property
     ext <;> simp [hx, hp]
   right_inv x := by simp
 
@@ -130,7 +130,7 @@ theorem normalFormEquiv_image_convexHull (hp : φ p = 1) (hF : ∀ x ∈ F, φ x
           ((-{h : LinearMap.ker φ | (h : E) + p ∈ F}) ×ˢ {-1})) =
       convexHull ℝ (F ∪ -F) := by
   rw [show (normalFormEquiv hp : LinearMap.ker φ × ℝ → E) = (normalFormEquiv hp).toLinearMap
-      from rfl, LinearMap.image_convexHull, image_union, LinearEquiv.coe_coe,
+      from rfl, LinearMap.image_convexHull, image_union, LinearEquiv.coe_toLinearMap,
     normalFormEquiv_image_prod_one hp hF, normalFormEquiv_image_prod_neg_one hp hF]
 
 end NormalForm
@@ -152,7 +152,7 @@ theorem PolytopeSet.polytopeSet_facetBase (hQ : PolytopeSet Q) (F : Face Q)
       (LinearMap.fst ℝ _ ℝ ∘ₗ (normalFormEquiv hp).symm.toLinearMap).toAffineMap '' F := by
     ext h
     refine ⟨fun hh ↦ ⟨_, hh, Subtype.ext ?_⟩, ?_⟩
-    · have : φ h = 0 := h.2
+    · have : φ h = 0 := h.property
       simp [this, hp]
     · rintro ⟨x, hx, rfl⟩
       simpa [hF1 x hx] using hx
@@ -173,7 +173,7 @@ theorem PolytopeSet.fullDim_facetBase [FiniteDimensional ℝ E] (F : Face Q)
     have : Nontrivial E := ⟨⟨p, 0, fun h ↦ by simp [h] at hp⟩⟩
     exact finrank_pos
   have hFne : (F : Set E).Nonempty := by
-    rw [nonempty_iff_ne_empty, Ne, ← Face.rank_eq_zero_iff]
+    rw [← ne_empty_iff_nonempty, Ne, ← Face.rank_eq_zero_iff]
     omega
   -- the translation `f : h ↦ h + p` maps `F₀` onto `F`
   let f : LinearMap.ker φ →ᵃ[ℝ] E :=

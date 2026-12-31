@@ -353,6 +353,7 @@ theorem primalPotential_identity (p : ℝ) (hp : 2 < p)
   rcases hass with
     ⟨hdyn, hconv, hgrad, hfstar, hmin, hcoeff,
       hs0, hv0, hx0, hstep, htrace, hlen, hqueried⟩
+  have hu_pos := weight_pos_on_horizon n data.u data.dw data.alpha data.c data.b hcoeff
   rcases hcoeff with
     ⟨hu0, hun, hdwn, hc00, hb00, hweights,
       hcstep, hrows, hsupp, hbrows⟩
@@ -376,13 +377,6 @@ theorem primalPotential_identity (p : ℝ) (hp : 2 < p)
       have hpred : n - 1 = k := by omega
       rw [hpred]
       ring
-  have hu_pos : ∀ j, 1 ≤ j → j ≤ n → 0 < data.u j := by
-    intro j hj1 hjn
-    by_cases hj : j < n
-    · exact (hweights j hj).1
-    · have heq : j = n := by omega
-      rw [heq, hun]
-      exact (hweights (n - 1) (by omega)).1
   have hsdiff : ∀ k < n, data.s k - data.s (k + 1) = data.dw k • A k := by
     intro k hk
     rw [(hstep k hk).1, hA k (by omega)]
@@ -392,7 +386,7 @@ theorem primalPotential_identity (p : ℝ) (hp : 2 < p)
         data.dw (k + 1) • data.v (k + 1) +
           data.dw k • (data.v (k + 1) - data.v k) := by
     intro k hk
-    have hu : data.u (k + 1) ≠ 0 := (hu_pos (k + 1) (by omega) (by omega)).ne'
+    have hu : data.u (k + 1) ≠ 0 := (hu_pos (k + 1) (by omega)).ne'
     rw [(hstep k hk).2.2.1]
     ext i
     simp only [Pi.smul_apply, Pi.add_apply, Pi.sub_apply, smul_eq_mul]

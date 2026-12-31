@@ -111,7 +111,7 @@ theorem avsum_weighted_integral_cellAverage_subcellOptimizer_eq_zero {d : ℕ} [
     (hblkint : ∀ w ∈ triadicIndexBox d H,
       HasIntegrableCoarseBlock P (adaptedCellAtCenter (respGrid jStar F) s w))
     (hquad : ∀ w ∈ triadicIndexBox d H, ∀ a : CoeffSpace d,
-      HasQuadraticMu (adaptedCellAtCenter (respGrid jStar F) s w) (⇑a.1 : CoeffField d)) :
+      HasQuadraticMu (adaptedCellAtCenter (respGrid jStar F) s w) (⇑a.val : CoeffField d)) :
     (∀ i : Fin d, ((triadicIndexBox d H).card : ℝ)⁻¹ * ∑ w ∈ triadicIndexBox d H,
         volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w) (fun x => φ x - 1)
           * ∫ a, (Mv w a).1 i ∂P = 0)
@@ -231,7 +231,7 @@ theorem avsum_weighted_integral_cellAverage_subcellOptimizerPlus_eq_zero {d : �
     (hblkint : ∀ w ∈ triadicIndexBox d H,
       HasIntegrableCoarseBlock P (adaptedCellAtCenter (respGrid jStar F) s w))
     (hquad : ∀ w ∈ triadicIndexBox d H, ∀ a : CoeffSpace d,
-      HasQuadraticMu (adaptedCellAtCenter (respGrid jStar F) s w) (⇑a.1 : CoeffField d)) :
+      HasQuadraticMu (adaptedCellAtCenter (respGrid jStar F) s w) (⇑a.val : CoeffField d)) :
     (∀ i : Fin d, ((triadicIndexBox d H).card : ℝ)⁻¹ * ∑ w ∈ triadicIndexBox d H,
         volumeAverage (adaptedCellAtCenter (respGrid jStar F) s w) (fun x => φ x - 1)
           * ∫ a, (Mv w a).1 i ∂P = 0)
@@ -274,15 +274,15 @@ theorem avsum_weighted_integral_cellAverage_subcellOptimizerPlus_eq_zero {d : �
               (coarseBlock (adaptedCellAtCenter (respGrid jStar F) s w) a) := by
       intro a
       have h1 : respCoeffPlus F a
-          = fun x => (adjointCoeffField (⇑a.1 : CoeffField d)) x - (-(respg F)) := by
+          = fun x => (adjointCoeffField (⇑a.val : CoeffField d)) x - (-(respg F)) := by
         funext x
         simp only [respCoeffPlus, adjointCoeffField, sub_neg_eq_add]
       have h2 := coarseBlockMatrix_sub_skew_eq_blockCongr
         (U := adaptedCellAtCenter (respGrid jStar F) s w)
-        (a := adjointCoeffField (⇑a.1 : CoeffField d)) hgnskew
+        (a := adjointCoeffField (⇑a.val : CoeffField d)) hgnskew
         (hasQuadraticMu_adjointCoeffField (hquad w hw a))
       have h3 : coarseBlockMatrix (adaptedCellAtCenter (respGrid jStar F) s w)
-            (adjointCoeffField (⇑a.1 : CoeffField d))
+            (adjointCoeffField (⇑a.val : CoeffField d))
           = blockCongr (blockD d) (coarseBlock (adaptedCellAtCenter (respGrid jStar F) s w) a) := by
         rw [coarseBlockMatrix_adjointCoeffField_of_exists
           (exists_coarseBlockMatrix_of_hasQuadraticMu (hquad w hw a)), ← blockCongr_blockD]
@@ -519,7 +519,7 @@ private theorem coarseBlockMatrix_adaptedCellTranslate_respCoeffMinus {d : ℕ}
     coarseBlockMatrix_translateSet_eq_translateCoeffField]
   apply coarseBlockMatrix_congr_of_ae_eq
   apply ae_restrict_of_ae
-  filter_upwards [Source.AKL.translateField_ae z a.1] with x hxpt
+  filter_upwards [Source.AKL.translateField_ae z a.val] with x hxpt
   exact (congrArg (fun M : Mat d => M - respg F) hxpt).symm
 
 /-- The coarse block of the recentred field `a_+ = aᵀ + g` on an integer translate of a cell is the
@@ -536,7 +536,7 @@ private theorem coarseBlockMatrix_adaptedCellTranslate_respCoeffPlus {d : ℕ}
     coarseBlockMatrix_translateSet_eq_translateCoeffField]
   apply coarseBlockMatrix_congr_of_ae_eq
   apply ae_restrict_of_ae
-  filter_upwards [Source.AKL.translateField_ae z a.1] with x hxpt
+  filter_upwards [Source.AKL.translateField_ae z a.val] with x hxpt
   exact (congrArg (fun M : Mat d => matTranspose M + respg F) hxpt).symm
 
 /-- Stationarity of a scalar functional of the coefficient field: precomposing with an integer

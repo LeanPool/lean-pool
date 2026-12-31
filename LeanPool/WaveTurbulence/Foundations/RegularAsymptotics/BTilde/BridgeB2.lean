@@ -87,7 +87,7 @@ theorem phaseIntegral_kDomain_eq_BtJR {d : ℕ} (L γ δ : ℝ) (LG : LayeredGar
     (k : GNode LG.garden.tree → Mom d)
     (hα : ∀ l ∈ Q.links, LinkRel (alphaOmega L γ δ LG.garden k) l)
     {t s : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) 1) (hs : s ∈ Set.Icc (0 : ℝ) 1) (s₁ s₂ : ℝ) :
-    phaseIntegral L γ δ LG.garden (kDomain LG (fun b => if b.1.1 = 0 then t else s) s₁) s₂ k =
+    phaseIntegral L γ δ LG.garden (kDomain LG (fun b => if b.val.1 = 0 then t else s) s₁) s₂ k =
       BtJR Q ((0 : Fin 2), []) ((1 : Fin 2), []) (alphaOmega L γ δ LG.garden k) t s :=
   phaseIntegral_kDomain_eq_Btilde L γ δ LG h0 hQ k (by rw [links_toJR]; exact hα) ht hs s₁ s₂
 

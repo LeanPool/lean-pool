@@ -253,6 +253,17 @@ theorem supOfExistsIsLUB_of_not (c : X)
     (hs : ¬(s.Nonempty ∧ BddAbove s)) : supOfExistsIsLUB c h s = c := by
   simp only [supOfExistsIsLUB, hs, ↓reduceDIte]
 
+open Classical in
+/-- The least element of `X` if there is one, and an arbitrary element otherwise. -/
+noncomputable def leastOrArbitrary (X : Type*) [LE X] [Nonempty X] : X :=
+  if hb : ∃ a : X, IsBot a then hb.choose else Classical.arbitrary X
+
+/-- `leastOrArbitrary X` is the least element of `X` if there is one. -/
+theorem isBot_leastOrArbitrary {X : Type*} [LE X] [Nonempty X] (hb : ∃ a : X, IsBot a) :
+    IsBot (leastOrArbitrary X) := by
+  rw [leastOrArbitrary, dite_eq_left hb]
+  exact hb.choose_spec
+
 /-- A linear order with a least element in which every nonempty set with an upper bound has a
 least upper bound is a conditionally complete linear order with a least element. The supremum of
 a set that is empty or has no upper bound is `⊥`. -/
@@ -262,23 +273,29 @@ noncomputable abbrev conditionallyCompleteLinearOrderBotOfExistsIsLUB (X : Type*
     ConditionallyCompleteLinearOrderBot X :=
   { i₁, i₂, LinearOrder.toLattice,
     @conditionallyCompleteLatticeOfLatticeOfsSup X LinearOrder.toLattice
-      ⟨supOfExistsIsLUB ⊥ h⟩ (isLUB_supOfExistsIsLUB ⊥ h) with
-    csSup_empty := supOfExistsIsLUB_of_not ⊥ h fun hs ↦ hs.1.ne_empty rfl
+      ⟨supOfExistsIsLUB ⊥ h⟩ (isLUB_supOfExistsIsLUB ⊥ h) (fun _ ↦ by
+        change IsBot (supOfExistsIsLUB ⊥ h ∅)
+        rw [supOfExistsIsLUB_of_not ⊥ h fun hs ↦ hs.1.ne_empty rfl]
+        exact isBot_bot) with
     csSup_of_not_bddAbove := fun _ hs ↦ (supOfExistsIsLUB_of_not ⊥ h fun h' ↦ hs h'.2).trans
       (supOfExistsIsLUB_of_not ⊥ h fun hs ↦ hs.1.ne_empty rfl).symm
     csInf_of_not_bddBelow := fun s hs ↦ (hs (OrderBot.bddBelow s)).elim }
 
 /-- A nonempty linear order without a greatest element in which every nonempty set with an upper
-bound has a least upper bound is a conditionally complete linear order. -/
+bound has a least upper bound is a conditionally complete linear order. The supremum of a set that
+is empty or has no upper bound is `leastOrArbitrary X`. -/
 noncomputable abbrev conditionallyCompleteLinearOrderOfExistsIsLUB (X : Type*)
     [i₁ : LinearOrder X] [Nonempty X] [NoMaxOrder X]
     (h : ∀ s : Set X, s.Nonempty → BddAbove s → ∃ x, IsLUB s x) :
     ConditionallyCompleteLinearOrder X :=
-  have h₀ : supOfExistsIsLUB (Classical.arbitrary X) h ∅ = Classical.arbitrary X :=
+  have h₀ : supOfExistsIsLUB (leastOrArbitrary X) h ∅ = leastOrArbitrary X :=
     supOfExistsIsLUB_of_not _ h fun hs ↦ hs.1.ne_empty rfl
   { i₁, LinearOrder.toLattice,
     @conditionallyCompleteLatticeOfLatticeOfsSup X LinearOrder.toLattice
-      ⟨supOfExistsIsLUB (Classical.arbitrary X) h⟩ (isLUB_supOfExistsIsLUB _ h) with
+      ⟨supOfExistsIsLUB (leastOrArbitrary X) h⟩ (isLUB_supOfExistsIsLUB _ h) (fun hb ↦ by
+        change IsBot (supOfExistsIsLUB (leastOrArbitrary X) h ∅)
+        rw [h₀]
+        exact isBot_leastOrArbitrary hb) with
     csSup_of_not_bddAbove := fun _ hs ↦
       (supOfExistsIsLUB_of_not _ h fun h' ↦ hs h'.2).trans h₀.symm
     csInf_of_not_bddBelow := fun s hs ↦ by

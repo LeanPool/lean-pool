@@ -71,7 +71,7 @@ theorem level_mark (k : ℕ) (j : Fin P.n) :
   refine ⟨o.1, SL.fs.realize o.1 ⟨t.label, c, hc⟩, ?_⟩
   apply Hull83.hullVal_injective (wit Hc k).v
   rw [(ocL_spec Hc k).1, hTh, ← Hull83.hullEmb_apply, (Hull83.hullEmb (wit Hc k).v).map_fun]
-  have e : (Hull83.hullEmb (wit Hc k).v) ∘ (fun a => (c a).1) = cZ ∘ t.pos := funext hd
+  have e : (Hull83.hullEmb (wit Hc k).v) ∘ (fun a => (c a).val) = cZ ∘ t.pos := funext hd
   rw [e, ev1 o.1 t.label t.pos t.increasing, hreal, Language.Equiv.apply_symm_apply]
 
 variable (A : EvalCol83G SL Hc)
@@ -106,7 +106,7 @@ theorem chMap_chι {t : Fin 3} {I J : Type u} [LinearOrder I] [LinearOrder J] [N
 theorem mark_exists (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ A.T)
     (j : Fin P.n) : ∃ o, occo Hc A N I hI o = kapE Hc A I hI j := by
   let u : OCol83.Idx I := ⟨{Classical.arbitrary I}, Finset.singleton_nonempty _⟩
-  obtain ⟨w, ρ, hρ⟩ := level_mark Hc u.1.card.pred j
+  obtain ⟨w, ρ, hρ⟩ := level_mark Hc u.val.card.pred j
   refine ⟨⟨w, eYo Hc A N I hI w ((W.template.onOrder (chι Hc 1 I u)).onVertex w ρ)⟩, ?_⟩
   rw [occo_spec Hc A N I hI w u ρ _ (Language.Equiv.symm_apply_apply _ _), hρ, Es_kap]
 
@@ -182,7 +182,7 @@ theorem infra_83_eval_mark_general :
     let Is := {a // a ∈ s}
     have : Nonempty Is := ⟨⟨hs.choose, hs.choose_spec⟩⟩
     let u : OCol83.Idx Is := ⟨Finset.univ, Finset.univ_nonempty⟩
-    obtain ⟨w, ρ, hρ⟩ := level_mark Hc u.1.card.pred k.down
+    obtain ⟨w, ρ, hρ⟩ := level_mark Hc u.val.card.pred k.down
     let x := (W.template.onOrder (chι Hc 1 Is u)).onVertex w ρ
     let y := eYo Hc A N I hI w ((W.template.onOrder (chMap Hc 1 (OrderEmbedding.subtype (· ∈
       s)))).onVertex w x)

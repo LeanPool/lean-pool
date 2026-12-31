@@ -103,7 +103,7 @@ theorem es4_claim2 (hd : 5 ≤ d) :
       refine le_trans (measure_mono ?_) hbad
       rintro ω ⟨q, hq, hqA⟩
       have := mem_qSet_Icc (bot_le : (0 : ℝ≥0) ≤ b) hq
-      exact ⟨(q : ℝ), q.2, by rw [← hbR]; exact_mod_cast this.2, hqA⟩
+      exact ⟨(q : ℝ), q.val_nonneg, by rw [← hbR]; exact_mod_cast this.2, hqA⟩
     have := ofReal_one_sub_le_compl (μ := Pr') hu hc hq
     refine this.trans (measure_mono ?_)
     intro ω hω s hs hsA

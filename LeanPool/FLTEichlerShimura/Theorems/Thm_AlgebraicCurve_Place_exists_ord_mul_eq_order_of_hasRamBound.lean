@@ -170,8 +170,8 @@ theorem isUnit_iff_order_eq_zero {x : valuationSubring φ} (hx : x ≠ 0) :
       exact zero_ne_one hxy
     have hsum : (φ x).order + (φ y).order = 0 := by
       rw [← order_map_mul φ hxF hyF, hxy, map_one, HahnSeries.order_one]
-    have h1 : 0 ≤ (φ x).order := x.2
-    have h2 : 0 ≤ (φ y).order := y.2
+    have h1 : 0 ≤ (φ x).order := x.property
+    have h2 : 0 ≤ (φ y).order := y.property
     linarith
   · intro h0
     have hinv : (x : F)⁻¹ ∈ valuationSubring φ := by
@@ -309,8 +309,8 @@ theorem irreducible_gen : Irreducible (⟨π, gen_mem φ hπpos⟩ : valuationSu
       intro h; rw [h, zero_mul] at habF; exact hπ0 habF
     have hb0 : (b : F) ≠ 0 := by
       intro h; rw [h, mul_zero] at habF; exact hπ0 habF
-    obtain ⟨na, hna⟩ := exists_nat_of_mem φ hπpos hgen ha0 a.2
-    obtain ⟨nb, hnb⟩ := exists_nat_of_mem φ hπpos hgen hb0 b.2
+    obtain ⟨na, hna⟩ := exists_nat_of_mem φ hπpos hgen ha0 a.property
+    obtain ⟨nb, hnb⟩ := exists_nat_of_mem φ hπpos hgen hb0 b.property
     have hsum : ((na : ℚ) + nb) * (φ π).order = 1 * (φ π).order := by
       rw [one_mul]
       conv_rhs => rw [habF, order_map_mul φ ha0 hb0, hna, hnb]
@@ -331,7 +331,7 @@ theorem hasUnitMulPowIrreducibleFactorization :
   have hπ0 := gen_ne_zero φ hπpos hgen
   refine ⟨⟨π, gen_mem φ hπpos⟩, irreducible_gen φ hπpos hgen, fun {x} hx => ?_⟩
   have hxF : (x : F) ≠ 0 := coe_ne_zero φ hx
-  obtain ⟨n, hn⟩ := exists_nat_of_mem φ hπpos hgen hxF x.2
+  obtain ⟨n, hn⟩ := exists_nat_of_mem φ hπpos hgen hxF x.property
   have hord : (φ ((x : F) * (π ^ n)⁻¹)).order = 0 := by
     rw [order_map_mul φ hxF (inv_ne_zero (pow_ne_zero _ hπ0)), order_map_inv, order_map_pow, hn]
     ring

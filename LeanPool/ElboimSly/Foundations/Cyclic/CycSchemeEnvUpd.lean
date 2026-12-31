@@ -39,7 +39,7 @@ omit [Countable I] [MeasurableSingletonClass I] [Fact (0 < β)] in
 /-- The stopping candidates of walk `k` are `candAbs` of the decision and deadline at each `ρ̂_a`
 . -/
 theorem cand_eq (P : CycPlan I d β) (ν : Measure (I × RingSpace d β)) (k : ℕ) :
-    cand P ν k = candAbs (pth P ν k).1
+    cand P ν k = candAbs (pth P ν k).val
       (fun b => P.st k (P.hatRec k (P.ideal (rule P ν) k) (pth P ν k) b) = true)
       (fun b => P.dl k (P.hatRec k (P.ideal (rule P ν) k) (pth P ν k) b)) := rfl
 
@@ -63,8 +63,8 @@ theorem newEntry_eq (hν : CycGood ν) (h : EnvAt P ν k r ρ) (hg : StepGood P 
   unfold CycScheme.newEntry
   rw [h.data, h.time, h.cur, newV_eq hν h hg]
   refine Prod.ext rfl (Subtype.ext ?_)
-  change ((pth P ν k).1.cut (r : ℝ≥0∞)).extend (r + CycScheme.sStar P sc (ρ, false) o) _ = _
-  exact (cut_add_eq_extend (pth P ν k).1 (pth P ν k).2 r _ hconst hleft).symm
+  change ((pth P ν k).val.cut (r : ℝ≥0∞)).extend (r + CycScheme.sStar P sc (ρ, false) o) _ = _
+  exact (cut_add_eq_extend (pth P ν k).val (pth P ν k).property r _ hconst hleft).symm
 
 theorem newRec_eq (hν : CycGood ν) (h : EnvAt P ν k r ρ) (hg : StepGood P sc ν ρ o) :
     CycScheme.newRec P sc (ρ, false) o = Sum.inl ⟨k + 1, CycRec.snoc (P.ideal (rule P ν) k)
@@ -76,7 +76,7 @@ theorem newRec_eq (hν : CycGood ν) (h : EnvAt P ν k r ρ) (hg : StepGood P sc
 
 omit [Countable I] [MeasurableSingletonClass I] [Fact (0 < β)] in
 theorem pre_abs (h : EnvAt P ν k r ρ) :
-    r = 0 ∨ ∀ c ∈ candAbs (pth P ν k).1
+    r = 0 ∨ ∀ c ∈ candAbs (pth P ν k).val
       (fun b => P.st k (P.hatRec k (P.ideal (rule P ν) k) (pth P ν k) b) = true)
       (fun b => P.dl k (P.hatRec k (P.ideal (rule P ν) k) (pth P ν k) b)), (r : ℝ≥0∞) < c :=
   h.pre
@@ -84,9 +84,9 @@ theorem pre_abs (h : EnvAt P ν k r ρ) :
 omit [Countable I] [MeasurableSingletonClass I] in
 theorem T_le_hDl (_hν : CycGood ν) (h : EnvAt P ν k r ρ) (_hg : StepGood P sc ν ρ o) :
     ((r + CycScheme.sStar P sc (ρ, false) o : ℝ≥0) : ℝ≥0∞) ≤
-      (pth P ν k).1.jt ((pth P ν k).1.cnt r) +
-        P.dl k (P.hatRec k (P.ideal (rule P ν) k) (pth P ν k) ((pth P ν k).1.cnt r)) := by
-  have hrc := le_jt_add_D (pth P ν k).1
+      (pth P ν k).val.jt ((pth P ν k).val.cnt r) +
+        P.dl k (P.hatRec k (P.ideal (rule P ν) k) (pth P ν k) ((pth P ν k).val.cnt r)) := by
+  have hrc := le_jt_add_D (pth P ν k).val
     (fun b => P.st k (P.hatRec k (P.ideal (rule P ν) k) (pth P ν k) b) = true)
     (fun b => P.dl k (P.hatRec k (P.ideal (rule P ν) k) (pth P ν k) b)) r (pre_abs h)
   have h1 : ((CycScheme.sStar P sc (ρ, false) o : ℝ≥0) : ℝ≥0∞) ≤
@@ -101,24 +101,24 @@ theorem T_le_hDl (_hν : CycGood ν) (h : EnvAt P ν k r ρ) (_hg : StepGood P s
 
 theorem jump_facts (hν : CycGood ν) (h : EnvAt P ν k r ρ) (hg : StepGood P sc ν ρ o) :
     ((r + CycScheme.sStar P sc (ρ, false) o : ℝ≥0) : ℝ≥0∞) ≤
-        (pth P ν k).1.jt ((pth P ν k).1.cnt r + 1) ∧
-      ((pth P ν k).1.fn (r + CycScheme.sStar P sc (ρ, false) o) ≠ (pth P ν k).1.fn r →
-        (pth P ν k).1.jt ((pth P ν k).1.cnt r + 1) =
+        (pth P ν k).val.jt ((pth P ν k).val.cnt r + 1) ∧
+      ((pth P ν k).val.fn (r + CycScheme.sStar P sc (ρ, false) o) ≠ (pth P ν k).val.fn r →
+        (pth P ν k).val.jt ((pth P ν k).val.cnt r + 1) =
           ((r + CycScheme.sStar P sc (ρ, false) o : ℝ≥0) : ℝ≥0∞)) ∧
-      ((pth P ν k).1.fn (r + CycScheme.sStar P sc (ρ, false) o) = (pth P ν k).1.fn r →
+      ((pth P ν k).val.fn (r + CycScheme.sStar P sc (ρ, false) o) = (pth P ν k).val.fn r →
         ((r + CycScheme.sStar P sc (ρ, false) o : ℝ≥0) : ℝ≥0∞) <
-          (pth P ν k).1.jt ((pth P ν k).1.cnt r + 1)) := by
+          (pth P ν k).val.jt ((pth P ν k).val.cnt r + 1)) := by
   obtain ⟨hconst, hleft⟩ := quiet_facts hν h hg
-  have hj : (pth P ν k).1.fn (r + CycScheme.sStar P sc (ρ, false) o) ≠ (pth P ν k).1.fn r →
-      (pth P ν k).1.jt ((pth P ν k).1.cnt r + 1) =
+  have hj : (pth P ν k).val.fn (r + CycScheme.sStar P sc (ρ, false) o) ≠ (pth P ν k).val.fn r →
+      (pth P ν k).val.jt ((pth P ν k).val.cnt r + 1) =
         ((r + CycScheme.sStar P sc (ρ, false) o : ℝ≥0) : ℝ≥0∞) :=
-    fun hfn => jt_cnt_succ_eq (pth P ν k).1 r _ hconst hleft hfn
-  have hn : (pth P ν k).1.fn (r + CycScheme.sStar P sc (ρ, false) o) = (pth P ν k).1.fn r →
+    fun hfn => jt_cnt_succ_eq (pth P ν k).val r _ hconst hleft hfn
+  have hn : (pth P ν k).val.fn (r + CycScheme.sStar P sc (ρ, false) o) = (pth P ν k).val.fn r →
       ((r + CycScheme.sStar P sc (ρ, false) o : ℝ≥0) : ℝ≥0∞) <
-        (pth P ν k).1.jt ((pth P ν k).1.cnt r + 1) :=
-    fun hfn => lt_jt_of_fn_eq (pth P ν k).1 r _ hconst hleft hfn
+        (pth P ν k).val.jt ((pth P ν k).val.cnt r + 1) :=
+    fun hfn => lt_jt_of_fn_eq (pth P ν k).val r _ hconst hleft hfn
   refine ⟨?_, hj, hn⟩
-  by_cases hfn : (pth P ν k).1.fn (r + CycScheme.sStar P sc (ρ, false) o) = (pth P ν k).1.fn r
+  by_cases hfn : (pth P ν k).val.fn (r + CycScheme.sStar P sc (ρ, false) o) = (pth P ν k).val.fn r
   · exact (hn hfn).le
   · exact (hj hfn).ge
 
@@ -126,21 +126,21 @@ theorem stops_iff (hν : CycGood ν) (h : EnvAt P ν k r ρ) (hg : StepGood P sc
     CycScheme.stops P sc (ρ, false) o ↔
       ((r + CycScheme.sStar P sc (ρ, false) o : ℝ≥0) : ℝ≥0∞) ∈ cand P ν k := by
   obtain ⟨hJ, hjump, hnojump⟩ := jump_facts hν h hg
-  rw [cand_eq, T_mem_cand_iff (pth P ν k).1 _ _ r _ (pre_abs h) hJ hjump hnojump]
+  rw [cand_eq, T_mem_cand_iff (pth P ν k).val _ _ r _ (pre_abs h) hJ hjump hnojump]
   unfold CycScheme.stops
   rw [newV_eq hν h hg, h.pos]
-  by_cases hfn : (pth P ν k).1.fn (r + CycScheme.sStar P sc (ρ, false) o) = (pth P ν k).1.fn r
+  by_cases hfn : (pth P ν k).val.fn (r + CycScheme.sStar P sc (ρ, false) o) = (pth P ν k).val.fn r
   · rw [ite_eq_right (not_not.2 hfn)]
     rw [h.hDl]
-    have hrc := le_jt_add_D (pth P ν k).1
+    have hrc := le_jt_add_D (pth P ν k).val
       (fun b => P.st k (P.hatRec k (P.ideal (rule P ν) k) (pth P ν k) b) = true)
       (fun b => P.dl k (P.hatRec k (P.ideal (rule P ν) k) (pth P ν k) b)) r (pre_abs h)
     have key : ((CycScheme.sStar P sc (ρ, false) o : ℝ≥0) : ℝ≥0∞) =
-        (pth P ν k).1.jt ((pth P ν k).1.cnt r) +
-          P.dl k (P.hatRec k (P.ideal (rule P ν) k) (pth P ν k) ((pth P ν k).1.cnt r)) - r ↔
+        (pth P ν k).val.jt ((pth P ν k).val.cnt r) +
+          P.dl k (P.hatRec k (P.ideal (rule P ν) k) (pth P ν k) ((pth P ν k).val.cnt r)) - r ↔
         ((r + CycScheme.sStar P sc (ρ, false) o : ℝ≥0) : ℝ≥0∞) =
-          (pth P ν k).1.jt ((pth P ν k).1.cnt r) +
-          P.dl k (P.hatRec k (P.ideal (rule P ν) k) (pth P ν k) ((pth P ν k).1.cnt r)) := by
+          (pth P ν k).val.jt ((pth P ν k).val.cnt r) +
+          P.dl k (P.hatRec k (P.ideal (rule P ν) k) (pth P ν k) ((pth P ν k).val.cnt r)) := by
       constructor
       · intro hs
         have := tsub_add_cancel_of_le hrc
@@ -157,19 +157,19 @@ theorem stops_iff (hν : CycGood ν) (h : EnvAt P ν k r ρ) (hg : StepGood P sc
       · exact key.2 hs
   · rw [ite_eq_left hfn]
     have hjt := hjump hfn
-    have hhat : P.hatRec k (P.ideal (rule P ν) k) (pth P ν k) ((pth P ν k).1.cnt r + 1) =
+    have hhat : P.hatRec k (P.ideal (rule P ν) k) (pth P ν k) ((pth P ν k).val.cnt r + 1) =
         CycRec.snoc (P.ideal (rule P ν) k)
           (dat P ν k, (pth P ν k).cut (((r + CycScheme.sStar P sc (ρ, false) o : ℝ≥0)) : ℝ≥0∞))
             := by
       unfold CycPlan.hatRec
       refine congrArg (CycRec.snoc _) (Prod.ext rfl (Subtype.ext ?_))
-      change (pth P ν k).1.cut ((pth P ν k).1.jt ((pth P ν k).1.cnt r + 1)) = _
+      change (pth P ν k).val.cut ((pth P ν k).val.jt ((pth P ν k).val.cnt r + 1)) = _
       rw [hjt]
       rfl
     have hsd : (P.stOf (CycScheme.newRec P sc (ρ, false) o) = true ∨
         P.dlOf (CycScheme.newRec P sc (ρ, false) o) = 0) ↔
-        (P.st k (P.hatRec k (P.ideal (rule P ν) k) (pth P ν k) ((pth P ν k).1.cnt r + 1)) = true ∨
-          P.dl k (P.hatRec k (P.ideal (rule P ν) k) (pth P ν k) ((pth P ν k).1.cnt r + 1)) = 0)
+        (P.st k (P.hatRec k (P.ideal (rule P ν) k) (pth P ν k) ((pth P ν k).val.cnt r + 1)) = true ∨
+          P.dl k (P.hatRec k (P.ideal (rule P ν) k) (pth P ν k) ((pth P ν k).val.cnt r + 1)) = 0)
             := by
       rw [newRec_eq hν h hg, hhat]
       rfl
@@ -184,7 +184,7 @@ theorem cand_lt_of_not_stops (hν : CycGood ν) (h : EnvAt P ν k r ρ) (hg : St
     (hns : ¬ CycScheme.stops P sc (ρ, false) o) :
     ∀ c ∈ cand P ν k, ((r + CycScheme.sStar P sc (ρ, false) o : ℝ≥0) : ℝ≥0∞) < c := by
   intro c hc
-  have hge := cand_ge (pth P ν k).1
+  have hge := cand_ge (pth P ν k).val
     (fun b => P.st k (P.hatRec k (P.ideal (rule P ν) k) (pth P ν k) b) = true)
     (fun b => P.dl k (P.hatRec k (P.ideal (rule P ν) k) (pth P ν k) b)) r _ (pre_abs h)
     (jump_facts hν h hg).1 (T_le_hDl hν h hg) c hc
@@ -195,7 +195,7 @@ theorem sInf_cand_eq (hν : CycGood ν) (h : EnvAt P ν k r ρ) (hg : StepGood P
     (hs : CycScheme.stops P sc (ρ, false) o) :
     sInf (cand P ν k) = ((r + CycScheme.sStar P sc (ρ, false) o : ℝ≥0) : ℝ≥0∞) := by
   refine le_antisymm (sInf_le ((stops_iff hν h hg).1 hs)) (le_sInf ?_)
-  exact cand_ge (pth P ν k).1
+  exact cand_ge (pth P ν k).val
     (fun b => P.st k (P.hatRec k (P.ideal (rule P ν) k) (pth P ν k) b) = true)
     (fun b => P.dl k (P.hatRec k (P.ideal (rule P ν) k) (pth P ν k) b)) r _ (pre_abs h)
     (jump_facts hν h hg).1 (T_le_hDl hν h hg)
@@ -206,9 +206,9 @@ theorem newEntry_env {ν : Measure (I × RingSpace d β)} {δ : CycData I d}
     (hg : Good (cycSlice δ.copy ν)) :
     CycData.newEntry δ = (δ, (envPath ν δ).cut (((0 : ℝ≥0)) : ℝ≥0∞)) := by
   refine Prod.ext rfl (Subtype.ext (CPath.ext' ?_ (funext fun t => ?_)))
-  · change ((CycPath.const δ.start).1.cut 0).len = ((envPath ν δ).1.cut ((0 : ℝ≥0) : ℝ≥0∞)).len
+  · change ((CycPath.const δ.start).val.cut 0).len = ((envPath ν δ).val.cut ((0 : ℝ≥0) : ℝ≥0∞)).len
     rw [CPath.cut_len, CPath.cut_len]; simp
-  change ((CycPath.const δ.start).1.cut 0).fn t = ((envPath ν δ).1.cut ((0 : ℝ≥0) : ℝ≥0∞)).fn t
+  change ((CycPath.const δ.start).val.cut 0).fn t = ((envPath ν δ).val.cut ((0 : ℝ≥0) : ℝ≥0∞)).fn t
   rw [CPath.cut_fn, CPath.cut_fn]
   simp only [ENNReal.coe_zero, min_zero, ENNReal.toNNReal_zero]
   rw [envPath_zero hg]
@@ -274,7 +274,7 @@ theorem upd_stop_next (hν : CycGood ν) (h : EnvAt P ν k r ρ) (hg : StepGood 
     rcases Nat.lt_succ_iff_lt_or_eq.1 hi with hlt | heq
     · exact h.allFin i hlt
     · rw [heq, E_eq_of_stops hν h hg hs]
-      change ((pth P ν k).1.cut _).len < ⊤
+      change ((pth P ν k).val.cut _).len < ⊤
       rw [CPath.cut_len]; exact ENNReal.coe_lt_top
   · exact_mod_cast hK
 

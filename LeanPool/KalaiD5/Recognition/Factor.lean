@@ -160,13 +160,13 @@ theorem CentralAt.factor_left_of_isCompl {P : Set E}
   · exact image_projection_add hVW hAV hBW (add_nonempty.1 hfull.nonempty).2
   · -- neither factor is empty, since `P` lies in neither `V` nor `W`
     have hAn : A.Nonempty := by
-      refine nonempty_iff_ne_empty.2 fun hA ↦ hV ?_
+      refine ne_empty_iff_nonempty.1 fun hA ↦ hV ?_
       have hWtop := FullDim.eq_top_of_subset hfull (W := W) (by
         rw [hA, empty_union]
         exact convexHull_min hBW W.convex)
       simpa [hWtop] using hVW.inf_eq_bot
     have hBn : B.Nonempty := by
-      refine nonempty_iff_ne_empty.2 fun hB ↦ hW ?_
+      refine ne_empty_iff_nonempty.1 fun hB ↦ hW ?_
       have hVtop := FullDim.eq_top_of_subset hfull (W := V) (by
         rw [hB, union_empty]
         exact convexHull_min hAV V.convex)

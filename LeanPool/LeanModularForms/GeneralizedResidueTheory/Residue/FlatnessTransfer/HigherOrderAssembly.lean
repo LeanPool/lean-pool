@@ -779,9 +779,7 @@ private theorem assembly_polarHigher_differentiableOn
     intro k
     by_cases hk : k.val ≥ 1
     · simp only [hk, ite_true]
-      exact (differentiableAt_const _).div
-        ((differentiableAt_id.sub (differentiableAt_const _)).pow _)
-        (pow_ne_zero _ (sub_ne_zero.mpr hzs))
+      fun_prop (disch := exact pow_ne_zero _ (sub_ne_zero.mpr hzs))
     · simp only [hk, ite_false]; exact differentiableAt_const 0
   change DifferentiableWithinAt ℂ (fun w => ∑ k : Fin N_s,
     if k.val ≥ 1 then a_s k / (w - s) ^ (k.val + 1) else 0) _ z

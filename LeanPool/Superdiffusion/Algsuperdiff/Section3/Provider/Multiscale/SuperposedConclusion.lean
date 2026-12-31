@@ -159,7 +159,7 @@ theorem abs_blockVecDot_coarseBlockMatrix_originCube_le_payload_superposedDiverg
       (Percolation.hsepSet M m (E : ℝ) b omega).Nonempty →
       (∀ (n : ℕ), ∀ Q ∈ whitneyLayer (d := d) m
           (whitneyScale M m (E : ℝ) b k₀ omega) n,
-        cubeSupBound Q Q.scale L omega.1 ≤
+        cubeSupBound Q Q.scale L omega.val ≤
           whitneyWaveLayerScale M m (whitneyScale M m (E : ℝ) b k₀ omega) n L * t) →
       Ch01.PotentialZeroTraceFieldOn (openCubeSet (originCube d m))
         (fun x => superposedCompetitorSlope m (whitneyScale M m (E : ℝ) b k₀ omega)

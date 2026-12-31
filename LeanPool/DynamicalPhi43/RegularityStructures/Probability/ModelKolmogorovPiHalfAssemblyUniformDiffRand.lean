@@ -90,7 +90,7 @@ theorem exists_piHalfCellDiffRandPartA_moment_le_uniform (𝒯 : RegularityStruc
         ≤ ∫⁻ ω, (J.card : ℝ≥0∞) ^ (p - 1) *
             ∑ jb ∈ J, piHalfCellDiffTermA 𝒯 s x₀ k (Z₁ ω) (Z₂ ω) jb w ^ p ∂P := by
           refine lintegral_mono fun ω => ?_
-          refine le_trans (pow_le_pow_left' ?_ p) (piHalf_finset_sum_pow_le J _ hp)
+          refine le_trans (pow_le_pow_left ?_ p) (piHalf_finset_sum_pow_le J _ hp)
           exact piHalfCellDiffRandRemA_le_sum hH₁ hH₂ hD hkγ hC hε hs ω x₀ w
       _ = (J.card : ℝ≥0∞) ^ (p - 1) *
             ∑ jb ∈ J, ∫⁻ ω, piHalfCellDiffTermA 𝒯 s x₀ k (Z₁ ω) (Z₂ ω) jb w ^ p ∂P := by

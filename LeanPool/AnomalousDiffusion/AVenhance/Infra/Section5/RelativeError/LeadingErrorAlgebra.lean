@@ -88,7 +88,7 @@ theorem ansatz_eq_finset_sum (hΦ : IsStreamSeq I Φ) {m : ℕ} (hm : 1 ≤ m) (
     (T : ℝ → Vec 2 → ℝ) (t : ℝ) :
     I.ansatz hΦ m κm T t = fun y =>
       T t y + (∑ q ∈ (Infra.Section3.xiMK_odd_support_finite I hm t).toFinset,
-        I.xiMK m q.1 t * ansatzPairing I hΦ m κm T q.1 t y) + I.Hm hΦ m κm T t y := by
+        I.xiMK m q.val t * ansatzPairing I hΦ m κm T q.val t y) + I.Hm hΦ m κm T t y := by
   classical
   funext y
   rw [Integration.ansatz_eq_summand]
@@ -117,37 +117,37 @@ theorem ansatz_spaceGrad_sub_leadingGrad (hΦ : IsStreamSeq I Φ) {m : ℕ} (hm 
     (hHt : DifferentiableAt ℝ (I.Hm hΦ m κm T t) x) :
     spaceGrad (I.ansatz hΦ m κm T t) x - LeftToShow.leadingGrad I hΦ m κm T t x =
       ∑ k ∈ (Infra.Section3.xiMK_odd_support_finite I hm t).toFinset,
-        I.xiMK m k.1 t • (leadingErrFlowInv I hΦ m κm T k.1 t x +
-          leadingErrFlowFwd I hΦ m κm T k.1 t x + leadingErrHessian I hΦ m κm T k.1 t x) +
+        I.xiMK m k.val t • (leadingErrFlowInv I hΦ m κm T k.val t x +
+          leadingErrFlowFwd I hΦ m κm T k.val t x + leadingErrHessian I hΦ m κm T k.val t x) +
       spaceGrad (I.Hm hΦ m κm T t) x := by
   classical
   set U := (Infra.Section3.xiMK_odd_support_finite I hm t).toFinset with hU
   funext i
   have hT := (hTt.differentiable (by simp) x).hasFDerivAt
   have hH := hHt.hasFDerivAt
-  have hP (q : {k : ℤ // Odd k}) : HasFDerivAt (ansatzPairing I hΦ m κm T q.1 t)
-      (fderiv ℝ (ansatzPairing I hΦ m κm T q.1 t) x) x :=
-    ((contDiff_ansatzPairing I hΦ m κm T q.1 hTt).differentiable (by simp) x).hasFDerivAt
+  have hP (q : {k : ℤ // Odd k}) : HasFDerivAt (ansatzPairing I hΦ m κm T q.val t)
+      (fderiv ℝ (ansatzPairing I hΦ m κm T q.val t) x) x :=
+    ((contDiff_ansatzPairing I hΦ m κm T q.val hTt).differentiable (by simp) x).hasFDerivAt
   have hsum := spaceGrad_finiteWeightedSum U (T t) (I.Hm hΦ m κm T t)
-    (fun q => I.xiMK m q.1 t) (fun q => ansatzPairing I hΦ m κm T q.1 t) x
-    (fun q => fderiv ℝ (ansatzPairing I hΦ m κm T q.1 t) x) hT hH (fun q _ => hP q) i
+    (fun q => I.xiMK m q.val t) (fun q => ansatzPairing I hΦ m κm T q.val t) x
+    (fun q => fderiv ℝ (ansatzPairing I hΦ m κm T q.val t) x) hT hH (fun q _ => hP q) i
   rw [ansatz_eq_finset_sum I hΦ hm κm T t, Pi.sub_apply, hsum]
   unfold LeftToShow.leadingGrad
   rw [LeftToShow.leadingMatrix_eq_finset I hΦ hm κm t x, Matrix.add_mulVec, Matrix.sum_mulVec]
   simp only [Matrix.one_mulVec, Matrix.smul_mulVec, Pi.add_apply, Finset.sum_apply,
     Pi.smul_apply, smul_eq_mul]
-  have hterm : ∀ q ∈ U, I.xiMK m q.1 t * spaceGrad (ansatzPairing I hΦ m κm T q.1 t) x i -
-      I.xiMK m q.1 t * (gradMatrix (I.chiMK κm m q.1 t)
-        (I.xFlowInv hΦ m (lIdx β I.Λ m q.1) t x)).mulVec (spaceGrad (T t) x) i =
-      I.xiMK m q.1 t * (leadingErrFlowInv I hΦ m κm T q.1 t x i +
-        leadingErrFlowFwd I hΦ m κm T q.1 t x i + leadingErrHessian I hΦ m κm T q.1 t x i) := by
+  have hterm : ∀ q ∈ U, I.xiMK m q.val t * spaceGrad (ansatzPairing I hΦ m κm T q.val t) x i -
+      I.xiMK m q.val t * (gradMatrix (I.chiMK κm m q.val t)
+        (I.xFlowInv hΦ m (lIdx β I.Λ m q.val) t x)).mulVec (spaceGrad (T t) x) i =
+      I.xiMK m q.val t * (leadingErrFlowInv I hΦ m κm T q.val t x i +
+        leadingErrFlowFwd I hΦ m κm T q.val t x i + leadingErrHessian I hΦ m κm T q.val t x i) := by
     intro q _
-    rw [← mul_sub, spaceGrad_ansatzPairing I hΦ m κm T q.1 hTt x i]
+    rw [← mul_sub, spaceGrad_ansatzPairing I hΦ m κm T q.val hTt x i]
     congr 1
     have := congrFun (mulVec_split_flow
-      (gradMatrix (fun z => I.xFlowInv hΦ m (lIdx β I.Λ m q.1) t z) x)
-      (gradMatrix (I.chiMK κm m q.1 t) (I.xFlowInv hΦ m (lIdx β I.Λ m q.1) t x))
-      (I.flowGrad hΦ m (lIdx β I.Λ m q.1) t x) (spaceGrad (T t) x)) i
+      (gradMatrix (fun z => I.xFlowInv hΦ m (lIdx β I.Λ m q.val) t z) x)
+      (gradMatrix (I.chiMK κm m q.val t) (I.xFlowInv hΦ m (lIdx β I.Λ m q.val) t x))
+      (I.flowGrad hΦ m (lIdx β I.Λ m q.val) t x) (spaceGrad (T t) x)) i
     simp only [Pi.sub_apply, Pi.add_apply] at this
     unfold leadingErrFlowInv leadingErrFlowFwd
     linarith

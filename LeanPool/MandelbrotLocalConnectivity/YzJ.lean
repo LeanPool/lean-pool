@@ -146,18 +146,19 @@ theorem cap_sum {F : Set ℂ} {a b : ℂ} {R : ℝ} (hF : IsPreconnected F) (ha 
     (Finset.eventually_all T).2 fun k _ => h k
   have h1 :=
     cap (F := F) (R := R) hF ha hb hab hR (fun z => ∑ k ∈ T, A k * u k z)
-      (continuous_finsetSum _ fun k _ => continuous_const.mul (hu k k.2))
+      (continuous_finsetSum _ fun k _ => continuous_const.mul (hu k k.property))
       (fun z hz => by
         rw [← hA1]
-        exact Finset.sum_le_sum fun k _ => le_mul_of_one_le_right (hA0 k) (hu1 k k.2 z hz))
-      (fun z hz => Finset.sum_eq_zero fun k _ => by rw [hu0 k k.2 z hz, mul_zero])
+        exact Finset.sum_le_sum fun k _ => le_mul_of_one_le_right (hA0 k) (hu1 k k.property z hz))
+      (fun z hz => Finset.sum_eq_zero fun k _ => by rw [hu0 k k.property z hz, mul_zero])
       (by
-        filter_upwards [hae fun k : S => hac k k.2] with x hx
+        filter_upwards [hae fun k : S => hac k k.property] with x hx
         exact ac_sum T fun k hk => (hx k hk).const_mul (A k))
       (fun z => ∑ k ∈ T, A k * v k z)
-      (Finset.measurable_sum _ fun k _ => (hv k k.2).const_mul _)
+      (Finset.measurable_sum _ fun k _ => (hv k k.property).const_mul _)
       (by
-        filter_upwards [hae fun k : S => hac k k.2, hae fun k : S => hd k k.2] with x hx hx'
+        filter_upwards [hae fun k : S => hac k k.property,
+            hae fun k : S => hd k k.property] with x hx hx'
         have h2 : ∀ᵐ y : ℝ, ∀ k ∈ T, DifferentiableAt ℝ (fun y : ℝ => u k (x + y * I)) y :=
           by
           refine (Finset.eventually_all T).2 fun k hk => ?_
@@ -180,7 +181,7 @@ theorem cap_sum {F : Set ℂ} {a b : ℂ} {R : ℝ} (hF : IsPreconnected F) (ha 
               by
               filter_upwards [(isOpen_lt continuous_const continuous_abs).mem_nhds h4] with
                 s hs
-              refine hu0 k k.2 _ (le_trans (le_of_lt hs) ?_)
+              refine hu0 k k.property _ (le_trans (le_of_lt hs) ?_)
               have := abs_im_le_norm ((x : ℂ) + s * I); simpa using this
             exact (differentiableAt_const 0).congr_of_eventuallyEq h5
         have h3 :
@@ -212,22 +213,23 @@ theorem cap_sum {F : Set ℂ} {a b : ℂ} {R : ℝ} (hF : IsPreconnected F) (ha 
       refine Finset.sum_congr rfl fun k hk => ?_
       rw [Finset.sum_eq_single_of_mem k hk fun j _ hj => ?_]
       · ring
-      · rcases hdis k k.2 j j.2 (fun h => hj (Subtype.ext h.symm)) z with h | h <;> simp [h]
+      · rcases hdis k k.property j j.property (fun h => hj (Subtype.ext h.symm)) z with h | h <;>
+            simp [h]
     rw [h3, ENNReal.ofReal_sum_of_nonneg fun k _ => by positivity]
     exact Finset.sum_congr rfl fun k _ => ENNReal.ofReal_mul (by positivity)
   have h4 : ∫⁻ z, ENNReal.ofReal ((∑ k ∈ T, A k * v k z) ^ 2) ≤ ENNReal.ofReal (C / σ) :=
     by
     simp only [h2]
     rw [lintegral_finsetSum' T fun (k : S) _ =>
-        (((hv k.1 k.2).pow_const 2).ennreal_ofReal.const_mul
+        (((hv k.val k.property).pow_const 2).ennreal_ofReal.const_mul
             (ENNReal.ofReal (A k ^ 2))).aemeasurable]
     calc
       ∑ k ∈ T, ∫⁻ z, ENNReal.ofReal (A k ^ 2) * ENNReal.ofReal (v k z ^ 2) ≤
           ∑ k ∈ T, ENNReal.ofReal (C / σ * A k) :=
         Finset.sum_le_sum fun k _ =>
           by
-          rw [lintegral_const_mul _ ((hv k.1 k.2).pow_const 2).ennreal_ofReal]
-          refine (mul_le_mul_right (hen k k.2) _).trans ?_
+          rw [lintegral_const_mul _ ((hv k.val k.property).pow_const 2).ennreal_ofReal]
+          refine (mul_le_mul_right (hen k k.property) _).trans ?_
           rw [← ENNReal.ofReal_mul (by positivity)]
           refine ENNReal.ofReal_le_ofReal (le_of_eq ?_)
           simp only [hA]

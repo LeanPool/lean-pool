@@ -190,10 +190,10 @@ theorem measurable_Mu_quantitativeSlice_of_measurable_weightedFullBlockCoeffEntr
     [TopologicalSpace.SeparableSpace ↥R.correctionSpace]
     (system :
       ∀ a : {a : CoeffField d // QuantitativeEllipticSlice U k a},
-        MuOperatorSystemData U a.1)
+        MuOperatorSystemData U a.val)
     (mu_eq_muCandidate :
       ∀ a : {a : CoeffField d // QuantitativeEllipticSlice U k a}, ∀ P : BlockVec d,
-        Mu U P a.1 =
+        Mu U P a.val =
           ((system a).toMuOperatorRealization.toMuHilbertRealization
               R.toMuCorrectionSpaceData).muCandidate P)
     (P : BlockVec d)
@@ -203,14 +203,14 @@ theorem measurable_Mu_quantitativeSlice_of_measurable_weightedFullBlockCoeffEntr
           ∫ x in U,
             blockEnergyEntryWeight
                 (R.affineField P (TopologicalSpace.denseSeq ↥R.correctionSpace n)) α β x *
-              toFullBlockMat (blockCoeffField a.1 x) α β ∂MeasureTheory.volume) :
+              toFullBlockMat (blockCoeffField a.val x) α β ∂MeasureTheory.volume) :
     Measurable fun a : {a : CoeffField d // QuantitativeEllipticSlice U k a} =>
-      Mu U P a.1 := by
+      Mu U P a.val := by
   refine measurable_Mu_comp_of_measurable_weightedFullBlockCoeffEntryIntegrals_denseSeq
-    (A := fun a : {a : CoeffField d // QuantitativeEllipticSlice U k a} => a.1)
+    (A := fun a : {a : CoeffField d // QuantitativeEllipticSlice U k a} => a.val)
     R system mu_eq_muCandidate P ?_ hMeas
   intro a n α β
-  exact a.2.integrableOn_weightedFullBlockCoeffEntry_of_memBlockL2
+  exact a.property.integrableOn_weightedFullBlockCoeffEntry_of_memBlockL2
     (R.affineField_memBlockL2 P (TopologicalSpace.denseSeq ↥R.correctionSpace n)) α β
 
 /-- Note-facing quantitative-slice measurability of `Mu`: once the slice has
@@ -228,20 +228,20 @@ theorem measurable_Mu_quantitativeSlice
     [TopologicalSpace.SeparableSpace ↥R.correctionSpace]
     (system :
       ∀ a : {a : CoeffField d // QuantitativeEllipticSlice U k a},
-        MuOperatorSystemData U a.1)
+        MuOperatorSystemData U a.val)
     (mu_eq_muCandidate :
       ∀ a : {a : CoeffField d // QuantitativeEllipticSlice U k a}, ∀ P : BlockVec d,
-        Mu U P a.1 =
+        Mu U P a.val =
           ((system a).toMuOperatorRealization.toMuHilbertRealization
               R.toMuCorrectionSpaceData).muCandidate P)
     (P : BlockVec d) :
     @Measurable {a : CoeffField d // QuantitativeEllipticSlice U k a}
       ℝ (QuantitativeEllipticSlice.localMeasurableSpace U k) (borel ℝ)
-      (fun a => Mu U P a.1) := by
+      (fun a => Mu U P a.val) := by
   let : MeasurableSpace {a : CoeffField d // QuantitativeEllipticSlice U k a} :=
     QuantitativeEllipticSlice.localMeasurableSpace U k
   refine measurable_Mu_comp_of_measurable_blockEnergyAverage_affineField_denseSeq
-    (A := fun a : {a : CoeffField d // QuantitativeEllipticSlice U k a} => a.1)
+    (A := fun a : {a : CoeffField d // QuantitativeEllipticSlice U k a} => a.val)
     R system mu_eq_muCandidate P ?_
   intro n
   exact measurable_blockEnergyAverage_quantitativeSlice hToL2
@@ -257,7 +257,7 @@ theorem measurable_blockEnergyAverage_quantitativeSlice_of_isOpen_volume_ne_top
     (X : BlockState d) (hX : MemBlockL2 U X.eval) :
     @Measurable {a : CoeffField d // QuantitativeEllipticSlice U k a}
       ℝ (QuantitativeEllipticSlice.localMeasurableSpace U k) (borel ℝ)
-      (fun a => blockEnergyAverage U a.1 X) := by
+      (fun a => blockEnergyAverage U a.val X) := by
   exact measurable_blockEnergyAverage_quantitativeSlice
     (measurable_toHilbertMatrixL2_of_isOpen_volume_ne_top hUopen hUfinite) X hX
 
@@ -271,16 +271,16 @@ theorem measurable_Mu_quantitativeSlice_of_isOpen_volume_ne_top
     [TopologicalSpace.SeparableSpace ↥R.correctionSpace]
     (system :
       ∀ a : {a : CoeffField d // QuantitativeEllipticSlice U k a},
-        MuOperatorSystemData U a.1)
+        MuOperatorSystemData U a.val)
     (mu_eq_muCandidate :
       ∀ a : {a : CoeffField d // QuantitativeEllipticSlice U k a}, ∀ P : BlockVec d,
-        Mu U P a.1 =
+        Mu U P a.val =
           ((system a).toMuOperatorRealization.toMuHilbertRealization
               R.toMuCorrectionSpaceData).muCandidate P)
     (P : BlockVec d) :
     @Measurable {a : CoeffField d // QuantitativeEllipticSlice U k a}
       ℝ (QuantitativeEllipticSlice.localMeasurableSpace U k) (borel ℝ)
-      (fun a => Mu U P a.1) := by
+      (fun a => Mu U P a.val) := by
   exact measurable_Mu_quantitativeSlice
     (measurable_toHilbertMatrixL2_of_isOpen_volume_ne_top hUopen hUfinite)
     R system mu_eq_muCandidate P
@@ -302,10 +302,10 @@ theorem measurable_Mu_comp_quantitativeSlice
     [TopologicalSpace.SeparableSpace ↥R.correctionSpace]
     (system :
       ∀ a : {a : CoeffField d // QuantitativeEllipticSlice U k a},
-        MuOperatorSystemData U a.1)
+        MuOperatorSystemData U a.val)
     (mu_eq_muCandidate :
       ∀ a : {a : CoeffField d // QuantitativeEllipticSlice U k a}, ∀ P : BlockVec d,
-        Mu U P a.1 =
+        Mu U P a.val =
           ((system a).toMuOperatorRealization.toMuHilbertRealization
               R.toMuCorrectionSpaceData).muCandidate P)
     (P : BlockVec d) :
@@ -319,10 +319,10 @@ theorem measurable_Mu_comp_quantitativeSlice
   have hMu :
       @Measurable {a : CoeffField d // QuantitativeEllipticSlice U k a}
         ℝ (QuantitativeEllipticSlice.localMeasurableSpace U k) (borel ℝ)
-        (fun a => Mu U P a.1) :=
+        (fun a => Mu U P a.val) :=
     measurable_Mu_quantitativeSlice hToL2 R system mu_eq_muCandidate P
   change Measurable ((fun a : {a : CoeffField d // QuantitativeEllipticSlice U k a} =>
-    Mu U P a.1) ∘ As)
+    Mu U P a.val) ∘ As)
   exact hMu.comp hAs
 
 /-- Open finite-measure wrapper for the fixed-slice composition theorem for
@@ -338,10 +338,10 @@ theorem measurable_Mu_comp_quantitativeSlice_of_isOpen_volume_ne_top
     [TopologicalSpace.SeparableSpace ↥R.correctionSpace]
     (system :
       ∀ a : {a : CoeffField d // QuantitativeEllipticSlice U k a},
-        MuOperatorSystemData U a.1)
+        MuOperatorSystemData U a.val)
     (mu_eq_muCandidate :
       ∀ a : {a : CoeffField d // QuantitativeEllipticSlice U k a}, ∀ P : BlockVec d,
-        Mu U P a.1 =
+        Mu U P a.val =
           ((system a).toMuOperatorRealization.toMuHilbertRealization
               R.toMuCorrectionSpaceData).muCandidate P)
     (P : BlockVec d) :
@@ -372,28 +372,28 @@ theorem measurable_Mu_comp_countable_quantitativeSlice_cover
     [TopologicalSpace.SeparableSpace ↥R.correctionSpace]
     (system :
       ∀ k : ℕ, ∀ a : {a : CoeffField d // QuantitativeEllipticSlice U k a},
-        MuOperatorSystemData U a.1)
+        MuOperatorSystemData U a.val)
     (mu_eq_muCandidate :
       ∀ k : ℕ, ∀ a : {a : CoeffField d // QuantitativeEllipticSlice U k a},
         ∀ P : BlockVec d,
-          Mu U P a.1 =
+          Mu U P a.val =
             (((system k a).toMuOperatorRealization.toMuHilbertRealization
                 R.toMuCorrectionSpaceData).muCandidate P))
     (P : BlockVec d) :
     Measurable fun ω => Mu U P (A ω) := by
   classical
   let f : (k : ℕ) → t k → ℝ :=
-    fun k ω => Mu U P (A ω.1)
+    fun k ω => Mu U P (A ω.val)
   have hfm : ∀ k : ℕ, Measurable (f k) := by
     intro k
-    have hA_sub : IsPointwiseLocalSigmaMeasurableOn (fun ω : t k => A ω.1) U := by
-      simpa [IsPointwiseLocalSigmaMeasurableOn, Function.comp] using! hA.comp measurable_subtype_coe
+    have hA_sub : IsPointwiseLocalSigmaMeasurableOn (fun ω : t k => A ω.val) U := by
+      simpa [IsPointwiseLocalSigmaMeasurableOn, Function.comp] using! hA.comp measurable_subtypeVal
     have hSlice_sub :
-        ∀ ω : t k, QuantitativeEllipticSlice U k ((fun ω : t k => A ω.1) ω) := by
+        ∀ ω : t k, QuantitativeEllipticSlice U k ((fun ω : t k => A ω.val) ω) := by
       intro ω
-      exact hSlice k ω.1 ω.2
+      exact hSlice k ω.val ω.property
     exact measurable_Mu_comp_quantitativeSlice
-      (hToL2 k) (fun ω : t k => A ω.1) hA_sub hSlice_sub
+      (hToL2 k) (fun ω : t k => A ω.val) hA_sub hSlice_sub
       R (system k) (mu_eq_muCandidate k) P
   have hagree :
       ∀ (i j : ℕ) (ω : Ω) (hωi : ω ∈ t i) (hωj : ω ∈ t j),
@@ -434,11 +434,11 @@ theorem aemeasurable_Mu_comp_countable_quantitativeSlice_cover
     [TopologicalSpace.SeparableSpace ↥R.correctionSpace]
     (system :
       ∀ k : ℕ, ∀ a : {a : CoeffField d // QuantitativeEllipticSlice U k a},
-        MuOperatorSystemData U a.1)
+        MuOperatorSystemData U a.val)
     (mu_eq_muCandidate :
       ∀ k : ℕ, ∀ a : {a : CoeffField d // QuantitativeEllipticSlice U k a},
         ∀ P : BlockVec d,
-          Mu U P a.1 =
+          Mu U P a.val =
             (((system k a).toMuOperatorRealization.toMuHilbertRealization
                 R.toMuCorrectionSpaceData).muCandidate P))
     (P : BlockVec d) :
@@ -450,7 +450,7 @@ theorem aemeasurable_Mu_comp_countable_quantitativeSlice_cover
     | some k => t k
   let f : (i : Option ℕ) → cover i → ℝ
     | none, _ => 0
-    | some k, ω => Mu U P (A ω.1)
+    | some k, ω => Mu U P (A ω.val)
   have hcover_meas : ∀ i : Option ℕ, MeasurableSet (cover i) := by
     intro i
     cases i with
@@ -464,19 +464,19 @@ theorem aemeasurable_Mu_comp_countable_quantitativeSlice_cover
     | none =>
         exact measurable_const
     | some k =>
-        have hA_sub : IsPointwiseLocalSigmaMeasurableOn (fun ω : cover (some k) => A ω.1) U := by
+        have hA_sub : IsPointwiseLocalSigmaMeasurableOn (fun ω : cover (some k) => A ω.val) U := by
           simpa [IsPointwiseLocalSigmaMeasurableOn, Function.comp, cover] using!
-            hA.comp measurable_subtype_coe
+            hA.comp measurable_subtypeVal
         have hSlice_sub :
             ∀ ω : cover (some k),
-              QuantitativeEllipticSlice U k ((fun ω : cover (some k) => A ω.1) ω) := by
+              QuantitativeEllipticSlice U k ((fun ω : cover (some k) => A ω.val) ω) := by
           intro ω
-          have hω : ω.1 ∈ t k := by
-            exact ω.2
-          exact hSlice k ω.1 hω
+          have hω : ω.val ∈ t k := by
+            exact ω.property
+          exact hSlice k ω.val hω
         simpa [f, cover] using
           measurable_Mu_comp_quantitativeSlice
-            (hToL2 k) (fun ω : cover (some k) => A ω.1) hA_sub hSlice_sub
+            (hToL2 k) (fun ω : cover (some k) => A ω.val) hA_sub hSlice_sub
             R (system k) (mu_eq_muCandidate k) P
   have hagree :
       ∀ (i j : Option ℕ) (ω : Ω) (hωi : ω ∈ cover i) (hωj : ω ∈ cover j),
@@ -545,11 +545,11 @@ theorem measurable_Mu_comp_quantitativeSlice_sets
     [TopologicalSpace.SeparableSpace ↥R.correctionSpace]
     (system :
       ∀ k : ℕ, ∀ a : {a : CoeffField d // QuantitativeEllipticSlice U k a},
-        MuOperatorSystemData U a.1)
+        MuOperatorSystemData U a.val)
     (mu_eq_muCandidate :
       ∀ k : ℕ, ∀ a : {a : CoeffField d // QuantitativeEllipticSlice U k a},
         ∀ P : BlockVec d,
-          Mu U P a.1 =
+          Mu U P a.val =
             (((system k a).toMuOperatorRealization.toMuHilbertRealization
                 R.toMuCorrectionSpaceData).muCandidate P))
     (P : BlockVec d) :
@@ -589,11 +589,11 @@ theorem aemeasurable_Mu_comp_quantitativeSlice_sets
     [TopologicalSpace.SeparableSpace ↥R.correctionSpace]
     (system :
       ∀ k : ℕ, ∀ a : {a : CoeffField d // QuantitativeEllipticSlice U k a},
-        MuOperatorSystemData U a.1)
+        MuOperatorSystemData U a.val)
     (mu_eq_muCandidate :
       ∀ k : ℕ, ∀ a : {a : CoeffField d // QuantitativeEllipticSlice U k a},
         ∀ P : BlockVec d,
-          Mu U P a.1 =
+          Mu U P a.val =
             (((system k a).toMuOperatorRealization.toMuHilbertRealization
                 R.toMuCorrectionSpaceData).muCandidate P))
     (P : BlockVec d) :
@@ -622,11 +622,11 @@ theorem aemeasurable_Mu_comp_quantitativeSlice_sets_of_isOpen_volume_ne_top
     [TopologicalSpace.SeparableSpace ↥R.correctionSpace]
     (system :
       ∀ k : ℕ, ∀ a : {a : CoeffField d // QuantitativeEllipticSlice U k a},
-        MuOperatorSystemData U a.1)
+        MuOperatorSystemData U a.val)
     (mu_eq_muCandidate :
       ∀ k : ℕ, ∀ a : {a : CoeffField d // QuantitativeEllipticSlice U k a},
         ∀ P : BlockVec d,
-          Mu U P a.1 =
+          Mu U P a.val =
             (((system k a).toMuOperatorRealization.toMuHilbertRealization
                 R.toMuCorrectionSpaceData).muCandidate P))
     (P : BlockVec d) :
@@ -655,14 +655,14 @@ theorem aemeasurable_Mu_comp_openCubeSet_originCube_of_ae_locallyUniformlyEllipt
         ∀ a :
           {a : CoeffField d //
             QuantitativeEllipticSlice (openCubeSet (originCube d n)) k a},
-          MuOperatorSystemData (openCubeSet (originCube d n)) a.1)
+          MuOperatorSystemData (openCubeSet (originCube d n)) a.val)
     (mu_eq_muCandidate :
       ∀ k : ℕ,
         ∀ a :
           {a : CoeffField d //
             QuantitativeEllipticSlice (openCubeSet (originCube d n)) k a},
         ∀ P : BlockVec d,
-          Mu (openCubeSet (originCube d n)) P a.1 =
+          Mu (openCubeSet (originCube d n)) P a.val =
             (((system k a).toMuOperatorRealization.toMuHilbertRealization
                 R.toMuCorrectionSpaceData).muCandidate P))
     (P : BlockVec d) :

@@ -47,7 +47,7 @@ theorem sqrt_smul_segY {Ω : Type} {X : Ω → PathSpace d} (hXp : ∀ ω, X ω 
   rw [hP, zero_add] at h
   rw [segY_eq]
   unfold blockY travelX
-  have e : stepRegStopped β T (winSeg hXp ((i : ℝ≥0) * T) T ω).1 =
+  have e : stepRegStopped β T (winSeg hXp ((i : ℝ≥0) * T) T ω).val =
       stepWj β 0 (fun _ => T) (X ω) i := h.symm
   rw [e, smul_smul, mul_inv_cancel₀ (Real.sqrt_pos.2 (by exact_mod_cast hT)).ne', one_smul]
 
@@ -81,9 +81,9 @@ theorem lemma76_space (hd : 1 ≤ d) {n : ℕ} (hn : StrongApprox.nX d ≤ n) {t
   let D : Set (Fin d → ℝ) :=
     Set.range fun z : Fin d → ℤ => (Real.sqrt T)⁻¹ • (fun c => ((z c : ℤ) : ℝ))
   have hD : D.Countable := Set.countable_range _
-  have hYD : ∀ w : RegSeg d, segY β T K w ∈ D := fun w => ⟨truncEnd T K (stepReg β w.1), rfl⟩
+  have hYD : ∀ w : RegSeg d, segY β T K w ∈ D := fun w => ⟨truncEnd T K (stepReg β w.val), rfl⟩
   have hnorm : ∀ w : RegSeg d, ‖segY β T K w‖ ≤ (n : ℝ) ^ 2 := fun w => by
-    have h := norm_blockY_le (T := T) (K := K) (by positivity) (stepReg β w.1)
+    have h := norm_blockY_le (T := T) (K := K) (by positivity) (stepReg β w.val)
     refine h.trans (le_of_eq ?_)
     rw [hK]; field_simp
   have hlaw := map_segY hX₀ hXp hN T K 0

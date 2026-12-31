@@ -85,9 +85,8 @@ theorem inverseNormPower_idealOfPrimeFactors
             ((m.map (primeIdealNorm K)).prod : ℂ)) ^ (-s) =
           (primeIdealNorm K P : ℂ) ^ (-s) *
             ((m.map (primeIdealNorm K)).prod : ℂ) ^ (-s) by
-        simpa only [ofReal_natCast] using mul_cpow_ofReal_nonneg
-          (Nat.cast_nonneg (primeIdealNorm K P))
-          (Nat.cast_nonneg (m.map (primeIdealNorm K)).prod) (-s)]
+        exact Complex.natCast_mul_cpow (primeIdealNorm K P)
+          ((m.map (primeIdealNorm K)).prod : ℂ) (-s)]
       rw [ih]
       rfl
 
@@ -382,7 +381,7 @@ theorem encodedIdealSummand_ne_zero_iff (s : ℂ) (n : ℕ) :
     apply Complex.cpow_ne_zero_iff.mpr
     left
     exact_mod_cast (show absNorm (I : Ideal (𝓞 K)) ≠ 0 by
-      simpa [Ideal.absNorm_eq_zero_iff] using I.2)
+      simpa [Ideal.absNorm_eq_zero_iff] using I.property)
 
 end NumberField.Odlyzko
 
@@ -413,7 +412,7 @@ theorem summable_nonzeroIdeal_norm_inverseNormPower {s : ℂ} (hs : 1 < s.re) :
       inverseNormPower (absNorm (I : Ideal (𝓞 K))) s by rfl,
     norm_inverseNormPower]
   exact Nat.pos_of_ne_zero (by
-    simpa [Ideal.absNorm_eq_zero_iff] using I.2)
+    simpa [Ideal.absNorm_eq_zero_iff] using I.property)
 
 lemma norm_encodedIdealSummand_eq_extendByZero (s : ℂ) :
     (fun n ↦ ‖encodedIdealSummand K s n‖) =

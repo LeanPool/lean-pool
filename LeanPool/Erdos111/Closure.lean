@@ -66,7 +66,7 @@ def Realizes (G : SimpleGraph V) (M : Set V) {S : Set V} (p : Request S) (d : Di
   Function.Injective g ∧
     (∀ i, g i ∉ M ∧ (∀ r ∈ p.2.1, g i ≠ r) ∧ ∀ r ∈ p.1, g i ≠ r) ∧
     (∀ i j, G.Adj (g i) (g j) ↔ d.1 i j = true) ∧
-    ∀ i (r : p.1), G.Adj (g i) r.1 ↔ d.2 i r = true
+    ∀ i (r : p.1), G.Adj (g i) r.val ↔ d.2 i r = true
 
 open scoped Classical in
 /-- The new vertices of one realization of the diagram `d`, when there is one. -/
@@ -112,7 +112,7 @@ theorem mk_step_le (G : SimpleGraph V) (M : Set V) {S : Set V} {κ : Cardinal} (
     exact hmul hfin (hmul hfin hκ)
   have hU : #(⋃ (p : Request S) (d : Diagram p), witness G M p d) ≤ κ := by
     refine (mk_iUnion_le _).trans (hmul hreq (ciSup_le' fun p => ?_))
-    exact (Set.finite_iUnion fun d => witness_finite G M p d).lt_aleph0.le.trans hκ
+    exact (Set.finite_iUnion fun d => witness_finite G M p d).mk_lt_aleph0.le.trans hκ
   exact (mk_union_le _ _).trans ((add_le_add hS hU).trans (add_eq_self hκ).le)
 
 end Closure
@@ -140,7 +140,7 @@ theorem exists_closedOver (G : SimpleGraph V) (M X : Set V) :
     let D' : Finset (N n) := D.subtype (· ∈ N n)
     let p : Request (N n) := (R', D', m)
     let d : Diagram p := (fun i j => decide (G.Adj (f i) (f j)),
-      fun i r => decide (G.Adj (f i) r.1.1))
+      fun i r => decide (G.Adj (f i) r.val.val))
     have hfr : Realizes G M p d f := by
       refine ⟨hf, fun i => ⟨(hfa i).1, ?_, ?_⟩, fun i j => by simp [d],
         fun i r => by simp [d]⟩

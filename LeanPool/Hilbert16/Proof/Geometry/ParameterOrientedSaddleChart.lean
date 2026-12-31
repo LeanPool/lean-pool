@@ -84,6 +84,40 @@ private theorem affine_chart_derivative {F : Plane → Plane} {D : Plane →L[�
   have hD' : HasFDerivAt F D (L 0 + a) := by simpa using hD
   exact L.symm.hasFDerivAt.comp 0 (hD'.comp 0 (L.hasFDerivAt.add_const a))
 
+private theorem unstable_tangent_vertical (E : (ℝ × ℝ) ≃L[ℝ] (ℝ × ℝ))
+    (M : (ℝ × ℝ) →L[ℝ] (ℝ × ℝ)) {lambda μ ν : ℝ} (hlambda : 0 < lambda) (hμ : 0 < μ)
+    (heig : M (0, 1) = lambda • (0, 1))
+    (hEdiag : ∀ z : ℝ × ℝ, M (E z) = E (-μ * z.1, ν * z.2)) :
+    (E (0, 1)).1 = 0 ∧ (E (0, 1)).2 ≠ 0 := by
+  let z := E.symm (0, 1)
+  have hrel := hEdiag z
+  rw [ContinuousLinearEquiv.apply_symm_apply, heig] at hrel
+  have heq : lambda • z = (-μ * z.1, ν * z.2) := E.injective (by
+    rw [map_smul, show E z = (0, 1) from E.apply_symm_apply _]
+    exact hrel)
+  have hzfst : z.1 = 0 := by
+    have hfst := congrArg Prod.fst heq
+    change lambda * z.1 = -μ * z.1 at hfst
+    nlinarith
+  have hzsnd : z.2 ≠ 0 := by
+    intro hz
+    have hz0 : z = 0 := Prod.ext hzfst hz
+    have hh : (0, 1) = (0 : ℝ × ℝ) := by
+      simpa only [z, ContinuousLinearEquiv.apply_symm_apply, map_zero] using congrArg E hz0
+    exact one_ne_zero (congrArg Prod.snd hh)
+  have hEz : z.2 • E (0, 1) = (0, 1) := by
+    rw [← map_smul]
+    have hz : z.2 • ((0 : ℝ), (1 : ℝ)) = z := by ext <;> simp [hzfst]
+    rw [hz]
+    exact E.apply_symm_apply _
+  constructor
+  · have hh := congrArg Prod.fst hEz
+    change z.2 * (E (0, 1)).1 = 0 at hh
+    exact (mul_eq_zero.mp hh).resolve_left hzsnd
+  · intro hz
+    have hh := congrArg Prod.snd hEz
+    simp [hz] at hh
+
 /-- An unstable saddle chart oriented toward a prescribed constant unit eigenray.
 Source: literature/source/Hilbert16_PowerLowerBound_Proof.tex, §2.3 lines 232–250,
 §2.4 lines 265–267; PROOF_ROUTE Section 2 items 3–4.
@@ -201,37 +235,8 @@ theorem parameterOrientedSaddleChart
       simp only [ContinuousLinearMap.comp_apply, ContinuousLinearEquiv.coe_coe,
         ContinuousLinearEquiv.apply_symm_apply, map_smul]
       simp only [hL, zero_smul, one_smul, zero_add, heigenvector _ (hVU hp)]
-    let z := E.symm (0, 1)
-    have hrel := hEdiag z
-    rw [ContinuousLinearEquiv.apply_symm_apply, heig] at hrel
-    have heq : rate (A.symm p) • z = (-μ p * z.1, ν p * z.2) := E.injective (by
-      rw [map_smul, show E z = (0, 1) from E.apply_symm_apply _]
-      exact hrel)
-    have hzfst : z.1 = 0 := by
-      have hfst := congrArg Prod.fst heq
-      change rate (A.symm p) * z.1 = -μ p * z.1 at hfst
-      have := (hpos p hp).1
-      have := hpositive _ (hVU hp)
-      nlinarith
-    have hzsnd : z.2 ≠ 0 := by
-      intro hz
-      have hz0 : z = 0 := Prod.ext hzfst hz
-      have hh : (0, 1) = (0 : ℝ × ℝ) := by
-        simpa only [z, ContinuousLinearEquiv.apply_symm_apply, map_zero] using congrArg E hz0
-      exact one_ne_zero (congrArg Prod.snd hh)
-    have hEz : z.2 • E (0, 1) = (0, 1) := by
-      rw [← map_smul]
-      have hz : z.2 • ((0 : ℝ), (1 : ℝ)) = z := by ext <;> simp [hzfst]
-      rw [hz]
-      exact E.apply_symm_apply _
-    have hfst : (E (0, 1)).1 = 0 := by
-      have hh := congrArg Prod.fst hEz
-      change z.2 * (E (0, 1)).1 = 0 at hh
-      exact (mul_eq_zero.mp hh).resolve_left hzsnd
-    have hsnd : (E (0, 1)).2 ≠ 0 := by
-      intro hz
-      have hh := congrArg Prod.snd hEz
-      simp [hz] at hh
+    obtain ⟨hfst, hsnd⟩ := unstable_tangent_vertical E _ (hpositive _ (hVU hp))
+      (hpos p hp).1 heig hEdiag
     simpa only [k₀, hEder, ContinuousLinearEquiv.coe_coe] using ⟨hsnd, Prod.ext hfst rfl⟩
   have hkcont : ContinuousOn k₀ V := by
     intro p hp

@@ -343,7 +343,7 @@ lemma calculation_convexity_bound [PseudoMetricSpace X] [ProofData a q K σ₁ �
   refine le_trans ?_ (near_1_geometric_bound ht)
   calc
     _ ≤ ∑ k ∈ Finset.range n, ((2 : ENNReal) ^ (-t)) ^ k := by
-      refine Finset.sum_le_sum fun k mk ↦ pow_le_pow_left' ?_ k
+      refine Finset.sum_le_sum fun k mk ↦ pow_le_pow_left ?_ k
       rw [ENNReal.rpow_neg, ENNReal.rpow_neg, ENNReal.inv_le_inv]
       refine ENNReal.rpow_le_rpow ?_ ht.1
       unfold defaultD

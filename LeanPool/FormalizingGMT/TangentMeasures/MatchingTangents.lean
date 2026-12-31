@@ -148,7 +148,7 @@ lemma eventually_measure_ball_le_two_mul_inter
     have heq : (1 : ℝ≥0∞) / 2 * μ (ball a s) = μ (ball a s) / 2 := by
       rw [div_eq_mul_inv, div_eq_mul_inv, one_mul, mul_comm]
     rwa [heq] at hs
-  have hhalffin : μ (ball a s) / 2 ≠ ∞ := by simp [ENNReal.div_eq_top, hytop]
+  have hhalffin : μ (ball a s) / 2 ≠ ∞ := by simp [ENNReal.div_eq_top_iff, hytop]
   have hkey : μ (ball a s) / 2 ≤ μ (ball a s ∩ B) := by
     have h1 : μ (ball a s) / 2 + μ (ball a s) / 2
         ≤ μ (ball a s ∩ B) + μ (ball a s) / 2 := by

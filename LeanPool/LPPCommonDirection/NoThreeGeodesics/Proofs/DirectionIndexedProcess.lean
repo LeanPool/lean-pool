@@ -50,12 +50,12 @@ common event (`eq:app-dirindex`). -/
 theorem exists_direction_indexed_busemann_process
     (μ : Measure ℝ) [IsProbabilityMeasure μ]
     (hμ : NotAPointMass μ) (hmoment : HasAbsoluteMomentAbove μ 2)
-    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.1) :
+    (g : DifferentiableShape) (hShape : IsShapeFunction μ g.val) :
     Nonempty (DirectionIndexedBusemannProcess μ g) := by
   obtain ⟨Bm, Bp, hAgreement, hClass, hMean, hWithin, hCross, hLimits,
       hRealization, hUnique, ι, hι, hJoint⟩ :=
     LPP.GeodesicGeometry.exists_unique_jointly_measurable_directional_process
-      μ hμ hmoment g.1 hShape
+      μ hμ hmoment g.val hShape
   -- The recovering fields, means, order, and limits define the tilt-indexed process.
   have hTiltProcess : IsTiltIndexedBusemannProcess μ Bm Bp :=
     ⟨hAgreement, hClass, hMean, hWithin, hCross, hLimits⟩
@@ -67,15 +67,15 @@ theorem exists_direction_indexed_busemann_process
   have hSameIndex (ξ : Direction) : ι ξ false = ι ξ true := by
     apply Subtype.ext
     calc
-      (ι ξ false).val = (oneSidedSupportTilt μ g.1 hShape ξ false).val := hι ξ false
+      (ι ξ false).val = (oneSidedSupportTilt μ g.val hShape ξ false).val := hι ξ false
       _ = directionTilt g ξ := hGradient ξ false
-      _ = (oneSidedSupportTilt μ g.1 hShape ξ true).val := (hGradient ξ true).symm
+      _ = (oneSidedSupportTilt μ g.val hShape ξ true).val := (hGradient ξ true).symm
       _ = (ι ξ true).val := (hι ξ true).symm
   let B : Direction → Bool → WeightEnvironment → LatticeField := fun ξ plusBranch ω x y =>
     LPP.GeodesicGeometry.directionalBusemannField Bm Bp ι ξ plusBranch x y ω
   obtain ⟨C, hCMeas, hCFull, hCShift, hCCov, hCAdd, hCRecovery, _, _⟩ :=
     LPP.GeodesicGeometry.Canonical.exists_directional_common_event
-      μ hμ hmoment g.1 hShape Bm Bp hTiltProcess ι hι
+      μ hμ hmoment g.val hShape Bm Bp hTiltProcess ι hι
   -- The two sign fields use the same canonical tilt at every direction.
   have hTiltEq (ξ : Direction) : (ι ξ false).val = directionTilt g ξ :=
     (hι ξ false).trans (hGradient ξ false)

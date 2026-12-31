@@ -62,8 +62,8 @@ theorem windowFourierModeShift_windowPoint {a b : ℝ} (hab : a < b)
             ring
       _ = _ := by field_simp
   rw [harg]
-  change fourier (k 0) ((AddCircle.equivIoc (1 : ℝ) 0 (y 0) : ℝ) : UnitAddCircle) *
-      ∏ i : Fin 3, fourier (k i.succ) (y i.succ) = _
+  change AddCircle.fourier (k 0) ((AddCircle.equivIoc (1 : ℝ) 0 (y 0) : ℝ) : UnitAddCircle) *
+      ∏ i : Fin 3, AddCircle.fourier (k i.succ) (y i.succ) = _
   simp only [ContinuousMap.coe_mk, Fin.prod_univ_succ]
   rw [AddCircle.coe_equivIoc (p := (1 : ℝ)) (a := (0 : ℝ)) (y := y 0)]
 

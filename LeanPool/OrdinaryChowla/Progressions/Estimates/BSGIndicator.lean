@@ -66,7 +66,8 @@ lemma indicator_one_apply_ne_zero : 𝟭_[s, M₀] a ≠ 0 ↔ a ∈ s := by
   simp [funext_iff, _root_.Set.eq_empty_iff_forall_notMem]
 
 lemma indicator_one_ne_zero : 𝟭_[s, M₀] ≠ 0 ↔
-    s.Nonempty := by simp [_root_.Set.nonempty_iff_ne_empty]
+    s.Nonempty := by
+  exact (not_congr indicator_one_eq_zero).trans _root_.Set.ne_empty_iff_nonempty
 
 variable (M₀) in
 @[simp high] lemma support_indicator_one : 𝟭_[s, M₀].support = s := by

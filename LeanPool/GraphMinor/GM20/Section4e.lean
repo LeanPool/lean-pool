@@ -60,7 +60,7 @@ theorem sameComponent_of_forall_adj {K H : (⊤ : SimpleGraph α).Subgraph} (hv 
     sameComponent H p q := by
   obtain ⟨hp, hq, hr⟩ := sameComponent_iff.mp hpq
   rw [SimpleGraph.reachable_iff_reflTransGen] at hr
-  suffices ∀ y : K.verts, Relation.ReflTransGen K.coe.Adj ⟨p, hp⟩ y → sameComponent H p y.1 from
+  suffices ∀ y : K.verts, Relation.ReflTransGen K.coe.Adj ⟨p, hp⟩ y → sameComponent H p y.val from
     this ⟨q, hq⟩ hr
   intro y hy
   induction hy with
@@ -220,8 +220,8 @@ theorem simulated_of_pieces {Ω₁ : Type*} [Preorder Ω] [Preorder Ω₁] {N : 
       exact hP'.end_mem_roots hee hg h₁
     · have h₂ := hc.2.2.2
       rwa [Patchwork.restrict_Δ (hP.le _ he) hfA, Patchwork.restrict_Δ (hP'.le _ hee) hg] at h₂
-  have hpos : ∀ e ∈ S.G.edgeSet, ∀ (i : Fin N) (x y : α), (A e).roots[i.1]? = some x →
-      (A' (ηe e)).roots[i.1]? = some y → y ∈ ηv x := by
+  have hpos : ∀ e ∈ S.G.edgeSet, ∀ (i : Fin N) (x y : α), (A e).roots[i.val]? = some x →
+      (A' (ηe e)).roots[i.val]? = some y → y ∈ ηv x := by
     intro e he i x y hx hy
     have hd : e ∈ S.dom := hP.dom_S ▸ he
     have hee := hex.edge_mem e he
@@ -229,7 +229,7 @@ theorem simulated_of_pieces {Ω₁ : Type*} [Preorder Ω] [Preorder Ω₁] {N : 
     rw [hP'.roots_A _ hee] at hy
     obtain ⟨h₁, h₂⟩ := List.getElem?_eq_some_iff.mp hx
     obtain ⟨h₁', h₂'⟩ := List.getElem?_eq_some_iff.mp hy
-    have := hex.μ_mem e hd i.1 h₁ h₁'
+    have := hex.μ_mem e hd i.val h₁ h₁'
     rwa [h₂, h₂'] at this
   let ηe₂ : β → β := fun f ↦ G (pc f) f
   have himg : ∀ f ∈ Q.G.edgeSet, ηe₂ f ∈ (A' (ηe (pc f))).edgeSet := by

@@ -135,8 +135,8 @@ theorem measurePreserving_array_of_stabilizes {Ω : Type*} [MeasurableSpace Ω]
         change f n x i ∈ s ↔ g x i ∈ s
         rw [hn])
   refine ⟨hg, Measure.eq_infinitePi _ fun s t ht => ?_⟩
-  have hst : MeasurableSet (Set.pi (s : Set I) t) := .pi s.countable_toSet fun i _ => ht i
-  rw [Measure.map_apply hg hst, ← Measure.infinitePi_pi (fun _ : I => ν) (fun i _ => ht i)]
+  have hst : MeasurableSet (Set.pi (s : Set I) t) := .pi s.countable_toSet ht
+  rw [Measure.map_apply hg hst, ← Measure.infinitePi_pi (fun _ : I => ν) ht]
   have he (x : Ω) : ∀ᶠ n in atTop, f n x ∈ Set.pi (s : Set I) t ↔
       g x ∈ Set.pi (s : Set I) t := by
     refine (s.eventually_all.mpr fun i _ => h x i).mono fun n hn => ?_

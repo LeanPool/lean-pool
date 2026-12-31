@@ -105,7 +105,7 @@ theorem restrict_successProb (c : ProductStateCode E n K) (G : Finset (Fin K)) (
     (c.restrict G).successProb k = c.successProb (G.equivFin.symm k) := by
   classical
   set M₀ : Fin K := (G.equivFin.symm k : Fin K) with hM₀def
-  have hM₀mem : M₀ ∈ G := (G.equivFin.symm k).2
+  have hM₀mem : M₀ ∈ G := (G.equivFin.symm k).property
   -- The coarse-graining outcome map used by `restrict`.
   set gmap : Option (Fin K) → Option (Fin G.card) := fun o =>
     match o with
@@ -196,7 +196,7 @@ theorem exists_expurgated [NeZero K] (c : ProductStateCode E n K) :
   rw [ProductStateCode.maxError]
   refine Real.iSup_le (fun k => ?_) (by have := c.avgError_nonneg; linarith)
   rw [restrict_errorProb]
-  exact hGprop _ (G.equivFin.symm k).2
+  exact hGprop _ (G.equivFin.symm k).property
 
 /-- **Truncation of a product-state code to its first `m` messages** (`m ≤ K`).  The subcode
 `c.truncate h` has message set `Fin m`, encodes message `k` as `c`'s message `Fin.castLE h k`, and
@@ -244,7 +244,7 @@ theorem truncate_successProb (c : ProductStateCode E n K) {m : ℕ} (h : m ≤ K
         · rw [dite_eq_right hM]
           simp only [reduceCtorEq, Option.some.injEq, false_iff]
           rintro rfl
-          exact hM (by simp only [Fin.val_castLE]; exact k.2)
+          exact hM (by simp only [Fin.val_castLE]; exact k.isLt)
   exact Measurement.coarseGrain_bornProb_of_filter_eq_singleton c.decoder gmap
     (c.outputCodeword (Fin.castLE h k)) (some k) (some (Fin.castLE h k)) hfib
 

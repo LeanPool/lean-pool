@@ -51,7 +51,7 @@ theorem memLp_polynomially_bounded_gaussian {f : ℝ → ℝ}
     convert (memLp_const (1 : ℝ)).add hnorm using 1
     funext x
     simp [id]
-  have hpow := hbase.norm_rpow_div q
+  have hpow := hbase.norm_rpow_div (Or.inr hq0) hqtop
   have hpq : p * q / q = p := by
     rw [ENNReal.mul_div_cancel_right hq0 hqtop]
   rw [hpq] at hpow

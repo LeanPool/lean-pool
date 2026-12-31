@@ -30,8 +30,8 @@ open DoubleJones ThomasPlank
 def gluing : DoubleJones.Data ThomasPlank where
   H := {y | y.val.2 = ∞}
   K := {y | y.val.1 = ∞}
-  closedH := isClosed_singleton.preimage (continuous_snd.comp continuous_subtype_val)
-  closedK := isClosed_singleton.preimage (continuous_fst.comp continuous_subtype_val)
+  closedH := isClosed_singleton.preimage (continuous_snd.comp continuous_subtypeVal)
+  closedK := isClosed_singleton.preimage (continuous_fst.comp continuous_subtypeVal)
   disjoint := disjoint_left.mpr fun y hh hk ↦ y.property (Prod.ext hk hh)
 
 /-- The two-ended Thomas corkscrew. -/
@@ -187,7 +187,7 @@ theorem metacompactSpace : MetacompactSpace Space := by
       | infty => simp
       | coe a =>
         have ha : Continuous (fun y : ThomasPlank ↦ y.val.1) :=
-          continuous_fst.comp continuous_subtype_val
+          continuous_fst.comp continuous_subtypeVal
         convert (FortSpaces.isOpen_singleton_coe a).preimage ha using 1
         ext y
         exact ⟨fun h ↦ h (coe_ne_infty a), fun h _ ↦ h⟩
@@ -196,7 +196,7 @@ theorem metacompactSpace : MetacompactSpace Space := by
       | infty => simp
       | coe b =>
         have hb : Continuous (fun y : ThomasPlank ↦ y.val.2) :=
-          continuous_snd.comp continuous_subtype_val
+          continuous_snd.comp continuous_subtypeVal
         convert (FortSpaces.isOpen_singleton_coe b).preimage hb using 1
         ext y
         exact ⟨fun h ↦ h (coe_ne_infty b), fun h _ ↦ h⟩

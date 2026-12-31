@@ -168,19 +168,19 @@ def B : Walks.Base X.p X.κ X.w X.Wout Cerr := X.W.base X.hF X.hd X.hκ X.hκ' X
 def M : Sys X.p := AlignM.sys hS hBJ X.a X.p X.φ X.Mo
 
 /-- the number of non-trivial time-`t` segments -/
-def tl (t : ℕ) (ℓ : X.B.Leaf) : ℕ := tlen X.Z t ℓ.1
+def tl (t : ℕ) (ℓ : X.B.Leaf) : ℕ := tlen X.Z t ℓ.val
 
 /-- the `n`-th non-trivial time-`t` segment, in the model -/
-def ts (t : ℕ) (ℓ : X.B.Leaf) (n : ℕ) : C(I, X.M.S) := tseg X.Z X.a (X.kk (8 * X.p)) t ℓ.1 n
+def ts (t : ℕ) (ℓ : X.B.Leaf) (n : ℕ) : C(I, X.M.S) := tseg X.Z X.a (X.kk (8 * X.p)) t ℓ.val n
 
 /-- its heights -/
-def tp (t : ℕ) (ℓ : X.B.Leaf) (n : ℕ) : Set ℝ := tpiece X.Z t ℓ.1 n
+def tp (t : ℕ) (ℓ : X.B.Leaf) (n : ℕ) : Set ℝ := tpiece X.Z t ℓ.val n
 
 /-- the mark of an arc -/
 def mark (α : X.B.Arc) : C(I, X.M.S) := AlignM.mk X.x α
 
 /-- the arc of a leaf -/
-def arc (ℓ : X.B.Leaf) : X.B.Arc := (ℓ.1.1, true)
+def arc (ℓ : X.B.Leaf) : X.B.Arc := (ℓ.val.1, true)
 
 
 /-! ## The hypotheses: the parts that other files prove -/
@@ -188,7 +188,7 @@ def arc (ℓ : X.B.Leaf) : X.B.Arc := (ℓ.1.1, true)
 /-- The prolonged paths are embedded. To be proved here. -/
 def InjH : Prop :=
   ∀ t ≤ 8 * X.p,
-    ∀ ℓ : X.B.Leaf, Hor X.B ℓ → ∀ r ∈ nruns X.Z t ℓ.1, InjOn (run X.Z ℓ.1 r.1 r.2) (Ioo 0 1)
+    ∀ ℓ : X.B.Leaf, Hor X.B ℓ → ∀ r ∈ nruns X.Z t ℓ.val, InjOn (run X.Z ℓ.val r.1 r.2) (Ioo 0 1)
 
 /--
 The field `cut`. NEW, PROVED where used (`AlignCut.cutH`; first half of the proof of Lemma 4.1);
@@ -266,11 +266,11 @@ lemma rep_spec {k : ℂ → ℂ} {A : Set ℂ} {γ : ℝ → ℂ} (h : ∃ x, Al
   rw [rep, dite_eq_left_of_eq_true (eq_true h)];
   exact h.choose_spec
 
-lemma hor_some {ℓ : X.B.Leaf} (hor : Hor X.B ℓ) : (X.Z.tgt ℓ.1 (X.Z.N ℓ.1 - 1)).isSome := by
-  have hN := X.Z.N_pos ℓ.1 ℓ.2
+lemma hor_some {ℓ : X.B.Leaf} (hor : Hor X.B ℓ) : (X.Z.tgt ℓ.val (X.Z.N ℓ.val - 1)).isSome := by
+  have hN := X.Z.N_pos ℓ.val ℓ.property
   obtain ⟨i, hi⟩ := hor
-  have h4 : X.Z.sTgt (X.Z.cls ℓ.1 (X.Z.N ℓ.1 - 1)) = some (X.R.prim (by simp) i) := hi
-  rw [X.Z.sTgt_cls X.T X.H ℓ.2 (by omega)] at h4; rw [h4]; rfl
+  have h4 : X.Z.sTgt (X.Z.cls ℓ.val (X.Z.N ℓ.val - 1)) = some (X.R.prim (by simp) i) := hi
+  rw [X.Z.sTgt_cls X.T X.H ℓ.property (by omega)] at h4; rw [h4]; rfl
 
 lemma lands (t : ℕ) : AlignM.Lands (AlignM.DT X.a X.p t) :=
   AlignM.lands hS hBJ X.Mo
@@ -281,7 +281,7 @@ theorem tseg_arc (hDC : Pseudo.DiskChart) (hI : X.InjH) :
   by
   intro t ht ℓ hℓ j hj
   have hm := nrun_mem X.Z hj
-  obtain ⟨h1, h2⟩ := X.Z.run_path X.T X.H hDC ℓ.2 (X.hor_some hℓ) ht (nrun_runs X.Z hj)
+  obtain ⟨h1, h2⟩ := X.Z.run_path X.T X.H hDC ℓ.property (X.hor_some hℓ) ht (nrun_runs X.Z hj)
   have Y := X.hmk.idn (8 * X.p) le_rfl t ht
   exact
     AlignM.harc hS hBJ X.φ X.Mo Y h1 h2 (hI t ht ℓ hℓ _ hm) (nrun_not_triv X.Z hj)
@@ -318,8 +318,8 @@ def align (hDC : Pseudo.DiskChart) (hI : X.InjH) (hC : X.CutH) (hW0 : X.Whole0)
   tseg := X.ts
   tpiece := X.tp
   tpiece_meas t ℓ n := by unfold Act.tp tpiece; split_ifs <;> measurability
-  tpiece_sub t ℓ n := tpiece_sub' X.Z ℓ.2 n
-  tpiece_disj t ℓ n n' hn hn' hne := tpiece_disj' X.Z ℓ.2 hn hn' hne
+  tpiece_sub t ℓ n := tpiece_sub' X.Z ℓ.property n
+  tpiece_disj t ℓ n n' hn hn' hne := tpiece_disj' X.Z ℓ.property hn hn' hne
   tseg_arc := X.tseg_arc hDC hI
   same := X.same hDC
   cut := hC

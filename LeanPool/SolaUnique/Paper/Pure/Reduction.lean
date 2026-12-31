@@ -64,7 +64,7 @@ private theorem reduction_pairing_unique {P : Problem}
           ContDiff ℝ ∞ φ ∧ HasCompactSupport φ ∧ tsupport φ ⊆ (Ω : Set E) ∧
           s.value =ᵐ[mΩ] φ ∧
           (fun x => WithLp.ofLp (s.grad x)) =ᵐ[mΩ]
-            fun x i => fderiv ℝ φ x (Pi.single i 1)} : Submodule ℝ W) : Set W) := w.2
+            fun x i => fderiv ℝ φ x (Pi.single i 1)} : Submodule ℝ W) : Set W) := w.property
       obtain ⟨s, hs, hlim⟩ := mem_closure_iff_seq_limit.1 hw
       let z (j : ℕ) : ↥(Problem.dirichlet.testSubmodule Ω p) :=
         ⟨s j, Submodule.le_topologicalClosure _ (hs j)⟩

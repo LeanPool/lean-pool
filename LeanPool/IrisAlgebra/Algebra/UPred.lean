@@ -163,7 +163,8 @@ instance instUPredOFunctorContractive [URFunctorContractive F] : COFE.OFunctorCo
     F) where
   map_contractive.1 {n x y} HKL P m a Hmn Ha := by
     refine uPred_ne (P := P) <|
-      ((URFunctorContractive.map_contractive.1 (x := (x.snd, x.fst)) (y := (y.snd, y.fst))) ?_
+      ((URFunctorContractive.map_contractive.distLater_dist (x := (x.snd, x.fst)) (y :=
+          (y.snd, y.fst))) ?_
           a).le Hmn
     exact fun m Hm => ⟨(HKL m Hm).2, (HKL m Hm).1⟩
 

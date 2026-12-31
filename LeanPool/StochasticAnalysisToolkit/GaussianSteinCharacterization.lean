@@ -5,7 +5,7 @@ Authors: Michel Hua
 -/
 module
 
-public import TauCeti.Probability.Distributions.Gaussian.IntegrationByParts
+public import TauCeti.Probability.Distributions.Gaussian.IntegrationByParts.Basic
 public import Mathlib.MeasureTheory.Measure.CharacteristicFunction.TaylorExpansion
 
 /-!

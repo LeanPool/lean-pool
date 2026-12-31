@@ -44,8 +44,8 @@ private theorem threshold_bernoulli (p : unitInterval) :
       simp only [mem_inter_iff, mem_Iic, mem_Icc]
       constructor
       · intro h; exact ⟨h.2.1, h.1⟩
-      · intro h; exact ⟨h.2, h.1, h.2.trans p.2.2⟩
-    rw [heq, Real.volume_Icc, sub_zero, ENNReal.toReal_ofReal p.2.1]
+      · intro h; exact ⟨h.2, h.1, h.2.trans p.property.2⟩
+    rw [heq, Real.volume_Icc, sub_zero, ENNReal.toReal_ofReal p.property.1]
   have h := hasLaw_indicator_one_bernoulliMeasure (M := ℝ)
     (P := volume.restrict (Icc (0 : ℝ) 1)) (s := Iic (p : ℝ)) measurableSet_Iic.nullMeasurableSet
   have heq : (Iic (p : ℝ)).indicator (1 : ℝ → ℝ) =

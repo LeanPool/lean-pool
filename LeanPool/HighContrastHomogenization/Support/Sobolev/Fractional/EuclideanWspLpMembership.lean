@@ -82,7 +82,7 @@ private theorem aestronglyMeasurable_cubeEuclideanWspKernel_of_memLp
     simpa only [euclideanDist, euclideanNorm_eq_norm_ofVec] using hh.norm
   have hDmeas : MeasurableSet D := isClosed_diagonal.measurableSet.compl
   have hscalar : AEStronglyMeasurable (fun z : Vec d × Vec d =>
-      euclideanDist z.1 z.2 ^ (-(s.1 + (d : ℝ) / p.exponent.toReal)))
+      euclideanDist z.1 z.2 ^ (-(s.val + (d : ℝ) / p.exponent.toReal)))
       (μ.restrict D) := by
     exact (hdist.continuousOn.rpow_const fun z hz => Or.inl (by
       intro hzero
@@ -123,7 +123,8 @@ theorem memCubeEuclideanWsp_of_memLp_of_eSeminorm_lt_top
     rw [hkernel]
     exact MemLp.zero
   · let : NeZero d := ⟨hd⟩
-    exact hsemi
+    exact memCubeEuclideanWsp_iff.mpr
+      ⟨aestronglyMeasurable_of_eLpNorm_lt_top hsemi, hsemi⟩
 
 end
 

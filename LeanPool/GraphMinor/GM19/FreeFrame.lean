@@ -280,19 +280,20 @@ theorem wellBehaved_S4 (hS : IsSurface S) {K : Drawing S} (hF : IsFeature χ.Φ 
     (hcount : (∃ s ∈ χ.Φ.longSides, s ∩ (ψ '' connectedComponent y) ⊆ K.U) ∨
       K.V.ncard < (χ.Φ.V ∩ ((ψ '' connectedComponent y)ᶜ ∪ K.U)).ncard)
     (hO : IsOrientableSurface (connectedComponent y) → IsOrientableSurface S) :
-    IsWellBehavedPlaces {X | IsCutPlace χ K (fun x : connectedComponent y ↦ ψ x.1) l m X ∧ X.P ∈ 𝒮}
+    IsWellBehavedPlaces {X | IsCutPlace χ K (fun x : connectedComponent y ↦ ψ x.val) l m X ∧
+        X.P ∈ 𝒮}
       := by
   have : Nonempty (connectedComponent y) := ⟨⟨y, mem_connectedComponent⟩⟩
-  have hr : range (fun x : connectedComponent y ↦ ψ x.1) = ψ '' connectedComponent y := by
+  have hr : range (fun x : connectedComponent y ↦ ψ x.val) = ψ '' connectedComponent y := by
     ext z
     simp
-  apply wellBehaved_of_fragment (fun x : connectedComponent y ↦ ψ x.1) hF l m a₀
+  apply wellBehaved_of_fragment (fun x : connectedComponent y ↦ ψ x.val) hF l m a₀
     (fun a b hab hoff ↦ Subtype.ext (hψ.2.2.1 hoff (fun h ↦ hoff (hab ▸ h)) hab))
     (fun X hX ↦ frameData_of_cut hS X.P.fits hX.inter hlines hY hψ hsheet y)
   intro seq hq h flip hflip
   set D := fun i ↦ frameData_of_cut hS (seq i).P.fits (h i).inter hlines hY hψ hsheet y with hDdef
   have hnb := hS4 _ (fragScheme χ a₀ (D 0) hF flip) (fragScheme_isRefinement (D 0) hF flip a₀ hhom
-    (fun a b hab ↦ Subtype.ext (hinj a.2 b.2 hab)) (by rw [hr]; exact hconn)
+    (fun a b hab ↦ Subtype.ext (hinj a.property b.property hab)) (by rw [hr]; exact hconn)
       (by rw [hr]; exact hcount))
   have hsim := frag_similarly hcl hS hF a₀ (D 0) (fun i ↦ (seq i).P) hq D (fun i ↦
     (h i).anchored) flip hO

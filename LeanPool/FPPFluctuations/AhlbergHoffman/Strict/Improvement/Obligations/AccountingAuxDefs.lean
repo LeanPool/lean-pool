@@ -81,7 +81,8 @@ def transverse (isB : Bool) (z : ℤ × ℤ) : ℤ := cond isB z.1 z.2
 noncomputable def centerCost (π : RoadPair P g n) (ℓ ℓ' : Bool × ℤ) (x : World π.U (Bool × ℤ)) (a a'
 : ℤ)
     (x₀ y₀ : ℝ)
-    (γ : grid.Walk ((copyWalk π (gridRoad g n 0 ℓ) x).1.1 a) ((copyWalk π (gridRoad g n 0 ℓ') x).1.1
+    (γ : grid.Walk ((copyWalk π (gridRoad g n 0 ℓ) x).val.1 a)
+        ((copyWalk π (gridRoad g n 0 ℓ') x).val.1
     a')) : ℝ :=
   correctedCost π (gridRoad g n 0 ℓ) x x₀ (a : ℝ) + walkExcess f.h n x.1 γ +
     gaugeAt π (gridRoad g n 0 ℓ) x (a : ℝ) - gaugeAt π (gridRoad g n 0 ℓ') x (a' : ℝ) +
@@ -157,12 +158,15 @@ def RouteBound : Prop :=
       letI : MeasurableSpace (World π.U (Bool × ℤ)) := worldMeasurableSpace π.U (Bool × ℤ)
       ∀ᵐ w ∂(worldLaw P π.U (Bool × ℤ)),
         ∀ (ℓ ℓ' : Bool × ℤ) (a a' : ℤ) (x₀ y₀ : ℝ)
-          (γ : grid.Walk ((copyWalk π (gridRoad g n 0 ℓ) w).1.1 a) ((copyWalk π (gridRoad g n 0 ℓ')
-          w).1.1 a')),
+          (γ : grid.Walk ((copyWalk π (gridRoad g n 0 ℓ) w).val.1 a)
+              ((copyWalk π (gridRoad g n 0 ℓ')
+          w).val.1 a')),
           (∀ v ∈ γ.support, ∀ i : Fin 2,
             |abCoord g ((1 / (n : ℝ)) • toPlane v) i - cellCoord z i| ≤ 3 * (ap.K : ℝ)) →
-          |(copyWalk π (gridRoad g n 0 ℓ) w).1.2 x₀ - (copyWalk π (gridRoad g n 0 ℓ) w).1.2 a| ≤ 3 →
-          |(copyWalk π (gridRoad g n 0 ℓ') w).1.2 y₀ - (copyWalk π (gridRoad g n 0 ℓ') w).1.2 a'| ≤
+          |(copyWalk π (gridRoad g n 0 ℓ) w).val.2 x₀ - (copyWalk π (gridRoad g n 0 ℓ) w).val.2 a| ≤
+              3 →
+          |(copyWalk π (gridRoad g n 0 ℓ') w).val.2 y₀ - (copyWalk π (gridRoad g n 0 ℓ') w).val.2
+              a'| ≤
           3 →
           (|(ℓ.2 : ℝ) - (transverse ℓ.1 z : ℝ)| ≤ 3 * (ap.K : ℝ) + 1 ∧
             |(ℓ'.2 : ℝ) - (transverse ℓ'.1 z : ℝ)| ≤ 3 * (ap.K : ℝ) + 1) ∧
@@ -184,28 +188,34 @@ def CenterCostLocal : Prop :=
       letI : MeasurableSpace (World π.U (Bool × ℤ)) := worldMeasurableSpace π.U (Bool × ℤ)
       ∀ᵐ x ∂(worldLaw P π.U (Bool × ℤ)), ∀ᵐ y ∂(worldLaw P π.U (Bool × ℤ)),
         ∀ (ℓ ℓ' : Bool × ℤ) (a a' : ℤ) (x₀ y₀ : ℝ)
-          (γ : grid.Walk ((copyWalk π (gridRoad g n 0 ℓ) x).1.1 a) ((copyWalk π (gridRoad g n 0 ℓ')
-          x).1.1 a')),
+          (γ : grid.Walk ((copyWalk π (gridRoad g n 0 ℓ) x).val.1 a)
+              ((copyWalk π (gridRoad g n 0 ℓ')
+          x).val.1 a')),
           (∀ v ∈ γ.support, ∀ i : Fin 2,
             |abCoord g ((1 / (n : ℝ)) • toPlane v) i - cellCoord z i| ≤ 3 * (ap.K : ℝ)) →
-          |(copyWalk π (gridRoad g n 0 ℓ) x).1.2 x₀ - (copyWalk π (gridRoad g n 0 ℓ) x).1.2 a| ≤ 3 →
-          |(copyWalk π (gridRoad g n 0 ℓ') x).1.2 y₀ - (copyWalk π (gridRoad g n 0 ℓ') x).1.2 a'| ≤
+          |(copyWalk π (gridRoad g n 0 ℓ) x).val.2 x₀ - (copyWalk π (gridRoad g n 0 ℓ) x).val.2 a| ≤
+              3 →
+          |(copyWalk π (gridRoad g n 0 ℓ') x).val.2 y₀ - (copyWalk π (gridRoad g n 0 ℓ') x).val.2
+              a'| ≤
           3 →
           ∃ (a₁ a₁' : ℤ) (x₁ y₁ : ℝ)
             (γ₁ : grid.Walk ((copyWalk π (gridRoad g n 0 ℓ) (mergeWorld (observationRegion g n
-            ap.rObs z) x y)).1.1 a₁)
+            ap.rObs z) x y)).val.1 a₁)
               ((copyWalk π (gridRoad g n 0 ℓ') (mergeWorld (observationRegion g n ap.rObs z) x
-              y)).1.1 a₁')),
+              y)).val.1 a₁')),
             (∀ v ∈ γ₁.support, ∀ i : Fin 2,
               |abCoord g ((1 / (n : ℝ)) • toPlane v) i - cellCoord z i| ≤ 3 * (ap.K : ℝ)) ∧
-            |(copyWalk π (gridRoad g n 0 ℓ) (mergeWorld (observationRegion g n ap.rObs z) x y)).1.2
+            |(copyWalk π (gridRoad g n 0 ℓ) (mergeWorld (observationRegion g n ap.rObs z) x
+                y)).val.2
             x₁ -
-              (copyWalk π (gridRoad g n 0 ℓ) (mergeWorld (observationRegion g n ap.rObs z) x y)).1.2
+              (copyWalk π (gridRoad g n 0 ℓ) (mergeWorld (observationRegion g n ap.rObs z) x
+                  y)).val.2
               a₁| ≤ 3 ∧
-            |(copyWalk π (gridRoad g n 0 ℓ') (mergeWorld (observationRegion g n ap.rObs z) x y)).1.2
+            |(copyWalk π (gridRoad g n 0 ℓ') (mergeWorld (observationRegion g n ap.rObs z) x
+                y)).val.2
             y₁ -
               (copyWalk π (gridRoad g n 0 ℓ') (mergeWorld (observationRegion g n ap.rObs z) x
-              y)).1.2 a₁'| ≤ 3 ∧
+              y)).val.2 a₁'| ≤ 3 ∧
             centerCost π ℓ ℓ' (mergeWorld (observationRegion g n ap.rObs z) x y) a₁ a₁' x₁ y₁ γ₁ =
               centerCost π ℓ ℓ' x a a' x₀ y₀ γ
 
@@ -306,13 +316,15 @@ theorem accounting_of_parts
           letI : MeasurableSpace (World π.U (Bool × ℤ)) := worldMeasurableSpace π.U (Bool × ℤ)
           ∀ᵐ x ∂(worldLaw P π.U (Bool × ℤ)),
             ∀ (ℓ ℓ' : Bool × ℤ) (a a' : ℤ) (x₀ y₀ : ℝ)
-              (γ : grid.Walk ((copyWalk π (gridRoad g n 0 ℓ) x).1.1 a)
-                ((copyWalk π (gridRoad g n 0 ℓ') x).1.1 a')),
+              (γ : grid.Walk ((copyWalk π (gridRoad g n 0 ℓ) x).val.1 a)
+                ((copyWalk π (gridRoad g n 0 ℓ') x).val.1 a')),
               (∀ v ∈ γ.support, ∀ i : Fin 2,
                 |abCoord g ((1 / (n : ℝ)) • toPlane v) i - cellCoord z i| ≤ 3 * (ap.K : ℝ)) →
-              |(copyWalk π (gridRoad g n 0 ℓ) x).1.2 x₀ - (copyWalk π (gridRoad g n 0 ℓ) x).1.2 a| ≤
+              |(copyWalk π (gridRoad g n 0 ℓ) x).val.2 x₀ - (copyWalk π (gridRoad g n 0 ℓ) x).val.2
+                  a| ≤
               3 →
-              |(copyWalk π (gridRoad g n 0 ℓ') x).1.2 y₀ - (copyWalk π (gridRoad g n 0 ℓ') x).1.2
+              |(copyWalk π (gridRoad g n 0 ℓ') x).val.2 y₀ - (copyWalk π
+                  (gridRoad g n 0 ℓ') x).val.2
               a'| ≤ 3 →
               max (-((correctedCost π (gridRoad g n 0 ℓ) x x₀ (a : ℝ) + walkExcess f.h n x.1 γ +
                   gaugeAt π (gridRoad g n 0 ℓ) x (a : ℝ) - gaugeAt π (gridRoad g n 0 ℓ') x (a' : ℝ)
@@ -355,14 +367,14 @@ theorem accounting_of_parts
   have hA := h₃ n hq3 hN₃ π z
   have hA' : ∀ᵐ x ∂(worldLaw P π.U (Bool × ℤ)), ∀ᵐ y ∂(worldLaw P π.U (Bool × ℤ)),
       ∀ (ℓ ℓ' : Bool × ℤ) (a a' : ℤ) (x₀ y₀ : ℝ)
-        (γ : grid.Walk ((copyWalk π (gridRoad g n 0 ℓ) (mergeWorld I x y)).1.1 a)
-          ((copyWalk π (gridRoad g n 0 ℓ') (mergeWorld I x y)).1.1 a')),
+        (γ : grid.Walk ((copyWalk π (gridRoad g n 0 ℓ) (mergeWorld I x y)).val.1 a)
+          ((copyWalk π (gridRoad g n 0 ℓ') (mergeWorld I x y)).val.1 a')),
         (∀ v ∈ γ.support, ∀ i : Fin 2,
           |abCoord g ((1 / (n : ℝ)) • toPlane v) i - cellCoord z i| ≤ 3 * (ap.K : ℝ)) →
-        |(copyWalk π (gridRoad g n 0 ℓ) (mergeWorld I x y)).1.2 x₀ -
-          (copyWalk π (gridRoad g n 0 ℓ) (mergeWorld I x y)).1.2 a| ≤ 3 →
-        |(copyWalk π (gridRoad g n 0 ℓ') (mergeWorld I x y)).1.2 y₀ -
-          (copyWalk π (gridRoad g n 0 ℓ') (mergeWorld I x y)).1.2 a'| ≤ 3 →
+        |(copyWalk π (gridRoad g n 0 ℓ) (mergeWorld I x y)).val.2 x₀ -
+          (copyWalk π (gridRoad g n 0 ℓ) (mergeWorld I x y)).val.2 a| ≤ 3 →
+        |(copyWalk π (gridRoad g n 0 ℓ') (mergeWorld I x y)).val.2 y₀ -
+          (copyWalk π (gridRoad g n 0 ℓ') (mergeWorld I x y)).val.2 a'| ≤ 3 →
         (|(ℓ.2 : ℝ) - (transverse ℓ.1 z : ℝ)| ≤ 3 * (ap.K : ℝ) + 1 ∧
           |(ℓ'.2 : ℝ) - (transverse ℓ'.1 z : ℝ)| ≤ 3 * (ap.K : ℝ) + 1) ∧
         boxExcess π ap.S z (mergeWorld I x y) ≤

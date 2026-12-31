@@ -206,10 +206,9 @@ theorem uniform_amplitude_family_of_compact_coordinate_data
         have hz' : (fun η ↦ a t w.1 w.2 η) = fun _ ↦ (0 : H) := by
           funext η
           exact hz (t, (w, η)) hw
-        rw [hz', iteratedFDeriv_fun_zero, Pi.zero_apply]
-      rw [(heq.iteratedFDeriv ℝ i).eq_of_nhds, iteratedFDeriv_fun_zero, Pi.zero_apply,
-        norm_zero]
-      exact mul_nonneg hD (by positivity)
+        rw [hz', iteratedFDeriv_fun_zero]
+      rw [(heq.iteratedFDeriv ℝ i).eq_of_nhds, iteratedFDeriv_fun_zero]
+      simpa only [norm_zero] using mul_nonneg hD (by positivity : 0 ≤ (1 + ‖ξ‖) ^ (m - (k : ℝ)))
   have habound (i j k : ℕ) : ∃ D : ℝ, 0 ≤ D ∧ ∀ t x y ξ,
       ‖amplitudeDerivative (a t) i j k x y ξ‖ ≤
         D * (1 + ‖ξ‖) ^ (m - (k : ℝ)) := by

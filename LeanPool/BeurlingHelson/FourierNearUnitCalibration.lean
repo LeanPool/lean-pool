@@ -201,7 +201,7 @@ theorem approx_tail_small (M : ℝ) (hM : 1 ≤ M) :
     linarith [hr.2.2]
   have hpow : r^n≤Real.exp (-(n:ℝ)*d/2):=by
     have hp:=pow_le_pow_left₀ hr.1 hRe n
-    rw [←Real.exp_nat_mul] at hp
+    rw [←Real.exp_natCast_mul] at hp
     convert hp using 2;ring
   have hN : 100/d*Real.log (2*M)≤(n:ℝ):=Nat.le_ceil _
   have hN' : 100*Real.log (2*M)≤(n:ℝ)*d:=by
@@ -303,7 +303,7 @@ theorem approx_budget_exp (M : ℝ) (hM : 1 ≤ M) :
     _≤(2:ℝ)^n*28^n:=mul_le_mul_of_nonneg_right h2 (by positivity)
     _=(56:ℝ)^n:=by rw [←mul_pow];norm_num
     _≤(Real.exp 56)^n:=pow_le_pow_left₀ (by norm_num) (by linarith [Real.add_one_le_exp (56:ℝ)]) n
-    _=Real.exp ((n:ℝ)*56):=(Real.exp_nat_mul 56 n).symm
+    _=Real.exp ((n:ℝ)*56):=(Real.exp_natCast_mul n 56).symm
     _≤_:=Real.exp_le_exp.mpr (by
       have h:=mul_le_mul_of_nonneg_right hn.2 (by norm_num : (0:ℝ)≤56)
       have hm : 0≤M^2*Real.log (2*M):=mul_nonneg (sq_nonneg _) (Real.log_nonneg (by linarith))

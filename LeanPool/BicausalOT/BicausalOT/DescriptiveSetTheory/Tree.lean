@@ -82,7 +82,7 @@ open scoped Classical in
 /-- The sequence obtained by choosing the smallest extendible coordinate at every step. -/
 def leftmostBranchG (F : Set (X × (ℕ → ℕ))) (x : X)
     (h₀ : (closedFiberG F x).Nonempty) (n : ℕ) : ℕ :=
-  Nat.find (exists_extNG (leftmostAuxG F x h₀ n).2)
+  Nat.find (exists_extNG (leftmostAuxG F x h₀ n).property)
 
 omit [TopologicalSpace X] in
 theorem leftmostAuxG_eq (F : Set (X × (ℕ → ℕ))) (x : X)
@@ -100,17 +100,17 @@ theorem leftmostAuxG_eq (F : Set (X × (ℕ → ℕ))) (x : X)
 /-- Choose a fiber element extending the specified finite prefix of the leftmost branch. -/
 def leftmostWitnessG (F : Set (X × (ℕ → ℕ))) (x : X)
     (h₀ : (closedFiberG F x).Nonempty) (n : ℕ) : ℕ → ℕ :=
-  (leftmostAuxG F x h₀ n).2.some
+  (leftmostAuxG F x h₀ n).property.some
 
 omit [TopologicalSpace X] in
 theorem leftmostWitnessG_mem (F : Set (X × (ℕ → ℕ))) (x : X) (h₀ n) :
     leftmostWitnessG F x h₀ n ∈ closedFiberG F x :=
-  ((leftmostAuxG F x h₀ n).2.some_mem).1
+  ((leftmostAuxG F x h₀ n).property.some_mem).1
 
 omit [TopologicalSpace X] in
 theorem leftmostWitnessG_agrees (F : Set (X × (ℕ → ℕ))) (x : X) (h₀ n i) (hi : i < n) :
     leftmostWitnessG F x h₀ n i = leftmostBranchG F x h₀ i := by
-  have := ((leftmostAuxG F x h₀ n).2.some_mem).2 i hi
+  have := ((leftmostAuxG F x h₀ n).property.some_mem).2 i hi
   rw [leftmostAuxG_eq F x h₀ n i hi] at this; exact this
 
 theorem leftmostBranchG_mem
@@ -130,7 +130,7 @@ theorem leftmostBranchG_least (F : Set (X × (ℕ → ℕ))) (x : X)
     (h₀ : (closedFiberG F x).Nonempty) (n k : ℕ)
     (hk : k < leftmostBranchG F x h₀ n) :
     ¬(fiberRestNG F x (Function.update (leftmostAuxG F x h₀ n).val n k) (n + 1)).Nonempty :=
-  Nat.find_min (exists_extNG (leftmostAuxG F x h₀ n).2) hk
+  Nat.find_min (exists_extNG (leftmostAuxG F x h₀ n).property) hk
 
 /-! ## Part III: Fiber-cylinder projections (generic domain) -/
 
@@ -189,7 +189,8 @@ theorem closedUniformizerG_cylinder_eq
         intro i hi; have := hx i hi
         simp only [closedUniformizerG, dite_eq_left hcf] at this; exact this
       constructor
-      · have := (leftmostAuxG F x hcf n).2; rw [fiberRestNG] at this
+      · have := (leftmostAuxG F x hcf n).property
+        rw [fiberRestNG] at this
         obtain ⟨y, hy_mem, hy_ext⟩ := this
         exact ⟨y, hy_mem, fun i hi =>
           (hy_ext i hi).trans ((leftmostAuxG_eq F x hcf n i hi).trans (hx' i hi))⟩
@@ -228,7 +229,7 @@ theorem closedUniformizerG_cylinder_eq
               exact hy_ext k (by omega)
             · rw [heq, Function.update_self]; exact hy_ext _ (by omega)⟩
         · by_contra hlt; rw [not_le] at hlt
-          have hspec := Nat.find_spec (exists_extNG (leftmostAuxG F x hcf j).2)
+          have hspec := Nat.find_spec (exists_extNG (leftmostAuxG F x hcf j).property)
           obtain ⟨y', hy'_mem, hy'_ext⟩ := hspec
           have hmemN : x ∈ projFiberCylNG F
               (Function.update f j (leftmostBranchG F x hcf j)) (j + 1) :=

@@ -87,7 +87,7 @@ private theorem exists_ambient_unitary_intertwining
   refine ⟨W, ?_⟩
   ext x
   simpa only [LinearMap.comp_apply, LinearIsometry.coe_toLinearMap,
-    LinearIsometryEquiv.coe_toLinearEquiv, LinearEquiv.coe_coe] using hW x
+    LinearIsometryEquiv.coe_toLinearEquiv, LinearEquiv.coe_toLinearMap] using hW x
 
 
 /-- **The adjoint form of the intertwining**, which is what the coordinate-lift
@@ -232,7 +232,7 @@ private theorem coordinateLift_unitary_factorization
     _ = UF (ιF (X (LinearMap.adjoint ιE.toLinearMap (WE.symm z)))) := by
       have hz := LinearMap.congr_fun hadj z
       simp only [LinearMap.comp_apply,
-        LinearIsometryEquiv.coe_toLinearEquiv, LinearEquiv.coe_coe] at hz
+        LinearIsometryEquiv.coe_toLinearEquiv, LinearEquiv.coe_toLinearMap] at hz
       exact congrArg (fun q => UF (ιF (X q))) hz.symm
 
 /-- Real-linear map from a singular-value coordinate vector to its rectangular
@@ -297,7 +297,7 @@ private theorem diagOp_update_neg {d : ℕ} (q : Fin d → ℝ) (j : Fin d) :
         (((𝕜 ∙ (EuclideanSpace.basisFun (Fin d) 𝕜) j)ᗮ).reflection).toLinearMap := by
   refine (EuclideanSpace.basisFun (Fin d) 𝕜).toBasis.ext fun i => ?_
   simp only [OrthonormalBasis.coe_toBasis, LinearMap.comp_apply,
-    LinearIsometryEquiv.coe_toLinearEquiv, LinearEquiv.coe_coe]
+    LinearIsometryEquiv.coe_toLinearEquiv, LinearEquiv.coe_toLinearMap]
   rcases eq_or_ne i j with rfl | hij
   · simp only [Submodule.reflection_orthogonalComplement_singleton_eq_neg,
       map_neg, diagOp_apply_basis,

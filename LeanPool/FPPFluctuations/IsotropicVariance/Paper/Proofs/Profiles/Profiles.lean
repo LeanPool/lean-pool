@@ -212,7 +212,7 @@ lemma continuous_abs_passTime_sub_dist {X : Setting m} {Bd : ℝ} (hBd : ∀ ω 
     (ω : X.Ω) (I I' : Set (Pt m)) :
     Continuous fun q : I × I' => |X.passTime ω q.1 q.2 - dist (q.1 : Pt m) q.2| := by
   have h1 : Continuous fun q : I × I' => ((q.1 : Pt m), (q.2 : Pt m)) :=
-    (continuous_subtype_val.comp continuous_fst).prodMk (continuous_subtype_val.comp continuous_snd)
+    (continuous_subtypeVal.comp continuous_fst).prodMk (continuous_subtypeVal.comp continuous_snd)
   exact (((continuous_passTime hBd ω).comp h1).sub (continuous_dist.comp h1)).abs
 
 lemma aemeasurable_abs_passTime_sub_dist (X : Setting m) (u v : Pt m) :

@@ -110,8 +110,8 @@ theorem corFreeCost_concat {F : Measure ℝ≥0} [IsProbabilityMeasure F]
 theorem corRateTerm_eq_freeCost (P : Measure (Config 1)) (μ : PtNorm 1) (k : ℤ)
     (z : {z : Vertex 1 // z ≠ 0}) (a : ℝ) (n : ℕ) :
     corRateTerm P μ k z a n =
-      corFreeCost P z.1 (μ.1 (point z.1) - a * corRadius k z.1) (n + 1) /
-        (((n + 1 : ℝ) * corRadius k z.1 : ℝ) : EReal) := by
+      corFreeCost P z.val (μ.val (point z.val) - a * corRadius k z.val) (n + 1) /
+        (((n + 1 : ℝ) * corRadius k z.val : ℝ) : EReal) := by
   simp only [corRateTerm, corFreeCost, corFreeEvent, Nat.cast_add, Nat.cast_one]
 
 end FPPLattice

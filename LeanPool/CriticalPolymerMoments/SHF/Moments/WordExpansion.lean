@@ -49,10 +49,10 @@ def blockWordKernel {h : ℕ} (σ2 : ℝ) :
   | α :: w, n, x, y =>
       ∑ s ∈ Finset.Icc 1 n, ∑ r ∈ Finset.range (n - s + 1),
         ∑' u : Fin h → Site, ∑' v : Fin h → Site,
-          (if u α.1.1 = u α.1.2 ∧ v α.1.1 = v α.1.2 then (1 : ℝ) else 0) *
+          (if u α.val.1 = u α.val.2 ∧ v α.val.1 = v α.val.2 then (1 : ℝ) else 0) *
             (∏ i, srwKernel s (u i - x i)) * σ2 *
-            Collision.spatialRenewal σ2 r (v α.1.1 - u α.1.1) *
-            (∏ i, if i = α.1.1 ∨ i = α.1.2 then (1 : ℝ) else srwKernel r (v i - u i)) *
+            Collision.spatialRenewal σ2 r (v α.val.1 - u α.val.1) *
+            (∏ i, if i = α.val.1 ∨ i = α.val.2 then (1 : ℝ) else srwKernel r (v i - u i)) *
             blockWordKernel σ2 w (n - s - r) v y
 
 /-- The non-pair part of the collision expansion: edge sets with two pairs selected at one time. -/

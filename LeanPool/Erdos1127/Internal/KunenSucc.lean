@@ -578,6 +578,21 @@ private lemma extend_color_by_safe_triple (F : CompleteOrderedFieldM N)
     rw [hval_old a ha0, hval_old v hv0] at h3
     exact hDist a b u v ha0 hb0 hu0 hv0 h1 h2 h3 hab huv hsd
 
+private lemma unionM_mem_omegaM {j b : N} (hjω : j ∈ₘ omegaM N) (hbω : b ∈ₘ omegaM N) :
+    j ∪ₘ b ∈ₘ omegaM N := by
+  rcases ord_trichotomy (isOrdinalM_mem omegaM_isOrdinal hjω) (isOrdinalM_mem omegaM_isOrdinal
+    hbω) with hlt | heq | hgt
+  · have : (j ∪ₘ b) = b := extM fun z => by rw [mem_unionM]; exact ⟨fun h => h.elim (fun h1 =>
+    (isOrdinalM_mem omegaM_isOrdinal hbω).1 _ hlt z h1) id, Or.inr⟩
+    rwa [this]
+  · have : (j ∪ₘ b) = j := extM fun z => by
+      rw [mem_unionM, heq]
+      exact ⟨fun h => h.elim id id, Or.inl⟩
+    rwa [this]
+  · have : (j ∪ₘ b) = j := extM fun z => by rw [mem_unionM]; exact ⟨fun h => h.elim id (fun h2 =>
+    (isOrdinalM_mem omegaM_isOrdinal hjω).1 _ hgt z h2), Or.inl⟩
+    rwa [this]
+
 /-- **Richness 3-point extension over `(K, c)` + `(E, D, g)` (`extend_union_by_rich_triple`)**:
 Given a valid stage `⟨K, c⟩`, countable Euclidean subfield `E ≥ K`, finite `(D, g)` on `E^dim \
   K^dim`,
@@ -627,17 +642,7 @@ lemma extend_union_by_rich_triple (F : CompleteOrderedFieldM N) {dim U K c E D g
   have hran_fin := isFiniteM_of_cardLeM (cardLeM_ran_of_isFuncM hg_fn) hDfin
   obtain ⟨b, hbω, hb_bound⟩ := exists_bound_fin_omegaM hran_fin
   let j' := j ∪ₘ b
-  have hj'ω : j' ∈ₘ omegaM N := by
-    rcases ord_trichotomy (isOrdinalM_mem omegaM_isOrdinal hjω) (isOrdinalM_mem omegaM_isOrdinal
-      hbω) with hlt | heq | hgt
-    · have : j' = b := extM fun z => by rw [mem_unionM]; exact ⟨fun h => h.elim (fun h1 =>
-      (isOrdinalM_mem omegaM_isOrdinal hbω).1 _ hlt z h1) id, Or.inr⟩
-      rwa [this]
-    · have : j' = j := extM fun z => by rw [mem_unionM, heq]; exact ⟨fun h => h.elim id id, Or.inl⟩
-      rwa [this]
-    · have : j' = j := extM fun z => by rw [mem_unionM]; exact ⟨fun h => h.elim id (fun h2 =>
-      (isOrdinalM_mem omegaM_isOrdinal hjω).1 _ hgt z h2), Or.inl⟩
-      rwa [this]
+  have hj'ω : j' ∈ₘ omegaM N := unionM_mem_omegaM hjω hbω
   obtain ⟨k, hkω, hj'k, hUk, q₁, q₂, q₃, hq1K, hq2K, hq3K, hq12, hq13, hq23, hq1L, hq2L, hq3L,
     hcq1, hcq2, hcq3⟩ :=
     hRich Lstar B j' hLstar_is hVBstar hj'ω

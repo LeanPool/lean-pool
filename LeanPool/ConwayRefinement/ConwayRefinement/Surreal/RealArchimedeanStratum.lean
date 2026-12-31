@@ -159,7 +159,7 @@ def archimedeanStrataWithRealOrderAddMonoidIso
     apply Subtype.ext
     have hx : (x : Surreal) ∈ realStratum := by
       rw [← archimedeanStrataWithReal_stratum_real u]
-      exact x.2
+      exact x.property
     obtain ⟨r, hr⟩ := hx
     change ((ArchimedeanClass.stdPart (x : Surreal) : ℝ) : Surreal) = x
     rw [← hr]

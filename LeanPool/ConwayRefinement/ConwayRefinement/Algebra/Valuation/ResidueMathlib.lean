@@ -40,10 +40,10 @@ def nonpositiveEquivInteger (w : Valuation R (WithZero (Multiplicative M))) :
     (ofValuation w).nonpositiveSubring ≃+* w.integer where
   toFun x := ⟨x, by
     rw [← nonpositiveSubring_ofValuation_eq_integer]
-    exact x.2⟩
+    exact x.property⟩
   invFun x := ⟨x, by
     rw [nonpositiveSubring_ofValuation_eq_integer]
-    exact x.2⟩
+    exact x.property⟩
   left_inv _ := Subtype.ext rfl
   right_inv _ := Subtype.ext rfl
   map_add' _ _ := rfl

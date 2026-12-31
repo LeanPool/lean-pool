@@ -420,7 +420,7 @@ lemma removePointOn_add_dirac {Y : Type*} [MeasurableSpace Y]
       ext s hs
       rw [Measure.restrict_apply hs]
       have hsub : μ (s ∩ (Ioc (r.1 : ℝ) (r.2 : ℝ) ×ˢ A)) = 0 :=
-        le_zero_iff.mp ((measure_mono inter_subset_right).trans hμ_r0.le)
+        nonpos_iff_eq_zero.mp ((measure_mono inter_subset_right).trans hμ_r0.le)
       have hun : s = (s ∩ (Ioc (r.1 : ℝ) (r.2 : ℝ) ×ˢ A)ᶜ) ∪
           (s ∩ (Ioc (r.1 : ℝ) (r.2 : ℝ) ×ˢ A)) := by
         ext x; by_cases hx : x ∈ Ioc (r.1 : ℝ) (r.2 : ℝ) ×ˢ A <;> simp [hx]
@@ -915,7 +915,7 @@ lemma eq_zero_of_mecke_step_zero {Y : Type*} [MeasurableSpace Y]
         (hm_diff.comp (measurable_id.prodMk measurable_const))
     rw [hsum_eq] at hψ_ξ
     have hk0 : diff_fn (y k, ξ) = 0 :=
-      le_zero_iff.mp ((Finset.single_le_sum (f := fun j : Fin m ↦ diff_fn (y j, ξ))
+      nonpos_iff_eq_zero.mp ((Finset.single_le_sum (f := fun j : Fin m ↦ diff_fn (y j, ξ))
         (fun _ _ ↦ zero_le) (Finset.mem_univ k)).trans hψ_ξ.le)
     dsimp only [diff_fn] at hk0
     rw [indicator_of_mem (hyB k), one_mul, ENNReal.ofReal_eq_zero] at hk0

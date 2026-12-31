@@ -35,7 +35,7 @@ noncomputable def brownianRoundEvaluation (n : ℕ) (t : ℝ≥0) (ω : Brownian
 /-- A node in the coarse mesh is the same time as its successor-mesh refinement. -/
 theorem brownianMeshTime_refine (n k : ℕ) :
     brownianMeshTime (n + 1) (32 * k) = brownianMeshTime n k := by
-  apply Subtype.ext
+  apply NNReal.eq
   change ((32 * k : ℕ) : ℝ) / (32 : ℝ) ^ (n + 1) = (k : ℝ) / (32 : ℝ) ^ n
   push_cast
   rw [pow_succ]

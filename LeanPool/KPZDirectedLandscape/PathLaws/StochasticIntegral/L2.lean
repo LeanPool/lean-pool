@@ -40,7 +40,7 @@ example
           (elementaryIntegralDomain ℱ T P) →L[ℝ] Lp ℝ 2 P,
           ∀ (H : PredictableElementary ℱ T P)
             (f : elementaryIntegralDomain ℱ T P),
-            (∀ᵐ z ∂timeProbabilityMeasure T P, f.1 z = H.process z.1 z.2) →
+            (∀ᵐ z ∂timeProbabilityMeasure T P, f.val z = H.process z.1 z.2) →
             (I f : Ω → ℝ) =ᵐ[P] H.brownianSum B i u from
         (existsUnique_brownianIntegralL2 hB i u).exists) := rfl
 
@@ -57,12 +57,12 @@ theorem brownianIntegralL2_characterization_provider
     I = brownianIntegralL2 hB i u ↔
       ∀ (H : PredictableElementary ℱ T P)
         (f : elementaryIntegralDomain ℱ T P),
-        (∀ᵐ z ∂timeProbabilityMeasure T P, f.1 z = H.process z.1 z.2) →
+        (∀ᵐ z ∂timeProbabilityMeasure T P, f.val z = H.process z.1 z.2) →
         (I f : Ω → ℝ) =ᵐ[P] H.brownianSum B i u := by
   have h := existsUnique_brownianIntegralL2_provider hB i u
   have hc : ∀ (H : PredictableElementary ℱ T P)
       (f : elementaryIntegralDomain ℱ T P),
-      (∀ᵐ z ∂timeProbabilityMeasure T P, f.1 z = H.process z.1 z.2) →
+      (∀ᵐ z ∂timeProbabilityMeasure T P, f.val z = H.process z.1 z.2) →
       (brownianIntegralL2 hB i u f : Ω → ℝ) =ᵐ[P] H.brownianSum B i u :=
     Classical.choose_spec h.exists
   constructor
@@ -82,7 +82,7 @@ theorem brownianIntegralL2_elementary_provider
     (hB : IsBrownianVectorOn ℱ a T B P) (i : ι) (u : Set.Iic T)
     (H : PredictableElementary ℱ T P)
     (f : elementaryIntegralDomain ℱ T P)
-    (hf : ∀ᵐ z ∂timeProbabilityMeasure T P, f.1 z = H.process z.1 z.2) :
+    (hf : ∀ᵐ z ∂timeProbabilityMeasure T P, f.val z = H.process z.1 z.2) :
     (brownianIntegralL2 hB i u f : Ω → ℝ) =ᵐ[P]
       H.brownianSum B i u := by
   exact (brownianIntegralL2_characterization_provider hB i u
@@ -147,8 +147,8 @@ private theorem brownianIntegralL2_inner_cross
       a i j * inner ℝ (restrictElementaryDomain (min s t) f)
         (restrictElementaryDomain (min s t) g) := by
   have : IsProbabilityMeasure P := hB.probability
-  obtain ⟨H, v, hv, hvlim⟩ := (mem_elementaryIntegralDomain_iff_provider f.1).mp f.2
-  obtain ⟨K, w, hw, hwlim⟩ := (mem_elementaryIntegralDomain_iff_provider g.1).mp g.2
+  obtain ⟨H, v, hv, hvlim⟩ := (mem_elementaryIntegralDomain_iff_provider f.val).mp f.property
+  obtain ⟨K, w, hw, hwlim⟩ := (mem_elementaryIntegralDomain_iff_provider g.val).mp g.property
   let F : ℕ → elementaryIntegralDomain ℱ T P := fun n =>
     elementaryDomainInclusion ⟨v n, H n, hv n⟩
   let G : ℕ → elementaryIntegralDomain ℱ T P := fun n =>
@@ -166,11 +166,11 @@ private theorem brownianIntegralL2_inner_cross
         a i j * inner ℝ (restrictElementaryDomain (min s t) (F n))
           (restrictElementaryDomain (min s t) (G n)) := by
     rw [(real_L2_inner_eq_integral_mul _ _).2, (real_L2_inner_eq_integral_mul _ _).2]
-    have hμ := timeProbabilityMeasure_mono (P := P) (min s t).2
+    have hμ := timeProbabilityMeasure_mono (P := P) (min s t).property
     have htime : (∫ z, restrictElementaryDomain (min s t) (F n) z *
-        restrictElementaryDomain (min s t) (G n) z ∂timeProbabilityMeasure (min s t).1 P) =
+        restrictElementaryDomain (min s t) (G n) z ∂timeProbabilityMeasure (min s t).val P) =
         ∫ z, (H n).process z.1 z.2 * (K n).process z.1 z.2
-          ∂timeProbabilityMeasure (min s t).1 P := by
+          ∂timeProbabilityMeasure (min s t).val P := by
       apply integral_congr_ae
       filter_upwards [restrictElementaryDomain_ae (min s t) (F n),
         restrictElementaryDomain_ae (min s t) (G n), ae_mono hμ (hv n), ae_mono hμ (hw n)]
@@ -202,16 +202,16 @@ theorem brownianIntegralL2_cross_provider
     (s t : Set.Iic T) (f g : elementaryIntegralDomain ℱ T P) :
     Integrable (fun ω =>
       brownianIntegralL2 hB i s f ω * brownianIntegralL2 hB j t g ω) P ∧
-      Integrable (fun z => f.1 z * g.1 z)
-        (timeProbabilityMeasure (min s t).1 P) ∧
+      Integrable (fun z => f.val z * g.val z)
+        (timeProbabilityMeasure (min s t).val P) ∧
       (∫ ω, brownianIntegralL2 hB i s f ω *
         brownianIntegralL2 hB j t g ω ∂P) =
-        a i j * ∫ z, f.1 z * g.1 z
-          ∂timeProbabilityMeasure (min s t).1 P := by
+        a i j * ∫ z, f.val z * g.val z
+          ∂timeProbabilityMeasure (min s t).val P := by
   have : IsProbabilityMeasure P := hB.probability
-  have hμ := timeProbabilityMeasure_mono (P := P) (min s t).2
+  have hμ := timeProbabilityMeasure_mono (P := P) (min s t).property
   refine ⟨(Lp.memLp _).integrable_mul (Lp.memLp _),
-    ((Lp.memLp f.1).mono_measure hμ).integrable_mul ((Lp.memLp g.1).mono_measure hμ), ?_⟩
+    ((Lp.memLp f.val).mono_measure hμ).integrable_mul ((Lp.memLp g.val).mono_measure hμ), ?_⟩
   rw [← (real_L2_inner_eq_integral_mul _ _).2, brownianIntegralL2_inner_cross hB i j s t f g,
     (real_L2_inner_eq_integral_mul _ _).2]
   congr 1
@@ -231,13 +231,13 @@ theorem brownianIntegralL2_isometry_provider
     (hB : IsBrownianVectorOn ℱ a T B P) (i : ι) (u : Set.Iic T)
     (f : elementaryIntegralDomain ℱ T P) :
     Integrable (fun ω => (brownianIntegralL2 hB i u f ω) ^ 2) P ∧
-      Integrable (fun z => (f.1 z) ^ 2) (timeProbabilityMeasure u.1 P) ∧
+      Integrable (fun z => (f.val z) ^ 2) (timeProbabilityMeasure u.val P) ∧
       (∫ ω, (brownianIntegralL2 hB i u f ω) ^ 2 ∂P) =
-        a i i * ∫ z, (f.1 z) ^ 2 ∂timeProbabilityMeasure u.1 P := by
+        a i i * ∫ z, (f.val z) ^ 2 ∂timeProbabilityMeasure u.val P := by
   have : IsProbabilityMeasure P := hB.probability
-  have hμ := timeProbabilityMeasure_mono (P := P) u.2
+  have hμ := timeProbabilityMeasure_mono (P := P) u.property
   obtain ⟨_, _, heq⟩ := brownianIntegralL2_cross_provider hB i i u u f f
-  refine ⟨(Lp.memLp _).integrable_sq, ((Lp.memLp f.1).mono_measure hμ).integrable_sq, ?_⟩
+  refine ⟨(Lp.memLp _).integrable_sq, ((Lp.memLp f.val).mono_measure hμ).integrable_sq, ?_⟩
   simpa only [min_self, sq] using heq
 
 /-- Every Brownian `L²` integral is integrable and has mean zero.
@@ -293,14 +293,14 @@ theorem brownianIntegralL2_difference_cross_provider
     Integrable (fun ω =>
       (brownianIntegralL2 hB i s f ω - brownianIntegralL2 hB j s f ω) *
       (brownianIntegralL2 hB k t g ω - brownianIntegralL2 hB l t g ω)) P ∧
-      Integrable (fun z => f.1 z * g.1 z)
-        (timeProbabilityMeasure (min s t).1 P) ∧
+      Integrable (fun z => f.val z * g.val z)
+        (timeProbabilityMeasure (min s t).val P) ∧
       (∫ ω,
         (brownianIntegralL2 hB i s f ω - brownianIntegralL2 hB j s f ω) *
         (brownianIntegralL2 hB k t g ω - brownianIntegralL2 hB l t g ω) ∂P) =
         (a i k - a i l - a j k + a j l) *
-          ∫ z, f.1 z * g.1 z
-            ∂timeProbabilityMeasure (min s t).1 P := by
+          ∫ z, f.val z * g.val z
+            ∂timeProbabilityMeasure (min s t).val P := by
   obtain ⟨hik, htime, eik⟩ := brownianIntegralL2_cross_provider hB i k s t f g
   obtain ⟨hil, _, eil⟩ := brownianIntegralL2_cross_provider hB i l s t f g
   obtain ⟨hjk, _, ejk⟩ := brownianIntegralL2_cross_provider hB j k s t f g

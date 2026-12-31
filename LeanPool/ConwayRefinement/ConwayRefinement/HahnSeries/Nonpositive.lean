@@ -66,7 +66,7 @@ variable {Γ R}
 /-- The support of a nonpositive Hahn series is contained in `Set.Iic 0`. -/
 theorem support_subset (x : Nonpositive Γ R) :
     (x : R⟦Γ⟧).support ⊆ Set.Iic 0 :=
-  x.2
+  x.property
 
 /-- A constant Hahn series, regarded as a nonpositive Hahn series. -/
 def C : R →+* Nonpositive Γ R :=

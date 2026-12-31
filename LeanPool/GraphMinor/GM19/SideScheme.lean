@@ -224,20 +224,22 @@ theorem wellBehaved_side (hS : IsSurface S) (hF : IsFeature χ.Φ K) (hcl : IsPa
       (connectedComponent y ≃ₜ S)) (hinj : InjOn ψ (connectedComponent y))
     (hO : IsOrientableSurface (connectedComponent y) → IsOrientableSurface S) {side : Set S}
       (hside : side ∈ χ.Φ.longSides) {lab : Set (connectedComponent y) → Option β}
-    (hnone : ∀ R, ¬ (fun x : connectedComponent y ↦ ψ x.1) '' R ⊆ side → lab R = none)
+    (hnone : ∀ R, ¬ (fun x : connectedComponent y ↦ ψ x.val) '' R ⊆ side → lab R = none)
     (hsome : ∀ R ∈ arcComponentsIn (bd (connectedComponent y) \ pullFrameV χ.Φ K
-      (fun x : connectedComponent y ↦ ψ x.1)), (fun x : connectedComponent y ↦ ψ x.1) '' R ⊆ side →
+      (fun x : connectedComponent y ↦ ψ x.val)), (fun x : connectedComponent y ↦ ψ x.val) '' R ⊆
+          side →
       ∃ w ∈ (χ.ΩS side).E, lab R = some w)
     (hkeep : ∀ s ∈ χ.Φ.longSides, s ≠ side → (s ∩ (ψ '' connectedComponent y)) \ K.U = ∅
       ∨ IsPathConnected ((s ∩ (ψ '' connectedComponent y)) \ K.U)) :
-    IsWellBehavedPlaces {X | IsCutPlace χ K (fun x : connectedComponent y ↦ ψ x.1) l m X ∧ X.P ∈ 𝒮 ∧
-      ∀ R w, lab R = some w → ∀ e ∈ X.P.Γ.E, e ⊆ (fun x : connectedComponent y ↦ ψ x.1) '' R → ¬
+    IsWellBehavedPlaces {X | IsCutPlace χ K (fun x : connectedComponent y ↦ ψ x.val) l m X ∧
+        X.P ∈ 𝒮 ∧
+      ∀ R w, lab R = some w → ∀ e ∈ X.P.Γ.E, e ⊆ (fun x : connectedComponent y ↦ ψ x.val) '' R → ¬
         (χ.ΩS side).le w (X.P.φ e)} := by
   have : Nonempty (connectedComponent y) := ⟨⟨y, mem_connectedComponent⟩⟩
-  have hr : range (fun x : connectedComponent y ↦ ψ x.1) = ψ '' connectedComponent y := by
+  have hr : range (fun x : connectedComponent y ↦ ψ x.val) = ψ '' connectedComponent y := by
     ext z
     simp
-  apply wellBehaved_of_fragment (fun x : connectedComponent y ↦ ψ x.1) hF l m a₀
+  apply wellBehaved_of_fragment (fun x : connectedComponent y ↦ ψ x.val) hF l m a₀
     (fun a b hab hoff ↦ Subtype.ext (hψ.2.2.1 hoff (fun h ↦ hoff (hab ▸ h)) hab))
     (fun X hX ↦ frameData_of_cut hS X.P.fits hX.inter hlines hY hψ hsheet y)
   intro seq hq h flip hflip
@@ -249,21 +251,21 @@ theorem wellBehaved_side (hS : IsSurface S) (hF : IsFeature χ.Φ K) (hcl : IsPa
       ¬ (χ₁.ΩS R).le w ((fragPainting (a₀ := a₀) (D 0) hF flip (seq i).P (D i) (h i).anchored).φ e)
         := by
     intro i e₁ he₁ R hR hbs w hw
-    have hRs : (fun x : connectedComponent y ↦ ψ x.1) '' R ⊆ side := by
+    have hRs : (fun x : connectedComponent y ↦ ψ x.val) '' R ⊆ side := by
       by_contra hn
       rw [hnone R hn] at hw
       exact absurd hw (by simp)
     have ha := (D i).mem_arcs_of_border flip he₁ hbs.1
     obtain ⟨x, hx⟩ := ha.1
-    have hxb : ψ x.1 ∈ bd S := (hside.1.2.1 (hRs (mem_image_of_mem _ (hbs.2 hx)))).1
+    have hxb : ψ x.val ∈ bd S := (hside.1.2.1 (hRs (mem_image_of_mem _ (hbs.2 hx)))).1
     obtain ⟨hE, -⟩ := (D i).pull.image_border_edge ha hx hxb
     have hΩ : χ₁.ΩS R = χ.ΩS side := fragScheme_ΩS ⟨x, hbs.2 hx⟩ hside.1 hRs
     rw [hΩ]
-    change ¬ (χ.ΩS side).le w (fragφ (seq i).P (fun x : connectedComponent y ↦ ψ x.1) a₀ e₁)
+    change ¬ (χ.ΩS side).le w (fragφ (seq i).P (fun x : connectedComponent y ↦ ψ x.val) a₀ e₁)
     rw [fragφ_eq hE]
     exact (hq i).2 R w hw _ hE (image_mono hbs.2)
   have hnb := hS4 _ (χ₁.restrictSides lab hl) (restrictSides_isRefinement (D 0) hF flip a₀ hhom
-    (fun a b hab ↦ Subtype.ext (hinj a.2 b.2 hab)) hside hnone hsome
+    (fun a b hab ↦ Subtype.ext (hinj a.property b.property hab)) hside hnone hsome
     (fun s hs hne ↦ by rw [hr]; exact hkeep s hs hne))
   have hsim := frag_similarly hcl hS hF a₀ (D 0) (fun i ↦ (seq i).P) (fun i ↦ (hq i).1) D (fun i ↦
     (h i).anchored) flip hO

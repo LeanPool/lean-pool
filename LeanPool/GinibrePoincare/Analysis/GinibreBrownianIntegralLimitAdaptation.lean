@@ -56,7 +56,7 @@ theorem actualL2Limit_nullAugmentation_measurable {Ω : Type*} [mAmbient : Measu
   let aug := ginibreNullAugmentation (mAmbient := mAmbient) P m
   have haug : aug ≤ mAmbient := ginibreNullAugmentation_le (mAmbient := mAmbient) P m hm
   let A := fun u : Lp ℝ 2 P => (condExpL2 ℝ ℝ haug u : Lp ℝ 2 P)
-  have hA : Continuous A := continuous_subtype_val.comp (condExpL2 ℝ ℝ haug).continuous
+  have hA : Continuous A := continuous_subtypeVal.comp (condExpL2 ℝ ℝ haug).continuous
   have he (n : ℕ) : A ((hs n).toLp (S n)) = (hs n).toLp (S n) := by
     apply Lp.ext
     have hc := (hs n).condExpL2_ae_eq_condExp (𝕜 := ℝ) haug

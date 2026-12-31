@@ -146,7 +146,7 @@ theorem brownian_continuum_limit_compact_holder_tail
       lt_self_iff_false] at hxy
   have hd : 0 < dist x y := dist_pos.mpr hne
   have hemb : Continuous (brownianRectanglePoint R a b c d hbc) := by
-    exact continuous_subtype_val.subtype_mk _
+    exact continuous_subtypeVal.subtype_mk _
   have hratio : dist (g (brownianRectanglePoint R a b c d hbc x))
       (g (brownianRectanglePoint R a b c d hbc y)) ^ (30 : ℝ) /
       dist x y ^ ((1 / 60 : ℝ) * 30) ≤ L ^ 30 := by
@@ -197,8 +197,8 @@ theorem brownian_continuum_limit_fixed_point_polynomial_tail (z : X) :
         atTop (fun g : C(X, ℝ) => fun j => g (v j)) (fun _ => μ.completion) P.toMeasure) →
       ∀ t : ℝ, 1 ≤ t → P.toMeasure.real {g | t / 2 < |g z|} ≤ C / t ^ 2 := by
   obtain ⟨K, c, hK, hc, htail⟩ := brownian_continuum_limit_one_point_abs_tail
-  let a : ℝ := 3 * (z.1 3 - z.1 2) ^ ((1 : ℝ) / 3)
-  let b : ℝ := |(z.1 1 - z.1 0) ^ 2 / (z.1 3 - z.1 2)|
+  let a : ℝ := 3 * (z.val 3 - z.val 2) ^ ((1 : ℝ) / 3)
+  let b : ℝ := |(z.val 1 - z.val 0) ^ 2 / (z.val 3 - z.val 2)|
   let T : ℝ := max (4 * b) (4 * a) + 1
   let C : ℝ := max (T ^ 2) (4 * K * (4 * a) ^ 2 / c ^ 2)
   have ha : 0 < a := by dsimp [a]; exact mul_pos (by norm_num) (Real.rpow_pos_of_pos (sub_pos.mpr
@@ -227,16 +227,17 @@ theorem brownian_continuum_limit_fixed_point_polynomial_tail (z : X) :
         m = m ^ (1 : ℝ) := (Real.rpow_one m).symm
         _ ≤ m ^ ((3 : ℝ) / 2) := Real.rpow_le_rpow_of_exponent_le hm (by norm_num)
     have hsub : {g : C(X, ℝ) | t / 2 < |g z|} ⊆
-        {g | 3 * m * (z.1 3 - z.1 2) ^ ((1 : ℝ) / 3) <
-          |g z + (z.1 1 - z.1 0) ^ 2 / (z.1 3 - z.1 2)|} := by
+        {g | 3 * m * (z.val 3 - z.val 2) ^ ((1 : ℝ) / 3) <
+          |g z + (z.val 1 - z.val 0) ^ 2 / (z.val 3 - z.val 2)|} := by
       intro g hg
-      have htri := abs_add_le (g z + (z.1 1 - z.1 0) ^ 2 / (z.1 3 - z.1 2))
-        (-( (z.1 1 - z.1 0) ^ 2 / (z.1 3 - z.1 2)))
-      have heq : 3 * m * (z.1 3 - z.1 2) ^ ((1 : ℝ) / 3) = t / 4 := by
+      have htri := abs_add_le (g z + (z.val 1 - z.val 0) ^ 2 / (z.val 3 - z.val 2))
+        (-( (z.val 1 - z.val 0) ^ 2 / (z.val 3 - z.val 2)))
+      have heq : 3 * m * (z.val 3 - z.val 2) ^ ((1 : ℝ) / 3) = t / 4 := by
         calc
           _ = m * a := by dsimp [a]; ring
           _ = t / 4 := by dsimp [m]; field_simp
-      change 3 * m * (z.1 3 - z.1 2) ^ ((1 : ℝ) / 3) < |g z + (z.1 1 - z.1 0) ^ 2 / (z.1 3 - z.1 2)|
+      change 3 * m * (z.val 3 - z.val 2) ^ ((1 : ℝ) / 3) < |g z +
+          (z.val 1 - z.val 0) ^ 2 / (z.val 3 - z.val 2)|
       rw [heq]
       simp only [add_neg_cancel_right, abs_neg] at htri
       change t / 2 < |g z| at hg

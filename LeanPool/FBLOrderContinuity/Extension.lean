@@ -49,7 +49,7 @@ variable {E : Type u} {F : Type v}
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
 /-- Finite-dimensional ell_p, using Mathlib's actual p-norm. -/
-abbrev FiniteLp (p : Exponent) (n : ℕ) := PiLp p.1 (fun _ : Fin n => ℝ)
+abbrev FiniteLp (p : Exponent) (n : ℕ) := PiLp p.val (fun _ : Fin n => ℝ)
 
 /-- The quantitative POE-p property for the explicit pair E and M ⊆ E. The subspace M
 is closed in E, and one constant C ≥ 1 bounds extensions to E of every operator from M
@@ -117,10 +117,10 @@ private theorem poe_norm_bound (p : Exponent) (M : Submodule ℝ E) (C : ℝ)
           (by simpa only [one_mul] using
             mul_le_mul_of_nonneg_right h.1 (norm_nonneg (induced p M.subtypeL f)))
   · refine iSup_le fun n => iSup_le fun ψ => iSup_le fun hψ => ?_
-    let R : M →L[ℝ] FiniteLp p n := PiLp.ofFamily (p := p.1) ψ
+    let R : M →L[ℝ] FiniteLp p n := PiLp.ofFamily (p := p.val) ψ
     have hR : ‖R‖ ≤ 1 := dualFamilyOperator_norm_le_one p ψ hψ
     obtain ⟨S, hS, hSnorm⟩ := h.2 n R
-    let φ (i : Fin n) : Dual E := (PiLp.proj p.1 (fun _ : Fin n => ℝ) i).comp S
+    let φ (i : Fin n) : Dual E := (PiLp.proj p.val (fun _ : Fin n => ℝ) i).comp S
     have hφ (i : Fin n) : (φ i).comp M.subtypeL = ψ i := by
       apply ContinuousLinearMap.ext
       intro x
@@ -196,7 +196,7 @@ theorem poe_iff_boundedBelow (p : Exponent)
   constructor
   · exact boundedBelow_of_poe p M
   · intro hb
-    rcases lt_or_eq_of_le (le_top : p.1 ≤ ⊤) with hp | hp
+    rcases lt_or_eq_of_le (le_top : p.val ≤ ⊤) with hp | hp
     · obtain ⟨c, hc, hb⟩ := hb
       refine ⟨max 1 c⁻¹, hM, le_max_left _ _, fun n R => ?_⟩
       apply FiniteLpExtension.extend_of_free_norm_bound p hp M
@@ -219,7 +219,7 @@ theorem poe_one_iff_isometry (p : Exponent)
   constructor
   · exact isometry_of_poe_one p M
   · intro hi
-    rcases lt_or_eq_of_le (le_top : p.1 ≤ ⊤) with hp | hp
+    rcases lt_or_eq_of_le (le_top : p.val ≤ ⊤) with hp | hp
     · refine ⟨hM, le_rfl, fun n R =>
         FiniteLpExtension.extend_of_free_norm_bound p hp M zero_lt_one ?_ n R⟩
       intro f
@@ -258,7 +258,7 @@ private theorem section_support_inFree [CompleteSpace E] (p : Exponent) (hp : p.
       · rintro ⟨x, hx, rfl⟩
         exact ⟨⟨x, hx.2⟩, hx.1, congrArg abs (hφ ⟨x, hx.2⟩).symm⟩
       · rintro ⟨x, hx, rfl⟩
-        exact ⟨x, ⟨hx, x.2⟩, congrArg abs (hφ x)⟩
+        exact ⟨x, ⟨hx, x.property⟩, congrArg abs (hφ x)⟩
 
 /-- Proposition 4.9 (`prop:poe-sufficiency`): a lower norm bound for a closed-subspace
 free p-convex Banach lattices inclusion implies order continuity at finite p.
@@ -777,7 +777,7 @@ theorem all_parameter_characterization [CompleteSpace E] [CompleteSpace F]
     (p : Exponent) (T : F →L[ℝ] E) :
     IsOrderContinuousOp (induced p T).toContinuousLinearMap.toLinearMap ↔
       T = 0 ∨ (BoundedBelow T ∧ HasPOE p E T.toLinearMap.range) := by
-  rcases lt_or_eq_of_le (le_top : p.1 ≤ ⊤) with hp | hp
+  rcases lt_or_eq_of_le (le_top : p.val ≤ ⊤) with hp | hp
   · exact (intro_poe p hp T).1
   · have heq : p = Exponent.infinity := Subtype.ext hp
     subst p
@@ -805,7 +805,7 @@ theorem complemented_orderContinuous [CompleteSpace E] (p : Exponent)
     have hh := induced_comp p P M.subtypeL
     rw [hcomp, induced_id] at hh
     exact (congrArg (fun L : Free p M →L[ℝ] Free p M => L f) hh).symm
-  rcases lt_or_eq_of_le (le_top : p.1 ≤ ⊤) with hp | hp
+  rcases lt_or_eq_of_le (le_top : p.val ≤ ⊤) with hp | hp
   · apply poe_sufficiency p hp M (show M.ClosedComplemented from ⟨P, hP⟩).isClosed
     apply (embedding_iff (induced p M.subtypeL).toContinuousLinearMap).mpr
     exact ⟨hleft.injective,
@@ -856,7 +856,7 @@ theorem locallyComplemented_poe (p : Exponent) (_hp : p.IsFinite)
   let g : ∀ x : E, B x := (U.map z).lim
   have hg : Tendsto z (U : Filter (Finset E)) (𝓝 g) := (U.map z).le_nhds_lim
   have hpoint (x : E) : Tendsto (fun A => s A x) (U : Filter (Finset E)) (𝓝 (g x : FiniteLp p n)) :=
-    continuous_subtype_val.continuousAt.tendsto.comp ((tendsto_pi_nhds.mp hg) x)
+    continuous_subtypeVal.continuousAt.tendsto.comp ((tendsto_pi_nhds.mp hg) x)
   have hmem (x : E) : ∀ᶠ A in (U : Filter (Finset E)), x ∈ V A := by
     apply Filter.Eventually.filter_mono (Ultrafilter.of_le atTop)
     filter_upwards [eventually_ge_atTop ({x} : Finset E)] with A hA
@@ -880,7 +880,7 @@ theorem locallyComplemented_poe (p : Exponent) (_hp : p.IsFinite)
       map_add' := hadd
       map_smul' := hsmul }
   have hL (x : E) : ‖L x‖ ≤ C * ‖R‖ * ‖x‖ :=
-    (mem_closedBall_zero_iff).mp (g x).2
+    (mem_closedBall_zero_iff).mp (g x).property
   let S := L.mkContinuous (C * ‖R‖) hL
   refine ⟨S, ?_, L.mkContinuous_norm_le (mul_nonneg (zero_le_one.trans hC) (norm_nonneg R)) hL⟩
   apply ContinuousLinearMap.ext
@@ -888,14 +888,14 @@ theorem locallyComplemented_poe (p : Exponent) (_hp : p.IsFinite)
   have heq : ∀ᶠ A in (U : Filter (Finset E)), s A (x : E) = R x := by
     filter_upwards [hmem (x : E)] with A hx
     simp only [s, dite_eq_left hx]
-    exact congrArg R (Subtype.ext (hfix A ⟨x, hx⟩ x.2))
+    exact congrArg R (Subtype.ext (hfix A ⟨x, hx⟩ x.property))
   exact tendsto_nhds_unique ((hpoint (x : E)).congr' heq) tendsto_const_nhds
 
 /-- Section 4.4: order continuity for locally complemented subspaces. -/
 theorem locallyComplemented_orderContinuous [CompleteSpace E] (p : Exponent)
     (M : Submodule ℝ E) (hM : IsLocallyComplemented M) :
     IsOrderContinuousOp (induced p M.subtypeL).toContinuousLinearMap.toLinearMap := by
-  rcases lt_or_eq_of_le (le_top : p.1 ≤ ⊤) with hp | hp
+  rcases lt_or_eq_of_le (le_top : p.val ≤ ⊤) with hp | hp
   · exact poe_sufficiency p hp M hM.1
       (boundedBelow_of_poe p M (locallyComplemented_poe p hp M hM))
   · have heq : p = Exponent.infinity := Subtype.ext hp
@@ -950,7 +950,7 @@ private theorem continuousMap_approximate_retraction
     apply ((P (T f) - f).norm_le hε.le).mpr
     intro y
     have heq : (P (T f) - f) y = ∑ i : t, ρ i y * (f i - f y) := by
-      simp only [ContinuousMap.sub_apply, hPval, heval]
+      simp only [sub_apply, hPval, heval]
       simp only [mul_sub, Finset.sum_sub_distrib, ← Finset.sum_mul, hsum, one_mul]
     rw [Real.norm_eq_abs, heq]
     calc
@@ -993,7 +993,7 @@ theorem bidual_order_continuity [CompleteSpace E] (p : Exponent) :
       simpa only [one_mul] using (hiso.norm_map_of_map_zero
         (map_zero (induced p T).toContinuousLinearMap) f).ge⟩
   refine ⟨?_, hiso, latticeEmbedding_of_boundedBelow p T hbb⟩
-  rcases lt_or_eq_of_le (le_top : p.1 ≤ ⊤) with hp | hp
+  rcases lt_or_eq_of_le (le_top : p.val ≤ ⊤) with hp | hp
   · exact induced_orderContinuous_of_boundedBelow p hp T hbb
   · have heq : p = Exponent.infinity := Subtype.ext hp
     subst p
@@ -1004,23 +1004,23 @@ private theorem finiteLp_extension_of_dual_extension (p : Exponent)
     (T : F →L[ℝ] E) (Φ : Dual F →ₗᵢ[ℝ] Dual E) (hext : ∀ ψ, (Φ ψ).comp T = ψ)
     (n : ℕ) (R : F →L[ℝ] FiniteLp p n) :
     ∃ S : E →L[ℝ] FiniteLp p n, S.comp T = R ∧ ‖S‖ ≤ ‖R‖ := by
-  let ψ (i : Fin n) : Dual F := (PiLp.proj p.1 (fun _ : Fin n => ℝ) i).comp R
+  let ψ (i : Fin n) : Dual F := (PiLp.proj p.val (fun _ : Fin n => ℝ) i).comp R
   let S : E →L[ℝ] FiniteLp p n :=
-    (PiLp.continuousLinearEquiv p.1 ℝ (fun _ : Fin n => ℝ)).symm.toContinuousLinearMap.comp
+    (PiLp.continuousLinearEquiv p.val ℝ (fun _ : Fin n => ℝ)).symm.toContinuousLinearMap.comp
       (ContinuousLinearMap.pi (fun i => Φ (ψ i)))
   refine ⟨S, ?_, ?_⟩
   · apply ContinuousLinearMap.ext
     intro x
-    apply WithLp.ofLp_injective p.1
+    apply WithLp.ofLp_injective p.val
     funext i
     exact congrArg (fun l : Dual F => l x) (hext (ψ i))
   · apply S.opNorm_le_bound (norm_nonneg R)
     intro x
     obtain ⟨l, hl, hlx⟩ := exists_dual_vector'' ℝ (S x)
     change l (S x) = ‖S x‖ at hlx
-    let a (i : Fin n) : ℝ := l (PiLp.single p.1 i 1)
+    let a (i : Fin n) : ℝ := l (PiLp.single p.val i 1)
     have hlin (z : FiniteLp p n) : ∑ i, a i * z i = l z := by
-      have hz := (PiLp.basisFun p.1 ℝ (Fin n)).sum_repr z
+      have hz := (PiLp.basisFun p.val ℝ (Fin n)).sum_repr z
       simpa [a, map_sum, map_smul, smul_eq_mul, mul_comm] using congrArg l hz
     let θ : Dual F := ∑ i, a i • ψ i
     have hθ : ‖θ‖ ≤ ‖R‖ := by
@@ -1078,7 +1078,7 @@ private theorem finiteLp_extension_of_approximations {ι : Type w}
   let g : ∀ x : E, B x := (U.map z).lim
   have hg : Tendsto z (U : Filter ι) (𝓝 g) := (U.map z).le_nhds_lim
   have hpoint (x : E) : Tendsto (fun k => S k x) (U : Filter ι) (𝓝 (g x : FiniteLp p n)) :=
-    continuous_subtype_val.continuousAt.tendsto.comp ((tendsto_pi_nhds.mp hg) x)
+    continuous_subtypeVal.continuousAt.tendsto.comp ((tendsto_pi_nhds.mp hg) x)
   let L : E →ₗ[ℝ] FiniteLp p n :=
     { toFun := fun x => g x
       map_add' := fun x y => tendsto_nhds_unique
@@ -1087,7 +1087,7 @@ private theorem finiteLp_extension_of_approximations {ι : Type w}
       map_smul' := fun a x => tendsto_nhds_unique
         ((hpoint (a • x)).congr' (Filter.Eventually.of_forall fun k => map_smul (S k) a x))
         ((hpoint x).const_smul a) }
-  have hL (x : E) : ‖L x‖ ≤ C * ‖x‖ := mem_closedBall_zero_iff.mp (g x).2
+  have hL (x : E) : ‖L x‖ ≤ C * ‖x‖ := mem_closedBall_zero_iff.mp (g x).property
   refine ⟨L.mkContinuous C hL, ?_, L.mkContinuous_norm_le hC hL⟩
   apply ContinuousLinearMap.ext
   intro x
@@ -1169,7 +1169,7 @@ theorem continuousMap_embedding_orderContinuous [CompleteSpace E] (p : Exponent)
     apply ContinuousLinearMap.ext
     rintro ⟨_, f, rfl⟩
     exact congrArg (fun L : C(K, ℝ) →L[ℝ] FiniteLp p n => L f) hB
-  rcases lt_or_eq_of_le (le_top : p.1 ≤ ⊤) with hp | hp
+  rcases lt_or_eq_of_le (le_top : p.val ≤ ⊤) with hp | hp
   · apply induced_orderContinuous_of_boundedBelow p hp T
     exact (induced_range_reduction p T hT).1.mpr (boundedBelow_of_poe p T.range hpoe)
   · have heq : p = Exponent.infinity := Subtype.ext hp
@@ -1299,7 +1299,7 @@ sequences induces an order-continuous free-lattice map at every exponent. Togeth
 with `c0_isometry_uncomplemented`, this exhibits order continuity for an uncomplemented pair. -/
 theorem c0 (p : Exponent) :
     IsOrderContinuousOp (induced p c0Inclusion).toContinuousLinearMap.toLinearMap := by
-  rcases lt_or_eq_of_le (le_top : p.1 ≤ ⊤) with hp | hp
+  rcases lt_or_eq_of_le (le_top : p.val ≤ ⊤) with hp | hp
   · apply induced_orderContinuous_of_boundedBelow p hp c0Inclusion
     exact (induced_range_reduction p c0Inclusion c0Inclusion_boundedBelow).1.mpr
       (boundedBelow_of_poe p c0Inclusion.range (c0_poe p))
@@ -1359,9 +1359,9 @@ private theorem annihilator_countable_support {ι : Type*} (A : ι → Set ℕ)
         rw [Finset.sum_eq_single r (fun s hs hsr => by
           have his : i ∉ A s := fun his => hi s hs r hr hsr ⟨his, hir⟩
           simp [boundedIndicator, his]) (fun hr' => (hr' hr).elim)]
-        simp only [boundedIndicator, ite_eq_left hir, smul_eq_mul, mul_one]
+        simp only [boundedIndicator, smul_eq_mul]
         dsimp only [σ]
-        split_ifs <;> norm_num
+        split_ifs <;> norm_num [hir]
       · have hz (r : ι) (hr : r ∈ t) : i ∉ A r := fun hir => hex ⟨r, hr, hir⟩
         rw [Finset.sum_eq_zero (fun r hr => by simp [boundedIndicator, hz r hr])]
         norm_num

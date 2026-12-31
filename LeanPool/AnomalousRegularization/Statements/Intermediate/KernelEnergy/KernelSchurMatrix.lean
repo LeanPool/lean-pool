@@ -31,11 +31,11 @@ def kernelSchurMatrix {ι : Type*} {h : ι → Type*} [∀ i, NormedAddCommGroup
     (ν ρ : ℝ) (π : ι → ℝ) (k D : ℕ) (t₀ t₁ : ℝ) (c : ℕ → ℝ) (r : ∀ i j, Γ i j → ℝ)
     (C : ∀ i j (α : Γ i j), h j →L[ℝ] G i j α)
     (B : ∀ (i j : ι) (α : Γ i j) (d : ↥(Finset.Icc 2 D)), ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => G i j α)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => G i j α)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (i j : ι) : ℝ :=
   Real.sqrt (π j / π i) * ∑ α : Γ i j, ‖C i j α‖ * ∑ d : ↥(Finset.Icc 2 D),
-    ((coefficientSeminorm ρ k t₀ t₁ (B i j α d)).toReal * c (d.1 - 2)) /
-      (ν * r i j α ^ (d.1 - 2))
+    ((coefficientSeminorm ρ k t₀ t₁ (B i j α d)).toReal * c (d.val - 2)) /
+      (ν * r i j α ^ (d.val - 2))
 
 end AVRegularity

@@ -38,11 +38,11 @@ lemma exists_mFoldTwist_selmerLengthLe {P} (D : Data P) ℓ [ThePrime ℓ] (ι :
     (∀ i, ∃ γ y, SelmerLengthLe ϑ.invAvatar (R i) ϑ.Q M γ y) ∧
     ∀ (p : D.Pair) s, p.IsRamified → ‖ιℓ (p.ratio ϑ s)⁻¹‖ ≤ exp (9 * crudeUnit ℓ D * log ℓ) := by
   choose w _ hw hℓ hi using exists_chosen_notMem_placesDividing D ℓ
-  choose μ V f₁ f₃ f using fun k : Subtype _ × _ ↦ exists_isFamily hw hℓ.2 _ k.2 k.1.2
+  choose μ V f₁ f₃ f using fun k : Subtype _ × _ ↦ exists_isFamily hw hℓ.2 _ k.2 k.1.property
   choose O u γ β hu hβ hρ using
     (eventually_all.2 (h · |>.choose_spec.choose_spec.eventually_isBalanced hw hℓ M)).exists
   choose Q ψ a j c using exists_anticyclotomic_twist (by simp; grind) ⟨w, by grind, _,
-    w.isPlaceOver_placeOver, w.isPlaceOver_placeOver.tameGenerator.2⟩
+    w.isPlaceOver_placeOver, w.isPlaceOver_placeOver.tameGenerator.property⟩
     hρ f₁ (by finiteness) hβ (fun _ _ ↦ by grw [f₃, hi, ← ellVal_le_crudeUnit D ℓ _ ⟨.refl,
     D.nat_le_of_hasLogBound⟩, pow_one]) (η := crudeUnit ℓ D) (by simp [crudeUnit]) D.m
   obtain ⟨τ, rfl, rfl⟩ :=
@@ -51,31 +51,32 @@ lemma exists_mFoldTwist_selmerLengthLe {P} (D : Data P) ℓ [ThePrime ℓ] (ι :
     Data.TameChar.pow, invAvatar_eq_of_artinMap_eq (artinMap_surjective ..).choose_spec]] at *
   have N n hn w c (e : τ.ψ w ^ n = 1) : False := have ⟨σ, hw, H⟩ := (j n hn).2.2
     (hw ⟨w, c⟩).2.2.elim fun B ⟨b,
-      k⟩ ↦ have ⟨x, hx, j⟩ := b.exists_localArtin_eq (inv_mem b.tameGenerator.2) 0
+      k⟩ ↦ have ⟨x, hx, j⟩ := b.exists_localArtin_eq (inv_mem b.tameGenerator.property) 0
       by simpa [ellVal, ← k, invAvatar_eq_of_artinMap_eq (b.artinAt_eq_of_localArtin_eq j ▸
-        artinMap_locIdele ..), (τ.pow n).4.charUnramifiedAt e ((τ.pow n).5 _
-        (τ.6 w c)) x hx] using (single_le_sum (by simp) (mem_univ ⟨w, c⟩)).trans H
+        artinMap_locIdele ..), (τ.pow n).hasWeight.charUnramifiedAt e ((τ.pow n).ψ_eq_one _
+        (τ.star_notMem w c)) x hx] using (single_le_sum (by simp) (mem_univ ⟨w, c⟩)).trans H
   use ⟨⟨τ, by simpa using N 1 ⟨.refl, D.nat_le_of_hasLogBound⟩⟩, N⟩,
     fun ⟨n, hn⟩ ↦ have s@⟨s₁, s₂, _⟩ := j n hn
-    ⟨s, fun i ↦ have ⟨⟨v, o, z⟩, y, e', _, hs⟩ := (hρ i).4
+    ⟨s, fun i ↦ have ⟨⟨v, o, z⟩, y, e', _, hs⟩ := (hρ i).scalar_inertia
       ⟨γ i, ⟨_, norm_le_one y⟩, (c n hn i).mono ?_⟩, fun p s hp ↦ le_exp_of_log_le (by
       simpa using! neg_le_neg (le_log_of_rpow_le (by simp [NeZero.pos]) (ellVal_le_iff.1
         (f (⟨p, hp⟩, s) ⟨τ.pow n, N n hn⟩ s₁ (9 * _) ((a n hn _).trans_eq (by simp; ring))))))⟩
-  rintro O' ⟨hO, ψ', k, s₇⟩; let e := (inclusion hO).1
-  refine ⟨e.mapMatrix.1.comp (u i), _, e y, rfl, hu i, k, by simp [twistRep, map_smul', e', by
+  rintro O' ⟨hO, ψ', k, s₇⟩; let e := (inclusion hO).toRingHom
+  refine ⟨e.mapMatrix.toMonoidHom.comp (u i), _, e y, rfl, hu i, k, by
+      simp [twistRep, map_smul', e', by
       simpa [← k] using s₂.eq_one_of_mem_inertiaAbove _ ⟨v, by clear * - s₁ o; simp at *; grind,
         z⟩], by simpa using hs.map e, cycChar_eq_one_of_mem_inertiaAbove ⟨v, o.2, z⟩,
     s₇.trans' (normLength_mono (length_mono ?_))⟩
   rintro x ⟨⟨h⟩⟩; use mem_obeying.2 ?_
   let := e.toAlgebra; have := (inclusion.faithfulSMul hO).to_isTorsionFree
-  have := Finite.right ℤ_[ℓ] O.1 O'.1
+  have := Finite.right ℤ_[ℓ] O.val O'.val
   rintro _ (H | ⟨_, ⟨_, ⟨v, rfl⟩, f, hf, rfl⟩ | rfl, rfl⟩)
   exacts [mem_obeying.1 h _ (.inl (by simpa [unionWithConj] using! H)), mem_obeying.1 h _ (.inr ⟨_,
     ⟨v, rfl⟩, mapRel _ f, fun z a ↦ funext fun i ↦ (forall_dual_apply_eq_zero_iff O _).1 fun l ↦ by
     simpa [← smul_toAlgebra, mapRel, linearCombination, ↓sum_mapRange_index, sum] using congrFun
       (hf _ (crysCocycles.map a ((l.restrictScalars _).compLeft _) fun g ↦ by simp [funext_iff,
       twistRep, mulVec, dotProduct, ← smul_toAlgebra, by simpa [← k] using
-      (s₂.eq_one_of_mem_decompGroup v.2 v.1.isPlaceOver_placeOver g.2)])) i,
+      (s₂.eq_one_of_mem_decompGroup v.property v.val.isPlaceOver_placeOver g.property)])) i,
     mapDomain_mapRange _ _ _ _ (map_add _)⟩), by simpa [mapRel]]
 
 end GRH

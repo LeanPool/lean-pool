@@ -1,4 +1,4 @@
-"""Check Lean contributions and content separation for pull requests."""
+"""Check Lean contributions, content separation and significance for pull requests."""
 
 from __future__ import annotations
 
@@ -13,15 +13,55 @@ from pathlib import Path
 from lean_pool.ci_artifacts import github_json
 
 MAINTAINER = "vilin97"
+# Repository roles are unrelated to ownership of the configured review.
+REVIEW_PUBLISHER_ID = 17322558
+REVIEW_COMMENT = re.compile(
+    r"(?:\[job:llm-review\](?: \[model:[a-z0-9.-]+\])?\n\n)?"
+    r"<!-- lean-pool-llm-review -->\n"
+)
+SIGNIFICANCE_STATE = re.compile(
+    r"^<!-- lean-pool-significance: (pass|block) ([0-9a-f]{40}) -->\n"
+)
+SIGNIFICANCE_CLEAR = re.compile(
+    r"^<!-- lean-pool-significance-clears: ([0-9a-f]{40}) -->\n"
+)
+PROJECT_REPORT = re.compile(
+    r"## 🤖 LLM review \(`[^\n`]+`, \d+ rubrics\)\n\n"
+    r"\*\*Reviewed head:\*\* `([0-9a-f]{40})`\n"
+)
+RUBRIC_TABLE = re.compile(
+    r"^\*\*Verdict:\*\* [^\n]+\n\n"
+    r"\| Rubric \| Verdict \| Bottom line \|\n"
+    r"\|---\|---\|---\|\n"
+    r"((?:\| [^\n]+\|\n)+)",
+    re.MULTILINE,
+)
+SIGNIFICANCE_ROW = re.compile(
+    r"^\| Significance \| [^`|]*`(pass|block)` \|", re.MULTILINE
+)
+COMMENTS_PER_PAGE = 100
 QUEUE_PULL_QUERY = """
 query($owner: String!, $name: String!, $number: Int!) {
   repository(owner: $owner, name: $name) {
     pullRequest(number: $number) {
+      id
       author { login }
       baseRepository { nameWithOwner }
       mergeQueueEntry { headCommit { oid } }
       merged
       mergeCommit { oid }
+    }
+  }
+}
+"""
+REVIEW_HISTORY_QUERY = """
+query($id: ID!, $endCursor: String) {
+  node(id: $id) {
+    ... on IssueComment {
+      userContentEdits(first: 100, after: $endCursor) {
+        nodes { editedAt diff deletedAt editor { ... on User { databaseId } } }
+        pageInfo { hasNextPage endCursor }
+      }
     }
   }
 }
@@ -210,8 +250,8 @@ def queue_pull(repository: str, number: int) -> dict | None:
     return (response["data"]["repository"] or {}).get("pullRequest")
 
 
-def queue_author(repository: str, commit: str) -> str:
-    """Require GitHub to associate the signed squash with the named PR."""
+def queue_source(repository: str, commit: str) -> tuple[int, str]:
+    """Return the PR number and author GitHub associates with this signed squash."""
     try:
         squash = github_json(f"repos/{repository}/commits/{commit}")
         subject = squash["commit"]["message"].partition("\n")[0]
@@ -242,7 +282,7 @@ def queue_author(repository: str, commit: str) -> str:
         author = (pull["author"] or {}).get("login")
         if not isinstance(author, str) or not author:
             raise ValueError(f"GitHub does not identify the author of PR #{number[1]}")
-        return author
+        return int(number[1]), author
     except (
         AttributeError,
         KeyError,
@@ -252,6 +292,142 @@ def queue_author(repository: str, commit: str) -> str:
         subprocess.SubprocessError,
     ) as error:
         raise ValueError(f"Cannot attribute queue commit {commit}: {error}") from error
+
+
+def issue_comments(repository: str, number: int) -> list[dict]:
+    """Read every conversation comment on a PR."""
+    comments: list[dict] = []
+    page = 1
+    while True:
+        batch = github_json(
+            f"repos/{repository}/issues/{number}/comments"
+            f"?per_page={COMMENTS_PER_PAGE}&page={page}"
+        )
+        comments.extend(batch)
+        if len(batch) < COMMENTS_PER_PAGE:
+            return comments
+        page += 1
+
+
+def configured_review_body(body: str) -> str | None:
+    """Strip the configured review's producer prefix and marker."""
+    match = REVIEW_COMMENT.match(body)
+    return body[match.end() :] if match else None
+
+
+def significance_verdict(body: str) -> tuple[str, str] | None:
+    """Read a carried decision or the significance row of a legacy report."""
+    report = configured_review_body(body)
+    if report is None:
+        return None
+
+    state = SIGNIFICANCE_STATE.match(report)
+    if state:
+        return state[1], state[2]
+
+    project = PROJECT_REPORT.match(SIGNIFICANCE_CLEAR.sub("", report, count=1))
+    if project is None:
+        return None
+    table = RUBRIC_TABLE.search(project.string, project.end())
+    rows = SIGNIFICANCE_ROW.findall(table[1]) if table else []
+    if len(rows) == 1:
+        return rows[0], project[1]
+    return None
+
+
+def significance_clear_target(body: str) -> str | None:
+    """Read the earlier blocking head addressed by the current review."""
+    report = configured_review_body(body)
+    if report is None:
+        return None
+    report = SIGNIFICANCE_STATE.sub("", report, count=1)
+    marker = SIGNIFICANCE_CLEAR.match(report)
+    return marker[1] if marker else None
+
+
+def review_comment_history(node_id: str) -> list[tuple[str, str]]:
+    """Read complete Markdown snapshots of the publisher's sticky review."""
+    pages = json.loads(
+        subprocess.check_output(
+            [
+                "gh",
+                "api",
+                "graphql",
+                "--paginate",
+                "--slurp",
+                "-f",
+                f"query={REVIEW_HISTORY_QUERY}",
+                "-f",
+                f"id={node_id}",
+            ],
+            timeout=60,
+        )
+    )
+    revisions = []
+    for page in pages:
+        node = (page.get("data") or {}).get("node")
+        if page.get("errors") or node is None:
+            raise ValueError("GitHub returned incomplete configured review history")
+        revisions.extend(node["userContentEdits"]["nodes"])
+    return [
+        (edit["editedAt"], edit["diff"])
+        for edit in reversed(revisions)
+        if not edit["deletedAt"]
+        and edit["diff"] is not None
+        and (edit.get("editor") or {}).get("databaseId") == REVIEW_PUBLISHER_ID
+    ]
+
+
+def standing_significance(comments: list[dict]) -> tuple[str, str] | None:
+    """Replay publisher decisions, retaining a block until a review addresses it."""
+    revisions = []
+    for comment in comments:
+        if (comment.get("user") or {}).get("id") != REVIEW_PUBLISHER_ID:
+            continue
+        comment_id = comment.get("id", 0)
+        updated_at = comment["updated_at"]
+        if comment.get("created_at", updated_at) != updated_at:
+            # REST identifies the original author even when another account
+            # edited the current body or removed the review marker.
+            history = review_comment_history(comment["node_id"])
+            revisions.extend((date, comment_id, text) for date, text in history)
+            continue
+        body = comment.get("body") or ""
+        if configured_review_body(body) is not None:
+            revisions.append((updated_at, comment_id, body))
+
+    standing = None
+    for _, _, body in sorted(revisions, key=lambda revision: revision[:2]):
+        decision = significance_verdict(body)
+        if decision is None:
+            continue
+        if standing and standing[0] == "block" and decision[0] == "pass":
+            if (
+                decision[1] == standing[1]
+                or significance_clear_target(body) != standing[1]
+            ):
+                continue
+        standing = decision
+    return standing
+
+
+def significance_blocked(comments: list[dict]) -> bool:
+    """Whether the configured publisher has a standing significance block."""
+    decision = standing_significance(comments)
+    return decision is not None and decision[0] == "block"
+
+
+def check_significance(repository: str, number: int) -> None:
+    """Refuse a queued PR whose configured review blocks it on significance.
+
+    This runs only in the merge queue. A review posts without a push, so a
+    result recorded on the PR head would go stale when the verdict changes.
+    """
+    if significance_blocked(issue_comments(repository, number)):
+        raise SystemExit(
+            f"::error::The configured review of PR #{number} blocks it on "
+            "significance. It can merge once a later review passes significance."
+        )
 
 
 def check_changes(
@@ -295,19 +471,18 @@ def main() -> None:
         check_changes(
             files, author=arguments.author, legacy=legacy, base_has_marker=has_marker
         )
+        print("The PR meets the Lean contribution and content separation requirements")
     else:
+        repository = os.environ["GITHUB_REPOSITORY"]
         for commit in queue_commits(root, arguments.base, arguments.head):
             files = changed_files(root, f"{commit}^", commit)
-            author = (
-                ""
-                if contributes_lean(files)
-                else queue_author(os.environ["GITHUB_REPOSITORY"], commit)
-            )
+            number, author = queue_source(repository, commit)
             check_changes(
                 files, author=author, legacy=legacy, base_has_marker=has_marker
             )
+            check_significance(repository, number)
             has_marker = has_marker or CHALLENGE_MIGRATION_MARKER in files
-    print("Every PR meets the Lean contribution and content separation requirements")
+        print("Every PR meets the contribution, separation and significance rules")
 
 
 if __name__ == "__main__":

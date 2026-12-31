@@ -108,7 +108,7 @@ theorem exists_freeSquaredMultiplier_fourier_coordinate {rate : ℝ} (hrate : 0 
 private theorem fourier_schwartz_toLp_coe (q : 𝓢(X, ℂ)) :
     ((𝓕 (q.toLp 2 volume) : KineticL2) : X → ℂ) =ᵐ[volume] (𝓕 q : 𝓢(X, ℂ)) := by
   rw [SchwartzMap.toLp_fourier_eq]
-  exact (𝓕 q).coeFn_toLp 2 volume
+  exact (𝓕 q).coeFn_toLp (p := 2) (by norm_num) volume
 
 private theorem fourier_schwartz_coordinate (i : ι) (q : 𝓢(X, ℂ)) :
     ((𝓕 ((∂_{EuclideanSpace.basisFun ι ℝ i} q).toLp 2 volume) : KineticL2) : X → ℂ)
@@ -156,7 +156,7 @@ private theorem re_inner_schwartz_real_probe (u : KineticL2)
     RCLike.re ⟪u, q.toLp 2 volume⟫_ℂ = ∫ x, (u x).re * v x := by
   rw [L2.inner_def, ← integral_re (L2.integrable_inner (𝕜 := ℂ) u (q.toLp 2 volume))]
   apply integral_congr_ae
-  filter_upwards [q.coeFn_toLp 2 volume] with x hx
+  filter_upwards [q.coeFn_toLp (p := 2) (by norm_num) volume] with x hx
   rw [hx, hq x]
   simp [RCLike.inner_apply, mul_comm]
 

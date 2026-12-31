@@ -71,7 +71,7 @@ both make the statement stronger than Hilbert's.
 Credits: Dehn (1901); the pair and its angles: Aigner–Ziegler; Mathlib `niven` (through study 1's
 `tetDihedral_not_ratPi`: 2 arccos(1/√3) = π − arccos(1/3)), `Real.cos_two_mul`, `Real.arccos_cos`,
 `Real.arccos_neg`, `MeasureTheory.volume_sum_rpow_le` (through study 9's `vol_l1_le`),
-`Measure.addHaar_preimage_linearMap`, `LinearMap.det_toLin'`, `Matrix.det_fin_three`,
+`Measure.addHaar_preimage_linearMap`, `Matrix.det_mulVecLin`, `Matrix.det_fin_three`,
 `PiLp.volume_preserving_ofLp`, `Metric.le_infDist`, `Metric.infDist_le_dist_of_mem`,
 `affineSpan_le`,
 `PiLp.norm_apply_le`, `Set.iUnion_option`, `Fintype.sum_option`; study 2's `dehnSum_eq_of_scissors`,
@@ -377,26 +377,26 @@ def shearM : Matrix (Fin 3) (Fin 3) ℝ := !![1, 0, 0; 0, 1, 1; 0, 0, 1]
 principle in this
 one case). -/
 lemma volume_hilOrthoF : volume hilOrthoF = ENNReal.ofReal (1 / 6) := by
-  have hdet : LinearMap.det (Matrix.toLin' shearM) = 1 := by
-    rw [LinearMap.det_toLin', shearM, Matrix.det_fin_three]; simp
-  have hpre : (Matrix.toLin' shearM) ⁻¹' hilOrthoF = hilCornerF := by
+  have hdet : LinearMap.det shearM.mulVecLin = 1 := by
+    rw [Matrix.det_mulVecLin, shearM, Matrix.det_fin_three]; simp
+  have hpre : shearM.mulVecLin ⁻¹' hilOrthoF = hilCornerF := by
     ext u
-    have e0 : (Matrix.toLin' shearM u) 0 = u 0 := by
-      simp [shearM, Matrix.toLin'_apply, Matrix.mulVec, dotProduct, Fin.sum_univ_three]
-    have e1 : (Matrix.toLin' shearM u) 1 = u 1 + u 2 := by
-      simp [shearM, Matrix.toLin'_apply, Matrix.mulVec, dotProduct, Fin.sum_univ_three]
-    have e2 : (Matrix.toLin' shearM u) 2 = u 2 := by
-      simp [shearM, Matrix.toLin'_apply, Matrix.mulVec, dotProduct, Fin.sum_univ_three]
-    change (0 ≤ (Matrix.toLin' shearM u) 0 ∧ 0 ≤ (Matrix.toLin' shearM u) 2 ∧
-      (Matrix.toLin' shearM u) 2 ≤ (Matrix.toLin' shearM u) 1 ∧
-      (Matrix.toLin' shearM u) 0 + (Matrix.toLin' shearM u) 1 ≤ 1) ↔
+    have e0 : shearM.mulVecLin u 0 = u 0 := by
+      simp [shearM, Matrix.mulVec, dotProduct, Fin.sum_univ_three]
+    have e1 : shearM.mulVecLin u 1 = u 1 + u 2 := by
+      simp [shearM, Matrix.mulVec, dotProduct, Fin.sum_univ_three]
+    have e2 : shearM.mulVecLin u 2 = u 2 := by
+      simp [shearM, Matrix.mulVec, dotProduct, Fin.sum_univ_three]
+    change (0 ≤ shearM.mulVecLin u 0 ∧ 0 ≤ shearM.mulVecLin u 2 ∧
+      shearM.mulVecLin u 2 ≤ shearM.mulVecLin u 1 ∧
+      shearM.mulVecLin u 0 + shearM.mulVecLin u 1 ≤ 1) ↔
       (0 ≤ u 0 ∧ 0 ≤ u 1 ∧ 0 ≤ u 2 ∧ u 0 + u 1 + u 2 ≤ 1)
     rw [e0, e1, e2]
     constructor
     · rintro ⟨a, b, c, d⟩; exact ⟨a, by linarith, b, by linarith⟩
     · rintro ⟨a, b, c, d⟩; exact ⟨a, c, by linarith, by linarith⟩
   have h := Measure.addHaar_preimage_linearMap (volume : Measure (Fin 3 → ℝ))
-    (f := Matrix.toLin' shearM) (by rw [hdet]; exact one_ne_zero) hilOrthoF
+    (f := shearM.mulVecLin) (by rw [hdet]; exact one_ne_zero) hilOrthoF
   rw [hpre, hdet, inv_one, abs_one, ENNReal.ofReal_one, one_mul, volume_hilCornerF] at h
   exact h.symm
 

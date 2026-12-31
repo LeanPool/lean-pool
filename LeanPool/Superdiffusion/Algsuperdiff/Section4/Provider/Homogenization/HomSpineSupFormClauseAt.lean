@@ -69,7 +69,7 @@ theorem exists_coarseGrainingSupMultiscale_of_depthConverseOn_at (d : ℕ) (hd :
         (∀ (m : ℤ) (j : ℕ) (s : FractionalOrder), Pred s →
           NegativeBesovGridSmoothDualConverseAtDepth (originCube d m) s p j CA) →
       ∀ (m : ℤ) (jn : ℕ), 0 < jn →
-      ∀ (s1 s s2 : FractionalOrder), s1.1 < s.1 → s.1 < s2.1 → Pred s →
+      ∀ (s1 s s2 : FractionalOrder), s1.val < s.val → s.val < s2.val → Pred s →
       ∀ (a : Book.Ch02.CoeffOn (Book.Ch02.cubeDomain (originCube d m)))
         (sigma0 : ℝ) (hsigma0 : 0 < sigma0) (g : Vec d → Vec d)
         (u v : H1Function (openCubeSet (originCube d m))),
@@ -92,7 +92,7 @@ theorem exists_coarseGrainingSupMultiscale_of_depthConverseOn_at (d : ℕ) (hd :
         Fgrad = (centeredCubeGradientDifferenceL2Field m u v).toField →
         Fflux = (centeredCubeFluxDifferenceL2Field m a sigma0 u v).toField →
           CoarseGrainingSupMultiscale (originCube d m) jn
-            ((ENNReal.ofReal (Real.sqrt d) * CA * C).toReal) s.1 s1.1 s2.1
+            ((ENNReal.ofReal (Real.sqrt d) * CA * C).toReal) s.val s1.val s2.val
             p.exponent.toReal sigma0 E1 E2 Dg Gen Fgrad Fflux := by
   let : NeZero d := ⟨by omega⟩
   obtain ⟨C, hCtop, hsd⟩ := exists_printedCoarseGrainingFiniteP_smoothDual d hd p hp
@@ -112,7 +112,7 @@ theorem exists_coarseGrainingSupMultiscale_of_depthConverseOn_at (d : ℕ) (hd :
   have hS0 : (0 : ℝ) ≤ S := by
     have hge := hS 0
     have h0 : (0 : ℝ) ≤ coarseGrainingEnergyPartial (originCube d m) p.exponent.toReal
-        (s.1 - s1.1) jn 0 Gen := by
+        (s.val - s1.val) jn 0 Gen := by
       rw [coarseGrainingEnergyPartial_def]
       exact Real.rpow_nonneg (Finset.sum_nonneg fun i _ =>
         mul_nonneg (Real.rpow_nonneg (by norm_num) _)
@@ -120,15 +120,15 @@ theorem exists_coarseGrainingSupMultiscale_of_depthConverseOn_at (d : ℕ) (hd :
     linarith only [hge, h0]
   have hSlot : weightedLocalSymmetricEnergyLp (originCube d m)
       ((originCube d m).scale - (jn : ℤ)) hn a u s1 s p ≤ ENNReal.ofReal S :=
-    weightedLocalSymmetricEnergyLp_le_ofReal hn a u s1 s p (wgap := s.1 - s1.1) le_rfl
+    weightedLocalSymmetricEnergyLp_le_ofReal hn a u s1 s p (wgap := s.val - s1.val) le_rfl
       (by omega) hGen0 hGen hS0 hS
   /- the smooth-dual composition, already assembl -/
   have hdisplay := hsd m ((originCube d m).scale - (jn : ℤ)) hnm s1 s s2 hs1s hss2 a
     sigma0 hsigma0 g hg u v hu hv hzero
   set Ggrad := centeredCubeGradientDifferenceL2Field m u v with hGgrad
   set Gflux := centeredCubeFluxDifferenceL2Field m a sigma0 u v with hGflux
-  set W : ℝ≥0∞ := ENNReal.ofReal (Real.rpow 3 (-s.1 * (m : ℝ))) with hW
-  have hsplit : ENNReal.ofReal (gridScaleGauge d s.1 (originCube d m).scale) =
+  set W : ℝ≥0∞ := ENNReal.ofReal (Real.rpow 3 (-s.val * (m : ℝ))) with hW
+  have hsplit : ENNReal.ofReal (gridScaleGauge d s.val (originCube d m).scale) =
       ENNReal.ofReal (Real.sqrt d) * W := by
     rw [gridScaleGauge, hms, ENNReal.ofReal_mul (Real.sqrt_nonneg _), hW, real_rpow_three_eq]
   /- the ONE input, one depth at a ti -/
@@ -137,9 +137,9 @@ theorem exists_coarseGrainingSupMultiscale_of_depthConverseOn_at (d : ℕ) (hd :
   have hSflux := ofReal_negBesovSupPartialNorm_le_of_depthConverse (originCube d m) s p N
     (fun j => hconv m j s hband) Gflux
   have hchain : ENNReal.ofReal
-      (sigma0 * negBesovSupPartialNorm (originCube d m) s.1 p.exponent.toReal N Fgrad +
-        negBesovSupPartialNorm (originCube d m) s.1 p.exponent.toReal N Fflux) ≤
-      ENNReal.ofReal (coarseGrainingFinitePRHS (Kd * C).toReal s.1 s2.1 sigma0 E1 E2 Dg S
+      (sigma0 * negBesovSupPartialNorm (originCube d m) s.val p.exponent.toReal N Fgrad +
+        negBesovSupPartialNorm (originCube d m) s.val p.exponent.toReal N Fflux) ≤
+      ENNReal.ofReal (coarseGrainingFinitePRHS (Kd * C).toReal s.val s2.val sigma0 E1 E2 Dg S
         ((originCube d m).scale - (jn : ℤ))) := by
     rw [hFg, hFf,
       ENNReal.ofReal_add (mul_nonneg hsigma0.le (negBesovSupPartialNorm_nonneg _ _ _ _ _))
@@ -147,13 +147,13 @@ theorem exists_coarseGrainingSupMultiscale_of_depthConverseOn_at (d : ℕ) (hd :
       ENNReal.ofReal_mul hsigma0.le]
     calc ENNReal.ofReal sigma0 *
           ENNReal.ofReal
-            (negBesovSupPartialNorm (originCube d m) s.1 p.exponent.toReal N Ggrad.toField) +
+            (negBesovSupPartialNorm (originCube d m) s.val p.exponent.toReal N Ggrad.toField) +
           ENNReal.ofReal
-            (negBesovSupPartialNorm (originCube d m) s.1 p.exponent.toReal N Gflux.toField)
+            (negBesovSupPartialNorm (originCube d m) s.val p.exponent.toReal N Gflux.toField)
         ≤ ENNReal.ofReal sigma0 *
-            (ENNReal.ofReal (gridScaleGauge d s.1 (originCube d m).scale) *
+            (ENNReal.ofReal (gridScaleGauge d s.val (originCube d m).scale) *
               (CA * cubeEuclideanNegativeWspSmoothDualENorm (originCube d m) s p Ggrad)) +
-            ENNReal.ofReal (gridScaleGauge d s.1 (originCube d m).scale) *
+            ENNReal.ofReal (gridScaleGauge d s.val (originCube d m).scale) *
               (CA * cubeEuclideanNegativeWspSmoothDualENorm (originCube d m) s p Gflux) :=
           add_le_add (mul_le_mul' le_rfl hSgrad) hSflux
       _ = Kd * (W * centeredCubeFluxComparisonSmoothDualLHS m a sigma0 u v s p) := by
@@ -167,13 +167,13 @@ theorem exists_coarseGrainingSupMultiscale_of_depthConverseOn_at (d : ℕ) (hd :
             ((originCube d m).scale - (jn : ℤ)) hn a sigma0 hsigma0 g u s1 s s2 p :=
           localCoarseGrainingLpRHS_const_mul Kd C (originCube d m)
             ((originCube d m).scale - (jn : ℤ)) hn a sigma0 hsigma0 g u s1 s s2 p
-      _ ≤ ENNReal.ofReal (coarseGrainingFinitePRHS (Kd * C).toReal s.1 s2.1 sigma0 E1 E2 Dg S
+      _ ≤ ENNReal.ofReal (coarseGrainingFinitePRHS (Kd * C).toReal s.val s2.val sigma0 E1 E2 Dg S
             ((originCube d m).scale - (jn : ℤ))) :=
           localCoarseGrainingLpRHS_le_ofReal hn a hsigma0 g u s1 s s2 p hss2
             ENNReal.toReal_nonneg hE10 hE20 hDg0 hS0
             (le_of_eq (ENNReal.ofReal_toReal hKdC).symm) hE1 hE2 hDg hSlot
   exact (ENNReal.ofReal_le_ofReal_iff
-    (coarseGrainingFinitePRHS_nonneg ENNReal.toReal_nonneg s.2.1 hss2 hE10 hE20 hDg0
+    (coarseGrainingFinitePRHS_nonneg ENNReal.toReal_nonneg s.property.1 hss2 hE10 hE20 hDg0
       hS0)).mp hchain
 
 end

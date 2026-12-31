@@ -196,11 +196,11 @@ theorem ppLaw_second_moment {n₁ n : ℕ} {t₀ : ℝ} (hR : StepRegime d n₁ 
         refine ENNReal.ofReal_le_ofReal ?_
         by_contra hcon
         rw [not_le] at hcon
-        have hr0 : (0 : ℝ) ≤ r := r.2.1
+        have hr0 : (0 : ℝ) ≤ r := r.property.1
         set s : ℝ≥0 := (r : ℝ).toNNReal
         have hsc : (s : ℝ) = r := Real.coe_toNNReal _ hr0
         have hsT : s ≤ T := by
-          rw [← NNReal.coe_le_coe, hsc, hTc]; exact r.2.2
+          rw [← NNReal.coe_le_coe, hsc, hTc]; exact r.property.2
         have hrc : ∀ u : ℝ≥0, ∀ᶠ v : ℝ≥0 in 𝓝[≥] u, ppPath N ω v = ppPath N ω u := fun u => by
           simp only [copyEnv_eq_cycSlice, ppPath]
           exact regenWalk_rc hω u

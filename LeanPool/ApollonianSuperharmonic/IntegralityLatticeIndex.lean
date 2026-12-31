@@ -26,7 +26,7 @@ namespace ApollonianSuperharmonic
 theorem IntegralityLatticeIndex (C : BandCircle) :
     ∃ R : Finset GaussianInt,
       LatticeFundamentalSet (IntegralityLattice C) R ∧
-        R.card = C.1.1.1.natAbs := by
+        R.card = C.val.val.1.natAbs := by
 -- BODY
   classical
   obtain ⟨S, hS, hScard⟩ := TilingLatticeIndex C
@@ -38,7 +38,7 @@ theorem IntegralityLatticeIndex (C : BandCircle) :
     obtain ⟨y, rfl⟩ := QuotientAddGroup.mk'_surjective (IntegralityLattice C) x
     exact ⟨y, rfl⟩
   let representativeMap : S → GaussianInt ⧸ IntegralityLattice C :=
-    fun r => quotientMap r.1
+    fun r => quotientMap r.val
   have representativeMap_surjective : Function.Surjective representativeMap := by
     intro x
     obtain ⟨y, rfl⟩ := quotient_surjective x
@@ -51,13 +51,13 @@ theorem IntegralityLatticeIndex (C : BandCircle) :
     Finite.of_surjective representativeMap representativeMap_surjective
   let : Fintype (GaussianInt ⧸ IntegralityLattice C) := Fintype.ofFinite _
   let index : ℕ := Fintype.card (GaussianInt ⧸ IntegralityLattice C)
-  have index_le : index ≤ C.1.1.1.natAbs := by
+  have index_le : index ≤ C.val.val.1.natAbs := by
     dsimp [index]
     calc
       Fintype.card (GaussianInt ⧸ IntegralityLattice C) ≤ Fintype.card S :=
         Fintype.card_le_of_surjective representativeMap representativeMap_surjective
       _ = S.card := by simp
-      _ = C.1.1.1.natAbs := hScard
+      _ = C.val.val.1.natAbs := hScard
   have index_pos : 0 < index := by
     dsimp [index]
     exact Fintype.card_pos
@@ -73,38 +73,39 @@ theorem IntegralityLatticeIndex (C : BandCircle) :
   obtain ⟨n0, hn0⟩ := hreal0
   obtain ⟨n1, hn1⟩ := himag1
   have trace_integral :
-      index * ((1 + C.1.1.2.re) / (2 * C.1.1.1) : ℝ) +
-        index * ((1 - C.1.1.2.re) / (2 * C.1.1.1) : ℝ) ∈ Set.range (fun n : ℤ => (n : ℝ)) := by
+      index * ((1 + C.val.val.2.re) / (2 * C.val.val.1) : ℝ) +
+        index * ((1 - C.val.val.2.re) / (2 * C.val.val.1) : ℝ) ∈
+          Set.range (fun n : ℤ => (n : ℝ)) := by
     refine ⟨n0 + n1, ?_⟩
     have hs := congrArg₂ (fun a b : ℝ => a + b) hn0 hn1
     convert hs.symm using 1 <;>
       simp [CircleMatrix, BandCircleEuclideanData, Matrix.mulVec]; ring
-  have index_lower : C.1.1.1.natAbs ≤ index := by
+  have index_lower : C.val.val.1.natAbs ≤ index := by
     obtain ⟨n, hn⟩ := trace_integral
-    have hcpos : (0 : ℝ) < C.1.1.1 := by exact_mod_cast C.2
-    have hratio : (n : ℝ) = (index : ℝ) / C.1.1.1 := by
+    have hcpos : (0 : ℝ) < C.val.val.1 := by exact_mod_cast C.property
+    have hratio : (n : ℝ) = (index : ℝ) / C.val.val.1 := by
       calc
-        (n : ℝ) = (index : ℝ) * ((1 + C.1.1.2.re) / (2 * C.1.1.1)) +
-            (index : ℝ) * ((1 - C.1.1.2.re) / (2 * C.1.1.1)) := hn
-        _ = (index : ℝ) / C.1.1.1 := by field_simp; ring
+        (n : ℝ) = (index : ℝ) * ((1 + C.val.val.2.re) / (2 * C.val.val.1)) +
+            (index : ℝ) * ((1 - C.val.val.2.re) / (2 * C.val.val.1)) := hn
+        _ = (index : ℝ) / C.val.val.1 := by field_simp; ring
     have hnpos : 0 < n := by
       have hi : (0 : ℝ) < index := by exact_mod_cast index_pos
-      have : (0 : ℝ) < (index : ℝ) / C.1.1.1 := div_pos hi hcpos
+      have : (0 : ℝ) < (index : ℝ) / C.val.val.1 := div_pos hi hcpos
       exact_mod_cast (hratio ▸ this)
-    have hprod : (n : ℝ) * C.1.1.1 = index := by
+    have hprod : (n : ℝ) * C.val.val.1 = index := by
       rw [hratio]
       field_simp
-    have hprod_int : n * C.1.1.1 = (index : ℤ) := by
+    have hprod_int : n * C.val.val.1 = (index : ℤ) := by
       exact_mod_cast hprod
-    have hc_nonneg : (0 : ℤ) ≤ C.1.1.1 := le_of_lt C.2
-    have hc_nat : (C.1.1.1.natAbs : ℤ) = C.1.1.1 := Int.natAbs_of_nonneg hc_nonneg
-    have hnat : (C.1.1.1.natAbs : ℤ) ≤ (index : ℤ) := by
+    have hc_nonneg : (0 : ℤ) ≤ C.val.val.1 := le_of_lt C.property
+    have hc_nat : (C.val.val.1.natAbs : ℤ) = C.val.val.1 := Int.natAbs_of_nonneg hc_nonneg
+    have hnat : (C.val.val.1.natAbs : ℤ) ≤ (index : ℤ) := by
       rw [hc_nat, ← hprod_int]
-      have hfactor : 0 ≤ (n - 1) * C.1.1.1 :=
+      have hfactor : 0 ≤ (n - 1) * C.val.val.1 :=
         mul_nonneg (by omega) hc_nonneg
       nlinarith
     exact_mod_cast hnat
-  have index_eq : index = C.1.1.1.natAbs := Nat.le_antisymm index_le index_lower
+  have index_eq : index = C.val.val.1.natAbs := Nat.le_antisymm index_le index_lower
   have map_injective : Function.Injective representativeMap := by
     intro a b hab
     by_contra different
@@ -113,7 +114,7 @@ theorem IntegralityLatticeIndex (C : BandCircle) :
       exact different (injective hab)
     have contradiction := Fintype.card_lt_of_surjective_not_injective
       representativeMap representativeMap_surjective not_injective
-    have same : Fintype.card S = C.1.1.1.natAbs := by simp [hScard]
+    have same : Fintype.card S = C.val.val.1.natAbs := by simp [hScard]
     rw [same, ← index_eq] at contradiction
     exact (Nat.lt_irrefl _ contradiction)
   refine ⟨S, ?_, ?_⟩
@@ -128,7 +129,7 @@ theorem IntegralityLatticeIndex (C : BandCircle) :
       convert difference using 1; abel
     exact congrArg Subtype.val equal_subtypes
   · calc
-      S.card = C.1.1.1.natAbs := hScard
+      S.card = C.val.val.1.natAbs := hScard
 
 end ApollonianSuperharmonic
 

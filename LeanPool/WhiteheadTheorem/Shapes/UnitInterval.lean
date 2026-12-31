@@ -27,8 +27,8 @@ instance continuousMul : ContinuousMul I where
 
 /-- `zeroOne` -/
 abbrev zeroOne : Set ℝ := {0, 1}
-instance : OfNat zeroOne 0 where ofNat := ⟨0, by norm_num⟩  -- typecheck `0` as an element of {0, 1}
-instance : OfNat zeroOne 1 where ofNat := ⟨1, by norm_num⟩
+instance : OfNat zeroOne 0 where ofNat := ⟨0, Or.inl rfl⟩  -- typecheck `0` as an element of {0, 1}
+instance : OfNat zeroOne 1 where ofNat := ⟨1, Or.inr rfl⟩
 
 namespace zeroOne
 
@@ -45,10 +45,9 @@ end zeroOne
 
 /-- `zeroOneIncl` -/
 abbrev zeroOneIncl : C(zeroOne, I) where
-  toFun := fun ⟨x, hx⟩ ↦ ⟨x, by
-    simp only [Set.mem_Icc]
-    obtain hx | hx := hx
-    all_goals subst hx; norm_num ⟩
-  continuous_toFun := by fun_prop
+  toFun := fun ⟨x, hx⟩ ↦
+    ⟨x, Or.elim hx (fun h ↦ h ▸ Set.left_mem_Icc.mpr zero_le_one)
+      (fun h ↦ h ▸ Set.right_mem_Icc.mpr zero_le_one)⟩
+  continuous_toFun := continuous_subtypeVal.subtype_mk _
 
 end unitInterval

@@ -10,9 +10,13 @@ import zipfile
 from pathlib import Path
 
 import pytest
+import yaml
 
+from lean_pool import challenges
 from lean_pool import ci_validation_artifacts as artifacts
 from lean_pool.validation_cache import ValidationCache
+
+WORKFLOW = Path(__file__).parents[2] / ".github/workflows/lean_action_ci.yml"
 
 
 def _archive(monkeypatch, members: dict[str, bytes]) -> None:
@@ -80,6 +84,76 @@ def test_promoted_pr_passes_replace_old_main_results(
     monkeypatch.setattr(artifacts, "source_runs", lambda *args: [(1, prefer)])
     assert artifacts.restore_receipts(tmp_path, "owner/repo", "push", "head")
     assert json.loads(destination.read_text())["receipts"]["check"] == expected
+
+
+def test_main_recovers_the_pairs_passes_beside_the_others(tmp_path, monkeypatch):
+    """Without them, main checked every pair again after a checker changed."""
+    saved = tmp_path / challenges.SAVED_PASSES / "passes.json"
+    saved.parent.mkdir(parents=True)
+    saved.write_text('{"version": 1, "receipts": {"challenge:A": "old"}}')
+    _archive(
+        monkeypatch,
+        {
+            "passes.json": b'{"version": 1, "receipts": {"lint:A": "new"}}',
+            artifacts.PAIR_PASSES: b"""{"version": 1, "receipts":
+                {"challenge:A": "new", "challenge:B": "new"}}""",
+        },
+    )
+    monkeypatch.setattr(artifacts, "source_runs", lambda *args: [(1, True)])
+    assert artifacts.restore_receipts(tmp_path, "owner/repo", "push", "head")
+    assert artifacts.saved_receipts(saved) == {
+        "challenge:A": "new",
+        "challenge:B": "new",
+    }
+    others = tmp_path / artifacts.DIRECTORY / artifacts.PASSES
+    assert artifacts.saved_receipts(others) == {"lint:A": "new"}
+
+
+def test_recovery_goes_on_until_the_pairs_passes_are_found(tmp_path, monkeypatch):
+    """A run that checked no pair saved only the lint and quality passes."""
+    lint = tmp_path / artifacts.DIRECTORY / artifacts.PASSES
+    lint.parent.mkdir(parents=True)
+    lint.write_text('{"version": 1, "receipts": {"lint:A": "saved"}}')
+    files = {
+        1: {artifacts.PASSES: {"lint:A": "main", "lint:B": "main"}},
+        2: {artifacts.PASSES: {}, artifacts.PAIR_PASSES: {"challenge:A": "main"}},
+    }
+    warm = []
+
+    def runs(repository, event, head, has_cache):
+        warm.append(has_cache)
+        return [(1, False), (2, False), (3, False)]
+
+    monkeypatch.setattr(artifacts, "source_runs", runs)
+    monkeypatch.setattr(
+        artifacts, "download_receipt_files", lambda repository, run: files[run]
+    )
+    assert artifacts.restore_receipts(tmp_path, "owner/repo", "push", "head")
+    assert warm == [False]
+    assert artifacts.saved_receipts(lint) == {"lint:A": "saved", "lint:B": "main"}
+    pairs = tmp_path / artifacts.DIRECTORY / artifacts.PAIR_PASSES
+    assert artifacts.saved_receipts(pairs) == {"challenge:A": "main"}
+
+
+def test_jobs_that_check_pairs_upload_their_passes():
+    """The artifact's layout is what `download_receipt_files` accepts."""
+    jobs = yaml.safe_load(WORKFLOW.read_text())["jobs"]
+    checked = 0
+    for name, job in jobs.items():
+        steps = job.get("steps", [])
+        if not any("lean_pool.challenges" in step.get("run", "") for step in steps):
+            continue
+        checked += 1
+        [upload] = [
+            step
+            for step in steps
+            if (step.get("with") or {}).get("name") == artifacts.ARTIFACT
+        ]
+        assert upload["with"]["path"].split() == [
+            str(artifacts.DIRECTORY / artifacts.PASSES),
+            str(challenges.SAVED_PASSES / "passes.json"),
+        ], name
+    assert checked == 4
 
 
 def test_warm_pr_does_not_query_artifact_api(monkeypatch):
@@ -159,6 +233,7 @@ def test_missing_cache_uses_only_successful_main_runs(monkeypatch):
         {"id": 9, "head_branch": "feature", "conclusion": "success"},
         {"id": 10, "head_branch": "main", "conclusion": "failure"},
     ]
+    runs = [run | {"event": "push"} for run in runs]
     monkeypatch.setattr(artifacts, "github_json", lambda _: {"workflow_runs": runs})
     assert artifacts.source_runs("owner/repo", "pull_request", "head", False) == [
         (8, False),
@@ -170,6 +245,12 @@ def test_missing_cache_uses_only_successful_main_runs(monkeypatch):
     "members",
     [
         {"../passes.json": b"{}"},
+        {"passes.json": b'{"version": 1, "receipts": {}}', "../other.json": b"{}"},
+        {"challenges/passes.json": b'{"version": 1, "receipts": {}}'},
+        {
+            "passes.json": b'{"version": 1, "receipts": {}}',
+            "challenges/passes.json": b"broken",
+        },
         {"passes.json": b"broken"},
         {"passes.json": b'{"version": 2, "receipts": {}}'},
         {"passes.json": b'{"version": 1, "receipts": []}'},

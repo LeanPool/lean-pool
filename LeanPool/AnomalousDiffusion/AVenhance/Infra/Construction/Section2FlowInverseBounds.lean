@@ -167,9 +167,7 @@ theorem Section2FlowInverseBounds.inverseFlowJacobian_snorm_from_transport
   have ha : 0 < a β I.Λ m :=
     Infra.Cutoff.a_pos I.one_lt_beta I.beta_lt I.two_pow_seven_le
   have hCf : 0 < Cf := by dsimp [Cf]; positivity
-  have hCfRm : Cf * Rm = Mm := by
-    dsimp [Cf, Rm, Mm]
-    exact div_mul_cancel₀ _ (ne_of_gt hRm)
+  have hCfRm : Cf * Rm = Mm := div_mul_cancel₀ _ hRm.ne'
   have hMbound : Mm ≤ 2 ^ 19 * a β I.Λ m := by
     dsimp [Mm]
     exact full_amplitude_recurrence_bound I.one_lt_beta I.beta_lt

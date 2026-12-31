@@ -131,11 +131,11 @@ private def fixedCell_pack_synthesis {d : ℕ} (K : Finset (LaurentModes d)) :
   toFun p := forwardTorusSource K p.coeff
   map_add' p q := by
     simp only
-      [forwardTorusSource, AddMonoidAlgebra.coeff_add, Finsupp.add_apply, add_smul,
+      [forwardTorusSource, AddMonoidAlgebra.coeff_add, add_apply, add_smul,
         Finset.sum_add_distrib]
   map_smul' c p := by
     simp only [forwardTorusSource, RingHom.id_apply, AddMonoidAlgebra.coeff_smul,
-      Finsupp.smul_apply, smul_smul, Finset.smul_sum, smul_eq_mul]
+      smul_apply, smul_smul, Finset.smul_sum, smul_eq_mul]
 
 private theorem fixedCell_pack_synthesis_coeff {d : ℕ} (K : Finset (LaurentModes d))
     (p : LaurentCoeffs d) (k : LaurentModes d) :

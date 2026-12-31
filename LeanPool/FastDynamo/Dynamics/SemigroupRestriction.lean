@@ -114,7 +114,7 @@ here.
 def restrict (S : StronglyContinuousSemigroup X) (W : Submodule ℂ X)
     (hinv : ∀ (t : NNReal) (x : X), x ∈ W → S t x ∈ W) :
     StronglyContinuousSemigroup W where
-  operator t := ((S t).comp W.subtypeL).codRestrict W fun x ↦ hinv t x x.2
+  operator t := ((S t).comp W.subtypeL).codRestrict W fun x ↦ hinv t x x.property
   operator_zero' := by
     ext x
     exact S.apply_zero (x : X)

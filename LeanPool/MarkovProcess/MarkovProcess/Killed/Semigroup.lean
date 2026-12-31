@@ -61,8 +61,8 @@ theorem IsConservative.ae_mem_killedKernel (t : NNReal) (x : alpha) :
 /-- The killed transition kernel at time `t`, on the carrier `U`. -/
 noncomputable def IsConservative.killedKernelOn (t : NNReal) : Kernel U U :=
   Kernel.comapRight
-    (Kernel.comap (IsConservative.killedKernel P hP U hU t) Subtype.val measurable_subtype_coe)
-    (MeasurableEmbedding.subtype_coe hU.measurableSet)
+    (Kernel.comap (IsConservative.killedKernel P hP U hU t) Subtype.val measurable_subtypeVal)
+    (MeasurableEmbedding.subtypeVal hU.measurableSet)
 
 /-- The killed kernel on `U` is the pullback of the killed kernel on `alpha` along the inclusion. -/
 theorem IsConservative.killedKernelOn_apply_eq (t : NNReal) (x : U) :
@@ -85,7 +85,7 @@ theorem IsConservative.killedKernelOn_apply_eq_continuousProcess (t : NNReal) (x
         (ContinuousPath.killedEvent U t (Subtype.val '' B)) := by
   rw [IsConservative.killedKernelOn_apply P hP U hU t x hB,
     IsConservative.killedKernel_apply P hP U hU t x
-      ((MeasurableEmbedding.subtype_coe hU.measurableSet).measurableSet_image.mpr hB)]
+      ((MeasurableEmbedding.subtypeVal hU.measurableSet).measurableSet_image.mpr hB)]
 
 /-- Pushing the killed kernel on `U` forward along the inclusion recovers the killed kernel on
 `alpha`. -/
@@ -93,7 +93,7 @@ theorem IsConservative.map_val_killedKernelOn (t : NNReal) (x : U) :
     (IsConservative.killedKernelOn P hP U hU t x).map Subtype.val =
       IsConservative.killedKernel P hP U hU t x := by
   rw [IsConservative.killedKernelOn_apply_eq,
-    (MeasurableEmbedding.subtype_coe hU.measurableSet).map_comap, Subtype.range_val]
+    (MeasurableEmbedding.subtypeVal hU.measurableSet).map_comap, Subtype.range_val]
   exact Measure.restrict_eq_self_of_ae_mem (IsConservative.ae_mem_killedKernel P hP U hU t x)
 
 /-- The total mass of the killed kernel on `U` is the survival probability. -/
@@ -119,17 +119,17 @@ theorem IsConservative.measurable_killedKernelOn :
     funext fun q ↦ IsConservative.killedKernelOn_apply P hP U hU q.1 q.2 hB
   rw [hfun]
   have hB' : MeasurableSet (Subtype.val '' B) :=
-    (MeasurableEmbedding.subtype_coe hU.measurableSet).measurableSet_image.mpr hB
+    (MeasurableEmbedding.subtypeVal hU.measurableSet).measurableSet_image.mpr hB
   exact (Measure.measurable_coe hB').comp ((IsConservative.measurable_killedKernel P hP U hU).comp
       (f := fun q : NNReal × U ↦ (q.1, (q.2 : alpha)))
-    (measurable_fst.prodMk (measurable_subtype_coe.comp measurable_snd)))
+    (measurable_fst.prodMk (measurable_subtypeVal.comp measurable_snd)))
 
 /-- At time zero the killed kernel on `U` is the identity kernel of `U`. -/
 theorem IsConservative.killedKernelOn_zero (hK : P.KolmogorovRegular hP) :
     IsConservative.killedKernelOn P hP U hU 0 = Kernel.id := by
   refine Kernel.ext fun x ↦ Measure.ext fun B hB ↦ ?_
   have hB' : MeasurableSet (Subtype.val '' B) :=
-    (MeasurableEmbedding.subtype_coe hU.measurableSet).measurableSet_image.mpr hB
+    (MeasurableEmbedding.subtypeVal hU.measurableSet).measurableSet_image.mpr hB
   rw [IsConservative.killedKernelOn_apply P hP U hU 0 x hB, IsConservative.killedKernel_zero P
       hP U hU hK,
     Kernel.restrict_apply' _ _ _ hB', Kernel.id_apply, Kernel.id_apply,
@@ -148,14 +148,14 @@ theorem IsConservative.killedKernelOn_add (hFeller : P.IsFellerKernelSemigroup)
         (IsConservative.killedKernelOn P hP U hU s) := by
   refine Kernel.ext fun x ↦ Measure.ext fun B hB ↦ ?_
   have hB' : MeasurableSet (Subtype.val '' B) :=
-    (MeasurableEmbedding.subtype_coe hU.measurableSet).measurableSet_image.mpr hB
+    (MeasurableEmbedding.subtypeVal hU.measurableSet).measurableSet_image.mpr hB
   have hfun : (fun y : U ↦ IsConservative.killedKernelOn P hP U hU t y B) =
       fun y : U ↦ IsConservative.killedKernel P hP U hU t (y : alpha) (Subtype.val '' B) :=
     funext fun y ↦ IsConservative.killedKernelOn_apply P hP U hU t y hB
   rw [IsConservative.killedKernelOn_apply P hP U hU (s + t) x hB,
     IsConservative.killedKernel_add P hP U hU hFeller hK s t, Kernel.comp_apply' _ _ _ hB',
     Kernel.comp_apply' _ _ _ hB, hfun, ← IsConservative.map_val_killedKernelOn P hP U hU s x,
-    (MeasurableEmbedding.subtype_coe hU.measurableSet).lintegral_map]
+    (MeasurableEmbedding.subtypeVal hU.measurableSet).lintegral_map]
 
 /-- **The killed semigroup on the domain `U`**: the process of `P` killed when it leaves `U`, as a
 sub-Markov kernel semigroup on the carrier `U`. -/

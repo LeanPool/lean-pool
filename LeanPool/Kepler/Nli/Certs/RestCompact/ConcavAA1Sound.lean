@@ -480,19 +480,13 @@ private theorem aaMem_packQR_div12 (u : Fin 6 → ℝ) (hu : ∀ i, |u i| ≤ 1)
     have : (qrVal ⟨1, 11⟩ : ℝ) = 1 / 12 := by unfold qrVal; norm_num
     rw [this]; ring] at h
 
-private theorem evalD2Slot1AA1Flat_sound (gQ : QR) (lmG lm : Fin 6 → Bool) (bIdx : Fin 6) (cB cC :
-  QR)
-    (l0 l1 l2 l3 l4 l5 h0 h1 h2 h3 h4 h5 : QR) (r : AA6)
-    (heval : evalD2Slot1AA1Flat (packConcavAA1Cfg gQ lmG cB cC)
-      (lm 0) (lm 1) (lm 2) (lm 3) (lm 4) (lm 5) bIdx.val
-      l0 l1 l2 l3 l4 l5 h0 h1 h2 h3 h4 h5 = some r)
-    {x : Fin 6 → ℝ}
-    (hx : (tBox ⟨vec6 l0 l1 l2 l3 l4 l5, vec6 h0 h1 h2 h3 h4 h5⟩).mem x) :
-    0 < deltaXY x ∧
-    0 < upsX (x 1 * x 1) (x 0 * x 0) (x 5 * x 5) ∧
-    0 < upsX (x 1 * x 1) (x 2 * x 2) (x 3 * x 3) ∧
-    aaMem (boxU ⟨vec6 l0 l1 l2 l3 l4 l5, vec6 h0 h1 h2 h3 h4 h5⟩ x) r (caaD2Target gQ lm bIdx cB x)
-      := by
+private theorem evalD2Slot1AA1Flat_sound (gQ : QR) (lmG lm : Fin 6 → Bool) (bIdx : Fin 6)
+  (cB cC : QR) (l0 l1 l2 l3 l4 l5 h0 h1 h2 h3 h4 h5 : QR) (r : AA6) (heval : evalD2Slot1AA1Flat
+  (packConcavAA1Cfg gQ lmG cB cC) (lm 0) (lm 1) (lm 2) (lm 3) (lm 4) (lm 5) bIdx.val l0 l1 l2 l3
+  l4 l5 h0 h1 h2 h3 h4 h5 = some r) {x : Fin 6 → ℝ}
+  (hx : (tBox ⟨vec6 l0 l1 l2 l3 l4 l5, vec6 h0 h1 h2 h3 h4 h5⟩).mem x) : 0 < deltaXY x ∧ 0 < upsX
+  (x 1 * x 1) (x 0 * x 0) (x 5 * x 5) ∧ 0 < upsX (x 1 * x 1) (x 2 * x 2) (x 3 * x 3) ∧ aaMem
+  (boxU ⟨vec6 l0 l1 l2 l3 l4 l5, vec6 h0 h1 h2 h3 h4 h5⟩ x) r (caaD2Target gQ lm bIdx cB x) := by
   let b : CBox6 := ⟨vec6 l0 l1 l2 l3 l4 l5, vec6 h0 h1 h2 h3 h4 h5⟩
   set u := boxU b x
   have hu : ∀ i : Fin 6, |u i| ≤ 1 := fun i => (boxU_spec hx i).1
@@ -528,8 +522,7 @@ private theorem evalD2Slot1AA1Flat_sound (gQ : QR) (lmG lm : Fin 6 → Bool) (bI
   have ht26 := aaMem_sub ht25 hx5
   have hd31 := aaMem_mul hu (aaMem_scale4 hx0) (aaMem_mul hu hx1 hx2)
   have hD0 := aaMem_add (aaMem_sub (aaMem_sub (aaMem_sub hd31 (aaMem_mul hu hx0 (aaMem_sqr hu
-    ht18)))
-    (aaMem_mul hu hx1 (aaMem_sqr hu ht22))) (aaMem_mul hu hx2 (aaMem_sqr hu ht26)))
+    ht18))) (aaMem_mul hu hx1 (aaMem_sqr hu ht22))) (aaMem_mul hu hx2 (aaMem_sqr hu ht26)))
     (aaMem_mul hu (aaMem_mul hu ht18 ht22) ht26)
   obtain ⟨hdX0, hdX1, hdX2, hdX3, _, hdX5⟩ := aaMem_delta_partials hx
   have hUa := aaMem_upsX_heron hu hy1 hy0 hy5
@@ -569,11 +562,9 @@ private theorem evalD2Slot1AA1Flat_sound (gQ : QR) (lmG lm : Fin 6 → Bool) (bI
         · exact hcm
         · convert aaMem_add hng0 (aaMem_mul hu hyk hdc1) using 1; ring
       exact haddB k _ _ hbase
-    have hmkCd : ∀ (k : Fin 6) (yk : AA6), aaMem u yk (x k) →
-        aaMem u (Bool.casesOn (lm 1 && lm k)
+    have hmkCd : ∀ (k : Fin 6) (yk : AA6), aaMem u yk (x k) → aaMem u (Bool.casesOn (lm 1 && lm k)
           (aaSub (aaMul (Bool.casesOn p.hasB (Bool.casesOn (lm k) p.cm (aaAdd p.ng0 (aaMul yk
-            p.dc1)))
-              (Bool.casesOn (Nat.beq k.val bIdx.val)
+            p.dc1))) (Bool.casesOn (Nat.beq k.val bIdx.val)
                 (Bool.casesOn (lm k) p.cm (aaAdd p.ng0 (aaMul yk p.dc1)))
                 (aaAdd (Bool.casesOn (lm k) p.cm (aaAdd p.ng0 (aaMul yk p.dc1))) p.cBa))) y1)
             (aaMul (Bool.casesOn p.hasB (Bool.casesOn (lm 1) p.cm (aaAdd p.ng0 (aaMul y1 p.dc1)))
@@ -627,8 +618,7 @@ private theorem evalD2Slot1AA1Flat_sound (gQ : QR) (lmG lm : Fin 6 → Bool) (bI
           unfold caaCoef; simp only [hand.1, hand.2, ↓reduceIte]
           by_cases hkb : k = bIdx <;> by_cases h1b : (1 : Fin 6) = bIdx <;> simp [hkb, h1b] <;> ring
     have hmkCm2 : ∀ (k : Fin 6) (yk : AA6), aaMem u yk (x k) →
-        aaMem u (Bool.casesOn (lm 1 && lm k)
-          (Bool.casesOn (lm 1)
+        aaMem u (Bool.casesOn (lm 1 && lm k) (Bool.casesOn (lm 1)
             (Bool.casesOn p.hasB (Bool.casesOn (lm k) p.cm (aaAdd p.ng0 (aaMul yk p.dc1)))
               (Bool.casesOn (Nat.beq k.val bIdx.val)
                 (Bool.casesOn (lm k) p.cm (aaAdd p.ng0 (aaMul yk p.dc1)))
@@ -675,13 +665,9 @@ private theorem evalD2Slot1AA1Flat_sound (gQ : QR) (lmG lm : Fin 6 → Bool) (bI
     have hdUb := aaMem_mul hu hfourY1 (aaMem_sub (aaMem_add hx2 hx3) hx1)
     have hmOpp := aaMem_mul hu hcm4 hy4
     have hmDnA := aaMem_add (aaMem_mul hu hy0 (aaMem_add (aaMem_mul hu hcm0 hdX2) (aaMem_mul hu hcd0
-      hddX2)))
-                            (aaMem_mul hu hy5 (aaMem_add (aaMem_mul hu hcm5 hdX3) (aaMem_mul hu hcd5
-                              hddX3)))
+      hddX2))) (aaMem_mul hu hy5 (aaMem_add (aaMem_mul hu hcm5 hdX3) (aaMem_mul hu hcd5 hddX3)))
     have hmDnB := aaMem_add (aaMem_mul hu hy2 (aaMem_add (aaMem_mul hu hcm2 hdX0) (aaMem_mul hu hcd2
-      hddX0)))
-                            (aaMem_mul hu hy3 (aaMem_add (aaMem_mul hu hcm3 hdX5) (aaMem_mul hu hcd3
-                              hddX5)))
+      hddX0))) (aaMem_mul hu hy3 (aaMem_add (aaMem_mul hu hcm3 hdX5) (aaMem_mul hu hcd3 hddX5)))
     have hmDTermA := aaMem_mul hu (aaMem_sub hmDnA (aaMem_mul hu htermA hdUa)) hinvUa
     have hmDTermB := aaMem_mul hu (aaMem_sub hmDnB (aaMem_mul hu htermB hdUb)) hinvUb
     have hmAlg1 := aaMem_add (aaMem_mul hu (aaMem_add hdX1 (aaMem_mul hu hy1 hddX1)) hcVol)

@@ -154,6 +154,159 @@ private theorem upper_central_piece (μ : PtNorm 1) (σ : ℤ) (n N k : ℕ)
   rw [hdiff] at hlow hfieldω
   linarith only [htrimω, hfieldω, hlow]
 
+private theorem upper_penalized_limit_central_part1 (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (P : Measure (Config (1 : ℕ))) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
+    (μ : PtNorm (1 : ℕ)) (ρ : ℝ) (n : ℕ → ℕ) (A x : ℕ → ℝ) (y : ℕ → ℤ) (σ : ℤ) (d : ℝ)
+    (hn : ∀ (j : ℕ), (1 : ℕ) ≤ n j) (N : ℕ → ℕ) (h : ℝ) (mode : ScPenaltyChoice) (lam : ℝ)
+    (U : ℕ → Config (1 : ℕ) → C(EuclideanSpace ℝ (Fin (2 : ℕ)), ℝ)) (H : ℝ → ℝ)
+    (hconv : ConvexOn ℝ univ H) :
+    let ξ : ℝ := match mode with
+        | ScPenaltyChoice.symm M => M * lam
+        | ScPenaltyChoice.asymm δ => (((↑μ : Seminorm ℝ (Pt (1 : ℕ))) : Pt (1 : ℕ) → ℝ) (pt2 (0 :
+            ℝ) (1 : ℝ)) - δ) * lam / d
+    let η : ℝ := (H (0 : ℝ) - (2 : ℝ) * ξ) / (5 : ℝ)
+    let t : ℕ → ℝ := fun (j : ℕ) ↦ (↑(y j) : ℝ) / (↑(n j) : ℝ)
+    let Z : ℕ → ℝ := fun (j : ℕ) ↦ A j * x j
+    let Q : ℕ → ℝ := fun (j : ℕ) ↦ envelopeB μ ρ (Z j) (↑(n j) : ℝ) (t j)
+    let w : ℕ → ℝ := fun (j : ℕ) ↦ upperWidth μ ρ (Z j) (n j) (t j)
+    let p : ℕ → ℝ := fun (j : ℕ) ↦ upperSecant μ ρ (Z j) (n j) (t j)
+    let dilation : ℕ → ℝ := fun (j : ℕ) ↦ (1 : ℝ) + (↑σ : ℝ) * t j
+    let W : ℕ → ℝ := fun (j : ℕ) ↦ w j / dilation j
+    let φ : ℕ → Fin (2 : ℕ) → ℝ → ℝ := fun (j : ℕ) ↦ upperPenalty μ mode lam (p j) (w j / Q j)
+    let R : ℕ → Vertex (1 : ℕ) → ℝ := fun (j : ℕ) ↦ upperAdaptedR σ (↑(n j) : ℝ) (t j)
+    let Y : ℕ → Vertex (1 : ℕ) → ℝ := fun (j : ℕ) ↦ upperAdaptedY σ (↑(n j) : ℝ) (t j) (w j)
+    ∀ (_hσ₁ : |σ| ≤ (1 : ℤ)) (C : ℝ) (k : ℕ) (_hk : (0 : ℕ) < k) (_hr : (1 : ℝ) < (↑k : ℝ) * h)
+      (_hDsmall : C * ((↑k : ℝ) * h) ^ ((1 : ℝ) - ρ / (2 : ℝ)) < (↑k : ℝ) * η),
+    let r : ℝ := (↑k : ℝ) * h
+    let D : ℝ := C * r ^ ((1 : ℝ) - ρ / (2 : ℝ))
+    let S : ℕ → ℕ := fun (j : ℕ) ↦ k * N j
+    let origin : ℕ → ℕ → Vertex (1 : ℕ) := fun (j l : ℕ) ↦ corVtx σ (↑(l * N j) : ℤ) ⌊t j * (↑(l *
+        N j) : ℝ) / dilation j⌋
+    let v : ℕ → Vertex (1 : ℕ) := fun (j : ℕ) ↦ corVtx σ (↑(S j) : ℤ) ⌊t j * (↑(S j) : ℝ) /
+        dilation j⌋
+    ∀ (_hvCol : ∀ (j : ℕ), corColumn σ (v j) = (↑(S j) : ℤ))
+      (_hRface : ∀ {j : ℕ} (a : Vertex (1 : ℕ)), R j a = (↑(corColumn σ a) : ℝ) / (dilation j *
+          (↑(n j) : ℝ))) (_hRzero : ∀ (j : ℕ), R j (0 : Vertex (1 : ℕ)) = (0 : ℝ))
+      (_hYzero : ∀ (j : ℕ), Y j (0 : Vertex (1 : ℕ)) = (0 : ℝ))
+      (_hYface : ∀ {j : ℕ}, (0 : ℝ) < dilation j → ∀ (a : Vertex (1 : ℕ)), Y j a = ((↑(a.2 (0 :
+          Fin (1 : ℕ))) : ℝ) - t j * (↑(corColumn σ a) : ℝ) / dilation j) / W j),
+    let G : ℕ → Set (Config (1 : ℕ)) := fun (j : ℕ) ↦ {ω : Config (1 : ℕ) | ¬∃ (γ : (latticeGraph
+        (1 : ℕ)).Walk (0 : Vertex (1 : ℕ)) (v j)), ((↑(walkCost ω γ) : ℝ) - upperForm μ (t j) (p
+        j) (point (v j))) / Q j ≤ D ∧ ∀ q ∈ γ.support, |(↑q.1 : ℝ)| ≤ (↑(n j) : ℝ) ^ (2 : ℝ) ∧
+        |(↑(q.2 (0 : Fin (1 : ℕ))) : ℝ)| ≤ (↑(n j) : ℝ) ^ (2 : ℝ)}
+    ∀ (c : ℝ) (_hc : (0 : ℝ) < c) (B : ℝ),
+    let J : ℕ → Config (1 : ℕ) → ℝ≥0∞ := fun (j : ℕ) ↦ upperLocalShortfall μ σ (↑(n j) : ℝ) (t j)
+        (Q j) (w j) (p j) c (c / (2 : ℝ)) ((2 : ℝ) * r) (0 : Vertex (1 : ℕ))
+    let J₀ : ℝ := (4 : ℝ) * (max (0 : ℝ) B + (1 : ℝ))
+    ∀ (_hJ₀ : (0 : ℝ) < J₀),
+    let L : ℝ := (D + (c + c / (2 : ℝ)) + (2 : ℝ) * J₀) / c
+    let M : ℝ := L + (1 : ℝ)
+    let E : ℕ → Set (Config (1 : ℕ)) := fun (j : ℕ) ↦ {ω : Config (1 : ℕ) | ENNReal.ofReal J₀ ≤ J
+        j ω}
+    let FieldBad : ℕ → Set (Config (1 : ℕ)) := fun (j : ℕ) ↦ {ω : Config (1 : ℕ) | ∃ z ∈
+        scCentralWindow M, η < |(U j ω : EuclideanSpace ℝ (Fin (2 : ℕ)) → ℝ) z - H (z.ofLp (1 :
+        Fin (2 : ℕ)) - z.ofLp (0 : Fin (2 : ℕ)))|}
+    let Trim : ℕ → Set (Config (1 : ℕ)) := fun (j : ℕ) ↦ upperCentralTrimSet μ σ (n j) (N j) (t j)
+        (p j) (Q j) (w j) η (φ j)
+    let BadOn : (ℕ → Set (Config (1 : ℕ))) → ℕ → Set (Config (1 : ℕ)) := fun (V : ℕ → Set (Config
+        (1 : ℕ))) (j : ℕ) ↦ ⋃ l ∈ Finset.range k, translate (origin j l) ⁻¹' V j
+    ∀ (j : ℕ) (_hSj : (↑(S j) : ℝ) / (dilation j * (↑(n j) : ℝ)) < (2 : ℝ) * r)
+      (_hWj : (1 : ℝ) ≤ (fun (j : ℕ) ↦ upperWidth μ ρ ((fun (j : ℕ) ↦ A j * x j) j) (n j) ((fun (j
+          : ℕ) ↦ (↑(y j) : ℝ) / (↑(n j) : ℝ)) j)) j / (fun (j : ℕ) ↦ (1 : ℝ) + (↑σ : ℝ) * (fun (j
+          : ℕ) ↦ (↑(y j) : ℝ) / (↑(n j) : ℝ)) j) j) (_hvYj : |Y j (v j)| ≤ (W j)⁻¹)
+      (_hHj : H (0 : ℝ) - η < H (Y j (v j) / (↑k : ℝ)))
+      (_hpenj : φ j (0 : Fin (2 : ℕ)) (0 : ℝ) + φ j (1 : Fin (2 : ℕ)) (0 : ℝ) < (2 : ℝ) * ξ + η)
+      (_hnReady : (2 : ℝ) * r + (1 : ℝ) ≤ (↑(n j) : ℝ))
+      (_hGj : (P : Set (Config (1 : ℕ)) → ℝ≥0∞) (G j) ≤ ENNReal.ofReal (1 / 4 : ℝ))
+      (_hEj : (P : Set (Config (1 : ℕ)) → ℝ≥0∞) (E j) ≤ ENNReal.ofReal (1 / 4 : ℝ))
+      (_hrepj : ∀ᵐ (ω : Config (1 : ℕ)) ∂P, ∀ (z : EuclideanSpace ℝ (Fin (2 : ℕ))), upperPenalized
+          μ σ ((↑(y j) : ℝ) / (↑(n j) : ℝ)) (upperSecant μ ρ (A j * x j) (n j) ((↑(y j) : ℝ) /
+          (↑(n j) : ℝ))) (envelopeB μ ρ (A j * x j) (↑(n j) : ℝ) ((↑(y j) : ℝ) / (↑(n j) : ℝ)))
+          (upperWidth μ ρ (A j * x j) (n j) ((↑(y j) : ℝ) / (↑(n j) : ℝ))) (0 : Vertex (1 : ℕ)) (N
+          j) (upperPenalty μ mode lam (upperSecant μ ρ (A j * x j) (n j) ((↑(y j) : ℝ) / (↑(n j) :
+          ℝ))) (upperWidth μ ρ (A j * x j) (n j) ((↑(y j) : ℝ) / (↑(n j) : ℝ)) / envelopeB μ ρ (A
+          j * x j) (↑(n j) : ℝ) ((↑(y j) : ℝ) / (↑(n j) : ℝ))) (0 : Fin (2 : ℕ))) (upperPenalty μ
+          mode lam (upperSecant μ ρ (A j * x j) (n j) ((↑(y j) : ℝ) / (↑(n j) : ℝ))) (upperWidth μ
+          ρ (A j * x j) (n j) ((↑(y j) : ℝ) / (↑(n j) : ℝ)) / envelopeB μ ρ (A j * x j) (↑(n j) :
+          ℝ) ((↑(y j) : ℝ) / (↑(n j) : ℝ))) (1 : Fin (2 : ℕ))) ω (z.ofLp (0 : Fin (2 : ℕ)))
+          (z.ofLp (1 : Fin (2 : ℕ))) = (↑((U j ω : EuclideanSpace ℝ (Fin (2 : ℕ)) → ℝ) z) :
+          EReal))
+      (_htrj : (P : Set (Config (1 : ℕ)) → ℝ≥0∞) (BadOn Trim j) ≤ ENNReal.ofReal (1 / 8 : ℝ))
+      (_hflj : (P : Set (Config (1 : ℕ)) → ℝ≥0∞) (BadOn FieldBad j) ≤ ENNReal.ofReal (1 / 8 : ℝ))
+      (_htj : |(fun (j : ℕ) ↦ (↑(y j) : ℝ) / (↑(n j) : ℝ)) j| ≤ (1 : ℝ))
+      (_hdilation : (1 : ℝ) ≤ (fun (j : ℕ) ↦ (1 : ℝ) + (↑σ : ℝ) * (fun (j : ℕ) ↦ (↑(y j) : ℝ) /
+          (↑(n j) : ℝ)) j) j)
+      (_hQj : (0 : ℝ) < (fun (j : ℕ) ↦ envelopeB μ ρ ((fun (j : ℕ) ↦ A j * x j) j) (↑(n j) : ℝ)
+          ((fun (j : ℕ) ↦ (↑(y j) : ℝ) / (↑(n j) : ℝ)) j)) j)
+      (_hWpos : (0 : ℝ) < (fun (j : ℕ) ↦ (fun (j : ℕ) ↦ upperWidth μ ρ ((fun (j : ℕ) ↦ A j * x j)
+          j) (n j) ((fun (j : ℕ) ↦ (↑(y j) : ℝ) / (↑(n j) : ℝ)) j)) j / (fun (j : ℕ) ↦ (1 : ℝ) +
+          (↑σ : ℝ) * (fun (j : ℕ) ↦ (↑(y j) : ℝ) / (↑(n j) : ℝ)) j) j) j)
+      (_hLampos : (0 : ℝ) < (fun (j : ℕ) ↦ (1 : ℝ) + (↑σ : ℝ) * (fun (j : ℕ) ↦ (↑(y j) : ℝ) / (↑(n
+          j) : ℝ)) j) j),
+    False := by
+  intro ξ η t Z Q w p dilation W φ R Y hσ₁ C k hk hr hDsmall r D S origin v hvCol hRface hRzero
+    hYzero hYface G c hc B J J₀ hJ₀ L M E FieldBad Trim BadOn j hSj hWj hvYj hHj hpenj hnReady hGj
+      hEj hrepj htrj hflj htj hdilation hQj hWpos hLampos
+  have hnj : 0 < (n j : ℝ) := by exact_mod_cast zero_lt_one.trans_le (hn j)
+  have hden := mul_pos hLampos hnj
+  let Bad := (G j ∪ E j) ∪ (BadOn Trim j ∪ BadOn FieldBad j)
+  have hbad : P Bad < 1 := upper_central_bad_measure_lt hGj hEj htrj hflj
+  have hae : ∀ᵐ ω ∂P, ∀ (l : ℕ) (z : EuclideanSpace ℝ (Fin 2)),
+      upperPenalized μ σ (t j) (p j) (Q j) (w j) 0 (N j) (φ j 0) (φ j 1)
+        (translate (origin j l) ω) (z 0) (z 1) = (U j (translate (origin j l) ω) z : EReal) :=
+    ae_all_iff.mpr fun l =>
+      (IsIIDWeights.measurePreserving_translate hP (origin j l)).quasiMeasurePreserving.ae hrepj
+  obtain ⟨ω, hrepω, hgood⟩ := sc_central_exists_good P hae Bad hbad
+  obtain ⟨⟨hGω, hEω⟩, htrω, hflω⟩ : (ω ∉ G j ∧ ω ∉ E j) ∧
+      (ω ∉ BadOn Trim j ∧ ω ∉ BadOn FieldBad j) := by
+    simpa only [Bad, mem_union, not_or] using hgood
+  obtain ⟨γ, hcost, hbox⟩ := not_not.mp hGω
+  have hJupper : J j ω < ENNReal.ofReal J₀ := lt_of_not_ge hEω
+  have hJfin := hJupper.trans ENNReal.ofReal_lt_top
+  have hJreal : (J j ω).toReal ≤ J₀ :=
+    (ENNReal.toReal_mono ENNReal.ofReal_ne_top hJupper.le).trans_eq (ENNReal.toReal_ofReal hJ₀.le)
+  have hvY₁ : |Y j (v j)| ≤ 1 := hvYj.trans (inv_le_one_of_one_le₀ hWj)
+  have hwin (q : Vertex 1) (hq : q ∈ γ.support) (h₀ : 0 ≤ corColumn σ q)
+      (h₁ : corColumn σ q ≤ (S j : ℤ)) : |Y j q| ≤ L := by
+    have huq : R j 0 ≤ R j q := by
+      rw [hRzero, hRface]
+      exact div_nonneg (by exact_mod_cast h₀) hden.le
+    have hqv : R j q ≤ R j (v j) := by
+      rw [hRface, hRface, hvCol]
+      exact div_le_div_of_nonneg_right (by exact_mod_cast h₁) hden.le
+    have hv : R j (v j) ≤ 2 * r := by
+      rw [hRface, hvCol, Int.cast_natCast]
+      exact hSj.le
+    have hu : -(2 * r) ≤ R j 0 := by rw [hRzero]; linarith only [hr]
+    have hvst := upper_local_visit_bound μ σ (n j) (t j) (Q j) (w j) (p j) c (c / 2) (2 * r) 0 ω
+      γ hq hQj hc.le (by simpa only [sub_zero] using hu) (by simpa only [sub_zero] using huq)
+      (by simpa only [sub_zero] using hqv) (by simpa only [sub_zero] using hv) hJfin
+    have hvst' : 2 * (c - c / 2) * |Y j q| ≤
+        ((walkCost ω γ : ℝ) - upperForm μ (t j) (p j) (point (v j))) / Q j +
+        (c + c / 2) * (|Y j 0| + |Y j (v j)|) + 2 * (J j ω).toReal := by
+      simpa only [sub_zero] using hvst
+    rw [hYzero, abs_zero, zero_add] at hvst'
+    apply (le_div_iff₀ hc).mpr
+    nlinarith only [hvst', hcost, hJreal, mul_le_mul_of_nonneg_left hvY₁ (show 0 ≤ c + c / 2 by
+    positivity)]
+  let Ecost := 2 * η + (φ j 0 0 + φ j 1 0)
+  have hnot (V : ℕ → Set (Config 1)) (hV : ω ∉ BadOn V j) (l : ℕ) (hl : l < k) :
+      translate (origin j l) ω ∉ V j :=
+    fun h' => hV (mem_iUnion.mpr ⟨l, mem_iUnion.mpr ⟨Finset.mem_range.mpr hl, h'⟩⟩)
+  have hn₂ : (2 : ℝ) ≤ n j := by linarith only [hr, hnReady]
+  have hpiece := upper_central_piece μ σ (n j) (N j) k (t j) (p j) (Q j) (w j) η L r (φ j)
+    H (U j) ω γ htj hσ₁ (hn j) hn₂ hnReady hLampos hden hWpos hWj hSj.le
+    (hYface hLampos) hbox hwin hrepω (hnot Trim htrω) (hnot FieldBad hflω)
+  have hav := upper_central_walk_average μ σ hσ₁ (t j) (p j) (Q j) ω (N j) H hconv (Y j)
+    Ecost (· ∈ γ.support) k hk hpiece γ (by simp [corColumn])
+    (by simp only [v, corColumn_corVtx, S]) (fun _ hq => hq)
+  rw [hYzero, sub_zero, sub_zero] at hav
+  have hbot : η ≤ H (Y j (v j) / k) - Ecost := by
+    dsimp only [Ecost, η] at *
+    linarith only [hpenj, hHj]
+  exact hDsmall.not_ge ((mul_le_mul_of_nonneg_left hbot (Nat.cast_nonneg k)).trans (hav.trans
+  hcost))
+
 /-- Proposition u:det with (u:value): every subsequential law limit of `U_N` is `H(b − a)` with `H`
 continuous, convex and `H(0) ≤ 2λ_∞`. -/
 theorem upper_penalized_limit_central (F : Measure ℝ≥0) [IsProbabilityMeasure F]
@@ -168,8 +321,8 @@ theorem upper_penalized_limit_central (F : Measure ℝ≥0) [IsProbabilityMeasur
     (hd : Tendsto (fun j => envelopeB μ ρ (A j * x j) (n j) ((y j : ℝ) / n j) /
       upperWidth μ ρ (A j * x j) (n j) ((y j : ℝ) / n j)) atTop (𝓝 d))
     (hσ : (σ = 0 ∧ (0 < d ∨ ∀ j, |upperSecant μ ρ (A j * x j) (n j) ((y j : ℝ) / n j)| ≤
-        7 / 8 * μ.1 (pt2 0 1))) ∨
-      (d = 0 ∧ ∀ j, 7 / 8 * μ.1 (pt2 0 1) <
+        7 / 8 * μ.val (pt2 0 1))) ∨
+      (d = 0 ∧ ∀ j, 7 / 8 * μ.val (pt2 0 1) <
         |upperSecant μ ρ (A j * x j) (n j) ((y j : ℝ) / n j)| ∧
         (σ : ℝ) = SignType.sign ((y j : ℝ) / n j)))
     (N : ℕ → ℕ) (h : ℝ) (hh : 0 < h)
@@ -196,7 +349,7 @@ theorem upper_penalized_limit_central (F : Measure ℝ≥0) [IsProbabilityMeasur
       (U j)) atTop (𝓝 Λ)) :
     ∃ H : ℝ → ℝ, Continuous H ∧ ConvexOn ℝ univ H ∧ H 0 ≤ 2 * (match mode with
         | .symm M => M * lam
-        | .asymm δ => (μ.1 (pt2 0 1) - δ) * lam / d) ∧
+        | .asymm δ => (μ.val (pt2 0 1) - δ) * lam / d) ∧
       ∀ᵐ (f : C(EuclideanSpace ℝ (Fin 2), ℝ)) ∂(Λ : Measure C(EuclideanSpace ℝ (Fin 2), ℝ)),
         ∀ z : EuclideanSpace ℝ (Fin 2), f z = H (z 1 - z 0) := by
   classical
@@ -206,7 +359,7 @@ theorem upper_penalized_limit_central (F : Measure ℝ≥0) [IsProbabilityMeasur
   refine ⟨H, hH, hconv, ?_, hprofile⟩
   let ξ := match mode with
     | .symm M => M * lam
-    | .asymm δ => (μ.1 (pt2 0 1) - δ) * lam / d
+    | .asymm δ => (μ.val (pt2 0 1) - δ) * lam / d
   change H 0 ≤ 2 * ξ
   by_contra! hgap
   let η := (H 0 - 2 * ξ) / 5
@@ -336,64 +489,8 @@ theorem upper_penalized_limit_central (F : Measure ℝ≥0) [IsProbabilityMeasur
   obtain ⟨⟨hscale, hSj, hWj⟩, ⟨hvYj, hHj, hpenj, hnReady⟩, ⟨hGj, hEj⟩, ⟨htrj, hflj⟩, hrepj⟩ := hj
   obtain ⟨_, htj, hdilation, _, hQj, hWpos, _, _⟩ := hscale
   have hLampos := zero_lt_one.trans_le hdilation
-  have hnj : 0 < (n j : ℝ) := by exact_mod_cast zero_lt_one.trans_le (hn j)
-  have hden := mul_pos hLampos hnj
-  let Bad := (G j ∪ E j) ∪ (BadOn Trim j ∪ BadOn FieldBad j)
-  have hbad : P Bad < 1 := upper_central_bad_measure_lt hGj hEj htrj hflj
-  have hae : ∀ᵐ ω ∂P, ∀ (l : ℕ) (z : EuclideanSpace ℝ (Fin 2)),
-      upperPenalized μ σ (t j) (p j) (Q j) (w j) 0 (N j) (φ j 0) (φ j 1)
-        (translate (origin j l) ω) (z 0) (z 1) = (U j (translate (origin j l) ω) z : EReal) :=
-    ae_all_iff.mpr fun l =>
-      (IsIIDWeights.measurePreserving_translate hP (origin j l)).quasiMeasurePreserving.ae hrepj
-  obtain ⟨ω, hrepω, hgood⟩ := sc_central_exists_good P hae Bad hbad
-  obtain ⟨⟨hGω, hEω⟩, htrω, hflω⟩ : (ω ∉ G j ∧ ω ∉ E j) ∧
-      (ω ∉ BadOn Trim j ∧ ω ∉ BadOn FieldBad j) := by
-    simpa only [Bad, mem_union, not_or] using hgood
-  obtain ⟨γ, hcost, hbox⟩ := not_not.mp hGω
-  have hJupper : J j ω < ENNReal.ofReal J₀ := lt_of_not_ge hEω
-  have hJfin := hJupper.trans ENNReal.ofReal_lt_top
-  have hJreal : (J j ω).toReal ≤ J₀ :=
-    (ENNReal.toReal_mono ENNReal.ofReal_ne_top hJupper.le).trans_eq (ENNReal.toReal_ofReal hJ₀.le)
-  have hvY₁ : |Y j (v j)| ≤ 1 := hvYj.trans (inv_le_one_of_one_le₀ hWj)
-  have hwin (q : Vertex 1) (hq : q ∈ γ.support) (h₀ : 0 ≤ corColumn σ q)
-      (h₁ : corColumn σ q ≤ (S j : ℤ)) : |Y j q| ≤ L := by
-    have huq : R j 0 ≤ R j q := by
-      rw [hRzero, hRface]
-      exact div_nonneg (by exact_mod_cast h₀) hden.le
-    have hqv : R j q ≤ R j (v j) := by
-      rw [hRface, hRface, hvCol]
-      exact div_le_div_of_nonneg_right (by exact_mod_cast h₁) hden.le
-    have hv : R j (v j) ≤ 2 * r := by
-      rw [hRface, hvCol, Int.cast_natCast]
-      exact hSj.le
-    have hu : -(2 * r) ≤ R j 0 := by rw [hRzero]; linarith only [hr]
-    have hvst := upper_local_visit_bound μ σ (n j) (t j) (Q j) (w j) (p j) c (c / 2) (2 * r) 0 ω
-      γ hq hQj hc.le (by simpa only [sub_zero] using hu) (by simpa only [sub_zero] using huq)
-      (by simpa only [sub_zero] using hqv) (by simpa only [sub_zero] using hv) hJfin
-    have hvst' : 2 * (c - c / 2) * |Y j q| ≤
-        ((walkCost ω γ : ℝ) - upperForm μ (t j) (p j) (point (v j))) / Q j +
-        (c + c / 2) * (|Y j 0| + |Y j (v j)|) + 2 * (J j ω).toReal := by
-      simpa only [sub_zero] using hvst
-    rw [hYzero, abs_zero, zero_add] at hvst'
-    apply (le_div_iff₀ hc).mpr
-    nlinarith only [hvst', hcost, hJreal, mul_le_mul_of_nonneg_left hvY₁ (show 0 ≤ c + c / 2 by
-    positivity)]
-  let Ecost := 2 * η + (φ j 0 0 + φ j 1 0)
-  have hnot (V : ℕ → Set (Config 1)) (hV : ω ∉ BadOn V j) (l : ℕ) (hl : l < k) :
-      translate (origin j l) ω ∉ V j :=
-    fun h' => hV (mem_iUnion.mpr ⟨l, mem_iUnion.mpr ⟨Finset.mem_range.mpr hl, h'⟩⟩)
-  have hn₂ : (2 : ℝ) ≤ n j := by linarith only [hr, hnReady]
-  have hpiece := upper_central_piece μ σ (n j) (N j) k (t j) (p j) (Q j) (w j) η L r (φ j)
-    H (U j) ω γ htj hσ₁ (hn j) hn₂ hnReady hLampos hden hWpos hWj hSj.le
-    (hYface hLampos) hbox hwin hrepω (hnot Trim htrω) (hnot FieldBad hflω)
-  have hav := upper_central_walk_average μ σ hσ₁ (t j) (p j) (Q j) ω (N j) H hconv (Y j)
-    Ecost (· ∈ γ.support) k hk hpiece γ (by simp [corColumn])
-    (by simp only [v, corColumn_corVtx, S]) (fun _ hq => hq)
-  rw [hYzero, sub_zero, sub_zero] at hav
-  have hbot : η ≤ H (Y j (v j) / k) - Ecost := by
-    dsimp only [Ecost, η] at *
-    linarith only [hpenj, hHj]
-  exact hDsmall.not_ge ((mul_le_mul_of_nonneg_left hbot (Nat.cast_nonneg k)).trans (hav.trans
-  hcost))
+  exact upper_penalized_limit_central_part1 F P hP μ ρ n A x y σ d hn N h mode lam U H hconv hσ₁ C
+    k hk hr hDsmall hvCol hRface hRzero hYzero hYface c hc B hJ₀ j hSj hWj hvYj hHj hpenj hnReady
+    hGj hEj hrepj htrj hflj htj hdilation hQj hWpos hLampos
 
 end FPPCurvature

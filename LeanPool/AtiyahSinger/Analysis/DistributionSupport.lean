@@ -48,10 +48,10 @@ theorem IsSupportedIn.apply_eq_zero
   classical
   have local_vanishing (x : tsupport φ) :
       ∃ U : Set (EuclideanSpace ℝ (Fin n)),
-        Distribution.IsVanishingOn u U ∧ IsOpen U ∧ x.1 ∈ U := by
-    apply (Distribution.notMem_dsupport_iff (f := u) x.1).mp
+        Distribution.IsVanishingOn u U ∧ IsOpen U ∧ x.val ∈ U := by
+    apply (Distribution.notMem_dsupport_iff (f := u) x.val).mp
     intro hx
-    exact Set.disjoint_left.mp hφK x.2 (hu hx)
+    exact Set.disjoint_left.mp hφK x.property (hu hx)
   choose U huU hU hxU using local_vanishing
   have hcover : tsupport φ ⊆ ⋃ i : tsupport φ, U i := by
     intro x hx

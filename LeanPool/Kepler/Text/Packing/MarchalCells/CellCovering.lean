@@ -439,7 +439,7 @@ theorem VORONOI_LIST_3_SINGLETON_EXPLICIT (V : Set V3) (ul : List V3)
   have hcell' : ∀ u ∈ ([u0, u1, u2, u3].toFinset : Set V3), dist a u = dist a u0 := fun u hu =>
     le_antisymm (hcell u hu u0 (hvn.2.1 hu0)) (hcell u0 hu0 u (hvn.2.1 hu))
   have hdep := AFF_INDEPENDENT_SET_OF_LIST_BARV V [u0, u1, u2, u3] _hp _hs _hb
-  have hne : ([u0, u1, u2, u3].toFinset : Set V3) ≠ ∅ := Set.nonempty_iff_ne_empty.mp ⟨u0, hu0⟩
+  have hne : ([u0, u1, u2, u3].toFinset : Set V3) ≠ ∅ := Set.ne_empty_iff_nonempty.mpr ⟨u0, hu0⟩
   have hdir : vectorSpan ℝ ([u0, u1, u2, u3].toFinset : Set V3) = ⊤ :=
     Submodule.eq_top_of_finrank_eq (by
       have hdim3 := MHFTTZN1 V [u0, u1, u2, u3] 3 _hp _hb

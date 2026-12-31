@@ -86,7 +86,7 @@ private theorem universal_R434_with (H : ℕ → ℕ) (A : ℝ) (hA : 1 ≤ A)
   have hp := pow_le_pow_left₀ hbase ((mul_le_mul_of_nonneg_right hd (sq_nonneg _)).trans hgrid) j
   have hρ : ρ^j = exp (-c*(j : ℝ)) := by
     have hr : ρ = exp (-c) := by rw [exp_neg, exp_log (by norm_num : (0 : ℝ) < 24/7)]; norm_num [ρ]
-    rw [hr, ← exp_nat_mul, mul_comm]
+    rw [hr, ← exp_natCast_mul, mul_comm]
   rw [mul_pow, mul_pow, hρ] at hp
   have hnum : exp (-c*(j : ℝ)) / 3 * (m : ℝ)^(4*j) ≤
       ((gridSupport ε m).card : ℝ)^j * ((m : ℝ)^2)^j := by

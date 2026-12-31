@@ -74,6 +74,13 @@ variable
   (hσE : σE.IsSmooth (n := n) (r := r) IG)
   (hσF : σF.IsSmooth (n := n) (r := q) IG)
 
+private theorem finsum_smul_eq_sum_of_support_subset {J W : Type*} [AddCommMonoid W]
+    [Module ℂ W] (c : J → ℝ) (w : J → W) (s : Finset J) (h : ∀ j, c j ≠ 0 → j ∈ s) :
+    (∑ᶠ j, (c j : ℂ) • w j) = ∑ j ∈ s, (c j : ℂ) • w j := by
+  apply finsum_eq_sum_of_support_subset
+  intro j hj
+  exact h j (fun hz ↦ hj (by simp [hz]))
+
 include hM hT hSC hE hF hG hGC hGT hAction hσE hσF
 
 omit hGT in
@@ -138,10 +145,8 @@ theorem Hom.exists_equivariant_smooth_fine_approximation
   let K := smoothMetricSeminorm k
   have hH (x : M) (v : E x) : H x v = Real.sqrt (h.pairing x v v).re := rfl
   have hK (x : M) (v : F x) : K x v = Real.sqrt (k.pairing x v v).re := rfl
-  have hHc : Continuous (fun z : TotalSpace Unit E ↦ H z.proj z.snd) :=
-    (continuous_real_diagonal_pairing h).sqrt
-  have hKc : Continuous (fun z : TotalSpace Unit F ↦ K z.proj z.snd) :=
-    (continuous_real_diagonal_pairing k).sqrt
+  have hHc := (continuous_real_diagonal_pairing h).sqrt
+  have hKc := (continuous_real_diagonal_pairing k).sqrt
   -- Local constant matrices are arbitrarily close before every original group translate.
   let e (x : M) := trivializationAt (EuclideanSpace ℂ (Fin r)) E x
   let f (x : M) := trivializationAt (EuclideanSpace ℂ (Fin q)) F x
@@ -151,9 +156,8 @@ theorem Hom.exists_equivariant_smooth_fine_approximation
   let S (x y : M) : E y →ₗ[ℂ] F y :=
     ((f x).symmL ℂ y).toLinearMap.comp
       ((A x).toLinearMap.comp ((e x).linearMapAt ℂ y))
-  have hSself (x : M) : S x x = a.linearMap x :=
-    frame_matrix_reconstruction (e x) (f x) x
-      (mem_baseSet_trivializationAt _ _ _) (mem_baseSet_trivializationAt _ _ _) (a.linearMap x)
+  have hSself (x : M) : S x x = a.linearMap x := frame_matrix_reconstruction (e x) (f x) x
+    (mem_baseSet_trivializationAt _ _ _) (mem_baseSet_trivializationAt _ _ _) (a.linearMap x)
   have hlocal (x : M) :=
     exists_locally_close_frame_matrix (σE := σE) (σF := σF) a H K hHc hKc
       (fun y v hv ↦ by rw [hH, Real.sqrt_pos]; exact h.pairing_self_pos y v hv)
@@ -161,18 +165,12 @@ theorem Hom.exists_equivariant_smooth_fine_approximation
   choose U hUopen hxU hUframe hUerror using hlocal
   have hcover : Set.univ ⊆ ⋃ x, U x := fun x _ ↦ Set.mem_iUnion.mpr ⟨x, hxU x⟩
   obtain ⟨ρ, hρ⟩ := SmoothPartitionOfUnity.exists_isSubordinate
-    𝓘(ℝ, EuclideanSpace ℝ (Fin n)) isClosed_univ
-      U hUopen hcover
+    𝓘(ℝ, EuclideanSpace ℝ (Fin n)) isClosed_univ U hUopen hcover
   -- Pointwise finite support supplies each actual fiber sum on this noncompact base.
   let C (x : M) : E x →ₗ[ℂ] F x := ∑ᶠ j : M, ((ρ j x : ℝ) : ℂ) • S j x
-  have hCsum (x : M) : C x =
-      ∑ j ∈ ρ.finsupport x, ((ρ j x : ℝ) : ℂ) • S j x := by
-    dsimp only [C]
-    apply finsum_eq_sum_of_support_subset
-    intro j hj
-    apply (ρ.mem_finsupport x).mpr
-    intro hz
-    exact hj (by simp [hz])
+  have hCsum (x : M) : C x = ∑ j ∈ ρ.finsupport x, ((ρ j x : ℝ) : ℂ) • S j x :=
+    finsum_smul_eq_sum_of_support_subset (fun j ↦ ρ j x) (fun j ↦ S j x) (ρ.finsupport x)
+      (fun j ↦ (ρ.mem_finsupport x).mpr)
   -- In arbitrary original frames, the supported constant matrices have smooth transitions.
   have hCsmooth : IsSmoothBundleMap (n := n) (r := r) (q := q) C := by
     intro d hd t ht col x hx
@@ -298,24 +296,16 @@ theorem Hom.exists_equivariant_smooth_fine_approximation
       rfl
     rw [hZ, ha g y w, ← map_sub]
     exact hCerror y g w
-  let B : Set (F x) := (K x).closedBall 0 (ε x * H x v)
-  have hBclosed : IsClosed B := by
-    have hKfiber : Continuous (K x) :=
-      (Complex.continuous_re.comp ((k.continuous_pairing x).comp
-        (continuous_id.prodMk continuous_id))).sqrt
-    change IsClosed {w : F x | K x (w - 0) ≤ ε x * H x v}
-    simpa only [sub_zero] using isClosed_le hKfiber continuous_const
-  have hBmem : (∫ g, Z g - a.linearMap x v ∂μ) ∈ B := by
-    apply ((K x).convex_closedBall 0 _).integral_mem hBclosed
-      (Filter.Eventually.of_forall ?_) (hZintegrable.sub (integrable_const _))
-    intro g
-    rw [Seminorm.mem_closedBall, sub_zero]
-    exact herror g
+  have hkFiber : Continuous (K x) :=
+    (Complex.continuous_re.comp ((k.continuous_pairing x).comp
+      (continuous_id.prodMk continuous_id))).sqrt
+  have hBmem := seminorm_integral_sub_le (K x) hkFiber (a.linearMap x v) (ε x * H x v)
+    hZintegrable herror
   have havg : (∫ g, Z g - a.linearMap x v ∂μ) = b.linearMap x v - a.linearMap x v := by
     rw [integral_sub hZintegrable (integrable_const _), integral_const, probReal_univ, one_smul]
     exact congrArg (fun w : F x ↦ w - a.linearMap x v)
       (c.equivariantAverage_apply σE σF x v).symm
-  rw [havg, Seminorm.mem_closedBall, sub_zero] at hBmem
+  rw [havg] at hBmem
   -- Squaring the nonnegative metric norm estimate includes every zero vector and zero rank.
   have hsquare := (sq_le_sq₀ (apply_nonneg (K x) _) (mul_nonneg (hε x).le
     (apply_nonneg (H x) v))).mpr hBmem

@@ -173,7 +173,7 @@ theorem isStoppingTime_gridStopAux {ℱ : Filtration ℝ ‹MeasurableSpace Ω�
     · rintro ⟨j, hj, hjle⟩
       exact ⟨⟨j, Nat.lt_succ_of_le hj⟩, hjle⟩
     · rintro ⟨j, hjle⟩
-      exact ⟨j.1, Nat.lt_succ_iff.mp j.2, hjle⟩
+      exact ⟨j.val, Nat.lt_succ_iff.mp j.isLt, hjle⟩
   rw [hset]
   exact MeasurableSet.iUnion fun j => isStoppingTime_stepStop τ hτ (gridPt t n j) i
 
@@ -302,12 +302,10 @@ variable (W : LevyStochCalc.Brownian.BrownianMotion P)
 include hℱ in
 /-- **The local property of the Itô integral.** At a time the stopping time has not reached,
 cutting the integrand off at it changes nothing. -/
-theorem stochasticIntegralBrownian_stopped_eq_of_le
-    (hτ : MeasureTheory.IsStoppingTime ℱ τ)
+theorem stochasticIntegralBrownian_stopped_eq_of_le (hτ : MeasureTheory.IsStoppingTime ℱ τ)
     {H : Ω → ℝ → ℝ} (hm : Measurable (Function.uncurry H))
     (hp : Probability.ProgressivelyMeasurable ℱ H)
-    (hq : ∀ T, 0 < T → ∫⁻ ω, ∫⁻ s in Set.Icc (0 : ℝ) T,
-      (‖H ω s‖₊ : ℝ≥0∞) ^ 2 ∂volume ∂P < ⊤)
+    (hq : ∀ T, 0 < T → ∫⁻ ω, ∫⁻ s in Set.Icc (0 : ℝ) T, (‖H ω s‖₊ : ℝ≥0∞) ^ 2 ∂volume ∂P < ⊤)
     {t : ℝ} (ht : 0 < t) :
     ∀ᵐ ω ∂P, ((t : ℝ) : WithTop ℝ) ≤ τ ω →
       stochasticIntegralBrownian W ℱ hℱ (Probability.stopped τ H)
@@ -320,8 +318,7 @@ theorem stochasticIntegralBrownian_stopped_eq_of_le
   have hmS := Probability.measurable_uncurry_stopped hτ hm
   have hpS := Probability.ProgressivelyMeasurable.stopped hτ hp
   have hqS := energy_lt_top_of_abs_le (P := P) (fun ω s => Probability.abs_stopped_le τ H ω s) hq
-  have hmG : ∀ n : ℕ, Measurable (Function.uncurry
-      (Probability.stopped (gridStop τ t n) H)) :=
+  have hmG : ∀ n : ℕ, Measurable (Function.uncurry (Probability.stopped (gridStop τ t n) H)) :=
     fun n => Probability.measurable_uncurry_stopped (isStoppingTime_gridStop τ hτ t n) hm
   have hpG : ∀ n : ℕ, Probability.ProgressivelyMeasurable ℱ
       (Probability.stopped (gridStop τ t n) H) :=
@@ -358,8 +355,7 @@ theorem stochasticIntegralBrownian_stopped_eq_of_le
       (gridStop_finiteRange τ hn)
     filter_upwards [hid] with ω hω hωA
     rw [hω]
-    have hzero : ∀ c ∈ (Finset.range n).image (gridPt t n),
-        hitInd (gridStop τ t n) c ω = 0 := by
+    have hzero : ∀ c ∈ (Finset.range n).image (gridPt t n), hitInd (gridStop τ t n) c ω = 0 := by
       intro c hc
       obtain ⟨k, hk, rfl⟩ := Finset.mem_image.mp hc
       have hlt : gridPt t n k < t := gridPt_lt_of_lt ht (Finset.mem_range.mp hk)
@@ -370,8 +366,7 @@ theorem stochasticIntegralBrownian_stopped_eq_of_le
         exact absurd (by exact_mod_cast h1 : t ≤ gridPt t n k) (not_le.mpr hlt)
       simp [hitInd, Set.indicator_of_notMem (show ω ∉ {ω | gridStop τ t n ω
         = ((gridPt t n k : ℝ) : WithTop ℝ)} from hne)]
-    have hsum : ∑ c ∈ (Finset.range n).image (gridPt t n),
-        hitInd (gridStop τ t n) c ω
+    have hsum : ∑ c ∈ (Finset.range n).image (gridPt t n), hitInd (gridStop τ t n) c ω
           * (stochasticIntegralBrownian W ℱ hℱ H hm hp hq t ω
             - stochasticIntegralBrownian W ℱ hℱ H hm hp hq c ω) = 0 := by
       refine Finset.sum_eq_zero fun c hc => ?_
@@ -387,8 +382,7 @@ theorem stochasticIntegralBrownian_stopped_eq_of_le
         (‖Probability.stopped (gridStop τ t n) H ω s
           - Probability.stopped τ H ω s‖₊ : ℝ≥0∞) ^ 2 ∂volume :=
       fun n => measurable_energyDensity ((hmG n).sub hmS) t
-    have hptw : ∀ (n : ℕ) (ω : Ω) (s : ℝ),
-        (‖Probability.stopped (gridStop τ t n) H ω s
+    have hptw : ∀ (n : ℕ) (ω : Ω) (s : ℝ), (‖Probability.stopped (gridStop τ t n) H ω s
           - Probability.stopped τ H ω s‖₊ : ℝ≥0∞) ^ 2 ≤ (‖H ω s‖₊ : ℝ≥0∞) ^ 2 := by
       intro n ω s
       have habs : |Probability.stopped (gridStop τ t n) H ω s - Probability.stopped τ H ω s|
@@ -411,8 +405,7 @@ theorem stochasticIntegralBrownian_stopped_eq_of_le
         (‖Probability.stopped (gridStop τ t n) H ω s
           - Probability.stopped τ H ω s‖₊ : ℝ≥0∞) ^ 2 ∂volume) Filter.atTop (𝓝 0) := by
       filter_upwards [MeasureTheory.ae_lt_top hbmeas (hq t ht).ne] with ω hfin
-      have hlims : ∀ᵐ s ∂(volume.restrict (Set.Icc (0 : ℝ) t)),
-          Filter.Tendsto (fun n : ℕ =>
+      have hlims : ∀ᵐ s ∂(volume.restrict (Set.Icc (0 : ℝ) t)), Filter.Tendsto (fun n : ℕ =>
             (‖Probability.stopped (gridStop τ t n) H ω s
               - Probability.stopped τ H ω s‖₊ : ℝ≥0∞) ^ 2) Filter.atTop (𝓝 0) := by
         have hnull : (volume.restrict (Set.Icc (0 : ℝ) t)) {(0 : ℝ)} = 0 := by

@@ -28,9 +28,10 @@ day by the `metadata` job of the Daily documentation workflow
 author of the workflow's metadata PRs). That account has an `always` bypass in
 the active `Validated merge queue` ruleset; classic branch protection does not
 enforce its rules for administrators. Other contributors still use the merge queue.
-Because each direct push makes GitHub rebuild every queued group, the job first
-waits up to three hours for the merge queue to empty. It only commits README.md
-and NOTICE, skips unchanged output, and
+Because each direct push makes GitHub rebuild every queued group, the job commits
+only while the merge queue is empty. It looks every 30 seconds for up to three
+hours, and otherwise leaves the refresh to the next daily run. It only commits
+README.md, NOTICE and the agents' copies, skips unchanged output, and
 regenerates from the latest main if a concurrent merge rejects its push. It never
 force-pushes; after five attempts it fails for the next daily run to retry.
 For PRs and groups combining metadata and content, Python CI verifies each

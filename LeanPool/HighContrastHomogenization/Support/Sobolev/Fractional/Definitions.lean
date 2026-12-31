@@ -184,7 +184,8 @@ theorem memWsp_iff {Q : TriadicCube d} {s : ℝ} {p : ℝ≥0∞} {u : Vec d →
     MemWsp Q s p u ↔
       AEStronglyMeasurable (gagliardoKernel s p u) (gagliardoCubeMeasure Q) ∧
         cubeGagliardoESeminorm Q s p u < ∞ :=
-  ⟨fun h => ⟨MemLp.aestronglyMeasurable h, h⟩, fun h => h.2⟩
+  ⟨fun h => ⟨h.aestronglyMeasurable, h.eSeminorm_lt_top⟩,
+    fun h => memLp_iff_eLpNorm_of_isFiniteMeasure.mpr h.2⟩
 
 theorem MemWsp.add {Q : TriadicCube d} {s : ℝ} {p : ℝ≥0∞} {u v : Vec d → E}
     (hu : MemWsp Q s p u) (hv : MemWsp Q s p v) :

@@ -76,10 +76,10 @@ theorem compact_ordinary (D : ℝ) : IsCompact (ordinary K S D) := by
       have hn (A : T) : 0 ≤ f A := by simpa using hf (zero_le A)
       let g : T →+* ℝ≥0 :=
         { toFun := fun A => ⟨f A, hn A⟩
-          map_zero' := Subtype.ext (map_zero f)
-          map_one' := Subtype.ext (map_one f)
-          map_add' := fun a b => Subtype.ext (f.map_add a b)
-          map_mul' := fun a b => Subtype.ext (f.map_mul a b) }
+          map_zero' := NNReal.eq (map_zero f)
+          map_one' := NNReal.eq (map_one f)
+          map_add' := fun a b => NNReal.eq (f.map_add a b)
+          map_mul' := fun a b => NNReal.eq (f.map_mul a b) }
       exact ⟨(d, g), ⟨hd, g, hf, rfl⟩, ev d g f hf (fun _ => rfl)⟩
     · rintro ⟨⟨d, g⟩, ⟨hd, f, hf, he⟩, rfl⟩
       let f' := NNReal.toRealHom.comp f

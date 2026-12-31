@@ -45,7 +45,7 @@ theorem tendsto_of_nonneg_le_limit (u : ℕ → Ambient) (x : Ambient)
         simp only [Real.norm_eq_abs, abs_pow, sq_abs]
         nlinarith [h₀ n i, hle n i])
   have hn : Tendsto (fun n ↦ ‖u n - x‖ ^ 2) atTop (𝓝 0) := by
-    simpa only [norm_sq_eq_tsum, lp.coeFn_sub, Pi.sub_apply] using hs
+    simpa only [norm_sq_eq_tsum, FunLike.coe_sub, Pi.sub_apply] using hs
   apply tendsto_iff_norm_sub_tendsto_zero.mpr
   simpa only [Real.sqrt_sq_eq_abs, abs_norm, Real.sqrt_zero] using hn.sqrt
 

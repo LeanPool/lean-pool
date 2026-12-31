@@ -123,7 +123,7 @@ instance instTotallyDisconnectedSpaceKInner : TotallyDisconnectedSpace KInner :=
     KnasterKuratowskiFan.totallyDisconnectedSpace_compl_apex
   refine totallyDisconnectedSpace_of_injective
     (f := fun z : KInner ↦ (⟨z.val, z.property.1⟩ : ({kApex}ᶜ : Set K)))
-    (continuous_subtype_val.subtype_mk _) ?_
+    (continuous_subtypeVal.subtype_mk _) ?_
   intro z₁ z₂ h
   exact Subtype.ext (congrArg (fun x : ({kApex}ᶜ : Set K) ↦ x.val) h)
 
@@ -374,7 +374,7 @@ theorem continuous_petal (d : D) : Continuous (petal d : KInner → KnasterDowke
 theorem isOpen_apexBall {r : ℝ} (hr : 0 < r) :
     IsOpen (apexBall r : Set (KnasterDowkerBouquet D)) := by
   refine ⟨fun _ ↦ ⟨r, hr, fun _ _ hz ↦ hz⟩, fun _ h ↦ h.elim, fun _ ↦ ?_⟩
-  exact isOpen_lt (continuous_subtype_val.dist continuous_const) continuous_const
+  exact isOpen_lt (continuous_subtypeVal.dist continuous_const) continuous_const
 
 /-- `closedApexBall r` is closed whenever `r < d0`. -/
 theorem isClosed_closedApexBall {r : ℝ} (hr : r < d0) :
@@ -391,7 +391,7 @@ theorem isClosed_closedApexBall {r : ℝ} (hr : r < d0) :
       ext z
       simp [closedApexBall]
     rw [hpre]
-    exact isOpen_lt continuous_const (continuous_subtype_val.dist continuous_const)
+    exact isOpen_lt continuous_const (continuous_subtypeVal.dist continuous_const)
 
 /-- `closure (apexBall r) ⊆ closedApexBall r` whenever `r < d0`. -/
 theorem closure_apexBall_subset {r : ℝ} (hr : r < d0) :
@@ -411,7 +411,7 @@ theorem isOpen_baseNbhd {V : Set D} (hV : IsOpen V) {ε : ℝ} (hε : 0 < ε) :
       { _z : KInner | d ∈ V } ∩ { z : KInner | dist z.val kBase < ε } := rfl
   rw [hpre]
   exact isOpen_const.inter
-    (isOpen_lt (continuous_subtype_val.dist continuous_const) continuous_const)
+    (isOpen_lt (continuous_subtypeVal.dist continuous_const) continuous_const)
 
 /-- `closedBaseNbhd F ε` is closed whenever `F` is closed and `ε < d0`. -/
 theorem isClosed_closedBaseNbhd {F : Set D} (hF : IsClosed F) {ε : ℝ} (hε : ε < d0) :
@@ -432,7 +432,7 @@ theorem isClosed_closedBaseNbhd {F : Set D} (hF : IsClosed F) {ε : ℝ} (hε : 
       tauto
     rw [hpre]
     exact isOpen_const.union
-      (isOpen_lt continuous_const (continuous_subtype_val.dist continuous_const))
+      (isOpen_lt continuous_const (continuous_subtypeVal.dist continuous_const))
 
 /-- `closure (baseNbhd V ε) ⊆ closedBaseNbhd (closure V) ε` whenever `ε < d0`. -/
 theorem closure_baseNbhd_subset {V : Set D} {ε : ℝ} (hε : ε < d0) :
@@ -645,7 +645,7 @@ theorem continuous_projBase :
     | base d => rfl
     | petal d z => rfl
   rw [hpre]
-  exact (isOpen_strip hV).preimage continuous_subtype_val
+  exact (isOpen_strip hV).preimage continuous_subtypeVal
 
 /-- Projection from `{apex}ᶜ` to the punctured Knaster–Kuratowski fan `{kApex}ᶜ`. -/
 def projFan : ({apex}ᶜ : Set (KnasterDowkerBouquet D)) → ({kApex}ᶜ : Set K)
@@ -668,7 +668,7 @@ theorem continuous_projFan :
     · obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.1 hU ⟨kBase, kBase_ne_kApex⟩ hd
       refine ⟨univ, isOpen_univ, trivial, ε, hε, fun _ _ ↦ hd, fun _ _ z hz ↦ ?_⟩
       exact hball (by rw [Metric.mem_ball, Subtype.dist_eq]; exact hz)
-    · exact hU.preimage (continuous_subtype_val.subtype_mk _)
+    · exact hU.preimage (continuous_subtypeVal.subtype_mk _)
   have hpre : projFan ⁻¹' U = Subtype.val ⁻¹' W := by
     ext ⟨x, hx⟩
     cases x with
@@ -676,7 +676,7 @@ theorem continuous_projFan :
     | base d => rfl
     | petal d z => rfl
   rw [hpre]
-  exact hW_open.preimage continuous_subtype_val
+  exact hW_open.preimage continuous_subtypeVal
 
 /-- Removing `apex` leaves a totally disconnected subspace whenever `D` is totally disconnected. -/
 theorem isTotallyDisconnected_compl_apex [TotallyDisconnectedSpace D] :
@@ -772,7 +772,7 @@ theorem continuous_apexBump {r : ℝ} (hr0 : 0 < r) (hr1 : r < d0) :
       exact (min_eq_left hge).symm
   | petal d z =>
     have hcomp : Continuous (apexBump r ∘ petal d) :=
-      continuous_const.min ((continuous_subtype_val.dist continuous_const).div_const r)
+      continuous_const.min ((continuous_subtypeVal.dist continuous_const).div_const r)
     exact ((isOpenEmbedding_petal d).continuousAt_iff).1 hcomp.continuousAt
 
 /-- `KnasterDowkerBouquet D` is not strongly connected whenever `D` is nonempty. -/
@@ -816,7 +816,7 @@ theorem continuous_baseLift (f : C(D, unitInterval)) {ε : ℝ} (hε0 : 0 < ε) 
   | base d =>
     rw [Metric.continuousAt_iff']
     intro η hη
-    have hf_cont : Continuous (fun y : D ↦ (f y : ℝ)) := continuous_subtype_val.comp f.continuous
+    have hf_cont : Continuous (fun y : D ↦ (f y : ℝ)) := continuous_subtypeVal.comp f.continuous
     let V : Set D := (fun y : D ↦ (f y : ℝ)) ⁻¹' Metric.ball (f d : ℝ) η
     have hV : IsOpen V := Metric.isOpen_ball.preimage hf_cont
     have hdV : d ∈ V := Metric.mem_ball_self hη
@@ -845,7 +845,7 @@ theorem continuous_baseLift (f : C(D, unitInterval)) {ε : ℝ} (hε0 : 0 < ε) 
   | petal d z =>
     have hcomp : Continuous (baseLift f ε ∘ petal d) :=
       continuous_const.max (continuous_const.min
-        ((continuous_subtype_val.dist continuous_const).div_const ε))
+        ((continuous_subtypeVal.dist continuous_const).div_const ε))
     exact ((isOpenEmbedding_petal d).continuousAt_iff).1 hcomp.continuousAt
 
 /-- `baseLift f ε` takes values in `[0, 1]`. -/
@@ -939,7 +939,7 @@ instance instT2Space [T2Space D] : T2Space (KnasterDowkerBouquet D) where
         have hr : 0 < r := half_pos (dist_kApex_pos z)
         let P : Set KInner := { w : KInner | r < dist w.val kApex }
         have hP : IsOpen P :=
-          isOpen_lt continuous_const (continuous_subtype_val.dist continuous_const)
+          isOpen_lt continuous_const (continuous_subtypeVal.dist continuous_const)
         refine ⟨apexBall r, petal d '' P, isOpen_apexBall hr,
           (isOpenEmbedding_petal d).isOpenMap P hP, trivial,
           ⟨z, half_lt_self (dist_kApex_pos z), rfl⟩, disjoint_left.2 ?_⟩
@@ -975,7 +975,7 @@ instance instT2Space [T2Space D] : T2Space (KnasterDowkerBouquet D) where
         have hε : 0 < ε := half_pos (dist_kBase_pos z)
         let P : Set KInner := { w : KInner | ε < dist w.val kBase }
         have hP : IsOpen P :=
-          isOpen_lt continuous_const (continuous_subtype_val.dist continuous_const)
+          isOpen_lt continuous_const (continuous_subtypeVal.dist continuous_const)
         refine ⟨baseNbhd univ ε, petal d₂ '' P, isOpen_baseNbhd isOpen_univ hε,
           (isOpenEmbedding_petal d₂).isOpenMap P hP, trivial,
           ⟨z, half_lt_self (dist_kBase_pos z), rfl⟩, disjoint_left.2 ?_⟩
@@ -988,7 +988,7 @@ instance instT2Space [T2Space D] : T2Space (KnasterDowkerBouquet D) where
         have hr : 0 < r := half_pos (dist_kApex_pos z₁)
         let P : Set KInner := { w : KInner | r < dist w.val kApex }
         have hP : IsOpen P :=
-          isOpen_lt continuous_const (continuous_subtype_val.dist continuous_const)
+          isOpen_lt continuous_const (continuous_subtypeVal.dist continuous_const)
         refine ⟨petal d₁ '' P, apexBall r, (isOpenEmbedding_petal d₁).isOpenMap P hP,
           isOpen_apexBall hr, ⟨z₁, half_lt_self (dist_kApex_pos z₁), rfl⟩, trivial,
           disjoint_left.2 ?_⟩
@@ -999,7 +999,7 @@ instance instT2Space [T2Space D] : T2Space (KnasterDowkerBouquet D) where
         have hε : 0 < ε := half_pos (dist_kBase_pos z₁)
         let P : Set KInner := { w : KInner | ε < dist w.val kBase }
         have hP : IsOpen P :=
-          isOpen_lt continuous_const (continuous_subtype_val.dist continuous_const)
+          isOpen_lt continuous_const (continuous_subtypeVal.dist continuous_const)
         refine ⟨petal d₁ '' P, baseNbhd univ ε, (isOpenEmbedding_petal d₁).isOpenMap P hP,
           isOpen_baseNbhd isOpen_univ hε, ⟨z₁, half_lt_self (dist_kBase_pos z₁), rfl⟩, trivial,
           disjoint_left.2 ?_⟩
@@ -1520,7 +1520,7 @@ private theorem exists_half_collar
       · have hcl : closure (petal d ⁻¹' apexBall (rA / 2)) ⊆
             { z : KInner | dist z.val kApex ≤ rA / 2 } :=
           closure_minimal (fun _ hz ↦ le_of_lt (by simpa using hz))
-            (isClosed_le (continuous_subtype_val.dist continuous_const) continuous_const)
+            (isClosed_le (continuous_subtypeVal.dist continuous_const) continuous_const)
         refine (disjoint_left.2 fun z hz hzB ↦ ?_).mono_left hcl
         have hlt : dist z.val kApex < rA := lt_of_le_of_lt hz (half_lt_self hrA0)
         exact disjoint_left.1 (hrA_disj ha)
@@ -1541,7 +1541,7 @@ private theorem exists_half_collar
         change dist w.val kBase ≤ dist z.val kBase / 2
         linarith
       have hcl_sub := closure_minimal hsub
-        (isClosed_le (continuous_subtype_val.dist continuous_const) continuous_const)
+        (isClosed_le (continuous_subtypeVal.dist continuous_const) continuous_const)
       have hbad : dist z.val kBase ≤ dist z.val kBase / 2 := hcl_sub hzcl
       linarith [dist_kBase_pos z]
 

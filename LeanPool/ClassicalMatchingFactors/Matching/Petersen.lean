@@ -250,7 +250,7 @@ theorem exists_isPerfectMatching_mem [Fintype V] (G : SimpleGraph V) [DecidableR
     rw [IsTutteViolator] at hS
     have hWuv : ∀ w : W, (w : V) ≠ u ∧ (w : V) ≠ v := by
       intro w
-      have h : (w : V) ∉ ({u, v} : Set V) := w.2
+      have h : (w : V) ∉ ({u, v} : Set V) := w.property
       simp only [Set.mem_insert_iff, Set.mem_singleton_iff, not_or] at h
       exact h
     let T : Finset V := S.toFinset.map (Function.Embedding.subtype _) ∪ {u, v}
@@ -365,7 +365,7 @@ theorem exists_isPerfectMatching_mem [Fintype V] (G : SimpleGraph V) [DecidableR
     · exact absurd rfl ((hWuv a).mp ha).2
   have ha : a ∈ W := (hWuv a).mpr ⟨hau, hav⟩
   obtain ⟨w, hw, huniq⟩ := hM' ⟨a, ha⟩
-  refine ⟨w, Or.inr ⟨ha, w.2, hw⟩, ?_⟩
+  refine ⟨w, Or.inr ⟨ha, w.property, hw⟩, ?_⟩
   rintro b (h | ⟨_, hb, h⟩)
   · rcases Sym2.eq_iff.mp h with ⟨h1, -⟩ | ⟨h1, -⟩
     · exact absurd h1 hau

@@ -299,40 +299,40 @@ noncomputable def multilinearMapToContinuousOfFiniteDimensionalAux
           ContinuousMultilinearMap ℝ (fun _ : Fin r => E) ℝ :=
         { toFun := fun x =>
             (multilinearMapToContinuousOfFiniteDimensionalAux r
-              (f.curryLeft x)).1
+              (f.curryLeft x)).val
           map_add' := fun x y => by
             ext v
             change (multilinearMapToContinuousOfFiniteDimensionalAux r
-                (f.curryLeft (x + y))).1 v =
+                (f.curryLeft (x + y))).val v =
               (multilinearMapToContinuousOfFiniteDimensionalAux r
-                  (f.curryLeft x)).1 v +
+                  (f.curryLeft x)).val v +
                 (multilinearMapToContinuousOfFiniteDimensionalAux r
-                  (f.curryLeft y)).1 v
+                  (f.curryLeft y)).val v
             rw [(multilinearMapToContinuousOfFiniteDimensionalAux r
-                (f.curryLeft (x + y))).2 v,
+                (f.curryLeft (x + y))).property v,
               (multilinearMapToContinuousOfFiniteDimensionalAux r
-                (f.curryLeft x)).2 v,
+                (f.curryLeft x)).property v,
               (multilinearMapToContinuousOfFiniteDimensionalAux r
-                (f.curryLeft y)).2 v]
+                (f.curryLeft y)).property v]
             exact DFunLike.congr_fun ((f.curryLeft).map_add x y) v
           map_smul' := fun c x => by
             ext v
             change (multilinearMapToContinuousOfFiniteDimensionalAux r
-                (f.curryLeft (c • x))).1 v =
+                (f.curryLeft (c • x))).val v =
               c • (multilinearMapToContinuousOfFiniteDimensionalAux r
-                (f.curryLeft x)).1 v
+                (f.curryLeft x)).val v
             rw [(multilinearMapToContinuousOfFiniteDimensionalAux r
-                (f.curryLeft (c • x))).2 v,
+                (f.curryLeft (c • x))).property v,
               (multilinearMapToContinuousOfFiniteDimensionalAux r
-                (f.curryLeft x)).2 v]
+                (f.curryLeft x)).property v]
             exact DFunLike.congr_fun ((f.curryLeft).map_smul c x) v }
       refine ⟨(LinearMap.toContinuousLinearMap L).uncurryLeft, ?_⟩
       intro v
       rw [ContinuousLinearMap.uncurryLeft_apply]
       change (multilinearMapToContinuousOfFiniteDimensionalAux r
-          (f.curryLeft (v 0))).1 (Fin.tail v) = f v
+          (f.curryLeft (v 0))).val (Fin.tail v) = f v
       rw [(multilinearMapToContinuousOfFiniteDimensionalAux r
-          (f.curryLeft (v 0))).2 (Fin.tail v),
+          (f.curryLeft (v 0))).property (Fin.tail v),
         MultilinearMap.curryLeft_apply, Fin.cons_self_tail]
 
 /-- Every real multilinear map on finitely many copies of a
@@ -343,7 +343,7 @@ noncomputable def multilinearMapToContinuousOfFiniteDimensional
     [FiniteDimensional ℝ E] {r : ℕ}
     (f : MultilinearMap (RingHom.id ℝ) (fun _ : Fin r => E) ℝ) :
     ContinuousMultilinearMap ℝ (fun _ : Fin r => E) ℝ :=
-  (multilinearMapToContinuousOfFiniteDimensionalAux r f).1
+  (multilinearMapToContinuousOfFiniteDimensionalAux r f).val
 
 @[simp]
 theorem multilinearMapToContinuousOfFiniteDimensional_apply
@@ -351,7 +351,7 @@ theorem multilinearMapToContinuousOfFiniteDimensional_apply
     [FiniteDimensional ℝ E] {r : ℕ}
     (f : MultilinearMap (RingHom.id ℝ) (fun _ : Fin r => E) ℝ) (v : Fin r → E) :
     multilinearMapToContinuousOfFiniteDimensional f v = f v :=
-  (multilinearMapToContinuousOfFiniteDimensionalAux r f).2 v
+  (multilinearMapToContinuousOfFiniteDimensionalAux r f).property v
 
 /-- In finite-dimensional parameter spaces, the algebraic candidate
 distributional jet is a continuous multilinear map in its direction

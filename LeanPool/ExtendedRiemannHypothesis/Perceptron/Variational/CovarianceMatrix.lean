@@ -69,7 +69,7 @@ lemma gaussianCovarianceLaw_continuous {ι : Type*} [Fintype ι] [DecidableEq ι
     have he (i j : ι) : Continuous (fun q : EuclideanSpace ℝ ι × CovarianceMatrix ι => q.2.val i
       j) :=
       (show Continuous (fun q : EuclideanSpace ℝ ι × CovarianceMatrix ι => q.2.val) from
-        continuous_subtype_val.comp continuous_snd).matrix_elem i j
+        continuous_subtypeVal.comp continuous_snd).matrix_elem i j
     have hi : Continuous (fun q : EuclideanSpace ℝ ι × CovarianceMatrix ι => inner ℝ t q.1) :=
       continuous_const.inner continuous_fst
     exact ((Complex.continuous_ofReal.comp hi).mul continuous_const |>.sub
@@ -81,7 +81,7 @@ lemma gaussianCovariance_integral_continuous {ι : Type*} [Fintype ι] [Decidabl
     (f : EuclideanSpace ℝ ι →ᵇ ℝ) :
     Continuous (fun p : EuclideanSpace ℝ ι × CovarianceMatrix ι =>
       ∫ x, f x ∂multivariateGaussian p.1 p.2.val) :=
-  (ProbabilityMeasure.continuous_integral_boundedContinuousFunction f).comp
+  (ProbabilityMeasure.continuous_integral f).comp
     gaussianCovarianceLaw_continuous
 
 lemma gaussianCovariance_integral_tendsto {ι : Type*} [Fintype ι] [DecidableEq ι]
@@ -213,7 +213,7 @@ lemma freshPattern_moment_tendsto_of_gram_laws
     (h : Tendsto (fun N => gramReplicaLaw (μ N) n) atTop (𝓝 ν)) :
     Tendsto (fun N => ∫ g, (∫ x, f (inner ℝ x g) ∂μ N)^n ∂stdGaussian (E N)) atTop
       (𝓝 (∫ C, gaussianCovarianceKernel (gaussianReplicaTest (ι := Fin n) f) C ∂ν)) := by
-  have hh := (ProbabilityMeasure.continuous_integral_boundedContinuousFunction
+  have hh := (ProbabilityMeasure.continuous_integral
     (gaussianCovarianceKernel (gaussianReplicaTest (ι := Fin n) f))).continuousAt.tendsto.comp h
   convert hh using 1
   funext N
@@ -279,9 +279,9 @@ lemma compactGGDefect_continuous {K : Type*} [TopologicalSpace K] [MeasurableSpa
     Continuous (fun μ : ProbabilityMeasure (CompactArray K) => compactGGDefect μ n i f g) := by
   let f' : CompactArray K →ᵇ ℝ := f.compContinuous ⟨compactBlock n,compactBlock_continuous n⟩
   let g' (i j : ℕ) : CompactArray K →ᵇ ℝ := g.compContinuous ⟨fun Q => Q i j,by fun_prop⟩
-  have hf := ProbabilityMeasure.continuous_integral_boundedContinuousFunction f'
-  have hg (i j : ℕ) := ProbabilityMeasure.continuous_integral_boundedContinuousFunction (g' i j)
-  have hfg (i j : ℕ) := ProbabilityMeasure.continuous_integral_boundedContinuousFunction (f' * g'
+  have hf := ProbabilityMeasure.continuous_integral f'
+  have hg (i j : ℕ) := ProbabilityMeasure.continuous_integral (g' i j)
+  have hfg (i j : ℕ) := ProbabilityMeasure.continuous_integral (f' * g'
     i j)
   exact (continuous_const.mul (hfg i n) |>.sub (hf.mul (hg 0 1))).sub
     (continuous_finsetSum _ fun j _ => hfg i j)
@@ -341,7 +341,7 @@ lemma integral_continuous_tendsto_of_moments {a b : ℝ}
     Tendsto (fun n => ∫ x, f x ∂μ n) atTop (𝓝 (∫ x, f x ∂ν)) := by
   have hi (ρ : Measure (Icc a b)) [IsFiniteMeasure ρ] (p : ℝ[X]) :
       Integrable (fun x : Icc a b => p.eval x.val) ρ :=
-    (p.continuous.comp continuous_subtype_val).integrable_of_hasCompactSupport
+    (p.continuous.comp continuous_subtypeVal).integrable_of_hasCompactSupport
       (HasCompactSupport.of_compactSpace _)
   have hp (p : ℝ[X]) : Tendsto (fun n => ∫ x, p.eval x.val ∂μ n) atTop
       (𝓝 (∫ x, p.eval x.val ∂ν)) := by
@@ -362,7 +362,7 @@ lemma integral_continuous_tendsto_of_moments {a b : ℝ}
     · calc
         |∫ x, p.eval x.val - f x ∂ρ| ≤ ‖p.toContinuousMapOn (Icc a b)-f‖ := by
           simpa only [Measure.real,measure_univ,ENNReal.toReal_one,mul_one,Real.norm_eq_abs,
-            ContinuousMap.sub_apply, Polynomial.toContinuousMapOn_apply,
+            sub_apply, Polynomial.toContinuousMapOn_apply,
             Polynomial.toContinuousMap_apply] using
             (norm_integral_le_of_norm_le_const (μ := ρ)
               (Filter.Eventually.of_forall fun x => ContinuousMap.norm_coe_le_norm

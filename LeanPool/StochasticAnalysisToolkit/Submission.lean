@@ -989,7 +989,7 @@ public theorem problem_isUniformlyIntegrableMartingale_iff_uniformIntegrable_sto
       (_hadp : StronglyAdapted 𝓕 X) (_hcadlag : ∀ ω, IsCadlag (X · ω)),
       IsUniformlyIntegrableMartingale X 𝓕 μ ↔ UniformIntegrable
         (fun τ : {τ : Ω → WithTop ℝ≥0 // IsStoppingTime 𝓕 τ ∧ ∀ ω, τ ω ≠ ⊤} ↦
-          stoppedValue X τ.1) 1 μ :=
+          stoppedValue X τ.val) 1 μ :=
   _root_.MeasureTheory.isUniformlyIntegrableMartingale_iff_uniformIntegrable_stoppedValue
 
 public theorem problem_isUniformlyIntegrableMartingale_iff_integral_stoppedValueTerminal :

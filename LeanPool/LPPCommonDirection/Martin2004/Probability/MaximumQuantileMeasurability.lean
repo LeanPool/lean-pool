@@ -30,16 +30,16 @@ namespace LPPDifferentiability
 
 /-- The quantile infimum is monotone on its level domain. -/
 theorem source_quantile_monotone (μ : Measure ℝ) [IsProbabilityMeasure μ] :
-    Monotone (fun y : Ioo (0 : ℝ) 1 => sInf {s : ℝ | y.1 ≤ μ.real (Iic s)}) := by
+    Monotone (fun y : Ioo (0 : ℝ) 1 => sInf {s : ℝ | y.val ≤ μ.real (Iic s)}) := by
   intro y z hyz
-  have hyz' : y.1 ≤ z.1 := hyz
+  have hyz' : y.val ≤ z.val := hyz
   apply le_csInf (source_quantile_set_nonempty μ z.property.2)
   intro s hs
   exact csInf_le (source_quantile_set_bddBelow μ y.property.1) (hyz'.trans hs)
 
 /-- Monotonicity makes the inverse Borel measurable on `(0,1)`. -/
 theorem source_quantile_measurable (μ : Measure ℝ) [IsProbabilityMeasure μ] :
-    Measurable (fun y : Ioo (0 : ℝ) 1 => sInf {s : ℝ | y.1 ≤ μ.real (Iic s)}) :=
+    Measurable (fun y : Ioo (0 : ℝ) 1 => sInf {s : ℝ | y.val ≤ μ.real (Iic s)}) :=
   (source_quantile_monotone μ).measurable
 
 /-- The distribution function `t ↦ μ.real (Iic t)` of a probability measure on `ℝ` is Borel
@@ -57,12 +57,12 @@ equality case. -/
 theorem maximum_quantile_gap_measurable (μ : Measure ℝ) [IsProbabilityMeasure μ]
     {α : ℝ} (hα : α ∈ Ioo (0 : ℝ) 1) :
     Measurable (fun t : {t : ℝ // μ.real (Iic t) ≤ 1 - α} =>
-      sInf {s : ℝ | μ.real (Iic t.1) + α / 2 ≤ μ.real (Iic s)} - t.1) := by
+      sInf {s : ℝ | μ.real (Iic t.val) + α / 2 ≤ μ.real (Iic s)} - t.val) := by
   have hshift : Measurable (fun t : {t : ℝ // μ.real (Iic t) ≤ 1 - α} =>
-      (⟨μ.real (Iic t.1) + α / 2,
+      (⟨μ.real (Iic t.val) + α / 2,
         maximum_quantile_level_mem_Ioo μ hα t.property⟩ : Ioo (0 : ℝ) 1)) :=
-    (((measurable_measureReal_Iic μ).comp measurable_subtype_coe).add_const (α / 2)).subtype_mk
-  exact ((source_quantile_measurable μ).comp hshift).sub measurable_subtype_coe
+    (((measurable_measureReal_Iic μ).comp measurable_subtypeVal).add_const (α / 2)).subtype_mk
+  exact ((source_quantile_measurable μ).comp hshift).sub measurable_subtypeVal
 
 /-- The exact real sublevel set used in the decreasing-set argument is
 measurable. No value of the inverse outside its domain is needed. -/
@@ -73,10 +73,10 @@ theorem maximum_quantile_gap_sublevel_measurableSet (μ : Measure ℝ)
   let D := {t : ℝ | μ.real (Iic t) ≤ 1 - α}
   have hD : MeasurableSet D := measurableSet_le (measurable_measureReal_Iic μ) measurable_const
   have hsub : MeasurableSet {t : D |
-      sInf {s : ℝ | μ.real (Iic t.1) + α / 2 ≤ μ.real (Iic s)} - t.1 < c} :=
+      sInf {s : ℝ | μ.real (Iic t.val) + α / 2 ≤ μ.real (Iic s)} - t.val < c} :=
     measurableSet_lt (maximum_quantile_gap_measurable μ hα) measurable_const
   have hset : ((↑) : D → ℝ) '' {t : D |
-      sInf {s : ℝ | μ.real (Iic t.1) + α / 2 ≤ μ.real (Iic s)} - t.1 < c} =
+      sInf {s : ℝ | μ.real (Iic t.val) + α / 2 ≤ μ.real (Iic s)} - t.val < c} =
       {t : ℝ | μ.real (Iic t) ≤ 1 - α ∧
         sInf {s : ℝ | μ.real (Iic t) + α / 2 ≤ μ.real (Iic s)} - t < c} := by
     ext t
@@ -97,10 +97,10 @@ theorem maximum_quantile_gap_superlevel_measurableSet (μ : Measure ℝ)
   let D := {t : ℝ | μ.real (Iic t) ≤ 1 - α}
   have hD : MeasurableSet D := measurableSet_le (measurable_measureReal_Iic μ) measurable_const
   have hsuper : MeasurableSet {t : D |
-      c ≤ sInf {s : ℝ | μ.real (Iic t.1) + α / 2 ≤ μ.real (Iic s)} - t.1} :=
+      c ≤ sInf {s : ℝ | μ.real (Iic t.val) + α / 2 ≤ μ.real (Iic s)} - t.val} :=
     measurableSet_le measurable_const (maximum_quantile_gap_measurable μ hα)
   have hset : ((↑) : D → ℝ) '' {t : D |
-      c ≤ sInf {s : ℝ | μ.real (Iic t.1) + α / 2 ≤ μ.real (Iic s)} - t.1} =
+      c ≤ sInf {s : ℝ | μ.real (Iic t.val) + α / 2 ≤ μ.real (Iic s)} - t.val} =
       {t : ℝ | μ.real (Iic t) ≤ 1 - α ∧
         c ≤ sInf {s : ℝ | μ.real (Iic t) + α / 2 ≤ μ.real (Iic s)} - t} := by
     ext t

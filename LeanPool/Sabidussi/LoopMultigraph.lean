@@ -71,17 +71,17 @@ Side `0` is the departing end of the current edge; side `1` is the arriving end 
 edge.  The two numbered half-edges remain distinct even when the underlying edge is a loop.
 -/
 def transitionHalfEdge {v : V} (o : T.Occurrence v) : Fin 2 → HalfEdge E
-  | 0 => (T.edge o.1, T.depart o.1)
-  | 1 => (T.edge (T.prev o.1), Fin.rev (T.depart (T.prev o.1)))
+  | 0 => (T.edge o.val, T.depart o.val)
+  | 1 => (T.edge (T.prev o.val), Fin.rev (T.depart (T.prev o.val)))
 
 omit [DecidableEq V] in
 @[simp]
 theorem vertex_transitionHalfEdge {v : V} (o : T.Occurrence v) (s : Fin 2) :
     G.vertex (T.transitionHalfEdge o s) = v := by
   fin_cases s
-  · exact o.2
-  · change T.arrivalAt (T.prev o.1) = v
-    exact (T.arrival_prev_eq_vertexAt o.1).trans o.2
+  · exact o.property
+  · change T.arrivalAt (T.prev o.val) = v
+    exact (T.arrival_prev_eq_vertexAt o.val).trans o.property
 
 /-- A transition occurrence with a chosen side, mapped to the corresponding incident half-edge. -/
 def occurrenceSideToHalfEdge (v : V) : T.Occurrence v × Fin 2 → G.halfEdgesAt v :=

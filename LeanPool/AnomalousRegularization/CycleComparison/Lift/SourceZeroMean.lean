@@ -126,14 +126,14 @@ theorem profileCellResponse_rhs_series_spatial_identity (g : ℝ → ℝ) (f : �
     simpa only [pow_zero, one_mul] using hh
   have ht2 := profileFourierSeries_term_summable _ (hs 2 le_rfl) x
   have ht0 := profileFourierSeries_term_summable _ hsrc x
-  have he (n : ℤ) : fourier n (x : AddCircle (1 : ℝ)) *
+  have he (n : ℤ) : AddCircle.fourier n (x : AddCircle (1 : ℝ)) *
       ((-(‖profileFourierFrequency n‖ ^ 2) * g t) • c n + unitProfileFourierCoeff (f t) n) =
-      g t • (fourier n (x : AddCircle (1 : ℝ)) * (profileFourierFrequency n ^ 2 * c n)) +
-        fourier n (x : AddCircle (1 : ℝ)) * unitProfileFourierCoeff (f t) n := by
+      g t • (AddCircle.fourier n (x : AddCircle (1 : ℝ)) * (profileFourierFrequency n ^ 2 * c n)) +
+        AddCircle.fourier n (x : AddCircle (1 : ℝ)) * unitProfileFourierCoeff (f t) n := by
     rw [profileFourierFrequency_sq]
     simp only [Complex.real_smul, Complex.ofReal_mul, Complex.ofReal_neg]
     ring
-  change (∑' n, fourier n (x : AddCircle (1 : ℝ)) *
+  change (∑' n, AddCircle.fourier n (x : AddCircle (1 : ℝ)) *
     ((-(‖profileFourierFrequency n‖ ^ 2) * g t) • c n + unitProfileFourierCoeff (f t) n)) = _
   simp_rw [he]
   rw [(ht2.const_smul (g t)).tsum_add ht0, Summable.tsum_const_smul (g t) ht2]
@@ -163,14 +163,14 @@ def slowSourceFluxOrder (edge : ConstituentEdges D h) (η t : ℝ)
     (f : Vec 2 → ∀ i, h i) (d : Finset.Icc 2 D) (q : Fin 2) :
     Vec 2 → Vec 2 → ∀ i, h i :=
   fun X z v => ∑ u : ι, ((edge v u d).map fun γ =>
-    ∑ α : DerivativeWord2 (d.1 - 1),
-      (Real.sqrt η ^ (d.1 - 1) * γ.coeff α t X z q) •
+    ∑ α : DerivativeWord2 (d.val - 1),
+      (Real.sqrt η ^ (d.val - 1) * γ.coeff α t X z q) •
         γ.map (orderedDerivative α f X u)).sum
 
 theorem sourceFlux_independent_expand (edge : ConstituentEdges D h) (η ε t : ℝ)
     (f : Vec 2 → ∀ i, h i) (q : Fin 2) (X z : Vec 2) :
     sourceFlux edge η ε t (fun X _ => f X) q X z =
-      ∑ d : Finset.Icc 2 D, ε ^ (d.1 - 1) • slowSourceFluxOrder edge η t f d q X z := by
+      ∑ d : Finset.Icc 2 D, ε ^ (d.val - 1) • slowSourceFluxOrder edge η t f d q X z := by
   funext v
   simp only [sourceFlux, dEpsWord_independent, slowSourceFluxOrder,
     Finset.sum_apply, Pi.smul_apply, Finset.smul_sum, List.smul_sum, List.map_map,
@@ -225,7 +225,7 @@ theorem sourceFlux_zero_periodic (edge : ConstituentEdges D h) (η t : ℝ)
   intro γ _
   apply Finset.sum_congr rfl
   intro α _
-  have hd : d.1 - 1 ≤ D := by have hh := (Finset.mem_Icc.mp d.2).2; omega
+  have hd : d.val - 1 ≤ D := by have hh := (Finset.mem_Icc.mp d.property).2; omega
   have hword := orderedDerivative_periodic α (Φ X)
     (hf.of_le (by exact_mod_cast hd)) hp
   rw [γ.periodic α t X n z, hword n z]
@@ -378,12 +378,12 @@ theorem profileFourierSeries_conj_eq (c : ℤ → ℂ)
     conj (profileFourierSeries c x) = profileFourierSeries c x := by
   unfold profileFourierSeries
   rw [RCLike.conj_tsum]
-  have he : (fun n : ℤ => conj (fourier n (x : AddCircle (1 : ℝ)) * c n)) =
-      fun n => fourier (-n) (x : AddCircle (1 : ℝ)) * c (-n) := by
+  have he : (fun n : ℤ => conj (AddCircle.fourier n (x : AddCircle (1 : ℝ)) * c n)) =
+      fun n => AddCircle.fourier (-n) (x : AddCircle (1 : ℝ)) * c (-n) := by
     funext n
-    rw [map_mul, ← fourier_neg, ← hc n]
+    rw [map_mul, ← AddCircle.fourier_neg, ← hc n]
   rw [he]
-  exact (Equiv.neg ℤ).tsum_eq (fun n : ℤ => fourier n (x : AddCircle (1 : ℝ)) * c n)
+  exact (Equiv.neg ℤ).tsum_eq (fun n : ℤ => AddCircle.fourier n (x : AddCircle (1 : ℝ)) * c n)
 
 theorem profileCellResponse_conj_eq (g : ℝ → ℝ) (f : ℝ → ℝ → ℂ)
     (hp : ∀ t, Function.Periodic (f t) 1) (hreal : ∀ t x, conj (f t x) = f t x)
@@ -637,9 +637,9 @@ theorem slowSourceFluxOrder_slow_contDiff (edge : ConstituentEdges D h) (η t : 
   intro α _
   have hs : ContDiff ℝ 1 (fun X => γ.coeff α t X z q) :=
     (ContinuousLinearMap.proj q : Vec 2 →L[ℝ] ℝ).contDiff.comp (hc v u γ hγ α)
-  have hd : 2 ≤ d.1 ∧ d.1 ≤ D := Finset.mem_Icc.mp d.2
+  have hd : 2 ≤ d.val ∧ d.val ≤ D := Finset.mem_Icc.mp d.property
   have hw := orderedDerivative_contDiff α 1 f
-    (hf.of_le (by exact_mod_cast (show 1 + (d.1 - 1) ≤ D by omega)))
+    (hf.of_le (by exact_mod_cast (show 1 + (d.val - 1) ≤ D by omega)))
   have hu : ContDiff ℝ 1 (fun X => orderedDerivative α f X u) := by
     simpa only [Function.comp_def] using!
       (ContinuousLinearMap.proj u : (∀ i, h i) →L[ℝ] h u).contDiff.comp hw
@@ -685,7 +685,7 @@ theorem orderedDerivative_transverse_profile {m : ℕ} (α : DerivativeWord2 m)
       funext z
       have hfull : ¬∀ i, Fin.snoc (Fin.init α) (α (Fin.last m)) i = p :=
         fun h => hinit (hcond.mp h).1
-      simp only [fderiv_fun_const, Pi.zero_apply, zero_apply, ite_eq_right hfull]
+      simp only [fderiv_fun_const, zero_apply, ite_eq_right hfull]
 end
 
 end AVRegularity.CycleComparison.Lift
@@ -975,30 +975,31 @@ theorem sourceOp_independent_expand (edge : ConstituentEdges D h) (η ε t : ℝ
       ContDiff ℝ 1 (fun X => γ.coeff α t X z)) (X z : Vec 2) :
     sourceOp edge η ε t (fun X _ => f X) X z =
       ∑ d : Finset.Icc 2 D,
-        (ε ^ (d.1 - 1) • (∑ q : Fin 2,
+        (ε ^ (d.val - 1) • (∑ q : Fin 2,
           fastPartial q (slowSourceFluxOrder edge η t f d q) X z)
-        + ε ^ d.1 • (Real.sqrt η • ∑ q : Fin 2,
+        + ε ^ d.val • (Real.sqrt η • ∑ q : Fin 2,
           slowPartial q (slowSourceFluxOrder edge η t f d q) X z)) := by
   have hflux (q : Fin 2) : sourceFlux edge η ε t (fun X _ => f X) q =
-      fun X z => ∑ d : Finset.Icc 2 D, ε ^ (d.1 - 1) • slowSourceFluxOrder edge η t f d q X z := by
+      fun X z => ∑ d : Finset.Icc 2 D,
+        ε ^ (d.val - 1) • slowSourceFluxOrder edge η t f d q X z := by
     funext X z
     exact sourceFlux_independent_expand edge η ε t f q X z
   have hcov (q : Fin 2) : dEps η ε q (sourceFlux edge η ε t (fun X _ => f X) q) X z =
-      ∑ d : Finset.Icc 2 D, ε ^ (d.1 - 1) • dEps η ε q (slowSourceFluxOrder edge η t f d q) X z :=
+      ∑ d : Finset.Icc 2 D, ε ^ (d.val - 1) • dEps η ε q (slowSourceFluxOrder edge η t f d q) X z :=
         by
     rw [hflux, dEps_finset_sum]
     · apply Finset.sum_congr rfl
       intro d _
-      exact congrFun (congrFun (dEps_smul η ε q (ε ^ (d.1 - 1))
+      exact congrFun (congrFun (dEps_smul η ε q (ε ^ (d.val - 1))
         (slowSourceFluxOrder edge η t f d q)) X) z
     · intro d _
       simpa only [Pi.smul_apply] using! ((slowSourceFluxOrder_fast_contDiff edge η t f d q X
         (fun v u γ hγ α => hfast v u d γ hγ α X)).differentiable (by norm_num) z).const_smul (ε ^
-          (d.1 - 1))
+          (d.val - 1))
     · intro d _
       simpa only [Pi.smul_apply] using! ((slowSourceFluxOrder_slow_contDiff edge η t f hf d q z
         (fun v u γ hγ α => hslow v u d γ hγ α z)).differentiable (by norm_num) X).const_smul (ε ^
-          (d.1 - 1))
+          (d.val - 1))
   simp only [sourceOp, hcov]
   rw [Finset.sum_comm]
   apply Finset.sum_congr rfl
@@ -1007,7 +1008,7 @@ theorem sourceOp_independent_expand (edge : ConstituentEdges D h) (η ε t : ℝ
   congr 1
   apply Finset.sum_congr rfl
   intro q _
-  have hd : d.1 = (d.1 - 1) + 1 := by have hh := (Finset.mem_Icc.mp d.2).1; omega
+  have hd : d.val = (d.val - 1) + 1 := by have hh := (Finset.mem_Icc.mp d.property).1; omega
   congr 1
   conv_rhs => rw [hd, pow_succ]
   ring

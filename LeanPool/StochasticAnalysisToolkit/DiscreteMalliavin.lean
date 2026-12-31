@@ -224,7 +224,7 @@ theorem condOut_singleton (hp : IsProbWeights p) (a : ι) (F : (∀ i, Ω i) →
   have hw (t : Ω a) (r : ∀ j : { j // j ≠ a }, Ω j) :
       weight p (e.symm (t, r)) = p a t * ∏ j : { j // j ≠ a }, p j (r j) := by
     rw [weight, Fintype.prod_eq_mul_prod_subtype_ne _ a]
-    exact congr_arg₂ _ (by simp [e]) (Fintype.prod_congr _ _ fun j => by simp [e, j.2])
+    exact congr_arg₂ _ (by simp [e]) (Fintype.prod_congr _ _ fun j => by simp [e, j.property])
   simp [hpw, hw, mul_right_comm (p a _), ← mul_sum, ← Fintype.prod_sum, hp.sum_eq_one]
 
 /-- Self-adjointness of the conditional expectation `E_I` in `L²` of the product law. -/

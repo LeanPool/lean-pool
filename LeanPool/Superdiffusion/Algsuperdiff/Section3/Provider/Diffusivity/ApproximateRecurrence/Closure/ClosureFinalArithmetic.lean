@@ -130,7 +130,7 @@ theorem recurrenceLowerDisplay_mono (M : ABKModel d) {C C' E : ℝ} {n : ℤ} {h
     (hCC : C ≤ C') (hlo : RecurrenceLowerDisplay M C E n h) :
     RecurrenceLowerDisplay M C' E n h := by
   have hmono := recurrenceFlatError_mono M (E := E) hCC
-  have hs : (0 : ℝ) < (Annealed.sigmaBar M n : ℝ) := (Annealed.sigmaBar M n).2
+  have hs : (0 : ℝ) < (Annealed.sigmaBar M n : ℝ) := (Annealed.sigmaBar M n).property
   have hr := Real.rpow_pos_of_pos (show (0 : ℝ) < 3 by norm_num)
     (4 * M.gamma * ((n + (h : ℤ) : ℤ) : ℝ))
   have hbase : (0 : ℝ) ≤ ((h : ℝ)) ^ 2 * (((Annealed.sigmaBar M n : ℝ)) ^ 4)⁻¹ *
@@ -186,7 +186,7 @@ theorem two_thirds_mul_le_of_regime (M : ABKModel d) {C : ℝ} (hC : 0 ≤ C)
 /-- `cgamma <= E^{-5}` and `E >= 1` give `cgamma <= E^{-1}`. -/
 theorem gamma_le_inv_of_regime (M : ABKModel d) {Ec : {E : ℝ // 1 ≤ E}}
     (hgammaE : M.gamma ≤ (Ec : ℝ) ^ (-5 : ℤ)) : M.gamma ≤ ((Ec : ℝ))⁻¹ := by
-  have hE1 : (1 : ℝ) ≤ (Ec : ℝ) := Ec.2
+  have hE1 : (1 : ℝ) ≤ (Ec : ℝ) := Ec.property
   have hE0 : (0 : ℝ) < (Ec : ℝ) := lt_of_lt_of_le zero_lt_one hE1
   have hpow : (Ec : ℝ) ≤ (Ec : ℝ) ^ (5 : ℕ) := by
     calc (Ec : ℝ) = (Ec : ℝ) ^ (1 : ℕ) := (pow_one _).symm
@@ -290,7 +290,7 @@ theorem three_mul_switchBudget_le_one_of_regime (M : ABKModel d) {C : ℝ}
       rw [← hK0def] at hCbig
       linarith
     linarith
-  have hE1 : (1 : ℝ) ≤ (Ec : ℝ) := Ec.2
+  have hE1 : (1 : ℝ) ≤ (Ec : ℝ) := Ec.property
   have hE0 : (0 : ℝ) < (Ec : ℝ) := lt_of_lt_of_le zero_lt_one hE1
   have hEsq : (48 * K0) ^ 2 ≤ (Ec : ℝ) := le_trans hthresh hEbig
   -- `sqrt E >= 48 K0`

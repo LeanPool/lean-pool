@@ -125,7 +125,7 @@ noncomputable def EvalCol83G.tH {K : AbstractElementaryClass.{u}} {S : SystemSha
     {SL : SampleLang83G W P R} {Hc : Hulls83G SL} (A : EvalCol83G SL Hc)
     (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ A.T) (s : Finset I)
     (t : SL.L.Term ({a // a ∈ s} × Fin SL.r)) : A.EH I hI :=
-  @Language.Term.realize SL.L _ (A.lstr I hI) _ (fun p => A.seq I hI p.1.1 p.2) t
+  @Language.Term.realize SL.L _ (A.lstr I hI) _ (fun p => A.seq I hI p.1.val p.2) t
 
 /-- **An actual sample homogeneous through arity `N` containing an order copy of `H`**
 (3377-3379): "Take an actual sample homogeneous at these arities, with a horizontal index set
@@ -153,8 +153,8 @@ structure BMSample83 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
   hinj : ∀ i, Function.Injective fun a => base a i
   transfer : ∀ (s : Finset I), s.Nonempty → s.card ≤ N →
     ∀ ψ : SL.L.Formula ({a // a ∈ s} × Fin SL.r),
-      @Language.Formula.Realize SL.L _ (A.lstr I hI) _ ψ (fun p => A.seq I hI p.1.1 p.2) ↔
-        ψ.Realize (fun p => base (φ p.1.1) p.2)
+      @Language.Formula.Realize SL.L _ (A.lstr I hI) _ ψ (fun p => A.seq I hI p.1.val p.2) ↔
+        ψ.Realize (fun p => base (φ p.1.val) p.2)
 
 attribute [instance] BMSample83.str BMSample83.lo
 
@@ -165,7 +165,7 @@ noncomputable def BMSample83.tv {K : AbstractElementaryClass.{u}} {S : SystemSha
     {I : Type u} [LinearOrder I] [WellFoundedLT I] [Nonempty I] {hI : #I ∈ A.T} {N : ℕ}
     {κ : Cardinal.{u}} (B : BMSample83 A I hI N κ) (s : Finset I)
     (t : SL.L.Term ({a // a ∈ s} × Fin SL.r)) : B.M :=
-  t.realize (fun p => B.base (B.φ p.1.1) p.2)
+  t.realize (fun p => B.base (B.φ p.1.val) p.2)
 
 /-- **The recorded comparisons** (3381 "The initial partial maps are order embeddings by the
 recorded comparisons"): the chart maps `φJ : J_H → J`, `φW : W_H → W` send every chart position of

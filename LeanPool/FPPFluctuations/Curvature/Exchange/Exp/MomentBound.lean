@@ -156,7 +156,7 @@ theorem exp_weighted_moment_le {ν : Measure Ω}
   have hw1 : 1 ≤ ENNReal.ofReal w := by
     simpa only [ENNReal.ofReal_one] using ENNReal.ofReal_le_ofReal hw.le
   have hpow (z : Ω) : ENNReal.ofReal w ^ availBeforeSuccess J G L z ≤ ENNReal.ofReal w ^ J := by
-    apply pow_le_pow_right' hw1
+    apply pow_le_pow_right hw1
     exact (Finset.card_filter_le _ _).trans ((Finset.card_range _).le.trans (firstSuccess_le J G z))
   have hbound : (∫⁻ z, F z ∂ν) ≤ ENNReal.ofReal w ^ J * ∫⁻ z, W z ∂ν := by
     rw [← lintegral_const_mul _ hW]

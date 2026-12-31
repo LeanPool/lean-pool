@@ -13,6 +13,8 @@ import LeanPool.LeanModularForms.ValenceFormula.OnCurvePV.Basic
 import LeanPool.LeanModularForms.ValenceFormula.WindingWeights.Common
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 import Mathlib.CategoryTheory.Category.Init
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+public import Mathlib.Analysis.SpecialFunctions.NonIntegrable
 
 /-!
 # On-Curve PV: Endpoint and Corner CPV

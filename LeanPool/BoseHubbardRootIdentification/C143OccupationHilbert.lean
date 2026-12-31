@@ -59,7 +59,7 @@ theorem norm_embedCore (ψ : Core V) : ‖embedCore ψ‖ = coreNorm ψ := by
 @[simp] theorem embedCore_single (n : Occupation V) (z : ℂ) :
     embedCore (Finsupp.single n z) = lp.single 2 n z := by
   ext m
-  simp [lp.single_apply, Finsupp.single_apply, Pi.single_apply, eq_comm]
+  simp only [embedCore_apply, lp.single_apply, Finsupp.coe_single]
 
 theorem denseRange_embedCore : DenseRange (embedCore (V := V)) := by
   intro x

@@ -31,7 +31,7 @@ open MeasureTheory ProbabilityTheory Filter Set CurvatureVariance FPPLattice
 open scoped NNReal ENNReal Topology BigOperators
 
 private theorem compact_slopeCost_lower (μ : PtNorm 1) (t : ℝ) :
-    μ.1 (pt2 0 1) * |t| - slopeCost μ 0 ≤ slopeCost μ t := by
+    μ.val (pt2 0 1) * |t| - slopeCost μ 0 ≤ slopeCost μ t := by
   have heq : pt2 1 t - pt2 1 0 = t • pt2 0 1 := by
     apply WithLp.ofLp_injective
     apply Prod.ext
@@ -41,17 +41,17 @@ private theorem compact_slopeCost_lower (μ : PtNorm 1) (t : ℝ) :
       intro i
       change t - 0 = t * 1
       ring
-  have h := map_add_le_add μ.1 (pt2 1 t) (-pt2 1 0)
+  have h := map_add_le_add μ.val (pt2 1 t) (-pt2 1 0)
   rw [← sub_eq_add_neg, heq, map_smul_eq_mul, Real.norm_eq_abs, map_neg_eq_map] at h
   unfold slopeCost
   linarith only [h]
 
 private theorem compact_exists_tilt_min (μ : PtNorm 1)
-    (hd : Differentiable ℝ (slopeCost μ)) (p : ℝ) (hp : |p| < μ.1 (pt2 0 1)) :
+    (hd : Differentiable ℝ (slopeCost μ)) (p : ℝ) (hp : |p| < μ.val (pt2 0 1)) :
     ∃ t₀ : ℝ, deriv (slopeCost μ) t₀ = p ∧
       (∀ t : ℝ, slopeCost μ t₀ - p * t₀ ≤ slopeCost μ t - p * t) ∧
       dualSlopeCost μ p = slopeCost μ t₀ - p * t₀ := by
-  let L := μ.1 (pt2 0 1) - |p|
+  let L := μ.val (pt2 0 1) - |p|
   have hL : 0 < L := sub_pos.mpr hp
   let R := 2 * slopeCost μ 0 / L
   have hcont : Continuous fun t : ℝ => slopeCost μ t - p * t :=
@@ -79,7 +79,7 @@ private theorem compact_exists_tilt_min (μ : PtNorm 1)
 
 
 private theorem compact_strictMono_deriv (μ : PtNorm 1)
-    (hS : StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1})
+    (hS : StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1})
     (hd : Differentiable ℝ (slopeCost μ)) : StrictMono (deriv (slopeCost μ)) := by
   intro x y hxy
   have hc := slopeCost_convexOn μ
@@ -105,13 +105,13 @@ private theorem compact_strictMono_deriv (μ : PtNorm 1)
 
 private theorem compact_dual_hasDerivAt (μ : PtNorm 1)
     (hd : Differentiable ℝ (slopeCost μ)) (hm : StrictMono (deriv (slopeCost μ)))
-    {p tp : ℝ} (hp : |p| < μ.1 (pt2 0 1)) (htp : deriv (slopeCost μ) tp = p)
+    {p tp : ℝ} (hp : |p| < μ.val (pt2 0 1)) (htp : deriv (slopeCost μ) tp = p)
     (hmin : ∀ t : ℝ, slopeCost μ tp - p * tp ≤ slopeCost μ t - p * t)
     (hvalue : dualSlopeCost μ p = slopeCost μ tp - p * tp) :
     HasDerivAt (dualSlopeCost μ) (-tp) p := by
   rw [hasDerivAt_iff_tendsto_slope, Metric.tendsto_nhds]
   intro ε hε
-  have hchart : {q : ℝ | |q| < μ.1 (pt2 0 1)} ∈ 𝓝 p :=
+  have hchart : {q : ℝ | |q| < μ.val (pt2 0 1)} ∈ 𝓝 p :=
     (isOpen_lt continuous_abs continuous_const).mem_nhds hp
   have hlow : deriv (slopeCost μ) (tp - ε / 2) < p := by
     rw [← htp]
@@ -150,7 +150,7 @@ theorem dualSlopeCost_hasDerivAt_of_useful_of_inputs
       ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
         (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
-        StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1})
+        StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1})
     (h_slopeCost_deriv_adjacent_doubling_of_useful :
       ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw F)
         (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
@@ -166,7 +166,7 @@ theorem dualSlopeCost_hasDerivAt_of_useful_of_inputs
     (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
-    ∀ p : ℝ, |p| < μ.1 (pt2 0 1) → ∃ tp : ℝ,
+    ∀ p : ℝ, |p| < μ.val (pt2 0 1) → ∃ tp : ℝ,
       (∀ t : ℝ, deriv (slopeCost μ) t = p ↔ t = tp) ∧
       (∀ t : ℝ, slopeCost μ tp - p * tp ≤ slopeCost μ t - p * t) ∧
       dualSlopeCost μ p = slopeCost μ tp - p * tp ∧
@@ -185,12 +185,12 @@ theorem abs_deriv_slopeCost_add_lt_of_useful_of_inputs
         (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
         (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (T : ℝ),
         ∃ κ : ℝ, 0 < κ ∧ ∀ t : ℝ, |t| ≤ T →
-          |deriv (slopeCost μ) t| ≤ μ.1 (pt2 0 1) - κ)
+          |deriv (slopeCost μ) t| ≤ μ.val (pt2 0 1) - κ)
     (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
     ∃ κ : ℝ, 0 < κ ∧ ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ x : ℝ, |x| ≤ κ →
-      |deriv (slopeCost μ) t + x| < μ.1 (pt2 0 1) := by
+      |deriv (slopeCost μ) t + x| < μ.val (pt2 0 1) := by
   obtain ⟨κ, hκ, hbound⟩ := h_exists_abs_deriv_slopeCost_le_of_useful F hU P hP μ hμ (5 / 4)
   refine ⟨κ / 2, by positivity, fun t ht x hx => ?_⟩
   have h := abs_add_le (deriv (slopeCost μ) t) x

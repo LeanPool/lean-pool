@@ -152,7 +152,7 @@ theorem mul_le_mul_sqrt_one_sub_sq_of_chain
       obtain ⟨x, hx1, hxlt⟩ :=
         Wop.exists_lt_apply_of_lt_opNorm (r := κ - ε)
           (by rw [hκdef] at hε ⊢; linarith [hε.1])
-      have hu₀V : (x : E) ∈ Vᗮ := x.2
+      have hu₀V : (x : E) ∈ Vᗮ := x.property
       have hu₀n : ‖(x : E)‖ ≤ 1 := le_of_lt hx1
       have halt : κ - ε < ‖Z.starProjection (x : E)‖ := by
         rwa [hWopapp] at hxlt

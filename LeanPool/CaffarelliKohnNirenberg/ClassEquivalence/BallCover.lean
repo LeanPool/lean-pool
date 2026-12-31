@@ -90,9 +90,9 @@ theorem exists_localBox_ball_cover_of_compact_subset {Ω : Set Vec3} {I : Set �
     fun m => rad ((hbfin.toFinset.equivFin.symm m : { x // x ∈ hbfin.toFinset }) : Vec3),
     hbox, ?_, ?_, ?_⟩
   · exact fun m => hradpos _
-      (hbsub (hbfin.mem_toFinset.mp (hbfin.toFinset.equivFin.symm m).2))
+      (hbsub (hbfin.mem_toFinset.mp (hbfin.toFinset.equivFin.symm m).property))
   · exact fun m => hradsub _
-      (hbsub (hbfin.mem_toFinset.mp (hbfin.toFinset.equivFin.symm m).2))
+      (hbsub (hbfin.mem_toFinset.mp (hbfin.toFinset.equivFin.symm m).property))
   · intro z hz
     have hx : z.1 ∈ Kx := ⟨z, hz, rfl⟩
     obtain ⟨x, hxb, hxball⟩ := mem_iUnion₂.mp (hbcov hx)

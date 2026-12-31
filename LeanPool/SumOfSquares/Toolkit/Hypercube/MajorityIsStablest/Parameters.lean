@@ -547,7 +547,7 @@ theorem tail_le (hρ : ρ ∈ Set.Ioo (0 : ℝ) 1) (hκ0 : 0 < κ) (hκρ : κ <
     have h := (div_le_iff₀ hlam).1 hY
     calc noiseR ρ κ ^ (2 * (cutoff ρ κ + 2))
         = exp (((cutoff ρ κ + 2 : ℕ) : ℝ) * -log (corrQ ρ κ / ρ)) := by
-          rw [pow_mul, hr, hexp, exp_nat_mul]
+          rw [pow_mul, hr, hexp, exp_natCast_mul]
       _ ≤ exp (-log Z) := exp_le_exp.2 (by push_cast; linarith)
       _ = Z⁻¹ := by rw [exp_neg, exp_log hZ0]
   calc constC ρ κ * (1 - 2 * boxA κ) ^ 4 / 3 * noiseR ρ κ ^ (2 * (cutoff ρ κ + 2))

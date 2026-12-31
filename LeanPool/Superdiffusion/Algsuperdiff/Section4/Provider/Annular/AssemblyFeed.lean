@@ -406,7 +406,7 @@ theorem scalarResponseSet_bddAbove (F : TriadicCoeffFamily d)
   obtain ⟨e, he, rfl⟩ := hx
   exact
     responseJ_scalarLoading_le_normalizedBlockResponseMax
-    F R sigma.2 he
+    F R sigma.property he
 
 /-- **The transpose-leg value set is bounded above**, by `BlockResponse`'s
 mirror of the same bridge. -/
@@ -416,7 +416,7 @@ theorem scalarResponseSet_transpose_bddAbove (F : TriadicCoeffFamily d)
   refine ⟨normalizedBlockResponseMax R F (isotropicComparatorMatrix sigma), ?_⟩
   intro x hx
   obtain ⟨e, he, rfl⟩ := hx
-  exact responseJ_transpose_scalarLoading_le_normalizedBlockResponseMax F R sigma.2 he
+  exact responseJ_transpose_scalarLoading_le_normalizedBlockResponseMax F R sigma.property he
 
 theorem responseJ_le_scalarResponseMax (F : TriadicCoeffFamily d)
     (R : TriadicCube d) (sigma : PositiveScalar) {e : Vec d} (he : vecNorm e = 1) :
@@ -440,7 +440,7 @@ theorem scalarResponseMax_le_normalizedBlockResponseMax
   obtain ⟨e, he, rfl⟩ := hx
   exact
     responseJ_scalarLoading_le_normalizedBlockResponseMax
-    F R sigma.2 he
+    F R sigma.property he
 
 theorem scalarResponseMax_transpose_le_normalizedBlockResponseMax
     (F : TriadicCoeffFamily d) (R : TriadicCube d) (sigma : PositiveScalar) :
@@ -449,7 +449,7 @@ theorem scalarResponseMax_transpose_le_normalizedBlockResponseMax
   refine Real.sSup_le ?_ (normalizedBlockResponseMax_nonneg R F _)
   intro x hx
   obtain ⟨e, he, rfl⟩ := hx
-  exact responseJ_transpose_scalarLoading_le_normalizedBlockResponseMax F R sigma.2 he
+  exact responseJ_transpose_scalarLoading_le_normalizedBlockResponseMax F R sigma.property he
 
 /-! ### The two lattice maxima -/
 

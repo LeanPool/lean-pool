@@ -44,7 +44,7 @@ private theorem locTest_move_inside {k N : ℤ} (hk : 0 ≤ k) (hN : 2 * k ≤ N
 
 theorem locTest_attach_chord {μ : PtNorm 1} {A B s Cs R E k : ℝ}
     {N : ℤ} {p x y u v : Vertex 1} {ω : Config 1}
-    (hA : 0 ≤ A) (hB : 0 ≤ B) (hμ : ∀ w : Pt 1, μ.1 w ≤ B * ‖w‖)
+    (hA : 0 ≤ A) (hB : 0 ≤ B) (hμ : ∀ w : Pt 1, μ.val w ≤ B * ‖w‖)
     (hR : 1 ≤ R) (hCs : 12 ≤ Cs) (hN : 2 ≤ N)
     (hcrude : ∀ a b : Vertex 1, ‖point a - point p‖ ≤ 2 * R →
       ‖point b - point p‖ ≤ 2 * R → InStrip 0 N a → InStrip 0 N b →
@@ -53,9 +53,9 @@ theorem locTest_attach_chord {μ : PtNorm 1} {A B s Cs R E k : ℝ}
     (hu : ‖point u - point p‖ ≤ 2 * R) (hv : ‖point v - point p‖ ≤ 2 * R)
     (hxs : InStrip 0 N x) (hys : InStrip 0 N y) (hus : InStrip 0 N u) (hvs : InStrip 0 N v)
     (hxu : ‖point u - point x‖ ≤ k) (hyv : ‖point v - point y‖ ≤ k)
-    (hmid : (squareTime Cs p R N true ω u v).toReal ≤ μ.1 (point v - point u) + E) :
+    (hmid : (squareTime Cs p R N true ω u v).toReal ≤ μ.val (point v - point u) + E) :
     (squareTime Cs p R N true ω x y).toReal ≤
-      μ.1 (point y - point x) + (2 * A * (k + s) + 2 * B * k + E) := by
+      μ.val (point y - point x) + (2 * A * (k + s) + 2 * B * k + E) := by
   have hxu' := (hcrude x u hx hu hxs hus).trans
     (mul_le_mul_of_nonneg_left (add_le_add hxu (le_refl _)) hA)
   have hyv' := (hcrude v y hv hy hvs hys).trans
@@ -66,33 +66,33 @@ theorem locTest_attach_chord {μ : PtNorm 1} {A B s Cs R E k : ℝ}
   have h₁ := locTest_squareTime_strip_real_triangle (hfin hx hu hxs hus) (hfin hu hv hus hvs)
   have h₂ := locTest_squareTime_strip_real_triangle (hfin hx hv hxs hvs) (hfin hv hy hvs hys)
   have hs₁ := (hμ (point v - point y)).trans (mul_le_mul_of_nonneg_left hyv hB)
-  have hs₂ : μ.1 (point x - point u) ≤ B * k := (hμ (point x - point u)).trans
+  have hs₂ : μ.val (point x - point u) ≤ B * k := (hμ (point x - point u)).trans
     (mul_le_mul_of_nonneg_left (by rw [norm_sub_rev]; exact hxu) hB)
   have hsub : point v - point u =
       (point v - point y) + (point y - point x) + (point x - point u) := by abel
-  have hμ' : μ.1 (point v - point u) ≤ μ.1 (point y - point x) + 2 * B * k := by
+  have hμ' : μ.val (point v - point u) ≤ μ.val (point y - point x) + 2 * B * k := by
     rw [hsub]
-    refine (map_add_le_add μ.1 _ _).trans ((add_le_add (map_add_le_add μ.1 _ _)
+    refine (map_add_le_add μ.val _ _).trans ((add_le_add (map_add_le_add μ.val _ _)
       (le_refl _)).trans ?_)
     linarith only [hs₁, hs₂]
   linarith only [hxu', hyv', h₁, h₂, hmid, hμ']
 
 theorem locTest_wide_strip_upper {μ : PtNorm 1} {A B L s Cs R : ℝ} {N : ℤ}
     {p x y : Vertex 1} {ω : Config 1}
-    (hA : 0 ≤ A) (hB : 0 ≤ B) (hμ : ∀ w : Pt 1, μ.1 w ≤ B * ‖w‖) (hL : 1 ≤ L)
+    (hA : 0 ≤ A) (hB : 0 ≤ B) (hμ : ∀ w : Pt 1, μ.val w ≤ B * ‖w‖) (hL : 1 ≤ L)
     (hR : 4 ≤ R) (hCs : 12 ≤ Cs) (hN : 2 ≤ N) (hs : 1 ≤ s) (hs' : s ≤ R ^ (0.6 : ℝ))
     (hlarge : 2 * (16 * L + 1) * R ^ (0.8 : ℝ) ≤ min R (N : ℝ))
     (hfree : ∀ u v : Vertex 1, ‖point u - point p‖ ≤ 2 * R →
       ‖point v - point p‖ ≤ 2 * R →
       ∃ γ : (latticeGraph 1).Walk u v, (γ.length : ℝ) ≤ L * (‖point v - point u‖ + s) ∧
         walkCost ω γ = passageTime ω u v ∧
-        (passageTime ω u v : ℝ) ≤ μ.1 (point v - point u) + s)
+        (passageTime ω u v : ℝ) ≤ μ.val (point v - point u) + s)
     (hcrude : ∀ a b : Vertex 1, ‖point a - point p‖ ≤ 2 * R →
       ‖point b - point p‖ ≤ 2 * R → InStrip 0 N a → InStrip 0 N b →
       (squareTime Cs p R N true ω a b).toReal ≤ A * (‖point b - point a‖ + s))
     (hx : ‖point x - point p‖ ≤ R) (hy : ‖point y - point p‖ ≤ R)
     (hxs : InStrip 0 N x) (hys : InStrip 0 N y) :
-    (squareTime Cs p R N true ω x y).toReal ≤ μ.1 (point y - point x) +
+    (squareTime Cs p R N true ω x y).toReal ≤ μ.val (point y - point x) +
       (2 * A * (16 * L + 2) + 2 * B * (16 * L + 1) + 5 * (4 * B + 1)) * R ^ (0.8 : ℝ) := by
   let U := R ^ (0.8 : ℝ)
   change 2 * (16 * L + 1) * U ≤ min R (N : ℝ) at hlarge
@@ -197,9 +197,9 @@ theorem locTest_wide_strip_upper {μ : PtNorm 1} {A B L s Cs R : ℝ} {N : ℤ}
         rw [show (0.6 : ℝ) + 0.2 = 0.8 by norm_num]
         dsimp [U]
         ring
-  change μ.1 (point y - point x) +
+  change μ.val (point y - point x) +
       (2 * A * ((k : ℝ) + s) + 2 * B * (k : ℝ) + (4 * B + s) * n) ≤
-    μ.1 (point y - point x) +
+    μ.val (point y - point x) +
       (2 * A * (16 * L + 2) + 2 * B * (16 * L + 1) + 5 * (4 * B + 1)) * U
   nlinarith only [hE, mul_le_mul_of_nonneg_left hk₁ (show 0 ≤ 2 * B by positivity),
     mul_le_mul_of_nonneg_left (add_le_add hk₁ hsU) (show 0 ≤ 2 * A by positivity)]

@@ -769,7 +769,7 @@ theorem commRep_term (e : Fin 2) (π : ι → ℝ) (L : CycleLetter ι h D) (a b
     have hdle : d ≤ L.order := by
       by_contra hlt
       have := hL.edge_order x x' ⟨d, hd⟩ (by simpa using not_le.1 hlt)
-      have hk' := k.2
+      have hk' := k.isLt
       simp [this] at hk'
     have hd2 : 2 ≤ d := (Finset.mem_Icc.1 hd).1
     let jet : DerivativeWord2 (d - 1) → ℕ → ℕ → ℝ := fun α s q =>

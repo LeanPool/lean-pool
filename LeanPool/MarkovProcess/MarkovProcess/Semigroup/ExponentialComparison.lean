@@ -60,7 +60,7 @@ private theorem pow_apply_le_pow_mul
       calc
         T ((T ^ n) v) x ≤ T (a ^ n • v) x :=
           PositiveC0OperatorMeasure.apply_le_apply_of_isPositive T hT (fun y ↦ by
-            simpa only [ContinuousMap.coe_smul, Pi.smul_apply, smul_eq_mul] using! ih y) x
+            simpa only [FunLike.coe_smul, Pi.smul_apply, smul_eq_mul] using! ih y) x
         _ = a ^ n * T v x := by rw [map_smul]; rfl
         _ ≤ a ^ n * (a * v x) :=
           mul_le_mul_of_nonneg_left (hTv x) (pow_nonneg ha n)
@@ -160,7 +160,7 @@ private theorem yosidaOperator_apply_le_exp_mul
         ∑' n : ℕ, poissonWeight c n * (a ^ n * v x) :=
       hleft.tsum_le_tsum (fun n ↦
         mul_le_mul_of_nonneg_left (hpowers n x) (poissonWeight_nonneg
-          (mul_nonneg t.property mu.property.le) n)) hright
+          (mul_nonneg t.val_nonneg mu.property.le) n)) hright
     _ = (∑' n : ℕ, poissonWeight c n * a ^ n) * v x := by
       rw [show (fun n : ℕ ↦ poissonWeight c n * (a ^ n * v x)) =
           fun n ↦ (poissonWeight c n * a ^ n) * v x by

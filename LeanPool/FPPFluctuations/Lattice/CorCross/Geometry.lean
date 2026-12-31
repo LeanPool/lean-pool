@@ -66,12 +66,12 @@ private theorem corCross_norm_le_radius {k : ℤ} (hk : |k| ≤ 1) (x : Pt 1) :
   linarith only [hn, hf, show |x.snd 0| ≤ corPointRadius k x from le_max_right _ _]
 
 private theorem corCross_chord_cost_of_order (μ : PtNorm 1) {B : ℝ}
-    (hB : 0 ≤ B) (hμ : ∀ x : Pt 1, μ.1 x ≤ B * ‖x‖)
+    (hB : 0 ≤ B) (hμ : ∀ x : Pt 1, μ.val x ≤ B * ‖x‖)
     {k : ℤ} (hk : |k| ≤ 1) {z u v : Vertex 1} {h s t : ℝ}
     (hs : 0 ≤ s) (ht : t ≤ 1) (hst : s ≤ t)
     (hu : corPointRadius k (point u - s • point z) ≤ h)
     (hv : corPointRadius k (point v - t • point z) ≤ h) :
-    μ.1 (point (v - u)) + μ.1 (point (z - (v - u))) ≤ μ.1 (point z) + (12 * B) * h := by
+    μ.val (point (v - u)) + μ.val (point (z - (v - u))) ≤ μ.val (point z) + (12 * B) * h := by
   let e := (point v - t • point z) - (point u - s • point z)
   have he : ‖e‖ ≤ 6 * h := by
     have hu' := (corCross_norm_le_radius hk (point u - s • point z)).trans
@@ -79,7 +79,7 @@ private theorem corCross_chord_cost_of_order (μ : PtNorm 1) {B : ℝ}
     have hv' := (corCross_norm_le_radius hk (point v - t • point z)).trans
       (mul_le_mul_of_nonneg_left hv (by norm_num))
     exact (norm_sub_le _ _).trans (by linarith only [hu', hv'])
-  have hm : μ.1 e ≤ B * (6 * h) := (hμ e).trans (mul_le_mul_of_nonneg_left he hB)
+  have hm : μ.val e ≤ B * (6 * h) := (hμ e).trans (mul_le_mul_of_nonneg_left he hB)
   have hq : point (v - u) = (t - s) • point z + e := by
     rw [point_sub, sub_smul]
     dsimp only [e]
@@ -87,8 +87,8 @@ private theorem corCross_chord_cost_of_order (μ : PtNorm 1) {B : ℝ}
   have hd : point (z - (v - u)) = (1 - (t - s)) • point z + -e := by
     rw [point_sub, hq, sub_smul (1 : ℝ), one_smul]
     abel
-  have hq' := map_add_le_add μ.1 ((t - s) • point z) e
-  have hd' := map_add_le_add μ.1 ((1 - (t - s)) • point z) (-e)
+  have hq' := map_add_le_add μ.val ((t - s) • point z) e
+  have hd' := map_add_le_add μ.val ((1 - (t - s)) • point z) (-e)
   rw [← hq, map_smul_eq_mul, Real.norm_of_nonneg (sub_nonneg.mpr hst)] at hq'
   rw [← hd, map_smul_eq_mul, Real.norm_of_nonneg (by linarith only [hs, ht]), map_neg_eq_map]
     at hd'
@@ -97,11 +97,11 @@ private theorem corCross_chord_cost_of_order (μ : PtNorm 1) {B : ℝ}
 /-- At least one orientation of each pair of tube endpoints admits a cheap
 completion parallel to the chord, up to the transverse error. -/
 theorem corCross_chord_cost (μ : PtNorm 1) {B : ℝ}
-    (hB : 0 ≤ B) (hμ : ∀ x : Pt 1, μ.1 x ≤ B * ‖x‖)
+    (hB : 0 ≤ B) (hμ : ∀ x : Pt 1, μ.val x ≤ B * ‖x‖)
     {k : ℤ} (hk : |k| ≤ 1) {z u v : Vertex 1} {h : ℝ}
     (hu : u ∈ corTube k z h) (hv : v ∈ corTube k z h) :
-    μ.1 (point (v - u)) + μ.1 (point (z - (v - u))) ≤ μ.1 (point z) + (12 * B) * h ∨
-      μ.1 (point (u - v)) + μ.1 (point (z - (u - v))) ≤ μ.1 (point z) + (12 * B) * h := by
+    μ.val (point (v - u)) + μ.val (point (z - (v - u))) ≤ μ.val (point z) + (12 * B) * h ∨
+      μ.val (point (u - v)) + μ.val (point (z - (u - v))) ≤ μ.val (point z) + (12 * B) * h := by
   obtain ⟨s, hs, hu⟩ := hu
   obtain ⟨t, ht, hv⟩ := hv
   rcases le_total s t with hst | hts

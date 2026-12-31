@@ -168,7 +168,7 @@ private theorem alternating_comp_map_sum_smul
   apply ContinuousAlternatingMap.ext
   intro v
   simp only [ContinuousAlternatingMap.compContinuousLinearMap_apply,
-    ContinuousAlternatingMap.sum_apply, ContinuousAlternatingMap.smul_apply]
+    sum_apply, smul_apply]
 
 private theorem continuousAt_linearEquiv_pi_sum_smul {D W I J : Type*}
     [TopologicalSpace D] [NormedAddCommGroup W] [NormedSpace ℂ W]

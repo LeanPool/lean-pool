@@ -44,7 +44,9 @@ theorem amnr_scalar_square_le_of_eLpNorm_two {α : Type*} [MeasurableSpace α]
     {μ : Measure α} {f : α → ℝ} (hf : AEStronglyMeasurable f μ)
     {B : ℝ} (hB : 0 ≤ B) (hbound : eLpNorm f 2 μ ≤ ENNReal.ofReal B) :
     (∫ z, f z ^ 2 ∂μ) ≤ B ^ 2 := by
-  have hm : MemLp f 2 μ := hbound.trans_lt (by finiteness)
+  have hm : MemLp f 2 μ :=
+    (memLp_iff_eLpNorm_of_pos (by norm_num : 0 < (2 : ENNReal))).mpr
+      (hbound.trans_lt (by finiteness))
   have hi := hm.integrable_sq
   rw [amnr_scalar_eLpNorm_two_eq_sqrt hf hi, ENNReal.ofReal_le_ofReal_iff hB] at hbound
   exact (Real.sqrt_le_iff).mp hbound |>.2

@@ -331,7 +331,7 @@ lemma absorb_constant {z : ℝ} (hz : 100 ≤ z) :
     calc
       _ ≤ (2 : ℝ) ^ 30 := by norm_num
       _ ≤ (exp 1) ^ 30 := pow_le_pow_left₀ (by norm_num) Real.exp_one_gt_two.le _
-      _ = _ := by rw [← Real.exp_nat_mul]; norm_num
+      _ = _ := by rw [← Real.exp_natCast_mul]; norm_num
   have hs : 2 * Real.sqrt z ≤ z / 2 - 30 := by
     nlinarith [Real.sq_sqrt (by linarith : 0 ≤ z), sq_nonneg (Real.sqrt z - 10)]
   calc

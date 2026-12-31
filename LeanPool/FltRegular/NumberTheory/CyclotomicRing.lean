@@ -36,7 +36,7 @@ instance : CommRing (CyclotomicIntegers p) := by
 
 open Polynomial in
 lemma IsPrimitiveRoot.cyclotomic_eq_minpoly
-    (x : 𝓞 (CyclotomicField p ℚ)) (hx : IsPrimitiveRoot x.1 p) :
+    (x : 𝓞 (CyclotomicField p ℚ)) (hx : IsPrimitiveRoot x.val p) :
     minpoly ℤ x = cyclotomic p ℤ := by
   apply Polynomial.map_injective (algebraMap ℤ ℚ) (RingHom.injective_int (algebraMap ℤ ℚ))
   rw [← minpoly.isIntegrallyClosed_eq_field_fractions ℚ (CyclotomicField p ℚ)
@@ -81,7 +81,7 @@ lemma one_sub_zeta_mem_nonZeroDivisors :
   simpa only [mem_nonZeroDivisors_iff_ne_zero] using (prime_one_sub_zeta p).1
 
 lemma not_isUnit_one_sub_zeta :
-    ¬ IsUnit (1 - zeta p) := (prime_one_sub_zeta p).irreducible.1
+    ¬ IsUnit (1 - zeta p) := (prime_one_sub_zeta p).irreducible.not_isUnit
 
 lemma one_sub_zeta_dvd_int_iff (n : ℤ) : 1 - zeta p ∣ n ↔ ↑p ∣ n := by
   rw [← map_dvd_iff (equiv p), map_sub, map_one, equiv_zeta, map_intCast,

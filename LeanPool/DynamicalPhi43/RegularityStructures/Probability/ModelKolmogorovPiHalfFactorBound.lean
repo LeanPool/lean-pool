@@ -80,7 +80,7 @@ theorem PiHalfFactorBoundA.moment_le {Ω : Type*} [MeasurableSpace Ω] {P : Meas
     ∫⁻ ω, ‖f ω‖ₑ ^ m ∂P ≤ ENNReal.ofReal A ^ m := by
   rcases h with h | h
   · calc ∫⁻ ω, ‖f ω‖ₑ ^ m ∂P ≤ ∫⁻ _ω, ENNReal.ofReal A ^ m ∂P :=
-          lintegral_mono fun ω => pow_le_pow_left' (h ω) m
+          lintegral_mono fun ω => pow_le_pow_left (h ω) m
       _ = ENNReal.ofReal A ^ m := by simp
   · exact piHalf_lintegral_pow_le_of_le hf.aestronglyMeasurable hm hmq h
 

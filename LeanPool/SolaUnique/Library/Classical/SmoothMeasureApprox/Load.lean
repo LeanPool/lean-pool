@@ -86,11 +86,11 @@ theorem Y3_norm_le_add {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {
   set u0 : Lp ℝ (ENNReal.ofReal p) (volume.restrict (Ω : Set (Fin n → ℝ))) := 0
   set G0 : Lp (EuclideanSpace ℝ (Fin n)) (ENNReal.ofReal p)
     (volume.restrict (Ω : Set (Fin n → ℝ))) := 0
-  have h : w.1 = WithLp.toLp (ENNReal.ofReal p) (w.value, G0) +
+  have h : w.val = WithLp.toLp (ENNReal.ofReal p) (w.value, G0) +
       WithLp.toLp (ENNReal.ofReal p) (u0, w.grad) := by
     rw [← WithLp.toLp_add, Prod.mk_add_mk, add_zero, zero_add]
     rfl
-  calc ‖w‖ = ‖w.1‖ := rfl
+  calc ‖w‖ = ‖w.val‖ := rfl
     _ ≤ ‖WithLp.toLp (ENNReal.ofReal p) (w.value, G0)‖ +
         ‖WithLp.toLp (ENNReal.ofReal p) (u0, w.grad)‖ := by
       rw [h]
@@ -157,7 +157,7 @@ theorem Y3_eq_zero_of_generators {n : ℕ} {Ω : TopologicalSpace.Opens (Fin n �
   change ℓ v = 0
   have hv : (v : SobolevSpace Ω p) ∈ closure (Submodule.span ℝ S : Set (SobolevSpace Ω p)) := by
     rw [← Submodule.topologicalClosure_coe]
-    exact v.2
+    exact v.property
   have hmem : v ∈ closure {w : zeroTraceSubspace Ω p | ℓ w = 0} := by
     rw [Metric.mem_closure_iff]
     intro ε hε
@@ -268,8 +268,9 @@ theorem Y3_eval_le_iSup {n : ℕ}
     exact EReal.coe_le_coe_iff.2 (h1.trans (le_max_left _ _))
   refine hle.trans ((iSup_smooth_budget_eq Ω hΩb hp v M' hM'pos).symm.le.trans ?_)
   refine iSup_le fun g => ?_
-  obtain ⟨F, hF⟩ := exists_dual_of_smooth_load hΩfin p g.2.1
-  exact le_iSup_of_le (⟨F, g.1, g.2.1, g.2.2, hF⟩ : y3Loads Ω p (μ.totalVariation.real Set.univ))
+  obtain ⟨F, hF⟩ := exists_dual_of_smooth_load hΩfin p g.property.1
+  exact le_iSup_of_le (⟨F, g.val, g.property.1, g.property.2,
+      hF⟩ : y3Loads Ω p (μ.totalVariation.real Set.univ))
     (le_of_eq (congrArg (fun r : ℝ => (r : EReal)) (hF v).symm))
 
 /-- If `ℓ` agrees with `μ` on the smooth tests and `|μ|(Ω) > 0`, then `ℓ` lies in the norm

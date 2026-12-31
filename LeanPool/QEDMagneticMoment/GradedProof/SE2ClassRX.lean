@@ -91,8 +91,8 @@ theorem r_ends : (Line.ends (.inl rf1 : Line repR)) = (0, 1) ∧
   decide +kernel
 
 theorem r_ext (v : Fin 4) :
-    ((∃ t : Wick.FermionVertex kindsGggg, t.1 = v ∧ repR.1.1 (.inr t) = .inl 0) ↔ v = 0) ∧
-    ((∃ t : Wick.FermionVertex kindsGggg, t.1 = v ∧ repR.1.1 (.inl 0) = .inr t) ↔ v = 3) := by
+    ((∃ t : Wick.FermionVertex kindsGggg, t.val = v ∧ repR.val.1 (.inr t) = .inl 0) ↔ v = 0) ∧
+    ((∃ t : Wick.FermionVertex kindsGggg, t.val = v ∧ repR.val.1 (.inl 0) = .inr t) ↔ v = 3) := by
   revert v
   decide +kernel
 
@@ -273,8 +273,8 @@ theorem x_ends : (Line.ends (.inl xf1 : Line repX)) = (0, 1) ∧
   decide +kernel
 
 theorem x_ext (v : Fin 4) :
-    ((∃ t : Wick.FermionVertex kindsGggg, t.1 = v ∧ repX.1.1 (.inr t) = .inl 0) ↔ v = 0) ∧
-    ((∃ t : Wick.FermionVertex kindsGggg, t.1 = v ∧ repX.1.1 (.inl 0) = .inr t) ↔ v = 3) := by
+    ((∃ t : Wick.FermionVertex kindsGggg, t.val = v ∧ repX.val.1 (.inr t) = .inl 0) ↔ v = 0) ∧
+    ((∃ t : Wick.FermionVertex kindsGggg, t.val = v ∧ repX.val.1 (.inl 0) = .inr t) ↔ v = 3) := by
   revert v
   decide +kernel
 

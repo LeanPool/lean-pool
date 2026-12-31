@@ -52,7 +52,7 @@ private def negFace (hc : CentralAt 0 X) (G : Face X) : Face X :=
 /-- The antipode of a facet, as a facet. -/
 private def negRk (hc : CentralAt 0 X) (G : {G : Face X // G.rank = 5}) :
     {G : Face X // G.rank = 5} :=
-  ⟨negFace hc G.1, (Face.rank_eq_of_coe_eq_neg rfl).trans G.2⟩
+  ⟨negFace hc G.val, (Face.rank_eq_of_coe_eq_neg rfl).trans G.property⟩
 
 private theorem mk_negRk (hc : CentralAt 0 X) (G : {G : Face X // G.rank = 5}) :
     (Quotient.mk (antipodalSetoid X 5) (negRk hc G)) = Quotient.mk _ G :=
@@ -61,7 +61,7 @@ private theorem mk_negRk (hc : CentralAt 0 X) (G : {G : Face X // G.rank = 5}) :
 /-- Two members of the same antipodal pair are equal or antipodal as sets. -/
 private theorem coe_eq_or_eq_neg {G H : {G : Face X // G.rank = 5}}
     (h : Quotient.mk (antipodalSetoid X 5) G = Quotient.mk _ H) :
-    (G.1 : Set E) = H.1 ∨ (G.1 : Set E) = -(H.1 : Set E) :=
+    (G.val : Set E) = H.val ∨ (G.val : Set E) = -(H.val : Set E) :=
   Quotient.exact h.symm
 
 namespace CentralAt
@@ -75,35 +75,35 @@ theorem isPrismAdjacent_mk_iff (hX : PolytopeSet X) (hfull : FullDim X) (hc : Ce
     (h5 : finrank ℝ E = 5) {F : Face X} (hF : F.rank = 5) (π : AntipodalPairs X 5) :
     IsPrismAdjacent (Quotient.mk _ ⟨F, hF⟩) π ↔
       ∃ (R : Face X) (G : {G : Face X // G.rank = 5}), R.rank = 4 ∧ R ≤ F ∧
-        (extremePoints ℝ (R : Set E)).ncard = 6 ∧ R ≤ G.1 ∧ G.1 ≠ F ∧ Quotient.mk _ G = π := by
+        (extremePoints ℝ (R : Set E)).ncard = 6 ∧ R ≤ G.val ∧ G.val ≠ F ∧ Quotient.mk _ G = π := by
   constructor
   · rintro ⟨hne, F', G', hF', hG', R, hR, hR6, hRFG⟩
-    have hne' : ∀ G : {G : Face X // G.rank = 5}, Quotient.mk _ G = π → G.1 ≠ F := fun G hG hGF ↦
+    have hne' : ∀ G : {G : Face X // G.rank = 5}, Quotient.mk _ G = π → G.val ≠ F := fun G hG hGF ↦
       hne (by rw [← hG, show (⟨F, hF⟩ : {G : Face X // G.rank = 5}) = G from Subtype.ext hGF.symm])
-    have hRF' : ∀ x ∈ (R : Set E), x ∈ (F'.1 : Set E) ∧ x ∈ (G'.1 : Set E) := fun x hx ↦
+    have hRF' : ∀ x ∈ (R : Set E), x ∈ (F'.val : Set E) ∧ x ∈ (G'.val : Set E) := fun x hx ↦
       (Set.ext_iff.1 hRFG x).1 hx
     rcases coe_eq_or_eq_neg hF' with h | h
     · refine ⟨R, G', hR, fun x hx ↦ ?_, hR6, fun x hx ↦ (hRF' x hx).2, hne' G' hG', hG'⟩
       have := (hRF' x hx).1
-      rwa [show (F'.1 : Set E) = F from h] at this
-    · have hmem : ∀ x ∈ (negFace hc R : Set E), -x ∈ (F'.1 : Set E) ∧ -x ∈ (G'.1 : Set E) :=
+      rwa [show (F'.val : Set E) = F from h] at this
+    · have hmem : ∀ x ∈ (negFace hc R : Set E), -x ∈ (F'.val : Set E) ∧ -x ∈ (G'.val : Set E) :=
         fun x hx ↦ hRF' (-x) hx
       refine ⟨negFace hc R, negRk hc G', (Face.rank_eq_of_coe_eq_neg rfl).trans hR,
         fun x hx ↦ ?_, ?_, fun x hx ↦ (hmem x hx).2, ?_, (mk_negRk hc G').trans hG'⟩
       · have := (hmem x hx).1
-        rw [show (F'.1 : Set E) = -(F : Set E) from h] at this
+        rw [show (F'.val : Set E) = -(F : Set E) from h] at this
         simpa using this
       · change (extremePoints ℝ (-(R : Set E))).ncard = 6
         rw [extremePoints_neg, Set.ncard_neg, hR6]
       · exact hne' _ ((mk_negRk hc G').trans hG')
   · rintro ⟨R, G, hR, hRF, hR6, hRG, hGF, rfl⟩
-    have hne : (F : Face X) ≠ G.1 := fun h ↦ hGF h.symm
+    have hne : (F : Face X) ≠ G.val := fun h ↦ hGF h.symm
     refine ⟨fun heq ↦ ?_, ⟨F, hF⟩, G, rfl, rfl, R, hR, hR6, ?_⟩
     · rcases coe_eq_or_eq_neg heq with h | h
       · exact hne (SetLike.coe_set_eq.1 h)
-      · refine hc.ridge_neighbour_ne_neg hfull (by omega) (F := F) (R := R) (G := G.1)
+      · refine hc.ridge_neighbour_ne_neg hfull (by omega) (F := F) (R := R) (G := G.val)
           (hF.trans h5.symm) (by rw [h5]; omega) hRF hRG ?_
-        rw [show (F : Set E) = -(G.1 : Set E) from h, neg_neg]
+        rw [show (F : Set E) = -(G.val : Set E) from h, neg_neg]
     · exact (Face.coe_inter_eq_of_rank_eq_add_one hX hRF hRG (by omega) (by omega) hne).symm
 
 variable [FiniteDimensional ℝ E]
@@ -116,10 +116,10 @@ omit [FiniteDimensional ℝ E] in
 private theorem natCard_ofFace (F : Face X) {p : Face X → Prop} {q : Face (F : Set E) → Prop}
     (hpq : ∀ K, q K ↔ p (F.ofFace K)) (hp : ∀ K, p K → (K : Set E) ⊆ F) :
     Nat.card {K : Face (F : Set E) // q K} = Nat.card {K : Face X // p K} := by
-  refine Nat.card_congr (Equiv.ofBijective (fun K ↦ ⟨F.ofFace K.1, (hpq K.1).1 K.2⟩)
+  refine Nat.card_congr (Equiv.ofBijective (fun K ↦ ⟨F.ofFace K.val, (hpq K.val).1 K.property⟩)
     ⟨fun K L h ↦ Subtype.ext (Face.ofFace_injective F (congrArg Subtype.val h)), fun K ↦ ?_⟩)
-  obtain ⟨K', hK'⟩ := Face.exists_ofFace_eq F K.1 (hp K.1 K.2)
-  exact ⟨⟨K', (hpq K').2 (hK' ▸ K.2)⟩, Subtype.ext hK'⟩
+  obtain ⟨K', hK'⟩ := Face.exists_ofFace_eq F K.val (hp K.val K.property)
+  exact ⟨⟨K', (hpq K').2 (hK' ▸ K.property)⟩, Subtype.ext hK'⟩
 
 omit [FiniteDimensional ℝ E] in
 /-- **Source supports (c)**: for two distinct ridges `R ≠ R'` of the source `F` with six
@@ -174,33 +174,36 @@ theorem prismNeighbours_of_source (hX : PolytopeSet X) (hfull : FullDim X) (hc :
     exact (natCard_ofFace F (p := fun K ↦ K.rank = 4 ∧ (extremePoints ℝ (K : Set E)).ncard = 6 ∧
       K ≤ F) (fun K ↦ ⟨fun h ↦ ⟨h.1, h.2, K.isFaceOf.isExtreme.subset⟩, fun h ↦ ⟨h.1, h.2.1⟩⟩)
       (fun K hK ↦ hK.2.2)).symm
-  have hex : ∀ R : T, ∃! G : Face X, G.rank = 5 ∧ R.1 ≤ G ∧ G ≠ F := fun R ↦ by
+  have hex : ∀ R : T, ∃! G : Face X, G.rank = 5 ∧ R.val ≤ G ∧ G ≠ F := fun R ↦ by
     have := existsUnique_ridge_neighbour hX hfull (by omega : 2 ≤ finrank ℝ E)
-      (hF.trans h5.symm) (by rw [h5]; have := R.2.1; omega) R.2.2.2
+      (hF.trans h5.symm) (by rw [h5]; have := R.property.1; omega) R.property.2.2
     simpa [h5] using this
   choose nb hnb hnbu using hex
   have hnb5 : ∀ R : T, (nb R).rank = 5 := fun R ↦ (hnb R).1
   let tgt : T → {G : Face X // G.rank = 5} := fun R ↦ ⟨nb R, hnb5 R⟩
   have hadj : ∀ R : T, IsPrismAdjacent (Quotient.mk _ ⟨F, hF⟩) (Quotient.mk _ (tgt R)) :=
     fun R ↦ (isPrismAdjacent_mk_iff hX hfull hc h5 hF _).2
-      ⟨R.1, tgt R, R.2.1, R.2.2.2, R.2.2.1, (hnb R).2.1, (hnb R).2.2, rfl⟩
+      ⟨R.val, tgt R, R.property.1, R.property.2.2, R.property.2.1, (hnb R).2.1, (hnb R).2.2, rfl⟩
   have hsurj : ∀ π, IsPrismAdjacent (Quotient.mk _ ⟨F, hF⟩) π → ∃ R : T,
       Quotient.mk _ (tgt R) = π := fun π hπ ↦ by
     obtain ⟨R, G, hR, hRF, hR6, hRG, hGF, rfl⟩ := (isPrismAdjacent_mk_iff hX hfull hc h5 hF _).1 hπ
     refine ⟨⟨R, hR, hR6, hRF⟩, ?_⟩
-    have : nb ⟨R, hR, hR6, hRF⟩ = G.1 := hnbu ⟨R, hR, hR6, hRF⟩ G.1 ⟨G.2, hRG, hGF⟩ |>.symm
+    have : nb ⟨R, hR, hR6, hRF⟩ = G.val := hnbu ⟨R, hR, hR6, hRF⟩ G.val ⟨G.property, hRG,
+        hGF⟩ |>.symm
     exact congrArg (Quotient.mk _) (Subtype.ext this)
   have hdistinct : ∀ R R' : T, R ≠ R' → (nb R : Set E) ≠ nb R' ∧ (nb R : Set E) ≠ -(nb R' : Set E)
       := fun R R' hne ↦ by
-    obtain ⟨C, -, hC4, hC, -⟩ := hX.exists_square_eq_inter_of_typeA hF hA R.2.1 R'.2.1 R.2.2.2
-      R'.2.2.2 R.2.2.1 R'.2.2.1 (fun h ↦ hne (Subtype.ext h))
+    obtain ⟨C, -, hC4, hC,
+        -⟩ := hX.exists_square_eq_inter_of_typeA hF hA R.property.1 R'.property.1 R.property.2.2
+      R'.property.2.2 R.property.2.1 R'.property.2.1 (fun h ↦ hne (Subtype.ext h))
     obtain ⟨x, hx⟩ : (extremePoints ℝ (C : Set E)).Nonempty :=
       Set.nonempty_of_ncard_ne_zero (by omega)
-    have hxC : x ∈ (R.1 : Set E) ∩ R'.1 := hC ▸ extremePoints_subset hx
-    exact hc.ridge_neighbour_ne hX hfull (F := F) (R := R.1) (R' := R'.1) (G := nb R)
+    have hxC : x ∈ (R.val : Set E) ∩ R'.val := hC ▸ extremePoints_subset hx
+    exact hc.ridge_neighbour_ne hX hfull (F := F) (R := R.val) (R' := R'.val) (G := nb R)
       (G' := nb R') (hF.trans h5.symm) ((hnb5 R).trans h5.symm) ((hnb5 R').trans h5.symm)
-      (by rw [h5]; have := R.2.1; omega) (by rw [h5]; have := R'.2.1; omega)
-      (fun h ↦ hne (Subtype.ext h)) ⟨x, hxC⟩ R.2.2.2 R'.2.2.2 (hnb R).2.1 (hnb R').2.1 (hnb R).2.2
+      (by rw [h5]; have := R.property.1; omega) (by rw [h5]; have := R'.property.1; omega)
+      (fun h ↦ hne (Subtype.ext h)) ⟨x,
+          hxC⟩ R.property.2.2 R'.property.2.2 (hnb R).2.1 (hnb R').2.1 (hnb R).2.2
       (hnb R').2.2
   refine ⟨?_, ?_⟩
   · have hbij : Function.Bijective (fun R : T ↦
@@ -226,8 +229,10 @@ theorem prismNeighbours_of_source (hX : PolytopeSet X) (hfull : FullDim X) (hc :
     · subst hRR
       exact hadj'.1 rfl
     obtain ⟨-, F₁, G₁, hF₁, hG₁, R₁, -, hR₁6, hR₁⟩ := hadj'
-    have h5le := ncard_extremePoints_le_five hX hfull hc h5 h18 hF hA R.2.1 R'.2.1 R.2.2.1
-      R'.2.2.1 (fun h ↦ hRR (Subtype.ext h)) R.2.2.2 R'.2.2.2 (hnb5 R) (hnb5 R') (hnb R).2.1
+    have h5le := ncard_extremePoints_le_five hX hfull hc h5 h18 hF hA R.property.1 R'.property.1
+        R.property.2.1
+      R'.property.2.1 (fun h ↦ hRR (Subtype.ext h)) R.property.2.2 R'.property.2.2 (hnb5 R)
+          (hnb5 R') (hnb R).2.1
       (hnb R').2.1 (hnb R).2.2 (hnb R').2.2 (K := (R₁ : Set E)) ?_
     · omega
     rw [hR₁]
@@ -248,7 +253,7 @@ theorem not_isPrismAdjacent_of_isSourcePair (hX : PolytopeSet X) (hfull : FullDi
     {π π' π'' : AntipodalPairs X 5} (hπ : IsSourcePair π) (h' : IsPrismAdjacent π π')
     (h'' : IsPrismAdjacent π π'') : ¬ IsPrismAdjacent π' π'' := by
   obtain ⟨F, rfl, hA⟩ := hπ
-  exact (prismNeighbours_of_source hX hfull hc h5 h18 F.2 hA).2 π' π'' h' h''
+  exact (prismNeighbours_of_source hX hfull hc h5 h18 F.property hA).2 π' π'' h' h''
 
 omit [FiniteDimensional ℝ E] in
 /-- **Source supports (d)(ii)**: if `π` is a source pair and `ν` is a prism neighbour of both

@@ -686,11 +686,11 @@ theorem repsModel_spec {gs : GensData} {el : List PermData} (h : refDV n gs el)
   · by_contra hne
     have hpw := List.pairwise_iff_getElem.1 h₂
     rcases Nat.lt_or_gt_of_ne (Fin.val_ne_of_ne hne) with hlt | hlt
-    · apply hpw i j i.2 j.2 hlt
+    · apply hpw i j i.isLt j.isLt hlt
       have := inv_mem hij
       rw [mul_inv_rev, inv_inv] at this
       exact this
-    · exact hpw j i j.2 i.2 hlt hij
+    · exact hpw j i j.isLt i.isLt hlt hij
 
 end Reps
 

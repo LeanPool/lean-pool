@@ -152,7 +152,8 @@ theorem WU2_continuous_flux_integral {n : ℕ} {B : TopologicalSpace.Opens (Fin 
         mDv).const_mul T)
   have hΨq : MemLp (fun x => Ψ x ^ (p - 1)) (ENNReal.ofReal (p / (p - 1)))
       (volume.restrict (B : Set (Fin n → ℝ))) := by
-    have h := hΨm.norm_rpow_div (ENNReal.ofReal (p - 1))
+    have h := hΨm.norm_rpow_div (q := ENNReal.ofReal (p - 1))
+      (.inr (ENNReal.ofReal_pos.2 (by linarith)).ne') ENNReal.ofReal_ne_top
     rw [(ENNReal.ofReal_div_of_pos (by linarith)).symm, ENNReal.toReal_ofReal (by linarith)] at h
     exact h.ae_eq (ae_of_all _ fun x => by simp only [Real.norm_of_nonneg (hΨ0 x)])
   have : ENNReal.HolderTriple (ENNReal.ofReal (p / (p - 1))) (ENNReal.ofReal p) 1 :=

@@ -43,7 +43,7 @@ noncomputable def leftCutPieces {T : ℝ≥0} (h : (1 : ℝ≥0) < T)
     (show C(RightInterval T, ℝ) from bridgeSuffix (c := 1) p) -
     brownianBridgePath (s := (1 : ℝ)) (t := (T : ℝ))
       h z y (ContinuousMap.const NNReal 0)), ?_, ?_⟩
-  · rw [ContinuousMap.sub_apply, brownianBridgePath_end]
+  · rw [sub_apply, brownianBridgePath_end]
     exact sub_self z
   · let h₁ : (1 : ℝ) < T := h
     change z - brownianBridgePath h₁ z y (ContinuousMap.const NNReal 0)
@@ -127,11 +127,11 @@ private theorem leftCut_displace_rows {n : ℕ} {T : ℝ} (h : 1 < T)
         leftCutRow h (x i) (y i) (p i) ((z + d) i) t := by
   let w (t : Interval T) := min (t : ℝ) ((T - (t : ℝ)) / (T - 1))
   have hw (t : Interval T) : 0 ≤ w t :=
-    le_min t.2.1 (div_nonneg (sub_nonneg.mpr t.2.2) (sub_pos.mpr h).le)
+    le_min t.property.1 (div_nonneg (sub_nonneg.mpr t.property.2) (sub_pos.mpr h).le)
   have hadd (i : Fin (n + 1)) (t : Interval T) :
       leftCutRow h (x i) (y i) (p i) ((z + d) i) t =
         leftCutRow h (x i) (y i) (p i) (z i) t + w t * d i := by
-    simp only [leftCutRow, ContinuousMap.add_apply, ContinuousMap.coe_mk, Pi.add_apply, w]
+    simp only [leftCutRow, add_apply, ContinuousMap.coe_mk, Pi.add_apply, w]
     ring
   constructor
   · intro t ht i j hij
@@ -205,7 +205,7 @@ theorem left_cut_measurable_floor {n : ℕ} {T : ℝ≥0} (hT : 2 < (T : ℝ))
         ∃ δ : ℝ, 0 < δ ∧ ∀ t ∈ stripTimes T, f t + δ ≤ p 0 t}
     let obs := fun (p : Fin (n + 1) → C(Interval T, ℝ)) i => leftCutPieces h (x i) (y i) (p i.rev)
     let raw := fun q : (Fin (n + 1) → Pieces T h₁.le) × (Fin (n + 1) → ℝ) =>
-      (fun i => (q.1 i).1, q.2)
+      (fun i => (q.1 i).val, q.2)
     let F := fun p => raw (obs p, fun i => p i.rev (leftCut h₁.le))
     let G := raw '' leftCutGraph h₁ x y f
     let G₀ := raw '' leftCutLiteralGraph h₁ x y f
@@ -220,8 +220,8 @@ theorem left_cut_measurable_floor {n : ℕ} {T : ℝ≥0} (hT : 2 < (T : ℝ))
       μ.map F = ν ∧ (cond μ A).map F = cond ν G ∧ NullMeasurableSet G₀ ν := by
   intro h h₁ h₀ μ A B obs raw F G G₀ μ₁ μ₂ v ν
   have hS : IsCompact (stripTimes T) :=
-    ((isClosed_le continuous_subtype_val continuous_const).union
-      (isClosed_le continuous_const continuous_subtype_val)).isCompact
+    ((isClosed_le continuous_subtypeVal continuous_const).union
+      (isClosed_le continuous_const continuous_subtypeVal)).isCompact
   -- Compare the two conditionings on the very same product with physical endpoints.
   obtain ⟨hB, hA, _, hApos, hcond⟩ := ch_bridge_product_measurable_wall_conditioning T h₀ n
     (fun i => x i.rev) (fun i => y i.rev) ((strictMono_rev_iff x).2 hx)
@@ -251,7 +251,8 @@ theorem left_cut_measurable_floor {n : ℕ} {T : ℝ≥0} (hT : 2 < (T : ℝ))
     hgraph.symm ▸ hB.preimage hmR
   -- Forgetting the cut compatibility proofs embeds the graph in the raw split coordinates.
   have he : MeasurableEmbedding raw := by
-    change MeasurableEmbedding (Prod.map (fun p : Fin (n + 1) → Pieces T h₁.le => fun i => (p i).1)
+    change MeasurableEmbedding (Prod.map (fun p : Fin (n + 1) → Pieces T h₁.le => fun i =>
+        (p i).val)
       id)
     refine MeasurableEmbedding.prodMap ?_ MeasurableEmbedding.id
     let S : Set (C(LeftInterval, ℝ) × C(RightInterval T, ℝ)) :=
@@ -263,7 +264,7 @@ theorem left_cut_measurable_floor {n : ℕ} {T : ℝ≥0} (hT : 2 < (T : ℝ))
           measurable_const)
     have hpieces : MeasurableSet {p : Fin (n + 1) → C(LeftInterval, ℝ) × C(RightInterval T, ℝ) |
         ∀ i, p i ∈ S} := MeasurableSet.univ_pi' fun _ => hS
-    exact (MeasurableEmbedding.subtype_coe hpieces).comp
+    exact (MeasurableEmbedding.subtypeVal hpieces).comp
       MeasurableEquiv.subtypePiEquivPi.symm.measurableEmbedding
   have hG : MeasurableSet G := he.measurableSet_image.mpr hgraphMeas
   -- Rank reversal transports the physical product to the source product with endpoints x and y.
@@ -273,7 +274,7 @@ theorem left_cut_measurable_floor {n : ℕ} {T : ℝ≥0} (hT : 2 < (T : ℝ))
       (MeasurableEquiv.piCongrLeft_apply_apply (β := fun _ : Fin (n + 1) => C(Interval T, ℝ))
         Fin.revPerm p i.rev)
   let split := fun (p : Fin (n + 1) → C(Interval T, ℝ)) =>
-    (fun i => (leftCutPieces h (x i) (y i) (p i)).1, fun i => p i (leftCut h₁.le))
+    (fun i => (leftCutPieces h (x i) (y i) (p i)).val, fun i => p i (leftCut h₁.le))
   have hsplit : Measurable split := by
     refine (Measurable.of_eval fun i => ?_).prodMk
       (Measurable.of_eval fun i => (ContinuousMap.measurable_eval _).comp (measurable_pi_apply i))

@@ -123,12 +123,15 @@ lemma ae_simpleAssemblyHorizon_iocSPHorizon (T : ℝ≥0) (hBmeas : ∀ t, Measu
     (i : StepIndex T) :
     ∀ᵐ z ∂(trimMeasure (μ := μ) T hBmeas),
       (simpleAssemblyHorizon (μ := μ) T hBmeas
-        (iocSPHorizon hBmeas i.2.1 i.2.2 (F := Set.univ) MeasurableSet.univ) : ℝ≥0 × Ω → ℝ) z =
-      (Set.Ioc i.1.1 i.1.2 ×ˢ (Set.univ : Set Ω)).indicator (fun _ ↦ (1 : ℝ)) z := by
+        (iocSPHorizon hBmeas i.property.1 i.property.2 (F := Set.univ) MeasurableSet.univ) : ℝ≥0 × Ω
+            → ℝ) z =
+      (Set.Ioc i.val.1 i.val.2 ×ˢ (Set.univ : Set Ω)).indicator (fun _ ↦ (1 : ℝ)) z := by
   filter_upwards [MemLp.coeFn_toLp (memLp_uncurry_trimMeasure (μ := μ) T hBmeas
-      (iocSPHorizon hBmeas i.2.1 i.2.2 (F := Set.univ) MeasurableSet.univ).val)] with z hz
+      (iocSPHorizon hBmeas i.property.1 i.property.2 (F := Set.univ) MeasurableSet.univ).val)] with
+          z hz
   calc _ = Function.uncurry
-          ⇑(iocSPHorizon hBmeas i.2.1 i.2.2 (F := Set.univ) MeasurableSet.univ).val z :=
+          ⇑(iocSPHorizon hBmeas i.property.1 i.property.2 (F :=
+              Set.univ) MeasurableSet.univ).val z :=
         hz
     _ = _ := by rw [uncurry_iocSPHorizon_eq]
 
@@ -138,7 +141,7 @@ open WienerIntegralL2 ItoIntegralCLM in
 lemma detEmbed_stepIndicatorLp (T : ℝ≥0) (hBmeas : ∀ t, Measurable (B t)) (i : StepIndex T) :
     detEmbed (μ := μ) T hBmeas (stepIndicatorLp T i) =
       simpleAssemblyHorizon (μ := μ) T hBmeas
-        (iocSPHorizon hBmeas i.2.1 i.2.2 (F := Set.univ) MeasurableSet.univ) := by
+        (iocSPHorizon hBmeas i.property.1 i.property.2 (F := Set.univ) MeasurableSet.univ) := by
   let : MeasurableSpace (ℝ≥0 × Ω) := (ItoIntegralL2.natFiltration (mΩ := mΩ) hBmeas).predictable
   refine Lp.ext ?_
   have hA := (Lp.coeFn_compMeasurePreserving (p := 2) (stepIndicatorLp T i)
@@ -156,11 +159,12 @@ lemma detEmbed_stepIndicatorLp (T : ℝ≥0) (hBmeas : ∀ t, Measurable (B t)) 
     with z hz2 hz3 hz5
   refine (hz2.trans hz3).trans (Eq.trans ?_ hz5.symm)
   change i.interval.indicator (fun _ ↦ (1 : ℝ)) (z.1 : ℝ) = _
-  by_cases h : z.1 ∈ Set.Ioc i.1.1 i.1.2
-  · rw [Set.indicator_of_mem (show z ∈ Set.Ioc i.1.1 i.1.2 ×ˢ (Set.univ : Set Ω) from ⟨h, trivial⟩),
+  by_cases h : z.1 ∈ Set.Ioc i.val.1 i.val.2
+  · rw [Set.indicator_of_mem (show z ∈ Set.Ioc i.val.1 i.val.2 ×ˢ (Set.univ : Set Ω) from ⟨h,
+        trivial⟩),
       Set.indicator_of_mem (show (z.1 : ℝ) ∈ i.interval from
         ⟨NNReal.coe_lt_coe.2 h.1, NNReal.coe_le_coe.2 h.2⟩)]
-  · rw [Set.indicator_of_notMem (show z ∉ Set.Ioc i.1.1 i.1.2 ×ˢ (Set.univ : Set Ω) from
+  · rw [Set.indicator_of_notMem (show z ∉ Set.Ioc i.val.1 i.val.2 ×ˢ (Set.univ : Set Ω) from
         fun hz ↦ h hz.1),
       Set.indicator_of_notMem (show (z.1 : ℝ) ∉ i.interval from
         fun hh ↦ h ⟨NNReal.coe_lt_coe.1 hh.1, NNReal.coe_le_coe.1 hh.2⟩)]
@@ -171,22 +175,23 @@ lemma itoSimpleLp_iocSPHorizon (hB : IsPreBrownianReal B μ) (T : ℝ≥0)
     (hBmeas : ∀ t, Measurable (B t))
     (i : StepIndex T) :
     ItoIntegralL2.itoSimpleLp hB hBmeas
-      (iocSPHorizon hBmeas i.2.1 i.2.2 (F := Set.univ) MeasurableSet.univ).val =
+      (iocSPHorizon hBmeas i.property.1 i.property.2 (F := Set.univ) MeasurableSet.univ).val =
         wienerIncrementLp B hB i := by
   refine MemLp.toLp_congr _ _ (Filter.Eventually.of_forall fun ω ↦ ?_)
-  have hI : (ElementaryPredictableSet.IocProd i.1.1 i.1.2
+  have hI : (ElementaryPredictableSet.IocProd i.val.1 i.val.2
       (𝓕 := ItoIntegralL2.natFiltration (mΩ := mΩ) hBmeas)
-      (B := Set.univ) MeasurableSet.univ).I = {(i.1.1, i.1.2)} := ite_eq_left i.2.1
+      (B := Set.univ) MeasurableSet.univ).I = {(i.val.1, i.val.2)} := ite_eq_left i.property.1
   unfold ItoIntegralL2.itoSimple
   have hsub :
-      (iocSPHorizon hBmeas i.2.1 i.2.2 (F := Set.univ) MeasurableSet.univ).val.value.support ⊆
-      {(i.1.1, i.1.2)} := fun p hp ↦ by
+      (iocSPHorizon hBmeas i.property.1 i.property.2 (F :=
+          Set.univ) MeasurableSet.univ).val.value.support ⊆
+      {(i.val.1, i.val.2)} := fun p hp ↦ by
     by_contra hp_not'
-    have hp_not : p ∉ (ElementaryPredictableSet.IocProd i.1.1 i.1.2
+    have hp_not : p ∉ (ElementaryPredictableSet.IocProd i.val.1 i.val.2
       (𝓕 := ItoIntegralL2.natFiltration (mΩ := mΩ) hBmeas)
       (B := Set.univ) MeasurableSet.univ).I := by rwa [hI]
     apply Finsupp.mem_support_iff.mp hp
-    change ((ElementaryPredictableSet.IocProd i.1.1 i.1.2
+    change ((ElementaryPredictableSet.IocProd i.val.1 i.val.2
       (𝓕 := ItoIntegralL2.natFiltration (mΩ := mΩ) hBmeas)
       (B := Set.univ) MeasurableSet.univ).indicator (1 : ℝ)).value p = 0
     simp [ElementaryPredictableSet.indicator, Finsupp.onFinset_apply, hp_not]
@@ -194,7 +199,7 @@ lemma itoSimpleLp_iocSPHorizon (hB : IsPreBrownianReal B μ) (T : ℝ≥0)
     (fun p _ ↦ by simp), Finset.sum_singleton]
   simp only [iocSPHorizon, ElementaryPredictableSet.indicator, Finsupp.onFinset_apply, hI,
     Finset.mem_singleton, ite_true]
-  change Set.univ.indicator (fun _ ↦ (1 : ℝ)) ω * (B i.1.2 ω - B i.1.1 ω) = _
+  change Set.univ.indicator (fun _ ↦ (1 : ℝ)) ω * (B i.val.2 ω - B i.val.1 ω) = _
   simp
 
 open WienerIntegralL2 ItoIntegralCLM in

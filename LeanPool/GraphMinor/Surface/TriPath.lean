@@ -100,7 +100,7 @@ theorem IsGraph.line_mem {V : Set X} {E : Set (Set X)} (hg : IsGraph V E) {L : S
   have hall : e ⊆ L := by
     rw [← hr]
     rintro _ ⟨t, rfl⟩
-    exact hpre.Icc_subset h0m h1m ⟨t.2.1, t.2.2⟩
+    exact hpre.Icc_subset h0m h1m ⟨t.property.1, t.property.2⟩
   rwa [Subset.antisymm hLe hall]
 
 /-- A line in a graph with both ends at vertices is a path of edges. -/
@@ -141,7 +141,7 @@ theorem IsGraph.exists_subdiv {V : Set X} {E : Set (Set X)} (hg : IsGraph V E) (
         · rintro rfl
           exact ⟨rfl, hl.right_mem⟩
       rw [this, ncard_singleton]
-  obtain ⟨w, hw⟩ := nonempty_iff_ne_empty.mpr hbase
+  obtain ⟨w, hw⟩ := ne_empty_iff_nonempty.mp hbase
   obtain ⟨a, ha, hr, h0, h1⟩ := hl.exists_arc
   have hmemL : ∀ t, a t ∈ L := fun t => hr ▸ mem_range_self t
   obtain ⟨tw, htw⟩ : ∃ t, a t = w := by

@@ -83,7 +83,7 @@ theorem gaussian_entire_continuous_directional_fderiv {n : ℕ}
     rw [tendstoUniformlyOn_iff_tendstoUniformly_comp_coe]
     apply Continuous.tendstoUniformly (fun w (t : K) => F w t) _ z
     exact hf.continuous.comp
-      (continuous_fst.add (continuous_subtype_val.comp continuous_snd |>.smul continuous_const))
+      (continuous_fst.add (continuous_subtypeVal.comp continuous_snd |>.smul continuous_const))
   have hlim := (hloc.deriv (Eventually.of_forall (fun w => (hdiff w).differentiableOn))
     isOpen_univ).tendsto_at (a := (0 : ℂ)) (Set.mem_univ _)
   change Tendsto (fun w => fderiv ℂ f w v) (𝓝 z) (𝓝 (fderiv ℂ f z v))

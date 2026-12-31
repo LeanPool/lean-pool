@@ -32,7 +32,7 @@ variable {G : Garden 1} {X : RegChain}
 theorem treeNodeRow_eval (hX : X.DecodesTree G) (a : GNode G.tree)
     {V : Type} [AddCommGroup V] (u : MomentumCoordinate (X.treeLinks (G.sig 0)).length → V) :
     momentumRowEval u (treeNodeRow hX a) =
-      (treeDecOfParams hX (u none) (fun j => (u (some (j, 0)), u (some (j, 1))))).1 a := by
+      (treeDecOfParams hX (u none) (fun j => (u (some (j, 0)), u (some (j, 1))))).val a := by
   rw [(tree_node_linear hX a).choose_spec.choose_spec]
   change (∑ j, treeNodeRow hX a j • u j) = _
   simp only [treeNodeRow, Fintype.sum_option, one_smul, Fintype.sum_prod_type,
@@ -44,7 +44,7 @@ theorem treeNodeRow_root (hX : X.DecodesTree G) :
   apply momentumRow_eq_of_eval
   intro u
   rw [treeNodeRow_eval, momentumRowEval_unit]
-  exact (treeDecOfParams hX (u none) (fun j => (u (some (j, 0)), u (some (j, 1))))).2.2
+  exact (treeDecOfParams hX (u none) (fun j => (u (some (j, 0)), u (some (j, 1))))).property.2
 
 /-- The source alternating parent identity holds as an exact integer row identity. -/
 theorem treeNodeRow_parent (hX : X.DecodesTree G) (b : GBranch G.tree) :
@@ -54,7 +54,7 @@ theorem treeNodeRow_parent (hX : X.DecodesTree G) (b : GBranch G.tree) :
   intro u
   rw [map_add, map_sub]
   simp only [treeNodeRow_eval]
-  exact (treeDecOfParams hX (u none) (fun j => (u (some (j, 0)), u (some (j, 1))))).2.1.1 b
+  exact (treeDecOfParams hX (u none) (fun j => (u (some (j, 0)), u (some (j, 1))))).property.1.1 b
 
 /-- Paired leaves have the same actual integer row. -/
 theorem treeNodeRow_pair (hX : X.DecodesTree G) (a : GLeaf G.tree) :
@@ -62,7 +62,7 @@ theorem treeNodeRow_pair (hX : X.DecodesTree G) (a : GLeaf G.tree) :
   apply momentumRow_eq_of_eval
   intro u
   simp only [treeNodeRow_eval]
-  exact (treeDecOfParams hX (u none) (fun j => (u (some (j, 0)), u (some (j, 1))))).2.1.2 a
+  exact (treeDecOfParams hX (u none) (fun j => (u (some (j, 0)), u (some (j, 1))))).property.1.2 a
 
 /-- The chosen endpoint of a source tree link. -/
 @[expose] def treeChosenBranch (hX : X.DecodesTree G) (j : Fin (X.treeLinks (G.sig 0)).length) :
@@ -83,7 +83,7 @@ theorem treeNodeRow_link_x (hX : X.DecodesTree G) (j : Fin (X.treeLinks (G.sig 0
   rw [map_sub, treeNodeRow_eval, treeNodeRow_eval, momentumRowEval_unit]
   have he := congrArg (fun θ => (θ j).1) (treeDecParams_treeDecOfParams hX (u none)
     (fun j => (u (some (j, 0)), u (some (j, 1)))))
-  change xv (extend _) (treeChosenBranch hX j).1 = _ at he
+  change xv (extend _) (treeChosenBranch hX j).val = _ at he
   rw [xv_extend] at he
   exact he
 
@@ -97,7 +97,7 @@ theorem treeNodeRow_link_y (hX : X.DecodesTree G) (j : Fin (X.treeLinks (G.sig 0
   rw [map_sub, treeNodeRow_eval, treeNodeRow_eval, momentumRowEval_unit]
   have he := congrArg (fun θ => (θ j).2) (treeDecParams_treeDecOfParams hX (u none)
     (fun j => (u (some (j, 0)), u (some (j, 1)))))
-  change yv (extend _) (treeChosenBranch hX j).1 = _ at he
+  change yv (extend _) (treeChosenBranch hX j).val = _ at he
   rw [yv_extend] at he
   exact he
 

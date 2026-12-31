@@ -198,7 +198,7 @@ theorem normie3CenteredSource_contract (β C₀ A : ℝ) (hA : 0 ≤ A) :
         (V₀ := V 0 t) (V₁ := V 1 t) (V₂ := V 2 t) (hVc 0 t ht) (hVc 1 t ht) (hVc 2 t ht)
         (fun k p j x => n3_slow_pointwise I hΦ hm2 (T (Nstar β)) hTt k p j x) hCf0 hr0
         (fun k hk p j => hAn I hΦ hm2 hB (T (Nstar β)) hJets1 hTs hTp hsmall1 ht
-          (k := k.1) hk p j)
+          (k := k.val) hk p j)
         (fun k hk => sd_flow_nearIdentity I hΦ hm2 hsmall1 ht hk) hrN'
       refine key.trans (ENNReal.ofReal_le_ofReal (le_of_eq ?_))
       have e1 : sdCd / (ergodicFrequency β I.Λ m : ℝ) = sdCd * epsilon β I.Λ m := by

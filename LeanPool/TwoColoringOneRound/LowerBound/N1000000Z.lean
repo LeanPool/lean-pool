@@ -38,27 +38,27 @@ def matGet (M : Array (Array Int)) (i j : Nat) : Int :=
 
 /-- Imported auxiliary declaration for the 2-coloring one-round formalization. -/
 def toMat3Scaled (den : Nat) (M : Array (Array Int)) : Matrix (Fin 3) (Fin 3) Q :=
-  fun i j => (matGet M i.1 j.1 : Q) / (den : Q)
+  fun i j => (matGet M i.val j.val : Q) / (den : Q)
 
 /-- Imported auxiliary declaration for the 2-coloring one-round formalization. -/
 def toVec3Scaled (den : Nat) (v : Array Int) : Fin 3 → Q :=
-  fun i => (v.getD i.1 0 : Q) / (den : Q)
+  fun i => (v.getD i.val 0 : Q) / (den : Q)
 
 /-- Imported auxiliary declaration for the 2-coloring one-round formalization. -/
 def Z (r : Block) : Matrix (Fin 3) (Fin 3) Q :=
-  toMat3Scaled D (ZBlocks.getD r.1 #[])
+  toMat3Scaled D (ZBlocks.getD r.val #[])
 
 /-- Imported auxiliary declaration for the 2-coloring one-round formalization. -/
 def den (r : Block) : Nat :=
-  ZldlDen.getD r.1 1
+  ZldlDen.getD r.val 1
 
 /-- Imported auxiliary declaration for the 2-coloring one-round formalization. -/
 def LNum (r : Block) : Array (Array Int) :=
-  ZldlLNum.getD r.1 (#[#[], #[], #[]])
+  ZldlLNum.getD r.val (#[#[], #[], #[]])
 
 /-- Imported auxiliary declaration for the 2-coloring one-round formalization. -/
 def DNum (r : Block) : Array Int :=
-  ZldlDNum.getD r.1 #[]
+  ZldlDNum.getD r.val #[]
 
 /-- Imported auxiliary declaration for the 2-coloring one-round formalization. -/
 def L (r : Block) : Matrix (Fin 3) (Fin 3) Q :=
@@ -69,11 +69,11 @@ def Dvec (r : Block) : Fin 3 → Q :=
   toVec3Scaled (den r) (DNum r)
 
 private def ZNum (r : Block) (i j : Fin 3) : Int :=
-  matGet (ZBlocks.getD r.1 #[]) i.1 j.1
+  matGet (ZBlocks.getD r.val #[]) i.val j.val
 
 private def rhsInt (r : Block) (i j : Fin 3) : Int :=
   (Finset.univ : Finset (Fin 3)).sum fun k =>
-    ((DNum r).getD k.1 0) * (matGet (LNum r) i.1 k.1) * (matGet (LNum r) j.1 k.1)
+    ((DNum r).getD k.val 0) * (matGet (LNum r) i.val k.val) * (matGet (LNum r) j.val k.val)
 
 private def den3Int (r : Block) : Int :=
   (den r : Int) * (den r : Int) * (den r : Int)
@@ -119,8 +119,8 @@ private lemma LDL_entry (r : Block) (i j : Fin 3) :
       (∑ k : Fin 3, (L r i k) * (Dvec r k) * (L r j k)) =
         (invDen * invDen * invDen) *
           ∑ k : Fin 3,
-            ((DNum r).getD k.1 0 : Q) *
-              ((matGet (LNum r) i.1 k.1 : Q) * (matGet (LNum r) j.1 k.1 : Q)) := by
+            ((DNum r).getD k.val 0 : Q) *
+              ((matGet (LNum r) i.val k.val : Q) * (matGet (LNum r) j.val k.val : Q)) := by
     -- `simp` on the scaled definitions is now small because it only touches one term at a time.
     simp [L,
       Dvec,
@@ -135,8 +135,8 @@ private lemma LDL_entry (r : Block) (i j : Fin 3) :
   -- Replace the inner sum by `rhsInt` and rewrite `1/den^3` as `invDen^3`.
   have hsumNum :
       (∑ k : Fin 3,
-          ((DNum r).getD k.1 0 : Q) *
-            ((matGet (LNum r) i.1 k.1 : Q) * (matGet (LNum r) j.1 k.1 : Q)))
+          ((DNum r).getD k.val 0 : Q) *
+            ((matGet (LNum r) i.val k.val : Q) * (matGet (LNum r) j.val k.val : Q)))
         = (rhsInt r i j : Q) := by
     -- This is definitional after unfolding `rhsInt`.
     simp [rhsInt, mul_assoc, mul_comm, mul_left_comm]
@@ -145,8 +145,8 @@ private lemma LDL_entry (r : Block) (i j : Fin 3) :
     (∑ k : Fin 3, (L r i k) * (Dvec r k) * (L r j k))
         = (invDen * invDen * invDen) *
             ∑ k : Fin 3,
-              ((DNum r).getD k.1 0 : Q) *
-                ((matGet (LNum r) i.1 k.1 : Q) * (matGet (LNum r) j.1 k.1 : Q)) := hterm
+              ((DNum r).getD k.val 0 : Q) *
+                ((matGet (LNum r) i.val k.val : Q) * (matGet (LNum r) j.val k.val : Q)) := hterm
     _ = (invDen * invDen * invDen) * (rhsInt r i j : Q) := by
           -- Avoid cancellation (`simp` would turn this into a disjunction `... ∨ invDen = 0`).
           simpa using congrArg (fun t => (invDen * invDen * invDen) * t) hsumNum
@@ -184,11 +184,11 @@ theorem Z_eq_LDL (r : Block) :
 
 theorem Dvec_nonneg (r : Block) : ∀ i : Fin 3, 0 ≤ Dvec r i := by
   intro i
-  have hnum : 0 ≤ (DNum r).getD i.1 0 := by fin_cases r <;> fin_cases i <;> decide
+  have hnum : 0 ≤ (DNum r).getD i.val 0 := by fin_cases r <;> fin_cases i <;> decide
   have hden : 0 < (den r : Q) := by exact_mod_cast (den_pos r)
   -- Division by a positive scalar preserves nonnegativity.
   simpa [Dvec, toVec3Scaled, div_eq_mul_inv] using
-    mul_nonneg (show (0 : Q) ≤ (DNum r).getD i.1 0 by exact_mod_cast hnum)
+    mul_nonneg (show (0 : Q) ≤ (DNum r).getD i.val 0 by exact_mod_cast hnum)
       (inv_nonneg.2 (le_of_lt hden))
 
 theorem Z_posSemidef (r : Block) : (Z r).PosSemidef := by

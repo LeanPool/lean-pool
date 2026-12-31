@@ -97,7 +97,7 @@ theorem KB2_memLpLoc_of_memLp {F : Type*} [NormedAddCommGroup F]
 theorem KB2_memSobolev_of {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {r : ℝ} [Fact (1 ≤ r)]
     (w : SobolevSpace Ω r) :
     MemSobolev Ω r Fact.out (⇑w.value) (fun x i => w.grad x i) :=
-  ⟨Lp.memLp _, (EuclideanSpace.equiv (Fin n) ℝ).toContinuousLinearMap.comp_memLp w.grad, w.2⟩
+  ⟨Lp.memLp _, (EuclideanSpace.equiv (Fin n) ℝ).toContinuousLinearMap.comp_memLp w.grad, w.property⟩
 
 /-- A global `W^{1,r}` jet is the value and gradient of a graph element. -/
 theorem KB2_exists_class {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {r : ℝ} [Fact (1 ≤ r)]

@@ -37,13 +37,13 @@ variable {d : ℕ}
 theorem map_subtype_congr {α Ω Ω' : Type*} [MeasurableSpace α] [MeasurableSpace Ω]
     [MeasurableSpace Ω'] {p : α → Prop} {P : Measure Ω} {P' : Measure Ω'} {f : Ω → Subtype p}
     {g : Ω' → Subtype p} (hf : Measurable f) (hg : Measurable g)
-    (h : P.map (fun ω => (f ω).1) = P'.map (fun ω => (g ω).1)) : P.map f = P'.map g := by
+    (h : P.map (fun ω => (f ω).val) = P'.map (fun ω => (g ω).val)) : P.map f = P'.map g := by
   ext A hA
   obtain ⟨A', hA', rfl⟩ := hA
   rw [Measure.map_apply hf ⟨A', hA', rfl⟩, Measure.map_apply hg ⟨A', hA', rfl⟩]
   have h1 := congrArg (fun μ => μ A') h
-  have e1 := Measure.map_apply (μ := P) (measurable_subtype_coe.comp hf) hA'
-  have e2 := Measure.map_apply (μ := P') (measurable_subtype_coe.comp hg) hA'
+  have e1 := Measure.map_apply (μ := P) (measurable_subtypeVal.comp hf) hA'
+  have e2 := Measure.map_apply (μ := P') (measurable_subtypeVal.comp hg) hA'
   simp only [Function.comp_def] at e1 e2
   rw [e1, e2] at h1
   exact h1
@@ -84,19 +84,19 @@ variable {β : ℝ} [Fact (0 < β)]
 /-- The block functional `Y` on driving segments: `T^{-1/2} 𝟙{sup_{s ≤ T} ‖W(s)‖ < K} W(T)` for the
 regenerated walk `W` driven by the segment. -/
 noncomputable def segY (β : ℝ) (T : ℝ≥0) (K : ℝ) (y : RegSeg d) : Fin d → ℝ :=
-  blockY T K (stepReg β y.1)
+  blockY T K (stepReg β y.val)
 
 theorem measurable_segY (T : ℝ≥0) (K : ℝ) : Measurable (segY (d := d) β T K) := by
-  have hΦ : Measurable fun x : RegSeg d => stepReg β x.1 :=
+  have hΦ : Measurable fun x : RegSeg d => stepReg β x.val :=
     measurable_pi_iff.2 (measurable_drivenRegenFrom_subtype toNNReal_pos')
   exact (measurable_blockY T K).comp hΦ
 
 omit [Fact (0 < β)] in
 theorem segY_eq (T : ℝ≥0) (K : ℝ) (y : RegSeg d) :
-    segY β T K y = blockY T K (stepRegStopped β T y.1) := by
+    segY β T K y = blockY T K (stepRegStopped β T y.val) := by
   unfold segY blockY
-  have : truncEnd T K (stepRegStopped β T y.1) = truncEnd T K (stepReg β y.1) :=
-    truncEnd_stop T K (stepReg β y.1)
+  have : truncEnd T K (stepRegStopped β T y.val) = truncEnd T K (stepReg β y.val) :=
+    truncEnd_stop T K (stepReg β y.val)
   rw [this]
 
 section Law

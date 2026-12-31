@@ -182,7 +182,7 @@ private theorem exists_pathMax_self_bound [NeZero d] (dimension : 2 ≤ d)
       (h : UnitCubeSkewW2Infinity d) (p q : Vec d),
       |blockVecDot (p, -q)
         (blockMatVecMul (coarseMatrixDerivative (cubeDomain (originCube d 0)) b
-          h.toLInfSkewMatrixFieldOn.1) (p, -q))|
+          h.toLInfSkewMatrixFieldOn.val) (p, -q))|
         ≤ C₁ * (vecNorm p * h.w1Infinity *
               Real.sqrt ((unitCubeLambda (3 / 8) (.finite 2) b)⁻¹) +
             Real.sqrt |vecDot p q| * h.gradientW1Infinity *
@@ -229,7 +229,7 @@ private theorem exists_pathMax_self_bound [NeZero d] (dimension : 2 ≤ d)
   have hderiv : ∀ τ : ℝ, HasDerivAt f
       ((1 / 2 : ℝ) * blockVecDot (p, -q)
         (blockMatVecMul (coarseMatrixDerivative (cubeDomain (originCube d 0))
-          (perturbCoeffOn (cubeDomain (originCube d 0)) a g τ) g.1) (p, -q))) τ :=
+          (perturbCoeffOn (cubeDomain (originCube d 0)) a g τ) g.val) (p, -q))) τ :=
     fun τ => hasDerivAt_responseJ_perturbCoeffOn_pair dimension _ a g p q τ
   have hcont : Continuous f :=
     continuous_iff_continuousAt.2 fun τ => (hderiv τ).continuousAt
@@ -264,7 +264,7 @@ private theorem exists_pathMax_self_bound [NeZero d] (dimension : 2 ≤ d)
   have hderivbd : ∀ τ : ℝ, 0 ≤ τ → τ ≤ 1 →
       (1 / 2 : ℝ) * blockVecDot (p, -q)
         (blockMatVecMul (coarseMatrixDerivative (cubeDomain (originCube d 0))
-          (perturbCoeffOn (cubeDomain (originCube d 0)) a g τ) g.1) (p, -q)) ≤ B := by
+          (perturbCoeffOn (cubeDomain (originCube d 0)) a g τ) g.val) (p, -q)) ≤ B := by
     intro τ hτ0 hτ1
     have hbound := hDh (perturbCoeffOn (cubeDomain (originCube d 0)) a g τ) h p q
     have hgauge : (unitCubeLambda (3 / 8) (.finite 2)

@@ -205,7 +205,7 @@ theorem fixedCell_hard_sup_log_lower_of_printed_padding {d : ℕ} (hd : 0 < d)
         simpa only [one_mul] using
           mul_le_mul_of_nonneg_right (measureReal_le_one (μ := volume) (s := Uᶜ)) (sq_nonneg m)
   have eSq : (Real.exp (-(C * R + Real.log 8) / 2)) ^ 2 = e / 8 := by
-    rw [← Real.exp_nat_mul, show (↑(2 : ℕ) : ℝ) * (-(C * R + Real.log 8) / 2) =
+    rw [← Real.exp_natCast_mul, show (↑(2 : ℕ) : ℝ) * (-(C * R + Real.log 8) / 2) =
       -C * R - Real.log 8 by push_cast; ring, Real.exp_sub, Real.exp_log (by norm_num)]
   have exple : Real.exp (-(C * R + Real.log 8) / 2) ≤ m := by
     apply (sq_le_sq₀ (Real.exp_nonneg _) m0).mp

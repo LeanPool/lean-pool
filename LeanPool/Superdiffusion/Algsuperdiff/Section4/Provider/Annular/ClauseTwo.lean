@@ -102,7 +102,7 @@ theorem clauseOneDisplayRhs_eq (M : ABKModel d) (m : ℤ) (s : {s : ℝ // 0 < s
 theorem clauseOneDisplayRhs_mono (M : ABKModel d) (m : ℤ) (s : {s : ℝ // 0 < s})
     (omega : Cutoff.CutoffSample d) {C C' : ℝ} (hCC : C ≤ C') :
     clauseOneDisplayRhs M m s C omega ≤ clauseOneDisplayRhs M m s C' omega := by
-  have hs0 : (0 : ℝ) < (s : ℝ) := s.2
+  have hs0 : (0 : ℝ) < (s : ℝ) := s.property
   have hc0 : (0 : ℝ) < Disorder.cstar M := (Disorder.cstar_characterization M).1
   have hg0 : (0 : ℝ) < M.gamma := M.shellPrefix.gamma_pos
   have hsinv : (0 : ℝ) ≤ (s : ℝ)⁻¹ := (inv_pos.2 hs0).le
@@ -158,17 +158,17 @@ theorem ofReal_mul_clauseOneTermOne_le_of_eventG2 (M : ABKModel d) (m : ℤ)
   refine tsum_le_tsum fun j => tsum_le_tsum fun n => ?_
   refine mul_le_mul_left (ENNReal.ofReal_le_ofReal ?_) _
   refine Real.rpow_le_rpow_of_exponent_le (by norm_num) ?_
-  have hq : (0 : ℝ) ≤ ((m - n.1 : ℤ) : ℝ) := by
-    have hz : (0 : ℤ) ≤ m - n.1 := by
-      have hj := j.2
-      have hn := n.2
+  have hq : (0 : ℝ) ≤ ((m - n.val : ℤ) : ℝ) := by
+    have hz : (0 : ℤ) ≤ m - n.val := by
+      have hj := j.property
+      have hn := n.property
       omega
     exact_mod_cast hz
-  have hpos : (0 : ℝ) ≤ (3 / 4 : ℝ) * (s : ℝ) * ((m - n.1 : ℤ) : ℝ) :=
-    mul_nonneg (mul_nonneg (by norm_num) s.2.le) hq
-  have hid : -(s : ℝ) * ((m - n.1 : ℤ) : ℝ)
-      = -(1 / 4 : ℝ) * (s : ℝ) * ((m - n.1 : ℤ) : ℝ)
-        - (3 / 4 : ℝ) * (s : ℝ) * ((m - n.1 : ℤ) : ℝ) := by ring
+  have hpos : (0 : ℝ) ≤ (3 / 4 : ℝ) * (s : ℝ) * ((m - n.val : ℤ) : ℝ) :=
+    mul_nonneg (mul_nonneg (by norm_num) s.property.le) hq
+  have hid : -(s : ℝ) * ((m - n.val : ℤ) : ℝ)
+      = -(1 / 4 : ℝ) * (s : ℝ) * ((m - n.val : ℤ) : ℝ)
+        - (3 / 4 : ℝ) * (s : ℝ) * ((m - n.val : ℤ) : ℝ) := by ring
   linarith only [hid, hpos]
 
 theorem clauseOneTermThree_le_of_eventG1 (M : ABKModel d) (m : ℤ) {s T : ℝ}
@@ -176,7 +176,7 @@ theorem clauseOneTermThree_le_of_eventG1 (M : ABKModel d) (m : ℤ) {s T : ℝ}
     (homega : omega ∈ Support.eventG1 M m s T) :
     clauseOneTermThree M m omega ≤ ENNReal.ofReal (T ^ 2) := by
   rw [ENNReal.ofReal_pow hT]
-  exact ENNReal.pow_le_pow_left homega.1
+  exact pow_le_pow_left homega.1 _
 
 /-- **The fourth term, from `𝒢₁`'s second condition.**  The display weight
 `3^{−(s/2)(m−n)}` sits below the event weight `3^{−(s/4)(m−n)}` slot by slot;
@@ -189,16 +189,16 @@ theorem clauseOneTermFour_le_of_eventG1 (M : ABKModel d) (m : ℤ)
   refine tsum_le_tsum fun n => ?_
   refine mul_le_mul_left (ENNReal.ofReal_le_ofReal ?_) _
   refine Real.rpow_le_rpow_of_exponent_le (by norm_num) ?_
-  have hq : (0 : ℝ) ≤ ((m - n.1 : ℤ) : ℝ) := by
-    have hz : (0 : ℤ) ≤ m - n.1 := by
-      have hn := n.2
+  have hq : (0 : ℝ) ≤ ((m - n.val : ℤ) : ℝ) := by
+    have hz : (0 : ℤ) ≤ m - n.val := by
+      have hn := n.property
       omega
     exact_mod_cast hz
-  have hpos : (0 : ℝ) ≤ (1 / 4 : ℝ) * (s : ℝ) * ((m - n.1 : ℤ) : ℝ) :=
-    mul_nonneg (mul_nonneg (by norm_num) s.2.le) hq
-  have hid : -(1 / 2 : ℝ) * (s : ℝ) * ((m - n.1 : ℤ) : ℝ)
-      = -(1 / 4 : ℝ) * (s : ℝ) * ((m - n.1 : ℤ) : ℝ)
-        - (1 / 4 : ℝ) * (s : ℝ) * ((m - n.1 : ℤ) : ℝ) := by ring
+  have hpos : (0 : ℝ) ≤ (1 / 4 : ℝ) * (s : ℝ) * ((m - n.val : ℤ) : ℝ) :=
+    mul_nonneg (mul_nonneg (by norm_num) s.property.le) hq
+  have hid : -(1 / 2 : ℝ) * (s : ℝ) * ((m - n.val : ℤ) : ℝ)
+      = -(1 / 4 : ℝ) * (s : ℝ) * ((m - n.val : ℤ) : ℝ)
+        - (1 / 4 : ℝ) * (s : ℝ) * ((m - n.val : ℤ) : ℝ) := by ring
   linarith only [hid, hpos]
 
 /-! ## Part C -- the total budget on the good event -/
@@ -214,7 +214,7 @@ theorem clauseOneDisplayRhs_le_of_goodEventBase (M : ABKModel d) (Ccg : ℝ) (m 
     {omega : Cutoff.CutoffSample d}
     (hmem : omega ∈ Support.goodEventBase M Ccg m s ep) :
     clauseOneDisplayRhs M m s C omega ≤ ENNReal.ofReal (4 * C * ep ^ 2) := by
-  have hs0 : (0 : ℝ) < (s : ℝ) := s.2
+  have hs0 : (0 : ℝ) < (s : ℝ) := s.property
   have hc0 : (0 : ℝ) < Disorder.cstar M := (Disorder.cstar_characterization M).1
   have hg0 : (0 : ℝ) < M.gamma := M.shellPrefix.gamma_pos
   have hsne : (s : ℝ) ≠ 0 := ne_of_gt hs0
@@ -344,7 +344,7 @@ theorem indicator_observableSup_le_of_sqSup (M : ABKModel d) (m : ℤ)
         ≤ ENNReal.ofReal B := by
       refine le_trans ?_ h
       exact le_iSup (fun L : {L : ℤ // m ≤ L} => ENNReal.ofReal
-        (Support.fluxCorrectedErrorRepresentative M L.1 m s omega ^ 2)) ⟨L, hL⟩
+        (Support.fluxCorrectedErrorRepresentative M L.val m s omega ^ 2)) ⟨L, hL⟩
     have hreal : Support.fluxCorrectedErrorRepresentative M L m s omega ^ 2 ≤ B :=
       (ENNReal.ofReal_le_ofReal_iff hB).mp hLle
     refine ENNReal.ofReal_le_ofReal ?_

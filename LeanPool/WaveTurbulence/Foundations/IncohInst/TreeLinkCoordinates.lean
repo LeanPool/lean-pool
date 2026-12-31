@@ -62,11 +62,11 @@ theorem treeLinkBranch_injective (hX : X.DecodesTree G) :
       treeLinkBranch hX p.1 p.2) := by
   rintro ⟨i, a⟩ ⟨j, b⟩ he
   dsimp only at he
-  have ha : (treeLinkBranch hX i a).1 = ((X.treeLinks (G.sig 0)).get i).1 ∨
-      (treeLinkBranch hX i a).1 = ((X.treeLinks (G.sig 0)).get i).2 := by
+  have ha : (treeLinkBranch hX i a).val = ((X.treeLinks (G.sig 0)).get i).1 ∨
+      (treeLinkBranch hX i a).val = ((X.treeLinks (G.sig 0)).get i).2 := by
     fin_cases a <;> simp [treeLinkBranch, treeChosenBranch, treeChosen]
-  have hb : (treeLinkBranch hX j b).1 = ((X.treeLinks (G.sig 0)).get j).1 ∨
-      (treeLinkBranch hX j b).1 = ((X.treeLinks (G.sig 0)).get j).2 := by
+  have hb : (treeLinkBranch hX j b).val = ((X.treeLinks (G.sig 0)).get j).1 ∨
+      (treeLinkBranch hX j b).val = ((X.treeLinks (G.sig 0)).get j).2 := by
     fin_cases b <;> simp [treeLinkBranch, treeChosenBranch, treeChosen]
   have hij := eq_of_flat_nodup (tree_links_flat_nodup X (G.sig 0)) (List.get_mem (X.treeLinks
     (G.sig 0)) i)

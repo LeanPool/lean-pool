@@ -46,7 +46,7 @@ def hitsSetBetween (T : ContinuousPath alpha → ℝ≥0∞) (t : NNReal) (F : S
 private def restrictIcc (u t : NNReal) (omega : ContinuousPath alpha) :
     C(Set.Icc u t, alpha) where
   toFun s := omega s
-  continuous_toFun := omega.continuous.comp continuous_subtype_val
+  continuous_toFun := omega.continuous.comp continuous_subtypeVal
 
 variable [SecondCountableTopology alpha] [MeasurableSpace alpha] [BorelSpace alpha]
 

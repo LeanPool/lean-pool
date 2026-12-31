@@ -49,7 +49,8 @@ section
 variable {Y : Type} [TopologicalSpace Y]
 
 /-- the heights of the segments -/
-def ht (u : I) : Ico (0 : ℝ) 1 := ⟨1 / 8 + u / 8, by linarith [u.2.1], by linarith [u.2.2]⟩
+def ht (u : I) : Ico (0 : ℝ) 1 := ⟨1 / 8 + u / 8, by linarith [u.property.1],
+    by linarith [u.property.2]⟩
 
 /-- the segment from the point `(1/2, 1/8)` of the collar to `(s, 1/4)` -/
 def seg (C : Col Y) (s : ℝ) : Path (C.E (1 / 2, ht 0)) (C.E (s, ht 1))
@@ -65,7 +66,7 @@ def seg (C : Col Y) (s : ℝ) : Path (C.E (1 / 2, ht 0)) (C.E (s, ht 1))
 lemma seg_mem {s : ℝ} (hs : s ∈ Ioo (0 : ℝ) 1) (u : I) :
     (1 - (u : ℝ)) / 2 + u * s ∈ Ioo (0 : ℝ) 1 :=
   by
-  have h1 := u.2.1; have h2 := u.2.2
+  have h1 := u.property.1; have h2 := u.property.2
   constructor
   · rcases h1.eq_or_lt with h | h
     · rw [← h]; norm_num
@@ -96,7 +97,7 @@ lemma seg_push (C : Col Y) {s : ℝ} {u : I} {y z : Y}
   by
   obtain ⟨h1, h2⟩ := hz _ _ h
   have h3 : (ht u : ℝ) = 1 / 8 + u / 8 := rfl
-  have h4 : (u : ℝ) = 1 := by linarith [u.2.2]
+  have h4 : (u : ℝ) = 1 := by linarith [u.property.2]
   exact ⟨Subtype.ext h4, h2 (by rw [h3, h4]; norm_num)⟩
 
 end
@@ -227,9 +228,9 @@ theorem count_inn0 (hA : ArcBound) (hP : PunctRank) {Y : Type} [TopologicalSpace
   · rcases key i i t t' (g5 (congrArg Subtype.val e)) with ⟨-, h⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
     exacts [h, rfl, rfl]
   · exact (key i j t t' (g5 (congrArg Subtype.val e))).resolve_left fun h => hij h.1
-  · have h1 : (c i).Homotopic (c j) := iso_cancel g1 g2 (d := (b i).map continuous_subtype_val)
-      (d' := (b j).map continuous_subtype_val) (fun _ => rfl) (fun _ => rfl)
-      (hH.map ⟨Subtype.val, continuous_subtype_val⟩)
+  · have h1 : (c i).Homotopic (c j) := iso_cancel g1 g2 (d := (b i).map continuous_subtypeVal)
+      (d' := (b j).map continuous_subtypeVal) (fun _ => rfl) (fun _ => rfl)
+      (hH.map ⟨Subtype.val, continuous_subtypeVal⟩)
     have h2 : (1 / 2 : ℝ) ∈ Ioo (0 : ℝ) 1 := by norm_num
     have h3 : ∀ i, Hom univ (strip C) (strip C') (c i) (m i) := fun i => sand _ _ _ (seg_strip C
         (hs i)) fun u => seg_strip C' (hs' i) _

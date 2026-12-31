@@ -290,7 +290,7 @@ theorem isOpen_of_forall_eq_natPoint {s : Set FranklinRajagopalanInitial}
     ext ⟨z, hz⟩
     simp [natPoint, Subtype.ext_iff]
   rw [← this]
-  exact (isOpen_singleton_nat n).preimage continuous_subtype_val
+  exact (isOpen_singleton_nat n).preimage continuous_subtypeVal
 
 /-! ### Basic properties -/
 
@@ -346,7 +346,7 @@ theorem isClosedEmbedding_indexPoint : IsClosedEmbedding indexPoint := by
       obtain ⟨x, rfl⟩ := exists_initialIndex_eq (index_mem_initialSet.1 hz)
       exact ⟨x, rfl⟩
   rw [this]
-  exact isClosed_range_index.preimage continuous_subtype_val
+  exact isClosed_range_index.preimage continuous_subtypeVal
 
 /-- **The space is not Lindelöf**: it contains a closed copy of `ω₁`. -/
 theorem not_lindelofSpace : ¬LindelofSpace FranklinRajagopalanInitial := by
@@ -405,7 +405,7 @@ def downSetOf (x : OmegaOne) : Set FranklinRajagopalanInitial :=
 
 /-- `downSetOf x` is open. -/
 theorem isOpen_downSetOf (x : OmegaOne) : IsOpen (downSetOf x) :=
-  (isOpen_downSet _).preimage continuous_subtype_val
+  (isOpen_downSet _).preimage continuous_subtypeVal
 
 /-- `downSetOf x` is compact. -/
 theorem isCompact_downSetOf (x : OmegaOne) : IsCompact (downSetOf x) := by
@@ -609,7 +609,7 @@ open FranklinRajagopalan
 
 /-- **The space is scattered**, as a subspace of the scattered Franklin–Rajagopalan space. -/
 instance instScatteredSpace : ScatteredSpace FranklinRajagopalanInitial :=
-  ScatteredSpace.of_injective Subtype.val_injective continuous_subtype_val
+  ScatteredSpace.of_injective Subtype.val_injective continuous_subtypeVal
 
 /-- **The space is countably paracompact**: its indices form a closed copy of `ω₁`, which is
 countably compact, and every other point is isolated. -/

@@ -144,6 +144,18 @@ theorem environmentLaw_map_horizontal_halfPlane_resample
   change _ = Measure.infinitePi (fun _ : Lattice => μ)
   apply Measure.eq_infinitePi
   intro s t ht
-  exact environmentLaw_map_horizontal_halfPlane_resample_box μ s t ht
+  classical
+  -- Off the tested sites the boxes are irrelevant, so replace them by the whole line.
+  let t' : Lattice → Set ℝ := fun z => if z ∈ s then t z else Set.univ
+  have heq (z : Lattice) (hz : z ∈ s) : t' z = t z := ite_eq_left hz
+  have ht' (z : Lattice) : MeasurableSet (t' z) := by
+    by_cases hz : z ∈ s
+    · rw [heq z hz]
+      exact ht z hz
+    · rw [show t' z = Set.univ from ite_eq_right hz]
+      exact MeasurableSet.univ
+  rw [← Set.pi_congr rfl (fun z hz => heq z (Finset.mem_coe.1 hz)),
+    ← Finset.prod_congr rfl (fun z hz => congrArg μ (heq z hz))]
+  exact environmentLaw_map_horizontal_halfPlane_resample_box μ s t' ht'
 
 end LPPDifferentiability

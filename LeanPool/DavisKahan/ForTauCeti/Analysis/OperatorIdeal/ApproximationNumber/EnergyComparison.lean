@@ -336,7 +336,7 @@ theorem enorm_comp_one_sub_basisTruncation_sq_le {ι : Type*} [DecidableEq ι]
       ∑' i, if i ∈ s then 0 else ‖T (b i)‖ₑ ^ 2 := by
   calc ‖T ∘L (1 - basisTruncation b s)‖ₑ ^ 2
       ≤ (T ∘L (1 - basisTruncation b s)).hilbertSchmidtENorm ^ 2 :=
-        pow_le_pow_left' (enorm_le_hilbertSchmidtENorm _) 2
+        pow_le_pow_left (enorm_le_hilbertSchmidtENorm _) 2
     _ = (T ∘L (1 - basisTruncation b s)).hilbertSchmidtEnergy b :=
         hilbertSchmidtENorm_sq _ b
     _ = _ := hilbertSchmidtEnergy_comp_one_sub_basisTruncation T b s
@@ -436,7 +436,7 @@ theorem tsum_approximationNumber_comp_basisTruncation_sq_le {ι : Type v}
   have himage : Finset.univ.image f = s := by
     ext i
     simp only [Finset.mem_image, Finset.mem_univ, true_and, hfdef]
-    exact ⟨by rintro ⟨j, rfl⟩; exact (e.symm j).2, fun hi => ⟨e ⟨i, hi⟩, by simp⟩⟩
+    exact ⟨by rintro ⟨j, rfl⟩; exact (e.symm j).property, fun hi => ⟨e ⟨i, hi⟩, by simp⟩⟩
   set V := finiteBasisInclusion b f with hV
   set Q := finiteBasisCoords b f with hQ
   have hfactor : T ∘L basisTruncation b s = (T ∘L V) ∘L Q := by
@@ -446,7 +446,7 @@ theorem tsum_approximationNumber_comp_basisTruncation_sq_le {ι : Type v}
   calc ∑' n : ℕ, ENNReal.ofReal ((T ∘L basisTruncation b s).approximationNumber n) ^ 2
       ≤ ∑' n : ℕ, ENNReal.ofReal ((T ∘L V).approximationNumber n) ^ 2 := by
         refine tsum_le_tsum fun n => ?_
-        refine pow_le_pow_left' (ENNReal.ofReal_le_ofReal ?_) 2
+        refine pow_le_pow_left (ENNReal.ofReal_le_ofReal ?_) 2
         rw [hfactor]
         refine (approximationNumber_comp_le_mul_norm (T ∘L V) Q n).trans ?_
         exact mul_le_of_le_one_right ((T ∘L V).approximationNumber_nonneg n)
@@ -631,7 +631,7 @@ theorem hilbertSchmidtEnergy_le_tsum_approximationNumber_sq {ι : Type v}
       ≤ ∑ i : Fin (Module.finrank 𝕜' (EuclideanSpace 𝕜' (Fin s.card))),
           ENNReal.ofReal (T.approximationNumber i) ^ 2 := by
         refine Finset.sum_le_sum fun i _ => ?_
-        refine pow_le_pow_left' (ENNReal.ofReal_le_ofReal ?_) 2
+        refine pow_le_pow_left (ENNReal.ofReal_le_ofReal ?_) 2
         refine (approximationNumber_comp_comp_le P T V i).trans ?_
         have hPnorm : ‖P‖ ≤ 1 := by
           rw [hP]; exact Submodule.orthogonalProjectionOnto_norm_le W
@@ -671,7 +671,7 @@ theorem rank_comp_basisTruncation_le {ι : Type v}
   have himage : Finset.univ.image f = s := by
     ext i
     simp only [Finset.mem_image, Finset.mem_univ, true_and, hfdef]
-    exact ⟨by rintro ⟨j, rfl⟩; exact (e.symm j).2, fun hi => ⟨e ⟨i, hi⟩, by simp⟩⟩
+    exact ⟨by rintro ⟨j, rfl⟩; exact (e.symm j).property, fun hi => ⟨e ⟨i, hi⟩, by simp⟩⟩
   have hfactor : T ∘L basisTruncation b s
       = (T ∘L finiteBasisInclusion b f) ∘L finiteBasisCoords b f := by
     rw [ContinuousLinearMap.comp_assoc, finiteBasisInclusion_comp_finiteBasisCoords b hf,
@@ -705,7 +705,7 @@ theorem isCompactOperator_of_hilbertSchmidtEnergy_ne_top {ι : Type v} [ProperSp
     rw [← ofReal_norm] at hs
     refine (ENNReal.ofReal_lt_ofReal_iff hε).mp ?_
     by_contra hcon
-    exact absurd hs (not_lt.mpr (pow_le_pow_left' (not_lt.mp hcon) 2))
+    exact absurd hs (not_lt.mpr (pow_le_pow_left (not_lt.mp hcon) 2))
   rw [Real.dist_eq, sub_zero, abs_of_nonneg (T.approximationNumber_nonneg n)]
   exact lt_of_le_of_lt (le_trans (T.approximationNumber_antitone hn) hle) hlt
 

@@ -117,7 +117,7 @@ theorem paracompactSpace_of_normalSpace_prod_stoneCech {X : Type u} [Topological
   obtain ⟨β, G, hGo, hGcov, hGlf, hGsub⟩ :=
     ParacompactSpace.locallyFinite_refinement (X := range φ) X
       (fun x => {z | dist (z : C(StoneCech X, ℝ)) (φ x) < 1 / 3})
-      (fun x => isOpen_lt (continuous_subtype_val.dist continuous_const) continuous_const)
+      (fun x => isOpen_lt (continuous_subtypeVal.dist continuous_const) continuous_const)
       (eq_univ_of_forall fun z => by
         obtain ⟨x, hx⟩ := z.property
         exact mem_iUnion.2 ⟨x, by simp [← hx]⟩)

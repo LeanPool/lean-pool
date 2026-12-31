@@ -186,7 +186,7 @@ theorem lerayLimit_regularised_basic_data
     (∃ hSlice : ∀ t : ℝ, 0 ≤ t → MemLp (fun x : Vec3 => u (x, t)) 2 volume,
       Continuous (fun t : Set.Ici (0 : ℝ) =>
         realVectorL2OfCoordinateFunction
-          (fun x : Vec3 => u (x, t.1)) (hSlice t.1 t.2)) ∧
+          (fun x : Vec3 => u (x, t.val)) (hSlice t.val t.property)) ∧
       (fun x : Vec3 => u (x, 0)) =ᵐ[volume]
         regUniformMollifiedInitial ρ ε hε a ∧
       ∀ t : ℝ, 0 ≤ t → CKN.IsWeakDivFreeL2 (fun x => u (x, t))) ∧
@@ -507,7 +507,7 @@ theorem lerayLimit_regularised_h1_slices
     (∃ hSlice : ∀ t : ℝ, 0 ≤ t → MemLp (fun x : Vec3 => u (x, t)) 2 volume,
       Continuous (fun t : Set.Ici (0 : ℝ) =>
         realVectorL2OfCoordinateFunction
-          (fun x : Vec3 => u (x, t.1)) (hSlice t.1 t.2)) ∧
+          (fun x : Vec3 => u (x, t.val)) (hSlice t.val t.property)) ∧
       (fun x : Vec3 => u (x, 0)) =ᵐ[volume]
         regUniformMollifiedInitial ρ ε hε a ∧
       ∀ t : ℝ, 0 ≤ t → CKN.IsWeakDivFreeL2 (fun x => u (x, t))) ∧
@@ -588,9 +588,7 @@ theorem lerayLimit_regularised_h1_slices
   let Ubar : ParabolicPoint → Vec3 :=
     P.piecewise U (fun z => regUniformMollifiedInitial ρ ε hε a z.1)
   let Dbar : ParabolicPoint → Fin 3 → Vec3 := P.piecewise D (fun _ => 0)
-  have hPosMem (x : Vec3) (t : ℝ) (ht : 0 < t) : (x, t) ∈ P := by
-    change x ∈ Set.univ ∧ 0 < t
-    exact ⟨Set.mem_univ _, ht⟩
+  have hPosMem (x : Vec3) (t : ℝ) (ht : 0 < t) : (x, t) ∈ P := ⟨Set.mem_univ _, ht⟩
   have hUbarPos (x : Vec3) (t : ℝ) (ht : 0 < t) :
       Ubar (x, t) = U (x, t) := by
     change P.piecewise U
@@ -621,10 +619,7 @@ theorem lerayLimit_regularised_h1_slices
   have hC1 := hR.2.2.2.2.2.2.2.1
   have hSpatialC1 : ∀ t : ℝ, 0 < t → ∀ i : Fin 3,
       ContDiff ℝ 1 (fun x : Vec3 => U (x, t) i) := by
-    apply lerayLimit_contDiff_spatial_slices U P hC1
-    intro t ht x
-    change x ∈ Set.univ ∧ 0 < t
-    exact ⟨Set.mem_univ _, ht⟩
+    exact lerayLimit_contDiff_spatial_slices U P hC1 (fun t ht x => hPosMem x t ht)
   have hInitialMem : MemLp
       (regUniformMollifiedInitial ρ ε hε a) 2 volume :=
     (regMollifiedInitial_isInJ ρ ε hε ha).1

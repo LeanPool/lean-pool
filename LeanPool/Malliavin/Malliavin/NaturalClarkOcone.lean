@@ -498,52 +498,52 @@ theorem naturalItoDuality_of_smooth
     (hCore : SmoothNaturalItoDuality
       hB coordinate coordinate_apply generated hsm hnat)
     (F : D12 P) (U : PredictableProcessL2 𝓅 P) :
-    inner ℝ (F.1 - expectationL2 F.1) (naturalItoIntegral hB hsm hnat U) =
+    inner ℝ (F.val - expectationL2 F.val) (naturalItoIntegral hB hsm hnat U) =
       inner ℝ
         (predictableProjection 𝓅
           (Malliavin.timeDerivative hB coordinate coordinate_apply generated
             (mderivD12 P F))) U := by
-  obtain ⟨G, hG, hDG⟩ := inGraphClosure_mderivClosure P F.2
+  obtain ⟨G, hG, hDG⟩ := inGraphClosure_mderivClosure P F.property
   let R : Lp (CameronMartin.Space P) 2 P →L[ℝ] PredictableProcessL2 𝓅 P :=
     (predictableProjection 𝓅).comp
       (Malliavin.timeDerivative hB coordinate coordinate_apply generated
         ).toContinuousLinearMap
   have heq (n : ℕ) :
-      inner ℝ (centeredPartCLM ((G n).2.toLp P))
+      inner ℝ (centeredPartCLM ((G n).property.toLp P))
           (naturalItoIntegral hB hsm hnat U) =
-        inner ℝ (R ((G n).2.mderivLp P)) U := by
+        inner ℝ (R ((G n).property.mderivLp P)) U := by
     rw [centeredPartCLM_apply]
-    exact hCore (G n).1 (G n).2 U
+    exact hCore (G n).val (G n).property U
   have hcenter :
-      Tendsto (fun n ↦ centeredPartCLM ((G n).2.toLp P)) atTop
-        (𝓝 (centeredPartCLM F.1)) :=
-    ((centeredPartCLM (P := P)).continuous.tendsto F.1).comp hG
+      Tendsto (fun n ↦ centeredPartCLM ((G n).property.toLp P)) atTop
+        (𝓝 (centeredPartCLM F.val)) :=
+    ((centeredPartCLM (P := P)).continuous.tendsto F.val).comp hG
   have hleft :
       Tendsto
-        (fun n ↦ inner ℝ (centeredPartCLM ((G n).2.toLp P))
+        (fun n ↦ inner ℝ (centeredPartCLM ((G n).property.toLp P))
           (naturalItoIntegral hB hsm hnat U)) atTop
-        (𝓝 (inner ℝ (centeredPartCLM F.1)
+        (𝓝 (inner ℝ (centeredPartCLM F.val)
           (naturalItoIntegral hB hsm hnat U))) :=
     hcenter.inner tendsto_const_nhds
   have hrightProcess :
-      Tendsto (fun n ↦ R ((G n).2.mderivLp P)) atTop
-        (𝓝 (R (mderivClosure P F.1))) :=
-    (R.continuous.tendsto (mderivClosure P F.1)).comp hDG
+      Tendsto (fun n ↦ R ((G n).property.mderivLp P)) atTop
+        (𝓝 (R (mderivClosure P F.val))) :=
+    (R.continuous.tendsto (mderivClosure P F.val)).comp hDG
   have hright :
-      Tendsto (fun n ↦ inner ℝ (R ((G n).2.mderivLp P)) U) atTop
-        (𝓝 (inner ℝ (R (mderivClosure P F.1)) U)) :=
+      Tendsto (fun n ↦ inner ℝ (R ((G n).property.mderivLp P)) U) atTop
+        (𝓝 (inner ℝ (R (mderivClosure P F.val)) U)) :=
     hrightProcess.inner tendsto_const_nhds
-  rw [show (fun n ↦ inner ℝ (centeredPartCLM ((G n).2.toLp P))
+  rw [show (fun n ↦ inner ℝ (centeredPartCLM ((G n).property.toLp P))
       (naturalItoIntegral hB hsm hnat U)) =
-      fun n ↦ inner ℝ (R ((G n).2.mderivLp P)) U by
+      fun n ↦ inner ℝ (R ((G n).property.mderivLp P)) U by
         funext n
         exact heq n] at hleft
   have hlimit :
-      inner ℝ (centeredPartCLM F.1) (naturalItoIntegral hB hsm hnat U) =
-        inner ℝ (R (mderivClosure P F.1)) U :=
+      inner ℝ (centeredPartCLM F.val) (naturalItoIntegral hB hsm hnat U) =
+        inner ℝ (R (mderivClosure P F.val)) U :=
     tendsto_nhds_unique hleft hright
   rw [centeredPartCLM_apply] at hlimit
-  change inner ℝ (F.1 - expectationL2 F.1)
+  change inner ℝ (F.val - expectationL2 F.val)
       (naturalItoIntegral hB hsm hnat U) =
     inner ℝ
       (predictableProjection 𝓅
@@ -562,58 +562,58 @@ theorem naturalClarkOcone_of_smooth
     (hnat : 𝓅 = Filtration.natural B hsm)
     (hCore : SmoothNaturalClarkOcone hB coordinate coordinate_apply generated hsm hnat)
     (F : D12 P) :
-    F.1 = expectationL2 F.1 +
+    F.val = expectationL2 F.val +
       naturalItoIntegral hB hsm hnat
         (predictableProjection 𝓅
           (Malliavin.timeDerivative hB coordinate coordinate_apply generated
             (mderivD12 P F))) := by
-  obtain ⟨G, hG, hDG⟩ := inGraphClosure_mderivClosure P F.2
+  obtain ⟨G, hG, hDG⟩ := inGraphClosure_mderivClosure P F.property
   let R : Lp (CameronMartin.Space P) 2 P →L[ℝ] RandomL2 P :=
     (naturalItoIntegral hB hsm hnat).comp
       ((predictableProjection 𝓅).comp
         (Malliavin.timeDerivative hB coordinate coordinate_apply generated
           ).toContinuousLinearMap)
   have heq (n : ℕ) :
-      centeredPartCLM ((G n).2.toLp P) = R ((G n).2.mderivLp P) := by
+      centeredPartCLM ((G n).property.toLp P) = R ((G n).property.mderivLp P) := by
     rw [centeredPartCLM_apply]
-    have hc := hCore (G n).1 (G n).2
+    have hc := hCore (G n).val (G n).property
     calc
-      (G n).2.toLp P - expectationL2 ((G n).2.toLp P) =
-          (expectationL2 ((G n).2.toLp P) +
+      (G n).property.toLp P - expectationL2 ((G n).property.toLp P) =
+          (expectationL2 ((G n).property.toLp P) +
             naturalItoIntegral hB hsm hnat
               (predictableProjection 𝓅
                 (Malliavin.timeDerivative hB coordinate coordinate_apply generated
-                  ((G n).2.mderivLp P)))) -
-            expectationL2 ((G n).2.toLp P) :=
+                  ((G n).property.mderivLp P)))) -
+            expectationL2 ((G n).property.toLp P) :=
         congrArg (fun X : RandomL2 P ↦
-          X - expectationL2 ((G n).2.toLp P)) hc
+          X - expectationL2 ((G n).property.toLp P)) hc
       _ = naturalItoIntegral hB hsm hnat
           (predictableProjection 𝓅
             (Malliavin.timeDerivative hB coordinate coordinate_apply generated
-              ((G n).2.mderivLp P))) := by abel
+              ((G n).property.mderivLp P))) := by abel
   have hleft :
-      Tendsto (fun n ↦ centeredPartCLM ((G n).2.toLp P)) atTop
-        (𝓝 (centeredPartCLM F.1)) :=
-    ((centeredPartCLM (P := P)).continuous.tendsto F.1).comp hG
+      Tendsto (fun n ↦ centeredPartCLM ((G n).property.toLp P)) atTop
+        (𝓝 (centeredPartCLM F.val)) :=
+    ((centeredPartCLM (P := P)).continuous.tendsto F.val).comp hG
   have hright :
-      Tendsto (fun n ↦ R ((G n).2.mderivLp P)) atTop
-        (𝓝 (R (mderivClosure P F.1))) :=
-    (R.continuous.tendsto (mderivClosure P F.1)).comp hDG
-  rw [show (fun n ↦ centeredPartCLM ((G n).2.toLp P)) =
-      fun n ↦ R ((G n).2.mderivLp P) by
+      Tendsto (fun n ↦ R ((G n).property.mderivLp P)) atTop
+        (𝓝 (R (mderivClosure P F.val))) :=
+    (R.continuous.tendsto (mderivClosure P F.val)).comp hDG
+  rw [show (fun n ↦ centeredPartCLM ((G n).property.toLp P)) =
+      fun n ↦ R ((G n).property.mderivLp P) by
         funext n
         exact heq n] at hleft
-  have hcenter : centeredPartCLM F.1 = R (mderivClosure P F.1) :=
+  have hcenter : centeredPartCLM F.val = R (mderivClosure P F.val) :=
     tendsto_nhds_unique hleft hright
   rw [centeredPartCLM_apply] at hcenter
-  change F.1 - expectationL2 F.1 =
+  change F.val - expectationL2 F.val =
     naturalItoIntegral hB hsm hnat
       (predictableProjection 𝓅
         (Malliavin.timeDerivative hB coordinate coordinate_apply generated
           (mderivD12 P F))) at hcenter
   calc
-    F.1 = expectationL2 F.1 + (F.1 - expectationL2 F.1) := by abel
-    _ = expectationL2 F.1 +
+    F.val = expectationL2 F.val + (F.val - expectationL2 F.val) := by abel
+    _ = expectationL2 F.val +
         naturalItoIntegral hB hsm hnat
           (predictableProjection 𝓅
             (Malliavin.timeDerivative hB coordinate coordinate_apply generated
@@ -672,7 +672,7 @@ theorem naturalItoDuality_of_smoothClarkOcone
     (hnat : 𝓅 = Filtration.natural B hsm)
     (hCore : SmoothNaturalClarkOcone hB coordinate coordinate_apply generated hsm hnat)
     (F : D12 P) (U : PredictableProcessL2 𝓅 P) :
-    inner ℝ (F.1 - expectationL2 F.1) (naturalItoIntegral hB hsm hnat U) =
+    inner ℝ (F.val - expectationL2 F.val) (naturalItoIntegral hB hsm hnat U) =
       inner ℝ
         (predictableProjection 𝓅
           (Malliavin.timeDerivative hB coordinate coordinate_apply generated
@@ -682,16 +682,16 @@ theorem naturalItoDuality_of_smoothClarkOcone
       (mderivD12 P F))
   have hCO := naturalClarkOcone_of_smooth hB coordinate coordinate_apply generated
     hsm hnat hCore F
-  have hcenter : F.1 - expectationL2 F.1 =
+  have hcenter : F.val - expectationL2 F.val =
       naturalItoIntegral hB hsm hnat V := by
     calc
-      F.1 - expectationL2 F.1 =
-          (expectationL2 F.1 + naturalItoIntegral hB hsm hnat V) -
-            expectationL2 F.1 :=
-        congrArg (fun X : RandomL2 P ↦ X - expectationL2 F.1) hCO
+      F.val - expectationL2 F.val =
+          (expectationL2 F.val + naturalItoIntegral hB hsm hnat V) -
+            expectationL2 F.val :=
+        congrArg (fun X : RandomL2 P ↦ X - expectationL2 F.val) hCO
       _ = naturalItoIntegral hB hsm hnat V := by abel
   calc
-    inner ℝ (F.1 - expectationL2 F.1) (naturalItoIntegral hB hsm hnat U) =
+    inner ℝ (F.val - expectationL2 F.val) (naturalItoIntegral hB hsm hnat U) =
         inner ℝ (naturalItoIntegral hB hsm hnat V)
           (naturalItoIntegral hB hsm hnat U) := by rw [hcenter]
     _ = inner ℝ V U := inner_naturalItoIntegral hB hsm hnat V U
@@ -743,13 +743,13 @@ theorem bestNaturalItoIntegrand_eq_predictableProjection_iff_ae_timewiseCondExpK
     (hsm : ∀ t, StronglyMeasurable (B t))
     {𝓅 : Filtration ℝ≥0 ‹MeasurableSpace W›}
     (hnat : 𝓅 = Filtration.natural B hsm) (F : D12 P) :
-    bestNaturalItoIntegrand hB hsm hnat (centeredPartL2 F.1) =
+    bestNaturalItoIntegrand hB hsm hnat (centeredPartL2 F.val) =
         predictableProjection 𝓅
           (Malliavin.timeDerivative hB coordinate coordinate_apply generated
             (mderivD12 P F)) ↔
       ∀ᵐ t ∂nonnegativeLebesgueMeasure,
         (fun w ↦
-          (bestNaturalItoIntegrand hB hsm hnat (centeredPartL2 F.1) :
+          (bestNaturalItoIntegrand hB hsm hnat (centeredPartL2 F.val) :
             ℝ≥0 × W → ℝ) (t, w)) =ᵐ[P]
           fun w ↦ ∫ w',
             (Malliavin.timeDerivative hB coordinate coordinate_apply generated

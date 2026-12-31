@@ -42,7 +42,7 @@ theorem encounter_moment_translate_le (F : Measure ℝ≥0) [IsProbabilityMeasur
   apply lintegral_mono
   intro ω
   dsimp only [V]
-  apply pow_le_pow_left' _ j
+  apply pow_le_pow_left _ j
   exact_mod_cast (encounterSet_card_le_translate μ t n hL a b f g Pstar Rstar ω)
 
 theorem encounter_finite_translate (F : Measure ℝ≥0) [IsProbabilityMeasure F]

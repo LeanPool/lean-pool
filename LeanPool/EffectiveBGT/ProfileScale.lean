@@ -23,7 +23,7 @@ theorem log_two_upper : log 2 ≤ 0.694 := by
 
 theorem large_log {d : ℝ} (hd : 1 / 2 < d) : 1000000 ≤ exp (252 * d) := by
   have e := pow_le_pow_left₀ (by linarith) (add_one_le_exp (252 * d / 4)) 4
-  rw [← exp_nat_mul, show (↑(4 : ℕ) : ℝ) * (252 * d / 4) = 252 * d by push_cast; ring] at e
+  rw [← exp_natCast_mul, show (↑(4 : ℕ) : ℝ) * (252 * d / 4) = 252 * d by push_cast; ring] at e
   exact le_trans (by norm_num : (1000000 : ℝ) ≤ 32 ^ 4)
     ((pow_le_pow_left₀ (by norm_num) (by linarith) _).trans e)
 
@@ -50,7 +50,7 @@ theorem profile_cost {k : ℕ} {d L : ℝ} (budget : exp (56 * d + 195.6) ≤ L)
     have exponent : 56 * d + 32.4 = (↑(80 : ℕ) : ℝ) * (0.7 * d + 0.405) := by
       push_cast
       ring
-    rw [Nat.cast_pow, exponent, exp_nat_mul]
+    rw [Nat.cast_pow, exponent, exp_natCast_mul]
     exact pow_le_pow_left₀ (Nat.cast_nonneg _) le _
   have s : (2 : ℝ) ^ 235 < exp 163.2 := by
     apply (log_lt_iff_lt_exp (by positivity)).mp
@@ -83,7 +83,7 @@ theorem slow_multiplier {d : ℝ} (hd : 0 < d) {k : ℕ} (le : exp (0.7 * d) ≤
     rw [log_pow] at q
     rw [Nat.cast_pow]
     refine le_trans ?_ (pow_le_pow_left₀ (exp_pos _).le le n)
-    rw [← exp_nat_mul, exp_le_exp]
+    rw [← exp_natCast_mul, exp_le_exp]
     have a := q.trans (mul_le_mul_of_nonneg_left log_two_upper (Nat.cast_nonneg _))
     linarith only [mul_le_mul_of_nonneg_right a hd.le,
       mul_nonneg (Nat.cast_nonneg (α := ℝ) n) hd.le]

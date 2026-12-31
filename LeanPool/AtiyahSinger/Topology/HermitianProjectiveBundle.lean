@@ -221,19 +221,19 @@ theorem isFiniteRank_hermitianProjectiveLine :
       rw [continuousOn_iff_continuous_domRestrict]
       let D := ↥(U ×ˢ (Set.univ : Set (Fin 1 → ℂ)))
       let b : C(D, X) := ⟨fun z ↦ z.val.1.1,
-        hbase.comp (continuous_fst.comp continuous_subtype_val)⟩
+        hbase.comp (continuous_fst.comp continuous_subtypeVal)⟩
       have hsec : Continuous (fun z : D ↦
           (⟨z, (s z.val.1).val⟩ : TotalSpace Unit ((b : D → X) *ᵖ E))) := by
         rw [(inducing_pullbackTotalSpaceEmbedding Unit E b).continuous_iff]
         exact continuous_id.prodMk (hs.comp_continuous
-          (continuous_fst.comp continuous_subtype_val) (fun z ↦ z.property.1.1))
+          (continuous_fst.comp continuous_subtypeVal) (fun z ↦ z.property.1.1))
       let c : C(D, ℂ) := ⟨fun z ↦ z.val.2 0,
-        (continuous_apply 0).comp (continuous_snd.comp continuous_subtype_val)⟩
+        (continuous_apply 0).comp (continuous_snd.comp continuous_subtypeVal)⟩
       have hsmul := continuous_smul_section ((b : D → X) *ᵖ E) c
         (fun z ↦ (s z.val.1).val) hsec
       apply continuous_induced_rng.mpr
       rw [(inducing_pullbackTotalSpaceEmbedding Unit E p).continuous_iff]
-      exact (continuous_fst.comp continuous_subtype_val).prodMk
+      exact (continuous_fst.comp continuous_subtypeVal).prodMk
         ((Pullback.continuous_lift Unit E b).comp hsmul)
     -- Assemble the original range-line chart with one standard complex coordinate.
     let t : Trivialization (Fin 1 → ℂ) (π Unit L) :=

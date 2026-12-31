@@ -116,7 +116,7 @@ theorem continuous_fieldSetIntegral (M : ABKModel d) (y : Vec d) (n : ℤ)
     ((measure_mono hBsub).trans_lt (lt_top_iff_ne_top.2 hcubefin)).ne
   rw [Metric.continuous_iff]
   intro A0 eps heps
-  obtain ⟨Lam0, hEll0⟩ := exists_isEllipticFieldOn_extendCoeff M.nu_pos y n A0.2
+  obtain ⟨Lam0, hEll0⟩ := exists_isEllipticFieldOn_extendCoeff M.nu_pos y n A0.property
   have hu0 := isDirichletSolutionAt_solutionOfField M y n hKg hg A0
   have hE0nn : (0 : ℝ) ≤ Real.sqrt (∫ x in cubeSetAt y n,
       ‖(solutionOfField M y n hKg hg A0).grad x‖ ^ (2 : ℕ) ∂volume) := Real.sqrt_nonneg _
@@ -129,30 +129,30 @@ theorem continuous_fieldSetIntegral (M : ABKModel d) (y : Vec d) (n : ℤ)
     have : (0 : ℝ) ≤ M.nu⁻¹ := (inv_pos.2 M.nu_pos).le
     positivity
   refine ⟨eps / (Const + 1), by positivity, fun A hA => ?_⟩
-  obtain ⟨LamA, hEllA⟩ := exists_isEllipticFieldOn_extendCoeff M.nu_pos y n A.2
+  obtain ⟨LamA, hEllA⟩ := exists_isEllipticFieldOn_extendCoeff M.nu_pos y n A.property
   have huA := isDirichletSolutionAt_solutionOfField M y n hKg hg A
   -- the entrywise distance of the two coefficient fields on the cube
   have hentry : ∀ x ∈ cubeSetAt y n, ∀ i j,
-      |extendCoeff y n A.1 x i j - extendCoeff y n A0.1 x i j| ≤ dist A.1 A0.1 := by
+      |extendCoeff y n A.val x i j - extendCoeff y n A0.val x i j| ≤ dist A.val A0.val := by
     intro x hx i j
     have hxK : x ∈ closedCubeAt y n := cubeSetAt_subset_closedCubeAt y n hx
-    rw [extendCoeff_apply_of_mem A.1 hxK, extendCoeff_apply_of_mem A0.1 hxK]
-    have hsub : A.1 ⟨x, hxK⟩ i j - A0.1 ⟨x, hxK⟩ i j =
-        (A.1 ⟨x, hxK⟩ - A0.1 ⟨x, hxK⟩) i j := by
+    rw [extendCoeff_apply_of_mem A.val hxK, extendCoeff_apply_of_mem A0.val hxK]
+    have hsub : A.val ⟨x, hxK⟩ i j - A0.val ⟨x, hxK⟩ i j =
+        (A.val ⟨x, hxK⟩ - A0.val ⟨x, hxK⟩) i j := by
       rw [Matrix.sub_apply]
     rw [hsub]
     let _ : Norm C(closedCubeAt y n, Mat d) := ContinuousMap.instNorm
     let _ : SeminormedAddCommGroup C(closedCubeAt y n, Mat d) :=
       ContinuousMap.instSeminormedAddCommGroup
-    calc |(A.1 ⟨x, hxK⟩ - A0.1 ⟨x, hxK⟩) i j| ≤ ‖A.1 ⟨x, hxK⟩ - A0.1 ⟨x, hxK⟩‖ := by
+    calc |(A.val ⟨x, hxK⟩ - A0.val ⟨x, hxK⟩) i j| ≤ ‖A.val ⟨x, hxK⟩ - A0.val ⟨x, hxK⟩‖ := by
           simpa [Real.norm_eq_abs] using
             Matrix.norm_apply_le_norm
-              (A := A.1 ⟨x, hxK⟩ - A0.1 ⟨x, hxK⟩) (i := i) (j := j)
-      _ = ‖(A.1 - A0.1) ⟨x, hxK⟩‖ := by rfl
-      _ ≤ ‖A.1 - A0.1‖ := (A.1 - A0.1).norm_coe_le_norm _
-      _ = dist A.1 A0.1 := (dist_eq_norm A.1 A0.1).symm
+              (A := A.val ⟨x, hxK⟩ - A0.val ⟨x, hxK⟩) (i := i) (j := j)
+      _ = ‖(A.val - A0.val) ⟨x, hxK⟩‖ := by rfl
+      _ ≤ ‖A.val - A0.val‖ := (A.val - A0.val).norm_coe_le_norm _
+      _ = dist A.val A0.val := (dist_eq_norm A.val A0.val).symm
   have hbv : MemVectorL2 (cubeSetAt y n) fun x =>
-      matVecMul (extendCoeff y n A0.1 x) ((solutionOfField M y n hKg hg A0).grad x) :=
+      matVecMul (extendCoeff y n A0.val x) ((solutionOfField M y n hKg hg A0).grad x) :=
     memVectorL2_matVecMul_of_isEllipticFieldOn hEll0
       (solutionOfField M y n hKg hg A0).grad_memVectorL2
   have hEnergy := sqrt_energy_grad_sub_le (dist_nonneg) hEllA hentry hbv huA hu0
@@ -208,7 +208,7 @@ theorem continuous_fieldSetIntegral (M : ABKModel d) (y : Vec d) (n : ℤ)
       (solutionOfField M y n hKg hg A0).toFun z = w.toH1Function.toFun z
     rw [hwf z]
   rw [Real.dist_eq, hsplit]
-  have hchain : |∫ z in B, w.toH1Function.toFun z ∂volume| ≤ Const * dist A.1 A0.1 := by
+  have hchain : |∫ z in B, w.toH1Function.toFun z ∂volume| ≤ Const * dist A.val A0.val := by
     calc |∫ z in B, w.toH1Function.toFun z ∂volume|
         ≤ Real.sqrt (volume.real B) *
             Real.sqrt (∫ z in B, w.toH1Function.toFun z ^ (2 : ℕ) ∂volume) :=
@@ -224,16 +224,16 @@ theorem continuous_fieldSetIntegral (M : ABKModel d) (y : Vec d) (n : ℤ)
                 (solutionOfField M y n hKg hg A0).grad x‖ ^ (2 : ℕ) ∂volume)) := by
           exact mul_le_mul_of_nonneg_left hpoinW (Real.sqrt_nonneg _)
       _ ≤ Real.sqrt (volume.real B) * (CP *
-            (M.nu⁻¹ * ((d : ℝ) * (d : ℝ) * dist A.1 A0.1) *
+            (M.nu⁻¹ * ((d : ℝ) * (d : ℝ) * dist A.val A0.val) *
               Real.sqrt (∫ x in cubeSetAt y n,
                 ‖(solutionOfField M y n hKg hg A0).grad x‖ ^ (2 : ℕ) ∂volume))) := by
           refine mul_le_mul_of_nonneg_left
             (mul_le_mul_of_nonneg_left hEnergy hCP) (Real.sqrt_nonneg _)
-      _ = Const * dist A.1 A0.1 := by rw [hConst]; ring
-  have hdistlt : dist A.1 A0.1 < eps / (Const + 1) := by
+      _ = Const * dist A.val A0.val := by rw [hConst]; ring
+  have hdistlt : dist A.val A0.val < eps / (Const + 1) := by
     simpa [Subtype.dist_eq] using hA
-  have hfinal : Const * dist A.1 A0.1 < eps := by
-    have hCd : Const * dist A.1 A0.1 ≤ Const * (eps / (Const + 1)) :=
+  have hfinal : Const * dist A.val A0.val < eps := by
+    have hCd : Const * dist A.val A0.val ≤ Const * (eps / (Const + 1)) :=
       mul_le_mul_of_nonneg_left hdistlt.le hConstNN
     have hfrac : Const * (eps / (Const + 1)) < eps := by
       rw [mul_div_assoc'] at *

@@ -26,7 +26,7 @@ namespace C153.PreparedRing
 
 private theorem clockRate_eq_natCast (q n : ℕ) :
     clockRate q n = ((n * q : ℕ) : ℝ≥0) := by
-  apply Subtype.ext
+  apply NNReal.eq
   change (n : ℝ) * q = ((n * q : ℕ) : ℝ)
   exact (Nat.cast_mul n q).symm
 

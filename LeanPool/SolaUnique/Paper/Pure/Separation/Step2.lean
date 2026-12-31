@@ -20,6 +20,73 @@ open MeasureTheory Set
 
 namespace PLaplace.Paper.lemSeparation
 
+/-- The weight equal to `w i` on the `i`-th piece and zero off the pieces. -/
+private theorem piece_weight_spec {X : Type*} {K : Fin 4 → Set X}
+    (hKd : Pairwise (Function.onFun Disjoint K)) {w : Fin 4 → ℝ}
+    (hw : ∀ i, w i ∈ Icc (0 : ℝ) 1) :
+    let d : X → ℝ := fun x => ∑ i, (K i).indicator (fun _ => w i) x
+    (∀ (i : Fin 4) (x : X), x ∈ K i → d x = w i) ∧
+      (∀ x : X, (∀ i, x ∉ K i) → d x = 0) ∧ ∀ x : X, d x ∈ Icc (0 : ℝ) 1 := by
+  intro d
+  have hdK (i : Fin 4) (x : X) (hx : x ∈ K i) : d x = w i := by
+    rw [show d x = ∑ j : Fin 4, (K j).indicator (fun _ => w j) x from rfl,
+      Finset.sum_eq_single i]
+    · exact indicator_of_mem hx _
+    · intro j _ hji
+      exact indicator_of_notMem (fun hj => disjoint_left.mp (hKd hji) hj hx) _
+    · simp
+  have hd0 (x : X) (hx : ∀ i, x ∉ K i) : d x = 0 := by
+    simp [d, hx]
+  refine ⟨hdK, hd0, fun x => ?_⟩
+  by_cases hx : ∃ i, x ∈ K i
+  · obtain ⟨i, hi⟩ := hx
+    rw [hdK i x hi]
+    exact hw i
+  · rw [hd0 x (not_exists.mp hx)]
+    exact ⟨le_rfl, zero_le_one⟩
+
+private theorem signedMeasure_univ {X : Type*} [MeasurableSpace X] (s : SignedMeasure X) :
+    s univ = s.toJordanDecomposition.posPart.real univ -
+      s.toJordanDecomposition.negPart.real univ := by
+  conv_lhs => rw [← s.toSignedMeasure_toJordanDecomposition]
+  rw [JordanDecomposition.toSignedMeasure, _root_.sub_apply,
+    Measure.toSignedMeasure_apply_measurable MeasurableSet.univ,
+    Measure.toSignedMeasure_apply_measurable MeasurableSet.univ]
+
+/-- Measures below the pieces of a capacitary decomposition, carried by disjoint compact subsets
+of the carriers, are separated. -/
+private theorem isSeparatedMeasure_of_le {n : ℕ} {P : Problem}
+    {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ))}
+    {p : ℝ} [Fact (1 ≤ p)] (hp : 2 < p)
+    {lam lamd : SignedMeasure ↥(P.carrier Ω)} {lamp lamm : FiniteMeasure ↥(P.carrier Ω)}
+    (hdec : IsCapacitaryDecomposition p P Ω hΩb lam lamd lamp lamm)
+    {C K : Fin 4 → Set ↥(P.carrier Ω)} (hC : ∀ i, MeasurableSet (C i))
+    (hK : ∀ i, IsCompact (K i)) (hKd : Pairwise (Function.onFun Disjoint K))
+    (hC₂ : IsPolar p (Subtype.val '' C 2)) (hC₃ : IsPolar p (Subtype.val '' C 3))
+    {pieces A : Fin 4 → FiniteMeasure ↥(P.carrier Ω)}
+    (h₀ : (pieces 0 : Measure ↥(P.carrier Ω)) = lamd.toJordanDecomposition.posPart)
+    (h₁ : (pieces 1 : Measure ↥(P.carrier Ω)) = lamd.toJordanDecomposition.negPart)
+    (hcar : ∀ i, (pieces i : Measure ↥(P.carrier Ω)) (C i)ᶜ = 0)
+    (hle : ∀ i, (A i : Measure ↥(P.carrier Ω)) ≤ pieces i)
+    (hAsupp : ∀ i, (A i : Measure ↥(P.carrier Ω)) (K i)ᶜ = 0)
+    (hzero : P = .neumann → separatedCombination P Ω A univ = 0) :
+    IsSeparatedMeasure p hp P Ω hΩb K A := by
+  refine ⟨hK, hKd, hAsupp, ?_, ?_, hzero⟩
+  · intro i hi E hE hEpol
+    have hh := hdec.2.1 E hE hEpol
+    rw [SignedMeasure.totalVariation, add_apply, add_eq_zero] at hh
+    apply (hle i).absolutelyContinuous
+    rcases hi with rfl | rfl
+    · rw [h₀]
+      exact hh.1
+    · rw [h₁]
+      exact hh.2
+  · intro i hi
+    have hcompl := (hle i).absolutelyContinuous (hcar i)
+    rcases hi with rfl | rfl
+    · exact ⟨C 2, hC 2, hC₂, hcompl⟩
+    · exact ⟨C 3, hC 3, hC₃, hcompl⟩
+
 /-- `lem:separation#step2`: the two Neumann balancing factors.
 The same rule applies to the limiting masses and to the masses at each index. -/
 @[expose] noncomputable def balanceFactors (mPos mNeg : ℝ) : ℝ × ℝ :=
@@ -54,6 +121,15 @@ private theorem balance_spec {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) :
       rw [balanceFactors, ite_eq_right hn, ite_eq_left hp, min_eq_left hab'.le]
       exact ⟨⟨zero_le_one, le_rfl⟩, ⟨div_nonneg ha.le hb'.le, (div_le_one hb').mpr hab'.le⟩,
         one_mul _, div_mul_cancel₀ _ hb'.ne'⟩
+
+private theorem pieceFactor_mem_Icc (P : Problem) {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b)
+    (i : Fin 4) : pieceFactor P a b i ∈ Icc (0 : ℝ) 1 := by
+  have h := balance_spec ha hb
+  unfold pieceFactor
+  split_ifs with hP hi
+  · exact h.1
+  · exact h.2.1
+  · exact ⟨zero_le_one, le_rfl⟩
 
 private theorem withDensity_signed_of_unitInterval {X : Type*} [MeasurableSpace X]
     (μ : Measure X) [IsFiniteMeasure μ] {d : X → ℝ} (hdm : Measurable d)
@@ -278,14 +354,20 @@ private theorem separated_density_formulas {X : Type*} {P : Problem} {K : Fin 4 
       have hxn : x ∉ K 1 ∪ K 3 := not_or.mpr ⟨hx 1, hx 3⟩
       rw [hd0 x hx, indicator_of_notMem hxp, indicator_of_notMem hxn, add_zero]
 
-/-- `lem:separation#step2`: weight the already selected compact pieces,
-preserve their capacitary decomposition, and bound the variation removed by `ε`. -/
-theorem step2 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → ℝ))
+section SeparationStepTwo
+
+variable {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → ℝ))
     (hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ)))
     (hΩc : IsConnected (Ω : Set (Fin n → ℝ)))
     (hΩL : IsLipschitzDomain (Ω : Set (Fin n → ℝ)))
     (p : ℝ) [Fact (1 ≤ p)] (hp : 2 < p) (hpn : p < n)
     (lam lamd : SignedMeasure ↥(P.carrier Ω)) (lamp lamm : FiniteMeasure ↥(P.carrier Ω))
+
+include P Ω hΩb hΩc hΩL p hp hpn lam lamd lamp lamm
+
+/-- `lem:separation#step2`: weight the already selected compact pieces,
+preserve their capacitary decomposition, and bound the variation removed by `ε`. -/
+theorem step2
     (hdec : IsCapacitaryDecomposition p P Ω hΩb lam lamd lamp lamm)
     (hbal : P = .neumann → lam univ = 0) (ε : ℝ) (hε : 0 < ε)
     (C K : Fin 4 → Set ↥(P.carrier Ω))
@@ -345,29 +427,11 @@ theorem step2 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → �
   let w := pieceFactor P mPos mNeg
   let d : X → ℝ := fun x => ∑ i, (K i).indicator (fun _ => w i) x
   have hKm (i : Fin 4) : MeasurableSet (K i) := (hK i).isClosed.measurableSet
-  have hdK (i : Fin 4) (x : X) (hx : x ∈ K i) : d x = w i := by
-    rw [show d x = ∑ j : Fin 4, (K j).indicator (fun _ => w j) x from rfl,
-      Finset.sum_eq_single i]
-    · exact indicator_of_mem hx _
-    · intro j _ hji
-      exact indicator_of_notMem (fun hj => disjoint_left.mp (hKd hji) hj hx) _
-    · simp
-  have hd0 (x : X) (hx : ∀ i, x ∉ K i) : d x = 0 := by
-    simp [d, hx]
-  have hw (i : Fin 4) : w i ∈ Icc (0 : ℝ) 1 := by
-    have hb := balance_spec (a := mPos) (b := mNeg) measureReal_nonneg measureReal_nonneg
-    unfold w pieceFactor
-    split_ifs with hP hi
-    · exact hb.1
-    · exact hb.2.1
-    · exact ⟨zero_le_one, le_rfl⟩
-  have hd (x : X) : d x ∈ Icc (0 : ℝ) 1 := by
-    by_cases hx : ∃ i, x ∈ K i
-    · obtain ⟨i, hi⟩ := hx
-      rw [hdK i x hi]
-      exact hw i
-    · rw [hd0 x (not_exists.mp hx)]
-      exact ⟨le_rfl, zero_le_one⟩
+  have hw (i : Fin 4) : w i ∈ Icc (0 : ℝ) 1 :=
+    pieceFactor_mem_Icc P measureReal_nonneg measureReal_nonneg i
+  obtain ⟨hdK, hd0, hd⟩ : (∀ (i : Fin 4) (x : X), x ∈ K i → d x = w i) ∧
+      (∀ x : X, (∀ i, x ∉ K i) → d x = 0) ∧ ∀ x : X, d x ∈ Icc (0 : ℝ) 1 :=
+    piece_weight_spec hKd hw
   have hdm : Measurable d :=
     Finset.measurable_sum _ fun i _ => measurable_const.indicator (hKm i)
   let D : X → Icc (0 : ℝ) 1 := fun x => ⟨d x, hd x⟩
@@ -455,32 +519,15 @@ theorem step2 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → �
     · rw [hJneg]
       simpa [w, pieceFactor, hP] using hB.2.2.2
   have hzero (hP : P = .neumann) : lamD univ = 0 := by
-    have hs : lamD = jpD.toSignedMeasure - jmD.toSignedMeasure := by
-      rw [hD]
-      rfl
-    rw [hs, _root_.sub_apply, Measure.toSignedMeasure_apply_measurable MeasurableSet.univ,
-      Measure.toSignedMeasure_apply_measurable MeasurableSet.univ, (hmass hP).1, (hmass hP).2,
-          sub_self]
+    rw [signedMeasure_univ, hjD]
+    exact sub_eq_zero.mpr ((hmass hP).1.trans (hmass hP).2.symm)
   have hAsupp (i : Fin 4) : (A i : Measure X) (K i)ᶜ = 0 := by
     rw [hA, smul_apply, Measure.restrict_apply (hKm i).compl, compl_inter_self,
       measure_empty, smul_zero]
-  have hsep : IsSeparatedMeasure p hp P Ω hΩb K A := by
-    refine ⟨hK, hKd, hAsupp, ?_, ?_, fun hP => by rw [hCom]; exact hzero hP⟩
-    · intro i hi E hE hEpol
-      have hh := hdec.2.1 E hE hEpol
-      rw [SignedMeasure.totalVariation, add_apply, add_eq_zero] at hh
-      have hle := capDec.withDensity_unitInterval_le (pieces i : Measure X) D
-      apply hle.absolutelyContinuous
-      rcases hi with rfl | rfl
-      · exact hh.1
-      · exact hh.2
-    · intro i hi
-      have hcompl := (capDec.withDensity_unitInterval_le (pieces i : Measure X)
-          D).absolutelyContinuous
-        (hcar i)
-      rcases hi with rfl | rfl
-      · exact ⟨C 2, hC 2, hC₂, hcompl⟩
-      · exact ⟨C 3, hC 3, hC₃, hcompl⟩
+  have hsep : IsSeparatedMeasure p hp P Ω hΩb K A :=
+    isSeparatedMeasure_of_le (pieces := pieces) hp hdec hC hK hKd hC₂ hC₃ rfl rfl hcar
+      (fun i => capDec.withDensity_unitInterval_le (pieces i : Measure X) D) hAsupp
+      (fun hP => by rw [hCom]; exact hzero hP)
   have hTV : lam.totalVariation = lamD.totalVariation + (SignedMeasure.totalVariation (lam -
       lamD)) := by
     rw [hD]
@@ -509,12 +556,8 @@ theorem step2 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → �
   have hmLoss : jm.real univ - mNeg ≤ ε / 2 := by
     rw [hneg', measureReal_add_apply, hmNeg]
     linarith only [hloss 1, hloss 3]
-  have hjEq (hP : P = .neumann) : jp.real univ = jm.real univ := by
-    have h := hbal hP
-    rw [← lam.toSignedMeasure_toJordanDecomposition, JordanDecomposition.toSignedMeasure,
-      _root_.sub_apply, Measure.toSignedMeasure_apply_measurable MeasurableSet.univ,
-      Measure.toSignedMeasure_apply_measurable MeasurableSet.univ] at h
-    exact sub_eq_zero.mp h
+  have hjEq (hP : P = .neumann) : jp.real univ = jm.real univ :=
+    sub_eq_zero.mp ((signedMeasure_univ lam).symm.trans (hbal hP))
   obtain ⟨hbound, hDirLoss, hNeuLoss⟩ := separated_mass_loss hε hTVreal hpos' hneg'
     hmPos hmNeg hPieceLoss hpLoss hmLoss hjEq hJpos hJneg hmass
     (congrArg JordanDecomposition.posPart hjD) (congrArg JordanDecomposition.negPart hjD)
@@ -524,6 +567,8 @@ theorem step2 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → �
   · exact (separated_density_formulas hKd hdK hd0).2
   · exact measure_mono_null (compl_subset_compl.mpr (hKC 2)) (hAsupp 2)
   · exact measure_mono_null (compl_subset_compl.mpr (hKC 3)) (hAsupp 3)
+
+end SeparationStepTwo
 
 end PLaplace.Paper.lemSeparation
 

@@ -101,7 +101,7 @@ theorem exists_comap_eq_span [IsAlgClosed K] {P : Ideal W.CoordinateRing} (hP : 
     ∃ a : K, P.comap (algebraMap K[X] W.CoordinateRing) = Ideal.span {X - C a} := by
   set p := P.comap (algebraMap K[X] W.CoordinateRing) with hp
   have hp0 : p ≠ ⊥ := fun h => hP (Ideal.eq_bot_of_under_eq_bot h)
-  have : p.IsPrime := Ideal.comap_isPrime _ P
+  have : p.IsPrime := Ideal.comap_isPrime P _
   have hpmax : p.IsMaximal := IsPrime.to_maximal_ideal hp0
   set g := Submodule.IsPrincipal.generator p with hg
   have hgp : Ideal.span {g} = p := Ideal.span_singleton_generator p
@@ -382,27 +382,29 @@ theorem pointHom_injective_of_ne_baseChange [DecidableEq K] [IsAlgClosed K] [W.I
   rw [injective_iff_map_eq_zero]
   by_contra hcon
   push Not at hcon
-  have hker : RingHom.ker (pointHom Q hQ) ≠ ⊥ := by
+  have hker : RingHom.ker (pointHom Q hQ).toRingHom ≠ ⊥ := by
     obtain ⟨a, ha, ha0⟩ := hcon
     intro h
-    have hm : a ∈ RingHom.ker (pointHom Q hQ) := (RingHom.mem_ker).mpr ha
+    have hm : a ∈ RingHom.ker (pointHom Q hQ).toRingHom := (RingHom.mem_ker).mpr ha
     rw [h, Ideal.mem_bot] at hm
     exact ha0 hm
-  have : (RingHom.ker (pointHom Q hQ)).IsPrime := RingHom.ker_isPrime _
+  have : (RingHom.ker (pointHom Q hQ).toRingHom).IsPrime := RingHom.ker_isPrime _
   obtain ⟨a, b, hab, hker'⟩ := CoordinateRing.exists_eq_XYIdeal hker
   have : (W⁄K).IsElliptic := by
     dsimp only [Affine.baseChange, WeierstrassCurve.baseChange]; infer_instance
   have hns : (W⁄K).Nonsingular a b := (equation_iff_nonsingular (W := W⁄K)).mp hab
   have hx : Q.xc = algebraMap K _ a := by
-    have : CoordinateRing.XClass (W⁄K) a ∈ RingHom.ker (pointHom Q hQ) := by
-      rw [hker']; exact Ideal.subset_span (Set.mem_insert _ _)
-    rw [RingHom.mem_ker, CoordinateRing.XClass, map_sub, map_sub, map_sub, pointHom_mk_C_X,
+    have : pointHom Q hQ (CoordinateRing.XClass (W⁄K) a) = 0 :=
+      (RingHom.mem_ker (f := (pointHom Q hQ).toRingHom)).mp
+        (by rw [hker']; exact Ideal.subset_span (Set.mem_insert _ _))
+    rw [CoordinateRing.XClass, map_sub, map_sub, map_sub, pointHom_mk_C_X,
       pointHom_mk_C_C, sub_eq_zero] at this
     exact this
   have hy : Q.yc = algebraMap K _ b := by
-    have : CoordinateRing.YClass (W⁄K) (C b) ∈ RingHom.ker (pointHom Q hQ) := by
-      rw [hker']; exact Ideal.subset_span (Set.mem_insert_of_mem _ rfl)
-    rw [RingHom.mem_ker, CoordinateRing.YClass, map_sub, map_sub, pointHom_mk_Y, pointHom_mk_C_C,
+    have : pointHom Q hQ (CoordinateRing.YClass (W⁄K) (C b)) = 0 :=
+      (RingHom.mem_ker (f := (pointHom Q hQ).toRingHom)).mp
+        (by rw [hker']; exact Ideal.subset_span (Set.mem_insert_of_mem _ rfl))
+    rw [CoordinateRing.YClass, map_sub, map_sub, pointHom_mk_Y, pointHom_mk_C_C,
       sub_eq_zero] at this
     exact this
   apply hQK (.some a b hns)
@@ -949,7 +951,7 @@ theorem CoordinateRing.evalAt_XYIdeal {a b : K} (h : (W⁄K).Equation a b) :
   intro g hg
   rw [← RingHom.mem_ker]
   revert hg g
-  rw [← IsConcreteLE.le_iff, CoordinateRing.XYIdeal, Ideal.span_le]
+  rw [← IsMemLE.le_iff_mem_imp_mem, CoordinateRing.XYIdeal, Ideal.span_le]
   rintro g (rfl | rfl)
   · rw [SetLike.mem_coe, RingHom.mem_ker, CoordinateRing.XClass, CoordinateRing.evalAt_mk,
       evalEval_C, eval_sub, eval_X, eval_C, sub_self]
@@ -1046,7 +1048,7 @@ theorem Cong.pow {a a' : L} (h : v.Cong a a') (ha' : v a' ≤ 1) (n : ℕ) :
   | zero => simp only [pow_zero]; exact Cong.rfl
   | succ n ih =>
     rw [pow_succ, pow_succ]
-    exact ih.mul h (by rw [Valuation.map_pow]; exact pow_le_one' ha' n) ha'
+    exact ih.mul h (by rw [Valuation.map_pow]; exact pow_le_one ha' n) ha'
 
 theorem Cong.eq_of_eq_one {a a' : L} (h : v.Cong a a') (ha' : v a' = 1) : v a = 1 := by
   have : a = a' + (a - a') := by ring
@@ -1103,9 +1105,9 @@ theorem Cong.eval₂ (hf : ∀ c, v (f c) ≤ 1) {a a' : L} (h : v.Cong a a') (h
     exact ⟨hp.1.add hq.1, (v.map_add _ _).trans (max_le hp.2 hq.2)⟩
   | monomial n c =>
     rw [eval₂_monomial, eval₂_monomial]
-    have hpow : v (a' ^ n) ≤ 1 := by rw [Valuation.map_pow]; exact pow_le_one' ha' n
+    have hpow : v (a' ^ n) ≤ 1 := by rw [Valuation.map_pow]; exact pow_le_one ha' n
     exact ⟨(Cong.refl (f c)).mul (h.pow ha' n) (hf c) hpow,
-      by rw [Valuation.map_mul]; exact mul_le_one' (hf c) hpow⟩
+      by rw [Valuation.map_mul]; exact mul_le_one (hf c) hpow⟩
 
 theorem Cong.eval₂_eval₂ (hf : ∀ c, v (f c) ≤ 1) {a a' b b' : L} (ha : v.Cong a a') (ha' : v a' ≤ 1)
     (hb : v.Cong b b') (hb' : v b' ≤ 1) (p : K[X][X]) :
@@ -1118,9 +1120,9 @@ theorem Cong.eval₂_eval₂ (hf : ∀ c, v (f c) ≤ 1) {a a' b b' : L} (ha : v
   | monomial n q =>
     rw [eval₂_monomial, eval₂_monomial, coe_eval₂RingHom, coe_eval₂RingHom]
     have hq := Cong.eval₂ f hf ha ha' q
-    have hpow : v (b' ^ n) ≤ 1 := by rw [Valuation.map_pow]; exact pow_le_one' hb' n
+    have hpow : v (b' ^ n) ≤ 1 := by rw [Valuation.map_pow]; exact pow_le_one hb' n
     exact ⟨hq.1.mul (hb.pow hb' n) hq.2 hpow, by
-      rw [Valuation.map_mul]; exact mul_le_one' hq.2 hpow⟩
+      rw [Valuation.map_mul]; exact mul_le_one hq.2 hpow⟩
 
 end Eval
 
@@ -1170,7 +1172,7 @@ theorem valuation_map_le_of_valuation_le (ψ : K →+* K') (w : HeightOneSpectru
   have hx1 : w.valuation K x ≤ 1 :=
     hx.trans (by rw [← exp_zero, exp_le_exp, neg_nonpos]; exact Nat.cast_nonneg k)
   obtain ⟨n, d, hnd⟩ := exists_primeCompl_mul_eq_of_integer (v := w) x hx1
-  have hd : (d : R) ∉ w.asIdeal := d.2
+  have hd : (d : R) ∉ w.asIdeal := d.property
   have hwn : w.valuation K (algebraMap R K n) ≤ exp (-(k : ℤ)) := by
     rw [← hnd, map_mul, (valuation_eq_one_iff_notMem (K := K) w).mpr hd, mul_one]
     exact hx

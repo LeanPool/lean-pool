@@ -57,7 +57,7 @@ theorem exists_affine_approach_path {S : Type*} [TopologicalSpace S] {r : Set S}
     fun t ht => hinside _ (affine_approach_parameter_mem_Ico hh ht)
   have hmem : ∀ t : unitInterval, f (m t) ∈ r ∪ {v} := by
     intro t
-    rcases eq_or_lt_of_le t.2.2 with ht | ht
+    rcases eq_or_lt_of_le t.property.2 with ht | ht
     · have ht1 : t = 1 := Subtype.ext ht
       exact Or.inr (by simp [m, ht1, hfc])
     · exact Or.inl (hmR t ht)

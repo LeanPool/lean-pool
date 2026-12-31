@@ -146,12 +146,9 @@ theorem step_closure_mixed_term
     hsol haxi hχ hχs hρU hρ1 ht₀ hAcl hχA hAsub hbound hW
   obtain ⟨C0, hC0nn, hC0⟩ := exists_abs_integral_swirl_mul_dzChi_error_le
     hsol hχ hχs hρU hρ1 ht₀ hχA hMu hAsub hbound
-  set Cs1 : ℝ := Real.sqrt C1 with hCs1_def
-  set Cs2 : ℝ := Real.sqrt C2 with hCs2_def
-  have hCs1nn : 0 ≤ Cs1 := Real.sqrt_nonneg _
-  have hCs2nn : 0 ≤ Cs2 := Real.sqrt_nonneg _
-  set C₁ : ℝ := max Cs1 Cs2 with hC1_def
-  have hC₁nn : 0 ≤ C₁ := le_trans hCs1nn (le_max_left _ _)
+  set Cs1 : ℝ := Real.sqrt C1 with hCs1_def; set Cs2 : ℝ := Real.sqrt C2 with hCs2_def
+  have hCs1nn : 0 ≤ Cs1 := Real.sqrt_nonneg _; have hCs2nn : 0 ≤ Cs2 := Real.sqrt_nonneg _
+  set C₁ : ℝ := max Cs1 Cs2 with hC1_def; have hC₁nn : 0 ≤ C₁ := le_trans hCs1nn (le_max_left _ _)
   refine ⟨C0 + 1 / 8 + 4 * C₁ ^ 2, by positivity, fun t ht => ?_⟩
   have htmem : t ∈ Ioo (-1 : ℝ) 0 := ⟨lt_trans ht₀.1 ht.1, ht.2⟩
   have hWnn : 0 ≤ W t := le_trans (abs_nonneg _) (hW t ht 0 0 h0mem)
@@ -196,10 +193,8 @@ theorem step_closure_mixed_term
   have hsplit_pt : ∀ x : Vec3,
       u (meridional (polarR x) (x 2), t) 1 * mixedTermFactorDz u χ x t
         = errTerm x + f2 x * g2 x + f3 x * g3 x := by
-    intro x
-    rw [herr_def, hf2_def, hg2_def, hf3_def, hg3_def]
-    unfold mixedTermFactorDz
-    ring
+    intro x; rw [herr_def, hf2_def, hg2_def, hf3_def, hg3_def]
+    unfold mixedTermFactorDz; ring
   have hsplitInt : (∫ x : Vec3, u (meridional (polarR x) (x 2), t) 1
         * mixedTermFactorDz u χ x t)
       = (∫ x : Vec3, errTerm x) + (∫ x : Vec3, f2 x * g2 x) + ∫ x : Vec3, f3 x * g3 x := by
@@ -215,8 +210,7 @@ theorem step_closure_mixed_term
     abs_integral_mul_le_sqrt_mul_sqrt hMemF2 hMemG2
   have hCS3 : |∫ x : Vec3, f3 x * g3 x| ≤ Real.sqrt (∫ x : Vec3, f3 x ^ 2)
       * Real.sqrt (∫ x : Vec3, g3 x ^ 2) :=
-    abs_integral_mul_le_sqrt_mul_sqrt hMemF3 hMemG3
-  have hf2sq : (∫ x : Vec3, f2 x ^ 2)
+    abs_integral_mul_le_sqrt_mul_sqrt hMemF3 hMemG3; have hf2sq : (∫ x : Vec3, f2 x ^ 2)
       ≤ W t ^ 2 * C2 * (cutoffEnstrophyDissipation χ u t + 1) := hC2 t ht
   have hg2sq : (∫ x : Vec3, g2 x ^ 2) ≤ cutoffEnstrophy χ u t :=
     integral_sq_cutoff_mul_curlComp_two_rep_le haxi hu hχ hχs (hρU.trans hρ1) htmem
@@ -242,8 +236,7 @@ theorem step_closure_mixed_term
       rw [hCs2_def, show W t ^ 2 * C2 * (cutoffEnstrophyDissipation χ u t + 1)
           = W t ^ 2 * (C2 * (cutoffEnstrophyDissipation χ u t + 1)) by ring,
         Real.sqrt_mul (sq_nonneg (W t)), Real.sqrt_sq hWnn,
-        Real.sqrt_mul hC2nn]
-      ring
+        Real.sqrt_mul hC2nn]; ring
     rwa [heq] at hle
   have hsqrtG2 : Real.sqrt (∫ x : Vec3, g2 x ^ 2) ≤ Real.sqrt (cutoffEnstrophy χ u t) :=
     Real.sqrt_le_sqrt hg2sq
@@ -257,8 +250,7 @@ theorem step_closure_mixed_term
       rw [hCs1_def, show W t ^ 2 * C1 * (cutoffEnstrophy χ u t + 1)
           = W t ^ 2 * (C1 * (cutoffEnstrophy χ u t + 1)) by ring,
         Real.sqrt_mul (sq_nonneg (W t)), Real.sqrt_sq hWnn,
-        Real.sqrt_mul hC1nn]
-      ring
+        Real.sqrt_mul hC1nn]; ring
     rwa [heq] at hle
   have hsqrtG3 : Real.sqrt (∫ x : Vec3, g3 x ^ 2)
       ≤ Real.sqrt (cutoffEnstrophyDissipation χ u t) := Real.sqrt_le_sqrt hg3sq
@@ -318,8 +310,7 @@ theorem step_closure_mixed_term
         ≤ |(∫ x : Vec3, errTerm x) + (∫ x : Vec3, f2 x * g2 x)| + |∫ x : Vec3, f3 x * g3 x| :=
           abs_add_le _ _
       _ ≤ (|∫ x : Vec3, errTerm x| + |∫ x : Vec3, f2 x * g2 x|) + |∫ x : Vec3, f3 x * g3 x| := by
-          gcongr
-          exact abs_add_le _ _
+          gcongr; exact abs_add_le _ _
       _ ≤ C0 + C₁ * W t * Real.sqrt (cutoffEnstrophyDissipation χ u t + 1)
             * Real.sqrt (cutoffEnstrophy χ u t)
           + C₁ * W t * Real.sqrt (cutoffEnstrophy χ u t + 1)
@@ -331,7 +322,6 @@ theorem step_closure_mixed_term
         + C₁ * W t * Real.sqrt (cutoffEnstrophy χ u t + 1)
           * Real.sqrt (cutoffEnstrophyDissipation χ u t) := by
     rw [hIBP]; exact hIfinal
-  have hfinal := mixed_term_bound_of_cauchy_schwarz hC0nn hMnn hYnn hIabs
-  exact hfinal
+  have hfinal := mixed_term_bound_of_cauchy_schwarz hC0nn hMnn hYnn hIabs; exact hfinal
 
 end CIV

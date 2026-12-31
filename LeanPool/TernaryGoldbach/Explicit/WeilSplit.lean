@@ -234,7 +234,7 @@ theorem norm_WH_le_lor_sq {ℓ : ℝ} (hℓ0 : 0 < ℓ) (hℓ1 : ℓ ≤ 1) {m :
     have : 1 ≤ Real.exp (ℓ * |s.re - 1 / 2|) := Real.one_le_exp (by positivity)
     linarith
   have hEm : E ^ (2 * m) = 4 ^ m * Real.exp (2 * m * ℓ * |s.re - 1 / 2|) := by
-    rw [hE, mul_pow, ← Real.exp_nat_mul, pow_mul]; norm_num; ring_nf
+    rw [hE, mul_pow, ← Real.exp_natCast_mul, pow_mul]; norm_num; ring_nf
   rw [← hEm]
   have hEm0 : 0 ≤ E ^ (2 * m) := by positivity
   rcases le_or_gt |s.im - T| 1 with hu | hu

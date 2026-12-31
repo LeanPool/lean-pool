@@ -57,7 +57,7 @@ theorem measurable_hairerIPsiRecentred_uncurry (N : ℕ) (hξ : IsRegularisedNoi
 
 /-- **`q`-th moment of `Q_t Π_x I(Ψ) (x)`.** -/
 theorem regPi_iPsi_lintegral_enorm_pow_le (N : ℕ) {ρ : ℝ × (Fin 3 → ℝ) → ℝ}
-    (hρ : IsMollifier ρ) (κ : Kappa) {κbar : ℝ} (hκb0 : 0 ≤ κbar) (hκb : κbar ≤ κ.1 / 2)
+    (hρ : IsMollifier ρ) (κ : Kappa) {κbar : ℝ} (hκb0 : 0 ≤ κbar) (hκb : κbar ≤ κ.val / 2)
     {q : ℕ} (hq : 1 ≤ q) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω}
       {W : (SpaceTime → ℝ) → Ω → ℝ} {ε : ℝ} {ξ : Ω → SpaceTime → ℝ}
@@ -70,8 +70,8 @@ theorem regPi_iPsi_lintegral_enorm_pow_le (N : ℕ) {ρ : ℝ × (Fin 3 → ℝ)
           ENNReal.ofReal (C * t ^ (((phi43RegularityStructure κ).deg Symbol.iPsi + κbar) /
             parabolicSemigroup.order)) ^ q := by
   obtain ⟨C₀, hC₀, h⟩ := hairerIPsiRecentred_lintegral_enorm_pow_le_all.{u} N hρ κ hκb0 hκb hq
-  have hk0 := κ.2.1
-  have hk1 := κ.2.2
+  have hk0 := κ.property.1
+  have hk1 := κ.property.2
   have hs : 0 ≤ homogeneity κ .iPsi + κbar := by
     simp only [homogeneity]; linarith
   have hsm : homogeneity κ .iPsi + κbar ≤ 4 := by
@@ -94,7 +94,7 @@ theorem regPi_iPsi_lintegral_enorm_pow_le (N : ℕ) {ρ : ℝ × (Fin 3 → ℝ)
 /-- **Two-model difference of `Q_t Π_x I(Ψ) (x)`.** -/
 theorem regPi_iPsi_sub_lintegral_enorm_pow_le (N : ℕ) {ρ ρ' : ℝ × (Fin 3 → ℝ) → ℝ}
     (hρ : IsMollifier ρ) (hρ' : IsMollifier ρ') (κ : Kappa) {κbar θ : ℝ} (hκb0 : 0 ≤ κbar)
-    (hθ : 0 < θ) (hθκ : θ < κ.1 - κbar) {q : ℕ} (hq : 1 ≤ q) :
+    (hθ : 0 < θ) (hθκ : θ < κ.val - κbar) {q : ℕ} (hq : 1 ≤ q) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω}
       {W : (SpaceTime → ℝ) → Ω → ℝ} {ε ε' : ℝ} {ξ ξ' : Ω → SpaceTime → ℝ}
       {Cst Cst' : RenormalisationConstants},
@@ -112,8 +112,8 @@ theorem regPi_iPsi_sub_lintegral_enorm_pow_le (N : ℕ) {ρ ρ' : ℝ × (Fin 3 
               parabolicSemigroup.order)) ^ q := by
   obtain ⟨C₀, hC₀, h⟩ := hairerIPsiRecentred_sub_lintegral_enorm_pow_le_all.{u} N hρ hρ' κ hκb0
     hθ hθκ hq
-  have hk0 := κ.2.1
-  have hk1 := κ.2.2
+  have hk0 := κ.property.1
+  have hk1 := κ.property.2
   have hs : 0 ≤ homogeneity κ .iPsi + κbar := by
     simp only [homogeneity]; linarith
   have hsm : homogeneity κ .iPsi + κbar ≤ 4 := by

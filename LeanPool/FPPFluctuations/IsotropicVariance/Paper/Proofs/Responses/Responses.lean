@@ -46,8 +46,8 @@ lemma blockGain_le_of_profiles (X : Setting m) (b n W : ℝ) (i : ℕ) (j k : Fi
     X.blockGain b n W i j k c c' ≤ max a 0 + max a' 0 := by
   refine Real.iSup_le (fun u => Real.iSup_le (fun v => ?_) (by positivity)) (by positivity)
   apply max_le _ (by positivity)
-  have h := abs_le.1 (ha u u.2 v v.2)
-  have h' := abs_le.1 (ha' u u.2 v v.2)
+  have h := abs_le.1 (ha u u.property v v.property)
+  have h' := abs_le.1 (ha' u u.property v v.property)
   linarith only [h.1, h'.2, le_max_left a 0, le_max_left a' 0]
 
 /-- A real square is the sum of the squares of its positive and negative parts. -/

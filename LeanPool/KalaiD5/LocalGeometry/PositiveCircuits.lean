@@ -87,7 +87,7 @@ theorem IsPosCircuit.image_val {γ : ι → V} {s : Set ι} [Fintype s] {S : Set
     · have : ν j = 0 := by simp [ν, hj]
       simp only [this, ne_eq, not_true_eq_false, false_iff, not_exists, not_and]
       rintro x - rfl
-      exact hj x.2
+      exact hj x.property
   · rw [sum_eq_sum_subtype (s := s) (fun j hj => by simp [ν, hj])]
     have : ∀ j : s, ν j • γ j = μ j • γ j := fun j => by rw [hν]
     simp only [this]
@@ -118,7 +118,7 @@ theorem minimal_isPosCircuit_image_val {γ : ι → V} {s : Set ι} [Fintype s] 
   refine ⟨h.1.image_val, fun T hT hTS => ?_⟩
   have hTs : T ⊆ s := fun x hx => by
     obtain ⟨y, -, rfl⟩ := hTS hx
-    exact y.2
+    exact y.property
   have hsub : Subtype.val ⁻¹' T ⊆ S := by
     intro y hy
     obtain ⟨z, hz, hzy⟩ := hTS hy

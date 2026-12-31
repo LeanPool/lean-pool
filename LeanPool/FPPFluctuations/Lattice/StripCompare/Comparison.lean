@@ -100,7 +100,7 @@ tests in a box of radius proportional to `n`, or failed connections to one of th
 theorem exists_stripCompare_measure_add_radius_le (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hW : AssumptionW 1 F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
-    (hS : StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1}) {α : ℝ} (hα : 0 < α) (hα₁ : α ≤ 1)
+    (hS : StrictConvex ℝ {x : Pt 1 | μ.val x ≤ 1}) {α : ℝ} (hα : 0 < α) (hα₁ : α ≤ 1)
     (hC1 : IsC1HolderOnCircle μ α) (L : ℝ) (hL : 0 < L) :
     ∃ R₀ A D c : ℝ, 1 ≤ R₀ ∧ 0 < A ∧ 0 < D ∧ 0 < c ∧
       ∀ (R : ℝ), R₀ ≤ R → ∀ (n : ℕ), 2 ≤ n → ∀ a i z : ℤ, |(z : ℝ) - i| ≤ L * n →
@@ -138,7 +138,7 @@ theorem exists_stripCompare_measure_add_radius_le (F : Measure ℝ≥0) [IsProba
     walkCost ω p = passageTime ω x y ∧ p.length ≤ M * n}
   let T : Set (Config 1) := {ω | ∃ u ∈ S, ∃ v ∈ S,
     K * (max R ‖point v - point u‖) ^ (3 / 4 : ℝ) <
-      |(passageTime ω u v : ℝ) - μ.1 (point v - point u)|}
+      |(passageTime ω u v : ℝ) - μ.val (point v - point u)|}
   let E (v : Vertex 1) : Set (Config 1) := {ω | ∃ u ∈ S, InStrip a (a + n) u ∧
     ‖point u - point v‖ ≤ R ∧ ENNReal.ofReal (A * R) < stripTime a (a + n) ω v u}
   have hG := hloc P hP n a i z hs
@@ -155,7 +155,7 @@ theorem exists_stripCompare_measure_add_radius_le (F : Measure ℝ≥0) [IsProba
     have hmem {u : Vertex 1} (hu : u ∈ p.support) : u ∈ S :=
       stripCompare_mem_box ((norm_point_sub_le_length_of_mem p hu).trans (by exact_mod_cast hlen))
     have hlocal (u v : Vertex 1) (hu : u ∈ S) (hv : v ∈ S) :
-        |(passageTime ω u v : ℝ) - μ.1 (point v - point u)| ≤
+        |(passageTime ω u v : ℝ) - μ.val (point v - point u)| ≤
           K * (max R ‖point v - point u‖) ^ (3 / 4 : ℝ) :=
       le_of_not_gt fun h => hgood.1.2 ⟨u, hu, v, hv, h⟩
     obtain ⟨hxy, hleft, hright⟩ := stripCompare_face_displacements hL (by omega : 0 < n) hs

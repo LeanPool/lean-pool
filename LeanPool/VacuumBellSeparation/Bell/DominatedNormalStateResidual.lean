@@ -23,24 +23,24 @@ open scoped ComplexOrder Topology
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
 theorem stateFunctional_real_tendsto_of_normal (M : VonNeumannAlgebra H)
-    (φ : StateSpace M) (hn : IsNormalFunctional M φ.1)
+    (φ : StateSpace M) (hn : IsNormalFunctional M φ.val)
     {s : Set M.toStarSubalgebra} (hs : s.Nonempty) (hd : DirectedOn (· ≤ ·) s)
     (hp : ∀ X ∈ s, 0 ≤ X) {X : M.toStarSubalgebra} (hX : IsLUB s X) :
-    Tendsto (fun i : s => (φ.1 i.1).re) atTop (𝓝 (φ.1 X).re) := by
-  obtain ⟨p, hp1, he⟩ := φ.2
+    Tendsto (fun i : s => (φ.val i.val).re) atTop (𝓝 (φ.val X).re) := by
+  obtain ⟨p, hp1, he⟩ := φ.property
   have hn' : IsNormalFunctional M p := by
     simpa only [IsNormalFunctional, he] using hn
   simpa only [he] using positiveFunctional_real_tendsto_of_normal M p hn' hs hd hp hX
 
 theorem dominatedStateResidual_isNormal (M : VonNeumannAlgebra H)
-    (ω φ : StateSpace M) (hnω : IsNormalFunctional M ω.1)
-    (hnφ : IsNormalFunctional M φ.1) {t : ℝ} (ht1 : t < 1)
-    (hdom : ∀ T : M.toStarSubalgebra, 0 ≤ T → t • φ.1 T ≤ ω.1 T) :
+    (ω φ : StateSpace M) (hnω : IsNormalFunctional M ω.val)
+    (hnφ : IsNormalFunctional M φ.val) {t : ℝ} (ht1 : t < 1)
+    (hdom : ∀ T : M.toStarSubalgebra, 0 ≤ T → t • φ.val T ≤ ω.val T) :
     IsNormalFunctional M (dominatedStateResidual M ω φ t) := by
   intro s hs hd hp X hX
   let : Nonempty s := hs.to_subtype
   let : IsDirectedOrder s := hd.isDirectedOrder
-  have hlim : Tendsto (fun i : s => (dominatedStateResidual M ω φ t i.1).re) atTop
+  have hlim : Tendsto (fun i : s => (dominatedStateResidual M ω φ t i.val).re) atTop
       (𝓝 (dominatedStateResidual M ω φ t X).re) := by
     simpa only [dominatedStateResidual, smul_apply,
       sub_apply, Complex.smul_re, Complex.sub_re, smul_eq_mul] using
@@ -55,16 +55,16 @@ theorem dominatedStateResidual_isNormal (M : VonNeumannAlgebra H)
     rw [he Y, he X] at hle
     exact hle
   · intro r hr
-    exact le_of_tendsto hlim (Eventually.of_forall fun i : s => hr ⟨i.1, i.2, rfl⟩)
+    exact le_of_tendsto hlim (Eventually.of_forall fun i : s => hr ⟨i.val, i.property, rfl⟩)
 
 theorem jointBellCorrelation_maximal_normal_of_dominated (A B : VonNeumannAlgebra H)
     (hcomm : Commuting A B) (ω φ : NormalStateSpace (jointAlgebra A B))
-    (hmax : jointBellCorrelation A B ω.1 = Real.sqrt 2)
+    (hmax : jointBellCorrelation A B ω.val = Real.sqrt 2)
     {t : ℝ} (ht : 0 < t) (ht1 : t < 1)
     (hdom : ∀ T : (jointAlgebra A B).toStarSubalgebra,
-      0 ≤ T → t • φ.1 T ≤ ω.1 T) :
-    jointBellCorrelation A B φ.1 = Real.sqrt 2 :=
-  jointBellCorrelation_maximal_of_dominated A B hcomm ⟨ω.1, ω.2.1⟩ ⟨φ.1, φ.2.1⟩
+      0 ≤ T → t • φ.val T ≤ ω.val T) :
+    jointBellCorrelation A B φ.val = Real.sqrt 2 :=
+  jointBellCorrelation_maximal_of_dominated A B hcomm ⟨ω.val, ω.property.1⟩ ⟨φ.val, φ.property.1⟩
     hmax ht ht1 hdom
 
 end VacuumBellSeparation.Bipartite.HC00

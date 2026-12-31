@@ -42,7 +42,7 @@ def of (x : Plane) : Momentum :=
 instance : Zero Momentum := ⟨of 0⟩
 
 /-- Extended real coordinate: pairing with a site `u`. -/
-def coord (P : Momentum) : Plane → EReal := P.1
+def coord (P : Momentum) : Plane → EReal := P.val
 
 /-- Horizontal coordinate. -/
 abbrev s (P : Momentum) : EReal := P.coord (EuclideanSpace.single 0 1)

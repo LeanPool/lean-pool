@@ -167,8 +167,8 @@ section LatticeDependence
 variable {L L' : PeriodPair}
 
 private def latticeEquivOfEq (h : L.lattice = L'.lattice) : L.lattice ≃ L'.lattice where
-  toFun l := ⟨(l : ℂ), h ▸ l.2⟩
-  invFun l := ⟨(l : ℂ), h.symm ▸ l.2⟩
+  toFun l := ⟨(l : ℂ), h ▸ l.property⟩
+  invFun l := ⟨(l : ℂ), h.symm ▸ l.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
 
@@ -487,7 +487,7 @@ theorem kw_phiTau_range (τ : ℍ) :
   ext z
   simp only [AddMonoidHom.mem_range, Submodule.mem_toAddSubgroup]
   refine ⟨?_, fun hz => ⟨(ofTau τ).latticeEquivProd ⟨z, hz⟩, ?_⟩⟩
-  · rintro ⟨p, rfl⟩; exact ((ofTau τ).latticeEquivProd.symm p).2
+  · rintro ⟨p, rfl⟩; exact ((ofTau τ).latticeEquivProd.symm p).property
   · change ((ofTau τ).latticeEquivProd.symm ((ofTau τ).latticeEquivProd ⟨z, hz⟩) : ℂ) = z
     rw [LinearEquiv.symm_apply_apply]
 
@@ -704,7 +704,7 @@ theorem kw_surgehgf4_qtzz_psi_surjective
   refine (QuotientAddGroup.mk'_surjective _).comp fun l => ?_
   have hαl : ((α : ℂ) * (l : ℂ)) ∈ (ofTau τ).lattice.toAddSubgroup := by
     rw [← hlat]
-    exact (mem_scale_lattice_iff L α).mpr ⟨l, l.2, rfl⟩
+    exact (mem_scale_lattice_iff L α).mpr ⟨l, l.property, rfl⟩
   obtain ⟨p, hp⟩ := (kw_phiTau_range τ ▸ hαl : ((α : ℂ) * (l : ℂ)) ∈ (kw_phiTau τ).range)
   refine ⟨p, Subtype.ext ?_⟩
   rw [kw_surgehgf4_qtzz_psi₀_apply, hp, inv_mul_cancel_left₀ α.ne_zero]

@@ -177,7 +177,7 @@ theorem termSupport_subset_tupleSupport {α : Type u} (t : α → SupportTerm la
   Set.subset_iUnion (fun a => termSupport (t a)) a
 
 theorem mk_termSupport_lt_aleph0 (t : SupportTerm lab arity I) : #(termSupport t) < aleph0 :=
-  (Set.finite_range t.pos).lt_aleph0
+  (Set.finite_range t.pos).mk_lt_aleph0
 
 /-- A list of at most `σ` terms uses at most `max ℵ₀ σ` positions. -/
 theorem mk_tupleSupport_le {α : Type u} {σ : Cardinal.{u}} (hσ : #α ≤ σ)

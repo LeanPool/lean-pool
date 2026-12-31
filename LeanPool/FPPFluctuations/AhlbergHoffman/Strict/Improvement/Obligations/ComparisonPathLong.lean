@@ -73,7 +73,7 @@ theorem comparisonPath_long
     proxy_path P F hPF p hp hMoment hAtom μ hμ
   obtain ⟨w, hw, -, hlip⟩ := meanPassage_lipschitz P F hPF p hp hMoment hAtom μ hμ
   have heh := ComparisonPathLongAux.endpoint_contact f he
-  have heμ : μ.1 e = 1 := by
+  have heμ : μ.val e = 1 := by
     rcases he with rfl | rfl
     · exact f.norm_a
     · exact f.norm_b
@@ -92,7 +92,7 @@ theorem comparisonPath_long
   have hε : 0 < ε := by dsimp [ε]; positivity
   obtain ⟨R₀, hR₀⟩ := hsmall ε hε
   have hlim := floorMean_tendsto P F hPF p hp hMoment hAtom μ hμ ((n : ℝ) • e)
-  have hμe : μ.1 ((n : ℝ) • e) = (n : ℝ) := by
+  have hμe : μ.val ((n : ℝ) • e) = (n : ℝ) := by
     rw [map_smul_eq_mul, Real.norm_eq_abs, abs_of_pos hn, heμ, mul_one]
   rw [hμe] at hlim
   obtain ⟨N₀, hN₀⟩ := ComparisonPathLongAux.mean_approx hw

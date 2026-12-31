@@ -173,7 +173,7 @@ theorem exists_orientation_of_colorable (G : SimpleGraph V) (k : ℕ) (h : G.Col
     | succ n =>
     have hmono : StrictMono (fun i : Fin (n + 1) => c (f i)) := by
       refine Fin.strictMono_iff_lt_succ.2 fun i => ?_
-      have := hf.2 i.1 (by omega)
+      have := hf.2 i.val (by omega)
       exact this.2
     simpa using Fintype.card_le_of_injective _ hmono.injective
 

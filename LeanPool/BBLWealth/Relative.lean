@@ -79,7 +79,7 @@ lemma tendsto_log_div_of_bounds {W : ℕ → ℝ} {lam : ℝ} (hlam : 0 < lam)
     have hev := (tendsto_order.1 hlim).1 (a - a') (by simp only [a']; linarith)
     filter_upwards [hn, hev, eventually_gt_atTop 0] with n hn hev hn0
     have hnpos : (0 : ℝ) < n := Nat.cast_pos.2 hn0
-    rw [hq, ← exp_nat_mul] at hn
+    rw [hq, ← exp_natCast_mul] at hn
     have h1 : log c + n * a' ≤ log (W n) := by
       have := log_le_log (by positivity) hn
       rwa [log_mul hc.ne' (exp_pos _).ne', log_exp] at this

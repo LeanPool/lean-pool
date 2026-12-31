@@ -61,8 +61,8 @@ theorem metric_lowerDeficit_mean
       ∫⁻ ω, ⨆ xy : {xy : MetricGraphPoint × MetricGraphPoint //
             (∀ i : Fin 2, |xy.1.val i - a i| ≤ C₁ * n) ∧ (∀ i : Fin 2, |xy.2.val i - a i| ≤ C₁ *
             n)},
-          ENNReal.ofReal (μ.1 (xy.1.2.val - xy.1.1.val) -
-            (metricGraphPassageTime ω xy.1.1 xy.1.2 : ℝ)) ∂P ≤
+          ENNReal.ofReal (μ.val (xy.val.2.val - xy.val.1.val) -
+            (metricGraphPassageTime ω xy.val.1 xy.val.2 : ℝ)) ∂P ≤
         ENNReal.ofReal (C * (n : ℝ) ^ (9 / 10 : ℝ)) := by
   exact MetricLowerDeficitMeanAux.main P F hPF p hp hMoment hAtom μ hμ C₁ hC₁
 

@@ -225,7 +225,7 @@ theorem W3_extendPair_mem {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → ℝ)
       (Fin n → ℝ)) r).comap
         ((w3ExtendPair Ω r).toLinearMap ∘ₗ (sobolevSubmodule Ω r).subtype) := by
     refine Submodule.topologicalClosure_minimal _ ?_
-      (hc.preimage ((w3ExtendPair Ω r).continuous.comp continuous_subtype_val))
+      (hc.preimage ((w3ExtendPair Ω r).continuous.comp continuous_subtypeVal))
     rw [Submodule.span_le]
     rintro w ⟨φ, hφ, hφc, hs, hv, hg⟩
     exact W3_extendPair_mem_of_test Ω r w φ hφ hφc hs hv hg
@@ -244,7 +244,7 @@ theorem exists_zeroExtension {n : ℕ} (Ω : TopologicalSpace.Opens (Fin n → �
   refine ⟨{ ((w3ExtendPair Ω r).toLinearMap ∘ₗ (sobolevSubmodule Ω r).subtype ∘ₗ
       (zeroTraceSubspace Ω r).subtype).codRestrict
         (sobolevSubmodule (⊤ : TopologicalSpace.Opens (Fin n → ℝ)) r)
-        (fun u => W3_extendPair_mem Ω r u u.2) with
+        (fun u => W3_extendPair_mem Ω r u u.property) with
       norm_map' := fun u => (w3ExtendPair Ω r).norm_map _ }, fun u => ⟨?_, ?_⟩⟩
   · exact W3_ae_top (W3_coeFn_extend Ω.isOpen.measurableSet (W3_restrict_top Ω)
       (u : SobolevSpace Ω r).value)

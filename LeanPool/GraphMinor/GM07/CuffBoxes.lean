@@ -115,7 +115,7 @@ theorem IsBoxSystem.exists_homotopy [Finite ι] [T2Space S] (h : IsBoxSystem φ)
     generalize hx.choose = i₀ at hs ⊢
     obtain ⟨p', hp', he⟩ := hs
     rw [← he, (hθ _).2 hp']
-    exact h.well_defined hr hp' hp he τ τ.2.1 τ.2.2
+    exact h.well_defined hr hp' hp he τ τ.property.1 τ.property.2
   have hoff : ∀ x τ, (∀ i, x ∉ φ i '' cuffBox) → Ψ (τ, x) = x := fun x τ hx => by
     have : ¬ ∃ i, x ∈ φ i '' cuffBox := by
       push Not
@@ -159,10 +159,11 @@ theorem IsBoxSystem.exists_homotopy [Finite ι] [T2Space S] (h : IsBoxSystem φ)
             := (hθ i).1.comp continuousOn_snd fun q hq => hq.2
           have h3 : ContinuousOn (fun q : unitInterval × S => r i (θ i q.2)) (univ ×ˢ
             (φ i '' cuffBox)) := (hr.cont i).comp h2 fun q hq => hθm _ hq.2
-          refine (h.cont i).comp ?_ fun q hq => boxLine_mem q.1.2.1 q.1.2.2 (hθm _ hq.2) (hr.maps i
+          refine (h.cont i).comp ?_ fun q hq => boxLine_mem q.1.property.1 q.1.property.2
+              (hθm _ hq.2) (hr.maps i
             (hθm _ hq.2))
           have hτ : ContinuousOn (fun q : unitInterval × S => (q.1 : ℝ)) (univ ×ˢ (φ i '' cuffBox))
-            := (continuous_subtype_val.comp continuous_fst).continuousOn
+            := (continuous_subtypeVal.comp continuous_fst).continuousOn
           simp only [boxLine]
           exact ((continuousOn_const.sub hτ).mul h2.fst |>.add (hτ.mul h3.fst)).prodMk
             ((continuousOn_const.sub hτ).mul h2.snd |>.add (hτ.mul h3.snd))

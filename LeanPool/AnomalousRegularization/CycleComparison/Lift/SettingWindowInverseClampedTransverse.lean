@@ -109,10 +109,10 @@ theorem setting_window_transverse_field_inverse_exists
     intro t ht
     simpa only [fc, Set.projIcc_of_mem P.window ht] using hf t ht
   obtain ⟨c, hc⟩ := setting_transverse_field_inverse_exists P q hq fc hf'
-    (fun t ht X z s => hft _ (Set.projIcc a b P.window t).2 X z s) hfm
-    (fun t _ X n z => hper _ (Set.projIcc a b P.window t).2 X n z)
-    (fun t _ X => hcenter _ (Set.projIcc a b P.window t).2 X)
-    S hS (fun j hj t _ X z => hb j hj _ (Set.projIcc a b P.window t).2 X z) X
+    (fun t ht X z s => hft _ (Set.projIcc a b P.window t).property X z s) hfm
+    (fun t _ X n z => hper _ (Set.projIcc a b P.window t).property X n z)
+    (fun t _ X => hcenter _ (Set.projIcc a b P.window t).property X)
+    S hS (fun j hj t _ X z => hb j hj _ (Set.projIcc a b P.window t).property X z) X
   refine ⟨c, cellFieldInverse_source_congr_on _ Q.v q a b 0
     (fun t z => fc t X z) (fun t z => f t X z) c ?_ hc⟩
   intro t ht
@@ -219,7 +219,7 @@ theorem cellFieldInverse_window_source_box_reserve (p q sZ : ℕ) (hq : 2 ≤ q)
     (fun l X => clamped_linear_profile_joint_measurable p q a b hab par.rev f hf hfm l X)
     (fun l t X => clamped_linear_profile_fast_reserve p q a b hab par.rev f hf l t X)
     (fun t X => cell_periodic_linear_profile par.rev _
-      (hper _ (Set.projIcc a b hab t).2 X))
+      (hper _ (Set.projIcc a b hab t).property X))
     (fun l i hi t z => clamped_linear_profile_slow_reserve p q i hi a b hab par.rev
       f hf l t z) (fun l s i => S s i * ‖l‖)
     (fun l s hs i hi => mul_nonneg (hS s hs i hi) (norm_nonneg l))
@@ -231,8 +231,8 @@ theorem cellFieldInverse_window_source_box_reserve (p q sZ : ℕ) (hq : 2 ≤ q)
     ?_ t ht
   intro l t X
   exact transverse_profile_fourier_centered par (Icc a b) f hft _
-    (Set.projIcc a b hab t).2 X ((hf _ (Set.projIcc a b hab t).2).1 X).continuous
-    (hcenter _ (Set.projIcc a b hab t).2 X) l
+    (Set.projIcc a b hab t).property X ((hf _ (Set.projIcc a b hab t).property).1 X).continuous
+    (hcenter _ (Set.projIcc a b hab t).property X) l
 end
 
 /-! Actual weak cell inverses inherit grading from source reserves only on the original window. -/
@@ -286,7 +286,7 @@ theorem cellFieldInverse_window_source_graded_mixed_bound (p q sZ δ r j : ℕ) 
     (fun l X => clamped_linear_profile_joint_measurable p q a b hab par.rev f hf hfm l X)
     (fun l t X => clamped_linear_profile_fast_reserve p q a b hab par.rev f hf l t X)
     (fun t X => cell_periodic_linear_profile par.rev _
-      (hper _ (Set.projIcc a b hab t).2 X))
+      (hper _ (Set.projIcc a b hab t).property X))
     (fun l i hi t z => clamped_linear_profile_slow_reserve p q i hi a b hab par.rev
       f hf l t z) S hS
     (fun l s hs i hi t z X => clamped_linear_profile_mixed_bound p q s i δ hs hi
@@ -294,8 +294,8 @@ theorem cellFieldInverse_window_source_graded_mixed_bound (p q sZ δ r j : ℕ) 
     ?_ t ht X z
   intro l t X
   exact transverse_profile_fourier_centered par (Icc a b) f hft _
-    (Set.projIcc a b hab t).2 X ((hf _ (Set.projIcc a b hab t).2).1 X).continuous
-    (hcenter _ (Set.projIcc a b hab t).2 X) l
+    (Set.projIcc a b hab t).property X ((hf _ (Set.projIcc a b hab t).property).1 X).continuous
+    (hcenter _ (Set.projIcc a b hab t).property X) l
 end
 
 /-! The actual inverse is linear in a common source budget and preserves its degree at all reserved
@@ -431,15 +431,15 @@ theorem CellInverseParameterData.profile_dual_clamped_measurable
     0 (Nat.zero_le q) (z par.rev)
   simp only [iteratedDeriv_zero] at hcont
   have hm := (hcont.comp_continuous
-    (continuous_projIcc (a := a) (b := b) (h := hab)).subtype_val
-    (fun t => (Set.projIcc a b hab t).2)).measurable
+    (continuous_projIcc (a := a) (b := b) (h := hab)).subtypeVal
+    (fun t => (Set.projIcc a b hab t).property)).measurable
   have he : (fun t => ((l (c (Set.projIcc a b hab t) X z) : ℝ) : ℂ)) =
       fun t => profileCellResponse g F a (Set.projIcc a b hab t) (z par.rev) := by
     funext t
     exact congrFun (cellFieldInverse_dual_eq_profileResponse (fun t => G t X) (data.metric X)
       drift W data.drift_measurable data.drift_bound par data.transverse (fun t => f t X)
       (fun t => c t X) sZ a b hab (hc X) l hfm q hq C hC hf hper hfb
-      _ (Set.projIcc a b hab t).2) z
+      _ (Set.projIcc a b hab t).property) z
   change Measurable (fun t => profileCellResponse g F a (Set.projIcc a b hab t) (z par.rev)) at hm
   rw [← he] at hm
   have hr := Complex.reCLM.continuous.measurable.comp hm
@@ -519,7 +519,7 @@ theorem CellInverseParameterData.window_clamped_dual_measurable
   have hp' (t : ℝ) (_ : t ∈ Icc a b) : Function.Periodic (fun x => ((l (F t X x) : ℝ) : ℂ)) 1 := by
     intro x
     exact congrArg (fun y => ((l y : ℝ) : ℂ))
-      (cell_periodic_linear_profile par.rev _ (hper _ (Set.projIcc a b hab t).2 X) x)
+      (cell_periodic_linear_profile par.rev _ (hper _ (Set.projIcc a b hab t).property X) x)
   apply data.profile_dual_clamped_measurable sZ q hq a b hab F c hi l X z hmeas
     (fun t _ => hfast t) hp' (fun j => S j * ‖l‖)
     (fun j hj => mul_nonneg (hS j hj) (norm_nonneg l))
@@ -558,7 +558,7 @@ theorem setting_inverse_parameter_data (p : ℕ) (hp : p ≤ qs) (W : ℝ)
   dsimp only at hdata
   refine ⟨setting_cell_metric P,
     localCellDrift_measurable a b P.window Q.v (setting_drift_continuous P) P.v_meas,
-    fun t z => hW _ (Set.projIcc a b P.window t).2 z,
+    fun t z => hW _ (Set.projIcc a b P.window t).property z,
     fun t z => setting_transverse_drift_zero P _ z,
     hdata.1, ?_, by norm_num, hdata.2.1, hdata.2.2.1, hdata.2.2.2.1, hdata.2.2.2.2⟩
   rw [P.lam_eq]
@@ -657,12 +657,12 @@ theorem setting_window_inverse_clamped_source_graded_bound (p q sZ δ r j : ℕ)
     rw [Set.projIcc_of_mem P.window ht]
   have htrans : IsTransverseOn par (Icc a b) F := by
     intro t _ X z s
-    exact hft _ (Set.projIcc a b P.window t).2 X z s
+    exact hft _ (Set.projIcc a b P.window t).property X z s
   exact setting_window_inverse_uniform_graded_bound P p q sZ δ r j hp hq hr hj F c hlocal
-    (fun t _ => hf _ (Set.projIcc a b P.window t).2) htrans hfm
-    (fun t _ X n z => hper _ (Set.projIcc a b P.window t).2 X n z)
-    (fun t _ X => hcenter _ (Set.projIcc a b P.window t).2 X) C hC
-    (fun r hr j hj t _ X z => hfb r hr j hj _ (Set.projIcc a b P.window t).2 X z) t ht X z
+    (fun t _ => hf _ (Set.projIcc a b P.window t).property) htrans hfm
+    (fun t _ X n z => hper _ (Set.projIcc a b P.window t).property X n z)
+    (fun t _ X => hcenter _ (Set.projIcc a b P.window t).property X) C hC
+    (fun r hr j hj t _ X z => hfb r hr j hj _ (Set.projIcc a b P.window t).property X z) t ht X z
 end
 
 /-! Original setting data give ambient rectangular regularity for genuine graded sources. -/
@@ -739,15 +739,15 @@ theorem CellInverseParameterData.window_clamped_transverse
     rw [Set.projIcc_of_mem hab ht]
   apply cellFieldInverse_window_source_transverse 0 q sZ hq G data.metric drift W
     data.drift_measurable data.drift_bound par data.transverse F c a b hab hi 1
-    (fun t _ => hf _ (Set.projIcc a b hab t).2)
-    (fun t _ X z s => hft _ (Set.projIcc a b hab t).2 X z s)
-    hfm (fun t _ X n z => hper _ (Set.projIcc a b hab t).2 X n z)
+    (fun t _ => hf _ (Set.projIcc a b hab t).property)
+    (fun t _ X z s => hft _ (Set.projIcc a b hab t).property X z s)
+    hfm (fun t _ X n z => hper _ (Set.projIcc a b hab t).property X n z)
     (fun _ j => S j) (fun _ _ j hj => hS j hj)
   intro r hr j hj t _ X z
   have hr0 : r = 0 := by omega
   subst r
   simpa only [norm_iteratedFDeriv_zero, pow_zero, mul_one] using
-    hb j hj _ (Set.projIcc a b hab t).2 X z
+    hb j hj _ (Set.projIcc a b hab t).property X z
 end
 
 /-! Original window data give measurable clamped representatives of genuine inverse fields. -/
@@ -830,12 +830,12 @@ theorem setting_window_inverse_clamped_source_box_reserve (p q sZ δ : ℕ)
     rw [Set.projIcc_of_mem P.window ht]
   have htrans : IsTransverseOn par (Icc a b) F := by
     intro t _ X z s
-    exact hft _ (Set.projIcc a b P.window t).2 X z s
+    exact hft _ (Set.projIcc a b P.window t).property X z s
   exact setting_window_inverse_box_reserve P p q sZ δ hp hq F c hlocal
-    (fun t _ => hf _ (Set.projIcc a b P.window t).2) htrans hfm
-    (fun t _ X n z => hper _ (Set.projIcc a b P.window t).2 X n z)
-    (fun t _ X => hcenter _ (Set.projIcc a b P.window t).2 X) C hC
-    (fun r hr j hj t _ X z => hfb r hr j hj _ (Set.projIcc a b P.window t).2 X z) t ht
+    (fun t _ => hf _ (Set.projIcc a b P.window t).property) htrans hfm
+    (fun t _ X n z => hper _ (Set.projIcc a b P.window t).property X n z)
+    (fun t _ X => hcenter _ (Set.projIcc a b P.window t).property X) C hC
+    (fun r hr j hj t _ X z => hfb r hr j hj _ (Set.projIcc a b P.window t).property X z) t ht
 end
 
 /-! Actual weak cell inverses inherit grading from source reserves only on the original window. -/
@@ -899,7 +899,7 @@ theorem cellFieldInverse_window_source_metric_difference_mixed_bound (p q sZ δ 
     (fun l X => clamped_linear_profile_joint_measurable p q a b hab par.rev f hf hfm l X)
     (fun l t X => clamped_linear_profile_fast_reserve p q a b hab par.rev f hf l t X)
     (fun t X => cell_periodic_linear_profile par.rev _
-      (hper _ (Set.projIcc a b hab t).2 X))
+      (hper _ (Set.projIcc a b hab t).property X))
     (fun l i hi t z => clamped_linear_profile_slow_reserve p q i hi a b hab par.rev
       f hf l t z) S hS
     (fun l s hs i hi t z X => clamped_linear_profile_mixed_bound p q s i δ hs hi
@@ -907,8 +907,8 @@ theorem cellFieldInverse_window_source_metric_difference_mixed_bound (p q sZ δ 
     ?_ t ht X z
   intro l t X
   exact transverse_profile_fourier_centered par (Icc a b) f hft _
-    (Set.projIcc a b hab t).2 X ((hf _ (Set.projIcc a b hab t).2).1 X).continuous
-    (hcenter _ (Set.projIcc a b hab t).2 X) l
+    (Set.projIcc a b hab t).property X ((hf _ (Set.projIcc a b hab t).property).1 X).continuous
+    (hcenter _ (Set.projIcc a b hab t).property X) l
 end
 
 /-! Actual weak cell inverses inherit grading from source reserves only on the original window. -/
@@ -1003,10 +1003,10 @@ theorem CellInverseParameterData.window_clamped_time_integral
     rw [Set.projIcc_of_mem hab hs]
   obtain ⟨hInt, heq⟩ := cellFieldInverse_window_time_integral 0 q sZ hq hsZ G data.metric
     drift W data.drift_measurable data.drift_bound par data.transverse F c a b hab hi
-    (fun s _ => hf _ (Set.projIcc a b hab s).2)
-    (fun s _ Y w r => hft _ (Set.projIcc a b hab s).2 Y w r)
-    hfm (fun s _ Y n w => hper _ (Set.projIcc a b hab s).2 Y n w) S hS
-    (fun j hj s _ Y w => hb j hj _ (Set.projIcc a b hab s).2 Y w) t ht X z
+    (fun s _ => hf _ (Set.projIcc a b hab s).property)
+    (fun s _ Y w r => hft _ (Set.projIcc a b hab s).property Y w r)
+    hfm (fun s _ Y n w => hper _ (Set.projIcc a b hab s).property Y n w) S hS
+    (fun j hj s _ Y w => hb j hj _ (Set.projIcc a b hab s).property Y w) t ht X z
   have he (s : ℝ) (hs : s ∈ uIcc a t) : F s X z = f s X z := by
     rw [uIcc_of_le ht.1] at hs
     dsimp only [F]

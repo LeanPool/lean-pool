@@ -213,7 +213,7 @@ nonnegativity of `L_s` (`yosida_nonneg`) is what makes the bounded-level estimat
 theorem two_mul_norm_adjointComp_apply_sq_le_sub (f : (adjointComp T).domain) {t : ℝ}
     (ht : 0 ≤ t) (hft : apply T hT hd t (f : H₀) ∈ T.domain) :
     2 * t * ‖adjointComp T ⟨apply T hT hd t (f : H₀), preserves_domain T hT hd f ht⟩‖ ^ 2
-      ≤ ‖T ⟨(f : H₀), f.2.2⟩‖ ^ 2 - ‖T ⟨apply T hT hd t (f : H₀), hft⟩‖ ^ 2 := by
+      ≤ ‖T ⟨(f : H₀), f.property.2⟩‖ ^ 2 - ‖T ⟨apply T hT hd t (f : H₀), hft⟩‖ ^ 2 := by
   have hspos : ∀ n : ℕ, (0 : ℝ) < 1 / ((n : ℝ) + 1) := fun n => by positivity
   have hs0 : Filter.Tendsto (fun n : ℕ => 1 / ((n : ℝ) + 1)) Filter.atTop (nhds 0) :=
     tendsto_one_div_add_atTop_nhds_zero_nat
@@ -376,7 +376,7 @@ theorem exists_mem_adjointComp_domain_apply_of_mem_domain (f : T.domain) {t : �
           adjointComp T ⟨apply T hT hd t (u m), hPA m⟩ := by
       refine apply_sub_of_eq_sub _ _ _ ?_
       rw [hwval, map_sub T hT hd ht.le]
-    have hTw : T ⟨(w : H₀), w.2.2⟩ = T ⟨u n, (hu n).2⟩ - T ⟨u m, (hu m).2⟩ :=
+    have hTw : T ⟨(w : H₀), w.property.2⟩ = T ⟨u n, (hu n).2⟩ - T ⟨u m, (hu m).2⟩ :=
       apply_sub_of_eq_sub _ _ _ hwval
     have h :=
       two_mul_norm_adjointComp_apply_sq_le_sub T hT hd w ht.le

@@ -78,7 +78,7 @@ lemma norm_det_compressedGramOp_padic_le (ι : PrimePadicIso) (int : ∀ ζ (φ 
     ⟨?_, tst ((smallHookNumber j : ℂ) • z a)⟩
   any_goals intros; apply int; intro; rw [← weylGauge_embFin, @weylGauge_le_one_iff (hk := hγ _)]
   · simp [← det_toMatrix z, toMatrix_apply, ← z.coord_apply, e, compressedGramOp,
-      adjoint_inner_right, det_apply]
+      adjoint_inner_right, det_apply, inner_smul_right]
   · simp [f, IsUltrametricDist.norm_intCast_le_one]
   simpa [Y] using fun i ↦ hz (_, i) a
 
@@ -89,20 +89,22 @@ has absolute value at most exp(dim L · β). -/
 lemma norm_det_compressedGramOp_arch_le (e : L = (D.goodLift ϑ j).range) (S : ∀ ζ σ,
   smallHookNumber j * (gl ζ).normSqAt σ ≤ exp β * ∑ a, weylNormSq (σ ∘ ζ a)) (σ : ℂ ≃+* ℂ) : ‖σ
   (compressedGramOp (smallHookNumber j) L gl).det‖ ≤ exp (finrank ℂ L * β) := by
-  erw [← place_apply σ.toRingHom, End.det_eq_prod_roots_charpoly_of_splits (splits _), exp_nat_mul,
+  erw [← place_apply σ.toRingHom, End.det_eq_prod_roots_charpoly_of_splits (splits _),
+      exp_natCast_mul,
     map_multiset_prod, ← charpoly_natDegree, ← card_roots_eq_natDegree]
   refine Multiset.prod_map_le_pow_card (by simp) fun α h ↦ ((End.hasEigenvalue_iff_isRoot_charpoly
     ..).2 (Polynomial.mem_roots'.1 h).2).exists_hasEigenvector.elim fun z h ↦ ?_
   obtain ⟨w, hw, t⟩ := (frequently_isSplit_notMem_places (D.auxPair ϑ j)).exists
   let ζ := gl.adjoint z
   have := congr(‖σ (inner ℂ (gl (.toLp 2 (star ∘ σ.symm ∘ star ∘ σ ∘ ζ ·)))
-    ($h.apply_eq_smul).1)‖).ge
+    ($h.apply_eq_smul).val)‖).ge
   conv at this =>
-    simp [compressedGramOp, ← adjoint_inner_right gl _ z, ← le_div_iff₀']
+    simp [compressedGramOp, ← adjoint_inner_right gl _ z, ← le_div_iff₀', inner_smul_right]
   conv at S =>
     simp [compressedGramOp, ← adjoint_inner_right gl _ z, ← le_div_iff₀']
-  grw [show σ (inner ..) = ∑ i, weylNormSq (σ <| ζ i ·) by simp [ζ, inner, coe_weylNormSq,
-    dotProduct, mulVec, mul_comm (conj _)], norm_map_inner_le, normSqAt_starProjection_le _ hw t
+  grw [show σ (inner ..) = ∑ i, weylNormSq (σ <| ζ i ·) by simp [ζ, inner,
+    coe_weylNormSq, dotProduct, mulVec, mul_comm (conj _)], norm_map_inner_le,
+    normSqAt_starProjection_le _ hw t
     D.isCentralProj_e₀ (e ▸ D.range_goodLift_le fun _ _ a _ k m ↦ ⟨D.range_tupleIdem_le k m,
     heckePolyOnForms_testValue_eq_zero _ _ (D.lifts_auxLift _ a.2)⟩) (tst z), S, S] at this
   simpa [ζ, comp_def, abs_of_pos, field, ↓Complex.norm_real, le_of_lt, (sum_pos' (by simp)
@@ -129,7 +131,7 @@ lemma heightLe_liftVolume_ratio {θ} (O : D.IsFitFamily θ) (j : D.LiftIndex) :
   have V ϑ : _ * u ϑ = _ := adjoint_comp_eq_conj_smul (ad ϑ) ▸ d ϑ ▸ det_compressedGramOp _
   have T ϑ := right_ne_zero_of_mul ((V ϑ).trans_ne (by simp [H,
     normDet_eq_zero_iff_ker_ne_bot, ← orthogonal_range, range_eq_top.2 sur]))
-  have sep ϑ z (h : (gl ϑ).adjoint z.1 = 0) :=
+  have sep ϑ z (h : (gl ϑ).adjoint z.val = 0) :=
     ker_eq_bot'.1 (equivOfDetNeZero _ (T ϑ)).ker z (by simp [compressedGramOp, h])
   refine O.heightLe_of_eq_zpow_mul (.mul (y := fun ι ↦ u ((θ ι).powTwist j) / u 1) ⟨_, _,
     (_ : ℕ) * (D.r * β), T 1, d _ ▸ norm_det_compressedGramOp_arch_le (sep 1)
@@ -144,7 +146,7 @@ lemma heightLe_liftVolume_ratio {θ} (O : D.IsFitFamily θ) (j : D.LiftIndex) :
     conv => simp [← (H _).2, field, div_pow, V 1, *]
     erw [V ((θ ι).powTwist j)]; simp; ring⟩
   exact mul_div_cancel₀ _ (T 1) ▸ d _ ▸ norm_det_compressedGramOp_padic_le (sep _)
-    (fun | ⟨_, y, rfl⟩ => tst _ y) ι (int _ · _ · (O.1 ι)) (g' ι).1
+    (fun | ⟨_, y, rfl⟩ => tst _ y) ι (int _ · _ · (O.coprime ι)) (g' ι).1
 
 end Data
 

@@ -36,12 +36,12 @@ theorem tendsto_finite_rank_ball_average_approximation
     (u : ℕ → ParabolicPoint → Vec3) (huMeas : ∀ n, Measurable (u n))
     (χ : Vec3 → ℝ) (hχone : ∀ i x, x ∈ B i → χ x = 1)
     (hmem : ∀ n (t : I), MemLp
-      (fun x => χ x • WithLp.toLp 2 (u n (x, t.1)))
+      (fun x => χ x • WithLp.toLp 2 (u n (x, t.val)))
       2 (volume : Measure Vec3))
     (V : I → Lp L2Vec3 2 (volume : Measure Vec3))
     (hweak : ∀ t x, Tendsto
       (fun n => inner ℝ ((hmem n t).toLp
-        (fun y => χ y • WithLp.toLp 2 (u n (y, t.1)))) x) atTop
+        (fun y => χ y • WithLp.toLp 2 (u n (y, t.val)))) x) atTop
       (nhds (inner ℝ (V t) x)))
     (hVcont : ∀ x, Continuous (fun t => inner ℝ (V t) x))
     (huniform : ∀ x ε, 0 < ε → ∀ᶠ n in atTop, ∀ t, (ht : t ∈ J) →
@@ -98,10 +98,10 @@ theorem tendsto_finite_rank_ball_average_approximation
     intro j
     apply aemeasurable_restrict_of_measurable_subtype hJ
     have hcont : Continuous
-        (fun t : J => c i * inner ℝ (V ⟨t.1, hJI t.property⟩) (ψ i j)) :=
+        (fun t : J => c i * inner ℝ (V ⟨t.val, hJI t.property⟩) (ψ i j)) :=
       ((hVcont (ψ i j)).comp (continuous_inclusion hJI)).const_mul _
-    have heq : (fun t : J => b i t.1 j) =
-        (fun t : J => c i * inner ℝ (V ⟨t.1, hJI t.property⟩) (ψ i j)) := by
+    have heq : (fun t : J => b i t.val j) =
+        (fun t : J => c i * inner ℝ (V ⟨t.val, hJI t.property⟩) (ψ i j)) := by
       funext t
       simp [b, t.property]
     rw [heq]

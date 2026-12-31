@@ -71,7 +71,7 @@ theorem LiftsPrescription.realization_iff (lift : P.LiftsPrescription p q) (cmp 
     have mid := infra_79s_trans_at hD ad (q.assign_level _ _) ht.le hz.le h tgt.symm
     have : Finite I := Finite.of_equiv _ b
     exact infra_79s_trans_at hC ac hz ht.le (p.assign_level _ _).le
-      (reflects.aligned t z e d ht hz ((lt_aleph0_of_finite I).trans_le (C.eligible_infinite μ
+      (reflects.aligned t z e d ht hz ((mk_lt_aleph0 I).trans_le (C.eligible_infinite μ
         hμ)) mid) src
 
 end SchemeProjection

@@ -72,7 +72,7 @@ theorem dense_span_smooth_products :
             ⟨a.2.val * b.2.val, hm.contMDiff.comp (a.2.property.prodMk_space b.2.property)⟩)
         have heq : t a * t b = t p := by
           ext z
-          simp only [t, ContinuousMap.mul_apply, ContinuousMap.coe_mk, p]
+          simp only [t, mul_apply, ContinuousMap.coe_mk, p]
           ring
         rw [heq]
         exact Submodule.subset_span ⟨p, rfl⟩

@@ -374,7 +374,7 @@ theorem gaussianWeakDbar_unique {n : ℕ} (hn : 0 < n)
     (u D E : Lp ℂ 2 (complexGaussianMeasure n)) (j : Fin n)
     (hD : IsGaussianWeakDbar n u D j) (hE : IsGaussianWeakDbar n u E j) : D = E := by
   apply (gaussianHermiteHilbertBasis n hn).repr.injective
-  apply Subtype.ext
+  apply lp.ext
   funext pq
   exact (gaussianWeakDbar_hermiteCoefficient hn u D j hD pq).trans
     (gaussianWeakDbar_hermiteCoefficient hn u E j hE pq).symm
@@ -403,6 +403,7 @@ theorem gaussianWeakDbar_exists_iff_summable {n : ℕ} (hn : 0 < n)
     change ((gaussianHermiteHilbertBasis n hn).repr D) pq = _
     rw [show (gaussianHermiteHilbertBasis n hn).repr D = c from
       (gaussianHermiteHilbertBasis n hn).repr.apply_symm_apply c]
+    rfl
 
 end
 end GinibrePoincare

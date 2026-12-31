@@ -111,9 +111,9 @@ private lemma fourier_line_derivative_ae : ∀ (g : ℂ → ℂ), ContDiff ℝ 1
       filter_upwards [hdgL2.coeFn_toLp] with x hx
       rw [hx]; simp [smul_eq_mul]
     rw [hL, hR]
-    have hφmem : MemLp (φ : ℂ → ℂ) 2 volume := φ.memLp 2 volume
+    have hφmem : MemLp (φ : ℂ → ℂ) 2 volume := φ.memLp 2 two_ne_zero volume
     have hφ'mem : MemLp (fun x => (fderiv ℝ φ x) m) 2 volume :=
-      (∂_{m} φ : 𝓢(ℂ, ℂ)).memLp 2 volume
+      (∂_{m} φ : 𝓢(ℂ, ℂ)).memLp 2 two_ne_zero volume
     have I1 : Integrable (fun x => (fderiv ℝ g x m) * φ x) volume :=
       hdgL2.integrable_mul hφmem
     have I2 : Integrable (fun x => g x * (fderiv ℝ φ x m)) volume :=

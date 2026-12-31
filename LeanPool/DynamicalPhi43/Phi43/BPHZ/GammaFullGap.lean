@@ -56,18 +56,18 @@ theorem gammaFull_gap_of_near {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     lintegral_enorm_pow_mono (hnear (ht.trans hd)) (mul_le_mul_of_nonneg_left
       (Real.rpow_le_rpow ht0 ht he) (mul_nonneg hCn hM))) hfar
 
-private theorem kappa_pos'' (κ : Kappa) : 0 < κ.1 := κ.2.1
-private theorem kappa_lt'' (κ : Kappa) : κ.1 < 1 / 16 := κ.2.2
+private theorem kappa_pos'' (κ : Kappa) : 0 < κ.val := κ.property.1
+private theorem kappa_lt'' (κ : Kappa) : κ.val < 1 / 16 := κ.property.2
 
 /-- **`v₂`, all `x, y`.** -/
 theorem gammaWickSq_gap_lintegral_le (N : ℕ) {ρ : ℝ × (Fin 3 → ℝ) → ℝ} (hρ : IsMollifier ρ)
-    {κ : Kappa} {κbar : ℝ} (hκb0 : 0 ≤ κbar) (hκb : κbar ≤ κ.1 / 2) {q : ℕ} (hq : 1 ≤ q) :
+    {κ : Kappa} {κbar : ℝ} (hκb0 : 0 ≤ κbar) (hκb : κbar ≤ κ.val / 2) {q : ℕ} (hq : 1 ≤ q) :
     ∃ C₀ : ℝ, 0 ≤ C₀ ∧ ∀ {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω}
       {W : (SpaceTime → ℝ) → Ω → ℝ} {ε : ℝ} {ξ : Ω → SpaceTime → ℝ},
       IsWhiteNoise P W → ε ∈ Set.Ioc (0 : ℝ) 1 → IsRegularisedNoise P W ρ ε ξ →
       ∀ x y : ParabolicSpace,
         ∫⁻ ω, ‖gammaWickSq N ρ ε ξ (spaceTimeProj x) (spaceTimeProj y) ω‖ₑ ^ q ∂P ≤
-          ENNReal.ofReal (C₀ * parabolicSemigroup.scaleDist y x ^ (1 - 2 * κ.1 + κbar)) ^ q := by
+          ENNReal.ofReal (C₀ * parabolicSemigroup.scaleDist y x ^ (1 - 2 * κ.val + κbar)) ^ q := by
   have hk0 := kappa_pos'' κ
   have hk1 := kappa_lt'' κ
   obtain ⟨Cn, hCn, hn⟩ := gammaWickSq_lintegral_enorm_pow_le_kappa N hρ hk0 (by linarith) hκb0 hκb
@@ -78,7 +78,7 @@ theorem gammaWickSq_gap_lintegral_le (N : ℕ) {ρ : ℝ × (Fin 3 → ℝ) → 
   have := hW.isProbabilityMeasure
   have h := gammaFull_gap_of_near (P := P)
     (f := fun ω => gammaWickSq N ρ ε ξ (spaceTimeProj x) (spaceTimeProj y) ω) (M := 1)
-    (e := 1 - 2 * κ.1 + κbar) hCn hCf zero_le_one (by linarith)
+    (e := 1 - 2 * κ.val + κbar) hCn hCf zero_le_one (by linarith)
     (torusParabolicSize_spaceTimeProj_sub_le y x) (torusParabolicSize_nonneg _)
     (fun h1 => by simpa using hn hW hε hξ _ _ h1)
     (by simpa using hf hW hε hξ (spaceTimeProj x) (spaceTimeProj y))
@@ -86,14 +86,14 @@ theorem gammaWickSq_gap_lintegral_le (N : ℕ) {ρ : ℝ × (Fin 3 → ℝ) → 
 
 /-- **`g_i`, all `x, y`** (the constant is uniform in `i`). -/
 theorem gammaGrad_gap_lintegral_le (N : ℕ) {ρ : ℝ × (Fin 3 → ℝ) → ℝ} (hρ : IsMollifier ρ)
-    {κ : Kappa} {κbar : ℝ} (hκb0 : 0 ≤ κbar) (hκb : κbar ≤ κ.1 / 2) {q : ℕ} (hq : 1 ≤ q) :
+    {κ : Kappa} {κbar : ℝ} (hκb0 : 0 ≤ κbar) (hκb : κbar ≤ κ.val / 2) {q : ℕ} (hq : 1 ≤ q) :
     ∃ C₀ : ℝ, 0 ≤ C₀ ∧ ∀ {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω}
       {W : (SpaceTime → ℝ) → Ω → ℝ} {ε : ℝ} {ξ : Ω → SpaceTime → ℝ},
       IsWhiteNoise P W → ε ∈ Set.Ioc (0 : ℝ) 1 → IsRegularisedNoise P W ρ ε ξ →
       ∀ (i : Fin 3) (x y : ParabolicSpace),
         ∫⁻ ω, ‖gammaGrad N ξ i (spaceTimeProj x) (spaceTimeProj y) ω‖ₑ ^ q ∂P ≤
           ENNReal.ofReal (C₀ * parabolicSemigroup.scaleDist y x ^
-            (1 / 2 - κ.1 + κbar)) ^ q := by
+            (1 / 2 - κ.val + κbar)) ^ q := by
   have hk0 := kappa_pos'' κ
   have hk1 := kappa_lt'' κ
   have hnear : ∀ i : Fin 3, ∃ C : ℝ, 0 ≤ C ∧ ∀ {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω}
@@ -101,7 +101,7 @@ theorem gammaGrad_gap_lintegral_le (N : ℕ) {ρ : ℝ × (Fin 3 → ℝ) → �
       IsWhiteNoise P W → ε ∈ Set.Ioc (0 : ℝ) 1 → IsRegularisedNoise P W ρ ε ξ →
       ∀ x y : SpaceTime, torusParabolicSize (y - x) ≤ 1 →
         ∫⁻ ω, ‖gammaGrad N ξ i x y ω‖ₑ ^ q ∂P ≤
-          ENNReal.ofReal (C * torusParabolicSize (y - x) ^ (1 / 2 - κ.1 + κbar)) ^ q :=
+          ENNReal.ofReal (C * torusParabolicSize (y - x) ^ (1 / 2 - κ.val + κbar)) ^ q :=
     fun i => gammaGrad_lintegral_enorm_pow_le_kappa N hρ i hk0 (by linarith) hκb0 hκb hq
   choose Cn hCn hn using hnear
   obtain ⟨Cf, hCf, hf⟩ := gammaGrad_lintegral_enorm_pow_le_uniform.{u} N hρ hq
@@ -116,13 +116,13 @@ theorem gammaGrad_gap_lintegral_le (N : ℕ) {ρ : ℝ × (Fin 3 → ℝ) → �
   have := hW.isProbabilityMeasure
   have h := gammaFull_gap_of_near (P := P)
     (f := fun ω => gammaGrad N ξ i (spaceTimeProj x) (spaceTimeProj y) ω) (M := 1)
-    (e := 1 / 2 - κ.1 + κbar) ((hCn i).trans (hle i)) hCf zero_le_one (by linarith)
+    (e := 1 / 2 - κ.val + κbar) ((hCn i).trans (hle i)) hCf zero_le_one (by linarith)
     (torusParabolicSize_spaceTimeProj_sub_le y x) (torusParabolicSize_nonneg _)
     (fun h1 => by
       have := hn i hW hε hξ _ _ h1
       simpa using lintegral_enorm_pow_mono (a := Cn i * 1 * torusParabolicSize
-        (spaceTimeProj y - spaceTimeProj x) ^ (1 / 2 - κ.1 + κbar)) (b := Cm * 1 *
-        torusParabolicSize (spaceTimeProj y - spaceTimeProj x) ^ (1 / 2 - κ.1 + κbar))
+        (spaceTimeProj y - spaceTimeProj x) ^ (1 / 2 - κ.val + κbar)) (b := Cm * 1 *
+        torusParabolicSize (spaceTimeProj y - spaceTimeProj x) ^ (1 / 2 - κ.val + κbar))
         (by simpa using this)
         (mul_le_mul_of_nonneg_right (by simpa using hle i)
           (Real.rpow_nonneg (torusParabolicSize_nonneg _) _)))
@@ -132,7 +132,7 @@ theorem gammaGrad_gap_lintegral_le (N : ℕ) {ρ : ℝ × (Fin 3 → ℝ) → �
 /-- **`v₂^ε - v₂^ε'`, all `x, y`.** -/
 theorem gammaWickSq_sub_gap_lintegral_le (N : ℕ) {ρ ρ' : ℝ × (Fin 3 → ℝ) → ℝ}
     (hρ : IsMollifier ρ) (hρ' : IsMollifier ρ') {κ : Kappa} {κbar θ : ℝ} (hκb0 : 0 ≤ κbar)
-    (hκb : κbar ≤ κ.1 / 2) (hθ : 0 < θ) (hθκ : θ ≤ κ.1) {q : ℕ} (hq : 1 ≤ q) :
+    (hκb : κbar ≤ κ.val / 2) (hθ : 0 < θ) (hθκ : θ ≤ κ.val) {q : ℕ} (hq : 1 ≤ q) :
     ∃ C₀ : ℝ, 0 ≤ C₀ ∧ ∀ {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω}
       {W : (SpaceTime → ℝ) → Ω → ℝ} {ε ε' : ℝ} {ξ ξ' : Ω → SpaceTime → ℝ},
       IsWhiteNoise P W → ε ∈ Set.Ioc (0 : ℝ) 1 → ε' ∈ Set.Ioc (0 : ℝ) 1 →
@@ -141,7 +141,7 @@ theorem gammaWickSq_sub_gap_lintegral_le (N : ℕ) {ρ ρ' : ℝ × (Fin 3 → �
         ∫⁻ ω, ‖gammaWickSq N ρ ε ξ (spaceTimeProj x) (spaceTimeProj y) ω -
             gammaWickSq N ρ' ε' ξ' (spaceTimeProj x) (spaceTimeProj y) ω‖ₑ ^ q ∂P ≤
           ENNReal.ofReal (C₀ * (max ε ε') ^ θ * parabolicSemigroup.scaleDist y x ^
-            (1 - 2 * κ.1 + κbar)) ^ q := by
+            (1 - 2 * κ.val + κbar)) ^ q := by
   have hk0 := kappa_pos'' κ
   have hk1 := kappa_lt'' κ
   obtain ⟨Cn, hCn, hn⟩ := gammaWickSq_sub_lintegral_enorm_pow_le_kappa N hρ hρ' hk0 (by linarith)
@@ -160,7 +160,7 @@ theorem gammaWickSq_sub_gap_lintegral_le (N : ℕ) {ρ ρ' : ℝ × (Fin 3 → �
 /-- **`g_i^ε - g_i^ε'`, all `x, y`** (the constant is uniform in `i`). -/
 theorem gammaGrad_sub_gap_lintegral_le (N : ℕ) {ρ ρ' : ℝ × (Fin 3 → ℝ) → ℝ}
     (hρ : IsMollifier ρ) (hρ' : IsMollifier ρ') {κ : Kappa} {κbar θ : ℝ} (hκb0 : 0 ≤ κbar)
-    (hθ : 0 < θ) (hθκ : θ < κ.1 - κbar) {q : ℕ} (hq : 1 ≤ q) :
+    (hθ : 0 < θ) (hθκ : θ < κ.val - κbar) {q : ℕ} (hq : 1 ≤ q) :
     ∃ C₀ : ℝ, 0 ≤ C₀ ∧ ∀ {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω}
       {W : (SpaceTime → ℝ) → Ω → ℝ} {ε ε' : ℝ} {ξ ξ' : Ω → SpaceTime → ℝ},
       IsWhiteNoise P W → ε ∈ Set.Ioc (0 : ℝ) 1 → ε' ∈ Set.Ioc (0 : ℝ) 1 →
@@ -169,7 +169,7 @@ theorem gammaGrad_sub_gap_lintegral_le (N : ℕ) {ρ ρ' : ℝ × (Fin 3 → ℝ
         ∫⁻ ω, ‖gammaGrad N ξ i (spaceTimeProj x) (spaceTimeProj y) ω -
             gammaGrad N ξ' i (spaceTimeProj x) (spaceTimeProj y) ω‖ₑ ^ q ∂P ≤
           ENNReal.ofReal (C₀ * (max ε ε') ^ θ * parabolicSemigroup.scaleDist y x ^
-            (1 / 2 - κ.1 + κbar)) ^ q := by
+            (1 / 2 - κ.val + κbar)) ^ q := by
   have hk0 := kappa_pos'' κ
   have hk1 := kappa_lt'' κ
   have hnear : ∀ i : Fin 3, ∃ C : ℝ, 0 ≤ C ∧ ∀ {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω}
@@ -179,7 +179,7 @@ theorem gammaGrad_sub_gap_lintegral_le (N : ℕ) {ρ ρ' : ℝ × (Fin 3 → ℝ
       ∀ x y : SpaceTime, torusParabolicSize (y - x) ≤ 1 →
         ∫⁻ ω, ‖gammaGrad N ξ i x y ω - gammaGrad N ξ' i x y ω‖ₑ ^ q ∂P ≤
           ENNReal.ofReal (C * (max ε ε') ^ θ *
-            torusParabolicSize (y - x) ^ (1 / 2 - κ.1 + κbar)) ^ q :=
+            torusParabolicSize (y - x) ^ (1 / 2 - κ.val + κbar)) ^ q :=
     fun i => gammaGrad_sub_lintegral_enorm_pow_le_kappa N hρ hρ' i (by linarith) hκb0 hθ hθκ hq
   choose Cn hCn hn using hnear
   obtain ⟨Cf, hCf, hf⟩ := gammaGrad_sub_lintegral_enorm_pow_le_uniform.{u} N hρ hρ' hθ
@@ -250,14 +250,14 @@ theorem parabolicNorm_sub_prod (y x : ParabolicSpace) :
 
 /-- **`v₁` at the recentred point, all `x, y`.** -/
 theorem gammaPsiTaylor_gap_lintegral_le (N : ℕ) {ρ : ℝ × (Fin 3 → ℝ) → ℝ} (hρ : IsMollifier ρ)
-    {κ : Kappa} {κbar : ℝ} (hκb0 : 0 ≤ κbar) (hκb : κbar ≤ κ.1 / 2) {q : ℕ} (hq : 1 ≤ q) :
+    {κ : Kappa} {κbar : ℝ} (hκb0 : 0 ≤ κbar) (hκb : κbar ≤ κ.val / 2) {q : ℕ} (hq : 1 ≤ q) :
     ∃ C₀ : ℝ, 0 ≤ C₀ ∧ ∀ {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω}
       {W : (SpaceTime → ℝ) → Ω → ℝ} {ε : ℝ} {ξ : Ω → SpaceTime → ℝ},
       IsWhiteNoise P W → ε ∈ Set.Ioc (0 : ℝ) 1 → IsRegularisedNoise P W ρ ε ξ →
       ∀ x y : ParabolicSpace,
         ∫⁻ ω, ‖gammaPsiTaylor N ξ (spaceTimeProj y) (x.1 - y.1) (x.2 - y.2) ω‖ₑ ^ q ∂P ≤
           ENNReal.ofReal (C₀ * parabolicSemigroup.scaleDist y x ^
-            (3 / 2 - κ.1 + κbar)) ^ q := by
+            (3 / 2 - κ.val + κbar)) ^ q := by
   have hk0 := kappa_pos'' κ
   have hk1 := kappa_lt'' κ
   obtain ⟨Cn, hCn, hn⟩ := gammaPsiTaylor_lintegral_enorm_pow_le_kappa N hρ hk0 (by linarith) hκb0
@@ -269,7 +269,7 @@ theorem gammaPsiTaylor_gap_lintegral_le (N : ℕ) {ρ : ℝ × (Fin 3 → ℝ) �
   have hd0 := parabolicSemigroup.scaleDist_nonneg y x
   have h := gammaFull_gap_of_near_half (P := P)
     (f := fun ω => gammaPsiTaylor N ξ (spaceTimeProj y) (x.1 - y.1) (x.2 - y.2) ω) (M := 1)
-    (e := 3 / 2 - κ.1 + κbar) hCf zero_le_one (by linarith) (by linarith) hd0
+    (e := 3 / 2 - κ.val + κbar) hCf zero_le_one (by linarith) (by linarith) hd0
     (fun h1 => by
       rw [← parabolicNorm_sub_prod y x] at h1 ⊢
       simpa using hn hW hε hξ (spaceTimeProj y) (x.1 - y.1) (x.2 - y.2) h1)
@@ -284,7 +284,7 @@ theorem gammaPsiTaylor_gap_lintegral_le (N : ℕ) {ρ : ℝ × (Fin 3 → ℝ) �
 /-- **`v₁^ε - v₁^ε'` at the recentred point, all `x, y`.** -/
 theorem gammaPsiTaylor_sub_gap_lintegral_le (N : ℕ) {ρ ρ' : ℝ × (Fin 3 → ℝ) → ℝ}
     (hρ : IsMollifier ρ) (hρ' : IsMollifier ρ') {κ : Kappa} {κbar θ : ℝ} (hκb0 : 0 ≤ κbar)
-    (hθ : 0 < θ) (hθκ : θ < κ.1 - κbar) {q : ℕ} (hq : 1 ≤ q) :
+    (hθ : 0 < θ) (hθκ : θ < κ.val - κbar) {q : ℕ} (hq : 1 ≤ q) :
     ∃ C₀ : ℝ, 0 ≤ C₀ ∧ ∀ {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω}
       {W : (SpaceTime → ℝ) → Ω → ℝ} {ε ε' : ℝ} {ξ ξ' : Ω → SpaceTime → ℝ},
       IsWhiteNoise P W → ε ∈ Set.Ioc (0 : ℝ) 1 → ε' ∈ Set.Ioc (0 : ℝ) 1 →
@@ -293,7 +293,7 @@ theorem gammaPsiTaylor_sub_gap_lintegral_le (N : ℕ) {ρ ρ' : ℝ × (Fin 3 �
         ∫⁻ ω, ‖gammaPsiTaylor N ξ (spaceTimeProj y) (x.1 - y.1) (x.2 - y.2) ω -
             gammaPsiTaylor N ξ' (spaceTimeProj y) (x.1 - y.1) (x.2 - y.2) ω‖ₑ ^ q ∂P ≤
           ENNReal.ofReal (C₀ * (max ε ε') ^ θ * parabolicSemigroup.scaleDist y x ^
-            (3 / 2 - κ.1 + κbar)) ^ q := by
+            (3 / 2 - κ.val + κbar)) ^ q := by
   have hk0 := kappa_pos'' κ
   have hk1 := kappa_lt'' κ
   obtain ⟨Cn, hCn, hn⟩ := gammaPsiTaylor_sub_lintegral_enorm_pow_le_kappa N hρ hρ' (by linarith)

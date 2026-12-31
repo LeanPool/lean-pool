@@ -41,6 +41,6 @@ theorem inv_mem_of_isIntegral {B : Subalgebra R A} {u : Aˣ} (hi : IsIntegral R 
     (hu : (u : A) ∈ B) : ((u⁻¹ : Aˣ) : A) ∈ B := by
   obtain ⟨v, hv⟩ := isUnit_of_isIntegral_of_isUnit_subalgebra (a := (⟨u, hu⟩ : B)) hi u.isUnit
   rw [← (Units.ext (congrArg Subtype.val hv) : Units.map (B.val : B →* A) v = u)]
-  exact (↑v⁻¹ : B).2
+  exact (↑v⁻¹ : B).property
 
 end IsArtinianRing

@@ -475,7 +475,7 @@ theorem kernel_uniform_limit {β : PositiveReal} {n : ℕ+}
   intro ε hε
   have hv : Tendsto (fun r => (⟨(ε r).val, (ε r).property.1.le⟩ : ℝ≥0))
       atTop (𝓝 0) := by
-    apply tendsto_subtype_rng.mpr
+    apply NNReal.tendsto_coe.mp
     exact smoothing_scale_tendsto_zero.comp hε
   have henv : Tendsto (fun r => (smoothedModel M φ (ε r)).val) atTop (𝓝 M.val.val) :=
     (tendsto_mollifiedEnvironment M.val.val M.property.1 φ.toFun

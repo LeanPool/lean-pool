@@ -87,7 +87,7 @@ private lemma plusSpace_size (t : ℤ) :
   let f : (L.plusSpace m t) →ₗ[K] ((i : Slot m ν) → L.plus (t + i.1.val)) :=
     LinearMap.pi fun i =>
       ((LinearMap.proj i).comp (L.plusSpace m t).subtype).codRestrict _ fun x =>
-        Submodule.mem_pi.mp x.2 i (Set.mem_univ _)
+        Submodule.mem_pi.mp x.property i (Set.mem_univ _)
   have hi : Function.Injective f := by
     intro x y h
     exact Subtype.ext (funext fun i => congrArg Subtype.val (congrFun h i))
@@ -226,7 +226,7 @@ private lemma rank_joint (t : ℤ) :
     (m * ν) * Fintype.card B + (L.delta m t).rank ≤ finrank K (L.joint m t) := by
   let e := LinearEquiv.curry K K (Slot m ν) V
   have h : (L.delta m t).rank ≤ finrank K ↥(L.joint m t ⊓ (L.project m).ker) := by
-    rw [Matrix.rank_eq_finrank_span_cols, ← e.finrank_map_eq]
+    rw [← Matrix.finrank_span_range_col, ← e.finrank_map_eq]
     refine Submodule.finrank_mono
       (Submodule.map_le_iff_le_comap.mpr (Submodule.span_le.mpr ?_))
     rintro _ ⟨⟨j, b⟩, rfl⟩

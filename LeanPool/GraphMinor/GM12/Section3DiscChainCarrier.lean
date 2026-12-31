@@ -37,7 +37,7 @@ universe u
 private theorem isPathConnected_biUnion_fin {S : Type u} [TopologicalSpace S]
     (m : ℕ) (hm : 0 < m) (K : Fin m → Set S)
     (hconn : ∀ i : Fin m, IsPathConnected (K i))
-    (hinter : ∀ i : Fin m, ∀ h : i.1 + 1 < m, (K i ∩ K ⟨i.1 + 1, h⟩).Nonempty) :
+    (hinter : ∀ i : Fin m, ∀ h : i.val + 1 < m, (K i ∩ K ⟨i.val + 1, h⟩).Nonempty) :
     IsPathConnected (⋃ i : Fin m, K i) := by
   induction m with
   | zero => omega
@@ -54,34 +54,34 @@ private theorem isPathConnected_biUnion_fin {S : Type u} [TopologicalSpace S]
           exact ⟨⟨0, zero_lt_one⟩, hz⟩
       rw [h_eq]
       exact hconn ⟨0, zero_lt_one⟩
-    · let K' : Fin n → Set S := fun j => K ⟨j.1, Nat.lt_succ_of_lt j.2⟩
+    · let K' : Fin n → Set S := fun j => K ⟨j.val, Nat.lt_succ_of_lt j.isLt⟩
       have hconn' : ∀ j : Fin n, IsPathConnected (K' j) := fun j => hconn _
-      have hinter' : ∀ j : Fin n, ∀ h : j.1 + 1 < n, (K' j ∩ K' ⟨j.1 + 1, h⟩).Nonempty := by
+      have hinter' : ∀ j : Fin n, ∀ h : j.val + 1 < n, (K' j ∩ K' ⟨j.val + 1, h⟩).Nonempty := by
         intro j h
-        exact hinter ⟨j.1, Nat.lt_succ_of_lt j.2⟩ (Nat.lt_succ_of_lt h)
+        exact hinter ⟨j.val, Nat.lt_succ_of_lt j.isLt⟩ (Nat.lt_succ_of_lt h)
       have ih_res := ih hn K' hconn' hinter'
       have hunion : (⋃ i : Fin (n + 1), K i) = (⋃ j : Fin n, K' j) ∪ K ⟨n, Nat.lt_succ_self n⟩ := by
         ext z
         simp only [mem_iUnion, mem_union, K']
         constructor
         · rintro ⟨i, hi⟩
-          rcases Nat.lt_or_eq_of_le (Nat.le_of_lt_succ i.2) with hlt | heq
-          · exact Or.inl ⟨⟨i.1, hlt⟩, hi⟩
+          rcases Nat.lt_or_eq_of_le (Nat.le_of_lt_succ i.isLt) with hlt | heq
+          · exact Or.inl ⟨⟨i.val, hlt⟩, hi⟩
           · right
             have : i = ⟨n, Nat.lt_succ_self n⟩ := Fin.ext heq
             rwa [← this]
         · rintro (⟨j, hj⟩ | hn_mem)
-          · exact ⟨⟨j.1, Nat.lt_succ_of_lt j.2⟩, hj⟩
+          · exact ⟨⟨j.val, Nat.lt_succ_of_lt j.isLt⟩, hj⟩
           · exact ⟨⟨n, Nat.lt_succ_self n⟩, hn_mem⟩
       rw [hunion]
       refine ih_res.union (hconn ⟨n, Nat.lt_succ_self n⟩) ?_
       let j_last : Fin n := ⟨n - 1, Nat.sub_lt hn zero_lt_one⟩
-      have h_step : j_last.1 + 1 < n + 1 := by
+      have h_step : j_last.val + 1 < n + 1 := by
         dsimp [j_last]; omega
-      have h_non := hinter ⟨j_last.1, Nat.lt_succ_of_lt j_last.2⟩ h_step
+      have h_non := hinter ⟨j_last.val, Nat.lt_succ_of_lt j_last.isLt⟩ h_step
       rcases h_non with ⟨z, hz1, hz2⟩
       refine ⟨z, mem_iUnion.mpr ⟨j_last, hz1⟩, ?_⟩
-      have h_idx : (⟨j_last.1 + 1, h_step⟩ : Fin (n + 1)) = ⟨n, Nat.lt_succ_self n⟩ := by
+      have h_idx : (⟨j_last.val + 1, h_step⟩ : Fin (n + 1)) = ⟨n, Nat.lt_succ_self n⟩ := by
         ext; dsimp [j_last]; omega
       rwa [← h_idx]
 
@@ -102,36 +102,36 @@ theorem exists_path_connected_carrier_of_disc_chain
   have h_right_closure := hChain.rightEndpoint_mem_closure
   have hleftBd : ∀ i, leftPt i ∈ bd S → leftPt i = x ∨ leftPt i = y := by
     intro i hb
-    rcases hir : A[i.1]'i.2 with v | r
+    rcases hir : A[i.val]'i.isLt with v | r
     · simp only [leftPt, ChainTerm.leftEndpoint, hir] at hb ⊢
-      exact disc_chain_boundary_vertex_eq_endpoint hChain (hir ▸ List.getElem_mem i.2) hb
+      exact disc_chain_boundary_vertex_eq_endpoint hChain (hir ▸ List.getElem_mem i.isLt) hb
     · by_cases hi0 : i.val = 0
       · left
         dsimp only [leftPt, ChainTerm.leftEndpoint]
         rw [hir]
         simp only [hi0, ↓reduceIte]
-      · rcases hprev : A[i.val - 1]'(Nat.lt_of_le_of_lt (Nat.sub_le _ _) i.2) with v | r'
+      · rcases hprev : A[i.val - 1]'(Nat.lt_of_le_of_lt (Nat.sub_le _ _) i.isLt) with v | r'
         · simp only [leftPt, ChainTerm.leftEndpoint, hir, hi0, hprev, ite_false] at hb ⊢
           exact disc_chain_boundary_vertex_eq_endpoint hChain
-            (hprev ▸ List.getElem_mem (Nat.lt_of_le_of_lt (Nat.sub_le _ _) i.2)) hb
+            (hprev ▸ List.getElem_mem (Nat.lt_of_le_of_lt (Nat.sub_le _ _) i.isLt)) hb
         · simp [leftPt, ChainTerm.leftEndpoint, hir, hi0, hprev]
   have hrightBd : ∀ i, rightPt i ∈ bd S → rightPt i = x ∨ rightPt i = y := by
     intro i hb
-    rcases hir : A[i.1]'i.2 with v | r
+    rcases hir : A[i.val]'i.isLt with v | r
     · simp only [rightPt, ChainTerm.rightEndpoint, hir] at hb ⊢
-      exact disc_chain_boundary_vertex_eq_endpoint hChain (hir ▸ List.getElem_mem i.2) hb
+      exact disc_chain_boundary_vertex_eq_endpoint hChain (hir ▸ List.getElem_mem i.isLt) hb
     · by_cases hi1 : i.val + 1 = A.length
       · simp [rightPt, ChainTerm.rightEndpoint, hir, hi1]
-      · rcases hnext : A[i.val + 1]'(Nat.lt_of_le_of_ne (Nat.succ_le_of_lt i.2) hi1) with v | r'
+      · rcases hnext : A[i.val + 1]'(Nat.lt_of_le_of_ne (Nat.succ_le_of_lt i.isLt) hi1) with v | r'
         · simp only [rightPt, ChainTerm.rightEndpoint, hir, hi1, hnext] at hb ⊢
           exact disc_chain_boundary_vertex_eq_endpoint hChain
-            (hnext ▸ List.getElem_mem (Nat.lt_of_le_of_ne (Nat.succ_le_of_lt i.2) hi1)) hb
+            (hnext ▸ List.getElem_mem (Nat.lt_of_le_of_ne (Nat.succ_le_of_lt i.isLt) hi1)) hb
         · simp [rightPt, ChainTerm.rightEndpoint, hir, hi1, hnext]
   have hK_exists : ∀ i : Fin A.length,
       ∃ K : Set S, IsCompact K ∧ IsPathConnected K ∧ leftPt i ∈ K ∧ rightPt i ∈ K ∧
         (K ∩ G.U ⊆ {v ∈ G.V | Sum.inl v ∈ A}) ∧ K ∩ bd S ⊆ {x, y} := by
     intro i
-    rcases hir : A[i.1]'i.2 with v | r
+    rcases hir : A[i.val]'i.isLt with v | r
     · refine ⟨{v}, isCompact_singleton, isPathConnected_singleton v, ?_, ?_, ?_, ?_⟩
       · simp [leftPt, ChainTerm.leftEndpoint, hir]
       · simp [rightPt, ChainTerm.rightEndpoint, hir]
@@ -139,17 +139,17 @@ theorem exists_path_connected_carrier_of_disc_chain
         have hzv : z = v := mem_singleton_iff.mp hz.1
         subst hzv
         have hvV : z ∈ G.V := by
-          have hv := hChain.valid (A[i.1]'i.2) (List.getElem_mem i.2)
+          have hv := hChain.valid (A[i.val]'i.isLt) (List.getElem_mem i.isLt)
           simpa [hir, ChainTerm.IsValid] using hv
         refine ⟨hvV, ?_⟩
-        have hmem : A[i.1]'i.2 ∈ A := List.getElem_mem i.2
+        have hmem : A[i.val]'i.isLt ∈ A := List.getElem_mem i.isLt
         rwa [hir] at hmem
       · intro z hz
         have hzv : z = v := hz.1
         subst z
-        exact disc_chain_boundary_vertex_eq_endpoint hChain (hir ▸ List.getElem_mem i.2) hz.2
+        exact disc_chain_boundary_vertex_eq_endpoint hChain (hir ▸ List.getElem_mem i.isLt) hz.2
     · have hrR : r ∈ G.R := by
-        have hv := hChain.valid (A[i.1]'i.2) (List.getElem_mem i.2)
+        have hv := hChain.valid (A[i.val]'i.isLt) (List.getElem_mem i.isLt)
         simpa [hir, ChainTerm.IsValid] using hv
       obtain ⟨hl_cl, hl_U⟩ := h_left_closure i r hir
       obtain ⟨hr_cl, hr_U⟩ := h_right_closure i r hir
@@ -167,7 +167,7 @@ theorem exists_path_connected_carrier_of_disc_chain
             rw [hteq, hγ1] at htU ⊢
             exact hr_U htU
           · have h_ioo : (t : ℝ) ∈ Ioo (0 : ℝ) 1 :=
-              ⟨lt_of_le_of_ne t.2.1 (Ne.symm ht0), lt_of_le_of_ne t.2.2 ht1⟩
+              ⟨lt_of_le_of_ne t.property.1 (Ne.symm ht0), lt_of_le_of_ne t.property.2 ht1⟩
             have h_in_r : γ t ∈ r := (hγ_int t h_ioo.1 h_ioo.2).1
             exfalso
             exact not_mem_U_of_mem_region G hrR h_in_r htU
@@ -186,9 +186,9 @@ theorem exists_path_connected_carrier_of_disc_chain
   · refine isPathConnected_biUnion_fin A.length hm K hK_conn ?_
     intro i hi
     refine ⟨rightPt i, hK_right i, ?_⟩
-    change ChainTerm.rightEndpoint A y i ∈ K ⟨i.1 + 1, hi⟩
+    change ChainTerm.rightEndpoint A y i ∈ K ⟨i.val + 1, hi⟩
     rw [hChain.endpoints_eq i hi]
-    exact hK_left ⟨i.1 + 1, hi⟩
+    exact hK_left ⟨i.val + 1, hi⟩
   · refine mem_iUnion.mpr ⟨⟨0, hm⟩, ?_⟩
     have hhead : A.head hChain.ne_nil = A[0]'hm := List.head_eq_getElem_zero _
     have hmatch := hChain.head_matches
@@ -202,17 +202,17 @@ theorem exists_path_connected_carrier_of_disc_chain
       rw [← hleft]; exact hK_left ⟨0, hm⟩
   · let i_last : Fin A.length := ⟨A.length - 1, Nat.sub_lt hm zero_lt_one⟩
     refine mem_iUnion.mpr ⟨i_last, ?_⟩
-    have hlast : A.getLast hChain.ne_nil = A[i_last.1]'i_last.2 := by
+    have hlast : A.getLast hChain.ne_nil = A[i_last.val]'i_last.isLt := by
       rw [List.getLast_eq_getElem]
     have hmatch := hChain.last_matches
     rw [hlast] at hmatch
-    rcases hir_last : A[i_last.1]'i_last.2 with v | r
+    rcases hir_last : A[i_last.val]'i_last.isLt with v | r
     · rw [hir_last] at hmatch
       change v = y at hmatch
       have hright : rightPt i_last = y := by
         simp [rightPt, ChainTerm.rightEndpoint, hir_last, hmatch]
       rw [← hright]; exact hK_right i_last
-    · have hi1 : i_last.1 + 1 = A.length := by dsimp [i_last]; omega
+    · have hi1 : i_last.val + 1 = A.length := by dsimp [i_last]; omega
       have hright : rightPt i_last = y := by simp [rightPt, ChainTerm.rightEndpoint, hir_last, hi1]
       rw [← hright]; exact hK_right i_last
   · rintro z ⟨hz_u, hzU⟩

@@ -454,44 +454,33 @@ private theorem collision_bounds_integrable (β : ℝ) (N n : ℕ) (L C₂ : ℝ
       _ ≤ 4 * C₂ / L := hcoeff r hr
       _ = C₂ / (L / 4) := by field_simp
 
-private theorem localLogError_L2_le_at_N
-    (A M₁ M₂ κ δ CVD Csecond C₂ Cdef Cbase C : ℝ) (N : ℕ)
-    (hδ : 0 < δ) (hδκ : δ ≤ κ⁻¹ ^ 2) (hκpos : 0 < κ)
-    (hC₂ : 0 < C₂) (hC₂Def : C₂ = |Csecond| + 1)
+private theorem localLogError_L2_le_at_N (A M₁ M₂ κ δ CVD Csecond C₂ Cdef Cbase C : ℝ) (N : ℕ)
+    (hδ : 0 < δ) (hδκ : δ ≤ κ⁻¹ ^ 2) (hκpos : 0 < κ) (hC₂ : 0 < C₂) (hC₂Def : C₂ = |Csecond| + 1)
     (hCdef : 0 < Cdef) (hCdefDef : Cdef = |CVD| + 1) (hCbase : 0 ≤ Cbase)
-    (hCbaseDef : Cbase = 40 * C₂ * |M₁| * |M₂| + 2 * Cdef * |M₁| ^ 2)
-    (hCeq : C = 4 * Cbase + 2) (oN : ℝ)
-    (hLgeIn : 8 ≤ |Real.log δ|)
-    (hQposIn : 0 < |Real.log δ| ^ (-(1 : ℝ) / 4))
+    (hCbaseDef : Cbase = 40 * C₂ * |M₁| * |M₂| + 2 * Cdef * |M₁| ^ 2) (hCeq : C = 4 * Cbase + 2)
+    (oN : ℝ) (hLgeIn : 8 ≤ |Real.log δ|) (hQposIn : 0 < |Real.log δ| ^ (-(1 : ℝ) / 4))
     (hrootIn : Real.sqrt δ ≤ |Real.log δ| ^ (-(1 : ℝ) / 4))
     (hQpowIn : (|Real.log δ| ^ (-(1 : ℝ) / 8)) ^ 2 =
       |Real.log δ| ^ (-(1 : ℝ) / 4))
     (hsmallONIn : oN ≤ |Real.log δ| ^ (-(1 : ℝ) / 4))
-    (hdefectN : ∀ ϑ ∈ Set.Icc (-A) A, ∀ (x : Site) (s : ℕ),
-      Even s → s ≤ evenCeil (Real.sqrt δ * N) →
-        0 ≤ gaussianityDefect disorderLaw
-          (fun ω => Real.log (smoothedP2Plane (criticalBeta ϑ N) s
-            (evenCeil (Real.sqrt δ * N)) x ω)) ∧
-        gaussianityDefect disorderLaw
-          (fun ω => Real.log (smoothedP2Plane (criticalBeta ϑ N) s
-            (evenCeil (Real.sqrt δ * N)) x ω)) ≤
-          CVD / |Real.log δ| ^ ((1 : ℝ) / 4) + oN)
-    (hsecondN : ∀ ϑ ∈ Set.Icc (-A) A, ∀ k : ℕ, 1 ≤ k →
-      (k : ℝ) ≤ 1 * (N : ℝ) →
-        Polymer.sigmaSq (criticalBeta ϑ N) *
-          ∫ ω, pointToPlane (criticalBeta ϑ N) 0 k 0 ω ^ 2 ∂disorderLaw ≤
-            Csecond / Real.log (1 + (N : ℝ) / k))
+    (hdefectN : ∀ ϑ ∈ Set.Icc (-A) A, ∀ (x : Site) (s : ℕ), Even s → s ≤ evenCeil
+      (Real.sqrt δ * N) → 0 ≤ gaussianityDefect disorderLaw (fun ω => Real.log
+      (smoothedP2Plane (criticalBeta ϑ N) s (evenCeil (Real.sqrt δ * N)) x ω)) ∧ gaussianityDefect
+      disorderLaw (fun ω => Real.log
+      (smoothedP2Plane (criticalBeta ϑ N) s (evenCeil (Real.sqrt δ * N)) x ω)) ≤ CVD / |Real.log
+      δ| ^ ((1 : ℝ) / 4) + oN)
+    (hsecondN : ∀ ϑ ∈ Set.Icc (-A) A, ∀ k : ℕ, 1 ≤ k → (k : ℝ) ≤ 1 * (N : ℝ) → Polymer.sigmaSq
+        (criticalBeta ϑ N) * ∫ ω, pointToPlane (criticalBeta ϑ N) 0 k 0 ω ^ 2 ∂disorderLaw ≤
+        Csecond / Real.log (1 + (N : ℝ) / k))
     (hlogN : ((evenCeil (Real.sqrt δ * N) : ℝ) ≤ N) ∧
       (∀ k : ℕ, 1 ≤ k → k ≤ evenCeil (Real.sqrt δ * N) →
         |Real.log δ| / 4 ≤ Real.log (1 + (N : ℝ) / k)) ∧
       |Real.log δ| / 4 ≤ Real.log (1 + (N : ℝ)))
     (hNscale : 2 / Real.sqrt δ ≤ (N : ℝ)) (ε : ℝ) (hε : 0 < ε) :
-    ∀ ϑ ∈ Set.Icc (-A) A, ∀ m : ℕ, Even m → δ * N ≤ m →
-      (m : ℝ) ≤ κ * δ * N → ∀ φ : Plane → ℝ, Measurable φ → Integrable φ →
-        (∫ x, |φ x| ≤ M₁) → (∀ x, |φ x| ≤ M₂) →
-          eLpNorm (localLogError (criticalBeta ϑ N) N m
-            (evenCeil (Real.sqrt δ * N)) φ) 2 disorderLaw ≤
-          ENNReal.ofReal (C * |Real.log δ| ^ (-(1 : ℝ) / 8) + ε) := by
+    ∀ ϑ ∈ Set.Icc (-A) A, ∀ m : ℕ, Even m → δ * N ≤ m → (m : ℝ) ≤ κ * δ * N → ∀ φ : Plane → ℝ,
+      Measurable φ → Integrable φ → (∫ x, |φ x| ≤ M₁) → (∀ x, |φ x| ≤ M₂) → eLpNorm
+      (localLogError (criticalBeta ϑ N) N m (evenCeil (Real.sqrt δ * N)) φ) 2 disorderLaw ≤
+      ENNReal.ofReal (C * |Real.log δ| ^ (-(1 : ℝ) / 8) + ε) := by
   let L : ℝ := |Real.log δ|
   let Q : ℝ := L ^ (-(1 : ℝ) / 4)
   have hLge' : 8 ≤ L := by simpa [L] using hLgeIn
@@ -499,14 +488,12 @@ private theorem localLogError_L2_le_at_N
   have hQpos : 0 < Q := by simpa [Q, L] using hQposIn
   have hroot : Real.sqrt δ ≤ Q := by simpa [Q, L] using hrootIn
   have hsmallON : oN ≤ Q := by simpa [Q, L] using hsmallONIn
-  have hQpow : (L ^ (-(1 : ℝ) / 8)) ^ 2 = Q := by
-    simpa [Q, L] using hQpowIn
+  have hQpow : (L ^ (-(1 : ℝ) / 8)) ^ 2 = Q := by simpa [Q, L] using hQpowIn
   have hLpowPos : 0 < L ^ ((1 : ℝ) / 4) := Real.rpow_pos_of_pos hLpos _
   have hQinv : (L ^ ((1 : ℝ) / 4))⁻¹ = Q := by
     dsimp [Q]
     calc
-      (L ^ ((1 : ℝ) / 4))⁻¹ = L ^ (-(1 / 4 : ℝ)) :=
-        (Real.rpow_neg hLpos.le ((1 : ℝ) / 4)).symm
+      (L ^ ((1 : ℝ) / 4))⁻¹ = L ^ (-(1 / 4 : ℝ)) := (Real.rpow_neg hLpos.le ((1 : ℝ) / 4)).symm
       _ = L ^ (-1 / 4 : ℝ) := by congr 1; norm_num
       _ = L ^ (-(1 : ℝ) / 4) := by congr 1
   have hD : 0 < L / 4 := by positivity
@@ -518,8 +505,7 @@ private theorem localLogError_L2_le_at_N
   have hM₂ : 0 ≤ M₂ := le_trans (abs_nonneg (φ 0)) (hφM 0)
   have hCbaseEq : Cbase = 40 * C₂ * M₁ * M₂ + 2 * Cdef * M₁ ^ 2 := by
     rw [hCbaseDef, abs_of_nonneg hM₁, abs_of_nonneg hM₂]
-  have hnleN : (evenCeil (Real.sqrt δ * N) : ℝ) ≤ N := by
-    simpa using hlogN.1
+  have hnleN : (evenCeil (Real.sqrt δ * N) : ℝ) ≤ N := by simpa using hlogN.1
   have hNpos : 0 < (N : ℝ) := by
     have hpos : 0 < 2 / Real.sqrt δ := by positivity
     exact lt_of_lt_of_le hpos hNscale
@@ -539,8 +525,7 @@ private theorem localLogError_L2_le_at_N
             κ * δ = κ * (Real.sqrt δ) ^ 2 := by rw [Real.sq_sqrt hδ.le]
             _ = (κ * Real.sqrt δ) * Real.sqrt δ := by ring
         _ ≤ 1 * Real.sqrt δ := by
-          exact mul_le_mul_of_nonneg_right
-            (by
+          exact mul_le_mul_of_nonneg_right (by
               rw [mul_comm]
               have hsqrtκ' : Real.sqrt δ ≤ 1 / κ := by simpa [one_div] using hsqrtκ
               exact (le_div_iff₀ hκpos).1 hsqrtκ') (Real.sqrt_nonneg _)
@@ -548,8 +533,7 @@ private theorem localLogError_L2_le_at_N
     have hmReal : (m : ℝ) ≤ evenCeil (Real.sqrt δ * N) := by
       calc
         (m : ℝ) ≤ κ * δ * N := hmUpper
-        _ ≤ Real.sqrt δ * N :=
-          mul_le_mul_of_nonneg_right htime (Nat.cast_nonneg N)
+        _ ≤ Real.sqrt δ * N := mul_le_mul_of_nonneg_right htime (Nat.cast_nonneg N)
         _ ≤ evenCeil (Real.sqrt δ * N) := by exact_mod_cast le_evenCeil _
     exact_mod_cast hmReal
   have hβ : 0 ≤ criticalBeta ϑ N := by
@@ -557,8 +541,7 @@ private theorem localLogError_L2_le_at_N
     exact Real.sqrt_nonneg _
   have hdef (x : Site) (start : ℕ) (hstart : Even start)
       (hstart_le : start ≤ evenCeil (Real.sqrt δ * N)) :
-      gaussianityDefect disorderLaw
-        (fun ω => Real.log (smoothedP2Plane (criticalBeta ϑ N) start
+      gaussianityDefect disorderLaw (fun ω => Real.log (smoothedP2Plane (criticalBeta ϑ N) start
           (evenCeil (Real.sqrt δ * N)) x ω)) ≤ Cdef * Q := by
     have h := (hdefectN ϑ hϑ x start hstart hstart_le).2
     exact h.trans (normalized_defect_bound hLpowPos.le hQinv hsmallON hCdefDef)
@@ -568,11 +551,9 @@ private theorem localLogError_L2_le_at_N
       L / 4 ≤ Real.log (1 + (N : ℝ) / k) := by
     simpa only [Nat.cast_one, Nat.cast_ofNat] using hlogN.2.1 k hk hkn
   have hlogZero : L / 4 ≤ Real.log (1 + (N : ℝ)) := hlogN.2.2
-  have hsecondK (k : ℕ) (hk : 1 ≤ k)
-      (hkn : k ≤ evenCeil (Real.sqrt δ * N)) :
-      Polymer.sigmaSq (criticalBeta ϑ N) *
-        ∫ ω, pointToPlane (criticalBeta ϑ N) 0 k 0 ω ^ 2 ∂disorderLaw ≤
-          C₂ / Real.log (1 + (N : ℝ) / k) := by
+  have hsecondK (k : ℕ) (hk : 1 ≤ k) (hkn : k ≤ evenCeil (Real.sqrt δ * N)) : Polymer.sigmaSq
+      (criticalBeta ϑ N) * ∫ ω, pointToPlane (criticalBeta ϑ N) 0 k 0 ω ^ 2 ∂disorderLaw ≤ C₂ /
+      Real.log (1 + (N : ℝ) / k) := by
     have hkN : (k : ℝ) ≤ (1 : ℝ) * (N : ℝ) := by
       have hkR : (k : ℝ) ≤ evenCeil (Real.sqrt δ * N) := Nat.cast_le.mpr hkn
       simpa only [one_mul] using le_trans hkR hnleN
@@ -581,61 +562,49 @@ private theorem localLogError_L2_le_at_N
       lt_of_lt_of_le (by positivity : 0 < L / 4) (hlogK k hk hkn)
     calc
       _ ≤ Csecond / Real.log (1 + (N : ℝ) / k) := hbase
-      _ ≤ C₂ / Real.log (1 + (N : ℝ) / k) :=
-        div_le_div_of_nonneg_right
+      _ ≤ C₂ / Real.log (1 + (N : ℝ) / k) := div_le_div_of_nonneg_right
           (by rw [hC₂Def]; linarith [le_abs_self Csecond]) hden.le
   have hcoeffInt := collision_bounds_integrable (criticalBeta ϑ N) N
     (evenCeil (Real.sqrt δ * N)) L C₂ hLpos hC₂.le hsecondK hlogK hlogZero
   have hcoeff' : ∀ r ∈ Finset.Icc 1 (evenCeil (Real.sqrt δ * N)),
-      Polymer.sigmaSq (criticalBeta ϑ N) *
-        ∫ ω, pointToPlane (criticalBeta ϑ N) 0
+      Polymer.sigmaSq (criticalBeta ϑ N) * ∫ ω, pointToPlane (criticalBeta ϑ N) 0
           (evenCeil (Real.sqrt δ * N) - r) 0 ω ^ 2 ∂disorderLaw ≤ C₂ / (L / 4) := by
     intro r hr
     exact (hcoeffInt r hr).2
   have hNbound := integral_truncatedGreen_latticePoint_coarse_le N
     (evenCeil (Real.sqrt δ * N)) hNnat φ hφ hφint M₁ M₂ hL1 hφM
-  have hwidth0 : ((evenCeil (Real.sqrt δ * N) : ℝ) + 1) ≤
-      Real.sqrt δ * N + 3 := by
-    have hceil : (evenCeil (Real.sqrt δ * (N : ℝ)) : ℝ) <
-        Real.sqrt δ * (N : ℝ) + 2 :=
+  have hwidth0 : ((evenCeil (Real.sqrt δ * N) : ℝ) + 1) ≤ Real.sqrt δ * N + 3 := by
+    have hceil : (evenCeil (Real.sqrt δ * (N : ℝ)) : ℝ) < Real.sqrt δ * (N : ℝ) + 2 :=
       evenCeil_lt_add_two (mul_nonneg (Real.sqrt_nonneg δ) (Nat.cast_nonneg N))
     linarith
-  have hwidth : ((evenCeil (Real.sqrt δ * N) : ℝ) + 1) / N ≤
-      (5 / 2) * Real.sqrt δ := by
-    have hdiv : ((evenCeil (Real.sqrt δ * N) : ℝ) + 1) / N ≤
-        Real.sqrt δ + 3 / N := by
+  have hwidth : ((evenCeil (Real.sqrt δ * N) : ℝ) + 1) / N ≤ (5 / 2) * Real.sqrt δ := by
+    have hdiv : ((evenCeil (Real.sqrt δ * N) : ℝ) + 1) / N ≤ Real.sqrt δ + 3 / N := by
       calc
-        _ ≤ (Real.sqrt δ * N + 3) / N :=
-          div_le_div_of_nonneg_right hwidth0 (Nat.cast_nonneg N)
+        _ ≤ (Real.sqrt δ * N + 3) / N := div_le_div_of_nonneg_right hwidth0 (Nat.cast_nonneg N)
         _ = _ := by field_simp [ne_of_gt hNpos]
     have hinv' : (1 : ℝ) / N ≤ Real.sqrt δ / 2 := by
       apply (div_le_div_iff₀ hNpos (by norm_num : (0 : ℝ) < 2)).2
       nlinarith [hqN]
-    have hinv : (N : ℝ)⁻¹ ≤ Real.sqrt δ / 2 := by
-      simpa [one_div] using hinv'
+    have hinv : (N : ℝ)⁻¹ ≤ Real.sqrt δ / 2 := by simpa [one_div] using hinv'
     calc
       _ ≤ Real.sqrt δ + 3 / N := hdiv
       _ ≤ Real.sqrt δ + 3 * (Real.sqrt δ / 2) :=
         add_le_add le_rfl (mul_le_mul_of_nonneg_left hinv (by norm_num))
       _ = (5 / 2) * Real.sqrt δ := by ring
-  have hgreenBound :
-      (∫ p : Plane × Plane, |φ p.1| * |φ p.2| *
-        MomentBounds.truncatedGreen (evenCeil (Real.sqrt δ * N))
-          (latticePoint N p.2 - latticePoint N p.1) ∂volume.prod volume) ≤
-      10 * Real.sqrt δ * M₂ * M₁ := by
+  have hgreenBound : (∫ p : Plane × Plane, |φ p.1| * |φ p.2| * MomentBounds.truncatedGreen
+      (evenCeil (Real.sqrt δ * N)) (latticePoint N p.2 - latticePoint N p.1) ∂volume.prod volume)
+      ≤ 10 * Real.sqrt δ * M₂ * M₁ := by
     calc
       _ ≤ 4 * (((evenCeil (Real.sqrt δ * N) : ℝ) + 1) / N) * M₂ * M₁ := hNbound.2
       _ ≤ 4 * ((5 / 2) * Real.sqrt δ) * M₂ * M₁ := by
         calc
           _ = (4 * (((evenCeil (Real.sqrt δ * N) : ℝ) + 1) / N)) * (M₂ * M₁) := by ring
-          _ ≤ (4 * ((5 / 2) * Real.sqrt δ)) * (M₂ * M₁) :=
-            mul_le_mul_of_nonneg_right
+          _ ≤ (4 * ((5 / 2) * Real.sqrt δ)) * (M₂ * M₁) := mul_le_mul_of_nonneg_right
               (mul_le_mul_of_nonneg_left hwidth (by norm_num)) (mul_nonneg hM₂ hM₁)
           _ = 4 * ((5 / 2) * Real.sqrt δ) * M₂ * M₁ := by ring
       _ = 10 * Real.sqrt δ * M₂ * M₁ := by ring
   have hgreenInt : Integrable (fun p : Plane × Plane =>
-      |φ p.1| * |φ p.2| * MomentBounds.truncatedGreen
-        (evenCeil (Real.sqrt δ * N))
+      |φ p.1| * |φ p.2| * MomentBounds.truncatedGreen (evenCeil (Real.sqrt δ * N))
         (latticePoint N p.2 - latticePoint N p.1)) (volume.prod volume) := hNbound.1
   have hLinv : 0 < 1 / L := by positivity
   have hLinvle : 1 / L ≤ 1 := (div_le_one hLpos).2 (by linarith)
@@ -645,16 +614,13 @@ private theorem localLogError_L2_le_at_N
       _ ≤ Q * 1 := mul_le_mul_of_nonneg_left hLinvle hQpos.le
       _ = Q := by ring
   have hcoefEq : C₂ / (L / 4) = 4 * C₂ / L := by field_simp
-  have hfirstBound : (C₂ / (L / 4)) *
-      (10 * Real.sqrt δ * M₂ * M₁) ≤ (40 * C₂ * M₁ * M₂) * Q := by
+  have hfirstBound : (C₂ / (L / 4)) * (10 * Real.sqrt δ * M₂ * M₁) ≤ (40 * C₂ * M₁ * M₂) * Q := by
     rw [hcoefEq]
     calc
       _ = (40 * C₂ * M₂ * M₁) * (Real.sqrt δ * (1 / L)) := by ring
-      _ ≤ (40 * C₂ * M₂ * M₁) * Q :=
-        mul_le_mul_of_nonneg_left hrootInv (by positivity)
+      _ ≤ (40 * C₂ * M₂ * M₁) * Q := mul_le_mul_of_nonneg_left hrootInv (by positivity)
       _ = (40 * C₂ * M₁ * M₂) * Q := by ring
-  let Rad : ℝ := (C₂ / (L / 4)) * (10 * Real.sqrt δ * M₂ * M₁) +
-    2 * (Cdef * Q) * M₁ ^ 2
+  let Rad : ℝ := (C₂ / (L / 4)) * (10 * Real.sqrt δ * M₂ * M₁) + 2 * (Cdef * Q) * M₁ ^ 2
   have hRadBound : Rad ≤ Cbase * Q := by
     dsimp [Rad]
     calc
@@ -680,12 +646,10 @@ private theorem localLogError_L2_le_at_N
   have hreal : 2 * Real.sqrt Rad ≤ C * L ^ (-(1 : ℝ) / 8) := hmain
   calc
     _ ≤ ENNReal.ofReal (2 * Real.sqrt Rad) := hcore
-    _ ≤ ENNReal.ofReal (C * L ^ (-(1 : ℝ) / 8)) :=
-      ENNReal.ofReal_le_ofReal hreal
+    _ ≤ ENNReal.ofReal (C * L ^ (-(1 : ℝ) / 8)) := ENNReal.ofReal_le_ofReal hreal
     _ ≤ ENNReal.ofReal (C * L ^ (-(1 : ℝ) / 8) + ε) :=
       ENNReal.ofReal_le_ofReal (by linarith [le_of_lt hε])
-    _ = ENNReal.ofReal (C * |Real.log δ| ^ (-(1 : ℝ) / 8) + ε) := by
-      simp [L]
+    _ = ENNReal.ofReal (C * |Real.log δ| ^ (-(1 : ℝ) / 8) + ε) := by simp [L]
 
 /-- The local error bound (lattice smoothing estimates), from the one-point moment comparison: for
 small `δ`, eventually in `N`, uniformly in `ϑ ∈

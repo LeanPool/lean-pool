@@ -119,16 +119,16 @@ noncomputable def GlobalAtlas.toBesovAtlas (G : Ω.GlobalAtlas) :
     (contMDiff_iff_contDiff.2 (G.contDiff_psi i)).comp Ω.contMDiff_subtype_val
   nonneg_psi i x := G.nonneg_psi i x
   tsupport_psi_subset i :=
-    (tsupport_comp_subset_preimage (G.psi i) continuous_subtype_val).trans
+    (tsupport_comp_subset_preimage (G.psi i) continuous_subtypeVal).trans
       (preimage_mono (G.tsupport_psi_subset i))
-  sum_psi x := G.sum_psi x x.2
+  sum_psi x := G.sum_psi x x.property
   theta i x := G.theta i x
   contMDiff_theta i :=
     (contMDiff_iff_contDiff.2 (G.contDiff_theta i)).comp Ω.contMDiff_subtype_val
   theta_eq_one i x hx :=
-    G.theta_eq_one i x (tsupport_comp_subset_preimage (G.psi i) continuous_subtype_val hx)
+    G.theta_eq_one i x (tsupport_comp_subset_preimage (G.psi i) continuous_subtypeVal hx)
   tsupport_theta_subset i :=
-    (tsupport_comp_subset_preimage (G.theta i) continuous_subtype_val).trans
+    (tsupport_comp_subset_preimage (G.theta i) continuous_subtypeVal).trans
       (preimage_mono (G.tsupport_theta_subset i))
 
 /-! ### Extension by zero -/
@@ -154,7 +154,7 @@ theorem extend_eq_zero (g : closure Ω.carrier → ℂ) {x : EuclideanSpace ℝ 
 /-- The extension of a strongly measurable function is strongly measurable. -/
 theorem stronglyMeasurable_extend {g : closure Ω.carrier → ℂ} (hg : StronglyMeasurable g) :
     StronglyMeasurable (Ω.extend g) :=
-  (MeasurableEmbedding.subtype_coe isClosed_closure.measurableSet).stronglyMeasurable_extend hg
+  (MeasurableEmbedding.subtypeVal isClosed_closure.measurableSet).stronglyMeasurable_extend hg
     stronglyMeasurable_const
 
 /-- **The extension preserves `L_p` norms**: `‖ext g‖_{L_p(ℝ^n)} = ‖g‖_{L_p(closure Ω)}`. -/
@@ -294,7 +294,7 @@ include hp in
 /-- The extension of `f ∈ L_p(closure Ω)` is in `L_p(ℝ^n)`. -/
 theorem memLp_extend (f : Lp ℂ p Ω.volumeOn) : MemLp (Ω.extend f) p volume := by
   have hp0 : p ≠ 0 := (zero_lt_one.trans_le (Fact.out : 1 ≤ p)).ne'
-  rw [memLp_iff, eLpNorm_extend (Lp.stronglyMeasurable f) hp0 hp]
+  rw [memLp_iff_eLpNorm_of_ne_zero hp0, eLpNorm_extend (Lp.stronglyMeasurable f) hp0 hp]
   exact Lp.eLpNorm_lt_top f
 
 variable (Ω) in

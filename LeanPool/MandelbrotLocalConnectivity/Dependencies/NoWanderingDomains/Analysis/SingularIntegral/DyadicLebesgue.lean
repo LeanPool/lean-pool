@@ -264,18 +264,13 @@ The almost-everywhere cover is supplied by `dyadic_ae_tendsto_average`: a.e. poi
 super-level set has dyadic averages tending to its value `> lam`, hence is captured by some
 dyadic square on which the average exceeds `lam`, and the maximal such square is a stopping
 square.  This is the irreducible covering core of the dyadic Gehring argument. -/
-theorem exists_dyadic_CZ_stopping {f : ℂ → ℝ≥0∞} (hf : AEMeasurable f volume)
-    (N : ℤ) (J : ℤ × ℤ) {lam : ℝ≥0∞}
-    (hlam : (⨍⁻ z in dyadicSquare N J, f z ∂volume) < lam)
-    (hlamfin : lam ≠ ⊤) :
-    ∃ (ι : Type) (B : Set ι) (n : ι → ℤ) (k : ι → ℤ × ℤ),
-      B.Countable ∧
-      (∀ i ∈ B, dyadicSquare (n i) (k i) ⊆ dyadicSquare N J) ∧
-      (Pairwise (fun i j => Disjoint (dyadicSquare (n i) (k i)) (dyadicSquare (n j) (k j)))) ∧
-      (volume ({z ∈ dyadicSquare N J | lam < f z} \
-        ⋃ i ∈ B, dyadicSquare (n i) (k i)) = 0) ∧
-      (∀ i ∈ B, lam < ⨍⁻ z in dyadicSquare (n i) (k i), f z ∂volume ∧
-        (⨍⁻ z in dyadicSquare (n i) (k i), f z ∂volume) ≤ 4 * lam) := by
+theorem exists_dyadic_CZ_stopping {f : ℂ → ℝ≥0∞} (hf : AEMeasurable f volume) (N : ℤ) (J : ℤ × ℤ)
+    {lam : ℝ≥0∞} (hlam : (⨍⁻ z in dyadicSquare N J, f z ∂volume) < lam) (hlamfin : lam ≠ ⊤) : ∃ (ι
+    : Type) (B : Set ι) (n : ι → ℤ) (k : ι → ℤ × ℤ), B.Countable ∧ (∀ i ∈ B, dyadicSquare (n i) (k
+    i) ⊆ dyadicSquare N J) ∧ (Pairwise (fun i j => Disjoint (dyadicSquare (n i) (k i))
+    (dyadicSquare (n j) (k j)))) ∧ (volume ({z ∈ dyadicSquare N J | lam < f z} \ ⋃ i ∈ B,
+    dyadicSquare (n i) (k i)) = 0) ∧ (∀ i ∈ B, lam < ⨍⁻ z in dyadicSquare (n i) (k i), f z ∂volume
+    ∧ (⨍⁻ z in dyadicSquare (n i) (k i), f z ∂volume) ≤ 4 * lam) := by
   classical
   set Q : Set ℂ := dyadicSquare N J with hQdef
   -- Volume facts for the ambient square `Q`.
@@ -291,8 +286,7 @@ theorem exists_dyadic_CZ_stopping {f : ℂ → ℝ≥0∞} (hf : AEMeasurable f 
     rw [htop, ENNReal.top_div_of_ne_top hvQtop] at hlam
     exact absurd hlam (by simp)
   -- A generation-`m` square (`m < N`) containing a point of `Q` is automatically `⊆ Q`.
-  have hfine_sub : ∀ (m : ℤ) (z : ℂ), z ∈ Q → m < N →
-      dyadicSquare m (dyadicIndexAt m z) ⊆ Q := by
+  have hfine_sub : ∀ (m : ℤ) (z : ℂ), z ∈ Q → m < N → dyadicSquare m (dyadicIndexAt m z) ⊆ Q := by
     intro m z hzQ hmN
     rcases dyadicSquare_subset_or_disjoint m (dyadicIndexAt m z) N J with h | h | h
     · exact h
@@ -323,11 +317,10 @@ theorem exists_dyadic_CZ_stopping {f : ℂ → ℝ≥0∞} (hf : AEMeasurable f 
   · -- ⊆ Q : every stopping square lies in `Q` (its generation is `< N` and it shares
     -- the point `z ∈ Q`).
     rintro i -
-    obtain ⟨z, hzc, hzeq⟩ := i.2
+    obtain ⟨z, hzc, hzeq⟩ := i.property
     have hcap := hMcap z hzc
     rw [hcapdef] at hcap
-    have hsub : dyadicSquare (M z) (dyadicIndexAt (M z) z) ⊆ Q :=
-      hfine_sub (M z) z hzc.1 hcap.1
+    have hsub : dyadicSquare (M z) (dyadicIndexAt (M z) z) ⊆ Q := hfine_sub (M z) z hzc.1 hcap.1
     have heq : dyadicSquare i.val.1 i.val.2 = dyadicSquare (M z) (dyadicIndexAt (M z) z) := by
       rw [hzeq]
     rw [heq]; exact hsub
@@ -352,8 +345,8 @@ theorem exists_dyadic_CZ_stopping {f : ℂ → ℝ≥0∞} (hf : AEMeasurable f 
       have hidx : dyadicIndexAt (M a) a = dyadicIndexAt (M b) b := by rw [hMeq, hidxeq]
       exact Prod.ext hMeq hidx
     intro i j hij
-    obtain ⟨z, hzc, hzeq⟩ := i.2
-    obtain ⟨z', hz'c, hz'eq⟩ := j.2
+    obtain ⟨z, hzc, hzeq⟩ := i.property
+    obtain ⟨z', hz'c, hz'eq⟩ := j.property
     have heqi : dyadicSquare i.val.1 i.val.2 = dyadicSquare (M z) (dyadicIndexAt (M z) z) := by
       rw [hzeq]
     have heqj : dyadicSquare j.val.1 j.val.2 = dyadicSquare (M z') (dyadicIndexAt (M z') z') := by
@@ -444,7 +437,7 @@ theorem exists_dyadic_CZ_stopping {f : ℂ → ℝ≥0∞} (hf : AEMeasurable f 
     exact ⟨⟨(M z, dyadicIndexAt (M z) z), hIsStop⟩, Set.mem_univ _, hzstop⟩
   · -- TWO-SIDED BOUND
     rintro i -
-    obtain ⟨z, hzc, hzeq⟩ := i.2
+    obtain ⟨z, hzc, hzeq⟩ := i.property
     have hMz := hMcap z hzc
     rw [hcapdef] at hMz
     obtain ⟨hMzN, hMzlam⟩ := hMz

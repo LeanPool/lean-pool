@@ -18,8 +18,8 @@ namespace WaveTurbulence.Comb
 /-- Place a leaf of either tree at its actual couple index. -/
 @[expose] def twoTreeLeafMap (Q : Garden 2) :
     (GLeaf (fun _ : Fin 1 => Q.tree 0) ⊕ GLeaf (fun _ : Fin 1 => Q.tree 1)) → GLeaf Q.tree
-  | .inl x => ⟨(0, x.1.2), x.2⟩
-  | .inr x => ⟨(1, x.1.2), x.2⟩
+  | .inl x => ⟨(0, x.val.2), x.property⟩
+  | .inr x => ⟨(1, x.val.2), x.property⟩
 
 theorem twoTreeLeafMap_injective (Q : Garden 2) : Function.Injective (twoTreeLeafMap Q) := by
   intro a b h
@@ -29,21 +29,21 @@ theorem twoTreeLeafMap_injective (Q : Garden 2) : Function.Injective (twoTreeLea
     | inl b =>
       apply congrArg Sum.inl
       apply Subtype.ext
-      exact Prod.ext (Subsingleton.elim _ _) (congrArg (fun ℓ : GLeaf Q.tree => ℓ.1.2) h)
+      exact Prod.ext (Subsingleton.elim _ _) (congrArg (fun ℓ : GLeaf Q.tree => ℓ.val.2) h)
     | inr b =>
-      have hi := congrArg (fun ℓ : GLeaf Q.tree => ℓ.1.1) h
+      have hi := congrArg (fun ℓ : GLeaf Q.tree => ℓ.val.1) h
       change (0 : Fin 2) = 1 at hi
       exact (by decide : (0 : Fin 2) ≠ 1) hi |>.elim
   | inr a =>
     cases b with
     | inl b =>
-      have hi := congrArg (fun ℓ : GLeaf Q.tree => ℓ.1.1) h
+      have hi := congrArg (fun ℓ : GLeaf Q.tree => ℓ.val.1) h
       change (1 : Fin 2) = 0 at hi
       exact (by decide : (1 : Fin 2) ≠ 0) hi |>.elim
     | inr b =>
       apply congrArg Sum.inr
       apply Subtype.ext
-      exact Prod.ext (Subsingleton.elim _ _) (congrArg (fun ℓ : GLeaf Q.tree => ℓ.1.2) h)
+      exact Prod.ext (Subsingleton.elim _ _) (congrArg (fun ℓ : GLeaf Q.tree => ℓ.val.2) h)
 
 theorem twoTreeLeafMap_card (Q : Garden 2) :
     Fintype.card (GLeaf (fun _ : Fin 1 => Q.tree 0) ⊕ GLeaf (fun _ : Fin 1 => Q.tree 1)) =

@@ -36,7 +36,7 @@ def IsElectronOnShell (P : Params) (hm : 0 < P.m) (hmγ : 0 < P.mγ) (hΛ : 0 < 
         (by
           have hμ := lt_min hmγ hΛ
           have h1 := (Set.projIcc (-P.m - min P.mγ P.Λ / 2) (-P.m + min P.mγ P.Λ / 2)
-            (by linarith) z).2
+            (by linarith) z).property
           rw [abs_lt]
           constructor <;> linarith [h1.1, h1.2]))
       0 (-P.m)

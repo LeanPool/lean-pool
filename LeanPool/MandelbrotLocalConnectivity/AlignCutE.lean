@@ -135,7 +135,7 @@ lemma dt_mono (C : Surf.Cyc (f a) 0 (DD a p)) {s t : ℕ} (hs : s ≤ t) :
 omit [NeZero p] in
 /-- a disk contains one component of `P^{-t}(D)` -/
 lemma cm_conn (S : Side (f a) 0 (DD a p) V φ Θ) (t : ℕ) (c : Cm a V t) :
-    IsPreconnected (c.1 ∩ DT a p t) :=
+    IsPreconnected (c.val ∩ DT a p t) :=
   by
   obtain ⟨_, y, hy, rfl⟩ := c
   obtain ⟨i, hi⟩ := mem_iUnion.1 (hy : (f a)^[t] y ∈ ⋃ i, V i)
@@ -143,8 +143,8 @@ lemma cm_conn (S : Side (f a) 0 (DD a p) V φ Θ) (t : ℕ) (c : Cm a V t) :
   rw [S.comp_GG t hi]; exact (Surf.level S.B S.C S.N i t y hi).2.isPreconnected
 
 omit [NeZero p] in
-lemma cm_eq {t : ℕ} {c : Cm a V t} {z : ℂ} (hz : z ∈ c.1) :
-    c.1 = connectedComponentIn (Side.GG (f a) V t) z := by
+lemma cm_eq {t : ℕ} {c : Cm a V t} {z : ℂ} (hz : z ∈ c.val) :
+    c.val = connectedComponentIn (Side.GG (f a) V t) z := by
   obtain ⟨_, y, hy, rfl⟩ := c; exact connectedComponentIn_eq hz
 
 /-- the holes of time `s` are separated from the later ones -/
@@ -163,7 +163,7 @@ lemma dt_iso (S : Side (f a) 0 (DD a p) V φ Θ) {s t : ℕ} (hs : s ≤ t) :
 
 /-- **The disks of the model.** -/
 theorem mfam (S : Side (f a) 0 (DD a p) V φ Θ) {s t : ℕ} (hs : s ≤ t) :
-    Fam univ (DT a p s) (DT a p t) (fun c : Cm a V t => c.1)
+    Fam univ (DT a p s) (DT a p t) (fun c : Cm a V t => c.val)
     where
   cell := by
     classical
@@ -180,7 +180,7 @@ theorem mfam (S : Side (f a) 0 (DD a p) V φ Θ) {s t : ℕ} (hs : s ≤ t) :
   dich
     c := by
     obtain ⟨hc, hr⟩ := dt_iso S hs
-    by_cases h1 : (c.1 ∩ DT a p t ∩ DT a p s).Nonempty
+    by_cases h1 : (c.val ∩ DT a p t ∩ DT a p s).Nonempty
     · refine
         Or.inr fun z hz =>
           AmpFinal.stay hc hr disjoint_sdiff_right (cm_conn S t c) (fun x hx => ?_) h1 hz
@@ -191,7 +191,7 @@ theorem mfam (S : Side (f a) 0 (DD a p) V φ Θ) {s t : ℕ} (hs : s ≤ t) :
 omit [NeZero p] in
 lemma cm_pc [NeZero p] (hS : Annul.Schoenflies) (hBJ : BasinJordan) (Mo : Height.Model a p)
     (S : Side (f a) 0 (DD a p) V φ Θ) {t : ℕ} (c : Cm a V t) :
-    ∀ z ∈ c.1 ∩ DT a p t, ∀ w ∈ c.1 ∩ DT a p t, JoinedIn (c.1 ∩ DT a p t) z w :=
+    ∀ z ∈ c.val ∩ DT a p t, ∀ w ∈ c.val ∩ DT a p t, JoinedIn (c.val ∩ DT a p t) z w :=
   by
   intro z hz w hw
   obtain ⟨q, hq⟩ := holes_pc hS hBJ Mo t (cm_conn S t c) inter_subset_right hz hw
@@ -264,7 +264,7 @@ theorem mk_core (hS : Annul.Schoenflies) (hBJ : BasinJordan) (Mo : Height.Model 
   have hC := S.s₀.C
   have Ls : ∀ t, Lands (DT a p t) := lands hS hBJ Mo hC
   have T : Two (F^[n] ⁻¹' U) (Surf.Tn F L s) (Surf.Tn F L t) (DT a p s) (DT a p t)
-      Wo (fun c : Cm a V t => c.1) (hh n t) (kk n t) :=
+      Wo (fun c : Cm a V t => c.val) (hh n t) (kk n t) :=
     ⟨Φ, mfam S.s₀ hs, M.idn n hn t ht, hth, cm_pc hS hBJ Mo S.s₀, endS' M S hn hs ht,
         endS M S hn hs ht⟩
   obtain ⟨δ, b, d1, d2, d3, d4, d5, d6⟩ := T.core_old hc hi hL hxs

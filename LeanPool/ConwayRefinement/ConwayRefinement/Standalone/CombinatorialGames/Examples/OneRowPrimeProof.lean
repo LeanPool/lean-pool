@@ -32,7 +32,7 @@ namespace HasDisplayedCoefficients
 /-- The concrete construction has the displayed coefficient function. -/
 theorem proof : HasDisplayedCoefficients := by
   classical
-  have hcoeff (i : Surreal) : oneRowOz.1.coeff i =
+  have hcoeff (i : Surreal) : oneRowOz.val.coeff i =
       if IsDisplayedExponent i then 1 else 0 := by
     rw [oneRowOz_val, normalForm_coeff]
     unfold coefficient IsDisplayedExponent

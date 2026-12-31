@@ -414,7 +414,7 @@ theorem projectedLayerCoefficient_tensor_coe (w : σ → ℕ) (α : σ →₀ �
     simp only [LinearMap.baseChange_tmul, G.projectedLayerCoefficient_coe,
       F.realAdaptedPolynomialMap_coefficient_tmul, Submodule.subtype_apply]
     rfl
-  | add x y hx hy => simp only [map_add, Finsupp.add_apply, hx, hy]
+  | add x y hx hy => simp only [map_add, add_apply, hx, hy]
 
 theorem projectedLayerCoefficient_tensor_horizontal (w : σ → ℕ) (α : σ →₀ ℕ)
     (x : ℝ ⊗[ℚ] F.adaptedLieSubalgebra w) :

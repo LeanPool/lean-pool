@@ -102,7 +102,7 @@ theorem solution
       rw [pushforwardAlong_single_eq ι hι (s v), hsv]
     have hD0 : D ∈ Divisor.degZero (K := F) (F := E.FunctionField) := by
       rw [Divisor.mem_degZero, ← Divisor.degree_pushforwardAlong ι hι D, hD]
-      exact Divisor.mem_degZero.mp D'.2
+      exact Divisor.mem_degZero.mp D'.property
     refine ⟨Pic0.mk ⟨D, hD0⟩, ?_⟩
     rw [Pic0.pushforwardAlongHom_mk]
     congr 1

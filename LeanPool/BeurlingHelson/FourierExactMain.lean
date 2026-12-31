@@ -52,7 +52,8 @@ theorem circle_lift (f : C(AddCircle T, ℂ)) (hunit : ∀ x, ‖f x‖ = 1) :
 Fourier series has norm infinity rather than the default real tsum zero. -/
 def wienerNorm (f : C(AddCircle T, ℂ)) : ENNReal := by
   classical
-  exact if Summable (fun k=>‖fourierCoeff f k‖) then ENNReal.ofReal (∑' k,‖fourierCoeff f k‖) else ⊤
+  exact if Summable (fun k=>‖AddCircle.fourierCoeff f k‖) then
+    ENNReal.ofReal (∑' k,‖AddCircle.fourierCoeff f k‖) else ⊤
 
 /-- The unconditional individual-power theorem with literal Haar Fourier
 coefficients, arbitrary continuous unit-modulus circle function, and explicit
@@ -78,7 +79,7 @@ theorem exact_circle_every_power (f : C(AddCircle T, ℂ)) (hunit : ∀ x, ‖f 
       hp hlift hn
   refine ⟨d,hd,?_⟩
   intro n hl
-  by_cases hs : Summable (fun k=>‖fourierCoeff (f^n) k‖)
+  by_cases hs : Summable (fun k=>‖AddCircle.fourierCoeff (f^n) k‖)
   · simp only [wienerNorm,hs,ite_true]
     rw [←ENNReal.ofReal_pow (tsum_nonneg (fun _=>norm_nonneg _))]
     exact ENNReal.ofReal_le_ofReal (h n hs hl)

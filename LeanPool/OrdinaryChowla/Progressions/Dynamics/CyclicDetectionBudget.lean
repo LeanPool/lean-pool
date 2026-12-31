@@ -70,7 +70,7 @@ theorem cyclic_cutoff_exponential_product (s c : ℕ) (p : ℝ) :
     _ = Real.exp (-(((s + 3) ^ (s + 3) : ℕ) : ℝ)) *
         Real.exp (-(2 * p + 8)) ^ (s + 3) *
         Real.exp (-((p + 8 + c) ^ c)) ^ (2 ^ (s + 2)) := by
-      simp only [← Real.exp_nat_mul, ← Real.exp_add]
+      simp only [← Real.exp_natCast_mul, ← Real.exp_add]
       congr 1
       unfold cyclicCutoffBudget
       ring
@@ -84,7 +84,7 @@ theorem cyclic_transfer_exponential (s c : ℕ) (p : ℝ) :
       exp_neg_nat_mul_le_inverse_pow 4 1 (by norm_num) (p := 1) (by norm_num)
   calc
     _ = Real.exp (-cyclicCutoffBudget s c p - 1) ^ (2 ^ (s + 2) + 1) * Real.exp (-4) := by
-      rw [← Real.exp_nat_mul, ← Real.exp_add]
+      rw [← Real.exp_natCast_mul, ← Real.exp_add]
       congr 1
       unfold cyclicDetectionBudget
       push_cast

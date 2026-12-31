@@ -95,14 +95,14 @@ private lemma sourceTerm_zero_std_row (𝔠 : SplitTameChar E μ)
 
 omit [WeilData E] in
 private lemma finite_tate_factor_translate (𝔠 : SplitTameChar E μ) (c : (𝔸f E)ˣ)
-    (outside : ∀ w, star w ∉ 𝔠.S → c.1 w = 1)
-    (residue : evalPlaces 𝔠.S (star c.1) = ϖ.1) (a : 𝔸f E) :
+    (outside : ∀ w, star w ∉ 𝔠.S → c.val w = 1)
+    (residue : evalPlaces 𝔠.S (star c.val) = ϖ.val) (a : 𝔸f E) :
     let f p a := ite (idem (conjClosure 𝔠.S)ᶜ * a ∈ Ô E)
       (invOnUnits 𝔠.χ (evalPlaces _ a) / invOnUnits 𝔠.χ (evalPlaces _ (star a) * p)) 0
-    f ϖ.1 a = f 1 (a * c) := by
+    f ϖ.val a = f 1 (a * c) := by
   dsimp only
-  have remaining : evalPlaces 𝔠.S c.1 = 1 :=
-    funext (outside _ <| 𝔠.star_notMem _ ·.2)
+  have remaining : evalPlaces 𝔠.S c.val = 1 :=
+    funext (outside _ <| 𝔠.star_notMem _ ·.property)
   simp +contextual [outside, residue, idem_mul_mem_Ô, remaining]
 
 omit [Fintype b] in
@@ -124,7 +124,8 @@ private lemma integrable_large_cone (𝔠 : SplitTameChar E μ)
     simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.flip_apply, L]
     fun_prop
   obtain ⟨m, i, -, H⟩ := stdRowDatum_mem σ 𝔠.χ, integrable_coneIntegrand A X μ β hx hv
-  exact (pairTheta_decay_of_onto W V _ _ _ 𝔠.readsAt.1 (𝔠.readsAt.isSchwartzBruhat m) (fun _ ↦
+  exact (pairTheta_decay_of_onto W V _ _ _ 𝔠.readsAt.disjoint_star (𝔠.readsAt.isSchwartzBruhat m)
+      (fun _ ↦
     @m.2.2 _) 0).elim fun N ⟨Q, D, b⟩ ↦ (H Q).elim fun _ ⟨j, H⟩ ↦
     ((j.comp_snd _).norm.const_mul _).mono'
     (continuousL.comp_aestronglyMeasurable₂ (by fun_prop) i.1.comp_snd)
@@ -137,35 +138,35 @@ private lemma large_cone_kernel_factor (𝔠 : SplitTameChar E μ) (σ : b ⊕ r
     (l : Bool → ℂˣ) (γ : ℂ) (c : (𝔸f E)ˣ) (u principal : (𝔸 E)ˣ) (β : Bool)
     (s : ℝ) (d : ℕ) (hc : card n = 2 * d) (k : maxCompact E t') (h : G E t)
     (y : (NumberField.InfinitePlace E → ℂ)ˣ × (𝔸f E)ˣ)
-    (outside : ∀ w, star w ∉ 𝔠.S → c.1 w = 1)
-    (residue : evalPlaces 𝔠.S (star c.1) = ϖ.1)
-    (principalAbs : ideleAbs principal = 1) (principalChar : 𝔠.ν.baseChange.1 principal = 1) :
+    (outside : ∀ w, star w ∉ 𝔠.S → c.val w = 1)
+    (residue : evalPlaces 𝔠.S (star c.val) = ϖ.val)
+    (principalAbs : ideleAbs principal = 1) (principalChar : 𝔠.ν.baseChange.val principal = 1) :
     let q := 𝔠.readsAt
     let K := finIdeleIncl c⁻¹ * scaleIdele E
-    let R := l β * γ * 𝔠.ν.baseChange.1 K * (ideleAbs K ^ s : ℝ)
+    let R := l β * γ * 𝔠.ν.baseChange.val K * (ideleAbs K ^ s : ℝ)
     let f (p : LocProd 𝔠.S) (a : 𝔸f E) := ite (idem (conjClosure 𝔠.S)ᶜ * a ∈ Ô E)
       (invOnUnits 𝔠.χ (evalPlaces _ a) / invOnUnits 𝔠.χ (evalPlaces _ (star a) * p)) 0
     let a := (_root_.cond β id star⁻¹)
       (principal⁻¹ * (y.1.map (.inl ..) * finIdeleIncl y.2 * finIdeleIncl c⁻¹ * scaleIdele E)) * u⁻¹
-    let x : 𝔸 E := (principal.1 * ite β (↑(a * u) : 𝔸 E) (star ↑(a * u)⁻¹)) *
+    let x : 𝔸 E := (principal.val * ite β (↑(a * u) : 𝔸 E) (star ↑(a * u)⁻¹)) *
       ↑(scaleIdele E)⁻¹
     let τ : ℝ := d - card r + ite β (s - 1) (-s)
     let P := pairWeil W V (rankTwist 𝔠.ν⁻¹ n) (rankTwist 𝔠.ν⁻¹ n) (g, h)
     let L := θ _ ∘L P ∘L (integrated _).flip (namedVector W V (stdRowDatum σ 𝔠.χ y₀) q)
-    let v₀ := realPairWeil (fun w ↦ ↑(card n' / 2) + (-μ) w) 0 (1, k.1.1) v
-    (L (lineTermReal A X β ↑y.1 v₀) * (∏ w, (y.1.1 w / ↑‖y.1.1 w‖) ^ (2 * μ w)) *
+    let v₀ := realPairWeil (fun w ↦ ↑(card n' / 2) + (-μ) w) 0 (1, k.val.1) v
+    (L (lineTermReal A X β ↑y.1 v₀) * (∏ w, (y.1.val w / ↑‖y.1.val w‖) ^ (2 * μ w)) *
         (ideleAbs (y.1.map (.inl ..)) ^ s : ℝ)) *
-        (R * (f 1 y.2.1 * (HeckeChar.finPart 𝔠.ν.baseChange) y.2 * (finIdeleAbs y.2 ^ s : ℝ))) =
+        (R * (f 1 y.2.val * (HeckeChar.finPart 𝔠.ν.baseChange) y.2 * (finIdeleAbs y.2 ^ s : ℝ))) =
       (↑(ideleAbs a) : ℂ) ^ (card r + 1) *
         θ _ (((↑(√(ideleAbs u)) : ℂ) ^ (2 * card r + 2) /
-          (𝔠.ν⁻¹.baseChange.1 (a * u) * (↑(√(ideleAbs (a * u))) : ℂ) ^ (card n + ite β 0 2))) •
-          P ((l β * γ * f ϖ.1 x.2) • localDatum W V (lineTermReal A X β x.1 v₀)
+          (𝔠.ν⁻¹.baseChange.val (a * u) * (↑(√(ideleAbs (a * u))) : ℂ) ^ (card n + ite β 0 2))) •
+          P ((l β * γ * f ϖ.val x.2) • localDatum W V (lineTermReal A X β x.1 v₀)
             (stdRowDatum σ 𝔠.χ y₀) q)) * (ideleAbs (a * u) ^ τ : ℝ) := by
   intro q K R f a x τ P L v₀
-  have translate (b : 𝔸f E) : f ϖ.1 b = f 1 (b * c.1) :=
+  have translate (b : 𝔸f E) : f ϖ.val b = f 1 (b * c.val) :=
     finite_tate_factor_translate 𝔠 c outside residue b
-  have conjugate (x : (𝔸 E)ˣ) : 𝔠.ν.baseChange.1 (star x) = 𝔠.ν.baseChange.1 x⁻¹ :=
-    congr(𝔠.ν.1 ⟨$(by simp [mul_comm]), _⟩)
+  have conjugate (x : (𝔸 E)ˣ) : 𝔠.ν.baseChange.val (star x) = 𝔠.ν.baseChange.val x⁻¹ :=
+    congr(𝔠.ν.val ⟨$(by simp [mul_comm]), _⟩)
   cases β <;>
     simp [↓translate, principalAbs, a, x, P, L, v₀, τ, R, K, hc, pow_mul,
       conjugate, pow_add, 𝔠.hasWeight.baseChange_apply_inf, HeckeChar.finPart, finIdeleAbs,
@@ -199,13 +200,13 @@ lemma exists_constant_term_thetaLarge {b} [Finite b] σ' (σ : b ⊕ r ≃ n) (h
     ..).ne', by fun_prop, (isMulLeftInvariant_eq_smul ..).trans (prod_smul_right _).symm⟩ :
     ∃ ρ, IsHaarMeasure ρ ∧ MeasurePreserving (ε β) haar (haar.prod ρ))
   let η β := (ρ β).real (@idelesUnitOff E _ _ ∅ ∩ univ)
-  refine ⟨β, _, k, ‖c₁ * η β * (l β).1 * ideleAbs (scaleIdele E) ^ z.succ‖ ^ 2, fun 𝔠 ↦ ?_⟩
+  refine ⟨β, _, k, ‖c₁ * η β * (l β).val * ideleAbs (scaleIdele E) ^ z.succ‖ ^ 2, fun 𝔠 ↦ ?_⟩
   obtain ⟨i, q, ⟨γ, hγ, H₃⟩, w, c, d₁, d₂, d₃ : ideleAbs (finIdeleIncl c)⁻¹ = _⟩ :=
     𝔠.hasWeight.isHeckeOfType, 𝔠.readsAt, H₃ 𝔠.readsAt
     𝔠.tameLocalChar, (lValueProdInt_pos 𝔠 z.succ).ne', exists_idele_star_eq_unif 𝔠
   set N := adaptedFrame q A
   let K := finIdeleIncl c⁻¹ * scaleIdele E
-  let R β (s : ℝ) := l β * γ * 𝔠.ν.baseChange.1 K * (ideleAbs K ^ s :)
+  let R β (s : ℝ) := l β * γ * 𝔠.ν.baseChange.val K * (ideleAbs K ^ s :)
   let f p a := ite (idem (conjClosure 𝔠.S)ᶜ * a ∈ Ô E)
     (invOnUnits 𝔠.χ (evalPlaces _ a) / invOnUnits 𝔠.χ (evalPlaces _ (star a) * p)) 0
   -- Tate's integral at the finite places
@@ -229,9 +230,10 @@ lemma exists_constant_term_thetaLarge {b} [Finite b] σ' (σ : b ⊕ r ≃ n) (h
     have key β ξ p : T β ξ p = θ _ _ := rfl
     simp_rw [F, (by simp : ∀ (x : G E s') (y k : G E t'), (x, y * k) = (x, y) * ((1, k.1, 1) * (1,
       ↑k.2))), ← rep_apply_apply, pairWeil_stdRowDatum_eq_self _ (hs.mul N.blocks_spec.2.1) (_ :
-      maxCompact ..).2.2 rfl, pairWeil_integrated_right, rankTwist_eq_mul_of_splitting A, card_unit,
+      maxCompact ..).property.2 rfl, pairWeil_integrated_right, rankTwist_eq_mul_of_splitting A,
+      card_unit,
       pow_one, lineTerm_pairWeil_levi A X hu, spaceChar_rankTwist hn, H₃] at key
-    let J β : _ ≃ principalAdeleUnits E := (_root_.cond β 1 (.inv _ * starMulAut.1)).trans
+    let J β : _ ≃ principalAdeleUnits E := (_root_.cond β 1 (.inv _ * starMulAut.toEquiv)).trans
       (.ofInjective _ (Units.map_injective (@toAdele E ..).injective))
     have P β p : _ = ∑' ξ, T β (toAdele ξ) p := Units.val_injective.tsum_eq fun _ ↦ Ne.isUnit ∘
       mt (by simp [invOnUnits, key, ·])
@@ -253,7 +255,7 @@ lemma exists_constant_term_thetaLarge {b} [Finite b] σ' (σ : b ⊕ r ≃ n) (h
       simp only [MeasurableEquiv.prodAssoc, MeasurableEquiv.coe_mk, MeasurableEquiv.symm_mk,
         Equiv.prodAssoc_apply, Equiv.prodAssoc_symm_apply, Prod.swap, Function.comp_apply,
         Prod.map_apply, id_eq, ofReal_pow, rpow_eq_pow]
-      have e : toAdele ξ.1 = j β (J β ξ) := β.rec (eq_star_of_eq_star (star_toAdele _).symm) rfl
+      have e : toAdele ξ.val = j β (J β ξ) := β.rec (eq_star_of_eq_star (star_toAdele _).symm) rfl
       generalize coordinates : ε _ _ = y
       rw [(by rw [← coordinates, (Units.ext (Prod.fst_mul_snd _) : (ε β _).1.map
         (.inl ..) * finIdeleIncl (ε β _).2 = j β _)]; simp [Subgroup.smul_def, mul_assoc, K] : a =
@@ -261,8 +263,8 @@ lemma exists_constant_term_thetaLarge {b} [Finite b] σ' (σ : b ⊕ r ≃ n) (h
         scaleIdele E)) * u⁻¹), (β.rec rfl rfl : ⇑(j β).symm = _root_.cond β id star⁻¹)]
       have principalAbs : ideleAbs (j β (J β ξ)) = 1 :=
         (congrArg ideleAbs (Units.ext e)).symm.trans (ideleAbs_toAdele ξ)
-      have principalChar : 𝔠.ν.baseChange.1 (j β (J β ξ)) = 1 :=
-        𝔠.ν.baseChange.2 _ ⟨_, e⟩
+      have principalChar : 𝔠.ν.baseChange.val (j β (J β ξ)) = 1 :=
+        𝔠.ν.baseChange.property _ ⟨_, e⟩
       rw [e, key, congrFun (o β) s]
       exact large_cone_kernel_factor A X 𝔠 σ v y₀ g l γ c u _ β s d hc k h y
         d₁ d₂ principalAbs principalChar

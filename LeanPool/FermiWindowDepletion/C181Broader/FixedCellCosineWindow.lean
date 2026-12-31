@@ -42,13 +42,13 @@ def fixedCellCosineWindow {d : ℕ} (m : ℕ) (z : UnitAddTorus (Fin d)) : ℝ :
 
 private theorem fixedCell_one_axis_char {d : ℕ} (z : UnitAddTorus (Fin d))
     (i : Fin d) (a : ℤ) :
-    UnitAddTorus.mFourier (Pi.single i a) z = fourier a (z i) := by
+    UnitAddTorus.mFourier (Pi.single i a) z = AddCircle.fourier a (z i) := by
   classical
-  change (∏ j : Fin d, fourier ((Pi.single i a : LaurentModes d) j) (z j)) = _
+  change (∏ j : Fin d, AddCircle.fourier ((Pi.single i a : LaurentModes d) j) (z j)) = _
   rw [Finset.prod_eq_single i]
   · rw [Pi.single_eq_same]
   · intro j hj hji
-    rw [Pi.single_eq_of_ne hji, fourier_zero]
+    rw [Pi.single_eq_of_ne hji, AddCircle.fourier_zero]
   · simp
 
 private theorem fixedCell_cosine_factor_value {d : ℕ} (i : Fin d) (y : Fin d → ℝ) :
@@ -61,10 +61,10 @@ private theorem fixedCell_cosine_factor_value {d : ℕ} (i : Fin d) (y : Fin d �
     (1 / 2 : ℂ) * UnitAddTorus.mFourier 0 z +
     (1 / 4 : ℂ) * UnitAddTorus.mFourier (Pi.single i 1) z = _
   rw [fixedCell_one_axis_char z i (-1), fixedCell_one_axis_char z i 1,
-    UnitAddTorus.mFourier_zero, ContinuousMap.one_apply, mul_one]
-  change (1 / 4 : ℂ) * fourier (-1) (y i : UnitAddCircle) + (1 / 2 : ℂ) +
-    (1 / 4 : ℂ) * fourier 1 (y i : UnitAddCircle) = _
-  simp only [fourier_coe_apply]
+    UnitAddTorus.mFourier_zero, one_apply, mul_one]
+  change (1 / 4 : ℂ) * AddCircle.fourier (-1) (y i : UnitAddCircle) + (1 / 2 : ℂ) +
+    (1 / 4 : ℂ) * AddCircle.fourier 1 (y i : UnitAddCircle) = _
+  simp only [AddCircle.fourier_coe_apply]
   have p : (2 : ℂ) * (Real.pi : ℂ) * Complex.I * (1 : ℤ) * (y i : ℂ) / (1 : ℝ) =
       ((2 * Real.pi * y i : ℝ) : ℂ) * Complex.I := by push_cast; ring
   have q : (2 : ℂ) * (Real.pi : ℂ) * Complex.I * (-1 : ℤ) * (y i : ℂ) / (1 : ℝ) =

@@ -73,221 +73,177 @@ private theorem int_return_eventually_small_of_no_subseq
 private theorem int_return_duration_one (n : ℕ) : intDuration 1 n = n := by
   simp only [intDuration, Rat.cast_one, one_mul, Int.floor_natCast, Int.toNat_natCast]
 
-/-- A cheap return subsequence from the conditional intrinsic limit and pinning inputs. -/
-theorem int_cheap_subseq_of_envelope_le_of_inputs
-    {Adm : (F : Measure ℝ≥0) → [IsProbabilityMeasure F] → Prop}
-    (h_int_limit_supporting_slope :
-      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
-        (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-        (_hatom : Adm F)
-        (P : Measure (Config 1)) [IsProbabilityMeasure P]
-        (_hP : IsIIDWeights P F)
-        (μ : PtNorm 1)
-        (_hμ : IsTimeConstant P μ)
-        (K : ℝ) (_hK : 1 ≤ K)
-        (n : ℕ → ℕ) (t : ℕ → ℝ)
-        (_hn : Tendsto n atTop atTop)
-        (_ht : ∀ j, |t j| ≤ 1)
-        (hq : ∀ j, 0 < scaleR μ (n j) (t j))
-        (_hcmp : ∀ᶠ j in atTop,
-          envelopeB μ (1 / 10) 1 (n j) (t j) ≤ K * scaleR μ (n j) (t j))
-        (_hneg : intNoNegative P μ n t)
-        (L : {h : ℚ // 0 < h} → ProbabilityMeasure intEpiSpace)
-        (Ldisc : ℕ → {h : ℚ // 0 < h} → ProbabilityMeasure intEpiSpace)
-        (_hmap : ∀ j h, (Ldisc j h : Measure intEpiSpace) =
-          P.map (intNaturalEpi μ (n j) (t j) (hq j) (intDuration h.1 (n j))))
-        (_hlim : ∀ h, Tendsto (fun j => Ldisc j h) atTop (𝓝 (L h))),
-        ∃ γ : ℝ, |γ| ≤ 1 ∧ ∀ h, ∀ᵐ E ∂(L h : Measure intEpiSpace),
-          ∀ x y z : ℝ, intEpiReach E x y z → γ * (y - x) ≤ z)
-    (h_int_limit_epi_symmetries :
-      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
-        (P : Measure (Config 1)) [IsProbabilityMeasure P]
-        (_hP : IsIIDWeights P F)
-        (μ : PtNorm 1) (n N : ℕ → ℕ) (t : ℕ → ℝ)
-        (hq : ∀ j, 0 < scaleR μ (n j) (t j))
-        (_hwidth : Tendsto (fun j => scaleR μ (n j) (t j) ^ 2) atTop atTop)
-        (L : ProbabilityMeasure intEpiSpace)
-        (Ldisc : ℕ → ProbabilityMeasure intEpiSpace)
-        (_hmap : ∀ j, (Ldisc j : Measure intEpiSpace) =
-          P.map (intNaturalEpi μ (n j) (t j) (hq j) (N j)))
-        (_hlim : Tendsto Ldisc atTop (𝓝 L)),
-        (∀ d : ℝ, (L : Measure intEpiSpace).map (intTranslateEpi d) = L) ∧
-          (L : Measure intEpiSpace).map intReverseEpi = L)
-    (h_int_zero_hits_indep :
-      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
-        (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-        (_hatom : Adm F)
-        (P : Measure (Config 1)) [IsProbabilityMeasure P]
-        (_hP : IsIIDWeights P F)
-        (μ : PtNorm 1)
-        (_hμ : IsTimeConstant P μ)
-        (K : ℝ) (_hK : 1 ≤ K)
-        (n : ℕ → ℕ) (t : ℕ → ℝ)
-        (_hn : Tendsto n atTop atTop)
-        (_ht : ∀ j, |t j| ≤ 1)
-        (hq : ∀ j, 0 < scaleR μ (n j) (t j))
-        (_hcmp : ∀ᶠ j in atTop,
-          envelopeB μ (1 / 10) 1 (n j) (t j) ≤ K * scaleR μ (n j) (t j))
-        (L : ProbabilityMeasure intEpiSpace)
-        (Ldisc : ℕ → ProbabilityMeasure intEpiSpace)
-        (_hmap : ∀ j, (Ldisc j : Measure intEpiSpace) =
-          P.map (intNaturalEpi μ (n j) (t j) (hq j) (n j)))
-        (_hlim : Tendsto Ldisc atTop (𝓝 L))
-        (γ : ℝ) (_hγ : |γ| ≤ 1)
-        (_hsupport : ∀ᵐ E ∂(L : Measure intEpiSpace),
-          ∀ x y z : ℝ, intEpiReach E x y z → γ * (y - x) ≤ z),
-        ∀ a b c d e f : ℝ, a ≤ b → b < c → c ≤ d → e ≤ f →
+/-- The statement assumed as `h_int_limit_supporting_slope` in
+`int_cheap_subseq_of_envelope_le_of_inputs`. -/
+private abbrev IntLimitSupportingSlopeInput
+    (Adm : (F : Measure ℝ≥0) → [IsProbabilityMeasure F] → Prop) : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hexp : ∃ b : ℝ,
+      0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F) (_hatom : Adm F) (P : Measure
+      (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ :
+      IsTimeConstant P μ) (K : ℝ) (_hK : 1 ≤ K) (n : ℕ → ℕ) (t : ℕ → ℝ) (_hn : Tendsto n atTop
+      atTop) (_ht : ∀ j, |t j| ≤ 1) (hq : ∀ j, 0 < scaleR μ (n j) (t j)) (_hcmp : ∀ᶠ j in atTop,
+      envelopeB μ (1 / 10) 1 (n j) (t j) ≤ K * scaleR μ (n j) (t j)) (_hneg : intNoNegative P μ n
+      t) (L : {h : ℚ // 0 < h} → ProbabilityMeasure intEpiSpace) (Ldisc : ℕ → {h : ℚ // 0 < h} →
+      ProbabilityMeasure intEpiSpace) (_hmap : ∀ j h, (Ldisc j h : Measure intEpiSpace) = P.map
+      (intNaturalEpi μ (n j) (t j) (hq j) (intDuration h.val (n j)))) (_hlim : ∀ h, Tendsto (fun j
+      => Ldisc j h) atTop (𝓝 (L h))), ∃ γ : ℝ, |γ| ≤ 1 ∧ ∀ h, ∀ᵐ E ∂(L h : Measure intEpiSpace), ∀
+      x y z : ℝ, intEpiReach E x y z → γ * (y - x) ≤ z
+
+/-- The statement assumed as `h_int_limit_epi_symmetries` in
+`int_cheap_subseq_of_envelope_le_of_inputs`. -/
+private abbrev IntLimitEpiSymmetriesInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (P : Measure
+      (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F) (μ : PtNorm 1) (n N : ℕ → ℕ)
+      (t : ℕ → ℝ) (hq : ∀ j, 0 < scaleR μ (n j) (t j)) (_hwidth : Tendsto (fun j => scaleR μ (n j)
+      (t j) ^ 2) atTop atTop) (L : ProbabilityMeasure intEpiSpace) (Ldisc : ℕ → ProbabilityMeasure
+      intEpiSpace) (_hmap : ∀ j, (Ldisc j : Measure intEpiSpace) = P.map (intNaturalEpi μ (n j) (t
+      j) (hq j) (N j))) (_hlim : Tendsto Ldisc atTop (𝓝 L)), (∀ d : ℝ, (L : Measure
+      intEpiSpace).map (intTranslateEpi d) = L) ∧ (L : Measure intEpiSpace).map intReverseEpi = L
+
+/-- The statement assumed as `h_int_zero_hits_indep` in
+`int_cheap_subseq_of_envelope_le_of_inputs`. -/
+private abbrev IntZeroHitsIndepInput
+    (Adm : (F : Measure ℝ≥0) → [IsProbabilityMeasure F] → Prop) : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hexp : ∃ b : ℝ, 0 < b
+      ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F) (_hatom : Adm F) (P : Measure (Config 1))
+      [IsProbabilityMeasure P] (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ)
+      (K : ℝ) (_hK : 1 ≤ K) (n : ℕ → ℕ) (t : ℕ → ℝ) (_hn : Tendsto n atTop atTop) (_ht : ∀ j, |t
+      j| ≤ 1) (hq : ∀ j, 0 < scaleR μ (n j) (t j)) (_hcmp : ∀ᶠ j in atTop, envelopeB μ (1 / 10) 1
+      (n j) (t j) ≤ K * scaleR μ (n j) (t j)) (L : ProbabilityMeasure intEpiSpace) (Ldisc : ℕ →
+      ProbabilityMeasure intEpiSpace) (_hmap : ∀ j, (Ldisc j : Measure intEpiSpace) = P.map
+      (intNaturalEpi μ (n j) (t j) (hq j) (n j))) (_hlim : Tendsto Ldisc atTop (𝓝 L)) (γ : ℝ) (_hγ
+      : |γ| ≤ 1) (_hsupport : ∀ᵐ E ∂(L : Measure intEpiSpace), ∀ x y z : ℝ, intEpiReach E x y z →
+      γ * (y - x) ≤ z), ∀ a b c d e f : ℝ, a ≤ b → b < c → c ≤ d → e ≤ f →
           let A := {E : intEpiSpace | intEpiHit E (Icc a b) (Icc e f) γ 0}
           let B := {E : intEpiSpace | intEpiHit E (Icc c d) (Icc e f) γ 0}
           (L : Measure intEpiSpace) (A ∩ B) = (L : Measure intEpiSpace) A * (L : Measure
-            intEpiSpace) B)
-    (h_int_limit_low_cost_chains :
-      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
-        (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-        (_hatom : Adm F)
-        (P : Measure (Config 1)) [IsProbabilityMeasure P]
-        (_hP : IsIIDWeights P F)
-        (μ : PtNorm 1)
-        (_hμ : IsTimeConstant P μ)
-        (K : ℝ) (_hK : 1 ≤ K)
-        (n : ℕ → ℕ) (t : ℕ → ℝ)
-        (_hn : Tendsto n atTop atTop)
-        (_ht : ∀ j, |t j| ≤ 1)
-        (hq : ∀ j, 0 < scaleR μ (n j) (t j))
-        (_hcmp : ∀ᶠ j in atTop,
-          envelopeB μ (1 / 10) 1 (n j) (t j) ≤ K * scaleR μ (n j) (t j))
-        (L : ProbabilityMeasure intEpiSpace)
-        (Ldisc : ℕ → ProbabilityMeasure intEpiSpace)
-        (_hmap : ∀ j, (Ldisc j : Measure intEpiSpace) =
-          P.map (intNaturalEpi μ (n j) (t j) (hq j) (n j)))
-        (_hlim : Tendsto Ldisc atTop (𝓝 L))
-        (γ : ℝ) (_hγ : |γ| ≤ 1)
-        (_hsupport : ∀ᵐ E ∂(L : Measure intEpiSpace),
-          ∀ x y z : ℝ, intEpiReach E x y z → γ * (y - x) ≤ z),
-        ∃ A D : ℝ, 0 < A ∧ 0 < D ∧ ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k → Even k →
-          ENNReal.ofReal (1 / 2 : ℝ) ≤
-         Measure.pi (fun _ : Fin k => (L : Measure intEpiSpace)) (intEpiChainEvent k γ A D))
-    (h_int_fixed_zero_of_chains :
-      ∀ (L : ProbabilityMeasure intEpiSpace) (γ : ℝ)
-        (_hsupport : ∀ᵐ E ∂(L : Measure intEpiSpace),
-          ∀ x y z : ℝ, intEpiReach E x y z → γ * (y - x) ≤ z)
-        (_hstat : ∀ d : ℝ, (L : Measure intEpiSpace).map (intTranslateEpi d) = L)
-        (_hrev : (L : Measure intEpiSpace).map intReverseEpi = L)
-        (_hpos : ∀ U V : Set (ℝ × ℝ × ℝ), IsCompact U → IsCompact V →
-          (L : Measure intEpiSpace) (intMiss U) * (L : Measure intEpiSpace) (intMiss V) ≤
-            (L : Measure intEpiSpace) (intMiss (U ∪ V)))
-        (_hind : ∀ a b c d e f : ℝ, a ≤ b → b < c → c ≤ d → e ≤ f →
+            intEpiSpace) B
+
+/-- The statement assumed as `h_int_limit_low_cost_chains` in
+`int_cheap_subseq_of_envelope_le_of_inputs`. -/
+private abbrev IntLimitLowCostChainsInput
+    (Adm : (F : Measure ℝ≥0) → [IsProbabilityMeasure F] → Prop) : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hexp : ∃ b : ℝ,
+      0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F) (_hatom : Adm F) (P : Measure
+      (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ :
+      IsTimeConstant P μ) (K : ℝ) (_hK : 1 ≤ K) (n : ℕ → ℕ) (t : ℕ → ℝ) (_hn : Tendsto n atTop
+      atTop) (_ht : ∀ j, |t j| ≤ 1) (hq : ∀ j, 0 < scaleR μ (n j) (t j)) (_hcmp : ∀ᶠ j in atTop,
+      envelopeB μ (1 / 10) 1 (n j) (t j) ≤ K * scaleR μ (n j) (t j)) (L : ProbabilityMeasure
+      intEpiSpace) (Ldisc : ℕ → ProbabilityMeasure intEpiSpace) (_hmap : ∀ j, (Ldisc j : Measure
+      intEpiSpace) = P.map (intNaturalEpi μ (n j) (t j) (hq j) (n j))) (_hlim : Tendsto Ldisc
+      atTop (𝓝 L)) (γ : ℝ) (_hγ : |γ| ≤ 1) (_hsupport : ∀ᵐ E ∂(L : Measure intEpiSpace), ∀ x y z :
+      ℝ, intEpiReach E x y z → γ * (y - x) ≤ z), ∃ A D : ℝ, 0 < A ∧ 0 < D ∧ ∃ k₀ : ℕ, ∀ k : ℕ, k₀
+      ≤ k → Even k → ENNReal.ofReal (1 / 2 : ℝ) ≤ Measure.pi (fun _ : Fin k => (L : Measure
+      intEpiSpace)) (intEpiChainEvent k γ A D)
+
+/-- The statement assumed as `h_int_fixed_zero_of_chains` in
+`int_cheap_subseq_of_envelope_le_of_inputs`. -/
+private abbrev IntFixedZeroOfChainsInput : Prop :=
+    ∀ (L : ProbabilityMeasure intEpiSpace) (γ : ℝ) (_hsupport : ∀ᵐ E
+      ∂(L : Measure intEpiSpace), ∀ x y z : ℝ, intEpiReach E x y z → γ * (y - x) ≤ z) (_hstat : ∀
+      d : ℝ, (L : Measure intEpiSpace).map (intTranslateEpi d) = L) (_hrev : (L : Measure
+      intEpiSpace).map intReverseEpi = L) (_hpos : ∀ U V : Set (ℝ × ℝ × ℝ), IsCompact U →
+      IsCompact V → (L : Measure intEpiSpace) (intMiss U) * (L : Measure intEpiSpace) (intMiss V)
+      ≤ (L : Measure intEpiSpace) (intMiss (U ∪ V))) (_hind : ∀ a b c d e f : ℝ, a ≤ b → b < c → c
+      ≤ d → e ≤ f →
           let A := {E : intEpiSpace | intEpiHit E (Icc a b) (Icc e f) γ 0}
           let B := {E : intEpiSpace | intEpiHit E (Icc c d) (Icc e f) γ 0}
           (L : Measure intEpiSpace) (A ∩ B) = (L : Measure intEpiSpace) A * (L : Measure
-            intEpiSpace) B)
-        (_hchain : ∃ A D : ℝ, 0 < A ∧ 0 < D ∧ ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k → Even k →
-          ENNReal.ofReal (1 / 2 : ℝ) ≤
-            Measure.pi (fun _ : Fin k => (L : Measure intEpiSpace)) (intEpiChainEvent k γ A D)),
-        ∃ v : ℝ, ∀ᵐ E ∂(L : Measure intEpiSpace), ∀ x : ℝ, intEpiReach E x (x + v) (γ * v))
-    (h_int_limit_point_integrable :
-      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
-        (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-        (_hatom : Adm F)
-        (P : Measure (Config 1)) [IsProbabilityMeasure P]
-        (_hP : IsIIDWeights P F)
-        (μ : PtNorm 1)
-        (_hμ : IsTimeConstant P μ)
-        (n : ℕ → ℕ) (t : ℕ → ℝ)
-        (_hn : Tendsto n atTop atTop)
-        (_ht : ∀ j, |t j| ≤ 1)
-        (hq : ∀ j, 0 < scaleR μ (n j) (t j))
-        (K : ℝ) (_hK : 1 ≤ K)
-        (_hcmp : ∀ᶠ j in atTop,
-          envelopeB μ (1 / 10) 1 (n j) (t j) ≤ K * scaleR μ (n j) (t j))
-        (L : {h : ℚ // 0 < h} → ProbabilityMeasure intEpiSpace)
-        (Ldisc : ℕ → {h : ℚ // 0 < h} → ProbabilityMeasure intEpiSpace)
-        (_hmap : ∀ j h, (Ldisc j h : Measure intEpiSpace) =
-          P.map (intNaturalEpi μ (n j) (t j) (hq j) (intDuration h.1 (n j))))
-        (_hlim : ∀ h, Tendsto (fun j => Ldisc j h) atTop (𝓝 (L h)))
-        (γ : ℝ)
-        (_hsupport : ∀ h, ∀ᵐ E ∂(L h : Measure intEpiSpace),
-          ∀ x y z : ℝ, intEpiReach E x y z → γ * (y - x) ≤ z),
-        ∀ y : ℝ, |y| ≤ 1 →
+            intEpiSpace) B) (_hchain : ∃ A D : ℝ, 0 < A ∧ 0 < D ∧ ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k → Even
+            k → ENNReal.ofReal (1 / 2 : ℝ) ≤ Measure.pi (fun _ : Fin k => (L : Measure
+            intEpiSpace)) (intEpiChainEvent k γ A D)), ∃ v : ℝ, ∀ᵐ E ∂(L : Measure intEpiSpace), ∀
+            x : ℝ, intEpiReach E x (x + v) (γ * v)
+
+/-- The statement assumed as `h_int_limit_point_integrable` in
+`int_cheap_subseq_of_envelope_le_of_inputs`. -/
+private abbrev IntLimitPointIntegrableInput
+    (Adm : (F : Measure ℝ≥0) → [IsProbabilityMeasure F] → Prop) : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hexp : ∃ b : ℝ,
+      0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F) (_hatom : Adm F) (P : Measure
+      (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ :
+      IsTimeConstant P μ) (n : ℕ → ℕ) (t : ℕ → ℝ) (_hn : Tendsto n atTop atTop) (_ht : ∀ j, |t j|
+      ≤ 1) (hq : ∀ j, 0 < scaleR μ (n j) (t j)) (K : ℝ) (_hK : 1 ≤ K) (_hcmp : ∀ᶠ j in atTop,
+      envelopeB μ (1 / 10) 1 (n j) (t j) ≤ K * scaleR μ (n j) (t j)) (L : {h : ℚ // 0 < h} →
+      ProbabilityMeasure intEpiSpace) (Ldisc : ℕ → {h : ℚ // 0 < h} → ProbabilityMeasure
+      intEpiSpace) (_hmap : ∀ j h, (Ldisc j h : Measure intEpiSpace) = P.map (intNaturalEpi μ (n
+      j) (t j) (hq j) (intDuration h.val (n j)))) (_hlim : ∀ h, Tendsto (fun j => Ldisc j h) atTop
+      (𝓝 (L h))) (γ : ℝ) (_hsupport : ∀ h, ∀ᵐ E ∂(L h : Measure intEpiSpace), ∀ x y z : ℝ,
+      intEpiReach E x y z → γ * (y - x) ≤ z), ∀ y : ℝ, |y| ≤ 1 →
           let h : {h : ℚ // 0 < h} := ⟨1, zero_lt_one⟩
           (∀ᵐ E ∂(L h : Measure intEpiSpace), ∃ z : ℝ, intEpiCost E 0 y = (z : EReal)) ∧
-         Integrable (fun E => (intEpiCost E 0 y).toReal) (L h : Measure intEpiSpace))
-    (h_int_pin_of_atom_lt_half :
-      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
-        (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-        (_hatom : Adm F)
-        (P : Measure (Config 1)) [IsProbabilityMeasure P]
-        (_hP : IsIIDWeights P F)
-        (μ : PtNorm 1)
-        (_hμ : IsTimeConstant P μ),
-        ∃ lam c : ℝ, 0 < lam ∧ 0 < c ∧
-        ∀ (n : ℕ → ℕ) (t : ℕ → ℝ), Tendsto n atTop atTop → (∀ j, |t j| ≤ 1) →
-        (∀ j, 0 < scaleR μ (n j) (t j)) →
-        ∀ h : ℚ, 1 ≤ h → h ≤ 2 → ∀ γ : ℝ, |γ| ≤ 1 →
-        ∀ r v₀ : ℝ, 0 < r → r < 1 →
-        ∀ (H : ℕ → ℝ), Tendsto H atTop atTop →
-        Tendsto (fun j => H j / scaleR μ (n j) (t j) ^ 2) atTop (𝓝 0) →
-        (∀ᶠ j in atTop,
+            Integrable (fun E => (intEpiCost E 0 y).toReal) (L h : Measure intEpiSpace)
+
+/-- The statement assumed as `h_int_pin_of_atom_lt_half` in
+`int_cheap_subseq_of_envelope_le_of_inputs`. -/
+private abbrev IntPinOfAtomLtHalfInput
+    (Adm : (F : Measure ℝ≥0) → [IsProbabilityMeasure F] → Prop) : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hexp : ∃ b : ℝ, 0
+      < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F) (_hatom : Adm F) (P : Measure (Config
+      1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P
+      μ), ∃ lam c : ℝ, 0 < lam ∧ 0 < c ∧ ∀ (n : ℕ → ℕ) (t : ℕ → ℝ), Tendsto n atTop atTop → (∀ j,
+      |t j| ≤ 1) → (∀ j, 0 < scaleR μ (n j) (t j)) → ∀ h : ℚ, 1 ≤ h → h ≤ 2 → ∀ γ : ℝ, |γ| ≤ 1 → ∀
+      r v₀ : ℝ, 0 < r → r < 1 → ∀ (H : ℕ → ℝ), Tendsto H atTop atTop → Tendsto (fun j => H j /
+      scaleR μ (n j) (t j) ^ 2) atTop (𝓝 0) → (∀ᶠ j in atTop,
           let N := intDuration h (n j)
           let q := scaleR μ (n j) (t j)
           let p := symmSecant μ (t j) (q ^ 2 / n j) + γ / q
           let Fpin := fun i a ω => powPinCost μ N (t j) p lam i a ω
-          ∀ i a : ℤ, (i, a) ∈ intPinBox (n j) N μ (t j) r v₀ →
-         ENNReal.ofReal (0.95 : ℝ) ≤
-           P {ω | Fpin i a ω ∈ Icc ((-(H j) / 4 : ℝ) : EReal) ((H j / 4 : ℝ) : EReal)}) →
-        ∀ᶠ j in atTop, c * r * scaleR μ (n j) (t j) ^ 2 ≤ H j ^ 2)
-    (h_int_return_pin_profile :
-      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
-        (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-        (_hatom : Adm F)
-        (P : Measure (Config 1)) [IsProbabilityMeasure P]
-        (_hP : IsIIDWeights P F)
-        (μ : PtNorm 1)
-        (_hμ : IsTimeConstant P μ)
-        (n : ℕ → ℕ) (t : ℕ → ℝ)
-        (_hn : Tendsto n atTop atTop)
-        (_ht : ∀ j, |t j| ≤ 1)
-        (hq : ∀ j, 0 < scaleR μ (n j) (t j))
-        (K : ℝ) (_hK : 1 ≤ K)
-        (_hcmp : ∀ᶠ j in atTop,
-          envelopeB μ (1 / 10) 1 (n j) (t j) ≤ K * scaleR μ (n j) (t j))
-        (L : {h : ℚ // 0 < h} → ProbabilityMeasure intEpiSpace)
-        (Ldisc : ℕ → {h : ℚ // 0 < h} → ProbabilityMeasure intEpiSpace)
-        (_hmap : ∀ j h, (Ldisc j h : Measure intEpiSpace) =
-          P.map (intNaturalEpi μ (n j) (t j) (hq j) (intDuration h.1 (n j))))
-        (_hlim : ∀ h, Tendsto (fun j => Ldisc j h) atTop (𝓝 (L h)))
-        (γ v σ C r₀ : ℝ)
-        (_hγ : |γ| ≤ 1) (_hσ : |σ| = 1) (_hC : 0 < C) (_hr₀ : 0 < r₀)
-        (_hsupport : ∀ h, ∀ᵐ E ∂(L h : Measure intEpiSpace),
-          ∀ x y z : ℝ, intEpiReach E x y z → γ * (y - x) ≤ z)
-        (_hmean : ∀ x r : ℝ, 0 < r → r ≤ r₀ →
+          ∀ i a : ℤ, (i, a) ∈ intPinBox (n j) N μ (t j) r v₀ → ENNReal.ofReal (0.95 : ℝ) ≤ P {ω |
+            Fpin i a ω ∈ Icc ((-(H j) / 4 : ℝ) : EReal) ((H j / 4 : ℝ) : EReal)}) → ∀ᶠ j in atTop,
+            c * r * scaleR μ (n j) (t j) ^ 2 ≤ H j ^ 2
+
+/-- The statement assumed as `h_int_return_pin_profile` in
+`int_cheap_subseq_of_envelope_le_of_inputs`. -/
+private abbrev IntReturnPinProfileInput
+    (Adm : (F : Measure ℝ≥0) → [IsProbabilityMeasure F] → Prop) : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hexp : ∃ b : ℝ, 0 <
+      b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F) (_hatom : Adm F) (P : Measure (Config
+      1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P
+      μ) (n : ℕ → ℕ) (t : ℕ → ℝ) (_hn : Tendsto n atTop atTop) (_ht : ∀ j, |t j| ≤ 1) (hq : ∀ j, 0
+      < scaleR μ (n j) (t j)) (K : ℝ) (_hK : 1 ≤ K) (_hcmp : ∀ᶠ j in atTop, envelopeB μ (1 / 10) 1
+      (n j) (t j) ≤ K * scaleR μ (n j) (t j)) (L : {h : ℚ // 0 < h} → ProbabilityMeasure
+      intEpiSpace) (Ldisc : ℕ → {h : ℚ // 0 < h} → ProbabilityMeasure intEpiSpace) (_hmap : ∀ j h,
+      (Ldisc j h : Measure intEpiSpace) = P.map (intNaturalEpi μ (n j) (t j) (hq j) (intDuration
+      h.val (n j)))) (_hlim : ∀ h, Tendsto (fun j => Ldisc j h) atTop (𝓝 (L h))) (γ v σ C r₀ : ℝ)
+      (_hγ : |γ| ≤ 1) (_hσ : |σ| = 1) (_hC : 0 < C) (_hr₀ : 0 < r₀) (_hsupport : ∀ h, ∀ᵐ E ∂(L h :
+      Measure intEpiSpace), ∀ x y z : ℝ, intEpiReach E x y z → γ * (y - x) ≤ z) (_hmean : ∀ x r :
+      ℝ, 0 < r → r ≤ r₀ →
           let h : {h : ℚ // 0 < h} := ⟨1, zero_lt_one⟩
           let y := x + v + σ * r
           (∀ᵐ E ∂(L h : Measure intEpiSpace), ∃ z : ℝ, intEpiCost E x y = (z : EReal)) ∧
-          Integrable (fun E => (intEpiCost E x y).toReal) (L h : Measure intEpiSpace) ∧
-          (∫ E, (intEpiCost E x y).toReal - γ * (y - x) ∂(L h : Measure intEpiSpace)) ≤ C * r),
-        ∃ C₂ : ℝ, 0 < C₂ ∧ ∀ lam : ℝ, 0 < lam →
-        ∀ r : ℝ, 0 < r → r < 1 → 6 * r ≤ r₀ →
-        ∃ τ : ℚ, 0 < τ ∧ τ < 1 / 4 ∧ ∀ᶠ j in atTop,
+            Integrable (fun E => (intEpiCost E x y).toReal) (L h : Measure intEpiSpace) ∧ (∫ E,
+            (intEpiCost E x y).toReal - γ * (y - x) ∂(L h : Measure intEpiSpace)) ≤ C * r), ∃ C₂ :
+            ℝ, 0 < C₂ ∧ ∀ lam : ℝ, 0 < lam → ∀ r : ℝ, 0 < r → r < 1 → 6 * r ≤ r₀ → ∃ τ : ℚ, 0 < τ
+            ∧ τ < 1 / 4 ∧ ∀ᶠ j in atTop,
           let h : ℚ := 1 + 2 * τ
           let v₀ := v + 4 * σ * r
           let N := intDuration h (n j)
           let q := scaleR μ (n j) (t j)
           let p := symmSecant μ (t j) (q ^ 2 / n j) + γ / q
           let Fpin := fun i a ω => powPinCost μ N (t j) p lam i a ω
-          ∀ i a : ℤ, (i, a) ∈ intPinBox (n j) N μ (t j) r v₀ →
-         ENNReal.ofReal (0.95 : ℝ) ≤
-           P {ω | Fpin i a ω ∈ Icc ((-(C₂ * r * q) : ℝ) : EReal) ((C₂ * r * q : ℝ) : EReal)})
-    (F : Measure ℝ≥0) [IsProbabilityMeasure F]
-    (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : Adm F)
-    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
-    (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (K : ℝ) (hK : 1 ≤ K)
-    (n : ℕ → ℕ) (t : ℕ → ℝ) (hn : Tendsto n atTop atTop) (ht : ∀ j, |t j| ≤ 1)
-    (hcmp : ∀ᶠ j in atTop,
-      envelopeB μ (1 / 10) 1 (n j) (t j) ≤ K * scaleR μ (n j) (t j)) :
-    ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∃ h : ℚ, 0 < h ∧ ∃ η : ℝ, 0 < η ∧
-      ∀ᶠ j in atTop, ENNReal.ofReal η ≤ P (intCheapEvent μ (n (φ j)) (t (φ j)) h η) := by
+          ∀ i a : ℤ, (i, a) ∈ intPinBox (n j) N μ (t j) r v₀ → ENNReal.ofReal (0.95 : ℝ) ≤ P {ω |
+            Fpin i a ω ∈ Icc ((-(C₂ * r * q) : ℝ) : EReal) ((C₂ * r * q : ℝ) : EReal)}
+
+/-- The proof of `int_cheap_subseq_of_envelope_le_of_inputs`, stated with names for its long
+hypotheses. -/
+private theorem int_cheap_subseq_of_envelope_le_of_inputs_core
+    {Adm : (F : Measure ℝ≥0) → [IsProbabilityMeasure F] → Prop}
+    (h_int_limit_supporting_slope : IntLimitSupportingSlopeInput Adm)
+    (h_int_limit_epi_symmetries : IntLimitEpiSymmetriesInput)
+    (h_int_zero_hits_indep : IntZeroHitsIndepInput Adm)
+    (h_int_limit_low_cost_chains : IntLimitLowCostChainsInput Adm)
+    (h_int_fixed_zero_of_chains : IntFixedZeroOfChainsInput)
+    (h_int_limit_point_integrable : IntLimitPointIntegrableInput Adm)
+    (h_int_pin_of_atom_lt_half : IntPinOfAtomLtHalfInput Adm)
+    (h_int_return_pin_profile : IntReturnPinProfileInput Adm) (F : Measure ℝ≥0)
+    [IsProbabilityMeasure F]
+    (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F) (hatom : Adm F)
+    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F) (μ : PtNorm 1)
+    (hμ : IsTimeConstant P μ) (K : ℝ) (hK : 1 ≤ K) (n : ℕ → ℕ) (t : ℕ → ℝ)
+    (hn : Tendsto n atTop atTop) (ht : ∀ j, |t j| ≤ 1)
+    (hcmp : ∀ᶠ j in atTop, envelopeB μ (1 / 10) 1 (n j) (t j) ≤ K * scaleR μ (n j) (t j)) :
+    ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∃ h : ℚ, 0 < h ∧ ∃ η : ℝ, 0 < η ∧ ∀ᶠ j in atTop, ENNReal.ofReal η
+      ≤ P (intCheapEvent μ (n (φ j)) (t (φ j)) h η) := by
   by_contra hno
   -- Shift past the finite prefix where the reference length can vanish.
   obtain ⟨J, hJ⟩ := eventually_atTop.mp (hn.eventually_ge_atTop 1)
@@ -399,5 +355,135 @@ theorem int_cheap_subseq_of_envelope_le_of_inputs
     apply le_of_mul_le_mul_right _ hr
     simpa only [mul_assoc, ← pow_two] using hcancel
   exact (not_le_of_gt hrsmall) hc'
+
+/-- A cheap return subsequence from the conditional intrinsic limit and pinning inputs. -/
+theorem int_cheap_subseq_of_envelope_le_of_inputs
+    {Adm : (F : Measure ℝ≥0) → [IsProbabilityMeasure F] → Prop}
+    (h_int_limit_supporting_slope : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hexp : ∃ b : ℝ,
+      0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F) (_hatom : Adm F) (P : Measure
+      (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ :
+      IsTimeConstant P μ) (K : ℝ) (_hK : 1 ≤ K) (n : ℕ → ℕ) (t : ℕ → ℝ) (_hn : Tendsto n atTop
+      atTop) (_ht : ∀ j, |t j| ≤ 1) (hq : ∀ j, 0 < scaleR μ (n j) (t j)) (_hcmp : ∀ᶠ j in atTop,
+      envelopeB μ (1 / 10) 1 (n j) (t j) ≤ K * scaleR μ (n j) (t j)) (_hneg : intNoNegative P μ n
+      t) (L : {h : ℚ // 0 < h} → ProbabilityMeasure intEpiSpace) (Ldisc : ℕ → {h : ℚ // 0 < h} →
+      ProbabilityMeasure intEpiSpace) (_hmap : ∀ j h, (Ldisc j h : Measure intEpiSpace) = P.map
+      (intNaturalEpi μ (n j) (t j) (hq j) (intDuration h.val (n j)))) (_hlim : ∀ h, Tendsto (fun j
+      => Ldisc j h) atTop (𝓝 (L h))), ∃ γ : ℝ, |γ| ≤ 1 ∧ ∀ h, ∀ᵐ E ∂(L h : Measure intEpiSpace), ∀
+      x y z : ℝ, intEpiReach E x y z → γ * (y - x) ≤ z)
+    (h_int_limit_epi_symmetries : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (P : Measure
+      (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F) (μ : PtNorm 1) (n N : ℕ → ℕ)
+      (t : ℕ → ℝ) (hq : ∀ j, 0 < scaleR μ (n j) (t j)) (_hwidth : Tendsto (fun j => scaleR μ (n j)
+      (t j) ^ 2) atTop atTop) (L : ProbabilityMeasure intEpiSpace) (Ldisc : ℕ → ProbabilityMeasure
+      intEpiSpace) (_hmap : ∀ j, (Ldisc j : Measure intEpiSpace) = P.map (intNaturalEpi μ (n j) (t
+      j) (hq j) (N j))) (_hlim : Tendsto Ldisc atTop (𝓝 L)), (∀ d : ℝ, (L : Measure
+      intEpiSpace).map (intTranslateEpi d) = L) ∧ (L : Measure intEpiSpace).map intReverseEpi = L)
+    (h_int_zero_hits_indep : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hexp : ∃ b : ℝ, 0 < b
+      ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F) (_hatom : Adm F) (P : Measure (Config 1))
+      [IsProbabilityMeasure P] (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ)
+      (K : ℝ) (_hK : 1 ≤ K) (n : ℕ → ℕ) (t : ℕ → ℝ) (_hn : Tendsto n atTop atTop) (_ht : ∀ j, |t
+      j| ≤ 1) (hq : ∀ j, 0 < scaleR μ (n j) (t j)) (_hcmp : ∀ᶠ j in atTop, envelopeB μ (1 / 10) 1
+      (n j) (t j) ≤ K * scaleR μ (n j) (t j)) (L : ProbabilityMeasure intEpiSpace) (Ldisc : ℕ →
+      ProbabilityMeasure intEpiSpace) (_hmap : ∀ j, (Ldisc j : Measure intEpiSpace) = P.map
+      (intNaturalEpi μ (n j) (t j) (hq j) (n j))) (_hlim : Tendsto Ldisc atTop (𝓝 L)) (γ : ℝ) (_hγ
+      : |γ| ≤ 1) (_hsupport : ∀ᵐ E ∂(L : Measure intEpiSpace), ∀ x y z : ℝ, intEpiReach E x y z →
+      γ * (y - x) ≤ z), ∀ a b c d e f : ℝ, a ≤ b → b < c → c ≤ d → e ≤ f →
+          let A := {E : intEpiSpace | intEpiHit E (Icc a b) (Icc e f) γ 0}
+          let B := {E : intEpiSpace | intEpiHit E (Icc c d) (Icc e f) γ 0}
+          (L : Measure intEpiSpace) (A ∩ B) = (L : Measure intEpiSpace) A * (L : Measure
+            intEpiSpace) B)
+    (h_int_limit_low_cost_chains : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hexp : ∃ b : ℝ,
+      0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F) (_hatom : Adm F) (P : Measure
+      (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ :
+      IsTimeConstant P μ) (K : ℝ) (_hK : 1 ≤ K) (n : ℕ → ℕ) (t : ℕ → ℝ) (_hn : Tendsto n atTop
+      atTop) (_ht : ∀ j, |t j| ≤ 1) (hq : ∀ j, 0 < scaleR μ (n j) (t j)) (_hcmp : ∀ᶠ j in atTop,
+      envelopeB μ (1 / 10) 1 (n j) (t j) ≤ K * scaleR μ (n j) (t j)) (L : ProbabilityMeasure
+      intEpiSpace) (Ldisc : ℕ → ProbabilityMeasure intEpiSpace) (_hmap : ∀ j, (Ldisc j : Measure
+      intEpiSpace) = P.map (intNaturalEpi μ (n j) (t j) (hq j) (n j))) (_hlim : Tendsto Ldisc
+      atTop (𝓝 L)) (γ : ℝ) (_hγ : |γ| ≤ 1) (_hsupport : ∀ᵐ E ∂(L : Measure intEpiSpace), ∀ x y z :
+      ℝ, intEpiReach E x y z → γ * (y - x) ≤ z), ∃ A D : ℝ, 0 < A ∧ 0 < D ∧ ∃ k₀ : ℕ, ∀ k : ℕ, k₀
+      ≤ k → Even k → ENNReal.ofReal (1 / 2 : ℝ) ≤ Measure.pi (fun _ : Fin k => (L : Measure
+      intEpiSpace)) (intEpiChainEvent k γ A D))
+    (h_int_fixed_zero_of_chains : ∀ (L : ProbabilityMeasure intEpiSpace) (γ : ℝ) (_hsupport : ∀ᵐ E
+      ∂(L : Measure intEpiSpace), ∀ x y z : ℝ, intEpiReach E x y z → γ * (y - x) ≤ z) (_hstat : ∀
+      d : ℝ, (L : Measure intEpiSpace).map (intTranslateEpi d) = L) (_hrev : (L : Measure
+      intEpiSpace).map intReverseEpi = L) (_hpos : ∀ U V : Set (ℝ × ℝ × ℝ), IsCompact U →
+      IsCompact V → (L : Measure intEpiSpace) (intMiss U) * (L : Measure intEpiSpace) (intMiss V)
+      ≤ (L : Measure intEpiSpace) (intMiss (U ∪ V))) (_hind : ∀ a b c d e f : ℝ, a ≤ b → b < c → c
+      ≤ d → e ≤ f →
+          let A := {E : intEpiSpace | intEpiHit E (Icc a b) (Icc e f) γ 0}
+          let B := {E : intEpiSpace | intEpiHit E (Icc c d) (Icc e f) γ 0}
+          (L : Measure intEpiSpace) (A ∩ B) = (L : Measure intEpiSpace) A * (L : Measure
+            intEpiSpace) B) (_hchain : ∃ A D : ℝ, 0 < A ∧ 0 < D ∧ ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k → Even
+            k → ENNReal.ofReal (1 / 2 : ℝ) ≤ Measure.pi (fun _ : Fin k => (L : Measure
+            intEpiSpace)) (intEpiChainEvent k γ A D)), ∃ v : ℝ, ∀ᵐ E ∂(L : Measure intEpiSpace), ∀
+            x : ℝ, intEpiReach E x (x + v) (γ * v))
+    (h_int_limit_point_integrable : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hexp : ∃ b : ℝ,
+      0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F) (_hatom : Adm F) (P : Measure
+      (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ :
+      IsTimeConstant P μ) (n : ℕ → ℕ) (t : ℕ → ℝ) (_hn : Tendsto n atTop atTop) (_ht : ∀ j, |t j|
+      ≤ 1) (hq : ∀ j, 0 < scaleR μ (n j) (t j)) (K : ℝ) (_hK : 1 ≤ K) (_hcmp : ∀ᶠ j in atTop,
+      envelopeB μ (1 / 10) 1 (n j) (t j) ≤ K * scaleR μ (n j) (t j)) (L : {h : ℚ // 0 < h} →
+      ProbabilityMeasure intEpiSpace) (Ldisc : ℕ → {h : ℚ // 0 < h} → ProbabilityMeasure
+      intEpiSpace) (_hmap : ∀ j h, (Ldisc j h : Measure intEpiSpace) = P.map (intNaturalEpi μ (n
+      j) (t j) (hq j) (intDuration h.val (n j)))) (_hlim : ∀ h, Tendsto (fun j => Ldisc j h) atTop
+      (𝓝 (L h))) (γ : ℝ) (_hsupport : ∀ h, ∀ᵐ E ∂(L h : Measure intEpiSpace), ∀ x y z : ℝ,
+      intEpiReach E x y z → γ * (y - x) ≤ z), ∀ y : ℝ, |y| ≤ 1 →
+          let h : {h : ℚ // 0 < h} := ⟨1, zero_lt_one⟩
+          (∀ᵐ E ∂(L h : Measure intEpiSpace), ∃ z : ℝ, intEpiCost E 0 y = (z : EReal)) ∧
+            Integrable (fun E => (intEpiCost E 0 y).toReal) (L h : Measure intEpiSpace))
+    (h_int_pin_of_atom_lt_half : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hexp : ∃ b : ℝ, 0
+      < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F) (_hatom : Adm F) (P : Measure (Config
+      1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P
+      μ), ∃ lam c : ℝ, 0 < lam ∧ 0 < c ∧ ∀ (n : ℕ → ℕ) (t : ℕ → ℝ), Tendsto n atTop atTop → (∀ j,
+      |t j| ≤ 1) → (∀ j, 0 < scaleR μ (n j) (t j)) → ∀ h : ℚ, 1 ≤ h → h ≤ 2 → ∀ γ : ℝ, |γ| ≤ 1 → ∀
+      r v₀ : ℝ, 0 < r → r < 1 → ∀ (H : ℕ → ℝ), Tendsto H atTop atTop → Tendsto (fun j => H j /
+      scaleR μ (n j) (t j) ^ 2) atTop (𝓝 0) → (∀ᶠ j in atTop,
+          let N := intDuration h (n j)
+          let q := scaleR μ (n j) (t j)
+          let p := symmSecant μ (t j) (q ^ 2 / n j) + γ / q
+          let Fpin := fun i a ω => powPinCost μ N (t j) p lam i a ω
+          ∀ i a : ℤ, (i, a) ∈ intPinBox (n j) N μ (t j) r v₀ → ENNReal.ofReal (0.95 : ℝ) ≤ P {ω |
+            Fpin i a ω ∈ Icc ((-(H j) / 4 : ℝ) : EReal) ((H j / 4 : ℝ) : EReal)}) → ∀ᶠ j in atTop,
+            c * r * scaleR μ (n j) (t j) ^ 2 ≤ H j ^ 2)
+    (h_int_return_pin_profile : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hexp : ∃ b : ℝ, 0 <
+      b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F) (_hatom : Adm F) (P : Measure (Config
+      1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P
+      μ) (n : ℕ → ℕ) (t : ℕ → ℝ) (_hn : Tendsto n atTop atTop) (_ht : ∀ j, |t j| ≤ 1) (hq : ∀ j, 0
+      < scaleR μ (n j) (t j)) (K : ℝ) (_hK : 1 ≤ K) (_hcmp : ∀ᶠ j in atTop, envelopeB μ (1 / 10) 1
+      (n j) (t j) ≤ K * scaleR μ (n j) (t j)) (L : {h : ℚ // 0 < h} → ProbabilityMeasure
+      intEpiSpace) (Ldisc : ℕ → {h : ℚ // 0 < h} → ProbabilityMeasure intEpiSpace) (_hmap : ∀ j h,
+      (Ldisc j h : Measure intEpiSpace) = P.map (intNaturalEpi μ (n j) (t j) (hq j) (intDuration
+      h.val (n j)))) (_hlim : ∀ h, Tendsto (fun j => Ldisc j h) atTop (𝓝 (L h))) (γ v σ C r₀ : ℝ)
+      (_hγ : |γ| ≤ 1) (_hσ : |σ| = 1) (_hC : 0 < C) (_hr₀ : 0 < r₀) (_hsupport : ∀ h, ∀ᵐ E ∂(L h :
+      Measure intEpiSpace), ∀ x y z : ℝ, intEpiReach E x y z → γ * (y - x) ≤ z) (_hmean : ∀ x r :
+      ℝ, 0 < r → r ≤ r₀ →
+          let h : {h : ℚ // 0 < h} := ⟨1, zero_lt_one⟩
+          let y := x + v + σ * r
+          (∀ᵐ E ∂(L h : Measure intEpiSpace), ∃ z : ℝ, intEpiCost E x y = (z : EReal)) ∧
+            Integrable (fun E => (intEpiCost E x y).toReal) (L h : Measure intEpiSpace) ∧ (∫ E,
+            (intEpiCost E x y).toReal - γ * (y - x) ∂(L h : Measure intEpiSpace)) ≤ C * r), ∃ C₂ :
+            ℝ, 0 < C₂ ∧ ∀ lam : ℝ, 0 < lam → ∀ r : ℝ, 0 < r → r < 1 → 6 * r ≤ r₀ → ∃ τ : ℚ, 0 < τ
+            ∧ τ < 1 / 4 ∧ ∀ᶠ j in atTop,
+          let h : ℚ := 1 + 2 * τ
+          let v₀ := v + 4 * σ * r
+          let N := intDuration h (n j)
+          let q := scaleR μ (n j) (t j)
+          let p := symmSecant μ (t j) (q ^ 2 / n j) + γ / q
+          let Fpin := fun i a ω => powPinCost μ N (t j) p lam i a ω
+          ∀ i a : ℤ, (i, a) ∈ intPinBox (n j) N μ (t j) r v₀ → ENNReal.ofReal (0.95 : ℝ) ≤ P {ω |
+            Fpin i a ω ∈ Icc ((-(C₂ * r * q) : ℝ) : EReal) ((C₂ * r * q : ℝ) : EReal)})
+    (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+    (hatom : Adm F)
+    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (K : ℝ) (hK : 1 ≤ K)
+    (n : ℕ → ℕ) (t : ℕ → ℝ) (hn : Tendsto n atTop atTop) (ht : ∀ j, |t j| ≤ 1)
+    (hcmp : ∀ᶠ j in atTop, envelopeB μ (1 / 10) 1 (n j) (t j) ≤ K * scaleR μ (n j) (t j)) :
+    ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∃ h : ℚ, 0 < h ∧ ∃ η : ℝ, 0 < η ∧ ∀ᶠ j in atTop, ENNReal.ofReal η
+      ≤ P (intCheapEvent μ (n (φ j)) (t (φ j)) h η) :=
+  int_cheap_subseq_of_envelope_le_of_inputs_core h_int_limit_supporting_slope
+    h_int_limit_epi_symmetries h_int_zero_hits_indep h_int_limit_low_cost_chains
+    h_int_fixed_zero_of_chains h_int_limit_point_integrable h_int_pin_of_atom_lt_half
+    h_int_return_pin_profile F hexp hatom P hP μ hμ K hK n t hn ht hcmp
 
 end FPPLattice

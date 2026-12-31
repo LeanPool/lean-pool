@@ -25,7 +25,7 @@ lemma four_le_log {ℓ : ℝ} (hℓ : 100 ≤ ℓ) : 4 ≤ Real.log ℓ := by
   have hℓ0 : 0 < ℓ := by linarith
   rw [Real.le_log_iff_exp_le hℓ0]
   have h := Real.exp_one_lt_d9
-  have : Real.exp 4 = Real.exp 1 ^ 4 := by rw [← Real.exp_nat_mul]; norm_num
+  have : Real.exp 4 = Real.exp 1 ^ 4 := by rw [← Real.exp_natCast_mul]; norm_num
   rw [this]
   have h1 : 0 < Real.exp 1 := Real.exp_pos 1
   have h2 : Real.exp 1 ^ 4 ≤ 2.7182818286 ^ 4 := pow_le_pow_left₀ h1.le h.le 4
@@ -39,7 +39,7 @@ lemma log_cube_le {ℓ : ℝ} (hℓ : 46656 ≤ ℓ) : Real.log ℓ ^ 3 ≤ ℓ 
   have h1 : L / 6 ≤ Real.exp (L / 6) := by linarith [Real.add_one_le_exp (L / 6)]
   have h2 : (L / 6) ^ 6 ≤ ℓ := by
     calc (L / 6) ^ 6 ≤ Real.exp (L / 6) ^ 6 := pow_le_pow_left₀ (by positivity) h1 6
-      _ = Real.exp L := by rw [← Real.exp_nat_mul]; congr 1; push_cast; ring
+      _ = Real.exp L := by rw [← Real.exp_natCast_mul]; congr 1; push_cast; ring
       _ = ℓ := Real.exp_log hℓ0
   have h3 : L ^ 6 ≤ 46656 * ℓ := by
     have : (L / 6) ^ 6 = L ^ 6 / 46656 := by ring

@@ -130,7 +130,7 @@ lemma muP_two_equal_stakes (p : ℝ) {t : ℝ} (h0 : 0 < t) (h1 : t ≤ 1 / 2) :
       simp at h
       linarith
     · intro hS
-      have : (1 : ℝ) ≤ #S := by exact_mod_cast Finset.card_pos.mpr (nonempty_iff_ne_empty.mpr hS)
+      have : (1 : ℝ) ≤ #S := by exact_mod_cast Finset.card_pos.mpr (ne_empty_iff_nonempty.mp hS)
       linarith
   rw [h, muP_erase_empty]
 
@@ -249,7 +249,7 @@ theorem piP_eq_p {p : ℝ} (hp : p ∈ Set.Ioc (0 : ℝ) (1 / 2)) {t : ℝ} (ht 
         simp at h
         linarith [ht.1]
       · intro hS
-        have : (1 : ℝ) ≤ #S := by exact_mod_cast Finset.card_pos.mpr (nonempty_iff_ne_empty.mpr hS)
+        have : (1 : ℝ) ≤ #S := by exact_mod_cast Finset.card_pos.mpr (ne_empty_iff_nonempty.mp hS)
         linarith [ht.2]
     rw [h, muP_erase_empty]
     ring

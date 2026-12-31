@@ -67,7 +67,7 @@ theorem finite_setOf_hasEigenvalue_abs_ge (hK : IsCompactOperator K)
   have hμinj : Function.Injective μs := fun a b hab =>
     emb.injective (Subtype.coe_injective hab)
   have hμprop : ∀ n, Module.End.HasEigenvalue (K.toLinearMap) (μs n) ∧ δ ≤ |μs n| :=
-    fun n => (emb n).2
+    fun n => (emb n).property
   have hμne : ∀ n, μs n ≠ 0 := by
     intro n h0
     have h := (hμprop n).2

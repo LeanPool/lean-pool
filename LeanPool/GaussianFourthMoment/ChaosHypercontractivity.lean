@@ -513,7 +513,7 @@ theorem isonormalWienerChaos_eLpNorm_le {H Ω : Type*}
     rwa [← ENNReal.rpow_mul, mul_one_div_cancel hp_pos.ne', ENNReal.rpow_one] at h
   have hlt_top : eLpNorm F (ENNReal.ofReal p) P < ∞ :=
     lt_of_le_of_lt heLp_le (ENNReal.mul_lt_top ENNReal.ofReal_lt_top (Lp.memLp F).eLpNorm_lt_top)
-  exact ⟨hlt_top, heLp_le⟩
+  exact ⟨(memLp_iff_eLpNorm_of_pos (ENNReal.ofReal_pos.mpr hp_pos)).2 hlt_top, heLp_le⟩
 
 private lemma integral_pow_four_eq_norm_toLp_pow_four {Ω : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} {X : Lp ℝ 2 P} (hX4 : MemLp X 4 P) :

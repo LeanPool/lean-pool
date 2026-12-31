@@ -181,7 +181,9 @@ scoped instance (n : Type*) [Finite n] :
     FiniteDimensional ℂ (TNLean.MatrixCLM n) := by
   classical
   let := Fintype.ofFinite n
-  exact (Module.End.toContinuousLinearMap (Matrix n n ℂ)).toLinearEquiv.finiteDimensional
+  exact LinearEquiv.finiteDimensional
+    (LinearMap.toContinuousLinearMap :
+      (Matrix n n ℂ →ₗ[ℂ] Matrix n n ℂ) ≃ₗ[ℂ] TNLean.MatrixCLM n)
 
 scoped instance (n : Type*) [Fintype n] :
     IsUniformAddGroup (TNLean.MatrixCLM n) :=

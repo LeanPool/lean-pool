@@ -107,7 +107,7 @@ theorem bf_threshold {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProba
     rw [ENNReal.ofReal_lt_one]; linarith
   set ι' := {i // a i ≠ 0}
   have key := bf_general (ι := ι') hN (fun j => n j) (fun j => hn j) (fun j => μ j)
-    (fun j => σ j) (fun j => hσ j) (fun j => a j) (fun j => j.2) (fun j => xbar j)
+    (fun j => σ j) (fun j => hσ j) (fun j => a j) (fun j => j.property) (fun j => xbar j)
     (fun j => s j) (fun j => hxm j) (fun j => hsm j) (hindep.precomp Subtype.val_injective)
     (fun j => hwithin j) (fun j => hxbar j) (fun j => hs j) (fun j => hs0 j) ε
     (threshold N (studentTVec fun j : ι' => n j - 1) (ENNReal.ofReal (1 - ε)))

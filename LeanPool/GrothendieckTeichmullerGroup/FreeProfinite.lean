@@ -7,7 +7,8 @@ module
 
 public import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Completion
 public import Mathlib.GroupTheory.OrderOfElement
-public import Mathlib.GroupTheory.Perm.Support
+public import Mathlib.Algebra.Group.TypeTags.Finite
+public import Mathlib.GroupTheory.Perm.Support.Basic
 public import Mathlib.Topology.Constructions
 public import Mathlib.GroupTheory.FreeGroup.Basic
 public import Mathlib.Tactic.Group
@@ -182,7 +183,7 @@ lemma eq_top_of_isClosed (hb : IsFreeProfinite b) (H : Subgroup π) (hH : IsClos
     (h : ∀ i, b i ∈ H) : H = ⊤ := by
   have : CompactSpace H := isCompact_iff_compactSpace.1 hH.isCompact
   obtain ⟨φ, hφ, -⟩ := hb H fun i => ⟨b i, h i⟩
-  let ι : H →ₜ* π := ⟨H.subtype, continuous_subtype_val⟩
+  let ι : H →ₜ* π := ⟨H.subtype, continuous_subtypeVal⟩
   have key : ι.comp φ = ContinuousMonoidHom.id π := hb.hom_ext fun i => by
     change ((φ (b i) : H) : π) = b i
     rw [hφ]

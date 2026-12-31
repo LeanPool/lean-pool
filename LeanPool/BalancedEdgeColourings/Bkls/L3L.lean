@@ -55,7 +55,7 @@ theorem cs_congr [Finite E] {g g' : E → Fin 3} {e : Sym2 E} (h : ∀ v ∈ e, 
   classical
   let : Fintype E := Fintype.ofFinite E
   induction e using Sym2.inductionOn with
-  | hf a b =>
+  | mk a b =>
     rw [cs_mk, cs_mk, h a (Sym2.mem_mk_left a b), h b (Sym2.mem_mk_right a b)]
 
 omit [DecidableEq E] [Fintype E] in
@@ -125,7 +125,7 @@ private theorem colour_cycle_component [Finite E]
   have hed : ∀ e, e ∈ L.edgeSet → (∀ v ∈ e, v ∈ C) → ∃ k, e = ed k := by
     intro e he hC'
     induction e using Sym2.inductionOn with
-    | hf a b =>
+    | mk a b =>
       obtain ⟨i, hi, rfl⟩ := (hmemC a).1 (hC' a (Sym2.mem_mk_left a b))
       obtain ⟨j, hj, rfl⟩ := (hmemC b).1 (hC' b (Sym2.mem_mk_right _ b))
       rw [SimpleGraph.mem_edgeSet] at he
@@ -197,7 +197,7 @@ private theorem colour_cycle_component [Finite E]
         · rw [← Cyc.VState.ext.inj h]
           obtain ⟨-, -, he'L, -⟩ := hμ _ _ hmu
           induction e' using Sym2.inductionOn with
-          | hf a b =>
+          | mk a b =>
             exact card_cs (hg1 a b (h2 a (Sym2.mem_mk_left a b)) he'L))
     (fun k j h => by
       have hmu := hst_int k j h
@@ -294,7 +294,7 @@ private theorem colour_path_component
       ∃ k, 1 ≤ k ∧ k ≤ n ∧ e = s(p (k - 1), p k) := by
     intro e he hC'
     induction e using Sym2.inductionOn with
-    | hf a b =>
+    | mk a b =>
       obtain ⟨i, hi, rfl⟩ := (hmemC a).1 (hC' a (Sym2.mem_mk_left a b))
       obtain ⟨j, hj, rfl⟩ := (hmemC b).1 (hC' b (Sym2.mem_mk_right _ b))
       rcases hcons i j hi hj he with h | h
@@ -412,13 +412,13 @@ theorem lemma3L [DecidableRel L.Adj] (hdeg : ∀ v, L.degree v ≤ 2)
     subst this
     refine ⟨fun _ => 0, fun a b ha => absurd ha (notMem_empty a), fun e e' _ he => ?_⟩
     induction e using Sym2.inductionOn with
-    | hf a b => exact absurd (he a (Sym2.mem_mk_left a b)) (notMem_empty a)
+    | mk a b => exact absurd (he a (Sym2.mem_mk_left a b)) (notMem_empty a)
   | succ m ih =>
     intro D hDc hD
     rcases D.eq_empty_or_nonempty with rfl | ⟨x, hx⟩
     · refine ⟨fun _ => 0, fun a b ha => absurd ha (notMem_empty a), fun e e' _ he => ?_⟩
       induction e using Sym2.inductionOn with
-      | hf a b => exact absurd (he a (Sym2.mem_mk_left a b)) (notMem_empty a)
+      | mk a b => exact absurd (he a (Sym2.mem_mk_left a b)) (notMem_empty a)
     obtain ⟨n, p, hp, hpx, hmax⟩ := exists_maxPath L x
     have hcl : ∀ j ≤ n, ∀ y, L.Adj (p j) y → ∃ k ≤ n, p k = y := fun j hj y hy =>
       maxPath_closed hdeg hp hpx hmax hj hy
@@ -473,7 +473,7 @@ theorem lemma3L [DecidableRel L.Adj] (hdeg : ∀ v, L.degree v ≤ 2)
     have hedgeC : ∀ e, e ∈ L.edgeSet → (∃ v ∈ e, v ∈ C) → ∀ v ∈ e, v ∈ C := by
       intro e he ⟨v, hve, hvC⟩ w hwe
       induction e using Sym2.inductionOn with
-      | hf a b =>
+      | mk a b =>
         rw [SimpleGraph.mem_edgeSet] at he
         rcases Sym2.mem_iff.1 hve with rfl | rfl <;> rcases Sym2.mem_iff.1 hwe with rfl | rfl
         · exact hvC
@@ -483,7 +483,7 @@ theorem lemma3L [DecidableRel L.Adj] (hdeg : ∀ v, L.degree v ≤ 2)
     have hedgeD : ∀ e, e ∈ L.edgeSet → (∃ v ∈ e, v ∈ D') → ∀ v ∈ e, v ∈ D' := by
       intro e he ⟨v, hve, hvD⟩ w hwe
       induction e using Sym2.inductionOn with
-      | hf a b =>
+      | mk a b =>
         rw [SimpleGraph.mem_edgeSet] at he
         rcases Sym2.mem_iff.1 hve with rfl | rfl <;> rcases Sym2.mem_iff.1 hwe with rfl | rfl
         · exact hvD
@@ -529,7 +529,7 @@ theorem lemma3L [DecidableRel L.Adj] (hdeg : ∀ v, L.degree v ≤ 2)
             (∀ v ∈ f, v ∈ C) ∨ (∀ v ∈ f, v ∈ D') := by
           intro f hf hfD
           induction f using Sym2.inductionOn with
-          | hf a b =>
+          | mk a b =>
             by_cases haC : a ∈ C
             · exact Or.inl (hedgeC _ hf ⟨a, Sym2.mem_mk_left a b, haC⟩)
             · exact Or.inr (hedgeD _ hf ⟨a, Sym2.mem_mk_left a b,

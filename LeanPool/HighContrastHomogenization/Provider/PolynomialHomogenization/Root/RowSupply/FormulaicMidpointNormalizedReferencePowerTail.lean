@@ -66,7 +66,7 @@ theorem exists_midpointNormalizedReferencePowerTail_with_formulaicShift
           affineCoefficient (Selection.normalizedRoot (symmPart abar))
             ((Matrix.isUnit_iff_isUnit_det _).mp
               (normalizedRoot_posDef_of_posDef hS).isUnit)
-            ⇑(normalizedCenteredCoeff a abar hS).1) ∧
+            ⇑(normalizedCenteredCoeff a abar hS).val) ∧
       ScalarIdentityPowerTail aRef (midpointResponseOrder g)
         (Real.sqrt delta) (kappa / 2)
           ((3 : ℝ) ^

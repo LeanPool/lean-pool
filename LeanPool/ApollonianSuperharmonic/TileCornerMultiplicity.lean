@@ -30,7 +30,7 @@ theorem cornerCount :
       exact
         ∀ (T : ProtoTile),
         let I : GaussianInt := ⟨0, 1⟩
-        let cornerBag : Multiset GaussianInt := T.cells.1.bind fun c =>
+        let cornerBag : Multiset GaussianInt := T.cells.val.bind fun c =>
           ([c, c + 1, c + I, c + 1 + I] : List GaussianInt)
         ∀ (z : GaussianInt), cornerBag.count z = (if z ∈ T.cells then 1 else 0) + (if z - 1 ∈
             T.cells then 1 else 0) + (if z - I ∈ T.cells then 1 else 0) + (if z - 1 - I ∈ T.cells
@@ -67,7 +67,7 @@ theorem cornerCount :
 theorem vertexSupport :
     ∀ (T : ProtoTile), (T.cells.Nonempty) → (
     let I : GaussianInt := ⟨0, 1⟩
-    let cornerBag : Multiset GaussianInt := T.cells.1.bind fun c =>
+    let cornerBag : Multiset GaussianInt := T.cells.val.bind fun c =>
       ([c, c + 1, c + I, c + 1 + I] : List GaussianInt)
     (cornerBag.toFinset : Set GaussianInt) = FootprintVertices T) := by
   classical

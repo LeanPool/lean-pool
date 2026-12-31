@@ -30,20 +30,20 @@ variable (θ : 𝓞 K) {p : ℕ}
 /-- The residue-algebra homomorphism induced by a polynomial root. -/
 noncomputable def residueRootHom (hp : p.Coprime (NumberField.RingOfIntegers.exponent θ))
     (a : ResidueRoots (minpoly ℤ θ) p) : 𝓞 K →+* ZMod p :=
-  (AdjoinRoot.lift (RingHom.id (ZMod p)) a.1 (by
-    simpa only [eval₂_id, eval_map] using a.2)).comp
+  (AdjoinRoot.lift (RingHom.id (ZMod p)) a.val (by
+    simpa only [eval₂_id, eval_map] using a.property)).comp
       ((residuePolynomialQuotientEquiv θ hp).symm.toRingHom.comp
         (Ideal.Quotient.mk (Ideal.span {(p : 𝓞 K)})))
 
 @[simp] theorem residueRootHom_apply_generator
     (hp : p.Coprime (NumberField.RingOfIntegers.exponent θ))
-    (a : ResidueRoots (minpoly ℤ θ) p) : residueRootHom θ hp a θ = a.1 := by
+    (a : ResidueRoots (minpoly ℤ θ) p) : residueRootHom θ hp a θ = a.val := by
   have H := residuePolynomialQuotientEquiv_mk θ hp (X : ℤ[X])
   simp only [Polynomial.map_X, aeval_X] at H
-  change (AdjoinRoot.lift (RingHom.id (ZMod p)) a.1
-    (by simpa only [eval₂_id, eval_map] using a.2))
+  change (AdjoinRoot.lift (RingHom.id (ZMod p)) a.val
+    (by simpa only [eval₂_id, eval_map] using a.property))
       ((residuePolynomialQuotientEquiv θ hp).symm
-        ((Ideal.Quotient.mk (Ideal.span {(p : 𝓞 K)})) θ)) = a.1
+        ((Ideal.Quotient.mk (Ideal.span {(p : 𝓞 K)})) θ)) = a.val
   rw [← H, RingEquiv.symm_apply_apply]
   exact AdjoinRoot.lift_root _
 

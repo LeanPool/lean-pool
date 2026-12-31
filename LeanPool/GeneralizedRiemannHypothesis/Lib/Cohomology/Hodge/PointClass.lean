@@ -38,7 +38,8 @@ lemma EtaleChart.isCohomEquiv_univPoint : ∃ μ : a.R ⟶ HodgeTest.sqZeroExt �
   S.whisker _) (pointMap ⟨μ⟩) le_rfl) := a.exists_univPoint.imp fun _ ⟨s, j⟩ ↦
   (forall_and.1 j).elim fun j _ ↦ ⟨s, @fun _ f _ e ↦ funext (s ∘' f) ▸ e ▸ ⟨fun _ _ ⟨i, h⟩ ↦
   projSpace.span_eq_top_of_isUnit i (isUnit_iff_isUnit_fst.2 h), Iff.mpr (IsCohomEquiv.comp_iff
-  (isCohomEquiv_of_le _ (isCohomEquiv_someUnitLocus <| by apply unimodular.2 ·.baseProj ·.2)))
+  (isCohomEquiv_of_le _ (isCohomEquiv_someUnitLocus <| by apply unimodular.map ·.baseProj
+                                                            ·.property)))
   (relFreeAb.excision _ .of_top_le (m := mono_of_app_injective j) rfl)⟩⟩
 
 lemma EtaleChart.symbolClass_eq_of_cutsOutLocus {dimension} (a : EtaleChart dimension X)
@@ -70,7 +71,7 @@ lemma EtaleChart.symbolClass_eq_of_cutsOutLocus {dimension} (a : EtaleChart dime
 /-- Excision for Hodge cohomology: let u: X' → X be injective on points with open image, and let
 every field-valued point outside the image lie in an open subfunctor contained in U. Then u
 induces bijections Hdg^n(X, U) → Hdg^n(X', u⁻¹U) for all n. -/
-lemma hodge_excision {u : X' ⟶ X} [Mono u] (ho : IsOpenSub (.range u)) (H : ∀ K, IsField K.1 →
+lemma hodge_excision {u : X' ⟶ X} [Mono u] (ho : IsOpenSub (.range u)) (H : ∀ K, IsField K.carrier →
   ∀ x ∉ Subfunctor.range u K, ∃ O, IsOpenSub O ∧ x ∈ O K ∧ O ≤ U) {U'} (e : U' = U.preimage u) :
   IsCohomEquiv hodgeCoeff (HodgeTest.sqZeroExt.whiskerLeft (map _ e.le)) := excision (U := U.whisker
   _) ((restrictAlong _).map u) (hasZariskiDescent_hodgeCoeff (isLocallyEverything_of_open_cover
@@ -107,7 +108,8 @@ local multiplicity 1 at z (`IsPointSum`), arbitrary if none exists. -/
 noncomputable def pointClass d (z : X _) :=
   HodgeH.map (q := d) (π (offPoints {z})) (Classical.epsilon (IsPointSum {z} 1))
 
-lemma exists_isOpenSub_le_offPoints [IsSepFunctor X] (h : z ∈ U _) ⦃K⦄ (hK : IsField K.1) ⦃x⦄ (n :
+lemma exists_isOpenSub_le_offPoints [IsSepFunctor X] (h : z ∈ U _) ⦃K⦄ (hK : IsField K.carrier) ⦃x⦄
+    (n :
   x ∉ U K) :
   ∃ O, IsOpenSub O ∧ x ∈ O K ∧ O ≤ offPoints {z} := by have := U.map (V := K) structureMap h; aesop
 

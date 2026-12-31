@@ -77,7 +77,7 @@ private theorem closedEmbedding_bandMap {K : Set Space} (hc : IsClosed K) (ho : 
   apply IsClosedEmbedding.of_continuous_injective_isClosedMap
   · apply continuous_sigma
     intro w
-    convert (continuous_copy w).comp (continuous_subtype_val (p := (· ∈ K))) using 1
+    convert (continuous_copy w).comp (continuous_subtypeVal (p := (· ∈ K))) using 1
     funext x
     exact (copy_ord w ⟨x.val, ordinary_iff.mp (ho x.property)⟩).symm
   · rintro ⟨w, x⟩ ⟨v, y⟩ h
@@ -143,7 +143,7 @@ theorem countablyMetacompactSpace [CountablyMetacompactSpace B] :
         rintro ⟨x,n,rfl⟩
         have hs : IsClosed ({apex n} : Set (BiconnectedBridgeTree B)) := by
           simpa using isClosed_apex_image (B := B) {n}
-        convert hs.preimage (continuous_subtype_val (p := (· ∈ range (apex (B := B))))) using 1
+        convert hs.preimage (continuous_subtypeVal (p := (· ∈ range (apex (B := B))))) using 1
         ext y
         exact Subtype.ext_iff
       have : Countable (range (apex (B := B))) := (countable_range _).to_subtype

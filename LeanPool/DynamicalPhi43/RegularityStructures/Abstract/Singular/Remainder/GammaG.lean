@@ -43,8 +43,8 @@ theorem remVecG_apply_emb (M : Model 𝒯 parabolicSemigroup) (r : ParabolicSpac
   PolynomialSector 𝒯 N')
     (γ : ℝ) (f : ParabolicSpace → ι → ℝ) (y : ParabolicSpace) (k : PolyIndex N') :
     M.remVecG r P γ f y (P.emb k) = if polyDeg N' k < γ + 2 then
-      M.remPairing f (fun w => lineIter (multiDirs k.1) r (y - w)) /
-        multiFactorial k.1 else 0 := by
+      M.remPairing f (fun w => lineIter (multiDirs k.val) r (y - w)) /
+        multiFactorial k.val else 0 := by
   classical
   simp only [remVecG, Finset.sum_apply]
   rw [Finset.sum_eq_single k]
@@ -59,15 +59,15 @@ theorem remVecG_sub_gammaMap_apply_emb {M : Model 𝒯 parabolicSemigroup} {P : 
     (hM : M.IsPolyCompatible P) (r : ParabolicSpace → ℝ) (γ : ℝ) (f : ParabolicSpace → ι → ℝ)
     (x y : ParabolicSpace) (k : PolyIndex N') (hk : polyDeg N' k < γ + 2)
     (hNγ : ∀ l : Fin 4 →₀ ℕ, (multiDeg l : ℝ) < γ + 2 → multiDeg l < N') :
-    (M.remVecG r P γ f y - M.gammaMap y x (M.remVecG r P γ f x)) (P.emb k) * multiFactorial k.1 =
-      M.remPairing f (fun w => lineIter (multiDirs k.1) r (y - w)) -
-        ∑ l ∈ taylorIdx (γ + 2 - multiDeg k.1), coeffT (parabolicCoords (y - x)) l *
-          M.remPairing f (fun w => lineIter (multiDirs (k.1 + l)) r (x - w)) := by
+    (M.remVecG r P γ f y - M.gammaMap y x (M.remVecG r P γ f x)) (P.emb k) * multiFactorial k.val =
+      M.remPairing f (fun w => lineIter (multiDirs k.val) r (y - w)) -
+        ∑ l ∈ taylorIdx (γ + 2 - multiDeg k.val), coeffT (parabolicCoords (y - x)) l *
+          M.remPairing f (fun w => lineIter (multiDirs (k.val + l)) r (x - w)) := by
   have h := gammaMap_polyVec_apply_emb hM γ
     (fun k' => M.remPairing f (fun w => lineIter (multiDirs k') r (x - w)))
     x y k hNγ
-  have h' : M.gammaMap y x (M.remVecG r P γ f x) (P.emb k) * multiFactorial k.1 = _ := h
-  have hne : (multiFactorial k.1 : ℝ) ≠ 0 := by exact_mod_cast (multiFactorial_pos k.1).ne'
+  have h' : M.gammaMap y x (M.remVecG r P γ f x) (P.emb k) * multiFactorial k.val = _ := h
+  have hne : (multiFactorial k.val : ℝ) ≠ 0 := by exact_mod_cast (multiFactorial_pos k.val).ne'
   rw [Pi.sub_apply, sub_mul, h', remVecG_apply_emb]
   simp only [hk, ↓reduceIte]
   rw [div_mul_cancel₀ _ hne]

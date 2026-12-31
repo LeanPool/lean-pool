@@ -34,7 +34,7 @@ def morreyENormCell (p q : ℝ) (f : ParabolicPoint → ℝ≥0∞)
 
 /-- The extended nonnegative-valued Morrey seminorm. -/
 def morreyENorm (p q : ℝ) (f : ParabolicPoint → ℝ≥0∞) : ℝ≥0∞ :=
-  ⨆ z : ParabolicPoint, ⨆ r : {r : ℝ // 0 < r}, morreyENormCell p q f z r.1
+  ⨆ z : ParabolicPoint, ⨆ r : {r : ℝ // 0 < r}, morreyENormCell p q f z r.val
 
 theorem morreyENorm_ofReal_abs (p q : ℝ) (f : ParabolicPoint → ℝ) :
     morreyENorm p q (fun z => ENNReal.ofReal |f z|) = morreyNorm p q f := by
@@ -275,7 +275,7 @@ theorem morreyENorm_lintegral_le
       ∫⁻ w, morreyENorm p q (fun z => F (w, z)) ∂μ := by
   unfold morreyENorm
   refine iSup_le fun z => iSup_le fun r => ?_
-  let Q : Set ParabolicPoint := parabolicCylinder z.1 z.2 r.1
+  let Q : Set ParabolicPoint := parabolicCylinder z.1 z.2 r.val
   let ν : Measure ParabolicPoint := volume.restrict Q
   have hQ : MeasurableSet Q := by
     dsimp [Q, parabolicCylinder]
@@ -299,13 +299,13 @@ theorem morreyENorm_lintegral_le
       simp]
     exact hF.restrict
   have hM := lintegral_minkowski hν hp hFν
-  let A : ℝ≥0∞ := (ENNReal.ofReal r.1) ^ (-(5 * (1 - p / q) / p))
+  let A : ℝ≥0∞ := (ENNReal.ofReal r.val) ^ (-(5 * (1 - p / q) / p))
   let L : α → ℝ≥0∞ := fun w =>
     (∫⁻ y in Q, F (w, y) ^ p) ^ (1 / p)
   have hL : AEMeasurable L μ := by
     exact (hFν.pow_const p).lintegral_prod_right'.pow_const (1 / p)
   calc
-    morreyENormCell p q (fun z => ∫⁻ w, F (w, z) ∂μ) z r.1 =
+    morreyENormCell p q (fun z => ∫⁻ w, F (w, z) ∂μ) z r.val =
         A * (∫⁻ y in Q, (∫⁻ w, F (w, y) ∂μ) ^ p) ^ (1 / p) := by
           rfl
     _ ≤ A * (∫⁻ w, L w ∂μ) := by
@@ -317,9 +317,9 @@ theorem morreyENorm_lintegral_le
       apply lintegral_mono
       intro w
       dsimp [A, L]
-      have hcell : morreyENormCell p q (fun z => F (w, z)) z r.1 ≤
+      have hcell : morreyENormCell p q (fun z => F (w, z)) z r.val ≤
           (⨆ z' : ParabolicPoint, ⨆ s : {s : ℝ // 0 < s},
-            morreyENormCell p q (fun z => F (w, z)) z' s.1) := by
+            morreyENormCell p q (fun z => F (w, z)) z' s.val) := by
         exact le_iSup_of_le z (le_iSup_of_le r le_rfl)
       simpa [morreyENorm, morreyENormCell] using hcell
 
@@ -365,19 +365,19 @@ theorem morreyENorm_translate (p q : ℝ) (f : ParabolicPoint → ℝ≥0∞)
   apply le_antisymm
   · unfold morreyENorm
     refine iSup_le fun z => iSup_le fun r => ?_
-    rw [morreyENormCell_translate p q f a τ z r.1]
+    rw [morreyENormCell_translate p q f a τ z r.val]
     exact le_iSup_of_le (parabolicTranslate a τ z)
       (le_iSup (fun s : {s : ℝ // 0 < s} =>
-        morreyENormCell p q f (parabolicTranslate a τ z) s.1) r)
+        morreyENormCell p q f (parabolicTranslate a τ z) s.val) r)
   · unfold morreyENorm
     refine iSup_le fun z => iSup_le fun r => ?_
     obtain ⟨z', hz'⟩ : ∃ z', parabolicTranslate a τ z' = z := by
       refine ⟨parabolicTranslate (-a) (-τ) z, ?_⟩
       apply Prod.ext <;> simp [parabolicTranslate, add_comm]
-    rw [← hz', ← morreyENormCell_translate p q f a τ z' r.1]
+    rw [← hz', ← morreyENormCell_translate p q f a τ z' r.val]
     exact le_iSup_of_le z'
       (le_iSup (fun s : {s : ℝ // 0 < s} =>
-        morreyENormCell p q (fun w => f (parabolicTranslate a τ w)) z' s.1) r)
+        morreyENormCell p q (fun w => f (parabolicTranslate a τ w)) z' s.val) r)
 
 private theorem morreyENorm_const_mul (p q : ℝ) (c : ℝ≥0∞)
     (f : ParabolicPoint → ℝ≥0∞) (hp : 0 < p) (hc : c ≠ ∞) :
@@ -405,7 +405,7 @@ private theorem morreyENorm_const_mul (p q : ℝ) (c : ℝ≥0∞)
     refine iSup_le fun z => iSup_le fun r => ?_
     rw [hcell]
     exact mul_le_mul_right (le_iSup_of_le z (le_iSup (fun s : {s : ℝ // 0 < s} =>
-      morreyENormCell p q f z s.1) r)) c
+      morreyENormCell p q f z s.val) r)) c
   · unfold morreyENorm
     rw [ENNReal.mul_iSup]
     apply iSup_le
@@ -417,7 +417,7 @@ private theorem morreyENorm_const_mul (p q : ℝ) (c : ℝ≥0∞)
       c * morreyENormCell p q f z r = morreyENormCell p q (fun w => c * f w) z r :=
         (hcell z r).symm
       _ ≤ (⨆ z' : ParabolicPoint, ⨆ r' : {r' : ℝ // 0 < r'},
-        morreyENormCell p q (fun w => c * f w) z' r'.1) :=
+        morreyENormCell p q (fun w => c * f w) z' r'.val) :=
         le_iSup_of_le z (le_iSup_of_le r le_rfl)
 
 /-- Extended nonnegative convolution with respect to parabolic translation. -/

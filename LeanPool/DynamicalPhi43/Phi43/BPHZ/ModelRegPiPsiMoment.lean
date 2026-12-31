@@ -30,7 +30,7 @@ namespace RegularityStructures.Phi43
 open RegularityStructures RegularityStructures.Phi43
 
 /-- The power comparison `√C t^(-1/8) ≤ C' t^((deg Ψ + κBar)/4)` used for `Ψ`. -/
-theorem psi_rpow_exponent_le (κ : Kappa) {κbar : ℝ} (hκbar : κbar ≤ κ.1) {t : ℝ}
+theorem psi_rpow_exponent_le (κ : Kappa) {κbar : ℝ} (hκbar : κbar ≤ κ.val) {t : ℝ}
     (ht : 0 < t) (ht1 : t ≤ 1) :
     t ^ (-(1 / 8 : ℝ)) ≤
       t ^ (((phi43RegularityStructure κ).deg Symbol.psi + κbar) / parabolicSemigroup.order) := by
@@ -44,7 +44,7 @@ theorem psi_rpow_exponent_le (κ : Kappa) {κbar : ℝ} (hκbar : κbar ≤ κ.1
 /-- **`q`-th moment of the regularised `Ψ`-coordinate of the random models.**  Uniform in
 `ε ∈ (0, 1]`, `t ∈ (0, 1]`, the base point `x`, the noise and the models. -/
 theorem regPi_psi_lintegral_enorm_pow_le (N : ℕ) {ρ : ℝ × (Fin 3 → ℝ) → ℝ}
-    (hρ : IsMollifier ρ) (κ : Kappa) {κbar : ℝ} (hκbar : κbar ≤ κ.1) {q : ℕ} (hq : 1 ≤ q) :
+    (hρ : IsMollifier ρ) (κ : Kappa) {κbar : ℝ} (hκbar : κbar ≤ κ.val) {q : ℕ} (hq : 1 ≤ q) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω}
       {W : (SpaceTime → ℝ) → Ω → ℝ} {ε : ℝ} {ξ : Ω → SpaceTime → ℝ}
       (Z : Ω → Model (phi43RegularityStructure κ) parabolicSemigroup),
@@ -93,7 +93,7 @@ theorem regPi_psi_lintegral_enorm_pow_le (N : ℕ) {ρ : ℝ × (Fin 3 → ℝ) 
     _ ≤ ENNReal.ofReal (max 1 (Real.sqrt A) * D) ^ q :=
         lintegral_enorm_pow_le_of_moments hYpm hq hA hD0 hint hmom h2m
     _ ≤ _ := by
-        refine pow_le_pow_left' (ENNReal.ofReal_le_ofReal ?_) q
+        refine pow_le_pow_left (ENNReal.ofReal_le_ofReal ?_) q
         rw [mul_assoc]
         exact mul_le_mul_of_nonneg_left
           (mul_le_mul_of_nonneg_left (psi_rpow_exponent_le κ hκbar ht0 ht1)

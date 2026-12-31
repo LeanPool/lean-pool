@@ -2459,7 +2459,7 @@ private lemma card_gstar_lt (G : Set (Set ℕ)) (hG : #G < 𝔠) : #(gstar G) < 
     · have : Finite G := hi
       have : Finite (Finset G) :=
         Finite.of_injective (fun s : Finset G ↦ (s : Set G)) Finset.coe_injective
-      exact (Cardinal.lt_aleph0_of_finite _).trans_le Cardinal.aleph0_le_continuum
+      exact (Cardinal.mk_lt_aleph0 _).trans_le Cardinal.aleph0_le_continuum
     · have : Infinite G := not_finite_iff_infinite.1 hi
       rwa [Cardinal.mk_finset_of_infinite]
   refine lt_of_le_of_lt ?_ hfin

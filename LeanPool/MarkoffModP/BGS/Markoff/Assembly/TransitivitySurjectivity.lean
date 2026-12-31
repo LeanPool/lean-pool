@@ -56,12 +56,12 @@ private theorem natCoordinate_le_vietaProduct {a b c : ℕ}
 theorem markoffReductionSurface_natVieta1 (p : ℕ) (x : SemiringMarkoffSurface ℕ) :
     markoffReductionSurface p (natVieta1Surface x) =
       vieta1SurfacePerm (ZMod p) (markoffReductionSurface p x) := by
-  have hle : x.1.x1 ≤ 3 * x.1.x2 * x.1.x3 :=
-    natCoordinate_le_vietaProduct x.2
+  have hle : x.val.x1 ≤ 3 * x.val.x2 * x.val.x3 :=
+    natCoordinate_le_vietaProduct x.property
   apply Subtype.ext
   ext
-  · change ((3 * x.1.x2 * x.1.x3 - x.1.x1 : ℕ) : ZMod p) =
-      3 * (x.1.x2 : ZMod p) * (x.1.x3 : ZMod p) - (x.1.x1 : ZMod p)
+  · change ((3 * x.val.x2 * x.val.x3 - x.val.x1 : ℕ) : ZMod p) =
+      3 * (x.val.x2 : ZMod p) * (x.val.x3 : ZMod p) - (x.val.x1 : ZMod p)
     rw [Nat.cast_sub hle]
     push_cast
     rfl
@@ -72,17 +72,17 @@ theorem markoffReductionSurface_natVieta1 (p : ℕ) (x : SemiringMarkoffSurface 
 theorem markoffReductionSurface_natVieta2 (p : ℕ) (x : SemiringMarkoffSurface ℕ) :
     markoffReductionSurface p (natVieta2Surface x) =
       vieta2SurfacePerm (ZMod p) (markoffReductionSurface p x) := by
-  have hreorder : x.1.x2 ^ 2 + x.1.x1 ^ 2 + x.1.x3 ^ 2 =
-      3 * x.1.x2 * x.1.x1 * x.1.x3 := by
+  have hreorder : x.val.x2 ^ 2 + x.val.x1 ^ 2 + x.val.x3 ^ 2 =
+      3 * x.val.x2 * x.val.x1 * x.val.x3 := by
     simpa [IsSemiringMarkoff, add_comm, add_left_comm, add_assoc,
-      mul_comm, mul_left_comm, mul_assoc] using x.2
-  have hle : x.1.x2 ≤ 3 * x.1.x1 * x.1.x3 :=
+      mul_comm, mul_left_comm, mul_assoc] using x.property
+  have hle : x.val.x2 ≤ 3 * x.val.x1 * x.val.x3 :=
     natCoordinate_le_vietaProduct hreorder
   apply Subtype.ext
   ext
   · rfl
-  · change ((3 * x.1.x1 * x.1.x3 - x.1.x2 : ℕ) : ZMod p) =
-      3 * (x.1.x1 : ZMod p) * (x.1.x3 : ZMod p) - (x.1.x2 : ZMod p)
+  · change ((3 * x.val.x1 * x.val.x3 - x.val.x2 : ℕ) : ZMod p) =
+      3 * (x.val.x1 : ZMod p) * (x.val.x3 : ZMod p) - (x.val.x2 : ZMod p)
     rw [Nat.cast_sub hle]
     push_cast
     rfl
@@ -92,18 +92,18 @@ theorem markoffReductionSurface_natVieta2 (p : ℕ) (x : SemiringMarkoffSurface 
 theorem markoffReductionSurface_natVieta3 (p : ℕ) (x : SemiringMarkoffSurface ℕ) :
     markoffReductionSurface p (natVieta3Surface x) =
       vieta3SurfacePerm (ZMod p) (markoffReductionSurface p x) := by
-  have hreorder : x.1.x3 ^ 2 + x.1.x1 ^ 2 + x.1.x2 ^ 2 =
-      3 * x.1.x3 * x.1.x1 * x.1.x2 := by
+  have hreorder : x.val.x3 ^ 2 + x.val.x1 ^ 2 + x.val.x2 ^ 2 =
+      3 * x.val.x3 * x.val.x1 * x.val.x2 := by
     simpa [IsSemiringMarkoff, add_comm, add_left_comm, add_assoc,
-      mul_comm, mul_left_comm, mul_assoc] using x.2
-  have hle : x.1.x3 ≤ 3 * x.1.x1 * x.1.x2 :=
+      mul_comm, mul_left_comm, mul_assoc] using x.property
+  have hle : x.val.x3 ≤ 3 * x.val.x1 * x.val.x2 :=
     natCoordinate_le_vietaProduct hreorder
   apply Subtype.ext
   ext
   · rfl
   · rfl
-  · change ((3 * x.1.x1 * x.1.x2 - x.1.x3 : ℕ) : ZMod p) =
-      3 * (x.1.x1 : ZMod p) * (x.1.x2 : ZMod p) - (x.1.x3 : ZMod p)
+  · change ((3 * x.val.x1 * x.val.x2 - x.val.x3 : ℕ) : ZMod p) =
+      3 * (x.val.x1 : ZMod p) * (x.val.x2 : ZMod p) - (x.val.x3 : ZMod p)
     rw [Nat.cast_sub hle]
     push_cast
     rfl
@@ -226,7 +226,7 @@ theorem sameComponent_markoffReductionSurface_of_sameNatMarkoffComponent
 theorem surfaceRoot_ne_surfaceOrigin (R : Type*) [CommRing R] [Nontrivial R] :
     surfaceRoot R ≠ surfaceOrigin R := by
   intro h
-  have hfirst := congrArg (fun x : MarkoffSurface R ↦ x.1.x1) h
+  have hfirst := congrArg (fun x : MarkoffSurface R ↦ x.val.x1) h
   change (1 : R) = 0 at hfirst
   exact one_ne_zero hfirst
 
@@ -269,40 +269,40 @@ theorem puncturedMarkoffTransitiveAt_of_markoffReduction_surjective
     ∃ g : Gamma (ZMod p), g • x = y
   intro x y
   let xSemiring : SemiringMarkoffSurface (ZMod p) :=
-    (semiringMarkoffSurfaceEquiv (ZMod p)).symm x.1
+    (semiringMarkoffSurfaceEquiv (ZMod p)).symm x.val
   let ySemiring : SemiringMarkoffSurface (ZMod p) :=
-    (semiringMarkoffSurfaceEquiv (ZMod p)).symm y.1
+    (semiringMarkoffSurfaceEquiv (ZMod p)).symm y.val
   obtain ⟨xNat, hxNat⟩ := hsurjective xSemiring
   obtain ⟨yNat, hyNat⟩ := hsurjective ySemiring
-  have hxSurface : markoffReductionSurface p xNat = x.1 := by
-    change semiringMarkoffSurfaceEquiv (ZMod p) (markoffReduction p xNat) = x.1
+  have hxSurface : markoffReductionSurface p xNat = x.val := by
+    change semiringMarkoffSurfaceEquiv (ZMod p) (markoffReduction p xNat) = x.val
     rw [hxNat, Equiv.apply_symm_apply]
-  have hySurface : markoffReductionSurface p yNat = y.1 := by
-    change semiringMarkoffSurfaceEquiv (ZMod p) (markoffReduction p yNat) = y.1
+  have hySurface : markoffReductionSurface p yNat = y.val := by
+    change semiringMarkoffSurfaceEquiv (ZMod p) (markoffReduction p yNat) = y.val
     rw [hyNat, Equiv.apply_symm_apply]
   have hxNatNe : xNat ≠ semiringSurfaceOrigin ℕ := by
     intro hxOrigin
     subst xNat
     rw [markoffReductionSurface_origin] at hxSurface
-    exact x.2 hxSurface.symm
+    exact x.property hxSurface.symm
   have hyNatNe : yNat ≠ semiringSurfaceOrigin ℕ := by
     intro hyOrigin
     subst yNat
     rw [markoffReductionSurface_origin] at hySurface
-    exact y.2 hySurface.symm
+    exact y.property hySurface.symm
   have hxNatural : SameNatMarkoffComponent (semiringSurfaceRoot ℕ) xNat :=
     (natMarkoff_eq_origin_or_sameComponent_root xNat).resolve_left hxNatNe
   have hyNatural : SameNatMarkoffComponent (semiringSurfaceRoot ℕ) yNat :=
     (natMarkoff_eq_origin_or_sameComponent_root yNat).resolve_left hyNatNe
-  have hxComponent : SameComponent (surfaceRoot (ZMod p)) x.1 := by
+  have hxComponent : SameComponent (surfaceRoot (ZMod p)) x.val := by
     simpa only [markoffReductionSurface_root, hxSurface] using
       sameComponent_markoffReductionSurface_of_sameNatMarkoffComponent p hxNatural
-  have hyComponent : SameComponent (surfaceRoot (ZMod p)) y.1 := by
+  have hyComponent : SameComponent (surfaceRoot (ZMod p)) y.val := by
     simpa only [markoffReductionSurface_root, hySurface] using
       sameComponent_markoffReductionSurface_of_sameNatMarkoffComponent p hyNatural
-  have hxy : SameComponent x.1 y.1 :=
+  have hxy : SameComponent x.val y.val :=
     sameComponent_trans (sameComponent_symm hxComponent) hyComponent
-  obtain ⟨g, hg⟩ := (sameComponent_iff_exists x.1 y.1).1 hxy
+  obtain ⟨g, hg⟩ := (sameComponent_iff_exists x.val y.val).1 hxy
   refine ⟨g, ?_⟩
   apply Subtype.ext
   exact hg

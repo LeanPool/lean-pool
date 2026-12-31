@@ -281,7 +281,8 @@ theorem penalizationPointwiseLimit_memLp (a : CoeffField d) (hU : IsOpenBoundedC
       (Filter.Eventually.of_forall fun n => hxle n)
     simpa only [Real.norm_eq_abs, abs_of_nonneg hg0,
       abs_of_nonneg (hx0 0)] using hgu
-  exact ((eLpNorm_mono_ae hmeas hbound).trans_lt (MeasureTheory.Lp.eLpNorm_lt_top (u 0)))
+  exact (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2
+    ((eLpNorm_mono_ae hmeas hbound).trans_lt (MeasureTheory.Lp.eLpNorm_lt_top (u 0)))
 
 /-- The monotone penalized resolvents converge strongly in `L²(U)` to their
 almost-everywhere infimum. -/

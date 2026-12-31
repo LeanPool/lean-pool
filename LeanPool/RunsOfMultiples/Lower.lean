@@ -265,7 +265,7 @@ lemma block : ∃ δ : ℝ, 0 < δ ∧ ∃ C₂ : ℝ, 0 < C₂ ∧ ∀ y : ℕ,
     refine (card_Sm_le y K hy).trans (exp_le_exp.2 ?_)
     nlinarith
   have hfK' : f K < exp (2 + C₀) ^ K := by
-    rw [← exp_nat_mul]
+    rw [← exp_natCast_mul]
     refine (card_Sm_le y K hy).trans_lt (exp_lt_exp.2 ?_)
     nlinarith
   obtain ⟨i, hiK, hi⟩ := pigeon f (exp (2 + C₀)) hf0 (exp_pos _).le K hfK'

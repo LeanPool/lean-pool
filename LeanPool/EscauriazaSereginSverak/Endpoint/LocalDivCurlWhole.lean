@@ -210,7 +210,7 @@ private theorem localDivCurlWhole_mollify_memLp {f : Vec3 → ℝ}
   have hfinite : eLpNorm
       (CKN.mollify f (localDivCurlWholeRadius n) (localDivCurlWholeRadius_pos n))
       2 volume < ∞ := hbound.trans_lt hf.eLpNorm_lt_top
-  exact hfinite
+  exact (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).mpr hfinite
 
 private theorem localDivCurlWhole_mollify_tendsto {f : Vec3 → ℝ}
     (hf : MemLp f 2 volume) :
@@ -815,8 +815,7 @@ private theorem localDivCurlWhole_pairSmoothEstimate
     _ = C * dataPair (n, p) := congrArg (fun r : ℝ => C * r) hRhsEq
 
 
-private theorem localDivCurlWhole_singleSmoothEstimate
-    (m : ℕ) (C : ℝ) (V : Fin 3 → Vec3 → ℝ)
+private theorem localDivCurlWhole_singleSmoothEstimate (m : ℕ) (C : ℝ) (V : Fin 3 → Vec3 → ℝ)
     (DV : Fin 3 → List (Fin 3) → Vec3 → ℝ)
     (d : Vec3 → ℝ) (Dd : List (Fin 3) → Vec3 → ℝ)
     (ω : Fin 3 → Vec3 → ℝ)
@@ -844,9 +843,7 @@ private theorem localDivCurlWhole_singleSmoothEstimate
             spatialDeriv (U (k + 2)) (k + 1) x -
               spatialDeriv (U (k + 1)) (k + 2) x)) +
           ∑ i : Fin 3, sobolevNormSqOn m univ (fun α => wordDeriv α (U i)))) :
-    ∀ n,
-      (∑ i : Fin 3, sobolevNormSqOn (m + 1) univ
-        (fun α => wordDeriv α (W n i))) ≤
+    ∀ n, (∑ i : Fin 3, sobolevNormSqOn (m + 1) univ (fun α => wordDeriv α (W n i))) ≤
       C * (sobolevNormSqOn m univ (fun α x =>
         CKN.mollify (Dd α) (localDivCurlWholeRadius n)
           (localDivCurlWholeRadius_pos n) x) +
@@ -974,9 +971,7 @@ private theorem localDivCurlWhole_singleSmoothEstimate
         apply Finset.sum_congr rfl
         intro k hk
         exact hcurlNormEqOne n k
-      have hbaseSum :
-          (∑ i : Fin 3, sobolevNormSqOn m univ
-            (fun α => wordDeriv α (W n i))) =
+      have hbaseSum : (∑ i : Fin 3, sobolevNormSqOn m univ (fun α => wordDeriv α (W n i))) =
           ∑ i : Fin 3, sobolevNormSqOn m univ (fun α x =>
             CKN.mollify (DV i α) (localDivCurlWholeRadius n)
               (localDivCurlWholeRadius_pos n) x) := by

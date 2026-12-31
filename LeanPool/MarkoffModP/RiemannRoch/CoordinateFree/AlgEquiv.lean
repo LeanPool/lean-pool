@@ -182,7 +182,7 @@ noncomputable def valuationSubringAlgEquiv (e : K ≃ₐ[k] L) (v : Place k K) :
   · intro y
     refine ⟨⟨e.symm y, ?_⟩, ?_⟩
     · have hy := y.property
-      change y.1 ∈ (mapAlgEquiv e v).toValuationSubring at hy
+      change y.val ∈ (mapAlgEquiv e v).toValuationSubring at hy
       rw [mapAlgEquiv_toValuationSubring] at hy
       exact hy
     · apply Subtype.ext

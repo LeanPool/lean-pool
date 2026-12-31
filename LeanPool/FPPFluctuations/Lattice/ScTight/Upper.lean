@@ -70,7 +70,7 @@ theorem sc_tight_trim_test
     (φ : ℕ → Fin 2 → ℝ → ℝ) {κ : ℝ} (hκ : 0 < κ)
     (hpen : ∀ᶠ j in atTop, 2 ≤ N j ∧ (∀ i s, DifferentiableAt ℝ (φ j i) s) ∧
       ∀ i s, |(if i = 0 then (c j).secant μ else -(c j).secant μ) +
-        (c j).Q / (c j).width μ * deriv (φ j i) s| ≤ μ.1 (pt2 0 1) - κ)
+        (c j).Q / (c j).width μ * deriv (φ j i) s| ≤ μ.val (pt2 0 1) - κ)
     {R ε : ℝ} (hε : 0 < ε)
     (htest : ∀ᶠ j in atTop, let b := c j; let k : ℤ := ⌊b.t * N j⌋
       P {ω | ¬ ∃ γ : (latticeGraph 1).Walk 0 (vtx (N j) k),
@@ -139,7 +139,7 @@ private theorem sc_tight_sqrt_le {lam s : ℝ} (hlam : 0 ≤ lam) :
 
 theorem sc_tight_penalty_test_bound (μ : PtNorm 1) (c : ℕ → ScStripFrame) (N : ℕ → ℕ)
     (d : ℝ) (hd : Tendsto (fun j => (c j).Q / (c j).width μ) atTop (𝓝 d))
-    (hsec : ∀ j, |(c j).secant μ| ≤ μ.1 (pt2 0 1)) :
+    (hsec : ∀ j, |(c j).secant μ| ≤ μ.val (pt2 0 1)) :
     ∃ C : ℝ, 0 < C ∧ ∀ (mode : ScPenaltyChoice) (lam : ℝ), 0 < lam →
       (match mode with
         | .symm M => 1 ≤ M ∧ d = 0
@@ -149,7 +149,7 @@ theorem sc_tight_penalty_test_bound (μ : PtNorm 1) (c : ℕ → ScStripFrame) (
           match mode with
           | .symm M => 2 * M * lam + M / b.width μ
           | .asymm _ => C * lam + C / b.width μ := by
-  let V := μ.1 (pt2 0 1)
+  let V := μ.val (pt2 0 1)
   have hV : 0 ≤ V := apply_nonneg _ _
   let C := max 1 (4 * V / d)
   refine ⟨C, zero_lt_one.trans_le (le_max_left _ _), fun mode lam hlam hmode => ?_⟩

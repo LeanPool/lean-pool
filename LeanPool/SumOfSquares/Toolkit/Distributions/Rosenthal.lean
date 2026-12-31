@@ -81,7 +81,7 @@ private theorem one_add_inv_pow_le {q : ℕ} (hq : q ≠ 0) : (1 + (q : ℝ)⁻�
   have hq' : (q : ℝ) ≠ 0 := Nat.cast_ne_zero.2 hq
   calc (1 + (q : ℝ)⁻¹) ^ q ≤ Real.exp (q : ℝ)⁻¹ ^ q :=
         pow_le_pow_left₀ (by positivity) (by linarith [Real.add_one_le_exp (q : ℝ)⁻¹]) q
-    _ = Real.exp 1 := by rw [← Real.exp_nat_mul, mul_inv_cancel₀ hq']
+    _ = Real.exp 1 := by rw [← Real.exp_natCast_mul, mul_inv_cancel₀ hq']
     _ ≤ 3 := Real.exp_one_lt_three.le
 
 /-- The coefficient of `u² v^q` in the two-variable certificate is

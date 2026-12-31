@@ -457,10 +457,10 @@ noncomputable def expandConst (g : ℝ → ℂ) (a b : ℝ) (p : ℝ≥0∞) : �
   ((⌈b - a⌉₊ + 1 : ℕ) : ℝ≥0∞) ^ (1 - 1 / p.toReal) * eLpNorm g p volume
 
 /-- The constant `expandConst g a b p` is finite for every `g ∈ L_p`. -/
-theorem expandConst_ne_top (a b : ℝ) {p : ℝ≥0∞} (hg : MemLp g p volume) :
+theorem expandConst_ne_top (a b : ℝ) {p : ℝ≥0∞} (hg : eLpNorm g p volume < ⊤) :
     expandConst g a b p ≠ ∞ :=
   ENNReal.mul_ne_top (ENNReal.rpow_ne_top_of_ne_zero (by simp) (ENNReal.natCast_ne_top _))
-    hg.eLpNorm_ne_top
+    hg.ne
 
 /-- **Expansions with `ℓ_p` coefficients lie in `L_p`**: if `g ∈ L_p` vanishes outside `[a, b]`,
 `1 ≤ p < ∞` and `‖c‖_{ℓ_p} < ∞`, then `∑_k c_k g_{j,k} ∈ L_p` for every level `j`, since its norm
@@ -468,9 +468,10 @@ is finite by the upper estimate (`Daubechies.eLpNorm_expand_le`). -/
 theorem memLp_expand {p : ℝ≥0∞} (hg : MemLp g p volume) (hsupp : ∀ x ∉ Set.Icc a b, g x = 0)
     (hp1 : 1 ≤ p) (hp : p ≠ ∞) (j : ℕ) {c : ℤ → ℂ}
     (hc : ENNReal.lqNorm p (fun k => ‖c k‖ₑ) < ∞) : MemLp (expand g j c) p volume :=
-  memLp_iff.2 ((eLpNorm_expand_le hg.aestronglyMeasurable hsupp hp1 hp j c).trans_lt
-    (ENNReal.mul_lt_top (ENNReal.mul_lt_top (expandConst_ne_top a b hg).lt_top
-      (ENNReal.dyadicWeight_lt_top _ _)) hc))
+  (memLp_iff_eLpNorm_of_pos (zero_lt_one.trans_le hp1)).2
+    ((eLpNorm_expand_le hg.aestronglyMeasurable hsupp hp1 hp j c).trans_lt
+      (ENNReal.mul_lt_top (ENNReal.mul_lt_top (expandConst_ne_top a b hg.eLpNorm_lt_top).lt_top
+        (ENNReal.dyadicWeight_lt_top _ _)) hc))
 
 /-! ### The coefficient estimate -/
 
@@ -694,11 +695,13 @@ continuous and vanishes outside `[a, b]`, `1 ≤ p < ∞` and `f ∈ L_p`, then
 theorem memLp_expand_coeffFun (hg : Continuous g) (hsupp : ∀ x ∉ Set.Icc a b, g x = 0)
     {p : ℝ≥0∞} (hp1 : 1 ≤ p) (hp : p ≠ ∞) {f : ℝ → ℂ} (hf : MemLp f p volume) (j : ℕ) :
     MemLp (expand g j (coeffFun g j f)) p volume :=
-  memLp_iff.2 ((eLpNorm_expand_coeffFun_le hg.aestronglyMeasurable hsupp hp1 hp
-    hf.aestronglyMeasurable j).trans_lt (ENNReal.mul_lt_top (ENNReal.mul_lt_top
-      (expandConst_ne_top a b (memLp_of_continuous_of_eq_zero hg hsupp p)).lt_top
-      (coeffConst_ne_top a b (memLp_of_continuous_of_eq_zero hg hsupp _)).lt_top)
-      hf.eLpNorm_lt_top))
+  (memLp_iff_eLpNorm_of_pos (zero_lt_one.trans_le hp1)).2
+    ((eLpNorm_expand_coeffFun_le hg.aestronglyMeasurable hsupp hp1 hp
+      hf.aestronglyMeasurable j).trans_lt (ENNReal.mul_lt_top (ENNReal.mul_lt_top
+        (expandConst_ne_top a b
+          (memLp_of_continuous_of_eq_zero hg hsupp p).eLpNorm_lt_top).lt_top
+        (coeffConst_ne_top a b (memLp_of_continuous_of_eq_zero hg hsupp _)).lt_top)
+        hf.eLpNorm_lt_top))
 
 /-! ### Linearity -/
 

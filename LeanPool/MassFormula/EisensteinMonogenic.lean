@@ -160,7 +160,7 @@ structural—followed by the concrete theorem. The route avoids constructing any
 unit `u = 1 + ξ * t`, so the extended maximal ideal is exactly the `n`-th power of `(ξ)`; the ideal
 `(ξ)` is maximal as the kernel of the constant-coefficient-then-residue map through the monogenic
 presentation of `integers L` as `𝒪[K][X]` modulo `(g)` from `integers_eq_adjoin`; and
-`Ideal.ramificationIdx'_spec` turns the two power bounds into `e = n`, which is the degree.
+`IsGreatest.csSup_eq` turns the two power bounds into `e = n`, which is the degree.
 -/
 
 /-- In any commutative ring, `1 + z * t` is a unit whenever `c * (1 + z * t) = -z ^ n`:
@@ -263,7 +263,8 @@ private lemma ramificationIdx_eq_of_span {R A : Type*} [CommRing R] [CommRing A]
     [IsDomain A] [Algebra R A] {p : Ideal R} {g₀ : R} {z u : A} {n : ℕ} (hn : 0 < n)
     (hp : p = Ideal.span {g₀}) (hbu : algebraMap R A g₀ * u = -z ^ n) (hu : IsUnit u)
     (hzne : z ≠ 0) (hmax : (Ideal.span {z}).IsMaximal) :
-    Ideal.ramificationIdx' p (Ideal.map (algebraMap R A) p).radical = n := by
+    sSup {k : ℕ | Ideal.map (algebraMap R A) p ≤ (Ideal.map (algebraMap R A) p).radical ^ k} =
+      n := by
   have hassoc : Associated (algebraMap R A g₀) (z ^ n) := by
     obtain ⟨w, hw⟩ := hu
     have h2 : Associated (algebraMap R A g₀) (-z ^ n) := ⟨w, by rw [hw]; exact hbu⟩
@@ -279,15 +280,12 @@ private lemma ramificationIdx_eq_of_span {R A : Type*} [CommRing R] [CommRing A]
   have hrad : (Ideal.map (algebraMap R A) p).radical = Ideal.span {z} := by
     rw [hmapp, (Ideal.span {z}).radical_pow hn.ne']
     exact hmax.isPrime.radical
-  rw [hrad]
-  refine Ideal.ramificationIdx'_spec ?_ ?_
-  · rw [hmapp]
-  · rw [hmapp]
-    intro hle
-    have h1 : z ^ n ∈ Ideal.span {z} ^ (n + 1) :=
-      hle (by rw [Ideal.span_singleton_pow, Ideal.mem_span_singleton])
-    rw [Ideal.span_singleton_pow, Ideal.mem_span_singleton] at h1
-    exact absurd ((pow_dvd_pow_iff hzne hzu).mp h1) (by omega)
+  rw [hrad, hmapp]
+  refine IsGreatest.csSup_eq ⟨le_refl (Ideal.span {z} ^ n), fun k hle => ?_⟩
+  have h1 : z ^ n ∈ Ideal.span {z} ^ k :=
+    hle (by rw [Ideal.span_singleton_pow, Ideal.mem_span_singleton])
+  rw [Ideal.span_singleton_pow, Ideal.mem_span_singleton] at h1
+  exact (pow_dvd_pow_iff hzne hzu).mp h1
 
 /-! ## Total ramifiedness of the adjoined root field -/
 
@@ -461,7 +459,7 @@ theorem isTotallyRamified_adjoin {π : 𝒪[K]} (hπ : Irreducible π) {x : Sepa
       (Polynomial.aeval ξ : Polynomial 𝒪[K] →ₐ[𝒪[K]] ↥(integers L')) := by
     intro z
     have h1 : (z : ↥L') ∈ Algebra.adjoin 𝒪[K] {x'} :=
-      (integers_eq_adjoin hπ hint hei).le z.2
+      (integers_eq_adjoin hπ hint hei).le z.property
     have h1' : (z : ↥L') ∈ (Polynomial.aeval x' : Polynomial 𝒪[K] →ₐ[𝒪[K]] ↥L').range := by
       rw [← Algebra.adjoin_singleton_eq_range_aeval]
       exact h1
@@ -515,9 +513,10 @@ theorem isTotallyRamified_adjoin {π : 𝒪[K]} (hπ : Irreducible π) {x : Sepa
       exact (algebraMap K (SeparableClosure K)).injective.comp
         (IsFractionRing.injective 𝒪[K] K)
     exact hinj (by rw [h2, map_zero])
-  have hramfin : Ideal.ramificationIdx' (IsLocalRing.maximalIdeal 𝒪[K])
-      ((Ideal.map (algebraMap 𝒪[K] ↥(integers L'))
-        (IsLocalRing.maximalIdeal 𝒪[K])).radical) = n :=
+  have hramfin : sSup {k : ℕ | Ideal.map (algebraMap 𝒪[K] ↥(integers L'))
+        (IsLocalRing.maximalIdeal 𝒪[K]) ≤
+      (Ideal.map (algebraMap 𝒪[K] ↥(integers L')) (IsLocalRing.maximalIdeal 𝒪[K])).radical ^ k} =
+      n :=
     ramificationIdx_eq_of_span hn hg₀span (show b 0 * u = -ξ ^ n from hbu) hu hξne hmax
   -- conclude: the ramification index equals the degree
   have hfr : Module.finrank K ↥L' = n := by

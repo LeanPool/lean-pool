@@ -107,7 +107,7 @@ theorem existsUnique_of_hasSEForm {M T : ℝ} (hM : M ≠ 0)
           (𝓝 (((AB ⟨_, hp⟩).1 • Dirac.slash p
             + ((AB ⟨_, hp⟩).2 * M) • (1 : Matrix (Fin 4) (Fin 4) ℂ)) α β)) := by
   obtain ⟨a, b, hG⟩ := h
-  set AB₀ : {s : ℝ // -T ^ 2 < s} → ℂ × ℂ := fun s => (a s.1, b s.1 / M)
+  set AB₀ : {s : ℝ // -T ^ 2 < s} → ℂ × ℂ := fun s => (a s.val, b s.val / M)
   have hM' : (M : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hM
   have hex : ∀ (p : Fin 4 → ℝ) (hp : -T ^ 2 < Minkowski.dot p p) (α β : Fin 4),
       Tendsto (fun ε : ℝ => G ε p α β) (𝓝[>] 0)

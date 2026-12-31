@@ -51,7 +51,7 @@ theorem entVisited_subset (n : ℕ) (tn : ℝ) (u : EscV k) (β' i : ℕ) (hlog 
   set t : ℝ≥0 := ((escEntry n u β' hlog ν m').path.jt a).toNNReal with ht
   have hte : (t : ℝ≥0∞) = (escEntry n u β' hlog ν m').path.jt a := ENNReal.coe_toNNReal hjtfin
   have htle : (t : ℝ≥0∞) ≤ (escEntry n u β' hlog ν m').len := hte ▸ ha
-  refine ⟨(t : ℝ), t.2, ?_, ?_⟩
+  refine ⟨(t : ℝ), t.val_nonneg, ?_, ?_⟩
   · have hτ : escTauE n u β' hlog ν (m' + 1) = (escEntry n u β' hlog ν m').len.toReal := by
       unfold escTauE; rw [ite_eq_left ⟨by omega, hm⟩]; simp
     rw [hτ]

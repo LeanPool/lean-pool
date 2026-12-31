@@ -93,14 +93,14 @@ private abbrev WholeSite := WholeParameter × (ℤ × Vertex 1)
 
 private def wholeValid (ζ : ℝ) (s : WholeSite) : Prop :=
   0 ≤ s.2.1 ∧ s.2.1 < s.2.2.1 ∧
-  (s.2.2.1 * (s.1.1.1 ^ 19) : ℝ) ≤ 2 * respLayers ζ s.1.1.1 * (s.1.1.1 ^ 19)
+  (s.2.2.1 * (s.1.val.1 ^ 19) : ℝ) ≤ 2 * respLayers ζ s.1.val.1 * (s.1.val.1 ^ 19)
 
 private noncomputable def wholeTestEvent (μ : PtNorm 1) (ζ c u ε T B : ℝ)
     (s : WholeSite) : Set (Config 1) :=
   {ω | wholeValid ζ s →
-    intervalZ μ s.1.1.2 ((s.2.2.2 0 : ℝ) - s.1.1.2 * (s.2.1 * (s.1.1.1 ^ 19)))
-      (s.1.1.1 ^ 19) s.2.1 s.2.2.1 c u ε T ω ≤
-        ENNReal.ofReal (Real.log ((s.1.1.1 : ℝ) ^ 20) ^ B)}
+    intervalZ μ s.1.val.2 ((s.2.2.2 0 : ℝ) - s.1.val.2 * (s.2.1 * (s.1.val.1 ^ 19)))
+      (s.1.val.1 ^ 19) s.2.1 s.2.2.1 c u ε T ω ≤
+        ENNReal.ofReal (Real.log ((s.1.val.1 : ℝ) ^ 20) ^ B)}
 
 private theorem whole_test_probability
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (μ : PtNorm 1)
@@ -111,22 +111,22 @@ private theorem whole_test_probability
         2 * (4 * ((k : ℝ) ^ 20) ^ (101 / 100 : ℝ)) → ∀ h s : ℝ, 0 ≤ s →
       P {ω | ENNReal.ofReal s < intervalZ μ t h (k ^ 19) a b c u ε T ω} ≤
         ENNReal.ofReal (C * Real.exp (-d * s ^ κ))) :
-    HoldsWOP P (fun s : WholeSite => s.1.1.1 ^ 20) (wholeTestEvent μ ζ c u ε T (2 / κ)) := by
+    HoldsWOP P (fun s : WholeSite => s.1.val.1 ^ 20) (wholeTestEvent μ ζ c u ε T (2 / κ)) := by
   classical
-  refine ends_log_tail_holdsWOP (fun s : WholeSite => s.1.2.1) k₀ hC hd
+  refine ends_log_tail_holdsWOP (fun s : WholeSite => s.1.property.1) k₀ hC hd
     (show (1 : ℝ) < 2 by norm_num) fun s hs => ?_
   by_cases hv : wholeValid ζ s
   · rcases hv with ⟨ha', hab, hb⟩
-    have hL : 0 ≤ (s.1.1.1 : ℝ) ^ 19 := by positivity
-    have hh : ((s.2.2.1 : ℝ) - s.2.1) * (s.1.1.1 : ℝ) ^ 19 ≤
-        2 * (4 * ((s.1.1.1 : ℝ) ^ 20) ^ (101 / 100 : ℝ)) := by
-      have hspan := hb.trans (whole_respLayers_bound s.1.2.1 hζ)
+    have hL : 0 ≤ (s.1.val.1 : ℝ) ^ 19 := by positivity
+    have hh : ((s.2.2.1 : ℝ) - s.2.1) * (s.1.val.1 : ℝ) ^ 19 ≤
+        2 * (4 * ((s.1.val.1 : ℝ) ^ 20) ^ (101 / 100 : ℝ)) := by
+      have hspan := hb.trans (whole_respLayers_bound s.1.property.1 hζ)
       have ha : (0 : ℝ) ≤ s.2.1 := by exact_mod_cast ha'
       exact (mul_le_mul_of_nonneg_right (sub_le_self _ ha) hL).trans
         (hspan.trans (le_mul_of_one_le_left (by positivity) (by norm_num)))
-    have hlog := zero_le_one.trans (ends_one_le_log s.1.2.1)
-    have ht := htail s.1.1.1 hs s.1.1.2 s.1.2.2 s.2.1 s.2.2.1 hab hh
-      ((s.2.2.2 0 : ℝ) - s.1.1.2 * (s.2.1 * (s.1.1.1 ^ 19))) _
+    have hlog := zero_le_one.trans (ends_one_le_log s.1.property.1)
+    have ht := htail s.1.val.1 hs s.1.val.2 s.1.property.2 s.2.1 s.2.2.1 hab hh
+      ((s.2.2.2 0 : ℝ) - s.1.val.2 * (s.2.1 * (s.1.val.1 ^ 19))) _
       (Real.rpow_nonneg hlog (2 / κ))
     rw [← Real.rpow_mul hlog, div_mul_cancel₀ _ hκ.ne'] at ht
     simpa only [wholeTestEvent, Set.compl_ofPred, (show wholeValid ζ s from ⟨ha', hab, hb⟩),
@@ -145,22 +145,22 @@ theorem whole_intervalTests_holdsWOP
       P {ω | ENNReal.ofReal s < intervalZ μ t h (k ^ 19) a b c u ε T ω} ≤
         ENNReal.ofReal (C * Real.exp (-d * s ^ κ))) :
     ∃ B : ℝ, 0 < B ∧
-    HoldsWOP P (fun q : {q : ℕ × ℝ // 2 ≤ q.1 ∧ |q.2| ≤ 5 / 4} => q.1.1 ^ 20) fun q =>
+    HoldsWOP P (fun q : {q : ℕ × ℝ // 2 ≤ q.1 ∧ |q.2| ≤ 5 / 4} => q.val.1 ^ 20) fun q =>
       {ω | ∀ (a b : ℤ), 0 ≤ a → a < b →
-        (b * (q.1.1 ^ 19) : ℝ) ≤ 2 * respLayers ζ q.1.1 * (q.1.1 ^ 19) →
-        ∀ y : ℤ, |(y : ℝ)| ≤ ((q.1.1 : ℝ) ^ 20) ^ 3 →
-        IntervalTests μ q.1.2 ((y : ℝ) - q.1.2 * (a * (q.1.1 ^ 19)))
-          (q.1.1 ^ 19) a b c u ε T (Real.log ((q.1.1 : ℝ) ^ 20) ^ B) ω} := by
+        (b * (q.val.1 ^ 19) : ℝ) ≤ 2 * respLayers ζ q.val.1 * (q.val.1 ^ 19) →
+        ∀ y : ℤ, |(y : ℝ)| ≤ ((q.val.1 : ℝ) ^ 20) ^ 3 →
+        IntervalTests μ q.val.2 ((y : ℝ) - q.val.2 * (a * (q.val.1 ^ 19)))
+          (q.val.1 ^ 19) a b c u ε T (Real.log ((q.val.1 : ℝ) ^ 20) ^ B) ω} := by
   classical
   have hE := whole_test_probability P μ hζ hC hd hκ k₀ htail
-  have hlen (q : WholeParameter) : 1 ≤ q.1.1 ^ 20 := one_le_pow₀ (by have := q.2.1; omega)
+  have hlen (q : WholeParameter) : 1 ≤ q.val.1 ^ 20 := one_le_pow₀ (by have := q.property.1; omega)
   have he := ends_holdsWOP_window hlen hE
   refine ⟨2 / κ, by positivity, he.mono ?_⟩
   intro q ω hω a b ha hab hb y hy
   simp only [Set.mem_iInter] at hω
-  have hm' := whole_test_mem_window q.2.1 hζ ha hab hb hy
+  have hm' := whole_test_mem_window q.property.1 hζ ha hab hb hy
   have hZ := hω (a, vtx b y) hm' (show wholeValid ζ (q, (a, vtx b y)) from ⟨ha, hab, hb⟩)
-  have hL : 1 ≤ q.1.1 ^ 19 := one_le_pow₀ (by have := q.2.1; omega)
-  exact intervalTests_of_intervalZ_le μ q.1.2 _ _ hL a b hab c u ε T hT ω _ hZ
+  have hL : 1 ≤ q.val.1 ^ 19 := one_le_pow₀ (by have := q.property.1; omega)
+  exact intervalTests_of_intervalZ_le μ q.val.2 _ _ hL a b hab c u ε T hT ω _ hZ
 
 end FPPCurvature

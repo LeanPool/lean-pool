@@ -308,7 +308,7 @@ theorem markerTypes_mem_choices (r : ℕ) (u : List α) (c : ℕ) :
     markerTypes W r u c ∈ typeChoices W r := by
   by_cases h : markerTypes W r u c = ∅
   · rw [h]; exact mem_insert_self _ _
-  · obtain ⟨τ, hτ⟩ := nonempty_iff_ne_empty.mpr h
+  · obtain ⟨τ, hτ⟩ := Finset.ne_empty_iff_nonempty.mp h
     obtain ⟨m, hm, _, he⟩ := mem_markerTypes.mp hτ
     have heq : markerTypes W r u c = {marker W r m} := by
       rw [he]
@@ -634,7 +634,7 @@ theorem le_card_mul_of_gaps (A : Finset ℕ) (E : ℕ) (h0 : 0 ∈ A) (hgap : �
       simp only [mem_insert, notMem_empty, or_false] at h0
       subst a
       simp
-    · have hne := nonempty_iff_ne_empty.mpr hem
+    · have hne := Finset.ne_empty_iff_nonempty.mp hem
       have h0A : 0 ∈ A := by
         rcases mem_insert.mp h0 with h | h
         · obtain ⟨x, hx⟩ := hne

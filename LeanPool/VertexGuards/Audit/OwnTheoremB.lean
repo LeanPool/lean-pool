@@ -245,7 +245,7 @@ theorem statement_of_main (M : VertexGuards.MainStatement) : Statement := by
       exact ⟨.inr ⟨k, i⟩, hj.trans hi⟩
   choose f hf using this
   classical
-  let T := G.attach.image fun g => f g.1 g.2
+  let T := G.attach.image fun g => f g.val g.property
   refine ⟨T.toLeft, T.toRight, ?_, ?_⟩
   · rw [Finset.card_toLeft_add_card_toRight]
     refine (Finset.card_image_le.trans_eq G.card_attach).trans (g2.trans_eq ?_)

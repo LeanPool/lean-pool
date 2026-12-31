@@ -33,8 +33,10 @@ omit [Fintype n] in
 lemma map_intCast_mul_mulVec (A : Matrix n m ℤ) (B : Matrix m N ℤ) (v : N → R) :
     (A * B).map (↑) *ᵥ v = A.map (↑) *ᵥ B.map (↑) *ᵥ v := by simp [← Int.coe_castRingHom]
 
-lemma leftInv_mulVec_mixedCartan {η} : (mixedCartan ..).2.choose.map (@Int.cast R _) *ᵥ (mixedCartan
-  n kp km).1.map (↑) *ᵥ η = η := by simp [↓← map_intCast_mul_mulVec, (mixedCartan ..).2.choose_spec]
+lemma leftInv_mulVec_mixedCartan {η} : (mixedCartan ..).hasLeftInv.choose.map (@Int.cast R _) *ᵥ
+    (mixedCartan
+  n kp km).matrix.map (↑) *ᵥ η = η := by
+  simp [↓← map_intCast_mul_mulVec, (mixedCartan ..).hasLeftInv.choose_spec]
 
 lemma norm_schur_mulVec_le (F : FitsRanks N n kp) {A : _ → Matrix n N L} (h : ∀ τ i j, ‖A τ i
   j‖ ≤ 1) v : ‖schur kp A *ᵥ v‖ ≤ ‖v‖ := one_mul ‖v‖ ▸ norm_mulVec_le (congr($(schur_map F
@@ -48,9 +50,9 @@ abbrev HasColumnsBelow n N [Fintype n] [Fintype N] (kp : Φ → _) := FitsRanks 
 /-- The bilinear product of vectors of weights kp, km: tensor their Schur images under the
 N-columns of g and the m-columns of g⁻ᵀ, then apply an integral left inverse of `mixedCartan`. -/
 noncomputable def cartanProduct (g : Φ → GL n R) :=
-  ((vecMulVecBilin ..).compl₁₂ (schur kp (g · |>.1.submatrix
-  id (ε ∘ inl))).mulVecLin (schur km fun τ ↦ (g τ)⁻¹.1ᵀ.submatrix id (ε ∘ inr)).mulVecLin).compr₂
-  (((mixedCartan ..).2.choose.map (↑)).mulVecLin ∘ₗ .pi fun p ↦ entryLinearMap _ _ p.1 p.2)
+  ((vecMulVecBilin ..).compl₁₂ (schur kp (g · |>.val.submatrix
+  id (ε ∘ inl))).mulVecLin (schur km fun τ ↦ (g τ)⁻¹.valᵀ.submatrix id (ε ∘ inr)).mulVecLin).compr₂
+  (((mixedCartan ..).hasLeftInv.choose.map (↑)).mulVecLin ∘ₗ .pi fun p ↦ entryLinearMap _ _ p.1 p.2)
 
 lemma HasColumnsBelow.schur_mul_schur (hN : HasColumnsBelow n N kp) (A : Φ → Matrix n N R) (B : Φ →
   Matrix N N R) :
@@ -66,7 +68,8 @@ lemma map_cartanProduct (y : WeylIndex N kp → ℂ) (η : WeylIndex m km → �
   f ∘ cartanProduct ε 1 y η = cartanProduct ε 1 (f ∘ y) (f ∘ η) :=
   funext (by simp_all [cartanProduct, ← mul_inclMatrix, ← map_inclMatrix f, schur_map, entrywise])
 
-lemma mixedCartan_mulVec_cartanProduct y η : (mixedCartan n kp km).1.map (↑) *ᵥ cartanProduct ε 1 y
+lemma mixedCartan_mulVec_cartanProduct y η : (mixedCartan n kp km).matrix.map (↑) *ᵥ cartanProduct ε
+    1 y
   η = (vecMulVec (schur _ (fun _ ↦ inclMatrix K (ε ∘ inl)) *ᵥ y) (schur _ (fun _ ↦
   inclMatrix K (ε ∘ inr)) *ᵥ η))ᵀ.vec := by exact congr($((ext_schur_weylEval (rowPos N) fun u y _ ↦
   ext_schur_weylEval (rowPos m) fun w η _ ↦ by
@@ -76,7 +79,8 @@ lemma mixedCartan_mulVec_cartanProduct y η : (mixedCartan n kp km).1.map (↑) 
     LinearMap.compr₂_apply, LinearMap.compl₁₂_apply, mulVecBilin_apply, vecMulVecBilin_apply_apply,
     LinearMap.coe_comp, Function.comp_apply]
   erw [(_ : LinearMap.pi _ _ = _), leftInv_mulVec_mixedCartan]
-  all_goals try rw [(mixedCartan ..).5 fun τ ↦ (by simp : IsUnit (reindex ε δ (fromBlocks (u τ) 0 0
+  all_goals try rw [(mixedCartan ..).intertwines fun τ ↦ (by
+  simp : IsUnit (reindex ε δ (fromBlocks (u τ) 0 0
     (w τ)ᵀ⁻¹))).unit, MixedCartanEmbedding.top]
   ext
   simp only [FitsRanks.refl, schurDetExp_self, schur_mulVec_weylEval_of_detExp_zero,
@@ -104,12 +108,12 @@ lemma weylNormSq_cartanProduct (y : WeylIndex N kp → ℂ) (η : WeylIndex m km
     : weylNormSq (cartanProduct ε 1 y η) = weylNormSq y * weylNormSq η := by
   have h := mixedCartan_mulVec_cartanProduct hN hm ε y η
   have adjoint :
-      ((mixedCartan n kp km).1.map (Int.cast : ℤ → ℂ))ᴴ =
-        ((mixedCartan n kp km).1ᵀ).map (Int.cast : ℤ → ℂ) := by
+      ((mixedCartan n kp km).matrix.map (Int.cast : ℤ → ℂ))ᴴ =
+        ((mixedCartan n kp km).matrixᵀ).map (Int.cast : ℤ → ℂ) := by
     ext i j
     simp
   have isometry := congrArg (fun M : Matrix _ _ ℤ ↦ M.map (Int.castRingHom ℂ))
-    (mixedCartan n kp km).3
+    (mixedCartan n kp km).gram_eq
   simp only [Int.coe_castRingHom, map_mul_intCast, ← adjoint] at isometry
   rw [show ((weylGram (fun _ : Φ ↦ n) kp ⊗ₖ weylGram (fun _ : Φ ↦ n) km).map
       (Int.cast : ℤ → ℂ)) = weylGramOver ⊗ₖ weylGramOver from

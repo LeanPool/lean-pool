@@ -160,105 +160,44 @@ theorem eventually_critical_pairOperator_word_contraction_with_bounds
         _ < 1 / 8 + 1 / 8 := add_lt_add_of_lt_of_le hsigK hratioK
         _ = 1 / 4 := by norm_num
     exact ⟨hMom, hsmall', by simpa [σ, D] using hcontraction⟩
-  have hgoodOps : ∀ᶠ N : ℕ in atTop,
-      (∀ I : ReplicaPartition h, I ≠ ⊥ →
-        ∀ L : ℕ, ∀ lam β : ℝ, 0 ≤ lam →
-        (∀ J : ReplicaPartition h, J ≠ ⊥ →
-          |replicaPartitionDisorderMoment β J| ≤ Polymer.sigmaSq β) →
-        Polymer.sigmaSq β * dampedOverlap lam L < 1 →
-        ∀ (s : Finset (LatticeConfiguration h)),
-        ∀ (f : LatticeConfiguration h → ℝ),
-          finiteLpNorm s 2 (finiteKernelApply s
-            (weightedKernel (replicaExponentialWeight 0)
-              (hattedInteractingReplicaKernelAbs L lam β I)) f) ≤
-            (1 + cI * (Polymer.sigmaSq β * dampedOverlap lam L /
-              (1 - Polymer.sigmaSq β * dampedOverlap lam L))) *
-              finiteLpNorm s 2 f) ∧
-      (∀ L : ℕ, ∀ s : Finset (LatticeConfiguration h),
-        ∀ I J : ReplicaPartition h, I ≠ ⊥ → J ≠ ⊥ → I ≠ J →
-        ∀ f : LatticeConfiguration h → ℝ,
-          finiteLpNorm s 2 (finiteKernelApply s
-            (weightedKernel (replicaExponentialWeight 0)
-              (hattedFreeReplicaKernel L I J)) f) ≤
-            4 * cQ * finiteLpNorm s 2 f) := by
-    filter_upwards [hgood] with N hgoodN
-    obtain ⟨hMom, hsmall, _⟩ := hgoodN
-    have hI : ∀ I : ReplicaPartition h, I ≠ ⊥ →
-        ∀ L : ℕ, ∀ lam β : ℝ, 0 ≤ lam →
-        (∀ J : ReplicaPartition h, J ≠ ⊥ →
-          |replicaPartitionDisorderMoment β J| ≤ Polymer.sigmaSq β) →
-        Polymer.sigmaSq β * dampedOverlap lam L < 1 →
-        ∀ (s : Finset (LatticeConfiguration h)),
-        ∀ (f : LatticeConfiguration h → ℝ),
-          finiteLpNorm s 2 (finiteKernelApply s
-            (weightedKernel (replicaExponentialWeight 0)
-              (hattedInteractingReplicaKernelAbs L lam β I)) f) ≤
-            (1 + cI * (Polymer.sigmaSq β * dampedOverlap lam L /
-              (1 - Polymer.sigmaSq β * dampedOverlap lam L))) *
-              finiteLpNorm s 2 f := by
-      intro I hI L lam β hlam hβ hsmall' s f
-      have hb := hIop 0 (by norm_num) L lam β hlam hβ hsmall' 2 (by norm_num)
-        s I hI f
-      simpa using hb
-    have hQ : ∀ L : ℕ, ∀ s : Finset (LatticeConfiguration h),
-        ∀ I J : ReplicaPartition h, I ≠ ⊥ → J ≠ ⊥ → I ≠ J →
-        ∀ f : LatticeConfiguration h → ℝ,
-          finiteLpNorm s 2 (finiteKernelApply s
-            (weightedKernel (replicaExponentialWeight 0)
-              (hattedFreeReplicaKernel L I J)) f) ≤
-            4 * cQ * finiteLpNorm s 2 f := by
-      intro L s I J hI hJ hIJ f
-      have hb := hQop 0 (by norm_num) L 2 (by norm_num) s I J hI hJ hIJ f
-      have heq : cQ * Real.exp (cQ * (0 : ℝ) ^ 2 * (L : ℝ)) * 2 *
-          (2 / (2 - 1 : ℝ)) = 4 * cQ := by
-        norm_num [Real.exp_zero]
-        ring
-      calc
-        _ ≤ cQ * Real.exp (cQ * (0 : ℝ) ^ 2 * (L : ℝ)) * 2 *
-            (2 / (2 - 1 : ℝ)) * finiteLpNorm s 2 f := hb
-        _ = 4 * cQ * finiteLpNorm s 2 f := by rw [heq]
-    exact ⟨hI, hQ⟩
-  have hcombined : ∀ᶠ N : ℕ in atTop,
-      ((∀ I : ReplicaPartition h, I ≠ ⊥ →
-        |replicaPartitionDisorderMoment (Critical2DKPZ.criticalBeta ϑ N) I| ≤
-          Polymer.sigmaSq (Critical2DKPZ.criticalBeta ϑ N)) ∧
-       Polymer.sigmaSq (Critical2DKPZ.criticalBeta ϑ N) *
-         dampedOverlap (lam / ((B * N : ℕ) : ℝ)) (B * N) < 1 ∧
-       (1 + cI * (Polymer.sigmaSq (Critical2DKPZ.criticalBeta ϑ N) *
-           dampedOverlap (lam / ((B * N : ℕ) : ℝ)) (B * N) /
-             (1 - Polymer.sigmaSq (Critical2DKPZ.criticalBeta ϑ N) *
-               dampedOverlap (lam / ((B * N : ℕ) : ℝ)) (B * N)))) *
-         Polymer.sigmaSq (Critical2DKPZ.criticalBeta ϑ N) *
-           (Fintype.card (CollisionPair h) : ℝ) * (4 * cQ) < 1 / 4) ∧
-      (∀ I : ReplicaPartition h, I ≠ ⊥ →
-        ∀ L : ℕ, ∀ lam β : ℝ, 0 ≤ lam →
-        (∀ J : ReplicaPartition h, J ≠ ⊥ →
-          |replicaPartitionDisorderMoment β J| ≤ Polymer.sigmaSq β) →
-        Polymer.sigmaSq β * dampedOverlap lam L < 1 →
-        ∀ (s : Finset (LatticeConfiguration h)),
-        ∀ (f : LatticeConfiguration h → ℝ),
-          finiteLpNorm s 2 (finiteKernelApply s
-            (weightedKernel (replicaExponentialWeight 0)
-              (hattedInteractingReplicaKernelAbs L lam β I)) f) ≤
-            (1 + cI * (Polymer.sigmaSq β * dampedOverlap lam L /
-              (1 - Polymer.sigmaSq β * dampedOverlap lam L))) *
-              finiteLpNorm s 2 f) ∧
-      (∀ L : ℕ, ∀ s : Finset (LatticeConfiguration h),
-        ∀ I J : ReplicaPartition h, I ≠ ⊥ → J ≠ ⊥ → I ≠ J →
-        ∀ f : LatticeConfiguration h → ℝ,
-          finiteLpNorm s 2 (finiteKernelApply s
-            (weightedKernel (replicaExponentialWeight 0)
-              (hattedFreeReplicaKernel L I J)) f) ≤
-            4 * cQ * finiteLpNorm s 2 f) := by
-    exact hgood.and hgoodOps
-  refine ⟨cI, cQ, lam, hcI, hcQ, hlam,
-    (eventually_atTop.1 hcombined).choose, ?_⟩
-  intro N hN
-  have hspec := (eventually_atTop.1 hcombined).choose_spec N hN
-  rcases hspec with ⟨hg, ho⟩
-  rcases hg with ⟨hm, hs, hc⟩
-  rcases ho with ⟨hi, hq⟩
-  exact ⟨hm, hs, hc, hi, hq⟩
+  have hI : ∀ I : ReplicaPartition h, I ≠ ⊥ →
+      ∀ L : ℕ, ∀ lam β : ℝ, 0 ≤ lam →
+      (∀ J : ReplicaPartition h, J ≠ ⊥ →
+        |replicaPartitionDisorderMoment β J| ≤ Polymer.sigmaSq β) →
+      Polymer.sigmaSq β * dampedOverlap lam L < 1 →
+      ∀ (s : Finset (LatticeConfiguration h)),
+      ∀ (f : LatticeConfiguration h → ℝ),
+        finiteLpNorm s 2 (finiteKernelApply s
+          (weightedKernel (replicaExponentialWeight 0)
+            (hattedInteractingReplicaKernelAbs L lam β I)) f) ≤
+          (1 + cI * (Polymer.sigmaSq β * dampedOverlap lam L /
+            (1 - Polymer.sigmaSq β * dampedOverlap lam L))) *
+            finiteLpNorm s 2 f := by
+    intro I hI L lam β hlam hβ hsmall' s f
+    have hb := hIop 0 (by norm_num) L lam β hlam hβ hsmall' 2 (by norm_num)
+      s I hI f
+    simpa using hb
+  have hQ : ∀ L : ℕ, ∀ s : Finset (LatticeConfiguration h),
+      ∀ I J : ReplicaPartition h, I ≠ ⊥ → J ≠ ⊥ → I ≠ J →
+      ∀ f : LatticeConfiguration h → ℝ,
+        finiteLpNorm s 2 (finiteKernelApply s
+          (weightedKernel (replicaExponentialWeight 0)
+            (hattedFreeReplicaKernel L I J)) f) ≤
+          4 * cQ * finiteLpNorm s 2 f := by
+    intro L s I J hI hJ hIJ f
+    have hb := hQop 0 (by norm_num) L 2 (by norm_num) s I J hI hJ hIJ f
+    have heq : cQ * Real.exp (cQ * (0 : ℝ) ^ 2 * (L : ℝ)) * 2 *
+        (2 / (2 - 1 : ℝ)) = 4 * cQ := by
+      norm_num [Real.exp_zero]
+      ring
+    calc
+      _ ≤ cQ * Real.exp (cQ * (0 : ℝ) ^ 2 * (L : ℝ)) * 2 *
+          (2 / (2 - 1 : ℝ)) * finiteLpNorm s 2 f := hb
+      _ = 4 * cQ * finiteLpNorm s 2 f := by rw [heq]
+  obtain ⟨N₀, hN₀spec⟩ := eventually_atTop.1 hgood
+  refine ⟨cI, cQ, lam, hcI, hcQ, hlam, N₀, fun N hN => ?_⟩
+  obtain ⟨hm, hs, hc⟩ := hN₀spec N hN
+  exact ⟨hm, hs, hc, hI, hQ⟩
 
 end Critical2DKPZ.SHF.Moments
 

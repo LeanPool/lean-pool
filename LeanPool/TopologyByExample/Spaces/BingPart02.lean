@@ -768,12 +768,12 @@ instance : MetacompactSpace Michael := by
   · intro x
     dsimp [A]
     split_ifs with h
-    · exact (isClopen_yes _).isOpen.preimage continuous_subtype_val
+    · exact (isClopen_yes _).isOpen.preimage continuous_subtypeVal
     · have he : (Subtype.val ⁻¹' {x.val} : Set Michael) = {x} := by
         ext y
         simp only [mem_preimage, mem_singleton_iff, Subtype.val_inj]
       rw [← he]
-      exact (isOpen_singleton_of_not_principal h).preimage continuous_subtype_val
+      exact (isOpen_singleton_of_not_principal h).preimage continuous_subtypeVal
   · intro x
     dsimp [A]
     split_ifs with h
@@ -890,7 +890,7 @@ theorem isGδ_michael (s : Set Michael) : IsGδ s := by
       · obtain ⟨n, hn⟩ := finite_mem_level hf
         exact hx n (Or.inr ⟨hxE, hn⟩)
   rw [he]
-  exact IsGδ.iInter_of_isOpen fun n ↦ (hc n).isOpen_compl.preimage continuous_subtype_val
+  exact IsGδ.iInter_of_isOpen fun n ↦ (hc n).isOpen_compl.preimage continuous_subtypeVal
 
 instance : PerfectlyNormalSpace Michael where
   closed_gdelta := fun {_} _ ↦ isGδ_michael _
@@ -978,7 +978,7 @@ theorem michael_not_firstCountableTopology : ¬ FirstCountableTopology Michael :
     push Not at hn
     exact not_countable_support_point 0 (hc.mono hn)
   have hn : (Subtype.val ⁻¹' yes q : Set Michael) ∈ 𝓝 (mPoint 0) :=
-    ((isClopen_yes q).isOpen.preimage continuous_subtype_val).mem_nhds hq
+    ((isClopen_yes q).isOpen.preimage continuous_subtypeVal).mem_nhds hq
   obtain ⟨n, -, hn⟩ := hU.toHasBasis.mem_iff.1 hn
   have hy := hn (hf n (truncate_mem_cyl (point 0) (f := f n) (Finset.Subset.refl _)))
   exact hqf (mem_iUnion.2 ⟨n, hy.2⟩)
@@ -1017,7 +1017,7 @@ theorem michael_isOpen_singleton_finite (f : Finset Coord) :
     ext x
     exact Subtype.val_inj
   rw [← he]
-  exact (isOpen_singleton_finite f).preimage continuous_subtype_val
+  exact (isOpen_singleton_finite f).preimage continuous_subtypeVal
 
 /-- The principal evaluations form a closed discrete subset of size continuum. -/
 theorem closed_discrete_continuum :
@@ -1030,8 +1030,8 @@ theorem closed_discrete_continuum :
 /-- The principal evaluations give the same obstruction in Michael's subspace. -/
 theorem michael_closed_discrete_continuum :
     ∃ s : Set Michael, IsClosed s ∧ IsDiscrete s ∧ 𝔠 ≤ #s := by
-  refine ⟨Subtype.val ⁻¹' range point, isClosed_principals.preimage continuous_subtype_val,
-    isDiscrete_principals.preimage continuous_subtype_val.continuousOn Subtype.val_injective, ?_⟩
+  refine ⟨Subtype.val ⁻¹' range point, isClosed_principals.preimage continuous_subtypeVal,
+    isDiscrete_principals.preimage continuous_subtypeVal.continuousOn Subtype.val_injective, ?_⟩
   rw [← mk_real]
   exact mk_le_of_injective
     (f := fun r ↦ (⟨mPoint r, mem_range_self _⟩ : Subtype.val ⁻¹' range point))
@@ -1090,7 +1090,7 @@ theorem not_perfectlyNormalSpace : ¬ PerfectlyNormalSpace Space := by
   exact not_isGδ_singleton_point 0 isClosed_singleton.isGδ
 
 instance : ScatteredSpace Michael :=
-  ScatteredSpace.of_injective Subtype.val_injective continuous_subtype_val
+  ScatteredSpace.of_injective Subtype.val_injective continuous_subtypeVal
 
 /-- Both examples have a principal point. -/
 instance : Nonempty Space := ⟨point 0⟩
@@ -1222,8 +1222,8 @@ theorem michael_not_extremallyDisconnected : ¬ ExtremallyDisconnected Michael :
   exact Set.disjoint_left.1
     (ExtremallyDisconnected.disjoint_closure_of_disjoint_isOpen
       (disjoint_colours.preimage Subtype.val)
-      ((isOpen_colour 0).preimage continuous_subtype_val)
-      ((isOpen_colour 1).preimage continuous_subtype_val))
+      ((isOpen_colour 0).preimage continuous_subtypeVal)
+      ((isOpen_colour 1).preimage continuous_subtypeVal))
     (mPoint_mem_closure_colour 0 0 (by decide)) (mPoint_mem_closure_colour 0 1 (by decide))
 
 end TopologyByExample.BingExampleG

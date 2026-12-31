@@ -60,7 +60,7 @@ private theorem CoveringComposition.exists_sheet_family {E X I : Type*} [Topolog
   let U : I → Set E := fun i ↦ Subtype.val '' {e : f ⁻¹' V | (H e).2 = i}
   refine ⟨V, hxV, hV, U, ?_, ?_, ?_, ?_⟩
   · intro i
-    apply hfV.isOpenMap_subtype_val
+    apply hfV.isOpenMap_subtypeVal
     exact (isOpen_discrete ({ i } : Set I)).preimage (continuous_snd.comp H.continuous)
   · intro i j hij
     apply Set.disjoint_left.mpr
@@ -85,7 +85,7 @@ private theorem CoveringComposition.exists_sheet_family {E X I : Type*} [Topolog
       · change (H (H.symm (⟨y, hy⟩, i))).2 = i
         simp
       · rw [← hH]
-        change (H (H.symm (⟨y, hy⟩, i))).1.1 = y
+        change (H (H.symm (⟨y, hy⟩, i))).1.val = y
         simp
   · ext e
     constructor
@@ -243,7 +243,7 @@ private def
     restrictedRetraction {A X : Type*} [TopologicalSpace A] [TopologicalSpace X] (r : C(X, A))
     (K : Set X) : C(K, A) where
   toFun x := r x
-  continuous_toFun := r.continuous.comp continuous_subtype_val
+  continuous_toFun := r.continuous.comp continuous_subtypeVal
 
 private theorem restrictedRetraction_comp_inclusion {A X : Type*} [TopologicalSpace A]
     [TopologicalSpace X] (i : C(A, X)) (r : C(X, A)) (hir : r.comp i = ContinuousMap.id A)
@@ -263,7 +263,7 @@ private def restrictedRetractionHomotopy {A X : Type*} [TopologicalSpace A] [Top
   toFun tx := ⟨H (tx.1, tx.2.val), hstable tx.1 tx.2.val tx.2.property⟩
   continuous_toFun :=
     (H.continuous.comp
-          (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))).subtype_mk
+          (continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd))).subtype_mk
       _
   map_zero_left x := Subtype.ext (H.map_zero_left x.val)
   map_one_left x := Subtype.ext (H.map_one_left x.val)
@@ -591,7 +591,7 @@ private instance
     TwoOpenTransition.totalMulAction {X G : Type*} [TopologicalSpace X] [TopologicalSpace G]
     [Group G] [DiscreteTopology G] (D : TwoOpenTransition X G) : MulAction G D.TotalSpace
     where
-  smul g p := ⟨p.proj, g * (show G from p.2)⟩
+  smul g p := ⟨p.proj, g * (show G from p.snd)⟩
   one_smul
     p := by
     rcases p with ⟨b, v⟩
@@ -651,7 +651,7 @@ private instance TwoOpenTransition.totalIsCancelSMul {X G : Type*} [TopologicalS
     IsCancelSMul G D.TotalSpace where
   right_cancel' g h p
     he := by
-    have he' := congrArg (fun q : D.TotalSpace => (q.2 : G)) he
+    have he' := congrArg (fun q : D.TotalSpace => (q.snd : G)) he
     exact mul_right_cancel he'
 
 private theorem TwoOpenTransition.proj_eq_iff_mem_orbit {X G : Type*} [TopologicalSpace X]

@@ -102,12 +102,12 @@ abbrev HolomorphicMap (U : TopologicalSpace.Opens E) (F : Type*)
 /-- Subtraction is uniformly continuous for the compact-open uniformity on holomorphic maps. -/
 instance (U : TopologicalSpace.Opens E) : IsUniformAddGroup (HolomorphicMap U F) where
   uniformContinuous_sub := by
-    apply isUniformEmbedding_subtype_val.uniformContinuous_iff.mpr
+    apply isUniformEmbedding_subtypeVal.uniformContinuous_iff.mpr
     apply ContinuousMap.isUniformEmbedding_toUniformOnFunIsCompact.uniformContinuous_iff.mpr
     have h : UniformContinuous (fun f : HolomorphicMap U F =>
         ContinuousMap.toUniformOnFunIsCompact f.val) :=
       ContinuousMap.isUniformEmbedding_toUniformOnFunIsCompact.uniformContinuous.comp
-        uniformContinuous_subtype_val
+        uniformContinuous_subtypeVal
     exact (h.comp uniformContinuous_fst).sub (h.comp uniformContinuous_snd)
 
 variable [CompleteSpace F]
@@ -144,7 +144,7 @@ omit [CompleteSpace F] in
 /-- Evaluation at a point is continuous in the compact-open topology. -/
 theorem continuous_holomorphicMap_eval (U : TopologicalSpace.Opens E) (z : U) :
     Continuous (fun f : HolomorphicMap U F => f.val z) :=
-  (continuous_eval_const z).comp continuous_subtype_val
+  (continuous_eval_const z).comp continuous_subtypeVal
 
 omit [CompleteSpace F] in
 /-- The inherited topology on holomorphic maps is precisely locally uniform convergence. -/
@@ -159,7 +159,7 @@ omit [CompleteSpace F] in
 @[expose] def holomorphicRestrict {U V : TopologicalSpace.Opens E} (hVU : V ≤ U)
     (f : HolomorphicMap U F) : HolomorphicMap V F := by
   let inc : C(V, U) := ⟨fun z => ⟨z, hVU z.property⟩,
-    continuous_subtype_val.subtype_mk _⟩
+    continuous_subtypeVal.subtype_mk _⟩
   refine ⟨f.val.comp inc, ?_⟩
   apply AnalyticOnNhd.congr V.isOpen (f.property.mono hVU)
   intro z hz
@@ -172,8 +172,8 @@ theorem continuous_holomorphicRestrict {U V : TopologicalSpace.Opens E}
     (hVU : V ≤ U) : Continuous (holomorphicRestrict (F := F) hVU) := by
   apply Continuous.subtype_mk
   exact (ContinuousMap.continuous_precomp
-    ⟨fun z : V => (⟨z, hVU z.property⟩ : U), continuous_subtype_val.subtype_mk _⟩).comp
-      continuous_subtype_val
+    ⟨fun z : V => (⟨z, hVU z.property⟩ : U), continuous_subtypeVal.subtype_mk _⟩).comp
+      continuous_subtypeVal
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 

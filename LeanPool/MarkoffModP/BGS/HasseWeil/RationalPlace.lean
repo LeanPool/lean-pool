@@ -41,11 +41,11 @@ abbrev RatFuncRationalFinitePlace :=
 coefficient space of polynomials of degree less than two. -/
 def ratFuncRationalFinitePlaceToDegreeLT :
     RatFuncRationalFinitePlace K → Polynomial.degreeLT K 2 := fun P => by
-  let r := finitePlaceNormalizedPrime P.1
+  let r := finitePlaceNormalizedPrime P.val
   refine ⟨(r : K[X]), Polynomial.mem_degreeLT.mpr ?_⟩
   have hr0 : (r : K[X]) ≠ 0 := r.property.1.ne_zero
   have hrDegree : (r : K[X]).natDegree = 1 := by
-    simpa only [ratFuncFinitePlaceDegree] using P.2
+    simpa only [ratFuncFinitePlaceDegree] using P.property
   rw [Polynomial.degree_eq_natDegree hr0, hrDegree]
   exact WithBot.coe_lt_coe.mpr (by omega)
 
@@ -53,10 +53,10 @@ theorem ratFuncRationalFinitePlaceToDegreeLT_injective :
     Function.Injective (ratFuncRationalFinitePlaceToDegreeLT K) := by
   intro P Q hPQ
   apply Subtype.ext
-  have hr : finitePlaceNormalizedPrime P.1 = finitePlaceNormalizedPrime Q.1 := by
+  have hr : finitePlaceNormalizedPrime P.val = finitePlaceNormalizedPrime Q.val := by
     apply Subtype.ext
     exact congrArg
-      (fun r : Polynomial.degreeLT K 2 => (r.1 : K[X])) hPQ
+      (fun r : Polynomial.degreeLT K 2 => (r.val : K[X])) hPQ
   simpa only [normalizedPrimeFinitePlace_finitePlaceNormalizedPrime] using
     congrArg (normalizedPrimeFinitePlace (K := K)) hr
 
@@ -149,8 +149,8 @@ def finiteExtensionRationalPlaceEquivSubtype :
       {P : FiniteExtensionPlace K L //
         finiteExtensionPlaceDegree K L P = 1} where
   toFun
-    | .inl P => ⟨.inl P.1, P.2⟩
-    | .inr P => ⟨.inr P.1, P.2⟩
+    | .inl P => ⟨.inl P.val, P.property⟩
+    | .inr P => ⟨.inr P.val, P.property⟩
   invFun
     | ⟨.inl Q, hQ⟩ => .inl ⟨Q, hQ⟩
     | ⟨.inr Q, hQ⟩ => .inr ⟨Q, hQ⟩
@@ -171,12 +171,12 @@ theorem finiteExtensionRationalPlaceCount_eq_natCard_subtype :
 omit [FiniteDimensional (RatFunc K) L] [Algebra.IsSeparable (RatFunc K) L] in
 private theorem rationalFinitePlace_baseDegree_eq_one
     (Q : FiniteExtensionRationalFinitePlace K L) :
-    ratFuncFinitePlaceDegree (HeightOneSpectrum.under K[X] Q.1) = 1 := by
+    ratFuncFinitePlaceDegree (HeightOneSpectrum.under K[X] Q.val) = 1 := by
   have hprod :
-      Q.1.asIdeal.inertiaDeg K[X] *
-          ratFuncFinitePlaceDegree (HeightOneSpectrum.under K[X] Q.1) = 1 := by
-    simpa only [finiteExtensionPlaceDegree] using Q.2
-  exact Nat.eq_one_of_dvd_one ⟨Q.1.asIdeal.inertiaDeg K[X], by
+      Q.val.asIdeal.inertiaDeg K[X] *
+          ratFuncFinitePlaceDegree (HeightOneSpectrum.under K[X] Q.val) = 1 := by
+    simpa only [finiteExtensionPlaceDegree] using Q.property
+  exact Nat.eq_one_of_dvd_one ⟨Q.val.asIdeal.inertiaDeg K[X], by
     simpa only [Nat.mul_comm] using hprod.symm⟩
 
 /-- A rational finite place determines a rational base place together with a
@@ -184,10 +184,10 @@ prime in its finite lying-over fiber. -/
 def rationalFinitePlaceToBaseFiber
     (Q : FiniteExtensionRationalFinitePlace K L) :
     Σ P : RatFuncRationalFinitePlace K,
-      P.1.asIdeal.primesOver (RatFuncFiniteIntegralClosure K L) :=
-  ⟨⟨HeightOneSpectrum.under K[X] Q.1,
+      P.val.asIdeal.primesOver (RatFuncFiniteIntegralClosure K L) :=
+  ⟨⟨HeightOneSpectrum.under K[X] Q.val,
       by exact rationalFinitePlace_baseDegree_eq_one K L Q⟩,
-    ⟨Q.1.asIdeal, Q.1.isPrime, ⟨rfl⟩⟩⟩
+    ⟨Q.val.asIdeal, Q.val.isPrime, ⟨rfl⟩⟩⟩
 
 omit [FiniteDimensional (RatFunc K) L] [Algebra.IsSeparable (RatFunc K) L] in
 theorem rationalFinitePlaceToBaseFiber_injective :
@@ -197,7 +197,7 @@ theorem rationalFinitePlaceToBaseFiber_injective :
   apply HeightOneSpectrum.ext
   have hIdeals := congrArg
     (fun z : Σ P : RatFuncRationalFinitePlace K,
-      P.1.asIdeal.primesOver (RatFuncFiniteIntegralClosure K L) => z.2.1) hQR
+      P.val.asIdeal.primesOver (RatFuncFiniteIntegralClosure K L) => z.2.val) hQR
   simpa only [rationalFinitePlaceToBaseFiber] using hIdeals
 
 /-- The degree-one finite places of a finite function field are finite over a
@@ -206,8 +206,8 @@ noncomputable instance finiteExtensionRationalFinitePlace_finite [Finite K] :
     Finite (FiniteExtensionRationalFinitePlace K L) := by
   let : Fintype (RatFuncRationalFinitePlace K) := Fintype.ofFinite _
   let (P : RatFuncRationalFinitePlace K) :
-      Fintype (P.1.asIdeal.primesOver (RatFuncFiniteIntegralClosure K L)) :=
-    Set.Finite.fintype (IsDedekindDomain.primesOver_finite P.1.asIdeal
+      Fintype (P.val.asIdeal.primesOver (RatFuncFiniteIntegralClosure K L)) :=
+    Set.Finite.fintype (IsDedekindDomain.primesOver_finite P.val.asIdeal
       (RatFuncFiniteIntegralClosure K L))
   exact Finite.of_injective (rationalFinitePlaceToBaseFiber K L)
     (rationalFinitePlaceToBaseFiber_injective K L)

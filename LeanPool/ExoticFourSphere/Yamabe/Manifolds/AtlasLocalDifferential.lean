@@ -51,7 +51,7 @@ theorem diff_right :
 
 /-- The diff equiv used in `LocalInverseWithin`, with type `E ≃L[ℝ] F`. -/
 def diffEquiv : E ≃L[ℝ] F :=
-  ContinuousLinearEquiv.equivOfInverse' (diffWithin f s x) (diffWithin g t (f x))
+  ContinuousLinearEquiv.ofContinuousLinearMap (diffWithin f s x) (diffWithin g t (f x))
     (ContinuousLinearMap.ext (h.diff_right ht))
     (ContinuousLinearMap.ext (h.diff_left hs))
 

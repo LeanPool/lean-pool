@@ -133,7 +133,7 @@ theorem ae_coarseGrainingErrorAtDepth_rebased_le_representative [NeZero d]
               openCubeSet (originCube d m) →
         Ch03.coarseGrainingHomogenizationErrorAtDepth (originCube d n)
             (parentRebasedFamily M L (n + 2) x z omega)
-            (scalarComparator (Annealed.sigmaBar M (n + 2)).2) (s / 3) 0 ≤
+            (scalarComparator (Annealed.sigmaBar M (n + 2)).property) (s / 3) 0 ≤
           Real.sqrt (offGridStabilityConst d (s / 6) (s / 8)) *
             ((3 : ℝ) ^ (2 * (s / 8)) *
               fluxCorrectedErrorRepresentative M L (n + 2)
@@ -144,12 +144,12 @@ theorem ae_coarseGrainingErrorAtDepth_rebased_le_representative [NeZero d]
   intro x m hgeom
   have hdepth := coarseGrainingHomogenizationErrorAtDepth_le (originCube d n)
     (parentRebasedFamily M L (n + 2) x z omega)
-    (scalarComparator (Annealed.sigmaBar M (n + 2)).2) (r := s / 3) (t := s / 6) 0
+    (scalarComparator (Annealed.sigmaBar M (n + 2)).property) (r := s / 3) (t := s / 6) 0
     (by linarith only [hs]) (by linarith only [hs])
   have hone : Real.rpow (3 : ℝ) (s / 6 * ((0 : ℕ) : ℝ)) = 1 := by
     norm_num
   rw [hone, one_mul] at hdepth
-  have hmat : (scalarComparator (d := d) (Annealed.sigmaBar M (n + 2)).2).matrix =
+  have hmat : (scalarComparator (d := d) (Annealed.sigmaBar M (n + 2)).property).matrix =
       isotropicComparatorMatrix (d := d) (Annealed.sigmaBar M (n + 2)) := by
     rw [scalarComparator_matrix, isotropicComparator_eq_scalarMatrix]
   rw [hmat] at hdepth
@@ -185,7 +185,7 @@ theorem ae_ellipticityRatio_rebased_le_representative [NeZero d] (M : ABKModel d
   intro x m hgeom
   have hs6 : (0 : ℝ) < s / 6 := by linarith only [hs]
   have hratio := max_ellipticityRatio_le_homogenizationError (d := d) (originCube d n)
-    (parentRebasedFamily M L (n + 2) x z omega) hs6 (Annealed.sigmaBar M (n + 2)).2
+    (parentRebasedFamily M L (n + 2) x z omega) hs6 (Annealed.sigmaBar M (n + 2)).property
   rw [← isotropicComparator_eq_scalarMatrix] at hratio
   have hnn : 0 ≤ Ch02.HomogenizationErrorOnCube (originCube d n) (s / 6) .infinity
       (.finite 2) (parentRebasedFamily M L (n + 2) x z omega)
@@ -294,7 +294,7 @@ theorem ae_forceBracket_rebased_le [NeZero d] (M : ABKModel d) (L n : ℤ) (z : 
               openCubeSet (originCube d m) →
         coarseGrainingForceBracket (originCube d n)
             (parentRebasedFamily M L (n + 2) x z omega)
-            (scalarComparator (Annealed.sigmaBar M (n + 2)).2) (s / 3) ≤
+            (scalarComparator (Annealed.sigmaBar M (n + 2)).property) (s / 3) ≤
           Real.sqrt (2 * (d : ℝ) *
                 ((Real.sqrt (offGridStabilityConst d (s / 6) (s / 8)) *
                     ((3 : ℝ) ^ (2 * (s / 8)) *
@@ -317,7 +317,7 @@ theorem ae_forceBracket_rebased_le [NeZero d] (M : ABKModel d) (L n : ℤ) (z : 
   intro x m hgeom
   set A : Ch03.CoeffFamily d := parentRebasedFamily M L (n + 2) x z omega with hAdef
   set sig : ℝ := (Annealed.sigmaBar M (n + 2) : ℝ) with hsigdef
-  have hsig : 0 < sig := (Annealed.sigmaBar M (n + 2)).2
+  have hsig : 0 < sig := (Annealed.sigmaBar M (n + 2)).property
   set Eb : ℝ := Real.sqrt (offGridStabilityConst d (s / 6) (s / 8)) *
       ((3 : ℝ) ^ (2 * (s / 8)) *
         fluxCorrectedErrorRepresentative M L (n + 2) ⟨s / 8, by linarith only [hs]⟩

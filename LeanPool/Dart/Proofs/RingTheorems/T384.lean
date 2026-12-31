@@ -62,7 +62,7 @@ theorem isSemisimpleRing_of_isDomain_of_injective [IsDomain R] (h : Module.Injec
     obtain ⟨g', hg'⟩ := hbaer (LinearMap.range f) e.symm.toLinearMap
     have hamem : a ∈ LinearMap.range f := ⟨1, by simp [hf]⟩
     have h1 := hg' a hamem
-    simp only [LinearEquiv.coe_coe] at h1
+    simp only [LinearEquiv.coe_toLinearMap] at h1
     have hval : e.symm ⟨a, hamem⟩ = 1 := by
       have hea : e 1 = ⟨a, hamem⟩ := by
         apply Subtype.ext

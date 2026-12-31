@@ -526,7 +526,7 @@ theorem exists_planeWeakSolution_of_nativeGalerkinLimit {a b : ℝ} (hab : a ≤
     (V : ℝ) (hV : 0 ≤ V) (hbv : ∀ t ∈ Set.Icc a b, ∀ x, ‖v t x‖ ≤ V)
     (K : ι → ℕ) (D : ℕ)
     (A : ∀ i j, ∀ d : AVRegularity.admissibleOrders K D i j, ℝ → Vec 2 →
-      (PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h j)) →L[ℝ]
+      (PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h j)) →L[ℝ]
         (PiLp 2 (fun _ : Fin 2 => h i)))
     (hAc : ∀ i j d, ∀ t ∈ Set.Icc a b, ContDiff ℝ (K i : ℕ) (A i j d t))
     (hAf : ∀ i j d, AVRegularity.coefficientSeminorm ρ (K i) a b (A i j d) ≠ ⊤)
@@ -538,7 +538,7 @@ theorem exists_planeWeakSolution_of_nativeGalerkinLimit {a b : ℝ} (hab : a ≤
     (g : ∀ i, ℝ → PlaneHk Set.univ (K i) (h i))
     (hg : ∀ i, Integrable (g i) (volume.restrict (Set.Icc a b)))
     (u : ℕ → C(Set.Icc a b, ProjectedFamily h))
-    (heq : ∀ N, ∀ t : Set.Icc a b, u N t = projectedInitial N f + ∫ s in a..t.1,
+    (heq : ∀ N, ∀ t : Set.Icc a b, u N t = projectedInitial N f + ∫ s in a..t.val,
       projectedOperator
         ((sourceProjectedCoefficients a b ρ hρ v hv V hV hbv K D A hAc hAf).reindex
           (clampPoint a b hab)) N ν s (extendCurve hab (u N) s) + projectedSource N F g s)
@@ -1112,7 +1112,7 @@ theorem exists_scalarSourceProjectedEvolution_with_uniformEnergy (ρ : ℝ) (hρ
     (hAm : ∀ i j d, Measurable (fun p : Set.Icc a b × Vec 2 =>
       planeChainCoefficient (geometryScalarData (h := h) 2 G) κ i j d p.1 p.2)) :
     ∃ u : C(Set.Icc a b, ProjectedFamily (fun p : Fin 1 × ι => h p.2)),
-      (∀ t : Set.Icc a b, u t = projectedInitial N f + ∫ s in a..t.1,
+      (∀ t : Set.Icc a b, u t = projectedInitial N f + ∫ s in a..t.val,
         projectedOperator
           ((sourceProjectedCoefficients a b ρ hρ v hv V hV hbv (fun p : Fin 1 × ι => κ p.1 p.2) 2
             (planeChainCoefficient (geometryScalarData (h := h) 2 G) κ) hC hA).reindex

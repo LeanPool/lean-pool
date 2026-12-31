@@ -43,7 +43,7 @@ private theorem rootVariance_eq (J : Finset ℝ) (x : J) :
     (2 : ℝ) * (|(x : ℝ) - 0| - Brownian.gridPredecessorDistance 0 J x)
   rw [sub_zero]
   exact Real.coe_toNNReal _ (by
-    have h := (Brownian.gridIncrementVariance 2 0 J x).property
+    have h := (Brownian.gridIncrementVariance 2 0 J x).val_nonneg
     change 0 ≤ ((2 : ℝ≥0) : ℝ) * (|(x : ℝ) - 0| - _) at h
     simpa using h)
 

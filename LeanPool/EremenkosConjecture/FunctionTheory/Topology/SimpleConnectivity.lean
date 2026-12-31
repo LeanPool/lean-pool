@@ -33,7 +33,7 @@ theorem isSimplyConnected_of_compact_connected_subsets {U : Set ℂ}
   apply simply_connected_iff_loops_nullhomotopic.mpr
   refine ⟨hpc, ?_⟩
   intro x γ
-  let p : Path (x : ℂ) (x : ℂ) := γ.map continuous_subtype_val
+  let p : Path (x : ℂ) (x : ℂ) := γ.map continuous_subtypeVal
   have hKc : IsCompact (range p) := isCompact_range p.continuous
   have hKn : IsConnected (range p) := isConnected_range p.continuous
   have hKU : range p ⊆ U := by
@@ -51,7 +51,7 @@ theorem isSimplyConnected_of_compact_connected_subsets {U : Set ℂ}
   have hq : Path.Homotopic q (Path.refl xv) :=
     SimplyConnectedSpace.paths_homotopic q (Path.refl xv)
   let ι : C(V, U) := ⟨fun z => ⟨z, hVU z.property⟩,
-    continuous_subtype_val.subtype_mk _⟩
+    continuous_subtypeVal.subtype_mk _⟩
   exact hq.map ι
 
 end FunctionTheory

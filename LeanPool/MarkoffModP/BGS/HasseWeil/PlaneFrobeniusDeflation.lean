@@ -44,7 +44,7 @@ def planeFirstInflateSubstitution (p : ℕ) :
 /-- The one-coordinate Frobenius expansion homomorphism. -/
 def planeFirstInflateHom (p : ℕ) :
     MvPolynomial (Fin 2) R →ₐ[R] MvPolynomial (Fin 2) R :=
-  bind₁ (planeFirstInflateSubstitution R p)
+  aeval (planeFirstInflateSubstitution R p)
 
 theorem planeFirstInflateHom_C (p : ℕ) (r : R) :
     planeFirstInflateHom R p (C r) = C r := by
@@ -107,7 +107,7 @@ theorem derivative_finSuccEquiv_eq_finSuccEquiv_pderiv_zero
       MvPolynomial.finSuccEquiv R 1 (pderiv 0 f) := by
   ext n m
   rw [Polynomial.coeff_derivative, mul_comm]
-  rw [← Nat.cast_succ, ← nsmul_eq_mul, coeff_smul,
+  rw [← Nat.cast_succ, ← nsmul_eq_mul, AddMonoidAlgebra.coeff_smul_apply,
     MvPolynomial.finSuccEquiv_coeff_coeff,
     MvPolynomial.finSuccEquiv_coeff_coeff,
     coeff_pderiv, nsmul_eq_mul, mul_comm]
@@ -157,8 +157,8 @@ theorem eval_planeFirstInflateHom
     (p : ℕ) (f : MvPolynomial (Fin 2) R) (x y : R) :
     eval ![x, y] (planeFirstInflateHom R p f) =
       eval ![x ^ p, y] f := by
-  change aeval ![x, y] (bind₁ (planeFirstInflateSubstitution R p) f) = _
-  rw [aeval_bind₁]
+  change aeval ![x, y] (aeval (planeFirstInflateSubstitution R p) f) = _
+  rw [comp_aeval_apply]
   apply congrArg (fun z : Fin 2 → R => aeval z f)
   funext i
   fin_cases i <;> simp [planeFirstInflateSubstitution]
@@ -178,8 +178,8 @@ theorem map_planeFirstInflateHom
     (f : MvPolynomial (Fin 2) R) :
     map φ (planeFirstInflateHom R p f) =
       planeFirstInflateHom S p (map φ f) := by
-  change map φ (bind₁ (planeFirstInflateSubstitution R p) f) = _
-  rw [map_bind₁]
+  change map φ (aeval (planeFirstInflateSubstitution R p) f) = _
+  rw [map_aeval_eq_aeval_map_map]
   congr 1
   ext i
   fin_cases i <;> simp [planeFirstInflateSubstitution]

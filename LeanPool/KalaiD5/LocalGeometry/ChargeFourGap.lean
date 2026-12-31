@@ -132,9 +132,9 @@ theorem not_signature_three_four_four_three_two (hX : PolytopeSet X)
       ← Nat.card_eq_fintype_card, hf3]
     norm_num
   have h0 := hY.finsum_ncard_extremePoints_ridges hYd
-  rw [hsum _ fun H ↦ by have := (hsq H.1 H.2).1; omega] at h0
+  rw [hsum _ fun H ↦ by have := (hsq H.val H.property).1; omega] at h0
   have h2 := hY.finsum_natCard_rank_three_ridges hYd
-  rw [hsum _ fun H ↦ by have := (hsq H.1 H.2).2; omega] at h2
+  rw [hsum _ fun H ↦ by have := (hsq H.val H.property).2; omega] at h2
   have hgY := hY.toricG2_eq_of_finrank_eq_four hYd
   rw [hvY, heY] at h0 h2 hgY
   have huY : charge Y = 4 := by omega

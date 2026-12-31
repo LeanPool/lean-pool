@@ -68,9 +68,9 @@ theorem nVecS_add_win_near (hh : ShellProfile h N)
   rw [← Finset.sum_add_distrib]
   refine Finset.sum_congr rfl fun kk _ => ?_
   by_cases hk : polyDeg N' kk < γ + 2
-  · have hk' : (multiDeg kk.1 : ℝ) < γ + 2 := hk
+  · have hk' : (multiDeg kk.val : ℝ) < γ + 2 := hk
     simp only [hk, ite_true]
-    rw [nCoeffS_add_win_near hh hc S₁ S₂ kk.1 hk' hN hM (hni kk.1 hk') hx, add_div, add_smul]
+    rw [nCoeffS_add_win_near hh hc S₁ S₂ kk.val hk' hN hM (hni kk.val hk') hx, add_div, add_smul]
   · simp [hk]
 
 theorem kGammaS_add_win_near (hh : ShellProfile h N)
@@ -106,7 +106,7 @@ theorem nVecS_smul_win_near (hh : ShellProfile h N)
   refine Finset.sum_congr rfl fun kk _ => ?_
   by_cases hk : polyDeg N' kk < γ + 2
   · simp only [hk, ite_true]
-    rw [nCoeffS_smul_win_near hh hc S c kk.1 hx, smul_smul, mul_div_assoc]
+    rw [nCoeffS_smul_win_near hh hc S c kk.val hx, smul_smul, mul_div_assoc]
   · simp [hk]
 
 theorem kGammaS_smul_win_near (hh : ShellProfile h N)

@@ -236,11 +236,11 @@ theorem speed {x y a b : Y} {t u : Fraction} (ha : Divides t x y a)
   · rw [dist_comm, abs_sub_comm]
     exact this hb ha (le_of_not_ge hle)
   rw [abs_of_nonpos (sub_nonpos.mpr hle)]
-  rcases u.2.1.eq_or_lt with hz | hp
-  · have he : t = u := Subtype.ext (le_antisymm hle (hz ▸ t.2.1))
+  rcases u.property.1.eq_or_lt with hz | hp
+  · have he : t = u := Subtype.ext (le_antisymm hle (hz ▸ t.property.1))
     subst t
     rw [h.unique ha hb, sub_self, neg_zero, zero_mul]
-  let v : Fraction := ⟨t.val / u.val, div_nonneg t.2.1 hp.le, (div_le_one hp).mpr hle⟩
+  let v : Fraction := ⟨t.val / u.val, div_nonneg t.property.1 hp.le, (div_le_one hp).mpr hle⟩
   have he : t.val = v.val * u.val := (div_mul_cancel₀ _ hp.ne').symm
   rw [(nested h s ha hb he).2, hb.1, he]
   ring
@@ -248,10 +248,10 @@ theorem speed {x y a b : Y} {t u : Fraction} (ha : Divides t x y a)
 include h in
 theorem Segments.radial (x y z : Y) {t u : Fraction} (hle : t.val ≤ u.val) :
     u.val * dist (s.pt t x y) (s.pt t x z) ≤ t.val * dist (s.pt u x y) (s.pt u x z) := by
-  rcases u.2.1.eq_or_lt with hz | hp
+  rcases u.property.1.eq_or_lt with hz | hp
   · rw [← hz, zero_mul]
-    exact mul_nonneg t.2.1 dist_nonneg
-  let v : Fraction := ⟨t.val / u.val, div_nonneg t.2.1 hp.le, (div_le_one hp).mpr hle⟩
+    exact mul_nonneg t.property.1 dist_nonneg
+  let v : Fraction := ⟨t.val / u.val, div_nonneg t.property.1 hp.le, (div_le_one hp).mpr hle⟩
   have he : t.val = v.val * u.val := (div_mul_cancel₀ _ hp.ne').symm
   have hv (w : Y) := nested h s (s.divides t x w) (s.divides u x w) he
   have hh := h v _ _ _ _ _ _ (hv y) (hv z)
@@ -280,7 +280,7 @@ include h s in
 private theorem double_excess (hm : MidpointBound Y) (x y z m : Y) (t : Fraction)
     (ht : Divides t x y m) (hle : t.val ≤ 1 / 2) :
     ∃ b u, Divides u x y b ∧ 2 * excess x y z m t ≤ excess x y z b u := by
-  let u : Fraction := ⟨2 * t.val, mul_nonneg (by norm_num) t.2.1, by linarith⟩
+  let u : Fraction := ⟨2 * t.val, mul_nonneg (by norm_num) t.property.1, by linarith⟩
   obtain ⟨b, hb⟩ := s u x y
   have he : t.val = half.val * u.val := by dsimp [u, half]; ring
   have hh := hm x b m (nested h s ht hb he) z
@@ -298,8 +298,8 @@ theorem MidpointBound.all (hm : MidpointBound Y) {x y m : Y} {t : Fraction}
   have hbd : BddAbove E := by
     refine ⟨(dist x y + dist x z) ^ 2 + dist x y ^ 2, ?_⟩
     rintro _ ⟨b, u, hb, rfl⟩
-    have hu := u.2.1
-    have hu' := sub_nonneg.mpr u.2.2
+    have hu := u.property.1
+    have hu' := sub_nonneg.mpr u.property.2
     have hd : dist b z ≤ dist x y + dist x z := by
       have := dist_triangle b x z
       rw [dist_comm b x, hb.1] at this
@@ -350,8 +350,10 @@ private theorem slide_le (hf : AffineSector F) (hb : Busemann Y)
   have heps : t.val * M ≤ ε := (le_div_iff₀ hM).mp (min_le_right _ _)
   let A := mix t a x
   let B := mix t b y
-  have hA : 0 ≤ A := add_nonneg (smul_nonneg (sub_nonneg.mpr t.2.2) ha) (smul_nonneg ht.le hx)
-  have hB : 0 ≤ B := add_nonneg (smul_nonneg (sub_nonneg.mpr t.2.2) hb') (smul_nonneg ht.le hy)
+  have hA : 0 ≤ A := add_nonneg (smul_nonneg (sub_nonneg.mpr t.property.2) ha)
+      (smul_nonneg ht.le hx)
+  have hB : 0 ≤ B := add_nonneg (smul_nonneg (sub_nonneg.mpr t.property.2) hb')
+      (smul_nonneg ht.le hy)
   have hh : mix t A B = mix t a y := by
     have eqb : b = a - x + y := by rw [show a - x + y = a - (x - y) by abel, ← he]; abel
     unfold A B mix
@@ -401,7 +403,8 @@ theorem AffineSector.seminorm (hf : AffineSector F) (hb : Busemann Y) :
   have hsmul (t : Fraction) (x : Coord) : p (t.val • x) = t.val * p x := by
     have h := (hf t (b x) (a x) (hb' x) (ha x)).1
     have hy : 0 ≤ mix t (b x) (a x) :=
-      add_nonneg (smul_nonneg (sub_nonneg.mpr t.2.2) (hb' x)) (smul_nonneg t.2.1 (ha x))
+      add_nonneg (smul_nonneg (sub_nonneg.mpr t.property.2) (hb' x)) (smul_nonneg t.property.1
+          (ha x))
     have he : mix t (b x) (a x) - b x = t.val • x := by
       rw [show t.val • x = t.val • (a x - b x) by rw [← heq]]
       unfold mix
@@ -737,7 +740,7 @@ def label : Index a d ≃ ↥(centers a d) :=
 
 open scoped Classical in
 /-- The value specified by `(label a d j).1`. -/
-def point (j : Index a d) : F := (label a d j).1
+def point (j : Index a d) : F := (label a d j).val
 
 open scoped Classical in
 /-- The indexed operation `(label a d).symm ⟨projection (a i) d, mem_image_of_mem (fun j =>
@@ -754,7 +757,7 @@ theorem point_inj : Function.Injective (point a d) :=
   Subtype.val_injective.comp (label a d).injective
 
 open scoped Classical in
-theorem point_mem (j : Index a d) : point a d j ∈ centers a d := (label a d j).2
+theorem point_mem (j : Index a d) : point a d j ∈ centers a d := (label a d j).property
 
 open scoped Classical in
 theorem at_block (j : Index a d) (i : A) :

@@ -50,10 +50,10 @@ theorem ncard_linkingEdges_le {S : Type*} [TopologicalSpace S]
     (linkingEdges G J μ w γ s t).ncard ≤ 2 * (longSeamEdges G J μ w).ncard := by
   have hlong : longSeamEdges G J μ w ⊆ J.E := fun _ he => he.1
   have : Finite (longSeamEdges G J μ w) := (J.finite_edges.subset hlong).to_subtype
-  have hleft := ncard_range_le_card (fun e : longSeamEdges G J μ w => γ e.1 '' Ioo 0 (s e))
-  have hright := ncard_range_le_card (fun e : longSeamEdges G J μ w => γ e.1 '' Ioo (t e) 1)
-  have hu := ncard_union_le (range fun e : longSeamEdges G J μ w => γ e.1 '' Ioo 0 (s e))
-    (range fun e : longSeamEdges G J μ w => γ e.1 '' Ioo (t e) 1)
+  have hleft := ncard_range_le_card (fun e : longSeamEdges G J μ w => γ e.val '' Ioo 0 (s e))
+  have hright := ncard_range_le_card (fun e : longSeamEdges G J μ w => γ e.val '' Ioo (t e) 1)
+  have hu := ncard_union_le (range fun e : longSeamEdges G J μ w => γ e.val '' Ioo 0 (s e))
+    (range fun e : longSeamEdges G J μ w => γ e.val '' Ioo (t e) 1)
   change (linkingEdges G J μ w γ s t).ncard ≤ _ at hu
   rw [Nat.card_coe_set_eq] at hleft hright
   omega
@@ -64,7 +64,7 @@ theorem L_edges_subset_short_union_linking {S : Type*} [TopologicalSpace S] [T2S
     {μ w : ℕ} (s t : longSeamEdges G J μ w → unitInterval)
     (W : longSeamEdges G J μ w → Set S)
     (hcuts : ∀ e, s e ∈ Ioo 0 1 ∧ t e ∈ Ioo 0 1 ∧ s e < t e ∧
-      W e = {γ e.1 (s e), γ e.1 (t e)})
+      W e = {γ e.val (s e), γ e.val (t e)})
     (hU : J'.U = J.U) (hV : J'.V = J.V ∪ ⋃ e, W e)
     (hLE : L.E = forestSeamEdges J' (centralEdges G J μ w γ s t)) :
     L.E ⊆ shortSeamEdges G J μ w ∪ linkingEdges G J μ w γ s t := by
@@ -88,7 +88,7 @@ theorem L_edge_ncard_le_two_mul_old_edges {S : Type*} [TopologicalSpace S] [T2Sp
     {μ w : ℕ} (s t : longSeamEdges G J μ w → unitInterval)
     (W : longSeamEdges G J μ w → Set S)
     (hcuts : ∀ e, s e ∈ Ioo 0 1 ∧ t e ∈ Ioo 0 1 ∧ s e < t e ∧
-      W e = {γ e.1 (s e), γ e.1 (t e)})
+      W e = {γ e.val (s e), γ e.val (t e)})
     (hU : J'.U = J.U) (hV : J'.V = J.V ∪ ⋃ e, W e)
     (hLE : L.E = forestSeamEdges J' (centralEdges G J μ w γ s t)) :
     L.E.ncard ≤ 2 * J.E.ncard := by

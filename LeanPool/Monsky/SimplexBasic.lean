@@ -295,10 +295,7 @@ lemma openHull_constant_rev {n : ℕ} {P : ℝ²} {f : Fin n → ℝ²}
   rcases eq_or_ne 0 n with hz | hn
   · intro i
     subst hz
-    by_contra h
-    unfold openHull at ho
-    rw [openSimplex_zero_empty] at ho
-    simp_all
+    exact i.elim0
   · by_contra hc; push Not at hc
     have hP : P ∈ openHull f := by
       rw [ho, Set.mem_singleton_iff]

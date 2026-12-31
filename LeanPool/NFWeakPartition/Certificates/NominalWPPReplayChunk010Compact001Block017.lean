@@ -26,12 +26,11 @@ open NFChoice.SemanticCore
 open NFChoice.ReplaySupport
 open NFChoice.Compiler.CompactSourceSyntax
 
-/-- Checked nominal proof certificate identified upstream as `g_coexg`. -/
+/-- Stage 1 of the certificate `gCoexg`, deriving `p0000` through `p0016`. -/
 @[expose]
-noncomputable def gCoexg (A : Class) (B : Class) (V : Class) (W : Class) :
-    Nominal.NPrf
-      (.imp (synWa (.classMem A V) (.classMem B W)) (.classMem (synCcom A B) (synCvv))) :=
-  by
+noncomputable def gCoexgStage1 (A B V : Class) {Result : Type}
+    (continuation : _ → _ → _ → _ → _ → Result) :=
+  show Result from by
   have p0000 := @gDfco1 A B
   have p0001 := @gVvex
   have p0003 := @gXpkex (synCvv) (synCvv) p0001 p0001
@@ -157,6 +156,13 @@ noncomputable def gCoexg (A : Class) (B : Class) (V : Class) (W : Class) :
                       (synCpw1 (synCpw1 (synC1c))))))))
             (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))))
       (synCpw1 (synCpw1 A)) (synCvv) (synCvv)
+  exact continuation p0000 p0008 p0012 p0015 p0016
+
+/-- Stage 2 of the certificate `gCoexg`, deriving `p0017` through `p0022`. -/
+@[expose]
+noncomputable def gCoexgStage2 (A B V W : Class) (p0012 : _) (p0015 : _) (p0016 : _) {Result : Type}
+    (continuation : _ → _ → Result) :=
+  show Result from by
   have p0017 :=
     @gSylancr (.classMem A V)
       (.classMem (synCin (synCxpk (synCvv) (synCxpk (synCvv) (synCvv))) (synCcompl
@@ -300,6 +306,13 @@ noncomputable def gCoexg (A : Class) (B : Class) (V : Class) (W : Class) :
                 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))))
           (synCpw1 (synCpw1 B))) (synCvv))
       p0012 p0020 p0021
+  exact continuation p0017 p0022
+
+/-- Stage 3 of the certificate `gCoexg`, deriving `p0023` through `p0024`. -/
+@[expose]
+noncomputable def gCoexgStage3 (A B V W : Class) (p0017 : _) (p0022 : _) {Result : Type}
+    (continuation : _ → Result) :=
+  show Result from by
   have p0023 :=
     @gCokexg
       (synCimak (synCin (synCxpk (synCvv) (synCxpk (synCvv) (synCvv))) (synCcompl
@@ -461,6 +474,12 @@ noncomputable def gCoexg (A : Class) (B : Class) (V : Class) (W : Class) :
                   (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))))
             (synCpw1 (synCpw1 B)))) (synCvv))
       (.classMem B W) p0017 p0022 p0023
+  exact continuation p0024
+
+/-- Stage 4 of the certificate `gCoexg`, deriving `p0025`. -/
+@[expose]
+noncomputable def gCoexgStage4 (A B : Class) {Result : Type} (continuation : _ → Result) :=
+  show Result from by
   have p0025 :=
     @gImakexg
       (synCin (synCxpk (synCxpk (synCvv) (synCvv)) (synCvv)) (synCcnvk (synCcompl
@@ -541,6 +560,13 @@ noncomputable def gCoexg (A : Class) (B : Class) (V : Class) (W : Class) :
                 (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))))
           (synCpw1 (synCpw1 B))))
       (synCvv) (synCvv)
+  exact continuation p0025
+
+/-- Stage 5 of the certificate `gCoexg`, deriving `p0026`. -/
+@[expose]
+noncomputable def gCoexgStage5 (A B V W : Class) (p0008 : _) (p0024 : _) (p0025 : _) {Result : Type}
+    (continuation : _ → Result) :=
+  show Result from by
   have p0026 :=
     @gSylancr (synWa (.classMem A V) (.classMem B W))
       (.classMem (synCin (synCxpk (synCxpk (synCvv) (synCvv)) (synCvv)) (synCcnvk
@@ -702,6 +728,13 @@ noncomputable def gCoexg (A : Class) (B : Class) (V : Class) (W : Class) :
                     (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))))
               (synCpw1 (synCpw1 B))))) (synCvv))
       p0008 p0024 p0025
+  exact continuation p0026
+
+/-- Stage 6 of the certificate `gCoexg`, deriving `p0027` through `p0029`. -/
+@[expose]
+noncomputable def gCoexgStage6 (A B V W : Class) (p0026 : _) {Result : Type}
+    (continuation : _ → Result) :=
+  show Result from by
   have p0027 :=
     @gUni1exg
       (synCimak (synCin (synCxpk (synCxpk (synCvv) (synCvv)) (synCvv)) (synCcnvk
@@ -866,240 +899,14 @@ noncomputable def gCoexg (A : Class) (B : Class) (V : Class) (W : Class) :
               (synCpw1 (synCpw1 B))))))
       (synCvv)
   have p0029 :=
-    @gN3syl (synWa (.classMem A V) (.classMem B W))
-      (.classMem (synCimak (synCin (synCxpk (synCxpk (synCvv) (synCvv)) (synCvv))
-            (synCcnvk (synCcompl (synCimak
-                  (synCsymdif (synCins3k (synCsik (synCsik (synCssetk)))) (synCins2k
-                      (synCun (synCins3k (synCcomk (synCssetk) (synCsik (synCcnvk
-                                (synCimagek (synCun (synCin (synCimagek (synCimak (synCdif
-        (synCins3k (synCcompl (synCimak (synCin (synCins3k (synCssetk))
-        (synCins2k (synCssetk))) (synCpw1 (synCpw1 (synC1c)))))) (synCimak (synCsymdif
-        (synCins2k (synCins2k (synCssetk))) (synCun (synCins2k (synCins3k (synCssetk)))
-        (synCins3k (synCsik (synCsik (synCssetk)))))) (synCpw1 (synCpw1
-        (synCpw1 (synCpw1 (synC1c))))))) (synCpw1 (synCpw1 (synC1c)))))
-                                      (synCxpk (synCnnc) (synCvv))) (synCin (synCidk)
-                                      (synCxpk (synCcompl (synCnnc)) (synCvv)))))))))
-                        (synCins2k (synCimak (synCin (synCins2k (synCssetk)) (synCins3k
-                                (synCsik (synCcompl (synCimak
-                                      (synCsymdif (synCins2k (synCssetk)) (synCins3k
-        (synCun (synCcomk (synCcnvk (synCimagek (synCun (synCin (synCimagek (synCimak
-        (synCdif (synCins3k (synCcompl (synCimak (synCin (synCins3k (synCssetk))
-        (synCins2k (synCssetk))) (synCpw1 (synCpw1 (synC1c)))))) (synCimak (synCsymdif
-        (synCins2k (synCins2k (synCssetk))) (synCun (synCins2k (synCins3k (synCssetk)))
-        (synCins3k (synCsik (synCsik (synCssetk)))))) (synCpw1 (synCpw1 (synCpw1
-        (synCpw1 (synC1c))))))) (synCpw1 (synCpw1 (synC1c)))))
-        (synCxpk (synCnnc) (synCvv))) (synCin (synCidk) (synCxpk (synCcompl (synCnnc))
-        (synCvv)))))) (synCssetk)) (synCxpk (synCsn (synCsn (synC0c))) (synCvv)))))
-                                      (synCpw1 (synCpw1 (synC1c))))))))
-                            (synCpw1 (synCpw1 (synC1c))))))))
-                  (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))))) (synCcomk
-            (synCimak (synCin (synCxpk (synCvv) (synCxpk (synCvv) (synCvv))) (synCcompl
-                  (synCimak (synCsymdif (synCins3k (synCsik (synCsik (synCssetk))))
-                      (synCins2k (synCun (synCins3k (synCcomk (synCssetk) (synCsik
-                                (synCcnvk (synCimagek (synCun (synCin (synCimagek
-        (synCimak (synCdif (synCins3k (synCcompl (synCimak
-        (synCin (synCins3k (synCssetk)) (synCins2k (synCssetk)))
-        (synCpw1 (synCpw1 (synC1c)))))) (synCimak (synCsymdif
-        (synCins2k (synCins2k (synCssetk))) (synCun (synCins2k (synCins3k (synCssetk)))
-        (synCins3k (synCsik (synCsik (synCssetk)))))) (synCpw1 (synCpw1
-        (synCpw1 (synCpw1 (synC1c))))))) (synCpw1 (synCpw1 (synC1c)))))
-                                        (synCxpk (synCnnc) (synCvv))) (synCin (synCidk)
-                                        (synCxpk (synCcompl (synCnnc)) (synCvv)))))))))
-                          (synCins2k (synCimak (synCin (synCins2k (synCssetk)) (synCins3k
-                                  (synCsik (synCcompl (synCimak
-                                        (synCsymdif (synCins2k (synCssetk)) (synCins3k
-        (synCun (synCcomk (synCcnvk (synCimagek (synCun (synCin (synCimagek (synCimak
-        (synCdif (synCins3k (synCcompl (synCimak (synCin (synCins3k (synCssetk))
-        (synCins2k (synCssetk))) (synCpw1 (synCpw1 (synC1c)))))) (synCimak (synCsymdif
-        (synCins2k (synCins2k (synCssetk))) (synCun (synCins2k (synCins3k (synCssetk)))
-        (synCins3k (synCsik (synCsik (synCssetk)))))) (synCpw1 (synCpw1 (synCpw1
-        (synCpw1 (synC1c))))))) (synCpw1 (synCpw1 (synC1c)))))
-        (synCxpk (synCnnc) (synCvv))) (synCin (synCidk) (synCxpk (synCcompl (synCnnc))
-        (synCvv)))))) (synCssetk)) (synCxpk (synCsn (synCsn (synC0c))) (synCvv)))))
-                                        (synCpw1 (synCpw1 (synC1c))))))))
-                              (synCpw1 (synCpw1 (synC1c))))))))
-                    (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))))
-              (synCpw1 (synCpw1 A))) (synCimak
-              (synCin (synCxpk (synCvv) (synCxpk (synCvv) (synCvv))) (synCcompl
-                  (synCimak (synCsymdif (synCins3k (synCsik (synCsik (synCssetk))))
-                      (synCins2k (synCun (synCins3k (synCcomk (synCssetk) (synCsik
-                                (synCcnvk (synCimagek (synCun (synCin (synCimagek
-        (synCimak (synCdif (synCins3k (synCcompl (synCimak
-        (synCin (synCins3k (synCssetk)) (synCins2k (synCssetk)))
-        (synCpw1 (synCpw1 (synC1c)))))) (synCimak (synCsymdif
-        (synCins2k (synCins2k (synCssetk))) (synCun (synCins2k (synCins3k (synCssetk)))
-        (synCins3k (synCsik (synCsik (synCssetk)))))) (synCpw1 (synCpw1
-        (synCpw1 (synCpw1 (synC1c))))))) (synCpw1 (synCpw1 (synC1c)))))
-                                        (synCxpk (synCnnc) (synCvv))) (synCin (synCidk)
-                                        (synCxpk (synCcompl (synCnnc)) (synCvv)))))))))
-                          (synCins2k (synCimak (synCin (synCins2k (synCssetk)) (synCins3k
-                                  (synCsik (synCcompl (synCimak
-                                        (synCsymdif (synCins2k (synCssetk)) (synCins3k
-        (synCun (synCcomk (synCcnvk (synCimagek (synCun (synCin (synCimagek (synCimak
-        (synCdif (synCins3k (synCcompl (synCimak (synCin (synCins3k (synCssetk))
-        (synCins2k (synCssetk))) (synCpw1 (synCpw1 (synC1c)))))) (synCimak (synCsymdif
-        (synCins2k (synCins2k (synCssetk))) (synCun (synCins2k (synCins3k (synCssetk)))
-        (synCins3k (synCsik (synCsik (synCssetk)))))) (synCpw1 (synCpw1 (synCpw1
-        (synCpw1 (synC1c))))))) (synCpw1 (synCpw1 (synC1c)))))
-        (synCxpk (synCnnc) (synCvv))) (synCin (synCidk) (synCxpk (synCcompl (synCnnc))
-        (synCvv)))))) (synCssetk)) (synCxpk (synCsn (synCsn (synC0c))) (synCvv)))))
-                                        (synCpw1 (synCpw1 (synC1c))))))))
-                              (synCpw1 (synCpw1 (synC1c))))))))
-                    (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))))
-              (synCpw1 (synCpw1 B))))) (synCvv))
-      (.classMem (synCuni1 (synCimak
-            (synCin (synCxpk (synCxpk (synCvv) (synCvv)) (synCvv)) (synCcnvk (synCcompl
-                  (synCimak (synCsymdif (synCins3k (synCsik (synCsik (synCssetk))))
-                      (synCins2k (synCun (synCins3k (synCcomk (synCssetk) (synCsik
-                                (synCcnvk (synCimagek (synCun (synCin (synCimagek
-        (synCimak (synCdif (synCins3k (synCcompl (synCimak
-        (synCin (synCins3k (synCssetk)) (synCins2k (synCssetk)))
-        (synCpw1 (synCpw1 (synC1c)))))) (synCimak (synCsymdif
-        (synCins2k (synCins2k (synCssetk))) (synCun (synCins2k (synCins3k (synCssetk)))
-        (synCins3k (synCsik (synCsik (synCssetk)))))) (synCpw1 (synCpw1
-        (synCpw1 (synCpw1 (synC1c))))))) (synCpw1 (synCpw1 (synC1c)))))
-                                        (synCxpk (synCnnc) (synCvv))) (synCin (synCidk)
-                                        (synCxpk (synCcompl (synCnnc)) (synCvv)))))))))
-                          (synCins2k (synCimak (synCin (synCins2k (synCssetk)) (synCins3k
-                                  (synCsik (synCcompl (synCimak
-                                        (synCsymdif (synCins2k (synCssetk)) (synCins3k
-        (synCun (synCcomk (synCcnvk (synCimagek (synCun (synCin (synCimagek (synCimak
-        (synCdif (synCins3k (synCcompl (synCimak (synCin (synCins3k (synCssetk))
-        (synCins2k (synCssetk))) (synCpw1 (synCpw1 (synC1c)))))) (synCimak (synCsymdif
-        (synCins2k (synCins2k (synCssetk))) (synCun (synCins2k (synCins3k (synCssetk)))
-        (synCins3k (synCsik (synCsik (synCssetk)))))) (synCpw1 (synCpw1 (synCpw1
-        (synCpw1 (synC1c))))))) (synCpw1 (synCpw1 (synC1c)))))
-        (synCxpk (synCnnc) (synCvv))) (synCin (synCidk) (synCxpk (synCcompl (synCnnc))
-        (synCvv)))))) (synCssetk)) (synCxpk (synCsn (synCsn (synC0c))) (synCvv)))))
-                                        (synCpw1 (synCpw1 (synC1c))))))))
-                              (synCpw1 (synCpw1 (synC1c))))))))
-                    (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))))) (synCcomk
-              (synCimak (synCin (synCxpk (synCvv) (synCxpk (synCvv) (synCvv)))
-                  (synCcompl (synCimak
-                      (synCsymdif (synCins3k (synCsik (synCsik (synCssetk)))) (synCins2k
-                          (synCun (synCins3k (synCcomk (synCssetk) (synCsik (synCcnvk
-                                    (synCimagek (synCun (synCin (synCimagek (synCimak
-        (synCdif (synCins3k (synCcompl (synCimak (synCin (synCins3k (synCssetk))
-        (synCins2k (synCssetk))) (synCpw1 (synCpw1 (synC1c)))))) (synCimak (synCsymdif
-        (synCins2k (synCins2k (synCssetk))) (synCun (synCins2k (synCins3k (synCssetk)))
-        (synCins3k (synCsik (synCsik (synCssetk)))))) (synCpw1 (synCpw1
-        (synCpw1 (synCpw1 (synC1c))))))) (synCpw1 (synCpw1 (synC1c)))))
-        (synCxpk (synCnnc) (synCvv))) (synCin (synCidk) (synCxpk (synCcompl (synCnnc))
-        (synCvv))))))))) (synCins2k (synCimak (synCin (synCins2k (synCssetk)) (synCins3k
-                                    (synCsik (synCcompl (synCimak
-        (synCsymdif (synCins2k (synCssetk)) (synCins3k (synCun (synCcomk (synCcnvk
-        (synCimagek (synCun (synCin (synCimagek (synCimak (synCdif (synCins3k (synCcompl
-        (synCimak (synCin (synCins3k (synCssetk)) (synCins2k (synCssetk))) (synCpw1
-        (synCpw1 (synC1c)))))) (synCimak (synCsymdif (synCins2k (synCins2k (synCssetk)))
-        (synCun (synCins2k (synCins3k (synCssetk))) (synCins3k (synCsik (synCsik
-        (synCssetk)))))) (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))) (synCpw1
-        (synCpw1 (synC1c))))) (synCxpk (synCnnc) (synCvv))) (synCin (synCidk) (synCxpk
-        (synCcompl (synCnnc)) (synCvv)))))) (synCssetk))
-        (synCxpk (synCsn (synCsn (synC0c))) (synCvv)))))
-        (synCpw1 (synCpw1 (synC1c)))))))) (synCpw1 (synCpw1 (synC1c))))))))
-                      (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))))
-                (synCpw1 (synCpw1 A))) (synCimak
-                (synCin (synCxpk (synCvv) (synCxpk (synCvv) (synCvv))) (synCcompl
-                    (synCimak (synCsymdif (synCins3k (synCsik (synCsik (synCssetk))))
-                        (synCins2k (synCun (synCins3k (synCcomk (synCssetk) (synCsik
-                                  (synCcnvk (synCimagek (synCun (synCin (synCimagek
-        (synCimak (synCdif (synCins3k (synCcompl (synCimak
-        (synCin (synCins3k (synCssetk)) (synCins2k (synCssetk)))
-        (synCpw1 (synCpw1 (synC1c)))))) (synCimak (synCsymdif
-        (synCins2k (synCins2k (synCssetk))) (synCun (synCins2k (synCins3k (synCssetk)))
-        (synCins3k (synCsik (synCsik (synCssetk)))))) (synCpw1 (synCpw1
-        (synCpw1 (synCpw1 (synC1c))))))) (synCpw1 (synCpw1 (synC1c)))))
-        (synCxpk (synCnnc) (synCvv))) (synCin (synCidk) (synCxpk (synCcompl (synCnnc))
-        (synCvv))))))))) (synCins2k (synCimak (synCin (synCins2k (synCssetk)) (synCins3k
-                                    (synCsik (synCcompl (synCimak
-        (synCsymdif (synCins2k (synCssetk)) (synCins3k (synCun (synCcomk (synCcnvk
-        (synCimagek (synCun (synCin (synCimagek (synCimak (synCdif (synCins3k (synCcompl
-        (synCimak (synCin (synCins3k (synCssetk)) (synCins2k (synCssetk))) (synCpw1
-        (synCpw1 (synC1c)))))) (synCimak (synCsymdif (synCins2k (synCins2k (synCssetk)))
-        (synCun (synCins2k (synCins3k (synCssetk))) (synCins3k (synCsik (synCsik
-        (synCssetk)))))) (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))) (synCpw1
-        (synCpw1 (synC1c))))) (synCxpk (synCnnc) (synCvv))) (synCin (synCidk) (synCxpk
-        (synCcompl (synCnnc)) (synCvv)))))) (synCssetk))
-        (synCxpk (synCsn (synCsn (synC0c))) (synCvv)))))
-        (synCpw1 (synCpw1 (synC1c)))))))) (synCpw1 (synCpw1 (synC1c))))))))
-                      (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))))
-                (synCpw1 (synCpw1 B)))))) (synCvv))
-      (.classMem (synCuni1 (synCuni1 (synCimak
-              (synCin (synCxpk (synCxpk (synCvv) (synCvv)) (synCvv)) (synCcnvk
-                  (synCcompl (synCimak
-                      (synCsymdif (synCins3k (synCsik (synCsik (synCssetk)))) (synCins2k
-                          (synCun (synCins3k (synCcomk (synCssetk) (synCsik (synCcnvk
-                                    (synCimagek (synCun (synCin (synCimagek (synCimak
-        (synCdif (synCins3k (synCcompl (synCimak (synCin (synCins3k (synCssetk))
-        (synCins2k (synCssetk))) (synCpw1 (synCpw1 (synC1c)))))) (synCimak (synCsymdif
-        (synCins2k (synCins2k (synCssetk))) (synCun (synCins2k (synCins3k (synCssetk)))
-        (synCins3k (synCsik (synCsik (synCssetk)))))) (synCpw1 (synCpw1
-        (synCpw1 (synCpw1 (synC1c))))))) (synCpw1 (synCpw1 (synC1c)))))
-        (synCxpk (synCnnc) (synCvv))) (synCin (synCidk) (synCxpk (synCcompl (synCnnc))
-        (synCvv))))))))) (synCins2k (synCimak (synCin (synCins2k (synCssetk)) (synCins3k
-                                    (synCsik (synCcompl (synCimak
-        (synCsymdif (synCins2k (synCssetk)) (synCins3k (synCun (synCcomk (synCcnvk
-        (synCimagek (synCun (synCin (synCimagek (synCimak (synCdif (synCins3k (synCcompl
-        (synCimak (synCin (synCins3k (synCssetk)) (synCins2k (synCssetk))) (synCpw1
-        (synCpw1 (synC1c)))))) (synCimak (synCsymdif (synCins2k (synCins2k (synCssetk)))
-        (synCun (synCins2k (synCins3k (synCssetk))) (synCins3k (synCsik (synCsik
-        (synCssetk)))))) (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))) (synCpw1
-        (synCpw1 (synC1c))))) (synCxpk (synCnnc) (synCvv))) (synCin (synCidk) (synCxpk
-        (synCcompl (synCnnc)) (synCvv)))))) (synCssetk))
-        (synCxpk (synCsn (synCsn (synC0c))) (synCvv)))))
-        (synCpw1 (synCpw1 (synC1c)))))))) (synCpw1 (synCpw1 (synC1c))))))))
-                      (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))))) (synCcomk
-                (synCimak (synCin (synCxpk (synCvv) (synCxpk (synCvv) (synCvv)))
-                    (synCcompl (synCimak
-                        (synCsymdif (synCins3k (synCsik (synCsik (synCssetk)))) (synCins2k
-                            (synCun (synCins3k (synCcomk (synCssetk) (synCsik (synCcnvk
-                                      (synCimagek (synCun (synCin (synCimagek (synCimak
-        (synCdif (synCins3k (synCcompl (synCimak (synCin (synCins3k (synCssetk))
-        (synCins2k (synCssetk))) (synCpw1 (synCpw1 (synC1c)))))) (synCimak (synCsymdif
-        (synCins2k (synCins2k (synCssetk))) (synCun (synCins2k (synCins3k (synCssetk)))
-        (synCins3k (synCsik (synCsik (synCssetk)))))) (synCpw1 (synCpw1 (synCpw1
-        (synCpw1 (synC1c))))))) (synCpw1 (synCpw1 (synC1c)))))
-        (synCxpk (synCnnc) (synCvv))) (synCin (synCidk) (synCxpk (synCcompl (synCnnc))
-        (synCvv))))))))) (synCins2k (synCimak (synCin (synCins2k (synCssetk)) (synCins3k
-                                      (synCsik (synCcompl (synCimak
-        (synCsymdif (synCins2k (synCssetk)) (synCins3k (synCun (synCcomk (synCcnvk
-        (synCimagek (synCun (synCin (synCimagek (synCimak (synCdif (synCins3k (synCcompl
-        (synCimak (synCin (synCins3k (synCssetk)) (synCins2k (synCssetk))) (synCpw1
-        (synCpw1 (synC1c)))))) (synCimak (synCsymdif (synCins2k (synCins2k (synCssetk)))
-        (synCun (synCins2k (synCins3k (synCssetk))) (synCins3k (synCsik (synCsik
-        (synCssetk)))))) (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))) (synCpw1
-        (synCpw1 (synC1c))))) (synCxpk (synCnnc) (synCvv))) (synCin (synCidk) (synCxpk
-        (synCcompl (synCnnc)) (synCvv)))))) (synCssetk))
-        (synCxpk (synCsn (synCsn (synC0c))) (synCvv)))))
-        (synCpw1 (synCpw1 (synC1c)))))))) (synCpw1 (synCpw1 (synC1c))))))))
-                        (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))))
-                  (synCpw1 (synCpw1 A))) (synCimak
-                  (synCin (synCxpk (synCvv) (synCxpk (synCvv) (synCvv))) (synCcompl
-                      (synCimak (synCsymdif (synCins3k (synCsik (synCsik (synCssetk))))
-                          (synCins2k (synCun (synCins3k (synCcomk (synCssetk) (synCsik
-                                    (synCcnvk (synCimagek (synCun (synCin (synCimagek
-        (synCimak (synCdif (synCins3k (synCcompl (synCimak
-        (synCin (synCins3k (synCssetk)) (synCins2k (synCssetk)))
-        (synCpw1 (synCpw1 (synC1c)))))) (synCimak (synCsymdif (synCins2k
-        (synCins2k (synCssetk))) (synCun (synCins2k (synCins3k (synCssetk))) (synCins3k
-        (synCsik (synCsik (synCssetk)))))) (synCpw1 (synCpw1 (synCpw1
-        (synCpw1 (synC1c))))))) (synCpw1 (synCpw1 (synC1c)))))
-        (synCxpk (synCnnc) (synCvv))) (synCin (synCidk) (synCxpk (synCcompl (synCnnc))
-        (synCvv))))))))) (synCins2k (synCimak (synCin (synCins2k (synCssetk)) (synCins3k
-                                      (synCsik (synCcompl (synCimak
-        (synCsymdif (synCins2k (synCssetk)) (synCins3k (synCun (synCcomk (synCcnvk
-        (synCimagek (synCun (synCin (synCimagek (synCimak (synCdif (synCins3k (synCcompl
-        (synCimak (synCin (synCins3k (synCssetk)) (synCins2k (synCssetk))) (synCpw1
-        (synCpw1 (synC1c)))))) (synCimak (synCsymdif (synCins2k (synCins2k (synCssetk)))
-        (synCun (synCins2k (synCins3k (synCssetk))) (synCins3k (synCsik (synCsik
-        (synCssetk)))))) (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))) (synCpw1
-        (synCpw1 (synC1c))))) (synCxpk (synCnnc) (synCvv))) (synCin (synCidk) (synCxpk
-        (synCcompl (synCnnc)) (synCvv)))))) (synCssetk))
-        (synCxpk (synCsn (synCsn (synC0c))) (synCvv)))))
-        (synCpw1 (synCpw1 (synC1c)))))))) (synCpw1 (synCpw1 (synC1c))))))))
-                        (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))))
-                  (synCpw1 (synCpw1 B))))))) (synCvv))
-      p0026 p0027 p0028
+    @gN3syl (synWa (.classMem A V) (.classMem B W)) _ _ _ p0026 p0027 p0028
+  exact continuation p0029
+
+/-- Stage 7 of the certificate `gCoexg`, deriving `p0030`. -/
+@[expose]
+noncomputable def gCoexgStage7 (A B V W : Class) (p0000 : _) (p0029 : _) {Result : Type}
+    (continuation : _ → Result) :=
+  show Result from by
   have p0030 :=
     @gSyl5eqel (synWa (.classMem A V) (.classMem B W)) (synCcom A B)
       (synCuni1 (synCuni1 (synCimak
@@ -1180,6 +987,21 @@ noncomputable def gCoexg (A : Class) (B : Class) (V : Class) (W : Class) :
                       (synCpw1 (synCpw1 (synCpw1 (synCpw1 (synC1c))))))))
                 (synCpw1 (synCpw1 B)))))))
       (synCvv) p0000 p0029
+  exact continuation p0030
+
+/-- Checked nominal proof certificate identified upstream as `g_coexg`. -/
+@[expose]
+noncomputable def gCoexg (A : Class) (B : Class) (V : Class) (W : Class) :
+    Nominal.NPrf
+      (.imp (synWa (.classMem A V) (.classMem B W)) (.classMem (synCcom A B) (synCvv))) :=
+  by
+  refine gCoexgStage1 A B V fun p0000 p0008 p0012 p0015 p0016 ↦ ?_
+  refine gCoexgStage2 A B V W p0012 p0015 p0016 fun p0017 p0022 ↦ ?_
+  refine gCoexgStage3 A B V W p0017 p0022 fun p0024 ↦ ?_
+  refine gCoexgStage4 A B fun p0025 ↦ ?_
+  refine gCoexgStage5 A B V W p0008 p0024 p0025 fun p0026 ↦ ?_
+  refine gCoexgStage6 A B V W p0026 fun p0029 ↦ ?_
+  refine gCoexgStage7 A B V W p0000 p0029 fun p0030 ↦ ?_
   exact p0030
 
 

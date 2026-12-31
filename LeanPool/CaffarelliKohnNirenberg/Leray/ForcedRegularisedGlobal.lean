@@ -39,7 +39,7 @@ def forcedSolutionOn (T : ℝ) (hT : 0 ≤ T) : C(RegularizedMildTimeInterval T,
 theorem forcedSolutionOn_spec (T : ℝ) (hT : 0 ≤ T) :
     (∀ t : RegularizedMildTimeInterval T, forcedSolutionOn ρ ε hε b hb hh hH2 T hT t =
       forcedMildRHS b h (regularizedMildClampedTensorTrajectory ρ ε hε T hT
-        (forcedSolutionOn ρ ε hε b hb hh hH2 T hT)) t.1 t.2.1) ∧
+        (forcedSolutionOn ρ ε hε b hb hh hH2 T hT)) t.val t.property.1) ∧
     ∀ t, ‖forcedSolutionOn ρ ε hε b hb hh hH2 T hT t‖ ^ 2 ≤
       (‖b‖ ^ 2 + ∫ s in Ioc 0 T, ‖h s‖ ^ 2) * Real.exp T :=
   Classical.choose_spec (exists_forcedMildSolution ρ ε hε b hb hh hH2 T hT)
@@ -51,19 +51,19 @@ theorem forcedSolutionOn_consistent {T T' : ℝ} (hT : 0 ≤ T) (hTT' : T ≤ T'
       forcedSolutionOn ρ ε hε b hb hh hH2 T' (hT.trans hTT') ⟨s, hs.1, hs.2.trans hTT'⟩ := by
   have hT' : 0 ≤ T' := hT.trans hTT'
   let ι : RegularizedMildTimeInterval T → RegularizedMildTimeInterval T' :=
-    fun t => ⟨t.1, t.2.1, t.2.2.trans hTT'⟩
-  have hι : Continuous ι := continuous_subtype_val.subtype_mk _
+    fun t => ⟨t.val, t.property.1, t.property.2.trans hTT'⟩
+  have hι : Continuous ι := continuous_subtypeVal.subtype_mk _
   let w : C(RegularizedMildTimeInterval T, RealVectorL2) :=
     ⟨fun t => forcedSolutionOn ρ ε hε b hb hh hH2 T' hT' (ι t),
       (forcedSolutionOn ρ ε hε b hb hh hH2 T' hT').continuous.comp hι⟩
   have hw : ∀ t : RegularizedMildTimeInterval T, w t = forcedMildRHS b h
-      (regularizedMildClampedTensorTrajectory ρ ε hε T hT w) t.1 t.2.1 := by
+      (regularizedMildClampedTensorTrajectory ρ ε hε T hT w) t.val t.property.1 := by
     intro t
     change forcedSolutionOn ρ ε hε b hb hh hH2 T' hT' (ι t) = _
     rw [(forcedSolutionOn_spec ρ ε hε b hb hh hH2 T' hT').1 (ι t)]
-    refine forcedMildRHS_congr_Icc b h t.2.1 fun r hr => ?_
-    have hrT : r ∈ RegularizedMildTimeInterval T := ⟨hr.1, hr.2.trans t.2.2⟩
-    have hrT' : r ∈ RegularizedMildTimeInterval T' := ⟨hr.1, hr.2.trans (t.2.2.trans hTT')⟩
+    refine forcedMildRHS_congr_Icc b h t.property.1 fun r hr => ?_
+    have hrT : r ∈ RegularizedMildTimeInterval T := ⟨hr.1, hr.2.trans t.property.2⟩
+    have hrT' : r ∈ RegularizedMildTimeInterval T' := ⟨hr.1, hr.2.trans (t.property.2.trans hTT')⟩
     simp only [regularizedMildClampedTensorTrajectory,
       regularizedMildTimeClamp_eq_of_mem T' hT' hrT', regularizedMildTimeClamp_eq_of_mem T hT hrT]
     rfl
@@ -74,7 +74,7 @@ theorem forcedSolutionOn_consistent {T T' : ℝ} (hT : 0 ≤ T) (hTT' : T ≤ T'
   rfl
 
 theorem forcedSolutionOn_congr {A B : ℝ} (hA : 0 ≤ A) (hB : 0 ≤ B) (hAB : A = B)
-    (x : RegularizedMildTimeInterval A) (y : RegularizedMildTimeInterval B) (hxy : x.1 = y.1) :
+    (x : RegularizedMildTimeInterval A) (y : RegularizedMildTimeInterval B) (hxy : x.val = y.val) :
     forcedSolutionOn ρ ε hε b hb hh hH2 A hA x = forcedSolutionOn ρ ε hε b hb hh hH2 B hB y := by
   subst hAB
   congr 1

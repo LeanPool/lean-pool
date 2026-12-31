@@ -89,7 +89,7 @@ theorem valuation_y_le_one (R : Type*) [CommRing R] [IsDomain R] [IsDiscreteValu
     rw [map_pow, pow_two]
     calc valuation K (maximalIdeal R) y = valuation K (maximalIdeal R) y * 1 := (mul_one _).symm
       _ < valuation K (maximalIdeal R) y * valuation K (maximalIdeal R) y :=
-          mul_lt_mul_of_pos_left hy (zero_lt_iff.2 hy0)
+          mul_lt_mul_of_pos_left hy (pos_iff_ne_zero.2 hy0)
   have hxy : valuation K (maximalIdeal R) (W.a₁ * x * y) ≤ valuation K (maximalIdeal R) y := by
     rw [map_mul, map_mul]
     calc valuation K (maximalIdeal R) W.a₁ * valuation K (maximalIdeal R) x
@@ -108,11 +108,11 @@ theorem valuation_y_le_one (R : Type*) [CommRing R] [IsDomain R] [IsDiscreteValu
       = valuation K (maximalIdeal R) (y ^ 2) := by
     rw [Valuation.map_add_eq_of_lt_left _ (by rw [e1]; exact lt_of_le_of_lt ha₃y h2), e1]
   have hR : valuation K (maximalIdeal R) (x ^ 3 + W.a₂ * x ^ 2 + W.a₄ * x + W.a₆) ≤ 1 := by
-    have hx3 : valuation K (maximalIdeal R) (x ^ 3) ≤ 1 := by rw [map_pow]; exact pow_le_one' hx 3
+    have hx3 : valuation K (maximalIdeal R) (x ^ 3) ≤ 1 := by rw [map_pow]; exact pow_le_one hx 3
     have hax2 : valuation K (maximalIdeal R) (W.a₂ * x ^ 2) ≤ 1 := by
-      rw [map_mul, map_pow]; exact mul_le_one' ha₂ (pow_le_one' hx 2)
+      rw [map_mul, map_pow]; exact mul_le_one ha₂ (pow_le_one hx 2)
     have hax : valuation K (maximalIdeal R) (W.a₄ * x) ≤ 1 := by
-      rw [map_mul]; exact mul_le_one' ha₄ hx
+      rw [map_mul]; exact mul_le_one ha₄ hx
     exact Valuation.map_add_le _ (Valuation.map_add_le _ (Valuation.map_add_le _ hx3 hax2) hax) ha₆
   rw [hE] at e2
   exact absurd (hy.trans (h2.trans_le (e2 ▸ hR))) (lt_irrefl 1)

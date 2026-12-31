@@ -55,8 +55,7 @@ theorem negativeBesovSeminormTwo_fluxDefect_le_two_mul_const_mul_fluxRHSBound
     (ha0 : IsEllipticMatrix lam0 Lam0 a0) (ha0symm : a0.IsSymm)
     (hweak : IsH1DirichletRhsWeakSolutionOn a (cubeSet Q) v g)
     (hgrad : ∀ x ∈ cubeSet Q, gradU x = w.toH1.grad x + v.grad x)
-    (hEll_desc :
-      ∀ R : TriadicCube d, (∃ n : ℕ, R ∈ descendantsAtDepth Q n) →
+    (hEll_desc : ∀ R : TriadicCube d, (∃ n : ℕ, R ∈ descendantsAtDepth Q n) →
         IsEllipticFieldOn lam Lam (cubeSet R) a)
     (hu_mem_desc :
       ∀ R : TriadicCube d, (∃ n : ℕ, R ∈ descendantsAtDepth Q n) →
@@ -114,17 +113,13 @@ theorem negativeBesovSeminormTwo_fluxDefect_le_two_mul_const_mul_fluxRHSBound
     (hGlobalBdd :
       BddAbove (Set.range fun N : ℕ =>
         cubeBesovPositiveVectorPartialSeminormTwo Q s N g))
-    (hLocalBdd :
-      ∀ n : ℕ, ∀ R ∈ descendantsAtDepth Q n,
-        BddAbove (Set.range fun N : ℕ =>
+    (hLocalBdd : ∀ n : ℕ, ∀ R ∈ descendantsAtDepth Q n, BddAbove (Set.range fun N : ℕ =>
           cubeBesovPositiveVectorPartialSeminormTwo R s N g))
     (hBU_nonneg : 0 ≤ BU)
     (hBV_nonneg : 0 ≤ BV)
     (hu_tail :
       ∀ k : ℕ, coarsePoincareRHSSn Q s v.grad k ≤ BU)
-    (hvConstructed :
-      ∀ j : ℕ, ∀ R ∈ descendantsAtDepth Q j,
-        ∀ ω : MeanZeroNeumannCorrectorData R a
+    (hvConstructed : ∀ j : ℕ, ∀ R ∈ descendantsAtDepth Q j, ∀ ω : MeanZeroNeumannCorrectorData R a
             (fun x => g x - cubeAverageVec R g),
           ∀ w0 : AHarmonicFunction a (cubeSet R),
             (∀ x ∈ cubeSet R,
@@ -176,9 +171,7 @@ theorem negativeBesovSeminormTwo_fluxDefect_le_two_mul_const_mul_fluxRHSBound
           (250 * (s⁻¹) ^ 2 * (lambdaSq Q (s / 2) (.finite 2) a)⁻¹ *
             cubeAverage Q (coefficientEnergyDensity a v.grad)) ≤
         BPoincareEnergy)
-    (hPoincareForce :
-      (matNorm a0) ^ 2 *
-          (15000 * (s⁻¹) ^ 4 *
+    (hPoincareForce : (matNorm a0) ^ 2 * (15000 * (s⁻¹) ^ 4 *
             ((lambdaSq Q (s / 2) (.finite 2) a)⁻¹) ^ 2 *
             ((d : ℝ) * ((3 : ℝ) ^ ((d : ℝ) + s) * Real.sqrt 2)) ^ 2 *
             (cubeBesovPositiveVectorSeminormTwo Q s g) ^ 2) ≤
@@ -221,9 +214,7 @@ theorem negativeBesovSeminormTwo_fluxDefect_le_two_mul_const_mul_fluxRHSBound
     (negativeVectorSeminorm_fluxDefect_le_coarseFluxResponseQOne
       Q a a0 s hs hEll ha0 ha0symm w hresponseSum).trans
       hhomogeneous
-  have hfluxV :
-      cubeBesovNegativeVectorSeminormTwo Q s
-          (fun x => matVecMul (a x) (v.grad x)) ≤
+  have hfluxV : cubeBesovNegativeVectorSeminormTwo Q s (fun x => matVecMul (a x) (v.grad x)) ≤
         C * coarseFluxResponseRHSWeakFluxCorrectionBound Q a s g :=
     negativeBesovSeminormTwo_matVecMul_grad_le_const_mul_of_weakFluxCorrectionBound
       Q a s g v C hC_nonneg hs hs_le hweak hEll_desc hu_mem_desc
@@ -232,9 +223,7 @@ theorem negativeBesovSeminormTwo_fluxDefect_le_two_mul_const_mul_fluxRHSBound
       havg_parent_nonneg havg_nonneg hint hmem hGlobalBdd hLocalBdd
       hBU_nonneg hBV_nonneg hu_tail hvConstructed hfluxV_bdd
       hweakEnergy hBU hBV hweakForce hweakBudget
-  have ha0V :
-      cubeBesovNegativeVectorSeminormTwo Q s
-          (fun x => matVecMul a0 (v.grad x)) ≤
+  have ha0V : cubeBesovNegativeVectorSeminormTwo Q s (fun x => matVecMul a0 (v.grad x)) ≤
         C * coarseFluxResponseRHSPoincareCorrectionBound Q a a0 s g :=
     have hgrad_mem_desc :
         ∀ j : ℕ, ∀ R ∈ descendantsAtDepth Q j,

@@ -84,6 +84,6 @@ selected mode, with no change to the coefficient normalization. -/
 theorem eq14_finite_forward_coefficients_read {d : ℕ} (K : Finset (Fin d → ℤ)) (a : K → ℂ)
     (j : K) : eq14FiniteForwardCoefficients K a j = a j := by
   change (if hj : (j : Fin d → ℤ) ∈ K then a ⟨j, hj⟩ else 0) = a j
-  exact dite_eq_left j.2
+  exact dite_eq_left j.property
 
 end C181Broader

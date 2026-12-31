@@ -70,13 +70,13 @@ theorem integrable_periodicToTorus_of_locallyIntegrable {d : ℕ}
   have hQint : IntegrableOn g Q (volume : Measure (Vec d)) := hg.integrableOn_isCompact hQcompact
   have hcell : IntegrableOn g (Torus.unitCell d) (volume : Measure (Vec d)) :=
     hQint.mono_set (AveragesL1.unitCell_subset_closedCube d)
-  have hsub : Integrable (fun x : Torus.unitCell d => g x.1)
+  have hsub : Integrable (fun x : Torus.unitCell d => g x.val)
       ((volume : Measure (Vec d)).comap Subtype.val) :=
     (integrableOn_iff_comap_subtypeVal (f := g) (s := Torus.unitCell d)
       (μ := (volume : Measure (Vec d))) (Torus.measurableSet_unitCell d)).mp hcell
   have hmp := UnitAddTorus.measurePreserving_equivPiIoc
     (a := fun _ : Fin d => (0 : ℝ))
-  have hLp : MemLp (fun x : Torus.unitCell d => g x.1) 1
+  have hLp : MemLp (fun x : Torus.unitCell d => g x.val) 1
       ((volume : Measure (Vec d)).comap Subtype.val) :=
     memLp_one_iff_integrable.mpr hsub
   have hLpcomp := hLp.comp_measurePreserving hmp

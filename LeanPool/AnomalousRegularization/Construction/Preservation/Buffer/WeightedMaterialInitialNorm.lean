@@ -304,10 +304,10 @@ omit [∀ (r : ℕ), FiniteDimensional ℝ (hr r)] [∀ (r : ℕ), BorelSpace (h
 theorem native_reg_solution_end_restrict (P : ProvParams) (seedK freshK : ℕ → KernelSpec)
     (φ₀ : Vec 2 → ℝ) (hφ₀ : Integrable φ₀) (G : GenStage D hr Dm bw j₀)
     {ν a b c : ℝ} (hcb : c ≤ b) (v : ℝ → Vec 2 → Vec 2)
-    (f : ∀ i : CompIn G.comps, TorusHk 0 (hr i.1.root))
-    (U : ∀ i : CompIn G.comps, ℝ → TorusHk 0 (hr i.1.root))
-    (W : ∀ i : CompIn G.comps, ℝ → TorusHk 1 (hr i.1.root))
-    (Y : ∀ i j (_ : G.fam.Γ i j), ℝ → TorusHk (0 + Dm - 1) (hr j.1.root))
+    (f : ∀ i : CompIn G.comps, TorusHk 0 (hr i.val.root))
+    (U : ∀ i : CompIn G.comps, ℝ → TorusHk 0 (hr i.val.root))
+    (W : ∀ i : CompIn G.comps, ℝ → TorusHk 1 (hr i.val.root))
+    (Y : ∀ i j (_ : G.fam.Γ i j), ℝ → TorusHk (0 + Dm - 1) (hr j.val.root))
     (hsol : G.IsRegSolution P seedK freshK φ₀ hφ₀ ν v 0 a b f
       (fun _ _ => 0) (fun _ _ => 0) U W Y) :
     G.IsRegSolution P seedK freshK φ₀ hφ₀ ν v 0 a c f
@@ -991,7 +991,7 @@ theorem native_weighted_piece_coefficientSeminorm_finite
     (hε : 0 < D.eps (G.level - 1)) (a b mres : ℝ) (N : CompIn G.comps → ℕ)
     (hs : G.fam.IsSmoothOn (G.innerDomain (Set.Icc a b) mres) (D.eps (G.level - 1)) N)
     (p : OddSlot) (v u : CompIn G.comps) (γ : G.fam.Γ v u)
-    (hm : 0 ≤ compReserve k v.1) (hm2 : compReserve k v.1 ≤ 2)
+    (hm : 0 ≤ compReserve k v.val) (hm2 : compReserve k v.val ≤ 2)
     (ν e ρ : ℝ) (hρ : 0 < ρ) (hρε : ρ ≤ D.eps (G.level - 1))
     (n r : ℕ) (hn : n ≤ N v) :
     coefficientSeminorm ρ n a b (fun t x => G.fam.weight p t •
@@ -1002,18 +1002,18 @@ theorem native_weighted_piece_coefficientSeminorm_finite
             (((G.fam.piece p).material t).symm x)
             (e⁻¹ • ((G.fam.piece p).material t).symm x)) r A x i)) ≠ ⊤ := by
   let KK := fun t => naturalPreparationJacobian (D.hΦ (G.level - 1))
-    (D.slotAnchor G.level p.1) t
+    (D.slotAnchor G.level p.val) t
   let B := fun t d I => nativeWeightedSampledFlux G ν e p v u γ d I t
   obtain ⟨MB, hMB, hB, hBj⟩ := native_weighted_sampled_scalar_budgets hG hpar hnat
     hi hj hb hε a b mres N hs p v u γ hm hm2 ν e ρ hρ.le n hn
   let L := n + (G.fam.identity v u γ).maxOrder
   obtain ⟨C, hC, hKC⟩ := naturalPreparationJacobian_compact_scaled_jets
-    (D.hΦ (G.level - 1)) (D.slotAnchor G.level p.1) (Set.Icc a b) isCompact_Icc
+    (D.hΦ (G.level - 1)) (D.slotAnchor G.level p.val) (Set.Icc a b) isCompact_Icc
     (D.eps (G.level - 1)) hε.le L
   have hK (t : ℝ) (_ht : t ∈ Set.Icc a b) (i j : Fin 2) :
       ContDiff ℝ (⊤ : ℕ∞) (fun x => KK t x i j) :=
     (naturalPreparationJacobian_entry_smooth (D.hΦ (G.level - 1))
-      (D.slotAnchor G.level p.1) i j).comp (contDiff_const.prodMk contDiff_id)
+      (D.slotAnchor G.level p.val) i j).comp (contDiff_const.prodMk contDiff_id)
   have hf := native_transport_coefficientSeminorm_finite a b KK hK L
     (G.fam.identity v u γ).maxOrder n r C (D.eps (G.level - 1)) ρ hC hε hρ hρε
     le_rfl hKC B hB MB hMB
@@ -1025,9 +1025,9 @@ theorem native_weighted_piece_coefficientSeminorm_finite
   rw [native_inverse_jacobian_eq_natural hnat p t, native_inverse_material_eq_flow hnat p t]
   exact (weighted_native_array_assembly (KK t) (G.fam.identity v u γ).maxOrder r
     (fun d I => G.fam.dimFlux ν e (D.eps (G.level - 1)) p (G.actual p) v u γ d I t
-      (streamFlow (D.Φ (G.level - 1)) (D.hΦ (G.level - 1)) (D.slotAnchor G.level p.1) x t)
+      (streamFlow (D.Φ (G.level - 1)) (D.hΦ (G.level - 1)) (D.slotAnchor G.level p.val) x t)
       (e⁻¹ • streamFlow (D.Φ (G.level - 1)) (D.hΦ (G.level - 1))
-        (D.slotAnchor G.level p.1) x t))
+        (D.slotAnchor G.level p.val) x t))
     (G.fam.weight p t) (G.fam.identity v u γ).map x).symm
 
 end AVRegularity.Construction.Preservation.Buffer
@@ -1101,12 +1101,12 @@ omit [∀ (r : ℕ), BorelSpace (hr r)] [(r : ℕ) → MeasurableSpace (hr r)] i
 theorem weighted_material_initial_norm {S : Finset Comp} (π w : CompIn S → ℝ)
     (v : CompIn S) {φ : ℝ → Vec 2 → ℝ} (hφ : IsAdmissibleStream φ)
     (s : ℝ) (ψ : Vec 2 → ℝ) (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ) (hpψ : IsZ2Periodic ψ)
-    (hnorm : (∫ x in unitCube, ψ x ^ 2) = 1) (e : hr v.1.root) (he : ‖e‖ = 1) :
+    (hnorm : (∫ x in unitCube, ψ x ^ 2) = 1) (e : hr v.val.root) (he : ‖e‖ = 1) :
     weightedNorm 1 π w (Pi.single v (materialInitialDatum hφ s ψ hψ hpψ e) :
-      ∀ u : CompIn S, TorusHk 0 (hr u.1.root)) = Real.sqrt (π v / w v ^ 2)⁻¹ := by
+      ∀ u : CompIn S, TorusHk 0 (hr u.val.root)) = Real.sqrt (π v / w v ^ 2)⁻¹ := by
   unfold weightedNorm
   exact congrArg Real.sqrt
-    (materialInitialDatum_single_mass (h := fun u : CompIn S => hr u.1.root)
+    (materialInitialDatum_single_mass (h := fun u : CompIn S => hr u.val.root)
       hφ s ψ hψ hpψ hnorm v e he 1 (fun u => π u / w u ^ 2))
 
 end AVRegularity.Construction.Preservation.Buffer

@@ -110,7 +110,7 @@ theorem ginibreOriginalEquilibriumPathLaw_product {Ω : Type*} [MeasurableSpace 
     ginibreOriginalEquilibriumPathLaw n α T P B =
     ((ginibreMeasure n).prod P).map (fun p =>
       (ginibreEquilibriumPath α z₀ hz₀ B p).comp
-        ⟨Subtype.val, continuous_subtype_val⟩) := by
+        ⟨Subtype.val, continuous_subtypeVal⟩) := by
   let F := fun p : Configuration n × Ω => ginibreCanonicalJointHorizonPath α T
     (ginibreInitialCollisionNormalize n p.1, ginibreBrownianFullContinuousNoise n B α p.2)
   have hF : Measurable F := (ginibreCanonicalJointHorizonPath_measurable hn α T).comp
@@ -148,14 +148,14 @@ theorem ginibreBrownian_equilibrium_original_marginal {Ω : Type*} [MeasurableSp
   rw [ginibreOriginalEquilibriumPathLaw_product hn α P B hB T z₀ hz₀] at h
   have hPath : Measurable (fun p : Configuration n × Ω =>
       (ginibreEquilibriumPath α z₀ hz₀ B p).comp
-        (⟨Subtype.val, continuous_subtype_val⟩ : C(Icc (0 : ℝ) (T : ℝ), ℝ))) :=
+        (⟨Subtype.val, continuous_subtypeVal⟩ : C(Icc (0 : ℝ) (T : ℝ), ℝ))) :=
     (ContinuousMap.continuous_precomp _).measurable.comp
       (ginibreEquilibriumPath_measurable hn α z₀ hz₀ B P hB)
   rw [Measure.map_map (continuous_eval_const _).measurable hPath] at h
   have he : (fun p : Configuration n × Ω =>
       ((ginibreEquilibriumPath α z₀ hz₀ B p).comp
-        (⟨Subtype.val, continuous_subtype_val⟩ : C(Icc (0 : ℝ) (T : ℝ), ℝ)))
-          ⟨(T : ℝ), ⟨T.property, le_rfl⟩⟩) =ᵐ[(ginibreMeasure n).prod P]
+        (⟨Subtype.val, continuous_subtypeVal⟩ : C(Icc (0 : ℝ) (T : ℝ), ℝ)))
+          ⟨(T : ℝ), ⟨T.val_nonneg, le_rfl⟩⟩) =ᵐ[(ginibreMeasure n).prod P]
       (fun p => ginibreBrownianMaximalProcess n α p.1 B T p.2) := by
     filter_upwards [ginibre_equilibrium_path_eq_original hn α z₀ hz₀ B P hB hiB] with p hp
     simpa only [ContinuousMap.comp_apply, ContinuousMap.coe_mk, Real.toNNReal_coe] using hp (T : ℝ)

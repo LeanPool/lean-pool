@@ -34,7 +34,7 @@ private theorem assembly_excludedKappa_countable :
 
 theorem assembly_exists_kappa (η : ℝ) (hη : η < -(1 / 2 : ℝ)) :
     ∃ κ : Kappa,
-      κ.1 ∉ Statements.excludedKappa ∧ κ.1 < -(1 / 2 : ℝ) - η := by
+      κ.val ∉ Statements.excludedKappa ∧ κ.val < -(1 / 2 : ℝ) - η := by
   have hlt : (0 : ℝ) < min (1 / 16) (-(1 / 2 : ℝ) - η) :=
     lt_min (by norm_num) (by linarith)
   obtain ⟨k, hk, hk0, hk1⟩ :=

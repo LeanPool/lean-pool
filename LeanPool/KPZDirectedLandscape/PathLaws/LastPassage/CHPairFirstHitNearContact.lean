@@ -71,7 +71,7 @@ private theorem early_contact_measurable (T A : ℝ≥0) (δ : ℝ) :
         (show IsOpen (Set.Ioi (0 : ℝ)) from isOpen_Ioi))
   have hc : IsClosed {q : C(Set.Icc (0 : ℝ) (T : ℝ), ℝ) × Set.Icc (0 : ℝ) (T : ℝ) |
       (q.2 : ℝ) ≤ A ∧ q.1 q.2 ≤ δ} := by
-    exact (isClosed_le (continuous_subtype_val.comp continuous_snd) continuous_const).inter
+    exact (isClosed_le (continuous_subtypeVal.comp continuous_snd) continuous_const).inter
       (isClosed_le continuous_eval (continuous_const : Continuous (fun _ : C(Set.Icc (0 : ℝ) (T :
         ℝ), ℝ) × Set.Icc (0 : ℝ) (T : ℝ) => δ)))
   have he : IsClosed {p : C(Set.Icc (0 : ℝ) (T : ℝ), ℝ) |
@@ -121,7 +121,7 @@ private theorem scalar_near_contact_first_hit (T : ℝ≥0) (hT : (0 : ℝ) < T)
       · intro u
         exact hp _
       · let u : Set.Icc (0 : ℝ) (T : ℝ) := ⟨T - t, by
-          constructor <;> linarith [t.2.1, t.2.2]⟩
+          constructor <;> linarith [t.property.1, t.property.2]⟩
         refine ⟨u, ?_, ?_⟩
         · dsimp [u]; rw [hA]; push Not at htA; rw [hA] at htA; linarith
         · simpa [R, reverseIntervalPath, u] using ht
@@ -162,15 +162,15 @@ theorem ch_central_pair_near_contact_first_hit (T : ℝ≥0) (hT : (0 : ℝ) < T
     simp only [E, Set.mem_ofPred_eq]
     constructor
     · rintro ⟨hp, t, ht⟩
-      exact ⟨hp, t, t.2.2, ht⟩
+      exact ⟨hp, t, t.property.2, ht⟩
     · rintro ⟨hp, t, _, ht⟩
       exact ⟨hp, t, ht⟩
   -- Positive scaling preserves strict order and the contact threshold.
   have hpre : D ⁻¹' E = {X | (∀ t, X 0 t < X 1 t) ∧
       ∃ t, X 1 t - X 0 t ≤ δ} := by
     ext X
-    simp only [Set.mem_preimage, Set.mem_ofPred_eq, E, D, ContinuousMap.smul_apply,
-      ContinuousMap.sub_apply, smul_eq_mul, one_div]
+    simp only [Set.mem_preimage, Set.mem_ofPred_eq, E, D, smul_apply,
+      sub_apply, smul_eq_mul, one_div]
     constructor
     · rintro ⟨hp, t, ht⟩
       refine ⟨?_, t, ?_⟩

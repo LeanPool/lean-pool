@@ -62,8 +62,8 @@ lemma eq_planA (hQ : ∀ (x : planA.subtree) (hp : IsPosition x.val p),
   ext1 y hp; dsimp [tryAndElse, PreStrategy.residual]
   split_ifs with h h' h'
   · exact (ite_eq_left h').symm
-  · obtain ⟨a, h⟩ := h; cases h' ⟨⟨a.1, by simpa using a.2⟩, h⟩
-  · obtain ⟨a, h'⟩ := h'; cases h ⟨⟨a.1, by simpa using a.2⟩, h'⟩
+  · obtain ⟨a, h⟩ := h; cases h' ⟨⟨a.val, by simpa using a.property⟩, h⟩
+  · obtain ⟨a, h'⟩ := h'; cases h ⟨⟨a.val, by simpa using a.property⟩, h'⟩
   · exact (ite_eq_right h').symm
 end «tryAndElse»
 

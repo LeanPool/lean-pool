@@ -39,7 +39,7 @@ theorem common_eigenline_in_invariant (T : I → End ℂ V)
   let R : Submodule ℂ V := Q ⊓ (T i).eigenspace a
   have hR : R≠⊥ := by
     apply (Submodule.ne_bot_iff R).mpr
-    refine ⟨z.1,⟨z.2,?_⟩,?_⟩
+    refine ⟨z.val,⟨z.property,?_⟩,?_⟩
     · apply mem_eigenspace_iff.mpr
       exact congrArg Subtype.val (mem_eigenspace_iff.mp hz.1)
     · intro h

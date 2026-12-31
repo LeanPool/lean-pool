@@ -235,7 +235,7 @@ def holomorphicGermPullbackHom {n m : ℕ}
     (L : ComplexEuclidean n →L[ℂ] ComplexEuclidean m) :
     HolomorphicGerm m →+* HolomorphicGerm n where
   toFun φ :=
-    ⟨functionGermPullbackHom L φ.1, by
+    ⟨functionGermPullbackHom L φ.val, by
       obtain ⟨f, hf, hφ⟩ := φ.property
       refine ⟨f ∘ L, ?_, ?_⟩
       · have hf' : AnalyticAt ℂ f (L 0) := by simpa using hf
@@ -250,10 +250,10 @@ def holomorphicGermPullbackHom {n m : ℕ}
     exact map_one (functionGermPullbackHom L)
   map_add' φ ψ := by
     apply Subtype.ext
-    exact map_add (functionGermPullbackHom L) φ.1 ψ.1
+    exact map_add (functionGermPullbackHom L) φ.val ψ.val
   map_mul' φ ψ := by
     apply Subtype.ext
-    exact map_mul (functionGermPullbackHom L) φ.1 ψ.1
+    exact map_mul (functionGermPullbackHom L) φ.val ψ.val
 
 @[simp]
 theorem holomorphicGermPullbackHom_coe {n m : ℕ}
@@ -287,7 +287,7 @@ theorem holomorphicGermPullbackHom_id (n : ℕ) :
     holomorphicGermPullbackHom (ContinuousLinearMap.id ℂ (ComplexEuclidean n)) =
       RingHom.id (HolomorphicGerm n) := by
   ext φ
-  exact DFunLike.congr_fun (functionGermPullbackHom_id n) φ.1
+  exact DFunLike.congr_fun (functionGermPullbackHom_id n) φ.val
 
 theorem holomorphicGermPullbackHom_comp {n m k : ℕ}
     (L : ComplexEuclidean n →L[ℂ] ComplexEuclidean m)
@@ -295,7 +295,7 @@ theorem holomorphicGermPullbackHom_comp {n m k : ℕ}
     holomorphicGermPullbackHom (M.comp L) =
       (holomorphicGermPullbackHom L).comp (holomorphicGermPullbackHom M) := by
   ext φ
-  exact DFunLike.congr_fun (functionGermPullbackHom_comp L M) φ.1
+  exact DFunLike.congr_fun (functionGermPullbackHom_comp L M) φ.val
 
 /-- Pullback by a continuous complex-linear equivalence, as a ring equivalence.
 
@@ -348,7 +348,7 @@ theorem coordinatePullback_refl (n : ℕ) :
     coordinatePullback (ContinuousLinearEquiv.refl ℂ (ComplexEuclidean n)) =
       RingEquiv.refl (HolomorphicGerm n) := by
   ext φ
-  exact DFunLike.congr_fun (functionGermPullbackHom_id n) φ.1
+  exact DFunLike.congr_fun (functionGermPullbackHom_id n) φ.val
 
 theorem coordinatePullback_trans {n m k : ℕ}
     (L : ComplexEuclidean n ≃L[ℂ] ComplexEuclidean m)
@@ -358,7 +358,7 @@ theorem coordinatePullback_trans {n m k : ℕ}
   ext φ
   exact DFunLike.congr_fun
     (functionGermPullbackHom_comp (L : ComplexEuclidean n →L[ℂ] ComplexEuclidean m)
-      (M : ComplexEuclidean m →L[ℂ] ComplexEuclidean k)) φ.1
+      (M : ComplexEuclidean m →L[ℂ] ComplexEuclidean k)) φ.val
 
 @[simp]
 theorem coordinatePullback_symm {n m : ℕ}

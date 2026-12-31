@@ -32,17 +32,17 @@ namespace ElboimSly.StrongApprox
 open ElboimSly.Brownian
 
 /-- The law `κ_r` of the exit time from `(-r, r)`. -/
-noncomputable def exitLaw (r : ℝ) : Measure ℝ≥0∞ := wienerC0.map (fun w : C0 => exitTime r w.1)
+noncomputable def exitLaw (r : ℝ) : Measure ℝ≥0∞ := wienerC0.map (fun w : C0 => exitTime r w.val)
 
 /-- The exit pair `(w(τ), τ)` of a path. -/
 noncomputable def exitPair (r : ℝ) (w : ℝ≥0 → ℝ) : ℝ × ℝ≥0∞ :=
   (endVal (exitTime r w) w, exitTime r w)
 
-lemma measurable_exitTimeC0 (r : ℝ) : Measurable fun w : C0 => exitTime r w.1 :=
+lemma measurable_exitTimeC0 (r : ℝ) : Measurable fun w : C0 => exitTime r w.val :=
   measurable_procExit (ρ := fun _ => r) isProcess_coordC0 measurable_const
 
-lemma measurable_exitPairC0 (r : ℝ) : Measurable fun w : C0 => exitPair r w.1 :=
-  (measurable_procEnd (τ := fun w : C0 => exitTime r w.1) isProcess_coordC0
+lemma measurable_exitPairC0 (r : ℝ) : Measurable fun w : C0 => exitPair r w.val :=
+  (measurable_procEnd (τ := fun w : C0 => exitTime r w.val) isProcess_coordC0
     (measurable_exitTimeC0 r)).prodMk (measurable_exitTimeC0 r)
 
 variable {Ω : Type*} [mΩ : MeasurableSpace Ω] {P : Measure Ω} {β : ℝ≥0 → Ω → ℝ}
@@ -55,11 +55,11 @@ lemma map_comp_pathC0 [IsProbabilityMeasure P] (hβ : IsStandardRealBM β P) {γ
 
 lemma map_bmExit [IsProbabilityMeasure P] (hβ : IsStandardRealBM β P) (r : ℝ) :
     P.map (bmExit r β) = exitLaw r :=
-  map_comp_pathC0 hβ (F := fun w : C0 => exitTime r w.1) (measurable_exitTimeC0 r)
+  map_comp_pathC0 hβ (F := fun w : C0 => exitTime r w.val) (measurable_exitTimeC0 r)
 
 lemma map_exitPair [IsProbabilityMeasure P] (hβ : IsStandardRealBM β P) (r : ℝ) :
-    P.map (fun ω => exitPair r (fun t => β t ω)) = wienerC0.map (fun w : C0 => exitPair r w.1) :=
-  map_comp_pathC0 hβ (F := fun w : C0 => exitPair r w.1) (measurable_exitPairC0 r)
+    P.map (fun ω => exitPair r (fun t => β t ω)) = wienerC0.map (fun w : C0 => exitPair r w.val) :=
+  map_comp_pathC0 hβ (F := fun w : C0 => exitPair r w.val) (measurable_exitPairC0 r)
 
 lemma measurable_exitPair [IsProbabilityMeasure P] (hβ : IsStandardRealBM β P) (r : ℝ) :
     Measurable fun ω => exitPair r (fun t => β t ω) :=
@@ -116,8 +116,8 @@ theorem map_exitPair_zero [IsProbabilityMeasure P] (hβ : IsStandardRealBM β P)
     simp [exitPair, hτ, endVal, (hproc.1 ω).2]
   have h2 : exitLaw 0 = Measure.dirac 0 := by
     unfold exitLaw
-    have : (fun w : C0 => exitTime 0 w.1) = fun _ => (0 : ℝ≥0∞) := by
-      funext w; exact exitTime_of_nonpos (le_refl (0 : ℝ)) w.1
+    have : (fun w : C0 => exitTime 0 w.val) = fun _ => (0 : ℝ≥0∞) := by
+      funext w; exact exitTime_of_nonpos (le_refl (0 : ℝ)) w.val
     rw [this, Measure.map_const, measure_univ, one_smul]
   have h3 : symLaw 0 = Measure.dirac 0 := by
     simp only [symLaw, neg_zero]

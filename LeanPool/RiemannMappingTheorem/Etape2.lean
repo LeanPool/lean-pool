@@ -11,6 +11,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.Add
 public import Mathlib.Analysis.Calculus.FDeriv.Mul
 
 public import LeanPool.RiemannMappingTheorem.Defs
+import Mathlib.Analysis.Calculus.FDeriv.Pow
 import Mathlib.Analysis.Complex.Schwarz
 import Mathlib.MeasureTheory.Covering.Besicovitch
 

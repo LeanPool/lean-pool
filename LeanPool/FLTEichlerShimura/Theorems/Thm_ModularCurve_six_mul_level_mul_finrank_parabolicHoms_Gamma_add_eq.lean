@@ -266,7 +266,7 @@ theorem isParabolicHom_of_forall (hneg : (-1 : SL(2, ℤ)) ∈ Γ)
     have : δ * ModularGroup.T ^ k * δ⁻¹ = ε⁻¹ * γ := by
       rw [hγε, inv_mul_cancel_left]
     rw [this]
-    exact Γ.mul_mem (Γ.inv_mem hεmem) γ.2
+    exact Γ.mul_mem (Γ.inv_mem hεmem) γ.property
   obtain ⟨t, ht⟩ := apply_conj_zpow φ hpmem
   rw [apply_gen_eq_zero_of_forall φ h, smul_zero] at ht
   have hsplit : γ = ⟨ε, hεmem⟩ * ⟨_, hpmem⟩ := by
@@ -536,13 +536,13 @@ noncomputable def resHom :
 
 theorem resHom_apply (φ : Additive ↥(Gpm N) →+ ℚ) (γ : CongruenceSubgroup.Gamma N) :
     resHom N φ (Additive.ofMul γ) =
-      φ (Additive.ofMul ⟨(γ : SL(2, ℤ)), Subgroup.mem_sup_left γ.2⟩) := rfl
+      φ (Additive.ofMul ⟨(γ : SL(2, ℤ)), Subgroup.mem_sup_left γ.property⟩) := rfl
 
 theorem resHom_mem (φ : Additive ↥(Gpm N) →+ ℚ) (hφ : φ ∈ parabolicHoms ℚ (Gpm N) ℚ) :
     resHom N φ ∈ parabolicHoms ℚ (CongruenceSubgroup.Gamma N) ℚ := by
   intro γ hγ
   rw [resHom_apply]
-  exact hφ ⟨(γ : SL(2, ℤ)), Subgroup.mem_sup_left γ.2⟩ hγ
+  exact hφ ⟨(γ : SL(2, ℤ)), Subgroup.mem_sup_left γ.property⟩ hγ
 
 noncomputable def resP :
     parabolicHoms ℚ (Gpm N) ℚ →ₗ[ℚ] parabolicHoms ℚ (CongruenceSubgroup.Gamma N) ℚ :=
@@ -552,22 +552,22 @@ theorem resP_bijective : Function.Bijective (resP N) := by
   constructor
   · intro φ ψ h
     apply Subtype.ext
-    have hφ := φ.2
-    have hψ := ψ.2
+    have hφ := φ.property
+    have hψ := ψ.property
     rw [mem_parabolicHoms_iff] at hφ hψ
     obtain ⟨χ, -, huniq⟩ := existsUnique_isParabolicHom_sup_zpowers_neg_one_apply_eq
-      (CongruenceSubgroup.Gamma N) ℚ (resHom N φ) (resHom_mem N φ φ.2)
-    have e1 := huniq φ.1 ⟨hφ, fun γ => rfl⟩
-    have e2 := huniq ψ.1 ⟨hψ, fun γ => ?_⟩
+      (CongruenceSubgroup.Gamma N) ℚ (resHom N φ) (resHom_mem N φ φ.property)
+    have e1 := huniq φ.val ⟨hφ, fun γ => rfl⟩
+    have e2 := huniq ψ.val ⟨hψ, fun γ => ?_⟩
     · exact e1.trans e2.symm
     · have := congrArg (fun f : parabolicHoms ℚ (CongruenceSubgroup.Gamma N) ℚ =>
         (f : Additive ↥(CongruenceSubgroup.Gamma N) →+ ℚ) (Additive.ofMul γ)) h
       exact this.symm
   · intro ψ
-    have hψ := ψ.2
+    have hψ := ψ.property
     rw [mem_parabolicHoms_iff] at hψ
     obtain ⟨χ, ⟨hχ, hχres⟩, -⟩ := existsUnique_isParabolicHom_sup_zpowers_neg_one_apply_eq
-      (CongruenceSubgroup.Gamma N) ℚ ψ.1 hψ
+      (CongruenceSubgroup.Gamma N) ℚ ψ.val hψ
     refine ⟨⟨χ, hχ⟩, ?_⟩
     apply Subtype.ext
     ext γ

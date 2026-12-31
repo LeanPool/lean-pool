@@ -44,67 +44,67 @@ private theorem dyadicGoodPart_l1_le
     {F : Vec3 → ℝ} (hF : Integrable F) {D : Set DyadicIndex}
     (hD : D.Pairwise (Function.onFun Disjoint dyadicCubeSet)) :
     (∫⁻ x, ENNReal.ofReal |dyadicGoodPart F D x|) ≤ dyadicL1Norm F := by
-  let U : Set Vec3 := ⋃ Q : {Q // Q ∈ D}, dyadicCubeSet Q.1
+  let U : Set Vec3 := ⋃ Q : {Q // Q ∈ D}, dyadicCubeSet Q.val
   have hUmeas : MeasurableSet U := by
     apply MeasurableSet.iUnion
     intro Q
-    exact dyadicCube_measurable Q.1.scale Q.1.corner
+    exact dyadicCube_measurable Q.val.scale Q.val.corner
   have hUdisjoint : Pairwise (Function.onFun Disjoint
-      (fun Q : {Q // Q ∈ D} => dyadicCubeSet Q.1)) := by
+      (fun Q : {Q // Q ∈ D} => dyadicCubeSet Q.val)) := by
     intro Q R hQR
-    exact hD Q.2 R.2 (Subtype.coe_ne_coe.mpr hQR)
+    exact hD Q.property R.property (Subtype.coe_ne_coe.mpr hQR)
   have hU_good :
       (∫⁻ x in U, ENNReal.ofReal |dyadicGoodPart F D x|) ≤
         ∫⁻ x in U, ENNReal.ofReal |F x| := by
     calc
       (∫⁻ x in U, ENNReal.ofReal |dyadicGoodPart F D x|) =
           tsum (fun Q : {Q // Q ∈ D} =>
-            ∫⁻ x in dyadicCubeSet Q.1,
+            ∫⁻ x in dyadicCubeSet Q.val,
               ENNReal.ofReal |dyadicGoodPart F D x|) := by
         dsimp [U]
         apply lintegral_iUnion
         · intro Q
-          exact dyadicCube_measurable Q.1.scale Q.1.corner
+          exact dyadicCube_measurable Q.val.scale Q.val.corner
         · exact hUdisjoint
       _ = tsum (fun Q : {Q // Q ∈ D} =>
-          ENNReal.ofReal |dyadicAverage F Q.1| *
-            volume (dyadicCubeSet Q.1)) := by
+          ENNReal.ofReal |dyadicAverage F Q.val| *
+            volume (dyadicCubeSet Q.val)) := by
         apply tsum_congr
         intro Q
         calc
-          (∫⁻ x in dyadicCubeSet Q.1,
+          (∫⁻ x in dyadicCubeSet Q.val,
               ENNReal.ofReal |dyadicGoodPart F D x|) =
-              ∫⁻ x in dyadicCubeSet Q.1,
-                ENNReal.ofReal |dyadicAverage F Q.1| := by
+              ∫⁻ x in dyadicCubeSet Q.val,
+                ENNReal.ofReal |dyadicAverage F Q.val| := by
             apply setLIntegral_congr_fun
-              (dyadicCube_measurable Q.1.scale Q.1.corner)
+              (dyadicCube_measurable Q.val.scale Q.val.corner)
             intro x hx
             change ENNReal.ofReal |dyadicGoodPart F D x| =
-              ENNReal.ofReal |dyadicAverage F Q.1|
-            rw [dyadicGoodPart_eq_average_on_cube hD Q.2 hx]
-          _ = ENNReal.ofReal |dyadicAverage F Q.1| *
-              volume (dyadicCubeSet Q.1) := by
+              ENNReal.ofReal |dyadicAverage F Q.val|
+            rw [dyadicGoodPart_eq_average_on_cube hD Q.property hx]
+          _ = ENNReal.ofReal |dyadicAverage F Q.val| *
+              volume (dyadicCubeSet Q.val) := by
             exact setLIntegral_const _ _
       _ ≤ tsum (fun Q : {Q // Q ∈ D} =>
-          ∫⁻ x in dyadicCubeSet Q.1, ENNReal.ofReal |F x|) := by
+          ∫⁻ x in dyadicCubeSet Q.val, ENNReal.ofReal |F x|) := by
         apply tsum_le_tsum
         intro Q
         have hI : IntegrableOn (fun x => |F x|)
-            (dyadicCubeSet Q.1) volume := hF.norm.integrableOn
-        have hnonneg : 0 ≤ᵐ[volume.restrict (dyadicCubeSet Q.1)]
+            (dyadicCubeSet Q.val) volume := hF.norm.integrableOn
+        have hnonneg : 0 ≤ᵐ[volume.restrict (dyadicCubeSet Q.val)]
             (fun x => |F x|) := ae_of_all _ (fun x => abs_nonneg _)
         have havg := ofReal_setAverage hI hnonneg
-        have habs := abs_dyadicAverage_le_dyadicAbsAverage (F := F) Q.1
-        have hle : ENNReal.ofReal |dyadicAverage F Q.1| ≤
-            ENNReal.ofReal (⨍ x in dyadicCubeSet Q.1, |F x|) := by
+        have habs := abs_dyadicAverage_le_dyadicAbsAverage (F := F) Q.val
+        have hle : ENNReal.ofReal |dyadicAverage F Q.val| ≤
+            ENNReal.ofReal (⨍ x in dyadicCubeSet Q.val, |F x|) := by
           exact ENNReal.ofReal_le_ofReal habs
         rw [havg] at hle
-        have hvol0 : volume (dyadicCubeSet Q.1) ≠ 0 := by
-          change volume (dyadicCube Q.1.scale Q.1.corner) ≠ 0
+        have hvol0 : volume (dyadicCubeSet Q.val) ≠ 0 := by
+          change volume (dyadicCube Q.val.scale Q.val.corner) ≠ 0
           rw [volume_dyadicCube_eq_pow]
           positivity
-        have hvoltop : volume (dyadicCubeSet Q.1) ≠ ∞ := by
-          change volume (dyadicCube Q.1.scale Q.1.corner) ≠ ∞
+        have hvoltop : volume (dyadicCubeSet Q.val) ≠ ∞ := by
+          change volume (dyadicCube Q.val.scale Q.val.corner) ≠ ∞
           rw [volume_dyadicCube_eq_pow]
           exact ENNReal.ofReal_ne_top
         have hconst :=
@@ -115,7 +115,7 @@ private theorem dyadicGoodPart_l1_le
         dsimp [U]
         apply lintegral_iUnion
         · intro Q
-          exact dyadicCube_measurable Q.1.scale Q.1.corner
+          exact dyadicCube_measurable Q.val.scale Q.val.corner
         · exact hUdisjoint
   have hU_compl :
       (∫⁻ x in Uᶜ, ENNReal.ofReal |dyadicGoodPart F D x|) =
@@ -145,105 +145,105 @@ private theorem dyadicBadPart_l1_sum_le
     {F : Vec3 → ℝ} (hF : Integrable F) {D : Set DyadicIndex}
     (hD : D.Pairwise (Function.onFun Disjoint dyadicCubeSet)) :
     (tsum (fun Q : {Q // Q ∈ D} =>
-      ∫⁻ x in dyadicCubeSet Q.1,
-        ENNReal.ofReal |dyadicBadPart F Q.1 x|)) ≤
+      ∫⁻ x in dyadicCubeSet Q.val,
+        ENNReal.ofReal |dyadicBadPart F Q.val x|)) ≤
       2 * dyadicL1Norm F := by
-  let U : Set Vec3 := ⋃ Q : {Q // Q ∈ D}, dyadicCubeSet Q.1
+  let U : Set Vec3 := ⋃ Q : {Q // Q ∈ D}, dyadicCubeSet Q.val
   have hUdisjoint : Pairwise (Function.onFun Disjoint
-      (fun Q : {Q // Q ∈ D} => dyadicCubeSet Q.1)) := by
+      (fun Q : {Q // Q ∈ D} => dyadicCubeSet Q.val)) := by
     intro Q R hQR
-    exact hD Q.2 R.2 (Subtype.coe_ne_coe.mpr hQR)
+    exact hD Q.property R.property (Subtype.coe_ne_coe.mpr hQR)
   have hbad (Q : {Q // Q ∈ D}) :
-      (∫⁻ x in dyadicCubeSet Q.1,
-        ENNReal.ofReal |dyadicBadPart F Q.1 x|) ≤
-        2 * (∫⁻ x in dyadicCubeSet Q.1, ENNReal.ofReal |F x|) := by
+      (∫⁻ x in dyadicCubeSet Q.val,
+        ENNReal.ofReal |dyadicBadPart F Q.val x|) ≤
+        2 * (∫⁻ x in dyadicCubeSet Q.val, ENNReal.ofReal |F x|) := by
     have hrewrite :
-        (∫⁻ x in dyadicCubeSet Q.1,
-          ENNReal.ofReal |dyadicBadPart F Q.1 x|) =
-          ∫⁻ x in dyadicCubeSet Q.1,
-            ENNReal.ofReal |F x - dyadicAverage F Q.1| := by
+        (∫⁻ x in dyadicCubeSet Q.val,
+          ENNReal.ofReal |dyadicBadPart F Q.val x|) =
+          ∫⁻ x in dyadicCubeSet Q.val,
+            ENNReal.ofReal |F x - dyadicAverage F Q.val| := by
       apply setLIntegral_congr_fun
-        (dyadicCube_measurable Q.1.scale Q.1.corner)
+        (dyadicCube_measurable Q.val.scale Q.val.corner)
       intro x hx
-      change ENNReal.ofReal (|(dyadicCubeSet Q.1).indicator
-        (fun x => F x - dyadicAverage F Q.1) x|) =
-        ENNReal.ofReal |F x - dyadicAverage F Q.1|
-      have hx' : x ∈ dyadicCubeSet Q.1 := hx
+      change ENNReal.ofReal (|(dyadicCubeSet Q.val).indicator
+        (fun x => F x - dyadicAverage F Q.val) x|) =
+        ENNReal.ofReal |F x - dyadicAverage F Q.val|
+      have hx' : x ∈ dyadicCubeSet Q.val := hx
       rw [Set.indicator_of_mem hx']
     have hI : IntegrableOn (fun x => |F x|)
-        (dyadicCubeSet Q.1) volume := hF.norm.integrableOn
-    have hnonneg : 0 ≤ᵐ[volume.restrict (dyadicCubeSet Q.1)]
+        (dyadicCubeSet Q.val) volume := hF.norm.integrableOn
+    have hnonneg : 0 ≤ᵐ[volume.restrict (dyadicCubeSet Q.val)]
         (fun x => |F x|) := ae_of_all _ (fun x => abs_nonneg _)
     have havg := ofReal_setAverage hI hnonneg
-    have habs := abs_dyadicAverage_le_dyadicAbsAverage (F := F) Q.1
+    have habs := abs_dyadicAverage_le_dyadicAbsAverage (F := F) Q.val
     have hconst :
-        ENNReal.ofReal |dyadicAverage F Q.1| * volume (dyadicCubeSet Q.1) ≤
-          ∫⁻ x in dyadicCubeSet Q.1, ENNReal.ofReal |F x| := by
-      have hle : ENNReal.ofReal |dyadicAverage F Q.1| ≤
-          ENNReal.ofReal (⨍ x in dyadicCubeSet Q.1, |F x|) :=
+        ENNReal.ofReal |dyadicAverage F Q.val| * volume (dyadicCubeSet Q.val) ≤
+          ∫⁻ x in dyadicCubeSet Q.val, ENNReal.ofReal |F x| := by
+      have hle : ENNReal.ofReal |dyadicAverage F Q.val| ≤
+          ENNReal.ofReal (⨍ x in dyadicCubeSet Q.val, |F x|) :=
         ENNReal.ofReal_le_ofReal habs
       rw [havg] at hle
-      have hvol0 : volume (dyadicCubeSet Q.1) ≠ 0 := by
-        change volume (dyadicCube Q.1.scale Q.1.corner) ≠ 0
+      have hvol0 : volume (dyadicCubeSet Q.val) ≠ 0 := by
+        change volume (dyadicCube Q.val.scale Q.val.corner) ≠ 0
         rw [volume_dyadicCube_eq_pow]
         positivity
-      have hvoltop : volume (dyadicCubeSet Q.1) ≠ ∞ := by
-        change volume (dyadicCube Q.1.scale Q.1.corner) ≠ ∞
+      have hvoltop : volume (dyadicCubeSet Q.val) ≠ ∞ := by
+        change volume (dyadicCube Q.val.scale Q.val.corner) ≠ ∞
         rw [volume_dyadicCube_eq_pow]
         exact ENNReal.ofReal_ne_top
       exact (ENNReal.le_div_iff_mul_le
         (Or.inl hvol0) (Or.inl hvoltop)).mp hle
     rw [hrewrite]
     calc
-      (∫⁻ x in dyadicCubeSet Q.1,
-          ENNReal.ofReal |F x - dyadicAverage F Q.1|) ≤
-          ∫⁻ x in dyadicCubeSet Q.1,
-            ENNReal.ofReal (|F x| + |dyadicAverage F Q.1|) := by
+      (∫⁻ x in dyadicCubeSet Q.val,
+          ENNReal.ofReal |F x - dyadicAverage F Q.val|) ≤
+          ∫⁻ x in dyadicCubeSet Q.val,
+            ENNReal.ofReal (|F x| + |dyadicAverage F Q.val|) := by
         apply lintegral_mono
         intro x
         exact ENNReal.ofReal_le_ofReal (abs_sub _ _)
-      _ = (∫⁻ x in dyadicCubeSet Q.1, ENNReal.ofReal |F x|) +
-          ENNReal.ofReal |dyadicAverage F Q.1| *
-            volume (dyadicCubeSet Q.1) := by
+      _ = (∫⁻ x in dyadicCubeSet Q.val, ENNReal.ofReal |F x|) +
+          ENNReal.ofReal |dyadicAverage F Q.val| *
+            volume (dyadicCubeSet Q.val) := by
         calc
-          (∫⁻ x in dyadicCubeSet Q.1,
-              ENNReal.ofReal (|F x| + |dyadicAverage F Q.1|)) =
-              ∫⁻ x in dyadicCubeSet Q.1,
+          (∫⁻ x in dyadicCubeSet Q.val,
+              ENNReal.ofReal (|F x| + |dyadicAverage F Q.val|)) =
+              ∫⁻ x in dyadicCubeSet Q.val,
                 (ENNReal.ofReal |F x| +
-                  ENNReal.ofReal |dyadicAverage F Q.1|) := by
+                  ENNReal.ofReal |dyadicAverage F Q.val|) := by
             apply setLIntegral_congr_fun
-              (dyadicCube_measurable Q.1.scale Q.1.corner)
+              (dyadicCube_measurable Q.val.scale Q.val.corner)
             intro x hx
-            change ENNReal.ofReal (|F x| + |dyadicAverage F Q.1|) =
-              ENNReal.ofReal |F x| + ENNReal.ofReal |dyadicAverage F Q.1|
+            change ENNReal.ofReal (|F x| + |dyadicAverage F Q.val|) =
+              ENNReal.ofReal |F x| + ENNReal.ofReal |dyadicAverage F Q.val|
             rw [ENNReal.ofReal_add (abs_nonneg _) (abs_nonneg _)]
-          _ = (∫⁻ x in dyadicCubeSet Q.1, ENNReal.ofReal |F x|) +
-              ENNReal.ofReal |dyadicAverage F Q.1| *
-                volume (dyadicCubeSet Q.1) := by
+          _ = (∫⁻ x in dyadicCubeSet Q.val, ENNReal.ofReal |F x|) +
+              ENNReal.ofReal |dyadicAverage F Q.val| *
+                volume (dyadicCubeSet Q.val) := by
             rw [lintegral_add_right
               (fun x => ENNReal.ofReal |F x|)
-              (μ := volume.restrict (dyadicCubeSet Q.1)) measurable_const,
+              (μ := volume.restrict (dyadicCubeSet Q.val)) measurable_const,
               setLIntegral_const]
-      _ ≤ (∫⁻ x in dyadicCubeSet Q.1, ENNReal.ofReal |F x|) +
-          (∫⁻ x in dyadicCubeSet Q.1, ENNReal.ofReal |F x|) := by
+      _ ≤ (∫⁻ x in dyadicCubeSet Q.val, ENNReal.ofReal |F x|) +
+          (∫⁻ x in dyadicCubeSet Q.val, ENNReal.ofReal |F x|) := by
         simpa [add_comm] using
           (add_le_add_left hconst
-            (∫⁻ x in dyadicCubeSet Q.1, ENNReal.ofReal |F x|))
-      _ = 2 * (∫⁻ x in dyadicCubeSet Q.1, ENNReal.ofReal |F x|) := by
+            (∫⁻ x in dyadicCubeSet Q.val, ENNReal.ofReal |F x|))
+      _ = 2 * (∫⁻ x in dyadicCubeSet Q.val, ENNReal.ofReal |F x|) := by
         ring
   have hsumF :
       (tsum (fun Q : {Q // Q ∈ D} =>
-          ∫⁻ x in dyadicCubeSet Q.1, ENNReal.ofReal |F x|)) ≤
+          ∫⁻ x in dyadicCubeSet Q.val, ENNReal.ofReal |F x|)) ≤
         dyadicL1Norm F := by
     calc
       (tsum (fun Q : {Q // Q ∈ D} =>
-          ∫⁻ x in dyadicCubeSet Q.1, ENNReal.ofReal |F x|)) =
+          ∫⁻ x in dyadicCubeSet Q.val, ENNReal.ofReal |F x|)) =
           ∫⁻ x in U, ENNReal.ofReal |F x| := by
         symm
         dsimp [U]
         apply lintegral_iUnion
         · intro Q
-          exact dyadicCube_measurable Q.1.scale Q.1.corner
+          exact dyadicCube_measurable Q.val.scale Q.val.corner
         · exact hUdisjoint
       _ ≤ dyadicL1Norm F := by
         dsimp [dyadicL1Norm]
@@ -251,13 +251,13 @@ private theorem dyadicBadPart_l1_sum_le
         exact MeasureTheory.Measure.restrict_le_self
   calc
     (tsum (fun Q : {Q // Q ∈ D} =>
-        ∫⁻ x in dyadicCubeSet Q.1,
-        ENNReal.ofReal |dyadicBadPart F Q.1 x|)) ≤
+        ∫⁻ x in dyadicCubeSet Q.val,
+        ENNReal.ofReal |dyadicBadPart F Q.val x|)) ≤
         tsum (fun Q : {Q // Q ∈ D} =>
-          2 * (∫⁻ x in dyadicCubeSet Q.1, ENNReal.ofReal |F x|)) :=
+          2 * (∫⁻ x in dyadicCubeSet Q.val, ENNReal.ofReal |F x|)) :=
       tsum_le_tsum (fun Q => hbad Q)
     _ = 2 * (tsum (fun Q : {Q // Q ∈ D} =>
-        ∫⁻ x in dyadicCubeSet Q.1, ENNReal.ofReal |F x|)) := by
+        ∫⁻ x in dyadicCubeSet Q.val, ENNReal.ofReal |F x|)) := by
       rw [ENNReal.tsum_mul_left]
     _ ≤ 2 * dyadicL1Norm F := by gcongr
 

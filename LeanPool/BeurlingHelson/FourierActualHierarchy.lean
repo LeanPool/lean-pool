@@ -351,7 +351,7 @@ section Support
 open FourierRootMixture
 omit [MeasurableSpace X] in
 theorem active_sum (p : τ → ℝ) (f : τ → ℝ) (hp : ∀ t, 0 ≤ p t) :
-    (∑ t : {t // 0<p t},p t.1*f t.1)=∑ t,p t*f t := by
+    (∑ t : {t // 0<p t},p t.val*f t.val)=∑ t,p t*f t := by
   classical
   have he := Finset.sum_subtype_eq_sum_filter (s:=Finset.univ) (fun t=>p t*f t) (p:=fun t=>0<p t)
   rw [Finset.sum_filter] at he
@@ -376,30 +376,30 @@ theorem actual_zero_weight_root_mixture (p : τ → ℝ) (w : τ → X → ℝ) 
     (∫ xy : X×X,(Real.sqrt (rmean p w (d xy))-
       Real.sqrt (rmean p w xy.1*rmean p w xy.2))^2 ∂μ.prod μ)≤(A+β)^2 := by
   classical
-  let pp : {t // 0<p t}→ℝ:=fun t=>p t.1
-  let ww : {t // 0<p t}→X→ℝ:=fun t=>w t.1
+  let pp : {t // 0<p t}→ℝ:=fun t=>p t.val
+  let ww : {t // 0<p t}→X→ℝ:=fun t=>w t.val
   have hp1' : ∑ t,pp t=1:=by
     have h:=active_sum p (fun _=>1) hp
     simpa [pp,hp1] using h
   have hmean (x : X) : meanMask pp ww x=rmean p w x:=active_sum p (fun t=>w t x) hp
-  have hdev (t : {t // 0<p t}) (x : X) : normalized pp ww t x=vdev p w t.1 x:=by
+  have hdev (t : {t // 0<p t}) (x : X) : normalized pp ww t x=vdev p w t.val x:=by
     unfold normalized
     rw [hmean]
-    simp only [vdev,ite_eq_right t.2.ne',←relativeCenter_eq_dev]
+    simp only [vdev,ite_eq_right t.property.ne',←relativeCenter_eq_dev]
     rfl
   have hstrong := relative_homogeneous μ p w M (β^2) hM hrel
   have hstr' : ∀ h : X→ℂ,Measurable h→(∃ C : ℝ,∀ x,‖h x‖≤C)→
       ∑ s,pp s*‖mlin μ h (fun x=>(normalized pp ww s x:ℂ))‖^2≤β^2/M*(∫ x,‖h x‖^2 ∂μ) := by
     intro h hhm hhb
     obtain ⟨C,hC⟩:=hhb
-    have he (s : {t // 0<p t}) : (fun x=>(normalized pp ww s x:ℂ))=fun x=>(vdev p w s.1 x:ℂ):=by
+    have he (s : {t // 0<p t}) : (fun x=>(normalized pp ww s x:ℂ))=fun x=>(vdev p w s.val x:ℂ):=by
       funext x
       rw [hdev]
     simp only [he,pp]
     rw [active_sum p (fun s=>‖mlin μ h (fun x=>(vdev p w s x:ℂ))‖^2) hp]
     exact hstrong h hhm ⟨max C 0,le_max_right _ _,fun x=>(hC x).trans (le_max_left _ _)⟩
-  have h := full_primitive_root_HS μ pp ww d A β M hA hβ (fun t=>t.2) hp1' hM hμ hd
-    (fun t=>hwm t.1) (fun t=>hw t.1) (fun t=>hw1 t.1) (fun t=>hprim t.1) hstr'
+  have h := full_primitive_root_HS μ pp ww d A β M hA hβ (fun t=>t.property) hp1' hM hμ hd
+    (fun t=>hwm t.val) (fun t=>hw t.val) (fun t=>hw1 t.val) (fun t=>hprim t.val) hstr'
   simpa only [hmean] using h
 
 section ActualFourier

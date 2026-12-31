@@ -126,9 +126,9 @@ noncomputable def RelFOInterpretation.ordExtendSrcLEquiv
         | le =>
           exact (((LHom.realize_onFormula φ _).trans
             (realize_lexLeF (L := L₁) (A := A) (Tag := T) (d := d)
-              (t₁ := (x 0).1.1) (t₂ := (x 1).1.1)
-              (v := fun p => (x p.1).1.2 p.2))).trans
-            (tagTupleLe_iff_le (x 0).1 (x 1).1)).symm }
+              (t₁ := (x 0).val.1) (t₂ := (x 1).val.1)
+              (v := fun p => (x p.1).val.2 p.2))).trans
+            (tagTupleLe_iff_le (x 0).val (x 1).val)).symm }
 
 end OrdExtendSrc
 

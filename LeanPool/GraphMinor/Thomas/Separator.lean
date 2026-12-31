@@ -472,8 +472,8 @@ theorem exists_menger_walks_of_min_sep
   have hg_inj : Function.Injective g := by
     intro i j hij
     by_contra hne
-    have h1 : (g i).1 ∈ (Q i).walk.support := (hex i).choose_spec.1
-    have h2 : (g i).1 ∈ (Q j).walk.support :=
+    have h1 : (g i).val ∈ (Q i).walk.support := (hex i).choose_spec.1
+    have h2 : (g i).val ∈ (Q j).walk.support :=
       (congrArg Subtype.val hij) ▸ (hex j).choose_spec.1
     exact Set.disjoint_left.1 (hQ hne) h1 h2
   have hcard_eq : Fintype.card (Fin X.ncard) = Fintype.card X := by
@@ -481,25 +481,25 @@ theorem exists_menger_walks_of_min_sep
       Set.Finite.card_toFinset]
   have hg_bij : Function.Bijective g :=
     (Fintype.bijective_iff_injective_and_card g).2 ⟨hg_inj, hcard_eq⟩
-  have hg_uniq : ∀ (i : Fin X.ncard) (y : α), y ∈ (Q i).walk.support → y ∈ X → y = (g i).1 := by
+  have hg_uniq : ∀ (i : Fin X.ncard) (y : α), y ∈ (Q i).walk.support → y ∈ X → y = (g i).val := by
     intro i y hyQ hyX
     obtain ⟨j, hj⟩ := hg_bij.2 ⟨y, hyX⟩
-    have hj' : (g j).1 = y := congrArg Subtype.val hj
+    have hj' : (g j).val = y := congrArg Subtype.val hj
     have hyj : y ∈ (Q j).walk.support := hj' ▸ (hex j).choose_spec.1
     have hij : i = j := by
       by_contra hne
       exact Set.disjoint_left.1 (hQ hne) hyQ hyj
     exact hij ▸ hj'.symm
-  have hx_idx : ∀ x ∈ X, ∃ i : Fin X.ncard, (g i).1 = x := by
+  have hx_idx : ∀ x ∈ X, ∃ i : Fin X.ncard, (g i).val = x := by
     intro x hx
     obtain ⟨i, hi⟩ := hg_bij.2 ⟨x, hx⟩
     exact ⟨i, congrArg Subtype.val hi⟩
   let idx : ∀ x ∈ X, Fin X.ncard := fun x hx ↦ (hx_idx x hx).choose
-  have hidx_eq : ∀ x (hx : x ∈ X), (g (idx x hx)).1 = x :=
+  have hidx_eq : ∀ x (hx : x ∈ X), (g (idx x hx)).val = x :=
     fun x hx ↦ (hx_idx x hx).choose_spec
   have hidx_mem : ∀ x (hx : x ∈ X), x ∈ (Q (idx x hx)).walk.support := by
     intro x hx
-    have h1 : (g (idx x hx)).1 ∈ (Q (idx x hx)).walk.support := (hex (idx x hx)).choose_spec.1
+    have h1 : (g (idx x hx)).val ∈ (Q (idx x hx)).walk.support := (hex (idx x hx)).choose_spec.1
     rwa [hidx_eq x hx] at h1
   have hidx_inj : ∀ x (hx : x ∈ X) y (hy : y ∈ X), x ≠ y → idx x hx ≠ idx y hy := by
     intro x hx y hy hne heq

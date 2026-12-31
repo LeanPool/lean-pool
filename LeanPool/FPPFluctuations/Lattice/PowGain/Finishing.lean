@@ -50,7 +50,7 @@ theorem pow_pin_gain_of_contactBound_of_predictableCopy
       Tendsto (fun n => w n / n) atTop (𝓝 0) →
       Tendsto (fun n => H n / w n) atTop (𝓝 0) →
       (∀ᶠ n in atTop, |t n| ≤ 3 / 2 ∧ (n : ℝ) ^ c₀ ≤ w n ∧
-        |deriv (slopeCost μ) (t n)| ≤ μ.1 (pt2 0 1) - 4 * κ ∧
+        |deriv (slopeCost μ) (t n)| ≤ μ.val (pt2 0 1) - 4 * κ ∧
         |(i n : ℝ)| ≤ w n / 8 ∧ |(j n : ℝ)| ≤ w n / 8 ∧
         w n / 100 ≤ (j n : ℝ) - i n ∧ |(y₀ n : ℝ) - n * t n| ≤ w n / 8 ∧
         (Real.log n) ^ (-4 : ℝ) ≤ lam n ∧ lam n ≤ eta ∧

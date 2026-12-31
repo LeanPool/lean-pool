@@ -112,27 +112,27 @@ omit [MeasurableSpace I] [Countable I] [MeasurableSingletonClass I] [Fact (0 < �
 theorem mem_ringSet_cut_iff (δ : CycData I d) (p : CycPath d) (ℓ : ℝ≥0∞)
     (x : I × RingSpace d β) :
     x ∈ CycEntry.ringSet β ((δ, p.cut ℓ) : CycEntry I d) ↔
-      ∃ r : ℝ≥0, 0 < r ∧ (r : ℝ≥0∞) ≤ ℓ ∧ p.1.left r ≠ p.1.fn r ∧ x.1 = δ.copy ∧
-        x.2.2 = δ.clock β r ∧ x.2.1.1 = s(p.1.left r, p.1.fn r) := by
+      ∃ r : ℝ≥0, 0 < r ∧ (r : ℝ≥0∞) ≤ ℓ ∧ p.val.left r ≠ p.val.fn r ∧ x.1 = δ.copy ∧
+        x.2.2 = δ.clock β r ∧ x.2.1.val = s(p.val.left r, p.val.fn r) := by
   have hlen : CycEntry.len ((δ, p.cut ℓ) : CycEntry I d) = ℓ := CPath.cut_len _ _
-  have hfn : ∀ r : ℝ≥0, (r : ℝ≥0∞) ≤ ℓ → (p.cut ℓ).1.fn r = p.1.fn r := fun r hr => by
-    change (p.1.cut ℓ).fn r = _
+  have hfn : ∀ r : ℝ≥0, (r : ℝ≥0∞) ≤ ℓ → (p.cut ℓ).val.fn r = p.val.fn r := fun r hr => by
+    change (p.val.cut ℓ).fn r = _
     rw [CPath.cut_fn, min_eq_left hr]; simp
   constructor
   · rintro ⟨r, hr0, hrl, hne, h1, h2, h3⟩
     rw [hlen] at hrl
-    have hl : (p.cut ℓ).1.left r = p.1.left r := CPath.left_cut _ _ hr0 hrl
+    have hl : (p.cut ℓ).val.left r = p.val.left r := CPath.left_cut _ _ hr0 hrl
     have hf := hfn r hrl
-    have hne' : p.1.left r ≠ p.1.fn r := by rw [← hl, ← hf]; exact hne
-    have h3' : x.2.1.1 = s(p.1.left r, p.1.fn r) := by rw [← hl, ← hf]; exact h3
+    have hne' : p.val.left r ≠ p.val.fn r := by rw [← hl, ← hf]; exact hne
+    have h3' : x.2.1.val = s(p.val.left r, p.val.fn r) := by rw [← hl, ← hf]; exact h3
     exact ⟨r, hr0, hrl, hne', h1, h2, h3'⟩
   · rintro ⟨r, hr0, hrl, hne, h1, h2, h3⟩
-    have hl : (p.cut ℓ).1.left r = p.1.left r := CPath.left_cut _ _ hr0 hrl
+    have hl : (p.cut ℓ).val.left r = p.val.left r := CPath.left_cut _ _ hr0 hrl
     have hf := hfn r hrl
     refine ⟨r, hr0, by rw [hlen]; exact hrl, ?_, h1, h2, ?_⟩
-    · change (p.cut ℓ).1.left r ≠ (p.cut ℓ).1.fn r
+    · change (p.cut ℓ).val.left r ≠ (p.cut ℓ).val.fn r
       rw [hl, hf]; exact hne
-    · change x.2.1.1 = s((p.cut ℓ).1.left r, (p.cut ℓ).1.fn r)
+    · change x.2.1.val = s((p.cut ℓ).val.left r, (p.cut ℓ).val.fn r)
       rw [hl, hf]; exact h3
 
 variable {J : Type*} {jx : ∀ k : ℕ, CycRecN I d k → J} {X : J → CycPath d}
@@ -172,7 +172,7 @@ theorem mem_Z_iff_region (h : GAt P (drule P jx X) k r ρ) {r'' : ℝ≥0} (h1 :
     (h2 : (r'' : ℝ) ≤ r + β) {y : I × RingSpace d β}
     (hy2 : y.2.2 = (gdat P (drule P jx X) k).clock β r'') :
     y ∈ CycRec.region β (Sum.inl ⟨k, P.ideal (drule P jx X) k⟩ : CycRec I d) ∪
-        drvZown β (gdat P (drule P jx X) k) (gpth P (drule P jx X) k).1 r'' ↔
+        drvZown β (gdat P (drule P jx X) k) (gpth P (drule P jx X) k).val r'' ↔
       y ∈ ρ.region β := by
   rw [region_gAt h, Set.mem_union, Set.mem_union, CycSchemeEnv.mem_region_cut_iff]
   constructor
@@ -195,7 +195,7 @@ theorem mem_Q_iff_ringSet (h : GAt P (drule P jx X) k r ρ) {r'' : ℝ≥0} (h1 
     (h2 : (r'' : ℝ) ≤ r + β) {y : I × RingSpace d β}
     (hy2 : y.2.2 = (gdat P (drule P jx X) k).clock β r'') :
     y ∈ CycRec.ringSet β (Sum.inl ⟨k, P.ideal (drule P jx X) k⟩ : CycRec I d) ∪
-        drvQown β (gdat P (drule P jx X) k) (gpth P (drule P jx X) k).1 r'' ↔
+        drvQown β (gdat P (drule P jx X) k) (gpth P (drule P jx X) k).val r'' ↔
       y ∈ ρ.ringSet β := by
   rw [ringSet_gAt h, Set.mem_union, Set.mem_union, mem_ringSet_cut_iff]
   constructor

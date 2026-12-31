@@ -418,10 +418,10 @@ theorem IsConvexPolygon.exists_halfPlanesInter_ncard {P : Set (Fin 2 → ℝ)}
   have hfT : ∀ m, f m ∈ T := fun m ↦ by
     simp only [f]
     split_ifs
-    · exact (T.equivFin.symm _).2
+    · exact (T.equivFin.symm _).property
     · exact hj₀
   have hfsurj : ∀ j ∈ T, ∃ m, f m = j := fun j hj ↦ by
-    refine ⟨⟨T.equivFin ⟨j, hj⟩, lt_of_lt_of_le (T.equivFin ⟨j, hj⟩).2 hle⟩, ?_⟩
+    refine ⟨⟨T.equivFin ⟨j, hj⟩, lt_of_lt_of_le (T.equivFin ⟨j, hj⟩).isLt hle⟩, ?_⟩
     simp [f]
   refine ⟨fun m ↦ a (f m), fun m ↦ c (f m), ?_, by omega⟩
   ext x

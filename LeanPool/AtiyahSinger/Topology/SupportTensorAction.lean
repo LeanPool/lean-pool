@@ -283,7 +283,7 @@ private theorem compactSupportAction_openPushforward {X : Type u} {Y : Type v}
       compactSupportKZeroAction f a (compactSupportKZeroOpenExtension U hU b) =
         compactSupportKZeroOpenExtension U hU
           (compactSupportKZeroAction
-            (f.comp ⟨Subtype.val, continuous_subtype_val⟩) a b) := by
+            (f.comp ⟨Subtype.val, continuous_subtypeVal⟩) a b) := by
   let := hU.locallyCompactSpace
   intro b
   let S : Set (X × Y) := Prod.snd ⁻¹' U
@@ -295,9 +295,9 @@ private theorem compactSupportAction_openPushforward {X : Type u} {Y : Type v}
     left_inv _ := rfl
     right_inv _ := rfl
     continuous_toFun :=
-      continuous_subtype_val.fst.prodMk (continuous_subtype_val.snd.subtype_mk _)
+      continuous_subtypeVal.fst.prodMk (continuous_subtypeVal.snd.subtype_mk _)
     continuous_invFun :=
-      (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd)).subtype_mk _ }
+      (continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd)).subtype_mk _ }
   let qU : C(OnePoint Y, OnePoint U) :=
     ⟨onePointCollapse U, continuous_onePointCollapse U hU⟩
   let qP : C(OnePoint (X × Y), OnePoint (X × U)) :=
@@ -353,7 +353,7 @@ private theorem compactSupportAction_openPushforward {X : Type u} {Y : Type v}
     rfl
   let G : C(Y, X × Y) := f.prodMk (ContinuousMap.id Y)
   let GU : C(U, X × U) :=
-    (f.comp ⟨Subtype.val, continuous_subtype_val⟩).prodMk (ContinuousMap.id U)
+    (f.comp ⟨Subtype.val, continuous_subtypeVal⟩).prodMk (ContinuousMap.id U)
   have hG : IsProperMap G :=
     isProperMap_of_comp_of_t2 G.continuous continuous_snd isProperMap_id
   have hGU : IsProperMap GU :=
@@ -515,7 +515,7 @@ theorem BundleTriple.relativeClass_tensorRight_pullback
         ((BundleTriple.ofBoundary (a.source.tensor (W.pullback f))
           (a.target.tensor (W.pullback f))
           (a.boundary.tensorRight (W.pullback f).Fiber)).relativeClass hA) =
-      complexKZeroCompactSupportAction (f.comp ⟨Subtype.val, continuous_subtype_val⟩)
+      complexKZeroCompactSupportAction (f.comp ⟨Subtype.val, continuous_subtypeVal⟩)
         W.kZeroClass (relativeKZeroToCompactSupport.{_, 0} A hA (a.relativeClass hA)) := by
   classical
   -- Phase 2: use a proof-local action on the original relative/complement model.
@@ -524,14 +524,14 @@ theorem BundleTriple.relativeClass_tensorRight_pullback
       (w : ComplexKZero X) (c : RelativeKZero.{_, 0} A) : RelativeKZero.{_, 0} A :=
     letI := hA.isOpen_compl.locallyCompactSpace
     (relativeKZeroCompactSupportEquiv A hA).symm
-      (complexKZeroCompactSupportAction (g.comp ⟨Subtype.val, continuous_subtype_val⟩) w
+      (complexKZeroCompactSupportAction (g.comp ⟨Subtype.val, continuous_subtypeVal⟩) w
         (relativeKZeroToCompactSupport A hA c))
   have relativeAction_complement {Z : Type v} [TopologicalSpace Z] [CompactSpace Z] [T2Space Z]
       (A : Set Z) (hA : IsClosed A) (g : C(Z, X))
       (w : ComplexKZero X) (c : RelativeKZero.{_, 0} A) :
       letI := hA.isOpen_compl.locallyCompactSpace
       relativeKZeroToCompactSupport A hA (relativeAction A hA g w c) =
-        complexKZeroCompactSupportAction (g.comp ⟨Subtype.val, continuous_subtype_val⟩) w
+        complexKZeroCompactSupportAction (g.comp ⟨Subtype.val, continuous_subtypeVal⟩) w
           (relativeKZeroToCompactSupport A hA c) := by
     let := hA.isOpen_compl.locallyCompactSpace
     exact (relativeKZeroCompactSupportEquiv A hA).apply_symm_apply _
@@ -548,7 +548,7 @@ theorem BundleTriple.relativeClass_tensorRight_pullback
         (compactSupportKZeroOpenExtension Aᶜ hA.isOpen_compl c₀) =
       compactSupportKZeroOpenExtension Aᶜ hA.isOpen_compl
         (complexKZeroCompactSupportAction
-          (g.comp ⟨Subtype.val, continuous_subtype_val⟩) w c₀) at hopen
+          (g.comp ⟨Subtype.val, continuous_subtypeVal⟩) w c₀) at hopen
     calc
       _ = compactSupportKZeroToAbsolute
           (compactSupportKZeroOpenExtension Aᶜ hA.isOpen_compl
@@ -557,7 +557,7 @@ theorem BundleTriple.relativeClass_tensorRight_pullback
       _ = compactSupportKZeroToAbsolute
           (compactSupportKZeroOpenExtension Aᶜ hA.isOpen_compl
             (complexKZeroCompactSupportAction
-              (g.comp ⟨Subtype.val, continuous_subtype_val⟩) w c₀)) := by
+              (g.comp ⟨Subtype.val, continuous_subtypeVal⟩) w c₀)) := by
         rw [relativeAction_complement]
       _ = compactSupportKZeroToAbsolute
           (complexKZeroCompactSupportAction g w
@@ -583,8 +583,8 @@ theorem BundleTriple.relativeClass_tensorRight_pullback
     let P := preimageSubspaceMap Aᶜ p
     have hP : IsProperMap P :=
       isProperMap_preimageSubspaceMap Aᶜ p p.continuous.isProperMap
-    let i : C((Aᶜ : Set Z), Z) := ⟨Subtype.val, continuous_subtype_val⟩
-    let j : C(((p ⁻¹' A)ᶜ : Set Z'), Z') := ⟨Subtype.val, continuous_subtype_val⟩
+    let i : C((Aᶜ : Set Z), Z) := ⟨Subtype.val, continuous_subtypeVal⟩
+    let j : C(((p ⁻¹' A)ᶜ : Set Z'), Z') := ⟨Subtype.val, continuous_subtypeVal⟩
     have hmaps : (g.comp i).comp P = (g.comp p).comp j := rfl
     apply (relativeKZeroToCompactSupport_bijective (p ⁻¹' A) hB).injective
     rw [relativeKZeroToCompactSupport_pullback A hA p, relativeAction_complement,
@@ -696,7 +696,7 @@ theorem CompactSupportTriple.compactSupportClass_tensorRight_pullback
     have hA : IsClosed A := isClosed_supportWindowBoundary L
     let := hA.isOpen_compl.locallyCompactSpace
     let := (isOpen_interior (s := L)).locallyCompactSpace
-    let i : C(L, Y) := ⟨Subtype.val, continuous_subtype_val⟩
+    let i : C(L, Y) := ⟨Subtype.val, continuous_subtypeVal⟩
     let fL := f.comp i
     let t := a.windowTriple L haL
     let tW := BundleTriple.ofBoundary (t.source.tensor (W.pullback fL))
@@ -751,7 +751,7 @@ theorem CompactSupportTriple.compactSupportClass_tensorRight_pullback
     have hrelative : (b.windowTriple L haL).relativeClass hA = tW.relativeClass hA :=
       BundleTriple.relativeClass_eq_of_isIsomorphic hA _ _ htriple
     let e := supportWindowInteriorHomeomorph L
-    let j : C((Aᶜ : Set L), L) := ⟨Subtype.val, continuous_subtype_val⟩
+    let j : C((Aᶜ : Set L), L) := ⟨Subtype.val, continuous_subtypeVal⟩
     let g := fL.comp j
     let c := relativeKZeroToCompactSupport.{_, 0} A hA (t.relativeClass hA)
     have hpair : relativeKZeroToCompactSupport.{_, 0} A hA (tW.relativeClass hA) =
@@ -765,7 +765,7 @@ theorem CompactSupportTriple.compactSupportClass_tensorRight_pullback
       complexKZeroCompactSupportAction (g.comp ⟨e.symm, e.symm.continuous⟩) W.kZeroClass
         (compactSupportKZeroHomeomorph e c) at hhomeomorph
     have hmap : g.comp ⟨e.symm, e.symm.continuous⟩ =
-        f.comp (⟨Subtype.val, continuous_subtype_val⟩ : C(interior L, Y)) := rfl
+        f.comp (⟨Subtype.val, continuous_subtypeVal⟩ : C(interior L, Y)) := rfl
     rw [hmap] at hhomeomorph
     have hopen := compactSupportAction_openPushforward (interior L) isOpen_interior f
       ((compactSupportKZeroCompactEquiv X).symm W.kZeroClass)
@@ -775,7 +775,7 @@ theorem CompactSupportTriple.compactSupportClass_tensorRight_pullback
           (compactSupportKZeroHomeomorph e c)) =
       compactSupportKZeroOpenExtension (interior L) isOpen_interior
         (complexKZeroCompactSupportAction
-          (f.comp ⟨Subtype.val, continuous_subtype_val⟩) W.kZeroClass
+          (f.comp ⟨Subtype.val, continuous_subtypeVal⟩) W.kZeroClass
           (compactSupportKZeroHomeomorph e c)) at hopen
     change b.compactSupportClass = _
     rw [b.compactSupportClass_eq_windowClass L hL haL,

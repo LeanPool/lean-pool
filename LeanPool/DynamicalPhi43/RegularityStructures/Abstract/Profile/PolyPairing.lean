@@ -52,16 +52,16 @@ theorem integral_polyEval_mul_lineIter_shellP {N' : ℕ} (hh : ShellProfile h N)
     ∫ w, polyEval y (Pi.single l 1) w * lineIter (multiDirs k) (scaledShell h n) (y - w) = 0 := by
   have : (volume : Measure ParabolicSpace).IsAddHaarMeasure :=
     (inferInstance : (volume.prod volume : Measure ParabolicSpace).IsAddHaarMeasure)
-  have hl : fnWeight (l.1 : Fin 4 → ℕ) < N := by
-    have h1 := l.2
+  have hl : fnWeight (l.val : Fin 4 → ℕ) < N := by
+    have h1 := l.property
     rw [← fnWeight_equivFunOnFinite] at *
-    have : (Finsupp.equivFunOnFinite.symm (l.1 : Fin 4 → ℕ)) = l.1 := by ext; rfl
+    have : (Finsupp.equivFunOnFinite.symm (l.val : Fin 4 → ℕ)) = l.val := by ext; rfl
     rw [this]; omega
   have hsub := integral_sub_left_eq_self
-    (fun v => monoFn (l.1 : Fin 4 → ℕ) (-v) * lineIter (multiDirs k) (scaledShell h n) v) volume y
+    (fun v => monoFn (l.val : Fin 4 → ℕ) (-v) * lineIter (multiDirs k) (scaledShell h n) v) volume y
   simp only [neg_sub] at hsub
   have e : ∀ w, polyEval y (Pi.single l 1) w * lineIter (multiDirs k) (scaledShell h n) (y - w) =
-      monoFn (l.1 : Fin 4 → ℕ) (w - y) * lineIter (multiDirs k) (scaledShell h n) (y - w) :=
+      monoFn (l.val : Fin 4 → ℕ) (w - y) * lineIter (multiDirs k) (scaledShell h n) (y - w) :=
     fun w => by rw [polyEval_single, evalParabolic_monomial_eq]
   simp_rw [e]
   rw [hsub]

@@ -71,7 +71,8 @@ theorem analytic_critical_values_haar_null (m n : ℕ) {W : Set (Coord m)} (hW :
         exact htr y hy hc.2
       obtain ⟨T,hTc,hTF,he⟩ := TopologicalSpace.isOpen_sUnion_countable Fam (fun _ h => h.1)
       let : Countable T := hTc.to_subtype
-      have hT : μ (⋃ i : T, F '' (i.val ∩ C)) = 0 := measure_iUnion_null (fun i => (hTF i.2).2)
+      have hT : μ (⋃ i : T, F '' (i.val ∩ C)) = 0 :=
+        measure_iUnion_null (fun i => (hTF i.property).2)
       apply measure_mono_null _ (measure_union_null hZ hT)
       rintro _ ⟨x,hx,rfl⟩
       by_cases hz : fderiv ℝ F x = 0
@@ -102,7 +103,8 @@ theorem common_four_host_Haar_null_original_fit_sections {U : Set (Coord 8)} (hU
       intro j
       exact (ContinuousLinearMap.proj (R := ℝ) (Fin.castAdd 4 j) : Coord 8 →L[ℝ] ℝ).analyticAt (φ i
         z)
-    exact hh.comp ((hcharts i).2.2.1 z hz)
+    exact hh.comp
+      ((hcharts i).2.2.1 z hz)
   obtain ⟨N,hsub,hm,h0⟩ := exists_measurable_superset_of_null (measure_iUnion_null hN)
   exact ⟨N,hm,h0,fun x hx hn => (hfit x hx).resolve_left (fun h => hn (hsub h))⟩
 

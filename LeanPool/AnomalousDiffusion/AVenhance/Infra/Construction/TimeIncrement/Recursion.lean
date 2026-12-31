@@ -264,8 +264,6 @@ theorem Recursion.transported_profile_deriv_bound {β C Cmat : ℝ}
     apply (le_div_iff₀ he).2
     simpa [one_div, div_eq_mul_inv, mul_comm] using hscale
   have hcut' : |c'| ≤ 2 * I.Czeta * I.Chat * T / epsilon β I.Λ m := by
-    have hCz : 0 ≤ I.Czeta := le_trans (by norm_num) I.one_le_Czeta
-    have hCh : 0 ≤ I.Chat := le_trans (by norm_num) I.one_le_Chat
     have hsum : (tau β I.Λ m)⁻¹ + (tauP β I.Λ m)⁻¹ ≤
         2 * (tau β I.Λ m)⁻¹ := by linarith
     calc
@@ -274,7 +272,7 @@ theorem Recursion.transported_profile_deriv_bound {β C Cmat : ℝ}
             rw [hceq]
             exact Recursion.recursionCutoff_deriv_bound m hm k t
       _ ≤ I.Czeta * I.Chat * (2 * (tau β I.Λ m)⁻¹) :=
-            mul_le_mul_of_nonneg_left hsum (mul_nonneg hCz hCh)
+            mul_le_mul_of_nonneg_left hsum (mul_nonneg hCz hChat)
       _ ≤ 2 * I.Czeta * I.Chat * (T / epsilon β I.Λ m) := by
             have hC : 0 ≤ 2 * I.Czeta * I.Chat := by positivity
             calc
@@ -282,8 +280,7 @@ theorem Recursion.transported_profile_deriv_bound {β C Cmat : ℝ}
               _ ≤ (2 * I.Czeta * I.Chat) * (T / epsilon β I.Λ m) :=
                 mul_le_mul_of_nonneg_left hinvτ hC
       _ = 2 * I.Czeta * I.Chat * T / epsilon β I.Λ m := by ring
-  have hcut : HasDerivAt c c' t := hc
-  have hder := hasDerivAt_cutoff_mul_profile_spatialDerivative hcut
+  have hder := hasDerivAt_cutoff_mul_profile_spatialDerivative hc
     (psi_timeIncrement_contDiff (β := β) (I := I) m k) hY hD (basisVec j)
   have hderiv := hder.deriv
   by_cases hz : c t = 0
@@ -328,7 +325,6 @@ theorem Recursion.transported_profile_deriv_bound {β C Cmat : ℝ}
         _ ≤ (20 * a β I.Λ m * epsilon β I.Λ m) * (16 * K) :=
           mul_le_mul hgrad hDdot (norm_nonneg _) (by positivity)
         _ = _ := by ring
-    have heβ := Real.rpow_le_one he.le he1 (by linarith : 0 ≤ β - 1)
     have hratio := Recursion.epsilon_mul_previous_amplitude_le (β := β) (I := I) m hm
     have hratioAmp : epsilon β I.Λ m * epsilon β I.Λ (m - 1) ^ (β - 2) ≤
         1 + Infra.Ingredients.supergeoConstant β := by
@@ -347,9 +343,6 @@ theorem Recursion.transported_profile_deriv_bound {β C Cmat : ℝ}
     have hterm : epsilon β I.Λ m * K ≤
       Cmat * (1 + Infra.Ingredients.supergeoConstant β) + 2 ^ 15 * B := by
       dsimp [K, B]
-      have hratioAmp' : epsilon β I.Λ m * epsilon β I.Λ (m - 1) ^ (β - 2) ≤
-          1 + Infra.Ingredients.supergeoConstant β := by
-        simpa [a] using hratio
       calc
         _ = Cmat * (epsilon β I.Λ m * epsilon β I.Λ (m - 1) ^ (β - 2)) +
             2 ^ 15 * B * (epsilon β I.Λ m / epsilon β I.Λ (m - 1)) := by
@@ -360,7 +353,7 @@ theorem Recursion.transported_profile_deriv_bound {β C Cmat : ℝ}
               calc
                 _ ≤ Cmat * (1 + Infra.Ingredients.supergeoConstant β) +
                     2 ^ 15 * B * 1 := add_le_add
-                      (mul_le_mul_of_nonneg_left hratioAmp'
+                      (mul_le_mul_of_nonneg_left hratioAmp
                         (by linarith [hflow.material_constant_ge_one]))
                       (mul_le_mul_of_nonneg_left hratio' (by positivity : 0 ≤ 2 ^ 15 * B))
                 _ = _ := by ring
@@ -415,7 +408,6 @@ theorem Recursion.transported_profile_deriv_bound {β C Cmat : ℝ}
               320 * 2 ^ 15 * B) * a β I.Λ m := by
                 simpa [P, Q, R] using add_le_add hcutprod hrest
         _ = H * a β I.Λ m := by dsimp [H]; ring
-    have hnonneg : 0 ≤ H * a β I.Λ m := mul_nonneg (by dsimp [H, B, T]; positivity) ha.le
     rw [hderiv]
     exact hderivBound
 

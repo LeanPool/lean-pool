@@ -44,7 +44,7 @@ noncomputable def bind
       val := μ.toMeasure.bind fun x ↦ (f x).toMeasure,
       property := by
         apply isProbabilityMeasure_bind_measurable
-        apply Measurable.subtype_val
+        apply Measurable.subtypeVal
         exact h
     }
   else
@@ -57,7 +57,7 @@ lemma lintegral_bind
     : ∫⁻ x, k x ∂μ.bind f = ∫⁻ a, ∫⁻ x, k x ∂f a ∂μ := by
   simp only [bind, hf, ↓reduceDIte, coe_mk]
   rw [MeasureTheory.Measure.lintegral_bind]
-  · apply hf.subtype_val.aemeasurable
+  · apply hf.subtypeVal.aemeasurable
   · apply hk.aemeasurable
 
 @[fun_prop]
@@ -74,9 +74,9 @@ lemma measurable_bind
   simp only [bind, hf, ↓reduceDIte]
   apply Measurable.subtype_mk
   apply Measurable.fun_comp (MeasureTheory.Measure.measurable_bind' ?_)
-  · apply Measurable.subtype_val
+  · apply Measurable.subtypeVal
     apply measurable_id'
-  · apply hf.subtype_val
+  · apply hf.subtypeVal
 
 end ProbabilityMeasure
 

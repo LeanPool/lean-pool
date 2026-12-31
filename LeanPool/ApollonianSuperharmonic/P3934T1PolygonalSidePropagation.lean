@@ -192,7 +192,7 @@ private theorem isolatePiece :
       ext a
       simp [bad, Set.mem_Ioo, not_or, not_le]
     rw [← isOpen_compl_iff, hEq]
-    exact isOpen_Ioo.preimage continuous_subtype_val
+    exact isOpen_Ioo.preimage continuous_subtypeVal
   have hbadpoint : g k t ∉ g k '' bad := by
     rintro ⟨a, ha, hga⟩
     have hat : a = t := hi k (by rw [hga])
@@ -615,7 +615,7 @@ private theorem pieceConstant :
       calc (s k).time i.succ ≤ (s k).time (Fin.last (s k).count) := (s k).strict.monotone hl
           _ = 1 := (s k).finish⟩
   let I := Set.Ioo a b
-  let param (x : I) : Set.Icc (0 : Real) 1 := x.1
+  let param (x : I) : Set.Icc (0 : Real) 1 := x.val
   let point (t : Set.Icc (0 : Real) 1)
       (htlo : (s k).time i.castSucc < (t : Real))
       (hthi : (t : Real) < (s k).time i.succ) : I :=
@@ -629,10 +629,10 @@ private theorem pieceConstant :
       (s k).time i.castSucc < (param x : Real) ∧
         (param x : Real) < (s k).time i.succ := by
     constructor
-    · change (a : Real) < (x.1 : Real)
-      exact x.2.1
-    · change (x.1 : Real) < (b : Real)
-      exact x.2.2
+    · change (a : Real) < (x.val : Real)
+      exact x.property.1
+    · change (x.val : Real) < (b : Real)
+      exact x.property.2
   let pos : Set I := {x | P3934T1LocalSide U (g k (param x)) B true}
   let neg : Set I := {x | P3934T1LocalSide U (g k (param x)) B false}
   have hhn : 0 < ‖B‖ := norm_pos_iff.mpr hB
@@ -792,7 +792,7 @@ private theorem interiorIsolate :
       ext a
       simp [bad, Set.mem_Ioo, not_or, not_le]
     rw [← isOpen_compl_iff, hEq]
-    exact isOpen_Ioo.preimage continuous_subtype_val
+    exact isOpen_Ioo.preimage continuous_subtypeVal
   have hbadpoint : g k p ∉ g k '' bad := by
     rintro ⟨a, ha, hga⟩
     have hEq : a = p := hi k (by rw [hga])
@@ -1112,9 +1112,11 @@ private theorem vertexLabels :
     rw [← (s l).finish]
     exact (s l).strict.monotone (Fin.le_last _)
   let left (t : Real) (ht : 0 ≤ t) (hta : t ≤ a) : Set.Icc (0 : Real) 1 :=
-    ⟨(p : Real) - t, by constructor <;> dsimp [a] at hta <;> linarith only [hta, ht, hlo, p.2.2]⟩
+    ⟨(p : Real) - t, by constructor <;> dsimp [a] at hta
+      <;> linarith only [hta, ht, hlo, p.property.2]⟩
   let right (t : Real) (ht : 0 ≤ t) (htb : t ≤ b) : Set.Icc (0 : Real) 1 :=
-    ⟨(q : Real) + t, by constructor <;> dsimp [b] at htb <;> linarith only [htb, ht, hhi, q.2.1]⟩
+    ⟨(q : Real) + t, by constructor <;> dsimp [b] at htb
+      <;> linarith only [htb, ht, hhi, q.property.1]⟩
   have leftBounds (t : Real) (ht : 0 ≤ t) (hta : t ≤ a) :
       (s k).time i.castSucc ≤ (left t ht hta : Real) ∧
       (left t ht hta : Real) ≤ (p : Real) := by
@@ -1428,8 +1430,8 @@ private theorem joinSignAgree :
   have hO (l : Fin 3) : IsOpen (O l) := by
     dsimp [O]
     split_ifs
-    · exact isOpen_Ioi.preimage continuous_subtype_val
-    · exact isOpen_Iio.preimage continuous_subtype_val
+    · exact isOpen_Ioi.preimage continuous_subtypeVal
+    · exact isOpen_Iio.preimage continuous_subtypeVal
     · exact isOpen_empty
   have hat (l : Fin 3) (t : Set.Icc (0 : Real) 1)
       (ht : g l t = g k ⟨1, by norm_num⟩) : t ∈ O l := by
@@ -1462,12 +1464,12 @@ private theorem joinSignAgree :
     have hmt := hiso m t ht
     by_cases hm : m = k
     · left
-      refine ⟨hm, ?_, t.2.2⟩
+      refine ⟨hm, ?_, t.property.2⟩
       exact (show (s k).time i.castSucc < (t : Real) from
         by simpa only [O, ite_eq_left hm, Set.mem_ofPred_eq] using hmt).le
     · by_cases hm' : m = k + 1
       · right
-        refine ⟨hm', t.2.1, ?_⟩
+        refine ⟨hm', t.property.1, ?_⟩
         exact (show (t : Real) < (s (k + 1)).time j.succ from
           by simpa only [O, ite_eq_right hm, ite_eq_left hm', Set.mem_ofPred_eq] using hmt).le
       · simp only [O, ite_eq_right hm, ite_eq_right hm', Set.mem_empty_iff_false] at hmt

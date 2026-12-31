@@ -88,11 +88,11 @@ theorem rDependent_of_annulusLocalSigma (M : ABKModel d) (c : ℤ) {r : ℕ}
       (annulusRegion d n)] (X n)) :
     Algsuperdiff.Probability.RDependent (Cutoff.cutoffSampleLaw M).toMeasure X r := by
   intro s hs
-  exact iIndepFun_of_local_cutoffSample M (fun i : {i // i ∈ s} => i.1 - c)
-    (U := fun i : {i // i ∈ s} => annulusRegion d i.1)
-    (fun i => measurableSet_annulusRegion d i.1)
+  exact iIndepFun_of_local_cutoffSample M (fun i : {i // i ∈ s} => i.val - c)
+    (U := fun i : {i // i ∈ s} => annulusRegion d i.val)
+    (fun i => measurableSet_annulusRegion d i.val)
     (fun i j hij => separatedBy_annulusRegion_of_gap hr1 hr
-      (hs i.1 i.2 j.1 j.2 fun h => hij (Subtype.ext h)))
-    (fun i => hX i.1)
+      (hs i.val i.property j.val j.property fun h => hij (Subtype.ext h)))
+    (fun i => hX i.val)
 
 end Algsuperdiff.Section4.Probability

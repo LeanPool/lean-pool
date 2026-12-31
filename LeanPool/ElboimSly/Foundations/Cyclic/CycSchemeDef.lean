@@ -99,8 +99,8 @@ theorem edgesAt_finite (w : Fin d → ℤ) : {e : Edge d | Edge.Mem w e}.Finite 
       {v | LatticeAdj d w v}).Finite := (latticeAdj_finite w).image _
   refine (h1.preimage (Subtype.val_injective.injOn)).subset ?_
   intro e he
-  obtain ⟨u, v, huv, hadj⟩ := e.2
-  have hw : w ∈ e.1 := he
+  obtain ⟨u, v, huv, hadj⟩ := e.property
+  have hw : w ∈ e.val := he
   rw [huv, Sym2.mem_iff] at hw
   rcases hw with rfl | rfl
   · exact ⟨v, hadj, huv.symm⟩
@@ -108,7 +108,7 @@ theorem edgesAt_finite (w : Fin d → ℤ) : {e : Edge d | Edge.Mem w e}.Finite 
 
 /-- The other endpoint of an edge at `w` (`e ∖ w`); `w` if `w ∉ e`. -/
 noncomputable def edgeOther (w : Fin d → ℤ) (e : Edge d) : Fin d → ℤ :=
-  open scoped Classical in if h : w ∈ e.1 then Sym2.Mem.other h else w
+  open scoped Classical in if h : w ∈ e.val then Sym2.Mem.other h else w
 
 /-- The least element of a set of edges for the fixed enumeration `edgeEnc`, if there is one. -/
 noncomputable def leastEdge (Q : Edge d → Prop) : Option (Edge d) :=

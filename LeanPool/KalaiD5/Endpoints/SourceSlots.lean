@@ -53,7 +53,7 @@ with a facet of type `E = pyr² (Δ₁ × Δ₁)`. Their number is `n_E` of sour
 `CentralAt.mk_mem_typeENodes_iff` they are the nodes with `v = e = 1`. -/
 def typeENodes (X : Set E) : Set (AntipodalPairs X 5) :=
   {π | ∃ G : {G : Face X // G.rank = 5}, Quotient.mk _ G = π ∧
-    CombEquiv (G.1 : Set E) (pyrModel 2 (simplexModel 1 ×ˢ simplexModel 1))}
+    CombEquiv (G.val : Set E) (pyrModel 2 (simplexModel 1 ×ˢ simplexModel 1))}
 
 /-! ### Private helpers -/
 
@@ -106,12 +106,12 @@ polytope of dimension `4`, so `PolytopeSet.combEquiv_typeE_iff` applies. The hyp
 `FullDim X`, `CentralAt 0 X` and `finrank ℝ E = 5` are not needed. -/
 theorem mk_mem_typeENodes_iff (hX : PolytopeSet X) (G : {G : Face X // G.rank = 5}) :
     Quotient.mk _ G ∈ typeENodes X ↔
-      vertexSurplus (G.1 : Set E) = 1 ∧ facetSurplus (G.1 : Set E) = 1 := by
+      vertexSurplus (G.val : Set E) = 1 ∧ facetSurplus (G.val : Set E) = 1 := by
   refine Iff.trans ?_
-    ((G.1.isFaceOf.polytopeSet hX).combEquiv_typeE_iff
-      (G.1.finrank_vectorSpan_of_rank_eq_add_one G.2))
+    ((G.val.isFaceOf.polytopeSet hX).combEquiv_typeE_iff
+      (G.val.finrank_vectorSpan_of_rank_eq_add_one G.property))
   refine ⟨fun ⟨H, hH, hE⟩ ↦ ?_, fun hE ↦ ⟨G, rfl, hE⟩⟩
-  change CombEquiv (G.1 : Set E) _
+  change CombEquiv (G.val : Set E) _
   rcases Quotient.exact hH with h | h
   · rwa [h]
   · rw [h]
@@ -125,14 +125,15 @@ private theorem exists_lift_le (hc : CentralAt 0 X) {ρ : AntipodalPairs X 4}
     {π : AntipodalPairs X 5} {G : {G : Face X // G.rank = 5}} (hG : Quotient.mk _ G = π)
     (h : π ∈ nodesOf ρ) :
     ∃ Z : {Z : Face X // Z.rank = 4}, Quotient.mk (antipodalSetoid X 4) Z = ρ ∧
-      (Z.1 : Set E) ⊆ G.1 := by
+      (Z.val : Set E) ⊆ G.val := by
   obtain ⟨Y, rfl, G', hG', hYG'⟩ := h
-  change (Y.1 : Set E) ⊆ G'.1 at hYG'
+  change (Y.val : Set E) ⊆ G'.val at hYG'
   rcases Quotient.exact (hG'.trans hG.symm) with h | h
   · exact ⟨Y, rfl, h ▸ hYG'⟩
-  · refine ⟨⟨⟨-(Y.1 : Set E), hc.isFaceOf_neg Y.1.isFaceOf⟩,
-      (Face.rank_eq_of_coe_eq_neg rfl).trans Y.2⟩, Quotient.sound (Or.inr (neg_neg _).symm), ?_⟩
-    change -(Y.1 : Set E) ⊆ G.1
+  · refine ⟨⟨⟨-(Y.val : Set E), hc.isFaceOf_neg Y.val.isFaceOf⟩,
+      (Face.rank_eq_of_coe_eq_neg rfl).trans Y.property⟩, Quotient.sound (Or.inr (neg_neg _).symm),
+          ?_⟩
+    change -(Y.val : Set E) ⊆ G.val
     rw [h]
     exact neg_subset_neg.2 hYG'
 
@@ -147,34 +148,36 @@ private theorem ncard_incident_le (hX : PolytopeSet X) (hfull : FullDim X) (hc :
     (h𝒜 : ∀ π ∈ 𝒜, IsSourcePair π) {π : AntipodalPairs X 5} (G : {G : Face X // G.rank = 5})
     (hG : Quotient.mk _ G = π) :
     ({ρ | ρ ∈ selectedQP 𝒜 ∧ π ∈ nodesOf ρ}.ncard : ℤ) ≤
-      3 * charge (G.1 : Set E) - flagDefect (G.1 : Set E) := by
-  have hGp := G.1.isFaceOf.polytopeSet hX
+      3 * charge (G.val : Set E) - flagDefect (G.val : Set E) := by
+  have hGp := G.val.isFaceOf.polytopeSet hX
   have := hX.finite_face
   have := hGp.finite_face
   have : Finite (AntipodalPairs X 4) := Quotient.finite _
-  have := Fintype.ofFinite {R : Face (G.1 : Set E) // R.rank = 4}
-  have hsum := hGp.finsum_ridgeMoment_ridges (G.1.finrank_vectorSpan_of_rank_eq_add_one G.2)
+  have := Fintype.ofFinite {R : Face (G.val : Set E) // R.rank = 4}
+  have hsum := hGp.finsum_ridgeMoment_ridges (G.val.finrank_vectorSpan_of_rank_eq_add_one
+      G.property)
   rw [finsum_eq_sum_of_fintype] at hsum
   refine le_of_le_of_eq ?_ hsum
   -- the class of a ridge of `G`, as a ridge of `X`
-  let f : {R : Face (G.1 : Set E) // R.rank = 4} → AntipodalPairs X 4 :=
-    fun R ↦ Quotient.mk _ ⟨G.1.ofFace R.1, (Face.rank_ofFace _ _).trans R.2⟩
+  let f : {R : Face (G.val : Set E) // R.rank = 4} → AntipodalPairs X 4 :=
+    fun R ↦ Quotient.mk _ ⟨G.val.ofFace R.val, (Face.rank_ofFace _ _).trans R.property⟩
   have hsub : {ρ | ρ ∈ selectedQP 𝒜 ∧ π ∈ nodesOf ρ} ⊆
-      f '' {R | (extremePoints ℝ ((R.1 : Face (G.1 : Set E)) : Set E)).ncard = 5} := by
+      f '' {R | (extremePoints ℝ ((R.val : Face (G.val : Set E)) : Set E)).ncard = 5} := by
     rintro ρ ⟨hρ, hπ⟩
     obtain ⟨Z, hZ, hZG⟩ := exists_lift_le hc hG hπ
-    refine ⟨⟨⟨Z.1, Z.1.isFaceOf.of_subset G.1.isFaceOf hZG⟩,
-      (Face.rank_eq_of_coe_eq rfl).trans Z.2⟩,
+    refine ⟨⟨⟨Z.val, Z.val.isFaceOf.of_subset G.val.isFaceOf hZG⟩,
+      (Face.rank_eq_of_coe_eq rfl).trans Z.property⟩,
       ncard_extremePoints_of_mem_selectedQP hX hfull hc h5 h18 h𝒜 hρ Z hZ, ?_⟩
     rw [← hZ]
     rfl
   have h1 : ({ρ | ρ ∈ selectedQP 𝒜 ∧ π ∈ nodesOf ρ}.ncard : ℤ) ≤
-      ({R : {R : Face (G.1 : Set E) // R.rank = 4} |
-        (extremePoints ℝ ((R.1 : Face (G.1 : Set E)) : Set E)).ncard = 5}.ncard : ℤ) := by
+      ({R : {R : Face (G.val : Set E) // R.rank = 4} |
+        (extremePoints ℝ ((R.val : Face (G.val : Set E)) : Set E)).ncard = 5}.ncard : ℤ) := by
     exact_mod_cast (ncard_le_ncard hsub (toFinite _)).trans (ncard_image_le (toFinite _))
   refine h1.trans (ncard_le_sum (fun R hR ↦ ?_) fun R ↦ ?_) <;>
-  have hR3 : PolytopeSet ((R.1 : Face (G.1 : Set E)) : Set E) := R.1.isFaceOf.polytopeSet hGp <;>
-  have h3 := R.1.finrank_vectorSpan_of_rank_eq_add_one R.2 <;>
+  have hR3 : PolytopeSet ((R.val : Face (G.val : Set E)) : Set E) :=
+      R.val.isFaceOf.polytopeSet hGp <;>
+  have h3 := R.val.finrank_vectorSpan_of_rank_eq_add_one R.property <;>
   have e1 := hR3.ridgeMoment_eq_of_finrank_eq_three h3 <;>
   have e2 := hR3.ridgeMoment_nonneg_of_finrank_eq_three h3
   · rw [hR] at e1 e2 ⊢
@@ -194,16 +197,16 @@ private theorem node_bound (hX : PolytopeSet X) (hfull : FullDim X) (hc : Centra
       3 * pairCharge π - pairLift flagDefect flagDefect_neg π := by
   obtain ⟨G, hG⟩ := Quotient.exists_rep (s := antipodalSetoid X 5) π
   have hμ : 3 * pairCharge π - pairLift flagDefect flagDefect_neg π =
-      3 * charge (G.1 : Set E) - flagDefect (G.1 : Set E) := by
+      3 * charge (G.val : Set E) - flagDefect (G.val : Set E) := by
     rw [← hG]
     rfl
   rw [hμ]
   have hle := ncard_incident_le hX hfull hc h5 h18 h𝒜 G hG
   split_ifs with hE
   · obtain ⟨hv, he⟩ := (mk_mem_typeENodes_iff hX G).1 (hG ▸ hE)
-    have h2 : 2 ≤ 3 * charge (G.1 : Set E) - flagDefect (G.1 : Set E) :=
-      (G.1.isFaceOf.polytopeSet hX).two_le_three_mul_charge_sub_flagDefect
-        (G.1.finrank_vectorSpan_of_rank_eq_add_one G.2) hv he
+    have h2 : 2 ≤ 3 * charge (G.val : Set E) - flagDefect (G.val : Set E) :=
+      (G.val.isFaceOf.polytopeSet hX).two_le_three_mul_charge_sub_flagDefect
+        (G.val.finrank_vectorSpan_of_rank_eq_add_one G.property) hv he
     have h0 : {ρ | ρ ∈ selectedQP 𝒜 ∧ π ∈ nodesOf ρ} = ∅ := by
       refine eq_empty_iff_forall_notMem.2 fun ρ ⟨hρ, Y, hY, G', hG', hYG'⟩ ↦ ?_
       have hT : π ∈ qpTargets 𝒜 := ⟨G', hG', Y, hY ▸ hρ, hYG'⟩

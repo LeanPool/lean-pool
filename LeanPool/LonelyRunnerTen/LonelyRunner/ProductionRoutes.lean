@@ -99,7 +99,7 @@ theorem length_sortAscMultiset (M : Multiset ℕ) :
 
 /-- Canonical integer vector `Fin K → ℤ` associated to a `Multiset ℕ` via ascending sort. -/
 def vecOfMultiset (K : ℕ) (M : Multiset ℕ) (i : Fin K) : ℤ :=
-  (((sortAscMultiset M).getD i.1 0 : ℕ) : ℤ)
+  (((sortAscMultiset M).getD i.val 0 : ℕ) : ℤ)
 
 private theorem multiset_cons_ofList {α : Type*} (a : α) (l : List α) :
     a ::ₘ Multiset.ofList l = Multiset.ofList (a :: l) := rfl
@@ -128,7 +128,7 @@ private theorem finset_univ_val_map_eq_ofFn {α : Type*} (K : ℕ) (f : Fin K �
   rw [finset_univ_val_eq_finRange K, multiset_map_ofList, list_map_finRange]
 
 private theorem list_ofFn_getD_eq_self :
-    ∀ (l : List ℕ), List.ofFn (fun i : Fin l.length => l.getD i.1 0) = l
+    ∀ (l : List ℕ), List.ofFn (fun i : Fin l.length => l.getD i.val 0) = l
   | [] => by simp
   | a :: as => by
     rw [List.length_cons, List.ofFn_succ]
@@ -137,10 +137,10 @@ private theorem list_ofFn_getD_eq_self :
 
 private theorem list_ofFn_getD_cast :
     ∀ (l : List ℕ) (K : ℕ) (_h : K = l.length),
-      List.ofFn (fun i : Fin K => ((l.getD i.1 0 : ℕ) : ℤ)) = l.map (Nat.cast : ℕ → ℤ)
+      List.ofFn (fun i : Fin K => ((l.getD i.val 0 : ℕ) : ℤ)) = l.map (Nat.cast : ℕ → ℤ)
   | l, _, rfl => by
-    have h1 : (fun i : Fin l.length => ((l.getD i.1 0 : ℕ) : ℤ)) =
-        (Nat.cast : ℕ → ℤ) ∘ (fun i : Fin l.length => l.getD i.1 0) := rfl
+    have h1 : (fun i : Fin l.length => ((l.getD i.val 0 : ℕ) : ℤ)) =
+        (Nat.cast : ℕ → ℤ) ∘ (fun i : Fin l.length => l.getD i.val 0) := rfl
     rw [h1, ← List.map_ofFn, list_ofFn_getD_eq_self]
 
 theorem foldClasses_natCast_le_half {q y : ℕ} (hq : 0 < q) (hy : y ≤ q / 2) :
@@ -1022,7 +1022,7 @@ theorem multiset_ofList_sortFoldVec (K M : ℕ) (w : Fin K → ℤ) :
 
 /-- Search `M' = 0 .. M' - 1` for a `1 / M'` grid witness refuting `w'`. -/
 def hasPrimeGridWitness (K M' : ℕ) (w' : Fin K → ℤ) : Bool :=
-  anyFin M' fun T => isIntGridWitnessAt K M' w' T.1
+  anyFin M' fun T => isIntGridWitnessAt K M' w' T.val
 
 /-- Check whether `w'` matches some child `(wc, _)` in `children` up to signs and coordinate
 permutation mod `M'`. -/
@@ -1073,7 +1073,7 @@ def checkPrimeLiftTree (K q Q0 : ℕ) (requireCoprime : Bool) (m : ℕ) (w : Fin
     decide (0 < q) && decide (0 < m) && decide (0 < d_step) &&
     checkPrimeLiftChildren K q Q0 requireCoprime m' children &&
     allVec K d_step fun δ =>
-      let w' : Fin K → ℤ := fun i => w i % (M : ℤ) + (M : ℤ) * ((δ i).1 : ℤ)
+      let w' : Fin K → ℤ := fun i => w i % (M : ℤ) + (M : ℤ) * ((δ i).val : ℤ)
       inPrimeLiftChildren K M' w' children || hasPrimeGridWitness K M' w'
 
 /-- Recursively check every child subtree in `children` at multiplier `m'`. -/
@@ -1382,13 +1382,13 @@ theorem not_orbit_of_checkPrimeLiftTree {K q Q0 : ℕ} {requireCoprime : Bool}
         have hq_lt : r / (M : ℤ) < (d_step : ℤ) := by
           rw [Int.ediv_lt_iff_lt_mul hMZ]; linarith
         omega⟩
-    let w' : Fin K → ℤ := fun i => w i % (M : ℤ) + (M : ℤ) * ((δ i).1 : ℤ)
+    let w' : Fin K → ℤ := fun i => w i % (M : ℤ) + (M : ℤ) * ((δ i).val : ℤ)
     have hw_top_w' : ∀ i : Fin K, w_top i ≡ w' i [ZMOD (M' : ℤ)] := by
       intro i
       set r := w_top i % (M' : ℤ)
       have hr0 : 0 ≤ r := Int.emod_nonneg _ hM'Z.ne'
       have hq0 : 0 ≤ r / (M : ℤ) := Int.ediv_nonneg hr0 hMZ.le
-      have hδ_val : ((δ i).1 : ℤ) = r / (M : ℤ) := Int.toNat_of_nonneg hq0
+      have hδ_val : ((δ i).val : ℤ) = r / (M : ℤ) := Int.toNat_of_nonneg hq0
       have hr_div : (M : ℤ) * (r / (M : ℤ)) + r % (M : ℤ) = r :=
         Int.mul_ediv_add_emod r (M : ℤ)
       have hr_mod : r % (M : ℤ) = w i % (M : ℤ) := by
@@ -1536,7 +1536,7 @@ private theorem exists_mem_of_inPrimeRootsList {K q : ℕ} {M : Multiset ℕ} :
 def inPrimeRootsOrbits {K : ℕ} (q : ℕ) (M : Multiset ℕ)
     (roots : List ((Fin K → ℕ) × PrimeLiftTree K)) : Bool :=
   anyFin (q - 1) fun j =>
-    inPrimeRootsList q (mulFoldMultiset q ((j.1 + 1 : ℕ) : ℤ) M) roots
+    inPrimeRootsList q (mulFoldMultiset q ((j.val + 1 : ℕ) : ℤ) M) roots
 
 /-- **End-to-End Executable Small-Prime Certificate Checker (`checkPrimeLiftCert`).**
 Combines a level-1 `CoverTree` with `PrimeLiftTree` divisor-chain trees covering all `kExtensions`.
@@ -1576,12 +1576,12 @@ private theorem prime_dvd_of_checkPrimeLiftCert_gen {K q Q0 : ℕ} (hq : q.Prime
   obtain ⟨j, hj⟩ := horb
   obtain ⟨p, hp, hEq⟩ := exists_mem_of_inPrimeRootsList roots hj
   rw [mulFoldMultiset_foldClasses hq.pos] at hEq
-  have hj_nd : ¬ (q : ℤ) ∣ ((j.1 + 1 : ℕ) : ℤ) := by
+  have hj_nd : ¬ (q : ℤ) ∣ ((j.val + 1 : ℕ) : ℤ) := by
     intro hd
     have hle := Nat.le_of_dvd (Nat.succ_pos _) (Int.natCast_dvd_natCast.mp hd)
-    have hj_lt : j.1 < q - 1 := j.2
+    have hj_lt : j.val < q - 1 := j.isLt
     omega
-  refine ⟨((j.1 + 1 : ℕ) : ℤ) * a₀, not_dvd_mul_of_prime' hq hj_nd ha₀, p, hp, ?_⟩
+  refine ⟨((j.val + 1 : ℕ) : ℤ) * a₀, not_dvd_mul_of_prime' hq hj_nd ha₀, p, hp, ?_⟩
   simpa [mul_assoc] using hEq
 
 /-- **End-to-End Soundness of `checkPrimeLiftCert` (composite `K + 1`, e.g., `K = 17` primes
@@ -2285,7 +2285,7 @@ theorem hasLR_tightOrbitLift {K Q : ℕ} {wStar : Fin K → ℕ}
 def isDiagOrbitMod (K d : ℕ) (wStar : Fin K → ℕ) (m : Fin K → ℕ) : Bool :=
   anyFin d fun j =>
     allFin K fun i =>
-      m i == (j.1 * wStar i) % d
+      m i == (j.val * wStar i) % d
 
 /-- Computable check that `(α, β, s)` refutes `WitnessFreeOrbitLift K Q d wStar m` for all
 `Q ≥ Q0` via `interval_model_orbit`. -/
@@ -2350,9 +2350,9 @@ theorem not_witnessFreeOrbitLift_of_checkIntervalOrbitWitness {K d Q0 : ℕ} (hd
 def checkNonDiagOrbitRefuted (K d Q0 : ℕ) (wStar : Fin K → ℕ)
     (cert : (Fin K → Fin d) → ℚ × ℚ × ℕ) : Bool :=
   allVec K d fun m =>
-    isDiagOrbitMod K d wStar (fun i => (m i).1) ||
+    isDiagOrbitMod K d wStar (fun i => (m i).val) ||
       let (α, β, s) := cert m
-      checkIntervalOrbitWitness K d Q0 wStar (fun i => (m i).1) α β s
+      checkIntervalOrbitWitness K d Q0 wStar (fun i => (m i).val) α β s
 
 /-- Soundness of `checkNonDiagOrbitRefuted` for a single divisor `d ∣ K + 1`. -/
 theorem diagOrbitLift_of_checkNonDiagOrbitRefuted {K d Q0 : ℕ} (hd : d ∣ K + 1)
@@ -2367,10 +2367,10 @@ theorem diagOrbitLift_of_checkNonDiagOrbitRefuted {K d Q0 : ℕ} (hd : d ∣ K +
       have h0 : 0 ≤ m i % (d : ℤ) := Int.emod_nonneg _ hdZ.ne'
       have h1 : m i % (d : ℤ) < (d : ℤ) := Int.emod_lt_of_pos _ hdZ
       omega⟩
-  have hm₀_mod : ∀ i : Fin K, ((m₀ i).1 : ℤ) ≡ m i [ZMOD (d : ℤ)] := by
+  have hm₀_mod : ∀ i : Fin K, ((m₀ i).val : ℤ) ≡ m i [ZMOD (d : ℤ)] := by
     intro i
     have h0 : 0 ≤ m i % (d : ℤ) := Int.emod_nonneg _ hdZ.ne'
-    change ((m₀ i).1 : ℤ) % (d : ℤ) = m i % (d : ℤ)
+    change ((m₀ i).val : ℤ) % (d : ℤ) = m i % (d : ℤ)
     rw [Int.toNat_of_nonneg h0, Int.emod_emod]
   unfold checkNonDiagOrbitRefuted at hcert
   rw [allVec_eq_true] at hcert
@@ -2380,10 +2380,11 @@ theorem diagOrbitLift_of_checkNonDiagOrbitRefuted {K d Q0 : ℕ} (hd : d ∣ K +
   · unfold isDiagOrbitMod at hdiag
     simp only [anyFin_eq_true, allFin_eq_true, beq_iff_eq] at hdiag
     obtain ⟨j, hj⟩ := hdiag
-    refine ⟨(j.1 : ℤ), fun i => ?_⟩
-    have hi : ((m₀ i).1 : ℤ) = (((j.1 * wStar i) % d : ℕ) : ℤ) := by exact_mod_cast hj i
-    have hmod_j : (((j.1 * wStar i) % d : ℕ) : ℤ) ≡ (j.1 : ℤ) * (wStar i : ℤ) [ZMOD (d : ℤ)] := by
-      change (((j.1 * wStar i) % d : ℕ) : ℤ) % (d : ℤ) = ((j.1 : ℤ) * (wStar i : ℤ)) % (d : ℤ)
+    refine ⟨(j.val : ℤ), fun i => ?_⟩
+    have hi : ((m₀ i).val : ℤ) = (((j.val * wStar i) % d : ℕ) : ℤ) := by exact_mod_cast hj i
+    have hmod_j : (((j.val * wStar i) % d : ℕ) : ℤ) ≡ (j.val : ℤ) *
+        (wStar i : ℤ) [ZMOD (d : ℤ)] := by
+      change (((j.val * wStar i) % d : ℕ) : ℤ) % (d : ℤ) = ((j.val : ℤ) * (wStar i : ℤ)) % (d : ℤ)
       rw [Int.natCast_emod, Int.emod_emod]
       push_cast; rfl
     exact (hm₀_mod i).symm.trans (hi ▸ hmod_j)
@@ -2393,7 +2394,7 @@ theorem diagOrbitLift_of_checkNonDiagOrbitRefuted {K d Q0 : ℕ} (hd : d ∣ K +
       simp only [Bool.and_eq_true, decide_eq_true_eq] at hwit
       exact hwit.1.1.1
     have hQpos : 0 < Q := lt_of_lt_of_le hQ0 hQ
-    have hm₀_wf : WitnessFreeOrbitLift K Q d wStar (fun i => ((m₀ i).1 : ℤ)) :=
+    have hm₀_wf : WitnessFreeOrbitLift K Q d wStar (fun i => ((m₀ i).val : ℤ)) :=
       (witnessFreeOrbitLift_congr hdpos hQpos hm₀_mod).mpr hm
     exact not_witnessFreeOrbitLift_of_checkIntervalOrbitWitness hd hwit hQ hm₀_wf
 

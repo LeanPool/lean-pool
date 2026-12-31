@@ -36,8 +36,8 @@ theorem nonzero_of_unimodular {X : Type*} [TopologicalSpace X]
 
 /-- Fourier characters in the literal 2π-circle convention. -/
 theorem fourier_circle_char (k : ℤ) (x : ℝ) :
-    fourier k (x : AddCircle T)=χ x (k:ℝ) := by
-  rw [fourier_coe_apply]
+    AddCircle.fourier k (x : AddCircle T)=χ x (k:ℝ) := by
+  rw [AddCircle.fourier_coe_apply]
   unfold χ
   push_cast
   congr 1
@@ -47,9 +47,9 @@ theorem fourier_circle_char (k : ℤ) (x : ℝ) :
 /-- Exact Fourier-series identity for the genuine Haar coefficients of a
 continuous circle function, rather than an assumed coefficient family. -/
 theorem circle_series_identity (f : C(AddCircle T, ℂ))
-    (hs : Summable (fun k => ‖fourierCoeff f k‖)) (x : ℝ) :
-    f (x : AddCircle T)=∑' k,fourierCoeff f k*χ x (k:ℝ) := by
-  have hh := (has_pointwise_sum_fourier_series_of_summable
+    (hs : Summable (fun k => ‖AddCircle.fourierCoeff f k‖)) (x : ℝ) :
+    f (x : AddCircle T)=∑' k,AddCircle.fourierCoeff f k*χ x (k:ℝ) := by
+  have hh := (AddCircle.hasSum_fourier_series_apply_of_summable
     (f:=f) hs.of_norm (x : AddCircle T)).tsum_eq.symm
   simpa only [smul_eq_mul,fourier_circle_char] using hh
 
@@ -57,7 +57,7 @@ theorem phaseExp_nsmul (p : ℝ) (n : ℕ) :
     phaseExp ((n:ℝ)*p)=(phaseExp p)^n := by
   unfold phaseExp
   push_cast
-  rw [mul_assoc,Complex.exp_nat_mul]
+  rw [mul_assoc,Complex.exp_natCast_mul]
 
 /-- Literal every-positive-power statement in terms of Mathlib's Haar
 Fourier coefficients. The only substantive hypothesis still external to
@@ -71,16 +71,16 @@ theorem circle_every_power_conditional (C : ℝ) (hC : 1 ≤ C)
     (f : C(AddCircle T, ℂ)) (p : ℝ → ℝ) (hp : UniformContinuous p)
     (hlift : ∀ x, phaseExp (p x) = f (x : AddCircle T))
     (hna : ¬∃ a b : ℝ,∀ x,p x=a*x+b) :
-    ∃ d>0,∀ n : ℕ, Summable (fun k=>‖fourierCoeff (f^n) k‖) →
+    ∃ d>0,∀ n : ℕ, Summable (fun k=>‖AddCircle.fourierCoeff (f^n) k‖) →
       Real.exp 1≤Real.log (2+(n:ℝ)*d) →
       Real.log (2+(n:ℝ)*d)/(4*C*(Real.log (Real.log (2+(n:ℝ)*d)))^2) ≤
-        (∑' k,‖fourierCoeff (f^n) k‖)^8 := by
+        (∑' k,‖AddCircle.fourierCoeff (f^n) k‖)^8 := by
   obtain ⟨d,hd,h⟩ := every_power_conditional C hC real_line p hp hna
   refine ⟨d,hd,?_⟩
   intro n hs hl
   apply h n _ hs _ hl
   intro x
-  rw [phaseExp_nsmul,hlift,←ContinuousMap.pow_apply]
+  rw [phaseExp_nsmul,hlift,←pow_apply]
   exact circle_series_identity (f^n) hs x
 
 end FourierCircleCoefficients

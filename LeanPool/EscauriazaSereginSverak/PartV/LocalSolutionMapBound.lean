@@ -42,7 +42,8 @@ theorem pvSlabTensor_memLp_both {σ : ℝ} {U : ParabolicPoint → Vec3}
       MemLp (pvSlabTensor σ U U i j) (ENNReal.ofReal 2) volume := by
   have h5 := pvSlab_holderTriple_five
   have h4 := pvSlab_holderTriple_four
-  exact ⟨pvSlabTensor_memLp hU5 hU5 i j, pvSlabTensor_memLp hU4 hU4 i j⟩
+  exact ⟨pvSlabTensor_memLp_of_memLp hU5 hU5 i j,
+    pvSlabTensor_memLp_of_memLp hU4 hU4 i j⟩
 
 /-- The forcing tensor of a velocity in `L⁵ ∩ L⁴` of the slab lies in
 `L^{5/2} ∩ L²`. -/

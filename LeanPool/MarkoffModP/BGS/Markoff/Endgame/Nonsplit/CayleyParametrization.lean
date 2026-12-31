@@ -291,18 +291,18 @@ theorem quadraticCayleyParameterEquiv_apply (z : ZMod p) :
 theorem algebraMap_quadraticCayleyParameterEquiv_symm
     (w : {w : quadraticNormOneTorus p // w ≠ 1}) :
     algebraMap (ZMod p) (quadraticFiniteField p) ((quadraticCayleyParameterEquiv p).symm w) =
-      (((w.1 : (quadraticFiniteField p)ˣ) : quadraticFiniteField p) * quadraticNonbaseElement p -
+      (((w.val : (quadraticFiniteField p)ˣ) : quadraticFiniteField p) * quadraticNonbaseElement p -
           quadraticNonbaseElement p ^ p) /
-        (((w.1 : (quadraticFiniteField p)ˣ) : quadraticFiniteField p) - 1) := by
+        (((w.val : (quadraticFiniteField p)ˣ) : quadraticFiniteField p) - 1) := by
   have happly := (quadraticCayleyParameterEquiv p).apply_symm_apply w
   have hvalue :
       quadraticCayleyValue p ((quadraticCayleyParameterEquiv p).symm w) =
-        ((w.1 : (quadraticFiniteField p)ˣ) : quadraticFiniteField p) := by
+        ((w.val : (quadraticFiniteField p)ˣ) : quadraticFiniteField p) := by
     have htorus := congrArg Subtype.val happly
-    change quadraticCayleyPoint p ((quadraticCayleyParameterEquiv p).symm w) = w.1 at htorus
+    change quadraticCayleyPoint p ((quadraticCayleyParameterEquiv p).symm w) = w.val at htorus
     have hunit := congrArg Subtype.val htorus
     change quadraticCayleyUnit p ((quadraticCayleyParameterEquiv p).symm w) =
-      (w.1 : (quadraticFiniteField p)ˣ) at hunit
+      (w.val : (quadraticFiniteField p)ˣ) at hunit
     have h := congrArg Units.val hunit
     exact h
   rw [← quadraticCayleyInverseFormula_point p]

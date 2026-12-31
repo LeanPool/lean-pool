@@ -27,7 +27,7 @@ lemma exists_lift₀ {q : E → X} (hq : IsCoveringMap q) {C : Set E'} (hC : Con
     (hCo : IsOpen C) (f : C(C, X)) (a : C) {e : E} (he : q e = f a) :
     ∃ F : C(C, E), F a = e ∧ ∀ x, q (F x) = f x :=
   by
-  have : ContractibleSpace C := hC.contractibleSpace ⟨a, a.2⟩
+  have : ContractibleSpace C := hC.contractibleSpace ⟨a, a.property⟩
   have : LocallyPathConnectedSpace C := hCo.locallyPathConnectedSpace
   obtain ⟨F, ⟨h1, h2⟩, -⟩ := hq.existsUnique_continuousMap_lifts f a e he
   exact ⟨F, h1, fun x => congrFun h2 x⟩
@@ -41,12 +41,12 @@ lemma exists_lift {G : E → X} {T : Set X} (h : IsCoveringMapOn G T) {C : Set E
   classical
   obtain ⟨F, h1, h2⟩ :=
     exists_lift₀ h.isCoveringMap_restrictPreimage hC hCo
-      ⟨fun x : C => (⟨f x, hfT x.2⟩ : T),
+      ⟨fun x : C => (⟨f x, hfT x.property⟩ : T),
         (continuousOn_iff_continuous_domRestrict.1 hf).subtype_mk _⟩
       ⟨a, ha⟩ (e := ⟨e, by rw [mem_preimage, he]; exact hfT ha⟩) (Subtype.ext he)
-  refine ⟨fun x => if hx : x ∈ C then (F ⟨x, hx⟩).1 else e, ?_, ?_, ?_⟩
+  refine ⟨fun x => if hx : x ∈ C then (F ⟨x, hx⟩).val else e, ?_, ?_, ?_⟩
   · rw [continuousOn_iff_continuous_domRestrict]
-    refine (continuous_subtype_val.comp F.continuous).congr fun x => ?_
+    refine (continuous_subtypeVal.comp F.continuous).congr fun x => ?_
     simp [Set.domRestrict]
   · simp [ha, h1]
   · intro x hx; simp only [hx, dite_true]; exact congrArg Subtype.val (h2 ⟨x, hx⟩)
@@ -448,23 +448,23 @@ lemma P_open [NeZero p] (i : ZMod p) {O : Set ℂ} (hO : IsOpen O) (hOS : O ⊆ 
     IsOpen (P i '' O) := by
   obtain ⟨hm, hc⟩ := (T.cov i).cover
   have h1 : IsOpen (hm.restrict '' (Subtype.val ⁻¹' O)) :=
-    hc.isOpenMap _ (hO.preimage continuous_subtype_val)
+    hc.isOpenMap _ (hO.preimage continuous_subtypeVal)
   have h2 : P i '' O = Subtype.val '' (hm.restrict '' (Subtype.val ⁻¹' O)) :=
     by
     ext y; constructor
     · rintro ⟨z, hz, rfl⟩; exact ⟨_, ⟨⟨z, hOS hz⟩, hz, rfl⟩, rfl⟩
     · rintro ⟨_, ⟨z, hz, rfl⟩, rfl⟩; exact ⟨z, hz, rfl⟩
-  rw [h2]; exact T.isOpen_base.isOpenMap_subtype_val _ h1
+  rw [h2]; exact T.isOpen_base.isOpenMap_subtypeVal _ h1
 
 lemma P_deriv (i : ZMod p) {z : ℂ} (hz : z ∈ S (h i)) : deriv (P i) z ≠ 0 :=
   by
   obtain ⟨hm, hc⟩ := (T.cov i).cover
   obtain ⟨e, he, h1⟩ := hc.isLocalHomeomorph ⟨z, hz⟩
   have h2 : IsOpen (Subtype.val '' e.source) :=
-    (isOpen_S _).isOpenMap_subtype_val _ e.open_source
+    (isOpen_S _).isOpenMap_subtypeVal _ e.open_source
   refine
     Koebe.deriv_ne_zero_of_injOn h2
-      ((T.cov i).holo.mono (by rintro _ ⟨w, -, rfl⟩; exact w.2)) ?_ ⟨_, he, rfl⟩
+      ((T.cov i).holo.mono (by rintro _ ⟨w, -, rfl⟩; exact w.property)) ?_ ⟨_, he, rfl⟩
   rintro _ ⟨a, ha, rfl⟩ _ ⟨b, hb, rfl⟩ hab
   exact congrArg _ (e.injOn ha hb (by rw [← h1]; exact Subtype.ext hab))
 
@@ -477,23 +477,24 @@ to
 the annulus in `Y` around the continuum, and `Q` has a period `k` at most the degree of `g` on
 `Y`. -/
 theorem exists_Q [NeZero p] (hDC : Pseudo.DiskChart) {t₀ : ℝ} (H : ThinAt R U h P t₀) (Y : R.Disk) :
-    ∃ Q : ℂ → ℂ, ContinuousOn Q (S (h Y.1.1)) ∧ (∀ z ∈ S (h Y.1.1), F^[n] (Q z) = P Y.1.1 z) ∧
-      (∀ t, 0 < t → t ≤ t₀ → Q '' S t = (Y.1.2 ∩ F^[n] ⁻¹' Vt K P t Y.1.1) \ Tn F K n) ∧
-      ∃ k : ℕ, 0 < k ∧ k ≤ R.tow.deg n (R.comp Y) ∧ (∀ (m : ℤ), ∀ z ∈ S (h Y.1.1), Q (z + k * m) =
+    ∃ Q : ℂ → ℂ, ContinuousOn Q (S (h Y.val.1)) ∧ (∀ z ∈ S (h Y.val.1), F^[n] (Q z) = P Y.val.1 z) ∧
+      (∀ t, 0 < t → t ≤ t₀ → Q '' S t = (Y.val.2 ∩ F^[n] ⁻¹' Vt K P t Y.val.1) \ Tn F K n) ∧
+      ∃ k : ℕ, 0 < k ∧ k ≤ R.tow.deg n (R.comp Y) ∧ (∀ (m : ℤ), ∀ z ∈ S (h Y.val.1), Q (z + k * m) =
           Q z) ∧
         ∀ z ∈ S t₀, ∀ w ∈ S t₀, Q z = Q w → ∃ m : ℤ, w = z + k * m := by
   classical
-  set i := Y.1.1 with hi
+  set i := Y.val.1 with hi
   have hS0 : S t₀ ⊆ S (h i) := S_mono (by have := T.pos i; linarith [H.lt i])
   have hg : Continuous F^[n] := R.dbl.cont.iterate n
   have N := T.nb hDC H H.pos le_rfl
   have hW : ∀ j, Vt K P t₀ j ⊆ R.W j := fun j => (H.sub j).trans inter_subset_left
-  have hYc : ∀ y ∈ Y.1.2, F^[n] y ∈ R.W i := fun y hy => by
-    obtain ⟨u, hu, h1⟩ := Y.2; rw [← h1] at hy; exact (connectedComponentIn_subset _ _ hy : y ∈
+  have hYc : ∀ y ∈ Y.val.2, F^[n] y ∈ R.W i := fun y hy => by
+    obtain ⟨u, hu, h1⟩ :=
+        Y.property; rw [← h1] at hy; exact (connectedComponentIn_subset _ _ hy : y ∈
         F^[n] ⁻¹' R.W i)
-  have hYcomp : ∀ y ∈ Y.1.2, connectedComponentIn (F^[n] ⁻¹' R.W i) y = Y.1.2 := fun y hy => by
-    obtain ⟨u, hu, h1⟩ := Y.2; rw [← h1] at hy ⊢; exact (connectedComponentIn_eq hy).symm
-  set Yt := Y.1.2 ∩ F^[n] ⁻¹' Vt K P t₀ i with hYt
+  have hYcomp : ∀ y ∈ Y.val.2, connectedComponentIn (F^[n] ⁻¹' R.W i) y = Y.val.2 := fun y hy => by
+    obtain ⟨u, hu, h1⟩ := Y.property; rw [← h1] at hy ⊢; exact (connectedComponentIn_eq hy).symm
+  set Yt := Y.val.2 ∩ F^[n] ⁻¹' Vt K P t₀ i with hYt
   obtain ⟨⟨z₀, hz₀, hz₀'⟩, huniq⟩ := R.disk_indep N hW Y
   have hYtc : Yt = connectedComponentIn (F^[n] ⁻¹' Vt K P t₀ i) z₀ := by
     ext y; constructor
@@ -518,11 +519,11 @@ theorem exists_Q [NeZero p] (hDC : Pseudo.DiskChart) {t₀ : ℝ} (H : ThinAt R 
     fun x hx z hz h1 => exists_lift (cov' R) (convex_S _) (isOpen_S _) (T.cov i).holo.continuousOn
         (fun w hw => (T.maps i hw).2) (hS0 hz) h1.symm
   have himg : ∀ Q : ℂ → ℂ, ContinuousOn Q (S (h i)) → (∀ w ∈ S (h i), F^[n] (Q w) = P i w)
-      → (∃ z ∈ S t₀, Q z ∈ Y.1.2) → Q '' S t₀ ⊆ Yt \ Tn F K n := by
+      → (∃ z ∈ S t₀, Q z ∈ Y.val.2) → Q '' S t₀ ⊆ Yt \ Tn F K n := by
     intro Q hQ hQP ⟨z, hz, hzY⟩
     have h1 : ∀ w ∈ S t₀, F^[n] (Q w) ∈ Vt K P t₀ i :=
       fun w hw => by rw [hQP w (hS0 hw)]; exact .inr ⟨w, hw, rfl⟩
-    have h2 : Q '' S t₀ ⊆ Y.1.2 := by
+    have h2 : Q '' S t₀ ⊆ Y.val.2 := by
       rw [← hYcomp _ hzY]
       refine ((convex_S t₀).isPreconnected.image Q (hQ.mono hS0)).subset_connectedComponentIn ⟨z,
           hz, rfl⟩ ?_
@@ -608,10 +609,10 @@ theorem exists_Q [NeZero p] (hDC : Pseudo.DiskChart) {t₀ : ℝ} (H : ThinAt R 
     obtain ⟨u, huT, huY⟩ := R.exists_comp Y
     obtain ⟨hfin, hcard⟩ := card_fiber R.dbl R.cyc R.nbds hyW n hncv u huT (hYc u huY)
     rw [hYcomp u huY] at hfin hcard
-    have hcard' : R.tow.deg n (R.comp Y) = (Y.1.2 ∩ F^[n] ⁻¹' {P i z₁}).ncard :=
+    have hcard' : R.tow.deg n (R.comp Y) = (Y.val.2 ∩ F^[n] ⁻¹' {P i z₁}).ncard :=
         by rw [hcard, R.comp_eq Y huT huY]; rfl
     have hz₁m : ∀ m : ℤ, z₁ + m ∈ S t₀ := fun m => by simpa [S] using hz₁
-    have hmem : ∀ m : ℤ, Q (z₁ + m) ∈ Y.1.2 ∩ F^[n] ⁻¹' {P i z₁} := fun m =>
+    have hmem : ∀ m : ℤ, Q (z₁ + m) ∈ Y.val.2 ∩ F^[n] ⁻¹' {P i z₁} := fun m =>
       ⟨(hsub ⟨_, hz₁m m, rfl⟩).1.1, by rw [mem_preimage,
         hQP _ (hS0 (hz₁m m)), T.P_int i (hS0 hz₁)]; rfl⟩
     have hex : ∃ k : ℕ, 0 < k ∧ Q (z₁ + k) = Q z₁ := by

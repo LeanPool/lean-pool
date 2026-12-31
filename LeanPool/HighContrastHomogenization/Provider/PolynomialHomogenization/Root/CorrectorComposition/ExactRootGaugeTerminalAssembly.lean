@@ -85,7 +85,7 @@ theorem depending on it vacuous. -/
 def ExactRootBallTriangle (d : ℕ) [NeZero d] : Prop :=
   ∀ (abar : Mat d) (hS : (symmPart abar).PosDef) (a : CoeffSpace d) (R : ℝ)
     (u : Vec d → ℝ) (Du : Vec d → Vec d),
-    MemH1a (⇑a.1 : CoeffField d) (ellipsoid abar R) u Du →
+    MemH1a (⇑a.val : CoeffField d) (ellipsoid abar R) u Du →
     ∀ (aId : Book.Ch03.CoeffFamily d)
       (Phi : Vec d → NormalizedLocalH1Carrier d),
       IsFiniteAffineCorrectionJointLocalEquation aId Phi →
@@ -94,7 +94,7 @@ def ExactRootBallTriangle (d : ℕ) [NeZero d] : Prop :=
             (affineCoefficient (Selection.normalizedRoot (symmPart abar))
               ((Matrix.isUnit_iff_isUnit_det _).mp
                 (normalizedRoot_posDef_of_posDef hS).isUnit)
-              (⇑(normalizedCenteredCoeff a abar hS).1))
+              (⇑(normalizedCenteredCoeff a abar hS).val))
             (closedNormBall d R)
             (fun y ↦ matVecMul (Selection.normalizedRoot (symmPart abar))
                 (Du (matVecMul (Selection.normalizedRoot (symmPart abar)) y)) -
@@ -103,7 +103,7 @@ def ExactRootBallTriangle (d : ℕ) [NeZero d] : Prop :=
               (affineCoefficient (Selection.normalizedRoot (symmPart abar))
                 ((Matrix.isUnit_iff_isUnit_det _).mp
                   (normalizedRoot_posDef_of_posDef hS).isUnit)
-                (⇑(normalizedCenteredCoeff a abar hS).1))
+                (⇑(normalizedCenteredCoeff a abar hS).val))
               (closedNormBall d R)
               (fun y ↦ matVecMul (Selection.normalizedRoot (symmPart abar))
                 (Du (matVecMul (Selection.normalizedRoot (symmPart abar)) y))) +
@@ -111,7 +111,7 @@ def ExactRootBallTriangle (d : ℕ) [NeZero d] : Prop :=
               (affineCoefficient (Selection.normalizedRoot (symmPart abar))
                 ((Matrix.isUnit_iff_isUnit_det _).mp
                   (normalizedRoot_posDef_of_posDef hS).isUnit)
-                (⇑(normalizedCenteredCoeff a abar hS).1))
+                (⇑(normalizedCenteredCoeff a abar hS).val))
               (closedNormBall d R)
               (fun y ↦ e + (Phi e).globalGradientRepresentative y)
 
@@ -526,7 +526,7 @@ theorem exactRootGaugeTerminal_onReconciled_of_ballTriangle (d : ℕ) [NeZero d]
       (affineCoefficient (Selection.normalizedRoot (symmPart abar))
         ((Matrix.isUnit_iff_isUnit_det _).mp
           (normalizedRoot_posDef_of_posDef hS3).isUnit)
-        (⇑(normalizedCenteredCoeff a abar hS3).1)) Fld
+        (⇑(normalizedCenteredCoeff a abar hS3).val)) Fld
       hrpos hRpos hrR hnear hϑ1.le hBenergy hAslope
 
 end

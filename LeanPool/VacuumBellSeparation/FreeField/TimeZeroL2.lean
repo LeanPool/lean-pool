@@ -30,7 +30,7 @@ theorem spatialFourier_add (f g : SpatialTestFunction) (p : EuclideanSpace ℝ (
   rw [← integral_add (integrable_spatialFourier f p) (integrable_spatialFourier g p)]
   apply integral_congr_ae
   refine Filter.Eventually.of_forall fun x => ?_
-  change _ * ((f.1 x + g.1 x : ℝ) : ℂ) = _
+  change _ * ((f.val x + g.val x : ℝ) : ℂ) = _
   push_cast
   ring
 

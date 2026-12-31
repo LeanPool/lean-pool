@@ -131,8 +131,8 @@ theorem sum_links_le
     = u')
     (hjoin : ∀ ν, ν + 1 < q' → a (ν + 1) = a' ν)
     (hsl : ∀ ν, ν < q' → j ν < j (ν + 1) ∧
-      (copyWalk π (gridRoad g n 0 (true, v + (ν : ℤ))) x).1.1 (a ν) = γ.support.getD (j ν) 0 ∧
-      (copyWalk π (gridRoad g n 0 (true, v + (ν : ℤ) + 1)) x).1.1 (a' ν) = γ.support.getD (j (ν +
+      (copyWalk π (gridRoad g n 0 (true, v + (ν : ℤ))) x).val.1 (a ν) = γ.support.getD (j ν) 0 ∧
+      (copyWalk π (gridRoad g n 0 (true, v + (ν : ℤ) + 1)) x).val.1 (a' ν) = γ.support.getD (j (ν +
       1)) 0 ∧
       (∀ k, j ν ≤ k → k ≤ j (ν + 1) →
         |uyCoord g ((1 / (n : ℝ)) • toPlane (γ.support.getD k 0)) 1 - rowHeight g kk| ≤ bandWidth g
@@ -151,9 +151,9 @@ theorem sum_links_le
   have hlen := chain_lt_length j q' γ.support.length (fun ν hν => (hsl ν hν).1) (by rw [hjq]; exact
   hc')
   -- the slices as admissible crossings with their excess
-  have hex : ∀ ν : ℕ, ∃ γ' : grid.Walk ((copyWalk π (gridRoad g n 0 (true, v + (ν : ℤ))) x).1.1 (a
+  have hex : ∀ ν : ℕ, ∃ γ' : grid.Walk ((copyWalk π (gridRoad g n 0 (true, v + (ν : ℤ))) x).val.1 (a
   ν))
-      ((copyWalk π (gridRoad g n 0 (true, v + (ν : ℤ) + 1)) x).1.1 (a' ν)),
+      ((copyWalk π (gridRoad g n 0 (true, v + (ν : ℤ) + 1)) x).val.1 (a' ν)),
       ν < q' → IsAdmissibleCrossing g n 0 (v + (ν : ℤ)) kk γ' ∧
         walkExcess f.h n x.1 γ' = segmentExcess f.h n x.1 γ (j ν) (j (ν + 1)) := by
     intro ν
@@ -191,9 +191,9 @@ corner). -/
 theorem center_mem_window {g : RoadGeometry f} {n : ℕ+} {P : Measure Config} [IsProbabilityMeasure
 P]
     (π : RoadPair P g n) (H : ℕ) (x : World π.U (Bool × ℤ)) (v kk : ℤ) (cut tp : ℤ × ℤ) (u : ℤ)
-    (hstrip : |abPos g n cut 1 - (copyWalk π (gridRoad g n 0 (true, v)) x).1.2 (u : ℝ)| ≤ 1)
-    (hcen : |(copyWalk π (gridRoad g n 0 (true, v)) x).1.2 (wallCenter π 0 v kk x) -
-      (copyWalk π (gridRoad g n 0 (true, v)) x).1.2 (u : ℝ)| ≤ 3)
+    (hstrip : |abPos g n cut 1 - (copyWalk π (gridRoad g n 0 (true, v)) x).val.2 (u : ℝ)| ≤ 1)
+    (hcen : |(copyWalk π (gridRoad g n 0 (true, v)) x).val.2 (wallCenter π 0 v kk x) -
+      (copyWalk π (gridRoad g n 0 (true, v)) x).val.2 (u : ℝ)| ≤ 3)
     (hd : abDist g n cut tp < (H : ℝ) + 1) :
     wallCenter π 0 v kk x ∈ occurrenceWindow π H (cellOf g n tp) (true, v) x := by
   have hnorm := norm_le_pi_norm (abPos g n tp - abPos g n cut) 1

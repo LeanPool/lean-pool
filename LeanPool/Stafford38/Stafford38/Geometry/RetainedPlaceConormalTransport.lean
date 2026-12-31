@@ -133,8 +133,8 @@ theorem coordinateCovector_map_mem_affineConormalSpace
   obtain ⟨r, equations, coefficients, hgradient⟩ :=
     exists_fin_gradient_identity_of_mem_affineConormalSpace I y xi hxi
   refine coordinateCovector_mem_of_gradient_identity _ (ℓ ∘ y) (ℓ ∘ xi)
-    (fun j ↦ MvPolynomial.map ℓ (equations j).1)
-    (fun j ↦ Ideal.mem_map_of_mem _ (equations j).2)
+    (fun j ↦ MvPolynomial.map ℓ (equations j).val)
+    (fun j ↦ Ideal.mem_map_of_mem _ (equations j).property)
     (fun j ↦ ℓ (coefficients j)) fun i ↦ ?_
   simp only [Function.comp_apply, hgradient i, map_sum, map_mul, differentialAt_map]
 

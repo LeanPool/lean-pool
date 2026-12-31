@@ -121,20 +121,20 @@ theorem fp_eq (h : EnvAt P ν k r ρ) (e : Edge d) (t : ℝ≥0) :
 
 omit [Countable I] in
 theorem swap_rules (hν : CycGood ν) (k : ℕ) :
-    QuietRule (pth P ν k).1
+    QuietRule (pth P ν k).val
       (fun t e => 1 ≤ ν {((dat P ν k).copy, (e, (dat P ν k).clock β t))}) ∧
-    RingRule (pth P ν k).1
+    RingRule (pth P ν k).val
       (fun t e => 1 ≤ ν {((dat P ν k).copy, (e, (dat P ν k).clock β t))}) :=
   ⟨fun _t ht hn => (envPath_swap (hν (dat P ν k).copy) ht).2 hn,
     fun _t ht e he hA => (envPath_swap (hν (dat P ν k).copy) ht).1 e he hA⟩
 
 theorem quiet_facts (hν : CycGood ν) (h : EnvAt P ν k r ρ) (hg : StepGood P sc ν ρ o) :
     (∀ t, r ≤ t → t < r + CycScheme.sStar P sc (ρ, false) o →
-        (pth P ν k).1.fn t = (pth P ν k).1.fn r) ∧
+        (pth P ν k).val.fn t = (pth P ν k).val.fn r) ∧
       (0 < CycScheme.sStar P sc (ρ, false) o →
-        (pth P ν k).1.left (r + CycScheme.sStar P sc (ρ, false) o) = (pth P ν k).1.fn r) := by
+        (pth P ν k).val.left (r + CycScheme.sStar P sc (ρ, false) o) = (pth P ν k).val.fn r) := by
   have hq : ∀ t, r < t → t < r + CycScheme.sStar P sc (ρ, false) o → ∀ e,
-      Edge.Mem ((pth P ν k).1.fn r) e →
+      Edge.Mem ((pth P ν k).val.fn r) e →
         ¬ (1 ≤ ν {((dat P ν k).copy, (e, (dat P ν k).clock β t))}) := by
     intro t hrt hts e he hA
     have ht0 : 0 < t - r := tsub_pos_of_lt hrt
@@ -164,12 +164,12 @@ theorem hFr_ne_zero (h : EnvAt P ν k r ρ) :
 
 theorem newV_eq (hν : CycGood ν) (h : EnvAt P ν k r ρ) (hg : StepGood P sc ν ρ o) :
     CycScheme.newV P sc (ρ, false) o =
-      (pth P ν k).1.fn (r + CycScheme.sStar P sc (ρ, false) o) := by
+      (pth P ν k).val.fn (r + CycScheme.sStar P sc (ρ, false) o) := by
   classical
   set s := CycScheme.sStar P sc (ρ, false) o with hsdef
   have hsh : s ≤ CycScheme.hOf P sc (ρ, false) := sStar_le_h o
   obtain ⟨hconst, hleft⟩ := quiet_facts hν h hg
-  have hpos : (CycScheme.cur P (ρ, false)).pos = (pth P ν k).1.fn r := h.pos false
+  have hpos : (CycScheme.cur P (ρ, false)).pos = (pth P ν k).val.fn r := h.pos false
   unfold CycScheme.newV
   by_cases hF : (s : ℝ≥0∞) = CycScheme.hFr β ρ (CycScheme.cur P (ρ, false))
   · have hs0 : 0 < s := by
@@ -188,7 +188,7 @@ theorem newV_eq (hν : CycGood ν) (h : EnvAt P ν k r ρ) (hg : StepGood P sc �
     rw [hfe]
     change edgeOther (CycScheme.cur P (ρ, false)).pos e1 = _
     rw [hpos]
-    have he1 : Edge.Mem ((pth P ν k).1.fn r) e1 := by rw [← hpos]; exact hQ.1
+    have he1 : Edge.Mem ((pth P ν k).val.fn r) e1 := by rw [← hpos]; exact hQ.1
     have hA : 1 ≤ ν {((dat P ν k).copy, (e1, (dat P ν k).clock β (r + s)))} := by
       have hy : fp P ρ e1 s ∈ ρ.region β := ringSet_subset_region ρ hQ.2
       have := (h.atom_iff_ring hν hy).2 hQ.2
@@ -225,7 +225,7 @@ theorem newV_eq (hν : CycGood ν) (h : EnvAt P ν k r ρ) (hg : StepGood P sc �
       rw [hfe]
       dsimp only
       rw [hpos]
-      have he1' : Edge.Mem ((pth P ν k).1.fn r) e1 := by rw [← hpos]; exact he1
+      have he1' : Edge.Mem ((pth P ν k).val.fn r) e1 := by rw [← hpos]; exact he1
       have hA : 1 ≤ ν {((dat P ν k).copy, (e1, (dat P ν k).clock β (r + s)))} := by
         rw [← fp_eq h]; exact hat
       exact (fn_end_ring (swap_rules hν k).2 hs0 (hleft hs0) he1' hA).symm

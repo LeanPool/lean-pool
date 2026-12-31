@@ -92,7 +92,7 @@ theorem hasSum_qParam_heckeDiagMatrix_smul' (ℓ : ℕ) [NeZero ℓ] (A : Lauren
   have hN : ((ℓ * ℓ : ℕ) : ℤ) ≠ 0 := by exact_mod_cast (NeZero.ne (ℓ * ℓ))
   have e : 𝕢 1 ((ModularForm.heckeDiagMatrix ℓ • τ : ℍ) : ℂ) = 𝕢 ℓ (τ : ℂ) ^ ((ℓ * ℓ : ℕ) : ℤ) := by
     rw [ModularForm.coe_heckeDiagMatrix_smul hℓ, Periodic.qParam, Periodic.qParam, zpow_natCast,
-      ← Complex.exp_nat_mul]
+      ← Complex.exp_natCast_mul]
     congr 1
     push_cast
     field_simp

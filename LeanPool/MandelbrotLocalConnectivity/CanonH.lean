@@ -252,7 +252,7 @@ end
 
 lemma exp_half_pi : Real.exp (π / 2) < 5 := by
   have h1 : Real.exp (π / 2) ^ 2 < 25 := by
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     have h2 : (2 : ℕ) * (π / 2) ≤ 3 + 3 / 20 := by have := Real.pi_lt_d2; push_cast; linarith
     have h3 : Real.exp (3 / 20) ≤ 1 / (1 - 3 / 20) := by
       have := Real.one_sub_le_exp_neg (3 / 20)
@@ -263,7 +263,7 @@ lemma exp_half_pi : Real.exp (π / 2) < 5 := by
         _ = 1 := mul_inv_cancel₀ h4.ne'
     have h5 : Real.exp 3 < 20.1 := by
       have := Real.exp_one_lt_d9
-      have h6 : Real.exp 3 = Real.exp 1 ^ 3 := by rw [← Real.exp_nat_mul]; norm_num
+      have h6 : Real.exp 3 = Real.exp 1 ^ 3 := by rw [← Real.exp_natCast_mul]; norm_num
       rw [h6]; have := Real.exp_pos 1
       calc Real.exp 1 ^ 3 < 2.7182818286 ^ 3 := by gcongr
         _ < 20.1 := by norm_num
@@ -284,7 +284,7 @@ theorem QU.width_le {h a b W : ℝ} {Φ Ψ : ℂ → ℂ} (q : QU h a b W Φ Ψ)
   have hV1 : 1 < V := Real.one_lt_exp_iff.2 (by have : 0 < b - a := by linarith
                                                 positivity)
   have hV2 : V < 3 / 2 := by
-    have : V ^ 2 ≤ 2 := by rw [hV, ← Real.exp_nat_mul]; convert hv using 2; push_cast; ring
+    have : V ^ 2 ≤ 2 := by rw [hV, ← Real.exp_natCast_mul]; convert hv using 2; push_cast; ring
     nlinarith
   -- the coordinate of the half annulus
   let g : ℂ → ℂ := fun ζ => (ζ + p) / (p - ζ)
@@ -428,7 +428,7 @@ theorem QU.width_le {h a b W : ℝ} {Φ Ψ : ℂ → ℂ} (q : QU h a b W Φ Ψ)
   rw [Real.volume_Ioo, sub_zero, ← ENNReal.ofReal_mul hM0.le] at h1
   have h5 : ENNReal.ofReal ((M * W) ^ 2) ≤ ENNReal.ofReal (W * (M * π)) := by
     rw [ENNReal.ofReal_pow (by positivity), ENNReal.ofReal_mul hW.le]
-    exact (pow_le_pow_left' h1 2).trans (h2.trans (mul_le_mul' h3 h4))
+    exact (pow_le_pow_left h1 2).trans (h2.trans (mul_le_mul' h3 h4))
   rw [ENNReal.ofReal_le_ofReal_iff (by positivity)] at h5
   have h6 : M * W ≤ π := by
     have : (M * W) * (M * W) ≤ (M * W) * π := by nlinarith

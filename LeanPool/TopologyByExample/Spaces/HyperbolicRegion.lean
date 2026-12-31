@@ -62,13 +62,13 @@ def productHomeomorph : HyperbolicRegion ≃ₜ ({x : ℝ | x ≠ 0} × Ici (1 :
     · rfl
     · apply Subtype.ext
       exact mul_div_cancel₀ _ p.1.property
-  continuous_toFun := ((continuous_fst.comp continuous_subtype_val).subtype_mk _).prodMk
-    (((continuous_fst.comp continuous_subtype_val).mul
-      (continuous_snd.comp continuous_subtype_val)).subtype_mk _)
+  continuous_toFun := ((continuous_fst.comp continuous_subtypeVal).subtype_mk _).prodMk
+    (((continuous_fst.comp continuous_subtypeVal).mul
+      (continuous_snd.comp continuous_subtypeVal)).subtype_mk _)
   continuous_invFun :=
-    ((continuous_subtype_val.comp continuous_fst).prodMk
-      ((continuous_subtype_val.comp continuous_snd).div
-        (continuous_subtype_val.comp continuous_fst) (fun p ↦ p.1.property))).subtype_mk
+    ((continuous_subtypeVal.comp continuous_fst).prodMk
+      ((continuous_subtypeVal.comp continuous_snd).div
+        (continuous_subtypeVal.comp continuous_fst) (fun p ↦ p.1.property))).subtype_mk
         (fun p ↦ by
           change 1 ≤ p.1.val * (p.2.val / p.1.val)
           rw [mul_div_cancel₀ _ p.1.property]
@@ -108,7 +108,7 @@ theorem not_compactSpace : ¬ CompactSpace HyperbolicRegion := by
   intro h
   apply not_isClosed_image_fst
   have hc := (isCompact_range (continuous_fst.comp
-    (continuous_subtype_val : Continuous (Subtype.val : HyperbolicRegion → ℝ × ℝ)))).isClosed
+    (continuous_subtypeVal : Continuous (Subtype.val : HyperbolicRegion → ℝ × ℝ)))).isClosed
   have he : range (fun p : HyperbolicRegion ↦ p.val.1) = Prod.fst '' hyperbolicRegionSet := by
     ext x
     constructor

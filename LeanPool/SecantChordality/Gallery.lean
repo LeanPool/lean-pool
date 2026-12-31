@@ -49,13 +49,9 @@ private theorem GalleryIn.mono {n q : ℕ} {G : SimpleGraph (Fin n)}
   | trans _ _ ih1 ih2 =>
     exact GalleryIn.trans ih1 ih2
 
-private theorem gallery_exists_aux {n q : ℕ} (G : SimpleGraph (Fin n))
-    (hfq2 : IsFq2Free G q) :
-    ∀ (d : ℕ) {A B : Finset (Fin n)},
-      A.card = q + 1 → IsIndepSet G A →
-      B.card = q + 1 → IsIndepSet G B →
-      (q + 1) - (A ∩ B).card ≤ d →
-      GalleryIn G q (A ∩ B) (A ∪ B) A B
+private theorem gallery_exists_aux {n q : ℕ} (G : SimpleGraph (Fin n)) (hfq2 : IsFq2Free G q) : ∀
+    (d : ℕ) {A B : Finset (Fin n)}, A.card = q + 1 → IsIndepSet G A → B.card = q + 1 → IsIndepSet
+    G B → (q + 1) - (A ∩ B).card ≤ d → GalleryIn G q (A ∩ B) (A ∪ B) A B
   | 0, A, B, hAc, hAi, hBc, _, hle => by
     have hAB_ge : q + 1 ≤ (A ∩ B).card := by omega
     have hIA : A ∩ B = A := Finset.eq_of_subset_of_card_le Finset.inter_subset_left (by omega)
@@ -71,8 +67,7 @@ private theorem gallery_exists_aux {n q : ℕ} (G : SimpleGraph (Fin n))
         omega
       by_cases hd0 : d = 0
       · have hcard_q : (A ∩ B).card = q := by omega
-        exact GalleryIn.adj hAc hAi hBc hBi
-          Finset.inter_subset_left Finset.subset_union_left
+        exact GalleryIn.adj hAc hAi hBc hBi Finset.inter_subset_left Finset.subset_union_left
           Finset.inter_subset_right Finset.subset_union_right hcard_q
       · let I : Finset (Fin n) := A ∩ B
         let j : ℕ := q - I.card
@@ -135,8 +130,7 @@ private theorem gallery_exists_aux {n q : ℕ} (G : SimpleGraph (Fin n))
           intro hebw
           exact hfq2 T ⟨j, S, I, hj1, hjq, hdisjSI, rfl, ⟨U, W, rfl, hebw⟩,
             hIcard, hIind, hnoCross⟩
-        have hexU' : ∃ U' : Finset (Fin n), U'.Nonempty ∧ U' ⊂ U ∧
-            ∀ N : Finset (Fin n), N ⊆ W →
+        have hexU' : ∃ U' : Finset (Fin n), U'.Nonempty ∧ U' ⊂ U ∧ ∀ N : Finset (Fin n), N ⊆ W →
               (∀ w ∈ N, ∃ u ∈ U', G.Adj u w) → ¬ (U'.card < N.card) := by
           by_contra hall
           apply hnotEBW
@@ -185,8 +179,7 @@ private theorem gallery_exists_aux {n q : ℕ} (G : SimpleGraph (Fin n))
               exact haN ((@Finset.mem_filter _ _ (Classical.decPred _) W a).mpr
                 ⟨haW, b, hbU', G.adj_symm hadj⟩)
             · exact hWind.not_adj (Finset.sdiff_subset haWb) (Finset.sdiff_subset hbWb) hadj
-        have hK₀S : K₀ ⊆ S :=
-          hK₀sub.trans (Finset.union_subset_union hU'ss.1 Finset.sdiff_subset)
+        have hK₀S : K₀ ⊆ S := hK₀sub.trans (Finset.union_subset_union hU'ss.1 Finset.sdiff_subset)
         let C : Finset (Fin n) := K₀ ∪ I
         have hdisjK₀I : Disjoint K₀ I := Disjoint.mono_left hK₀S hdisjSI
         have hCc : C.card = q + 1 := by
@@ -253,12 +246,10 @@ private theorem gallery_exists_aux {n q : ℕ} (G : SimpleGraph (Fin n))
           omega
         have gAC := gallery_exists_aux G hfq2 d hAc hAi hCc hCi hdAC
         have gCB := gallery_exists_aux G hfq2 d hCc hCi hBc hBi hdCB
-        have gAC' : GalleryIn G q (A ∩ B) (A ∪ B) A C :=
-          gAC.mono (Finset.subset_inter Finset.inter_subset_left hIC)
-            (Finset.union_subset Finset.subset_union_left hCAB)
-        have gCB' : GalleryIn G q (A ∩ B) (A ∪ B) C B :=
-          gCB.mono (Finset.subset_inter hIC Finset.inter_subset_right)
-            (Finset.union_subset hCAB Finset.subset_union_right)
+        have gAC' : GalleryIn G q (A ∩ B) (A ∪ B) A C := gAC.mono (Finset.subset_inter
+          Finset.inter_subset_left hIC) (Finset.union_subset Finset.subset_union_left hCAB)
+        have gCB' : GalleryIn G q (A ∩ B) (A ∪ B) C B := gCB.mono (Finset.subset_inter hIC
+          Finset.inter_subset_right) (Finset.union_subset hCAB Finset.subset_union_right)
         exact GalleryIn.trans gAC' gCB'
 
 theorem gallery_exists {n q : ℕ} (G : SimpleGraph (Fin n))

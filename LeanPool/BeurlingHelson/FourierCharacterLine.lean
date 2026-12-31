@@ -70,8 +70,8 @@ theorem finite_line_approximates [Finite d] (i : Γ →+ ℝ) (hi : Function.Inj
     change ((t*i (∑ j,n j • a j):ℝ):UnitAddCircle)=0 at h
     have he : t*i (∑ j,n j • a j)=1/2 := by dsimp [t];field_simp
     rw [he] at h
-    have ht := congrArg (fun z:UnitAddCircle => (fourier 1 z:ℂ)) h
-    rw [fourier_coe_apply,fourier_eval_zero] at ht
+    have ht := congrArg (fun z:UnitAddCircle => (AddCircle.fourier 1 z:ℂ)) h
+    rw [AddCircle.fourier_coe_apply,AddCircle.fourier_eval_zero] at ht
     norm_num at ht
     have he2 : (2:ℂ)*Real.pi*Complex.I*(1/2)=Real.pi*Complex.I := by ring
     rw [he2,Complex.exp_pi_mul_I] at ht

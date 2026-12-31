@@ -57,7 +57,7 @@ theorem lintegral_enorm_nearFar_pow_le {q : ℕ} (hq : 1 ≤ q) {B B' s : ℝ} (
   have h40 : 0 ≤ parabolicNorm (y - x) ^ (4 : ℕ) := pow_nonneg hd0 _
   have hmax : 0 ≤ max B B' := le_max_of_le_left hB
   by_cases hnear : parabolicNorm (y - x) ≤ 1 / 2
-  · refine (hnv x y hnear).trans (pow_le_pow_left' (ENNReal.ofReal_le_ofReal ?_) q)
+  · refine (hnv x y hnear).trans (pow_le_pow_left (ENNReal.ofReal_le_ofReal ?_) q)
     have : B ≤ B + 128 * max B B' := by linarith
     calc B * parabolicNorm (y - x) ^ s ≤ (B + 128 * max B B') * parabolicNorm (y - x) ^ s :=
           mul_le_mul_of_nonneg_right this hs0
@@ -82,7 +82,7 @@ theorem lintegral_enorm_nearFar_pow_le {q : ℕ} (hq : 1 ≤ q) {B B' s : ℝ} (
       exact h1.trans (ENNReal.ofReal_le_ofReal (le_max_right _ _))
     have hf := eLpNorm_far_le hqe hA v γ hcoc hadd hnv' hnγ' x y hfar
     have h2 := (lintegral_enorm_pow_le_iff_eLpNorm_le (hvm x y) hq).2 hf
-    refine h2.trans (pow_le_pow_left' (ENNReal.ofReal_le_ofReal ?_) q)
+    refine h2.trans (pow_le_pow_left (ENNReal.ofReal_le_ofReal ?_) q)
     have h3 : 128 * max B B' ≤ B + 128 * max B B' := by linarith
     calc 128 * max B B' * parabolicNorm (y - x) ^ 4
         ≤ (B + 128 * max B B') * parabolicNorm (y - x) ^ 4 :=

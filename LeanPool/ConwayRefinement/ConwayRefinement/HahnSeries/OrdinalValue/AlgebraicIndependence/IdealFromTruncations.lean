@@ -163,7 +163,7 @@ theorem IsPrincipal.of_principalComponentMk_mem_span_of_forall_componentsGE_mem
     have hhigh : (truncGT (γ (k + 1)) T).supportOrderType ≠ 0 := by
       rw [supportOrderType_eq_setOrderType, Ne, Set.IsPWO.orderType_eq_zero]
       have hne : (negativeSupportTail u (γ (k + 1))).Nonempty := by
-        rw [Set.nonempty_iff_ne_empty]
+        rw [← Set.ne_empty_iff_nonempty]
         intro hemp
         have := hstable (γ (k + 1)) (hη₀γ (k + 1)) (hneg (k + 1))
         rw [Set.IsPWO.orderType_congr _ Set.isPWO_empty hemp,
@@ -171,7 +171,7 @@ theorem IsPrincipal.of_principalComponentMk_mem_span_of_forall_componentsGE_mem
         exact absurd this.symm (ne_of_gt (Ordinal.opow_pos _ Ordinal.omega0_pos))
       obtain ⟨y, hy⟩ := hne
       rw [mem_negativeSupportTail_iff] at hy
-      refine Set.nonempty_iff_ne_empty.mp ⟨y, ?_⟩
+      refine Set.Nonempty.ne_empty ⟨y, ?_⟩
       rw [support_truncGT, hTdef, support_truncGT, support_truncLT]
       exact ⟨⟨⟨hy.1, hy.2.2⟩, by linarith [hγ (Nat.lt_succ_self k), hy.2.1]⟩, hy.2.1⟩
     have hlow : (truncLE (γ (k + 1)) T).supportOrderType < (ω^ h).val := by

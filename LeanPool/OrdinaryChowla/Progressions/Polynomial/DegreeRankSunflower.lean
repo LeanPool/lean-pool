@@ -328,7 +328,7 @@ noncomputable def polynomialFiltration : DegreeRankLieFiltration (VectorPolynomi
     change p = 0
     apply coefficients.injective
     ext α
-    simpa only [F.terminal, Submodule.mem_bot, map_zero, Finsupp.zero_apply] using hp α
+    simpa only [F.terminal, Submodule.mem_bot, map_zero, zero_apply] using hp α
 
 @[simp] theorem polynomialFiltration_layer (d i : ℕ) :
     (F.polynomialFiltration (σ := σ)).layer d i = coefficientSubmodule (F.layer d i) := rfl

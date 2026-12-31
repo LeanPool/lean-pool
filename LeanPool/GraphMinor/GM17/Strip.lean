@@ -128,15 +128,15 @@ theorem disc_strip {T : Type} [TopologicalSpace T] (hT : IsClosedSurface T) {B L
     rcases hZL ⟨hy, hyL⟩ with h | h
     · exact .inl (Subtype.ext (h.trans hu'.symm))
     · exact .inr (Subtype.ext (h.trans hv'.symm))
-  obtain ⟨D, hD, hKD, hDZ, hDb⟩ := exists_wedge hY hK hKb (hZ.preimage continuous_subtype_val) hZK
+  obtain ⟨D, hD, hKD, hDZ, hDb⟩ := exists_wedge hY hK hKb (hZ.preimage continuous_subtypeVal) hZK
   have hDt : IsClosedDisc (Subtype.val '' D) := image_emb_disc hv.isEmbedding hD
   have hDtb : discBd (Subtype.val '' D) = Subtype.val '' discBd D := discBd_image hv.isEmbedding D
   have hDB : Subtype.val '' D ∩ B = L := by
     apply subset_antisymm
     · rintro _ ⟨⟨y, hy, rfl⟩, hyB⟩
-      have h1 : y.1 ∈ discBd B := by
+      have h1 : y.val ∈ discBd B := by
         by_contra h
-        exact y.2 ⟨hyB, h⟩
+        exact y.property ⟨hyB, h⟩
       have h2 : y ∈ bd _ := hbdY ▸ Or.inr h1
       exact (hDb ▸ ⟨hy, h2⟩ : y ∈ Subtype.val ⁻¹' L)
     · intro x hx

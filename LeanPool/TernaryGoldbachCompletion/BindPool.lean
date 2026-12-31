@@ -64,7 +64,9 @@ theorem boundAt_value {p : Pool} {f : Nat → ℚ} {ids : Array Nat} {s : Templa
     obtain ⟨loc, glob, eqref⟩ := of_decide_eq_true test
     simp [Array.getD, loc] at eqref
     simp [Array.getD, loc, glob, eqref]
-  rw [Pool.value,← eqn]
+  rw [Pool.value]
+  dsimp only
+  rw [← eqn]
   exact s.code.instantiate_value f _ _ _ _ (wire _ _ _ hL) (wire _ _ _ hR)
 
 /-- Verify the mapping from a sequence of template steps into the shared pool. -/

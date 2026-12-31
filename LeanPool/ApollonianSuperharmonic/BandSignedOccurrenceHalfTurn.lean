@@ -133,7 +133,7 @@ theorem BandSignedOccurrenceHalfTurn (q : Fin 4 → CircleCoordinates)
         rw [hcells]
         have htne : (TileTranslation (S i true) u).cells ≠ ∅ :=
           (TileTranslationFormulas (S i true) u).2.2.1.not.mpr h
-        exact Finset.nonempty_iff_ne_empty.mpr (by
+        exact Finset.ne_empty_iff_nonempty.symm.mpr (by
           rw [← hcells]
           exact htne)
       have hfne : (S i false).cells.Nonempty := hcells ▸ ht

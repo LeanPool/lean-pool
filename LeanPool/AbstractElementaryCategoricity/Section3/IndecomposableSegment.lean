@@ -87,7 +87,7 @@ open scoped Ordinal
 
 /-- The ordinal named by a point of `o.ToType`. -/
 noncomputable def ordOf {o : _root_.Ordinal.{u}} (x : o.ToType) : _root_.Ordinal.{u} :=
-  (Ordinal.ToType.toOrd x).1
+  (Ordinal.ToType.toOrd x).val
 
 @[simp]
 lemma ordOf_mk {o ξ : _root_.Ordinal.{u}} (h : ξ < o) :
@@ -131,9 +131,10 @@ lemma exists_segment_base {a : Cardinal.{u}} {β δ : _root_.Ordinal.{u}}
     ∃ α : _root_.Ordinal.{u}, α < β ∧ α + δ < β ∧ ∀ x ∈ T0, ordOf x < α := by
   have hlim : Order.IsSuccLimit β :=
     Ordinal.one_lt_cof_iff.mp (one_lt_aleph0.trans_le (haleph.trans hcofβ.le))
-  let fOrd : ↥T0 → _root_.Ordinal.{u} := fun x => ordOf x.1
+  let fOrd : ↥T0 → _root_.Ordinal.{u} := fun x => ordOf x.val
   have hsup : (⨆ x, fOrd x) < β :=
-    Ordinal.iSup_lt_of_lt_cof (lt_of_le_of_lt hcard hcofβ) (fun x => (Ordinal.ToType.toOrd x.1).2)
+    Ordinal.iSup_lt_of_lt_cof (lt_of_le_of_lt hcard hcofβ)
+      (fun x => (Ordinal.ToType.toOrd x.val).property)
   refine ⟨(⨆ x, fOrd x) + 1, hlim.succ_lt hsup, ?_, ?_⟩
   · exact hβ.principal (hlim.succ_lt hsup) hδlt
   · intro x hx
@@ -170,59 +171,60 @@ lemma exists_extended_iso {β δ : _root_.Ordinal.{u}} (hδ : AdditivelyIndecomp
     simp [T, J, mem_union]
   let jOf : δ.ToType → ↥J := fun i =>
     have hξ : α + ordOf i < β :=
-      ((add_lt_add_iff_left α).2 (Ordinal.ToType.toOrd i).2).trans hαδ
+      ((add_lt_add_iff_left α).2 (Ordinal.ToType.toOrd i).property).trans hαδ
     ⟨Ordinal.ToType.mk ⟨α + ordOf i, hξ⟩, by
       have hord : ordOf (Ordinal.ToType.mk ⟨α + ordOf i, hξ⟩) = α + ordOf i := ordOf_mk hξ
       refine ⟨?_, ?_⟩
       · rw [hord]
         exact le_self_add
       · rw [hord]
-        exact (add_lt_add_iff_left α).2 (Ordinal.ToType.toOrd i).2⟩
+        exact (add_lt_add_iff_left α).2 (Ordinal.ToType.toOrd i).property⟩
   have hjMono : StrictMono jOf := by
     intro i j hij
-    have hi : ordOf (jOf i).1 = α + ordOf i := by
+    have hi : ordOf (jOf i).val = α + ordOf i := by
       simp only [jOf]
       exact ordOf_mk _
-    have hj : ordOf (jOf j).1 = α + ordOf j := by
+    have hj : ordOf (jOf j).val = α + ordOf j := by
       simp only [jOf]
       exact ordOf_mk _
     have hlt : α + ordOf i < α + ordOf j := (add_lt_add_iff_left α).2 ((ordOf_lt_iff).mpr hij)
     exact Subtype.mk_lt_mk.mpr ((ordOf_lt_iff).mp (by rw [hi, hj]; exact hlt))
   have hjSurj : Function.Surjective jOf := by
     intro x
-    have hx := x.2
-    have hd : ordOf x.1 - α < δ := (Ordinal.sub_lt_of_le hx.1).mpr hx.2
-    let i : δ.ToType := Ordinal.ToType.mk ⟨ordOf x.1 - α, hd⟩
+    have hx := x.property
+    have hd : ordOf x.val - α < δ := (Ordinal.sub_lt_of_le hx.1).mpr hx.2
+    let i : δ.ToType := Ordinal.ToType.mk ⟨ordOf x.val - α, hd⟩
     refine ⟨i, ?_⟩
     apply Subtype.ext
     apply (ordOf_eq_iff).mp
-    have hcancel : α + (ordOf x.1 - α) = ordOf x.1 := Ordinal.add_sub_cancel_of_le hx.1
-    have hord : ordOf (jOf i).1 = α + ordOf i := by
+    have hcancel : α + (ordOf x.val - α) = ordOf x.val := Ordinal.add_sub_cancel_of_le hx.1
+    have hord : ordOf (jOf i).val = α + ordOf i := by
       simp only [jOf]
       exact ordOf_mk _
     rw [hord, ordOf_mk hd, hcancel]
   let jIso : δ.ToType ≃o ↥J := hjMono.orderIsoOfSurjective jOf hjSurj
   let toSum : ↥T → ↥T0 ⊕ₗ ↥J := fun z =>
-    if hz : z.1 ∈ T0 then Sum.inlₗ ⟨z.1, hz⟩
-    else Sum.inrₗ ⟨z.1, by
-      have hzT : z.1 ∈ T0 ∪ J := by simpa only [T] using z.2
+    if hz : z.val ∈ T0 then Sum.inlₗ ⟨z.val, hz⟩
+    else Sum.inrₗ ⟨z.val, by
+      have hzT : z.val ∈ T0 ∪ J := by simpa only [T] using z.property
       exact (Set.mem_or_mem_of_mem_union hzT).resolve_left hz⟩
   have htoSum : StrictMono toSum := by
     intro z w hzw
-    by_cases hz : z.1 ∈ T0 <;> by_cases hw : w.1 ∈ T0
-    · have hpts : (⟨z.1, hz⟩ : ↥T0) < ⟨w.1, hw⟩ := Subtype.mk_lt_mk.mpr (Subtype.mk_lt_mk.mp hzw)
+    by_cases hz : z.val ∈ T0 <;> by_cases hw : w.val ∈ T0
+    · have hpts : (⟨z.val, hz⟩ : ↥T0) < ⟨w.val, hw⟩ :=
+        Subtype.mk_lt_mk.mpr (Subtype.mk_lt_mk.mp hzw)
       simpa [toSum, hz, hw, Sum.Lex.inl_lt_inl_iff] using hpts
     · simp [toSum, hz, hw]
-    · have hwlt : ordOf w.1 < α := hT0lt w.1 hw
-      have hzJ : z.1 ∈ J := by
-        have hzT : z.1 ∈ T0 ∪ J := by simpa only [T] using z.2
+    · have hwlt : ordOf w.val < α := hT0lt w.val hw
+      have hzJ : z.val ∈ J := by
+        have hzT : z.val ∈ T0 ∪ J := by simpa only [T] using z.property
         exact (Set.mem_or_mem_of_mem_union hzT).resolve_left hz
       exact absurd ((ordOf_lt_iff).mpr hzw) (not_lt_of_ge (hwlt.trans_le hzJ.1).le)
-    · have hpts : (⟨z.1, by
-          have hzT : z.1 ∈ T0 ∪ J := by simpa only [T] using z.2
+    · have hpts : (⟨z.val, by
+          have hzT : z.val ∈ T0 ∪ J := by simpa only [T] using z.property
           exact (Set.mem_or_mem_of_mem_union hzT).resolve_left hz⟩ : ↥J) <
-        ⟨w.1, by
-          have hwT : w.1 ∈ T0 ∪ J := by simpa only [T] using w.2
+        ⟨w.val, by
+          have hwT : w.val ∈ T0 ∪ J := by simpa only [T] using w.property
           exact (Set.mem_or_mem_of_mem_union hwT).resolve_left hw⟩ :=
         Subtype.mk_lt_mk.mpr (Subtype.mk_lt_mk.mp hzw)
       simpa [toSum, hz, hw, Sum.Lex.inr_lt_inr_iff] using hpts
@@ -234,7 +236,7 @@ lemma exists_extended_iso {β δ : _root_.Ordinal.{u}} (hδ : AdditivelyIndecomp
         (RelEmbedding.ofMonotone toSum htoSum).ordinal_type_le
       simpa [Ordinal.type_lt_sum_lex] using hembed
     have hge : δ ≤ typeLT (↥T) := by
-      have hincl : StrictMono (fun y : ↥J => (⟨y.1, Or.inr y.2⟩ : ↥T)) := by
+      have hincl : StrictMono (fun y : ↥J => (⟨y.val, Or.inr y.property⟩ : ↥T)) := by
         intro y₁ y₂ hy
         exact Subtype.mk_lt_mk.mpr (Subtype.mk_lt_mk.mp hy)
       have hembed := (RelEmbedding.ofMonotone _ hincl).ordinal_type_le
@@ -340,20 +342,19 @@ lemma extended_pattern {θ : Cardinal.{u}} {β δ : _root_.Ordinal.{u}}
     (Cardinal.mk_le_of_injective (f := Subtype.val) Subtype.val_injective).trans hι
   let B := {k : Fin n // ordOf (q k) < α}
   let eqv : B ≃ Fin (Fintype.card B) := Fintype.equivFin B
-  let qB : Fin (Fintype.card B) → β.ToType := fun m => q (eqv.symm m).1
-  have hp0 : ∀ i : ι0, p i.1 ∈ T0 := by
+  let qB : Fin (Fintype.card B) → β.ToType := fun m => q (eqv.symm m).val
+  have hp0 : ∀ i : ι0, p i.val ∈ T0 := by
     intro i
-    rcases (hmem (p i.1)).mp (hp i.1) with h0 | hJ
+    rcases (hmem (p i.val)).mp (hp i.val) with h0 | hJ
     · exact h0
-    · exact absurd i.2 (not_lt_of_ge hJ.1)
-  obtain ⟨qB', hqBmem, hqBdiag⟩ := hpat hι0 (fun i : ι0 => p i.1) hp0 qB
+    · exact absurd i.property (not_lt_of_ge hJ.1)
+  obtain ⟨qB', hqBmem, hqBdiag⟩ := hpat hι0 (fun i : ι0 => p i.val) hp0 qB
   let lowerAbove (k : Fin n) : Finset (Fin n) :=
     Finset.univ.filter fun j => α + δ ≤ ordOf (q j) ∧ ordOf (q j) < ordOf (q k)
   let aboveRank (k : Fin n) : ℕ := (lowerAbove k).card
   have hhigh (k : Fin n) : α + shift + aboveRank k < β := by
     have hlt : shift + aboveRank k < δ := add_nat_lt_of_isSuccLimit hlimδ hshift (aboveRank k)
-    rw [add_assoc]
-    exact ((add_lt_add_iff_left α).2 hlt).trans hαδ
+    rw [add_assoc]; exact ((add_lt_add_iff_left α).2 hlt).trans hαδ
   let q' : Fin n → β.ToType := fun k =>
     if hk : ordOf (q k) < α then qB' (eqv ⟨k, hk⟩)
     else if hk2 : ordOf (q k) < α + δ then q k
@@ -370,8 +371,7 @@ lemma extended_pattern {θ : Cardinal.{u}} {β δ : _root_.Ordinal.{u}}
     simp [q', hkα, hkδ]
   have q'_above_ord (k : Fin n) (hk : α + δ ≤ ordOf (q k)) :
       ordOf (q' k) = α + shift + aboveRank k := by
-    rw [q'_above k hk]
-    exact ordOf_mk _
+    rw [q'_above k hk]; exact ordOf_mk _
   have q'_above_ge (k : Fin n) (hk : α + δ ≤ ordOf (q k)) : α + shift ≤ ordOf (q' k) := by
     rw [q'_above_ord k hk]
     exact le_self_add
@@ -392,8 +392,7 @@ lemma extended_pattern {θ : Cardinal.{u}} {β δ : _root_.Ordinal.{u}}
       exact ⟨ht.1, lt_trans ht.2 hlt⟩
     have hmem : j ∈ lowerAbove k := by
       simp [lowerAbove, Finset.mem_filter, hj, hlt]
-    have hnot : j ∉ lowerAbove j := by
-      simp [lowerAbove, Finset.mem_filter]
+    have hnot : j ∉ lowerAbove j := by simp [lowerAbove, Finset.mem_filter]
     exact Nat.lt_of_lt_of_le (Finset.card_lt_card ⟨hsub, fun h => hnot (h hmem)⟩) le_rfl
   have rank_eq_of_eq (j k : Fin n) (heq : ordOf (q j) = ordOf (q k)) :
       aboveRank j = aboveRank k := by
@@ -413,8 +412,7 @@ lemma extended_pattern {θ : Cardinal.{u}} {β δ : _root_.Ordinal.{u}}
       ordOf (q j) = ordOf (q k) ↔ ordOf (q' j) = ordOf (q' k) := by
     rw [q'_above_ord j hj, q'_above_ord k hk, add_left_cancel_iff]
     constructor
-    · intro h
-      exact_mod_cast rank_eq_of_eq j k h
+    · intro h; exact_mod_cast rank_eq_of_eq j k h
     · intro h
       rcases lt_trichotomy (ordOf (q j)) (ordOf (q k)) with hlt | heq | hgt
       · exact absurd (Nat.cast_lt.mpr (rank_lt j k hj hk hlt)) (by rw [h]; exact lt_irrefl _)
@@ -432,8 +430,8 @@ lemma extended_pattern {θ : Cardinal.{u}} {β δ : _root_.Ordinal.{u}}
       (q k = q l ↔ q' k = q' l) ∧ (q k < q l ↔ q' k < q' l) := by
     let left : ι0 ⊕ Fin (Fintype.card B) := Sum.inr (eqv ⟨k, hk⟩)
     let right : ι0 ⊕ Fin (Fintype.card B) := Sum.inr (eqv ⟨l, hl⟩)
-    simpa [left, right, qB, q'_below k hk, q'_below l hl]
-      using And.intro (hqBdiag.1 left right) (hqBdiag.2 left right)
+    simpa [left, right, qB, q'_below k hk, q'_below l hl] using
+      And.intro (hqBdiag.1 left right) (hqBdiag.2 left right)
   have param_coord (i : ι) (k : Fin n) :
       (p i = q k ↔ p i = q' k) ∧ (p i < q k ↔ p i < q' k) ∧
         (q k < p i ↔ q' k < p i) := by
@@ -446,8 +444,7 @@ lemma extended_pattern {θ : Cardinal.{u}} {β δ : _root_.Ordinal.{u}}
         (ordOf_lt_iff.mp (hk.trans_le (le_of_not_gt hi)))
         (ordOf_lt_iff.mp ((low_ord k hk).trans_le (le_of_not_gt hi)))
     · by_cases hk2 : ordOf (q k) < α + δ
-      · rw [q'_inside k hk hk2]
-        exact ⟨Iff.rfl, Iff.rfl, Iff.rfl⟩
+      · rw [q'_inside k hk hk2]; exact ⟨Iff.rfl, Iff.rfl, Iff.rfl⟩
       · have above : α + δ ≤ ordOf (q k) := le_of_not_gt hk2
         exact comparison_of_lt
           (ordOf_lt_iff.mp ((hpord i).trans_le above))
@@ -507,12 +504,10 @@ lemma extended_pattern {θ : Cardinal.{u}} {β δ : _root_.Ordinal.{u}}
     | inr k =>
       cases b with
       | inl j =>
-        dsimp [Sum.elim]
-        rw [eq_comm, eq_comm (a := q' k)]
+        dsimp [Sum.elim]; rw [eq_comm, eq_comm (a := q' k)]
         exact (param_coord j k).1
       | inr l => exact (coord_coord k l).1
-  · intro a b
-    cases a with
+  · intro a b; cases a with
     | inl i =>
       cases b with
       | inl j => simp
@@ -528,7 +523,7 @@ lemma colex_relocate {α : Type v} {M : Type w} [LinearOrder α] [AddCommMonoid 
     (a b : Colex (α →₀ M)) (s : Finset α)
     (ha : (ofColex a).support ⊆ s) (hb : (ofColex b).support ⊆ s)
     (ρ : {i // i ∈ s} ↪o α)
-    (hfix : ∀ i : {i // i ∈ s}, (ofColex a) i.1 ≠ 0 → ρ i = i.1) :
+    (hfix : ∀ i : {i // i ∈ s}, (ofColex a) i.val ≠ 0 → ρ i = i.val) :
     let bPush := embDomain ρ.toEmbedding
       (comapDomain Subtype.val (ofColex b) Subtype.val_injective.injOn)
     let b' : Colex (α →₀ M) := toColex bPush
@@ -536,18 +531,18 @@ lemma colex_relocate {α : Type v} {M : Type w} [LinearOrder α] [AddCommMonoid 
   intro bPush b'
   let aval : α →₀ M := ofColex a
   let bval : α →₀ M := ofColex b
-  have coeff_eq (i : {x // x ∈ s}) : aval (ρ i) = aval i.1 := by
-    by_cases hz : aval i.1 = 0
-    · by_cases hρ : ρ i = i.1
+  have coeff_eq (i : {x // x ∈ s}) : aval (ρ i) = aval i.val := by
+    by_cases hz : aval i.val = 0
+    · by_cases hρ : ρ i = i.val
       · rw [hρ, hz]
       · suffices h0 : aval (ρ i) = 0 by rw [h0, hz]
         by_contra hne
         have hmem : ρ i ∈ s := ha (mem_support_iff.mpr hne)
         have hfixρ : ρ ⟨ρ i, hmem⟩ = ρ i := hfix ⟨ρ i, hmem⟩ hne
         have heq : (⟨ρ i, hmem⟩ : {x // x ∈ s}) = i := ρ.injective hfixρ
-        exact hne (by rw [show ρ i = i.1 from congrArg Subtype.val heq, hz])
+        exact hne (by rw [show ρ i = i.val from congrArg Subtype.val heq, hz])
     · rw [hfix i hz]
-  have push_eq (i : {x // x ∈ s}) : bPush (ρ i) = bval i.1 := by
+  have push_eq (i : {x // x ∈ s}) : bPush (ρ i) = bval i.val := by
     have hcoe : ρ.toEmbedding i = ρ i := rfl
     unfold bPush
     rw [← hcoe, embDomain_apply_self, comapDomain_apply]
@@ -558,7 +553,7 @@ lemma colex_relocate {α : Type v} {M : Type w} [LinearOrder α] [AddCommMonoid 
       aval j = bPush j := by
     by_cases hmem : j ∈ Set.range (⇑ρ)
     · obtain ⟨m, hm⟩ := hmem
-      have hmgt : i < m.1 := by
+      have hmgt : i < m.val := by
         by_contra hle
         have hle' : m ≤ (⟨i, his⟩ : {x // x ∈ s}) :=
           Subtype.coe_le_coe.mpr (le_of_not_gt hle)
@@ -567,8 +562,8 @@ lemma colex_relocate {α : Type v} {M : Type w} [LinearOrder α] [AddCommMonoid 
           rw [hm]
           exact hj
         exact not_lt_of_ge hρle hρlt
-      calc aval j = aval m.1 := by rw [← hm, coeff_eq]
-        _ = bval m.1 := hi m.1 hmgt
+      calc aval j = aval m.val := by rw [← hm, coeff_eq]
+        _ = bval m.val := hi m.val hmgt
         _ = bPush j := by rw [← hm, push_eq]
     · have hb0 : bPush j = 0 := embDomain_of_notMem_range _ _ j hmem
       have ha0 : aval j = 0 := by
@@ -612,7 +607,7 @@ lemma colex_relocate {α : Type v} {M : Type w} [LinearOrder α] [AddCommMonoid 
         · have hjs : j ∈ s := ha (mem_support_iff.mpr ha0)
           exact ⟨⟨j, hjs⟩, hfix ⟨j, hjs⟩ ha0⟩
       obtain ⟨m, hm⟩ := hjrange
-      refine ⟨m.1, ?_, ?_⟩
+      refine ⟨m.val, ?_, ?_⟩
       · intro k hk
         by_contra hne
         have hks : k ∈ s := by
@@ -669,7 +664,7 @@ lemma colex_relocate {α : Type v} {M : Type w} [LinearOrder α] [AddCommMonoid 
           obtain ⟨m, _, hm⟩ := Finset.mem_map.mp hmap
           exact ⟨m, hm⟩
       obtain ⟨m, hm⟩ := hjrange
-      refine ⟨m.1, ?_, ?_⟩
+      refine ⟨m.val, ?_, ?_⟩
       · intro k hk
         by_contra hne
         have hks : k ∈ s := by
@@ -728,10 +723,10 @@ lemma colex_comap_lt {α : Type v} {M : Type w} [LinearOrder α] [AddCommMonoid 
     Subtype.val_injective.injOn)
   let gval := ofColex g
   let hval := ofColex h
-  have gS_eq (i : {x // x ∈ s}) : ofColex gS i = gval i.1 := by
+  have gS_eq (i : {x // x ∈ s}) : ofColex gS i = gval i.val := by
     unfold gS gval
     rw [ofColex_toColex, comapDomain_apply]
-  have hS_eq (i : {x // x ∈ s}) : ofColex hS i = hval i.1 := by
+  have hS_eq (i : {x // x ∈ s}) : ofColex hS i = hval i.val := by
     unfold hS hval
     rw [ofColex_toColex, comapDomain_apply]
   constructor
@@ -747,13 +742,13 @@ lemma colex_comap_lt {α : Type v} {M : Type w} [LinearOrder α] [AddCommMonoid 
     refine ⟨⟨i, his⟩, ?_, ?_⟩
     · intro j hj
       rw [gS_eq, hS_eq]
-      exact hi j.1 (Subtype.coe_lt_coe.mp hj)
+      exact hi j.val (Subtype.coe_lt_coe.mp hj)
     · rw [gS_eq, hS_eq]
       exact hcoeff
   · intro hlt
     rw [Colex.lt_iff] at hlt ⊢
     obtain ⟨i, hi, hcoeff⟩ := hlt
-    refine ⟨i.1, ?_, ?_⟩
+    refine ⟨i.val, ?_, ?_⟩
     · intro j hj
       by_cases hjs : j ∈ s
       · have hij : i < (⟨j, hjs⟩ : {x // x ∈ s}) := Subtype.coe_lt_coe.mpr hj
@@ -862,24 +857,25 @@ noncomputable def hSupport {β : _root_.Ordinal.{u}} (x : HOrder β) : Finset (O
   (ofColex x).support.biUnion fun g => (ofColex g).support
 
 /-- `OrdIndex` and the initial segment used by `ToType` name the same ordinals. -/
-def asIio {o : _root_.Ordinal.{u}} (i : OrdIndex o) : Set.Iio o := ⟨i.1, i.2⟩
+def asIio {o : _root_.Ordinal.{u}} (i : OrdIndex o) : Set.Iio o := ⟨i.val, i.property⟩
 
 /-- Regard a point below an ordinal as a valid index of that ordinal. -/
-def asOrdIndex {o : _root_.Ordinal.{u}} (i : Set.Iio o) : OrdIndex o := ⟨i.1, i.2⟩
+def asOrdIndex {o : _root_.Ordinal.{u}} (i : Set.Iio o) : OrdIndex o := ⟨i.val, i.property⟩
 
 /-- The order isomorphism of the appended segment, read as an embedding of ordinal positions. -/
 noncomputable def segmentPosition {β δ : _root_.Ordinal.{u}} {T : Set β.ToType}
     (e : ↥T ≃o δ.ToType) : OrdIndex δ ↪o OrdIndex β :=
   OrderEmbedding.ofStrictMono
     (fun i : OrdIndex δ =>
-      asOrdIndex ((Ordinal.ToType.mk (o := β)).symm (e.symm (Ordinal.ToType.mk (asIio i))).1)) <| by
+      asOrdIndex ((Ordinal.ToType.mk (o := β)).symm
+        (e.symm (Ordinal.ToType.mk (asIio i))).val)) <| by
     intro i j hij
     have h1 : Ordinal.ToType.mk (asIio i) < Ordinal.ToType.mk (asIio j) :=
       (Ordinal.ToType.mk.lt_iff_lt).mpr (Subtype.mk_lt_mk.mpr hij)
     have h2 : e.symm (Ordinal.ToType.mk (asIio i)) < e.symm (Ordinal.ToType.mk (asIio j)) :=
       (e.symm.lt_iff_lt).mpr h1
-    have h3 : (e.symm (Ordinal.ToType.mk (asIio i))).1 <
-        (e.symm (Ordinal.ToType.mk (asIio j))).1 :=
+    have h3 : (e.symm (Ordinal.ToType.mk (asIio i))).val <
+        (e.symm (Ordinal.ToType.mk (asIio j))).val :=
       (Subtype.coe_lt_coe (x := e.symm (Ordinal.ToType.mk (asIio i)))
         (y := e.symm (Ordinal.ToType.mk (asIio j)))).mp h2
     have h4 := ((Ordinal.ToType.mk (o := β)).symm.lt_iff_lt).mpr h3
@@ -889,7 +885,7 @@ lemma segmentPosition_mem {β δ : _root_.Ordinal.{u}} {T : Set β.ToType}
     (e : ↥T ≃o δ.ToType) (i : OrdIndex δ) :
     Ordinal.ToType.mk (asIio (segmentPosition e i)) ∈ T := by
   have : Ordinal.ToType.mk (asIio (segmentPosition e i)) =
-      (e.symm (Ordinal.ToType.mk (asIio i))).1 := by
+      (e.symm (Ordinal.ToType.mk (asIio i))).val := by
     simp [segmentPosition, asOrdIndex, asIio, OrderEmbedding.coe_ofStrictMono,
       OrderIso.apply_symm_apply]
   rw [this]
@@ -905,29 +901,30 @@ lemma exists_position_embedding {θ : Cardinal.{u}} {β : _root_.Ordinal.{u}}
     (s : Finset (OrdIndex β)) :
     ∃ ρ : {i // i ∈ s} ↪o OrdIndex β,
       (∀ i, Ordinal.ToType.mk (asIio (ρ i)) ∈ T) ∧
-      (∀ i, Ordinal.ToType.mk (asIio i.1) ∈ param → ρ i = i.1) ∧
+      (∀ i, Ordinal.ToType.mk (asIio i.val) ∈ param → ρ i = i.val) ∧
       (∀ (t : β.ToType) (_ht : t ∈ param) (i : {i // i ∈ s}),
-        t < Ordinal.ToType.mk (asIio i.1) ↔ t < Ordinal.ToType.mk (asIio (ρ i))) ∧
+        t < Ordinal.ToType.mk (asIio i.val) ↔ t < Ordinal.ToType.mk (asIio (ρ i))) ∧
       (∀ (t : β.ToType) (_ht : t ∈ param) (i : {i // i ∈ s}),
-        t = Ordinal.ToType.mk (asIio i.1) ↔ t = Ordinal.ToType.mk (asIio (ρ i))) := by
+        t = Ordinal.ToType.mk (asIio i.val) ↔ t = Ordinal.ToType.mk (asIio (ρ i))) := by
   let sType := {i // i ∈ s}
   let eqv : sType ≃ Fin (Fintype.card sType) := Fintype.equivFin sType
   let q : Fin (Fintype.card sType) → β.ToType :=
-    fun k => Ordinal.ToType.mk (asIio (eqv.symm k).1)
-  obtain ⟨q', hq'T, hq'diag⟩ := hpat hcard (fun t : ↥param => t.1) (fun t => hparamT t.1 t.2) q
+    fun k => Ordinal.ToType.mk (asIio (eqv.symm k).val)
+  obtain ⟨q', hq'T, hq'diag⟩ :=
+    hpat hcard (fun t : ↥param => t.val) (fun t => hparamT t.val t.property) q
   let ρ₀ : sType → OrdIndex β :=
     fun i => asOrdIndex ((Ordinal.ToType.mk (o := β)).symm (q' (eqv i)))
   have hmono : StrictMono ρ₀ := by
     intro i j hij
     have hqlt : q (eqv i) < q (eqv j) := by
-      have hi : q (eqv i) = Ordinal.ToType.mk (asIio i.1) := by
+      have hi : q (eqv i) = Ordinal.ToType.mk (asIio i.val) := by
         unfold q
         rw [Equiv.symm_apply_apply]
-      have hj : q (eqv j) = Ordinal.ToType.mk (asIio j.1) := by
+      have hj : q (eqv j) = Ordinal.ToType.mk (asIio j.val) := by
         unfold q
         rw [Equiv.symm_apply_apply]
       rw [hi, hj]
-      have hidx : i.1 < j.1 := Subtype.coe_lt_coe.mp hij
+      have hidx : i.val < j.val := Subtype.coe_lt_coe.mp hij
       exact (Ordinal.ToType.mk.lt_iff_lt).mpr (Subtype.mk_lt_mk.mpr (Subtype.mk_lt_mk.mp hidx))
     have hq'lt : q' (eqv i) < q' (eqv j) :=
       (hq'diag.2 (Sum.inr (eqv i)) (Sum.inr (eqv j))).mp hqlt
@@ -937,29 +934,29 @@ lemma exists_position_embedding {θ : Cardinal.{u}} {β : _root_.Ordinal.{u}}
       simp [ρ₀, asOrdIndex, asIio, OrderIso.apply_symm_apply]
     rw [this]
     exact hq'T (eqv i)
-  have hρfix (i : sType) (hi : Ordinal.ToType.mk (asIio i.1) ∈ param) : ρ₀ i = i.1 := by
-    let t : ↥param := ⟨Ordinal.ToType.mk (asIio i.1), hi⟩
-    have hqeq : q (eqv i) = t.1 := by
+  have hρfix (i : sType) (hi : Ordinal.ToType.mk (asIio i.val) ∈ param) : ρ₀ i = i.val := by
+    let t : ↥param := ⟨Ordinal.ToType.mk (asIio i.val), hi⟩
+    have hqeq : q (eqv i) = t.val := by
       unfold q
       rw [Equiv.symm_apply_apply]
-    have hleft : Sum.elim (fun u : ↥param => u.1) q (Sum.inl t) = t.1 := rfl
-    have hright : Sum.elim (fun u : ↥param => u.1) q (Sum.inr (eqv i)) = q (eqv i) := rfl
-    have hsame : Sum.elim (fun u : ↥param => u.1) q (Sum.inl t) =
-        Sum.elim (fun u : ↥param => u.1) q (Sum.inr (eqv i)) := by
+    have hleft : Sum.elim (fun u : ↥param => u.val) q (Sum.inl t) = t.val := rfl
+    have hright : Sum.elim (fun u : ↥param => u.val) q (Sum.inr (eqv i)) = q (eqv i) := rfl
+    have hsame : Sum.elim (fun u : ↥param => u.val) q (Sum.inl t) =
+        Sum.elim (fun u : ↥param => u.val) q (Sum.inr (eqv i)) := by
       rw [hleft, hright, hqeq]
-    have hfixq : q' (eqv i) = t.1 := by
+    have hfixq : q' (eqv i) = t.val := by
       have hmatched := (hq'diag.1 (Sum.inl t) (Sum.inr (eqv i))).mp hsame
-      change t.1 = q' (eqv i) at hmatched
+      change t.val = q' (eqv i) at hmatched
       exact hmatched.symm
     apply Subtype.ext
-    change (asOrdIndex ((Ordinal.ToType.mk (o := β)).symm (q' (eqv i)))).1 = i.1.1
-    rw [hfixq, show t.1 = Ordinal.ToType.mk (asIio i.1) from rfl, asOrdIndex,
+    change (asOrdIndex ((Ordinal.ToType.mk (o := β)).symm (q' (eqv i)))).val = i.val.val
+    rw [hfixq, show t.val = Ordinal.ToType.mk (asIio i.val) from rfl, asOrdIndex,
       OrderIso.symm_apply_apply]
     rfl
   have hcross (t : β.ToType) (ht : t ∈ param) (i : sType) :
-      t < Ordinal.ToType.mk (asIio i.1) ↔ t < Ordinal.ToType.mk (asIio (ρ₀ i)) := by
+      t < Ordinal.ToType.mk (asIio i.val) ↔ t < Ordinal.ToType.mk (asIio (ρ₀ i)) := by
     let u : ↥param := ⟨t, ht⟩
-    have hqi : q (eqv i) = Ordinal.ToType.mk (asIio i.1) := by
+    have hqi : q (eqv i) = Ordinal.ToType.mk (asIio i.val) := by
       unfold q
       rw [Equiv.symm_apply_apply]
     have hq'i : Ordinal.ToType.mk (asIio (ρ₀ i)) = q' (eqv i) := by
@@ -968,17 +965,17 @@ lemma exists_position_embedding {θ : Cardinal.{u}} {β : _root_.Ordinal.{u}}
     rw [← hqi, hq'i]
     simpa [Sum.elim] using hdiag
   have heq (t : β.ToType) (ht : t ∈ param) (i : sType) :
-      t = Ordinal.ToType.mk (asIio i.1) ↔ t = Ordinal.ToType.mk (asIio (ρ₀ i)) := by
+      t = Ordinal.ToType.mk (asIio i.val) ↔ t = Ordinal.ToType.mk (asIio (ρ₀ i)) := by
     let u : ↥param := ⟨t, ht⟩
-    have hqi : q (eqv i) = Ordinal.ToType.mk (asIio i.1) := by
+    have hqi : q (eqv i) = Ordinal.ToType.mk (asIio i.val) := by
       unfold q
       rw [Equiv.symm_apply_apply]
     have hq'i : Ordinal.ToType.mk (asIio (ρ₀ i)) = q' (eqv i) := by
       simp [ρ₀, asOrdIndex, asIio, OrderIso.apply_symm_apply]
     constructor
     · intro hteq
-      have hsame : Sum.elim (fun v : ↥param => v.1) q (Sum.inl u) =
-          Sum.elim (fun v : ↥param => v.1) q (Sum.inr (eqv i)) := by
+      have hsame : Sum.elim (fun v : ↥param => v.val) q (Sum.inl u) =
+          Sum.elim (fun v : ↥param => v.val) q (Sum.inr (eqv i)) := by
         dsimp [Sum.elim]
         rw [hqi]
         exact hteq
@@ -987,8 +984,8 @@ lemma exists_position_embedding {θ : Cardinal.{u}} {β : _root_.Ordinal.{u}}
       rw [← hq'i] at hmatched
       exact hmatched
     · intro hteq
-      have hsame : Sum.elim (fun v : ↥param => v.1) q' (Sum.inl u) =
-          Sum.elim (fun v : ↥param => v.1) q' (Sum.inr (eqv i)) := by
+      have hsame : Sum.elim (fun v : ↥param => v.val) q' (Sum.inl u) =
+          Sum.elim (fun v : ↥param => v.val) q' (Sum.inr (eqv i)) := by
         dsimp [Sum.elim]
         rw [← hq'i]
         exact hteq
@@ -1033,10 +1030,10 @@ noncomputable def canonicalPush {β : _root_.Ordinal.{u}} (s : Finset (OrdIndex 
       (comapDomain (Subtype.val : {x // x ∈ s} → OrdIndex β) (ofColex g)
         Subtype.val_injective.injOn))
   let ρΓ : {g // g ∈ sΓ} ↪o Gamma β :=
-    OrderEmbedding.ofStrictMono (fun g => pushG g.1) (by
+    OrderEmbedding.ofStrictMono (fun g => pushG g.val) (by
       intro g h hlt
-      exact (colex_image_lt s ρ g.1 h.1 (fun i hi => hz g.1 g.2 i hi)
-        (fun i hi => hz h.1 h.2 i hi)).mp hlt)
+      exact (colex_image_lt s ρ g.val h.val (fun i hi => hz g.val g.property i hi)
+        (fun i hi => hz h.val h.property i hi)).mp hlt)
   toColex (embDomain ρΓ.toEmbedding
     (comapDomain (Subtype.val : {g // g ∈ sΓ} → Gamma β) (ofColex z)
       Subtype.val_injective.injOn))
@@ -1049,7 +1046,7 @@ lemma relocate_witness {δ β : _root_.Ordinal.{u}} (φ : OrdIndex δ ↪o OrdIn
     (hz : ∀ g ∈ (ofColex z).support, ∀ i ∈ (ofColex g).support, i ∈ s)
     (ρ : {i // i ∈ s} ↪o OrdIndex β)
     (hfix : ∀ i : {i // i ∈ s},
-      (∃ g ∈ (ofColex (horderPush φ a)).support, i.1 ∈ (ofColex g).support) → ρ i = i.1)
+      (∃ g ∈ (ofColex (horderPush φ a)).support, i.val ∈ (ofColex g).support) → ρ i = i.val)
     (hrange : ∀ i, ρ i ∈ Set.range (⇑φ)) :
     ∃ w : HOrder δ, (horderPush φ a = z ↔ a = w) ∧ (horderPush φ a < z ↔ a < w) ∧
       (z < horderPush φ a ↔ w < a) ∧
@@ -1063,25 +1060,25 @@ lemma relocate_witness {δ β : _root_.Ordinal.{u}} (φ : OrdIndex δ ↪o OrdIn
       (comapDomain (Subtype.val : {x // x ∈ s} → OrdIndex β) (ofColex g)
         Subtype.val_injective.injOn))
   have push_id (g : Gamma β) (hgsup : (ofColex g).support ⊆ s)
-      (hfixg : ∀ i : {i // i ∈ s}, (ofColex g) i.1 ≠ 0 → ρ i = i.1) : pushG g = g := by
+      (hfixg : ∀ i : {i // i ∈ s}, (ofColex g) i.val ≠ 0 → ρ i = i.val) : pushG g = g := by
     apply ofColex.injective
     ext j
     by_cases hj : j ∈ Set.range (⇑ρ)
     · obtain ⟨i, rfl⟩ := hj
-      have hleft : ofColex (pushG g) (ρ i) = (ofColex g) i.1 := by
+      have hleft : ofColex (pushG g) (ρ i) = (ofColex g) i.val := by
         unfold pushG
         rw [ofColex_toColex]
         have hcoe : ρ.toEmbedding i = ρ i := rfl
         rw [← hcoe, embDomain_apply_self, comapDomain_apply]
       rw [hleft]
-      by_cases h0 : (ofColex g) i.1 = 0
+      by_cases h0 : (ofColex g) i.val = 0
       · suffices (ofColex g) (ρ i) = 0 by rw [h0, this]
         by_contra hne
         have hmem : ρ i ∈ s := hgsup (mem_support_iff.mpr hne)
         have hfixed : ρ ⟨ρ i, hmem⟩ = ρ i := hfixg ⟨ρ i, hmem⟩ hne
         have heqi : (⟨ρ i, hmem⟩ : {x // x ∈ s}) = i := ρ.injective hfixed
-        have hpos : (ofColex g) i.1 ≠ 0 := by
-          rw [show i.1 = ρ i from (congrArg Subtype.val heqi).symm]
+        have hpos : (ofColex g) i.val ≠ 0 := by
+          rw [show i.val = ρ i from (congrArg Subtype.val heqi).symm]
           exact hne
         exact hpos h0
       · rw [hfixg i h0]
@@ -1093,32 +1090,32 @@ lemma relocate_witness {δ β : _root_.Ordinal.{u}} (φ : OrdIndex δ ↪o OrdIn
       by_contra hne
       have hmem : j ∈ s := hgsup (mem_support_iff.mpr hne)
       exact hj ⟨⟨j, hmem⟩, hfixg ⟨j, hmem⟩ hne⟩
-  have hγsupp (g : {g // g ∈ sΓ}) : (ofColex g.1).support ⊆ s := by
+  have hγsupp (g : {g // g ∈ sΓ}) : (ofColex g.val).support ⊆ s := by
     intro i hi
-    rcases Finset.mem_union.mp g.2 with hg | hg
-    · exact ha g.1 hg i hi
-    · exact hz g.1 hg i hi
-  let ρΓ₀ : {g // g ∈ sΓ} → Gamma β := fun g => pushG g.1
+    rcases Finset.mem_union.mp g.property with hg | hg
+    · exact ha g.val hg i hi
+    · exact hz g.val hg i hi
+  let ρΓ₀ : {g // g ∈ sΓ} → Gamma β := fun g => pushG g.val
   have hγmono : StrictMono ρΓ₀ := by
     intro g h hlt
-    have hcmp := colex_image_lt s ρ g.1 h.1 (hγsupp g) (hγsupp h)
-    have hpush : pushG g.1 < pushG h.1 := by
-      have : g.1 < h.1 := hlt
+    have hcmp := colex_image_lt s ρ g.val h.val (hγsupp g) (hγsupp h)
+    have hpush : pushG g.val < pushG h.val := by
+      have : g.val < h.val := hlt
       -- hcmp equates the order of the vectors with the order of their pushes
-      have hleft : g.1 < h.1 := this
+      have hleft : g.val < h.val := this
       exact (hcmp.mp hleft)
     exact hpush
   let ρΓ : {g // g ∈ sΓ} ↪o Gamma β := OrderEmbedding.ofStrictMono ρΓ₀ hγmono
-  have hfixΓ : ∀ i : {g // g ∈ sΓ}, (ofColex A) i.1 ≠ 0 → ρΓ i = i.1 := by
+  have hfixΓ : ∀ i : {g // g ∈ sΓ}, (ofColex A) i.val ≠ 0 → ρΓ i = i.val := by
     intro i hne
-    have hmem : i.1 ∈ (ofColex A).support := mem_support_iff.mpr hne
-    have hfixg : ∀ j : {j // j ∈ s}, (ofColex i.1) j.1 ≠ 0 → ρ j = j.1 := by
+    have hmem : i.val ∈ (ofColex A).support := mem_support_iff.mpr hne
+    have hfixg : ∀ j : {j // j ∈ s}, (ofColex i.val) j.val ≠ 0 → ρ j = j.val := by
       intro j hj
-      exact hfix j ⟨i.1, hmem, mem_support_iff.mpr hj⟩
-    have hgsup : (ofColex i.1).support ⊆ s := by
+      exact hfix j ⟨i.val, hmem, mem_support_iff.mpr hj⟩
+    have hgsup : (ofColex i.val).support ⊆ s := by
       intro j hj
-      exact ha i.1 hmem j hj
-    have hid := push_id i.1 hgsup hfixg
+      exact ha i.val hmem j hj
+    have hid := push_id i.val hgsup hfixg
     simpa [ρΓ, ρΓ₀, OrderEmbedding.coe_ofStrictMono] using hid
   have hrel := colex_relocate A z sΓ
     (by intro g hg; exact Finset.mem_union_left _ hg)
@@ -1137,9 +1134,9 @@ lemma relocate_witness {δ β : _root_.Ordinal.{u}} (φ : OrdIndex δ ↪o OrdIn
       exact ⟨m, hm⟩
     obtain ⟨m, hm⟩ := hgin
     have hord : i ∈ Set.range (⇑ρ) := by
-      have hpush : g = pushG m.1 := by
+      have hpush : g = pushG m.val := by
         simpa [ρΓ, ρΓ₀, OrderEmbedding.coe_ofStrictMono] using hm.symm
-      have hsupi : i ∈ (ofColex (pushG m.1)).support := by rw [← hpush]; exact hi
+      have hsupi : i ∈ (ofColex (pushG m.val)).support := by rw [← hpush]; exact hi
       unfold pushG at hsupi
       rw [ofColex_toColex, support_embDomain] at hsupi
       obtain ⟨k, _, hk⟩ := Finset.mem_map.mp hsupi
@@ -1176,20 +1173,20 @@ lemma relocate_witness {δ β : _root_.Ordinal.{u}} (φ : OrdIndex δ ↪o OrdIn
     unfold canonicalPush z'
     rw [ofColex_toColex, ofColex_toColex]
     let small : Type (u + 1) := {g // g ∈ (ofColex z).support}
-    let inclFun : small → {g // g ∈ sΓ} := fun m => ⟨m.1, Finset.mem_union_right _ m.2⟩
+    let inclFun : small → {g // g ∈ sΓ} := fun m => ⟨m.val, Finset.mem_union_right _ m.property⟩
     have hinj : Function.Injective inclFun := by
       intro m n h
-      exact Subtype.ext (congrArg (fun x : {g // g ∈ sΓ} => x.1) h)
+      exact Subtype.ext (congrArg (fun x : {g // g ∈ sΓ} => x.val) h)
     let incl : small ↪ {g // g ∈ sΓ} := ⟨inclFun, hinj⟩
     let pushSmall (g : Gamma β) : Gamma β :=
       toColex (embDomain ρ.toEmbedding
         (comapDomain (Subtype.val : {x // x ∈ s} → OrdIndex β) (ofColex g)
           Subtype.val_injective.injOn))
     let ρSmall : small ↪o Gamma β :=
-      OrderEmbedding.ofStrictMono (fun m => pushSmall m.1) (by
+      OrderEmbedding.ofStrictMono (fun m => pushSmall m.val) (by
         intro m n hlt
-        exact (colex_image_lt s ρ m.1 n.1 (fun i hi => hz m.1 m.2 i hi)
-          (fun i hi => hz n.1 n.2 i hi)).mp hlt)
+        exact (colex_image_lt s ρ m.val n.val (fun i hi => hz m.val m.property i hi)
+          (fun i hi => hz n.val n.property i hi)).mp hlt)
     have hagree : ∀ m : small, ρΓ (incl m) = ρSmall m := by
       intro m
       unfold ρΓ ρΓ₀ ρSmall pushG pushSmall incl inclFun
@@ -1208,9 +1205,9 @@ lemma relocate_witness {δ β : _root_.Ordinal.{u}} (φ : OrdIndex δ ↪o OrdIn
           Subtype.val_injective.injOn c = 0 := by
       intro c hc
       rw [comapDomain_apply]
-      have hnot : c.1 ∉ (ofColex z).support := by
+      have hnot : c.val ∉ (ofColex z).support := by
         intro hmem
-        exact hc ⟨⟨c.1, hmem⟩, Subtype.ext rfl⟩
+        exact hc ⟨⟨c.val, hmem⟩, Subtype.ext rfl⟩
       simpa [mem_support_iff] using hnot
     have hembed := embDomain_of_agree ρSmall.toEmbedding ρΓ.toEmbedding incl
       (comapDomain (Subtype.val : small → Gamma β) (ofColex z) Subtype.val_injective.injOn)
@@ -1228,7 +1225,7 @@ lemma relocate_witness {δ β : _root_.Ordinal.{u}} (φ : OrdIndex δ ↪o OrdIn
 /-- Pushing one integer vector uses only the ordinals in its support. -/
 lemma pushGamma_congr {β : _root_.Ordinal.{u}} {s t : Finset (OrdIndex β)} (hst : s ⊆ t)
     (ρs : {i // i ∈ s} ↪o OrdIndex β) (ρt : {i // i ∈ t} ↪o OrdIndex β)
-    (hagree : ∀ i : {i // i ∈ s}, ρt ⟨i.1, hst i.2⟩ = ρs i) (g : Gamma β)
+    (hagree : ∀ i : {i // i ∈ s}, ρt ⟨i.val, hst i.property⟩ = ρs i) (g : Gamma β)
     (hg : (ofColex g).support ⊆ s) :
     toColex (embDomain ρs.toEmbedding
       (comapDomain (Subtype.val : {x // x ∈ s} → OrdIndex β) (ofColex g)
@@ -1240,15 +1237,15 @@ lemma pushGamma_congr {β : _root_.Ordinal.{u}} {s t : Finset (OrdIndex β)} (hs
   apply ofColex.injective
   rw [ofColex_toColex, ofColex_toColex]
   let σ := {i // i ∈ (ofColex g).support}
-  let inclSFun : σ → {x // x ∈ s} := fun i => ⟨i.1, hg i.2⟩
+  let inclSFun : σ → {x // x ∈ s} := fun i => ⟨i.val, hg i.property⟩
   have hinjS : Function.Injective inclSFun := by
     intro i j h
-    exact Subtype.ext (congrArg (fun x : {x // x ∈ s} => x.1) h)
+    exact Subtype.ext (congrArg (fun x : {x // x ∈ s} => x.val) h)
   let inclS : σ ↪ {x // x ∈ s} := ⟨inclSFun, hinjS⟩
-  let inclTFun : σ → {x // x ∈ t} := fun i => ⟨i.1, hst (hg i.2)⟩
+  let inclTFun : σ → {x // x ∈ t} := fun i => ⟨i.val, hst (hg i.property)⟩
   have hinjT : Function.Injective inclTFun := by
     intro i j h
-    exact Subtype.ext (congrArg (fun x : {x // x ∈ t} => x.1) h)
+    exact Subtype.ext (congrArg (fun x : {x // x ∈ t} => x.val) h)
   let inclT : σ ↪ {x // x ∈ t} := ⟨inclTFun, hinjT⟩
   let ρσ : σ ↪ OrdIndex β :=
     ⟨fun i => ρs (inclS i), fun i j h => inclS.injective (ρs.injective h)⟩
@@ -1272,9 +1269,9 @@ lemma pushGamma_congr {β : _root_.Ordinal.{u}} {s t : Finset (OrdIndex β)} (hs
     (by
       intro c hc
       rw [comapDomain_apply]
-      have hnot : c.1 ∉ (ofColex g).support := by
+      have hnot : c.val ∉ (ofColex g).support := by
         intro hmem
-        exact hc ⟨⟨c.1, hmem⟩, Subtype.ext rfl⟩
+        exact hc ⟨⟨c.val, hmem⟩, Subtype.ext rfl⟩
       simpa [mem_support_iff] using hnot)
   have hembedT := embDomain_of_agree ρσ ρt.toEmbedding inclT
     (comapDomain (Subtype.val : σ → OrdIndex β) (ofColex g) Subtype.val_injective.injOn)
@@ -1293,16 +1290,16 @@ lemma pushGamma_congr {β : _root_.Ordinal.{u}} {s t : Finset (OrdIndex β)} (hs
     (by
       intro c hc
       rw [comapDomain_apply]
-      have hnot : c.1 ∉ (ofColex g).support := by
+      have hnot : c.val ∉ (ofColex g).support := by
         intro hmem
-        exact hc ⟨⟨c.1, hmem⟩, Subtype.ext rfl⟩
+        exact hc ⟨⟨c.val, hmem⟩, Subtype.ext rfl⟩
       simpa [mem_support_iff] using hnot)
   exact hembedS.symm.trans hembedT
 
 /-- Extending the position embedding by the identity off the witness leaves its code fixed. -/
 lemma canonicalPush_congr {β : _root_.Ordinal.{u}} {s t : Finset (OrdIndex β)} (hst : s ⊆ t)
     (ρs : {i // i ∈ s} ↪o OrdIndex β) (ρt : {i // i ∈ t} ↪o OrdIndex β)
-    (hagree : ∀ i : {i // i ∈ s}, ρt ⟨i.1, hst i.2⟩ = ρs i) (z : HOrder β)
+    (hagree : ∀ i : {i // i ∈ s}, ρt ⟨i.val, hst i.property⟩ = ρs i) (z : HOrder β)
     (hzs : ∀ g ∈ (ofColex z).support, ∀ i ∈ (ofColex g).support, i ∈ s)
     (hzt : ∀ g ∈ (ofColex z).support, ∀ i ∈ (ofColex g).support, i ∈ t) :
     canonicalPush s ρs z hzs = canonicalPush t ρt z hzt := by
@@ -1315,23 +1312,23 @@ lemma canonicalPush_congr {β : _root_.Ordinal.{u}} {s t : Finset (OrdIndex β)}
   let ρsΓ : idx ↪o Gamma β :=
     OrderEmbedding.ofStrictMono (fun m =>
       toColex (embDomain ρs.toEmbedding
-        (comapDomain (Subtype.val : {x // x ∈ s} → OrdIndex β) (ofColex m.1)
+        (comapDomain (Subtype.val : {x // x ∈ s} → OrdIndex β) (ofColex m.val)
           Subtype.val_injective.injOn))) (by
       intro m n hlt
-      exact (colex_image_lt s ρs m.1 n.1 (fun i hi => hzs m.1 m.2 i hi)
-        (fun i hi => hzs n.1 n.2 i hi)).mp hlt)
+      exact (colex_image_lt s ρs m.val n.val (fun i hi => hzs m.val m.property i hi)
+        (fun i hi => hzs n.val n.property i hi)).mp hlt)
   let ρtΓ : idx ↪o Gamma β :=
     OrderEmbedding.ofStrictMono (fun m =>
       toColex (embDomain ρt.toEmbedding
-        (comapDomain (Subtype.val : {x // x ∈ t} → OrdIndex β) (ofColex m.1)
+        (comapDomain (Subtype.val : {x // x ∈ t} → OrdIndex β) (ofColex m.val)
           Subtype.val_injective.injOn))) (by
       intro m n hlt
-      exact (colex_image_lt t ρt m.1 n.1 (fun i hi => hzt m.1 m.2 i hi)
-        (fun i hi => hzt n.1 n.2 i hi)).mp hlt)
+      exact (colex_image_lt t ρt m.val n.val (fun i hi => hzt m.val m.property i hi)
+        (fun i hi => hzt n.val n.property i hi)).mp hlt)
   have hpt : ∀ m : idx, ρtΓ m = ρsΓ m := by
     intro m
     dsimp [ρsΓ, ρtΓ]
-    exact (pushGamma_congr hst ρs ρt hagree m.1 (fun i hi => hzs m.1 m.2 i hi)).symm
+    exact (pushGamma_congr hst ρs ρt hagree m.val (fun i hi => hzs m.val m.property i hi)).symm
   let idE : idx ↪ idx := ⟨id, fun a b h => h⟩
   have hembed := embDomain_of_agree ρsΓ.toEmbedding ρtΓ.toEmbedding idE
     (comapDomain (Subtype.val : idx → Gamma β) (ofColex z) Subtype.val_injective.injOn)
@@ -1345,7 +1342,7 @@ lemma canonicalPush_congr {β : _root_.Ordinal.{u}} {s t : Finset (OrdIndex β)}
     (by
       intro m
       rw [comapDomain_apply, comapDomain_apply]
-      have hval : (idE m).1 = m.1 := rfl
+      have hval : (idE m).val = m.val := rfl
       rw [hval])
     (by
       intro c hc
@@ -1403,7 +1400,7 @@ lemma segmentPosition_of_mem {β δ : _root_.Ordinal.{u}} {T : Set β.ToType}
   rw [hround]
   have hback : e.symm (e u) = u := OrderIso.symm_apply_apply _ _
   rw [hback]
-  have hu : u.1 = Ordinal.ToType.mk (asIio j) := rfl
+  have hu : u.val = Ordinal.ToType.mk (asIio j) := rfl
   rw [hu, OrderIso.symm_apply_apply, asIio]
 
 /-- The ordinal positions of a `≤ θ` sequence of finite codes still have size at most `θ`. -/
@@ -1413,19 +1410,19 @@ lemma parameter_card {θ : Cardinal.{u}} {β : _root_.Ordinal.{u}} {ι : Type u}
   let param : Set β.ToType := {t | ∃ i, ∃ j ∈ pos i, t = Ordinal.ToType.mk (asIio j)}
   let src := {p : ι × ULift.{u} ℕ // p.2.down < Fintype.card (↥(pos p.1))}
   let toParam : src → ↥param := fun p =>
-    let eqv := Fintype.equivFin (↥(pos p.1.1))
-    let j := eqv.symm ⟨p.1.2.down, p.2⟩
-    ⟨Ordinal.ToType.mk (asIio j.1), p.1.1, j.1, j.2, rfl⟩
+    let eqv := Fintype.equivFin (↥(pos p.val.1))
+    let j := eqv.symm ⟨p.val.2.down, p.property⟩
+    ⟨Ordinal.ToType.mk (asIio j.val), p.val.1, j.val, j.property, rfl⟩
   have hsurj : Function.Surjective toParam := by
     intro t
-    obtain ⟨i, j, hj, ht⟩ := t.2
+    obtain ⟨i, j, hj, ht⟩ := t.property
     let eqv := Fintype.equivFin (↥(pos i))
     let n : Fin (Fintype.card (↥(pos i))) := eqv ⟨j, hj⟩
-    refine ⟨⟨(i, ULift.up n.1), n.2⟩, ?_⟩
+    refine ⟨⟨(i, ULift.up n.val), n.isLt⟩, ?_⟩
     apply Subtype.ext
-    change Ordinal.ToType.mk (asIio (eqv.symm ⟨n.1, n.2⟩).1) = t.1
+    change Ordinal.ToType.mk (asIio (eqv.symm ⟨n.val, n.isLt⟩).val) = t.val
     rw [ht]
-    have hback : eqv.symm ⟨n.1, n.2⟩ = ⟨j, hj⟩ := by
+    have hback : eqv.symm ⟨n.val, n.isLt⟩ = ⟨j, hj⟩ := by
       simp [n, eqv, Equiv.symm_apply_apply]
     rw [hback]
   have hsrc : #src ≤ #(ι × ULift.{u} ℕ) :=
@@ -1442,67 +1439,68 @@ lemma parameter_card {θ : Cardinal.{u}} {β : _root_.Ordinal.{u}} {ι : Type u}
 /-- Extend a position embedding by the identity on parameter positions. -/
 lemma extend_position_embedding {β : _root_.Ordinal.{u}} (sz sA : Finset (OrdIndex β))
     (ρ : {i // i ∈ sz} ↪o OrdIndex β) (param : Set β.ToType)
-    (hfix : ∀ i : {i // i ∈ sz}, Ordinal.ToType.mk (asIio i.1) ∈ param → ρ i = i.1)
+    (hfix : ∀ i : {i // i ∈ sz}, Ordinal.ToType.mk (asIio i.val) ∈ param → ρ i = i.val)
     (hcross : ∀ (t : β.ToType) (_ht : t ∈ param) (i : {i // i ∈ sz}),
-      t < Ordinal.ToType.mk (asIio i.1) ↔ t < Ordinal.ToType.mk (asIio (ρ i)))
+      t < Ordinal.ToType.mk (asIio i.val) ↔ t < Ordinal.ToType.mk (asIio (ρ i)))
     (heq : ∀ (t : β.ToType) (_ht : t ∈ param) (i : {i // i ∈ sz}),
-      t = Ordinal.ToType.mk (asIio i.1) ↔ t = Ordinal.ToType.mk (asIio (ρ i)))
+      t = Ordinal.ToType.mk (asIio i.val) ↔ t = Ordinal.ToType.mk (asIio (ρ i)))
     (hparam : ∀ i ∈ sA, Ordinal.ToType.mk (asIio i) ∈ param) :
     ∃ ρt : {i // i ∈ sz ∪ sA} ↪o OrdIndex β,
       (∀ i : {i // i ∈ sz},
-        ρt ⟨i.1, Finset.subset_union_left (s₁ := sz) (s₂ := sA) i.2⟩ = ρ i) ∧
-      (∀ i : {i // i ∈ sz ∪ sA}, i.1 ∈ sA → ρt i = i.1) := by
+        ρt ⟨i.val, Finset.subset_union_left (s₁ := sz) (s₂ := sA) i.property⟩ = ρ i) ∧
+      (∀ i : {i // i ∈ sz ∪ sA}, i.val ∈ sA → ρt i = i.val) := by
   let dom := {i // i ∈ sz ∪ sA}
-  let ρfun : dom → OrdIndex β := fun i => if h : i.1 ∈ sz then ρ ⟨i.1, h⟩ else i.1
+  let ρfun : dom → OrdIndex β := fun i => if h : i.val ∈ sz then ρ ⟨i.val, h⟩ else i.val
   have hmono : StrictMono ρfun := by
     intro i j hij
-    have hlt : i.1 < j.1 := Subtype.mk_lt_mk.mp hij
-    by_cases hi : i.1 ∈ sz
-    · by_cases hj : j.1 ∈ sz
-      · have hsub : (⟨i.1, hi⟩ : {x // x ∈ sz}) < ⟨j.1, hj⟩ := Subtype.mk_lt_mk.mpr hlt
-        have hρ : ρ ⟨i.1, hi⟩ < ρ ⟨j.1, hj⟩ := (ρ.lt_iff_lt).mpr hsub
+    have hlt : i.val < j.val := Subtype.mk_lt_mk.mp hij
+    by_cases hi : i.val ∈ sz
+    · by_cases hj : j.val ∈ sz
+      · have hsub : (⟨i.val, hi⟩ : {x // x ∈ sz}) < ⟨j.val, hj⟩ := Subtype.mk_lt_mk.mpr hlt
+        have hρ : ρ ⟨i.val, hi⟩ < ρ ⟨j.val, hj⟩ := (ρ.lt_iff_lt).mpr hsub
         simpa [ρfun, hi, hj] using hρ
-      · have hjA : j.1 ∈ sA := (Finset.mem_union.mp j.2).resolve_left hj
-        have ht : Ordinal.ToType.mk (asIio j.1) ∈ param := hparam _ hjA
-        have hpt : Ordinal.ToType.mk (asIio i.1) < Ordinal.ToType.mk (asIio j.1) :=
+      · have hjA : j.val ∈ sA := (Finset.mem_union.mp j.property).resolve_left hj
+        have ht : Ordinal.ToType.mk (asIio j.val) ∈ param := hparam _ hjA
+        have hpt : Ordinal.ToType.mk (asIio i.val) < Ordinal.ToType.mk (asIio j.val) :=
           (Ordinal.ToType.mk.lt_iff_lt).mpr (Subtype.mk_lt_mk.mpr hlt)
-        have hne : ¬ Ordinal.ToType.mk (asIio j.1) = Ordinal.ToType.mk (asIio i.1) := ne_of_gt hpt
-        have hneρ : ¬ Ordinal.ToType.mk (asIio j.1) =
-            Ordinal.ToType.mk (asIio (ρ ⟨i.1, hi⟩)) := by
+        have hne : ¬ Ordinal.ToType.mk (asIio j.val) = Ordinal.ToType.mk (asIio i.val) :=
+          ne_of_gt hpt
+        have hneρ : ¬ Ordinal.ToType.mk (asIio j.val) =
+            Ordinal.ToType.mk (asIio (ρ ⟨i.val, hi⟩)) := by
           intro hbad
-          exact hne ((heq _ ht ⟨i.1, hi⟩).mpr hbad)
-        have hnot : ¬ Ordinal.ToType.mk (asIio j.1) < Ordinal.ToType.mk (asIio i.1) :=
+          exact hne ((heq _ ht ⟨i.val, hi⟩).mpr hbad)
+        have hnot : ¬ Ordinal.ToType.mk (asIio j.val) < Ordinal.ToType.mk (asIio i.val) :=
           not_lt_of_gt hpt
-        have hnotρ : ¬ Ordinal.ToType.mk (asIio j.1) <
-            Ordinal.ToType.mk (asIio (ρ ⟨i.1, hi⟩)) :=
-          (not_congr (hcross _ ht ⟨i.1, hi⟩)).mp hnot
-        have hle : Ordinal.ToType.mk (asIio (ρ ⟨i.1, hi⟩)) ≤ Ordinal.ToType.mk (asIio j.1) :=
+        have hnotρ : ¬ Ordinal.ToType.mk (asIio j.val) <
+            Ordinal.ToType.mk (asIio (ρ ⟨i.val, hi⟩)) :=
+          (not_congr (hcross _ ht ⟨i.val, hi⟩)).mp hnot
+        have hle : Ordinal.ToType.mk (asIio (ρ ⟨i.val, hi⟩)) ≤ Ordinal.ToType.mk (asIio j.val) :=
           le_of_not_gt hnotρ
-        have hltρ : Ordinal.ToType.mk (asIio (ρ ⟨i.1, hi⟩)) < Ordinal.ToType.mk (asIio j.1) :=
+        have hltρ : Ordinal.ToType.mk (asIio (ρ ⟨i.val, hi⟩)) < Ordinal.ToType.mk (asIio j.val) :=
           lt_of_le_of_ne hle (Ne.symm hneρ)
-        have hidx : ρ ⟨i.1, hi⟩ < j.1 :=
+        have hidx : ρ ⟨i.val, hi⟩ < j.val :=
           Subtype.mk_lt_mk.mpr
             (Subtype.mk_lt_mk.mp ((Ordinal.ToType.mk.lt_iff_lt).mp hltρ))
         simpa [ρfun, hi, hj] using hidx
-    · by_cases hj : j.1 ∈ sz
-      · have hiA : i.1 ∈ sA := (Finset.mem_union.mp i.2).resolve_left hi
-        have ht : Ordinal.ToType.mk (asIio i.1) ∈ param := hparam _ hiA
-        have hpt : Ordinal.ToType.mk (asIio i.1) < Ordinal.ToType.mk (asIio j.1) :=
+    · by_cases hj : j.val ∈ sz
+      · have hiA : i.val ∈ sA := (Finset.mem_union.mp i.property).resolve_left hi
+        have ht : Ordinal.ToType.mk (asIio i.val) ∈ param := hparam _ hiA
+        have hpt : Ordinal.ToType.mk (asIio i.val) < Ordinal.ToType.mk (asIio j.val) :=
           (Ordinal.ToType.mk.lt_iff_lt).mpr (Subtype.mk_lt_mk.mpr hlt)
-        have hltρ : Ordinal.ToType.mk (asIio i.1) <
-            Ordinal.ToType.mk (asIio (ρ ⟨j.1, hj⟩)) := (hcross _ ht ⟨j.1, hj⟩).mp hpt
-        have hidx : i.1 < ρ ⟨j.1, hj⟩ :=
+        have hltρ : Ordinal.ToType.mk (asIio i.val) <
+            Ordinal.ToType.mk (asIio (ρ ⟨j.val, hj⟩)) := (hcross _ ht ⟨j.val, hj⟩).mp hpt
+        have hidx : i.val < ρ ⟨j.val, hj⟩ :=
           Subtype.mk_lt_mk.mpr
             (Subtype.mk_lt_mk.mp ((Ordinal.ToType.mk.lt_iff_lt).mp hltρ))
         simpa [ρfun, hi, hj] using hidx
       · simpa [ρfun, hi, hj] using hlt
   refine ⟨OrderEmbedding.ofStrictMono ρfun hmono, ?_, ?_⟩
   · intro i
-    have hmem : i.1 ∈ sz := i.2
+    have hmem : i.val ∈ sz := i.property
     simp [ρfun, OrderEmbedding.coe_ofStrictMono, hmem]
   · intro i hiA
-    by_cases hsz : i.1 ∈ sz
-    · have hfixi : ρ ⟨i.1, hsz⟩ = i.1 := hfix ⟨i.1, hsz⟩ (hparam i.1 hiA)
+    by_cases hsz : i.val ∈ sz
+    · have hfixi : ρ ⟨i.val, hsz⟩ = i.val := hfix ⟨i.val, hsz⟩ (hparam i.val hiA)
       simp [ρfun, OrderEmbedding.coe_ofStrictMono, hsz, hfixi]
     · simp [ρfun, OrderEmbedding.coe_ofStrictMono, hsz]
 
@@ -1547,7 +1545,8 @@ lemma extended_occupancy {θ : Cardinal.{u}} {β δ : _root_.Ordinal.{u}} (T : S
       rw [show ofColex (0 : HOrder β) = 0 from rfl, support_zero] at hg
       exact (Finset.notMem_empty g hg).elim
     have hfix0 : ∀ i : {i // i ∈ sz},
-        (∃ g ∈ (ofColex (f (0 : HOrder δ))).support, i.1 ∈ (ofColex g).support) → ρ i = i.1 := by
+        (∃ g ∈ (ofColex (f (0 : HOrder δ))).support,
+          i.val ∈ (ofColex g).support) → ρ i = i.val := by
       intro i ⟨g, hg, _⟩
       rw [show f (0 : HOrder δ) = 0 from horderPush_zero φ] at hg
       rw [show ofColex (0 : HOrder β) = 0 from rfl, support_zero] at hg
@@ -1571,19 +1570,19 @@ lemma extended_occupancy {θ : Cardinal.{u}} {β δ : _root_.Ordinal.{u}} (T : S
           simp only [sA, hSupport, Finset.mem_biUnion]
           exact ⟨g, hg, hi⟩)
       have hfix_t : ∀ i : {i // i ∈ sz ∪ sA},
-          (∃ g ∈ (ofColex (f (xs k))).support, i.1 ∈ (ofColex g).support) → ρt i = i.1 := by
+          (∃ g ∈ (ofColex (f (xs k))).support, i.val ∈ (ofColex g).support) → ρt i = i.val := by
         intro i ⟨g, hg, hi⟩
         exact hfixA i (by
           simp only [sA, hSupport, Finset.mem_biUnion]
           exact ⟨g, hg, hi⟩)
       have hrange_t : ∀ i : {i // i ∈ sz ∪ sA}, ρt i ∈ Set.range (⇑φ) := by
         intro i
-        by_cases hsz : i.1 ∈ sz
-        · have hi' : i = ⟨i.1, Finset.subset_union_left (s₁ := sz) (s₂ := sA) hsz⟩ :=
+        by_cases hsz : i.val ∈ sz
+        · have hi' : i = ⟨i.val, Finset.subset_union_left (s₁ := sz) (s₂ := sA) hsz⟩ :=
             Subtype.ext rfl
-          rw [hi', hagree ⟨i.1, hsz⟩]
-          exact hrangeρ ⟨i.1, hsz⟩
-        · have hiA : i.1 ∈ sA := (Finset.mem_union.mp i.2).resolve_left hsz
+          rw [hi', hagree ⟨i.val, hsz⟩]
+          exact hrangeρ ⟨i.val, hsz⟩
+        · have hiA : i.val ∈ sA := (Finset.mem_union.mp i.property).resolve_left hsz
           rw [hfixA i hiA]
           exact hSupport_horderPush φ (xs k) hiA
       obtain ⟨w, heq, hlt, hgt, himg⟩ :=

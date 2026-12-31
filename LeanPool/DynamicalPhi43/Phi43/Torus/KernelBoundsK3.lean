@@ -313,6 +313,17 @@ private theorem covariance_shifted_pointwise (ρ : ℝ × (Fin 3 → ℝ) → �
           _ = Acoef * fA w + (Acoef * fB w + fC w) := by ring
           _ = Acoef * fA w + Acoef * fB w + fC w := by ring
 
+private theorem shiftedParabolicSix_le_truncatedParabolicWeight {ε q : ℝ} {w : SpaceTime}
+    (hε : 0 ≤ ε) (hq : 0 < q) (hw : q < torusParabolicSize w) :
+    shiftedParabolicSix ε w ≤ truncatedParabolicWeight q w := by
+  have hanti := Real.antitoneOn_rpow_Ioi_of_exponent_nonpos
+    (r := -(6 : ℝ)) (by norm_num)
+  have hwpos : 0 < torusParabolicSize w := hq.trans hw
+  have h := hanti (show torusParabolicSize w ∈ Set.Ioi (0 : ℝ) from hwpos)
+    (show torusParabolicSize w + ε ∈ Set.Ioi (0 : ℝ) from add_pos_of_pos_of_nonneg hwpos hε)
+    (le_add_of_nonneg_right hε)
+  simpa [truncatedParabolicWeight, shiftedParabolicSix, hw] using h
+
 private theorem covariance_truncated_pointwise (ρ : ℝ × (Fin 3 → ℝ) → ℝ)
     (C₀ : ℝ) (hC₀ : 0 ≤ C₀)
     (hM : ∀ {ε : ℝ}, 0 < ε → ε ≤ 1 → ∀ z : SpaceTime,
@@ -436,27 +447,8 @@ private theorem covariance_truncated_pointwise (ρ : ℝ × (Fin 3 → ℝ) → 
       have hcutZ : q < torusParabolicSize (z + w) := by
         dsimp [q, a] at ⊢ hBw
         exact lt_of_le_of_lt (by linarith [hr]) (lt_of_not_ge hBw)
-      have hdomW : shiftedParabolicSix ε w ≤
-          truncatedParabolicWeight q w := by
-        have hanti := Real.antitoneOn_rpow_Ioi_of_exponent_nonpos
-          (r := -(6 : ℝ)) (by norm_num)
-        have hswpos : 0 < torusParabolicSize w := lt_trans hq hcutW
-        have h := hanti (show torusParabolicSize w ∈ Set.Ioi (0 : ℝ) from hswpos)
-          (show torusParabolicSize w + ε ∈ Set.Ioi (0 : ℝ) from
-            add_pos_of_pos_of_nonneg hswpos hε.le)
-          (le_add_of_nonneg_right hε.le)
-        simpa [truncatedParabolicWeight, shiftedParabolicSix, hcutW] using h
-      have hdomZ : shiftedParabolicSix ε (z + w) ≤
-          truncatedParabolicWeight q (z + w) := by
-        have hanti := Real.antitoneOn_rpow_Ioi_of_exponent_nonpos
-          (r := -(6 : ℝ)) (by norm_num)
-        have hszpos : 0 < torusParabolicSize (z + w) := lt_trans hq hcutZ
-        have h := hanti
-          (show torusParabolicSize (z + w) ∈ Set.Ioi (0 : ℝ) from hszpos)
-          (show torusParabolicSize (z + w) + ε ∈ Set.Ioi (0 : ℝ) from
-            add_pos_of_pos_of_nonneg hszpos hε.le)
-          (le_add_of_nonneg_right hε.le)
-        simpa [truncatedParabolicWeight, shiftedParabolicSix, hcutZ] using h
+      have hdomW := shiftedParabolicSix_le_truncatedParabolicWeight hε.le hq hcutW
+      have hdomZ := shiftedParabolicSix_le_truncatedParabolicWeight hε.le hq hcutZ
       have hp : 0 < torusParabolicSize (z + w) + ε :=
         add_pos_of_nonneg_of_pos (torusParabolicSize_nonneg _) hε
       have hq' : 0 < torusParabolicSize w + ε :=
@@ -589,10 +581,6 @@ theorem covariance_singular_bound (ρ : ℝ × (Fin 3 → ℝ) → ℝ) (hρ : I
     have hAint_bound : ∫ w, fA w ≤ 56 * a ^ 2 := by
       dsimp [fA]
       exact integral_shiftedParabolicCube_on_le hε ha
-    have hBint_bound : ∫ w, fB w ≤ 56 * a ^ 2 := by
-      dsimp [fB]
-      rw [integral_comp_add_left_spaceTime]
-      exact hAint_bound
     have hA_bound : ∫ w, Acoef * fA w ≤ 1000 * C₀ ^ 2 * r⁻¹ := by
       calc
         ∫ w, Acoef * fA w = Acoef * ∫ w, fA w := integral_const_mul _ _
@@ -604,15 +592,7 @@ theorem covariance_singular_bound (ρ : ℝ × (Fin 3 → ℝ) → ℝ) (hρ : I
           field_simp
           linarith [sq_nonneg C₀, hr]
     have hB_bound : ∫ w, Acoef * fB w ≤ 1000 * C₀ ^ 2 * r⁻¹ := by
-      calc
-        ∫ w, Acoef * fB w = Acoef * ∫ w, fB w := integral_const_mul _ _
-        _ ≤ Acoef * (56 * a ^ 2) :=
-          mul_le_mul_of_nonneg_left hBint_bound hAcoef
-        _ ≤ 1000 * C₀ ^ 2 * r⁻¹ := by
-          dsimp [Acoef, a]
-          norm_num [Real.rpow_neg]
-          field_simp
-          linarith [sq_nonneg C₀, hr]
+      exact (integral_comp_add_left_spaceTime (fun w => Acoef * fA w) z).le.trans hA_bound
     have hfA_nonneg : ∀ w, 0 ≤ fA w := by
       intro w
       dsimp [fA]

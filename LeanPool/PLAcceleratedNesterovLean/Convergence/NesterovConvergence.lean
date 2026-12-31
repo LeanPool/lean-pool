@@ -128,17 +128,14 @@ The update queries the gradient at the look-ahead point
 `xₙ' = xₙ + √η vₙ`, but the theorem states the rate for the state positions
 `xₙ`.  The retuned internal parameter `μ'`, absorption budget `θ`, and momentum
 `ρ` are all explicit. -/
-theorem nesterov_convergence_at_base_point_position_params
-    {d : ℕ} (hd : 0 < d)
+theorem nesterov_convergence_at_base_point_position_params {d : ℕ} (hd : 0 < d)
     (L : ℝ≥0) (hL : 0 < (L : ℝ))
     (μ : ℝ) (hμ : 0 < μ) (hμ_le_L : μ ≤ ↑L)
     (μ' : ℝ) (hμ'_pos : 0 < μ') (hμ'_lt : μ' < μ)
     (θ : ℝ) (hθ_pos : 0 < θ) (hθ_lt1 : θ < 1)
     (ρ : ℝ)
-    (hρ : ρ = (1 - Real.sqrt (μ' * (1 / ↑L))) /
-      (1 + Real.sqrt (μ' * (1 / ↑L))))
-    (hrate : 1 - (1 - θ) * Real.sqrt (μ' * (1 / ↑L)) ≤
-      Real.exp (-(1 / Real.sqrt (↑L / μ))))
+    (hρ : ρ = (1 - Real.sqrt (μ' * (1 / ↑L))) / (1 + Real.sqrt (μ' * (1 / ↑L))))
+    (hrate : 1 - (1 - θ) * Real.sqrt (μ' * (1 / ↑L)) ≤ Real.exp (-(1 / Real.sqrt (↑L / μ))))
     (f : E d → ℝ) (S : Set (E d)) (hrange : S = argminSet f)
     (U : Set (E d))
     (hTub : IsTubularNeighborhoodOfSubmanifold S U)
@@ -151,19 +148,12 @@ theorem nesterov_convergence_at_base_point_position_params
     (hπ_in_S : ∀ x, π x ∈ S)
     (hgrad_zero : ∀ x ∈ S, gradient f x = 0)
     (mstar : E d) (hmstar : mstar ∈ S) :
-    ∃ (α : ℝ), 0 < α ∧
-      Metric.ball mstar α ⊆ U ∧
-      ∀ x₀ ∈ Metric.ball mstar α,
-        (∀ k,
+    ∃ (α : ℝ), 0 < α ∧ Metric.ball mstar α ⊆ U ∧ ∀ x₀ ∈ Metric.ball mstar α, (∀ k,
           (nesterovSeqGen f (1 / ↑L) ρ ⟨x₀, 0⟩ k).x ∈ U ∧
-          (nesterovSeqGen f (1 / ↑L) ρ ⟨x₀, 0⟩ k).lookahead
-            (1 / ↑L) ∈ U) ∧
-        HasAcceleratedRateWithPrefactorTwo f
-          (fun k => (nesterovSeqGen f (1 / ↑L) ρ ⟨x₀, 0⟩ k).x)
+          (nesterovSeqGen f (1 / ↑L) ρ ⟨x₀, 0⟩ k).lookahead (1 / ↑L) ∈ U) ∧
+        HasAcceleratedRateWithPrefactorTwo f (fun k => (nesterovSeqGen f (1 / ↑L) ρ ⟨x₀, 0⟩ k).x)
           ↑L μ x₀ ∧
-        HasAcceleratedRate f
-          (fun k => (nesterovSeqGen f (1 / ↑L) ρ ⟨x₀, 0⟩ k).x)
-          ↑L μ := by
+        HasAcceleratedRate f (fun k => (nesterovSeqGen f (1 / ↑L) ρ ⟨x₀, 0⟩ k).x) ↑L μ := by
   set η := 1 / (L : ℝ) with hη_def
   set P := fderiv ℝ π mstar with hP_def
   have hη_pos : 0 < η := by positivity
@@ -172,8 +162,7 @@ theorem nesterov_convergence_at_base_point_position_params
     local_convergence_at_base_point_gen hd L hL μ hμ hμ_le_L μ' hμ'_pos hμ'_lt
       θ hθ_pos hθ_lt1 f S hrange U hTub hPL hC2 hLip π hπ_on_U hπ_fix hπ_in_S
       hgrad_zero mstar hmstar
-  have hρ_eq_gen : (1 - Real.sqrt (μ' * (1 / ↑L))) /
-      (1 + Real.sqrt (μ' * (1 / ↑L))) = ρ := by
+  have hρ_eq_gen : (1 - Real.sqrt (μ' * (1 / ↑L))) / (1 + Real.sqrt (μ' * (1 / ↑L))) = ρ := by
     exact hρ.symm
   simp only [hρ_eq_gen] at hgen
   set r := 1 - (1 - θ) * Real.sqrt (μ' * η) with hr_def
@@ -185,13 +174,11 @@ theorem nesterov_convergence_at_base_point_position_params
     local_fiberwise_geometry hd f L hL μ hμ μ' hμ'_pos
       hμ'_lt η rfl hη_pos S hrange U hTub hPL hC2 π
       hπ_on_U hgrad_zero mstar hmstar
-  obtain ⟨α_qg, hα_qg_pos, hball_qg⟩ :=
-    Metric.isOpen_iff.mp hU_qg_open mstar hm_U_qg
+  obtain ⟨α_qg, hα_qg_pos, hball_qg⟩ := Metric.isOpen_iff.mp hU_qg_open mstar hm_U_qg
   -- The initial Lyapunov value is continuous and vanishes at the minimizer.
   have hmstar_argmin : mstar ∈ argminSet f := by rw [← hrange]; exact hmstar
   have hmin : ∀ y, f mstar ≤ f y := hmstar_argmin
-  have hbdd : BddBelow (Set.range f) :=
-    ⟨f mstar, by rintro _ ⟨x, rfl⟩; exact hmin x⟩
+  have hbdd : BddBelow (Set.range f) := ⟨f mstar, by rintro _ ⟨x, rfl⟩; exact hmin x⟩
   have hπ_cont : ContinuousAt π mstar := by
     have hne : S.Nonempty := ⟨mstar, hmstar⟩
     have hπ₀_cont := tubularProj_continuousAt_of_mem hTub hne hmstar
@@ -245,9 +232,7 @@ theorem nesterov_convergence_at_base_point_position_params
         (le_trans (min_le_left _ _) (min_le_right _ _))) hx))
   · intro x₀ hx₀
     set s₀ : NesterovState d := ⟨x₀, 0⟩ with hs₀_def
-    have hx₀_δ : x₀ ∈ Metric.ball mstar δ :=
-      Metric.ball_subset_ball
-        (le_trans (min_le_left _ _)
+    have hx₀_δ : x₀ ∈ Metric.ball mstar δ := Metric.ball_subset_ball (le_trans (min_le_left _ _)
           (le_trans (min_le_left _ _) (min_le_left _ _))) hx₀
     have h_la0 : s₀.lookahead η = x₀ := by
       change x₀ + Real.sqrt η • (0 : E d) = x₀; simp
@@ -314,7 +299,7 @@ theorem nesterov_convergence_at_base_point_position_params
       have h_exp_pow :
           (Real.exp (-(1 / Real.sqrt (↑L / μ)))) ^ k =
             Real.exp (-(↑k / Real.sqrt (↑L / μ))) := by
-        rw [← Real.exp_nat_mul]
+        rw [← Real.exp_natCast_mul]
         congr 1
         ring_nf
       calc f (nesterovSeqGen f (1 / ↑L) ρ ⟨x₀, 0⟩ k).x - fStar f

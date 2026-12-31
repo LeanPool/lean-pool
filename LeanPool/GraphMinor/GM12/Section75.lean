@@ -703,9 +703,9 @@ theorem exists_dual_tangleMetric_of_common_radial [ConnectedSpace S]
       ∀ e ∈ Γ₁.E, ∃ x y, x ≠ y ∧ closure e ∩ Γ₁.V = {x, y} := Or.inl (by omega)
   obtain ⟨φ, hφ⟩ := GM11.theorem_6_6_proof hS hE hE₁ hK hK₁ hloop
   let T_sub : GM11.RespectfulTangle Γ θ := ⟨T, hT.2.1, hT.2.2⟩
-  let T₁ := (φ T_sub).1
-  have hT₁_tangle : GM10.IsTangle Γ₁.toHypergraph θ T₁ := (φ T_sub).2.1
-  have hT₁_resp : (PaintingOrDrawing.drawing Γ₁).IsRespectful θ T₁ := (φ T_sub).2.2
+  let T₁ := (φ T_sub).val
+  have hT₁_tangle : GM10.IsTangle Γ₁.toHypergraph θ T₁ := (φ T_sub).property.1
+  have hT₁_resp : (PaintingOrDrawing.drawing Γ₁).IsRespectful θ T₁ := (φ T_sub).property.2
   have hins₁ : IsDerivedSlope (PaintingOrDrawing.drawing Γ₁) K θ T₁ ins :=
     (hφ T_sub ins).mp hins
   let d₁ : Set S → Set S → ℕ := tangleMetric Γ₁ K ins θ
@@ -836,7 +836,7 @@ theorem theorem_7_5_disjoint_region_of_shared_atom [ConnectedSpace S]
   have har' : Disjoint a r' := by
     rw [disjoint_iff_inter_eq_empty]
     by_contra hne
-    obtain ⟨x, hxa, hxr'⟩ := nonempty_iff_ne_empty.mpr hne
+    obtain ⟨x, hxa, hxr'⟩ := ne_empty_iff_nonempty.mp hne
     have har'_eq : a = r' := atom_eq_of_inter_nonempty ha.2 (Or.inr hr') ⟨x, hxa, hxr'⟩
     have hza : z ∈ a := har'_eq.symm ▸ hz_r'
     have haz_eq : a = {z} := atom_eq_of_inter_nonempty ha.1 (Or.inl (Or.inl ⟨z, hzV, rfl⟩))

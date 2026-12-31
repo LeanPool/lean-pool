@@ -34,7 +34,7 @@ def compressionFrac (M c : ℝ) : ℝ:=
 
 /-- The uniform average of the masks indexed by the selected set `T` of rows at level `old`. -/
 def selectedMask (L : List MaskRow) (old : ℕ) (T : Finset (LevelIndex L old)) : ℝ→ℝ :=
-  rmean (uniformOn T) (fun i=>(L.get i.1).mask)
+  rmean (uniformOn T) (fun i=>(L.get i.val).mask)
 
 /-- The number of whole level increments by which the selected average's root potential exceeds
 level `old`. -/
@@ -62,7 +62,7 @@ theorem actual_list_compression (ν : Measure ℝ) [IsFiniteMeasure ν] (U : ℝ
     (hStrong : ∀ j t, strongWeak ν (q j t) (fun i => χ (s j t i)) M ((c / M) ^ 2))
     (hOld : ∀ j, relWeakComplex ν (p j) (fun t x => ‖witnessMean (q j t) (s j t) x‖ ^ 2) M
       (m8theta M c * (old : ℝ) * m8eta M))
-    (hMasks : ∀ j, primitiveMask (p j) (q j) (s j) = (L.get j.1).mask) :
+    (hMasks : ∀ j, primitiveMask (p j) (q j) (s j) = (L.get j.val).mask) :
     ∃ T : Finset (LevelIndex L old),T.Nonempty ∧ 20≤T.card ∧
       compressionFrac M c≤(T.card:ℝ)/(levelCount L old:ℝ) ∧
       let e:=selectedRow L old T ν M
@@ -93,19 +93,19 @@ theorem actual_list_compression (ν : Measure ℝ) [IsFiniteMeasure ν] (U : ℝ
     rw [hcount,Nat.cast_zero,zero_mul] at hsize
     linarith
   let _ : Nonempty A:=Fintype.card_pos_iff.mp hnon
-  let w : A→ℝ→ℝ:=fun i=>(L.get i.1).mask
-  let Rw : A→ℝ×ℝ→ℝ:=fun i=>rowResidual M (L.get i.1)
-  have hrow (i : A) : MaskGood ν U M γ η (L.get i.1):=hL.each _ (List.get_mem _ _)
+  let w : A→ℝ→ℝ:=fun i=>(L.get i.val).mask
+  let Rw : A→ℝ×ℝ→ℝ:=fun i=>rowResidual M (L.get i.val)
+  have hrow (i : A) : MaskGood ν U M γ η (L.get i.val):=hL.each _ (List.get_mem _ _)
   have hwm (i : A) : Measurable (w i):=(hrow i).cont.measurable
   have hwb (i : A) (x : ℝ):0≤w i x ∧ w i x≤1:=(hrow i).bounds x
   have hR (i : A):Continuous (Rw i) ∧ (∀ xy,0≤Rw i xy ∧ Rw i xy≤1):=
-    maskResidual_properties M (L.get i.1) hm (hrow i).cont (hrow i).bounds
+    maskResidual_properties M (L.get i.val) hm (hrow i).cont (hrow i).bounds
   have hself (i : A) : rootNovelty ν (Rw i) (fun x=>Real.sqrt (w i x))≤1/10000:=(hrow i).self
   have hnew (i j : A) (hij : i<j):1/1000≤rootNovelty ν (Rw i) (fun x=>Real.sqrt (w j x)):=
     hL.novelty.rel_get_of_lt hij
   have hpot (i : A):(old:ℝ)*η≤rootPotential ν (w i):=by
-    have h:((L.get i.1).level:ℝ)*η≤rootPotential ν (w i):=(hrow i).potential
-    rw [i.2] at h
+    have h:((L.get i.val).level:ℝ)*η≤rootPotential ν (w i):=(hrow i).potential
+    rw [i.property] at h
     exact h
   have hsize' : (20:ℝ)≤((Finset.univ : Finset A).card:ℝ)*Real.exp
       (-(8192*M/θ)*Real.log ((M+η)/η)):=by
@@ -154,11 +154,11 @@ theorem actual_list_compression (ν : Measure ℝ) [IsFiniteMeasure ν] (U : ℝ
         (fun jt=>hStrong jt.1 jt.2) hrel'
   rw [heMean] at hh
   obtain ⟨hWc,hWbounds,hW0,hWmean,hWstrong,hWweak,hRc,hRb,hWself⟩:=hh
-  have hdrop : γ≤massDrop ν U W:=compressed_row_drop ν U M γ η L hL T hT (fun i:A=>i.1) hUm hUb
+  have hdrop : γ≤massDrop ν U W:=compressed_row_drop ν U M γ η L hL T hT (fun i:A=>i.val) hUm hUb
   have heGood : MaskGood ν U M γ η e:=⟨hWc,hWbounds,hW0,hpotNew,hWself.le,hdrop,hCapNat⟩
   have hjump : old<e.level:=by change old<old+k;omega
-  have hlist:=compressAt_preserves ν U M γ η hm L hL e heGood old hjump T hT (fun i:A=>i.1)
-    (fun i _=>i.2) rfl
+  have hlist:=compressAt_preserves ν U M γ η hm L hL e heGood old hjump T hT (fun i:A=>i.val)
+    (fun i _=>i.property) rfl
   have htarget : e.level<⌊M/η⌋₊+1:=by change old+k<_;omega
   obtain ⟨hcount',hmono⟩:=compressAt_count_mono L e R (⌊M/η⌋₊+1) htarget hCounts
       (hRoom _ hjump htarget)

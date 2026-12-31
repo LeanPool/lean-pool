@@ -224,8 +224,8 @@ private def extendClopenHomeomorph {C : Set X} (hC : IsClopen C) (e : C ≃ₜ C
           · exact hxW
     rw [hpre]
     have h1 : IsOpen (Subtype.val '' (g ⁻¹' (Subtype.val ⁻¹' W))) :=
-      hC.isOpen.isOpenMap_subtype_val _
-        ((hWo.preimage continuous_subtype_val).preimage g.continuous)
+      hC.isOpen.isOpenMap_subtypeVal _
+        ((hWo.preimage continuous_subtypeVal).preimage g.continuous)
     have h2 : IsOpen (W \ C) := hWo.sdiff hC.isClosed
     exact h1.union h2
   exact
@@ -319,7 +319,7 @@ private theorem zeroDimensionalSpace_subtype [ZeroDimensionalSpace X] (S : Set X
   have hxW : x.val ∈ W := by
     have : x ∈ Subtype.val ⁻¹' W := hWU.symm ▸ hxU; exact this
   obtain ⟨C, hCcl, hxC, hCW⟩ := hbas.exists_subset_of_mem_open hxW hWo
-  exact ⟨Subtype.val ⁻¹' C, hCcl.preimage continuous_subtype_val, hxC,
+  exact ⟨Subtype.val ⁻¹' C, hCcl.preimage continuous_subtypeVal, hxC,
     fun y hy ↦ by rw [← hWU]; exact hCW hy⟩
 
 /-- The Baire space `ℕ → ℕ` is not rigid. -/
@@ -370,7 +370,7 @@ theorem zeroDimensional_polish_rigid_subsingleton [ZeroDimensionalSpace X]
       have hy_open : IsOpen ({y} : Set X) := by
         have himg : Subtype.val '' ({⟨y, hyY⟩} : Set Y) = {y} := by simp
         rw [← himg]
-        exact hY_clopen.isOpen.isOpenMap_subtype_val _ hopen
+        exact hY_clopen.isOpen.isOpenMap_subtypeVal _ hopen
       exact hyY hy_open
     by_cases hnlc : NowhereLocallyCompactSpace Y
     · obtain ⟨e⟩ :=
@@ -386,11 +386,11 @@ theorem zeroDimensional_polish_rigid_subsingleton [ZeroDimensionalSpace X]
       obtain ⟨CY, hCYcl, hyCY, hCYU⟩ := hbas.exists_subset_of_mem_open hyU hUo
       let C : Set X := Subtype.val '' CY
       have hC_clopen : IsClopen C :=
-        ⟨hY_clopen.isClosed.isClosedMap_subtype_val _ hCYcl.isClosed,
-         hY_clopen.isOpen.isOpenMap_subtype_val _ hCYcl.isOpen⟩
+        ⟨hY_clopen.isClosed.isClosedMap_subtypeVal _ hCYcl.isClosed,
+         hY_clopen.isOpen.isOpenMap_subtypeVal _ hCYcl.isOpen⟩
       have hC_cmp : CompactSpace C := by
         have hCY_cmp : IsCompact CY := hKcmp.of_isClosed_subset hCYcl.isClosed (hCYU.trans hUK)
-        have hC_isCmp : IsCompact C := hCY_cmp.image continuous_subtype_val
+        have hC_isCmp : IsCompact C := hCY_cmp.image continuous_subtypeVal
         exact isCompact_iff_compactSpace.1 hC_isCmp
       have _ : ZeroDimensionalSpace C := zeroDimensionalSpace_subtype C
       have _ : Nonempty C := ⟨⟨y.val, y, hyCY, rfl⟩⟩
@@ -399,7 +399,7 @@ theorem zeroDimensional_polish_rigid_subsingleton [ZeroDimensionalSpace X]
         have hx_open : IsOpen ({x} : Set X) := by
           have himg : Subtype.val '' ({⟨x, hxC⟩} : Set C) = {x} := by simp
           rw [← himg]
-          exact hC_clopen.isOpen.isOpenMap_subtype_val _ hopen
+          exact hC_clopen.isOpen.isOpenMap_subtypeVal _ hopen
         rcases hxC with ⟨z, _, rfl⟩
         exact z.property hx_open
       obtain ⟨e⟩ :=
@@ -541,8 +541,8 @@ private theorem isClosed_real_subset_orderTopology {S : Set ℝ} (hSc : IsClosed
   · change _ ≤ TopologicalSpace.generateFrom _
     rw [le_generateFrom_iff_subset_isOpen]
     rintro _ ⟨a, rfl | rfl⟩
-    · exact isOpen_Ioi.preimage continuous_subtype_val
-    · exact isOpen_Iio.preimage continuous_subtype_val
+    · exact isOpen_Ioi.preimage continuous_subtypeVal
+    · exact isOpen_Iio.preimage continuous_subtypeVal
   · let tOrd : TopologicalSpace S :=
       TopologicalSpace.generateFrom {s : Set S | ∃ a, s = Ioi a ∨ s = Iio a}
     have hIoi_open : ∀ a : S, IsOpen[tOrd] (Ioi a) := fun a ↦
@@ -635,8 +635,8 @@ private theorem isOpen_real_subset_orderTopology {U : Set ℝ} (hUo : IsOpen U) 
   · change _ ≤ TopologicalSpace.generateFrom _
     rw [le_generateFrom_iff_subset_isOpen]
     rintro _ ⟨a, rfl | rfl⟩
-    · exact isOpen_Ioi.preimage continuous_subtype_val
-    · exact isOpen_Iio.preimage continuous_subtype_val
+    · exact isOpen_Ioi.preimage continuous_subtypeVal
+    · exact isOpen_Iio.preimage continuous_subtypeVal
   · let tOrd : TopologicalSpace U :=
       TopologicalSpace.generateFrom {s : Set U | ∃ a, s = Ioi a ∨ s = Iio a}
     have hIoi_open : ∀ a : U, IsOpen[tOrd] (Ioi a) := fun a ↦
@@ -647,7 +647,7 @@ private theorem isOpen_real_subset_orderTopology {U : Set ℝ} (hUo : IsOpen U) 
     change IsOpen[tOrd] V
     rw [@isOpen_iff_forall_mem_open U tOrd]
     intro x hxV
-    have hVimg : IsOpen (Subtype.val '' V) := hUo.isOpenMap_subtype_val _ hVo
+    have hVimg : IsOpen (Subtype.val '' V) := hUo.isOpenMap_subtypeVal _ hVo
     obtain ⟨ε, hε, hball⟩ := Metric.mem_nhds_iff.1 (hVimg.mem_nhds ⟨x, hxV, rfl⟩)
     have hmem_a : x.val - ε / 2 ∈ U := by
       have : x.val - ε / 2 ∈ Subtype.val '' V := hball (by
@@ -898,7 +898,7 @@ theorem cdh_secondCountable_invariant_open_isClopen [SecondCountableTopology X]
       have hxcl : (⟨x, hxW⟩ : W) ∈ closure D₀ := hD₀d ⟨x, hxW⟩
       rw [mem_closure_iff] at hxcl ⊢
       intro O hOo hxO
-      obtain ⟨y, hyO, hyD₀⟩ := hxcl (Subtype.val ⁻¹' O) (hOo.preimage continuous_subtype_val) hxO
+      obtain ⟨y, hyO, hyD₀⟩ := hxcl (Subtype.val ⁻¹' O) (hOo.preimage continuous_subtypeVal) hxO
       exact ⟨y.val, hyO, y, hyD₀, rfl⟩
     exact eq_univ_of_univ_subset (hW_dense.closure_eq ▸ closure_minimal hsub isClosed_closure)
   let D₂ : Set X := insert p D₁
@@ -1021,7 +1021,7 @@ theorem embeddableInRealLine_cdh_no_component_endpoints [EmbeddableInRealLine X]
       have hzcl : (⟨z, hz⟩ : (Eᶜ : Set X)) ∈ closure D₀ := hD₀d ⟨z, hz⟩
       rw [mem_closure_iff] at hzcl ⊢
       intro O hOo hzO
-      obtain ⟨y, hyO, hyD₀⟩ := hzcl (Subtype.val ⁻¹' O) (hOo.preimage continuous_subtype_val) hzO
+      obtain ⟨y, hyO, hyD₀⟩ := hzcl (Subtype.val ⁻¹' O) (hOo.preimage continuous_subtypeVal) hzO
       exact ⟨y.val, hyO, y, hyD₀, rfl⟩
     exact eq_univ_of_univ_subset (hEc_dense.closure_eq ▸ closure_minimal hsub isClosed_closure)
   let D₂ : Set X := insert x D₁
@@ -1143,8 +1143,8 @@ private theorem nonempty_homeomorph_real_of_open_interval {I₀ : Set ℝ} (hIo 
             dsimp only
             rw [habs, h2]
             field_simp [h1.ne']
-          continuous_toFun := continuous_subtype_val.div
-            (continuous_const.sub continuous_subtype_val.abs)
+          continuous_toFun := continuous_subtypeVal.div
+            (continuous_const.sub continuous_subtypeVal.abs)
             fun y ↦ by
               have : |y.val| < 1 := abs_lt.2 y.property
               linarith
@@ -1179,7 +1179,7 @@ private theorem nonempty_homeomorph_real_of_open_interval {I₀ : Set ℝ} (hIo 
             have hx : 0 < x.val - a := sub_pos.2 x.property
             simp [Real.exp_log hx])
           right_inv := fun t ↦ by simp
-          continuous_toFun := (continuous_subtype_val.sub continuous_const).log
+          continuous_toFun := (continuous_subtypeVal.sub continuous_const).log
             fun x ↦ (sub_pos.2 x.property).ne'
           continuous_invFun := (continuous_const.add Real.continuous_exp).subtype_mk _ }
       exact ⟨e1.trans e2⟩
@@ -1207,7 +1207,7 @@ private theorem nonempty_homeomorph_real_of_open_interval {I₀ : Set ℝ} (hIo 
             have hx : 0 < b - x.val := sub_pos.2 x.property
             simp [Real.exp_log hx])
           right_inv := fun t ↦ by simp
-          continuous_toFun := (continuous_const.sub continuous_subtype_val).log
+          continuous_toFun := (continuous_const.sub continuous_subtypeVal).log
             fun x ↦ (sub_pos.2 x.property).ne'
           continuous_invFun := (continuous_const.sub Real.continuous_exp).subtype_mk _ }
       exact ⟨e1.trans e2⟩
@@ -1262,11 +1262,11 @@ private def swapClopenHomeomorph {C₁ C₂ : Set X} (hC₁ : IsClopen C₁) (hC
             · exact hx
     rw [hpre]
     have hA : IsOpen (Subtype.val '' (e ⁻¹' (Subtype.val ⁻¹' W))) :=
-      hC₁.isOpen.isOpenMap_subtype_val _
-        ((hWo.preimage continuous_subtype_val).preimage e.continuous)
+      hC₁.isOpen.isOpenMap_subtypeVal _
+        ((hWo.preimage continuous_subtypeVal).preimage e.continuous)
     have hB : IsOpen (Subtype.val '' (e.symm ⁻¹' (Subtype.val ⁻¹' W))) :=
-      hC₂.isOpen.isOpenMap_subtype_val _
-        ((hWo.preimage continuous_subtype_val).preimage e.symm.continuous)
+      hC₂.isOpen.isOpenMap_subtypeVal _
+        ((hWo.preimage continuous_subtypeVal).preimage e.symm.continuous)
     have hC : IsOpen (W \ (C₁ ∪ C₂)) := hWo.sdiff (hC₁.isClosed.union hC₂.isClosed)
     exact (hA.union hB).union hC
   have hinv : ∀ x, toFun (toFun x) = x := fun x ↦ by
@@ -1315,7 +1315,7 @@ theorem locallyConnected_embeddableInRealLine_cdh_noIsolatedPoint_homogeneous
           have h := (show ∃ w ∈ connectedComponent x, f w = f z.val from ⟨z.val, z.property, rfl⟩)
           exact h.choose_spec.2))
         right_inv := fun r ↦ Subtype.ext r.property.choose_spec.2
-        continuous_toFun := (hf.continuous.comp continuous_subtype_val).subtype_mk _
+        continuous_toFun := (hf.continuous.comp continuous_subtypeVal).subtype_mk _
         continuous_invFun := by
           rw [Topology.IsInducing.subtypeVal.continuous_iff, hf.isInducing.continuous_iff]
           have heq : (f ∘ Subtype.val ∘ fun r : f '' connectedComponent x ↦
@@ -1323,7 +1323,7 @@ theorem locallyConnected_embeddableInRealLine_cdh_noIsolatedPoint_homogeneous
               Subtype.val := by
             ext r; exact r.property.choose_spec.2
           rw [heq]
-          exact continuous_subtype_val }
+          exact continuous_subtypeVal }
     exact ⟨ef.trans e⟩
   refine ⟨fun x y ↦ ?_⟩
   by_cases hsame : connectedComponent x = connectedComponent y
@@ -1370,8 +1370,8 @@ private theorem orderTopology_of_dense_in_Ioi {S : Set ℝ}
   · change _ ≤ TopologicalSpace.generateFrom _
     rw [le_generateFrom_iff_subset_isOpen]
     rintro _ ⟨a, rfl | rfl⟩
-    · exact isOpen_Ioi.preimage continuous_subtype_val
-    · exact isOpen_Iio.preimage continuous_subtype_val
+    · exact isOpen_Ioi.preimage continuous_subtypeVal
+    · exact isOpen_Iio.preimage continuous_subtypeVal
   · let tOrd : TopologicalSpace S :=
       TopologicalSpace.generateFrom {s : Set S | ∃ a, s = Ioi a ∨ s = Iio a}
     intro U hUo
@@ -1408,8 +1408,8 @@ private theorem orderTopology_of_dense_in_Ici {S : Set ℝ} {r₀ : ℝ}
   · change _ ≤ TopologicalSpace.generateFrom _
     rw [le_generateFrom_iff_subset_isOpen]
     rintro _ ⟨a, rfl | rfl⟩
-    · exact isOpen_Ioi.preimage continuous_subtype_val
-    · exact isOpen_Iio.preimage continuous_subtype_val
+    · exact isOpen_Ioi.preimage continuous_subtypeVal
+    · exact isOpen_Iio.preimage continuous_subtypeVal
   · let tOrd : TopologicalSpace S :=
       TopologicalSpace.generateFrom {s : Set S | ∃ a, s = Ioi a ∨ s = Iio a}
     intro U hUo
@@ -1474,7 +1474,7 @@ private theorem baireSpace_orderable_noMin_noMax :
     refine ⟨fun s _ hs x hx y hy ↦ ?_⟩
     by_contra hxy
     have hord : (Subtype.val '' s : Set ℝ).OrdConnected :=
-      (hs.image Subtype.val continuous_subtype_val.continuousOn).ordConnected
+      (hs.image Subtype.val continuous_subtypeVal.continuousOn).ordConnected
     have haux : ∀ {u v : A}, u ∈ s → v ∈ s → u.val < v.val → False := fun {u v} hu hv huv ↦ by
       obtain ⟨q, hq1, hq2⟩ := exists_rat_btwn huv
       obtain ⟨z, _, hzq⟩ := hord.out ⟨u, hu, rfl⟩ ⟨v, hv, rfl⟩ ⟨hq1.le, hq2.le⟩
@@ -1496,7 +1496,7 @@ private theorem baireSpace_orderable_noMin_noMax :
     let δ := min ε (x.val / 2)
     have hδ : 0 < δ := lt_min hε (half_pos x.property.1)
     obtain ⟨q, hq1, hq2⟩ := exists_rat_btwn (show x.val < x.val + δ / 2 by linarith)
-    have hKcl : IsClosed (Subtype.val '' K) := (hKcmp.image continuous_subtype_val).isClosed
+    have hKcl : IsClosed (Subtype.val '' K) := (hKcmp.image continuous_subtypeVal).isClosed
     have hq_mem : (q : ℝ) ∈ closure (Subtype.val '' K) := by
       rw [Metric.mem_closure_iff]
       intro η hη
@@ -1563,7 +1563,7 @@ private theorem baireSpace_orderable_hasMin_noMax :
     refine ⟨fun s _ hs x hx y hy ↦ ?_⟩
     by_contra hxy
     have hord : (Subtype.val '' s : Set ℝ).OrdConnected :=
-      (hs.image Subtype.val continuous_subtype_val.continuousOn).ordConnected
+      (hs.image Subtype.val continuous_subtypeVal.continuousOn).ordConnected
     have haux : ∀ {u v : A}, u ∈ s → v ∈ s → u.val < v.val → False := fun {u v} hu hv huv ↦ by
       obtain ⟨q, hq1, hq2⟩ := exists_rat_btwn huv
       obtain ⟨z, _, hzq⟩ := hord.out ⟨u, hu, rfl⟩ ⟨v, hv, rfl⟩ ⟨hq1.le, hq2.le⟩
@@ -1583,7 +1583,7 @@ private theorem baireSpace_orderable_hasMin_noMax :
     obtain ⟨ε, hε, hball⟩ := Metric.mem_nhds_iff.1 (hWo.mem_nhds (by
       have : x ∈ Subtype.val ⁻¹' W := hWU.symm ▸ hxU; exact this))
     obtain ⟨q, hq1, hq2⟩ := exists_rat_btwn (show x.val < x.val + ε / 2 by linarith)
-    have hKcl : IsClosed (Subtype.val '' K) := (hKcmp.image continuous_subtype_val).isClosed
+    have hKcl : IsClosed (Subtype.val '' K) := (hKcmp.image continuous_subtypeVal).isClosed
     have hq_mem : (q : ℝ) ∈ closure (Subtype.val '' K) := by
       rw [Metric.mem_closure_iff]
       intro η hη
@@ -1834,7 +1834,7 @@ private def threeClopenSplitHomeo {U W N : Set X} (hUcl : IsClopen U) (hWcl : Is
     else if hw : x ∈ W then Sum.inl (Sum.inl ⟨x, hw⟩)
     else Sum.inl (Sum.inr ⟨x, (hcov x).resolve_left hu |>.resolve_left hw⟩)
   have hto_cont : Continuous toFun :=
-    (continuous_subtype_val.sumElim continuous_subtype_val).sumElim continuous_subtype_val
+    (continuous_subtypeVal.sumElim continuous_subtypeVal).sumElim continuous_subtypeVal
   have hinv_cont : Continuous invFun := by
     rw [continuous_def]
     intro O hOo
@@ -1873,9 +1873,9 @@ private def threeClopenSplitHomeo {U W N : Set X} (hUcl : IsClopen U) (hWcl : Is
             · exact hnO
             · exact (hu u.property).elim
     rw [hpre]
-    exact ((hWcl.isOpen.isOpenMap_subtype_val _ hOo.1.1).union
-      (hNcl.isOpen.isOpenMap_subtype_val _ hOo.1.2)).union
-      (hUcl.isOpen.isOpenMap_subtype_val _ hOo.2)
+    exact ((hWcl.isOpen.isOpenMap_subtypeVal _ hOo.1.1).union
+      (hNcl.isOpen.isOpenMap_subtypeVal _ hOo.1.2)).union
+      (hUcl.isOpen.isOpenMap_subtypeVal _ hOo.2)
   exact
     { toFun := toFun
       invFun := invFun
@@ -1909,13 +1909,13 @@ private theorem orderable_noMin_of_open_real_image {f : X → ℝ} (hf : Topolog
         have h := (show ∃ w ∈ U, f w = f u.val from ⟨u.val, u.property, rfl⟩)
         exact h.choose_spec.2))
       right_inv := fun r ↦ Subtype.ext r.property.choose_spec.2
-      continuous_toFun := (hf.continuous.comp continuous_subtype_val).subtype_mk _
+      continuous_toFun := (hf.continuous.comp continuous_subtypeVal).subtype_mk _
       continuous_invFun := by
         rw [Topology.IsInducing.subtypeVal.continuous_iff, hf.isInducing.continuous_iff]
         have heq : (f ∘ Subtype.val ∘ fun r : f '' U ↦
             (⟨r.property.choose, r.property.choose_spec.1⟩ : U)) = Subtype.val := by
           ext r; exact r.property.choose_spec.2
-        rw [heq]; exact continuous_subtype_val }
+        rw [heq]; exact continuous_subtypeVal }
   have hfU_ord : OrderTopology (f '' U) := isOpen_real_subset_orderTopology hU_img_open
   let oU : LinearOrder U := LinearOrder.lift' efU efU.injective
   have hUord : @OrderTopology U _ oU.toPreorder :=
@@ -2048,7 +2048,7 @@ theorem not_locallyCompact_embeddableInRealLine_cdh_polish_linearlyOrderable
     have _ : TotallyDisconnectedSpace S := by
       refine ⟨fun s _ hs a ha b hb ↦ ?_⟩
       have hsub : Subtype.val '' s ⊆ connectedComponent a.val :=
-        (hs.image Subtype.val continuous_subtype_val.continuousOn).subset_connectedComponent
+        (hs.image Subtype.val continuous_subtypeVal.continuousOn).subset_connectedComponent
           ⟨a, ha, rfl⟩
       have hsing : (connectedComponent a.val).Subsingleton := by
         by_contra hnt
@@ -2067,8 +2067,8 @@ theorem not_locallyCompact_embeddableInRealLine_cdh_polish_linearlyOrderable
       have hint : (⟨x, hxN⟩ : N) ∈ interior K := mem_interior_iff_mem_nhds.2 hKnhds
       have hmem : x ∈ Subtype.val '' interior K := ⟨⟨x, hxN⟩, hint, rfl⟩
       exact Filter.mem_of_superset
-        ((hNcl.isOpen.isOpenMap_subtype_val _ isOpen_interior).mem_nhds hmem)
-        (image_mono interior_subset), hKcmp.image continuous_subtype_val⟩
+        ((hNcl.isOpen.isOpenMap_subtypeVal _ isOpen_interior).mem_nhds hmem)
+        (image_mono interior_subset), hKcmp.image continuous_subtypeVal⟩
     exact hxN.2 hxW
   obtain ⟨eN⟩ :=
     nonempty_homeomorph_baireSpace_of_nowhereLocallyCompact_zeroDimensional_polish (X := N)
@@ -2158,8 +2158,8 @@ private theorem embeddableInRealLine_sum {A B : Type*} [TopologicalSpace A] [Top
         change -1 < t / (1 + |t|) ∧ t / (1 + |t|) < 1
         rw [lt_div_iff₀ hden, div_lt_iff₀ hden]
         constructor <;> linarith [neg_abs_le t, le_abs_self t]
-      continuous_invFun := continuous_subtype_val.div
-        (continuous_const.sub continuous_subtype_val.abs)
+      continuous_invFun := continuous_subtypeVal.div
+        (continuous_const.sub continuous_subtypeVal.abs)
         fun y ↦ by have := abs_lt.2 y.property; linarith }
   let gA : A → ℝ := fun a ↦ (eR (fA a)).val
   let gB : B → ℝ := fun b ↦ (eR (fB b)).val + 4
@@ -2924,14 +2924,14 @@ private def squareDiscHomeoFin2I : SquareDisc ≃ₜ (Fin 2 → I) where
     fin_cases i <;> dsimp <;> ring
   continuous_toFun := continuous_pi fun i ↦ by
     fin_cases i
-    · exact (((continuous_fst.comp continuous_subtype_val).add
+    · exact (((continuous_fst.comp continuous_subtypeVal).add
         continuous_const).div_const 2).subtype_mk _
-    · exact (((continuous_snd.comp continuous_subtype_val).add
+    · exact (((continuous_snd.comp continuous_subtypeVal).add
         continuous_const).div_const 2).subtype_mk _
   continuous_invFun := Continuous.subtype_mk
-    (((continuous_const.mul (continuous_subtype_val.comp (continuous_apply 0))).sub
+    (((continuous_const.mul (continuous_subtypeVal.comp (continuous_apply 0))).sub
       continuous_const).prodMk
-      ((continuous_const.mul (continuous_subtype_val.comp (continuous_apply 1))).sub
+      ((continuous_const.mul (continuous_subtypeVal.comp (continuous_apply 1))).sub
         continuous_const)) fun f ↦ by
     dsimp only [Pi.sub_apply, Pi.mul_apply, Function.comp_apply]
     rw [max_le_iff, abs_le, abs_le]
@@ -3054,8 +3054,8 @@ private theorem squareBdy_not_nullhomotopic_in_puncturedPlane :
       have hδ₀ : 0 < δ₀ := (Finset.lt_inf'_iff hFne).2 fun u _ ↦ hδ u
       have hnhds : {q : SquareDisc | normInf q.val < δ₀} ∈ 𝓝 p := by
         have hopen : IsOpen {q : SquareDisc | normInf q.val < δ₀} :=
-          isOpen_lt ((continuous_fst.comp continuous_subtype_val).abs.max
-            (continuous_snd.comp continuous_subtype_val).abs) continuous_const
+          isOpen_lt ((continuous_fst.comp continuous_subtypeVal).abs.max
+            (continuous_snd.comp continuous_subtypeVal).abs) continuous_const
         exact hopen.mem_nhds (by simp [normInf, hp, hδ₀])
       filter_upwards [hnhds] with q hq
       have hRp : R p = rad c := by simp [R, hp]
@@ -3070,7 +3070,7 @@ private theorem squareBdy_not_nullhomotopic_in_puncturedPlane :
           by linarith [hnorm_pos q.val hq0]⟩ (by dsimp; linarith) v hvW
     · -- Continuity away from `(0, 0)`
       have hnhds : {q : SquareDisc | q.val ≠ (0, 0)} ∈ 𝓝 p :=
-        (isClosed_singleton.isOpen_compl.preimage continuous_subtype_val).mem_nhds hp
+        (isClosed_singleton.isOpen_compl.preimage continuous_subtypeVal).mem_nhds hp
       let f0 : SquareDisc → ℝ × ℝ := fun q ↦
         G (⟨max 0 (min 1 (1 - normInf q.val)), le_max_left _ _,
             max_le zero_le_one (min_le_left _ _)⟩,
@@ -3084,12 +3084,12 @@ private theorem squareBdy_not_nullhomotopic_in_puncturedPlane :
           (if hq : q.val = (0, 0) then (⟨(1, 0), by norm_num⟩ : SquareBdy)
            else ⟨rad q.val, hrad_norm q.val hq⟩).val) p
         have hnorm_cont : Continuous (fun q : SquareDisc ↦ normInf q.val) :=
-          (continuous_fst.comp continuous_subtype_val).abs.max
-            (continuous_snd.comp continuous_subtype_val).abs
+          (continuous_fst.comp continuous_subtypeVal).abs.max
+            (continuous_snd.comp continuous_subtypeVal).abs
         have hrad_at : ContinuousAt (fun q : SquareDisc ↦ rad q.val) p :=
-          ((continuous_fst.comp continuous_subtype_val).continuousAt.div hnorm_cont.continuousAt
+          ((continuous_fst.comp continuous_subtypeVal).continuousAt.div hnorm_cont.continuousAt
             (hnorm_pos p.val hp).ne').prodMk
-          ((continuous_snd.comp continuous_subtype_val).continuousAt.div hnorm_cont.continuousAt
+          ((continuous_snd.comp continuous_subtypeVal).continuousAt.div hnorm_cont.continuousAt
             (hnorm_pos p.val hp).ne')
         refine hrad_at.congr ?_
         filter_upwards [hnhds] with q hq
@@ -3098,8 +3098,8 @@ private theorem squareBdy_not_nullhomotopic_in_puncturedPlane :
           (⟨max 0 (min 1 (1 - normInf q.val)), le_max_left _ _,
             max_le zero_le_one (min_le_left _ _)⟩ : I)) := by
         have hnorm_cont : Continuous (fun q : SquareDisc ↦ normInf q.val) :=
-          (continuous_fst.comp continuous_subtype_val).abs.max
-            (continuous_snd.comp continuous_subtype_val).abs
+          (continuous_fst.comp continuous_subtypeVal).abs.max
+            (continuous_snd.comp continuous_subtypeVal).abs
         exact (continuous_const.max (continuous_const.min
           (continuous_const.sub hnorm_cont))).subtype_mk _
       have hf0_at : ContinuousAt f0 p :=
@@ -3183,7 +3183,7 @@ private theorem closedHalfPlane_boundary_loops (x : ℝ) :
   let V : Set (ℝ × Set.Ico (0 : ℝ) 1) :=
     Ioo (x - ε) (x + ε) ×ˢ {t : Set.Ico (0 : ℝ) 1 | (t : ℝ) < ε}
   have hVo : IsOpen V :=
-    isOpen_Ioo.prod (isOpen_Iio.preimage continuous_subtype_val)
+    isOpen_Ioo.prod (isOpen_Iio.preimage continuous_subtypeVal)
   have hVmem : (x, (⟨0, le_rfl, zero_lt_one⟩ : Set.Ico (0 : ℝ) 1)) ∈ V :=
     ⟨⟨by linarith, by linarith⟩, hε⟩
   have hVU : V ⊆ U := by
@@ -3203,12 +3203,12 @@ private theorem closedHalfPlane_boundary_loops (x : ℝ) :
         nlinarith [p.1.property.1, p.1.property.2, hεhalf]⟩)
   have hHcont : Continuous H := by
     refine Continuous.prodMk ?_ (Continuous.subtype_mk ?_ _)
-    · exact ((continuous_const.sub (continuous_subtype_val.comp continuous_fst)).mul
+    · exact ((continuous_const.sub (continuous_subtypeVal.comp continuous_fst)).mul
         (continuous_fst.comp (hf.comp continuous_snd))).add
-        ((continuous_subtype_val.comp continuous_fst).mul continuous_const)
-    · exact ((continuous_const.sub (continuous_subtype_val.comp continuous_fst)).mul
-        (continuous_subtype_val.comp (continuous_snd.comp (hf.comp continuous_snd)))).add
-        ((continuous_subtype_val.comp continuous_fst).mul continuous_const)
+        ((continuous_subtypeVal.comp continuous_fst).mul continuous_const)
+    · exact ((continuous_const.sub (continuous_subtypeVal.comp continuous_fst)).mul
+        (continuous_subtypeVal.comp (continuous_snd.comp (hf.comp continuous_snd)))).add
+        ((continuous_subtypeVal.comp continuous_fst).mul continuous_const)
   refine ⟨H, hHcont, fun t u ↦ ⟨hVU ?_, ?_⟩, fun u ↦ ?_, c, fun u ↦ ?_⟩
   · refine ⟨⟨?_, ?_⟩, ?_⟩
     · have h1 := (hfm u).1.1.1; dsimp [H]
@@ -3249,7 +3249,7 @@ private theorem closedHalfPlane_interior_not_loops (x : ℝ) (y : Set.Ico (0 : �
     ¬HasNullHomotopicPuncturedLoops (ℝ × Set.Ico (0 : ℝ) 1) (x, y) := by
   intro hloops
   let U : Set (ℝ × Set.Ico (0 : ℝ) 1) := univ ×ˢ {t : Set.Ico (0 : ℝ) 1 | 0 < (t : ℝ)}
-  have hUo : IsOpen U := isOpen_univ.prod (isOpen_Ioi.preimage continuous_subtype_val)
+  have hUo : IsOpen U := isOpen_univ.prod (isOpen_Ioi.preimage continuous_subtypeVal)
   obtain ⟨V, hV, hVU, hnull⟩ := hloops U (hUo.mem_nhds ⟨trivial, hy⟩)
   obtain ⟨U₁, hU₁, U₂, hU₂, hVsub⟩ := mem_nhds_prod_iff.1 hV
   obtain ⟨ε₁, hε₁, hball₁⟩ := Metric.mem_nhds_iff.1 hU₁
@@ -3279,9 +3279,9 @@ private theorem closedHalfPlane_interior_not_loops (x : ℝ) (y : Set.Ico (0 : �
       constructor <;> nlinarith⟩)
   have hf_cont : Continuous f :=
     (continuous_const.add (continuous_const.mul
-      (continuous_fst.comp continuous_subtype_val))).prodMk
+      (continuous_fst.comp continuous_subtypeVal))).prodMk
       ((continuous_const.add (continuous_const.mul
-        (continuous_snd.comp continuous_subtype_val))).subtype_mk _)
+        (continuous_snd.comp continuous_subtypeVal))).subtype_mk _)
   have hf_mem : ∀ u : SquareBdy, f u ∈ V \ {(x, y)} := fun u ↦ by
     have hu1 : |u.val.1| ≤ 1 := le_trans (le_max_left _ _) u.property.le
     have hu2 : |u.val.2| ≤ 1 := le_trans (le_max_right _ _) u.property.le
@@ -3305,7 +3305,7 @@ private theorem closedHalfPlane_interior_not_loops (x : ℝ) (y : Set.Ico (0 : �
     (((H p).1 - x) / δ, (((H p).2 : ℝ) - (y : ℝ)) / δ)
   have hH'cont : Continuous H' :=
     (((continuous_fst.comp hHcont).sub continuous_const).div_const δ).prodMk
-      (((continuous_subtype_val.comp (continuous_snd.comp hHcont)).sub
+      (((continuous_subtypeVal.comp (continuous_snd.comp hHcont)).sub
         continuous_const).div_const δ)
   refine ⟨H', hH'cont, fun t u heq ↦ ?_, fun u ↦ ?_, (((c.1 - x) / δ), ((c.2 : ℝ) - (y : ℝ)) / δ),
     fun u ↦ by simp [H', hH1 u]⟩
@@ -3355,7 +3355,7 @@ theorem closedHalfPlane_not_countableDenseHomogeneous :
       have hteq : t = ⟨0, le_rfl, zero_lt_one⟩ := Subtype.ext ht0
       exact hnot (hteq ▸ closedHalfPlane_boundary_loops x)
     · exact closedHalfPlane_interior_not_loops x t
-  have hUo : IsOpen U := hUeq ▸ isOpen_univ.prod (isOpen_Ioi.preimage continuous_subtype_val)
+  have hUo : IsOpen U := hUeq ▸ isOpen_univ.prod (isOpen_Ioi.preimage continuous_subtypeVal)
   have hUinv : ∀ h : (ℝ × Set.Ico (0 : ℝ) 1) ≃ₜ (ℝ × Set.Ico (0 : ℝ) 1), h '' U = U := by
     intro h
     ext y
@@ -3422,22 +3422,22 @@ private def hyperbolicRegionHomeoTwoHalfPlanes :
         intro x
         by_cases h : 0 < x.val
         · have hmem : {y : {x : ℝ | x ≠ 0} | 0 < y.val} ∈ 𝓝 x :=
-            (isOpen_Ioi.preimage continuous_subtype_val).mem_nhds h
+            (isOpen_Ioi.preimage continuous_subtypeVal).mem_nhds h
           have hc : ContinuousAt (fun y : {x : ℝ | x ≠ 0} ↦ Sum.inr (Real.log y.val) :
               {x : ℝ | x ≠ 0} → ℝ ⊕ ℝ) x :=
             continuous_inr.continuousAt.comp
-              (Real.continuousAt_log h.ne' |>.comp continuous_subtype_val.continuousAt)
+              (Real.continuousAt_log h.ne' |>.comp continuous_subtypeVal.continuousAt)
           refine hc.congr ?_
           filter_upwards [hmem] with y hy
           simp [hy]
         · have hlt : x.val < 0 := lt_of_le_of_ne (not_lt.1 h) x.property
           have hmem : {y : {x : ℝ | x ≠ 0} | y.val < 0} ∈ 𝓝 x :=
-            (isOpen_Iio.preimage continuous_subtype_val).mem_nhds hlt
+            (isOpen_Iio.preimage continuous_subtypeVal).mem_nhds hlt
           have hc : ContinuousAt (fun y : {x : ℝ | x ≠ 0} ↦ Sum.inl (Real.log (-y.val)) :
               {x : ℝ | x ≠ 0} → ℝ ⊕ ℝ) x :=
             continuous_inl.continuousAt.comp
               ((Real.continuousAt_log (by linarith)).comp
-                (continuous_subtype_val.neg.continuousAt))
+                (continuous_subtypeVal.neg.continuousAt))
           refine hc.congr ?_
           filter_upwards [hmem] with y hy
           simp [not_lt.2 (le_of_lt hy)]
@@ -3587,9 +3587,9 @@ theorem hyperbolicRegion_not_countableDenseHomogeneous :
           exact hq'.ne'
   have hUo : IsOpen U := hUeq ▸
     (IsOpenEmbedding.inl.isOpenMap _
-      (isOpen_univ.prod (isOpen_Ioi.preimage continuous_subtype_val))).union
+      (isOpen_univ.prod (isOpen_Ioi.preimage continuous_subtypeVal))).union
     (IsOpenEmbedding.inr.isOpenMap _
-      (isOpen_univ.prod (isOpen_Ioi.preimage continuous_subtype_val)))
+      (isOpen_univ.prod (isOpen_Ioi.preimage continuous_subtypeVal)))
   have hUinv : ∀ h : ((ℝ × Set.Ico (0 : ℝ) 1) ⊕ (ℝ × Set.Ico (0 : ℝ) 1)) ≃ₜ _, h '' U = U := by
     intro h
     ext y
@@ -3707,14 +3707,14 @@ private theorem coveringDimLe_of_open_and_closed_discrete {X : Type*} [Topologic
       exact Set.disjoint_left.1 (hballs_disj x₁ x₂ hxne) hyb1 hyb2
   -- Shrink `(U i ∩ H)` on `H` with order `≤ n + 1`
   let UH : Fin m → Set H := fun i ↦ Subtype.val ⁻¹' U i
-  have hUHo : ∀ i, IsOpen (UH i) := fun i ↦ (hUo i).preimage continuous_subtype_val
+  have hUHo : ∀ i, IsOpen (UH i) := fun i ↦ (hUo i).preimage continuous_subtypeVal
   have hUHcov : (⋃ i, UH i) = univ := by
     ext x
     simp only [mem_iUnion, UH, mem_preimage, mem_univ, iff_true]
     exact mem_iUnion.1 (hUcov ▸ mem_univ x.val)
   obtain ⟨VH, hVHo, hVHU, hVHcov, hVHord⟩ := hH m UH hUHo hUHcov
   let V : Fin m → Set X := fun i ↦ (Subtype.val '' VH i) ∪ W i
-  refine ⟨V, fun i ↦ (hHo.isOpenMap_subtype_val _ (hVHo i)).union (hWo i), fun i y hy ↦ ?_, ?_, ?_⟩
+  refine ⟨V, fun i ↦ (hHo.isOpenMap_subtypeVal _ (hVHo i)).union (hWo i), fun i y hy ↦ ?_, ?_, ?_⟩
   · rcases hy with ⟨z, hz, rfl⟩ | hyW
     · exact hVHU i hz
     · exact hWU i hyW
@@ -3775,8 +3775,8 @@ theorem rationalTangentDisc_finiteDimensional : FiniteDimensionalSpace RationalT
       left_inv := fun q ↦ Subtype.ext (Prod.ext rfl (Real.exp_log q.property))
       right_inv := fun p ↦ Prod.ext rfl (Real.log_exp p.2)
       continuous_toFun :=
-        (continuous_fst.comp continuous_subtype_val).prodMk
-          ((continuous_snd.comp continuous_subtype_val).log fun q ↦ q.property.ne')
+        (continuous_fst.comp continuous_subtypeVal).prodMk
+          ((continuous_snd.comp continuous_subtypeVal).log fun q ↦ q.property.ne')
       continuous_invFun :=
         (continuous_fst.prodMk (Real.continuous_exp.comp continuous_snd)).subtype_mk _ }
   obtain ⟨n, hn⟩ := plane_finiteDimensional.out
@@ -3805,7 +3805,7 @@ theorem rationalTangentDisc_not_nowhereLocallyCompact :
   let emb : (Icc (0 : ℝ) 1 ×ˢ Icc (1 : ℝ) 2 : Set (ℝ × ℝ)) → RationalTangentDisc :=
     fun p ↦ RationalTangentDisc.ofHalfPlane ⟨p.val, by linarith [p.property.2.1]⟩
   have hemb_cont : Continuous emb :=
-    RationalTangentDisc.continuous_ofHalfPlane.comp (continuous_subtype_val.subtype_mk _)
+    RationalTangentDisc.continuous_ofHalfPlane.comp (continuous_subtypeVal.subtype_mk _)
   have hKcmp : IsCompact (range emb) := by
     have _ : CompactSpace (Icc (0 : ℝ) 1 ×ˢ Icc (1 : ℝ) 2 : Set (ℝ × ℝ)) :=
       isCompact_iff_compactSpace.1 (isCompact_Icc.prod isCompact_Icc)
@@ -3817,7 +3817,7 @@ theorem rationalTangentDisc_not_nowhereLocallyCompact :
         (continuous_snd.comp (Niemytzki.continuous_toPlane.comp RationalTangentDisc.continuous_val))
     have hpre_o : IsOpen (RationalTangentDisc.upperHomeomorph ⁻¹'
         {q : {q : ℝ × ℝ // 0 < q.2} | q.val ∈ Ioo (0 : ℝ) 1 ×ˢ Ioo (1 : ℝ) 2}) :=
-      ((isOpen_Ioo.prod isOpen_Ioo).preimage continuous_subtype_val).preimage
+      ((isOpen_Ioo.prod isOpen_Ioo).preimage continuous_subtypeVal).preimage
         RationalTangentDisc.upperHomeomorph.continuous
     have himg : Subtype.val '' (RationalTangentDisc.upperHomeomorph ⁻¹'
         {q : {q : ℝ × ℝ // 0 < q.2} | q.val ∈ Ioo (0 : ℝ) 1 ×ˢ Ioo (1 : ℝ) 2}) =
@@ -3837,7 +3837,7 @@ theorem rationalTangentDisc_not_nowhereLocallyCompact :
           RationalTangentDisc.upperHomeomorph.apply_symm_apply q
         rwa [heq]
     rw [← himg]
-    exact hupper_open.isOpenMap_subtype_val _ hpre_o
+    exact hupper_open.isOpenMap_subtypeVal _ hpre_o
   have hsub : RationalTangentDisc.ofHalfPlane ''
       {q : {q : ℝ × ℝ // 0 < q.2} | q.val ∈ Ioo (0 : ℝ) 1 ×ˢ Ioo (1 : ℝ) 2} ⊆ range emb := by
     rintro _ ⟨q, ⟨hq1, hq2⟩, rfl⟩

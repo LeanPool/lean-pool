@@ -48,16 +48,17 @@ lemma inv_mem_cl {A : Subalgebra ℂ C(K, ℂ)} (hA : IsClosed (A : Set C(K, ℂ
 /-- `z ↦ 1/(w - z)` on `K` -/
 noncomputable def cinv (w : ℂ) (hw : w ∉ K) : C(K, ℂ) :=
   ⟨fun z => (w - z)⁻¹,
-    (continuous_const.sub continuous_subtype_val).inv₀ fun z h =>
-      hw (by rw [sub_eq_zero.1 (show w - (z : ℂ) = 0 from h)]; exact z.2)⟩
+    (continuous_const.sub continuous_subtypeVal).inv₀ fun z h =>
+      hw (by rw [sub_eq_zero.1 (show w - (z : ℂ) = 0 from h)]; exact z.property)⟩
 
 /-- `z ↦ w - z` on `K` -/
-def clin (w : ℂ) : C(K, ℂ) := ⟨fun z => w - z, continuous_const.sub continuous_subtype_val⟩
+def clin (w : ℂ) : C(K, ℂ) := ⟨fun z => w - z, continuous_const.sub continuous_subtypeVal⟩
 
 omit [CompactSpace K] in
 lemma clin_mul_cinv {w : ℂ} (hw : w ∉ K) : clin w * cinv w hw = 1 := by
   ext z
-  exact mul_inv_cancel₀ fun h => hw (by rw [sub_eq_zero.1 (show w - (z : ℂ) = 0 from h)]; exact z.2)
+  exact mul_inv_cancel₀ fun h => hw (by rw [sub_eq_zero.1 (show w - (z : ℂ) =
+                                          0 from h)]; exact z.property)
 
 variable (K) in
 /-- the closure of the polynomials in `C(K)` -/
@@ -116,7 +117,7 @@ lemma pole_far : ∃ w, ∃ hw : w ∉ K, cinv w hw ∈ PA K :=
     intro z
     have h3 : (1 - w⁻¹ • clin w : C(K, ℂ)) z = w⁻¹ * z := by simp [clin]; field_simp; ring
     rw [h3, norm_mul, norm_inv, hn, inv_mul_lt_one₀ (by positivity)]
-    have := mem_closedBall_zero_iff.1 (hr z.2); have := le_abs_self r; linarith
+    have := mem_closedBall_zero_iff.1 (hr z.property); have := le_abs_self r; linarith
   have h4 : (w⁻¹ • clin w) * (w • cinv w hw) = 1 := by
     rw [smul_mul_smul_comm, clin_mul_cinv, inv_mul_cancel₀ hw1, one_smul]
   have h5 := (PA K).smul_mem (inv_mem_cl PA_closed h1 h2 h4) w⁻¹
@@ -147,7 +148,7 @@ lemma pole_all {N : Set ℂ} (hNo : IsOpen N) (hKN : K ⊆ N) (hN : IsPreconnect
     refine ⟨hvK, fun hc => h ?_⟩
     have h5 : ‖cinv v hvK‖ ≤ 2 / η := by
       refine (ContinuousMap.norm_le _ (by positivity)).2 fun z => ?_
-      have h6 : η ≤ dist (z : ℂ) w := not_lt.1 fun h7 => h4 h7 z.2
+      have h6 : η ≤ dist (z : ℂ) w := not_lt.1 fun h7 => h4 h7 z.property
       have h7 : η / 2 ≤ ‖v - z‖ := by
         have := dist_triangle_left (z : ℂ) w v; rw [← dist_eq_norm]; linarith
       change ‖(v - z)⁻¹‖ ≤ _
@@ -203,7 +204,7 @@ lemma integral_mem_PA {Ψ : ℝ → C(K, ℂ)} (hc : Continuous Ψ) (h : ∀ θ,
   have h1 :=
     V.subtypeL.intervalIntegral_comp_comm (hc'.intervalIntegrable (μ := volume) a b)
   have h2 : ∫ θ in a..b, Ψ θ = V.subtypeL (∫ θ in a..b, Ψ' θ) := h1
-  rw [h2]; exact (∫ θ in a..b, Ψ' θ).2
+  rw [h2]; exact (∫ θ in a..b, Ψ' θ).property
 
 end
 
@@ -301,8 +302,9 @@ theorem walsh : Walsh := by
     refine ContinuousMap.continuous_of_continuous_uncurry _ ?_
     change Continuous fun p : ℝ × K => c p.1 * (χ (circleMap 0 ρ p.1) - p.2)⁻¹
     refine (hcc.comp continuous_fst).mul (((hχcirc.comp continuous_fst).sub
-      (continuous_subtype_val.comp continuous_snd)).inv₀ fun p h => ?_)
-    exact (hwN p.1).2 (by rw [show χ (circleMap 0 ρ p.1) = p.2 from sub_eq_zero.1 h]; exact p.2.2)
+      (continuous_subtypeVal.comp continuous_snd)).inv₀ fun p h => ?_)
+    exact (hwN p.1).2 (by rw [show χ (circleMap 0 ρ p.1) =
+                            p.2 from sub_eq_zero.1 h]; exact p.2.property)
   have hmem : ∫ θ in (0 : ℝ)..2 * π, Ψ θ ∈ PA K := integral_mem_PA hΨ (fun θ => (PA K).smul_mem
     (hpole _ (hwN θ) _) _) _ _
   have hval : ∀ ζ (hζ : ζ ∈ closedBall (0 : ℂ) 1), (∫ θ in (0 : ℝ)..2 * π, Ψ θ) ⟨χ ζ, ζ, hζ, rfl⟩ =

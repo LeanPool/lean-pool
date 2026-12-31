@@ -146,7 +146,7 @@ lemma closure_main {v : List T.P} {c : ℂ} (h : c ∈ closure (T.main v)) :
   by
   have : CompactSpace M := isCompact_iff_compactSpace.1 isCompact_M
   have hc : Continuous fun y : M => ((T.comp v y : M) : ℂ) :=
-    continuous_subtype_val.comp (continuous_comp v)
+    continuous_subtypeVal.comp (continuous_comp v)
   have h1 :
     IsClosed ((fun y : M => ((T.comp v y : M) : ℂ)) '' closure (Subtype.val ⁻¹' Card)) :=
     (isClosed_closure.isCompact.image hc).isClosed
@@ -154,7 +154,7 @@ lemma closure_main {v : List T.P} {c : ℂ} (h : c ∈ closure (T.main v)) :
     T.main v ⊆ (fun y : M => ((T.comp v y : M) : ℂ)) '' closure (Subtype.val ⁻¹' Card) := by
     rintro _ ⟨_, ⟨y, hy, rfl⟩, rfl⟩; exact ⟨y, subset_closure hy, rfl⟩
   obtain ⟨y, hy, rfl⟩ := closure_minimal h2 h1 h
-  exact ⟨y, continuous_subtype_val.closure_preimage_subset _ hy, rfl⟩
+  exact ⟨y, continuous_subtypeVal.closure_preimage_subset _ hy, rfl⟩
 
 /--
 **The root of a copy lies on the closure of the main component of another copy only if it lies
@@ -212,7 +212,7 @@ lemma touch_of_letter {w : List T.P} {i : T.P} (h : T.root [i] ∈ closure Card)
     T.root (w ++ [i]) ∈ closure (T.main w) :=
   by
   have hc : Continuous fun y : M => ((T.comp w y : M) : ℂ) :=
-    continuous_subtype_val.comp (continuous_comp w)
+    continuous_subtypeVal.comp (continuous_comp w)
   have h1 : T.comp [i] ⟨1 / 4, quarter_mem_M⟩ ∈ closure (Subtype.val ⁻¹' Card : Set M) := by
     rw [closure_subtype, Subtype.image_preimage_coe, inter_eq_right.2 (card_sub T)]; exact h
   have h2 := map_mem_closure hc h1 (t := T.main w) fun y hy => ⟨_, ⟨y, hy, rfl⟩, rfl⟩

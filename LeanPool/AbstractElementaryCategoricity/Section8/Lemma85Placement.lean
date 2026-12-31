@@ -160,13 +160,13 @@ theorem infra_85_place_isolated_tests {fs : W.template.FiniteSupport}
          (Equiv.refl _) (Equiv.refl _) := by
  classical
  let Q := {s : Set O // #s ≤ κ}
- choose ι Z hι hZ using fun q : Q => hfrag q.1 q.2
+ choose ι Z hι hZ using fun q : Q => hfrag q.val q.property
  let A := O ⊕ (Σ q : Q, ι q)
  let tags : A → O ⊕ Occurrence K S (W.asSystem hμ C) :=
    Sum.map id fun t => Z t.1 t.2
  let src := Sum.elim x cT.mapOcc ∘ tags
  let dst := Sum.elim y cB.mapOcc ∘ tags
- have hQ : #Q < μ := (mk_subtype_le _).trans_lt (mk_set ▸ hlim.2 hO)
+ have hQ : #Q < μ := (mk_subtype_le _).trans_lt (mk_set ▸ hlim.isStrongPrelimit hO)
  have hA : #A < μ := by
    apply WorkingScheme.sum_mk_lt_of_lt hlim.aleph0_le hO
    rw [mk_sigma]
@@ -193,7 +193,7 @@ theorem infra_85_place_isolated_tests {fs : W.template.FiniteSupport}
      Sum.elim (Sum.elim (Sum.inl ∘ mark) (Sum.inl ∘ Subtype.val)) (fun z => .inr ⟨q, z⟩)
    have hp : #((m ⊕ q.val) ⊕ ι q) ≤ χ := by
      simp only [mk_sum, lift_id]
-     exact add_le_of_le hχ (add_le_of_le hχ hm (q.2.trans hκ)) (hι q)
+     exact add_le_of_le hχ (add_le_of_le hχ hm (q.property.trans hκ)) (hι q)
    obtain ⟨f, hf, hv, he⟩ := matchList par hp
    let target := asTuple cB hcB (seqJoint (y ∘ mark)
      (seqJoint (y ∘ (Subtype.val : q.val → O)) w))
@@ -207,7 +207,7 @@ theorem infra_85_place_isolated_tests {fs : W.template.FiniteSupport}
        · exact he (.inr z)
      · simp only [mk_sum, lift_id]
        exact (add_le_of_le hχ (add_le_of_le hχ hm
-         (add_le_of_le hχ (q.2.trans hκ) (hα.trans hσχ.le))) (hι q)).trans_lt hχμ)
+         (add_le_of_le hχ (q.property.trans hκ) (hα.trans hσχ.le))) (hι q)).trans_lt hχμ)
    obtain ⟨ρ, hρ, H, iT, iB, hiT, hiB, hbase, hval⟩ := hg
    refine ⟨ρ, hρ, H, iT, iB, hiT, hiB, hbase, ?_⟩
    rintro (k | (i | a))

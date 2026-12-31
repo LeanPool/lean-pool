@@ -138,7 +138,7 @@ theorem diagonalWeak_recent_difference_energy_le [NeZero d]
             (diagonalWeakChildState hq k w a p r x -
               diagonalWeakState hq t a p r x)
             (blockMatVecMul
-              (blockMatrixOfCoeff ((⇑a.1 : CoeffField d) x))
+              (blockMatrixOfCoeff ((⇑a.val : CoeffField d) x))
               (diagonalWeakChildState hq k w a p r x -
                 diagonalWeakState hq t a p r x)))) ≤
       2 * diagonalWeakLoadMinus E p r ^ 2 *
@@ -151,7 +151,7 @@ theorem diagonalWeak_recent_difference_energy_le [NeZero d]
             (diagonalWeakChildState hq k w a p r x -
               diagonalWeakState hq t a p r x)
             (blockMatVecMul
-              (blockMatrixOfCoeff ((⇑a.1 : CoeffField d) x))
+              (blockMatrixOfCoeff ((⇑a.val : CoeffField d) x))
               (diagonalWeakChildState hq k w a p r x -
                 diagonalWeakState hq t a p r x)))) =
         2 * blockVecDot ((-p, r) : BlockVec d)

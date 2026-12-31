@@ -29,7 +29,7 @@ variable {τ : Type} [Fintype τ]
 
 theorem sum_positive_support {R : Type*} [AddCommMonoid R] (p : τ → ℝ) (hp : ∀ t, 0 ≤ p t)
     (F : τ → R) (hF : ∀ t, p t = 0 → F t = 0) :
-    (∑ t : {j // 0<p j},F t.1) = ∑ t,F t := by
+    (∑ t : {j // 0<p j},F t.val) = ∑ t,F t := by
   classical
   have hsub := (Finset.univ.filter (fun j=>0<p j)).sum_subtype (p:=fun j=>0<p j) (F:=inferInstance)
       (by simp) F
@@ -39,12 +39,12 @@ theorem sum_positive_support {R : Type*} [AddCommMonoid R] (p : τ → ℝ) (hp 
     exact lt_of_le_of_ne (hp t) (Ne.symm hh))
 
 theorem support_mean (p : τ → ℝ) (hp : ∀ t, 0 ≤ p t) (z : τ → ℂ) :
-    cmean (fun t : {j // 0<p j}=>p t.1) (fun t=>z t.1)=cmean p z := by
+    cmean (fun t : {j // 0<p j}=>p t.val) (fun t=>z t.val)=cmean p z := by
   unfold cmean
   exact sum_positive_support p hp (fun t=>(p t:ℂ)*z t) (fun t h=>by simp [h])
 
 theorem support_variance (p : τ → ℝ) (hp : ∀ t, 0 ≤ p t) (z : τ → ℂ) :
-    variance (fun t : {j // 0<p j}=>p t.1) (fun t=>z t.1)=variance p z := by
+    variance (fun t : {j // 0<p j}=>p t.val) (fun t=>z t.val)=variance p z := by
   unfold variance
   rw [support_mean p hp z]
   exact sum_positive_support p hp (fun t=>p t*Complex.normSq (z t-cmean p z)) (fun t h=>by simp [h])
@@ -52,10 +52,10 @@ theorem support_variance (p : τ → ℝ) (hp : ∀ t, 0 ≤ p t) (z : τ → �
 theorem support_diag {X : Type*} [MeasurableSpace X] (ν : Measure X) (p : τ → ℝ)
     (hp : ∀ t, 0 ≤ p t) (a : τ → X → ℂ) (k e : ℝ)
     (h : diagBound ν p a (varianceWeight p a k e)) :
-    diagBound ν (fun t : {j // 0<p j}=>p t.1) (fun t=>a t.1)
-      (varianceWeight (fun t : {j // 0<p j}=>p t.1) (fun t=>a t.1) k e) := by
+    diagBound ν (fun t : {j // 0<p j}=>p t.val) (fun t=>a t.val)
+      (varianceWeight (fun t : {j // 0<p j}=>p t.val) (fun t=>a t.val) k e) := by
   intro f hf hb
-  have he : varianceWeight (fun t : {j // 0<p j}=>p t.1) (fun t=>a t.1) k e=
+  have he : varianceWeight (fun t : {j // 0<p j}=>p t.val) (fun t=>a t.val) k e=
       varianceWeight p a k e:=by
     funext x
     unfold varianceWeight pointVar WeakMeasureCore.pointwiseVariance
@@ -89,24 +89,24 @@ theorem std_row_self_charge (ν : Measure ℝ) [IsFiniteMeasure ν] (M lam ε : 
     rowNovelty ν M e e≤3*M^2*Real.sqrt (m8delta M)+4*M*Real.sqrt (2*lam) := by
   classical
   let T : Type:={t : τ // 0<p t}
-  let P : T→ℝ:=fun t=>p t.1
-  let Q : T→ι→ℝ:=fun t=>q t.1
-  let S : T→ι→ℝ:=fun t=>s t.1
-  have hP : ∀ t,0<P t:=fun t=>t.2
+  let P : T→ℝ:=fun t=>p t.val
+  let Q : T→ι→ℝ:=fun t=>q t.val
+  let S : T→ι→ℝ:=fun t=>s t.val
+  have hP : ∀ t,0<P t:=fun t=>t.property
   have hP1 : ∑ t,P t=1:=(sum_positive_support p h.pnon p (fun _ h=>h)).trans h.psum
   have hprim (t : T) : diagBound ν (Q t) (fun i=>χ (S t i))
       (diagWeight (Q t) (fun i=>χ (S t i)) (lam/M) ε):=by
-    have hh:=h.primitive t.1
-    rwa [unit_varianceWeight_eq _ _ _ _ (h.qsum t.1) (fun _ _=>χ_norm _ _)] at hh
+    have hh:=h.primitive t.val
+    rwa [unit_varianceWeight_eq _ _ _ _ (h.qsum t.val) (fun _ _=>χ_norm _ _)] at hh
   have hCov := support_diag ν p h.pnon (primitiveValues q s) (lam/M) ((e.level:ℝ)*ε) h.diag
-  have hFamily : (fun t : T=>primitiveValues q s t.1)=
+  have hFamily : (fun t : T=>primitiveValues q s t.val)=
       (fun t x=>((‖witnessMean (Q t) (S t) x‖^2:ℝ):ℂ)):=by
     funext t x
     unfold primitiveValues Q S
     push_cast
     rfl
-  change diagBound ν P (fun t=>primitiveValues q s t.1)
-    (varianceWeight P (fun t=>primitiveValues q s t.1) (lam/M) ((e.level:ℝ)*ε)) at hCov
+  change diagBound ν P (fun t=>primitiveValues q s t.val)
+    (varianceWeight P (fun t=>primitiveValues q s t.val) (lam/M) ((e.level:ℝ)*ε)) at hCov
   rw [hFamily] at hCov
   have hW : varianceWeight P (fun t x=>((‖witnessMean (Q t) (S t) x‖^2:ℝ):ℂ))
       (lam/M) ((e.level:ℝ)*ε)=
@@ -117,7 +117,7 @@ theorem std_row_self_charge (ν : Measure ℝ) [IsFiniteMeasure ν] (M lam ε : 
     rw [real_pointVar_eq P _ hP1 x]
   rw [hW] at hCov
   have hh:=actual_diagonal_self_charge ν P Q S (m8delta M) ε ((e.level:ℝ)*ε) lam M
-    hP hP1 hd hclip hε hε1 hlam hM hν (fun t=>h.qnon t.1) (fun t=>h.qsum t.1) hprim hCov
+    hP hP1 hd hclip hε hε1 hlam hM hν (fun t=>h.qnon t.val) (fun t=>h.qsum t.val) hprim hCov
   have hmean : meanMask P (fun t x=>‖witnessMean (Q t) (S t) x‖^2)=e.mask:=by
     funext x
     unfold meanMask weightedMaskMean P Q S

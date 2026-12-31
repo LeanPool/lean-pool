@@ -40,7 +40,7 @@ theorem exists_line_at_isolated_point
   obtain ⟨U, h, g, c, hUO, hg0⟩ := (hS.2.2 v).exists_ballChart hclosed.isOpen_compl hvO
     (R := 1) (by norm_num)
   let z : unitInterval → ℂ := fun t => ((t.val / 2 : ℝ) : ℂ)
-  have hzc : Continuous z := continuous_ofReal.comp (continuous_subtype_val.div_const 2)
+  have hzc : Continuous z := continuous_ofReal.comp (continuous_subtypeVal.div_const 2)
   have hz : ∀ t, z t ∈ ball (0 : ℂ) 1 := by
     intro t
     rw [mem_ball_zero_iff]

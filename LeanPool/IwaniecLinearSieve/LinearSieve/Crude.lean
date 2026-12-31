@@ -225,7 +225,7 @@ theorem pow_div_factorial_le_pow {X : ℝ} (hX : 0 ≤ X) (k : ℕ) :
   have hf : (0 : ℝ) < k.factorial := by exact_mod_cast k.factorial_pos
   have h := pow_div_factorial_le_exp _ hk'.le k
   rw [div_le_iff₀ hf] at h
-  rw [div_pow, mul_pow, ← exp_nat_mul, mul_one, div_le_div_iff₀ hf (by positivity)]
+  rw [div_pow, mul_pow, ← exp_natCast_mul, mul_one, div_le_div_iff₀ hf (by positivity)]
   calc X ^ k * k ^ k ≤ X ^ k * (exp k * k.factorial) := by gcongr
     _ = exp k * X ^ k * k.factorial := by ring
 

@@ -137,7 +137,7 @@ theorem infra_79_retraction_pair (P : SingleModelData K) :
   have hνR : ν ≤ #R.index := R.index_card.symm ▸ hνl
   obtain ⟨s, hs⟩ := Cardinal.le_mk_iff_exists_set.mp hνR
   let r : s → SystemArrow K oneVertexShape (P.scheme.asSystem hl.1 U)
-      (P.scheme.asSystem hl.1 B) := fun i => R.retr i.1
+      (P.scheme.asSystem hl.1 B) := fun i => R.retr i.val
   have hιs : #s ≤ ν := hs.le
   have hx : ∀ k, ∃ x, bU k = ⟨PUnit.unit, x⟩ := fun k => by
     generalize bU k = o
@@ -149,7 +149,7 @@ theorem infra_79_retraction_pair (P : SingleModelData K) :
     Set.range (ι.onVertex PUnit.unit)
   have hS0 : #S0 ≤ ν := Cardinal.mk_range_le.trans (P.scheme.vertex_card hν X PUnit.unit).le
   have hT0 : #T0 ≤ ν :=
-    Cardinal.mk_range_le.trans ((Cardinal.lt_aleph0_of_finite uIdx).le.trans hν0)
+    Cardinal.mk_range_le.trans ((Cardinal.mk_lt_aleph0 uIdx).le.trans hν0)
   let st : ℕ → Infra79Stage P hν hl.1 B U f := infra79StageSeq hν hνl r S0 T0
   obtain ⟨⟨h0A, h0V⟩, hstep⟩ := infra_79_stageSeq_spec hν hνl hιs r S0 T0 hS0 hT0
   have hmA : ∀ {a b : ℕ}, a ≤ b →
@@ -230,7 +230,7 @@ theorem infra_79_retraction_pair (P : SingleModelData K) :
     exact ⟨(lA 0).onVertex PUnit.unit z, (hlA' 0 z).trans hz⟩
   · have := R.almost_id a
     exact Finite.of_injective
-      (fun i => (⟨i.1.1, i.2⟩ : {j : R.index //
+      (fun i => (⟨i.val.val, i.property⟩ : {j : R.index //
         (R.retr j).onVertex a.1 (f.onVertex a.1 a.2) ≠ a.2}))
       (fun i j h => by
         apply Subtype.ext; apply Subtype.ext

@@ -83,6 +83,6 @@ theorem uniformContinuousOn_of_strip_translation_limit {S : Set ℂ} {f : ℂ �
   rw [uniformContinuousOn_iff_restrict] at hq ⊢
   change UniformContinuous (fun z : S => f z - (z : ℂ)) at hq
   change UniformContinuous (fun z : S => f z)
-  simpa only [sub_add_cancel] using hq.add uniformContinuous_subtype_val
+  simpa only [sub_add_cancel] using hq.add uniformContinuous_subtypeVal
 
 end FunctionTheory

@@ -34,7 +34,7 @@ theorem BandRegimeClassification (q : Fin 4 → CircleCoordinates)
           1 < P.q ∧ q' = FordRecursiveQuadruple P)
         (Xor
           (∃ K : DiamondParameter,
-            1 < K.1 ∧ q' = DiamondRecursiveQuadruple K)
+            1 < K.val ∧ q' = DiamondRecursiveQuadruple K)
           (Nonempty (BandOrderedGeneralConfiguration q'))) := by
 -- BODY
   classical

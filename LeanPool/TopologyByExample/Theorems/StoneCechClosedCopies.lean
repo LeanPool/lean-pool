@@ -83,7 +83,7 @@ theorem exists_closedEmbedding_of_infinite_isClosed {K : Set (Ultrafilter ℕ)}
   have hg : Continuous g := continuous_ultrafilter_extend p
   have hleft : (fun u ↦ (g u).val.map q) = id := by
     apply denseRange_pure.equalizer
-      ((continuous_map_nat q).comp (continuous_subtype_val.comp hg)) continuous_id
+      ((continuous_map_nat q).comp (continuous_subtypeVal.comp hg)) continuous_id
     funext n
     have hext := congrFun (ultrafilter_extend_extends p) n
     change g (pure n) = p n at hext

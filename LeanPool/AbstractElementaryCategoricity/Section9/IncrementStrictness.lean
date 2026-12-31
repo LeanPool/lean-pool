@@ -102,7 +102,7 @@ private theorem surjective_down_edge {W : WorkingScheme K S} {μ} {hμ : μ ∈ 
   intro y
   obtain ⟨x, hx⟩ := hs ((W.asSystem hμ Y).edge h y)
   let xs := fun _ : PUnit.{u+1} => (⟨w, x⟩ : Occurrence K S (W.asSystem hμ X))
-  have hb := (Cardinal.lt_aleph0_of_finite PUnit.{u+1}).trans_le (W.eligible_infinite μ hμ)
+  have hb := (Cardinal.mk_lt_aleph0 PUnit.{u+1}).trans_le (W.eligible_infinite μ hμ)
   obtain ⟨g, hg, hm⟩ := (W.diagram_iso X Y xs _ hb).1 (W.diagram_preserved X Y f hf xs hb hb)
   have hmatch : f.onVertex w x = g.onVertex w x := eq_of_heq (Sigma.mk.inj_iff.mp (hm PUnit.unit)).2
   obtain ⟨z, hz⟩ := (W.isStructIso_bijective X Y g hg v).2 y

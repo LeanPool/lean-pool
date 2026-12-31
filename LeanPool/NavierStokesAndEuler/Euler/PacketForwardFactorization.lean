@@ -107,7 +107,7 @@ private theorem homogeneous_unique (T : ℝ) (hT : 0 ≤ T)
   have he (a : ℝ → Space) (ha : ∀ t : Icc (0 : ℝ) T,
       HasDerivWithinAt a (G t (a t)) (Icc (0 : ℝ) T) t) : a t=E.solution 0 (a 0) t :=
     E.solution_unique 0 (a 0) a
-      (fun s => by simpa only [ContinuousMap.zero_apply,add_zero] using ha s) rfl t
+      (fun s => by simpa only [zero_apply,add_zero] using ha s) rfl t
   rw [he f hf,he g hg,h0]
 
 theorem vector_initial (δ : ℝ) (hδ : 0 < δ) (ξ : U)

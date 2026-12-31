@@ -59,16 +59,16 @@ variable {d : ℕ}
 def responseCellMuSystem {U : Set (Vec d)} {k : ℕ}
     (hvol : 0 < (volume U).toReal)
     (a : {a : CoeffField d // AEEQuantitativeEllipticSlice U k a}) :
-    AEEMuOperatorSystemData U a.1 :=
+    AEEMuOperatorSystemData U a.val :=
   (PotentialSolenoidalL2Data.ofSubmoduleClosures U).toAEEMuOperatorSystemData
-    (AEEMuCoeffOperatorData.ofIsAEEllipticFieldOn a.2 hvol)
+    (AEEMuCoeffOperatorData.ofIsAEEllipticFieldOn a.property hvol)
 
 /-- The Hilbert realization of `responseCellMuSystem`. -/
 @[expose]
 def responseCellMuHilbert {U : Set (Vec d)} [IsFiniteMeasure (volumeMeasureOn U)] {k : ℕ}
     (hvol : 0 < (volume U).toReal)
     (a : {a : CoeffField d // AEEQuantitativeEllipticSlice U k a}) :
-    MuHilbertRealization U a.1 :=
+    MuHilbertRealization U a.val :=
   (responseCellMuSystem hvol a).toMuHilbertRealization
 
 /-- The carrier slice datum at a parameter. -/
@@ -103,7 +103,7 @@ theorem responseCellMuCandidate_sub_constant_mem
       (responseCellMuHilbert hvol a).correctionSpace.correctionSpace := by
   rw [correctionSpace_responseCellMuHilbert, constantField_responseCellMuHilbert,
     Selection.cellMuCandidate, add_sub_cancel_left]
-  exact (canonicalMuCorrectionGeneratorEmbedding U Y).2
+  exact (canonicalMuCorrectionGeneratorEmbedding U Y).property
 
 theorem quadraticEnergy_responseCellMuCandidate
     {U : Set (Vec d)} [IsFiniteMeasure (volumeMeasureOn U)] {k : ℕ}
@@ -112,7 +112,7 @@ theorem quadraticEnergy_responseCellMuCandidate
     (Y : canonicalMuBlockCorrectionGeneratorSubmodule U) :
     quadraticEnergy (responseCellMuHilbert hvol a).energyBilin
         (Selection.cellMuCandidate P0 Y) =
-      blockEnergyAverage U a.1 (canonicalMuGeneratorAffineField (U := U) P0 Y) := by
+      blockEnergyAverage U a.val (canonicalMuGeneratorAffineField (U := U) P0 Y) := by
   have hsplit := canonicalMuGeneratorAffineField_hilbert_eq_const_add (U := U) P0 Y
   rw [Selection.cellMuCandidate, ← hsplit]
   simpa [responseCellMuHilbert, responseCellMuSystem,
@@ -127,7 +127,7 @@ theorem responseMu_eq_quadraticEnergy_minimizer
     {U : Set (Vec d)} [IsFiniteMeasure (volumeMeasureOn U)] {k : ℕ}
     (hvol : 0 < (volume U).toReal)
     (a : {a : CoeffField d // AEEQuantitativeEllipticSlice U k a}) (P0 : BlockVec d) :
-    Mu U P0 a.1 = quadraticEnergy (responseCellMuHilbert hvol a).energyBilin
+    Mu U P0 a.val = quadraticEnergy (responseCellMuHilbert hvol a).energyBilin
       ((responseCellMuHilbert hvol a).minimizerMap P0) := by
   let ξ : ℕ → canonicalMuBlockCorrectionGeneratorSubmodule U :=
     TopologicalSpace.denseSeq _
@@ -158,13 +158,13 @@ theorem responseMu_eq_quadraticEnergy_minimizer
   have hmu := Annealed.mu_eq_iInf_energy_for_responseSelection hvol k a P0
   have henergy : ∀ n : ℕ,
       quadraticEnergy H.energyBilin (Selection.cellMuCandidate P0 (ξ n)) =
-        blockEnergyAverage U a.1
+        blockEnergyAverage U a.val
           (canonicalMuGeneratorAffineField (U := U) P0 (ξ n)) := by
     intro n
     exact quadraticEnergy_responseCellMuCandidate hvol a P0 (ξ n)
-  have hMuCandidate : Mu U P0 a.1 = H.muCandidate P0 := by
+  have hMuCandidate : Mu U P0 a.val = H.muCandidate P0 := by
     calc
-      Mu U P0 a.1 = ⨅ n : ℕ, blockEnergyAverage U a.1
+      Mu U P0 a.val = ⨅ n : ℕ, blockEnergyAverage U a.val
           (canonicalMuGeneratorAffineField (U := U) P0 (ξ n)) := by simpa [ξ] using hmu
       _ = ⨅ n : ℕ, quadraticEnergy H.energyBilin
           (Selection.cellMuCandidate P0 (ξ n)) := (iInf_congr henergy).symm
@@ -414,7 +414,7 @@ theorem energyBilin_responseCellMuCandidate_eq_blockPairingAverage
     (Z : canonicalMuBlockCorrectionGeneratorSubmodule U) :
     (responseCellMuHilbert hvol a).energyBilin
         (toHilbertBlockL2OfBlockField (U := U) hY) (Selection.cellMuCandidate P0 Z) =
-      blockPairingAverage U a.1 (canonicalMuGeneratorAffineField (U := U) P0 Z) Y := by
+      blockPairingAverage U a.val (canonicalMuGeneratorAffineField (U := U) P0 Z) Y := by
   rw [Selection.cellMuCandidate,
     ← canonicalMuGeneratorAffineField_hilbert_eq_const_add (U := U) P0 Z]
   simpa [responseCellMuHilbert, responseCellMuSystem,
@@ -595,14 +595,18 @@ theorem ae_toFullBlockVec_canonicalOptimizerBlockState
         [Book.Ch02.doubledMuMinimizer_negLeft_eq_canonicalGradient U aU p q hX]
         with x hx
       change (canonicalOptimizerBlockState U aU p q x).1 i = _
-      rw [canonicalOptimizerBlockState, ← hx]
+      rw [canonicalOptimizerBlockState]
+      dsimp only
+      rw [← hx]
       rfl
   | inr i =>
       filter_upwards
         [Book.Ch02.doubledMuMinimizer_neg_left_extracts_canonicalMaximizerFlux U aU p q hX]
         with x hx
       change (canonicalOptimizerBlockState U aU p q x).2 i = _
-      rw [canonicalOptimizerBlockState, ← hx]
+      rw [canonicalOptimizerBlockState]
+      dsimp only
+      rw [← hx]
       rfl
 
 /-- Weighted coordinates of the canonical optimizer are the sum of an inner-product readout and

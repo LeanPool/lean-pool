@@ -210,7 +210,7 @@ theorem isNullHomotopicOArc_image_u {F : Set Shat} (h : IsNullHomotopicOArc F) :
   refine ⟨φ.trans (eShat.image F), eShat c, trivial,
     ⟨fun p ↦ eShat (H p), eShat.continuous.comp H.continuous⟩,
     fun _ ↦ trivial, fun x ↦ ?_, fun x ↦ ?_⟩
-  · change eShat (H (x, 0)) = eShat (φ x).1
+  · change eShat (H (x, 0)) = eShat (φ x).val
     rw [h0]; rfl
   · change eShat (H (x, 1)) = eShat c
     rw [h1]; rfl

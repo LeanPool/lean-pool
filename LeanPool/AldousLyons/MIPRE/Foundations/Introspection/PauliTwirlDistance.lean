@@ -64,7 +64,7 @@ theorem averageX_eq_unitaryTwirl (S : Submodule F (Fin n → F))
     (M : Matrix (Fin n → F) (Fin n → F) 𝒜) :
     open scoped Classical in
     averageX S M = unitaryTwirl (fun _ : S => (Fintype.card S : ℝ)⁻¹)
-      (fun v => smulKron 1 (wX v.1)) M := by
+      (fun v => smulKron 1 (wX v.val)) M := by
   classical
   simp only [averageX, unitaryTwirl, ← Finset.smul_sum, star_smulKron_one_wX,
     Complex.ofReal_inv, Complex.ofReal_natCast]
@@ -87,7 +87,7 @@ theorem pauli_twirl_dist_le [PartialOrder 𝒜] [StarOrderedRing 𝒜] [StarProp
           (M.op a * smulKron 1 (wZ v) - smulKron 1 (wZ v) * M.op a)) +
       4 * ((Fintype.card L.ker : ℝ)⁻¹ * ∑ v : L.ker, ∑ a,
         (Ξ.reg (Fin n → F)).stateSqNorm
-          (M.op a * smulKron 1 (wX v.1) - smulKron 1 (wX v.1) * M.op a)) := by
+          (M.op a * smulKron 1 (wX v.val) - smulKron 1 (wX v.val) * M.op a)) := by
   classical
   have h := composed_twirl_dist_le (Ξ.reg (Fin n → F))
     (fun _ : Fin n → F => (Fintype.card (Fin n → F) : ℝ)⁻¹)
@@ -97,14 +97,14 @@ theorem pauli_twirl_dist_le [PartialOrder 𝒜] [StarOrderedRing 𝒜] [StarProp
         exact mul_inv_cancel₀ (Nat.cast_ne_zero.mpr Fintype.card_ne_zero))
     (by simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
         exact mul_inv_cancel₀ (Nat.cast_ne_zero.mpr Fintype.card_ne_zero)) M
-    (fun v => smulKron 1 (wZ v)) (fun v : L.ker => smulKron 1 (wX v.1))
-    (fun v : L.ker => smulKron (1 : ℬ) (wX v.1))
+    (fun v => smulKron 1 (wZ v)) (fun v : L.ker => smulKron 1 (wX v.val))
+    (fun v : L.ker => smulKron (1 : ℬ) (wX v.val))
     (fun v => star_smulKron_one_wZ v)
     (fun v => smulKron_one_mul_self (wZ_mul_self v))
-    (fun v => star_smulKron_one_wX v.1)
-    (fun v => smulKron_one_mul_self (wX_mul_self v.1))
-    (fun v => by rw [star_smulKron_one_wX, smulKron_one_mul_self (wX_mul_self v.1)])
-    (fun v => reg_wX_mirror Ξ v.1)
+    (fun v => star_smulKron_one_wX v.val)
+    (fun v => smulKron_one_mul_self (wX_mul_self v.val))
+    (fun v => by rw [star_smulKron_one_wX, smulKron_one_mul_self (wX_mul_self v.val)])
+    (fun v => reg_wX_mirror Ξ v.val)
   simpa only [← dephaseZ_eq_unitaryTwirl, ← averageX_eq_unitaryTwirl, ← Finset.mul_sum] using h
 
 omit [StarModule ℂ 𝒜] [StarModule ℂ ℬ] in
@@ -139,12 +139,12 @@ theorem kernel_commutator_parseval (L : (Fin n → F) →ₗ[F] (Fin n → F))
     (∑ y : Fin n → F, Ψ.stateSqNorm
       (M * smulKron 1 (synOf wX (CL.lperp L) y) - smulKron 1 (synOf wX (CL.lperp L) y) * M)) =
     (Fintype.card L.ker : ℝ)⁻¹ * ∑ v : L.ker,
-      Ψ.stateSqNorm (M * smulKron 1 (wX v.1) - smulKron 1 (wX v.1) * M) := by
+      Ψ.stateSqNorm (M * smulKron 1 (wX v.val) - smulKron 1 (wX v.val) * M) := by
   classical
   have h := linear_measurement_commutator_parseval wX (CL.lperp L) Ψ M
   let e : CL.perp (CL.lperp L).ker ≃ L.ker :=
-    { toFun v := ⟨v.1, by simpa only [CL.ker_lperp, CL.perp_perp] using v.2⟩
-      invFun v := ⟨v.1, by simpa only [CL.ker_lperp, CL.perp_perp] using v.2⟩
+    { toFun v := ⟨v.val, by simpa only [CL.ker_lperp, CL.perp_perp] using v.property⟩
+      invFun v := ⟨v.val, by simpa only [CL.ker_lperp, CL.perp_perp] using v.property⟩
       left_inv _ := rfl
       right_inv _ := rfl }
   refine h.trans ?_
@@ -168,7 +168,7 @@ theorem pauli_twirl_readout_dist_le [PartialOrder 𝒜] [StarOrderedRing 𝒜] [
   rw [Finset.sum_comm (f := fun a v : _ => (Ξ.reg (Fin n → F)).stateSqNorm
       (M.op a * smulKron 1 (wZ v) - smulKron 1 (wZ v) * M.op a)),
     Finset.sum_comm (f := fun a (v : L.ker) => (Ξ.reg (Fin n → F)).stateSqNorm
-      (M.op a * smulKron 1 (wX v.1) - smulKron 1 (wX v.1) * M.op a))]
+      (M.op a * smulKron 1 (wX v.val) - smulKron 1 (wX v.val) * M.op a))]
   exact pauli_twirl_dist_le L Ξ M
 
 end MIPRE.Introspection

@@ -8,6 +8,7 @@ Authors: OpenAI
 module
 
 public import LeanPool.BealConjecture.QuarticCube.Common
+import Mathlib.Algebra.Order.Ring.Abs
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Positivity

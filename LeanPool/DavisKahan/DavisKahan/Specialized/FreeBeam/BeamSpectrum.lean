@@ -582,12 +582,9 @@ theorem exists_characteristic_of_eigen {lam : ℝ} (hlam : 0 < lam)
   obtain ⟨c, d, hcd⟩ := eq_affine_add_secondPrimitive_of_forall_integral_bumpD2
     (Lp.memLp _) ((Lp.memLp _).const_mul ((lam : ℂ))) hw2
   -- continuous representatives
-  have hKsm : ∀ t, secondPrimitive (fun s => (lam : ℂ) * xfn s) t
-      = (lam : ℂ) * secondPrimitive xfn t := by
-    intro t
-    have h1 : (fun s => (lam : ℂ) * xfn s) = (lam : ℂ) • xfn := rfl
-    rw [h1, secondPrimitive_smul]
-    rfl
+  have hKsm (t : ℝ) : secondPrimitive (fun s => (lam : ℂ) * xfn s) t
+      = (lam : ℂ) * secondPrimitive xfn t :=
+    congrFun (secondPrimitive_smul (lam : ℂ) xfn) t
   set ubar : ℝ → ℂ := fun t => a + b * (t : ℂ) + secondPrimitive wfn t with hubar
   set wbar : ℝ → ℂ := fun t => c + d * (t : ℂ) + (lam : ℂ) * secondPrimitive xfn t
     with hwbar
@@ -1007,7 +1004,7 @@ theorem exists_eigenvector_of_mem_realSpectrum_beamOperator {lam : ℝ}
   refine hlam ⟨R * S, ?_, ?_⟩
   · -- left inverse on the domain
     intro x
-    have hxdom : (x : BeamL2) ∈ beamOperator.domain := x.2
+    have hxdom : (x : BeamL2) ∈ beamOperator.domain := x.property
     have hz := Abstract.R_inversePartialMap_apply R
       beamCoerciveFormData.resolvent_injective x
     set z : BeamL2 := beamShiftedFormData.shiftedOperator x with hzdef

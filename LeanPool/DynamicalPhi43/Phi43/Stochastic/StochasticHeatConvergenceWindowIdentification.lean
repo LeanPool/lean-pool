@@ -107,12 +107,12 @@ private theorem ae_eqOn_of_continuous {Ω : Type*} [MeasurableSpace Ω] {P : Mea
     ∀ᵐ ω ∂P, Set.EqOn (X ω) (Y ω) U := by
   obtain ⟨D, hDc, hDd⟩ := TopologicalSpace.exists_countable_dense U
   let _ : Countable D := hDc.to_subtype
-  have hD : ∀ᵐ ω ∂P, ∀ z : D, X ω z.1.1 = Y ω z.1.1 :=
-    ae_all_iff.2 fun z => hpt z.1.1 z.1.2
+  have hD : ∀ᵐ ω ∂P, ∀ z : D, X ω z.val.val = Y ω z.val.val :=
+    ae_all_iff.2 fun z => hpt z.val.val z.val.property
   filter_upwards [hX, hY, hD] with ω hx hy hω
   have heq : (fun z : U => X ω z) = fun z : U => Y ω z :=
-    hDd.denseRange_val.equalizer (hx.comp continuous_subtype_val)
-      (hy.comp continuous_subtype_val) (funext hω)
+    hDd.denseRange_subtypeVal.equalizer (hx.comp continuous_subtypeVal)
+      (hy.comp continuous_subtypeVal) (funext hω)
   intro z hz
   exact congrFun heq ⟨z, hz⟩
 

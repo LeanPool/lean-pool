@@ -46,4 +46,11 @@ theorem forall_fin_of_balanced_check {N depth : ℕ} (hN : N ≤ 2 ^ depth) (f :
     (start := 0) (j := r.val) checked (lt_of_lt_of_le r.isLt hN)
   simpa only [Nat.zero_add,dite_eq_left r.isLt] using h
 
+/-- Decide a statement about all residues by a scan of logarithmic depth. The recursion depth of
+the usual decision procedure grows with `N` and exceeds the kernel's limit beyond about 2000. -/
+theorem forall_fin_of_balanced_decide {N : ℕ} {p : Fin N → Prop} [DecidablePred p] (depth : ℕ)
+    (hN : N ≤ 2 ^ depth) (checked : balancedFinCheck (fun r ↦ decide (p r)) depth = true) :
+    ∀ r, p r :=
+  fun r ↦ of_decide_eq_true (forall_fin_of_balanced_check hN _ checked r)
+
 end Freely290

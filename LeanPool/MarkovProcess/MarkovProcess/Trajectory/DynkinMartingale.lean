@@ -328,7 +328,7 @@ theorem IsFellerKernelSemigroup.martingale_dynkinProcess (hFeller : P.IsFellerKe
     Martingale (hFeller.dynkinProcess f)
       (ContinuousPath.canonicalFiltration (alpha := alpha))
       (IsConservative.continuousProcess P hP x) := by
-  refine ⟨hFeller.adapted_dynkinProcess f, fun s t hst ↦ ?_⟩
+  refine ⟨hFeller.adapted_dynkinProcess f, fun {s t} hst ↦ ?_⟩
   have hdecomp : hFeller.dynkinProcess f t =
       (fun omega : ContinuousPath alpha ↦
           hFeller.dynkinProcess f s omega - (f : C₀(alpha, ℝ)) (omega s)) +

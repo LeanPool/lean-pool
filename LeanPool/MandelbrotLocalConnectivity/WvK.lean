@@ -227,8 +227,8 @@ lemma sq_split {m σ : ℝ≥0∞} {η t : ℝ} (hη : 0 < η) (ht : 0 < t) :
   rw [← ENNReal.ofReal_coe_nnreal (p := m), ← ENNReal.ofReal_coe_nnreal (p := σ)]
   obtain ⟨x, hx⟩ : ∃ x : ℝ, x = m := ⟨_, rfl⟩
   obtain ⟨z, hz⟩ : ∃ z : ℝ, z = σ := ⟨_, rfl⟩
-  have a1 : 0 ≤ x := hx ▸ m.2
-  have a2 : 0 ≤ z := hz ▸ σ.2
+  have a1 : 0 ≤ x := hx ▸ m.val_nonneg
+  have a2 : 0 ≤ z := hz ▸ σ.val_nonneg
   rw [← hx, ← hz]
   rw [← ENNReal.ofReal_mul hη.le, ← ENNReal.ofReal_add a1 (by positivity), ←
     ENNReal.ofReal_pow (by positivity), ← ENNReal.ofReal_pow a1, ← ENNReal.ofReal_pow a2, ←

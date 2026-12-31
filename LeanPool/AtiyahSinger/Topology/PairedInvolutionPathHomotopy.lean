@@ -57,6 +57,20 @@ private theorem jointlyContinuous_comp {U W : Type*}
   ⟨hf.1.comp ((c.continuous.comp continuous_fst).prodMk continuous_snd),
     hf.2.comp ((c.continuous.comp continuous_fst).prodMk continuous_snd)⟩
 
+private theorem jointlyContinuous_trans_const {U W : Type*}
+    [NormedAddCommGroup U] [NormedSpace ℂ U] [FiniteDimensional ℂ U]
+    [NormedAddCommGroup W] [NormedSpace ℂ W] [FiniteDimensional ℂ W]
+    (dA : U ≃ₗ[ℂ] U) (dB : W ≃ₗ[ℂ] W)
+    (f : I × I → U ≃ₗ[ℂ] W) (hf : JointlyContinuous f) :
+    JointlyContinuous (fun x ↦ dA.trans ((f x).trans dB)) := by
+  constructor
+  · exact dB.toLinearMap.continuous_of_finiteDimensional.comp
+      (hf.1.comp (continuous_fst.prodMk
+        (dA.toLinearMap.continuous_of_finiteDimensional.comp continuous_snd)))
+  · exact dA.symm.toLinearMap.continuous_of_finiteDimensional.comp
+      (hf.2.comp (continuous_fst.prodMk
+        (dB.symm.toLinearMap.continuous_of_finiteDimensional.comp continuous_snd)))
+
 -- Ordinary block rotations are invertible at every angle, on each actual finite fiber.
 private def blockRotation (m : ℕ) (a : ℝ) :
     ((Fin m → ℂ) × (Fin m → ℂ)) ≃ₗ[ℂ] ((Fin m → ℂ) × (Fin m → ℂ)) :=
@@ -139,12 +153,12 @@ private theorem exists_pairedPath_join {U W : Type*}
   have hhc : JointlyContinuous h := by
     constructor
     · have hc := continuous_if_le
-        (continuous_subtype_val.comp continuous_fst.fst) continuous_const
+        (continuous_subtypeVal.comp continuous_fst.fst) continuous_const
         hfc.1.continuousOn hgc.1.continuousOn
         (fun z hz ↦ congrArg (fun j : L ↦ j z.2) (hseam z.1.1 z.1.2 hz))
       exact hc.congr (fun z ↦ by dsimp [h]; split_ifs <;> rfl)
     · have hc := continuous_if_le
-        (continuous_subtype_val.comp continuous_fst.fst) continuous_const
+        (continuous_subtypeVal.comp continuous_fst.fst) continuous_const
         hfc.2.continuousOn hgc.2.continuousOn
         (fun z hz ↦ congrArg (fun j : L ↦ j.symm z.2) (hseam z.1.1 z.1.2 hz))
       exact hc.congr (fun z ↦ by dsimp [h]; split_ifs <;> rfl)
@@ -234,10 +248,10 @@ private theorem rotationSquare_bottom {r q : ℕ}
 
 private def intervalBlend (s x y : I) : I := ⟨(1 - (s : ℝ)) * x + (s : ℝ) * y, by
   constructor
-  · exact add_nonneg (mul_nonneg (sub_nonneg.mpr s.2.2) x.2.1)
-      (mul_nonneg s.2.1 y.2.1)
-  · nlinarith [mul_nonneg (sub_nonneg.mpr s.2.2) (sub_nonneg.mpr x.2.2),
-      mul_nonneg s.2.1 (sub_nonneg.mpr y.2.2)]⟩
+  · exact add_nonneg (mul_nonneg (sub_nonneg.mpr s.property.2) x.property.1)
+      (mul_nonneg s.property.1 y.property.1)
+  · nlinarith [mul_nonneg (sub_nonneg.mpr s.property.2) (sub_nonneg.mpr x.property.2),
+      mul_nonneg s.property.1 (sub_nonneg.mpr y.property.2)]⟩
 
 private theorem continuous_intervalBlend :
     Continuous (fun z : I × I × I ↦ intervalBlend z.1 z.2.1 z.2.2) := by
@@ -335,14 +349,8 @@ theorem exists_paired_involution_path_homotopy {r q : ℕ}
   let dA : (U × U) ≃ₗ[ℂ] (U × U) := A.prodCongr (LinearEquiv.refl ℂ U)
   let dB : (W × W) ≃ₗ[ℂ] (W × W) := B.prodCongr (LinearEquiv.refl ℂ W)
   let twist (e : L) : L := dA.trans (e.trans dB)
-  have htwist (f : I × I → L) (hf : good f) : good (fun x ↦ twist (f x)) := by
-    constructor
-    · exact dB.toLinearMap.continuous_of_finiteDimensional.comp
-        (hf.1.comp (continuous_fst.prodMk
-          (dA.toLinearMap.continuous_of_finiteDimensional.comp continuous_snd)))
-    · exact dA.symm.toLinearMap.continuous_of_finiteDimensional.comp
-        (hf.2.comp (continuous_fst.prodMk
-          (dB.symm.toLinearMap.continuous_of_finiteDimensional.comp continuous_snd)))
+  have htwist (f : I × I → L) (hf : good f) : good (fun x ↦ twist (f x)) :=
+    jointlyContinuous_trans_const dA dB f hf
   have hdiag := jointlyContinuous_diagonal p
   -- This square interpolates between a diagonal path and its block interchange.
   let F := rotationSquare p
@@ -406,11 +414,7 @@ theorem exists_paired_involution_path_homotopy {r q : ℕ}
     ((p.linearEquiv (intervalBlend x.1 (unitInterval.symm x.2) (a x.2))).prodCongr
       (p.linearEquiv (intervalBlend x.1 x.2 (b x.2))))
   have hJc : good J := by
-    exact htwist
-      (fun x : I × I ↦
-        (p.linearEquiv (intervalBlend x.1 (unitInterval.symm x.2) (a x.2))).prodCongr
-          (p.linearEquiv (intervalBlend x.1 x.2 (b x.2))))
-      (hdiag
+    refine htwist _ (hdiag
       ⟨fun x ↦ intervalBlend x.1 (unitInterval.symm x.2) (a x.2),
         continuous_intervalBlend.comp (continuous_fst.prodMk
           ((unitInterval.continuous_symm.comp continuous_snd).prodMk
@@ -420,9 +424,7 @@ theorem exists_paired_involution_path_homotopy {r q : ℕ}
           (continuous_snd.prodMk (b.continuous.comp continuous_snd)))⟩)
   let K (x : I × I) : L := twist (F (intervalBlend x.1 (u x.2) x.2, intervalBlend x.1 (v x.2) 1))
   have hKc : good K := by
-    exact htwist
-      (fun x : I × I ↦ F (intervalBlend x.1 (u x.2) x.2, intervalBlend x.1 (v x.2) 1))
-      (jointlyContinuous_comp F hFc
+    refine htwist _ (jointlyContinuous_comp F hFc
       ⟨fun x ↦ (intervalBlend x.1 (u x.2) x.2, intervalBlend x.1 (v x.2) 1),
         (continuous_intervalBlend.comp (continuous_fst.prodMk
           ((u.continuous.comp continuous_snd).prodMk continuous_snd))).prodMk
@@ -473,10 +475,8 @@ theorem exists_paired_involution_path_homotopy {r q : ℕ}
     Real.pi / 2 * ((1 - (x.1 : ℝ)) * x.2 + (x.1 : ℝ) / 2)
   let N (x : I × I) : L := S (angle x)
   have hNc : good N := by
-    exact htwist
-      (fun x : I × I ↦ (blockRotation r (-angle x)).trans
-        (((p.linearEquiv 1).prodCongr (p.linearEquiv 0)).trans (blockRotation q (angle x))))
-      (jointlyContinuous_rotate (fun _ : I × I ↦ (p.linearEquiv 1).prodCongr (p.linearEquiv 0))
+    refine htwist _ (jointlyContinuous_rotate
+      (fun _ : I × I ↦ (p.linearEquiv 1).prodCongr (p.linearEquiv 0))
         (hdiag ⟨fun _ ↦ 1, continuous_const⟩ ⟨fun _ ↦ 0, continuous_const⟩)
         ⟨angle, by dsimp [angle]; fun_prop⟩)
   have hNs : sewing N := by

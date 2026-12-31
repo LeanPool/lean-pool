@@ -38,7 +38,7 @@ theorem lem_slices.admissible_heights {n : ℕ} [NeZero n] (P : Problem)
     {t : ℝ | ϑ₀ {x | (x : Fin n → ℝ) 0 = t} ≠ 0}.Countable ∧
       Dense {t : ℝ | ϑ₀ {x | (x : Fin n → ℝ) 0 = t} = 0} := by
   have hmeas : Measurable fun x : ↥(P.carrier Ω) => (x : Fin n → ℝ) 0 :=
-    (measurable_pi_apply 0).comp measurable_subtype_coe
+    (measurable_pi_apply 0).comp measurable_subtypeVal
   have hcount : {t : ℝ | ϑ₀ {x | (x : Fin n → ℝ) 0 = t} ≠ 0}.Countable := by
     have h := Measure.countable_meas_pos_of_disjoint_iUnion (μ := ϑ₀)
       (As := fun t : ℝ => {x : ↥(P.carrier Ω) | (x : Fin n → ℝ) 0 = t})

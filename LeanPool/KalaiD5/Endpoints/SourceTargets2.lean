@@ -42,7 +42,7 @@ variable {E : Type*} [AddCommGroup E] [Module ℝ E] {X : Set E}
 private theorem facet_nonempty_ne (hfull : FullDim X) (h5 : finrank ℝ E = 5) {G : Face X}
     (hG : G.rank = 5) : (G : Set E).Nonempty ∧ (G : Set E) ≠ X := by
   have hne : (G : Set E).Nonempty := by
-    rw [nonempty_iff_ne_empty, Ne, ← Face.rank_eq_zero_iff, hG]
+    rw [← ne_empty_iff_nonempty, Ne, ← Face.rank_eq_zero_iff, hG]
     omega
   refine ⟨hne, fun h ↦ ?_⟩
   have := Face.rank_eq_finrank_vectorSpan_add_one G hne
@@ -58,7 +58,7 @@ private theorem extremePoints_subset_of_le {K L : Face X} (h : K ≤ L) :
 /-- Two members of one antipodal pair are equal or antipodal. -/
 private theorem coe_eq_or_eq_neg {k : ℕ} {G H : {G : Face X // G.rank = k}}
     (h : Quotient.mk (antipodalSetoid X k) G = Quotient.mk _ H) :
-    (G.1 : Set E) = H.1 ∨ (G.1 : Set E) = -(H.1 : Set E) :=
+    (G.val : Set E) = H.val ∨ (G.val : Set E) = -(H.val : Set E) :=
   Quotient.exact h.symm
 
 /-- If lifts `Y'` of `{Y, -Y}` and `G'` of `{G, -G}` satisfy `Y' ⊆ G'`, then `Y ⊆ G` or
@@ -66,9 +66,9 @@ private theorem coe_eq_or_eq_neg {k : ℕ} {G H : {G : Face X // G.rank = k}}
 private theorem subset_or_neg_subset {k l : ℕ} {Y Y' : {Y : Face X // Y.rank = k}}
     {G G' : {G : Face X // G.rank = l}}
     (hY : Quotient.mk (antipodalSetoid X k) Y' = Quotient.mk _ Y)
-    (hG : Quotient.mk (antipodalSetoid X l) G' = Quotient.mk _ G) (h : Y'.1 ≤ G'.1) :
-    (Y.1 : Set E) ⊆ G.1 ∨ -(Y.1 : Set E) ⊆ G.1 := by
-  change (Y'.1 : Set E) ⊆ G'.1 at h
+    (hG : Quotient.mk (antipodalSetoid X l) G' = Quotient.mk _ G) (h : Y'.val ≤ G'.val) :
+    (Y.val : Set E) ⊆ G.val ∨ -(Y.val : Set E) ⊆ G.val := by
+  change (Y'.val : Set E) ⊆ G'.val at h
   rcases coe_eq_or_eq_neg hY with hY | hY <;> rcases coe_eq_or_eq_neg hG with hG | hG <;>
     rw [hY, hG] at h
   · exact Or.inl h
@@ -81,11 +81,12 @@ namespace CentralAt
 /-- The antipode `-G` of a face of rank `k` of a set centred at `0`. -/
 private def negRk (hc : CentralAt 0 X) {k : ℕ} (G : {G : Face X // G.rank = k}) :
     {G : Face X // G.rank = k} :=
-  ⟨⟨-(G.1 : Set E), hc.isFaceOf_neg G.1.isFaceOf⟩, (Face.rank_eq_of_coe_eq_neg rfl).trans G.2⟩
+  ⟨⟨-(G.val : Set E), hc.isFaceOf_neg G.val.isFaceOf⟩,
+      (Face.rank_eq_of_coe_eq_neg rfl).trans G.property⟩
 
 @[simp]
 private theorem coe_negRk (hc : CentralAt 0 X) {k : ℕ} (G : {G : Face X // G.rank = k}) :
-    ((negRk hc G).1 : Set E) = -(G.1 : Set E) :=
+    ((negRk hc G).val : Set E) = -(G.val : Set E) :=
   rfl
 
 private theorem mk_negRk (hc : CentralAt 0 X) {k : ℕ} (G : {G : Face X // G.rank = k}) :
@@ -106,50 +107,51 @@ private theorem not_subset_neg (hc : CentralAt 0 X) (hfull : FullDim X) (h5 : fi
 lift of `ρ`. -/
 def nodesOf (ρ : AntipodalPairs X 4) : Set (AntipodalPairs X 5) :=
   {π | ∃ Y : {Y : Face X // Y.rank = 4}, Quotient.mk _ Y = ρ ∧
-    ∃ G : {G : Face X // G.rank = 5}, Quotient.mk _ G = π ∧ Y.1 ≤ G.1}
+    ∃ G : {G : Face X // G.rank = 5}, Quotient.mk _ G = π ∧ Y.val ≤ G.val}
 
 /-- Cnt in diamond, ridge neighbours (a): a ridge `Y` lies in exactly two facets
 `G ≠ H`, and `H ≠ -G`. -/
 private theorem exists_two_facets (hX : PolytopeSet X) (hfull : FullDim X) (hc : CentralAt 0 X)
     (h5 : finrank ℝ E = 5) (Y : {Y : Face X // Y.rank = 4}) :
-    ∃ G H : {G : Face X // G.rank = 5}, Y.1 ≤ G.1 ∧ Y.1 ≤ H.1 ∧ H.1 ≠ G.1 ∧
-      (H.1 : Set E) ≠ -(G.1 : Set E) ∧ ∀ K : Face X, K.rank = 5 → Y.1 ≤ K → K = G.1 ∨ K = H.1 := by
+    ∃ G H : {G : Face X // G.rank = 5}, Y.val ≤ G.val ∧ Y.val ≤ H.val ∧ H.val ≠ G.val ∧
+      (H.val : Set E) ≠ -(G.val : Set E) ∧ ∀ K : Face X, K.rank = 5 → Y.val ≤ K → K = G.val ∨ K =
+          H.val := by
   have hdim : finrank ℝ (vectorSpan ℝ X) = 3 + 2 := by
     rw [← direction_affineSpan, hfull, AffineSubspace.direction_top, finrank_top, h5]
-  obtain ⟨G, -, -, -⟩ := Nat.card_eq_two_iff.1 (hX.natCard_facets_ge_ridge hdim Y.1 Y.2)
-  have hG : G.1.rank = 5 := G.2.2
-  have hY := Y.2
+  obtain ⟨G, -, -, -⟩ := Nat.card_eq_two_iff.1 (hX.natCard_facets_ge_ridge hdim Y.val Y.property)
+  have hG : G.val.rank = 5 := G.property.2
+  have hY := Y.property
   obtain ⟨H, ⟨hH, hYH, hHG⟩, huniq⟩ := existsUnique_ridge_neighbour hX hfull (by omega)
-    (F := G.1) (R := Y.1) (by omega) (by omega) G.2.1
-  refine ⟨⟨G.1, hG⟩, ⟨H, by omega⟩, G.2.1, hYH, hHG,
-    ridge_neighbour_ne_neg hc hfull (by omega) (hG.trans h5.symm) (by omega) G.2.1 hYH,
+    (F := G.val) (R := Y.val) (by omega) (by omega) G.property.1
+  refine ⟨⟨G.val, hG⟩, ⟨H, by omega⟩, G.property.1, hYH, hHG,
+    ridge_neighbour_ne_neg hc hfull (by omega) (hG.trans h5.symm) (by omega) G.property.1 hYH,
     fun K hK hYK ↦ ?_⟩
-  by_cases hKG : K = G.1
+  by_cases hKG : K = G.val
   · exact Or.inl hKG
   · exact Or.inr (huniq K ⟨by omega, hYK, hKG⟩)
 
 /-- The nodes of a ridge pair `{Y, -Y}` are the nodes of the two facets through `Y`. -/
 private theorem nodesOf_mk (hc : CentralAt 0 X) {Y : {Y : Face X // Y.rank = 4}}
-    {G H : {G : Face X // G.rank = 5}} (hYG : Y.1 ≤ G.1) (hYH : Y.1 ≤ H.1)
-    (hall : ∀ K : Face X, K.rank = 5 → Y.1 ≤ K → K = G.1 ∨ K = H.1) :
+    {G H : {G : Face X // G.rank = 5}} (hYG : Y.val ≤ G.val) (hYH : Y.val ≤ H.val)
+    (hall : ∀ K : Face X, K.rank = 5 → Y.val ≤ K → K = G.val ∨ K = H.val) :
     nodesOf (Quotient.mk _ Y) =
       {(Quotient.mk _ G : AntipodalPairs X 5), (Quotient.mk _ H : AntipodalPairs X 5)} := by
   ext π
   constructor
   · rintro ⟨Y', hY', K, rfl, hY'K⟩
     have key : ∀ K' : {G : Face X // G.rank = 5},
-        Quotient.mk (antipodalSetoid X 5) K' = Quotient.mk _ K → Y.1 ≤ K'.1 →
+        Quotient.mk (antipodalSetoid X 5) K' = Quotient.mk _ K → Y.val ≤ K'.val →
           (Quotient.mk _ K : AntipodalPairs X 5) ∈
             ({(Quotient.mk _ G : AntipodalPairs X 5), (Quotient.mk _ H : AntipodalPairs X 5)} :
               Set (AntipodalPairs X 5)) := by
       intro K' hK' hYK'
-      rcases hall K'.1 K'.2 hYK' with h | h
+      rcases hall K'.val K'.property hYK' with h | h
       · exact Or.inl (hK'.symm.trans (congrArg _ (Subtype.ext h)))
       · exact Or.inr (hK'.symm.trans (congrArg _ (Subtype.ext h)))
     rcases subset_or_neg_subset hY' rfl hY'K with h | h
     · exact key K rfl h
     · refine key (negRk hc K) (mk_negRk hc K) ?_
-      change (Y.1 : Set E) ⊆ -(K.1 : Set E)
+      change (Y.val : Set E) ⊆ -(K.val : Set E)
       simpa using neg_subset_neg.2 h
   · rintro (rfl | rfl)
     · exact ⟨Y, rfl, G, rfl, hYG⟩
@@ -211,7 +213,7 @@ private theorem eq_of_nodesOf_eq (hX : PolytopeSet X) (hfull : FullDim X) (hc : 
   obtain ⟨G, H, hY₁G, hY₁H, hHG, -, hall⟩ := exists_two_facets hX hfull hc h5 Y₁
   -- a lift `Z` of `ρ₂` contained in `G`
   obtain ⟨Z, hZ, hZG⟩ : ∃ Z : {Z : Face X // Z.rank = 4},
-      Quotient.mk (antipodalSetoid X 4) Z = Quotient.mk _ Y₂ ∧ Z.1 ≤ G.1 := by
+      Quotient.mk (antipodalSetoid X 4) Z = Quotient.mk _ Y₂ ∧ Z.val ≤ G.val := by
     have hG : Quotient.mk _ G ∈ nodesOf (Quotient.mk _ Y₁) := ⟨Y₁, rfl, G, rfl, hY₁G⟩
     rw [hN] at hG
     obtain ⟨Y', hY', G', hG', hY'G'⟩ := hG
@@ -220,33 +222,34 @@ private theorem eq_of_nodesOf_eq (hX : PolytopeSet X) (hfull : FullDim X) (hc : 
     · exact ⟨negRk hc Y₂, mk_negRk hc Y₂, h⟩
   have hZ5 := ncard_extremePoints_of_mem_selectedQP hX hfull hc h5 h18 h𝒜 hρ₂ Z hZ
   -- the other facet `K` through `Z`
-  have hG5 := G.2
-  have hZ4 := Z.2
-  obtain ⟨K, ⟨hK, hZK, hKG⟩, -⟩ := existsUnique_ridge_neighbour hX hfull (by omega) (F := G.1)
-    (R := Z.1) (by omega) (by omega) hZG
+  have hG5 := G.property
+  have hZ4 := Z.property
+  obtain ⟨K, ⟨hK, hZK, hKG⟩, -⟩ := existsUnique_ridge_neighbour hX hfull (by omega) (F := G.val)
+    (R := Z.val) (by omega) (by omega) hZG
   have hK5 : K.rank = 5 := by omega
   have hKN : Quotient.mk _ (⟨K, hK5⟩ : {G : Face X // G.rank = 5}) ∈
       nodesOf (Quotient.mk _ Y₁) := by
     rw [hN, ← hZ]
     exact ⟨Z, rfl, ⟨K, hK5⟩, rfl, hZK⟩
   obtain ⟨Y', hY', K', hK', hY'K'⟩ := hKN
-  have hZY : Z.1 = Y₁.1 := by
-    refine eq_of_le_inter hX hfull hc h5 h18 Y₁.2 Z.2 hY₁5 hZ5 G.2 H.2 hY₁G hY₁H hHG.symm hZG
+  have hZY : Z.val = Y₁.val := by
+    refine eq_of_le_inter hX hfull hc h5 h18 Y₁.property Z.property hY₁5 hZ5 G.property H.property
+        hY₁G hY₁H hHG.symm hZG
       hZK ?_
     rcases subset_or_neg_subset hY' hK' hY'K' with h | h
     · rcases hall K hK5 h with h' | h'
       · exact absurd h' hKG
       · exact Or.inl (by rw [h'])
-    · have h'' : Y₁.1 ≤ (negRk hc ⟨K, hK5⟩).1 := by
-        change (Y₁.1 : Set E) ⊆ -(K : Set E)
+    · have h'' : Y₁.val ≤ (negRk hc ⟨K, hK5⟩).val := by
+        change (Y₁.val : Set E) ⊆ -(K : Set E)
         simpa using neg_subset_neg.2 h
-      rcases hall _ (negRk hc ⟨K, hK5⟩).2 h'' with h' | h'
-      · refine absurd ?_ (not_subset_neg hc hfull h5 hK5 (Z := (Z.1 : Set E)) ?_ hZK)
-        · change (Z.1 : Set E) ⊆ ((negRk hc ⟨K, hK5⟩).1 : Set E)
+      rcases hall _ (negRk hc ⟨K, hK5⟩).property h'' with h' | h'
+      · refine absurd ?_ (not_subset_neg hc hfull h5 hK5 (Z := (Z.val : Set E)) ?_ hZK)
+        · change (Z.val : Set E) ⊆ ((negRk hc ⟨K, hK5⟩).val : Set E)
           rw [h']
           exact hZG
-        · exact nonempty_iff_ne_empty.2 fun h ↦ by
-            have := (Face.rank_eq_zero_iff Z.1).2 h
+        · exact ne_empty_iff_nonempty.1 fun h ↦ by
+            have := (Face.rank_eq_zero_iff Z.val).2 h
             omega
       · exact Or.inr (by rw [← h', coe_negRk, neg_neg])
   rw [← hZ, show Y₁ = Z from Subtype.ext hZY.symm]

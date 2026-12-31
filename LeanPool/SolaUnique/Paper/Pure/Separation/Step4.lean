@@ -272,7 +272,8 @@ private theorem neighborhood_integral {n : ℕ} (P : Problem)
   exact Eventually.of_forall fun x : ↥(P.carrier Ω) => by
     change (Subtype.val '' N).indicator ψ (x : Fin n → ℝ) =
       w * (closureTest P Ω φ x * r x)
-    have hx : (x : Fin n → ℝ) ∈ closure (Ω : Set (Fin n → ℝ)) := carrier_subset_closure P Ω x.2
+    have hx : (x : Fin n → ℝ) ∈ closure (Ω : Set (Fin n → ℝ)) :=
+        carrier_subset_closure P Ω x.property
     by_cases hi : x ∈ N
     · have hy := mem_image_of_mem Subtype.val hi
       rw [indicator_of_mem hy]
@@ -307,6 +308,76 @@ private theorem norm_mul_integral_bound {n : ℕ} {P : Problem}
   refine norm_integral_le_of_norm_le (hr.const_mul ‖φ‖) (ae_of_all _ fun x => ?_)
   rw [norm_mul, Real.norm_of_nonneg (hr0 x)]
   exact mul_le_mul_of_nonneg_right (φ.norm_coe_le_norm _) (hr0 x)
+
+/-- One of the four nonnegative pieces has integral at most the sum over its sign. -/
+private theorem integral_le_pair_sum {α : Type*} [MeasurableSpace α] {μ : Measure α}
+    {r : Fin 4 → α → ℝ} (hr : ∀ i x, 0 ≤ r i x) (hrInt : ∀ i, Integrable (r i) μ) (i : Fin 4) :
+    (∫ x, r i x ∂μ) ≤
+      if i = 0 ∨ i = 2 then ∫ x, r 0 x + r 2 x ∂μ else ∫ x, r 1 x + r 3 x ∂μ := by
+  rw [integral_add (hrInt 0) (hrInt 2), integral_add (hrInt 1) (hrInt 3)]
+  fin_cases i
+  · exact le_add_of_nonneg_right (integral_nonneg fun x => hr 2 x)
+  · exact le_add_of_nonneg_right (integral_nonneg fun x => hr 3 x)
+  · exact le_add_of_nonneg_left (integral_nonneg fun x => hr 0 x)
+  · exact le_add_of_nonneg_left (integral_nonneg fun x => hr 1 x)
+
+/-- A test integral against the density of a signed sum of the four pieces. -/
+private theorem integral_signed_sum_density {X : Type*} [TopologicalSpace X] [MeasurableSpace X]
+    [BorelSpace X] (m : Measure X) {g : X → ℝ} {r : Fin 4 → X → ℝ} {w : Fin 4 → ℝ}
+    (hg : Integrable g m) (hr : ∀ i, Integrable (r i) m)
+    (hsum : ∀ x, g x = ∑ i, separationSign i * (w i * r i x)) (ψ : BoundedContinuousFunction X ℝ) :
+    (∫ᵛ x, ψ x ∂<•(m.withDensityᵥ g)) =
+      ∑ i, separationSign i * (w i * ∫ x, ψ x * r i x ∂m) := by
+  rw [integrate_density m hg ψ]
+  have hEq : (fun x : X => ψ x * g x) =
+      fun x => ∑ i, (separationSign i * w i) * (ψ x * r i x) := by
+    funext x
+    rw [hsum x, Finset.mul_sum]
+    exact Finset.sum_congr rfl fun _ _ => by ring
+  rw [hEq, integral_finsetSum _]
+  · simp only [integral_const_mul, mul_assoc]
+  · intro i _
+    exact ((hr i).bdd_mul ψ.continuous.measurable.aestronglyMeasurable
+      (Eventually.of_forall fun x => ψ.norm_coe_le_norm x)).const_mul _
+
+/-- Convergence of the masses and against restrictions of functions on the closure is strict
+convergence, for both problems. -/
+private theorem strictlyConvergent_of_closureTest {n : ℕ} {P : Problem}
+    {Ω : TopologicalSpace.Opens (Fin n → ℝ)} {hΩb : Bornology.IsBounded (Ω : Set (Fin n → ℝ))}
+    {F : ℕ → SignedMeasure ↥(P.carrier Ω)} {lam : SignedMeasure ↥(P.carrier Ω)}
+    (hWeak : ∀ φ : C(↥(closure (Ω : Set (Fin n → ℝ))), ℝ),
+      Tendsto (fun j => ∫ᵛ x, closureTest P Ω φ x ∂<•(F j)) atTop
+        (𝓝 (∫ᵛ x, closureTest P Ω φ x ∂<•lam)))
+    (hMass : Tendsto (fun j => (F j).totalVariation univ) atTop (𝓝 (lam.totalVariation univ))) :
+    IsStrictlyConvergent P Ω hΩb F lam := by
+  cases P with
+  | dirichlet =>
+    refine ⟨fun φ => ?_, hMass⟩
+    let F : C(Fin n → ℝ, ℝ) := ⟨Subtype.val.extend φ (fun _ => 0),
+      HasCompactSupport.continuous_extend_zero Ω.isOpen φ.continuous φ.hasCompactSupport⟩
+    let Φ : C(↥(closure (Ω : Set (Fin n → ℝ))), ℝ) := F.comp ⟨Subtype.val, continuous_subtypeVal⟩
+    have heq : (fun x : Ω => closureTest .dirichlet Ω Φ x) = fun x => φ x := by
+      funext x
+      exact Subtype.val_injective.extend_apply φ (fun _ => 0) x
+    simpa only [heq] using hWeak Φ
+  | neumann =>
+    refine ⟨fun φ => ?_, hMass⟩
+    have heq : (fun x : ↥(Problem.neumann.carrier Ω) => closureTest .neumann Ω φ x) =
+        fun x => φ x := rfl
+    simpa only [heq] using hWeak φ
+
+private theorem tendsto_eLpNorm_one_sub {n : ℕ} {μ : Measure (Fin n → ℝ)}
+    {f g : ℕ → (Fin n → ℝ) → ℝ} (hf : ∀ j, Integrable (f j) μ) (hg : ∀ j, Integrable (g j) μ)
+    {c : ENNReal} (hc : c ≠ ⊤)
+    (h : Tendsto (fun j => ∫ x, |f j x - g j x| ∂μ) atTop (𝓝 c.toReal)) :
+    Tendsto (fun j => eLpNorm (f j - g j) 1 μ) atTop (𝓝 c) := by
+  have hEq (j : ℕ) : eLpNorm (f j - g j) 1 μ = ENNReal.ofReal (∫ x, |f j x - g j x| ∂μ) := by
+    have hDiff : Integrable (fun x => |f j x - g j x|) μ := ((hf j).sub (hg j)).abs
+    rw [eLpNorm_one_eq_lintegral_eNorm ((hf j).sub (hg j)).1,
+      ofReal_integral_eq_lintegral_ofReal hDiff (Eventually.of_forall fun _ => abs_nonneg _)]
+    simp only [← ofReal_norm, Real.norm_eq_abs, Pi.sub_apply]
+  have h' := ENNReal.continuous_ofReal.continuousAt.tendsto.comp h
+  simpa only [Function.comp_def, ← hEq, ENNReal.ofReal_toReal hc] using h'
 
 open Classical in
 /-- `lem:separation#step4`: the four neighborhood limits, strict
@@ -381,8 +452,8 @@ theorem step4 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → �
     (Metric.isCompact_of_isClosed_isBounded isClosed_closure hΩb.closure)
   have hem : MeasurableEmbedding (Subtype.val : X → Fin n → ℝ) := by
     cases P
-    · exact MeasurableEmbedding.subtype_coe Ω.isOpen.measurableSet
-    · exact MeasurableEmbedding.subtype_coe isClosed_closure.measurableSet
+    · exact MeasurableEmbedding.subtypeVal Ω.isOpen.measurableSet
+    · exact MeasurableEmbedding.subtypeVal isClosed_closure.measurableSet
   have hmap : m.map (Subtype.val : X → Fin n → ℝ) = μΩ := map_carrier_volume P Ω hΩb hΩL
   have hIntMap (g : (Fin n → ℝ) → ℝ) : (∫ x, g x ∂μΩ) = ∫ x : X, g x ∂m := by
     rw [← hmap]
@@ -394,10 +465,9 @@ theorem step4 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → �
   have hfInt (j : ℕ) : Integrable (f j) μΩ := (hf j).integrable (by simp)
   have hgInt (j : ℕ) : Integrable (fHat j) μΩ := (hfHat j).integrable (by simp)
   have hrInt (j : ℕ) (i : Fin 4) : Integrable (r j i) μΩ := (hrLp j i).integrable (by simp)
-  have hrIntX (j : ℕ) (i : Fin 4) : Integrable (fun x : X => r j i x) m := by
-    apply hem.integrable_map_iff.mp
-    rw [hmap]
-    exact hrInt j i
+  have hIntX (g : (Fin n → ℝ) → ℝ) (hg : Integrable g μΩ) : Integrable (fun x : X => g x) m :=
+    hem.integrable_map_iff.mp (by rwa [hmap])
+  have hrIntX (j : ℕ) (i : Fin 4) : Integrable (fun x : X => r j i x) m := hIntX _ (hrInt j i)
   have hTestOne (j : ℕ) (i : Fin 4) : test j i 1 = ∫ x, r j i x ∂μΩ := by
     rw [hIntMap]
     simp [test, closureTest]
@@ -431,15 +501,8 @@ theorem step4 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → �
         have hle : |test j i φ| ≤ ‖φ‖ * (∫ x, r j i x ∂μΩ) := by
           rw [hIntMap]
           exact norm_mul_integral_bound φ (hrIntX j i) (fun x => hr j i x)
-        apply hle.trans
-        apply mul_le_mul_of_nonneg_left _ (norm_nonneg _)
-        unfold a b
-        rw [integral_add (hrInt j 0) (hrInt j 2), integral_add (hrInt j 1) (hrInt j 3)]
-        fin_cases i
-        · exact le_add_of_nonneg_right (integral_nonneg fun x => hr j 2 x)
-        · exact le_add_of_nonneg_right (integral_nonneg fun x => hr j 3 x)
-        · exact le_add_of_nonneg_left (integral_nonneg fun x => hr j 0 x)
-        · exact le_add_of_nonneg_left (integral_nonneg fun x => hr j 1 x)
+        refine hle.trans ?_
+        exact mul_le_mul_of_nonneg_left (integral_le_pair_sum (hr j) (hrInt j) i) (norm_nonneg _)
       have ht := balanced_test_limit ha hb
         (fun j => integral_nonneg fun x => add_nonneg (hr j 0 x) (hr j 2 x))
         (fun j => integral_nonneg fun x => add_nonneg (hr j 1 x) (hr j 3 x))
@@ -470,27 +533,12 @@ theorem step4 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → �
   have hWeak (φ : C(Y, ℝ)) :
       Tendsto (fun j => ∫ᵛ x, closureTest P Ω φ x ∂<•(dens (fHat j))) atTop
         (𝓝 (∫ᵛ x, closureTest P Ω φ x ∂<•lamD)) := by
-    let incl : C(X, Y) := ⟨fun x => ⟨x, carrier_subset_closure P Ω x.2⟩,
-      continuous_subtype_val.subtype_mk _⟩
+    let incl : C(X, Y) := ⟨fun x => ⟨x, carrier_subset_closure P Ω x.property⟩,
+      continuous_subtypeVal.subtype_mk _⟩
     let ψ := (BoundedContinuousFunction.mkOfCompact φ).compContinuous incl
-    have hψ (x : X) : ψ x = closureTest P Ω φ x := rfl
     have hFun (j : ℕ) : (∫ᵛ x, ψ x ∂<•(dens (fHat j))) =
-        ∑ i, separationSign i * (w j i * test j i φ) := by
-      have hG : Integrable (fun x : X => fHat j x) m := by
-        apply hem.integrable_map_iff.mp
-        rw [hmap]
-        exact hgInt j
-      rw [integrate_density m hG ψ]
-      have hEq : (fun x : X => ψ x * fHat j x) =
-          fun x => ∑ i, (separationSign i * w j i) * (ψ x * r j i x) := by
-        funext x
-        rw [hsum j x, Finset.mul_sum]
-        exact Finset.sum_congr rfl fun _ _ => by ring
-      rw [hEq, integral_finsetSum _]
-      · simp only [integral_const_mul, hψ, test, mul_assoc]
-      · intro i _
-        exact ((hrIntX j i).bdd_mul ψ.continuous.measurable.aestronglyMeasurable
-          (Eventually.of_forall fun x => ψ.norm_coe_le_norm x)).const_mul _
+        ∑ i, separationSign i * (w j i * test j i φ) :=
+      integral_signed_sum_density m (hIntX _ (hgInt j)) (hrIntX j) (fun x => hsum j x) ψ
     change Tendsto (fun j => ∫ᵛ x, ψ x ∂<•(dens (fHat j))) atTop (𝓝 (∫ᵛ x, ψ x ∂<•lamD))
     simp_rw [hFun]
     rw [← hcomb, separatedCombination, integral_sum_test A ψ]
@@ -498,11 +546,8 @@ theorem step4 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → �
     exact tendsto_const_nhds.mul (hTest i φ)
   have hTVmass (g : (Fin n → ℝ) → ℝ) (hg : Integrable g μΩ) :
       (dens g).totalVariation.real univ = ∫ x, |g x| ∂μΩ := by
-    have hG : Integrable (fun x : X => g x) m := by
-      apply hem.integrable_map_iff.mp
-      rwa [hmap]
     rw [hIntMap]
-    exact variation_real_of_density m hG
+    exact variation_real_of_density m (hIntX g hg)
   have hStrictMass :
       Tendsto (fun j => (dens (fHat j)).totalVariation univ) atTop (𝓝 (lamD.totalVariation
           univ)) := by
@@ -512,21 +557,8 @@ theorem step4 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → �
       rw [← hTVmass _ (hgInt j), measureReal_def, ENNReal.ofReal_toReal (measure_ne_top _ _)]
     simpa only [Function.comp_def, hSource, measureReal_def, ENNReal.ofReal_toReal
         (measure_ne_top _ _)] using h
-  have hStrict : IsStrictlyConvergent P Ω hΩb (fun j => dens (fHat j)) lamD := by
-    cases P with
-    | dirichlet =>
-      refine ⟨fun φ => ?_, hStrictMass⟩
-      let F : C(Fin n → ℝ, ℝ) := ⟨Subtype.val.extend φ (fun _ => 0),
-        HasCompactSupport.continuous_extend_zero Ω.isOpen φ.continuous φ.hasCompactSupport⟩
-      let Φ : C(Y, ℝ) := F.comp ⟨Subtype.val, continuous_subtype_val⟩
-      have heq : (fun x : Ω => closureTest .dirichlet Ω Φ x) = fun x => φ x := by
-        funext x
-        exact Subtype.val_injective.extend_apply φ (fun _ => 0) x
-      simpa only [heq] using hWeak Φ
-    | neumann =>
-      refine ⟨fun φ => ?_, hStrictMass⟩
-      have heq : (fun x : X => closureTest .neumann Ω φ x) = fun x => φ x := rfl
-      simpa only [heq] using hWeak φ
+  have hStrict : IsStrictlyConvergent P Ω hΩb (fun j => dens (fHat j)) lamD :=
+    strictlyConvergent_of_closureTest hWeak hStrictMass
   have hOrigMass : Tendsto (fun j => (dens (f j)).totalVariation univ) atTop (𝓝
       (lam.totalVariation univ)) := by
     cases P <;> exact hfStrict.2
@@ -546,16 +578,7 @@ theorem step4 {n : ℕ} (P : Problem) (Ω : TopologicalSpace.Opens (Fin n → �
     exact (hOrigVol.sub hVolLim).congr (fun j => (hLoss j).symm)
   have hLossEN : Tendsto (fun j => eLpNorm (f j - fHat j) 1 μΩ) atTop
       (𝓝 ((SignedMeasure.totalVariation (lam - lamD)) univ)) := by
-    have hEq (j : ℕ) : eLpNorm (f j - fHat j) 1 μΩ =
-        ENNReal.ofReal (∫ x, |f j x - fHat j x| ∂μΩ) := by
-      have hDiff : Integrable (fun x => |f j x - fHat j x|) μΩ :=
-        ((hfInt j).sub (hgInt j)).abs
-      rw [eLpNorm_one_eq_lintegral_eNorm ((hfInt j).sub (hgInt j)).1,
-        ofReal_integral_eq_lintegral_ofReal hDiff (Eventually.of_forall fun _ => abs_nonneg _)]
-      simp only [← ofReal_norm, Real.norm_eq_abs, Pi.sub_apply]
-    have h := ENNReal.continuous_ofReal.continuousAt.tendsto.comp hLossLim
-    simpa only [Function.comp_def, ← hEq, measureReal_def, ENNReal.ofReal_toReal (measure_ne_top
-        _ _)] using h
+    exact tendsto_eLpNorm_one_sub hfInt hgInt (measure_ne_top _ _) hLossLim
   exact ⟨hNeighborhood, hStrict, hLossEN, hTVle.trans (ENNReal.ofReal_le_ofReal (by linarith))⟩
 
 end PLaplace.Paper.lemSeparation

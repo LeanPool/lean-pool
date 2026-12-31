@@ -235,7 +235,7 @@ theorem continuous_toLex_mk (x : unitInterval) :
     change toLex (x, (ofLex p).2) = p
     rw [← hfst]
     rfl
-  exact continuous_subtype_val.comp (hmono.continuous_of_surjective hsurj)
+  exact continuous_subtypeVal.comp (hmono.continuous_of_surjective hsurj)
 
 /-- Two points of the lexicographic square are joined by a path if and only if they have the same
 first coordinate: the path components are the vertical fibres. -/

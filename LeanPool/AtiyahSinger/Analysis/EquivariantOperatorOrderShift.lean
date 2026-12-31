@@ -76,6 +76,72 @@ variable {V HG G : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
 namespace PseudodifferentialOperator
 
+omit hSC hC [MeasurableSpace M] hB hE hF in
+private theorem regularizedSymbol_comp_sub_of_eq_offZero
+    {m d : ℝ} (R : QuantizationPresentation (n := n) (r := r) (q := q) E F)
+    (R₀ : QuantizationPresentation (n := n) (r := r) (q := r) E E)
+    (a : homogeneousGlobalSymbolSpace (n := n) (r := r) (q := q) E F m)
+    (c : homogeneousGlobalSymbolSpace (n := n) (r := r) (q := r) E E d)
+    (b : homogeneousGlobalSymbolSpace (n := n) (r := r) (q := q) E F (m + d))
+    (hprod : ∀ x ξ, ξ ≠ 0 → globalSymbolComp a.val c.val x ξ = b.val x ξ) :
+    let pa := R.regularizedSymbol m a.val a.property.1 a.property.2
+    let pc := R₀.regularizedSymbol d c.val c.property.1 c.property.2
+    let pb := R.regularizedSymbol (m + d) b.val b.property.1 b.property.2
+    IsGlobalSymbol (n := n) (r := r) (q := q) E F (m + d - 1)
+      ((globalSymbolSpaceComp pa pc).val - pb.val) := by
+  intro pa pc pb chart hchart e f _ _
+  let V := symbolChartDomain E F chart e f
+  let va := globalSymbolInChart E F (globalSymbolSpaceComp pa pc).val chart e f
+  let vb := globalSymbolInChart E F pb.val chart e f
+  have hV : IsOpen V := isOpen_symbolChartDomain E F chart e f
+  have hsplit : globalSymbolInChart E F
+      ((globalSymbolSpaceComp pa pc).val - pb.val) chart e f = va - vb := by
+    ext z η v
+    simp [globalSymbolInChart, va, vb]
+  rw [hsplit]
+  have hs : ContDiffOn ℝ ∞ (Function.uncurry (va - vb)) (V ×ˢ Set.univ) :=
+    ((globalSymbolSpaceComp pa pc).property chart hchart e f).1.sub
+      (pb.property chart hchart e f).1
+  refine ⟨hs, ?_⟩
+  intro K hKV hK i j
+  obtain ⟨K', hK', hKK', hK'V⟩ := exists_compact_between hK hV hKV
+  have hint : interior K' ⊆ V := interior_subset.trans hK'V
+  have hKE : K' ⊆ symbolChartDomain E E chart e e :=
+    fun z hz ↦ ⟨(hK'V hz).1, (hK'V hz).1.2⟩
+  obtain ⟨Ra, hRa, haRec⟩ := R.regularizedSymbolFunction_eq_inChart_at_high_frequency
+    a.val chart hchart e f K' hK' hK'V
+  obtain ⟨Rc, _, hcRec⟩ := R₀.regularizedSymbolFunction_eq_inChart_at_high_frequency
+    c.val chart hchart e e K' hK' hKE
+  obtain ⟨Rb, _, hbRec⟩ := R.regularizedSymbolFunction_eq_inChart_at_high_frequency
+    b.val chart hchart e f K' hK' hK'V
+  let radius := max Ra (max Rc Rb)
+  have hsupport : ∀ z ∈ interior K', ∀ η, radius ≤ ‖η‖ → (va - vb) z η = 0 := by
+    intro z hz η hη
+    have hza := (le_max_left Ra (max Rc Rb)).trans hη
+    have hzc := (le_max_left Rc Rb).trans ((le_max_right Ra (max Rc Rb)).trans hη)
+    have hzb := (le_max_right Rc Rb).trans ((le_max_right Ra (max Rc Rb)).trans hη)
+    have hξ : covectorFromChart chart (chart.symm z) η ≠ 0 := by
+      intro hzero
+      have hiCoord := covectorInChart_covectorFromChart chart hchart
+        (chart.symm z) (chart.map_target (hint hz).1.1) η
+      rw [hzero] at hiCoord
+      have hηzero : covectorInChart chart (chart.symm z) 0 = 0 := by ext k; rfl
+      exact (norm_pos_iff.mp (hRa.trans_le hza)) (hiCoord.symm.trans hηzero)
+    change globalSymbolInChart E F (globalSymbolComp pa.val pc.val) chart e f z η -
+      globalSymbolInChart E F pb.val chart e f z η = 0
+    rw [globalSymbolInChart_globalSymbolComp pa.val pc.val chart e e f z η (hint hz).1.2]
+    dsimp only [symbolComp, pa, pc, pb, QuantizationPresentation.regularizedSymbol]
+    rw [haRec z (interior_subset hz) η hza, hcRec z (interior_subset hz) η hzc,
+      hbRec z (interior_subset hz) η hzb]
+    change symbolComp (globalSymbolInChart E F a.val chart e f)
+      (globalSymbolInChart E E c.val chart e e) z η -
+        globalSymbolInChart E F b.val chart e f z η = 0
+    rw [← globalSymbolInChart_globalSymbolComp a.val c.val chart e e f z η (hint hz).1.2]
+    simp only [globalSymbolInChart, hprod _ _ hξ, sub_self]
+  have hlocal := isSmoothingSymbol_of_frequency_support isOpen_interior (va - vb) radius
+    (hs.mono (Set.prod_mono hint Set.Subset.rfl)) hsupport (m + d - 1)
+  exact hlocal.2 K hKK' hK i j
+
 -- All symbol, kernel and range transports retain their specified original models.
 include h hInvariant hμInvariant in
 /-- Equivariant order shift preserves the full index and original support class. -/
@@ -157,64 +223,8 @@ theorem exists_equivariant_orderShift_universe {m : ℝ}
     change (a.val x ξ).comp (c.val x ξ) = _
     rw [hc x ξ hξ, hb x ξ hξ, ← Complex.coe_smul, ContinuousLinearMap.comp_smul,
       ContinuousLinearMap.comp_id, Complex.coe_smul]
-  let pa := R.regularizedSymbol m a.val a.property.1 a.property.2
-  let pc := R₀.regularizedSymbol d c.val c.property.1 c.property.2
   let pb := R.regularizedSymbol (m + d) b.val b.property.1 b.property.2
-  -- Compare the specified regularizations on enlarged compact coordinate neighborhoods.
-  have hlow : IsGlobalSymbol (n := n) (r := r) (q := q) E F (m + d - 1)
-      ((globalSymbolSpaceComp pa pc).val - pb.val) := by
-    intro chart hchart e f _ _
-    let V := symbolChartDomain E F chart e f
-    let va := globalSymbolInChart E F (globalSymbolSpaceComp pa pc).val chart e f
-    let vb := globalSymbolInChart E F pb.val chart e f
-    have hV : IsOpen V := isOpen_symbolChartDomain E F chart e f
-    have hsplit : globalSymbolInChart E F
-        ((globalSymbolSpaceComp pa pc).val - pb.val) chart e f = va - vb := by
-      ext z η v
-      simp [globalSymbolInChart, va, vb]
-    rw [hsplit]
-    have hs : ContDiffOn ℝ ∞ (Function.uncurry (va - vb)) (V ×ˢ Set.univ) :=
-      ((globalSymbolSpaceComp pa pc).property chart hchart e f).1.sub
-        (pb.property chart hchart e f).1
-    refine ⟨hs, ?_⟩
-    intro K hKV hK i j
-    obtain ⟨K', hK', hKK', hK'V⟩ := exists_compact_between hK hV hKV
-    have hint : interior K' ⊆ V := interior_subset.trans hK'V
-    have hKE : K' ⊆ symbolChartDomain E E chart e e :=
-      fun z hz ↦ ⟨(hK'V hz).1, (hK'V hz).1.2⟩
-    obtain ⟨Ra, hRa, haRec⟩ := R.regularizedSymbolFunction_eq_inChart_at_high_frequency
-      a.val chart hchart e f K' hK' hK'V
-    obtain ⟨Rc, _, hcRec⟩ := R₀.regularizedSymbolFunction_eq_inChart_at_high_frequency
-      c.val chart hchart e e K' hK' hKE
-    obtain ⟨Rb, _, hbRec⟩ := R.regularizedSymbolFunction_eq_inChart_at_high_frequency
-      b.val chart hchart e f K' hK' hK'V
-    let radius := max Ra (max Rc Rb)
-    have hsupport : ∀ z ∈ interior K', ∀ η, radius ≤ ‖η‖ → (va - vb) z η = 0 := by
-      intro z hz η hη
-      have hza := (le_max_left Ra (max Rc Rb)).trans hη
-      have hzc := (le_max_left Rc Rb).trans ((le_max_right Ra (max Rc Rb)).trans hη)
-      have hzb := (le_max_right Rc Rb).trans ((le_max_right Ra (max Rc Rb)).trans hη)
-      have hξ : covectorFromChart chart (chart.symm z) η ≠ 0 := by
-        intro hzero
-        have hiCoord := covectorInChart_covectorFromChart chart hchart
-          (chart.symm z) (chart.map_target (hint hz).1.1) η
-        rw [hzero] at hiCoord
-        have hηzero : covectorInChart chart (chart.symm z) 0 = 0 := by ext k; rfl
-        exact (norm_pos_iff.mp (hRa.trans_le hza)) (hiCoord.symm.trans hηzero)
-      change globalSymbolInChart E F (globalSymbolComp pa.val pc.val) chart e f z η -
-        globalSymbolInChart E F pb.val chart e f z η = 0
-      rw [globalSymbolInChart_globalSymbolComp pa.val pc.val chart e e f z η (hint hz).1.2]
-      dsimp only [symbolComp, pa, pc, pb, QuantizationPresentation.regularizedSymbol]
-      rw [haRec z (interior_subset hz) η hza, hcRec z (interior_subset hz) η hzc,
-        hbRec z (interior_subset hz) η hzb]
-      change symbolComp (globalSymbolInChart E F a.val chart e f)
-        (globalSymbolInChart E E c.val chart e e) z η -
-          globalSymbolInChart E F b.val chart e f z η = 0
-      rw [← globalSymbolInChart_globalSymbolComp a.val c.val chart e e f z η (hint hz).1.2]
-      simp only [globalSymbolInChart, hprod _ _ hξ, sub_self]
-    have hlocal := isSmoothingSymbol_of_frequency_support isOpen_interior (va - vb) radius
-      (hs.mono (Set.prod_mono hint Set.Subset.rfl)) hsupport (m + d - 1)
-    exact hlocal.2 K hKK' hK i j
+  have hlow := regularizedSymbol_comp_sub_of_eq_offZero R R₀ a c b hprod
   have hQclass : Q.principalSymbol = globalPrincipalSymbolClass E F (m + d) pb := by
     rw [principalSymbol_comp, hP, hJclass, globalPrincipalSymbolComp_class]
     exact (globalPrincipalSymbolClass_eq_iff E F (m + d) _ _).mpr hlow

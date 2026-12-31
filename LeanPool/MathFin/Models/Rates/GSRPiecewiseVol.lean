@@ -235,7 +235,7 @@ private lemma gsrKernelLp_integral_sq {κ : ℝ} (hκ : 0 < κ) (σ1 σ2 : ℝ) 
     (∫ u in Set.Ioc (0 : ℝ) (T : ℝ), (gsrKernelLp hκ σ1 σ2 (Tstar : ℝ) T u) ^ 2 ∂volume)
       = gsrBondV κ σ1 σ2 (Tstar : ℝ) (T : ℝ) := by
   exact (gsrKernel_memLp hκ σ1 σ2 (Tstar : ℝ) T).integral_sq_toLp.trans
-    (gsrKernel_integral_sq_eq hκ σ1 σ2 (Tstar : ℝ) (T : ℝ) Tstar.2 hTstarT)
+    (gsrKernel_integral_sq_eq hκ σ1 σ2 (Tstar : ℝ) (T : ℝ) Tstar.val_nonneg hTstarT)
 
 /-- **The GSR integrated short rate**, *defined* by its Wiener representation: deterministic
 mean (the Vasicek mean, unchanged — only the volatility axis is piecewise here) plus the

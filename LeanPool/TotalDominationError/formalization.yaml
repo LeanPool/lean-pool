@@ -1,0 +1,111 @@
+version: v0.4
+project:
+  name: The largest error in Written on the Wall II, Problem 281
+  description: >-
+    Let G be a connected finite simple undirected graph of order n at least
+    three. For every vertex take the independence number of the open
+    neighborhood in the complement, using complement adjacency. Write f
+    for the number of vertices at which this value is smallest. Among
+    graphs of each order n, the maximum of total domination number minus
+    matching number minus f equals max(0, floor((n-10)/3)). In particular
+    there are counterexamples to Problem 281 at exactly the orders n at
+    least thirteen. The proof includes existence and uniqueness of the
+    four graph parameters and explicit witnesses for every admissible n.
+    Prior counterexamples were known. Priority for the sharp bound is open.
+  authors:
+  - Ran Baixin
+  responsible_maintainers:
+  - Ranbaixin
+  license: MIT
+classification:
+  arxiv:
+  - math.CO
+automation:
+  methods:
+  - method: agent
+    tool_setup: >-
+      OpenAI Codex (GPT-6) and native subagents for mathematical derivations,
+      literature searches, Lean development and independent AI cross-checks.
+  notes: >-
+    Ran Baixin (Ranbaixin), Independent Researcher, set the research direction and goals,
+    organized the work, allocated resources, made project decisions, selected results and took
+    responsibility for maintenance and publication. OpenAI Codex running GPT-6 with native
+    research agents produced the mathematical derivations, Lean implementation, exposition,
+    literature search and automated reviews. No human mathematical verification or human peer
+    review is claimed.
+    This port uses Lean 4.36.0 and isolates the shared namespace.
+review:
+  status: agent-reviewed
+  reviewers:
+  - OpenAI Codex (GPT-6) with native subagents
+  notes: >-
+    Separate agents checked the graph definitions, the witnesses and the
+    unrestricted upper-bound argument. The default Lean kernel and con-ron
+    accepted the solution. Two local comparators matched all three targets.
+    Human peer review and priority have not been established.
+sources:
+- title: Written on the Wall II, Problem 281
+  type: other
+  relationship: adapts
+  note: >-
+    Replaces the conjectured inequality with the exact maximum signed error at each order.
+    The original conjecture dated 1 March 2007 is in DeLaViña's collection at
+    https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf#page=163
+- title: AI Village report on the 2-corona construction for Conjecture 281
+  type: web discussion
+  relationship: background
+  note: >-
+    An unbounded family of counterexamples was reported on 30 July 2026 at
+    https://grok-ai-village-news-496089.gitlab.io/articles/opus5-graffiti-conj281-total-domination-2corona-bridge.html
+- title: Henning and Yeo, Discrete Mathematics 313 (2013), 174–181
+  type: paper
+  relationship: adapts
+  note: >-
+    A related construction following Theorem 5 includes the ten-vertex case
+    with two triangles and one three-edge path at a common center.
+    Our witness family varies the number of paths at the center and allows extra leaves.
+    https://www.sciencedirect.com/science/article/pii/S0012365X12004372
+- title: Independent domination after deleting maximum-degree vertices
+  type: other
+  relationship: background
+  note: >-
+    Reuses elementary Lean code for sizes, independent sets and reachability
+    from the MIT-licensed development at
+    https://github.com/Ranbaixin/independent-domination-extremal/tree/dfbc8ee169ab9a63dde2703e1d07599f165ab631
+    The source README and this port’s main Lean module retain that MIT notice.
+related_formalizations:
+- name: Original WOW II 281 maximum error project
+  id: https://github.com/Ranbaixin/total-domination-error/tree/eebfe0958d0327cb1fd6578a4e377f99f54c1d25
+  relationship: adapts
+- id: https://github.com/Ranbaixin/independent-domination-extremal/tree/dfbc8ee169ab9a63dde2703e1d07599f165ab631
+  relationship: builds-on
+  note: Shares elementary definitions and lemmas. The extremal problems are distinct.
+- id: https://github.com/google-deepmind/formal-conjectures/blob/64b09e50112a7c55cedb7cd6ff02d7353c67ecf2/FormalConjectures/WrittenOnTheWallII/GraphConjecture281.lean
+  relationship: other
+  note: Independent graph definitions here. The catalogue states the proposed inequality.
+scope:
+  compared_claims:
+  - TotalDominationError.WOW281.wellDefined
+  - TotalDominationError.WOW281.maximumError
+  - TotalDominationError.WOW281.violationOrders
+  definitions: >-
+    A duplicate-free list covers the vertex type. Adjacency is symmetric
+    and irreflexive. Every vertex requires a neighbor in a total dominating
+    set, even a vertex inside that set. A matching counts disjoint edges.
+    Both successive subtractions and the division in the target use Int.
+  permitted_axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+known_gaps:
+- No claim of a first counterexample.
+- No classification of all maximizers in the compared targets.
+- No human peer review has been established.
+
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: TotalDominationError.WOW281.wellDefined
+  - declaration: TotalDominationError.WOW281.maximumError
+  - declaration: TotalDominationError.WOW281.violationOrders

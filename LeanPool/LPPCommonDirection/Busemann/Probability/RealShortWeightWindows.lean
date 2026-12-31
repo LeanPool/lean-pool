@@ -39,7 +39,7 @@ private theorem short_window_real_sup_coe_eq_ereal_iSup
           |ω (z + (k : ℤ) • finiteEdgeStep i)|) / (n : ℝ)) : ℝ) : EReal) =
       ⨆ x : {x : Lattice // x.1.natAbs + x.2.natAbs ≤ 2 * n},
         (((∑ k ∈ Finset.range (⌊(n : ℝ) * δ⌋₊ + 1),
-          |ω (x.1 + (k : ℤ) •
+          |ω (x.val + (k : ℤ) •
             (if i = 0 then ((1 : ℤ), (0 : ℤ)) else ((0 : ℤ), (1 : ℤ))))|) /
             (n : ℝ) : ℝ) : EReal) := by
   classical
@@ -61,7 +61,7 @@ private theorem short_window_real_sup_coe_eq_ereal_iSup
       |ω (z + (k : ℤ) • finiteEdgeStep i)|) / (n : ℝ)
   let g (x : {x : Lattice // x.1.natAbs + x.2.natAbs ≤ 2 * n}) : EReal :=
     (((∑ k ∈ Finset.range (⌊(n : ℝ) * δ⌋₊ + 1),
-      |ω (x.1 + (k : ℤ) •
+      |ω (x.val + (k : ℤ) •
         (if i = 0 then ((1 : ℤ), (0 : ℤ)) else ((0 : ℤ), (1 : ℤ))))|) /
         (n : ℝ) : ℝ) : EReal)
   change ((C.sup' hC f : ℝ) : EReal) = ⨆ x, g x
@@ -111,7 +111,7 @@ theorem ae_eventually_small_real_short_weight_windows_of_weight_map
       let W : Fin 2 → ℝ → ℕ → EReal := fun i δ n =>
         ⨆ x : {x : Lattice // x.1.natAbs + x.2.natAbs ≤ 2 * n},
           (((∑ k ∈ Finset.range (⌊(n : ℝ) * δ⌋₊ + 1),
-            |ω (x.1 + (k : ℤ) •
+            |ω (x.val + (k : ℤ) •
               (if i = 0 then ((1 : ℤ), (0 : ℤ)) else ((0 : ℤ), (1 : ℤ))))|) /
                 (n : ℝ) : ℝ) : EReal)
       ∀ η : ℝ, 0 < η → ∃ δ0 : ℝ, 0 < δ0 ∧ δ0 ≤ 1 ∧
@@ -123,7 +123,7 @@ theorem ae_eventually_small_real_short_weight_windows_of_weight_map
       let W : Fin 2 → ℝ → ℕ → EReal := fun i δ n =>
         ⨆ x : {x : Lattice // x.1.natAbs + x.2.natAbs ≤ 2 * n},
           (((∑ k ∈ Finset.range (⌊(n : ℝ) * δ⌋₊ + 1),
-            |(weights ω) (x.1 + (k : ℤ) •
+            |(weights ω) (x.val + (k : ℤ) •
               (if i = 0 then ((1 : ℤ), (0 : ℤ)) else ((0 : ℤ), (1 : ℤ))))|) /
                 (n : ℝ) : ℝ) : EReal)
       ∀ η : ℝ, 0 < η → ∃ δ0 : ℝ, 0 < δ0 ∧ δ0 ≤ 1 ∧
@@ -148,7 +148,7 @@ theorem ae_eventually_small_real_short_weight_windows_of_weight_map
   have hEqSeq : (fun n : ℕ => (realW n : EReal)) = fun n =>
       ⨆ x : {x : Lattice // x.1.natAbs + x.2.natAbs ≤ 2 * n},
         (((∑ k ∈ Finset.range (⌊(n : ℝ) * δ⌋₊ + 1),
-          |(weights ω) (x.1 + (k : ℤ) •
+          |(weights ω) (x.val + (k : ℤ) •
             (if i = 0 then ((1 : ℤ), (0 : ℤ)) else ((0 : ℤ), (1 : ℤ))))|) /
               (n : ℝ) : ℝ) : EReal) := by
     funext n

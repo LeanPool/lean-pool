@@ -29,7 +29,7 @@ local instance exteriorCompact (T a b : ℝ≥0) :
 using the observation carrier of `free_toda_interior_block_joint`. -/
 def chamberBlockObserve {N : ℕ} (I : Finset (Fin (N + 1))) (T a b : ℝ≥0)
     (X : Fin (N + 1) → C(Icc (0 : ℝ) T, ℝ)) : InteriorBlockObservation I T a b :=
-  (fun i => ⟨fun v => X i ⟨v.1, v.1.coe_nonneg, v.2.2⟩, by fun_prop⟩,
+  (fun i => ⟨fun v => X i ⟨v.val, v.val.coe_nonneg, v.property.2⟩, by fun_prop⟩,
    fun i => X i)
 
 /-- The selected compact segments, in the carrier of
@@ -37,7 +37,8 @@ def chamberBlockObserve {N : ℕ} (I : Finset (Fin (N + 1))) (T a b : ℝ≥0)
 def chamberBlockSegment {N : ℕ} (I : Finset (Fin (N + 1))) {T a b : ℝ≥0}
     (hbt : b ≤ T) (X : Fin (N + 1) → C(Icc (0 : ℝ) T, ℝ)) :
     {i // i ∈ I} → InteriorBlockWindow a b :=
-  fun i => ⟨fun u => X i ⟨u.1, a.coe_nonneg.trans u.2.1, u.2.2.trans hbt⟩, by fun_prop⟩
+  fun i => ⟨fun u => X i ⟨u.val, a.coe_nonneg.trans u.property.1, u.property.2.trans hbt⟩,
+      by fun_prop⟩
 
 /-- The compact exterior observation is measurable by coordinate evaluation,
 using the observation carrier of `free_toda_interior_block_joint`. -/
@@ -49,10 +50,11 @@ theorem measurable_chamberBlockObserve {N : ℕ} (I : Finset (Fin (N + 1)))
     intro i
     apply ContinuousMap.measurable_iff_eval.mpr
     intro v
-    change Measurable (fun X : Fin (N + 1) → C(Icc (0 : ℝ) T, ℝ) => X i.1 ⟨v.1, v.1.coe_nonneg,
-      v.2.2⟩)
-    exact (ContinuousMap.measurable_eval _).comp (measurable_pi_apply i.1)
-  · exact Measurable.of_eval fun i => measurable_pi_apply i.1
+    change Measurable (fun X : Fin (N + 1) → C(Icc (0 : ℝ) T, ℝ) => X i.val ⟨v.val,
+        v.val.coe_nonneg,
+      v.property.2⟩)
+    exact (ContinuousMap.measurable_eval _).comp (measurable_pi_apply i.val)
+  · exact Measurable.of_eval fun i => measurable_pi_apply i.val
 
 /-- The selected compact segment is measurable by coordinate evaluation,
 as in `free_toda_interior_block_joint`. -/
@@ -63,9 +65,9 @@ theorem measurable_chamberBlockSegment {N : ℕ} (I : Finset (Fin (N + 1)))
   intro i
   apply ContinuousMap.measurable_iff_eval.mpr
   intro u
-  change Measurable (fun X : Fin (N + 1) → C(Icc (0 : ℝ) T, ℝ) => X i.1 ⟨u.1, a.coe_nonneg.trans
-    u.2.1, u.2.2.trans hbt⟩)
-  exact (ContinuousMap.measurable_eval _).comp (measurable_pi_apply i.1)
+  change Measurable (fun X : Fin (N + 1) → C(Icc (0 : ℝ) T, ℝ) => X i.val ⟨u.val, a.coe_nonneg.trans
+    u.property.1, u.property.2.trans hbt⟩)
+  exact (ContinuousMap.measurable_eval _).comp (measurable_pi_apply i.val)
 
 /-- Compact observation agrees with the Wiener input observation in
 `free_toda_interior_block_joint`. -/
@@ -99,7 +101,7 @@ def chamberBlockExteriorRow {N : ℕ} {I : Finset (Fin (N + 1))} {T a b : ℝ≥
     (o : InteriorBlockObservation I T a b) (v : InteriorBlockExterior T a b) :
     Fin (N + 1) → ℝ :=
   fun i => if hi : i ∈ I then o.1 ⟨i, hi⟩ v
-    else o.2 ⟨i, hi⟩ ⟨v.1, v.1.coe_nonneg, v.2.2⟩
+    else o.2 ⟨i, hi⟩ ⟨v.val, v.val.coe_nonneg, v.property.2⟩
 
 /-- Strict order on the literal exterior, as in `brownianChamberSurvival`. -/
 def chamberBlockExteriorOrder {N : ℕ} {I : Finset (Fin (N + 1))} {T a b : ℝ≥0}
@@ -119,7 +121,7 @@ theorem chamberBlockExteriorRow_observe {N : ℕ} (I : Finset (Fin (N + 1)))
     (T a b : ℝ≥0) (X : Fin (N + 1) → C(Icc (0 : ℝ) T, ℝ))
     (v : InteriorBlockExterior T a b) :
     chamberBlockExteriorRow (chamberBlockObserve I T a b X) v =
-      fun i => X i ⟨v.1, v.1.coe_nonneg, v.2.2⟩ := by
+      fun i => X i ⟨v.val, v.val.coe_nonneg, v.property.2⟩ := by
   -- Both coordinate branches are the original path evaluated at v.
   classical
   funext i
@@ -134,7 +136,7 @@ theorem chamberBlockWindowPaths_observe {N : ℕ} (I : Finset (Fin (N + 1)))
     (u : Icc (a : ℝ) b) :
     (fun i => interiorBlockWindowPaths hbt (chamberBlockObserve I T a b X)
       (chamberBlockSegment I hbt X) i u) =
-      fun i => X i ⟨u.1, a.coe_nonneg.trans u.2.1, u.2.2.trans hbt⟩ := by
+      fun i => X i ⟨u.val, a.coe_nonneg.trans u.property.1, u.property.2.trans hbt⟩ := by
   -- The selected and complementary branches agree on the window.
   classical
   funext i
@@ -158,25 +160,25 @@ theorem brownianChamberSurvival_block_factor {N : ℕ} (I : Finset (Fin (N + 1))
     constructor
     · intro v
       rw [chamberBlockExteriorRow_observe]
-      exact h ⟨v.1, v.1.coe_nonneg, v.2.2⟩
+      exact h ⟨v.val, v.val.coe_nonneg, v.property.2⟩
     · intro u
       rw [chamberBlockWindowPaths_observe]
-      exact h ⟨u.1, a.coe_nonneg.trans u.2.1, u.2.2.trans hbt⟩
+      exact h ⟨u.val, a.coe_nonneg.trans u.property.1, u.property.2.trans hbt⟩
   · rintro ⟨he, hm⟩ u
     -- Every compact time lies in the exterior or in the middle interval.
-    by_cases hleft : u.1 ≤ a
+    by_cases hleft : u.val ≤ a
     · let v : InteriorBlockExterior T a b :=
-        ⟨⟨u.1, u.2.1⟩, Or.inl hleft, u.2.2⟩
+        ⟨⟨u.val, u.property.1⟩, Or.inl hleft, u.property.2⟩
       have h := he v
       rw [chamberBlockExteriorRow_observe] at h
       exact h
-    · by_cases hright : (b : ℝ) ≤ u.1
+    · by_cases hright : (b : ℝ) ≤ u.val
       · let v : InteriorBlockExterior T a b :=
-          ⟨⟨u.1, u.2.1⟩, Or.inr hright, u.2.2⟩
+          ⟨⟨u.val, u.property.1⟩, Or.inr hright, u.property.2⟩
         have h := he v
         rw [chamberBlockExteriorRow_observe] at h
         exact h
-      · let v : Icc (a : ℝ) b := ⟨u.1, le_of_not_ge hleft, le_of_not_ge hright⟩
+      · let v : Icc (a : ℝ) b := ⟨u.val, le_of_not_ge hleft, le_of_not_ge hright⟩
         have h := hm v
         rw [chamberBlockWindowPaths_observe] at h
         exact h
@@ -232,7 +234,7 @@ theorem measurable_chamberBlockTerminalDensity {N : ℕ} (I : Finset (Fin (N + 1
     {T a b : ℝ≥0} (hbt : b ≤ T) (x : BrownianChamber (N + 1)) :
     Measurable (fun o : InteriorBlockObservation I T a b => ENNReal.ofReal
       ((Matrix.vandermonde (interiorBlockTerminal hbt o)).det /
-        (Matrix.vandermonde x.1).det)) := by
+        (Matrix.vandermonde x.val).det)) := by
   -- The determinant is polynomial in the observable terminal row.
   have hv : Continuous (fun y : Fin (N + 1) → ℝ => (Matrix.vandermonde y).det) := by
     apply Continuous.matrix_det
@@ -251,9 +253,9 @@ theorem chamberBlockTerminalDensity_observe {N : ℕ} (I : Finset (Fin (N + 1)))
     (X : Fin (N + 1) → C(Icc (0 : ℝ) T, ℝ)) :
     ENNReal.ofReal ((Matrix.vandermonde
       (interiorBlockTerminal hbt (chamberBlockObserve I T a b X))).det /
-      (Matrix.vandermonde x.1).det) =
+      (Matrix.vandermonde x.val).det) =
     ENNReal.ofReal ((Matrix.vandermonde (brownianChamberEndpoint T X)).det /
-      (Matrix.vandermonde x.1).det) := by
+      (Matrix.vandermonde x.val).det) := by
   -- Replace the observed terminal row by the actual terminal row.
   rw [chamberBlockTerminal_observe]
 

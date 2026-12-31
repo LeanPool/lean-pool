@@ -137,7 +137,7 @@ theorem exists_real_quantile_sampler_with_forward_field_ae_parameter
     have hValueNeZero : (s : ℝ) ≠ 0 := by
       intro hzero
       exact hs (Subtype.ext hzero)
-    exact lt_of_le_of_ne s.2.1 (Ne.symm hValueNeZero)
+    exact lt_of_le_of_ne s.property.1 (Ne.symm hValueNeZero)
   refine ⟨q, hQMeas, hQCDF, hQLaw, hQCov, ?_, ?_⟩
   · simpa only [coalesces] using hCoalescesAE
   · filter_upwards [hPositive, hParameterCoalesces] with s hsPositive hsCoalesces

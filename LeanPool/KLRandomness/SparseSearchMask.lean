@@ -103,7 +103,7 @@ theorem mulVecLin_eq_columnMap {m r : ℕ}
     (A : Matrix (Fin r) (Fin m) (ZMod 2)) :
     A.mulVecLin = columnMap (fun j i => A i j) := by
   ext x i
-  simp [columnMap, Matrix.mulVec, dotProduct, mul_comm]
+  simp [columnMap_apply, Matrix.mulVec, dotProduct, mul_comm]
 
 /-- Zeroing columns and dropping them have the same surjectivity behavior. -/
 theorem zero_columns_surjective_iff {K V ι : Type*} [Field K] [AddCommGroup V]

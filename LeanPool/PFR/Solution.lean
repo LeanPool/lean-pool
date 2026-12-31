@@ -82,7 +82,7 @@ private theorem torsion_pfr_aux {G : Type*} [AddCommGroup G] {m : ℕ} [NeZero m
   have htorsion' : ∀ x : G', m • x = 0 := fun x ↦ by
     ext
     push_cast
-    exact htorsion x.1
+    exact htorsion x.val
   obtain ⟨H', c', hc', hH'A, hsub⟩ := torsion_PFR hm htorsion' (hA₀.preimage' A_rg) hA'
   have hHmap : ((H'.map f : AddSubgroup G) : Set G) = ι '' (H' : Set G') := by
     rw [AddSubgroup.coe_map]; rfl

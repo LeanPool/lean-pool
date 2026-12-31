@@ -104,7 +104,7 @@ theorem parsedPauliOp_eq_extend {I V A PA : Type*}
 /-- The `i`-th bit of the tailored encoding of an answer of the guarded game. -/
 def fbit (hc : 2 ≤ c) (R : ℕ) (splitR : AuxType 7 × Bool → BitStr → ℕ)
     (p : QuestionType QLD.Ty 7) (i : ℕ) (a : CanonicalComplete.Answer c lam n) : Bool :=
-  (enc (registerBits c lam n) R splitR p (CanonicalComplete.encodeAnswer c hc lam n a).1).getD
+  (enc (registerBits c lam n) R splitR p (CanonicalComplete.encodeAnswer c hc lam n a).val).getD
     i false
 
 theorem fbit_pauli (hc : 2 ≤ c) (R : ℕ) (splitR : AuxType 7 × Bool → BitStr → ℕ)
@@ -150,9 +150,9 @@ variable (V : TailoredVerifier 7) (R : ℕ)
 above. -/
 theorem isZBit_input_readable
     (hZ : ∀ p j, j < V.lenOf (2 ^ n) (toBits p.2) false →
-      IsZBit (RW.P.M p) fun a => a.1.getD j false) (p : Bool × W.Questions (2 ^ n)) (j : ℕ) :
+      IsZBit (RW.P.M p) fun a => a.val.getD j false) (p : Bool × W.Questions (2 ^ n)) (j : ℕ) :
     IsZBit (RW.P.M p) fun a =>
-      if j < V.lenOf (2 ^ n) (toBits p.2) false then a.1.getD j false else false := by
+      if j < V.lenOf (2 ^ n) (toBits p.2) false then a.val.getD j false else false := by
   by_cases h : j < V.lenOf (2 ^ n) (toBits p.2) false
   · simp only [h, ↓reduceIte]
     exact hZ p j h
@@ -169,16 +169,16 @@ theorem toBits_getD {Q : ℕ} (v : Fin Q → 𝔽₂) (j : ℕ) :
 answer.** -/
 theorem isXBit_pair_input {t : AuxType 7 × Bool} (ht : t.1 = .introspect ∨ t.1 = .sample)
     (splitR : AuxType 7 × Bool → BitStr → ℕ)
-    (hX : ∀ p j, IsXBit (RW.P.M p) fun a => a.1.getD j false)
+    (hX : ∀ p j, IsXBit (RW.P.M p) fun a => a.val.getD j false)
     (hZ : ∀ p j, j < V.lenOf (2 ^ n) (toBits p.2) false →
-      IsZBit (RW.P.M p) fun a => a.1.getD j false)
+      IsZBit (RW.P.M p) fun a => a.val.getD j false)
     (p : Bool × W.Questions (2 ^ n)) {yb : BitStr} (hyb : yb.length = registerBits c lam n)
     (hsp : splitR t yb = V.lenOf (2 ^ n) (toBits p.2) false)
     (hR : V.lenOf (2 ^ n) (toBits p.2) false ≤ R) (i : ℕ) :
     IsXBit (RW.P.M p) (fun α => (enc (registerBits c lam n) R splitR (P := QLD.Ty)
-      (.inr t) (pairBits yb α.1)).getD i false) ∧
+      (.inr t) (pairBits yb α.val)).getD i false) ∧
     (i < registerBits c lam n + R → IsZBit (RW.P.M p) (fun α => (enc (registerBits c lam n)
-      R splitR (P := QLD.Ty) (.inr t) (pairBits yb α.1)).getD i false)) := by
+      R splitR (P := QLD.Ty) (.inr t) (pairBits yb α.val)).getD i false)) := by
   simp only [getD_enc_pair ht hyb (hsp ▸ hR), hsp]
   by_cases h1 : i < registerBits c lam n
   · simp only [h1, ↓reduceIte]
@@ -193,9 +193,9 @@ theorem isXBit_pair_input {t : AuxType 7 × Bool} (ht : t.1 = .introspect ∨ t.
 /-- **The bits of a Read answer outside its dual register, at a fixed register, as bits of the
 input's answer.** -/
 theorem isXBit_read_input {w : Bool} (splitR : AuxType 7 × Bool → BitStr → ℕ)
-    (hX : ∀ p j, IsXBit (RW.P.M p) fun a => a.1.getD j false)
+    (hX : ∀ p j, IsXBit (RW.P.M p) fun a => a.val.getD j false)
     (hZ : ∀ p j, j < V.lenOf (2 ^ n) (toBits p.2) false →
-      IsZBit (RW.P.M p) fun a => a.1.getD j false)
+      IsZBit (RW.P.M p) fun a => a.val.getD j false)
     (p : Bool × W.Questions (2 ^ n)) {yb ypb : BitStr} (hyb : yb.length = registerBits c lam n)
     (hypb : ypb.length = registerBits c lam n)
     (hsp : splitR (.read, w) yb = V.lenOf (2 ^ n) (toBits p.2) false)
@@ -203,9 +203,9 @@ theorem isXBit_read_input {w : Bool} (splitR : AuxType 7 × Bool → BitStr → 
     (hi : ¬(¬i < registerBits c lam n ∧ ¬i - registerBits c lam n < R ∧
       i - registerBits c lam n - R < registerBits c lam n)) :
     IsXBit (RW.P.M p) (fun α => (enc (registerBits c lam n) R splitR (P := QLD.Ty)
-      (.inr (.read, w)) (tripleBits yb ypb α.1)).getD i false) ∧
+      (.inr (.read, w)) (tripleBits yb ypb α.val)).getD i false) ∧
     (i < registerBits c lam n + R → IsZBit (RW.P.M p) (fun α => (enc (registerBits c lam n)
-      R splitR (P := QLD.Ty) (.inr (.read, w)) (tripleBits yb ypb α.1)).getD i false)) := by
+      R splitR (P := QLD.Ty) (.inr (.read, w)) (tripleBits yb ypb α.val)).getD i false)) := by
   simp only [getD_enc_read hyb hypb (hsp ▸ hR), hsp]
   by_cases h1 : i < registerBits c lam n
   · simp only [h1, ↓reduceIte]
@@ -242,10 +242,10 @@ section Labels
 
 variable (V : TailoredVerifier 7) (hc : 2 ≤ c)
   (hlen : ∀ p a, RW.P.M p a ≠ 0 →
-    a.1.length = V.lenOf (2 ^ n) (toBits p.2) false + V.lenOf (2 ^ n) (toBits p.2) true)
-  (hX : ∀ p j, IsXBit (RW.P.M p) fun a => a.1.getD j false)
+    a.val.length = V.lenOf (2 ^ n) (toBits p.2) false + V.lenOf (2 ^ n) (toBits p.2) true)
+  (hX : ∀ p j, IsXBit (RW.P.M p) fun a => a.val.getD j false)
   (hZ : ∀ p j, j < V.lenOf (2 ^ n) (toBits p.2) false →
-    IsZBit (RW.P.M p) fun a => a.1.getD j false)
+    IsZBit (RW.P.M p) fun a => a.val.getD j false)
 
 include hlen in
 /-- The input's readable length is at most the answer bound: some answer has a nonzero
@@ -261,7 +261,7 @@ theorem lenOf_le (p : Bool × W.Questions (2 ^ n)) (κ : Bool) :
         (1 : Matrix (Fin RW.d) (Fin RW.d) ℂ) ⟨0, RW.d_pos⟩ ⟨0, RW.d_pos⟩ := by rw [h1]
     simp at this
   have h1 := hlen p α hα
-  have h2 := α.2
+  have h2 := α.property
   cases κ <;> omega
 
 theorem srcSplitR_eq (t : AuxType 7 × Bool) (ht : t.1 ≠ .sample)
@@ -288,7 +288,7 @@ theorem fbit_pair (splitR : AuxType 7 × Bool → BitStr → ℕ) (t : AuxType 7
     (fun α : Verifier.Answers ((2 ^ n) ^ lam) => (fbit hc ((2 ^ n) ^ lam) splitR (.inr t) i ∘
       (AuxiliaryQuotient.answerEquiv (numbering c lam n)).symm) (.pair y α)) =
       fun α => (enc (registerBits c lam n) ((2 ^ n) ^ lam) splitR (P := QLD.Ty) (.inr t)
-        (pairBits (toBits ((reindexEquiv (numbering c lam n)).symm y)) α.1)).getD i false := rfl
+        (pairBits (toBits ((reindexEquiv (numbering c lam n)).symm y)) α.val)).getD i false := rfl
 
 include hlen hX hZ in
 /-- **The bits at an Introspect label.** -/
@@ -378,14 +378,14 @@ theorem length_toBits_symm (y : BinaryComplete.Seed (registerPower c lam n) (fie
 theorem encodeAnswer_read (y yp : BinaryComplete.Seed (registerPower c lam n) (fieldBits c lam n))
     (α : Verifier.Answers ((2 ^ n) ^ lam)) :
     (CanonicalComplete.encodeAnswer c hc lam n
-      ((AuxiliaryQuotient.answerEquiv (numbering c lam n)).symm (.read y yp α))).1 =
+      ((AuxiliaryQuotient.answerEquiv (numbering c lam n)).symm (.read y yp α))).val =
       tripleBits (toBits ((reindexEquiv (numbering c lam n)).symm y))
-        (toBits ((reindexEquiv (numbering c lam n)).symm yp)) α.1 := rfl
+        (toBits ((reindexEquiv (numbering c lam n)).symm yp)) α.val := rfl
 
 theorem encodeAnswer_hide
     (y yp x : BinaryComplete.Seed (registerPower c lam n) (fieldBits c lam n)) :
     (CanonicalComplete.encodeAnswer c hc lam n
-      ((AuxiliaryQuotient.answerEquiv (numbering c lam n)).symm (.hide y yp x))).1 =
+      ((AuxiliaryQuotient.answerEquiv (numbering c lam n)).symm (.hide y yp x))).val =
       tripleBits (toBits ((reindexEquiv (numbering c lam n)).symm y))
         (toBits ((reindexEquiv (numbering c lam n)).symm yp))
         (toBits ((reindexEquiv (numbering c lam n)).symm x)) := rfl
@@ -430,10 +430,10 @@ theorem bits_read (w' w : Bool) (z : Fin (PauliSampler.dimension c lam n) → �
         (α : Verifier.Answers ((2 ^ n) ^ lam)),
         (enc (registerBits c lam n) ((2 ^ n) ^ lam) (srcSplitR V W hs) (P := QLD.Ty)
           (.inr (.read, w)) (tripleBits (toBits ((reindexEquiv (numbering c lam n)).symm y))
-            (toBits ((reindexEquiv (numbering c lam n)).symm yp)) α.1)).getD i false =
+            (toBits ((reindexEquiv (numbering c lam n)).symm yp)) α.val)).getD i false =
         (enc (registerBits c lam n) ((2 ^ n) ^ lam) (srcSplitR V W hs) (P := QLD.Ty)
           (.inr (.read, w)) (tripleBits (toBits ((reindexEquiv (numbering c lam n)).symm y))
-            (toBits ((reindexEquiv (numbering c lam n)).symm 0)) α.1)).getD i false := by
+            (toBits ((reindexEquiv (numbering c lam n)).symm 0)) α.val)).getD i false := by
       intro y yp α
       rw [getD_enc_read (length_toBits_symm _) (length_toBits_symm _) (hsR y),
         getD_enc_read (length_toBits_symm _) (length_toBits_symm _) (hsR y)]
@@ -459,7 +459,7 @@ theorem bits_read (w' w : Bool) (z : Fin (PauliSampler.dimension c lam n) → �
         (family_supported W hs w) _ (fun yα => (enc (registerBits c lam n) ((2 ^ n) ^ lam)
           (srcSplitR V W hs) (P := QLD.Ty) (.inr (.read, w))
           (tripleBits (toBits ((reindexEquiv (numbering c lam n)).symm yα.1))
-            (toBits ((reindexEquiv (numbering c lam n)).symm 0)) yα.2.1)).getD i false)
+            (toBits ((reindexEquiv (numbering c lam n)).symm 0)) yα.2.val)).getD i false)
         (fun y yp α => ?_) fun y => ?_
       · dsimp only [Function.comp, fbit]
         rw [encodeAnswer_read hc]
@@ -473,7 +473,7 @@ theorem bits_read (w' w : Bool) (z : Fin (PauliSampler.dimension c lam n) → �
         (family_supported W hs w) _ (fun yα => (enc (registerBits c lam n) ((2 ^ n) ^ lam)
           (srcSplitR V W hs) (P := QLD.Ty) (.inr (.read, w))
           (tripleBits (toBits ((reindexEquiv (numbering c lam n)).symm yα.1))
-            (toBits ((reindexEquiv (numbering c lam n)).symm 0)) yα.2.1)).getD i false)
+            (toBits ((reindexEquiv (numbering c lam n)).symm 0)) yα.2.val)).getD i false)
         (fun y yp α => ?_) fun y => ?_
       · dsimp only [Function.comp, fbit]
         rw [encodeAnswer_read hc]

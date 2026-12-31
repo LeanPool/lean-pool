@@ -325,7 +325,7 @@ theorem roundedEllipsoidInflation_pow_bound {d : ℕ} (hd : 0 < d) :
   have hpow : (1 + η) ^ d ≤ (Real.exp η) ^ d :=
     pow_le_pow_left₀ (by positivity) hbase d
   have hexpEq : (Real.exp η) ^ d = Real.exp t := by
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
   have hrem := Real.abs_exp_sub_one_sub_id_le
     (x := t) (by rw [abs_of_nonneg ht0]; exact ht1)
   have hexpUpper : Real.exp t ≤ 1 + t + t ^ 2 := by

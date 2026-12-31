@@ -61,16 +61,16 @@ instance : Countable StrictTimeRectangleIndex := by
 /-- The physical rectangle selected by a finite-cover index. -/
 noncomputable def strictTimeRectangle (i : StrictTimeRectangleIndex) : Set (Fin 4 → ℝ) :=
   let f := strictTimeFiniteCover i.1
-  DL.brownianPhysicalRectangle (f.R i.2.1) (f.a i.2.1) (f.b i.2.1)
-    (f.c i.2.1) (f.d i.2.1)
+  DL.brownianPhysicalRectangle (f.R i.2.val) (f.a i.2.val) (f.b i.2.val)
+    (f.c i.2.val) (f.d i.2.val)
 
 /-- The endpoint certificates come from `IsCompact.exists_finite_strictTime_rectangles`.
 The selected finite cover retains those accepted endpoint certificates. -/
 theorem strictTimeRectangle_bounds (i : StrictTimeRectangleIndex) :
     let f := strictTimeFiniteCover i.1
-    0 ≤ f.R i.2.1 ∧ f.a i.2.1 ≤ f.b i.2.1 ∧
-      f.b i.2.1 < f.c i.2.1 ∧ f.c i.2.1 ≤ f.d i.2.1 := by
-  exact (strictTimeFiniteCover i.1).bounds i.2.1 i.2.2
+    0 ≤ f.R i.2.val ∧ f.a i.2.val ≤ f.b i.2.val ∧
+      f.b i.2.val < f.c i.2.val ∧ f.c i.2.val ≤ f.d i.2.val := by
+  exact (strictTimeFiniteCover i.1).bounds i.2.val i.2.property
 
 /-- Every selected `DL.brownianPhysicalRectangle` lies in the strict-time domain,
 using the endpoint certificates from `IsCompact.exists_finite_strictTime_rectangles`. -/
@@ -93,12 +93,12 @@ noncomputable def strictTimeLiftedRectangle (i : StrictTimeRectangleIndex) :
 coordinates are unchanged. -/
 def strictTimeRectangleHomeomorph (i : StrictTimeRectangleIndex) :
     strictTimeLiftedRectangle i ≃ₜ strictTimeRectangle i where
-  toFun x := ⟨x.1.1, x.2⟩
-  invFun x := ⟨⟨x.1, strictTimeRectangle_subset_domain i x.2⟩, x.2⟩
+  toFun x := ⟨x.val.val, x.property⟩
+  invFun x := ⟨⟨x.val, strictTimeRectangle_subset_domain i x.property⟩, x.property⟩
   left_inv x := by cases x; rfl
   right_inv x := by cases x; rfl
-  continuous_toFun := (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _
-  continuous_invFun := (continuous_subtype_val.subtype_mk _).subtype_mk _
+  continuous_toFun := (continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _
+  continuous_invFun := (continuous_subtypeVal.subtype_mk _).subtype_mk _
 
 /-- Lifted rectangles are compact by `DL.isCompact_brownianPhysicalRectangle`. -/
 theorem isCompact_strictTimeLiftedRectangle (i : StrictTimeRectangleIndex) :
@@ -117,9 +117,9 @@ theorem strictTimeLiftedRectangle_interior_cover :
   apply eq_univ_iff_forall.mpr
   intro z
   -- Locate the point in a window and select a rectangle with strict bounds.
-  obtain ⟨m, hm⟩ := exists_mem_strictTimeCompact z.2
+  obtain ⟨m, hm⟩ := exists_mem_strictTimeCompact z.property
   let f := strictTimeFiniteCover m
-  obtain ⟨j, hj, h0, h0', h1, h1', h2, h2', h3, h3'⟩ := f.cover z.1 hm
+  obtain ⟨j, hj, h0, h0', h1, h1', h2, h2', h3, h3'⟩ := f.cover z.val hm
   let i : StrictTimeRectangleIndex := ⟨m, j, hj⟩
   let U : Set (Fin 4 → ℝ) := {w | -f.R j < w 0 ∧ w 0 < f.R j ∧
     -f.R j < w 1 ∧ w 1 < f.R j ∧ f.a j < w 2 ∧ w 2 < f.b j ∧
@@ -136,11 +136,11 @@ theorem strictTimeLiftedRectangle_interior_cover :
         (isOpen_lt (continuous_apply 3) continuous_const)))))))
   apply mem_iUnion.mpr
   refine ⟨i, mem_interior_iff_mem_nhds.mpr ?_⟩
-  apply Filter.mem_of_superset ((ho.preimage continuous_subtype_val).mem_nhds
-    (show z.1 ∈ U from ⟨h0, h0', h1, h1', h2, h2', h3, h3'⟩))
+  apply Filter.mem_of_superset ((ho.preimage continuous_subtypeVal).mem_nhds
+    (show z.val ∈ U from ⟨h0, h0', h1, h1', h2, h2', h3, h3'⟩))
   intro w hw
-  change (∀ k, ![-f.R j, -f.R j, f.a j, f.c j] k ≤ w.1 k) ∧
-    (∀ k, w.1 k ≤ ![f.R j, f.R j, f.b j, f.d j] k)
+  change (∀ k, ![-f.R j, -f.R j, f.a j, f.c j] k ≤ w.val k) ∧
+    (∀ k, w.val k ≤ ![f.R j, f.R j, f.b j, f.d j] k)
   -- Relax each strict bound to the corresponding closed rectangle bound.
   rcases hw with ⟨w0, w0u, w1, w1u, w2, w2u, w3, w3u⟩
   constructor <;> intro k <;> fin_cases k <;> simp <;> linarith

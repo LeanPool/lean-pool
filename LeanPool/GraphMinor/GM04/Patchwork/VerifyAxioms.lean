@@ -205,20 +205,21 @@ open Classical in
 theorem sup_emptySubgraph_reachable_iff (H : (⊤ : SimpleGraph α).Subgraph) (V : Set α)
     (a b : (H ⊔ emptySubgraph V).verts) :
     (H ⊔ emptySubgraph V).coe.Reachable a b ↔
-      a = b ∨ ∃ (ha : a.1 ∈ H.verts) (hb : b.1 ∈ H.verts), H.coe.Reachable ⟨a.1, ha⟩ ⟨b.1, hb⟩ := by
+      a = b ∨ ∃ (ha : a.val ∈ H.verts) (hb : b.val ∈ H.verts), H.coe.Reachable ⟨a.val, ha⟩ ⟨b.val,
+          hb⟩ := by
   rw [reachable_iff_reflTransGen]
   constructor
   · intro h
     induction h with
     | refl => exact Or.inl rfl
     | @tail y z _ hyz ih =>
-      have hyz_H : H.Adj y.1 z.1 := by
+      have hyz_H : H.Adj y.val z.val := by
         rcases hyz with hyz | hyz
         · exact hyz
         · exact False.elim hyz
-      have hy : y.1 ∈ H.verts := H.edge_vert hyz_H
-      have hz : z.1 ∈ H.verts := H.edge_vert hyz_H.symm
-      have hstep : H.coe.Reachable ⟨y.1, hy⟩ ⟨z.1, hz⟩ := Adj.reachable hyz_H
+      have hy : y.val ∈ H.verts := H.edge_vert hyz_H
+      have hz : z.val ∈ H.verts := H.edge_vert hyz_H.symm
+      have hstep : H.coe.Reachable ⟨y.val, hy⟩ ⟨z.val, hz⟩ := Adj.reachable hyz_H
       rcases ih with rfl | ⟨ha, hy', hry⟩
       · exact Or.inr ⟨hy, hz, hstep⟩
       · exact Or.inr ⟨ha, hz, hry.trans hstep⟩
@@ -226,9 +227,9 @@ theorem sup_emptySubgraph_reachable_iff (H : (⊤ : SimpleGraph α).Subgraph) (V
     · exact Relation.ReflTransGen.refl
     · rw [reachable_iff_reflTransGen] at hr
       suffices ∀ (x y : H.verts), Relation.ReflTransGen H.coe.Adj x y →
-          ∀ (hx : x.1 ∈ (H ⊔ emptySubgraph V).verts) (hy : y.1 ∈ (H ⊔ emptySubgraph V).verts),
-          Relation.ReflTransGen (H ⊔ emptySubgraph V).coe.Adj ⟨x.1, hx⟩ ⟨y.1, hy⟩ from
-        this ⟨a.1, ha⟩ ⟨b.1, hb⟩ hr a.2 b.2
+          ∀ (hx : x.val ∈ (H ⊔ emptySubgraph V).verts) (hy : y.val ∈ (H ⊔ emptySubgraph V).verts),
+          Relation.ReflTransGen (H ⊔ emptySubgraph V).coe.Adj ⟨x.val, hx⟩ ⟨y.val, hy⟩ from
+        this ⟨a.val, ha⟩ ⟨b.val, hb⟩ hr a.property b.property
       intro x y hxy
       induction hxy with
       | refl =>
@@ -236,7 +237,7 @@ theorem sup_emptySubgraph_reachable_iff (H : (⊤ : SimpleGraph α).Subgraph) (V
         exact Relation.ReflTransGen.refl
       | @tail u w _ huw ih =>
         intro hx hw
-        have hu : u.1 ∈ (H ⊔ emptySubgraph V).verts := Or.inl u.2
+        have hu : u.val ∈ (H ⊔ emptySubgraph V).verts := Or.inl u.property
         exact (ih hx hu).tail (Or.inl huw)
 
 omit [Preorder Ω] in
@@ -244,7 +245,7 @@ open Classical in
 theorem IsComponent.sup_emptySubgraph {H D : (⊤ : SimpleGraph α).Subgraph} (h : IsComponent H D)
     (V : Set α) : IsComponent (H ⊔ emptySubgraph V) D := by
   obtain ⟨x, rfl⟩ := h
-  let x' : (H ⊔ emptySubgraph V).verts := ⟨x.1, Or.inl x.2⟩
+  let x' : (H ⊔ emptySubgraph V).verts := ⟨x.val, Or.inl x.property⟩
   refine ⟨x', ?_⟩
   have hverts : componentVerts H x = componentVerts (H ⊔ emptySubgraph V) x' := by
     ext w
@@ -252,12 +253,12 @@ theorem IsComponent.sup_emptySubgraph {H D : (⊤ : SimpleGraph α).Subgraph} (h
     constructor
     · rintro ⟨hw, hr⟩
       refine ⟨Or.inl hw, (sup_emptySubgraph_reachable_iff H V x' ⟨w, Or.inl hw⟩).mpr ?_⟩
-      exact Or.inr ⟨x.2, hw, hr⟩
+      exact Or.inr ⟨x.property, hw, hr⟩
     · rintro ⟨hw, hr⟩
       rcases (sup_emptySubgraph_reachable_iff H V x' ⟨w, hw⟩).mp hr with hEq | ⟨_, hwH, hrH⟩
-      · have hwx : w = x.1 := congrArg Subtype.val hEq.symm
+      · have hwx : w = x.val := congrArg Subtype.val hEq.symm
         subst hwx
-        exact ⟨x.2, Reachable.refl x⟩
+        exact ⟨x.property, Reachable.refl x⟩
       · exact ⟨hwH, hrH⟩
   ext u v
   · exact (congrArg (u ∈ ·) hverts).to_iff
@@ -398,7 +399,7 @@ private theorem reindex_components_by_roots {G G₂ : RootedHypergraph α β}
     ∃ (C : Fin G.roots.length → (⊤ : SimpleGraph α).Subgraph)
       (v : Fin G.roots.length → α),
       (∀ i, IsComponent H (C i)) ∧ Function.Injective C ∧
-      (∀ i, G.roots[i.1]'i.2 ∈ (C i).verts) ∧
+      (∀ i, G.roots[i.val]'i.isLt ∈ (C i).verts) ∧
       (∀ i, v i ∈ (C i).verts) ∧ (∀ i, v i ∈ X) := by
   let k := G.roots.length
   let yOf (j : Fin k) : α := ((hD_spec j).2.2).choose
@@ -409,13 +410,13 @@ private theorem reindex_components_by_roots {G G₂ : RootedHypergraph α β}
     exact ((hD_spec j).2.2).choose_spec.2
   let idxOf (j : Fin k) : Fin k :=
     ⟨G.roots.idxOf (yOf j), List.idxOf_lt_length_of_mem (hyOf_Y j)⟩
-  have hidxOf_get : ∀ j : Fin k, G.roots[(idxOf j).1]'(idxOf j).2 = yOf j :=
-    fun j ↦ List.getElem_idxOf (idxOf j).2
+  have hidxOf_get : ∀ j : Fin k, G.roots[(idxOf j).val]'(idxOf j).isLt = yOf j :=
+    fun j ↦ List.getElem_idxOf (idxOf j).isLt
   have hidxOf_inj : Function.Injective idxOf := by
     intro j₁ j₂ hEq
     have hyEq : yOf j₁ = yOf j₂ := by
       rw [← hidxOf_get j₁, ← hidxOf_get j₂]
-      exact congrArg (fun m : Fin k ↦ G.roots[m.1]'m.2) hEq
+      exact congrArg (fun m : Fin k ↦ G.roots[m.val]'m.isLt) hEq
     have hDEq : D j₁ = D j₂ :=
       (hD_spec j₁).1.eq_of_mem (hD_spec j₂).1 (hyOf_D j₁) (hyEq ▸ hyOf_D j₂)
     exact hD_inj hDEq
@@ -425,17 +426,26 @@ private theorem reindex_components_by_roots {G G₂ : RootedHypergraph α β}
   let C (i : Fin k) : (⊤ : SimpleGraph α).Subgraph := D (eIdx.symm i)
   have hC_comp : ∀ i : Fin k, IsComponent H (C i) := fun i ↦ (hD_spec (eIdx.symm i)).1
   have hC_inj : Function.Injective C := hD_inj.comp eIdx.symm.injective
-  have hC_root : ∀ i : Fin k, G.roots[i.1]'i.2 ∈ (C i).verts := by
+  have hC_root : ∀ i : Fin k, G.roots[i.val]'i.isLt ∈ (C i).verts := by
     intro i
     have h1 : idxOf (eIdx.symm i) = i := eIdx.apply_symm_apply i
-    have h2 : G.roots[i.1]'i.2 = yOf (eIdx.symm i) :=
-      (congrArg (fun m : Fin k ↦ G.roots[m.1]'m.2) h1).symm.trans (hidxOf_get (eIdx.symm i))
+    have h2 : G.roots[i.val]'i.isLt = yOf (eIdx.symm i) :=
+      (congrArg (fun m : Fin k ↦ G.roots[m.val]'m.isLt) h1).symm.trans (hidxOf_get (eIdx.symm i))
     rw [h2]
     exact hyOf_D (eIdx.symm i)
   let v (i : Fin k) : α := ((hD_spec (eIdx.symm i)).2.1).choose
   have hv_C : ∀ i : Fin k, v i ∈ (C i).verts := fun i ↦ ((hD_spec (eIdx.symm i)).2.1).choose_spec.1
   have hv_X : ∀ i : Fin k, v i ∈ X := fun i ↦ ((hD_spec (eIdx.symm i)).2.1).choose_spec.2
   exact ⟨C, v, hC_comp, hC_inj, hC_root, hv_C, hv_X⟩
+
+/-- An injective family of `k` points of a finite set with at most `k` elements enumerates the
+whole set. -/
+private theorem range_eq_of_injective_of_ncard_le {k : ℕ} {v : Fin k → α} {X : Set α}
+    (hv_inj : Function.Injective v) (hv_X : ∀ i, v i ∈ X) (hX_fin : X.Finite)
+    (hX_le : X.ncard ≤ k) : Set.range v = X := by
+  refine Set.eq_of_subset_of_ncard_le (Set.range_subset_iff.mpr hv_X) ?_ hX_fin
+  rw [Set.ncard_range_of_injective hv_inj, Nat.card_eq_fintype_card, Fintype.card_fin]
+  exact hX_le
 
 open Classical in
 /-- Graph Minors IV, Section 9, Axiom 3 (pages 251–252):
@@ -467,15 +477,9 @@ theorem axiom3_patchwork (hM : MengerStatement.{u, v}) {P : ℕ → Patchwork Ω
     have hCEq : C i₁ = C i₂ :=
       (hC_comp i₁).eq_of_mem (hC_comp i₂) (hv_C i₁) (hEq ▸ hv_C i₂)
     exact hC_inj hCEq
-  have hrange_v : Set.range v = X := by
-    have hsub : Set.range v ⊆ X := Set.range_subset_iff.mpr hv_X
-    have hcard_range : (Set.range v).ncard = k := by
-      rw [Set.ncard_range_of_injective hv_inj, Nat.card_eq_fintype_card, Fintype.card_fin]
-    have hX_fin : X.Finite := (G₁.toHypergraph ∩ G₂.toHypergraph).vertexSet_finite
-    have hX_le : X.ncard ≤ (Set.range v).ncard := by
-      rw [hcard_range]
-      exact hord.le
-    exact Set.eq_of_subset_of_ncard_le hsub hX_le hX_fin
+  have hrange_v : Set.range v = X :=
+    range_eq_of_injective_of_ncard_le hv_inj hv_X
+      (G₁.toHypergraph ∩ G₂.toHypergraph).vertexSet_finite hord.le
   let π₁ : List α := List.ofFn v
   have hπ₁_len : π₁.length = k := List.length_ofFn
   have hπ₁_nodup : π₁.Nodup := List.nodup_ofFn.mpr hv_inj

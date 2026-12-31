@@ -911,7 +911,7 @@ theorem isStationary_cofinalityOne : IsStationary cofinalityOne := by
   intro C hC
   let d : Index 0 → Index 1 := fun a ↦ (Order.enum C hC.isCofinal (liftIndex a)).val
   have hd : StrictMono d :=
-    (Subtype.strictMono_coe _).comp
+    (Subtype.val_strictMono _).comp
       ((Order.enum C hC.isCofinal).strictMono.comp liftIndex_strictMono)
   let o : Ordinal.{0} := ⨆ a, (d a).toOrd.val
   have ho : o < Ordinal.omega 2 := by

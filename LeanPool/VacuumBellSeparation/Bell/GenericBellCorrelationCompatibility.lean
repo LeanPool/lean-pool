@@ -93,10 +93,10 @@ a general ambient state extension; its agreement on the joint algebra is all
 that is used to transfer the existing literal Tsirelson theorem. -/
 theorem jointBellCorrelation_bounds (A B : VonNeumannAlgebra H)
     (hcomm : Commuting A B) (φ : StateSpace (jointAlgebra A B)) :
-    1 ≤ jointBellCorrelation A B φ.1 ∧
-      jointBellCorrelation A B φ.1 ≤ Real.sqrt 2 := by
-  obtain ⟨ψ, hψ1, hψ⟩ := φ.2
-  have he : (fun T => ψ T) = (fun T => φ.1 T) := funext hψ
+    1 ≤ jointBellCorrelation A B φ.val ∧
+      jointBellCorrelation A B φ.val ≤ Real.sqrt 2 := by
+  obtain ⟨ψ, hψ1, hψ⟩ := φ.property
+  have he : (fun T => ψ T) = (fun T => φ.val T) := funext hψ
   have hA : (A : Set (H →L[ℂ] H)) ⊆ (jointAlgebra A B).toStarSubalgebra := by
     intro X hX
     exact subset_generatedVNA_for_bell _ (Set.mem_union_left _ hX)
@@ -104,9 +104,9 @@ theorem jointBellCorrelation_bounds (A B : VonNeumannAlgebra H)
     intro Y hY
     exact subset_generatedVNA_for_bell _ (Set.mem_union_right _ hY)
   obtain ⟨ω, hω⟩ := exists_state_extension_vonNeumann (jointAlgebra A B) ψ hψ1
-  have hb : jointBellCorrelation A B φ.1 = bellCorrelation ω A B := by
+  have hb : jointBellCorrelation A B φ.val = bellCorrelation ω A B := by
     calc
-      jointBellCorrelation A B φ.1 = jointBellCorrelation A B ψ :=
+      jointBellCorrelation A B φ.val = jointBellCorrelation A B ψ :=
         congrArg (jointBellCorrelation A B) he.symm
       _ = localBellCorrelation (jointAlgebra A B).toStarSubalgebra ψ A B hA hB :=
         jointBellCorrelation_eq_localBellCorrelation A B ψ hA hB

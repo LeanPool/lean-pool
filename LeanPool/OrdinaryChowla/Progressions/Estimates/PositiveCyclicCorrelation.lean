@@ -341,7 +341,7 @@ theorem translatedCyclicProduct_norm_bound (h : ι → ZMod N) (u : ι → ℤ �
   rw [norm_prod]
   calc
     _ ≤ ∏ _i : ι, Real.exp p := Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _) (fun i _ => hu i _)
-    _ = _ := by rw [Finset.prod_const, Finset.card_univ, Real.exp_nat_mul]
+    _ = _ := by rw [Finset.prod_const, Finset.card_univ, Real.exp_natCast_mul]
 
 theorem translatedCyclicProduct_cut_correlation (h : ι → ZMod N) (u : ι → ℤ → ℂ)
     (f : ZMod N → ℂ) {a : ℕ} (ha : a ∈ commonCyclicCuts h) :

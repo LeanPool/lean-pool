@@ -133,7 +133,7 @@ lemma transport_abv (v : Place K) (i : Fin σ.N) (y x : d.DN) :
   refine (Finset.prod_le_prod₀ (fun _ _ => v.abv.nonneg _) (fun j _ =>
     abv_le v (d.small i j (y j) (x j)))).trans_eq ?_
   rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin,
-    ← Real.exp_nat_mul, ← Gauge.arch_const_mul]
+    ← Real.exp_natCast_mul, ← Gauge.arch_const_mul]
   have hn : (σ.n : ℝ) ≠ 0 := (Nat.cast_pos (α := ℝ)).mpr σ.n_pos |>.ne'
   congr 2
   field_simp

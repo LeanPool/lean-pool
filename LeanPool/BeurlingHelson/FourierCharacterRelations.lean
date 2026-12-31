@@ -32,7 +32,8 @@ variable {d : Type*} [Fintype d]
 theorem mFourier_arg_add (n : d → ℤ) (x y : UnitAddTorus d) :
     mFourier n (x+y)=mFourier n x*mFourier n y := by
   unfold mFourier
-  simp only [ContinuousMap.coe_mk,Pi.add_apply,fourier_apply,zsmul_add,AddCircle.toCircle_add,
+  simp only [ContinuousMap.coe_mk,Pi.add_apply,AddCircle.fourier_apply,zsmul_add,
+        AddCircle.toCircle_add,
     Circle.coe_mul,Finset.prod_mul_distrib]
 
 theorem invariant_coeff_zero (H : AddSubgroup (UnitAddTorus d)) (f : C(UnitAddTorus d, ℂ))
@@ -116,7 +117,7 @@ theorem mem_closure_of_relations (H : AddSubgroup (UnitAddTorus d)) (x : UnitAdd
       rw [h0,mul_eq_zero] at hmul
       rcases hmul with h | h
       · have hnorm : ‖mFourier (-n) x‖=1 := by
-          simp only [mFourier, fourier_apply, ContinuousMap.coe_mk, norm_prod,
+          simp only [mFourier, AddCircle.fourier_apply, ContinuousMap.coe_mk, norm_prod,
               Circle.norm_coe,Finset.prod_const_one]
         rw [h,norm_zero] at hnorm
         norm_num at hnorm
@@ -144,7 +145,7 @@ theorem mFourier_sum_eval (n : d → ℤ) (x : UnitAddTorus d) :
     mFourier n x = (AddCircle.toCircle (∑ i,n i • x i):Circle) := by
   classical
   unfold mFourier
-  simp only [ContinuousMap.coe_mk,fourier_apply]
+  simp only [ContinuousMap.coe_mk,AddCircle.fourier_apply]
   induction (Finset.univ : Finset d) using Finset.induction_on with
   | empty => simp
   | @insert i s hi ih =>

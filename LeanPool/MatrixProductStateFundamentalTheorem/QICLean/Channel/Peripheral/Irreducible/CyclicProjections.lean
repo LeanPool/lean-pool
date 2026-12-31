@@ -775,7 +775,7 @@ private lemma unitary_mul_star_cyclicProjection_eq {γ : ℂ} (hγprim : IsPrimi
     simpa [Matrix.conjTranspose_mul, Matrix.conjTranspose_smul] using
       congrArg Matrix.conjTranspose
         (right_mul_cyclicProjection_eq (m := m) hγprim U hUm k)
-  have hU_mul_star : (U : MatrixAlg D) * (U : MatrixAlg D)ᴴ = 1 := U.2.2
+  have hU_mul_star : (U : MatrixAlg D) * (U : MatrixAlg D)ᴴ = 1 := U.property.2
   have hpre :
       (cyclicProjection (m := m) (γ := γ) U k)ᴴ =
         star (γ ^ (k : ℕ)) • ((U : MatrixAlg D) * (cyclicProjection (m := m) (γ := γ) U k)ᴴ) := by

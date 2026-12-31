@@ -47,15 +47,15 @@ namespace RepresentativesProof
 
 private theorem hk :
     ∀ (K : DiamondParameter),
-    let k : Int := K.1
+    let k : Int := K.val
     0 < k := by
   classical
   intro K k
-  dsimp [k]; exact_mod_cast K.2
+  dsimp [k]; exact_mod_cast K.property
 
 private theorem hmem :
     ∀ (K : DiamondParameter),
-    let k : Int := K.1
+    let k : Int := K.val
     ∀ (z : GaussianInt), z ∈ DiamondVertexDomains K false ↔
       -k ≤ z.re ∧ z.re ≤ k ∧ 0 ≤ z.im ∧ z.im ≤ 2 * k ∧
       z.re + z.im ≤ 2 * k + 1 ∧ -z.re + z.im ≤ 2 * k + 1 ∧
@@ -63,10 +63,10 @@ private theorem hmem :
   classical
   intro K k z
   have raw : z ∈ DiamondVertexDomains K false ↔
-      z.re.natAbs ≤ K.1 ∧ (z.im - k).natAbs ≤ K.1 ∧
-      z.re.natAbs + (z.im - k).natAbs ≤ K.1 + 1 := by
+      z.re.natAbs ≤ K.val ∧ (z.im - k).natAbs ≤ K.val ∧
+      z.re.natAbs + (z.im - k).natAbs ≤ K.val + 1 := by
     change max z.re.natAbs (max (z.im - k).natAbs
-      (z.re.natAbs + (z.im - k).natAbs - 1)) ≤ K.1 ↔ _
+      (z.re.natAbs + (z.im - k).natAbs - 1)) ≤ K.val ↔ _
     simp only [max_le_iff, Nat.sub_le_iff_le_add]
   rw [raw]
   have h1 := Int.natCast_natAbs z.re
@@ -94,11 +94,11 @@ private theorem hHmem :
 
 private theorem noA :
     ∀ (K : DiamondParameter),
-    let k : Int := K.1
+    let k : Int := K.val
     let a : GaussianInt := ⟨0, -2 * k⟩
     (∀ (x : GaussianInt), x ∈ DiamondVertexDomains K false ∧ x + ⟨(0 : ℤ), (-2 : ℤ)
-        * (↑(K.1 : ℕ) : ℤ)⟩ ∈ DiamondVertexDomains K false ↔ ∃ (r : ℤ), (-1 : ℤ) ≤ r ∧ r ≤ (1 :
-        ℤ) ∧ x = ⟨r, (2 : ℤ) * (↑(K.1 : ℕ) : ℤ)⟩) → ((∀ (z : GaussianInt), (z ∈
+        * (↑(K.val : ℕ) : ℤ)⟩ ∈ DiamondVertexDomains K false ↔ ∃ (r : ℤ), (-1 : ℤ) ≤ r ∧ r ≤ (1 :
+        ℤ) ∧ x = ⟨r, (2 : ℤ) * (↑(K.val : ℕ) : ℤ)⟩) → ((∀ (z : GaussianInt), (z ∈
         P4818T1HalfOpen K) → (z ∈ DiamondVertexDomains K false)) → (∀ (u : GaussianInt), ∀ (v :
         GaussianInt), (u ∈ P4818T1HalfOpen K) → ((v ∈ P4818T1HalfOpen K) → ((v = u + a) →
         (False))))) := by
@@ -116,11 +116,11 @@ private theorem noA :
 
 private theorem noB :
     ∀ (K : DiamondParameter),
-    let k : Int := K.1
+    let k : Int := K.val
     let b : GaussianInt := ⟨k + 1, k⟩
-    (∀ (x : GaussianInt), x ∈ DiamondVertexDomains K false ∧ x + ⟨(↑(K.1 : ℕ) : ℤ) + (1 :
-        ℤ), (↑(K.1 : ℕ) : ℤ)⟩ ∈ DiamondVertexDomains K false ↔ (∃ (j : ℤ), (1 : ℤ) ≤ j ∧ j
-        ≤ (↑(K.1 : ℕ) : ℤ) ∧ x = ⟨-j, j⟩) ∨ ∃ (j : ℤ), (0 : ℤ) ≤ j ∧ j < (↑(K.1 : ℕ)
+    (∀ (x : GaussianInt), x ∈ DiamondVertexDomains K false ∧ x + ⟨(↑(K.val : ℕ) : ℤ) + (1 :
+        ℤ), (↑(K.val : ℕ) : ℤ)⟩ ∈ DiamondVertexDomains K false ↔ (∃ (j : ℤ), (1 : ℤ) ≤ j ∧ j
+        ≤ (↑(K.val : ℕ) : ℤ) ∧ x = ⟨-j, j⟩) ∨ ∃ (j : ℤ), (0 : ℤ) ≤ j ∧ j < (↑(K.val : ℕ)
         : ℤ) ∧ x = ⟨(-1 : ℤ) - j, j⟩) → ((∀ (z : GaussianInt), (z ∈
         P4818T1HalfOpen K) → (z ∈ DiamondVertexDomains K false)) → (∀ (u : GaussianInt), ∀ (v :
         GaussianInt), (u ∈ P4818T1HalfOpen K) → ((v ∈ P4818T1HalfOpen K) → ((v = u + b) →
@@ -145,11 +145,11 @@ private theorem noB :
 
 private theorem noC :
     ∀ (K : DiamondParameter),
-    let k : Int := K.1
+    let k : Int := K.val
     let c : GaussianInt := ⟨-k - 1, k⟩
-    (∀ (x : GaussianInt), x ∈ DiamondVertexDomains K false ∧ x + ⟨-(↑(K.1 : ℕ) : ℤ) - (1 :
-        ℤ), (↑(K.1 : ℕ) : ℤ)⟩ ∈ DiamondVertexDomains K false ↔ ∃ (j : ℤ), (1 : ℤ) ≤ j ∧ j ≤
-        (↑(K.1 : ℕ) : ℤ) ∧ (x = ⟨j, j - (1 : ℤ)⟩ ∨ x = ⟨j, j⟩)) → ((∀
+    (∀ (x : GaussianInt), x ∈ DiamondVertexDomains K false ∧ x + ⟨-(↑(K.val : ℕ) : ℤ) - (1 :
+        ℤ), (↑(K.val : ℕ) : ℤ)⟩ ∈ DiamondVertexDomains K false ↔ ∃ (j : ℤ), (1 : ℤ) ≤ j ∧ j ≤
+        (↑(K.val : ℕ) : ℤ) ∧ (x = ⟨j, j - (1 : ℤ)⟩ ∨ x = ⟨j, j⟩)) → ((∀
         (z : GaussianInt), (z ∈ P4818T1HalfOpen K) → (z ∈ DiamondVertexDomains K false)) → (∀
         (u : GaussianInt), ∀ (v : GaussianInt), (u ∈ P4818T1HalfOpen K) → ((v ∈
         P4818T1HalfOpen K) → ((v = u + c) → (False))))) := by
@@ -173,12 +173,13 @@ private theorem noC :
 
 private theorem hinj :
     ∀ (K : DiamondParameter),
-    let k : Int := K.1
+    let k : Int := K.val
     let a : GaussianInt := ⟨0, -2 * k⟩
     let b : GaussianInt := ⟨k + 1, k⟩
     let c : GaussianInt := ⟨-k - 1, k⟩
     (∀ (x : GaussianInt), ∀ (m : ℤ), ∀ (n : ℤ), x ∈ DiamondVertexDomains K false → x + m • ⟨(0 :
-        ℤ), (-2 : ℤ) * (↑(K.1 : ℕ) : ℤ)⟩ + n • ⟨(↑(K.1 : ℕ) : ℤ) + (1 : ℤ), (↑(K.1 : ℕ) : ℤ)⟩ ∈
+        ℤ), (-2 : ℤ) * (↑(K.val : ℕ) : ℤ)⟩ +
+        n • ⟨(↑(K.val : ℕ) : ℤ) + (1 : ℤ), (↑(K.val : ℕ) : ℤ)⟩ ∈
         DiamondVertexDomains K false → m = (0 : ℤ) ∧ n = (0 : ℤ) ∨ m =
         (1 : ℤ) ∧ n = (0 : ℤ) ∨ m = (-1 : ℤ) ∧ n = (0 : ℤ) ∨ m = (0 : ℤ) ∧ n = (1 : ℤ) ∨ m = (0 :
         ℤ) ∧ n = (-1 : ℤ) ∨ m = (1 : ℤ) ∧ n = (1 : ℤ) ∨ m = (-1 : ℤ) ∧ n = (-1 : ℤ)) → ((∀ (z :
@@ -247,7 +248,7 @@ private theorem hinj :
 
 private theorem rectMem :
     ∀ (K : DiamondParameter),
-    let k : Int := K.1
+    let k : Int := K.val
     (∀ (z : GaussianInt), z ∈ DiamondVertexDomains K false ↔ -k ≤ z.re ∧ z.re ≤ k ∧ 0 ≤ z.im ∧
         z.im ≤ 2 * k ∧ z.re + z.im ≤ 2 * k + 1 ∧ -z.re + z.im ≤ 2 * k + 1 ∧ z.re - z.im ≤ 1 ∧
         -z.re - z.im ≤ 1) → (∀ (u : Int), ∀ (v : Int), (0 ≤ u) → ((u ≤ k) → ((0 ≤ v) → ((v < 2 *
@@ -261,7 +262,7 @@ private theorem rectMem :
 
 private theorem inHalf :
     ∀ (K : DiamondParameter),
-    let k : Int := K.1
+    let k : Int := K.val
     ∀ (z : GaussianInt), (z ∈ DiamondVertexDomains K false) → ((¬ (z.im = 2 * k ∧ -1 ≤ z.re ∧
         z.re ≤ 1)) → ((¬ ((∃ j : Int, 1 ≤ j ∧ j ≤ k ∧ z = ⟨k + 1 - j, k + j⟩) ∨
         (∃ j : Int, 0 ≤ j ∧ j < k ∧ z = ⟨k - j, k + j⟩))) → ((¬ ((∃ j : Int, 1 ≤ j ∧ j ≤ k ∧ z =
@@ -274,7 +275,7 @@ private theorem inHalf :
 
 private theorem hr0 :
     ∀ (K : DiamondParameter),
-    let k : Int := K.1
+    let k : Int := K.val
     ∀ (x : GaussianInt),
     let r : Int := x.re % (k + 1)
     0 ≤ r := by
@@ -285,7 +286,7 @@ private theorem hr0 :
 
 private theorem hrlt :
     ∀ (K : DiamondParameter),
-    let k : Int := K.1
+    let k : Int := K.val
     ∀ (x : GaussianInt),
     let r : Int := x.re % (k + 1)
     r < k + 1 := by
@@ -297,7 +298,7 @@ private theorem hrlt :
 
 private theorem hs0 :
     ∀ (K : DiamondParameter),
-    let k : Int := K.1
+    let k : Int := K.val
     ∀ (x : GaussianInt),
     let n : Int := x.re / (k + 1)
     let s : Int := (x.im - k * n) % (2 * k)
@@ -310,7 +311,7 @@ private theorem hs0 :
 
 private theorem hslt :
     ∀ (K : DiamondParameter),
-    let k : Int := K.1
+    let k : Int := K.val
     ∀ (x : GaussianInt),
     let n : Int := x.re / (k + 1)
     let s : Int := (x.im - k * n) % (2 * k)
@@ -323,7 +324,7 @@ private theorem hslt :
 
 private theorem hre :
     ∀ (K : DiamondParameter),
-    let k : Int := K.1
+    let k : Int := K.val
     ∀ (x : GaussianInt),
     let n : Int := x.re / (k + 1)
     let r : Int := x.re % (k + 1)
@@ -337,7 +338,7 @@ private theorem hre :
 
 private theorem him :
     ∀ (K : DiamondParameter),
-    let k : Int := K.1
+    let k : Int := K.val
     ∀ (x : GaussianInt),
     let n : Int := x.re / (k + 1)
     let q : Int := (x.im - k * n) / (2 * k)
@@ -351,7 +352,7 @@ private theorem him :
 
 private theorem hxrep :
     ∀ (K : DiamondParameter),
-    let k : Int := K.1
+    let k : Int := K.val
     let a : GaussianInt := ⟨0, -2 * k⟩
     let b : GaussianInt := ⟨k + 1, k⟩
     ∀ (x : GaussianInt),
@@ -371,7 +372,7 @@ private theorem hxrep :
 
 private theorem hrectBounds :
     ∀ (K : DiamondParameter),
-    let k : Int := K.1
+    let k : Int := K.val
     ∀ (x : GaussianInt),
     let n : Int := x.re / (k + 1)
     let r : Int := x.re % (k + 1)
@@ -385,12 +386,12 @@ private theorem hrectBounds :
 
 private theorem hex :
     ∀ (K : DiamondParameter),
-    let k : Int := K.1
+    let k : Int := K.val
     let a : GaussianInt := ⟨0, -2 * k⟩
     let b : GaussianInt := ⟨k + 1, k⟩
-    (∀ (x : GaussianInt), x ∈ DiamondVertexDomains K false ∧ x + ⟨(↑(K.1 : ℕ) : ℤ) + (1 :
-        ℤ), (↑(K.1 : ℕ) : ℤ)⟩ ∈ DiamondVertexDomains K false ↔ (∃ (j : ℤ), (1 : ℤ) ≤ j ∧ j
-        ≤ (↑(K.1 : ℕ) : ℤ) ∧ x = ⟨-j, j⟩) ∨ ∃ (j : ℤ), (0 : ℤ) ≤ j ∧ j < (↑(K.1 : ℕ)
+    (∀ (x : GaussianInt), x ∈ DiamondVertexDomains K false ∧ x + ⟨(↑(K.val : ℕ) : ℤ) + (1 :
+        ℤ), (↑(K.val : ℕ) : ℤ)⟩ ∈ DiamondVertexDomains K false ↔ (∃ (j : ℤ), (1 : ℤ) ≤ j ∧ j
+        ≤ (↑(K.val : ℕ) : ℤ) ∧ x = ⟨-j, j⟩) ∨ ∃ (j : ℤ), (0 : ℤ) ≤ j ∧ j < (↑(K.val : ℕ)
         : ℤ) ∧ x = ⟨(-1 : ℤ) - j, j⟩) → ((∀ (z : GaussianInt), z ∈
         DiamondVertexDomains K false ↔ -k ≤ z.re ∧ z.re ≤ k ∧ 0 ≤ z.im ∧ z.im ≤ 2 * k ∧ z.re +
         z.im ≤ 2 * k + 1 ∧ -z.re + z.im ≤ 2 * k + 1 ∧ z.re - z.im ≤ 1 ∧ -z.re - z.im ≤ 1) → ((∀
@@ -586,13 +587,13 @@ private theorem hex :
 
 private theorem hrel :
     ∀ (K : DiamondParameter),
-    let k : Int := K.1
+    let k : Int := K.val
     let a : GaussianInt := ⟨0, -2 * k⟩
     let b : GaussianInt := ⟨k + 1, k⟩
     ∀ (x : GaussianInt), ∀ (p : GaussianInt × ℤ × ℤ), (p.1 ∈ P4818T1HalfOpen K ∧ x = p.1 +
         p.2.1 • a + p.2.2 • b) → (∀ (p' : GaussianInt × ℤ × ℤ), (p'.1 ∈ P4818T1HalfOpen K ∧ x =
-        p'.1 + p'.2.1 • ⟨(0 : ℤ), (-2 : ℤ) * (↑(K.1 : ℕ) : ℤ)⟩ + p'.2.2 • ⟨(↑(K.1 : ℕ) : ℤ) + (1
-            : ℤ), (↑(K.1 : ℕ) : ℤ)⟩) → (p.1 + p.2.1 • a + p.2.2 • b =
+        p'.1 + p'.2.1 • ⟨(0 : ℤ), (-2 : ℤ) * (↑(K.val : ℕ) : ℤ)⟩ + p'.2.2 • ⟨(↑(K.val : ℕ) : ℤ) + (1
+            : ℤ), (↑(K.val : ℕ) : ℤ)⟩) → (p.1 + p.2.1 • a + p.2.2 • b =
       p'.1 + p'.2.1 • a + p'.2.2 • b)) := by
   classical
   intro K k a b x p hp p' hp'
@@ -600,7 +601,7 @@ private theorem hrel :
 
 private theorem hrepr :
     ∀ (K : DiamondParameter),
-    let k : Int := K.1
+    let k : Int := K.val
     let a : GaussianInt := ⟨0, -2 * k⟩
     let b : GaussianInt := ⟨k + 1, k⟩
     ∀ (p : GaussianInt × ℤ × ℤ), ∀ (p' : GaussianInt × ℤ × ℤ), (p.1 + p.2.1 • a + p.2.2 • b =
@@ -618,15 +619,15 @@ private theorem hrepr :
 
 private theorem hcAt488 :
     ∀ (K : DiamondParameter),
-    let k : Int := K.1
+    let k : Int := K.val
     let a : GaussianInt := ⟨0, -2 * k⟩
     let b : GaussianInt := ⟨k + 1, k⟩
     (∀ (h₁ : GaussianInt), ∀ (h₂ : GaussianInt), ∀ (m : Int), ∀ (n : Int), h₁ ∈ P4818T1HalfOpen
         K → h₂ ∈ P4818T1HalfOpen K → h₂ = h₁ + m • a + n • b → m = 0 ∧ n = 0) → (∀ (x :
         GaussianInt), ∀ (p : GaussianInt × ℤ × ℤ), (p.1 ∈ P4818T1HalfOpen K ∧ x = p.1 + p.2.1 •
         a + p.2.2 • b) → (∀ (p' : GaussianInt × ℤ × ℤ), (p'.1 ∈ P4818T1HalfOpen K ∧ x = p'.1 +
-        p'.2.1 • ⟨(0 : ℤ), (-2 : ℤ) * (↑(K.1 : ℕ) : ℤ)⟩ + p'.2.2 • ⟨(↑(K.1 :
-        ℕ) : ℤ) + (1 : ℤ), (↑(K.1 : ℕ) : ℤ)⟩) → ((p'.1 = p.1 + (p.2.1 - p'.2.1) • a +
+        p'.2.1 • ⟨(0 : ℤ), (-2 : ℤ) * (↑(K.val : ℕ) : ℤ)⟩ + p'.2.2 • ⟨(↑(K.val :
+        ℕ) : ℤ) + (1 : ℤ), (↑(K.val : ℕ) : ℤ)⟩) → ((p'.1 = p.1 + (p.2.1 - p'.2.1) • a +
         (p.2.2 - p'.2.2) • b) → (p.2.1 - p'.2.1 = (0 : ℤ) ∧ p.2.2 - p'.2.2 = (0 : ℤ))))) := by
   classical
   intro K k a b hinj x p hp p' hp' hrepr
@@ -649,7 +650,7 @@ private theorem hn' :
 
 private theorem hpoint :
     ∀ (K : DiamondParameter),
-    let k : Int := K.1
+    let k : Int := K.val
     let a : GaussianInt := ⟨0, -2 * k⟩
     let b : GaussianInt := ⟨k + 1, k⟩
     ∀ (p : GaussianInt × ℤ × ℤ), ∀ (p' : GaussianInt × ℤ × ℤ), (p.1 + p.2.1 • a + p.2.2 • b =
@@ -664,7 +665,7 @@ private theorem hpoint :
 end RepresentativesProof
 
 theorem P4818T1Representatives (K : DiamondParameter) :
-    let k : Int := K.1
+    let k : Int := K.val
     let a : GaussianInt := ⟨0, -2 * k⟩
     let b : GaussianInt := ⟨k + 1, k⟩
     ∀ x : GaussianInt, ∃! p : GaussianInt × (Int × Int),
@@ -673,7 +674,7 @@ theorem P4818T1Representatives (K : DiamondParameter) :
   classical
   change {k : Nat // 0 < k} at K
   dsimp only
-  let k : Int := K.1
+  let k : Int := K.val
   let a : GaussianInt := ⟨0, -2 * k⟩
   let b : GaussianInt := ⟨k + 1, k⟩
   let c : GaussianInt := ⟨-k - 1, k⟩

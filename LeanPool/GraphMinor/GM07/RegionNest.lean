@@ -326,7 +326,7 @@ theorem exists_region_nest (hS : IsClosedSurface T) (hsph : IsSphere T) {Γ : Dr
   have hex : ∀ t : Fin s, ∃ (C : Drawing T) (D : Set T), C.IsCircuit ∧ C.IsSubdrawing
     (boundaryDrawing Γ (regLayer Γ r₀ t)) ∧ IsClosedDisc D ∧ discBd D = C.U ∧ p ∈ D ∧ a ∉ D
       := fun t =>
-    exists_layer_circuit hS hsph h₀ h₂ hp ha (hfar t t.2)
+    exists_layer_circuit hS hsph h₀ h₂ hp ha (hfar t t.isLt)
   choose C D hC hCs hD hb hpD haD using hex
   refine ⟨C, D, fun t => ⟨hC t, (hCs t).trans (Drawing.span_isSubdrawing Γ _ _), hD t, hb t,
     hpD t, haD t⟩, fun t t' htt => ?_⟩

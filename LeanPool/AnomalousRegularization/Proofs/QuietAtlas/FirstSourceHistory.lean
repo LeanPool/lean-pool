@@ -83,7 +83,7 @@ theorem diagMeanFluxCtx_histGerm (hΛ : 1 ≤ D.Λ) {b : ℝ} {j₀ Dm m : ℕ} 
       (fun x => diagMeanFluxCtx D b j₀ Dm m ρ Cc0 t ch' z n g x) := by
   have hF := CycleReference.ocCutoff_support_finite (α := D.α) (q := D.q) (Λ := D.Λ) (m := m)
     hΛ (t := t)
-  have hev := (Filter.eventually_all_finite hF).2 fun k hk => hterm k.1 k.2 hk
+  have hev := (Filter.eventually_all_finite hF).2 fun k hk => hterm k.val k.property hk
   filter_upwards [hev] with x hx
   unfold diagMeanFluxCtx
   rw [hslot]

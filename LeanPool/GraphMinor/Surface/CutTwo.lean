@@ -140,7 +140,7 @@ theorem stp_right {u v : List Letter} {a b : ℕ × ℂ} (h : Stp (sW v) a b) :
 
 /-- The map of a family of two words, from the maps of the two words. -/
 noncomputable def glW {T : Type*} {W₁ W₂ : Set T} (g₁ : ℕ × ℂ → W₁) (g₂ : ℕ × ℂ → W₂) : ℕ × ℂ → T :=
-  fun a => if a.1 = 0 then (g₁ (0, a.2)).1 else (g₂ (0, a.2)).1
+  fun a => if a.1 = 0 then (g₁ (0, a.2)).val else (g₂ (0, a.2)).val
 
 theorem mem_Dsk_sW {u : List Letter} {a : ℕ × ℂ} (h : a ∈ Dsk (sW u)) : a.1 = 0 ∧ u ≠ [] ∧ ‖a.2‖
   ≤ 1 := by
@@ -182,9 +182,10 @@ theorem presents_dW {T : Type*} [TopologicalSpace T] {u v : List Letter} (hu : u
     refine ContinuousOn.union_of_isClosed ?_ ?_ ((isClosed_discrete _).prod
       Metric.isClosed_closedBall)
       ((isClosed_discrete _).prod Metric.isClosed_closedBall)
-    · have h3 : ContinuousOn (fun a : ℕ × ℂ => (g₁ (0, a.2)).1) (({0} : Set ℕ) ×ˢ Metric.closedBall
+    · have h3 : ContinuousOn (fun a : ℕ × ℂ => (g₁ (0, a.2)).val)
+          (({0} : Set ℕ) ×ˢ Metric.closedBall
       (0 : ℂ) 1) := by
-        refine continuous_subtype_val.comp_continuousOn (h₁.1.comp (by fun_prop) ?_)
+        refine continuous_subtypeVal.comp_continuousOn (h₁.1.comp (by fun_prop) ?_)
         rintro ⟨i, z⟩ ⟨-, hz⟩
         exact (hmem (by simpa using hz)).2.2.1
       refine h3.congr ?_
@@ -192,9 +193,10 @@ theorem presents_dW {T : Type*} [TopologicalSpace T] {u v : List Letter} (hu : u
       have : i = 0 := hi
       subst this
       simp [glW]
-    · have h3 : ContinuousOn (fun a : ℕ × ℂ => (g₂ (0, a.2)).1) (({1} : Set ℕ) ×ˢ Metric.closedBall
+    · have h3 : ContinuousOn (fun a : ℕ × ℂ => (g₂ (0, a.2)).val)
+          (({1} : Set ℕ) ×ˢ Metric.closedBall
       (0 : ℂ) 1) := by
-        refine continuous_subtype_val.comp_continuousOn (h₂.1.comp (by fun_prop) ?_)
+        refine continuous_subtypeVal.comp_continuousOn (h₂.1.comp (by fun_prop) ?_)
         rintro ⟨i, z⟩ ⟨-, hz⟩
         exact (hmem (by simpa using hz)).2.2.2
       refine h3.congr ?_
@@ -220,8 +222,8 @@ theorem presents_dW {T : Type*} [TopologicalSpace T] {u v : List Letter} (hu : u
       rcases ha with ⟨h3, h4⟩ | ⟨h3, h4⟩
       · exact .inl ⟨Prod.ext h3 rfl, by simpa using h4⟩
       · exact .inr ⟨Prod.ext h3 rfl, by simpa using h4⟩
-    have hval0 : ∀ z, glW g₁ g₂ (0, z) = (g₁ (0, z)).1 := fun z => by simp [glW]
-    have hval1 : ∀ z, glW g₁ g₂ (1, z) = (g₂ (0, z)).1 := fun z => by simp [glW]
+    have hval0 : ∀ z, glW g₁ g₂ (0, z) = (g₁ (0, z)).val := fun z => by simp [glW]
+    have hval1 : ∀ z, glW g₁ g₂ (1, z) = (g₂ (0, z)).val := fun z => by simp [glW]
     have hrev : ∀ a b, PRel (dW u v) a b → glW g₁ g₂ a = glW g₁ g₂ b := by
       intro a b hp
       induction hp with
@@ -250,9 +252,10 @@ theorem presents_dW {T : Type*} [TopologicalSpace T] {u v : List Letter} (hu : u
         => stp_left hs) h5
       rwa [← e1, ← e2] at h6
     · rw [e1, e2, hval0, hval1] at he
-      exact absurd he (fun h5 => Set.disjoint_left.mp hd (g₁ _).2 (h5 ▸ (g₂ _).2))
+      exact absurd he (fun h5 => Set.disjoint_left.mp hd (g₁ _).property (h5 ▸ (g₂ _).property))
     · rw [e1, e2, hval1, hval0] at he
-      exact absurd he.symm (fun h5 => Set.disjoint_left.mp hd (g₁ _).2 (h5 ▸ (g₂ _).2))
+      exact absurd he.symm (fun h5 => Set.disjoint_left.mp hd (g₁ _).property (h5 ▸
+          (g₂ _).property))
     · rw [e1, e2, hval1, hval1] at he
       have h5 := (h₂.2.2 _ (hmem h3).2.2.2 _ (hmem h4).2.2.2).mp (Subtype.ext he)
       have h6 : PRel (dW u v) (1, a.2) (1, b.2) := PRel.map' (κ := fun x => (1, x.2)) (a :=
@@ -261,7 +264,7 @@ theorem presents_dW {T : Type*} [TopologicalSpace T] {u v : List Letter} (hu : u
 
 theorem SideVal.gl_left {T : Type*} {W₁ W₂ : Set T} {g₁ : ℕ × ℂ → W₁} {g₂ : ℕ × ℂ
   → W₂} {u v : List Letter} {k : ℕ} {ρ : ℝ → W₁}
-    (h : SideVal (sW u) g₁ k ρ) : SideVal (dW u v) (glW g₁ g₂) k fun t => (ρ t).1 := by
+    (h : SideVal (sW u) g₁ k ρ) : SideVal (dW u v) (glW g₁ g₂) k fun t => (ρ t).val := by
   obtain ⟨i, p, h1, h2⟩ := h
   obtain ⟨rfl, h3⟩ := sW_get h1
   rw [sW_zero] at h2
@@ -271,7 +274,7 @@ theorem SideVal.gl_left {T : Type*} {W₁ W₂ : Set T} {g₁ : ℕ × ℂ → W
 
 theorem SideVal.gl_right {T : Type*} {W₁ W₂ : Set T} {g₁ : ℕ × ℂ → W₁} {g₂ : ℕ × ℂ
   → W₂} {u v : List Letter} {k : ℕ} {ρ : ℝ → W₂}
-    (h : SideVal (sW v) g₂ k ρ) : SideVal (dW u v) (glW g₁ g₂) k fun t => (ρ t).1 := by
+    (h : SideVal (sW v) g₂ k ρ) : SideVal (dW u v) (glW g₁ g₂) k fun t => (ρ t).val := by
   obtain ⟨i, p, h1, h2⟩ := h
   obtain ⟨rfl, h3⟩ := sW_get h1
   rw [sW_zero] at h2

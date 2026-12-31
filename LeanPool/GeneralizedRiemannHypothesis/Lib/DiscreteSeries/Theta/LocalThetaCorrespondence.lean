@@ -44,14 +44,14 @@ include hΦ
 /-- For an oscillator pair π, π' on Fock space and a joint harmonic Φ of parameters λ, λ', the
 real part of ⟨Φ, π(e_λ)Φ⟩ is positive. -/
 lemma re_inner_integratedRep_pos : 0 < (realInner Φ (integratedRep π l.dsKernel Φ)).re :=
-  re_integratedRep_dsKernel_pos hΦ.hasLargeGap hp.unitary_rep hp.derives hΦ.2.2.2.2.1
-  (hp.inner_pos Φ · hΦ.2.1 hΦ.2.2.2.1)
+  re_integratedRep_dsKernel_pos hΦ.hasLargeGap hp.unitary_rep hp.derives hΦ.isJointHighest.2.2.2.1
+  (hp.inner_pos Φ · hΦ.isJointHighest.1 hΦ.isJointHighest.2.2.1)
 
 lemma isDerivedAction_integratedRep :
-  IsDerivedAction π' ((integratedRep π l.dsKernel).1 ∘ₗ polyVector η) T.swap.oscRows :=
+  IsDerivedAction π' ((integratedRep π l.dsKernel).toLinearMap ∘ₗ polyVector η) T.swap.oscRows :=
   let m := map_integratedRep hp.unitary_rep hΦ.hasLargeGap.integrable_norm_pow_smul_dsKernel; fun _
     _ ↦ funext (fun _ ↦ (m ..).trans
-  ((m 1 _).trans congr(∫ _, _ • $(hp.3 ..) _)).symm) ▸
+  ((m 1 _).trans congr(∫ _, _ • $(hp.commute ..) _)).symm) ▸
     GRH.HasDerivAt.map_clm (hp.column_rep.derives ..) _
 
 variable [Nonempty C]
@@ -62,7 +62,7 @@ attribute [local simp] E smul_smul glOp DFunLike.ite_apply in
 private lemma exists_jointCasimir_scalar [Finite I] : ∃ κ : ℝ,
     κ • Φ + T.swap.oscRows.casimirK 1 Φ = T.oscRows.casimirK 1 Φ := by
   let := Fintype.ofFinite I
-  obtain ⟨-, -, -, w, -⟩ := hΦ.2
+  obtain ⟨-, -, -, w, -⟩ := hΦ.isJointHighest
   let degree : ℝ := (∑ r, (l.lowestKType r : ℝ)) - (card R : ℝ) * T.γ
   have number : (∑ r : R, ∑ c : C, raiseOp T.η (T.varEquiv (r, c))
       (lowerOp T.η (T.varEquiv (r, c)) Φ)) = degree • Φ := by
@@ -98,17 +98,18 @@ private lemma exists_jointCasimir_scalar [Finite I] : ∃ κ : ℝ,
 /-- Let π, π′ be an oscillator pair of ranks n, n′ ≥ 1, Φ a joint harmonic for matching λ, λ′.
 If ‖g‖^{nn′}f(g) is integrable on U(diag ε′) and ∫ f(y)e_{λ′}(y⁻¹g) dy = e_{λ′}(g) for all
 g, then π′(f) fixes π(e_λ)Φ. -/
-lemma integratedRep_fix {f : _ → ℂ} (hf : Integrable fun g ↦ f g * ‖g.1.1‖ ^ card I) (hr : ∀ g, ∫ y,
+lemma integratedRep_fix {f : _ → ℂ} (hf : Integrable fun g ↦ f g * ‖g.val.val‖ ^ card I) (hr : ∀ g,
+    ∫ y,
     f y * l'.dsKernel (y⁻¹ * g) = l'.dsKernel g) :
     letI v := integratedRep π l.dsKernel Φ; integratedRep π' f v = v := by
   obtain ⟨κ, casimirSum⟩ := exists_jointCasimir_scalar hΦ
-  obtain ⟨-, highestColumn, -, highestRow, -⟩ := hΦ.2
+  obtain ⟨-, highestColumn, -, highestRow, -⟩ := hΦ.isJointHighest
   have swapped := hp.swap
   have jointSwapped := hΦ.swap
   let rowProject : MvPolynomial I ℂ →ₗ[ℂ] fockSpace η :=
-    (integratedRep π l.dsKernel).1 ∘ₗ polyVector η
+    (integratedRep π l.dsKernel).toLinearMap ∘ₗ polyVector η
   let columnProject : MvPolynomial I ℂ →ₗ[ℂ] fockSpace η :=
-    (integratedRep π' l'.dsKernel).1 ∘ₗ polyVector η
+    (integratedRep π' l'.dsKernel).toLinearMap ∘ₗ polyVector η
   have rowEval : rowProject (T.oscRows.casimirK 1 Φ) = (l.casimirValue : ℂ) • rowProject Φ :=
     integratedRep_dsKernel_casimir hΦ.hasLargeGap hp.unitary_rep hp.derives
   have columnEval : columnProject (T.swap.oscRows.casimirK 1 Φ) =
@@ -141,32 +142,33 @@ lemma integratedRep_fix {f : _ → ℂ} (hf : Integrable fun g ↦ f g * ‖g.1.
 polynomial P, there is a compactly supported smooth α on the second group with π(e_λ)P =
 π'(α)π(e_λ)Φ. -/
 lemma exists_bump_integratedRep_eq P : ∃ α : Bumps ε', integratedRep π l.dsKernel (polyVector η P) =
-  integratedRep π' (α.1.1 ·⁻¹) (integratedRep π l.dsKernel Φ) := by
+  integratedRep π' (α.val.val ·⁻¹) (integratedRep π l.dsKernel Φ) := by
   obtain ⟨d, v, ⟨⟩, ⟨⟩⟩ := hp.isDerivedAction_integratedRep hΦ, hp.column_rep.unitary_rep,
     exists_integration_by_parts hΦ.hasLargeGap hp.unitary_rep hp.derives,
     isKHighest_dsGenerator hΦ.gap.neg, hΦ.gap
-  let ι : MvPolynomial I ℂ →ₗ[ℂ] fockSpace η := (integratedRep π l.dsKernel).1 ∘ₗ polyVector η
-  let G : Bumps ε' →ₗ[ℂ] fockSpace η := .proj 1 ∘ₗ smear _ (v.1 (ι Φ))
+  let ι : MvPolynomial I ℂ →ₗ[ℂ] fockSpace η :=
+      (integratedRep π l.dsKernel).toLinearMap ∘ₗ polyVector η
+  let G : Bumps ε' →ₗ[ℂ] fockSpace η := .proj 1 ∘ₗ smear _ (v.continuous (ι Φ))
   have integrableBump (α : Bumps ε') :
-      Integrable fun g : USign ε' ↦ α.1.1 g⁻¹ * (↑‖g.1.1‖ : ℂ) ^ card I := by
+      Integrable fun g : USign ε' ↦ α.val.val g⁻¹ * (↑‖g.val.val‖ : ℂ) ^ card I := by
     simpa only [smul_eq_mul] using integrable_bump_inv_smul
-      (fun g : USign ε' ↦ (↑‖g.1.1‖ : ℂ) ^ card I) α (by fun_prop)
+      (fun g : USign ε' ↦ (↑‖g.val.val‖ : ℂ) ^ card I) α (by fun_prop)
   have translated (α : Bumps ε') (g : USign ε') :
-      π' g (integratedRep π' (α.1.1 ·⁻¹) (ι Φ)) = smear _ (v.1 (ι Φ)) α g := by
+      π' g (integratedRep π' (α.val.val ·⁻¹) (ι Φ)) = smear _ (v.continuous (ι Φ)) α g := by
     rw [map_integratedRep v (integrableBump α), smear_apply]
     simp only [rep_apply_apply]
-  have a (α : Bumps ε') : integratedRep π' (α.1.1 ·⁻¹) (ι Φ) = G α := by
+  have a (α : Bumps ε') : integratedRep π' (α.val.val ·⁻¹) (ι Φ) = G α := by
     simpa [G] using translated α 1
   have stable (Y : Matrix C C ℂ) (y : MvPolynomial I ℂ) (hy : ι y ∈ G.range) :
       ι (T.swap.oscRows Y y) ∈ G.range := by
     obtain ⟨β, e⟩ := hy
     have direction (Z : unitaryLie (signMatrix ε')) :
-        ι (T.swap.oscRows Z.1 y) = G (bumpDeriv Z.1 β) := by
-      have orbit (g : USign ε') : π' g (ι y) = smear _ (v.1 (ι Φ)) β g := by
+        ι (T.swap.oscRows Z.val y) = G (bumpDeriv Z.val β) := by
+      have orbit (g : USign ε') : π' g (ι y) = smear _ (v.continuous (ι Φ)) β g := by
         rw [← e, ← a β, translated]
       have differentiated : HasDerivAt (fun t : ℝ ↦ π' (expU (t • Z)) (ι y))
-          (G (bumpDeriv Z.1 β)) 0 := by
-        simpa [G, orbit] using hasDerivAt_smear _ β (v.1 (ι Φ)) (hasDerivAt_expU Z 1 0)
+          (G (bumpDeriv Z.val β)) 0 := by
+        simpa [G, orbit] using hasDerivAt_smear _ β (v.continuous (ι Φ)) (hasDerivAt_expU Z 1 0)
       exact (d Z y).unique differentiated
     refine ⟨bumpDeriv Y β, ?_⟩
     rw [eq_unitaryLiePart_add_I_smul ε' Y]

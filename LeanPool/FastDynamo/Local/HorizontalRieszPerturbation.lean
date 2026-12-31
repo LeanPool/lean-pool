@@ -528,8 +528,8 @@ theorem exists_seedNeumannData {N Omega : ℝ} {kappa : ℂ}
       (mul_nonneg (by norm_num) hj0) hB0) hCsol0) hM1.le
   · linarith
   intro h delta hh hdelta
-  obtain ⟨hhalf, hetaA_le⟩ := hthr (h : ℝ) |delta - 1| h.2.1.le (abs_nonneg _) hh hdelta
-  have hq0 : (0 : ℝ) ≤ (h : ℝ) ^ (1 / 4 : ℝ) := Real.rpow_nonneg h.2.1.le _
+  obtain ⟨hhalf, hetaA_le⟩ := hthr (h : ℝ) |delta - 1| h.property.1.le (abs_nonneg _) hh hdelta
+  have hq0 : (0 : ℝ) ≤ (h : ℝ) ^ (1 / 4 : ℝ) := Real.rpow_nonneg h.property.1.le _
   have hetaA0 : (0 : ℝ) ≤ C1 * (h : ℝ) ^ (1 / 4 : ℝ) + |delta - 1| * (2 + N ^ 2) :=
     add_nonneg (mul_nonneg hC10 hq0) (mul_nonneg (abs_nonneg _) hN0)
   have hc0 : (0 : ℝ) ≤ B * (C1 * (h : ℝ) ^ (1 / 4 : ℝ) + |delta - 1| * (2 + N ^ 2)) :=
@@ -604,7 +604,7 @@ theorem exists_seedThresholds {N Omega : ℝ} {kappa : ℂ}
   obtain ⟨_, _, nd, _, hbound⟩ := hmain h delta (le_trans hh (min_le_left _ _))
     (le_trans hdelta (min_le_left _ _))
   have hq : (h : ℝ) ^ (1 / 4 : ℝ) ≤ 1 / (8 * (K + 1)) :=
-    ht (h : ℝ) h.2.1.le (le_trans hh (min_le_right _ _))
+    ht (h : ℝ) h.property.1.le (le_trans hh (min_le_right _ _))
   have hdl : |delta - 1| ≤ 1 / (8 * (K + 1)) := le_trans hdelta (min_le_right _ _)
   have hlt : K * ((h : ℝ) ^ (1 / 4 : ℝ) + |delta - 1|) < 1 / 4 := by
     have e1 : K * ((h : ℝ) ^ (1 / 4 : ℝ) + |delta - 1|) ≤

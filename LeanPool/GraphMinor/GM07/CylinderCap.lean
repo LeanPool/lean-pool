@@ -37,7 +37,7 @@ variable {S : Type u} [TopologicalSpace S] [CompactSpace S] [T2Space S] {T : Typ
 omit [CompactSpace S] [T2Space S] [T2Space T] in
 /-- The homeomorphism from the preimage of a subset of the range of an embedding. -/
 theorem exists_pull_homeo (hj : IsEmbedding j) {L : Set T} (hL : L ⊆ range j) : ∃ e : j ⁻¹' L ≃ₜ L,
-  ∀ x, (e x).1 = j x.1 := by
+  ∀ x, (e x).val = j x.val := by
   have heq : j '' (j ⁻¹' L) = L := image_preimage_eq_of_subset hL
   exact ⟨(hj.homeomorphImage (j ⁻¹' L)).trans (Homeomorph.setCongr heq), fun x => rfl⟩
 
@@ -65,9 +65,9 @@ theorem image_line (hj : IsEmbedding j) {L : Set S} {u v : S} (hl : IsLineWithEn
   IsLineWithEnds (j '' L) (j u) (j v) := by
   obtain ⟨f, h0, h1⟩ := hl
   refine ⟨f.trans (hj.homeomorphImage L), ?_, ?_⟩
-  · change j (f 0).1 = j u
+  · change j (f 0).val = j u
     rw [h0]
-  · change j (f 1).1 = j v
+  · change j (f 1).val = j v
     rw [h1]
 
 omit [CompactSpace S] in

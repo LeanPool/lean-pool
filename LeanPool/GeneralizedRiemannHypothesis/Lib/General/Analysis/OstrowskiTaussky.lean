@@ -51,7 +51,7 @@ variable {a} (l : Fin a → ℕ) {R S : Type} [CommRing R] [CommRing S] (r : Fin
 
 /-- For l in ℕ^a, the determinant of the coefficients of the X^(l j) modulo the generic monic
 polynomial of degree a: an integer polynomial in the generic coefficients. -/
-noncomputable def genericSchur := (of fun k j ↦ (X ^ l j %ₘ freeMonic ℤ a).coeff k.1).det
+noncomputable def genericSchur := (of fun k j ↦ (X ^ l j %ₘ freeMonic ℤ a).coeff k.val).det
 
 /-- The ring homomorphism from integer polynomials in a variables to R sending the i-th variable
 to the coefficient of X^i in ∏ (X − r), r running over the multiset s. -/
@@ -59,15 +59,24 @@ noncomputable def rootCoeffEval := MvPolynomial.aeval (R := ℤ) fun i : Fin a �
   (s.map (X - C ·)).prod.coeff i
 
 lemma rootCoeffEval_map (f : R →+* S) q : @rootCoeffEval a _ _ (s.map f) q = f (rootCoeffEval s
-  q) := by simp [rootCoeffEval, ← coeff_map, Polynomial.map_multiset_prod, RingHom.eq_intCast']; rfl
+  q) := by
+  unfold rootCoeffEval
+  rw [MvPolynomial.map_aeval, MvPolynomial.aeval_eq_eval₂Hom]
+  have mapInt : f.comp (algebraMap ℤ R) = algebraMap ℤ S := Subsingleton.elim _ _
+  rw [mapInt]
+  congr 2
+  funext i
+  rw [← coeff_map, Polynomial.map_multiset_prod]
+  simp
 
 lemma rootCoeffEval_genericSchur_mul_det [IsDomain R] :
-  rootCoeffEval (univ.1.map r) (genericSchur l) * (vandermonde r).det = (of (r · ^ l ·)).det := by
+  rootCoeffEval (univ.val.map r) (genericSchur l) * (vandermonde r).det = (of (r · ^ l ·)).det := by
   erw [mul_comm, rootCoeffEval, AlgHom.map_det, ← det_mul]; rcongr i
   simpa [mul_comm, -univ_val_map, eval₂_finsetSum] using! (sum_modByMonic_coeff
     (monic_freeMonic ..) (degree_freeMonic ℤ a).le ▸ eval₂_modByMonic_eq_self_of_root
-    ((eval₂_eq_eval_map _).trans (congr($((MvPolynomial.mapEquivMonic ..).4 (.mk _ nodal_monic
-    (by simp))).1.eval (r i)).trans (eval_nodal_at_node (mem_univ i)))) (p := X ^ _) :)
+    ((eval₂_eq_eval_map _).trans (congr($((MvPolynomial.mapEquivMonic ..).right_inv
+    (.mk _ nodal_monic
+    (by simp))).val.eval (r i)).trans (eval_nodal_at_node (mem_univ i)))) (p := X ^ _) :)
 
 /-- The subgroup U of G is an open subset of G. -/
 @[to_additive /-- The additive subgroup U of G is an open subset of G. -/]
@@ -106,7 +115,7 @@ lemma strongIntegral_apply [CompleteSpace X] [CompleteSpace Z] (h : ∀ x, Integ
   ⟨⟨(h · |>.toL1), by aesop⟩, by aesop⟩) fun _ x _ hu hg ↦ have ⟨_, a, b⟩ :=
     ((tendstoInMeasure_of_tendsto_Lp hg).congr_left fun _ ↦ (h _).coeFn_toL1).exists_seq_tendsto_ae'
   Lp.ext (.symm ((h x).coeFn_toL1.trans (b.mono fun y ↦ tendsto_nhds_unique
-  ((F y).2.seqContinuous (hu.comp a))))), by
+  ((F y).cont.seqContinuous (hu.comp a))))), by
     funext argument
     rw [MeasureTheory.integral_eq _ (h argument), L1.integral_eq' ℂ]
     rfl⟩) x
@@ -123,7 +132,7 @@ lemma l2_opNorm_le_of_apply {M} (h : ∀ i j, ‖A i j‖ ≤ M) : ‖A‖ ≤
   grw [A.matrix_eq_sum_single, norm_sum_le, norm_sum_le, l2_opNorm_single.le, h]; simp [field]
 
 lemma norm_apply_le_l2_opNorm i j : ‖A i j‖ ≤ ‖A‖ := by
-  simpa using (PiLp.norm_apply_le ..).trans (A.l2_opNorm_mulVec (.single j 1))
+  exact Matrix.norm_apply_le_l2_opNorm A i j
 
 /-- Ostrowski–Taussky inequality: if H is a positive semidefinite complex n × n matrix and
 Θ + Θ* − H is positive semidefinite, then |det H| ≤ 2^n |det Θ|. -/

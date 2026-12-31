@@ -57,7 +57,7 @@ theorem twoSupported_mul (a : ℝ) (m n : ℕ+) :
   by_cases hm : TwoPower m <;> by_cases hn : TwoPower n
   · have hmn : TwoPower ((m : ℕ) * (n : ℕ)) := (twoPower_mul_iff m n).mpr ⟨hm, hn⟩
     simp only [ite_eq_left hm, ite_eq_left hn, ite_eq_left hmn,
-      Nat.factorization_mul m.ne_zero n.ne_zero, Finsupp.add_apply, pow_add]
+      Nat.factorization_mul m.ne_zero n.ne_zero, add_apply, pow_add]
   · have hmn : ¬ TwoPower ((m : ℕ) * (n : ℕ)) := fun h => hn ((twoPower_mul_iff m n).mp h).2
     simp [hn, hmn]
   · have hmn : ¬ TwoPower ((m : ℕ) * (n : ℕ)) := fun h => hm ((twoPower_mul_iff m n).mp h).1
@@ -105,7 +105,7 @@ theorem twoTwist_pos {a : ℝ} (ha : 0 < a) (n : ℕ) : 0 < twoTwist a n := by
 
 theorem twoTwist_mul (a : ℝ) {m n : ℕ} (hm : m ≠ 0) (hn : n ≠ 0) :
     twoTwist a (m * n) = twoTwist a m * twoTwist a n := by
-  simp only [twoTwist, Nat.factorization_mul hm hn, Finsupp.add_apply, pow_add]
+  simp only [twoTwist, Nat.factorization_mul hm hn, add_apply, pow_add]
 
 @[simp] theorem twoTwist_two_pow (a : ℝ) (ν : ℕ) : twoTwist a (2 ^ ν) = (2 / a) ^ ν := by
   rw [twoTwist, Nat.factorization_pow_self Nat.prime_two]

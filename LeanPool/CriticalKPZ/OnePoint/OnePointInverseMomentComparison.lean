@@ -467,14 +467,11 @@ private theorem overlap_log_le_renewal_gap_mul_moment {β Cerr Da : ℝ} {s n₀
 
 /-- The smoothed second moment has a logarithmic lower bound at the small-time cutoff. The end
 time is `evenCeil (√δ N)`; `n` enters only through the comparison scale `log (n / max s 1)`. -/
-theorem smoothedP2Plane_secondMoment_ge_log (A T₀ T₁ : ℝ) (hT₀ : 0 < T₀)
-    (hT : T₀ < T₁) :
-    ∃ δ₁ : ℝ, 0 < δ₁ ∧ Real.sqrt δ₁ < T₀ ∧ ∀ δ : ℝ, 0 < δ → δ ≤ δ₁ → ∃ c : ℝ, 0 < c ∧
-      ∀ᶠ N : ℕ in atTop, ∀ ϑ ∈ Set.Icc (-A) A, ∀ s n : ℕ,
-        s ≤ evenCeil (Real.sqrt δ * N) → T₀ * N ≤ n → (n : ℝ) ≤ T₁ * N →
-          c * (1 + Real.log ((n : ℝ) / (max s 1 : ℕ))) ≤
-            ∫ ω, smoothedP2Plane (criticalBeta ϑ N) s
-              (evenCeil (Real.sqrt δ * N)) 0 ω ^ 2 ∂disorderLaw := by
+theorem smoothedP2Plane_secondMoment_ge_log (A T₀ T₁ : ℝ) (hT₀ : 0 < T₀) (hT : T₀ < T₁) : ∃ δ₁ :
+    ℝ, 0 < δ₁ ∧ Real.sqrt δ₁ < T₀ ∧ ∀ δ : ℝ, 0 < δ → δ ≤ δ₁ → ∃ c : ℝ, 0 < c ∧ ∀ᶠ N : ℕ in atTop,
+    ∀ ϑ ∈ Set.Icc (-A) A, ∀ s n : ℕ, s ≤ evenCeil (Real.sqrt δ * N) → T₀ * N ≤ n → (n : ℝ) ≤ T₁ *
+    N → c * (1 + Real.log ((n : ℝ) / (max s 1 : ℕ))) ≤ ∫ ω, smoothedP2Plane (criticalBeta ϑ N) s
+    (evenCeil (Real.sqrt δ * N)) 0 ω ^ 2 ∂disorderLaw := by
   obtain ⟨Cerr, hrenewal⟩ := smoothedP2Plane_secondMoment_renewalGap
   obtain ⟨Cgap, hgap⟩ := renewalGap_criticalBeta_sub_log_bounded A
   obtain ⟨D, hD⟩ := replicaOverlap_sub_log_bounded
@@ -515,8 +512,7 @@ theorem smoothedP2Plane_secondMoment_ge_log (A T₀ T₁ : ℝ) (hT₀ : 0 < T�
   have hqT : q < T₀ := by
     dsimp [q]
     apply lt_of_le_of_lt (Real.sqrt_le_sqrt hδle) hδ₁sqrt
-  have hδlehalf : δ ≤ (1 / 2 : ℝ) := by
-    exact le_trans hδle (min_le_left _ _)
+  have hδlehalf : δ ≤ (1 / 2 : ℝ) := by exact le_trans hδle (min_le_left _ _)
   have hqone : q < 1 := by
     have hqbound : q ≤ Real.sqrt (1 / 2 : ℝ) := by
       dsimp [q]
@@ -560,8 +556,7 @@ theorem smoothedP2Plane_secondMoment_ge_log (A T₀ T₁ : ℝ) (hT₀ : 0 < T�
       rw [one_le_div hq]
       linarith
     positivity
-  · filter_upwards [hgap, hround1, hround2, hlogN]
-      with N hgapN hround1N hround2N hlogN
+  · filter_upwards [hgap, hround1, hround2, hlogN] with N hgapN hround1N hround2N hlogN
     intro ϑ hϑ s n hs nlow nhigh
     let n₀ : ℕ := evenCeil (q * N)
     let β : ℝ := criticalBeta ϑ N
@@ -600,8 +595,7 @@ theorem smoothedP2Plane_secondMoment_ge_log (A T₀ T₁ : ℝ) (hT₀ : 0 < T�
     have hlogLower : H / 2 - Real.log 2 ≤ Real.log ((N : ℝ) / n₀) := by
       have hlogId : Real.log (1 / (2 * q)) = H / 2 - Real.log 2 := by
         have hrecip : (1 : ℝ) / (2 * q) = (2 * q)⁻¹ := by ring
-        rw [hrecip, Real.log_inv,
-          Real.log_mul (by norm_num : (2 : ℝ) ≠ 0) (ne_of_gt hq), hlogq]
+        rw [hrecip, Real.log_inv, Real.log_mul (by norm_num : (2 : ℝ) ≠ 0) (ne_of_gt hq), hlogq]
         dsimp [H]
         rw [abs_of_neg hlogδ]
         ring
@@ -612,10 +606,8 @@ theorem smoothedP2Plane_secondMoment_ge_log (A T₀ T₁ : ℝ) (hT₀ : 0 < T�
       rw [← hlogInvq]
       exact hlogNn₀high
     have hGapApprox' : |G - Real.log ((N : ℝ) / n₀)| ≤ Cg := by
-      have hn₀realOne : (1 : ℝ) ≤ (n₀ : ℝ) := by
-        exact_mod_cast (show 1 ≤ n₀ from hn₀pos)
-      simpa [G, β, max_eq_left hn₀realOne] using
-        (le_trans hGapApprox (le_abs_self Cgap))
+      have hn₀realOne : (1 : ℝ) ≤ (n₀ : ℝ) := by exact_mod_cast (show 1 ≤ n₀ from hn₀pos)
+      simpa [G, β, max_eq_left hn₀realOne] using (le_trans hGapApprox (le_abs_self Cgap))
     have hGlow : G₀ ≤ G := by
       have habs := abs_le.mp hGapApprox'
       have hH' : 2 * (G₀ + Real.log 2 + Cg + 1) ≤ H := by
@@ -644,16 +636,13 @@ theorem smoothedP2Plane_secondMoment_ge_log (A T₀ T₁ : ℝ) (hT₀ : 0 < T�
         _ ≤ q * (T₁ * N) := mul_le_mul_of_nonneg_left nhigh hq.le
         _ = T₁ * (q * N) := by ring
         _ ≤ T₁ * n₀ := mul_le_mul_of_nonneg_left hn₀low hqT1.le
-    have hnrealpos : 0 < (n : ℝ) :=
-      lt_of_lt_of_le (mul_pos hT₀ (by exact_mod_cast hNone)) nlow
+    have hnrealpos : 0 < (n : ℝ) := lt_of_lt_of_le (mul_pos hT₀ (by exact_mod_cast hNone)) nlow
     have hn₀realpos : 0 < (n₀ : ℝ) := by exact_mod_cast hn₀pos
     have hlogratioN : Real.log ((n : ℝ) / n₀) ≤ Real.log (T₁ / q) := by
       exact Real.log_le_log (div_pos hnrealpos hn₀realpos) hratioN
-    have hlogSplit :
-        Real.log ((n : ℝ) / (max s 1 : ℕ)) =
+    have hlogSplit : Real.log ((n : ℝ) / (max s 1 : ℕ)) =
           Real.log ((n : ℝ) / n₀) + Real.log ((n₀ : ℝ) / (max s 1 : ℕ)) := by
-      have hposN : 0 < (n : ℝ) :=
-        lt_of_lt_of_le (mul_pos hT₀ (by exact_mod_cast hNone)) nlow
+      have hposN : 0 < (n : ℝ) := lt_of_lt_of_le (mul_pos hT₀ (by exact_mod_cast hNone)) nlow
       have hpos0 : 0 < (n₀ : ℝ) := by exact_mod_cast hn₀pos
       have hposs : 0 < ((max s 1 : ℕ) : ℝ) := by exact_mod_cast (show 0 < max s 1 by omega)
       rw [Real.log_div (ne_of_gt hposN) (ne_of_gt (by positivity : 0 < ((max s 1 : ℕ) : ℝ))),
@@ -994,8 +983,7 @@ theorem prop_VD_part1_of (A : ℝ) (hsmall : SmallTimeOriginBound A) :
             ∫ ω, (smoothedP2Plane (criticalBeta ϑ N) s n x ω)⁻¹ ∂disorderLaw) ≤ C := by
   intro T₀ T₁ hT₀ hT₀T₁
   obtain ⟨Cup, hupper⟩ := smoothedP2Plane_secondMoment_le_log A T₀ T₁ hT₀
-  obtain ⟨δ₁, hδ₁pos, hδ₁sqrt, hlower⟩ :=
-    smoothedP2Plane_secondMoment_ge_log A T₀ T₁ hT₀ hT₀T₁
+  obtain ⟨δ₁, hδ₁pos, hδ₁sqrt, hlower⟩ := smoothedP2Plane_secondMoment_ge_log A T₀ T₁ hT₀ hT₀T₁
   obtain ⟨δ₀, Csmall, hδ₀pos, hδ₀lt, hsmall'⟩ := hsmall
   let δ : ℝ := min δ₀ δ₁
   have hδpos : 0 < δ := by dsimp [δ]; positivity
@@ -1048,18 +1036,15 @@ theorem prop_VD_part1_of (A : ℝ) (hsmall : SmallTimeOriginBound A) :
     exact_mod_cast (show max s 1 ≤ n by omega)
   have hLpos : 0 < 1 + Real.log ((n : ℝ) / (max s 1 : ℕ)) := by linarith
   have hupperMoment := hupperN ϑ hϑ s n hsn hT₀n hnT₁
-  have hupperMoment' :
-      (∫ ω, smoothedP2Plane β s n 0 ω ^ 2 ∂disorderLaw) ≤
+  have hupperMoment' : (∫ ω, smoothedP2Plane β s n 0 ω ^ 2 ∂disorderLaw) ≤
         U * (1 + Real.log ((n : ℝ) / (max s 1 : ℕ))) := by
     dsimp [β]
     calc
       _ ≤ Cup * (1 + Real.log ((n : ℝ) / (max s 1 : ℕ))) := hupperMoment
-      _ ≤ U * (1 + Real.log ((n : ℝ) / (max s 1 : ℕ))) :=
-        mul_le_mul_of_nonneg_right hUge hLpos.le
+      _ ≤ U * (1 + Real.log ((n : ℝ) / (max s 1 : ℕ))) := mul_le_mul_of_nonneg_right hUge hLpos.le
   have htranslate := smoothedP2Plane_moments_translate β s n x
   rcases htranslate with ⟨hmoment, hinverse, _⟩
-  have hratioBound :
-      Real.log ((∫ ω, smoothedP2Plane β s n 0 ω ^ 2 ∂disorderLaw) /
+  have hratioBound : Real.log ((∫ ω, smoothedP2Plane β s n 0 ω ^ 2 ∂disorderLaw) /
         ∫ ω, (smoothedP2Plane β s n 0 ω)⁻¹ ∂disorderLaw) ≤ C := by
     let M : ℝ := ∫ ω, smoothedP2Plane β s n 0 ω ^ 2 ∂disorderLaw
     let I : ℝ := ∫ ω, (smoothedP2Plane β s n 0 ω)⁻¹ ∂disorderLaw
@@ -1106,8 +1091,7 @@ theorem prop_VD_part1_of (A : ℝ) (hsmall : SmallTimeOriginBound A) :
         have hIbound : 1 ≤ I := hIone
         calc
           M ≤ U * (1 + Real.log ((n : ℝ) / (max s 1 : ℕ))) := hMupper
-          _ ≤ U * (1 + Real.log (T₁ / q)) :=
-            mul_le_mul_of_nonneg_left (by linarith) hUpos.le
+          _ ≤ U * (1 + Real.log (T₁ / q)) := mul_le_mul_of_nonneg_left (by linarith) hUpos.le
           _ ≤ (U * (1 + Real.log (T₁ / q))) * I := by
             calc
               _ = (U * (1 + Real.log (T₁ / q))) * 1 := by rw [mul_one]

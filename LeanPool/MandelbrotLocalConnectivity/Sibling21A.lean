@@ -230,7 +230,7 @@ theorem vertex_label (hB : BasinFact) (hP : ParabolicFact) {κ εF C₀ Cδ ε :
     have hper : ∀ a : ℕ, K.B ((a % (S.k * S.nm) : ℕ) : ℤ) = K.B a := fun a =>
       by
       refine Center.Data.per_congr (n := K.k * K.nm) K.B_per ?_
-      rw [k2, k3, Int.natCast_mod, Int.emod_def]; exact ⟨-(a / (S.k * S.nm : ℕ)), by ring⟩
+      rw [k2, k3, Int.natCast_emod, Int.emod_def]; exact ⟨-(a / (S.k * S.nm : ℕ)), by ring⟩
     refine
       ⟨fun i _ => K.B_diff i, fun i _ => K.B_inj i,
         ⟨0, h0, by rw [Nat.cast_zero, K.B_zero, K.w_zero]⟩, fun b hb => ?_,
@@ -353,7 +353,7 @@ lemma based_rot {Y : Set ℂ} {α : ℂ} {P Q : ℂ → ℂ} (h : Moving.Based Y
           fun z => z ∈ ball (0 : ℂ) 1) hm)
     refine cast (congrArg (fun g => IsCoveringMapOn g Y) ?_) h1
     funext z
-    exact hQ z (mem_ball_zero_iff.1 z.2)
+    exact hQ z (mem_ball_zero_iff.1 z.property)
   · rw [← hQ u (mem_ball_zero_iff.1 hu)]; exact h.maps _ ((hm u).1 hu)
   · rw [← hQ 0 (by simp), mul_zero]; exact h.zero
 
@@ -752,7 +752,7 @@ theorem exists_sb {εA CA : ℝ} (hA : A6 εA CA) {Y : ℂ → ℂ → ℂ} (hY 
           have := hY.dyn _ _ h2 h3
           rw [hcs s hs]
           refine this.trans ?_
-          rw [← exp_nat_mul]; push_cast; rfl
+          rw [← exp_natCast_mul]; push_cast; rfl
         P_green := fun ζ hζ s hs h1 =>
           by
           have h3 := hasGreen (S.ψ (1 + exp s)) (Y (exp ζ) (S.ψ (1 + exp s)))

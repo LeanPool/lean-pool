@@ -243,7 +243,7 @@ theorem sum_posComp {M : Type*} [AddCommGroup M] (W : ℕ → M) (b n N : ℕ) (
   · rw [Finset.sum_range]
     refine Finset.sum_congr rfl fun k _ => ?_
     unfold posComp
-    rw [ite_eq_right_iff.mpr (fun h => absurd h (by simp only [Fin.val_castSucc]; exact k.2.ne))]
+    rw [ite_eq_right_iff.mpr (fun h => absurd h (by simp only [Fin.val_castSucc]; exact k.isLt.ne))]
     rfl
   · unfold posComp
     simp
@@ -476,38 +476,38 @@ theorem posAnc_energy (hanc : A.AncClosed) {γ : Type*} {V : Type*} [Fintype V]
     obtain ⟨I, hI, rfl⟩ := Finset.mem_image.mp hq
     exact ⟨g, I, (Finset.mem_filter.mp hI).1, huse g β I hI⟩
   let ι := {x : ℕ × ℕ // x ∈ S}
-  let r : ι → ℕ := fun x => K * x.1.1 + x.1.2 * 2 ^ ((k : ℕ) + 1)
-  let t : ι → ℕ := fun x => K * x.1.1 + (x.1.2 * 2 ^ ((k : ℕ) + 1) + 2 ^ (k : ℕ))
+  let r : ι → ℕ := fun x => K * x.val.1 + x.val.2 * 2 ^ ((k : ℕ) + 1)
+  let t : ι → ℕ := fun x => K * x.val.1 + (x.val.2 * 2 ^ ((k : ℕ) + 1) + 2 ^ (k : ℕ))
   have hrt : ∀ i, r i ≤ t i := fun i => Nat.add_le_add_left (Nat.le_add_right _ _) _
   have hdis : ∀ i i', i ≠ i' → Disjoint (Finset.Ioc (r i) (t i)) (Finset.Ioc (r i') (t i')) := by
     intro i i' hii
-    obtain ⟨g, I, hI, hIt⟩ := hS i.1 i.2
-    obtain ⟨g', I', hI', hIt'⟩ := hS i'.1 i'.2
+    obtain ⟨g, I, hI, hIt⟩ := hS i.val i.property
+    obtain ⟨g', I', hI', hIt'⟩ := hS i'.val i'.property
     have hK1 := (hU g _ I hI).2.2
     have hK2 := (hU g' _ I' hI').2.2
     rw [Finset.disjoint_left]
     intro x hx hx'
     simp only [Finset.mem_Ioc, r, t] at hx hx'
-    by_cases hβ : i.1.1 = i'.1.1
-    · have hq : i.1.2 ≠ i'.1.2 := fun h => hii (Subtype.ext (Prod.ext hβ h))
+    by_cases hβ : i.val.1 = i'.val.1
+    · have hq : i.val.2 ≠ i'.val.2 := fun h => hii (Subtype.ext (Prod.ext hβ h))
       have h0 := Finset.disjoint_left.mp (posIoc_disjoint (k := (k : ℕ)) hq)
-        (show x - K * i.1.1 ∈ Finset.Ioc _ _ from Finset.mem_Ioc.mpr ⟨by omega, by omega⟩)
+        (show x - K * i.val.1 ∈ Finset.Ioc _ _ from Finset.mem_Ioc.mpr ⟨by omega, by omega⟩)
       rw [← hβ] at hx'
       exact h0 (Finset.mem_Ioc.mpr ⟨by omega, by omega⟩)
     · rcases Nat.lt_or_gt_of_ne hβ with h | h
-      · have : K * i.1.1 + K ≤ K * i'.1.1 := by nlinarith only [h]
+      · have : K * i.val.1 + K ≤ K * i'.val.1 := by nlinarith only [h]
         omega
-      · have : K * i'.1.1 + K ≤ K * i.1.1 := by nlinarith only [h]
+      · have : K * i'.val.1 + K ≤ K * i.val.1 := by nlinarith only [h]
         omega
   have htd : ∀ i, t i ≤ A.treeDepth := by
     intro i
-    obtain ⟨g, I, hI, hIt⟩ := hS i.1 i.2
+    obtain ⟨g, I, hI, hIt⟩ := hS i.val i.property
     obtain ⟨hIc, hIdep, -⟩ := hU g _ I hI
     have := ((dyadicFiniteTree_mem_iff A.G A.R I A.treeDepth).mp (A.cells_mem_tree hIc)).2
     simp only [t]
     omega
   let Ec : γ → ι → Finset (ℤ × ℤ) := fun g i => if g ∈ Gs then
-    ((U' g i.1.1).filter fun I => sel I = i.1.2).image fun I => ancAt A.G I (A.R.1 + t i)
+    ((U' g i.val.1).filter fun I => sel I = i.val.2).image fun I => ancAt A.G I (A.R.1 + t i)
     else ∅
   have hdle : ∀ g (β q : ℕ), ∀ I ∈ U' g β, sel I = q →
       A.R.1 + ((K * β + (q * 2 ^ ((k : ℕ) + 1) + 2 ^ (k : ℕ)) : ℕ) : ℤ) ≤ I.1 := by
@@ -526,7 +526,7 @@ theorem posAnc_energy (hanc : A.AncClosed) {γ : Type*} {V : Type*} [Fintype V]
     · obtain ⟨I, hI, rfl⟩ := Finset.mem_image.mp hJ
       obtain ⟨hIU', hIq⟩ := Finset.mem_filter.mp hI
       have hIc := (hU g _ I (Finset.mem_filter.mp hIU').1).1
-      have hd := hdle g i.1.1 i.1.2 I hIU' hIq
+      have hd := hdle g i.val.1 i.val.2 I hIU' hIq
       have hsub := subset_ancAt A.G I hd
       have hR1 : A.R.1 ≤ A.R.1 + (t i : ℤ) := by omega
       have hJc : ancAt A.G I (A.R.1 + t i) ∈ A.cells :=
@@ -580,7 +580,7 @@ theorem posAnc_energy (hanc : A.AncClosed) {γ : Type*} {V : Type*} [Fintype V]
     _ = ∑ i : ι, F i := by
         rw [← Finset.sum_attach S, Finset.univ_eq_attach]
         refine Finset.sum_congr rfl fun i _ => ?_
-        simp only [F', i.2, dite_true]
+        simp only [F', i.property, dite_true]
 
 
 open Classical in

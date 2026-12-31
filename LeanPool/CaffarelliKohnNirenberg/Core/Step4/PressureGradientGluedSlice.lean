@@ -227,7 +227,7 @@ theorem exists_weakPartialDerivOn_of_local {d : ℕ}
     have hUcov : U ⊆ ⋃ a : U, Wsub a := fun x hx =>
       mem_iUnion.mpr ⟨⟨x, hx⟩, hWmem x hx⟩
     obtain ⟨T, hTc, hTeq⟩ :=
-      TopologicalSpace.isOpen_iUnion_countable Wsub (fun a => hWopen (a : Vec d) a.2)
+      TopologicalSpace.isOpen_iUnion_countable Wsub (fun a => hWopen (a : Vec d) a.property)
     obtain ⟨x₀, hx₀⟩ := hUne
     have hTne : T.Nonempty := by
       have hx₀mem : x₀ ∈ ⋃ a ∈ T, Wsub a := by rw [hTeq]; exact hUcov hx₀
@@ -244,9 +244,9 @@ theorem exists_weakPartialDerivOn_of_local {d : ℕ}
       exact mem_iUnion.mpr ⟨n, hn ▸ hxa⟩
     obtain ⟨G, hGloc, hGweak, -⟩ :=
       exists_weakPartialDerivOn_of_countable_cover (V := fun n => Wsub (f n))
-        hU.measurableSet (fun n => hWopen (f n : Vec d) (f n).2) hcover hu
-        (fun n => hgloc (f n : Vec d) (f n).2)
-        (fun n => hgweak (f n : Vec d) (f n).2)
+        hU.measurableSet (fun n => hWopen (f n : Vec d) (f n).property) hcover hu
+        (fun n => hgloc (f n : Vec d) (f n).property)
+        (fun n => hgweak (f n : Vec d) (f n).property)
     exact ⟨G, hGloc, hGweak⟩
 
 end CKN

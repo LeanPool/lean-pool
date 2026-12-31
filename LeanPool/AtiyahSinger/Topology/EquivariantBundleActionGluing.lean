@@ -99,10 +99,10 @@ theorem EquivariantStructure.exists_gluing
     have hf : Continuous f := by
       rw [(inducing_pullbackTotalSpaceEmbedding Unit E (Subtype.val : W → X)).continuous_iff]
       exact (((continuous_proj (E := E)).comp
-        (continuous_snd.comp continuous_subtype_val)).subtype_mk _).prodMk
-          (continuous_snd.comp continuous_subtype_val)
+        (continuous_snd.comp continuous_subtypeVal)).subtype_mk _).prodMk
+          (continuous_snd.comp continuous_subtypeVal)
     have hc := (Pullback.continuous_lift Unit E (Subtype.val : W → X)).comp
-      (a.continuous_action.comp ((continuous_fst.comp continuous_subtype_val).prodMk hf))
+      (a.continuous_action.comp ((continuous_fst.comp continuous_subtypeVal).prodMk hf))
     rw [continuousOn_iff_continuous_domRestrict]
     exact hc.congr (fun z ↦ (ha z.val.1 ⟨z.val.2.proj, z.property⟩ z.val.2.snd).symm)
   have hcontinuous : Continuous (fun z : G × TotalSpace Unit E ↦ act z.1 z.2) := by

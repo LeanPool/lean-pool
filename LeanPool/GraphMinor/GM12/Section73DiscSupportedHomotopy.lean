@@ -41,7 +41,7 @@ theorem exists_disc_supported_homotopy
       (∀ t x, x ∉ interior D → H (t, x) = x) ∧
       ∀ t x, x ∈ D → H (t, x) ∈ D := by
   classical
-  let ι : C(D, S) := ⟨Subtype.val, continuous_subtype_val⟩
+  let ι : C(D, S) := ⟨Subtype.val, continuous_subtypeVal⟩
   let fd : C(D, S) := f.comp ι
   obtain ⟨F, hFD, hF₀, hF₁, hFfix⟩ := exists_disc_interpolation hD ι fd
     (by rintro _ ⟨x, rfl⟩; exact x.property)

@@ -56,14 +56,18 @@ abbrev maximalIdealModel : Ideal V := maximalIdeal V
 /-- The positive `n`-th nilpotent quotient of the local ring. -/
 abbrev AdicJet (n : ℕ) := V ⧸ ((maximalIdealModel V) ^ (n + 1))
 
+theorem toResidueField_eq_zero_of_mem_pow (n : ℕ) (x : V)
+    (hx : x ∈ (maximalIdealModel V) ^ (n + 1)) :
+    IsScalarTower.toAlgHom E V (ResidueFieldModel V) x = 0 := by
+  change residue V x = 0
+  rw [residue_eq_zero_iff]
+  exact Ideal.pow_le_self (Nat.succ_ne_zero n) hx
+
 /-- Reduction of a positive adic jet to the residue field. -/
 def adicJetResidue (n : ℕ) : AdicJet V n →ₐ[E] ResidueFieldModel V :=
   Ideal.Quotient.liftₐ ((maximalIdealModel V) ^ (n + 1))
-    (IsScalarTower.toAlgHom E V (ResidueFieldModel V)) (by
-      intro x hx
-      change residue V x = 0
-      rw [residue_eq_zero_iff]
-      exact Ideal.pow_le_self (Nat.succ_ne_zero n) hx)
+    (IsScalarTower.toAlgHom E V (ResidueFieldModel V))
+    (toResidueField_eq_zero_of_mem_pow E V n)
 
 /-- Reduction from every positive adic jet is surjective. -/
 theorem adicJetResidue_surjective (n : ℕ) :

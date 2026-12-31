@@ -185,7 +185,7 @@ theorem PolytopeSet.mem_of_forall_facet (hY : PolytopeSet Y) {x : E} (hx : x ∈
   rw [hY''.mem_iff_forall_facet_level hcore]
   intro G φ'' hG hφ'' hGeq
   have hGne : (G : Set (vectorSpan ℝ Y)).Nonempty := by
-    rw [nonempty_iff_ne_empty, Ne, ← Face.rank_eq_zero_iff, hG]
+    rw [← ne_empty_iff_nonempty, Ne, ← Face.rank_eq_zero_iff, hG]
     exact hd.ne'
   obtain ⟨g, hg⟩ := hGne
   have hg' : g ∈ T' ⁻¹' Y ∧ φ'' g = 1 := by rwa [hGeq] at hg

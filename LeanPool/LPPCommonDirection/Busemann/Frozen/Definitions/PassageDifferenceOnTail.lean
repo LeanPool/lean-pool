@@ -32,8 +32,8 @@ noncomputable def passageDifferenceOnTail
     {n : ℕ // N ≤ n} → ℝ :=
   fun n =>
     orderedPassage ω
-      ⟨(x, latticeEndpoint (v n.1)), (hreach n.1 n.2).1⟩ -
+      ⟨(x, latticeEndpoint (v n.val)), (hreach n.val n.property).1⟩ -
     orderedPassage ω
-      ⟨(x + finiteEdgeStep i, latticeEndpoint (v n.1)), (hreach n.1 n.2).2⟩
+      ⟨(x + finiteEdgeStep i, latticeEndpoint (v n.val)), (hreach n.val n.property).2⟩
 
 end LPP.Busemann

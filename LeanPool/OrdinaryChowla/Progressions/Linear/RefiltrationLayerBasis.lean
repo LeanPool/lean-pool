@@ -61,7 +61,7 @@ theorem exists_refiltration_layer_basis_of_quotient
     dsimp [v]
     split_ifs
     · exact basis_repr_height_one b i k
-    · simpa only [map_zero, Finsupp.zero_apply] using rationalHeightLE_zero (by decide : 1 ≤ 1)
+    · simpa only [map_zero, zero_apply] using rationalHeightLE_zero (by decide : 1 ≤ 1)
   have hPv : ∀ i k, RationalHeightLE (f.repr (P (v i)) k) H := by
     intro i k
     dsimp only [P, v, LinearMap.comp_apply]
@@ -69,8 +69,8 @@ theorem exists_refiltration_layer_basis_of_quotient
     · rw [F.gradedPieceProjection_basis]
       split_ifs
       · exact hf i k
-      · simpa only [map_zero, Finsupp.zero_apply] using rationalHeightLE_zero hH
-    · simpa only [map_zero, Finsupp.zero_apply] using rationalHeightLE_zero hH
+      · simpa only [map_zero, zero_apply] using rationalHeightLE_zero hH
+    · simpa only [map_zero, zero_apply] using rationalHeightLE_zero hH
   have hspan : Submodule.span ℚ (Set.range v) = F.layer j := by
     rw [hlayers j]
     exact span_selected_basis b {i | j ≤ w i}

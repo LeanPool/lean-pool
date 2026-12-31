@@ -40,7 +40,7 @@ theorem compact_character_phase_decomposition (χ : Γ →+ (G →+ UnitAddCircl
     induction K with
     | nil => simp
     | cons b K ih =>
-      simp only [List.map_cons,List.sum_cons,ContinuousMap.add_apply,ContinuousMap.smul_apply,
+      simp only [List.map_cons,List.sum_cons,add_apply,smul_apply,
           smul_eq_mul]
       rw [ih (fun b hb=>hK b (List.mem_cons_of_mem _ hb)),he b.1 (hK b (List.mem_cons_self))]
       rfl

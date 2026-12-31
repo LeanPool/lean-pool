@@ -75,7 +75,7 @@ theorem direction_central (hz : ∀ w : L, ⁅v, w⁆ = 0) (x : ℝ ⊗[ℚ] L) 
 theorem period_bound {p : ℝ} (hD : D.GeometryComplexityLE p)
     (hv : ∀ i, rationalLogHeight (D.basis.repr v i) ≤ p) :
     (period D v : ℝ) ≤ exp (p + d * p) := by
-  rw [period, Nat.cast_mul, exp_add, Real.exp_nat_mul, arrayDenominator, Nat.cast_prod]
+  rw [period, Nat.cast_mul, exp_add, Real.exp_natCast_mul, arrayDenominator, Nat.cast_prod]
   refine mul_le_mul hD.2.1 ?_ (prod_nonneg fun _ _ => Nat.cast_nonneg _) (exp_nonneg _)
   calc
     _ ≤ ∏ _i : Fin d, exp p := prod_le_prod₀ (fun _ _ => Nat.cast_nonneg _) fun i _ =>
@@ -96,7 +96,7 @@ theorem norm_bound {p : ℝ} (hD : D.GeometryComplexityLE p)
     (mul_nonneg (Nat.cast_nonneg (period D v)) (exp_nonneg p)) ?_).trans ?_
   · intro i
     change |(D.basis.baseChange ℝ).repr (direction D v) i| ≤ _
-    rw [direction_eq, map_smul, Finsupp.smul_apply, smul_eq_mul, abs_mul,
+    rw [direction_eq, map_smul, smul_apply, smul_eq_mul, abs_mul,
       abs_of_nonneg (Nat.cast_nonneg _), rationalLieInclusion_coordinates]
     exact mul_le_mul_of_nonneg_left (ha _ (hv i)) (Nat.cast_nonneg _)
   · rw [Fintype.card_fin]

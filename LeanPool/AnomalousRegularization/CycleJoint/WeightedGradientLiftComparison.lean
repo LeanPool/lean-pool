@@ -122,7 +122,7 @@ variable {ι : Type*} [Fintype ι] {h : ι → Type*}
 
 variable {a b : ℝ} (hab : a ≤ b) (ρ : ℝ) (hρ : 0 < ρ) (K : ι → ℕ) (D : ℕ)
     (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (hA : ∀ i i' d, coefficientSeminorm ρ (K i) a b (A i i' d) ≠ ⊤)
     (hc : ∀ i i' d t, t ∈ Set.Icc a b → ContDiff ℝ (K i : ℕ) (A i i' d t))
@@ -142,8 +142,8 @@ theorem planeCouplingFluxRow_raw_value_ae (i : ι) (t : ℝ) (ht : t ∈ Set.Icc
       (clampPoint a b hab t) (clampPoint a b hab t).property
       (hc i i' d _ (clampPoint a b hab t).property) (w i' t)
   let raw (i' : ι) (d : admissibleOrders K D i i') (x : Vec 2) :=
-    A i i' d t x (WithLp.toLp 2 (fun word : DerivativeWord2 (d.1 - 1) =>
-      (w i' t).toFunction.jet ⟨⟨d.1 - 1, by
+    A i i' d t x (WithLp.toLp 2 (fun word : DerivativeWord2 (d.val - 1) =>
+      (w i' t).toFunction.jet ⟨⟨d.val - 1, by
         have hd := admissibleOrders_reserve K D i i' d; omega⟩, word⟩ x))
   have hterm (i' : ι) (d : admissibleOrders K D i i') :
       planeHkValueOperator (K i) (term i' d) =ᵐ[volume] raw i' d := by
@@ -422,7 +422,7 @@ variable {ι : Type*} [Fintype ι] {h : ι → Type*}
 
 variable {a b : ℝ} (hab : a ≤ b) (ρ : ℝ) (hρ : 0 < ρ) (K : ι → ℕ) (D : ℕ)
     (A : ∀ i i', (d : admissibleOrders K D i i') → ℝ → Vec 2 →
-      PiLp 2 (fun _ : DerivativeWord2 (d.1 - 1) => h i') →L[ℝ]
+      PiLp 2 (fun _ : DerivativeWord2 (d.val - 1) => h i') →L[ℝ]
         PiLp 2 (fun _ : Fin 2 => h i))
     (hA : ∀ i i' d, coefficientSeminorm ρ (K i) a b (A i i' d) ≠ ⊤)
     (hc : ∀ i i' d t, t ∈ Set.Icc a b → ContDiff ℝ (K i : ℕ) (A i i' d t))

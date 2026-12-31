@@ -39,12 +39,12 @@ variable (S : ∀ n, Set (X n)) (hS : ∀ n, MapsTo (f n) (S (n + 1)) (S n))
 /-- Restrict the bonding maps to compatible coordinate subsets. -/
 def restrictBonding (n : ℕ) : C(S (n + 1), S n) where
   toFun x := ⟨f n x, hS n x.property⟩
-  continuous_toFun := ((f n).continuous.comp continuous_subtype_val).subtype_mk _
+  continuous_toFun := ((f n).continuous.comp continuous_subtypeVal).subtype_mk _
 
 /-- Include the restricted inverse limit into the original one. -/
 def restrictInclusion : C(Limit (X := fun n ↦ S n) (restrictBonding f S hS), Limit f) where
   toFun x := ⟨fun n ↦ (x.val n).val, fun n ↦ congrArg Subtype.val (x.property n)⟩
-  continuous_toFun := (continuous_pi fun n ↦ continuous_subtype_val.comp
+  continuous_toFun := (continuous_pi fun n ↦ continuous_subtypeVal.comp
     ((projection (X := fun n ↦ S n) (restrictBonding f S hS) n).continuous)).subtype_mk _
 
 /-- The inclusion of a restricted system is injective. -/
@@ -81,7 +81,7 @@ theorem isPreconnected_coordinate_conditions [∀ n, T2Space (X n)]
     exact isPreconnected_empty
   · have hne : ∀ n, (S n).Nonempty := by
       intro n
-      exact Set.nonempty_iff_ne_empty.mpr (fun hn ↦ hempty ⟨n, hn⟩)
+      exact Set.ne_empty_iff_nonempty.mp (fun hn ↦ hempty ⟨n, hn⟩)
     let : ∀ n, CompactSpace (S n) := fun n ↦ isCompact_iff_compactSpace.mp (hc n)
     let : ∀ n, ConnectedSpace (S n) := fun n ↦
       isConnected_iff_connectedSpace.mp ⟨hne n, hconn n⟩

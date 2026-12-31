@@ -34,7 +34,7 @@ private lemma natCard_eval_eq_zero_le_natDegree
   let rootEmbedding : {x : K // f.eval x = 0} ↪ f.roots.toFinset :=
     { toFun := fun x => ⟨x, by
         rw [Multiset.mem_toFinset, Polynomial.mem_roots hf]
-        exact x.2⟩
+        exact x.property⟩
       inj' := by
         intro x y h
         apply Subtype.ext
@@ -72,7 +72,7 @@ the two signs coincide, so only `false` is retained. -/
 def IsGoodDiagonalTaggedPoint {p : Nat} [Fact p.Prime]
     {xi : ZMod p} {d : Nat}
     (z : CageDiagonalTaggedPlanePoint p xi d) : Prop :=
-  z.1.1.2 ≠ 0 ∧ (z.1.1.1 ≠ 0 ∨ z.2 = false)
+  z.1.val.2 ≠ 0 ∧ (z.1.val.1 ≠ 0 ∨ z.2 = false)
 
 /-- Away from the explicit exceptional set, a signed diagonal plane point
 is exactly a pulled pair of roots. -/
@@ -82,22 +82,22 @@ def goodDiagonalTaggedPointEquivPulled
     {z : CageDiagonalTaggedPlanePoint p xi d //
       IsGoodDiagonalTaggedPoint z} ≃ CagePulledRootPair p xi xi d where
   toFun z := by
-    let parameter : (ZMod p)ˣ := Units.mk0 z.1.1.1.2 z.2.1
-    let root := z.1.1.1.1
+    let parameter : (ZMod p)ˣ := Units.mk0 z.val.1.val.2 z.property.1
+    let root := z.val.1.val.1
     refine
       { parameter := parameter
         firstRoot := root
-        secondRoot := if z.1.2 then -root else root
+        secondRoot := if z.val.2 then -root else root
         firstEquation := ?_
         secondEquation := ?_ }
     · exact (eval_cageDiagonalPlanePolynomial_eq_zero_iff xi d root
-          z.1.1.1.2).mp
-        (BGS.External.mem_affinePlaneCurveZeros_iff.mp z.1.1.2)
+          z.val.1.val.2).mp
+        (BGS.External.mem_affinePlaneCurveZeros_iff.mp z.val.1.property)
     · have hfirst : root ^ 2 =
-          (cagePulledRadicand xi d).eval z.1.1.1.2 :=
+          (cagePulledRadicand xi d).eval z.val.1.val.2 :=
         (eval_cageDiagonalPlanePolynomial_eq_zero_iff xi d root
-          z.1.1.1.2).mp
-          (BGS.External.mem_affinePlaneCurveZeros_iff.mp z.1.1.2)
+          z.val.1.val.2).mp
+          (BGS.External.mem_affinePlaneCurveZeros_iff.mp z.val.1.property)
       split <;> simpa [parameter, root] using hfirst
   invFun z := by
     have hsquares : z.secondRoot = z.firstRoot ∨
@@ -126,19 +126,19 @@ def goodDiagonalTaggedPointEquivPulled
     apply Prod.ext
     · apply Subtype.ext
       apply Prod.ext <;> rfl
-    · cases htag : z.1.2
+    · cases htag : z.val.2
       · simp [htag]
-      · have hroot : z.1.1.1.1 ≠ 0 := by
-          rcases z.2.2 with hroot | hfalse
+      · have hroot : z.val.1.val.1 ≠ 0 := by
+          rcases z.property.2 with hroot | hfalse
           · exact hroot
           · simp [htag] at hfalse
-        have hneg : -z.1.1.1.1 ≠ z.1.1.1.1 := by
+        have hneg : -z.val.1.val.1 ≠ z.val.1.val.1 := by
           intro h
           have htwo : (2 : ZMod p) ≠ 0 := two_ne_zero_zmod
             (lt_of_le_of_ne (Fact.out : p.Prime).two_le (Ne.symm hpTwo))
-          have hzero : z.1.1.1.1 + z.1.1.1.1 = 0 :=
+          have hzero : z.val.1.val.1 + z.val.1.val.1 = 0 :=
             neg_eq_iff_add_eq_zero.mp h
-          have hzero' : (2 : ZMod p) * z.1.1.1.1 = 0 := by
+          have hzero' : (2 : ZMod p) * z.val.1.val.1 = 0 := by
             simpa [two_mul] using hzero
           exact hroot ((mul_eq_zero.mp hzero').resolve_left htwo)
         simp [htag, hneg]
@@ -166,57 +166,57 @@ def badDiagonalTaggedPointEmbedding
       ({root : ZMod p // root ^ 2 = xi ^ 2 - 4} × Bool) ⊕
         {parameter : ZMod p // (cagePulledRadicand xi d).eval parameter = 0} :=
   { toFun := fun z => by
-      by_cases hparameter : z.1.1.1.2 = 0
-      · exact Sum.inl ⟨⟨z.1.1.1.1, by
+      by_cases hparameter : z.val.1.val.2 = 0
+      · exact Sum.inl ⟨⟨z.val.1.val.1, by
             have heq := (eval_cageDiagonalPlanePolynomial_eq_zero_iff xi d
-              z.1.1.1.1 z.1.1.1.2).mp
-                (BGS.External.mem_affinePlaneCurveZeros_iff.mp z.1.1.2)
+              z.val.1.val.1 z.val.1.val.2).mp
+                (BGS.External.mem_affinePlaneCurveZeros_iff.mp z.val.1.property)
             simpa [hparameter, cagePulledRadicand_eval_zero xi hd] using heq⟩,
-          z.1.2⟩
-      · exact Sum.inr ⟨z.1.1.1.2, by
-          have hbad := z.2
-          have hroot : z.1.1.1.1 = 0 := by
+          z.val.2⟩
+      · exact Sum.inr ⟨z.val.1.val.2, by
+          have hbad := z.property
+          have hroot : z.val.1.val.1 = 0 := by
             by_contra hroot
             exact hbad ⟨hparameter, Or.inl hroot⟩
           have heq := (eval_cageDiagonalPlanePolynomial_eq_zero_iff xi d
-            z.1.1.1.1 z.1.1.1.2).mp
-              (BGS.External.mem_affinePlaneCurveZeros_iff.mp z.1.1.2)
+            z.val.1.val.1 z.val.1.val.2).mp
+              (BGS.External.mem_affinePlaneCurveZeros_iff.mp z.val.1.property)
           simpa [hroot] using heq.symm⟩
     inj' := by
       intro x y hxy
-      by_cases hx : x.1.1.1.2 = 0
-      · by_cases hy : y.1.1.1.2 = 0
+      by_cases hx : x.val.1.val.2 = 0
+      · by_cases hy : y.val.1.val.2 = 0
         · simp only [hx, hy] at hxy
           have hpayload := Sum.inl.inj hxy
           apply Subtype.ext
           apply Prod.ext
           · apply Subtype.ext
             apply Prod.ext
-            · exact congrArg (fun q => q.1.1) hpayload
+            · exact congrArg (fun q => q.1.val) hpayload
             · exact hx.trans hy.symm
           · exact congrArg
               (fun q : ({root : ZMod p // root ^ 2 = xi ^ 2 - 4} × Bool) => q.2)
               hpayload
         · simp [hx, hy] at hxy
-      · by_cases hy : y.1.1.1.2 = 0
+      · by_cases hy : y.val.1.val.2 = 0
         · simp [hx, hy] at hxy
         · simp only [hx, hy] at hxy
           have hpayload := Sum.inr.inj hxy
-          have hparameter : x.1.1.1.2 = y.1.1.1.2 :=
+          have hparameter : x.val.1.val.2 = y.val.1.val.2 :=
             congrArg Subtype.val hpayload
-          have hxroot : x.1.1.1.1 = 0 := by
+          have hxroot : x.val.1.val.1 = 0 := by
             by_contra hroot
-            exact x.2 ⟨hx, Or.inl hroot⟩
-          have hyroot : y.1.1.1.1 = 0 := by
+            exact x.property ⟨hx, Or.inl hroot⟩
+          have hyroot : y.val.1.val.1 = 0 := by
             by_contra hroot
-            exact y.2 ⟨hy, Or.inl hroot⟩
-          have hxtag : x.1.2 = true := by
-            cases htag : x.1.2
-            · exact (x.2 ⟨hx, Or.inr htag⟩).elim
+            exact y.property ⟨hy, Or.inl hroot⟩
+          have hxtag : x.val.2 = true := by
+            cases htag : x.val.2
+            · exact (x.property ⟨hx, Or.inr htag⟩).elim
             · rfl
-          have hytag : y.1.2 = true := by
-            cases htag : y.1.2
-            · exact (y.2 ⟨hy, Or.inr htag⟩).elim
+          have hytag : y.val.2 = true := by
+            cases htag : y.val.2
+            · exact (y.property ⟨hy, Or.inr htag⟩).elim
             · rfl
           apply Subtype.ext
           apply Prod.ext
@@ -358,7 +358,7 @@ abbrev CageOffDiagonalPlanePoint (p : Nat) [Fact p.Prime]
 /-- The condition that both coordinates of an off-diagonal plane point are nonzero. -/
 def IsGoodOffDiagonalPlanePoint {p : Nat} [Fact p.Prime]
     {xi eta : ZMod p} {d : Nat} (z : CageOffDiagonalPlanePoint p xi eta d) : Prop :=
-  z.1.1 ≠ 0 ∧ z.1.2 ≠ 0
+  z.val.1 ≠ 0 ∧ z.val.2 ≠ 0
 
 /-- The condition that the two pulled roots have nonzero sum. -/
 def IsGoodOffDiagonalPulledPair {p : Nat} [Fact p.Prime]
@@ -372,16 +372,16 @@ def goodOffDiagonalPulledToPlane
     {z : CagePulledRootPair p xi eta d // IsGoodOffDiagonalPulledPair z} →
       {z : CageOffDiagonalPlanePoint p xi eta d //
         IsGoodOffDiagonalPlanePoint z} := fun z => by
-  let sumRoot := z.1.firstRoot + z.1.secondRoot
-  refine ⟨⟨(sumRoot, (z.1.parameter : ZMod p)), ?_⟩,
-    z.2, z.1.parameter.ne_zero⟩
+  let sumRoot := z.val.firstRoot + z.val.secondRoot
+  refine ⟨⟨(sumRoot, (z.val.parameter : ZMod p)), ?_⟩,
+    z.property, z.val.parameter.ne_zero⟩
   apply BGS.External.mem_affinePlaneCurveZeros_iff.mpr
   apply (eval_cageOffDiagonalPlanePolynomial_eq_zero_iff_exists_rootPair
     (two_ne_zero_zmod
       (lt_of_le_of_ne (Fact.out : p.Prime).two_le (Ne.symm hpTwo)))
-    xi eta d z.2).mpr
-  exact ⟨z.1.firstRoot, z.1.secondRoot, z.1.firstEquation,
-    z.1.secondEquation, rfl⟩
+    xi eta d z.property).mpr
+  exact ⟨z.val.firstRoot, z.val.secondRoot, z.val.firstEquation,
+    z.val.secondEquation, rfl⟩
 
 lemma goodOffDiagonalPulledToPlane_bijective
     (p : Nat) [Fact p.Prime] (hpTwo : p ≠ 2)
@@ -391,45 +391,45 @@ lemma goodOffDiagonalPulledToPlane_bijective
     (lt_of_le_of_ne (Fact.out : p.Prime).two_le (Ne.symm hpTwo))
   constructor
   · intro x y hxy
-    have hsum : x.1.firstRoot + x.1.secondRoot =
-        y.1.firstRoot + y.1.secondRoot := by
-      exact congrArg (fun z => z.1.1.1) hxy
-    have hparameter : x.1.parameter = y.1.parameter := by
+    have hsum : x.val.firstRoot + x.val.secondRoot =
+        y.val.firstRoot + y.val.secondRoot := by
+      exact congrArg (fun z => z.val.val.1) hxy
+    have hparameter : x.val.parameter = y.val.parameter := by
       apply Units.ext
-      exact congrArg (fun z => z.1.1.2) hxy
-    have hfirstSq : x.1.firstRoot ^ 2 = y.1.firstRoot ^ 2 := by
-      rw [x.1.firstEquation, y.1.firstEquation, hparameter]
-    have hsecondSq : x.1.secondRoot ^ 2 = y.1.secondRoot ^ 2 := by
-      rw [x.1.secondEquation, y.1.secondEquation, hparameter]
+      exact congrArg (fun z => z.val.val.2) hxy
+    have hfirstSq : x.val.firstRoot ^ 2 = y.val.firstRoot ^ 2 := by
+      rw [x.val.firstEquation, y.val.firstEquation, hparameter]
+    have hsecondSq : x.val.secondRoot ^ 2 = y.val.secondRoot ^ 2 := by
+      rw [x.val.secondEquation, y.val.secondEquation, hparameter]
     rcases sq_eq_sq_iff_eq_or_eq_neg.mp hfirstSq with hfirst | hfirst
     · apply Subtype.ext
       apply CagePulledRootPair.ext hparameter hfirst
       linear_combination hsum - hfirst
     · rcases sq_eq_sq_iff_eq_or_eq_neg.mp hsecondSq with hsecond | hsecond
-      · have hfirstZero : x.1.firstRoot = 0 := by
-          have : (2 : ZMod p) * x.1.firstRoot = 0 := by
+      · have hfirstZero : x.val.firstRoot = 0 := by
+          have : (2 : ZMod p) * x.val.firstRoot = 0 := by
             rw [two_mul]
             linear_combination hsum - hsecond + hfirst
           exact (mul_eq_zero.mp this).resolve_left h2
         apply Subtype.ext
         apply CagePulledRootPair.ext hparameter
-        · have hyfirstZero : y.1.firstRoot = 0 := by
+        · have hyfirstZero : y.val.firstRoot = 0 := by
             linear_combination hfirst - hfirstZero
           simp [hfirstZero, hyfirstZero]
         · exact hsecond
-      · have hsumZero : x.1.firstRoot + x.1.secondRoot = 0 := by
-          have : (2 : ZMod p) * (x.1.firstRoot + x.1.secondRoot) = 0 := by
+      · have hsumZero : x.val.firstRoot + x.val.secondRoot = 0 := by
+          have : (2 : ZMod p) * (x.val.firstRoot + x.val.secondRoot) = 0 := by
             rw [two_mul]
             linear_combination hsum + hfirst + hsecond
           exact (mul_eq_zero.mp this).resolve_left h2
-        exact (x.2 hsumZero).elim
+        exact (x.property hsumZero).elim
   · intro z
     have hexists :=
       (eval_cageOffDiagonalPlanePolynomial_eq_zero_iff_exists_rootPair
-        h2 xi eta d z.2.1).mp
-        (BGS.External.mem_affinePlaneCurveZeros_iff.mp z.1.2)
+        h2 xi eta d z.property.1).mp
+        (BGS.External.mem_affinePlaneCurveZeros_iff.mp z.val.property)
     rcases hexists with ⟨firstRoot, secondRoot, hfirst, hsecond, hsum⟩
-    let parameter : (ZMod p)ˣ := Units.mk0 z.1.1.2 z.2.2
+    let parameter : (ZMod p)ˣ := Units.mk0 z.val.val.2 z.property.2
     let pulled : CagePulledRootPair p xi eta d :=
       { parameter := parameter
         firstRoot := firstRoot
@@ -439,7 +439,7 @@ lemma goodOffDiagonalPulledToPlane_bijective
     have hpulledGood : IsGoodOffDiagonalPulledPair pulled := by
       change firstRoot + secondRoot ≠ 0
       rw [hsum]
-      exact z.2.1
+      exact z.property.1
     refine ⟨⟨pulled, hpulledGood⟩, ?_⟩
     apply Subtype.ext
     apply Subtype.ext
@@ -489,42 +489,42 @@ def badOffDiagonalPulledEmbedding
       ¬ IsGoodOffDiagonalPulledPair z} ↪
     (Σ parameter : {t : ZMod p // t ^ (2 * d) = 1},
       {root : ZMod p // root ^ 2 =
-        (cagePulledRadicand xi d).eval parameter.1}) :=
+        (cagePulledRadicand xi d).eval parameter.val}) :=
   { toFun := fun z => by
-      have hsum : z.1.firstRoot + z.1.secondRoot = 0 :=
-        not_ne_iff.mp z.2
-      have hsecond : z.1.secondRoot = -z.1.firstRoot := by
+      have hsum : z.val.firstRoot + z.val.secondRoot = 0 :=
+        not_ne_iff.mp z.property
+      have hsecond : z.val.secondRoot = -z.val.firstRoot := by
         linear_combination hsum
       have hevals : (cagePulledRadicand xi d).eval
-            (z.1.parameter : ZMod p) =
+            (z.val.parameter : ZMod p) =
           (cagePulledRadicand eta d).eval
-            (z.1.parameter : ZMod p) := by
-        rw [← z.1.firstEquation, ← z.1.secondEquation, hsecond]
+            (z.val.parameter : ZMod p) := by
+        rw [← z.val.firstEquation, ← z.val.secondEquation, hsecond]
         ring
       have hdifference := congrArg
-        (fun q : (ZMod p)[X] => q.eval (z.1.parameter : ZMod p))
+        (fun q : (ZMod p)[X] => q.eval (z.val.parameter : ZMod p))
         (cagePulledRadicand_sub xi eta d)
       have hproduct : (xi ^ 2 - eta ^ 2) *
-          ((z.1.parameter : ZMod p) ^ (2 * d) - 1) ^ 2 = 0 := by
+          ((z.val.parameter : ZMod p) ^ (2 * d) - 1) ^ 2 = 0 := by
         simpa [hevals] using hdifference
       have hscalar : xi ^ 2 - eta ^ 2 ≠ 0 := sub_ne_zero.mpr hoffDiagonal
-      have hpower : (z.1.parameter : ZMod p) ^ (2 * d) = 1 := by
+      have hpower : (z.val.parameter : ZMod p) ^ (2 * d) = 1 := by
         have hsquare := (mul_eq_zero.mp hproduct).resolve_left hscalar
-        have hbase : (z.1.parameter : ZMod p) ^ (2 * d) - 1 = 0 := by
+        have hbase : (z.val.parameter : ZMod p) ^ (2 * d) - 1 = 0 := by
           apply mul_self_eq_zero.mp
           simpa [pow_two] using hsquare
         exact sub_eq_zero.mp hbase
-      exact ⟨⟨(z.1.parameter : ZMod p), hpower⟩,
-        ⟨z.1.firstRoot, z.1.firstEquation⟩⟩
+      exact ⟨⟨(z.val.parameter : ZMod p), hpower⟩,
+        ⟨z.val.firstRoot, z.val.firstEquation⟩⟩
     inj' := by
       intro x y hxy
-      have hparameter : x.1.parameter = y.1.parameter := by
+      have hparameter : x.val.parameter = y.val.parameter := by
         apply Units.ext
-        exact congrArg (fun z => (z.1.1 : ZMod p)) hxy
-      have hfirst : x.1.firstRoot = y.1.firstRoot :=
-        congrArg (fun z => z.2.1) hxy
-      have hxsum : x.1.firstRoot + x.1.secondRoot = 0 := not_ne_iff.mp x.2
-      have hysum : y.1.firstRoot + y.1.secondRoot = 0 := not_ne_iff.mp y.2
+        exact congrArg (fun z => (z.1.val : ZMod p)) hxy
+      have hfirst : x.val.firstRoot = y.val.firstRoot :=
+        congrArg (fun z => z.2.val) hxy
+      have hxsum : x.val.firstRoot + x.val.secondRoot = 0 := not_ne_iff.mp x.property
+      have hysum : y.val.firstRoot + y.val.secondRoot = 0 := not_ne_iff.mp y.property
       apply Subtype.ext
       apply CagePulledRootPair.ext hparameter hfirst
       linear_combination hxsum - hysum - hfirst }
@@ -537,7 +537,7 @@ lemma badOffDiagonalPulled_card_le
       ¬ IsGoodOffDiagonalPulledPair z} ≤ 4 * d := by
   let base := {t : ZMod p // t ^ (2 * d) = 1}
   let fiber : base → Type := fun t =>
-    {root : ZMod p // root ^ 2 = (cagePulledRadicand xi d).eval t.1}
+    {root : ZMod p // root ^ 2 = (cagePulledRadicand xi d).eval t.val}
   have hinj := Nat.card_le_card_of_injective
     (badOffDiagonalPulledEmbedding p hpTwo xi eta hd hoffDiagonal).toFun
     (badOffDiagonalPulledEmbedding p hpTwo xi eta hd hoffDiagonal).injective
@@ -605,58 +605,58 @@ def badOffDiagonalPlaneEmbedding
       (cageOffDiagonalZeroParameterPolynomial xi eta d).eval sumRoot = 0} ⊕
     {parameter : ZMod p // parameter ^ (2 * d) = 1} :=
   { toFun := fun z => by
-      by_cases hparameter : z.1.1.2 = 0
-      · exact Sum.inl ⟨z.1.1.1, by
+      by_cases hparameter : z.val.val.2 = 0
+      · exact Sum.inl ⟨z.val.val.1, by
           rw [eval_cageOffDiagonalZeroParameterPolynomial]
           simpa [hparameter] using
-            (BGS.External.mem_affinePlaneCurveZeros_iff.mp z.1.2)⟩
-      · have hsumRoot : z.1.1.1 = 0 := by
+            (BGS.External.mem_affinePlaneCurveZeros_iff.mp z.val.property)⟩
+      · have hsumRoot : z.val.val.1 = 0 := by
           by_contra hsum
-          exact z.2 ⟨hsum, hparameter⟩
-        have hplane := BGS.External.mem_affinePlaneCurveZeros_iff.mp z.1.2
+          exact z.property ⟨hsum, hparameter⟩
+        have hplane := BGS.External.mem_affinePlaneCurveZeros_iff.mp z.val.property
         have hquartic :
-            ((cagePulledRadicand xi d).eval z.1.1.2 -
-              (cagePulledRadicand eta d).eval z.1.1.2) ^ 2 = 0 := by
+            ((cagePulledRadicand xi d).eval z.val.val.2 -
+              (cagePulledRadicand eta d).eval z.val.val.2) ^ 2 = 0 := by
           rw [eval_cageOffDiagonalPlanePolynomial] at hplane
           rw [hsumRoot] at hplane
           linear_combination hplane
-        have hevals : (cagePulledRadicand xi d).eval z.1.1.2 =
-            (cagePulledRadicand eta d).eval z.1.1.2 := by
+        have hevals : (cagePulledRadicand xi d).eval z.val.val.2 =
+            (cagePulledRadicand eta d).eval z.val.val.2 := by
           exact sub_eq_zero.mp (mul_self_eq_zero.mp (by
             simpa [pow_two] using hquartic))
         have hdifference := congrArg
-          (fun q : (ZMod p)[X] => q.eval z.1.1.2)
+          (fun q : (ZMod p)[X] => q.eval z.val.val.2)
           (cagePulledRadicand_sub xi eta d)
         have hproduct : (xi ^ 2 - eta ^ 2) *
-            (z.1.1.2 ^ (2 * d) - 1) ^ 2 = 0 := by
+            (z.val.val.2 ^ (2 * d) - 1) ^ 2 = 0 := by
           simpa [hevals] using hdifference
         have hsquare := (mul_eq_zero.mp hproduct).resolve_left
           (sub_ne_zero.mpr hoffDiagonal)
-        have hbase : z.1.1.2 ^ (2 * d) - 1 = 0 := by
+        have hbase : z.val.val.2 ^ (2 * d) - 1 = 0 := by
           apply mul_self_eq_zero.mp
           simpa [pow_two] using hsquare
-        exact Sum.inr ⟨z.1.1.2, sub_eq_zero.mp hbase⟩
+        exact Sum.inr ⟨z.val.val.2, sub_eq_zero.mp hbase⟩
     inj' := by
       intro x y hxy
-      by_cases hx : x.1.1.2 = 0
-      · by_cases hy : y.1.1.2 = 0
+      by_cases hx : x.val.val.2 = 0
+      · by_cases hy : y.val.val.2 = 0
         · simp only [hx, hy] at hxy
           have hpayload := Sum.inl.inj hxy
           apply Subtype.ext
           apply Subtype.ext
           exact Prod.ext (congrArg Subtype.val hpayload) (hx.trans hy.symm)
         · simp [hx, hy] at hxy
-      · by_cases hy : y.1.1.2 = 0
+      · by_cases hy : y.val.val.2 = 0
         · simp [hx, hy] at hxy
         · simp only [hx, hy] at hxy
           have hpayload := Sum.inr.inj hxy
-          have hparameter : x.1.1.2 = y.1.1.2 := congrArg Subtype.val hpayload
-          have hxsum : x.1.1.1 = 0 := by
+          have hparameter : x.val.val.2 = y.val.val.2 := congrArg Subtype.val hpayload
+          have hxsum : x.val.val.1 = 0 := by
             by_contra hsum
-            exact x.2 ⟨hsum, hx⟩
-          have hysum : y.1.1.1 = 0 := by
+            exact x.property ⟨hsum, hx⟩
+          have hysum : y.val.val.1 = 0 := by
             by_contra hsum
-            exact y.2 ⟨hsum, hy⟩
+            exact y.property ⟨hsum, hy⟩
           apply Subtype.ext
           apply Subtype.ext
           exact Prod.ext (hxsum.trans hysum.symm) hparameter }

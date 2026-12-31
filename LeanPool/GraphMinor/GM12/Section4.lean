@@ -84,7 +84,7 @@ theorem theorem_4_1_proof {S : Type u} [TopologicalSpace S] [T2Space S]
       exact ⟨fun hx => ⟨f.symm ⟨x, hx⟩, mem_univ _, by simp⟩,
         fun ⟨z, _, hz⟩ => hz ▸ (f z).property⟩
     rw [h_eq]
-    exact isPreconnected_univ.image _ (continuous_subtype_val.comp f.continuous).continuousOn
+    exact isPreconnected_univ.image _ (continuous_subtypeVal.comp f.continuous).continuousOn
   have huP : u ∈ P.U := by
     obtain ⟨W, _, hV, _⟩ := hP
     apply P.V_subset_U

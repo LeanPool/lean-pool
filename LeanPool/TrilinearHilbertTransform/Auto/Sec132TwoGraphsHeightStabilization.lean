@@ -261,7 +261,7 @@ theorem quotient_six_pow_dvd {n : ℕ} (Λ : Submodule ℤ (Fin n → ℤ)) (hΛ
   have hdiv : ∀ i, (6 : ℤ) ^ Δ ∣ b.repr (Λ.mkQ x) i := by
     intro i
     have := congrArg (fun w => b.repr w i) hrel
-    simp only [map_smul, Finsupp.smul_apply, smul_eq_mul] at this
+    simp only [map_smul, smul_apply, smul_eq_mul] at this
     exact six_pow_dvd_of_mul hq hqR hΔR this
   choose c hc using hdiv
   -- the quotient element `Σ c_i b_i`
@@ -505,7 +505,7 @@ theorem smallKernelSpan_generators {W : Type*} [AddCommGroup W] [Module ℚ W] {
   have hz : ∀ i, ∃ z : Fin n → ℤ, (e i : Fin n → ℚ) = integerRationalMap n z ∧
       ∀ l, |(z l : ℚ)| ≤ S := by
     intro i
-    obtain ⟨z, hz, -, hzS⟩ := hbs (e i).2
+    obtain ⟨z, hz, -, hzS⟩ := hbs (e i).property
     exact ⟨z, hz, hzS⟩
   choose g hg hgS using hz
   refine ⟨k, hk, g, ?_, hgS⟩
@@ -515,7 +515,7 @@ theorem smallKernelSpan_generators {W : Type*} [AddCommGroup W] [Module ℚ W] {
   constructor
   · rintro ⟨i, rfl⟩
     change integerRationalMap n (g i) ∈ b
-    rw [← hg i]; exact (e i).2
+    rw [← hg i]; exact (e i).property
   · intro hv
     refine ⟨e.symm ⟨v, hv⟩, ?_⟩
     simp [← hg]
@@ -879,9 +879,9 @@ theorem gapEdge_reachable_sum {Mode : Type*} [Fintype Mode] {dz : ℕ}
   classical
   obtain ⟨p⟩ := huv
   set q := p.toPath
-  have hlen : (q.1.length : ℝ) ≤ Fintype.card Mode := by
-    exact_mod_cast (q.2.length_lt).le
-  obtain ⟨n, hn, hx⟩ := S.gapEdge_walk_sum ω ϑ a r θr h q.1
+  have hlen : (q.val.length : ℝ) ≤ Fintype.card Mode := by
+    exact_mod_cast (q.property.length_lt).le
+  obtain ⟨n, hn, hx⟩ := S.gapEdge_walk_sum ω ϑ a r θr h q.val
   exact ⟨n, fun i => (hn i).trans (mul_le_mul_of_nonneg_right hlen hE),
     fun x hx' => (hx x hx').trans (mul_le_mul_of_nonneg_right hlen hθ)⟩
 
@@ -1023,7 +1023,8 @@ theorem tiny_of_mem_tinySpan {d : ℕ} (Θ : Fin d → ℝ) {H : ℕ} (hH : 1 �
   set TF := (Fintype.piFinset fun _ : Fin d => boundedRationalEnumeration H).filter
     fun a => a ∈ tinySet Θ H ε
   set v : Fin TF.card → Fin d → ℚ := fun i => (TF.equivFin.symm i : Fin d → ℚ)
-  have hv : ∀ i, v i ∈ tinySet Θ H ε := fun i => (Finset.mem_filter.mp (TF.equivFin.symm i).2).2
+  have hv : ∀ i, v i ∈ tinySet Θ H ε :=
+      fun i => (Finset.mem_filter.mp (TF.equivFin.symm i).property).2
   have hrange : Set.range v = tinySet Θ H ε := by
     ext x
     constructor
@@ -1089,7 +1090,7 @@ theorem stabilize_core {dv dz : ℕ} (K : Submodule ℚ (Fin (dv + dz) → ℚ))
     fun q => vecHeight q ≤ D ∧ ∃ m : Fin dz → ℤ, (∀ l, |(m l : ℚ)| ≤ D * E (h - R)) ∧
       q + zEmb dv dz (((6 : ℚ) ^ (h - R))⁻¹ • integerRationalMap dz m) ∈ K
   set! g : Fin GF.card → Fin (dv + dz) → ℚ := fun i => (GF.equivFin.symm i : Fin (dv + dz) → ℚ)
-  have hgmem : ∀ i, g i ∈ GF := fun i => (GF.equivFin.symm i).2
+  have hgmem : ∀ i, g i ∈ GF := fun i => (GF.equivFin.symm i).property
   have hspan : Submodule.span ℚ (Set.range g) = witnessSpan K D (E (h - R)) (h - R) := by
     unfold witnessSpan
     congr 1
@@ -1602,8 +1603,8 @@ variable {Gd : RealDyadicGrid} {Mc : ℕ} (Ms : ModeSystem Gd Mc)
 `J` (depth `J.1 = v`), with CURRENT threshold at depth `t ≥ v` (blueprint lines 1980-1988). -/
 noncomputable def preComps (S : ModeSchedule) (hA : 6 ≤ S.A0) (u t : ℤ) (J : ℤ × ℤ)
     (hvt : J.1 ≤ t) : ModeComponents (Ms.alive (ancAt Gd J u)) Ms.Key :=
-  S.preCurrent hA (fun x y => Ms.slope x.1 y) (fun l => Ms.zc.θ l / S.Q0)
-    (fun x => Ms.keyOf x.1) (dyadicGridLeft Gd J.1 J.2) (dyadicGridLength Gd J.1)
+  S.preCurrent hA (fun x y => Ms.slope x.val y) (fun l => Ms.zc.θ l / S.Q0)
+    (fun x => Ms.keyOf x.val) (dyadicGridLeft Gd J.1 J.2) (dyadicGridLength Gd J.1)
     (dyadicGridLength Gd t) (Ξ_div_le S Gd hvt)
 
 end ModeSystem
@@ -1640,7 +1641,7 @@ variable {Gd : RealDyadicGrid} {Mc : ℕ} (Ms : ModeSystem Gd Mc) (S : ModeSched
 def aliveMap {U U' : ℤ × ℤ}
     (hUU : dyadicGridCell Gd U'.1 U'.2 ⊆ dyadicGridCell Gd U.1 U.2) (y : Ms.alive U) :
     Ms.alive U' :=
-  ⟨y.1, (Ms.mem_alive).mpr (hUU.trans ((Ms.mem_alive).mp y.2))⟩
+  ⟨y.val, (Ms.mem_alive).mpr (hUU.trans ((Ms.mem_alive).mp y.property))⟩
 
 theorem blockComps_eq {b : ℤ} {J : ℤ × ℤ} (h : J.1 ≤ b + S.K) :
     Ms.blockComps S hA b J = Ms.preComps S hA (b - 4 * S.K) (b + S.K) J h := by
@@ -1680,8 +1681,8 @@ theorem blockComps_persist {b b' : ℤ} {J J' : ℤ × ℤ} (hJ : J.1 = b - 2 * 
   rw [Ms.blockComps_eq S hA h1, Ms.blockComps_eq S hA h2]
   exact S.pre_sub_later_pre (Mode := Ms.alive (ancAt Gd J (b - 4 * S.K)))
     (Mode' := Ms.alive (ancAt Gd J' (b' - 4 * S.K))) (P := Ms.Key) (P' := Ms.Key) hA
-    (fun x y => Ms.slope x.1 y) (fun x y => Ms.slope x.1 y) (fun l => Ms.zc.θ l / S.Q0)
-    (fun x => Ms.keyOf x.1) (fun x => Ms.keyOf x.1) (Ms.aliveMap hUU) (Ξ_div_le S Gd h1)
+    (fun x y => Ms.slope x.val y) (fun x y => Ms.slope x.val y) (fun l => Ms.zc.θ l / S.Q0)
+    (fun x => Ms.keyOf x.val) (fun x => Ms.keyOf x.val) (Ms.aliveMap hUU) (Ξ_div_le S Gd h1)
     (Ξ_div_le S Gd h2) (fun _ _ _ => rfl) (dyadicGridCell_Icc_subset Gd hsub)
     (Ξ_div_le S Gd (by rw [hJ, hJ']; omega)) (Ξ_div_le S Gd (by omega)) h
 

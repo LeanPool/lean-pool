@@ -94,7 +94,7 @@ def ObservedGuarantee (select : Selector k) (decode : Decoder k) (R : S.BaseTran
     ‖pairController‖ = 1 ∧
     (∀ i : NonanchorId k, ‖R.radii.calibratedWord (triWord i) (triWord_legal i)‖ ≤ 1) ∧
     (∀ e : UpperPair (NonanchorId k),
-       ‖R.radii.calibratedWord (dotWord e.1.1 e.1.2) (dotWord_legal e.1.1 e.1.2)‖ ≤ 1) ∧
+       ‖R.radii.calibratedWord (dotWord e.val.1 e.val.2) (dotWord_legal e.val.1 e.val.2)‖ ≤ 1) ∧
     ((pick y = none ∧ q=0 ∧ OutputOK S.Q (decode S.rho S.h y none) δ) ∨
       ∃ w : OrientationWord k, pick y = some w ∧ q=1 ∧
         ‖R.radii.calibratedWord w.slots w.cyclic‖ ≤ 1 ∧

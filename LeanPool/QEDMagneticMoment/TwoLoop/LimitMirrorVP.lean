@@ -145,7 +145,7 @@ theorem sum_reindexVP (F G : (FV → Fin 4) → (FV → Fin 4) → (PS → Fin 4
   exact Fintype.sum_congr _ _ fun lor => h x.1 x.2 lor
 
 theorem fvPerm_permVP (t : FV) :
-    fvPerm permVP t = ⟨permVP t.1, fun h => Wick.VertexKind.noConfusion h⟩ :=
+    fvPerm permVP t = ⟨permVP t.val, fun h => Wick.VertexKind.noConfusion h⟩ :=
   rfl
 
 theorem permVP_vals : permVP 0 = 2 ∧ permVP 1 = 1 ∧ permVP 2 = 0 ∧ permVP 3 = 4 ∧
@@ -160,12 +160,12 @@ theorem lorVP_ps (lor : PS → Fin 4) :
   ⟨rfl, rfl, rfl, rfl, rfl⟩
 
 theorem iff_indicator_VP (α β : FV → Fin 4) (lor : PS → Fin 4) (αOut βIn μ : Fin 1 → Fin 4) :
-    ((∀ i t, cV.1.1 (.inl i) = .inr t → (swapVP (α, β)).1 t = ccIdx (βIn i)) ∧
-        (∀ t i, cV.1.1 (.inr t) = .inl i → (swapVP (α, β)).2 t = ccIdx (αOut i)) ∧
-        (∀ j a, cV.1.2 (.inl j) = .inr a → lorVP lor a = μ j)) ↔
-      ((∀ i t, cV.1.1 (.inl i) = .inr t → α t = αOut i) ∧
-        (∀ t i, cV.1.1 (.inr t) = .inl i → β t = βIn i) ∧
-        (∀ j a, cV.1.2 (.inl j) = .inr a → lor a = μ j)) := by
+    ((∀ i t, cV.val.1 (.inl i) = .inr t → (swapVP (α, β)).1 t = ccIdx (βIn i)) ∧
+        (∀ t i, cV.val.1 (.inr t) = .inl i → (swapVP (α, β)).2 t = ccIdx (αOut i)) ∧
+        (∀ j a, cV.val.2 (.inl j) = .inr a → lorVP lor a = μ j)) ↔
+      ((∀ i t, cV.val.1 (.inl i) = .inr t → α t = αOut i) ∧
+        (∀ t i, cV.val.1 (.inr t) = .inl i → β t = βIn i) ∧
+        (∀ j a, cV.val.2 (.inl j) = .inr a → lor a = μ j)) := by
   simp only [NestedVP.cV_inl, NestedVP.cV_inr_inl, NestedVP.cV_photon_inl, Fin.forall_fin_one,
     forall_eq]
   simp only [ps5, lorVP_ps]

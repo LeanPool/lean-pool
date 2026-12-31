@@ -62,638 +62,138 @@ namespace BlaschkeLebesgue.Certificates.PairChord.Cover
 
 open FixedPoint ParameterCover
 
+private theorem exists_masks_of_check {steps : ℕ} {masks : Array ℕ} {box : Box}
+    {lowerA upperA lowerB upperB : Interval} {bounds : Corners ℤ}
+    (checked : check 52 steps masks lowerA upperA lowerB upperB = some bounds)
+    (haLo : rational 52 box.aLo = lowerA) (haHi : rational 52 box.aHi = upperA)
+    (hbLo : rational 52 box.bLo = lowerB) (hbHi : rational 52 box.bHi = upperB) :
+    ∃ masks : Array ℕ, check 52 steps masks
+      (rational 52 box.aLo) (rational 52 box.aHi)
+      (rational 52 box.bLo) (rational 52 box.bHi) = some bounds := by
+  refine ⟨masks, ?_⟩
+  rw [haLo, haHi, hbLo, hbHi]
+  exact checked
+
 theorem quadratures : Quadratures where
   b000 := by
-    refine ⟨Kernel.B000.masks, ?_⟩
-    have ha0 : rational 52 (⟨(503 / 13300), (1509 / 26600), 0, (1 / 2)⟩ : Box).aLo = Kernel.B000.a0
-      := by
-      decide +kernel
-    have ha1 : rational 52 (⟨(503 / 13300), (1509 / 26600), 0, (1 / 2)⟩ : Box).aHi = Kernel.B000.a1
-      := by
-      decide +kernel
-    have ht0 : rational 52 (⟨(503 / 13300), (1509 / 26600), 0, (1 / 2)⟩ : Box).bLo = Kernel.B000.t0
-      := by
-      decide +kernel
-    have ht1 : rational 52 (⟨(503 / 13300), (1509 / 26600), 0, (1 / 2)⟩ : Box).bHi = Kernel.B000.t1
-      := by
-      decide +kernel
-    rw [ha0, ha1, ht0, ht1]
-    exact Kernel.B000.checked
+    refine exists_masks_of_check (box := ⟨(503 / 13300), (1509 / 26600), 0, (1 / 2)⟩)
+      Kernel.B000.checked ?_ ?_ ?_ ?_ <;> decide +kernel
   b001 := by
-    refine ⟨Kernel.B001.masks, ?_⟩
-    have ha0 : rational 52 (⟨(503 / 13300), (1509 / 26600), (1 / 2), (3 / 4)⟩ : Box).aLo =
-      Kernel.B001.a0 := by
-      decide +kernel
-    have ha1 : rational 52 (⟨(503 / 13300), (1509 / 26600), (1 / 2), (3 / 4)⟩ : Box).aHi =
-      Kernel.B001.a1 := by
-      decide +kernel
-    have ht0 : rational 52 (⟨(503 / 13300), (1509 / 26600), (1 / 2), (3 / 4)⟩ : Box).bLo =
-      Kernel.B001.t0 := by
-      decide +kernel
-    have ht1 : rational 52 (⟨(503 / 13300), (1509 / 26600), (1 / 2), (3 / 4)⟩ : Box).bHi =
-      Kernel.B001.t1 := by
-      decide +kernel
-    rw [ha0, ha1, ht0, ht1]
-    exact Kernel.B001.checked
+    refine exists_masks_of_check (box := ⟨(503 / 13300), (1509 / 26600), (1 / 2), (3 / 4)⟩)
+      Kernel.B001.checked ?_ ?_ ?_ ?_ <;> decide +kernel
   b002 := by
-    refine ⟨Kernel.B002.masks, ?_⟩
-    have ha0 : rational 52 (⟨(503 / 13300), (1509 / 26600), (3 / 4), 1⟩ : Box).aLo = Kernel.B002.a0
-      := by
-      decide +kernel
-    have ha1 : rational 52 (⟨(503 / 13300), (1509 / 26600), (3 / 4), 1⟩ : Box).aHi = Kernel.B002.a1
-      := by
-      decide +kernel
-    have ht0 : rational 52 (⟨(503 / 13300), (1509 / 26600), (3 / 4), 1⟩ : Box).bLo = Kernel.B002.t0
-      := by
-      decide +kernel
-    have ht1 : rational 52 (⟨(503 / 13300), (1509 / 26600), (3 / 4), 1⟩ : Box).bHi = Kernel.B002.t1
-      := by
-      decide +kernel
-    rw [ha0, ha1, ht0, ht1]
-    exact Kernel.B002.checked
+    refine exists_masks_of_check (box := ⟨(503 / 13300), (1509 / 26600), (3 / 4), 1⟩)
+      Kernel.B002.checked ?_ ?_ ?_ ?_ <;> decide +kernel
   b003 := by
-    refine ⟨Kernel.B003.masks, ?_⟩
-    have ha0 : rational 52 (⟨(1509 / 26600), (503 / 7600), 0, (1 / 4)⟩ : Box).aLo = Kernel.B003.a0
-      := by
-      decide +kernel
-    have ha1 : rational 52 (⟨(1509 / 26600), (503 / 7600), 0, (1 / 4)⟩ : Box).aHi = Kernel.B003.a1
-      := by
-      decide +kernel
-    have ht0 : rational 52 (⟨(1509 / 26600), (503 / 7600), 0, (1 / 4)⟩ : Box).bLo = Kernel.B003.t0
-      := by
-      decide +kernel
-    have ht1 : rational 52 (⟨(1509 / 26600), (503 / 7600), 0, (1 / 4)⟩ : Box).bHi = Kernel.B003.t1
-      := by
-      decide +kernel
-    rw [ha0, ha1, ht0, ht1]
-    exact Kernel.B003.checked
+    refine exists_masks_of_check (box := ⟨(1509 / 26600), (503 / 7600), 0, (1 / 4)⟩)
+      Kernel.B003.checked ?_ ?_ ?_ ?_ <;> decide +kernel
   b004 := by
-    refine ⟨Kernel.B004.masks, ?_⟩
-    have ha0 : rational 52 (⟨(1509 / 26600), (503 / 7600), (1 / 4), (1 / 2)⟩ : Box).aLo =
-      Kernel.B004.a0 := by
-      decide +kernel
-    have ha1 : rational 52 (⟨(1509 / 26600), (503 / 7600), (1 / 4), (1 / 2)⟩ : Box).aHi =
-      Kernel.B004.a1 := by
-      decide +kernel
-    have ht0 : rational 52 (⟨(1509 / 26600), (503 / 7600), (1 / 4), (1 / 2)⟩ : Box).bLo =
-      Kernel.B004.t0 := by
-      decide +kernel
-    have ht1 : rational 52 (⟨(1509 / 26600), (503 / 7600), (1 / 4), (1 / 2)⟩ : Box).bHi =
-      Kernel.B004.t1 := by
-      decide +kernel
-    rw [ha0, ha1, ht0, ht1]
-    exact Kernel.B004.checked
+    refine exists_masks_of_check (box := ⟨(1509 / 26600), (503 / 7600), (1 / 4), (1 / 2)⟩)
+      Kernel.B004.checked ?_ ?_ ?_ ?_ <;> decide +kernel
   b005 := by
-    refine ⟨Kernel.B005.masks, ?_⟩
-    have ha0 : rational 52 (⟨(1509 / 26600), (503 / 7600), (1 / 2), (3 / 4)⟩ : Box).aLo =
-      Kernel.B005.a0 := by
-      decide +kernel
-    have ha1 : rational 52 (⟨(1509 / 26600), (503 / 7600), (1 / 2), (3 / 4)⟩ : Box).aHi =
-      Kernel.B005.a1 := by
-      decide +kernel
-    have ht0 : rational 52 (⟨(1509 / 26600), (503 / 7600), (1 / 2), (3 / 4)⟩ : Box).bLo =
-      Kernel.B005.t0 := by
-      decide +kernel
-    have ht1 : rational 52 (⟨(1509 / 26600), (503 / 7600), (1 / 2), (3 / 4)⟩ : Box).bHi =
-      Kernel.B005.t1 := by
-      decide +kernel
-    rw [ha0, ha1, ht0, ht1]
-    exact Kernel.B005.checked
+    refine exists_masks_of_check (box := ⟨(1509 / 26600), (503 / 7600), (1 / 2), (3 / 4)⟩)
+      Kernel.B005.checked ?_ ?_ ?_ ?_ <;> decide +kernel
   b006 := by
-    refine ⟨Kernel.B006.masks, ?_⟩
-    have ha0 : rational 52 (⟨(1509 / 26600), (503 / 7600), (3 / 4), 1⟩ : Box).aLo = Kernel.B006.a0
-      := by
-      decide +kernel
-    have ha1 : rational 52 (⟨(1509 / 26600), (503 / 7600), (3 / 4), 1⟩ : Box).aHi = Kernel.B006.a1
-      := by
-      decide +kernel
-    have ht0 : rational 52 (⟨(1509 / 26600), (503 / 7600), (3 / 4), 1⟩ : Box).bLo = Kernel.B006.t0
-      := by
-      decide +kernel
-    have ht1 : rational 52 (⟨(1509 / 26600), (503 / 7600), (3 / 4), 1⟩ : Box).bHi = Kernel.B006.t1
-      := by
-      decide +kernel
-    rw [ha0, ha1, ht0, ht1]
-    exact Kernel.B006.checked
+    refine exists_masks_of_check (box := ⟨(1509 / 26600), (503 / 7600), (3 / 4), 1⟩)
+      Kernel.B006.checked ?_ ?_ ?_ ?_ <;> decide +kernel
   b007 := by
-    refine ⟨Kernel.B007.masks, ?_⟩
-    have ha0 : rational 52 (⟨(503 / 7600), (1509 / 21280), 0, (1 / 4)⟩ : Box).aLo = Kernel.B007.a0
-      := by
-      decide +kernel
-    have ha1 : rational 52 (⟨(503 / 7600), (1509 / 21280), 0, (1 / 4)⟩ : Box).aHi = Kernel.B007.a1
-      := by
-      decide +kernel
-    have ht0 : rational 52 (⟨(503 / 7600), (1509 / 21280), 0, (1 / 4)⟩ : Box).bLo = Kernel.B007.t0
-      := by
-      decide +kernel
-    have ht1 : rational 52 (⟨(503 / 7600), (1509 / 21280), 0, (1 / 4)⟩ : Box).bHi = Kernel.B007.t1
-      := by
-      decide +kernel
-    rw [ha0, ha1, ht0, ht1]
-    exact Kernel.B007.checked
+    refine exists_masks_of_check (box := ⟨(503 / 7600), (1509 / 21280), 0, (1 / 4)⟩)
+      Kernel.B007.checked ?_ ?_ ?_ ?_ <;> decide +kernel
   b008 := by
-    refine ⟨Kernel.B008.masks, ?_⟩
-    have ha0 : rational 52 (⟨(503 / 7600), (1509 / 21280), (1 / 4), (3 / 8)⟩ : Box).aLo =
-      Kernel.B008.a0 := by
-      decide +kernel
-    have ha1 : rational 52 (⟨(503 / 7600), (1509 / 21280), (1 / 4), (3 / 8)⟩ : Box).aHi =
-      Kernel.B008.a1 := by
-      decide +kernel
-    have ht0 : rational 52 (⟨(503 / 7600), (1509 / 21280), (1 / 4), (3 / 8)⟩ : Box).bLo =
-      Kernel.B008.t0 := by
-      decide +kernel
-    have ht1 : rational 52 (⟨(503 / 7600), (1509 / 21280), (1 / 4), (3 / 8)⟩ : Box).bHi =
-      Kernel.B008.t1 := by
-      decide +kernel
-    rw [ha0, ha1, ht0, ht1]
-    exact Kernel.B008.checked
+    refine exists_masks_of_check (box := ⟨(503 / 7600), (1509 / 21280), (1 / 4), (3 / 8)⟩)
+      Kernel.B008.checked ?_ ?_ ?_ ?_ <;> decide +kernel
   b009 := by
-    refine ⟨Kernel.B009.masks, ?_⟩
-    have ha0 : rational 52 (⟨(503 / 7600), (1509 / 21280), (3 / 8), (1 / 2)⟩ : Box).aLo =
-      Kernel.B009.a0 := by
-      decide +kernel
-    have ha1 : rational 52 (⟨(503 / 7600), (1509 / 21280), (3 / 8), (1 / 2)⟩ : Box).aHi =
-      Kernel.B009.a1 := by
-      decide +kernel
-    have ht0 : rational 52 (⟨(503 / 7600), (1509 / 21280), (3 / 8), (1 / 2)⟩ : Box).bLo =
-      Kernel.B009.t0 := by
-      decide +kernel
-    have ht1 : rational 52 (⟨(503 / 7600), (1509 / 21280), (3 / 8), (1 / 2)⟩ : Box).bHi =
-      Kernel.B009.t1 := by
-      decide +kernel
-    rw [ha0, ha1, ht0, ht1]
-    exact Kernel.B009.checked
+    refine exists_masks_of_check (box := ⟨(503 / 7600), (1509 / 21280), (3 / 8), (1 / 2)⟩)
+      Kernel.B009.checked ?_ ?_ ?_ ?_ <;> decide +kernel
   b010 := by
-    refine ⟨Kernel.B010.masks, ?_⟩
-    have ha0 : rational 52 (⟨(503 / 7600), (1509 / 21280), (1 / 2), (5 / 8)⟩ : Box).aLo =
-      Kernel.B010.a0 := by
-      decide +kernel
-    have ha1 : rational 52 (⟨(503 / 7600), (1509 / 21280), (1 / 2), (5 / 8)⟩ : Box).aHi =
-      Kernel.B010.a1 := by
-      decide +kernel
-    have ht0 : rational 52 (⟨(503 / 7600), (1509 / 21280), (1 / 2), (5 / 8)⟩ : Box).bLo =
-      Kernel.B010.t0 := by
-      decide +kernel
-    have ht1 : rational 52 (⟨(503 / 7600), (1509 / 21280), (1 / 2), (5 / 8)⟩ : Box).bHi =
-      Kernel.B010.t1 := by
-      decide +kernel
-    rw [ha0, ha1, ht0, ht1]
-    exact Kernel.B010.checked
+    refine exists_masks_of_check (box := ⟨(503 / 7600), (1509 / 21280), (1 / 2), (5 / 8)⟩)
+      Kernel.B010.checked ?_ ?_ ?_ ?_ <;> decide +kernel
   b011 := by
-    refine ⟨Kernel.B011.masks, ?_⟩
-    have ha0 : rational 52 (⟨(503 / 7600), (1509 / 21280), (5 / 8), (3 / 4)⟩ : Box).aLo =
-      Kernel.B011.a0 := by
-      decide +kernel
-    have ha1 : rational 52 (⟨(503 / 7600), (1509 / 21280), (5 / 8), (3 / 4)⟩ : Box).aHi =
-      Kernel.B011.a1 := by
-      decide +kernel
-    have ht0 : rational 52 (⟨(503 / 7600), (1509 / 21280), (5 / 8), (3 / 4)⟩ : Box).bLo =
-      Kernel.B011.t0 := by
-      decide +kernel
-    have ht1 : rational 52 (⟨(503 / 7600), (1509 / 21280), (5 / 8), (3 / 4)⟩ : Box).bHi =
-      Kernel.B011.t1 := by
-      decide +kernel
-    rw [ha0, ha1, ht0, ht1]
-    exact Kernel.B011.checked
+    refine exists_masks_of_check (box := ⟨(503 / 7600), (1509 / 21280), (5 / 8), (3 / 4)⟩)
+      Kernel.B011.checked ?_ ?_ ?_ ?_ <;> decide +kernel
   b012 := by
-    refine ⟨Kernel.B012.masks, ?_⟩
-    have ha0 : rational 52 (⟨(503 / 7600), (1509 / 21280), (3 / 4), 1⟩ : Box).aLo = Kernel.B012.a0
-      := by
-      decide +kernel
-    have ha1 : rational 52 (⟨(503 / 7600), (1509 / 21280), (3 / 4), 1⟩ : Box).aHi = Kernel.B012.a1
-      := by
-      decide +kernel
-    have ht0 : rational 52 (⟨(503 / 7600), (1509 / 21280), (3 / 4), 1⟩ : Box).bLo = Kernel.B012.t0
-      := by
-      decide +kernel
-    have ht1 : rational 52 (⟨(503 / 7600), (1509 / 21280), (3 / 4), 1⟩ : Box).bHi = Kernel.B012.t1
-      := by
-      decide +kernel
-    rw [ha0, ha1, ht0, ht1]
-    exact Kernel.B012.checked
+    refine exists_masks_of_check (box := ⟨(503 / 7600), (1509 / 21280), (3 / 4), 1⟩)
+      Kernel.B012.checked ?_ ?_ ?_ ?_ <;> decide +kernel
   b013 := by
-    refine ⟨Kernel.B013.masks, ?_⟩
-    have ha0 : rational 52 (⟨(1509 / 21280), (503 / 6650), 0, (1 / 8)⟩ : Box).aLo = Kernel.B013.a0
-      := by
-      decide +kernel
-    have ha1 : rational 52 (⟨(1509 / 21280), (503 / 6650), 0, (1 / 8)⟩ : Box).aHi = Kernel.B013.a1
-      := by
-      decide +kernel
-    have ht0 : rational 52 (⟨(1509 / 21280), (503 / 6650), 0, (1 / 8)⟩ : Box).bLo = Kernel.B013.t0
-      := by
-      decide +kernel
-    have ht1 : rational 52 (⟨(1509 / 21280), (503 / 6650), 0, (1 / 8)⟩ : Box).bHi = Kernel.B013.t1
-      := by
-      decide +kernel
-    rw [ha0, ha1, ht0, ht1]
-    exact Kernel.B013.checked
+    refine exists_masks_of_check (box := ⟨(1509 / 21280), (503 / 6650), 0, (1 / 8)⟩)
+      Kernel.B013.checked ?_ ?_ ?_ ?_ <;> decide +kernel
   b014 := by
-    refine ⟨Kernel.B014.masks, ?_⟩
-    have ha0 : rational 52 (⟨(1509 / 21280), (503 / 6650), (1 / 8), (3 / 16)⟩ : Box).aLo =
-      Kernel.B014.a0 := by
-      decide +kernel
-    have ha1 : rational 52 (⟨(1509 / 21280), (503 / 6650), (1 / 8), (3 / 16)⟩ : Box).aHi =
-      Kernel.B014.a1 := by
-      decide +kernel
-    have ht0 : rational 52 (⟨(1509 / 21280), (503 / 6650), (1 / 8), (3 / 16)⟩ : Box).bLo =
-      Kernel.B014.t0 := by
-      decide +kernel
-    have ht1 : rational 52 (⟨(1509 / 21280), (503 / 6650), (1 / 8), (3 / 16)⟩ : Box).bHi =
-      Kernel.B014.t1 := by
-      decide +kernel
-    rw [ha0, ha1, ht0, ht1]
-    exact Kernel.B014.checked
+    refine exists_masks_of_check (box := ⟨(1509 / 21280), (503 / 6650), (1 / 8), (3 / 16)⟩)
+      Kernel.B014.checked ?_ ?_ ?_ ?_ <;> decide +kernel
   b015 := by
-    refine ⟨Kernel.B015.masks, ?_⟩
-    have ha0 : rational 52 (⟨(1509 / 21280), (503 / 6650), (3 / 16), (1 / 4)⟩ : Box).aLo =
-      Kernel.B015.a0 := by
-      decide +kernel
-    have ha1 : rational 52 (⟨(1509 / 21280), (503 / 6650), (3 / 16), (1 / 4)⟩ : Box).aHi =
-      Kernel.B015.a1 := by
-      decide +kernel
-    have ht0 : rational 52 (⟨(1509 / 21280), (503 / 6650), (3 / 16), (1 / 4)⟩ : Box).bLo =
-      Kernel.B015.t0 := by
-      decide +kernel
-    have ht1 : rational 52 (⟨(1509 / 21280), (503 / 6650), (3 / 16), (1 / 4)⟩ : Box).bHi =
-      Kernel.B015.t1 := by
-      decide +kernel
-    rw [ha0, ha1, ht0, ht1]
-    exact Kernel.B015.checked
+    refine exists_masks_of_check (box := ⟨(1509 / 21280), (503 / 6650), (3 / 16), (1 / 4)⟩)
+      Kernel.B015.checked ?_ ?_ ?_ ?_ <;> decide +kernel
   b016 := by
-    refine ⟨Kernel.B016.masks, ?_⟩
-    have ha0 : rational 52 (⟨(1509 / 21280), (503 / 6650), (1 / 4), (5 / 16)⟩ : Box).aLo =
-      Kernel.B016.a0 := by
-      decide +kernel
-    have ha1 : rational 52 (⟨(1509 / 21280), (503 / 6650), (1 / 4), (5 / 16)⟩ : Box).aHi =
-      Kernel.B016.a1 := by
-      decide +kernel
-    have ht0 : rational 52 (⟨(1509 / 21280), (503 / 6650), (1 / 4), (5 / 16)⟩ : Box).bLo =
-      Kernel.B016.t0 := by
-      decide +kernel
-    have ht1 : rational 52 (⟨(1509 / 21280), (503 / 6650), (1 / 4), (5 / 16)⟩ : Box).bHi =
-      Kernel.B016.t1 := by
-      decide +kernel
-    rw [ha0, ha1, ht0, ht1]
-    exact Kernel.B016.checked
+    refine exists_masks_of_check (box := ⟨(1509 / 21280), (503 / 6650), (1 / 4), (5 / 16)⟩)
+      Kernel.B016.checked ?_ ?_ ?_ ?_ <;> decide +kernel
   b017 := by
-    refine ⟨Kernel.B017.masks, ?_⟩
-    have ha0 : rational 52 (⟨(1509 / 21280), (503 / 6650), (5 / 16), (3 / 8)⟩ : Box).aLo =
-      Kernel.B017.a0 := by
-      decide +kernel
-    have ha1 : rational 52 (⟨(1509 / 21280), (503 / 6650), (5 / 16), (3 / 8)⟩ : Box).aHi =
-      Kernel.B017.a1 := by
-      decide +kernel
-    have ht0 : rational 52 (⟨(1509 / 21280), (503 / 6650), (5 / 16), (3 / 8)⟩ : Box).bLo =
-      Kernel.B017.t0 := by
-      decide +kernel
-    have ht1 : rational 52 (⟨(1509 / 21280), (503 / 6650), (5 / 16), (3 / 8)⟩ : Box).bHi =
-      Kernel.B017.t1 := by
-      decide +kernel
-    rw [ha0, ha1, ht0, ht1]
-    exact Kernel.B017.checked
+    refine exists_masks_of_check (box := ⟨(1509 / 21280), (503 / 6650), (5 / 16), (3 / 8)⟩)
+      Kernel.B017.checked ?_ ?_ ?_ ?_ <;> decide +kernel
   b018 := by
-    refine ⟨Kernel.B018.masks, ?_⟩
-    have ha0 : rational 52 (⟨(1509 / 21280), (503 / 6650), (3 / 8), (7 / 16)⟩ : Box).aLo =
-      Kernel.B018.a0 := by
-      decide +kernel
-    have ha1 : rational 52 (⟨(1509 / 21280), (503 / 6650), (3 / 8), (7 / 16)⟩ : Box).aHi =
-      Kernel.B018.a1 := by
-      decide +kernel
-    have ht0 : rational 52 (⟨(1509 / 21280), (503 / 6650), (3 / 8), (7 / 16)⟩ : Box).bLo =
-      Kernel.B018.t0 := by
-      decide +kernel
-    have ht1 : rational 52 (⟨(1509 / 21280), (503 / 6650), (3 / 8), (7 / 16)⟩ : Box).bHi =
-      Kernel.B018.t1 := by
-      decide +kernel
-    rw [ha0, ha1, ht0, ht1]
-    exact Kernel.B018.checked
+    refine exists_masks_of_check (box := ⟨(1509 / 21280), (503 / 6650), (3 / 8), (7 / 16)⟩)
+      Kernel.B018.checked ?_ ?_ ?_ ?_ <;> decide +kernel
   b019 := by
-    refine ⟨Kernel.B019.masks, ?_⟩
-    have ha0 : rational 52 (⟨(1509 / 21280), (503 / 6650), (7 / 16), (1 / 2)⟩ : Box).aLo =
-      Kernel.B019.a0 := by
-      decide +kernel
-    have ha1 : rational 52 (⟨(1509 / 21280), (503 / 6650), (7 / 16), (1 / 2)⟩ : Box).aHi =
-      Kernel.B019.a1 := by
-      decide +kernel
-    have ht0 : rational 52 (⟨(1509 / 21280), (503 / 6650), (7 / 16), (1 / 2)⟩ : Box).bLo =
-      Kernel.B019.t0 := by
-      decide +kernel
-    have ht1 : rational 52 (⟨(1509 / 21280), (503 / 6650), (7 / 16), (1 / 2)⟩ : Box).bHi =
-      Kernel.B019.t1 := by
-      decide +kernel
-    rw [ha0, ha1, ht0, ht1]
-    exact Kernel.B019.checked
+    refine exists_masks_of_check (box := ⟨(1509 / 21280), (503 / 6650), (7 / 16), (1 / 2)⟩)
+      Kernel.B019.checked ?_ ?_ ?_ ?_ <;> decide +kernel
   b020 := by
-    refine ⟨Kernel.B020.masks, ?_⟩
-    have ha0 : rational 52 (⟨(1509 / 21280), (503 / 6650), (1 / 2), (9 / 16)⟩ : Box).aLo =
-      Kernel.B020.a0 := by
-      decide +kernel
-    have ha1 : rational 52 (⟨(1509 / 21280), (503 / 6650), (1 / 2), (9 / 16)⟩ : Box).aHi =
-      Kernel.B020.a1 := by
-      decide +kernel
-    have ht0 : rational 52 (⟨(1509 / 21280), (503 / 6650), (1 / 2), (9 / 16)⟩ : Box).bLo =
-      Kernel.B020.t0 := by
-      decide +kernel
-    have ht1 : rational 52 (⟨(1509 / 21280), (503 / 6650), (1 / 2), (9 / 16)⟩ : Box).bHi =
-      Kernel.B020.t1 := by
-      decide +kernel
-    rw [ha0, ha1, ht0, ht1]
-    exact Kernel.B020.checked
+    refine exists_masks_of_check (box := ⟨(1509 / 21280), (503 / 6650), (1 / 2), (9 / 16)⟩)
+      Kernel.B020.checked ?_ ?_ ?_ ?_ <;> decide +kernel
   b021 := by
-    refine ⟨Kernel.B021.masks, ?_⟩
-    have ha0 : rational 52 (⟨(1509 / 21280), (503 / 6650), (9 / 16), (5 / 8)⟩ : Box).aLo =
-      Kernel.B021.a0 := by
-      decide +kernel
-    have ha1 : rational 52 (⟨(1509 / 21280), (503 / 6650), (9 / 16), (5 / 8)⟩ : Box).aHi =
-      Kernel.B021.a1 := by
-      decide +kernel
-    have ht0 : rational 52 (⟨(1509 / 21280), (503 / 6650), (9 / 16), (5 / 8)⟩ : Box).bLo =
-      Kernel.B021.t0 := by
-      decide +kernel
-    have ht1 : rational 52 (⟨(1509 / 21280), (503 / 6650), (9 / 16), (5 / 8)⟩ : Box).bHi =
-      Kernel.B021.t1 := by
-      decide +kernel
-    rw [ha0, ha1, ht0, ht1]
-    exact Kernel.B021.checked
+    refine exists_masks_of_check (box := ⟨(1509 / 21280), (503 / 6650), (9 / 16), (5 / 8)⟩)
+      Kernel.B021.checked ?_ ?_ ?_ ?_ <;> decide +kernel
   b022 := by
-    refine ⟨Kernel.B022.masks, ?_⟩
-    have ha0 : rational 52 (⟨(1509 / 21280), (503 / 6650), (5 / 8), (11 / 16)⟩ : Box).aLo =
-      Kernel.B022.a0 := by
-      decide +kernel
-    have ha1 : rational 52 (⟨(1509 / 21280), (503 / 6650), (5 / 8), (11 / 16)⟩ : Box).aHi =
-      Kernel.B022.a1 := by
-      decide +kernel
-    have ht0 : rational 52 (⟨(1509 / 21280), (503 / 6650), (5 / 8), (11 / 16)⟩ : Box).bLo =
-      Kernel.B022.t0 := by
-      decide +kernel
-    have ht1 : rational 52 (⟨(1509 / 21280), (503 / 6650), (5 / 8), (11 / 16)⟩ : Box).bHi =
-      Kernel.B022.t1 := by
-      decide +kernel
-    rw [ha0, ha1, ht0, ht1]
-    exact Kernel.B022.checked
+    refine exists_masks_of_check (box := ⟨(1509 / 21280), (503 / 6650), (5 / 8), (11 / 16)⟩)
+      Kernel.B022.checked ?_ ?_ ?_ ?_ <;> decide +kernel
   b023 := by
-    refine ⟨Kernel.B023.masks, ?_⟩
-    have ha0 : rational 52 (⟨(1509 / 21280), (503 / 6650), (11 / 16), (3 / 4)⟩ : Box).aLo =
-      Kernel.B023.a0 := by
-      decide +kernel
-    have ha1 : rational 52 (⟨(1509 / 21280), (503 / 6650), (11 / 16), (3 / 4)⟩ : Box).aHi =
-      Kernel.B023.a1 := by
-      decide +kernel
-    have ht0 : rational 52 (⟨(1509 / 21280), (503 / 6650), (11 / 16), (3 / 4)⟩ : Box).bLo =
-      Kernel.B023.t0 := by
-      decide +kernel
-    have ht1 : rational 52 (⟨(1509 / 21280), (503 / 6650), (11 / 16), (3 / 4)⟩ : Box).bHi =
-      Kernel.B023.t1 := by
-      decide +kernel
-    rw [ha0, ha1, ht0, ht1]
-    exact Kernel.B023.checked
+    refine exists_masks_of_check (box := ⟨(1509 / 21280), (503 / 6650), (11 / 16), (3 / 4)⟩)
+      Kernel.B023.checked ?_ ?_ ?_ ?_ <;> decide +kernel
   b024 := by
-    refine ⟨Kernel.B024.masks, ?_⟩
-    have ha0 : rational 52 (⟨(1509 / 21280), (503 / 6650), (3 / 4), (7 / 8)⟩ : Box).aLo =
-      Kernel.B024.a0 := by
-      decide +kernel
-    have ha1 : rational 52 (⟨(1509 / 21280), (503 / 6650), (3 / 4), (7 / 8)⟩ : Box).aHi =
-      Kernel.B024.a1 := by
-      decide +kernel
-    have ht0 : rational 52 (⟨(1509 / 21280), (503 / 6650), (3 / 4), (7 / 8)⟩ : Box).bLo =
-      Kernel.B024.t0 := by
-      decide +kernel
-    have ht1 : rational 52 (⟨(1509 / 21280), (503 / 6650), (3 / 4), (7 / 8)⟩ : Box).bHi =
-      Kernel.B024.t1 := by
-      decide +kernel
-    rw [ha0, ha1, ht0, ht1]
-    exact Kernel.B024.checked
+    refine exists_masks_of_check (box := ⟨(1509 / 21280), (503 / 6650), (3 / 4), (7 / 8)⟩)
+      Kernel.B024.checked ?_ ?_ ?_ ?_ <;> decide +kernel
   b025 := by
-    refine ⟨Kernel.B025.masks, ?_⟩
-    have ha0 : rational 52 (⟨(1509 / 21280), (503 / 6650), (7 / 8), 1⟩ : Box).aLo = Kernel.B025.a0
-      := by
-      decide +kernel
-    have ha1 : rational 52 (⟨(1509 / 21280), (503 / 6650), (7 / 8), 1⟩ : Box).aHi = Kernel.B025.a1
-      := by
-      decide +kernel
-    have ht0 : rational 52 (⟨(1509 / 21280), (503 / 6650), (7 / 8), 1⟩ : Box).bLo = Kernel.B025.t0
-      := by
-      decide +kernel
-    have ht1 : rational 52 (⟨(1509 / 21280), (503 / 6650), (7 / 8), 1⟩ : Box).bHi = Kernel.B025.t1
-      := by
-      decide +kernel
-    rw [ha0, ha1, ht0, ht1]
-    exact Kernel.B025.checked
+    refine exists_masks_of_check (box := ⟨(1509 / 21280), (503 / 6650), (7 / 8), 1⟩)
+      Kernel.B025.checked ?_ ?_ ?_ ?_ <;> decide +kernel
   b026 := by
-    refine ⟨Kernel.B026.masks, ?_⟩
-    have ha0 : rational 52 (⟨(503 / 6650), (2 / 25), 0, (1 / 16)⟩ : Box).aLo = Kernel.B026.a0 := by
-      decide +kernel
-    have ha1 : rational 52 (⟨(503 / 6650), (2 / 25), 0, (1 / 16)⟩ : Box).aHi = Kernel.B026.a1 := by
-      decide +kernel
-    have ht0 : rational 52 (⟨(503 / 6650), (2 / 25), 0, (1 / 16)⟩ : Box).bLo = Kernel.B026.t0 := by
-      decide +kernel
-    have ht1 : rational 52 (⟨(503 / 6650), (2 / 25), 0, (1 / 16)⟩ : Box).bHi = Kernel.B026.t1 := by
-      decide +kernel
-    rw [ha0, ha1, ht0, ht1]
-    exact Kernel.B026.checked
+    refine exists_masks_of_check (box := ⟨(503 / 6650), (2 / 25), 0, (1 / 16)⟩)
+      Kernel.B026.checked ?_ ?_ ?_ ?_ <;> decide +kernel
   b027 := by
-    refine ⟨Kernel.B027.masks, ?_⟩
-    have ha0 : rational 52 (⟨(503 / 6650), (2 / 25), (1 / 16), (1 / 8)⟩ : Box).aLo = Kernel.B027.a0
-      := by
-      decide +kernel
-    have ha1 : rational 52 (⟨(503 / 6650), (2 / 25), (1 / 16), (1 / 8)⟩ : Box).aHi = Kernel.B027.a1
-      := by
-      decide +kernel
-    have ht0 : rational 52 (⟨(503 / 6650), (2 / 25), (1 / 16), (1 / 8)⟩ : Box).bLo = Kernel.B027.t0
-      := by
-      decide +kernel
-    have ht1 : rational 52 (⟨(503 / 6650), (2 / 25), (1 / 16), (1 / 8)⟩ : Box).bHi = Kernel.B027.t1
-      := by
-      decide +kernel
-    rw [ha0, ha1, ht0, ht1]
-    exact Kernel.B027.checked
+    refine exists_masks_of_check (box := ⟨(503 / 6650), (2 / 25), (1 / 16), (1 / 8)⟩)
+      Kernel.B027.checked ?_ ?_ ?_ ?_ <;> decide +kernel
   b028 := by
-    refine ⟨Kernel.B028.masks, ?_⟩
-    have ha0 : rational 52 (⟨(503 / 6650), (2 / 25), (1 / 8), (3 / 16)⟩ : Box).aLo = Kernel.B028.a0
-      := by
-      decide +kernel
-    have ha1 : rational 52 (⟨(503 / 6650), (2 / 25), (1 / 8), (3 / 16)⟩ : Box).aHi = Kernel.B028.a1
-      := by
-      decide +kernel
-    have ht0 : rational 52 (⟨(503 / 6650), (2 / 25), (1 / 8), (3 / 16)⟩ : Box).bLo = Kernel.B028.t0
-      := by
-      decide +kernel
-    have ht1 : rational 52 (⟨(503 / 6650), (2 / 25), (1 / 8), (3 / 16)⟩ : Box).bHi = Kernel.B028.t1
-      := by
-      decide +kernel
-    rw [ha0, ha1, ht0, ht1]
-    exact Kernel.B028.checked
+    refine exists_masks_of_check (box := ⟨(503 / 6650), (2 / 25), (1 / 8), (3 / 16)⟩)
+      Kernel.B028.checked ?_ ?_ ?_ ?_ <;> decide +kernel
   b029 := by
-    refine ⟨Kernel.B029.masks, ?_⟩
-    have ha0 : rational 52 (⟨(503 / 6650), (2 / 25), (3 / 16), (1 / 4)⟩ : Box).aLo = Kernel.B029.a0
-      := by
-      decide +kernel
-    have ha1 : rational 52 (⟨(503 / 6650), (2 / 25), (3 / 16), (1 / 4)⟩ : Box).aHi = Kernel.B029.a1
-      := by
-      decide +kernel
-    have ht0 : rational 52 (⟨(503 / 6650), (2 / 25), (3 / 16), (1 / 4)⟩ : Box).bLo = Kernel.B029.t0
-      := by
-      decide +kernel
-    have ht1 : rational 52 (⟨(503 / 6650), (2 / 25), (3 / 16), (1 / 4)⟩ : Box).bHi = Kernel.B029.t1
-      := by
-      decide +kernel
-    rw [ha0, ha1, ht0, ht1]
-    exact Kernel.B029.checked
+    refine exists_masks_of_check (box := ⟨(503 / 6650), (2 / 25), (3 / 16), (1 / 4)⟩)
+      Kernel.B029.checked ?_ ?_ ?_ ?_ <;> decide +kernel
   b030 := by
-    refine ⟨Kernel.B030.masks, ?_⟩
-    have ha0 : rational 52 (⟨(503 / 6650), (2 / 25), (1 / 4), (5 / 16)⟩ : Box).aLo = Kernel.B030.a0
-      := by
-      decide +kernel
-    have ha1 : rational 52 (⟨(503 / 6650), (2 / 25), (1 / 4), (5 / 16)⟩ : Box).aHi = Kernel.B030.a1
-      := by
-      decide +kernel
-    have ht0 : rational 52 (⟨(503 / 6650), (2 / 25), (1 / 4), (5 / 16)⟩ : Box).bLo = Kernel.B030.t0
-      := by
-      decide +kernel
-    have ht1 : rational 52 (⟨(503 / 6650), (2 / 25), (1 / 4), (5 / 16)⟩ : Box).bHi = Kernel.B030.t1
-      := by
-      decide +kernel
-    rw [ha0, ha1, ht0, ht1]
-    exact Kernel.B030.checked
+    refine exists_masks_of_check (box := ⟨(503 / 6650), (2 / 25), (1 / 4), (5 / 16)⟩)
+      Kernel.B030.checked ?_ ?_ ?_ ?_ <;> decide +kernel
   b031 := by
-    refine ⟨Kernel.B031.masks, ?_⟩
-    have ha0 : rational 52 (⟨(503 / 6650), (2 / 25), (5 / 16), (3 / 8)⟩ : Box).aLo = Kernel.B031.a0
-      := by
-      decide +kernel
-    have ha1 : rational 52 (⟨(503 / 6650), (2 / 25), (5 / 16), (3 / 8)⟩ : Box).aHi = Kernel.B031.a1
-      := by
-      decide +kernel
-    have ht0 : rational 52 (⟨(503 / 6650), (2 / 25), (5 / 16), (3 / 8)⟩ : Box).bLo = Kernel.B031.t0
-      := by
-      decide +kernel
-    have ht1 : rational 52 (⟨(503 / 6650), (2 / 25), (5 / 16), (3 / 8)⟩ : Box).bHi = Kernel.B031.t1
-      := by
-      decide +kernel
-    rw [ha0, ha1, ht0, ht1]
-    exact Kernel.B031.checked
+    refine exists_masks_of_check (box := ⟨(503 / 6650), (2 / 25), (5 / 16), (3 / 8)⟩)
+      Kernel.B031.checked ?_ ?_ ?_ ?_ <;> decide +kernel
   b032 := by
-    refine ⟨Kernel.B032.masks, ?_⟩
-    have ha0 : rational 52 (⟨(503 / 6650), (2 / 25), (3 / 8), (7 / 16)⟩ : Box).aLo = Kernel.B032.a0
-      := by
-      decide +kernel
-    have ha1 : rational 52 (⟨(503 / 6650), (2 / 25), (3 / 8), (7 / 16)⟩ : Box).aHi = Kernel.B032.a1
-      := by
-      decide +kernel
-    have ht0 : rational 52 (⟨(503 / 6650), (2 / 25), (3 / 8), (7 / 16)⟩ : Box).bLo = Kernel.B032.t0
-      := by
-      decide +kernel
-    have ht1 : rational 52 (⟨(503 / 6650), (2 / 25), (3 / 8), (7 / 16)⟩ : Box).bHi = Kernel.B032.t1
-      := by
-      decide +kernel
-    rw [ha0, ha1, ht0, ht1]
-    exact Kernel.B032.checked
+    refine exists_masks_of_check (box := ⟨(503 / 6650), (2 / 25), (3 / 8), (7 / 16)⟩)
+      Kernel.B032.checked ?_ ?_ ?_ ?_ <;> decide +kernel
   b033 := by
-    refine ⟨Kernel.B033.masks, ?_⟩
-    have ha0 : rational 52 (⟨(503 / 6650), (2 / 25), (7 / 16), (1 / 2)⟩ : Box).aLo = Kernel.B033.a0
-      := by
-      decide +kernel
-    have ha1 : rational 52 (⟨(503 / 6650), (2 / 25), (7 / 16), (1 / 2)⟩ : Box).aHi = Kernel.B033.a1
-      := by
-      decide +kernel
-    have ht0 : rational 52 (⟨(503 / 6650), (2 / 25), (7 / 16), (1 / 2)⟩ : Box).bLo = Kernel.B033.t0
-      := by
-      decide +kernel
-    have ht1 : rational 52 (⟨(503 / 6650), (2 / 25), (7 / 16), (1 / 2)⟩ : Box).bHi = Kernel.B033.t1
-      := by
-      decide +kernel
-    rw [ha0, ha1, ht0, ht1]
-    exact Kernel.B033.checked
+    refine exists_masks_of_check (box := ⟨(503 / 6650), (2 / 25), (7 / 16), (1 / 2)⟩)
+      Kernel.B033.checked ?_ ?_ ?_ ?_ <;> decide +kernel
   b034 := by
-    refine ⟨Kernel.B034.masks, ?_⟩
-    have ha0 : rational 52 (⟨(503 / 6650), (2 / 25), (1 / 2), (9 / 16)⟩ : Box).aLo = Kernel.B034.a0
-      := by
-      decide +kernel
-    have ha1 : rational 52 (⟨(503 / 6650), (2 / 25), (1 / 2), (9 / 16)⟩ : Box).aHi = Kernel.B034.a1
-      := by
-      decide +kernel
-    have ht0 : rational 52 (⟨(503 / 6650), (2 / 25), (1 / 2), (9 / 16)⟩ : Box).bLo = Kernel.B034.t0
-      := by
-      decide +kernel
-    have ht1 : rational 52 (⟨(503 / 6650), (2 / 25), (1 / 2), (9 / 16)⟩ : Box).bHi = Kernel.B034.t1
-      := by
-      decide +kernel
-    rw [ha0, ha1, ht0, ht1]
-    exact Kernel.B034.checked
+    refine exists_masks_of_check (box := ⟨(503 / 6650), (2 / 25), (1 / 2), (9 / 16)⟩)
+      Kernel.B034.checked ?_ ?_ ?_ ?_ <;> decide +kernel
   b035 := by
-    refine ⟨Kernel.B035.masks, ?_⟩
-    have ha0 : rational 52 (⟨(503 / 6650), (2 / 25), (9 / 16), (5 / 8)⟩ : Box).aLo = Kernel.B035.a0
-      := by
-      decide +kernel
-    have ha1 : rational 52 (⟨(503 / 6650), (2 / 25), (9 / 16), (5 / 8)⟩ : Box).aHi = Kernel.B035.a1
-      := by
-      decide +kernel
-    have ht0 : rational 52 (⟨(503 / 6650), (2 / 25), (9 / 16), (5 / 8)⟩ : Box).bLo = Kernel.B035.t0
-      := by
-      decide +kernel
-    have ht1 : rational 52 (⟨(503 / 6650), (2 / 25), (9 / 16), (5 / 8)⟩ : Box).bHi = Kernel.B035.t1
-      := by
-      decide +kernel
-    rw [ha0, ha1, ht0, ht1]
-    exact Kernel.B035.checked
+    refine exists_masks_of_check (box := ⟨(503 / 6650), (2 / 25), (9 / 16), (5 / 8)⟩)
+      Kernel.B035.checked ?_ ?_ ?_ ?_ <;> decide +kernel
   b036 := by
-    refine ⟨Kernel.B036.masks, ?_⟩
-    have ha0 : rational 52 (⟨(503 / 6650), (2 / 25), (5 / 8), (11 / 16)⟩ : Box).aLo =
-      Kernel.B036.a0 := by
-      decide +kernel
-    have ha1 : rational 52 (⟨(503 / 6650), (2 / 25), (5 / 8), (11 / 16)⟩ : Box).aHi =
-      Kernel.B036.a1 := by
-      decide +kernel
-    have ht0 : rational 52 (⟨(503 / 6650), (2 / 25), (5 / 8), (11 / 16)⟩ : Box).bLo =
-      Kernel.B036.t0 := by
-      decide +kernel
-    have ht1 : rational 52 (⟨(503 / 6650), (2 / 25), (5 / 8), (11 / 16)⟩ : Box).bHi =
-      Kernel.B036.t1 := by
-      decide +kernel
-    rw [ha0, ha1, ht0, ht1]
-    exact Kernel.B036.checked
+    refine exists_masks_of_check (box := ⟨(503 / 6650), (2 / 25), (5 / 8), (11 / 16)⟩)
+      Kernel.B036.checked ?_ ?_ ?_ ?_ <;> decide +kernel
   b037 := by
-    refine ⟨Kernel.B037.masks, ?_⟩
-    have ha0 : rational 52 (⟨(503 / 6650), (2 / 25), (11 / 16), (3 / 4)⟩ : Box).aLo =
-      Kernel.B037.a0 := by
-      decide +kernel
-    have ha1 : rational 52 (⟨(503 / 6650), (2 / 25), (11 / 16), (3 / 4)⟩ : Box).aHi =
-      Kernel.B037.a1 := by
-      decide +kernel
-    have ht0 : rational 52 (⟨(503 / 6650), (2 / 25), (11 / 16), (3 / 4)⟩ : Box).bLo =
-      Kernel.B037.t0 := by
-      decide +kernel
-    have ht1 : rational 52 (⟨(503 / 6650), (2 / 25), (11 / 16), (3 / 4)⟩ : Box).bHi =
-      Kernel.B037.t1 := by
-      decide +kernel
-    rw [ha0, ha1, ht0, ht1]
-    exact Kernel.B037.checked
+    refine exists_masks_of_check (box := ⟨(503 / 6650), (2 / 25), (11 / 16), (3 / 4)⟩)
+      Kernel.B037.checked ?_ ?_ ?_ ?_ <;> decide +kernel
   b038 := by
-    refine ⟨Kernel.B038.masks, ?_⟩
-    have ha0 : rational 52 (⟨(503 / 6650), (2 / 25), (3 / 4), (7 / 8)⟩ : Box).aLo = Kernel.B038.a0
-      := by
-      decide +kernel
-    have ha1 : rational 52 (⟨(503 / 6650), (2 / 25), (3 / 4), (7 / 8)⟩ : Box).aHi = Kernel.B038.a1
-      := by
-      decide +kernel
-    have ht0 : rational 52 (⟨(503 / 6650), (2 / 25), (3 / 4), (7 / 8)⟩ : Box).bLo = Kernel.B038.t0
-      := by
-      decide +kernel
-    have ht1 : rational 52 (⟨(503 / 6650), (2 / 25), (3 / 4), (7 / 8)⟩ : Box).bHi = Kernel.B038.t1
-      := by
-      decide +kernel
-    rw [ha0, ha1, ht0, ht1]
-    exact Kernel.B038.checked
+    refine exists_masks_of_check (box := ⟨(503 / 6650), (2 / 25), (3 / 4), (7 / 8)⟩)
+      Kernel.B038.checked ?_ ?_ ?_ ?_ <;> decide +kernel
   b039 := by
-    refine ⟨Kernel.B039.masks, ?_⟩
-    have ha0 : rational 52 (⟨(503 / 6650), (2 / 25), (7 / 8), 1⟩ : Box).aLo = Kernel.B039.a0 := by
-      decide +kernel
-    have ha1 : rational 52 (⟨(503 / 6650), (2 / 25), (7 / 8), 1⟩ : Box).aHi = Kernel.B039.a1 := by
-      decide +kernel
-    have ht0 : rational 52 (⟨(503 / 6650), (2 / 25), (7 / 8), 1⟩ : Box).bLo = Kernel.B039.t0 := by
-      decide +kernel
-    have ht1 : rational 52 (⟨(503 / 6650), (2 / 25), (7 / 8), 1⟩ : Box).bHi = Kernel.B039.t1 := by
-      decide +kernel
-    rw [ha0, ha1, ht0, ht1]
-    exact Kernel.B039.checked
+    refine exists_masks_of_check (box := ⟨(503 / 6650), (2 / 25), (7 / 8), 1⟩)
+      Kernel.B039.checked ?_ ?_ ?_ ?_ <;> decide +kernel
 
 end BlaschkeLebesgue.Certificates.PairChord.Cover

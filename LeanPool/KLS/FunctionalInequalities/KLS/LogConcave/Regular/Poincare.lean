@@ -63,11 +63,11 @@ private theorem localSlope_le_covariance_norm_of_covariance_constant {V : E → 
   have hh := (Poincare.L2Energy.holds_iff_constant_le hV.law
     (Energy.CovarianceGradient.relaxation hV.law) K).mpr hK
   have hcmp : ∀ f : (Energy.LipschitzGradient.relaxation hV.law volume (regular_ac hV)).domain,
-      Energy.CovarianceGradient.relaxation hV.law f.1 ≤
+      Energy.CovarianceGradient.relaxation hV.law f.val ≤
         (‖Covariance.operator (hV.law : Measure E)‖₊ : ENNReal) *
-          Energy.LipschitzGradient.relaxation hV.law volume (regular_ac hV) f.1 :=
+          Energy.LipschitzGradient.relaxation hV.law volume (regular_ac hV) f.val :=
     fun f => Energy.CovarianceGradient.relaxation_le_mul_lipschitz hV.law volume
-      (regular_ac hV) (regular_frontier hV) f.1 ((Energy.Functional.mem_domain _ _).mp f.2)
+      (regular_ac hV) (regular_frontier hV) f.val ((Energy.Functional.mem_domain _ _).mp f.property)
   have h := Poincare.L2Energy.constant_le_mul_of_energy_le_mul hh hcmp
   rw [hlit]
   refine h.trans (le_of_eq ?_)

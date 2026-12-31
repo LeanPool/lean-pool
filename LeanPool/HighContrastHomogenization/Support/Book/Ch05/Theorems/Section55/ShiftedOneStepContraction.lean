@@ -429,9 +429,7 @@ theorem shiftedOneStepContraction_homogenizationScale
       (hP4 : QuantitativeCoarseGrainedEllipticity P),
       hP4.params = params →
       ∀ {delta : ℝ}, 0 < delta → delta ≤ 1 / 2 →
-      ∀ {k n : ℕ}, k ≤ n →
-        C * (params.xi : ℝ) *
-          Real.log (2 + delta⁻¹ * (params.xi : ℝ) *
+      ∀ {k n : ℕ}, k ≤ n → C * (params.xi : ℝ) * Real.log (2 + delta⁻¹ * (params.xi : ℝ) *
             widetildeThetaAtScale P (0 : ℤ) hP4) ≤
             ((n - k : ℕ) : ℝ) →
         hP.barSigmaAtScale hStruct (k : ℤ) ≤
@@ -479,9 +477,7 @@ theorem shiftedOneStepContraction_homogenizationScale
     thetaAtScale_zero_le_widetildeThetaAtScale_zero hP hStruct hP4
   have hlocal_shift :=
     hCshift hP hStruct hP4 hxi hβeq (k := 0) (n := k) (Nat.zero_le k)
-  let decay0k : ℝ :=
-    Real.rpow (3 : ℝ)
-      (-(coarseFluctuationBeta params) * ((k - 0 : ℕ) : ℝ))
+  let decay0k : ℝ := Real.rpow (3 : ℝ) (-(coarseFluctuationBeta params) * ((k - 0 : ℕ) : ℝ))
   have hdecay0k_nonneg : 0 ≤ decay0k := by
     dsimp [decay0k]
     exact Real.rpow_nonneg (by norm_num : 0 ≤ (3 : ℝ)) _
@@ -490,9 +486,7 @@ theorem shiftedOneStepContraction_homogenizationScale
     refine Real.rpow_le_one_of_one_le_of_nonpos (by norm_num : (1 : ℝ) ≤ 3) ?_
     have hk_nonneg : 0 ≤ ((k - 0 : ℕ) : ℝ) := by positivity
     exact mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr hβpos.le) hk_nonneg
-  have hSβk :
-      shiftedWidetildeThetaAtScale P (k : ℤ) hP4
-          (coarseFluctuationBeta params) ≤
+  have hSβk : shiftedWidetildeThetaAtScale P (k : ℤ) hP4 (coarseFluctuationBeta params) ≤
         A * widetildeThetaAtScale P 0 hP4 := by
     have hterm_le :
         Cshift * decay0k * widetildeThetaAtScale P 0 hP4 ≤
@@ -521,9 +515,7 @@ theorem shiftedOneStepContraction_homogenizationScale
     have hdelta_inv_nonneg : 0 ≤ delta⁻¹ := inv_nonneg.mpr hdelta_pos.le
     have hxi_nonneg : 0 ≤ (params.xi : ℝ) := by positivity
     positivity
-  have hlog_compare :
-      Real.log
-          (2 + delta⁻¹ * (params.xi : ℝ) *
+  have hlog_compare : Real.log (2 + delta⁻¹ * (params.xi : ℝ) *
             shiftedWidetildeThetaAtScale P (k : ℤ) hP4
               (coarseFluctuationBeta params)) ≤
         L * Real.log

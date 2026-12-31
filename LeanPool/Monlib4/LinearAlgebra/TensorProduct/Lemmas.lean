@@ -56,7 +56,7 @@ noncomputable def AlgEquiv.TensorProduct.map {R : Type _} [CommSemiring R] {A B 
       Algebra.TensorProduct.map_id, AlgHom.id_apply]
   map_add' x y := by simp_rw [map_add]
   map_mul' x y := by simp_rw [_root_.map_mul]
-  commutes' r := by simp_rw [Algebra.algebraMap_eq_smul_one, _root_.map_smul, _root_.map_one]
+  map_smul' r x := by simp_rw [_root_.map_smul]
 
 @[simp]
 lemma AlgEquiv.TensorProduct.map_tmul {R : Type _} [CommSemiring R] {A B C D : Type _} [Semiring A]

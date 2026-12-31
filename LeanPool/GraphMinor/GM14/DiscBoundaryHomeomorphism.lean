@@ -220,7 +220,7 @@ theorem exists_disc_extension_of_bd_homeo
       MapsTo f D₁ D₂ ∧ MapsTo f' D₂ D₁ ∧
       ContinuousOn f D₁ ∧ ContinuousOn f' D₂ ∧
       LeftInvOn f' f D₁ ∧ LeftInvOn f f' D₂ ∧
-      ∀ x : discBd D₁, f x.1 = (e_bd x).1 := by
+      ∀ x : discBd D₁, f x.val = (e_bd x).val := by
   obtain ⟨h₁, g₁, c₁⟩ := hD₁.exists_isChart
   obtain ⟨h₂, g₂, c₂⟩ := hD₂.exists_isChart
   have hsub₁ := Surface.discBd_subset D₁
@@ -230,11 +230,11 @@ theorem exists_disc_extension_of_bd_homeo
   obtain ⟨e₁', he₁'⟩ := exists_homeomorph_image (c₁.hc.mono hsub₁)
     (by rw [c₁.bd]; exact c₁.gc.mono hs_sub) (c₁.gh.mono hsub₁)
   let e₁ : discBd D₁ ≃ₜ Metric.sphere (0 : ℂ) 1 := e₁'.trans (Homeomorph.setCongr c₁.bd)
-  have he₁ : ∀ x : discBd D₁, (e₁ x).1 = h₁ x.1 := fun x => he₁' x
+  have he₁ : ∀ x : discBd D₁, (e₁ x).val = h₁ x.val := fun x => he₁' x
   obtain ⟨e₂', he₂'⟩ := exists_homeomorph_image (c₂.hc.mono hsub₂)
     (by rw [c₂.bd]; exact c₂.gc.mono hs_sub) (c₂.gh.mono hsub₂)
   let e₂ : discBd D₂ ≃ₜ Metric.sphere (0 : ℂ) 1 := e₂'.trans (Homeomorph.setCongr c₂.bd)
-  have he₂ : ∀ x : discBd D₂, (e₂ x).1 = h₂ x.1 := fun x => he₂' x
+  have he₂ : ∀ x : discBd D₂, (e₂ x).val = h₂ x.val := fun x => he₂' x
   let e_sph : Metric.sphere (0 : ℂ) 1 ≃ₜ Metric.sphere (0 : ℂ) 1 := (e₁.symm.trans e_bd).trans e₂
   obtain ⟨h₀, k₀, m, hh₀⟩ := exists_bdMatch e_sph
   obtain ⟨ψ, χ, m', hψ⟩ := exists_bdMatch_closedInner oArc_sphere oArc_sphere m
@@ -257,11 +257,11 @@ theorem exists_disc_extension_of_bd_homeo
     rw [c₁.hg (m_maps₂ (c₂.hm hy)), m_right (c₂.hm hy), c₂.gh hy]
   · intro x
     dsimp only [f, Function.comp_apply]
-    have hx_sph : h₁ x.1 ∈ Metric.sphere (0 : ℂ) 1 := c₁.bd ▸ mem_image_of_mem h₁ x.2
-    have he₁_x : (⟨h₁ x.1, hx_sph⟩ : Metric.sphere (0 : ℂ) 1) = e₁ x := Subtype.ext (he₁ x).symm
-    rw [hψ hx_sph, hh₀ ⟨h₁ x.1, hx_sph⟩, he₁_x]
+    have hx_sph : h₁ x.val ∈ Metric.sphere (0 : ℂ) 1 := c₁.bd ▸ mem_image_of_mem h₁ x.property
+    have he₁_x : (⟨h₁ x.val, hx_sph⟩ : Metric.sphere (0 : ℂ) 1) = e₁ x := Subtype.ext (he₁ x).symm
+    rw [hψ hx_sph, hh₀ ⟨h₁ x.val, hx_sph⟩, he₁_x]
     simp only [e_sph, Homeomorph.trans_apply, Homeomorph.symm_apply_apply]
-    rw [he₂ (e_bd x), c₂.gh (hsub₂ (e_bd x).2)]
+    rw [he₂ (e_bd x), c₂.gh (hsub₂ (e_bd x).property)]
 
 /-- The order on clockwise triples determines increasing angles for any list of length at least
 three. -/
@@ -270,16 +270,16 @@ theorem exists_angles_of_clockwise_triples
     {ν : α → S} {Ω : CyclicPerm α} {C : Set S} {φ : Circle ≃ₜ C} {L : List α}
     (hAgree : ∀ v₁ v₂ v₃ : α, Ω.IsClockwise3 v₁ v₂ v₃ →
       ∃ (t₁ t₂ t₃ : ℝ), t₁ < t₂ ∧ t₂ < t₃ ∧ t₃ < t₁ + 2 * Real.pi ∧
-        (φ (Circle.exp t₁)).1 = ν v₁ ∧ (φ (Circle.exp t₂)).1 = ν v₂ ∧
-        (φ (Circle.exp t₃)).1 = ν v₃)
+        (φ (Circle.exp t₁)).val = ν v₁ ∧ (φ (Circle.exp t₂)).val = ν v₂ ∧
+        (φ (Circle.exp t₃)).val = ν v₃)
     (hcw : Ω.IsClockwiseSeq L) (hlen3 : 3 ≤ L.length) :
     ∃ t : ℕ → ℝ,
       StrictMono t ∧
       (∀ i < L.length, t i < t 0 + 2 * Real.pi) ∧
-      ∀ (i : ℕ) (hi : i < L.length), (φ (Circle.exp (t i))).1 = ν (L[i]'hi) := by
+      ∀ (i : ℕ) (hi : i < L.length), (φ (Circle.exp (t i))).val = ν (L[i]'hi) := by
   classical
   have hpi : 0 < 2 * Real.pi := Real.two_pi_pos
-  let pt : ℝ → S := fun t => (φ (Circle.exp t)).1
+  let pt : ℝ → S := fun t => (φ (Circle.exp t)).val
   have hpt_eq_iff : ∀ t₁ t₂ : ℝ, pt t₁ = pt t₂ ↔ ∃ m : ℤ, t₁ = t₂ + m * (2 * Real.pi) := by
     intro t₁ t₂
     constructor
@@ -384,14 +384,14 @@ theorem exists_angles_of_isClockwiseSeq
     ∃ t : ℕ → ℝ,
       StrictMono t ∧
       (∀ i < L.length, t i < t 0 + 2 * Real.pi) ∧
-      ∀ (i : ℕ) (hi : i < L.length), (φ (Circle.exp (t i))).1 = ν (L[i]'hi) := by
+      ∀ (i : ℕ) (hi : i < L.length), (φ (Circle.exp (t i))).val = ν (L[i]'hi) := by
   classical
   have hpi : 0 < 2 * Real.pi := Real.two_pi_pos
   by_cases hlen3 : 3 ≤ L.length
   · exact exists_angles_of_clockwise_triples hA.2 hcw hlen3
   · have hmem0 : L[0]'hlen ∈ Ω.bar := hcw.2.1 _ (List.getElem_mem hlen)
     obtain ⟨θ₀, hθ₀⟩ := Circle.exp_surjective (φ.symm ⟨ν (L[0]'hlen), hA.1 _ hmem0⟩)
-    have hpt0 : (φ (Circle.exp θ₀)).1 = ν (L[0]'hlen) := by
+    have hpt0 : (φ (Circle.exp θ₀)).val = ν (L[0]'hlen) := by
       rw [hθ₀, φ.apply_symm_apply]
     rcases ( by omega : L.length = 1 ∨ L.length = 2 ) with hlen1 | hlen2
     · refine ⟨fun i => θ₀ + i, ?_, ?_, ?_⟩
@@ -410,7 +410,7 @@ theorem exists_angles_of_isClockwiseSeq
       have hmem1 : L[1]'h1_lt ∈ Ω.bar := hcw.2.1 _ (List.getElem_mem h1_lt)
       obtain ⟨θ₁', hθ₁'⟩ := Circle.exp_surjective (φ.symm ⟨ν (L[1]'h1_lt), hA.1 _ hmem1⟩)
       obtain ⟨θ₁, hθ₁_mem, hθ₁_exp⟩ := Circle.periodic_exp.exists_mem_Ico hpi θ₁' θ₀
-      have hpt1 : (φ (Circle.exp θ₁)).1 = ν (L[1]'h1_lt) := by
+      have hpt1 : (φ (Circle.exp θ₁)).val = ν (L[1]'h1_lt) := by
         rw [← hθ₁_exp, hθ₁', φ.apply_symm_apply]
       have hne01 : L[0]'hlen ≠ L[1]'h1_lt := by
         intro heq
@@ -461,7 +461,7 @@ theorem exists_bd_homeo_of_agreesWithOArcHomeo
     {φ₁ : Circle ≃ₜ C₁} {φ₂ : Circle ≃ₜ C₂}
     (hA₁ : AgreesWithOArcHomeo ν₁ Ω C₁ φ₁) (hA₂ : AgreesWithOArcHomeo ν₂ Ω C₂ φ₂)
     (hinj₁ : InjOn ν₁ Ω.bar) (hinj₂ : InjOn ν₂ Ω.bar) :
-    ∃ e_bd : C₁ ≃ₜ C₂, ∀ v (hv : v ∈ Ω.bar), (e_bd ⟨ν₁ v, hA₁.1 v hv⟩).1 = ν₂ v := by
+    ∃ e_bd : C₁ ≃ₜ C₂, ∀ v (hv : v ∈ Ω.bar), (e_bd ⟨ν₁ v, hA₁.1 v hv⟩).val = ν₂ v := by
   rcases Ω.bar.eq_empty_or_nonempty with hemp | ⟨w₀, hw₀⟩
   · refine ⟨φ₁.symm.trans φ₂, fun v hv => ?_⟩
     rw [hemp] at hv

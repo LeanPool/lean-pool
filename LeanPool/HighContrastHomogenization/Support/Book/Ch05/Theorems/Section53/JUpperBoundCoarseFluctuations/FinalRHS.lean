@@ -418,18 +418,14 @@ theorem specialWeakNormManuscriptRHSAtScale_le_coarseFluctuationManuscriptRHSAtS
     (hP4.xi : ℝ) * (β ^ 3)⁻¹ * Real.rpow (3 : ℝ) (-β * (m : ℝ)) *
       coarseFluctuationUnitMomentWeightAtScale hP hStruct hP4 m *
         coarseFluctuationResponseMomentAtScale hP hStruct hP4 k m e
-  let D :=
-    (β ^ 2)⁻¹ *
-      Real.rpow (3 : ℝ) (-2 * β * (((m - k : ℕ) : ℝ))) *
+  let D := (β ^ 2)⁻¹ * Real.rpow (3 : ℝ) (-2 * β * (((m - k : ℕ) : ℝ))) *
         coarseFluctuationScalarWeightAtScale hP hStruct m * (θ - 1)
   let Ssum := A + B + R + D
   let Osc :=
     JUpperBoundWeakNorms.section53CutoffOscillationConstant Q *
       JUpperBoundWeakNorms.section53CutoffScaleSep Q j *
         Ch04.expectedResponseJCubeSet P Q p_e q_e
-  let LinProd :=
-    (1 / 2 : ℝ) * ‖q0_e‖ *
-        (((Fintype.card (Fin d) : ℝ) *
+  let LinProd := (1 / 2 : ℝ) * ‖q0_e‖ * (((Fintype.card (Fin d) : ℝ) *
           ((3 : ℝ) ^ ((d : ℝ) + s) * cubeBesovScaleWeight (-s) Q *
             JUpperBoundWeakNorms.section53CutoffDualBound Q s)) *
           ∫ a, gradWeak a ∂P) +
@@ -446,15 +442,17 @@ theorem specialWeakNormManuscriptRHSAtScale_le_coarseFluctuationManuscriptRHSAtS
     have h :=
       integrable_specialGradientWeakNormSquare_from_weakNormMaximizer
         hP hstat hStruct hP4 hkm e he
-    unfold Internal.specialGradientWeakNormSquare at h
-    simpa [gradWeak, Q, s, p_e, q_e, p0_e, β] using h
+    refine h.congr (_root_.Filter.Eventually.of_forall fun a => ?_)
+    unfold Internal.specialGradientWeakNormSquare
+    rfl
   have hFluxSq :
       Integrable (fun a : RegCoeffField d => (fluxWeak a) ^ 2) P := by
     have h :=
       integrable_specialFluxWeakNormSquare_from_weakNormMaximizer
         hP hstat hStruct hP4 hkm e he
-    unfold Internal.specialFluxWeakNormSquare at h
-    simpa [fluxWeak, Q, t, p_e, q_e, q0_e, β] using h
+    refine h.congr (_root_.Filter.Eventually.of_forall fun a => ?_)
+    unfold Internal.specialFluxWeakNormSquare
+    rfl
   have hOsc := hOsc_all hP hStruct hP4 hkm e he hε hε_le
   have hLin := hLin_all hP hStruct hP4 hkm e he hε hε_le
       (by simpa [gradWeak, Q, s, p_e, q_e, p0_e, β] using hGradSq)
@@ -463,17 +461,12 @@ theorem specialWeakNormManuscriptRHSAtScale_le_coarseFluctuationManuscriptRHSAtS
       (by simpa [gradWeak, Q, s, p_e, q_e, p0_e, β] using hGradSq)
       (by simpa [fluxWeak, Q, t, p_e, q_e, q0_e, β] using hFluxSq)
   have hOsc' : Osc ≤ COsc * ε⁻¹ * D := by
-    have hOsc0 :
-        Osc ≤
-          COsc * ε⁻¹ * (β ^ 2)⁻¹ *
-            Real.rpow (3 : ℝ) (-2 * β * (((m - k : ℕ) : ℝ))) *
+    have hOsc0 : Osc ≤ COsc * ε⁻¹ * (β ^ 2)⁻¹ * Real.rpow (3 : ℝ) (-2 * β * (((m - k : ℕ) : ℝ))) *
               coarseFluctuationScalarWeightAtScale hP hStruct m *
                 (θ - 1) := by
       simpa [Osc, β, Q, j, p_e, q_e, θ] using hOsc
     calc
-      Osc ≤
-          COsc * ε⁻¹ * (β ^ 2)⁻¹ *
-            Real.rpow (3 : ℝ) (-2 * β * (((m - k : ℕ) : ℝ))) *
+      Osc ≤ COsc * ε⁻¹ * (β ^ 2)⁻¹ * Real.rpow (3 : ℝ) (-2 * β * (((m - k : ℕ) : ℝ))) *
               coarseFluctuationScalarWeightAtScale hP hStruct m *
                 (θ - 1) := hOsc0
       _ = COsc * ε⁻¹ * D := by
@@ -549,9 +542,7 @@ theorem specialWeakNormManuscriptRHSAtScale_le_coarseFluctuationManuscriptRHSAtS
     have hOscPair :=
       finalRHS_osc_pair hε_inv_nonneg hS_nonneg hD_le_Ssum hCOsc_nonneg
         hCOscPair_le
-    have hosc_lin :
-        Osc + LinProd ≤
-        COsc * ε⁻¹ * D +
+    have hosc_lin : Osc + LinProd ≤ COsc * ε⁻¹ * D +
           (CLin * ε * Center + (CLin * CPair) * ε⁻¹ * Ssum) :=
       add_le_add hOsc' hLinPair
     have hfirst_center :=
@@ -608,15 +599,17 @@ theorem JUpperBoundCoarseFluctuations_homogenizationScale
     have h :=
       integrable_specialGradientWeakNormSquare_from_weakNormMaximizer
         hP hstat hStruct hP4 hkm e he
-    unfold Internal.specialGradientWeakNormSquare at h
-    simpa [gradWeak, Q, s, p_e, q_e, p0_e, β] using h
+    refine h.congr (_root_.Filter.Eventually.of_forall fun a => ?_)
+    unfold Internal.specialGradientWeakNormSquare
+    rfl
   have hFluxSq :
       Integrable (fun a : RegCoeffField d => (fluxWeak a) ^ 2) P := by
     have h :=
       integrable_specialFluxWeakNormSquare_from_weakNormMaximizer
         hP hstat hStruct hP4 hkm e he
-    unfold Internal.specialFluxWeakNormSquare at h
-    simpa [fluxWeak, Q, t, p_e, q_e, q0_e, β] using h
+    refine h.congr (_root_.Filter.Eventually.of_forall fun a => ?_)
+    unfold Internal.specialFluxWeakNormSquare
+    rfl
   have hRHS := hRHS_all hP hstat hStruct hP4 rfl hkm e he hε hε_le
   dsimp only
   exact

@@ -67,7 +67,7 @@ theorem continuous_affineSubdivMapFun_coord (n : ℕ)
   unfold affineSubdivMapFun
   apply continuous_finsetSum
   intro k _
-  exact (((continuous_apply k).comp continuous_subtype_val).mul continuous_const)
+  exact (((continuous_apply k).comp continuous_subtypeVal).mul continuous_const)
 
 /-- The affine subdivision map is continuous. -/
 theorem continuous_affineSubdivMap (n : ℕ) (π : Equiv.Perm (Fin (n + 1))) :
@@ -91,16 +91,16 @@ noncomputable def intrinsicSimplexCoordinates (n : ℕ) :
     Convexity.StdSimplex ℝ (Fin (n + 1)) ≃ₜ Delta n where
   toFun x := ⟨x.weights, x.nonneg, by simp⟩
   invFun x :=
-    { weights := Finsupp.equivFunOnFinite.symm x.1
-      nonneg := x.2.1
-      total := by simpa [Finsupp.sum_fintype] using x.2.2 }
+    { weights := Finsupp.equivFunOnFinite.symm x.val
+      nonneg := x.property.1
+      total := by simpa [Finsupp.sum_fintype] using x.property.2 }
   left_inv x := by ext i; rfl
   right_inv x := by apply Subtype.ext; rfl
   continuous_toFun :=
     (Convexity.StdSimplex.isEmbedding_toFun_comp_weights ℝ _).continuous.subtype_mk _
   continuous_invFun := by
     apply (Convexity.StdSimplex.isEmbedding_toFun_comp_weights ℝ _).isInducing.continuous_iff.mpr
-    exact continuous_subtype_val
+    exact continuous_subtypeVal
 
 
 /-- Convert a singular simplex, represented as a simplex of `TopCat.toSSet.obj X`,

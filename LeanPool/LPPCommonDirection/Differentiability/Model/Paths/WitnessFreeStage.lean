@@ -103,10 +103,10 @@ theorem Path.stage_split_witnesses {d : ℕ × ℕ} (p : Path 0 d) (ω : Environ
     p.stage_greedy_windows ω a ha ha1 s η G0 dl dr M0 hc0 hstep k l hkl
   have hseg : ∀ j : Fin F.card, ∃ t : ℕ, ∃ u : Lattice, ∃ e : ℕ × ℕ, ∃ y : Path u e,
       (k.val ≤ t ∧ t + (e.1 + e.2) ≤ l.val ∧ segment t u e y ∧ defectWitness b u e y) ∧
-      (t = (F.equivFin.symm j).1.1 ∧ t + (e.1 + e.2) = (F.equivFin.symm j).1.2) := by
+      (t = (F.equivFin.symm j).val.1 ∧ t + (e.1 + e.2) = (F.equivFin.symm j).val.2) := by
     intro j
-    have hwmem := (F.equivFin.symm j).2
-    generalize (F.equivFin.symm j).1 = w at hwmem ⊢
+    have hwmem := (F.equivFin.symm j).property
+    generalize (F.equivFin.symm j).val = w at hwmem ⊢
     obtain ⟨h1, h2, h3, h4⟩ := hF w hwmem
     obtain ⟨e, y, hy, hyl⟩ :=
       p.exists_segment ⟨w.1, by omega⟩ ⟨w.2, by omega⟩ (show w.1 ≤ w.2 by omega)
@@ -137,11 +137,11 @@ theorem Path.stage_split_witnesses {d : ℕ × ℕ} (p : Path 0 d) (ω : Environ
   refine ⟨F.card, time, start, displacement, paths, fun j => (hpaths j).1, ?_,
     fun u e y hy hyl => hFb u e y hy hyl⟩
   intro j j' hjj'
-  have hne : (F.equivFin.symm j).1 ≠ (F.equivFin.symm j').1 :=
+  have hne : (F.equivFin.symm j).val ≠ (F.equivFin.symm j').val :=
     fun h => hjj' (F.equivFin.symm.injective (Subtype.ext h))
   obtain ⟨⟨_, _, hs1, _⟩, ht1, he1⟩ := hpaths j
   obtain ⟨⟨_, _, hs2, _⟩, ht2, he2⟩ := hpaths j'
-  rcases hFdisj _ (F.equivFin.symm j).2 _ (F.equivFin.symm j').2 hne with h | h
+  rcases hFdisj _ (F.equivFin.symm j).property _ (F.equivFin.symm j').property hne with h | h
   · exact p.segment_collectedSites_disjoint (paths j) (paths j') (time j) (time j') hs1 hs2
       (by omega)
   · exact (p.segment_collectedSites_disjoint (paths j') (paths j) (time j') (time j) hs2 hs1

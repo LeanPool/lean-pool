@@ -166,7 +166,7 @@ theorem exists_aligned_embedding
       #S ≤ Cardinal.sum (fun j => #(d.positionSupport eb et (p j) : Set β.ToType)) :=
         Cardinal.mk_iUnion_le_sum_mk
       _ ≤ Cardinal.sum (fun _ : χ => a) := Cardinal.sum_le_sum _ _ fun j =>
-        (d.positionSupport eb et (p j)).finite_toSet.lt_aleph0.le.trans hinf
+        (d.positionSupport eb et (p j)).finite_toSet.mk_lt_aleph0.le.trans hinf
       _ = #χ * a := Cardinal.sum_const' _ _
       _ ≤ a * a := mul_le_mul' hχ le_rfl
       _ = a := Cardinal.mul_eq_self hinf

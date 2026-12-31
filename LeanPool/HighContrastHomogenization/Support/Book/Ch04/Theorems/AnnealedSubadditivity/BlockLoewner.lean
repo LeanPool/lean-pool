@@ -290,17 +290,17 @@ theorem
   let Pcell : Ch02.DomainPartition (Ch02.cubeDomain Q) :=
     Ch02.descendantsDomainPartition Q j
   have hcell :
-      ∀ i : Pcell.Cell, Ch02.CoeffOn.RestrictsTo (F.coeffOn Q) (F.coeffOn i.1) := by
+      ∀ i : Pcell.Cell, Ch02.CoeffOn.RestrictsTo (F.coeffOn Q) (F.coeffOn i.val) := by
     intro i
-    have hiScale : i.1 ∈ descendantsAtScale Q n := by
+    have hiScale : i.val ∈ descendantsAtScale Q n := by
       rw [descendantsAtScale_eq_descendantsAtDepth Q (by simpa [Q] using! hnm)]
-      change i.1 ∈ descendantsAtDepth Q j
-      exact i.2
+      change i.val ∈ descendantsAtDepth Q j
+      exact i.property
     exact F.restrictsTo_descendant (by simpa [Q] using! hnm) hiScale
   have hsub :=
     (Ch02.responseSubadditivityAndScalingTheory (Ch02.cubeDomain Q)
       (F.coeffOn Q)).responseJ_subadditive
-        Pcell (fun i : Pcell.Cell => F.coeffOn i.1) hcell p q
+        Pcell (fun i : Pcell.Cell => F.coeffOn i.val) hcell p q
   have hParent :
       Ch02.responseJ (Ch02.cubeDomain Q) (F.coeffOn Q) p q =
         restrictionResponseJObservableCubeSet Q p q a := by
@@ -332,12 +332,12 @@ theorem
   have hAvg :
       Pcell.weightedAverage
           (fun i : Pcell.Cell =>
-            Ch02.responseJ (Ch02.cubeDomain i.1) (F.coeffOn i.1) p q) =
+            Ch02.responseJ (Ch02.cubeDomain i.val) (F.coeffOn i.val) p q) =
         descendantsAverage Q j (fun R => restrictionResponseJObservableCubeSet R p q a) := by
     calc
       Pcell.weightedAverage
           (fun i : Pcell.Cell =>
-            Ch02.responseJ (Ch02.cubeDomain i.1) (F.coeffOn i.1) p q)
+            Ch02.responseJ (Ch02.cubeDomain i.val) (F.coeffOn i.val) p q)
           =
         descendantsAverage Q j
           (fun R : TriadicCube d =>
@@ -354,7 +354,7 @@ theorem
     _ = Ch02.responseJ (Ch02.cubeDomain Q) (F.coeffOn Q) p q := hParent.symm
     _ ≤ Pcell.weightedAverage
           (fun i : Pcell.Cell =>
-            Ch02.responseJ (Ch02.cubeDomain i.1) (F.coeffOn i.1) p q) := hsub
+            Ch02.responseJ (Ch02.cubeDomain i.val) (F.coeffOn i.val) p q) := hsub
     _ = descendantsAverage Q j (fun R => restrictionResponseJObservableCubeSet R p q a) := hAvg
     _ =
         descendantsAverage (originCube d m) (Int.toNat (m - n))
@@ -376,17 +376,17 @@ theorem responseJObservableSet_le_descendantMean_cube_of_locallyEllipticField
   let Pcell : Ch02.DomainPartition (Ch02.cubeDomain Q) :=
     Ch02.descendantsDomainPartition Q j
   have hcell :
-      ∀ i : Pcell.Cell, Ch02.CoeffOn.RestrictsTo (F.coeffOn Q) (F.coeffOn i.1) := by
+      ∀ i : Pcell.Cell, Ch02.CoeffOn.RestrictsTo (F.coeffOn Q) (F.coeffOn i.val) := by
     intro i
-    have hiScale : i.1 ∈ descendantsAtScale Q k := by
+    have hiScale : i.val ∈ descendantsAtScale Q k := by
       rw [descendantsAtScale_eq_descendantsAtDepth Q hk]
-      change i.1 ∈ descendantsAtDepth Q j
-      exact i.2
+      change i.val ∈ descendantsAtDepth Q j
+      exact i.property
     exact F.restrictsTo_descendant hk hiScale
   have hsub :=
     (Ch02.responseSubadditivityAndScalingTheory (Ch02.cubeDomain Q)
       (F.coeffOn Q)).responseJ_subadditive
-        Pcell (fun i : Pcell.Cell => F.coeffOn i.1) hcell p q
+        Pcell (fun i : Pcell.Cell => F.coeffOn i.val) hcell p q
   have hParent :
       Ch02.responseJ (Ch02.cubeDomain Q) (F.coeffOn Q) p q =
         restrictionResponseJObservableCubeSet Q p q a := by
@@ -418,12 +418,12 @@ theorem responseJObservableSet_le_descendantMean_cube_of_locallyEllipticField
   have hAvg :
       Pcell.weightedAverage
           (fun i : Pcell.Cell =>
-            Ch02.responseJ (Ch02.cubeDomain i.1) (F.coeffOn i.1) p q) =
+            Ch02.responseJ (Ch02.cubeDomain i.val) (F.coeffOn i.val) p q) =
         descendantsAverage Q j (fun R => restrictionResponseJObservableCubeSet R p q a) := by
     calc
       Pcell.weightedAverage
           (fun i : Pcell.Cell =>
-            Ch02.responseJ (Ch02.cubeDomain i.1) (F.coeffOn i.1) p q)
+            Ch02.responseJ (Ch02.cubeDomain i.val) (F.coeffOn i.val) p q)
           =
         descendantsAverage Q j
           (fun R : TriadicCube d =>
@@ -439,7 +439,7 @@ theorem responseJObservableSet_le_descendantMean_cube_of_locallyEllipticField
         = Ch02.responseJ (Ch02.cubeDomain Q) (F.coeffOn Q) p q := hParent.symm
     _ ≤ Pcell.weightedAverage
           (fun i : Pcell.Cell =>
-            Ch02.responseJ (Ch02.cubeDomain i.1) (F.coeffOn i.1) p q) := hsub
+            Ch02.responseJ (Ch02.cubeDomain i.val) (F.coeffOn i.val) p q) := hsub
     _ = descendantsAverage Q j (fun R => restrictionResponseJObservableCubeSet R p q a) := hAvg
     _ =
         descendantsAverage Q (Int.toNat (Q.scale - k))
@@ -462,17 +462,17 @@ theorem coarseBlockMatrix_le_descendantAverage
   let Pcell : Ch02.DomainPartition (Ch02.cubeDomain Q) :=
     Ch02.descendantsDomainPartition Q j
   have hcell :
-      ∀ i : Pcell.Cell, Ch02.CoeffOn.RestrictsTo (F.coeffOn Q) (F.coeffOn i.1) := by
+      ∀ i : Pcell.Cell, Ch02.CoeffOn.RestrictsTo (F.coeffOn Q) (F.coeffOn i.val) := by
     intro i
-    have hiScale : i.1 ∈ descendantsAtScale Q k := by
+    have hiScale : i.val ∈ descendantsAtScale Q k := by
       rw [descendantsAtScale_eq_descendantsAtDepth Q hk]
-      change i.1 ∈ descendantsAtDepth Q j
-      exact i.2
+      change i.val ∈ descendantsAtDepth Q j
+      exact i.property
     exact F.restrictsTo_descendant hk hiScale
   have hsub :=
     (Ch02.blockCoarseMatrixTheory (Ch02.cubeDomain Q)
       (F.coeffOn Q)).block_matrix_subadditive
-        Pcell (fun i : Pcell.Cell => F.coeffOn i.1) hcell
+        Pcell (fun i : Pcell.Cell => F.coeffOn i.val) hcell
   have hParent :
       coarseBlockMatrix (cubeSet Q) a.toFun =
         Ch02.coarseBlockMatrix (Ch02.cubeDomain Q) (F.coeffOn Q) := by
@@ -489,11 +489,11 @@ theorem coarseBlockMatrix_le_descendantAverage
         ha R).symm
   have hAvg :
       Pcell.weightedBlockAverage
-          (fun i : Pcell.Cell => Ch02.coarseBlockMatrix (Pcell.cell i) (F.coeffOn i.1)) =
+          (fun i : Pcell.Cell => Ch02.coarseBlockMatrix (Pcell.cell i) (F.coeffOn i.val)) =
         descendantsAverageBlockMat Q j (fun R => coarseBlockMatrix (cubeSet R) a.toFun) := by
     calc
       Pcell.weightedBlockAverage
-          (fun i : Pcell.Cell => Ch02.coarseBlockMatrix (Pcell.cell i) (F.coeffOn i.1))
+          (fun i : Pcell.Cell => Ch02.coarseBlockMatrix (Pcell.cell i) (F.coeffOn i.val))
           =
         descendantsAverageBlockMat Q j
           (fun R : TriadicCube d =>

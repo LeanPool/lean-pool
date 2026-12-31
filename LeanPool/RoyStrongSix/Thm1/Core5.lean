@@ -162,7 +162,8 @@ theorem entry_bound [NumberField K] (hηV : ∀ i, η i ∈ V) (hwV : ∀ j, inc
   have hlen : l.length < TJ := by rw [hl, List.length_map]; exact r.word_length
   have hA : (0 : ℝ) ≤ Hd := by linarith
   have hgood := good_invDers (good_monomial (K := K) m.exps (D0 := L0) (D1 := L1)
-      (by simpa [Mono.exps_inl] using m.2.1) (by simpa [Mono.exps_inr] using m.2.2) δ) l hA
+      (by simpa [Mono.exps_inl] using m.property.1) (by simpa [Mono.exps_inr] using m.property.2) δ)
+          l hA
     (fun w hw i => by obtain ⟨j, -, rfl⟩ := List.mem_map.mp hw; exact hδw1 j i)
     (fun w hw i => by obtain ⟨j, -, rfl⟩ := List.mem_map.mp hw; exact hδw2 j i)
     (fun w hw i => by obtain ⟨j, -, rfl⟩ := List.mem_map.mp hw; exact hHw1 j i)

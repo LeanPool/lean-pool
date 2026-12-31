@@ -48,7 +48,7 @@ abbrev HMinusTest : Type :=
 
 /-- The `L²(unitCube)` class of an admissible test. -/
 def HMinusTest.toLp (φ : HMinusTest) : Lp ℝ 2 (volume.restrict unitCube) :=
-  (memL2On_unitCube_of_continuous φ.property.1.continuous).toLp φ.1
+  (memL2On_unitCube_of_continuous φ.property.1.continuous).toLp φ.val
 
 /-- The pairing `∫ g φ` of an `L²` function with a continuous function is an `L²` inner product. -/
 theorem integral_mul_eq_inner {g φ : Vec 2 → ℝ} (hg : MemL2On unitCube g)
@@ -98,31 +98,32 @@ theorem exists_countable_hMinusOneNorm_tests :
     have hun : u n ∈ t := hu ▸ Set.mem_range_self n
     exact htS hun
   choose a ha using hex
-  refine ⟨fun n => (a n).1, fun n => (a n).2, fun g hg => ?_⟩
+  refine ⟨fun n => (a n).val, fun n => (a n).property, fun g hg => ?_⟩
   apply le_antisymm
   · refine iSup_le fun φ => ?_
     have hclosed : IsClosed {v : Lp ℝ 2 (volume.restrict unitCube) |
         ENNReal.ofReal |inner ℝ (hg.toLp g) v| ≤
-          ⨆ n, ENNReal.ofReal |∫ x in unitCube, g x * (a n).1 x|} :=
+          ⨆ n, ENNReal.ofReal |∫ x in unitCube, g x * (a n).val x|} :=
       isClosed_le (continuous_ofReal_abs_inner (hg.toLp g))
-        (continuous_const (y := ⨆ n, ENNReal.ofReal |∫ x in unitCube, g x * (a n).1 x|))
+        (continuous_const (y := ⨆ n, ENNReal.ofReal |∫ x in unitCube, g x * (a n).val x|))
     have htsub : t ⊆ {v : Lp ℝ 2 (volume.restrict unitCube) |
         ENNReal.ofReal |inner ℝ (hg.toLp g) v| ≤
-          ⨆ n, ENNReal.ofReal |∫ x in unitCube, g x * (a n).1 x|} := by
+          ⨆ n, ENNReal.ofReal |∫ x in unitCube, g x * (a n).val x|} := by
       intro v hv
       rw [hu] at hv
       obtain ⟨n, rfl⟩ := hv
       change ENNReal.ofReal |inner ℝ (hg.toLp g) (u n)| ≤ _
       refine le_trans (le_of_eq ?_) (le_iSup
-        (fun n => ENNReal.ofReal |∫ x in unitCube, g x * (a n).1 x|) n)
-      rw [integral_mul_eq_inner hg (memL2On_unitCube_of_continuous (a n).2.1.continuous), ← ha n]
+        (fun n => ENNReal.ofReal |∫ x in unitCube, g x * (a n).val x|) n)
+      rw [integral_mul_eq_inner hg (memL2On_unitCube_of_continuous (a n).property.1.continuous),
+        ← ha n]
       rfl
     have hmem := hclosed.closure_subset_iff.mpr htsub (hSt ⟨φ, rfl⟩)
     refine le_trans (le_of_eq ?_) hmem
-    rw [integral_mul_eq_inner hg (memL2On_unitCube_of_continuous φ.2.1.continuous)]
+    rw [integral_mul_eq_inner hg (memL2On_unitCube_of_continuous φ.property.1.continuous)]
     rfl
   · exact iSup_le fun n => le_iSup (fun φ : HMinusTest =>
-      ENNReal.ofReal |∫ x in unitCube, g x * φ.1 x|) (a n)
+      ENNReal.ofReal |∫ x in unitCube, g x * φ.val x|) (a n)
 
 /-! ### Measurability in time -/
 
@@ -169,9 +170,9 @@ theorem continuousOn_pairing_of_continuousOn {F : ℝ → Vec 2 → ℝ}
         (g := fun _ : Fin 2 => (1 : ℝ)))
   have hcont : Continuous (Function.uncurry fun (u : Set.Ioo (0 : ℝ) 1) (x : Vec 2) =>
       F u x * φ x) := by
-    have h1 : Continuous fun p : Set.Ioo (0 : ℝ) 1 × Vec 2 => F p.1.1 p.2 :=
-      hF.comp_continuous ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd)
-        fun p => ⟨p.1.2, Set.mem_univ _⟩
+    have h1 : Continuous fun p : Set.Ioo (0 : ℝ) 1 × Vec 2 => F p.1.val p.2 :=
+      hF.comp_continuous ((continuous_subtypeVal.comp continuous_fst).prodMk continuous_snd)
+        fun p => ⟨p.1.property, Set.mem_univ _⟩
     exact h1.mul (hφ.comp continuous_snd)
   have : LocallyCompactSpace (Set.Ioo (0 : ℝ) 1) := isOpen_Ioo.locallyCompactSpace
   have hc := continuous_parametric_integral_of_continuous (μ := volume) hcont hKc

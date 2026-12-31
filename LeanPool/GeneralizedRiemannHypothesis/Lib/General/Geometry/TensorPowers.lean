@@ -51,7 +51,8 @@ lemma LineBundle.IsProjEmbedding.exists_isClosedImmersion [Finite ι] (h : L.IsP
     ∃ j, IsClosedImmersion j ∧ j ≫ Limits.prod.snd = s ∧
   ((hyperplaneBundle ι).pull Limits.prod.fst).pull j = L := (h.1.exists_hom_projSpace s).imp fun j
   a ↦ ⟨(IsClosedImmersion.iff_isProper_and_mono _).2 ⟨@.of_comp _ _ _ _ _ (a.1 ▸ h.2.1)
-  isProjEmbedding_projSpace.2.1.1, ⟨by intros; apply h.ext <;> grind [=_ pull_comp]⟩⟩, a⟩
+  isProjEmbedding_projSpace.2.1.toIsSeparated, ⟨by intros; apply h.ext <;> grind [=_ pull_comp]⟩⟩,
+  a⟩
 
 /-- If L embeds X in projective space over Spec R, then each U_i is affine and the chart map
 R[X_j] → Γ(X, U_i), X_j ↦ g_ij (the transition function), is surjective. -/
@@ -116,7 +117,7 @@ lemma LineBundle.isProjEmbedding_pi {W : Over S} [IsProper W.hom] {Z : Λ → _}
   (∀ l, x ≫ π l = y ≫ π l) → x = y) : (pi fun l ↦ (N l).pull (π l).left).IsProjEmbedding W.hom :=
   ⟨.pi (h · |>.1.pull _), {}, fun {c A a b} g
   o ↦ congr($(@H (.mk _) (homMk a o) (homMk b) fun l ↦ by ext; exact (@(h l).2.2 (c l) A (a ≫ _)
-  (b ≫ _) (have := (g.2.2 <| update c l ·); by simp_all [prod_eq_single l]) (by simpa))).1)⟩
+  (b ≫ _) (have := (g.2.2 <| update c l ·); by simp_all [prod_eq_single l]) (by simpa))).left)⟩
 
 @[simp] lemma LineBundle.picClass_pow : (L.pow m).picClass = m • L.picClass := by simp [pow]
 

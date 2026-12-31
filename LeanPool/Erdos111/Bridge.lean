@@ -60,7 +60,7 @@ theorem bipartizationNumber_eq_edgeCost (H : G.Subgraph) (E : Finset (Sym2 V))
       intro a b hab heq
       rw [SimpleGraph.Subgraph.coe_adj, SimpleGraph.Subgraph.deleteEdges_adj] at hab
       apply hab.2
-      have he : s(a.1, b.1) ∈ E := by
+      have he : s(a.val, b.val) ∈ E := by
         rw [← Finset.mem_coe, hE]
         exact hab.1
       rw [Finset.mem_coe, Finset.mem_filter]

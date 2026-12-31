@@ -108,7 +108,7 @@ theorem IsOArc.exists_three {P : Set X} (hP : IsOArc P) : ∃ a b d, a ∈ P ∧
   ∧ a ≠ d ∧ b ≠ d := by
   obtain ⟨φ⟩ := id hP
   have key : ∀ θ θ' : ℝ, θ ∈ Icc (0 : ℝ) 5 → θ' ∈ Icc (0 : ℝ) 5 → θ < θ' →
-      (φ (Circle.exp θ)).1 ≠ (φ (Circle.exp θ')).1 := fun θ θ' h1 h2 h3 he => by
+      (φ (Circle.exp θ)).val ≠ (φ (Circle.exp θ')).val := fun θ θ' h1 h2 h3 he => by
     obtain ⟨m, hm⟩ := Circle.exp_eq_exp.mp (φ.injective (Subtype.ext he))
     have hpi := Real.pi_gt_three
     rcases le_or_gt 0 m with h4 | h4
@@ -116,7 +116,8 @@ theorem IsOArc.exists_three {P : Set X} (hP : IsOArc P) : ∃ a b d, a ∈ P ∧
       nlinarith
     · have h5 : (m : ℝ) ≤ -1 := by exact_mod_cast (by omega : m ≤ -1)
       nlinarith [h1.1, h2.2]
-  exact ⟨_, _, _, (φ (Circle.exp 0)).2, (φ (Circle.exp 1)).2, (φ (Circle.exp 2)).2,
+  exact ⟨_, _, _, (φ (Circle.exp 0)).property, (φ (Circle.exp 1)).property,
+      (φ (Circle.exp 2)).property,
     key 0 1 (by norm_num) (by norm_num) (by norm_num), key 0 2 (by norm_num) (by norm_num)
       (by norm_num),
     key 1 2 (by norm_num) (by norm_num) (by norm_num)⟩

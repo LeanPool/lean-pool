@@ -146,9 +146,9 @@ theorem iIndepFun_toFullBlockMat_normalizedBlock_colourClass
           w ∈ Z.filter fun v => (fun i => ((v i : ZMod 3))) = c} =>
         fun a : CoeffSpace d =>
           toFullBlockMat (normalizedBlock
-            (blockSub (coarseBlock (adaptedCellAt q j v.1) a) E) F) α β) P :=
+            (blockSub (coarseBlock (adaptedCellAt q j v.val) a) E) F) α β) P :=
   iIndepFun_toFullBlockMat_normalizedBlock_adaptedCellAt P hP hq hj
-    Subtype.val_injective (fun v v' => intCast_eq_of_mem_filter v.2 v'.2) E F α β
+    Subtype.val_injective (fun v v' => intCast_eq_of_mem_filter v.property v'.property) E F α β
 
 end
 

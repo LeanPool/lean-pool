@@ -106,7 +106,7 @@ theorem sum_abs_stepCost_le_sum_abs_group {ι J : Type*} [Fintype ι] [Fintype J
       exact hemp i (Finset.mem_filter.mpr ⟨Finset.mem_univ i, (Finset.mem_filter.mp hi).2⟩)
     simp only [hz, Finset.sum_empty, abs_zero, Finset.sum_const_zero]
     exact abs_nonneg _
-  · obtain ⟨i₀, hi₀⟩ := Finset.nonempty_iff_ne_empty.mpr hemp
+  · obtain ⟨i₀, hi₀⟩ := Finset.ne_empty_iff_nonempty.mp hemp
     have hgi₀ : g i₀ = j := (Finset.mem_filter.mp hi₀).2
     have hmem : ∀ {step : spec.Step} {i : ι},
         i ∈ (spec.stepChips N chips step).filter (fun i => g i = j) →
@@ -237,8 +237,8 @@ private theorem exists_coarse_double_of_split {n p : ℕ} (spec : Spec n p) (N :
     (ys : ι → (spec.scale N hN).Vertex) (r : ℤ)
     (P : ι → Prop) [DecidablePred P]
     (chips0 : {i : ι // P i} → spec.Chip N) (lefts : {i : ι // ¬ P i} → spec.Vertex)
-    (hchips : ∀ i : {i : ι // P i}, ys i.1 = (chips0 i).fineVertex hN)
-    (hlefts : ∀ i : {i : ι // ¬ P i}, ys i.1 = spec.fineOf N hN (lefts i))
+    (hchips : ∀ i : {i : ι // P i}, ys i.val = (chips0 i).fineVertex hN)
+    (hlefts : ∀ i : {i : ι // ¬ P i}, ys i.val = spec.fineOf N hN (lefts i))
     (hbudget : (∑ i : {i : ι // P i},
       |∑ k : Fin 2, ((chips0 i).double k).signedCost|) < (N : ℤ))
     (hrank : rank (spec.scale N hN).graph
@@ -296,13 +296,13 @@ private theorem exists_coarse_double_of_split {n p : ℕ} (spec : Spec n p) (N :
     -- The fine divisor is the embedding of the padding plus the chips.
     have hE : spec.embed N hN (∑ q : {i : ι // ¬ P i} × Fin 2, (oneChip (lefts q.1) : CFDiv
       spec.graph))
-        = ∑ q : {i : ι // ¬ P i} × Fin 2, oneChip (ys q.1.1) := by
+        = ∑ q : {i : ι // ¬ P i} × Fin 2, oneChip (ys q.1.val) := by
       rw [embed_sum]
       exact Finset.sum_congr rfl fun q _ => by
         rw [spec.embed_one_chip N hN, ← hlefts q.1]
     have hF : spec.fineChips N hN
           (fun q : {i : ι // P i} × Fin 2 => (chips0 q.1).double q.2)
-        = ∑ q : {i : ι // P i} × Fin 2, oneChip (ys q.1.1) := by
+        = ∑ q : {i : ι // P i} × Fin 2, oneChip (ys q.1.val) := by
       unfold fineChips
       exact Finset.sum_congr rfl fun q _ => by
         rw [Chip.double_fineVertex, ← hchips q.1]
@@ -315,9 +315,9 @@ private theorem exists_coarse_double_of_split {n p : ℕ} (spec : Spec n p) (N :
         (fun i => (oneChip (ys i) : CFDiv (spec.scale N hN).graph))
       rw [hE, hF,
         sum_prod_fin_two (M := CFDiv (spec.scale N hN).graph)
-          (fun i : {i : ι // ¬ P i} => oneChip (ys i.1)),
+          (fun i : {i : ι // ¬ P i} => oneChip (ys i.val)),
         sum_prod_fin_two (M := CFDiv (spec.scale N hN).graph)
-          (fun i : {i : ι // P i} => oneChip (ys i.1)), ← hsplit]
+          (fun i : {i : ι // P i} => oneChip (ys i.val)), ← hsplit]
       abel
     exact spec.rank_ge_of_rank_scale_ge_cost N hN
       (fun q : {i : ι // P i} × Fin 2 => (chips0 q.1).double q.2) _ r hcost
@@ -345,15 +345,15 @@ theorem rank_ge_of_rank_scale_two_smul_two (hodd : Odd N)
     exact hrank
   set P : Fin 2 → Prop := fun i => (spec.roundData N hN (ys i)).isRight = true with hP
   set chips0 : {i : Fin 2 // P i} → spec.Chip N :=
-    fun i => (spec.roundData N hN (ys i.1)).getRight i.2 with hchips0
+    fun i => (spec.roundData N hN (ys i.val)).getRight i.property with hchips0
   set lefts : {i : Fin 2 // ¬ P i} → spec.Vertex :=
-    fun i => (spec.roundData N hN (ys i.1)).getLeft (Sum.not_isRight.mp i.2) with hleftsdef
-  have hchips : ∀ i : {i : Fin 2 // P i}, ys i.1 = (chips0 i).fineVertex hN := fun i =>
+    fun i => (spec.roundData N hN (ys i.val)).getLeft (Sum.not_isRight.mp i.property) with hleftsdef
+  have hchips : ∀ i : {i : Fin 2 // P i}, ys i.val = (chips0 i).fineVertex hN := fun i =>
     spec.eq_fineVertex_of_roundData_eq_inr N hN
-      (Sum.eq_right_iff_getRight_eq.mpr ⟨i.2, rfl⟩)
-  have hlefts : ∀ i : {i : Fin 2 // ¬ P i}, ys i.1 = spec.fineOf N hN (lefts i) := fun i =>
+      (Sum.eq_right_iff_getRight_eq.mpr ⟨i.property, rfl⟩)
+  have hlefts : ∀ i : {i : Fin 2 // ¬ P i}, ys i.val = spec.fineOf N hN (lefts i) := fun i =>
     spec.eq_fineOf_of_roundData_eq_inl N hN
-      (Sum.eq_left_iff_getLeft_eq.mpr ⟨Sum.not_isRight.mp i.2, rfl⟩)
+      (Sum.eq_left_iff_getLeft_eq.mpr ⟨Sum.not_isRight.mp i.property, rfl⟩)
   have hcardle : Fintype.card {i : Fin 2 // P i} ≤ 2 := by
     have := Fintype.card_subtype_le P
     simpa using this

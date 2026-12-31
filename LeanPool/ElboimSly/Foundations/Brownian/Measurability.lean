@@ -121,7 +121,7 @@ lemma nnLebesgue_Icc (t : ℝ≥0) : nnLebesgue (Set.Icc 0 t) = t := by
     ext x
     constructor
     · rintro ⟨y, ⟨-, hy⟩, rfl⟩
-      exact ⟨y.2, by exact_mod_cast hy⟩
+      exact ⟨y.val_nonneg, by exact_mod_cast hy⟩
     · rintro ⟨h0, h1⟩
       exact ⟨⟨x, h0⟩, ⟨bot_le, by exact_mod_cast h1⟩, rfl⟩
   rw [this, Real.volume_Icc]

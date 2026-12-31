@@ -105,7 +105,7 @@ instance : CoeFun (Simplex p d)
 theorem properFace (s : Simplex p d)
     {i j : Fin (d + 1)} (hij : i < j) :
     ProperFace (s i) (s j) :=
-  s.2 hij
+  s.property hij
 
 /-- Vertices in a strict chain are pairwise distinct. -/
 theorem vertex_injective (s : Simplex p d) :
@@ -217,17 +217,17 @@ instance : CoeFun (Realization p) (fun _ => BarredPermutation p → ℝ) :=
 /-- Every barycentric coordinate is nonnegative. -/
 theorem nonneg (x : Realization p) (c : BarredPermutation p) :
     0 ≤ x c :=
-  x.2.1 c
+  x.property.1 c
 
 /-- Barycentric coordinates sum to one. -/
 theorem sum_eq_one (x : Realization p) :
     ∑ c, x c = 1 :=
-  x.2.2.1
+  x.property.2.1
 
 /-- The nonzero coordinates form a chain. -/
 theorem chainSupported (x : Realization p) :
     ChainSupported x :=
-  x.2.2.2
+  x.property.2.2
 
 /-- Finite nonzero coordinate support of a realization point. -/
 def support (x : Realization p) : Finset (BarredPermutation p) :=

@@ -80,8 +80,8 @@ variable {n : ℕ} {w : WinData}
 /-- The list order of a valid window: `j ↦ w[j]`. -/
 def reindex (hw : w.Valid n) : Fin w.1.length ≃ (w.denote n) :=
   (List.Nodup.getEquiv w.1 hw.nodup).trans
-    { toFun := fun a => ⟨⟨a.1, hw.lt a.1 a.2⟩, a.2⟩
-      invFun := fun u => ⟨u.1.val, u.2⟩
+    { toFun := fun a => ⟨⟨a.val, hw.lt a.val a.property⟩, a.property⟩
+      invFun := fun u => ⟨u.val.val, u.property⟩
       left_inv := fun _ => rfl
       right_inv := fun _ => rfl }
 
@@ -200,7 +200,7 @@ theorem PermData.denote_restrictTo (hW : IsInvariant G (w.denote n)) (hw : w.Val
   rw [restrictHom_eq_iff]
   intro j
   apply Fin.ext
-  have hj := j.2
+  have hj := j.isLt
   have hu : w.1.getD j 0 ∈ w.1 := by
     rw [getD_of_lt hj]
     exact List.getElem_mem hj
@@ -214,7 +214,7 @@ theorem StrData.denote_restrictTo (hw : w.Valid n) (x : StrData) :
       fun j => StrData.denote n x (WinData.reindex hw j) := by
   funext j
   simp only [StrData.denote, StrData.restrictTo]
-  rw [get_list_toArray _ _ _ j.2, WinData.reindex_val]
+  rw [get_list_toArray _ _ _ j.isLt, WinData.reindex_val]
 
 theorem GensData.allValid_restrictTo (hW : IsInvariant (GensData.denote n gs) (w.denote n))
     (hw : w.Valid n) (hgs : GensData.AllValid n gs) :
@@ -257,7 +257,7 @@ theorem mapsWindowBy_iff (hW : IsInvariant G (w.denote n)) (hw : w.Valid n) {r �
     apply Fin.ext
     rw [PermData.val_denote_apply hr, WinData.reindex_val, WinData.reindex_val,
       PermData.val_denote_apply hπ]
-    exact h j j.2
+    exact h j j.isLt
   · intro h j hj
     have := congrArg Fin.val (h ⟨j, hj⟩)
     rwa [PermData.val_denote_apply hr, WinData.reindex_val, WinData.reindex_val,

@@ -204,7 +204,7 @@ lemma nd {Q : Set ℂ} {i : ZMod p} (hQ : Cont Q) (hQV : Q ⊆ V)
     Bus.exists_nd hQ (H.opn.sdiff hc.isClosed) fun x hx =>
       ⟨hQV hx, fun h1 => by
         obtain ⟨j, hj⟩ := mem_iUnion.1 h1
-        exact disjoint_left.1 (h j j.2) hx hj⟩
+        exact disjoint_left.1 (h j j.property) hx hj⟩
   exact
     ⟨W, w1, w2, w3.trans sdiff_subset, fun j hj =>
       disjoint_left.2 fun x hx hx' => (w3 hx).2 (mem_iUnion.2 ⟨⟨j, hj⟩, hx'⟩)⟩
@@ -236,7 +236,7 @@ theorem half {h₀ h₁ : ℝ} {P₀ P₁ : ℂ → ℂ} (A₀ : Height.AnnularC
   set E : ℂ → ℂ := fun z => ex (F (2 * z) / 2) with hE
   have hsq (w : ℂ) : ex (w / 2) ^ 2 = ex w := by
     unfold ex
-    rw [← exp_nat_mul]
+    rw [← exp_natCast_mul]
     congr 1
     push_cast
     ring
@@ -291,7 +291,7 @@ lemma inj_near {i : ZMod p} (hi : i ≠ 0) :
     ((l1.comp hfc.continuousOn fun z hz => hz).div_const 2).cexp
   have s2 : ∀ z ∈ f c ⁻¹' W, (z - s z) * (z + s z) = 0 := fun z hz =>
     by
-    have e : s z ^ 2 = z ^ 2 := by simp only [hs]; rw [← exp_nat_mul]; push_cast; rw
+    have e : s z ^ 2 = z ^ 2 := by simp only [hs]; rw [← exp_natCast_mul]; push_cast; rw
         [mul_div_cancel₀ _ (two_ne_zero' ℂ), l2 _ hz]; simp [f]
     linear_combination -e
   have s0 : ∀ z, s z ≠ 0 := fun z =>

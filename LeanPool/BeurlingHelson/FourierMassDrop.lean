@@ -59,7 +59,7 @@ theorem chi_eight (t y : ℝ) : χ (8*t) y=(χ t y)^8 := by
   unfold χ
   have he : (((8*t)*y:ℝ):ℂ)*Complex.I=(8:ℂ)*((t*y:ℝ)*Complex.I) := by push_cast; ring
   rw [he]
-  exact Complex.exp_nat_mul _ 8
+  exact Complex.exp_natCast_mul 8 _
 
 variable (ν : Measure ℝ) [IsFiniteMeasure ν]
 

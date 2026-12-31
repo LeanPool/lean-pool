@@ -157,7 +157,7 @@ theorem tilde_subset_bd {c : Set π.S} (hc : c ∈ π.Γ.C) (hb : (c ∩ bd π.S
   obtain ⟨-, -, -, h⟩ := π.Γ.border_cell c hc hb
   rw [← h] at hn
   obtain ⟨v, f, h₀, -⟩ := hn
-  have := (f 0).2
+  have := (f 0).property
   rw [h₀] at this
   exact this.2
 

@@ -57,22 +57,22 @@ noncomputable def commuteGHalfSandwichPostMoveFlatFamily
       (MoveO params r)
       (ι × ι)
   | 0, i =>
-      if i.1 = 0 then
+      if i.val = 0 then
         commuteGHalfSandwichMoveFamily params family 0
       else
         commuteGHalfSandwichRecursiveTargetFamily params family 0
   | r + 1, i =>
-      if i.1 = 0 then
+      if i.val = 0 then
         commuteGHalfSandwichMoveFamily params family (r + 1)
-      else if i.1 = 1 then
+      else if i.val = 1 then
         commuteGHalfSandwichCommuteFamily params family (r + 1)
       else
         commuteGHalfSandwichPrefixSecondSliceLeftFamily params family (r + 1)
           (commuteGHalfSandwichSplitSuccLiftFamily params r
             ((commuteGHalfSandwichPostMoveFlatFamily params family r)
-                ⟨i.1 - 2, by
-                  have hi_lt : i.1 < commuteGHalfSandwichPostMoveFlatLength r + 3 := by
-                    exact i.2
+                ⟨i.val - 2, by
+                  have hi_lt : i.val < commuteGHalfSandwichPostMoveFlatLength r + 3 := by
+                    exact i.isLt
                   omega⟩))
 
 /-- Error sequence for the post-move flat chain. -/
@@ -82,15 +82,15 @@ noncomputable def commuteGHalfSandwichPostMoveFlatError
     (r : ℕ) → Fin (commuteGHalfSandwichPostMoveFlatLength r) → Error
   | 0, _ => gHatCommutationError params gamma zeta
   | r + 1, i =>
-      if hi0 : i.1 = 0 then
+      if hi0 : i.val = 0 then
         gHatCommutationError params gamma zeta
-      else if hi1 : i.1 = 1 then
+      else if hi1 : i.val = 1 then
         gHatSelfConsistencyError zeta
       else
         commuteGHalfSandwichPostMoveFlatError params gamma zeta r
-          ⟨i.1 - 2, by
-            have hi_lt : i.1 < commuteGHalfSandwichPostMoveFlatLength r + 2 := by
-              exact i.2
+          ⟨i.val - 2, by
+            have hi_lt : i.val < commuteGHalfSandwichPostMoveFlatLength r + 2 := by
+              exact i.isLt
             omega⟩
 
 lemma commuteGHalfSandwich_postMoveFlatError_sum
@@ -129,12 +129,12 @@ noncomputable def commuteGHalfSandwichFlatChainFamily
       (MoveO params r)
       (ι × ι)
   | i =>
-      if hi : i.1 < r + 1 then
-        commuteGHalfSandwichMoveChainFamily params family r ⟨i.1, hi⟩
+      if hi : i.val < r + 1 then
+        commuteGHalfSandwichMoveChainFamily params family r ⟨i.val, hi⟩
       else
         commuteGHalfSandwichPostMoveFlatFamily params family r
-          ⟨i.1 - r, by
-            have hi_lt : i.1 < r + commuteGHalfSandwichPostMoveFlatLength r + 1 := i.2
+          ⟨i.val - r, by
+            have hi_lt : i.val < r + commuteGHalfSandwichPostMoveFlatLength r + 1 := i.isLt
             omega⟩
 
 /-- Error sequence for the combined flat chain. -/
@@ -143,12 +143,12 @@ noncomputable def commuteGHalfSandwichFlatChainError
     (gamma zeta : Error) (r : ℕ) :
     Fin (commuteGHalfSandwichFlatChainLength r) → Error
   | i =>
-      if hi : i.1 < r then
+      if hi : i.val < r then
         gHatSelfConsistencyError zeta
       else
         commuteGHalfSandwichPostMoveFlatError params gamma zeta r
-          ⟨i.1 - r, by
-            have hi_lt : i.1 < r + commuteGHalfSandwichPostMoveFlatLength r := i.2
+          ⟨i.val - r, by
+            have hi_lt : i.val < r + commuteGHalfSandwichPostMoveFlatLength r := i.isLt
             omega⟩
 
 lemma commuteGHalfSandwich_commuteFamily_zero_eq_recursiveTarget

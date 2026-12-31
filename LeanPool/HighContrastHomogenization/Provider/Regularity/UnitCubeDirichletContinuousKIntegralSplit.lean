@@ -159,24 +159,24 @@ private theorem continuousKWeight_eq_single_rpow
 private theorem continuousKWeight_lintegral_inv_one
     {A : ℝ} (honeA : 1 ≤ A) (s : FractionalOrder) :
     (∫⁻ t in Set.Ioo A⁻¹ (1 : ℝ),
-        ENNReal.ofReal (Real.rpow t (-2 * s.1)) * ENNReal.ofReal t⁻¹) =
+        ENNReal.ofReal (Real.rpow t (-2 * s.val)) * ENNReal.ofReal t⁻¹) =
       ENNReal.ofReal
-        ((Real.rpow A (2 * s.1) - 1) / (2 * s.1)) := by
+        ((Real.rpow A (2 * s.val) - 1) / (2 * s.val)) := by
   have hA : 0 < A := zero_lt_one.trans_le honeA
   have hinvPos : 0 < A⁻¹ := inv_pos.mpr hA
   have hinvOne : A⁻¹ ≤ (1 : ℝ) := inv_le_one_of_one_le₀ honeA
-  let r : ℝ := -2 * s.1 - 1
+  let r : ℝ := -2 * s.val - 1
   have hzero : (0 : ℝ) ∉ Set.uIcc A⁻¹ 1 := by
     rw [Set.uIcc_of_le hinvOne]
     intro hmem
     exact (not_lt_of_ge hmem.1) hinvPos
   have hrne : r ≠ -1 := by
-    have hmul : (-2 : ℝ) * s.1 ≠ 0 :=
+    have hmul : (-2 : ℝ) * s.val ≠ 0 :=
       mul_ne_zero (by norm_num) (FractionalOrder.pos s).ne'
     intro hr
     apply hmul
     calc
-      (-2 : ℝ) * s.1 = r + 1 := by simp only [r]; ring
+      (-2 : ℝ) * s.val = r + 1 := by simp only [r]; ring
       _ = -1 + 1 := congrArg (fun x : ℝ => x + 1) hr
       _ = 0 := by ring
   have hinterval : IntervalIntegrable (fun t : ℝ => Real.rpow t r)
@@ -193,18 +193,18 @@ private theorem continuousKWeight_lintegral_inv_one
       (∫⁻ t in Set.Ioo A⁻¹ (1 : ℝ), ENNReal.ofReal (Real.rpow t r)) =
         ENNReal.ofReal (∫ t in Set.Ioo A⁻¹ (1 : ℝ), Real.rpow t r) :=
     (MeasureTheory.ofReal_integral_eq_lintegral_ofReal hintegrable hnonneg).symm
-  have hinvRpow : Real.rpow A⁻¹ (-(2 * s.1)) =
-      Real.rpow A (2 * s.1) := by
+  have hinvRpow : Real.rpow A⁻¹ (-(2 * s.val)) =
+      Real.rpow A (2 * s.val) := by
     simpa only [inv_inv] using!
-      (Real.rpow_neg_eq_inv_rpow A⁻¹ (2 * s.1))
+      (Real.rpow_neg_eq_inv_rpow A⁻¹ (2 * s.val))
   have hintegral :
       (∫ t in Set.Ioo A⁻¹ (1 : ℝ), Real.rpow t r) =
-        (Real.rpow A (2 * s.1) - 1) / (2 * s.1) := by
+        (Real.rpow A (2 * s.val) - 1) / (2 * s.val) := by
     have hformula :
         (∫ t in A⁻¹..(1 : ℝ), Real.rpow t r) =
           (Real.rpow 1 (r + 1) - Real.rpow A⁻¹ (r + 1)) / (r + 1) :=
       integral_rpow (Or.inr ⟨hrne, hzero⟩)
-    have hexponent : r + 1 = -(2 * s.1) := by
+    have hexponent : r + 1 = -(2 * s.val) := by
       simp only [r]
       ring
     have honeRpow : Real.rpow (1 : ℝ) (r + 1) = 1 := Real.one_rpow (r + 1)
@@ -216,21 +216,21 @@ private theorem continuousKWeight_lintegral_inv_one
         (intervalIntegral.integral_of_le hinvOne).symm
       _ = (Real.rpow 1 (r + 1) - Real.rpow A⁻¹ (r + 1)) / (r + 1) :=
         hformula
-      _ = (Real.rpow A (2 * s.1) - 1) / (2 * s.1) := by
+      _ = (Real.rpow A (2 * s.val) - 1) / (2 * s.val) := by
         rw [honeRpow, hexponent, hinvRpow]
         ring
   calc
     (∫⁻ t in Set.Ioo A⁻¹ (1 : ℝ),
-        ENNReal.ofReal (Real.rpow t (-2 * s.1)) * ENNReal.ofReal t⁻¹) =
+        ENNReal.ofReal (Real.rpow t (-2 * s.val)) * ENNReal.ofReal t⁻¹) =
         ∫⁻ t in Set.Ioo A⁻¹ (1 : ℝ), ENNReal.ofReal (Real.rpow t r) := by
       apply setLIntegral_congr_fun measurableSet_Ioo
       intro t ht
       simpa only [r] using continuousKWeight_eq_single_rpow
-        (hinvPos.trans ht.1) (sigma := s.1)
+        (hinvPos.trans ht.1) (sigma := s.val)
     _ = ENNReal.ofReal (∫ t in Set.Ioo A⁻¹ (1 : ℝ), Real.rpow t r) :=
       hlintegral
     _ = ENNReal.ofReal
-        ((Real.rpow A (2 * s.1) - 1) / (2 * s.1)) :=
+        ((Real.rpow A (2 * s.val) - 1) / (2 * s.val)) :=
       congrArg ENNReal.ofReal hintegral
 
 /-- One dimension-dependent expansion factor, fixed before all analytic
@@ -243,16 +243,16 @@ theorem exists_unitCubeDirichletContinuousKIntegralSplitBound
         (w : H10Function (openCubeSet (originCube d 0))),
         CubeDirichletDivergenceProblem (originCube d 0) w h →
           ((∫⁻ t in Set.Ioo (0 : ℝ) A⁻¹,
-                continuousKSeminormIntegrand s.1
+                continuousKSeminormIntegrand s.val
                   (unitCubeGradientEuclideanL2Field w) t) ≤
-              (ENNReal.ofReal A) ^ (2 * s.1) *
+              (ENNReal.ofReal A) ^ (2 * s.val) *
                 ∫⁻ u in Set.Ioo (0 : ℝ) 1,
-                  continuousKSeminormIntegrand s.1 h u) ∧
+                  continuousKSeminormIntegrand s.val h u) ∧
             ((∫⁻ t in Set.Ioo A⁻¹ (1 : ℝ),
-                continuousKSeminormIntegrand s.1
+                continuousKSeminormIntegrand s.val
                   (unitCubeGradientEuclideanL2Field w) t) ≤
               ENNReal.ofReal
-                  ((Real.rpow A (2 * s.1) - 1) / (2 * s.1)) *
+                  ((Real.rpow A (2 * s.val) - 1) / (2 * s.val)) *
                 ((unitCenteredCubeDomain d).normalizedEuclideanLpENorm
                   (2 : ℝ≥0∞) h) ^ 2) := by
   rcases exists_unitCubeDirichletContinuousKLowScaleIntegralBound d with
@@ -273,8 +273,8 @@ theorem exists_unitCubeDirichletContinuousKIntegralSplitBound
   have hLinTop : Lin < ∞ := by
     simpa only [Lin] using normalizedEuclideanLpENorm_lt_top h
   have hintegrand : ∀ t ∈ Set.Ioo A⁻¹ (1 : ℝ),
-      continuousKSeminormIntegrand s.1 out t ≤
-        (ENNReal.ofReal (Real.rpow t (-2 * s.1)) * ENNReal.ofReal t⁻¹) *
+      continuousKSeminormIntegrand s.val out t ≤
+        (ENNReal.ofReal (Real.rpow t (-2 * s.val)) * ENNReal.ofReal t⁻¹) *
           Lin ^ 2 := by
     intro t ht
     have htOpen : t ∈ Set.Ioo (0 : ℝ) 1 := ⟨hinvPos.trans ht.1, ht.2⟩
@@ -298,40 +298,40 @@ theorem exists_unitCubeDirichletContinuousKIntegralSplitBound
           rw [ofReal_continuousKResidualNorm_default_eq_normalizedEuclideanLpENorm]
         _ ≤ Lin ^ 2 := by
           gcongr
-    rw [continuousKSeminormIntegrand_eq_of_mem s.1 out htOpen]
+    rw [continuousKSeminormIntegrand_eq_of_mem s.val out htOpen]
     change
-      ENNReal.ofReal (Real.rpow t (-2 * s.1)) *
+      ENNReal.ofReal (Real.rpow t (-2 * s.val)) *
           ENNReal.ofReal (continuousKFunctional kt out ^ 2) * ENNReal.ofReal t⁻¹ ≤
-        (ENNReal.ofReal (Real.rpow t (-2 * s.1)) * ENNReal.ofReal t⁻¹) *
+        (ENNReal.ofReal (Real.rpow t (-2 * s.val)) * ENNReal.ofReal t⁻¹) *
           Lin ^ 2
     calc
-      ENNReal.ofReal (Real.rpow t (-2 * s.1)) *
+      ENNReal.ofReal (Real.rpow t (-2 * s.val)) *
           ENNReal.ofReal (continuousKFunctional kt out ^ 2) * ENNReal.ofReal t⁻¹ =
-        (ENNReal.ofReal (Real.rpow t (-2 * s.1)) * ENNReal.ofReal t⁻¹) *
+        (ENNReal.ofReal (Real.rpow t (-2 * s.val)) * ENNReal.ofReal t⁻¹) *
           ENNReal.ofReal (continuousKFunctional kt out ^ 2) := by
         ring
-      _ ≤ (ENNReal.ofReal (Real.rpow t (-2 * s.1)) * ENNReal.ofReal t⁻¹) *
+      _ ≤ (ENNReal.ofReal (Real.rpow t (-2 * s.val)) * ENNReal.ofReal t⁻¹) *
           Lin ^ 2 := by
         simpa only [mul_comm] using
           (mul_le_mul_left hKsqEndpoint
-            (ENNReal.ofReal (Real.rpow t (-2 * s.1)) * ENNReal.ofReal t⁻¹))
+            (ENNReal.ofReal (Real.rpow t (-2 * s.val)) * ENNReal.ofReal t⁻¹))
   calc
     (∫⁻ t in Set.Ioo A⁻¹ (1 : ℝ),
-        continuousKSeminormIntegrand s.1
+        continuousKSeminormIntegrand s.val
           (unitCubeGradientEuclideanL2Field w) t) =
         ∫⁻ t in Set.Ioo A⁻¹ (1 : ℝ),
-          continuousKSeminormIntegrand s.1 out t := rfl
+          continuousKSeminormIntegrand s.val out t := rfl
     _ ≤ ∫⁻ t in Set.Ioo A⁻¹ (1 : ℝ),
-        (ENNReal.ofReal (Real.rpow t (-2 * s.1)) * ENNReal.ofReal t⁻¹) *
+        (ENNReal.ofReal (Real.rpow t (-2 * s.val)) * ENNReal.ofReal t⁻¹) *
           Lin ^ 2 :=
       setLIntegral_mono' measurableSet_Ioo hintegrand
     _ = (∫⁻ t in Set.Ioo A⁻¹ (1 : ℝ),
-          ENNReal.ofReal (Real.rpow t (-2 * s.1)) * ENNReal.ofReal t⁻¹) *
+          ENNReal.ofReal (Real.rpow t (-2 * s.val)) * ENNReal.ofReal t⁻¹) *
         Lin ^ 2 := by
       rw [lintegral_mul_const' _ _
         (ENNReal.pow_ne_top (ne_of_lt hLinTop))]
     _ = ENNReal.ofReal
-          ((Real.rpow A (2 * s.1) - 1) / (2 * s.1)) * Lin ^ 2 := by
+          ((Real.rpow A (2 * s.val) - 1) / (2 * s.val)) * Lin ^ 2 := by
       rw [continuousKWeight_lintegral_inv_one honeA s]
 
 end

@@ -61,7 +61,7 @@ derivation. -/
 theorem frobenius_fieldRange_is_constant (D : Derivation R L L)
     (x : (frobenius L p).fieldRange) :
     D (x : L) = 0 := by
-  rcases x.2 with ⟨y, hy⟩
+  rcases x.property with ⟨y, hy⟩
   rw [← hy]
   exact derivation_frobenius_eq_zero D y
 

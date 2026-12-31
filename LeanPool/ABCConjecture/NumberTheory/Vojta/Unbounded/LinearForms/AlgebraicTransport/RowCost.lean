@@ -50,7 +50,7 @@ theorem mul [Fintype τ] {S : Matrix κ τ (𝓞 K)}
   calc
     _ ≤ ∑ t, ∑ j, v (R i j) * v (S j t) := by
       simp only [Matrix.mul_apply, map_sum, _root_.map_mul (algebraMap (𝓞 K) K), ← _root_.map_mul v]
-      exact Finset.sum_le_sum fun _ _ => v.1.sum_le _ _
+      exact Finset.sum_le_sum fun _ _ => v.val.sum_le _ _
     _ ≤ ∑ j, v (R i j) * Real.exp k := by
       rw [Finset.sum_comm]
       simp_rw [← Finset.mul_sum]

@@ -106,7 +106,7 @@ theorem enorm_convolution_sq_le {f : V → E} (hf : AEStronglyMeasurable f m) (x
   calc
     ‖(φ.normed m ⋆[ContinuousLinearMap.lsmul ℝ ℝ, m] f) x‖ₑ ^ 2 ≤
         ((∫⁻ t, a t * b t ^ 2 ∂m) ^ (1 / (2 : ℝ))) ^ 2 :=
-      pow_le_pow_left' h2 2
+      pow_le_pow_left h2 2
     _ = ∫⁻ t, a t * b t ^ 2 ∂m := by rw [← ENNReal.rpow_natCast, ← ENNReal.rpow_mul]; norm_num
 
 /-- The mollifier is an `L²` contraction: `∫ ‖ρ ⋆ f‖² ≤ ∫ ‖f‖²`. -/
@@ -154,8 +154,9 @@ theorem continuous_convolution {f : V → E} (hf : LocallyIntegrable f m) :
 
 /-- The mollification of an `L²` function is again `L²`. -/
 theorem memLp_convolution {f : V → E} (hf : MemLp f 2 m) :
-    MemLp (φ.normed m ⋆[ContinuousLinearMap.lsmul ℝ ℝ, m] f) 2 m :=
-  (eLpNorm_convolution_le φ hf.aestronglyMeasurable).trans_lt hf.eLpNorm_lt_top
+    MemLp (φ.normed m ⋆[ContinuousLinearMap.lsmul ℝ ℝ, m] f) 2 m := by
+  rw [memLp_iff, inhmgELpNorm_eq_eLpNorm one_le_two]
+  exact (eLpNorm_convolution_le φ hf.aestronglyMeasurable).trans_lt hf.eLpNorm_lt_top
 
 /-- The mollifier is linear on locally integrable functions. -/
 theorem convolution_sub {f g : V → E} (hf : LocallyIntegrable f m) (hg : LocallyIntegrable g m) :

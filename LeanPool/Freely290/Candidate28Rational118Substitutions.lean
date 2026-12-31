@@ -488,11 +488,10 @@ def candidate28Rational118Pieces :
         (candidate28Rational118Sources i) :=
   (Fin.cases candidate28Rational118Piece00 Fin.rec0)
 
-/-- The finite residue data for candidate 28 rational 118. -/
-def candidate28Rational118Rows (r : Fin 396) :
+/-- Chunk 0 of the table `candidate28Rational118Rows`. -/
+def candidate28Rational118RowsChunk0 (r : Fin 396) :
     Σ i : Fin 1, Fin (candidate28Rational118Pieces i).shifts :=
-  (if r.val < 198 then
-    (if r.val < 99 then
+  if r.val < 99 then
       (if r.val < 49 then
         (if r.val < 24 then
           (#[⟨0, ⟨0, by decide⟩⟩, ⟨0, ⟨1, by decide⟩⟩, ⟨0, ⟨0, by decide⟩⟩,
@@ -591,9 +590,12 @@ def candidate28Rational118Rows (r : Fin 396) :
                   ⟨0, ⟨0, by decide⟩⟩, ⟨0, ⟨2, by decide⟩⟩, ⟨0, ⟨0, by decide⟩⟩,
                   ⟨0, ⟨0, by decide⟩⟩] :
                 Array (Σ i : Fin 1, Fin (candidate28Rational118Pieces i).shifts)).getD
-            (r.val - 173) ⟨0, ⟨0, by decide⟩⟩)))
-  else
-    (if r.val < 297 then
+            (r.val - 173) ⟨0, ⟨0, by decide⟩⟩))
+
+/-- Chunk 1 of the table `candidate28Rational118Rows`. -/
+def candidate28Rational118RowsChunk1 (r : Fin 396) :
+    Σ i : Fin 1, Fin (candidate28Rational118Pieces i).shifts :=
+  if r.val < 297 then
       (if r.val < 247 then
         (if r.val < 222 then
           (#[⟨0, ⟨0, by decide⟩⟩, ⟨0, ⟨1, by decide⟩⟩, ⟨0, ⟨0, by decide⟩⟩,
@@ -692,6 +694,11 @@ def candidate28Rational118Rows (r : Fin 396) :
                   ⟨0, ⟨0, by decide⟩⟩, ⟨0, ⟨2, by decide⟩⟩, ⟨0, ⟨1, by decide⟩⟩,
                   ⟨0, ⟨0, by decide⟩⟩] :
                 Array (Σ i : Fin 1, Fin (candidate28Rational118Pieces i).shifts)).getD
-            (r.val - 371) ⟨0, ⟨0, by decide⟩⟩))))
+            (r.val - 371) ⟨0, ⟨0, by decide⟩⟩))
+
+/-- The finite residue data for candidate 28 rational 118. -/
+def candidate28Rational118Rows (r : Fin 396) :
+    Σ i : Fin 1, Fin (candidate28Rational118Pieces i).shifts :=
+  (if r.val < 198 then candidate28Rational118RowsChunk0 r else candidate28Rational118RowsChunk1 r)
 
 end Freely290

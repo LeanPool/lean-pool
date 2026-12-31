@@ -8,6 +8,8 @@ module
 
 public import Mathlib.MeasureTheory.Integral.CircleIntegral
 
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+
 /-!
 # Parameterized contour integrals (L4.2a)
 

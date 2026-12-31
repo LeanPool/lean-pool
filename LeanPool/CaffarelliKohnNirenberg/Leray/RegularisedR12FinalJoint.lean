@@ -92,7 +92,7 @@ theorem regR12_contDiffOn_one_of_partials
     refine continuousOn_finsetSum _ fun j _ => ?_
     exact (hDprod j).smul continuousOn_const
   have hcf₂ : ContinuousOn (fun v : Vec3 × ℝ => f₂ v.1 v.2) S :=
-    ((ContinuousLinearMap.smulRightL ℝ ℝ ℝ (1 : ℝ →L[ℝ] ℝ)).continuous.comp_continuousOn
+    ((ContinuousLinearMap.smulRightL ℝ ℝ ℝ ℝ ℝ (1 : ℝ →L[ℝ] ℝ)).continuous.comp_continuousOn
       hgprod)
   have hstrict : ∀ u ∈ S,
       HasFDerivAt F ((f₁ u.1 u.2).coprod (f₂ u.1 u.2)) u := by

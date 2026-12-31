@@ -52,7 +52,7 @@ algebraically closed field K are the q^i-th powers of the roots of P, with multi
 lemma aroots_map_frobenius_pow [IsAlgClosed K] {L} [Field L] [Algebra L K] {i} (σ : L →+* L)
     (h : ∀ y, σ y = y ^ .card k ^ i) (P : L[X]) :
     (P.map σ).aroots K = (P.aroots K).map (· ^ .card k ^ i) := by
-  open Fint in convert (splits _).roots_map (frobeniusAlgHom k K ^ i).1 <;> aesop
+  open Fint in convert (splits _).roots_map (frobeniusAlgHom k K ^ i).toRingHom <;> aesop
 
 include hP h0 hx
 
@@ -95,7 +95,7 @@ lemma rankInner_greenTau (hm : P.Monic) : (∀ S, Irreducible S → S.Monic → 
   (P.eval 1 ≠ 0 → skew P.natDegree (greenTau T P) constOne = 0) := by
   have := NeZero.of_pos hP.natDegree_pos; let L := Extension k _ P.natDegree
   let := (lift : L →ₐ[k] K).toAlgebra; have r : _ = finrank k L := (finrank_extension ..).symm
-  let j χ := algebraMap L K (charName T χ).1
+  let j χ := algebraMap L K (charName T χ).val
   have R {S : k[X]} (i : Fact (Irreducible S)) (z : S.coeff 0 ≠ 0) h : ∃ χ, S.aeval (j χ) = 0 :=
     ⟨(charName T).symm (.map (algEquivExtension k _ _ _ (finrank_quotient_span_eq_natDegree.trans
     h)).toMonoidHom (.mk0 (root S) (z <| by simpa [·] using eval₂_root S))), by simp [j]⟩
@@ -109,7 +109,7 @@ lemma rankInner_greenTau (hm : P.Monic) : (∀ S, Irreducible S → S.Monic → 
   rw [greenTau_eq hP h0 a, r, ← natCard_eq_pow_finrank]
   use fun S i m z ↦ Classical.byCases (R ⟨i⟩ z · |>.rec fun ξ b ↦ by
     rw [show ite .. = ↑(count (j χ) (S.aroots K)) by simp [eq_comm, i.ne_zero, ↓mem_aroots, *,
-      ↓count_eq_of_nodup (nodup_roots (PerfectField.ofFinite.1 i).map),
+      ↓count_eq_of_nodup (nodup_roots (PerfectField.ofFinite.separable_of_irreducible i).map),
       eq_iff_aeval_eq_zero, eq_of_irreducible_of_monic hP a hm], greenTau_eq i z b]
     simpa [fun (u : L) i ↦ charpoly_eq_pow_of_isNilpotent (g := mulLeft k u) (irreducible (x :=
       u) i) (monic i) (aeval_algHom k (Algebra.lmul k L) u ▸ .zero) ▸ aroots_pow_eq_frobenius_orbit

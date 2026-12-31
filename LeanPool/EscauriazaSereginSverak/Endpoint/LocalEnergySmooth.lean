@@ -571,15 +571,11 @@ theorem smoothEnergyTestIntegrand_eq_base_add_totalDerivative
   have hviscFlux (j : Fin 3) :
       dirDeriv (fun y => velocitySq u y * dirDeriv ψ (spatialDir j) y)
           (spatialDir j) z =
-        dirDeriv (velocitySq u) (spatialDir j) z *
-            dirDeriv ψ (spatialDir j) z
-          + velocitySq u z *
+        dirDeriv (velocitySq u) (spatialDir j) z * dirDeriv ψ (spatialDir j) z + velocitySq u z *
             dirDeriv (fun y => dirDeriv ψ (spatialDir j) y) (spatialDir j) z := by
     exact dirDeriv_mul hq1 (dirDeriv_contDiff_one (f := ψ) hψ (spatialDir j))
       (spatialDir j) z
-  have hquad :
-      ∑ i : Fin 3, ∑ j : Fin 3,
-        u z i * u z j * (u z i * dirDeriv ψ (spatialDir j) z) =
+  have hquad : ∑ i : Fin 3, ∑ j : Fin 3, u z i * u z j * (u z i * dirDeriv ψ (spatialDir j) z) =
       velocitySq u z * (∑ j : Fin 3, u z j * dirDeriv ψ (spatialDir j) z) := by
     rw [smoothEnergy_cubic_velocity_term]
     simp only [velocitySq, pow_two]
@@ -589,9 +585,7 @@ theorem smoothEnergyTestIntegrand_eq_base_add_totalDerivative
     calc
       _ = ψ z * (2 * ∑ i : Fin 3, ∑ j : Fin 3, u z i * u z j * G z i j) := by ring
       _ = _ := congrArg (fun a : ℝ => ψ z * a) hconvAlg
-  have hviscG :
-      2 * ∑ i : Fin 3, ∑ j : Fin 3,
-          G z i j * (u z i * dirDeriv ψ (spatialDir j) z) =
+  have hviscG : 2 * ∑ i : Fin 3, ∑ j : Fin 3, G z i j * (u z i * dirDeriv ψ (spatialDir j) z) =
         ∑ j : Fin 3,
           dirDeriv (velocitySq u) (spatialDir j) z * dirDeriv ψ (spatialDir j) z := by
     calc
@@ -604,9 +598,7 @@ theorem smoothEnergyTestIntegrand_eq_base_add_totalDerivative
         apply Finset.sum_congr rfl
         intro i hi
         ring
-      _ = ∑ j : Fin 3,
-          (2 * ∑ i : Fin 3, u z i * G z i j) *
-            dirDeriv ψ (spatialDir j) z := by
+      _ = ∑ j : Fin 3, (2 * ∑ i : Fin 3, u z i * G z i j) * dirDeriv ψ (spatialDir j) z := by
         rw [Finset.mul_sum]
         apply Finset.sum_congr rfl
         intro j hj

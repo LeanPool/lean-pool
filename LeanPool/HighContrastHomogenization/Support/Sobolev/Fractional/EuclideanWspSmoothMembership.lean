@@ -248,7 +248,7 @@ difference kernel up to a constant. -/
 @[expose]
 public noncomputable def smoothWspLpMajorant {d : ℕ}
     (s : FractionalOrder) (p : FiniteLpExponent) : Vec d × Vec d → ℝ :=
-  fun z => ‖z.1 - z.2‖ ^ (1 - s.1 - (d : ℝ) / p.exponent.toReal)
+  fun z => ‖z.1 - z.2‖ ^ (1 - s.val - (d : ℝ) / p.exponent.toReal)
 
 private theorem memLp_smoothWspLpMajorant {d : ℕ} [NeZero d]
     (Q : TriadicCube d) (s : FractionalOrder) (p : FiniteLpExponent) :
@@ -262,7 +262,7 @@ private theorem memLp_smoothWspLpMajorant {d : ℕ} [NeZero d]
   rw [← integrable_norm_rpow_iff hmeas.aestronglyMeasurable
     (ne_of_gt (lt_trans zero_lt_one p.one_lt)) p.lt_top.ne]
   convert smoothWspPowerKernel_integrable_gagliardoCubeMeasure Q
-    (a := p.exponent.toReal * (1 - s.1)) (mul_pos hp (sub_pos.mpr s.2.2)) using 1
+    (a := p.exponent.toReal * (1 - s.val)) (mul_pos hp (sub_pos.mpr s.property.2)) using 1
   ext z
   simp only [smoothWspLpMajorant, Real.norm_eq_abs,
     abs_of_nonneg (Real.rpow_nonneg (norm_nonneg _) _)]
@@ -319,8 +319,8 @@ private theorem smoothTest_kernel_norm_le_lipschitz_majorant {d : ℕ}
   obtain ⟨L, hL, hLip⟩ := smoothTest_euclideanNorm_sub_le_lipschitz Q h
   refine ⟨L, hL, ?_⟩
   intro x hx y hy
-  let b : ℝ := s.1 + (d : ℝ) / p.exponent.toReal
-  have hb : 0 < b := add_pos_of_pos_of_nonneg s.2.1
+  let b : ℝ := s.val + (d : ℝ) / p.exponent.toReal
+  have hb : 0 < b := add_pos_of_pos_of_nonneg s.property.1
     (div_nonneg (Nat.cast_nonneg _) ENNReal.toReal_nonneg)
   by_cases hxy : x = y
   · subst y
@@ -339,20 +339,20 @@ private theorem smoothTest_kernel_norm_le_lipschitz_majorant {d : ℕ}
       mul_le_mul_of_nonneg_left (hLip x hx y hy)
         (Real.rpow_nonneg (euclideanDist_nonneg _ _) _)
     calc
-      euclideanDist x y ^ (-(s.1 + (d : ℝ) / p.exponent.toReal)) *
+      euclideanDist x y ^ (-(s.val + (d : ℝ) / p.exponent.toReal)) *
           euclideanNorm (h.toField x - h.toField y) =
           euclideanDist x y ^ (-b) * euclideanNorm (h.toField x - h.toField y) := by rfl
       _ ≤ euclideanDist x y ^ (-b) * (L * ‖x - y‖) := hfirst
       _ ≤ ‖x - y‖ ^ (-b) * (L * ‖x - y‖) :=
         mul_le_mul_of_nonneg_right hpow (mul_nonneg hL hdist.le)
-      _ = L * ‖x - y‖ ^ (1 - s.1 - (d : ℝ) / p.exponent.toReal) := by
+      _ = L * ‖x - y‖ ^ (1 - s.val - (d : ℝ) / p.exponent.toReal) := by
         calc
           ‖x - y‖ ^ (-b) * (L * ‖x - y‖) =
               L * (‖x - y‖ ^ (-b) * ‖x - y‖) := by ring
           _ = L * (‖x - y‖ ^ (-b) * ‖x - y‖ ^ (1 : ℝ)) := by
             rw [Real.rpow_one]
           _ = L * ‖x - y‖ ^ (-b + 1) := by rw [← Real.rpow_add hdist]
-          _ = L * ‖x - y‖ ^ (1 - s.1 - (d : ℝ) / p.exponent.toReal) := by
+          _ = L * ‖x - y‖ ^ (1 - s.val - (d : ℝ) / p.exponent.toReal) := by
             congr 2
             dsimp [b]
             ring

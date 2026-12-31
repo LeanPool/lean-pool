@@ -79,9 +79,10 @@ theorem d3s0_tails : d3s0f1.tail = fvK kindsGggp 0 ∧ d3s0f2.tail = fvK kindsGg
   decide +kernel
 
 theorem d3s0_ext (v : Fin 4) :
-    ((∃ t : Wick.FermionVertex kindsGggp, t.1 = v ∧ repD3Slot0.1.1 (.inr t) = .inl 0) ↔ v = 0) ∧
-    ((∃ a : Wick.PhotonSlot kindsGggp, a.1 = v ∧ repD3Slot0.1.2 (.inl 0) = .inr a) ↔ v = 1) ∧
-    ((∃ t : Wick.FermionVertex kindsGggp, t.1 = v ∧ repD3Slot0.1.1 (.inl 0) = .inr t) ↔ v = 2) := by
+    ((∃ t : Wick.FermionVertex kindsGggp, t.val = v ∧ repD3Slot0.val.1 (.inr t) = .inl 0) ↔ v = 0) ∧
+    ((∃ a : Wick.PhotonSlot kindsGggp, a.1 = v ∧ repD3Slot0.val.2 (.inl 0) = .inr a) ↔ v = 1) ∧
+    ((∃ t : Wick.FermionVertex kindsGggp, t.val = v ∧ repD3Slot0.val.1 (.inl 0) = .inr t) ↔ v =
+        2) := by
   revert v
   decide +kernel
 
@@ -114,25 +115,25 @@ theorem d3s0_isConserved {pOut pIn kIn : Fin 1 → Fin 4 → ℝ} (hmom : pOut 0
 theorem d3s0_cond (α β : Wick.FermionVertex kindsGggp → Fin 4) (lor : Wick.PhotonSlot kindsGggp →
   Fin 4)
     (αOut βIn μ : Fin 1 → Fin 4) :
-    ((∀ i t, repD3Slot0.1.1 (.inl i) = .inr t → α t = αOut i) ∧
-        (∀ t i, repD3Slot0.1.1 (.inr t) = .inl i → β t = βIn i) ∧
-        (∀ j a, repD3Slot0.1.2 (.inl j) = .inr a → lor a = μ j)) ↔
+    ((∀ i t, repD3Slot0.val.1 (.inl i) = .inr t → α t = αOut i) ∧
+        (∀ t i, repD3Slot0.val.1 (.inr t) = .inl i → β t = βIn i) ∧
+        (∀ j a, repD3Slot0.val.2 (.inl j) = .inr a → lor a = μ j)) ↔
       lor (psK kindsGggp 1 0) = μ 0 ∧ (α (fvK kindsGggp 2) = αOut 0 ∧ β (fvK kindsGggp 0) =
         βIn 0) := by
-  have h1 : ∀ t, repD3Slot0.1.1 (.inl 0) = .inr t ↔ t = fvK kindsGggp 2 := by decide +kernel
-  have h2 : ∀ t, repD3Slot0.1.1 (.inr t) = .inl 0 ↔ t = fvK kindsGggp 0 := by decide +kernel
-  have h3 : ∀ a, repD3Slot0.1.2 (.inl 0) = .inr a ↔ a = psK kindsGggp 1 0 := by decide +kernel
+  have h1 : ∀ t, repD3Slot0.val.1 (.inl 0) = .inr t ↔ t = fvK kindsGggp 2 := by decide +kernel
+  have h2 : ∀ t, repD3Slot0.val.1 (.inr t) = .inl 0 ↔ t = fvK kindsGggp 0 := by decide +kernel
+  have h3 : ∀ a, repD3Slot0.val.2 (.inl 0) = .inr a ↔ a = psK kindsGggp 1 0 := by decide +kernel
   simp only [Fin.forall_fin_one, h1, h2, h3, forall_eq]
   tauto
 
 /-- The momentum entering the `photonCt` vertex through its slot `0` (T₆). -/
 theorem d3s0_photonMomentum (kIn : Fin 1 → Fin 4 → ℝ) (k : Line repD3Slot0 → Fin 4 → ℝ) :
     photonMomentum₂ repD3Slot0 kIn k ⟨3, ⟨0, by decide⟩⟩ = k (.inr d3s0gA) := by
-  have hext : ¬ repD3Slot0.1.2 (.inl 0) = .inr ⟨3, ⟨0, by decide⟩⟩ := by decide +kernel
+  have hext : ¬ repD3Slot0.val.2 (.inl 0) = .inr ⟨3, ⟨0, by decide⟩⟩ := by decide +kernel
   have hA : d3s0gA.head = (⟨3, ⟨0, by decide⟩⟩ : Wick.PhotonSlot kindsGggp) := by decide +kernel
   have hB : d3s0gB.head = (⟨3, ⟨1, by decide⟩⟩ : Wick.PhotonSlot kindsGggp) := by decide +kernel
-  have hA' : d3s0gA.1 = (⟨0, ⟨0, by decide⟩⟩ : Wick.PhotonSlot kindsGggp) := rfl
-  have hB' : d3s0gB.1 = (⟨2, ⟨0, by decide⟩⟩ : Wick.PhotonSlot kindsGggp) := rfl
+  have hA' : d3s0gA.val = (⟨0, ⟨0, by decide⟩⟩ : Wick.PhotonSlot kindsGggp) := rfl
+  have hB' : d3s0gB.val = (⟨2, ⟨0, by decide⟩⟩ : Wick.PhotonSlot kindsGggp) := rfl
   unfold photonMomentum₂
   rw [Fin.sum_univ_one, ite_eq_right hext, sum_eq_of_two (by decide) d3s0_photonLine_cases, hA, hB,
     hA',
@@ -188,8 +189,9 @@ theorem d3s0_amplitude (P : Params) (pIn kIn : Fin 1 → Fin 4 → ℝ) (k : Lin
       vertexFactor_eq_of_gauge _ _ _ _ _ _ _ _ _ _ _ (show kindsGggp 2 = .gauge from rfl),
       vertexFactor_eq_of_photonCt _ _ _ _ _ _ _ _ _ _ _ (show kindsGggp 3 = .photonCt from rfl),
       d3s0_photonMomentum, t1, t2, t3, t4, ite_and_eq_mul]
-    simp only [show d3s0f1.1 = fvK kindsGggp 1 from rfl, show d3s0f2.1 = fvK kindsGggp 2 from rfl,
-      show d3s0gA.1 = psK kindsGggp 0 0 from rfl, show d3s0gB.1 =
+    simp only [show d3s0f1.val = fvK kindsGggp 1 from rfl,
+        show d3s0f2.val = fvK kindsGggp 2 from rfl,
+      show d3s0gA.val = psK kindsGggp 0 0 from rfl, show d3s0gB.val =
         psK kindsGggp 2 0 from rfl, psK, fvK,
       zeroFlavoring, Params.mass, Matrix.cons_val_zero, photonCtFactor]
     ring
@@ -278,9 +280,10 @@ theorem d3s1_tails : d3s1f1.tail = fvK kindsGggp 0 ∧ d3s1f2.tail = fvK kindsGg
   decide +kernel
 
 theorem d3s1_ext (v : Fin 4) :
-    ((∃ t : Wick.FermionVertex kindsGggp, t.1 = v ∧ repD3Slot1.1.1 (.inr t) = .inl 0) ↔ v = 0) ∧
-    ((∃ a : Wick.PhotonSlot kindsGggp, a.1 = v ∧ repD3Slot1.1.2 (.inl 0) = .inr a) ↔ v = 1) ∧
-    ((∃ t : Wick.FermionVertex kindsGggp, t.1 = v ∧ repD3Slot1.1.1 (.inl 0) = .inr t) ↔ v = 2) := by
+    ((∃ t : Wick.FermionVertex kindsGggp, t.val = v ∧ repD3Slot1.val.1 (.inr t) = .inl 0) ↔ v = 0) ∧
+    ((∃ a : Wick.PhotonSlot kindsGggp, a.1 = v ∧ repD3Slot1.val.2 (.inl 0) = .inr a) ↔ v = 1) ∧
+    ((∃ t : Wick.FermionVertex kindsGggp, t.val = v ∧ repD3Slot1.val.1 (.inl 0) = .inr t) ↔ v =
+        2) := by
   revert v
   decide +kernel
 
@@ -313,25 +316,25 @@ theorem d3s1_isConserved {pOut pIn kIn : Fin 1 → Fin 4 → ℝ} (hmom : pOut 0
 theorem d3s1_cond (α β : Wick.FermionVertex kindsGggp → Fin 4) (lor : Wick.PhotonSlot kindsGggp →
   Fin 4)
     (αOut βIn μ : Fin 1 → Fin 4) :
-    ((∀ i t, repD3Slot1.1.1 (.inl i) = .inr t → α t = αOut i) ∧
-        (∀ t i, repD3Slot1.1.1 (.inr t) = .inl i → β t = βIn i) ∧
-        (∀ j a, repD3Slot1.1.2 (.inl j) = .inr a → lor a = μ j)) ↔
+    ((∀ i t, repD3Slot1.val.1 (.inl i) = .inr t → α t = αOut i) ∧
+        (∀ t i, repD3Slot1.val.1 (.inr t) = .inl i → β t = βIn i) ∧
+        (∀ j a, repD3Slot1.val.2 (.inl j) = .inr a → lor a = μ j)) ↔
       lor (psK kindsGggp 1 0) = μ 0 ∧ (α (fvK kindsGggp 2) = αOut 0 ∧ β (fvK kindsGggp 0) =
         βIn 0) := by
-  have h1 : ∀ t, repD3Slot1.1.1 (.inl 0) = .inr t ↔ t = fvK kindsGggp 2 := by decide +kernel
-  have h2 : ∀ t, repD3Slot1.1.1 (.inr t) = .inl 0 ↔ t = fvK kindsGggp 0 := by decide +kernel
-  have h3 : ∀ a, repD3Slot1.1.2 (.inl 0) = .inr a ↔ a = psK kindsGggp 1 0 := by decide +kernel
+  have h1 : ∀ t, repD3Slot1.val.1 (.inl 0) = .inr t ↔ t = fvK kindsGggp 2 := by decide +kernel
+  have h2 : ∀ t, repD3Slot1.val.1 (.inr t) = .inl 0 ↔ t = fvK kindsGggp 0 := by decide +kernel
+  have h3 : ∀ a, repD3Slot1.val.2 (.inl 0) = .inr a ↔ a = psK kindsGggp 1 0 := by decide +kernel
   simp only [Fin.forall_fin_one, h1, h2, h3, forall_eq]
   tauto
 
 /-- The momentum entering the `photonCt` vertex through its slot `0` (T₆). -/
 theorem d3s1_photonMomentum (kIn : Fin 1 → Fin 4 → ℝ) (k : Line repD3Slot1 → Fin 4 → ℝ) :
     photonMomentum₂ repD3Slot1 kIn k ⟨3, ⟨0, by decide⟩⟩ = k (.inr d3s1gB) := by
-  have hext : ¬ repD3Slot1.1.2 (.inl 0) = .inr ⟨3, ⟨0, by decide⟩⟩ := by decide +kernel
+  have hext : ¬ repD3Slot1.val.2 (.inl 0) = .inr ⟨3, ⟨0, by decide⟩⟩ := by decide +kernel
   have hA : d3s1gA.head = (⟨3, ⟨1, by decide⟩⟩ : Wick.PhotonSlot kindsGggp) := by decide +kernel
   have hB : d3s1gB.head = (⟨3, ⟨0, by decide⟩⟩ : Wick.PhotonSlot kindsGggp) := by decide +kernel
-  have hA' : d3s1gA.1 = (⟨0, ⟨0, by decide⟩⟩ : Wick.PhotonSlot kindsGggp) := rfl
-  have hB' : d3s1gB.1 = (⟨2, ⟨0, by decide⟩⟩ : Wick.PhotonSlot kindsGggp) := rfl
+  have hA' : d3s1gA.val = (⟨0, ⟨0, by decide⟩⟩ : Wick.PhotonSlot kindsGggp) := rfl
+  have hB' : d3s1gB.val = (⟨2, ⟨0, by decide⟩⟩ : Wick.PhotonSlot kindsGggp) := rfl
   unfold photonMomentum₂
   rw [Fin.sum_univ_one, ite_eq_right hext, sum_eq_of_two (by decide) d3s1_photonLine_cases, hA, hB,
     hA',
@@ -387,8 +390,9 @@ theorem d3s1_amplitude (P : Params) (pIn kIn : Fin 1 → Fin 4 → ℝ) (k : Lin
       vertexFactor_eq_of_gauge _ _ _ _ _ _ _ _ _ _ _ (show kindsGggp 2 = .gauge from rfl),
       vertexFactor_eq_of_photonCt _ _ _ _ _ _ _ _ _ _ _ (show kindsGggp 3 = .photonCt from rfl),
       d3s1_photonMomentum, t1, t2, t3, t4, ite_and_eq_mul]
-    simp only [show d3s1f1.1 = fvK kindsGggp 1 from rfl, show d3s1f2.1 = fvK kindsGggp 2 from rfl,
-      show d3s1gA.1 = psK kindsGggp 0 0 from rfl, show d3s1gB.1 =
+    simp only [show d3s1f1.val = fvK kindsGggp 1 from rfl,
+        show d3s1f2.val = fvK kindsGggp 2 from rfl,
+      show d3s1gA.val = psK kindsGggp 0 0 from rfl, show d3s1gB.val =
         psK kindsGggp 2 0 from rfl, psK, fvK,
       zeroFlavoring, Params.mass, Matrix.cons_val_zero, photonCtFactor]
     ring

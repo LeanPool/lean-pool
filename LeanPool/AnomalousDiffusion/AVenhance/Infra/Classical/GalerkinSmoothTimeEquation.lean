@@ -1155,7 +1155,7 @@ theorem GalerkinSmoothTimeEquation.classicalGalerkinWordFourierSeries_toLp
       simp [g, classicalGalerkinWordFourierJointTerm, smul_eq_mul]
     ext x
     calc
-      (∑' k, g k) x = ∑' k, g k x := (ContinuousMap.tsum_apply hg x).symm
+      (∑' k, g k) x = ∑' k, g k x := tsum_apply hg x
       _ = ∑' k, classicalGalerkinWordFourierJointTerm φ hφ κ hκ F hF hFper
           θ₀ hθ₀ hθ₀per w k (t, x) := by
         apply tsum_congr
@@ -1164,7 +1164,7 @@ theorem GalerkinSmoothTimeEquation.classicalGalerkinWordFourierSeries_toLp
         rfl
       _ = (classicalGalerkinWordFourierContinuousPath φ hφ κ hκ F hF hFper
           θ₀ hθ₀ hθ₀per w) (t, x) :=
-        ContinuousMap.tsum_apply hterms (t, x)
+        (tsum_apply hterms (t, x)).symm
       _ = _ := rfl
   change ContinuousMap.toLp 2 (volume : Measure Torus) ℂ
     ((classicalGalerkinWordFourierContinuousPath φ hφ κ hκ F hF hFper

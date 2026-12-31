@@ -127,7 +127,7 @@ private theorem match_exit_sq_of_useful (F : Measure ℝ≥0) [IsProbabilityMeas
   obtain ⟨C, hC, hmom⟩ := match_regFlat_moments_of_useful F hU P hP μ hμ 2 (by norm_num)
   obtain ⟨D, hD, hscale⟩ := profileCost_scaleR_one_upper μ
   obtain ⟨κ, hκ, htilt⟩ := exists_abs_deriv_slopeCost_le_of_useful F hU P hP μ hμ (5 / 4)
-  let V := |slopeCost μ 0| + (5 / 2) * μ.1 (pt2 0 1)
+  let V := |slopeCost μ 0| + (5 / 2) * μ.val (pt2 0 1)
   refine ⟨2 * (V ^ 2 + C * D ^ 2), by positivity, fun s hs t ht => ?_⟩
   let q := deriv (slopeCost μ) t
   let g (ω : Config 1) := (regFlat μ t q 0 s 0 ω).toReal

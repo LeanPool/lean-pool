@@ -68,14 +68,14 @@ theorem pseudoInvOU_wienerChaosProj (n : ℕ) (F : Lp ℝ 2 γ^[ι]) :
   by_cases hn : n = 0
   · subst hn
     rw [ite_eq_left rfl, gaussianHermitePiBasis_repr_pseudoInvOU,
-      gaussianHermitePiBasis_repr_wienerChaosProj, map_zero, lp.coeFn_zero, Pi.zero_apply]
+      gaussianHermitePiBasis_repr_wienerChaosProj, map_zero, FunLike.coe_zero, Pi.zero_apply]
     by_cases h0 : multiIndexDeg a = 0
     · rw [ite_eq_left h0]
     · have ha : a ∉ multiIndexFiber ι 0 := by
         rw [mem_multiIndexFiber_iff, ← multiIndexDeg_apply]; exact h0
       rw [ite_eq_right h0, ite_eq_right ha, mul_zero]
   · rw [ite_eq_right hn, gaussianHermitePiBasis_repr_pseudoInvOU,
-      gaussianHermitePiBasis_repr_wienerChaosProj, map_smul, lp.coeFn_smul, Pi.smul_apply,
+      gaussianHermitePiBasis_repr_wienerChaosProj, map_smul, FunLike.coe_smul, Pi.smul_apply,
       smul_eq_mul, gaussianHermitePiBasis_repr_wienerChaosProj]
     by_cases ha : a ∈ multiIndexFiber ι n
     · have hdeg : multiIndexDeg a = n := by
@@ -96,7 +96,7 @@ private lemma summable_degree_mul_norm_repr_pseudoInvOU_sq (F : Lp ℝ 2 γ^[ι]
         ‖(TauCeti.gaussianHermitePiBasis ℝ ι).repr (pseudoInvOU ι F) a‖ ^ 2) := by
   let B := TauCeti.gaussianHermitePiBasis ℝ ι
   have hparseval : Summable (fun a : ι → ℕ ↦ ‖B.repr F a‖ ^ 2) := by
-    simpa only [B.repr_apply_apply] using (B.hasSum_norm_sq_inner F).summable
+    simpa only [B.repr_apply_apply] using (B.hasSum_norm_inner_sq F).summable
   refine Summable.of_nonneg_of_le (fun _ ↦ by positivity) (fun a ↦ ?_) hparseval
   dsimp only [B]
   rw [gaussianHermitePiBasis_repr_pseudoInvOU]

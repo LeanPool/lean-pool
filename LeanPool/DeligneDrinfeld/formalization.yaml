@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: The Deligne–Drinfeld conjecture
+  description: >-
+    The rational solutions of antisymmetry, the three-term equation and the four-strand
+    pentagon in the free Lie algebra on two generators form, under the Ihara bracket, a free Lie
+    algebra with one generator in each odd weight 3, 5, 7, and so on, compatibly with the
+    completions by weight.
+  authors:
+  - OpenAI
+  license: Apache-2.0
+classification:
+  msc2020:
+  - 17B01
+  - 17B70
+  - 11M32
+sources:
+- title: The Deligne–Drinfeld conjecture
+  relationship: formalizes
+  note: The regularized-transport proposition and the graph-complex consequences are not
+    formalized (lean/docs/008.md).
+  id: https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Deligne-Drinfeld-conjecture-September-23-2026/paper.pdf
+related_formalizations:
+- name: openai/math
+  id: https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/docs/008.md
+  relationship: adapts
+  note: 'Source revision recorded on import: 25d68c071b4859f800ddbe07a3d51f37830104d2.'
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+  - declaration: DeligneDrinfeld.main
+automation:
+  methods:
+  - method: other
+  notes: 'Lean Pool records the proofs as predominantly AI-generated. Upstream automation
+    credits: OpenAI. The port to Lean 4.36.0 was written with an AI system.'
+review:
+  status: 'Lean Pool: verified'
+  notes: Status recorded in the Lean Pool project card.

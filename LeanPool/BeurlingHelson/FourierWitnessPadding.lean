@@ -264,13 +264,13 @@ theorem complete_compression_step (ν : Measure ℝ) [IsFiniteMeasure ν] (U : �
   let _ : Fintype α:=fα
   let _ : Fintype β:=fβ
   let A:=LevelIndex L old
-  have hall (j : A):∃ (p : α→ℝ) (q : α→β→ℝ) (s : α→β→ℝ), RowWitness ν M c (L.get j.1) p q s :=
+  have hall (j : A):∃ (p : α→ℝ) (q : α→β→ℝ) (s : α→β→ℝ), RowWitness ν M c (L.get j.val) p q s :=
     hRows _ (List.get_mem _ _)
   choose p q s hRow using hall
   have hr (j : A) : relWeakComplex ν (p j) (fun t x=>‖witnessMean (q j t) (s j t) x‖^2) M
       (m8theta M c*(old:ℝ)*m8eta M):=by
     have h:=(hRow j).rel
-    rw [j.2] at h
+    rw [j.property] at h
     exact h
   obtain ⟨T,hT,hT20,hfrac,hjump,heG,hLG,hCounts,hmono,hMean,hRel,hStrong⟩:=
     actual_list_compression ν U M c γ L old R p q s hM hν hc hc1 hUm hUb hL hsize hCount hRoom

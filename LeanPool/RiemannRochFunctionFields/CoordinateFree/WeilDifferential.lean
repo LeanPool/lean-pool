@@ -193,18 +193,18 @@ noncomputable def differentialSpaceEquivChart (D : Divisor k K) :
     differentialSpace (k := k) (K := K) D ≃ₗ[k]
       Chart.WeilDifferential.differentialSpace
         ((divisorEquivChart k K).symm D) where
-  toFun phi := ⟨adeleDualEquivChart (k := k) (K := K) phi.1, by
+  toFun phi := ⟨adeleDualEquivChart (k := k) (K := K) phi.val, by
     intro a ha
-    apply phi.2 ((adeleEquivChart k K).symm a)
+    apply phi.property ((adeleEquivChart k K).symm a)
     exact (mem_adeleFilt_add_diagonal_equivChart k K D _).mp (by simpa using ha)⟩
-  invFun phi := ⟨(adeleDualEquivChart (k := k) (K := K)).symm phi.1, by
+  invFun phi := ⟨(adeleDualEquivChart (k := k) (K := K)).symm phi.val, by
     intro a ha
-    apply phi.2 (adeleEquivChart k K a)
+    apply phi.property (adeleEquivChart k K a)
     exact (mem_adeleFilt_add_diagonal_equivChart k K D a).mpr ha⟩
   left_inv phi := Subtype.ext
-    ((adeleDualEquivChart (k := k) (K := K)).symm_apply_apply phi.1)
+    ((adeleDualEquivChart (k := k) (K := K)).symm_apply_apply phi.val)
   right_inv phi := Subtype.ext
-    ((adeleDualEquivChart (k := k) (K := K)).apply_symm_apply phi.1)
+    ((adeleDualEquivChart (k := k) (K := K)).apply_symm_apply phi.val)
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 

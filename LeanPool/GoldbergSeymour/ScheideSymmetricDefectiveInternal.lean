@@ -34,7 +34,7 @@ theorem ScheideSymmetricDefectiveInternal {V E : Type*}
     (d : {delta // delta ∈ DefectiveColors G phi (TreeSequenceVertexSet T)})
     (R : ScheideReplacementData G k e0 phi T C D d) :
     (∃ f : E,
-        phi f = some d.1 ∧
+        phi f = some d.val ∧
           G.ends f =
             s(C.blockVertex (D.gammaIndex d) 0, C.blockVertex (D.gammaIndex d) 1)) ∧
       ∃ f : E, phi f = some (C.gamma (D.gammaIndex d)) ∧ G.ends f = s(R.u1, R.u2) := by
@@ -50,7 +50,7 @@ theorem ScheideSymmetricDefectiveInternal {V E : Type*}
       beta v z p (by simpa [X, Z, ug0, ug1] using hvZ)
       hbetaMissing hbetaFree hbetaGamma hp
   have hBoundaryAvoid :
-    ∀ f : E, f ∈ BoundaryColorEdges G phi X d.1 →
+    ∀ f : E, f ∈ BoundaryColorEdges G phi X d.val →
     ∀ j : Fin 2, ¬ Incident G (C.blockVertex (D.gammaIndex d) j) f := by
     simpa only [X] using hOriginalAvoid.2
   have horder := ScheideGlobalMaximumOrder G k e0 phi T C.globally_maximum
@@ -61,22 +61,22 @@ theorem ScheideSymmetricDefectiveInternal {V E : Type*}
     change C.blockVertex (D.gammaIndex d) 0 ∈ TreeSequenceVertexSet T
     rw [← C.block_vertex_position (D.gammaIndex d) (0 : Fin 2)]
     simp [TreeSequenceVertexSet]
-  have hdcard : 2 ≤ (BoundaryColorEdges G phi X d.1).card := by
-    have hd := (Finset.mem_filter.mp d.2).2
+  have hdcard : 2 ≤ (BoundaryColorEdges G phi X d.val).card := by
+    have hd := (Finset.mem_filter.mp d.property).2
     simpa only [DefectiveColor, X] using hd
-  have hdnonempty : (BoundaryColorEdges G phi X d.1).Nonempty :=
+  have hdnonempty : (BoundaryColorEdges G phi X d.val).Nonempty :=
     Finset.card_pos.mp (lt_of_lt_of_le Nat.zero_lt_two hdcard)
   obtain ⟨b, hb⟩ := hdnonempty
   have hbBoundary : b ∈ BoundaryEdges G X :=
     (Finset.mem_filter.mp hb).1
-  have hbColor : phi b = some d.1 :=
+  have hbColor : phi b = some d.val :=
     (Finset.mem_filter.mp hb).2
-  have hdeltaNotMissing : d.1 ∉ MissingColors G phi ug0 :=
+  have hdeltaNotMissing : d.val ∉ MissingColors G phi ug0 :=
     hclosed hbBoundary hug0X hbColor
-  have hdeltaPresent : d.1 ∈ PresentColors G phi ug0 := by
+  have hdeltaPresent : d.val ∈ PresentColors G phi ug0 := by
     simpa [MissingColors] using hdeltaNotMissing
   obtain ⟨fDelta, hfDeltaIncident, hfDeltaColor⟩ :
-      ∃ f : E, Incident G ug0 f ∧ phi f = some d.1 := by
+      ∃ f : E, Incident G ug0 f ∧ phi f = some d.val := by
     simpa [PresentColors] using hdeltaPresent
   obtain ⟨wDelta, hfDeltaEnds⟩ := Sym2.mem_iff_exists.mp hfDeltaIncident
   have hwDeltaNe : wDelta ≠ ug0 := by
@@ -87,7 +87,7 @@ theorem ScheideSymmetricDefectiveInternal {V E : Type*}
     have hfBoundary : fDelta ∈ BoundaryEdges G X := by
       simp only [BoundaryEdges, Finset.mem_filter, Finset.mem_univ, true_and]
       exact ⟨ug0, hug0X, wDelta, hw, hfDeltaEnds⟩
-    have hfColorBoundary : fDelta ∈ BoundaryColorEdges G phi X d.1 := by
+    have hfColorBoundary : fDelta ∈ BoundaryColorEdges G phi X d.val := by
       simp only [BoundaryColorEdges, Finset.mem_filter]
       exact ⟨hfBoundary, hfDeltaColor⟩
     exact (hBoundaryAvoid fDelta hfColorBoundary (0 : Fin 2))
@@ -109,13 +109,13 @@ theorem ScheideSymmetricDefectiveInternal {V E : Type*}
     rcases hwDeltaPair with heq | heq
     · exact False.elim (hwDeltaNe heq)
     · exact heq
-  have hfirst : ∃ f : E, phi f = some d.1 ∧
+  have hfirst : ∃ f : E, phi f = some d.val ∧
       G.ends f = s(C.blockVertex (D.gammaIndex d) 0,
         C.blockVertex (D.gammaIndex d) 1) := by
     refine ⟨fDelta, hfDeltaColor, ?_⟩
     simpa [ug0, ug1, hwDeltaEq] using hfDeltaEnds
   let gamma := C.gamma (D.gammaIndex d)
-  let phiD := TwoColorComponentSwap G phi gamma d.1 (Sum.inl (D.v0 d))
+  let phiD := TwoColorComponentSwap G phi gamma d.val (Sum.inl (D.v0 d))
   let XD := TreeSequenceVertexSet R.replacementTree
   obtain ⟨betaD, vD, zD, pD, hvDZ, hbetaDMissing, hbetaDOldMissing,
       hbetaDFree, hbetaDDelta, hbetaDGamma, hpD⟩ :=
@@ -200,7 +200,7 @@ theorem ScheideSymmetricDefectiveInternal {V E : Type*}
   have hfGammaOriginal : phi fGamma = some gamma := by
     have hfixed := ScheideReplacementPairFixed G k e0 phi T C D d R
       fGamma (Or.inl hfGammaIncident)
-    change TwoColorComponentSwap G phi (C.gamma (D.gammaIndex d)) d.1
+    change TwoColorComponentSwap G phi (C.gamma (D.gammaIndex d)) d.val
       (Sum.inl (D.v0 d)) fGamma =
         some (C.gamma (D.gammaIndex d)) at hfGammaColor
     rw [hfixed] at hfGammaColor

@@ -318,11 +318,11 @@ theorem General.infra_78s_eb_covBy (hρ : ℵ₀ ≤ ρ) (i : (Order.succ ρ).or
   apply exists_covBy_of_wellFoundedLT
   intro hmax
   have hlim := Cardinal.isSuccLimit_ord (hρ.trans (Order.le_succ ρ))
-  have h1 : Order.succ (Ordinal.ToType.toOrd i).1 < (Order.succ ρ).ord :=
-    hlim.succ_lt (Ordinal.ToType.toOrd i).2
+  have h1 : Order.succ (Ordinal.ToType.toOrd i).val < (Order.succ ρ).ord :=
+    hlim.succ_lt (Ordinal.ToType.toOrd i).property
   let b : (Order.succ ρ).ord.ToType := Ordinal.ToType.mk ⟨_, h1⟩
   have hib : Ordinal.ToType.mk (Ordinal.ToType.toOrd i) < b :=
-    Ordinal.ToType.mk.lt_iff_lt.2 (Order.lt_succ (Ordinal.ToType.toOrd i).1)
+    Ordinal.ToType.mk.lt_iff_lt.2 (Order.lt_succ (Ordinal.ToType.toOrd i).val)
   rw [Ordinal.ToType.mk.apply_symm_apply] at hib
   exact (not_le.2 hib) (hmax hib.le)
 
@@ -333,14 +333,16 @@ noncomputable def General.chainOf78 {k : (Order.succ ρ).ord.ToType}
     (hA : ∀ i j, i ≤ j → (mf i j).Arr (cf i) (cf j))
     (hC : ∀ i j l, i ≤ j → j ≤ l → mf i l = General.Mor78.comp (mf i j) (mf j l)) :
     General.StageChain78 W hμ hκ X p seq ρ {a // a < k} where
-  st a := cf ⟨a.1, a.2⟩
-  arr a b h := (mf ⟨a.1, a.2⟩ ⟨b.1, b.2⟩).eval (hA _ _ h)
+  st a := cf ⟨a.val, a.property⟩
+  arr a b h := (mf ⟨a.val, a.property⟩ ⟨b.val, b.property⟩).eval (hA _ _ h)
   compX a b c h1 h2 := (congrArg General.StageArr78.fX
-    ((General.Mor78.eval_congr (hC ⟨a.1, a.2⟩ ⟨b.1, b.2⟩ ⟨c.1, c.2⟩ h1 h2) _
+    ((General.Mor78.eval_congr (hC ⟨a.val, a.property⟩ ⟨b.val, b.property⟩
+      ⟨c.val, c.property⟩ h1 h2) _
       (General.Mor78.arr_comp (hA _ _ h1) (hA _ _ h2))).trans
       (General.Mor78.eval_comp (hA _ _ h1) (hA _ _ h2) _))).symm
   compY a b c h1 h2 := (congrArg General.StageArr78.fY
-    ((General.Mor78.eval_congr (hC ⟨a.1, a.2⟩ ⟨b.1, b.2⟩ ⟨c.1, c.2⟩ h1 h2) _
+    ((General.Mor78.eval_congr (hC ⟨a.val, a.property⟩ ⟨b.val, b.property⟩
+      ⟨c.val, c.property⟩ h1 h2) _
       (General.Mor78.arr_comp (hA _ _ h1) (hA _ _ h2))).trans
       (General.Mor78.eval_comp (hA _ _ h1) (hA _ _ h2) _))).symm
 
@@ -368,7 +370,7 @@ noncomputable def General.lop78 (s0 : General.Stage78 W hμ hκ X p seq ρ)
     (Classical.choose (hlim k h.1 (General.chainOf78 cf mf h.2.1 h.2.2)),
       fun j => .arr (cf j) _
         (Classical.choose (Classical.choose_spec (hlim k h.1 (General.chainOf78 cf mf h.2.1 h.2.2)))
-          ⟨j.1, j.2⟩))
+          ⟨j.val, j.property⟩))
   else (s0, fun _ => .junk)
 
 theorem General.lop78_spec (s0 : General.Stage78 W hμ hκ X p seq ρ)
@@ -382,7 +384,7 @@ theorem General.lop78_spec (s0 : General.Stage78 W hμ hκ X p seq ρ)
     (hC : ∀ i j l, i ≤ j → j ≤ l → mf i l = General.Mor78.comp (mf i j) (mf j l)) :
     ∃ u, ∃ g : ∀ a, General.StageArr78 ((General.chainOf78 cf mf hA hC).st a) u,
       General.IsUnion78 (General.chainOf78 cf mf hA hC) u g ∧
-      General.lop78 s0 hlim k cf mf = (u, fun j => .arr (cf j) u (g ⟨j.1, j.2⟩)) := by
+      General.lop78 s0 hlim k cf mf = (u, fun j => .arr (cf j) u (g ⟨j.val, j.property⟩)) := by
   unfold General.lop78
   split_ifs with h
   · exact ⟨_, _, Classical.choose_spec (Classical.choose_spec
@@ -433,12 +435,13 @@ theorem infra_78s_eb_engine (hρ : ℵ₀ ≤ ρ) (s0 : General.Stage78 W hμ h�
       obtain ⟨u, g, hU, hl⟩ := General.lop78_spec s0 hlim hk cf mf hA hC
       rw [hl]
       refine ⟨fun j => ⟨rfl, rfl⟩, fun i j hij => ?_⟩
-      change General.Mor78.comp (mf i j) (.arr (cf j) u (g ⟨j.1, j.2⟩)) =
-        .arr (cf i) u (g ⟨i.1, i.2⟩)
-      refine (General.Mor78.comp_arr (t := cf j) (g ⟨j.1, j.2⟩) (hA i j hij)).trans ?_
+      change General.Mor78.comp (mf i j) (.arr (cf j) u (g ⟨j.val, j.property⟩)) =
+        .arr (cf i) u (g ⟨i.val, i.property⟩)
+      refine (General.Mor78.comp_arr (t := cf j) (g ⟨j.val, j.property⟩) (hA i j hij)).trans ?_
       congr 1
-      exact General.StageArr78.ext' (hU.1 ⟨i.1, i.2⟩ ⟨j.1, j.2⟩ hij) (hU.2.1 ⟨i.1, i.2⟩ ⟨j.1,
-        j.2⟩ hij))
+      exact General.StageArr78.ext' (hU.1 ⟨i.val, i.property⟩ ⟨j.val, j.property⟩ hij)
+        (hU.2.1 ⟨i.val, i.property⟩ ⟨j.val,
+        j.property⟩ hij))
   obtain ⟨law1, law2, law3⟩ := hE
   set c := infra78EngineObj s0 General.Mor78.idm General.Mor78.comp
     (General.sop78 Succ hsucc) (General.lop78 s0 hlim) with hc
@@ -455,22 +458,24 @@ theorem infra_78s_eb_engine (hρ : ℵ₀ ≤ ρ) (s0 : General.Stage78 W hμ h�
     change General.Mor78.comp (m i i) _ = _
     rw [law2]; rfl
   have F3 : ∀ i (hi : Order.IsSuccLimit i), General.IsUnion78
-      (General.chainOf78 (k := i) (fun j => c j.1) (fun a b => m a.1 b.1)
-        (fun a b h => law1 a.1 b.1 h) (fun a b l h1 h2 => law3 a.1 b.1 l.1 h1 h2))
-      (c i) (fun a => (m a.1 i).eval (law1 a.1 i a.2.le)) := by
+      (General.chainOf78 (k := i) (fun j => c j.val) (fun a b => m a.val b.val)
+        (fun a b h => law1 a.val b.val h) (fun a b l h1 h2 => law3 a.val b.val l.val h1 h2))
+      (c i) (fun a => (m a.val i).eval (law1 a.val i a.property.le)) := by
     intro i hi
     obtain ⟨hci, hmi⟩ := infra_78_engine_lim_eq s0 General.Mor78.idm General.Mor78.comp
       (General.sop78 Succ hsucc) (General.lop78 s0 hlim) hi.not_isMin
       (fun ⟨β, hβ⟩ => hi.isSuccPrelimit β hβ)
-    obtain ⟨u, g, hU, hl⟩ := General.lop78_spec s0 hlim hi (fun j => c j.1) (fun a b => m a.1 b.1)
-      (fun a b h => law1 a.1 b.1 h) (fun a b l h1 h2 => law3 a.1 b.1 l.1 h1 h2)
-    refine General.Mor78.union_transport _ u g hU (c i) (fun a => m a.1 i)
-      (fun a => law1 a.1 i a.2.le) ?_ ?_
+    obtain ⟨u, g, hU, hl⟩ :=
+      General.lop78_spec s0 hlim hi (fun j => c j.val) (fun a b => m a.val b.val)
+      (fun a b h => law1 a.val b.val h) (fun a b l h1 h2 => law3 a.val b.val l.val h1 h2)
+    refine General.Mor78.union_transport _ u g hU (c i) (fun a => m a.val i)
+      (fun a => law1 a.val i a.property.le) ?_ ?_
     · exact hci.trans (congrArg Prod.fst hl)
     · intro a
-      refine (hmi a.1).trans ?_
-      simp only [a.2, ↓reduceDIte]
-      change (General.lop78 s0 hlim i (fun j => c j.1) (fun a b => m a.1 b.1)).2 ⟨a.1, a.2⟩ = _
+      refine (hmi a.val).trans ?_
+      simp only [a.property, ↓reduceDIte]
+      change (General.lop78 s0 hlim i (fun j => c j.val) (fun a b => m a.val b.val)).2
+        ⟨a.val, a.property⟩ = _
       rw [hl]; rfl
   refine ⟨{
     Xs := fun i => (c i).Xo
@@ -510,16 +515,16 @@ theorem infra_78s_eb_engine (hρ : ℵ₀ ≤ ρ) (s0 : General.Stage78 W hμ h�
     b_mem := fun i => (c i).b_mem
     contX := fun i hi x => by
       obtain ⟨a, y, hy⟩ := (F3 i hi).2.2.1 x
-      exact ⟨a.1, a.2, y, hy⟩
+      exact ⟨a.val, a.property, y, hy⟩
     contY := fun i hi x => by
       obtain ⟨a, y, hy⟩ := (F3 i hi).2.2.2.1 x
-      exact ⟨a.1, a.2, y, hy⟩
+      exact ⟨a.val, a.property, y, hy⟩
     R_cont := fun i hi x hx => by
       obtain ⟨a, y, hyR, hy⟩ := (F3 i hi).2.2.2.2.1 x hx
-      exact ⟨a.1, a.2, y, hyR, hy⟩
+      exact ⟨a.val, a.property, y, hyR, hy⟩
     S_cont := fun i hi x hx => by
       obtain ⟨a, y, hyR, hy⟩ := (F3 i hi).2.2.2.2.2 x hx
-      exact ⟨a.1, a.2, y, hyR, hy⟩
+      exact ⟨a.val, a.property, y, hyR, hy⟩
     mark_type := fun i => (c i).mark_type
     inv5 := fun i => (c i).inv5 }, fun i k hk => F2 i k hk, General.infra_78s_eb_covBy hρ⟩
 

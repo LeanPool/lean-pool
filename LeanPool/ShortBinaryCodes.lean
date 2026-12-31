@@ -34,6 +34,7 @@ public import LeanPool.ShortBinaryCodes.MissedSolution
 public import LeanPool.ShortBinaryCodes.GeometrySolution
 public import LeanPool.ShortBinaryCodes.RecoverySolution
 public import LeanPool.ShortBinaryCodes.RanksSolution
+public import LeanPool.ShortBinaryCodes.Edge32
 public import LeanPool.ShortBinaryCodes.ExactRange
 public import LeanPool.ShortBinaryCodes.Vacuity
 
@@ -172,6 +173,7 @@ Main declarations: `LeanPool.ShortBinaryCodes.General.square_bound`,
   `LeanPool.ShortBinaryCodes.Ranks.restrict_rank`, `LeanPool.ShortBinaryCodes.Ranks.spectrum32`,
   `LeanPool.ShortBinaryCodes.Ranks.threshold32`, `LeanPool.ShortBinaryCodes.Ranks.spectrum31`,
   `LeanPool.ShortBinaryCodes.Ranks.extremal31`,
+  `LeanPool.ShortBinaryCodes.General.Edge32.collision`,
   `LeanPool.ShortBinaryCodes.General.dimension_obstruction`,
   `LeanPool.ShortBinaryCodes.General.cubic_divisibility`,
   `LeanPool.ShortBinaryCodes.General.length32`, `LeanPool.ShortBinaryCodes.General.length40`,

@@ -38,7 +38,7 @@ theorem qSet_countable (a b : ℝ≥0) : (qSet a b).Countable := by
   refine Set.Countable.union ?_ (Set.countable_singleton b)
   refine (Set.countable_range (fun r : ℚ => Real.toNNReal r)).mono ?_
   rintro q ⟨-, -, r, hr⟩
-  exact ⟨r, by rw [← NNReal.coe_inj, Real.coe_toNNReal _ (by rw [← hr]; exact q.2), hr]⟩
+  exact ⟨r, by rw [← NNReal.coe_inj, Real.coe_toNNReal _ (by rw [← hr]; exact q.val_nonneg), hr]⟩
 
 theorem mem_qSet_Icc {a b q : ℝ≥0} (hab : a ≤ b) (hq : q ∈ qSet a b) : a ≤ q ∧ q ≤ b := by
   rcases hq with ⟨h1, h2, -⟩ | rfl
@@ -54,7 +54,7 @@ theorem exists_qSet {x : ℝ≥0 → Fin d → ℤ} (hx : IsRCPath x) {a b s : �
   · obtain ⟨u, hu, hsub⟩ := mem_nhdsGE_iff_exists_Ico_subset.1 (hx s)
     have hsu : (s : ℝ) < min (u : ℝ) b := lt_min (by exact_mod_cast hu) (by exact_mod_cast hlt)
     obtain ⟨r, hr1, hr2⟩ := exists_rat_btwn hsu
-    have hr0 : (0 : ℝ) ≤ r := le_trans s.2 hr1.le
+    have hr0 : (0 : ℝ) ≤ r := le_trans s.val_nonneg hr1.le
     refine ⟨Real.toNNReal r, Or.inl ⟨?_, ?_, r, ?_⟩, ?_⟩
     · rw [← NNReal.coe_le_coe, Real.coe_toNNReal _ hr0]
       exact (by exact_mod_cast ha : (a : ℝ) ≤ s).trans hr1.le

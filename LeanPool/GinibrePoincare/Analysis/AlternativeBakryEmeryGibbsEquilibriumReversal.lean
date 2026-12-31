@@ -81,7 +81,7 @@ theorem bakryEmeryGibbsEquilibriumWeightedPathLaw_reverse {Ω : Type*} [Measurab
     (B : (Fin n × Fin 2) → ℝ≥0 → Ω → ℝ) (hB : ∀ i, IsBrownianReal (B i) P)
     (hiB : iIndepFun (fun i ω t => B i t ω) P) (T : ℝ≥0) (hT : 0 < T) :
     (bakryEmeryGibbsEquilibriumWeightedPathLaw W hW κ hκ hc T P B).map
-      (fun x => x.comp (ginibreHamiltonianCompactReverseTime T T.property)) =
+      (fun x => x.comp (ginibreHamiltonianCompactReverseTime T T.val_nonneg)) =
     bakryEmeryGibbsEquilibriumWeightedPathLaw W hW κ hκ hc T P B := by
   let γ := Measure.pi (fun _ : Fin n × Fin 2 => gaussianReal 0 (1/2))
   let ν := γ.prod P
@@ -116,10 +116,10 @@ theorem bakryEmeryGibbsEquilibriumWeightedPathLaw_endpoint {Ω : Type*} [Measura
     (B : (Fin n × Fin 2) → ℝ≥0 → Ω → ℝ) (hB : ∀ i, IsBrownianReal (B i) P)
     (hiB : iIndepFun (fun i ω t => B i t ω) P) (T : ℝ≥0) (hT : 0 < T) :
     (bakryEmeryGibbsEquilibriumWeightedPathLaw W hW κ hκ hc T P B).map
-      (fun x => x ⟨T, T.property, le_rfl⟩) =
+      (fun x => x ⟨T, T.val_nonneg, le_rfl⟩) =
     (bakryEmeryGibbsEquilibriumWeightedPathLaw W hW κ hκ hc T P B).map
-      (fun x => x ⟨0, le_rfl, T.property⟩) :=
-  ginibreHamiltonian_reversal_endpoint_marginal n T T.property _
+      (fun x => x ⟨0, le_rfl, T.val_nonneg⟩) :=
+  ginibreHamiltonian_reversal_endpoint_marginal n T T.val_nonneg _
     (bakryEmeryGibbsEquilibriumWeightedPathLaw_reverse hn W hW κ hκ hc P B hB hiB T hT)
 
 end

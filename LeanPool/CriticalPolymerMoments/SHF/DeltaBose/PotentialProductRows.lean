@@ -75,11 +75,11 @@ theorem lintegral_tensorHeatKernel_mul_shiftedPotential_le {ι : Type*} [Fintype
     _ ≤ ∫⁻ v : {k : ι // k ≠ i} → Plane,
           heatPotentialRowBound t *
             (∏ k : {k : ι // k ≠ i},
-              ENNReal.ofReal (heatKernel t (v k - x k.1))) := by
+              ENNReal.ofReal (heatKernel t (v k - x k.val))) := by
             apply lintegral_mono
             intro v
             let C : ℝ≥0∞ := ∏ k : {k : ι // k ≠ i},
-              ENNReal.ofReal (heatKernel t (v k - x k.1))
+              ENNReal.ofReal (heatKernel t (v k - x k.val))
             have hprod (q : Plane) :
                 (∏ k : ι, ENNReal.ofReal
                   (heatKernel t (insertCoordinate i v q k - x k))) =
@@ -120,12 +120,12 @@ theorem lintegral_tensorHeatKernel_mul_shiftedPotential_le {ι : Type*} [Fintype
               _ ≤ C * heatPotentialRowBound t := mul_le_mul_right hrow C
               _ = heatPotentialRowBound t *
                     (∏ k : {k : ι // k ≠ i},
-                      ENNReal.ofReal (heatKernel t (v k - x k.1))) := by
+                      ENNReal.ofReal (heatKernel t (v k - x k.val))) := by
                     dsimp [C]
                     exact mul_comm _ _
     _ = heatPotentialRowBound t := by
           rw [lintegral_const_mul' _ _ (heatPotentialRowBound_ne_top t),
-            lintegral_tensorHeatKernel_right ht (fun k : {k : ι // k ≠ i} => x k.1), mul_one]
+            lintegral_tensorHeatKernel_right ht (fun k : {k : ι // k ≠ i} => x k.val), mul_one]
 
 /-- One potential weight on two distinct coordinates costs only a half-time row bound. -/
 theorem lintegral_tensorHeatKernel_mul_pairPotential_le {ι : Type*} [Fintype ι]
@@ -156,11 +156,11 @@ theorem lintegral_tensorHeatKernel_mul_pairPotential_le {ι : Type*} [Fintype ι
     _ ≤ ∫⁻ v : {k : ι // k ≠ i} → Plane,
           heatPotentialRowBound t *
             (∏ k : {k : ι // k ≠ i},
-              ENNReal.ofReal (heatKernel t (v k - x k.1))) := by
+              ENNReal.ofReal (heatKernel t (v k - x k.val))) := by
             apply lintegral_mono
             intro v
             let C : ℝ≥0∞ := ∏ k : {k : ι // k ≠ i},
-              ENNReal.ofReal (heatKernel t (v k - x k.1))
+              ENNReal.ofReal (heatKernel t (v k - x k.val))
             have hji : j ≠ i := hij.symm
             have hR : (R : {k : ι // k ≠ i}) = ⟨j, hji⟩ := rfl
             have hprod (q : Plane) :
@@ -206,11 +206,11 @@ theorem lintegral_tensorHeatKernel_mul_pairPotential_le {ι : Type*} [Fintype ι
               _ ≤ C * heatPotentialRowBound t := mul_le_mul_right hrow C
               _ = heatPotentialRowBound t *
                     (∏ k : {k : ι // k ≠ i},
-                      ENNReal.ofReal (heatKernel t (v k - x k.1))) := by
+                      ENNReal.ofReal (heatKernel t (v k - x k.val))) := by
                     dsimp [C]
                     exact mul_comm _ _
     _ = heatPotentialRowBound t := by
           rw [lintegral_const_mul' _ _ (heatPotentialRowBound_ne_top t),
-            lintegral_tensorHeatKernel_right ht (fun k : {k : ι // k ≠ i} => x k.1), mul_one]
+            lintegral_tensorHeatKernel_right ht (fun k : {k : ι // k ≠ i} => x k.val), mul_one]
 
 end Critical2DKPZ.DeltaBose

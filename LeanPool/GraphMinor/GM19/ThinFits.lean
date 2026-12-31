@@ -89,7 +89,7 @@ variable {D Δ T : Set S} {L R : Fin 3 → Set S}
 omit [T2Space S] in
 theorem line_mem {M : Set S} {u v : S} (h : IsLineWithEnds M u v) : u ∈ M ∧ v ∈ M := by
   obtain ⟨f, h0, h1⟩ := h
-  exact ⟨h0 ▸ (f 0).2, h1 ▸ (f 1).2⟩
+  exact ⟨h0 ▸ (f 0).property, h1 ▸ (f 1).property⟩
 
 omit [T2Space S] in
 /-- A lens holds exactly two marked points, the ends of its line. -/
@@ -211,9 +211,9 @@ theorem exists_push (hS : IsSurface S) (hl : IsLensed Γ Δ L R) {F : Set S} (hF
   have : Finite Z3 := hfin.to_subtype
   let ι : Type := Z3 × Fin 3
   obtain ⟨h, hfix, hZ', hD'⟩ := push_off_side (ι := ι) hS (N := Γ.V) (Z := fixedZ Γ Δ)
-    (D := fun i ↦ R i.1.1 i.2) (L := fun i ↦ L i.1.1 i.2) Γ.finite_V (isClosed_fixedZ hl.isCore)
+    (D := fun i ↦ R i.1.val i.2) (L := fun i ↦ L i.1.val i.2) Γ.finite_V (isClosed_fixedZ hl.isCore)
     (fun i ↦ by
-      obtain ⟨a, b, d, ht, -, -, -, hlens⟩ := (hl _ i.1.2.1 i.1.2.2).lens i.2
+      obtain ⟨a, b, d, ht, -, -, -, hlens⟩ := (hl _ i.1.property.1 i.1.property.2).lens i.2
       exact hlens.disc)
     (fun i ↦ by
       rcases i with ⟨⟨c, hc, h3⟩, i⟩
@@ -240,7 +240,7 @@ theorem exists_push (hS : IsSurface S) (hl : IsLensed Γ Δ L R) {F : Set S} (hF
         have hne : i' ≠ j' := fun he ↦ hij (by rw [he])
         exact ((hl c hc h3).inter _ _ hne).trans (Γ.tilde_subset_V hc)
       · exact (inter_subset_inter l₁.sub l₂.sub).trans (closure_inter_closure_subset hc hc' hcc))
-    (fun i ↦ lens_inter_fixedZ hl i.1.2.1 i.1.2.2 i.2)
+    (fun i ↦ lens_inter_fixedZ hl i.1.property.1 i.1.property.2 i.2)
     hF (fun x hx ↦ hFU ⟨hx.1, fixedZ_subset hx.2⟩)
     (fun i x hx ↦ by
       rcases i with ⟨⟨c, hc, h3⟩, i⟩

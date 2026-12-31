@@ -114,6 +114,38 @@ def test_rejects_disagreeing_shards(tmp_path: Path, mismatch: str) -> None:
     assert not (tmp_path / "out").exists()
 
 
+@pytest.mark.parametrize("owner", ["00", "01"])
+def test_the_planned_stage_decides_a_disputed_module(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    owner: str,
+) -> None:
+    """A copy compiled only as an import is dropped, whichever stage comes first."""
+    importer = {"00": "01", "01": "00"}[owner]
+    stages, output = tmp_path / "stages", tmp_path / "out"
+    other_copy = (module(1)[0], "123456789abcdef0.ltar")
+    write_stage(stages / owner, [module(1)], {"LeanPool.A": module(1)[0]})
+    write_stage(
+        stages / importer, [other_copy, module(2)], {"LeanPool.B": module(2)[0]}
+    )
+    plan = write_plan(
+        tmp_path / "plan.json", {owner: ["LeanPool.A"], importer: ["LeanPool.B"]}
+    )
+    monkeypatch.setitem(
+        merge.__globals__, "verify_artifact_hashes", lambda sources, lean: None
+    )
+    assert merge(stages, output, plan) == 2
+    assert "::warning::1 modules" in capsys.readouterr().out
+    rows = (output / "outputs.jsonl").read_text(encoding="utf-8").splitlines()[1:]
+    assert [tuple(json.loads(row)) for row in rows] == [module(1), module(2)]
+    assert {path.name for path in output.iterdir()} == {
+        "outputs.jsonl",
+        module(1)[1],
+        module(2)[1],
+    }
+
+
 def test_rejects_an_unrecognized_lake_format(tmp_path: Path) -> None:
     """An unsupported format fails even when all stages agree on it."""
     stages = tmp_path / "stages"

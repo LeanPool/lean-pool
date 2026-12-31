@@ -43,10 +43,10 @@ variable {N : ℕ} {κ : Kappa} {noise : CanonicalNoise} {Cg : ℝ} {q : ℕ}
   {ψ : ℝ → C(Torus3, ℝ)}
 
 /-- Symbols of homogeneity `< κ` are pinned. -/
-theorem isPinnedSymbol_of_homogeneity_lt {τ : Symbol} (h : homogeneity κ τ < κ.1) :
+theorem isPinnedSymbol_of_homogeneity_lt {τ : Symbol} (h : homogeneity κ τ < κ.val) :
     IsPinnedSymbol τ := by
-  have hk : 0 < κ.1 := κ.2.1
-  have hk' : κ.1 < 1 / 16 := κ.2.2
+  have hk : 0 < κ.val := κ.property.1
+  have hk' : κ.val < 1 / 16 := κ.property.2
   cases τ <;> simp only [homogeneity] at h <;>
     first
     | (left; simp [mem_fMinus_iff_isFMinus, isFMinus]; done)
@@ -58,14 +58,14 @@ theorem isPinnedSymbol_of_homogeneity_lt {τ : Symbol} (h : homogeneity κ τ < 
 `phi43Size` as constant. -/
 theorem canonical_piBoundOn_box (hZ : Statements.IsRenormalisedCanonicalModel N κ noise C Z)
     (hB : 0 ≤ B) (h : Statements.phi43Size κ η T Z ψ ≤ ENNReal.ofReal B) :
-    (canonicalRenormalisedModel N κ noise Cg q hg C).PiBoundOn κ.1 B
+    (canonicalRenormalisedModel N κ noise Cg q hg C).PiBoundOn κ.val B
       (Statements.phi43Box (T + 1)) := by
   intro τ hτ t ht x hx
   have hpin := isPinnedSymbol_of_homogeneity_lt (κ := κ) hτ
   have hk := kappa_pos κ
   have hZb := piBoundOn_of_phi43Size_le hB h τ (by
-    have : homogeneity κ τ < κ.1 := hτ
-    have hk' : κ.1 < 1 / 16 := κ.2.2
+    have : homogeneity κ τ < κ.val := hτ
+    have hk' : κ.val < 1 / 16 := κ.property.2
     simp only [gamma]; linarith) t ht x hx
   rw [abs_regPi_diag_eq_of_pinned hZ
     (canonicalRenormalisedModel_isRenormalisedCanonicalModel N κ noise Cg q hg C) hpin x ht.1]
@@ -86,7 +86,7 @@ theorem restart_canonical_piBoundOn_window (hZ : Statements.IsRenormalisedCanoni
   C Z)
     (hB : 0 ≤ B) (hs : s ∈ Icc (0 : ℝ) T) (h : Statements.phi43Size κ η T Z ψ ≤ ENNReal.ofReal B) :
     ((canonicalRenormalisedModel N κ noise Cg q hg C).translate (restartPoint s)).PiBoundOn
-      κ.1 B hairerTimeWindow := by
+      κ.val B hairerTimeWindow := by
   refine (piBoundOn_translate_window _ s).2 ?_
   exact piBoundOn_timeStrip_of_periodic (canonicalRenormalisedModel_piSpatialPeriodic N κ noise Cg
     q hg C)

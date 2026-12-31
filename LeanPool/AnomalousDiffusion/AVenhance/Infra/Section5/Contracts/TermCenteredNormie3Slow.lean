@@ -61,14 +61,14 @@ theorem n3_term_eq (hΦ : IsStreamSeq I Φ) (m : ℕ) (κm : ℝ) (T : ℝ → V
 /-- Finite-sum form of `normie3` over any set containing the support of `ξ_{m,·}(t)`. -/
 theorem normie3_eq_sum (hΦ : IsStreamSeq I Φ) (m : ℕ) (κm : ℝ) (T : ℝ → Vec 2 → ℝ) (t : ℝ)
     (S : Finset {k : ℤ // Odd k})
-    (hS : ∀ k : {k : ℤ // Odd k}, I.xiMK m k.1 t ≠ 0 → k ∈ S) (x : Vec 2) :
+    (hS : ∀ k : {k : ℤ // Odd k}, I.xiMK m k.val t ≠ 0 → k ∈ S) (x : Vec 2) :
     normie3 I hΦ m κm T t x =
       ∑ k ∈ S, ∑ p : Fin 2, ∑ j : Fin 2,
-        n3Fast I κm m k.1 t p j (I.xFlowInv hΦ m (lIdx β I.Λ m k.1) t x) *
-          n3Slow I hΦ m T k.1 t p j x := by
+        n3Fast I κm m k.val t p j (I.xFlowInv hΦ m (lIdx β I.Λ m k.val) t x) *
+          n3Slow I hΦ m T k.val t p j x := by
   unfold normie3
   rw [sd_tsum_eq_sum S (fun k hk => hS k fun h => hk (by simp [h]))]
-  exact Finset.sum_congr rfl fun k _ => n3_term_eq I hΦ m κm T k.1 t x
+  exact Finset.sum_congr rfl fun k _ => n3_term_eq I hΦ m κm T k.val t x
 
 /-! ### Smoothness and periodicity -/
 

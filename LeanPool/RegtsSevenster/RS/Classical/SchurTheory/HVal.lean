@@ -40,7 +40,7 @@ noncomputable def pVal (x : Fin N → ℂ) (c : ℕ) : ℂ :=
 /-- The complete homogeneous value of degree `k` of a finite
 family: the sum of the products of all size-`k` multisets. -/
 noncomputable def hVal (x : Fin N → ℂ) (k : ℕ) : ℂ :=
-  ∑ s : Sym (Fin N) k, (s.1.map x).prod
+  ∑ s : Sym (Fin N) k, (s.val.map x).prod
 
 /-- The degree-zero complete homogeneous value is `1`. -/
 @[simp] theorem hVal_zero (x : Fin N → ℂ) : hVal x 0 = 1 := by
@@ -55,79 +55,79 @@ noncomputable def hVal (x : Fin N → ℂ) (k : ℕ) : ℂ :=
 unit of the multiplicity of `j`. -/
 theorem sum_split_eq_count (x : Fin N → ℂ) (k : ℕ) (j : Fin N) :
     (∑ i ∈ range (k + 1), ∑ s : Sym (Fin N) (k - i),
-        x j ^ (i + 1) * (s.1.map x).prod) =
+        x j ^ (i + 1) * (s.val.map x).prod) =
       ∑ S : Sym (Fin N) (k + 1),
-        (S.1.count j : ℂ) * (S.1.map x).prod := by
+        (S.val.count j : ℂ) * (S.val.map x).prod := by
   classical
   rw [← Finset.sum_sigma (range (k + 1))
     (fun i => (Finset.univ : Finset (Sym (Fin N) (k - i))))
-    (fun p => x j ^ (p.1 + 1) * (p.2.1.map x).prod)]
+    (fun p => x j ^ (p.1 + 1) * (p.2.val.map x).prod)]
   rw [show (∑ S : Sym (Fin N) (k + 1),
-      (S.1.count j : ℂ) * (S.1.map x).prod) =
+      (S.val.count j : ℂ) * (S.val.map x).prod) =
     ∑ q ∈ (Finset.univ : Finset (Sym (Fin N) (k + 1))).sigma
-        (fun S => range (S.1.count j)),
-      ((q.1 : Sym (Fin N) (k + 1)).1.map x).prod from by
+        (fun S => range (S.val.count j)),
+      ((q.1 : Sym (Fin N) (k + 1)).val.map x).prod from by
     rw [Finset.sum_sigma
       (Finset.univ : Finset (Sym (Fin N) (k + 1)))
-      (fun S => range (S.1.count j))
-      (fun q => ((q.1 : Sym (Fin N) (k + 1)).1.map x).prod)]
+      (fun S => range (S.val.count j))
+      (fun q => ((q.1 : Sym (Fin N) (k + 1)).val.map x).prod)]
     refine Finset.sum_congr rfl fun S _ => ?_
-    change (S.1.count j : ℂ) * (S.1.map x).prod =
-      ∑ _s ∈ range (S.1.count j), (S.1.map x).prod
+    change (S.val.count j : ℂ) * (S.val.map x).prod =
+      ∑ _s ∈ range (S.val.count j), (S.val.map x).prod
     rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul]]
   refine Finset.sum_bij'
-    (fun p hp => ⟨⟨p.2.1 + Multiset.replicate (p.1 + 1) j, by
+    (fun p hp => ⟨⟨p.2.val + Multiset.replicate (p.1 + 1) j, by
       have hik : p.1 < k + 1 :=
         Finset.mem_range.mp (Finset.mem_sigma.mp hp).1
-      rw [Multiset.card_add, p.2.2, Multiset.card_replicate]
+      rw [Multiset.card_add, p.2.property, Multiset.card_replicate]
       omega⟩, p.1⟩)
-    (fun q hq => ⟨q.2, ⟨q.1.1 - Multiset.replicate (q.2 + 1) j, by
-      have hd : q.2 < q.1.1.count j :=
+    (fun q hq => ⟨q.2, ⟨q.1.val - Multiset.replicate (q.2 + 1) j, by
+      have hd : q.2 < q.1.val.count j :=
         Finset.mem_range.mp (Finset.mem_sigma.mp hq).2
-      have hle : Multiset.replicate (q.2 + 1) j ≤ q.1.1 :=
+      have hle : Multiset.replicate (q.2 + 1) j ≤ q.1.val :=
         Multiset.le_count_iff_replicate_le.mp hd
-      rw [Multiset.card_sub hle, q.1.2, Multiset.card_replicate]
+      rw [Multiset.card_sub hle, q.1.property, Multiset.card_replicate]
       omega⟩⟩)
     ?_ ?_ ?_ ?_ ?_
   · -- forward membership
     intro p hp
     refine Finset.mem_sigma.mpr ⟨Finset.mem_univ _, ?_⟩
     refine Finset.mem_range.mpr ?_
-    change p.1 < Multiset.count j (p.2.1 + Multiset.replicate (p.1 + 1) j)
+    change p.1 < Multiset.count j (p.2.val + Multiset.replicate (p.1 + 1) j)
     rw [Multiset.count_add, Multiset.count_replicate, ite_eq_left rfl]
     omega
   · -- backward membership
     intro q hq
     refine Finset.mem_sigma.mpr ⟨?_, Finset.mem_univ _⟩
     refine Finset.mem_range.mpr ?_
-    have hd : q.2 < q.1.1.count j :=
+    have hd : q.2 < q.1.val.count j :=
       Finset.mem_range.mp (Finset.mem_sigma.mp hq).2
-    have hcc := Multiset.count_le_card j q.1.1
-    rw [q.1.2] at hcc
+    have hcc := Multiset.count_le_card j q.1.val
+    rw [q.1.property] at hcc
     change q.2 < k + 1
     omega
   · -- left inverse
     intro p hp
     refine Sigma.ext rfl (heq_of_eq ?_)
     refine Subtype.ext ?_
-    change (p.2.1 + Multiset.replicate (p.1 + 1) j) -
-      Multiset.replicate (p.1 + 1) j = p.2.1
+    change (p.2.val + Multiset.replicate (p.1 + 1) j) -
+      Multiset.replicate (p.1 + 1) j = p.2.val
     exact Multiset.add_sub_cancel_right
   · -- right inverse
     intro q hq
     refine Sigma.ext ?_ (heq_of_eq rfl)
     refine Subtype.ext ?_
-    have hd : q.2 < q.1.1.count j :=
+    have hd : q.2 < q.1.val.count j :=
       Finset.mem_range.mp (Finset.mem_sigma.mp hq).2
-    have hle : Multiset.replicate (q.2 + 1) j ≤ q.1.1 :=
+    have hle : Multiset.replicate (q.2 + 1) j ≤ q.1.val :=
       Multiset.le_count_iff_replicate_le.mp hd
-    change (q.1.1 - Multiset.replicate (q.2 + 1) j) +
-      Multiset.replicate (q.2 + 1) j = q.1.1
+    change (q.1.val - Multiset.replicate (q.2 + 1) j) +
+      Multiset.replicate (q.2 + 1) j = q.1.val
     exact Multiset.sub_add_cancel hle
   · -- weights
     intro p hp
-    change x j ^ (p.1 + 1) * (p.2.1.map x).prod =
-      ((p.2.1 + Multiset.replicate (p.1 + 1) j).map x).prod
+    change x j ^ (p.1 + 1) * (p.2.val.map x).prod =
+      ((p.2.val + Multiset.replicate (p.1 + 1) j).map x).prod
     rw [Multiset.map_add, Multiset.prod_add, Multiset.map_replicate,
       Multiset.prod_replicate, mul_comm]
 
@@ -145,7 +145,7 @@ theorem hVal_newton (x : Fin N → ℂ) (k : ℕ) :
   rw [show (∑ j : Fin N, ∑ i ∈ range (k + 1),
       x j ^ (i + 1) * hVal x (k - i)) =
     ∑ j : Fin N, ∑ S : Sym (Fin N) (k + 1),
-      (S.1.count j : ℂ) * (S.1.map x).prod from
+      (S.val.count j : ℂ) * (S.val.map x).prod from
     Finset.sum_congr rfl fun j _ => by
       rw [← sum_split_eq_count x k j]
       exact Finset.sum_congr rfl fun i _ => by
@@ -156,9 +156,9 @@ theorem hVal_newton (x : Fin N → ℂ) (k : ℕ) :
   rw [← Finset.sum_mul]
   congr 1
   rw [← Nat.cast_sum]
-  rw [show (∑ j : Fin N, S.1.count j) = Multiset.card S.1 from ?_]
-  · rw [S.2, Nat.cast_add, Nat.cast_one]
-  · rw [← Multiset.toFinset_sum_count_eq S.1]
+  rw [show (∑ j : Fin N, S.val.count j) = Multiset.card S.val from ?_]
+  · rw [S.property, Nat.cast_add, Nat.cast_one]
+  · rw [← Multiset.toFinset_sum_count_eq S.val]
     exact (Finset.sum_subset (Finset.subset_univ _)
       (fun a _ ha => Multiset.count_eq_zero.mpr
         (fun hmem => ha (Multiset.mem_toFinset.mpr hmem)))).symm

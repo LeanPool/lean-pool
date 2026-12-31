@@ -154,7 +154,7 @@ private theorem pow_eq_two_rpow
     r ^ L = (Real.exp (Real.log r)) ^ L := by
       rw [Real.exp_log hr]
     _ = Real.exp ((L : ℝ) * Real.log r) := by
-      rw [Real.exp_nat_mul]
+      rw [Real.exp_natCast_mul]
     _ = Real.rpow 2 (-c * (L : ℝ)) := by
       change _ = (2 : ℝ) ^ (-c * (L : ℝ))
       rw [Real.rpow_def_of_pos (by norm_num : (0 : ℝ) < 2)]

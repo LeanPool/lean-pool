@@ -435,7 +435,7 @@ theorem exists_hermite_masked_overlaps (n : ℕ) (r : ℕ → ℝ)
   · intro j i x
     -- The square-root coefficient recovers precisely the conditional variance.
     have hv : (⟨s j ^ 2, sq_nonneg (s j)⟩ : ℝ≥0) =
-        ⟨1 - (r j) ^ 2, (sub_pos.mpr (hr j)).le⟩ := Subtype.ext (hsq j)
+        ⟨1 - (r j) ^ 2, (sub_pos.mpr (hr j)).le⟩ := NNReal.eq (hsq j)
     simpa only [hv] using (hstep i j).1 x
   · intro j i l
     -- The terminal mode times the remaining overlap has finite Gaussian moment.

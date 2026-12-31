@@ -199,7 +199,7 @@ theorem spatialCurl_periodic {A : VelocityField} {times : Set ℝ}
   exact curl_periodic (fun y => hA t ht y i) x
 
 @[simp] theorem curl_zero (x : Space) : curl (fun _ => (0 : Space)) x = 0 := by
-  simp only [curl, fderiv_fun_const, Pi.zero_apply, map_zero]
+  simp only [curl, fderiv_fun_const, map_zero]
 
 theorem spatialCurl_eq_zero_of_timeSlice {A : VelocityField} {t : ℝ}
     (hA : ∀ x : Space, A (t, x) = 0) (x : Space) : spatialCurl A (t, x) = 0 := by

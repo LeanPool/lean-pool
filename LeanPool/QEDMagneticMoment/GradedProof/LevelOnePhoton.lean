@@ -83,9 +83,9 @@ theorem onePIPart_two_photon (Q : Params) {F : Type} [Fintype F] [DecidableEq F]
     have hC' := (Finset.mem_filter.1 hC).2
     have hcl := gauge_or_photonCt_of_two_photon h2 C hC'
     have hR : CtReaches C := fun t ht => by
-      rcases hcl t.1 with h' | h'
+      rcases hcl t.val with h' | h'
       · exact absurd h' ht
-      · exact absurd h' t.2
+      · exact absurd h' t.property
     have hv := contractionValue_zero_eq Q { Q with δ₃ := Q.e ^ 2 * D.d₃ 0 } Φ D C hR rfl rfl rfl
       rfl (fun t h => absurd h (by rcases hcl t with h' | h' <;> rw [h'] <;> decide))
       (fun t h => absurd h (by rcases hcl t with h' | h' <;> rw [h'] <;> decide))

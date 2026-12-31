@@ -142,7 +142,7 @@ theorem isConnected_iff_forall_exists :
   constructor
   · intro h d e
     obtain ⟨g, hg⟩ := h.exists_smul_eq d e
-    exact ⟨g, g.2, hg⟩
+    exact ⟨g, g.property, hg⟩
   · intro h
     refine ⟨fun d e => ?_⟩
     obtain ⟨g, hg, rfl⟩ := h d e

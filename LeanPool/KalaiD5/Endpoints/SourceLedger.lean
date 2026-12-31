@@ -58,7 +58,7 @@ theorem three_le_orbitFacetMult (hX : PolytopeSet X) (hfull : FullDim X) (hc : C
   have hcore : ∀ x : E, ∃ t : ℝ, 0 < t ∧ (0 : E) + t • x ∈ X := by
     simpa using hc.core_zero hX hfull
   rw [orbitFacetMult_mk hc, facetMult_coe]
-  exact hX.three_le_natCard_facets_ge_twoFace h5 hcore C.1 C.2
+  exact hX.three_le_natCard_facets_ge_twoFace h5 hcore C.val C.property
 
 omit [FiniteDimensional ℝ E] in
 /-- A source-square orbit has positive multiplicity: it lies in some selected pair. -/

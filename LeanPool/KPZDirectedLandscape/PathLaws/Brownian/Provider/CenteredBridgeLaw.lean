@@ -33,8 +33,8 @@ theorem measurable_centeredPath :
   apply ContinuousMap.measurable_iff_eval.mpr
   intro u
   change Measurable (fun X : C(↥(Set.Icc s t), ℝ) => X u -
-    ((t - u.1) / (t - s) * X ⟨s, le_rfl, h.le⟩ +
-      (u.1 - s) / (t - s) * X ⟨t, h.le, le_rfl⟩))
+    ((t - u.val) / (t - s) * X ⟨s, le_rfl, h.le⟩ +
+      (u.val - s) / (t - s) * X ⟨t, h.le, le_rfl⟩))
   fun_prop
 
 private theorem centeredPath_brownianBridgePath :
@@ -45,19 +45,19 @@ private theorem centeredPath_brownianBridgePath :
   intro s t h y x w hw
   ext u
   change brownianBridgePath h y x w u -
-    ((t - u.1) / (t - s) * brownianBridgePath h y x w ⟨s, le_rfl, h.le⟩ +
-      (u.1 - s) / (t - s) * brownianBridgePath h y x w ⟨t, h.le, le_rfl⟩) =
+    ((t - u.val) / (t - s) * brownianBridgePath h y x w ⟨s, le_rfl, h.le⟩ +
+      (u.val - s) / (t - s) * brownianBridgePath h y x w ⟨t, h.le, le_rfl⟩) =
         brownianBridgePath h 0 0 w u
   -- Subtract the affine interpolation of the shared endpoint identities.
   rw [brownianBridgePath_start h y x w hw, brownianBridgePath_end h y x w]
-  change (w ⟨u.1 - s, sub_nonneg.mpr u.2.1⟩ -
-    (u.1 - s) / (t - s) * w ⟨t - s, sub_nonneg.mpr h.le⟩ +
-    y + (u.1 - s) / (t - s) * (x - y)) -
-    ((t - u.1) / (t - s) * y + (u.1 - s) / (t - s) * x) =
-      w ⟨u.1 - s, sub_nonneg.mpr u.2.1⟩ -
-        (u.1 - s) / (t - s) * w ⟨t - s, sub_nonneg.mpr h.le⟩ +
-        0 + (u.1 - s) / (t - s) * (0 - 0)
-  have hc : (t - u.1) / (t - s) = 1 - (u.1 - s) / (t - s) := by
+  change (w ⟨u.val - s, sub_nonneg.mpr u.property.1⟩ -
+    (u.val - s) / (t - s) * w ⟨t - s, sub_nonneg.mpr h.le⟩ +
+    y + (u.val - s) / (t - s) * (x - y)) -
+    ((t - u.val) / (t - s) * y + (u.val - s) / (t - s) * x) =
+      w ⟨u.val - s, sub_nonneg.mpr u.property.1⟩ -
+        (u.val - s) / (t - s) * w ⟨t - s, sub_nonneg.mpr h.le⟩ +
+        0 + (u.val - s) / (t - s) * (0 - 0)
+  have hc : (t - u.val) / (t - s) = 1 - (u.val - s) / (t - s) := by
     field_simp [ne_of_gt (sub_pos.mpr h)]
     ring
   rw [hc]

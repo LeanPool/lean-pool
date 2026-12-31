@@ -31,7 +31,7 @@ private theorem operator_ext_of_hilbert_entries
     (Submodule.dense_iff_topologicalClosure_eq_top.mpr f.dense_span)
   rintro _ ⟨t, rfl⟩
   apply e.repr.injective
-  apply Subtype.ext
+  apply lp.ext
   funext j
   exact (e.repr_apply_apply _ _).trans ((h j t).trans (e.repr_apply_apply _ _).symm)
 

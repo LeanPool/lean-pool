@@ -74,7 +74,7 @@ theorem markedPolynomialValueHeight_le_exp (s n T K A : ℕ) {p : ℝ} (hp : 0 �
     rw [Nat.cast_pow]
     calc
       _ ≤ Real.exp p ^ s := pow_le_pow_left₀ (Nat.cast_nonneg _) hA _
-      _ = Real.exp ((s : ℝ) * p) := (Real.exp_nat_mul _ _).symm
+      _ = Real.exp ((s : ℝ) * p) := (Real.exp_natCast_mul _ _).symm
       _ ≤ _ := Real.exp_le_exp.mpr (by nlinarith only [hs, hp, sq_nonneg p])
   have hproduct : ((T * K : ℕ) : ℝ) ≤ Real.exp ((p + 2) ^ 2) := by
     rw [Nat.cast_mul]
@@ -196,7 +196,7 @@ theorem integral_frequency_grid_allowance_le_exp (K d H l : ℕ) {p : ℝ} (hp :
       _ ≤ Real.exp p * Real.exp p ^ d :=
         mul_le_mul hl (pow_le_pow_left₀ (Nat.cast_nonneg _) hH _)
           (by positivity) (Real.exp_nonneg _)
-      _ = Real.exp (p + (d : ℝ) * p) := by rw [← Real.exp_nat_mul, ← Real.exp_add]
+      _ = Real.exp (p + (d : ℝ) * p) := by rw [← Real.exp_natCast_mul, ← Real.exp_add]
       _ ≤ _ := Real.exp_le_exp.mpr (by nlinarith only [hp, hd, sq_nonneg p])
   exact integral_grid_allowance_le_exp K d H (l * H ^ d) (hp.trans hpQ) (hd.trans hpQ)
     (hH.trans (Real.exp_le_exp.mpr hpQ)) hlQ

@@ -171,8 +171,8 @@ private theorem touch_same_cells :
     ext e
     simp [BoundaryFootprintEdges, hB]
   have hb' : B'.cells.Nonempty := hB ▸ hb
-  have haEmpty : A'.cells ≠ ∅ := Finset.nonempty_iff_ne_empty.mp ha'
-  have hbEmpty : B'.cells ≠ ∅ := Finset.nonempty_iff_ne_empty.mp hb'
+  have haEmpty : A'.cells ≠ ∅ := Finset.ne_empty_iff_nonempty.symm.mp ha'
+  have hbEmpty : B'.cells ≠ ∅ := Finset.ne_empty_iff_nonempty.symm.mp hb'
   unfold TileTouching
   simp only [BoundaryFootprintVertices, ite_eq_left ha, ite_eq_left hb,
     ite_eq_left ha', ite_eq_left hb']
@@ -191,7 +191,7 @@ private theorem touch_same_left :
     ext e
     simp [BoundaryFootprintEdges, hA]
   have ha' : A'.cells.Nonempty := hA ▸ ha
-  have haEmpty : A'.cells ≠ ∅ := Finset.nonempty_iff_ne_empty.mp ha'
+  have haEmpty : A'.cells ≠ ∅ := Finset.ne_empty_iff_nonempty.symm.mp ha'
   unfold TileTouching
   simp only [BoundaryFootprintVertices, ite_eq_left ha, ite_eq_left ha']
   rw [hA, eA]
@@ -209,7 +209,7 @@ private theorem touch_same_right :
     ext e
     simp [BoundaryFootprintEdges, hB]
   have hb' : B'.cells.Nonempty := hB ▸ hb
-  have hbEmpty : B'.cells ≠ ∅ := Finset.nonempty_iff_ne_empty.mp hb'
+  have hbEmpty : B'.cells ≠ ∅ := Finset.ne_empty_iff_nonempty.symm.mp hb'
   unfold TileTouching
   simp only [BoundaryFootprintVertices, ite_eq_left hb, ite_eq_left hb']
   rw [hB, eB]
@@ -260,13 +260,13 @@ private theorem adjacent_cov :
         ∀ (C : BandCircle), ∀ (orientation : Bool), ∀ (base : ProtoTile), ∀ (R : ProtoTile), ∀ (S
             : ProtoTile), ∀ (tiles : List ProtoTile), ∀ (u : GaussianInt), (
         let adjacent := fun (T U :
-        ProtoTile) => if C.1.1.1 = (1 : ℤ) then ∃ (v :
+        ProtoTile) => if C.val.val.1 = (1 : ℤ) then ∃ (v :
         GaussianInt), UnitTriangularStep orientation v ∧ TileCentroid U - TileCentroid T =
         GaussianRealPoint v else TileTouching T U;
         let height := fun (T : ProtoTile) =>
         ((TileCentroid T).2 - (TileCentroid R).2) * ((TileCentroid S).1 - (TileCentroid R).1) -
         ((TileCentroid T).1 - (TileCentroid R).1) * ((TileCentroid S).2 - (TileCentroid R).2);
-        BandPrototile C.1.1 base ∧ tiles.head? = some
+        BandPrototile C.val.val base ∧ tiles.head? = some
         R ∧ tiles.getLast? = some S ∧ List.Pairwise (fun (T U : ProtoTile) => T ≠ U) tiles ∧ (∀ T
         ∈ tiles, T ∈ RegularTileFamily base (TilingLattice C)) ∧ List.IsChain adjacent tiles ∧ ∀
             (pre : List ProtoTile), ∀ (T : ProtoTile), ∀ (post : List ProtoTile), tiles = pre ++
@@ -278,15 +278,15 @@ private theorem adjacent_cov :
         (∀ T : ProtoTile, TileCentroid (transform T) = (-(TileCentroid T).1 + (u.re : Real),
         -(TileCentroid T).2 + (u.im : Real))) → ((∀ A B : ProtoTile, TileTouching (TileHalfTurn
         A) (TileHalfTurn B) ↔ TileTouching (TileQuarterTurn (TileQuarterTurn A)) (TileQuarterTurn
-        (TileQuarterTurn B))) → (∀ A B : ProtoTile, (if C.1.1.1 = 1 then ∃ v : GaussianInt,
+        (TileQuarterTurn B))) → (∀ A B : ProtoTile, (if C.val.val.1 = 1 then ∃ v : GaussianInt,
         UnitTriangularStep orientation v ∧ TileCentroid B - TileCentroid A = GaussianRealPoint v
-        else TileTouching A B) ↔ (if C.1.1.1 = 1 then ∃ v : GaussianInt, UnitTriangularStep
+        else TileTouching A B) ↔ (if C.val.val.1 = 1 then ∃ v : GaussianInt, UnitTriangularStep
         orientation v ∧ TileCentroid (transform B) - TileCentroid (transform A) =
         GaussianRealPoint v else TileTouching (transform A) (transform B))))) ) := by
   classical
   intro C orientation base R S tiles u hstring transform centroid_transform touching_half_quarter
       A B
-  by_cases hc : C.1.1.1 = 1
+  by_cases hc : C.val.val.1 = 1
   · simp only [hc, ↓reduceIte]
     constructor
     · rintro ⟨v, hv, he⟩
@@ -378,7 +378,7 @@ theorem TileStringCentralCovariance
   unfold TileString at hstring ⊢
   let transform : ProtoTile → ProtoTile :=
     fun T => TileTranslation (TileHalfTurn T) u
-  change BandPrototile C.1.1 (transform base) ∧ _
+  change BandPrototile C.val.val (transform base) ∧ _
   have centroid_transform : ∀ T : ProtoTile,
       TileCentroid (transform T) =
         (-(TileCentroid T).1 + (u.re : Real),
@@ -428,12 +428,12 @@ theorem TileStringCentralCovariance
           (TileQuarterTurn (TileQuarterTurn B)) := CentralStringProof.touching_half_quarter
               touch_same_cells touch_same_left touch_same_right half_nonempty
   have adjacent_cov : ∀ A B : ProtoTile,
-      (if C.1.1.1 = 1 then
+      (if C.val.val.1 = 1 then
         ∃ v : GaussianInt,
           UnitTriangularStep orientation v ∧
           TileCentroid B - TileCentroid A = GaussianRealPoint v
        else TileTouching A B) ↔
-      (if C.1.1.1 = 1 then
+      (if C.val.val.1 = 1 then
         ∃ v : GaussianInt,
           UnitTriangularStep orientation v ∧
           TileCentroid (transform B) - TileCentroid (transform A) =
@@ -456,7 +456,7 @@ theorem TileStringCentralCovariance
         ((TileCentroid T).1 - (TileCentroid R).1) *
           ((TileCentroid S).2 - (TileCentroid R).2) := CentralStringProof.height_transform R S u
               centroid_transform
-  refine ⟨band_transform C.1.1 base hbase, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  refine ⟨band_transform C.val.val base hbase, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · rw [List.head?_map, hhead]
     rfl
   · rw [List.getLast?_map, hlast]

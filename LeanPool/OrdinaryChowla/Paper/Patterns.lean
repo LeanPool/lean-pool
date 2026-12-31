@@ -108,7 +108,7 @@ theorem ShiftChowla.signed_pattern (h : ShiftChowla) (s : Finset ℤ)
         ∏ i ∈ t, ((ε i : ℝ) * L (n + u i)))) atTop (𝓝 0) := by
     obtain ⟨hne, ht⟩ := mem_erase.mp ht
     have hinj := hij.mono (show (t : Set ℤ) ⊆ s from mem_powerset.mp ht)
-    have hm := h.periodic (t.image u) ((nonempty_iff_ne_empty.mpr hne).image u) _ _ hd hc'
+    have hm := h.periodic (t.image u) ((Finset.ne_empty_iff_nonempty.mp hne).image u) _ _ hd hc'
     have hm' := hm.const_mul (∏ i ∈ t, (ε i : ℝ))
     rw [mul_zero] at hm'
     refine hm'.congr' (Eventually.of_forall ?_)

@@ -165,7 +165,7 @@ theorem serrinSM_tendsto_prod {T : ℝ} {g : Vec3 × ℝ → ℝ} {p : ℝ≥0�
     exact ⟨h1, h2⟩
   have hsliceLp : ∀ᵐ τ ∂(volume.restrict (Ioo 0 T)), MemLp (fun x => g (x, τ)) p volume := by
     filter_upwards [hslice] with τ ⟨hm, hG⟩
-    rw [memLp_iff, eLpNorm_eq_lintegral_rpow_eNorm_toReal hp0 hptop hm]
+    rw [memLp_iff_eLpNorm_of_ne_zero hp0, eLpNorm_eq_lintegral_rpow_eNorm_toReal hp0 hptop hm]
     exact ENNReal.rpow_lt_top_of_nonneg (by positivity) hG.ne
   have hlim : Tendsto (fun n => ∫⁻ τ, ∫⁻ x, ‖h n (x, τ)‖ₑ ^ r ∂volume
       ∂(volume.restrict (Ioo 0 T))) atTop (𝓝 (∫⁻ _τ, (0 : ℝ≥0∞) ∂(volume.restrict (Ioo 0 T)))) := by

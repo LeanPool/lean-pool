@@ -75,7 +75,7 @@ theorem exists_pieces {blocks : Finset (Finset V)} (hB : BlockHyp B blocks) (Q :
         refine ⟨{Q}, by simp, by simp, ?_, by simp⟩
         simp only [Finset.mem_singleton, forall_eq]
         exact Or.inl ⟨ℓ, hℓ, hsub⟩
-      · have hZne : Z.Nonempty := Finset.nonempty_iff_ne_empty.mpr hZ
+      · have hZne : Z.Nonempty := Finset.ne_empty_iff_nonempty.mp hZ
         have hZQ : Z ⊂ Q := by
           refine ⟨Finset.sdiff_subset, fun h => ?_⟩
           have := h hu

@@ -40,7 +40,7 @@ theorem infra_11_12_finite (K : AbstractElementaryClass.{u}) (S : SystemShape.{u
   intro μ hμ X Y sf hsf f hfa ι d hd
   obtain ⟨U, sg, hsg, sh, hsh, g, h, extra, hsub, dU, hdU, hdom⟩ :=
     hhull μ (hE3.1 hμ) X Y sf hsf f hfa d hd
-  have : Finite ι := Cardinal.lt_aleph0_iff_finite.mp hd
+  have : Finite ι := Cardinal.mk_lt_aleph0_iff.mp hd
   exact ⟨U, sg, hsg, sh, hsh, g, h, extra, hsub, fun i => ⟨dU i, hdU i⟩,
     hbd μ hμ X U Y sf hsf sg hsg sh hsh f g h extra hfa hsub
       (fun i => (Gd.F U).occOf (d i).1 (dU i)) hdom⟩

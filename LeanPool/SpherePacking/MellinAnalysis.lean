@@ -3798,7 +3798,7 @@ private theorem normalizedRadialLogProfile_weighted_ofReal {d : ℕ}
   have hexp :
       Real.exp (-a * v) * (R * Real.exp v) ^ d =
         R ^ d * Real.exp (((d : ℝ) - a) * v) := by
-    rw [mul_pow, ← Real.exp_nat_mul]
+    rw [mul_pow, ← Real.exp_natCast_mul]
     calc
       Real.exp (-a * v) *
           (R ^ d * Real.exp ((d : ℝ) * v)) =

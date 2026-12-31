@@ -138,7 +138,7 @@ theorem johnson_decode (hV₁ : V₁.Nodup) (hV₁m : ∀ x ∈ V₁, x < m) (hc
   congr 1
   funext x
   rw [fOf_decode hcs, fArrD, Array.getD_eq_getD_getElem?, List.getElem?_toArray,
-    List.getElem?_map, List.getElem?_range x.2]
+    List.getElem?_map, List.getElem?_range x.isLt]
   rfl
 
 /-- **The Johnson test decoded.** -/

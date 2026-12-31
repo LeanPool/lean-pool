@@ -348,7 +348,7 @@ include hp in
 theorem memLp_piece (i : Fin A.n) (f : Lp ℂ p μ) : MemLp (A.piece i f) p volume := by
   have hp0 : p ≠ 0 := (zero_lt_one.trans_le (Fact.out : 1 ≤ p)).ne'
   obtain ⟨C, hC, hle⟩ := A.exists_eLpNorm_piece_le μ i hp0 hp
-  exact memLp_iff.2 ((hle f (Lp.stronglyMeasurable f)).trans_lt
+  exact (memLp_iff_eLpNorm_of_ne_zero hp0).2 ((hle f (Lp.stronglyMeasurable f)).trans_lt
     (ENNReal.mul_lt_top hC.lt_top (Lp.eLpNorm_lt_top f)))
 
 /-- The **chart piece** of `f ∈ L_p(μ)` as an element of `L_p(E)`. -/
@@ -651,7 +651,8 @@ theorem memLp_chartLift [CompactSpace M] (μ : Measure M) [IsSmoothMeasure I μ]
     (hθs : tsupport θ ⊆ e.source) {p : ℝ≥0∞} (hp0 : p ≠ 0) (hp : p ≠ ⊤) {F : E → ℂ}
     (hFm : StronglyMeasurable F) (hF : MemLp F p volume) : MemLp (chartLift I e θ F) p μ := by
   obtain ⟨C, hC, hle⟩ := exists_eLpNorm_chartLift_le (I := I) μ he hθ hθs hp0 hp
-  exact memLp_iff.2 ((hle F hFm).trans_lt (ENNReal.mul_lt_top hC.lt_top hF.eLpNorm_lt_top))
+  exact (memLp_iff_eLpNorm_of_ne_zero hp0).2
+    ((hle F hFm).trans_lt (ENNReal.mul_lt_top hC.lt_top hF.eLpNorm_lt_top))
 
 end ChartLift
 

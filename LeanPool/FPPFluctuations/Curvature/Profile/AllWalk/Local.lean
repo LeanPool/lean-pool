@@ -33,14 +33,14 @@ private noncomputable def allWalkPairTest (μ : PtNorm 1) (t q C v : ℝ) (m : �
   {ω | let r := ((y.1 : ℝ) - (x.1 : ℝ)) / m
     0 < r ∧ r ≤ 6 ∧ |(y.2 0 : ℝ) - (x.2 0 : ℝ)| ≤ (5 / 2) * (m * r) ∧
     C * v ^ 2 * (3 + Real.sqrt (|regTransverse t x y| / q ^ 2)) * q <
-      |(passageTime ω x y : ℝ) - μ.1 (point y - point x)|}
+      |(passageTime ω x y : ℝ) - μ.val (point y - point x)|}
 
 private theorem allWalk_pair_test_bound (P : Measure (Config 1)) (μ : PtNorm 1)
     {t q C v : ℝ} {m : ℕ} {u z : Vertex 1} (hmr : 0 < (m : ℝ))
     (hpoint : 0 < (z.1 : ℝ) - u.1 → (z.1 : ℝ) - u.1 ≤ 6 * m →
       |(z.2 0 : ℝ) - u.2 0| ≤ (5 / 2) * ((z.1 : ℝ) - u.1) →
         P {ω | C * v ^ 2 * (3 + Real.sqrt (|regTransverse t u z| / q ^ 2)) * q <
-          |(passageTime ω u z : ℝ) - μ.1 (point z - point u)|} ≤
+          |(passageTime ω u z : ℝ) - μ.val (point z - point u)|} ≤
           ENNReal.ofReal (Real.exp (-v))) :
     P (allWalkPairTest μ t q C v m u z) ≤ ENNReal.ofReal (Real.exp (-v)) := by
   let r := ((z.1 : ℝ) - (u.1 : ℝ)) / m
@@ -323,8 +323,10 @@ private theorem allWalk_scale_eventually (μ : PtNorm 1) {c C ξ : ℝ} (hc : 0 
   exact ⟨by linarith, hB, hq₂, (le_mul_of_one_le_right (by linarith : 0 ≤ q) hq₁).trans
     (by simpa only [pow_two] using hq₂)⟩
 
-theorem allWalk_measure_cheap_witness_of_inputs
-    (h_tangent_secondDiff_scaleR_powers_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+/-- The statement assumed as `h_tangent_secondDiff_scaleR_powers_of_useful` in
+`allWalk_measure_cheap_witness_of_inputs`. -/
+private abbrev TangentSecondDiffScaleRPowersOfUsefulInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       (_hU : UsefulLaw F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
     (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
@@ -346,20 +348,31 @@ theorem allWalk_measure_cheap_witness_of_inputs
           secondDiff μ t v ≤ C * (v / u) ^ p₁ * secondDiff μ t u) ∧
         (∀ r s : ℝ, 1 ≤ r → r ≤ s →
           c * (s / r) ^ β₀ * scaleR μ r t ≤ scaleR μ s t ∧
-          scaleR μ s t ≤ C * (s / r) ^ β₁ * scaleR μ r t))
-    (h_scaleR_growth : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+          scaleR μ s t ≤ C * (s / r) ^ β₁ * scaleR μ r t)
+
+/-- The statement assumed as `h_scaleR_growth` in `allWalk_measure_cheap_witness_of_inputs`. -/
+private abbrev ScaleRGrowthInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (_hF : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
     (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (K : ℝ) (_hK : 1 ≤ K),
     ∃ c : ℝ, 0 < c ∧ ∀ t : ℝ, |t| ≤ K → ∀ r s : ℝ, 1 ≤ r → r ≤ s →
       c * (s / r) ^ (1 / 10 : ℝ) * scaleR μ r t ≤ scaleR μ s t ∧
       scaleR μ s t ≤ Real.sqrt (s / r) * scaleR μ r t ∧
-      c * s ^ (1 / 4 : ℝ) ≤ scaleR μ s t)
-    (h_width_bounds_and_abs_symmSecant_sub_le : ∀ (μ : PtNorm 1) {s q w : ℝ} (_hs : 0 < s)
+      c * s ^ (1 / 4 : ℝ) ≤ scaleR μ s t
+
+/-- The statement assumed as `h_width_bounds_and_abs_symmSecant_sub_le` in
+`allWalk_measure_cheap_witness_of_inputs`. -/
+private abbrev WidthBoundsAndAbsSymmSecantSubLeInput : Prop :=
+    ∀ (μ : PtNorm 1) {s q w : ℝ} (_hs : 0 < s)
     (_hw : 0 < w) (t : ℝ) (_hq : scaleR μ s t ≤ q) (_heq : s * secondDiff μ t (w / s) = q)
     {b : ℝ} (_hb : ∀ y : ℝ, slopeCost μ t + b * (y - t) ≤ slopeCost μ y),
     scaleR μ s t ^ 2 ≤ w ∧ w ≤ q * scaleR μ s t ∧ q * scaleR μ s t ≤ q ^ 2 ∧
-      |symmSecant μ t (w / s) - b| ≤ q / w)
-    (h_measure_pair_tail_of_abs_le : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+      |symmSecant μ t (w / s) - b| ≤ q / w
+
+/-- The statement assumed as `h_measure_pair_tail_of_abs_le` in
+`allWalk_measure_cheap_witness_of_inputs`. -/
+private abbrev MeasurePairTailOfAbsLeInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (_hF : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
     (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (T : ℝ) (_hT : 1 ≤ T) (K : ℝ) (_hK : 1 ≤ K),
     ∃ C : ℝ, 0 < C ∧ ∀ t : ℝ, |t| ≤ T →
@@ -370,8 +383,12 @@ theorem allWalk_measure_cheap_witness_of_inputs
         P {ω | C * q * v ^ 2 * (intTimeFactor ((m : ℝ) / n) +
             Real.sqrt (|(j - t * m) / w|)) <
           |(passageTime ω (vtx a i) (vtx (a + m) (i + j)) : ℝ) -
-            m * slopeCost μ ((j : ℝ) / m)|} ≤ ENNReal.ofReal (Real.exp (-v)))
-    (h_measure_free_connect_of_abs_le : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+            m * slopeCost μ ((j : ℝ) / m)|} ≤ ENNReal.ofReal (Real.exp (-v))
+
+/-- The statement assumed as `h_measure_free_connect_of_abs_le` in
+`allWalk_measure_cheap_witness_of_inputs`. -/
+private abbrev MeasureFreeConnectOfAbsLeInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (_hF : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
     (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (T : ℝ) (_hT : 1 ≤ T) (_hT₂ : T ≤ 2)
     (K : ℝ) (_hK : 1 ≤ K),
@@ -388,17 +405,187 @@ theorem allWalk_measure_cheap_witness_of_inputs
                 intFreeCost μ t (symmSecant μ t (w / n)) q hq ω x (x + d) ∨
               C * a ^ (1 / 10 : ℝ) * v ^ 2 <
                 intFreeCost μ t (symmSecant μ t (w / n)) q hq ω (x - d) x)} ≤
-            ENNReal.ofReal (C * Real.exp (-v)))
-    (F : Measure ℝ≥0) [IsProbabilityMeasure F]
-    (hU : UsefulLaw F)
-    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
-    (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
+            ENNReal.ofReal (C * Real.exp (-v))
+
+/-- The conclusion of `allWalk_measure_cheap_witness_of_inputs`. -/
+private abbrev AllWalkMeasureCheapWitnessOfInputsConclusion (P : Measure (Config 1))
+    (μ : PtNorm 1) : Prop :=
     ∃ θ A c α D₀ : ℝ, 0 < θ ∧ 0 < A ∧ 0 < c ∧ 0 < α ∧ 1 ≤ D₀ ∧
       ∀ D : ℝ, D₀ ≤ D → ∃ N : ℕ, 2 ≤ N ∧
         ∀ (m : ℕ), N ≤ m → ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ c₀ : ℤ × ℤ,
           let b := deriv (slopeCost μ) t
           P (witnessEvent (regCheapWitnesses μ t b θ D m c₀)) ≤
-            ENNReal.ofReal (A * Real.exp (-(c * D ^ α))) := by
+            ENNReal.ofReal (A * Real.exp (-(c * D ^ α)))
+
+private theorem allWalk_measure_cheap_witness_of_inputs_core_part1 (μ : PtNorm (1 : ℕ)) (c : ℝ)
+    (_hscale : ∀ (t : ℝ), |t| ≤ (5 / 4 : ℝ) → ∀ (r s : ℝ), (1 : ℝ) ≤ r → r ≤ s → c * (s / r) ^ (1 /
+        10 : ℝ) * scaleR μ r t ≤ scaleR μ s t ∧ scaleR μ s t ≤ √(s / r) * scaleR μ r t ∧ c * s ^
+        (1 / 4 : ℝ) ≤ scaleR μ s t) (Cp : ℝ) (hCp : (0 : ℝ) < Cp) (Kc w₀ : ℝ) (_hKc : (0 : ℝ) < Kc)
+    (hw₀ : (0 : ℝ) < w₀) (_hw₀' : w₀ ≤ (1 / 32 : ℝ)) (Nc : ℕ) :
+    let w : ℝ := (2 : ℝ) * w₀
+    let K : ℝ := (2 : ℝ) * (Kc + (1 : ℝ))
+    ∀ (_hw : (0 : ℝ) < w) (_hw' : w ≤ (1 / 4 : ℝ)) (_hK : (0 : ℝ) < K) (p : ℝ) (aux1 : ℝ) (k : ℝ)
+      (C : ℝ) (U : ℝ) (_hp : (1 : ℝ) < p) (_hk : (0 : ℝ) < k) (_hU₀ : (0 : ℝ) < U) (G : ℝ)
+      (_hslope : ∀ (t : ℝ), G ≤ slopeCost μ t),
+    let J : ℝ := ((↑μ : Seminorm ℝ (Pt (1 : ℕ))) : Pt (1 : ℕ) → ℝ) (pt2 (0 : ℝ) (1 : ℝ))
+    ∀ (_hJ : (0 : ℝ) ≤ J),
+    let θ : ℝ := w / (4 : ℝ)
+    ∀ (_hθ : (0 : ℝ) < θ) (D₀ : ℝ) (_hD₀ : (24 : ℝ) ≤ D₀)
+      (_hlarge : ∀ (D : ℝ), D₀ ≤ D → ((6 : ℝ) * Cp + (2 : ℝ) * K) * D ^ (7 / 10 : ℝ) ≤ D ^ (4 / 5
+          : ℝ) / (2 : ℝ) ∧ (21 : ℝ) * D ^ (4 / 5 : ℝ) ≤ k ^ (2 : ℕ) / (24 : ℝ) * D ∧ D ≤ Real.exp
+          (D ^ (1 / 10 : ℝ) / (2 : ℝ))) (D : ℝ) (_hD : D₀ ≤ D) (_hD₂₄ : (24 : ℝ) ≤ D)
+      (_hD₁ : (1 : ℝ) ≤ D) (_hDpos : (0 : ℝ) < D),
+    let a : ℝ := D ^ (4 / 5 : ℝ)
+    let v : ℝ := D ^ (1 / 10 : ℝ)
+    ∀ (_ha : (0 : ℝ) < a),
+    let H : ℝ := J * (D + (1 : ℝ)) + (20 : ℝ) * a
+    ∀
+      (_hεU : (2 : ℝ) * (D + (2 : ℝ)) * min (U / ((2 : ℝ) * (D + (2 : ℝ)))) (min ((1 : ℝ) / ((2 :
+          ℝ) * (D + (2 : ℝ)))) (G / H)) ≤ U)
+      (_hε₁ : (2 : ℝ) * (D + (2 : ℝ)) * min (U / ((2 : ℝ) * (D + (2 : ℝ)))) (min ((1 : ℝ) / ((2 :
+          ℝ) * (D + (2 : ℝ)))) (G / H)) ≤ (1 : ℝ))
+      (_hεG : H * min (U / ((2 : ℝ) * (D + (2 : ℝ)))) (min ((1 : ℝ) / ((2 : ℝ) * (D + (2 : ℝ))))
+          (G / H)) ≤ G) (Ns : ℕ) (_hNs : (2 : ℕ) ≤ Ns),
+    let N : ℕ := max Ns (max Nc ⌈(2 : ℝ) / w⌉₊)
+    ∀ (m : ℕ) (_hm : N ≤ m) (t : ℝ) (_ht : |t| ≤ (5 / 4 : ℝ)) (c₀ : ℤ × ℤ),
+    let b : ℝ := deriv (slopeCost μ) t
+    let q : ℝ := scaleR μ (↑m : ℝ) t
+    ∀ (_hmS : Ns ≤ m) (_hmC' : Nc ≤ m) (_hmW : (2 : ℝ) / w ≤ (↑m : ℝ)) (_hm₂ : (2 : ℕ) ≤ m)
+      (_hmr : (0 : ℝ) < (↑m : ℝ)) (_hqW : (4 : ℝ) / w ≤ scaleR μ (↑m : ℝ) t ^ (2 : ℕ))
+      (_hqM : scaleR μ (↑m : ℝ) t ^ (2 : ℕ) ≤ min (U / ((2 : ℝ) * (D + (2 : ℝ)))) (min ((1 : ℝ) /
+          ((2 : ℝ) * (D + (2 : ℝ)))) (G / H)) * (↑m : ℝ))
+      (_hqM' : scaleR μ (↑m : ℝ) t ≤ min (U / ((2 : ℝ) * (D + (2 : ℝ)))) (min ((1 : ℝ) / ((2 : ℝ)
+          * (D + (2 : ℝ)))) (G / H)) * (↑m : ℝ)) (_hq : (0 : ℝ) < q)
+      (_hwq : q ^ (2 : ℕ) * θ + (1 : ℝ) ≤ w / (2 : ℝ) * q ^ (2 : ℕ))
+      (_hwm : (↑m : ℝ) * θ + (1 : ℝ) ≤ w * (↑m : ℝ)),
+    let n : ℕ := (2 : ℕ) * m
+    ∀ (_hn : (↑n : ℝ) = (2 : ℝ) * (↑m : ℝ)) (_hmn : (↑m : ℝ) ≤ (↑n : ℝ)),
+    let Q : ℝ := scaleR μ (↑n : ℝ) t
+    ∀ (_hqQ : q ≤ Q) (_hQq : Q ≤ (2 : ℝ) * q)
+      (_htan : ∀ (u : ℝ), (0 : ℝ) < u → u ≤ U → (0 : ℝ) < secondDiff μ t u ∧ k * secondDiff μ t u
+          ≤ regTangent μ t (deriv (slopeCost μ) t) u ∧ regTangent μ t (deriv (slopeCost μ) t) u ≤
+          C * secondDiff μ t u ∧ k * secondDiff μ t u ≤ regTangent μ t (deriv (slopeCost μ) t)
+          (-u) ∧ regTangent μ t (deriv (slopeCost μ) t) (-u) ≤ C * secondDiff μ t u ∧ k * (u *
+          (deriv (slopeCost μ) (t + u) - deriv (slopeCost μ) (t - u))) ≤ secondDiff μ t u ∧
+          secondDiff μ t u ≤ C * (u * (deriv (slopeCost μ) (t + u) - deriv (slopeCost μ) (t -
+          u))))
+      (_hpow : ∀ (u v : ℝ), (0 : ℝ) < u → u ≤ v → v ≤ U → k * (v / u) ^ p * secondDiff μ t u ≤
+          secondDiff μ t v ∧ secondDiff μ t v ≤ C * (v / u) ^ aux1 * secondDiff μ t u),
+    let u : Vertex (1 : ℕ) := regLocalAnchor m μ t θ (-((2 : ℝ) * (↑m : ℝ))) c₀
+    let V : ℤ × ℤ → Vertex (1 : ℕ) := regLocalAnchor m μ t θ ((2 : ℝ) * (↑m : ℝ))
+    let L : ℝ := (Kc + (1 : ℝ)) * v ^ (2 : ℕ) * Q
+    let E : Set (Config (1 : ℕ)) := regLocalForward μ t b w₀ Q L n u
+    let F' : ℤ × ℤ → Set (Config (1 : ℕ)) := fun (d : ℤ × ℤ) ↦ regLocalBackward μ t b w₀ Q L n (V
+        d)
+    let G' : ℤ × ℤ → Set (Config (1 : ℕ)) := fun (d : ℤ × ℤ) ↦ allWalkPairTest μ t q Cp v m u (V
+        d)
+    let S : Finset (ℤ × ℤ) := regLocalCells θ D c₀
+    ∀ (_hKL : L ≤ K * v ^ (2 : ℕ) * q),
+    {ω : Config (1 : ℕ) | ∃ (x : Vertex (1 : ℕ)) (y : Vertex (1 : ℕ)), regInCell m μ t θ c₀ x ∧
+        |(↑y.1 : ℝ) - (↑x.1 : ℝ)| ≤ (↑m : ℝ) ∧ |regTransverse t x y| ≤ (D + (1 : ℝ)) * scaleR μ
+        (↑m : ℝ) t ^ (2 : ℕ) ∧
+        have a := D ^ (4 / 5 : ℝ);
+        have q := scaleR μ (↑m : ℝ) t;
+        have cost := (↑(passageTime ω x y) : ℝ) - regLinear μ t b x y;
+        cost < -(a / (2 : ℝ)) * q ∨ (D * q ^ (2 : ℕ) ≤ |regTransverse t x y| ∨ (↑y.1 : ℝ) - (↑x.1
+        : ℝ) = -(↑m : ℝ)) ∧ cost < (20 : ℝ) * a * q} ⊆ E ∪ ⋃ d ∈ S, F' d ∪ G' d := by
+  intro w K hw hw' hK p _ k C U hp hk hU₀ G hslope J hJ θ hθ D₀ hD₀ hlarge D hD hD₂₄ hD₁ hDpos a v
+    ha H hεU hε₁ hεG Ns hNs N m hm t ht c₀ b q hmS hmC' hmW hm₂ hmr hqW hqM hqM' hq hwq hwm n hn
+      hmn Q hqQ hQq htan hpow u V L E F' G' S hKL
+  rintro ω ⟨x, y, hx, hr, htrans, hcost⟩
+  by_contra hb
+  let d : ℤ × ℤ := (⌊(y.1 : ℝ) / (m * θ)⌋, ⌊regTransverse t 0 y / (q ^ 2 * θ)⌋)
+  have hy : regInCell m μ t θ d y := regLocal_mem_floor_cell m μ t θ y hmr hq hθ
+  have hd := regLocal_mem_cells hmr hq hθ hx hy hr htrans
+  have hbE : ω ∉ E := fun he => hb (Or.inl he)
+  have hbF : ω ∉ F' d := fun hf => hb (Or.inr (mem_iUnion₂.2 ⟨d, hd, Or.inl hf⟩))
+  have hbG : ω ∉ G' d := fun hg => hb (Or.inr (mem_iUnion₂.2 ⟨d, hd, Or.inr hg⟩))
+  obtain ⟨hux₀, hux₁⟩ := regLocal_anchor_close m μ t θ (-(2 * (m : ℝ))) c₀ x hx
+  obtain ⟨hyv₀, hyv₁⟩ := regLocal_anchor_close m μ t θ (2 * (m : ℝ)) d y hy
+  have hux : |((x.1 : ℝ) - (u.1 : ℝ)) - 2 * m| ≤ w * m := by
+    simpa only [sub_eq_add_neg] using hux₀.trans hwm
+  have hyv : |(((V d).1 : ℝ) - (y.1 : ℝ)) - 2 * m| ≤ w * m := by
+    convert hyv₀.trans hwm using 1
+    rw [← abs_neg]
+    congr 1
+    ring
+  have huxT := hux₁.trans hwq
+  have hyvT : |regTransverse t y (V d)| ≤ (w / 2) * q ^ 2 := by
+    have he : regTransverse t y (V d) = -regTransverse t (V d) y := by
+      unfold regTransverse
+      ring
+    rw [he, abs_neg]
+    exact hyv₁.trans hwq
+  have hwQ : (w / 2) * q ^ 2 ≤ w₀ * Q ^ 2 := by
+    have hh := mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hq.le hqQ 2) hw₀.le
+    rw [show w / 2 = w₀ by dsimp [w]; ring]
+    exact hh
+  have huxC : |((x.1 : ℝ) - (u.1 : ℝ)) - n| ≤ w₀ * n := by
+    rw [hn, ← mul_assoc, mul_comm w₀ 2]
+    exact hux
+  have hyvC : |(((V d).1 : ℝ) - (y.1 : ℝ)) - n| ≤ w₀ * n := by
+    rw [hn, ← mul_assoc, mul_comm w₀ 2]
+    exact hyv
+  have hlx : (passageTime ω u x : ℝ) - regLinear μ t b u x ≤ L :=
+    le_of_not_gt fun h => hbE ⟨x, huxC, huxT.trans hwQ, h⟩
+  have hly : (passageTime ω y (V d) : ℝ) - regLinear μ t b y (V d) ≤ L :=
+    le_of_not_gt fun h => hbF ⟨y, hyvC, hyvT.trans hwQ, h⟩
+  obtain ⟨hn₀, hn₁, hz, hzfar⟩ :=
+    allWalk_anchor_span hw' hD₁ hr hux hyv (huxT.trans (by gcongr; linarith)) (hyvT.trans (by
+      gcongr; linarith)) htrans
+  let n : ℝ := ((V d).1 : ℝ) - (u.1 : ℝ)
+  let z := regTransverse t u (V d)
+  let r := n / m
+  have hn : 0 < n := by dsimp [n]; linarith
+  have hr₀ : 0 < r := div_pos hn hmr
+  have hr₆ : r ≤ 6 := (div_le_iff₀ hmr).2 hn₁
+  have he : ((V d).2 0 : ℝ) - (u.2 0 : ℝ) = z + t * n := by dsimp [z, n, regTransverse]; ring
+  obtain ⟨hsl, hzu⟩ := allWalk_span_slopes hmr hn ht hD₁ hU₀ hn₀
+    hz hqM hε₁ hεU he
+  have hsl' : |((V d).2 0 : ℝ) - (u.2 0 : ℝ)| ≤ (5 / 2) * (m * r) := by
+    rwa [show (m : ℝ) * r = n by dsimp [r]; field_simp]
+  have htest : |(passageTime ω u (V d) : ℝ) - μ.val (point (V d) - point u)| ≤
+      Cp * v ^ 2 * (3 + Real.sqrt (|z| / q ^ 2)) * q :=
+    le_of_not_gt fun h => hbG ⟨hr₀, hr₆, hsl', h⟩
+  have hz' : |z| / q ^ 2 ≤ D + 2 := (div_le_iff₀ (by positivity : 0 < q ^ 2)).2 hz
+  obtain ⟨hsmallD, hlargeD, _⟩ := hlarge D hD
+  have herr := allWalk_error_size hD₁ hCp hK hz'
+  have htotal :
+      (Cp * v ^ 2 * (3 + Real.sqrt (|z| / q ^ 2)) + 2 * K * v ^ 2) * q ≤
+        a / 2 * q := mul_le_mul_of_nonneg_right (herr.trans hsmallD) hq.le
+  obtain ⟨hnorm, hnormfar⟩ := allWalk_reducedNorm_bounds μ hmr hk hp.le hD₂₄
+    (fun s hs hsu => ⟨(htan s hs hsu).2.1, (htan s hs hsu).2.2.2.1⟩)
+    (fun s z hs hsz hzu => (hpow s z hs hsz hzu).1) u (V d) hn₀ hn₁ hzu
+  have htri := allWalk_triangle μ t b ω u x y (V d)
+  have hdev := (abs_le.mp htest).1
+  -- Subtract the same linear charge along each leg of the triangle inequality.
+  have hlower : μ.val (point (V d) - point u) - regLinear μ t b u (V d) - a / 2 * q ≤
+      (passageTime ω x y : ℝ) - regLinear μ t b x y := by
+    have hlx' := hlx.trans hKL
+    have hly' := hly.trans hKL
+    rw [add_mul] at htotal
+    linarith only [htri, hlx', hly', hdev, htotal]
+  rcases hcost with hbad | ⟨hgeom, hbad⟩
+  · linarith only [hbad, hlower, hnorm]
+  · rcases hgeom with hfar | hback
+    · have hfar' := hnormfar (hzfar hfar)
+      have hlargeD' := mul_le_mul_of_nonneg_right hlargeD hq.le
+      linarith only [hbad, hlower, hfar', hlargeD', mul_nonneg ha.le hq.le]
+    · exact allWalk_backward_exclusion hJ hDpos.le ha hmr.le hqM hqM'
+        hεG (hslope t) (regLocal_deriv_bound μ t) htrans hback hbad
+
+/-- The proof of `allWalk_measure_cheap_witness_of_inputs`, stated with names for its long
+hypotheses and its conclusion. -/
+private theorem allWalk_measure_cheap_witness_of_inputs_core
+    (h_tangent_secondDiff_scaleR_powers_of_useful : TangentSecondDiffScaleRPowersOfUsefulInput)
+    (h_scaleR_growth : ScaleRGrowthInput)
+    (h_width_bounds_and_abs_symmSecant_sub_le : WidthBoundsAndAbsSymmSecantSubLeInput)
+    (h_measure_pair_tail_of_abs_le : MeasurePairTailOfAbsLeInput)
+    (h_measure_free_connect_of_abs_le : MeasureFreeConnectOfAbsLeInput) (F : Measure ℝ≥0)
+    [IsProbabilityMeasure F] (hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
+    AllWalkMeasureCheapWitnessOfInputsConclusion P μ := by
+  unfold AllWalkMeasureCheapWitnessOfInputsConclusion
   obtain ⟨c, hc, hscale⟩ := h_scaleR_growth F hU P hP μ hμ (5 / 4) (by norm_num)
   let K₀ := max 1 c⁻¹
   have hK₀ : 1 ≤ K₀ := le_max_left ..
@@ -434,7 +621,7 @@ theorem allWalk_measure_cheap_witness_of_inputs
       _ ≤ C * (m : ℝ) ^ β * (2 * R) := mul_le_mul_of_nonneg_left (hR₁ t ht) (by positivity)
       _ = _ := by ring
   obtain ⟨G, hG, hslope⟩ := regLocal_slope_lower F P hP μ hμ
-  let J := μ.1 (pt2 0 1)
+  let J := μ.val (pt2 0 1)
   have hJ : 0 ≤ J := apply_nonneg _ _
   let θ := w / 4
   have hθ : 0 < θ := by dsimp [θ]; positivity
@@ -514,88 +701,91 @@ theorem allWalk_measure_cheap_witness_of_inputs
   refine (measure_mono (regCheapWitnesses_subset_localTest μ t b θ D m c₀ hDpos.le hq.le)).trans
     ((measure_mono (t := E ∪ ⋃ d ∈ S, F' d ∪ G' d) ?_).trans
       ((allWalk_exception_bound P S E F' G' hK.le hE hF hG').trans ?_))
-  · rintro ω ⟨x, y, hx, hr, htrans, hcost⟩
-    by_contra hb
-    let d : ℤ × ℤ := (⌊(y.1 : ℝ) / (m * θ)⌋, ⌊regTransverse t 0 y / (q ^ 2 * θ)⌋)
-    have hy : regInCell m μ t θ d y := regLocal_mem_floor_cell m μ t θ y hmr hq hθ
-    have hd := regLocal_mem_cells hmr hq hθ hx hy hr htrans
-    have hbE : ω ∉ E := fun he => hb (Or.inl he)
-    have hbF : ω ∉ F' d := fun hf => hb (Or.inr (mem_iUnion₂.2 ⟨d, hd, Or.inl hf⟩))
-    have hbG : ω ∉ G' d := fun hg => hb (Or.inr (mem_iUnion₂.2 ⟨d, hd, Or.inr hg⟩))
-    obtain ⟨hux₀, hux₁⟩ := regLocal_anchor_close m μ t θ (-(2 * (m : ℝ))) c₀ x hx
-    obtain ⟨hyv₀, hyv₁⟩ := regLocal_anchor_close m μ t θ (2 * (m : ℝ)) d y hy
-    have hux : |((x.1 : ℝ) - (u.1 : ℝ)) - 2 * m| ≤ w * m := by
-      simpa only [sub_eq_add_neg] using hux₀.trans hwm
-    have hyv : |(((V d).1 : ℝ) - (y.1 : ℝ)) - 2 * m| ≤ w * m := by
-      convert hyv₀.trans hwm using 1
-      rw [← abs_neg]
-      congr 1
-      ring
-    have huxT := hux₁.trans hwq
-    have hyvT : |regTransverse t y (V d)| ≤ (w / 2) * q ^ 2 := by
-      have he : regTransverse t y (V d) = -regTransverse t (V d) y := by
-        unfold regTransverse
-        ring
-      rw [he, abs_neg]
-      exact hyv₁.trans hwq
-    have hwQ : (w / 2) * q ^ 2 ≤ w₀ * Q ^ 2 := by
-      have hh := mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hq.le hqQ 2) hw₀.le
-      rw [show w / 2 = w₀ by dsimp [w]; ring]
-      exact hh
-    have huxC : |((x.1 : ℝ) - (u.1 : ℝ)) - n| ≤ w₀ * n := by
-      rw [hn, ← mul_assoc, mul_comm w₀ 2]
-      exact hux
-    have hyvC : |(((V d).1 : ℝ) - (y.1 : ℝ)) - n| ≤ w₀ * n := by
-      rw [hn, ← mul_assoc, mul_comm w₀ 2]
-      exact hyv
-    have hlx : (passageTime ω u x : ℝ) - regLinear μ t b u x ≤ L :=
-      le_of_not_gt fun h => hbE ⟨x, huxC, huxT.trans hwQ, h⟩
-    have hly : (passageTime ω y (V d) : ℝ) - regLinear μ t b y (V d) ≤ L :=
-      le_of_not_gt fun h => hbF ⟨y, hyvC, hyvT.trans hwQ, h⟩
-    obtain ⟨hn₀, hn₁, hz, hzfar⟩ :=
-      allWalk_anchor_span hw' hD₁ hr hux hyv (huxT.trans (by gcongr; linarith)) (hyvT.trans (by
-        gcongr; linarith)) htrans
-    let n : ℝ := ((V d).1 : ℝ) - (u.1 : ℝ)
-    let z := regTransverse t u (V d)
-    let r := n / m
-    have hn : 0 < n := by dsimp [n]; linarith
-    have hr₀ : 0 < r := div_pos hn hmr
-    have hr₆ : r ≤ 6 := (div_le_iff₀ hmr).2 hn₁
-    have he : ((V d).2 0 : ℝ) - (u.2 0 : ℝ) = z + t * n := by dsimp [z, n, regTransverse]; ring
-    obtain ⟨hsl, hzu⟩ := allWalk_span_slopes hmr hn ht hD₁ hU₀ hn₀
-      hz hqM hε₁ hεU he
-    have hsl' : |((V d).2 0 : ℝ) - (u.2 0 : ℝ)| ≤ (5 / 2) * (m * r) := by
-      rwa [show (m : ℝ) * r = n by dsimp [r]; field_simp]
-    have htest : |(passageTime ω u (V d) : ℝ) - μ.1 (point (V d) - point u)| ≤
-        Cp * v ^ 2 * (3 + Real.sqrt (|z| / q ^ 2)) * q :=
-      le_of_not_gt fun h => hbG ⟨hr₀, hr₆, hsl', h⟩
-    have hz' : |z| / q ^ 2 ≤ D + 2 := (div_le_iff₀ (by positivity : 0 < q ^ 2)).2 hz
-    obtain ⟨hsmallD, hlargeD, _⟩ := hlarge D hD
-    have herr := allWalk_error_size hD₁ hCp hK hz'
-    have htotal :
-        (Cp * v ^ 2 * (3 + Real.sqrt (|z| / q ^ 2)) + 2 * K * v ^ 2) * q ≤
-          a / 2 * q := mul_le_mul_of_nonneg_right (herr.trans hsmallD) hq.le
-    obtain ⟨hnorm, hnormfar⟩ := allWalk_reducedNorm_bounds μ hmr hk hp.le hD₂₄
-      (fun s hs hsu => ⟨(htan s hs hsu).2.1, (htan s hs hsu).2.2.2.1⟩)
-      (fun s z hs hsz hzu => (hpow s z hs hsz hzu).1) u (V d) hn₀ hn₁ hzu
-    have htri := allWalk_triangle μ t b ω u x y (V d)
-    have hdev := (abs_le.mp htest).1
-    -- Subtract the same linear charge along each leg of the triangle inequality.
-    have hlower : μ.1 (point (V d) - point u) - regLinear μ t b u (V d) - a / 2 * q ≤
-        (passageTime ω x y : ℝ) - regLinear μ t b x y := by
-      have hlx' := hlx.trans hKL
-      have hly' := hly.trans hKL
-      rw [add_mul] at htotal
-      linarith only [htri, hlx', hly', hdev, htotal]
-    rcases hcost with hbad | ⟨hgeom, hbad⟩
-    · linarith only [hbad, hlower, hnorm]
-    · rcases hgeom with hfar | hback
-      · have hfar' := hnormfar (hzfar hfar)
-        have hlargeD' := mul_le_mul_of_nonneg_right hlargeD hq.le
-        linarith only [hbad, hlower, hfar', hlargeD', mul_nonneg ha.le hq.le]
-      · exact allWalk_backward_exclusion hJ hDpos.le ha hmr.le hqM hqM'
-          hεG (hslope t) (regLocal_deriv_bound μ t) htrans hback hbad
+  · exact allWalk_measure_cheap_witness_of_inputs_core_part1 μ c hscale Cp hCp Kc w₀ hKc hw₀ hw₀'
+      Nc hw hw' hK p _ k C U hp hk hU₀ G hslope hJ hθ D₀ hD₀ hlarge D hD hD₂₄ hD₁ hDpos ha hεU hε₁
+      hεG Ns hNs m hm t ht c₀ hmS hmC' hmW hm₂ hmr hqW hqM hqM' hq hwq hwm hn hmn hqQ hQq htan
+      hpow hKL
   · apply ENNReal.ofReal_le_ofReal
     exact allWalk_absorb_cell_count hK.le hD₁ (hcards hD₁ c₀) (hlarge D hD).2.2
+
+theorem allWalk_measure_cheap_witness_of_inputs
+    (h_tangent_secondDiff_scaleR_powers_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+      (_hU : UsefulLaw F)
+    (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+    ∃ p₀ p₁ β₀ β₁ c C u₀ : ℝ, 1 < p₀ ∧ p₀ ≤ p₁ ∧ 1 / 10 ≤ β₀ ∧ β₀ ≤ β₁ ∧ β₁ < 1 / 2 ∧
+      0 < c ∧ 0 < C ∧ 0 < u₀ ∧
+      ∀ t : ℝ, |t| ≤ 5 / 4 →
+        (∀ u : ℝ, 0 < u → u ≤ u₀ →
+          0 < secondDiff μ t u ∧
+          c * secondDiff μ t u ≤ regTangent μ t (deriv (slopeCost μ) t) u ∧
+          regTangent μ t (deriv (slopeCost μ) t) u ≤ C * secondDiff μ t u ∧
+          c * secondDiff μ t u ≤ regTangent μ t (deriv (slopeCost μ) t) (-u) ∧
+          regTangent μ t (deriv (slopeCost μ) t) (-u) ≤ C * secondDiff μ t u ∧
+          c * (u * (deriv (slopeCost μ) (t + u) - deriv (slopeCost μ) (t - u))) ≤
+            secondDiff μ t u ∧
+          secondDiff μ t u ≤
+            C * (u * (deriv (slopeCost μ) (t + u) - deriv (slopeCost μ) (t - u)))) ∧
+        (∀ u v : ℝ, 0 < u → u ≤ v → v ≤ u₀ →
+          c * (v / u) ^ p₀ * secondDiff μ t u ≤ secondDiff μ t v ∧
+          secondDiff μ t v ≤ C * (v / u) ^ p₁ * secondDiff μ t u) ∧
+        (∀ r s : ℝ, 1 ≤ r → r ≤ s →
+          c * (s / r) ^ β₀ * scaleR μ r t ≤ scaleR μ s t ∧
+          scaleR μ s t ≤ C * (s / r) ^ β₁ * scaleR μ r t))
+    (h_scaleR_growth : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (_hF : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (K : ℝ) (_hK : 1 ≤ K),
+    ∃ c : ℝ, 0 < c ∧ ∀ t : ℝ, |t| ≤ K → ∀ r s : ℝ, 1 ≤ r → r ≤ s →
+      c * (s / r) ^ (1 / 10 : ℝ) * scaleR μ r t ≤ scaleR μ s t ∧
+      scaleR μ s t ≤ Real.sqrt (s / r) * scaleR μ r t ∧
+      c * s ^ (1 / 4 : ℝ) ≤ scaleR μ s t)
+    (h_width_bounds_and_abs_symmSecant_sub_le : ∀ (μ : PtNorm 1) {s q w : ℝ} (_hs : 0 < s)
+    (_hw : 0 < w) (t : ℝ) (_hq : scaleR μ s t ≤ q) (_heq : s * secondDiff μ t (w / s) = q)
+    {b : ℝ} (_hb : ∀ y : ℝ, slopeCost μ t + b * (y - t) ≤ slopeCost μ y),
+    scaleR μ s t ^ 2 ≤ w ∧ w ≤ q * scaleR μ s t ∧ q * scaleR μ s t ≤ q ^ 2 ∧
+      |symmSecant μ t (w / s) - b| ≤ q / w)
+    (h_measure_pair_tail_of_abs_le : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (_hF : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (T : ℝ) (_hT : 1 ≤ T) (K : ℝ) (_hK : 1 ≤ K),
+    ∃ C : ℝ, 0 < C ∧ ∀ t : ℝ, |t| ≤ T →
+      ∀ n : ℕ, 1 ≤ n → ∀ q w : ℝ, 0 < q → 0 < w → envelopeB μ (1 / 10) 1 n t ≤ K * q →
+      w ≤ q ^ 2 →
+      ∀ a i : ℤ, ∀ m : ℕ, 1 ≤ m → ∀ j : ℤ, |(j : ℝ) / m| ≤ 2 * T →
+      ∀ v : ℝ, 1 ≤ v →
+        P {ω | C * q * v ^ 2 * (intTimeFactor ((m : ℝ) / n) +
+            Real.sqrt (|(j - t * m) / w|)) <
+          |(passageTime ω (vtx a i) (vtx (a + m) (i + j)) : ℝ) -
+            m * slopeCost μ ((j : ℝ) / m)|} ≤ ENNReal.ofReal (Real.exp (-v)))
+    (h_measure_free_connect_of_abs_le : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (_hF : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (T : ℝ) (_hT : 1 ≤ T) (_hT₂ : T ≤ 2)
+    (K : ℝ) (_hK : 1 ≤ K),
+    ∃ C θ : ℝ, 0 < C ∧ 0 < θ ∧ θ ≤ 1 / 32 ∧
+      ∀ a : ℝ, 0 < a → a ≤ 1 → ∃ n₀ : ℕ, 1 ≤ n₀ ∧ ∀ t : ℝ, |t| ≤ T →
+        ∀ n : ℕ, n₀ ≤ n → ∀ q w : ℝ, ∀ hq : 0 < q,
+        0 < w → scaleR μ n t ≤ q → q ≤ K * envelopeB μ (1 / 10) 1 n t →
+        envelopeB μ (1 / 10) 1 n t ≤ K * q →
+        (n : ℝ) * secondDiff μ t (w / n) = q →
+        ∀ x : Vertex 1, ∀ v : ℝ, 1 ≤ v →
+          P {ω | ∃ d : Vertex 1, |(d.1 : ℝ) - a * n| ≤ θ * a * n ∧
+            |(d.2 0 : ℝ) - t * d.1| ≤ θ * a * w ∧
+            (C * a ^ (1 / 10 : ℝ) * v ^ 2 <
+                intFreeCost μ t (symmSecant μ t (w / n)) q hq ω x (x + d) ∨
+              C * a ^ (1 / 10 : ℝ) * v ^ 2 <
+                intFreeCost μ t (symmSecant μ t (w / n)) q hq ω (x - d) x)} ≤
+            ENNReal.ofReal (C * Real.exp (-v)))
+    (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (hU : UsefulLaw F)
+    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
+    ∃ θ A c α D₀ : ℝ, 0 < θ ∧ 0 < A ∧ 0 < c ∧ 0 < α ∧ 1 ≤ D₀ ∧
+      ∀ D : ℝ, D₀ ≤ D → ∃ N : ℕ, 2 ≤ N ∧
+        ∀ (m : ℕ), N ≤ m → ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ c₀ : ℤ × ℤ,
+          let b := deriv (slopeCost μ) t
+          P (witnessEvent (regCheapWitnesses μ t b θ D m c₀)) ≤
+            ENNReal.ofReal (A * Real.exp (-(c * D ^ α))) :=
+  allWalk_measure_cheap_witness_of_inputs_core h_tangent_secondDiff_scaleR_powers_of_useful
+    h_scaleR_growth h_width_bounds_and_abs_symmSecant_sub_le h_measure_pair_tail_of_abs_le
+    h_measure_free_connect_of_abs_le F hU P hP μ hμ
 
 end FPPCurvature

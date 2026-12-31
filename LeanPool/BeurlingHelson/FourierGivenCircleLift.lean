@@ -34,7 +34,7 @@ theorem given_circle_lift_every_power_printed_rate
       ENNReal.ofReal (((4*realLineConstant)⁻¹)^(1/8:ℝ) *
         (Real.log (|(n:ℝ)| *globalDefect p)/
           (Real.log (Real.log (3+|(n:ℝ)| *globalDefect p)))^2)^(1/8:ℝ))≤
-      ∑' k,ENNReal.ofReal ‖fourierCoeff (intPower f (nonzero_of_unit f hunit) n) k‖ := by
+      ∑' k,ENNReal.ofReal ‖AddCircle.fourierCoeff (intPower f (nonzero_of_unit f hunit) n) k‖ := by
   obtain ⟨q,hq,hqlift⟩:=circle_lift f hunit
   have hconst:=lift_difference_constant p q hp hq.continuous
       (fun x=>(hlift x).trans (hqlift x).symm)
@@ -55,8 +55,8 @@ theorem given_circle_lift_every_power_printed_rate
   let g := intPower f (nonzero_of_unit f hunit) n
   rw [←wienerNorm_eq_ennreal_tsum g]
   classical
-  by_cases hs : Summable (fun k=>‖fourierCoeff g k‖)
-  · let M := ∑' k,‖fourierCoeff g k‖
+  by_cases hs : Summable (fun k=>‖AddCircle.fourierCoeff g k‖)
+  · let M := ∑' k,‖AddCircle.fourierCoeff g k‖
     have hM : 0≤M := tsum_nonneg (fun _=>norm_nonneg _)
     have H:=hpowers n hl
     change ENNReal.ofReal

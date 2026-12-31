@@ -414,7 +414,7 @@ theorem abs_im_exp_gt_two_pi_of_frontier
       have := Real.add_one_le_exp (1 : ℝ)
       linarith
     have h4 : Real.exp 4 = Real.exp 1 ^ 4 := by
-      rw [← Real.exp_nat_mul]
+      rw [← Real.exp_natCast_mul]
       norm_num
     have hsq : (4 : ℝ) ≤ Real.exp 1 ^ 2 := by nlinarith [h1]
     have hid : Real.exp 1 ^ 4 = (Real.exp 1 ^ 2) ^ 2 := by ring

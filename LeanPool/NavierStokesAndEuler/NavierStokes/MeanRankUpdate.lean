@@ -795,7 +795,7 @@ theorem meanClass_of_interior_support (s : WeightedClasses.StripData D) (f : D �
       filter_upwards [s.isOpen_domain.mem_nhds hx, hK.isOpen_compl.mem_nhds hxK] with y hy hyK
       exact hzero y hy hyK
     rw [iteratedFDeriv_congr_germ he j, iteratedFDeriv_fun_zero]
-    simp only [Pi.zero_apply, norm_zero]
+    simp only [norm_zero]
     exact mul_nonneg (div_nonneg hC hδ.le) (s.zeta_nonneg x hx)
 
 end ClassTools
@@ -1465,7 +1465,7 @@ theorem radial_zero_outside (F : SmoothFamily E) {power lo hi M : ℝ}
       (fun h => hz (Ioo_subset_Icc_self h))
   unfold radial PressureStream.streamBeta PressureStream.graphDz
   rw [he.fderiv_eq, fderiv_fun_const]
-  simp only [Pi.zero_apply, zero_apply, neg_zero]
+  simp only [zero_apply, neg_zero]
 
 theorem radial_tsupport (F : SmoothFamily E) {power lo hi M : ℝ}
     (hlo0 : 0 < lo) (horder : lo < hi) (hp : 0 < power) (v : PressureStream.Plane)
@@ -2167,7 +2167,7 @@ theorem slow_streamBeta_eq_slow_direction (lo hi power M : ℝ) (v : PressureStr
       (Y + t • wfast) Y
   have hz := fderiv_apply_eq_of_line_eq ((0 : ℝ), ((0 : E), wfast)) hΨ
     (differentiableAt_const (Ψ p)) he
-  simp only [fderiv_fun_const, Pi.zero_apply, _root_.zero_apply] at hz
+  simp only [fderiv_fun_const, _root_.zero_apply] at hz
   have hw : ((0 : ℝ), (w, wfast)) = ((0 : ℝ), (w, (0 : PressureStream.Plane))) +
       ((0 : ℝ), ((0 : E), wfast)) := by ext <;> simp only [Prod.mk_add_mk, add_zero, zero_add]
   change -(fderiv ℝ Ψ p ((0 : ℝ), (w, wfast))) = -(fderiv ℝ Ψ p ((0 : ℝ), (w, (0 :

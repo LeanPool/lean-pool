@@ -51,7 +51,7 @@ theorem measurable_minPerimeter (u : ℤ × ℤ) :
 theorem excess_mul_pow (s M : ℝ≥0) : (s - M) * M ^ 63 ≤ s ^ 64 := by
   by_cases h : M ≤ s
   · calc
-      (s - M) * M ^ 63 ≤ s * s ^ 63 := mul_le_mul' tsub_le_self (pow_le_pow_left' h 63)
+      (s - M) * M ^ 63 ≤ s * s ^ 63 := mul_le_mul' tsub_le_self (pow_le_pow_left h 63)
       _ = s ^ 64 := (pow_succ' s 63).symm
   · rw [tsub_eq_zero_of_le (le_of_not_ge h), zero_mul]
     exact zero_le

@@ -448,7 +448,7 @@ private theorem closedEmbeddingOfPairedFibres
   obtain ⟨g, hgemb, hgZ⟩ :=
     Hindman.exists_isClosedEmbedding_nStar_of_infinite_closed hZsub hZcl hZinf
   refine ⟨fun p => φ (g p : Ultrafilter ℕ), Continuous.isClosedEmbedding ?_ ?_⟩
-  · exact hcont.comp (continuous_subtype_val.comp hgemb.continuous)
+  · exact hcont.comp (continuous_subtypeVal.comp hgemb.continuous)
   · intro a b hab
     exact hgemb.injective (Subtype.ext (hZinj _ _ (hgZ a) (hgZ b) hab))
 
@@ -558,7 +558,7 @@ theorem exists_isMultiPoint_or_isClosedEmbedding_nStar
       obtain ⟨g, hgemb, hgD⟩ :=
         Hindman.exists_isClosedEmbedding_nStar_of_infinite_closed hDsub hDcl hDinf
       refine ⟨fun p => φ (g p : Ultrafilter ℕ), Continuous.isClosedEmbedding ?_ ?_⟩
-      · exact hcont.comp (continuous_subtype_val.comp hgemb.continuous)
+      · exact hcont.comp (continuous_subtypeVal.comp hgemb.continuous)
       · intro a b hab
         exact hgemb.injective (Subtype.ext (hKinj _ _ (hDK (hgD b)) hab))
     · -- **Case B2**: the doubled points are dense in `βℕ∖ℕ`.

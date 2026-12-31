@@ -51,7 +51,7 @@ lemma star_form (hJ : Jᴴ = J) u v : star (star u ⬝ᵥ J *ᵥ v) = star v ⬝
 /-- The quasi-reflection x ↦ x − v σ⁻¹ h(v, x) in U(J), where h(v, x) = vᴴJx, J is hermitian,
 and σ is a unit with σ + σBar = h(v, v). -/
 noncomputable def quasiReflection (hJ' : IsUnit J) v (σ : Rˣ) (h : σ + star ↑σ =
-  star v ⬝ᵥ J *ᵥ v) := U.of hJ' (1 - σ⁻¹.1 • vecMulVec v (star v ᵥ* J)) (by
+  star v ⬝ᵥ J *ᵥ v) := U.of hJ' (1 - σ⁻¹.val • vecMulVec v (star v ᵥ* J)) (by
   simp [sub_mul, mul_sub, vecMulVec_mul, mul_vecMulVec, star_vecMul, vecMulVec_mulVec, ← ext_iff]
   grind [Units.mul_inv, star_mul, star_one, dotProduct_mulVec])
 
@@ -70,31 +70,32 @@ include val
 A is U_ι D with U ∈ GL_n(R), U_ι its columns at ι, and D = (rows ι of U⁻¹)·y block upper
 triangular for wt. -/
 lemma IsValuationPair.hermite y (wt : k → ℕ := 0) : ∃ U ∈ intGL n R, ∃ (D : Matrix k k A),
-    D.BlockTriangular wt ∧ y = U.1.submatrix id ι * D ∧ U⁻¹.1.submatrix ι id * y = D :=
-  let P s U := U ∈ intGL .. ∧ ∀ j ∈ s, ∀ i ∉ (filter (wt · ≤ wt j) s).map ι, (U.1 * y) i j = 0
+    D.BlockTriangular wt ∧ y = U.val.submatrix id ι * D ∧ U⁻¹.val.submatrix ι id * y = D :=
+  let P s U := U ∈ intGL .. ∧ ∀ j ∈ s, ∀ i ∉ (filter (wt · ≤ wt j) s).map ι, (U.val * y) i j = 0
   have ⟨U, u, e⟩ : Exists (P univ) := univ.induction_on_max_value wt (by aesop) fun a s _ _ h ↦
-    (((insert a s).map ι)ᶜ.induction_on' (motive := (∃ U, P s U ∧ ∀ i ∈ ·, (U.1 * y) i a = 0))
+    (((insert a s).map ι)ᶜ.induction_on' (motive := (∃ U, P s U ∧ ∀ i ∈ ·, (U.val * y) i a = 0))
     (by simpa) fun i _ _ _ _ ⟨U, ⟨u, h⟩, _⟩ ↦ by
-  obtain ⟨_, _, ⟨_, x, _⟩, _, _, z, _⟩ := by simpa using val ((-U.1 * y) (ι a) a) ((-U.1 * y) i a)
+  obtain ⟨_, _, ⟨_, x, _⟩, _, _, z, _⟩ := by
+    simpa using val ((-U.val * y) (ι a) a) ((-U.val * y) i a)
   exists _, ⟨mul_mem (transvectionGL_mem_intGL (.symm ?x) z) (mul_mem (transvectionGL_mem_intGL
     (?x : ι a ≠ i) (add_mem R.one_mem x)) u), ?_⟩ <;> simp at h ⊢ <;> grind +splitImp
     [mem_compl, transvection_mul_apply_same, transvection_mul_apply_of_ne]).imp (by aesop)
   ⟨_, inv_mem u, _, fun _ _ _ ↦ by apply e <;> simp [*], .symm (.trans (ext fun _ _ ↦ by
-    apply sum_of_injOn _ ι.2.injOn <;> aesop) (U.1.invOf_mul_cancel_left y)), rfl⟩
+    apply sum_of_injOn _ ι.inj'.injOn <;> aesop) (U.val.invOf_mul_cancel_left y)), rfl⟩
 
 /-- If (A, R) satisfies `IsValuationPair` and the n × k matrix X over A has a left inverse, there is
 an invertible b, block upper triangular for wt, such that X b has entries in R and a left
 inverse with entries in R. -/
 lemma IsValuationPair.exists_isPrimitiveMatrix_mul {X : Matrix n k A} (h : HasLeftInv X) (wt :
-  k → ℕ := 0) : ∃ b : GL k A, b.1.BlockTriangular wt ∧ IsPrimitiveMatrix R (X * b.1) := by
+  k → ℕ := 0) : ∃ b : GL k A, b.val.BlockTriangular wt ∧ IsPrimitiveMatrix R (X * b.val) := by
   obtain ⟨⟨L, _⟩, U, _, D, _, e, f⟩ := h, val.hermite .inr (X.fromRows 0) wt
-  cases (congr(toRows₁ $e) : X = U.1.toBlocks₁₂ * D)
+  cases (congr(toRows₁ $e) : X = U.val.toBlocks₁₂ * D)
   obtain ⟨b, ⟨⟩⟩ := IsUnit.of_mul_eq_one_right _ (by rwa [L.mul_assoc])
-  let left : Matrix k n A := U⁻¹.1.submatrix Sum.inr Sum.inl
-  have cancel : left * U.1.toBlocks₁₂ = 1 := by
-    have e' : U⁻¹.1.submatrix (Function.Embedding.inr : k ↪ n ⊕ k) id *
-        (U.1.toBlocks₁₂.fromRows (0 : Matrix k k A)) = 1 := by
-      have hEq := congrArg (fun Z : Matrix k k A ↦ Z * b⁻¹.1) f
+  let left : Matrix k n A := U⁻¹.val.submatrix Sum.inr Sum.inl
+  have cancel : left * U.val.toBlocks₁₂ = 1 := by
+    have e' : U⁻¹.val.submatrix (Function.Embedding.inr : k ↪ n ⊕ k) id *
+        (U.val.toBlocks₁₂.fromRows (0 : Matrix k k A)) = 1 := by
+      have hEq := congrArg (fun Z : Matrix k k A ↦ Z * b⁻¹.val) f
       simpa [fromRows_mul, Matrix.mul_assoc] using hEq
     rw [← e']
     ext a c
@@ -110,16 +111,16 @@ omit [Fintype k] in
 and an injection ι: k → n, some V in GL_n(R) makes the columns of MV outside the image of ι
 vanish. -/
 lemma IsValuationPair.exists_mul_clear_cols [Finite k] : ∃ V ∈ intGL n R, ∀ a, ∀ j ∉ Set.range ι,
-    (M * V.1) a j = 0 := by
+    (M * V.val) a j = 0 := by
   let := Fintype.ofFinite k
   obtain ⟨g, hg, D, _, h, _⟩ := val.hermite ι Mᵀ
-  have eq : g⁻¹.1 * Mᵀ = (1 : Matrix n n A).submatrix id ι * D :=
-    h ▸ (g.2.mul_assoc ..).symm.trans congr(submatrix $g.inv_mul _ ι * D)
+  have eq : g⁻¹.val * Mᵀ = (1 : Matrix n n A).submatrix id ι * D :=
+    h ▸ (g.inv.mul_assoc ..).symm.trans congr(submatrix $g.inv_mul _ ι * D)
   refine ⟨transposeGL g⁻¹, ?_, fun a j hj ↦ ?_⟩
   · apply mem_intGL.2
-    change (∀ i j, g⁻¹.1 j i ∈ R) ∧ ∀ i j, g.1 j i ∈ R
+    change (∀ i j, g⁻¹.val j i ∈ R) ∧ ∀ i j, g.val j i ∈ R
     exact ⟨fun i j ↦ (mem_intGL.1 hg).2 j i, fun i j ↦ (mem_intGL.1 hg).1 j i⟩
-  · change (M * (g⁻¹.1)ᵀ) a j = 0
+  · change (M * (g⁻¹.val)ᵀ) a j = 0
     rw [← transpose_transpose M, ← transpose_mul, eq]
     change ((1 : Matrix n n A).submatrix id ι * D) j a = 0
     simp only [Matrix.mul_apply, submatrix_apply]
@@ -142,8 +143,15 @@ lemma HasLeftInv.of_ne_zero {x : n → R} (h : x ≠ 0) : HasLeftInv (replicateC
   .of_ker_le_bot (by simp_all [LE.le, mulVec, funext_iff]; grind)
 
 lemma Filling.exists_basis_matrix (L : Submodule R _) : ∃ x : Matrix n (Fin (Module.finrank R L)) R,
-  HasLeftInv x ∧ colSpan x = L := ⟨(L.subtype ∘ₗ (LinearEquiv.ofFinrankEq _ _
-  (by simp)).1).toMatrix', by simp [← toLin'_apply', LE.le, colSpan, HasLeftInv.of_ker_le_bot]⟩
+  HasLeftInv x ∧ colSpan x = L := by
+  let e : (Fin (Module.finrank R L) → R) ≃ₗ[R] L := LinearEquiv.ofFinrankEq _ _ (by simp)
+  refine ⟨(L.subtype ∘ₗ e.toLinearMap).toMatrix', ?_, ?_⟩
+  · apply HasLeftInv.of_ker_le_bot
+    rw [LinearMap.mulVecLin_toMatrix']
+    exact le_of_eq (LinearMap.ker_eq_bot_of_injective (L.subtype_injective.comp e.injective))
+  · rw [colSpan, LinearMap.mulVecLin_toMatrix']
+    rw [LinearMap.range_comp_of_range_eq_top _ (LinearMap.range_eq_top.mpr e.surjective),
+      Submodule.range_subtype]
 
 /-- The quasi-reflection along `v` with parameter `σ` sends `x` to `x − σ⁻¹ h(v, x) v`. -/
 lemma quasiReflection_mulVec [StarRing R] {J : Matrix n n R} (hJ : Jᴴ = J) (hJ' : IsUnit J)
@@ -203,7 +211,7 @@ variable [StarRing R] (hz : ∃ z : R, IsUnit (z - star z)) {J : Matrix n n R} (
   (hJ' : IsUnit J) (hX : HasLeftInv X) (hY : HasLeftInv Y) (h : Xᴴ * J * X = Yᴴ * J * Y)
 
 lemma HasLeftInv.of_isUnit_gram : IsUnit (Xᴴ * J * X) → HasLeftInv X :=
-  (⟨_, (Matrix.mul_assoc ..).trans ·.unit.4⟩)
+  (⟨_, (Matrix.mul_assoc ..).trans ·.unit.inv_val⟩)
 
 include hz hJ hJ' hX hY h
 
@@ -213,7 +221,7 @@ invertible hermitian J and a subgroup H of U(J) containing all quasi-reflections
 invertible X, Y with XᴴJX = YᴴJY satisfy gX = Y for some g in H. -/
 lemma witt_of_quasiReflection_mem [Finite k] (H : Subgroup _) (hH : ∀ v σ h,
   quasiReflection hJ hJ' v σ h ∈ H) : ∃ g ∈ H,
-  g.1.1 * X = Y := by
+  g.val.val * X = Y := by
   let := Fintype.ofFinite k
   classical
   -- Match the columns one at a time. Write `h(u, v) = star u ⬝ᵥ J *ᵥ v`; the columns in `s` are
@@ -281,7 +289,7 @@ hermitian J, left invertible X, Y with XᴴJX = YᴴJY satisfy g X = Y for some 
 
 Known result: Witt's extension theorem for hermitian forms; unimodular lattices; Iwasawa
 decomposition. -/
-lemma witt [Finite k] : ∃ g : U J, g.1.1 * X =
+lemma witt [Finite k] : ∃ g : U J, g.val.val * X =
   Y := by simpa using witt_of_quasiReflection_mem hz hJ hJ' hX hY h ⊤
 
 end
@@ -310,17 +318,18 @@ include hx'
 
 /-- For x' in 𝐔, the entries in rows outside the first block and columns outside the last block
 are those of the identity: x' keeps the span X of the e_a and is trivial on X^⊥/X. -/
-lemma apply_inr_of_mem_besselU i j : (∀ a, j ≠ eStar a) → x'.1 (inr i) j = ite (inr i = j) 1 0 := by
+lemma apply_inr_of_mem_besselU i j :
+    (∀ a, j ≠ eStar a) → x'.val (inr i) j = ite (inr i = j) 1 0 := by
   simp_all; grind
 
 /-- An element of the unipotent group 𝐔 that fixes ϱ vectors whose coordinates at e*₁, …, e*_ϱ
 form the identity matrix is 1. -/
-lemma eq_one_of_mem_besselU_of_fix {B : Matrix 𝔰.BesselIndex (Fin 𝔰.ϱ) A} (h : x'.1.1 * B = B)
+lemma eq_one_of_mem_besselU_of_fix {B : Matrix 𝔰.BesselIndex (Fin 𝔰.ϱ) A} (h : x'.val.val * B = B)
     (e : B.toRows₂.toRows₂ = 1) : x' = 1 := by
   -- The rows `inr i` of `x'` are those of `1`, by `apply_inr_of_mem_besselU` and, in the columns
   -- `eStar b`, by `h_fix` and `hB`. The isometry equation in the row `eStar a` then gives the row
   -- `inl a` outside these columns, and `h_fix` gives the remaining entries.
-  set g : Matrix 𝔰.BesselIndex 𝔰.BesselIndex A := x'.1.1
+  set g : Matrix 𝔰.BesselIndex 𝔰.BesselIndex A := x'.val.val
   have hB_star (a b : Fin 𝔰.ϱ) : B (eStar a) b = if a = b then 1 else 0 := congrFun₂ e a b
   have h_row (i : 𝔰.BesselIndex)
       (hi : ∀ j : 𝔰.BesselIndex, (∀ a : Fin 𝔰.ϱ, j ≠ eStar a) → g i j = if i = j then 1 else 0)
@@ -346,15 +355,15 @@ lemma eq_one_of_mem_besselU_of_fix {B : Matrix 𝔰.BesselIndex (Fin 𝔰.ϱ) A}
   exacts [h_inl a j, h_inr i j]
 
 lemma submatrix_mul_besselFrame (M : Matrix m _ A) (e : n → m) :
-  (M * x'.1.1).submatrix e 𝔰.besselFrame = M.submatrix e 𝔰.besselFrame * frameMatrix x' :=
+  (M * x'.val.val).submatrix e 𝔰.besselFrame = M.submatrix e 𝔰.besselFrame * frameMatrix x' :=
   ext (by simp [sum_univ_castSucc, apply_inr_of_mem_besselU hx'])
 
 lemma frameMatrix_mul : frameMatrix (x * x') = frameMatrix x * frameMatrix x' :=
   submatrix_mul_besselFrame hx' ..
 
-lemma frameGram_inv_mul_mul (hx : x ∈ besselU) : T.frameGram (x'⁻¹ * γ * x).1 =
+lemma frameGram_inv_mul_mul (hx : x ∈ besselU) : T.frameGram (x'⁻¹ * γ * x).val =
   (frameMatrix x')ᴴ * T.frameGram γ * frameMatrix x
   := by simpa [submatrix_mul_besselFrame hx, ← mul_assoc, ← U.form_mul_inv_eq]
-  using congr($(submatrix_mul_besselFrame hx' (T.splitGram * γ.1.1)ᴴ _)ᴴ * _)
+  using congr($(submatrix_mul_besselFrame hx' (T.splitGram * γ.val.val)ᴴ _)ᴴ * _)
 
 end GRH

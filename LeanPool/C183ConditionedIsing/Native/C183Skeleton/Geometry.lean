@@ -78,19 +78,19 @@ theorem wall_frontier (s : Mark L) (c : Wall s) : Frontier (bondGraph L) (wallBo
   obtain ⟨va,vc⟩ := (mem_wall s c v).mp hv
   let U : Active s := ⟨u,ua⟩
   let V : Active s := ⟨v,va⟩
-  have related : Relation.EqvGen (fun e f : Active s=>meet e.1 f.1) U V :=
+  have related : Relation.EqvGen (fun e f : Active s=>meet e.val f.val) U V :=
     Quotient.exact (uc.trans vc.symm)
-  have step (e f : Active s) (hf : meet e.1 f.1) (hA : e.1∈A) : f.1∈A := by
+  have step (e f : Active s) (hf : meet e.val f.val) (hA : e.val∈A) : f.val∈A := by
     have em := sub hA
     obtain ⟨_,emc⟩ := (mem_wall _ _ _).mp em
     have qc : wallOf s f=wallOf s e := Quotient.sound
       (Relation.EqvGen.rel _ _ (by obtain ⟨p,a,b⟩ := hf; exact ⟨p,b,a⟩))
-    have fw : f.1∈wallBonds s c := (mem_wall _ _ _).mpr ⟨f.2,qc.trans emc⟩
+    have fw : f.val∈wallBonds s c := (mem_wall _ _ _).mpr ⟨f.property,qc.trans emc⟩
     by_contra nf
-    have ne' : e.1≠f.1 := fun eq => nf (eq ▸ hA)
+    have ne' : e.val≠f.val := fun eq => nf (eq ▸ hA)
     exact no _ hA _ fw nf ⟨ne',hf⟩
   have propagate (e f : Active s)
-      (hf : Relation.EqvGen (fun e f : Active s=>meet e.1 f.1) e f) : e.1∈A ↔ f.1∈A := by
+      (hf : Relation.EqvGen (fun e f : Active s=>meet e.val f.val) e f) : e.val∈A ↔ f.val∈A := by
     induction hf with
     | rel e f h =>
       refine ⟨step e f h,step f e ?_⟩

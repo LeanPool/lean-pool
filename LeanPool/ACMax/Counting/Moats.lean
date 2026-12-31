@@ -1088,21 +1088,17 @@ theorem deco_edge_moat_fires {n : ℕ} [Nonempty (Fin n)]
       hKucard, hKvcard]
     omega
   have hS1ne : S₁.Nonempty := by rw [hS1def]; exact Finset.insert_nonempty u _
-  have huF : u ∉ F := by
-    rw [hFdef]
-    intro hmem
-    rw [Finset.mem_sdiff] at hmem
-    exact hmem.2 (by rw [hS1def]; exact Finset.mem_insert_self u _)
-  have hvF : v ∉ F := by
-    rw [hFdef]
-    intro hmem
-    rw [Finset.mem_sdiff] at hmem
-    exact hmem.2 (by rw [hS1def]; exact Finset.mem_insert_of_mem (Finset.mem_insert_self v _))
   have hdisjS1F : Disjoint S₁ F := by
-    rw [Finset.disjoint_left]
-    intro a ha haF
-    rw [hFdef, Finset.mem_sdiff] at haF
-    exact haF.2 ha
+    rw [hFdef]
+    exact Finset.disjoint_sdiff
+  have huF : u ∉ F := by
+    apply Finset.disjoint_left.mp hdisjS1F
+    rw [hS1def]
+    exact Finset.mem_insert_self u _
+  have hvF : v ∉ F := by
+    apply Finset.disjoint_left.mp hdisjS1F
+    rw [hS1def]
+    exact Finset.mem_insert_of_mem (Finset.mem_insert_self v _)
   have hS2card : S₂.card = n - (S₁.card + F.card) := by
     rw [hS2def, Finset.card_compl, Fintype.card_fin,
       Finset.card_union_of_disjoint hdisjS1F]

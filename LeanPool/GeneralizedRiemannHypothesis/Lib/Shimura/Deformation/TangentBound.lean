@@ -74,14 +74,15 @@ lemma sqZeroSpecMap_point_lift {y Z} (e : toSqZeroSpec C ≫ Z = hp.isGroupBaseC
     specOver.map]; congr 2; aesop
 
 lemma isInfinitesimal_of_comp_eq_zero (Z : _ ⟶ x.groupScheme) : toSqZeroSpec C ≫ Z = 0 →
-  IsInfinitesimal (ofHom (fstHom C ..).1) Z := by
+  IsInfinitesimal (ofHom (fstHom C ..).toRingHom) Z := by
   simp [IsInfinitesimal, ↓eq_zero_iff_factors_zero_section]; tauto
 
 include hp in
 /-- Known result: Deformations of the PEL object have at most n-1 parameters. -/
 lemma tangent_bound [IsAlgClosed k] (hw : D.IsGoodAt (ker x₀.baseHom)) {V : ValuationSubring ℂ} {w}
   (e : FullStructure w) (hr : x₀.IsRigid) {χ : V →+* k} (h₀ : x₀.IsPullbackAlong (specMap χ) w)
-  (hρ : x.baseHom = (algebraMap ..).comp x₀.baseHom) (h : ∀ l, specMap (map (eval k M l)).1 ≫ x =
+  (hρ : x.baseHom = (algebraMap ..).comp x₀.baseHom) (h : ∀ l,
+      specMap (map (eval k M l)).toRingHom ≫ x =
   specMap (algebraMap ..) ≫ x₀ → l = 0) : finrank k M ≤ Fintype.card D.Index - 1 := by
   obtain ⟨_, ⟨-, c, hc, hc0, t, ht, H⟩, b, hb, ⟨_, _, co⟩, hN⟩ := isGoodAt_ker_spec hw
   have vanishes : x.baseHom (D.β - b) = 0 := by
@@ -89,19 +90,19 @@ lemma tangent_bound [IsAlgClosed k] (hw : D.IsGoodAt (ker x₀.baseHom)) {V : Va
   choose ω L Q A F P using by simpa [hρ] using x.exists_tangent_log vanishes
   choose Y J using exists_point_lift hp
   choose N hL using fun {C} [CommRing C] [Algebra k C] [IsLocalRing C] (y : placeTorsion x₀ C) ↦
-    have N := isInfinitesimal_of_comp_eq_zero (c • Y y.1) (y.rec (by
+    have N := isInfinitesimal_of_comp_eq_zero (c • Y y.val) (y.rec (by
       simp_all only [AlgHom.toRingHom_eq_coe, ne_eq, mem_ker, map_sub, map_one, sub_eq_zero,
         map_intCast, coe_comp, Function.comp_apply, ↓algebraMap_eq_inl', algebraMap_self,
         Submodule.mem_torsionBySet_iff, SetLike.coe_sort_coe,
         Subtype.forall, ModuleObj.comp_smul, ← map_smul, map_zero, implies_true]))
     have hL Z (e : toSqZeroSpec C ≫ Z = hp.isGroupBaseChange.pointEquiv
-      y := by simp [J]) := have n := isInfinitesimal_of_comp_eq_zero (Z - Y y.1) (by
+      y := by simp [J]) := have n := isInfinitesimal_of_comp_eq_zero (Z - Y y.val) (by
         simp only [AddGrpObj.comp_sub, sub_self, e, J]); by
       simpa only [L n, preimage_map, ConcreteCategory.hom_ofHom, hc, inl_zero, sqZeroMap_apply,
         fst_zero, ofId_apply, map_zero, snd_zero, LinearMap.comp_zero, inr_zero, add_zero, zero_mul,
         zero_add, ← smul_add, sub_add_cancel] using (A (n.smul c) N).symm
     And.intro N @hL
-  refine finrank_le_of_placeTorsion hw h₀ e (fun _ ↦ ⟨⟨(snd <| ω <| c • Y ·.1), fun y
+  refine finrank_le_of_placeTorsion hw h₀ e (fun _ ↦ ⟨⟨(snd <| ω <| c • Y ·.val), fun y
     z ↦ by
       simp only [↓hL (y + z) (Y y + Y z), smul_add, A (N y) (N z), snd_add]⟩, fun a y ↦ by
       simp [↓hL (a • y) (a • Y y), smul_comm c, L (N y)]⟩)
@@ -109,7 +110,8 @@ lemma tangent_bound [IsAlgClosed k] (hw : D.IsGoodAt (ker x₀.baseHom)) {V : Va
       simp [hL (placeTorsionMap φ y) _ (sqZeroSpecMap_point_lift hp φ (J _)),
         ← ModuleObj.comp_smul, P (N y) (sqZeroSpecMap φ) rfl])
     (fun y u ↦ by simp [hc, (hL
-    y (Y y - sqZeroSpecMap (.comp (ofId ..) (fstHom ..)) ≫ Y y.1) (by simp [sqZeroSpecMap_point_lift
+    y (Y y - sqZeroSpecMap (.comp (ofId ..) (fstHom ..)) ≫ Y y.val) (by
+    simp [sqZeroSpecMap_point_lift
     hp, ← specOver.map_comp_assoc, *])).trans (@L _ _ (ofHom (sqZeroMap (fstHom ..))) ⟨(⟨sqZeroMap
     (ofId ..) ·, by ext <;> simp⟩), by simp +contextual [TrivSqZeroExt.ext_iff, DFunLike.ext_iff]⟩ _
     _ (by
@@ -118,7 +120,7 @@ lemma tangent_bound [IsAlgClosed k] (hw : D.IsGoodAt (ker x₀.baseHom)) {V : Va
       congr
       ext <;> simp) c)])
     fun l hl ↦ ?_
-  let m := specMap (map (eval k M l)).1
+  let m := specMap (map (eval k M l)).toRingHom
   obtain ⟨⟨z, hz⟩, z₀, hz'⟩ := x.exists_isPullbackAlong m,
     x₀.exists_isPullbackAlong (specMap (algebraMap _ k[ε]))
   obtain ⟨o, hq, hq₀⟩ := by simpa [hρ, ← comp_assoc] using hz.baseHom_eq_comp,
@@ -128,7 +130,8 @@ lemma tangent_bound [IsAlgClosed k] (hw : D.IsGoodAt (ker x₀.baseHom)) {V : Va
   choose f _ g using exists_lift_of_kills_ker (hq' := hq₀) (c • 𝟙 _) (by simp) hc0 _ _ _ u fun C ↦
     fun y hy _ ↦ by
     algebraize [(algebraMap _ C).comp (inlHom k k)]
-    let χ := (liftEquivOfComm (A := C) ⟨(ε : k[ε]) • .applyₗ' (R := k) C l, by simp [smul_smul]⟩).1
+    let χ := (liftEquivOfComm (A := C) ⟨(ε : k[ε]) • .applyₗ' (R := k) C l, by
+        simp [smul_smul]⟩).toRingHom
     let d : (map m) (specOver ..) ⟶ .mk (specMap (sqZeroMap (ofId ..))) :=
       homMk (specMap χ) (homEquiv.injective
       (by ext; simp [m, χ, TrivSqZeroExt.map, smul_def, algebraMap_toAlgebra, mul_comm]))
@@ -136,11 +139,12 @@ lemma tangent_bound [IsAlgClosed k] (hw : D.IsGoodAt (ker x₀.baseHom)) {V : Va
       (by simp) ≫ hz'.isGroupBaseChange.pointEquiv y
     obtain ⟨⟨_, ψ, _, -, _, e, U⟩, hy⟩ := exists_isSqZeroExt_mod_eps (specOver k[ε] C).hom,
       show c • v = 0 by simpa [map_smul] using congr(_ ≫ hz'.isGroupBaseChange.pointEquiv $hy)
-    obtain ⟨a, n⟩ := show ofHom χ ≫ ψ = ofHom (fstHom C ..).1 ≫ ψ by ext; simp [χ, smul_def, e,
+    obtain ⟨a, n⟩ := show ofHom χ ≫ ψ = ofHom (fstHom C ..).toRingHom ≫ ψ by
+        ext; simp [χ, smul_def, e,
       -map_mul], isInfinitesimal_of_comp_eq_zero (c • Y v) (by simp [*])
     refine (K _ (hz.isGroupBaseChange.pointEquiv.symm (d ≫ Y v)) y fun _ _ s ↦ (U s.w).rec fun s'
       g ↦ by ext; simpa [← g, hp.comp_toFamily, hz'.comp_toFamily, ← hz.comp_toFamily, d, v,
-      toSqZeroSpec, a, pointEquiv] using (s' ≫= map ψ ≫= congr($(J v).1 ≫ x.toFamily.1))
+      toSqZeroSpec, a, pointEquiv] using (s' ≫= map ψ ≫= congr($(J v).left ≫ x.toFamily.left))
       ).trans (hz.isGroupBaseChange.pointEquiv.injective ?_)
     have torsionPoint : t • v ∈ placeTorsion x₀ C := by
       simpa using ((Ideal.torsionOf _ _ v).span_singleton_le_iff_mem.2 hy <|
@@ -177,7 +181,7 @@ lemma tangent_bound [IsAlgClosed k] (hw : D.IsGoodAt (ker x₀.baseHom)) {V : Va
   · simp only [N hz', one_smul, Category.comp_id, implies_true]
   refine eq_of_sub_eq_zero ((Ideal.torsionOf_eq_top_iff ..).1 (eq_top_mono (sup_le ?_ ?_) hN))
   · simp only [Submodule.span_singleton_le_iff_mem, Ideal.mem_torsionOf_iff, smul_sub,
-      ← IsLinear.smul_comp, ← map_smul, (Subtype.ext l.2 : D.𝔑 • l = 0), map_zero,
+      ← IsLinear.smul_comp, ← map_smul, (Subtype.ext l.property : D.𝔑 • l = 0), map_zero,
       AddMonObj.zero_comp, sub_self]
   have K := AgreeModEps.ringChar_smul_and_smul_eq_zero hq (y := z₀.levelPoints l ≫ μ - z.levelPoints
     l) fun _ _ t ↦ by
@@ -185,7 +189,7 @@ lemma tangent_bound [IsAlgClosed k] (hw : D.IsGoodAt (ker x₀.baseHom)) {V : Va
       EmbeddingLike.apply_eq_iff_eq, OverMorphism.ext_iff, map_obj_left, mk_left, comp_left,
       tensorUnit_left, by simpa using t.w, Category.assoc,
       ← hq₀.isGroupBaseChange.pullSection_comp_assoc, ← hq₀.levelPoints_eq_pullSection,
-      hq.levelPoints_eq_pullSection, ← comp_left _ _ _ hq₀.schemeMap, g, one_smul,
+      hq.levelPoints_eq_pullSection, ← comp_left hq₀.schemeMap, g, one_smul,
       ← hq.isGroupBaseChange.pullSection_comp]
   simpa only [Ideal.span_insert, mul_comm (ker _), Ideal.sup_mul, sup_le_iff,
     Ideal.span_singleton_mul_le_iff, mem_ker, Ideal.mem_torsionOf_iff, ← smul_smul,

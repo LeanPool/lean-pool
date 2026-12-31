@@ -227,8 +227,8 @@ theorem preservation_successor_of_ingredients (α s q : ℝ) (ζ : ℝ → ℝ)
         (CI * D.eps (m - 1) ^ (q * min (ocDelta α q / 4) τe)) G →
       IsActualSuccessor D (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p)
         (succMenu Mnat r₀ D₀ H J N p npad sX sZ (succEta0 α q s)) G G' →
-    ∃ (tp : ℝ) (Preg : (∀ v : CompIn G.comps, TorusHk 0 (hr v.1.root)) →ₗ[ℝ]
-        (∀ v : CompIn G.comps, TorusHk Nout (hr v.1.root))),
+    ∃ (tp : ℝ) (Preg : (∀ v : CompIn G.comps, TorusHk 0 (hr v.val.root)) →ₗ[ℝ]
+        (∀ v : CompIn G.comps, TorusHk Nout (hr v.val.root))),
       IsCommonPreparation law (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p) seedK freshK φ₀
         hφ₀
         G kI.cr Q CQ C p Nout Naux s₀ tf tp Preg ∧
@@ -237,18 +237,18 @@ theorem preservation_successor_of_ingredients (α s q : ℝ) (ζ : ℝ → ℝ)
       NextFamilyClauses law (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p) seedK freshK
         kI seed G (G'.retained m H J) m (succEta0 α q s) Kres
         (wordsUpTo (succAlphabetOf r₀ D₀ H J N p npad) (J + 1)).card tp tf ∧
-      ∀ (f : ∀ v : CompIn G.comps, TorusHk 0 (hr v.1.root)) (Ain : ℝ),
+      ∀ (f : ∀ v : CompIn G.comps, TorusHk 0 (hr v.val.root)) (Ain : ℝ),
         weightedNorm 1 (G.mass law) (G.marker law) f ≤ Ain →
-        (∀ k ≤ Kres, ∃ Y0 : ∀ v' : CompIn (G'.retained m H J).comps, TorusHk k (hr v'.1.root),
+        (∀ k ≤ Kres, ∃ Y0 : ∀ v' : CompIn (G'.retained m H J).comps, TorusHk k (hr v'.val.root),
           IsRetainedTrace G (G'.retained m H J) m p tp (Preg f) Y0 ∧
           RetainedSolutionClauses law (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p) seedK
             freshK
             φ₀ hφ₀ (G'.retained m H J) m k kI.cr C Q Ain tp tf Y0) ∧
-        ∀ (Y0 : ∀ v' : CompIn (G'.retained m H J).comps, TorusHk Naux (hr v'.1.root))
-          (Y : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk Naux (hr v.1.root))
-          (Yw : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk (Naux + 1) (hr v.1.root))
+        ∀ (Y0 : ∀ v' : CompIn (G'.retained m H J).comps, TorusHk Naux (hr v'.val.root))
+          (Y : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk Naux (hr v.val.root))
+          (Yw : ∀ v : CompIn (G'.retained m H J).comps, ℝ → TorusHk (Naux + 1) (hr v.val.root))
           (Yk : ∀ v u (_ : (G'.retained m H J).fam.Γ v u), ℝ →
-            TorusHk (Naux + succSchedD D₀ N p (H + 1) - 1) (hr u.1.root)),
+            TorusHk (Naux + succSchedD D₀ N p (H + 1) - 1) (hr u.val.root)),
           IsRetainedTrace G (G'.retained m H J) m p tp (Preg f) Y0 →
           (G'.retained m H J).IsRegSolution (succProvParams D Cw kI.cr σ₀ (succEta0 α q s) N p)
             seedK freshK φ₀ hφ₀ (D.κ (m - 1)) (streamVel (D.Φ (m - 1))) Naux tp tf Y0
@@ -449,17 +449,17 @@ theorem uniform_full_lift_clauses_of_inputs {α s q : ℝ}
       (M : ℕ) (kI : InvConsts) (tA tB S θK : ℝ),
     IsStageInvariant law P seedK freshK φ₀ hφ₀ M kI tA tB S θK G →
     S ≤ Sbar → m₀ ≤ G.level → G.level < D.term → j₀ ≤ G.level → G.fam.HasDepthAtMost H →
-    (∀ v : CompIn G.comps, 0 ≤ compReserve kI v.1) →
-    (∀ v : CompIn G.comps, compReserve kI v.1 ≤ 2) →
+    (∀ v : CompIn G.comps, 0 ≤ compReserve kI v.val) →
+    (∀ v : CompIn G.comps, compReserve kI v.val ≤ 2) →
     (∀ v u γ, 1 ≤ (G.fam.identity v u γ).record.birthExcess →
       (G.fam.identity v u γ).record.length ≤ D.eps G.level) →
     ∀ (Gr : GenStage D hr Dm bw j₀) (Naux : ℕ) (hk : r + N + 2 * p ≤ Naux),
     ∀ (η tp tf : ℝ)
-      (Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk Naux (hr v.1.root))
-      (Yhi : ∀ v : CompIn Gr.comps, ℝ → TorusHk (Naux + 3) (hr v.1.root)),
+      (Y : ∀ v : CompIn Gr.comps, ℝ → TorusHk Naux (hr v.val.root))
+      (Yhi : ∀ v : CompIn Gr.comps, ℝ → TorusHk (Naux + 3) (hr v.val.root)),
     (∀ v, ∀ t ∈ Set.Icc tp tf,
       Y v t = truncateTorusHk (by omega : Naux ≤ Naux + 3) (Yhi v t)) →
-    ∀ (Yw : ∀ v : CompIn Gr.comps, ℝ → TorusHk (Naux + 1) (hr v.1.root)),
+    ∀ (Yw : ∀ v : CompIn Gr.comps, ℝ → TorusHk (Naux + 1) (hr v.val.root)),
     (∀ v, MemLp (Yw v) 2 (volume.restrict (Set.Icc tp tf))) →
     (∀ v, ∀ᵐ t ∂volume.restrict (Set.Icc tp tf),
       truncateTorusHk (Nat.le_succ Naux) (Yw v t) = Y v t) →

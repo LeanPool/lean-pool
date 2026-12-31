@@ -42,7 +42,7 @@ theorem measure_zero_le_measure_weightEssInf
         have hle : F {0} ≤ F (Iio a) :=
           measure_mono (singleton_subset_iff.mpr ha0)
         rw [ha] at hle
-        exact hzero (le_zero_iff.mp hle)
+        exact hzero (nonpos_iff_eq_zero.mp hle)
       · rintro rfl
         simp only [mem_ofPred_eq, ← bot_eq_zero, Iio_bot, measure_empty]
     have hinf : weightEssInf F = 0 := by

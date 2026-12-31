@@ -37,7 +37,7 @@ theorem continuous_PhiG_of {φ : ℝ → ℂ} (h : ∀ y, 0 < y → ContinuousAt
     (by fun_prop : ContinuousAt (fun u : ℝ => Real.exp (-u)) u)
 
 theorem exp_neg_sq (u : ℝ) : Real.exp (-u) ^ 2 = Real.exp (-2 * u) := by
-  rw [← Real.exp_nat_mul]; congr 1; push_cast; ring
+  rw [← Real.exp_natCast_mul]; congr 1; push_cast; ring
 
 theorem PhiG_phi1_le (u : ℝ) : ‖PhiG phi1 u‖ ≤ 9.93 * Real.exp (-(1 * |u|)) := by
   rw [PhiG, norm_smul, Real.norm_eq_abs, abs_of_pos (Real.exp_pos _), norm_phi1]
@@ -231,7 +231,7 @@ theorem exp_window_le {y : ℝ} (hy : 500 < y) (a : ℝ) :
     Real.exp (a + 240) * Real.exp (-(0.6 * y)) ≤
       Real.exp (a - 60) * Real.exp (-2.64) ^ ⌊(y - 500) / 4.4⌋₊ := by
   have hk := floor_window_le hy
-  rw [← Real.exp_nat_mul, ← Real.exp_add, ← Real.exp_add]
+  rw [← Real.exp_natCast_mul, ← Real.exp_add, ← Real.exp_add]
   apply Real.exp_le_exp.2
   nlinarith
 

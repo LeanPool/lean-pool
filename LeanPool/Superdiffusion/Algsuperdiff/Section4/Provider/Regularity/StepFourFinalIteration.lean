@@ -181,7 +181,7 @@ theorem stepFourDecay_interior_of_anchors (d : ℕ) [NeZero d] (hd : d ≠ 0) :
       (Real.rpow_nonneg hs.le _) (affineExcess_nonneg _ _) hEfl heps0
       (mul_nonneg (zpow_nonneg (by norm_num) _) ENNReal.toReal_nonneg) hOsc hSig
       (mul_nonneg (Real.rpow_nonneg hs.le _)
-        (inv_nonneg.mpr (Annealed.sigmaBar M n).2.le))
+        (inv_nonneg.mpr (Annealed.sigmaBar M n).property.le))
       ENNReal.toReal_nonneg (mul_nonneg hKg0 (stepFourGagliardoConst_nonneg d s)) hGsem
       (by
         have h := habsorb k hk

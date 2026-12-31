@@ -120,9 +120,10 @@ private theorem mass_encounter_moment {F : Measure ℝ≥0} [IsProbabilityMeasur
   rw [← hp.map_eq] at h
   exact (lintegral_map (hm.pow_const j) hp.measurable).symm.le.trans h
 
-/-- **m:mass** (pl:4366–4369), conditional on the published encounter and attainment inputs. -/
-theorem siteLambda_sum_moment_le_of_inputs
-    (h_siteLambda_pos_mem_encounterSet : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU :
+/-- The statement assumed as `h_siteLambda_pos_mem_encounterSet` in
+`siteLambda_sum_moment_le_of_inputs`. -/
+private abbrev SiteLambdaPosMemEncounterSetInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU :
       UsefulLaw F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
     (μ : PtNorm 1) (_hμ : IsTimeConstant P μ)
@@ -146,8 +147,12 @@ theorem siteLambda_sum_moment_le_of_inputs
             19)) ω o →
           ((o.1 : ℤ), o.2) ∈ encounterSet μ t (k ^ 20) (k ^ 19) 0 pr.m (problemInitPrice μ t pr)
             (problemFinalPrice μ t pr) (Real.log ((k ^ 20 : ℕ) : ℝ) ^ A₀)
-            (2 * ((k ^ 20 : ℕ) : ℝ) ^ (1 - lam₁ + υ)) (primaryField ω))
-    (h_ae_existsUnique_isLexOptimal : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw
+            (2 * ((k ^ 20 : ℕ) : ℝ) ^ (1 - lam₁ + υ)) (primaryField ω)
+
+/-- The statement assumed as `h_ae_existsUnique_isLexOptimal` in
+`siteLambda_sum_moment_le_of_inputs`. -/
+private abbrev AeExistsUniqueIsLexOptimalInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw
       F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
     (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
@@ -156,8 +161,12 @@ theorem siteLambda_sum_moment_le_of_inputs
       ∀ᵐ ω ∂sampleLaw F, ∀ J : Cls,
         (∃! W : FullWalk ((k ^ 19)) pr.m, IsLexOptimal μ t ((k ^ 19)) pr J ω W) ∧
         levelMin μ t ((k ^ 19)) pr J (primaryField ω) ≠ ⊥ ∧
-        levelMin μ t ((k ^ 19)) pr J (primaryField ω) ≠ ⊤)
-    (h_encounterSet_moment_le_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+        levelMin μ t ((k ^ 19)) pr J (primaryField ω) ≠ ⊤
+
+/-- The statement assumed as `h_encounterSet_moment_le_of_useful` in
+`siteLambda_sum_moment_le_of_inputs`. -/
+private abbrev EncounterSetMomentLeOfUsefulInput : Prop :=
+    ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
     (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (lam₁ υ A₀ : ℝ) (_hlam₁ : 0 < lam₁) (_hlam₁' : lam₁ <
       1 / 20)
@@ -171,11 +180,11 @@ theorem siteLambda_sum_moment_le_of_inputs
       ∫⁻ ω, ((encounterSet μ t (k ^ 20) (k ^ 19) i₀ i₁ f g
           (Real.log ((k ^ 20 : ℕ) : ℝ) ^ A₀) (2 * ((k ^ 20 : ℕ) : ℝ) ^ (1 - lam₁ + υ)) ω).card :
             ℝ≥0∞) ^ j ∂P ≤
-        ENNReal.ofReal (C * ((k ^ 20 : ℕ) : ℝ) ^ ε))
-    (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F)
-    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
-    (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
-    (h₀ : ℝ) (hh₀ : 0 < h₀) (hh₀' : h₀ < 1 / 10000) (B₀ : ℝ) (hB₀ : 0 < B₀) :
+        ENNReal.ofReal (C * ((k ^ 20 : ℕ) : ℝ) ^ ε)
+
+/-- The conclusion of `siteLambda_sum_moment_le_of_inputs`. -/
+private abbrev SiteLambdaSumMomentLeOfInputsConclusion (F : Measure ℝ≥0) (μ : PtNorm 1)
+    (h₀ : ℝ) (B₀ : ℝ) : Prop :=
     ∀ j : ℕ, 1 ≤ j → ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, 0 < C ∧ ∃ k₀ : ℕ,
       ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 1 → ∀ x : ℝ, |x| ≤ 1 → ∀ pr : LayerProblem,
       pr.q = respTilt μ k t x →
@@ -190,7 +199,19 @@ theorem siteLambda_sum_moment_le_of_inputs
         (sampleLaw F) ∧
       ∫ ω, (∑ o ∈ siteSet h₀ (k ^ 20) (k ^ 19) (respShift μ k t) pr.m, siteLambda μ t (k ^ 19)
         (respShift μ k t) (k ^ 20) pr (lagWindow μ t B₀ (k ^ 20) (k ^ 19)) ω o) ^ j ∂sampleLaw F ≤
-        C * ((k : ℝ) ^ 20) ^ ε := by
+        C * ((k : ℝ) ^ 20) ^ ε
+
+/-- The proof of `siteLambda_sum_moment_le_of_inputs`, stated with names for its long hypotheses
+and its conclusion. -/
+private theorem siteLambda_sum_moment_le_of_inputs_core
+    (h_siteLambda_pos_mem_encounterSet : SiteLambdaPosMemEncounterSetInput)
+    (h_ae_existsUnique_isLexOptimal : AeExistsUniqueIsLexOptimalInput)
+    (h_encounterSet_moment_le_of_useful : EncounterSetMomentLeOfUsefulInput) (F : Measure ℝ≥0)
+    [IsProbabilityMeasure F] (hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (h₀ : ℝ) (hh₀ : 0 < h₀)
+    (hh₀' : h₀ < 1 / 10000) (B₀ : ℝ) (hB₀ : 0 < B₀) :
+    SiteLambdaSumMomentLeOfInputsConclusion F μ h₀ B₀ := by
+  unfold SiteLambdaSumMomentLeOfInputsConclusion
   classical
   have : IsProbabilityMeasure (sampleLaw F) := by unfold sampleLaw; infer_instance
   let lam := h₀ / 8
@@ -374,6 +395,81 @@ theorem siteLambda_sum_moment_le_of_inputs
     linarith only [hε]
   rw [add_mul]
   exact add_le_add h₁ h₂
+
+/-- **m:mass** (pl:4366–4369), conditional on the published encounter and attainment inputs. -/
+theorem siteLambda_sum_moment_le_of_inputs
+    (h_siteLambda_pos_mem_encounterSet : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU :
+      UsefulLaw F)
+    (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (_hμ : IsTimeConstant P μ)
+    (h₀ : ℝ) (_hh₀ : 0 < h₀) (_hh₀' : h₀ < 1 / 10000) (B₀ : ℝ) (_hB₀ : 0 < B₀),
+        ∃ A₀ : ℝ, 1 ≤ A₀ ∧ ∀ lam₁ υ : ℝ, 0 < lam₁ → lam₁ < 1 / 20 → 0 < υ → υ < lam₁ / 2 →
+    ∀ D : ℝ, 0 < D → ∃ C : ℝ, 0 < C ∧ ∃ k₀ : ℕ,
+      ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 1 → ∀ x : ℝ, |x| ≤ 1 → ∀ pr : LayerProblem,
+      pr.q = respTilt μ k t x →
+      respLayers (h₀ / 100) k ≤ pr.m → pr.m < 2 * respLayers (h₀ / 100) k →
+      (∀ J, (pr.grp J).Nonempty) →
+      (∀ J, ∀ y ∈ pr.grp J, |(y : ℝ)| ≤ ((k : ℝ) ^ 20) ^ (h₀ / 20000) * scaleW μ ((k : ℝ) ^ 20) t) →
+      (∀ y ∈ pr.grp .A, ∀ y' ∈ pr.grp .B,
+        ((k : ℝ) ^ 20) ^ (-(h₀ / 20000)) * scaleW μ ((k : ℝ) ^ 20) t ≤ (y' : ℝ) - y) →
+      (∀ J, ∀ y ∈ pr.grp J, 0 ≤ pr.price J y) → (∀ J, ∃ y ∈ pr.grp J, pr.price J y = 0) →
+      ∃ G : Set RSample, MeasurableSet G ∧
+        sampleLaw F Gᶜ ≤ ENNReal.ofReal (C * ((k : ℝ) ^ 20) ^ (-D)) ∧ ∀ ω ∈ G,
+        ∀ o : Site, o.1 < pr.m → |((o.2 * (respShift μ k t) : ℤ) : ℝ)| ≤ ((k : ℝ) ^ 20) ^ 3 / 2 →
+          2 * ((k ^ 20 : ℕ) : ℝ) ^ (1 - lam₁ + υ) ≤ ((o.1 * k ^ 19 : ℕ) : ℝ) →
+          2 * ((k ^ 20 : ℕ) : ℝ) ^ (1 - lam₁ + υ) ≤ (((pr.m - o.1) * k ^ 19 : ℕ) : ℝ) →
+          0 < siteLambda μ t (k ^ 19) (respShift μ k t) (k ^ 20) pr (lagWindow μ t B₀ (k ^ 20) (k ^
+            19)) ω o →
+          ((o.1 : ℤ), o.2) ∈ encounterSet μ t (k ^ 20) (k ^ 19) 0 pr.m (problemInitPrice μ t pr)
+            (problemFinalPrice μ t pr) (Real.log ((k ^ 20 : ℕ) : ℝ) ^ A₀)
+            (2 * ((k ^ 20 : ℕ) : ℝ) ^ (1 - lam₁ + υ)) (primaryField ω))
+    (h_ae_existsUnique_isLexOptimal : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F] (_hU : UsefulLaw
+      F)
+    (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+        ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 1 → ∀ x : ℝ, |x| ≤ 1 → ∀ pr : LayerProblem,
+      pr.q = respTilt μ k t x → 1 ≤ pr.m → (∀ J, (pr.grp J).Nonempty) →
+      ∀ᵐ ω ∂sampleLaw F, ∀ J : Cls,
+        (∃! W : FullWalk ((k ^ 19)) pr.m, IsLexOptimal μ t ((k ^ 19)) pr J ω W) ∧
+        levelMin μ t ((k ^ 19)) pr J (primaryField ω) ≠ ⊥ ∧
+        levelMin μ t ((k ^ 19)) pr J (primaryField ω) ≠ ⊤)
+    (h_encounterSet_moment_le_of_useful : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (_hU : UsefulLaw F) (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (lam₁ υ A₀ : ℝ) (_hlam₁ : 0 < lam₁) (_hlam₁' : lam₁ <
+      1 / 20)
+    (_hυ : 0 < υ) (_hυ' : υ < lam₁ / 2) (_hA₀ : 1 ≤ A₀),
+        ∀ j : ℕ, 1 ≤ j → ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, 0 < C ∧ ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k →
+      ∀ t : ℝ, |t| ≤ 5 / 4 → ∀ i₀ i₁ : ℤ, i₀ < i₁ →
+      ((((i₁ - i₀) * (k ^ 19 : ℕ) : ℤ)) : ℝ) ≤ 3 * ((k ^ 20 : ℕ) : ℝ) ^ (1.01 : ℝ) →
+      ∀ f g : Fin 2 → ℤ → EReal,
+      (∀ J, ∀ᵐ ω ∂P, layeredValue μ t (k ^ 19) i₀ i₁ (f J) (g J) ω ≠ ⊤ ∧
+        layeredValue μ t (k ^ 19) i₀ i₁ (f J) (g J) ω ≠ ⊥) →
+      ∫⁻ ω, ((encounterSet μ t (k ^ 20) (k ^ 19) i₀ i₁ f g
+          (Real.log ((k ^ 20 : ℕ) : ℝ) ^ A₀) (2 * ((k ^ 20 : ℕ) : ℝ) ^ (1 - lam₁ + υ)) ω).card :
+            ℝ≥0∞) ^ j ∂P ≤
+        ENNReal.ofReal (C * ((k ^ 20 : ℕ) : ℝ) ^ ε))
+    (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F)
+    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
+    (h₀ : ℝ) (hh₀ : 0 < h₀) (hh₀' : h₀ < 1 / 10000) (B₀ : ℝ) (hB₀ : 0 < B₀) :
+    ∀ j : ℕ, 1 ≤ j → ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, 0 < C ∧ ∃ k₀ : ℕ,
+      ∀ k : ℕ, k₀ ≤ k → ∀ t : ℝ, |t| ≤ 1 → ∀ x : ℝ, |x| ≤ 1 → ∀ pr : LayerProblem,
+      pr.q = respTilt μ k t x →
+      respLayers (h₀ / 100) k ≤ pr.m → pr.m < 2 * respLayers (h₀ / 100) k →
+      (∀ J, (pr.grp J).Nonempty) →
+      (∀ J, ∀ y ∈ pr.grp J, |(y : ℝ)| ≤ ((k : ℝ) ^ 20) ^ (h₀ / 20000) * scaleW μ ((k : ℝ) ^ 20) t) →
+      (∀ y ∈ pr.grp .A, ∀ y' ∈ pr.grp .B,
+        ((k : ℝ) ^ 20) ^ (-(h₀ / 20000)) * scaleW μ ((k : ℝ) ^ 20) t ≤ (y' : ℝ) - y) →
+      (∀ J, ∀ y ∈ pr.grp J, 0 ≤ pr.price J y) → (∀ J, ∃ y ∈ pr.grp J, pr.price J y = 0) →
+      Integrable (fun ω => (∑ o ∈ siteSet h₀ (k ^ 20) (k ^ 19) (respShift μ k t) pr.m, siteLambda μ
+        t (k ^ 19) (respShift μ k t) (k ^ 20) pr (lagWindow μ t B₀ (k ^ 20) (k ^ 19)) ω o) ^ j)
+        (sampleLaw F) ∧
+      ∫ ω, (∑ o ∈ siteSet h₀ (k ^ 20) (k ^ 19) (respShift μ k t) pr.m, siteLambda μ t (k ^ 19)
+        (respShift μ k t) (k ^ 20) pr (lagWindow μ t B₀ (k ^ 20) (k ^ 19)) ω o) ^ j ∂sampleLaw F ≤
+        C * ((k : ℝ) ^ 20) ^ ε :=
+  siteLambda_sum_moment_le_of_inputs_core h_siteLambda_pos_mem_encounterSet
+    h_ae_existsUnique_isLexOptimal h_encounterSet_moment_le_of_useful F hU P hP μ hμ h₀ hh₀ hh₀'
+    B₀ hB₀
 
 /-- **i:mass** (pl:3528), the first moment of the retained mass. -/
 theorem mass_bound_of_useful_of_inputs

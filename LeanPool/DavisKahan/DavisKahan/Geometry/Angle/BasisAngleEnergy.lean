@@ -459,7 +459,7 @@ theorem sum_one_sub_sq_norm_absoluteValue_eq_sum_sq_principalSines
         TauCeti.principalSines U V (i : ℕ) ^ 2 := by
   rw [TauCeti.sum_sq_principalSines_eq_sum_one_sub_sq_norm_projection U V b]
   refine Finset.sum_congr rfl fun i _ => ?_
-  rw [norm_absoluteValue_apply_eq_norm_projection U V (b i).2]
+  rw [norm_absoluteValue_apply_eq_norm_projection U V (b i).property]
   -- the two spellings of the orthogonal projector: the bounded-operator
   -- `projection` of this package and the linear-map `TauCeti.projection`
   rfl

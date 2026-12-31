@@ -69,10 +69,10 @@ def ctSplit : CtVertex (leftKinds κ e) ⊕ CtVertex (rightKinds κ e) ≃ CtVer
 variable {κ e}
 
 @[simp] theorem fvSplit_inl (t : Wick.FermionVertex (leftKinds κ e)) :
-    fvSplit κ e (.inl t) = ⟨e (.inl t.1), t.2⟩ := rfl
+    fvSplit κ e (.inl t) = ⟨e (.inl t.val), t.property⟩ := rfl
 
 @[simp] theorem fvSplit_inr (t : Wick.FermionVertex (rightKinds κ e)) :
-    fvSplit κ e (.inr t) = ⟨e (.inr t.1), t.2⟩ := rfl
+    fvSplit κ e (.inr t) = ⟨e (.inr t.val), t.property⟩ := rfl
 
 @[simp] theorem psSplit_inl (a : Wick.PhotonSlot (leftKinds κ e)) :
     psSplit κ e (.inl a) = ⟨e (.inl a.1), a.2⟩ := rfl
@@ -81,10 +81,10 @@ variable {κ e}
     psSplit κ e (.inr a) = ⟨e (.inr a.1), a.2⟩ := rfl
 
 @[simp] theorem ctSplit_inl (t : CtVertex (leftKinds κ e)) :
-    ctSplit κ e (.inl t) = ⟨e (.inl t.1), t.2⟩ := rfl
+    ctSplit κ e (.inl t) = ⟨e (.inl t.val), t.property⟩ := rfl
 
 @[simp] theorem ctSplit_inr (t : CtVertex (rightKinds κ e)) :
-    ctSplit κ e (.inr t) = ⟨e (.inr t.1), t.2⟩ := rfl
+    ctSplit κ e (.inr t) = ⟨e (.inr t.val), t.property⟩ := rfl
 
 variable (κ e)
 

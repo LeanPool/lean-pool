@@ -215,6 +215,12 @@ private lemma exists_annular_weight_for_L2_bounds {hₙ : ℕ → ℂ → ℂ}
           simp
   exact ⟨w, hw_meas, hw_pos, hwlow, henergy⟩
 
+private lemma memLp_two_iff_lintegral_lt_top {f : ℂ → ℂ} {ν : Measure ℂ}
+    (hf : AEStronglyMeasurable f ν) :
+    MemLp f 2 ν ↔ ∫⁻ z, ‖f z‖ₑ ^ ((2 : ℝ≥0∞).toReal) ∂ν < ⊤ := by
+  rw [memLp_iff_eLpNorm_of_ne_zero two_ne_zero,
+    eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top (by norm_num) (by norm_num) hf]
+
 /-- **Local weak `L²` sequential compactness.** A sequence of measurable functions with
 uniform `L²` bounds on every centred ball admits a subsequence converging weakly
 against every compactly supported `L²` test function, to a limit which is `L²_loc`.
@@ -248,7 +254,7 @@ theorem exists_subseq_tendstoWeaklyL2Loc {hₙ : ℕ → ℂ → ℂ}
   -- § 4. Membership in the weighted `L²` space and the weak extraction.
   have hmemw : ∀ n, MemLp (hₙ n) 2 μw := by
     intro n
-    rw [MemLp, eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top (by norm_num) (by norm_num)
+    rw [memLp_two_iff_lintegral_lt_top
       ((hmeas n).mono_ac (withDensity_absolutelyContinuous volume _))]
     have hle : (∫⁻ z, ‖hₙ n z‖ₑ ^ ((2 : ℝ≥0∞).toReal) ∂μw) ≤ 2 := by
       simp_rw [hrpow2]
@@ -299,8 +305,7 @@ theorem exists_subseq_tendstoWeaklyL2Loc {hₙ : ℕ → ℂ → ℂ}
     obtain ⟨r, hr⟩ := hK.isBounded.subset_closedBall 0
     obtain ⟨M, hM⟩ := exists_nat_ge r
     obtain ⟨dm, hdm_pos, hdm_le⟩ := hwlow M
-    rw [MemLp, eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top (by norm_num) (by norm_num)
-      hu_meas.restrict]
+    rw [memLp_two_iff_lintegral_lt_top hu_meas.restrict]
     simp_rw [hrpow2]
     have hKw : ∀ z ∈ K, dm ≤ w z := by
       intro z hz
@@ -345,7 +350,7 @@ theorem exists_subseq_tendstoWeaklyL2Loc {hₙ : ℕ → ℂ → ℂ}
     · exact Complex.continuous_conj.comp_aestronglyMeasurable hψ.aestronglyMeasurable
     · exact ((Complex.measurable_ofReal.comp hw_meas.coe_nnreal_real).inv).aestronglyMeasurable
   have hy_mem : MemLp y 2 μw := by
-    rw [MemLp, eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top (by norm_num) (by norm_num)
+    rw [memLp_two_iff_lintegral_lt_top
       (hy_meas.mono_ac (withDensity_absolutelyContinuous volume _))]
     simp_rw [hrpow2]
     have hy_aem : AEMeasurable (fun z => ‖y z‖ₑ ^ (2 : ℕ)) volume := hy_meas.eNorm.pow_const 2

@@ -253,6 +253,10 @@ theorem ringEquivProd_isSemilinearPerm {F : Type*} [Field F] (τ : F ≃+* F) :
   refine ⟨Units.map τ.toMonoidHom c, fun y => ?_⟩
   ext <;> simp [ringEquivProd]
 
+theorem ringEquivProd_smul {F : Type*} [Field F] (τ : F ≃+* F) (c : Fˣ) (y : F × F) :
+    ringEquivProd τ ((c : F) • y) = ((Units.map τ.toMonoidHom c : Fˣ) : F) • ringEquivProd τ y := by
+  ext <;> simp [ringEquivProd]
+
 /-- **Babai's Criterion**: if `M : (F × F) ≃+ (F × F)` maps `connSet F D` to `connSet F D'`,
 and `u : (F × F) ≃+ (F × F)` stabilizes `connSet F D` and conjugates `Z₁ = M⁻¹ Z₀ M` back to `Z₀`
 (in the sense that for each `c : Fˣ`, `u⁻¹ ∘ (c • ·) ∘ u ∈ M⁻¹ Z₀ M`), then `g = u⁻¹.trans M`
@@ -326,6 +330,85 @@ def pZero (F : Type*) [Field F] : PG1 F :=
 /-- The affine point of slope one `[(1, 1)]`. -/
 def pOne (F : Type*) [Field F] : PG1 F :=
   Projectivization.mk F (1, 1) (by simp)
+
+theorem pInfty_submodule_mem_iff {F : Type*} [Field F] (p : F × F) :
+    p ∈ (pInfty F).submodule ↔ p.1 = 0 := by
+  rw [pInfty, Projectivization.submodule_mk, Submodule.mem_span_singleton]
+  constructor
+  · rintro ⟨a, rfl⟩; simp
+  · intro h; exact ⟨p.2, by ext <;> simp [h]⟩
+
+theorem pZero_submodule_mem_iff {F : Type*} [Field F] (p : F × F) :
+    p ∈ (pZero F).submodule ↔ p.2 = 0 := by
+  rw [pZero, Projectivization.submodule_mk, Submodule.mem_span_singleton]
+  constructor
+  · rintro ⟨a, rfl⟩; simp
+  · intro h; exact ⟨p.1, by ext <;> simp [h]⟩
+
+theorem pOne_submodule_mem_iff {F : Type*} [Field F] (p : F × F) :
+    p ∈ (pOne F).submodule ↔ p.1 = p.2 := by
+  rw [pOne, Projectivization.submodule_mk, Submodule.mem_span_singleton]
+  constructor
+  · rintro ⟨a, rfl⟩; simp
+  · intro h; exact ⟨p.1, by ext <;> simp [h]⟩
+
+theorem mk_eq_pInfty_iff_fst_eq_zero {F : Type*} [Field F] {v : F × F} (hv : v ≠ 0) :
+    Projectivization.mk F v hv = pInfty F ↔ v.1 = 0 := by
+  rw [pInfty, Projectivization.mk_eq_mk_iff]
+  constructor
+  · rintro ⟨c, hc⟩
+    have h := congrArg Prod.fst hc
+    rw [Units.smul_def] at h
+    simpa using h.symm
+  · intro h
+    have hv2 : v.2 ≠ 0 := fun hv2 => hv (Prod.ext h hv2)
+    exact ⟨Units.mk0 v.2 hv2, by rw [Units.smul_def]; ext <;> simp [h]⟩
+
+theorem mk_eq_pZero_iff_snd_eq_zero {F : Type*} [Field F] {v : F × F} (hv : v ≠ 0) :
+    Projectivization.mk F v hv = pZero F ↔ v.2 = 0 := by
+  rw [pZero, Projectivization.mk_eq_mk_iff]
+  constructor
+  · rintro ⟨c, hc⟩
+    have h := congrArg Prod.snd hc
+    rw [Units.smul_def] at h
+    simpa using h.symm
+  · intro h
+    have hv1 : v.1 ≠ 0 := fun hv1 => hv (Prod.ext hv1 h)
+    exact ⟨Units.mk0 v.1 hv1, by rw [Units.smul_def]; ext <;> simp [h]⟩
+
+theorem mk_eq_pOne_iff_fst_eq_snd {F : Type*} [Field F] {v : F × F} (hv : v ≠ 0) :
+    Projectivization.mk F v hv = pOne F ↔ v.1 = v.2 := by
+  rw [pOne, Projectivization.mk_eq_mk_iff]
+  constructor
+  · rintro ⟨c, hc⟩
+    have h1 := congrArg Prod.fst hc
+    have h2 := congrArg Prod.snd hc
+    rw [Units.smul_def] at h1 h2
+    exact h1.symm.trans h2
+  · intro h
+    have hv1 : v.1 ≠ 0 := fun hv1 => hv (Prod.ext hv1 (h.symm.trans hv1))
+    exact ⟨Units.mk0 v.1 hv1, by rw [Units.smul_def]; ext <;> simp [h]⟩
+
+theorem pg1Map_pInfty_mk_iff {F : Type*} [Field F] (L : (F × F) ≃ₗ[F] (F × F))
+    {v : F × F} (hv : v ≠ 0) :
+    pg1Map L (pInfty F) = Projectivization.mk F v hv ↔
+      ∃ a : Fˣ, L (0, 1) = (a : F) • v := by
+  rw [pInfty, pg1Map_mk, Projectivization.mk_eq_mk_iff]
+  constructor <;> rintro ⟨a, ha⟩ <;> exact ⟨a, ha.symm⟩
+
+theorem pg1Map_pZero_mk_iff {F : Type*} [Field F] (L : (F × F) ≃ₗ[F] (F × F))
+    {v : F × F} (hv : v ≠ 0) :
+    pg1Map L (pZero F) = Projectivization.mk F v hv ↔
+      ∃ a : Fˣ, L (1, 0) = (a : F) • v := by
+  rw [pZero, pg1Map_mk, Projectivization.mk_eq_mk_iff]
+  constructor <;> rintro ⟨a, ha⟩ <;> exact ⟨a, ha.symm⟩
+
+theorem pg1Map_pOne_mk_iff {F : Type*} [Field F] (L : (F × F) ≃ₗ[F] (F × F))
+    {v : F × F} (hv : v ≠ 0) :
+    pg1Map L (pOne F) = Projectivization.mk F v hv ↔
+      ∃ a : Fˣ, L (1, 1) = (a : F) • v := by
+  rw [pOne, pg1Map_mk, Projectivization.mk_eq_mk_iff]
+  constructor <;> rintro ⟨a, ha⟩ <;> exact ⟨a, ha.symm⟩
 
 /-- `2 × 2` determinant `u.1 * w.2 - u.2 * w.1` on `F × F`. -/
 def det2 {F : Type*} [Field F] (u w : F × F) : F :=
@@ -416,6 +499,12 @@ noncomputable def linearEquivOfBasis2 {F : Type*} [Field F] (e₁ e₂ : F × F)
           (q.2 * det2 e₁ e₂) * (det2 e₁ e₂)⁻¹ := by unfold det2; ring
       rw [h, mul_inv_cancel_right₀ hdet]
 
+@[simp]
+theorem linearEquivOfBasis2_apply {F : Type*} [Field F] (e₁ e₂ : F × F)
+    (hdet : det2 e₁ e₂ ≠ 0) (p : F × F) :
+    linearEquivOfBasis2 e₁ e₂ hdet p =
+      (p.1 * e₁.1 + p.2 * e₂.1, p.1 * e₁.2 + p.2 * e₂.2) := rfl
+
 /-- **3-transitivity of `GL(2, F)` on `PG1 F`**: for any 3 pairwise distinct points
 `d₁, d₂, d₃ ∈ PG1 F`, there exists `L : (F × F) ≃ₗ[F] (F × F)` sending
 `(pInfty F, pZero F, pOne F) ↦ (d₁, d₂, d₃)`. -/
@@ -475,7 +564,7 @@ end ProjectiveLineAndThreeTransitivity
 section CardinalitiesAndReductions
 
 instance instFinitePG1 (F : Type*) [Field F] [Finite F] : Finite (PG1 F) :=
-  Finite.of_surjective (fun p : {v : F × F // v ≠ 0} => Projectivization.mk F p.1 p.2)
+  Finite.of_surjective (fun p : {v : F × F // v ≠ 0} => Projectivization.mk F p.val p.property)
     (fun d => Projectivization.ind (fun v hv => ⟨⟨v, hv⟩, rfl⟩) d)
 
 /-- Over a finite field `F` of cardinality `q`, `connSet F {d}` has cardinality `q - 1`. -/

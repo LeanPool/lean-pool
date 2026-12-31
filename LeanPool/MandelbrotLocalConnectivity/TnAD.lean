@@ -106,11 +106,11 @@ lemma ray_conj {p : ℕ} {U V N : Set ℂ} {ψ : ℂ → ℂ} {y₀ : M} (hp : 0
   by
   have H := hyps
   have X := H.dyn (mem_M_of hp h h0)
-  obtain ⟨b', b1, -⟩ := H.rays.land_per y₀ y₀.2 0 1 one_pos ⟨0, by simp⟩
+  obtain ⟨b', b1, -⟩ := H.rays.land_per y₀ y₀.property 0 1 one_pos ⟨0, by simp⟩
   have hb' : Tendsto (Crossing.rayG (fun w => Btt.Yb w y₀) 0) (𝓝[>] 0) (𝓝 b') :=
     by
     refine Tendsto.congr' ?_ b1
-    filter_upwards [self_mem_nhdsWithin] with t ht using H.eq y₀ y₀.2 0 t ht
+    filter_upwards [self_mem_nhdsWithin] with t ht using H.eq y₀ y₀.property 0 t ht
   suffices ψ w = b' by rw [this]; exact b1
   obtain ⟨T, hT, hTN⟩ : ∃ T : ℝ, 0 < T ∧ ∀ t ∈ Ioo 0 T, Btt.Rb c θ t ∈ N :=
     by
@@ -119,7 +119,7 @@ lemma ray_conj {p : ℕ} {U V N : Set ℂ} {ψ : ℂ → ℂ} {y₀ : M} (hp : 0
     exact ⟨T, hT, fun t ht => h2 ht⟩
   have hq : (2 : ℝ) ≤ 2 ^ p := by simpa using pow_le_pow_right₀ (one_le_two (α := ℝ)) hp
   refine
-    arc_lands H.boe (Gr_fill (zero_fill y₀.2)) hb' (γ := fun t => ψ (Btt.Rb c θ t)) hT hq ?_
+    arc_lands H.boe (Gr_fill (zero_fill y₀.property)) hb' (γ := fun t => ψ (Btt.Rb c θ t)) hT hq ?_
       (fun t ht => ?_) (fun t ht h1 => ?_) ?_
   · exact hψ.comp ((X.cray θ).mono fun t ht => ht.1) fun t ht => hTN t ht
   · refine Gr_pos fun h1 => ?_
@@ -154,7 +154,7 @@ theorem beta_conj (P : Po n t t' r) (hc : c ∈ Co n t t' r) (hr : c ≠ r) {y :
     ray_conj hn (topQL hQ) hC.1 hN hKN hc1 hi hcj him (θ := 2 ^ (n - 1) * t) (m :=
       2 ^ (n - 1) * m) (by push_cast; linear_combination (2 : ℝ) ^ (n - 1) * hm) hβ
       ((hyps.dyn hc.1).ld_iter hy (n - 1))
-  refine ⟨hl, ?_, hyps.mcm.beta y₀ y₀.2 _ hl⟩
+  refine ⟨hl, ?_, hyps.mcm.beta y₀ y₀.property _ hl⟩
   have h7 := hcj _ (hKN hβ) (by rw [h6]; exact hKN hβ)
   rw [h6] at h7; exact h7.symm
 

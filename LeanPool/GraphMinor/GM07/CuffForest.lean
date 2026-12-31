@@ -77,8 +77,8 @@ theorem IsOArc.exists_ne {X : Set S} (hX : IsOArc X) (x : S) : ∃ y ∈ X, y �
   obtain ⟨φ⟩ := id hX
   by_contra hall
   push Not at hall
-  have h3 : (φ 1).1 = (φ (Circle.exp Real.pi)).1 := by
-    rw [hall _ (φ 1).2, hall _ (φ _).2]
+  have h3 : (φ 1).val = (φ (Circle.exp Real.pi)).val := by
+    rw [hall _ (φ 1).property, hall _ (φ _).property]
   have h4 : (1 : Circle) = Circle.exp Real.pi := φ.injective (Subtype.ext h3)
   have h5 : ((1 : Circle) : ℂ) = (Circle.exp Real.pi : ℂ) := congrArg _ h4
   rw [Circle.coe_exp, Complex.exp_pi_mul_I, Circle.coe_one] at h5

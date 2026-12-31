@@ -360,7 +360,7 @@ theorem pClaim_succ {q : ℕ} (hP : PClaim n q) (hW : WClaim n q) : PClaim n (q 
     · simp [image_eq_zero_of_notMem_tsupport fun h ↦ hz (φ.tsupport_subset h)]
   obtain ⟨ν, -, hνlf, hν⟩ := exists_regular_measure_of_nonneg_testFunctional T hTpos
   have hval : MeasurableEmbedding (Subtype.val : U → ComplexModel n) :=
-    MeasurableEmbedding.subtype_coe U.isOpen.measurableSet
+    MeasurableEmbedding.subtypeVal U.isOpen.measurableSet
   refine ⟨ν.map Subtype.val, ?_, fun K hK hKU ↦ ?_, fun F hF φ hφ hφc hφU ↦ ?_⟩
   · rw [hval.map_apply]
     have : (Subtype.val : U → ComplexModel n) ⁻¹' (U : Set (ComplexModel n))ᶜ = ∅ := by

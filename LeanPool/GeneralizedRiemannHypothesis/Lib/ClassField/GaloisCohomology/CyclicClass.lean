@@ -23,7 +23,7 @@ namespace GRH
 noncomputable section
 
 /-- The group ℚ/ℤ; it is given the discrete topology. -/
-def QZ := AddCircle (1 : ℚ) deriving AddCommGroup, DivisibleBy _ ℤ
+def QZ := AddCircle (1 : ℚ) deriving AddCommGroup, IsDivisibleBy _ ℤ
 
 instance : TopologicalSpace QZ := ⊥
 
@@ -36,7 +36,7 @@ variable (a : QZ) {R} (G) {M} [CommRing R] [Group G] [TopologicalSpace G] [AddCo
   [Module R M] [TopologicalSpace M] [DiscreteTopology M] (ρ : Representation R G M)
 
 /-- For a class a in ℚ/ℤ, its unique rational representative in the interval [0,1). -/
-def QZ.fracRep := (a.equivIco 1 0).1
+def QZ.fracRep := (a.equivIco 1 0).val
 
 /-- For a, b in ℚ/ℤ, the integer part of the sum of their representatives in [0,1), an integer
 equal to 0 or 1. -/
@@ -56,7 +56,8 @@ variable {G}
 /-- The class δχ ∪ w in H²(G,M) of the cocycle (g,h) ↦ carry(χ(g), χ(h))·w, biadditive in the
 character χ: G → ℚ/ℤ and the invariant w. -/
 def cyclicClass : QZChar G →+ ρ.invariants →+ H2 ρ := by refine (.mk' (fun χ ↦ .mk' (fun w ↦
-  ⟦⟨fun p ↦ (χ.1 p.1).carry (χ.1 p.2) • w, χ.2.imp (by fun_prop) ?_⟩⟧) ?_) fun ⟨χ, _, _⟩ ⟨ψ, _, _⟩ ↦
+  ⟦⟨fun p ↦ (χ.val p.1).carry (χ.val p.2) • w, χ.property.imp (by fun_prop) ?_⟩⟧) ?_)
+  fun ⟨χ, _, _⟩ ⟨ψ, _, _⟩ ↦
   AddMonoidHom.ext fun w ↦ QuotientAddGroup.eq_iff_sub_mem.2 ⟨fun g ↦
   (χ g).carry (ψ g) • -w, by fun_prop, ?_⟩) <;> intros <;>
   simp_all only [(ρ.mem_invariants _).1 (Subtype.prop _), LinearMap.map_smul_of_tower,

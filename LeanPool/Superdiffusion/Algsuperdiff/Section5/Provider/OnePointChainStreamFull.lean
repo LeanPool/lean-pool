@@ -104,14 +104,14 @@ theorem measure_exitTime_le_canonicalChain_of_percolation_crossing_streamProcess
       ∀ m : ℤ, n ≤ m →
       ∀ (omega : Field.FullSample d M.gamma) (i : Fin d)
         (Good : Section5.Percolation.Site d → Prop) [DecidablePred Good],
-        (∀ z, Good z ↔ omega.1 ∈ qEvent M Creg Cev n (rescaledLatticePoint n z) ep) →
+        (∀ z, Good z ↔ omega.val ∈ qEvent M Creg Cev n (rescaledLatticePoint n z) ep) →
         (∀ (N : ℕ) (y : ℕ → Fin d → ℤ),
           Provider.Percolation.IsLatticePath y N →
           y 0 ∈ Provider.Percolation.cubeAt (m - n).toNat 0 →
           y N ∉ Provider.Percolation.cubeAt ((m - n).toNat + 1) 0 →
           (3 / 4 : ℝ) * (3 : ℝ) ^ (m - n).toNat ≤
             ((qSiteCount M Creg Cev n ep
-              (Section5.Percolation.pathSites N y) omega.1 : ℕ) : ℝ)) →
+              (Section5.Percolation.pathSites N y) omega.val : ℕ) : ℝ)) →
         0 < earlyExitTraceCount d (m - n).toNat →
         (∀ j : Fin (goodSites ((m - n).toNat + 1) Good).card,
           HasCubeStreamExitTimeData M n omega i
@@ -138,10 +138,10 @@ theorem measure_exitTime_le_canonicalChain_of_percolation_crossing_streamProcess
   have hepnn : (0 : ℝ) ≤ ep := hep.1.le
   have hgam1 : M.gamma ≤ g1 := le_trans hgam (min_le_left _ _)
   have hgam2 : M.gamma ≤ g2 := le_trans hgam (min_le_right _ _)
-  have hqA : ∀ z, Good z → omega.1 ∈ qEvent M Creg CevA n (rescaledLatticePoint n z) ep :=
+  have hqA : ∀ z, Good z → omega.val ∈ qEvent M Creg CevA n (rescaledLatticePoint n z) ep :=
     fun z hz =>
       qEvent_antitone_const M Creg hCevA (le_max_left _ _) n _ hepnn ((hGood z).1 hz)
-  have hqB : ∀ z, Good z → omega.1 ∈ qEvent M Creg CevB n (rescaledLatticePoint n z) ep :=
+  have hqB : ∀ z, Good z → omega.val ∈ qEvent M Creg CevB n (rescaledLatticePoint n z) ep :=
     fun z hz =>
       qEvent_antitone_const M Creg hCevB (le_max_right _ _) n _ hepnn ((hGood z).1 hz)
   let := (streamExhaustionTailInput M omega).toOnePointRegular.metricSpace
@@ -173,7 +173,7 @@ theorem measure_exitTime_le_canonicalChain_of_percolation_crossing_streamProcess
     onePointProcess_ae_stays_live (streamExhaustionTailInput M omega).toOnePointRegular
       (isConservative_streamKernelSemigroup M omega) x
   refine measure_exitTime_le_le_rho_pow_of_percolation_crossing_image (by omega) M Creg
-    (max CevA CevB) hm ep omega.1 hcrossing Good hGood (liveEmbedding (Vec d))
+    (max CevA CevB) hm ep omega.val hcrossing Good hGood (liveEmbedding (Vec d))
     OnePoint.isOpenEmbedding_coe
     (streamWholeSpaceResolvent M omega).onePointKernelSemigroup
     (streamWholeSpaceResolvent M omega).isConservative_onePointKernelSemigroup

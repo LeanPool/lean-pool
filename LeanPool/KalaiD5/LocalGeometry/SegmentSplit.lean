@@ -190,7 +190,7 @@ theorem normalFormEquiv_image_freeSum (h : IsAntipodalReps Q v) (hQ : PolytopeSe
     have := hQ.convex (h.neg_mem i) (h.mem i) (a := (1 - t) / 2) (b := (1 + t) / 2)
       (by linarith [ht.2]) (by linarith [ht.1]) (by ring)
     convert this using 1
-    simp only [LinearEquiv.coe_coe, normalFormEquiv_apply, ZeroMemClass.coe_zero, zero_add]
+    simp only [LinearEquiv.coe_toLinearMap, normalFormEquiv_apply, ZeroMemClass.coe_zero, zero_add]
     module
   · refine (h.convexHull_eq hQ).trans_subset (convexHull_mono ?_)
     obtain hmem : ∀ j, ∀ s : ℝ, (s = 1 ∨ s = -1) → s • v j ∈ (normalFormEquiv hp).toLinearMap ''
@@ -233,7 +233,7 @@ theorem polytopeSet_preimage_ker (h : IsAntipodalReps Q v) (hQ : PolytopeSet Q)
     ext y
     constructor
     · intro hy
-      have hy0 : φ y = 0 := y.2
+      have hy0 : φ y = 0 := y.property
       exact ⟨y, hy, Subtype.ext (by rw [LinearMap.coe_toAffineMap, hπ, hy0, zero_smul, sub_zero])⟩
     · rintro ⟨x, hx, rfl⟩
       have := (h.convexHull_subset hQ hφ (h.image_proj_subset hQ hφ ⟨x, hx, rfl⟩)).1

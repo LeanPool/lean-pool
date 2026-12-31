@@ -51,7 +51,7 @@ minimum of `triangleArea (P i) (P j) (P k)` over the triples of indices `i < j <
 points count separately, so a configuration with a repeated point has least area `0`. -/
 def minTriangleArea {n : ℕ} (P : Fin n → Point) : ℝ :=
   ⨅ t : {t : Fin n × Fin n × Fin n // t.1 < t.2.1 ∧ t.2.1 < t.2.2},
-    triangleArea (P t.1.1) (P t.1.2.1) (P t.1.2.2)
+    triangleArea (P t.val.1) (P t.val.2.1) (P t.val.2.2)
 
 /-- The values of `minTriangleArea` over the configurations of `n` points in the unit square. -/
 def minAreaValues (n : ℕ) : Set ℝ :=

@@ -18,6 +18,7 @@ public import LeanPool.NavierStokesAndEuler.NavierStokes.CompactSmoothFamily
 public import LeanPool.NavierStokesAndEuler.NavierStokes.AxisEvaluation
 import Mathlib.Analysis.Calculus.SmoothSeries
 import Mathlib.Analysis.Complex.CauchyIntegral
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 
 /-!
 # The actual natural/ACT base in the all-order local axis recursion
@@ -184,8 +185,8 @@ theorem complexLinearForm_norm (u v : ℂ) :
 theorem complexLinearForm_tsum {u v : ℕ → ℂ} (hu : Summable u) (hv : Summable v) :
     (∑' n, complexLinearForm (u n) (v n)) =
       complexLinearForm (∑' n, u n) (∑' n, v n) := by
-  let R := ContinuousLinearMap.smulRightL ℝ ℂ ℂ Complex.reCLM
-  let S := ContinuousLinearMap.smulRightL ℝ ℂ ℂ Complex.imCLM
+  let R := ContinuousLinearMap.smulRightL ℝ ℝ ℝ ℂ ℂ Complex.reCLM
+  let S := ContinuousLinearMap.smulRightL ℝ ℝ ℝ ℂ ℂ Complex.imCLM
   change tsum (fun n : ℕ => R (u n) + S (v n)) = R (tsum u) + S (tsum v)
   rw [Summable.tsum_add (R.summable hu) (S.summable hv), R.map_tsum hu, S.map_tsum hv]
 
@@ -670,7 +671,7 @@ theorem hasDerivAt_compactFamily {K : Type*} [TopologicalSpace K] [CompactSpace 
     simpa only [mem_ball, dist_eq_norm, add_sub_cancel_left, sub_zero] using hv
   apply (ContinuousMap.norm_le _ (mul_nonneg hε.le (norm_nonneg v))).mpr
   intro z
-  simp only [ContinuousMap.sub_apply, ContinuousMap.smul_apply]
+  simp only [sub_apply, smul_apply]
   have hder : ∀ q ∈ ball y δ,
       HasDerivWithinAt (fun q => V q z - q • V' y z)
         (V' q z - V' y z) (ball y δ) q := by
@@ -703,7 +704,7 @@ theorem diskProfile_apply (I : Window) {ε R s : ℝ} (hε : 0 < ε)
     diskProfile I ε A c σ k Y z = complexProfile I ε A k Y z := by
   apply CompactSmoothFamily.family_apply
   exact (complexProfile_analytic I hε hR hs hs1 A k hY).continuousOn.comp_continuous
-    continuous_subtype_val (fun z => hK z.2)
+    continuous_subtypeVal (fun z => hK z.property)
 
 /-- The next radial derivative controls a whole disk in the supremum norm. -/
 theorem diskProfile_norm_sub_le (I : Window) {ε R s : ℝ} (hε : 0 < ε)
@@ -716,15 +717,15 @@ theorem diskProfile_norm_sub_le (I : Window) {ε R s : ℝ} (hε : 0 < ε)
     mul_nonneg (mul_nonneg (by norm_num) (jetConstant_nonneg hR hs hs1 _)) (norm_nonneg A)
   apply (ContinuousMap.norm_le _ (mul_nonneg hB (norm_nonneg (Y' - Y)))).mpr
   intro z
-  simp only [ContinuousMap.sub_apply,
+  simp only [sub_apply,
     diskProfile_apply I hε hR hs hs1 A c σ hK k hY.le z,
     diskProfile_apply I hε hR hs hs1 A c σ hK k hY'.le z]
   apply (convex_Ioo (-R) R).norm_image_sub_le_of_norm_hasDerivWithin_le
     (f' := fun y => complexProfile I ε A (k + 1) y z)
     (fun y hy => (complexProfile_hasDerivAt_Y I hε hR hs hs1 A k
-      (abs_lt.mpr hy) (hK z.2)).hasDerivWithinAt)
+      (abs_lt.mpr hy) (hK z.property)).hasDerivWithinAt)
     (fun y hy => complexProfile_bound I hε hR hs hs1 A (k + 1)
-      (abs_lt.mpr hy).le (hK z.2).2.le)
+      (abs_lt.mpr hy).le (hK z.property).2.le)
     (abs_lt.mp hY) (abs_lt.mp hY')
 
 theorem diskProfile_continuousOn (I : Window) {ε R s : ℝ} (hε : 0 < ε)
@@ -752,7 +753,7 @@ theorem diskProfile_hasDerivAt (I : Window) {ε R s : ℝ} (hε : 0 < ε)
   intro y hy z
   have hy' : |y| < R := abs_lt.mpr hy
   rw [diskProfile_apply I hε hR hs hs1 A c σ hK (k + 1) hy'.le z]
-  apply (complexProfile_hasDerivAt_Y I hε hR hs hs1 A k hy' (hK z.2)).congr_of_eventuallyEq
+  apply (complexProfile_hasDerivAt_Y I hε hR hs hs1 A k hy' (hK z.property)).congr_of_eventuallyEq
   filter_upwards [isOpen_Ioo.mem_nhds hy] with q hq
   exact diskProfile_apply I hε hR hs hs1 A c σ hK k (abs_lt.mpr hq).le z
 
@@ -956,7 +957,7 @@ theorem radial_holomorphic {S : Set ℝ} {Ω : Set ℂ} (hS : IsOpen S) (hΩ : I
     have hb := (deriv V r - t⁻¹ • (V (r + t) - V r)).norm_coe_le_norm w'
     have hn : ‖radial F (r, w) - Q t w‖ ≤
         ‖deriv V r - t⁻¹ • (V (r + t) - V r)‖ := by
-      simpa only [ContinuousMap.sub_apply, ContinuousMap.smul_apply, hderiv,
+      simpa only [sub_apply, smul_apply, hderiv,
         hval (r + t) htr, hval r hr, Q, w'] using hb
     rw [dist_eq_norm]
     apply hn.trans_lt
@@ -1088,11 +1089,11 @@ theorem compact_integral_holomorphic {Ω : Set ℂ} (hΩ : IsOpen Ω) {G : ℂ �
     apply DifferentiableAt.differentiableWithinAt
     apply HolomorphicFamily.differentiableAt_of_evaluations (CompactSmoothFamily.family K G)
     · exact (CompactSmoothFamily.hasFDerivAt_family K hΩ G D hGc hDc
-        (fun z hz t => ((hG z hz t t.2).comp z
+        (fun z hz t => ((hG z hz t t.property).comp z
           (contDiffAt_id.prodMk contDiffAt_const)).differentiableAt (by
               simp) |>.hasFDerivAt) hz).differentiableAt
     · intro t
-      apply ((hhol t t.2).differentiableAt (hΩ.mem_nhds hz)).congr_of_eventuallyEq
+      apply ((hhol t t.property).differentiableAt (hΩ.mem_nhds hz)).congr_of_eventuallyEq
       filter_upwards [hΩ.mem_nhds hz] with w hw
       exact CompactSmoothFamily.family_apply K G w
         (CompactSmoothFamily.slice_continuous hGc hw) t

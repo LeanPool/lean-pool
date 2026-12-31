@@ -177,7 +177,12 @@ def recoverMaxArmOfLinkage (R : ActivePetalRecord M i cut)
     have hs := T.same_phase
     exact ⟨fun hm => by have hh := T.bridge_phase.1 (M.symm hm); omega,
       fun hh => M.symm (T.bridge_phase.2 (by omega))⟩
-  let z := b.val.recoverBridgeJoin a.val hsep
+  let z : { z : ParitySegment M // z.first = a.val.last ∧ z.last = b.val.last ∧
+      z.length = a.val.length + 1 + b.val.length ∧
+      z.phase = a.val.phase + a.val.length + 1 ∧
+      (∀ x, z.Contains x → b.val.Contains x ∨ a.val.Contains x) ∧
+      ∃ j : Fin z.length, z.vertex ⟨j.val, by omega⟩ = a.val.first ∧
+        z.vertex ⟨j.val + 1, by omega⟩ = b.val.first } := b.val.recoverBridgeJoin a.val hsep
     (by rw [a.property.2.2.2.1, b.property.2.2.2.1]; exact T.same_phase.symm)
     (by rw [a.property.1, b.property.1, T.left_first, T.right_first]; exact hadj) hbridge
   have ha := W.weight_add_potential (fun x => (R.prior.minLabel x).getD 0) hdrop pr
@@ -394,7 +399,8 @@ theorem selected_bottom_path_contains_bottleneck (R : ActivePetalRecord M i cut)
   intro havoid
   obtain ⟨j, hj⟩ := hv
   let q := p.drop j.val (by omega)
-  have hqf : R.selected q.first := by rw [p.drop_first, hj]; exact hsel
+  have hqv : q.first = p.vertex j := p.drop_first j.val _
+  have hqf : R.selected q.first := by rw [hqv, hj]; exact hsel
   have hqavoid : ¬q.Contains R.bottleneck := fun hb => havoid (p.contains_drop _ _ hb)
   have hall := q.stays_in_closed_except R.selected R.bottleneck
     (fun _ _ hw hne he => R.selected_edge_closed hw hne he) hqf hqavoid

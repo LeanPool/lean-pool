@@ -674,33 +674,20 @@ private theorem occupied_time_grid_properties (N : ℕ) (ρ : ℝ) (u v : ℕ)
     exact div_le_div_of_nonneg_right hshift hNpos.le
   exact ⟨hlo, hsep, hlast, hspos, htpos, hfirst, hblock, hchain⟩
 
-private theorem closedOccupiedRenewalTerm_le_of_backwardChain
-    (N : ℕ) (ρ ϑ : ℝ) (u v : ℕ) (S : Finset ℕ)
-    (C₅ Cchain Graw G D L : ℝ)
-    (hC₅ : 0 < C₅) (hCchain : 0 < Cchain) (hDprod : C₅ * Cchain ≤ D)
-    (hGrawpos : 0 < Graw) (hGrawleG : Graw ≤ G) (hG : 1 ≤ G) (hDone : 1 ≤ D)
-    (hρone : 1 < ρ) (hLdef : L = Real.log ρ)
-    (hLpos : 0 < L) (hLone : 1 ≤ L) (hLleρ : L ≤ ρ)
-    (hN : 1 ≤ N) (hu : 1 ≤ u) (huv : u < v)
-    (hvK : v + 1 ≤ blockCount N ρ)
-    (hgridLocal : ∀ i, 1 ≤ i → i < blockCount N ρ →
-      4 * ((blockTime N ρ (i - 1) : ℝ) + 1 / 2) ≤
-        (blockTime N ρ i : ℝ) + 1 / 2)
-    (hgridRatio : ∀ i j, 1 ≤ i → i ≤ j → j < blockCount N ρ →
-      (blockTime N ρ i : ℝ) + 1 / 2 ≤
-        (Graw / ρ) ^ (j - i) * ((blockTime N ρ j : ℝ) + 1 / 2))
-    (hgridLogCell : ∀ i, 1 ≤ i → i < blockCount N ρ →
-      ((blockCount N ρ : ℝ) - i) * L ≤
-        Graw * -Real.log (((blockTime N ρ i : ℝ) + 1 / 2) / N))
-    (hgridLogFirst : ∀ i, 1 ≤ i → i < blockCount N ρ →
-      Real.log (((blockTime N ρ i : ℝ) + 1 / 2) /
-        ((blockTime N ρ (i - 1) : ℝ) + 1 / 2)) ≤ Graw * L)
-    (htimeMono : Monotone (blockTime N ρ))
-    (htvN : blockTime N ρ v ≤ N)
-    (hrenewal : ∀ (m : ℕ) (lo hi : Fin (m + 1) → ℕ),
-      (∀ j, lo j < hi j) →
-      (∀ j : Fin m, hi j.castSucc ≤ lo j.succ) →
-      hi (Fin.last m) ≤ N →
+private theorem closedOccupiedRenewalTerm_le_of_backwardChain (N : ℕ) (ρ ϑ : ℝ) (u v : ℕ)
+    (S : Finset ℕ) (C₅ Cchain Graw G D L : ℝ) (hC₅ : 0 < C₅) (hCchain : 0 < Cchain)
+    (hDprod : C₅ * Cchain ≤ D) (hGrawpos : 0 < Graw) (hGrawleG : Graw ≤ G) (hG : 1 ≤ G)
+    (hDone : 1 ≤ D) (hρone : 1 < ρ) (hLdef : L = Real.log ρ) (hLpos : 0 < L) (hLone : 1 ≤ L)
+    (hLleρ : L ≤ ρ) (hN : 1 ≤ N) (hu : 1 ≤ u) (huv : u < v) (hvK : v + 1 ≤ blockCount N ρ)
+    (hgridLocal : ∀ i, 1 ≤ i → i < blockCount N ρ → 4 * ((blockTime N ρ (i - 1) : ℝ) + 1 / 2) ≤
+    (blockTime N ρ i : ℝ) + 1 / 2) (hgridRatio : ∀ i j, 1 ≤ i → i ≤ j → j < blockCount N ρ →
+    (blockTime N ρ i : ℝ) + 1 / 2 ≤ (Graw / ρ) ^ (j - i) * ((blockTime N ρ j : ℝ) + 1 / 2))
+    (hgridLogCell : ∀ i, 1 ≤ i → i < blockCount N ρ → ((blockCount N ρ : ℝ) - i) * L ≤ Graw *
+    -Real.log (((blockTime N ρ i : ℝ) + 1 / 2) / N)) (hgridLogFirst : ∀ i, 1 ≤ i → i < blockCount
+    N ρ → Real.log (((blockTime N ρ i : ℝ) + 1 / 2) / ((blockTime N ρ (i - 1) : ℝ) + 1 / 2)) ≤
+    Graw * L) (htimeMono : Monotone (blockTime N ρ)) (htvN : blockTime N ρ v ≤ N) (hrenewal : ∀
+    (m : ℕ) (lo hi : Fin (m + 1) → ℕ), (∀ j, lo j < hi j) →
+    (∀ j : Fin m, hi j.castSucc ≤ lo j.succ) → hi (Fin.last m) ≤ N →
       let Sgrid : Fin (m + 1) → ℝ := fun j => ((lo j : ℝ) + 1 / 2) / N
       let Tgrid : Fin (m + 1) → ℝ := fun j => ((hi j : ℝ) + 1 / 2) / N
       0 < Sgrid 0 → 2 * Sgrid 0 ≤ Tgrid 0 →
@@ -709,14 +696,12 @@ private theorem closedOccupiedRenewalTerm_le_of_backwardChain
       (∀ j, Tgrid j < 1) →
       ENNReal.ofReal (renewalStringSum ϑ N m lo hi) ≤
         ENNReal.ofReal ((Cchain ^ (m + 1) * Real.log (Tgrid 0 / Sgrid 0) *
-          (∏ j : Fin m, Tgrid j.castSucc / Sgrid j.succ)) *
-          ∏ j, (-Real.log (Tgrid j))⁻¹))
+          (∏ j : Fin m, Tgrid j.castSucc / Sgrid j.succ)) * ∏ j, (-Real.log (Tgrid j))⁻¹))
     (hSsubset : S ⊆ Finset.Ioo u v) :
     let d : ℕ := v - u
     let Den : ℝ := ((blockCount N ρ : ℝ) - u) * ((blockCount N ρ : ℝ) - v)
-    C₅ ^ (S.card + 2) * renewalStringSum ϑ N (S.card + 1)
-      (occupiedLo (blockTime N ρ) u v S) (occupiedHi (blockTime N ρ) u v S) ≤
-      (D ^ (d + 3) * G ^ 2 * (G / L) ^ d) / Den := by
+    C₅ ^ (S.card + 2) * renewalStringSum ϑ N (S.card + 1) (occupiedLo (blockTime N ρ) u v S)
+      (occupiedHi (blockTime N ρ) u v S) ≤ (D ^ (d + 3) * G ^ 2 * (G / L) ^ d) / Den := by
     let d : ℕ := v - u
     let Den : ℝ := ((blockCount N ρ : ℝ) - u) * ((blockCount N ρ : ℝ) - v)
     change C₅ ^ (S.card + 2) * renewalStringSum ϑ N (S.card + 1)
@@ -730,8 +715,7 @@ private theorem closedOccupiedRenewalTerm_le_of_backwardChain
           (Finset.mem_Ioo.mp (hSsubset hx)).2.le⟩
       calc
         S.card ≤ (Finset.Icc u v).card := Finset.card_le_card hsub
-        _ = v - u + 1 := by
-          rw [Nat.card_Icc, Nat.sub_add_comm huv.le]
+        _ = v - u + 1 := by rw [Nat.card_Icc, Nat.sub_add_comm huv.le]
     have hScard : S.card + 2 ≤ d + 3 := by dsimp [d]; omega
     let M : ℕ := S.card + 1
     let idx : Fin (M + 1) → ℕ := occupiedIndex u v S
@@ -741,10 +725,8 @@ private theorem closedOccupiedRenewalTerm_le_of_backwardChain
     let sgrid : Fin (M + 1) → ℝ := fun j => ((lo j : ℝ) + 1 / 2) / N
     let tgrid : Fin (M + 1) → ℝ := fun j => ((hi j : ℝ) + 1 / 2) / N
     have hidx0 : idx 0 = u := by simp [idx, occupiedIndex_zero]
-    have hidxlast : idx (Fin.last M) = v := by
-      simpa [idx, M] using occupiedIndex_last u v S
-    have hidxmono : StrictMono idx := by
-      simpa [idx] using occupiedIndex_strictMono huv hSsubset
+    have hidxlast : idx (Fin.last M) = v := by simpa [idx, M] using occupiedIndex_last u v S
+    have hidxmono : StrictMono idx := by simpa [idx] using occupiedIndex_strictMono huv hSsubset
     have hidxle : ∀ j, idx j ≤ v := by
       intro j
       have hjle : j ≤ Fin.last M := Fin.le_iff_val_le_val.mpr (by
@@ -780,8 +762,7 @@ private theorem closedOccupiedRenewalTerm_le_of_backwardChain
         rw [hLdef]
         exact mul_pos hdiff (Real.log_pos hρone)
       have hleft' := hleft
-      have hgridLog : ((blockCount N ρ : ℝ) - idx j) * L ≤
-          Graw * (-Real.log (tgrid j)) := by
+      have hgridLog : ((blockCount N ρ : ℝ) - idx j) * L ≤ Graw * (-Real.log (tgrid j)) := by
         simpa only [tgrid, hi, occupiedHi, idx] using h
       have hlogneg : Real.log (tgrid j) < 0 := by
         have hneglog : 0 < -Real.log (tgrid j) := by
@@ -794,27 +775,22 @@ private theorem closedOccupiedRenewalTerm_le_of_backwardChain
       exact (Real.log_neg_iff (htpos j)).1 hlogneg
     have hlogfirst : Real.log (tgrid 0 / sgrid 0) ≤ G * L := by
       have h := hgridLogFirst u hu (by omega : u < blockCount N ρ)
-      have hratio : tgrid 0 / sgrid 0 =
-          ((blockTime N ρ u : ℝ) + 1 / 2) /
+      have hratio : tgrid 0 / sgrid 0 = ((blockTime N ρ u : ℝ) + 1 / 2) /
             ((blockTime N ρ (u - 1) : ℝ) + 1 / 2) := by
-        simp [tgrid, sgrid, hi, lo, occupiedHi, occupiedLo,
-          occupiedIndex_zero]
+        simp [tgrid, sgrid, hi, lo, occupiedHi, occupiedLo, occupiedIndex_zero]
         field_simp [ne_of_gt hNpos]
       have hraw : Real.log (tgrid 0 / sgrid 0) ≤ Graw * L := by
         rw [hratio]
         simpa [hLdef] using h
       exact hraw.trans (mul_le_mul_of_nonneg_right hGrawleG hLpos.le)
-    have hlogcell : ∀ j, ((blockCount N ρ : ℝ) - idx j) * L ≤
-        G * (-Real.log (tgrid j)) := by
+    have hlogcell : ∀ j, ((blockCount N ρ : ℝ) - idx j) * L ≤ G * (-Real.log (tgrid j)) := by
       intro j
       have h := hgridLogCell (idx j) (hidxlo j) (hidxltK j)
-      have hraw : ((blockCount N ρ : ℝ) - idx j) * L ≤
-          Graw * (-Real.log (tgrid j)) := by
+      have hraw : ((blockCount N ρ : ℝ) - idx j) * L ≤ Graw * (-Real.log (tgrid j)) := by
         simpa only [tgrid, hi, occupiedHi, idx] using h
       exact hraw.trans (mul_le_mul_of_nonneg_right hGrawleG
         (by have h := Real.log_neg (htpos j) (htlt j); linarith))
-    have hstep : ∀ j : Fin M,
-        tgrid j.castSucc / sgrid j.succ ≤
+    have hstep : ∀ j : Fin M, tgrid j.castSucc / sgrid j.succ ≤
           (G / ρ) ^ (idx j.succ - idx j.castSucc - 1) := by
       intro j
       have hidxstep := hidxmono (Fin.castSucc_lt_succ : j.castSucc < j.succ)
@@ -827,13 +803,10 @@ private theorem closedOccupiedRenewalTerm_le_of_backwardChain
         have := hidxltK j.succ
         omega
       have hgridratio := hgridRatio a b ha hab hbK
-      have hbase : Graw / ρ ≤ G / ρ :=
-        div_le_div_of_nonneg_right hGrawleG (by linarith : 0 ≤ ρ)
+      have hbase : Graw / ρ ≤ G / ρ := div_le_div_of_nonneg_right hGrawleG (by linarith : 0 ≤ ρ)
       have hshpos : 0 < sh b := by dsimp [sh]; positivity
-      have hratioRaw : sh a / sh b ≤ (Graw / ρ) ^ (b - a) :=
-        (div_le_iff₀ hshpos).2 hgridratio
-      have hratio : sh a / sh b ≤ (G / ρ) ^ (b - a) :=
-        hratioRaw.trans (pow_le_pow_left₀
+      have hratioRaw : sh a / sh b ≤ (Graw / ρ) ^ (b - a) := (div_le_iff₀ hshpos).2 hgridratio
+      have hratio : sh a / sh b ≤ (G / ρ) ^ (b - a) := hratioRaw.trans (pow_le_pow_left₀
           (div_nonneg hGrawpos.le (by linarith : 0 ≤ ρ)) hbase _)
       have heq : tgrid j.castSucc / sgrid j.succ = sh a / sh b := by
         dsimp [tgrid, sgrid, hi, lo, occupiedHi, occupiedLo, idx, sh, a, b]
@@ -851,45 +824,34 @@ private theorem closedOccupiedRenewalTerm_le_of_backwardChain
       hspos htpos htlt hSleT hlogfirst hlogcell hstep hsumDelta
     have hchainBound := hrenewal M lo hi hlo hsep hlast (hspos 0) hfirst hblock hchain htlt
     have hGpos : 0 < G := lt_of_lt_of_le zero_lt_one hG
-    have hfactorPos : 0 <
-        G ^ 2 / ((blockCount N ρ : ℝ) - u) *
+    have hfactorPos : 0 < G ^ 2 / ((blockCount N ρ : ℝ) - u) *
           (G / L) ^ d / ((blockCount N ρ : ℝ) - v) := by
       have hfirstPos : 0 < G ^ 2 / ((blockCount N ρ : ℝ) - u) :=
         div_pos (sq_pos_of_pos hGpos) hDenu
       have hpowerPos : 0 < (G / L) ^ d := pow_pos (div_pos hGpos hLpos) _
       exact div_pos (mul_pos hfirstPos hpowerPos) hDenv
-    have hrenewalTargetPos : 0 < Cchain ^ (M + 1) *
-        (G ^ 2 / ((blockCount N ρ : ℝ) - u) *
+    have hrenewalTargetPos : 0 < Cchain ^ (M + 1) * (G ^ 2 / ((blockCount N ρ : ℝ) - u) *
           (G / L) ^ d / ((blockCount N ρ : ℝ) - v)) :=
       mul_pos (pow_pos hCchain _) hfactorPos
-    have hrealRenewal : renewalStringSum ϑ N M lo hi ≤
-        Cchain ^ (M + 1) *
-          (G ^ 2 / ((blockCount N ρ : ℝ) - u) *
-            (G / L) ^ d / ((blockCount N ρ : ℝ) - v)) := by
+    have hrealRenewal : renewalStringSum ϑ N M lo hi ≤ Cchain ^ (M + 1) *
+          (G ^ 2 / ((blockCount N ρ : ℝ) - u) * (G / L) ^ d / ((blockCount N ρ : ℝ) - v)) := by
       apply (ENNReal.ofReal_le_ofReal_iff hrenewalTargetPos.le).mp
       calc
-        ENNReal.ofReal (renewalStringSum ϑ N M lo hi) ≤
-            ENNReal.ofReal (Cchain ^ (M + 1) *
-              (Real.log (tgrid 0 / sgrid 0) *
-              (∏ j : Fin M, tgrid j.castSucc / sgrid j.succ) *
+        ENNReal.ofReal (renewalStringSum ϑ N M lo hi) ≤ ENNReal.ofReal (Cchain ^ (M + 1) *
+              (Real.log (tgrid 0 / sgrid 0) * (∏ j : Fin M, tgrid j.castSucc / sgrid j.succ) *
                 ∏ j, (-Real.log (tgrid j))⁻¹)) := by
           simpa only [sgrid, tgrid, M, mul_assoc] using hchainBound
-        _ ≤ ENNReal.ofReal (Cchain ^ (M + 1) *
-              (G ^ 2 / ((blockCount N ρ : ℝ) - u) *
+        _ ≤ ENNReal.ofReal (Cchain ^ (M + 1) * (G ^ 2 / ((blockCount N ρ : ℝ) - u) *
                 (G / L) ^ d / ((blockCount N ρ : ℝ) - v))) := by
           apply ENNReal.ofReal_le_ofReal
           have hpow : 0 ≤ Cchain ^ (M + 1) := pow_nonneg hCchain.le _
-          have hfactor' :
-              Real.log (tgrid 0 / sgrid 0) *
-                (∏ j : Fin M, tgrid j.castSucc / sgrid j.succ) *
-                ∏ j, (-Real.log (tgrid j))⁻¹ ≤
-              G ^ 2 / ((blockCount N ρ : ℝ) - u) *
-                (G / L) ^ d / ((blockCount N ρ : ℝ) - v) := by
+          have hfactor' : Real.log (tgrid 0 / sgrid 0) *
+                (∏ j : Fin M, tgrid j.castSucc / sgrid j.succ) * ∏ j, (-Real.log (tgrid j))⁻¹ ≤
+              G ^ 2 / ((blockCount N ρ : ℝ) - u) * (G / L) ^ d / ((blockCount N ρ : ℝ) - v) := by
               simpa [hLdef, d] using hfactor
           exact mul_le_mul_of_nonneg_left hfactor' hpow
     have hprodPow : C₅ ^ (S.card + 2) * Cchain ^ (M + 1) ≤ D ^ (d + 3) := by
-      have heq : C₅ ^ (S.card + 2) * Cchain ^ (M + 1) =
-          (C₅ * Cchain) ^ (S.card + 2) := by
+      have heq : C₅ ^ (S.card + 2) * Cchain ^ (M + 1) = (C₅ * Cchain) ^ (S.card + 2) := by
         simp [M, ← mul_pow]
       rw [heq]
       calc
@@ -897,17 +859,13 @@ private theorem closedOccupiedRenewalTerm_le_of_backwardChain
           pow_le_pow_left₀ (by positivity) hDprod _
         _ ≤ D ^ (d + 3) := pow_le_pow_right₀ hDone hScard
     calc
-      _ ≤ C₅ ^ (S.card + 2) *
-          (Cchain ^ (M + 1) *
-            (G ^ 2 / ((blockCount N ρ : ℝ) - u) *
+      _ ≤ C₅ ^ (S.card + 2) * (Cchain ^ (M + 1) * (G ^ 2 / ((blockCount N ρ : ℝ) - u) *
               (G / L) ^ d / ((blockCount N ρ : ℝ) - v))) :=
         mul_le_mul_of_nonneg_left hrealRenewal (pow_nonneg hC₅.le _)
-      _ ≤ D ^ (d + 3) *
-          (G ^ 2 / ((blockCount N ρ : ℝ) - u) *
+      _ ≤ D ^ (d + 3) * (G ^ 2 / ((blockCount N ρ : ℝ) - u) *
             (G / L) ^ d / ((blockCount N ρ : ℝ) - v)) := by
         calc
-          _ = (C₅ ^ (S.card + 2) * Cchain ^ (M + 1)) *
-              (G ^ 2 / ((blockCount N ρ : ℝ) - u) *
+          _ = (C₅ ^ (S.card + 2) * Cchain ^ (M + 1)) * (G ^ 2 / ((blockCount N ρ : ℝ) - u) *
                 (G / L) ^ d / ((blockCount N ρ : ℝ) - v)) := by ring
           _ ≤ _ := mul_le_mul_of_nonneg_right hprodPow hfactorPos.le
       _ = (D ^ (d + 3) * G ^ 2 * (G / L) ^ d) / Den := by

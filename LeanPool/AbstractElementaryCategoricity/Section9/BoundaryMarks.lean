@@ -53,8 +53,9 @@ arrows `h_s : P_s J → P_s Kf` of the projected marked schemes `C_{|s|}`. -/
 def BoundaryMap.PreservesMarks (C : CubeScheme K n) {μ : Cardinal.{u}} {hμ : μ ∈ C.W.eligible}
     {J Kf : C.W.Object μ hμ} (h : BoundaryMap K (C.faces hμ J) (C.faces hμ Kf)) : Prop :=
   ∃ σ : C.ProperMarkIdx J ≃ C.ProperMarkIdx Kf, ∀ i,
-    C.markData.lab Kf (σ i).1 = C.markData.lab J i.1 ∧
-      C.boundaryOcc Kf _ (h.onFace i.2 (C.markData.dat J i.1).2) = C.markData.dat Kf (σ i).1
+    C.markData.lab Kf (σ i).val = C.markData.lab J i.val ∧
+      C.boundaryOcc Kf _ (h.onFace i.property (C.markData.dat J i.val).2) =
+        C.markData.dat Kf (σ i).val
 
 /-- Restrict a full cube arrow to its proper faces. -/
 def CubeScheme.boundaryMap (C : CubeScheme K n)
@@ -82,7 +83,7 @@ theorem BoundaryMap.PreservesMarks.comp {C : CubeScheme K n}
         C.boundaryOcc Z _ (g.onFace hp' o'.2) := by
     rintro o hp o' hp' rfl
     rfl
-  exact (move _ i.2 _ (σ i).2 (hσ i).2).trans (hτ (σ i)).2
+  exact (move _ i.property _ (σ i).property (hσ i).2).trans (hτ (σ i)).2
 
 theorem CubeScheme.IsMarked.label_injective {C : CubeScheme K n} (hC : C.IsMarked)
     {μ : Cardinal.{u}} {hμ : μ ∈ C.W.eligible} (X : C.W.Object μ hμ) :
@@ -115,18 +116,18 @@ theorem BoundaryMap.preservesMarks_of_completion (C : CubeScheme K n)
     rintro ⟨⟨v⟩, x⟩ hs
     exact congrArg (Sigma.mk _) (hcomm v hs x).symm
   have key : ∀ i : C.ProperMarkIdx J,
-      toK.mapOcc (C.boundaryOcc Kf _ (h.onFace i.2 (C.markData.dat J i.1).2)) =
-        toK.mapOcc (C.markData.dat Kf (σK.symm (σJ i.1))) := by
+      toK.mapOcc (C.boundaryOcc Kf _ (h.onFace i.property (C.markData.dat J i.val).2)) =
+        toK.mapOcc (C.markData.dat Kf (σK.symm (σJ i.val))) := by
     intro i
-    rw [(hσK _).2, Equiv.apply_symm_apply, ← (hσJ i.1).2]
-    exact occ _ i.2
+    rw [(hσK _).2, Equiv.apply_symm_apply, ← (hσJ i.val).2]
+    exact occ _ i.property
   have keq : ∀ i : C.ProperMarkIdx J,
-      C.boundaryOcc Kf _ (h.onFace i.2 (C.markData.dat J i.1).2) =
-        C.markData.dat Kf (σK.symm (σJ i.1)) :=
+      C.boundaryOcc Kf _ (h.onFace i.property (C.markData.dat J i.val).2) =
+        C.markData.dat Kf (σK.symm (σJ i.val)) :=
     fun i => toK.mapOcc_injective (key i)
   -- The symmetric statement, for marks of `Kf` at proper vertices.
   have vtx : ∀ i : C.ProperMarkIdx J,
-      (C.markData.dat Kf (σK.symm (σJ i.1))).1 = (C.markData.dat J i.1).1 := by
+      (C.markData.dat Kf (σK.symm (σJ i.val))).1 = (C.markData.dat J i.val).1 := by
     intro i
     rw [← keq i]
     rfl
@@ -137,14 +138,14 @@ theorem BoundaryMap.preservesMarks_of_completion (C : CubeScheme K n)
     have h2 := congrArg Sigma.fst (hσK j).2
     simp only [SystemArrow.mapOcc_fst, Equiv.apply_symm_apply] at h1 h2
     rw [h1, ← h2]
-  refine ⟨{ toFun := fun i => ⟨σK.symm (σJ i.1), by rw [vtx i]; exact i.2⟩
-            invFun := fun j => ⟨σJ.symm (σK j.1), by rw [vtxK j.1]; exact j.2⟩
+  refine ⟨{ toFun := fun i => ⟨σK.symm (σJ i.val), by rw [vtx i]; exact i.property⟩
+            invFun := fun j => ⟨σJ.symm (σK j.val), by rw [vtxK j.val]; exact j.property⟩
             left_inv := fun i => by ext; simp
             right_inv := fun j => by ext; simp }, fun i => ⟨?_, keq i⟩⟩
-  change C.markData.lab Kf (σK.symm (σJ i.1)) = C.markData.lab J i.1
-  have := (hσK (σK.symm (σJ i.1))).1
+  change C.markData.lab Kf (σK.symm (σJ i.val)) = C.markData.lab J i.val
+  have := (hσK (σK.symm (σJ i.val))).1
   rw [Equiv.apply_symm_apply] at this
-  rw [← this, (hσJ i.1).1]
+  rw [← this, (hσJ i.val).1]
 
 theorem CubeScheme.boundaryMap_preservesMarks (C : CubeScheme K n)
     {μ : Cardinal.{u}} {hμ : μ ∈ C.W.eligible} {X Y : C.W.Object μ hμ}

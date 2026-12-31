@@ -100,11 +100,12 @@ the paper's curl form `L_{ε,u} B = curl (u × B) + ε Δ B` (`eq:physical-gener
 def solenoidalInductionOperator (u : TransverseRealW1Inf) (hu : IsTransverseDivergenceFree u)
     (ε : ℝ) : DomainOperator productSolenoidalSubspace solenoidalH2 where
   embedding := (productH2Embedding.comp solenoidalH2.subtypeL).codRestrict _ fun B ↦
-    (productH2Embedding_mem_productSolenoidalSubspace_iff _).2 ((mem_solenoidalH2_iff _).1 B.2)
+    (productH2Embedding_mem_productSolenoidalSubspace_iff _).2
+      ((mem_solenoidalH2_iff _).1 B.property)
   embedding_injective := fun _ _ h ↦
     Subtype.ext (productH2Embedding_injective (congrArg Subtype.val h))
   op := ((productInductionAction u ε).comp solenoidalH2.subtypeL).codRestrict _
-    (fun B ↦ productInductionAction_mem_productSolenoidalSubspace u hu ε B B.2)
+    (fun B ↦ productInductionAction_mem_productSolenoidalSubspace u hu ε B B.property)
 
 variable (u : TransverseRealW1Inf) (hu : IsTransverseDivergenceFree u) {ε : ℝ} (hε : 0 < ε)
 
@@ -137,7 +138,7 @@ theorem coe_generator_solenoidalInductionSemigroup
   have hx : ((x : productSolenoidalSubspace) : ProductC3L2) ∈
       (productInductionSemigroup u hu hε).generator.domain :=
     (StronglyContinuousSemigroup.mem_generator_restrict_domain_iff _ _
-      isClosed_productSolenoidalSubspace _ _).1 x.2
+      isClosed_productSolenoidalSubspace _ _).1 x.property
   have hx' : ((x : productSolenoidalSubspace) : ProductC3L2) ∈
       (productInductionOperator u ε).toLinearPMap.domain :=
     (DomainOperator.mem_toLinearPMap_domain_iff _ _).2 ⟨B, hB⟩
@@ -164,7 +165,7 @@ theorem generator_solenoidalInductionSemigroup :
     constructor
     · rintro ⟨B, hB⟩
       have hdiv : productDivergenceFromH2 B = 0 :=
-        (productH2Embedding_mem_productSolenoidalSubspace_iff B).1 (hB ▸ x.2)
+        (productH2Embedding_mem_productSolenoidalSubspace_iff B).1 (hB ▸ x.property)
       exact ⟨⟨B, (mem_solenoidalH2_iff B).2 hdiv⟩, Subtype.ext hB⟩
     · rintro ⟨B, hB⟩
       exact ⟨B, congrArg Subtype.val hB⟩
@@ -188,7 +189,7 @@ theorem productL2ToHMinus2_generator_solenoidalInductionSemigroup
   rw [coe_generator_solenoidalInductionSemigroup u hu hε x B hB]
   exact productInductionAction_toHMinus2_eq_physical u hu ε B
     ((productH2Embedding_mem_productSolenoidalSubspace_iff B).1
-      (hB ▸ (x : productSolenoidalSubspace).2))
+      (hB ▸ (x : productSolenoidalSubspace).property))
 
 /-! ## Uniqueness and the growth rate -/
 
@@ -231,7 +232,8 @@ theorem exists_isResolvent_generator_solenoidalInductionSemigroup_eq (r : ℝ)
   have hmem : ∀ x : productSolenoidalSubspace,
       hy.resolvent.inv (r : ℂ) (x : ProductC3L2) ∈ solenoidalH2 := fun x ↦
     (mem_solenoidalH2_iff _).2 ((productH2Embedding_mem_productSolenoidalSubspace_iff _).1
-      (stateResolvent_productHilleYosidaRay_mem_productSolenoidalSubspace u hu hε r hr x x.2))
+      (stateResolvent_productHilleYosidaRay_mem_productSolenoidalSubspace u hu hε r hr x
+        x.property))
   set inv : productSolenoidalSubspace →L[ℂ] solenoidalH2 :=
     ((hy.resolvent.inv (r : ℂ)).comp productSolenoidalSubspace.subtypeL).codRestrict _ hmem
   let hres : HasResolventOn (solenoidalInductionOperator u hu ε) {(r : ℂ)} :=

@@ -64,7 +64,7 @@ theorem dense_dual_submodule_iff_annihilator {E : Type*} [NormedAddCommGroup E]
       by_contra hF
       have hmem : (u / (F : StrongDual ℝ E) v) • (F : StrongDual ℝ E) ∈
           closure (S : Set (StrongDual ℝ E)) :=
-        subset_closure (S.smul_mem _ F.2)
+        subset_closure (S.smul_mem _ F.property)
       have := hΦ _ hmem
       rw [NormedSpace.dual_def, smul_apply, smul_eq_mul,
         div_mul_cancel₀ _ hF] at this

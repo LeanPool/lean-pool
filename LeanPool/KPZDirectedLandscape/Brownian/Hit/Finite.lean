@@ -51,7 +51,7 @@ private theorem map_hitEndpoint {W : PathLaw} {m : ℝ}
       gaussianReal (m * T) (2 * T) := by
   have h := (hasLaw_increment hW s (s + T)).map_eq
   have he : s + (T : ℝ) - s = T := by ring
-  simpa only [he, abs_of_nonneg (show (0 : ℝ) ≤ T from T.property), Real.toNNReal_coe] using h
+  simpa only [he, abs_of_nonneg (show (0 : ℝ) ≤ T from T.val_nonneg), Real.toNNReal_coe] using h
 
 private theorem lowerHit_reflect {W : PathLaw} (hW : isTwoSidedWiener₂ W)
     (s : ℝ) {T : ℝ≥0} (hT : 0 < T) {u : ℝ} (hu : 0 < u)
@@ -75,7 +75,7 @@ private theorem lowerHit_reflect {W : PathLaw} (hW : isTwoSidedWiener₂ W)
     ext f
     have hneg : ∀ t : ℝ, (-f) (s + t) - (-f) s = -(f (s + t) - f s) := by
       intro t
-      simp only [ContinuousMap.neg_apply, neg_sub_neg, neg_sub]
+      simp only [neg_apply, neg_sub_neg, neg_sub]
     change ((∃ t ∈ Icc (0 : ℝ) (T : ℝ), u ≤ (-f) (s + t) - (-f) s) ∧
         -((-f) (s + T) - (-f) s) ∈ A) ↔
       (∃ t : Icc (0 : ℝ) (T : ℝ), f (s + t) - f s ≤ -u) ∧ X f ∈ A
@@ -89,7 +89,7 @@ private theorem lowerHit_reflect {W : PathLaw} (hW : isTwoSidedWiener₂ W)
       (fun f => -2 * u - X f) ⁻¹' A := by
     ext f
     change -(2 * u - ((-f) (s + T) - (-f) s)) ∈ A ↔ (-2 * u - X f) ∈ A
-    simp only [ContinuousMap.neg_apply, X]
+    simp only [neg_apply, X]
     ring_nf
   have hm₂ : Measurable (fun f => 2 * u - X f) := measurable_const.sub hX
   calc
@@ -145,7 +145,7 @@ theorem measure_hits_lower_by_eq {W : PathLaw} {m : ℝ}
         ENNReal.ofReal (Real.exp (-(m * u))) * gaussianReal (-m * T) (2 * T) (Iio (-u)) := by
   let V := brownianLaw 2 0
   have hV : isTwoSidedWiener₂ V := is_two_sided_brownian_brownianLaw 2 0
-  let e : Icc (0 : ℝ) (T : ℝ) := ⟨T, T.property, le_rfl⟩
+  let e : Icc (0 : ℝ) (T : ℝ) := ⟨T, T.val_nonneg, le_rfl⟩
   let E : WindowPath T → ℝ := fun g => g e
   let X : C(ℝ, ℝ) → ℝ := fun f => f (s + T) - f s
   let H := windowLowerHit T u

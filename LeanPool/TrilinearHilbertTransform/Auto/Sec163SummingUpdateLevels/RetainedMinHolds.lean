@@ -881,21 +881,16 @@ private def RetainedMinHoldsStage4Statement (context : RetainedMinHoldsContext) 
 open scoped Classical in
 private def RetainedMinHoldsStage3Statement (context : RetainedMinHoldsContext) : Prop := by
   match context with
-  | {
-      κ, c', Cb, θ₀, hc', Dst, hst, Ca, hmult, C, k₀, hccdef, Cl, K₀, hCl1, hleaf, q, hq2,
+  | { κ, c', Cb, θ₀, hc', Dst, hst, Ca, hmult, C, k₀, hccdef, Cl, K₀, hCl1, hleaf, q, hq2,
       hq3, hq, hcs, hCq0, Mpad, hMpad, hMpad0, hL₄0, K, k, N, d₀, B, hwin, p, hk3, hK₀k, hanc,
       hS2, hcol, hpairs, hη, hη₀0, hR0, hL0, bf, hsubA, hne,
       ..
     } =>
     exact
-      let b : ℕ :=
-        (retainedBasicExponent Cb)
-      let m : ℕ :=
-        (retainedMultiplicityExponent Cb)
-      let c₃ : ℕ :=
-        (retainedThirdExponent Cb)
-      let c : ℕ :=
-        (retainedCombinedExponent b c₃)
+      let b : ℕ := (retainedBasicExponent Cb)
+      let m : ℕ := (retainedMultiplicityExponent Cb)
+      let c₃ : ℕ := (retainedThirdExponent Cb)
+      let c : ℕ := (retainedCombinedExponent b c₃)
       let Dg : ℕ :=
         (retainedCurvatureDegree κ c' hc')
       let a₀ : ℕ :=

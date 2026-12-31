@@ -133,7 +133,7 @@ theorem exists_system_data (bI : 𝔅 → 𝓞 K) (D : ℕ) (b : 𝔅 → K)
       (∀ a, house (φ (ωI a)) ≤ (N : ℝ) * ∑ β, house (φ (bI β))) ∧
       (∀ A a, house (φ (CI A a)) ≤ ∑ i, ∑ β, house (φ (cI i β))) := by
   classical
-  have hz := fun w : (sumB b (N - 1)) => sumB_integral bI D b hbI (N - 1) (w : K) w.2
+  have hz := fun w : (sumB b (N - 1)) => sumB_integral bI D b hbI (N - 1) (w : K) w.property
   choose z hz1 hz2 using hz
   refine ⟨fun a => - z a.2,
     fun A a => ∑ β, if b β + (a.2 : K) = (A : K) then cI a.1 β else 0, ?_, ?_, ?_, ?_⟩

@@ -629,7 +629,7 @@ theorem NativeBounds.mode {D : Type} {ι : Type*} [NormedAddCommGroup D] [Normed
     ring
   · rw [iteratedFDeriv_eq_of_eventuallyEq (mode_zero_germ (Φ l n) 1 hs) j,
       iteratedFDeriv_fun_zero]
-    simp only [Pi.zero_apply, norm_zero]
+    simp only [norm_zero]
     positivity
 
 theorem NativeBounds.pi {D ι κ : Type*} [NormedAddCommGroup D] [NormedSpace ℝ D]

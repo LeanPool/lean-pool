@@ -42,8 +42,8 @@ Neither independence of the paired coordinates nor the Ax conclusion is assumed.
   let T := realComplexMap v.im
   ∃ (a : Fin 5 → analyticFuncs v.im) (b : Fin 13 → analyticFuncs v.im) (G : Fin 4 → analyticFuncs
     v.im),
-    (∀ t, (a 3).1 t=1) ∧
-    supportBipoly (fun i => (a i).1 v.im)=
+    (∀ t, (a 3).val t=1) ∧
+    supportBipoly (fun i => (a i).val v.im)=
       Polynomial.C (Polynomial.C (-(Q.coeff 1))⁻¹) * (Polynomial.C P - Q.map Polynomial.C) ∧
     AlgebraicIndependent ℂ (fun k : Option (Fin 13) => j (jet (v.im:ℂ)
       (fun w => k.elim w (fun i => L i w)))) ∧

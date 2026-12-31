@@ -68,16 +68,16 @@ theorem h1Walk_rc {T : ℝ≥0} {γ : PathSpace d} (hγ : IsRegularPath γ) (s :
 
 theorem isRegSet_h1Set (β : ℝ) [Fact (0 < β)] (T : ℝ≥0) (c : ℝ) :
     IsRegSet (h1Set (d := d) β T c) := by
-  let w : {γ : PathSpace d // IsRegularPath γ} → ℝ → Fin d → ℤ := fun γ s => h1Walk T γ.1 s
+  let w : {γ : PathSpace d // IsRegularPath γ} → ℝ → Fin d → ℤ := fun γ s => h1Walk T γ.val s
   have hw : Measurable fun p : {γ : PathSpace d // IsRegularPath γ} × ℝ => w p.1 p.2 := by
     have e : (fun p : {γ : PathSpace d // IsRegularPath γ} × ℝ => w p.1 p.2) =
-        fun p => ev (min p.2.toNNReal T) p.1.1 := by
-      funext p; simp only [w, h1Walk]; exact (ev_of_regular p.1.2 _).symm
+        fun p => ev (min p.2.toNNReal T) p.1.val := by
+      funext p; simp only [w, h1Walk]; exact (ev_of_regular p.1.property _).symm
     rw [e]
     exact measurable_ev.comp ((measurable_snd.real_toNNReal.min measurable_const).prodMk
-      (measurable_subtype_coe.comp measurable_fst))
+      (measurable_subtypeVal.comp measurable_fst))
   have hM := measurableSet_isRelaxedTimeWrt (β := β) w (fun _ _ => 0) hw measurable_const
-    (fun γ s => h1Walk_rc γ.2 s)
+    (fun γ s => h1Walk_rc γ.property s)
   set M' : Set ({γ : PathSpace d // IsRegularPath γ} × ℝ) :=
     {p | p.2 ∈ Icc (0 : ℝ) T ∧ IsRelaxedTimeWrt β (w p.1) 0 p.2} with hM'def
   have hM' : MeasurableSet M' := by

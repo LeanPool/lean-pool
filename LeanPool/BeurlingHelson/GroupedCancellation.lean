@@ -385,7 +385,7 @@ theorem scan_empty_exact (L : List α) (A : Finset α) (hA : A ⊆ L.toFinset)
   constructor
   · intro he
     by_contra hne
-    have hpos : A.Nonempty := Finset.nonempty_iff_ne_empty.mpr hne
+    have hpos : A.Nonempty := Finset.ne_empty_iff_nonempty.mp hne
     have hpos' : (A∩L.toFinset).Nonempty := by
       simpa only [Finset.inter_eq_left.mpr hA] using hpos
     have hs := scan_nonempty_from_first test L A h hpos'

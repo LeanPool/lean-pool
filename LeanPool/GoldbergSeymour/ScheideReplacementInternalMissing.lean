@@ -38,7 +38,7 @@ theorem ScheideReplacementInternalMissing {V E : Type*}
   intro alpha halpha hdata
   rcases hdata with ⟨z, hz, hzm⟩
   let phiD := TwoColorComponentSwap G phi
-    (C.gamma (D.gammaIndex d)) d.1 (Sum.inl (D.v0 d))
+    (C.gamma (D.gammaIndex d)) d.val (Sum.inl (D.v0 d))
   have hmax := ScheideReplacementMaximum G k e0 phi T C D d R
   dsimp [phiD] at hmax ⊢
   have horder := ScheideGlobalMaximumOrder G k e0 phiD R.replacementTree hmax.2.2
@@ -50,16 +50,16 @@ theorem ScheideReplacementInternalMissing {V E : Type*}
   have hold := ScheideGlobalMaximumOrder G k e0 phi T C.globally_maximum
   have holdclosed : ColoredVertexSetClosed G phi (TreeSequenceVertexSet T) :=
     hold.2.2.2.2
-  have hdelta_ne : alpha ≠ d.1 := by
+  have hdelta_ne : alpha ≠ d.val := by
     intro heq
-    have hd : 2 ≤ (BoundaryColorEdges G phi (TreeSequenceVertexSet T) d.1).card :=
-      (Finset.mem_filter.mp d.2).2
-    have hpos : (BoundaryColorEdges G phi (TreeSequenceVertexSet T) d.1).Nonempty :=
+    have hd : 2 ≤ (BoundaryColorEdges G phi (TreeSequenceVertexSet T) d.val).card :=
+      (Finset.mem_filter.mp d.property).2
+    have hpos : (BoundaryColorEdges G phi (TreeSequenceVertexSet T) d.val).Nonempty :=
       Finset.card_pos.mp (lt_of_lt_of_le Nat.zero_lt_two hd)
     rcases hpos with ⟨f, hf⟩
     have hparts := Finset.mem_filter.mp hf
     have hfb : f ∈ BoundaryEdges G (TreeSequenceVertexSet T) := hparts.1
-    have hfc : phi f = some d.1 := hparts.2
+    have hfc : phi f = some d.val := hparts.2
     have hn := holdclosed hfb (Finset.mem_sdiff.mp hz).1 hfc
     exact hn (heq ▸ hzm)
   have hsw := ScheideDefectiveSwitchEffect G k e0 phi T C D d
@@ -71,17 +71,17 @@ theorem ScheideReplacementInternalMissing {V E : Type*}
         simpa [PresentColors] using hp) with ⟨e, he, hc⟩
       have ho : phi e = some alpha := by
         by_cases hk : Sum.inr e ∈
-            TwoColorComponent G phi (C.gamma (D.gammaIndex d)) d.1
+            TwoColorComponent G phi (C.gamma (D.gammaIndex d)) d.val
               (Sum.inl (D.v0 d))
         · rw [show phiD e =
-              (if phi e = some (C.gamma (D.gammaIndex d)) then some d.1
-                else if phi e = some d.1 then some (C.gamma (D.gammaIndex d))
+              (if phi e = some (C.gamma (D.gammaIndex d)) then some d.val
+                else if phi e = some d.val then some (C.gamma (D.gammaIndex d))
                 else phi e) by simp [phiD, TwoColorComponentSwap, hk]] at hc
           by_cases hg : phi e = some (C.gamma (D.gammaIndex d))
           · simp [hg] at hc
             exact False.elim (hdelta_ne hc.symm)
-          · by_cases hd : phi e = some d.1
-            · by_cases hdg : d.1 = C.gamma (D.gammaIndex d)
+          · by_cases hd : phi e = some d.val
+            · by_cases hdg : d.val = C.gamma (D.gammaIndex d)
               · simp [hd, hdg] at hc
                 exact False.elim (halpha hc.symm)
               · simp [hd, hdg] at hc

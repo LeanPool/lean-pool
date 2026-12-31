@@ -56,7 +56,7 @@ structure P3776T1DualEdges {ι : Type} (P : PeriodicTileCore ι) where
     ∃ g, g ≠ f ∧ (∃ i, P.plane.faceVertex g i = a) ∧
       (∃ i, P.plane.faceVertex g i = b) ∧
       ∀ t, half f a b t = P3776T1WalkMap (P.facePath f g)
-        ⟨(t : Real) / 2, by constructor <;> linarith [t.2.1, t.2.2]⟩
+        ⟨(t : Real) / 2, by constructor <;> linarith [t.property.1, t.property.2]⟩
   half_periodic : ∀ u : P.lattice, ∀ f a b,
     P.plane.adjacent a b → (∃ i, P.plane.faceVertex f i = a) →
     (∃ i, P.plane.faceVertex f i = b) → ∀ t,

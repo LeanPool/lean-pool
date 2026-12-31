@@ -42,6 +42,52 @@ open scoped Topology ContDiff
 
 namespace Hilbert16
 
+private theorem norm_fst_component_le {I : Type*} [TopologicalSpace I]
+    (w : BoundedContinuousFunction I (ℝ × ℝ)) :
+    ‖(ContinuousLinearMap.fst ℝ ℝ ℝ).compLeftContinuousBounded I w‖ ≤ ‖w‖ := by
+  apply (BoundedContinuousFunction.norm_le (norm_nonneg w)).2
+  intro t
+  exact (norm_fst_le (w t)).trans (w.norm_coe_le_norm t)
+
+private theorem norm_snd_component_le {I : Type*} [TopologicalSpace I]
+    (w : BoundedContinuousFunction I (ℝ × ℝ)) :
+    ‖(ContinuousLinearMap.snd ℝ ℝ ℝ).compLeftContinuousBounded I w‖ ≤ ‖w‖ := by
+  apply (BoundedContinuousFunction.norm_le (norm_nonneg w)).2
+  intro t
+  exact (norm_snd_le (w t)).trans (w.norm_coe_le_norm t)
+
+private theorem opNorm_apply_le_div_mul {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    (K : X →L[ℝ] X) (f : X) {ell b u l : ℝ} (hl : 0 < l) (hu : l ≤ u) (hK : ‖K‖ ≤ 1 / u)
+    (hf : ‖f‖ ≤ ell * b) : ‖K f‖ ≤ ell / l * b := by
+  calc
+    ‖K f‖ ≤ ‖K‖ * ‖f‖ := K.le_opNorm f
+    _ ≤ (1 / u) * ‖f‖ := mul_le_mul_of_nonneg_right hK (norm_nonneg _)
+    _ ≤ (1 / l) * ‖f‖ :=
+      mul_le_mul_of_nonneg_right (one_div_le_one_div_of_le hl hu) (norm_nonneg _)
+    _ ≤ (1 / l) * (ell * b) := mul_le_mul_of_nonneg_left hf (by positivity)
+    _ = ell / l * b := by ring
+
+private theorem norm_le_of_green_components {I : Type*} [TopologicalSpace I]
+    (K₁ K₂ : BoundedContinuousFunction I ℝ →L[ℝ] BoundedContinuousFunction I ℝ)
+    (f g : BoundedContinuousFunction I ℝ) (v : BoundedContinuousFunction I (ℝ × ℝ))
+    (hv : ∀ t, v t = ((K₁ f) t, -(K₂ g) t)) {ell b u₁ u₂ l₁ l₂ : ℝ}
+    (hell : 0 ≤ ell) (hb : 0 ≤ b) (hf : ‖f‖ ≤ ell * b) (hg : ‖g‖ ≤ ell * b)
+    (hl₁ : 0 < l₁) (hl₂ : 0 < l₂) (hu₁ : l₁ ≤ u₁) (hu₂ : l₂ ≤ u₂)
+    (hK₁ : ‖K₁‖ ≤ 1 / u₁) (hK₂ : ‖K₂‖ ≤ 1 / u₂) :
+    ‖v‖ ≤ max (ell / l₁) (ell / l₂) * b := by
+  have hq : 0 ≤ max (ell / l₁) (ell / l₂) :=
+    le_trans (div_nonneg hell hl₁.le) (le_max_left _ _)
+  apply (BoundedContinuousFunction.norm_le (mul_nonneg hq hb)).2
+  intro t
+  rw [hv, Prod.norm_def, norm_neg]
+  apply max_le
+  · exact ((K₁ f).norm_coe_le_norm t).trans
+      ((opNorm_apply_le_div_mul K₁ f hl₁ hu₁ hK₁ hf).trans
+        (mul_le_mul_of_nonneg_right (le_max_left _ _) hb))
+  · exact ((K₂ g).norm_coe_le_norm t).trans
+      ((opNorm_apply_le_div_mul K₂ g hl₂ hu₂ hK₂ hg).trans
+        (mul_le_mul_of_nonneg_right (le_max_right _ _) hb))
+
 /-- The weighted Perron integral formulas determine a jointly smooth bounded-path
 operator on the open parameter domain, with the stated quantitative path bound.
 
@@ -193,16 +239,6 @@ theorem weightedPerronOperator
   let L : Q → B →L[ℝ] B := fun p ↦
     J1 ∘L (A (c p) ∘L P1) - J2 ∘L (D (d p) ∘L P2)
   let Phi : Q → ℝ → B → B := fun p a y ↦ J1 (a • E (c p)) + L p (T p y)
-  have hP1 : ∀ w : B, ‖P1 w‖ ≤ ‖w‖ := by
-    intro w
-    apply (BoundedContinuousFunction.norm_le (norm_nonneg w)).2
-    intro t
-    exact (norm_fst_le (w t)).trans (w.norm_coe_le_norm t)
-  have hP2 : ∀ w : B, ‖P2 w‖ ≤ ‖w‖ := by
-    intro w
-    apply (BoundedContinuousFunction.norm_le (norm_nonneg w)).2
-    intro t
-    exact (norm_snd_le (w t)).trans (w.norm_coe_le_norm t)
   have hJ1 : ∀ f : X, ‖J1 f‖ ≤ ‖f‖ := by
     intro f
     apply (BoundedContinuousFunction.norm_le (norm_nonneg f)).2
@@ -289,31 +325,10 @@ theorem weightedPerronOperator
     simp [mul_comm]
   have hLbound : ∀ p ∈ V, ∀ w : B, ∀ b : ℝ, 0 ≤ b → ‖w‖ ≤ ell * b → ‖L p w‖ ≤ q * b := by
     intro p hp w b hb hw
-    have hq : 0 ≤ q := le_trans (div_nonneg hell hc0.le) (le_max_left _ _)
-    have hOp : ∀ (K : X →L[ℝ] X) (u u0 : ℝ), 0 < u0 → u0 ≤ u → ‖K‖ ≤ 1 / u →
-        ∀ f : X, ‖f‖ ≤ ell * b → ‖K f‖ ≤ ell / u0 * b := by
-      intro K u u0 hu0 hu hK f hf
-      calc
-        ‖K f‖ ≤ ‖K‖ * ‖f‖ := K.le_opNorm f
-        _ ≤ (1 / u) * ‖f‖ := mul_le_mul_of_nonneg_right hK (norm_nonneg _)
-        _ ≤ (1 / u0) * ‖f‖ :=
-          mul_le_mul_of_nonneg_right (one_div_le_one_div_of_le hu0 hu) (norm_nonneg _)
-        _ ≤ (1 / u0) * (ell * b) := mul_le_mul_of_nonneg_left hf (by positivity)
-        _ = ell / u0 * b := by ring
-    have ha := hOp (A (c p)) (c p) (muLower - beta) hc0
-      (sub_le_sub_right (hmuBound p hp) beta) (hGreenNorm _ (hc p hp)).1 (P1 w)
-      ((hP1 w).trans hw)
-    have hd' := hOp (D (d p)) (d p) (lamLower + beta) hd0
-      (add_le_add (hlamBound p hp) le_rfl) (hGreenNorm _ (hd p hp)).2 (P2 w)
-      ((hP2 w).trans hw)
-    apply (BoundedContinuousFunction.norm_le (mul_nonneg hq hb)).2
-    intro t
-    rw [hLval, Prod.norm_def, norm_neg]
-    apply max_le
-    · exact ((A (c p) (P1 w)).norm_coe_le_norm t).trans
-        (ha.trans (mul_le_mul_of_nonneg_right (le_max_left _ _) hb))
-    · exact ((D (d p) (P2 w)).norm_coe_le_norm t).trans
-        (hd'.trans (mul_le_mul_of_nonneg_right (le_max_right _ _) hb))
+    exact norm_le_of_green_components (A (c p)) (D (d p)) (P1 w) (P2 w) _ (hLval p w) hell hb
+      ((norm_fst_component_le w).trans hw) ((norm_snd_component_le w).trans hw) hc0 hd0
+      (sub_le_sub_right (hmuBound p hp) beta) (add_le_add (hlamBound p hp) le_rfl)
+      (hGreenNorm _ (hc p hp)).1 (hGreenNorm _ (hd p hp)).2
   refine ⟨Phi, hIntegrals, hFormula, hPhism, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro p hp a y z
     have heq : Phi p a y - Phi p a z = L p (T p y - T p z) := by

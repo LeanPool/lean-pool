@@ -182,44 +182,42 @@ theorem infra_12_3_tree_union {K : AbstractElementaryClass.{u}} {D : MinimalData
     intro p q hp hq i j hij hpj hqj
     exact treeFieldCongr (fun T => T.incR hij (lt_min hpj hqj)) (overlap p q hp hq)
   refine ⟨⟨sSup (Sigma.fst '' S),
-    { C := fun i hi η => (sel i).1.2.C i ((sel i).2.2 hi) η
-      R := fun i hi => (sel i).1.2.R i ((sel i).2.2 hi)
-      PC := fun i hi η => (sel i).1.2.PC i ((sel i).2.2 hi) η
-      PR := fun i hi => (sel i).1.2.PR i ((sel i).2.2 hi)
-      C_uniform := fun i hi η => (sel i).1.2.C_uniform i ((sel i).2.2 hi) η
-      R_uniform := fun i hi => (sel i).1.2.R_uniform i ((sel i).2.2 hi)
+    { C := fun i hi η => (sel i).val.2.C i ((sel i).property.2 hi) η
+      R := fun i hi => (sel i).val.2.R i ((sel i).property.2 hi)
+      PC := fun i hi η => (sel i).val.2.PC i ((sel i).property.2 hi) η
+      PR := fun i hi => (sel i).val.2.PR i ((sel i).property.2 hi)
+      C_uniform := fun i hi η => (sel i).val.2.C_uniform i ((sel i).property.2 hi) η
+      R_uniform := fun i hi => (sel i).val.2.R_uniform i ((sel i).property.2 hi)
       incC := fun {i j} hij hj η => cast (congrArg
-        (fun Z => GeometricArrow K Z ((sel j).1.2.C j ((sel j).2.2 hj) η))
-        (eC (sel j).1 (sel i).1 (sel j).2.1 (sel i).2.1 i (hij.trans_lt ((sel j).2.2 hj))
-          ((sel i).2.2 (hij.trans_lt hj)) (branchRestrict hij η)))
-        ((sel j).1.2.incC hij ((sel j).2.2 hj) η)
+        (fun Z => GeometricArrow K Z ((sel j).val.2.C j ((sel j).property.2 hj) η))
+        (eC (sel j).val (sel i).val (sel j).property.1 (sel i).property.1 i
+          (hij.trans_lt ((sel j).property.2 hj))
+          ((sel i).property.2 (hij.trans_lt hj)) (branchRestrict hij η)))
+        ((sel j).val.2.incC hij ((sel j).property.2 hj) η)
       incR := fun {i j} hij hj => cast (congrArg
-        (fun Z => GeometricArrow K Z ((sel j).1.2.R j ((sel j).2.2 hj)))
-        (eR (sel j).1 (sel i).1 (sel j).2.1 (sel i).2.1 i (hij.trans_lt ((sel j).2.2 hj))
-          ((sel i).2.2 (hij.trans_lt hj))))
-        ((sel j).1.2.incR hij ((sel j).2.2 hj))
+        (fun Z => GeometricArrow K Z ((sel j).val.2.R j ((sel j).property.2 hj)))
+        (eR (sel j).val (sel i).val (sel j).property.1 (sel i).property.1 i
+          (hij.trans_lt ((sel j).property.2 hj))
+          ((sel i).property.2 (hij.trans_lt hj))))
+        ((sel j).val.2.incR hij ((sel j).property.2 hj))
       incC_pointed := by
-        intro i j hij hj η
-        generalize sel i = p; generalize sel j = q
+        intro i j hij hj η; generalize sel i = p; generalize sel j = q
         obtain ⟨⟨lp, P⟩, hp, hpi⟩ := p; obtain ⟨⟨lq, P'⟩, hq, hqi⟩ := q
         obtain ⟨⟨lm, M⟩, -, ⟨h1, e1⟩, ⟨h2, e2⟩⟩ := treePairUpper hS _ hp _ hq
         dsimp only at h1 h2 e1 e2; subst e1 e2
         exact M.incC_pointed hij _ η
       incR_pointed := by
-        intro i j hij hj
-        generalize sel i = p; generalize sel j = q
+        intro i j hij hj; generalize sel i = p; generalize sel j = q
         obtain ⟨⟨lp, P⟩, hp, hpi⟩ := p; obtain ⟨⟨lq, P'⟩, hq, hqi⟩ := q
         obtain ⟨⟨lm, M⟩, -, ⟨h1, e1⟩, ⟨h2, e2⟩⟩ := treePairUpper hS _ hp _ hq
         dsimp only at h1 h2 e1 e2; subst e1 e2
         exact M.incR_pointed hij _
       incC_refl := by
-        intro j hj η
-        generalize sel j = p
+        intro j hj η; generalize sel j = p
         obtain ⟨⟨lp, M⟩, hp, hpi⟩ := p
         exact M.incC_refl _ η
       incR_refl := by
-        intro j hj
-        generalize sel j = p
+        intro j hj; generalize sel j = p
         obtain ⟨⟨lp, M⟩, hp, hpi⟩ := p
         exact M.incR_refl _
       incC_comp := by
@@ -245,7 +243,7 @@ theorem infra_12_3_tree_union {K : AbstractElementaryClass.{u}} {D : MinimalData
         obtain ⟨⟨lm, M⟩, -, ⟨h1, e1⟩, ⟨h2, e2⟩⟩ := treePairUpper hS _ hp _ hq
         dsimp only at h1 h2 e1 e2; subst e1 e2
         exact M.R_step i _
-      copyF := fun i hi η => (sel i).1.2.copyF i ((sel i).2.2 hi) η
+      copyF := fun i hi η => (sel i).val.2.copyF i ((sel i).property.2 hi) η
       copyF_inc := by
         intro i j hij hj η
         generalize sel i = p; generalize sel j = q
@@ -253,8 +251,8 @@ theorem infra_12_3_tree_union {K : AbstractElementaryClass.{u}} {D : MinimalData
         obtain ⟨⟨lm, M⟩, -, ⟨h1, e1⟩, ⟨h2, e2⟩⟩ := treePairUpper hS _ hp _ hq
         dsimp only at h1 h2 e1 e2; subst e1 e2
         exact M.copyF_inc hij _ η
-      b := fun i hi η => (sel i).1.2.b i ((sel i).2.2 hi) η
-      b_pointed := fun i hi η => (sel i).1.2.b_pointed i ((sel i).2.2 hi) η
+      b := fun i hi η => (sel i).val.2.b i ((sel i).property.2 hi) η
+      b_pointed := fun i hi η => (sel i).val.2.b_pointed i ((sel i).property.2 hi) η
       b_comm := by
         intro i j hij hj η
         generalize sel i = p; generalize sel j = q
@@ -262,37 +260,39 @@ theorem infra_12_3_tree_union {K : AbstractElementaryClass.{u}} {D : MinimalData
         obtain ⟨⟨lm, M⟩, -, ⟨h1, e1⟩, ⟨h2, e2⟩⟩ := treePairUpper hS _ hp _ hq
         dsimp only at h1 h2 e1 e2; subst e1 e2
         exact M.b_comm hij _ η
-      testFace := fun i hi => (sel (Order.succ i)).1.2.testFace i ((sel (Order.succ i)).2.2 hi)
-      test := fun i hi => (sel (Order.succ i)).1.2.test i ((sel (Order.succ i)).2.2 hi)
-      test_same := fun i hi => (sel (Order.succ i)).1.2.test_same i ((sel (Order.succ i)).2.2 hi)
-      splits := fun i hi => (sel (Order.succ i)).1.2.splits i ((sel (Order.succ i)).2.2 hi)
-      C_root := fun h => (sel 0).1.2.C_root ((sel 0).2.2 h)
-      R_root := fun h => (sel 0).1.2.R_root ((sel 0).2.2 h)
-      PC_root := fun h => (sel 0).1.2.PC_root ((sel 0).2.2 h)
-      PR_root := fun h => (sel 0).1.2.PR_root ((sel 0).2.2 h)
-      copyF_root := fun h => (sel 0).1.2.copyF_root ((sel 0).2.2 h)
-      b_root := fun h => (sel 0).1.2.b_root ((sel 0).2.2 h) }⟩, fun a ha => ?_⟩
+      testFace := fun i hi =>
+        (sel (Order.succ i)).val.2.testFace i ((sel (Order.succ i)).property.2 hi)
+      test := fun i hi => (sel (Order.succ i)).val.2.test i ((sel (Order.succ i)).property.2 hi)
+      test_same := fun i hi =>
+        (sel (Order.succ i)).val.2.test_same i ((sel (Order.succ i)).property.2 hi)
+      splits := fun i hi => (sel (Order.succ i)).val.2.splits i ((sel (Order.succ i)).property.2 hi)
+      C_root := fun h => (sel 0).val.2.C_root ((sel 0).property.2 h)
+      R_root := fun h => (sel 0).val.2.R_root ((sel 0).property.2 h)
+      PC_root := fun h => (sel 0).val.2.PC_root ((sel 0).property.2 h)
+      PR_root := fun h => (sel 0).val.2.PR_root ((sel 0).property.2 h)
+      copyF_root := fun h => (sel 0).val.2.copyF_root ((sel 0).property.2 h)
+      b_root := fun h => (sel 0).val.2.b_root ((sel 0).property.2 h) }⟩, fun a ha => ?_⟩
   obtain ⟨la, A⟩ := a
   refine ⟨hle _ ha, StrictTree.ext_pt ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩
   · intro i hi η
-    exact eC _ _ (sel i).2.1 ha i _ hi η
+    exact eC _ _ (sel i).property.1 ha i _ hi η
   · intro i hi
-    exact eR _ _ (sel i).2.1 ha i _ hi
+    exact eR _ _ (sel i).property.1 ha i _ hi
   · intro i hi η
-    exact gPC _ _ (sel i).2.1 ha i _ hi η
+    exact gPC _ _ (sel i).property.1 ha i _ hi η
   · intro i hi
-    exact gPR _ _ (sel i).2.1 ha i _ hi
+    exact gPR _ _ (sel i).property.1 ha i _ hi
   · intro i j hij hj η
-    exact (cast_heq _ _).trans (gincC _ _ (sel j).2.1 ha i j hij _ hj η)
+    exact (cast_heq _ _).trans (gincC _ _ (sel j).property.1 ha i j hij _ hj η)
   · intro i j hij hj
-    exact (cast_heq _ _).trans (gincR _ _ (sel j).2.1 ha i j hij _ hj)
+    exact (cast_heq _ _).trans (gincR _ _ (sel j).property.1 ha i j hij _ hj)
   · intro i hi η
-    exact gcopy _ _ (sel i).2.1 ha i _ hi η
+    exact gcopy _ _ (sel i).property.1 ha i _ hi η
   · intro i hi η
-    exact gb _ _ (sel i).2.1 ha i _ hi η
+    exact gb _ _ (sel i).property.1 ha i _ hi η
   · intro i hi
-    exact gtf _ _ (sel (Order.succ i)).2.1 ha i _ hi
+    exact gtf _ _ (sel (Order.succ i)).property.1 ha i _ hi
   · intro i hi η c j
-    exact gtest _ _ (sel (Order.succ i)).2.1 ha i _ hi η c j
+    exact gtest _ _ (sel (Order.succ i)).property.1 ha i _ hi η c j
 end
 end AEC

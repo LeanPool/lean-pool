@@ -96,16 +96,17 @@ theorem CentralAt.exists_complementary_tetrahedra {X : Set E} (hX : PolytopeSet 
     hc.inter_neg_eq_empty G.isFaceOf (G.coe_ne_of_rank_eq_finrank (hG.trans hd.symm) (by omega))
   -- the neighbour `ν_F(R)` of `F` across each ridge `R` of `F`
   have hnb : ∀ R : {R : Face (F : Set E) // R.rank = 4},
-      ∃! G : Face X, G.rank = finrank ℝ E ∧ F.ofFace R.1 ≤ G ∧ G ≠ F := fun R ↦
+      ∃! G : Face X, G.rank = finrank ℝ E ∧ F.ofFace R.val ≤ G ∧ G ≠ F := fun R ↦
     CentralAt.existsUnique_ridge_neighbour hX hfull (by omega) (by rw [h5]; exact hF)
-      (by rw [Face.rank_ofFace, R.2, h5]) (fun x hx ↦ R.1.isFaceOf.isExtreme.subset hx)
+      (by rw [Face.rank_ofFace, R.property, h5]) (fun x hx ↦ R.val.isFaceOf.isExtreme.subset hx)
   choose nu hrk hle hne using fun R ↦ (hnb R).exists
   have hrk5 : ∀ R, (nu R).rank = 5 := fun R ↦ (hrk R).trans h5
   -- `F ∩ ν_F(R) = R`, so `ν_F` is injective
-  have hinter : ∀ R, (F : Set E) ∩ (nu R : Set E) = (R.1 : Set E) := fun R ↦
-    Face.coe_inter_eq_of_rank_eq_add_one hX (A := F.ofFace R.1) (R₁ := F) (R₂ := nu R)
-      (fun x hx ↦ R.1.isFaceOf.isExtreme.subset hx) (hle R)
-      (by rw [Face.rank_ofFace, R.2, hF]) (by rw [Face.rank_ofFace, R.2, hrk5]) (hne R).symm
+  have hinter : ∀ R, (F : Set E) ∩ (nu R : Set E) = (R.val : Set E) := fun R ↦
+    Face.coe_inter_eq_of_rank_eq_add_one hX (A := F.ofFace R.val) (R₁ := F) (R₂ := nu R)
+      (fun x hx ↦ R.val.isFaceOf.isExtreme.subset hx) (hle R)
+      (by rw [Face.rank_ofFace, R.property, hF]) (by rw [Face.rank_ofFace, R.property,
+                                                       hrk5]) (hne R).symm
   have hinj : ∀ R R', nu R = nu R' → R = R' := fun R R' h ↦ by
     refine Subtype.ext (SetLike.coe_injective ?_)
     rw [← hinter R, ← hinter R', h]
@@ -123,9 +124,9 @@ theorem CentralAt.exists_complementary_tetrahedra {X : Set E} (hX : PolytopeSet 
     have h' : (F : Set E) = nu R ∨ (F : Set E) = -(nu R : Set E) := Quotient.exact h
     rcases h' with h' | h'
     · exact hne R (SetLike.coe_injective h').symm
-    · obtain ⟨x, hx⟩ := Face.nonempty_of_rank_eq_add_one R.1 (k := 3) R.2
+    · obtain ⟨x, hx⟩ := Face.nonempty_of_rank_eq_add_one R.val (k := 3) R.property
       have : x ∈ (nu R : Set E) ∩ -(nu R : Set E) :=
-        ⟨hle R hx, h' ▸ R.1.isFaceOf.isExtreme.subset hx⟩
+        ⟨hle R hx, h' ▸ R.val.isFaceOf.isExtreme.subset hx⟩
       rw [hdisj _ (hrk5 R)] at this
       exact this
   -- the fibres of `cls` have at most two elements
@@ -172,7 +173,7 @@ theorem CentralAt.exists_complementary_tetrahedra {X : Set E} (hX : PolytopeSet 
     omega
   -- the doubled pairs
   have hex : ∀ π : {π // π ∈ D}, ∃ p : {R : Face (F : Set E) // R.rank = 4} ×
-      {R : Face (F : Set E) // R.rank = 4}, cls p.1 = π.1 ∧ cls p.2 = π.1 ∧ p.1 ≠ p.2 :=
+      {R : Face (F : Set E) // R.rank = 4}, cls p.1 = π.val ∧ cls p.2 = π.val ∧ p.1 ≠ p.2 :=
     fun ⟨π, hπ⟩ ↦ by
       obtain ⟨x, y, hxy, hs⟩ := Finset.card_eq_two.1 (Finset.mem_filter.1 hπ).2
       have hx : x ∈ fib π := by rw [hs]; simp
@@ -180,7 +181,7 @@ theorem CentralAt.exists_complementary_tetrahedra {X : Set E} (hX : PolytopeSet 
       simp only [fib, Finset.mem_filter, Finset.mem_univ, true_and] at hx hy
       exact ⟨(x, y), hx, hy, hxy⟩
   choose P hP1 hP2 hP3 using hex
-  let f : {π // π ∈ D} → Face (F : Set E) × Face (F : Set E) := fun π ↦ ((P π).1.1, (P π).2.1)
+  let f : {π // π ∈ D} → Face (F : Set E) × Face (F : Set E) := fun π ↦ ((P π).1.val, (P π).2.val)
   have hf : Function.Injective f := fun π π' h ↦ by
     have : (P π).1 = (P π').1 := Subtype.ext (congrArg Prod.fst h)
     exact Subtype.ext ((hP1 π).symm.trans ((congrArg cls this).trans (hP1 π')))
@@ -198,7 +199,7 @@ theorem CentralAt.exists_complementary_tetrahedra {X : Set E} (hX : PolytopeSet 
   · intro p hp
     obtain ⟨π, -, rfl⟩ := Finset.mem_image.1 hp
     have hneg := hkey (P π).1 (P π).2 (by rw [hP1, hP2]) (hP3 π)
-    have hdj : Disjoint ((P π).1.1 : Set E) (P π).2.1 := by
+    have hdj : Disjoint ((P π).1.val : Set E) (P π).2.val := by
       rw [Set.disjoint_left]
       intro z hz1 hz2
       have h2 : z ∈ (nu (P π).2 : Set E) := hle _ hz2
@@ -207,8 +208,8 @@ theorem CentralAt.exists_complementary_tetrahedra {X : Set E} (hX : PolytopeSet 
       rw [hdisj _ (hrk5 _)] at this
       exact this
     obtain ⟨h1, h2, h3, h4⟩ :=
-      ncard_extremePoints_eq_four_of_disjoint hFX (P π).1.2 (P π).2.2 hdj h8
-    refine ⟨(P π).1.2, (P π).2.2, ⟨nu (P π).1, hrk5 _, hne _, fun z hz ↦ hle _ hz,
+      ncard_extremePoints_eq_four_of_disjoint hFX (P π).1.property (P π).2.property hdj h8
+    refine ⟨(P π).1.property, (P π).2.property, ⟨nu (P π).1, hrk5 _, hne _, fun z hz ↦ hle _ hz,
       fun z hz ↦ ?_⟩, h1, h2, h3, h4⟩
     have : z ∈ (nu (P π).2 : Set E) := hle _ hz
     rwa [hneg] at this
@@ -216,8 +217,8 @@ theorem CentralAt.exists_complementary_tetrahedra {X : Set E} (hX : PolytopeSet 
     obtain ⟨π, -, rfl⟩ := Finset.mem_image.1 hp
     obtain ⟨π', -, rfl⟩ := Finset.mem_image.1 hq
     have hne' : π ≠ π' := fun h ↦ hpq (by rw [h])
-    have key : ∀ a b : {R : Face (F : Set E) // R.rank = 4}, cls a = π.1 → cls b = π'.1 →
-        a.1 ≠ b.1 := fun a b ha hb h ↦
+    have key : ∀ a b : {R : Face (F : Set E) // R.rank = 4}, cls a = π.val → cls b = π'.val →
+        a.val ≠ b.val := fun a b ha hb h ↦
       hne' (Subtype.ext (ha.symm.trans ((congrArg cls (Subtype.ext h)).trans hb)))
     exact ⟨key _ _ (hP1 π) (hP1 π'), key _ _ (hP1 π) (hP2 π'), key _ _ (hP2 π) (hP1 π'),
       key _ _ (hP2 π) (hP2 π')⟩

@@ -147,13 +147,13 @@ theorem norm_latticeVec_le (m : d → ℤ) : ‖latticeVec m‖ ≤ Fintype.card
 theorem mFourier_neg_proj (m : d → ℤ) (y : EuclideanSpace ℝ d) :
     mFourier m (-proj y) = Complex.exp (↑(-2 * π * inner ℝ y (latticeVec m)) * Complex.I) := by
   rw [← map_neg]
-  have h : ∀ i, fourier (m i) (proj (-y) i) =
+  have h : ∀ i, AddCircle.fourier (m i) (proj (-y) i) =
       Complex.exp (↑(-2 * π * (y i * m i)) * Complex.I) := fun i => by
-    rw [proj_apply, fourier_coe_apply, PiLp.neg_apply]
+    rw [proj_apply, AddCircle.fourier_coe_apply, PiLp.neg_apply]
     congr 1
     push_cast
     ring
-  change ∏ i, fourier (m i) (proj (-y) i) = _
+  change ∏ i, AddCircle.fourier (m i) (proj (-y) i) = _
   simp only [h]
   rw [← Complex.exp_sum]
   congr 1
@@ -217,7 +217,8 @@ theorem eLpNorm_econv_le {p : ℝ≥0∞} (hp1 : 1 ≤ p) (hp : p ≠ ∞) {Φ :
 theorem memLp_econv {p : ℝ≥0∞} (hp1 : 1 ≤ p) (hp : p ≠ ∞) {Φ : EuclideanSpace ℝ d → ℂ}
     (hΦ : Integrable Φ) {f : UnitAddTorus d → ℂ} (hf : Measurable f)
     (hfp : MemLp f p volume) : MemLp (econv Φ f) p volume :=
-  (eLpNorm_econv_le hp1 hp hΦ hf).trans_lt (ENNReal.mul_lt_top hΦ.2 hfp)
+  (memLp_iff_eLpNorm_of_pos (zero_lt_one.trans_le hp1)).2 <|
+    (eLpNorm_econv_le hp1 hp hΦ hf).trans_lt (ENNReal.mul_lt_top hΦ.2 hfp.eLpNorm_lt_top)
 
 /-- **The convolution integral converges absolutely almost everywhere** for `f ∈ L_1(𝕋)`:
 `∫∫ |Φ(y)| |f(t - π y)| dy dt = ‖Φ‖_1 ‖f‖_1` by Tonelli's theorem. -/

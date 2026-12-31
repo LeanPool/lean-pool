@@ -31,7 +31,7 @@ theorem equispaced_drift_det {n : ℕ} (x : Fin n → ℝ) (r : ℝ) :
       Matrix.vandermonde (fun i => Real.exp (r * x i)) := by
     ext i j
     change Real.exp (x i * (r * (j : ℝ))) = Real.exp (r * x i) ^ (j : ℕ)
-    rw [← Real.exp_nat_mul]
+    rw [← Real.exp_natCast_mul]
     congr 1
     ring
   rw [hm, Matrix.det_vandermonde]
@@ -41,7 +41,7 @@ theorem equispaced_drift_det {n : ℕ} (x : Fin n → ℝ) (r : ℝ) :
     rw [← Finset.sum_neg_distrib, Real.exp_sum]
     apply Finset.prod_congr rfl
     intro j hj
-    rw [Finset.prod_const, Fin.card_Iio, ← Real.exp_nat_mul]
+    rw [Finset.prod_const, Fin.card_Iio, ← Real.exp_natCast_mul]
     congr 1
     ring
   rw [he]

@@ -38,7 +38,7 @@ theorem ito_formula_provider
     (hB : IsBrownianVectorOn ℱ a T B P)
     (A : Set.Iic T → Ω → EuclideanSpace ℝ ι)
     (hA : IsContinuousFiniteVariationProcess A P)
-    (hAadapted : ∀ u : Set.Iic T, Measurable[ℱ u.1] (A u))
+    (hAadapted : ∀ u : Set.Iic T, Measurable[ℱ u.val] (A u))
     (F : C12Function ι T) :
     let X := fun u ω => B u ω + A u ω
     ∃ I : ι → Set.Iic T → Ω → ℝ,
@@ -48,7 +48,7 @@ theorem ito_formula_provider
         hvar.vectorMeasure.Integrable (fun u => F.gradient u (X u ω)) ∧
         Integrable (fun u => F.generator a u (X u ω)) (occupationTimeMeasure T) ∧
         ∀ s u : Set.Iic T, s ≤ u →
-          F.toFun (u.1 : ℝ) (X u ω) - F.toFun (s.1 : ℝ) (X s ω) =
+          F.toFun (u.val : ℝ) (X u ω) - F.toFun (s.val : ℝ) (X s ω) =
             (∑ i, (I i u ω - I i s ω)) +
             (∫ᵛ v in Set.Ioc s u, F.gradient v (X v ω)
               ∂[(ContinuousLinearMap.apply ℝ ℝ).flip; hvar.vectorMeasure]) +
@@ -60,13 +60,13 @@ theorem ito_formula_provider
   let H := fun i u ω => F.gradient u (X u ω) (EuclideanSpace.single i 1)
   let Fn := fun n : ℕ => F.spatialCutoff (n + 1 : ℝ) (by positivity)
   let K := fun n i u ω => (Fn n).gradient u (X u ω) (EuclideanSpace.single i 1)
-  have hXm u : Measurable[ℱ u.1] (X u) := (hB.adapted u).add (hAadapted u)
+  have hXm u : Measurable[ℱ u.val] (X u) := (hB.adapted u).add (hAadapted u)
   have hXc : ∀ᵐ ω ∂P, Continuous (fun u => X u ω) := by
     filter_upwards [hB.continuous, hA.2.1] with ω hb ha
     exact hb.add ha
-  have hHLa u : Measurable[ℱ u.1] (fun ω => F.gradient u (X u ω)) :=
+  have hHLa u : Measurable[ℱ u.val] (fun ω => F.gradient u (X u ω)) :=
     (F.continuous_gradient.comp (continuous_const.prodMk continuous_id)).measurable.comp (hXm u)
-  have hHa i u : Measurable[ℱ u.1] (H i u) :=
+  have hHa i u : Measurable[ℱ u.val] (H i u) :=
     (ContinuousLinearMap.apply ℝ ℝ (EuclideanSpace.single i 1)).continuous.measurable.comp (hHLa u)
   have hHc i : ∀ᵐ ω ∂P, Continuous (fun u => H i u ω) := by
     filter_upwards [hXc] with ω hc
@@ -77,10 +77,10 @@ theorem ito_formula_provider
     exists_localBrownianIntegral_of_continuous_adapted_provider hB i (H i) (hHa i) (hHc i)
   -- Each smooth spatial cutoff has uniformly bounded derivatives.
   choose C D hC hD hgrad hhess using fun n : ℕ => F.spatialCutoff_bounds (n + 1 : ℝ) (by positivity)
-  have hKLa n u : Measurable[ℱ u.1] (fun ω => (Fn n).gradient u (X u ω)) :=
+  have hKLa n u : Measurable[ℱ u.val] (fun ω => (Fn n).gradient u (X u ω)) :=
     ((Fn n).continuous_gradient.comp (continuous_const.prodMk continuous_id)).measurable.comp (hXm
       u)
-  have hKa n i u : Measurable[ℱ u.1] (K n i u) :=
+  have hKa n i u : Measurable[ℱ u.val] (K n i u) :=
     (ContinuousLinearMap.apply ℝ ℝ (EuclideanSpace.single i 1)).continuous.measurable.comp (hKLa n
       u)
   have hKc n i : ∀ᵐ ω ∂P, Continuous (fun u => K n i u ω) := by
@@ -137,10 +137,10 @@ theorem ito_stopping_endpoints_provider
     (hB : IsBrownianVectorOn ℱ a T B P)
     (A : Set.Iic T → Ω → EuclideanSpace ℝ ι)
     (hA : IsContinuousFiniteVariationProcess A P)
-    (hAadapted : ∀ u : Set.Iic T, Measurable[ℱ u.1] (A u))
+    (hAadapted : ∀ u : Set.Iic T, Measurable[ℱ u.val] (A u))
     (F : C12Function ι T) (σ τ : Ω → Set.Iic T)
-    (hσ : IsStoppingTime ℱ (fun ω => ((σ ω).1 : WithTop ℝ≥0)))
-    (hτ : IsStoppingTime ℱ (fun ω => ((τ ω).1 : WithTop ℝ≥0)))
+    (hσ : IsStoppingTime ℱ (fun ω => ((σ ω).val : WithTop ℝ≥0)))
+    (hτ : IsStoppingTime ℱ (fun ω => ((τ ω).val : WithTop ℝ≥0)))
     (hστ : ∀ ω, σ ω ≤ τ ω) :
     let X := fun u ω => B u ω + A u ω
     ∃ I : ι → Set.Iic T → Ω → ℝ,
@@ -149,8 +149,8 @@ theorem ito_stopping_endpoints_provider
       ∀ᵐ ω ∂P, ∃ hvar : BoundedVariationOn (fun u => A u ω) Set.univ,
         hvar.vectorMeasure.Integrable (fun u => F.gradient u (X u ω)) ∧
         Integrable (fun u => F.generator a u (X u ω)) (occupationTimeMeasure T) ∧
-        F.toFun ((τ ω).1 : ℝ) (X (τ ω) ω) -
-          F.toFun ((σ ω).1 : ℝ) (X (σ ω) ω) =
+        F.toFun ((τ ω).val : ℝ) (X (τ ω) ω) -
+          F.toFun ((σ ω).val : ℝ) (X (σ ω) ω) =
             (∑ i, (I i (τ ω) ω - I i (σ ω) ω)) +
             (∫ᵛ v in Set.Ioc (σ ω) (τ ω), F.gradient v (X v ω)
               ∂[(ContinuousLinearMap.apply ℝ ℝ).flip; hvar.vectorMeasure]) +
@@ -175,7 +175,7 @@ theorem ito_product_provider
     (hB : IsBrownianVectorOn ℱ a T B P)
     (A : Set.Iic T → Ω → EuclideanSpace ℝ ι)
     (hA : IsContinuousFiniteVariationProcess A P)
-    (hAadapted : ∀ u : Set.Iic T, Measurable[ℱ u.1] (A u))
+    (hAadapted : ∀ u : Set.Iic T, Measurable[ℱ u.val] (A u))
     (F G : C12Function ι T) :
     let X := fun u ω => B u ω + A u ω
     ∃ I : ι → Set.Iic T → Ω → ℝ,
@@ -185,8 +185,8 @@ theorem ito_product_provider
         hvar.vectorMeasure.Integrable (fun u => F.productGradient G u (X u ω)) ∧
         Integrable (fun u => F.productGenerator G a u (X u ω)) (occupationTimeMeasure T) ∧
         ∀ s u : Set.Iic T, s ≤ u →
-          F.toFun (u.1 : ℝ) (X u ω) * G.toFun (u.1 : ℝ) (X u ω) -
-            F.toFun (s.1 : ℝ) (X s ω) * G.toFun (s.1 : ℝ) (X s ω) =
+          F.toFun (u.val : ℝ) (X u ω) * G.toFun (u.val : ℝ) (X u ω) -
+            F.toFun (s.val : ℝ) (X s ω) * G.toFun (s.val : ℝ) (X s ω) =
               (∑ i, (I i u ω - I i s ω)) +
               (∫ᵛ v in Set.Ioc s u, F.productGradient G v (X v ω)
                 ∂[(ContinuousLinearMap.apply ℝ ℝ).flip; hvar.vectorMeasure]) +
@@ -259,7 +259,7 @@ theorem ito_complex_provider
     (hB : IsBrownianVectorOn ℱ a T B P)
     (A : Set.Iic T → Ω → EuclideanSpace ℝ ι)
     (hA : IsContinuousFiniteVariationProcess A P)
-    (hAadapted : ∀ u : Set.Iic T, Measurable[ℱ u.1] (A u))
+    (hAadapted : ∀ u : Set.Iic T, Measurable[ℱ u.val] (A u))
     (F : ComplexC12Function ι T) :
     let X := fun u ω => B u ω + A u ω
     ∃ I J : ι → Set.Iic T → Ω → ℝ,
@@ -331,7 +331,7 @@ theorem ito_complex_product_provider
     (hB : IsBrownianVectorOn ℱ a T B P)
     (A : Set.Iic T → Ω → EuclideanSpace ℝ ι)
     (hA : IsContinuousFiniteVariationProcess A P)
-    (hAadapted : ∀ u : Set.Iic T, Measurable[ℱ u.1] (A u))
+    (hAadapted : ∀ u : Set.Iic T, Measurable[ℱ u.val] (A u))
     (F G : ComplexC12Function ι T) :
     let X := fun u ω => B u ω + A u ω
     ∃ I J : ι → Set.Iic T → Ω → ℝ,

@@ -715,7 +715,7 @@ theorem sum_one_sub_sq_norm_canonicalAbsoluteValueR_eq_sum_sq_principalSines
         TauCeti.principalSines U V (i : ℕ) ^ 2 := by
   rw [TauCeti.sum_sq_principalSines_eq_sum_one_sub_sq_norm_projection U V b]
   refine Finset.sum_congr rfl fun i _ => ?_
-  rw [norm_canonicalAbsoluteValueR_apply_eq_norm_projection U V (b i).2]
+  rw [norm_canonicalAbsoluteValueR_apply_eq_norm_projection U V (b i).property]
   -- the two spellings of the orthogonal projector: the bounded-operator
   -- `DavisKahan.projection` and the linear-map `TauCeti.projection`
   rfl
@@ -739,7 +739,7 @@ theorem sum_displacementAngleSineSqR_ge_sum_sq_principalSines
       ∑ i, displacementAngleSineSqR W ((b i : U) : E) := by
   rw [← sum_one_sub_sq_norm_canonicalAbsoluteValueR_eq_sum_sq_principalSines U V b]
   refine sum_displacementAngleSineSq_ge_of_mem_real U V W hWunitary hWmap
-    (fun i => ((b i : U) : E)) (fun i => (b i).2) (fun i => ?_) Finset.univ
+    (fun i => ((b i : U) : E)) (fun i => (b i).property) (fun i => ?_) Finset.univ
   have h : ‖((b i : U) : E)‖ = ‖(b i : U)‖ := rfl
   rw [h]
   exact b.orthonormal.1 i
@@ -1113,19 +1113,19 @@ theorem proposition4_1_compact_orthonormalVectors_real
       approximationNumber_gramOperator_real T n
   let e : {n : ℕ // 0 < TauCeti.principalSineSequence U V n} ≃
       {n : ℕ // 0 < A.approximationNumber n} :=
-    { toFun := fun n => ⟨n, by rw [hseq]; nlinarith [n.2]⟩
+    { toFun := fun n => ⟨n, by rw [hseq]; nlinarith [n.property]⟩
       invFun := fun n => ⟨n, by
-        have hn := n.2
+        have hn := n.property
         rw [hseq] at hn
         nlinarith [TauCeti.principalSineSequence_nonneg U V n]⟩
       left_inv := fun n => Subtype.ext rfl
       right_inv := fun n => Subtype.ext rfl }
   let v : {n : ℕ // 0 < TauCeti.principalSineSequence U V n} → U := fun n =>
-    TauCeti.positiveApproximationEigenvector hAc hAs hApos (e n) (e n).2
+    TauCeti.positiveApproximationEigenvector hAc hAs hApos (e n) (e n).property
   have hvon : Orthonormal ℝ v := by
     change Orthonormal ℝ
       ((fun n : {n : ℕ // 0 < A.approximationNumber n} =>
-        TauCeti.positiveApproximationEigenvector hAc hAs hApos n n.2) ∘ e)
+        TauCeti.positiveApproximationEigenvector hAc hAs hApos n n.property) ∘ e)
     exact (TauCeti.orthonormal_positiveApproximationEigenvector hAc hAs hApos).comp
       e e.injective
   refine ⟨v, hvon, fun n => ?_⟩
@@ -1133,7 +1133,7 @@ theorem proposition4_1_compact_orthonormalVectors_real
   let s : ℝ := TauCeti.principalSineSequence U V n
   have hxnorm : ‖x‖ = 1 := hvon.1 n
   have hAx := TauCeti.apply_positiveApproximationEigenvector hAc hAs hApos
-    (e n) (e n).2
+    (e n) (e n).property
   have hTx : ‖T x‖ = s := by
     have hen : ((e n : {n : ℕ // 0 < A.approximationNumber n}) : ℕ) = (n : ℕ) := rfl
     have hnormsq : ‖T x‖ ^ 2 = s ^ 2 := by
@@ -1143,13 +1143,13 @@ theorem proposition4_1_compact_orthonormalVectors_real
             ContinuousLinearMap.apply_norm_sq_eq_inner_adjoint_left T x
         _ = s ^ 2 := by
           change inner ℝ
-            (A (TauCeti.positiveApproximationEigenvector hAc hAs hApos (e n) (e n).2))
-            (TauCeti.positiveApproximationEigenvector hAc hAs hApos (e n) (e n).2) = _
+            (A (TauCeti.positiveApproximationEigenvector hAc hAs hApos (e n) (e n).property))
+            (TauCeti.positiveApproximationEigenvector hAc hAs hApos (e n) (e n).property) = _
           rw [hAx, real_inner_smul_left, real_inner_self_eq_norm_sq, hxnorm, one_pow,
             hseq, hen]
           change s ^ 2 * 1 = s ^ 2
           ring
-    nlinarith [norm_nonneg (T x), n.2]
+    nlinarith [norm_nonneg (T x), n.property]
   have hproj : ‖sourceCosineR U V x‖ =
       Real.cos (TauCeti.principalAngleSequence U V n) := by
     have hpy := V.norm_sq_eq_add_norm_sq_starProjection (x : E)

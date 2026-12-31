@@ -133,7 +133,7 @@ theorem exists_derivedSign {G : SimpleGraph V} {C : ℝ≥0} {M : Set V}
   set a : ℕ → V := fun n => (hT.natEmbedding T n : V)
   have ha_inj : Function.Injective a :=
     Subtype.val_injective.comp (hT.natEmbedding T).injective
-  have haT : ∀ n, a n ∈ T := fun n => (hT.natEmbedding T n).2
+  have haT : ∀ n, a n ∈ T := fun n => (hT.natEmbedding T n).property
   have hyD : ∀ D : Finset V, ↑D ⊆ T → y ∉ D := fun D hD hyD => hy (hD hyD).2
   -- The derived sign: whether the sign `true` occurs infinitely often along `a`.
   set s : (V → Bool) → Bool := fun ω => decide {n | ω (a n) = true}.Infinite with hsdef

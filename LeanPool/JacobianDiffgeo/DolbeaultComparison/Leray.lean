@@ -256,7 +256,7 @@ theorem exists_crossGlue {f : C1 D 𝒱} (_hf : f ∈ Z1 D 𝒱)
       RS.MeroGermOn.restrict (inf_le_left : 𝒰.U i ⊓ 𝒰.U j ⊓ 𝒱.U α ≤ 𝒰.U i ⊓ 𝒰.U j) Φ =
         (patch D gFam i j α : RS.MeroGermOn X (𝒰.U i ⊓ 𝒰.U j ⊓ 𝒱.U α : Set X)) := by
   have hWopen : ∀ α : Fin 𝒱.n, IsOpen ((𝒰.U i ⊓ 𝒰.U j ⊓ 𝒱.U α : Opens X) : Set X) :=
-    fun α => (𝒰.U i ⊓ 𝒰.U j ⊓ 𝒱.U α).2
+    fun α => (𝒰.U i ⊓ 𝒰.U j ⊓ 𝒱.U α).is_open'
   have hunion : (⋃ α : Fin 𝒱.n, ((𝒰.U i ⊓ 𝒰.U j ⊓ 𝒱.U α : Opens X) : Set X)) =
       (𝒰.U i ⊓ 𝒰.U j : Set X) := iUnion_inf_eq (𝒰.U i ⊓ 𝒰.U j) le_top
   obtain ⟨Ψ, hΨ⟩ := RS.MeroGermOn.exists_glue hWopen
@@ -295,7 +295,7 @@ theorem exists_crossGlueLinSysOn {f : C1 D 𝒱} (hf : f ∈ Z1 D 𝒱)
     rw [hΨ α] at hord
     rw [← hord]
     exact (RS.mem_linSysOn_iff_of_isOpen (𝒰.U i ⊓ 𝒰.U j ⊓ 𝒱.U α).isOpen).1
-      (patch D gFam i j α).2 x hxmem
+      (patch D gFam i j α).property x hxmem
   refine ⟨⟨Ψ, hmem⟩, fun α => ?_⟩
   apply Subtype.ext
   rw [restrictL_apply_coe]
@@ -484,10 +484,10 @@ theorem exists_trade (h𝒰 : 𝒰.IsGood) (τ : Fin 𝒱.n → Fin 𝒰.n) (hτ
     (f : Z1 D 𝒱) :
     ∃ (F : Z1 D 𝒰) (g : C0 D 𝒱),
       (resZ1 D τ hτ F : C1 D 𝒱) = (f : C1 D 𝒱) + d0 D 𝒱 g := by
-  obtain ⟨gFam, hgFam⟩ := exists_splitting D h𝒰 f.2
-  obtain ⟨F₀, hF₀⟩ := exists_crossGlueFam D f.2 hgFam
+  obtain ⟨gFam, hgFam⟩ := exists_splitting D h𝒰 f.property
+  obtain ⟨F₀, hF₀⟩ := exists_crossGlueFam D f.property hgFam
   have hF₀mem : F₀ ∈ Z1 D 𝒰 := crossGlueFam_mem_Z1 D hF₀
-  have hadd := resC1_crossGlueFam_add_eq D τ hτ f.2 hgFam hF₀
+  have hadd := resC1_crossGlueFam_add_eq D τ hτ f.property hgFam hF₀
   refine ⟨-(⟨F₀, hF₀mem⟩ : Z1 D 𝒰), -(tradeH0 D τ hτ gFam), ?_⟩
   have hneg : -(resC1 D τ hτ F₀) = (f : C1 D 𝒱) - d0 D 𝒱 (tradeH0 D τ hτ gFam) :=
     neg_eq_iff_add_eq_zero.2 ((add_sub_assoc _ _ _).symm.trans (sub_eq_zero.mpr hadd))

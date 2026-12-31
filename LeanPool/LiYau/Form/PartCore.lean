@@ -26,7 +26,7 @@ theorem partCore_rep (i : MeasurableSet U) (v : D.partSpace U) (a : v.val ∈ D.
     ∃ g : U → ℝ, Continuous g ∧ HasCompactSupport g ∧
       ⇑((D.part i).j v) =ᵐ[subMeasure μ U] g := by
   obtain ⟨f,c,j,K,k,l,r⟩ := a
-  refine ⟨f ∘ Subtype.val,c.comp continuous_subtype_val,?_,(part_ae i v).trans ?_⟩
+  refine ⟨f ∘ Subtype.val,c.comp continuous_subtypeVal,?_,(part_ae i v).trans ?_⟩
   · have t : IsCompact ((Subtype.val : U → X) ⁻¹' K) := by
       rw [IsEmbedding.subtypeVal.isCompact_iff,image_preimage_eq_of_subset]
       · exact k
@@ -57,7 +57,7 @@ theorem part_transfer {P : X → ℝ → Prop} (i : MeasurableSet U) (v : D.part
 theorem part_test (i : MeasurableSet U) {O : Set U} (v : D.partSpace U)
     (j : (D.part i).Test O v) : D.Test (Subtype.val '' O) v.val := by
   obtain ⟨K,k,l,e⟩ := j
-  refine ⟨Subtype.val '' K,k.image continuous_subtype_val,image_mono l,?_⟩
+  refine ⟨Subtype.val '' K,k.image continuous_subtypeVal,image_mono l,?_⟩
   have t := part_transfer (P := fun x z => x ∉ Subtype.val '' K → z = 0) i v (by
     filter_upwards [e] with x hx h'
     exact hx fun h => h' ⟨x,h,rfl⟩)

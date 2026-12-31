@@ -45,8 +45,8 @@ theorem push_extra_spoke_off_disc (hS : IsClosedSurface S)
     ∃ h : S ≃ₜ S, (∀ y ∈ G, h y = y) ∧
       (h '' L) ∩ D ⊆ {v, u} ∧ Disjoint ((h '' L) \ {x, u}) K.U := by
   have : CompactSpace S := hS.1
-  have hvE : v ∈ E := by obtain ⟨a, h0, _⟩ := hE; exact h0 ▸ (a 0).2
-  have huE : u ∈ E := by obtain ⟨a, _, h1⟩ := hE; exact h1 ▸ (a 1).2
+  have hvE : v ∈ E := by obtain ⟨a, h0, _⟩ := hE; exact h0 ▸ (a 0).property
+  have huE : u ∈ E := by obtain ⟨a, _, h1⟩ := hE; exact h1 ▸ (a 1).property
   obtain ⟨h, hfix, hpush⟩ := Surface.push_disc (fun y => hS.2.2 y) hD hE
     (hEbd.trans (Surface.discBd_subset D)) (Or.inl ⟨hEbd, hGD⟩) (hEbd hvE) (hEbd huE)
     hG hvG huG hL hLE
@@ -94,7 +94,7 @@ theorem lineWithEnds_image_homeomorph (h : S ≃ₜ S) {L : Set S} {u x : S}
     (hL : IsLineWithEnds L u x) : IsLineWithEnds (h '' L) (h u) (h x) := by
   obtain ⟨p, hp0, hp1⟩ := hL
   let q : unitInterval → S := fun t => h (p t).val
-  have hqc : Continuous q := h.continuous.comp (continuous_subtype_val.comp p.continuous)
+  have hqc : Continuous q := h.continuous.comp (continuous_subtypeVal.comp p.continuous)
   have hqi : Function.Injective q := h.injective.comp (Subtype.val_injective.comp p.injective)
   have hrange : range q = h '' L := by
     ext y

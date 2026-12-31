@@ -57,7 +57,7 @@ public theorem sq_norm_one_add_mul_exp (r θ : ℝ) :
 /-- The real part of `(-r e^{iθ})ⁿ` is `(-r)ⁿ cos (nθ)`. -/
 public theorem re_neg_mul_exp_pow (r θ : ℝ) (n : ℕ) :
     ((-(r : ℂ) * Complex.exp (θ * Complex.I)) ^ n).re = (-r) ^ n * cos (n * θ) := by
-  rw [mul_pow, ← Complex.exp_nat_mul, ← Complex.ofReal_neg, ← Complex.ofReal_pow,
+  rw [mul_pow, ← Complex.exp_natCast_mul, ← Complex.ofReal_neg, ← Complex.ofReal_pow,
     show (n : ℂ) * (θ * Complex.I) = ((n * θ : ℝ) : ℂ) * Complex.I by push_cast; ring,
     Complex.re_ofReal_mul, Complex.exp_ofReal_mul_I_re]
 

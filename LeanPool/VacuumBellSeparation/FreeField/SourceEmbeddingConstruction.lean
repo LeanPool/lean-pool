@@ -25,7 +25,7 @@ open MeasureTheory ClosedSubmodule
 namespace VacuumBellSeparation
 
 instance : SMul ℝ SpatialTestFunction where
-  smul a f := ⟨fun x => a * f.1 x, contDiff_const.mul f.2.1, f.2.2.mul_left⟩
+  smul a f := ⟨fun x => a * f.val x, contDiff_const.mul f.property.1, f.property.2.mul_left⟩
 
 instance : Module ℝ SpatialTestFunction :=
   Function.Injective.module ℝ
@@ -40,8 +40,8 @@ theorem spatialFourier_smul (a : ℝ) (f : SpatialTestFunction)
   rw [← integral_smul]
   apply integral_congr_ae
   refine Filter.Eventually.of_forall fun x => ?_
-  change Complex.exp (-(Complex.I * (⟪p, x⟫_ℝ : ℂ))) * (a * f.1 x : ℝ) =
-    a • (Complex.exp (-(Complex.I * (⟪p, x⟫_ℝ : ℂ))) * (f.1 x : ℂ))
+  change Complex.exp (-(Complex.I * (⟪p, x⟫_ℝ : ℂ))) * (a * f.val x : ℝ) =
+    a • (Complex.exp (-(Complex.I * (⟪p, x⟫_ℝ : ℂ))) * (f.val x : ℂ))
   rw [Complex.real_smul, Complex.ofReal_mul]
   ring
 
@@ -77,7 +77,7 @@ theorem timeZeroLinear_injective {m : ℝ} (hm : 0 < m) :
 /-- Both real test functions have their support inside `U`, as in Section 2.1. -/
 def localizedTimeZeroSources (U : Set (EuclideanSpace ℝ (Fin 3))) :
     Submodule ℝ TimeZeroSource where
-  carrier := {u | tsupport u.1.1 ⊆ U ∧ tsupport u.2.1 ⊆ U}
+  carrier := {u | tsupport u.1.val ⊆ U ∧ tsupport u.2.val ⊆ U}
   zero_mem' := by
     change tsupport (fun _ : EuclideanSpace ℝ (Fin 3) => (0 : ℝ)) ⊆ U ∧
       tsupport (fun _ : EuclideanSpace ℝ (Fin 3) => (0 : ℝ)) ⊆ U
@@ -85,13 +85,13 @@ def localizedTimeZeroSources (U : Set (EuclideanSpace ℝ (Fin 3))) :
   add_mem' := by
     intro u v hu hv
     constructor
-    · exact (tsupport_add u.1.1 v.1.1).trans (Set.union_subset hu.1 hv.1)
-    · exact (tsupport_add u.2.1 v.2.1).trans (Set.union_subset hu.2 hv.2)
+    · exact (tsupport_add u.1.val v.1.val).trans (Set.union_subset hu.1 hv.1)
+    · exact (tsupport_add u.2.val v.2.val).trans (Set.union_subset hu.2 hv.2)
   smul_mem' := by
     intro a u hu
     constructor
-    · exact (tsupport_smul_subset_right (fun _ => a) u.1.1).trans hu.1
-    · exact (tsupport_smul_subset_right (fun _ => a) u.2.1).trans hu.2
+    · exact (tsupport_smul_subset_right (fun _ => a) u.1.val).trans hu.1
+    · exact (tsupport_smul_subset_right (fun _ => a) u.2.val).trans hu.2
 
 
 /-- A type copy records the mass used by the covariance norm. -/

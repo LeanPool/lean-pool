@@ -54,8 +54,10 @@ private lemma IsCaratheodory.growth_of_lintegral_growthSup_rpow_toReal_ne_top
     ∃ a : ℝ → ℝ, MemLp a q volume ∧
       ∀ᵐ x : ℝ ∂volume, ∀ ξ : ℝ^m,
         ‖f x ξ‖ ≤ |a x| + C * ‖ξ‖ ^ (p / q).toReal := by
-  refine ⟨(growthSup f (p / q).toReal C · |>.toReal), memLp_iff_measurable_and_finite.mpr
-    ⟨(hf.measurable_growthSup (p / q).toReal C).ennreal_toReal.aestronglyMeasurable, ?_⟩, ?_⟩
+  refine ⟨(growthSup f (p / q).toReal C · |>.toReal),
+    (memLp_iff_eLpNorm_of_ne_zero (ne_zero_of_ge_one h1q)).mpr <|
+      memLp_iff_measurable_and_finite.mpr
+        ⟨(hf.measurable_growthSup (p / q).toReal C).ennreal_toReal.aestronglyMeasurable, ?_⟩, ?_⟩
   · rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal (ne_zero_of_ge_one h1q) hq.ne
       (hf.measurable_growthSup _ _).ennreal_toReal.aestronglyMeasurable]
     refine ENNReal.rpow_lt_top_of_nonneg (by positivity) (ne_of_lt ?_)
@@ -550,6 +552,7 @@ private lemma exists_memLp_and_not_memLp_nemytskii_of_pairwise_disjoint_measurab
           exfalso
           exact (hA hk).le_bot ⟨hk', hj⟩
         · exact ⟨_, hasSum_single 0 (by aesop)⟩
+    apply (memLp_iff_eLpNorm_of_ne_zero (ne_zero_of_ge_one h1p)).mpr
     apply memLp_iff_measurable_and_finite.mpr
     refine ⟨hmeas, ?_⟩
     · have integral :
@@ -677,8 +680,7 @@ private lemma exists_pairwise_disjoint_and_all_measurableSet_and_subset_and_pos_
         · exact ENNReal.half_lt_self (ne_of_gt hU.right.right) (ne_of_lt (lt_of_le_of_lt
           (measure_mono ↓And.left) S'_lt_top))
         · exact A_subset
-        · exact ne_of_lt (ENNReal.div_lt_top (ne_of_lt (lt_of_le_of_lt (measure_mono ↓And.left)
-          S'_lt_top)) two_ne_zero)
+        · exact ne_of_lt (lt_of_le_of_lt (measure_mono Set.sdiff_subset) S'_lt_top)
     · exact ⟨A_meas, (A_subset · · |>.left.left), A_volume.symm ▸ ENNReal.half_pos (ne_of_gt
       hU.right.right)⟩
   obtain ⟨A, hA, hRA⟩ := exists_pairwise_disjoint_and_all_of_all_all P hP0 R hPR

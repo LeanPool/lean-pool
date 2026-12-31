@@ -28,9 +28,9 @@ namespace ElboimSly.Cyclic
 variable {I : Type*} [MeasurableSpace I] [MeasurableSingletonClass I] {d : ℕ} {β : ℝ}
   [Fact (0 < β)]
 
-theorem latticeAdj_of_edge {z w : Fin d → ℤ} (e : Edge d) (h : e.1 = s(z, w)) :
+theorem latticeAdj_of_edge {z w : Fin d → ℤ} (e : Edge d) (h : e.val = s(z, w)) :
     ∑ i, |w i - z i| = 1 := by
-  obtain ⟨u, v, huv, hadj⟩ := e.2
+  obtain ⟨u, v, huv, hadj⟩ := e.property
   rw [h] at huv
   have hadj' : ∑ i, |u i - v i| = 1 := hadj
   rcases Sym2.eq_iff.mp huv with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
@@ -41,7 +41,7 @@ omit [Fact (0 < β)] in
 /-- A forward path is a `CycPath` of length `∞`. -/
 theorem isForwardPath_exists_cycPath {μ : Measure (RingSpace d β)} {a : ℝ}
     {γ : ℝ≥0 → Fin d → ℤ} (h : IsForwardPath μ a γ) :
-    ∃ p : CycPath d, p.1.len = ⊤ ∧ p.1.fn = γ := by
+    ∃ p : CycPath d, p.val.len = ⊤ ∧ p.val.fn = γ := by
   obtain ⟨hrc, hll, hfin, hswap⟩ := h
   have hdisc : ∀ s ∈ CDisc γ, 0 < s ∧ ∃ z, IsLeftLimit γ s z ∧ z ≠ γ s := by
     intro s ⟨hs0, hs1⟩
@@ -109,8 +109,9 @@ theorem envFn_spec {ν : Measure (I × RingSpace d β)} {δ : CycData I d}
 
 omit [MeasurableSingletonClass I] in
 theorem envPath_len {ν : Measure (I × RingSpace d β)} {δ : CycData I d}
-    (h : Good (cycSlice δ.copy ν)) : (envPath ν δ).1.len = ⊤ ∧ (envPath ν δ).1.fn = envFn ν δ := by
-  have hex : ∃ p : CycPath d, p.1.len = ⊤ ∧ p.1.fn = envFn ν δ :=
+    (h : Good (cycSlice δ.copy ν)) :
+    (envPath ν δ).val.len = ⊤ ∧ (envPath ν δ).val.fn = envFn ν δ := by
+  have hex : ∃ p : CycPath d, p.val.len = ⊤ ∧ p.val.fn = envFn ν δ :=
     isForwardPath_exists_cycPath (envFn_spec h).1
   unfold envPath
   rw [dite_eq_left hex]
@@ -118,21 +119,21 @@ theorem envPath_len {ν : Measure (I × RingSpace d β)} {δ : CycData I d}
 
 omit [MeasurableSingletonClass I] in
 theorem envPath_zero {ν : Measure (I × RingSpace d β)} {δ : CycData I d}
-    (h : Good (cycSlice δ.copy ν)) : (envPath ν δ).1.fn 0 = δ.start := by
+    (h : Good (cycSlice δ.copy ν)) : (envPath ν δ).val.fn 0 = δ.start := by
   rw [(envPath_len h).2]
   exact (envFn_spec h).2
 
 /-- Environment swap rule, in terms of the atoms of `ν`. Basic properties of world-lines (a). -/
 theorem envPath_swap {ν : Measure (I × RingSpace d β)} {δ : CycData I d}
     (h : Good (cycSlice δ.copy ν)) {r : ℝ≥0} (hr : 0 < r) :
-    (∀ e : Edge d, Edge.Mem ((envPath ν δ).1.left r) e →
+    (∀ e : Edge d, Edge.Mem ((envPath ν δ).val.left r) e →
       1 ≤ ν {(δ.copy, (e, δ.clock β r))} →
-        e.1 = s((envPath ν δ).1.left r, (envPath ν δ).1.fn r)) ∧
-    ((¬ ∃ e : Edge d, Edge.Mem ((envPath ν δ).1.left r) e ∧
+        e.val = s((envPath ν δ).val.left r, (envPath ν δ).val.fn r)) ∧
+    ((¬ ∃ e : Edge d, Edge.Mem ((envPath ν δ).val.left r) e ∧
         1 ≤ ν {(δ.copy, (e, δ.clock β r))}) →
-      (envPath ν δ).1.fn r = (envPath ν δ).1.left r) := by
-  have hL : IsLeftLimit (envFn ν δ) r ((envPath ν δ).1.left r) := by
-    have := (envPath ν δ).1.eventually_left hr
+      (envPath ν δ).val.fn r = (envPath ν δ).val.left r) := by
+  have hL : IsLeftLimit (envFn ν δ) r ((envPath ν δ).val.left r) := by
+    have := (envPath ν δ).val.eventually_left hr
     rwa [(envPath_len h).2] at this
   have hsw := (envFn_spec h).1.2.2.2 r hr _ hL
   rw [← (envPath_len h).2] at hsw

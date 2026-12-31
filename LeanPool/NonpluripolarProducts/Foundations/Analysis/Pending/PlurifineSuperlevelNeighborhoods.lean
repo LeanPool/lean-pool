@@ -28,7 +28,7 @@ variable {n : ℕ} {Ω : Opens (ComplexModel n)}
 private theorem isOpen_realPsh_sublevel_ordinary (f : realPshFunctions Ω) (b : ℝ) :
     IsOpen {z : Ω | f.val z.val < b} := by
   have hsc : UpperSemicontinuousOn (fun z : Ω => (f.val z.val : EReal)) univ :=
-    f.property.upperSemicontinuousOn.comp continuous_subtype_val.continuousOn
+    f.property.upperSemicontinuousOn.comp continuous_subtypeVal.continuousOn
       (fun z _ => z.property)
   have ho := (upperSemicontinuousOn_univ_iff.mp hsc).isOpen_preimage (b : EReal)
   convert ho using 1

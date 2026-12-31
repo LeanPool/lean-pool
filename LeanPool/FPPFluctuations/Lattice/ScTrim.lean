@@ -86,9 +86,9 @@ private theorem sc_trim_penalized_le (c : ScStripFrame) (μ : PtNorm 1)
     (hφ : ∀ i s, DifferentiableAt ℝ (φ i) s)
     (κ E : ℝ)
     (hderiv : ∀ i s, |(if i = 0 then c.secant μ else -c.secant μ) +
-          c.Q / c.width μ * deriv (φ i) s| ≤ μ.1 (pt2 0 1) - κ)
-    (hlower : (μ.1 (pt2 0 1) - κ) * |(i' : ℝ) - i| - E ≤ (walkCost ω l : ℝ))
-    (hrlower : (μ.1 (pt2 0 1) - κ) * |(j : ℝ) - j'| - E ≤ (walkCost ω r : ℝ)) :
+          c.Q / c.width μ * deriv (φ i) s| ≤ μ.val (pt2 0 1) - κ)
+    (hlower : (μ.val (pt2 0 1) - κ) * |(i' : ℝ) - i| - E ≤ (walkCost ω l : ℝ))
+    (hrlower : (μ.val (pt2 0 1) - κ) * |(j : ℝ) - j'| - E ≤ (walkCost ω r : ℝ)) :
     c.penalized μ o N φ ω z ≤
       ((c.reduced μ (o + vtx 0 i) (o + vtx N j) (walkCost ω p : ℝ) +
         φ 0 (c.startHeight μ i - z 0) + φ 1 (c.endHeight μ N j - z 1) + 2 * E / c.Q : ℝ) :
@@ -101,11 +101,11 @@ private theorem sc_trim_penalized_le (c : ScStripFrame) (μ : PtNorm 1)
     rw [← EReal.toReal_coe_ennreal]
     exact EReal.coe_toReal (EReal.coe_ennreal_eq_top_iff.not.mpr hTf) (EReal.coe_ennreal_ne_bot _)
   have hleft := sc_trim_physical_offer_le (φ 0) c.Q (c.width μ) (c.secant μ) 0 (z 0)
-    (μ.1 (pt2 0 1) - κ) (hφ 0) (by simpa only [ite_true] using hderiv 0) i i'
+    (μ.val (pt2 0 1) - κ) (hφ 0) (by simpa only [ite_true] using hderiv 0) i i'
   have hone : (1 : Fin 2) ≠ 0 := by decide
   have hright := sc_trim_physical_offer_le (φ 1) c.Q (c.width μ) (-c.secant μ) (c.t * N) (z 1)
-    (μ.1 (pt2 0 1) - κ) (hφ 1) (by simpa only [ite_eq_right hone] using hderiv 1) j j'
-  have hright' : (μ.1 (pt2 0 1) - κ) * |(j' : ℝ) - j| - E ≤ (walkCost ω r : ℝ) := by
+    (μ.val (pt2 0 1) - κ) (hφ 1) (by simpa only [ite_eq_right hone] using hderiv 1) j j'
+  have hright' : (μ.val (pt2 0 1) - κ) * |(j' : ℝ) - j| - E ≤ (walkCost ω r : ℝ) := by
     rwa [abs_sub_comm (j' : ℝ) j]
   have hl : c.secant μ * (i' : ℝ) + c.Q * φ 0 (c.startHeight μ i' - z 0) -
       (c.secant μ * (i : ℝ) + c.Q * φ 0 (c.startHeight μ i - z 0)) ≤
@@ -140,7 +140,7 @@ theorem sc_measure_trim_bad_le_of_atom_lt_half
     ∃ C : ℝ, 0 < C ∧ ∀ c : ScStripFrame, ∀ (o : Vertex 1) (N : ℕ), 2 ≤ N →
       ∀ (φ : Fin 2 → ℝ → ℝ), (∀ i s, DifferentiableAt ℝ (φ i) s) →
         (∀ i s, |(if i = 0 then c.secant μ else -c.secant μ) +
-          c.Q / c.width μ * deriv (φ i) s| ≤ μ.1 (pt2 0 1) - κ) →
+          c.Q / c.width μ * deriv (φ i) s| ≤ μ.val (pt2 0 1) - κ) →
       P {ω | ∃ (i j : ℤ) (γ : (latticeGraph 1).Walk (o + vtx 0 i) (o + vtx N j)),
           (∀ q ∈ γ.support, |((q - o).1 : ℝ)| ≤ (2 + (c.n : ℝ)) ^ D ∧
             |((q - o).2 0 : ℝ)| ≤ (2 + (c.n : ℝ)) ^ D) ∧
@@ -164,7 +164,7 @@ theorem sc_measure_trim_bad_le_of_atom_lt_half
   have hyj : o + vtx N j' = y := sc_trim_column_vertex o y N hy
   have hb₀ (k : ℤ) (hk : k = 0 ∨ k = (N : ℤ)) (u v : ℤ)
       (hu : |(u : ℝ)| ≤ (2 + (c.n : ℝ)) ^ D) (hv : |(v : ℝ)| ≤ (2 + (c.n : ℝ)) ^ D) :
-      (μ.1 (pt2 0 1) - κ) * |(v : ℝ) - u| - K * Real.log (2 + c.n) ^ 2 ≤
+      (μ.val (pt2 0 1) - κ) * |(v : ℝ) - u| - K * Real.log (2 + c.n) ^ 2 ≤
         (passageTime ω (o + vtx k u) (o + vtx k v) : ℝ) :=
     le_of_not_gt fun h => hb ⟨k, u, v, hk, hu, hv, h⟩
   have hcoord (k u : ℤ) : (o + vtx k u - o).2 0 = u := by

@@ -61,14 +61,15 @@ def Desc (π : RoadPair P g n) (L : ℕ) (a : ℕ) (D : ℕ+) (tube : ℤ → Se
     (∀ m : ℤ, idx (m + 1) = idx m + ((conn (W (m - 1)).finish (W m).start).length : ℤ) + ((W
     m).length : ℤ)) ∧
     (∀ (m : ℤ) (i : ℕ), i ≤ (conn (W (m - 1)).finish (W m).start).length →
-      R.1.1 (idx m + (i : ℤ) + k) = (conn (W (m - 1)).finish (W m).start).getVert i) ∧
+      R.val.1 (idx m + (i : ℤ) + k) = (conn (W (m - 1)).finish (W m).start).getVert i) ∧
     (∀ (m : ℤ) (i : ℕ), i ≤ (W m).length →
-      R.1.1 (idx m + ((conn (W (m - 1)).finish (W m).start).length : ℤ) + (i : ℤ) + k) = (W
+      R.val.1 (idx m + ((conn (W (m - 1)).finish (W m).start).length : ℤ) + (i : ℤ) + k) = (W
       m).2.2.getVert i) ∧
     (∀ (m : ℤ) (y : ℝ), 0 ≤ y → y ≤ ((conn (W (m - 1)).finish (W m).start).length : ℝ) →
-      R.1.2 (((idx m + k : ℤ) : ℝ) + y) = (T m : ℝ) / (D : ℝ)) ∧
+      R.val.2 (((idx m + k : ℤ) : ℝ) + y) = (T m : ℝ) / (D : ℝ)) ∧
     (∀ (m : ℤ) (y : ℝ), 0 ≤ y → y ≤ ((W m).length : ℝ) →
-      R.1.2 (((idx m + ((conn (W (m - 1)).finish (W m).start).length : ℤ) + k : ℤ) : ℝ) + y) = θ m y
+      R.val.2 (((idx m + ((conn (W (m - 1)).finish (W m).start).length : ℤ) + k : ℤ) : ℝ) + y) =
+          θ m y
       / (D : ℝ))
 
 /-- The realization relation: at a world where the localized walks are the unlocalized ones (`hy`),
@@ -92,11 +93,11 @@ theorem realization (π : RoadPair P g n) (L : ℕ) (a : ℕ) (D : ℕ+) (tube :
       (∀ gm wm : ℤ, primaryNode π L ((a : ℝ) * rowSpacing g) (selectedEnd π L ((a : ℝ) * rowSpacing
       g) m x) x =
           some (gm, wm) →
-        w.start = (copyWalk π (longRoad g n) (completionWorld π L .primary x)).1.1 gm) ∧
+        w.start = (copyWalk π (longRoad g n) (completionWorld π L .primary x)).val.1 gm) ∧
       (∀ gm wm : ℤ, primaryNode π L ((a : ℝ) * rowSpacing g) (selectedEnd π L ((a : ℝ) * rowSpacing
       g) (m + 1) x) x =
           some (gm, wm) →
-        w.finish = (copyWalk π (longRoad g n) (completionWorld π L .primary x)).1.1 gm))
+        w.finish = (copyWalk π (longRoad g n) (completionWorld π L .primary x)).val.1 gm))
     (ht : ∀ (m : ℤ) (w : AnyWalk), blockWalk π L ((a : ℝ) * rowSpacing g) m x = some w →
       ContinuousOn (walkClock g n (selectedEnd π L ((a : ℝ) * rowSpacing g) m x : ℝ)
         (selectedEnd π L ((a : ℝ) * rowSpacing g) (m + 1) x : ℝ) w) (Icc (0 : ℝ) (w.length : ℝ)) ∧
@@ -111,9 +112,9 @@ theorem realization (π : RoadPair P g n) (L : ℕ) (a : ℕ) (D : ℕ+) (tube :
     ∃ (k : ℤ) (idx : ℤ → ℤ), idx 0 = 0 ∧
       ∀ m : ℤ, ∃ w : AnyWalk, blockWalk π L ((a : ℝ) * rowSpacing g) m x = some w ∧
         idx (m + 1) = idx m + (w.length : ℤ) ∧
-        (∀ i : ℕ, i ≤ w.length → R.1.1 (idx m + (i : ℤ) + k) = w.2.2.getVert i) ∧
+        (∀ i : ℕ, i ≤ w.length → R.val.1 (idx m + (i : ℤ) + k) = w.2.2.getVert i) ∧
         ∀ y : ℝ, 0 ≤ y → y ≤ (w.length : ℝ) →
-          R.1.2 (((idx m + k : ℤ) : ℝ) + y) =
+          R.val.2 (((idx m + k : ℤ) : ℝ) + y) =
             walkClock g n (selectedEnd π L ((a : ℝ) * rowSpacing g) m x : ℝ)
               (selectedEnd π L ((a : ℝ) * rowSpacing g) (m + 1) x : ℝ) w y / (D : ℝ) := by
   obtain ⟨k, idx, W, T, θ, good, hidx0, hT, hgood, hW1, -, hidx, -, hvW, -, htW⟩ := hD

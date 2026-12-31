@@ -52,7 +52,7 @@ theorem regularizedGlobalMildField_R1_and_mild
       MemLp (fun x : Vec3 => u (x, t)) 2 volume,
       Continuous (fun t : Set.Ici (0 : ℝ) =>
         realVectorL2OfCoordinateFunction
-          (fun x : Vec3 => u (x, t.1)) (hSlice t.1 t.2)) ∧
+          (fun x : Vec3 => u (x, t.val)) (hSlice t.val t.property)) ∧
       (fun x : Vec3 => u (x, 0)) =ᵐ[volume]
         realVectorL2Representative b ∧
       (∀ t : ℝ, 0 ≤ t → CKN.IsWeakDivFreeL2
@@ -78,12 +78,12 @@ theorem regularizedGlobalMildField_R1_and_mild
         (regularizedGlobalMildCurve ρ ε hε b hb t)
   refine ⟨hSlice, ?_, ?_, ?_, ?_⟩
   · have hcont : Continuous (fun t : Set.Ici (0 : ℝ) =>
-        regularizedGlobalMildCurve ρ ε hε b hb t.1) :=
+        regularizedGlobalMildCurve ρ ε hε b hb t.val) :=
       (regularizedGlobalMildCurve_continuous ρ ε hε b hb).comp
-        continuous_subtype_val
+        continuous_subtypeVal
     convert hcont using 1
     funext t
-    exact hRep t.1 t.2
+    exact hRep t.val t.property
   · change realVectorL2Representative
       (regularizedGlobalMildCurve ρ ε hε b hb 0) =ᵐ[volume]
       realVectorL2Representative b
@@ -109,7 +109,7 @@ theorem regUniformMollifiedInitial_globalR1
       MemLp (fun x : Vec3 => u (x, t)) 2 volume,
       Continuous (fun t : Set.Ici (0 : ℝ) =>
         realVectorL2OfCoordinateFunction
-          (fun x : Vec3 => u (x, t.1)) (hSlice t.1 t.2)) ∧
+          (fun x : Vec3 => u (x, t.val)) (hSlice t.val t.property)) ∧
       (fun x : Vec3 => u (x, 0)) =ᵐ[volume]
         regUniformMollifiedInitial ρ ε hε a ∧
       ∀ t : ℝ, 0 ≤ t → CKN.IsWeakDivFreeL2

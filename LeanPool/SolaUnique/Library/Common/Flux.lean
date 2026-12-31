@@ -127,7 +127,8 @@ theorem memLp_flux {n : ℕ} {μ : Measure (Fin n → ℝ)} {p : ℝ} (hp : 1 < 
     aestronglyMeasurable_comp_of_caratheodory ha1 ha2
       ((PiLp.continuous_ofLp 2 _).comp_aestronglyMeasurable hg.aestronglyMeasurable)
   have hpow : MemLp (fun x => ‖g x‖ ^ (p - 1)) (ENNReal.ofReal (p / (p - 1))) μ := by
-    have h := hg.norm_rpow_div (ENNReal.ofReal (p - 1))
+    have h := hg.norm_rpow_div (q := ENNReal.ofReal (p - 1))
+      (.inr (ENNReal.ofReal_pos.2 (by linarith)).ne') ENNReal.ofReal_ne_top
     rwa [ENNReal.toReal_ofReal (by linarith), ← ENNReal.ofReal_div_of_pos (by linarith)] at h
   have hB : MemLp (fun x => Λ * (k₀ x + ‖g x‖ ^ (p - 1))) (ENNReal.ofReal (p / (p - 1))) μ :=
     (hk₀.add hpow).const_mul Λ
@@ -340,7 +341,7 @@ theorem integral_dot_nonpos_of_jet {n : ℕ} {Q : TopologicalSpace.Opens (Fin n 
     PLaplace.continuous_dot.comp_aestronglyMeasurable
       (hBL.aestronglyMeasurable.prodMk hΨL.aestronglyMeasurable)
   have hIL : Integrable (fun x => dot (B x) (Ψ x)) (volume.restrict (cthickening (δ / 2) K)) := by
-    rw [← memLp_one_iff_integrable, memLp_iff]
+    rw [← memLp_one_iff_integrable, memLp_iff_eLpNorm_of_ne_zero one_ne_zero]
     calc eLpNorm (fun x => dot (B x) (Ψ x)) 1 (volume.restrict (cthickening (δ / 2) K))
         ≤ _ := PLaplace.eLpNorm_dot_le hBL.aestronglyMeasurable hΨL.aestronglyMeasurable
       _ < ⊤ := ENNReal.mul_lt_top (ENNReal.mul_lt_top ENNReal.coe_lt_top hBL.eLpNorm_lt_top)
@@ -427,7 +428,8 @@ theorem memLp_flux_on_compact {n : ℕ} {Q : TopologicalSpace.Opens (Fin n → �
   have hBm : AEStronglyMeasurable (fun x => b x (G x)) (volume.restrict L) :=
     aestronglyMeasurable_flux_of_aeContinuous (fun z => (hbm z).mono_measure hμ) (ae_mono hμ hbc)
       hGL.aestronglyMeasurable
-  have hg := hGL.norm_rpow_div (ENNReal.ofReal (p - 1))
+  have hg := hGL.norm_rpow_div (q := ENNReal.ofReal (p - 1))
+    (.inr (ENNReal.ofReal_pos.2 (by linarith)).ne') ENNReal.ofReal_ne_top
   rw [hq, ENNReal.toReal_ofReal (by linarith)] at hg
   refine (hg.const_mul (Λ * Real.sqrt n ^ (p - 1))).mono' hBm ?_
   filter_upwards [ae_mono hμ hbs] with x hx
@@ -526,6 +528,8 @@ theorem memLp_shiftFlux {n : ℕ} {B : TopologicalSpace.Opens (Fin n → ℝ)} {
     MemLp (fun x => b x (F0 x + (EuclideanSpace.equiv (Fin n) ℝ) (w.grad x)))
       (ENNReal.ofReal (p / (p - 1))) (volume.restrict (B : Set (Fin n → ℝ))) := by
   have hG := hF0.add (PLaplace.memLp_gradField w)
+  refine (memLp_iff_eLpNorm_of_pos
+    (ENNReal.ofReal_pos.2 (div_pos (by linarith) (by linarith)))).2 ?_
   exact (eLpNorm_flux_le hb hΛ subset_rfl hG.aestronglyMeasurable).trans_lt
     (ENNReal.mul_lt_top ENNReal.ofReal_lt_top
       (ENNReal.rpow_lt_top_of_nonneg (by linarith) hG.eLpNorm_ne_top))

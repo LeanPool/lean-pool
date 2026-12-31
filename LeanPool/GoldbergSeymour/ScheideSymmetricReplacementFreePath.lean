@@ -261,7 +261,7 @@ private theorem helper_husedSub_369.{u_1, u_2} :
                 congr 1
                 exact Fin.ext hjlast
               _ = R.f1 := R.replacement_last_edges.1
-          have hdc : d.1 = c := Option.some.inj ((hedge ▸ hf1D).symm.trans hc)
+          have hdc : d.val = c := Option.some.inj ((hedge ▸ hf1D).symm.trans hc)
           simp [hdc]
         · have hedge : R.replacementTree.edge j = R.f2 := by
             calc
@@ -272,7 +272,7 @@ private theorem helper_husedSub_369.{u_1, u_2} :
                 congr 1
                 exact Fin.ext hjlast
               _ = R.f2 := R.replacement_last_edges.2
-          have hdc : d.1 = c := Option.some.inj ((hedge ▸ hf2D).symm.trans hc)
+          have hdc : d.val = c := Option.some.inj ((hedge ▸ hf2D).symm.trans hc)
           simp [hdc]
 
 private theorem helper_originalEdgeFixed_487.{u_1, u_2} :
@@ -363,10 +363,10 @@ private theorem helper_hused_518.{u_1, u_2} :
       retainedBlockColors hbaseCard hallBlockCard hretainedBlockCard husedSub
   refine (Finset.card_le_card husedSub).trans ?_
   calc
-    (baseColors ∪ (retainedBlockColors ∪ {d.1})).card ≤
-        baseColors.card + (retainedBlockColors ∪ {d.1}).card :=
+    (baseColors ∪ (retainedBlockColors ∪ {d.val})).card ≤
+        baseColors.card + (retainedBlockColors ∪ {d.val}).card :=
       Finset.card_union_le _ _
-    _ ≤ baseColors.card + (retainedBlockColors.card + ({d.1} : Finset (Fin k)).card) :=
+    _ ≤ baseColors.card + (retainedBlockColors.card + ({d.val} : Finset (Fin k)).card) :=
       Nat.add_le_add_left (Finset.card_union_le _ _) _
     _ ≤ (C.p - 2) + ((C.s - 1) + 1) := by
       rw [hretainedBlockCard]
@@ -480,9 +480,9 @@ private theorem helper_continuation_495.{u_1, u_2} :
     dsimp [retainedBlockColors]
     rw [Finset.card_erase_of_mem hgammaAll, hallBlockCard]
   have hglobal : GlobalMaximumTriple G k e0 phi T := C.globally_maximum
-  have hdeltaUnusedOriginal : d.1 ∉ TreeUsedColors phi T := by
+  have hdeltaUnusedOriginal : d.val ∉ TreeUsedColors phi T := by
     have hu := (ScheideGlobalMaximumUnused G k e0 phi T hglobal).1
-    exact fun hd => (Finset.disjoint_left.mp hu) d.2 hd
+    exact fun hd => (Finset.disjoint_left.mp hu) d.property hd
   have heffect := ScheideDefectiveSwitchEffect G k e0 phi T C D d
   dsimp [phiD, gamma] at heffect
   have originalEdgeFixed : ∀ (q : ℕ) (hq : q < T.length), 1 ≤ q →
@@ -490,14 +490,14 @@ private theorem helper_continuation_495.{u_1, u_2} :
     exact @helper_originalEdgeFixed_487 V E inferInstance inferInstance inferInstance
         inferInstance G k e0 phi T C D d R hr hp hlength hreplacementLength hXcard htreeD
         hbaseIndexPos hdeltaUnusedOriginal heffect
-  have hf1D : phiD R.f1 = some d.1 := by
+  have hf1D : phiD R.f1 = some d.val := by
     have hf := ScheideReplacementPairFixed G k e0 phi T C D d R R.f1
       (Or.inl (by
         change R.u1 ∈ G.ends R.f1
         rw [R.f1_ends]
         simp []))
     simpa [phiD, gamma] using hf.trans R.f1_color
-  have hf2D : phiD R.f2 = some d.1 := by
+  have hf2D : phiD R.f2 = some d.val := by
     have hf := ScheideReplacementPairFixed G k e0 phi T C D d R R.f2
       (Or.inr (by
         change R.u2 ∈ G.ends R.f2
@@ -505,7 +505,7 @@ private theorem helper_continuation_495.{u_1, u_2} :
         simp []))
     simpa [phiD, gamma] using hf.trans R.f2_color
   have husedSub : TreeUsedColors phiD R.replacementTree ⊆
-      baseColors ∪ (retainedBlockColors ∪ {d.1}) := by
+      baseColors ∪ (retainedBlockColors ∪ {d.val}) := by
     exact @helper_husedSub_369 V E inferInstance inferInstance inferInstance inferInstance G k e0
         phi T C D d R hr hs hp hlength hreplacementLength hXcard htreeD hbaseIndexPos
         hbaseColorSpec hallBlockCard originalEdgeFixed hf1D hf2D
@@ -528,11 +528,11 @@ private theorem helper_continuation_495.{u_1, u_2} :
     exact Finset.mem_biUnion.mpr ⟨v, hvXd, hbetaMissing⟩
   have hbetaFree : beta ∈ TreeFreeColors phiD R.replacementTree := by
     exact Finset.mem_sdiff.mpr ⟨hbetaTreeMissing, hbetaUnused⟩
-  have hdeltaUsed : d.1 ∈ TreeUsedColors phiD R.replacementTree := by
+  have hdeltaUsed : d.val ∈ TreeUsedColors phiD R.replacementTree := by
     exact @helper_hdeltaUsed_546 V E inferInstance inferInstance inferInstance inferInstance G k
         e0 phi T C D d R hr hs hp hlength hreplacementLength hXcard htreeD hbaseIndexPos
         hallBlockCard hf2D
-  have hbetaDelta : beta ≠ d.1 := by
+  have hbetaDelta : beta ≠ d.val := by
     intro h
     exact hbetaUnused (h ▸ hdeltaUsed)
   have hboundary :=
@@ -582,7 +582,7 @@ theorem ScheideSymmetricReplacementFreePath {V E : Type*}
     (d : {delta // delta ∈ DefectiveColors G phi (TreeSequenceVertexSet T)})
     (R : ScheideReplacementData G k e0 phi T C D d) :
     let gamma := C.gamma (D.gammaIndex d)
-    let phiD := TwoColorComponentSwap G phi gamma d.1 (Sum.inl (D.v0 d))
+    let phiD := TwoColorComponentSwap G phi gamma d.val (Sum.inl (D.v0 d))
     ∃ (beta : Fin k) (v z : V) (p :
       (TwoColorIncidenceGraph G phiD gamma beta).Walk (Sum.inl v) (Sum.inl z)),
     v ∈
@@ -591,12 +591,12 @@ theorem ScheideSymmetricReplacementFreePath {V E : Type*}
       beta ∈ MissingColors G phiD v ∧
         beta ∈ MissingColors G phi v ∧
           beta ∈ TreeFreeColors phiD R.replacementTree ∧
-            beta ≠ d.1 ∧
+            beta ≠ d.val ∧
               beta ≠ gamma ∧
                 ScheideDefectiveChainPath R.replacementTree phiD gamma beta v z p := by
   classical
   let gamma := C.gamma (D.gammaIndex d)
-  let phiD := TwoColorComponentSwap G phi gamma d.1 (Sum.inl (D.v0 d))
+  let phiD := TwoColorComponentSwap G phi gamma d.val (Sum.inl (D.v0 d))
   let X := TreeSequenceVertexSet T
   let Xd := TreeSequenceVertexSet R.replacementTree
   let r := D.gammaIndex d

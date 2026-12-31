@@ -60,8 +60,8 @@ theorem markerReadout_mono (F : Frame D hr Dm bw j₀) (hq : 1 < D.q) (hΛ : 128
   have hg : (0 : ℝ) ≤ F.markerGain false := by
     simp only [Frame.markerGain, Bool.false_eq_true, ite_false]; exact zero_le_one
   have hσ : ∀ c : CompIn F.G'.comps, 0 < F.G'.mass F.law c / F.G'.marker F.law c ^ 2 := fun c =>
-    div_pos (Construction.Preservation.Buffer.birth_compMass_pos hq hΛ F.law c.1)
-      (pow_pos (Construction.Preservation.Buffer.birth_compMarker_pos hq hΛ F.law c.1) 2)
+    div_pos (Construction.Preservation.Buffer.birth_compMass_pos hq hΛ F.law c.val)
+      (pow_pos (Construction.Preservation.Buffer.birth_compMarker_pos hq hΛ F.law c.val) 2)
   refine mul_le_mul_of_nonneg_right ?_ (CoupledEnergy.Variational.massNormSq_nonneg _ _ hσ _)
   exact pow_le_pow_left₀ (mul_nonneg h0 hg) (mul_le_mul_of_nonneg_right h hg) 2
 
@@ -96,7 +96,7 @@ theorem termInnerMarkerAt_of_ctx (hΛ128 : 128 ≤ A.Λ) (hV : A.Valid) (hM1 : 1
     have h1 := c.succ.2.2.1
     rw [hlev] at h1
     exact h1.subset
-  have hmark : ∀ v : CompIn c.Gt'.comps, (compMarker c.D.q c.D.Λ c.lawT v.1)⁻¹ ≤ 1 := by
+  have hmark : ∀ v : CompIn c.Gt'.comps, (compMarker c.D.q c.D.Λ c.lawT v.val)⁻¹ ≤ 1 := by
     intro v
     simp only [compMarker, c.law.2.2.2.1, neg_zero, Real.rpow_zero, Finset.prod_const_one, inv_one,
       le_refl]
@@ -150,14 +150,14 @@ theorem termY0_eq_trace (kc : ℕ) :
       (fun v => truncTo (kc + 2 * A.pT) (c.Pterm (fun v => c.V v c.aM) v)) := by
   funext v'
   unfold termY0 terminalTrace
-  by_cases hv : v'.1 ∈ c.Gw.comps
+  by_cases hv : v'.val ∈ c.Gw.comps
   · simp only [hv, dite_true, c.trace.1 v' hv]
   · simp only [hv, dite_false, c.trace.2 v' hv, truncTo_zero]
 
 /-- The retained masses of the old components are the weak masses. -/
-theorem termRetained_mass (v' : CompIn (c.Gt'.retained M 1 A.RT).comps) (hv : v'.1 ∈ c.Gw.comps) :
-    (c.Gt'.retained M 1 A.RT).mass c.lawT v' = c.Gw.mass c.lawW ⟨v'.1, hv⟩ := by
-  have hb : v'.1.births = [] := c.weak.2.2.2.2.1 ⟨v'.1, hv⟩
+theorem termRetained_mass (v' : CompIn (c.Gt'.retained M 1 A.RT).comps) (hv : v'.val ∈ c.Gw.comps) :
+    (c.Gt'.retained M 1 A.RT).mass c.lawT v' = c.Gw.mass c.lawW ⟨v'.val, hv⟩ := by
+  have hb : v'.val.births = [] := c.weak.2.2.2.2.1 ⟨v'.val, hv⟩
   simp only [GenStage.mass, compMass, hb, List.map_nil, List.prod_nil, mul_one]
   rw [c.law.1]
 
@@ -175,7 +175,7 @@ theorem termInnerInitialAt_of_ctx (hΛ128 : 128 ≤ A.Λ) (kc : ℕ)
   have hΛD : 128 ≤ c.D.Λ := hDΛ ▸ hΛ128
   have hq1 : 1 < c.D.q := hDq ▸ X.hq.1
   have hpos : ∀ v, 0 < c.Gw.mass c.lawW v := fun v =>
-    Construction.Preservation.Buffer.birth_compMass_pos hq1 hΛD c.lawW v.1
+    Construction.Preservation.Buffer.birth_compMass_pos hq1 hΛD c.lawW v.val
   have h1 : (termFrame c kc yom).initialNorm =
       weightedNorm (rhoEnh c.D cr M) ((c.Gt'.retained M 1 A.RT).mass c.lawT) (fun _ => 1)
         (terminalTrace c.Gw (c.Gt'.retained M 1 A.RT)
@@ -252,17 +252,17 @@ variable {X : TermConstruction} {A : TermArgs X} {Kout sXT sZT Kw Lt : ℕ} {nW 
 /-- The kernel-lifted edge inputs of the terminal context: the paired smoothing of the truncations
 of `Z` to the order `k_c + 2p_T + D_t - 1`. -/
 def terminalEdgeInputs (kc : ℕ) : ∀ v u (_ : c.Gt'.fam.Γ v u), ℝ →
-    TorusHk (kc + 2 * A.pT + A.Dt - 1) (ScalarH u.1.root) :=
+    TorusHk (kc + 2 * A.pT + A.Dt - 1) (ScalarH u.val.root) :=
   kernelLiftYom (A.Pt c.D Cw cr M) (A.Kw_ c.D M nW) (A.Kn_ c.D M cr) A.hφ₀ c.Gt'
     (c.Gt'.retained M 1 A.RT) (kc + 2 * A.pT)
     (fun u t => truncTo (kc + 2 * A.pT + A.Dt - 1) (c.Z u t))
 
 /-- The retained components of the stage are the components of the retained stage. -/
 theorem mem_retained (u : CompIn c.Gt'.comps) :
-    IsRetained M 1 A.RT u.1 ↔ u.1 ∈ (c.Gt'.retained M 1 A.RT).comps := by
+    IsRetained M 1 A.RT u.val ↔ u.val ∈ (c.Gt'.retained M 1 A.RT).comps := by
   unfold GenStage.retained GenStage.restrict
   simp only [Finset.mem_filter]
-  exact ⟨fun h => ⟨u.2, h⟩, fun h => h.2⟩
+  exact ⟨fun h => ⟨u.property, h⟩, fun h => h.2⟩
 
 /-- **The identification at the terminal context**, from the order floor. -/
 theorem termInnerIdentAt_of_orders (x : TermResAux c) (kc : ℕ) (hV : A.Valid)
@@ -272,19 +272,19 @@ theorem termInnerIdentAt_of_orders (x : TermResAux c) (kc : ℕ) (hV : A.Valid)
   have hφc : HasCompactSupport A.φ₀ := Construction.KernelDefect.kd_hasCompactSupport hφ.2.2.2
   refine ⟨terminalEdgeInputs c kc, ?_, ?_⟩
   · intro v u γ hu
-    have hu' : u.1 ∈ (c.Gt'.retained M 1 A.RT).comps := (mem_retained c u).1 hu
-    have hmem : (⟨u.1, hu'⟩ : CompIn (c.Gt'.retained M 1 A.RT).comps) = ⟨u.1, Finset.mem_filter.2
-      ⟨u.2, hu⟩⟩ := rfl
-    filter_upwards [c.sol.2.2.1 ⟨u.1, hu'⟩] with s hs
+    have hu' : u.val ∈ (c.Gt'.retained M 1 A.RT).comps := (mem_retained c u).1 hu
+    have hmem : (⟨u.val, hu'⟩ : CompIn (c.Gt'.retained M 1 A.RT).comps) =
+        ⟨u.val, Finset.mem_filter.2 ⟨u.property, hu⟩⟩ := rfl
+    filter_upwards [c.sol.2.2.1 ⟨u.val, hu'⟩] with s hs
     have hv := kernelLiftYom_val (A.Pt c.D Cw cr M) (A.Kw_ c.D M nW) (A.Kn_ c.D M cr) A.hφ₀ c.Gt'
       (c.Gt'.retained M 1 A.RT) (kc + 2 * A.pT)
       (fun u t => truncTo (kc + 2 * A.pT + A.Dt - 1) (c.Z u t)) v u γ hu' s
-    have e1 : (truncTo (kc + 2 * A.pT + A.Dt - 1) (c.Z ⟨u.1, hu'⟩ s)).val
-        (valueIndex2 (kc + 2 * A.pT + A.Dt - 1)) = (c.Z ⟨u.1, hu'⟩ s).val (valueIndex2 (A.Khat
+    have e1 : (truncTo (kc + 2 * A.pT + A.Dt - 1) (c.Z ⟨u.val, hu'⟩ s)).val
+        (valueIndex2 (kc + 2 * A.pT + A.Dt - 1)) = (c.Z ⟨u.val, hu'⟩ s).val (valueIndex2 (A.Khat
           Kout)) :=
       truncTo_val (by omega) _
-    have e2 : (termYw c kc ⟨u.1, hu'⟩ s).val (valueIndex2 (kc + 2 * A.pT + 1)) =
-        (c.Z ⟨u.1, hu'⟩ s).val (valueIndex2 (A.Khat Kout)) := by
+    have e2 : (termYw c kc ⟨u.val, hu'⟩ s).val (valueIndex2 (kc + 2 * A.pT + 1)) =
+        (c.Z ⟨u.val, hu'⟩ s).val (valueIndex2 (A.Khat Kout)) := by
       unfold termYw
       rw [truncTo_val (by omega)]
       exact congrArg (fun Z => Z.val (valueIndex2 (A.Khat Kout))) hs
@@ -307,13 +307,13 @@ theorem termInnerIdentAt_of_orders (x : TermResAux c) (kc : ℕ) (hV : A.Valid)
       have hv := kernelLiftYom_val (A.Pt c.D Cw cr M) (A.Kw_ c.D M nW) (A.Kn_ c.D M cr) A.hφ₀ c.Gt'
         (c.Gt'.retained M 1 A.RT) (kc + 2 * A.pT)
         (fun u t => truncTo (kc + 2 * A.pT + A.Dt - 1) (c.Z u t)) v u γ hu t
-      have e1 : (truncTo (kc + 2 * A.pT + A.Dt - 1) (c.Z ⟨u.1, hu⟩ t)).val
-          (valueIndex2 (kc + 2 * A.pT + A.Dt - 1)) = (c.Z ⟨u.1, hu⟩ t).val (valueIndex2 (A.Khat
+      have e1 : (truncTo (kc + 2 * A.pT + A.Dt - 1) (c.Z ⟨u.val, hu⟩ t)).val
+          (valueIndex2 (kc + 2 * A.pT + A.Dt - 1)) = (c.Z ⟨u.val, hu⟩ t).val (valueIndex2 (A.Khat
             Kout)) :=
         truncTo_val (by omega) _
-      have e2 : (truncTo (kc + 2 * A.pT + 1) (c.Z ⟨u.1, hu⟩ t)).val (valueIndex2 (kc + 2 * A.pT +
+      have e2 : (truncTo (kc + 2 * A.pT + 1) (c.Z ⟨u.val, hu⟩ t)).val (valueIndex2 (kc + 2 * A.pT +
         1)) =
-          (c.Z ⟨u.1, hu⟩ t).val (valueIndex2 (A.Khat Kout)) := truncTo_val (by omega) _
+          (c.Z ⟨u.val, hu⟩ t).val (valueIndex2 (A.Khat Kout)) := truncTo_val (by omega) _
       change (kernelLiftYom _ _ _ A.hφ₀ _ _ _ _ v u γ t).val _ = _
       rw [hv, e1, e2]
 
@@ -357,13 +357,13 @@ open scoped Classical in
 theorem fresh_kernel_entry_le_gen (F : Frame D hr Dm bw j₀) (l : ℕ) (A : ℝ)
     (P : F.KernelOp)
     (hC : P.C = fun (v u : CompIn F.G'.comps) (_ : F.G'.fam.Γ v u) =>
-      ContinuousLinearMap.id ℝ (hr u.1.root))
+      ContinuousLinearMap.id ℝ (hr u.val.root))
     (hc : ∀ d, d + 2 ≤ Dm → 0 ≤ P.c d)
     (hprice : ∀ v u (γ : F.G'.fam.Γ v u),
       (∑ d : ↥(Finset.Icc 2 Dm),
         ((coefficientSeminorm (rhoEnh D F.cr F.m) F.k F.tp F.tf
-          (F.G'.physCoeff v u γ d.1)).toReal * P.c (d.1 - 2)) /
-          (D.κ (F.m - 1) * P.r v u γ ^ (d.1 - 2))) ≤
+          (F.G'.physCoeff v u γ d.val)).toReal * P.c (d.val - 2)) /
+          (D.κ (F.m - 1) * P.r v u γ ^ (d.val - 2))) ≤
         A * (‖(F.G'.fam.identity v u γ).map‖ * (F.G'.fam.identity v u γ).record.size *
           constituentPrice (F.G'.fam.identity v u γ).record))
     (v u : CompIn F.G'.comps) :
@@ -384,8 +384,8 @@ theorem fresh_kernel_entry_le_gen (F : Frame D hr Dm bw j₀) (l : ℕ) (A : ℝ
     intro γ _
     have hn : 0 ≤ ∑ d : ↥(Finset.Icc 2 Dm),
         ((coefficientSeminorm (rhoEnh D F.cr F.m) F.k F.tp F.tf
-          (F.G'.physCoeff v u γ d.1)).toReal * P.c (d.1 - 2)) /
-          (D.κ (F.m - 1) * P.r v u γ ^ (d.1 - 2)) := by
+          (F.G'.physCoeff v u γ d.val)).toReal * P.c (d.val - 2)) /
+          (D.κ (F.m - 1) * P.r v u γ ^ (d.val - 2)) := by
       apply Finset.sum_nonneg
       intro d _
       exact div_nonneg (mul_nonneg ENNReal.toReal_nonneg (hc _ (by
@@ -415,22 +415,22 @@ theorem fresh_prefix_price_of_actual_gen (F : Frame D hr Dm bw j₀)
     (hledger : markedLedger (F.G.mass F.law) (F.G.marker F.law) F.G.fam ≤ S)
     (l : ℕ) (hl : 1 ≤ l) (P : F.KernelOp)
     (hB : P.B = fun (v u : CompIn F.G'.comps) (γ : F.G'.fam.Γ v u)
-      (d : ↥(Finset.Icc 2 Dm)) => F.G'.physCoeff v u γ d.1)
+      (d : ↥(Finset.Icc 2 Dm)) => F.G'.physCoeff v u γ d.val)
     (hC : P.C = fun (v u : CompIn F.G'.comps) (_ : F.G'.fam.Γ v u) =>
-      ContinuousLinearMap.id ℝ (hr u.1.root))
+      ContinuousLinearMap.id ℝ (hr u.val.root))
     (hπ : P.π = fun v => F.G'.mass F.law v / F.G'.marker F.law v ^ 2)
     (hc : ∀ d, d + 2 ≤ Dm → 0 ≤ P.c d) (hθ : 0 ≤ P.θ)
     (hprice : ∀ v u (γ : F.G'.fam.Γ v u),
       (∑ d : ↥(Finset.Icc 2 Dm),
         ((coefficientSeminorm (rhoEnh D F.cr F.m) F.k F.tp F.tf
-          (F.G'.physCoeff v u γ d.1)).toReal * P.c (d.1 - 2)) /
-          (D.κ (F.m - 1) * P.r v u γ ^ (d.1 - 2))) ≤
+          (F.G'.physCoeff v u γ d.val)).toReal * P.c (d.val - 2)) /
+          (D.κ (F.m - 1) * P.r v u γ ^ (d.val - 2))) ≤
         A * (‖(F.G'.fam.identity v u γ).map‖ * (F.G'.fam.identity v u γ).record.size *
           constituentPrice (F.G'.fam.identity v u γ).record))
-    (hy : ∀ v u (γ : F.G'.fam.Γ v u) (hu : IsRetained F.m F.H F.J u.1),
+    (hy : ∀ v u (γ : F.G'.fam.Γ v u) (hu : IsRetained F.m F.H F.J u.val),
       ∀ᵐ t ∂volume.restrict (Set.Icc F.tp F.tf),
         (F.yom v u γ t).val (valueIndex2 (F.k + Dm - 1)) =
-          P.S v u γ t ((F.Yw ⟨u.1, Finset.mem_filter.2 ⟨u.2, hu⟩⟩ t).val
+          P.S v u γ t ((F.Yw ⟨u.val, Finset.mem_filter.2 ⟨u.property, hu⟩⟩ t).val
             (valueIndex2 (F.k + 1)))) :
     FreshPrefixPriceStatement F l (freshPrefixConstantGen Cw A Rl Mn) := by
   classical
@@ -447,9 +447,9 @@ theorem fresh_prefix_price_of_actual_gen (F : Frame D hr Dm bw j₀)
       F.lengthExponent l := by rw [Frame.lengthExponent, hθ₁, hθ₂]
   rw [hm, hexp] at hrecords
   have hπpos (v : CompIn F.G'.comps) : 0 < F.G'.mass F.law v :=
-    Buffer.birth_compMass_pos hq hΛ F.law v.1
+    Buffer.birth_compMass_pos hq hΛ F.law v.val
   have hmarkpos (v : CompIn F.G'.comps) : 0 < F.G'.marker F.law v :=
-    Buffer.birth_compMarker_pos hq hΛ F.law v.1
+    Buffer.birth_compMarker_pos hq hΛ F.law v.val
   have hsum (v u : CompIn F.G'.comps) :
       (∑ γ, if Q ⟨v, u, γ⟩ then identityPrice F.G'
         (ledgerDiagonal D.q D.Λ F.law true) ⟨v, u, γ⟩ else 0) =
@@ -706,16 +706,16 @@ theorem termCtx_physCoeff (x : TermResAux c) (hcert : c.Gt'.IsContextCertified k
   obtain ⟨hα, hq, hΛD, hζD, -, hband, hterm⟩ := c.data
   have hΛ1 : 1 ≤ c.D.Λ := by rw [hΛD]; omega
   have hlevW : c.Gw.level = M := c.weak.2.2.1
-  have hbirth : ∀ w : CompIn c.Gw.comps, w.1.births = [] := c.weak.2.2.2.2.1
+  have hbirth : ∀ w : CompIn c.Gw.comps, w.val.births = [] := c.weak.2.2.2.2.1
   have hlev : c.Gt'.level = M - 1 := by rw [c.succ.2.1, hlevW]
-  have hres : ∀ w : CompIn c.Gt'.comps, 0 ≤ compReserve kW w.1 := fun w =>
+  have hres : ∀ w : CompIn c.Gt'.comps, 0 ≤ compReserve kW w.val := fun w =>
     termReserve_nonneg x.reserve1
       (termGrade_le_one (fun u => by simp [compGrade, hbirth u]) c.succ w)
   have hnat := c.succ.2.2.2.1
   refine ⟨native_physCoeff_all_order_smooth hcert hST hnat (by rw [hlev]; omega)
     (by rw [hlev]; omega) hb
     (Construction.Stream.ocEpsilon_pos hΛ1) t t v u γ (hres v)
-    ((compReserve_le_one' kW v.1).trans (by norm_num)) n d t ⟨le_rfl, le_rfl⟩, ?_⟩
+    ((compReserve_le_one' kW v.val).trans (by norm_num)) n d t ⟨le_rfl, le_rfl⟩, ?_⟩
   exact Construction.Preservation.Buffer.native_physCoeff_periodic hnat hSH v u γ d t
 
 /-- **The readout of the omitted flux is smooth and periodic, from the certificate** (the first

@@ -52,7 +52,7 @@ def nomTube (frame : Plane ≃L[ℝ] (Fin 2 → ℝ)) (d : Plane) (a b : ℝ) : 
 
 /-- The edges meeting the tube of the nominal window (the set `E` of `AdmissibleRoad.locality`). -/
 def nomEdges (n : ℕ+) (frame : Plane ≃L[ℝ] (Fin 2 → ℝ)) (d : Plane) (a b : ℝ) : Set Edge :=
-  {e | ∃ x y : ℤ × ℤ, e.1 = s(x, y) ∧ ∃ t : unitInterval,
+  {e | ∃ x y : ℤ × ℤ, e.val = s(x, y) ∧ ∃ t : unitInterval,
     (1 / (n : ℝ)) • ((1 - (t : ℝ)) • toPlane x + (t : ℝ) • toPlane y) ∈ nomTube frame d a b}
 
 /-- A function measurable for the pullback sigma-algebra of `c` is constant on the fibres of `c`. -/
@@ -146,7 +146,7 @@ theorem midpoint_sub_le (g : RoadGeometry f) {a b : ℤ × ℤ} (h : grid.Adj a 
     _ = 1 / 2 := by field_simp
 
 /-- The midpoint of an edge written as `s(a, b)`. -/
-theorem edgeMidpoint_eq {e : Edge} {a b : ℤ × ℤ} (h : e.1 = s(a, b)) :
+theorem edgeMidpoint_eq {e : Edge} {a b : ℤ × ℤ} (h : e.val = s(a, b)) :
     edgeMidpoint e = midpoint ℝ (toPlane a) (toPlane b) := by
   unfold edgeMidpoint
   rw [h, Sym2.lift_mk]
@@ -160,10 +160,10 @@ Type}
     edgeMidpoint (Bridge.edgeShift c.shift e) ∈ copyTube g n c A B := by
   obtain ⟨a, b, hab, t, t', ht', hnorm⟩ := he
   have hadj : grid.Adj a b := by
-    have := e.2
+    have := e.property
     rw [hab] at this
     simpa using this
-  have hshift : (Bridge.edgeShift c.shift e).1 = s(a + c.shift, b + c.shift) := by
+  have hshift : (Bridge.edgeShift c.shift e).val = s(a + c.shift, b + c.shift) := by
     rw [Bridge.coe_edgeShift, hab]
     rfl
   rw [edgeMidpoint_eq hshift]
@@ -177,7 +177,7 @@ Type}
     simp only [copyNominal, toPlane_add', midpoint_eq_smul_add, invOf_eq_inv]
     module
   rw [hvec, map_add]
-  have h1 := midpoint_sub_le g hadj t.2.1 t.2.2 n hn
+  have h1 := midpoint_sub_le g hadj t.property.1 t.property.2 n hn
   linarith [norm_add_le (g.frame ((1 / (n : ℝ)) • (midpoint ℝ (toPlane a) (toPlane b) -
         ((1 - (t : ℝ)) • toPlane a + (t : ℝ) • toPlane b))))
     (g.frame ((1 / (n : ℝ)) • ((1 - (t : ℝ)) • toPlane a + (t : ℝ) • toPlane b) - t' • copyDirection
@@ -189,9 +189,9 @@ radius-eleven tube of the copy over that window. -/
 theorem walk_midpoint_mem (g : RoadGeometry f) (n : ℕ+) (hn : latticeConstant g ≤ n) {Λ : Type}
     (c : RoadCopy Λ) (w : ParametrizedWalk) {A B : ℝ} (hAB : A ≤ B)
     (htrack : ∀ u : ℝ, ‖g.frame ((1 / (n : ℝ)) • walkPoint w u - (1 / (n : ℝ)) • toPlane c.shift -
-      w.1.2 u • copyDirection g c)‖ ≤ (g.s : ℝ) / 1000)
+      w.val.2 u • copyDirection g c)‖ ≤ (g.s : ℝ) / 1000)
     {j : ℤ} (hj : j ∈ Finset.Ico ⌊cutParameter w A⌋ ⌈lastParameter w B⌉) :
-    midpoint ℝ (toPlane (w.1.1 j)) (toPlane (w.1.1 (j + 1))) ∈ copyTube g n c A B := by
+    midpoint ℝ (toPlane (w.val.1 j)) (toPlane (w.val.1 (j + 1))) ∈ copyTube g n c A B := by
   rw [Finset.mem_Ico] at hj
   obtain ⟨hj1, hj2⟩ := hj
   have hl : cutParameter w A ≤ lastParameter w B := cutParameter_le_lastParameter w hAB
@@ -207,24 +207,25 @@ theorem walk_midpoint_mem (g : RoadGeometry f) (n : ℕ+) (hn : latticeConstant 
     have h1 : (⌊cutParameter w A⌋ : ℝ) ≤ j := by exact_mod_cast hj1
     linarith [Int.lt_floor_add_one (cutParameter w A)]
   have hfl : ⌊u⌋ = j := Int.floor_eq_iff.mpr ⟨hju, hu1⟩
-  have hA : A ≤ w.1.2 u := by
+  have hA : A ≤ w.val.2 u := by
     have := clock_monotone w hlu
     rwa [clock_cutParameter] at this
-  have hB : w.1.2 u ≤ B := by
+  have hB : w.val.2 u ≤ B := by
     have := clock_monotone w hur
     rwa [clock_lastParameter] at this
-  refine ⟨w.1.2 u, ⟨hA, hB⟩, ?_⟩
-  have hadj : grid.Adj (w.1.1 j) (w.1.1 (j + 1)) := w.2.1 j
+  refine ⟨w.val.2 u, ⟨hA, hB⟩, ?_⟩
+  have hadj : grid.Adj (w.val.1 j) (w.val.1 (j + 1)) := w.property.1 j
   have hθ0 : 0 ≤ u - j := sub_nonneg.mpr hju
   have hθ1 : u - j ≤ 1 := by linarith
   have hwp : walkPoint w u =
-      (1 - (u - j)) • toPlane (w.1.1 j) + (u - j) • toPlane (w.1.1 (j + 1)) := by
+      (1 - (u - j)) • toPlane (w.val.1 j) + (u - j) • toPlane (w.val.1 (j + 1)) := by
     simp only [walkPoint, hfl]
-  have hvec : (1 / (n : ℝ)) • midpoint ℝ (toPlane (w.1.1 j)) (toPlane (w.1.1 (j + 1))) -
-      copyNominal g n c (w.1.2 u) =
-      (1 / (n : ℝ)) • (midpoint ℝ (toPlane (w.1.1 j)) (toPlane (w.1.1 (j + 1))) - walkPoint w u) +
+  have hvec : (1 / (n : ℝ)) • midpoint ℝ (toPlane (w.val.1 j)) (toPlane (w.val.1 (j + 1))) -
+      copyNominal g n c (w.val.2 u) =
+      (1 / (n : ℝ)) • (midpoint ℝ (toPlane (w.val.1 j)) (toPlane (w.val.1 (j + 1))) - walkPoint w u)
+          +
       ((1 / (n : ℝ)) • walkPoint w u - (1 / (n : ℝ)) • toPlane c.shift -
-        w.1.2 u • copyDirection g c) := by
+        w.val.2 u • copyDirection g c) := by
     simp only [copyNominal]
     module
   rw [hvec, map_add]
@@ -235,10 +236,11 @@ theorem walk_midpoint_mem (g : RoadGeometry f) (n : ℕ+) (hn : latticeConstant 
     have := (Rat.cast_lt (K := ℝ)).mpr g.s_lt
     simpa using this
   have hs0 : 0 < (g.s : ℝ) := Rat.cast_pos.mpr g.s_pos
-  linarith [norm_add_le (g.frame ((1 / (n : ℝ)) • (midpoint ℝ (toPlane (w.1.1 j)) (toPlane (w.1.1 (j
+  linarith [norm_add_le (g.frame ((1 / (n : ℝ)) • (midpoint ℝ (toPlane (w.val.1 j)) (toPlane
+      (w.val.1 (j
   + 1))) -
       walkPoint w u)))
-    (g.frame ((1 / (n : ℝ)) • walkPoint w u - (1 / (n : ℝ)) • toPlane c.shift - w.1.2 u •
+    (g.frame ((1 / (n : ℝ)) • walkPoint w u - (1 / (n : ℝ)) • toPlane c.shift - w.val.2 u •
     copyDirection g c))]
 
 variable {P : Measure Config} [IsProbabilityMeasure P]
@@ -300,17 +302,17 @@ window, and their window edges carry equal physical weights (given tracking of t
 theorem copyWalk_windowAgree {g : RoadGeometry f} {n : ℕ+} (hn : latticeConstant g ≤ n)
     (π : RoadPair P g n) {Λ : Type} (c : RoadCopy Λ) {A B : ℝ} (hAB : A < B) (x y : World π.U Λ)
     (htrack : ∀ u : ℝ, ‖g.frame ((1 / (n : ℝ)) • walkPoint (copyWalk π c x) u -
-      (1 / (n : ℝ)) • toPlane c.shift - (copyWalk π c x).1.2 u • copyDirection g c)‖ ≤ (g.s : ℝ) /
+      (1 / (n : ℝ)) • toPlane c.shift - (copyWalk π c x).val.2 u • copyDirection g c)‖ ≤ (g.s : ℝ) /
       1000) :
     ∃ κ : ℤ, WindowAgree (copyWalk π c x) (copyWalk π c (mergeWorld (copyTube g n c A B) x y)) x.1
       (mergeWorld (copyTube g n c A B) x y).1 A B κ := by
   refine windowAgree_of_record_eq hAB (copyWalk_record_eq hn π c hAB.le x y) ?_
   intro j hj
   have hmid := walk_midpoint_mem g n hn c (copyWalk π c x) hAB.le htrack hj
-  have hem : edgeMidpoint (⟨s((copyWalk π c x).1.1 j, (copyWalk π c x).1.1 (j + 1)),
-      (copyWalk π c x).2.1 j⟩ : Edge) ∈ copyTube g n c A B := by
-    rw [edgeMidpoint_eq (rfl : (⟨s((copyWalk π c x).1.1 j, (copyWalk π c x).1.1 (j + 1)),
-      (copyWalk π c x).2.1 j⟩ : Edge).1 = _)]
+  have hem : edgeMidpoint (⟨s((copyWalk π c x).val.1 j, (copyWalk π c x).val.1 (j + 1)),
+      (copyWalk π c x).property.1 j⟩ : Edge) ∈ copyTube g n c A B := by
+    rw [edgeMidpoint_eq (rfl : (⟨s((copyWalk π c x).val.1 j, (copyWalk π c x).val.1 (j + 1)),
+      (copyWalk π c x).property.1 j⟩ : Edge).val = _)]
     exact hmid
   simp [mergeWorld, hem]
 
@@ -320,7 +322,7 @@ theorem copyWalk_windowAgree {g : RoadGeometry f} {n : ℕ+} (hn : latticeConsta
 theorem copyWindow_local_of_tracking {g : RoadGeometry f} {n : ℕ+} (hn : latticeConstant g ≤ n)
     (π : RoadPair P g n) {Λ : Type} (c : RoadCopy Λ) (lo hi : ℝ) (x y : World π.U Λ)
     (htrack : ∀ u : ℝ, ‖g.frame ((1 / (n : ℝ)) • walkPoint (copyWalk π c x) u -
-      (1 / (n : ℝ)) • toPlane c.shift - (copyWalk π c x).1.2 u • copyDirection g c)‖ ≤ (g.s : ℝ) /
+      (1 / (n : ℝ)) • toPlane c.shift - (copyWalk π c x).val.2 u • copyDirection g c)‖ ≤ (g.s : ℝ) /
       1000) :
     (∀ (i : ℤ) (j : ℕ), lo ≤ (i : ℝ) → (i : ℝ) + j ≤ hi →
       copyForward π c (mergeWorld (copyTube g n c (lo - 1) (hi + 1)) x y) i j = copyForward π c x i

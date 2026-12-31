@@ -49,8 +49,8 @@ theorem exists_half_nbhd {Δ : Set S} (hΔ : IsClosedDisc Δ)
   have hbd := disc_boundary Δ φ
   rw [hbd] at hp ⊢
   obtain ⟨c, hc, rfl⟩ := hp
-  let f : ClosedUnitDisc → S := fun x => (φ x).1
-  have hf : Continuous f := continuous_subtype_val.comp φ.continuous
+  let f : ClosedUnitDisc → S := fun x => (φ x).val
+  have hf : Continuous f := continuous_subtypeVal.comp φ.continuous
   have hfinj : Function.Injective f := fun x y h => φ.injective (Subtype.ext h)
   have hopen : IsOpen {x : ClosedUnitDisc | f x ∉ X} := (hX.preimage hf).isOpen_compl
   obtain ⟨δ, hδ, hball⟩ := Metric.isOpen_iff.mp hopen c hpX
@@ -75,13 +75,13 @@ theorem exists_half_nbhd {Δ : Set S} (hΔ : IsClosedDisc Δ)
   refine ⟨f '' O', W, hW, ?_, hO'conn.image _ hf.continuousOn, ?_, ?_, ?_, ?_, ?_⟩
   · exact (hmemW c).mpr (by simp [N, hδ])
   · rintro _ ⟨x, -, rfl⟩
-    exact (φ x).2
+    exact (φ x).property
   · refine disjoint_left.mpr ?_
     rintro _ ⟨x, hx, rfl⟩ ⟨y, hy, hxy⟩
     have heq : y = x := hfinj hxy
     subst heq
-    have h₁ : ‖y.1‖ < 1 := by simpa [OpenUnitDisc] using hx.2
-    have h₂ : ‖y.1‖ = 1 := by simpa [UnitCircle] using hy
+    have h₁ : ‖y.val‖ < 1 := by simpa [OpenUnitDisc] using hx.2
+    have h₂ : ‖y.val‖ = 1 := by simpa [UnitCircle] using hy
     linarith
   · refine disjoint_left.mpr ?_
     rintro _ ⟨x, hx, rfl⟩ hxX
@@ -92,8 +92,8 @@ theorem exists_half_nbhd {Δ : Set S} (hΔ : IsClosedDisc Δ)
     rw [← hqy] at hqW hqbd
     have hyN := (hmemW y).mp hqW
     refine ⟨y, ⟨hyN, ?_⟩, hqy⟩
-    have hle : ‖y.1‖ ≤ 1 := by simpa [ClosedUnitDisc] using y.2
-    have hne : ‖y.1‖ ≠ 1 := by
+    have hle : ‖y.val‖ ≤ 1 := by simpa [ClosedUnitDisc] using y.property
+    have hne : ‖y.val‖ ≠ 1 := by
       intro h
       exact hqbd ⟨y, by simpa [UnitCircle] using h, rfl⟩
     simpa [OpenUnitDisc] using lt_of_le_of_ne hle hne
@@ -107,7 +107,7 @@ theorem exists_half_nbhd {Δ : Set S} (hΔ : IsClosedDisc Δ)
       have : closure (OpenUnitDisc : Set EuclideanPlane) = ClosedUnitDisc :=
         closure_ball _ one_ne_zero
       rw [this]
-      exact x.2
+      exact x.property
     have := Metric.isOpen_ball.inter_closure ⟨hxc, hcl⟩
     rwa [Subtype.image_preimage_coe, inter_eq_right.mpr hOsub]
 
@@ -120,8 +120,8 @@ theorem exists_closedDisc_nbhd (hS : IsClosedSurface S) {O : Set S}
   have : T2Space S := hS.2.1
   let c : OpenUnitDisc := h ⟨p, hpV⟩
   -- The open set in the plane that corresponds to `O ∩ V`.
-  let P : Set OpenUnitDisc := {x | (h.symm x).1 ∈ O}
-  have hP : IsOpen P := hO.preimage (continuous_subtype_val.comp h.symm.continuous)
+  let P : Set OpenUnitDisc := {x | (h.symm x).val ∈ O}
+  have hP : IsOpen P := hO.preimage (continuous_subtypeVal.comp h.symm.continuous)
   have hP' : IsOpen (Subtype.val '' P : Set EuclideanPlane) :=
     Metric.isOpen_ball.isOpenEmbedding_subtypeVal.isOpenMap _ hP
   have hc : (c : EuclideanPlane) ∈ (Subtype.val '' P : Set EuclideanPlane) :=
@@ -134,7 +134,7 @@ theorem exists_closedDisc_nbhd (hS : IsClosedSurface S) {O : Set S}
   have hto : Metric.closedBall (c : EuclideanPlane) ρ ⊆ OpenUnitDisc := by
     rintro x hx
     obtain ⟨y, -, rfl⟩ := hclosed hx
-    exact y.2
+    exact y.property
   -- The map from the unit disc to the plane.
   let g : EuclideanPlane → EuclideanPlane := fun x => (c : EuclideanPlane) + ρ • x
   have hg : Continuous g := by fun_prop
@@ -157,10 +157,10 @@ theorem exists_closedDisc_nbhd (hS : IsClosedSurface S) {O : Set S}
     have := add_left_cancel hxy
     exact smul_right_injective _ hρ.ne' this
   let k : ClosedUnitDisc → S := fun x =>
-    (h.symm ⟨g x.1, hto ((hgin x.1).mpr x.2)⟩).1
+    (h.symm ⟨g x.val, hto ((hgin x.val).mpr x.property)⟩).val
   have hk : Continuous k := by
-    refine continuous_subtype_val.comp (h.symm.continuous.comp ?_)
-    exact Continuous.subtype_mk (hg.comp continuous_subtype_val) _
+    refine continuous_subtypeVal.comp (h.symm.continuous.comp ?_)
+    exact Continuous.subtype_mk (hg.comp continuous_subtypeVal) _
   have hkinj : Function.Injective k := by
     intro x y hxy
     have h₁ := h.symm.injective (Subtype.ext hxy)
@@ -177,17 +177,17 @@ theorem exists_closedDisc_nbhd (hS : IsClosedSurface S) {O : Set S}
     Metric.ball (c : EuclideanPlane) ρ)
   have hD'open : IsOpen D' := by
     refine hV.isOpenEmbedding_subtypeVal.isOpenMap _ (Metric.isOpen_ball.preimage ?_)
-    exact continuous_subtype_val.comp h.continuous
-  have hkD' : ∀ x : ClosedUnitDisc, k x ∈ D' ↔ x.1 ∈ OpenUnitDisc := by
+    exact continuous_subtypeVal.comp h.continuous
+  have hkD' : ∀ x : ClosedUnitDisc, k x ∈ D' ↔ x.val ∈ OpenUnitDisc := by
     intro x
     rw [← hgball]
     constructor
     · rintro ⟨y, hy, hyx⟩
-      have : y = h.symm ⟨g x.1, hto ((hgin x.1).mpr x.2)⟩ := Subtype.ext hyx
+      have : y = h.symm ⟨g x.val, hto ((hgin x.val).mpr x.property)⟩ := Subtype.ext hyx
       rw [this] at hy
       simpa using hy
     · intro hx
-      refine ⟨h.symm ⟨g x.1, hto ((hgin x.1).mpr x.2)⟩, ?_, rfl⟩
+      refine ⟨h.symm ⟨g x.val, hto ((hgin x.val).mpr x.property)⟩, ?_, rfl⟩
       simpa using hx
   have hbd := disc_boundary D E
   refine ⟨D, D', ⟨E⟩, hD'open, ⟨⟨p, hpV⟩, by simp [c, hρ], rfl⟩, ?_, ?_, ?_⟩
@@ -204,8 +204,8 @@ theorem exists_closedDisc_nbhd (hS : IsClosedSurface S) {O : Set S}
       Subtype.ext hgx
     simp only [k, this, Homeomorph.symm_apply_apply]
   · rintro _ ⟨x, rfl⟩
-    obtain ⟨y, hy, hyx⟩ := hclosed ((hgin x.1).mpr x.2)
-    have : y = ⟨g x.1, hto ((hgin x.1).mpr x.2)⟩ := Subtype.ext hyx
+    obtain ⟨y, hy, hyx⟩ := hclosed ((hgin x.val).mpr x.property)
+    have : y = ⟨g x.val, hto ((hgin x.val).mpr x.property)⟩ := Subtype.ext hyx
     rw [this] at hy
     exact hy
   · rw [hbd]
@@ -213,14 +213,14 @@ theorem exists_closedDisc_nbhd (hS : IsClosedSurface S) {O : Set S}
     constructor
     · rintro ⟨⟨x, rfl⟩, hq⟩
       refine ⟨x, ?_, rfl⟩
-      have hle : ‖x.1‖ ≤ 1 := by simpa [ClosedUnitDisc] using x.2
-      have hne : ¬ ‖x.1‖ < 1 := fun hlt => hq ((hkD' x).mpr (by simpa [OpenUnitDisc] using hlt))
-      have : ‖x.1‖ = 1 := le_antisymm hle (not_lt.mp hne)
+      have hle : ‖x.val‖ ≤ 1 := by simpa [ClosedUnitDisc] using x.property
+      have hne : ¬ ‖x.val‖ < 1 := fun hlt => hq ((hkD' x).mpr (by simpa [OpenUnitDisc] using hlt))
+      have : ‖x.val‖ = 1 := le_antisymm hle (not_lt.mp hne)
       simpa [UnitCircle] using this
     · rintro ⟨x, hx, rfl⟩
       refine ⟨⟨x, rfl⟩, fun hin => ?_⟩
-      have h₁ : ‖x.1‖ < 1 := by simpa [OpenUnitDisc] using (hkD' x).mp hin
-      have h₂ : ‖x.1‖ = 1 := by simpa [UnitCircle] using hx
+      have h₁ : ‖x.val‖ < 1 := by simpa [OpenUnitDisc] using (hkD' x).mp hin
+      have h₂ : ‖x.val‖ = 1 := by simpa [UnitCircle] using hx
       linarith
 
 variable [T2Space S]
@@ -261,8 +261,8 @@ theorem exists_edge_param (Γ : Drawing S) {e : Set S} (he : e ∈ Γ.E) :
   rcases Γ.edge_cond e he with ⟨u, v, huv, hcap, f, hf0, hf1⟩ | ⟨u, hcap, ⟨g⟩⟩
   · have hu : u ∈ closure e ∩ Γ.V := by rw [hcap]; simp
     have hv : v ∈ closure e ∩ Γ.V := by rw [hcap]; simp
-    have hinj : Function.Injective fun t => (f t).1 := fun x y h => f.injective (Subtype.ext h)
-    refine ⟨fun t => (f t).1, continuous_subtype_val.comp f.continuous, ?_, ?_,
+    have hinj : Function.Injective fun t => (f t).val := fun x y h => f.injective (Subtype.ext h)
+    refine ⟨fun t => (f t).val, continuous_subtypeVal.comp f.continuous, ?_, ?_,
       hinj.injOn, ?_⟩
     · simpa [hf0] using hu.2
     · simpa [hf1] using hv.2
@@ -270,8 +270,8 @@ theorem exists_edge_param (Γ : Drawing S) {e : Set S} (he : e ∈ Γ.E) :
       ext x
       constructor
       · rintro ⟨t, ⟨ht0, ht1⟩, rfl⟩
-        refine hE.subset ⟨(f t).2, fun hx => ?_⟩
-        have hx' : (f t).1 ∈ closure e ∩ Γ.V := ⟨(f t).2, hx⟩
+        refine hE.subset ⟨(f t).property, fun hx => ?_⟩
+        have hx' : (f t).val ∈ closure e ∩ Γ.V := ⟨(f t).property, hx⟩
         rw [hcap] at hx'
         rcases hx' with hx' | hx'
         · exact ht0.ne' (f.injective (Subtype.ext (hx'.trans hf0.symm)))
@@ -281,30 +281,30 @@ theorem exists_edge_param (Γ : Drawing S) {e : Set S} (he : e ∈ Γ.E) :
         refine ⟨f.symm ⟨x, hx'.1⟩, ⟨?_, ?_⟩, by simp⟩
         · refine unitInterval.pos_iff_ne_zero.mpr fun h => hx'.2 ?_
           have : x = u := by
-            have h₂ := congrArg (fun t => (f t).1) h
+            have h₂ := congrArg (fun t => (f t).val) h
             simpa [hf0] using h₂
           exact this ▸ hu.2
         · refine unitInterval.lt_one_iff_ne_one.mpr fun h => hx'.2 ?_
           have : x = v := by
-            have h₂ := congrArg (fun t => (f t).1) h
+            have h₂ := congrArg (fun t => (f t).val) h
             simpa [hf1] using h₂
           exact this ▸ hv.2
   · have hu : u ∈ closure e ∩ Γ.V := by rw [hcap]; simp
     let z₀ : Circle := g.symm ⟨u, hu.1⟩
-    let w : unitInterval → Circle := fun t => z₀ * Circle.exp (2 * Real.pi * t.1)
+    let w : unitInterval → Circle := fun t => z₀ * Circle.exp (2 * Real.pi * t.val)
     have hw : Continuous w := by fun_prop
     have hw0 : w 0 = z₀ := by simp [w]
     have hw1 : w 1 = z₀ := by simp [w]
-    have hg0 : (g z₀).1 = u := by simp [z₀]
+    have hg0 : (g z₀).val = u := by simp [z₀]
     have hE := Γ.closure_diff_V he
     have hwinj : InjOn w (Ioo 0 1) := by
       have key : ∀ s t : unitInterval, s < t → t < 1 → 0 < s → w s ≠ w t := by
         intro s t hst ht _ h
-        have h₁ : Circle.exp (2 * Real.pi * s.1) = Circle.exp (2 * Real.pi * t.1) :=
+        have h₁ : Circle.exp (2 * Real.pi * s.val) = Circle.exp (2 * Real.pi * t.val) :=
           mul_left_cancel h
         have hlt : (s : ℝ) < t := hst
         have ht1 : (t : ℝ) < 1 := ht
-        have hs0 : (0 : ℝ) ≤ s := s.2.1
+        have hs0 : (0 : ℝ) ≤ s := s.property.1
         have hpi := Real.pi_pos
         have hmono : 2 * Real.pi * (s : ℝ) < 2 * Real.pi * t :=
           mul_lt_mul_of_pos_left hlt (by positivity)
@@ -316,7 +316,7 @@ theorem exists_edge_param (Γ : Drawing S) {e : Set S} (he : e ∈ Γ.E) :
       · exact absurd h (key s t hst ht.2 hs.1)
       · exact hst
       · exact absurd h.symm (key t s hst hs.2 ht.1)
-    refine ⟨fun t => (g (w t)).1, continuous_subtype_val.comp (g.continuous.comp hw), ?_, ?_, ?_,
+    refine ⟨fun t => (g (w t)).val, continuous_subtypeVal.comp (g.continuous.comp hw), ?_, ?_, ?_,
       ?_⟩
     · simpa [hw0, hg0] using hu.2
     · simpa [hw1, hg0] using hu.2
@@ -324,12 +324,12 @@ theorem exists_edge_param (Γ : Drawing S) {e : Set S} (he : e ∈ Γ.E) :
     · ext x
       constructor
       · rintro ⟨t, ht, rfl⟩
-        refine hE.subset ⟨(g (w t)).2, fun hx => ?_⟩
-        have hx' : (g (w t)).1 ∈ closure e ∩ Γ.V := ⟨(g (w t)).2, hx⟩
+        refine hE.subset ⟨(g (w t)).property, fun hx => ?_⟩
+        have hx' : (g (w t)).val ∈ closure e ∩ Γ.V := ⟨(g (w t)).property, hx⟩
         rw [hcap] at hx'
         have h₁ : w t = z₀ := g.injective (Subtype.ext (hx'.trans hg0.symm))
         -- `w t = w 0` with `0 < t < 1` is impossible, by the same computation.
-        have h₂ : Circle.exp (2 * Real.pi * t.1) = Circle.exp 0 := by
+        have h₂ : Circle.exp (2 * Real.pi * t.val) = Circle.exp 0 := by
           rw [Circle.exp_zero]
           exact mul_left_cancel (a := z₀) (by rw [mul_one]; exact h₁)
         have ht0 : (0 : ℝ) < t := ht.1
@@ -416,30 +416,30 @@ theorem exists_edge_piece_in_disc {D D' : Set S} (hD : IsClosedDisc D)
   have hIcc : Icc a b ⊆ Ioo 0 1 := fun t ht => ⟨ha0.trans_le ht.1, ht.2.trans_lt hb1⟩
   -- The piece `F` of `e` from `γ a` to `γ b`.
   have habR : (a : ℝ) < b := hab
-  have hρmem : ∀ u : unitInterval, (a : ℝ) + u.1 * (b - a) ∈ Set.Icc (0 : ℝ) 1 := by
+  have hρmem : ∀ u : unitInterval, (a : ℝ) + u.val * (b - a) ∈ Set.Icc (0 : ℝ) 1 := by
     intro u
-    have hu₀ := u.2.1
-    have hu₁ := u.2.2
-    have ha' := a.2.1
-    have hb' := b.2.2
+    have hu₀ := u.property.1
+    have hu₁ := u.property.2
+    have ha' := a.property.1
+    have hb' := b.property.2
     constructor
-    · have : 0 ≤ u.1 * ((b : ℝ) - a) := mul_nonneg hu₀ (by linarith)
+    · have : 0 ≤ u.val * ((b : ℝ) - a) := mul_nonneg hu₀ (by linarith)
       linarith
-    · have : u.1 * ((b : ℝ) - a) ≤ 1 * ((b : ℝ) - a) :=
+    · have : u.val * ((b : ℝ) - a) ≤ 1 * ((b : ℝ) - a) :=
         mul_le_mul_of_nonneg_right hu₁ (by linarith)
       linarith
-  let ρ : unitInterval → unitInterval := fun u => ⟨(a : ℝ) + u.1 * (b - a), hρmem u⟩
+  let ρ : unitInterval → unitInterval := fun u => ⟨(a : ℝ) + u.val * (b - a), hρmem u⟩
   have hρ : Continuous ρ := by
     refine Continuous.subtype_mk ?_ _
     fun_prop
   have hρIcc : ∀ u, ρ u ∈ Icc a b := by
     intro u
-    have hu₀ := u.2.1
-    have hu₁ := u.2.2
+    have hu₀ := u.property.1
+    have hu₁ := u.property.2
     constructor
-    · have : 0 ≤ u.1 * ((b : ℝ) - a) := mul_nonneg hu₀ (by linarith)
+    · have : 0 ≤ u.val * ((b : ℝ) - a) := mul_nonneg hu₀ (by linarith)
       exact Subtype.mk_le_mk.mpr (by linarith)
-    · have : u.1 * ((b : ℝ) - a) ≤ 1 * ((b : ℝ) - a) :=
+    · have : u.val * ((b : ℝ) - a) ≤ 1 * ((b : ℝ) - a) :=
         mul_le_mul_of_nonneg_right hu₁ (by linarith)
       exact Subtype.mk_le_mk.mpr (by linarith)
   have hρsurj : ∀ t ∈ Icc a b, ∃ u, ρ u = t := by
@@ -457,7 +457,7 @@ theorem exists_edge_piece_in_disc {D D' : Set S} (hD : IsClosedDisc D)
   have hρ1 : ρ 1 = b := Subtype.ext (by simp [ρ])
   have hρinj : Function.Injective ρ := by
     intro u v h
-    have h₁ : (a : ℝ) + u.1 * (b - a) = a + v.1 * (b - a) := congrArg Subtype.val h
+    have h₁ : (a : ℝ) + u.val * (b - a) = a + v.val * (b - a) := congrArg Subtype.val h
     have hd : ((b : ℝ) - a) ≠ 0 := by linarith
     exact Subtype.ext (mul_right_cancel₀ hd (add_left_cancel h₁))
   let k : unitInterval → S := fun u => γ (ρ u)

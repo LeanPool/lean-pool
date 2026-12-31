@@ -48,7 +48,7 @@ theorem measure_abs_passageTime_sub_gt_le_of_useful (F : Measure ℝ≥0)
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
     ∃ C : ℝ, 0 < C ∧ ∀ z : Vertex 1, z ≠ 0 → ∀ v : ℝ, 1 ≤ v →
       P {ω | C * v ^ 2 * ‖point z‖ ^ ((1 : ℝ) / 3) <
-          |(passageTime ω 0 z : ℝ) - μ.1 (point z)|} ≤ ENNReal.ofReal (Real.exp (-v)) :=
+          |(passageTime ω 0 z : ℝ) - μ.val (point z)|} ≤ ENNReal.ofReal (Real.exp (-v)) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
   by
     exact FPPCurvature.Provider.measure_abs_passageTime_sub_gt_le_of_useful F hexp huse₀ huse P

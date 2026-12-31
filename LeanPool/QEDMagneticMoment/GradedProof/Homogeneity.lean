@@ -42,10 +42,10 @@ zero on the `gauge` vertices. -/
 theorem sum_ctVertex_eq {N : ℕ} {κ : Fin N → Wick.VertexKind} (f : CtVertex κ → ℕ) :
     ∑ t, (if h : κ t = .gauge then 0 else f ⟨t, h⟩) = ∑ t : CtVertex κ, f t := by
   rw [← Fintype.sum_subtype_add_sum_subtype (fun t => κ t = .gauge)]
-  have h0 : ∑ t : {t // κ t = .gauge}, (if h : κ t.1 = .gauge then 0 else f ⟨t.1, h⟩) = 0 :=
-    Finset.sum_eq_zero fun t _ => by simp [t.2]
+  have h0 : ∑ t : {t // κ t = .gauge}, (if h : κ t.val = .gauge then 0 else f ⟨t.val, h⟩) = 0 :=
+    Finset.sum_eq_zero fun t _ => by simp [t.property]
   rw [h0, zero_add]
-  exact Finset.sum_congr rfl fun t _ => by simp [t.2]
+  exact Finset.sum_congr rfl fun t _ => by simp [t.property]
 
 /-- The level of vertex `t` read by (G₃): the grading on counterterm vertices, `0` on `gauge`
 vertices. -/
@@ -69,13 +69,13 @@ theorem two_le_order_of_ne_gauge {k : Wick.VertexKind} (h : k ≠ .gauge) : 2 �
 `2 k + 2 ≤ K`. -/
 theorem two_mul_add_two_le {N : ℕ} {κ : Fin N → Wick.VertexKind} (g : Grading κ)
     (t : CtVertex κ) : 2 * g t + 2 ≤ gradedOrder κ g := by
-  have h₁ : (κ t.1).order ≤ ∑ s, (κ s).order :=
+  have h₁ : (κ t.val).order ≤ ∑ s, (κ s).order :=
     Finset.single_le_sum (f := fun s => (κ s).order) (fun _ _ => Nat.zero_le _)
-      (Finset.mem_univ t.1)
+      (Finset.mem_univ t.val)
   have h₂ : 2 * g t ≤ ∑ s : CtVertex κ, 2 * g s :=
     Finset.single_le_sum (f := fun s => 2 * g s) (fun _ _ => Nat.zero_le _)
       (Finset.mem_univ t)
-  have h₃ := two_le_order_of_ne_gauge t.2
+  have h₃ := two_le_order_of_ne_gauge t.property
   unfold gradedOrder
   omega
 

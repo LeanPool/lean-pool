@@ -221,7 +221,7 @@ private theorem cutoff_test_energy {n : ℕ} {Q : TopologicalSpace.Opens (Fin n 
     _ _ hTest hTestTop ⟨tsupport ψ, hψc, hψQ, Eventually.of_forall ht0⟩ _ hfHqc hfHeq
   rw [hpos, integral_zero_measure, sub_zero] at hTestEq
   let L : Set Q := Subtype.val ⁻¹' tsupport ζ
-  have hLm : MeasurableSet L := (isClosed_tsupport ζ).measurableSet.preimage measurable_subtype_coe
+  have hLm : MeasurableSet L := (isClosed_tsupport ζ).measurableSet.preimage measurable_subtypeVal
   have hLc : IsCompact L := by
     rw [Subtype.isCompact_iff, image_preimage_eq_of_subset
       (fun x hx => ⟨⟨x, hζQ hx⟩, rfl⟩)]
@@ -286,19 +286,17 @@ private theorem cutoff_test_energy {n : ℕ} {Q : TopologicalSpace.Opens (Fin n 
 `K ⊂ Q` one constant `C_K` bounds `∫_K |DT_H(v_j)|^p` and `∫_K |DT_H(v)|^p` by `C_K H` for all `j`
 and `H > 0`. -/
 theorem lem_super.linear_energy {n : ℕ} (Q : TopologicalSpace.Opens (Fin n → ℝ)) (p : ℝ)
-    (hp : 2 < p) (hpn : p < n) (b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)) (I : ℕ)
-    (hI : 1 ≤ I) (mSeq : Fin I → ℕ → Radon.LocalSigned Q) (vSeq : Fin I → ℕ → (Fin n → ℝ) → ℝ)
+    (hp : 2 < p) (hpn : p < n) (b : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ)) (I : ℕ) (hI : 1 ≤ I)
+    (mSeq : Fin I → ℕ → Radon.LocalSigned Q) (vSeq : Fin I → ℕ → (Fin n → ℝ) → ℝ)
     (hL : SatisfiesLocalFluxAssumptions Q p hp hpn b I hI mSeq vSeq)
-    (hnonneg : ∀ i j, (mSeq i j).neg = 0)
-    (i : Fin I) (v : (Fin n → ℝ) → ℝ) (Dv : (Fin n → ℝ) → (Fin n → ℝ))
-    (hv : IsLocalFluxLimit Q p hp hpn (vSeq i) v Dv) :
-    ∀ K : Set (Fin n → ℝ), IsCompact K → K ⊆ (Q : Set (Fin n → ℝ)) → ∃ CK : ℝ,
-      (∀ (j : ℕ) (H : ℝ) (hH : 0 < H) (G : (Fin n → ℝ) → (Fin n → ℝ)),
-        MemSobolevLoc Q 1 le_rfl (fun x => trunc H hH (vSeq i j x)) G →
-        IntegrableOn (fun x => len (G x) ^ p) K ∧ ∫ x in K, len (G x) ^ p ≤ CK * H) ∧
-      ∀ (H : ℝ) (hH : 0 < H) (G : (Fin n → ℝ) → (Fin n → ℝ)),
-        MemSobolevLoc Q 1 le_rfl (fun x => trunc H hH (v x)) G →
-        IntegrableOn (fun x => len (G x) ^ p) K ∧ ∫ x in K, len (G x) ^ p ≤ CK * H := by
+    (hnonneg : ∀ i j, (mSeq i j).neg = 0) (i : Fin I) (v : (Fin n → ℝ) → ℝ)
+    (Dv : (Fin n → ℝ) → (Fin n → ℝ)) (hv : IsLocalFluxLimit Q p hp hpn (vSeq i) v Dv) : ∀ K : Set
+    (Fin n → ℝ), IsCompact K → K ⊆ (Q : Set (Fin n → ℝ)) → ∃ CK : ℝ, (∀ (j : ℕ) (H : ℝ)
+    (hH : 0 < H) (G : (Fin n → ℝ) → (Fin n → ℝ)), MemSobolevLoc Q 1 le_rfl
+    (fun x => trunc H hH (vSeq i j x)) G → IntegrableOn (fun x => len (G x) ^ p) K ∧ ∫ x in K, len
+    (G x) ^ p ≤ CK * H) ∧ ∀ (H : ℝ) (hH : 0 < H) (G : (Fin n → ℝ) → (Fin n → ℝ)), MemSobolevLoc Q
+    1 le_rfl (fun x => trunc H hH (v x)) G → IntegrableOn (fun x => len (G x) ^ p) K ∧ ∫ x in K,
+    len (G x) ^ p ≤ CK * H := by
   classical
   have hp0 : 0 < p := by linarith
   have hp1 : 1 ≤ p := by linarith
@@ -317,8 +315,7 @@ theorem lem_super.linear_energy {n : ℕ} (Q : TopologicalSpace.Opens (Fin n →
   have hVcut H hH : MemSobolevLoc Q 1 le_rfl (fun x => trunc H hH (v x)) (Vcut H) :=
     trunc_locJet le_rfl H hH hv1
   have happrox (K : Set (Fin n → ℝ)) (hK : IsCompact K) (hKQ : K ⊆ (Q : Set (Fin n → ℝ))) :
-      ∃ C : ℝ, 0 ≤ C ∧ ∀ (j : ℕ) (H : ℝ), 0 < H →
-        IntegrableOn (fun x => len (Gcut j H x) ^ p) K ∧
+      ∃ C : ℝ, 0 ≤ C ∧ ∀ (j : ℕ) (H : ℝ), 0 < H → IntegrableOn (fun x => len (Gcut j H x) ^ p) K ∧
         ∫ x in K, len (Gcut j H x) ^ p ≤ C * H := by
     obtain ⟨ψ, hψ, hψc, hψQ, hψ01, U, -, hKU, -, hψone⟩ :=
       exists_smooth_cutoff_eq_one Q.isOpen hK hKQ
@@ -326,8 +323,7 @@ theorem lem_super.linear_energy {n : ℕ} (Q : TopologicalSpace.Opens (Fin n →
       exists_smooth_cutoff_eq_one Q.isOpen hψc hψQ
     let L : Set Q := Subtype.val ⁻¹' tsupport ζ
     have hLc : IsCompact L := by
-      rw [Subtype.isCompact_iff, image_preimage_eq_of_subset
-        (fun x hx => ⟨⟨x, hζQ hx⟩, rfl⟩)]
+      rw [Subtype.isCompact_iff, image_preimage_eq_of_subset (fun x hx => ⟨⟨x, hζQ hx⟩, rfl⟩)]
       exact hζc
     -- A single nonnegative vague test bounds every mass on the compact cutoff support.
     obtain ⟨η, hηL, -, hη01⟩ := Radon.R5_exists_cutoff hLc isOpen_univ (subset_univ L)
@@ -350,12 +346,10 @@ theorem lem_super.linear_energy {n : ℕ} (Q : TopologicalSpace.Opens (Fin n →
       E.comp_memLp' (((hG j).2.1 D hDc hDQ).mono_exponent (ENNReal.ofReal_le_ofReal (by linarith)))
     have hDvE := E.comp_memLp' (hvS.2.1 D hDc hDQ)
     have ht : Tendsto (fun j => eLpNorm ((fun x => E (G j x)) - (fun x => E (Dv x)))
-        (ENNReal.ofReal (p - 1)) μD) atTop (𝓝 0) :=
-      (hconvS D hDc hDQ).2.congr fun j => eLpNorm_congr_norm_ae
-        (continuous_len.comp_aestronglyMeasurable
-          (((hG j).2.1 D hDc hDQ).aestronglyMeasurable.sub (hvS.2.1 D hDc
-              hDQ).aestronglyMeasurable))
-        ((hmem j).sub hDvE).aestronglyMeasurable (Eventually.of_forall fun x => by
+      (ENNReal.ofReal (p - 1)) μD) atTop (𝓝 0) := (hconvS D hDc hDQ).2.congr fun j =>
+      eLpNorm_congr_norm_ae (continuous_len.comp_aestronglyMeasurable
+      (((hG j).2.1 D hDc hDQ).aestronglyMeasurable.sub (hvS.2.1 D hDc hDQ).aestronglyMeasurable))
+      ((hmem j).sub hDvE).aestronglyMeasurable (Eventually.of_forall fun x => by
           change ‖len (G j x - Dv x)‖ = ‖E (G j x) - E (Dv x)‖
           rw [← map_sub, norm_len]
           exact (norm_symm_eq_len _).symm)
@@ -406,13 +400,10 @@ theorem lem_super.linear_energy {n : ℕ} (Q : TopologicalSpace.Opens (Fin n →
         rw [mul_comm _ ν]
         exact he')
       _ = C * H := by dsimp [C]; ring
-  have hlimit (K : Set (Fin n → ℝ)) (hK : IsCompact K) (hKQ : K ⊆ (Q : Set (Fin n → ℝ)))
-      (C : ℝ) (hC0 : 0 ≤ C)
-      (hC : ∀ (j : ℕ) (H : ℝ), 0 < H →
-        IntegrableOn (fun x => len (Gcut j H x) ^ p) K ∧
-        ∫ x in K, len (Gcut j H x) ^ p ≤ C * H)
-      (H : ℝ) (hH : 0 < H) :
-      IntegrableOn (fun x => len (Vcut H x) ^ p) K ∧ ∫ x in K, len (Vcut H x) ^ p ≤ C * H := by
+  have hlimit (K : Set (Fin n → ℝ)) (hK : IsCompact K) (hKQ : K ⊆ (Q : Set (Fin n → ℝ))) (C : ℝ)
+      (hC0 : 0 ≤ C) (hC : ∀ (j : ℕ) (H : ℝ), 0 < H → IntegrableOn (fun x => len (Gcut j H x) ^ p)
+      K ∧ ∫ x in K, len (Gcut j H x) ^ p ≤ C * H) (H : ℝ) (hH : 0 < H) : IntegrableOn
+      (fun x => len (Vcut H x) ^ p) K ∧ ∫ x in K, len (Vcut H x) ^ p ≤ C * H := by
     obtain ⟨D, hKD, hDc, hDQ⟩ := exists_open_between_compact_and_open hK hKQ
     have ht := hconv1 D hDc hDQ
     have hzero : ∀ᵐ x ∂volume.restrict (Q : Set (Fin n → ℝ)), |v x| = H → Dv x = 0 := by
@@ -442,8 +433,7 @@ theorem lem_super.linear_energy {n : ℕ} (Q : TopologicalSpace.Opens (Fin n →
       _ = ∫⁻ x in K, atTop.liminf (fun j => e j x) :=
         lintegral_congr_ae (hlim.mono fun x hx => hx.liminf_eq.symm)
       _ ≤ atTop.liminf (fun j => ∫⁻ x in K, e j x) := lintegral_liminf_le' hjm
-      _ ≤ ENNReal.ofReal (C * H) := liminf_le_of_frequently_le'
-        (Frequently.of_forall fun j => by
+      _ ≤ ENNReal.ofReal (C * H) := liminf_le_of_frequently_le' (Frequently.of_forall fun j => by
           rw [show (∫⁻ x in K, e j x) = ENNReal.ofReal (∫ x in K, len (Gcut (σ j) H x) ^ p) from
             (ofReal_integral_eq_lintegral_ofReal (hC (σ j) H hH).1
               (Eventually.of_forall fun x => Real.rpow_nonneg (len_nonneg _) _)).symm]

@@ -109,7 +109,7 @@ theorem existsUnique_identityGaugeJointLocalEquation
     (aIdentity : Book.Ch03.CoeffFamily d)
     (hIdentity : ∀ Q : TriadicCube d,
       (aIdentity.coeffOn Q).toCoeffField =
-        (⇑(geom.centeredCoeffSpace (1 : Mat d) hI aGauge).1 :
+        (⇑(geom.centeredCoeffSpace (1 : Mat d) hI aGauge).val :
           CoeffField d))
     (delta : ℝ) (n : ℤ)
     (hdelta : delta ∈ Ioc (0 : ℝ)
@@ -151,7 +151,7 @@ theorem identityGaugeJointWeightedTail
     (aIdentity : Book.Ch03.CoeffFamily d)
     (hIdentity : ∀ Q : TriadicCube d,
       (aIdentity.coeffOn Q).toCoeffField =
-        (⇑(geom.centeredCoeffSpace (1 : Mat d) hI aGauge).1 :
+        (⇑(geom.centeredCoeffSpace (1 : Mat d) hI aGauge).val :
           CoeffField d))
     (delta : ℝ) (n : ℤ)
     (hdelta : delta ∈ Ioc (0 : ℝ)
@@ -304,7 +304,7 @@ theorem exists_identityGaugeJointLimitWithTail
     (aIdentity : Book.Ch03.CoeffFamily d)
     (hIdentity : ∀ Q : TriadicCube d,
       (aIdentity.coeffOn Q).toCoeffField =
-        (⇑(geom.centeredCoeffSpace (1 : Mat d) hI aGauge).1 :
+        (⇑(geom.centeredCoeffSpace (1 : Mat d) hI aGauge).val :
           CoeffField d))
     (delta : ℝ) (n : ℤ)
     (hdelta : delta ∈ Ioc (0 : ℝ)

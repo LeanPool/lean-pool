@@ -212,12 +212,12 @@ theorem DEq_iff_iso (hμ : μ ∈ E.R) {X Y : A.Object μ (E.sub hμ)}
         Occurrence K S (A.asSystem (E.sub hμ) Y)) := Set.range (fun a => (xs a, ys a))
     have hM₀ : A.Match X Y M₀ := by
       refine ⟨Cardinal.mk_range_le.trans_lt hα, ?_⟩
-      choose sec hsec using fun p : M₀ => p.2
+      choose sec hsec using fun p : M₀ => p.property
       have c : A.SCmp X Y (fun p : M₀ => xs (sec p)) (fun p : M₀ => ys (sec p)) :=
         hs.reindex sec
-      have e1 : (fun p : M₀ => xs (sec p)) = fun p : M₀ => p.1.1 :=
+      have e1 : (fun p : M₀ => xs (sec p)) = fun p : M₀ => p.val.1 :=
         funext fun p => congrArg Prod.fst (hsec p)
-      have e2 : (fun p : M₀ => ys (sec p)) = fun p : M₀ => p.1.2 :=
+      have e2 : (fun p : M₀ => ys (sec p)) = fun p : M₀ => p.val.2 :=
         funext fun p => congrArg Prod.snd (hsec p)
       rw [e1, e2] at c
       exact c

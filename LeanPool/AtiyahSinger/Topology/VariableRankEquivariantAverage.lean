@@ -79,17 +79,17 @@ theorem Hom.exists_equivariant_average_of_hermitian
   let coord (i x : X) (hx : x ∈ (d i).baseSet) : F x ≃ₗ[ℂ] (Fin (r i) → ℂ) := {
     toFun v := (d i ⟨x, v⟩).2
     invFun v := cast (congrArg F ((d i).proj_symm_apply' hx))
-      ((d i).toOpenPartialHomeomorph.symm (x, v)).2
+      ((d i).toOpenPartialHomeomorph.symm (x, v)).snd
     left_inv := by
       intro v
       rw [cast_eq_iff_heq]
-      exact congr_arg_heq (fun z : TotalSpace Unit F ↦ z.2)
+      exact congr_arg_heq (fun z : TotalSpace Unit F ↦ z.snd)
         ((d i).symm_apply_mk_proj (x := ⟨x, v⟩) ((d i).mem_source.mpr hx))
     right_inv := by
       intro v
       have hp := TotalSpace.mk_cast (F := Unit) (E := F)
         ((d i).proj_symm_apply' (x := v) hx)
-        ((d i).toOpenPartialHomeomorph.symm (x, v)).2
+        ((d i).toOpenPartialHomeomorph.symm (x, v)).snd
       exact (congrArg (fun z : TotalSpace Unit F ↦ (d i z).2) hp).trans
         (congrArg Prod.snd ((d i).apply_symm_apply' hx))
     map_add' := (hlinear i x hx).map_add

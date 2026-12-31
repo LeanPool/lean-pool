@@ -168,7 +168,7 @@ lemma finite_period (F : SizeFacts T) {p : ℕ} (hp : 1 ≤ p) :
     exact disjoint_left.1 (T.disj i j hne) ⟨_, rfl⟩ ⟨_, (Subtype.val_injective e).symm⟩
 
 lemma continuous_conjM : Continuous conjM :=
-  (Complex.continuous_conj.comp continuous_subtype_val).subtype_mk _
+  (Complex.continuous_conj.comp continuous_subtypeVal).subtype_mk _
 
 lemma quarter_mem_closure (T : TuningData) :
     (⟨1 / 4, quarter_mem_M⟩ : M) ∈ closure {x : M | (x : ℂ) ≠ 1 / 4} :=
@@ -221,7 +221,7 @@ theorem conj_letter (F : SizeFacts T) (hlimb : IsPreconnected (M \ {(1 : ℂ) / 
     obtain ⟨z, -, ⟨a, ha, ha'⟩, b, hb, hb'⟩ :=
       isPreconnected_closed_iff.1 hlimb _ _ (hce.isClosedMap _ (hA j))
         (hce.isClosedMap _ hB) hcov ⟨0, ⟨zero_mem_M, hz⟩, ⟨_, h0, rfl⟩⟩
-        ⟨x, ⟨x.2, hx⟩, x,
+        ⟨x, ⟨x.property, hx⟩, x,
           mem_biUnion
             (show k ∈ _ from ⟨hk, fun e => hxj (by rw [← show k = j from e]; exact hkx)⟩)
             hkx,

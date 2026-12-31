@@ -104,21 +104,21 @@ theorem exists_formBound_momentKernel (n : ℕ) (A : ℝ) :
       rw [← ENNReal.ofReal_tsum_of_nonneg hrealTermNonneg hrealSeries]
       exact ENNReal.ofReal_le_ofReal hrealSeriesSum
     let K : ℕ → Configuration n → Configuration n → ℝ≥0∞ := fun m x y =>
-      ∑ w : CollisionWord n (m + 1), diagramKernel θ (List.ofFn w.1) h x y
+      ∑ w : CollisionWord n (m + 1), diagramKernel θ (List.ofFn w.val) h x y
     have hKmeas (m : ℕ) : Measurable (Function.uncurry (K m)) := by
       dsimp [K]
       apply Finset.measurable_sum
       intro w hw
-      exact measurable_diagramKernel_comp (List.ofFn w.1)
+      exact measurable_diagramKernel_comp (List.ofFn w.val)
         measurable_const measurable_const measurable_fst measurable_snd
     have hwordMeas (m : ℕ) (w : CollisionWord n (m + 1)) :
         Measurable (Function.uncurry (fun x y : Configuration n =>
-          diagramKernel θ (List.ofFn w.1) h x y)) := by
-      exact measurable_diagramKernel_comp (List.ofFn w.1)
+          diagramKernel θ (List.ofFn w.val) h x y)) := by
+      exact measurable_diagramKernel_comp (List.ofFn w.val)
         measurable_const measurable_const measurable_fst measurable_snd
     have hwordForm (m : ℕ) (w : CollisionWord n (m + 1)) :
         FormBound volume volume (fun x y : Configuration n =>
-          diagramKernel θ (List.ofFn w.1) h x y)
+          diagramKernel θ (List.ofFn w.val) h x y)
           (ENNReal.ofReal (B * r ^ m)) := by
       have hd := hD5 θ hθ rate hrate m w h hh
       simpa [B, r, mul_assoc] using hd

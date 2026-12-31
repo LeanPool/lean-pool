@@ -46,9 +46,10 @@ lemma Fine.near {K : Set ℂ} {δ : ℝ} {a b : ℂ} {p : Path a b} (h : Fine K 
 lemma exists_seg {a b : ℂ} {δ : ℝ} (h : dist a b < δ) : ∃ p : Path a b, ∀ t, dist (p t) a < δ := by
   refine ⟨⟨⟨fun t => a + (t : ℝ) * (b - a), by fun_prop⟩, by simp, by simp⟩, fun t => ?_⟩
   change dist (a + ((t : ℝ) : ℂ) * (b - a)) a < δ
-  rw [dist_eq_norm, add_sub_cancel_left, norm_mul, Complex.norm_real, Real.norm_of_nonneg t.2.1]
+  rw [dist_eq_norm, add_sub_cancel_left, norm_mul, Complex.norm_real,
+      Real.norm_of_nonneg t.property.1]
   rw [dist_comm, dist_eq_norm] at h
-  exact lt_of_le_of_lt (mul_le_of_le_one_left (norm_nonneg _) t.2.2) h
+  exact lt_of_le_of_lt (mul_le_of_le_one_left (norm_nonneg _) t.property.2) h
 
 /-- a connected set contains fine chains -/
 lemma chain_of_conn {K S : Set ℂ} (hSK : S ⊆ K) (hS : IsPreconnected S) {δ ε : ℝ}
@@ -98,12 +99,12 @@ lemma unif_lc {K : Set ℂ} (hK : IsCompact K) (hL : LocallyConnectedSpace K) {�
     obtain ⟨V, hV, v1, v2, v3⟩ :=
       locallyConnectedSpace_iff_subsets_isOpen_isConnected.1 hL x
         (Subtype.val ⁻¹' ball (x : ℂ) (ε / 2))
-        (continuous_subtype_val.continuousAt.preimage_mem_nhds
+        (continuous_subtypeVal.continuousAt.preimage_mem_nhds
           (ball_mem_nhds _ (by positivity)))
     obtain ⟨O, o1, rfl⟩ := isOpen_induced_iff.1 v1
     exact
-      ⟨O, o1, v2, Subtype.val '' (Subtype.val ⁻¹' O), by rintro _ ⟨y, -, rfl⟩; exact y.2,
-        v3.isPreconnected.image _ continuous_subtype_val.continuousOn, fun y hy =>
+      ⟨O, o1, v2, Subtype.val '' (Subtype.val ⁻¹' O), by rintro _ ⟨y, -, rfl⟩; exact y.property,
+        v3.isPreconnected.image _ continuous_subtypeVal.continuousOn, fun y hy =>
         ⟨⟨y, hy.1⟩, hy.2, rfl⟩, by rintro _ ⟨y, hy, rfl⟩; exact hV hy⟩
   choose O o1 o2 S s1 s2 s3 s4 using h1
   obtain ⟨δ, hδ, h⟩ :=
@@ -152,13 +153,13 @@ theorem loc_path {K : Set ℂ} (hK : IsCompact K) (hL : LocallyConnectedSpace K)
   refine ⟨δ 0, hδ0 0, fun a ha b hb hab => ?_⟩
   obtain ⟨p₀, hp₀⟩ := exists_seg hab
   let next : ∀ n, {p : Path a b // Fine K (δ n) p} → {p : Path a b // Fine K (δ (n + 1)) p} :=
-      fun n p => ⟨(ref n p.2).choose, (ref n p.2).choose_spec.1⟩
+      fun n p => ⟨(ref n p.property).choose, (ref n p.property).choose_spec.1⟩
   let s : ∀ n, {p : Path a b // Fine K (δ n) p} := fun n => Nat.rec ⟨p₀, .seg p₀ ha hb hab hp₀⟩
       next n
-  have hs : ∀ n t, dist ((s n).1 t) ((s (n + 1)).1 t) ≤ 3 * e n := fun n t => (ref n (s
-      n).2).choose_spec.2 t
+  have hs : ∀ n t, dist ((s n).val t) ((s (n + 1)).val t) ≤ 3 * e n := fun n t => (ref n (s
+      n).property).choose_spec.2 t
   -- the limit
-  let F : ℕ → C(unitInterval, ℂ) := fun n => (s n).1.toContinuousMap
+  let F : ℕ → C(unitInterval, ℂ) := fun n => (s n).val.toContinuousMap
   have hF : ∀ n, dist (F n) (F (n + 1)) ≤ 3 * ε / 4 / 2 / 2 ^ n := fun n => by
     rw [ContinuousMap.dist_le (by positivity)]
     intro t; refine (hs n t).trans (le_of_eq ?_); simp only [he]; ring
@@ -167,9 +168,9 @@ theorem loc_path {K : Set ℂ} (hK : IsCompact K) (hL : LocallyConnectedSpace K)
       t).tendsto G).comp hG
   have hd0 : dist (F 0) G ≤ 3 * ε / 4 := dist_le_of_le_geometric_two_of_tendsto₀ hF hG
   have h0 : G 0 = a := tendsto_nhds_unique (hGt 0) (tendsto_const_nhds.congr fun n => ((s
-      n).1.source).symm)
+      n).val.source).symm)
   have h1 : G 1 = b := tendsto_nhds_unique (hGt 1) (tendsto_const_nhds.congr fun n => ((s
-      n).1.target).symm)
+      n).val.target).symm)
   have hez : Tendsto e atTop (𝓝 0) := by
     have := (tendsto_pow_atTop_nhds_zero_of_lt_one (r := (1 / 2 : ℝ)) (by norm_num)
         (by norm_num)).const_mul (ε / 8)
@@ -181,7 +182,7 @@ theorem loc_path {K : Set ℂ} (hK : IsCompact K) (hL : LocallyConnectedSpace K)
     intro η hη
     obtain ⟨n, n1, n2⟩ := ((Metric.tendsto_nhds.1 (hGt t) (η / 2) (by positivity)).and
         (hez.eventually_lt_const (show 0 < η / 2 by positivity))).exists
-    obtain ⟨x, hx, hxd⟩ := (s n).2.near t
+    obtain ⟨x, hx, hxd⟩ := (s n).property.near t
     have hxd : dist (F n t) x < δ n := hxd
     refine ⟨x, hx, (dist_triangle_left _ _ (F n t)).trans_lt ?_⟩
     linarith [min_le_right (δ' n) (e n)]
@@ -242,12 +243,12 @@ lemma exists_min {γ : ℝ → ℂ} (hγ : Continuous γ) :
     have : Nonempty c := ⟨⟨C₀, hC₀⟩⟩
     obtain ⟨⟨C, hC⟩, hCe⟩ :=
       (isCompact_Icc (a := a + η) (b := b - η)).elim_directed_family_closed
-        (fun C : c => (C : Set ℝ)) (fun C => (hc C.2).closed)
+        (fun C : c => (C : Set ℝ)) (fun C => (hc C.property).closed)
         (by
           rw [← sInter_eq_iInter, disjoint_left]
           exact fun t ht h' => h t h' ⟨by linarith [ht.1], by linarith [ht.2]⟩)
         (fun C C' =>
-          (hch.total C.2 C'.2).elim (fun h => ⟨C, subset_rfl, h⟩) fun h =>
+          (hch.total C.property C'.property).elim (fun h => ⟨C, subset_rfl, h⟩) fun h =>
             ⟨C', h, subset_rfl⟩)
     have g := hc hC
     obtain ⟨a', ⟨a1, a2⟩, a3⟩ :=
@@ -474,7 +475,7 @@ theorem arc_of_path {X : Set ℂ} {x z : ℂ} (h : JoinedIn X x z) : ∃ A ⊆ X
   have hB : ∃ B, ∀ t, ‖g t‖ ≤ B :=
     by
     obtain ⟨B, hB⟩ := (isCompact_Icc.image_of_continuousOn g1).isBounded.exists_norm_le
-    exact ⟨B, fun t => hB _ ⟨_, (projIcc (0 : ℝ) 1 h01 t).2, rfl⟩⟩
+    exact ⟨B, fun t => hB _ ⟨_, (projIcc (0 : ℝ) 1 h01 t).property, rfl⟩⟩
   obtain ⟨h, h1, h2, h3, h4⟩ := exists_param hgc hB
   have h0m : (0 : ℝ) ∈ Icc (0 : ℝ) 1 := left_mem_Icc.2 h01
   have h1m : (1 : ℝ) ∈ Icc (0 : ℝ) 1 := right_mem_Icc.2 h01

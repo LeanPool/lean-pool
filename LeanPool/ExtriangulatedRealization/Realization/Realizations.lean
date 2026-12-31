@@ -41,7 +41,7 @@ abbrev bPartJ (M : (labelsIn D J).FullSubcategory) : (labelsIn D J).FullSubcateg
 
 /-- The `X`-part of an object of `C_J`. -/
 abbrev xPartJ (M : (labelsIn D J).FullSubcategory) : (labelsIn D J).FullSubcategory :=
-  ⟨xPart D M.obj, fun i => M.property i.1⟩
+  ⟨xPart D M.obj, fun i => M.property i.val⟩
 
 namespace RealizationData
 

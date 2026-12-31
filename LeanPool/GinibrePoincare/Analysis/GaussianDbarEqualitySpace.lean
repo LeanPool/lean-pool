@@ -118,7 +118,7 @@ theorem isClosed_gaussianGapEqualitySpace (n : ℕ) (hn : 0 < n) :
     · intro hu
       apply Set.mem_iInter.mpr
       intro d
-      exact (mem_gaussianGapEqualitySpace_iff hn u).mp hu d.1 d.2
+      exact (mem_gaussianGapEqualitySpace_iff hn u).mp hu d.val d.property
     · intro hu
       apply (mem_gaussianGapEqualitySpace_iff hn u).mpr
       intro d hd
@@ -149,24 +149,25 @@ theorem gaussianSchwartzDbar_gap_equality_iff_mem_space {n : ℕ} (hn : 0 < n)
 theorem hasSum_gaussianHermiteMode_degreeBasis {n : ℕ} (hn : 0 < n)
     (u : Lp ℂ 2 (complexGaussianMeasure n)) (d : ℕ) :
     HasSum (fun pq : {pq : HermiteMultiIndex n // totalAntiDegree pq = d} =>
-      gaussianHermiteCoefficient hn u pq.1 •
-        multivariateNormalizedL2 n hn pq.1.1 pq.1.2) (gaussianHermiteMode hn d u) := by
+      gaussianHermiteCoefficient hn u pq.val •
+        multivariateNormalizedL2 n hn pq.val.1 pq.val.2) (gaussianHermiteMode hn d u) := by
   classical
   let T := gaussianHermiteModeTerm hn u d
   let S : Set (HermiteMultiIndex n) := {pq | totalAntiDegree pq = d}
   have hs : Summable (fun pq : {pq : HermiteMultiIndex n // totalAntiDegree pq = d} =>
-      gaussianHermiteCoefficient hn u pq.1 • multivariateNormalizedL2 n hn pq.1.1 pq.1.2) := by
+      gaussianHermiteCoefficient hn u pq.val • multivariateNormalizedL2 n hn pq.val.1 pq.val.2) :=
+          by
     have ht := (summable_gaussianHermiteModeTerm hn u d).subtype (fun pq => totalAntiDegree pq = d)
-    exact ht.congr (fun pq => by simp [gaussianHermiteModeTerm, pq.2])
+    exact ht.congr (fun pq => by simp [gaussianHermiteModeTerm, pq.property])
   have hi : S.indicator T = T := by
     funext pq
     by_cases h : totalAntiDegree pq = d <;> simp [S, T, gaussianHermiteModeTerm, h]
   have he : (∑' pq : {pq : HermiteMultiIndex n // totalAntiDegree pq = d},
-      gaussianHermiteCoefficient hn u pq.1 • multivariateNormalizedL2 n hn pq.1.1 pq.1.2) =
+      gaussianHermiteCoefficient hn u pq.val • multivariateNormalizedL2 n hn pq.val.1 pq.val.2) =
       gaussianHermiteMode hn d u := by
     calc
       _ = ∑' pq : S, T pq := tsum_congr (fun pq => by
-        have hp : totalAntiDegree pq.1 = d := pq.2
+        have hp : totalAntiDegree pq.val = d := pq.property
         simp [T, gaussianHermiteModeTerm, hp])
       _ = ∑' pq, S.indicator T pq := tsum_subtype S T
       _ = _ := by rw [hi]; rfl
@@ -177,17 +178,17 @@ theorem hasSum_gaussianHermiteMode_degreeBasis {n : ℕ} (hn : 0 < n)
 theorem gaussianGapEqualitySpace_coefficient_expansion {n : ℕ} (hn : 0 < n)
     (u : Lp ℂ 2 (complexGaussianMeasure n)) (hu : u ∈ gaussianGapEqualitySpace n hn) :
     u = (∑' pq : {pq : HermiteMultiIndex n // totalAntiDegree pq = 0},
-      gaussianHermiteCoefficient hn u pq.1 • multivariateNormalizedL2 n hn pq.1.1 pq.1.2) +
+      gaussianHermiteCoefficient hn u pq.val • multivariateNormalizedL2 n hn pq.val.1 pq.val.2) +
       ∑' pq : {pq : HermiteMultiIndex n // totalAntiDegree pq = 1},
-        gaussianHermiteCoefficient hn u pq.1 • multivariateNormalizedL2 n hn pq.1.1 pq.1.2 ∧
+        gaussianHermiteCoefficient hn u pq.val • multivariateNormalizedL2 n hn pq.val.1 pq.val.2 ∧
     Summable (fun pq : {pq : HermiteMultiIndex n // totalAntiDegree pq = 0} =>
-      ‖gaussianHermiteCoefficient hn u pq.1‖ ^ 2) ∧
+      ‖gaussianHermiteCoefficient hn u pq.val‖ ^ 2) ∧
     Summable (fun pq : {pq : HermiteMultiIndex n // totalAntiDegree pq = 1} =>
-      ‖gaussianHermiteCoefficient hn u pq.1‖ ^ 2) ∧
+      ‖gaussianHermiteCoefficient hn u pq.val‖ ^ 2) ∧
     (∑' pq : {pq : HermiteMultiIndex n // totalAntiDegree pq = 0},
-      ‖gaussianHermiteCoefficient hn u pq.1‖ ^ 2) +
+      ‖gaussianHermiteCoefficient hn u pq.val‖ ^ 2) +
       (∑' pq : {pq : HermiteMultiIndex n // totalAntiDegree pq = 1},
-        ‖gaussianHermiteCoefficient hn u pq.1‖ ^ 2) = ‖u‖ ^ 2 := by
+        ‖gaussianHermiteCoefficient hn u pq.val‖ ^ 2) = ‖u‖ ^ 2 := by
   have hz := (mem_gaussianGapEqualitySpace_iff hn u).mp hu
   have hrec := (gaussianHermiteModes_ge_two_zero_iff_reconstruction hn u).mp hz
   have hs0 := hasSum_coefficient_norm_sq_of_totalAntiDegree hn u 0

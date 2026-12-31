@@ -410,7 +410,7 @@ theorem representationPointKZero_bijective :
   have hleft : inverse.comp (representationPointKZero (G := G)) =
       AddMonoidHom.id (RepresentationGrothendieckGroup G) := by
     apply QuotientAddGroup.addMonoidHom_ext
-    apply FreeAbelianGroup.lift_ext
+    apply FreeAddCommGroup.lift_ext
     intro ρ
     change inverse (representationPointKZero (finiteRepresentationClass ρ)) =
       finiteRepresentationClass ρ
@@ -443,7 +443,7 @@ theorem representationPointKZero_bijective :
   have hright : (representationPointKZero (G := G)).comp inverse =
       AddMonoidHom.id (EquivariantSupportTripleKZero G PUnit.{1}) := by
     apply QuotientAddGroup.addMonoidHom_ext
-    apply FreeAbelianGroup.lift_ext
+    apply FreeAddCommGroup.lift_ext
     intro a
     change representationPointKZero (inverse a.kZeroClass) = a.kZeroClass
     rw [hinverse]

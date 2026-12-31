@@ -41,7 +41,7 @@ rounded-reference centered-cube response and its quotient-first physical
 affine representative. -/
 theorem exists_roundedPhysicalDirichletEuclideanHsConstant
     (d : ℕ) [NeZero d] :
-    ∃ s : FractionalOrder, s.1 < (1 : ℝ) / 12 ∧
+    ∃ s : FractionalOrder, s.val < (1 : ℝ) / 12 ∧
       ∃ C : ℝ≥0∞, C < ∞ ∧
         ∀ (m : ℤ) (abar : Mat d) (hS : (symmPart abar).PosDef)
           (h : CenteredCubeEuclideanL2Field d m),
@@ -82,10 +82,10 @@ theorem exists_roundedPhysicalDirichletEuclideanHsConstant
                       (openCubeSet (originCube d m))).symm
                     (baseRoundedGrid (symmPart abar))⁻¹
                     w.toH1Function.gradToHilbertVectorL2 ∧
-                hsNormSq (roundedPhysicalCube abar m) s.1
+                hsNormSq (roundedPhysicalCube abar m) s.val
                     wPhysical.toH1Function.grad ≤
-                  roundedPhysicalGradientHsLoss abar s.1 *
-                    hsNormSq (openCubeSet (originCube d m)) s.1
+                  roundedPhysicalGradientHsLoss abar s.val *
+                    hsNormSq (openCubeSet (originCube d m)) s.val
                       w.toH1Function.grad := by
   rcases exists_roundedCenteredCubeDirichletEuclideanHsRegularity d with
     ⟨s, hs, C, hC, hregular⟩

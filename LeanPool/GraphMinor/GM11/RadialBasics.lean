@@ -159,14 +159,14 @@ theorem exists_disc_in_openDisc [T2Space S] {r J : Set S} (hr : IsOpenDisc r) (h
   obtain ⟨-, ⟨φ⟩⟩ := hr
   have hJc : IsCompact J := by
     obtain ⟨f⟩ := hJ
-    have : J = range fun x : Circle => (f x).1 := by
+    have : J = range fun x : Circle => (f x).val := by
       ext y
       constructor
       · intro hy
         obtain ⟨x, hx⟩ := f.surjective ⟨y, hy⟩
         exact ⟨x, by simp [hx]⟩
       · rintro ⟨x, rfl⟩
-        exact (f x).2
+        exact (f x).property
     rw [this]
     exact isCompact_range (by fun_prop)
   -- The points of the plane that correspond to `J` lie in a smaller closed disc.
@@ -180,7 +180,7 @@ theorem exists_disc_in_openDisc [T2Space S] {r J : Set S} (hr : IsOpenDisc r) (h
     · obtain ⟨x₀, hx₀, hmax⟩ := hT'.exists_isMaxOn hne
         (f := fun x : OpenUnitDisc => ‖(x : EuclideanPlane)‖) (by fun_prop)
       have hn : ‖(x₀ : EuclideanPlane)‖ < 1 := by
-        have := x₀.2
+        have := x₀.property
         simpa [OpenUnitDisc] using this
       refine ⟨(‖(x₀ : EuclideanPlane)‖ + 1) / 2, by positivity, by linarith, fun x hx => ?_⟩
       have := hmax hx
@@ -192,20 +192,20 @@ theorem exists_disc_in_openDisc [T2Space S] {r J : Set S} (hr : IsOpenDisc r) (h
   have hin : ∀ x : ClosedUnitDisc, ρ • (x : EuclideanPlane) ∈ OpenUnitDisc := by
     intro x
     have hx : ‖(x : EuclideanPlane)‖ ≤ 1 := by
-      have := x.2
+      have := x.property
       simpa [ClosedUnitDisc] using this
     have : ‖ρ • (x : EuclideanPlane)‖ < 1 := by
       rw [norm_smul, Real.norm_of_nonneg h0.le]
       nlinarith
     simpa [OpenUnitDisc] using this
-  let m : ClosedUnitDisc → S := fun x => (φ ⟨ρ • x.1, hin x⟩).1
+  let m : ClosedUnitDisc → S := fun x => (φ ⟨ρ • x.val, hin x⟩).val
   have hmc : Continuous m := by
-    refine continuous_subtype_val.comp (φ.continuous.comp ?_)
+    refine continuous_subtypeVal.comp (φ.continuous.comp ?_)
     exact Continuous.subtype_mk (by fun_prop) _
   have hmi : Function.Injective m := by
     intro x y hxy
     have h₁ := φ.injective (Subtype.ext hxy)
-    have h₂ : ρ • x.1 = ρ • y.1 := congrArg Subtype.val h₁
+    have h₂ : ρ • x.val = ρ • y.val := congrArg Subtype.val h₁
     exact Subtype.ext (smul_right_injective _ h0.ne' h₂)
   have : CompactSpace ClosedUnitDisc := isCompact_iff_compactSpace.mp (isCompact_closedBall 0 1)
   have hemb := hmc.isClosedEmbedding hmi
@@ -223,11 +223,11 @@ theorem exists_disc_in_openDisc [T2Space S] {r J : Set S} (hr : IsOpenDisc r) (h
     refine ⟨⟨_, hmem⟩, ?_⟩
     have heq : (⟨ρ • (ρ⁻¹ • (z : EuclideanPlane)), hin ⟨_, hmem⟩⟩ : OpenUnitDisc) = z :=
       Subtype.ext (smul_inv_smul₀ h0.ne' _)
-    change (φ _).1 = y
+    change (φ _).val = y
     rw [heq, hz, φ.apply_symm_apply]
   obtain ⟨Δ, ⟨hsubΔ, hd, hb, -⟩, -⟩ := disc_oArc (range m) J hD hJD hJ
   refine ⟨Δ, hsubΔ.trans ?_, hd, hb⟩
   rintro _ ⟨x, rfl⟩
-  exact (φ _).2
+  exact (φ _).property
 
 end GraphMinor.GM11

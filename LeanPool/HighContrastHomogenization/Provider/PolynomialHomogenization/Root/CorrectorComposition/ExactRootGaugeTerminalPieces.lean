@@ -99,12 +99,12 @@ theorem exactRootCoeff_ae_identityGauge [NeZero d]
     (hIdentity : ∀ Q : TriadicCube d,
       (aIdentity.coeffOn Q).toCoeffField =
         (⇑(geom.centeredCoeffSpace (1 : Mat d) hI
-          (exactGaugeCoeffSpace a abar hS)).1 : CoeffField d))
+          (exactGaugeCoeffSpace a abar hS)).val : CoeffField d))
     (Q : TriadicCube d) :
     affineCoefficient (Selection.normalizedRoot (symmPart abar))
         ((Matrix.isUnit_iff_isUnit_det _).mp
           (normalizedRoot_posDef_of_posDef hS).isUnit)
-        (⇑(normalizedCenteredCoeff a abar hS).1) =ᵐ[volume]
+        (⇑(normalizedCenteredCoeff a abar hS).val) =ᵐ[volume]
       (aIdentity.coeffOn Q).toCoeffField := by
   obtain ⟨aRaw, hRawRaw⟩ := exists_normalizedReferenceCoeffFamily a abar hS 0
   have hRaw : ∀ Q' : TriadicCube d,
@@ -112,7 +112,7 @@ theorem exactRootCoeff_ae_identityGauge [NeZero d]
         affineCoefficient (Selection.normalizedRoot (symmPart abar))
           ((Matrix.isUnit_iff_isUnit_det _).mp
             (normalizedRoot_posDef_of_posDef hS).isUnit)
-          (⇑(normalizedCenteredCoeff a abar hS).1) := by
+          (⇑(normalizedCenteredCoeff a abar hS).val) := by
     intro Q'
     simpa using hRawRaw Q'
   have hglobal := rawIdentityCoeff_ae_global geom hS aRaw hRaw hI

@@ -112,7 +112,7 @@ theorem degree_perturb_lt {u : O[X]} (hu : u.Monic) (hn : n ≤ u.natDegree) :
       degree_eq_natDegree hu.ne_zero]
   rw [hmap]
   refine (degree_sum_le _ _).trans_lt ((Finset.sup_lt_iff (WithBot.bot_lt_coe _)).mpr fun i _ ↦ ?_)
-  exact (degree_C_mul_X_pow_le _ _).trans_lt (Nat.cast_lt.mpr (lt_of_lt_of_le i.2 hn))
+  exact (degree_C_mul_X_pow_le _ _).trans_lt (Nat.cast_lt.mpr (lt_of_lt_of_le i.isLt hn))
 
 theorem chartU_monic {u : O[X]} (hu : u.Monic) (hn : n ≤ u.natDegree) :
     (chartU u n).Monic :=

@@ -35,8 +35,8 @@ UsefulLaw F)
       Integrable (fun ω => (passageTime ω 0 z : ℝ) ^ 2) P ∧
       0 < variance (fun ω => (passageTime ω 0 z : ℝ)) P ∧
       c * Real.sqrt (variance (fun ω => (passageTime ω 0 z : ℝ)) P) ≤
-        (∫ ω, (passageTime ω 0 z : ℝ) ∂P) - μ.1 (point z) ∧
-      (∫ ω, (passageTime ω 0 z : ℝ) ∂P) - μ.1 (point z) ≤
+        (∫ ω, (passageTime ω 0 z : ℝ) ∂P) - μ.val (point z) ∧
+      (∫ ω, (passageTime ω 0 z : ℝ) ∂P) - μ.val (point z) ≤
         C * Real.sqrt (variance (fun ω => (passageTime ω 0 z : ℝ)) P) := by
   exact @meanExcess_asymp_sd_passageTime_of_useful_of_inputs
     @flat_mean_variance_moments_of_useful

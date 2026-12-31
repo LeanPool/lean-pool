@@ -28,7 +28,7 @@ variable {R : Type u} [Field R] [DecidableEq R] [Invertible (3 : R)]
 noncomputable def normalizedSurfaceRotationCycle (x : NormalizedMarkoffSurface R) :
     Finset (NormalizedMarkoffSurface R) := by
   classical
-  exact (Finset.range (rotationOrder x.1.u1)).image fun n =>
+  exact (Finset.range (rotationOrder x.val.u1)).image fun n =>
     (normalizedRotate1Surface^[n]) x
 
 /-- Every point of the normalized rotation cycle belongs to the full transported Gamma orbit. -/
@@ -48,7 +48,7 @@ omit [Invertible (3 : R)] in
 theorem normalizedSurfaceRotationCycle_image_val
     (x : NormalizedMarkoffSurface R) :
     (normalizedSurfaceRotationCycle x).image Subtype.val =
-      normalizedRotationCycle x.1.u1 x.1 := by
+      normalizedRotationCycle x.val.u1 x.val := by
   classical
   ext y
   simp only [normalizedSurfaceRotationCycle, normalizedRotationCycle, Finset.mem_image,
@@ -65,7 +65,7 @@ omit [Invertible (3 : R)] in
 theorem normalizedSurfaceRotationCycle_card
     (x : NormalizedMarkoffSurface R) :
     (normalizedSurfaceRotationCycle x).card =
-      (normalizedRotationCycle x.1.u1 x.1).card := by
+      (normalizedRotationCycle x.val.u1 x.val).card := by
   rw [← normalizedSurfaceRotationCycle_image_val x]
   exact (Finset.card_image_of_injective _ Subtype.val_injective).symm
 
@@ -74,7 +74,7 @@ omit [DecidableEq R] in
 honest lower bound for the orbit cardinality. -/
 theorem normalizedRotationCycle_card_le_normalizedGammaOrbit_ncard
     [Finite R] (x : NormalizedMarkoffSurface R) :
-    (normalizedRotationCycle x.1.u1 x.1).card ≤ (normalizedGammaOrbit x).ncard := by
+    (normalizedRotationCycle x.val.u1 x.val).card ≤ (normalizedGammaOrbit x).ncard := by
   classical
   let := Fintype.ofFinite R
   rw [← normalizedSurfaceRotationCycle_card x, ← Set.ncard_coe_finset]

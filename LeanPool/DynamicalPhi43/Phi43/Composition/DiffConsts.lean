@@ -54,7 +54,7 @@ def sliceDiffConst (κ : Kappa) (Csd c B R : ℝ) : ℝ :=
       max 1 (chainΓ c B)) * ((phi43ProductF κ).truncMulConst ^ 2 * (1 + chainΓ c B) ^ 4 * 5)) *
         (R + 1) ^ 3)
 
-variable (κ : Kappa) (η : NegExponent) (hη₁ : -2 / 3 < (η : ℝ)) (hκη : κ.1 < -1 / 2 - η)
+variable (κ : Kappa) (η : NegExponent) (hη₁ : -2 / 3 < (η : ℝ)) (hκη : κ.val < -1 / 2 - η)
   (N : ℕ) (hN : 3 ≤ N)
 
 /-- **The constant `K'` of the two-model restart composition.** -/

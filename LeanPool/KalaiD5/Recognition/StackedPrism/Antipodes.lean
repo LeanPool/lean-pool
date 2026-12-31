@@ -310,7 +310,7 @@ private theorem pos_of_table (hF : PolytopeSet F) (h0 : ∀ x : W, ∃ t : ℝ, 
     {i : Option (Bool × Fin 4)} (hi : i ∉ J) (hJ : {j | ¬ stackedPrismInc p x j} ⊆ insert i J)
     {z : Option (Bool × Fin 4) → ℝ} (hz : depMap ν z = (0, 1)) (hzJ : ∀ j ∈ J, z j = 0) :
     0 < z i :=
-  pos_of_missing_subset e hF h0 (extremePoints_subset (ev x).2) hi
+  pos_of_missing_subset e hF h0 (extremePoints_subset (ev x).property) hi
     (by rw [setOf_notMem_eq ev e hinc]; exact hJ) hz hzJ
 
 /-- Read on the table: let `u` be a vertex label with
@@ -334,7 +334,7 @@ private theorem exists_zeroSet_eq_of_criteria (hF : PolytopeSet F)
       Fintype.card (Option (Bool × Fin 4)) := by
     rw [hZ, hd, Set.ncard_eq_toFinset_card', Set.toFinset_ofPred, hu]
     rfl
-  obtain ⟨z, hz, hzZ, hzi⟩ := exists_mem_depBody_zeroSet e hF h0 (ev u).2 hcard (hZ u ▸ hJ)
+  obtain ⟨z, hz, hzZ, hzi⟩ := exists_mem_depBody_zeroSet e hF h0 (ev u).property hcard (hZ u ▸ hJ)
     fun k hkJ hk z hz hz0 ↦ mem_depBody_of_active_nonneg e hF h0 hz
       (hK k ((hinc u k).not.1 hk) hkJ z hz fun j hj hjk ↦ hz0 j ((hinc u j).not.2 hj) hjk)
   refine ⟨z, hz, Set.ext fun i ↦ ?_⟩
@@ -343,7 +343,7 @@ private theorem exists_zeroSet_eq_of_criteria (hF : PolytopeSet F)
     refine iff_of_false (hzi i ((hinc u i).2 hi) ?_) hiJ
     rcases hcrit i hi with h | ⟨u', hu'⟩
     · exact Or.inl h
-    · exact Or.inr ⟨ev u', extremePoints_subset (ev u').2, by rw [hZ]; exact hu'⟩
+    · exact Or.inr ⟨ev u', extremePoints_subset (ev u').property, by rw [hZ]; exact hu'⟩
   · exact hzZ i ((hinc u i).not.2 hi)
 
 /-- Case (C) (spanning circuit at `v = w`, `J = {T, R_s}`): if every active label lies in
@@ -434,7 +434,7 @@ private theorem exists_zeroSet_eq_RS (hF : PolytopeSet F)
       ((({some (false, x), some (true, x)} : Finset _)) : Set (Option (Bool × Fin 4))) := by
   classical
   have hmin := minimal_isPosCircuit_depCoord_iff_stackedPrismInc hF h0 ev e hinc
-  have hxp : (x : ℕ) ≤ p := by have := s.2; omega
+  have hxp : (x : ℕ) ≤ p := by have := s.isLt; omega
   have hR : ∀ t : Fin 4, ¬ stackedPrismInc p (some (.inr s)) (some (false, t)) ↔ t = x := by
     intro t
     simp only [stackedPrismInc, ne_eq, not_not, Fin.ext_iff, hx]

@@ -444,9 +444,7 @@ theorem FordRegimeConverse (q : Fin 4 → CircleCoordinates)
           Nat.cast_one, Matrix.vecCons_inj, Prod.mk.injEq, true_and, and_true, standard]
         repeat' first | constructor | (ext <;> simp <;> ring)
     · obtain ⟨i, hi⟩ := hline
-      have retainedLine :
-          (predecessor 0).1 = 0 ∨ (predecessor 2).1 = 0 ∨
-            (predecessor 3).1 = 0 := FordRegimeProof.retainedLine predecessor hq nonnegative i hi
+      have retainedLine := FordRegimeProof.retainedLine predecessor hq nonnegative i hi
       have predecessorLine : ∃ i : Fin 4, (predecessor i).1 = 0 := by
         fin_cases i
         · have strict := hq.2 0
@@ -460,32 +458,9 @@ theorem FordRegimeConverse (q : Fin 4 → CircleCoordinates)
         ih ⟨predecessorTuple, predecessorProof⟩ predecessorLine
       have unique := ProperBandCurvatureStructure predecessor
         ⟨predecessorTuple, predecessorProof⟩
-      have successorAction (x : Fin 4 → CircleCoordinates) :
-          BandPackingSymmetryQuadrupleAction g
-              ![(2 * (x 0).1 + 2 * (x 2).1 + 2 * (x 3).1 - (x 1).1,
-                  2 * (x 0).2 + 2 * (x 2).2 + 2 * (x 3).2 - (x 1).2),
-                x 0, x 2, x 3] =
-            ![(2 * ((BandPackingSymmetryQuadrupleAction g x) 0).1 +
-                  2 * ((BandPackingSymmetryQuadrupleAction g x) 2).1 +
-                  2 * ((BandPackingSymmetryQuadrupleAction g x) 3).1 -
-                  ((BandPackingSymmetryQuadrupleAction g x) 1).1,
-                  2 * ((BandPackingSymmetryQuadrupleAction g x) 0).2 +
-                  2 * ((BandPackingSymmetryQuadrupleAction g x) 2).2 +
-                  2 * ((BandPackingSymmetryQuadrupleAction g x) 3).2 -
-                  ((BandPackingSymmetryQuadrupleAction g x) 1).2),
-                (BandPackingSymmetryQuadrupleAction g x) 0,
-                (BandPackingSymmetryQuadrupleAction g x) 2,
-                (BandPackingSymmetryQuadrupleAction g x) 3] := FordRegimeProof.successorAction g
-                    hw x
-      have rotateAction (x : Fin 4 → CircleCoordinates) :
-          BandPackingSymmetryQuadrupleAction g ![x 0, x 2, x 3, x 1] =
-            ![(BandPackingSymmetryQuadrupleAction g x) 0,
-              (BandPackingSymmetryQuadrupleAction g x) 2,
-              (BandPackingSymmetryQuadrupleAction g x) 3,
-              (BandPackingSymmetryQuadrupleAction g x) 1] := FordRegimeProof.rotateAction g hw x
-      have determinantCoprime : ∀ (a : Int) (b d : Nat) (c : Int),
-          a * (d : Int) - (b : Int) * c = 1 → Nat.Coprime b a.natAbs :=
-              FordRegimeProof.determinantCoprime
+      have successorAction := FordRegimeProof.successorAction g hw
+      have rotateAction := FordRegimeProof.rotateAction g hw
+      have determinantCoprime := FordRegimeProof.determinantCoprime
       let next0 : FordFareyParameter :=
         { p := P.p + P.p₂, q := P.q + P.q₂,
           q_pos := by omega,

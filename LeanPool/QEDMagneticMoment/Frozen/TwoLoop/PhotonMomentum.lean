@@ -37,9 +37,9 @@ routing (X₂₂) it is (X₂₄). -/
 noncomputable def photonMomentum₂ {nf nA N : ℕ} {κ : Fin N → Wick.VertexKind}
     (C : Contraction nf nA κ) (kIn : Fin nA → Fin 4 → ℝ) (k : Line C → Fin 4 → ℝ)
     (a : Wick.PhotonSlot κ) : Fin 4 → ℝ :=
-  (∑ j, if C.1.2 (.inl j) = .inr a then kIn j else 0) +
+  (∑ j, if C.val.2 (.inl j) = .inr a then kIn j else 0) +
     ∑ g : PhotonLine C, ((if g.head = a then k (.inr g) else 0)
-      - (if g.1 = a then k (.inr g) else 0))
+      - (if g.val = a then k (.inr g) else 0))
 
 end QED.WickModel
 

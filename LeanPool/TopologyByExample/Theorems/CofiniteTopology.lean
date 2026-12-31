@@ -122,7 +122,7 @@ theorem joinedIn_of_finite_compl (hX : 𝔠 ≤ #X) {U : Set (_root_.CofiniteTop
   set G : Set (_root_.CofiniteTopology X) := Uᶜ ∪ {x, y}
   have hG : G.Finite := hU.union (toFinite _)
   have hmk : #(Gᶜ : Set (_root_.CofiniteTopology X)) = #(_root_.CofiniteTopology X) :=
-    mk_compl_of_infinite G (hG.lt_aleph0.trans_le (aleph0_le_continuum.trans hX))
+    mk_compl_of_infinite G (hG.mk_lt_aleph0.trans_le (aleph0_le_continuum.trans hX))
   obtain ⟨e⟩ : Nonempty (I ↪ (Gᶜ : Set (_root_.CofiniteTopology X))) := by
     rw [← lift_mk_le', mk_unitInterval, lift_continuum, hmk, lift_uzero]; exact hX
   have he (t : I) : (e t : _root_.CofiniteTopology X) ∈ U ∧ (e t : _root_.CofiniteTopology X) ≠ x ∧

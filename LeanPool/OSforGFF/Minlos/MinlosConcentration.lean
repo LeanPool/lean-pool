@@ -1197,7 +1197,7 @@ private lemma kernel_concentration_bound
       have h_c_supp : ∀ j, (c_list j).support ⊆ Finset.range N := by
         intro j
         simpa only [good, Finset.mem_filter, Finset.mem_univ, true_and]
-          using (good.equivFin.symm j).2
+          using (good.equivFin.symm j).property
       -- {∃ i ∈ good, ω(z(f i)) ≠ 0} = {∃ j : Fin n, ω(z(c_list j)) ≠ 0}
       have h_set_eq : {ω : E → ℝ | ∃ i ∈ good, ω (z (f i)) ≠ 0} =
           {ω | ∃ j : Fin n, ω (z (c_list j)) ≠ 0} := by
@@ -1207,7 +1207,7 @@ private lemma kernel_concentration_bound
         · rintro ⟨i, hi, hne⟩
           exact ⟨good.equivFin ⟨i, hi⟩, by rwa [Equiv.symm_apply_apply]⟩
         · rintro ⟨j, hne⟩
-          exact ⟨good.equivFin.symm j, (good.equivFin.symm j).2,
+          exact ⟨good.equivFin.symm j, (good.equivFin.symm j).property,
             by rwa [show f (good.equivFin.symm j) = c_list j from rfl]⟩
       simp_all
     rw [h_union]

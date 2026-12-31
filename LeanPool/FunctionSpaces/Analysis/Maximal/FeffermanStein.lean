@@ -110,7 +110,7 @@ variable {G : V → ℝ≥0∞} {t : ℝ≥0∞}
 at height `t` the mean `⨍_Q h`, and `0` outside the exceptional set `Ω`. -/
 noncomputable def czAverage (G : V → ℝ≥0∞) (t : ℝ≥0∞) (h : V → ℝ≥0∞) (y : V) : ℝ≥0∞ :=
   ∑' km : czMaximal G t,
-    (zcell km.1.1 km.1.2).indicator (fun _ => ⨍⁻ z in zcell km.1.1 km.1.2, h z ∂volume) y
+    (zcell km.val.1 km.val.2).indicator (fun _ => ⨍⁻ z in zcell km.val.1 km.val.2, h z ∂volume) y
 
 /-- The Calderón–Zygmund averages are measurable. -/
 theorem measurable_czAverage (h : V → ℝ≥0∞) : Measurable (czAverage G t h) :=
@@ -130,12 +130,12 @@ theorem czAverage_eq_of_mem {k : ℤ} {m : Fin (finrank ℝ V) → ℤ} (hkm : (
 theorem czAverage_eq_zero_of_notMem (h : V → ℝ≥0∞) {x : V} (hx : x ∉ czSet G t) :
     czAverage G t h x = 0 :=
   tsum_eq_zero_iff.2 fun km =>
-    Set.indicator_of_notMem (fun hx' => hx (zcell_subset_czSet km.2 hx')) _
+    Set.indicator_of_notMem (fun hx' => hx (zcell_subset_czSet km.property hx')) _
 
 /-- The sum over the maximal big cubes of the integrals of `h : V → [0, ∞]` over the cubes is
 the integral of `h` over the exceptional set `Ω`, since the cubes are disjoint. -/
 theorem tsum_setLIntegral_czMaximal (h : V → ℝ≥0∞) :
-    ∑' km : czMaximal G t, ∫⁻ z in zcell km.1.1 km.1.2, h z = ∫⁻ z in czSet G t, h z := by
+    ∑' km : czMaximal G t, ∫⁻ z in zcell km.val.1 km.val.2, h z = ∫⁻ z in czSet G t, h z := by
   rw [czSet, lintegral_biUnion czMaximal_countable (fun _ _ => measurableSet_zcell _ _)
     czMaximal_pairwiseDisjoint]
 
@@ -144,9 +144,9 @@ maximal big cubes `Q` of `G` at height `t` satisfy `a_Q ≤ c ∫_Q H` for a fun
 `H : V → [0, ∞]`, then `∑_Q a_Q ≤ c ∫ H`, since the cubes are disjoint
 (`Rd.tsum_setLIntegral_czMaximal`). -/
 theorem tsum_le_mul_lintegral_of_le_setLIntegral {a : czMaximal G t → ℝ≥0∞} {H : V → ℝ≥0∞}
-    (c : ℝ≥0∞) (h : ∀ km, a km ≤ c * ∫⁻ z in zcell km.1.1 km.1.2, H z) :
+    (c : ℝ≥0∞) (h : ∀ km, a km ≤ c * ∫⁻ z in zcell km.val.1 km.val.2, H z) :
     ∑' km, a km ≤ c * ∫⁻ z, H z :=
-  calc ∑' km, a km ≤ ∑' km : czMaximal G t, c * ∫⁻ z in zcell km.1.1 km.1.2, H z :=
+  calc ∑' km, a km ≤ ∑' km : czMaximal G t, c * ∫⁻ z in zcell km.val.1 km.val.2, H z :=
         tsum_le_tsum h
     _ = c * ∫⁻ z in czSet G t, H z := by rw [ENNReal.tsum_mul_left, tsum_setLIntegral_czMaximal]
     _ ≤ c * ∫⁻ z, H z := mul_le_mul_right (setLIntegral_le_lintegral _ _) _
@@ -180,14 +180,14 @@ radius. -/
 theorem maximal_indicator_czSet_le (h : V → ℝ≥0∞) {x : V} (hx : x ∉ czEnlarged G t) :
     maximal ((czSet G t).indicator h) x ≤ 3 ^ finrank ℝ V * maximal (czAverage G t h) x := by
   have := (czMaximal_countable (V := V) (G := G) (t := t)).to_subtype
-  have hU : czSet G t = ⋃ km : czMaximal G t, zcell (V := V) km.1.1 km.1.2 :=
+  have hU : czSet G t = ⋃ km : czMaximal G t, zcell (V := V) km.val.1 km.val.2 :=
     Set.biUnion_eq_iUnion _ _
   rw [hU]
-  exact maximal_indicator_iUnion_le (fun km : czMaximal G t => zcell km.1.1 km.1.2)
-    (fun km => zcellCenter km.1.1 km.1.2) (fun km => finrank ℝ V / 2 ^ km.1.1)
+  exact maximal_indicator_iUnion_le (fun km : czMaximal G t => zcell km.val.1 km.val.2)
+    (fun km => zcellCenter km.val.1 km.val.2) (fun km => finrank ℝ V / 2 ^ km.val.1)
     (fun _ => zcell_subset_closedBall _ _) (fun _ => measurableSet_zcell _ _)
     (fun _ => (volume_zcell_pos _ _).ne') (fun _ => (volume_zcell_lt_top _ _).ne) h
-    fun km hxkm => hx (mem_biUnion km.2 hxkm)
+    fun km hxkm => hx (mem_biUnion km.property hxkm)
 
 /-- The closed ball of radius `2n 2^(-k)` around the centre of a cube `Q_{k,m}` has volume
 `(2n)^n |B(0,1)| |Q_{k,m}|`. -/
@@ -210,11 +210,11 @@ theorem volume_czEnlarged_le :
       (2 * finrank ℝ V) ^ finrank ℝ V * volume (ball (0 : V) 1) * (t⁻¹ * ∫⁻ x, G x) := by
   calc volume (czEnlarged G t)
       ≤ ∑' km : czMaximal G t,
-          volume (closedBall (zcellCenter (V := V) km.1.1 km.1.2)
-            (2 * (finrank ℝ V / 2 ^ km.1.1))) :=
+          volume (closedBall (zcellCenter (V := V) km.val.1 km.val.2)
+            (2 * (finrank ℝ V / 2 ^ km.val.1))) :=
         measure_biUnion_le volume czMaximal_countable _
     _ = ∑' km : czMaximal G t, (2 * finrank ℝ V) ^ finrank ℝ V * volume (ball (0 : V) 1) *
-          volume (zcell (V := V) km.1.1 km.1.2) :=
+          volume (zcell (V := V) km.val.1 km.val.2) :=
         tsum_congr fun km => volume_closedBall_zcellCenter _ _
     _ = (2 * finrank ℝ V) ^ finrank ℝ V * volume (ball (0 : V) 1) * volume (czSet G t) := by
         rw [ENNReal.tsum_mul_left, czSet, measure_biUnion czMaximal_countable

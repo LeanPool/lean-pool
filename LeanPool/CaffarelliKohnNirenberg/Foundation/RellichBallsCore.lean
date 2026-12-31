@@ -187,7 +187,7 @@ theorem memLp_two_vec3_of_lintegral_sq_lt_top
       _ < ∞ := hfinite
   have hgSM : AEStronglyMeasurable g μ := hg.aestronglyMeasurable
   have hnormLp : MemLp (fun x => ‖g x‖) 2 μ := by
-    rw [memLp_iff, eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top
+    rw [memLp_iff_lintegral_rpow_eNorm_lt_top
       (by norm_num) (by norm_num) hgSM.norm]
     simpa [ENNReal.toReal_ofNat] using hfinite'
   exact (memLp_norm_iff hgSM).mp hnormLp
@@ -200,7 +200,7 @@ theorem memLp_two_real_of_lintegral_sq_lt_top
     (hfinite : ∫⁻ x, ENNReal.ofReal |f x| ^ (2 : ℝ) ∂μ < ∞) :
     MemLp f 2 μ := by
   have hsm : AEStronglyMeasurable f μ := hf.aestronglyMeasurable
-  rw [memLp_iff, eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top
+  rw [memLp_iff_lintegral_rpow_eNorm_lt_top
     (by norm_num) (by norm_num) hsm]
   simpa [ENNReal.toReal_ofNat, Real.eNorm_eq_ofReal_abs] using hfinite
 

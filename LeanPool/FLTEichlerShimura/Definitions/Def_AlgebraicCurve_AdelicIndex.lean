@@ -110,7 +110,7 @@ theorem lSpace_mono (hDE : D ≤ E) : LSpace D ≤ LSpace E := fun _ hf v =>
 
 theorem algebraMap_mem_lSpace_zero (c : K) :
     algebraMap K F c ∈ LSpace (0 : Divisor K F) := fun v => by
-  rw [Finsupp.coe_zero, Pi.zero_apply, WithZero.exp_zero]
+  rw [FunLike.coe_zero, Pi.zero_apply, WithZero.exp_zero]
   exact v.adicValuation_algebraMap_le_one c
 
 theorem one_mem_lSpace_zero : (1 : F) ∈ LSpace (0 : Divisor K F) := by
@@ -179,7 +179,7 @@ theorem diagonal_mem_adeleSpace [HasPrincipalDivisors K F] (f : F) :
     refine adeleBdd_le_adeleSpace (D := -P) ?_
     intro v
     rw [diagonalHom_apply,
-      show ((-P : Divisor K F) v) = -v.ord f by rw [Finsupp.neg_apply, hPord v]]
+      show ((-P : Divisor K F) v) = -v.ord f by rw [neg_apply, hPord v]]
     exact le_of_eq (by rw [Place.ord, neg_neg, WithZero.exp_log (v.adicValuation_ne_zero hf)])
 
 variable (K F) in
@@ -306,7 +306,7 @@ theorem mulAdele_mem_adeleBdd_sub {f : F} (hf : f ≠ 0) {P : Divisor K F}
     (hP : ∀ v, P v = v.ord f) {D : Divisor K F} {α : Place K F → F}
     (hα : α ∈ adeleBdd D) : mulAdele K f α ∈ adeleBdd (D - P) := by
   intro v
-  rw [mulAdele_apply, Valuation.map_mul, Finsupp.sub_apply, hP v,
+  rw [mulAdele_apply, Valuation.map_mul, sub_apply, hP v,
     show v.adicValuation f = WithZero.exp (-v.ord f) by
       rw [Place.ord, neg_neg, WithZero.exp_log (v.adicValuation_ne_zero hf)]]
   calc WithZero.exp (-v.ord f) * v.adicValuation (α v)
@@ -408,9 +408,9 @@ theorem weilSmul_mem_omegaSpace_of_mem_lSpace [HasPrincipalDivisors K F]
   · obtain ⟨P, hPord, _⟩ := HasPrincipalDivisors.exists_divisor (K := K) g hg0
     refine omegaSpace_antitone ?_ (weilSmul_mem_omegaSpace_add hg0 hPord hφ)
     intro v
-    rw [Finsupp.add_apply, hPord v]
+    rw [add_apply, hPord v]
     have hgL := (mem_lSpace_iff_ord.mp hg).resolve_left hg0 v
-    rw [Finsupp.sub_apply] at hgL
+    rw [sub_apply] at hgL
     linarith
 
 variable (K F) in
@@ -419,7 +419,7 @@ by `D`. -/
 def residuePairing [HasPrincipalDivisors K F] (W D : Divisor K F)
     {φ : Module.Dual K (adeleSpace K F)} (hφ : φ ∈ omegaSpace W) :
     LSpace (W - D) →ₗ[K] omegaSpace D where
-  toFun g := ⟨weilSmul K F (g : F) φ, weilSmul_mem_omegaSpace_of_mem_lSpace hφ g.2⟩
+  toFun g := ⟨weilSmul K F (g : F) φ, weilSmul_mem_omegaSpace_of_mem_lSpace hφ g.property⟩
   map_add' g₁ g₂ := by
     refine Subtype.ext ?_
     change weilSmul K F ((g₁ : F) + (g₂ : F)) φ

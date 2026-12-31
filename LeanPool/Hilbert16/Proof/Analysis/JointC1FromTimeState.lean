@@ -56,14 +56,15 @@ theorem jointC1FromTimeState
       (J z.1 z.2).comp (ContinuousLinearMap.snd ℝ ℝ E)
   have hopen : IsOpen (T ×ˢ U) := hT.prod hU
   have hD : ContinuousOn D (T ×ˢ U) := by
-    exact ((ContinuousLinearMap.smulRightL ℝ (ℝ × E) F
+    exact ((ContinuousLinearMap.smulRightL ℝ ℝ ℝ (ℝ × E) F
       (ContinuousLinearMap.fst ℝ ℝ E)).continuous.comp_continuousOn hA).add
         (hJ.clm_comp continuousOn_const)
   have hd (z : ℝ × E) (hz : z ∈ T ×ˢ U) :
       HasFDerivAt (fun z : ℝ × E ↦ Φ z.1 z.2) (D z) z := by
     have htime : ContinuousAt
         (fun p : ℝ × E ↦ (1 : ℝ →L[ℝ] ℝ).smulRight (A p.1 p.2)) z :=
-      (ContinuousLinearMap.smulRightL ℝ ℝ F (1 : ℝ →L[ℝ] ℝ)).continuous.continuousAt.comp
+      (ContinuousLinearMap.smulRightL ℝ ℝ ℝ ℝ F
+        (1 : ℝ →L[ℝ] ℝ)).continuous.continuousAt.comp
         (hA.continuousAt (hopen.mem_nhds hz))
     have hp := hasStrictFDerivAt_uncurry_coprod
       (f := Φ) (f₁ := fun t x ↦ (1 : ℝ →L[ℝ] ℝ).smulRight (A t x))

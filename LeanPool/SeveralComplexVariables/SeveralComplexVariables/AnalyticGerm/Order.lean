@@ -519,7 +519,7 @@ theorem holomorphicTaylorSeries_const (a : ℂ) (x : Fin n → ℂ) :
       have : k = 0 := by
         ext i
         have := congrFun hcount i
-        simpa only [count_multiIndexList, List.count_nil, Finsupp.zero_apply] using this
+        simpa only [count_multiIndexList, List.count_nil, zero_apply] using this
       exact hk this
     change holomorphicTaylorSeries (fun _ => a) x k = 0
     simp [holomorphicTaylorSeries, multiIndexDeriv, hzero _ hlist]

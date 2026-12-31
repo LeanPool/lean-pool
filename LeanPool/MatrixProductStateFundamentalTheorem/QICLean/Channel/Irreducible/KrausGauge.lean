@@ -66,7 +66,7 @@ lemma mapLM_tpGauge_eq_similarityMap
       _ = S * (∑ i : ι, K i * (S⁻¹ * X * S⁻¹ * (K i)ᴴ)) * S := by
             simp only [← Matrix.sum_mul, ← Matrix.mul_sum]
       _ = similarityMap (D := D) S⁻¹ (mapLM K) X := by
-            simp [similarityMap, mapLM_apply, S, hS_inv_inv, hS_inv_herm',
+            simp [similarityMap_apply, mapLM_apply, S, hS_inv_inv, hS_inv_herm',
               Matrix.mul_assoc]
   exact congrFun (congrFun hcalc i) j
 

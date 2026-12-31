@@ -17,11 +17,11 @@ public import Mathlib.Order.LiminfLimsup
 # Selection of a good radius (`lem:good-radii#scale-selection`)
 
 Lemma `lem:good-radii` (iii), as proved
-in the paper: if `limsup_{r→0} r^{-γ} Ξ(B̄_r(x)) = ∞` with `γ > 0`, then for every `K ≥ 1`
-and `r₀ > 0` some `r ∈ (0, r₀)` has `Ξ(B̄_r(x)) ≥ K r^γ` and
-`Ξ(B̄_r(x)) ≤ 2·32^γ Ξ(B̄_{r/32}(x))`.
+in the paper: if `limsup_{r→0} r^{-γ} Ξ(B‾_r(x)) = ∞` with `γ > 0`, then for every `K ≥ 1`
+and `r₀ > 0` some `r ∈ (0, r₀)` has `Ξ(B‾_r(x)) ≥ K r^γ` and
+`Ξ(B‾_r(x)) ≤ 2·32^γ Ξ(B‾_{r/32}(x))`.
 
-The proof argues by contradiction. Write `φ(r) = Ξ(B̄_r(x))`, monotone and at most
+The proof argues by contradiction. Write `φ(r) = Ξ(B‾_r(x))`, monotone and at most
 `M = Ξ(ℝⁿ) < ∞`. If every admissible `r ∈ (0, r₀)` (one with `φ(r) ≥ K r^γ`) has
 `φ(r) > 2·32^γ φ(r/32)`, then `φ(ϱ) ≤ B ϱ^γ` on `(0, r₀)` with
 `B = max (32^γ K) (M (32/r₀)^γ)`: by induction on `i`, for `ϱ ∈ [r₀/32^i, r₀)`. For

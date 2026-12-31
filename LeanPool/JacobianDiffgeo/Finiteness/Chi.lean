@@ -232,6 +232,6 @@ theorem exists_ne_zero_mem_linSys [ConnectedSpace X] {D : RS.Divisor X}
   have hpos : (0 : ℤ) < (RS.l D : ℤ) := lt_of_lt_of_le h hle
   have hposNat : 0 < RS.l D := by exact_mod_cast hpos
   obtain ⟨x, hx0⟩ := Module.finrank_pos_iff_exists_ne_zero.1 hposNat
-  exact ⟨(x : RS.Mero X), x.2, fun hc => hx0 (Subtype.ext hc)⟩
+  exact ⟨(x : RS.Mero X), x.property, fun hc => hx0 (Subtype.ext hc)⟩
 
 end RS.Finiteness

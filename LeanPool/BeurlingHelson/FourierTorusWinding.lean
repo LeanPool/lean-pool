@@ -73,7 +73,8 @@ theorem affine_line_coeff_frequency (f : C(UnitAddTorus d, ℂ)) (v : d → ℝ)
     funext x
     have hmul : mFourier (-n) (x+line v t)=mFourier (-n) x*mFourier (-n) (line v t) := by
       unfold mFourier
-      simp only [ContinuousMap.coe_mk,Pi.add_apply,fourier_apply,zsmul_add,AddCircle.toCircle_add,
+      simp only [ContinuousMap.coe_mk,Pi.add_apply,AddCircle.fourier_apply,zsmul_add,
+        AddCircle.toCircle_add,
           Circle.coe_mul,←Finset.prod_mul_distrib]
     rw [hmul,hinv]
     simp only [smul_eq_mul]
@@ -156,14 +157,14 @@ theorem finite_torus_all_winding (r : ℕ) (f : C(UnitAddTorus (Fin r), ℂ))
     exact mul_left_cancel₀ (by positivity : (2*Real.pi)≠0) he
   have H : ∀ x,phaseExp ((n:ℝ)*p x)=∑' k,c k*χ x (F k) := by
     intro x
-    rw [phaseExp_nsmul,hphase,←ContinuousMap.pow_apply]
+    rw [phaseExp_nsmul,hphase,←pow_apply]
     exact torus_series_identity (f^n) v hs x
   have he := real_frequency_bound c F hF hs _ (uniform_scaled p hp (n:ℝ)) H t
   rw [defect_scale p hp,abs_of_nonneg (Nat.cast_nonneg n)] at he
   have hM : 1≤∑' k,‖c k‖ := by
     have hnorm : ∀ k, ‖c k*χ 0 (F k)‖=‖c k‖ := by intro k; rw [norm_mul,χ_norm,mul_one]
     have hh := norm_tsum_le_tsum_norm (show Summable (fun k=>‖c k*χ 0 (F k)‖) by
-        simpa only [hnorm,c,ContinuousMap.coe_pow] using hs)
+        simpa only [hnorm,c,FunLike.coe_pow] using hs)
     rw [←H 0] at hh
     unfold phaseExp at hh
     simp only [Complex.norm_exp,Complex.mul_re,Complex.ofReal_re,Complex.ofReal_im,Complex.I_re,

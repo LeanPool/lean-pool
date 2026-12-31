@@ -387,9 +387,9 @@ theorem isSubfieldLinearGraph_of_two_lt_maxDirectionPrimePow {e : ℕ} {f : F �
         ring
       rw [hre, hu_add d hd, h₁ d hd, h₂ d hd, add_zero]
     smul_mem' := fun c {P} hP d hd ↦ by
-      change (u d hd).eval (c.1 * P.2 - d * (c.1 * P.1)) = 0
-      have hre : c.1 * P.2 - d * (c.1 * P.1) = c.1 * (P.2 - d * P.1) := by ring
-      rw [hre, hu_smul d hd c.1 c.2, hP d hd, mul_zero]
+      change (u d hd).eval (c.val * P.2 - d * (c.val * P.1)) = 0
+      have hre : c.val * P.2 - d * (c.val * P.1) = c.val * (P.2 - d * P.1) := by ring
+      rw [hre, hu_smul d hd c.val c.property, hP d hd, mul_zero]
   }
   have hG_sub_W : ∀ x : F, (x, f x) ∈ W := fun x d hd ↦
     (hu_eval d hd (f x - d * x)).mpr ⟨x, rfl⟩

@@ -105,9 +105,9 @@ theorem measurable_matVecMul_freshShellCubeAverage_cubeAverageVec [NeZero d]
       matVecMul (freshShellCubeAverage R omega.val n m)
         (cubeAverageVec R (fun x => (wD omega.val).toH1Function.grad x)) :=
   measurable_matVecMul_of_measurable
-    ((measurable_freshShellCubeAverage hR n m).comp measurable_subtype_coe)
+    ((measurable_freshShellCubeAverage hR n m).comp measurable_subtypeVal)
     ((measurable_cubeAverageVec_freshShellDirichletGrad hR sigmaInv n m e wD hwD).comp
-      measurable_subtype_coe)
+      measurable_subtypeVal)
 
 /-- **`hmeasX` at the closure's Dirichlet family.** -/
 theorem aestronglyMeasurable_step5PairingX [NeZero d] (M : ABKModel d) (n : ℤ) (h : ℕ)

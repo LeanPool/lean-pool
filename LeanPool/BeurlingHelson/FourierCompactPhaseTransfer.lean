@@ -99,9 +99,9 @@ theorem compact_phase_oscillation (χf : Γ →+ (G →+ UnitAddCircle)) (hi : F
     exact hI (mul_left_cancel₀ (by positivity : (2*Real.pi)≠0) h)
   have hchar (t:ℝ) (k:Γ) :
       (AddCircle.toCircle (lineChar i t k):ℂ)=χ t (F k) := by
-    rw [←fourier_one]
+    rw [←AddCircle.fourier_one]
     unfold lineChar
-    simp only [AddMonoidHom.coe_mk,ZeroHom.coe_mk,fourier_coe_apply]
+    simp only [AddMonoidHom.coe_mk,ZeroHom.coe_mk,AddCircle.fourier_coe_apply]
     unfold χ F
     congr 1
     push_cast

@@ -158,7 +158,7 @@ theorem linearPhase_continuous (n : d → ℤ) : Continuous (linearPhase n) := b
 theorem linearPhase_fourier (n : d → ℤ) (x : d → ℝ) :
     phaseExp (linearPhase n x)=mFourier n (cover x) := by
   unfold linearPhase mFourier cover phaseExp
-  simp only [ContinuousMap.coe_mk,fourier_coe_apply]
+  simp only [ContinuousMap.coe_mk,AddCircle.fourier_coe_apply]
   rw [←Complex.exp_sum]
   congr 1
   push_cast

@@ -71,7 +71,7 @@ theorem null_small (D : Type*) [TopologicalSpace D] :
     continuous_iff_continuousAt.mpr fun d => (h d).1.continuousAt.comp cf.continuousAt
   refine ⟨fun p => Lie.exp G ((1 - p.1.val) • Lie.log G (f p.2)), ?_, ?_, ?_⟩
   · have t : Continuous (fun p : I × D => 1 - p.1.val) :=
-      continuous_const.sub (continuous_subtype_val.comp continuous_fst)
+      continuous_const.sub (continuous_subtypeVal.comp continuous_fst)
     exact (Lie.smooth_exp G).continuous.comp (t.smul (c.comp continuous_snd))
   · intro d
     simpa using (h d).2

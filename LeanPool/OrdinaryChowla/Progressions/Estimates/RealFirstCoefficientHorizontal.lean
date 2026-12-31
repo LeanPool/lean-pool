@@ -48,7 +48,7 @@ theorem realAdaptedDirectionalDerivative_polynomial
       coefficients_directionalDerivative]
     simp only [TensorProduct.tmul_sum, TensorProduct.tmul_smul,
       F.realAdaptedPolynomialMap_coefficient_tmul]
-  | add x y hx hy => simp only [map_add, Finsupp.add_apply, hx, hy]
+  | add x y hx hy => simp only [map_add, add_apply, hx, hy]
 
 theorem realAdaptedDirectionalDerivative_tensor
     (x : ℝ ⊗[ℚ] F.adaptedLieSubalgebra (fun _ : σ => 1)) :

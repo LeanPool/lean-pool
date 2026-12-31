@@ -38,8 +38,8 @@ private theorem hqone :
         ∀ (P : FordFareyParameter),
           ∀ (Ci : BandCircle),
             ∀ (i : Fin 3),
-              FordRecursiveQuadruple P i.succ = Ci.1.1 →
-                (1 : ℤ) < Ci.1.1.1 →
+              FordRecursiveQuadruple P i.succ = Ci.val.val →
+                (1 : ℤ) < Ci.val.val.1 →
                   i = (0 : Fin (3 : ℕ)) ∧ P.q₁ < P.q₂ ∨
                       i = (1 : Fin (3 : ℕ)) ∧ P.q₂ < P.q₁ →
                     ∀ (T : ProtoTile),
@@ -97,7 +97,7 @@ private theorem hC0pos :
       classical
       exact
         ∀ (P : FordFareyParameter), ∀ (C0 : BandCircle), (FordRecursiveQuadruple P (0 : Fin (4 :
-            ℕ)) = C0.1.1) → ((1 < P.q) → (0 < C0.1.1.1)) ) := by
+            ℕ)) = C0.val.val) → ((1 < P.q) → (0 < C0.val.val.1)) ) := by
   classical
   intro P C0 hC0 hqone
   rw [← hC0]
@@ -112,11 +112,11 @@ private theorem hCicurv :
         ∀ (P : FordFareyParameter)
           (Ci : BandCircle) (i : Fin (3 : ℕ)),
           FordRecursiveQuadruple P i.succ =
-              Ci.1.1 →
+              Ci.val.val →
             i = (0 : Fin (3 : ℕ)) ∧ P.q₁ < P.q₂ ∨ i = (1 : Fin (3 : ℕ)) ∧ P.q₂ < P.q₁ →
               (0 : ℕ) < P.q₁ →
                 let n := if i = (0 : Fin (3 : ℕ)) then P.q₁ else P.q₂;
-                Ci.1.1.1 =
+                Ci.val.val.1 =
                   (↑n : ℤ) ^ (2 : ℕ)) := by
   classical
   intro P Ci i hCi hsmall hrpos n
@@ -132,9 +132,9 @@ private theorem hnlarge :
         ∀ (P : FordFareyParameter),
           ∀ (Ci : BandCircle),
             ∀ (i : Fin 3),
-              (1 : ℤ) < Ci.1.1.1 →
+              (1 : ℤ) < Ci.val.val.1 →
                 let n := if i = 0 then P.q₁ else P.q₂
-                0 < n → Ci.1.1.1 = (n : Int) ^ 2 → 1 < n
+                0 < n → Ci.val.val.1 = (n : Int) ^ 2 → 1 < n
     ) := by
   classical
   intro P Ci i hlarge n hnpos hCicurv
@@ -175,7 +175,7 @@ private theorem hFord :
         ∀ (P : FordFareyParameter),
           ∀ (Ci : BandCircle),
             ∀ (i : Fin 3),
-              (FordRecursiveQuadruple P i.succ = Ci.1.1) →
+              (FordRecursiveQuadruple P i.succ = Ci.val.val) →
                 ((i = (0 : Fin (3 : ℕ)) ∧ P.q₁ < P.q₂ ∨
                     i = (1 : Fin (3 : ℕ)) ∧ P.q₂ < P.q₁) →
                   ((0 < P.q₁) →
@@ -187,7 +187,7 @@ private theorem hFord :
                               ∀ (c : Int),
                                 (a * (d : Int) - (b : Int) * c = 1) →
                                   (Nat.Coprime b a.natAbs)) →
-                        (BandPrototile Ci.1.1 (FordTile n)))))))) := by
+                        (BandPrototile Ci.val.val (FordTile n)))))))) := by
   classical
   intro P Ci i hCi hsmall hrpos hspos n determinantCoprime
   rcases hsmall with ⟨rfl, _⟩ | ⟨rfl, _⟩
@@ -549,10 +549,11 @@ private theorem hRS :
     (by
       classical
       exact
-        ∀ (P : FordFareyParameter), ∀ (Ci : BandCircle), ∀ (i : Fin 3), ((1 : ℤ) < Ci.1.1.1) → (∀
+        ∀ (P : FordFareyParameter), ∀ (Ci : BandCircle), ∀ (i : Fin 3), ((1 :
+          ℤ) < Ci.val.val.1) → (∀
             (u : GaussianInt), ∀ (Rminus : ProtoTile), ∀ (Rplus : ProtoTile),
         let n := if i = 0 then P.q₁ else P.q₂
-        (Ci.1.1.1 = (n : Int) ^ 2) → (
+        (Ci.val.val.1 = (n : Int) ^ 2) → (
         let vm : GaussianInt := u + if i = 0 then ⟨P.q, 0⟩ else ⟨0, P.q⟩
         let vp : GaussianInt := u + if i = 0 then ⟨P.q₂, P.q⟩ else ⟨-(P.q₂ : Int), 0⟩
         (TileCentroid Rplus - TileCentroid Rminus = GaussianRealPoint (vp - vm)) → ((Zsqrtd.norm
@@ -574,10 +575,10 @@ private theorem hincoming :
     (by
       classical
       exact
-        ∀ (Ci : BandCircle), (0 < Ci.1.1.1) → (∀ (Q : Fin (4 : ℕ) → CircleCoordinates),
-            (SemiProperQuadruple Q) → ((Q (0 : Fin (4 : ℕ)) = Ci.1.1) → ((ProperBandQuadruple Q)
+        ∀ (Ci : BandCircle), (0 < Ci.val.val.1) → (∀ (Q : Fin (4 : ℕ) → CircleCoordinates),
+            (SemiProperQuadruple Q) → ((Q (0 : Fin (4 : ℕ)) = Ci.val.val) → ((ProperBandQuadruple Q)
             → (∀ (j : Fin 3), Zsqrtd.norm (BandVectors.1 (Q j.succ) (Q 0)) = (Q j.succ).1 +
-            Ci.1.1.1)))) ) := by
+            Ci.val.val.1)))) ) := by
   classical
   intro Ci hCipos Q hQsemi hQ0 hQproper j
   have hj : j.succ ≠ (0 : Fin 4) := by
@@ -628,7 +629,7 @@ private theorem hnotouch :
                       ∀ (tiles : List ProtoTile),
                         let n := if i = 0 then P.q₁ else P.q₂
                         n < P.q →
-                          Ci.1.1.1 = (n : Int) ^ 2 →
+                          Ci.val.val.1 = (n : Int) ^ 2 →
                             1 < n →
                               let vm : GaussianInt :=
                                 u + if i = 0 then ⟨P.q, 0⟩ else ⟨0, P.q⟩
@@ -639,13 +640,13 @@ private theorem hnotouch :
                                 Zsqrtd.norm (vp - vm) = (P.q : Int) ^ 2 + (n : Int) ^ 2 →
                                 Function.Injective GaussianRealPoint →
                                 ∀ (Q : Fin (4 : ℕ) → CircleCoordinates),
-                                Q (0 : Fin (4 : ℕ)) = Ci.1.1 →
-                                (∀ (j : Fin (3 : ℕ)), (Q j.succ).1 < Ci.1.1.1) →
+                                Q (0 : Fin (4 : ℕ)) = Ci.val.val →
+                                (∀ (j : Fin (3 : ℕ)), (Q j.succ).1 < Ci.val.val.1) →
                                 ProperBandQuadruple Q →
                                 (∀ (j : Fin 3),
                                 Zsqrtd.norm (BandVectors.1 (Q j.succ) (Q 0)) =
-                                (Q j.succ).1 + Ci.1.1.1) →
-                                BandPrototile Ci.1.1 base →
+                                (Q j.succ).1 + Ci.val.val.1) →
+                                BandPrototile Ci.val.val base →
                                 (∀ T ∈ tiles,
                                 T ∈ RegularTileFamily base (TilingLattice Ci)) →
                                 Rminus ∈ tiles →
@@ -676,8 +677,8 @@ private theorem hnadj :
     (by
       classical
       exact
-        ∀ (Ci : BandCircle), ((1 : ℤ) < Ci.1.1.1) → (∀ (orientation : Bool), ∀ (Rminus :
-            ProtoTile), ∀ (Rplus : ProtoTile), (¬ TileTouching Rminus Rplus) → (¬ (if Ci.1.1.1 =
+        ∀ (Ci : BandCircle), ((1 : ℤ) < Ci.val.val.1) → (∀ (orientation : Bool), ∀ (Rminus :
+            ProtoTile), ∀ (Rplus : ProtoTile), (¬ TileTouching Rminus Rplus) → (¬ (if Ci.val.val.1 =
             1 then ∃ v : GaussianInt, UnitTriangularStep orientation v ∧ TileCentroid Rplus -
             TileCentroid Rminus = GaussianRealPoint v else TileTouching Rminus Rplus))) ) := by
   classical
@@ -688,12 +689,13 @@ private theorem ancestorFoot :
     (by
       classical
       exact
-        ∀ (C0 : BandCircle), ∀ (Ci : BandCircle), (0 < C0.1.1.1) → (∀ (A : ProtoTile), ∀ (root :
+        ∀ (C0 : BandCircle), ∀ (Ci : BandCircle), (0 < C0.val.val.1) → (∀ (A : ProtoTile), ∀ (root :
             ProtoTile), ∀ (g : PartialOdometer), ∀ (f : PartialOdometer), (AncestorOdometer
-            Ci.1.1 C0.1.1 A root g f) → (FootprintVertices A ⊆ FootprintVertices root)) ) := by
+            Ci.val.val C0.val.val A root g f) → (FootprintVertices A ⊆
+              FootprintVertices root)) ) := by
   classical
   intro C0 Ci hC0pos A root g f ha x hx
-  rw [← PositiveCurvatureTileOdometerDomain C0.1.1 root f hC0pos ha.1]
+  rw [← PositiveCurvatureTileOdometerDomain C0.val.val root f hC0pos ha.1]
   apply ha.2.2.2.1
   change x ∈ (g.domain : Set GaussianInt)
   rw [ha.2.2.1]
@@ -707,13 +709,15 @@ private theorem hwroot :
             PartialOdometer), ∀ (h' : PartialOdometer), ∀ (tiles : List ProtoTile), ∀
             (reverseTiles : List ProtoTile), ∀ (hs : List PartialOdometer), ∀ (reverseHs : List
             PartialOdometer), (∀ U ∈ (List.drop (1 : ℕ) tiles).dropLast, ∃ (g : PartialOdometer),
-            (U, g) ∈ tiles.zip hs ∧ AncestorOdometer Ci.1.1 C0.1.1 U T g h) → ((∀ V ∈ (List.drop
+            (U, g) ∈ tiles.zip hs ∧ AncestorOdometer Ci.val.val C0.val.val U T g h)
+              → ((∀ V ∈ (List.drop
             (1 : ℕ) reverseTiles).dropLast, ∃ (k : PartialOdometer), (V, k) ∈ reverseTiles.zip
-            reverseHs ∧ AncestorOdometer Ci.1.1 C0.1.1 V T' k h') → (∀ (walk : List GaussianInt),
+            reverseHs ∧ AncestorOdometer Ci.val.val C0.val.val V T' k h')
+              → (∀ (walk : List GaussianInt),
             (∀ x ∈ walk, (∃ a ∈ (List.drop (1 : ℕ) tiles).dropLast, x ∈ FootprintVertices a) ∧ ∃
             b ∈ (List.drop (1 : ℕ) reverseTiles).dropLast, x ∈ FootprintVertices b) → ((∀ (A :
             ProtoTile), ∀ (root : ProtoTile), ∀ (g : PartialOdometer), ∀ (f : PartialOdometer),
-            (AncestorOdometer Ci.1.1 C0.1.1 A root g f) → (FootprintVertices A ⊆
+            (AncestorOdometer Ci.val.val C0.val.val A root g f) → (FootprintVertices A ⊆
             FootprintVertices root)) → (∀ (x : GaussianInt), (x ∈ walk) → (x ∈ FootprintVertices
             T ∩ FootprintVertices T'))))) ) := by
   classical
@@ -901,9 +905,9 @@ end SmallerStringGeometry
 theorem P4158T1SmallerStringEdges
     (P : FordFareyParameter) (hq : ProperBandQuadruple (FordRecursiveQuadruple P))
     (C0 Ci : BandCircle) (i : Fin 3)
-    (hC0 : FordRecursiveQuadruple P 0 = C0.1.1)
-    (hCi : FordRecursiveQuadruple P i.succ = Ci.1.1)
-    (hlarge : 1 < Ci.1.1.1)
+    (hC0 : FordRecursiveQuadruple P 0 = C0.val.val)
+    (hCi : FordRecursiveQuadruple P i.succ = Ci.val.val)
+    (hlarge : 1 < Ci.val.val.1)
     (hsmall : (i = 0 ∧ P.q₁ < P.q₂) ∨ (i = 1 ∧ P.q₂ < P.q₁))
     (T T' : ProtoTile) (h h' : PartialOdometer) (u : GaussianInt)
     (hc : T.cells = (TileTranslation (FordTile P.q) u).cells)
@@ -918,8 +922,8 @@ theorem P4158T1SmallerStringEdges
     (hf : OdometerStringRespect Ci orientation base Rminus Rplus tiles hs)
     (hr : OdometerStringRespect Ci orientation base Rplus Rminus reverseTiles reverseHs)
     (hminus hplus : PartialOdometer)
-    (hOm : TileOdometer Ci.1.1 Rminus hminus)
-    (hOp : TileOdometer Ci.1.1 Rplus hplus)
+    (hOm : TileOdometer Ci.val.val Rminus hminus)
+    (hOp : TileOdometer Ci.val.val Rplus hplus)
     (hcm : TileCentroid Rminus - TileCentroid T = (1 / 2 : Real) •
       GaussianRealPoint (BandVectors.1 (FordRecursiveQuadruple P i.succ)
         (FordRecursiveQuadruple P 0) - BandVectors.1 (FordRecursiveQuadruple P 0)
@@ -929,9 +933,9 @@ theorem P4158T1SmallerStringEdges
         (FordRecursiveQuadruple P 0) + BandVectors.1 (FordRecursiveQuadruple P 0)
           (FordRecursiveQuadruple P i.succ)))
     (hanc : ∀ U, U ∈ (tiles.drop 1).dropLast → ∃ g, (U, g) ∈ tiles.zip hs ∧
-      AncestorOdometer Ci.1.1 C0.1.1 U T g h)
+      AncestorOdometer Ci.val.val C0.val.val U T g h)
     (hanc' : ∀ V, V ∈ (reverseTiles.drop 1).dropLast → ∃ k,
-      (V, k) ∈ reverseTiles.zip reverseHs ∧ AncestorOdometer Ci.1.1 C0.1.1 V T' k h') :
+      (V, k) ∈ reverseTiles.zip reverseHs ∧ AncestorOdometer Ci.val.val C0.val.val V T' k h') :
     Rminus.cells = (TileTranslation (FordTile (if i = 0 then P.q₁ else P.q₂))
       (u + if i = 0 then ⟨P.q, 0⟩ else ⟨0, P.q⟩)).cells ∧
     Rplus.cells = (TileTranslation (FordTile (if i = 0 then P.q₁ else P.q₂))
@@ -943,8 +947,8 @@ theorem P4158T1SmallerStringEdges
       ∃ (U V : ProtoTile) (g k : PartialOdometer),
         U ∈ (tiles.drop 1).dropLast ∧ V ∈ (reverseTiles.drop 1).dropLast ∧
         (U, g) ∈ tiles.zip hs ∧ (V, k) ∈ reverseTiles.zip reverseHs ∧
-        AncestorOdometer Ci.1.1 C0.1.1 U T g h ∧
-        AncestorOdometer Ci.1.1 C0.1.1 V T' k h' ∧
+        AncestorOdometer Ci.val.val C0.val.val U T g h ∧
+        AncestorOdometer Ci.val.val C0.val.val V T' k h' ∧
         {z, z + ⟨0, 1⟩} ∈ FootprintEdges U ∧
         {z, z + ⟨0, 1⟩} ∈ FootprintEdges V := by
 -- BODY
@@ -956,7 +960,7 @@ theorem P4158T1SmallerStringEdges
   let n := if i = 0 then P.q₁ else P.q₂
   have hnpos : 0 < n := by dsimp [n]; split_ifs <;> assumption
   have hnq : n < P.q := by dsimp [n]; split_ifs <;> omega
-  have hCipos : 0 < Ci.1.1.1 := by omega
+  have hCipos : 0 < Ci.val.val.1 := by omega
   have hC0pos := SmallerStringGeometry.hC0pos P C0 hC0 hqone
   have hCicurv := SmallerStringGeometry.hCicurv P Ci i hCi hsmall hrpos
   have hnlarge := SmallerStringGeometry.hnlarge P Ci i hlarge hnpos hCicurv
@@ -978,10 +982,10 @@ theorem P4158T1SmallerStringEdges
       hflip hvecs
   have hcpcand := SmallerStringGeometry.hcpcand P i hsmall T u
       Rplus hcp hnpos fordcent hcentT hflip hvecs
-  have heqm := (BandPrototileCentroidUnique Ci.1.1 Rminus _
+  have heqm := (BandPrototileCentroidUnique Ci.val.val Rminus _
     (TileOdometerBandPrototile _ _ _ hOm)
     (BandPrototileTranslation _ _ vm hFord) hcmcand).1
-  have heqp := (BandPrototileCentroidUnique Ci.1.1 Rplus _
+  have heqp := (BandPrototileCentroidUnique Ci.val.val Rplus _
     (TileOdometerBandPrototile _ _ _ hOp)
     (BandPrototileTranslation _ _ vp hFord) hcpcand).1
   have hdelta := SmallerStringGeometry.hdelta P i u Rminus Rplus hcmcand hcpcand
@@ -990,10 +994,10 @@ theorem P4158T1SmallerStringEdges
   have hRS := SmallerStringGeometry.hRS P Ci i hlarge u Rminus Rplus hCicurv hdelta hnormdelta
       pointinj
   obtain ⟨Q, hQsemi, hQ0, hQless, _⟩ :
-      ∃ Q : Fin 4 → CircleCoordinates, SemiProperQuadruple Q ∧ Q 0 = Ci.1.1 ∧
-        (∀ j : Fin 3, (Q j.succ).1 < Ci.1.1.1) ∧
-        ∀ Q' : Fin 4 → CircleCoordinates, SemiProperQuadruple Q' → Q' 0 = Ci.1.1 →
-          (∀ j : Fin 3, (Q' j.succ).1 < Ci.1.1.1) →
+      ∃ Q : Fin 4 → CircleCoordinates, SemiProperQuadruple Q ∧ Q 0 = Ci.val.val ∧
+        (∀ j : Fin 3, (Q j.succ).1 < Ci.val.val.1) ∧
+        ∀ Q' : Fin 4 → CircleCoordinates, SemiProperQuadruple Q' → Q' 0 = Ci.val.val →
+          (∀ j : Fin 3, (Q' j.succ).1 < Ci.val.val.1) →
           ∀ D : CircleCoordinates, (∃ j : Fin 3, Q j.succ = D) ↔
             ∃ j : Fin 3, Q' j.succ = D := by
     rcases BandGenealogy Ci with hu | hQ

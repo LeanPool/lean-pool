@@ -117,7 +117,7 @@ theorem infra_78s_eb_matrix {K : AbstractElementaryClass.{u}} {S : SystemShape.{
   have hρ : ℵ₀ ≤ ρ := hμ0.trans hμρ.le
   have hpρ : #p.idx ≤ ρ := by
     rcases hp with hfin | ⟨hle, -⟩
-    · exact ((Cardinal.lt_aleph0_of_finite _).le.trans hμ0).trans hμρ.le
+    · exact ((Cardinal.mk_lt_aleph0 _).le.trans hμ0).trans hμρ.le
     · exact (hle.trans hθμ.le).trans hμρ.le
   obtain ⟨s0⟩ := infra_78s_eb_seed hμρ hpρ seq X0 Y0 ι0 hι0 j0 hj0 b0 hg hf
   obtain ⟨M, hM, hcov⟩ := infra_78s_eb_engine hρ s0

@@ -58,7 +58,7 @@ theorem rectangularGridLine_spec {m n : ℕ} {e : Sym2 (Fin m × Fin n)}
     (∃ (i : Fin m) (j : Fin n) (h : j.val + 1 < n),
       e = s((i,j),(i,⟨j.val+1,h⟩)) ∧ rectangularGridLine e = verticalLatticeLine i.val j.val) := by
   induction e with
-  | h x y =>
+  | mk x y =>
     have hAdj : (pathGraph m □ pathGraph n).Adj x y := he
     rcases boxProd_adj.mp hAdj with ⟨hStep,hj⟩ | ⟨hStep,hi⟩
     · change (pathGraph m).Adj x.1 y.1 at hStep

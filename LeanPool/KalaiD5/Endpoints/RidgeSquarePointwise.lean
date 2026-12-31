@@ -132,7 +132,7 @@ private theorem finsum_pairLift_ridgeBound {X : Set E} (hX : PolytopeSet X)
       3 * (Nat.card {π : AntipodalPairs X 5 //
             pairLift vertexSurplus vertexSurplus_neg π = 0} : ℤ) +
         ∑ᶠ π : {π : AntipodalPairs X 5 // 2 ≤ pairCharge π},
-          pairLift squareCost squareCost_neg π.1 := by
+          pairLift squareCost squareCost_neg π.val := by
   have : Finite (AntipodalPairs X 5) := by
     have := hX.finite_face
     exact Quotient.finite _
@@ -142,7 +142,7 @@ private theorem finsum_pairLift_ridgeBound {X : Set E} (hX : PolytopeSet X)
       (if pairLift vertexSurplus vertexSurplus_neg π = 0 then 3 else 0) +
         if 2 ≤ pairCharge π then pairLift squareCost squareCost_neg π else 0 := by
     refine Quotient.ind fun G ↦ ?_
-    have hG := G.2
+    have hG := G.property
     have hFp : PolytopeSet ((G : Face X) : Set E) := (G : Face X).isFaceOf.polytopeSet hX
     simp only [pairCharge_eq_pairLift, pairLift_mk, ridgeBound]
     by_cases hv : vertexSurplus ((G : Face X) : Set E) = 0
@@ -174,7 +174,7 @@ theorem CentralAt.ridge_square_price_bipyramids {X : Set E} (hX : PolytopeSet X)
       2 * (3 * (Nat.card {π : AntipodalPairs X 5 //
             pairLift vertexSurplus vertexSurplus_neg π = 0} : ℤ) +
           ∑ᶠ π : {π : AntipodalPairs X 5 // 2 ≤ pairCharge π},
-            pairLift squareCost squareCost_neg π.1) := by
+            pairLift squareCost squareCost_neg π.val) := by
   have hd : finrank ℝ (vectorSpan ℝ X) = 5 := by
     rw [vectorSpan_eq_top_of_core (hc.core_zero hX hfull), finrank_top, h5]
   have h4 : ∀ F : Face X, F.rank = 5 → finrank ℝ (vectorSpan ℝ (F : Set E)) = 4 := fun F hF ↦
@@ -190,7 +190,7 @@ theorem CentralAt.ridge_square_price_bipyramids {X : Set E} (hX : PolytopeSet X)
       ∑ᶠ F : {F : Face X // F.rank = 5}, ridgeBound ((F : Face X) : Set E) := by
     simp only [finsum_eq_sum_of_fintype]
     exact Finset.sum_le_sum fun F _ ↦
-      hc.ridge_square_local hX hfull h5 h16 h60 hA hpyr hκ F.2
+      hc.ridge_square_local hX hfull h5 h16 h60 hA hpyr hκ F.property
   have hE := hc.finsum_eq_two_mul_finsum_pairLift hX (k := 5) (by norm_num) hd.ge
     facetSurplus facetSurplus_neg
   have hG := hc.finsum_eq_two_mul_finsum_pairLift hX (k := 5) (by norm_num) hd.ge

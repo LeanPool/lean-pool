@@ -67,6 +67,35 @@ private theorem exists_closed_relativeCocycle_representative (A : Set X) (p : �
     exact hh
   exact ⟨φ, hφclass, hφclosed⟩
 
+private theorem cap_cover_refines {Z : Type*} (U V A B : Set Z) :
+    let cover : Set (Set Z) := {U ∩ V, U ∩ B, A ∩ V, A ∩ B}
+    (∀ E ∈ cover, ∃ F ∈ ({U, A} : Set (Set Z)), E ⊆ F) ∧
+    (∀ E ∈ cover, ∃ F ∈ ({V, B} : Set (Set Z)), E ⊆ F) ∧
+    (∀ E ∈ cover, ∃ F ∈ ({U ∩ V, A ∪ B} : Set (Set Z)), E ⊆ F) := by
+  dsimp only
+  refine ⟨?_, ?_, ?_⟩
+  · intro E hE
+    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hE
+    rcases hE with rfl | rfl | rfl | rfl
+    · exact ⟨U, by simp, Set.inter_subset_left⟩
+    · exact ⟨U, by simp, Set.inter_subset_left⟩
+    · exact ⟨A, by simp, Set.inter_subset_left⟩
+    · exact ⟨A, by simp, Set.inter_subset_left⟩
+  · intro E hE
+    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hE
+    rcases hE with rfl | rfl | rfl | rfl
+    · exact ⟨V, by simp, Set.inter_subset_right⟩
+    · exact ⟨B, by simp, Set.inter_subset_right⟩
+    · exact ⟨V, by simp, Set.inter_subset_right⟩
+    · exact ⟨B, by simp, Set.inter_subset_right⟩
+  · intro E hE
+    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hE
+    rcases hE with rfl | rfl | rfl | rfl
+    · exact ⟨U ∩ V, by simp, Set.Subset.rfl⟩
+    · exact ⟨A ∪ B, by simp, Set.inter_subset_right.trans Set.subset_union_right⟩
+    · exact ⟨A ∪ B, by simp, Set.inter_subset_left.trans Set.subset_union_left⟩
+    · exact ⟨A ∪ B, by simp, Set.inter_subset_left.trans Set.subset_union_left⟩
+
 -- The gluing proof retains the native dual biproduct and the relative degree transports.
 /-- The actual relative cap products commute with the Mayer–Vietoris boundaries
 with the original cap sign. -/
@@ -78,7 +107,7 @@ theorem relativeSingularCapProduct_mayerVietoris
     (z₀ : relativeSingularHomology R (A ∩ B) (p + (q + 1)))
     (w : relativeSingularHomology R ((Subtype.val : ↥(U ∩ V) → X) ⁻¹' (A ∪ B)) ((p + 1) + q))
     (hw : relativeSingularHomologyMap R
-        (⟨Subtype.val, continuous_subtype_val⟩ : C(↥(U ∩ V), X))
+        (⟨Subtype.val, continuous_subtypeVal⟩ : C(↥(U ∩ V), X))
         (A := (Subtype.val : ↥(U ∩ V) → X) ⁻¹' (A ∪ B)) (B := A ∪ B)
         (fun _ hx ↦ hx) ((p + 1) + q) w =
       (eqToIso (congrArg (relativeSingularHomology R (A ∪ B))
@@ -90,7 +119,7 @@ theorem relativeSingularCapProduct_mayerVietoris
       (-1 : R) ^ (p + 1) • relativeSingularCapProduct R
         ((Subtype.val : ↥(U ∩ V) → X) ⁻¹' (A ∪ B)) (p + 1) q
         (relativeSingularCohomologyPullback R
-          (⟨Subtype.val, continuous_subtype_val⟩ : C(↥(U ∩ V), X))
+          (⟨Subtype.val, continuous_subtypeVal⟩ : C(↥(U ∩ V), X))
           (fun _ hx ↦ hx) (p + 1)
           (relativeSingularCohomologyMayerVietorisBoundary R A B hA hB p φ₀)) w := by
   let D := singularCochainDualFunctor R
@@ -192,30 +221,7 @@ theorem relativeSingularCapProduct_mayerVietoris
       · exact Set.mem_sUnion.mpr ⟨U ∩ V, by simp [𝒰], hAU hxA, hBV hxB⟩
   obtain ⟨c, hc, z, hz, hzclass⟩ := exists_small_relativeSingularCycle_representative R
     𝒰 (A ∩ B) hopen hcov (p + (q + 1)) z₀
-  have hrefU : ∀ E ∈ 𝒰, ∃ F ∈ ({U, A} : Set (Set X)), E ⊆ F := by
-    intro E hE
-    simp only [𝒰, Set.mem_insert_iff, Set.mem_singleton_iff] at hE
-    rcases hE with rfl | rfl | rfl | rfl
-    · exact ⟨U, by simp, Set.inter_subset_left⟩
-    · exact ⟨U, by simp, Set.inter_subset_left⟩
-    · exact ⟨A, by simp, Set.inter_subset_left⟩
-    · exact ⟨A, by simp, Set.inter_subset_left⟩
-  have hrefV : ∀ E ∈ 𝒰, ∃ F ∈ ({V, B} : Set (Set X)), E ⊆ F := by
-    intro E hE
-    simp only [𝒰, Set.mem_insert_iff, Set.mem_singleton_iff] at hE
-    rcases hE with rfl | rfl | rfl | rfl
-    · exact ⟨V, by simp, Set.inter_subset_right⟩
-    · exact ⟨B, by simp, Set.inter_subset_right⟩
-    · exact ⟨V, by simp, Set.inter_subset_right⟩
-    · exact ⟨B, by simp, Set.inter_subset_right⟩
-  have hrefW : ∀ E ∈ 𝒰, ∃ F ∈ ({U ∩ V, A ∪ B} : Set (Set X)), E ⊆ F := by
-    intro E hE
-    simp only [𝒰, Set.mem_insert_iff, Set.mem_singleton_iff] at hE
-    rcases hE with rfl | rfl | rfl | rfl
-    · exact ⟨U ∩ V, by simp, Set.Subset.rfl⟩
-    · exact ⟨A ∪ B, by simp, Set.inter_subset_right.trans Set.subset_union_right⟩
-    · exact ⟨A ∪ B, by simp, Set.inter_subset_left.trans Set.subset_union_left⟩
-    · exact ⟨A ∪ B, by simp, Set.inter_subset_left.trans Set.subset_union_left⟩
+  obtain ⟨hrefU, hrefV, hrefW⟩ := cap_cover_refines U V A B
   have hcU := range_smallSingularChainsInclusion_le_of_refinement R 𝒰 {U, A} hrefU _ hc
   have hcV := range_smallSingularChainsInclusion_le_of_refinement R 𝒰 {V, B} hrefV _ hc
   have hcW₀ := range_smallSingularChainsInclusion_le_of_refinement R 𝒰 {U ∩ V, A ∪ B} hrefW _ hc
@@ -278,7 +284,7 @@ theorem relativeSingularCapProduct_mayerVietoris
         (relativeSingularCycleClass R (A ∩ B) (p + (q + 1)) z) =
       relativeSingularCycleClass R (A ∪ B) (p + (q + 1)) zr at hzr
   have hw' : relativeSingularHomologyMap R
-      (⟨Subtype.val, continuous_subtype_val⟩ : C(↥(U ∩ V), X))
+      (⟨Subtype.val, continuous_subtypeVal⟩ : C(↥(U ∩ V), X))
       (A := (Subtype.val : ↥(U ∩ V) → X) ⁻¹' (A ∪ B)) (B := A ∪ B)
       (fun _ hx ↦ hx) ((p + 1) + q) w = relativeSingularCycleClass R (A ∪ B) ((p + 1) + q) z' := by
     rw [hw]

@@ -61,7 +61,7 @@ lemma finIdx_monotone (hF : ∀ s ∈ F, s ≤ t) : Monotone (finIdx F t) := by
 
 lemma exists_finIdx_eq {s : ι} (hs : s ∈ F) : ∃ k, k < #F ∧ finIdx F t k = s := by
   obtain ⟨k, hk⟩ := (F.orderIsoOfFin rfl).surjective ⟨s, hs⟩
-  exact ⟨k, k.2, by rw [finIdx, dite_eq_left k.2, Fin.eta, hk]⟩
+  exact ⟨k, k.isLt, by rw [finIdx, dite_eq_left k.isLt, Fin.eta, hk]⟩
 
 lemma finIdx_zero_eq_bot [OrderBot ι] (hbot : ⊥ ∈ F) : finIdx F t 0 = ⊥ := by
   have hcard : 0 < #F := card_pos.2 ⟨⊥, hbot⟩
@@ -444,24 +444,26 @@ variable {t : ι} {F : Finset ι} {lam : ℝ}
 -- todo name
 lemma sum_indicator_mul_sub_eq_stopped'' (f : ℕ → Ω → ℝ) (s : Set ℝ) (n : ℕ) (ω : Ω) :
     ∑ k ∈ range n, {ω' | ∀ j ≤ k, f j ω' ∉ s}.indicator 1 ω * (f (k + 1) ω - f k ω)
-      = f (hittingBtwn f s 0 n ω) ω - f 0 ω := by
+      = f (Function.hittingBtwn (f · ω) s 0 n) ω - f 0 ω := by
   induction n with
-  | zero => simp
+  | zero =>
+    have hzero := Nat.le_zero.mp (Function.hittingBtwn_le (f · ω) s 0 0)
+    simp [hzero]
   | succ n ih =>
     rw [sum_range_succ, ih]
     by_cases hhit : ∃ j ∈ Set.Icc 0 n, f j ω ∈ s
     · -- already hit by time `n`: the hitting time stabilizes and the last weight vanishes
-      have hstab : hittingBtwn f s 0 n ω = hittingBtwn f s 0 (n + 1) ω :=
-        hittingBtwn_eq_hittingBtwn_of_exists (Nat.le_succ n) hhit
+      have hstab : Function.hittingBtwn (f · ω) s 0 n = Function.hittingBtwn (f · ω) s 0 (n + 1) :=
+        Function.hittingBtwn_eq_hittingBtwn_of_exists (Nat.le_succ n) hhit
       obtain ⟨j, hj, hjs⟩ := hhit
       rw [Set.indicator_of_notMem]
       · grind
       · simp only [Set.mem_ofPred_eq, not_forall, not_not]
         exact ⟨j, hj.2, hjs⟩
-    · rw [hittingBtwn, ite_eq_right hhit]
-      have h2 : hittingBtwn f s 0 (n + 1) ω = n + 1 := by
-        refine le_antisymm (hittingBtwn_le ω) (not_lt.1 fun hlt ↦ ?_)
-        obtain ⟨j, hj, hjs⟩ := (hittingBtwn_lt_iff (n + 1) le_rfl).1 hlt
+    · rw [Function.hittingBtwn_def, ite_eq_right hhit]
+      have h2 : Function.hittingBtwn (f · ω) s 0 (n + 1) = n + 1 := by
+        refine le_antisymm (Function.hittingBtwn_le (f · ω) s 0 (n + 1)) (not_lt.1 fun hlt ↦ ?_)
+        obtain ⟨j, hj, hjs⟩ := (Function.hittingBtwn_lt_iff le_rfl).1 hlt
         grind
       rw [h2, Set.indicator_of_mem (by simpa using hhit)]
       simp
@@ -470,7 +472,7 @@ lemma sum_indicator_mul_sub_eq_stopped'' (f : ℕ → Ω → ℝ) (s : Set ℝ) 
 "not yet above `lam`" telescopes to the value at the first time `f` exceeds `lam`. -/
 lemma sum_indicator_mul_sub_eq_stopped (f : ℕ → Ω → ℝ) (lam : ℝ) (n : ℕ) (ω : Ω) :
     ∑ k ∈ range n, {ω' | ∀ j ≤ k, f j ω' ≤ lam}.indicator 1 ω * (f (k + 1) ω - f k ω)
-      = f (hittingBtwn f (Set.Ioi lam) 0 n ω) ω - f 0 ω := by
+      = f (Function.hittingBtwn (f · ω) (Set.Ioi lam) 0 n) ω - f 0 ω := by
   convert sum_indicator_mul_sub_eq_stopped'' f (Set.Ioi lam) n ω
   simp
 
@@ -575,7 +577,7 @@ lemma mul_measureReal_exists_lt_le [IsFiniteMeasure μ]
     intro k hk ω
     rcases hW01 k hk ω with h | h <;> simp [h]
   -- the stopped value
-  set tau : Ω → ℕ := fun ω ↦ hittingBtwn f (Set.Ioi lam) 0 n ω with htau
+  set tau : Ω → ℕ := fun ω ↦ Function.hittingBtwn (f · ω) (Set.Ioi lam) 0 n with htau
   set ftau : Ω → ℝ := fun ω ↦ f (tau ω) ω with hftau
   have htel : ∀ ω, ftau ω = f 0 ω
       + ∑ k ∈ range n, W k ω * (g (idx (k + 1)) ω - g (idx k) ω) := by
@@ -607,7 +609,7 @@ lemma mul_measureReal_exists_lt_le [IsFiniteMeasure μ]
     intro ω hω
     obtain ⟨k, hk, hkval⟩ := hω
     have hexists : ∃ j ∈ Set.Icc 0 n, f j ω ∈ Set.Ioi lam := ⟨k, ⟨Nat.zero_le k, hk⟩, hkval⟩
-    exact hittingBtwn_mem_set hexists
+    exact Function.hittingBtwn_mem hexists
   -- off `H`, the stopped value is the terminal value
   have hHcval : ∀ ω ∉ H, ftau ω = f n ω := by
     intro ω hω
@@ -616,8 +618,8 @@ lemma mul_measureReal_exists_lt_le [IsFiniteMeasure μ]
       by_contra hlt
       exact hω ⟨j, hj, not_le.1 hlt⟩
     have h1 : tau ω = n := by
-      refine le_antisymm (hittingBtwn_le ω) (not_lt.1 fun hlt ↦ ?_)
-      obtain ⟨j, hj, hjs⟩ := (hittingBtwn_lt_iff n le_rfl).1 hlt
+      refine le_antisymm (Function.hittingBtwn_le (f · ω) (Set.Ioi lam) 0 n) (not_lt.1 fun hlt ↦ ?_)
+      obtain ⟨j, hj, hjs⟩ := (Function.hittingBtwn_lt_iff le_rfl).1 hlt
       exact absurd hjs (not_lt.2 (hno j hj.2.le))
     change f (tau ω) ω = f n ω
     rw [h1]

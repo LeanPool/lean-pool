@@ -39,7 +39,7 @@ theorem finite_poly_qualitative (χf : Γ →+ (G →+ UnitAddCircle)) (hi : Fun
   let p : C(UnitAddTorus (Fin r),ℂ):=∑ k∈T,C k • mFourier k
   have hclose' (x:G):‖f x-p (ev x)‖≤1/4 := by
     unfold p
-    simp only [ContinuousMap.sum_apply,ContinuousMap.smul_apply,smul_eq_mul]
+    simp only [sum_apply,smul_apply,smul_eq_mul]
     change ‖f x-∑ k∈T,C k*mFourier k (fun j=>χf (a j) x)‖≤1/4
     rw [←hEq]
     exact hclose x

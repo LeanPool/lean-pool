@@ -71,29 +71,29 @@ open Classical in
 theorem Hy_of {π : Proc N Φ C} (hH : π.Hyp) (l : ℕ) (T : Segments.FlagTree Φ) (dep : C → ℕ)
     (lam0 : ℝ) (K : ℕ) (g₀ : Φ)
     (hmaj : ∀ (f : (sdOf π l T dep lam0).Om (π.hist l g₀)) i,
-      (sdOf π l T dep lam0).balanced (π.hist l g₀) i (Covariance.dcell i (sN π l f.1 f.1)) →
-        i < nE π l f.1 dep)
+      (sdOf π l T dep lam0).balanced (π.hist l g₀) i (Covariance.dcell i (sN π l f.val f.val)) →
+        i < nE π l f.val dep)
     (hK : ∀ f : (sdOf π l T dep lam0).Om (π.hist l g₀),
-      ((range (nE π l f.1 dep)).filter (fun i => (sdOf π l T dep lam0).balanced (π.hist l g₀) i
-        (Covariance.dcell i (sN π l f.1 f.1)))).card ≤ K) :
+      ((range (nE π l f.val dep)).filter (fun i => (sdOf π l T dep lam0).balanced (π.hist l g₀) i
+        (Covariance.dcell i (sN π l f.val f.val)))).card ≤ K) :
     (sdOf π l T dep lam0).Hy (π.hist l g₀) K := by
   set d := sdOf π l T dep lam0
   have hμ : ∀ g, 0 < d.μ g := π.μ_pos
   exact
-    { nonneg := fun f => div_nonneg (π.μ_pos f.1).le (d.hm_pos hμ g₀).le
+    { nonneg := fun f => div_nonneg (π.μ_pos f.val).le (d.hm_pos hμ g₀).le
       total := d.sum_σ hμ g₀
       x_mem := fun f => by
-        change 0 ≤ xN π l f.1 f.1 ∧ xN π l f.1 f.1 < 1
+        change 0 ≤ xN π l f.val f.val ∧ xN π l f.val f.val < 1
         exact xN_mem_hist hH rfl
-      S_mem := fun f => sN_mem hH l f.1
+      S_mem := fun f => sN_mem hH l f.val
       xy_P := fun f f' hP => by
-        have e1 : π.hist l f.1 = π.hist l g₀ := f.2
-        have e2 : π.hist l f'.1 = π.hist l g₀ := f'.2
-        have hP' : π.P f.1 = π.P f'.1 := hP
+        have e1 : π.hist l f.val = π.hist l g₀ := f.property
+        have e2 : π.hist l f'.val = π.hist l g₀ := f'.property
+        have hP' : π.P f.val = π.P f'.val := hP
         constructor
-        · change xN π l f.1 f.1 = xN π l f'.1 f'.1
+        · change xN π l f.val f.val = xN π l f'.val f'.val
           rw [xN_hist e1, xN_hist e2]; unfold xN; rw [hP']
-        · change yN π l f.1 f.1 = yN π l f'.1 f'.1
+        · change yN π l f.val f.val = yN π l f'.val f'.val
           rw [yN_hist e1, yN_hist e2]; unfold yN; rw [hP']
       balanced_lt := fun f i h => hmaj f i h
       balanced_K := fun f => hK f }
@@ -109,7 +109,7 @@ theorem mass_Xn {π : Proc N Φ C} (hH : π.Hyp) (l : ℕ) (T : Segments.FlagTre
     (lam0 : ℝ) (g : Φ) (j : ℕ) (b : ℤ) (hb : 0 ≤ b) :
     MutualInfo.mass (sig π l g) (Xn π l g (j + 1)) b.toNat =
       Covariance.mass ((sdOf π l T dep lam0).σ (π.hist l g))
-        {f' | Covariance.dcell (j + 1) (xN π l f'.1 f'.1) = b} := by
+        {f' | Covariance.dcell (j + 1) (xN π l f'.val f'.val) = b} := by
   set d := sdOf π l T dep lam0
   unfold MutualInfo.mass Covariance.mass
   have e1 : ∀ g', (if Xn π l g (j + 1) g' = b.toNat then sig π l g g' else 0) =
@@ -136,20 +136,21 @@ theorem mass_Xn {π : Proc N Φ C} (hH : π.Hyp) (l : ℕ) (T : Segments.FlagTre
       split_ifs <;> first | rfl | (unfold sig; rw [ite_eq_right e])
   rw [sum_congr rfl fun g' _ => e1 g', ← sum_filter]
   have e2 : ∀ f : d.Om (π.hist l g), {f' : d.Om (π.hist l g) |
-      Covariance.dcell (j + 1) (xN π l f'.1 f'.1) = b}.indicator (d.σ (π.hist l g)) f =
+      Covariance.dcell (j + 1) (xN π l f'.val f'.val) = b}.indicator (d.σ (π.hist l g)) f =
       (fun g' => if Covariance.dcell (j + 1) (xN π l g' g') =
-          b then π.μ g' / hm π l g else 0) f.1 := by
+          b then π.μ g' / hm π l g else 0) f.val := by
     intro f
-    by_cases hc : Covariance.dcell (j + 1) (xN π l f.1 f.1) = b
+    by_cases hc : Covariance.dcell (j + 1) (xN π l f.val f.val) = b
     · rw [Set.indicator_of_mem (show f ∈ {f' : d.Om (π.hist l g) |
-        Covariance.dcell (j + 1) (xN π l f'.1 f'.1) = b} from hc)]
-      change π.μ f.1 / d.hm (π.hist l g) = if Covariance.dcell (j + 1) (xN π l f.1 f.1) = b then
-        π.μ f.1 / hm π l g else 0
+        Covariance.dcell (j + 1) (xN π l f'.val f'.val) = b} from hc)]
+      change π.μ f.val / d.hm (π.hist l g) = if Covariance.dcell (j + 1) (xN π l f.val f.val) =
+          b then
+        π.μ f.val / hm π l g else 0
       rw [ite_eq_left hc, hm_sdOf]
     · rw [Set.indicator_of_notMem (show f ∉ {f' : d.Om (π.hist l g) |
-        Covariance.dcell (j + 1) (xN π l f'.1 f'.1) = b} from hc)]
-      change (0 : ℝ) = if Covariance.dcell (j + 1) (xN π l f.1 f.1) =
-          b then π.μ f.1 / hm π l g else 0
+        Covariance.dcell (j + 1) (xN π l f'.val f'.val) = b} from hc)]
+      change (0 : ℝ) = if Covariance.dcell (j + 1) (xN π l f.val f.val) =
+          b then π.μ f.val / hm π l g else 0
       rw [ite_eq_right hc]
   rw [sum_congr rfl fun f _ => e2 f]
   exact Finset.sum_subtype (univ.filter (fun g' => π.hist l g' = π.hist l g))

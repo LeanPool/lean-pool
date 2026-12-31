@@ -416,7 +416,8 @@ theorem EXISTS_SMALLEST_ELMS {α : Type*} (ll : α → α → Prop)
               h))⟩
         · exact ⟨v, Finset.mem_insert_of_mem hv, fun w hw => (Finset.mem_insert.mp hw).elim
             (fun h => h ▸ hva) (hvall w)⟩
-  obtain ⟨v, hv, hvall⟩ := haux hfin.toFinset (by simpa [Set.nonempty_iff_ne_empty] using hne)
+  obtain ⟨v, hv, hvall⟩ := haux hfin.toFinset
+    (hfin.toFinset_nonempty.mpr (Set.ne_empty_iff_nonempty.mp hne))
   exact ⟨v, by simpa using hv, fun w hw => hvall w (by simpa using hw)⟩
 
 /-! ## `azim_cycle` kit, `ivs_azim_cycle`, and projection lemmas -/
@@ -537,7 +538,7 @@ theorem IVS_AZIM_AS_SIGMA_FAN {x : V3} {V : Set V3} {E : Set (Set V3)}
     ivsAzimCycleP3 (setOfEdge v V E) x v u =
       Classical.epsilon (fun xx : V3 => xx ∈ setOfEdge v V E ∧ sigmaFan x V E v xx = u) := by
   have hEE := UNI_E_IMP_EE_EQ_SET_OF_EDGE hfan.1 v
-  rw [ivsAzimCycleP3, ite_eq_right (Set.nonempty_iff_ne_empty.mp ⟨u, hu⟩)]
+  rw [ivsAzimCycleP3, ite_eq_right (Set.ne_empty_iff_nonempty.mpr ⟨u, hu⟩)]
   refine congrArg Classical.epsilon (funext fun z => propext ?_)
   by_cases hz : z ∈ setOfEdge v V E
   · rw [← hEE, AZIM_CYCLE_EQ_SIGMA_FAN hfan hz]
@@ -938,7 +939,7 @@ theorem p3_preSimple {α : Type*} [DecidableEq α] {H : Hypermap α} {k : ℕ}
     rw [p3_faceEqOrbit]
     exact HAVING_ORDERS_K_IMP_CARD_ORBIT_LE_K (f := (H.faceMap : α → α)) hd.2.2.1 hk z
   have hinter : H.face z ∩ ((H.nodeMap : α → α) '' H.face z) ≠ ∅ :=
-    Set.nonempty_iff_ne_empty.mp ⟨_, hmem, z, H.mem_face_self z, rfl⟩
+    Set.ne_empty_iff_nonempty.mpr ⟨_, hmem, z, H.mem_face_self z, rfl⟩
   have hcard := CARD_UNION_NOT_DISTJ_LT hfinS (hfinS.image _) hinter
   have himg : ((H.nodeMap : α → α) '' H.face z).ncard ≤ (H.face z).ncard :=
     Set.ncard_image_le hfinS
@@ -1204,7 +1205,7 @@ theorem IMP_FAN_V_PRIME_E_PRIME {v : V3} {V : Set V3} {E : Set (Set V3)}
     rw [hface, ffOfHypP3, ite_eq_left (hFFdarts d hd)] at hmem
     exact ⟨_, hmem⟩
   refine ⟨?_, fun e ⟨a, b, h, hE, _⟩ => h ▸ hGraph _ hE,
-          ⟨hfan1.1.subset fun _ hz => hz.1, Set.nonempty_iff_ne_empty.mp
+          ⟨hfan1.1.subset fun _ hz => hz.1, Set.ne_empty_iff_nonempty.mpr
             ⟨x.1, (IN_DARTS_HYP_IMP_FST_SND_IN_V hUn (hdarts ▸ hxd)).1, x.2, hxFF ▸ H.mem_face_self
                 x⟩⟩,
           fun h0 => hfan2 h0.1,
@@ -1257,11 +1258,11 @@ theorem FAN7_SIMPLE {V : Set V3} {E : Set (Set V3)} {x : V3} (h : fan7 x V E)
 
 theorem FAN_IMP_NOT_EMPTY_DARTS {x : V3} {V : Set V3} {E : Set (Set V3)}
     (hfan : FAN x V E) : dartsOfHypP3 E V ≠ ∅ := by
-  obtain ⟨u, hu⟩ := Set.nonempty_iff_ne_empty.mpr hfan.2.2.1.2
+  obtain ⟨u, hu⟩ := Set.ne_empty_iff_nonempty.mp hfan.2.2.1.2
   by_cases hE : EEP3 u E = ∅
-  · exact Set.nonempty_iff_ne_empty.mp ⟨(u, u), Set.mem_union_right _ ⟨rfl, hu, hE⟩⟩
-  · obtain ⟨w, hw⟩ := Set.nonempty_iff_ne_empty.mpr hE
-    exact Set.nonempty_iff_ne_empty.mp ⟨(u, w), Set.mem_union_left _ hw⟩
+  · exact Set.ne_empty_iff_nonempty.mpr ⟨(u, u), Set.mem_union_right _ ⟨rfl, hu, hE⟩⟩
+  · obtain ⟨w, hw⟩ := Set.ne_empty_iff_nonempty.mp hE
+    exact Set.ne_empty_iff_nonempty.mpr ⟨(u, w), Set.mem_union_left _ hw⟩
 
 theorem FAN_IMP_DIFF {x : V3} {V : Set V3} {E : Set (Set V3)} (hfan : FAN x V E) :
     ∀ v ∈ (V ∪ ⋃₀ E), v ≠ x := by
@@ -1343,7 +1344,7 @@ theorem AFF_GE_TO_AFF_GT2_GE1 {x u v : V3} (hu : u ≠ x) (hv : v ≠ x) :
 theorem AFF_GE_INTER_AFF_LT_IMP_NOT_EQ_COL {u v : V3} (hv : v ≠ 0) (hu : u ≠ 0)
     (hne : affGe {0} {v} ∩ affLt {0} {u} ≠ ∅) :
     u ≠ v ∧ Collinear3 0 u v := by
-  obtain ⟨z, hz1, hz2⟩ := Set.nonempty_iff_ne_empty.mpr hne
+  obtain ⟨z, hz1, hz2⟩ := Set.ne_empty_iff_nonempty.mp hne
   obtain ⟨t, ht, hzt⟩ := (affGe_single_iff hv.symm).1 hz1
   obtain ⟨s, hs, hzs⟩ := (affLt_single_iff hu.symm).1 hz2
   rw [smul_zero, zero_add] at hzt hzs
@@ -1406,7 +1407,7 @@ theorem CIZMRRH {V : Set V3} {E : Set (Set V3)} {FF : Set (V3 × V3)}
   by_cases hgen : genericP3 V E
   · refine Or.inl ⟨hgen, ?_⟩
     rintro (⟨a, b, c, he, hu, hgt⟩ | ⟨d, e, -, hsub, hne, hcol⟩)
-    · obtain ⟨z, hz1, hz2⟩ := Set.nonempty_iff_ne_empty.mpr hgt
+    · obtain ⟨z, hz1, hz2⟩ := Set.ne_empty_iff_nonempty.mp hgt
       have hmem : z ∈ affGe ({0} : Set V3) {a, b} ∩ affLt ({0} : Set V3) {c} := ⟨affGt_sub_affGe
         hz1, hz2⟩
       rwa [hgen a b c he hu] at hmem
@@ -1432,7 +1433,7 @@ theorem CIZMRRH {V : Set V3} {E : Set (Set V3)} {FF : Set (V3 × V3)}
       have mkLunar : ∀ a : V3, a ∈ V → a ≠ 0 → z ∈ affGe {0} {a} → ∃ p q, lunarP3 (p, q) V E :=
         fun a haV ha0 hza => by
           obtain ⟨hne2, hcol⟩ := AFF_GE_INTER_AFF_LT_IMP_NOT_EQ_COL ha0 hu0
-            (Set.nonempty_iff_ne_empty.mp ⟨z, hza, hz2⟩)
+            (Set.ne_empty_iff_nonempty.mpr ⟨z, hza, hz2⟩)
           have hsub : ({a, u} : Set V3) ⊆ V := by
             rintro y (rfl | rfl)
             · exact haV
@@ -1442,7 +1443,7 @@ theorem CIZMRRH {V : Set V3} {E : Set (Set V3)} {FF : Set (V3 × V3)}
           rwa [show ({0, a, u} : Set V3) = {0, u, a} by ext; simp; tauto]
       rw [AFF_GE_TO_AFF_GT2_GE1 hv0 hw0] at hz1
       rcases hz1 with (hzgt | hzv) | hzw
-      · exact absurd ⟨v, w, u, he, hu, Set.nonempty_iff_ne_empty.mp ⟨z, hzgt, hz2⟩⟩ hcirc
+      · exact absurd ⟨v, w, u, he, hu, Set.ne_empty_iff_nonempty.mpr ⟨z, hzgt, hz2⟩⟩ hcirc
       · exact mkLunar v hvV hv0 hzv
       · exact mkLunar w hwV hw0 hzw
 

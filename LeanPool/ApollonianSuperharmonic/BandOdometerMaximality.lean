@@ -26,8 +26,8 @@ namespace ApollonianSuperharmonic
 
 theorem BandOdometerMaximality (C : BandCircle)
     (T : ProtoTile) (h : PartialOdometer) (g : IntegerLatticeFunction)
-    (hT : BandPrototile C.1.1 T) (hlat : LatticeTile T)
-    (hodo : TileOdometer C.1.1 T h)
+    (hT : BandPrototile C.val.val T) (hlat : LatticeTile T)
+    (hodo : TileOdometer C.val.val T h)
     (hdom : (h.domain : Set GaussianInt) = FootprintVertices T)
     (hext : GlobalOdometerExtends g h)
     (htile : ExactTileTiling (RegularTileFamily T (TilingLattice C)))
@@ -59,7 +59,7 @@ theorem BandOdometerMaximality (C : BandCircle)
       u.re * v.im - u.im * v.re ≠ 0 ∧
       (∀ x, FourNeighborLaplacian g (x + u) = FourNeighborLaplacian g x) ∧
       ∀ x, FourNeighborLaplacian g (x + v) = FourNeighborLaplacian g x := by
-    by_cases hunit : C.1.1.1 = 1
+    by_cases hunit : C.val.val.1 = 1
     · refine ⟨1, ⟨0, 1⟩, ?_, ?_, ?_⟩
       · norm_num
       · intro x

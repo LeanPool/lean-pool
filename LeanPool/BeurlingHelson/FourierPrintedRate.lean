@@ -24,14 +24,14 @@ local instance : Fact (0<T) := ⟨by positivity⟩
 /-- Literal extended-nonnegative Fourier sum equals the Wiener norm definition,
 including nonsummable series. -/
 theorem wienerNorm_eq_ennreal_tsum (f : C(AddCircle T, ℂ)) :
-    wienerNorm f=∑' k,ENNReal.ofReal ‖fourierCoeff f k‖ := by
+    wienerNorm f=∑' k,ENNReal.ofReal ‖AddCircle.fourierCoeff f k‖ := by
   classical
-  by_cases hs : Summable (fun k=>‖fourierCoeff f k‖)
+  by_cases hs : Summable (fun k=>‖AddCircle.fourierCoeff f k‖)
   · simp only [wienerNorm,hs,ite_true]
     exact ENNReal.ofReal_tsum_of_nonneg (fun _=>norm_nonneg _) hs
   · simp only [wienerNorm,hs,ite_false]
     symm
-    let a : ℤ→NNReal := fun k => ‖fourierCoeff f k‖₊
+    let a : ℤ→NNReal := fun k => ‖AddCircle.fourierCoeff f k‖₊
     have h : ¬Summable (fun k=>(a k:ℝ)) := by simpa only [a,coe_nnNorm] using hs
     have hh := ENNReal.tsum_coe_eq_top_iff_not_summable_coe.mpr h
     simpa only [a,ofReal_norm,eNorm_eq_nnNorm] using hh
@@ -81,7 +81,8 @@ theorem circle_every_power_printed_rate (f : C(AddCircle T, ℂ)) (hunit : ∀ x
     ∃ d>0,∀ n : ℤ, Real.exp (Real.exp 1)≤|(n:ℝ)| *d →
       ENNReal.ofReal (((4*realLineConstant)⁻¹)^(1/8:ℝ) *
         (Real.log (|(n:ℝ)| *d)/(Real.log (Real.log (3 + |(n:ℝ)| *d)))^2)^(1/8:ℝ)) ≤
-        ∑' k,ENNReal.ofReal ‖fourierCoeff (intPower f (nonzero_of_unit f hunit) n) k‖ := by
+        ∑' k, ENNReal.ofReal
+          ‖AddCircle.fourierCoeff (intPower f (nonzero_of_unit f hunit) n) k‖ := by
   obtain ⟨p,hp,hlift,hB,hd,h⟩ := exact_circle_every_integer_power f hunit hna
   refine ⟨globalDefect p,hd,?_⟩
   intro n hn
@@ -93,8 +94,8 @@ theorem circle_every_power_printed_rate (f : C(AddCircle T, ℂ)) (hunit : ∀ x
   let g:=intPower f (nonzero_of_unit f hunit) n
   rw [←wienerNorm_eq_ennreal_tsum g]
   classical
-  by_cases hs : Summable (fun k=>‖fourierCoeff g k‖)
-  · let M := ∑' k,‖fourierCoeff g k‖
+  by_cases hs : Summable (fun k=>‖AddCircle.fourierCoeff g k‖)
+  · let M := ∑' k,‖AddCircle.fourierCoeff g k‖
     have hM : 0≤M := tsum_nonneg (fun _=>norm_nonneg _)
     have H := h n hl
     change ENNReal.ofReal

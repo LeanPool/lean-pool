@@ -100,7 +100,7 @@ lemma choose_sqrt_le_exp (d δ i : ℕ) (hδ : δ ≤ d) :
     calc ((δ.choose i : ℕ) : ℝ) * Real.sqrt ((d : ℝ) + 1) ≤ 2 ^ d * (Real.exp 1 / 2) ^ d :=
           mul_le_mul hc (sqrt_le_pow d hd) (Real.sqrt_nonneg _) (by positivity)
       _ = Real.exp 1 ^ d := by rw [← mul_pow]; congr 1; ring
-      _ = Real.exp (d : ℝ) := by rw [← Real.exp_nat_mul, mul_one]
+      _ = Real.exp (d : ℝ) := by rw [← Real.exp_natCast_mul, mul_one]
 
 end FourExpHeight
 
