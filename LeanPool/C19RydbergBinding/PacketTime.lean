@@ -370,7 +370,8 @@ theorem next_rotating_packet_exact {s : ℝ} (bg : PacketSource s) (n : ℕ) (ol
       change z * (nextRotatingPacket bg n old now).1 i - 2 * now.1 i + conj z * old.1 i+
         ((1 / 19 : ℝ) ^ 2 : ℂ) * Native.matter (rotatingResident s n) (radialProfile s) now.1
           now.2 i = 0
-      simp only [nextRotatingPacket, FunLike.coe_smul, FunLike.coe_add, FunLike.coe_sub, Pi.smul_apply,
+      simp only [nextRotatingPacket, FunLike.coe_smul, FunLike.coe_add, FunLike.coe_sub,
+        Pi.smul_apply,
         Pi.add_apply, Pi.sub_apply, Complex.real_smul, smul_eq_mul, hm]
       change z * (conj z * _) - 2 * now.1 i + conj z * old.1 i + _ = 0
       rw [← mul_assoc z (conj z), inverse, one_mul, sub_add_cancel]
